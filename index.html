@@ -585,7 +585,7 @@ function phDescFull(p) {
 }
 /* ---------- Store: một nguồn số liệu duy nhất ---------- */
 var LS_NEW = "ielts_rebuild_v1", LS_OLD = "ielts_standalone_v1";
-function freshState() { return { progress: {}, cards: {}, hard: {}, xp: 0, checkin: {}, studyLog: {}, savedWords: {}, goal: 30, pos: {}, skipped: [], phDone: {}, phSkipped: [], pronDiag: {}, zhPronDone: {}, zhPronSkipped: [], zhPronSpeak: {}, zhPronDiff: {}, tpPronDone: {}, tpPronSkipped: [], tpPronSpeak: {}, tpPronDiff: {}, vocabSkipped: [], wordPron: {}, pronSrs: {}, chatStars: [], chatReports: [], chatVoicePrefs: {}, testDone: false, chapterTestDone: {}, milestoneDone: {}, entryPlaced: null, entrySkipped: false, pronDiagInviteDismissed: {}, gramRuleOpen: {}, xpClaimed: {}, track: "en", trackChosen: false, authSkipped: false, zhPos: {}, zhDone: {}, zhHard: {}, zhPhDone: {}, zhPhSkipped: [], zhEntrySkipped: false, tcEntryPlaced: null, tcEntrySkipped: false, tpEntryPlaced: null, tpEntrySkipped: false, zhChapterTestDone: {}, zhMockTests: [], zhHskkScores: [], tcDone: {}, tcHard: [], tcMockTests: [], tpDone: {}, tpHard: [], tpMockTests: [], mems: {}, unsure: {}, videoUnknown: {}, plan: null, migrated: false, targetBand: null, pace: "vua", subMode: "dual", personalPath: null, personalExplain: "", adaptiveDone: {}, earDisc: {}, onboardingProfile: null, onboardingDone: false, myWords: [], myWordsPronNext: {}, myLinks: [], vipRequests: [], accountMerge: null, phaseExams: [], mockTests: [], skillDone: {}, writingAttempts: {}, specTutor: {}, mockPending: null, phasePending: null, xpMerge: null, forestMusic: true, freeze: { count: 0, used: [], granted: [] }, push: { enabled: false, time: "20:00", types: { srs: true, path: true, checkin: true }, permission: "default", subscribed: false, serverSynced: false, lastLocalDay: "" } }; }
+function freshState() { return { progress: {}, cards: {}, hard: {}, xp: 0, checkin: {}, studyLog: {}, savedWords: {}, goal: 30, pos: {}, skipped: [], phDone: {}, phSkipped: [], pronDiag: {}, zhPronDone: {}, zhPronSkipped: [], zhPronSpeak: {}, zhPronDiff: {}, tpPronDone: {}, tpPronSkipped: [], tpPronSpeak: {}, tpPronDiff: {}, vocabSkipped: [], wordPron: {}, pronSrs: {}, chatStars: [], chatReports: [], chatVoicePrefs: {}, testDone: false, chapterTestDone: {}, milestoneDone: {}, entryPlaced: null, entrySkipped: false, pronDiagInviteDismissed: {}, gramRuleOpen: {}, xpClaimed: {}, track: "en", trackChosen: false, authSkipped: false, zhPos: {}, zhDone: {}, zhHard: {}, zhPhDone: {}, zhPhSkipped: [], zhEntrySkipped: false, tcEntryPlaced: null, tcEntrySkipped: false, tpEntryPlaced: null, tpEntrySkipped: false, zhChapterTestDone: {}, zhMockTests: [], zhHskkScores: [], tcDone: {}, tcHard: [], tcFixedKeys: {}, tcMockTests: [], tpDone: {}, tpHard: [], tpFixedKeys: {}, tpMockTests: [], mems: {}, unsure: {}, videoUnknown: {}, plan: null, migrated: false, targetBand: null, pace: "vua", subMode: "dual", personalPath: null, personalExplain: "", adaptiveDone: {}, earDisc: {}, onboardingProfile: null, onboardingDone: false, myWords: [], myWordsPronNext: {}, myLinks: [], vipRequests: [], accountMerge: null, phaseExams: [], mockTests: [], skillDone: {}, writingAttempts: {}, specTutor: {}, mockPending: null, phasePending: null, xpMerge: null, forestMusic: true, freeze: { count: 0, used: [], granted: [] }, push: { enabled: false, time: "20:00", types: { srs: true, path: true, checkin: true }, permission: "default", subscribed: false, serverSynced: false, lastLocalDay: "" } }; }
 function saveState() { try { localStorage.setItem(LS_NEW, JSON.stringify(state)); } catch (e) {} try { if (typeof authState !== "undefined" && authState.user) scheduleSyncPush(); } catch (e2) {} }
 
 /* ---------- BỔ SUNG NỘI DUNG — từ cá nhân nhập tay (v73, Bùi lệnh 08:16 05/11) ----------
@@ -1786,8 +1786,32 @@ function tcTpHardJudge90(list, step, q, ok) {
   saveState();
   return { done: false };
 }
-function tcHardJudge90(step, q, ok) { tcNorm(); var __dsR14 = tcTpHardJudge90(state.tcHard, step, q, ok); if (__dsR14 && __dsR14.done) { try { DaySum_logFixed("tc", step + "::" + q); } catch (e) {} } return __dsR14; } /* v215 (5b) */
-function tpHardJudge90(step, q, ok) { tpNorm(); var __dsR14 = tcTpHardJudge90(state.tpHard, step, q, ok); if (__dsR14 && __dsR14.done) { try { DaySum_logFixed("tp", step + "::" + q); } catch (e) {} } return __dsR14; } /* v215 (5b) */
+/* v266 W6 TC#8: so dem loi da sua xong BEN VUNG cho TC/TP. Truoc day muc
+   tot nghiep xong bi splice khoi tcHard/tpHard nen U12_errorsFixed khong dem
+   lai duoc ("Loi da sua xong" hien "—"). Nay ghi khoa step::q vao
+   state.tcFixedKeys / tpFixedKeys ngay khi tot nghiep (khong xoa khi on lai),
+   nen so dem khong bao gio mat. Backfill 1 lan tu dayLog (errFixed ghi tu
+   v215) cho nguoi da tot nghiep truoc ban nay. */
+function tcTpFixedMark(track, step, q) {
+  try {
+    var k = (track === "tc" ? "tcFixedKeys" : "tpFixedKeys");
+    if (!state[k] || typeof state[k] !== "object") state[k] = {};
+    state[k][step + "::" + q] = true;
+  } catch (e) {}
+}
+function tcTpFixedBackfill(track) {
+  try {
+    var k = (track === "tc" ? "tcFixedKeys" : "tpFixedKeys");
+    if (!state[k] || typeof state[k] !== "object") state[k] = {};
+    var dl = state.dayLog || {};
+    Object.keys(dl).forEach(function (d) {
+      var ef = (dl[d] && dl[d].errFixed) || [];
+      ef.forEach(function (e) { if (e && e.track === track && e.key) state[k][e.key] = true; });
+    });
+  } catch (e) {}
+}
+function tcHardJudge90(step, q, ok) { tcNorm(); var __dsR14 = tcTpHardJudge90(state.tcHard, step, q, ok); if (__dsR14 && __dsR14.done) { tcTpFixedMark("tc", step, q); try { DaySum_logFixed("tc", step + "::" + q); } catch (e) {} saveState(); } return __dsR14; } /* v215 (5b) · v266 W6 TC#8: ghi khoa sua-xong ben vung */
+function tpHardJudge90(step, q, ok) { tpNorm(); var __dsR14 = tcTpHardJudge90(state.tpHard, step, q, ok); if (__dsR14 && __dsR14.done) { tcTpFixedMark("tp", step, q); try { DaySum_logFixed("tp", step + "::" + q); } catch (e) {} saveState(); } return __dsR14; } /* v215 (5b) · v266 W6 TC#8: ghi khoa sua-xong ben vung */
 /* The den han TC/TP: the tu vung da danh dau nac 1-4 va da toi ngay hen.
    Nac 5 la thuoc han, khong con den han. */
 /* v103 P0.2 — NAC NHO TC/TP GOP VAO KHO THE DUNG CHUNG state.cards.
@@ -6373,8 +6397,8 @@ function wireChapterBody(root) {
 }
 function viewRoadmap(app) {
   var done = doneLearnCount(), total = learningSteps().length;
-  /* v96 + v213 A2: Chuong 1 gom 7 buoc mo dau (the tren) + 10 buoc Viet + 1 buoc
-     Phat am 44 am Band 0 (hang Band 0 duoi) = 18 buoc noi dung chuong; "Tien do
+  /* v96 + v213 A2; SUA v266 W1: Chuong 1 gom 7 buoc mo dau (the tren) + 10 buoc Viet + 1 buoc
+     Phat am 44 am + 1 buoc Tu vung "Gia dinh (30 tu)" Band 0 (hang Band 0 duoi) = 19 buoc noi dung chuong; "Tien do
      chang" o stat-strip chi dem 7 buoc mo dau. Luat mo kiem tra (6/7 buoc mo dau)
      giu nguyen o dong gateRow ben duoi. */
   var ch1WSteps = rbGateSteps("Band 0");
@@ -6382,7 +6406,7 @@ function viewRoadmap(app) {
   var ch1TotalAll = total + ch1WSteps.length, ch1DoneAll = done + ch1WDone;
   var html = trackSwitchHTML() + '<h2>Thế giới cấp độ</h2><p class="mut">Bài kiểm tra cuối chương mở khi bạn học xong 80% số bước của chương đó.</p>' + trailHeadHTML("Đi dọc đường mòn, thu nhặt từng bài học — mỗi trạm là một bước học, đi hết đường mòn là hết lộ trình.");
   html += '<div class="row" id="myPathLink"><button class="btn btn-primary" id="mapNextGo">Học tiếp →</button><button class="dimlink" id="myPathGo">Lộ trình cá nhân →</button></div>';
-  html += '<section class="card forest-band-1"><div class="unit-banner"><b>PHẦN 1 · Chương 1: Chào hỏi và 44 âm · CEFR Dưới A1 — ' + ch1DoneAll + '/' + ch1TotalAll + ' bước (7 mở đầu · 10 Viết + 1 Phát âm Band 0)</b></div><div id="roadmapBox"><div class="path-v">';
+  html += '<section class="card forest-band-1"><div class="unit-banner"><b>PHẦN 1 · Chương 1: Chào hỏi và 44 âm · CEFR Dưới A1 — ' + ch1DoneAll + '/' + ch1TotalAll + ' bước (7 mở đầu · 10 Viết + 1 Phát âm + 1 Từ vựng Band 0)</b></div><div id="roadmapBox"><div class="path-v">';
   var clCur = nextLearnStep(); var clCurIdx = clCur ? stepIdx(clCur.id) : -1;
   var mapCur = mapCurStep(); /* v182: buoc hien tai tren ban do (ton trong chang da xep) */
   var gateHTML = "";
@@ -7460,7 +7484,7 @@ function curCefrLine() {
    Một cấp được tính là đủ khi có bài học + kiểm tra cuối cấp + thi thử
    (chuẩn Bùi 29/10: mỗi cấp đủ cả phần học và phần thi). Cấp nào chưa đủ
    thì ghi rõ "Chưa đủ"/"Chưa có bài học", không hiện như đã đủ. */
-var CEFR_KIND_VI = { vocab: "Từ vựng", gram: "Ngữ pháp", listen: "Nghe", read: "Đọc", speak: "Nói", write: "Viết", pron: "Phát âm", hangul: "Hangul", sandhi: "Biến âm", check: "Kiểm tra cuối chặng", mock: "Thi thử" };
+var CEFR_KIND_VI = { vocab: "Từ vựng", gram: "Ngữ pháp", listen: "Nghe", read: "Đọc", speak: "Nói", write: "Viết", pron: "Phát âm", hangul: "Hangul", sandhi: "Biến âm", check: "Kiểm tra cuối chặng", mock: "Thi thử", role: "Nhập vai" };
 function cefrCoverageHTML() {
   var t = (typeof state !== "undefined" && state.track) || "en";
   var head = '<p><b>Độ phủ nội dung theo CEFR — số thật trên web:</b></p><p class="mut">Một cấp được tính là đủ khi có bài học + kiểm tra cuối cấp + thi thử. Số bước đếm trực tiếp từ bài học của web, không ghi tay.</p>';
@@ -8109,14 +8133,18 @@ function U12_pronGraduated() {
   return n;
 }
 /* Lỗi đã sửa xong trong Sổ lỗi sai. EN/ZH: mục còn lưu cờ done.
-   TC/TP: mục tốt nghiệp xong là bị xóa khỏi danh sách (tcTpHardJudge90
-   splice) nên KHÔNG đếm lại được — trả known:false, màn hiện "—" + ghi
-   rõ, tuyệt đối không bịa số. Đây là chỗ thiếu đã ghi vào SPEC. */
+   TC/TP (v266 W6 TC#8): mục tốt nghiệp xong vẫn bị splice khỏi tcHard/
+   tpHard (giữ nguyên cơ chế SRS), nhưng khóa step::q đã ghi vào
+   state.tcFixedKeys / tpFixedKeys ngay khi tốt nghiệp nên đếm lại được —
+   không còn "—". Mục tốt nghiệp trước bản này mà dayLog còn ghi errFixed
+   thì backfill từ dayLog (xem tcTpFixedBackfill). */
 function U12_errorsFixed() {
   var t = U12_track();
   try {
     if (t === "en") { var n = 0; Object.keys(state.hard || {}).forEach(function (k) { if (state.hard[k] && state.hard[k].done) n++; }); return { count: n, known: true }; }
     if (t === "zh") { var n2 = 0; Object.keys(state.zhHard || {}).forEach(function (k) { if (state.zhHard[k] && state.zhHard[k].done) n2++; }); return { count: n2, known: true }; }
+    if (t === "tc") { return { count: Object.keys(state.tcFixedKeys || {}).length, known: true }; }
+    if (t === "tp") { return { count: Object.keys(state.tpFixedKeys || {}).length, known: true }; }
   } catch (e) {}
   return { count: null, known: false };
 }
@@ -8241,8 +8269,8 @@ function U12_chartSVG(mode) {
 }
 /* Huy hiệu: CHỈ ghi nhận, KHÔNG gây áp lực — không bảng xếp hạng, không
    mất huy hiệu, không đếm ngược, không khóa nội dung. Chưa đạt hiện mờ
-   với điều kiện rõ ràng bằng tiếng Việt. fix50 ở TC/TP: unknown (xem
-   U12_errorsFixed — web chưa lưu số lỗi đã sửa xong ở 2 track này). */
+   với điều kiện rõ ràng bằng tiếng Việt. fix50 ở TC/TP: tu v266 W6 TC#8
+   da known (dem tu tcFixedKeys/tpFixedKeys), khong con unknown. */
 function U12_badges() {
   var s = U12_sounds(), ef = U12_errorsFixed(), sc = trackCurrentScope89();
   var gr = U12_goalRun(), st = streakDays(), known = trackKnownCards89();
@@ -8574,10 +8602,12 @@ function mergeGuestIntoAccount(guest, acc) {
   merged.tcDone = Object.assign({}, (guest && guest.tcDone) || {}, (acc && acc.tcDone) || {});
   merged.tcHard = (guest && guest.tcHard) || [];
   ((acc && acc.tcHard) || []).forEach(function (h) { if (!merged.tcHard.some(function (x) { return x.step === h.step && x.q === h.q; })) merged.tcHard.push(h); });
+  merged.tcFixedKeys = Object.assign({}, (guest && guest.tcFixedKeys) || {}, (acc && acc.tcFixedKeys) || {}); /* v266 W6 TC#8 */
   merged.tcMockTests = dedupTcTpMockTests(((guest && guest.tcMockTests) || []).concat((acc && acc.tcMockTests) || []));
   merged.tpDone = Object.assign({}, (guest && guest.tpDone) || {}, (acc && acc.tpDone) || {});
   merged.tpHard = (guest && guest.tpHard) || [];
   ((acc && acc.tpHard) || []).forEach(function (h) { if (!merged.tpHard.some(function (x) { return x.step === h.step && x.q === h.q; })) merged.tpHard.push(h); });
+  merged.tpFixedKeys = Object.assign({}, (guest && guest.tpFixedKeys) || {}, (acc && acc.tpFixedKeys) || {}); /* v266 W6 TC#8 */
   merged.tpMockTests = dedupTcTpMockTests(((guest && guest.tpMockTests) || []).concat((acc && acc.tpMockTests) || []));
   merged.vipRequests = (guest && guest.vipRequests) || [];
   (function () { var seen = {}, out = [];
@@ -10827,7 +10857,15 @@ var PRON_DIAG_SETS = {
     { w: "booking", show: "booking", read: "/ˈbʊkɪŋ/", vi: "đặt chỗ", sym: "ŋ", symVi: "phụ âm cuối /ŋ/ — âm mũi, lưỡi chạm vòm mềm", target: { kind: "ph", sym: "ŋ" } },
     { w: "message", show: "message", read: "/ˈmesɪdʒ/", vi: "tin nhắn", sym: "dʒ", symVi: "âm /dʒ/ — như /tʃ/ nhưng rung dây thanh; chặn hơi rồi xát ra, không bật hơi", target: { kind: "ph", sym: "dʒ" } },
     { w: "fulfill", show: "fulfill", read: "/fʊlˈfɪl/", vi: "thực hiện, đáp ứng", sym: "ʊ", symVi: "nguyên âm ngắn /ʊ/ — môi tròn nhẹ, đọc ngắn", target: { kind: "ph", sym: "ʊ" } },
-    { w: "plan", show: "plan", read: "/plæn/", vi: "kế hoạch", sym: "æ", symVi: "nguyên âm /æ/ — miệng mở rộng, âm trầm", target: { kind: "ph", sym: "æ" } }
+    { w: "plan", show: "plan", read: "/plæn/", vi: "kế hoạch", sym: "æ", symVi: "nguyên âm /æ/ — miệng mở rộng, âm trầm", target: { kind: "ph", sym: "æ" } },
+    { w: "channel", show: "channel", read: "/ˈtʃænəl/", vi: "kênh (truyền hình)", sym: "tʃ", symVi: "âm /tʃ/ — chặn hơi như /t/ rồi xát ra như /ʃ/; môi hơi chu", target: { kind: "ph", sym: "tʃ" } },
+    { w: "available", show: "available", read: "/əˈveɪləbl/", vi: "có sẵn, rảnh", sym: "v", symVi: "âm /v/ — răng trên chạm môi dưới, rung dây thanh", target: { kind: "ph", sym: "v" } },
+    { w: "report", show: "report", read: "/rɪˈpɔːt/", vi: "báo cáo, thông báo (một vấn đề, sự cố)", sym: "r", symVi: "âm /r/ — đầu lưỡi cong lên, không chạm vòm, không rung lưỡi", target: { kind: "ph", sym: "r" } },
+    { w: "welcome", show: "welcome", read: "/ˈwelkəm/", vi: "được chào đón, được phép", sym: "w", symVi: "âm /w/ — môi tròn lại rồi mở ra nhanh, như “u” ngắn", target: { kind: "ph", sym: "w" } },
+    { w: "service", show: "service", read: "/ˈsɜːvɪs/", vi: "dịch vụ", sym: "ɜ:", symVi: "nguyên âm dài /ɜ:/ — miệng mở vừa, âm kéo dài", target: { kind: "ph", sym: "ɜ:" } },
+    { w: "place", show: "place", read: "/pleɪs/", vi: "đặt (đơn hàng, cuộc gọi)", sym: "eɪ", symVi: "nguyên âm đôi /eɪ/ — trượt từ /e/ sang /ɪ/", target: { kind: "ph", sym: "eɪ" } },
+    { w: "focus", show: "focus", read: "/ˈfəʊkəs/", vi: "tập trung vào", sym: "əʊ", symVi: "nguyên âm đôi /əʊ/ — trượt từ /ə/ sang /ʊ/, môi tròn dần", target: { kind: "ph", sym: "əʊ" } },
+    { w: "client", show: "client", read: "/ˈklaɪənt/", vi: "khách hàng", sym: "aɪ", symVi: "nguyên âm đôi /aɪ/ — trượt từ /a/ sang /ɪ/, miệng mở rộng rồi khép", target: { kind: "ph", sym: "aɪ" } }
   ],
   zh: [
     { w: "妈", show: "妈", read: "mā · thanh 1", vi: "mẹ", sym: "thanh 1", symVi: "thanh 1 — đọc cao và đều", target: { kind: "zhPron", sym: "thanh 1" } },
@@ -10840,8 +10878,8 @@ var PRON_DIAG_SETS = {
     { w: "师", show: "师", read: "shī", vi: "thầy", sym: "sh", symVi: "thanh mẫu sh — quặt lưỡi", target: { kind: "zhPron", sym: "sh" } },
     { w: "绿", show: "绿", read: "lǜ", vi: "xanh lá", sym: "ü", symVi: "vận mẫu ü — môi tròn, lưỡi đưa ra trước", target: { kind: "zhPron", sym: "ü" } },
     { w: "人", show: "人", read: "rén", vi: "người", sym: "r", symVi: "thanh mẫu r — quặt lưỡi, dây thanh rung", target: { kind: "zhPron", sym: "r" } },
-    { w: "你好", show: "你好", read: "nǐ hǎo · đọc ní hǎo", vi: "xin chào", sym: "biến điệu 3+3", symVi: "biến điệu 3+3 — hai thanh 3 liền nhau, thanh đầu đọc thành thanh 2", target: { kind: "zhPron", sym: "biến điệu 3+3" } },
-    { w: "不会", show: "不会", read: "bù huì · đọc bú huì", vi: "không biết / không thể", sym: "biến điệu 不", symVi: "biến điệu 不 — 不 trước thanh 4 đọc thành thanh 2", target: { kind: "zhPron", sym: "biến điệu 不" } }
+    { w: "你好", show: "你好", read: "nǐ hǎo · đọc ní hǎo", vi: "xin chào", sym: "biến điệu 3+3", symVi: "biến điệu 3+3 — hai thanh 3 liền nhau, thanh đầu đọc thành thanh 2", target: { kind: "zhPh", idx: 4 } /* v266 W2: đích cũ zhPron/sym biến điệu không có trong bản đồ âm nên nút Học ngay chỉ mở bản đồ chung — nay vào thẳng bước Pinyin sandhi33 */ },
+    { w: "不会", show: "不会", read: "bù huì · đọc bú huì", vi: "không biết / không thể", sym: "biến điệu 不", symVi: "biến điệu 不 — 不 trước thanh 4 đọc thành thanh 2", target: { kind: "zhPh", idx: 5 } /* v266 W2: như trên — vào thẳng bước Pinyin sandhiBu */ }
   ],
   tp: [
     { w: "가", show: "가", read: "ga", vi: "âm ㄱ chùng — đọc nhẹ như “g”", sym: "ㄱ chùng", symVi: "phụ âm ㄱ chùng — đầu âm tiết đọc nhẹ như “g”", target: { kind: "tpPron", sym: "ㄱ" } },
@@ -10987,34 +11025,34 @@ function zhToneName(t) { return t === 0 ? "thanh nhẹ" : "thanh " + t; }
 /* --- ban do am ZH: 5 thanh + 21 thanh mau + 36 van mau (theo GTC HSK; v135: 33, v137 (M5): +üe/üan/ün).
    Vi du la tu that thuong dung; cap phan biet la tu that chi khac o am dang hoc. --- */
 var ZH_PRON_TONES = [
-  { sym: "thanh 1", group: "tone", tone: 1, han: "妈", py: "mā", vi: "mẹ", pair: "thanh 3", pairHan: "马", pairPy: "mǎ", pairVi: "ngựa", desc: "Thanh 1 — đọc cao và đều, giữ nguyên một nốt cao.", vid: "SxFKhmDYKpA", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "thanh 2", group: "tone", tone: 2, han: "麻", py: "má", vi: "tê, gai", pair: "thanh 4", pairHan: "骂", pairPy: "mà", pairVi: "mắng", desc: "Thanh 2 — đọc đi lên, như đang hỏi “hả?”.", vid: "SxFKhmDYKpA", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "thanh 3", group: "tone", tone: 3, han: "马", py: "mǎ", vi: "ngựa", pair: "thanh 4", pairHan: "骂", pairPy: "mà", pairVi: "mắng", desc: "Thanh 3 — đọc xuống rồi lên, như võng xuống rồi hất lên. Trong lời nói liền, thanh 3 trước thanh khác thường chỉ xuống rồi dừng (không lên lại) — thanh 3 nửa; riêng hai thanh 3 đi liền thì thanh đầu đọc thành thanh 2 (đã dạy riêng).", vid: "SxFKhmDYKpA", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "thanh 4", group: "tone", tone: 4, han: "骂", py: "mà", vi: "mắng", pair: "thanh 1", pairHan: "妈", pairPy: "mā", pairVi: "mẹ", desc: "Thanh 4 — đọc đi xuống, dứt khoát như quát.", vid: "SxFKhmDYKpA", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "thanh nhẹ", group: "tone", tone: 0, han: "吗", py: "ma", vi: "trợ từ hỏi", pair: "thanh 1", pairHan: "妈", pairPy: "mā", pairVi: "mẹ", desc: "Thanh nhẹ — đọc ngắn và lướt, không nhấn.", vid: "SxFKhmDYKpA", vch: "Anfa - Tiếng Trung cho người bắt đầu" }
+  { sym: "thanh 1", group: "tone", tone: 1, han: "妈", py: "mā", vi: "mẹ", pair: "thanh 3", pairHan: "马", pairPy: "mǎ", pairVi: "ngựa", desc: "Thanh 1 — đọc cao và đều, giữ nguyên một nốt cao.", vid: "q_d3WrOdpI8", vch: "Weiwei Chinese 炜炜中文", seg: [76, 141] },
+  { sym: "thanh 2", group: "tone", tone: 2, han: "麻", py: "má", vi: "tê, gai", pair: "thanh 4", pairHan: "骂", pairPy: "mà", pairVi: "mắng", desc: "Thanh 2 — đọc đi lên, như đang hỏi “hả?”.", vid: "q_d3WrOdpI8", vch: "Weiwei Chinese 炜炜中文", seg: [141, 196] },
+  { sym: "thanh 3", group: "tone", tone: 3, han: "马", py: "mǎ", vi: "ngựa", pair: "thanh 4", pairHan: "骂", pairPy: "mà", pairVi: "mắng", desc: "Thanh 3 — đọc xuống rồi lên, như võng xuống rồi hất lên. Trong lời nói liền, thanh 3 trước thanh khác thường chỉ xuống rồi dừng (không lên lại) — thanh 3 nửa; riêng hai thanh 3 đi liền thì thanh đầu đọc thành thanh 2 (đã dạy riêng).", vid: "q_d3WrOdpI8", vch: "Weiwei Chinese 炜炜中文", seg: [196, 329] },
+  { sym: "thanh 4", group: "tone", tone: 4, han: "骂", py: "mà", vi: "mắng", pair: "thanh 1", pairHan: "妈", pairPy: "mā", pairVi: "mẹ", desc: "Thanh 4 — đọc đi xuống, dứt khoát như quát.", vid: "q_d3WrOdpI8", vch: "Weiwei Chinese 炜炜中文", seg: [329, 379] },
+  { sym: "thanh nhẹ", group: "tone", tone: 0, han: "吗", py: "ma", vi: "trợ từ hỏi", pair: "thanh 1", pairHan: "妈", pairPy: "mā", pairVi: "mẹ", desc: "Thanh nhẹ — đọc ngắn và lướt, không nhấn.", vid: "Xc8lCjh0WDQ", vch: "Weiwei Chinese 炜炜中文", seg: [54, 296] }
 ];
 var ZH_PRON_INITIALS = [
-  { sym: "b", group: "init", han: "爸", py: "bà", vi: "bố", pair: "p", pairHan: "怕", pairPy: "pà", pairVi: "sợ", desc: "Thanh mẫu b — môi mím rồi bật nhẹ, không bật hơi.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "p", group: "init", han: "怕", py: "pà", vi: "sợ", pair: "b", pairHan: "爸", pairPy: "bà", pairVi: "bố", desc: "Thanh mẫu p — bật hơi mạnh ra ngoài.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "m", group: "init", han: "马", py: "mǎ", vi: "ngựa", pair: "n", pairHan: "哪", pairPy: "nǎ", pairVi: "nào, đâu", desc: "Thanh mẫu m — môi mím, hơi ra bằng mũi.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "f", group: "init", han: "饭", py: "fàn", vi: "cơm", pair: "h", pairHan: "汉", pairPy: "hàn", pairVi: "người Hán", desc: "Thanh mẫu f — răng trên chạm môi dưới, hơi thổi ra.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "d", group: "init", han: "大", py: "dà", vi: "lớn", pair: "t", pairHan: "踏", pairPy: "tà", pairVi: "giẫm, bước lên", desc: "Thanh mẫu d — đầu lưỡi chạm lợi trên, không bật hơi.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "t", group: "init", han: "踏", py: "tà", vi: "giẫm, bước lên", pair: "d", pairHan: "大", pairPy: "dà", pairVi: "lớn", desc: "Thanh mẫu t — bật hơi mạnh.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "n", group: "init", han: "你", py: "nǐ", vi: "bạn", pair: "l", pairHan: "里", pairPy: "lǐ", pairVi: "bên trong", desc: "Thanh mẫu n — đầu lưỡi chạm lợi trên, hơi ra bằng mũi.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "l", group: "init", han: "里", py: "lǐ", vi: "bên trong", pair: "n", pairHan: "你", pairPy: "nǐ", pairVi: "bạn", desc: "Thanh mẫu l — đầu lưỡi chạm lợi trên, hơi thoát hai bên lưỡi.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "g", group: "init", han: "干", py: "gàn", vi: "khô", pair: "k", pairHan: "看", pairPy: "kàn", pairVi: "nhìn", desc: "Thanh mẫu g — cuống lưỡi nâng lên, không bật hơi.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "k", group: "init", han: "看", py: "kàn", vi: "nhìn", pair: "g", pairHan: "干", pairPy: "gàn", pairVi: "khô", desc: "Thanh mẫu k — bật hơi mạnh.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "h", group: "init", han: "汉", py: "hàn", vi: "người Hán", pair: "f", pairHan: "饭", pairPy: "fàn", pairVi: "cơm", desc: "Thanh mẫu h — hơi thở ra từ cổ họng.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "j", group: "init", han: "鸡", py: "jī", vi: "gà", pair: "q", pairHan: "七", pairPy: "qī", pairVi: "bảy", desc: "Thanh mẫu j [tɕ] — mặt lưỡi nâng lên gần vòm cứng, bật ra thành âm tắc-xát, không bật hơi.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "q", group: "init", han: "七", py: "qī", vi: "bảy", pair: "j", pairHan: "鸡", pairPy: "jī", pairVi: "gà", desc: "Thanh mẫu q [tɕʰ] — mặt lưỡi nâng lên gần vòm cứng, bật ra thành âm tắc-xát, bật hơi mạnh.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "x", group: "init", han: "细", py: "xì", vi: "nhỏ, tỉ mỉ", pair: "sh", pairHan: "是", pairPy: "shì", pairVi: "là", desc: "Thanh mẫu x [ɕ] — mặt lưỡi nâng lên gần vòm cứng, hơi xì qua khe hẹp.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "zh", group: "init", han: "中", py: "zhōng", vi: "giữa", pair: "ch", pairHan: "充", pairPy: "chōng", pairVi: "đổ đầy", desc: "Thanh mẫu zh — đầu lưỡi cuộn lên, không bật hơi.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "ch", group: "init", han: "充", py: "chōng", vi: "đổ đầy", pair: "zh", pairHan: "中", pairPy: "zhōng", pairVi: "giữa", desc: "Thanh mẫu ch — đầu lưỡi cuộn lên, bật hơi mạnh.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "sh", group: "init", han: "是", py: "shì", vi: "là", pair: "r", pairHan: "日", pairPy: "rì", pairVi: "ngày", desc: "Thanh mẫu sh — đầu lưỡi cuộn lên, hơi thoát nhẹ.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "r", group: "init", han: "日", py: "rì", vi: "ngày", pair: "sh", pairHan: "是", pairPy: "shì", pairVi: "là", desc: "Thanh mẫu r — đầu lưỡi cuộn lên, hơi ma sát nhẹ, dây thanh rung.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "z", group: "init", han: "在", py: "zài", vi: "ở", pair: "c", pairHan: "菜", pairPy: "cài", pairVi: "rau", desc: "Thanh mẫu z — đầu lưỡi chạm răng, không bật hơi.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "c", group: "init", han: "菜", py: "cài", vi: "rau", pair: "z", pairHan: "在", pairPy: "zài", pairVi: "ở", desc: "Thanh mẫu c [tsʰ] — đầu lưỡi chạm chân răng trên, bật ra thành âm tắc-xát, bật hơi mạnh.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "s", group: "init", han: "三", py: "sān", vi: "ba", pair: "sh", pairHan: "山", pairPy: "shān", pairVi: "núi", desc: "Thanh mẫu s — đầu lưỡi đưa gần răng trên nhưng không chạm, hơi xì qua khe hẹp.", vid: "nHIFhBC3jDc", vch: "Anfa - Tiếng Trung cho người bắt đầu" }
+  { sym: "b", group: "init", han: "爸", py: "bà", vi: "bố", pair: "p", pairHan: "怕", pairPy: "pà", pairVi: "sợ", desc: "Thanh mẫu b — môi mím rồi bật nhẹ, không bật hơi.", vid: "HniPp5Al3Ys", vch: "Weiwei Chinese 炜炜中文", seg: [46, 67] },
+  { sym: "p", group: "init", han: "怕", py: "pà", vi: "sợ", pair: "b", pairHan: "爸", pairPy: "bà", pairVi: "bố", desc: "Thanh mẫu p — bật hơi mạnh ra ngoài.", vid: "HniPp5Al3Ys", vch: "Weiwei Chinese 炜炜中文", seg: [67, 119] },
+  { sym: "m", group: "init", han: "马", py: "mǎ", vi: "ngựa", pair: "n", pairHan: "哪", pairPy: "nǎ", pairVi: "nào, đâu", desc: "Thanh mẫu m — môi mím, hơi ra bằng mũi.", vid: "HniPp5Al3Ys", vch: "Weiwei Chinese 炜炜中文", seg: [119, 131] },
+  { sym: "f", group: "init", han: "饭", py: "fàn", vi: "cơm", pair: "h", pairHan: "汉", pairPy: "hàn", pairVi: "người Hán", desc: "Thanh mẫu f — răng trên chạm môi dưới, hơi thổi ra.", vid: "HniPp5Al3Ys", vch: "Weiwei Chinese 炜炜中文", seg: [131, 186] },
+  { sym: "d", group: "init", han: "大", py: "dà", vi: "lớn", pair: "t", pairHan: "踏", pairPy: "tà", pairVi: "giẫm, bước lên", desc: "Thanh mẫu d — đầu lưỡi chạm lợi trên, không bật hơi.", vid: "vOWBeYhpPT0", vch: "Weiwei Chinese 炜炜中文", seg: [37, 63] },
+  { sym: "t", group: "init", han: "踏", py: "tà", vi: "giẫm, bước lên", pair: "d", pairHan: "大", pairPy: "dà", pairVi: "lớn", desc: "Thanh mẫu t — bật hơi mạnh.", vid: "vOWBeYhpPT0", vch: "Weiwei Chinese 炜炜中文", seg: [63, 104] },
+  { sym: "n", group: "init", han: "你", py: "nǐ", vi: "bạn", pair: "l", pairHan: "里", pairPy: "lǐ", pairVi: "bên trong", desc: "Thanh mẫu n — đầu lưỡi chạm lợi trên, hơi ra bằng mũi.", vid: "vOWBeYhpPT0", vch: "Weiwei Chinese 炜炜中文", seg: [104, 132] },
+  { sym: "l", group: "init", han: "里", py: "lǐ", vi: "bên trong", pair: "n", pairHan: "你", pairPy: "nǐ", pairVi: "bạn", desc: "Thanh mẫu l — đầu lưỡi chạm lợi trên, hơi thoát hai bên lưỡi.", vid: "vOWBeYhpPT0", vch: "Weiwei Chinese 炜炜中文", seg: [132, 155] },
+  { sym: "g", group: "init", han: "干", py: "gàn", vi: "khô", pair: "k", pairHan: "看", pairPy: "kàn", pairVi: "nhìn", desc: "Thanh mẫu g — cuống lưỡi nâng lên, không bật hơi.", vid: "-N6Q1Rb5m2Q", vch: "Weiwei Chinese 炜炜中文", seg: [35, 57] },
+  { sym: "k", group: "init", han: "看", py: "kàn", vi: "nhìn", pair: "g", pairHan: "干", pairPy: "gàn", pairVi: "khô", desc: "Thanh mẫu k — bật hơi mạnh.", vid: "-N6Q1Rb5m2Q", vch: "Weiwei Chinese 炜炜中文", seg: [57, 87] },
+  { sym: "h", group: "init", han: "汉", py: "hàn", vi: "người Hán", pair: "f", pairHan: "饭", pairPy: "fàn", pairVi: "cơm", desc: "Thanh mẫu h — hơi thở ra từ cổ họng.", vid: "-N6Q1Rb5m2Q", vch: "Weiwei Chinese 炜炜中文", seg: [87, 165] },
+  { sym: "j", group: "init", han: "鸡", py: "jī", vi: "gà", pair: "q", pairHan: "七", pairPy: "qī", pairVi: "bảy", desc: "Thanh mẫu j [tɕ] — mặt lưỡi nâng lên gần vòm cứng, bật ra thành âm tắc-xát, không bật hơi.", vid: "m4i2XSvdWyw", vch: "Weiwei Chinese 炜炜中文", seg: [33, 103] },
+  { sym: "q", group: "init", han: "七", py: "qī", vi: "bảy", pair: "j", pairHan: "鸡", pairPy: "jī", pairVi: "gà", desc: "Thanh mẫu q [tɕʰ] — mặt lưỡi nâng lên gần vòm cứng, bật ra thành âm tắc-xát, bật hơi mạnh.", vid: "m4i2XSvdWyw", vch: "Weiwei Chinese 炜炜中文", seg: [103, 206] },
+  { sym: "x", group: "init", han: "细", py: "xì", vi: "nhỏ, tỉ mỉ", pair: "sh", pairHan: "是", pairPy: "shì", pairVi: "là", desc: "Thanh mẫu x [ɕ] — mặt lưỡi nâng lên gần vòm cứng, hơi xì qua khe hẹp.", vid: "m4i2XSvdWyw", vch: "Weiwei Chinese 炜炜中文", seg: [206, 231] },
+  { sym: "zh", group: "init", han: "中", py: "zhōng", vi: "giữa", pair: "ch", pairHan: "充", pairPy: "chōng", pairVi: "đổ đầy", desc: "Thanh mẫu zh — đầu lưỡi cuộn lên, không bật hơi.", vid: "nbAAZBcUS-w", vch: "Weiwei Chinese 炜炜中文", seg: [32, 76] },
+  { sym: "ch", group: "init", han: "充", py: "chōng", vi: "đổ đầy", pair: "zh", pairHan: "中", pairPy: "zhōng", pairVi: "giữa", desc: "Thanh mẫu ch — đầu lưỡi cuộn lên, bật hơi mạnh.", vid: "nbAAZBcUS-w", vch: "Weiwei Chinese 炜炜中文", seg: [76, 98] },
+  { sym: "sh", group: "init", han: "是", py: "shì", vi: "là", pair: "r", pairHan: "日", pairPy: "rì", pairVi: "ngày", desc: "Thanh mẫu sh — đầu lưỡi cuộn lên, hơi thoát nhẹ.", vid: "nbAAZBcUS-w", vch: "Weiwei Chinese 炜炜中文", seg: [98, 118] },
+  { sym: "r", group: "init", han: "日", py: "rì", vi: "ngày", pair: "sh", pairHan: "是", pairPy: "shì", pairVi: "là", desc: "Thanh mẫu r — đầu lưỡi cuộn lên, hơi ma sát nhẹ, dây thanh rung.", vid: "nbAAZBcUS-w", vch: "Weiwei Chinese 炜炜中文", seg: [118, 150] },
+  { sym: "z", group: "init", han: "在", py: "zài", vi: "ở", pair: "c", pairHan: "菜", pairPy: "cài", pairVi: "rau", desc: "Thanh mẫu z — đầu lưỡi chạm răng, không bật hơi.", vid: "8IxbS_WhP5U", vch: "Weiwei Chinese 炜炜中文", seg: [33, 113] },
+  { sym: "c", group: "init", han: "菜", py: "cài", vi: "rau", pair: "z", pairHan: "在", pairPy: "zài", pairVi: "ở", desc: "Thanh mẫu c [tsʰ] — đầu lưỡi chạm chân răng trên, bật ra thành âm tắc-xát, bật hơi mạnh.", vid: "8IxbS_WhP5U", vch: "Weiwei Chinese 炜炜中文", seg: [113, 207] },
+  { sym: "s", group: "init", han: "三", py: "sān", vi: "ba", pair: "sh", pairHan: "山", pairPy: "shān", pairVi: "núi", desc: "Thanh mẫu s — đầu lưỡi đưa gần răng trên nhưng không chạm, hơi xì qua khe hẹp.", vid: "8IxbS_WhP5U", vch: "Weiwei Chinese 炜炜中文", seg: [207, 236] }
 ];
 var ZH_PRON_FINALS = [
   { sym: "a", group: "fin", han: "大", py: "dà", vi: "lớn", pair: "an", pairHan: "蛋", pairPy: "dàn", pairVi: "trứng", desc: "Vận mẫu a — miệng mở rộng.", vid: "a_Jp8WX_rG0", vch: "Weiwei Chinese 炜炜中文", seg: [224, 248] },
@@ -11023,39 +11061,39 @@ var ZH_PRON_FINALS = [
   { sym: "i", group: "fin", han: "里", py: "lǐ", vi: "bên trong", pair: "ü", pairHan: "旅", pairPy: "lǚ", pairVi: "du lịch", desc: "Vận mẫu i — miệng cười nhẹ, lưỡi nâng cao.", vid: "a_Jp8WX_rG0", vch: "Weiwei Chinese 炜炜中文", seg: [353, 398] },
   { sym: "u", group: "fin", han: "不", py: "bù", vi: "không", pair: "ai", pairHan: "拜", pairPy: "bài", pairVi: "bái lạy", desc: "Vận mẫu u — môi chu lại như huýt sáo.", vid: "a_Jp8WX_rG0", vch: "Weiwei Chinese 炜炜中文", seg: [398, 437] },
   { sym: "ü", group: "fin", han: "旅", py: "lǚ", vi: "du lịch", pair: "i", pairHan: "里", pairPy: "lǐ", pairVi: "bên trong", desc: "Vận mẫu ü — môi chu như u, lưỡi như i.", vid: "a_Jp8WX_rG0", vch: "Weiwei Chinese 炜炜中文", seg: [437, 572] },
-  { sym: "ai", group: "fin", han: "拜", py: "bài", vi: "bái lạy", pair: "ei", pairHan: "背", pairPy: "bèi", pairVi: "lưng; cõng", desc: "Vận mẫu ai — miệng mở rộng rồi khép dần.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "ei", group: "fin", han: "美", py: "měi", vi: "đẹp", pair: "ai", pairHan: "买", pairPy: "mǎi", pairVi: "mua", desc: "Vận mẫu ei — miệng mở vừa rồi khép dần.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "ao", group: "fin", han: "高", py: "gāo", vi: "cao", pair: "ou", pairHan: "勾", pairPy: "gōu", pairVi: "móc, câu", desc: "Vận mẫu ao — miệng mở rộng rồi tròn lại.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "ou", group: "fin", han: "勾", py: "gōu", vi: "móc, câu", pair: "ao", pairHan: "高", pairPy: "gāo", pairVi: "cao", desc: "Vận mẫu ou — môi tròn rồi khép dần.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "an", group: "fin", han: "班", py: "bān", vi: "lớp", pair: "ang", pairHan: "帮", pairPy: "bāng", pairVi: "giúp", desc: "Vận mẫu an — kết thúc bằng n, đầu lưỡi chạm lợi.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "en", group: "fin", han: "奔", py: "bēn", vi: "chạy nhanh", pair: "eng", pairHan: "崩", pairPy: "bēng", pairVi: "sụp đổ", desc: "Vận mẫu en — kết thúc bằng n, âm ngắn.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "ang", group: "fin", han: "帮", py: "bāng", vi: "giúp", pair: "an", pairHan: "班", pairPy: "bān", pairVi: "lớp", desc: "Vận mẫu ang — kết thúc bằng ng, âm vang ở mũi sau.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "eng", group: "fin", han: "崩", py: "bēng", vi: "sụp đổ", pair: "en", pairHan: "奔", pairPy: "bēn", pairVi: "chạy nhanh", desc: "Vận mẫu eng — kết thúc bằng ng, âm vang ở mũi sau.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
+  { sym: "ai", group: "fin", han: "拜", py: "bài", vi: "bái lạy", pair: "ei", pairHan: "背", pairPy: "bèi", pairVi: "lưng; cõng", desc: "Vận mẫu ai — miệng mở rộng rồi khép dần.", vid: "oOEyuoWyQX8", vch: "Weiwei Chinese 炜炜中文", seg: [41, 66] },
+  { sym: "ei", group: "fin", han: "美", py: "měi", vi: "đẹp", pair: "ai", pairHan: "买", pairPy: "mǎi", pairVi: "mua", desc: "Vận mẫu ei — miệng mở vừa rồi khép dần.", vid: "oOEyuoWyQX8", vch: "Weiwei Chinese 炜炜中文", seg: [156, 165] },
+  { sym: "ao", group: "fin", han: "高", py: "gāo", vi: "cao", pair: "ou", pairHan: "勾", pairPy: "gōu", pairVi: "móc, câu", desc: "Vận mẫu ao — miệng mở rộng rồi tròn lại.", vid: "oOEyuoWyQX8", vch: "Weiwei Chinese 炜炜中文", seg: [66, 90] },
+  { sym: "ou", group: "fin", han: "勾", py: "gōu", vi: "móc, câu", pair: "ao", pairHan: "高", pairPy: "gāo", pairVi: "cao", desc: "Vận mẫu ou — môi tròn rồi khép dần.", vid: "oOEyuoWyQX8", vch: "Weiwei Chinese 炜炜中文", seg: [202, 217] },
+  { sym: "an", group: "fin", han: "班", py: "bān", vi: "lớp", pair: "ang", pairHan: "帮", pairPy: "bāng", pairVi: "giúp", desc: "Vận mẫu an — kết thúc bằng n, đầu lưỡi chạm lợi.", vid: "oOEyuoWyQX8", vch: "Weiwei Chinese 炜炜中文", seg: [90, 120] },
+  { sym: "en", group: "fin", han: "奔", py: "bēn", vi: "chạy nhanh", pair: "eng", pairHan: "崩", pairPy: "bēng", pairVi: "sụp đổ", desc: "Vận mẫu en — kết thúc bằng n, âm ngắn.", vid: "oOEyuoWyQX8", vch: "Weiwei Chinese 炜炜中文", seg: [165, 184] },
+  { sym: "ang", group: "fin", han: "帮", py: "bāng", vi: "giúp", pair: "an", pairHan: "班", pairPy: "bān", pairVi: "lớp", desc: "Vận mẫu ang — kết thúc bằng ng, âm vang ở mũi sau.", vid: "oOEyuoWyQX8", vch: "Weiwei Chinese 炜炜中文", seg: [120, 156] },
+  { sym: "eng", group: "fin", han: "崩", py: "bēng", vi: "sụp đổ", pair: "en", pairHan: "奔", pairPy: "bēn", pairVi: "chạy nhanh", desc: "Vận mẫu eng — kết thúc bằng ng, âm vang ở mũi sau.", vid: "oOEyuoWyQX8", vch: "Weiwei Chinese 炜炜中文", seg: [184, 202] },
   /* v135 (M4): bo sung 19 van mau con thieu — moi muc nhu 14 muc cu: chu Han that
      (tu HSK1/thuong dung) + pinyin + nghia Viet + cap de nham + 1 dong huong dan. */
-  { sym: "ia", group: "fin", han: "家", py: "jiā", vi: "nhà", pair: "iao", pairHan: "交", pairPy: "jiāo", pairVi: "giao, đưa", desc: "Vận mẫu ia — đọc i rồi trượt nhanh sang a, miệng mở rộng dần.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "ie", group: "fin", han: "姐", py: "jiě", vi: "chị gái", pair: "ia", pairHan: "假", pairPy: "jiǎ", pairVi: "giả", desc: "Vận mẫu ie — đọc i rồi trượt sang e, miệng mở vừa.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
+  { sym: "ia", group: "fin", han: "家", py: "jiā", vi: "nhà", pair: "iao", pairHan: "交", pairPy: "jiāo", pairVi: "giao, đưa", desc: "Vận mẫu ia — đọc i rồi trượt nhanh sang a, miệng mở rộng dần.", vid: "TOu1ASGWah4", vch: "Weiwei Chinese 炜炜中文", seg: [60, 100] },
+  { sym: "ie", group: "fin", han: "姐", py: "jiě", vi: "chị gái", pair: "ia", pairHan: "假", pairPy: "jiǎ", pairVi: "giả", desc: "Vận mẫu ie — đọc i rồi trượt sang e, miệng mở vừa.", vid: "TOu1ASGWah4", vch: "Weiwei Chinese 炜炜中文", seg: [245, 273] },
   /* v137 (M5): bo sung 3 van mau chuan con thieu (üe/üan/ün) — he chuan 36 van. */
-  { sym: "üe", group: "fin", han: "学", py: "xué", vi: "học", pair: "ie", pairHan: "鞋", pairPy: "xié", pairVi: "giày", desc: "Vận mẫu üe — môi chu như u, lưỡi như i rồi trượt sang e. Chỉ đi sau j, q, x, y (viết gọn thành ue: xué).", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "iao", group: "fin", han: "交", py: "jiāo", vi: "giao, đưa", pair: "ia", pairHan: "家", pairPy: "jiā", pairVi: "nhà", desc: "Vận mẫu iao — trượt từ i qua a rồi khép về o, đọc liền một hơi.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "iu", group: "fin", han: "九", py: "jiǔ", vi: "chín (số 9)", pair: "i", pairHan: "挤", pairPy: "jǐ", pairVi: "chen chúc", desc: "Vận mẫu iu — đọc i rồi khép về u, môi tròn dần. Đừng nhầm với ui (u rồi i).", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "ian", group: "fin", han: "剪", py: "jiǎn", vi: "cắt", pair: "in", pairHan: "紧", pairPy: "jǐn", pairVi: "chặt", desc: "Vận mẫu ian — đọc i rồi sang a, kết thúc bằng n, đầu lưỡi chạm lợi.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "in", group: "fin", han: "紧", py: "jǐn", vi: "chặt", pair: "ian", pairHan: "剪", pairPy: "jiǎn", pairVi: "cắt", desc: "Vận mẫu in — đọc i rồi kết thúc bằng n, âm ngắn, đầu lưỡi chạm lợi.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "iang", group: "fin", han: "两", py: "liǎng", vi: "hai", pair: "ian", pairHan: "脸", pairPy: "liǎn", pairVi: "mặt", desc: "Vận mẫu iang — đọc i rồi sang a, kết thúc bằng ng, âm vang mũi sâu.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "ing", group: "fin", han: "星", py: "xīng", vi: "ngôi sao", pair: "in", pairHan: "心", pairPy: "xīn", pairVi: "tim, lòng", desc: "Vận mẫu ing — đọc i rồi kết thúc bằng ng, âm vang mũi sâu, lưỡi nâng cao.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "iong", group: "fin", han: "穷", py: "qióng", vi: "nghèo", pair: "iang", pairHan: "强", pairPy: "qiáng", pairVi: "mạnh, khỏe", desc: "Vận mẫu iong — đọc i rồi sang o, kết thúc bằng ng. Chỉ đi sau j, q, x, y.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" }, /* v169 (N28): cap toi thieu that 穷 qióng / 强 qiáng (cung q, cung thanh 2) — giu vi du goc N10; 窘 jiǒng it gap hon */
-  { sym: "ua", group: "fin", han: "瓜", py: "guā", vi: "dưa", pair: "uo", pairHan: "锅", pairPy: "guō", pairVi: "nồi", desc: "Vận mẫu ua — đọc u rồi trượt sang a, miệng mở rộng dần.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "uo", group: "fin", han: "锅", py: "guō", vi: "nồi", pair: "ua", pairHan: "瓜", pairPy: "guā", pairVi: "dưa", desc: "Vận mẫu uo — đọc u rồi trượt sang o, môi tròn dần.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "uai", group: "fin", han: "快", py: "kuài", vi: "nhanh", pair: "ui", pairHan: "愧", pairPy: "kuì", pairVi: "hổ thẹn", desc: "Vận mẫu uai — trượt từ u qua a rồi khép về i, đọc liền một hơi.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "ui", group: "fin", han: "会", py: "huì", vi: "biết, có thể", pair: "u", pairHan: "户", pairPy: "hù", pairVi: "hộ gia đình", desc: "Vận mẫu ui — đọc u rồi khép về i. Đừng nhầm với iu (i rồi u).", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "uan", group: "fin", han: "短", py: "duǎn", vi: "ngắn", pair: "an", pairHan: "胆", pairPy: "dǎn", pairVi: "gan, mật", desc: "Vận mẫu uan — đọc u rồi sang a, kết thúc bằng n.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "üan", group: "fin", han: "愿", py: "yuàn", vi: "nguyện, mong muốn", pair: "ian", pairHan: "宴", pairPy: "yàn", pairVi: "tiệc", desc: "Vận mẫu üan — môi chu như u rồi trượt sang a, kết thúc bằng n. Chỉ đi sau j, q, x, y (viết gọn thành uan: yuán). Đừng nhầm với uan (u thật) như 短 duǎn.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "un", group: "fin", han: "温", py: "wēn", vi: "ấm", pair: "uan", pairHan: "弯", pairPy: "wān", pairVi: "cong", desc: "Vận mẫu un — đọc u rồi kết thúc bằng n, âm ngắn.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "ün", group: "fin", han: "运", py: "yùn", vi: "vận chuyển; vận may", pair: "in", pairHan: "印", pairPy: "yìn", pairVi: "in, dấu", desc: "Vận mẫu ün — môi chu như u, lưỡi như i rồi kết thúc bằng n. Chỉ đi sau j, q, x, y (viết gọn thành un: yùn).", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "uang", group: "fin", han: "黄", py: "huáng", vi: "vàng", pair: "uan", pairHan: "还", pairPy: "huán", pairVi: "trả lại", desc: "Vận mẫu uang — đọc u rồi sang a, kết thúc bằng ng, âm vang mũi sâu.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
-  { sym: "ueng", group: "fin", han: "翁", py: "wēng", vi: "ông lão", pair: "uang", pairHan: "汪", pairPy: "wāng", pairVi: "nước mênh mông", desc: "Vận mẫu ueng — đọc u rồi sang e, kết thúc bằng ng. Hiếm gặp, chủ yếu trong chữ 翁 (ông lão).", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" },
+  { sym: "üe", group: "fin", han: "学", py: "xué", vi: "học", pair: "ie", pairHan: "鞋", pairPy: "xié", pairVi: "giày", desc: "Vận mẫu üe — môi chu như u, lưỡi như i rồi trượt sang e. Chỉ đi sau j, q, x, y (viết gọn thành ue: xué).", vid: "eKZYrYPMftc", vch: "Weiwei Chinese 炜炜中文", seg: [75, 102] },
+  { sym: "iao", group: "fin", han: "交", py: "jiāo", vi: "giao, đưa", pair: "ia", pairHan: "家", pairPy: "jiā", pairVi: "nhà", desc: "Vận mẫu iao — trượt từ i qua a rồi khép về o, đọc liền một hơi.", vid: "TOu1ASGWah4", vch: "Weiwei Chinese 炜炜中文", seg: [100, 131] },
+  { sym: "iu", group: "fin", han: "九", py: "jiǔ", vi: "chín (số 9)", pair: "i", pairHan: "挤", pairPy: "jǐ", pairVi: "chen chúc", desc: "Vận mẫu iu — đọc i rồi khép về u, môi tròn dần. Đừng nhầm với ui (u rồi i).", vid: "TOu1ASGWah4", vch: "Weiwei Chinese 炜炜中文", seg: [273, 347] },
+  { sym: "ian", group: "fin", han: "剪", py: "jiǎn", vi: "cắt", pair: "in", pairHan: "紧", pairPy: "jǐn", pairVi: "chặt", desc: "Vận mẫu ian — đọc i rồi sang a, kết thúc bằng n, đầu lưỡi chạm lợi.", vid: "TOu1ASGWah4", vch: "Weiwei Chinese 炜炜中文", seg: [131, 174] },
+  { sym: "in", group: "fin", han: "紧", py: "jǐn", vi: "chặt", pair: "ian", pairHan: "剪", pairPy: "jiǎn", pairVi: "cắt", desc: "Vận mẫu in — đọc i rồi kết thúc bằng n, âm ngắn, đầu lưỡi chạm lợi.", vid: "TOu1ASGWah4", vch: "Weiwei Chinese 炜炜中文", seg: [347, 389] },
+  { sym: "iang", group: "fin", han: "两", py: "liǎng", vi: "hai", pair: "ian", pairHan: "脸", pairPy: "liǎn", pairVi: "mặt", desc: "Vận mẫu iang — đọc i rồi sang a, kết thúc bằng ng, âm vang mũi sâu.", vid: "TOu1ASGWah4", vch: "Weiwei Chinese 炜炜中文", seg: [174, 212] },
+  { sym: "ing", group: "fin", han: "星", py: "xīng", vi: "ngôi sao", pair: "in", pairHan: "心", pairPy: "xīn", pairVi: "tim, lòng", desc: "Vận mẫu ing — đọc i rồi kết thúc bằng ng, âm vang mũi sâu, lưỡi nâng cao.", vid: "TOu1ASGWah4", vch: "Weiwei Chinese 炜炜中文", seg: [389, 428] },
+  { sym: "iong", group: "fin", han: "穷", py: "qióng", vi: "nghèo", pair: "iang", pairHan: "强", pairPy: "qiáng", pairVi: "mạnh, khỏe", desc: "Vận mẫu iong — đọc i rồi sang o, kết thúc bằng ng. Chỉ đi sau j, q, x, y.", vid: "TOu1ASGWah4", vch: "Weiwei Chinese 炜炜中文", seg: [428, 460] }, /* v169 (N28): cap toi thieu that 穷 qióng / 强 qiáng (cung q, cung thanh 2) — giu vi du goc N10; 窘 jiǒng it gap hon */
+  { sym: "ua", group: "fin", han: "瓜", py: "guā", vi: "dưa", pair: "uo", pairHan: "锅", pairPy: "guō", pairVi: "nồi", desc: "Vận mẫu ua — đọc u rồi trượt sang a, miệng mở rộng dần.", vid: "eew8ti0VY2M", vch: "Weiwei Chinese 炜炜中文", seg: [33, 65] },
+  { sym: "uo", group: "fin", han: "锅", py: "guō", vi: "nồi", pair: "ua", pairHan: "瓜", pairPy: "guā", pairVi: "dưa", desc: "Vận mẫu uo — đọc u rồi trượt sang o, môi tròn dần.", vid: "eew8ti0VY2M", vch: "Weiwei Chinese 炜炜中文", seg: [295, 316] },
+  { sym: "uai", group: "fin", han: "快", py: "kuài", vi: "nhanh", pair: "ui", pairHan: "愧", pairPy: "kuì", pairVi: "hổ thẹn", desc: "Vận mẫu uai — trượt từ u qua a rồi khép về i, đọc liền một hơi.", vid: "eew8ti0VY2M", vch: "Weiwei Chinese 炜炜中文", seg: [65, 91] },
+  { sym: "ui", group: "fin", han: "会", py: "huì", vi: "biết, có thể", pair: "u", pairHan: "户", pairPy: "hù", pairVi: "hộ gia đình", desc: "Vận mẫu ui — đọc u rồi khép về i. Đừng nhầm với iu (i rồi u).", vid: "eew8ti0VY2M", vch: "Weiwei Chinese 炜炜中文", seg: [182, 223] },
+  { sym: "uan", group: "fin", han: "短", py: "duǎn", vi: "ngắn", pair: "an", pairHan: "胆", pairPy: "dǎn", pairVi: "gan, mật", desc: "Vận mẫu uan — đọc u rồi sang a, kết thúc bằng n.", vid: "eew8ti0VY2M", vch: "Weiwei Chinese 炜炜中文", seg: [91, 114] },
+  { sym: "üan", group: "fin", han: "愿", py: "yuàn", vi: "nguyện, mong muốn", pair: "ian", pairHan: "宴", pairPy: "yàn", pairVi: "tiệc", desc: "Vận mẫu üan — môi chu như u rồi trượt sang a, kết thúc bằng n. Chỉ đi sau j, q, x, y (viết gọn thành uan: yuán). Đừng nhầm với uan (u thật) như 短 duǎn.", vid: "eKZYrYPMftc", vch: "Weiwei Chinese 炜炜中文", seg: [41, 75] },
+  { sym: "un", group: "fin", han: "温", py: "wēn", vi: "ấm", pair: "uan", pairHan: "弯", pairPy: "wān", pairVi: "cong", desc: "Vận mẫu un — đọc u rồi kết thúc bằng n, âm ngắn.", vid: "eew8ti0VY2M", vch: "Weiwei Chinese 炜炜中文", seg: [223, 268] },
+  { sym: "ün", group: "fin", han: "运", py: "yùn", vi: "vận chuyển; vận may", pair: "in", pairHan: "印", pairPy: "yìn", pairVi: "in, dấu", desc: "Vận mẫu ün — môi chu như u, lưỡi như i rồi kết thúc bằng n. Chỉ đi sau j, q, x, y (viết gọn thành un: yùn).", vid: "eKZYrYPMftc", vch: "Weiwei Chinese 炜炜中文", seg: [102, 136] },
+  { sym: "uang", group: "fin", han: "黄", py: "huáng", vi: "vàng", pair: "uan", pairHan: "还", pairPy: "huán", pairVi: "trả lại", desc: "Vận mẫu uang — đọc u rồi sang a, kết thúc bằng ng, âm vang mũi sâu.", vid: "eew8ti0VY2M", vch: "Weiwei Chinese 炜炜中文", seg: [114, 139] },
+  { sym: "ueng", group: "fin", han: "翁", py: "wēng", vi: "ông lão", pair: "uang", pairHan: "汪", pairPy: "wāng", pairVi: "nước mênh mông", desc: "Vận mẫu ueng — đọc u rồi sang e, kết thúc bằng ng. Hiếm gặp, chủ yếu trong chữ 翁 (ông lão).", vid: "eew8ti0VY2M", vch: "Weiwei Chinese 炜炜中文", seg: [268, 295] },
   { sym: "er", group: "fin", han: "二", py: "èr", vi: "hai (số 2)", pair: "e", pairHan: "饿", pairPy: "è", pairVi: "đói", desc: "Vận mẫu er — đầu lưỡi cuộn lên, âm vang như r cuối, chỉ đứng một mình thành âm tiết.", vid: "a_Jp8WX_rG0", vch: "Weiwei Chinese 炜炜中文", seg: [277, 288] },
-  { sym: "ong", group: "fin", han: "东", py: "dōng", vi: "phía đông", pair: "ang", pairHan: "当", pairPy: "dāng", pairVi: "làm, đảm nhiệm", desc: "Vận mẫu ong — đọc o rồi kết thúc bằng ng, môi tròn, âm vang mũi sâu.", vid: "ij0STnxAffo", vch: "Anfa - Tiếng Trung cho người bắt đầu" }
+  { sym: "ong", group: "fin", han: "东", py: "dōng", vi: "phía đông", pair: "ang", pairHan: "当", pairPy: "dāng", pairVi: "làm, đảm nhiệm", desc: "Vận mẫu ong — đọc o rồi kết thúc bằng ng, môi tròn, âm vang mũi sâu.", vid: "oOEyuoWyQX8", vch: "Weiwei Chinese 炜炜中文", seg: [217, 242] }
 ];
 function zhPronSounds() { return ZH_PRON_INITIALS.concat(ZH_PRON_FINALS, ZH_PRON_TONES); } /* v137 (M5): thu tu dung su pham — thanh mau -> van mau -> thanh dieu */
 function zhPronEntry(sym) {
@@ -11101,7 +11139,7 @@ function tpPronSounds() {
   groups.forEach(function (g, gi) {
     (g.items || []).forEach(function (it) {
       var sym = it.k;
-      var grp = gi === 0 ? "vowel" : (gi === 1 ? "vowel" : (gi === 2 ? "init" : (gi === 3 ? "init" : (sym.indexOf("받침") === 0 ? "batchim" : "composite"))));
+      var gt = (g.title || ""); var grp = gt.indexOf("Nguyên âm") === 0 ? "vowel" : (gt.indexOf("Phụ âm") === 0 ? "init" : (sym.indexOf("받침") === 0 ? "batchim" : "composite")); /* v266 W5: phan loai theo ten nhom (khong theo chi so) — TP_HANGUL doi thu tu: phu am truoc nguyen am doi */
       var e = { sym: sym, group: grp, r: it.r, vi: it.vi, ex: it.ex, exr: it.exr, exv: it.exv, vid: it.vid, vch: it.vch, seg: it.seg }; /* v247: passthrough video riêng từng âm */
       if (grp === "batchim") {
         var fins = [];
@@ -11416,7 +11454,7 @@ function pronStepPillsHTML(track, sym, sub) {
 function renderZhPron(app, l) { renderTrackPron(app, l, "zh"); }
 function renderTpPron(app, l) { renderTrackPron(app, l, "tp"); }
 /* v247: video riêng từng âm ZH/TP ở sub 0 bài âm — nhúng YouTube nocookie.
-   Mỗi âm có vid + vch trong mục âm; seg [start,end] chỉ khi tác giả ghi mốc.
+   Mỗi âm có vid + vch trong mục âm; seg [start,end] lấy từ chapters do tác giả ghi (v266: cả 62 âm đều có seg, toàn bộ video Weiwei dạy bằng tiếng Việt, dạng slide + sơ đồ khẩu hình, không có giáo viên hiện hình nên caption seg không ghi "thấy rõ miệng").
    Caption nói thật: có seg thì "đoạn này chỉ dạy âm…", không seg thì video nhóm. */
 function trackPhSegTime(s) { var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
 function trackPhVideoHTML(e, sym, isZh) {
@@ -11425,7 +11463,7 @@ function trackPhVideoHTML(e, sym, isZh) {
   var gLbl = isZh ? (e.group === "init" ? "thanh mẫu" : (e.group === "fin" ? "vận mẫu" : "thanh điệu"))
     : (e.group === "vowel" ? "nguyên âm" : (e.group === "init" ? "phụ âm" : (e.group === "batchim" ? "batchim" : "ghép âm tiết")));
   var cap = (e.seg && e.seg.length === 2)
-    ? ("Đoạn video này chỉ dạy âm " + sym + " — " + (e.vch || "video dạy phát âm") + " dạy bằng tiếng Việt, thấy rõ miệng (từ " + trackPhSegTime(e.seg[0]) + " đến " + trackPhSegTime(e.seg[1]) + "). Xem rồi nghe từ ví dụ bên dưới.")
+    ? ("Đoạn video này chỉ dạy âm " + sym + " — " + (e.vch || "video dạy phát âm") + " dạy bằng tiếng Việt (từ " + trackPhSegTime(e.seg[0]) + " đến " + trackPhSegTime(e.seg[1]) + "). Xem rồi nghe từ ví dụ bên dưới.")
     : ("Video này dạy cả nhóm " + gLbl + " bằng tiếng Việt — " + (e.vch || "video dạy phát âm") + " dạy, giáo viên hiện hình, thấy rõ miệng. Âm " + sym + " được dạy trong video. Xem rồi nghe từ ví dụ bên dưới.");
   return '<iframe src="https://www.youtube-nocookie.com/embed/' + e.vid + '?rel=0' + segQ + '" id="trackPhSegFrame" allowfullscreen></iframe><p class="mut">' + esc(cap) + '</p>';
 }
@@ -19356,7 +19394,7 @@ function renderSkillListenLong(app, l) {
    2 pha giong Nghe hieu EN: pha nghe (audio + nut hien/an transcript + nut Lam bai),
    pha quiz (renderQuizEngine vao #voaQuizSlot). O pha quiz chi ve lai kho quiz,
    giu nguyen the <audio> khi tra loi tung cau (khong ve lai toan man). */
-var VOA_LISTEN_LABEL = "🎙 Giọng thật — người đọc VOA (giọng Mỹ, tốc độ chậm ~90 từ/phút). Không phải giọng Anh-Anh. Audio + transcript: VOA Learning English (public domain).";
+var VOA_LISTEN_LABEL = "🎙 Giọng thật — người đọc VOA (giọng Mỹ, tốc độ chậm ~100 từ/phút). Không phải giọng Anh-Anh. Audio + transcript: VOA Learning English (public domain).";
 function renderVoaListen(app, l) {
   var r = (typeof VOA_LISTEN_EN !== "undefined") ? VOA_LISTEN_EN[l.idx] : null;
   if (!r) { curLesson = null; render(); return; }
@@ -19424,6 +19462,12 @@ function splitSentencesEN(text) {
   t = t.replace(/\b(i)\.(e)\./gi, "$1" + DOT + "$2" + DOT);
   t = t.replace(/\bNo\.(?=\s*\d)/g, "No" + DOT);
   var parts = t.match(/[^.?!。？！]+[.?!。？！]+["'”)]?/g) || (t ? [t] : []); /* v126: tach ca cau tieng Trung ket thuc bang 。？！ */
+  /* SUA 29/11 v266 W4 TC#13: doan cuoi KHONG dau cau ket thuc (vd cum "put an end to it"
+     o tc-e5) bi match() bo mat — giu lai lam 1 cau rieng; van ban ket thuc bang dau cau thi khong doi. */
+  if (parts.length > 1 || (parts.length === 1 && parts[0] !== t)) {
+    var tail = t.slice(parts.join("").length).trim();
+    if (tail) parts.push(tail);
+  }
   var out = [];
   parts.forEach(function (p) {
     p = p.trim();
@@ -19547,9 +19591,9 @@ var U9_VIDEO_QUIZ = {
     { q: "Khi nào Tiểu Ái biết kết quả phỏng vấn?", o: ["Muộn nhất là tuần sau", "Ngay hôm sau", "Cuối tháng", "Chưa biết khi nào"], a: 0, why: "Câu 20: “最晚下星期。” — Muộn nhất là tuần sau." }
   ],
   "tc-e5": [
-    { q: "Tom gặp rắc rối gì với lịch làm việc?", o: ["Hai cuộc họp trùng giờ với hai khách hàng cực kỳ quan trọng", "Quên mất giờ họp", "Cuộc họp bị hủy", "Khách hàng không đến"], a: 0, why: "Câu 9: “I’ve got two meetings scheduled at the same time with two extremely important clients.”" },
-    { q: "Anna giúp Tom như thế nào?", o: ["Tiếp ông Lime thay Tom", "Hủy một cuộc họp", "Gọi điện xin lỗi khách hàng", "Làm lại lịch cho Tom"], a: 0, why: "Câu 17: “You talk to Mr Lime…” và câu 20: Tom nhờ Anna giữ ông Lime lại trò chuyện, tìm hiểu xem ông ấy muốn gì." },
-    { q: "Ông Lime đến từ công ty nào?", o: ["Citrus Ventures — sở hữu hàng trăm quán nước ép", "Một chuỗi nhà hàng", "Một ngân hàng", "Một hãng luật"], a: 0, why: "Câu 17: “He's from a company called Citrus Ventures. They own hundreds of juice bars.”" }
+    { q: "Rachel đi ăn trưa với ai trong tập Friends này?", o: ["Vị hôn phu cũ Barry", "Một khách hàng mới của công ty", "Chandler", "Ross"], a: 0, why: "Tiêu đề video: Rachel đi ăn trưa lại với vị hôn phu cũ Barry (phim Friends, tập S1 phần 30)." },
+    { q: "“put an end to it” nghĩa là gì?", o: ["Chấm dứt hẳn chuyện gì đó", "Bắt đầu lại từ đầu", "Tạm dừng một lúc rồi làm tiếp", "Tiếp tục như cũ"], a: 0, why: "Cụm 5 trong 5 câu bản ngữ đúc kết cuối video: “put an end to it” — chấm dứt hẳn chuyện gì đó." },
+    { q: "“How'd it go?” dùng để hỏi gì?", o: ["Một việc vừa diễn ra thế nào rồi", "Đường đi tới chỗ nào", "Ai đang gọi điện", "Bây giờ là mấy giờ"], a: 0, why: "Cụm 2 trong 5 câu bản ngữ đúc kết cuối video: “How'd it go?” — mọi chuyện diễn ra thế nào rồi?" }
   ],
   "tp-e10": [
     { q: "비누 gọi điện cho 자피 để làm gì?", o: ["Rủ đi ăn thịt ba chỉ nướng", "Mượn tiền", "Hỏi bài tập", "Chúc mừng sinh nhật"], a: 0, why: "Câu 5: “왜냐하면 저는 삼겹살을 먹고 싶어요.” — Vì mình muốn ăn thịt ba chỉ nướng." },
@@ -20444,7 +20488,7 @@ function listenHubScrollTo(el) {
 /* v139 (M7): moi track mo video CO PHU DE THAT cua chinh track do qua
    workspace (wsVideoKey). v234: ca 4 track deu co video that da kiem
    chung (EN VOA, ZH zh-e10, TC tc-e5, TP tp-e10). */
-var LISTEN_VIDEO_KEY = { en: "voa-break-the-news", zh: "zh-e10", tc: "tc-e5", tp: "tp-e10" }; /* v139 (M7): TC mo tc-e5 (BBC English at Work), TP mo tp-e10 (akapinn); ca 4 track deu co video phu de that */
+var LISTEN_VIDEO_KEY = { en: "voa-break-the-news", zh: "zh-e10", tc: "tc-e5", tp: "tp-e10" }; /* v139 (M7): TP mo tp-e10 (akapinn); v266 W4 (TC#13): TC mo tc-e5 (Friends song ngu Viet, Room English — thay BBC English at Work cu) */
 function listenHubGo(track, key) {
   var i, idx;
   if (key === "video") {
@@ -25527,12 +25571,12 @@ function renderMockTest(app, l) {
   if (mockRun.stage === "hub") {
     var sub = "";
     app.innerHTML = skillHead("Thi thử — Chặng " + mLabel, sub) + '<div class="qblock">' + (mockRun.guided ? '<p><b>Lần đầu: thi có hướng dẫn (không bấm giờ).</b></p>' : '')
-      + '<p><b>Nghe:</b> ' + mockRun.listen.n + ' câu ' + (mockRun.guided ? '' : '(đồng hồ 30 phút, tham khảo)') + ' — ' + mockRun.listen.groups.map(function (g) { return esc(g.item.topic); }).join(" · ") + '</p>'
+      + '<p><b>Nghe:</b> ' + mockRun.listen.n + ' câu (giọng máy — giọng đọc trình duyệt, không phải giọng thi thật) ' + (mockRun.guided ? '' : '(đồng hồ 30 phút, tham khảo)') + ' — ' + mockRun.listen.groups.map(function (g) { return esc(g.item.topic); }).join(" · ") + '</p>'
       + '<p><b>Đọc:</b> ' + mockRun.read.passages.length + ' bài = ' + mockRun.read.n + ' câu ' + (mockRun.guided ? '' : '(đồng hồ 60 phút, tham khảo)') + ' — ' + mockRun.read.passages.map(function (r) { return esc(r.title) + " (" + esc(r.level) + ")"; }).join(" · ") + '</p>'
       + '<p class="mut">Phần Đọc 40 câu: 3 bài đọc (13 + 13 + 14 câu) như thi thật — điểm tra band trực tiếp, không quy đổi.</p>'
       + '<p><b>Viết:</b> Task 1 — ' + esc(mockRun.write.t1.title) + ' · Task 2 — ' + esc(mockRun.write.t2.title) + ' ' + (mockRun.guided ? '' : '(đồng hồ 60 phút, tham khảo)') + '</p>'
       + '<p><b>Nói:</b> Part 1 — ' + esc(mockRun.speak.scripts[0].topic) + ' · Part 2 — ' + esc(mockRun.speak.scripts[1].topic) + ' · Part 3 — ' + esc(mockRun.speak.scripts[2].topic) + ' ' + (mockRun.guided ? '' : '(đồng hồ 14 phút, tham khảo)') + '</p>'
-      + '<p class="mut">Nghe/Đọc chấm theo đáp án. Nói/Viết AI chấm 4 tiêu chí (Máy ước lượng). Phần Nghe: câu hỏi hiện đủ hết, chọn được ngay; nghe hết bài rồi đồng hồ mới tính giờ và mở nút Nộp bài. ' + (mockRun.guided ? 'Lần thi này là dạng có hướng dẫn: không bấm giờ, mỗi phần có mẹo tiếp cận trước khi làm. Làm xong và lưu mốc, các lần sau sẽ thi bấm giờ như thi thật.' : 'Mỗi phần thi có đồng hồ đếm ngược chạy thật, hết giờ bài tự nộp.') + '</p>'
+      + '<p class="mut">Nghe/Đọc chấm theo đáp án. Nói/Viết AI chấm 4 tiêu chí (Máy ước lượng). Phần Nghe (giọng máy): câu hỏi hiện đủ hết, chọn được ngay; nghe hết bài rồi đồng hồ mới tính giờ và mở nút Nộp bài. ' + (mockRun.guided ? 'Lần thi này là dạng có hướng dẫn: không bấm giờ, mỗi phần có mẹo tiếp cận trước khi làm. Làm xong và lưu mốc, các lần sau sẽ thi bấm giờ như thi thật.' : 'Mỗi phần thi có đồng hồ đếm ngược chạy thật, hết giờ bài tự nộp.') + '</p>'
       + videoSlotIf("mockHub:listenTut")
       + (state.mockPending && state.mockPending.milestone === l.milestone ? '<div class="qblock"><p><b>Có bài thi đang chờ chấm:</b> bài làm chặng ' + mLabel + ' đã lưu (Nghe ' + (state.mockPending.listenC || 0) + '/' + (state.mockPending.listenN || 0) + ' câu, Đọc ' + (state.mockPending.readC || 0) + '/' + (state.mockPending.readN || 0) + ' câu), AI chưa chấm xong. Bấm Tiếp tục chấm để chấm lại khi AI khỏe — bài làm không bị mất.</p><div class="row"><button class="btn btn-primary" id="mkPendingResume">Tiếp tục chấm</button><button class="btn" id="mkPendingDrop">Bỏ bài chờ chấm</button></div></div>' : '')
       + '<button class="btn btn-primary" id="mkStart">' + (mockRun.guided ? 'Bắt đầu thi có hướng dẫn' : 'Bắt đầu thi thử') + '</button></div>';
@@ -26818,6 +26862,72 @@ function zhStageGuidebookHTML(stage) {
     + '<p><b>Vì sao chặng này xếp đây:</b> ' + order + '</p>'
     + '<p><b>Dạng bài yếu cần chú ý:</b> Xem Sổ lỗi sai — dạng nào sai nhiều thì ôn dạng đó trước, đừng học dàn trải.</p></details>';
 }
+/* ---------- v266 Sóng 3 (Z3): PHÂN DẠNG ĐỌC/NGHE ZH THEO PHẦN THI HSK CHÍNH THỨC ----------
+   Bảng tên phần + số câu đề thật (HSK 2.0, hệ 6 cấp — web đang theo hệ này;
+   HSK 3.0 ra mắt 13/12/2026, đổi khung làm sau). Mỗi mục: [tên phần, số câu đề thật,
+   cần tranh ở đề thật?]. Phần cần tranh chỉ làm được dạng chuyển thể (đáp án chữ
+   thay tranh) — nhãn ghi rõ. Bài mới có field hskPart tường minh; bài cũ suy ra
+   động theo chặng + hình dạng (zhHskPartFor). Đọc chặng 1 không có phần thi đoạn
+   văn tương ứng → luyện nền cho HSK2 Phần 4. */
+var ZH_HSK_PARTS = {
+  listen: {
+    1: { 1: ["Nghe cụm từ, xem tranh, chọn đúng/sai", 5, true], 2: ["Nghe câu, xem tranh, chọn tranh đúng", 5, true], 3: ["Nghe hội thoại, xem tranh, chọn tranh đúng", 5, true], 4: ["Nghe phát biểu, chọn câu đúng (3 lựa chọn)", 5, false] },
+    2: { 1: ["Nghe câu, xem tranh, chọn tranh đúng", 10, true], 2: ["Nghe hội thoại ngắn, chọn tranh đúng", 10, true], 3: ["Nghe hội thoại, chọn đáp án đúng", 10, false], 4: ["Nghe hội thoại dài, chọn đáp án đúng", 5, false] },
+    3: { 1: ["Nghe hội thoại, xem tranh, chọn tranh đúng", 10, true], 2: ["Nghe đoạn văn ngắn, chọn đúng/sai", 10, false], 3: ["Nghe hội thoại, trả lời 2 câu (3 lựa chọn)", 10, false], 4: ["Nghe hội thoại, trả lời 4–5 câu (3 lựa chọn)", 10, false] },
+    4: { 1: ["Nghe độc thoại, chọn đúng/sai", 10, false], 2: ["Nghe hội thoại ngắn, trả lời 2 câu", 15, false], 3: ["Nghe hội thoại/đoạn dài, trả lời 4–5 câu", 20, false] },
+    5: { 1: ["Nghe hội thoại ngắn (1 câu hỏi mỗi đoạn)", 20, false], 2: ["Nghe hội thoại/đoạn dài, trả lời 4–5 câu", 25, false] },
+    6: { 1: ["Nghe đoạn văn ngắn (1 câu hỏi mỗi đoạn)", 15, false], 2: ["Nghe phỏng vấn (3 bài × 5 câu)", 15, false], 3: ["Nghe đoạn văn dài (4–5 câu mỗi đoạn)", 20, false] }
+  },
+  read: {
+    1: { 1: ["Xem tranh, đọc cụm từ, chọn đúng/sai", 5, true], 2: ["Xem tranh, đọc câu, chọn tranh đúng", 5, true], 3: ["Nối câu hỏi với câu trả lời", 5, false], 4: ["Đọc câu có chỗ trống, điền từ đúng", 5, false] },
+    2: { 1: ["Đọc câu, xem tranh, chọn tranh đúng", 5, true], 2: ["Đọc câu có chỗ trống, điền từ đúng", 5, false], 3: ["Nối câu hỏi với câu trả lời", 5, false], 4: ["Đọc đoạn văn, trả lời câu hỏi", 10, false] },
+    3: { 1: ["Nối câu thành cặp hỏi–đáp", 10, false], 2: ["Đọc câu có chỗ trống, điền từ đúng", 10, false], 3: ["Đọc đoạn văn ngắn, trả lời câu hỏi", 10, false] },
+    4: { 1: ["Đọc câu có chỗ trống, điền từ đúng", 10, false], 2: ["Sắp xếp 3 câu thành đoạn văn", 10, false], 3: ["Đọc đoạn văn, trả lời câu hỏi", 20, false] },
+    5: { 1: ["Đọc đoạn văn có chỗ trống, điền từ/câu đúng", 15, false], 2: ["Đọc đoạn văn ngắn, chọn đáp án phù hợp", 10, false], 3: ["Đọc đoạn văn, trả lời câu hỏi", 20, false] },
+    6: { 1: ["Chọn câu có lỗi ngữ pháp", 10, false], 2: ["Đọc đoạn văn ngắn có chỗ trống, điền câu đúng", 10, false], 3: ["Đọc đoạn văn, điền câu vào chỗ trống (2 đoạn × 5 câu)", 10, false], 4: ["Đọc đoạn văn, trả lời câu hỏi", 20, false] }
+  }
+};
+/* Phần thi HSK của một bài Đọc/Nghe: bài mới có hskPart tường minh thì lấy
+   luôn; bài cũ suy ra theo chặng + hình dạng (Đọc: đoạn văn hiểu nội dung →
+   HSK2 P4 / HSK3–5 P3 / HSK6 P4, chặng 1 không có phần tương ứng → null;
+   Nghe: theo số lượt thoại — ≤4 lượt = hội thoại ngắn, 5–6 = vừa, ≥7 = dài).
+   Trả {stage, part, adapted} (adapted = phần cần tranh ở đề thật, bài này là
+   dạng chuyển thể) hoặc null khi không có phần tương ứng. */
+function zhHskPartFor(kind, it) {
+  if (!it) return null;
+  var st = it.stage || 1;
+  if (typeof it.hskPart === "number") {
+    var ex = (ZH_HSK_PARTS[kind] || {})[st] || {};
+    return { stage: st, part: it.hskPart, adapted: !!((ex[it.hskPart] || [])[2]) };
+  }
+  if (kind === "read") {
+    if (st === 1) return null;
+    return { stage: st, part: st === 2 ? 4 : st === 6 ? 4 : 3, adapted: false };
+  }
+  var turns = (it.lines || []).length;
+  var part = 0;
+  if (st === 1) part = turns <= 4 ? 3 : 4;
+  else if (st === 2) part = turns <= 4 ? 2 : turns <= 6 ? 3 : 4;
+  else if (st === 3) part = turns <= 4 ? 3 : 4;
+  else if (st === 4) part = turns <= 4 ? 2 : 3;
+  else if (st === 5) part = turns <= 4 ? 1 : 2;
+  else part = turns <= 4 ? 1 : 3;
+  var tab = (ZH_HSK_PARTS.listen || {})[st] || {};
+  return { stage: st, part: part, adapted: !!((tab[part] || [])[2]) };
+}
+/* Nhãn phân dạng đầy đủ: "HSK3 · Nghe Phần 4 — Nghe hội thoại, trả lời 4–5 câu
+   (đề thật: 10 câu)" (+ " · dạng chuyển thể (đáp án chữ thay tranh)" nếu phần
+   cần tranh). kind = "read"/"listen". */
+function zhHskPartLabel(kind, stage, part, adapted) {
+  var tab = (ZH_HSK_PARTS[kind] || {})[stage] || {};
+  var e = tab[part];
+  if (!e) return "";
+  var skill = kind === "read" ? "Đọc" : "Nghe";
+  return "HSK" + stage + " · " + skill + " Phần " + part + " — " + e[0] + " (đề thật: " + e[1] + " câu)" + (adapted ? " · dạng chuyển thể (đáp án chữ thay tranh)" : "");
+}
+function zhHskPartShort(kind, stage, part) {
+  return "HSK" + stage + " · " + (kind === "read" ? "Đọc" : "Nghe") + " P" + part;
+}
 function zhModNodeHTML(kind, i, item, stage) {
   var done = zhModDone(kind, item.id);
   var mark = zhNodeMark({ type: kind, idx: i });
@@ -26828,6 +26938,13 @@ function zhModNodeHTML(kind, i, item, stage) {
   var attr = kind === "zhGram" ? "zhgram" : kind === "zhRead" ? "zhread" : kind === "zhListen" ? "zhlisten" : kind === "zhSpeak" ? "zhspeak" : kind === "zhRole" ? "zhrole" : "zhwrite";
   var icon = kind === "zhGram" ? "📖" : kind === "zhRead" ? "📄" : kind === "zhListen" ? "🎧" : kind === "zhSpeak" ? "🗣️" : kind === "zhRole" ? "🎭" : "✍️";
   var sub = kind === "zhGram" ? item.quiz.length + " câu hỏi" : kind === "zhRead" ? item.questions.length + " câu hỏi" : kind === "zhListen" ? item.lines.length + " lượt thoại · " + item.questions.length + " câu hỏi" : kind === "zhSpeak" ? item.lines.length + " lượt thoại" : kind === "zhRole" ? item.turns.length + " lượt thoại" : item.kind === "order" ? "sắp xếp từ thành câu" : item.kind === "fill" ? item.questions.length + " câu điền từ" : "viết đoạn ngắn";
+  /* v266 Sóng 3 (Z3): nhãn phân dạng HSK cho Đọc/Nghe (ngắn). */
+  if (kind === "zhRead" || kind === "zhListen") {
+    var __pi = null;
+    try { __pi = zhHskPartFor(kind === "zhRead" ? "read" : "listen", item); } catch (e) {}
+    if (__pi) sub += " · " + zhHskPartShort(kind === "zhRead" ? "read" : "listen", __pi.stage, __pi.part);
+    else if (kind === "zhRead") sub += " · luyện nền HSK2 P4";
+  }
   return '<button class="path-node ' + (st === "next" ? "future" : st) + '" data-' + attr + '="' + i + '"><span class="dotwrap"><span class="dot">' + icon + '</span></span><span><span class="pn-title">' + esc(label + ": " + item.title) + '</span><br><span class="pn-type">Tiếng Trung · ' + label + ' chặng ' + stage + ' · ' + sub + '</span><br><span class="pn-st">' + stTxt + '</span>' + flags + '</span></button>';
 }
 /* SUA 01/11 dot dan-xen: ham nay khong con duoc goi tu Ban do (Ban do dung
@@ -26843,18 +26960,18 @@ function zhStageModuleHTML(stage) {
   if (stage === 1) {
     var ZH_ARR = { zhGram: ZH_GRAMMAR, zhRead: ZH_READING, zhListen: ZH_LISTENING, zhSpeak: ZH_SPEAK, zhRole: ZH_ROLE, zhWrite: ZH_WRITE };
     var ZH_CLUSTERS = [
-      { name: "1. Chào hỏi và làm quen", vocab: "Bộ mở đầu", items: [["zhGram", 41], ["zhGram", 42], ["zhGram", 43], ["zhRead", 32], ["zhListen", 37], ["zhSpeak", 42], ["zhSpeak", 49], ["zhWrite", 34], ["zhWrite", 41]] },
-      { name: "2. Gia đình và nhà cửa", vocab: "Gia đình và bản thân; Gia đình và xưng hô; Gia đình và sinh hoạt hằng ngày", items: [["zhGram", 52], ["zhGram", 54], ["zhRead", 31], ["zhRead", 33], ["zhListen", 38], ["zhListen", 56], ["zhSpeak", 43], ["zhSpeak", 50], ["zhWrite", 35], ["zhWrite", 42]] },
-      { name: "3. Số đếm và thời gian", vocab: "Số và thời gian; Số đếm và thời gian trong ngày", items: [["zhGram", 55], ["zhGram", 56], ["zhRead", 34], ["zhRead", 51], ["zhListen", 53], ["zhSpeak", 44], ["zhSpeak", 45], ["zhWrite", 36], ["zhWrite", 39]] },
-      { name: "4. Trường học và lớp học", vocab: "Trường học và lớp học; Đời sống ở trường", items: [["zhGram", 53], ["zhGram", 57], ["zhRead", 53], ["zhRead", 55], ["zhListen", 40], ["zhListen", 55], ["zhSpeak", 41], ["zhSpeak", 46], ["zhWrite", 32], ["zhWrite", 37]] },
-      { name: "5. Ăn uống", vocab: "Ăn uống hằng ngày; Đồ ăn sáng và đồ uống", items: [["zhGram", 45], ["zhRead", 54], ["zhListen", 36], ["zhListen", 54], ["zhSpeak", 48], ["zhRole", 31], ["zhWrite", 38]] },
-      { name: "6. Mua sắm, chợ và đi lại", vocab: "Chợ, hỏi đường và địa danh; Đi lại trong thành phố", items: [["zhGram", 44], ["zhRead", 35], ["zhRead", 52], ["zhListen", 39], ["zhListen", 52], ["zhListen", 60], ["zhSpeak", 47], ["zhWrite", 40]] },
-      { name: "7. Màu sắc, hình dáng, cảm xúc và câu hỏi", vocab: "Màu sắc và hình dáng; Cảm xúc, so sánh và câu hỏi", items: [["zhGram", 60], ["zhRead", 60], ["zhListen", 61], ["zhListen", 62], ["zhSpeak", 60], ["zhWrite", 60]] }
+      { name: "1. Chào hỏi và làm quen", vocab: "Bộ mở đầu", items: [["zhGram", 41], ["zhGram", 42], ["zhGram", 43], ["zhListen", 37], ["zhRead", 32], ["zhSpeak", 42], ["zhSpeak", 49], ["zhWrite", 34], ["zhWrite", 41]] },
+      { name: "2. Gia đình và nhà cửa", vocab: "Gia đình và bản thân; Gia đình và xưng hô; Gia đình và sinh hoạt hằng ngày", items: [["zhGram", 52], ["zhGram", 54], ["zhListen", 38], ["zhListen", 56], ["zhRead", 31], ["zhRead", 33], ["zhSpeak", 43], ["zhSpeak", 50], ["zhWrite", 35], ["zhWrite", 42]] },
+      { name: "3. Số đếm và thời gian", vocab: "Số và thời gian; Số đếm và thời gian trong ngày", items: [["zhGram", 55], ["zhGram", 56], ["zhListen", 53], ["zhRead", 34], ["zhRead", 51], ["zhSpeak", 44], ["zhSpeak", 45], ["zhWrite", 36], ["zhWrite", 39]] },
+      { name: "4. Trường học và lớp học", vocab: "Trường học và lớp học; Đời sống ở trường", items: [["zhGram", 53], ["zhGram", 57], ["zhListen", 40], ["zhListen", 55], ["zhRead", 53], ["zhRead", 55], ["zhSpeak", 41], ["zhSpeak", 46], ["zhWrite", 32], ["zhWrite", 37]] },
+      { name: "5. Ăn uống", vocab: "Ăn uống hằng ngày; Đồ ăn sáng và đồ uống", items: [["zhGram", 45], ["zhListen", 36], ["zhListen", 54], ["zhRead", 54], ["zhSpeak", 48], ["zhRole", 31], ["zhWrite", 38]] },
+      { name: "6. Mua sắm, chợ và đi lại", vocab: "Chợ, hỏi đường và địa danh; Đi lại trong thành phố", items: [["zhGram", 44], ["zhListen", 39], ["zhListen", 52], ["zhListen", 60], ["zhRead", 35], ["zhRead", 52], ["zhSpeak", 47], ["zhWrite", 40]] },
+      { name: "7. Màu sắc, hình dáng, cảm xúc và câu hỏi", vocab: "Màu sắc và hình dáng; Cảm xúc, so sánh và câu hỏi", items: [["zhGram", 60], ["zhListen", 61], ["zhListen", 62], ["zhRead", 60], ["zhSpeak", 60], ["zhWrite", 60]] }
     ];
     var clOut = "";
     ZH_CLUSTERS.forEach(function (cl) {
       var nodes = cl.items.map(function (it) { return zhModNodeHTML(it[0], it[1], ZH_ARR[it[0]][it[1]], 1); }).join("");
-      clOut += '<section class="card"><h3>' + esc(cl.name) + '</h3><p class="mut">Học từ vựng trước: ' + esc(cl.vocab) + ' — rồi học theo thứ tự trong cụm: lý thuyết (ngữ pháp) trước, rồi thực hành (đọc, nghe, nói, viết).</p><div class="path-v">' + nodes + '</div></section>';
+      clOut += '<section class="card"><h3>' + esc(cl.name) + '</h3><p class="mut">Học từ vựng trước: ' + esc(cl.vocab) + ' — rồi học theo thứ tự trong cụm: lý thuyết (ngữ pháp) trước, rồi thực hành (nghe, đọc, nói, viết).</p><div class="path-v">' + nodes + '</div></section>';
     });
     return clOut + '<p class="mut">Học xong hết các cụm thì làm kiểm tra cuối chặng ngay dưới.</p>';
   }
@@ -26867,14 +26984,18 @@ function zhStageModuleHTML(stage) {
   (ZH_ROLE || []).forEach(function (r, i) { if (r.stage === stage) roles.push(i); });
   (ZH_WRITE || []).forEach(function (r, i) { if (r.stage === stage) writes.push(i); });
   if (grams.length) { out += '<p class="mut"><b>Pha 1 — Lý thuyết · Ngữ pháp chặng ' + stage + '</b></p><div class="path-v">'; grams.forEach(function (i) { out += zhModNodeHTML("zhGram", i, ZH_GRAMMAR[i], stage); }); out += '</div>'; }
-  if (reads.length) { out += '<p class="mut"><b>Pha 2 — Thực hành · Đọc chặng ' + stage + '</b></p><div class="path-v">'; reads.forEach(function (i) { out += zhModNodeHTML("zhRead", i, ZH_READING[i], stage); }); out += '</div>'; }
-  if (listens.length) { out += '<p class="mut"><b>Nghe chặng ' + stage + '</b></p><div class="path-v">'; listens.forEach(function (i) { out += zhModNodeHTML("zhListen", i, ZH_LISTENING[i], stage); }); out += '</div>'; }
+  /* v266 W6 X7: Nghe truoc Doc (khop chu thich v253: tu vung -> ngu phap ->
+     nghe -> doc -> noi -> nhap vai -> viet). */
+  if (listens.length) { out += '<p class="mut"><b>Pha 2 — Thực hành · Nghe chặng ' + stage + '</b></p><div class="path-v">'; listens.forEach(function (i) { out += zhModNodeHTML("zhListen", i, ZH_LISTENING[i], stage); }); out += '</div>'; }
+  if (reads.length) { out += '<p class="mut"><b>Đọc chặng ' + stage + '</b></p><div class="path-v">'; reads.forEach(function (i) { out += zhModNodeHTML("zhRead", i, ZH_READING[i], stage); }); out += '</div>'; }
   if (speaks.length) { out += '<p class="mut"><b>Nói chặng ' + stage + '</b></p><div class="path-v">'; speaks.forEach(function (i) { out += zhModNodeHTML("zhSpeak", i, ZH_SPEAK[i], stage); }); out += '</div>'; }
   if (roles.length) { out += '<p class="mut"><b>Nhập vai chặng ' + stage + '</b></p><div class="path-v">'; roles.forEach(function (i) { out += zhModNodeHTML("zhRole", i, ZH_ROLE[i], stage); }); out += '</div>'; }
   if (writes.length) { out += '<p class="mut"><b>Viết chặng ' + stage + '</b></p><div class="path-v">'; writes.forEach(function (i) { out += zhModNodeHTML("zhWrite", i, ZH_WRITE[i], stage); }); out += '</div>'; }
   return out;
 }
-/* Dot 2c + 2d: trinh tu mot chang: bo tu xong thi ngu phap -> doc -> nghe
+/* Dot 2c + 2d (v266 W6 X7): trinh tu mot chang: bo tu xong thi ngu phap
+   -> nghe -> doc -> noi -> nhap vai -> viet cua dung chang do (khop chu
+   thich v253 + SKILL_ORDER trong vong pha); truoc day ghi nham doc truoc nghe.
    -> noi -> nhap vai -> viet cua dung chang do, roi moi sang chang ke.
    Dung lai zhDone san co (khoa zhGram:/zhRead:/zhListen:/zhSpeak:/zhRole:/
    zhWrite:) nen khong can khoa state moi, khong doi sync. */
@@ -26884,13 +27005,19 @@ function zhStageSeq(stage) {
   if (stage === 1) pushVocab(zhSetByKey("starter"));
   zhStageSets(stage).forEach(pushVocab);
   (ZH_GRAMMAR || []).forEach(function (g, i) { if (g.stage === stage) out.push({ done: zhModDone("zhGram", g.id), target: { kind: "zhLesson", title: "Ngữ pháp: " + g.title, type: "Tiếng Trung · Ngữ pháp chặng " + stage, lesson: { type: "zhGram", idx: i } } }); });
-  (ZH_READING || []).forEach(function (r, i) { if (r.stage === stage) out.push({ done: zhModDone("zhRead", r.id), target: { kind: "zhLesson", title: "Đọc: " + r.title, type: "Tiếng Trung · Đọc chặng " + stage, lesson: { type: "zhRead", idx: i } } }); });
   (ZH_LISTENING || []).forEach(function (r, i) { if (r.stage === stage) out.push({ done: zhModDone("zhListen", r.id), target: { kind: "zhLesson", title: "Nghe: " + r.title, type: "Tiếng Trung · Nghe chặng " + stage, lesson: { type: "zhListen", idx: i } } }); });
+  (ZH_READING || []).forEach(function (r, i) { if (r.stage === stage) out.push({ done: zhModDone("zhRead", r.id), target: { kind: "zhLesson", title: "Đọc: " + r.title, type: "Tiếng Trung · Đọc chặng " + stage, lesson: { type: "zhRead", idx: i } } }); });
   /* Dot 2d: sau nghe cua chang thi noi -> nhap vai -> viet cua dung chang
      do, roi moi sang chang ke (thu tu cu: nghe xong la sang chang ke). */
   (ZH_SPEAK || []).forEach(function (r, i) { if (r.stage === stage) out.push({ done: zhModDone("zhSpeak", r.id), target: { kind: "zhLesson", title: "Nói: " + r.title, type: "Tiếng Trung · Nói chặng " + stage, lesson: { type: "zhSpeak", idx: i } } }); });
   (ZH_ROLE || []).forEach(function (r, i) { if (r.stage === stage) out.push({ done: zhModDone("zhRole", r.id), target: { kind: "zhLesson", title: "Nhập vai: " + r.title, type: "Tiếng Trung · Nhập vai chặng " + stage, lesson: { type: "zhRole", idx: i } } }); });
   (ZH_WRITE || []).forEach(function (r, i) { if (r.stage === stage) out.push({ done: zhModDone("zhWrite", r.id), target: { kind: "zhLesson", title: "Viết: " + r.title, type: "Tiếng Trung · Viết chặng " + stage, lesson: { type: "zhWrite", idx: i } } }); });
+  /* v266 Sóng 3 (X1): bước kiểm tra cuối chặng — theo mẫu check cuối chặng
+     TC/TP: là bước cuối trong chuỗi học của chặng, mở khi xong 80% bước học.
+     done = đã qua kiểm tra cuối chặng. IIFE vòng pha dưới gom loại lạ về cuối
+     nên bước này tự về cuối chuỗi (nếu IIFE return sớm thì vẫn ở cuối vì được
+     push sau cùng). */
+  out.push({ done: zhChapterTestPassed(stage), target: { kind: "zhLesson", title: "Kiểm tra cuối chặng " + stage, type: "Tiếng Trung · Kiểm tra cuối chặng " + stage, lesson: { type: "zhChapterTest", idx: stage } } });
   /* VONG PHA v253 (25/11/2026): giu khung vong v205 (R = so muc ngu phap,
      moi vong 1 ngu phap; thu tu pha trong vong: tu vung -> ngu phap -> nghe
      -> doc -> noi -> nhap vai -> viet; vong 0 lay 3 bo tu vung dau), chi doi
@@ -27047,9 +27174,25 @@ function zhStageGoalsHTML(stage) {
 function zhSeqNodeHTML(it, stage) {
   var ls = it.target.lesson;
   if (ls.type === "zhVocab") { var d = zhSetByKey(ls.setKey); return d ? zhSetNodeHTML(d) : ""; }
+  /* v266 Sóng 3 (X1): nút kiểm tra cuối chặng trong chuỗi học. */
+  if (ls.type === "zhChapterTest") return zhChapterTestNodeHTML(ls.idx);
   var ARR = { zhGram: ZH_GRAMMAR, zhRead: ZH_READING, zhListen: ZH_LISTENING, zhSpeak: ZH_SPEAK, zhRole: ZH_ROLE, zhWrite: ZH_WRITE };
   var arr = ARR[ls.type];
   return arr && arr[ls.idx] ? zhModNodeHTML(ls.type, ls.idx, arr[ls.idx], stage) : "";
+}
+/* v266 Sóng 3 (X1): nút kiểm tra cuối chặng trong chuỗi học (thay nút riêng
+   zhChapterTestMapHTML ở cuối bản đồ — 1 thông tin 1 chỗ; hàm cũ vẫn giữ để
+   phòng dùng lại). Trạng thái: đã qua → "Đã xong · bấm để làm lại"; đủ 80%
+   bước học → mở; chưa đủ → khóa, ghi rõ đã xong x/y bước học. */
+function zhChapterTestNodeHTML(stage) {
+  var c = zhChapterTestCount(stage);
+  var passed = zhChapterTestPassed(stage);
+  var open = c.done >= c.need;
+  var mark = null;
+  try { mark = zhNodeMark({ type: "zhChapterTest", idx: stage }); } catch (e) {}
+  var st = mark || (passed ? "done" : "future");
+  var stTxt = passed ? "Đã xong · bấm để làm lại" : open ? "Đã mở (đủ 80% bước chặng) · Bấm để làm" : "Chưa mở · cần xong 80% số bước học (hiện " + c.done + "/" + c.total + ")";
+  return '<button class="path-node ' + (st === "next" ? "future" : st) + '"' + ' data-zhchaptertest="' + stage + '"' + ((open || passed) ? '' : ' disabled') + '><span class="dotwrap"><span class="dot">🎓</span></span><span><span class="pn-title">Kiểm tra cuối chặng ' + stage + '</span><br><span class="pn-type">Tiếng Trung · Kiểm tra cuối chặng ' + stage + ' · 30 câu (Ngữ pháp 10 + Đọc 10 + Nghe 10)</span><br><span class="pn-st">' + stTxt + '</span>' + (st === "next" ? '<span class="chip cl-flag">Tiếp theo</span>' : '') + '</span></button>';
 }
 function zhStageBodyHTML(st, detailed) {
   var body = "";
@@ -27065,7 +27208,9 @@ function zhStageBodyHTML(st, detailed) {
     body += '<div class="path-v">';
     zhStageSeq(st.stage).forEach(function (it) { body += zhSeqNodeHTML(it, st.stage); });
     body += '</div>';
-    body += zhChapterTestMapHTML(st.stage);
+    /* v266 Sóng 3 (X1): nút kiểm tra cuối chặng nay là node cuối trong chuỗi
+       học (zhChapterTestNodeHTML) — bỏ nút riêng zhChapterTestMapHTML ở đây
+       để tránh trùng (1 thông tin 1 chỗ). */
     body += msRowHTML("zh", st.stage);
     body += '<details class="guide-more"><summary><b>Xem ghi chú nhãn HSK của chặng này</b></summary><p class="mut">' + esc(sets.length ? sets[0].set.hskNote : st.note) + '</p></details>';
     if (detailed) body += zhStageGuidebookHTML(st.stage);
@@ -27093,7 +27238,7 @@ function zhStage1BodyHTML() {
   var s1Body = '<div class="path-v">';
   zhStageSeq(1).forEach(function (it) { s1Body += zhSeqNodeHTML(it, 1); });
   s1Body += '</div>';
-  s1Body += zhChapterTestMapHTML(1);
+  /* v266 Sóng 3 (X1): như zhStageBodyHTML — nút kiểm tra là node cuối chuỗi. */
   s1Body += msRowHTML("zh", 1);
   return s1Body;
 }
@@ -27302,7 +27447,7 @@ function zhSkillPracticeHTML(kind) {
   return out;
 }
 function zhPracticeEntHTML() {
-  return '<div class="qblock"><h3>🎬 Video hoạt hình — xem cho vui</h3>' + "<p class=\"mut\">Xem cho vui, không tính điểm thi, không khóa, không có quiz bắt buộc sau video. Chưa có bài tập — chỉ xem; bài tập chỉ mở khi video có phụ đề thật.</p><details class=\"vrow\"><summary><b>Tây Du Ký Tập 90: Kế hoạch của bọn yêu quái (Tiếng Trung IMC)</b></summary><iframe src=\"https://www.youtube-nocookie.com/embed/uKj-EGFpiWE?rel=0\" loading=\"lazy\" allowfullscreen></iframe>" + zhVideoWordsHTML('taydu90') + "</details><details class=\"vrow\"><summary><b>Doraemon: Ngôi nhà biến thành Robot (Tiếng Trung Phụ Đề)</b></summary><iframe src=\"https://www.youtube-nocookie.com/embed/jt4C4cQ7BeI?rel=0\" loading=\"lazy\" allowfullscreen></iframe>" + zhVideoWordsHTML('doraemon') + "</details><details class=\"vrow\"><summary><b>Peppa Pig: Bữa trưa [Vietsub + Pinyin] (Renna Languages)</b></summary><iframe src=\"https://www.youtube-nocookie.com/embed/DEJV45iuYx8?rel=0\" loading=\"lazy\" allowfullscreen></iframe>" + zhVideoWordsHTML('peppazh') + "</details><details class=\"vrow\"><summary><b>Shin: Nhiều Ô Quá! (Hoa Ngữ Hoạt Hình)</b></summary><iframe src=\"https://www.youtube-nocookie.com/embed/NBrKtkq4Z2g?rel=0\" loading=\"lazy\" allowfullscreen></iframe>" + zhVideoWordsHTML('shinzh') + "</details><details class=\"vrow\"><summary><b>Tây Du Ký 1986 — tập 1 (Chữ cứng, Pinyin, Vietsub)</b></summary><iframe src=\"https://www.youtube-nocookie.com/embed/ATNVFYOLVPg?rel=0\" loading=\"lazy\" allowfullscreen></iframe>" + zhVideoWordsHTML('taydu01') + "</details>" + '</div>';
+  return '<div class="qblock"><h3>🎬 Video hoạt hình — xem cho vui</h3>' + "<p class=\"mut\">Xem cho vui, không tính điểm thi, không khóa, không có quiz bắt buộc sau video. Chưa có bài tập — chỉ xem; bài tập chỉ mở khi video có phụ đề thật.</p><details class=\"vrow\"><summary><b>Học tiếng Trung qua phim Tây Du Ký (Chữ cứng, Pinyin, Vietsub) (Giang Hà)</b></summary><iframe src=\"https://www.youtube-nocookie.com/embed/PVVF3G3ugNQ?rel=0\" loading=\"lazy\" allowfullscreen></iframe>" + zhVideoWordsHTML('taydu90') + "</details><details class=\"vrow\"><summary><b>Doraemon: Ngôi nhà biến thành Robot (Tiếng Trung Phụ Đề)</b></summary><iframe src=\"https://www.youtube-nocookie.com/embed/jt4C4cQ7BeI?rel=0\" loading=\"lazy\" allowfullscreen></iframe>" + zhVideoWordsHTML('doraemon') + "</details><details class=\"vrow\"><summary><b>Peppa Pig: Bữa trưa [Vietsub + Pinyin] (Renna Languages)</b></summary><iframe src=\"https://www.youtube-nocookie.com/embed/DEJV45iuYx8?rel=0\" loading=\"lazy\" allowfullscreen></iframe>" + zhVideoWordsHTML('peppazh') + "</details><details class=\"vrow\"><summary><b>Shin: Nhiều Ô Quá! (Hoa Ngữ Hoạt Hình)</b></summary><iframe src=\"https://www.youtube-nocookie.com/embed/NBrKtkq4Z2g?rel=0\" loading=\"lazy\" allowfullscreen></iframe>" + zhVideoWordsHTML('shinzh') + "</details><details class=\"vrow\"><summary><b>Tây Du Ký 1986 — tập 1 (Chữ cứng, Pinyin, Vietsub)</b></summary><iframe src=\"https://www.youtube-nocookie.com/embed/ATNVFYOLVPg?rel=0\" loading=\"lazy\" allowfullscreen></iframe>" + zhVideoWordsHTML('taydu01') + "</details>" + '</div>';
 }
 function zhPracticeEntWire(m) {
   m.querySelectorAll("[data-zhvideo-save]").forEach(function (b) { b.onclick = function () { var r = zhSaveVideoWords(b.dataset.zhvideoSave); toast("Đã lưu " + r.added + " từ mới vào Ôn tập" + (r.skipped ? " (" + r.skipped + " từ đã có nên không lưu thêm)" : "") + "."); render(); }; });
@@ -28982,7 +29127,11 @@ function renderZhRead(app, l) {
     return;
   }
   if (!l.quiz) {
-    var html = lessonHead({ title: "Đọc: " + r.title, type: "Tiếng Trung · Đọc chặng " + r.stage + " · " + r.topic }, r.note || "");
+    /* v266 Sóng 3 (Z3): nhãn phân dạng HSK chính thức trong tiêu đề bài đọc. */
+    var __piR = null;
+    try { __piR = zhHskPartFor("read", r); } catch (e) {}
+    var __plR = __piR ? zhHskPartLabel("read", __piR.stage, __piR.part, __piR.adapted) : "Dạng luyện tổng hợp — luyện nền cho HSK2 Đọc Phần 4 (đề thật: 10 câu)";
+    var html = lessonHead({ title: "Đọc: " + r.title, type: "Tiếng Trung · Đọc chặng " + r.stage + " · " + r.topic + " · " + __plR }, r.note || "");
     html += phaseBarHTML(1) + '<div class="qblock"><div class="zh-han">' + u11ParaHTML("zh", r.text) + '</div>' + u11BoxHTML("zh") + '<p><b>' + esc(r.pinyin) + '</b></p>'
       + '<details class="rule-more"><summary><b>Xem bản dịch tiếng Việt</b></summary><p>' + esc(r.vi) + '</p></details>'
       + '<p class="mut">Đọc kỹ bài rồi bấm "Làm bài" — khi làm câu hỏi vẫn xem lại được bài đọc bằng nút Ẩn/Hiện.</p>'
@@ -29010,8 +29159,13 @@ function renderZhListen(app, l) {
   var r = ZH_LISTENING[l.idx];
   if (!r) { curLesson = null; render(); return; }
   if (!l.quiz) {
-    var html = lessonHead({ title: "Nghe: " + r.title, type: "Tiếng Trung · Nghe chặng " + r.stage + " · " + r.topic }, r.note || "");
-    html += phaseBarHTML(1) + '<div class="qblock"><p>Đoạn hội thoại có ' + r.lines.length + ' lượt nói, ' + r.questions.length + ' câu hỏi. Nghe toàn đoạn trước, nghe lấy ý chính rồi mới vào làm bài — transcript chỉ mở để đối chiếu sau khi làm xong.</p>'
+    /* v266 Sóng 3 (Z3): nhãn phân dạng HSK chính thức + độc thoại 1 lượt nói. */
+    var __piL = null;
+    try { __piL = zhHskPartFor("listen", r); } catch (e) {}
+    var __plL = __piL ? zhHskPartLabel("listen", __piL.stage, __piL.part, __piL.adapted) : "";
+    var __introL = (r.lines.length === 1 ? "Độc thoại (1 lượt nói dài), " : "Đoạn hội thoại có " + r.lines.length + " lượt nói, ") + r.questions.length + " câu hỏi. Nghe toàn đoạn trước, nghe lấy ý chính rồi mới vào làm bài — transcript chỉ mở để đối chiếu sau khi làm xong.";
+    var html = lessonHead({ title: "Nghe: " + r.title, type: "Tiếng Trung · Nghe chặng " + r.stage + " · " + r.topic + (__plL ? " · " + __plL : "") }, r.note || "");
+    html += phaseBarHTML(1) + '<div class="qblock"><p>' + __introL + '</p>'
       + videoSlotIf("zhListen:" + r.id)
       + '<p class="mut">Nghe bằng giọng đọc máy zh-CN (như nút Nghe của HSKK), không phải audio thu sẵn.</p>'
       + '<div class="row"><button class="btn" id="zhLisListen">🔊 Nghe toàn đoạn</button><button class="btn btn-primary" id="zhLisStart">Vào làm bài →</button></div></div>';
@@ -29514,7 +29668,9 @@ function renderZhWrite(app, l) {
      rut gon cham theo dap an, khong dung ham cham tieng Anh. */
 function zhChapterTestSteps(stage) { return zhStageSeq(stage); }
 function zhChapterTestCount(stage) {
-  var steps = zhStageSeq(stage);
+  /* v266 Sóng 3 (X1): cổng 80% tính trên BƯỚC HỌC — loại chính bước kiểm tra
+     cuối chặng khỏi total/need (không thì cổng tự tham chiếu chính nó). */
+  var steps = zhStageSeq(stage).filter(function (s) { return s.target.lesson.type !== "zhChapterTest"; });
   var done = steps.filter(function (s) { return s.done; }).length;
   return { total: steps.length, done: done, need: Math.ceil(steps.length * 0.8) };
 }
@@ -30211,7 +30367,7 @@ function renderZhHskk(app, l) {
     zhAwardOnce(meta.done);
     l.zhNext = true;
     var sum = hskkFinishHTML(l, lv, flat, meta, times);
-    app.innerHTML = lessonHead({ title: "Luyện HSKK " + meta.name, type: "Tiếng Trung · HSKK" }) + finishSummaryHTML("Xong bài luyện HSKK " + meta.name + "!", '<p>Bạn đã luyện ' + flat.length + ' mục trong ' + elapsedText() + '.</p>' + sum + '<p class="mut">HSK 3.0 (thi từ 13/12/2026): phần nói gộp vào bài thi chính từ cấp HSK 3 trở lên — chi tiết cần đối chiếu giáo trình.</p>', "", { adaptive: false }) + zhNextStepHTML();
+    app.innerHTML = lessonHead({ title: "Luyện HSKK " + meta.name, type: "Tiếng Trung · HSKK" }) + finishSummaryHTML("Xong bài luyện HSKK " + meta.name + "!", '<p>Bạn đã luyện ' + (lv === "adv" ? "6 câu chính thức + 10 bài luyện thêm" : flat.length + " mục") + ' trong ' + elapsedText() + '.</p>' + sum + '<p class="mut">HSK 3.0 (thi từ 13/12/2026): phần nói gộp vào bài thi chính từ cấp HSK 3 trở lên — chi tiết cần đối chiếu giáo trình.</p>', "", { adaptive: false }) + zhNextStepHTML();
     wireBack();
     wireHskkFinish(l, lv, flat, meta);
     var rb = $("#btnRedo"); if (rb) rb.onclick = function () { l.i = 0; l.hskkT1 = {}; l.hskkSelf = {}; l.hskkOpen = {}; l.hskkAi = null; render(); };
@@ -30262,8 +30418,11 @@ function renderZhHskk(app, l) {
   var clockTxt = ph.secs == null ? "Pha này không đếm giờ — bấm nút dưới khi xong." : speakClockText(ph.secs);
   var lastPhase = (l.speakPhase || 0) >= phases.length - 1;
   var phaseBtnLabel = ph.secs == null ? (lastPhase ? "Đã nói xong →" : "Bắt đầu nói →") : "⏭ Sang pha sau ngay";
-  /* v144 S7: muc Cao cap danh dau ro "Câu chính thức" (muc 1-6, dung de chinh thuc 3+1+2) hay "Luyện thêm" (muc 7-16); So/Trung toan bo la cau chinh thuc nen khong danh dau them. */
-  app.innerHTML = lessonHead({ title: "Luyện HSKK " + meta.name, type: "Tiếng Trung · HSKK" }) + '<div class="qblock"><p class="mut">HSKK là bài thi nói riêng, thi bằng ghi âm, gồm 3 cấp: Sơ cấp, Trung cấp, Cao cấp. Cấp ' + meta.name + ': thi thật khoảng ' + times.total + '.</p><p class="mut">' + esc(entry.part) + ' · Mục ' + (i + 1) + '/' + flat.length + (lv === "adv" ? (entry.official ? ' · Câu chính thức' : ' · Luyện thêm') : '') + '.</p>'
+  /* v144 S7: muc Cao cap danh dau ro "Câu chính thức" (muc 1-6, dung de chinh thuc 3+1+2) hay "Luyện thêm" (muc 7-16); So/Trung toan bo la cau chinh thuc nen khong danh dau them.
+     v266 Sóng 3 (Z4): them so phu trong tung nhom — "Câu chính thức 1/6", "Luyện thêm 1/10" — de khong trinh bay "16" nhu co de that. */
+  var __offN = 0, __extN = 0;
+  if (lv === "adv") { for (var __k = 0; __k <= i; __k++) { if (flat[__k].official) __offN++; else __extN++; } }
+  app.innerHTML = lessonHead({ title: "Luyện HSKK " + meta.name, type: "Tiếng Trung · HSKK" }) + '<div class="qblock"><p class="mut">HSKK là bài thi nói riêng, thi bằng ghi âm, gồm 3 cấp: Sơ cấp, Trung cấp, Cao cấp. Cấp ' + meta.name + ': thi thật khoảng ' + times.total + '.</p><p class="mut">' + esc(entry.part) + ' · Mục ' + (i + 1) + '/' + flat.length + (lv === "adv" ? (entry.official ? ' · Câu chính thức' : ' · Luyện thêm') : '') + (lv === "adv" ? (entry.official ? ' ' + __offN + '/6' : ' ' + __extN + '/10') : '') + '.</p>'
     + '<p class="mut">' + esc(partTimeTxt) + '</p>'
     + '<div class="qblock"><b>⏱ ' + esc(ph.label) + ': <span id="speakClock">' + esc(clockTxt) + '</span></b> <button class="btn" id="speakPhaseNext">' + phaseBtnLabel + '</button></div>'
     + body
@@ -30301,7 +30460,7 @@ function tcSpeakHTML() {
 }
 function tpSpeakHTML() {
   return '<section class="card" id="tpSpeakCard"><h3>🗣️ Luyện Nói TOPIK — thi nói riêng</h3>'
-    + '<p class="mut">TOPIK Speaking là bài thi nói riêng, thi trên máy trong 30 phút, gồm 6 nhiệm vụ: trả lời câu hỏi (chuẩn bị 20 giây, nói 30 giây); đóng vai theo tranh (30 giây / 40 giây); kể chuyện theo tranh (40 giây / 60 giây); hoàn thành hội thoại (40 giây / 60 giây); đọc hiểu dữ liệu (70 giây / 80 giây); nêu ý kiến (70 giây / 80 giây). Tranh thật được mô tả bằng chữ (dạng chuyển thể, như HSKK Trung cấp).</p>'
+    + '<p class="mut">TOPIK Speaking là bài thi nói riêng, thi trên máy trong 30 phút, gồm 6 nhiệm vụ: trả lời câu hỏi (chuẩn bị 20 giây, nói 30 giây); đóng vai theo tranh (30 giây / 40 giây); kể chuyện theo tranh (40 giây / 60 giây); hoàn thành hội thoại (40 giây / 60 giây); đọc hiểu dữ liệu (70 giây / 80 giây); nêu ý kiến (70 giây / 80 giây). Tranh thật được mô tả bằng chữ (dạng chuyển thể, như HSKK Trung cấp). NIIED chấm mỗi câu trả lời theo 3 mặt: (1) Nội dung và thực hiện nhiệm vụ — trả lời đúng yêu cầu của đề, làm đủ nhiệm vụ, sắp xếp mạch lạc; (2) Sử dụng ngôn ngữ — dùng từ và ngữ pháp phù hợp tình huống, đa dạng và chính xác; (3) Phát âm và cách truyền đạt — phát âm, ngữ điệu dễ hiểu, tốc độ tự nhiên. Thang điểm 0–200, cấp 1: 20–49, cấp 2: 50–89, cấp 3: 90–109, cấp 4: 110–129, cấp 5: 130–159, cấp 6: 160–200.</p>'
     + '<div class="row"><button class="btn" id="tpSpeakExamBtn">Luyện Nói TOPIK →</button></div>'
     + '<p class="mut">Nghe mẫu rồi đọc to từng câu — máy kiểm tra có nghe ra không. VIP được AI chấm sâu 4 tiêu chí ở bài thi Nói (ghi âm câu trả lời mở ở từng nhiệm vụ rồi bấm chấm ở màn kết thúc); tài khoản thường tự đối chiếu bài mẫu.</p></section>';
 }
@@ -30336,7 +30495,8 @@ function tcTpSpeakExamNorm(track, it, i) {
     prompt: it.w || "", rom: it.rom || "", promptVi: it.vi || "",
     ans: it.ans || "", ansRom: it.ansRom || "", ansVi: it.ansVi || "",
     listen: ((it.sitKo || "") + " " + (it.w || "")).trim(),
-    micRef: it.ans || ""
+    micRef: it.ans || "",
+    criteria: it.criteria || []
   };
 }
 /* v217 (2): pha thi noi TC/TP theo dung de that — TC muc 8 (index 7) doc thong tin chung
@@ -30373,6 +30533,7 @@ function tcTpSpeakBodyHTML(track, n, i) {
     if (n.sitKo || n.sitVi) h += '<p><b>Tình huống (dạng chuyển thể — mô tả bằng chữ):</b></p>' + (n.sitKo ? '<p><b>' + esc(n.sitKo) + '</b></p><p class="mut">' + esc(n.sitRom) + '</p>' : '') + '<p class="mut">' + esc(n.sitVi) + '</p>';
     h += '<p><b>' + esc(n.prompt) + '</b></p>' + (n.rom ? '<p class="mut">' + esc(n.rom) + '</p>' : '') + '<p class="mut">' + esc(n.promptVi) + '</p>';
     if (n.ans) h += '<p>Câu trả lời mẫu (đọc to để luyện; bài nói thật là câu trả lời mở của bạn):</p><p><b>' + esc(n.ans) + '</b></p>' + (n.ansRom ? '<p class="mut">' + esc(n.ansRom) + '</p>' : '') + '<p class="mut">' + esc(n.ansVi) + '</p>';
+    if (n.criteria && n.criteria.length) h += '<p><b>Tiêu chí chấm của NIIED (3 mặt, áp dụng cho mọi nhiệm vụ):</b></p><p>' + n.criteria.map(function (c, i) { return (i + 1) + '. ' + esc(c); }).join('<br>') + '</p>';
   }
   return h;
 }
@@ -30555,6 +30716,8 @@ function dedupTcTpMockTests(list) {
   return out;
 }
 function tcNorm() {
+  if (!state.tcFixedKeys || typeof state.tcFixedKeys !== "object") state.tcFixedKeys = {};
+  tcTpFixedBackfill("tc");
   if (!state.tcDone || typeof state.tcDone !== "object") state.tcDone = {};
   if (!Array.isArray(state.tcHard)) state.tcHard = [];
   if (!Array.isArray(state.tcMockTests)) state.tcMockTests = [];
@@ -30571,7 +30734,8 @@ function tcStepMeta(id) {
   if (k === "r") { var r = (typeof TC_READ !== "undefined") ? TC_READ[n] : null; return r ? { kind: "read", title: "Đọc Part " + r.part + ": " + r.title, ref: n } : null; }
   if (k === "s") { var sp = (typeof TC_SPEAK !== "undefined") ? TC_SPEAK[n] : null; return sp ? { kind: "speak", title: "Nói: " + sp.title, ref: n } : null; } /* v127: bai Noi TOEIC */
   if (k === "w") { var wr = (typeof TC_WRITE !== "undefined") ? TC_WRITE[n] : null; return wr ? { kind: "write", title: "Viết: " + wr.title, ref: n } : null; } /* v152 S15: bai Viet TOEIC w0-w7 (2 moi chang) */
-  if (k === "p") { var pr = (typeof TC_PRON !== "undefined") ? TC_PRON[n] : null; return pr ? { kind: "pron", title: pr.title, ref: n } : null; } /* v167 F3: buoc Phat am TOEIC p0-p3 (1 dau moi chang) */
+  if (k === "p") { var pr = (typeof TC_PRON !== "undefined") ? TC_PRON[n] : null; return pr ? { kind: "pron", title: pr.title, ref: n } : null; } /* v167 F3: buoc Phat am TOEIC p0-p3 (1 dau moi chang); v266 W4: p4-p7 sieu am doan som; v266 W6 X3: p8-p11 on nhom 44 am theo chang */
+  if (k === "o") { var ro = (typeof TC_ROLE !== "undefined") ? TC_ROLE[n] : null; return ro ? { kind: "role", title: "Nhập vai: " + ro.title, ref: n } : null; } /* v266 W4 (TC#9): buoc Nhap vai TOEIC o0-o31 (8 moi chang, ngang ZH_ROLE) */
   if (k === "c") { var ck = (typeof TC_CHECK_ALL !== "undefined") ? TC_CHECK_ALL[n] : null; return ck ? { kind: "check", title: ck.title, ref: n } : null; }
   if (id === "m0") return { kind: "mock", title: "Thi thử TOEIC chặng 900 — đủ 200 câu", ref: 0 };
   if (id === "m450") return { kind: "mock", title: "Thi thử TOEIC chặng 450 — 120 câu", ref: 450 };
@@ -31352,6 +31516,98 @@ function renderTcTpVocab5(track, stepId, back) {
    (RB_SPEAK_CRITERIA_TXT) + bai mau de doi chieu. Nut Xong chi mo khi da nghe
    het cac cau mau (nghe bang TTS, khong can mic) — may khong mic van hoc het
    bai duoc (luat v112). */
+/* v266 W4 (TC#9): NHAP VAI TOEIC — 32 kich ban san (TC_ROLE), theo mau renderZhRole
+   nhung viet theo kieu TC (tcBackBtnHTML/tcWireBack/tcMarkDone, khong dung doi tuong
+   bai l cua ZH). Turn doi tac: nut Nghe (speakAuto, giong may en-GB); turn cua ban:
+   doc to, khong cham diem. Nut Xong chi mo khi da nghe het cac luot doi tac. */
+function renderTcRole(app, m, id, back, skipBanner) {
+  var r = TC_ROLE[m.ref]; if (!r) return;
+  var st = TC_STAGES[tcStepStage(id)] || {};
+  var eyebrow = "TOEIC · NHẬP VAI · " + esc(st.title || "");
+  function theoryHTML() {
+    return tcBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">' + eyebrow + '</p><h2>Nhập vai: ' + esc(r.title) + '</h2>'
+      + '<p><b>Tình huống:</b> ' + esc(r.setting) + '</p>'
+      + '<p><b>Vai của bạn:</b> ' + esc(r.you) + '</p><p><b>Vai đối tác:</b> ' + esc(r.partner) + '</p>'
+      + '<p><b>Mục tiêu:</b> ' + esc(r.goal) + '</p>'
+      + '<p><b>Cụm câu dùng được:</b> ' + r.chunks.map(function (ch) { return esc(ch); }).join(" · ") + '</p>'
+      + '<p>💡 <b>Mẹo thực chiến:</b> ' + esc(r.tip) + '</p>'
+      + '<p class="mut">Tình huống này không chấm điểm — luyện nói tự do, nói thành tiếng theo lượt của bạn.</p>'
+      + '<div class="row"><button class="btn btn-primary" id="tcRoleStart">Vào luyện tập →</button></div></section>';
+  }
+  function practiceHTML() {
+    var turns = (r.turns || []).map(function (t, i) {
+      if (t.from === "partner") return '<div class="qblock"><p><b>Lượt ' + (i + 1) + '/' + r.turns.length + ' · ' + esc(r.partner) + ':</b></p><p><b>' + esc(t.text) + '</b></p><p class="mut">' + esc(t.vi) + '</p><div class="row"><button class="btn" data-tcroleline="' + i + '">🔊 Nghe</button></div></div>';
+      return '<div class="qblock"><p><b>Lượt ' + (i + 1) + '/' + r.turns.length + ' · Lượt của bạn — đọc thành tiếng:</b></p><p><b>' + esc(t.text) + '</b></p><p class="mut">' + esc(t.vi) + '</p><p class="mut">Nói to lượt này, không chấm điểm.</p></div>';
+    }).join("");
+    var nPartner = (r.turns || []).filter(function (t) { return t.from === "partner"; }).length;
+    return tcBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">' + eyebrow + '</p><h2>Nhập vai: ' + esc(r.title) + '</h2>'
+      + '<p><b>Vai của bạn:</b> ' + esc(r.you) + ' · <b>Vai đối tác:</b> ' + esc(r.partner) + '</p><p><b>Mục tiêu:</b> ' + esc(r.goal) + '</p><p class="mut">Nghe lượt đối tác rồi nói to lượt của bạn. Hiểu ý rồi nói lại bằng lời của mình cũng được. Nút “Xong bài này” chỉ mở khi đã nghe hết các lượt đối tác.</p>'
+      + '<p class="mut" id="tcRoleHeard">Đã nghe: 0/' + nPartner + ' lượt đối tác.</p>' + turns
+      + '<div class="row"><button class="btn btn-primary" id="tcRoleFinish" disabled>Xong bài này (+10 XP)</button></div></section>';
+  }
+  app.innerHTML = theoryHTML();
+  tcWireBack(back);
+  document.getElementById("tcRoleStart").onclick = function () {
+    var heard = {};
+    var nPartner = (r.turns || []).filter(function (t) { return t.from === "partner"; }).length;
+    app.innerHTML = practiceHTML();
+    tcWireBack(back);
+    var fin = document.getElementById("tcRoleFinish");
+    function refresh() {
+      var n = 0; (r.turns || []).forEach(function (t, i) { if (t.from === "partner" && heard[i]) n++; });
+      var el = document.getElementById("tcRoleHeard"); if (el) el.textContent = "Đã nghe: " + n + "/" + nPartner + " lượt đối tác.";
+      if (fin) fin.disabled = !(n >= nPartner);
+    }
+    Array.prototype.forEach.call(app.querySelectorAll("[data-tcroleline]"), function (b) {
+      b.onclick = function () { var i = +b.dataset.tcroleline; try { speakAuto(r.turns[i].text); } catch (e) {} heard[i] = true; refresh(); };
+    });
+    fin.onclick = function () { if (tcMarkDone(id)) { fin.textContent = "Đã xong ✓"; fin.disabled = true; } };
+  };
+}
+function renderTpRole(app, m, id, back, skipBanner) {
+  var r = TP_ROLE[m.ref]; if (!r) return;
+  var st = TP_STAGES[tpStepStage(id)] || {};
+  var eyebrow = "TOPIK · NHẬP VAI · " + esc(st.title || "");
+  function theoryHTML() {
+    return tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">' + eyebrow + '</p><h2>Nhập vai: ' + esc(r.title) + '</h2>'
+      + '<p><b>Tình huống:</b> ' + esc(r.setting) + '</p>'
+      + '<p><b>Vai của bạn:</b> ' + esc(r.you) + '</p><p><b>Vai đối tác:</b> ' + esc(r.partner) + '</p>'
+      + '<p><b>Mục tiêu:</b> ' + esc(r.goal) + '</p>'
+      + '<p><b>Cụm câu dùng được:</b> ' + r.chunks.map(function (ch) { return esc(ch); }).join(" · ") + '</p>'
+      + '<p>💡 <b>Mẹo thực chiến:</b> ' + esc(r.tip) + '</p>'
+      + '<p class="mut">Tình huống này không chấm điểm — luyện nói tự do, nói thành tiếng theo lượt của bạn. Kính ngữ (존댓말) đã dùng đúng mức trang trọng của từng tình huống.</p>'
+      + '<div class="row"><button class="btn btn-primary" id="tpRoleStart">Vào luyện tập →</button></div></section>';
+  }
+  function practiceHTML() {
+    var turns = (r.turns || []).map(function (t, i) {
+      if (t.from === "partner") return '<div class="qblock"><p><b>Lượt ' + (i + 1) + '/' + r.turns.length + ' · ' + esc(r.partner) + ':</b></p><p><b>' + esc(t.text) + '</b></p><p class="mut">' + esc(t.rom || "") + '</p><p class="mut">' + esc(t.vi) + '</p><div class="row"><button class="btn" data-tproleline="' + i + '">🔊 Nghe</button></div></div>';
+      return '<div class="qblock"><p><b>Lượt ' + (i + 1) + '/' + r.turns.length + ' · Lượt của bạn — đọc thành tiếng:</b></p><p><b>' + esc(t.text) + '</b></p><p class="mut">' + esc(t.rom || "") + '</p><p class="mut">' + esc(t.vi) + '</p><p class="mut">Nói to lượt này, không chấm điểm.</p></div>';
+    }).join("");
+    var nPartner = (r.turns || []).filter(function (t) { return t.from === "partner"; }).length;
+    return tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">' + eyebrow + '</p><h2>Nhập vai: ' + esc(r.title) + '</h2>'
+      + '<p><b>Vai của bạn:</b> ' + esc(r.you) + ' · <b>Vai đối tác:</b> ' + esc(r.partner) + '</p><p><b>Mục tiêu:</b> ' + esc(r.goal) + '</p><p class="mut">Nghe lượt đối tác rồi nói to lượt của bạn. Hiểu ý rồi nói lại bằng lời của mình cũng được. Nút “Xong bài này” chỉ mở khi đã nghe hết các lượt đối tác.</p>'
+      + '<p class="mut" id="tpRoleHeard">Đã nghe: 0/' + nPartner + ' lượt đối tác.</p>' + turns
+      + '<div class="row"><button class="btn btn-primary" id="tpRoleFinish" disabled>Xong bài này (+10 XP)</button></div></section>';
+  }
+  app.innerHTML = theoryHTML();
+  tpWireBack(back);
+  document.getElementById("tpRoleStart").onclick = function () {
+    var heard = {};
+    var nPartner = (r.turns || []).filter(function (t) { return t.from === "partner"; }).length;
+    app.innerHTML = practiceHTML();
+    tpWireBack(back);
+    var fin = document.getElementById("tpRoleFinish");
+    function refresh() {
+      var n = 0; (r.turns || []).forEach(function (t, i) { if (t.from === "partner" && heard[i]) n++; });
+      var el = document.getElementById("tpRoleHeard"); if (el) el.textContent = "Đã nghe: " + n + "/" + nPartner + " lượt đối tác.";
+      if (fin) fin.disabled = !(n >= nPartner);
+    }
+    Array.prototype.forEach.call(app.querySelectorAll("[data-tproleline]"), function (b) {
+      b.onclick = function () { var i = +b.dataset.tproleline; try { speakAuto(r.turns[i].text); } catch (e) {} heard[i] = true; refresh(); };
+    });
+    fin.onclick = function () { if (tpMarkDone(id)) { fin.textContent = "Đã xong ✓"; fin.disabled = true; } };
+  };
+}
 function renderTcSpeak(app, m, id, back, skipBanner) {
   var s = TC_SPEAK[m.ref]; if (!s) return;
   var st = TC_STAGES[tcStepStage(id)] || {};
@@ -31445,25 +31701,66 @@ function renderTcWrite(app, m, id, back, skipBanner) {
   var w = TC_WRITE[m.ref]; if (!w) return;
   var st = TC_STAGES[tcStepStage(id)] || {};
   var eyebrow = "TOEIC · VIẾT · " + esc(st.title || "");
-  /* v185 TID U7 — Writing Builder 6 bước (thay khung 3 bước cũ).
-     Giữ nguyên: tự chấm theo bảng tiêu chí, không có máy chấm tự động; lưu
-     xong tcMarkDone(id). Holder wbL giữ state Builder ngoài render() vì hàm
-     này giữ state trong closure, không có đối tượng bài l. */
+  /* v266 W4 (TC#7) — thang diem ETS + AI cham 4 tieu chi cho VIP (mau EN
+     wbRender aiMode "skill", cong VIP v104). Thang ETS theo cau (ETS TOEIC
+     Writing): Q1-5 viet cau theo tranh 0-3, Q6-7 tra loi email 0-4, Q8 luan
+     0-5. Diem AI la uoc luong tham khao theo 4 tieu chi viet chung, KHONG
+     phai diem ETS — nhan trung thuc o khoi AI va ghi chu thang ETS rieng.
+     Khong VIP: thong bao VIP mau v104 + tu cham checklist nhu cu, khong nut AI.
+     Holder wbL giữ state Builder ngoài render() vì hàm này giữ state trong
+     closure, không có đối tượng bài l. */
+  function tcEtsScale(q) {
+    if (q === "1-5") return "Thang điểm ETS cho câu này (Q1–5, viết câu theo tranh): 0–3.";
+    if (q === "6-7") return "Thang điểm ETS cho câu này (Q6–7, trả lời email): 0–4.";
+    if (q === "8") return "Thang điểm ETS cho câu này (Q8, bài luận nêu quan điểm): 0–5.";
+    return "Thang điểm ETS (TOEIC Writing): Q1–5: 0–3, Q6–7: 0–4, Q8: 0–5.";
+  }
   var wbL = {};
   var head = tcBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">' + eyebrow + '</p><h2>' + esc(w.title) + '</h2>'
-    + '<p class="mut">Bài Viết TOEIC theo dạng bài thi TOEIC Writing (thuộc bộ thi TOEIC Speaking &amp; Writing của ETS, riêng với bài thi Nghe–Đọc): 8 câu — 5 câu viết câu theo tranh, 2 email trả lời, 1 bài luận. Tự chấm theo bảng tiêu chí, không có máy chấm tự động.</p></section>';
-  var tcTask = { key: "tcWrite:" + m.ref, track: "tc", title: "Viết: " + w.title, prompt: w.prompt, model: w.model, modelNote: w.modelNote, phrases: w.hints, checklist: w.checklist, eyebrow: "TOEIC · VIẾT · " + (st.title || "") };
+    + '<p class="mut">Bài Viết TOEIC theo dạng bài thi TOEIC Writing (thuộc bộ thi TOEIC Speaking &amp; Writing của ETS, riêng với bài thi Nghe–Đọc): 8 câu — 5 câu viết câu theo tranh, 2 email trả lời, 1 bài luận. ' + esc(tcEtsScale(w.q)) + ' Tài khoản VIP được AI chấm bản nháp theo 4 tiêu chí ở bước 5; tài khoản thường tự chấm theo bảng tiêu chí.</p></section>';
+  var tcTask = { key: "tcWrite:" + m.ref, track: "tc", title: "Viết: " + w.title, prompt: w.prompt, model: w.model, modelNote: w.modelNote, phrases: w.hints, checklist: w.checklist, eyebrow: "TOEIC · VIẾT · " + (st.title || ""), headNote: tcEtsScale(w.q) + " Điểm AI (nếu có) là ước lượng tham khảo theo 4 tiêu chí viết chung — không phải điểm ETS." };
   function render() {
   wbRender(app, wbL, tcTask, {
     backHTML: head,
     wireBack: function () { tcWireBack(back); },
     rerender: render,
-    aiMode: "none",
-    noAiNote: "Bài luyện này chỉ tự chấm theo bảng tiêu chí — không có máy chấm tự động.",
+    aiMode: "skill",
     saveLabel: "Lưu bản sửa (+10 XP)",
+    aiBlockHTML: function (ll, tk) {
+      var aw = ll.aiWrite || {};
+      var h = '<div class="qblock"><h3>AI chấm 4 tiêu chí (VIP)</h3>';
+      if (aw.err) h += '<p>' + esc(aw.err) + '</p>';
+      if (!aw.parsed && !aw.err) h += '<p class="mut">Bấm “AI chấm Viết 4 tiêu chí” để AI chấm bản nháp theo 4 tiêu chí viết chung (cần đăng nhập VIP; chưa đăng nhập thì web không gọi mạng — hãy đăng nhập rồi bấm lại). Điểm AI là ước lượng tham khảo — không phải điểm ETS (' + esc(tcEtsScale(w.q)) + ').</p>';
+      if (aw.parsed && aw.parsed.full) {
+        aw.parsed.criteria.forEach(function (c) { h += '<p><b>' + esc(c.name) + ': ' + fmtBandComma(c.band) + '</b> — ' + esc(c.note) + '</p>'; });
+        h += '<p><b>Điểm ước lượng bản nháp (thang tham khảo): ' + fmtBandComma(aw.parsed.overall) + '</b> <span class="mut">(Máy ước lượng — không phải điểm ETS)</span></p>';
+        if (aw.parsed.good && aw.parsed.good.length) h += '<div class="sumcard"><h3>PHẦN ỔN — giữ nguyên</h3>' + aw.parsed.good.map(function (g) { return '<p><span class="ai-seg ai-seg-green">' + esc(g.quote) + ' <span class="ai-seg-lab">đúng</span></span> — ' + esc(g.why) + ' <button class="btn" data-spec-good="' + esc(g.quote) + '" data-spec-good-why="' + esc(g.why) + '">Lưu cụm này vào Sổ từ/cụm</button></p>'; }).join("") + '</div>';
+        if (aw.parsed.fix && aw.parsed.fix.length) h += '<div class="sumcard"><h3>PHẦN CẦN SỬA — chỉ đúng chỗ</h3>' + aw.parsed.fix.map(function (f) { return '<p><span class="ai-seg ai-seg-red">' + esc(f.quote) + ' <span class="ai-seg-lab">sai</span></span> — ' + esc(f.why) + (f.fix ? ' — <b>Sửa thành: ' + esc(f.fix) + '</b>' : '') + '</p>'; }).join("") + '</div>';
+        if (aw.parsed.tips && aw.parsed.tips.length) h += '<div class="sumcard"><h3>NOTE — VIẾT HAY HƠN (khuyến nghị nâng cấp, không phải lỗi sai)</h3>' + aw.parsed.tips.map(function (tp) { return '<p>Đoạn: “' + esc(tp.quote) + '” — ' + esc(tp.why) + (tp.rewrite ? ' — <b>Viết lại: ' + esc(tp.rewrite) + '</b>' : '') + '</p>'; }).join("") + '</div>';
+      } else if (aw.parsed && !aw.parsed.full) {
+        h += '<p class="mut">AI trả lời chưa đúng định dạng 4 tiêu chí nên chưa tách được điểm từng tiêu chí — toàn văn AI trả lời:</p><p>' + esc(aw.parsed.raw || "") + '</p><p class="mut">Điểm chưa có vì AI trả dở dang — bạn vẫn có thể viết lại bản sửa theo góp ý (nếu có), hoặc bấm “AI chấm Viết 4 tiêu chí” để chấm lại.</p>';
+      }
+      h += '<div class="row" style="margin-top:8px"><button class="btn btn-primary" id="wrAiBtn"' + (aw.busy ? ' disabled' : '') + '>' + (aw.busy ? 'Đang chấm...' : 'AI chấm Viết 4 tiêu chí') + '</button></div></div>';
+      return h;
+    },
+    aiWire: function (ll, tk) {
+      var b = document.getElementById("wrAiBtn"); if (!b) return;
+      b.onclick = function () {
+        var tries = 0;
+        (function gradeOnce() {
+          ll.aiWrite = { busy: true, err: "" }; render();
+          callAiTutorWriting(w.title, w.prompt, (ll.wb && ll.wb.essay) || "", "Viết TOEIC").then(function (res) {
+            var pp = parseAiDetailReply(res.reply, "writing");
+            if (!pp.full && tries < 2) { tries++; gradeOnce(); return; }
+            ll.aiWrite = { parsed: pp }; render();
+          }, function (err) { ll.aiWrite = { err: (err && err.message) || String(err) }; render(); });
+        })();
+      };
+    },
     onSave: function (essay, rewrite, wb) {
       if (!state.writingAttempts) state.writingAttempts = {};
-      state.writingAttempts[tcTask.key] = { draft: essay, rewrite: rewrite, selfRel: wbAvgScore(wb), hints: wb.hints, at: todayStr() };
+      var aiBand = (msIsVip() && wbL.aiWrite && wbL.aiWrite.parsed && wbL.aiWrite.parsed.full) ? wbL.aiWrite.parsed.overall : null;
+      state.writingAttempts[tcTask.key] = { draft: essay, rewrite: rewrite, aiBand: aiBand, selfCheck: !msIsVip(), selfRel: wbAvgScore(wb), hints: wb.hints, at: todayStr() };
       saveState(); tcMarkDone(id); wb.done = true; render();
     }
   });
@@ -31488,6 +31785,28 @@ function renderTcPron(app, m, id, back, skipBanner) {
     fin.onclick = function () { if (tcMarkDone(id)) { fin.textContent = "Đã xong ✓"; fin.disabled = true; } };
     return;
   }
+  /* v266 W6 X3: nhom on 44 am — dung lai bai am san co: moi am hien ky hieu,
+     tu vi du + nghia Viet + cau cong so (tcSen), nut mo dung bai am do qua
+     openLesson pron + sound (co tcPron de bai am dung du lieu TC, khoa tuan
+     tu phTryOpenSound giu nguyen nhu mo tu chan doan). */
+  if (pr.mode === "sounds") {
+    var __ord = (typeof phAllOrder === "function") ? phAllOrder() : [];
+    var __grp = __ord.slice(pr.from || 0, (pr.from || 0) + (pr.count || 11));
+    var __doneG = 0; __grp.forEach(function (s) { try { if (phDone(s)) __doneG++; } catch (e) {} });
+    var __rows = __grp.map(function (s) {
+      var e = (typeof phEntry === "function") ? phEntry(s) : null; if (!e) return "";
+      var dd = ""; try { dd = phDone(s) ? " ✓" : ""; } catch (e2) {}
+      return '<p><b>/' + esc(s) + '/</b>' + dd + ' — ' + esc(e.w) + ' (' + esc(e.vi) + ') · ' + esc(e.tcSen || e.sen || "") + ' <button class="btn" data-tcsound="' + esc(s) + '">Học âm này →</button></p>';
+    }).join("");
+    app.innerHTML = head + '<p class="mut">Ôn lại đúng nhóm âm này trong 44 âm tiếng Anh — mỗi âm có video riêng (dạy bằng tiếng Việt, thấy rõ miệng) và câu công sở đi kèm. Học theo thứ tự: xong âm trước mới mở âm sau.</p>'
+      + '<p><b>Đã thuộc ' + __doneG + '/' + __grp.length + ' âm trong nhóm.</b></p>' + __rows
+      + '<div class="row" style="margin-top:8px"><button class="btn" id="tcPronFinish">Xong bài này (+10 XP)</button></div></section>';
+    tcWireBack(back);
+    app.querySelectorAll("[data-tcsound]").forEach(function (b) { b.onclick = function () { var sym = b.getAttribute("data-tcsound"); if (phTryOpenSound(sym, { tcPron: true })) { var ll = { type: "pron", step: stepById("pron1"), sound: sym, sub: 0, tcStep: id, tcPron: true }; openLesson(ll); } }; });
+    var __finS = document.getElementById("tcPronFinish");
+    __finS.onclick = function () { if (tcMarkDone(id)) { __finS.textContent = "Đã xong ✓"; __finS.disabled = true; } };
+    return;
+  }
   var t = (typeof RB_PRON_TOPICS !== "undefined") ? RB_PRON_TOPICS[pr.topic] : null;
   if (!t) return;
   var ex = (t.examples || []).map(function (e) { return '<p>· ' + esc(e) + '</p>'; }).join("");
@@ -31510,6 +31829,7 @@ function tcOpenStep(id, backTab) {
   var skipBanner = tcSkipBanner(id);
   if (m.kind === "vocab") { renderTcTpVocab5("tc", id, back); /* v107e: vao bai tu vung TOEIC thi dua dau the ve khung nhin ngay (nhu openLesson cua EN/ZH). */ vkScrollCardTop(); return; }
   if (m.kind === "speak") { renderTcSpeak(app, m, id, back, skipBanner); return; } /* v127 */
+  if (m.kind === "role") { renderTcRole(app, m, id, back, skipBanner); return; } /* v266 W4 (TC#9) */
   if (m.kind === "write") { renderTcWrite(app, m, id, back, skipBanner); return; } /* v152 S15 */
   if (m.kind === "pron") { renderTcPron(app, m, id, back, skipBanner); return; } /* v167 F3 */
   if (m.kind === "gram") {
@@ -32285,6 +32605,8 @@ function viewReviewTc(app) {
 var tpMockTimer = null;
 function tpSpeak(text, rate, onend) { try { if (window.speechSynthesis && window.SpeechSynthesisUtterance) { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "ko-KR"; u.rate = rate || 0.85; if (onend) u.onend = onend; window.speechSynthesis.speak(u); } } catch (e) {} } /* v131: them rate cho nut nghe cham "oc sen" 0,5x o man chi tiet am tiet; v139 (M7): them onend cho workspace tu dong sang cau */
 function tpNorm() {
+  if (!state.tpFixedKeys || typeof state.tpFixedKeys !== "object") state.tpFixedKeys = {};
+  tcTpFixedBackfill("tp");
   if (!state.tpDone || typeof state.tpDone !== "object") state.tpDone = {};
   if (!Array.isArray(state.tpHard)) state.tpHard = [];
   if (!Array.isArray(state.tpMockTests)) state.tpMockTests = [];
@@ -32305,10 +32627,11 @@ function tpStepMeta(id) {
   if (k === "s") { var sp = (typeof TP_SPEAK !== "undefined") ? TP_SPEAK[n] : null; return sp ? { kind: "speak", title: "Nói: " + sp.title, ref: n } : null; } /* v136: bai Noi TOPIK s0-s15 (M6) */
   if (k === "k") { var ck2 = (typeof TP_CHECK !== "undefined") ? TP_CHECK[n] : null; return ck2 ? { kind: "check", title: ck2.title, ref: n } : null; }
   if (k === "w") { return (typeof TP_WRITE !== "undefined") ? { kind: "write", title: n === 0 ? "Viết TOPIK II: nhiệm vụ 51–52 (điền câu)" : n === 1 ? "Viết TOPIK II: nhiệm vụ 53–54 (luận)" : n === 2 ? "Luyện viết Cấp 1: điền câu đơn giản" : n === 3 ? "Luyện viết Cấp 2: điền câu ghép + đoạn ngắn" : n === 4 ? "Luyện viết Cấp 3: điền câu 51–52" : n === 5 ? "Luyện viết Cấp 3: luận ngắn 53" : n === 6 ? "Luyện viết Cấp 4: điền câu 51–52" : n === 7 ? "Luyện viết Cấp 4: luận ngắn 53 nâng cao" : n === 8 ? "Luyện viết Cấp 5: điền câu 51–52 học thuật" : n === 9 ? "Luyện viết Cấp 5: luận 53 + làm quen 54" : n === 10 ? "Luyện viết Cấp 6: điền câu 52 khó" : "Luyện viết Cấp 6: luận dài 54", ref: n } : null; }
-  /* v172 F4: buoc bien am "b0".."b6" — 1 quy tac moi chang 2–8 (TP_STAGES[1..7]).
+  /* v172 F4 (SUA v266 W5): buoc bien am "b0".."b6" — b0 o chang 1 (TP_STAGES[0], truoc buoc noi s0/s1), b1–b6 moi chang 2–8 (TP_STAGES[1..7]).
      Du lieu TP_SANDHI (content-new.js), dung lai noi dung man chi tiet am tiet
      (v141) cho b0–b2, b3–b6 doi chieu chuan bien am Han truoc khi viet. */
   if (k === "b") { var sd = (typeof TP_SANDHI !== "undefined") ? TP_SANDHI[n] : null; return sd ? { kind: "sandhi", title: "Biến âm: " + sd.title, ref: n } : null; }
+  if (k === "o") { var ro = (typeof TP_ROLE !== "undefined") ? TP_ROLE[n] : null; return ro ? { kind: "role", title: "Nhập vai: " + ro.title, ref: n } : null; } /* v266 W5 (TP-ROLE): buoc Nhap vai TOPIK o0-o31 (8 moi chang, ngang TC_ROLE) */
   if (id === "m0") return { kind: "mock", title: "Thi thử TOPIK I (70 câu · 100 phút)", ref: 0 }; /* v151 S14: ghi 100 phut len the (lay tu man chi tiet tpOpenMock) */
   if (id === "m1") return { kind: "mock", title: "Thi thử TOPIK II — Cấp 3 (đủ 104 nhiệm vụ)", ref: 1 };
   if (id === "m2") return { kind: "mock", title: "Thi thử TOPIK II — Cấp 4 (đủ 104 nhiệm vụ)", ref: 2 };
@@ -32660,6 +32983,7 @@ function tpOpenStep(id, backTab) {
   }
   if (m.kind === "vocab") { renderTcTpVocab5("tp", id, back); /* v107e: vao bai tu vung TOPIK thi dua dau the ve khung nhin ngay (nhu openLesson cua EN/ZH). */ vkScrollCardTop(); return; }
   if (m.kind === "speak") { renderTpSpeak(app, m, id, back, skipBanner); return; } /* v136: bai Noi TOPIK (M6) */
+  if (m.kind === "role") { renderTpRole(app, m, id, back, skipBanner); return; } /* v266 W5 (TP-ROLE) */
   if (m.kind === "gram") {
     var g = TP_GRAMMAR[m.ref];
     /* v173 F6: tach ly thuyet / thuc hanh nhu TC (DOT SOI-D9d) + mau EN/ZH — vi du truoc (nghe tung vi du) -> quy tac trong details -> vao luyen tap moi thay quiz. */
@@ -32804,7 +33128,7 @@ function tpEst(lc, rc) {
 function tpOpenMock(back) {
   var app = document.getElementById("app"); if (!app) return;
   var skipBanner = tpSkipBanner("m0");
-  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ</p><h2>Thi thử TOPIK I</h2><p class="mut">70 câu: 30 câu Nghe + 40 câu Đọc, thời gian tham khảo 100 phút. Đây là bài tự soạn theo đúng tỉ lệ đề thi thật TOPIK I dạng giấy (70 câu, 100 phút). Cấp dưới đây chỉ là ước lượng nội bộ theo quy ước của web (tổng 200 điểm: từ 140 = cấp 2, 80–139 = cấp 1), không phải bảng quy đổi chính thức, nên cấp ước lượng càng mang tính tham khảo.</p><div class="row"><button class="btn btn-primary" id="tpMockStart">Bắt đầu thi thử</button> <button class="btn" id="tpMock2Btn">Thi thử TOPIK II đủ 104 nhiệm vụ →</button></div><div id="tpMockBody"></div></section>';
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ</p><h2>Thi thử TOPIK I</h2><p class="mut">70 câu: 30 câu Nghe + 40 câu Đọc, thời gian tham khảo 100 phút. Đây là bài tự soạn theo đúng tỉ lệ đề thi thật TOPIK I dạng giấy (70 câu, 100 phút). Cấp dưới đây chỉ là ước lượng nội bộ theo quy ước của web (tổng 200 điểm: từ 140 = cấp 2, 80–139 = cấp 1), không phải bảng quy đổi chính thức, nên cấp ước lượng càng mang tính tham khảo.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK I thi trên máy (IBT): 26 câu Nghe (30 phút) + 26 câu Đọc (40 phút), tổng 70 phút, thang điểm 400 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 400): cấp 1: 121–235, cấp 2: 236–400. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web hiện chỉ có thi thử dạng giấy; chưa có thi thử IBT đầy đủ.</p></details><div class="row"><button class="btn btn-primary" id="tpMockStart">Bắt đầu thi thử</button> <button class="btn" id="tpMock2Btn">Thi thử TOPIK II đủ 104 nhiệm vụ →</button></div><div id="tpMockBody"></div></section>';
   tpWireBack(back);
   var tpM2Btn = document.getElementById("tpMock2Btn"); if (tpM2Btn) tpM2Btn.onclick = function () { tpOpenMock2(back); };
   document.getElementById("tpMockStart").onclick = function () {
@@ -32873,7 +33197,7 @@ function tpLevelMin(total) {
 function tpOpenMock2(back, stepId) {
   var app = document.getElementById("app"); if (!app) return;
   var skipBanner = tpSkipBanner(stepId);
-  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ ĐỦ CÂU</p><h2>Thi thử TOPIK II đủ 104 nhiệm vụ</h2><p class="mut">104 nhiệm vụ: 50 câu Nghe + 50 câu Đọc + 4 nhiệm vụ Viết (điền câu kiểu 51, 52 + luận ngắn kiểu 53 + luận dài kiểu 54), thời gian tham khảo 180 phút. Đề thi thật TOPIK II dạng giấy có 104 câu/nhiệm vụ trong 180 phút, 300 điểm (Viết = 100 điểm) — bài này đủ số nhiệm vụ theo đề thật. Điểm Nghe + Đọc quy về /200 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên điểm tổng /300 và cấp vẫn là ước lượng có giới hạn, không mạo nhận là điểm chính thức. Bài thi thử này mở từ bước thi thử riêng của từng cấp 3–6 trên Thế giới cấp độ (mỗi cấp một bước riêng, chung ngân hàng 104 nhiệm vụ). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230 — nhưng bài này chỉ tính Nghe + Đọc /200 (Viết tự chấm, không cộng điểm), nên kết quả chỉ cho “cấp tối thiểu chắc chắn”, không phải cấp chính thức.</p><div class="row"><button class="btn btn-primary" id="tpMock2Start">Bắt đầu thi thử</button></div><div id="tpMock2Body"></div></section>';
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ ĐỦ CÂU</p><h2>Thi thử TOPIK II đủ 104 nhiệm vụ</h2><p class="mut">104 nhiệm vụ: 50 câu Nghe + 50 câu Đọc + 4 nhiệm vụ Viết (điền câu kiểu 51, 52 + luận ngắn kiểu 53 + luận dài kiểu 54), thời gian tham khảo 180 phút. Đề thi thật TOPIK II dạng giấy có 104 câu/nhiệm vụ trong 180 phút, 300 điểm (Viết = 100 điểm) — bài này đủ số nhiệm vụ theo đề thật. Điểm Nghe + Đọc quy về /200 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên điểm tổng /300 và cấp vẫn là ước lượng có giới hạn, không mạo nhận là điểm chính thức. Bài thi thử này mở từ bước thi thử riêng của từng cấp 3–6 trên Thế giới cấp độ (mỗi cấp một bước riêng, chung ngân hàng 104 nhiệm vụ). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230 — nhưng bài này chỉ tính Nghe + Đọc /200 (Viết tự chấm, không cộng điểm), nên kết quả chỉ cho “cấp tối thiểu chắc chắn”, không phải cấp chính thức.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK II thi trên máy (IBT): 30 câu Nghe (35 phút) + 30 câu Đọc (40 phút) + 3 nhiệm vụ Viết (50 phút), tổng 125 phút, thang điểm 600 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe, phần Viết gõ bằng bàn phím tiếng Hàn; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 600): cấp 3: 191–290, cấp 4: 291–360, cấp 5: 361–430, cấp 6: 431–600. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web hiện chỉ có thi thử dạng giấy; chưa có thi thử IBT đầy đủ.</p></details><div class="row"><button class="btn btn-primary" id="tpMock2Start">Bắt đầu thi thử</button></div><div id="tpMock2Body"></div></section>';
   tpWireBack(back);
   document.getElementById("tpMock2Start").onclick = function () {
     var body = document.getElementById("tpMock2Body");

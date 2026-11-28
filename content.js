@@ -27250,7 +27250,7 @@ const CONTENT = {
     },
     {
      "type": "TCOMP",
-     "q": "Trong giấc ngủ sâu, não chuyển thông tin đã chọn từ bộ nhớ ngắn hạn sang bộ nhớ ___.",
+     "q": "During deep sleep, the brain moves selected information from short-term memory to ___ memory.",
      "answer": "long-term memory|long term memory",
      "why": "Bài viết: 'transfers selected information from short-term storage into long-term memory'."
     },
@@ -27267,12 +27267,12 @@ const CONTENT = {
     },
     {
      "type": "SC",
-     "q": "Tóm tắt nào đúng nhất cho đoạn 2?",
+     "q": "Which summary is most accurate for paragraph 2?",
      "options": [
-      "Ngủ sâu giúp não củng cố trí nhớ và hỗ trợ việc học",
-      "Học sinh nên thức khuya để học bài",
-      "Trí nhớ ngắn hạn quan trọng hơn trí nhớ dài hạn",
-      "Não ngừng hoạt động trong giấc ngủ sâu"
+      "Deep sleep helps the brain consolidate memories and supports learning",
+      "Students should stay up late to study",
+      "Short-term memory is more important than long-term memory",
+      "The brain stops working during deep sleep"
      ],
      "a": 0,
      "why": "Đoạn 2 nói về memory consolidation: não chuyển thông tin vào trí nhớ dài hạn khi ngủ sâu."
@@ -27425,7 +27425,7 @@ const CONTENT = {
     },
     {
      "type": "TCOMP",
-     "q": "Trang trại đô thị dùng ít nước hơn nông nghiệp truyền thống vì các hệ thống hiện đại ___ lượng nước cây không hấp thụ.",
+     "q": "Urban farms use less water than traditional farming because modern systems ___ the water that plants do not absorb.",
      "answer": "recycle|recycles",
      "why": "Đoạn B: 'modern systems recycle the water that plants do not absorb'."
     },
@@ -27521,12 +27521,12 @@ const CONTENT = {
     },
     {
      "type": "SC",
-     "q": "Tóm tắt nào đúng nhất cho đoạn C?",
+     "q": "Which summary is most accurate for paragraph C?",
      "o": [
-      "Luyện nhạc giúp trẻ phân biệt âm và nhớ từ mới trong ngoại ngữ dễ hơn",
-      "Trẻ em nên học nhạc thay vì học đọc",
-      "Âm nhạc và ngôn ngữ không liên quan gì nhau",
-      "Các trường học đã bỏ chương trình âm nhạc"
+      "Music training helps children tell similar sounds apart and remember new words in a foreign language more easily",
+      "Children should learn music instead of learning to read",
+      "Music and language have nothing to do with each other",
+      "Schools have dropped their music programmes"
      ],
      "a": 0,
      "why": "Đoạn C: trẻ được luyện nhạc dễ phân biệt âm tương tự trong ngoại ngữ và nhớ từ mới hơn."
@@ -27600,7 +27600,7 @@ const CONTENT = {
     },
     {
      "type": "TCOMP",
-     "q": "Xe đạp penny-farthing có một bánh trước rất ___ khiến việc ngã trở nên nguy hiểm.",
+     "q": "The penny-farthing bicycle had a very ___ front wheel, which made falling dangerous.",
      "answer": "large|enormous|big",
      "why": "Đoạn B: 'an enormous front wheel that let riders travel faster but made falling dangerous'."
     },
@@ -27707,12 +27707,12 @@ const CONTENT = {
     },
     {
      "type": "SC",
-     "q": "Tóm tắt nào đúng nhất cho đoạn 4?",
+     "q": "Which summary is most accurate for paragraph 4?",
      "o": [
-      "Kinh nghiệm sống giúp người lớn chỉ cần học từ, vì họ đã hiểu sẵn các khái niệm",
-      "Người lớn không hiểu gì về công việc kinh doanh",
-      "Trẻ em hiểu các khái niệm nhanh hơn người lớn",
-      "Học ngoại ngữ không cần kinh nghiệm"
+      "Life experience means adults only need to learn words, because they already understand the concepts",
+      "Adults understand nothing about business",
+      "Children understand concepts faster than adults",
+      "Learning a foreign language needs no experience"
      ],
      "a": 0,
      "why": "Đoạn 4: người lớn đã hiểu sẵn khái niệm (họp hành, đàm phán) nên chỉ cần học từ vựng."
@@ -27763,7 +27763,7 @@ const CONTENT = {
     },
     {
      "type": "TCOMP",
-     "q": "Thanh chocolate hiện đại đầu tiên được sản xuất vào năm ___.",
+     "q": "The first modern chocolate bar was made in ___.",
      "answer": "1847",
      "why": "Đoạn C: 'In 1847, a British company produced the first modern chocolate bar'."
     },
@@ -27834,7 +27834,7 @@ const CONTENT = {
    "questions": [
     {
      "type": "TCOMP",
-     "q": "Chương trình bắt đầu với chỉ ___ tình nguyện viên.",
+     "q": "The programme began with only ___ volunteers.",
      "answer": "six|6",
      "why": "Đoạn 2: 'The programme began with just six volunteers'."
     },
@@ -27943,7 +27943,7 @@ const CONTENT = {
     },
     {
      "type": "TCOMP",
-     "q": "Các Bác sĩ đồng ý rằng đi bộ khoảng ___ phút mỗi ngày có thể cải thiện sức khỏe theo nhiều cách.",
+     "q": "Doctors agree that walking for about ___ minutes a day can improve health in many ways.",
      "answer": "thirty|30",
      "why": "Đoạn A: 'a daily walk of about thirty minutes'."
     },

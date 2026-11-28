@@ -21,13 +21,24 @@
      (EN = CONTENT.vocab, ZH = zhSets(), TC = TC_VOCAB, TP = TP_VOCAB),
      khong bia tu. Moi tu co them:
      - w: tu hien thi (tu tieng Anh / chu Han / tu Hangul)
-     - type: chuoi de go/bam (EN/TC = chinh tu; ZH = pinyin KHONG dau;
+     - type: chuoi co so de go/bam (EN/TC = chinh tu; ZH = pinyin KHONG dau;
        TP = chinh tu Hangul, moi am tiet la 1 ky tu de bam theo thu tu)
+       (v266 Z2: chuoi go thuc te cua ZH la G71.typeSeq — pinyin kem so
+       thanh dieu; type chi la dang khong dau de loc/loai tu)
      - py: pinyin co dau thanh (chi ZH, de hien goi y) */
   function trackKey() {
     try { return (typeof state !== "undefined" && state && state.track) || "en"; }
     catch (e) { return "en"; }
   }
+  /* v266 W4 (TC#12): chuan hoa nghia + tu de chong 2 dap an dung trong
+     game — 431 nghia Viet dung chung cho >1 tu TC (vd "hop dong" ->
+     contract / a contract; "dam phan" -> negotiate / negotiation).
+     normVi: chu thuong + gon khoang trang + bo dau cau cuoi; bareW: bo
+     mao tu a/an/the o dau. Hai tu cung nghia khi cung nghia chuan hoa
+     hoac cung dang khong mao tu. */
+  function normVi(v) { return String(v || "").toLowerCase().trim().replace(/\s+/g, " ").replace(/[.,;:!?()""''\-]+$/g, "").trim(); }
+  function bareW(w) { return String(w || "").trim().replace(/^(a|an|the)\s+/i, ""); }
+  function sameMeaning(a, b) { return normVi(a.vi) === normVi(b.vi) || bareW(a.w) === bareW(b.w); }
   function pinyinPlain(py) {
     var m = { "\u0101": "a", "\u00e1": "a", "\u01ce": "a", "\u00e0": "a",
       "\u0113": "e", "\u00e9": "e", "\u011b": "e", "\u00e8": "e",
@@ -38,6 +49,151 @@
       "\u00fc": "v" };
     return String(py || "").replace(/[\u0101\u00e1\u01ce\u00e0\u0113\u00e9\u011b\u00e8\u012b\u00ed\u01d0\u00ec\u014d\u00f3\u01d2\u00f2\u016b\u00fa\u01d4\u00f9\u01d6\u01d8\u01da\u01dc\u00fc]/g,
       function (ch) { return m[ch] || ch; });
+  }
+  /* v266 Sóng 3 (Z2): pinyin kèm số thanh điệu cho game gõ tiếng Trung.
+     Quy tắc (GB/T 16159-2012, thanh gốc; ü sau j/q/x/y viết u nhưng chấm
+     đúng thanh của ü): mỗi âm tiết gõ kèm số thanh 1–4, thanh nhẹ gõ 5
+     (vd "zhōngguó" → "zhong1guo2", "mǎ" → "ma3", "nǚ" → "nv3",
+     "xièxie" → "xie4xie5", "吗" → "ma5"). Gõ sai thanh = sai.
+     Cách làm: đọc số thanh từ dấu có sẵn trong dữ liệu (không tự tính
+     vị trí đặt dấu); tách âm tiết bằng initial dài nhất + final dài nhất
+     trong 36 vận mẫu; "r" nhi hóa dính vào âm tiết trước; từ không tách
+     được trả null (game giữ nguyên gõ không dấu cho từ đó). */
+  var PINYIN_TONE = { "\u0101": 1, "\u00e1": 2, "\u01ce": 3, "\u00e0": 4,
+    "\u0113": 1, "\u00e9": 2, "\u011b": 3, "\u00e8": 4,
+    "\u012b": 1, "\u00ed": 2, "\u01d0": 3, "\u00ec": 4,
+    "\u014d": 1, "\u00f3": 2, "\u01d2": 3, "\u00f2": 4,
+    "\u016b": 1, "\u00fa": 2, "\u01d4": 3, "\u00f9": 4,
+    "\u01d6": 1, "\u01d8": 2, "\u01da": 3, "\u01dc": 4 };
+  var PINYIN_INITIALS = ["zh", "ch", "sh", "b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h", "j", "q", "x", "r", "z", "c", "s", "y", "w"];
+  /* Vận mẫu dạng chữ thường đã bỏ dấu (ü viết "v" như pinyinPlain):
+     "ue" chỉ sau y/q/x (yue, que, xue); "ve"/"vn"/"van" là üe/ün/üan. */
+  var PINYIN_FINALS = ["iang", "iong", "uang", "ueng", "ang", "eng", "ong", "uai", "uan", "iao", "ian", "ing", "van", "ai", "ei", "ao", "ou", "an", "en", "er", "ia", "ie", "iu", "in", "ua", "uo", "ui", "un", "ve", "vn", "ue", "a", "o", "e", "i", "u", "v"];
+  /* Bảng vận mẫu cho phép theo từng thanh mẫu (chuẩn GB/T 16159-2012 —
+     tránh tách sai qua ranh giới từ: "zǐnǚ" là zi + nv, không phải zin + v;
+     "tú ér" là tu + er, không phải tuer). Dạng chữ thường đã bỏ dấu
+     (ü viết "v" như pinyinPlain). */
+  var PINYIN_FINALS_AFTER = {
+    "": ["a", "ai", "an", "ang", "ao", "e", "ei", "en", "eng", "er", "o", "ou"],
+    "y": ["a", "e", "ao", "ou", "an", "ang", "ong", "i", "in", "ing", "iong", "u", "ue", "uan", "un"],
+    "w": ["a", "ai", "an", "ang", "e", "ei", "en", "eng", "o", "u"],
+    "j": ["i", "ia", "ie", "iao", "iu", "ian", "in", "iang", "ing", "iong", "u", "ue", "uan", "un"],
+    "q": ["i", "ia", "ie", "iao", "iu", "ian", "in", "iang", "ing", "iong", "u", "ue", "uan", "un"],
+    "x": ["i", "ia", "ie", "iao", "iu", "ian", "in", "iang", "ing", "iong", "u", "ue", "uan", "un"],
+    "b": ["a", "o", "ai", "ei", "ao", "an", "en", "ang", "eng", "i", "ie", "iao", "ian", "in", "iang", "ing", "u"],
+    "p": ["a", "o", "ai", "ei", "ao", "ou", "an", "en", "ang", "eng", "i", "ie", "iao", "ian", "in", "iang", "ing", "u"],
+    "m": ["a", "o", "e", "ai", "ei", "ao", "ou", "an", "en", "ang", "eng", "i", "ie", "iao", "iu", "ian", "in", "iang", "ing", "u"],
+    "f": ["a", "o", "an", "ang", "eng", "ei", "en", "ou", "u"],
+    "d": ["a", "o", "e", "ai", "ei", "ao", "ou", "an", "ang", "eng", "ong", "i", "ie", "iao", "iu", "ian", "ing", "u", "uo", "ui", "uan", "un"],
+    "t": ["a", "o", "e", "ai", "ao", "ou", "an", "ang", "eng", "ong", "i", "ie", "iao", "ian", "ing", "u", "uo", "ui", "uan", "un"],
+    "n": ["a", "o", "e", "ai", "ei", "ao", "ou", "an", "en", "ang", "eng", "ong", "i", "ia", "ie", "iao", "iu", "ian", "in", "iang", "ing", "u", "uo", "uan", "un", "v", "ve", "vn", "van"],
+    "l": ["a", "o", "e", "ai", "ei", "ao", "ou", "an", "en", "ang", "eng", "ong", "i", "ia", "ie", "iao", "iu", "ian", "in", "iang", "ing", "u", "uo", "uan", "un", "v", "ve", "vn", "van"],
+    "g": ["a", "o", "e", "ai", "ei", "ao", "ou", "an", "en", "ang", "eng", "ong", "u", "ua", "uo", "uai", "ui", "uan", "un", "uang", "ueng"],
+    "k": ["a", "o", "e", "ai", "ao", "ou", "an", "en", "ang", "eng", "ong", "u", "ua", "uo", "uai", "ui", "uan", "un", "uang", "ueng"],
+    "h": ["a", "o", "e", "ai", "ei", "ao", "ou", "an", "en", "ang", "eng", "ong", "u", "ua", "uo", "uai", "ui", "uan", "un", "uang", "ueng"],
+    "z": ["a", "o", "e", "ai", "ao", "ou", "an", "en", "ang", "eng", "ong", "i", "u", "uo", "ui", "uan", "un"],
+    "c": ["a", "o", "e", "ai", "ao", "ou", "an", "en", "ang", "eng", "ong", "i", "u", "uo", "ui", "uan", "un"],
+    "s": ["a", "o", "e", "ai", "ao", "ou", "an", "en", "ang", "eng", "ong", "i", "u", "uo", "ui", "uan", "un"],
+    "zh": ["a", "o", "e", "ai", "ao", "ou", "an", "en", "ang", "eng", "ong", "i", "u", "ua", "uo", "uai", "ui", "uan", "un", "uang", "ueng"],
+    "ch": ["a", "o", "e", "ai", "ao", "ou", "an", "en", "ang", "eng", "ong", "i", "u", "ua", "uo", "uai", "ui", "uan", "un", "uang", "ueng"],
+    "sh": ["a", "o", "e", "ai", "ei", "ao", "ou", "an", "en", "ang", "eng", "i", "u", "ua", "uo", "uai", "ui", "uan", "un", "uang", "ueng"],
+    "r": ["e", "ao", "ou", "an", "en", "ang", "eng", "ong", "i", "u", "ua", "uo", "uai", "ui", "uan", "un", "uang", "ueng"]
+  };
+  function pinyinFinalOk(initial, fin) {
+    var allow = PINYIN_FINALS_AFTER[initial];
+    return !!allow && allow.indexOf(fin) >= 0;
+  }
+  function pinyinToneSeq(py) {
+    if (!py) return null;
+    /* Tách theo khoảng trắng/dấu ' (kể cả ’ U+2019): ranh giới từ là ranh
+       giới âm tiết, không được xóa rồi gộp (vd "hélǐ ānpái" phải là
+       he2li3an1pai2, không phải he2lian3pai2). */
+    var chunks = String(py).toLowerCase().split(/[\s'’]+/).filter(function (c) { return !!c; });
+    if (!chunks.length) return null;
+    var out = [];
+    for (var ci = 0; ci < chunks.length; ci++) {
+      var chunk = chunks[ci];
+      var erhua = false;
+      if (chunk.length > 1 && chunk.charAt(chunk.length - 1) === "r") { chunk = chunk.slice(0, -1); erhua = true; }
+      var plain = pinyinPlain(chunk);
+      /* Tách âm tiết có BACKTRACK (thử initial/final dài trước, lùi lại
+         khi đoạn sau tách không được — vd "qùnián" là qu + nian, không
+         phải qun + ian; "fànguǎn" là fan + guan, không phải fang + uan). */
+      var seg = (function (pl, ch) {
+        var n = pl.length, memo = {};
+        function toneOf(span) {
+          for (var ti = 0; ti < span.length; ti++) { var tv = PINYIN_TONE[span.charAt(ti)]; if (tv) return tv; }
+          return 5;
+        }
+        function rec(i) {
+          if (i >= n) return [];
+          if (memo[i] !== undefined) return memo[i];
+          memo[i] = null;
+          for (var ii = 0; ii <= PINYIN_INITIALS.length; ii++) {
+            var initial = ii < PINYIN_INITIALS.length ? PINYIN_INITIALS[ii] : "";
+            if (initial && pl.slice(i, i + initial.length) !== initial) continue;
+            var rest = pl.slice(i + initial.length);
+            for (var fi = 0; fi < PINYIN_FINALS.length; fi++) {
+              var fin = PINYIN_FINALS[fi];
+              if (rest.slice(0, fin.length) !== fin) continue;
+              if (!pinyinFinalOk(initial, fin)) continue;
+              var len = initial.length + fin.length;
+              var tail = rec(i + len);
+              if (tail) {
+                memo[i] = [{ letters: pl.slice(i, i + len), tone: toneOf(ch.slice(i, i + len)) }].concat(tail);
+                break;
+              }
+            }
+            if (memo[i]) break;
+          }
+          return memo[i];
+        }
+        return rec(0);
+      })(plain, chunk);
+      if (!seg) return null;
+      /* Nhi hóa: chữ "r" dính vào cuối âm tiết trước, số thanh giữ nguyên
+         (vd "diǎnr" → "dianr3" — gõ r rồi mới gõ số thanh). */
+      if (erhua) seg[seg.length - 1].letters += "r";
+      seg.forEach(function (s) { out.push(s.letters + s.tone); });
+    }
+    return out.join("");
+  }
+  /* Chuỗi gõ của một từ: ZH có py → pinyin kèm số thanh điệu (v266 Z2);
+     không có py / không tách được → chuỗi type cũ (không dấu). Các track
+     khác không có py nên không đổi. */
+  function typeSeq(wd) {
+    if (wd && wd.py) { var s = pinyinToneSeq(wd.py); if (s) return s; }
+    return wd ? (wd.type || wd.w || "") : "";
+  }
+  /* v266 Sóng 3 (Z2): bàn phím ảo chọn thanh điệu cho game gõ tiếng Trung
+     (cảm ứng + chuột). 5 nút ˉ1 ˊ2 ˇ3 ˋ4 ·nhẹ5 — bấm thì chèn số vào ô
+     nhập rồi phát sự kiện input (game tự xử lý qua processInput).
+     Chỉ hiện khi track ZH; các track khác trả null, không đổi gì. */
+  function attachToneBar(parentEl, inputEl) {
+    if (trackKey() !== "zh" || !parentEl || !inputEl) return null;
+    try {
+      if (parentEl.querySelector && parentEl.querySelector(".g71-tonebar")) return parentEl.querySelector(".g71-tonebar");
+      var bar = document.createElement("div");
+      bar.className = "g71-tonebar";
+      bar.style.cssText = "display:flex;gap:6px;justify-content:center;margin:6px auto;flex-wrap:wrap;";
+      [["ˉ", "1", "thanh 1 (ngang)"], ["ˊ", "2", "thanh 2 (lên)"], ["ˇ", "3", "thanh 3 (xuống rồi lên)"], ["ˋ", "4", "thanh 4 (xuống)"], ["·", "5", "thanh nhẹ"]].forEach(function (t) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn";
+        b.textContent = t[0] + t[1];
+        b.title = t[2] + " — gõ số " + t[1];
+        b.style.cssText = "min-width:44px;padding:8px 10px;font-size:17px;";
+        b.addEventListener("click", function (e) {
+          e.preventDefault();
+          try { inputEl.focus(); } catch (err) {}
+          inputEl.value = (inputEl.value || "") + t[1];
+          try { inputEl.dispatchEvent(new Event("input", { bubbles: true })); } catch (err) {}
+        });
+        bar.appendChild(b);
+      });
+      parentEl.appendChild(bar);
+      return bar;
+    } catch (e) { return null; }
   }
   function trackSets() {
     var t = trackKey(), out = [];
@@ -150,6 +306,18 @@
     var set = sets[Math.floor(Math.random() * sets.length)];
     var theme = set.theme || set.topic || "";
     var cards = shuffle(set.cards.slice()).filter(function (c) { return c && (c.w || c.han) && c.vi; });
+    /* v266 W4 (TC#12): track TC loai trung nghia trong cung mot luot —
+       giu dang khong mao tu khi trung (vd giu "contract", bo "a contract"). */
+    var tcDedupe = (t === "tc");
+    if (tcDedupe) {
+      var byVi = {}, viOrder = [];
+      cards.forEach(function (c) {
+        var k = normVi(c.vi);
+        if (!byVi[k]) { byVi[k] = c; viOrder.push(k); }
+        else if (/^(a|an|the)\s+/i.test(String(byVi[k].w || "")) && !/^(a|an|the)\s+/i.test(String(c.w || ""))) byVi[k] = c;
+      });
+      cards = viOrder.map(function (k) { return byVi[k]; });
+    }
     var words = cards.slice(0, n).map(function (c) {
       if (c.han) return { w: String(c.han), vi: String(c.vi), type: pinyinPlain(c.pinyin), py: String(c.pinyin || ""),
         col: String(c.col || ""), ex: String(c.ex || "") };
@@ -158,23 +326,25 @@
     });
     if (words.length < n) {
       var rest = shuffle(pool()).filter(function (p) {
-        return words.every(function (x) { return x.w !== p.w; });
+        return words.every(function (x) { return x.w !== p.w && (!tcDedupe || normVi(x.vi) !== normVi(p.vi)); });
       });
-      while (words.length < n && rest.length) { var p = rest.pop(); words.push({ w: p.w, vi: p.vi, type: p.type || p.w, py: p.py || "", col: p.col || "", ex: p.ex || "" }); }
+      while (words.length < n && rest.length) { var p = rest.pop(); if (words.some(function (x) { return x.w === p.w || (tcDedupe && normVi(x.vi) === normVi(p.vi)); })) continue; words.push({ w: p.w, vi: p.vi, type: p.type || p.w, py: p.py || "", col: p.col || "", ex: p.ex || "" }); }
     }
     return { theme: theme, words: words };
   }
   /* Riêng game go chu: chi lay tu go/bam duoc tron ven theo he chu cua
      track — EN/TC: tu mot chu cai a-z; ZH: pinyin khong dau (chu cai a-z);
-     TP: tu Hangul (bam tung am tiet). */
+     TP: tu Hangul (bam tung am tiet). (v266 Z2: chuoi go thuc te cua ZH
+     la G71.typeSeq — pinyin kem so thanh dieu.) */
   function pickTypingWords(n) {
     var got = pickSetWords(n * 3);
     var words = got.words.filter(function (wd) { return isTypeable(wd) && !isSingleLetter(wd); }).slice(0, n);
     if (words.length < n) {
+      var tcD = (trackKey() === "tc");
       var rest = shuffle(pool()).filter(function (p) {
-        return isTypeable(p) && !isSingleLetter(p) && words.every(function (x) { return x.w !== p.w; });
+        return isTypeable(p) && !isSingleLetter(p) && words.every(function (x) { return x.w !== p.w && (!tcD || normVi(x.vi) !== normVi(p.vi)); });
       });
-      while (words.length < n && rest.length) { var p = rest.pop(); words.push({ w: p.w, vi: p.vi, type: p.type || p.w, py: p.py || "", col: p.col || "", ex: p.ex || "" }); }
+      while (words.length < n && rest.length) { var p = rest.pop(); if (words.some(function (x) { return x.w === p.w || (tcD && normVi(x.vi) === normVi(p.vi)); })) continue; words.push({ w: p.w, vi: p.vi, type: p.type || p.w, py: p.py || "", col: p.col || "", ex: p.ex || "" }); }
     }
     return { theme: got.theme, words: words };
   }
@@ -188,7 +358,10 @@
       var ds = [];
       for (var j = 0; j < p.length && ds.length < dist; j++) {
         var d = p[j];
-        if (!isSingleLetter(d) && d.w !== t.w && d.vi !== t.vi && ds.every(function (x) { return x.w !== d.w; })) ds.push(d);
+        /* v266 W4 (TC#12): loai dap an nhieu cung nghia chuan hoa hoac chi
+           khac mao tu (vd "contract" vs "a contract") — so sanh chuoi
+           chinh xac cu chua du. */
+        if (!isSingleLetter(d) && d.w !== t.w && !sameMeaning(d, t) && ds.every(function (x) { return x.w !== d.w && !sameMeaning(x, d); })) ds.push(d);
       }
       if (ds.length < dist) continue;
       var opts = shuffle([t.w].concat(ds.map(function (d) { return d.w; })));
@@ -887,7 +1060,8 @@
 
   window.G71 = {
     escHtml: escHtml, shuffle: shuffle, pool: pool,
-    trackKey: trackKey, pinyinPlain: pinyinPlain, trackSets: trackSets,
+    trackKey: trackKey, normVi: normVi, bareW: bareW, sameMeaning: sameMeaning, pinyinPlain: pinyinPlain, pinyinToneSeq: pinyinToneSeq,
+    typeSeq: typeSeq, attachToneBar: attachToneBar, trackSets: trackSets,
     trackPool: pool, isTypeable: isTypeable,
     isSingleLetter: isSingleLetter, stripDiacritics: stripDiacritics, displayWord: displayWord,
     pickSetWords: pickSetWords, pickTypingWords: pickTypingWords,
