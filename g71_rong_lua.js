@@ -209,13 +209,13 @@
     if (!col) return null;
     if (tk === "zh") {
       var map = {};
-      (pool || []).forEach(function (p) { if (p.w && p.type) map[String(p.w)] = String(p.type); });
+      (pool || []).forEach(function (p) { if (p.w && p.type) map[String(p.w)] = { type: String(p.type), py: String(p.py || "") }; });
       var zhParts = [], rest = col;
       while (rest.length) {
         var found = null;
         for (var L = Math.min(4, rest.length); L >= 1; L--) {
           var seg = rest.slice(0, L);
-          if (map[seg]) { found = { text: seg, type: map[seg] }; rest = rest.slice(L); break; }
+          if (map[seg]) { found = { text: seg, type: map[seg].type, py: map[seg].py }; rest = rest.slice(L); break; }
         }
         if (!found) return null;
         zhParts.push(found);
@@ -227,11 +227,27 @@
     if (words.length < 2) return null;
     return { display: col, vi: word.vi || "", parts: words.map(function (p) { return { text: p, type: p.toLowerCase() }; }) };
   }
+  /* v266 Sóng 3 (Z2): chuỗi gõ của một từ/quái — ZH là pinyin kèm số thanh
+     điệu (G71.typeSeq), các track khác giữ chuỗi type. Quái cụm từ ZH:
+     mỗi phần lấy py từ kho (phraseFor) nên chuỗi gõ là các tone-seq nối
+     nhau; phần nào không có py thì giữ không dấu. */
+  function rlSeqOf(wd) {
+    try {
+      if (wd && wd.phrase && wd.phrase.parts) {
+        return wd.phrase.parts.map(function (p) { return rlPartSeq(p); }).join("");
+      }
+      return (typeof G71 !== "undefined" && G71.typeSeq) ? G71.typeSeq(wd) : (wd.type || wd.w || "");
+    } catch (e) { return (wd && (wd.type || wd.w)) || ""; }
+  }
+  function rlPartSeq(p) {
+    try { return (typeof G71 !== "undefined" && G71.typeSeq) ? G71.typeSeq({ type: p.type, py: p.py || "" }) : p.type; }
+    catch (e) { return p.type; }
+  }
   /* Chuỗi gõ của cụm, có dấu cách giữa các từ — dùng để hiển thị tiến
      trình gõ (gõ liền không cần dấu cách; dấu cách được bỏ qua). */
   function phraseSpaced(phrase) {
     if (!phrase || !phrase.parts) return "";
-    return phrase.parts.map(function (p) { return p.type; }).join(" ");
+    return phrase.parts.map(function (p) { return rlPartSeq(p); }).join(" ");
   }
   /* Từ quá hạn SRS bị quái bắt cóc: lấy từ kho SRS thật của track đang
      học, theo đúng lịch 1-3-7-14-30. EN: state.cards (dueCards); ZH:
@@ -631,7 +647,7 @@
      de 3 cho do cung mot kich co. Theo he chu tung track: EN/TC go chu
      cai, ZH go pinyin (type), TP bam am tiet Hangul (type). */
   function hintBlanks(m) {
-    var t = m.type || m.w;
+    var t = m.seq || m.type || m.w;
     var out = [];
     for (var i = 0; i < t.length; i++) out.push((i === 0 || i < m.progress) ? t.charAt(i) : "_");
     return out.join(" ");
@@ -639,7 +655,7 @@
   function phraseHintBlanks(m) {
     var parts = m.phrase.parts, off = 0, segs = [];
     for (var pi = 0; pi < parts.length; pi++) {
-      var pt = parts[pi].type, seg = [];
+      var pt = rlPartSeq(parts[pi]), seg = [];
       for (var i = 0; i < pt.length; i++) {
         var gi = off + i;
         seg.push((i === 0 || gi < m.progress) ? pt.charAt(i) : "_");
@@ -654,8 +670,8 @@
     return { top: m.vi || m.w, bot: isPh ? phraseHintBlanks(m) : hintBlanks(m) };
   }
   function meaningHint(m, track) {
-    var t = m.type || m.w;
-    var unit = (track === "tp") ? "âm tiết" : (track === "zh" ? "chữ cái pinyin" : "chữ cái");
+    var t = m.seq || m.type || m.w;
+    var unit = (track === "tp") ? "âm tiết" : (track === "zh" ? "ký tự (chữ + số thanh điệu)" : "chữ cái");
     return { first: t.charAt(0), len: t.length, unit: unit };
   }
 
@@ -669,8 +685,7 @@
     W = W || 360; H = H || 500;
     var pl = pillLines(m);
     var tw = Math.max(textWpx(pl.top), textWpx(pl.bot)) + 30;
-    var gwW = 0;
-    if (m.groupWeak && GROUP_WEAK[m.groupWeak]) gwW = GROUP_WEAK[m.groupWeak].hint.length * 7 + 14;
+    var gwW = 0; /* v267 C-3: nhãn "Sợ từ…" đã bỏ nên không còn hộp nhãn trong chân dung quái */
     var px = m.x * W;
     var pillCx = Math.max(tw / 2 + 8, Math.min(W - tw / 2 - 8, px));
     var gwCx = gwW ? Math.max(gwW / 2 + 4, Math.min(W - gwW / 2 - 4, px)) : px;
@@ -742,7 +757,7 @@
         var gWeak = boss ? themeGroups[Math.floor(Math.random() * themeGroups.length)]
           : GROUP_KEYS[Math.floor(Math.random() * GROUP_KEYS.length)];
         return {
-          w: wd.w, vi: wd.vi, type: wd.type || wd.w, isBoss: boss,
+          w: wd.w, vi: wd.vi, type: wd.type || wd.w, seq: rlSeqOf(wd), isBoss: boss,
           py: wd.py || wd.pinyin || "",
           weak: EL_ORDER[Math.floor(Math.random() * 3)],
           groupWeak: gWeak,
@@ -811,7 +826,7 @@
         var best = null;
         st.words.forEach(function (wd, i) {
           if (wd.status !== "advancing") return;
-          var tg = wd.type || wd.w;
+          var tg = wd.seq || wd.type || wd.w;
           if (tg.charAt(wd.progress).toLowerCase() !== ch) return;
           if (best === null || wd.y > st.words[best].y) best = i;
         });
@@ -819,7 +834,7 @@
         st.active = best;
         w = st.words[best];
       }
-      var tgt = w.type || w.w;
+      var tgt = w.seq || w.type || w.w;
       if (tgt.charAt(w.progress).toLowerCase() !== ch) { st.combo = 0; return { ok: false, wrong: true }; }
       w.progress++;
       st.typingShield = 1.0; /* Chang 10: vua go dung -> quai tam ngung ban 1 giay — dang go thi khong bi dan trung */
@@ -1689,19 +1704,18 @@
     G71.rr(ctx, bx, by, bw, 6, 3); ctx.fill();
     ctx.fillStyle = m.hp / m.maxHp > 0.5 ? C.amber500 : C.amber700;
     if (m.hp > 0) { G71.rr(ctx, bx, by, bw * (m.hp / m.maxHp), 6, 3); ctx.fill(); }
-    /* Nhãn điểm yếu theo nhóm từ (v99): hiện trên thanh máu để người chơi
-       biết nên khóa quái nào — từ quái mang thuộc nhóm này thì chiêu ×2.
-       Ẩn khi quái còn ở sát mép trên (không đủ chỗ). */
-    if (m.groupWeak && GROUP_WEAK[m.groupWeak] && py - s * 1.75 - 26 > 0) { /* Chang 10: nguong an theo vi tri nhan moi */
-      var gw = GROUP_WEAK[m.groupWeak].hint;
-      ctx.font = "700 11px system-ui, sans-serif";
-      var gwW = ctx.measureText(gw).width + 14;
-      var gwX = Math.max(gwW / 2 + 4, Math.min(W - gwW / 2 - 4, px));
-      var gwY = py - s * 1.75 - 12; /* Chang 10: nhan doi len theo thanh mau (giu khoang cach 3px) */
+    /* v267 C-3: BỎ nhãn "Sợ từ…" 11px — quái hiển thị đúng hệ nó yếu bằng
+       huy hiệu (đĩa màu hệ + icon) KÈM tên hệ bằng chữ ngay cạnh huy hiệu,
+       không cần nhắc "sợ". */
+    var __elName = ELEMENTS[m.weak] ? ELEMENTS[m.weak].name : "";
+    if (__elName) {
+      ctx.font = "700 12px system-ui, sans-serif";
+      var __enW = ctx.measureText(__elName).width + 12;
+      var __enX = bgx + 21;
       ctx.fillStyle = "rgba(4,6,15,.72)";
-      G71.rr(ctx, gwX - gwW / 2, gwY - 9, gwW, 18, 9); ctx.fill();
-      ctx.fillStyle = C.amber100;
-      ctx.fillText(gw, gwX - ctx.measureText(gw).width / 2, gwY + 4);
+      G71.rr(ctx, __enX, bgy - 9, __enW, 18, 9); ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.fillText(__elName, __enX + 6, bgy + 4);
     }
     ctx.restore();
   }
@@ -1789,8 +1803,9 @@
   var battle = null;  /* LOGIC battle state */
   var curElement = "fire";
   var bolts = [], parts = [], floats = [];
-  var elBar = null, rlInput = null, rlComposing = false, overlayBox = null;
+  var elBar = null, rlInput = null, rlToneBar = null, rlComposing = false, overlayBox = null, rlRow = null; /* v267 S-5: rlRow = hàng chung hệ + ô nhập */
   var last = 0, hudSig = "";
+  var lastAct = 0; /* v267 S-7: thời điểm tương tác gần nhất (performance.now) */
   var moveKeys = { up: false, down: false, left: false, right: false };
 
   function esc(s) { return G71.escHtml(s); }
@@ -1851,7 +1866,7 @@
     document.removeEventListener("keydown", onKey);
     document.removeEventListener("keyup", onKeyUp);
     moveKeys = { up: false, down: false, left: false, right: false };
-    stage = null; battle = null; run = null; rlInput = null; rlComposing = false;
+    stage = null; battle = null; run = null; rlInput = null; rlToneBar = null; rlComposing = false;
     bolts = []; parts = []; floats = [];
   }
 
@@ -1862,8 +1877,13 @@
     /* v105b: khách mới (chưa thắng ải nào) mở bản đồ lần đầu phải thấy
        Vùng 1; người chơi cũ vẫn mở ở vùng xa nhất đã mở. */
     curRegion = hasAnyCleared(RL) ? Math.min(RL.region, 5) : 1;
+    var isZhHelp = false;
+    try { isZhHelp = (typeof G71 !== "undefined" && G71.trackKey && G71.trackKey() === "zh"); } catch (e) {}
+    var helpTxt = isZhHelp
+      ? "Mỗi quái hiện NGHĨA tiếng Việt của từ nó mang — gõ từ để tung chiêu (từ ẩn, chỉ gợi ý chữ đầu + độ dài). Gõ xong một từ là tung một chiêu. Tiếng Trung: gõ pinyin KÈM SỐ THANH ĐIỆU sau mỗi âm tiết (1 ˉ, 2 ˊ, 3 ˇ, 4 ˋ, 5 thanh nhẹ — vd ma3 = mǎ); gõ sai thanh là sai. Đổi hệ Lửa/Nước/Điện bằng cách bấm nút hệ (phím 1/2/3 dùng để gõ thanh điệu). Mỗi lúc chỉ một quái lên đánh. Phím mũi tên lái rồng né đạn quái."
+      : "Mỗi quái hiện NGHĨA tiếng Việt của từ nó mang — gõ từ để tung chiêu (từ ẩn, chỉ gợi ý chữ đầu + độ dài). Gõ xong một từ là tung một chiêu. Phím 1/2/3 đổi hệ Lửa/Nước/Điện: đúng hệ quái yếu thì sát thương gấp đôi. Mỗi lúc chỉ một quái lên đánh. Phím mũi tên lái rồng né đạn quái.";
     var stg = G71.openStage("🔥 Rồng Lửa — 5 Vùng", function () { teardown(); },
-      "Mỗi quái hiện NGHĨA tiếng Việt của từ nó mang — gõ từ để tung chiêu (từ ẩn, chỉ gợi ý chữ đầu + độ dài). Gõ xong một từ là tung một chiêu. Phím 1/2/3 đổi hệ Lửa/Nước/Điện: đúng hệ quái yếu thì sát thương gấp đôi. Mỗi lúc chỉ một quái lên đánh. Phím mũi tên lái rồng né đạn quái.");
+      helpTxt);
     stage = stg;
     buildControls(stg);
     showMap();
@@ -1901,7 +1921,7 @@
     while (guard++ < 40) {
       var tw = rlTargetWord();
       if (!tw) { rlInput.value = ""; return; }
-      var tgt = tw.type || tw.w;
+      var tgt = tw.seq || tw.type || tw.w;
       var done = tgt.slice(0, tw.progress);
       var val = rlInput.value || "";
       if (val === done) return;
@@ -1920,7 +1940,7 @@
          moi — xoa o nhap nhu Luyen Go. */
       if (twWas.status !== "advancing") { rlInput.value = ""; return; }
       var tw2 = rlTargetWord();
-      var done2 = tw2 ? (tw2.type || tw2.w).slice(0, tw2.progress) : "";
+      var done2 = tw2 ? (tw2.seq || tw2.type || tw2.w).slice(0, tw2.progress) : "";
       rlInput.value = done2 + rest.slice(1);
     }
   }
@@ -1934,11 +1954,11 @@
     try { tk = (typeof G71 !== "undefined" && G71.trackKey) ? (G71.trackKey() || "en") : "en"; } catch (e) {}
     var isTpTrack = (tk === "tp");
     var tw = rlTargetWord();
-    var done = tw ? (tw.type || tw.w).slice(0, tw.progress) : "";
+    var done = tw ? (tw.seq || tw.type || tw.w).slice(0, tw.progress) : "";
     if ((rlInput.value || "") !== done && (!rlComposing || !isTpTrack)) {
       processRlInput();
       tw = rlTargetWord();
-      done = tw ? (tw.type || tw.w).slice(0, tw.progress) : "";
+      done = tw ? (tw.seq || tw.type || tw.w).slice(0, tw.progress) : "";
       if (rlInput.value !== done && (!rlComposing || !isTpTrack)) rlInput.value = done;
     }
     var locked = !!(battle.active !== null && battle.words[battle.active] && battle.words[battle.active].status === "advancing");
@@ -1946,9 +1966,15 @@
   }
 
   function buildControls(stg) {
+    /* v267 S-5: thanh hệ + ô nhập gộp thành MỘT hàng duy nhất (#rlBattleRow)
+       — trên màn trận chỉ còn 3 hàng trên canvas (tiêu đề + HUD + hàng
+       hệ/nhập). Trước đây 2 hàng riêng (elBar + rlTypeInput). */
+    rlRow = document.createElement("div");
+    rlRow.id = "rlBattleRow";
+    rlRow.style.cssText = "display:none;gap:8px;align-items:center;padding:6px 8px;background:#fff;border-top:2px solid #F3D9A4;flex-wrap:wrap;flex:none;";
     elBar = document.createElement("div");
     elBar.id = "rlElBar";
-    elBar.style.cssText = "display:none;gap:8px;justify-content:center;align-items:center;padding:6px 8px;background:#fff;border-top:2px solid #F3D9A4;flex-wrap:wrap;flex:none;";
+    elBar.style.cssText = "display:flex;gap:6px;justify-content:center;align-items:center;flex:none;";
     ["fire", "water", "elec"].forEach(function (k, i) {
       var b = document.createElement("button");
       b.className = "btn";
@@ -1965,7 +1991,7 @@
     cp.id = "rlCompanionTag";
     cp.style.cssText = "font-weight:700;";
     elBar.appendChild(cp);
-    stg.el.appendChild(elBar);
+    rlRow.appendChild(elBar);
     /* v113 S11: o nhap that mo ban phim goc (thay ban phim ve A-Z) —
        lang + inputmode theo track dang hoc: EN/TC ban Latin (en),
        ZH go pinyin bang chu Latin khong dau (zh-Latn), TP ban Hangul
@@ -1984,12 +2010,18 @@
     rlInput.setAttribute("autocomplete", "off");
     rlInput.setAttribute("spellcheck", "false");
     rlInput.setAttribute("placeholder", "⌨️ Chạm để gõ");
-    rlInput.style.cssText = "display:none;width:calc(100% - 24px);margin:6px auto;padding:8px 12px;font-size:16px;color:#1E1B4B;background:#fff;border:2px solid #C7D2FE;border-radius:16px;outline:none;box-sizing:border-box;flex:none;";
+    rlInput.style.cssText = "display:block;flex:1;min-width:0;margin:0;padding:8px 12px;font-size:16px;color:#1E1B4B;background:#fff;border:2px solid #C7D2FE;border-radius:16px;outline:none;box-sizing:border-box;";
     var isTpTrack = (tk === "tp");
     rlInput.addEventListener("compositionstart", function () { rlComposing = true; });
     rlInput.addEventListener("compositionend", function () { rlComposing = false; processRlInput(); });
     rlInput.addEventListener("input", function () { if (!rlComposing || !isTpTrack) processRlInput(); });
-    stg.el.appendChild(rlInput);
+    rlRow.appendChild(rlInput);
+    stg.el.appendChild(rlRow);
+    /* v266 Sóng 3 (Z2): bàn phím ảo chọn thanh điệu cho track ZH (cảm
+       ứng bấm số thanh thay vì gõ phím). Ẩn cùng ô nhập cho tới khi vào
+       trận (setupBattle hiện lên). */
+    try { rlToneBar = (typeof G71 !== "undefined" && G71.attachToneBar) ? G71.attachToneBar(stg.el, rlInput) : null; } catch (e) { rlToneBar = null; }
+    if (rlToneBar) rlToneBar.style.display = "none";
     if (stg.resize) stg.resize();
   }
 
@@ -2014,8 +2046,8 @@
     var __wl0 = document.getElementById("rlWordLine"); if (__wl0) __wl0.remove();
     rlLoadForest();
     mode = "map";
-    if (elBar) elBar.style.display = "none";
-    if (rlInput) rlInput.style.display = "none";
+    if (rlRow) rlRow.style.display = "none"; /* v267 S-5: ẩn cả hàng hệ + ô nhập */
+    if (rlToneBar) rlToneBar.style.display = "none";
     clearOverlays();
     var box = document.createElement("div");
     box.id = "rlMap";
@@ -2060,9 +2092,16 @@
     box.style.backgroundImage = "linear-gradient(rgba(255,251,235,.82),rgba(255,251,235,.88)),url(" + bannerFile + ")";
     box.style.backgroundSize = "cover";
     box.style.backgroundPosition = "center";
+    /* v267 C-9: banner co lại (180px khi màn hẹp <560px, 300px khi rộng —
+       trước đây 340px cố định, chiếm gần nửa màn dọc trước danh sách ải).
+       Nửa "ô mục tiêu sang 2 cột" không áp dụng được: bản đồ là đường đi
+       uốn lượn 1 cột theo thiết kế (nút ải xen kẽ trái/phải), không có
+       lưới ô mục tiêu nào trong code v266. */
+    var __banH = 300;
+    try { if (typeof window !== "undefined" && window.innerWidth && window.innerWidth < 560) __banH = 180; } catch (e) {}
     var bannerCap = (curRegion === 1 ? "🌲 " + rlForestBandLabel(bannerLv) : reg.icon + " " + reg.name) + (nextLv ? " · ải tiếp theo: " + nextLv : " · đã qua hết 10 ải");
     html += '<div style="margin:4px 0 12px;border-radius:20px;overflow:hidden;border:2px solid #1E1B4B;box-shadow:0 10px 26px rgba(4,6,15,.22);position:relative;">'
-      + '<img src="' + bannerFile + '" alt="' + reg.name + ' — ' + rlForestBandLabel(bannerLv) + '" style="display:block;width:100%;height:340px;object-fit:cover;">'
+      + '<img src="' + bannerFile + '" alt="' + reg.name + ' — ' + rlForestBandLabel(bannerLv) + '" style="display:block;width:100%;height:' + __banH + 'px;object-fit:cover;">'
       + '<div style="position:absolute;left:12px;bottom:10px;background:rgba(4,6,15,.72);color:#FFFBEB;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;">' + bannerCap + '</div></div>';
     /* v113-fix: khoi phuc dong thoi tiet vung tren ban do (S10 vo tinh bo khi
        doi banner: thong tin he duoc +50% cua vung — can de chon chieu truoc
@@ -2131,15 +2170,9 @@
       + '<button class="btn" id="rlDictBtn">📖 Từ Điển Rồng (' + dictCount + ' từ)</button>'
       + '<button class="btn" id="rlBackBtn">← Về khu Trò chơi</button></div>';
     box.innerHTML = html;
-    /* v113 G3: nut Choi ai tiep theo len ngay duoi h3 ten vung. */
-    if (nextLv) {
-      var __rlTop = document.createElement("button");
-      __rlTop.className = "btn btn-primary"; __rlTop.id = "rlNextLevelTop";
-      __rlTop.textContent = "Chơi ải " + nextLv;
-      __rlTop.onclick = function () { startLevel(curRegion, nextLv); };
-      var __rlH3 = box.querySelector("h3");
-      if (__rlH3 && __rlH3.parentNode) __rlH3.parentNode.insertBefore(__rlTop, __rlH3.nextSibling);
-    }
+    /* v267 T-4: BỎ nút #rlNextLevelTop ("Chơi ải N" dưới tên vùng) — nút
+       "Chơi ải N" trong thẻ của chính ải tiếp theo đã làm đúng việc đó
+       (kèm đủ thông tin ải: số quái, máu). */
     /* v99 B2: overlay nằm trong khung canvas (stage.wrap), không phủ thanh
        tiêu đề — nút "?" hướng dẫn và "✕ Thoát" luôn bấm được. */
     stage.wrap.appendChild(box);
@@ -2267,8 +2300,9 @@
     hudSig = "";
     battle = LOGIC.createBattle(words, opts);
     bolts = []; parts = []; floats = [];
-    if (elBar) elBar.style.display = "flex";
-    if (rlInput) { rlInput.style.display = "block"; rlInput.value = ""; if (rlIsTouch()) { try { rlInput.focus(); } catch (e) {} } }
+    if (rlRow) rlRow.style.display = "flex"; /* v267 S-5: hiện hàng hệ + ô nhập */
+    if (rlInput) { rlInput.value = ""; if (rlIsTouch()) { try { rlInput.focus(); } catch (e) {} } }
+    if (rlToneBar) rlToneBar.style.display = "flex";
     setElement(battle.element);
     hud();
     if (stage.resize) stage.resize();
@@ -2277,6 +2311,7 @@
     stage.canvas.addEventListener("click", onCanvasClick);
     stage.canvas.addEventListener("pointermove", onCanvasDrag);
     last = performance.now();
+    lastAct = last; /* v267 S-7: vào trận là vừa tương tác */
     requestAnimationFrame(frame);
   }
   /* Tự động khóa quái thấp nhất (gần rồng nhất) khi vào trận — dùng cho
@@ -2357,8 +2392,8 @@
     moveKeys = { up: false, down: false, left: false, right: false };
     try { stage.canvas.removeEventListener("click", onCanvasClick); } catch (e) {}
     try { stage.canvas.removeEventListener("pointermove", onCanvasDrag); } catch (e) {}
-    if (elBar) elBar.style.display = "none";
-    if (rlInput) rlInput.style.display = "none";
+    if (rlRow) rlRow.style.display = "none"; /* v267 S-5: ẩn cả hàng hệ + ô nhập */
+    if (rlToneBar) rlToneBar.style.display = "none";
     /* v103 P2.8: tu de thoat + tu con dang tien khi het tran vao hang doi
        on SRS (thang hay thua deu ghi — quai thoat la tu chua go kip). */
     try {
@@ -2541,36 +2576,24 @@
       : (run && run.endless)
       ? "Vô Tận · Đợt " + run.wave
       : "V" + (run.region || 1) + " · Ải " + run.level + "-" + battle.battle;
+    /* v267 S-8: "Quái còn: N" chỉ hiện khi có ≥2 quái cùng lúc trên sân
+       (bình thường chỉ 1 quái tiến công nên dòng đếm là thừa). */
+    var __advN = 0;
+    if (battle && battle.words) battle.words.forEach(function (wd) { if (wd.status === "advancing") __advN++; });
     stage.hud.innerHTML = "<span style=\"flex:none\">" + stageLabel + "</span>"
       + "<span style=\"flex:none\">" + heartsSvg(battle.hearts, 5) + "</span>"
       + "<span style=\"flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\">" + rlImgTag("coin", 16) + " Vàng: " + RL.gold
       + " · Combo x" + Math.min(3, 1 + battle.combo)
-      + " · Quái còn: " + (battle.total - battle.resolved)
+      + (__advN >= 2 ? " · Quái còn: " + (battle.total - battle.resolved) : "")
       + (wthHud ? " · " + wthHud.icon + " " + wthHud.name + ": " + ELEMENTS[wthHud.element].name + " +50%" : "")
-      + "</span>"
-      + "<span style=\"flex:none\">" + el.icon + " " + el.name + "</span>";
-    /* v113 G3: dong HUD DOM "Tu dang danh" — tu + tim rong luon co ban DOM do duoc
-       (tu tren canvas thi probe DOM khong do duoc; can kiem bang mat that). */
-    var __act = null;
-    if (battle && battle.words) {
-      if (battle.active != null && battle.words[battle.active]) __act = battle.words[battle.active];
-      else { var __low = null; battle.words.forEach(function (wd) { if (wd.status === "advancing" && (!__low || wd.y > __low.y)) __low = wd; }); __act = __low; }
-    }
+      + "</span>";
+    /* v267 T-3: bỏ span hệ ở cuối HUD (hệ đang dùng đã tô sáng trên 3 nút
+       #rlElBar — đó mới là chỗ bấm). */
+    /* v267 T-1/T-2: XÓA dòng DOM #rlWordLine — nghĩa chỉ còn trên thẻ quái
+       (chỗ nhân vật chính), gợi ý chỉ ở dòng dưới thẻ quái; tim trùng
+       "❤️×n" cũng hết theo (chỉ giữ heartsSvg() trên HUD). */
     var __wl = document.getElementById("rlWordLine");
-    if (!__wl && stage.hud && stage.hud.parentNode) {
-      __wl = document.createElement("div");
-      __wl.id = "rlWordLine";
-      __wl.style.cssText = "padding:6px 12px;font-size:21px;font-weight:700;";
-      stage.hud.parentNode.insertBefore(__wl, stage.hud.nextSibling);
-    }
-    /* v117 P5a: dong HUD DOM hien NGHIA + goi y (chu dau + do dai) thay
-       cho tu — tu tren canvas thi probe DOM khong do duoc. */
-    var __trk = "en";
-    try { __trk = (typeof G71 !== "undefined" && G71.trackKey) ? (G71.trackKey() || "en") : "en"; } catch (e) {}
-    var __mh = __act ? meaningHint(__act, __trk) : null;
-    if (__wl) __wl.textContent = "Nghĩa đang đánh: " + (__act ? (__act.vi || "—") : "—")
-      + (__mh ? " · Gợi ý: '" + __mh.first + "' · " + __mh.len + " " + __mh.unit : "")
-      + " · ❤️×" + battle.hearts;
+    if (__wl && __wl.parentNode) __wl.parentNode.removeChild(__wl);
     var tag = document.getElementById("rlShieldTag");
     if (tag) tag.innerHTML = battle.shield > 0 ? rlImgTag("shield", 18) + " x" + battle.shield : "";
     var ctag = document.getElementById("rlCompanionTag");
@@ -2591,16 +2614,18 @@
 
   function feed(ch) {
     if (mode !== "battle" || !battle || battle.over) return;
+    try { lastAct = performance.now(); } catch (e) {} /* v267 S-7: tương tác gần nhất */
     var comps = [];
     try { comps = unlockedCompanions(RL); } catch (e) {}
     var r = LOGIC.typeLetter(battle, ch, Date.now(), battle.element, dictLevel, comps);
     if (r.ok && r.completed) {
       bolts.push({ x0: battle.dragon.x, y0: Math.max(0.05, battle.dragon.y - 0.06), x1: r.monster.x, y1: r.monster.y, el: battle.element,
         t: 0, ttl: 0.22, dmg: r.dmg, done: false });
-      /* v117 P5a: danh trung thi hien lai tu day du kem nghia de nho. */
+      /* v267 T-1: float đánh trúng chỉ giữ TÊN TỪ (nghĩa chỉ còn trên thẻ
+         quái) — bỏ " — nghĩa" khỏi float. */
       var __fw = r.monster.w;
       if (r.monster.py) __fw += " (" + r.monster.py + ")";
-      floats.push({ x: r.monster.x, y: Math.max(0.08, r.monster.y - 0.28), text: __fw + " — " + (r.monster.vi || ""), ttl: 1.6, el: battle.element });
+      floats.push({ x: r.monster.x, y: Math.max(0.08, r.monster.y - 0.28), text: __fw, ttl: 1.6, el: battle.element });
       if (r.bossPhase) toastSafe("Trùm đổi hệ! Giờ trùm yếu hệ " + ELEMENTS[r.bossPhase.weak].name + ".");
       if (r.groupHit) floats.push({ x: r.monster.x, y: Math.max(0.08, r.monster.y - 0.1), text: "Điểm yếu nhóm từ! ×2", ttl: 1.2, el: battle.element });
       if (r.comboPart) floats.push({ x: r.monster.x, y: Math.max(0.08, r.monster.y - 0.16), text: "COMBO CỤM TỪ ×3!", ttl: 1.2, el: battle.element });
@@ -2611,19 +2636,26 @@
   }
 
   function onKey(e) {
+    try { lastAct = performance.now(); } catch (e2) {} /* v267 S-7: tương tác gần nhất */
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "ArrowUp") { moveKeys.up = true; e.preventDefault(); return; }
     if (e.key === "ArrowDown") { moveKeys.down = true; e.preventDefault(); return; }
     if (e.key === "ArrowLeft") { moveKeys.left = true; e.preventDefault(); return; }
     if (e.key === "ArrowRight") { moveKeys.right = true; e.preventDefault(); return; }
-    if (e.key === "1" || e.key === "2" || e.key === "3") {
+    /* v266 Sóng 3 (Z2): track ZH dùng phím 1–5 để gõ số thanh điệu — KHÔNG
+       đổi hệ bằng phím 1/2/3 nữa (đổi hệ bằng nút bấm trên thanh hệ).
+       Các track khác giữ nguyên phím 1/2/3 đổi hệ. */
+    var isZhKey = false, inRlInput = false;
+    try { isZhKey = (typeof G71 !== "undefined" && G71.trackKey && G71.trackKey() === "zh"); } catch (e) {}
+    try { inRlInput = !!(typeof document !== "undefined" && document.activeElement && rlInput && document.activeElement === rlInput); } catch (e) {}
+    if ((e.key === "1" || e.key === "2" || e.key === "3") && !isZhKey && !inRlInput) {
       setElement(EL_ORDER[parseInt(e.key, 10) - 1]);
       return;
     }
     if (e.key === " ") { feed(" "); return; }
     var isTpKey = false;
     try { isTpKey = (typeof G71 !== "undefined" && G71.trackKey && G71.trackKey() === "tp"); } catch (e) {}
-    if (e.key && e.key.length === 1 && (isTpKey || /[a-zA-Z]/.test(e.key))) feed(e.key);
+    if (e.key && e.key.length === 1 && (isTpKey || /[a-zA-Z]/.test(e.key) || (isZhKey && /[1-5]/.test(e.key)))) feed(e.key);
   }
 
   function onKeyUp(e) {
@@ -2636,6 +2668,7 @@
   /* Kéo trên sân để lái rồng (chuột + cảm ứng; click vẫn khóa quái). */
   function onCanvasDrag(e) {
     if (mode !== "battle" || !battle) return;
+    try { lastAct = performance.now(); } catch (e2) {} /* v267 S-7: tương tác gần nhất */
     if (!(e.buttons & 1) && e.pointerType === "mouse") return;
     var r = stage.canvas.getBoundingClientRect();
     if (!r.width || !r.height) return;
@@ -2644,6 +2677,7 @@
 
   function onCanvasClick(e) {
     if (mode !== "battle" || !battle) return;
+    try { lastAct = performance.now(); } catch (e2) {} /* v267 S-7: tương tác gần nhất */
     var r = stage.canvas.getBoundingClientRect();
     var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
     var best = null, bd = 1e9;
@@ -2652,7 +2686,12 @@
       var d = Math.abs(wd.x - px) + Math.abs(wd.y - py);
       if (d < bd) { bd = d; best = i; }
     });
-    if (best !== null && bd < 0.3) LOGIC.lockMonster(battle, best);
+    var __advN = 0;
+    battle.words.forEach(function (wd) { if (wd.status === "advancing") __advN++; });
+    /* v267 S-8: chỉ cho khóa quái khi có ≥2 quái cùng lúc trên sân (bình
+       thường chỉ 1 quái tiến công nên bấm khóa không đổi được gì — nút
+       khóa lúc đó là thừa). */
+    if (__advN >= 2 && best !== null && bd < 0.3) LOGIC.lockMonster(battle, best);
   }
 
   function maybeEnd() {
@@ -2748,9 +2787,16 @@
     floats.forEach(function (f) {
       f.y -= dt * 0.06;
       ctx.globalAlpha = Math.max(0, f.ttl);
-      ctx.fillStyle = ELEMENTS[f.el].color;
       ctx.font = "700 17px system-ui, sans-serif";
       ctx.textAlign = "center";
+      /* v267 C-4: chữ nổi có pill nền đen mờ 0.35 + viền 4px để đọc được
+         trên nền vùng rực (trước đây chữ màu hệ vẽ trần lên nền). */
+      var __fw2 = ctx.measureText(f.text).width + 20;
+      ctx.fillStyle = "rgba(4,6,15,.35)";
+      G71.rr(ctx, f.x * W - __fw2 / 2, f.y * H - 15, __fw2, 26, 13); ctx.fill();
+      ctx.strokeStyle = "rgba(4,6,15,.8)"; ctx.lineWidth = 4; ctx.lineJoin = "round";
+      ctx.strokeText(f.text, f.x * W, f.y * H);
+      ctx.fillStyle = ELEMENTS[f.el].color;
       ctx.fillText(f.text, f.x * W, f.y * H);
       ctx.textAlign = "left";
     });
@@ -2763,7 +2809,10 @@
     try {
       var __comps = unlockedCompanions(RL);
       if (__comps.indexOf("snake") >= 0) {
-        drawSnakeCompanion(ctx, Math.max(30, battle.dragon.x * W - 52), battle.dragon.y * H + 26, 16, now);
+        /* v267 C-8: rắn bạn đồng hành cách rồng rõ rệt — tâm rắn cách mép
+           rồng ≥30px (offset ngang 84px: nửa rộng rồng ảnh ~51px + 33px)
+           và thấp hơn rồng 30px, không còn chồng lên thân rồng. */
+        drawSnakeCompanion(ctx, Math.max(30, battle.dragon.x * W - 84), battle.dragon.y * H + 30, 16, now);
       }
     } catch (e) {}
     /* v117 P5c: thẻ trên quái vẽ SAU rồng (lớp trên cùng) — nhãn luôn
@@ -2774,6 +2823,19 @@
       if (py2 < -100 || py2 > H + 100) return;
       drawMonsterPill(ctx, m, W, H, now, battle.active === i);
     });
+    /* v267 S-7: gợi ý sau 5 giây không tương tác, ở MỌI vùng (trước đây
+       luật nhẹ nhàng 30s là vô hình — không có chỉ báo nào trên màn).
+       Vùng 2 có gợi ý riêng. */
+    if (battle && !battle.over && now - lastAct > 5000) {
+      var __hintTxt = (((run && run.region) || (battle && battle.region) || 1) === 2)
+        ? "💡 Bấm vào quái để xem từ" : "💡 Gõ từ trên quái để tung chiêu";
+      ctx.font = "700 13px system-ui, sans-serif";
+      var __htW = Math.min(W - 16, Math.ceil(ctx.measureText(__hintTxt).width) + 24);
+      ctx.fillStyle = "rgba(4,6,15,.72)";
+      G71.rr(ctx, W / 2 - __htW / 2, 8, __htW, 26, 13); ctx.fill();
+      ctx.fillStyle = "#FDE68A";
+      G71.drawFitText(ctx, __hintTxt, W / 2, 21, __htW - 16, 13, 11, 1, "700");
+    }
     if (mode === "battle") requestAnimationFrame(frame);
   }
 

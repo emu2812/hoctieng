@@ -27228,7 +27228,7 @@ const CONTENT = {
    "questions": [
     {
      "type": "YNNG",
-     "q": "Theo tác giả, các trường học nên bắt đầu muộn hơn vì não của thanh thiếu niên hoạt động khác vào buổi sáng.",
+     "q": "According to the author, schools should start later because teenage brains work differently in the morning.",
      "o": [
       "Yes",
       "No",
@@ -27239,7 +27239,7 @@ const CONTENT = {
     },
     {
      "type": "YNNG",
-     "q": "Theo tác giả, những người sử dụng lao động khen ngợi nhân viên kiệt sức đang giúp tăng năng suất lao động.",
+     "q": "According to the author, employers who praise exhausted employees are helping to increase productivity.",
      "o": [
       "Yes",
       "No",
@@ -27256,7 +27256,7 @@ const CONTENT = {
     },
     {
      "type": "TFNG",
-     "q": "Giấc mơ xảy ra chủ yếu trong giai đoạn ngủ REM.",
+     "q": "Dreams occur mainly during REM sleep.",
      "options": [
       "True",
       "False",
@@ -27310,7 +27310,7 @@ const CONTENT = {
    "questions": [
     {
      "type": "MINFO",
-     "q": "Đoạn nào nêu lo ngại rằng khu phố xanh hơn có thể đẩy giá thuê nhà lên và buộc cư dân nghèo phải rời đi?",
+     "q": "Which paragraph expresses concern that a greener neighbourhood could push rents up and force poorer residents to leave?",
      "o": [
       "A",
       "B",
@@ -27323,7 +27323,7 @@ const CONTENT = {
     },
     {
      "type": "YNNG",
-     "q": "Theo tác giả, các thành phố tiên tiến nhất hiện nay cạnh tranh nhau để đưa thiên nhiên trở lại.",
+     "q": "According to the author, the most advanced cities today compete to bring nature back.",
      "o": [
       "Yes",
       "No",
@@ -27334,31 +27334,31 @@ const CONTENT = {
     },
     {
      "type": "MSEND",
-     "q": "Theo bài, một cây trưởng thành có thể",
+     "q": "According to the passage, a mature tree can",
      "o": [
-      "hấp thụ khoảng 22 kg khí CO2 mỗi năm",
-      "làm giảm nhiệt độ đường phố xuống 22 độ",
-      "sống được đúng 22 năm trong thành phố",
-      "cung cấp bóng mát cho 22 ngôi nhà"
+      "absorb around 22 kg of CO2 a year",
+      "lower street temperatures by 22 degrees",
+      "live for exactly 22 years in a city",
+      "provide shade for 22 houses"
      ],
      "a": 0,
      "why": "Đoạn B: 'A single mature tree can absorb around 22 kilograms of carbon dioxide a year'."
     },
     {
      "type": "MC",
-     "q": "Theo đoạn B, vì sao các cửa hàng ở khu phố nhiều cây xanh bán được nhiều hàng hơn?",
+     "q": "According to paragraph B, why do shops in leafy neighbourhoods sell more?",
      "o": [
-      "Vì giá thuê mặt bằng rẻ hơn",
-      "Vì khách nán lại lâu hơn trên những con phố râm mát dễ chịu",
-      "Vì cây xanh thu hút khách du lịch nước ngoài",
-      "Vì chính quyền giảm thuế cho họ"
+      "Because rents are cheaper",
+      "Because customers linger longer on pleasant, shaded streets",
+      "Because trees attract foreign tourists",
+      "Because the authorities cut their taxes"
      ],
      "a": 1,
      "why": "Đoạn B: 'people linger longer in pleasant, shaded streets' - khách ở lại lâu hơn nên mua sắm nhiều hơn."
     },
     {
      "type": "TFNG",
-     "q": "Milan đã hứa trồng ba triệu cây.",
+     "q": "Milan has promised to plant three million trees.",
      "options": [
       "True",
       "False",
@@ -27400,7 +27400,7 @@ const CONTENT = {
    "questions": [
     {
      "type": "MINFO",
-     "q": "Đoạn nào mô tả một trang trại trên mái nhà cụ thể ở Montreal?",
+     "q": "Which paragraph describes a specific rooftop farm in Montreal?",
      "o": [
       "A",
       "B",
@@ -27413,12 +27413,12 @@ const CONTENT = {
     },
     {
      "type": "MSEND",
-     "q": "Theo bài, thực phẩm trong siêu thị thông thường có thể",
+     "q": "According to the passage, food in a typical supermarket can",
      "o": [
-      "di chuyển 2.000 km trước khi lên kệ",
-      "được trồng ngay tại cửa hàng",
-      "chỉ di chuyển vài mét",
-      "không tạo ra khí thải nào"
+      "travel 2,000 km before it reaches the shelves",
+      "be grown right in the shop",
+      "travel only a few metres",
+      "produce no emissions at all"
      ],
      "a": 0,
      "why": "Đoạn B: 'Food in a typical supermarket may travel 2,000 kilometres before it reaches the shelf'."
@@ -27431,19 +27431,19 @@ const CONTENT = {
     },
     {
      "type": "MC",
-     "q": "Theo đoạn C, vì sao trẻ em ở vườn cộng đồng sẵn sàng nếm rau hơn?",
+     "q": "According to paragraph C, why are children in a community garden more willing to taste vegetables?",
      "o": [
-      "Vì rau được nấu ngon hơn",
-      "Vì chính các em đã trồng những cây rau đó",
-      "Vì rau được phát miễn phí",
-      "Vì bạn bè ép các em ăn"
+      "Because the vegetables are cooked more tastily",
+      "Because they grew those vegetables themselves",
+      "Because the vegetables are given away free",
+      "Because their friends force them to eat"
      ],
      "a": 1,
      "why": "Đoạn C: 'children who plant seeds often become more willing to taste the vegetables they have grown themselves'."
     },
     {
      "type": "TFNG",
-     "q": "Những người phản biện tin rằng trang trại đô thị có thể thay thế hoàn toàn đồng ruộng ở nông thôn.",
+     "q": "Critics believe that urban farms could completely replace fields in the countryside.",
      "options": [
       "True",
       "False",
@@ -27485,7 +27485,7 @@ const CONTENT = {
    "questions": [
     {
      "type": "MINFO",
-     "q": "Đoạn nào thừa nhận một số hiệu quả của luyện nhạc có thể đến từ hoàn cảnh gia đình giàu có, học vấn cao?",
+     "q": "Which paragraph admits that some of the benefits of music training may come from a wealthy, highly educated family background?",
      "o": [
       "A",
       "B",
@@ -27498,7 +27498,7 @@ const CONTENT = {
     },
     {
      "type": "YNNG",
-     "q": "Theo tác giả, luyện nhạc sẽ biến một đứa trẻ bình thường thành thiên tài.",
+     "q": "According to the author, music training will turn an ordinary child into a genius.",
      "o": [
       "Yes",
       "No",
@@ -27509,12 +27509,12 @@ const CONTENT = {
     },
     {
      "type": "MC",
-     "q": "Theo đoạn B, ảnh chụp não cho thấy điều gì ở nhạc công?",
+     "q": "According to paragraph B, what do brain scans show in musicians?",
      "o": [
-      "Não của họ lớn hơn bình thường",
-      "Mối liên kết giữa hai bán cầu não dày hơn",
-      "Họ chỉ dùng một nửa bộ não khi chơi nhạc",
-      "Vùng ngôn ngữ của họ nhỏ hơn"
+      "Their brains are larger than normal",
+      "The connection between the two halves of their brain is thicker",
+      "They use only half of their brain when playing music",
+      "Their language area is smaller"
      ],
      "a": 1,
      "why": "Đoạn B: 'the connection between the two halves of the brain is thicker in musicians'."
@@ -27533,7 +27533,7 @@ const CONTENT = {
     },
     {
      "type": "TFNG",
-     "q": "Các nghiên cứu cẩn thận gần đây, so sánh trẻ có hoàn cảnh tương tự, vẫn thấy lợi thế ở nhóm học nhạc.",
+     "q": "Recent careful studies comparing children with similar backgrounds still find an advantage for the group that learns music.",
      "options": [
       "True",
       "False",
@@ -27575,7 +27575,7 @@ const CONTENT = {
    "questions": [
     {
      "type": "MINFO",
-     "q": "Đoạn nào mô tả mẫu xe đạp an toàn năm 1885 có thiết kế gần giống xe đạp ngày nay?",
+     "q": "Which paragraph describes the 1885 safety bicycle, whose design was close to that of the modern bicycle?",
      "o": [
       "A",
       "B",
@@ -27588,12 +27588,12 @@ const CONTENT = {
     },
     {
      "type": "MSEND",
-     "q": "Theo bài, mẫu xe đạp năm 1817 cho phép người đi",
+     "q": "According to the passage, the 1817 bicycle allowed the rider to",
      "o": [
-      "di chuyển nhanh gấp hai đến ba lần đi bộ",
-      "đạp xe mà không cần dùng chân",
-      "đi nhanh hơn tàu hỏa thời đó",
-      "leo núi dễ dàng"
+      "travel two or three times faster than walking",
+      "ride without using their feet",
+      "travel faster than the trains of the time",
+      "climb mountains easily"
      ],
      "a": 0,
      "why": "Đoạn A: 'it allowed people to travel two or three times faster than walking'."
@@ -27606,19 +27606,19 @@ const CONTENT = {
     },
     {
      "type": "MC",
-     "q": "Theo đoạn D, xe đạp đã thay đổi điều gì trong thời trang của phụ nữ?",
+     "q": "According to paragraph D, how did the bicycle change women's fashion?",
      "o": [
-      "Váy dài trở nên bắt buộc",
-      "Quần áo đơn giản trở nên được chấp nhận",
-      "Phụ nữ phải mặc đồng phục khi đạp xe",
-      "Mũ rộng vành trở nên lỗi thời"
+      "Long skirts became compulsory",
+      "Simpler clothes became acceptable",
+      "Women had to wear a uniform when cycling",
+      "Wide-brimmed hats went out of fashion"
      ],
      "a": 1,
      "why": "Đoạn D: 'long skirts made cycling impossible and simpler clothes became acceptable'."
     },
     {
      "type": "MH",
-     "q": "Đoạn nào nói xe đạp mang lại cho phụ nữ sự tự do di chuyển chưa từng có?",
+     "q": "Which paragraph says the bicycle gave women a freedom of movement they had never had before?",
      "options": [
       "A. Paragraph 1",
       "B. Paragraph 2",
@@ -27661,19 +27661,19 @@ const CONTENT = {
    "questions": [
     {
      "type": "MSEND",
-     "q": "Theo bài, trong năm đầu tiên người lớn học từ vựng và ngữ pháp",
+     "q": "According to the passage, in their first year, adults learn vocabulary and grammar",
      "o": [
-      "nhanh hơn trẻ em",
-      "chậm hơn trẻ em rất nhiều",
-      "bằng đúng tốc độ của trẻ em",
-      "chỉ khi họ sống ở nước ngoài"
+      "faster than children",
+      "much more slowly than children",
+      "at exactly the same speed as children",
+      "only if they live abroad"
      ],
      "a": 0,
      "why": "Đoạn 3: 'adults actually learn vocabulary and grammar faster than children in the first year'."
     },
     {
      "type": "YNNG",
-     "q": "Theo tác giả, tuổi tác thường là một cái cớ hơn là một rào cản thật sự trong việc học ngoại ngữ.",
+     "q": "According to the author, age is usually more of an excuse than a real barrier to learning a foreign language.",
      "o": [
       "Yes",
       "No",
@@ -27684,19 +27684,19 @@ const CONTENT = {
     },
     {
      "type": "MC",
-     "q": "Theo đoạn 2, trở ngại lớn nhất của người lớn khi học trong lớp là gì?",
+     "q": "According to paragraph 2, what is the biggest obstacle for adults learning in a class?",
      "o": [
-      "Thiếu thời gian",
-      "Nỗi sợ xấu hổ khi mắc lỗi",
-      "Giáo viên không giỏi",
-      "Sách giáo khoa quá khó"
+      "Lack of time",
+      "Fear of embarrassment when making mistakes",
+      "The teacher is not good",
+      "The textbook is too difficult"
      ],
      "a": 1,
      "why": "Đoạn 2: 'that fear of embarrassment can be the biggest obstacle of all'."
     },
     {
      "type": "TFNG",
-     "q": "Trẻ em lớn lên với hai ngôn ngữ thường nói cả hai mà không có giọng nước ngoài.",
+     "q": "Children who grow up with two languages usually speak both without a foreign accent.",
      "options": [
       "True",
       "False",
@@ -27750,7 +27750,7 @@ const CONTENT = {
    "questions": [
     {
      "type": "MINFO",
-     "q": "Đoạn nào cho biết hạt cacao từng quý đến mức được dùng làm tiền?",
+     "q": "Which paragraph says that cacao beans were once so valuable that they were used as money?",
      "o": [
       "A",
       "B",
@@ -27769,7 +27769,7 @@ const CONTENT = {
     },
     {
      "type": "YNNG",
-     "q": "Theo tác giả, một miếng nhỏ chocolate ngon, ăn chậm rãi, là một trong những thú vui đơn giản và vô hại của cuộc sống.",
+     "q": "According to the author, a small piece of good chocolate, eaten slowly, is one of the simple and harmless pleasures of life.",
      "o": [
       "Yes",
       "No",
@@ -27780,19 +27780,19 @@ const CONTENT = {
     },
     {
      "type": "MC",
-     "q": "Vì sao chocolate trở nên rẻ hơn trong Cách mạng Công nghiệp?",
+     "q": "Why did chocolate become cheaper during the Industrial Revolution?",
      "o": [
-      "Vì cây cacao mọc nhiều hơn ở châu Âu",
-      "Vì máy móc mới ép và trộn hạt nhanh chóng",
-      "Vì đường trở nên miễn phí",
-      "Vì người giàu ngừng uống chocolate"
+      "Because cacao trees grew more in Europe",
+      "Because new machines pressed and mixed the beans quickly",
+      "Because sugar became free",
+      "Because rich people stopped drinking chocolate"
      ],
      "a": 1,
      "why": "Đoạn C: 'New machines could press the beans and mix them quickly, so chocolate became cheaper'."
     },
     {
      "type": "TFNG",
-     "q": "Ngày nay, phần lớn cacao đến từ Tây Phi.",
+     "q": "Today, most cacao comes from West Africa.",
      "options": [
       "True",
       "False",
@@ -27840,31 +27840,31 @@ const CONTENT = {
     },
     {
      "type": "MSEND",
-     "q": "Theo bài, một thợ điện đã nghỉ hưu có thể",
+     "q": "According to the passage, a retired electrician can",
      "o": [
-      "sửa đèn cho mọi người",
-      "dạy nấu ăn cho các gia đình trẻ",
-      "đọc truyện cho trẻ em",
-      "quản lý thư viện"
+      "fix lamps for everyone",
+      "teach cooking to young families",
+      "read stories to children",
+      "manage the library"
      ],
      "a": 0,
      "why": "Bà Hoa nói: 'A retired electrician can fix lamps'."
     },
     {
      "type": "MC",
-     "q": "Theo đoạn 3, vì sao các nhà tuyển dụng địa phương đánh giá cao học sinh tình nguyện?",
+     "q": "According to paragraph 3, why do local employers value student volunteers?",
      "o": [
-      "Vì các em có sức khỏe tốt hơn",
-      "Vì kỹ năng giao tiếp của các em tốt hơn",
-      "Vì các em biết sửa xe đạp",
-      "Vì các em có nhiều sách hơn"
+      "Because they are healthier",
+      "Because their communication skills are better",
+      "Because they know how to fix bicycles",
+      "Because they have more books"
      ],
      "a": 1,
      "why": "Đoạn 3: học sinh 'report better communication skills, which several local employers say makes them stronger job candidates'."
     },
     {
      "type": "MH",
-     "q": "Đoạn nào nói chi phí vận hành chương trình đến từ những nguồn nào?",
+     "q": "Which paragraph says where the cost of running the programme comes from?",
      "options": [
       "A. Paragraph 1",
       "B. Paragraph 2",
@@ -27876,7 +27876,7 @@ const CONTENT = {
     },
     {
      "type": "TFNG",
-     "q": "Hiện nay chương trình có hơn tám mươi tình nguyện viên thường xuyên.",
+     "q": "The programme now has more than eighty regular volunteers.",
      "options": [
       "True",
       "False",
@@ -27918,7 +27918,7 @@ const CONTENT = {
    "questions": [
     {
      "type": "MINFO",
-     "q": "Đoạn nào nói đi bộ giúp đầu óc bình tĩnh và suy nghĩ rõ ràng hơn?",
+     "q": "Which paragraph says that walking helps the mind to calm down and think more clearly?",
      "o": [
       "A",
       "B",
@@ -27931,12 +27931,12 @@ const CONTENT = {
     },
     {
      "type": "MSEND",
-     "q": "Theo bài, người đi bộ đến nơi làm việc thường",
+     "q": "According to the passage, people who walk to work usually",
      "o": [
-      "khỏe hơn người lái xe, dù quãng đi bộ khá ngắn",
-      "mệt hơn người lái xe rất nhiều",
-      "đến nơi làm việc muộn hơn",
-      "phải ăn sáng nhiều hơn"
+      "are fitter than people who drive, even if the walk is quite short",
+      "are much more tired than people who drive",
+      "arrive at work later",
+      "have to eat more breakfast"
      ],
      "a": 0,
      "why": "Đoạn B: 'people who walk to work are generally fitter than people who drive, even if the walk is quite short'."
@@ -27949,19 +27949,19 @@ const CONTENT = {
     },
     {
      "type": "MC",
-     "q": "Vì sao đi bộ phù hợp với người cao tuổi?",
+     "q": "Why is walking suitable for older people?",
      "o": [
-      "Vì nó nhanh hơn chạy",
-      "Vì nó nhẹ nhàng, không gây áp lực lớn lên cơ thể",
-      "Vì nó không cần đi xa",
-      "Vì nó giúp họ ngủ ít hơn"
+      "Because it is faster than running",
+      "Because it is gentle and does not put much strain on the body",
+      "Because it does not require walking far",
+      "Because it helps them sleep less"
      ],
      "a": 1,
      "why": "Đoạn D: 'Unlike running, walking is gentle, so it is suitable for older people and beginners'."
     },
     {
      "type": "TFNG",
-     "q": "Bạn phải đi bộ thật xa thì mới có lợi cho sức khỏe.",
+     "q": "You have to walk a very long way for it to benefit your health.",
      "options": [
       "True",
       "False",
@@ -28026,13 +28026,13 @@ const CONTENT = {
     },
     {
      "type": "DLC",
-     "q": "Sơ đồ toa tàu giường nằm: nhãn 1 chỉ khu vực cạnh cửa ra vào, nơi hành khách để các vali lớn. Từ trong bài cho khu vực này là ___ area.",
+     "q": "On the diagram of the sleeper carriage, label 1 points to the area by the door where passengers put large suitcases. The word in the passage for this area is ___ area.",
      "answer": "luggage",
      "why": "Bài viết: 'there is a luggage area for large suitcases' - khu vực hành lý nằm ngay cạnh cửa ra vào."
     },
     {
      "type": "DLC",
-     "q": "Sơ đồ toa tàu giường nằm: nhãn 2 chỉ loại giường trong các khoang được gấp xuống vào ban đêm. Từ trong bài là ___ beds.",
+     "q": "On the diagram of the sleeper carriage, label 2 points to the type of bed in the compartments that is folded down at night. The word in the passage is ___ beds.",
      "answer": "bunk",
      "why": "Bài viết: 'bunk beds that are folded down at night' - giường tầng được gấp xuống ban đêm."
     },
@@ -28103,13 +28103,13 @@ const CONTENT = {
     },
     {
      "type": "DLC",
-     "q": "Sơ đồ điệu nhảy của ong trên tổ: nhãn 1 chỉ đoạn chạy thẳng ở giữa hình số 8, trong đó con ong lắc phần bụng sang hai bên. Đoạn chạy này trong bài gọi là waggle ___.",
+     "q": "On the diagram of the bees' dance on the comb, label 1 points to the straight run in the middle of the figure of eight, in which the bee wags its abdomen from side to side. This run is called the waggle ___ in the passage.",
      "answer": "run",
      "why": "Bài viết gọi đoạn chạy thẳng ở giữa điệu nhảy là 'the waggle run'."
     },
     {
      "type": "DLC",
-     "q": "Sơ đồ điệu nhảy của ong trên tổ: nhãn 2 chỉ đường mốc trên mặt tổ dùng để so sánh hướng của đoạn chạy. Từ trong bài chỉ đường mốc này là the ___.",
+     "q": "On the diagram of the bees' dance on the comb, label 2 points to the reference line on the surface of the comb used to compare the direction of the run. The word in the passage for this reference line is the ___.",
      "answer": "vertical",
      "why": "Góc của đoạn chạy được đo so với 'the vertical line' - đường thẳng đứng trên mặt tổ."
     },
@@ -28180,13 +28180,13 @@ const CONTENT = {
     },
     {
      "type": "DLC",
-     "q": "Sơ đồ dòng chảy của sông: nhãn 1 chỉ những khúc uốn cong rộng của dòng sông ở vùng đất bằng phẳng. Từ trong bài chỉ các khúc uốn này là ___.",
+     "q": "On the diagram of the river's flow, label 1 points to the wide bends of the river on flat land. The word in the passage for these bends is ___.",
      "answer": "meanders",
      "why": "Bài viết: 'the river slows and bends into wide curves called meanders' - các khúc uốn gọi là meanders."
     },
     {
      "type": "DLC",
-     "q": "Sơ đồ dòng chảy của sông: nhãn 2 chỉ vùng đất bằng mới hình thành nơi dòng sông đổ ra biển. Từ trong bài là ___.",
+     "q": "On the diagram of the river's flow, label 2 points to the new flat land formed where the river reaches the sea. The word in the passage is ___.",
      "answer": "delta",
      "why": "Cuối hành trình, sông thả bùn cát xuống và bồi đắp vùng đất mới gọi là delta (châu thổ)."
     },
@@ -37099,8 +37099,8 @@ const CONTENT = {
    "title": "Biểu đồ cột: phương tiện đi lại",
    "prompt": "The bar chart below shows the percentage of journeys made by car, bus and bicycle in a European city in 1990 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "dataDesc": "Dữ kiện của biểu đồ (cột, % số chuyến đi): 1990 - Ô tô 45%, Xe buýt 35%, Xe đạp 20%. 2020 - Ô tô 55%, Xe buýt 25%, Xe đạp 20%. Ô tô tăng và vẫn cao nhất; xe buýt giảm; xe đạp không đổi.",
-   "model": "The bar chart compares how people travelled in a European city in 1990 and 2020, in terms of car, bus and bicycle journeys.\n\nOverall, the car was the most popular means of transport in both years, and its share increased over the period. In contrast, bus travel became less common, whereas the proportion of bicycle journeys remained unchanged.\n\nIn 1990, cars accounted for 45% of all journeys, which was ten percentage points higher than the figure for buses, at 35%. Bicycles were the least popular option, representing one in five journeys.\n\nBy 2020, the dominance of the car had grown, rising to 55% of journeys. Meanwhile, the bus figure fell by ten percentage points, to 25%. Interestingly, cycling remained stable at 20% in both years, despite the growth in car use.",
-   "analysis": "Cấu trúc 4 đoạn: paraphrase, overview (nêu phương tiện cao nhất + 3 xu hướng chính), chi tiết năm 1990, chi tiết năm 2020 + đối chiếu. Điểm ghi điểm: nhóm số liệu theo năm thay vì theo phương tiện (dễ so sánh), dùng 'percentage points' khi nói chênh lệch %, đa dạng cách diễn đạt tỉ lệ (accounted for, representing, one in five). Ghi chú độ dài: bài mẫu này ngắn hơn chuẩn thi thật (Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ). Bài mẫu ngắn dùng để học cấu trúc và ngôn ngữ; khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "model": "The bar chart compares how people travelled in a European city in 1990 and 2020, in terms of car, bus and bicycle journeys.\n\nOverall, the car was the most popular means of transport in both years, and its share increased over the period. In contrast, bus travel became less common, whereas the proportion of bicycle journeys remained unchanged.\n\nIn 1990, cars accounted for 45% of all journeys, which was ten percentage points higher than the figure for buses, at 35%. Bicycles were the least popular option, representing one in five journeys.\n\nBy 2020, the dominance of the car had grown, rising to 55% of journeys. Meanwhile, the bus figure fell by ten percentage points, to 25%. Interestingly, cycling remained stable at 20% in both years, despite the growth in car use. Taken together, cars and buses still accounted for four out of five journeys in 2020, so cycling remained a small share of travel despite its environmental benefits. These figures suggest the city became more dependent on the car, and cycling policies had not yet changed how most people travelled.",
+   "analysis": "Cấu trúc 4 đoạn: paraphrase, overview (nêu phương tiện cao nhất + 3 xu hướng chính), chi tiết năm 1990, chi tiết năm 2020 + đối chiếu. Điểm ghi điểm: nhóm số liệu theo năm thay vì theo phương tiện (dễ so sánh), dùng 'percentage points' khi nói chênh lệch %, đa dạng cách diễn đạt tỉ lệ (accounted for, representing, one in five), và câu kết rút ra ý nghĩa của số liệu. Bài mẫu này đủ số từ tối thiểu của đề thật (Task 1: 150 từ).",
    "phrases": [
     {
      "en": "accounted for 45% of all journeys",
@@ -37323,8 +37323,8 @@ const CONTENT = {
    "title": "Problem-Solution: Ùn tắc giao thông",
    "prompt": "Traffic congestion is a growing problem in many cities around the world. What are the causes of this problem, and what solutions can be implemented?",
    "dataDesc": "Dàn ý gợi ý: Mở bài - paraphrase. Thân 1 (nguyên nhân): số lượng ô tô tăng theo thu nhập; giao thông công cộng yếu nên người dân không có lựa chọn; đô thị hóa tập trung việc làm vào trung tâm. Thân 2 (giải pháp): đầu tư metro/xe buýt nhanh; thu phí vào trung tâm giờ cao điểm; khuyến khích làm việc từ xa và đi chung xe. Kết bài - tóm tắt: cần kết hợp nhiều giải pháp.",
-   "model": "In many major cities, traffic jams have become a daily frustration for millions of commuters. This essay will examine the main causes of congestion and suggest several measures that could reduce it.\n\nThe principal cause is the rapid growth in car ownership. As incomes rise, more families can afford a car, but road space in older cities cannot expand at the same pace. This problem is made worse by poor public transport: when buses are slow and unreliable, people understandably choose to drive. In addition, jobs are heavily concentrated in city centres, so huge numbers of people travel in the same direction at the same time each morning.\n\nSeveral solutions are available. Firstly, governments should invest in efficient public transport, such as metro systems and dedicated bus lanes, to offer a genuine alternative to driving. Secondly, congestion charging, which requires drivers to pay to enter the centre at peak times, has proved effective in cities such as London and Singapore. Finally, employers could encourage working from home and flexible hours, spreading travel demand more evenly.\n\nIn conclusion, congestion results mainly from rising car use combined with inadequate alternatives. A combination of better public transport, targeted charges and more flexible working patterns offers the best hope of keeping our cities moving.",
-   "analysis": "Dạng Problem-Solution: chia thân bài rõ 2 phần - đoạn nguyên nhân, đoạn giải pháp; mỗi giải pháp nên 'bắt cặp' với một nguyên nhân đã nêu. Dùng khung: 'The principal cause is...', 'This problem is made worse by...', 'Firstly / Secondly / Finally' cho giải pháp, nêu ví dụ thật (London, Singapore) để tăng tính thuyết phục. Ghi chú độ dài: bài mẫu này ngắn hơn chuẩn thi thật (Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ). Bài mẫu ngắn dùng để học cấu trúc và ngôn ngữ; khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "model": "In many major cities, traffic jams have become a daily frustration for millions of commuters. This essay will examine the main causes of congestion and suggest several measures that could reduce it.\n\nThe principal cause is the rapid growth in car ownership. As incomes rise, more families can afford a car, but road space in older cities cannot expand at the same pace. This problem is made worse by poor public transport: when buses are slow and unreliable, people understandably choose to drive. In addition, jobs are heavily concentrated in city centres, so huge numbers of people travel in the same direction at the same time each morning. Delivery vans add to the problem, and roadworks and accidents also block lanes at peak times.\n\nSeveral solutions are available. Firstly, governments should invest in efficient public transport, such as metro systems and dedicated bus lanes, to offer a genuine alternative to driving. Secondly, congestion charging, which requires drivers to pay to enter the centre at peak times, has proved effective in cities such as London and Singapore. Finally, employers could encourage working from home and flexible hours, spreading travel demand more evenly. Park-and-ride car parks outside the centre, and safe cycle lanes for short trips, would give drivers a cheap and healthy alternative.\n\nIn conclusion, congestion results mainly from rising car use combined with inadequate alternatives. A combination of better public transport, targeted charges and more flexible working patterns offers the best hope of keeping our cities moving. Acting on several fronts at once can make traffic lighter, air cleaner, and daily travel less stressful.",
+   "analysis": "Dạng Problem-Solution: chia thân bài rõ 2 phần - đoạn nguyên nhân, đoạn giải pháp; mỗi giải pháp nên 'bắt cặp' với một nguyên nhân đã nêu. Dùng khung: 'The principal cause is...', 'This problem is made worse by...', 'Firstly / Secondly / Finally' cho giải pháp, nêu ví dụ thật (London, Singapore) để tăng tính thuyết phục, và kết bài mở rộng hệ quả (giao thông nhẹ hơn, không khí sạch hơn). Bài mẫu này đủ số từ tối thiểu của đề thật (Task 2: 250 từ).",
    "phrases": [
     {
      "en": "a daily frustration for millions of commuters",
@@ -37419,8 +37419,8 @@ const CONTENT = {
    "title": "Discussion: Bảo tàng miễn phí hay thu phí?",
    "prompt": "Some people believe museums and art galleries should be free for everyone, while others argue that visitors should pay an entrance fee. Discuss both views and give your own opinion.",
    "dataDesc": "Dàn ý gợi ý: Mở bài - paraphrase + ý kiến (miễn phí cho cư dân, thu phí du khách). Thân 1 - phía miễn phí: văn hóa là quyền của mọi người; khuyến khích giáo dục, đặc biệt học sinh nghèo; bảo tàng đã được tài trợ từ thuế. Thân 2 - phía thu phí: chi phí vận hành và bảo tồn rất lớn; thu phí giúp bảo tàng tự chủ, nâng chất lượng; người không quan tâm vẫn phải đóng thuế nuôi. Kết - giải pháp hai tầng + nhắc ý kiến.",
-   "model": "Whether the public should pay to enter museums is a matter of ongoing debate. Supporters of free entry regard culture as a basic right, while others insist that visitors should contribute to the considerable costs of running such institutions. My own view is that a mixed approach works best.\n\nThose in favour of free admission argue, firstly, that museums belong to everyone, since their collections are usually funded by taxpayers and built up over generations. Charging at the door excludes poorer families and schoolchildren, precisely the groups who may benefit most. Free entry also encourages casual visits, transforming museums from occasional destinations into part of everyday cultural life.\n\nOn the other hand, maintaining historic buildings and preserving fragile objects is extremely expensive, and government budgets are limited. Entrance fees provide a reliable income that can be reinvested in exhibitions and conservation. There is also a question of fairness: why should taxpayers who never visit a museum subsidise those who do?\n\nIn my opinion, the ideal solution is to keep museums free for local residents and students, while charging tourists a reasonable fee. This preserves equal access to culture while recognising that visitors who can afford to pay should help sustain these valuable institutions.",
-   "analysis": "Bài mẫu band 7.5+: lập trường 'mixed approach' được cụ thể hóa rõ ràng (miễn phí cho cư dân/học sinh, thu phí khách du lịch) - không mơ hồ kiểu 'cả hai đều đúng'. Từ vựng chủ đề văn hóa dày: collections, admission, conservation, subsidise, sustain. Câu phức có mệnh đề quan hệ rút gọn và câu điều kiện ngầm 'precisely the groups who...'. Ghi chú độ dài: bài mẫu này ngắn hơn chuẩn thi thật (Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ). Bài mẫu ngắn dùng để học cấu trúc và ngôn ngữ; khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "model": "Whether the public should pay to enter museums is a matter of ongoing debate. Supporters of free entry regard culture as a basic right, while others insist that visitors should contribute to the considerable costs of running such institutions. My own view is that a mixed approach works best.\n\nThose in favour of free admission argue, firstly, that museums belong to everyone, since their collections are usually funded by taxpayers and built up over generations. Charging at the door excludes poorer families and schoolchildren, precisely the groups who may benefit most. Free entry also encourages casual visits, transforming museums from occasional destinations into part of everyday cultural life. Free entry also helps schools: teachers can bring classes to a museum without asking parents for money, and children who visit once for a school trip may return later with their families, so a museum becomes part of a child's education, not only a place for tourists.\n\nOn the other hand, maintaining historic buildings and preserving fragile objects is extremely expensive, and government budgets are limited. Entrance fees provide a reliable income that can be reinvested in exhibitions and conservation. There is also a question of fairness: why should taxpayers who never visit a museum subsidise those who do?\n\nIn my opinion, the ideal solution is to keep museums free for local residents and students, while charging tourists a reasonable fee. A free day each week would keep the doors open to everyone, while the money from tourists would help pay for school visits and better care of the collections. This preserves equal access to culture while recognising that visitors who can afford to pay should help sustain these valuable institutions.",
+   "analysis": "Bài mẫu band 7.5+: lập trường 'mixed approach' được cụ thể hóa rõ ràng (miễn phí cho cư dân/học sinh, thu phí khách du lịch) - không mơ hồ kiểu 'cả hai đều đúng'. Từ vựng chủ đề văn hóa dày: collections, admission, conservation, subsidise, sustain. Câu phức có mệnh đề quan hệ rút gọn và câu điều kiện ngầm 'precisely the groups who...'. Đoạn cuối làm cụ thể giải pháp bằng ví dụ một ngày miễn phí mỗi tuần. Bài mẫu này đủ số từ tối thiểu của đề thật (Task 2: 250 từ).",
    "phrases": [
     {
      "en": "a matter of ongoing debate",
@@ -41065,7 +41065,7 @@ const CONTENT = {
       "40000 dong",
       "50000 dong",
       "60000 dong",
-      "120.000 đồng"
+      "120000 dong"
      ],
      "a": 2,
      "why": "Vé trẻ em dưới 12 tuổi giá 60000 đồng vì thông báo nêu giá riêng cho trẻ em."

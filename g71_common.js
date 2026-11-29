@@ -859,8 +859,11 @@
      không bao giờ chồng nhau; bán kính không vượt quá nửa khe trừ lề. */
   function bubbleSlotX(W, slots, i) { return (W / slots) * (i + 0.5); }
   function bubbleRadius(word, slotW) {
-    var r = Math.min(58, 26 + String(word).length * 2.5, slotW / 2 - 6);
-    return Math.max(24, r);
+    /* v267 C-5: bóng to theo độ dài từ (tối thiểu 34px) để chữ trong bóng
+       không phải co xuống 10px; chữ vẽ 2 dòng, tối thiểu 13px (xem
+       g71_ban_bong_bong.js). */
+    var r = Math.min(58, 28 + String(word).length * 3, slotW / 2 - 6);
+    return Math.max(34, r);
   }
   /* ---- Nền có chiều sâu (3 lớp: xa — giữa — gần) ---- */
   /* Nền vũ trụ tranh màu nước theo ART_DIRECTION.md (v101, làm lại giao

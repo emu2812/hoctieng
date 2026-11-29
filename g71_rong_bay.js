@@ -63,7 +63,9 @@
       var rest = G71.shuffle(p.slice());
       for (var j = 0; j < rest.length && ds.length < dist; j++) {
         var d = rest[j];
-        if (!G71.isSingleLetter(d) && d.w !== t.w && d.vi !== t.vi && ds.every(function (x) { return x.w !== d.w; })) ds.push(d);
+        /* v266 W4 (TC#12): nhu buildRounds — loai dap an nhieu cung nghia
+           chuan hoa hoac chi khac mao tu. */
+        if (!G71.isSingleLetter(d) && d.w !== t.w && G71.normVi(d.vi) !== G71.normVi(t.vi) && G71.bareW(d.w) !== G71.bareW(t.w) && ds.every(function (x) { return x.w !== d.w && G71.normVi(x.vi) !== G71.normVi(d.vi) && G71.bareW(x.w) !== G71.bareW(d.w); })) ds.push(d);
       }
       if (ds.length < dist) continue;
       used[t.w] = true;
@@ -255,6 +257,7 @@
     var lane = 1; /* 0 = trên, 1 = giữa, 2 = dưới */
     var waveGapUntil = 0; /* tới lúc thả đợt mây tiếp theo */
     var banner = "";
+    var bannerUntil = 0; /* v267 S-2: banner chỉ sống 1200ms, đợt mới thì xóa ngay */
     var bannerOk = true;
     var notice = "";
     var noticeUntil = 0;
@@ -272,7 +275,10 @@
     /* Nút vật phẩm nổi góc phải sân (tạo một lần, hud() chỉ cập nhật). */
     var itemBar = document.createElement("div");
     itemBar.id = "g71Items";
-    itemBar.style.cssText = "position:absolute;top:8px;right:10px;z-index:4;display:flex;gap:6px;align-items:center;";
+    /* v267 C-2: cụm vật phẩm xuống hàng riêng DƯỚI pill chủ đề (top:42px,
+       pill ở y 8–34) nên không bao giờ đè lên pill nữa; pill được dùng
+       hết chiều rộng sân. */
+    itemBar.style.cssText = "position:absolute;top:42px;right:10px;z-index:4;display:flex;gap:6px;align-items:center;";
     itemBar.innerHTML = '<button type="button" id="g71ItemStar" class="btn" title="Sao: vòng sau điểm gấp đôi" style="flex:none;padding:3px 6px;font-size:13px;">⭐×0</button>'
       + '<span id="g71ItemShield" title="Khiên: tự chặn 1 lần chọn sai" style="flex:none;background:#fff;border:2px solid #FDE68A;border-radius:12px;padding:3px 6px;font-weight:700;font-size:13px;">🛡️×0</span>'
       + '<button type="button" id="g71ItemSlow" class="btn" title="Chậm: mây chậm lại 5 giây" style="flex:none;padding:3px 6px;font-size:13px;">🐢×0</button>';
@@ -285,17 +291,15 @@
 
     function hud() {
       var rd = st.rounds[Math.min(st.round, st.rounds.length - 1)];
-      /* HUD nghĩa hiện ĐỦ, cho xuống dòng (v113 S12, lệnh Bùi: mọi chữ
-         hiện đủ — GHI ĐÈ luật HUD 1 dòng v74: nghĩa dài không cắt bằng …).
-         Nghĩa xuống 2 dòng làm HUD cao thêm ~1 dòng, sân canvas hẹp lại
-         chút nhưng không chữ nào bị cắt giữa từ nữa. */
+      /* v267 S-1: nghĩa RỜI HUD — vẽ thành pill ngay trên đầu rồng trong
+         frame() (20px/800, theo rồng bay). HUD chỉ giữ Tim / Vòng / Điểm
+         / Combo. (Trước đây nghĩa 13px ở HUD, xa rồng gần nửa màn hình.) */
       stg.hud.style.fontSize = "14px";
       stg.hud.innerHTML = "<span style=\"flex:none\">" + G71.hearts(st.hearts) + "</span>"
         + "<span style=\"flex:none\">Vòng " + (Math.min(st.round + 1, st.rounds.length)) + "/" + st.rounds.length + "</span>"
         + "<span style=\"flex:none\">" + Math.round(st.round / st.rounds.length * 100) + "%</span>"
         + "<span style=\"flex:none\">Điểm " + st.score + "</span>"
-        + (st.streak >= 2 ? "<span style=\"flex:none;color:#B45309\">🔥×" + LOGIC.comboMult(st.streak) + "</span>" : "")
-        + "<span style=\"flex:1;min-width:0;white-space:normal;line-height:1.3;font-size:13px;overflow-wrap:break-word\">Nghĩa: " + G71.escHtml(rd ? rd.vi : "") + "</span>";
+        + (st.streak >= 2 ? "<span style=\"flex:none;color:#B45309\">🔥×" + LOGIC.comboMult(st.streak) + "</span>" : "");
       if (starBtn) { starBtn.textContent = "⭐×" + st.items.star; starBtn.disabled = st.items.star <= 0 || st.starActive || !!st.over; }
       if (shieldBadge) shieldBadge.textContent = "🛡️×" + st.items.shield;
       if (slowBtn) { slowBtn.textContent = "🐢×" + st.items.slow; slowBtn.disabled = st.items.slow <= 0 || LOGIC.slowActive(st, performance.now()) || !!st.over; }
@@ -365,9 +369,12 @@
 
       /* Thả đợt mây mới sau khoảng nghỉ ngắn giữa các đợt. */
       if (!st.waveLive && !st.over && now >= waveGapUntil) {
-        if (LOGIC.spawnWave(st) && st.speed[st.round]) {
-          notice = "⚡ VÒNG TỐC ĐỘ — ĐIỂM ×2!";
-          noticeUntil = now + 1400;
+        if (LOGIC.spawnWave(st)) {
+          banner = ""; /* v267 S-2: đợt mới bắt đầu là banner cũ phải biến mất ngay, không chờ hết hạn */
+          if (st.speed[st.round]) {
+            notice = "⚡ VÒNG TỐC ĐỘ — ĐIỂM ×2!";
+            noticeUntil = now + 1400;
+          }
         }
       }
       /* Trôi mây + va chạm: mây từ gọi pick() cũ, mây giông trừ tim. */
@@ -381,12 +388,14 @@
           banner = (res.golden ? "☀️ MÂY VÀNG! " : "") + praise + " +" + res.points
             + (res.earned ? " · Nhận " + ITEM_ICON[res.earned] + "!" : "");
           bannerOk = true;
+          bannerUntil = now + 1200; /* v267 S-2 */
           celebrateUntil = now + 600;
           burst(W * LOGIC.dragonX, laneYs[lane]);
           waveGapUntil = now + 1000;
         } else if (ev.type === "blocked") {
           banner = "🛡️ Khiên đã chặn! Đáp án: " + res.correctWord;
           bannerOk = true;
+          bannerUntil = now + 1200; /* v267 S-2 */
           shakeUntil = now + 250;
           waveGapUntil = now + 1000;
           /* v103 P2.8: chon sai (du duoc khien chan) thi tu do vao hang doi on. */
@@ -394,6 +403,7 @@
         } else if (ev.type === "wrong") {
           banner = "Sai rồi! Đáp án: " + res.correctWord;
           bannerOk = false;
+          bannerUntil = now + 1200; /* v267 S-2 */
           shakeUntil = now + 300;
           waveGapUntil = now + 1000;
           /* v103 P2.8: chon sai thi tu do vao hang doi on. */
@@ -401,10 +411,12 @@
         } else if (ev.type === "stormHit") {
           banner = "⛈️ Mây giông! Đâm phải mất 1 tim — né sang làn khác!";
           bannerOk = false;
+          bannerUntil = now + 1200; /* v267 S-2 */
           shakeUntil = now + 300;
         } else if (ev.type === "stormBlocked") {
           banner = "🛡️ Khiên đã chặn mây giông!";
           bannerOk = true;
+          bannerUntil = now + 1200; /* v267 S-2 */
           shakeUntil = now + 250;
         }
         hud();
@@ -509,11 +521,11 @@
            mọi chữ hiện đủ). Trước đây rộng cố định min(W*0.42,180) mà nhãn
            thật "Chủ đề: Quản lý dự án (3)" đã ~182px ở 14px nên drawFitText
            ngắt 2 dòng nhét trong pill cao 26px — dòng 2 tràn khỏi pill.
-           Chừa 160px bên phải cho cụm vật phẩm ⭐/🛡️/🐢 để pill không chui
-           xuống dưới nút vật phẩm (đo thật cụm vật phẩm ~134px + right:10px). */
+           v267 C-2: cụm vật phẩm đã xuống hàng riêng (top:42px) nên pill
+           dùng hết chiều rộng sân (W-16), không chừa 160px nữa. */
         var label = "Chủ đề: " + themeShort(rd.theme) + (speedRound ? " · ⚡×2" : "");
         ctx.font = "700 14px system-ui, sans-serif";
-        var pillW = Math.min(Math.ceil(ctx.measureText(label).width) + 20, W - 160);
+        var pillW = Math.min(Math.ceil(ctx.measureText(label).width) + 20, W - 16);
         if (pillW < 80) pillW = 80;
         /* v113 S12b: nhãn quá dài thì rút gọn theo bậc (vẫn 1 dòng, đủ chữ,
            không cắt bằng …, không thu xuống 6-7px): bỏ hậu tố tốc độ trước
@@ -566,6 +578,27 @@
         G71.drawDragon(ctx, 0, 0, 52);
       }
       ctx.restore();
+      /* v267 S-1: nghĩa nằm trong pill hổ phách nhạt NGAY TRÊN ĐẦU RỒNG
+         (theo rồng bay), 20px/800, tối đa 2 dòng — không còn ở HUD.
+         Pill kẹp trong màn (tâm x kẹp mép, đỉnh không cao hơn y=38 để
+         không đè lên pill chủ đề ở hàng trên; ở làn trên cùng pill đè
+         lên phần đầu rồng nhưng nền đặc nên vẫn đọc được).
+         v267 S-10: giữa các đợt (chưa có mây) hiện "Đợt N — chuẩn bị!"
+         thay cho nghĩa, không để màn hình trống 1 giây. */
+      if (!st.over && rd) {
+        var __pillTxt = (!st.waveLive) ? ("Đợt " + (st.round + 1) + " — chuẩn bị!") : ("Nghĩa: " + rd.vi);
+        ctx.font = "800 20px system-ui, sans-serif";
+        var __pillW = Math.min(W - 16, Math.ceil(ctx.measureText(__pillTxt).width) + 28);
+        var __pillH = (ctx.measureText(__pillTxt).width > W - 32) ? 58 : 34;
+        var __pillCx = Math.max(__pillW / 2 + 4, Math.min(W - __pillW / 2 - 4, W * LOGIC.dragonX + 34));
+        var __pillCy = dy - 78;
+        if (__pillCy - __pillH / 2 < 38) __pillCy = 38 + __pillH / 2;
+        ctx.fillStyle = "rgba(254,243,199,.95)";
+        G71.rr(ctx, __pillCx - __pillW / 2, __pillCy - __pillH / 2, __pillW, __pillH, 16); ctx.fill();
+        ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = "#92400E";
+        G71.drawFitText(ctx, __pillTxt, __pillCx, __pillCy, __pillW - 16, 20, 13, 2, "800");
+      }
       G71.drawSnake(ctx, W * 0.08, H - 44, 20, false);
       /* Hạt nổ khi chọn đúng. */
       for (var pi = particles.length - 1; pi >= 0; pi--) {
@@ -583,7 +616,7 @@
       if (notice && now < noticeUntil) {
         ctx.fillStyle = "#B45309";
         G71.drawFitText(ctx, notice, W / 2, H * 0.12, W - 32, 22, 13, 2, "800");
-      } else if (banner) {
+      } else if (banner && now < bannerUntil) { /* v267 S-2: banner hết hạn thì không vẽ nữa */
         ctx.fillStyle = bannerOk ? "#0D9488" : "#92400E"; /* v114: đúng = teal, sai = hổ phách đậm — CHỈ màu trong bảng ART_DIRECTION (§1), không xanh lá/đỏ ngoài bảng. */
         G71.drawFitText(ctx, banner, W / 2, H * 0.12, W - 32, 30, 15, 2, "800");
       }

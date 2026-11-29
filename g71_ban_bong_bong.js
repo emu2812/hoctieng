@@ -76,6 +76,10 @@
     var bullets = [];
     var parts = [];
     var bubbles = [];
+    var banner = ""; /* v267 S-3: đáp án khi bắn sai, sống 1,5 giây */
+    var bannerUntil = 0;
+    var hlBubble = null; /* v267 S-3: bóng đúng được tô viền hổ phách */
+    var hlUntil = 0;
     var stg = G71.openStage("🫧 Bắn Bong Bóng", function () { running = false; },
       "Cho một nghĩa tiếng Việt; bong bóng mang từ tiếng Anh nổi dưới nước. Ngắm pháo bằng chuột/cảm ứng/phím, bắn vỡ đúng bong bóng. Mỗi lần đúng +9 điểm; đủ 99 điểm là thắng; bắn nhầm mất tim.");
     var cv = stg.canvas, ctx = stg.ctx;
@@ -119,10 +123,11 @@
       bubbles = rd.options.map(function (opt, i) { return spawnBubble(opt, i, rd.disp && rd.disp[opt]); });
     }
     function hud() {
-      var rd = st.rounds[Math.min(st.round, st.rounds.length - 1)];
+      /* v267 S-4/C-1: nghĩa RỜI HUD — vẽ thành pill ngay trên đầu pháo
+         trong frame() (20px/800). HUD chỉ giữ Điểm + Tim; không còn
+         nghĩa bị cắt bằng "…" ở HUD nữa. */
       stg.hud.innerHTML = "<span style=\"flex:none\">Điểm: " + st.score + "/99</span>"
-        + "<span style=\"flex:none\">" + G71.hearts(st.hearts) + "</span>"
-        + "<span style=\"flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\">Nghĩa: " + G71.escHtml(rd ? rd.vi : "") + "</span>";
+        + "<span style=\"flex:none\">" + G71.hearts(st.hearts) + "</span>";
     }
     loadRound();
     hud();
@@ -219,6 +224,13 @@
             bubbles = [];
             loadRound();
           } else {
+            /* v267 S-3: bắn sai phải BÁO ngay — banner đáp án đúng 1,5 giây
+               + viền hổ phách cho bóng đúng (trước đây sai trong im lặng). */
+            banner = "Sai rồi! Đáp án: " + res.correctWord;
+            bannerUntil = now + 1500;
+            hlBubble = null;
+            bubbles.forEach(function (x) { if (x.word === res.correctWord) hlBubble = x; });
+            hlUntil = now + 1500;
             /* v103 P2.8: ban nham thi tu dung vao hang doi on. */
             try { if (typeof recordGameMiss === "function") recordGameMiss(res.correctWord, "ban-bong-bong"); } catch (e) {}
             var freedSlot = bub.slot;
@@ -242,6 +254,10 @@
 
       ctx.clearRect(0, 0, W, H);
       G71.paintSea(ctx, W, H, now);
+      /* v267 C-7: rắn nền vẽ Ở LỚP DƯỚI (ngay sau nền biển, trước bóng/đạn/
+         pháo) và thu nhỏ trên điện thoại (~60px) để không chồng san hô
+         và chòi canh ở góc phải. */
+      G71.drawSnake(ctx, W - 56, H - 36, W < 560 ? 16 : 18, true);
       bubbles.forEach(function (b) {
         /* v105: bong bóng co gradient + diem sang + vien sang — nhin
            la bong bóng that, khong phai hinh tron phang; chu doc ro
@@ -256,11 +272,19 @@
         ctx.stroke();
         ctx.strokeStyle = "rgba(245,158,11,.45)"; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(b.x, b.y, b.r - 2, Math.PI * 0.9, Math.PI * 1.6); ctx.stroke();
+        /* v267 S-3: bóng đúng được tô viền hổ phách 4px trong 1,5 giây sau
+           khi bắn sai để mắt thấy ngay đáp án. */
+        if (hlBubble === b && now < hlUntil) {
+          ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.r + 2, 0, Math.PI * 2); ctx.stroke();
+        }
         ctx.fillStyle = "rgba(255,255,255,.95)";
         ctx.beginPath(); ctx.arc(b.x - b.r * 0.35, b.y - b.r * 0.4, b.r * 0.16, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(b.x - b.r * 0.2, b.y - b.r * 0.28, b.r * 0.07, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#0F172A";
-        G71.drawFitText(ctx, b.disp || b.word, b.x, b.y, b.r * 2 - 16, 16, 10, 3, "700", "rgba(255,255,255,.9)");
+        /* v267 C-5: từ trên bóng tối đa 2 dòng, tối thiểu 13px (trước đây
+           co tới 10px, 3 dòng); bóng đã to theo độ dài từ (bubbleRadius). */
+        G71.drawFitText(ctx, b.disp || b.word, b.x, b.y, b.r * 2 - 16, 16, 13, 2, "700", "rgba(255,255,255,.9)");
       });
       parts.forEach(function (p) {
         ctx.fillStyle = "rgba(255,255,255,.9)";
@@ -272,7 +296,32 @@
         ctx.fillStyle = "#FDE68A"; ctx.fill();
       });
       drawGun(ctx, W, H, aim);
-      G71.drawSnake(ctx, W - 56, H - 36, 18, true);
+      /* v267 S-3: banner "Sai rồi! Đáp án: …" vẽ ngay giữa sân, 20px/800
+         trên pill hổ phách nhạt, hiện 1,5 giây rồi tự ẩn.
+         v267 S-4: pill nghĩa ngay trên đầu pháo (theo pháo), 20px/800,
+         tối đa 2 dòng — mắt ngắm pháo thì đọc nghĩa ngay tại đó. */
+      if (banner && now < bannerUntil) {
+        ctx.font = "800 20px system-ui, sans-serif";
+        var __bbW = Math.min(W - 16, Math.ceil(ctx.measureText(banner).width) + 28);
+        var __bbH = (ctx.measureText(banner).width > W - 32) ? 58 : 34;
+        ctx.fillStyle = "rgba(254,243,199,.95)";
+        G71.rr(ctx, W / 2 - __bbW / 2, H * 0.30 - __bbH / 2, __bbW, __bbH, 16); ctx.fill();
+        ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = "#92400E";
+        G71.drawFitText(ctx, banner, W / 2, H * 0.30, __bbW - 16, 20, 13, 2, "800");
+      }
+      var __rd = st.rounds[Math.min(st.round, st.rounds.length - 1)];
+      if (__rd && !st.over) {
+        var __meanTxt = "Nghĩa: " + __rd.vi;
+        ctx.font = "800 20px system-ui, sans-serif";
+        var __mnW = Math.min(W - 16, Math.ceil(ctx.measureText(__meanTxt).width) + 28);
+        var __mnH = (ctx.measureText(__meanTxt).width > W - 32) ? 58 : 34;
+        ctx.fillStyle = "rgba(254,243,199,.95)";
+        G71.rr(ctx, W / 2 - __mnW / 2, H - 118 - __mnH / 2, __mnW, __mnH, 16); ctx.fill();
+        ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = "#92400E";
+        G71.drawFitText(ctx, __meanTxt, W / 2, H - 118, __mnW - 16, 20, 13, 2, "800");
+      }
       maybeEnd();
       if (running) requestAnimationFrame(frame);
     }

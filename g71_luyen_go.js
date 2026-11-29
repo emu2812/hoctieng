@@ -15,10 +15,17 @@
 (function () {
   "use strict";
 
+  /* v266 Sóng 3 (Z2): chuỗi gõ thực tế của một từ — ZH là pinyin kèm số
+     thanh điệu (G71.typeSeq), các track khác giữ nguyên chuỗi type. */
+  function seqOf(wd) {
+    try { return (typeof G71 !== "undefined" && G71.typeSeq) ? G71.typeSeq(wd) : (wd.type || wd.w); }
+    catch (e) { return wd.type || wd.w; }
+  }
+
   var LOGIC = {
     createState: function (words, theme) {
       var ws = words.map(function (wd, i) {
-        return { w: wd.w, vi: wd.vi, type: wd.type || wd.w, status: "falling", progress: 0,
+        return { w: wd.w, vi: wd.vi, type: wd.type || wd.w, seq: seqOf(wd), status: "falling", progress: 0,
           x: 0.12 + Math.random() * 0.76, y: -0.12 - i * 0.22,
           speed: 0.075 + Math.random() * 0.03 };
       });
@@ -79,7 +86,7 @@
         var best = null;
         st.words.forEach(function (wd, i) {
           if (wd.status !== "falling" || wd.y < minYv) return;
-          var tg = wd.type || wd.w;
+          var tg = wd.seq || wd.type || wd.w;
           if (tg.charAt(wd.progress).toLowerCase() !== ch) return;
           if (best === null || wd.y > st.words[best].y) best = i;
         });
@@ -87,7 +94,7 @@
         st.active = best;
         w = st.words[best];
       }
-      var tgt = w.type || w.w;
+      var tgt = w.seq || w.type || w.w;
       if (tgt.charAt(w.progress).toLowerCase() === ch) {
         w.progress++;
         st.typingShield = 0.8; /* Chang 10: vua go dung -> tu roi cham lai mot nua trong 0,8 giay */
@@ -136,7 +143,7 @@
        (2 dòng ZH/TP: chữ Hán/Hangul trên, pinyin/phiên âm dưới). */
     pillRect: function (st, wd) {
       var W = (st && st.canvasW) || 360, H = (st && st.canvasH) || 500;
-      var wdType = wd.type || wd.w;
+      var wdType = wd.seq || wd.type || wd.w;
       var dispW = wd.w;
       try { if (typeof G71 !== "undefined" && G71.displayWord) dispW = G71.displayWord(wd); } catch (e) {}
       var dispType = (dispW.length === wdType.length) ? dispW : wdType;
@@ -355,8 +362,10 @@
        tính này, và jsdom cũng có — sẽ nhận nhầm desktop thành cảm ứng). */
     var isTouch = false;
     try { isTouch = !!(typeof window !== "undefined" && window.matchMedia && window.matchMedia("(pointer: coarse)").matches); } catch (e) {}
+    var helpZh = "";
+    try { helpZh = (typeof G71 !== "undefined" && G71.trackKey && G71.trackKey() === "zh") ? " Tiếng Trung: gõ pinyin KÈM SỐ THANH ĐIỆU sau mỗi âm tiết (1 ˉ, 2 ˊ, 3 ˇ, 4 ˋ, 5 thanh nhẹ — vd ma3 = mǎ); gõ sai thanh là sai. Dùng cảm ứng thì bấm nút thanh điệu dưới ô nhập." : ""; } catch (e) {}
     var stg = G71.openStage("⌨️ Luyện Gõ", function () { running = false; },
-      "Gõ đúng từ để bắn hạ viên từ đang rơi. Gõ sai chỉ gõ lại, không mất tim. Phím ← → lái tàu né thiên thạch; để từ rơi xuống đáy hoặc đâm phải thiên thạch là mất tim. Gõ đúng một từ thì thiên thạch ngay dưới từ đó cũng bị hạ.");
+      "Gõ đúng từ để bắn hạ viên từ đang rơi. Gõ sai chỉ gõ lại, không mất tim. Phím ← → lái tàu né thiên thạch; để từ rơi xuống đáy hoặc đâm phải thiên thạch là mất tim. Gõ đúng một từ thì thiên thạch ngay dưới từ đó cũng bị hạ." + helpZh);
     var cv = stg.canvas, ctx = stg.ctx;
     if (!ctx) { stg.hud.innerHTML = "<p>Trình duyệt này chưa hỗ trợ canvas.</p>"; return; }
     /* v105b: ngưỡng "vào màn" theo chân dung vẽ thật — viên chỉ hiện
@@ -421,6 +430,9 @@
     typeInput.addEventListener("compositionend", function () { composing = false; processInput(); });
     typeInput.addEventListener("input", function () { if (!composing || !isTpTrack) processInput(); });
     stg.el.appendChild(typeInput);
+    /* v266 Sóng 3 (Z2): bàn phím ảo chọn thanh điệu cho track ZH (gắn
+       ngay sau ô nhập; các track khác không hiện). */
+    try { if (typeof G71 !== "undefined" && G71.attachToneBar) G71.attachToneBar(stg.el, typeInput); } catch (e) {}
     if (stg.resize) stg.resize();
     /* Mở bàn phím gốc ngay khi trận bắt đầu (đang trong luồng bấm nút
        mở game — cử chỉ người dùng — nên iOS cho mở bàn phím). */
@@ -457,7 +469,7 @@
       while (guard++ < 40) {
         var tw = LOGIC.targetWord(st, visY());
         if (!tw) { typeInput.value = ""; return; }
-        var tgt = tw.type || tw.w;
+        var tgt = tw.seq || tw.type || tw.w;
         var done = tgt.slice(0, tw.progress);
         var val = typeInput.value || "";
         if (val === done) return; /* chưa gõ thêm gì */
@@ -476,7 +488,7 @@
         /* Ký tự đúng, từ chưa xong: bỏ ký tự đã tiêu thụ rồi lặp để xử
            lý tiếp phần thừa (dán nhiều ký tự / IME chốt một âm tiết). */
         var tw2 = LOGIC.targetWord(st, visY());
-        var done2 = tw2 ? (tw2.type || tw2.w).slice(0, tw2.progress) : "";
+        var done2 = tw2 ? (tw2.seq || tw2.type || tw2.w).slice(0, tw2.progress) : "";
         typeInput.value = done2 + rest.slice(1);
       }
     }
@@ -486,7 +498,7 @@
     function syncInput() {
       if (!typeInput) return;
       var tw = LOGIC.targetWord(st, visY());
-      var done = tw ? (tw.type || tw.w).slice(0, tw.progress) : "";
+      var done = tw ? (tw.seq || tw.type || tw.w).slice(0, tw.progress) : "";
       /* v102: lưới an toàn — bàn phím nào không bắn sự kiện input đáng
          tin thì mỗi khung hình đọc thẳng giá trị ô nhập và cho qua
          tiền tố đúng (processInput xử lý chênh lệch rồi trả ô nhập về
@@ -495,7 +507,7 @@
       if ((typeInput.value || "") !== done && (!composing || !isTpTrack)) {
         processInput();
         tw = LOGIC.targetWord(st, visY());
-        done = tw ? (tw.type || tw.w).slice(0, tw.progress) : "";
+        done = tw ? (tw.seq || tw.type || tw.w).slice(0, tw.progress) : "";
         if (typeInput.value !== done && (!composing || !isTpTrack)) typeInput.value = done;
       }
       var locked = (st.active !== null && st.words[st.active] && st.words[st.active].status === "falling");
@@ -505,9 +517,10 @@
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "ArrowLeft") { keys.left = true; e.preventDefault(); return; }
       if (e.key === "ArrowRight") { keys.right = true; e.preventDefault(); return; }
-      var isTpKey = false;
-      try { isTpKey = (typeof G71 !== "undefined" && G71.trackKey && G71.trackKey() === "tp"); } catch (e) {}
-      if (e.key && e.key.length === 1 && (isTpKey || /[a-zA-Z]/.test(e.key))) {
+      var isTpKey = false, isZhKey = false;
+      try { isTpKey = (typeof G71 !== "undefined" && G71.trackKey && G71.trackKey() === "tp"); isZhKey = (typeof G71 !== "undefined" && G71.trackKey && G71.trackKey() === "zh"); } catch (e) {}
+      /* v266 Sóng 3 (Z2): track ZH gõ thêm số 1–5 (số thanh điệu). */
+      if (e.key && e.key.length === 1 && (isTpKey || /[a-zA-Z]/.test(e.key) || (isZhKey && /[1-5]/.test(e.key)))) {
         feed(e.key);
       }
     }
@@ -604,10 +617,16 @@
          biết từ nào là từ cần gõ). targetWord ưu tiên từ đang khóa nên
          một luật này bao cả hai. */
       var targetW = LOGIC.targetWord(st, visY());
+      /* v267 T-6: khi ô nhập đang focus (gõ bằng bàn phím gốc, mắt nhìn ô
+         nhập) thì viên chỉ tô viền khóa, không tô chữ đã gõ — tránh hiện
+         tiền tố đã gõ ở cả hai chỗ cùng lúc; gõ bằng phím vật lý (ô nhập
+         không focus) thì giữ tô chữ trên viên. */
+      var __inputFocused = false;
+      try { __inputFocused = !!(typeInput && document.activeElement === typeInput); } catch (e) {}
       st.words.forEach(function (wd, i) {
         if (wd.status !== "falling") return;
         var py = wd.y * H;
-        var wdType = wd.type || wd.w;
+        var wdType = wd.seq || wd.type || wd.w;
         var dispW = G71.displayWord(wd);
         var dispType = (dispW.length === wdType.length) ? dispW : wdType;
         var twoLine = wdType !== wd.w;
@@ -624,7 +643,8 @@
            v105: vien hien dang co dau cua tu vay tieng Viet ("banh mi"
            -> "bánh mì"); chuoi go van la Latin khong dau. Dang hien
            thi dai bang chuoi go theo tung ky tu (dau tieng Viet khong
-           doi do dai) nen to mau tien trinh theo chi so van dung. */
+           doi do dai) nen to mau tien trinh theo chi so van dung.
+           v266 Z2: ZH hien pinyin kem so thanh dieu (chuoi go). */
         ctx.font = "700 17px system-ui, sans-serif";
         var wide = (ctx.measureText(dispW).width >= ctx.measureText(dispType).width) ? dispW : dispType;
         G71.fitFont(ctx, wide, Math.max(60, W - 32), 17, 12, "700");
@@ -647,7 +667,7 @@
           var done = wdType.slice(0, wd.progress), rest = wdType.slice(wd.progress);
           ctx.font = "700 13px system-ui, sans-serif";
           var x0 = px - ctx.measureText(wdType).width / 2;
-          ctx.fillStyle = "#FDE68A";
+          ctx.fillStyle = __inputFocused ? "#fff" : "#FDE68A"; /* v267 T-6 */
           ctx.fillText(done, x0, py + 14);
           ctx.fillStyle = "#fff";
           ctx.fillText(rest, x0 + ctx.measureText(done).width, py + 14);
@@ -661,10 +681,27 @@
           ctx.stroke();
           var done2 = dispType.slice(0, wd.progress), rest2 = dispType.slice(wd.progress);
           var x02 = px - ctx.measureText(dispType).width / 2;
-          ctx.fillStyle = "#FDE68A";
+          ctx.fillStyle = __inputFocused ? "#fff" : "#FDE68A"; /* v267 T-6 */
           ctx.fillText(done2, x02, py + 6);
           ctx.fillStyle = "#fff";
           ctx.fillText(rest2, x02 + ctx.measureText(done2).width, py + 6);
+        }
+        /* v267 S-6: nghĩa nằm trong pill hổ phách nhạt NGAY TRÊN ĐẦU viên
+           từ mục tiêu đang rơi (theo viên bay), 20px/800, tối đa 2 dòng.
+           Viên ở sát mép trên thì pill chuyển xuống dưới viên. */
+        if (targetW === wd) {
+          var __lgTxt = "Nghĩa: " + wd.vi;
+          ctx.font = "800 20px system-ui, sans-serif";
+          var __lgW = Math.min(W - 16, Math.ceil(ctx.measureText(__lgTxt).width) + 28);
+          var __lgH = (ctx.measureText(__lgTxt).width > W - 32) ? 58 : 34;
+          var __lgCx = Math.max(__lgW / 2 + 4, Math.min(W - __lgW / 2 - 4, px));
+          var __lgCy = py - halfH - 8 - __lgH / 2;
+          if (__lgCy - __lgH / 2 < 4) __lgCy = py + halfH + 8 + __lgH / 2;
+          ctx.fillStyle = "rgba(254,243,199,.95)";
+          G71.rr(ctx, __lgCx - __lgW / 2, __lgCy - __lgH / 2, __lgW, __lgH, 16); ctx.fill();
+          ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = "#92400E";
+          G71.drawFitText(ctx, __lgTxt, __lgCx, __lgCy, __lgW - 16, 20, 13, 2, "800");
         }
       });
       /* Tàu ở vị trí lái được; tia bắn đi từ mũi tàu, không còn từ giữa sân. */
@@ -686,23 +723,9 @@
       });
       var flick = 0.5 + 0.5 * Math.sin(now / 90);
       drawShip(ctx, shipPx, rocketY, 40, flick);
-      var meanWord = LOGIC.targetWord(st, visY());
-      if (meanWord) {
-        /* Bảng nghĩa (v101): luôn là nghĩa của TỪ MỤC TIÊU hiện tại
-           (targetWord — từ đang khóa đã vào màn, hoặc từ rơi thấp nhất
-           đã vào màn); nền chàm đậm mờ + viền hổ phách, không cắt mép. */
-        var meanText = "Nghĩa: " + meanWord.vi;
-        ctx.font = "700 15px system-ui, sans-serif";
-        var mw = Math.min(W - 16, ctx.measureText(meanText).width + 28);
-        ctx.fillStyle = "rgba(30,27,75,.85)";
-        G71.rr(ctx, W / 2 - mw / 2, H - 38, mw, 34, 15);
-        ctx.fill();
-        ctx.strokeStyle = "#FBBF24";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.fillStyle = "rgba(255,255,255,.95)";
-        G71.drawFitText(ctx, meanText, W / 2, H - 21, W - 40, 15, 11, 2, "700");
-      }
+      /* v267 C-6/S-6: BỎ bảng nghĩa ở đáy sân (trước đây cách lửa tàu chỉ
+         4px, dễ nhìn nhầm thành "lời tàu nói") — nghĩa đã đi theo viên
+         từ mục tiêu (pill ngay trên đầu viên, xem vòng vẽ viên ở trên). */
       maybeEnd();
       if (running) requestAnimationFrame(frame);
     }
