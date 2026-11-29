@@ -33,14 +33,34 @@
       return String(ex).replace(re, "______");
     } catch (e) { return String(ex); }
   }
-  /* Chuẩn hoá đáp án để so sánh: chữ thường, gọn khoảng trắng; ZH bỏ
-     dấu thanh điệu (gõ "nv" hay "nǚ" đều khớp "nv"); EN/TC bỏ dấu câu
-     cuối. Hai vế (đáp án gõ + đáp án đúng) đều qua hàm này. */
+  /* Chuẩn hoá đáp án để so sánh: chữ thường, gọn khoảng trắng; ZH gõ
+     pinyin KÈM SỐ THANH ĐIỆU (v266 Z2): cả hai vế đều về dạng số chuẩn
+     (nǚ → nv3, zhōngguó → zhong1guo2, "nv3" giữ nguyên). Pinyin gõ
+     không dấu và không số thì giữ nguyên không dấu nên "nv" ≠ "nv3"
+     (gõ thiếu thanh là sai); chỉ đáp án toàn thanh nhẹ mới là "ma5",
+     và "ma" cũng không khớp "ma5" (luật explicit-5). Gõ dấu trực tiếp
+     cũng được nhận (nǚ → nv3); mỗi âm tiết chỉ đổi khi chính nó có
+     dấu/số, âm tiết không dấu giữ nguyên. EN/TC bỏ dấu câu cuối. Hai vế
+     (đáp án gõ + đáp án đúng) đều qua hàm này. */
   function normalizeAnswer(raw, track) {
     var s = String(raw || "").trim().toLowerCase();
     if (track === "zh") {
-      try { s = G71.pinyinPlain(s); } catch (e) {}
-      s = s.replace(/\s+/g, "");
+      var TONED = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/;
+      if (/[1-5]/.test(s) || TONED.test(s)) {
+        try {
+          s = s.split(/\s+/).filter(function (c) { return !!c; }).map(function (c) {
+            if (/[1-5]/.test(c) || TONED.test(c)) {
+              var t = null;
+              try { t = G71.pinyinToneSeq(c); } catch (e) {}
+              return t || c;
+            }
+            try { return G71.pinyinPlain(c); } catch (e) { return c; }
+          }).join("");
+        } catch (e) { s = s.replace(/\s+/g, ""); }
+      } else {
+        try { s = G71.pinyinPlain(s); } catch (e) {}
+        s = s.replace(/\s+/g, "");
+      }
     } else if (track === "tp") {
       s = s.replace(/\s+/g, "");
     } else {
@@ -69,9 +89,11 @@
       if (kind === "gap") gaps++;
       var q = { kind: kind, w: wd.w, vi: wd.vi, type: wd.type || wd.w, py: wd.py || "",
         col: wd.col || "", ex: wd.ex || "", theme: got.theme || "" };
-      /* Đáp án đúng (dạng gõ/bấm): EN/TC = từ; ZH = pinyin không dấu;
-         TP = từ Hangul (ghép từ các âm tiết). */
+      /* Đáp án đúng (dạng gõ/bấm): EN/TC = từ; ZH = pinyin kèm số thanh
+         điệu (v266 Z2 — gõ đúng thanh mới qua); TP = từ Hangul (ghép
+         từ các âm tiết). */
       q.answer = (track === "tp") ? q.w : q.type;
+      if (track === "zh") { try { q.answer = G71.typeSeq(q) || q.type; } catch (e) {} }
       q.prompt = (kind === "gap") ? blankWord(q.ex, wd, track) : q.vi;
       /* Cách hiển thị đáp án đúng khi sửa sai: ZH kèm pinyin có dấu. */
       q.display = (track === "zh" && q.py) ? (q.w + " (" + q.py + ")") : q.w;
@@ -171,10 +193,12 @@
     var track = "en";
     try { track = (typeof G71 !== "undefined" && G71.trackKey) ? (G71.trackKey() || "en") : "en"; } catch (e) {}
     var isTp = (track === "tp");
+    var helpZh = "";
+    try { helpZh = (track === "zh") ? " Tiếng Trung: gõ pinyin KÈM SỐ THANH ĐIỆU sau mỗi âm tiết (1 ˉ, 2 ˊ, 3 ˇ, 4 ˋ, 5 thanh nhẹ — vd ma3 = mǎ); gõ sai thanh hoặc thiếu thanh là sai. Cảm ứng thì bấm nút thanh điệu dưới ô nhập." : ""; } catch (e) {}
     var stg = G71.openStage("❓ Giải Đố", function () {
       running = false;
       if (advTimer) { try { clearTimeout(advTimer); } catch (e) {} advTimer = null; }
-    }, "Máy đưa ra câu hỏi, bạn gõ đáp án. Câu hỏi từ kho từ/câu thật theo bài đang học: cho nghĩa Việt thì gõ từ, cho câu thiếu từ thì gõ từ còn thiếu. Đúng +10 điểm (chuỗi đúng từ 3 câu trở lên +15), sai mất 1 tim, hết 3 tim là thua. Dưới mỗi câu có gợi ý độ dài từ + chữ cái đầu.");
+    }, "Máy đưa ra câu hỏi, bạn gõ đáp án. Câu hỏi từ kho từ/câu thật theo bài đang học: cho nghĩa Việt thì gõ từ, cho câu thiếu từ thì gõ từ còn thiếu. Đúng +10 điểm (chuỗi đúng từ 3 câu trở lên +15), sai mất 1 tim, hết 3 tim là thua. Dưới mỗi câu có gợi ý độ dài từ + chữ cái đầu." + helpZh);
     var cv = stg.canvas, ctx = stg.ctx;
     if (!ctx) { stg.hud.innerHTML = "<p>Trình duyệt này chưa hỗ trợ canvas.</p>"; return; }
 
@@ -191,7 +215,7 @@
       + '<p class="eyebrow" id="gdEyebrow" style="margin:0 0 8px;"></p>'
       + '<div id="gdPrompt" style="font-size:22px;line-height:1.5;font-weight:700;color:#1E1B4B;"></div>'
       + '<div id="gdHint" class="mut" style="margin-top:6px;font-size:15px;"></div>'
-      + '<div id="gdInputRow" style="margin-top:16px;"></div>'
+      + '<div id="gdInputRow" style="margin-top:16px;position:sticky;bottom:0;background:#fff;z-index:3;padding:8px 0 4px;"></div>'
       + '<div id="gdFeedback" style="margin-top:14px;"></div>'
       + '</div>';
     stg.wrap.appendChild(card);
@@ -216,7 +240,7 @@
       typeInput.setAttribute("autocorrect", "off");
       typeInput.setAttribute("autocomplete", "off");
       typeInput.setAttribute("spellcheck", "false");
-      typeInput.setAttribute("placeholder", "Gõ đáp án rồi bấm Trả lời");
+      typeInput.setAttribute("placeholder", track === "zh" ? "Gõ pinyin kèm số thanh điệu, vd ma3" : "Gõ đáp án rồi bấm Trả lời");
       typeInput.style.cssText = "display:block;width:100%;padding:10px 14px;font-size:17px;color:#1E1B4B;background:#fff;border:2px solid #C7D2FE;border-radius:20px;outline:none;box-sizing:border-box;";
       submitBtn = document.createElement("button");
       submitBtn.id = "gdSubmit";
@@ -225,6 +249,15 @@
       submitBtn.style.cssText = "margin-top:10px;";
       inputRow.appendChild(typeInput);
       inputRow.appendChild(submitBtn);
+      /* v266 Sóng 3 (Z2): bàn phím ảo chọn thanh điệu cho track ZH —
+         bấm số thanh thay vì gõ phím (cảm ứng). Đặt ngay dưới ô nhập,
+         trước vùng sửa sai. */
+      try {
+        if (track === "zh" && typeof G71 !== "undefined" && G71.attachToneBar) {
+          var __tb = G71.attachToneBar(inputRow.parentNode, typeInput);
+          if (__tb && inputRow.parentNode && feedbackEl) inputRow.parentNode.insertBefore(__tb, feedbackEl);
+        }
+      } catch (e) {}
       typeInput.addEventListener("keydown", function (e) {
         if (e.key === "Enter") { e.preventDefault(); doSubmit(); }
       });
@@ -251,11 +284,12 @@
     function hud() {
       if (st.idx === lastHud.idx && st.hearts === lastHud.hearts && st.score === lastHud.score && st.combo === lastHud.combo) return;
       lastHud.idx = st.idx; lastHud.hearts = st.hearts; lastHud.score = st.score; lastHud.combo = st.combo;
-      stg.hud.innerHTML = "<span style=\"flex:none\">Câu " + (st.idx + 1) + "/" + st.qs.length + "</span>"
-        + "<span style=\"flex:none\">Điểm: " + st.score + "</span>"
+      stg.hud.innerHTML = "<span style=\"flex:none\">Điểm: " + st.score + "</span>"
         + (st.combo >= 2 ? "<span style=\"flex:none\">Combo ×" + st.combo + "</span>" : "")
         + "<span style=\"flex:1\"></span>"
         + "<span style=\"flex:none\">" + G71.hearts(st.hearts) + "</span>";
+      /* v267 T-5: bỏ "Câu x/10" khỏi HUD (đã có trong eyebrow của thẻ câu
+         hỏi, kèm chủ đề + loại câu) — HUD chỉ giữ Điểm / Combo / Tim. */
     }
     hud();
 
@@ -269,16 +303,19 @@
          la chuoi go/bam (EN/TC: tu; ZH: pinyin; TP: am tiet Hangul). */
       var __ans = q.answer || "";
       var __n = __ans.length, __first = __ans.charAt(0);
-      var __unit = (track === "tp") ? "âm tiết" : (track === "zh" ? "chữ cái pinyin" : "chữ cái");
+      var __unit = (track === "tp") ? "âm tiết" : (track === "zh" ? "ký tự (chữ + số thanh điệu)" : "chữ cái");
       var __hint = "Gợi ý: từ có " + __n + " " + __unit + ", bắt đầu bằng '" + __first + "'.";
       if (q.kind === "gap") {
         promptEl.textContent = q.prompt;
+        /* v267 S-11: câu gap dài (>90 ký tự) thu prompt xuống 19px để ô
+           nhập không bị đẩy xuống dưới mép màn hình trên điện thoại. */
+        promptEl.style.fontSize = (q.prompt && q.prompt.length > 90) ? "19px" : "22px";
         hintEl.textContent = "Điền từ còn thiếu vào chỗ trống. " + __hint;
       } else if (track === "zh") {
         /* ZH: hiện chữ Hán to + nghĩa Việt — đáp án cần gõ là pinyin. */
         promptEl.innerHTML = '<span style="font-size:44px;">' + G71.escHtml(q.w) + '</span>'
           + '<span style="display:block;font-size:20px;margin-top:4px;">' + G71.escHtml(q.vi) + '</span>';
-        hintEl.textContent = "Gõ pinyin của chữ Hán trên (không dấu). " + __hint;
+        hintEl.textContent = "Gõ pinyin kèm số thanh điệu (1–4, nhẹ là 5 — vd ma3 = mǎ). " + __hint;
       } else {
         promptEl.textContent = q.vi;
         hintEl.textContent = "Gõ từ có nghĩa trên. " + __hint;
@@ -355,7 +392,10 @@
     function acceptFn(given, want, q) {
       var cands = byVi[String(q.vi || "").trim()] || [];
       for (var i = 0; i < cands.length; i++) {
-        if (normalizeAnswer(cands[i].type || cands[i].w, track) === given) return true;
+        /* v266 Z2: ứng viên ZH so qua tone seq (có thanh) như đáp án. */
+        var candAns = cands[i].type || cands[i].w;
+        if (track === "zh") { try { candAns = G71.typeSeq(cands[i]) || candAns; } catch (e) {} }
+        if (normalizeAnswer(candAns, track) === given) return true;
       }
       return false;
     }
@@ -371,14 +411,17 @@
       else submitBtn.disabled = true;
       showFeedback(r.correct);
       hud();
-      if (r.correct && !st.over) {
-        /* Đúng: hiện "Đúng rồi" rồi tự sang câu tiếp sau 900ms. */
+      if (r.correct && !st.over && !r.viaSynonym) {
+        /* v267 S-9: Đúng (không có ghi chú đồng nghĩa): hiện "Đúng rồi"
+           rồi tự sang câu tiếp sau 2,5 giây — đủ đọc (trước đây 900ms).
+           Có ghi chú đồng nghĩa thì KHÔNG tự sang, chỉ sang khi bấm
+           "Câu tiếp →". */
         if (advTimer) { try { clearTimeout(advTimer); } catch (e) {} }
         advTimer = setTimeout(function () {
           advTimer = null;
           if (!running || st.phase !== "feedback") return;
           advance();
-        }, 900);
+        }, 2500);
       }
     }
     function showFeedback(correct) {
