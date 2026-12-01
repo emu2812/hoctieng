@@ -488,6 +488,7 @@ input[type=text]:focus,input[type=number]:focus,input[type=email]:focus,input[ty
 <p class="mut" id="tutorFloatNote">Hỏi gia sư bằng tiếng Việt đơn giản. Cần đăng nhập để dùng AI — đăng nhập ở Tài khoản.</p>
 <div id="tutorFloatMsgs"></div>
 <div id="tutorFloatLogin" style="display:none"><p class="mut">Cần đăng nhập để dùng gia sư AI (đăng nhập ở mục Hồ sơ của tôi → Tài khoản).</p><button class="btn btn-amber" id="tutorFloatToAccount">Sang thẻ Tài khoản</button></div>
+<div id="tutorFloatVip" style="display:none"><p class="mut">Trò chuyện với gia sư AI chỉ mở cho tài khoản VIP do quản trị viên cấp.</p><button class="btn btn-amber" id="tutorFloatVipReq">Yêu cầu VIP</button></div>
 <div class="row" id="tutorFloatForm"><input type="text" id="tutorFloatInput" placeholder="Hỏi gia sư..." style="flex:1;min-width:0"><button class="btn btn-amber" id="tutorFloatSend">Gửi</button></div>
 <p class="mut" id="tutorFloatStatus"></p>
 </div>
@@ -4052,7 +4053,7 @@ function collapseSub(sub) {
 }
 function lessonHead(step, sub) {
   /* UI 28/10 (GD-01): chip chi cho BUOC HOC (isLearningStep), mau so la
-     learningSteps().length (5), khong phai RB_CH1_STEPS.length (6 gom ca
+     learningSteps().length (7), khong phai RB_CH1_STEPS.length (8 gom ca
      bai kiem tra). Man kiem tra cuoi chuong khong con chip so buoc. */
   step = step || { id: "", title: "", type: "" };
   var ls = learningSteps(); var li = -1;
@@ -4220,8 +4221,13 @@ function u8CoachHTML() {
     + (d.weak ? ', phần yếu nhất: ' + esc(d.weak.name) + ' (' + d.weak.pct + '%)' : ', chưa có kiểm tra cuối chương') + '.</p>';
   if (!d.hasData) h += '<p class="mut">Bạn chưa có dữ liệu học — 3 gợi ý dưới đây là gợi ý bắt đầu chung, chưa phải từ tiến trình của bạn.</p>';
   h += '<ol>' + d.suggestions.map(function (s) { return '<li><b>' + esc(s.t) + '</b><br><span class="mut">' + esc(s.why) + '</span></li>'; }).join("") + '</ol>'
-    + '<div class="row"><button class="btn" id="u8CoachAiBtn">AI viết lại ngắn gọn 3 gợi ý này</button></div>'
-    + (state.u8.coachAi ? '<p class="mut">AI giải thích: ' + esc(state.u8.coachAi) + '</p>' : '<p class="mut">Nút AI cần đăng nhập; hết lượt thì báo rõ, không bịa câu trả lời.</p>')
+    + (function () { /* v270 F2: cổng AI Coach — chỉ VIP mới gọi AI viết lại gợi ý. */
+      var st270 = chatGateState();
+      if (st270 === "vip") return '<div class="row"><button class="btn" id="u8CoachAiBtn">AI viết lại ngắn gọn 3 gợi ý này</button></div>'
+        + (state.u8.coachAi ? '<p class="mut">AI giải thích: ' + esc(state.u8.coachAi) + '</p>' : '<p class="mut">Nút AI cần đăng nhập; hết lượt thì báo rõ, không bịa câu trả lời.</p>');
+      if (st270 === "regular") return '<p class="mut">AI viết lại gợi ý chỉ mở cho tài khoản VIP do quản trị viên cấp.</p><div class="row"><button class="btn" id="u8CoachVipReq">Yêu cầu VIP</button></div>';
+      return '<p class="mut">Cần đăng nhập để dùng AI Coach — đăng nhập ở Hồ sơ của tôi → Tài khoản.</p>';
+    })()
     + '</section>';
   return h;
 }
@@ -4276,11 +4282,14 @@ function u8ClaimChest(key) {
 function u8DocClick(e) {
   var t = e.target && e.target.closest ? e.target.closest("[data-u8class],[data-u8classstep],[data-u8speak],[data-u8savephrase],[data-u8phrasespeak],[data-u8phraseok],[data-u8chest],[data-u8appeal],[data-u8starsave],[data-u8coachai]") : null;
   if (!t && e.target && e.target.id === "u8CoachAiBtn") {
+    /* v270 F2: chặn gọi AI khi chưa VIP — nút đã ẩn (F2-1), đây là lớp phòng thủ thứ hai. */
+    if (chatGateState() !== "vip") { toast(chatGateState() === "guest" ? authLoginMsg("AI Coach") : "AI Coach chỉ mở cho tài khoản VIP do quản trị viên cấp."); return; }
     var d = u8CoachData();
     var sum = "Đã xong " + d.done + "/" + d.total + " bước chương 1. Mục đến hạn ôn: " + d.due + ". Phần yếu nhất: " + (d.weak ? d.weak.name + " (" + d.weak.pct + "%)" : "chưa có kiểm tra") + ". Gợi ý: " + d.suggestions.map(function (s) { return s.t; }).join("; ") + ". Viết lại ngắn gọn 3 gợi ý này bằng tiếng Việt đơn giản.";
     callAiTutorChat([{ role: "user", text: sum }]).then(function (r) { normU8(); state.u8.coachAi = r; saveState(); render(); }, function (err) { toast(err); });
     return;
   }
+  if (!t && e.target && e.target.id === "u8CoachVipReq") { sendVipRequest(); return; }
   if (!t) return;
   if (t.hasAttribute("data-u8class")) { normU8(); state.u8.cls = t.getAttribute("data-u8class") || null; saveState(); render(); return; }
   if (t.hasAttribute("data-u8classstep")) { var sid = t.getAttribute("data-u8classstep"); var st = stepById(sid); if (st) openStep(st, { noNudge: true }); return; }
@@ -4733,7 +4742,7 @@ function render() {
   try { updateSiteTitle(); } catch (e) {}
   try { settleStreakFreeze(); } catch (e) {}
   try { var bn = $("#previewBanner"); if (bn) { var showBn = !authBannerClosed && !curLesson && curTab === "home" && !landingNeeded(); if (showBn) { if (authState.authLoading && !authState.user) { bn.textContent = "Đang tải tài khoản…"; } else { bn.innerHTML = esc(authBannerText()) + ' <button class="btn" id="authBannerClose" aria-label="Ẩn thông báo">✕</button>'; var bc = $("#authBannerClose"); if (bc) bc.onclick = function () { authBannerClosed = true; var b2 = $("#previewBanner"); if (b2) b2.style.display = "none"; }; } } bn.style.display = showBn ? "" : "none"; } } catch (e) {}
-  try { var tfn = $("#tutorFloatNote"); if (tfn) tfn.textContent = authState.user ? "Đã sẵn sàng — gõ câu hỏi để dùng." : "Hỏi gia sư bằng tiếng Việt đơn giản. Cần đăng nhập để dùng AI — đăng nhập ở Tài khoản."; } catch (e) {}
+  try { var tfn = $("#tutorFloatNote"); if (tfn) { var tfnSt = chatGateState(); tfn.textContent = tfnSt === "vip" ? "Đã sẵn sàng — gõ câu hỏi để dùng." : tfnSt === "regular" ? "Gia sư AI chỉ mở cho tài khoản VIP — bấm Yêu cầu VIP ở Hồ sơ của tôi → Tài khoản." : "Hỏi gia sư bằng tiếng Việt đơn giản. Cần đăng nhập để dùng AI — đăng nhập ở Tài khoản."; } } catch (e) {}
   try {
     var rec = getRecoveryState();
     if (rec.active && !rec.done) {
@@ -6269,8 +6278,12 @@ function personalPathCardHTML() {
     if (pp.more > 0) h += '<p class="mut">Còn ' + pp.more + ' bước nữa ở ' + (pp.scopeLabel || 'chương 1') + ' — học xong các bước trên sẽ hiện tiếp.</p>';
   }
   if (state.personalPath && state.personalPath.note) h += '<p class="mut">' + esc(state.personalPath.note) + '</p>';
-  if (state.personalExplain) h += '<p class="mut">AI giải thích: ' + esc(state.personalExplain) + '</p>';
-  h += '<button class="btn" id="ppExplainBtn">AI giải thích vì sao lộ trình xếp thế này</button>';
+  /* v270 F2: cổng AI giải thích lộ trình — chỉ VIP mới gọi AI / thấy câu AI đã giải thích. */
+  var ppGate270 = chatGateState();
+  if (state.personalExplain && ppGate270 === "vip") h += '<p class="mut">AI giải thích: ' + esc(state.personalExplain) + '</p>';
+  if (ppGate270 === "vip") h += '<button class="btn" id="ppExplainBtn">AI giải thích vì sao lộ trình xếp thế này</button>';
+  else if (ppGate270 === "regular") h += '<p class="mut">AI giải thích lộ trình chỉ mở cho tài khoản VIP do quản trị viên cấp.</p><div class="row"><button class="btn" id="ppExplainVipReq">Yêu cầu VIP</button></div>';
+  else h += '<p class="mut">Cần đăng nhập để dùng AI giải thích lộ trình — đăng nhập ở Hồ sơ của tôi → Tài khoản.</p>';
   if (authState.vip) {
     var dg = state.pathDiag || {};
     var tm89 = trackMeta89();
@@ -6334,12 +6347,15 @@ function viewMyPath(app) {
   $$("#ppCard [data-ppreview]").forEach(function (b) { b.onclick = function () { go("review"); }; });
   var ppe = $("#ppExplainBtn");
   if (ppe) ppe.onclick = function () {
+    /* v270 F2: chặn gọi AI khi chưa VIP — nút đã ẩn (F2-3), đây là lớp phòng thủ thứ hai. */
+    if (chatGateState() !== "vip") { toast(chatGateState() === "guest" ? authLoginMsg("AI giải thích lộ trình") : "AI giải thích lộ trình chỉ mở cho tài khoản VIP do quản trị viên cấp."); return; }
     var pp2 = buildPersonalPath();
     var sum = "Trình độ: đã xong " + pp2.done + "/" + pp2.total + " bước chương 1. Phần yếu nhất: " + (pp2.weak ? pp2.weak.name + " (" + pp2.weak.pct + "%)" : "chưa có kiểm tra") + ". Mục đến hạn ôn: " + pp2.dueCount + ". Nhịp độ: " + pp2.pace + ". Bước tiếp theo: " + (pp2.items[0] ? pp2.items[0].title : "không có") + ".";
     callAiTutorChat([{ role: "user", text: sum + " Giải thích ngắn vì sao lộ trình riêng của tôi xếp như vậy, bằng tiếng Việt đơn giản." }]).then(function (r) { state.personalExplain = r; saveState(); render(); }, function (err) { toast(err); });
   };
   var vcb = $("#vipComposeBtn"); if (vcb) vcb.onclick = function () { vipComposePath(); };
   var vrb = $("#vipRequestBtn"); if (vrb) vrb.onclick = function () { sendVipRequest(); };
+  var ppeV270 = $("#ppExplainVipReq"); if (ppeV270) ppeV270.onclick = function () { sendVipRequest(); };
 }
 
 /* ---------- BẢN ĐỒ (lộ trình chung, đã tách lộ trình riêng) ---------- */
@@ -8639,9 +8655,15 @@ function viewMine(app) {
   html += fmCardHTML();
   /* v267 A-A5/C6: khoi Lo trinh ca nhan da doi khoi Cai dat — chi con o tab Lo trinh ca nhan; link o dau nhom Tien trinh (minePathLinkTop). */
   html += '<details style="margin-top:8px"><summary><b>🧭 AI Coach — 3 gợi ý tiếp theo</b></summary>' + u8CoachHTML() + '</details>';
-  html += '<details style="margin-top:8px"><summary><b>🤖 AI — Gia sư AI & Hội thoại AI</b></summary><section class="card"><h3>Hỏi gia sư AI</h3><p>' + esc(RB_AI.tutor.label) + '.</p>' + (authState.user ? '<p class="mut">Đã sẵn sàng — gõ câu hỏi để dùng.</p>' : '<p class="mut">Cần đăng nhập để dùng AI — đăng nhập ở Tài khoản.</p>')
-    + '<button class="btn" id="tutorTry">Thử gọi gia sư</button><p style="margin-top:10px"><textarea id="tutorModeInp" rows="2" style="width:100%" placeholder="Gõ câu hoặc câu hỏi cần gia sư giúp..."></textarea></p><p><button class="btn" id="tutorExplainBtn">AI giải thích</button> <button class="btn" id="tutorFixBtn">AI sửa câu của tôi</button></p><div class="why" id="tutorModeOut"></div>'
-    + '<h3>Trò chuyện với AI</h3><p class="mut">Trò chuyện tự do với AI ở trang Hội thoại AI — nói live chỉ ' + nativeLangMeta().viName + ', không chấm điểm trong lúc nói. Người trò chuyện là AI, không phải người thật. Cần đăng nhập để dùng.</p><p><button class="btn" id="mineNativeGo">Mở Hội thoại AI →</button></p></section></details>'; /* v267 A-A6: gop 2 details AI thanh 1 — summary van chua "Gia su AI" de M4 doi vao nhom AI */
+  /* v270 F: cổng Gia sư AI — chỉ VIP mới thấy ô nhập/nút AI (quyết Bùi 11:33 01/12). */
+  var tutorSt270 = chatGateState();
+  var tutorCtl270 = tutorSt270 === "vip"
+    ? '<p class="mut">Đã sẵn sàng — gõ câu hỏi để dùng.</p><button class="btn" id="tutorTry">Thử gọi gia sư</button><p style="margin-top:10px"><textarea id="tutorModeInp" rows="2" style="width:100%" placeholder="Gõ câu hoặc câu hỏi cần gia sư giúp..."></textarea></p><p><button class="btn" id="tutorExplainBtn">AI giải thích</button> <button class="btn" id="tutorFixBtn">AI sửa câu của tôi</button></p><div class="why" id="tutorModeOut"></div>'
+    : tutorSt270 === "regular"
+    ? '<p class="mut">Gia sư AI chỉ mở cho tài khoản VIP do quản trị viên cấp.</p><p><button class="btn" id="mineTutorVipReq">Yêu cầu VIP</button></p>'
+    : '<p class="mut">Cần đăng nhập để dùng AI — đăng nhập ở Tài khoản.</p>';
+  html += '<details style="margin-top:8px"><summary><b>🤖 AI — Gia sư AI & Hội thoại AI</b></summary><section class="card"><h3>Hỏi gia sư AI</h3><p>' + esc(RB_AI.tutor.label) + '.</p>' + tutorCtl270
+    + '<h3>Trò chuyện với AI</h3><p class="mut">Trò chuyện tự do với AI ở trang Hội thoại AI — nói live chỉ ' + nativeLangMeta().viName + ', không chấm điểm trong lúc nói. Người trò chuyện là AI, không phải người thật. Chỉ mở cho tài khoản VIP (đăng nhập rồi được cấp VIP mới dùng).</p><p><button class="btn" id="mineNativeGo">Mở Hội thoại AI →</button></p></section></details>'; /* v267 A-A6: gop 2 details AI thanh 1 — summary van chua "Gia su AI" de M4 doi vao nhom AI */
   /* v267 D-D06: "Nganh va so thich" doi vao Cai dat (truoc day chi co trong khoi
      adaptiveProfileHTML da duoc song A thu gon). */
   html += (function () { var _op = onbProfile(); return '<section class="card"><h3>Ngành và sở thích của tôi</h3>' + (_op ? '<p><b>Ngành:</b> ' + esc(onbLabelOf(_op.industry)) + (_op.interests && _op.interests.length ? '<br><b>Sở thích:</b> ' + _op.interests.map(function (k) { return esc(onbLabelOf(k)); }).join(", ") : '<br><span class="mut">Chưa chọn sở thích.</span>') + ' <button class="btn" data-adaptive-go="onbEdit">Đổi ngành/sở thích →</button></p>' : '<p class="mut">Chưa chọn — chọn để web gợi ý bài hợp với ngành và sở thích của bạn. <button class="btn" data-adaptive-go="onbEdit">Chọn ngành/sở thích →</button></p>') + '</section>'; })();
@@ -8696,7 +8718,8 @@ function viewMine(app) {
     var sb = document.getElementById("mineSupplementBody");
     if (sb && !sb.hasAttribute("data-filled")) { sb.setAttribute("data-filled", "1"); sb.innerHTML = supplementBodyHTML(); wireSupplement(); }
   });
-  $("#tutorTry").onclick = function () { callAiTutor("Xin chào").then(function (r) { toast("Gia sư đã trả lời: " + String(r).slice(0, 80)); }, function (err) { toast(err); }); };
+  var tTry270 = $("#tutorTry"); if (tTry270) tTry270.onclick = function () { callAiTutor("Xin chào").then(function (r) { toast("Gia sư đã trả lời: " + String(r).slice(0, 80)); }, function (err) { toast(err); }); };
+  var mtv270 = $("#mineTutorVipReq"); if (mtv270) mtv270.onclick = function () { sendVipRequest(); };
   var mng = document.getElementById("mineNativeGo"); if (mng) mng.onclick = function () { go("native"); }; /* v267 A-A6 */
   var tExp = $("#tutorExplainBtn"); if (tExp) tExp.onclick = function () { var v = ($("#tutorModeInp").value || "").trim(); if (!v) { toast("Hãy gõ câu hoặc câu hỏi trước đã."); return; } var out = $("#tutorModeOut"); out.textContent = "AI đang giải thích…"; out.classList.add("show"); callAiTutorMode("explain", v).then(function (r) { out.textContent = r; }, function (err) { out.textContent = err; }); };
   var tFix = $("#tutorFixBtn"); if (tFix) tFix.onclick = function () { var v = ($("#tutorModeInp").value || "").trim(); if (!v) { toast("Hãy gõ câu cần sửa trước đã."); return; } var out = $("#tutorModeOut"); out.textContent = "AI đang sửa câu…"; out.classList.add("show"); callAiTutorMode("fix", v).then(function (r) { out.textContent = r; }, function (err) { out.textContent = err; }); };
@@ -8732,12 +8755,15 @@ function viewMine(app) {
   $$("#ppCard [data-ppopen]").forEach(function (b) { b.onclick = function () { openPersonalPathItem89(+b.dataset.ppopen); }; });
   $$("#ppCard [data-ppreview]").forEach(function (b) { b.onclick = function () { go("review"); }; });
   var ppe = $("#ppExplainBtn"); if (ppe) ppe.onclick = function () {
+    /* v270 F2: chặn gọi AI khi chưa VIP — nút đã ẩn (F2-3), đây là lớp phòng thủ thứ hai. */
+    if (chatGateState() !== "vip") { toast(chatGateState() === "guest" ? authLoginMsg("AI giải thích lộ trình") : "AI giải thích lộ trình chỉ mở cho tài khoản VIP do quản trị viên cấp."); return; }
     var pp = buildPersonalPath();
     var sum = "Trình độ: đã xong " + pp.done + "/" + pp.total + " bước " + (pp.scopeLabel || "chương 1") + ". Phần yếu nhất: " + (pp.weak ? pp.weak.name + " (" + pp.weak.pct + "%)" : "chưa có kiểm tra") + ". " + (pp.dueLabel || "Mục đến hạn ôn") + ": " + pp.dueCount + ". Nhịp độ: " + pp.pace + ". Bước tiếp theo: " + (pp.items[0] ? pp.items[0].title : "không có") + ".";
     callAiTutorChat([{ role: "user", text: sum + " Giải thích ngắn vì sao lộ trình riêng của tôi xếp như vậy, bằng tiếng Việt đơn giản." }]).then(function (r) { state.personalExplain = r; saveState(); render(); }, function (err) { toast(err); });
   };
   var vcb = $("#vipComposeBtn"); if (vcb) vcb.onclick = function () { vipComposePath(); };
   var vrb = $("#vipRequestBtn"); if (vrb) vrb.onclick = function () { sendVipRequest(); };
+  var ppeV270b = $("#ppExplainVipReq"); if (ppeV270b) ppeV270b.onclick = function () { sendVipRequest(); };
   /* v154 S17: nut Luyen trong cay micro-skill. */
   $$("[data-micro-practice]").forEach(function (b) { b.onclick = function () { var p = (b.dataset.microPractice || "").split(":"); if (p.length === 3) microPracticeTarget(p[0], p[1], p[2]); }; });
 
@@ -9490,7 +9516,8 @@ function supabaseFnUrl(fn) { try { return (window.SUPABASE_URL || "") + "/functi
 /* Bao loi AI dung ma that tu may chu (dot 2): 429 het luot, 404 sai ten mo hinh,
    400/403 khoa/y eu cau, 502 loi tam thoi that, 503 chua cau hinh hoac dang ban.
    Khong gop moi loi thanh mot cau "AI dang ban" chung chung. */
-function aiErrMessage(status, errCode, loginMsg) {
+function aiErrMessage(status, errCode, loginMsg, serverMsg) {
+  if (status === 403 && errCode === "vip_required") return serverMsg || "Tính năng AI chỉ mở cho tài khoản VIP do quản trị viên cấp. Bạn chưa có quyền VIP nên chưa dùng được tính năng này.";
   if (status === 401) return loginMsg || authLoginMsg("AI");
   if (status === 429) return "AI đã hết lượt cho phép — hãy thử lại sau. (mã lỗi 429)";
   if (status === 404) return "Mô hình AI không còn đúng tên — máy chủ đang dùng tên mô hình cũ. (mã lỗi 404)";
@@ -9504,7 +9531,7 @@ function aiErrMessage(status, errCode, loginMsg) {
   return "Mất mạng — hãy kiểm tra kết nối rồi gửi lại.";
 }
 function aiReject(resp, loginMsg) {
-  return resp.json().catch(function () { return {}; }).then(function (d) { throw new Error(aiErrMessage(resp.status, d && d.error, loginMsg)); });
+  return resp.json().catch(function () { return {}; }).then(function (d) { throw new Error(aiErrMessage(resp.status, d && d.error, loginMsg, d && d.message)); });
 }
 function callAiTutor(message) {
   return new Promise(function (resolve, reject) {
@@ -9640,11 +9667,12 @@ function tutorFloatRenderMsgs() {
 }
 function tutorFloatOpen() {
   var panel = $("#tutorFloatPanel"); if (!panel) return;
-  var logged = false;
-  try { logged = !!(typeof authState !== "undefined" && authState.user); } catch (e) {}
-  var loginBox = $("#tutorFloatLogin"), form = $("#tutorFloatForm");
-  if (loginBox) loginBox.style.display = logged ? "none" : "block";
-  if (form) form.style.display = logged ? "flex" : "none";
+  /* v270 F: cổng VIP — khách: khối đăng nhập; thường chưa VIP: khối VIP; VIP: form. */
+  var st = chatGateState();
+  var loginBox = $("#tutorFloatLogin"), vipBox = $("#tutorFloatVip"), form = $("#tutorFloatForm");
+  if (loginBox) loginBox.style.display = st === "guest" ? "block" : "none";
+  if (vipBox) vipBox.style.display = st === "regular" ? "block" : "none";
+  if (form) form.style.display = st === "vip" ? "flex" : "none";
   tutorFloatRenderMsgs();
   panel.style.display = "block";
 }
@@ -9652,6 +9680,8 @@ function tutorFloatClose() {
   var panel = $("#tutorFloatPanel"); if (panel) panel.style.display = "none";
 }
 function tutorFloatSend() {
+  /* v270 F: chặn gửi khi chưa VIP — form đã ẩn, đây là lớp phòng thủ thứ hai. */
+  if (chatGateState() !== "vip") { tutorFloatOpen(); return; }
   var inp = $("#tutorFloatInput"); if (!inp) return;
   var text = (inp.value || "").trim(); if (!text) return;
   tutorFloatMsgs.push({ role: "user", text: text });
@@ -9682,6 +9712,8 @@ function wireTutorFloat() {
   if (inp) inp.addEventListener("keydown", function (e) { if (e.key === "Enter") tutorFloatSend(); });
   var toAcc = $("#tutorFloatToAccount");
   if (toAcc) toAcc.onclick = function () { tutorFloatClose(); go("mine"); };
+  var vipReq = $("#tutorFloatVipReq");
+  if (vipReq) vipReq.onclick = function () { sendVipRequest(); };
 }
 
 /* Báo cáo phiên trò chuyện về máy chủ (Bùi gật 25/10: xây chỗ nhận báo cáo phía máy chủ).
@@ -11421,7 +11453,7 @@ function tpPronSounds() {
     (g.items || []).forEach(function (it) {
       var sym = it.k;
       var gt = (g.title || ""); var grp = gt.indexOf("Nguyên âm") === 0 ? "vowel" : (gt.indexOf("Phụ âm") === 0 ? "init" : (sym.indexOf("받침") === 0 ? "batchim" : "composite")); /* v266 W5: phan loai theo ten nhom (khong theo chi so) — TP_HANGUL doi thu tu: phu am truoc nguyen am doi */
-      var e = { sym: sym, group: grp, r: it.r, vi: it.vi, ex: it.ex, exr: it.exr, exv: it.exv, vid: it.vid, vch: it.vch, seg: it.seg }; /* v247: passthrough video riêng từng âm */
+      var e = { sym: sym, group: grp, r: it.r, vi: it.vi, ex: it.ex, exr: it.exr, exv: it.exv, vid: it.vid, vch: it.vch, seg: it.seg }; /* v247: passthrough video từng âm (ZH: đoạn seg trong video chung; TP: video nhóm, không seg) — v270 sửa nhãn "riêng" sai */
       if (grp === "batchim") {
         var fins = [];
         var m = sym.match(/([ㄱ-ㅎ]+)/g) || [];
@@ -11736,9 +11768,10 @@ function pronStepPillsHTML(track, sym, sub) {
 }
 function renderZhPron(app, l) { renderTrackPron(app, l, "zh"); }
 function renderTpPron(app, l) { renderTrackPron(app, l, "tp"); }
-/* v247: video riêng từng âm ZH/TP ở sub 0 bài âm — nhúng YouTube nocookie.
-   Mỗi âm có vid + vch trong mục âm; seg [start,end] lấy từ chapters do tác giả ghi (v266: cả 62 âm đều có seg, toàn bộ video Weiwei dạy bằng tiếng Việt, dạng slide + sơ đồ khẩu hình, không có giáo viên hiện hình nên caption seg không ghi "thấy rõ miệng").
-   Caption nói thật: có seg thì "đoạn này chỉ dạy âm…", không seg thì video nhóm. */
+/* v247: video từng âm ZH/TP ở sub 0 bài âm — nhúng YouTube nocookie.
+   Mỗi âm có vid + vch trong mục âm; seg [start,end] lấy từ chapters do tác giả ghi (v266: cả 62 âm ZH đều có seg, toàn bộ video Weiwei dạy bằng tiếng Việt, dạng slide + sơ đồ khẩu hình, không có giáo viên hiện hình nên caption seg không ghi "thấy rõ miệng").
+   v270: ZH KHÔNG có video riêng từng âm — 62 âm dùng chung 13 video Weiwei, mỗi seg khớp đúng 1 chapter của video (kiểm 01/12: 62/62 khớp từng giây; iu=iou, ui=uei, un=uen là cách viết tắt chuẩn của pinyin). Caption nói rõ là đoạn trong video chung.
+   Caption nói thật: có seg thì "đoạn trong video chung… chỉ dạy âm…", không seg thì video nhóm. */
 function trackPhSegTime(s) { var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
 function trackPhVideoHTML(e, sym, isZh) {
   if (!e || !e.vid) return "";
@@ -11746,7 +11779,7 @@ function trackPhVideoHTML(e, sym, isZh) {
   var gLbl = isZh ? (e.group === "init" ? "thanh mẫu" : (e.group === "fin" ? "vận mẫu" : "thanh điệu"))
     : (e.group === "vowel" ? "nguyên âm" : (e.group === "init" ? "phụ âm" : (e.group === "batchim" ? "batchim" : "ghép âm tiết")));
   var cap = (e.seg && e.seg.length === 2)
-    ? ("Đoạn video này chỉ dạy âm " + sym + " — " + (e.vch || "video dạy phát âm") + " dạy bằng tiếng Việt (từ " + trackPhSegTime(e.seg[0]) + " đến " + trackPhSegTime(e.seg[1]) + "). Xem rồi nghe từ ví dụ bên dưới.")
+    ? ("Đây là đoạn từ " + trackPhSegTime(e.seg[0]) + " đến " + trackPhSegTime(e.seg[1]) + " trong video chung dạy nhóm " + gLbl + " — đoạn này chỉ dạy âm " + sym + ". " + (e.vch || "video dạy phát âm") + " dạy bằng tiếng Việt. Xem rồi nghe từ ví dụ bên dưới.")
     : ("Video này dạy cả nhóm " + gLbl + " bằng tiếng Việt — " + (e.vch || "video dạy phát âm") + " dạy, giáo viên hiện hình, thấy rõ miệng. Âm " + sym + " được dạy trong video. Xem rồi nghe từ ví dụ bên dưới.");
   return '<iframe src="https://www.youtube-nocookie.com/embed/' + e.vid + '?rel=0' + segQ + '" id="trackPhSegFrame" allowfullscreen></iframe><p class="mut">' + esc(cap) + '</p>';
 }
@@ -11823,7 +11856,7 @@ function renderTrackPron(app, l, track) {
       h += '<p style="font-size:44px;margin:4px 0"><b>' + esc(sym) + '</b> <span style="font-size:20px" class="mut">/' + esc(e.r) + '/</span></p>';
       h += '<p><b>' + esc(e.ex) + '</b> — ' + esc(e.exv) + '</p><p class="mut">' + esc(e.vi) + '</p>';
     }
-    h += trackPhVideoHTML(e, sym, isZh); /* v247: video riêng từng âm */
+    h += trackPhVideoHTML(e, sym, isZh); /* v247: video từng âm (ZH: đoạn seg trong video chung) — v270 */
     h += '<div class="row"><button class="btn" id="tpHearEx">🔊 Nghe mẫu</button></div></div>';
   } else if (sub === 1) {
     h += '<div class="qblock"><p><b>Nghe phân biệt:</b> nghe cả 2 từ, rồi chọn từ chứa âm <b>' + esc(sym) + '</b>.</p>'
@@ -18737,9 +18770,35 @@ function chatMicButtons(l) {
   if (s) s.disabled = !!v.active;
   if (p) p.disabled = !v.active;
 }
+/* v270 F: cổng chat AI — chỉ VIP mới trò chuyện với AI (quyết Bùi 11:33 01/12).
+   Khách (ẩn danh): cổng đăng nhập, KHÔNG ô nhập/gửi/mic. Thường đã đăng nhập
+   mà chưa VIP: thông báo + nút Yêu cầu VIP (mẫu v104), KHÔNG nút AI. */
+function chatGateState() {
+  try {
+    if (typeof authState === "undefined" || !authState.user) return "guest";
+    return authState.vip ? "vip" : "regular";
+  } catch (e) { return "guest"; }
+}
+function chatGateHTML(title) {
+  var st = chatGateState();
+  var h = '<div class="lessonframe"><div class="row"><button class="btn" id="btnBack">← Quay lại</button><span class="chip cur">Nói · ' + esc(title) + '</span></div></div>';
+  if (st === "guest") {
+    h += '<div class="qblock"><h3>Trò chuyện với AI — cần đăng nhập</h3><p>Trò chuyện với AI (gõ tay và nói live) chỉ mở sau khi đăng nhập. Đăng nhập ở Hồ sơ của tôi → Tài khoản để dùng.</p><div class="row"><button class="btn btn-amber" id="chatGateToAccount">Sang thẻ Tài khoản</button></div></div>';
+  } else {
+    h += '<div class="qblock"><h3>Trò chuyện với AI — chỉ mở cho VIP</h3><p>Trò chuyện với AI (gõ tay và nói live) chỉ mở cho tài khoản VIP do quản trị viên cấp. <button class="btn" id="aiVipReqBtn">Yêu cầu VIP</button></p><p class="mut">Sau khi được cấp VIP, bấm “Tải lại từ tài khoản” ở mục Hồ sơ của tôi → Tài khoản để hiện VIP.</p></div>';
+  }
+  return h;
+}
 function renderChat(app, l) {
   if (!l.chatMode) l.chatMode = "type";
   if (!l.started) l.started = Date.now();
+  /* v270 F: cổng chat AI — khách/thường chưa VIP dừng ở đây, không vào màn chat. */
+  if (chatGateState() !== "vip") {
+    app.innerHTML = chatGateHTML(l.chatMode === "voice" ? "Trò chuyện nói live" : "Trò chuyện gõ tay");
+    wireBack();
+    var cg = $("#chatGateToAccount"); if (cg) cg.onclick = function () { go("mine"); };
+    return;
+  }
   var lmC = (typeof nativeLangMeta === "function") ? nativeLangMeta() : { code: "en", viName: "tiếng Anh" };
   if (!l.msgs) l.msgs = [{ role: "assistant", text: chatGreeting(l.chatMode, l.chatTopic) }];
   if (l.ended) { renderChatSummary(app, l); return; }
@@ -20280,7 +20339,7 @@ function videoNewBlockHTML(track) {
     if (v.kind === "day") html += videoNewDetailHTML(v);
     else videoNewEntHTML[track] += videoNewDetailHTML(v);
   });
-  if (videoNewEntHTML[track]) videoNewEntHTML[track] = '<p class="mut">Video giải trí — xem cho vui; bài tập chỉ mở khi video có phụ đề thật.</p>' + videoNewEntHTML[track]; /* v267 WB T3: dong chu phu de theo video giai tri sang G5 */
+  if (videoNewEntHTML[track]) videoNewEntHTML[track] = '<p class="mut">Video giải trí — xem cho vui; bài tập chỉ mở khi video có phụ đề thật hoặc đủ tư liệu gốc để ra bài.</p>' + videoNewEntHTML[track]; /* v267 WB T3: dong chu phu de theo video giai tri sang G5 */ /* v270: sua cau theo quyet parent 01/12 — tc-e5 co bai tap tu 5 cau mo ta kenh (khong phai phu de that), zh-e10/tp-e10 co phu de that */
   return html + '</section>';
 }
 function videoSampleLines() {
@@ -22531,6 +22590,13 @@ function roleplayAICardEl(track) {
   return el;
 }
 function renderRoleplayAI(app, l) {
+  /* v270 F2: cổng Đóng vai AI — chỉ VIP mới nhập vai với AI (quyết Bùi 11:33 01/12). */
+  if (chatGateState() !== "vip") {
+    app.innerHTML = chatGateHTML("Đóng vai AI");
+    wireBack();
+    var cg = $("#chatGateToAccount"); if (cg) cg.onclick = function () { go("mine"); };
+    return;
+  }
   var track = l.rpTrack || (state && state.track) || "en";
   var scen = l.rpScen || null;
   if (!l.rpPhase) l.rpPhase = "pick";
