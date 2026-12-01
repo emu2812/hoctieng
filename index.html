@@ -27406,7 +27406,8 @@ function zhStageSeq(stage) {
      muc j -> vong floor(j*(R-1)/(n-1)); xem ghi chu v253 o dau khoi.) Vong 0 lay 3 bo tu
      vung dau (khoi dong nhu cu; G3: xong starter thi buoc ke la bo HSK1
      dau). Giu nguyen tap buoc + tong so buoc. Mach pinyin nam ngoai
-     zhStageSeq nen khong anh huong; "Hoc tiep" va Ban do doc zhStageSeq
+     zhStageSeq (tru buoc gateway dau chang 1, chen sau IIFE — xem cuoi ham)
+     nen khong anh huong; "Hoc tiep" va Ban do doc zhStageSeq
      nen tu khop thu tu moi. Kiem tra cuoi chang render rieng sau seq nen
      van o cuoi chang. */
   (function () {
@@ -27460,6 +27461,11 @@ function zhStageSeq(stage) {
     });
     out = mixed;
   })();
+  /* v269: buoc gateway Pinyin dau chang 1 — mach pinyin (Chặng 0) la buoc
+     dau cua chang 1 (nhu EN co buoc 44 am o buoc 1 cua chuong 1), tinh vao
+     tong buoc chang 1 va cong 80% kiem tra cuoi chang. Chen SAU IIFE vong
+     pha de khong bi gom ve cuoi. done = xong buoc pinyin dau (thanh mau). */
+  if (stage === 1) out.unshift({ done: !!(state.zhPhDone && state.zhPhDone[ZH_PH_STEPS[0].id]), target: { kind: "zhLesson", title: "Phát âm · Pinyin", type: "Tiếng Trung · Phát âm chặng 1", lesson: { type: "zhPh", idx: 0 } } });
   return out;
 }
 function zhSessionTarget() {
@@ -27492,9 +27498,14 @@ function zhAwardOnce(key) {
   if (!state.zhDone[key]) { state.zhDone[key] = true; if (String(key).indexOf("ph:") !== 0) logStepDone(); if (String(key).indexOf("ph:") !== 0) { try { DaySum_logStep("zh", DaySum_zhTitleForKey(key)); } catch (e) {} } /* v215 (5b) */ /* v161: buoc pinyin (ph:) nam ngoai zhStageSeq nen khong dem vao toc do */ awardXp(10); saveState(); return true; }
   return false;
 }
-function zhPhNodeHTML(i) {
+function zhPhNodeHTML(i, opts) {
   var s = ZH_PH_STEPS[i];
   var st = zhPhStatus(i);
+  /* SUA v269: nut gateway Pinyin dau chang 1 dung attribute rieng
+     data-zhph-gateway (khong dung data-zhph) de khong trung voi nut
+     Chuyen 0 cua cung buoc pinyin 0; khi la gateway thi khong hien
+     chu "Ban dang o day" (chi 1 nut tren ban do duoc hien marker nay). */
+  var gw = opts && opts.gateway;
   /* v182: co "cur" theo zhSeqMarks (da ton trong chang da xep) thay vi theo
      zhPhCurrent() — nguoi da xep chang 2+ thi buoc pinyin khong con la buoc
      hien tai tren ban do (van bam mo duoc de on lai: cong mo dung zhPhStatus
@@ -27502,9 +27513,9 @@ function zhPhNodeHTML(i) {
   var seqCur = (zhNodeMark({ type: "zhPh", idx: i }) === "cur");
   var dispSt = (st === "cur" && !seqCur) ? "future" : st;
   var icon = dispSt === "skipped" ? "↩" : "🎤";
-  var txt = dispSt === "done" ? "Đã xong" : dispSt === "cur" ? "Đang học · Bạn đang ở đây" : dispSt === "skipped" ? "Đã bỏ qua" : "Chưa tới · Học theo thứ tự";
+  var txt = dispSt === "done" ? "Đã xong" : dispSt === "cur" ? (gw ? "Đang học" : "Đang học · Bạn đang ở đây") : dispSt === "skipped" ? "Đã bỏ qua" : "Chưa tới · Học theo thứ tự";
   var flag = (zhNodeMark({ type: "zhPh", idx: i }) === "next") ? '<span class="chip cl-flag">Tiếp theo</span>' : '';
-  return '<button class="path-node ' + dispSt + '" data-zhph="' + i + '"><span class="dotwrap"><span class="dot">' + icon + '</span></span><span><span class="pn-title">Phát âm: ' + esc(s.title) + '</span><br><span class="pn-type">Tiếng Trung · Pinyin · lý thuyết trước, thực hành sau</span><br><span class="pn-st">' + txt + '</span>' + flag + '</span></button>';
+  return '<button class="path-node ' + dispSt + '" ' + (gw ? 'data-zhph-gateway' : 'data-zhph') + '="' + i + '"><span class="dotwrap"><span class="dot">' + icon + '</span></span><span><span class="pn-title">Phát âm: ' + esc(s.title) + '</span><br><span class="pn-type">Tiếng Trung · Pinyin · lý thuyết trước, thực hành sau</span><br><span class="pn-st">' + txt + '</span>' + flag + '</span></button>';
 }
 function zhSetNodeHTML(d) {
   var dd = zhSetDone(d);
@@ -27534,6 +27545,9 @@ function zhStageGoalsHTML(stage) {
 function zhSeqNodeHTML(it, stage) {
   var ls = it.target.lesson;
   if (ls.type === "zhVocab") { var d = zhSetByKey(ls.setKey); return d ? zhSetNodeHTML(d) : ""; }
+  /* v269: buoc gateway Pinyin dau chang 1 — dung nut pinyin san co, ban
+     gateway (data-zhph-gateway, khong hien "Ban dang o day"). */
+  if (ls.type === "zhPh") return zhPhNodeHTML(ls.idx, { gateway: true });
   /* v266 Sóng 3 (X1): nút kiểm tra cuối chặng trong chuỗi học. */
   if (ls.type === "zhChapterTest") return zhChapterTestNodeHTML(ls.idx);
   var ARR = { zhGram: ZH_GRAMMAR, zhRead: ZH_READING, zhListen: ZH_LISTENING, zhSpeak: ZH_SPEAK, zhRole: ZH_ROLE, zhWrite: ZH_WRITE };
@@ -27668,6 +27682,13 @@ function zhHskkHTML() {
 function wireZhMap(scope) {
   (scope || document).querySelectorAll("[data-zhph]").forEach(function (b) { b.onclick = function () {
     var i = +b.dataset.zhph;
+    if (zhPhStatus(i) === "future") { toast("Học xong bước phát âm trước đã — mạch pinyin đi theo thứ tự."); return; }
+    openLesson({ type: "zhPh", idx: i });
+  }; });
+  /* SUA v269: nut gateway Pinyin dau chang 1 (data-zhph-gateway) mo cung
+     bai pinyin nhu nut Chuyen 0, chan khi status "future". */
+  (scope || document).querySelectorAll("[data-zhph-gateway]").forEach(function (b) { b.onclick = function () {
+    var i = +b.dataset.zhphGateway;
     if (zhPhStatus(i) === "future") { toast("Học xong bước phát âm trước đã — mạch pinyin đi theo thứ tự."); return; }
     openLesson({ type: "zhPh", idx: i });
   }; });
