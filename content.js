@@ -1913,23 +1913,7 @@ const CONTENT = {
      "ex": "Early treatment greatly increases the chances of recovery.",
      "exv": "Điều trị sớm làm tăng đáng kể khả năng hồi phục."
     },
-    {
-     "w": "prevention",
-     "ipa": "/prɪˈvenʃn/",
-     "vi": "sự phòng ngừa",
-     "col": "disease prevention",
-     "ex": "Prevention is far cheaper than curing a disease after it develops.",
-     "exv": "Phòng ngừa rẻ hơn nhiều so với việc chữa bệnh sau khi nó đã phát triển."
-    },
-    {
-     "w": "vaccination",
-     "ipa": "/ˌvæksɪˈneɪʃn/",
-     "vi": "việc tiêm chủng",
-     "col": "a vaccination programme",
-     "ex": "The vaccination programme has dramatically reduced cases of the disease.",
-     "exv": "Chương trình tiêm chủng đã giảm đáng kể số ca mắc bệnh."
-    },
-    {
+            {
      "w": "immune system",
      "ipa": "/ɪˈmjuːn sɪstəm/",
      "vi": "hệ miễn dịch",
@@ -1977,15 +1961,7 @@ const CONTENT = {
      "ex": "Addiction to social media is a growing problem among teenagers.",
      "exv": "Nghiện mạng xã hội là một vấn đề ngày càng lớn trong giới thiếu niên."
     },
-    {
-     "w": "surgery",
-     "ipa": "/ˈsɜːdʒəri/",
-     "vi": "phẫu thuật",
-     "col": "undergo surgery",
-     "ex": "He will undergo surgery next week and needs time to recover.",
-     "exv": "Anh ấy sẽ phẫu thuật vào tuần tới và cần thời gian để hồi phục."
-    },
-    {
+        {
      "w": "recovery",
      "ipa": "/rɪˈkʌvəri/",
      "vi": "sự hồi phục",
@@ -2009,15 +1985,7 @@ const CONTENT = {
      "ex": "Some medicines can only be bought with a doctor's prescription.",
      "exv": "Một số loại thuốc chỉ có thể mua khi có đơn của bác sĩ."
     },
-    {
-     "w": "diagnosis",
-     "ipa": "/ˌdaɪəɡˈnəʊsɪs/",
-     "vi": "sự chẩn đoán",
-     "col": "an early diagnosis",
-     "ex": "An early diagnosis can make treatment much more effective.",
-     "exv": "Chẩn đoán sớm có thể khiến việc điều trị hiệu quả hơn nhiều."
-    },
-    {
+        {
      "w": "epidemic",
      "ipa": "/ˌepɪˈdemɪk/",
      "vi": "dịch bệnh",
@@ -2088,15 +2056,7 @@ const CONTENT = {
      "ex": "Many users are concerned that technology companies do not protect their privacy.",
      "exv": "Nhiều người dùng lo ngại rằng các công ty công nghệ không bảo vệ quyền riêng tư của họ."
     },
-    {
-     "w": "data",
-     "ipa": "/ˈdeɪtə/",
-     "vi": "dữ liệu",
-     "col": "collect data",
-     "ex": "Websites collect data about users in order to target advertising.",
-     "exv": "Các trang web thu thập dữ liệu về người dùng để nhắm mục tiêu quảng cáo."
-    },
-    {
+        {
      "w": "gadget",
      "ipa": "/ˈɡædʒɪt/",
      "vi": "thiết bị, đồ công nghệ nhỏ",
@@ -2351,15 +2311,7 @@ const CONTENT = {
      "ex": "Studies show that job satisfaction strongly affects productivity.",
      "exv": "Các nghiên cứu cho thấy sự hài lòng với công việc ảnh hưởng mạnh đến năng suất."
     },
-    {
-     "w": "entrepreneur",
-     "ipa": "/ˌɒntrəprəˈnɜː(r)/",
-     "vi": "doanh nhân khởi nghiệp",
-     "col": "a successful entrepreneur",
-     "ex": "A successful entrepreneur must be willing to take calculated risks.",
-     "exv": "Một doanh nhân thành công phải sẵn sàng chấp nhận những rủi ro đã tính toán."
-    },
-    {
+        {
      "w": "resign",
      "ipa": "/rɪˈzaɪn/",
      "vi": "từ chức, xin nghỉ việc",
@@ -2390,15 +2342,7 @@ const CONTENT = {
      "ex": "The ageing population is putting pressure on healthcare systems.",
      "exv": "Dân số già hóa đang gây áp lực lên các hệ thống chăm sóc sức khỏe."
     },
-    {
-     "w": "urbanisation",
-     "ipa": "/ˌɜːbənaɪˈzeɪʃn/",
-     "vi": "đô thị hóa",
-     "col": "rapid urbanisation",
-     "ex": "Rapid urbanisation has led to housing shortages in many major cities.",
-     "exv": "Đô thị hóa nhanh đã dẫn đến tình trạng thiếu nhà ở ở nhiều thành phố lớn."
-    },
-    {
+        {
      "w": "poverty",
      "ipa": "/ˈpɒvəti/",
      "vi": "sự nghèo đói",
@@ -2438,15 +2382,7 @@ const CONTENT = {
      "ex": "Travelling abroad gives people a chance to experience another culture.",
      "exv": "Du lịch nước ngoài cho mọi người cơ hội trải nghiệm một nền văn hóa khác."
     },
-    {
-     "w": "diversity",
-     "ipa": "/daɪˈvɜːsəti/",
-     "vi": "sự đa dạng",
-     "col": "cultural diversity",
-     "ex": "Cultural diversity makes modern cities more vibrant and creative.",
-     "exv": "Đa dạng văn hóa khiến các thành phố hiện đại sôi động và sáng tạo hơn."
-    },
-    {
+        {
      "w": "immigration",
      "ipa": "/ˌɪmɪˈɡreɪʃn/",
      "vi": "sự nhập cư",
@@ -2454,15 +2390,7 @@ const CONTENT = {
      "ex": "Immigration can bring economic benefits as well as social challenges.",
      "exv": "Nhập cư có thể mang lại lợi ích kinh tế cũng như những thách thức xã hội."
     },
-    {
-     "w": "integration",
-     "ipa": "/ˌɪntɪˈɡreɪʃn/",
-     "vi": "sự hòa nhập",
-     "col": "social integration",
-     "ex": "Language classes help immigrants with social integration.",
-     "exv": "Các lớp học ngôn ngữ giúp người nhập cư hòa nhập xã hội."
-    },
-    {
+        {
      "w": "volunteer",
      "ipa": "/ˌvɒlənˈtɪə(r)/",
      "vi": "tình nguyện viên; làm tình nguyện",
@@ -2494,23 +2422,7 @@ const CONTENT = {
      "ex": "Online advertising can encourage children to demand unnecessary products.",
      "exv": "Quảng cáo trực tuyến có thể khuyến khích trẻ em đòi mua những sản phẩm không cần thiết."
     },
-    {
-     "w": "consumer",
-     "ipa": "/kənˈsjuːmə(r)/",
-     "vi": "người tiêu dùng",
-     "col": "consumer rights",
-     "ex": "Consumers are becoming more aware of their rights when shopping online.",
-     "exv": "Người tiêu dùng ngày càng nhận thức rõ hơn về quyền lợi của mình khi mua sắm trực tuyến."
-    },
-    {
-     "w": "trend",
-     "ipa": "/trend/",
-     "vi": "xu hướng",
-     "col": "a growing trend",
-     "ex": "There is a growing trend towards working from home.",
-     "exv": "Đang có xu hướng ngày càng tăng đối với việc làm việc tại nhà."
-    },
-    {
+            {
      "w": "lifestyle",
      "ipa": "/ˈlaɪfstaɪl/",
      "vi": "lối sống",
@@ -2653,15 +2565,7 @@ const CONTENT = {
      "ex": "The judge decided that the evidence was not strong enough.",
      "exv": "Thẩm phán quyết định rằng bằng chứng chưa đủ mạnh."
     },
-    {
-     "w": "evidence",
-     "ipa": "/ˈevɪdəns/",
-     "vi": "bằng chứng",
-     "col": "strong evidence",
-     "ex": "There is strong evidence linking smoking to lung cancer.",
-     "exv": "Có bằng chứng mạnh mẽ về mối liên hệ giữa hút thuốc và ung thư phổi."
-    },
-    {
+        {
      "w": "sentence",
      "ipa": "/ˈsentəns/",
      "vi": "bản án, mức án",
@@ -2875,15 +2779,7 @@ const CONTENT = {
    "theme": "Culture & Arts - Văn hóa và nghệ thuật",
    "band": "Band 6,0",
    "cards": [
-    {
-     "w": "heritage",
-     "ipa": "/ˈherɪtɪdʒ/",
-     "vi": "di sản",
-     "col": "cultural heritage",
-     "ex": "Protecting cultural heritage helps younger generations understand where they come from.",
-     "exv": "Bảo vệ di sản văn hóa giúp các thế hệ trẻ hiểu rõ nguồn gốc của mình."
-    },
-    {
+        {
      "w": "folklore",
      "ipa": "/ˈfəʊklɔː(r)/",
      "vi": "văn hóa dân gian, truyện dân gian",
@@ -3019,15 +2915,7 @@ const CONTENT = {
      "ex": "The annual music festival gives local bands a chance to perform for a large crowd.",
      "exv": "Lễ hội âm nhạc hằng năm cho các ban nhạc địa phương cơ hội biểu diễn trước đám đông lớn."
     },
-    {
-     "w": "audience",
-     "ipa": "/ˈɔːdiəns/",
-     "vi": "khán giả",
-     "col": "a live audience",
-     "ex": "Performing in front of a live audience can be exciting but also stressful for new actors.",
-     "exv": "Biểu diễn trước khán giả trực tiếp có thể thú vị nhưng cũng căng thẳng đối với diễn viên mới."
-    },
-    {
+        {
      "w": "craftsmanship",
      "ipa": "/ˈkrɑːftsmənʃɪp/",
      "vi": "tay nghề thủ công tinh xảo",
@@ -3758,15 +3646,7 @@ const CONTENT = {
      "ex": "Personality traits such as patience can affect how well a person works in a team.",
      "exv": "Các nét tính cách như sự kiên nhẫn có thể ảnh hưởng đến khả năng làm việc nhóm của một người."
     },
-    {
-     "w": "therapy",
-     "ipa": "/ˈθerəpi/",
-     "vi": "liệu pháp điều trị tâm lý",
-     "col": "group therapy",
-     "ex": "Group therapy helps patients share experiences and support one another.",
-     "exv": "Liệu pháp nhóm giúp người bệnh chia sẻ trải nghiệm và hỗ trợ lẫn nhau."
-    },
-    {
+        {
      "w": "counsellor",
      "ipa": "/ˈkaʊnsələ(r)/",
      "vi": "người tư vấn tâm lý",
@@ -3933,15 +3813,7 @@ const CONTENT = {
      "ex": "Few plants can survive in a hot desert where rain is extremely rare.",
      "exv": "Rất ít loài cây có thể sống sót trong một sa mạc nóng nơi mưa cực kỳ hiếm."
     },
-    {
-     "w": "glacier",
-     "ipa": "/ˈɡlæsiə(r)/",
-     "vi": "sông băng",
-     "col": "a melting glacier",
-     "ex": "A melting glacier provides fresh water for towns in the mountains below.",
-     "exv": "Một sông băng đang tan chảy cung cấp nước ngọt cho các thị trấn ở vùng núi phía dưới."
-    },
-    {
+        {
      "w": "volcano",
      "ipa": "/vɒlˈkeɪnəʊ/",
      "vi": "núi lửa",
@@ -4299,15 +4171,7 @@ const CONTENT = {
      "ex": "Workers plant seedlings in neat rows at the start of the season.",
      "exv": "Công nhân trồng cây con thành những hàng ngay ngắn vào đầu vụ."
     },
-    {
-     "w": "erosion",
-     "ipa": "/ɪˈrəʊʒn/",
-     "vi": "sự xói mòn",
-     "col": "soil erosion",
-     "ex": "Soil erosion reduces the quality of farmland and lowers crop output.",
-     "exv": "Xói mòn đất làm giảm chất lượng đất nông nghiệp và giảm sản lượng cây trồng."
-    },
-    {
+        {
      "w": "soil",
      "ipa": "/sɔɪl/",
      "vi": "đất trồng, đất",
@@ -4466,15 +4330,7 @@ const CONTENT = {
      "ex": "Solar farms supply power to the national grid during the day.",
      "exv": "Các trang trại điện mặt trời cung cấp điện cho lưới điện quốc gia vào ban ngày."
     },
-    {
-     "w": "demand",
-     "ipa": "/dɪˈmɑːnd/",
-     "vi": "nhu cầu",
-     "col": "growing demand",
-     "ex": "Growing demand for power is a major challenge for many cities.",
-     "exv": "Nhu cầu điện ngày càng tăng là thách thức lớn đối với nhiều thành phố."
-    },
-    {
+        {
      "w": "fuel",
      "ipa": "/ˈfjuːəl/",
      "vi": "nhiên liệu",
@@ -5785,31 +5641,7 @@ const CONTENT = {
      "ex": "We have a test tomorrow morning.",
      "exv": "Chúng ta có bài kiểm tra vào sáng mai."
     },
-    {
-     "w": "yesterday",
-     "ipa": "/ˈjestədeɪ/",
-     "vi": "hôm qua",
-     "col": "yesterday evening",
-     "ex": "I was at home yesterday evening.",
-     "exv": "Tôi ở nhà vào tối hôm qua."
-    },
-    {
-     "w": "morning",
-     "ipa": "/ˈmɔːnɪŋ/",
-     "vi": "buổi sáng",
-     "col": "in the morning",
-     "ex": "I get up early in the morning.",
-     "exv": "Tôi dậy sớm vào buổi sáng."
-    },
-    {
-     "w": "evening",
-     "ipa": "/ˈiːvnɪŋ/",
-     "vi": "buổi tối",
-     "col": "in the evening",
-     "ex": "We watch TV in the evening.",
-     "exv": "Chúng ta xem TV vào buổi tối."
-    },
-    {
+                {
      "w": "night",
      "ipa": "/naɪt/",
      "vi": "ban đêm, tối",
@@ -5864,16 +5696,7 @@ const CONTENT = {
      "col": "on time",
      "ex": "Please come to class on time.",
      "exv": "Hãy đến lớp đúng giờ."
-    },
-    {
-     "w": "late",
-     "ipa": "/leɪt/",
-     "vi": "muộn, trễ",
-     "col": "be late for school",
-     "ex": "He is late for school today.",
-     "exv": "Hôm nay anh ấy đi học muộn."
-    }
-   ],
+    }   ],
    "band": "Band 2,0"
   },
   {
@@ -6016,23 +5839,7 @@ const CONTENT = {
      "ex": "The boy is playing outside now.",
      "exv": "Cậu bé đang chơi ở bên ngoài."
     },
-    {
-     "w": "doctor",
-     "ipa": "/ˈdɒktə/",
-     "vi": "Bác sĩ",
-     "col": "see a doctor",
-     "ex": "You should see a doctor today.",
-     "exv": "Bạn nên đi khám Bác sĩ hôm nay."
-    },
-    {
-     "w": "cook",
-     "ipa": "/kʊk/",
-     "vi": "đầu bếp, nấu ăn",
-     "col": "a good cook",
-     "ex": "He works as a cook.",
-     "exv": "Anh ấy làm đầu bếp."
-    },
-    {
+            {
      "w": "driver",
      "ipa": "/ˈdraɪvə/",
      "vi": "tài xế, người lái xe",
@@ -6597,15 +6404,7 @@ const CONTENT = {
      "ex": "I need to pack my suitcase tonight.",
      "exv": "Tối nay tôi cần xếp đồ vào va li."
     },
-    {
-     "w": "towel",
-     "ipa": "/ˈtaʊəl/",
-     "vi": "khăn tắm, khăn mặt",
-     "col": "a clean towel",
-     "ex": "Could we have two more clean towels, please?",
-     "exv": "Cho chúng tôi thêm hai chiếc khăn sạch được không?"
-    },
-    {
+        {
      "w": "pillow",
      "ipa": "/ˈpɪləʊ/",
      "vi": "cái gối nằm",
@@ -6693,15 +6492,7 @@ const CONTENT = {
      "ex": "From our window we had a lovely view of the sea.",
      "exv": "Từ cửa sổ phòng, chúng tôi nhìn ra cảnh biển rất đẹp."
     },
-    {
-     "w": "noisy",
-     "ipa": "/ˈnɔɪzi/",
-     "vi": "ồn ào, nhiều tiếng động",
-     "col": "a noisy street",
-     "ex": "Our first room was noisy, so the hotel changed it.",
-     "exv": "Phòng đầu tiên của chúng tôi ồn quá nên khách sạn đã đổi phòng khác."
-    },
-    {
+        {
      "w": "comfortable",
      "ipa": "/ˈkʌmftəbl/",
      "vi": "thoải mái, dễ chịu",
@@ -6836,15 +6627,7 @@ const CONTENT = {
      "ex": "Hanoi train station is in the centre of the city.",
      "exv": "Ga Hà Nội nằm ở trung tâm thành phố."
     },
-    {
-     "w": "platform",
-     "ipa": "/ˈplætfɔːm/",
-     "vi": "sân ga nơi hành khách đứng chờ tàu",
-     "col": "platform number two",
-     "ex": "The train to Hai Phong leaves from platform number two.",
-     "exv": "Tàu đi Hải Phòng khởi hành từ sân ga số hai."
-    },
-    {
+        {
      "w": "one-way ticket",
      "ipa": "/ˌwʌn weɪ ˈtɪkɪt/",
      "vi": "vé một chiều, chỉ đi không về",
@@ -6899,15 +6682,7 @@ const CONTENT = {
      "ex": "The child has a fever, so she stays home today.",
      "exv": "Đứa bé bị sốt nên hôm nay ở nhà."
     },
-    {
-     "w": "cough",
-     "ipa": "/kɒf/",
-     "vi": "ho, tiếng ho",
-     "col": "a bad cough",
-     "ex": "He has had a bad cough for three days.",
-     "exv": "Anh ấy đã bị ho nhiều trong ba ngày."
-    },
-    {
+        {
      "w": "sore throat",
      "ipa": "/sɔː θrəʊt/",
      "vi": "đau họng, rát cổ họng",
@@ -6915,15 +6690,7 @@ const CONTENT = {
      "ex": "Warm water with honey helps my sore throat.",
      "exv": "Nước ấm pha mật ong giúp họng tôi đỡ đau."
     },
-    {
-     "w": "headache",
-     "ipa": "/ˈhedeɪk/",
-     "vi": "đau đầu",
-     "col": "a strong headache",
-     "ex": "I have a strong headache after working all day.",
-     "exv": "Tôi bị đau đầu dữ dội sau cả ngày làm việc."
-    },
-    {
+        {
      "w": "stomachache",
      "ipa": "/ˈstʌməkeɪk/",
      "vi": "đau bụng",
@@ -6963,15 +6730,7 @@ const CONTENT = {
      "ex": "Take two tablets a day with water.",
      "exv": "Uống hai viên thuốc mỗi ngày với nước."
     },
-    {
-     "w": "dose",
-     "ipa": "/dəʊs/",
-     "vi": "liều thuốc cho một lần uống",
-     "col": "the right dose",
-     "ex": "Always follow the right dose on the label.",
-     "exv": "Luôn uống đúng liều ghi trên nhãn thuốc."
-    },
-    {
+        {
      "w": "pharmacist",
      "ipa": "/ˈfɑːməsɪst/",
      "vi": "dược sĩ bán thuốc ở hiệu thuốc",
@@ -7019,15 +6778,7 @@ const CONTENT = {
      "ex": "Apply the ointment to your skin twice a day.",
      "exv": "Bôi thuốc mỡ lên da hai lần mỗi ngày."
     },
-    {
-     "w": "antibiotic",
-     "ipa": "/ˌæntibaɪˈɒtɪk/",
-     "vi": "thuốc kháng sinh trị nhiễm khuẩn",
-     "col": "take an antibiotic",
-     "ex": "You should only take an antibiotic when a doctor says so.",
-     "exv": "Bạn chỉ nên uống kháng sinh khi Bác sĩ chỉ định."
-    },
-    {
+        {
      "w": "rest",
      "ipa": "/rest/",
      "vi": "nghỉ ngơi để khỏe lại",
@@ -8068,15 +7819,7 @@ const CONTENT = {
      "ex": "A kind compliment can make the day better for someone.",
      "exv": "Một lời khen tử tế có thể làm ngày của ai đó vui hơn."
     },
-    {
-     "w": "weekend",
-     "ipa": "/ˌwiːkˈend/",
-     "vi": "cuối tuần thứ Bảy và Chủ nhật",
-     "col": "at the weekend",
-     "ex": "What do you usually do at the weekend?",
-     "exv": "Cuối tuần bạn thường làm gì?"
-    },
-    {
+        {
      "w": "weather",
      "ipa": "/ˈweðə/",
      "vi": "thời tiết ngoài trời",
@@ -10390,15 +10133,7 @@ const CONTENT = {
    "theme": "School Friends and Teachers - Bạn bè và thầy cô ở trường",
    "band": "Band 5,0",
    "cards": [
-    {
-     "w": "classmate",
-     "ipa": "/ˈklɑːsmeɪt/",
-     "vi": "bạn cùng lớp",
-     "col": "a helpful classmate",
-     "ex": "My classmate lent me his notes before the test.",
-     "exv": "Bạn cùng lớp của tôi cho tôi mượn vở ghi trước bài kiểm tra."
-    },
-    {
+        {
      "w": "schoolmate",
      "ipa": "/ˈskuːlmeɪt/",
      "vi": "bạn cùng trường",
@@ -11567,15 +11302,7 @@ const CONTENT = {
      "ex": "My mother cooks dinner every evening.",
      "exv": "Mẹ tôi nấu bữa tối mỗi tối."
     },
-    {
-     "w": "clean",
-     "ipa": "/kliːn/",
-     "vi": "dọn dẹp, lau sạch",
-     "col": "clean the house",
-     "ex": "We clean the house on Sunday morning.",
-     "exv": "Chúng tôi dọn nhà vào sáng Chủ nhật."
-    },
-    {
+        {
      "w": "wash",
      "ipa": "/wɒʃ/",
      "vi": "rửa, giặt",
@@ -12060,15 +11787,7 @@ const CONTENT = {
    "theme": "Du lịch và phương tiện - Travel and Transport",
    "band": "Band 3,5",
    "cards": [
-    {
-     "w": "journey",
-     "ipa": "/ˈdʒɜːni/",
-     "vi": "hành trình, chuyến đi dài",
-     "col": "a long journey",
-     "ex": "The journey to the mountains took six hours.",
-     "exv": "Chuyến đi lên núi mất sáu giờ."
-    },
-    {
+        {
      "w": "ticket",
      "ipa": "/ˈtɪkɪt/",
      "vi": "vé",
@@ -12076,47 +11795,7 @@ const CONTENT = {
      "ex": "We bought our tickets online.",
      "exv": "Chúng tôi mua vé trên mạng."
     },
-    {
-     "w": "platform",
-     "ipa": "/ˈplætfɔːm/",
-     "vi": "sân ga, ke ga",
-     "col": "on platform two",
-     "ex": "The train leaves from platform two.",
-     "exv": "Chuyến tàu khởi hành từ ke ga số hai."
-    },
-    {
-     "w": "passenger",
-     "ipa": "/ˈpæsɪndʒə/",
-     "vi": "hành khách",
-     "col": "passengers on the bus",
-     "ex": "There were many passengers on the bus.",
-     "exv": "Có nhiều hành khách trên xe buýt."
-    },
-    {
-     "w": "driver",
-     "ipa": "/ˈdraɪvə/",
-     "vi": "tài xế, người lái",
-     "col": "a taxi driver",
-     "ex": "The taxi driver was very friendly.",
-     "exv": "Người tài xế taxi rất thân thiện."
-    },
-    {
-     "w": "map",
-     "ipa": "/mæp/",
-     "vi": "bản đồ",
-     "col": "look at the map",
-     "ex": "We looked at the map to find the hotel.",
-     "exv": "Chúng tôi xem bản đồ để tìm khách sạn."
-    },
-    {
-     "w": "suitcase",
-     "ipa": "/ˈsuːtkeɪs/",
-     "vi": "va li",
-     "col": "pack a suitcase",
-     "ex": "She packed her suitcase the night before.",
-     "exv": "Cô ấy xếp va li vào tối hôm trước."
-    },
-    {
+                        {
      "w": "hotel",
      "ipa": "/həʊˈtel/",
      "vi": "khách sạn",
@@ -12132,15 +11811,7 @@ const CONTENT = {
      "ex": "The children played on the beach all day.",
      "exv": "Bọn trẻ chơi trên bãi biển cả ngày."
     },
-    {
-     "w": "mountain",
-     "ipa": "/ˈmaʊntɪn/",
-     "vi": "núi",
-     "col": "climb a mountain",
-     "ex": "They climbed the mountain in two days.",
-     "exv": "Họ leo núi trong hai ngày."
-    },
-    {
+        {
      "w": "river",
      "ipa": "/ˈrɪvə/",
      "vi": "sông",
@@ -12156,15 +11827,7 @@ const CONTENT = {
      "ex": "We walked across the bridge at sunset.",
      "exv": "Chúng tôi đi bộ qua cầu lúc hoàng hôn."
     },
-    {
-     "w": "traffic",
-     "ipa": "/ˈtræfɪk/",
-     "vi": "giao thông, xe cộ",
-     "col": "heavy traffic",
-     "ex": "There was heavy traffic this morning.",
-     "exv": "Sáng nay giao thông rất đông."
-    },
-    {
+        {
      "w": "crossroads",
      "ipa": "/ˈkrɒsrəʊdz/",
      "vi": "ngã tư",
@@ -12235,15 +11898,7 @@ const CONTENT = {
      "ex": "We made a plan for the weekend.",
      "exv": "Chúng tôi đã lên kế hoạch cho cuối tuần."
     },
-    {
-     "w": "tomorrow",
-     "ipa": "/təˈmɒrəʊ/",
-     "vi": "ngày mai",
-     "col": "tomorrow morning",
-     "ex": "I am going to visit my uncle tomorrow.",
-     "exv": "Ngày mai tôi sẽ đi thăm chú tôi."
-    },
-    {
+        {
      "w": "tonight",
      "ipa": "/təˈnaɪt/",
      "vi": "tối nay",
@@ -12307,15 +11962,7 @@ const CONTENT = {
      "ex": "Get ready, the bus is coming.",
      "exv": "Chuẩn bị sẵn sàng đi, xe buýt đang đến."
     },
-    {
-     "w": "busy",
-     "ipa": "/ˈbɪzi/",
-     "vi": "bận",
-     "col": "busy tomorrow",
-     "ex": "I am busy tomorrow, so let us meet on Friday.",
-     "exv": "Ngày mai tôi bận, vậy hãy gặp nhau vào thứ Sáu."
-    },
-    {
+        {
      "w": "free",
      "ipa": "/friː/",
      "vi": "rảnh; miễn phí",
@@ -12323,23 +11970,7 @@ const CONTENT = {
      "ex": "Are you free this evening?",
      "exv": "Tối nay bạn có rảnh không?"
     },
-    {
-     "w": "weather",
-     "ipa": "/ˈweðə/",
-     "vi": "thời tiết",
-     "col": "the weather tomorrow",
-     "ex": "The weather is going to be sunny tomorrow.",
-     "exv": "Ngày mai thời tiết sẽ nắng."
-    },
-    {
-     "w": "cloudy",
-     "ipa": "/ˈklaʊdi/",
-     "vi": "nhiều mây",
-     "col": "cloudy and cool",
-     "ex": "It is cloudy and cool today.",
-     "exv": "Hôm nay trời nhiều mây và mát."
-    },
-    {
+            {
      "w": "rain",
      "ipa": "/reɪn/",
      "vi": "mưa; cơn mưa",
@@ -12347,23 +11978,7 @@ const CONTENT = {
      "ex": "I think it is going to rain.",
      "exv": "Tôi nghĩ trời sắp mưa."
     },
-    {
-     "w": "sunny",
-     "ipa": "/ˈsʌni/",
-     "vi": "nắng, có nắng",
-     "col": "a sunny day",
-     "ex": "Tomorrow is going to be a sunny day.",
-     "exv": "Ngày mai sẽ là một ngày nắng."
-    },
-    {
-     "w": "picnic",
-     "ipa": "/ˈpɪknɪk/",
-     "vi": "buổi dã ngoại, picnic",
-     "col": "have a picnic",
-     "ex": "We are going to have a picnic by the lake.",
-     "exv": "Chúng tôi sẽ đi dã ngoại bên hồ."
-    },
-    {
+            {
      "w": "party",
      "ipa": "/ˈpɑːti/",
      "vi": "bữa tiệc",
@@ -12402,15 +12017,7 @@ const CONTENT = {
      "ex": "Maths is my favourite subject at school.",
      "exv": "Toán là môn học tôi thích nhất ở trường."
     },
-    {
-     "w": "homework",
-     "ipa": "/ˈhəʊmwɜːk/",
-     "vi": "bài tập về nhà",
-     "col": "do homework",
-     "ex": "I have done my homework already.",
-     "exv": "Tôi đã làm xong bài tập về nhà rồi."
-    },
-    {
+        {
      "w": "project",
      "ipa": "/ˈprɒdʒekt/",
      "vi": "dự án, bài tập lớn",
@@ -12434,23 +12041,7 @@ const CONTENT = {
      "ex": "If you read every day, your English will improve.",
      "exv": "Nếu bạn đọc mỗi ngày, tiếng Anh của bạn sẽ tiến bộ."
     },
-    {
-     "w": "practice",
-     "ipa": "/ˈpræktɪs/",
-     "vi": "luyện tập (danh từ)",
-     "col": "daily practice",
-     "ex": "Daily practice helps you speak better.",
-     "exv": "Luyện tập hằng ngày giúp bạn nói tốt hơn."
-    },
-    {
-     "w": "goal",
-     "ipa": "/ɡəʊl/",
-     "vi": "mục tiêu",
-     "col": "reach a goal",
-     "ex": "My goal is to study at a good university.",
-     "exv": "Mục tiêu của tôi là học ở một trường đại học tốt."
-    },
-    {
+            {
      "w": "job",
      "ipa": "/dʒɒb/",
      "vi": "công việc, nghề",
@@ -12474,23 +12065,7 @@ const CONTENT = {
      "ex": "We have a meeting every Monday morning.",
      "exv": "Chúng tôi họp vào mỗi sáng thứ Hai."
     },
-    {
-     "w": "salary",
-     "ipa": "/ˈsæləri/",
-     "vi": "lương (theo tháng)",
-     "col": "a good salary",
-     "ex": "Teachers in this town do not get a high salary.",
-     "exv": "Giáo viên ở thị trấn này không được lương cao."
-    },
-    {
-     "w": "experience",
-     "ipa": "/ɪkˈspɪəriəns/",
-     "vi": "kinh nghiệm; trải nghiệm",
-     "col": "work experience",
-     "ex": "This job needs two years of experience.",
-     "exv": "Công việc này cần hai năm kinh nghiệm."
-    },
-    {
+            {
      "w": "skill",
      "ipa": "/skɪl/",
      "vi": "kỹ năng",
@@ -12506,15 +12081,7 @@ const CONTENT = {
      "ex": "I am taking an English course this summer.",
      "exv": "Hè này tôi đang theo một khóa học tiếng Anh."
     },
-    {
-     "w": "degree",
-     "ipa": "/dɪˈɡriː/",
-     "vi": "bằng cấp đại học",
-     "col": "a university degree",
-     "ex": "She got her degree last year.",
-     "exv": "Cô ấy nhận bằng đại học năm ngoái."
-    },
-    {
+        {
      "w": "manager",
      "ipa": "/ˈmænɪdʒə/",
      "vi": "quản lý, trưởng phòng",
@@ -12530,15 +12097,7 @@ const CONTENT = {
      "ex": "The shop assistant helps customers every day.",
      "exv": "Nhân viên bán hàng giúp khách hàng mỗi ngày."
     },
-    {
-     "w": "busy",
-     "ipa": "/ˈbɪzi/",
-     "vi": "bận rộn",
-     "col": "a busy day",
-     "ex": "It has been a busy day at the office.",
-     "exv": "Hôm nay là một ngày bận rộn ở văn phòng."
-    },
-    {
+        {
      "w": "retire",
      "ipa": "/rɪˈtaɪə/",
      "vi": "nghỉ hưu",
@@ -12561,15 +12120,7 @@ const CONTENT = {
    "theme": "Cơ thể và sức khỏe - Body and Health B1",
    "band": "Band 4,0",
    "cards": [
-    {
-     "w": "headache",
-     "ipa": "/ˈhedeɪk/",
-     "vi": "đau đầu",
-     "col": "have a headache",
-     "ex": "I have had a headache since this morning.",
-     "exv": "Tôi bị đau đầu từ sáng nay."
-    },
-    {
+        {
      "w": "stomach",
      "ipa": "/ˈstʌmək/",
      "vi": "dạ dày, bụng",
@@ -12577,39 +12128,7 @@ const CONTENT = {
      "ex": "He has a stomach ache after lunch.",
      "exv": "Anh ấy bị đau bụng sau bữa trưa."
     },
-    {
-     "w": "temperature",
-     "ipa": "/ˈtemprətʃə/",
-     "vi": "sốt; nhiệt độ",
-     "col": "have a temperature",
-     "ex": "The child has a high temperature.",
-     "exv": "Đứa bé bị sốt cao."
-    },
-    {
-     "w": "medicine",
-     "ipa": "/ˈmedɪsən/",
-     "vi": "thuốc",
-     "col": "take medicine",
-     "ex": "Take this medicine twice a day.",
-     "exv": "Hãy uống thuốc này hai lần một ngày."
-    },
-    {
-     "w": "doctor",
-     "ipa": "/ˈdɒktə/",
-     "vi": "Bác sĩ",
-     "col": "see a doctor",
-     "ex": "If you feel worse, see a doctor.",
-     "exv": "Nếu bạn thấy nặng hơn, hãy đi gặp Bác sĩ."
-    },
-    {
-     "w": "nurse",
-     "ipa": "/nɜːs/",
-     "vi": "y tá, điều dưỡng",
-     "col": "ask the nurse",
-     "ex": "The nurse checked my temperature.",
-     "exv": "Y tá đã đo nhiệt độ cho tôi."
-    },
-    {
+                    {
      "w": "exercise",
      "ipa": "/ˈeksəsaɪz/",
      "vi": "tập thể dục; bài tập",
@@ -12633,39 +12152,7 @@ const CONTENT = {
      "ex": "She felt tired after the long journey.",
      "exv": "Cô ấy cảm thấy mệt sau chuyến đi dài."
     },
-    {
-     "w": "pain",
-     "ipa": "/peɪn/",
-     "vi": "cơn đau",
-     "col": "a pain in my leg",
-     "ex": "I have a pain in my left leg.",
-     "exv": "Tôi bị đau ở chân trái."
-    },
-    {
-     "w": "cough",
-     "ipa": "/kɒf/",
-     "vi": "ho; cơn ho",
-     "col": "have a cough",
-     "ex": "She has a cough, so she drinks warm water.",
-     "exv": "Cô ấy bị ho nên uống nước ấm."
-    },
-    {
-     "w": "rest",
-     "ipa": "/rest/",
-     "vi": "nghỉ ngơi",
-     "col": "get some rest",
-     "ex": "You should go home and get some rest.",
-     "exv": "Bạn nên về nhà và nghỉ ngơi một chút."
-    },
-    {
-     "w": "sleep",
-     "ipa": "/sliːp/",
-     "vi": "ngủ; giấc ngủ",
-     "col": "get enough sleep",
-     "ex": "Children need to get enough sleep.",
-     "exv": "Trẻ em cần ngủ đủ giấc."
-    },
-    {
+                    {
      "w": "blood",
      "ipa": "/blʌd/",
      "vi": "máu",
@@ -12752,23 +12239,7 @@ const CONTENT = {
      "ex": "We had a picnic by the lake.",
      "exv": "Chúng tôi dã ngoại bên hồ."
     },
-    {
-     "w": "island",
-     "ipa": "/ˈaɪlənd/",
-     "vi": "đảo",
-     "col": "a small island",
-     "ex": "They live on a small island.",
-     "exv": "Họ sống trên một hòn đảo nhỏ."
-    },
-    {
-     "w": "valley",
-     "ipa": "/ˈvæli/",
-     "vi": "thung lũng",
-     "col": "a green valley",
-     "ex": "A river runs through the green valley.",
-     "exv": "Một con sông chảy qua thung lũng xanh."
-    },
-    {
+            {
      "w": "hill",
      "ipa": "/hɪl/",
      "vi": "đồi",
@@ -12776,15 +12247,7 @@ const CONTENT = {
      "ex": "From the top of the hill, we could see the whole town.",
      "exv": "Từ đỉnh đồi, chúng tôi có thể nhìn thấy cả thị trấn."
     },
-    {
-     "w": "soil",
-     "ipa": "/sɔɪl/",
-     "vi": "đất (đất trồng)",
-     "col": "rich soil",
-     "ex": "Plants grow well in this rich soil.",
-     "exv": "Cây cối mọc tốt trong lớp đất màu mỡ này."
-    },
-    {
+        {
      "w": "seed",
      "ipa": "/siːd/",
      "vi": "hạt giống",
@@ -12800,15 +12263,7 @@ const CONTENT = {
      "ex": "The leaves turn yellow in autumn.",
      "exv": "Lá cây chuyển màu vàng vào mùa thu."
     },
-    {
-     "w": "branch",
-     "ipa": "/brɑːntʃ/",
-     "vi": "cành cây",
-     "col": "a tree branch",
-     "ex": "A bird is sitting on that branch.",
-     "exv": "Một con chim đang đậu trên cành cây đó."
-    },
-    {
+        {
      "w": "stone",
      "ipa": "/stəʊn/",
      "vi": "đá, hòn đá",
@@ -12832,31 +12287,7 @@ const CONTENT = {
      "ex": "Big waves hit the beach in the storm.",
      "exv": "Những con sóng lớn đánh vào bãi biển trong cơn bão."
     },
-    {
-     "w": "wind",
-     "ipa": "/wɪnd/",
-     "vi": "gió",
-     "col": "a cold wind",
-     "ex": "A cold wind blew all night.",
-     "exv": "Một cơn gió lạnh thổi suốt đêm."
-    },
-    {
-     "w": "storm",
-     "ipa": "/stɔːm/",
-     "vi": "bão, giông",
-     "col": "a heavy storm",
-     "ex": "The storm broke several trees in the park.",
-     "exv": "Cơn bão làm gãy vài cây trong công viên."
-    },
-    {
-     "w": "flood",
-     "ipa": "/flʌd/",
-     "vi": "lũ, ngập lụt",
-     "col": "a bad flood",
-     "ex": "The flood covered the roads last year.",
-     "exv": "Năm ngoái trận lũ đã ngập các con đường."
-    },
-    {
+                {
      "w": "protect",
      "ipa": "/prəˈtekt/",
      "vi": "bảo vệ",
@@ -12864,23 +12295,7 @@ const CONTENT = {
      "ex": "We must protect nature for our children.",
      "exv": "Chúng ta phải bảo vệ thiên nhiên cho con cháu mình."
     },
-    {
-     "w": "pollution",
-     "ipa": "/pəˈluːʃən/",
-     "vi": "ô nhiễm",
-     "col": "air pollution",
-     "ex": "Air pollution is a big problem in large cities.",
-     "exv": "Ô nhiễm không khí là vấn đề lớn ở các thành phố lớn."
-    },
-    {
-     "w": "recycle",
-     "ipa": "/ˌriːˈsaɪkəl/",
-     "vi": "tái chế",
-     "col": "recycle plastic",
-     "ex": "Our school teaches students to recycle plastic.",
-     "exv": "Trường chúng tôi dạy học sinh tái chế nhựa."
-    },
-    {
+            {
      "w": "wild",
      "ipa": "/waɪld/",
      "vi": "hoang dã",
@@ -12895,55 +12310,7 @@ const CONTENT = {
    "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
    "band": "Band 4,5",
    "cards": [
-    {
-     "w": "proud",
-     "ipa": "/praʊd/",
-     "vi": "tự hào",
-     "col": "proud of my son",
-     "ex": "She is proud of her son because he passed the exam.",
-     "exv": "Cô ấy tự hào về con trai vì cậu đã thi đỗ."
-    },
-    {
-     "w": "worried",
-     "ipa": "/ˈwʌrid/",
-     "vi": "lo lắng",
-     "col": "worried about the test",
-     "ex": "He was worried about the test results.",
-     "exv": "Anh ấy lo lắng về kết quả bài kiểm tra."
-    },
-    {
-     "w": "surprised",
-     "ipa": "/səˈpraɪzd/",
-     "vi": "ngạc nhiên",
-     "col": "surprised at the news",
-     "ex": "We were surprised at the good news.",
-     "exv": "Chúng tôi ngạc nhiên trước tin vui đó."
-    },
-    {
-     "w": "bored",
-     "ipa": "/bɔːd/",
-     "vi": "chán (cảm giác của người)",
-     "col": "bored with the lesson",
-     "ex": "The students looked bored with the long lesson.",
-     "exv": "Học sinh trông chán với bài học dài."
-    },
-    {
-     "w": "excited",
-     "ipa": "/ɪkˈsaɪtɪd/",
-     "vi": "hào hứng, phấn khích",
-     "col": "excited about the trip",
-     "ex": "The children are excited about the trip tomorrow.",
-     "exv": "Bọn trẻ hào hứng về chuyến đi ngày mai."
-    },
-    {
-     "w": "nervous",
-     "ipa": "/ˈnɜːvəs/",
-     "vi": "hồi hộp, lo lắng (trước việc quan trọng)",
-     "col": "nervous before an exam",
-     "ex": "I always feel nervous before an exam.",
-     "exv": "Tôi luôn hồi hộp trước kỳ thi."
-    },
-    {
+                            {
      "w": "relaxed",
      "ipa": "/rɪˈlækst/",
      "vi": "thư giãn, thoải mái",
@@ -12967,15 +12334,7 @@ const CONTENT = {
      "ex": "My little sister is afraid of dogs.",
      "exv": "Em gái tôi sợ chó."
     },
-    {
-     "w": "disappointed",
-     "ipa": "/ˌdɪsəˈpɔɪntɪd/",
-     "vi": "thất vọng",
-     "col": "disappointed with the result",
-     "ex": "They were disappointed with the match result.",
-     "exv": "Họ thất vọng với kết quả trận đấu."
-    },
-    {
+        {
      "w": "satisfied",
      "ipa": "/ˈsætɪsfaɪd/",
      "vi": "hài lòng",
@@ -14065,23 +13424,7 @@ const CONTENT = {
    "theme": "Abstract Academic Concepts - Khái niệm học thuật trừu tượng",
    "band": "Band 7,5+",
    "cards": [
-    {
-     "w": "phenomenon",
-     "ipa": "/fɪˈnɒmɪnən/",
-     "vi": "hiện tượng",
-     "col": "a natural phenomenon",
-     "ex": "Urbanisation is a phenomenon seen in almost every developing country.",
-     "exv": "Đô thị hóa là một hiện tượng thấy ở hầu hết các nước đang phát triển."
-    },
-    {
-     "w": "hypothesis",
-     "ipa": "/haɪˈpɒθəsɪs/",
-     "vi": "giả thuyết",
-     "col": "test a hypothesis",
-     "ex": "The experiment was designed to test this hypothesis.",
-     "exv": "Thí nghiệm được thiết kế để kiểm tra giả thuyết này."
-    },
-    {
+            {
      "w": "assumption",
      "ipa": "/əˈsʌmpʃn/",
      "vi": "giả định",

@@ -104148,6 +104148,31 @@ var RB_STAGE_INFO = {
   repVocab(101, 0, "clean", {"w": "wash the car", "ipa": "/wɒʃ ðə kɑː/", "vi": "rửa xe ô tô", "col": "wash the car", "ex": "Dad asks me to wash the car on Sunday.", "exv": "Bố nhờ tôi rửa xe ô tô vào Chủ nhật.", "use": "Dùng khi rửa xe ô tô bằng nước và xà phòng (wash the car).", "err": "Đừng nhầm wash (rửa bằng nước) với clean (dọn sạch) — rửa xe là 'wash', dọn phòng là 'clean'."});
   repVocab(101, 2, "tidy", {"w": "feed the dog", "ipa": "/fiːd ðə dɒɡ/", "vi": "cho chó ăn", "col": "feed the dog", "ex": "Please feed the dog in the morning.", "exv": "Hãy cho chó ăn vào buổi sáng nhé.", "use": "Dùng khi cho chó ăn (feed the dog).", "err": "Feed là động từ bất quy tắc: feed – fed – fed — 'I fed the dog yesterday' (hôm qua tôi đã cho chó ăn)."});
 })();
+/* v274 dedup (02/12/2026): xoa 14 the trung EN o cac bo bi REP/repVocab cham toi
+   theo chi so — cat bang splice SAU moi khoi mutation (REP 103446, T-V6 104022,
+   v268 104085) de chi so mutation khong lech; the giu nam o bo khac (dedup_91.json).
+   Vi tri la chi so loader truoc khi don; guard theo w de khong cat nham. */
+(function () {
+  function dropVocab(setIdx, cardIdx, w) {
+    var s = CONTENT.vocab && CONTENT.vocab[setIdx];
+    if (!s || !s.cards || !s.cards[cardIdx] || s.cards[cardIdx].w !== w) return;
+    s.cards.splice(cardIdx, 1);
+  }
+  dropVocab(114, 7, "tray");
+  dropVocab(113, 17, "chat");
+  dropVocab(106, 18, "warm");
+  dropVocab(103, 19, "ride");
+  dropVocab(96, 16, "bus");
+  dropVocab(96, 2, "brush");
+  dropVocab(96, 1, "wash");
+  dropVocab(79, 10, "treatment");
+  dropVocab(79, 9, "infection");
+  dropVocab(79, 8, "allergy");
+  dropVocab(79, 6, "prescription");
+  dropVocab(79, 0, "symptom");
+  dropVocab(74, 3, "migration");
+  dropVocab(73, 13, "atmosphere");
+})();
 /* DOT trung 28/10/2026 (T-V9b): quet nang why len khuon U7 cho cac cau Doc/Nghe
    CHUA co whyU7 — gom 34 cau TFNG moi chuyen o dot nay (patch Doc o tren chay
    SAU khoi U7/DOT 3 nen chua duoc nang) va 15 cau cu (INF/MC) them sau DOT 3
@@ -195274,23 +195299,19 @@ tp: [
 [25,6,"Dùng trước danh từ (the first day) hoặc sau động từ to be (I am first).","Đừng nói 'firstly day' — first làm tính từ đứng trước danh từ, không thêm -ly."],
 [25,7,"Dùng khi nói về ngày hôm nay (today is Monday).","Đừng nhầm 'today' với 'tonight' — today là cả ngày hôm nay, tonight chỉ tối nay."],
 [25,8,"Dùng khi nói về ngày mai (tomorrow morning).","Đừng viết 'tommorrow' — chỉ một chữ m: t-o-m-o-r-r-o-w."],
-[25,9,"Dùng khi nói về ngày hôm qua (yesterday evening).","Đừng nhầm 'yesterday' với 'the day before' trong văn nói — yesterday dùng cho ngày hôm qua tính từ hôm nay."],
-[25,10,"Dùng với 'in' (in the morning).","Lỗi hay gặp: quên 'the' — nói 'in the morning', không phải 'in morning'."],
-[25,11,"Dùng với 'in' (in the evening).","Đừng nhầm 'evening' với 'night' — evening là buổi tối sớm, night là ban đêm."],
-[25,12,"Dùng với 'at' (at night).","Đừng nói 'in the night' khi nói chung — nói 'at night'."],
-[25,13,"Dùng khi nói về khoảng một giờ (an hour).","Chữ h câm — đọc /ˈaʊə/, không phải /haʊə/; mạo từ là 'an hour', không phải 'a hour'."],
-[25,14,"Dùng khi nói về số phút (five minutes).","Đừng đọc 'minute' thành /ˈmɪnjuːt/ — danh từ chỉ phút đọc /ˈmɪnɪt/."],
-[25,15,"Dùng khi nói về tuần (twice a week).","Đừng nhầm 'week' với 'weak' (yếu) — cùng âm /wiːk/, khác chính tả và nghĩa."],
-[25,16,"Dùng khi nói về tháng (this month).","Âm /θ/ cuối từ phải đặt lưỡi giữa răng — đừng đọc thành /t/ ('món')."],
-[25,17,"Dùng khi nói về năm (this year) hoặc tuổi (ten years old).","Nói tuổi dùng số nhiều: 'ten years old', không phải 'ten year old'."],
-[25,18,"Dùng khi nói về thời gian hoặc giờ giấc (on time = đúng giờ).","Đừng nhầm 'on time' (đúng giờ) với 'in time' (kịp lúc) — nghĩa khác nhau."],
-[25,19,"Dùng với 'for' khi nói đi muộn việc gì (be late for school).","Đừng nói 'late to school' — đúng là 'late for school'."],
-[25,20,"Số đếm 4 — dùng trước danh từ số nhiều (four apples).","Đừng nhầm 'four' với 'for' — cùng âm /fɔː/, khác chính tả và nghĩa."],
-[25,21,"Số đếm 5 — dùng trước danh từ số nhiều (five books).","Đừng đọc 'five' thành /faɪf/ — âm cuối là /v/, không phải /f/."],
-[25,22,"Số đếm 6 — dùng trước danh từ số nhiều (six days).","Đừng nhầm 'six' với 'sex' — six đọc /sɪks/, sex đọc /seks/."],
-[25,23,"Số đếm 7 — dùng trước danh từ số nhiều (seven days).","Đừng đọc 'seven' thành 'se-ven' tách rời — đọc liền /ˈsevn/, âm /ə/ giữa rất nhẹ."],
-[25,24,"Số đếm 8 — dùng trước danh từ số nhiều (eight chairs).","Đừng nhầm 'eight' với 'ate' (quá khứ của eat) — cùng âm /eɪt/, khác chính tả."],
-[25,25,"Số đếm 9 — dùng trước danh từ số nhiều (nine students).","Đừng đọc 'nine' thiếu âm /n/ cuối — bật rõ /n/ trong /naɪn/."],
+[25,9,"Dùng với 'at' (at night).","Đừng nói 'in the night' khi nói chung — nói 'at night'."],
+[25,10,"Dùng khi nói về khoảng một giờ (an hour).","Chữ h câm — đọc /ˈaʊə/, không phải /haʊə/; mạo từ là 'an hour', không phải 'a hour'."],
+[25,11,"Dùng khi nói về số phút (five minutes).","Đừng đọc 'minute' thành /ˈmɪnjuːt/ — danh từ chỉ phút đọc /ˈmɪnɪt/."],
+[25,12,"Dùng khi nói về tuần (twice a week).","Đừng nhầm 'week' với 'weak' (yếu) — cùng âm /wiːk/, khác chính tả và nghĩa."],
+[25,13,"Dùng khi nói về tháng (this month).","Âm /θ/ cuối từ phải đặt lưỡi giữa răng — đừng đọc thành /t/ ('món')."],
+[25,14,"Dùng khi nói về năm (this year) hoặc tuổi (ten years old).","Nói tuổi dùng số nhiều: 'ten years old', không phải 'ten year old'."],
+[25,15,"Dùng khi nói về thời gian hoặc giờ giấc (on time = đúng giờ).","Đừng nhầm 'on time' (đúng giờ) với 'in time' (kịp lúc) — nghĩa khác nhau."],
+[25,16,"Số đếm 4 — dùng trước danh từ số nhiều (four apples).","Đừng nhầm 'four' với 'for' — cùng âm /fɔː/, khác chính tả và nghĩa."],
+[25,17,"Số đếm 5 — dùng trước danh từ số nhiều (five books).","Đừng đọc 'five' thành /faɪf/ — âm cuối là /v/, không phải /f/."],
+[25,18,"Số đếm 6 — dùng trước danh từ số nhiều (six days).","Đừng nhầm 'six' với 'sex' — six đọc /sɪks/, sex đọc /seks/."],
+[25,19,"Số đếm 7 — dùng trước danh từ số nhiều (seven days).","Đừng đọc 'seven' thành 'se-ven' tách rời — đọc liền /ˈsevn/, âm /ə/ giữa rất nhẹ."],
+[25,20,"Số đếm 8 — dùng trước danh từ số nhiều (eight chairs).","Đừng nhầm 'eight' với 'ate' (quá khứ của eat) — cùng âm /eɪt/, khác chính tả."],
+[25,21,"Số đếm 9 — dùng trước danh từ số nhiều (nine students).","Đừng đọc 'nine' thiếu âm /n/ cuối — bật rõ /n/ trong /naɪn/."],
 [26,0,"Dùng khi nói về gia đình (a big family).","Family là danh từ số ít — nói 'My family is big', không phải 'My family are big'."],
 [26,1,"Dùng với sở hữu (my mother) khi nói về mẹ mình.","Đừng nhầm 'mother' với 'mum/mom' — mother trang trọng, mum/mom thân mật."],
 [26,2,"Dùng với sở hữu (my father) khi nói về bố mình.","Đừng nhầm 'father' với 'dad' — father trang trọng, dad thân mật."],
@@ -195308,9 +195329,7 @@ tp: [
 [26,14,"Luôn là số nhiều — dùng với động từ số nhiều (many people are).","People đã là số nhiều — không thêm s, và động từ phải chia số nhiều: 'people are', không phải 'people is'."],
 [26,15,"Dùng khi nói về bé gái, cô gái (a little girl).","Đừng dùng 'girl' để gọi phụ nữ trưởng thành trong văn trang trọng — dùng 'woman'."],
 [26,16,"Dùng khi nói về bé trai, cậu bé (a small boy).","Đừng dùng 'boy' để gọi đàn ông trưởng thành trong văn trang trọng — dùng 'man'."],
-[26,17,"Dùng với 'see' khi đi khám (see a doctor).","Đừng nói 'go to doctor' — nói 'go to the doctor' hoặc 'see a doctor'."],
-[26,18,"Vừa là danh từ (đầu bếp), vừa là động từ (nấu ăn).","Đừng nhầm cook (nấu ăn chung) với 'chef' (đầu bếp chuyên nghiệp) — nghĩa khác nhau."],
-[26,19,"Dùng với loại xe (a bus driver).","Đừng nói 'driver of bus' — nói 'a bus driver'."],
+[26,17,"Dùng với loại xe (a bus driver).","Đừng nói 'driver of bus' — nói 'a bus driver'."],
 [95,0,"Dùng khi nói về nồi nấu (a big pot).","Đừng nhầm 'pot' (nồi) với 'pan' (chảo) — pot sâu để nấu canh, pan nông để chiên."],
 [95,1,"Dùng khi nói về chảo (a small pan).","Đừng nhầm 'pan' (chảo) với 'pot' (nồi) — pan nông để chiên, pot sâu để nấu."],
 [95,2,"Dùng khi nói về đĩa đựng thức ăn (a clean plate).","Đừng nhầm 'plate' (đĩa) với 'bowl' (bát) — plate phẳng, bowl sâu."],
@@ -195597,25 +195616,22 @@ P.forEach(function(r){var c=TP_VOCAB[r[0]].cards[r[1]];c.col=r[2];c.use=r[3];c.e
 /* v198 EN: use/err cho 100 the Band 2,0 con lai (set 96, 97, 98, 99, 100 — xong Band 2,0 8/8) */
 (function(){var P=[
 [96,0,"Dùng với 'up' khi thức dậy (wake up early).","Đừng nhầm wake (thức dậy, động từ) với awake (đã thức, tính từ) — nói 'I am awake', không phải 'I am wake'."],
-[96,1,"Dùng khi rửa tay, rửa mặt, rửa bát (wash your hands).","Đừng nói 'wash hairs' — tóc không đếm được, nói 'wash your hair'."],
-[96,2,"Dùng với teeth hoặc hair (brush your teeth).","Đừng đọc 'brush' thiếu âm /ʃ/ cuối — bật rõ /ʃ/ trong /brʌʃ/."],
-[96,3,"Dùng khi nói về cháo ăn sáng (a bowl of porridge).","Porridge không đếm được — nói 'a bowl of porridge', không phải 'a porridge'."],
-[96,4,"Dùng khi nói về bơ ăn kèm bánh mì (a little butter).","Butter không đếm được — nói 'a little butter', không phải 'a butter'."],
-[96,5,"Dùng với boiled hoặc fried (a boiled egg).","Đừng đọc 'egg' thiếu âm /ɡ/ cuối — bật rõ /ɡ/ trong /eɡ/."],
-[96,6,"Dùng khi nói về sữa chua ăn sáng (a cup of yogurt).","Đừng nhầm yogurt với 'yoghurt' — hai cách viết đều đúng, en-GB hay viết 'yoghurt'."],
-[96,7,"Dùng khi nói về quả chuối (a ripe banana).","Đừng đọc 'banana' nhấn âm đầu — nhấn âm 2: /bəˈnɑːnə/."],
-[96,8,"Dùng khi nói về áo sơ mi (a white shirt).","Đừng nhầm shirt (áo sơ mi, có cổ và cúc) với T-shirt (áo phông) — hai loại áo khác nhau."],
-[96,9,"Luôn ở dạng số nhiều (a pair of trousers).","Trousers không có dạng số ít — nói 'a pair of trousers', không phải 'a trouser'."],
-[96,10,"Luôn đi theo đôi (a pair of shoes).","Đừng nói 'a shoe' khi nói về một đôi giày — nói 'a pair of shoes'."],
-[96,11,"Luôn đi theo đôi (a pair of socks).","Đừng nhầm socks (tất ngắn) với stockings (tất dài) — socks là tất ngắn đi hằng ngày."],
-[96,12,"Dùng khi nói về cặp sách đi học (my schoolbag).","Đừng đọc 'schoolbag' thiếu âm /l/ — đọc /ˈskuːlbæɡ/."],
-[96,13,"Dùng khi nói về bút chì (a new pencil).","Đừng nhầm pencil (bút chì, xóa được) với pen (bút mực, bút bi) — hai loại bút khác nhau."],
-[96,14,"Dùng khi nói về bút mực, bút bi (a blue pen).","Đừng nhầm pen (bút) với 'pen' trong 'pig pen' (chuồng lợn) — nghĩa khác nhau theo ngữ cảnh."],
-[96,15,"Dùng khi nói về chai nước (a water bottle).","Đừng đọc 'bottle' thiếu âm /t/ giữa — en-GB đọc /ˈbɒtl/, âm /t/ nhẹ nhưng vẫn có."],
-[96,16,"Dùng với 'by' khi đi xe buýt (by bus).","Đừng nói 'by a bus' — đi phương tiện dùng 'by + phương tiện' không mạo từ: by bus."],
-[96,17,"Dùng khi nói về khởi hành (depart early).","Đừng nhầm depart (khởi hành, trang trọng, hay dùng ở sân bay, nhà ga) với leave (rời đi, thường dùng hơn)."],
-[96,18,"Dùng với 'up' khi giục nhanh (hurry up).","Đừng nói 'hurry to' khi giục ai đó — nói 'hurry up', không cần giới từ."],
-[96,19,"Dùng làm tính từ sau be (wide awake).","Đừng nhầm awake (tính từ: đã thức) với wake (động từ: thức dậy) — 'I am awake', không phải 'I am wake'."],
+[96,1,"Dùng khi nói về cháo ăn sáng (a bowl of porridge).","Porridge không đếm được — nói 'a bowl of porridge', không phải 'a porridge'."],
+[96,2,"Dùng khi nói về bơ ăn kèm bánh mì (a little butter).","Butter không đếm được — nói 'a little butter', không phải 'a butter'."],
+[96,3,"Dùng với boiled hoặc fried (a boiled egg).","Đừng đọc 'egg' thiếu âm /ɡ/ cuối — bật rõ /ɡ/ trong /eɡ/."],
+[96,4,"Dùng khi nói về sữa chua ăn sáng (a cup of yogurt).","Đừng nhầm yogurt với 'yoghurt' — hai cách viết đều đúng, en-GB hay viết 'yoghurt'."],
+[96,5,"Dùng khi nói về quả chuối (a ripe banana).","Đừng đọc 'banana' nhấn âm đầu — nhấn âm 2: /bəˈnɑːnə/."],
+[96,6,"Dùng khi nói về áo sơ mi (a white shirt).","Đừng nhầm shirt (áo sơ mi, có cổ và cúc) với T-shirt (áo phông) — hai loại áo khác nhau."],
+[96,7,"Luôn ở dạng số nhiều (a pair of trousers).","Trousers không có dạng số ít — nói 'a pair of trousers', không phải 'a trouser'."],
+[96,8,"Luôn đi theo đôi (a pair of shoes).","Đừng nói 'a shoe' khi nói về một đôi giày — nói 'a pair of shoes'."],
+[96,9,"Luôn đi theo đôi (a pair of socks).","Đừng nhầm socks (tất ngắn) với stockings (tất dài) — socks là tất ngắn đi hằng ngày."],
+[96,10,"Dùng khi nói về cặp sách đi học (my schoolbag).","Đừng đọc 'schoolbag' thiếu âm /l/ — đọc /ˈskuːlbæɡ/."],
+[96,11,"Dùng khi nói về bút chì (a new pencil).","Đừng nhầm pencil (bút chì, xóa được) với pen (bút mực, bút bi) — hai loại bút khác nhau."],
+[96,12,"Dùng khi nói về bút mực, bút bi (a blue pen).","Đừng nhầm pen (bút) với 'pen' trong 'pig pen' (chuồng lợn) — nghĩa khác nhau theo ngữ cảnh."],
+[96,13,"Dùng khi nói về chai nước (a water bottle).","Đừng đọc 'bottle' thiếu âm /t/ giữa — en-GB đọc /ˈbɒtl/, âm /t/ nhẹ nhưng vẫn có."],
+[96,14,"Dùng khi nói về khởi hành (depart early).","Đừng nhầm depart (khởi hành, trang trọng, hay dùng ở sân bay, nhà ga) với leave (rời đi, thường dùng hơn)."],
+[96,15,"Dùng với 'up' khi giục nhanh (hurry up).","Đừng nói 'hurry to' khi giục ai đó — nói 'hurry up', không cần giới từ."],
+[96,16,"Dùng làm tính từ sau be (wide awake).","Đừng nhầm awake (tính từ: đã thức) với wake (động từ: thức dậy) — 'I am awake', không phải 'I am wake'."],
 [97,0,"Dùng trong văn nói thân mật (a good pal).","Pal là từ thân mật, ít dùng trong văn bản trang trọng — trong bài viết dùng 'friend'."],
 [97,1,"Dùng khi nói về gia sư (my tutor).","Đừng nhầm tutor (gia sư dạy kèm riêng) với teacher (giáo viên ở trường) — hai vai trò khác nhau."],
 [97,2,"Dùng khi nói về bạn cùng lớp (my classmate).","Đừng nhầm classmate (bạn cùng lớp) với schoolmate (bạn cùng trường) — classmate học chung một lớp."],
@@ -195972,36 +195988,35 @@ P.forEach(function(r){var c=TP_VOCAB[r[0]].cards[r[1]];c.col=r[2];c.use=r[3];c.e
 [27,14,"Dùng với 'go to' khi đi ngủ (go to bed).","Đi ngủ nói 'go to bed', không dùng 'the' — không phải 'go to the bed' (chỉ leo lên giường cụ thể mới dùng 'the')."],
 [27,15,"Dùng khi đọc sách (read a book).","Đừng nhầm book (sách) với 'notebook' (vở ghi) — sách đọc là 'book', vở viết là 'notebook'."],
 [27,16,"Dùng khi nói về điện thoại (a mobile phone).","Đừng đọc 'phone' thiếu âm /f/ đầu — đọc /fəʊn/, không phải 'pôn'."],
-[27,17,"Dùng với 'by' khi đi xe buýt (by bus).","Đi bằng phương tiện dùng 'by' không mạo từ — nói 'by bus', không phải 'by the bus'."],
+[27,17,"Dùng với 'by' khi đi xe buýt (by bus).","Đi bằng phương tiện dùng 'by' không mạo từ — nói 'by bus', không phải 'by the bus'. Đừng nói 'by a bus' — đi phương tiện dùng 'by + phương tiện' không mạo từ: by bus."],
 [27,18,"Dùng khi nói về cửa hàng (a small shop).","Ở Anh 'shop' là cửa hàng; ở Mỹ hay nói 'store' — học en-GB thì dùng 'shop'."],
 [27,19,"Dùng khi nói cảm thấy vui (very happy).","Happy là tính từ — nói 'I am happy', không phải 'I am happily' (happily là trạng từ)."],
-[60,0,"Dùng khi nấu ăn (cook dinner).","Đừng nhầm cook (nấu ăn, động từ) với 'chef' (đầu bếp, danh từ) — người nấu là 'chef', hành động nấu là 'cook'."],
-[60,1,"Dùng khi dọn dẹp, lau sạch (clean the house).","Đừng nhầm clean (dọn sạch) với 'clear' (dọn trống, làm rõ) — lau dọn nhà là 'clean the house'."],
-[60,2,"Dùng khi rửa, giặt (wash the dishes).","Đừng nhầm wash (rửa) với 'watch' (xem) — wash rửa đồ, watch xem ti vi."],
-[60,3,"Dùng khi dọn cho gọn gàng (tidy your room).","Tidy vừa là động từ vừa là tính từ — 'tidy your room' (dọn phòng) và 'a tidy room' (phòng gọn gàng) đều đúng."],
-[60,4,"Dùng khi quét nhà, quét sân (sweep the floor).","Đừng nhầm sweep (quét khô) với 'mop' (lau ướt) — quét sân là 'sweep', lau nhà là 'mop'."],
-[60,5,"Dùng khi là, ủi quần áo (iron a shirt).","Iron vừa là động từ 'là, ủi' vừa là danh từ 'sắt' — 'iron a shirt' là ủi áo, không phải dùng sắt."],
-[60,6,"Dùng khi phủi bụi (dust the shelves).","Dust vừa là động từ 'phủi bụi' vừa là danh từ 'bụi' — 'dust the shelves' là phủi bụi trên kệ."],
-[60,7,"Dùng với 'do' khi giặt giũ (do the laundry).","Giặt giũ nói 'do the laundry', không phải 'wash the laundry' — 'do the laundry' là cụm cố định."],
-[60,8,"Dùng với 'take out' khi đổ rác (take out the rubbish).","Ở Anh nói 'rubbish'; ở Mỹ hay nói 'garbage' hoặc 'trash' — học en-GB thì dùng 'rubbish'."],
-[60,9,"Dùng khi cho vật nuôi ăn (feed the cat).","Feed đi với tân ngữ trực tiếp — 'feed the cat', không cần giới từ 'to'."],
-[60,10,"Dùng khi lái ô tô (drive a car).","Đừng nhầm drive (lái ô tô) với 'ride' (đi xe đạp, xe máy) — lái xe hơi là 'drive', đi xe đạp là 'ride'."],
-[60,11,"Dùng khi bơi (swim in the sea).","Swim là động từ bất quy tắc — quá khứ 'swam', phân từ 'swum', không phải 'swimmed'."],
-[60,12,"Dùng khi đi xe đạp, xe máy (ride a bike).","Đừng nhầm ride (đi xe đạp, xe máy) với 'drive' (lái ô tô) — đi xe đạp là 'ride a bike'."],
-[60,13,"Dùng khi vẽ tranh (draw a picture).","Draw là động từ bất quy tắc — quá khứ 'drew', phân từ 'drawn', không phải 'drawed'."],
-[60,14,"Dùng khi hát (sing a song).","Sing là động từ bất quy tắc — quá khứ 'sang', phân từ 'sung', không phải 'singed'."],
-[60,15,"Dùng khi nhảy, khiêu vũ (dance very well).","Dance đi với nhạc — 'dance to the music'; đừng nói 'dance with the music'."],
-[60,16,"Dùng khi đánh máy, gõ phím (type fast).","Đừng nhầm type (đánh máy) với 'write' (viết tay) — gõ bàn phím là 'type'."],
-[60,17,"Dùng khi leo, trèo (climb a tree).","Chữ 'b' trong climb câm — đọc /klaɪm/, không đọc thành 'cờ-lim-bờ'."],
-[60,18,"Dùng khi mang, xách đồ (carry a bag).","Đừng nhầm carry (mang, xách) với 'bring' (mang đến) — carry là mang theo người, bring là mang đến một nơi."],
-[60,19,"Dùng khi sửa chữa đồ vật (fix a bike).","Fix và repair đều nghĩa là sửa — 'fix' dùng trong nói hằng ngày, 'repair' trang trọng hơn."],
+[60,0,"Dùng khi nấu ăn (cook dinner). Vừa là danh từ (đầu bếp), vừa là động từ (nấu ăn).","Đừng nhầm cook (nấu ăn, động từ) với 'chef' (đầu bếp, danh từ) — người nấu là 'chef', hành động nấu là 'cook'. Đừng nhầm cook (nấu ăn chung) với 'chef' (đầu bếp chuyên nghiệp) — nghĩa khác nhau."],
+[60,1,"Dùng khi rửa, giặt (wash the dishes). Dùng khi rửa tay, rửa mặt, rửa bát (wash your hands).","Đừng nhầm wash (rửa) với 'watch' (xem) — wash rửa đồ, watch xem ti vi. Đừng nói 'wash hairs' — tóc không đếm được, nói 'wash your hair'."],
+[60,2,"Dùng khi dọn cho gọn gàng (tidy your room).","Tidy vừa là động từ vừa là tính từ — 'tidy your room' (dọn phòng) và 'a tidy room' (phòng gọn gàng) đều đúng."],
+[60,3,"Dùng khi quét nhà, quét sân (sweep the floor).","Đừng nhầm sweep (quét khô) với 'mop' (lau ướt) — quét sân là 'sweep', lau nhà là 'mop'."],
+[60,4,"Dùng khi là, ủi quần áo (iron a shirt).","Iron vừa là động từ 'là, ủi' vừa là danh từ 'sắt' — 'iron a shirt' là ủi áo, không phải dùng sắt."],
+[60,5,"Dùng khi phủi bụi (dust the shelves).","Dust vừa là động từ 'phủi bụi' vừa là danh từ 'bụi' — 'dust the shelves' là phủi bụi trên kệ."],
+[60,6,"Dùng với 'do' khi giặt giũ (do the laundry).","Giặt giũ nói 'do the laundry', không phải 'wash the laundry' — 'do the laundry' là cụm cố định."],
+[60,7,"Dùng với 'take out' khi đổ rác (take out the rubbish).","Ở Anh nói 'rubbish'; ở Mỹ hay nói 'garbage' hoặc 'trash' — học en-GB thì dùng 'rubbish'."],
+[60,8,"Dùng khi cho vật nuôi ăn (feed the cat).","Feed đi với tân ngữ trực tiếp — 'feed the cat', không cần giới từ 'to'."],
+[60,9,"Dùng khi lái ô tô (drive a car).","Đừng nhầm drive (lái ô tô) với 'ride' (đi xe đạp, xe máy) — lái xe hơi là 'drive', đi xe đạp là 'ride'."],
+[60,10,"Dùng khi bơi (swim in the sea).","Swim là động từ bất quy tắc — quá khứ 'swam', phân từ 'swum', không phải 'swimmed'."],
+[60,11,"Dùng khi đi xe đạp, xe máy (ride a bike).","Đừng nhầm ride (đi xe đạp, xe máy) với 'drive' (lái ô tô) — đi xe đạp là 'ride a bike'."],
+[60,12,"Dùng khi vẽ tranh (draw a picture).","Draw là động từ bất quy tắc — quá khứ 'drew', phân từ 'drawn', không phải 'drawed'."],
+[60,13,"Dùng khi hát (sing a song).","Sing là động từ bất quy tắc — quá khứ 'sang', phân từ 'sung', không phải 'singed'."],
+[60,14,"Dùng khi nhảy, khiêu vũ (dance very well).","Dance đi với nhạc — 'dance to the music'; đừng nói 'dance with the music'."],
+[60,15,"Dùng khi đánh máy, gõ phím (type fast).","Đừng nhầm type (đánh máy) với 'write' (viết tay) — gõ bàn phím là 'type'."],
+[60,16,"Dùng khi leo, trèo (climb a tree).","Chữ 'b' trong climb câm — đọc /klaɪm/, không đọc thành 'cờ-lim-bờ'."],
+[60,17,"Dùng khi mang, xách đồ (carry a bag).","Đừng nhầm carry (mang, xách) với 'bring' (mang đến) — carry là mang theo người, bring là mang đến một nơi."],
+[60,18,"Dùng khi sửa chữa đồ vật (fix a bike).","Fix và repair đều nghĩa là sửa — 'fix' dùng trong nói hằng ngày, 'repair' trang trọng hơn."],
 [101,0,"Dùng khi dọn sạch phòng (clean the room).","Đừng nhầm clean (dọn sạch) với 'wash' (rửa bằng nước) — dọn phòng là 'clean', rửa bát là 'wash'."],
 [101,1,"Dùng khi lau nhà (mop the floor).","Đừng nhầm mop (lau ướt) với 'sweep' (quét khô) — lau nhà là 'mop the floor'."],
 [101,2,"Dùng khi nói phòng gọn gàng (a tidy room).","Tidy vừa là động từ vừa là tính từ — 'tidy your room' (dọn phòng) và 'a tidy room' (phòng gọn gàng) đều đúng."],
 [101,3,"Dùng khi lau bàn (wipe the table).","Đừng nhầm wipe (lau bằng giẻ) với 'wash' (rửa bằng nước) — lau bàn là 'wipe the table'."],
 [101,4,"Dùng khi nướng bánh (bake bread).","Đừng nhầm bake (nướng trong lò) với 'cook' (nấu nói chung) — nướng bánh là 'bake bread'."],
 [101,5,"Dùng khi trồng hoa, cây (grow flowers).","Đừng nhầm grow (trồng, lớn lên) với 'plant' (gieo, trồng cây con) — trồng hoa trong vườn thường nói 'grow flowers'."],
-[101,6,"Dùng khi chải lông cho chó (brush the dog).","Đừng nhầm brush (chải) với 'comb' (chải bằng lược) — chải lông thú thường dùng 'brush'."],
+[101,6,"Dùng khi chải lông cho chó (brush the dog). Dùng với teeth hoặc hair (brush your teeth).","Đừng nhầm brush (chải) với 'comb' (chải bằng lược) — chải lông thú thường dùng 'brush'. Đừng đọc 'brush' thiếu âm /ʃ/ cuối — bật rõ /ʃ/ trong /brʌʃ/."],
 [101,7,"Dùng với 'pick up' khi nhặt rác vụn (pick up litter).","Đừng nhầm litter (rác vụn ngoài đường) với 'rubbish' (rác nhà) — rác rơi ngoài sân là 'litter'."],
 [101,8,"Dùng khi nói về cây phủi bụi (a new duster).","Đừng nhầm duster (cây phủi bụi, dụng cụ) với 'dust' (bụi, hoặc động từ phủi bụi) — dụng cụ là 'duster'."],
 [101,9,"Dùng khi nói về cái xô (a big bucket).","Đừng nhầm bucket (xô đựng nước) với 'basket' (giỏ đựng đồ) — xô đựng nước là 'bucket'."],
@@ -196015,7 +196030,7 @@ P.forEach(function(r){var c=TP_VOCAB[r[0]].cards[r[1]];c.col=r[2];c.use=r[3];c.e
 [101,17,"Dùng khi nói về hoa tươi (fresh flowers).","Flower là danh từ đếm được — nói về hoa tươi nói chung dùng số nhiều 'fresh flowers'."],
 [101,18,"Dùng với 'in' khi chơi trong vườn (in the garden).","Đừng nhầm garden (vườn) với 'yard' (sân) — vườn trồng cây là 'garden', sân trước nhà là 'yard'."],
 [101,19,"Dùng với 'in' khi nấu trong bếp (in the kitchen).","Đừng nhầm kitchen (nhà bếp, phòng) với 'cuisine' (ẩm thực, cách nấu) — phòng bếp là 'kitchen'."],
-[102,0,"Dùng khi nói thời tiết ấm (warm weather).","Đừng nhầm warm (ấm) với 'hot' (nóng) — ấm là 'warm', nóng gắt là 'hot'."],
+[102,0,"Dùng khi nói thời tiết ấm (warm weather). Dùng khi nói ấm (warm water).","Đừng nhầm warm (ấm) với 'hot' (nóng) — ấm là 'warm', nóng gắt là 'hot'. Warm là ấm; đừng nhầm với 'hot' (nóng) — ấm là 'warm', nóng là 'hot'."],
 [102,1,"Dùng khi nói ngày mưa phùn (a drizzly day).","Drizzly là tính từ từ drizzle (mưa phùn) — mưa phùn nhẹ là 'drizzly', mưa to là 'rainy'."],
 [102,2,"Dùng khi nói ngày nhiều mây (a cloudy day).","Cloudy là tính từ từ cloud (mây) — ngày nhiều mây là 'a cloudy day', không phải 'a cloud day'."],
 [102,3,"Dùng khi nói ngày có bão (a stormy day).","Stormy là tính từ từ storm (bão) — ngày có bão là 'a stormy day', cơn bão là 'a storm'."],
@@ -196053,9 +196068,7 @@ P.forEach(function(r){var c=TP_VOCAB[r[0]].cards[r[1]];c.col=r[2];c.use=r[3];c.e
 [103,15,"Dùng khi nói về đường hầm (a long tunnel).","Tunnel là đường hầm; đừng nhầm với 'cave' (hang động tự nhiên) — hầm đào là 'tunnel'."],
 [103,16,"Dùng với 'at' khi chờ ở ga (at the station).","Đừng nhầm station (ga, bến lớn) với 'stop' (điểm dừng nhỏ) — ga tàu là 'station'."],
 [103,17,"Dùng khi nói về nhân viên soát vé (a bus conductor).","Đừng nhầm conductor (nhân viên soát vé) với 'driver' (tài xế) — người soát vé là 'conductor'."],
-[103,18,"Dùng khi nói về người đi xe (many riders).","Rider là người đi xe đạp, xe máy; đừng nhầm với 'driver' (người lái ô tô) — người đi xe máy là 'rider'."],
-[103,19,"Dùng khi đi xe đạp, xe máy (ride a bike).","Đừng nhầm ride (đi xe đạp, xe máy) với 'drive' (lái ô tô) — đi xe đạp là 'ride a bike'."]
-];
+[103,18,"Dùng khi nói về người đi xe (many riders).","Rider là người đi xe đạp, xe máy; đừng nhầm với 'driver' (người lái ô tô) — người đi xe máy là 'rider'."]];
 P.forEach(function(r){var c=CONTENT.vocab[r[0]].cards[r[1]];c.use=r[2];c.err=r[3];});
 })();
 /* v199 ZH: use/err cho 100 the (set 28 HSK1, 29 HSK1, 30 HSK1, 31 HSK2, 32 HSK2) */
@@ -196354,7 +196367,7 @@ P.forEach(function(r){var c=TP_VOCAB[r[0]].cards[r[1]];c.col=r[2];c.use=r[3];c.e
 [106,5,"Dùng với 'have' khi bị đau răng (a bad toothache).","Toothache là đau răng; nói 'I have a toothache', không phải 'I am toothache'."],
 [106,6,"Dùng với 'have' khi bị chảy nước mũi (a runny nose).","Runny nose là chảy nước mũi; đừng nhầm với 'nosebleed' (chảy máu mũi) — hai thứ khác nhau."],
 [106,7,"Dùng với 'take' khi uống thuốc viên (take a pill).","Pill là viên thuốc; uống thuốc nói 'take a pill', không phải 'eat a pill'."],
-[106,8,"Dùng với 'see' khi đi khám bác sĩ (see a doctor).","Doctor là bác sĩ; đi khám nói 'see a doctor', không phải 'see the doctor' khi chưa chỉ rõ bác sĩ nào."],
+[106,8,"Dùng với 'see' khi đi khám bác sĩ (see a doctor). Dùng với 'see' khi đi khám (see a doctor).","Doctor là bác sĩ; đi khám nói 'see a doctor', không phải 'see the doctor' khi chưa chỉ rõ bác sĩ nào. Đừng nói 'go to doctor' — nói 'go to the doctor' hoặc 'see a doctor'."],
 [106,9,"Dùng khi nói về y tá (the nurse).","Nurse là y tá; đừng nhầm với 'doctor' (bác sĩ) — y tá là 'nurse'."],
 [106,10,"Dùng khi nói về bệnh viện (in hospital).","Ở Anh nói 'in hospital' (không có 'the') khi nằm viện; ở Mỹ nói 'in the hospital' — học en-GB thì nhớ 'in hospital'."],
 [106,11,"Dùng khi nói về hiệu thuốc (a small pharmacy).","Pharmacy là hiệu thuốc; đừng nhầm với 'hospital' (bệnh viện) — hiệu thuốc là 'pharmacy'."],
@@ -196364,9 +196377,8 @@ P.forEach(function(r){var c=TP_VOCAB[r[0]].cards[r[1]];c.col=r[2];c.use=r[3];c.e
 [106,15,"Dùng khi bị ốm (fall ill).","Ill là ốm; đừng nhầm với 'sick' — 'fall ill' là đổ bệnh, 'feel sick' thường là buồn nôn."],
 [106,16,"Dùng khi đo nhiệt độ (a thermometer).","Thermometer là nhiệt kế; đừng nhầm với 'temperature' (nhiệt độ) — dụng cụ đo là 'thermometer'."],
 [106,17,"Dùng khi dán vết thương (a clean plaster).","Ở Anh miếng dán vết thương là 'a plaster'; ở Mỹ gọi là 'a Band-Aid' — học en-GB thì dùng 'plaster'."],
-[106,18,"Dùng khi nói ấm (warm water).","Warm là ấm; đừng nhầm với 'hot' (nóng) — ấm là 'warm', nóng là 'hot'."],
-[106,19,"Dùng khi chợp mắt (doze a bit).","Doze là chợp mắt, ngủ gật; đừng nhầm với 'sleep' (ngủ say) — chợp mắt là 'doze'."],
-[61,0,"Dùng khi nói về hôm qua (yesterday morning).","Yesterday là hôm qua; đừng nhầm với 'tomorrow' (ngày mai) — hôm qua là 'yesterday'."],
+[106,18,"Dùng khi chợp mắt (doze a bit).","Doze là chợp mắt, ngủ gật; đừng nhầm với 'sleep' (ngủ say) — chợp mắt là 'doze'."],
+[61,0,"Dùng khi nói về hôm qua (yesterday morning). Dùng khi nói về ngày hôm qua (yesterday evening).","Yesterday là hôm qua; đừng nhầm với 'tomorrow' (ngày mai) — hôm qua là 'yesterday'. Đừng nhầm 'yesterday' với 'the day before' trong văn nói — yesterday dùng cho ngày hôm qua tính từ hôm nay."],
 [61,1,"Dùng sau khoảng thời gian (two days ago).","Ago đứng SAU khoảng thời gian — nói 'two days ago', không phải 'ago two days'."],
 [61,2,"Dùng khi nói tuần/tháng trước (last night).","Last week là tuần trước; đừng thêm 'the' — nói 'last week', không phải 'the last week' khi chỉ tuần vừa qua."],
 [61,3,"Dùng khi nói trước một việc (before lunch).","Before là trước; đừng nhầm với 'after' (sau) — trước là 'before'."],
@@ -196374,14 +196386,14 @@ P.forEach(function(r){var c=TP_VOCAB[r[0]].cards[r[1]];c.col=r[2];c.use=r[3];c.e
 [61,5,"Dùng khi kể việc tiếp theo (and then).","Then là sau đó, rồi; đừng nhầm với 'than' (hơn, so sánh) — 'then' và 'than' phát âm khác nhau."],
 [61,6,"Dùng khi việc xảy ra đột nhiên (suddenly rain).","Suddenly là đột nhiên; đừng nhầm với 'finally' (cuối cùng) — đột nhiên là 'suddenly'."],
 [61,7,"Dùng khi việc cuối cùng xảy ra (finally arrive).","Finally là cuối cùng; đừng nhầm với 'suddenly' (đột nhiên) — cuối cùng là 'finally'."],
-[61,8,"Dùng với 'this' hoặc 'in the' khi nói buổi sáng (this morning).","Morning là buổi sáng; nói 'in the morning', không phải 'in morning'."],
+[61,8,"Dùng với 'this' hoặc 'in the' khi nói buổi sáng (this morning). Dùng với 'in' (in the morning).","Morning là buổi sáng; nói 'in the morning', không phải 'in morning'. Lỗi hay gặp: quên 'the' — nói 'in the morning', không phải 'in morning'."],
 [61,9,"Dùng với 'in the' khi nói buổi chiều (in the afternoon).","Afternoon là buổi chiều; nói 'in the afternoon', không phải 'in afternoon'."],
-[61,10,"Dùng với 'in the' khi nói buổi tối (in the evening).","Evening là buổi tối (đầu tối); đừng nhầm với 'night' (đêm khuya) — đầu tối là 'evening'."],
+[61,10,"Dùng với 'in the' khi nói buổi tối (in the evening). Dùng với 'in' (in the evening).","Evening là buổi tối (đầu tối); đừng nhầm với 'night' (đêm khuya) — đầu tối là 'evening'. Đừng nhầm 'evening' với 'night' — evening là buổi tối sớm, night là ban đêm."],
 [61,11,"Dùng với 'at' khi nói nửa đêm (at midnight).","Midnight là nửa đêm; nói 'at midnight', không phải 'in midnight'."],
 [61,12,"Dùng với 'at' khi nói cuối tuần (at the weekend).","Ở Anh nói 'at the weekend'; ở Mỹ nói 'on the weekend' — học en-GB thì nhớ 'at the weekend'."],
 [61,13,"Dùng khi nói về kỳ nghỉ (on holiday).","Ở Anh đi nghỉ là 'on holiday'; ở Mỹ nói 'on vacation' — học en-GB thì nhớ 'on holiday'."],
 [61,14,"Dùng khi dậy sớm, đến sớm (get up early).","Early vừa là tính từ vừa là trạng từ — 'get up early' là dậy sớm, không thêm 'ly'."],
-[61,15,"Dùng khi bị muộn (be late for school).","Late là muộn; đừng nhầm với 'lately' (gần đây) — muộn là 'late'."],
+[61,15,"Dùng khi bị muộn (be late for school). Dùng với 'for' khi nói đi muộn việc gì (be late for school).","Late là muộn; đừng nhầm với 'lately' (gần đây) — muộn là 'late'. Đừng nói 'late to school' — đúng là 'late for school'."],
 [61,16,"Dùng khi hỏi hoặc nói về thời điểm (when I was young).","When là khi, khi nào; đừng nhầm với 'while' (trong khi) — 'when' chỉ thời điểm, 'while' chỉ khoảng thời gian."],
 [61,17,"Dùng khi hai việc cùng xảy ra (while I was cooking).","While là trong khi; đừng nhầm với 'when' (khi) — 'while' đi với việc kéo dài, 'when' đi với thời điểm."],
 [61,18,"Dùng khi thăm, tham quan (visit a museum).","Visit không cần 'to' — nói 'visit a museum', không phải 'visit to a museum'."],
@@ -196403,7 +196415,7 @@ P.forEach(function(r){var c=TP_VOCAB[r[0]].cards[r[1]];c.col=r[2];c.use=r[3];c.e
 [62,14,"Dùng khi miêu tả cứng (a hard chair).","Hard vừa có nghĩa là cứng vừa có nghĩa là khó — 'a hard chair' là ghế cứng, 'a hard question' là câu hỏi khó."],
 [62,15,"Dùng khi miêu tả sáng, rực rỡ (bright colours).","Bright là sáng, rực rỡ; đừng nhầm với 'light' (ánh sáng nói chung) — rực rỡ là 'bright'."],
 [62,16,"Dùng khi miêu tả tối, sẫm màu (dark clouds).","Dark là tối; đừng nhầm với 'black' (đen) — tối là 'dark', đen là 'black'."],
-[62,17,"Dùng khi miêu tả sạch (clean water).","Clean là sạch; đừng nhầm với 'clear' (trong, rõ) — sạch là 'clean'."],
+[62,17,"Dùng khi miêu tả sạch (clean water). Dùng khi dọn dẹp, lau sạch (clean the house).","Clean là sạch; đừng nhầm với 'clear' (trong, rõ) — sạch là 'clean'. Đừng nhầm clean (dọn sạch) với 'clear' (dọn trống, làm rõ) — lau dọn nhà là 'clean the house'."],
 [62,18,"Dùng khi miêu tả bẩn (dirty shoes).","Dirty là bẩn; đừng nhầm với 'dust' (bụi, danh từ) — bẩn là 'dirty'."],
 [62,19,"Dùng khi miêu tả đẹp (a beautiful garden).","Beautiful là đẹp; đừng nhầm với 'handsome' (đẹp trai, chỉ nam) — đẹp nói chung là 'beautiful'."]
 ];
