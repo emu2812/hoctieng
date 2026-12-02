@@ -7650,6 +7650,32 @@ function cefrOfToeic(score) {
   if (s < 945) return { code: "B2", label: "B2" };
   return { code: "C1", label: "C1" };
 }
+/* v273: CEFR cho TOEIC Speaking/Writing theo bang ETS "Mapping the TOEIC
+   Tests on the CEFR" (nguong toi thieu tung ky nang, thang 0-200, khong co
+   C2, khong co tong diem S+W; diem bao theo buoc 10). Speaking: A1 50, A2 90,
+   B1 120, B2 160, C1 180. Writing: A1 30, A2 70, B1 120, B2 150, C1 180.
+   Nguon: ETS (mx.ets.org/.../toeic-mapping-cefr-reference.pdf, 2024) + ban
+   trich dung cung tai lieu (ca-institute.com, 2015). */
+function cefrOfToeicSpeaking(score) {
+  var s = +score;
+  if (!(s >= 0)) return null;
+  if (s < 50) return { code: null, label: "Dưới A1" };
+  if (s < 90) return { code: "A1", label: "A1" };
+  if (s < 120) return { code: "A2", label: "A2" };
+  if (s < 160) return { code: "B1", label: "B1" };
+  if (s < 180) return { code: "B2", label: "B2" };
+  return { code: "C1", label: "C1" };
+}
+function cefrOfToeicWriting(score) {
+  var s = +score;
+  if (!(s >= 0)) return null;
+  if (s < 30) return { code: null, label: "Dưới A1" };
+  if (s < 70) return { code: "A1", label: "A1" };
+  if (s < 120) return { code: "A2", label: "A2" };
+  if (s < 150) return { code: "B1", label: "B1" };
+  if (s < 180) return { code: "B2", label: "B2" };
+  return { code: "C1", label: "C1" };
+}
 /* v258: TOPIK<->CEFR theo bang so sanh chinh thuc cua NIIED (12/2023):
    TOPIK 1->A1, 2->A2, 3->B1, 4->B2, 5->C1, 6->C2. Day la so sanh cap do,
    hai bai thi khong do y het nhau. */
@@ -7688,11 +7714,13 @@ function tpCefrFromLevelStr(s) {
 }
 /* v258: CEFR tu tong diem uoc luong /200 cua thi thu TOPIK II
    (bang NIIED 12/2023; nguong cap chinh thuc /300: cap 3 >=120,
-   cap 4 >=150, cap 5 >=190, cap 6 >=230). */
+   cap 4 >=150, cap 5 >=190, cap 6 >=230).
+   v273: chi goi voi tong Nghe+Doc /200 (toi da 200) nen khong bao gio dat moc C2
+   (>=230) — C2 can tong /300 gom Viet; khong co nhanh C2 o day. Day la CEFR TOI THIEU
+   (tong that con cong Viet 0–100). */
 function tpCefrFromEst(total) {
   var t = +total;
   if (!(t >= 0)) return null;
-  if (t >= 230) return { code: "C2", label: "C2" };
   if (t >= 190) return { code: "C1", label: "C1" };
   if (t >= 150) return { code: "B2", label: "B2" };
   if (t >= 120) return { code: "B1", label: "B1" };
@@ -7837,11 +7865,11 @@ function cefrGuideHTML() {
   var conv = "";
   if (tr === "en") conv = '<p>· IELTS: theo bảng IELTS–CEFR chính thức (IELTS.org + IDP) — xem bảng điểm ở mục "Cách tính điểm" ngay trên đây. Band 5,0 = cuối B1 – bắt đầu B2; Band 5,5 = B2 (đầu dải); Band 8,0 là vùng biên C1/C2.</p>';
   else if (tr === "zh") conv = '<p>· HSK: chuẩn HSK 3.0 (GF0025-2021) chỉ đối chiếu theo 3 bậc (sơ cấp 1–3 ≈ A1–A2, trung cấp 4–6 ≈ B1–B2, cao cấp 7–9 ≈ C1–C2), không có bảng quy đổi 1–1 chính thức — nên web ghi khoảng từng chặng kèm "ước lượng" (HSK 1→A1, 2→A1–A2, 3→A2–B1, 4→B1–B2, 5→B2–C1, 6→B2–C1). C2 tương ứng HSK 3.0 cấp 7–9, chưa có trên web.</p>';
-  else if (tr === "tc") conv = '<p>· TOEIC: theo bảng ETS ("Mapping the TOEIC Tests on the CEFR") — điểm tối thiểu từng phần Nghe 60/110/275/400/490, Đọc 60/115/275/385/455 cho A1/A2/B1/B2/C1; tổng tối thiểu 120/225/550/785/945. TOEIC chỉ quy đổi tới C1, không có C2.</p>';
+  else if (tr === "tc") conv = '<p>· TOEIC: theo bảng ETS ("Mapping the TOEIC Tests on the CEFR") — điểm tối thiểu từng phần Nghe 60/110/275/400/490, Đọc 60/115/275/385/455 cho A1/A2/B1/B2/C1; tổng tối thiểu 120/225/550/785/945. TOEIC chỉ quy đổi tới C1, không có C2. Nói/Viết (thang 0–200): Speaking — A1 từ 50, A2 từ 90, B1 từ 120, B2 từ 160, C1 từ 180; Writing — A1 từ 30, A2 từ 70, B1 từ 120, B2 từ 150, C1 từ 180 (điểm ước lượng, chỉ để tham khảo).</p>';
   else if (tr === "tp") conv = '<p>· TOPIK: theo bảng so sánh chính thức của NIIED (12/2023): TOPIK 1→A1, 2→A2, 3→B1, 4→B2, 5→C1, 6→C2. Đây là so sánh cấp độ, không phải chứng minh hai bài thi đo cùng kỹ năng.</p>';
   else conv = '<p>· IELTS: theo bảng IELTS–CEFR chính thức (IELTS.org + IDP). Band 5,0 = cuối B1 – bắt đầu B2; Band 5,5 = B2 (đầu dải); Band 8,0 là vùng biên C1/C2.</p>'
     + '<p>· HSK: chuẩn HSK 3.0 (GF0025-2021) chỉ đối chiếu theo 3 bậc (sơ cấp 1–3 ≈ A1–A2, trung cấp 4–6 ≈ B1–B2, cao cấp 7–9 ≈ C1–C2), không có bảng quy đổi 1–1 chính thức — nên web ghi khoảng từng chặng kèm "ước lượng" (HSK 1→A1, 2→A1–A2, 3→A2–B1, 4→B1–B2, 5→B2–C1, 6→B2–C1). C2 tương ứng HSK 3.0 cấp 7–9, chưa có trên web.</p>'
-    + '<p>· TOEIC: theo bảng ETS ("Mapping the TOEIC Tests on the CEFR") — tổng tối thiểu 120/225/550/785/945 cho A1/A2/B1/B2/C1. TOEIC chỉ quy đổi tới C1, không có C2.</p>'
+    + '<p>· TOEIC: theo bảng ETS ("Mapping the TOEIC Tests on the CEFR") — tổng tối thiểu 120/225/550/785/945 cho A1/A2/B1/B2/C1. TOEIC chỉ quy đổi tới C1, không có C2. Nói/Viết (thang 0–200): Speaking — A1 từ 50, A2 từ 90, B1 từ 120, B2 từ 160, C1 từ 180; Writing — A1 từ 30, A2 từ 70, B1 từ 120, B2 từ 150, C1 từ 180 (điểm ước lượng, chỉ để tham khảo).</p>'
     + '<p>· TOPIK: theo bảng so sánh chính thức của NIIED (12/2023): TOPIK 1→A1, 2→A2, 3→B1, 4→B2, 5→C1, 6→C2. Đây là so sánh cấp độ, không phải chứng minh hai bài thi đo cùng kỹ năng.</p>';
   return '<section class="card" id="cefrGuide"><h3>Khung CEFR — bạn đang ở đâu</h3>'
     + '<p class="mut">CEFR là khung trình độ chung châu Âu (A1 thấp nhất tới C2 cao nhất), dùng để nói "bạn làm được gì" bằng ngôn ngữ đó. Web dùng CEFR làm khung tổ chức chung cho cả 4 track — thang riêng từng kỳ thi vẫn giữ nguyên.</p>'
@@ -7925,17 +7953,17 @@ function notesScoreHTML89() {
   }
   if (t === "zh") {
     return PRON_TIER23_HTML + '<h4>Điểm HSK</h4>'
-      + '<p>Thi thử HSK: điểm là số câu đúng từng phần, chỉ để tham khảo, không phải điểm HSK chính thức.</p>'
+      + '<p>Thi thử HSK: màn kết quả quy ra điểm thang HSK (mỗi phần tối đa 100 điểm; tổng 200/300) kèm số câu đúng từng phần; đỗ khi tổng ≥120/200 (cấp 1–2) hoặc ≥180/300 (cấp 3–6). Điểm chỉ để tham khảo, không phải điểm HSK chính thức.</p>'
       + '<p>Thẻ từ tiếng Trung: đọc to chỉ cần mic — máy chỉ kiểm tra có nghe ra đúng từ không, chưa phải chấm từng âm; 80 là mức đủ tốt để đi tiếp, không khóa thẻ, đọc chưa đạt vẫn bấm “Tiếp tục →” được.</p>';
   }
   if (t === "tc") {
     return PRON_TIER23_HTML + '<h4>Điểm TOEIC</h4>'
-      + '<p>Thi thử TOEIC: tổng tối đa 990. Điểm chỉ là ước lượng, không tương đương điểm thi thật.</p>'
+      + '<p>Thi thử TOEIC: tổng tối đa 990. Điểm quy theo bảng tham chiếu Wellington (tổng hợp từ tài liệu luyện thi ETS) — ETS không công bố bảng chính thức; điểm chỉ là ước lượng, có thể lệch ±5–20 điểm, không tương đương điểm thi thật.</p>'
       + '<p>Thi thử đủ 200 câu; thi thử theo chặng rút gọn 120 câu.</p>'
       + '<p>Chuẩn 80 là chuẩn nội bộ “đủ tốt để đi tiếp” — không khóa thẻ hay bài nào.</p>';
   }
   return PRON_TIER23_HTML + '<h4>Điểm TOPIK</h4>'
-    + '<p>Thi thử TOPIK II đủ 106 nhiệm vụ: Nghe + Đọc tính điểm tham khảo, Viết tự chấm theo bảng tiêu chí.</p>'
+    + '<p>Thi thử TOPIK II đủ 104 nhiệm vụ: Nghe + Đọc tính điểm tham khảo, Viết tự chấm theo bảng tiêu chí.</p>'
     + '<p>Chuẩn 80 là chuẩn nội bộ “đủ tốt để đi tiếp” — không khóa thẻ hay bài nào.</p>';
 } /* v268 D-S11: khoi phuc tier 2+3 vao day; tier 1 van o muc "Tu vung" trong Tro giup */
 function sourcesHTML() {
@@ -8134,7 +8162,7 @@ function tcMockLine89(m) {
 }
 function tpMockLine89(m) {
   var d = fmtDateTs89(m.at);
-  if (m.milestone === "tp-mock-II") return 'Thi thử TOPIK II đủ 106 nhiệm vụ (' + d + '): Nghe ' + m.l + '/50 · Đọc ' + m.r + '/52 · Điểm ước lượng ' + m.est + '/200 — ' + esc(m.level || "") + ' · CEFR: ' + ((tpCefrFromEst(m.est) || { label: "" }).label);
+  if (m.milestone === "tp-mock-II") return 'Thi thử TOPIK II đủ 104 nhiệm vụ (' + d + '): Nghe ' + m.l + '/50 · Đọc ' + m.r + '/50 · Điểm ước lượng ' + m.est + '/200 — ' + esc(m.level || "") + ' · CEFR tối thiểu: ' + ((tpCefrFromEst(m.est) || { label: "" }).label);
   return 'Thi thử TOPIK I (' + d + '): Nghe ' + m.l + '/' + (m.den ? m.den[0] : 35) + ' · Đọc ' + m.r + '/' + (m.den ? m.den[1] : 35) + ' · Điểm ước lượng ' + m.est + '/200 — ' + esc(m.level || "") + ' · CEFR: ' + ((tpCefrFromLevelStr(m.level) || { label: "" }).label);
 }
 /* Thẻ "Đánh giá mức độ" theo track. EN giữ nguyên y hệt. */
@@ -8237,7 +8265,7 @@ function trackMockHTML89() {
     return '<section class="card" id="mineMock"><h3>Mốc đã thi thử</h3>' + tl.map(function (m) { return '<p>' + tcMockLine89(m) + '</p>'; }).join("") + '<p class="mut">Điểm ước lượng, chỉ để tham khảo.</p></section>';
   }
   var pl = state.tpMockTests || []; if (!pl.length) return "";
-  return '<section class="card" id="mineMock"><h3>Mốc đã thi thử</h3>' + pl.map(function (m) { return '<p>' + tpMockLine89(m) + '</p>'; }).join("") + '<p class="mut">Ngưỡng cấp là quy ước nội bộ của web theo thang PBT /200, không phải bảng chính thức.</p></section>';
+  return '<section class="card" id="mineMock"><h3>Mốc đã thi thử</h3>' + pl.map(function (m) { return '<p>' + tpMockLine89(m) + '</p>'; }).join("") + '<p class="mut">Ngưỡng cấp theo bảng NIIED (TOPIK I: 80/140 trên tổng /200; TOPIK II: 120/150/190/230 trên tổng /300). Điểm /200 trên đây chỉ tính Nghe + Đọc (Viết tự chấm, không cộng vào) nên chỉ để tham khảo.</p></section>';
 }
 /* "Thẻ đã thuộc" + "Mục khó chưa xong" theo track. */
 /* v103 P0.2 — "The da thuoc" = TOT NGHIEP, mot dinh nghia cho ca 4 track:
@@ -28789,7 +28817,7 @@ function renderZhStroke(app, l) {
 /* ---------- v210 (17/11/2026): Viet chu Hangul track Han — mau ZH (DOT 2f) ----------
    Du lieu net o content-new.js (TP_STROKES, 65 muc: 40 chu cai + 25 am tiet
    mau). Cung cau truc/luong nhu bai zhStroke: video mau (TP_WRITE_VIDEOS,
-   hien CHUA CO video nao duoc kiem chung nen de rong) -> thu tu net SVG ->
+   da co 45/65 video duoc kiem chung (20 am tiet chua co video)) -> thu tu net SVG ->
    khung tap viet tu do (canvas + mau mo) -> 3 dang luyen: order (tap theo
    thu tu net, hien tung net), fill (dien net con thieu), free (viet tu tri
    nho, nhu recall mode cua ZH) -> tu danh dau Nho roi / Chua nho (vao hang
@@ -30379,6 +30407,38 @@ function zhMockPartMeta(mock, key, hsk) {
   if (key === "read") return { name: "Đọc", minutes: zhMockMinutes(hsk, key), qs: mock.read.qs };
   return { name: "Viết", minutes: zhMockMinutes(hsk, key), qs: mock.write.qs };
 }
+/* v273: diem thang HSK 2.0 — moi phan toi da 100 diem (ti le dung x100, lam tron),
+   tong /200 (cap 1–2) hoac /300 (cap 3–6); do khi tong >=120/180 (60%),
+   khong nguong tung phan (So tay thi sinh HSK, chinesetest.cn).
+   HSK6: Viet la 1 bai luan tu cham, khong tinh diem — chi ket luan do khi
+   Nghe+Doc da >=180; neu chua thi ghi ro chua ket luan duoc. */
+function zhMockScaled(hsk, lc, rc, wc) {
+  var ls = lc.n ? Math.round(lc.c / lc.n * 100) : 0;
+  var rs = rc.n ? Math.round(rc.c / rc.n * 100) : 0;
+  var ws = wc.n ? Math.round(wc.c / wc.n * 100) : null;
+  var max = hsk <= 2 ? 200 : 300;
+  var pass = hsk <= 2 ? 120 : 180;
+  if (hsk === 6) {
+    var tot6 = ls + rs;
+    return { l: ls, r: rs, w: null, total: tot6, max: 200, pass: pass,
+      passNote: tot6 >= 180 ? "Đỗ (≥180/300)" : "Chưa kết luận được đỗ/trượt — Viết luận tự chấm, chưa cộng điểm" };
+  }
+  var tot = ls + rs + (ws == null ? 0 : ws);
+  return { l: ls, r: rs, w: ws, total: tot, max: max, pass: pass,
+    passNote: tot >= pass ? "Đỗ (≥" + pass + "/" + max + ")" : "Chưa đỗ (cần ≥" + pass + "/" + max + ")" };
+}
+function zhMockScaledHTML(hsk, lc, rc, wc) {
+  var s = zhMockScaled(hsk, lc, rc, wc);
+  if (hsk === 6) {
+    return '<p>Điểm thang HSK (ước lượng): Nghe <b>' + s.l + '/100</b> · Đọc <b>' + s.r + '/100</b>'
+      + ' · Viết: <b>1 bài luận tự chấm, không tính điểm</b> · <b>Tổng trắc nghiệm ' + s.total + '/200</b>'
+      + ' (chưa gồm Viết) — <b>' + s.passNote + '</b></p>';
+  }
+  var h = '<p>Điểm thang HSK (ước lượng): Nghe <b>' + s.l + '/100</b> · Đọc <b>' + s.r + '/100</b>';
+  h += s.w == null ? ' · Viết: <b>không có phần này</b>' : ' · Viết <b>' + s.w + '/100</b>';
+  h += ' · <b>Tổng ' + s.total + '/' + s.max + '</b> — <b>' + s.passNote + '</b></p>';
+  return h;
+}
 function zhMockAdvance(l, timedOut) {
   var mock = l.mock, key = l.stage;
   var meta = zhMockPartMeta(mock, key, l.hsk);
@@ -30465,7 +30525,7 @@ function renderZhMock(app, l) {
     var essayChars = e4ZhCharCount(l.essayText || "");
     var writeLineHTML = wc.n === 0 ? '<p>Viết: <b>luyện thêm ngoài đề thi — bài Viết có sẵn ở bước Viết trong chặng.</b></p>' : (hsk === 6 ? '<p>Viết: <b>1 bài luận — ' + (essaySubmitted ? 'đã nộp ' + essayChars + '/400 chữ Hán (tự chấm, không tính điểm trắc nghiệm)' : 'chưa nộp (tự chấm, không tính điểm trắc nghiệm)') + '</b></p>' : '<p>Viết: <b>' + wc.c + '/' + wc.n + ' câu</b></p>');
     var totalLineHTML = hsk === 6 ? '<p><b>Tổng trắc nghiệm: ' + (lc.c + rc.c) + '/100 câu đúng</b> + Viết luận 1 bài (tự chấm).</p>' : '<p><b>Tổng: ' + tc + '/' + tn + ' câu</b></p>';
-    var scoreHTML = '<p>Nghe: <b>' + lc.c + '/' + lc.n + ' câu</b></p><p>Đọc: <b>' + rc.c + '/' + rc.n + ' câu</b></p>' + writeLineHTML + totalLineHTML + '<p class="mut">Điểm này là số câu đúng từng phần, chỉ để tham khảo, không phải điểm HSK chính thức.</p><p>CEFR (ước lượng): ' + esc((zhStageCefr(hsk) || {}).label || '') + '.</p>';
+    var scoreHTML = '<p>Nghe: <b>' + lc.c + '/' + lc.n + ' câu</b></p><p>Đọc: <b>' + rc.c + '/' + rc.n + ' câu</b></p>' + writeLineHTML + totalLineHTML + zhMockScaledHTML(hsk, lc, rc, wc) + '<p class="mut">Điểm thang trên là ước lượng (quy từ tỉ lệ đúng từng phần), chỉ để tham khảo, không phải điểm HSK chính thức.</p><p>CEFR (ước lượng): ' + esc((zhStageCefr(hsk) || {}).label || '') + '.</p>';
     if (l.saved) {
       app.innerHTML = lessonHead({ title: "Thi thử " + label, type: "Tiếng Trung · Thi thử HSK" }, "Đã lưu mốc thi thử.")
         + '<div class="summarybox"><h2>Bảng điểm thi thử — ' + label + '</h2>' + scoreHTML + reviewHTML + '<div class="row" style="margin-top:10px"><button class="btn btn-primary" id="zhMockBack">Về Luyện tập</button></div></div>';
@@ -31120,7 +31180,7 @@ function renderTcTpSpeakExam(app, l, track) {
        cau tra loi mo — mic chi cham phan doc to bai mau de luyen. */
     var openN = isTc ? items.filter(function (raw, j) { return !tcTpSpeakExamNorm(track, raw, j).micRef; }).length : items.length;
     var openLabel = isTc ? "Mô tả tranh" : "Bài nói thật";
-    var scale = isTc ? "Thang điểm chính thức của TOEIC Speaking là 0–200 (Q1–10 chấm 0–3, Q11 chấm 0–5, tổng thô tối đa 35). Thời gian thi thật khoảng 20 phút." : "Thang điểm chính thức của TOPIK Speaking là 0–200, cấp 1–6 (L1 20–49, L2 50–89, L3 90–109, L4 110–129, L5 130–159, L6 160–200). Thời gian thi thật 30 phút.";
+    var scale = isTc ? "Thang điểm chính thức của TOEIC Speaking là 0–200 (Q1–10 chấm 0–3, Q11 chấm 0–5, tổng thô tối đa 35). CEFR theo ETS \"Mapping the TOEIC Tests on the CEFR\" (điểm ước lượng, chỉ để tham khảo): Speaking 0–200 — A1 từ 50, A2 từ 90, B1 từ 120, B2 từ 160, C1 từ 180; dưới 50 là Dưới A1; không có C2. Thời gian thi thật khoảng 20 phút." : "Thang điểm chính thức của TOPIK Speaking là 0–200, cấp 1–6 (L1 20–49, L2 50–89, L3 90–109, L4 110–129, L5 130–159, L6 160–200). Thời gian thi thật 30 phút.";
     var sum = speakSummaryHTML(l, "examT1", micFlags, openN, openLabel, scale);
     var aiHtml = speakExamAiHTML(l, track, items);
     app.innerHTML = lessonHead({ title: "Luyện Nói " + examName, type: examName + " · Nói" }) + '<div class="summarybox"><h2>Xong bài luyện Nói ' + examName + '!</h2><p>Bạn đã luyện ' + items.length + ' nhiệm vụ trong ' + elapsedText() + '.</p>' + sum + aiHtml + '<div class="row"><button class="btn btn-primary" id="speakExamBack">Về Luyện tập</button></div></div>';
@@ -32228,7 +32288,7 @@ function renderTcWrite(app, m, id, back, skipBanner) {
   }
   var wbL = {};
   var head = tcBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">' + eyebrow + '</p><h2>' + esc(w.title) + '</h2>'
-    + '<p class="mut">Bài Viết TOEIC theo dạng bài thi TOEIC Writing (thuộc bộ thi TOEIC Speaking &amp; Writing của ETS, riêng với bài thi Nghe–Đọc): 8 câu — 5 câu viết câu theo tranh, 2 email trả lời, 1 bài luận. ' + esc(tcEtsScale(w.q)) + ' Tài khoản VIP được AI chấm bản nháp theo 4 tiêu chí ở bước 5; tài khoản thường tự chấm theo bảng tiêu chí.</p></section>';
+    + '<p class="mut">Bài Viết TOEIC theo dạng bài thi TOEIC Writing (thuộc bộ thi TOEIC Speaking &amp; Writing của ETS, riêng với bài thi Nghe–Đọc): 8 câu — 5 câu viết câu theo tranh, 2 email trả lời, 1 bài luận. ' + esc(tcEtsScale(w.q)) + ' Tài khoản VIP được AI chấm bản nháp theo 4 tiêu chí ở bước 5; tài khoản thường tự chấm theo bảng tiêu chí. CEFR theo ETS \"Mapping the TOEIC Tests on the CEFR\" (điểm ước lượng, chỉ để tham khảo): Writing 0–200 — A1 từ 30, A2 từ 70, B1 từ 120, B2 từ 150, C1 từ 180; dưới 30 là Dưới A1; không có C2.</p></section>';
   var tcTask = { key: "tcWrite:" + m.ref, track: "tc", title: "Viết: " + w.title, prompt: w.prompt, model: w.model, modelNote: w.modelNote, phrases: w.hints, checklist: w.checklist, eyebrow: "TOEIC · VIẾT · " + (st.title || ""), headNote: tcEtsScale(w.q) + " Điểm AI (nếu có) là ước lượng tham khảo theo 4 tiêu chí viết chung — không phải điểm ETS." };
   function render() {
   wbRender(app, wbL, tcTask, {
@@ -32438,15 +32498,35 @@ function tcOpenStep(id, backTab) {
   }
   if (m.kind === "mock") { tcOpenMock(back, id); return; }
 }
+var TC_EST_TABLE_L = [[0,5],[10,5],[20,20],[30,80],[40,150],[50,225],[60,295],[70,355],[80,420],[90,480],[95,495],[100,495]];
+var TC_EST_TABLE_R = [[0,5],[10,5],[20,5],[30,55],[40,115],[50,175],[60,250],[70,300],[80,360],[90,435],[95,470],[100,495]];
+/* v273: bang tham chieu phi tuyen theo Wellington (tong hop tu tai lieu luyen thi ETS)
+   — ETS khong cong bo bang chinh thuc; diem uoc luong co the lech ±5–20 diem so voi
+   diem that. Noi suy tuyen tinh giua cac moc, lam tron toi boi 5. */
+function tcEstLookup(tbl, pct) {
+  if (pct <= 0) return 5;
+  if (pct >= 100) return 495;
+  for (var i = 1; i < tbl.length; i++) {
+    if (pct <= tbl[i][0]) {
+      var p0 = tbl[i - 1][0], s0 = tbl[i - 1][1], p1 = tbl[i][0], s1 = tbl[i][1];
+      var v = s0 + (s1 - s0) * (pct - p0) / (p1 - p0);
+      return Math.round(v / 5) * 5;
+    }
+  }
+  return 495;
+}
 function tcEst(lc, rc, nl, nr) {
   if (typeof nl !== "number") nl = (typeof TC_MOCK_L !== "undefined") ? TC_MOCK_L.length : 50;
   if (typeof nr !== "number") nr = (typeof TC_MOCK_R !== "undefined") ? TC_MOCK_R.length : 50;
-  var le = lc === 0 ? 5 : Math.round(lc / nl * 495 / 5) * 5;
-  var re = rc === 0 ? 5 : Math.round(rc / nr * 495 / 5) * 5;
+  /* v273: bai rut gon (60 cau/phan) quy ve /100 truoc roi tra bang — nhu bai du 100 cau. */
+  var lp = nl > 0 ? lc / nl * 100 : 0;
+  var rp = nr > 0 ? rc / nr * 100 : 0;
+  var le = tcEstLookup(TC_EST_TABLE_L, lp);
+  var re = tcEstLookup(TC_EST_TABLE_R, rp);
   var total = le + re; if (total < 10) total = 10; if (total > 990) total = 990;
   return { l: le, r: re, total: total };
 }
-/* DOT V39 02/11: spec cho tung mock TOEIC — m0 giu nguyen y het hanh vi cu; m450/m600/m750 dung mang rieng, 72 phut, moc rieng. Diem tcEst ti le tren 495 moi phan theo do dai mang cua mock do (uoc luong noi bo, khong phai bang ETS). */
+/* DOT V39 02/11: spec cho tung mock TOEIC — m0 giu nguyen y het hanh vi cu; m450/m600/m750 dung mang rieng, 72 phut, moc rieng. Diem tcEst tra bang tham chieu phi tuyen (Wellington, tong hop tu tai lieu luyen thi ETS) theo ti le dung tren 100 cau moi phan; bai rut gon 60 cau quy ve /100 truoc roi tra bang. ETS khong cong bo bang chinh thuc; diem uoc luong co the lech ±5–20 diem so voi diem that. */
 function tcMockSpec(stepId) {
   if (stepId === "m450") return { step: "m450", title: "Thi thử TOEIC chặng 450 — 120 câu", eyebrow: "TOEIC · THI THỬ THEO CHẶNG", intro1: "120 câu: 60 câu Nghe (Part 1: 3, Part 2: 15, Part 3: 24, Part 4: 18) + 60 câu Đọc (Part 5: 18, Part 6: 10, Part 7: 32), thời gian tham khảo 72 phút. Đây là bài tự soạn theo đúng dạng đề thi thật của ETS, KHÔNG phải đề thi thật. Part 1 dùng mô tả tranh bằng lời (web không có ảnh thật). Điểm chỉ là ước lượng tham khảo.", intro2: "Bài rút gọn 120/200 câu (60%), dùng để luyện theo chặng và ước lượng trình độ.", resultTitle: "Kết quả thi thử TOEIC chặng 450", resultNote: "Điểm này chỉ để tham khảo — bài rút gọn 120 câu, không phải đề thi thật 200 câu.", L: (typeof TC_MOCK450_L !== "undefined") ? TC_MOCK450_L : [], R: (typeof TC_MOCK450_R !== "undefined") ? TC_MOCK450_R : [], minutes: 72, milestone: "tc-mock-450" };
   if (stepId === "m600") return { step: "m600", title: "Thi thử TOEIC chặng 600 — 120 câu", eyebrow: "TOEIC · THI THỬ THEO CHẶNG", intro1: "120 câu: 60 câu Nghe (Part 1: 3, Part 2: 15, Part 3: 24, Part 4: 18) + 60 câu Đọc (Part 5: 18, Part 6: 10, Part 7: 32), thời gian tham khảo 72 phút. Đây là bài tự soạn theo đúng dạng đề thi thật của ETS, KHÔNG phải đề thi thật. Part 1 dùng mô tả tranh bằng lời (web không có ảnh thật). Điểm chỉ là ước lượng tham khảo.", intro2: "Bài rút gọn 120/200 câu (60%), dùng để luyện theo chặng và ước lượng trình độ.", resultTitle: "Kết quả thi thử TOEIC chặng 600", resultNote: "Điểm này chỉ để tham khảo — bài rút gọn 120 câu, không phải đề thi thật 200 câu.", L: (typeof TC_MOCK600_L !== "undefined") ? TC_MOCK600_L : [], R: (typeof TC_MOCK600_R !== "undefined") ? TC_MOCK600_R : [], minutes: 72, milestone: "tc-mock-600" };
@@ -32489,7 +32569,7 @@ function tcOpenMock(back, stepId) {
       MR.forEach(function (q, i) { if (answers["R" + i] === q.a) rc++; });
       var est = tcEst(lc, rc, ML.length, MR.length);
       tcNorm(); state.tcMockTests.push({ at: Date.now(), l: lc, r: rc, est: est.total, milestone: spec.milestone, nl: ML.length, nr: MR.length }); saveState(); tcMarkDone(spec.step);
-      var rev = '<h3>' + esc(spec.resultTitle) + '</h3><p>Nghe: ' + lc + '/' + ML.length + ' · Đọc: ' + rc + '/' + MR.length + ' · <b>Điểm ước lượng: ' + est.total + '/990</b> · CEFR (tham khảo): ' + esc((cefrOfToeic(est.total) || {}).label || '') + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p class="mut">' + spec.resultNote + '</p>';
+      var rev = '<h3>' + esc(spec.resultTitle) + '</h3><p>Nghe: ' + lc + '/' + ML.length + ' · Đọc: ' + rc + '/' + MR.length + ' · <b>Điểm ước lượng: ' + est.total + '/990</b> · CEFR (tham khảo): ' + esc((cefrOfToeic(est.total) || {}).label || '') + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p class="mut">' + spec.resultNote + '</p>' + '<p class="mut">Bảng tham chiếu (Wellington, tổng hợp từ tài liệu luyện thi ETS) — ETS không công bố bảng chính thức; điểm ước lượng có thể lệch ±5–20 điểm so với điểm thật.</p>';
       rev += '<h3>Xem lại từng câu</h3><p class="mut">Sửa thế này: câu nào chưa đúng thì xem lại lý thuyết của chặng đó rồi mở lại thi thử từ Thế giới cấp độ để làm lại.</p>';
       ML.forEach(function (q, i) { rev += '<p><b>Nghe ' + (i + 1) + ':</b> ' + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["L" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
       MR.forEach(function (q, i) { rev += '<p><b>Đọc ' + (i + 1) + ':</b> ' + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["R" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
@@ -32618,10 +32698,10 @@ var TP_STAGE_GOALS = [
   { goal: "Dùng câu đơn giản trong đời sống hằng ngày: chào hỏi, giới thiệu bản thân và gia đình, mua sắm đơn giản.", can: ["Nghe câu ngắn, hỏi giờ, mua cà phê, hỏi đường, đi chợ.", "Đọc đoạn giới thiệu bản thân và quê quán, chọn tiểu từ nơi đến, hiểu nghĩa từ 가족, phân biệt từ trái nghĩa với 비싸다.", "Dùng 입니다 / 입니까, 은/는 và 이/가, 에 / 에서, 하고 싶다.", "Viết: điền câu đơn giản.", "Dùng từ vựng: gia đình, trường học, số đếm và thời gian, màu sắc, cơ thể người, quần áo, nhà bếp, thời tiết, thể thao."] },
   { goal: "Tự xử lý các việc hằng ngày quen thuộc: đi lại, mua sắm, hỏi giá, hẹn gặp, nói về chủ đề quen thuộc.", can: ["Nghe hỏi giá, đặt bàn ăn, mượn sách, mua vé, hẹn gặp, hỏi thời tiết ngày mai.", "Đọc chuyến đi Gyeongju, du lịch Seoul, mua sắm, tiết kiệm tiền, sức khỏe, học tiếng Hàn.", "Dùng 을/를 và 에/에서, quá khứ 았/었어요, 기 때문에 (vì), ㄴ/은 후에 (sau khi).", "Viết: điền câu ghép và đoạn ngắn.", "Dùng từ vựng: công việc, giao thông, mùa và tháng, nghề nghiệp, giáo dục và thi cử, công nghệ và internet, văn hóa và nghệ thuật."] },
   { goal: "Nối từ tiếng Hàn đời sống sang tiếng Hàn xã hội: kể kế hoạch, nêu lý do, nối câu, làm quen dạng viết TOPIK II.", can: ["Nghe kế hoạch cuối tuần, gọi món ăn, xin nghỉ một ngày, thông báo thư viện, đặt phòng khách sạn, đổi vé.", "Đọc đoạn tự giới thiệu, thông báo thư viện, một ngày của Minjun, Seoul, môi trường, công nghệ, quê hương.", "Dùng tương lai 을 거예요, muốn 고 싶어요, nối câu 고 / 지만 / 그래서, 는 동안 (trong khi), 도록 (để, sao cho).", "Viết TOPIK II: nhiệm vụ 51-52 (điền câu) và 53-54 (luận ngắn).", "Làm thi thử TOPIK I để chốt nền trước khi lên cấp 3."] },
-  { goal: "Sống bằng tiếng Hàn không gặp trở ngại trong đời sống và bắt đầu nói về chủ đề xã hội quen thuộc.", can: ["Nghe đặt lịch hẹn với đồng nghiệp, xin nghỉ phép, chuẩn bị thuyết trình, tìm nhà thuê, thông báo công ty, phỏng vấn xin việc ngắn.", "Đọc đoạn chuẩn bị đi làm, kế hoạch cuối tuần, thông báo lớp học, bảo vệ môi trường ở trường học, chuẩn bị phỏng vấn xin việc.", "Dùng (으)려고 (định làm gì), (으)ㄴ/는데 (đưa nền, tương phản nhẹ), 아/어지다 (trở nên), (으)면서 (vừa... vừa...).", "Dùng từ vựng: đời sống hằng ngày, việc nhà, cảm xúc, ăn uống và nấu ăn, mua sắm, giao thông, công việc văn phòng, tìm việc.", "Làm thi thử TOPIK II cấp 3 đủ 106 nhiệm vụ (nghe + viết + đọc)."] },
-  { goal: "Hiểu tin tức và bài báo khá đơn giản, xử lý một số việc công sở, nói về chủ đề xã hội và trừu tượng.", can: ["Nghe tranh luận về tái chế và mạng xã hội, phỏng vấn làm việc từ xa, bản tin môi trường và công nghệ, bàn về giá nhà và du lịch bền vững.", "Đọc tin giả và cách kiểm chứng, làm việc từ xa, thành phố thông minh, thư gửi tòa soạn về môi trường, quan điểm về mạng xã hội.", "Dùng bị động -이/히/리/기-, sai khiến -게 하다, giả định -(으)면 và -(이)라면, trích dẫn gián tiếp -다고/-라고/-자고/-냐고.", "Dùng từ vựng: tin tức và báo chí, quan điểm và tranh luận, môi trường, công nghệ, xã hội hiện đại, thị trường việc làm, pháp luật và quyền công dân.", "Làm thi thử TOPIK II cấp 4 đủ 106 nhiệm vụ (nghe + viết + đọc)."] },
-  { goal: "Dùng tiếng Hàn cho công việc chuyên môn và học thuật ở mức khá: nói và viết về chủ đề ít quen thuộc trong chính trị, kinh tế, xã hội, văn hóa với độ chính xác tăng dần.", can: ["Nghe tranh luận học trực tuyến, phỏng vấn nghề nghiệp, thảo luận môi trường, bàn về giá cả và tiêu dùng, kế hoạch du học, diễn văn về giáo dục.", "Đọc thư viện thành phố, chợ truyền thống và siêu thị, một nhà nghiên cứu trẻ, lễ hội làng, công nghệ và đời sống.", "Dùng nhấn mạnh -(이)야말로 (chính là), đảo trật tự để nhấn mạnh, văn viết -기에 (vì... nên), liên kết luận điểm 한편 / 반면에 / 따라서 / 결론적으로.", "Dùng từ vựng: tư duy trừu tượng, học thuật và nghiên cứu, xã hội và công dân, văn hóa và nghệ thuật sâu, kinh tế và thị trường, pháp luật và chính sách, truyền thông và thông tin.", "Làm thi thử TOPIK II cấp 5 đủ 106 nhiệm vụ (nghe + viết + đọc)."] },
-  { goal: "Dùng tiếng Hàn chính xác và trôi chảy cho công việc chuyên môn và nghiên cứu, kể cả chủ đề chưa quen thuộc.", can: ["Nghe tranh luận chính sách môi trường, phỏng vấn về trí tuệ nhân tạo, bàn về giá nhà và lương, họp nhóm dự án nghiên cứu, bài nói về biến đổi khí hậu, an sinh xã hội, kinh tế số, di sản văn hóa.", "Đọc vì sao giá cả tăng, năng lượng tái tạo, già hóa dân số, tin giả và dư luận, giáo dục suốt đời, bảo vệ thông tin cá nhân, sức khỏe tinh thần của người trẻ, khởi nghiệp.", "Dùng 에도 불구하고 (mặc dù... vẫn...), 에 따르면 (theo như), 으로써 (bằng cách), 뿐만 아니라 (không những... mà còn...).", "Dùng từ vựng: nghiên cứu, chính sách và nhà nước, kinh tế vĩ mô, xã hội chuyên sâu, văn viết (từ đánh giá, từ nối), thành ngữ.", "Làm thi thử TOPIK II cấp 6 đủ 106 nhiệm vụ (nghe + viết + đọc)."] }
+  { goal: "Sống bằng tiếng Hàn không gặp trở ngại trong đời sống và bắt đầu nói về chủ đề xã hội quen thuộc.", can: ["Nghe đặt lịch hẹn với đồng nghiệp, xin nghỉ phép, chuẩn bị thuyết trình, tìm nhà thuê, thông báo công ty, phỏng vấn xin việc ngắn.", "Đọc đoạn chuẩn bị đi làm, kế hoạch cuối tuần, thông báo lớp học, bảo vệ môi trường ở trường học, chuẩn bị phỏng vấn xin việc.", "Dùng (으)려고 (định làm gì), (으)ㄴ/는데 (đưa nền, tương phản nhẹ), 아/어지다 (trở nên), (으)면서 (vừa... vừa...).", "Dùng từ vựng: đời sống hằng ngày, việc nhà, cảm xúc, ăn uống và nấu ăn, mua sắm, giao thông, công việc văn phòng, tìm việc.", "Làm thi thử TOPIK II cấp 3 đủ 104 nhiệm vụ (nghe + viết + đọc)."] },
+  { goal: "Hiểu tin tức và bài báo khá đơn giản, xử lý một số việc công sở, nói về chủ đề xã hội và trừu tượng.", can: ["Nghe tranh luận về tái chế và mạng xã hội, phỏng vấn làm việc từ xa, bản tin môi trường và công nghệ, bàn về giá nhà và du lịch bền vững.", "Đọc tin giả và cách kiểm chứng, làm việc từ xa, thành phố thông minh, thư gửi tòa soạn về môi trường, quan điểm về mạng xã hội.", "Dùng bị động -이/히/리/기-, sai khiến -게 하다, giả định -(으)면 và -(이)라면, trích dẫn gián tiếp -다고/-라고/-자고/-냐고.", "Dùng từ vựng: tin tức và báo chí, quan điểm và tranh luận, môi trường, công nghệ, xã hội hiện đại, thị trường việc làm, pháp luật và quyền công dân.", "Làm thi thử TOPIK II cấp 4 đủ 104 nhiệm vụ (nghe + viết + đọc)."] },
+  { goal: "Dùng tiếng Hàn cho công việc chuyên môn và học thuật ở mức khá: nói và viết về chủ đề ít quen thuộc trong chính trị, kinh tế, xã hội, văn hóa với độ chính xác tăng dần.", can: ["Nghe tranh luận học trực tuyến, phỏng vấn nghề nghiệp, thảo luận môi trường, bàn về giá cả và tiêu dùng, kế hoạch du học, diễn văn về giáo dục.", "Đọc thư viện thành phố, chợ truyền thống và siêu thị, một nhà nghiên cứu trẻ, lễ hội làng, công nghệ và đời sống.", "Dùng nhấn mạnh -(이)야말로 (chính là), đảo trật tự để nhấn mạnh, văn viết -기에 (vì... nên), liên kết luận điểm 한편 / 반면에 / 따라서 / 결론적으로.", "Dùng từ vựng: tư duy trừu tượng, học thuật và nghiên cứu, xã hội và công dân, văn hóa và nghệ thuật sâu, kinh tế và thị trường, pháp luật và chính sách, truyền thông và thông tin.", "Làm thi thử TOPIK II cấp 5 đủ 104 nhiệm vụ (nghe + viết + đọc)."] },
+  { goal: "Dùng tiếng Hàn chính xác và trôi chảy cho công việc chuyên môn và nghiên cứu, kể cả chủ đề chưa quen thuộc.", can: ["Nghe tranh luận chính sách môi trường, phỏng vấn về trí tuệ nhân tạo, bàn về giá nhà và lương, họp nhóm dự án nghiên cứu, bài nói về biến đổi khí hậu, an sinh xã hội, kinh tế số, di sản văn hóa.", "Đọc vì sao giá cả tăng, năng lượng tái tạo, già hóa dân số, tin giả và dư luận, giáo dục suốt đời, bảo vệ thông tin cá nhân, sức khỏe tinh thần của người trẻ, khởi nghiệp.", "Dùng 에도 불구하고 (mặc dù... vẫn...), 에 따르면 (theo như), 으로써 (bằng cách), 뿐만 아니라 (không những... mà còn...).", "Dùng từ vựng: nghiên cứu, chính sách và nhà nước, kinh tế vĩ mô, xã hội chuyên sâu, văn viết (từ đánh giá, từ nối), thành ngữ.", "Làm thi thử TOPIK II cấp 6 đủ 104 nhiệm vụ (nghe + viết + đọc)."] }
 ];
 function tcTpKindLabel(kind) {
   if (kind === "vocab") return "Từ vựng";
@@ -33158,10 +33238,10 @@ function tpStepMeta(id) {
   if (k === "b") { var sd = (typeof TP_SANDHI !== "undefined") ? TP_SANDHI[n] : null; return sd ? { kind: "sandhi", title: "Biến âm: " + sd.title, ref: n } : null; }
   if (k === "o") { var ro = (typeof TP_ROLE !== "undefined") ? TP_ROLE[n] : null; return ro ? { kind: "role", title: "Nhập vai: " + ro.title, ref: n } : null; } /* v266 W5 (TP-ROLE): buoc Nhap vai TOPIK o0-o31 (8 moi chang, ngang TC_ROLE) */
   if (id === "m0") return { kind: "mock", title: "Thi thử TOPIK I (70 câu · 100 phút)", ref: 0 }; /* v151 S14: ghi 100 phut len the (lay tu man chi tiet tpOpenMock) */
-  if (id === "m1") return { kind: "mock", title: "Thi thử TOPIK II — Cấp 3 (đủ 106 nhiệm vụ)", ref: 1 };
-  if (id === "m2") return { kind: "mock", title: "Thi thử TOPIK II — Cấp 4 (đủ 106 nhiệm vụ)", ref: 2 };
-  if (id === "m3") return { kind: "mock", title: "Thi thử TOPIK II — Cấp 5 (đủ 106 nhiệm vụ)", ref: 3 };
-  if (id === "m4") return { kind: "mock", title: "Thi thử TOPIK II — Cấp 6 (đủ 106 nhiệm vụ)", ref: 4 };
+  if (id === "m1") return { kind: "mock", title: "Thi thử TOPIK II — Cấp 3 (đủ 104 nhiệm vụ)", ref: 1 };
+  if (id === "m2") return { kind: "mock", title: "Thi thử TOPIK II — Cấp 4 (đủ 104 nhiệm vụ)", ref: 2 };
+  if (id === "m3") return { kind: "mock", title: "Thi thử TOPIK II — Cấp 5 (đủ 104 nhiệm vụ)", ref: 3 };
+  if (id === "m4") return { kind: "mock", title: "Thi thử TOPIK II — Cấp 6 (đủ 104 nhiệm vụ)", ref: 4 };
   return null;
 }
 function tpStagePct(i) {
@@ -33684,7 +33764,7 @@ function tpEst(lc, rc) {
 function tpOpenMock(back) {
   var app = document.getElementById("app"); if (!app) return;
   var skipBanner = tpSkipBanner("m0");
-  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ</p><h2>Thi thử TOPIK I</h2><p class="mut">70 câu: 30 câu Nghe + 40 câu Đọc, thời gian tham khảo 100 phút. Đây là bài tự soạn theo đúng tỉ lệ đề thi thật TOPIK I dạng giấy (70 câu, 100 phút). Cấp dưới đây chỉ là ước lượng nội bộ theo quy ước của web (tổng 200 điểm: từ 140 = cấp 2, 80–139 = cấp 1), không phải bảng quy đổi chính thức, nên cấp ước lượng càng mang tính tham khảo.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK I thi trên máy (IBT): 26 câu Nghe (30 phút) + 26 câu Đọc (40 phút), tổng 70 phút, thang điểm 400 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 400): cấp 1: 121–235, cấp 2: 236–400. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web hiện chỉ có thi thử dạng giấy; chưa có thi thử IBT đầy đủ.</p></details><div class="row"><button class="btn btn-primary" id="tpMockStart">Bắt đầu thi thử</button> <button class="btn" id="tpMock2Btn">Thi thử TOPIK II đủ 106 nhiệm vụ →</button></div><div id="tpMockBody"></div></section>';
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ</p><h2>Thi thử TOPIK I</h2><p class="mut">70 câu: 30 câu Nghe + 40 câu Đọc, thời gian tham khảo 100 phút. Đây là bài tự soạn theo đúng tỉ lệ đề thi thật TOPIK I dạng giấy (70 câu, 100 phút). Ngưỡng cấp theo bảng NIIED (tổng 200 điểm: từ 140 = cấp 2, 80–139 = cấp 1); điểm /200 trên đây tính mỗi câu bằng nhau (đề thật mỗi câu 2–3 điểm) nên cấp chỉ là ước lượng, càng mang tính tham khảo.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK I thi trên máy (IBT): 26 câu Nghe (30 phút) + 26 câu Đọc (40 phút), tổng 70 phút, thang điểm 400 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 400): cấp 1: 121–235, cấp 2: 236–400. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web hiện chỉ có thi thử dạng giấy; chưa có thi thử IBT đầy đủ.</p></details><div class="row"><button class="btn btn-primary" id="tpMockStart">Bắt đầu thi thử</button> <button class="btn" id="tpMock2Btn">Thi thử TOPIK II đủ 104 nhiệm vụ →</button></div><div id="tpMockBody"></div></section>';
   tpWireBack(back);
   var tpM2Btn = document.getElementById("tpMock2Btn"); if (tpM2Btn) tpM2Btn.onclick = function () { tpOpenMock2(back); };
   document.getElementById("tpMockStart").onclick = function () {
@@ -33717,7 +33797,7 @@ function tpOpenMock(back) {
       TP_MOCK_R.forEach(function (q, i) { if (answers["R" + i] === q.a) rc++; });
       var est = tpEst(lc, rc);
       tpNorm(); state.tpMockTests.push({ at: Date.now(), l: lc, r: rc, est: est.total, level: est.level, den: [30, 40], milestone: "tp-mock-I" }); saveState(); tpMarkDone("m0");
-      var rev = '<h3>Kết quả thi thử TOPIK I</h3><p>Nghe: ' + lc + '/' + TP_MOCK_L.length + ' · Đọc: ' + rc + '/' + TP_MOCK_R.length + ' · <b>Điểm ước lượng: ' + est.total + '/200 — ' + esc(est.level) + ' (tham khảo)</b> · CEFR: ' + ((tpCefrFromLevelStr(est.level) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p class="mut">Cấp này chỉ để tham khảo — bài tự soạn 70 câu đúng tỉ lệ thi thật (30 Nghe + 40 Đọc); ngưỡng 80/140 là quy ước nội bộ của web theo thang PBT /200, không phải bảng chính thức.</p>';
+      var rev = '<h3>Kết quả thi thử TOPIK I</h3><p>Nghe: ' + lc + '/' + TP_MOCK_L.length + ' · Đọc: ' + rc + '/' + TP_MOCK_R.length + ' · <b>Điểm ước lượng: ' + est.total + '/200 — ' + esc(est.level) + ' (tham khảo)</b> · CEFR: ' + ((tpCefrFromLevelStr(est.level) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p class="mut">Cấp này chỉ để tham khảo — bài tự soạn 70 câu đúng tỉ lệ thi thật (30 Nghe + 40 Đọc); ngưỡng 80/140 theo bảng NIIED (thang PBT /200). Lưu ý: mỗi câu tính bằng nhau; đề thật mỗi câu 2–3 điểm nên điểm ước lượng có thể lệch vài chục điểm.</p>';
       rev += '<h3>Xem lại từng câu</h3><p class="mut">Sửa thế này: câu nào chưa đúng thì xem lại lý thuyết của chặng đó rồi mở lại thi thử từ Thế giới cấp độ để làm lại.</p>';
       TP_MOCK_L.forEach(function (q, i) { rev += '<p><b>Nghe ' + (i + 1) + ':</b> ' + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["L" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
       TP_MOCK_R.forEach(function (q, i) { rev += '<p><b>Đọc ' + (i + 1) + ':</b> ' + (q.passage ? esc(q.passage) + '<br>' : '') + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["R" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
@@ -33753,7 +33833,7 @@ function tpLevelMin(total) {
 function tpOpenMock2(back, stepId) {
   var app = document.getElementById("app"); if (!app) return;
   var skipBanner = tpSkipBanner(stepId);
-  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ ĐỦ CÂU</p><h2>Thi thử TOPIK II đủ 106 nhiệm vụ</h2><p class="mut">106 nhiệm vụ: 50 câu Nghe + 52 câu Đọc + 4 nhiệm vụ Viết (điền câu kiểu 51, 52 + luận ngắn kiểu 53 + luận dài kiểu 54). Đề thi thật TOPIK II dạng giấy có 104 câu/nhiệm vụ, 300 điểm (Viết = 100 điểm) — bài này có 106 nhiệm vụ vì thêm 2 bài đọc biểu đồ/số liệu để luyện thêm dạng đồ thị, còn lại đủ số nhiệm vụ theo đề thật. Đề thật chia 2 buổi: buổi 1 Nghe + Viết 110 phút, nghỉ 30 phút, buổi 2 Đọc 70 phút — bài này cũng chia 2 đồng hồ như vậy (110 phút rồi 70 phút, không tính giờ nghỉ). Điểm Nghe + Đọc quy về /200 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên điểm tổng /300 và cấp vẫn là ước lượng có giới hạn, không mạo nhận là điểm chính thức. Bài thi thử này mở từ bước thi thử riêng của từng cấp 3–6 trên Thế giới cấp độ (mỗi cấp một bước riêng, chung ngân hàng 106 nhiệm vụ). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230 — nhưng bài này chỉ tính Nghe + Đọc /200 (Viết tự chấm, không cộng điểm), nên kết quả chỉ cho “cấp tối thiểu chắc chắn”, không phải cấp chính thức.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK II thi trên máy (IBT): 30 câu Nghe (35 phút) + 30 câu Đọc (40 phút) + 3 nhiệm vụ Viết (50 phút), tổng 125 phút, thang điểm 600 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe, phần Viết gõ bằng bàn phím tiếng Hàn; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 600): cấp 3: 191–290, cấp 4: 291–360, cấp 5: 361–430, cấp 6: 431–600. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web hiện chỉ có thi thử dạng giấy; chưa có thi thử IBT đầy đủ.</p></details><div class="row"><button class="btn btn-primary" id="tpMock2Start">Bắt đầu thi thử</button></div><div id="tpMock2Body"></div></section>';
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ ĐỦ CÂU</p><h2>Thi thử TOPIK II đủ 104 nhiệm vụ</h2><p class="mut">104 nhiệm vụ: 50 câu Nghe + 50 câu Đọc + 4 nhiệm vụ Viết (điền câu kiểu 51, 52 + luận ngắn kiểu 53 + luận dài kiểu 54). Đề thi thật TOPIK II dạng giấy có 104 câu/nhiệm vụ, 300 điểm (Viết = 100 điểm) — bài này đúng 104 nhiệm vụ như đề thật, trong đó Q9–12 phần Đọc có 1 đoạn trình bày bằng bảng số liệu thật (phương tiện đi làm theo năm), còn lại đủ số nhiệm vụ theo đề thật. Đề thật chia 2 buổi: buổi 1 Nghe + Viết 110 phút, nghỉ 30 phút, buổi 2 Đọc 70 phút — bài này cũng chia 2 đồng hồ như vậy (110 phút rồi 70 phút, không tính giờ nghỉ). Điểm Nghe + Đọc quy về /200 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên điểm tổng /300 và cấp vẫn là ước lượng có giới hạn, không mạo nhận là điểm chính thức. Bài thi thử này mở từ bước thi thử riêng của từng cấp 3–6 trên Thế giới cấp độ (mỗi cấp một bước riêng, chung ngân hàng 104 nhiệm vụ). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230 — nhưng bài này chỉ tính Nghe + Đọc /200 (Viết tự chấm, không cộng điểm), nên kết quả chỉ cho “cấp tối thiểu chắc chắn”, không phải cấp chính thức.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK II thi trên máy (IBT): 30 câu Nghe (35 phút) + 30 câu Đọc (40 phút) + 3 nhiệm vụ Viết (50 phút), tổng 125 phút, thang điểm 600 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe, phần Viết gõ bằng bàn phím tiếng Hàn; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 600): cấp 3: 191–290, cấp 4: 291–360, cấp 5: 361–430, cấp 6: 431–600. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web hiện chỉ có thi thử dạng giấy; chưa có thi thử IBT đầy đủ.</p></details><div class="row"><button class="btn btn-primary" id="tpMock2Start">Bắt đầu thi thử</button></div><div id="tpMock2Body"></div></section>';
   tpWireBack(back);
   document.getElementById("tpMock2Start").onclick = function () {
     var body = document.getElementById("tpMock2Body");
@@ -33797,7 +33877,7 @@ function tpOpenMock2(back, stepId) {
       TP_MOCK2_R.forEach(function (q, i) { if (answers["R" + i] === q.a) rc++; });
       var est = tpEst2(lc, rc);
       tpNorm(); state.tpMockTests.push({ at: Date.now(), l: lc, r: rc, est: est.total, level: "TOPIK II đủ câu — Nghe+Đọc tham khảo, Viết tự chấm", kind: "II", milestone: "tp-mock-II" }); if (stepId) tpMarkDone(stepId); saveState();
-      var rev = '<h3>Kết quả thi thử TOPIK II đủ câu</h3><p>Nghe: ' + lc + '/' + TP_MOCK2_L.length + ' · Đọc: ' + rc + '/' + TP_MOCK2_R.length + ' · <b>Điểm ước lượng Nghe + Đọc: ' + est.total + '/200 (tham khảo)</b> · CEFR: ' + ((tpCefrFromEst(est.total) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p><b>' + tpLevelMin(est.total) + '</b> <span class="mut">Công thức hiển thị: điểm Nghe + Đọc quy về /200, Viết tự chấm KHÔNG cộng vào; tổng thật = điểm này + điểm Viết (0–100). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230. Đây là ước lượng nội bộ, không phải kết quả chính thức.</span></p><p class="mut">Điểm này là ước lượng có giới hạn: đề thật TOPIK II tính trên tổng 300 điểm gồm Viết 100 điểm, còn bài này Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số. Phần Viết hãy tự chấm theo bảng tiêu chí ở trên.</p>';
+      var rev = '<h3>Kết quả thi thử TOPIK II đủ câu</h3><p>Nghe: ' + lc + '/' + TP_MOCK2_L.length + ' · Đọc: ' + rc + '/' + TP_MOCK2_R.length + ' · <b>Điểm ước lượng Nghe + Đọc: ' + est.total + '/200 (tham khảo)</b> · CEFR tối thiểu: ' + ((tpCefrFromEst(est.total) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p><b>' + tpLevelMin(est.total) + '</b> <span class="mut">Công thức hiển thị: điểm Nghe + Đọc quy về /200, Viết tự chấm KHÔNG cộng vào; tổng thật = điểm này + điểm Viết (0–100). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230. Đây là ước lượng nội bộ, không phải kết quả chính thức.</span></p><p class="mut">Điểm này là ước lượng có giới hạn: đề thật TOPIK II tính trên tổng 300 điểm gồm Viết 100 điểm, còn bài này Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số. Phần Viết hãy tự chấm theo bảng tiêu chí ở trên. Lưu ý: mỗi câu Nghe/Đọc tính bằng nhau; đề thật mỗi câu 2–3 điểm nên điểm ước lượng có thể lệch vài chục điểm.</p>';
       rev += '<h3>Xem lại từng câu trắc nghiệm</h3><p class="mut">Sửa thế này: câu nào chưa đúng thì xem lại lý thuyết của chặng đó rồi mở lại thi thử từ Thế giới cấp độ để làm lại.</p>';
       TP_MOCK2_L.forEach(function (q, i) { rev += '<p><b>Nghe ' + (i + 1) + ':</b> ' + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["L" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
       TP_MOCK2_R.forEach(function (q, i) { rev += '<p><b>Đọc ' + (i + 1) + ':</b> ' + (q.passage ? esc(q.passage) + '<br>' : '') + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["R" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
