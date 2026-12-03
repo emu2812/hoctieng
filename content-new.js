@@ -95046,6 +95046,888 @@ var ZH_MOCK_LISTEN = [ {
   ]
  }
 ];
+// v277: doan Doc thi thu HSK mock-only (khong dung lai doan luyen tap) — 42 doan/210 cau, HSK1-6 (4/5/6/8/9/10); moi muc 5 cau, hskPart tuong minh; xem zhMockBuild + nhan o man thi thu.
+var ZH_MOCK_READ = [
+{ id: "zh-mock-r1-01", stage: 1, title: "Bạn mới của tôi", topic: "Bạn bè", hskPart: 1,
+  text: "小红是我的新朋友。她今年十五岁。她是越南人，在河内学习汉语。她每天早上七点去学校，下午五点回家。她很喜欢汉语，也喜欢看电视。",
+  pinyin: "Xiǎo Hóng shì wǒ de xīn péngyou. Tā jīnnián shíwǔ suì. Tā shì Yuènán rén, zài Hénèi xuéxí Hànyǔ. Tā měitiān zǎoshang qī diǎn qù xuéxiào, xiàwǔ wǔ diǎn huí jiā. Tā hěn xǐhuan Hànyǔ, yě xǐhuan kàn diànshì.",
+  vi: "Tiểu Hồng là bạn mới của tôi. Bạn ấy năm nay mười lăm tuổi. Bạn ấy là người Việt Nam, học tiếng Trung ở Hà Nội. Mỗi ngày bạn ấy đến trường lúc 7 giờ sáng, 5 giờ chiều về nhà. Bạn ấy rất thích tiếng Trung, cũng thích xem tivi.",
+  note: "Dạng HSK1 Đọc Phần 1 — xem tranh, đọc cụm từ, chọn đúng/sai (đề thật: 5 câu); dạng chuyển thể (đáp án chữ thay tranh). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "Theo bài, câu nào đúng?", o: ["小红今年十五岁。", "小红今年二十岁。", "小红今年十二岁。", "小红今年十八岁。"], a: 0, why: "今年十五岁: năm nay mười lăm tuổi." },
+   { q: "Theo bài, câu nào đúng?", o: ["小红是老师。", "小红是越南人。", "小红是中国人。", "小红是韩国人。"], a: 1, why: "她是越南人: bạn ấy là người Việt Nam." },
+   { q: "Theo bài, câu nào đúng?", o: ["小红在北京学习汉语。", "小红在上海学习汉语。", "小红在河内学习汉语。", "小红在家里学习汉语。"], a: 2, why: "在河内学习汉语: học tiếng Trung ở Hà Nội." },
+   { q: "Theo bài, câu nào đúng?", o: ["小红下午四点回家。", "小红下午六点回家。", "小红晚上七点回家。", "小红下午五点回家。"], a: 3, why: "下午五点回家: 5 giờ chiều về nhà." },
+   { q: "Theo bài, câu nào đúng?", o: ["小红喜欢汉语，也喜欢看电视。", "小红不喜欢汉语，只喜欢看电视。", "小红只喜欢汉语，不喜欢看电视。", "小红不喜欢汉语，也不喜欢看电视。"], a: 0, why: "她很喜欢汉语，也喜欢看电视: bạn ấy rất thích tiếng Trung, cũng thích xem tivi." }
+  ] },
+{ id: "zh-mock-r1-02", stage: 1, title: "Đi cửa hàng mua đồ", topic: "Mua sắm", hskPart: 2,
+  text: "今天是星期六，天气很好。小明和妈妈去商店买东西。商店里有很多东西：衣服、书和水果。小明买了一件新衣服，妈妈买了三本书。他们都很高兴。",
+  pinyin: "Jīntiān shì xīngqīliù, tiānqì hěn hǎo. Xiǎo Míng hé māma qù shāngdiàn mǎi dōngxi. Shāngdiàn lǐ yǒu hěn duō dōngxi: yīfu, shū hé shuǐguǒ. Xiǎo Míng mǎi le yī jiàn xīn yīfu, māma mǎi le sān běn shū. Tāmen dōu hěn gāoxìng.",
+  vi: "Hôm nay là thứ bảy, thời tiết rất đẹp. Tiểu Minh và mẹ đi cửa hàng mua đồ. Trong cửa hàng có rất nhiều đồ: quần áo, sách và hoa quả. Tiểu Minh mua một chiếc áo mới, mẹ mua ba quyển sách. Cả hai đều rất vui.",
+  note: "Dạng HSK1 Đọc Phần 2 — xem tranh, đọc câu, chọn tranh đúng (đề thật: 5 câu); dạng chuyển thể (đáp án chữ thay tranh). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "Câu “今天是星期六，天气很好。” có nghĩa là gì?", o: ["Hôm nay là thứ bảy, thời tiết rất đẹp.", "Hôm nay là chủ nhật, thời tiết rất đẹp.", "Hôm nay là thứ bảy, trời đang mưa.", "Hôm nay là thứ sáu, thời tiết rất đẹp."], a: 0, why: "今天是星期六，天气很好: hôm nay là thứ bảy, thời tiết rất đẹp." },
+   { q: "Câu “小明和妈妈去商店买东西。” có nghĩa là gì?", o: ["Tiểu Minh và bố đi cửa hàng mua đồ.", "Tiểu Minh và mẹ đi cửa hàng mua đồ.", "Tiểu Minh và mẹ đi trường học.", "Tiểu Minh một mình đi cửa hàng mua đồ."], a: 1, why: "小明和妈妈去商店买东西: Tiểu Minh và mẹ đi cửa hàng mua đồ." },
+   { q: "Câu “商店里有很多东西：衣服、书和水果。” có nghĩa là gì?", o: ["Trong trường học có rất nhiều đồ: quần áo, sách và hoa quả.", "Trong cửa hàng có ít đồ: quần áo, sách và hoa quả.", "Trong cửa hàng có rất nhiều đồ: quần áo, sách và hoa quả.", "Trong cửa hàng chỉ có quần áo và sách."], a: 2, why: "商店里有很多东西：衣服、书和水果: trong cửa hàng có rất nhiều đồ: quần áo, sách và hoa quả." },
+   { q: "Câu “小明买了一件新衣服，妈妈买了三本书。” có nghĩa là gì?", o: ["Tiểu Minh mua ba chiếc áo mới, mẹ mua một quyển sách.", "Tiểu Minh mua một chiếc áo cũ, mẹ mua ba quyển sách.", "Mẹ mua một chiếc áo mới, Tiểu Minh mua ba quyển sách.", "Tiểu Minh mua một chiếc áo mới, mẹ mua ba quyển sách."], a: 3, why: "小明买了一件新衣服，妈妈买了三本书: Tiểu Minh mua một chiếc áo mới, mẹ mua ba quyển sách." },
+   { q: "Câu “他们都很高兴。” có nghĩa là gì?", o: ["Chỉ Tiểu Minh rất vui.", "Cả hai đều rất mệt.", "Cả hai đều rất vui.", "Cả hai đều không vui."], a: 2, why: "他们都很高兴: cả hai đều rất vui." }
+  ] },
+{ id: "zh-mock-r1-03", stage: 1, title: "Buổi trưa ăn gì?", topic: "Ăn uống", hskPart: 3,
+  text: "A：中午你吃什么？B：我吃米饭和苹果。你呢？A：我吃面包。你喝什么？B：我喝水。你呢？A：我喝牛奶。你几点回家？B：我下午五点回家。你呢？A：我下午四点回家。明天你去学校吗？B：我去学校。你呢？A：我也去学校。你几点去学校？B：我早上七点去学校。",
+  pinyin: "A: Zhōngwǔ nǐ chī shénme? B: Wǒ chī mǐfàn hé píngguǒ. Nǐ ne? A: Wǒ chī miànbāo. Nǐ hē shénme? B: Wǒ hē shuǐ. Nǐ ne? A: Wǒ hē niúnǎi. Nǐ jǐ diǎn huí jiā? B: Wǒ xiàwǔ wǔ diǎn huí jiā. Nǐ ne? A: Wǒ xiàwǔ sì diǎn huí jiā. Míngtiān nǐ qù xuéxiào ma? B: Wǒ qù xuéxiào. Nǐ ne? A: Wǒ yě qù xuéxiào. Nǐ jǐ diǎn qù xuéxiào? B: Wǒ zǎoshang qī diǎn qù xuéxiào.",
+  vi: "A: Buổi trưa bạn ăn gì? B: Tôi ăn cơm và táo. Còn bạn? A: Tôi ăn bánh mì. Bạn uống gì? B: Tôi uống nước. Còn bạn? A: Tôi uống sữa. Bạn về nhà lúc mấy giờ? B: Tôi về nhà lúc 5 giờ chiều. Còn bạn? A: Tôi về nhà lúc 4 giờ chiều. Ngày mai bạn có đi học không? B: Tôi đi học. Còn bạn? A: Tôi cũng đi học. Bạn đến trường lúc mấy giờ? B: Tôi đến trường lúc 7 giờ sáng.",
+  note: "Dạng HSK1 Đọc Phần 3 — nối câu hỏi với câu trả lời (đề thật: 5 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "A问：“中午你吃什么？” B应该说什么?", o: ["我吃米饭和苹果。", "我喝水。", "我下午五点回家。", "我去学校。"], a: 0, why: "B回答: 我吃米饭和苹果 — tôi ăn cơm và táo." },
+   { q: "A问：“你喝什么？” B应该说什么?", o: ["我吃面包。", "我喝水。", "我下午五点回家。", "我去学校。"], a: 1, why: "B回答: 我喝水 — tôi uống nước." },
+   { q: "A问：“你几点回家？” B应该说什么?", o: ["我喝牛奶。", "我吃米饭和苹果。", "我下午五点回家。", "我也去学校。"], a: 2, why: "B回答: 我下午五点回家 — tôi về nhà lúc 5 giờ chiều." },
+   { q: "A问：“明天你去学校吗？” B应该说什么?", o: ["我喝水。", "我吃面包。", "我下午四点回家。", "我去学校。"], a: 3, why: "B回答: 我去学校 — tôi đi học." },
+   { q: "A问：“你几点去学校？” B应该说什么?", o: ["我早上七点去学校。", "我下午五点回家。", "我吃面包。", "我喝水。"], a: 0, why: "B回答: 我早上七点去学校 — tôi đến trường lúc 7 giờ sáng." }
+  ] },
+{ id: "zh-mock-r1-04", stage: 1, title: "Điền từ: Buổi tối ở nhà", topic: "Sinh hoạt hằng ngày", hskPart: 4,
+  text: "晚上七点，妈妈回家了。她做饭，我做作业。八点，我们一起吃饭。饭很好吃。然后，我和妈妈看电视。十点，我睡觉了。",
+  pinyin: "Wǎnshang qī diǎn, māma huí jiā le. Tā zuò fàn, wǒ zuò zuòyè. Bā diǎn, wǒmen yīqǐ chī fàn. Fàn hěn hǎochī. Ránhòu, wǒ hé māma kàn diànshì. Shí diǎn, wǒ shuì jiào le.",
+  vi: "7 giờ tối, mẹ về nhà. Mẹ nấu cơm, tôi làm bài tập. 8 giờ, chúng tôi cùng ăn cơm. Cơm rất ngon. Sau đó, tôi và mẹ xem tivi. 10 giờ, tôi đi ngủ.",
+  note: "Dạng HSK1 Đọc Phần 4 — đọc câu có chỗ trống, điền từ đúng (đề thật: 5 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "晚上七点，妈妈___了。", o: ["回家", "睡觉", "吃饭", "上学"], a: 0, why: "回家: về nhà — bài viết: 晚上七点，妈妈回家了。" },
+   { q: "她做饭，我做___。", o: ["作业", "饭", "衣服", "书"], a: 0, why: "做作业: làm bài tập — bài viết: 她做饭，我做作业。" },
+   { q: "八点，我们一起___。", o: ["吃饭", "睡觉", "回家", "学习"], a: 0, why: "一起吃饭: cùng ăn cơm — bài viết: 八点，我们一起吃饭。" },
+   { q: "然后，我和妈妈看___。", o: ["电视", "书", "衣服", "水果"], a: 0, why: "看电视: xem tivi — bài viết: 然后，我和妈妈看电视。" },
+   { q: "十点，我___了。", o: ["睡觉", "起床", "吃饭", "回家"], a: 0, why: "睡觉: đi ngủ — bài viết: 十点，我睡觉了。" }
+  ] },
+{ id: "zh-mock-r2-01", stage: 2, title: "Ngày mưa đi học", topic: "Thời tiết", hskPart: 1,
+  text: "今天早上，下雨了。天气很冷，小明穿了一件新衣服。他没有走路去学校，他坐公共汽车去学校。公共汽车上人很多，小明站了很长时间。到了学校，他没有迟到，他很高兴。",
+  pinyin: "Jīntiān zǎoshang, xià yǔ le. Tiānqì hěn lěng, Xiǎo Míng chuān le yī jiàn xīn yīfu. Tā méiyǒu zǒulù qù xuéxiào, tā zuò gōnggòng qìchē qù xuéxiào. Gōnggòng qìchē shàng rén hěn duō, Xiǎo Míng zhàn le hěn cháng shíjiān. Dào le xuéxiào, tā méiyǒu chídào, tā hěn gāoxìng.",
+  vi: "Sáng nay trời mưa. Thời tiết rất lạnh, Tiểu Minh mặc một chiếc áo mới. Cậu ấy không đi bộ đến trường mà đi xe buýt đến trường. Trên xe buýt rất đông người, Tiểu Minh đứng rất lâu. Đến trường, cậu ấy không muộn học, cậu ấy rất vui.",
+  note: "Dạng HSK2 Đọc Phần 1 — đọc câu, xem tranh, chọn tranh đúng (đề thật: 5 câu); dạng chuyển thể (đáp án chữ thay tranh). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "Câu “今天早上，下雨了。” có nghĩa là gì?", o: ["Sáng nay trời mưa.", "Sáng nay trời nắng.", "Tối nay trời mưa.", "Hôm qua trời mưa."], a: 0, why: "今天早上，下雨了: sáng nay trời mưa." },
+   { q: "Câu “天气很冷，小明穿了一件新衣服。” có nghĩa là gì?", o: ["Thời tiết rất nóng, Tiểu Minh mặc một chiếc áo mới.", "Thời tiết rất lạnh, Tiểu Minh mặc một chiếc áo mới.", "Thời tiết rất lạnh, Tiểu Minh mặc một chiếc áo cũ.", "Thời tiết rất lạnh, mẹ Tiểu Minh mặc một chiếc áo mới."], a: 1, why: "天气很冷，小明穿了一件新衣服: thời tiết rất lạnh, Tiểu Minh mặc một chiếc áo mới." },
+   { q: "Câu “他没有走路去学校，他坐公共汽车去学校。” có nghĩa là gì?", o: ["Cậu ấy đi bộ đến trường, không đi xe buýt.", "Cậu ấy đạp xe đến trường.", "Cậu ấy không đi bộ đến trường mà đi xe buýt đến trường.", "Cậu ấy lái xe đến trường."], a: 2, why: "他没有走路去学校，他坐公共汽车去学校: cậu ấy không đi bộ đến trường mà đi xe buýt đến trường." },
+   { q: "Câu “公共汽车上人很多，小明站了很长时间。” có nghĩa là gì?", o: ["Trên xe buýt ít người, Tiểu Minh ngồi rất lâu.", "Trên xe buýt rất đông người, Tiểu Minh đứng rất lâu.", "Trên xe buýt rất đông người, Tiểu Minh ngồi rất lâu.", "Trên xe buýt ít người, Tiểu Minh đứng một lúc ngắn."], a: 1, why: "公共汽车上人很多，小明站了很长时间: trên xe buýt rất đông người, Tiểu Minh đứng rất lâu." },
+   { q: "Câu “到了学校，他没有迟到，他很高兴。” có nghĩa là gì?", o: ["Đến trường, cậu ấy muộn học, cậu ấy rất vui.", "Đến trường, cậu ấy không muộn học, cậu ấy không vui.", "Đến trường, cậu ấy không muộn học, cậu ấy rất vui.", "Cậu ấy không đến trường, cậu ấy rất vui."], a: 2, why: "到了学校，他没有迟到，他很高兴: đến trường, cậu ấy không muộn học, cậu ấy rất vui." }
+  ] },
+{ id: "zh-mock-r2-02", stage: 2, title: "Điền từ: Tiểu Hồng bị ốm", topic: "Sức khỏe", hskPart: 2,
+  text: "昨天，小红生病了。她觉得很不舒服。妈妈带她去医院看医生。医生说：你要多喝水，多休息，还要吃药。小红吃了药，睡得很好。今天早上，她觉得好多了。她说：谢谢妈妈，我明天可以去学校了。",
+  pinyin: "Zuótiān, Xiǎo Hóng shēngbìng le. Tā juéde hěn bù shūfu. Māma dài tā qù yīyuàn kàn yīshēng. Yīshēng shuō: Nǐ yào duō hē shuǐ, duō xiūxi, hái yào chī yào. Xiǎo Hóng chī le yào, shuì de hěn hǎo. Jīntiān zǎoshang, tā juéde hǎo duō le. Tā shuō: Xièxie māma, wǒ míngtiān kěyǐ qù xuéxiào le.",
+  vi: "Hôm qua, Tiểu Hồng bị ốm. Bạn ấy thấy rất khó chịu. Mẹ đưa bạn ấy đến bệnh viện khám bác sĩ. Bác sĩ nói: Cháu phải uống nhiều nước, nghỉ ngơi nhiều, còn phải uống thuốc. Tiểu Hồng uống thuốc, ngủ rất ngon. Sáng nay, bạn ấy thấy đỡ hơn nhiều. Bạn ấy nói: Cảm ơn mẹ, ngày mai con có thể đi học rồi.",
+  note: "Dạng HSK2 Đọc Phần 2 — đọc câu có chỗ trống, điền từ đúng (đề thật: 5 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "昨天，小红___了。", o: ["生病", "唱歌", "学习", "工作"], a: 0, why: "生病: bị ốm — bài viết: 昨天，小红生病了。" },
+   { q: "妈妈带她去___看医生。", o: ["医院", "学校", "商店", "公园"], a: 0, why: "医院: bệnh viện — bài viết: 妈妈带她去医院看医生。" },
+   { q: "医生说：你要多喝水，多___，还要吃药。", o: ["休息", "工作", "学习", "跑步"], a: 0, why: "多休息: nghỉ ngơi nhiều — bài viết: 你要多喝水，多休息，还要吃药。" },
+   { q: "小红吃了药，睡得___。", o: ["很好", "不好", "很早", "很晚"], a: 0, why: "睡得很好: ngủ rất ngon — bài viết: 小红吃了药，睡得很好。" },
+   { q: "今天早上，她觉得___多了。", o: ["好", "坏", "累", "忙"], a: 0, why: "觉得好多了: thấy đỡ hơn nhiều — bài viết: 今天早上，她觉得好多了。" }
+  ] },
+{ id: "zh-mock-r2-03", stage: 2, title: "Hẹn nhau đi thư viện", topic: "Học tập", hskPart: 3,
+  text: "A：星期六你去哪儿？B：我去图书馆看书。你呢？A：我也去图书馆。你几点去？B：我早上九点去。你呢？A：我早上八点去。你看什么书？B：我看中文书。你呢？A：我看英文书。我们一起去，好吗？B：好！星期六早上八点，我们在哪里见？A：我们在学校门口见。",
+  pinyin: "A: Xīngqīliù nǐ qù nǎr? B: Wǒ qù túshūguǎn kàn shū. Nǐ ne? A: Wǒ yě qù túshūguǎn. Nǐ jǐ diǎn qù? B: Wǒ zǎoshang jiǔ diǎn qù. Nǐ ne? A: Wǒ zǎoshang bā diǎn qù. Nǐ kàn shénme shū? B: Wǒ kàn Zhōngwén shū. Nǐ ne? A: Wǒ kàn Yīngwén shū. Wǒmen yīqǐ qù, hǎo ma? B: Hǎo! Xīngqīliù zǎoshang bā diǎn, wǒmen zài nǎlǐ jiàn? A: Wǒmen zài xuéxiào ménkǒu jiàn.",
+  vi: "A: Thứ bảy bạn đi đâu? B: Tôi đi thư viện đọc sách. Còn bạn? A: Tôi cũng đi thư viện. Bạn đi lúc mấy giờ? B: Tôi đi lúc 9 giờ sáng. Còn bạn? A: Tôi đi lúc 8 giờ sáng. Bạn đọc sách gì? B: Tôi đọc sách tiếng Trung. Còn bạn? A: Tôi đọc sách tiếng Anh. Chúng ta cùng đi nhé? B: Được! Sáng thứ bảy lúc 8 giờ, chúng ta gặp nhau ở đâu? A: Chúng ta gặp nhau ở cổng trường.",
+  note: "Dạng HSK2 Đọc Phần 3 — nối câu hỏi với câu trả lời (đề thật: 5 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "A问：“星期六你去哪儿？” B应该说什么?", o: ["我去商店买东西。", "我去图书馆看书。", "我去医院看朋友。", "我在家里睡觉。"], a: 1, why: "B回答: 我去图书馆看书 — tôi đi thư viện đọc sách." },
+   { q: "A问：“你几点去？” B应该说什么?", o: ["我早上九点去。", "我下午三点去。", "我晚上七点去。", "我中午十二点去。"], a: 0, why: "B回答: 我早上九点去 — tôi đi lúc 9 giờ sáng." },
+   { q: "A问：“你看什么书？” B应该说什么?", o: ["我看英文书。", "我看中文书。", "我看数学书。", "我不看书。"], a: 1, why: "B回答: 我看中文书 — tôi đọc sách tiếng Trung." },
+   { q: "A问：“我们一起去，好吗？” B应该说什么?", o: ["不好，我不去。", "好！", "不，我在家里。", "明天吧。"], a: 1, why: "B回答: 好！— được!" },
+   { q: "B问：“星期六早上八点，我们在哪里见？” A应该说什么?", o: ["我们在学校门口见。", "我们在图书馆里见。", "我们在商店门口见。", "我们在家里见。"], a: 0, why: "A回答: 我们在学校门口见 — chúng ta gặp nhau ở cổng trường." }
+  ] },
+{ id: "zh-mock-r2-04", stage: 2, title: "Chủ nhật ở công viên", topic: "Cuối tuần", hskPart: 4,
+  text: "星期天早上，天气很好。小明和爸爸去公园。公园里有很多人。有的跑步，有的看书，有的小朋友在玩游戏。小明看见一个小男孩，他跑得很快。小明也想跑步，爸爸说：好啊，我们一起跑。到了中午，他们回家吃饭。小明说：今天我很高兴，下个星期天我还想去公园。",
+  pinyin: "Xīngqītiān zǎoshang, tiānqì hěn hǎo. Xiǎo Míng hé bàba qù gōngyuàn. Gōngyuàn lǐ yǒu hěn duō rén. Yǒu de pǎobù, yǒu de kàn shū, yǒu de xiǎo péngyou zài wán yóuxì. Xiǎo Míng kànjiàn yī gè xiǎo nánhái, tā pǎo de hěn kuài. Xiǎo Míng yě xiǎng pǎobù, bàba shuō: Hǎo a, wǒmen yīqǐ pǎo. Dào le zhōngwǔ, tāmen huí jiā chī fàn. Xiǎo Míng shuō: Jīntiān wǒ hěn gāoxìng, xià gè xīngqītiān wǒ hái xiǎng qù gōngyuàn.",
+  vi: "Sáng chủ nhật, thời tiết rất đẹp. Tiểu Minh và bố đi công viên. Trong công viên có rất nhiều người. Có người chạy bộ, có người đọc sách, có bạn nhỏ đang chơi trò chơi. Tiểu Minh thấy một cậu bé chạy rất nhanh. Tiểu Minh cũng muốn chạy bộ, bố nói: Được thôi, chúng ta cùng chạy. Đến trưa, họ về nhà ăn cơm. Tiểu Minh nói: Hôm nay con rất vui, chủ nhật tuần sau con còn muốn đi công viên nữa.",
+  note: "Dạng HSK2 Đọc Phần 4 — đọc đoạn văn, trả lời câu hỏi (đề thật: 10 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "星期天早上天气怎么样?", o: ["很好。", "很冷。", "下雨。", "很热。"], a: 0, why: "天气很好: thời tiết rất đẹp — bài viết: 星期天早上，天气很好。" },
+   { q: "公园里的人在做什么?", o: ["有的跑步，有的看书，有的小朋友在玩游戏。", "都在睡觉。", "都在吃饭。", "都在工作。"], a: 0, why: "有的跑步，有的看书，有的小朋友在玩游戏: có người chạy bộ, có người đọc sách, có bạn nhỏ đang chơi trò chơi." },
+   { q: "小男孩跑得怎么样?", o: ["跑得很慢。", "跑得很快。", "跑得很累。", "他不跑步。"], a: 1, why: "他跑得很快: cậu bé chạy rất nhanh." },
+   { q: "中午他们做什么?", o: ["回家吃饭。", "去商店买东西。", "去学校上课。", "在公园睡觉。"], a: 0, why: "到了中午，他们回家吃饭: đến trưa, họ về nhà ăn cơm." },
+   { q: "小明下个星期天还想做什么?", o: ["去公园。", "去商店。", "去学校。", "去海边游泳。"], a: 0, why: "下个星期天我还想去公园: chủ nhật tuần sau con còn muốn đi công viên nữa." }
+  ] },
+{ id: "zh-mock-r2-05", stage: 2, title: "Mẹ dạy nấu cơm", topic: "Gia đình", hskPart: 4,
+  text: "星期六下午，妈妈教小红做饭。妈妈说：先洗菜，再做饭。小红洗了菜，妈妈做了米饭和两个菜。小红吃了自己做的饭，她觉得很好吃。妈妈说：你做得很好，下个星期六我们再一起做饭。",
+  pinyin: "Xīngqīliù xiàwǔ, māma jiāo Xiǎo Hóng zuò fàn. Māma shuō: Xiān xǐ cài, zài zuò fàn. Xiǎo Hóng xǐ le cài, māma zuò le mǐfàn hé liǎng gè cài. Xiǎo Hóng chī le zìjǐ zuò de fàn, tā juéde hěn hǎochī. Māma shuō: Nǐ zuò de hěn hǎo, xià gè xīngqīliù wǒmen zài yīqǐ zuò fàn.",
+  vi: "Chiều thứ bảy, mẹ dạy Tiểu Hồng nấu cơm. Mẹ nói: Rửa rau trước, rồi mới nấu cơm. Tiểu Hồng rửa rau, mẹ nấu cơm và hai món ăn. Tiểu Hồng ăn cơm do chính mình nấu, bạn ấy thấy rất ngon. Mẹ nói: Con nấu rất ngon, thứ bảy tuần sau chúng ta lại cùng nấu cơm nhé.",
+  note: "Dạng HSK2 Đọc Phần 4 — đọc đoạn văn, trả lời câu hỏi (đề thật: 10 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "星期六下午妈妈教小红做什么?", o: ["教她做饭。", "教她唱歌。", "教她画画。", "教她游泳。"], a: 0, why: "妈妈教小红做饭: mẹ dạy Tiểu Hồng nấu cơm." },
+   { q: "妈妈说先做什么?", o: ["先洗菜。", "先吃饭。", "先睡觉。", "先买菜。"], a: 0, why: "先洗菜，再做饭: rửa rau trước, rồi mới nấu cơm." },
+   { q: "妈妈做了什么?", o: ["米饭和两个菜。", "三个菜。", "只有米饭。", "只有两个菜。"], a: 0, why: "妈妈做了米饭和两个菜: mẹ nấu cơm và hai món ăn." },
+   { q: "小红觉得自己做的饭怎么样?", o: ["很好吃。", "不好吃。", "很贵。", "很咸。"], a: 0, why: "她觉得很好吃: bạn ấy thấy rất ngon." },
+   { q: "下个星期六她们要做什么?", o: ["再一起做饭。", "一起去公园。", "一起去商店。", "一起去学校。"], a: 0, why: "下个星期六我们再一起做饭: thứ bảy tuần sau chúng ta lại cùng nấu cơm." }
+  ] },
+{ id: "zh-mock-r3-01", stage: 3, title: "Tháng sau đi du lịch", topic: "Du lịch", hskPart: 1,
+  text: "A：下个月我们去旅行，好吗？B：好啊！我们去哪儿旅行？A：我们去北京旅行。你想去吗？B：我想去。我们怎么去？A：我们坐飞机去。你买飞机票了吗？B：我还没有买。你呢？A：我也没有买。我们明天一起去买飞机票，好吗？B：好！明天早上九点，我在你家等你。",
+  pinyin: "A: Xià gè yuè wǒmen qù lǚxíng, hǎo ma? B: Hǎo a! Wǒmen qù nǎr lǚxíng? A: Wǒmen qù Běijīng lǚxíng. Nǐ xiǎng qù ma? B: Wǒ xiǎng qù. Wǒmen zěnme qù? A: Wǒmen zuò fēijī qù. Nǐ mǎi fēijīpiào le ma? B: Wǒ hái méiyǒu mǎi. Nǐ ne? A: Wǒ yě méiyǒu mǎi. Wǒmen míngtiān yīqǐ qù mǎi fēijīpiào, hǎo ma? B: Hǎo! Míngtiān zǎoshang jiǔ diǎn, wǒ zài nǐ jiā děng nǐ.",
+  vi: "A: Tháng sau chúng ta đi du lịch nhé? B: Được thôi! Chúng ta đi du lịch ở đâu? A: Chúng ta đi du lịch Bắc Kinh. Bạn có muốn đi không? B: Tôi muốn đi. Chúng ta đi bằng gì? A: Chúng ta đi bằng máy bay. Bạn đã mua vé máy bay chưa? B: Tôi chưa mua. Còn bạn? A: Tôi cũng chưa mua. Ngày mai chúng ta cùng đi mua vé máy bay nhé? B: Được! Sáng mai lúc 9 giờ, tôi đợi bạn ở nhà bạn.",
+  note: "Dạng HSK3 Đọc Phần 1 — nối câu thành cặp hỏi–đáp (đề thật: 10 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "A问：“下个月我们去旅行，好吗？” B应该说什么?", o: ["好啊！", "不好，我不去。", "我不喜欢旅行。", "我很忙。"], a: 0, why: "B回答: 好啊！— được thôi!" },
+   { q: "B问：“我们去哪儿旅行？” A应该说什么?", o: ["我们去上海旅行。", "我们去北京旅行。", "我们去河内旅行。", "我们不去旅行。"], a: 1, why: "A回答: 我们去北京旅行 — chúng ta đi du lịch Bắc Kinh." },
+   { q: "B问：“我们怎么去？” A应该说什么?", o: ["我们坐火车去。", "我们坐飞机去。", "我们走路去。", "我们骑车去。"], a: 1, why: "A回答: 我们坐飞机去 — chúng ta đi bằng máy bay." },
+   { q: "A问：“你买飞机票了吗？” B应该说什么?", o: ["我买了。", "我还没有买。", "我不想去。", "我没有钱。"], a: 1, why: "B回答: 我还没有买 — tôi chưa mua." },
+   { q: "A问：“我们明天一起去买飞机票，好吗？” B应该说什么?", o: ["好！明天早上九点，我在你家等你。", "不好，我明天很忙。", "好！明天晚上九点，我在你家等你。", "不好，我已经买了。"], a: 0, why: "B回答: 好！明天早上九点，我在你家等你 — được! Sáng mai lúc 9 giờ, tôi đợi bạn ở nhà bạn." }
+  ] },
+{ id: "zh-mock-r3-02", stage: 3, title: "Học tiếng Trung bao lâu rồi?", topic: "Học tập", hskPart: 1,
+  text: "A：你学习汉语多长时间了？B：我学习汉语两年了。你呢？A：我学习一年了。你觉得汉语难吗？B：我觉得听力很难，写字也很难。你每天练习多长时间？A：我每天练习一个半小时。你呢？B：我每天练习一个小时。我们一起练习，好吗？A：好啊！我们每天晚上七点一起练习说话。B：好！明天晚上七点见。",
+  pinyin: "A: Nǐ xuéxí Hànyǔ duō cháng shíjiān le? B: Wǒ xuéxí Hànyǔ liǎng nián le. Nǐ ne? A: Wǒ xuéxí yī nián le. Nǐ juéde Hànyǔ nán ma? B: Wǒ juéde tīnglì hěn nán, xiězì yě hěn nán. Nǐ měitiān liànxí duō cháng shíjiān? A: Wǒ měitiān liànxí yī gè bàn xiǎoshí. Nǐ ne? B: Wǒ měitiān liànxí yī gè xiǎoshí. Wǒmen yīqǐ liànxí, hǎo ma? A: Hǎo a! Wǒmen měitiān wǎnshang qī diǎn yīqǐ liànxí shuōhuà. B: Hǎo! Míngtiān wǎnshang qī diǎn jiàn.",
+  vi: "A: Bạn học tiếng Trung bao lâu rồi? B: Tôi học tiếng Trung hai năm rồi. Còn bạn? A: Tôi học một năm rồi. Bạn thấy tiếng Trung có khó không? B: Tôi thấy nghe rất khó, viết chữ cũng rất khó. Mỗi ngày bạn luyện bao lâu? A: Mỗi ngày tôi luyện một tiếng rưỡi. Còn bạn? B: Mỗi ngày tôi luyện một giờ. Chúng ta cùng luyện nhé? A: Được thôi! Mỗi tối lúc 7 giờ chúng ta cùng luyện nói. B: Được! Tối mai 7 giờ gặp nhé.",
+  note: "Dạng HSK3 Đọc Phần 1 — nối câu thành cặp hỏi–đáp (đề thật: 10 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "A问：“你学习汉语多长时间了？” B应该说什么?", o: ["我学习汉语两年了。", "我学习汉语一年了。", "我学习汉语三年了。", "我学习汉语半年了。"], a: 0, why: "B回答: 我学习汉语两年了 — tôi học tiếng Trung hai năm rồi." },
+   { q: "A问：“你觉得汉语难吗？” B应该说什么?", o: ["我觉得汉语很容易。", "我觉得听力很难，写字也很难。", "我觉得说话很容易。", "我不学习汉语。"], a: 1, why: "B回答: 我觉得听力很难，写字也很难 — tôi thấy nghe rất khó, viết chữ cũng rất khó." },
+   { q: "B问：“你每天练习多长时间？” A应该说什么?", o: ["我每天练习一个半小时。", "我每天练习一个小时。", "我每天练习三个小时。", "我每天练习半个小时。"], a: 0, why: "A回答: 我每天练习一个半小时 — mỗi ngày tôi luyện một tiếng rưỡi." },
+   { q: "B问：“我们一起练习，好吗？” A应该说什么?", o: ["好啊！我们每天晚上七点一起练习说话。", "不好，我很忙。", "好啊！我们每天早上七点一起练习。", "不好，我不想练习。"], a: 0, why: "A回答: 好啊！我们每天晚上七点一起练习说话 — được thôi! Mỗi tối lúc 7 giờ chúng ta cùng luyện nói." },
+   { q: "A说：“我们每天晚上七点一起练习说话。” B应该说什么?", o: ["好！明天晚上七点见。", "好！明天早上七点见。", "不好，我明天很忙。", "好！下个月见。"], a: 0, why: "B回答: 好！明天晚上七点见 — được! Tối mai 7 giờ gặp nhé." }
+  ] },
+{ id: "zh-mock-r3-03", stage: 3, title: "Điền từ: Lần đầu đi máy bay", topic: "Du lịch", hskPart: 2,
+  text: "去年夏天，我第一次坐飞机去上海。飞机很大，里面有很多人。我坐在窗户旁边，可以看见白云。飞机飞得很高，也很快。两个小时以后，我们到了上海。我觉得坐飞机很有意思，下次我还想坐飞机去旅行。",
+  pinyin: "Qùnián xiàtiān, wǒ dì yī cì zuò fēijī qù Shànghǎi. Fēijī hěn dà, lǐmiàn yǒu hěn duō rén. Wǒ zuò zài chuānghu pángbiān, kěyǐ kànjiàn báiyún. Fēijī fēi de hěn gāo, yě hěn kuài. Liǎng gè xiǎoshí yǐhòu, wǒmen dào le Shànghǎi. Wǒ juéde zuò fēijī hěn yǒu yìsi, xià cì wǒ hái xiǎng zuò fēijī qù lǚxíng.",
+  vi: "Mùa hè năm ngoái, tôi lần đầu tiên đi máy bay đến Thượng Hải. Máy bay rất lớn, bên trong có rất nhiều người. Tôi ngồi cạnh cửa sổ, có thể nhìn thấy mây trắng. Máy bay bay rất cao, cũng rất nhanh. Hai giờ sau, chúng tôi đến Thượng Hải. Tôi thấy đi máy bay rất thú vị, lần sau tôi còn muốn đi máy bay du lịch nữa.",
+  note: "Dạng HSK3 Đọc Phần 2 — đọc câu có chỗ trống, điền từ đúng (đề thật: 10 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "去年夏天，我第一次坐___去上海。", o: ["飞机", "火车", "汽车", "自行车"], a: 0, why: "坐飞机: đi máy bay — bài viết: 我第一次坐飞机去上海。" },
+   { q: "我坐在窗户___，可以看见白云。", o: ["旁边", "上面", "下面", "对面"], a: 0, why: "窗户旁边: cạnh cửa sổ — bài viết: 我坐在窗户旁边，可以看见白云。" },
+   { q: "飞机飞得很高，也很___。", o: ["快", "慢", "低", "近"], a: 0, why: "飞得很快: bay rất nhanh — bài viết: 飞机飞得很高，也很快。" },
+   { q: "两个小时___，我们到了上海。", o: ["以后", "以前", "现在", "今天"], a: 0, why: "两个小时以后: hai giờ sau — bài viết: 两个小时以后，我们到了上海。" },
+   { q: "我觉得坐飞机很有___，下次我还想坐飞机去旅行。", o: ["意思", "问题", "时间", "办法"], a: 0, why: "很有意思: rất thú vị — bài viết: 我觉得坐飞机很有意思。" }
+  ] },
+{ id: "zh-mock-r3-04", stage: 3, title: "Điền từ: Đi siêu thị cuối tuần", topic: "Mua sắm", hskPart: 2,
+  text: "星期天上午，小明和妈妈去超市买东西。超市里东西很多，价格也不贵。妈妈买了米、面包和水果，小明买了一本书和一支笔。他们买完东西，就去付钱。付钱的人很多，他们等了十分钟。回家以后，小明马上开始看他的新书。",
+  pinyin: "Xīngqītiān shàngwǔ, Xiǎo Míng hé māma qù chāoshì mǎi dōngxi. Chāoshì lǐ dōngxi hěn duō, jiàgé yě bù guì. Māma mǎi le mǐ, miànbāo hé shuǐguǒ, Xiǎo Míng mǎi le yī běn shū hé yī zhī bǐ. Tāmen mǎi wán dōngxi, jiù qù fù qián. Fù qián de rén hěn duō, tāmen děng le shí fēnzhōng. Huí jiā yǐhòu, Xiǎo Míng mǎshàng kāishǐ kàn tā de xīn shū.",
+  vi: "Sáng chủ nhật, Tiểu Minh và mẹ đi siêu thị mua đồ. Trong siêu thị có rất nhiều đồ, giá cũng không đắt. Mẹ mua gạo, bánh mì và hoa quả, Tiểu Minh mua một quyển sách và một cây bút. Mua xong đồ, họ đi trả tiền. Người trả tiền rất đông, họ đợi mười phút. Về nhà, Tiểu Minh lập tức bắt đầu đọc quyển sách mới của mình.",
+  note: "Dạng HSK3 Đọc Phần 2 — đọc câu có chỗ trống, điền từ đúng (đề thật: 10 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "星期天上午，小明和妈妈去___买东西。", o: ["超市", "学校", "医院", "公园"], a: 0, why: "去超市: đi siêu thị — bài viết: 小明和妈妈去超市买东西。" },
+   { q: "超市里东西很多，价格也___贵。", o: ["不", "很", "太", "最"], a: 0, why: "价格也不贵: giá cũng không đắt — 不贵 mới đúng nghĩa." },
+   { q: "妈妈买了米、面包和___。", o: ["水果", "衣服", "书", "鞋"], a: 0, why: "妈妈买了米、面包和水果: mẹ mua gạo, bánh mì và hoa quả." },
+   { q: "他们买完东西，就去___。", o: ["付钱", "回家", "吃饭", "睡觉"], a: 0, why: "就去付钱: đi trả tiền — bài viết: 他们买完东西，就去付钱。" },
+   { q: "回家以后，小明马上开始看他的___。", o: ["新书", "电视", "手机", "电脑"], a: 0, why: "看他的新书: đọc quyển sách mới của mình — bài viết: 小明马上开始看他的新书。" }
+  ] },
+{ id: "zh-mock-r3-05", stage: 3, title: "Chuyến leo núi khó quên", topic: "Du lịch", hskPart: 3,
+  text: "上个星期天，天气很好，我和朋友一起去爬山。我们早上六点出发，八点到了山下。山很高，路很远，我们爬了三个小时，终于到了山上。从山上，我们可以看见整个城市，还可以看见一条很长的河。我们在山上休息了一个小时，拍了很多照片。下午四点，我们下山回家。虽然很累，但是我们都很高兴。这是一次很有意思的旅行，下次我们还想去爬山。",
+  pinyin: "Shàng gè xīngqītiān, tiānqì hěn hǎo, wǒ hé péngyou yīqǐ qù pá shān. Wǒmen zǎoshang liù diǎn chūfā, bā diǎn dào le shān xià. Shān hěn gāo, lù hěn yuǎn, wǒmen pá le sān gè xiǎoshí, zhōngyú dào le shān shàng. Cóng shān shàng, wǒmen kěyǐ kànjiàn zhěng gè chéngshì, hái kěyǐ kànjiàn yī tiáo hěn cháng de hé. Wǒmen zài shān shàng xiūxi le yī gè xiǎoshí, pāi le hěn duō zhàopiàn. Xiàwǔ sì diǎn, wǒmen xià shān huí jiā. Suīrán hěn lèi, dànshì wǒmen dōu hěn gāoxìng. Zhè shì yī cì hěn yǒu yìsi de lǚxíng, xià cì wǒmen hái xiǎng qù pá shān.",
+  vi: "Chủ nhật tuần trước, thời tiết rất đẹp, tôi và bạn cùng đi leo núi. Chúng tôi xuất phát lúc 6 giờ sáng, 8 giờ đến chân núi. Núi rất cao, đường rất xa, chúng tôi leo ba giờ, cuối cùng cũng lên đến núi. Từ trên núi, chúng tôi có thể nhìn thấy toàn bộ thành phố, còn có thể nhìn thấy một con sông rất dài. Chúng tôi nghỉ ngơi trên núi một giờ, chụp rất nhiều ảnh. 4 giờ chiều, chúng tôi xuống núi về nhà. Tuy rất mệt nhưng tất cả chúng tôi đều rất vui. Đây là một chuyến đi rất thú vị, lần sau chúng tôi còn muốn đi leo núi nữa.",
+  note: "Dạng HSK3 Đọc Phần 3 — đọc đoạn văn ngắn, trả lời câu hỏi (đề thật: 10 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "他们早上几点出发?", o: ["六点。", "七点。", "八点。", "九点。"], a: 0, why: "早上六点出发: xuất phát lúc 6 giờ sáng." },
+   { q: "他们爬了多长时间才到山上?", o: ["一个小时。", "两个小时。", "三个小时。", "四个小时。"], a: 2, why: "我们爬了三个小时，终于到了山上: chúng tôi leo ba giờ, cuối cùng cũng lên đến núi." },
+   { q: "从山上他们可以看见什么?", o: ["整个城市和一条很长的河。", "大海和沙滩。", "很多高楼和汽车。", "他们的学校和家。"], a: 0, why: "可以看见整个城市，还可以看见一条很长的河: có thể nhìn thấy toàn bộ thành phố, còn có thể nhìn thấy một con sông rất dài." },
+   { q: "他们在山上做了什么?", o: ["休息了一个小时，拍了很多照片。", "睡觉，吃饭。", "买东西，看书。", "跑步，游泳。"], a: 0, why: "我们在山上休息了一个小时，拍了很多照片: chúng tôi nghỉ ngơi trên núi một giờ, chụp rất nhiều ảnh." },
+   { q: "这次旅行怎么样?", o: ["很有意思，虽然很累，但是大家都很高兴。", "很不好，大家都不高兴。", "很累，大家都不想再去。", "很短，只有一个小时。"], a: 0, why: "这是一次很有意思的旅行……虽然很累，但是我们都很高兴: đây là một chuyến đi rất thú vị, tuy rất mệt nhưng tất cả đều rất vui." }
+  ] },
+{ id: "zh-mock-r3-06", stage: 3, title: "Ba năm học tiếng Trung", topic: "Học tập", hskPart: 3,
+  text: "我学习汉语三年了。刚开始的时候，我觉得汉语很难，特别是汉字。汉字很多，而且很难写。但是，我每天都练习写字，还常常看中文书、听中文歌。慢慢地，我认识的字越来越多，现在我可以看懂简单的中文故事了。我的老师说：学习语言要坚持，每天都要学习。我觉得老师说得很对。今年，我想参加HSK3考试，希望我能通过考试。",
+  pinyin: "Wǒ xuéxí Hànyǔ sān nián le. Gāng kāishǐ de shíhou, wǒ juéde Hànyǔ hěn nán, tèbié shì Hànzì. Hànzì hěn duō, érqiě hěn nán xiě. Dànshì, wǒ měitiān dōu liànxí xiězì, hái chángcháng kàn Zhōngwén shū, tīng Zhōngwén gē. Mànmàn de, wǒ rènshi de zì yuè lái yuè duō, xiànzài wǒ kěyǐ kàndǒng jiǎndān de Zhōngwén gùshi le. Wǒ de lǎoshī shuō: Xuéxí yǔyán yào jiānchí, měitiān dōu yào xuéxí. Wǒ juéde lǎoshī shuō de hěn duì. Jīnnián, wǒ xiǎng cānjiā HSK3 kǎoshì, xīwàng wǒ néng tōngguò kǎoshì.",
+  vi: "Tôi học tiếng Trung ba năm rồi. Lúc mới bắt đầu, tôi thấy tiếng Trung rất khó, đặc biệt là chữ Hán. Chữ Hán rất nhiều, hơn nữa rất khó viết. Nhưng tôi luyện viết chữ mỗi ngày, còn thường xuyên đọc sách tiếng Trung, nghe bài hát tiếng Trung. Dần dần, số chữ tôi biết ngày càng nhiều, bây giờ tôi có thể đọc hiểu những câu chuyện tiếng Trung đơn giản rồi. Thầy giáo tôi nói: Học ngôn ngữ phải kiên trì, ngày nào cũng phải học. Tôi thấy thầy nói rất đúng. Năm nay, tôi muốn dự thi HSK3, hy vọng tôi có thể thi đỗ.",
+  note: "Dạng HSK3 Đọc Phần 3 — đọc đoạn văn ngắn, trả lời câu hỏi (đề thật: 10 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
+  questions: [
+   { q: "他学习汉语多长时间了?", o: ["一年。", "两年。", "三年。", "四年。"], a: 2, why: "我学习汉语三年了: tôi học tiếng Trung ba năm rồi." },
+   { q: "刚开始的时候，他觉得什么最难?", o: ["说话。", "听力。", "汉字。", "看书。"], a: 2, why: "特别是汉字: đặc biệt là chữ Hán." },
+   { q: "他每天都做什么?", o: ["练习写字，还常常看中文书、听中文歌。", "只看中文书，不练习写字。", "只听中文歌，不看书。", "每天都不学习。"], a: 0, why: "我每天都练习写字，还常常看中文书、听中文歌: tôi luyện viết chữ mỗi ngày, còn thường xuyên đọc sách tiếng Trung, nghe bài hát tiếng Trung." },
+   { q: "现在他可以做什么?", o: ["看懂简单的中文故事。", "写很难的中文文章。", "说很流利的中文。", "教别人学习汉语。"], a: 0, why: "现在我可以看懂简单的中文故事了: bây giờ tôi có thể đọc hiểu những câu chuyện tiếng Trung đơn giản rồi." },
+   { q: "今年他想做什么?", o: ["参加HSK3考试，希望能通过考试。", "去中国旅行。", "不学习汉语了。", "参加HSK6考试。"], a: 0, why: "今年，我想参加HSK3考试，希望我能通过考试: năm nay, tôi muốn dự thi HSK3, hy vọng tôi có thể thi đỗ." }
+  ] },
+{
+  "id": "zh-mock-r4-01",
+  "stage": 4,
+  "title": "Đi chợ buổi sáng",
+  "topic": "Đời sống",
+  "text": "星期六早上，妈妈带我去市场买菜。市场里人很多，___(1)___很热闹。妈妈先买了一些青菜和西红柿，然后又买了一条鱼。她问卖鱼的人：“这条鱼___(2)___？”卖鱼的人说：“二十五块一斤，很新鲜。”妈妈想了一下，觉得价格有点儿贵，就说：“便宜一点儿吧，我___(3)___买两条。”卖鱼的人笑了笑，说：“好吧，二十块一斤，___(4)___卖给你。”妈妈很高兴，___(5)___了钱，就和我一起回家了。",
+  "pinyin": "Xīngqī liù zǎoshang, māma dài wǒ qù shìchǎng mǎi cài. Shìchǎng lǐ rén hěn duō, ___(1)___ hěn rènao. Māma xiān mǎi le yīxiē qīngcài hé xīhóngshì, ránhòu yòu mǎi le yī tiáo yú. Tā wèn mài yú de rén: “Zhè tiáo yú ___(2)___?” Mài yú de rén shuō: “Èrshíwǔ kuài yī jīn, hěn xīnxiān.” Māma xiǎng le yī xià, juéde jiàgé yǒudiǎnr guì, jiù shuō: “Piányi yīdiǎnr ba, wǒ ___(3)___ mǎi liǎng tiáo.” Mài yú de rén xiào le xiào, shuō: “Hǎo ba, èrshí kuài yī jīn, ___(4)___ mài gěi nǐ.” Māma hěn gāoxìng, ___(5)___ le qián, jiù hé wǒ yīqǐ huí jiā le.",
+  "vi": "Sáng thứ Bảy, mẹ dẫn tôi đi chợ mua rau. Trong chợ rất đông người, ở đây rất náo nhiệt. Mẹ mua trước một ít rau xanh và cà chua, rồi mua thêm một con cá. Mẹ hỏi người bán cá: “Con cá này bao nhiêu tiền?” Người bán cá nói: “Hai mươi lăm tệ một cân, rất tươi.” Mẹ nghĩ một lát, thấy giá hơi đắt, bèn nói: “Rẻ một chút đi, tôi định mua hai con.” Người bán cá cười cười, nói: “Được thôi, hai mươi tệ một cân, bán cho chị vậy.” Mẹ rất vui, trả tiền rồi cùng tôi về nhà.",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK4 Đọc P1: điền từ vào chỗ trống.",
+  "hskPart": 1,
+  "questions": [
+    { "q": "Chỗ trống (1) điền từ nào đúng nhất?", "o": ["这里", "那里", "哪里", "家里"], "a": 0, "why": "“市场里人很多，这里很热闹” — ở đây (trong chợ) rất náo nhiệt." },
+    { "q": "Chỗ trống (2) điền từ nào đúng nhất?", "o": ["多少钱", "多少", "多长", "多大"], "a": 0, "why": "Hỏi giá cá phải nói “这条鱼多少钱？” — con cá này bao nhiêu tiền?" },
+    { "q": "Chỗ trống (3) điền từ nào đúng nhất?", "o": ["打算", "已经", "正在", "刚刚"], "a": 0, "why": "“我打算买两条” — tôi định mua hai con; 打算 diễn tả dự định." },
+    { "q": "Chỗ trống (4) điền từ nào đúng nhất?", "o": ["就", "才", "还", "也"], "a": 0, "why": "“二十块一斤，就卖给你” — hai mươi tệ một cân, bán cho chị vậy; 就 nhấn mạnh chấp nhận ngay." },
+    { "q": "Chỗ trống (5) điền từ nào đúng nhất?", "o": ["付", "花", "借", "挣"], "a": 0, "why": "“付了钱” — trả tiền (xong) rồi về nhà; 付 là trả tiền cho người bán." }
+  ]
+},
+{
+  "id": "zh-mock-r4-02",
+  "stage": 4,
+  "title": "Đi làm bằng tàu điện ngầm",
+  "topic": "Đi lại",
+  "text": "小李住得离公司很远，每天早上六点半就___(1)___床，七点出门坐地铁。虽然地铁上人很多，但是他从来不___(2)___，因为他觉得坐地铁比开车方便多了。上个星期，地铁出了问题，车停了半个小时，小李___(3)___迟到了。经理没有生他的气，还对他说：“以后如果地铁有问题，你可以___(4)___给我打电话，不用着急。”小李听了以后，心里觉得很___(5)___，他决定以后要更加努力工作。",
+  "pinyin": "Xiǎo Lǐ zhù de lí gōngsī hěn yuǎn, měitiān zǎoshang liù diǎn bàn jiù ___(1)___ chuáng, qī diǎn chūmén zuò dìtiě. Suīrán dìtiě shang rén hěn duō, dànshì tā cónglái bù ___(2)___, yīnwèi tā juéde zuò dìtiě bǐ kāi chē fāngbiàn duō le. Shàng gè xīngqī, dìtiě chū le wèntí, chē tíng le bàn gè xiǎoshí, Xiǎo Lǐ ___(3)___ chídào le. Jīnglǐ méiyǒu shēng tā de qì, hái duì tā shuō: “Yǐhòu rúguǒ dìtiě yǒu wèntí, nǐ kěyǐ ___(4)___ gěi wǒ dǎ diànhuà, bù yòng zháojí.” Xiǎo Lǐ tīng le yǐhòu, xīn lǐ juéde hěn ___(5)___, tā juédìng yǐhòu yào gèngjiā nǔlì gōngzuò.",
+  "vi": "Tiểu Lý ở rất xa công ty, mỗi sáng 6 giờ rưỡi đã dậy, 7 giờ ra khỏi nhà đi tàu điện ngầm. Tuy trên tàu rất đông người nhưng anh chưa bao giờ đi muộn, vì anh thấy đi tàu điện ngầm tiện hơn lái xe nhiều. Tuần trước, tàu điện ngầm gặp sự cố, tàu dừng nửa tiếng, Tiểu Lý rốt cuộc đã đi muộn. Giám đốc không giận anh, còn nói với anh: “Sau này nếu tàu điện ngầm có vấn đề, em có thể gọi điện cho tôi trước, không cần vội.” Tiểu Lý nghe xong thấy trong lòng rất ấm áp, anh quyết định sau này phải làm việc chăm chỉ hơn nữa.",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK4 Đọc P1: điền từ vào chỗ trống.",
+  "hskPart": 1,
+  "questions": [
+    { "q": "Chỗ trống (1) điền từ nào đúng nhất?", "o": ["起", "睡", "坐", "站"], "a": 0, "why": "“起床” — dậy (khỏi giường); 六点半就起床: 6 giờ rưỡi đã dậy." },
+    { "q": "Chỗ trống (2) điền từ nào đúng nhất?", "o": ["迟到", "早到", "请假", "睡觉"], "a": 0, "why": "“从来不迟到” — chưa bao giờ đi muộn; vế sau nói tàu gặp sự cố nên anh ấy mới muộn." },
+    { "q": "Chỗ trống (3) điền từ nào đúng nhất?", "o": ["结果", "因为", "所以", "但是"], "a": 0, "why": "“结果迟到了” — rốt cuộc (kết quả là) đã đi muộn; 结果 nối nguyên nhân (tàu dừng) với kết quả." },
+    { "q": "Chỗ trống (4) điền từ nào đúng nhất?", "o": ["先", "再", "又", "还"], "a": 0, "why": "“先给我打电话” — gọi điện cho tôi trước (đã); 先 diễn tả hành động làm trước." },
+    { "q": "Chỗ trống (5) điền từ nào đúng nhất?", "o": ["温暖", "冷", "累", "忙"], "a": 0, "why": "Nghe giám đốc nói vậy, trong lòng thấy rất ấm áp — 温暖 (ấm áp, cảm động)." }
+  ]
+},
+{
+  "id": "zh-mock-r4-03",
+  "stage": 4,
+  "title": "Tiểu Minh học bơi",
+  "topic": "Thể thao",
+  "text": "①现在，他已经能游五百米了，还想参加学校的游泳比赛。②小明去年夏天开始学游泳。③刚开始的时候，他很怕水，连头都不敢放进水里。",
+  "pinyin": "①Xiànzài, tā yǐjīng néng yóu wǔbǎi mǐ le, hái xiǎng cānjiā xuéxiào de yóuyǒng bǐsài. ②Xiǎo Míng qùnián xiàtiān kāishǐ xué yóuyǒng. ③Gāng kāishǐ de shíhou, tā hěn pà shuǐ, lián tóu dōu bù gǎn fàng jìn shuǐ lǐ.",
+  "vi": "①Bây giờ, cậu đã bơi được 500 mét, còn muốn tham gia cuộc thi bơi của trường. ②Tiểu Minh bắt đầu học bơi vào mùa hè năm ngoái. ③Lúc mới bắt đầu, cậu rất sợ nước, đến đầu cũng không dám nhúng xuống nước.",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK4 Đọc P2: sắp xếp 3 câu thành đoạn văn — ba câu trong bài đang xáo trộn thứ tự.",
+  "hskPart": 2,
+  "questions": [
+    { "q": "Thứ tự đúng của ba câu là gì?", "o": ["②③①", "①②③", "②①③", "③②①"], "a": 0, "why": "Đoạn văn kể theo thời gian: bắt đầu học (②) → lúc đầu sợ nước (③) → bây giờ bơi được 500 mét (①)." },
+    { "q": "Câu nào đứng đầu đoạn văn?", "o": ["小明去年夏天开始学游泳。", "现在，他已经能游五百米了。", "刚开始的时候，他很怕水。", "他想参加学校的游泳比赛。"], "a": 0, "why": "Câu mở đầu giới thiệu thời điểm bắt đầu: 小明去年夏天开始学游泳 (câu ②)." },
+    { "q": "Câu nào đứng thứ hai trong đoạn văn?", "o": ["小明去年夏天开始学游泳。", "现在，他已经能游五百米了。", "刚开始的时候，他很怕水，连头都不敢放进水里。", "他每天都去游泳馆练习。"], "a": 2, "why": "Sau câu mở đầu là câu kể lúc mới bắt đầu sợ nước: 刚开始的时候，他很怕水 (câu ③)." },
+    { "q": "Câu nào đứng cuối đoạn văn?", "o": ["小明去年夏天开始学游泳。", "现在，他已经能游五百米了，还想参加学校的游泳比赛。", "刚开始的时候，他很怕水。", "他去年夏天很忙。"], "a": 1, "why": "Câu cuối nói kết quả hiện tại: 现在，他已经能游五百米了 (câu ①)." },
+    { "q": "Đoạn văn này chủ yếu nói về điều gì?", "o": ["小明很怕水，不敢游泳。", "小明学游泳，从怕水到能游五百米。", "小明不想参加游泳比赛。", "小明去年夏天很忙。"], "a": 1, "why": "Cả đoạn kể quá trình Tiểu Minh học bơi: từ sợ nước đến bơi được 500 mét và muốn thi đấu." }
+  ]
+},
+{
+  "id": "zh-mock-r4-04",
+  "stage": 4,
+  "title": "Quán ăn nhỏ của ông Vương",
+  "topic": "Công việc",
+  "text": "①现在，饭馆每天都有很多客人，王先生觉得很满意。②为了开这家小饭馆，王先生准备了半年。③他先找了一个合适的地方，又请了两个会做菜的朋友。",
+  "pinyin": "①Xiànzài, fànguǎn měitiān dōu yǒu hěn duō kèren, Wáng xiānsheng juéde hěn mǎnyì. ②Wèi le kāi zhè jiā xiǎo fànguǎn, Wáng xiānsheng zhǔnbèi le bàn nián. ③Tā xiān zhǎo le yī gè héshì de dìfang, yòu qǐng le liǎng gè huì zuò cài de péngyou.",
+  "vi": "①Bây giờ, quán ăn mỗi ngày đều có rất nhiều khách, ông Vương thấy rất hài lòng. ②Để mở quán ăn nhỏ này, ông Vương đã chuẩn bị nửa năm. ③Ông tìm trước một địa điểm phù hợp, rồi mời thêm hai người bạn biết nấu ăn.",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK4 Đọc P2: sắp xếp 3 câu thành đoạn văn — ba câu trong bài đang xáo trộn thứ tự.",
+  "hskPart": 2,
+  "questions": [
+    { "q": "Thứ tự đúng của ba câu là gì?", "o": ["②③①", "①②③", "③②①", "②①③"], "a": 0, "why": "Trình tự: chuẩn bị mở quán (②) → tìm địa điểm và mời bạn (③) → bây giờ quán đông khách (①)." },
+    { "q": "Câu nào đứng đầu đoạn văn?", "o": ["为了开这家小饭馆，王先生准备了半年。", "现在，饭馆每天都有很多客人。", "他先找了一个合适的地方。", "王先生很喜欢做菜。"], "a": 0, "why": "Câu mở đầu nói mục đích và thời gian chuẩn bị: 为了开这家小饭馆，王先生准备了半年 (câu ②)." },
+    { "q": "Câu nào đứng thứ hai trong đoạn văn?", "o": ["为了开这家小饭馆，王先生准备了半年。", "现在，饭馆每天都有很多客人。", "他先找了一个合适的地方，又请了两个会做菜的朋友。", "饭馆的菜很好吃。"], "a": 2, "why": "Sau câu mở đầu là việc ông Vương làm khi chuẩn bị: tìm địa điểm rồi mời bạn (câu ③)." },
+    { "q": "Câu nào đứng cuối đoạn văn?", "o": ["为了开这家小饭馆，王先生准备了半年。", "现在，饭馆每天都有很多客人，王先生觉得很满意。", "他先找了一个合适的地方。", "他请了两个会做菜的朋友。"], "a": 1, "why": "Câu cuối nói tình hình hiện tại: 现在，饭馆每天都有很多客人 (câu ①)." },
+    { "q": "王先生为了开饭馆准备了多长时间？", "o": ["半年", "一年", "三个月", "一个月"], "a": 0, "why": "Bài viết: 王先生准备了半年 — ông Vương chuẩn bị nửa năm." }
+  ]
+},
+{
+  "id": "zh-mock-r4-05",
+  "stage": 4,
+  "title": "Chuyến leo núi cuối tuần",
+  "topic": "Du lịch",
+  "text": "上个星期天，天气很好，小张和几个朋友一起去爬山。他们早上七点出发，坐了一个小时的汽车才到山下。山上的风景很美，路边的花开了，鸟儿在树上唱歌。爬到一半的时候，大家都觉得很累，就坐下来休息，吃了一点儿东西。一个朋友说：“我们慢慢爬，不用着急。”下午三点，他们终于到了山顶。从山顶往下看，整个城市都很清楚，大家都觉得今天的旅行很有意思。",
+  "pinyin": "Shàng gè xīngqītiān, tiānqì hěn hǎo, Xiǎo Zhāng hé jǐ gè péngyou yīqǐ qù pá shān. Tāmen zǎoshang qī diǎn chūfā, zuò le yī gè xiǎoshí de qìchē cái dào shān xià. Shān shang de fēngjǐng hěn měi, lù biān de huā kāi le, niǎor zài shù shang chàng gē. Pá dào yī bàn de shíhou, dàjiā dōu juéde hěn lèi, jiù zuò xiàlai xiūxi, chī le yīdiǎnr dōngxi. Yī gè péngyou shuō: “Wǒmen mànmàn pá, bù yòng zháojí.” Xiàwǔ sān diǎn, tāmen zhōngyú dào le shāndǐng. Cóng shāndǐng wǎng xià kàn, zhěng gè chéngshì dōu hěn qīngchu, dàjiā dōu juéde jīntiān de lǚxíng hěn yǒu yìsi.",
+  "vi": "Chủ nhật tuần trước, thời tiết rất đẹp, Tiểu Trương cùng vài người bạn đi leo núi. Họ xuất phát lúc 7 giờ sáng, ngồi xe một tiếng mới tới chân núi. Phong cảnh trên núi rất đẹp, hoa bên đường đã nở, chim hót trên cây. Leo được nửa đường, mọi người đều thấy rất mệt, bèn ngồi xuống nghỉ ngơi, ăn một chút đồ. Một người bạn nói: “Chúng ta leo từ từ, không cần vội.” 3 giờ chiều, họ cuối cùng cũng lên tới đỉnh núi. Từ đỉnh núi nhìn xuống, toàn bộ thành phố đều rất rõ, mọi người đều thấy chuyến đi hôm nay rất thú vị.",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK4 Đọc P3: đọc đoạn văn, trả lời câu hỏi.",
+  "hskPart": 3,
+  "questions": [
+    { "q": "他们几点出发去爬山？", "o": ["早上七点", "早上八点", "早上六点", "中午十二点"], "a": 0, "why": "Bài viết: 他们早上七点出发 — họ xuất phát lúc 7 giờ sáng." },
+    { "q": "他们坐了多长时间的汽车才到山下？", "o": ["一个小时", "半个小时", "两个小时", "十分钟"], "a": 0, "why": "Bài viết: 坐了一个小时的汽车才到山下 — ngồi xe một tiếng mới tới chân núi." },
+    { "q": "爬到一半的时候，大家怎么样？", "o": ["觉得很累，坐下来休息", "觉得不累，继续爬", "决定回家", "开始唱歌"], "a": 0, "why": "Bài viết: 爬到一半的时候，大家都觉得很累，就坐下来休息 — leo được nửa đường, mọi người đều thấy mệt nên ngồi xuống nghỉ." },
+    { "q": "他们几点到了山顶？", "o": ["下午三点", "中午十二点", "下午五点", "早上十点"], "a": 0, "why": "Bài viết: 下午三点，他们终于到了山顶 — 3 giờ chiều họ lên tới đỉnh núi." },
+    { "q": "从山顶往下看，他们看到了什么？", "o": ["整个城市都很清楚", "很多花和鸟", "别的山", "什么也看不到"], "a": 0, "why": "Bài viết: 从山顶往下看，整个城市都很清楚 — từ đỉnh núi nhìn xuống, toàn bộ thành phố đều rất rõ." }
+  ]
+}
+,
+{
+  "id": "zh-mock-r4-06",
+  "stage": 4,
+  "title": "Món thịt kho của bà nội",
+  "topic": "Gia đình",
+  "text": "小王的奶奶今年七十岁了，做饭特别好吃。每个星期天，小王都去奶奶家吃饭。奶奶做的红烧肉是小王最喜欢的菜，肉不肥也不瘦，吃起来又香又软。奶奶说，做这道菜要先把肉切成小块，再放进锅里慢慢做，不能着急。小王想跟奶奶学做这道菜，可是每次他一进厨房，奶奶就让他出去，说：“你先去看电视，做好了叫你。”小王只好坐在客厅里等。吃饭的时候，奶奶总是把最好的菜放在小王面前，说：“多吃一点儿，长身体。”小王觉得，奶奶做的菜里有一种特别的味道，那是妈妈做的菜没有的。",
+  "pinyin": "Xiǎo Wáng de nǎinai jīnnián qīshí suì le, zuò fàn tèbié hǎochī. Měi gè xīngqītiān, Xiǎo Wáng dōu qù nǎinai jiā chī fàn. Nǎinai zuò de hóngshāoròu shì Xiǎo Wáng zuì xǐhuan de cài, ròu bù féi yě bù shòu, chī qǐlai yòu xiāng yòu ruǎn. Nǎinai shuō, zuò zhè dào cài yào xiān bǎ ròu qiē chéng xiǎo kuài, zài fàng jìn guō lǐ mànmàn zuò, bù néng zháojí. Xiǎo Wáng xiǎng gēn nǎinai xué zuò zhè dào cài, kěshì měi cì tā yī jìn chúfáng, nǎinai jiù ràng tā chūqù, shuō: “Nǐ xiān qù kàn diànshì, zuò hǎo le jiào nǐ.” Xiǎo Wáng zhǐ hǎo zuò zài kètīng lǐ děng. Chī fàn de shíhou, nǎinai zǒngshì bǎ zuì hǎo de cài fàng zài Xiǎo Wáng miànqián, shuō: “Duō chī yīdiǎnr, zhǎng shēntǐ.” Xiǎo Wáng juéde, nǎinai zuò de cài lǐ yǒu yī zhǒng tèbié de wèidao, nà shì māma zuò de cài méiyǒu de.",
+  "vi": "Bà nội của Tiểu Vương năm nay 70 tuổi, nấu ăn đặc biệt ngon. Chủ nhật nào Tiểu Vương cũng đến nhà bà ăn cơm. Món thịt kho tàu bà làm là món Tiểu Vương thích nhất, thịt không béo cũng không gầy, ăn vừa thơm vừa mềm. Bà nói, làm món này phải thái thịt thành miếng nhỏ trước, rồi cho vào nồi nấu từ từ, không được vội. Tiểu Vương muốn học bà làm món này, nhưng lần nào cậu vừa vào bếp, bà lại bảo cậu ra ngoài, nói: “Cháu đi xem tivi trước đi, nấu xong bà gọi.” Tiểu Vương đành ngồi ở phòng khách chờ. Lúc ăn cơm, bà luôn đặt món ngon nhất trước mặt Tiểu Vương, nói: “Ăn nhiều một chút, cho mau lớn.” Tiểu Vương thấy món bà nấu có một hương vị đặc biệt mà món mẹ nấu không có.",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK4 Đọc P3: đọc đoạn văn, trả lời câu hỏi.",
+  "hskPart": 3,
+  "questions": [
+    { "q": "奶奶今年多少岁？", "o": ["七十岁", "六十岁", "八十岁", "五十岁"], "a": 0, "why": "Bài viết: 奶奶今年七十岁了 — bà nội năm nay 70 tuổi." },
+    { "q": "小王最喜欢吃什么菜？", "o": ["红烧肉", "青菜", "鱼", "米饭"], "a": 0, "why": "Bài viết: 奶奶做的红烧肉是小王最喜欢的菜 — thịt kho tàu bà làm là món Tiểu Vương thích nhất." },
+    { "q": "做红烧肉要怎么做？", "o": ["先把肉切成小块，再放进锅里慢慢做", "先放进锅里，再切成小块", "用大火很快做好", "不用切，直接放进锅里"], "a": 0, "why": "Bài viết: 要先把肉切成小块，再放进锅里慢慢做 — phải thái thịt thành miếng nhỏ trước, rồi cho vào nồi nấu từ từ." },
+    { "q": "为什么小王学不会做这道菜？", "o": ["奶奶不让他进厨房，让他去看电视", "小王不想学", "奶奶不会做这道菜", "家里没有厨房"], "a": 0, "why": "Bài viết: 每次他一进厨房，奶奶就让他出去，说“你先去看电视” — lần nào cậu vào bếp bà cũng bảo ra ngoài xem tivi." },
+    { "q": "小王觉得奶奶做的菜有什么特别？", "o": ["有一种特别的味道，妈妈做的菜没有", "比妈妈做的菜便宜", "比饭馆的菜好吃", "颜色很好看"], "a": 0, "why": "Bài viết: 奶奶做的菜里有一种特别的味道，那是妈妈做的菜没有的." }
+  ]
+},
+{
+  "id": "zh-mock-r4-07",
+  "stage": 4,
+  "title": "Thẻ mượn sách thư viện",
+  "topic": "Học tập",
+  "text": "上个月，小刘在学校附近的图书馆办了一张借书卡。图书馆很大，里面有十几万本书，还有很多舒服的椅子。小刘每个星期六都去图书馆看书，一看就是一个下午。他最喜欢看历史书，因为历史书里有很多有意思的故事。上个星期六，他借了三本书，都是关于中国历史的。管理员告诉他，这些书可以借一个月，如果看不完，还可以再借一个月。小刘很高兴，他说：“以后我每个星期都要来这里看书，图书馆真是一个好地方。”",
+  "pinyin": "Shàng gè yuè, Xiǎo Liú zài xuéxiào fùjìn de túshūguǎn bàn le yī zhāng jièshūkǎ. Túshūguǎn hěn dà, lǐmiàn yǒu shí jǐ wàn běn shū, hái yǒu hěn duō shūfu de yǐzi. Xiǎo Liú měi gè xīngqī liù dōu qù túshūguǎn kàn shū, yī kàn jiù shì yī gè xiàwǔ. Tā zuì xǐhuan kàn lìshǐ shū, yīnwèi lìshǐ shū lǐ yǒu hěn duō yǒu yìsi de gùshi. Shàng gè xīngqī liù, tā jiè le sān běn shū, dōu shì guānyú Zhōngguó lìshǐ de. Guǎnlǐyuán gàosu tā, zhèxiē shū kěyǐ jiè yī gè yuè, rúguǒ kàn bù wán, hái kěyǐ zài jiè yī gè yuè. Xiǎo Liú hěn gāoxìng, tā shuō: “Yǐhòu wǒ měi gè xīngqī dōu yào lái zhèlǐ kàn shū, túshūguǎn zhēn shì yī gè hǎo dìfang.”",
+  "vi": "Tháng trước, Tiểu Lưu làm một thẻ mượn sách ở thư viện gần trường. Thư viện rất lớn, bên trong có hơn mười vạn cuốn sách, còn có nhiều ghế ngồi thoải mái. Thứ Bảy nào Tiểu Lưu cũng đến thư viện đọc sách, đọc một mạch cả buổi chiều. Cậu thích nhất sách lịch sử, vì trong sách lịch sử có nhiều câu chuyện thú vị. Thứ Bảy tuần trước, cậu mượn ba cuốn sách, đều về lịch sử Trung Quốc. Người quản lý nói với cậu, những cuốn sách này có thể mượn một tháng, nếu đọc không xong, còn có thể mượn thêm một tháng nữa. Tiểu Lưu rất vui, cậu nói: “Sau này tuần nào tôi cũng đến đây đọc sách, thư viện thật là một nơi tốt.”",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK4 Đọc P3: đọc đoạn văn, trả lời câu hỏi.",
+  "hskPart": 3,
+  "questions": [
+    { "q": "小刘在哪里办了借书卡？", "o": ["学校附近的图书馆", "学校里面", "书店", "网上"], "a": 0, "why": "Bài viết: 在学校附近的图书馆办了一张借书卡 — làm thẻ mượn sách ở thư viện gần trường." },
+    { "q": "图书馆里面有多少本书？", "o": ["十几万本", "几千本", "几百本", "几十本"], "a": 0, "why": "Bài viết: 里面有十几万本书 — bên trong có hơn mười vạn cuốn sách." },
+    { "q": "小刘什么时候去图书馆看书？", "o": ["每个星期六", "每个星期天", "每天", "每个月一次"], "a": 0, "why": "Bài viết: 每个星期六都去图书馆看书 — thứ Bảy nào cũng đến thư viện đọc sách." },
+    { "q": "上个星期六，小刘借了几本书？", "o": ["三本", "两本", "四本", "五本"], "a": 0, "why": "Bài viết: 他借了三本书 — cậu mượn ba cuốn sách." },
+    { "q": "这些书可以借多长时间？", "o": ["一个月，看不完还可以再借一个月", "一个星期", "三个月", "一年"], "a": 0, "why": "Bài viết: 可以借一个月，如果看不完，还可以再借一个月." }
+  ]
+},
+{
+  "id": "zh-mock-r4-08",
+  "stage": 4,
+  "title": "Bà Vương chạy bộ buổi sáng",
+  "topic": "Sức khỏe",
+  "text": "王阿姨今年五十五岁，以前身体不太好，常常生病。医生告诉她，每天要多运动，注意休息。去年，她开始每天早上跑步。刚开始的时候，她只能跑五分钟，就觉得很累。现在，她每天能跑半个小时，身体比以前好多了，也不常生病了。她还叫了几个邻居一起跑步，大家一边跑一边说话，跑完以后，心情都很好。王阿姨说：“运动不但是为了身体好，也是为了心情好。我希望更多的人能跟我们一起跑步。”",
+  "pinyin": "Wáng āyí jīnnián wǔshíwǔ suì, yǐqián shēntǐ bù tài hǎo, chángcháng shēng bìng. Yīshēng gàosu tā, měitiān yào duō yùndòng, zhùyì xiūxi. Qùnián, tā kāishǐ měitiān zǎoshang pǎobù. Gāng kāishǐ de shíhou, tā zhǐ néng pǎo wǔ fēnzhōng, jiù juéde hěn lèi. Xiànzài, tā měitiān néng pǎo bàn gè xiǎoshí, shēntǐ bǐ yǐqián hǎo duō le, yě bù cháng shēng bìng le. Tā hái jiào le jǐ gè línjū yīqǐ pǎobù, dàjiā yībiān pǎo yībiān shuō huà, pǎo wán yǐhòu, xīnqíng dōu hěn hǎo. Wáng āyí shuō: “Yùndòng bùdàn shì wèi le shēntǐ hǎo, yě shì wèi le xīnqíng hǎo. Wǒ xīwàng gèng duō de rén néng gēn wǒmen yīqǐ pǎobù.”",
+  "vi": "Bà Vương năm nay 55 tuổi, trước đây sức khỏe không tốt lắm, thường xuyên ốm. Bác sĩ nói với bà, mỗi ngày phải vận động nhiều, chú ý nghỉ ngơi. Năm ngoái, bà bắt đầu chạy bộ mỗi sáng. Lúc mới bắt đầu, bà chỉ chạy được 5 phút đã thấy rất mệt. Bây giờ, mỗi ngày bà chạy được nửa tiếng, sức khỏe tốt hơn trước nhiều, cũng không hay ốm nữa. Bà còn rủ vài người hàng xóm cùng chạy, mọi người vừa chạy vừa nói chuyện, chạy xong tâm trạng đều rất tốt. Bà Vương nói: “Vận động không chỉ để sức khỏe tốt, mà còn để tâm trạng tốt. Tôi hy vọng nhiều người hơn có thể cùng chúng tôi chạy bộ.”",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK4 Đọc P3: đọc đoạn văn, trả lời câu hỏi.",
+  "hskPart": 3,
+  "questions": [
+    { "q": "王阿姨以前怎么样？", "o": ["身体不太好，常常生病", "身体很好，从来没有生过病", "每天都跑步", "不喜欢运动"], "a": 0, "why": "Bài viết: 以前身体不太好，常常生病 — trước đây sức khỏe không tốt, thường xuyên ốm." },
+    { "q": "医生告诉王阿姨什么？", "o": ["每天要多运动，注意休息", "每天要多睡觉，不要出门", "每天要吃很多药", "不要跑步"], "a": 0, "why": "Bài viết: 每天要多运动，注意休息 — mỗi ngày phải vận động nhiều, chú ý nghỉ ngơi." },
+    { "q": "现在王阿姨每天能跑多长时间？", "o": ["半个小时", "五分钟", "一个小时", "十分钟"], "a": 0, "why": "Bài viết: 现在，她每天能跑半个小时 — bây giờ mỗi ngày bà chạy được nửa tiếng." },
+    { "q": "王阿姨和邻居一起跑步的时候做什么？", "o": ["一边跑一边说话", "一边跑一边唱歌", "一边跑一边看书", "什么也不做"], "a": 0, "why": "Bài viết: 大家一边跑一边说话 — mọi người vừa chạy vừa nói chuyện." },
+    { "q": "王阿姨觉得运动有什么好处？", "o": ["身体好，心情也好", "可以认识很多人", "可以不用看医生", "可以跑得很快"], "a": 0, "why": "Bài viết: 运动不但是为了身体好，也是为了心情好 — vận động không chỉ để sức khỏe tốt mà còn để tâm trạng tốt." }
+  ]
+},
+{
+  "id": "zh-mock-r5-01",
+  "stage": 5,
+  "title": "Mua sắm trên mạng",
+  "topic": "Đời sống",
+  "text": "现在，越来越多的人选择在网上买东西。___(1)___，网上买东西很方便，不用出门，东西也常常比商店里便宜。___(2)___，网上买东西也有问题：有时候收到的东西和照片不一样，质量也不太好。___(3)___，很多人买东西以前，先看一看别人写的评论，再决定买不买。专家说，网上买东西的时候，一定要___(4)___一下价格和质量，不要只买最便宜的。___(5)___，我们才能买到又便宜又好的东西。",
+  "pinyin": "Xiànzài, yuè lái yuè duō de rén xuǎnzé zài wǎngshang mǎi dōngxi. ___(1)___, wǎngshang mǎi dōngxi hěn fāngbiàn, bù yòng chūmén, dōngxi yě chángcháng bǐ shāngdiàn lǐ piányi. ___(2)___, wǎngshang mǎi dōngxi yě yǒu wèntí: yǒu shíhou shōudào de dōngxi hé zhàopiàn bù yī yàng, zhìliàng yě bù tài hǎo. ___(3)___, hěn duō rén mǎi dōngxi yǐqián, xiān kàn yī kàn biéren xiě de pínglùn, zài juédìng mǎi bù mǎi. Zhuānjiā shuō, wǎngshang mǎi dōngxi de shíhou, yīdìng yào ___(4)___ yī xià jiàgé hé zhìliàng, bù yào zhǐ mǎi zuì piányi de. ___(5)___, wǒmen cái néng mǎi dào yòu piányi yòu hǎo de dōngxi.",
+  "vi": "Ngày nay, ngày càng nhiều người chọn mua đồ trên mạng. Trước hết, mua đồ trên mạng rất tiện, không cần ra khỏi nhà, đồ cũng thường rẻ hơn trong cửa hàng. Nhưng mua đồ trên mạng cũng có vấn đề: có lúc đồ nhận được khác với ảnh, chất lượng cũng không tốt lắm. Vì vậy, nhiều người trước khi mua đồ đều xem trước bình luận người khác viết, rồi mới quyết định có mua hay không. Chuyên gia nói, khi mua đồ trên mạng, nhất định phải so sánh giá cả và chất lượng một chút, đừng chỉ mua thứ rẻ nhất. Như vậy, chúng ta mới mua được đồ vừa rẻ vừa tốt.",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK5 Đọc P1: điền từ/câu vào chỗ trống trong đoạn văn.",
+  "hskPart": 1,
+  "questions": [
+    { "q": "Chỗ trống (1) điền từ nào đúng nhất?", "o": ["首先", "然后", "最后", "可是"], "a": 0, "why": "Đoạn văn liệt kê ưu điểm trước: “首先，网上买东西很方便” — trước hết, mua đồ trên mạng rất tiện." },
+    { "q": "Chỗ trống (2) điền từ nào đúng nhất?", "o": ["但是", "所以", "因为", "如果"], "a": 0, "why": "Chuyển sang mặt trái của mua sắm online: “但是，网上买东西也有问题” — nhưng mua đồ trên mạng cũng có vấn đề." },
+    { "q": "Chỗ trống (3) điền từ nào đúng nhất?", "o": ["因此", "虽然", "比如", "或者"], "a": 0, "why": "Vì có vấn đề về chất lượng nên người ta xem bình luận trước: “因此，很多人买东西以前，先看一看别人写的评论” — vì vậy, nhiều người xem bình luận trước khi mua." },
+    { "q": "Chỗ trống (4) điền từ nào đúng nhất?", "o": ["比较", "忘记", "离开", "送给"], "a": 0, "why": "“一定要比较一下价格和质量” — nhất định phải so sánh giá cả và chất lượng một chút." },
+    { "q": "Chỗ trống (5) điền từ nào đúng nhất?", "o": ["这样", "那样", "为什么", "怎么"], "a": 0, "why": "“这样，我们才能买到又便宜又好的东西” — như vậy, chúng ta mới mua được đồ vừa rẻ vừa tốt." }
+  ]
+},
+{
+  "id": "zh-mock-r5-02",
+  "stage": 5,
+  "title": "Văn phòng mới của công ty",
+  "topic": "Công việc",
+  "text": "小李的公司最近搬到了一个新的地方。新的办公室很大，窗户___(1)___，阳光照进来，房间里很明亮。___(2)___新办公室以后，员工们觉得工作更舒服了。___(3)___，公司还给大家准备了一个休息的地方，中午可以在那里吃饭、休息。___(4)___，公司离地铁站有点儿远，走路要十五分钟。___(5)___这样，员工们还是很喜欢新的办公室，因为环境比以前好多了。",
+  "pinyin": "Xiǎo Lǐ de gōngsī zuìjìn bān dào le yī gè xīn de dìfang. Xīn de bàngōngshì hěn dà, chuānghu ___(1)___, yángguāng zhào jìnlai, fángjiān lǐ hěn míngliàng. ___(2)___ xīn bàngōngshì yǐhòu, yuángōngmen juéde gōngzuò gèng shūfu le. ___(3)___, gōngsī hái gěi dàjiā zhǔnbèi le yī gè xiūxi de dìfang, zhōngwǔ kěyǐ zài nàlǐ chī fàn, xiūxi. ___(4)___, gōngsī lí dìtiě zhàn yǒudiǎnr yuǎn, zǒulù yào shíwǔ fēnzhōng. ___(5)___ zhèyàng, yuángōngmen háishi hěn xǐhuan xīn de bàngōngshì, yīnwèi huánjìng bǐ yǐqián hǎo duō le.",
+  "vi": "Công ty của Tiểu Lý gần đây chuyển đến một nơi mới. Văn phòng mới rất lớn, cửa sổ rất nhiều, ánh nắng chiếu vào, trong phòng rất sáng. Sau khi chuyển vào văn phòng mới, nhân viên thấy làm việc thoải mái hơn. Ngoài ra, công ty còn chuẩn bị cho mọi người một chỗ nghỉ ngơi, buổi trưa có thể ăn cơm, nghỉ ngơi ở đó. Tuy nhiên, công ty cách ga tàu điện ngầm hơi xa, đi bộ mất 15 phút. Dù như vậy, nhân viên vẫn rất thích văn phòng mới, vì môi trường tốt hơn trước nhiều.",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK5 Đọc P1: điền từ/câu vào chỗ trống trong đoạn văn.",
+  "hskPart": 1,
+  "questions": [
+    { "q": "Chỗ trống (1) điền từ nào đúng nhất?", "o": ["很多", "很少", "没有", "一个"], "a": 0, "why": "“窗户很多，阳光照进来，房间里很明亮” — cửa sổ rất nhiều, ánh nắng chiếu vào nên phòng sáng." },
+    { "q": "Chỗ trống (2) điền từ nào đúng nhất?", "o": ["搬进", "搬出", "离开", "回到"], "a": 0, "why": "“搬进新办公室以后” — sau khi chuyển vào văn phòng mới; 搬进 là chuyển vào." },
+    { "q": "Chỗ trống (3) điền từ nào đúng nhất?", "o": ["另外", "可是", "但是", "所以"], "a": 0, "why": "Bổ sung thêm một điểm tốt nữa: “另外，公司还给大家准备了一个休息的地方” — ngoài ra, công ty còn chuẩn bị chỗ nghỉ." },
+    { "q": "Chỗ trống (4) điền từ nào đúng nhất?", "o": ["不过", "因此", "而且", "如果"], "a": 0, "why": "Chuyển sang điểm chưa tốt (xa ga tàu): “不过，公司离地铁站有点儿远” — tuy nhiên, công ty cách ga tàu hơi xa." },
+    { "q": "Chỗ trống (5) điền từ nào đúng nhất?", "o": ["尽管", "因为", "所以", "如果"], "a": 0, "why": "“尽管这样，员工们还是很喜欢新的办公室” — dù như vậy, nhân viên vẫn rất thích văn phòng mới; 尽管…还是 là cặp liên từ nhượng bộ." }
+  ]
+}
+,
+{
+  "id": "zh-mock-r5-03",
+  "stage": 5,
+  "title": "Người lớn học máy tính",
+  "topic": "Học tập",
+  "text": "___(1)___社会的发展，越来越多的工作需要用电脑。___(2)___你不会用电脑，找工作的时候就会遇到很多困难。___(3)___，很多成年人也开始学习电脑。有的去上课，有的在网上看视频，还有的请年轻人帮忙。___(4)___学习电脑一开始很难，___(5)___大家都觉得很有意思，因为学会以后，生活方便多了。",
+  "pinyin": "___(1)___ shèhuì de fāzhǎn, yuè lái yuè duō de gōngzuò xūyào yòng diànnǎo. ___(2)___ nǐ bù huì yòng diànnǎo, zhǎo gōngzuò de shíhou jiù huì yùdào hěn duō kùnnan. ___(3)___, hěn duō chéngnián rén yě kāishǐ xuéxí diànnǎo. Yǒu de qù shàng kè, yǒu de zài wǎngshang kàn shìpín, hái yǒu de qǐng niánqīng rén bāngmáng. ___(4)___ xuéxí diànnǎo yī kāishǐ hěn nán, ___(5)___ dàjiā dōu juéde hěn yǒu yìsi, yīnwèi xuéhuì yǐhòu, shēnghuó fāngbiàn duō le.",
+  "vi": "Theo sự phát triển của xã hội, ngày càng nhiều công việc cần dùng máy tính. Nếu bạn không biết dùng máy tính, lúc tìm việc sẽ gặp rất nhiều khó khăn. Vì vậy, nhiều người lớn cũng bắt đầu học máy tính. Có người đi học lớp, có người xem video trên mạng, có người nhờ người trẻ giúp. Tuy lúc đầu học máy tính rất khó, nhưng mọi người đều thấy rất thú vị, vì học xong rồi, cuộc sống tiện lợi hơn nhiều.",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK5 Đọc P1: điền từ/câu vào chỗ trống trong đoạn văn.",
+  "hskPart": 1,
+  "questions": [
+    { "q": "Chỗ trống (1) điền từ nào đúng nhất?", "o": ["随着", "为了", "因为", "虽然"], "a": 0, "why": "“随着社会的发展” — theo sự phát triển của xã hội; 随着 diễn tả cùng với sự thay đổi." },
+    { "q": "Chỗ trống (2) điền từ nào đúng nhất?", "o": ["如果", "虽然", "因为", "但是"], "a": 0, "why": "“如果你不会用电脑，找工作的时候就会遇到很多困难” — nếu bạn không biết dùng máy tính thì sẽ gặp khó khăn; 如果 là giả thiết." },
+    { "q": "Chỗ trống (3) điền từ nào đúng nhất?", "o": ["因此", "比如", "或者", "可是"], "a": 0, "why": "Vì công việc cần máy tính nên người lớn bắt đầu học: “因此，很多成年人也开始学习电脑” — vì vậy." },
+    { "q": "Chỗ trống (4) điền từ nào đúng nhất?", "o": ["虽然", "如果", "因为", "所以"], "a": 0, "why": "“虽然学习电脑一开始很难” — tuy lúc đầu học máy tính rất khó; 虽然 mở đầu vế nhượng bộ, đi với 但是 ở vế sau." },
+    { "q": "Chỗ trống (5) điền từ nào đúng nhất?", "o": ["但是", "所以", "因为", "如果"], "a": 0, "why": "“但是大家都觉得很有意思” — nhưng mọi người đều thấy rất thú vị; 虽然…但是 là cặp liên từ cố định." }
+  ]
+},
+{
+  "id": "zh-mock-r5-04",
+  "stage": 5,
+  "title": "Chiếc bánh sinh nhật bất ngờ",
+  "topic": "Gia đình",
+  "text": "昨天是小陈妈妈的生日，小陈在网上订了一个蛋糕，想给妈妈一个惊喜。蛋糕是下午三点送到的，可是小陈四点才下班。他怕蛋糕放在门口会坏，就请邻居先帮他拿进屋里。晚上，小陈回到家，妈妈看到蛋糕很高兴，说：“谢谢你，儿子，这个生日我过得很开心。”小陈说：“妈妈，以后每个生日，我都会陪你一起过。”",
+  "pinyin": "Zuótiān shì Xiǎo Chén māma de shēngrì, Xiǎo Chén zài wǎngshang dìng le yī gè dàngāo, xiǎng gěi māma yī gè jīngxǐ. Dàngāo shì xiàwǔ sān diǎn sòng dào de, kěshì Xiǎo Chén sì diǎn cái xiàbān. Tā pà dàngāo fàng zài ménkǒu huì huài, jiù qǐng línjū xiān bāng tā ná jìn wū lǐ. Wǎnshang, Xiǎo Chén huí dào jiā, māma kàndào dàngāo hěn gāoxìng, shuō: “Xièxie nǐ, érzi, zhè gè shēngrì wǒ guò de hěn kāixīn.” Xiǎo Chén shuō: “Māma, yǐhòu měi gè shēngrì, wǒ dōu huì péi nǐ yīqǐ guò.”",
+  "vi": "Hôm qua là sinh nhật mẹ của Tiểu Trần, Tiểu Trần đặt một chiếc bánh kem trên mạng, muốn tạo bất ngờ cho mẹ. Bánh được giao lúc 3 giờ chiều, nhưng Tiểu Trần 4 giờ mới tan làm. Cậu sợ bánh để ở cửa sẽ hỏng, bèn nhờ hàng xóm mang vào nhà trước giúp. Buổi tối, Tiểu Trần về nhà, mẹ thấy bánh rất vui, nói: “Cảm ơn con, con trai, sinh nhật này mẹ qua rất vui.” Tiểu Trần nói: “Mẹ ơi, sau này mỗi sinh nhật, con đều sẽ ở bên mẹ cùng đón.”",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK5 Đọc P2: đọc đoạn văn ngắn, chọn đáp án phù hợp.",
+  "hskPart": 2,
+  "questions": [
+    { "q": "小陈为什么订蛋糕？", "o": ["因为昨天是妈妈的生日，想给妈妈一个惊喜", "因为他自己想吃蛋糕", "因为蛋糕很便宜", "因为邻居让他订"], "a": 0, "why": "Bài viết: 昨天是小陈妈妈的生日，小陈在网上订了一个蛋糕，想给妈妈一个惊喜." },
+    { "q": "蛋糕是几点送到的？", "o": ["下午三点", "下午四点", "上午三点", "晚上七点"], "a": 0, "why": "Bài viết: 蛋糕是下午三点送到的 — bánh được giao lúc 3 giờ chiều." },
+    { "q": "小陈请邻居做什么？", "o": ["先帮他把蛋糕拿进屋里", "帮他做蛋糕", "帮他打电话", "帮他开门"], "a": 0, "why": "Bài viết: 请邻居先帮他拿进屋里 — nhờ hàng xóm mang bánh vào nhà trước giúp." },
+    { "q": "妈妈看到蛋糕怎么样？", "o": ["很高兴，说这个生日过得很开心", "很生气，说蛋糕太贵", "不喜欢蛋糕", "什么也没说"], "a": 0, "why": "Bài viết: 妈妈看到蛋糕很高兴，说“这个生日我过得很开心”." },
+    { "q": "小陈说以后每个生日他会怎么样？", "o": ["陪妈妈一起过", "给妈妈订蛋糕", "请邻居来家里", "去外面吃饭"], "a": 0, "why": "Bài viết: 以后每个生日，我都会陪你一起过 — sau này mỗi sinh nhật con đều ở bên mẹ cùng đón." }
+  ]
+},
+{
+  "id": "zh-mock-r5-05",
+  "stage": 5,
+  "title": "Cô Lý đổi việc",
+  "topic": "Công việc",
+  "text": "李小姐在一家公司工作了三年，最近她想换一个工作。她觉得现在的工作太忙了，每天都要加班到很晚，身体也越来越差。上个星期，她去一家新公司面试，面试她的人问了很多问题，还让她介绍一下自己以前的工作。李小姐说，她最想找的工作是不太忙、离家近的。面试结束以后，她等了三天，终于收到了新公司的电话：她被录取了，工资比以前高，工作时间也比以前少。李小姐很高兴，她决定下个星期一就去新公司上班。",
+  "pinyin": "Lǐ xiǎojiě zài yī jiā gōngsī gōngzuò le sān nián, zuìjìn tā xiǎng huàn yī gè gōngzuò. Tā juéde xiànzài de gōngzuò tài máng le, měitiān dōu yào jiābān dào hěn wǎn, shēntǐ yě yuè lái yuè chà. Shàng gè xīngqī, tā qù yī jiā xīn gōngsī miànshì, miànshì tā de rén wèn le hěn duō wèntí, hái ràng tā jièshào yī xià zìjǐ yǐqián de gōngzuò. Lǐ xiǎojiě shuō, tā zuì xiǎng zhǎo de gōngzuò shì bù tài máng, lí jiā jìn de. Miànshì jiéshù yǐhòu, tā děng le sān tiān, zhōngyú shōudào le xīn gōngsī de diànhuà: tā bèi lùqǔ le, gōngzī bǐ yǐqián gāo, gōngzuò shíjiān yě bǐ yǐqián shǎo. Lǐ xiǎojiě hěn gāoxìng, tā juédìng xià gè xīngqī yī jiù qù xīn gōngsī shàngbān.",
+  "vi": "Cô Lý làm việc ở một công ty được ba năm, gần đây cô muốn đổi việc. Cô thấy công việc hiện tại quá bận, ngày nào cũng phải tăng ca đến rất khuya, sức khỏe cũng ngày càng kém. Tuần trước, cô đến một công ty mới phỏng vấn, người phỏng vấn hỏi rất nhiều câu, còn bảo cô giới thiệu công việc trước đây của mình. Cô Lý nói, công việc cô muốn tìm nhất là không quá bận và gần nhà. Sau khi phỏng vấn kết thúc, cô chờ ba ngày, cuối cùng nhận được điện thoại của công ty mới: cô đã được nhận, lương cao hơn trước, thời gian làm việc cũng ít hơn trước. Cô Lý rất vui, cô quyết định thứ Hai tuần sau sẽ đến công ty mới làm việc.",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK5 Đọc P2: đọc đoạn văn ngắn, chọn đáp án phù hợp.",
+  "hskPart": 2,
+  "questions": [
+    { "q": "李小姐为什么想换工作？", "o": ["现在的工作太忙，身体越来越差", "现在的公司离家太远", "现在的工资太低", "她不喜欢她的同事"], "a": 0, "why": "Bài viết: 现在的工作太忙，身体越来越差 — công việc hiện tại quá bận, sức khỏe ngày càng kém." },
+    { "q": "面试的时候，面试她的人让她做什么？", "o": ["介绍一下自己以前的工作", "写一份报告", "说一说自己的爱好", "介绍一下自己的家人"], "a": 0, "why": "Bài viết: 还让她介绍一下自己以前的工作 — còn bảo cô giới thiệu công việc trước đây." },
+    { "q": "李小姐最想找什么样的工作？", "o": ["不太忙、离家近的", "工资最高的", "离家很远的", "每天都要加班的"], "a": 0, "why": "Bài viết: 她最想找的工作是不太忙、离家近的." },
+    { "q": "新公司的工作怎么样？", "o": ["工资比以前高，工作时间比以前少", "工资比以前低，工作时间比以前多", "工资一样，工作时间一样", "工资很高，但是每天都要加班"], "a": 0, "why": "Bài viết: 工资比以前高，工作时间也比以前少." },
+    { "q": "李小姐什么时候去新公司上班？", "o": ["下个星期一", "这个星期一", "下个月", "明天"], "a": 0, "why": "Bài viết: 她决定下个星期一就去新公司上班 — cô quyết định thứ Hai tuần sau sẽ đến công ty mới." }
+  ]
+},
+{
+  "id": "zh-mock-r5-06",
+  "stage": 5,
+  "title": "Xe đạp công cộng trong thành phố",
+  "topic": "Đời sống",
+  "text": "最近几年，很多城市都出现了共享单车。人们用手机打开一个软件，就能找到附近的单车，骑完以后，把车放在路边就可以了。小王每天上班都骑共享单车，他说这样比坐公共汽车快，也比开车便宜。但是，共享单车也带来了不少问题。有的单车坏了，没有人修；有的被人放在不应该放的地方，影响了大家走路。还有的人骑完车以后不锁车，别人想用也用不了。专家说，共享单车是一个好办法，但是需要大家一起爱护。如果每个人都遵守规则，共享单车会让城市的生活更方便。",
+  "pinyin": "Zuìjìn jǐ nián, hěn duō chéngshì dōu chūxiàn le gòngxiǎng dānchē. Rénmen yòng shǒujī dǎkāi yī gè ruǎnjiàn, jiù néng zhǎodào fùjìn de dānchē, qí wán yǐhòu, bǎ chē fàng zài lù biān jiù kěyǐ le. Xiǎo Wáng měitiān shàngbān dōu qí gòngxiǎng dānchē, tā shuō zhèyàng bǐ zuò gōnggòng qìchē kuài, yě bǐ kāi chē piányi. Dànshì, gòngxiǎng dānchē yě dàilai le bù shǎo wèntí. Yǒu de dānchē huài le, méiyǒu rén xiū; yǒu de bèi rén fàng zài bù yīnggāi fàng de dìfang, yǐngxiǎng le dàjiā zǒulù. Hái yǒu de rén qí wán chē yǐhòu bù suǒ chē, biéren xiǎng yòng yě yòng bù liǎo. Zhuānjiā shuō, gòngxiǎng dānchē shì yī gè hǎo bànfǎ, dànshì xūyào dàjiā yīqǐ àihù. Rúguǒ měi gè rén dōu zūnshǒu guīzé, gòngxiǎng dānchē huì ràng chéngshì de shēnghuó gèng fāngbiàn.",
+  "vi": "Mấy năm gần đây, nhiều thành phố đã xuất hiện xe đạp công cộng. Mọi người mở một phần mềm trên điện thoại là có thể tìm được xe đạp gần đó, đạp xong để xe ở ven đường là được. Tiểu Vương ngày nào đi làm cũng đạp xe công cộng, anh nói như vậy nhanh hơn đi xe buýt, cũng rẻ hơn lái xe. Nhưng xe đạp công cộng cũng mang đến không ít vấn đề. Có xe hỏng rồi, không ai sửa; có xe bị để ở nơi không nên để, ảnh hưởng đến mọi người đi bộ. Còn có người đạp xong không khóa xe, người khác muốn dùng cũng không dùng được. Chuyên gia nói, xe đạp công cộng là một cách hay, nhưng cần mọi người cùng giữ gìn. Nếu mỗi người đều tuân thủ quy tắc, xe đạp công cộng sẽ khiến cuộc sống thành phố tiện lợi hơn.",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK5 Đọc P3: đọc đoạn văn dài, trả lời câu hỏi.",
+  "hskPart": 3,
+  "questions": [
+    { "q": "人们怎么找到附近的共享单车？", "o": ["用手机打开一个软件", "去商店买", "打电话问别人", "在路边等"], "a": 0, "why": "Bài viết: 人们用手机打开一个软件，就能找到附近的单车." },
+    { "q": "小王为什么每天上班都骑共享单车？", "o": ["比坐公共汽车快，也比开车便宜", "因为他没有手机", "因为他喜欢走路", "因为公司离家很远"], "a": 0, "why": "Bài viết: 这样比坐公共汽车快，也比开车便宜." },
+    { "q": "以下哪一项不是文中提到的共享单车的问题？", "o": ["单车坏了，没有人修", "单车被人放在不应该放的地方", "有人骑完车以后不锁车", "共享单车太贵了"], "a": 3, "why": "Bài viết chỉ nhắc ba vấn đề: xe hỏng không ai sửa, xe để sai chỗ, đạp xong không khóa xe; không nói xe đạp công cộng quá đắt." },
+    { "q": "专家说共享单车需要什么？", "o": ["需要大家一起爱护", "需要更多的钱", "需要更快的车", "需要更少的人用"], "a": 0, "why": "Bài viết: 共享单车是一个好办法，但是需要大家一起爱护." },
+    { "q": "如果每个人都遵守规则，共享单车会怎么样？", "o": ["会让城市的生活更方便", "会变得更贵", "会越来越少", "会被取消"], "a": 0, "why": "Bài viết: 如果每个人都遵守规则，共享单车会让城市的生活更方便." }
+  ]
+},
+{
+  "id": "zh-mock-r5-07",
+  "stage": 5,
+  "title": "Thầy Vương và thói quen đọc sách",
+  "topic": "Học tập",
+  "text": "王老师是一位中学老师，他发现，现在的学生越来越不喜欢读书了。他们每天花很多时间看手机、玩游戏，却很少看书。王老师觉得这样下去不好，就想了一个办法：每个星期，他让学生们读一本书，然后在班上介绍这本书。刚开始的时候，很多学生不愿意读，觉得读书很无聊。可是，读了几本书以后，他们慢慢发现，书里有很多有意思的故事，有些故事比游戏还有意思。现在，班上的学生都喜欢上了读书，有的学生一个星期能读两本书。王老师说，读书不但是学习，也是享受生活的一种方法。",
+  "pinyin": "Wáng lǎoshī shì yī wèi zhōngxué lǎoshī, tā fāxiàn, xiànzài de xuésheng yuè lái yuè bù xǐhuan dú shū le. Tāmen měitiān huā hěn duō shíjiān kàn shǒujī, wán yóuxì, què hěn shǎo kàn shū. Wáng lǎoshī juéde zhèyàng xiàqù bù hǎo, jiù xiǎng le yī gè bànfǎ: měi gè xīngqī, tā ràng xuéshengmen dú yī běn shū, ránhòu zài bān shang jièshào zhè běn shū. Gāng kāishǐ de shíhou, hěn duō xuésheng bù yuànyì dú, juéde dú shū hěn wúliáo. Kěshì, dú le jǐ běn shū yǐhòu, tāmen mànmàn fāxiàn, shū lǐ yǒu hěn duō yǒu yìsi de gùshi, yǒu xiē gùshi bǐ yóuxì hái yǒu yìsi. Xiànzài, bān shang de xuésheng dōu xǐhuan shang le dú shū, yǒu de xuésheng yī gè xīngqī néng dú liǎng běn shū. Wáng lǎoshī shuō, dú shū bùdàn shì xuéxí, yě shì xiǎngshòu shēnghuó de yī zhǒng fāngfǎ.",
+  "vi": "Thầy Vương là một giáo viên trung học, thầy phát hiện học sinh bây giờ ngày càng không thích đọc sách. Các em mỗi ngày dành rất nhiều thời gian xem điện thoại, chơi game, nhưng rất ít đọc sách. Thầy Vương thấy cứ như vậy thì không tốt, bèn nghĩ ra một cách: mỗi tuần, thầy bảo học sinh đọc một cuốn sách, rồi giới thiệu cuốn sách đó trong lớp. Lúc mới bắt đầu, nhiều học sinh không muốn đọc, thấy đọc sách rất chán. Nhưng sau khi đọc vài cuốn sách, các em dần phát hiện trong sách có nhiều câu chuyện thú vị, có câu chuyện còn thú vị hơn cả game. Bây giờ, học sinh trong lớp đều thích đọc sách, có em một tuần đọc được hai cuốn sách. Thầy Vương nói, đọc sách không chỉ là học tập, mà còn là một cách tận hưởng cuộc sống.",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK5 Đọc P3: đọc đoạn văn dài, trả lời câu hỏi.",
+  "hskPart": 3,
+  "questions": [
+    { "q": "王老师发现现在的学生怎么样？", "o": ["越来越不喜欢读书了", "越来越喜欢读书了", "每天都去图书馆", "不喜欢玩游戏"], "a": 0, "why": "Bài viết: 现在的学生越来越不喜欢读书了." },
+    { "q": "学生们每天花很多时间做什么？", "o": ["看手机、玩游戏", "读书、写字", "运动、跑步", "做作业、复习"], "a": 0, "why": "Bài viết: 他们每天花很多时间看手机、玩游戏，却很少看书." },
+    { "q": "王老师想了什么办法？", "o": ["每个星期让学生读一本书，然后在班上介绍", "不让学生看手机", "每天给学生很多作业", "带学生去图书馆玩"], "a": 0, "why": "Bài viết: 每个星期，他让学生们读一本书，然后在班上介绍这本书." },
+    { "q": "刚开始的时候，学生们怎么样？", "o": ["不愿意读，觉得读书很无聊", "很喜欢读书", "每天都读很多书", "不想去上学"], "a": 0, "why": "Bài viết: 刚开始的时候，很多学生不愿意读，觉得读书很无聊." },
+    { "q": "现在班上的学生怎么样？", "o": ["都喜欢上了读书，有的学生一个星期能读两本书", "还是不喜欢读书", "只喜欢玩游戏", "不愿意去上学"], "a": 0, "why": "Bài viết: 现在，班上的学生都喜欢上了读书，有的学生一个星期能读两本书." }
+  ]
+}
+,
+{
+  "id": "zh-mock-r5-08",
+  "stage": 5,
+  "title": "Tiểu Trương bỏ thói quen trì hoãn",
+  "topic": "Học tập",
+  "text": "小张是一个大学生，他有一个不好的习惯：做什么事情都喜欢拖到最后。老师布置的作业，他总是等到最后一天才开始做；要考试了，他才开始看书。每次这样，他都很着急，有时候一晚上不睡觉，结果考试的时候，头脑不清楚，成绩也不好。去年，小张决定改掉这个习惯。他买了一个本子，每天早上把要做的事情写下来，做完一件，就画掉一件。三个月以后，他发现，自己的时间比以前多了，心情也比以前好了。他说：“不是时间不够，而是我们没有好好安排时间。”",
+  "pinyin": "Xiǎo Zhāng shì yī gè dàxuéshēng, tā yǒu yī gè bù hǎo de xíguàn: zuò shénme shìqing dōu xǐhuan tuō dào zuìhòu. Lǎoshī bùzhì de zuòyè, tā zǒngshì děng dào zuìhòu yī tiān cái kāishǐ zuò; yào kǎoshì le, tā cái kāishǐ kàn shū. Měi cì zhèyàng, tā dōu hěn zháojí, yǒu shíhou yī wǎnshang bù shuì jiào, jiéguǒ kǎoshì de shíhou, tóunǎo bù qīngchu, chéngjì yě bù hǎo. Qùnián, Xiǎo Zhāng juédìng gǎi diào zhè gè xíguàn. Tā mǎi le yī gè běnzi, měitiān zǎoshang bǎ yào zuò de shìqing xiě xiàlai, zuò wán yī jiàn, jiù huà diào yī jiàn. Sān gè yuè yǐhòu, tā fāxiàn, zìjǐ de shíjiān bǐ yǐqián duō le, xīnqíng yě bǐ yǐqián hǎo le. Tā shuō: “Bù shì shíjiān bù gòu, ér shì wǒmen méiyǒu hǎohǎo ānpái shíjiān.”",
+  "vi": "Tiểu Trương là một sinh viên đại học, cậu có một thói quen xấu: làm việc gì cũng thích kéo dài đến phút cuối. Bài tập thầy giao, cậu luôn đợi đến ngày cuối cùng mới bắt đầu làm; sắp thi rồi cậu mới bắt đầu đọc sách. Lần nào như vậy cậu cũng rất sốt ruột, có lúc cả đêm không ngủ, kết quả là lúc thi đầu óc không tỉnh táo, điểm cũng không tốt. Năm ngoái, Tiểu Trương quyết định bỏ thói quen này. Cậu mua một cuốn sổ, mỗi sáng viết ra những việc cần làm, làm xong một việc thì gạch đi một việc. Ba tháng sau, cậu phát hiện thời gian của mình nhiều hơn trước, tâm trạng cũng tốt hơn trước. Cậu nói: “Không phải thời gian không đủ, mà là chúng ta không sắp xếp thời gian cho tốt.”",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK5 Đọc P3: đọc đoạn văn dài, trả lời câu hỏi.",
+  "hskPart": 3,
+  "questions": [
+    { "q": "小张有什么不好的习惯？", "o": ["做什么事情都喜欢拖到最后", "不喜欢做作业", "不喜欢看书", "每天都起得很晚"], "a": 0, "why": "Bài viết: 做什么事情都喜欢拖到最后 — làm việc gì cũng thích kéo dài đến phút cuối." },
+    { "q": "小张什么时候开始做老师布置的作业？", "o": ["等到最后一天才开始做", "老师一布置就开始做", "考试以后才开始做", "从来不做"], "a": 0, "why": "Bài viết: 总是等到最后一天才开始做 — luôn đợi đến ngày cuối cùng mới bắt đầu làm." },
+    { "q": "这样做有什么结果？", "o": ["很着急，有时候一晚上不睡觉，考试时头脑不清楚，成绩不好", "考试成绩很好", "时间越来越多", "心情越来越好"], "a": 0, "why": "Bài viết: 每次这样，他都很着急，有时候一晚上不睡觉，结果考试的时候，头脑不清楚，成绩也不好." },
+    { "q": "小张用什么办法改掉这个习惯？", "o": ["买一个本子，每天早上把要做的事情写下来，做完一件画掉一件", "不睡觉，一直学习", "请别人帮他做作业", "每天晚上看电视到很晚"], "a": 0, "why": "Bài viết: 买了一个本子，每天早上把要做的事情写下来，做完一件，就画掉一件." },
+    { "q": "从小张的故事中，我们可以学到什么？", "o": ["不是时间不够，而是我们没有好好安排时间", "时间总是不够用", "做事情要拖到最后", "不用安排时间也可以"], "a": 0, "why": "Bài viết: “不是时间不够，而是我们没有好好安排时间。”" }
+  ]
+},
+{
+  "id": "zh-mock-r5-09",
+  "stage": 5,
+  "title": "Sức khỏe không mua được bằng tiền",
+  "topic": "Sức khỏe",
+  "text": "最近，越来越多的人开始注意健康。以前，人们觉得吃得好就是身体好，现在，大家都知道，身体好不但要吃得好，还要多运动、早睡觉。小李的爸爸以前很喜欢吃肉，很少吃蔬菜，每天晚上都要工作到很晚。去年，他生了一场病，住了一个星期的医院。从那以后，他每天早上都去公园锻炼，吃饭的时候也多吃蔬菜，少吃肉。半年以后，他的身体好了很多，脸上的笑容也多了。小李说：“健康不是有钱就能买到的，要靠每天的好习惯。”",
+  "pinyin": "Zuìjìn, yuè lái yuè duō de rén kāishǐ zhùyì jiànkāng. Yǐqián, rénmen juéde chī de hǎo jiù shì shēntǐ hǎo, xiànzài, dàjiā dōu zhīdào, shēntǐ hǎo bùdàn yào chī de hǎo, hái yào duō yùndòng, zǎo shuì jiào. Xiǎo Lǐ de bàba yǐqián hěn xǐhuan chī ròu, hěn shǎo chī shūcài, měitiān wǎnshang dōu yào gōngzuò dào hěn wǎn. Qùnián, tā shēng le yī chǎng bìng, zhù le yī gè xīngqī de yīyuàn. Cóng nà yǐhòu, tā měitiān zǎoshang dōu qù gōngyuán duànliàn, chī fàn de shíhou yě duō chī shūcài, shǎo chī ròu. Bàn nián yǐhòu, tā de shēntǐ hǎo le hěn duō, liǎn shang de xiàoróng yě duō le. Xiǎo Lǐ shuō: “Jiànkāng bù shì yǒu qián jiù néng mǎi dào de, yào kào měitiān de hǎo xíguàn.”",
+  "vi": "Gần đây, ngày càng nhiều người bắt đầu chú ý đến sức khỏe. Trước đây, mọi người cho rằng ăn ngon là sức khỏe tốt, bây giờ mọi người đều biết, sức khỏe tốt không chỉ cần ăn ngon, mà còn phải vận động nhiều, ngủ sớm. Bố của Tiểu Lý trước đây rất thích ăn thịt, rất ít ăn rau, tối nào cũng phải làm việc đến khuya. Năm ngoái, ông bị một trận ốm, nằm viện một tuần. Từ đó về sau, sáng nào ông cũng đến công viên tập thể dục, lúc ăn cơm cũng ăn nhiều rau, ít ăn thịt. Nửa năm sau, sức khỏe của ông tốt hơn nhiều, nụ cười trên mặt cũng nhiều hơn. Tiểu Lý nói: “Sức khỏe không phải có tiền là mua được, mà phải nhờ thói quen tốt mỗi ngày.”",
+  "note": "Đoạn đọc tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập). HSK5 Đọc P3: đọc đoạn văn dài, trả lời câu hỏi.",
+  "hskPart": 3,
+  "questions": [
+    { "q": "以前人们觉得什么？", "o": ["吃得好就是身体好", "多运动就是身体好", "早睡觉就是身体好", "吃得少就是身体好"], "a": 0, "why": "Bài viết: 以前，人们觉得吃得好就是身体好 — trước đây mọi người cho rằng ăn ngon là sức khỏe tốt." },
+    { "q": "现在大家知道身体好还需要什么？", "o": ["多运动、早睡觉", "多吃肉", "工作到很晚", "少喝水"], "a": 0, "why": "Bài viết: 身体好不但要吃得好，还要多运动、早睡觉." },
+    { "q": "小李的爸爸以前怎么样？", "o": ["很喜欢吃肉，很少吃蔬菜，每天晚上工作到很晚", "每天早上都去公园锻炼", "很喜欢吃蔬菜", "每天都早睡觉"], "a": 0, "why": "Bài viết: 以前很喜欢吃肉，很少吃蔬菜，每天晚上都要工作到很晚." },
+    { "q": "生病以后，小李的爸爸做了什么改变？", "o": ["每天早上锻炼，多吃蔬菜，少吃肉", "每天晚上工作到很晚", "不再去医院", "每天都吃很多肉"], "a": 0, "why": "Bài viết: 每天早上都去公园锻炼，吃饭的时候也多吃蔬菜，少吃肉." },
+    { "q": "小李说什么？", "o": ["健康不是有钱就能买到的，要靠每天的好习惯", "健康是可以用钱买到的", "生病以后不用改变习惯", "吃肉对身体最好"], "a": 0, "why": "Bài viết: “健康不是有钱就能买到的，要靠每天的好习惯。”" }
+  ]
+},
+{ "id": "zh-mock-r6-01", "stage": 6, "title": "Chọn câu sai ngữ pháp — bài 1", "topic": "Ngữ pháp", "hskPart": 1,
+  "text": "请从下面四个句子中选出有语法错误的那个句子。",
+  "pinyin": "Qǐng cóng xiàmiàn sì gè jùzi zhōng xuǎn chū yǒu yǔfǎ cuòwù de nà gè jùzi.",
+  "vi": "Hãy chọn ra câu có lỗi ngữ pháp trong bốn câu dưới đây.",
+  "note": "Dạng HSK6 Đọc Phần 1 — chọn câu có lỗi ngữ pháp (đề thật: 10 câu). Đoạn tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập).",
+  "questions": [
+   { "q": "Câu nào có lỗi ngữ pháp?", "o": ["他把桌子上的书整理好了。", "他把衣服洗好了。", "他把这件事告诉了大家。", "他把门关了上。"], "a": 3, "why": "Câu D sai: 关上 là động từ + bổ ngữ xu hướng, phải nói 把门关上了 (hoặc 把门关上), không nói 关了上. Các câu còn lại đều dùng đúng cấu trúc 把字句." },
+   { "q": "Câu nào có lỗi ngữ pháp?", "o": ["他的钱包被小偷偷走了。", "这本书被他借走了。", "这座桥被修建了三年。", "这件事被大家知道了。"], "a": 2, "why": "Câu C sai: 被字句 không đi với bổ ngữ thời gian kéo dài như 了三年; muốn nói cầu xây trong ba năm thì nói 这座桥建了三年 (hoặc 这座桥用了三年时间建成). Các câu còn lại đều dùng đúng 被字句." },
+   { "q": "Câu nào có lỗi ngữ pháp?", "o": ["她不但聪明，而且很勤奋。", "他们不但住在一个小区，而且还是同事。", "他不但会弹钢琴，而且会拉小提琴。", "不但他学习好，而且人缘也很好。"], "a": 3, "why": "Câu D sai: chủ ngữ 他 phải đứng trước 不但 (他不但……，而且……); chỉ khi hai vế có chủ ngữ khác nhau mới đặt chủ ngữ sau 不但. Sửa: 他不但学习好，而且人缘也很好." },
+   { "q": "Câu nào có lỗi ngữ pháp?", "o": ["他学习越努力，越成绩好。", "他越跑越快。", "他越努力，成绩越好。", "雨越下越大。"], "a": 0, "why": "Câu A sai: cấu trúc 越……，越…… thì vế sau vẫn giữ trật tự chủ ngữ + vị ngữ (越成绩好 sai trật tự). Sửa: 他越努力学习，成绩越好." },
+   { "q": "Câu nào có lỗi ngữ pháp?", "o": ["因为下雨，所以比赛取消了。", "既然你来了，就一起吃饭吧。", "如果明天下雨，就不去爬山了。", "因为他很忙，但是他还是来了。"], "a": 3, "why": "Câu D sai: 因为 không đi với 但是 (因为 đi với 所以; 虽然 mới đi với 但是). Sửa: 虽然他很忙，但是他还是来了. hoặc 因为他很忙，所以来晚了." }
+  ] },
+{ "id": "zh-mock-r6-02", "stage": 6, "title": "Chọn câu sai ngữ pháp — bài 2", "topic": "Ngữ pháp", "hskPart": 1,
+  "text": "请从下面四个句子中选出有语法错误的那个句子。",
+  "pinyin": "Qǐng cóng xiàmiàn sì gè jùzi zhōng xuǎn chū yǒu yǔfǎ cuòwù de nà gè jùzi.",
+  "vi": "Hãy chọn ra câu có lỗi ngữ pháp trong bốn câu dưới đây.",
+  "note": "Dạng HSK6 Đọc Phần 1 — chọn câu có lỗi ngữ pháp (đề thật: 10 câu). Đoạn tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập).",
+  "questions": [
+   { "q": "Câu nào có lỗi ngữ pháp?", "o": ["这件衣服大约两百块钱。", "他大约三十岁左右就结婚了。", "他今年三十岁。", "从这里到车站要走十分钟左右。"], "a": 1, "why": "Câu B sai: 大约 và 左右 đều chỉ ước lượng, dùng cùng lúc là thừa. Sửa: 他三十岁左右就结婚了. hoặc 他大约三十岁就结婚了." },
+   { "q": "Câu nào có lỗi ngữ pháp?", "o": ["学校要提高食堂的管理办法。", "我们要提高工作效率。", "我们要提高汉语水平。", "工厂要改进产品的生产工艺。"], "a": 0, "why": "Câu A sai: 办法 không đi với 提高 (phải dùng 改进/完善办法); 水平/效率 mới đi với 提高, còn 办法/方法/工艺 đi với 改进. Sửa: 学校要改进食堂的管理办法." },
+   { "q": "Câu nào có lỗi ngữ pháp?", "o": ["在这次活动中，我们学到了很多。", "通过这次活动，我们学到了很多。", "这次讲座使我们对环境保护有了新的认识。", "通过这次讲座，使我们对环境保护有了新的认识。"], "a": 3, "why": "Câu D sai: 通过……，使…… dùng cùng lúc làm câu mất chủ ngữ (lỗi mất chủ ngữ thường gặp ở HSK6). Sửa: 通过这次讲座，我们对环境保护有了新的认识. hoặc 这次讲座使我们对环境保护有了新的认识." },
+   { "q": "Câu nào có lỗi ngữ pháp?", "o": ["这是他昨天买的书。", "这本书是他写的。", "这本书的作者是他写的。", "他写了一本书。"], "a": 2, "why": "Câu C sai: “这本书的作者是……” và “这本书是……写的” là hai cách nói khác nhau, trộn lại thành câu sai. Sửa: 这本书的作者是他. hoặc 这本书是他写的." },
+   { "q": "Câu nào có lỗi ngữ pháp?", "o": ["他高高兴兴地昨天去上班了。", "他高高兴兴地去上班了。", "昨天他去上班了。", "他昨天高高兴兴地去上班了。"], "a": 0, "why": "Câu A sai: trạng ngữ thời gian 昨天 phải đứng trước trạng ngữ cách thức 高高兴兴地. Sửa: 他昨天高高兴兴地去上班了." }
+  ] },
+{ "id": "zh-mock-r6-03", "stage": 6, "title": "Điền câu vào đoạn văn ngắn — bài 1", "topic": "Đời sống", "hskPart": 2,
+  "text": "下面每段话中有一个空缺处，请从四个句子中选择最合适的一句填入。",
+  "pinyin": "Xiàmiàn měi duàn huà zhōng yǒu yī gè kòngquē chù, qǐng cóng sì gè jùzi zhōng xuǎnzé zuì héshì de yī jù tián rù.",
+  "vi": "Mỗi đoạn văn dưới đây có một chỗ trống, hãy chọn câu phù hợp nhất trong bốn câu để điền vào.",
+  "note": "Dạng HSK6 Đọc Phần 2 — đọc đoạn văn ngắn có chỗ trống, điền câu đúng (đề thật: 10 câu). Đoạn tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập).",
+  "questions": [
+   { "q": "住在同一个小区里，邻居之间互相帮助是很常见的事。______。比如，张阿姨出门买菜的时候，常常顺便帮楼下的王奶奶带一些东西回来。文中画线处应填入哪一句？", "o": ["王奶奶年纪大了，一个人住，出门买东西不太方便。", "小区门口新开了一家超市。", "张阿姨的女儿在北京上大学。", "王奶奶每天下午都去公园散步。"], "a": 0, "why": "Chỗ trống cần một câu giải thích vì sao hàng xóm hay giúp đỡ: 王奶奶年纪大了，一个人住，出门不方便 — nên câu sau mới có ví dụ 张阿姨顺便帮 bà mua đồ. Các câu còn lại không liên quan tới việc giúp đỡ." },
+   { "q": "现在越来越多的人喜欢在网上买东西。______。收到货以后，如果不满意，还可以在七天内退货。文中画线处应填入哪一句？", "o": ["网上的东西都很好看。", "快递员每天都很忙。", "我昨天买了一件衣服。", "这样不但方便，而且常常比商店里便宜。"], "a": 3, "why": "Chỗ trống cần nêu lý do mọi người thích mua online, nối với câu sau về đổi/trả hàng: 方便又便宜. Các câu còn lại hoặc quá chung chung, hoặc lạc đề." },
+   { "q": "每天早上，公园里都有很多人在跑步。______。他们说，跑步不但能锻炼身体，还能让一整天都精神饱满。文中画线处应填入哪一句？", "o": ["跑步的时候要穿舒服的鞋子。", "我昨天也去公园散步了。", "这些人大多是住在附近的居民。", "公园里的树长得很高。"], "a": 2, "why": "Chỗ trống cần giới thiệu những người chạy bộ đó là ai, để câu sau 他们说 mới có chủ thể rõ ràng. Các câu còn lại không nói về những người này." },
+   { "q": "小李以前从来不做饭，总是在外面吃。______。现在，他不但会做家常菜，还经常请朋友来家里吃饭。文中画线处应填入哪一句？", "o": ["他每天中午都在单位吃午饭。", "自从搬了新家，他开始学着自己做饭。", "他家附近有很多饭馆。", "他最喜欢吃妈妈做的菜。"], "a": 1, "why": "Chỗ trống cần nói sự thay đổi từ “không nấu ăn” sang “biết nấu ăn”: 自从搬了新家，他开始学着自己做饭 — nối được với 现在，他不但会做家常菜. Các câu còn lại không tạo ra bước ngoặt này." },
+   { "q": "我们小区每个月都会办一次读书会。______。大家轮流介绍一本自己喜欢的书，再一起讨论。文中画线处应填入哪一句？", "o": ["每次活动都有二十多人参加。", "小区门口有一个书店。", "我上个月读了一本小说。", "书里的故事非常感人。"], "a": 0, "why": "Chỗ trống cần giới thiệu quy mô buổi đọc sách, nối với câu sau 大家轮流介绍书: 每次活动都有二十多人参加. Các câu còn lại không liên quan tới hoạt động của buổi đọc sách." }
+  ] },
+{ "id": "zh-mock-r6-04", "stage": 6, "title": "Điền câu vào đoạn văn ngắn — bài 2", "topic": "Đời sống", "hskPart": 2,
+  "text": "下面每段话中有一个空缺处，请从四个句子中选择最合适的一句填入。",
+  "pinyin": "Xiàmiàn měi duàn huà zhōng yǒu yī gè kòngquē chù, qǐng cóng sì gè jùzi zhōng xuǎnzé zuì héshì de yī jù tián rù.",
+  "vi": "Mỗi đoạn văn dưới đây có một chỗ trống, hãy chọn câu phù hợp nhất trong bốn câu để điền vào.",
+  "note": "Dạng HSK6 Đọc Phần 2 — đọc đoạn văn ngắn có chỗ trống, điền câu đúng (đề thật: 10 câu). Đoạn tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập).",
+  "questions": [
+   { "q": "小王刚到公司的时候，什么都不懂。______。不到半年，他已经能独立完成工作了。文中画线处应填入哪一句？", "o": ["公司的食堂饭菜很好吃。", "他每天早上八点到公司。", "他的办公桌在窗户旁边。", "他每天都认真向同事请教，还做了很多笔记。"], "a": 3, "why": "Chỗ trống cần nói Tiểu Vương đã làm gì để từ “什么都不懂” tiến bộ nhanh: 认真向同事请教，还做了很多笔记. Các câu còn lại chỉ là chi tiết vụn vặt, không giải thích sự tiến bộ." },
+   { "q": "去一个陌生的地方旅行之前，最好先做一些准备。______。这样到了那里，就不会手忙脚乱了。文中画线处应填入哪一句？", "o": ["我去年去过一次上海。", "那里的风景非常美丽。", "可以先查一查当地的天气和交通情况。", "旅行的时候要带很多衣服。"], "a": 2, "why": "Chỗ trống cần nêu cụ thể việc chuẩn bị nào nên làm trước chuyến đi: 查天气和交通情况 — nối với 这样到了那里，就不会手忙脚乱. Các câu còn lại không phải là việc chuẩn bị." },
+   { "q": "水是生活中不可缺少的东西，可是很多人并没有意识到它有多宝贵。______。洗手的时候不要一直开着水龙头，洗完菜的水还可以用来浇花。文中画线处应填入哪一句？", "o": ["自来水是从水厂送来的。", "其实，节约用水可以从身边的小事做起。", "我家每个月的水费都不多。", "夏天的时候大家都喜欢喝水。"], "a": 1, "why": "Chỗ trống cần câu khái quát dẫn vào các ví dụ tiết kiệm nước ở câu sau: 节约用水可以从身边的小事做起. Các câu còn lại không dẫn vào được hai ví dụ cụ thể đó." },
+   { "q": "学乐器不是一件容易的事，需要长时间的练习。______。只有这样，才能慢慢弹出好听的曲子。文中画线处应填入哪一句？", "o": ["刚开始的时候，每天坚持练半个小时就够了。", "钢琴的声音非常好听。", "我小时候学过一年小提琴。", "乐器店里有各种各样的乐器。"], "a": 0, "why": "Chỗ trống cần lời khuyên cụ thể về cách luyện tập, nối với 只有这样，才能慢慢弹出好听的曲子: 每天坚持练半个小时. Các câu còn lại không nói về việc luyện tập." },
+   { "q": "现在很多人工作很忙，常常随便吃一点快餐。______。时间长了，身体很容易出问题。文中画线处应填入哪一句？", "o": ["快餐店里的座位很舒服。", "我中午一般吃一碗面。", "很多人喜欢吃辣的食物。", "虽然快餐方便，但是营养往往不够全面。"], "a": 3, "why": "Chỗ trống cần nêu mặt trái của thức ăn nhanh để giải thích vì sao 身体很容易出问题: 虽然方便，但是营养不够全面. Các câu còn lại không liên quan tới sức khỏe." }
+  ] },
+{ "id": "zh-mock-r6-05", "stage": 6, "title": "Điền câu vào chỗ trống: Sống chậm lại", "topic": "Đời sống", "hskPart": 3,
+  "text": "现在的生活节奏越来越快，很多人每天都像在赛跑一样。（1）______。于是，越来越多的人开始提倡“慢生活”。（2）______。比如，每天早上给自己留十分钟，慢慢地吃一顿早饭；下班以后，关掉手机，陪家人散散步。（3）______。有一次，一位朋友告诉我，他每天坚持写日记，记录当天让自己开心的三件小事。（4）______。当然，慢生活并不是让大家什么都不做，而是希望大家在忙碌的时候，也能停下来想一想：自己真正想要的是什么。（5）______。",
+  "pinyin": "Xiànzài de shēnghuó jiézòu yuè lái yuè kuài, hěn duō rén měitiān dōu xiàng zài sàipǎo yīyàng. Yúshì, yuè lái yuè duō de rén kāishǐ tíchàng “màn shēnghuó”. Bǐrú, měitiān zǎoshang gěi zìjǐ liú shí fēnzhōng, mànmàn de chī yī dùn zǎofàn; xiàbān yǐhòu, guān diào shǒujī, péi jiārén sànsàn bù. Yǒu yī cì, yī wèi péngyou gàosu wǒ, tā měitiān jiānchí xiě rìjì, jìlù dàngtiān ràng zìjǐ kāixīn de sān jiàn xiǎoshì. Dāngrán, màn shēnghuó bìng bù shì ràng dàjiā shénme dōu bù zuò, ér shì xīwàng dàjiā zài mánglù de shíhou, yě néng tíng xiàlái xiǎng yī xiǎng: zìjǐ zhēnzhèng xiǎng yào de shì shénme.",
+  "vi": "Nhịp sống bây giờ ngày càng nhanh, nhiều người mỗi ngày như đang chạy đua vậy. (1)______. Vì thế, ngày càng nhiều người bắt đầu đề xướng “sống chậm”. (2)______. Ví dụ: mỗi sáng dành cho mình mười phút, ăn sáng từ tốn; sau giờ làm, tắt điện thoại, cùng gia đình đi dạo. (3)______. Có lần, một người bạn nói với tôi, anh ấy kiên trì viết nhật ký mỗi ngày, ghi lại ba việc nhỏ khiến mình vui trong ngày hôm đó. (4)______. Dĩ nhiên, sống chậm không phải là bảo mọi người không làm gì cả, mà là mong mọi người trong lúc bận rộn cũng có thể dừng lại nghĩ xem: mình thật sự muốn gì. (5)______.",
+  "note": "Dạng HSK6 Đọc Phần 3 — đọc đoạn văn, điền câu vào chỗ trống (đề thật: 10 câu, 2 đoạn × 5 câu). Đoạn tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập).",
+  "questions": [
+   { "q": "第（1）处应填入哪一句？", "o": ["很多人每天早上都要坐地铁上班。", "现在的手机功能越来越多。", "工作、学习、吃饭、睡觉，好像每件事都在赶时间。", "城市里的交通越来越方便了。"], "a": 2, "why": "Chỗ (1) cần câu miêu tả cụ thể cảm giác “như đang chạy đua”: 工作、学习、吃饭、睡觉，好像每件事都在赶时间 — nối với 于是，越来越多的人开始提倡“慢生活”. Các câu còn lại không nói về nhịp sống gấp gáp." },
+   { "q": "第（2）处应填入哪一句？", "o": ["很多人每天工作超过十个小时。", "所谓慢生活，就是放慢脚步，认真对待生活中的每一件小事。", "现在很多人都喜欢住在城市里。", "慢生活这个词最早出现在国外。"], "a": 1, "why": "Chỗ (2) cần câu giải thích “慢生活” là gì, vì câu sau mới đưa ví dụ 比如，每天早上……. Các câu còn lại không giải thích khái niệm này." },
+   { "q": "第（3）处应填入哪一句？", "o": ["这些看起来微不足道的小事，却能让人重新感受到生活的味道。", "吃早饭对身体健康很重要。", "散步的时候最好不要看手机。", "很多人下班以后喜欢看电视。"], "a": 0, "why": "Chỗ (3) cần câu tổng kết ý nghĩa của các ví dụ vừa nêu (ăn sáng chậm, đi dạo cùng gia đình): 这些看起来微不足道的小事，却能让人重新感受到生活的味道. Các câu còn lại chỉ là nhận xét riêng lẻ, không tổng kết." },
+   { "q": "第（4）处应填入哪一句？", "o": ["他的字写得非常漂亮。", "他每天早上六点起床。", "他最喜欢读历史方面的书。", "他说，写了半年以后，他的心情比以前平静多了。"], "a": 3, "why": "Chỗ (4) cần kết quả của việc viết nhật ký mỗi ngày: 写了半年以后，他的心情比以前平静多了 — đây mới là tác dụng của thói quen đó. Các câu còn lại không liên quan tới hiệu quả của việc viết nhật ký." },
+   { "q": "第（5）处应填入哪一句？", "o": ["慢生活在年轻人中很流行。", "现在的生活节奏比以前快多了。", "只有找到适合自己的节奏，生活才会变得轻松而充实。", "很多人都想换一份轻松的工作。"], "a": 2, "why": "Chỗ (5) cần câu kết tổng kết toàn bài: 只有找到适合自己的节奏，生活才会变得轻松而充实 — hô ứng với ý “停下来想一想：自己真正想要的是什么”. Các câu còn lại không kết được bài." }
+  ] },
+{ "id": "zh-mock-r6-06", "stage": 6, "title": "Điền câu vào chỗ trống: Điện thoại và trò chuyện", "topic": "Xã hội", "hskPart": 3,
+  "text": "手机让人们的联系变得非常方便。想念远方的朋友时，只要发一条消息，几秒钟就能收到回复。（1）______。有调查显示，现在的年轻人每天花在手机上的时间超过了四个小时。（2）______。在饭桌上，大家都在低头看手机，没有人愿意先开口说话。（3）______。其实，真正的交流不只是传递信息，更需要看到对方的表情、听到对方的声音。（4）______。一个微笑、一次握手、一句面对面的问候，往往比屏幕上的文字更有温度。（5）______。",
+  "pinyin": "Shǒujī ràng rénmen de liánxì biàn de fēicháng fāngbiàn. Xiǎngniàn yuǎnfāng de péngyou shí, zhǐyào fā yī tiáo xiāoxi, jǐ miǎo zhōng jiù néng shōudào huífù. Yǒu diàochá xiǎnshì, xiànzài de niánqīngrén měitiān huā zài shǒujī shàng de shíjiān chāoguò le sì gè xiǎoshí. Zài fànzhuō shàng, dàjiā dōu zài dītóu kàn shǒujī, méiyǒu rén yuànyì xiān kāikǒu shuōhuà. Qíshí, zhēnzhèng de jiāoliú bù zhǐ shì chuándì xìnxī, gèng xūyào kàndào duìfāng de biǎoqíng, tīngdào duìfāng de shēngyīn. Yī gè wēixiào, yī cì wòshǒu, yī jù miànduìmiàn de wènhòu, wǎngwǎng bǐ píngmù shàng de wénzì gèng yǒu wēndù.",
+  "vi": "Điện thoại làm cho việc liên lạc giữa mọi người trở nên rất tiện lợi. Khi nhớ bạn ở xa, chỉ cần gửi một tin nhắn, vài giây sau đã nhận được hồi âm. (1)______. Có khảo sát cho thấy, người trẻ bây giờ mỗi ngày dành hơn bốn tiếng cho điện thoại. (2)______. Trên bàn ăn, ai cũng cúi đầu nhìn điện thoại, không ai chịu mở miệng nói trước. (3)______. Thật ra, giao tiếp thật sự không chỉ là truyền thông tin, mà còn cần nhìn thấy nét mặt đối phương, nghe được giọng nói của đối phương. (4)______. Một nụ cười, một cái bắt tay, một câu chào hỏi mặt đối mặt thường ấm áp hơn nhiều so với chữ trên màn hình. (5)______.",
+  "note": "Dạng HSK6 Đọc Phần 3 — đọc đoạn văn, điền câu vào chỗ trống (đề thật: 10 câu, 2 đoạn × 5 câu). Đoạn tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập).",
+  "questions": [
+   { "q": "第（1）处应填入哪一句？", "o": ["发消息比打电话更方便。", "可是，方便的联系并没有让人们的心离得更近。", "现在的手机价格越来越便宜了。", "很多人都喜欢用手机拍照。"], "a": 1, "why": "Chỗ (1) cần câu chuyển ý: liên lạc tiện nhưng lòng người không gần nhau hơn — dẫn vào số liệu khảo sát và hiện tượng cúi đầu nhìn điện thoại ở các câu sau. Các câu còn lại không tạo ra bước chuyển này." },
+   { "q": "第（2）处应填入哪一句？", "o": ["更让人担心的是，很多人即使和家人朋友坐在一起，也离不开手机。", "年轻人的视力越来越差了。", "手机的电池可以用一整天。", "调查一共访问了一千多名年轻人。"], "a": 0, "why": "Chỗ (2) cần câu nối số liệu “hơn bốn tiếng mỗi ngày” với ví dụ trên bàn ăn ở câu sau: 即使和家人朋友坐在一起，也离不开手机. Các câu còn lại không nối được hai ý này." },
+   { "q": "第（3）处应填入哪一句？", "o": ["饭桌上的菜一般都很好吃。", "很多人吃饭的时候喜欢看电视。", "现在的餐厅都提供免费无线网络。", "这样的场景，在今天的生活中已经越来越常见了。"], "a": 3, "why": "Chỗ (3) cần câu nhận xét khái quát về cảnh tượng vừa miêu tả (cả bàn ăn cúi đầu nhìn điện thoại): 这样的场景已经越来越常见了. Các câu còn lại lạc sang chuyện ăn uống, không tổng kết cảnh tượng." },
+   { "q": "第（4）处应填入哪一句？", "o": ["发消息的时候要注意用词礼貌。", "表情符号可以表达很多意思。", "只有面对面的时候，我们才能真正感受到对方的心情。", "打电话的时候也能听到对方的声音。"], "a": 2, "why": "Chỗ (4) cần câu nhấn mạnh giá trị riêng của giao tiếp mặt đối mặt, nối với câu sau 一个微笑、一次握手……更有温度: 只有面对面的时候，我们才能真正感受到对方的心情. Các câu còn lại hoặc nói về hình thức liên lạc khác, hoặc không phù hợp mạch văn." },
+   { "q": "第（5）处应填入哪一句？", "o": ["面对面聊天的时候要注意礼貌。", "所以，放下手机，多和身边的人说说话，也许才是我们最需要的。", "很多人现在都离不开手机。", "手机已经成为生活中不可缺少的东西。"], "a": 1, "why": "Chỗ (5) cần câu kết đưa ra lời khuyên, hô ứng toàn bài: 放下手机，多和身边的人说说话. Các câu còn lại chỉ là nhận xét chung, không kết được bài." }
+  ] },
+{ "id": "zh-mock-r6-07", "stage": 6, "title": "Xe đạp chia sẻ và giao thông thành phố", "topic": "Xã hội", "hskPart": 4,
+  "text": "几年前，共享单车刚刚出现在城市街头的时候，很多人都觉得很新鲜。只要用手机扫一下，就可以骑走一辆车，到了目的地再锁上就行了，又便宜又方便。不少人说，共享单车解决了“最后一公里”的问题：从地铁站到家，从家到公司，都不用再走很远的路了。可是，用的人多了，问题也跟着来了。有的车被乱停乱放，挡住了人行道；有的车坏了也没有人修，堆在路边成了“单车坟场”。有人说，共享单车是好东西，问题不在车，而在人；也有人说，城市应该给共享单车划出专门的停放区，管理也要跟上。现在，很多城市已经开始这样做了：有的地方设置了电子围栏，车只能停在规定的地方；有的公司也增加了维修人员，及时把坏车收走。共享单车能不能一直跑下去，既要看企业怎么做，也要看每一个骑车的人怎么做。",
+  "pinyin": "Jǐ nián qián, gòngxiǎng dānchē gānggāng chūxiàn zài chéngshì jiētóu de shíhou, hěn duō rén dōu juéde hěn xīnxiān. Zhǐyào yòng shǒujī sǎo yī xià, jiù kěyǐ qí zǒu yī liàng chē, dào le mùdìdì zài suǒ shàng jiù xíng le, yòu piányi yòu fāngbiàn. Bù shǎo rén shuō, gòngxiǎng dānchē jiějué le “zuìhòu yī gōnglǐ” de wèntí: cóng dìtiě zhàn dào jiā, cóng jiā dào gōngsī, dōu bù yòng zài zǒu hěn yuǎn de lù le. Kěshì, yòng de rén duō le, wèntí yě gēnzhe lái le. Yǒu de chē bèi luàn tíng luàn fàng, dǎng zhù le rénxíngdào; yǒu de chē huài le yě méiyǒu rén xiū, duī zài lùbiān chéng le “dānchē fénchǎng”. Yǒu rén shuō, gòngxiǎng dānchē shì hǎo dōngxi, wèntí bù zài chē, ér zài rén; yě yǒu rén shuō, chéngshì yīnggāi gěi gòngxiǎng dānchē huà chū zhuānmén de tíngfàng qū, guǎnlǐ yě yào gēn shàng. Xiànzài, hěn duō chéngshì yǐjīng kāishǐ zhèyàng zuò le: yǒu de dìfang shèzhì le diànzǐ wéilán, chē zhǐ néng tíng zài guīdìng de dìfang; yǒu de gōngsī yě zēngjiā le wéixiū rényuán, jíshí bǎ huài chē shōu zǒu. Gòngxiǎng dānchē néng bu néng yīzhí pǎo xiàqù, jì yào kàn qǐyè zěnme zuò, yě yào kàn měi yī gè qí chē de rén zěnme zuò.",
+  "vi": "Vài năm trước, khi xe đạp chia sẻ vừa xuất hiện trên đường phố, nhiều người thấy rất mới lạ. Chỉ cần dùng điện thoại quét một cái là có thể lấy xe đi, đến nơi khóa lại là xong, vừa rẻ vừa tiện. Không ít người nói xe đạp chia sẻ đã giải quyết vấn đề “cây số cuối cùng”: từ ga tàu điện ngầm về nhà, từ nhà đến công ty, đều không cần đi bộ xa nữa. Nhưng người dùng đông lên thì vấn đề cũng kéo đến. Có xe bị đỗ bừa bãi, chắn lối đi bộ; có xe hỏng mà chẳng ai sửa, chất đống bên đường thành “nghĩa địa xe đạp”. Có người nói xe đạp chia sẻ là thứ tốt, vấn đề không ở xe mà ở người; cũng có người nói thành phố nên vạch khu đỗ riêng cho xe đạp chia sẻ, quản lý cũng phải theo kịp. Giờ đây, nhiều thành phố đã bắt đầu làm như vậy: có nơi đặt hàng rào điện tử, xe chỉ được đỗ ở chỗ quy định; có công ty tăng thêm nhân viên sửa chữa, kịp thời thu xe hỏng về. Xe đạp chia sẻ có chạy lâu dài được hay không, vừa phải xem doanh nghiệp làm thế nào, vừa phải xem mỗi người đi xe làm thế nào.",
+  "note": "Dạng HSK6 Đọc Phần 4 — đọc đoạn văn dài, trả lời câu hỏi (đề thật: 20 câu). Đoạn tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập).",
+  "questions": [
+   { "q": "共享单车为什么受到欢迎？", "o": ["又便宜又方便，还能解决“最后一公里”的问题", "骑车可以锻炼身体", "共享单车的外形很漂亮", "骑共享单车不用遵守交通规则"], "a": 0, "why": "Bài viết: 只要用手机扫一下，就可以骑走一辆车……又便宜又方便；不少人说，共享单车解决了“最后一公里”的问题." },
+   { "q": "“最后一公里”指的是什么？", "o": ["城市里最后修的一公里路", "骑车一公里需要的时间", "从城市到农村的距离", "从地铁站到家、从家到公司这段不远不近的路"], "a": 3, "why": "Bài viết: 从地铁站到家，从家到公司，都不用再走很远的路了 — đó chính là “最后一公里”." },
+   { "q": "共享单车多了以后出现了什么问题？", "o": ["骑车的人越来越多，路上太挤", "共享单车的价格越来越贵", "乱停乱放、坏车没人修，堆在路边", "共享单车的数量太少，不够用"], "a": 2, "why": "Bài viết: 有的车被乱停乱放，挡住了人行道；有的车坏了也没有人修，堆在路边成了“单车坟场”." },
+   { "q": "现在很多城市采取了什么办法？", "o": ["让骑车的人自己修理坏车", "设置电子围栏、增加维修人员，及时收走坏车", "禁止人们骑共享单车", "把所有的共享单车都收走"], "a": 1, "why": "Bài viết: 有的地方设置了电子围栏，车只能停在规定的地方；有的公司也增加了维修人员，及时把坏车收走." },
+   { "q": "作者最后想说明什么？", "o": ["共享单车能不能发展好，既靠企业管理，也靠每个人的自觉", "共享单车一定会失败", "城市不应该允许共享单车存在", "骑车的人不需要遵守任何规则"], "a": 0, "why": "Bài viết kết: 共享单车能不能一直跑下去，既要看企业怎么做，也要看每一个骑车的人怎么做." }
+  ] },
+{ "id": "zh-mock-r6-08", "stage": 6, "title": "Nghề thủ công truyền thống sống lại", "topic": "Văn hóa", "hskPart": 4,
+  "text": "在一个小镇上，有一位做了五十年剪纸的老艺人。他的剪纸非常漂亮，一把剪刀、一张红纸，几分钟就能剪出一只栩栩如生的蝴蝶。可是，他的子女都不愿意学这门手艺，他们说，剪纸又辛苦又赚不到钱，不如去城里找一份工作。老艺人听了，心里很难过，但他并不怪孩子们。他知道，一门手艺要传下去，光靠感情是不够的，还要让学手艺的人能靠它生活。后来，镇上办了一个手工艺体验馆，请老艺人去教游客剪纸。游客们很喜欢，一边学一边拍照，还把自己的作品带回家做纪念。慢慢地，体验馆的名气越来越大，一些年轻人也回来跟着老艺人学手艺了。他们把传统的图案和现代的设计结合起来，做成书签、灯笼、装饰画，卖到网上去。老艺人说，手艺要活下去，就不能只放在博物馆里，而要走进人们的日常生活。",
+  "pinyin": "Zài yī gè xiǎozhèn shàng, yǒu yī wèi zuò le wǔshí nián jiǎnzhǐ de lǎo yìrén. Tā de jiǎnzhǐ fēicháng piàoliang, yī bǎ jiǎndāo, yī zhāng hóng zhǐ, jǐ fēnzhōng jiù néng jiǎn chū yī zhī xǔxǔrúshēng de húdié. Kěshì, tā de zǐnǚ dōu bù yuànyì xué zhè mén shǒuyì, tāmen shuō, jiǎnzhǐ yòu xīnkǔ yòu zhuàn bù dào qián, bùrú qù chéng lǐ zhǎo yī fèn gōngzuò. Lǎo yìrén tīng le, xīn lǐ hěn nánguò, dàn tā bìng bù guài háizimen. Tā zhīdào, yī mén shǒuyì yào chuán xiàqù, guāng kào gǎnqíng shì bù gòu de, hái yào ràng xué shǒuyì de rén néng kào tā shēnghuó. Hòulái, zhèn shàng bàn le yī gè shǒugōngyì tǐyàn guǎn, qǐng lǎo yìrén qù jiāo yóukè jiǎnzhǐ. Yóukèmen hěn xǐhuan, yībiān xué yībiān pāizhào, hái bǎ zìjǐ de zuòpǐn dài huí jiā zuò jìniàn. Mànmàn de, tǐyàn guǎn de míngqì yuè lái yuè dà, yī xiē niánqīngrén yě huílái gēnzhe lǎo yìrén xué shǒuyì le. Tāmen bǎ chuántǒng de tú'àn hé xiàndài de shèjì jiéhé qǐlái, zuò chéng shūqiān, dēnglóng, zhuāngshì huà, mài dào wǎng shàng qù. Lǎo yìrén shuō, shǒuyì yào huó xiàqù, jiù bù néng zhǐ fàng zài bówùguǎn lǐ, ér yào zǒu jìn rénmen de rìcháng shēnghuó.",
+  "vi": "Ở một thị trấn nhỏ, có một nghệ nhân đã làm nghề cắt giấy năm mươi năm. Giấy cắt của ông rất đẹp: một cây kéo, một tờ giấy đỏ, chỉ vài phút đã cắt được một con bướm sống động như thật. Nhưng con cái ông đều không muốn học nghề này, họ nói cắt giấy vừa vất vả vừa không kiếm được tiền, chi bằng lên thành phố tìm việc. Nghe vậy, ông rất buồn, nhưng ông không trách các con. Ông biết, một nghề muốn truyền lại được thì chỉ dựa vào tình cảm là không đủ, còn phải để người học nghề sống được bằng nó. Sau đó, thị trấn mở một quán trải nghiệm thủ công, mời ông đến dạy du khách cắt giấy. Du khách rất thích, vừa học vừa chụp ảnh, còn mang tác phẩm của mình về làm kỷ niệm. Dần dần, quán trải nghiệm ngày càng nổi tiếng, một số người trẻ cũng trở về theo ông học nghề. Họ kết hợp hoa văn truyền thống với thiết kế hiện đại, làm thành dấu trang, đèn lồng, tranh trang trí rồi bán lên mạng. Ông nói, nghề thủ công muốn sống tiếp thì không thể chỉ nằm trong bảo tàng, mà phải đi vào đời sống hằng ngày của mọi người.",
+  "note": "Dạng HSK6 Đọc Phần 4 — đọc đoạn văn dài, trả lời câu hỏi (đề thật: 20 câu). Đoạn tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập).",
+  "questions": [
+   { "q": "老艺人的剪纸怎么样？", "o": ["做得很慢，常常要花一整天", "只有红色一种颜色", "只有老年人才喜欢", "非常漂亮，几分钟就能剪出一只栩栩如生的蝴蝶"], "a": 3, "why": "Bài viết: 他的剪纸非常漂亮，一把剪刀、一张红纸，几分钟就能剪出一只栩栩如生的蝴蝶." },
+   { "q": "他的子女为什么不愿意学剪纸？", "o": ["老艺人不愿意教他们", "他们不喜欢红色的纸", "剪纸又辛苦又赚不到钱，不如去城里找工作", "他们觉得剪纸太难了，学不会"], "a": 2, "why": "Bài viết: 他们说，剪纸又辛苦又赚不到钱，不如去城里找一份工作." },
+   { "q": "老艺人为什么不怪孩子们？", "o": ["他打算把手艺传给别人", "他知道手艺要传下去，还要让学手艺的人能靠它生活", "他觉得孩子们说得不对", "他已经不想再教别人剪纸了"], "a": 1, "why": "Bài viết: 他知道，一门手艺要传下去，光靠感情是不够的，还要让学手艺的人能靠它生活." },
+   { "q": "体验馆办起来以后发生了什么变化？", "o": ["名气越来越大，一些年轻人也回来跟着老艺人学手艺了", "游客越来越少，最后关门了", "老艺人不再剪纸了", "镇上的年轻人全都去了城里"], "a": 0, "why": "Bài viết: 慢慢地，体验馆的名气越来越大，一些年轻人也回来跟着老艺人学手艺了." },
+   { "q": "作者通过这个故事想说明什么？", "o": ["传统手艺只能放在博物馆里", "年轻人都不喜欢传统手艺", "学手艺只要靠感情就够了", "传统手艺要活下去，就要走进人们的日常生活"], "a": 3, "why": "Bài viết kết: 手艺要活下去，就不能只放在博物馆里，而要走进人们的日常生活." }
+  ] },
+{ "id": "zh-mock-r6-09", "stage": 6, "title": "Lớp học điện thoại cho người già", "topic": "Xã hội", "hskPart": 4,
+  "text": "每年暑假，大学生小林都会回到家乡，参加社区的志愿服务。今年，他和几个同学一起，为小区的老人开了一门“手机课”。很多老人都有智能手机，但是只会打电话，不会用微信、不会扫码付款，更不会在网上挂号看病。小林他们每周六上午，在社区活动室里教老人们一步一步地操作，还把每个步骤画成图，贴在墙上。刚开始的时候，老人们学得很慢，有的人一节课只学会发一条语音。可是，没有人着急，也没有人放弃。两个月以后，大多数老人都能用手机和子女视频聊天了，还能在网上买东西。一位七十多岁的奶奶高兴地说：“以前总觉得手机是年轻人的东西，现在我也能用了，孩子们再也不用担心我了。”小林说，做志愿者让他明白，帮助别人并不需要做多大的事，只要耐心一点，坚持下去，就能让身边的人生活得更方便。",
+  "pinyin": "Měi nián shǔjià, dàxuéshēng Xiǎo Lín dōu huì huí dào jiāxiāng, cānjiā shèqū de zhìyuàn fúwù. Jīnnián, tā hé jǐ gè tóngxué yīqǐ, wèi xiǎoqū de lǎorén kāi le yī mén “shǒujī kè”. Hěn duō lǎorén dōu yǒu zhìnéng shǒujī, dànshì zhǐ huì dǎ diànhuà, bù huì yòng Wēixìn, bù huì sǎomǎ fùkuǎn, gèng bù huì zài wǎng shàng guàhào kàn bìng. Xiǎo Lín tāmen měi zhōu liù shàngwǔ, zài shèqū huódòng shì lǐ jiāo lǎorénmen yī bù yī bù de cāozuò, hái bǎ měi gè bùzhòu huà chéng tú, tiē zài qiáng shàng. Gāng kāishǐ de shíhou, lǎorénmen xué de hěn màn, yǒu de rén yī jié kè zhǐ xué huì fā yī tiáo yǔyīn. Kěshì, méiyǒu rén zháojí, yě méiyǒu rén fàngqì. Liǎng gè yuè yǐhòu, dà duōshù lǎorén dōu néng yòng shǒujī hé zǐnǚ shìpín liáotiān le, hái néng zài wǎng shàng mǎi dōngxi. Yī wèi qīshí duō suì de nǎinai gāoxìng de shuō: “Yǐqián zǒng juéde shǒujī shì niánqīngrén de dōngxi, xiànzài wǒ yě néng yòng le, háizimen zài yě bù yòng dānxīn wǒ le.” Xiǎo Lín shuō, zuò zhìyuànzhě ràng tā míngbai, bāngzhù biérén bìng bù xūyào zuò duō dà de shì, zhǐyào nàixīn yī diǎn, jiānchí xiàqù, jiù néng ràng shēnbiān de rén shēnghuó de gèng fāngbiàn.",
+  "vi": "Mỗi dịp hè, sinh viên Tiểu Lâm đều về quê tham gia hoạt động tình nguyện của cộng đồng. Năm nay, cậu cùng vài bạn mở một lớp “học điện thoại” cho người già trong khu dân cư. Nhiều cụ đều có điện thoại thông minh nhưng chỉ biết gọi điện, không biết dùng WeChat, không biết quét mã thanh toán, càng không biết đặt lịch khám bệnh trên mạng. Tiểu Lâm và các bạn dạy các cụ từng bước một vào mỗi sáng thứ bảy tại phòng sinh hoạt cộng đồng, còn vẽ từng bước thành hình dán lên tường. Lúc đầu các cụ học rất chậm, có người học cả buổi chỉ gửi được một tin nhắn thoại. Nhưng không ai sốt ruột, cũng không ai bỏ cuộc. Hai tháng sau, đa số các cụ đã có thể gọi video với con cái bằng điện thoại, còn có thể mua đồ trên mạng. Một bà cụ hơn bảy mươi tuổi vui vẻ nói: “Trước đây cứ nghĩ điện thoại là đồ của người trẻ, giờ tôi cũng dùng được rồi, các con không còn phải lo cho tôi nữa.” Tiểu Lâm nói, làm tình nguyện viên khiến cậu hiểu rằng giúp người khác không cần làm việc gì to tát, chỉ cần kiên nhẫn một chút, kiên trì đi tiếp là có thể khiến cuộc sống của người bên cạnh tiện lợi hơn.",
+  "note": "Dạng HSK6 Đọc Phần 4 — đọc đoạn văn dài, trả lời câu hỏi (đề thật: 20 câu). Đoạn tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập).",
+  "questions": [
+   { "q": "小林他们为老人开了一门什么课？", "o": ["教老人做饭的课", "教老人学英语的课", "教老人用智能手机的“手机课”", "教老人跳舞的课"], "a": 2, "why": "Bài viết: 他和几个同学一起，为小区的老人开了一门“手机课”." },
+   { "q": "老人们用手机遇到什么困难？", "o": ["他们不喜欢用手机", "只会打电话，不会用微信、扫码付款、在网上挂号看病", "手机经常坏", "没有人给他们买手机"], "a": 1, "why": "Bài viết: 很多老人都有智能手机，但是只会打电话，不会用微信、不会扫码付款，更不会在网上挂号看病." },
+   { "q": "他们用什么办法教老人？", "o": ["一步一步地教，还把每个步骤画成图贴在墙上", "发给每人一本书，让老人自己看", "只教一节课，能学会多少算多少", "让老人的子女来教"], "a": 0, "why": "Bài viết: 教老人们一步一步地操作，还把每个步骤画成图，贴在墙上." },
+   { "q": "两个月以后，老人们学会了什么？", "o": ["能自己修手机了", "能教别人用手机了", "能写文章发表在网上了", "能用手机和子女视频聊天，还能在网上买东西"], "a": 3, "why": "Bài viết: 两个月以后，大多数老人都能用手机和子女视频聊天了，还能在网上买东西." },
+   { "q": "小林从志愿服务中明白了什么？", "o": ["只有大学生才能帮助别人", "老人学东西太慢了，不值得教", "帮助别人不需要做多大的事，只要耐心一点，坚持下去就行", "做志愿者很辛苦，最好不要参加"], "a": 2, "why": "Bài viết: 帮助别人并不需要做多大的事，只要耐心一点，坚持下去，就能让身边的人生活得更方便." }
+  ] },
+{ "id": "zh-mock-r6-10", "stage": 6, "title": "Trí tuệ nhân tạo có cướp mất việc làm?", "topic": "Công nghệ", "hskPart": 4,
+  "text": "最近几年，人工智能发展得非常快。有的工厂用机器人代替了工人，有的餐厅用机器点菜、送菜，甚至连文章和图画也可以由电脑来完成。很多人开始担心：机器会不会抢走人的工作？专家说，这种担心不是没有道理的。一些重复性强、规则明确的工作，确实更容易被机器代替。可是，历史告诉我们，每一次技术进步都会让一些工作消失，同时也会带来新的工作。一百多年前，汽车出现的时候，马车夫担心自己会失业；现在看来，汽车不但没有让所有人都失业，反而带来了司机、修理工、加油站等很多新的职业。更重要的是，机器擅长的是计算和重复，而人擅长的是创造、沟通和理解别人的感受。这些能力，是机器很难代替的。所以，与其担心被机器代替，不如想一想：我们应该学习什么样的新本领，才能和机器一起工作，而不是被机器代替。",
+  "pinyin": "Zuìjìn jǐ nián, réngōng zhìnéng fāzhǎn de fēicháng kuài. Yǒu de gōngchǎng yòng jīqìrén dàitì le gōngrén, yǒu de cāntīng yòng jīqì diǎn cài, sòng cài, shènzhì lián wénzhāng hé túhuà yě kěyǐ yóu diànnǎo lái wánchéng. Hěn duō rén kāishǐ dānxīn: jīqì huì bù huì qiǎng zǒu rén de gōngzuò? Zhuānjiā shuō, zhè zhǒng dānxīn bù shì méiyǒu dàolǐ de. Yī xiē chóngfù xìng qiáng, guīzé míngquè de gōngzuò, quèshí gèng róngyì bèi jīqì dàitì. Kěshì, lìshǐ gàosu wǒmen, měi yī cì jìshù jìnbù dōu huì ràng yī xiē gōngzuò xiāoshī, tóngshí yě huì dài lái xīn de gōngzuò. Yī bǎi duō nián qián, qìchē chūxiàn de shíhou, mǎchēfū dānxīn zìjǐ huì shīyè; xiànzài kàn lái, qìchē bùdàn méiyǒu ràng suǒyǒu rén dōu shīyè, fǎn'ér dài lái le sījī, xiūlǐgōng, jiāyóu zhàn děng hěn duō xīn de zhíyè. Gèng zhòngyào de shì, jīqì shàncháng de shì jìsuàn hé chóngfù, ér rén shàncháng de shì chuàngzào, gōutōng hé lǐjiě biérén de gǎnshòu. Zhè xiē nénglì, shì jīqì hěn nán dàitì de. Suǒyǐ, yǔqí dānxīn bèi jīqì dàitì, bùrú xiǎng yī xiǎng: wǒmen yīnggāi xuéxí shénme yàng de xīn běnlǐng, cáinéng hé jīqì yīqǐ gōngzuò, ér bù shì bèi jīqì dàitì.",
+  "vi": "Mấy năm gần đây, trí tuệ nhân tạo phát triển rất nhanh. Có nhà máy dùng robot thay công nhân, có nhà hàng dùng máy để gọi món, bưng món, thậm chí cả bài viết và tranh vẽ cũng có thể do máy tính làm. Nhiều người bắt đầu lo: máy móc có cướp mất việc làm của con người không? Chuyên gia nói, nỗi lo này không phải là vô lý. Một số công việc lặp đi lặp lại nhiều, quy tắc rõ ràng, đúng là dễ bị máy thay thế hơn. Nhưng lịch sử cho thấy, mỗi lần kỹ thuật tiến bộ đều khiến một số nghề biến mất, đồng thời cũng mang đến những nghề mới. Hơn một trăm năm trước, khi ô tô xuất hiện, người đánh xe ngựa lo mình sẽ thất nghiệp; nhìn lại bây giờ, ô tô chẳng những không khiến mọi người thất nghiệp mà còn mang đến nhiều nghề mới như tài xế, thợ sửa xe, trạm xăng. Quan trọng hơn, máy giỏi tính toán và lặp lại, còn người giỏi sáng tạo, giao tiếp và thấu hiểu cảm xúc của người khác. Những năng lực này máy rất khó thay thế. Vì vậy, thay vì lo bị máy thay thế, chi bằng nghĩ xem: chúng ta nên học bản lĩnh mới nào để cùng làm việc với máy, thay vì bị máy thay thế.",
+  "note": "Dạng HSK6 Đọc Phần 4 — đọc đoạn văn dài, trả lời câu hỏi (đề thật: 20 câu). Đoạn tự soạn cho thi thử (mock-only, không dùng lại đoạn luyện tập).",
+  "questions": [
+   { "q": "人们为什么担心人工智能？", "o": ["机器经常出故障", "机器可能抢走人的工作", "人工智能的价格太贵了", "人工智能发展得太慢了"], "a": 1, "why": "Bài viết: 很多人开始担心：机器会不会抢走人的工作？" },
+   { "q": "专家认为哪些工作更容易被机器代替？", "o": ["重复性强、规则明确的工作", "需要创造力的工作", "需要和人沟通的工作", "需要理解别人感受的工作"], "a": 0, "why": "Bài viết: 一些重复性强、规则明确的工作，确实更容易被机器代替." },
+   { "q": "汽车的例子说明了什么？", "o": ["汽车出现以后所有人都失业了", "马车夫的工作永远不会消失", "新技术只会带来坏处", "技术进步会让一些工作消失，同时带来新的工作"], "a": 3, "why": "Bài viết: 每一次技术进步都会让一些工作消失，同时也会带来新的工作；汽车带来了司机、修理工、加油站等很多新的职业." },
+   { "q": "机器很难代替人的哪些能力？", "o": ["点菜和送菜", "写文章和画画", "创造、沟通和理解别人的感受", "计算和重复"], "a": 2, "why": "Bài viết: 机器擅长的是计算和重复，而人擅长的是创造、沟通和理解别人的感受." },
+   { "q": "作者最后建议大家怎么做？", "o": ["等着机器来代替自己", "学习新本领，和机器一起工作，而不是被机器代替", "拒绝使用人工智能", "不要再学习任何新东西"], "a": 1, "why": "Bài viết kết: 我们应该学习什么样的新本领，才能和机器一起工作，而不是被机器代替." }
+  ] }
+];
+
+// v277: cau Viet thi thu HSK mock-only (khong dung lai cau luyen tap) — 36 cau: HSK3 10 (5 order + 5 fill) + HSK4 15 (10 order + 5 fill) + HSK5 10 (8 order + 2 fill) + HSK6 1 luan; xem zhMockBuild + nhan o man thi thu.
+var ZH_MOCK_WRITE = [
+{
+  "id": "zh-mock-w3-01", "stage": 3, "title": "Sắp xếp: Tôi dậy lúc 7 giờ sáng mỗi ngày", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: tôi mỗi ngày 7 giờ sáng thức dậy.",
+  "words": ["我", "每天", "早上", "七点", "起床"],
+  "why": "Trật tự đúng: chủ ngữ 我 → tần suất 每天 → buổi 早上 → giờ 七点 → động từ 起床.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w3-02", "stage": 3, "title": "Sắp xếp: Mẹ mua nhiều hoa quả ở siêu thị", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: mẹ ở siêu thị đã mua rất nhiều hoa quả.",
+  "words": ["妈妈", "在", "超市", "买了", "很多", "水果"],
+  "why": "Trật tự đúng: chủ ngữ 妈妈 → nơi chốn 在超市 → động từ 买了 → số lượng 很多 → đồ vật 水果.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w3-03", "stage": 3, "title": "Sắp xếp: Chúng tôi đi thư viện đọc sách", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: chúng tôi chiều 3 giờ đi thư viện đọc sách.",
+  "words": ["我们", "下午", "三点", "去", "图书馆", "看书"],
+  "why": "Trật tự đúng: chủ ngữ 我们 → buổi 下午 → giờ 三点 → động từ 去 → nơi chốn 图书馆 → việc 看书.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w3-04", "stage": 3, "title": "Sắp xếp: Anh ấy đi xe buýt tới trường", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: anh ấy mỗi ngày ngồi xe buýt đi học ở trường.",
+  "words": ["他", "每天", "坐", "公共汽车", "去", "学校"],
+  "why": "Trật tự đúng: chủ ngữ 他 → tần suất 每天 → cách đi 坐公共汽车 → động từ 去 → nơi chốn 学校.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w3-05", "stage": 3, "title": "Sắp xếp: Chị gái thích chơi bóng cuối tuần", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: chị gái thích cuối tuần cùng bạn bè chơi bóng.",
+  "words": ["姐姐", "喜欢", "在", "周末", "和", "朋友", "一起", "打球"],
+  "why": "Trật tự đúng: chủ ngữ 姐姐 → động từ 喜欢 → thời gian 在周末 → cùng ai 和朋友 → 一起 → việc 打球.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w3-06", "stage": 3, "title": "Điền chữ: Một cốc nước", "kind": "fill",
+  "prompt": "Đề thật HSK3 Viết P2 cho pinyin, thí sinh viết chữ Hán. Ở đây chọn chữ Hán đúng điền vào chỗ trống.",
+  "questions": [
+   { "q": "我想喝一___水。(bēi — cốc)", "o": ["杯", "个", "本", "张"], "a": 0, "why": "一杯水: một cốc nước — 杯 là lượng từ cho cốc nước, pinyin bēi." }
+  ],
+  "note": "Dạng chuyển thể từ đề thật HSK3 Viết P2 (cho pinyin, viết chữ Hán) thành trắc nghiệm chọn chữ. Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện."
+ },
+{
+  "id": "zh-mock-w3-07", "stage": 3, "title": "Điền chữ: Thời tiết hôm nay", "kind": "fill",
+  "prompt": "Đề thật HSK3 Viết P2 cho pinyin, thí sinh viết chữ Hán. Ở đây chọn chữ Hán đúng điền vào chỗ trống.",
+  "questions": [
+   { "q": "今天天气很___，我们去公园玩吧。(hǎo — tốt)", "o": ["好", "坏", "忙", "累"], "a": 0, "why": "天气很好: thời tiết rất tốt — 好 pinyin hǎo; 坏 là xấu, 忙 là bận, 累 là mệt, đều không hợp nghĩa." }
+  ],
+  "note": "Dạng chuyển thể từ đề thật HSK3 Viết P2 (cho pinyin, viết chữ Hán) thành trắc nghiệm chọn chữ. Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện."
+ },
+{
+  "id": "zh-mock-w3-08", "stage": 3, "title": "Điền chữ: Không có thời gian xem phim", "kind": "fill",
+  "prompt": "Đề thật HSK3 Viết P2 cho pinyin, thí sinh viết chữ Hán. Ở đây chọn chữ Hán đúng điền vào chỗ trống.",
+  "questions": [
+   { "q": "我今天没有___去看电影。(shíjiān — thời gian)", "o": ["时间", "地方", "东西", "事情"], "a": 0, "why": "没有时间: không có thời gian — 时间 pinyin shíjiān; 地方 là địa điểm, 东西 là đồ vật, 事情 là việc/chuyện, đều không hợp nghĩa." }
+  ],
+  "note": "Dạng chuyển thể từ đề thật HSK3 Viết P2 (cho pinyin, viết chữ Hán) thành trắc nghiệm chọn chữ. Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện."
+ },
+{
+  "id": "zh-mock-w3-09", "stage": 3, "title": "Điền chữ: Đặt sách lên bàn", "kind": "fill",
+  "prompt": "Đề thật HSK3 Viết P2 cho pinyin, thí sinh viết chữ Hán. Ở đây chọn chữ Hán đúng điền vào chỗ trống.",
+  "questions": [
+   { "q": "请把书放在___子上。(zhuō — bàn)", "o": ["桌", "椅", "床", "门"], "a": 0, "why": "桌子: cái bàn — 桌 pinyin zhuō; 椅 là ghế, 床 là giường, 门 là cửa." }
+  ],
+  "note": "Dạng chuyển thể từ đề thật HSK3 Viết P2 (cho pinyin, viết chữ Hán) thành trắc nghiệm chọn chữ. Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện."
+ },
+{
+  "id": "zh-mock-w3-10", "stage": 3, "title": "Điền chữ: Chạy bộ mỗi sáng", "kind": "fill",
+  "prompt": "Đề thật HSK3 Viết P2 cho pinyin, thí sinh viết chữ Hán. Ở đây chọn chữ Hán đúng điền vào chỗ trống.",
+  "questions": [
+   { "q": "他每天早上跑___，身体很好。(bù — bước)", "o": ["步", "走", "路", "跳"], "a": 0, "why": "跑步: chạy bộ — 步 pinyin bù; 走 là đi bộ, 路 là đường, 跳 là nhảy." }
+  ],
+  "note": "Dạng chuyển thể từ đề thật HSK3 Viết P2 (cho pinyin, viết chữ Hán) thành trắc nghiệm chọn chữ. Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện."
+ },
+{
+  "id": "zh-mock-w4-01", "stage": 4, "title": "Sắp xếp: Tôi đã làm xong bài tập", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: tôi đã làm xong bài tập rồi.",
+  "words": ["我", "已经", "把", "作业", "做完了"],
+  "why": "Trật tự đúng: chủ ngữ 我 → 已经 → 把 + tân ngữ 作业 → động từ kết quả 做完了.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w4-02", "stage": 4, "title": "Sắp xếp: Bộ quần áo này được mẹ giặt sạch", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: bộ quần áo này đã được mẹ giặt sạch.",
+  "words": ["这件", "衣服", "被", "妈妈", "洗", "干净了"],
+  "why": "Trật tự đúng: chủ ngữ 这件衣服 → 被 + người thực hiện 妈妈 → động từ 洗干净了 (câu bị động).",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w4-03", "stage": 4, "title": "Sắp xếp: Mùa đông ở Bắc Kinh ngày càng lạnh", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: mùa đông ở Bắc Kinh ngày càng lạnh.",
+  "words": ["北京", "的", "冬天", "越来越", "冷了"],
+  "why": "Trật tự đúng: 北京的冬天 (chủ ngữ) → 越来越 + tính từ 冷了 (càng ngày càng…).",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w4-04", "stage": 4, "title": "Sắp xếp: Với tôi, học tiếng Trung rất thú vị", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: với tôi mà nói, học tiếng Trung rất thú vị.",
+  "words": ["对", "我", "来说", "学", "汉语", "很", "有意思"],
+  "why": "Trật tự đúng: 对我来说 (với tôi mà nói) → động từ 学 → tân ngữ 汉语 → 很 + 有意思.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w4-05", "stage": 4, "title": "Sắp xếp: Anh ấy vừa ăn cơm vừa xem ti vi", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: anh ấy vừa ăn cơm vừa xem ti vi.",
+  "words": ["他", "一边", "吃饭", "一边", "看", "电视"],
+  "why": "Trật tự đúng: chủ ngữ 他 → 一边 + việc 1 吃饭 → 一边 + việc 2 看电视 (hai việc cùng lúc).",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w4-06", "stage": 4, "title": "Sắp xếp: Chúng tôi đi siêu thị trước rồi về nấu cơm", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: chúng tôi đi siêu thị trước, rồi về nhà nấu cơm.",
+  "words": ["我们", "先", "去", "超市", "然后", "回家", "做饭"],
+  "why": "Trật tự đúng: chủ ngữ 我们 → 先 + việc trước 去超市 → 然后 + việc sau 回家做饭.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w4-07", "stage": 4, "title": "Sắp xếp: Trừ chủ nhật, ngày nào anh ấy cũng chạy bộ", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: trừ chủ nhật ra, anh ấy ngày nào cũng đi chạy bộ.",
+  "words": ["除了", "星期天", "以外", "他", "每天", "都", "去", "跑步"],
+  "why": "Trật tự đúng: 除了星期天以外 (trừ chủ nhật ra) → chủ ngữ 他 → 每天都 + việc 去跑步.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w4-08", "stage": 4, "title": "Sắp xếp: Chỉ cần cố gắng học thì sẽ thi đỗ", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: chỉ cần bạn cố gắng học thì nhất định thi đỗ.",
+  "words": ["只要", "你", "努力", "学习", "就", "一定", "能", "通过", "考试"],
+  "why": "Trật tự đúng: 只要 + điều kiện 你努力学习 → 就 + kết quả 一定能通过考试.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w4-09", "stage": 4, "title": "Sắp xếp: Quyển sách này vừa rẻ vừa hay", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: quyển sách này không những rẻ mà còn rất hay.",
+  "words": ["这本", "书", "不但", "便宜", "而且", "很", "有意思"],
+  "why": "Trật tự đúng: chủ ngữ 这本书 → 不但 + mặt 1 便宜 → 而且 + mặt 2 很有意思.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w4-10", "stage": 4, "title": "Sắp xếp: Vì trời mưa nên chúng tôi không leo núi", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: vì hôm nay trời mưa nên chúng tôi không đi leo núi nữa.",
+  "words": ["因为", "今天", "下雨", "所以", "我们", "不去", "爬山了"],
+  "why": "Trật tự đúng: 因为 + nguyên nhân 今天下雨 → 所以 + kết quả 我们不去爬山了.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w4-11", "stage": 4, "title": "Đặt câu: Từ “方便”", "kind": "fill",
+  "prompt": "Đề thật HSK4 Viết P2: nhìn tranh, dùng từ cho sẵn đặt câu. Ở đây chọn câu đúng dùng từ “方便”. Tình huống: nhà ở gần trường, đi lại dễ dàng.",
+  "questions": [
+   { "q": "用“方便”说一句话，下面哪一句正确？", "o": ["住在学校附近很方便。", "这个菜很方便。", "他方便很高。", "方便的天气很好。"], "a": 0, "why": "方便 nói về việc gì tiện lợi: 住在学校附近很方便 — ở gần trường rất tiện. Không dùng 方便 để tả món ăn, chiều cao hay thời tiết." }
+  ],
+  "note": "Dạng chuyển thể từ đề thật HSK4 Viết P2 (đặt câu theo tranh + từ cho sẵn) thành trắc nghiệm chọn câu đúng. Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện."
+ },
+{
+  "id": "zh-mock-w4-12", "stage": 4, "title": "Đặt câu: Từ “影响”", "kind": "fill",
+  "prompt": "Đề thật HSK4 Viết P2: nhìn tranh, dùng từ cho sẵn đặt câu. Ở đây chọn câu đúng dùng từ “影响”. Tình huống: xem ti vi quá nhiều, học kém đi.",
+  "questions": [
+   { "q": "用“影响”说一句话，下面哪一句正确？", "o": ["看电视时间太长会影响学习。", "他影响很高。", "这个影响很便宜。", "影响的书很好看。"], "a": 0, "why": "影响 là động từ: việc này tác động tới việc khác — 看电视时间太长会影响学习: xem ti vi quá lâu sẽ ảnh hưởng tới việc học." }
+  ],
+  "note": "Dạng chuyển thể từ đề thật HSK4 Viết P2 (đặt câu theo tranh + từ cho sẵn) thành trắc nghiệm chọn câu đúng. Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện."
+ },
+{
+  "id": "zh-mock-w4-13", "stage": 4, "title": "Đặt câu: Từ “坚持”", "kind": "fill",
+  "prompt": "Đề thật HSK4 Viết P2: nhìn tranh, dùng từ cho sẵn đặt câu. Ở đây chọn câu đúng dùng từ “坚持”. Tình huống: chạy bộ mỗi ngày, sức khỏe tốt lên.",
+  "questions": [
+   { "q": "用“坚持”说一句话，下面哪一句正确？", "o": ["他每天坚持跑步，身体越来越好。", "他坚持很高。", "坚持的饭很好吃。", "这个坚持很便宜。"], "a": 0, "why": "坚持 + động từ: kiên trì làm việc gì — 每天坚持跑步: mỗi ngày kiên trì chạy bộ." }
+  ],
+  "note": "Dạng chuyển thể từ đề thật HSK4 Viết P2 (đặt câu theo tranh + từ cho sẵn) thành trắc nghiệm chọn câu đúng. Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện."
+ },
+{
+  "id": "zh-mock-w4-14", "stage": 4, "title": "Đặt câu: Từ “解决”", "kind": "fill",
+  "prompt": "Đề thật HSK4 Viết P2: nhìn tranh, dùng từ cho sẵn đặt câu. Ở đây chọn câu đúng dùng từ “解决”. Tình huống: gặp khó khăn, cần tìm cách.",
+  "questions": [
+   { "q": "用“解决”说一句话，下面哪一句正确？", "o": ["我们要想办法解决这个问题。", "他解决很高。", "解决的天气很好。", "这个解决很贵。"], "a": 0, "why": "解决 + 问题/困难: 想办法解决这个问题 — tìm cách giải quyết vấn đề này." }
+  ],
+  "note": "Dạng chuyển thể từ đề thật HSK4 Viết P2 (đặt câu theo tranh + từ cho sẵn) thành trắc nghiệm chọn câu đúng. Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện."
+ },
+{
+  "id": "zh-mock-w4-15", "stage": 4, "title": "Đặt câu: Từ “习惯”", "kind": "fill",
+  "prompt": "Đề thật HSK4 Viết P2: nhìn tranh, dùng từ cho sẵn đặt câu. Ở đây chọn câu đúng dùng từ “习惯”. Tình huống: đã quen với việc dậy sớm.",
+  "questions": [
+   { "q": "用“习惯”说一句话，下面哪一句正确？", "o": ["我已经习惯了早起的生活。", "他习惯很高。", "习惯的菜很好吃。", "这个习惯很便宜。"], "a": 0, "why": "习惯了 + việc đã quen: 我已经习惯了早起的生活 — tôi đã quen với việc dậy sớm." }
+  ],
+  "note": "Dạng chuyển thể từ đề thật HSK4 Viết P2 (đặt câu theo tranh + từ cho sẵn) thành trắc nghiệm chọn câu đúng. Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện."
+ },
+{
+  "id": "zh-mock-w5-01", "stage": 5, "title": "Sắp xếp: Trừ khi đi ngay, nếu không sẽ muộn", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: trừ khi bạn bây giờ xuất phát ngay, nếu không nhất định sẽ muộn.",
+  "words": ["除非", "你", "现在", "就", "出发", "否则", "一定", "会", "迟到"],
+  "why": "Trật tự đúng: 除非 + điều kiện duy nhất 你现在就出发 → 否则 + kết quả 一定会迟到.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w5-02", "stage": 5, "title": "Sắp xếp: Dù bận, anh ấy vẫn tập thể dục mỗi ngày", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: mặc dù công việc rất bận, anh ấy vẫn kiên trì tập thể dục mỗi ngày.",
+  "words": ["尽管", "工作", "很忙", "他", "还是", "坚持", "每天", "锻炼", "身体"],
+  "why": "Trật tự đúng: 尽管 + tình huống trái ngược 工作很忙 → 他还是坚持每天锻炼身体.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w5-03", "stage": 5, "title": "Sắp xếp: Làm xong việc thì về nhà nghỉ", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: vì công việc đã làm xong rồi, vậy chúng ta về nhà nghỉ ngơi.",
+  "words": ["既然", "工作", "已经", "完成了", "我们", "就", "回家", "休息"],
+  "why": "Trật tự đúng: 既然 + sự việc đã rõ 工作已经完成了 → 就 + quyết định 我们回家休息.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w5-04", "stage": 5, "title": "Sắp xếp: Thà mình vất vả, cũng không làm phiền người khác", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: anh ấy thà mình vất vả một chút, cũng không muốn làm phiền người khác.",
+  "words": ["他", "宁可", "自己", "辛苦", "一点儿", "也", "不愿意", "麻烦", "别人"],
+  "why": "Trật tự đúng: chủ ngữ 他 → 宁可 + lựa chọn chấp nhận 自己辛苦一点儿 → 也 + lựa chọn từ chối 不愿意麻烦别人.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w5-05", "stage": 5, "title": "Sắp xếp: Thay vì chờ tin, hãy chủ động đi hỏi", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: thay vì ở nhà chờ tin tức, chi bằng chủ động đi hỏi một câu.",
+  "words": ["与其", "在", "家", "等", "消息", "不如", "主动", "去", "问一问"],
+  "why": "Trật tự đúng: 与其 + cách kém hơn 在家等消息 → 不如 + cách tốt hơn 主动去问一问.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w5-06", "stage": 5, "title": "Sắp xếp: Theo kinh tế phát triển, đời sống ngày càng cao", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: theo sự phát triển của kinh tế, mức sống của mọi người ngày càng cao.",
+  "words": ["随着", "经济", "的", "发展", "人们", "的", "生活", "水平", "越来越", "高了"],
+  "why": "Trật tự đúng: 随着经济的发展 (theo sự phát triển của kinh tế) → 人们的生活水平越来越高了.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w5-07", "stage": 5, "title": "Sắp xếp: Anh ấy bận tới mức không kịp ăn trưa", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: anh ấy bận tới mức thậm chí không có thời gian ăn trưa.",
+  "words": ["他", "忙得", "甚至", "没有", "时间", "吃", "午饭"],
+  "why": "Trật tự đúng: chủ ngữ 他 → 忙得 (bận tới mức) → 甚至 + mức cực đoan 没有时间吃午饭.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w5-08", "stage": 5, "title": "Sắp xếp: Nếu mai không mưa, chúng tôi sẽ leo núi", "kind": "order",
+  "prompt": "Sắp xếp các từ thành câu đúng: giả sử ngày mai không mưa, chúng tôi sẽ đi leo núi.",
+  "words": ["假如", "明天", "不", "下雨", "我们", "就", "去", "爬山"],
+  "why": "Trật tự đúng: 假如 + giả thiết 明天不下雨 → 我们就去爬山.",
+  "note": "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách."
+ },
+{
+  "id": "zh-mock-w5-09", "stage": 5, "title": "Viết đoạn: Bảo vệ môi trường là trách nhiệm chung", "kind": "fill",
+  "prompt": "Đề thật HSK5 Viết P2 bài 1: dùng 5 từ cho sẵn viết đoạn văn ngắn khoảng 80 chữ. Ở đây chọn đoạn văn đúng nhất dùng đủ 5 từ “环境、保护、行动、未来、责任”.",
+  "questions": [
+   { "q": "Đoạn văn nào dùng đủ 5 từ “环境、保护、行动、未来、责任” và viết đúng, mạch lạc?", "o": ["保护环境是每个人的责任。我们可以从小行动做起，比如少用塑料袋，多坐公共汽车。只要大家一起努力，未来的环境一定会越来越好。", "环境是一个责任，我们要行动保护未来。", "未来的人要保护环境，不用塑料袋，坐公共汽车。", "保护环境很重要，我们每天都坐公共汽车去上班。"], "a": 0, "why": "Đoạn đúng dùng đủ 5 từ với kết hợp tự nhiên: 保护环境、每个人的责任、从小行动做起、未来的环境. Đoạn 2 lộn xộn (保护未来 không tự nhiên); đoạn 3 thiếu 行动 và 责任; đoạn 4 thiếu 行动、未来、责任." }
+  ],
+  "note": "Dạng chuyển thể từ 2 bài luận ngắn đề thật HSK5 Viết P2 (bài 1: dùng 5 từ cho sẵn viết đoạn văn ~80 chữ) thành trắc nghiệm chọn đoạn văn — đây là đơn giản hóa có chủ ý, không phải dạng luận thật. Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện."
+ },
+{
+  "id": "zh-mock-w5-10", "stage": 5, "title": "Viết đoạn: Người kiên trì chạy bộ mỗi sáng", "kind": "fill",
+  "prompt": "Đề thật HSK5 Viết P2 bài 2: nhìn tranh viết đoạn văn ngắn khoảng 80 chữ. Ở đây chọn đoạn văn đúng nhất về tình huống: một người kiên trì chạy bộ mỗi sáng.",
+  "questions": [
+   { "q": "Đoạn văn nào viết đúng và mạch lạc nhất về việc kiên trì chạy bộ?", "o": ["小王每天早上六点起床去跑步。不管天气冷还是热，他都坚持下来。半年以后，他的身体越来越好，心情也越来越轻松。跑步已经成了他生活中最重要的习惯。", "小王每天跑步，他很喜欢跑步，跑步很好，跑步很健康。", "小王不喜欢跑步，他每天早上睡觉，身体越来越不好。", "跑步是一项运动，很多人喜欢运动，运动对身体好。"], "a": 0, "why": "Đoạn đúng kể theo mạch thời gian, có chi tiết cụ thể (六点、半年以后) và kết luận về thói quen. Đoạn 2 lặp từ, không có mạch kể; đoạn 3 trái với tình huống kiên trì chạy bộ; đoạn 4 chung chung, không kể về nhân vật." }
+  ],
+  "note": "Dạng chuyển thể từ 2 bài luận ngắn đề thật HSK5 Viết P2 (bài 2: nhìn tranh viết đoạn văn ~80 chữ) thành trắc nghiệm chọn đoạn văn — đây là đơn giản hóa có chủ ý, không phải dạng luận thật. Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử, không có ở phần luyện."
+ },
+{ id: "zh-mock-w6-01", stage: 6, title: "Viết luận: Trí tuệ nhân tạo có làm người trẻ lười suy nghĩ?", kind: "essay",
+  prompt: "Đọc đoạn văn dưới đây, rồi viết một bài luận khoảng 400 chữ Hán: bạn có cho rằng trí tuệ nhân tạo sẽ làm người trẻ ngày càng lười suy nghĩ không? Nêu rõ quan điểm của bạn và lý do. Bài luận trong thi thử không chấm điểm tự động — sau khi viết, bạn tự chấm theo 4 tiêu chí và đối chiếu với bài mẫu.",
+  passage: "现在，人工智能已经走进了很多人的生活。学生写作业的时候，可以让人工智能帮忙查资料、改句子；上班的人开会以前，可以让它帮忙整理文件、做表格；想学一门新语言的人，也可以随时跟它练习对话。有人说，人工智能像一个随叫随到的好帮手，让学习和工作都变得更快、更方便了。但是，也有越来越多的人开始担心：当我们什么问题都先问人工智能，自己还愿意动脑筋吗？有的老师发现，一些学生交上来的作业写得非常流畅，可是上课一提问，他们却答不上来，因为那些句子根本不是他们自己想出来的。有的年轻人说，他们现在记不住朋友的电话号码，也记不住自己走过的路，因为手机都替他们记住了；遇到问题的时候，他们第一反应是打开手机去搜，而不是先自己想一想。还有人担心，人工智能给出的答案看起来总是很有道理，可是它有时候也会出错，如果我们不加思考就直接相信，就可能把错误的东西当成正确的。也有人认为，问题不在人工智能本身，而在我们怎么用它：把它当成工具，帮助我们查资料、开思路，当然很好；可是如果把它当成答案本身，什么都让它替我们想，我们的思考能力就会慢慢退步。就像计算器没有让人们忘记怎么算数一样，关键在于我们是不是还保持自己动脑的习惯。还有一些学校已经开始想办法：有的学校规定，写作文的时候先不许用人工智能，写完以后才可以用它来检查错字；有的老师让学生把自己思考的过程也交上来，不只交最后的答案，这样老师就能看出来，学生是自己想的，还是直接抄了人工智能的答案。社会上也有不同的声音：有人说，年轻人的记忆力变差了，连简单的加法都要拿出手机来算；也有人说，人工智能只是把人从重复的工作里解放出来，让人有更多时间去想更难的问题，就像以前有了汽车，人们不用再走很远的路，可是走路的能力并没有消失。其实，每一种新工具出现的时候，人们都会有同样的担心。以前有了计算器，有人担心孩子不会算数了；有了搜索引擎，有人担心没有人再去图书馆了。可是最后我们发现，工具本身不会决定一切，决定一切的是人怎么用工具。如果一个人愿意动脑筋，人工智能会让他想得更快、更深；如果一个人本来就不愿意动脑筋，没有人工智能，他也不会认真思考。有人建议，学生做作业的时候，可以先自己想、自己写，写完以后再用人工智能检查；上班的人也可以先自己列出想法，再让它帮忙整理。这样，人工智能就只是帮手，而不是代替我们思考的人。到底应该怎么用人工智能，才能既享受它带来的方便，又不丢掉自己思考的能力？这个问题值得每一个使用它的人认真想一想。",
+  minChars: 400,
+  model: "我认为人工智能不会让年轻人失去思考能力，关键在于我们怎么用它。首先，人工智能可以帮助我们节省时间：查资料、整理信息这些简单的工作交给它，我们就能把更多时间用在真正需要思考的事情上，比如分析问题、做出判断。其次，人工智能的答案不一定都是对的，它有时候会出错，也会给出很一般的建议。如果我们不思考就直接照搬，反而会养成不动脑的坏习惯。另外，我们也要学会怀疑人工智能给出的答案：看到一个说法，先问一句这是真的吗，再去查一查别的资料，这样才不会被错误的答案带走。最后，思考是一种能力，越用越强，越不用越弱。年轻人应该养成先自己想、自己写，再用人工智能检查的习惯：遇到问题先想十分钟，想不出来再去问；写完文章以后，再请它帮忙看看有没有错误。这样，人工智能就成了我们的好帮手，而不是替我们思考的人。总之，人工智能本身没有好坏，重要的是我们能不能管住自己，让它帮我们想得更深，而不是替我们想。工具越方便，我们越要提醒自己多动脑。只要保持自己动脑的习惯，年轻人就不会越来越不爱思考。",
+  analysis: "Bài mẫu mở đầu bằng quan điểm rõ ràng (我认为…不会…, 关键在于我们怎么用它), rồi nêu ba lý do theo thứ tự 首先…其次…最后 (tiết kiệm thời gian cho việc cần suy nghĩ thật — đáp án AI có thể sai —思考越用越强), sau đó đưa thói quen cụ thể có thể làm theo (先自己想、自己写，再用人工智能检查; 遇到问题先想十分钟), cuối cùng kết luận bằng câu tổng kết (人工智能本身没有好坏…). Viết theo khung quan điểm — lý do — thói quen cụ thể — kết luận thì bài luận có mạch rõ ràng và thuyết phục.",
+  phrases: [ "我认为……不会……，关键在于我们怎么用它。", "首先……，其次……，最后……。", "先自己想、自己写，再用人工智能检查。" ],
+  note: "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử HSK6, không có ở phần luyện. Bài luận trong thi thử không chấm điểm tự động — tự chấm 4 tiêu chí + đối chiếu bài mẫu. Đề theo hệ 6 cấp cũ (HSK 2.0): đọc đoạn văn rồi viết luận khoảng 400 chữ." }
+];
+
 // Dot 2b (26/10/2026): anh xa nay chay theo nhan hsk nen khong can doi logic —
 // them 4 bo hsk "HSK2" la du: chang 2 -> cac chi so bo HSK2 moi, chang 3 ->
 // cac chi so bo HSK3 moi (kiem chung bang test_zh_sets_hsk23.js).
