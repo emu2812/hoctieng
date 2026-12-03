@@ -107757,6 +107757,40 @@ var TP_MOCK_L = [
 { q: "Nghe: '여자: 이 옷은 얼마예요? 남자: 10,000원이에요. 여자: 좀 비싸네요. 남자: 그럼 8,000원에 드릴게요.' Cuộc hội thoại này diễn ra ở đâu?", script: "여자: 이 옷은 얼마예요? 남자: 10,000원이에요. 여자: 좀 비싸네요. 남자: 그럼 8,000원에 드릴게요.", o: ["Bệnh viện", "Cửa hàng quần áo", "Bưu điện", "Ngân hàng"], a: 1, why: "Hỏi giá áo, trả giá ('좀 비싸네요' — hơi đắt, '8,000원에 드릴게요' — để tôi bán 8.000 won) — cuộc hội thoại diễn ra ở cửa hàng quần áo." },
 { q: "Nghe: '남자: 메뉴판을 주세요. 여자: 네, 여기 있습니다. 남자: 저는 김치찌개를 먹을게요.' Cuộc hội thoại này diễn ra ở đâu?", script: "남자: 메뉴판을 주세요. 여자: 네, 여기 있습니다. 남자: 저는 김치찌개를 먹을게요.", o: ["Nhà hàng", "Thư viện", "Trường học", "Bệnh viện"], a: 0, why: "'메뉴판을 주세요' (Cho tôi xem thực đơn) và gọi món 김치찌개 — cuộc hội thoại diễn ra ở nhà hàng." }
 ];
+
+// v278 — Thi thử TOPIK I IBT, Nghe (26 câu). Tự soạn mới hoàn toàn, không tái dùng
+// câu nào của mock PBT (TP_MOCK_L + TP_MOCK_L_EXPAND, 30 câu). Rút gọn 30→26 theo
+// đúng khối dạng PBT I Nghe: hỏi–đáp ngắn 4, câu nói tiếp theo 2, địa điểm 3,
+// chủ đề hội thoại 3, tranh 2, hiểu nội dung (câu hỏi chi tiết) 6, cặp 2 câu
+// chung 1 đoạn nghe 6 (3 đoạn × 2 câu). Shape giống hệt PBT: {q, script, o:[4], a, why}.
+var TP_MOCK_IBT1_L = [
+{ q: "Nghe: '이 가방이 얼마예요?' Câu trả lời nào phù hợp nhất?", script: "이 가방이 얼마예요?", o: ["20.000 won.", "Màu xanh.", "Ở cửa hàng.", "Ngày mai."], a: 0, why: "Hỏi '이 가방이 얼마예요?' (Cái túi này giá bao nhiêu?) thì trả lời giá tiền: '20,000원이에요' (20.000 won). 'Màu xanh' trả lời câu hỏi về màu sắc; 'Ở cửa hàng' trả lời câu hỏi về nơi chốn; 'Ngày mai' trả lời câu hỏi về thời gian — đều không phải giá tiền." },
+{ q: "Nghe: '점심에 무엇을 먹을까요?' Câu trả lời nào phù hợp nhất?", script: "점심에 무엇을 먹을까요?", o: ["Tôi uống nước.", "Tôi đi ngủ.", "Tôi ăn mì.", "Tôi đọc sách."], a: 2, why: "Hỏi ăn trưa món gì thì trả lời món ăn: '국수를 먹어요' (Tôi ăn mì). 'Tôi uống nước' là đồ uống chứ không phải món ăn; hai lựa chọn còn lại không liên quan tới ăn uống." },
+{ q: "Nghe: '이 버스는 어디로 가요?' Câu trả lời nào phù hợp nhất?", script: "이 버스는 어디로 가요?", o: ["3 giờ.", "Đi Busan.", "5.000 won.", "Hôm nay là thứ Ba."], a: 1, why: "Hỏi xe buýt này đi đâu thì trả lời nơi đến: '부산으로 가요' (Đi Busan). Các lựa chọn còn lại trả lời giờ, giá tiền và thứ — không phải nơi đến." },
+{ q: "Nghe: '몇 시에 시작해요?' Câu trả lời nào phù hợp nhất?", script: "몇 시에 시작해요?", o: ["Thứ Hai.", "10.000 won.", "Tôi là giáo viên.", "9 giờ."], a: 3, why: "Hỏi bắt đầu lúc mấy giờ thì trả lời giờ: '9시에 시작해요' (Bắt đầu lúc 9 giờ). Các lựa chọn còn lại trả lời thứ, nghề nghiệp và giá tiền — không phải giờ." },
+{ q: "Nghe: '남자: 안녕하세요? 오늘 날씨가 좋네요. 여자: 네, 정말 좋아요.' Câu nói tiếp theo phù hợp nhất là gì?", script: "남자: 안녕하세요? 오늘 날씨가 좋네요. 여자: 네, 정말 좋아요.", o: ["Tôi đi ngủ đây.", "Chúng ta đi dạo nhé?", "Hôm nay là thứ Hai.", "Tôi là học sinh."], a: 1, why: "Hai người vừa chào nhau và khen thời tiết đẹp thì câu tiếp theo tự nhiên là rủ nhau ra ngoài: '산책할까요?' (Chúng ta đi dạo nhé?). Các lựa chọn còn lại không nối được với chuyện thời tiết đẹp." },
+{ q: "Nghe: '여자: 미안해요. 늦었어요. 남자: 괜찮아요.' Câu nói tiếp theo phù hợp nhất là gì?", script: "여자: 미안해요. 늦었어요. 남자: 괜찮아요.", o: ["Chúng ta bắt đầu nhé?", "Tôi đi chợ đây.", "Hôm nay trời mưa.", "Tôi thích bóng đá."], a: 0, why: "Người phụ nữ xin lỗi vì đến muộn, người đàn ông nói không sao, thì câu tiếp theo tự nhiên là bắt đầu việc đang chờ: '그럼 시작할까요?' (Chúng ta bắt đầu nhé?). Các lựa chọn còn lại không liên quan tới tình huống này." },
+{ q: "Nghe: '남자: 머리가 아파요. 여자: 열이 있네요. 약을 드세요.' Cuộc hội thoại này diễn ra ở đâu?", script: "남자: 머리가 아파요. 여자: 열이 있네요. 약을 드세요.", o: ["Trường học", "Chợ", "Bệnh viện", "Công viên"], a: 2, why: "'머리가 아파요' (Tôi đau đầu) và '열이 있네요. 약을 드세요' (Anh bị sốt đấy. Anh uống thuốc đi) — người nói chuyện với người khám bệnh, cuộc hội thoại diễn ra ở bệnh viện." },
+{ q: "Nghe: '여자: 이 편지를 부산으로 보내고 싶어요. 남자: 일반 우편으로 보내시겠어요? 여자: 네, 빨리 보내 주세요.' Cuộc hội thoại này diễn ra ở đâu?", script: "여자: 이 편지를 부산으로 보내고 싶어요. 남자: 일반 우편으로 보내시겠어요? 여자: 네, 빨리 보내 주세요.", o: ["Bưu điện", "Nhà hàng", "Thư viện", "Ngân hàng"], a: 0, why: "'이 편지를 부산으로 보내고 싶어요' (Tôi muốn gửi bức thư này đi Busan) và hỏi gửi bằng thư thường hay không — cuộc hội thoại diễn ra ở bưu điện." },
+{ q: "Nghe: '남자: 돈을 찾고 싶어요. 여자: 통장을 주세요. 남자: 여기 있습니다.' Cuộc hội thoại này diễn ra ở đâu?", script: "남자: 돈을 찾고 싶어요. 여자: 통장을 주세요. 남자: 여기 있습니다.", o: ["Hiệu thuốc", "Ga tàu", "Chợ", "Ngân hàng"], a: 3, why: "'돈을 찾고 싶어요' (Tôi muốn rút tiền) và '통장을 주세요' (Cho tôi xem sổ tiết kiệm) — cuộc hội thoại diễn ra ở ngân hàng." },
+{ q: "Nghe: '남자: 토요일에 영화 보러 갈까요? 여자: 좋아요. 무슨 영화 볼까요? 남자: 새로 나온 영화를 봐요. 여자: 네, 재미있을 거예요.' Đoạn hội thoại này nói về chủ đề gì?", script: "남자: 토요일에 영화 보러 갈까요? 여자: 좋아요. 무슨 영화 볼까요? 남자: 새로 나온 영화를 봐요. 여자: 네, 재미있을 거예요.", o: ["Thời tiết", "Học tập", "Kế hoạch xem phim cuối tuần", "Sức khỏe"], a: 2, why: "Hội thoại rủ nhau '토요일에 영화 보러 갈까요?' (Thứ Bảy đi xem phim nhé?) và bàn xem phim mới ra — chủ đề là kế hoạch xem phim cuối tuần." },
+{ q: "Nghe: '여자: 내일이 제 생일이에요. 남자: 정말요? 축하해요. 여자: 친구들하고 같이 저녁을 먹을 거예요. 남자: 좋은 시간을 보내세요.' Đoạn hội thoại này nói về chủ đề gì?", script: "여자: 내일이 제 생일이에요. 남자: 정말요? 축하해요. 여자: 친구들하고 같이 저녁을 먹을 거예요. 남자: 좋은 시간을 보내세요.", o: ["Sinh nhật", "Mua sắm", "Du lịch", "Công việc"], a: 0, why: "Hội thoại nói '내일이 제 생일이에요' (Ngày mai là sinh nhật của tôi) và '친구들하고 같이 저녁을 먹을 거예요' (Tôi sẽ ăn tối cùng bạn bè) — chủ đề là sinh nhật." },
+{ q: "Nghe: '여자: 오늘 저녁에 뭘 만들까요? 남자: 불고기를 만들어요. 여자: 좋아요. 재료가 있어요? 남자: 네, 시장에 가서 샀어요.' Đoạn hội thoại này nói về chủ đề gì?", script: "여자: 오늘 저녁에 뭘 만들까요? 남자: 불고기를 만들어요. 여자: 좋아요. 재료가 있어요? 남자: 네, 시장에 가서 샀어요.", o: ["Thời tiết", "Thể thao", "Học tập", "Nấu ăn tối"], a: 3, why: "Hội thoại bàn '오늘 저녁에 뭘 만들까요?' (Tối nay nấu món gì?) và quyết định nấu 불고기, nguyên liệu đã mua ở chợ — chủ đề là nấu ăn tối." },
+{ q: "Nghe: '여자: 시장에 가요. 과일을 사러 가요. 남자: 무슨 과일을 살 거예요? 여자: 사과하고 포도를 살 거예요.' Bức tranh nào đúng với nội dung? (Đề thật dùng tranh thật; ở đây mô tả tranh bằng lời.)", script: "여자: 시장에 가요. 과일을 사러 가요. 남자: 무슨 과일을 살 거예요? 여자: 사과하고 포도를 살 거예요.", o: ["Người phụ nữ đang mua táo và nho ở chợ.", "Người phụ nữ đang mua quần áo ở cửa hàng.", "Người phụ nữ đang bán trái cây ở chợ.", "Người phụ nữ đang đọc sách ở thư viện."], a: 0, why: "Người phụ nữ nói '시장에 가요. 과일을 사러 가요' và '사과하고 포도를 살 거예요' (sẽ mua táo và nho) — bức tranh đúng là người phụ nữ đang mua táo và nho ở chợ." },
+{ q: "Nghe: '여자: 무슨 운동을 좋아해요? 남자: 축구를 좋아해요. 여자: 어디에서 축구를 해요? 남자: 공원에서 친구들하고 해요.' Bức tranh nào đúng với nội dung? (Đề thật dùng tranh thật; ở đây mô tả tranh bằng lời.)", script: "여자: 무슨 운동을 좋아해요? 남자: 축구를 좋아해요. 여자: 어디에서 축구를 해요? 남자: 공원에서 친구들하고 해요.", o: ["Người đàn ông đang chơi bóng đá với bạn ở công viên.", "Người đàn ông đang chạy bộ ở nhà.", "Người đàn ông đang xem bóng đá trên ti vi.", "Người đàn ông đang bơi một mình ở bể bơi."], a: 3, why: "Người đàn ông nói '축구를 좋아해요' và '공원에서 친구들하고 해요' (chơi cùng bạn ở công viên) — bức tranh đúng là người đàn ông đang chơi bóng đá với bạn ở công viên." },
+{ q: "Nghe: '여자: 도서관이 몇 시에 닫아요? 남자: 오후 9시에 닫아요. 여자: 토요일에도 열어요? 남자: 네, 토요일에는 오후 6시까지 열어요.' Thư viện đóng cửa lúc mấy giờ?", script: "여자: 도서관이 몇 시에 닫아요? 남자: 오후 9시에 닫아요. 여자: 토요일에도 열어요? 남자: 네, 토요일에는 오후 6시까지 열어요.", o: ["6 giờ tối", "9 giờ tối", "9 giờ sáng", "5 giờ chiều"], a: 1, why: "Người đàn ông nói '오후 9시에 닫아요' (Đóng cửa lúc 9 giờ tối). '6 giờ tối' là giờ đóng cửa ngày thứ Bảy, không phải giờ đóng cửa thường ngày." },
+{ q: "Nghe: '남자: 어제 비가 왔어요? 여자: 네, 많이 왔어요. 남자: 그래서 우산을 샀어요? 여자: 아니요, 집에 우산이 있어요.' Hôm qua trời thế nào?", script: "남자: 어제 비가 왔어요? 여자: 네, 많이 왔어요. 남자: 그래서 우산을 샀어요? 여자: 아니요, 집에 우산이 있어요.", o: ["Trời nắng", "Trời có tuyết", "Trời mưa nhiều", "Trời đẹp"], a: 2, why: "Người phụ nữ nói '네, 많이 왔어요' (Vâng, mưa nhiều lắm) — hôm qua trời mưa nhiều. Cô ấy không mua ô mới vì ở nhà đã có ô." },
+{ q: "Nghe: '여자: 이 책은 재미있어요? 남자: 네, 정말 재미있어요. 여자: 누가 썼어요? 남자: 한국의 유명한 작가가 썼어요.' Ai đã viết cuốn sách này?", script: "여자: 이 책은 재미있어요? 남자: 네, 정말 재미있어요. 여자: 누가 썼어요? 남자: 한국의 유명한 작가가 썼어요.", o: ["Một tác giả nổi tiếng của Hàn Quốc", "Một ca sĩ nổi tiếng", "Một giáo viên", "Một bác sĩ"], a: 0, why: "Người đàn ông nói '한국의 유명한 작가가 썼어요' (Một tác giả nổi tiếng của Hàn Quốc đã viết) — đáp án đúng là tác giả nổi tiếng của Hàn Quốc, không phải ca sĩ, giáo viên hay bác sĩ." },
+{ q: "Nghe: '남자: 배가 고파요. 여자: 뭐 먹고 싶어요? 남자: 떡볶이가 먹고 싶어요. 여자: 그럼 떡볶이를 사러 가요.' Người đàn ông muốn ăn gì?", script: "남자: 배가 고파요. 여자: 뭐 먹고 싶어요? 남자: 떡볶이가 먹고 싶어요. 여자: 그럼 떡볶이를 사러 가요.", o: ["Cơm cuộn kimbap", "Mì lạnh", "Bánh gạo cay tteokbokki", "Canh kim chi"], a: 2, why: "Người đàn ông nói '떡볶이가 먹고 싶어요' (Tôi muốn ăn tteokbokki) — anh ấy muốn ăn bánh gạo cay tteokbokki, không phải kimbap, mì lạnh hay canh kim chi." },
+{ q: "Nghe: '여자: 내일 회의가 몇 시예요? 남자: 오전 10시예요. 여자: 어디에서 해요? 남자: 3층 회의실에서 해요.' Cuộc họp diễn ra ở đâu?", script: "여자: 내일 회의가 몇 시예요? 남자: 오전 10시예요. 여자: 어디에서 해요? 남자: 3층 회의실에서 해요.", o: ["Phòng họp tầng 1", "Phòng họp tầng 5", "Ở nhà", "Phòng họp tầng 3"], a: 3, why: "Người đàn ông nói '3층 회의실에서 해요' (Họp ở phòng họp tầng 3). '10 giờ sáng' là giờ họp, không phải địa điểm." },
+{ q: "Nghe: '남자: 한국어를 얼마나 공부했어요? 여자: 1년 동안 공부했어요. 남자: 한국어를 잘해요. 여자: 아니요, 아직 잘 못해요.' Người phụ nữ đã học tiếng Hàn bao lâu?", script: "남자: 한국어를 얼마나 공부했어요? 여자: 1년 동안 공부했어요. 남자: 한국어를 잘해요. 여자: 아니요, 아직 잘 못해요.", o: ["1 tháng", "1 năm", "3 năm", "5 năm"], a: 1, why: "Người phụ nữ nói '1년 동안 공부했어요' (Tôi đã học 1 năm). Cô ấy nói mình '아직 잘 못해요' (vẫn chưa giỏi) nên các mốc thời gian khác đều sai." },
+{ q: "Nghe: '여자: 내일 마트에 갈 거예요. 남자: 뭐 살 거예요? 여자: 우유하고 빵을 살 거예요. 남자: 저도 같이 가요. 여자: 좋아요. 내일 오전 10시에 만나요. 남자: 마트 앞에서 만나요.' Họ gặp nhau lúc mấy giờ?", script: "여자: 내일 마트에 갈 거예요. 남자: 뭐 살 거예요? 여자: 우유하고 빵을 살 거예요. 남자: 저도 같이 가요. 여자: 좋아요. 내일 오전 10시에 만나요. 남자: 마트 앞에서 만나요.", o: ["9 giờ sáng mai", "10 giờ sáng mai", "10 giờ tối mai", "3 giờ chiều mai"], a: 1, why: "Người phụ nữ nói '내일 오전 10시에 만나요' (Ngày mai gặp nhau lúc 10 giờ sáng). 'Trước siêu thị' là địa điểm gặp, không phải giờ." },
+{ q: "Nghe: '여자: 내일 마트에 갈 거예요. 남자: 뭐 살 거예요? 여자: 우유하고 빵을 살 거예요. 남자: 저도 같이 가요. 여자: 좋아요. 내일 오전 10시에 만나요. 남자: 마트 앞에서 만나요.' Người phụ nữ sẽ mua gì?", script: "여자: 내일 마트에 갈 거예요. 남자: 뭐 살 거예요? 여자: 우유하고 빵을 살 거예요. 남자: 저도 같이 가요. 여자: 좋아요. 내일 오전 10시에 만나요. 남자: 마트 앞에서 만나요.", o: ["Táo và nho", "Cơm và canh", "Sữa và bánh mì", "Cà phê và trà"], a: 2, why: "Người phụ nữ nói '우유하고 빵을 살 거예요' (Tôi sẽ mua sữa và bánh mì). 'Táo và nho' không xuất hiện trong đoạn này." },
+{ q: "Nghe: '남자: 요즘 감기에 걸렸어요. 여자: 약을 먹었어요? 남자: 네, 먹었어요. 그렇지만 아직 기침이 나요. 여자: 따뜻한 물을 많이 마시세요. 그리고 푹 쉬세요. 남자: 네, 고마워요.' Người đàn ông bị làm sao?", script: "남자: 요즘 감기에 걸렸어요. 여자: 약을 먹었어요? 남자: 네, 먹었어요. 그렇지만 아직 기침이 나요. 여자: 따뜻한 물을 많이 마시세요. 그리고 푹 쉬세요. 남자: 네, 고마워요.", o: ["Bị cảm, vẫn còn ho", "Bị đau chân", "Bị đau răng", "Bị sốt cao"], a: 0, why: "Người đàn ông nói '감기에 걸렸어요' (Tôi bị cảm) và '아직 기침이 나요' (vẫn còn ho). Anh ấy đã uống thuốc nhưng vẫn ho, chứ không đau chân, đau răng hay sốt cao." },
+{ q: "Nghe: '남자: 요즘 감기에 걸렸어요. 여자: 약을 먹었어요? 남자: 네, 먹었어요. 그렇지만 아직 기침이 나요. 여자: 따뜻한 물을 많이 마시세요. 그리고 푹 쉬세요. 남자: 네, 고마워요.' Người phụ nữ khuyên người đàn ông làm gì?", script: "남자: 요즘 감기에 걸렸어요. 여자: 약을 먹었어요? 남자: 네, 먹었어요. 그렇지만 아직 기침이 나요. 여자: 따뜻한 물을 많이 마시세요. 그리고 푹 쉬세요. 남자: 네, 고마워요.", o: ["Đi bệnh viện ngay", "Tập thể dục mạnh", "Ăn thật nhiều đồ cay", "Uống nhiều nước ấm và nghỉ ngơi thật tốt"], a: 3, why: "Người phụ nữ nói '따뜻한 물을 많이 마시세요. 그리고 푹 쉬세요' (Hãy uống nhiều nước ấm và nghỉ ngơi thật tốt). Cô ấy không bảo đi bệnh viện, tập mạnh hay ăn đồ cay." },
+{ q: "Nghe: '여자: 부산에 어떻게 가요? 남자: 기차로 가요. 여자: 기차가 몇 시에 있어요? 남자: 오전 8시에 있어요. 여자: 표는 샀어요? 남자: 네, 어제 샀어요.' Họ đi Busan bằng phương tiện gì?", script: "여자: 부산에 어떻게 가요? 남자: 기차로 가요. 여자: 기차가 몇 시에 있어요? 남자: 오전 8시에 있어요. 여자: 표는 샀어요? 남자: 네, 어제 샀어요.", o: ["Xe buýt", "Máy bay", "Tàu hỏa", "Ô tô riêng"], a: 2, why: "Người đàn ông nói '기차로 가요' (Đi bằng tàu hỏa). Vé đã mua từ hôm qua, tàu chạy lúc 8 giờ sáng." },
+{ q: "Nghe: '여자: 부산에 어떻게 가요? 남자: 기차로 가요. 여자: 기차가 몇 시에 있어요? 남자: 오전 8시에 있어요. 여자: 표는 샀어요? 남자: 네, 어제 샀어요.' Tàu chạy lúc mấy giờ?", script: "여자: 부산에 어떻게 가요? 남자: 기차로 가요. 여자: 기차가 몇 시에 있어요? 남자: 오전 8시에 있어요. 여자: 표는 샀어요? 남자: 네, 어제 샀어요.", o: ["8 giờ tối", "10 giờ sáng", "6 giờ sáng", "8 giờ sáng"], a: 3, why: "Người đàn ông nói '오전 8시에 있어요' (Có tàu lúc 8 giờ sáng). 'Hôm qua' là lúc mua vé, không phải giờ tàu chạy." }
+];
 var TP_MOCK_R = [
 {
   "q": "윗글의 중심 내용을 고르십시오.",
@@ -107878,6 +107912,45 @@ var TP_MOCK_R = [
   "a": 3,
   "why": "Trong thông báo ghi mượn tối đa ba quyển một lần. 'Năm quyển' là sai."
  }
+];
+
+// ============================================================
+//  DOT v278 — Thi thu TOPIK I (IBT): Doc, 26 cau.
+//  var TP_MOCK_IBT1_R — TU SOAN moi hoan toan, khong sao chep de thi that
+//  TOPIK, khong tai dung passage/cau hoi cua mock PBT (TP_MOCK_R, 40 cau).
+//  Dang rut gon cua mock PBT I theo ti le: giu du moi khoi dang PBT
+//  (trung tam 4, dien tu 6, khac 2, giong 6, thu tu 2, chen cau 4,
+//  muc dich/ly do 2). Shape tung muc giong het PBT:
+//  {q, passage, o:[4 lua chon], a:0-3, why} — why bang tieng Viet.
+//  Dat ngay sau mang PBT tuong ung khi tich hop (content-new.js).
+// ============================================================
+var TP_MOCK_IBT1_R = [
+  { q: "윗글의 중심 내용을 고르십시오.", passage: "저는 주말마다 가족과 함께 밥을 먹습니다. 엄마가 맛있는 음식을 만드시고 아빠와 저는 밥상을 차립니다. 밥을 먹으면서 지난 한 주 동안 있었던 이야기를 나눕니다. 가족과 함께 먹는 밥은 저에게 가장 행복한 시간입니다.", o: ["주말에 가족과 함께 밥을 먹는 시간이 가장 행복하다", "주말에는 가족과 밥을 먹지 않는다", "가족과 밥을 먹는 것은 어렵기만 하다", "주말에는 혼자 밥을 먹는 것이 좋다"], a: 0, why: "Tác giả nói cuối tuần ăn cơm cùng gia đình, vừa ăn vừa kể chuyện trong tuần, và đó là thời gian hạnh phúc nhất." },
+  { q: "윗글의 중심 내용을 고르십시오.", passage: "저는 매일 밤에 일기를 씁니다. 일기에는 그날 있었던 일과 느낀 점을 씁니다. 일기를 쓰면 하루를 다시 생각해 볼 수 있습니다. 처음에는 쓰기가 귀찮았지만 지금은 일기 쓰는 시간이 기다려집니다.", o: ["일기를 쓰는 것은 귀찮기만 하다", "매일 밤에 일기를 쓰면 하루를 돌아볼 수 있다", "일기는 아침에 쓰는 것이 좋다", "일기에는 느낀 점을 쓰지 않는다"], a: 1, why: "Tác giả viết nhật ký mỗi tối, ghi lại việc trong ngày và cảm nghĩ, nhờ đó nhìn lại một ngày; lúc đầu thấy phiền nhưng giờ lại mong đến giờ viết." },
+  { q: "윗글의 중심 내용을 고르십시오.", passage: "저는 겨울 아침에 따뜻한 차를 마십니다. 따뜻한 차를 마시면 몸이 따뜻해지고 마음도 편안해집니다. 차를 마시면서 창밖의 눈을 보는 것도 좋습니다. 그래서 저는 겨울마다 차를 준비해 둡니다.", o: ["겨울에는 차를 마시지 않는다", "차는 몸을 차갑게 한다", "겨울 아침에 따뜻한 차를 마시면 몸과 마음이 편안해진다", "겨울 아침에는 차보다 찬물을 마시는 것이 좋다"], a: 2, why: "Tác giả nói buổi sáng mùa đông uống trà nóng thì người ấm lên, lòng cũng thoải mái, vừa uống vừa ngắm tuyết ngoài cửa sổ rất thích." },
+  { q: "( ㉠ )에 들어갈 말로 가장 알맞은 것을 고르십시오.", passage: "저는 매일 아침 7시( ㉠ ) 일어납니다. 일어나서 세수를 하고 아침밥을 먹습니다.", o: ["에서", "를", "가", "에"], a: 3, why: "Giờ cụ thể (7시) dùng '에' để chỉ thời điểm. '에서' chỉ nơi chốn, '를' là tân ngữ, '가' là chủ ngữ." },
+  { q: "( ㉠ )에 들어갈 말로 가장 알맞은 것을 고르십시오.", passage: "어제 저는 동생( ㉠ ) 예쁜 모자를 사 주었습니다. 동생은 모자를 받고 아주 좋아했습니다.", o: ["에게", "을", "에서", "이"], a: 0, why: "Mua mũ CHO em trai — người nhận dùng '에게'. '을' là tân ngữ (cái mũ), '에서' là nơi chốn." },
+  { q: "( ㉠ )에 들어갈 말로 가장 알맞은 것을 고르십시오.", passage: "오늘은 날씨가 춥습니다. 따뜻한 옷을 ( ㉠ ) 나가세요.", o: ["입으면", "입고", "입어서", "입거나"], a: 1, why: "'옷을 입고 나가세요' — mặc áo ấm rồi ra ngoài; dạng nối '-고' nối hai hành động liên tiếp. '입으면' là điều kiện 'nếu mặc', không hợp ở đây." },
+  { q: "( ㉠ )에 들어갈 말로 가장 알맞은 것을 고르십시오.", passage: "내일 저는 친구와 같이 시장에 ( ㉠ ). 시장에서 과일과 채소를 살 거예요.", o: ["가요", "갔어요", "갈 거예요", "가고 싶어요"], a: 2, why: "'내일' (ngày mai) chỉ tương lai nên dùng '갈 거예요' (sẽ đi). '갔어요' là quá khứ, '가요' là hiện tại." },
+  { q: "윗글의 내용과 다른 것을 고르십시오.", passage: "수영장 이용 안내. 수영장은 오전 10시부터 오후 8시까지 문을 엽니다. 매주 월요일에는 쉽니다. 수영모를 꼭 써야 합니다. 수영장은 한 번에 두 시간까지 이용할 수 있습니다.", o: ["수영장은 오전 10시에 문을 연다", "매주 월요일에는 수영장이 쉰다", "수영장은 한 번에 두 시간까지 이용할 수 있다", "수영장에서는 수영모를 쓰지 않아도 된다"], a: 3, why: "Trong thông báo ghi '수영모를 꼭 써야 합니다' (nhất định phải đội mũ bơi). 'Không cần đội mũ bơi' là sai." },
+  { q: "윗글의 내용과 다른 것을 고르십시오.", passage: "기차표. 기차: 부산행. 날짜: 12월 12일 토요일. 시간: 오전 9시. 출발역: 서울역. 가격: 45,000원. 타는 시간: 3시간.", o: ["기차표 가격은 35,000원이다", "기차는 12월 12일 토요일 오전 9시에 출발한다", "기차는 서울역에서 부산으로 간다", "기차를 타는 시간은 3시간이다"], a: 0, why: "Trên vé ghi giá 45.000 won. '35.000 won' là sai." },
+  { q: "윗글의 내용과 같은 것을 고르십시오.", passage: "저는 매일 점심에 도시락을 싸 옵니다. 도시락 안에는 밥과 반찬이 들어 있습니다. 도시락을 싸 오면 돈을 아낄 수 있고 좋아하는 음식을 먹을 수 있습니다. 그래서 저는 매일 아침에 일찍 일어나서 도시락을 만듭니다.", o: ["글쓴이는 점심에 도시락을 사 먹는다", "글쓴이는 매일 점심에 도시락을 싸 온다", "글쓴이는 도시락을 만들지 않는다", "글쓴이는 아침에 늦게 일어난다"], a: 1, why: "Trong bài ghi '매일 점심에 도시락을 싸 옵니다' (mỗi trưa mang theo hộp cơm tự chuẩn bị) và '매일 아침에 일찍 일어나서 도시락을 만듭니다' (mỗi sáng dậy sớm làm hộp cơm)." },
+  { q: "윗글의 내용과 같은 것을 고르십시오.", passage: "한국에는 네 계절이 있습니다. 봄에는 꽃이 피고 여름에는 비가 많이 옵니다. 가을에는 단풍이 아름답고 겨울에는 눈이 옵니다. 저는 네 계절 중에서 가을을 가장 좋아합니다.", o: ["한국에는 계절이 없다", "한국의 겨울에는 눈이 오지 않는다", "글쓴이는 가을을 가장 좋아한다", "봄에는 눈이 많이 온다"], a: 2, why: "Trong bài ghi '저는 네 계절 중에서 가을을 가장 좋아합니다' (trong bốn mùa, tôi thích mùa thu nhất)." },
+  { q: "윗글의 중심 내용을 고르십시오.", passage: "저는 매일 저녁에 한국 드라마를 봅니다. 드라마를 보면 재미있는 이야기를 들을 수 있고 한국 사람들의 생활을 알 수 있습니다. 처음에는 말이 빨라서 알아듣기가 어려웠지만 지금은 자막 없이도 많이 알아듣습니다. 드라마를 보면서 한국어 공부도 되고 기분도 좋아집니다. 그래서 저는 저녁 시간이 되면 드라마를 보는 것을 기다립니다.", o: ["드라마를 보는 것은 시간 낭비이다.", "드라마는 한국어를 공부하는 데 도움이 되지 않는다.", "드라마를 보면 기분이 나빠진다.", "매일 저녁에 드라마를 보면 재미도 있고 한국어 공부도 된다."], a: 3, why: "Tác giả nói xem phim truyền hình buổi tối vừa nghe được câu chuyện thú vị, vừa hiểu cuộc sống người Hàn, vừa học được tiếng Hàn lại vừa vui — nên ý chính là xem phim buổi tối vừa thú vị vừa giúp học tiếng Hàn." },
+  { q: "( ㉠ )에 들어갈 말로 가장 알맞은 것을 고르십시오.", passage: "지훈 씨는 매일 아침에 수영장에 갑니다. 수영을 하면 몸이 건강해집니다. ( ㉠ ) 지훈 씨는 비가 오는 날에도 수영장에 갑니다. 지훈 씨는 수영을 한 뒤에 기분이 좋아집니다. 다음 달에는 친구들과 함께 바다에서 수영을 하려고 합니다.", o: ["그래서", "하지만", "그런데", "먼저"], a: 0, why: "Câu trước nói 'bơi thì cơ thể khỏe lên' là lý do, nên dùng '그래서' (vì vậy). '하지만'/'그런데' chỉ sự đối lập, '먼저' chỉ thứ tự." },
+  { q: "윗글의 내용과 같은 것을 고르십시오.", passage: "지훈 씨는 매일 아침에 수영장에 갑니다. 수영을 하면 몸이 건강해집니다. ( ㉠ ) 지훈 씨는 비가 오는 날에도 수영장에 갑니다. 지훈 씨는 수영을 한 뒤에 기분이 좋아집니다. 다음 달에는 친구들과 함께 바다에서 수영을 하려고 합니다.", o: ["지훈 씨는 비가 오는 날에는 수영장에 가지 않는다.", "지훈 씨는 매일 아침에 수영장에 간다.", "지훈 씨는 수영을 한 뒤에 기분이 나빠진다.", "지훈 씨는 바다에서 수영을 하지 않으려고 한다."], a: 1, why: "Trong bài viết '지훈 씨는 매일 아침에 수영장에 갑니다' (지훈 씨 đến bể bơi mỗi sáng). 지훈 씨 còn đi bơi cả những ngày mưa và tháng sau định đi bơi ở biển cùng bạn bè." },
+  { q: "( ㉠ )에 들어갈 말로 가장 알맞은 것을 고르십시오.", passage: "저는 매달 할아버지께 편지를 씁니다. ( ㉠ ) 아직 편지를 쓰는 것이 어렵습니다. 할아버지는 멀리 시골에 사십니다. 편지에는 제가 요즘 공부하는 이야기와 가족 소식을 씁니다. 할아버지는 제 편지를 받으시면 아주 좋아하신다고 합니다. 다음 달에도 저는 할아버지께 편지를 쓸 겁니다.", o: ["그래서", "먼저", "그런데", "그리고"], a: 2, why: "'Mỗi tháng viết thư' và 'viết thư vẫn còn khó' là hai tình huống trái ngược nhau, nên dùng '그런데' (nhưng mà). '그래서' chỉ nguyên nhân – kết quả, '그리고' chỉ liệt kê thêm." },
+  { q: "수아 씨에 대한 내용으로 알맞은 것을 고르십시오.", passage: "수아 씨는 올해 스무 살입니다. 수아 씨는 서울에 있는 대학교에 다닙니다. 수아 씨는 아침에 버스를 타고 학교에 갑니다. 학교에서는 한국 문학을 공부합니다. 수아 씨는 도서관에서 책을 읽는 것을 좋아합니다. 주말에는 친구들과 만나서 영화를 보거나 공원에서 산책을 합니다. 수아 씨는 다음 달에 도서관에서 아르바이트를 시작할 겁니다.", o: ["수아 씨는 올해 서른 살이다.", "수아 씨는 매일 아침에 지하철을 타고 학교에 간다.", "수아 씨는 도서관에서 책을 읽는 것을 싫어한다.", "수아 씨는 서울에 있는 대학교에 다닌다."], a: 3, why: "Trong bài viết '수아 씨는 서울에 있는 대학교에 다닙니다' (수아 씨 học đại học ở Seoul). 수아 씨 năm nay 20 tuổi, đi học bằng xe buýt buổi sáng và thích đọc sách ở thư viện." },
+  { q: "다음을 순서대로 맞게 나열한 것을 고르십시오.", passage: "(가) 먼저 밀가루와 달걀, 설탕을 사 왔습니다. (나) 그 재료로 케이크를 구웠습니다. (다) 케이크가 식은 뒤에 크림을 바르고 과일로 장식했습니다. (라) 마지막으로 케이크에 촛불을 켜고 생일 노래를 불렀습니다.", o: ["가-나-다-라", "가-나-라-다", "나-가-다-라", "다-가-나-라"], a: 0, why: "Trình tự hợp lý: mua nguyên liệu trước (가), nướng bánh (나), bánh nguội thì phết kem và trang trí trái cây (다), cuối cùng thắp nến và hát chúc mừng sinh nhật (라)." },
+  { q: "다음을 순서대로 맞게 나열한 것을 고르십시오.", passage: "(가) 여행 가기 일주일 전에 기차표를 샀습니다. (나) 여행 전날에 가방에 옷과 필요한 물건을 넣었습니다. (다) 여행 당일 아침에 일찍 일어나서 기차역에 갔습니다. (라) 기차에서 내려서 호텔에 짐을 놓고 바다로 구경을 나갔습니다.", o: ["가-다-나-라", "가-나-다-라", "나-가-라-다", "가-나-라-다"], a: 1, why: "Trình tự hợp lý: mua vé tàu trước một tuần (가), hôm trước chuyến đi xếp đồ vào vali (나), sáng ngày đi dậy sớm ra ga (다), xuống tàu thì cất hành lý ở khách sạn rồi ra biển chơi (라)." },
+  { q: "다음 문장이 들어갈 곳으로 가장 알맞은 것을 고르십시오. 의사는 약을 먹고 푹 쉬라고 했습니다.", passage: "지난주에 저는 감기에 걸렸습니다. ( ㉠ ) 그래서 저는 병원에 갔습니다. ( ㉡ ) 병원에서는 의사 선생님이 제 열을 재고 목을 살펴보셨습니다. ( ㉢ ) 저는 약국에서 약을 사서 집에 돌아왔습니다. ( ㉣ ) 이틀 뒤에 저는 열이 내리고 몸이 많이 좋아졌습니다. 저는 다시 학교에 갈 수 있게 되었습니다. 병원에서 친절하게 대해 주셔서 감사했습니다.", o: ["㉠", "㉡", "㉢", "㉣"], a: 2, why: "Sau câu bác sĩ đo nhiệt độ và khám cổ họng thì câu 'bác sĩ dặn uống thuốc và nghỉ ngơi thật nhiều' đặt vào rất hợp lý, rồi sau đó mới đến câu đi mua thuốc ở hiệu thuốc rồi về nhà." },
+  { q: "윗글의 내용과 같은 것을 고르십시오.", passage: "지난주에 저는 감기에 걸렸습니다. ( ㉠ ) 그래서 저는 병원에 갔습니다. ( ㉡ ) 병원에서는 의사 선생님이 제 열을 재고 목을 살펴보셨습니다. ( ㉢ ) 저는 약국에서 약을 사서 집에 돌아왔습니다. ( ㉣ ) 이틀 뒤에 저는 열이 내리고 몸이 많이 좋아졌습니다. 저는 다시 학교에 갈 수 있게 되었습니다. 병원에서 친절하게 대해 주셔서 감사했습니다.", o: ["글쓴이는 병원에 가지 않았다", "글쓴이는 약국에서 약을 사지 않았다", "글쓴이는 아직도 열이 난다", "글쓴이는 감기에 걸려서 병원에 갔다"], a: 3, why: "Trong bài viết '감기에 걸렸습니다. 그래서 저는 병원에 갔습니다' (bị cảm nên đã đi bệnh viện). Hai ngày sau đã hết sốt và khỏe hơn nhiều." },
+  { q: "다음 문장이 들어갈 곳으로 가장 알맞은 것을 고르십시오. 소포는 3일 후에 도착할 것입니다.", passage: "어제는 친구의 생일이었습니다. ( ㉠ ) 그래서 저는 친구에게 선물을 보내려고 우체국에 갔습니다. ( ㉡ ) 우체국에서 저는 상자에 선물을 넣고 주소를 썼습니다. ( ㉢ ) 직원에게 소포 요금을 내고 영수증을 받았습니다. ( ㉣ ) 친구는 선물을 받고 아주 좋아할 것 같습니다. 저는 친구에게 편지도 함께 넣었습니다. 우체국은 제 집에서 걸어서 5분 거리에 있습니다.", o: ["㉣", "㉡", "㉠", "㉢"], a: 0, why: "Sau câu trả tiền bưu phí và nhận biên lai thì câu 'bưu kiện sẽ đến nơi sau 3 ngày' đặt vào rất hợp lý — đó là điều nhân viên nói khi nhận bưu kiện, trước câu bạn sẽ rất thích món quà khi nhận được." },
+  { q: "윗글의 내용과 같은 것을 고르십시오.", passage: "어제는 친구의 생일이었습니다. ( ㉠ ) 그래서 저는 친구에게 선물을 보내려고 우체국에 갔습니다. ( ㉡ ) 우체국에서 저는 상자에 선물을 넣고 주소를 썼습니다. ( ㉢ ) 직원에게 소포 요금을 내고 영수증을 받았습니다. ( ㉣ ) 친구는 선물을 받고 아주 좋아할 것 같습니다. 저는 친구에게 편지도 함께 넣었습니다. 우체국은 제 집에서 걸어서 5분 거리에 있습니다.", o: ["글쓴이는 친구에게 선물을 보내지 않았다", "글쓴이는 우체국에서 소포를 보냈다", "우체국은 글쓴이의 집에서 차로 1시간 거리에 있다", "글쓴이는 편지를 넣지 않았다"], a: 1, why: "Trong bài viết '친구에게 선물을 보내려고 우체국에 갔습니다' (đã đến bưu điện để gửi quà cho bạn) và '편지도 함께 넣었습니다' (cũng đã bỏ thư vào cùng). Bưu điện cách nhà 5 phút đi bộ." },
+  { q: "다음 문장이 들어갈 곳으로 가장 알맞은 것을 고르십시오. 통장을 만들려면 신분증이 필요합니다.", passage: "저는 어제 은행에 갔습니다. ( ㉠ ) 은행에서 통장을 만들려고 했습니다. ( ㉡ ) 은행 직원이 제게 신분증을 보여 달라고 했습니다. ( ㉢ ) 저는 가방에서 신분증을 꺼내서 직원에게 보여 주었습니다. ( ㉣ ) 직원은 서류를 작성하고 새 통장을 만들어 주었습니다. 저는 통장을 받고 집으로 돌아왔습니다. 은행은 오전 9시에 문을 열고 오후 4시에 문을 닫습니다.", o: ["㉣", "㉠", "㉡", "㉢"], a: 2, why: "Sau câu 'định làm sổ tiết kiệm ở ngân hàng' thì câu 'muốn làm sổ thì cần giấy tờ tùy thân' đặt vào rất hợp lý, rồi sau đó mới đến câu nhân viên bảo cho xem giấy tờ tùy thân." },
+  { q: "이 글의 목적으로 가장 알맞은 것을 고르십시오.", passage: "저는 어제 은행에 갔습니다. ( ㉠ ) 은행에서 통장을 만들려고 했습니다. ( ㉡ ) 은행 직원이 제게 신분증을 보여 달라고 했습니다. ( ㉢ ) 저는 가방에서 신분증을 꺼내서 직원에게 보여 주었습니다. ( ㉣ ) 직원은 서류를 작성하고 새 통장을 만들어 주었습니다. 저는 통장을 받고 집으로 돌아왔습니다. 은행은 오전 9시에 문을 열고 오후 4시에 문을 닫습니다.", o: ["은행의 문 여는 시간을 불평하려고", "신분증의 종류를 설명하려고", "은행에 가지 말라고 권하려고", "은행에서 통장을 만드는 과정을 알리려고"], a: 3, why: "Bài viết kể theo trình tự việc đến ngân hàng làm sổ tiết kiệm: nhân viên bảo cho xem giấy tờ, làm giấy tờ rồi nhận sổ mới — nên mục đích là cho biết quy trình làm sổ tiết kiệm ở ngân hàng." },
+  { q: "다음 문장이 들어갈 곳으로 가장 알맞은 것을 고르십시오. 축제에서는 학생들이 직접 만든 음식을 팝니다.", passage: "우리 학교에서는 매년 봄에 축제를 엽니다. ( ㉠ ) 축제에서는 학생들이 노래를 부르고 춤을 춥니다. ( ㉡ ) 올해 축제에는 부모님들도 많이 오셨습니다. ( ㉢ ) 부모님들은 학생들의 공연을 보고 박수를 쳤습니다. ( ㉣ ) 축제 준비는 두 주 전부터 시작됩니다. 학생들은 각자 맡은 일을 나누어서 합니다. 축제가 끝나면 학생들은 함께 뒷정리를 하고 내년 축제를 이야기합니다. 학생들은 축제가 끝난 뒤에도 사진을 나누어 봅니다.", o: ["㉠", "㉢", "㉡", "㉣"], a: 0, why: "Câu 'ở lễ hội, học sinh bán món ăn do chính các em làm' là câu khái quát về hoạt động trong lễ hội, phải đứng ngay sau câu mở đầu giới thiệu lễ hội hằng năm, trước khi kể các hoạt động cụ thể như hát và múa." },
+  { q: "이 글을 쓴 이유로 가장 알맞은 것을 고르십시오.", passage: "우리 학교에서는 매년 봄에 축제를 엽니다. ( ㉠ ) 축제에서는 학생들이 노래를 부르고 춤을 춥니다. ( ㉡ ) 올해 축제에는 부모님들도 많이 오셨습니다. ( ㉢ ) 부모님들은 학생들의 공연을 보고 박수를 쳤습니다. ( ㉣ ) 축제 준비는 두 주 전부터 시작됩니다. 학생들은 각자 맡은 일을 나누어서 합니다. 축제가 끝나면 학생들은 함께 뒷정리를 하고 내년 축제를 이야기합니다. 학생들은 축제가 끝난 뒤에도 사진을 나누어 봅니다.", o: ["학교 축제를 비판하려고", "학교 축제의 모습을 알리려고", "축제 음식을 파는 방법을 가르치려고", "학교에 오지 말라고 권하려고"], a: 1, why: "Bài viết giới thiệu hình ảnh lễ hội hằng năm của trường: học sinh hát múa, bán đồ ăn tự làm, phụ huynh đến xem và vỗ tay — nên lý do viết là để giới thiệu lễ hội của trường." }
 ];
 // v210: Thu tu net chu Hangul (TP_STROKES) — mau ZH_STROKES: moi muc co
 // han (chu cai / am tiet), py (phien am RR), vi (nghia tieng Viet ngan),
@@ -115342,6 +115415,219 @@ var TP_MOCK2_L = [
   "why": "Bài nói nhấn mạnh: chữ Hangul viết đúng như cách phát âm nên dễ học, và được đánh giá trên toàn thế giới là hệ chữ khoa học — đó chính là ý chính. Hangul do vua Sejong sáng tạo ở Hàn Quốc (năm 1443), không phải từ nước ngoài."
 }
 ];
+
+var TP_MOCK_IBT2_L = [
+{
+  "q": "다음을 듣고 알맞은 그림을 고르십시오. (Đề thật dùng tranh thật; ở đây mô tả tranh bằng lời.)",
+  "script": "여자: 이 가방이 예쁘네요. 어디에서 샀어요? 남자: 어제 시장에서 샀어요. 가격이 싸서 좋았어요. 여자: 색깔도 예쁘네요. 노란색이 잘 어울려요.",
+  "o": ["남자가 노란색 가방을 들고 있다.", "남자가 검은색 가방을 들고 있다.", "여자가 가방을 팔고 있다.", "남자가 가방을 집에 두고 왔다."],
+  "a": 0,
+  "why": "Người đàn ông mua chiếc túi ở chợ hôm qua vì giá rẻ, người phụ nữ khen màu vàng của túi hợp với anh ấy ('노란색이 잘 어울려요') — bức tranh đúng là người đàn ông đang cầm túi màu vàng. Các bức tranh còn lại sai màu túi, sai người hoặc sai việc đang làm."
+},
+{
+  "q": "다음을 듣고 알맞은 그림을 고르십시오. (Đề thật dùng tranh thật; ở đây mô tả tranh bằng lời.)",
+  "script": "남자: 따뜻한 아메리카노 한 잔하고 케이크 한 조각 주세요. 여자: 네, 여기 앉아서 드실 거예요? 남자: 네, 창가 자리에서 먹을게요.",
+  "o": ["남자가 집에서 혼자 커피를 마시고 있다.", "여자가 케이크를 만들고 있다.", "두 사람이 카페 창가 자리에서 커피와 케이크를 먹고 있다.", "두 사람이 식당에서 밥을 먹고 있다."],
+  "a": 2,
+  "why": "Người đàn ông gọi một ly Americano nóng và một miếng bánh, rồi nói sẽ ngồi ở chỗ cạnh cửa sổ ('창가 자리') để ăn — bức tranh đúng là hai người ở chỗ ngồi cạnh cửa sổ trong quán cà phê với cà phê và bánh. Các bức tranh còn lại sai địa điểm hoặc sai việc đang làm."
+},
+{
+  "q": "다음 대화를 듣고 이어질 말로 가장 알맞은 것을 고르십시오.",
+  "script": "남자: 내일 도서관에서 같이 공부할래요? 여자: 미안해요. 내일은 숙제가 많아서 도서관에 못 가요. 남자: 그럼 다음 주에 같이 공부해요.",
+  "o": ["네, 내일 도서관에서 봐요.", "네, 다음 주에 같이 공부해요.", "아니요, 숙제가 없어요.", "네, 오늘 도서관에 가요."],
+  "a": 1,
+  "why": "Cô gái nói ngày mai nhiều bài tập nên không đến thư viện được, người đàn ông đề nghị học cùng vào tuần sau — câu đáp tự nhiên là đồng ý hẹn tuần sau ('네, 다음 주에 같이 공부해요'). Hẹn ngày mai ở thư viện hay nói không có bài tập đều trái với những gì cô ấy vừa nói."
+},
+{
+  "q": "다음 대화를 듣고 이어질 말로 가장 알맞은 것을 고르십시오.",
+  "script": "여자: 이 식당 음식이 어때요? 남자: 이 국이 너무 짜요. 물을 좀 마시고 싶어요. 여자: 저기 물이 있어요.",
+  "o": ["그럼 더 짜게 해 주세요.", "그럼 밥을 더 시켜야겠네요.", "그럼 집에 가야겠네요.", "그럼 물을 마셔야겠네요."],
+  "a": 3,
+  "why": "Người đàn ông chê món canh quá mặn ('너무 짜요') và muốn uống nước, người phụ nữ chỉ chỗ có nước — câu nói tiếp tự nhiên nhất là '그럼 물을 마셔야겠네요' (Vậy thì uống nước thôi). Làm mặn thêm, gọi thêm cơm hay về nhà đều không hợp tình huống."
+},
+{
+  "q": "다음 대화를 듣고 이어질 말로 가장 알맞은 것을 고르십시오.",
+  "script": "남자: 회의가 두 시에 시작해요. 자료를 준비했어요? 여자: 아직 다 못 했어요. 지금 하고 있어요. 남자: 그럼 제가 도와드릴까요?",
+  "o": ["네, 도와주시면 고맙겠어요.", "아니요, 회의가 없어요.", "네, 자료를 다 준비했어요.", "아니요, 두 시에 못 가요."],
+  "a": 0,
+  "why": "Cô gái chưa chuẩn bị xong tài liệu cho cuộc họp lúc 2 giờ, người đàn ông đề nghị giúp — câu đáp tự nhiên là cảm ơn và nhận sự giúp đỡ ('네, 도와주시면 고맙겠어요'). Nói không có họp hay đã chuẩn bị xong đều trái với những gì cô ấy vừa nói."
+},
+{
+  "q": "다음을 듣고 여자가 이어서 할 행동으로 알맞은 것을 고르십시오.",
+  "script": "여자: 휴대전화 배터리가 다 됐어요. 친구한테 급하게 전화해야 하는데 전화가 안 돼요. 남자: 저기 카페에서 충전할 수 있어요. 충전기를 빌려준대요. 여자: 그래요? 지금 바로 가 볼게요.",
+  "o": ["새 휴대전화를 산다.", "카페에 가서 휴대전화를 충전한다.", "친구에게 편지를 쓴다.", "집에 가서 잔다."],
+  "a": 1,
+  "why": "Điện thoại của người phụ nữ hết pin mà cô ấy cần gọi gấp cho bạn, người đàn ông nói quán cà phê đằng kia cho mượn sạc và cô ấy nói sẽ đến đó ngay ('지금 바로 가 볼게요') — việc cô ấy làm tiếp theo là đến quán cà phê sạc điện thoại."
+},
+{
+  "q": "다음을 듣고 여자가 이어서 할 행동으로 알맞은 것을 고르십시오.",
+  "script": "여자: 외국에 있는 친구에게 선물을 보내고 싶어요. 그런데 소포를 어떻게 보내는지 잘 몰라요. 남자: 우체국에 가면 직원이 자세히 알려 줄 거예요. 내일 오전에 가 보는 게 어때요? 여자: 네, 내일 오전에 가 볼게요.",
+  "o": ["오늘 밤늦게 우체국에 간다.", "선물을 직접 가지고 간다.", "내일 오전에 우체국에 간다.", "소포를 보내지 않기로 한다."],
+  "a": 2,
+  "why": "Người phụ nữ muốn gửi quà cho bạn ở nước ngoài nhưng không biết cách gửi bưu kiện, người đàn ông gợi ý đến bưu điện vào sáng mai và cô ấy đồng ý ('내일 오전에 가 볼게요') — việc cô ấy làm tiếp theo là đến bưu điện vào sáng mai."
+},
+{
+  "q": "다음을 듣고 내용과 같은 것을 고르십시오.",
+  "script": "여자: 저는 유치원에서 일해요. 매일 아침 여덟 시에 출근해요. 아이들과 함께 노래를 부르고 그림을 그려요. 아이들이 웃을 때 가장 기뻐요. 일이 힘들 때도 있지만 아이들이 좋아서 계속하고 싶어요.",
+  "o": ["여자는 초등학교에서 일한다.", "여자는 매일 늦게 출근한다.", "여자는 아이들을 싫어한다.", "여자는 유치원에서 일하고 아이들과 함께 있는 것을 좋아한다."],
+  "a": 3,
+  "why": "Người phụ nữ nói làm ở nhà trẻ ('유치원'), đi làm lúc 8 giờ sáng, vui nhất khi trẻ con cười và muốn tiếp tục công việc vì yêu trẻ — chỉ đáp án này mới khớp. Cô ấy không làm ở tiểu học, không đi làm muộn, và không hề ghét trẻ con."
+},
+{
+  "q": "다음을 듣고 내용과 같은 것을 고르십시오.",
+  "script": "남자: 저는 지난달에 지하철역 근처로 이사했어요. 회사까지 지하철로 20분밖에 안 걸려요. 시장도 가까워서 장을 보기가 편해요. 그렇지만 밤에 차 소리가 커서 잠을 잘 자기 어려울 때가 있어요.",
+  "o": ["남자는 지난달에 지하철역 근처로 이사했다.", "남자는 회사까지 한 시간이 걸린다.", "남자는 밤에 조용해서 잠을 잘 잔다.", "남자는 시장에 가기 어렵다."],
+  "a": 0,
+  "why": "Người đàn ông nói '지난달에 지하철역 근처로 이사했어요' (tháng trước đã chuyển đến gần ga tàu điện ngầm) — chỉ đáp án này mới khớp. Anh ấy đi làm chỉ mất 20 phút, chợ gần nên đi chợ tiện, nhưng ban đêm tiếng xe lớn nên có lúc khó ngủ."
+},
+{
+  "q": "다음을 듣고 남자가 하고자 하는 말로 가장 알맞은 것을 고르십시오.",
+  "script": "남자: 저는 베란다에서 채소를 키워요. 처음에는 잘 자라지 않았지만 물을 자주 주고 햇볕을 잘 받게 했더니 이제는 잘 자라요. 직접 기른 채소로 요리하면 맛도 좋고 건강에도 좋아요. 채소를 기르는 일은 시간이 걸리지만 기다리는 재미가 있어요.",
+  "o": ["채소를 기르는 것은 시간 낭비이다.", "베란다에서는 채소가 자라지 않는다.", "직접 채소를 기르면 맛도 좋고 기다리는 재미가 있다.", "채소는 사서 먹는 것이 가장 좋다."],
+  "a": 2,
+  "why": "Ý chính người đàn ông muốn nói: tự trồng rau ở ban công thì nấu ăn ngon, tốt cho sức khỏe, và việc chờ rau lớn lên cũng thú vị ('기다리는 재미가 있어요'). Ban đầu rau không lớn tốt nhưng sau khi tưới nước và phơi nắng đều thì giờ đã lớn tốt — các đáp án còn lại đều ngược ý anh ấy."
+},
+{
+  "q": "다음을 듣고 남자가 하고자 하는 말로 가장 알맞은 것을 고르십시오.",
+  "script": "남자: 저는 주말마다 사진을 찍으러 다녀요. 좋은 사진을 찍으려면 빨리 찍는 것보다 기다리는 것이 중요해요. 아침 일찍 가면 사람도 적고 빛도 아름다워요. 그래서 저는 일요일 아침에 공원에 가서 사진을 찍어요.",
+  "o": ["사진은 빨리 찍을수록 좋다.", "좋은 사진을 찍으려면 기다리는 것이 중요하다.", "주말에는 사진을 찍으러 가지 않는다.", "아침에는 빛이 아름답지 않다."],
+  "a": 1,
+  "why": "Ý chính: muốn chụp ảnh đẹp thì chờ đợi quan trọng hơn chụp nhanh ('빨리 찍는 것보다 기다리는 것이 중요해요'), buổi sáng sớm ít người và ánh sáng đẹp nên anh ấy đi chụp vào sáng Chủ nhật. Các đáp án còn lại đều ngược ý anh ấy."
+},
+{
+  "q": "다음을 듣고 남자가 하고자 하는 말로 가장 알맞은 것을 고르십시오.",
+  "script": "남자: 저는 아침에 일어나자마자 물 한 잔을 마셔요. 밤새 목이 말랐기 때문이에요. 물을 마시고 나면 몸이 가벼워지는 느낌이 들어요. 그리고 아침밥도 더 맛있게 먹을 수 있어요. 작은 습관 하나가 하루를 기분 좋게 시작하게 해 줘요.",
+  "o": ["아침에 물을 마시는 것은 몸에 좋지 않다.", "아침밥은 먹지 않는 것이 좋다.", "작은 습관은 하루에 아무런 영향을 주지 않는다.", "아침에 일어나자마자 물을 마시면 하루를 기분 좋게 시작할 수 있다."],
+  "a": 3,
+  "why": "Ý chính: uống một cốc nước ngay khi thức dậy buổi sáng làm cơ thể nhẹ nhõm, ăn sáng ngon hơn, và một thói quen nhỏ giúp bắt đầu ngày mới vui vẻ ('작은 습관 하나가 하루를 기분 좋게 시작하게 해 줘요'). Các đáp án còn lại đều ngược ý anh ấy."
+},
+{
+  "q": "이 대화의 중심 내용으로 알맞은 것을 고르십시오.",
+  "script": "여자: 대학교 근처에 방을 구하고 있어요. 월세가 너무 비싸지 않았으면 좋겠어요. 남자: 이 방은 월세가 50만 원이고 보증금이 500만 원이에요. 학교까지 걸어서 10분밖에 안 걸려요. 여자: 방이 밝고 조용하네요. 그런데 관리비가 따로 있나요? 남자: 네, 관리비는 한 달에 5만 원이에요. 수도세와 인터넷 요금이 포함되어 있어요. 여자: 그렇군요. 방을 좀 더 생각해 보고 내일 연락드릴게요.",
+  "o": ["여자는 방을 이미 구했다.", "여자는 대학교 근처에 월세가 비싸지 않은 방을 구하고 있다.", "이 방은 학교까지 한 시간이 걸린다.", "관리비에는 아무것도 포함되어 있지 않다."],
+  "a": 1,
+  "why": "Cả đoạn hội thoại xoay quanh việc người phụ nữ tìm phòng gần trường đại học với tiền thuê tháng không quá đắt, người đàn ông giới thiệu một phòng: thuê tháng 50 vạn won, cọc 500 vạn won, đi bộ đến trường chỉ 10 phút, phí quản lý 5 vạn won/tháng gồm tiền nước và internet. Cô ấy nói sẽ suy nghĩ thêm và liên lạc vào ngày mai."
+},
+{
+  "q": "들은 내용과 같은 것을 고르십시오.",
+  "script": "여자: 대학교 근처에 방을 구하고 있어요. 월세가 너무 비싸지 않았으면 좋겠어요. 남자: 이 방은 월세가 50만 원이고 보증금이 500만 원이에요. 학교까지 걸어서 10분밖에 안 걸려요. 여자: 방이 밝고 조용하네요. 그런데 관리비가 따로 있나요? 남자: 네, 관리비는 한 달에 5만 원이에요. 수도세와 인터넷 요금이 포함되어 있어요. 여자: 그렇군요. 방을 좀 더 생각해 보고 내일 연락드릴게요.",
+  "o": ["이 방의 보증금은 50만 원이다.", "학교까지 걸어서 한 시간이 걸린다.", "이 방의 관리비는 한 달에 5만 원이다.", "여자는 오늘 바로 계약하기로 했다."],
+  "a": 2,
+  "why": "Người đàn ông nói phí quản lý là 5 vạn won một tháng ('관리비는 한 달에 5만 원이에요') — chỉ đáp án này mới khớp. Tiền cọc là 500 vạn won (không phải 50 vạn), đi bộ đến trường chỉ 10 phút, và cô gái nói sẽ suy nghĩ thêm rồi liên lạc vào ngày mai chứ không ký hợp đồng ngay hôm nay."
+},
+{
+  "q": "이 대화의 주제로 알맞은 것을 고르십시오.",
+  "script": "여자: 통장을 만들려고 왔는데요, 무엇이 필요해요? 남자: 신분증을 가져오셨나요? 신분증이 있으면 바로 만들 수 있어요. 여자: 네, 여기 있어요. 통장은 오늘 바로 받을 수 있나요? 남자: 네, 오늘 만들면 바로 드릴 수 있어요. 그런데 카드는 일주일 뒤에 받을 수 있어요. 여자: 그렇군요. 그럼 통장만 오늘 받고 카드는 나중에 받으러 올게요. 남자: 네, 카드를 받으러 오실 때 신분증을 꼭 가져오세요.",
+  "o": ["카드 분실 신고", "통장 만들기", "대출 신청 방법", "환율 안내"],
+  "a": 1,
+  "why": "Cả đoạn hội thoại xoay quanh việc người phụ nữ đến làm sổ tài khoản ngân hàng: cần mang chứng minh thư, sổ nhận được ngay hôm nay, còn thẻ thì một tuần sau mới nhận. Chủ đề là làm sổ tài khoản, không phải báo mất thẻ, vay tiền hay tỉ giá."
+},
+{
+  "q": "들은 내용과 같은 것을 고르십시오.",
+  "script": "여자: 통장을 만들려고 왔는데요, 무엇이 필요해요? 남자: 신분증을 가져오셨나요? 신분증이 있으면 바로 만들 수 있어요. 여자: 네, 여기 있어요. 통장은 오늘 바로 받을 수 있나요? 남자: 네, 오늘 만들면 바로 드릴 수 있어요. 그런데 카드는 일주일 뒤에 받을 수 있어요. 여자: 그렇군요. 그럼 통장만 오늘 받고 카드는 나중에 받으러 올게요. 남자: 네, 카드를 받으러 오실 때 신분증을 꼭 가져오세요.",
+  "o": ["통장은 일주일 뒤에 받을 수 있다.", "통장을 만들려면 신분증이 필요 없다.", "카드를 받으러 올 때 신분증이 필요 없다.", "카드는 일주일 뒤에 받을 수 있다."],
+  "a": 3,
+  "why": "Người đàn ông nói thẻ phải một tuần sau mới nhận được ('카드는 일주일 뒤에 받을 수 있어요') — chỉ đáp án này mới khớp. Sổ tài khoản nhận được ngay hôm nay, làm sổ cần chứng minh thư, và lúc đến nhận thẻ cũng phải mang theo chứng minh thư."
+},
+{
+  "q": "이 이야기의 중심 내용으로 알맞은 것을 고르십시오.",
+  "script": "남자: 주말에는 한강 공원에 가서 자전거를 타는 것을 좋아해요. 한강을 따라 자전거 도로가 잘 되어 있어서 안전하게 탈 수 있어요. 자전거를 타면서 강바람을 맞으면 기분이 좋아져요. 공원에는 자전거를 빌릴 수 있는 곳도 있어서 자전거가 없어도 탈 수 있어요. 저는 보통 두 시간 정도 타고 나서 공원 근처 식당에서 점심을 먹어요.",
+  "o": ["한강 공원에서는 자전거를 탈 수 없다.", "한강 공원에는 자전거를 빌리는 곳이 없다.", "한강 공원에서는 자전거 도로가 잘 되어 있어 안전하게 자전거를 탈 수 있다.", "남자는 주말에 집에서만 쉰다."],
+  "a": 2,
+  "why": "Bài nói nhấn mạnh: dọc sông Hàn có đường xe đạp làm tốt nên đạp xe an toàn, trong công viên có chỗ thuê xe đạp, đạp xe đón gió sông rất dễ chịu — đó chính là ý chính. Người đàn ông đạp xe khoảng hai tiếng rồi ăn trưa ở quán gần công viên, chứ không ở nhà cả cuối tuần."
+},
+{
+  "q": "들은 내용과 같은 것을 고르십시오.",
+  "script": "남자: 주말에는 한강 공원에 가서 자전거를 타는 것을 좋아해요. 한강을 따라 자전거 도로가 잘 되어 있어서 안전하게 탈 수 있어요. 자전거를 타면서 강바람을 맞으면 기분이 좋아져요. 공원에는 자전거를 빌릴 수 있는 곳도 있어서 자전거가 없어도 탈 수 있어요. 저는 보통 두 시간 정도 타고 나서 공원 근처 식당에서 점심을 먹어요.",
+  "o": ["남자는 자전거를 탄 뒤에 공원 근처 식당에서 점심을 먹는다.", "남자는 자전거를 10분만 탄다.", "남자는 자전거를 집에서 가져온다.", "남자는 한강에서 수영을 한다."],
+  "a": 0,
+  "why": "Người đàn ông nói thường đạp xe khoảng hai tiếng rồi ăn trưa ở quán gần công viên ('공원 근처 식당에서 점심을 먹어요') — chỉ đáp án này mới khớp. Anh ấy đạp xe hai tiếng chứ không phải 10 phút, công viên có chỗ thuê xe, và anh ấy đạp xe chứ không bơi ở sông Hàn."
+},
+{
+  "q": "이 대화의 중심 내용으로 알맞은 것을 고르십시오.",
+  "script": "여자: 이번 주 금요일에 회식을 하기로 했는데요, 식당을 정했어요? 남자: 아직이요. 고기 식당은 어때요? 여자: 그런데 우리 팀에 고기를 안 먹는 직원이 있어요. 채식 식당이 더 좋을 것 같아요. 남자: 그렇군요. 그럼 채식 식당으로 알아볼게요. 장소는 회사 근처가 좋겠어요. 여자: 네, 회사 근처 채식 식당을 찾아보세요. 금요일까지 정하면 돼요. 남자: 네, 내일까지 두세 곳을 알아보고 알려 드릴게요.",
+  "o": ["고기 식당에서 회식을 하기로 했다.", "팀에 고기를 안 먹는 직원이 있어 회사 근처 채식 식당에서 회식을 하기로 했다.", "회식은 다음 달에 하기로 했다.", "회식 장소는 이미 정해졌다."],
+  "a": 1,
+  "why": "Cả đoạn hội thoại xoay quanh việc chọn nhà hàng cho bữa liên hoan: trong đội có người không ăn thịt nên chọn nhà hàng chay gần công ty, người đàn ông sẽ tìm hai ba chỗ và báo lại trước ngày mai, chốt trước thứ Sáu. Nhà hàng thịt đã bị loại, buổi liên hoan là thứ Sáu tuần này và địa điểm chưa chốt."
+},
+{
+  "q": "들은 내용과 같은 것을 고르십시오.",
+  "script": "여자: 이번 주 금요일에 회식을 하기로 했는데요, 식당을 정했어요? 남자: 아직이요. 고기 식당은 어때요? 여자: 그런데 우리 팀에 고기를 안 먹는 직원이 있어요. 채식 식당이 더 좋을 것 같아요. 남자: 그렇군요. 그럼 채식 식당으로 알아볼게요. 장소는 회사 근처가 좋겠어요. 여자: 네, 회사 근처 채식 식당을 찾아보세요. 금요일까지 정하면 돼요. 남자: 네, 내일까지 두세 곳을 알아보고 알려 드릴게요.",
+  "o": ["남자는 고기 식당을 이미 예약했다.", "회식은 월요일에 한다.", "여자는 채식 식당을 싫어한다.", "남자는 내일까지 두세 곳의 채식 식당을 알아보기로 했다."],
+  "a": 3,
+  "why": "Người đàn ông nói '내일까지 두세 곳을 알아보고 알려 드릴게요' (trước ngày mai sẽ tìm hai ba chỗ và báo lại) — chỉ đáp án này mới khớp. Nhà hàng thịt mới chỉ là đề xuất chưa đặt, buổi liên hoan là thứ Sáu, và chính người phụ nữ là người đề nghị nhà hàng chay."
+},
+{
+  "q": "남자가 하고자 하는 말로 가장 알맞은 것을 고르십시오.",
+  "script": "남자: 저는 어렸을 때부터 물을 무서워했어요. 그래서 수영을 배울 생각을 못 했어요. 그런데 작년에 친구가 수영장에 같이 가자고 했어요. 처음에는 물에 들어가는 것도 어려웠지만 선생님이 천천히 가르쳐 주셔서 조금씩 할 수 있게 되었어요. 이제는 25미터를 쉬지 않고 헤엄칠 수 있어요. 수영을 배우고 나니 물이 더 이상 무섭지 않아요. 내년에는 바다에서 수영을 해 보고 싶어요.",
+  "o": ["수영은 어릴 때만 배울 수 있다.", "남자는 아직도 물이 무섭다.", "물을 무서워했지만 수영을 배우고 나니 물이 더 이상 무섭지 않다.", "수영을 배우는 것은 소용이 없다."],
+  "a": 2,
+  "why": "Ý chính người đàn ông muốn nói: hồi nhỏ anh ấy sợ nước nên không nghĩ đến chuyện học bơi, nhưng sau khi được thầy dạy từ từ thì giờ bơi được 25 mét không nghỉ và nước không còn đáng sợ nữa ('수영을 배우고 나니 물이 더 이상 무섭지 않아요'). Các đáp án còn lại đều ngược ý anh ấy."
+},
+{
+  "q": "들은 내용과 같은 것을 고르십시오.",
+  "script": "남자: 저는 어렸을 때부터 물을 무서워했어요. 그래서 수영을 배울 생각을 못 했어요. 그런데 작년에 친구가 수영장에 같이 가자고 했어요. 처음에는 물에 들어가는 것도 어려웠지만 선생님이 천천히 가르쳐 주셔서 조금씩 할 수 있게 되었어요. 이제는 25미터를 쉬지 않고 헤엄칠 수 있어요. 수영을 배우고 나니 물이 더 이상 무섭지 않아요. 내년에는 바다에서 수영을 해 보고 싶어요.",
+  "o": ["남자는 이제 25미터를 쉬지 않고 헤엄칠 수 있다.", "남자는 어렸을 때 수영을 잘했다.", "남자는 혼자서 수영을 배웠다.", "남자는 내년에 수영을 그만둘 계획이다."],
+  "a": 0,
+  "why": "Người đàn ông nói '이제는 25미터를 쉬지 않고 헤엄칠 수 있어요' (giờ đã bơi được 25 mét không nghỉ) — chỉ đáp án này mới khớp. Hồi nhỏ anh ấy sợ nước và chưa từng học bơi, anh ấy học nhờ thầy dạy, và sang năm anh ấy muốn thử bơi ở biển chứ không bỏ bơi."
+},
+{
+  "q": "이 대화의 중심 내용으로 알맞은 것을 고르십시오.",
+  "script": "여자: 다음 달에 학교 축제가 있어요. 우리 반은 어떤 부스를 할까요? 남자: 음식 부스는 어때요? 떡볶이를 팔면 학생들이 좋아할 거예요. 여자: 좋은 생각이에요. 그런데 음식을 만들려면 준비할 것이 많아요. 재료도 사야 하고요. 남자: 그럼 역할을 나누면 돼요. 저는 재료를 사 올게요. 여자: 네, 그럼 저는 요리하는 것을 맡을게요. 다른 친구들은 홍보를 맡으면 좋겠어요. 남자: 좋아요. 이번 주말부터 준비를 시작해요.",
+  "o": ["학교 축제는 다음 주에 열린다.", "우리 반은 부스를 하지 않기로 했다.", "음식은 이미 다 준비되었다.", "학교 축제에서 떡볶이 음식 부스를 하기로 하고 역할을 나누었다."],
+  "a": 3,
+  "why": "Cả đoạn hội thoại xoay quanh việc lớp chuẩn bị gian hàng cho lễ hội trường tháng sau: bán tteokbokki, chia việc — người đàn ông mua nguyên liệu, người phụ nữ nấu, các bạn khác lo quảng bá — và bắt đầu chuẩn bị từ cuối tuần này. Lễ hội là tháng sau chứ không phải tuần sau, gian hàng chưa chuẩn bị gì."
+},
+{
+  "q": "들은 내용과 같은 것을 고르십시오.",
+  "script": "여자: 다음 달에 학교 축제가 있어요. 우리 반은 어떤 부스를 할까요? 남자: 음식 부스는 어때요? 떡볶이를 팔면 학생들이 좋아할 거예요. 여자: 좋은 생각이에요. 그런데 음식을 만들려면 준비할 것이 많아요. 재료도 사야 하고요. 남자: 그럼 역할을 나누면 돼요. 저는 재료를 사 올게요. 여자: 네, 그럼 저는 요리하는 것을 맡을게요. 다른 친구들은 홍보를 맡으면 좋겠어요. 남자: 좋아요. 이번 주말부터 준비를 시작해요.",
+  "o": ["남자는 홍보를 맡기로 했다.", "여자는 요리하는 것을 맡기로 했다.", "재료는 다음 달에 사기로 했다.", "준비는 축제 당일에 시작하기로 했다."],
+  "a": 1,
+  "why": "Người phụ nữ nói '저는 요리하는 것을 맡을게요' (mình sẽ phụ trách nấu ăn) — chỉ đáp án này mới khớp. Người đàn ông đi mua nguyên liệu, các bạn khác phụ trách quảng bá, và việc chuẩn bị bắt đầu từ cuối tuần này chứ không phải ngày lễ hội."
+},
+{
+  "q": "이 이야기의 중심 내용으로 알맞은 것을 고르십시오.",
+  "script": "여자: 우리 동네에는 작은 서점이 있어요. 서점 주인은 책도 팔고 커피도 팔아요. 손님들은 책을 고르면서 커피를 마실 수 있어요. 주말에는 손님이 많아서 자리가 없을 때도 있어요. 서점에서는 매달 책 모임도 열어요. 책 모임에서는 한 달에 한 권씩 책을 읽고 이야기를 나눠요. 저는 지난달부터 책 모임에 나가고 있어요.",
+  "o": ["서점에서는 책만 팔고 커피는 팔지 않는다.", "작은 서점에서는 책을 팔고 커피도 팔며 매달 책 모임도 연다.", "책 모임은 일주일에 한 번 열린다.", "여자는 책 모임에 나간 적이 없다."],
+  "a": 1,
+  "why": "Bài nói giới thiệu hiệu sách nhỏ trong khu phố: chủ hiệu vừa bán sách vừa bán cà phê, khách có thể vừa chọn sách vừa uống cà phê, mỗi tháng hiệu sách còn tổ chức một buổi gặp gỡ đọc sách (mỗi tháng đọc một cuốn rồi cùng trò chuyện) — đó chính là ý chính. Buổi gặp gỡ là mỗi tháng một lần, và người phụ nữ đã tham gia từ tháng trước."
+},
+{
+  "q": "들은 내용과 같은 것을 고르십시오.",
+  "script": "여자: 우리 동네에는 작은 서점이 있어요. 서점 주인은 책도 팔고 커피도 팔아요. 손님들은 책을 고르면서 커피를 마실 수 있어요. 주말에는 손님이 많아서 자리가 없을 때도 있어요. 서점에서는 매달 책 모임도 열어요. 책 모임에서는 한 달에 한 권씩 책을 읽고 이야기를 나눠요. 저는 지난달부터 책 모임에 나가고 있어요.",
+  "o": ["여자는 지난달부터 책 모임에 나가고 있다.", "서점 주인은 커피를 팔지 않는다.", "주말에는 손님이 적다.", "책 모임에서는 한 달에 두 권씩 읽는다."],
+  "a": 0,
+  "why": "Người phụ nữ nói '저는 지난달부터 책 모임에 나가고 있어요' (mình tham gia buổi gặp gỡ đọc sách từ tháng trước) — chỉ đáp án này mới khớp. Chủ hiệu sách CÓ bán cà phê, cuối tuần khách ĐÔNG đến mức có lúc hết chỗ, và buổi gặp gỡ mỗi tháng chỉ đọc MỘT cuốn sách."
+},
+{
+  "q": "남자가 하고자 하는 말로 가장 알맞은 것을 고르십시오.",
+  "script": "남자: 저는 요즘 도서관에서 전자책을 빌려서 읽어요. 도서관에 직접 가지 않아도 인터넷으로 빌릴 수 있어서 편해요. 전자책은 빌린 뒤에 2주가 지나면 자동으로 반납돼요. 그래서 연체될 걱정이 없어요. 그런데 화면으로 오래 읽으면 눈이 피곤해져요. 그래서 저는 한 시간마다 잠깐씩 쉬면서 읽어요.",
+  "o": ["전자책은 도서관에 가야만 빌릴 수 있다.", "전자책은 인터넷으로 빌릴 수 있어 편하지만 오래 읽으면 눈이 피곤해진다.", "전자책은 반납을 잊으면 연체된다.", "전자책은 종이책보다 읽기 어렵기만 하다."],
+  "a": 1,
+  "why": "Ý chính người đàn ông muốn nói: mượn sách điện tử ở thư viện rất tiện vì không cần đến thư viện mà mượn qua internet được, sách tự trả sau 2 tuần nên không lo quá hạn, NHƯNG đọc màn hình lâu thì mỏi mắt nên anh ấy nghỉ giải lao mỗi giờ ('그런데 화면으로 오래 읽으면 눈이 피곤해져요'). Các đáp án còn lại đều ngược ý anh ấy."
+},
+{
+  "q": "들은 내용과 같은 것을 고르십시오.",
+  "script": "남자: 저는 요즘 도서관에서 전자책을 빌려서 읽어요. 도서관에 직접 가지 않아도 인터넷으로 빌릴 수 있어서 편해요. 전자책은 빌린 뒤에 2주가 지나면 자동으로 반납돼요. 그래서 연체될 걱정이 없어요. 그런데 화면으로 오래 읽으면 눈이 피곤해져요. 그래서 저는 한 시간마다 잠깐씩 쉬면서 읽어요.",
+  "o": ["전자책을 빌리려면 도서관에 가야 한다.", "남자는 쉬지 않고 전자책을 읽는다.", "전자책은 빌린 뒤 한 달 동안 읽을 수 있다.", "전자책은 빌린 뒤 2주가 지나면 자동으로 반납된다."],
+  "a": 3,
+  "why": "Người đàn ông nói sách điện tử sau 2 tuần kể từ khi mượn sẽ tự động trả ('전자책은 빌린 뒤에 2주가 지나면 자동으로 반납돼요') — chỉ đáp án này mới khớp. Mượn sách không cần đến thư viện, anh ấy nghỉ giải lao mỗi giờ khi đọc, và thời hạn mượn là 2 tuần chứ không phải một tháng."
+},
+{
+  "q": "이 대화의 중심 내용으로 알맞은 것을 고르십시오.",
+  "script": "여자: 우리 아파트에서는 이번 달부터 쓰레기를 나누는 방법이 바뀌었어요. 남자: 어떻게 바뀌었어요? 여자: 플라스틱과 종이를 따로 버려야 해요. 그리고 음식물 쓰레기는 전용 봉투에 담아야 해요. 남자: 전용 봉투는 어디에서 사요? 여자: 아파트 관리사무소에서 살 수 있어요. 한 장에 500원이에요. 남자: 그렇군요. 방법을 잘 모르면 벌금을 낼 수도 있대요. 여자: 네, 그래서 아파트 게시판에 자세한 안내가 붙어 있어요.",
+  "o": ["쓰레기를 나누는 방법은 바뀌지 않았다.", "음식물 쓰레기는 아무 봉투에나 담아도 된다.", "아파트에서는 이번 달부터 쓰레기를 나누는 방법이 바뀌어 플라스틱과 종이를 따로 버려야 한다.", "전용 봉투는 무료이다."],
+  "a": 2,
+  "why": "Cả đoạn hội thoại xoay quanh việc chung cư đổi cách phân loại rác từ tháng này: nhựa và giấy phải bỏ riêng, rác thực phẩm phải đựng trong túi chuyên dụng mua ở ban quản lý với giá 500 won một chiếc, không biết cách có thể bị phạt, và bảng hướng dẫn chi tiết đã dán ở bảng tin chung cư."
+},
+{
+  "q": "들은 내용과 같은 것을 고르십시오.",
+  "script": "여자: 우리 아파트에서는 이번 달부터 쓰레기를 나누는 방법이 바뀌었어요. 남자: 어떻게 바뀌었어요? 여자: 플라스틱과 종이를 따로 버려야 해요. 그리고 음식물 쓰레기는 전용 봉투에 담아야 해요. 남자: 전용 봉투는 어디에서 사요? 여자: 아파트 관리사무소에서 살 수 있어요. 한 장에 500원이에요. 남자: 그렇군요. 방법을 잘 모르면 벌금을 낼 수도 있대요. 여자: 네, 그래서 아파트 게시판에 자세한 안내가 붙어 있어요.",
+  "o": ["음식물 쓰레기 전용 봉투는 관리사무소에서 한 장에 500원에 살 수 있다.", "플라스틱과 종이를 함께 버려야 한다.", "안내가 게시판에 붙어 있지 않다.", "방법을 몰라도 벌금을 내지 않는다."],
+  "a": 0,
+  "why": "Người phụ nữ nói túi chuyên dụng đựng rác thực phẩm mua được ở ban quản lý chung cư, một chiếc 500 won ('아파트 관리사무소에서 살 수 있어요. 한 장에 500원이에요') — chỉ đáp án này mới khớp. Nhựa và giấy phải bỏ RIÊNG, hướng dẫn chi tiết đã dán ở bảng tin, và không biết cách thì CÓ THỂ bị phạt."
+}
+];
 var TP_MOCK2_R = [
  {
   "q": "다음 ( )에 들어갈 말로 가장 알맞은 것을 고르십시오.",
@@ -115645,6 +115931,372 @@ var TP_MOCK2_R = [
  }
 ];
 
+// TOPIK II IBT — Đọc (TP_MOCK_IBT2_R, 30 câu). TỰ SOẠN 100%, rút gọn từ khối dạng
+// mock PBT II (TP_MOCK2_R, 50 câu) theo tỉ lệ ~60%/khối, giữ đủ mọi loại khối dạng.
+// Câu bảng số liệu: Q6. Shape như PBT: {q, passage, o:[4], a:0-3, why (tiếng Việt)}.
+var TP_MOCK_IBT2_R = [
+ {
+  "q": "다음 ( )에 들어갈 말로 가장 알맞은 것을 고르십시오.",
+  "passage": "오늘은 바람이 많이 불어서 날씨가 어제보다 ( ) 춥습니다.",
+  "o": [
+   "조금",
+   "훨씬",
+   "가끔",
+   "자주"
+  ],
+  "a": 1,
+  "why": "Hôm nay gió thổi mạnh nên trời lạnh hơn hôm qua 'hơn hẳn' (훨씬). '조금' (một chút) nhẹ quá so với gió mạnh; '가끔/자주' (thỉnh thoảng/thường xuyên) chỉ tần suất, không dùng để so sánh mức độ lạnh."
+ },
+ {
+  "q": "다음 밑줄 친 '한숨도 자지 못했다'와 의미가 가장 비슷한 것을 고르십시오.",
+  "passage": "그는 내일 발표를 앞두고 긴장한 나머지 밤새 한숨도 자지 못했습니다.",
+  "o": [
+   "밤새 걱정이 많았다",
+   "밤새 깊이 잠들었다",
+   "밤새 잠을 전혀 자지 못했다",
+   "밤새 일찍 잠자리에 들었다"
+  ],
+  "a": 2,
+  "why": "'한숨도 자지 못했다' nghĩa là không chợp mắt được chút nào, tức là cả đêm không ngủ được tí nào. '깊이 잠들었다' (ngủ say) và '일찍 잠자리에 들었다' (đi ngủ sớm) là nghĩa ngược."
+ },
+ {
+  "q": "이 글의 중심 내용으로 가장 알맞은 것을 고르십시오.",
+  "passage": "한글날 기념 행사 안내. 다음 주 토요일 오후 2시에 문화센터에서 한글날 기념 행사가 열립니다. 외국인 유학생은 누구나 참가할 수 있으며, 참가비는 무료입니다. 행사에서는 한글로 자기 이름을 써 보는 체험을 할 수 있습니다. 신청은 이번 주 금요일까지 문화센터 사무실에서 받습니다.",
+  "o": [
+   "다음 주 토요일 오후 2시에 외국인 유학생을 위한 무료 한글날 행사가 열린다",
+   "한글날 행사가 다음 주 일요일에 유료로 열린다",
+   "문화센터에서는 매주 토요일에 한글 수업이 열린다",
+   "한글날 행사 신청은 다음 주 토요일까지 받는다"
+  ],
+  "a": 0,
+  "why": "Thông báo nói sự kiện kỷ niệm ngày Hangeul diễn ra chiều thứ Bảy tuần sau lúc 2 giờ, du học sinh nước ngoài ai cũng tham gia được, miễn phí, đăng ký đến thứ Sáu tuần này."
+ },
+ {
+  "q": "이 글의 중심 내용으로 가장 알맞은 것을 고르십시오.",
+  "passage": "겨울 세일 안내. 이번 주 금요일부터 일요일까지 사흘 동안 겨울옷을 20% 할인된 가격에 판매합니다. 세일 기간이 끝나면 원래 가격으로 돌아갑니다. 단, 양말과 장갑 같은 작은 물건은 할인에서 제외됩니다.",
+  "o": [
+   "겨울옷을 한 달 동안 반값에 판다",
+   "겨울 세일은 다음 달에 시작된다",
+   "양말과 장갑은 겨울옷보다 더 많이 할인한다",
+   "이번 주 금요일부터 일요일까지 겨울옷을 20% 할인한다"
+  ],
+  "a": 3,
+  "why": "Quảng cáo nói giảm giá 20% quần áo mùa đông trong ba ngày từ thứ Sáu đến Chủ nhật tuần này. 'Một số đồ nhỏ như tất và găng tay không được giảm' nghĩa là có đồ nằm ngoài diện giảm, không phải chúng được giảm nhiều hơn."
+ },
+ {
+  "q": "윗글의 내용과 같은 것을 고르십시오.",
+  "passage": "주민센터 컴퓨터 교실 안내. 주민센터에서 매주 수요일 오후 3시에 컴퓨터 교실을 엽니다. 수강료는 한 달에 3만 원이며, 정원은 15명입니다. 신청은 이번 주 월요일까지 주민센터에서 받습니다.",
+  "o": [
+   "컴퓨터 교실은 매주 월요일 오후 3시에 열린다",
+   "컴퓨터 교실은 매주 수요일 오후 3시에 열린다",
+   "컴퓨터 교실 수강료는 한 달에 5만 원이다",
+   "컴퓨터 교실 신청은 다음 달까지 받는다"
+  ],
+  "a": 1,
+  "why": "Thông báo ghi lớp máy tính mở chiều thứ Tư hằng tuần lúc 3 giờ, học phí 3 vạn won/tháng, tối đa 15 người, đăng ký đến thứ Hai tuần này."
+ },
+ {
+  "q": "윗글의 내용과 같은 것을 고르십시오.",
+  "passage": "다음 표는 대학생 100명이 주말에 가장 자주 하는 일을 2020년과 2025년에 조사한 결과이다.\n주말 활동 | 2020년 | 2025년\n운동 | 20% | 35%\n독서 | 30% | 18%\n영화 감상 | 25% | 22%\n여행 | 15% | 18%\n기타 | 10% | 7%",
+  "o": [
+   "2025년에 독서를 가장 자주 하는 학생이 가장 많았다",
+   "여행은 2025년에 2020년보다 줄었다",
+   "2025년에 운동을 가장 자주 하는 학생이 가장 많았다",
+   "영화 감상은 2025년에 2020년보다 늘었다"
+  ],
+  "a": 2,
+  "why": "Năm 2025 vận động là 35%, cao nhất trong bảng. Đọc sách giảm từ 30% xuống 18%, du lịch tăng từ 15% lên 18%, xem phim giảm từ 25% xuống 22%."
+ },
+ {
+  "q": "다음을 순서대로 맞게 나열한 것을 고르십시오.",
+  "passage": "(가) 친구와 이번 주말에 산에 가기로 약속했습니다.\n(나) 전날 밤에 도시락과 물을 미리 준비했습니다.\n(다) 아침 일찍 만나서 함께 산을 올랐습니다.\n(라) 정상에서 아름다운 풍경을 보며 점심을 먹었습니다.",
+  "o": [
+   "(가)-(나)-(다)-(라)",
+   "(가)-(다)-(나)-(라)",
+   "(나)-(가)-(다)-(라)",
+   "(가)-(나)-(라)-(다)"
+  ],
+  "a": 0,
+  "why": "Thứ tự: hẹn đi leo núi (가) → chuẩn bị cơm hộp và nước từ tối hôm trước (나) → sáng sớm gặp nhau leo núi (다) → ăn trưa ngắm cảnh trên đỉnh (라)."
+ },
+ {
+  "q": "다음을 순서대로 맞게 나열한 것을 고르십시오.",
+  "passage": "(가) 먼저 밥에 소금과 참기름을 넣고 섞었습니다.\n(나) 김 위에 밥을 얇게 펼쳤습니다.\n(다) 그 위에 당근과 오이, 계란을 올렸습니다.\n(라) 김을 돌돌 말아서 먹기 좋게 썰었습니다.",
+  "o": [
+   "(나)-(가)-(다)-(라)",
+   "(가)-(다)-(나)-(라)",
+   "(가)-(나)-(다)-(라)",
+   "(다)-(나)-(가)-(라)"
+  ],
+  "a": 2,
+  "why": "Thứ tự làm kimbap: '먼저' (trước hết) trộn cơm với muối và dầu mè (가) → trải cơm mỏng lên rong biển (나) → đặt cà rốt, dưa chuột, trứng lên trên (다) → cuộn lại rồi cắt vừa ăn (라)."
+ },
+ {
+  "q": "㉠에 들어갈 말로 가장 알맞은 것을 고르십시오.",
+  "passage": "우리 학교는 집에서 멀어서 버스를 타면 40분이나 걸립니다. ( ㉠ ) 많은 학생들이 자전거를 타고 학교에 갑니다. 자전거를 타면 20분이면 학교에 도착할 수 있기 때문입니다. 자전거를 타면 운동도 되고 돈도 아낄 수 있습니다. 그래서 학교 앞에는 자전거를 세워 두는 곳이 항상 가득합니다.",
+  "o": [
+   "그래서",
+   "하지만",
+   "그런데",
+   "아니면"
+  ],
+  "a": 0,
+  "why": "Đi xe buýt mất tới 40 phút nên nhiều học sinh đi xe đạp — quan hệ nguyên nhân–kết quả, dùng '그래서' (vì vậy)."
+ },
+ {
+  "q": "윗글의 내용과 같은 것을 고르십시오.",
+  "passage": "우리 학교는 집에서 멀어서 버스를 타면 40분이나 걸립니다. ( ㉠ ) 많은 학생들이 자전거를 타고 학교에 갑니다. 자전거를 타면 20분이면 학교에 도착할 수 있기 때문입니다. 자전거를 타면 운동도 되고 돈도 아낄 수 있습니다. 그래서 학교 앞에는 자전거를 세워 두는 곳이 항상 가득합니다.",
+  "o": [
+   "버스를 타면 20분이면 학교에 도착할 수 있다",
+   "자전거를 타면 버스보다 빨리 학교에 갈 수 있다",
+   "자전거를 타면 돈이 더 많이 든다",
+   "학교 앞 자전거 보관소는 항상 비어 있다"
+  ],
+  "a": 1,
+  "why": "Trong bài ghi đi xe đạp chỉ mất 20 phút là tới trường, trong khi xe buýt mất 40 phút; đi xe đạp còn rèn luyện sức khỏe và tiết kiệm tiền, nên chỗ để xe đạp trước trường lúc nào cũng đầy."
+ },
+ {
+  "q": "㉠에 들어갈 말로 가장 알맞은 것을 고르십시오.",
+  "passage": "아침 식사는 하루를 시작하는 데 매우 중요합니다. ( ㉠ ) 아침을 거르면 점심까지 집중하기 어려워집니다. 아침을 먹으면 몸에 에너지가 생기고, 공부나 일에도 집중이 잘 됩니다. 아침 식사로 밥과 국, 계란처럼 따뜻한 음식을 먹는 것이 좋습니다. 바쁜 아침에는 우유와 빵만으로도 충분합니다.",
+  "o": [
+   "하지만",
+   "왜냐하면",
+   "그래서",
+   "그런데"
+  ],
+  "a": 1,
+  "why": "Câu sau giải thích lý do vì sao bữa sáng quan trọng (bỏ bữa sáng thì đến trưa khó tập trung), nên dùng '왜냐하면' (vì)."
+ },
+ {
+  "q": "윗글의 내용과 같은 것을 고르십시오.",
+  "passage": "아침 식사는 하루를 시작하는 데 매우 중요합니다. ( ㉠ ) 아침을 거르면 점심까지 집중하기 어려워집니다. 아침을 먹으면 몸에 에너지가 생기고, 공부나 일에도 집중이 잘 됩니다. 아침 식사로 밥과 국, 계란처럼 따뜻한 음식을 먹는 것이 좋습니다. 바쁜 아침에는 우유와 빵만으로도 충분합니다.",
+  "o": [
+   "아침을 먹으면 공부에 집중이 안 된다",
+   "바쁜 아침에는 아침을 먹지 말아야 한다",
+   "아침을 거르면 점심까지 집중하기 어려워진다",
+   "아침 식사는 하루를 시작하는 데 중요하지 않다"
+  ],
+  "a": 2,
+  "why": "Trong bài ghi '아침을 거르면 점심까지 집중하기 어려워집니다' (bỏ bữa sáng thì đến bữa trưa khó tập trung). Ăn sáng giúp cơ thể có năng lượng và tập trung tốt."
+ },
+ {
+  "q": "이 신문 기사의 제목을 가장 잘 설명한 것을 고르십시오.",
+  "passage": "“전기차 충전소, 올해 두 배로 늘어난다”",
+  "o": [
+   "올해 전기차 충전소가 절반으로 줄어든다",
+   "올해 전기차 충전소가 두 배로 늘어난다",
+   "올해 전기차 가격이 두 배로 오른다",
+   "올해 전기차 판매가 중단된다"
+  ],
+  "a": 1,
+  "why": "Tiêu đề nói trạm sạc xe điện năm nay sẽ tăng gấp đôi."
+ },
+ {
+  "q": "이 신문 기사의 제목을 가장 잘 설명한 것을 고르십시오.",
+  "passage": "“시립 도서관, 밤 10시까지 문 열어”",
+  "o": [
+   "시립 도서관이 아침 10시에 문을 연다",
+   "시립 도서관이 밤 10시에 문을 닫는다",
+   "시립 도서관이 주말에는 문을 열지 않는다",
+   "시립 도서관이 밤 10시까지 문을 연다"
+  ],
+  "a": 3,
+  "why": "Tiêu đề nói thư viện thành phố mở cửa đến 10 giờ tối."
+ },
+ {
+  "q": "( ㉠ )에 들어갈 말로 가장 알맞은 것을 고르십시오.",
+  "passage": "온라인 강의는 집에서 원하는 시간에 들을 수 있어 많은 사람들이 찾습니다. ( ㉠ ) 혼자 공부하다 보면 질문할 사람이 없어 어려움을 겪을 때가 있습니다. 특히 모르는 내용이 생기면 바로 물어볼 수 없어 답답해하는 학생이 많습니다. 그래서 온라인 강의를 들을 때는 스터디 모임을 만들어 함께 공부하는 것이 좋습니다. 스터디 모임에서는 서로 질문하고 답하면서 혼자 공부할 때의 어려움을 줄일 수 있습니다.",
+  "o": [
+   "그러나",
+   "그래서",
+   "또한",
+   "왜냐하면"
+  ],
+  "a": 0,
+  "why": "Câu trước nói ưu điểm của học trực tuyến, câu sau nói nhược điểm (học một mình thì không có ai để hỏi), nên dùng '그러나' (tuy nhiên) để chỉ quan hệ đối lập."
+ },
+ {
+  "q": "( ㉠ )에 들어갈 말로 가장 알맞은 것을 고르십시오.",
+  "passage": "많은 사람들이 건강을 위해 매년 건강 검진을 받습니다. ( ㉠ ) 검진 결과를 받고도 생활 습관을 바꾸지 않는 사람이 많습니다. 검진에서 운동을 하라는 말을 듣고도 일주일만 지나면 다시 예전 생활로 돌아가는 경우가 많습니다. 검진은 병을 일찍 발견하는 데 도움이 되지만, 검진만으로는 건강해질 수 없습니다. 검진 결과를 보고 식습관과 운동 습관을 바꾸는 것이 더 중요합니다.",
+  "o": [
+   "그래서",
+   "하지만",
+   "또한",
+   "왜냐하면"
+  ],
+  "a": 1,
+  "why": "Câu trước nói nhiều người đi khám sức khỏe định kỳ, câu sau nói ngược lại là nhiều người nhận kết quả rồi vẫn không đổi thói quen — quan hệ đối lập, dùng '하지만' (nhưng)."
+ },
+ {
+  "q": "윗글의 내용과 같은 것을 고르십시오.",
+  "passage": "요즘 아침 일찍 일어나 동네를 걷는 사람이 늘고 있습니다. 아침에 걸으면 상쾌한 공기를 마시며 하루를 시작할 수 있고, 몸도 가벼워집니다. 또한 걷기는 특별한 장비가 필요 없어 누구나 쉽게 시작할 수 있습니다. 그래서 동네 공원에서는 아침마다 함께 걷는 모임을 쉽게 볼 수 있습니다.",
+  "o": [
+   "걷기는 비싼 장비가 있어야 할 수 있다",
+   "아침에 걷는 사람은 점점 줄고 있다",
+   "아침에 걸으면 상쾌한 공기를 마시며 하루를 시작할 수 있다",
+   "공원에서는 아침 걷기 모임을 볼 수 없다"
+  ],
+  "a": 2,
+  "why": "Câu thứ hai của bài ghi 'buổi sáng đi bộ thì có thể hít thở không khí trong lành và bắt đầu một ngày'. Đi bộ không cần thiết bị đặc biệt nên ai cũng dễ bắt đầu."
+ },
+ {
+  "q": "윗글의 내용과 같은 것을 고르십시오.",
+  "passage": "요즘 바쁜 직장인들 사이에서 편의점 도시락이 인기를 끌고 있습니다. 편의점 도시락은 가격이 싸고 종류도 다양합니다. 한식 도시락부터 양식 도시락까지 고를 수 있어 매일 다른 메뉴를 먹을 수 있습니다. 또한 편의점은 집 근처나 회사 근처에 있어 점심시간에 빨리 사 올 수 있습니다. 그래서 시간이 없는 직장인들이 편의점 도시락을 자주 찾습니다.",
+  "o": [
+   "편의점 도시락은 가격이 비싸고 종류가 적다",
+   "편의점 도시락은 매일 같은 메뉴만 판다",
+   "편의점 도시락은 점심시간에 사 오기 어렵다",
+   "편의점 도시락은 시간이 없는 직장인들에게 인기가 있다"
+  ],
+  "a": 3,
+  "why": "Trong bài ghi cơm hộp cửa hàng tiện lợi rẻ, nhiều loại, lại mua nhanh gần nhà/công ty nên được giới văn phòng bận rộn ưa chuộng."
+ },
+ {
+  "q": "이 글의 중심 내용으로 가장 알맞은 것을 고르십시오.",
+  "passage": "재활용품을 버릴 때는 종류별로 나누는 것이 중요합니다. 종이, 플라스틱, 유리병을 섞어서 버리면 재활용이 어려워집니다. 또한 플라스틱 용기는 깨끗이 씻어서 버려야 합니다. 더러운 플라스틱은 재활용할 수 없기 때문입니다. 재활용을 잘하면 쓰레기가 줄고 자원도 아낄 수 있습니다. 그래서 많은 도시에서는 분리수거 방법을 알리는 안내문을 붙이고 있습니다.",
+  "o": [
+   "재활용품을 버릴 때는 종류별로 나누어 깨끗이 씻어 버려야 한다",
+   "재활용품은 종류와 상관없이 함께 버려도 된다",
+   "플라스틱 용기는 씻지 않고 버리는 것이 좋다",
+   "재활용을 하면 쓰레기가 더 많이 생긴다"
+  ],
+  "a": 0,
+  "why": "Bài nói khi vứt đồ tái chế phải phân loại theo từng loại và rửa sạch đồ nhựa, vì đồ bẩn thì không tái chế được."
+ },
+ {
+  "q": "이 글의 중심 내용으로 가장 알맞은 것을 고르십시오.",
+  "passage": "주말마다 노인 복지관에서 자원봉사를 하는 대학생들이 늘고 있습니다. 이들은 노인들과 함께 이야기를 나누고, 점심을 준비하거나, 글자를 읽어 드리기도 합니다. 노인들은 젊은 사람들과 시간을 보내는 것을 무척 좋아합니다. 자원봉사를 하는 대학생들도 노인들의 삶의 이야기를 들으면서 많은 것을 배운다고 합니다. 이렇게 자원봉사는 돕는 사람과 받는 사람 모두에게 좋은 시간이 됩니다.",
+  "o": [
+   "대학생들은 노인 복지관에서 돈을 받고 일한다",
+   "대학생들의 자원봉사는 노인과 대학생 모두에게 좋은 시간이 된다",
+   "노인 복지관에서는 대학생들의 출입을 금지하고 있다",
+   "대학생들의 자원봉사는 노인들에게만 도움이 된다"
+  ],
+  "a": 1,
+  "why": "Bài nói sinh viên tình nguyện cuối tuần ở trung tâm phúc lợi người cao tuổi, và việc này trở thành khoảng thời gian tốt cho cả người giúp lẫn người được giúp."
+ },
+ {
+  "q": "다음 문장이 들어갈 곳으로 가장 알맞은 것을 고르십시오. 그래서 일기를 쓰는 것이 하루의 습관이 되었습니다.",
+  "passage": "저는 한 달 전부터 매일 일기를 쓰기 시작했습니다. ( ㉠ ) 처음에는 쓸 말이 없어서 한 줄만 쓰고 말았습니다. ( ㉡ ) 그러나 일주일이 지나자 하루 있었던 일을 정리하는 것이 재미있어졌습니다. ( ㉢ ) 이제는 하루를 마무리하는 시간이 되었습니다. ( ㉣ ) 일기를 쓰면 그날의 기분을 다시 생각해 볼 수 있습니다. 일기를 쓴 뒤에는 마음이 차분해집니다.",
+  "o": [
+   "㉠",
+   "㉡",
+   "㉢",
+   "㉣"
+  ],
+  "a": 2,
+  "why": "Câu chèn nói 'viết nhật ký đã thành thói quen mỗi ngày' — nó tóm lại sau câu '이제는 하루를 마무리하는 시간이 되었습니다' (giờ đây đã thành thời gian kết thúc một ngày) ở ㉢. Ở ㉠ nhật ký còn chưa bắt đầu viết, ở ㉡ mới qua một tuần và bắt đầu thấy thú vị, ở ㉣ câu trước nói viết nhật ký giúp suy ngẫm lại tâm trạng trong ngày — đều không nối với ý 'thành thói quen'."
+ },
+ {
+  "q": "다음 문장이 들어갈 곳으로 가장 알맞은 것을 고르십시오. 이렇게 작은 실천이 모이면 큰 변화를 만들 수 있습니다.",
+  "passage": "저는 작년부터 물을 아껴 쓰려고 노력하고 있습니다. ( ㉠ ) 양치할 때 컵을 사용하고, 설거지할 때는 물을 틀어 놓지 않습니다. ( ㉡ ) 샤워 시간도 5분으로 줄였습니다. ( ㉢ ) 전기 사용량도 줄이기 위해 쓰지 않는 방의 불을 끄고 다닙니다. ( ㉣ ) 가족들도 처음에는 불편해했지만, 이제는 함께 실천하고 있습니다. 가족이 함께 실천하니 물과 전기 사용량이 전보다 훨씬 줄었습니다.",
+  "o": [
+   "㉠",
+   "㉡",
+   "㉢",
+   "㉣"
+  ],
+  "a": 3,
+  "why": "'이렇게' (như vậy) tóm lại toàn bộ những việc tiết kiệm đã liệt kê (dùng cốc khi đánh răng, tắm 5 phút, tắt đèn) cộng thêm cả gia đình cùng thực hiện, nên câu này vào cuối bài (㉣). Ở ㉠ chưa liệt kê việc nào, ở ㉡/㉢ mới kể được một hai việc nên '이렇게' chưa có gì để tóm lại."
+ },
+ {
+  "q": "이 글의 중심 내용으로 가장 알맞은 것을 고르십시오.",
+  "passage": "요즘 도서관은 책을 빌리는 곳을 넘어 지역 주민이 함께 모이는 문화 공간으로 변하고 있습니다. 도서관에서는 책만 빌리는 것이 아니라 영화 상영회, 인문학 강좌, 어린이 독서 모임 같은 다양한 프로그램도 운영합니다. 주말에는 가족 단위로 도서관을 찾는 사람들이 많습니다. 도서관은 조용한 공부 공간이자 이웃과 만나는 소통의 장소가 되고 있습니다.",
+  "o": [
+   "도서관은 책을 빌리는 곳을 넘어 지역 주민의 문화 공간이 되고 있다",
+   "도서관은 주말에는 문을 열지 않는다",
+   "도서관에서는 책만 빌릴 수 있다",
+   "사람들은 도서관에서 이웃을 만나지 않는다"
+  ],
+  "a": 0,
+  "why": "Bài nói thư viện ngày nay đã vượt khỏi chỗ chỉ mượn sách, trở thành không gian văn hóa nơi dân cư trong vùng cùng tụ họp, với nhiều chương trình và là nơi gặp gỡ hàng xóm."
+ },
+ {
+  "q": "윗글의 내용과 같은 것을 고르십시오.",
+  "passage": "요즘 도서관은 책을 빌리는 곳을 넘어 지역 주민이 함께 모이는 문화 공간으로 변하고 있습니다. 도서관에서는 책만 빌리는 것이 아니라 영화 상영회, 인문학 강좌, 어린이 독서 모임 같은 다양한 프로그램도 운영합니다. 주말에는 가족 단위로 도서관을 찾는 사람들이 많습니다. 도서관은 조용한 공부 공간이자 이웃과 만나는 소통의 장소가 되고 있습니다.",
+  "o": [
+   "도서관에서는 책만 빌릴 수 있고 프로그램은 없다",
+   "도서관에서는 영화 상영회와 인문학 강좌 같은 다양한 프로그램이 열린다",
+   "도서관은 주말에 가족 단위 방문객이 없다",
+   "도서관은 조용한 공부 공간이 아니다"
+  ],
+  "a": 1,
+  "why": "Trong bài ghi thư viện còn tổ chức nhiều chương trình như chiếu phim, giảng nhân văn, nhóm đọc sách trẻ em."
+ },
+ {
+  "q": "글쓴이의 주장으로 가장 적절한 것은 무엇인가?",
+  "passage": "스마트폰 없는 생활은 이제 상상하기 어렵습니다. 스마트폰으로 공부도 하고, 친구와 연락도 하고, 길도 찾을 수 있습니다. 그러나 스마트폰에 너무 많은 시간을 쓰면 공부에 집중하기 어렵고, 가족과 보내는 시간도 줄어듭니다. 문제는 스마트폰 자체가 아니라 사용하는 방법입니다. 따라서 우리는 하루에 스마트폰을 사용하는 시간을 스스로 정하고, 정한 시간을 지키는 습관을 들여야 합니다. 스마트폰을 현명하게 쓰는 사람은 스마트폰의 주인이 될 수 있지만, 시간에 끌려다니는 사람은 스마트폰의 노예가 됩니다.",
+  "o": [
+   "스마트폰을 사용하지 말아야 한다",
+   "스마트폰은 생활에 필요 없으니 없애야 한다",
+   "스마트폰 사용 시간을 스스로 정하고 지키는 습관을 들여야 한다",
+   "스마트폰 사용 시간은 정할 필요가 없다"
+  ],
+  "a": 2,
+  "why": "Tác giả kết luận: vấn đề không phải ở điện thoại mà ở cách dùng, vì vậy chúng ta phải tự đặt ra thời gian dùng mỗi ngày và tập thói quen giữ đúng thời gian đó. Câu cuối 'người dùng khôn ngoan là chủ của điện thoại' cũng hướng tới cùng chủ trương này."
+ },
+ {
+  "q": "윗글의 내용과 일치하지 않는 것은 무엇인가?",
+  "passage": "스마트폰 없는 생활은 이제 상상하기 어렵습니다. 스마트폰으로 공부도 하고, 친구와 연락도 하고, 길도 찾을 수 있습니다. 그러나 스마트폰에 너무 많은 시간을 쓰면 공부에 집중하기 어렵고, 가족과 보내는 시간도 줄어듭니다. 문제는 스마트폰 자체가 아니라 사용하는 방법입니다. 따라서 우리는 하루에 스마트폰을 사용하는 시간을 스스로 정하고, 정한 시간을 지키는 습관을 들여야 합니다. 스마트폰을 현명하게 쓰는 사람은 스마트폰의 주인이 될 수 있지만, 시간에 끌려다니는 사람은 스마트폰의 노예가 됩니다.",
+  "o": [
+   "스마트폰으로 공부도 하고 길도 찾을 수 있다",
+   "스마트폰에 시간을 너무 많이 쓰면 공부에 집중하기 어렵다",
+   "스마트폰을 현명하게 쓰는 사람은 스마트폰의 주인이 될 수 있다",
+   "스마트폰의 문제는 스마트폰 자체에 있다"
+  ],
+  "a": 3,
+  "why": "Trong bài ghi '문제는 스마트폰 자체가 아니라 사용하는 방법입니다' (vấn đề không phải ở bản thân điện thoại mà ở cách sử dụng). Ba câu còn lại đều đúng với nội dung bài."
+ },
+ {
+  "q": "㉠에 들어갈 말로 가장 알맞은 것을 고르십시오.",
+  "passage": "지방의 작은 대학들은 학생 수가 줄어들어 어려움을 겪고 있습니다. ( ㉠ ) 학생이 줄어들면 학교 운영이 어려워지고, 지역의 가게들도 손님이 줄어듭니다. 학교가 문을 닫으면 젊은 사람들이 지역을 떠나게 되어 문제는 더 커집니다. 그래서 지방 대학들은 지역의 특색을 살린 학과를 만들고, 지역 기업과 함께 일자리를 늘리려고 노력하고 있습니다.",
+  "o": [
+   "그래서",
+   "하지만",
+   "그런데",
+   "반면에"
+  ],
+  "a": 0,
+  "why": "Số sinh viên giảm dẫn đến khó khăn trong vận hành trường và cửa hàng trong vùng mất khách — quan hệ nguyên nhân–kết quả, dùng '그래서' (vì vậy)."
+ },
+ {
+  "q": "이 글의 중심 내용으로 가장 알맞은 것을 고르십시오.",
+  "passage": "여행은 단순히 쉬기 위해 떠나는 것이 아닙니다. 낯선 곳에서 새로운 사람을 만나고, 다른 문화를 직접 경험하면서 세상을 넓게 보는 법을 배울 수 있습니다. 여행을 하다 보면 예상하지 못한 일도 생깁니다. 길을 잃기도 하고, 말이 통하지 않아 곤란할 때도 있습니다. 그러나 그런 경험을 통해 문제를 스스로 해결하는 힘이 길러집니다. 그래서 여행은 책으로만 배울 수 없는 살아 있는 공부가 됩니다. 여행을 다녀온 사람들은 한결 넓어진 마음으로 일상으로 돌아온다고 합니다.",
+  "o": [
+   "여행은 쉬는 것이 목적이므로 아무것도 배우지 않는 것이 좋다",
+   "여행은 새로운 경험을 통해 세상을 넓게 보는 법을 배우는 살아 있는 공부이다",
+   "여행 중에는 예상하지 못한 일이 생기지 않는다",
+   "여행에서 돌아오면 일상에 적응하지 못하는 것이 좋다"
+  ],
+  "a": 1,
+  "why": "Bài nói du lịch không chỉ để nghỉ ngơi: gặp người mới, trải nghiệm văn hóa khác, tự giải quyết sự cố bất ngờ — đó là 'bài học sống' mà sách vở không dạy được."
+ },
+ {
+  "q": "윗글의 내용과 같은 것을 고르십시오.",
+  "passage": "여행은 단순히 쉬기 위해 떠나는 것이 아닙니다. 낯선 곳에서 새로운 사람을 만나고, 다른 문화를 직접 경험하면서 세상을 넓게 보는 법을 배울 수 있습니다. 여행을 하다 보면 예상하지 못한 일도 생깁니다. 길을 잃기도 하고, 말이 통하지 않아 곤란할 때도 있습니다. 그러나 그런 경험을 통해 문제를 스스로 해결하는 힘이 길러집니다. 그래서 여행은 책으로만 배울 수 없는 살아 있는 공부가 됩니다. 여행을 다녀온 사람들은 한결 넓어진 마음으로 일상으로 돌아온다고 합니다.",
+  "o": [
+   "여행은 단순히 쉬기 위해서만 떠나는 것이다",
+   "여행 중에는 예상하지 못한 일이 생기지 않는다",
+   "여행을 다녀온 사람들은 마음이 좁아진다고 한다",
+   "여행을 하다 보면 길을 잃거나 말이 통하지 않아 곤란할 때가 있다"
+  ],
+  "a": 3,
+  "why": "Trong bài ghi '여행을 하다 보면 예상하지 못한 일도 생깁니다. 길을 잃기도 하고, 말이 통하지 않아 곤란할 때도 있습니다' (đi du lịch thỉnh thoảng có chuyện ngoài dự tính: lạc đường, không giao tiếp được nên lúng túng)."
+ },
+ {
+  "q": "글쓴이가 독자에게 권하는 것은 무엇인가?",
+  "passage": "여행은 단순히 쉬기 위해 떠나는 것이 아닙니다. 낯선 곳에서 새로운 사람을 만나고, 다른 문화를 직접 경험하면서 세상을 넓게 보는 법을 배울 수 있습니다. 여행을 하다 보면 예상하지 못한 일도 생깁니다. 길을 잃기도 하고, 말이 통하지 않아 곤란할 때도 있습니다. 그러나 그런 경험을 통해 문제를 스스로 해결하는 힘이 길러집니다. 그래서 여행은 책으로만 배울 수 없는 살아 있는 공부가 됩니다. 여행을 다녀온 사람들은 한결 넓어진 마음으로 일상으로 돌아온다고 합니다.",
+  "o": [
+   "여행은 쉬는 것이 목적이므로 아무것도 배우지 않는 것",
+   "낯선 곳에서는 사람을 만나지 않는 것",
+   "여행을 통해 새로운 경험을 쌓는 것",
+   "여행 중에는 문제가 생기지 않도록 집에만 있는 것"
+  ],
+  "a": 2,
+  "why": "Tác giả khẳng định du lịch là 'bài học sống' nhờ những trải nghiệm mới, nên điều tác giả khuyên người đọc là tích lũy trải nghiệm mới qua du lịch. Các lựa chọn còn lại đều đi ngược nội dung bài."
+ }
+];
+
 var TP_MOCK2_W = [
  {
   "task": 51,
@@ -115661,6 +116313,45 @@ var TP_MOCK2_W = [
   "model": "Bài mẫu (rút gọn, khoảng 200 chữ): '스마트폰은 학생들의 생활에 큰 영향을 미칩니다. 먼저, 스마트폰으로 언제든지 정보를 찾을 수 있어 공부에 도움이 됩니다. 또한 친구들과 쉽게 연락할 수 있습니다. 그러나 스마트폰을 너무 많이 사용하면 공부에 집중하기 어려워집니다. 밤늦게까지 스마트폰을 사용하면 잠이 부족해집니다. 따라서 학생들은 시간을 정해서 스마트폰을 사용하는 것이 좋습니다. 스마트폰을 잘 사용하면 좋은 도구가 되지만, 잘못 사용하면 문제가 됩니다.'",
   "why": "Bài mẫu có mở bài (ảnh hưởng lớn), hai mặt lợi và hại, và kết luận (dùng có giờ giấc). Khi tự chấm, đếm xem bài của bạn có đủ 3 phần này không.",
   "criteria": "Tự chấm theo 4 ý: (1) đủ 200–300 chữ; (2) có cả mặt lợi và mặt hại; (3) có ý kiến/kết luận của riêng mình; (4) câu văn đúng ngữ pháp, nối câu tự nhiên."
+ }
+];
+
+// ============================================================
+//  v278 — TOPIK IBT II Viet (TP_MOCK_IBT2_W), TU SOAN 100%.
+//  3 nhiem vu Viet IBT II theo huong dan chinh thuc NIIED
+//  (tutorial topik.go.kr, coordinator xac minh 04/12 — xem
+//  AGENT_v278_STATUS.md §1.1): dang 51 + dang 53 + dang 54,
+//  BO dang 52. Luan dang 54 IBT la 400–500 chu (khong phai
+//  600–700 nhu dang giay). Chu de luan TU SOAN, khong dung
+//  chu de taxi tu lai cua de luyen mau NIIED.
+//  Dem chu: theo chuan TOPIK — tinh ca khoang trang
+//  (띄어쓰기 포함; giay 원고지: khoang trang chiem 1 o).
+//  Bai mau 53: 273 chu; bai mau 54: 490 chu. (SUA 04/12 v278-fixE1)
+// ============================================================
+var TP_MOCK_IBT2_W = [
+ {
+  "task": 51,
+  "name": "Nhiệm vụ 1 (dạng 51) — điền câu vào văn bản",
+  "prompt": "Đọc thông báo dưới đây và tự điền 1 câu phù hợp vào mỗi chỗ trống (2 chỗ trống), rồi đối chiếu đáp án mẫu: '안녕하세요? 한국어 동아리 '한마음'입니다. 다음 달 10일 토요일에 도서관에서 한국어 말하기 대회를 엽니다. (               ) 대회의 주제는 '내가 좋아하는 한국 음식'입니다. 참가를 원하는 분은 5일까지 신청해 주십시오. (               ) 여러분의 많은 참여를 바랍니다.' (Chào các bạn, đây là câu lạc bộ tiếng Hàn 'Hanmaeum'. Thứ Bảy ngày 10 tháng sau, thư viện tổ chức cuộc thi nói tiếng Hàn. (...) Chủ đề của cuộc thi là 'Món ăn Hàn Quốc mà tôi yêu thích'. Ai muốn tham gia xin đăng ký trước ngày 5. (...) Mong các bạn tham gia đông đảo.) Chỗ trống 1: câu nêu ai có thể tham gia. Chỗ trống 2: câu nêu phần thưởng cho người thắng cuộc.",
+  "model": "Đáp án mẫu: (1) '한국어를 배우는 사람이라면 누구나 참가할 수 있습니다.' (Bất cứ ai đang học tiếng Hàn đều có thể tham gia.) (2) '우승자에게는 작은 선물을 드립니다.' (Người thắng cuộc sẽ nhận được một món quà nhỏ.)",
+  "why": "Chỗ trống 1 đứng sau câu giới thiệu cuộc thi và trước câu nêu chủ đề nên cần một câu nêu đối tượng tham gia ('ai cũng được tham gia'). Chỗ trống 2 đứng trước câu kêu gọi tham gia nên cần một câu nêu lợi ích/phần thưởng để khuyến khích người đọc đăng ký. Lỗi thường gặp: điền câu chỉ lặp lại thông tin đã có (ngày, địa điểm, chủ đề) thay vì bổ sung thông tin mới phù hợp với mạch văn; hoặc điền câu không nối được với câu trước/sau.",
+  "criteria": "Tự chấm theo 3 ý: (1) nội dung/đúng nhiệm vụ: mỗi câu điền có bổ sung đúng thông tin còn thiếu không (chỗ 1: đối tượng tham gia; chỗ 2: phần thưởng); (2) bố cục: câu điền có nối tự nhiên với câu trước và câu sau không; (3) sử dụng ngôn ngữ: câu đúng ngữ pháp, dùng đúng kính ngữ (-습니다) phù hợp với thông báo."
+ },
+ {
+  "task": 53,
+  "name": "Nhiệm vụ 2 (dạng 53) — mô tả số liệu, 200–300 chữ",
+  "prompt": "Đề: 다음 표는 2025년 대학생 500명을 대상으로 주말 시간 사용에 대해 조사한 결과이다. 이 내용을 200–300자로 쓰십시오. 제목을 쓰지 마십시오. -다체로 쓰십시오. (Bảng dưới đây là kết quả khảo sát 500 sinh viên đại học năm 2025 về cách dùng thời gian cuối tuần. Hãy viết 200–300 chữ về nội dung này. Không đặt tiêu đề. Viết văn -다.) Số liệu: 집에서 쉰다 38%, 아르바이트를 한다 27%, 운동을 한다 18%, 공부를 한다 17%. Độ dài 200–300 chữ theo dạng giấy; đề IBT chính thức chỉ công bố 3 nhiệm vụ trong 50 phút.",
+  "model": "Bài mẫu (273 chữ, đếm cả khoảng trắng theo chuẩn TOPIK — 띄어쓰기 포함): '2025년에 대학생 500명을 대상으로 주말에 시간을 어떻게 보내는지 조사하였다. 가장 많은 학생이 집에서 쉰다고 답하였으며, 그 비율은 전체의 38%였다. 아르바이트를 한다는 학생은 27%였고, 운동을 한다는 학생은 18%였다. 공부를 한다는 학생은 17%로 가장 적었다. 이 결과는 대학생들이 주말에 주로 집에서 휴식을 취한다는 것을 보여준다. 그러나 아르바이트를 하는 학생도 적지 않다. 따라서 대학은 학생들이 주말을 더 알차게 보낼 수 있도록 다양한 프로그램을 마련할 필요가 있다.'",
+  "why": "Bài mẫu có đủ 3 phần: mở bài (giới thiệu khảo sát: đối tượng, thời gian, nội dung), thân bài (nêu số liệu theo thứ tự từ cao xuống thấp và so sánh: 38% cao nhất, 17% thấp nhất), kết luận (nhận xét chung + đề xuất). Khi mô tả số liệu, phải nêu đủ cả 4 con số và so sánh chúng với nhau, không chỉ liệt kê. Lỗi thường gặp: chỉ liệt kê số liệu mà không so sánh; quên nêu đối tượng/thời gian khảo sát; đặt tiêu đề (đề yêu cầu không đặt tiêu đề); dùng văn nói (-아/어요) thay vì văn viết -다.",
+  "criteria": "Tự chấm theo 3 ý: (1) nội dung/đúng nhiệm vụ: đủ 200–300 chữ, nêu đủ 4 số liệu (38%, 27%, 18%, 17%), có so sánh (cao nhất/thấp nhất), không đặt tiêu đề; (2) bố cục: mở bài – thân bài – kết luận rõ ràng; (3) sử dụng ngôn ngữ: văn viết -다 nhất quán, câu văn đúng ngữ pháp, dùng đúng cách diễn đạt số liệu (%, -로 나타났다)."
+ },
+ {
+  "task": 54,
+  "name": "Nhiệm vụ 3 (dạng 54) — luận ý kiến, 400–500 chữ",
+  "prompt": "Đề: 대학교에서 봉사 활동을 졸업 조건으로 해야 하는지에 대해 자신의 의견을 400–500자로 쓰십시오. 다음 질문에 답하십시오. (1) 봉사 활동을 졸업 조건으로 정하는 것에 찬성합니까, 반대합니까? (2) 그 이유는 무엇입니까? (3) 문제가 있다면 어떻게 해결할 수 있습니까? -다체로 쓰십시오. 문제를 그대로 베껴 쓰지 마십시오. (Hãy viết 400–500 chữ nêu ý kiến của bạn về việc có nên đặt hoạt động tình nguyện thành điều kiện tốt nghiệp đại học không. Trả lời 3 câu hỏi: (1) Bạn tán thành hay phản đối việc đặt hoạt động tình nguyện làm điều kiện tốt nghiệp? (2) Vì sao? (3) Nếu có vấn đề thì giải quyết thế nào? Viết văn -다. Không chép lại đề.) Lưu ý: độ dài 400–500 chữ là theo hướng dẫn chính thức IBT của NIIED (không phải 600–700 chữ như dạng giấy).",
+  "model": "Bài mẫu (490 chữ, đếm cả khoảng trắng theo chuẩn TOPIK — 띄어쓰기 포함): '요즘 대학교에서 봉사 활동을 졸업 조건으로 해야 하는지에 대한 논의가 활발하다. 나는 봉사 활동을 졸업 조건으로 정하는 것에 찬성한다. 첫째, 봉사 활동은 학생들이 다른 사람을 돕는 마음을 기를 수 있게 한다. 교실에서 배우기 어려운 배려와 책임감을 직접 경험할 수 있기 때문이다. 둘째, 봉사 활동을 통해 학생들은 다양한 사람들을 만나고 사회를 이해할 수 있으며, 이러한 경험은 앞으로 직업을 선택하는 데도 도움이 된다. 셋째, 봉사 활동은 지역 사회의 문제를 해결하는 데에도 기여한다. 그러나 봉사 활동을 의무로 만들면 학생들이 부담을 느낄 수 있다. 이를 해결하기 위해서는 봉사 시간과 종류를 학생이 직접 선택할 수 있게 해야 한다. 또한 학교는 봉사 활동을 준비하는 학생들에게 충분한 정보를 제공해야 한다. 이런 환경에서는 학생들이 부담 없이 자발적으로 참여할 수 있다. 따라서 봉사 활동을 졸업 조건으로 정하되, 학생들의 선택권을 보장하는 제도를 함께 마련해야 한다.'",
+  "why": "Bài mẫu có cấu trúc mở–thân–kết: mở bài nêu vấn đề + lập trường rõ ràng (tán thành); thân bài nêu 3 lý do (rèn lòng giúp đỡ, hiểu xã hội, góp phần giải quyết vấn đề cộng đồng), rồi nêu mặt trái (gánh nặng khi bắt buộc) và cách giải quyết (cho học sinh tự chọn thời gian/loại hình, nhà trường cung cấp thông tin); kết luận nhắc lại lập trường kèm điều kiện. Trả lời đủ cả 3 câu hỏi gợi ý trong đề. Lỗi thường gặp: chỉ nêu ý kiến mà không có lý do cụ thể; quên trả lời câu hỏi (3) về cách giải quyết vấn đề; chép lại đề thay vì viết ý của mình; dùng văn nói (-아/어요) thay vì văn viết -다; viết quá ngắn (dưới 400 chữ) hoặc quá dài (trên 500 chữ).",
+  "criteria": "Tự chấm theo 3 ý: (1) nội dung/đúng nhiệm vụ: đủ 400–500 chữ, lập trường rõ ràng, trả lời đủ 3 câu hỏi gợi ý (tán thành/phản đối, lý do, cách giải quyết), không chép lại đề; (2) bố cục: mở bài – thân bài – kết luận rõ ràng, lý do sắp xếp theo thứ tự (첫째, 둘째, 셋째); (3) sử dụng ngôn ngữ: văn viết -다 nhất quán, câu văn đúng ngữ pháp, nối câu tự nhiên (그러나, 따라서, 또한)."
  }
 ];
 

@@ -8153,6 +8153,8 @@ function tcMockLine89(m) {
 function tpMockLine89(m) {
   var d = fmtDateTs89(m.at);
   if (m.milestone === "tp-mock-II") return 'Thi thử TOPIK II đủ 104 nhiệm vụ (' + d + '): Nghe ' + m.l + '/50 · Đọc ' + m.r + '/50 · Điểm ước lượng ' + m.est + '/200 — ' + esc(m.level || "") + ' · CEFR tối thiểu: ' + ((tpCefrFromEst(m.est) || { label: "" }).label);
+  if (m.milestone === "tp-mock-IBT1") return 'Thi thử TOPIK I (IBT) (' + d + '): Nghe ' + m.l + '/26 · Đọc ' + m.r + '/26 · Điểm ước lượng ' + m.est + '/400 — ' + esc(m.level || "") + ' · CEFR: ' + ((tpCefrFromLevelStr(m.level) || { label: "" }).label);
+  if (m.milestone === "tp-mock-IBT2") return 'Thi thử TOPIK II (IBT) (' + d + '): Nghe ' + m.l + '/30 · Đọc ' + m.r + '/30 · Điểm ước lượng Nghe + Đọc ' + m.est + '/400 (chưa gồm Viết) — ' + esc(m.level || "") + ' · CEFR tối thiểu: ' + ((tpCefrFromLevelStr(m.level) || { label: "" }).label);
   return 'Thi thử TOPIK I (' + d + '): Nghe ' + m.l + '/' + (m.den ? m.den[0] : 35) + ' · Đọc ' + m.r + '/' + (m.den ? m.den[1] : 35) + ' · Điểm ước lượng ' + m.est + '/200 — ' + esc(m.level || "") + ' · CEFR: ' + ((tpCefrFromLevelStr(m.level) || { label: "" }).label);
 }
 /* Thẻ "Đánh giá mức độ" theo track. EN giữ nguyên y hệt. */
@@ -33779,9 +33781,10 @@ function tpEst(lc, rc) {
 function tpOpenMock(back) {
   var app = document.getElementById("app"); if (!app) return;
   var skipBanner = tpSkipBanner("m0");
-  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ</p><h2>Thi thử TOPIK I</h2><p class="mut">70 câu: 30 câu Nghe + 40 câu Đọc, thời gian tham khảo 100 phút. Đây là bài tự soạn theo đúng tỉ lệ đề thi thật TOPIK I dạng giấy (70 câu, 100 phút). Ngưỡng cấp theo bảng NIIED (tổng 200 điểm: từ 140 = cấp 2, 80–139 = cấp 1); điểm /200 trên đây tính mỗi câu bằng nhau (đề thật mỗi câu 2–3 điểm) nên cấp chỉ là ước lượng, càng mang tính tham khảo.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK I thi trên máy (IBT): 26 câu Nghe (30 phút) + 26 câu Đọc (40 phút), tổng 70 phút, thang điểm 400 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 400): cấp 1: 121–235, cấp 2: 236–400. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web hiện chỉ có thi thử dạng giấy; chưa có thi thử IBT đầy đủ.</p></details><div class="row"><button class="btn btn-primary" id="tpMockStart">Bắt đầu thi thử</button> <button class="btn" id="tpMock2Btn">Thi thử TOPIK II đủ 104 nhiệm vụ →</button></div><div id="tpMockBody"></div></section>';
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ</p><h2>Thi thử TOPIK I</h2><p class="mut">70 câu: 30 câu Nghe + 40 câu Đọc, thời gian tham khảo 100 phút. Đây là bài tự soạn theo đúng tỉ lệ đề thi thật TOPIK I dạng giấy (70 câu, 100 phút). Ngưỡng cấp theo bảng NIIED (tổng 200 điểm: từ 140 = cấp 2, 80–139 = cấp 1); điểm /200 trên đây tính mỗi câu bằng nhau (đề thật mỗi câu 2–3 điểm) nên cấp chỉ là ước lượng, càng mang tính tham khảo.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK I thi trên máy (IBT): 26 câu Nghe (30 phút) + 26 câu Đọc (40 phút), tổng 70 phút, thang điểm 400 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 400): cấp 1: 121–235, cấp 2: 236–400. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web đã có thi thử TOPIK I dạng IBT đầy đủ (52 câu · 70 phút) — bấm nút "Thi thử TOPIK I dạng IBT" bên dưới.</p></details><div class="row"><button class="btn btn-primary" id="tpMockStart">Bắt đầu thi thử</button> <button class="btn" id="tpMockIBT1Btn">Thi thử TOPIK I dạng IBT (52 câu · 70 phút) →</button> <button class="btn" id="tpMock2Btn">Thi thử TOPIK II đủ 104 nhiệm vụ →</button></div><div id="tpMockBody"></div></section>';
   tpWireBack(back);
   var tpM2Btn = document.getElementById("tpMock2Btn"); if (tpM2Btn) tpM2Btn.onclick = function () { tpOpenMock2(back); };
+  var tpIBT1Btn = document.getElementById("tpMockIBT1Btn"); if (tpIBT1Btn) tpIBT1Btn.onclick = function () { tpOpenMockIBT1(back); };
   document.getElementById("tpMockStart").onclick = function () {
     var body = document.getElementById("tpMockBody");
     var secs = 100 * 60;
@@ -33848,8 +33851,9 @@ function tpLevelMin(total) {
 function tpOpenMock2(back, stepId) {
   var app = document.getElementById("app"); if (!app) return;
   var skipBanner = tpSkipBanner(stepId);
-  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ ĐỦ CÂU</p><h2>Thi thử TOPIK II đủ 104 nhiệm vụ</h2><p class="mut">104 nhiệm vụ: 50 câu Nghe + 50 câu Đọc + 4 nhiệm vụ Viết (điền câu kiểu 51, 52 + luận ngắn kiểu 53 + luận dài kiểu 54). Đề thi thật TOPIK II dạng giấy có 104 câu/nhiệm vụ, 300 điểm (Viết = 100 điểm) — bài này đúng 104 nhiệm vụ như đề thật, trong đó Q9–12 phần Đọc có 1 đoạn trình bày bằng bảng số liệu thật (phương tiện đi làm theo năm), còn lại đủ số nhiệm vụ theo đề thật. Đề thật chia 2 buổi: buổi 1 Nghe + Viết 110 phút, nghỉ 30 phút, buổi 2 Đọc 70 phút — bài này cũng chia 2 đồng hồ như vậy (110 phút rồi 70 phút, không tính giờ nghỉ). Điểm Nghe + Đọc quy về /200 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên điểm tổng /300 và cấp vẫn là ước lượng có giới hạn, không mạo nhận là điểm chính thức. Bài thi thử này mở từ bước thi thử riêng của từng cấp 3–6 trên Thế giới cấp độ (mỗi cấp một bước riêng, chung ngân hàng 104 nhiệm vụ). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230 — nhưng bài này chỉ tính Nghe + Đọc /200 (Viết tự chấm, không cộng điểm), nên kết quả chỉ cho “cấp tối thiểu chắc chắn”, không phải cấp chính thức.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK II thi trên máy (IBT): 30 câu Nghe (35 phút) + 30 câu Đọc (40 phút) + 3 nhiệm vụ Viết (50 phút), tổng 125 phút, thang điểm 600 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe, phần Viết gõ bằng bàn phím tiếng Hàn; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 600): cấp 3: 191–290, cấp 4: 291–360, cấp 5: 361–430, cấp 6: 431–600. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web hiện chỉ có thi thử dạng giấy; chưa có thi thử IBT đầy đủ.</p></details><div class="row"><button class="btn btn-primary" id="tpMock2Start">Bắt đầu thi thử</button></div><div id="tpMock2Body"></div></section>';
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ ĐỦ CÂU</p><h2>Thi thử TOPIK II đủ 104 nhiệm vụ</h2><p class="mut">104 nhiệm vụ: 50 câu Nghe + 50 câu Đọc + 4 nhiệm vụ Viết (điền câu kiểu 51, 52 + luận ngắn kiểu 53 + luận dài kiểu 54). Đề thi thật TOPIK II dạng giấy có 104 câu/nhiệm vụ, 300 điểm (Viết = 100 điểm) — bài này đúng 104 nhiệm vụ như đề thật, trong đó Q9–12 phần Đọc có 1 đoạn trình bày bằng bảng số liệu thật (phương tiện đi làm theo năm), còn lại đủ số nhiệm vụ theo đề thật. Đề thật chia 2 buổi: buổi 1 Nghe + Viết 110 phút, nghỉ 30 phút, buổi 2 Đọc 70 phút — bài này cũng chia 2 đồng hồ như vậy (110 phút rồi 70 phút, không tính giờ nghỉ). Điểm Nghe + Đọc quy về /200 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên điểm tổng /300 và cấp vẫn là ước lượng có giới hạn, không mạo nhận là điểm chính thức. Bài thi thử này mở từ bước thi thử riêng của từng cấp 3–6 trên Thế giới cấp độ (mỗi cấp một bước riêng, chung ngân hàng 104 nhiệm vụ). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230 — nhưng bài này chỉ tính Nghe + Đọc /200 (Viết tự chấm, không cộng điểm), nên kết quả chỉ cho “cấp tối thiểu chắc chắn”, không phải cấp chính thức.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK II thi trên máy (IBT): 30 câu Nghe (35 phút) + 30 câu Đọc (40 phút) + 3 nhiệm vụ Viết (50 phút), tổng 125 phút, thang điểm 600 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe, phần Viết gõ bằng bàn phím tiếng Hàn; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 600): cấp 3: 191–290, cấp 4: 291–360, cấp 5: 361–430, cấp 6: 431–600. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web đã có thi thử TOPIK II dạng IBT đầy đủ (63 nhiệm vụ · 125 phút) — bấm nút "Thi thử TOPIK II dạng IBT" bên dưới.</p></details><div class="row"><button class="btn btn-primary" id="tpMock2Start">Bắt đầu thi thử</button> <button class="btn" id="tpMock2IBT2Btn">Thi thử TOPIK II dạng IBT (63 nhiệm vụ · 125 phút) →</button></div><div id="tpMock2Body"></div></section>';
   tpWireBack(back);
+  var tpM2IBTBtn = document.getElementById("tpMock2IBT2Btn"); if (tpM2IBTBtn) tpM2IBTBtn.onclick = function () { tpOpenMockIBT2(back); };
   document.getElementById("tpMock2Start").onclick = function () {
     var body = document.getElementById("tpMock2Body");
     var phase = 1;
@@ -33926,6 +33930,152 @@ function tpOpenMock2(back, stepId) {
       }, 1000);
     }
     startTimer();
+  };
+}
+
+/* v278: thi thu TOPIK IBT (thi tren may) — tu soan theo dung ti le IBT cua NIIED
+   (tu ky IBT lan 5 — 22/02/2025), dang cau theo khoi PBT; khong phai de thi that.
+   IBT I: 26 Nghe + 26 Doc, 1 dong ho 70 phut, thang 400. IBT II: 30 Nghe + 30 Doc
+   + 3 nhiem vu Viet (dang 51 + 53 + 54; IBT bo dang 52), 1 dong ho 125 phut,
+   thu tu Nghe -> Doc -> Viet, khong nghi giua gio (khac PBT II chia 2 buoi).
+   Diem moi phan quy ve /200, moi cau tinh bang nhau (de that moi cau co trong so
+   rieng); Viet tu cham theo bang tieu chi, KHONG cong diem. */
+function tpEstIBT1(lc, rc) {
+  var nl = (typeof TP_MOCK_IBT1_L !== "undefined") ? TP_MOCK_IBT1_L.length : 26;
+  var nr = (typeof TP_MOCK_IBT1_R !== "undefined") ? TP_MOCK_IBT1_R.length : 26;
+  var l = Math.round(lc / nl * 200), r = Math.round(rc / nr * 200);
+  var total = l + r;
+  var level = total >= 236 ? "TOPIK I cấp 2" : total >= 121 ? "TOPIK I cấp 1" : "chưa đạt cấp 1";
+  return { l: l, r: r, total: total, level: level };
+}
+function tpLevelMinIBT(total) {
+  // v278: tong Nghe+Doc IBT II quy ve /400 (Viet tu cham, khong cong vao day),
+  // nen chi ket luan duoc CAP TOI THIEU CHAC CHAN theo nguong /600 cua NIIED
+  // (cap 3 >=191, cap 4 >=291, cap 5 >=361, cap 6 >=431); cap that co the cao hon tuy Viet.
+  if (total >= 431) return "Cấp tối thiểu chắc chắn: cấp 6 (tổng thật ≥431 dù Viết được 0 điểm).";
+  if (total >= 361) return "Cấp tối thiểu chắc chắn: cấp 5 (tổng thật ≥361 dù Viết được 0 điểm; nếu Viết tốt có thể lên cấp 6).";
+  if (total >= 291) return "Cấp tối thiểu chắc chắn: cấp 4 (tổng thật ≥291 dù Viết được 0 điểm; nếu Viết tốt có thể lên cấp 5–6).";
+  if (total >= 191) return "Cấp tối thiểu chắc chắn: cấp 3 (tổng thật ≥191 dù Viết được 0 điểm; nếu Viết tốt có thể lên cấp 4–6).";
+  return "Chưa đạt ngưỡng tối thiểu của cấp nào từ phần Nghe + Đọc (tổng thật = điểm này + điểm Viết 0–200, nên cấp thật vẫn phụ thuộc điểm Viết).";
+}
+function tpEstIBT2(lc, rc) {
+  var nl = (typeof TP_MOCK_IBT2_L !== "undefined") ? TP_MOCK_IBT2_L.length : 30;
+  var nr = (typeof TP_MOCK_IBT2_R !== "undefined") ? TP_MOCK_IBT2_R.length : 30;
+  var l = Math.round(lc / nl * 200), r = Math.round(rc / nr * 200);
+  var total = l + r;
+  return { l: l, r: r, total: total, levelMin: tpLevelMinIBT(total) };
+}
+function tpOpenMockIBT1(back) {
+  var app = document.getElementById("app"); if (!app) return;
+  var skipBanner = tpSkipBanner("m0");
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ IBT</p><h2>Thi thử TOPIK I (IBT — thi trên máy) · 52 câu · 70 phút · thang 400</h2><p class="mut">Bài tự soạn theo đúng tỉ lệ số câu/giờ/thang điểm IBT (NIIED, từ kỳ IBT lần 5 — 22/02/2025), dạng câu theo khối PBT; không phải đề thi thật. 2 dạng Nghe mới của IBT (True/False, chọn 2 đáp án) theo chia sẻ của người thi chưa được đối chiếu với đề mẫu chính thức nên chưa có trong bài này. 26 câu Nghe + 26 câu Đọc, 1 đồng hồ 70 phút duy nhất, nộp 1 lần. Ngưỡng cấp IBT (thang 400): cấp 1: 121–235, cấp 2: 236–400; điểm /200 mỗi phần tính mỗi câu bằng nhau (đề thật mỗi câu có trọng số riêng) nên cấp chỉ là ước lượng, mang tính tham khảo. Nghe dùng giọng đọc của trình duyệt (giọng máy), không phải giọng thi thật.</p><div class="row"><button class="btn btn-primary" id="tpIBT1Start">Bắt đầu thi thử IBT</button></div><div id="tpIBT1Body"></div></section>';
+  tpWireBack(back);
+  document.getElementById("tpIBT1Start").onclick = function () {
+    var body = document.getElementById("tpIBT1Body");
+    var secs = 70 * 60;
+    var qhtml = '<p><b>Thời gian còn lại: <span id="tpIBT1Clock">70:00</span> (hết giờ sẽ tự nộp)</b></p>';
+    qhtml += '<h3>Phần Nghe (26 câu)</h3>' + listenVoiceLabelHTML("tts"); /* v252: nhan giong may/that */
+    qhtml += TP_MOCK_IBT1_L.map(function (q, i) {
+      return '<div class="qblock tpq" data-qi="L' + i + '"><p><b>Nghe ' + (i + 1) + ':</b> <button class="btn tpibt1listen" data-i="' + i + '">🔊 Nghe</button></p><p>' + esc(q.q) + '</p><div class="row">' + gameShuffle(q.o.map(function (op, oi) { return oi; })).map(function (oi) { return '<button class="btn tpoptIBT1" data-qi="L' + i + '" data-oi="' + oi + '">' + esc(q.o[oi]) + '</button>'; }).join("") + '</div><div class="tpwhy"></div></div>';
+    }).join("");
+    qhtml += '<h3>Phần Đọc (26 câu)</h3>';
+    qhtml += TP_MOCK_IBT1_R.map(function (q, i) {
+      return '<div class="qblock tpq" data-qi="R' + i + '">' + (q.passage ? '<p>' + esc(q.passage) + '</p>' : '') + '<p><b>Đọc ' + (i + 1) + ':</b> ' + esc(q.q) + '</p><div class="row">' + gameShuffle(q.o.map(function (op, oi) { return oi; })).map(function (oi) { return '<button class="btn tpoptIBT1" data-qi="R' + i + '" data-oi="' + oi + '">' + esc(q.o[oi]) + '</button>'; }).join("") + '</div><div class="tpwhy"></div></div>';
+    }).join("");
+    qhtml += '<div class="row"><button class="btn btn-primary" id="tpIBT1Submit">Nộp bài</button></div><div id="tpIBT1Result"></div>';
+    body.innerHTML = qhtml;
+    body.querySelectorAll(".tpibt1listen").forEach(function (b) { b.onclick = function () { try { tpSpeak(TP_MOCK_IBT1_L[+b.dataset.i].script); } catch (e) {} }; });
+    var answers = {};
+    body.querySelectorAll(".tpoptIBT1").forEach(function (b) {
+      b.onclick = function () {
+        var block = b.closest(".tpq"); if (!block) return;
+        block.querySelectorAll(".tpoptIBT1").forEach(function (x) { x.disabled = true; });
+        answers[b.dataset.qi] = +b.dataset.oi;
+      };
+    });
+    function submit() {
+      if (tpMockTimer) { clearInterval(tpMockTimer); tpMockTimer = null; }
+      var lc = 0, rc = 0;
+      TP_MOCK_IBT1_L.forEach(function (q, i) { if (answers["L" + i] === q.a) lc++; });
+      TP_MOCK_IBT1_R.forEach(function (q, i) { if (answers["R" + i] === q.a) rc++; });
+      var est = tpEstIBT1(lc, rc);
+      tpNorm(); state.tpMockTests.push({ at: Date.now(), l: lc, r: rc, est: est.total, level: est.level, den: [26, 26], kind: "IBT1", milestone: "tp-mock-IBT1" }); saveState();
+      var rev = '<h3>Kết quả thi thử TOPIK I (IBT)</h3><p>Nghe: ' + lc + '/' + TP_MOCK_IBT1_L.length + ' · Đọc: ' + rc + '/' + TP_MOCK_IBT1_R.length + ' · <b>Điểm ước lượng: ' + est.total + '/400 — ' + esc(est.level) + ' (tham khảo)</b> · CEFR: ' + ((tpCefrFromLevelStr(est.level) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p class="mut">Cấp này chỉ để tham khảo — bài tự soạn 52 câu đúng tỉ lệ thi thật IBT (26 Nghe + 26 Đọc, 70 phút); ngưỡng 121/236 theo bảng NIIED (thang IBT /400). Lưu ý: mỗi câu tính bằng nhau; đề thật mỗi câu có trọng số riêng nên điểm ước lượng có thể lệch vài chục điểm.</p>';
+      rev += '<h3>Xem lại từng câu</h3><p class="mut">Sửa thế này: câu nào chưa đúng thì xem lại lý thuyết của chặng đó rồi mở lại thi thử từ Thế giới cấp độ để làm lại.</p>';
+      TP_MOCK_IBT1_L.forEach(function (q, i) { rev += '<p><b>Nghe ' + (i + 1) + ':</b> ' + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["L" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
+      TP_MOCK_IBT1_R.forEach(function (q, i) { rev += '<p><b>Đọc ' + (i + 1) + ':</b> ' + (q.passage ? esc(q.passage) + '<br>' : '') + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["R" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
+      var resEl = document.getElementById("tpIBT1Result"); if (resEl) resEl.innerHTML = rev;
+      var sub = document.getElementById("tpIBT1Submit"); if (sub) sub.disabled = true;
+      body.querySelectorAll(".tpoptIBT1").forEach(function (x) { x.disabled = true; });
+    }
+    document.getElementById("tpIBT1Submit").onclick = submit;
+    tpMockTimer = setInterval(function () {
+      secs--;
+      var el = document.getElementById("tpIBT1Clock");
+      if (!el) { clearInterval(tpMockTimer); tpMockTimer = null; return; }
+      var mm = Math.floor(secs / 60), ss = secs % 60;
+      el.textContent = mm + ":" + (ss < 10 ? "0" + ss : ss);
+      if (secs <= 0) submit();
+    }, 1000);
+  };
+}
+function tpOpenMockIBT2(back) {
+  var app = document.getElementById("app"); if (!app) return;
+  var skipBanner = tpSkipBanner("m0");
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ IBT</p><h2>Thi thử TOPIK II (IBT) · 63 nhiệm vụ · 125 phút · thang 600</h2><p class="mut">Bài tự soạn theo đúng tỉ lệ số câu/giờ/thang điểm IBT (NIIED, từ kỳ IBT lần 5 — 22/02/2025), dạng câu theo khối PBT; không phải đề thi thật. 2 dạng Nghe mới của IBT (True/False, chọn 2 đáp án) theo chia sẻ của người thi chưa được đối chiếu với đề mẫu chính thức nên chưa có trong bài này. Số 51/53/54 là cách gọi theo dạng giấy. 30 câu Nghe + 30 câu Đọc + 3 nhiệm vụ Viết (dạng 51 + 53 + 54; IBT bỏ dạng 52), 1 đồng hồ 125 phút duy nhất, thứ tự Nghe → Đọc → Viết, không có giờ nghỉ giữa các phần (khác dạng giấy chia 2 buổi). Điểm Nghe + Đọc quy về /400 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên kết quả chỉ cho "cấp tối thiểu chắc chắn", không phải cấp chính thức. Ngưỡng cấp chính thức /600: cấp 3 ≥191, cấp 4 ≥291, cấp 5 ≥361, cấp 6 ≥431. Nhiệm vụ Viết 2 (mô tả số liệu, 200–300 chữ) ghi độ dài theo dạng giấy — chưa có nguồn riêng cho IBT; nhiệm vụ Viết 3 (luận, 400–500 chữ) theo hướng dẫn chính thức IBT của NIIED.</p><div class="row"><button class="btn btn-primary" id="tpIBT2Start">Bắt đầu thi thử IBT</button></div><div id="tpIBT2Body"></div></section>';
+  tpWireBack(back);
+  document.getElementById("tpIBT2Start").onclick = function () {
+    var body = document.getElementById("tpIBT2Body");
+    var secs = 125 * 60;
+    var qhtml = '<p><b>Thời gian còn lại: <span id="tpIBT2Clock">125:00</span> (hết giờ sẽ tự nộp)</b></p>';
+    qhtml += '<h3>Phần Nghe (30 câu)</h3>' + listenVoiceLabelHTML("tts"); /* v252: nhan giong may/that */
+    qhtml += TP_MOCK_IBT2_L.map(function (q, i) {
+      return '<div class="qblock tpq" data-qi="L' + i + '"><p><b>Nghe ' + (i + 1) + ':</b> <button class="btn tpibt2listen" data-i="' + i + '">🔊 Nghe</button></p><p>' + esc(q.q) + '</p><div class="row">' + gameShuffle(q.o.map(function (op, oi) { return oi; })).map(function (oi) { return '<button class="btn tpoptIBT2" data-qi="L' + i + '" data-oi="' + oi + '">' + esc(q.o[oi]) + '</button>'; }).join("") + '</div><div class="tpwhy"></div></div>';
+    }).join("");
+    qhtml += '<h3>Phần Đọc (30 câu)</h3>';
+    qhtml += TP_MOCK_IBT2_R.map(function (q, i) {
+      return '<div class="qblock tpq" data-qi="R' + i + '">' + (q.passage ? '<p>' + esc(q.passage) + '</p>' : '') + '<p><b>Đọc ' + (i + 1) + ':</b> ' + esc(q.q) + '</p><div class="row">' + gameShuffle(q.o.map(function (op, oi) { return oi; })).map(function (oi) { return '<button class="btn tpoptIBT2" data-qi="R' + i + '" data-oi="' + oi + '">' + esc(q.o[oi]) + '</button>'; }).join("") + '</div><div class="tpwhy"></div></div>';
+    }).join("");
+    qhtml += '<h3>Phần Viết (3 nhiệm vụ — tự luyện, không cộng điểm)</h3>';
+    qhtml += TP_MOCK_IBT2_W.map(function (w, i) {
+      return '<div class="qblock"><p><b>Viết ' + w.task + ':</b> ' + esc(w.name) + '</p><p>' + esc(w.prompt) + '</p><p><textarea class="tpibt2draft" rows="3" style="width:100%" placeholder="Viết nháp ở đây (không chấm tự động — chỉ để bạn tự đối chiếu)"></textarea></p><p><button class="btn tpibt2wshow" data-i="' + i + '">Hiện đáp án mẫu</button></p><p class="tpibt2wans mut" data-i="' + i + '" style="display:none">' + esc(w.model) + '<br><i>' + esc(w.why) + '</i><br><b>Tự chấm:</b> ' + esc(w.criteria) + '</p></div>';
+    }).join("");
+    qhtml += '<div class="row"><button class="btn btn-primary" id="tpIBT2Submit">Nộp bài</button></div><div id="tpIBT2Result"></div>';
+    body.innerHTML = qhtml;
+    body.querySelectorAll(".tpibt2listen").forEach(function (b) { b.onclick = function () { try { tpSpeak(TP_MOCK_IBT2_L[+b.dataset.i].script); } catch (e) {} }; });
+    body.querySelectorAll(".tpibt2wshow").forEach(function (b) { b.onclick = function () { var p = body.querySelector('.tpibt2wans[data-i="' + b.dataset.i + '"]'); if (p) p.style.display = (p.style.display === "none") ? "block" : "none"; }; });
+    var answers = {};
+    body.querySelectorAll(".tpoptIBT2").forEach(function (b) {
+      b.onclick = function () {
+        var block = b.closest(".tpq"); if (!block) return;
+        block.querySelectorAll(".tpoptIBT2").forEach(function (x) { x.disabled = true; });
+        answers[b.dataset.qi] = +b.dataset.oi;
+      };
+    });
+    function submit() {
+      if (tpMockTimer) { clearInterval(tpMockTimer); tpMockTimer = null; }
+      var lc = 0, rc = 0;
+      TP_MOCK_IBT2_L.forEach(function (q, i) { if (answers["L" + i] === q.a) lc++; });
+      TP_MOCK_IBT2_R.forEach(function (q, i) { if (answers["R" + i] === q.a) rc++; });
+      var est = tpEstIBT2(lc, rc);
+      tpNorm(); state.tpMockTests.push({ at: Date.now(), l: lc, r: rc, est: est.total, level: est.levelMin, kind: "IBT2", milestone: "tp-mock-IBT2" }); saveState();
+      var rev = '<h3>Kết quả thi thử TOPIK II (IBT)</h3><p>Nghe: ' + lc + '/' + TP_MOCK_IBT2_L.length + ' · Đọc: ' + rc + '/' + TP_MOCK_IBT2_R.length + ' · <b>Điểm ước lượng Nghe + Đọc: ' + est.total + '/400 (tham khảo)</b> · CEFR tối thiểu: ' + ((tpCefrFromLevelStr(est.levelMin) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p><b>' + tpLevelMinIBT(est.total) + '</b> <span class="mut">Công thức hiển thị: điểm Nghe + Đọc quy về /400, Viết tự chấm KHÔNG cộng vào; tổng thật = điểm này + điểm Viết (0–200). Ngưỡng cấp chính thức /600: cấp 3 ≥191, cấp 4 ≥291, cấp 5 ≥361, cấp 6 ≥431. Đây là ước lượng nội bộ, không phải kết quả chính thức.</span></p><p class="mut">Điểm này là ước lượng có giới hạn: đề thật TOPIK II IBT tính trên tổng 600 điểm gồm Viết 200 điểm, còn bài này Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số. Phần Viết hãy tự chấm theo bảng tiêu chí ở trên. Lưu ý: mỗi câu Nghe/Đọc tính bằng nhau; đề thật mỗi câu có trọng số riêng nên điểm ước lượng có thể lệch vài chục điểm.</p>';
+      rev += '<h3>Xem lại từng câu trắc nghiệm</h3><p class="mut">Sửa thế này: câu nào chưa đúng thì xem lại lý thuyết của chặng đó rồi mở lại thi thử từ Thế giới cấp độ để làm lại.</p>';
+      TP_MOCK_IBT2_L.forEach(function (q, i) { rev += '<p><b>Nghe ' + (i + 1) + ':</b> ' + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["L" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
+      TP_MOCK_IBT2_R.forEach(function (q, i) { rev += '<p><b>Đọc ' + (i + 1) + ':</b> ' + (q.passage ? esc(q.passage) + '<br>' : '') + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["R" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
+      var resEl = document.getElementById("tpIBT2Result"); if (resEl) resEl.innerHTML = rev;
+      var sub = document.getElementById("tpIBT2Submit"); if (sub) sub.disabled = true;
+      body.querySelectorAll(".tpoptIBT2").forEach(function (x) { x.disabled = true; });
+    }
+    document.getElementById("tpIBT2Submit").onclick = submit;
+    tpMockTimer = setInterval(function () {
+      secs--;
+      var el = document.getElementById("tpIBT2Clock");
+      if (!el) { clearInterval(tpMockTimer); tpMockTimer = null; return; }
+      var mm = Math.floor(secs / 60), ss = secs % 60;
+      el.textContent = mm + ":" + (ss < 10 ? "0" + ss : ss);
+      if (secs <= 0) submit();
+    }, 1000);
   };
 }
 
