@@ -95923,7 +95923,7 @@ var ZH_MOCK_WRITE = [
   prompt: "Đọc đoạn văn dưới đây, rồi viết một bài luận khoảng 400 chữ Hán: bạn có cho rằng trí tuệ nhân tạo sẽ làm người trẻ ngày càng lười suy nghĩ không? Nêu rõ quan điểm của bạn và lý do. Bài luận trong thi thử không chấm điểm tự động — sau khi viết, bạn tự chấm theo 4 tiêu chí và đối chiếu với bài mẫu.",
   passage: "现在，人工智能已经走进了很多人的生活。学生写作业的时候，可以让人工智能帮忙查资料、改句子；上班的人开会以前，可以让它帮忙整理文件、做表格；想学一门新语言的人，也可以随时跟它练习对话。有人说，人工智能像一个随叫随到的好帮手，让学习和工作都变得更快、更方便了。但是，也有越来越多的人开始担心：当我们什么问题都先问人工智能，自己还愿意动脑筋吗？有的老师发现，一些学生交上来的作业写得非常流畅，可是上课一提问，他们却答不上来，因为那些句子根本不是他们自己想出来的。有的年轻人说，他们现在记不住朋友的电话号码，也记不住自己走过的路，因为手机都替他们记住了；遇到问题的时候，他们第一反应是打开手机去搜，而不是先自己想一想。还有人担心，人工智能给出的答案看起来总是很有道理，可是它有时候也会出错，如果我们不加思考就直接相信，就可能把错误的东西当成正确的。也有人认为，问题不在人工智能本身，而在我们怎么用它：把它当成工具，帮助我们查资料、开思路，当然很好；可是如果把它当成答案本身，什么都让它替我们想，我们的思考能力就会慢慢退步。就像计算器没有让人们忘记怎么算数一样，关键在于我们是不是还保持自己动脑的习惯。还有一些学校已经开始想办法：有的学校规定，写作文的时候先不许用人工智能，写完以后才可以用它来检查错字；有的老师让学生把自己思考的过程也交上来，不只交最后的答案，这样老师就能看出来，学生是自己想的，还是直接抄了人工智能的答案。社会上也有不同的声音：有人说，年轻人的记忆力变差了，连简单的加法都要拿出手机来算；也有人说，人工智能只是把人从重复的工作里解放出来，让人有更多时间去想更难的问题，就像以前有了汽车，人们不用再走很远的路，可是走路的能力并没有消失。其实，每一种新工具出现的时候，人们都会有同样的担心。以前有了计算器，有人担心孩子不会算数了；有了搜索引擎，有人担心没有人再去图书馆了。可是最后我们发现，工具本身不会决定一切，决定一切的是人怎么用工具。如果一个人愿意动脑筋，人工智能会让他想得更快、更深；如果一个人本来就不愿意动脑筋，没有人工智能，他也不会认真思考。有人建议，学生做作业的时候，可以先自己想、自己写，写完以后再用人工智能检查；上班的人也可以先自己列出想法，再让它帮忙整理。这样，人工智能就只是帮手，而不是代替我们思考的人。到底应该怎么用人工智能，才能既享受它带来的方便，又不丢掉自己思考的能力？这个问题值得每一个使用它的人认真想一想。",
   minChars: 400,
-  model: "我认为人工智能不会让年轻人失去思考能力，关键在于我们怎么用它。首先，人工智能可以帮助我们节省时间：查资料、整理信息这些简单的工作交给它，我们就能把更多时间用在真正需要思考的事情上，比如分析问题、做出判断。其次，人工智能的答案不一定都是对的，它有时候会出错，也会给出很一般的建议。如果我们不思考就直接照搬，反而会养成不动脑的坏习惯。另外，我们也要学会怀疑人工智能给出的答案：看到一个说法，先问一句这是真的吗，再去查一查别的资料，这样才不会被错误的答案带走。最后，思考是一种能力，越用越强，越不用越弱。年轻人应该养成先自己想、自己写，再用人工智能检查的习惯：遇到问题先想十分钟，想不出来再去问；写完文章以后，再请它帮忙看看有没有错误。这样，人工智能就成了我们的好帮手，而不是替我们思考的人。总之，人工智能本身没有好坏，重要的是我们能不能管住自己，让它帮我们想得更深，而不是替我们想。工具越方便，我们越要提醒自己多动脑。只要保持自己动脑的习惯，年轻人就不会越来越不爱思考。",
+  model: "我认为人工智能不会让年轻人失去思考能力，关键在于我们怎么用它。首先，人工智能可以帮助我们节省时间：查资料、整理信息这些简单的工作交给它，我们就能把更多时间用在真正需要思考的事情上，比如分析问题、做出判断。其次，人工智能的答案不一定都是对的，它有时候会出错，也会给出很一般的建议。如果我们不思考就直接照搬，反而会养成不动脑的坏习惯。另外，我们也要学会怀疑人工智能给出的答案：看到一个说法，先问一句这是真的吗，再去查一查别的资料，这样才不会被错误的答案带走。最后，思考是一种能力，越用越强，越不用越弱。年轻人应该养成先自己想、自己写，再用人工智能检查的习惯：遇到问题先想十分钟，想不出来再去问；写完文章以后，再请它帮忙看看有没有错误。这样，人工智能就成了我们的好帮手，而不是替我们思考的人。总之，人工智能本身没有好坏，重要的是我们能不能管住自己，让它帮我们想得更深，而不是替我们想。工具越方便，我们越要提醒自己多动脑。只要保持自己动脑的习惯，年轻人就不会越来越不爱思考。更重要的是，学校和家长也应该帮助年轻人养成先自己想、再去问的习惯。",
   analysis: "Bài mẫu mở đầu bằng quan điểm rõ ràng (我认为…不会…, 关键在于我们怎么用它), rồi nêu ba lý do theo thứ tự 首先…其次…最后 (tiết kiệm thời gian cho việc cần suy nghĩ thật — đáp án AI có thể sai —思考越用越强), sau đó đưa thói quen cụ thể có thể làm theo (先自己想、自己写，再用人工智能检查; 遇到问题先想十分钟), cuối cùng kết luận bằng câu tổng kết (人工智能本身没有好坏…). Viết theo khung quan điểm — lý do — thói quen cụ thể — kết luận thì bài luận có mạch rõ ràng và thuyết phục.",
   phrases: [ "我认为……不会……，关键在于我们怎么用它。", "首先……，其次……，最后……。", "先自己想、自己写，再用人工智能检查。" ],
   note: "Ngân hàng mock-only HSK (V14) — chỉ dùng trong thi thử HSK6, không có ở phần luyện. Bài luận trong thi thử không chấm điểm tự động — tự chấm 4 tiêu chí + đối chiếu bài mẫu. Đề theo hệ 6 cấp cũ (HSK 2.0): đọc đoạn văn rồi viết luận khoảng 400 chữ." }
@@ -105783,7 +105783,7 @@ var TC_WRITE = [
   modelNote: "Bài mẫu dài 306 từ (thi thật: bài luận hiệu quả thường từ 300 từ trở lên, 30 phút). Bố cục: mở bài nêu quan điểm ngay — 3 lý do (rẻ hơn nhiều, tới đúng khách hàng, đo được kết quả rõ ràng), mỗi lý do có ví dụ — 1 đoạn phản biện (quảng cáo truyền thống đáng tin hơn) rồi đáp lại bằng đánh giá và video của người dùng thật — kết bài nhắc lại quan điểm. Từ nối: Firstly, Secondly, Finally, As a result, In conclusion. Tiêu chí chấm thi thật: quan điểm có lý do + ví dụ không, ngữ pháp, từ vựng, bố cục." }
 ];
 var TC_STAGES = [
-{ score: 450, title: "Chặng 450 — Nền công sở", steps: ["p0", "p4", "p5", "v319", "v320", "v0", "v1", "v8", "v333", "l0", "p8", "v321", "v322", "v290", "v291", "v9", "v334", "g0", "v323", "v292", "v293", "v16", "v19", "v20", "r0", "v294", "v295", "v21", "v22", "v23", "v24", "l1", "v31", "v32", "v33", "v34", "v35", "v36", "l2", "v296", "v297", "v37", "v38", "v39", "v40", "g1", "v298", "v299", "v49", "v50", "v51", "v52", "l10", "v300", "v301", "v53", "v54", "v55", "v56", "r1", "v335", "v336", "v337", "v338", "v339", "v340", "r34", "v302", "v303", "v57", "v58", "v59", "v60", "l11", "v304", "v79", "v80", "v81", "v82", "v83", "g6", "v324", "v305", "v306", "v84", "v85", "v86", "l12", "v87", "v88", "v89", "v90", "v109", "v110", "r12", "v341", "v342", "v343", "v344", "v345", "v346", "r35", "v325", "v326", "v307", "v308", "v111", "v112", "l20", "v113", "v114", "v115", "v116", "v117", "v118", "l21", "v309", "v310", "v119", "v120", "v139", "v140", "g3", "v311", "v312", "v141", "v142", "v143", "v144", "l22", "v313", "v145", "v146", "v147", "v148", "v149", "r13", "v347", "v348", "v349", "v350", "v351", "v352", "r36", "v327", "v314", "v315", "v150", "v169", "v170", "l23", "v316", "v171", "v172", "v173", "v174", "v175", "g12", "v317", "v318", "v176", "v177", "v178", "v179", "l24", "v328", "v180", "v259", "v260", "v261", "v262", "l25", "v329", "v330", "v263", "v264", "v265", "v266", "r14", "v353", "v354", "v355", "v356", "v357", "v358", "r37", "v331", "v332", "v267", "v268", "v269", "v270", "g16", "g22", "g38", "v271", "v272", "v273", "v359", "v360", "v361", "l26", "v274", "v275", "v276", "v277", "v278", "v279", "l27", "v280", "v281", "v282", "v283", "v284", "v287", "r38", "v362", "v363", "v364", "v365", "v366", "v367", "w0", "v374", "w1", "v375", "w8", "v376", "w9", "v377", "w10", "w14", "w15", "w24", "v368", "v369", "v370", "v371", "v372", "v373", "s0", "s1", "o0", "o1", "o2", "o3", "o4", "o5", "o6", "o7", "r126", "s8", "o32", "c0", "m450"] },
+{ score: 450, title: "Chặng 450 — Nền công sở", steps: ["p0", "p4", "p5", "v319", "v320", "v0", "v1", "v8", "v333", "l0", "p8", "v321", "v322", "v290", "v291", "v9", "v334", "g0", "v323", "v292", "v293", "v16", "v19", "v20", "r0", "v294", "v295", "v21", "v22", "v23", "v24", "l1", "v31", "v32", "v33", "v34", "v35", "v36", "l2", "v296", "v297", "v37", "v38", "v39", "v40", "g1", "v298", "v299", "v49", "v50", "v51", "v52", "l10", "v300", "v301", "v53", "v54", "v55", "v56", "r1", "v335", "v336", "v337", "v338", "v339", "v340", "r34", "v302", "v303", "v57", "v58", "v59", "v60", "l11", "v304", "v79", "v80", "v81", "v82", "v83", "g6", "v324", "v305", "v306", "v84", "v85", "v86", "l12", "v87", "v88", "v89", "v90", "v109", "v110", "r12", "v341", "v342", "v343", "v344", "v345", "v346", "r35", "v325", "v326", "v307", "v308", "v111", "v112", "l20", "v113", "v114", "v115", "v116", "v117", "v118", "l21", "v309", "v310", "v119", "v120", "v139", "v140", "g3", "v311", "v312", "v141", "v142", "v143", "v144", "l22", "v313", "v145", "v146", "v147", "v148", "v149", "r13", "v347", "v348", "v349", "v350", "v351", "v352", "r36", "v327", "v314", "v315", "v150", "v169", "v170", "l23", "v316", "v171", "v172", "v173", "v174", "v175", "g12", "v317", "v318", "v176", "v177", "v178", "v179", "l24", "v328", "v180", "v259", "v260", "v261", "v262", "l25", "v329", "v330", "v263", "v264", "v265", "v266", "r14", "v353", "v354", "v355", "v356", "v357", "v358", "r37", "v331", "v332", "v267", "v268", "v269", "v270", "g16", "g22", "g38", "v271", "v272", "v273", "v359", "v360", "v361", "l26", "v274", "v275", "v276", "v277", "v278", "v279", "l27", "v280", "v281", "v282", "v283", "v284", "v287", "r38", "v362", "v363", "v364", "v365", "v366", "v367", "w0", "v374", "w1", "v375", "w8", "v376", "w9", "v377", "v378", "v379", "v380", "w10", "w14", "w15", "w24", "v368", "v369", "v370", "v371", "v372", "v373", "s0", "s1", "o0", "o1", "o2", "o3", "o4", "o5", "o6", "o7", "r126", "s8", "o32", "c0", "m450"] },
 { score: 600, title: "Chặng 600 — Giao tiếp công việc", steps: ["p1", "p6", "p7", "p9", "v2", "v3", "v10", "l3", "g2", "v11", "r2", "v17", "v25", "v26", "l4", "v41", "v42", "g4", "v43", "v44", "r3", "r39", "v61", "v62", "l13", "v63", "v64", "v65", "g5", "v66", "v67", "v68", "l14", "l40", "v91", "r4", "v92", "v93", "g9", "v94", "v95", "v96", "l28", "v97", "v98", "v121", "g13", "v122", "r15", "r40", "v123", "v124", "v125", "l29", "v126", "v127", "v128", "g15", "v151", "v152", "l30", "v153", "v154", "r16", "r41", "v155", "v156", "g18", "v157", "v158", "l31", "v181", "v182", "v183", "r17", "r42", "v184", "v185", "g21", "g23", "g24", "g25", "g26", "g27", "v186", "v187", "g29", "g32", "g33", "g34", "g36", "g39", "l32", "v188", "v288", "v285", "v286", "v289", "w2", "w3", "w11", "w12", "w16", "w17", "w18", "w25", "s2", "s3", "o8", "o9", "o10", "o11", "o12", "o13", "o14", "o15", "r127", "s9", "o33", "c1", "m600"] },
 { score: 750, title: "Chặng 750 — Làm việc độc lập", steps: ["p2", "p10", "v4", "v5", "v12", "r5", "l5", "v13", "v18", "g10", "v27", "v28", "v45", "v46", "r6", "v69", "v70", "l6", "v71", "v72", "v73", "v74", "g7", "v99", "v100", "v101", "r7", "v102", "v103", "l7", "v104", "v129", "v130", "v131", "r18", "v132", "v133", "v134", "l15", "v159", "v160", "v161", "g8", "v162", "v163", "v164", "r19", "v189", "v190", "v191", "l16", "v192", "v193", "v194", "v199", "r20", "v200", "v201", "v202", "l17", "v203", "v204", "g14", "v205", "v206", "v207", "r24", "v208", "v209", "v210", "v211", "l33", "v212", "v229", "v230", "r26", "v231", "v232", "v233", "g19", "v234", "v235", "v236", "l34", "v237", "v238", "r27", "v239", "v240", "v241", "v242", "v243", "l35", "v244", "v245", "r29", "v246", "v247", "v248", "g20", "g28", "g30", "g35", "g37", "v249", "v250", "v251", "v252", "l36", "v253", "v254", "r30", "v255", "v256", "v257", "v258", "w4", "w5", "w19", "w20", "w21", "w26", "s4", "s5", "o16", "o17", "o18", "o19", "o20", "o21", "o22", "o23", "r128", "r120", "r121", "r122", "s10", "o34", "c2", "m750"] },
 { score: 900, title: "Chặng 900 — Thành thạo và thi thử", steps: ["p3", "p11", "v6", "v7", "v14", "r8", "l8", "v15", "g11", "v29", "r9", "v30", "v47", "v48", "l9", "l41", "v75", "r10", "v76", "v77", "v78", "r11", "v105", "v106", "l18", "v107", "v108", "r21", "v135", "v136", "v137", "r22", "v138", "v165", "l19", "l42", "v166", "v167", "r23", "v168", "v195", "g17", "g31", "v196", "v197", "r25", "v198", "l37", "v213", "v214", "v215", "r28", "v216", "v217", "l38", "l43", "v218", "v219", "r31", "v220", "v221", "v222", "r32", "v223", "v224", "l39", "v225", "v226", "r33", "v227", "v228", "w6", "w7", "w13", "w22", "w23", "w27", "s6", "s7", "o24", "o25", "o26", "o27", "o28", "o29", "o30", "o31", "r129", "r123", "r124", "r125", "s11", "o35", "c3", "m0"] }
@@ -113026,7 +113026,8 @@ var ZH_VOCAB_EXPAND = [
   {"han":"复印","pinyin":"fùyìn","vi":"photocopy","col":"复印文件","ex":"请帮我复印三份这份文件，下午要用。","exv":"Xin hãy giúp tôi photocopy ba bản tài liệu này, chiều nay cần dùng.","use":"复印 làm động từ, sau nó là tài liệu được sao chụp; cũng có thể nói 复印机 (máy photocopy).","err":"Đừng nhầm 复印 (photocopy) với 打印 (in): 复印 là sao chụp từ bản có sẵn, 打印 là in ra từ máy tính.","gfl":3},
   {"han":"手续","pinyin":"shǒuxù","vi":"thủ tục","col":"办手续","ex":"出国留学要办很多手续，要提前准备。","exv":"Đi du học nước ngoài phải làm nhiều thủ tục, cần chuẩn bị trước.","use":"手续 là danh từ chỉ các bước giấy tờ phải làm; thường dùng với 办、办理.","err":"Đừng nhầm 手续 (thủ tục) với 手术 (phẫu thuật): 手续 là giấy tờ, 手术 là mổ chữa bệnh.","gfl":3},
   {"han":"文件","pinyin":"wénjiàn","vi":"tài liệu, văn kiện","col":"一份文件","ex":"请把这份文件交给经理，他现在就要看。","exv":"Xin hãy đưa tài liệu này cho giám đốc, anh ấy cần xem ngay.","use":"文件 là danh từ chỉ văn bản, tài liệu chính thức; lượng từ là 份.","err":"Đừng nhầm 文件 (tài liệu) với 文章 (bài viết): 文件 là văn bản hành chính, 文章 là bài văn, bài báo.","gfl":3},
-  {"han":"证件","pinyin":"zhèngjiàn","vi":"giấy tờ","col":"带好证件","ex":"出门办事，别忘了带好身份证件。","exv":"Ra ngoài làm việc, đừng quên mang theo giấy tờ tùy thân.","use":"证件 là danh từ chỉ giấy tờ chứng minh thân phận; thường dùng với 带、检查.","err":"Đừng nhầm 证件 (giấy tờ) với 证据 (bằng chứng): 证件 là giấy tờ tùy thân, 证据 là chứng cứ chứng minh sự thật.","gfl":3}
+  {"han":"证件","pinyin":"zhèngjiàn","vi":"giấy tờ","col":"带好证件","ex":"出门办事，别忘了带好身份证件。","exv":"Ra ngoài làm việc, đừng quên mang theo giấy tờ tùy thân.","use":"证件 là danh từ chỉ giấy tờ chứng minh thân phận; thường dùng với 带、检查.","err":"Đừng nhầm 证件 (giấy tờ) với 证据 (bằng chứng): 证件 là giấy tờ tùy thân, 证据 là chứng cứ chứng minh sự thật.","gfl":3},
+  { "han": "迟到", "pinyin": "chídào", "vi": "đi muộn", "col": "上班迟到", "ex": "今天上班迟到了。", "exv": "Hôm nay đi làm muộn." }
   ] },
 { topic: "HSK4 — Môi trường và xã hội", hsk: "HSK4", hskNote: "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
   cards: [
@@ -125272,7 +125273,8 @@ var ZH_VOCAB_EXPAND5 = [
       { "han": "暑假", "pinyin": "shǔjià", "vi": "nghỉ hè", "col": "暑假旅行", "ex": "暑假我想旅行。", "exv": "Nghỉ hè tôi muốn đi du lịch." },
       { "han": "校服", "pinyin": "xiàofú", "vi": "đồng phục học sinh", "col": "穿校服", "ex": "学生穿校服。", "exv": "Học sinh mặc đồng phục." },
       { "han": "学生食堂", "pinyin": "xuéshēng shítáng", "vi": "nhà ăn sinh viên", "col": "学生食堂", "ex": "中午在学生食堂吃饭。", "exv": "Buổi trưa ăn cơm ở nhà ăn sinh viên." },
-      { "han": "运动场", "pinyin": "yùndòngchǎng", "vi": "sân thể thao", "col": "学校运动场", "ex": "下午在运动场跑步。", "exv": "Buổi chiều chạy bộ ở sân thể thao." }
+      { "han": "运动场", "pinyin": "yùndòngchǎng", "vi": "sân thể thao", "col": "学校运动场", "ex": "下午在运动场跑步。", "exv": "Buổi chiều chạy bộ ở sân thể thao." },
+      {"han":"迟到","pinyin":"chídào","vi":"đến muộn","col":"上课迟到","ex":"今天早上堵车，他上课迟到了十分钟。","exv":"Sáng nay tắc đường, anh ấy đến lớp muộn mười phút.","use":"迟到 là động từ: 上课迟到、开会迟到; nói 不要迟到, đối lập với 准时 (đúng giờ).","err":"迟到 là đến muộn; đừng nhầm với 晚点 (chuyến tàu/máy bay đến muộn) hay 缺席 (vắng mặt hẳn).","gfl":4}
     ]
   },
   {
@@ -137149,7 +137151,6 @@ var ZH_VOCAB_EXPAND9 = [
       { "han": "升职", "pinyin": "shēngzhí", "vi": "thăng chức", "col": "升职机会", "ex": "升职加薪是好事。", "exv": "Thăng chức tăng lương là điều tốt." },
       { "han": "合作", "pinyin": "hézuò", "vi": "hợp tác", "col": "愉快合作", "ex": "我们愉快合作。", "exv": "Chúng ta hợp tác vui vẻ." },
       { "han": "工作", "pinyin": "gōngzuò", "vi": "công việc", "col": "工作机会", "ex": "他在找一份新工作。", "exv": "Anh ấy đang tìm việc." },
-      { "han": "迟到", "pinyin": "chídào", "vi": "đi muộn", "col": "上班迟到", "ex": "今天上班迟到了。", "exv": "Hôm nay đi làm muộn." },
       { "han": "开会", "pinyin": "kāihuì", "vi": "họp", "col": "开会讨论", "ex": "大家开会讨论问题。", "exv": "Mọi người họp thảo luận vấn đề." },
       { "han": "出差", "pinyin": "chūchāi", "vi": "công tác", "col": "经常出差", "ex": "经理经常出差。", "exv": "Giám đốc thường xuyên công tác." },
       { "han": "办公室", "pinyin": "bàngōngshì", "vi": "văn phòng", "col": "办公室工作", "ex": "她在办公室工作。", "exv": "Cô ấy làm việc ở văn phòng." },
@@ -139259,7 +139260,6 @@ var ZH_VOCAB_EXPAND11 = [
   {"han":"课文","pinyin":"kèwén","vi":"bài khóa","col":"读课文","ex":"老师让我们先读课文，再回答问题。","exv":"Cô giáo bảo chúng tôi đọc bài khóa trước, rồi trả lời câu hỏi.","use":"课文 là bài đọc trong sách giáo khoa; nói 读课文、背课文 (học thuộc bài khóa).","err":"课文 là bài trong sách; đừng nhầm với 课本 (cả quyển sách giáo khoa) hay 课程 (môn học/khóa học).","gfl":1},
   {"han":"上课","pinyin":"shàngkè","vi":"vào học, lên lớp","col":"上课时间","ex":"我们早上八点上课，不要迟到。","exv":"Chúng tôi tám giờ sáng vào học, đừng đến muộn.","use":"上课 là động từ ly hợp: 上课了、去上课、上课时间; tân ngữ thời gian đứng giữa: 上两个小时的课.","err":"上课 là vào lớp học; đừng nhầm với 上学 (đi học, đến trường nói chung) hay 学习 (học tập nói chung).","gfl":1},
   {"han":"下课","pinyin":"xiàkè","vi":"tan học, hết giờ học","col":"下课了","ex":"下课了，同学们都去食堂吃饭。","exv":"Tan học rồi, các bạn đều đến nhà ăn ăn cơm.","use":"下课 là động từ ly hợp: 下课了、等下课; đối lập với 上课.","err":"下课 là hết tiết học; đừng nhầm với 放学 (tan trường, hết buổi học cả ngày) hay 下班 (tan làm).","gfl":1},
-  {"han":"迟到","pinyin":"chídào","vi":"đến muộn","col":"上课迟到","ex":"今天早上堵车，他上课迟到了十分钟。","exv":"Sáng nay tắc đường, anh ấy đến lớp muộn mười phút.","use":"迟到 là động từ: 上课迟到、开会迟到; nói 不要迟到, đối lập với 准时 (đúng giờ).","err":"迟到 là đến muộn; đừng nhầm với 晚点 (chuyến tàu/máy bay đến muộn) hay 缺席 (vắng mặt hẳn).","gfl":4},
   {"han":"抄写","pinyin":"chāoxiě","vi":"chép lại","col":"抄写生词","ex":"老师让大家抄写生词，每个写三遍。","exv":"Cô giáo bảo mọi người chép từ mới, mỗi từ viết ba lần.","use":"抄写 là chép lại y nguyên chữ đã có; nói 抄写生词、抄写课文.","err":"抄写 là chép lại theo mẫu; đừng nhầm với 写 (viết tự do) hay 默写 (viết theo trí nhớ, không nhìn mẫu).","gfl":4},
   {"han":"操场","pinyin":"cāochǎng","vi":"sân tập; sân trường","col":"在操场上","ex":"下课后，同学们都在操场上踢足球。","exv":"Sau giờ học, các bạn học sinh đều đá bóng trên sân trường.","use":"操场 là danh từ chỉ sân tập thể dục trong trường học; thường dùng với 在操场上 (trên sân trường).","err":"Đừng nhầm 操场 (sân tập trong trường) với 运动场 (sân vận động lớn); 操场 nhỏ hơn, thường là sân của trường học.","gfl":4},
   {"han":"尺子","pinyin":"chǐzi","vi":"thước kẻ","col":"一把尺子","ex":"画直线的时候，别忘了用尺子。","exv":"Khi vẽ đường thẳng, đừng quên dùng thước kẻ.","use":"尺子 là danh từ chỉ thước kẻ; lượng từ thường dùng là 一把尺子.","err":"Đừng nhầm 尺子 (thước kẻ, đo độ dài) với 尺寸 (kích thước, số đo) trong 衣服的尺寸 (số đo quần áo); 尺子 là dụng cụ, 尺寸 là con số đo được.","gfl":4},
@@ -196342,7 +196342,8 @@ ZH_WRITE.push.apply(ZH_WRITE, ZH_WRITE_EXPAND_E2);
 (function () {
   function interleaveStage450(st) {
     // SUA 02/12 v273: 298 -> 301 (chặng 450 thêm w14,w15,w24).
-    if (!st || !st.steps || st.steps.length !== 301) return;
+    // SUA 04/12 v280: 301 -> 304 (chặng 450 thêm v378,v379,v380 — 3 bộ số đếm TOEIC).
+    if (!st || !st.steps || st.steps.length !== 304) return;
     var ids = st.steps;
     var HEAD = ["p0", "p4", "p5"];
     var TAIL = ["r126", "r62", "s8", "o32", "c0", "m450"];
@@ -199715,7 +199716,9 @@ ZH_WRITE.push(
     {"han":"午饭","pinyin":"wǔfàn","vi":"bữa trưa","col":"吃午饭","ex":"我们一起吃午饭。","exv":"Chúng ta cùng ăn trưa.","use":"Danh từ chỉ bữa ăn buổi trưa, thường đi với 吃： “吃午饭”。","err":"午饭 là bữa trưa (buổi trưa), không phải bữa tối — bữa tối là 晚饭。"},
     {"han":"杯子","pinyin":"bēizi","vi":"cái cốc, cái ly","col":"一个杯子","ex":"这是我的杯子。","exv":"Đây là cái cốc của tôi.","use":"Danh từ chỉ đồ vật; lượng từ thường là 个： “一个杯子”。","err":"子 ở đây đọc nhẹ (zi không dấu) — “杯子” đọc bēizi, đừng đọc bēizǐ (thanh 3)."},
     {"han":"面条儿","pinyin":"miàntiáor","vi":"mì sợi","col":"吃面条儿","ex":"我喜欢吃面条儿。","exv":"Tôi thích ăn mì sợi.","use":"Danh từ chỉ món mì; 儿 là âm nhi hóa gắn vào 条 (tiáor).","err":"面条儿 đọc miàntiáor — 儿 không đọc thành âm tiết riêng “ér”, mà gắn vào 条 thành “tiáor”。"},
-  {"han":"房子","pinyin":"fángzi","vi":"ngôi nhà","col":"一座房子，大房子","ex":"这座房子很大。","exv":"Ngôi nhà này rất to.","use":"房子 là danh từ, chỉ ngôi nhà. Lượng từ thường dùng là 座：一座房子。","err":"房子 là cả ngôi nhà, không phải một căn phòng (房间); đừng nhầm hai từ này.","gfl":1}
+  {"han":"房子","pinyin":"fángzi","vi":"ngôi nhà","col":"一座房子，大房子","ex":"这座房子很大。","exv":"Ngôi nhà này rất to.","use":"房子 là danh từ, chỉ ngôi nhà. Lượng từ thường dùng là 座：一座房子。","err":"房子 là cả ngôi nhà, không phải một căn phòng (房间); đừng nhầm hai từ này.","gfl":1},
+    {"han":"美国","pinyin":"Měiguó","vi":"nước Mỹ","col":"在美国","ex":"他在美国工作。","exv":"Anh ấy làm việc ở Mỹ.","use":"Danh từ chỉ tên nước; nói 在美国 (ở Mỹ), 去美国 (đi Mỹ), 来自美国 (đến từ Mỹ). (Nguồn: danh sách từ vựng HSK 2.0 cấp 1.)","err":"美国 là tên nước (nước Mỹ); người Mỹ nói 美国人, không nói 美国 — nói '他是美国人' (anh ấy là người Mỹ), không nói '他是美国'.","gfl":0},
+    {"han":"美国人","pinyin":"Měiguórén","vi":"người Mỹ","col":"一个美国人","ex":"她是一个美国人。","exv":"Cô ấy là một người Mỹ.","use":"Danh từ chỉ người; lượng từ 个：一个美国人；nói 他是美国人 (anh ấy là người Mỹ). (Nguồn: danh sách từ vựng HSK 2.0 cấp 1.)","err":"美国人 là người Mỹ; đừng nhầm với 美国 (nước Mỹ) hay 美国话 (cách nói sai — tiếng Anh của người Mỹ nói 美式英语).","gfl":0}
    ]
   },
   {
@@ -206922,6 +206925,221 @@ var IELTS_VOCAB_EXPAND_C2 = [
   ] }
 ];
 CONTENT.vocab.push.apply(CONTENT.vocab, IELTS_VOCAB_EXPAND_C2);
+// ---------- v280 (04/12/2026): bo bo sung so dem IELTS (P1 §6.3) ----------
+// 20 the: 26–29, 70/80/90, thousand, so thu tu 11–20 + thirtieth, "one thousand".
+// hundred + first da co o bo idx 25 nen khong them trung; khong them vao bo "So dem 1–20"
+// (test_v213 khoa 6 bo Band 0 moi dung 30 the/bo) — them bo moi o cuoi kho thay the.
+// The tu soan moi bang tieng Viet, IPA en-GB. ----------
+var IELTS_VOCAB_V280 = [
+  {
+    topic: "Số đếm bổ sung",
+    theme: "Số đếm bổ sung - More numbers",
+    band: "Band 2,0",
+    cards: [
+      {
+        "w": "twenty-six",
+        "ipa": "/ˈtwenti sɪks/",
+        "vi": "hai mươi sáu; số 26",
+        "col": "twenty-six students",
+        "ex": "Twenty-six students joined the class.",
+        "exv": "Hai mươi sáu học viên đã tham gia lớp học.",
+        "use": "Dùng khi đếm 26; ghép twenty + six, có dấu gạch nối.",
+        "err": "Twenty-six viết có dấu gạch nối; đừng viết 'twenty six' rời nhau."
+      },
+      {
+        "w": "twenty-seven",
+        "ipa": "/ˈtwenti ˈsevn/",
+        "vi": "hai mươi bảy; số 27",
+        "col": "twenty-seven pages",
+        "ex": "The book has twenty-seven pages.",
+        "exv": "Cuốn sách có hai mươi bảy trang.",
+        "use": "Dùng khi đếm 27; ghép twenty + seven, có dấu gạch nối.",
+        "err": "Nhớ dấu gạch nối ở twenty-seven; đừng viết rời."
+      },
+      {
+        "w": "twenty-eight",
+        "ipa": "/ˈtwenti eɪt/",
+        "vi": "hai mươi tám; số 28",
+        "col": "twenty-eight days",
+        "ex": "February has twenty-eight days in most years.",
+        "exv": "Tháng Hai có hai mươi tám ngày trong hầu hết các năm.",
+        "use": "Dùng khi đếm 28; ghép twenty + eight, có dấu gạch nối.",
+        "err": "Nhớ dấu gạch nối ở twenty-eight; đừng viết rời."
+      },
+      {
+        "w": "twenty-nine",
+        "ipa": "/ˈtwenti naɪn/",
+        "vi": "hai mươi chín; số 29",
+        "col": "twenty-nine dollars",
+        "ex": "The ticket costs twenty-nine dollars.",
+        "exv": "Vé có giá hai mươi chín đô la.",
+        "use": "Dùng khi đếm 29; ghép twenty + nine, có dấu gạch nối.",
+        "err": "Nhớ dấu gạch nối ở twenty-nine; đừng viết rời."
+      },
+      {
+        "w": "seventy",
+        "ipa": "/ˈsevnti/",
+        "vi": "bảy mươi; số 70",
+        "col": "seventy people",
+        "ex": "Seventy people work in this building.",
+        "exv": "Bảy mươi người làm việc trong tòa nhà này.",
+        "use": "Dùng khi đếm 70; hay gặp khi nói số người, số tuổi.",
+        "err": "Seventy nhấn âm đầu; đừng nhầm với seventeen /ˌsevənˈtiːn/ nhấn âm cuối."
+      },
+      {
+        "w": "eighty",
+        "ipa": "/ˈeɪti/",
+        "vi": "tám mươi; số 80",
+        "col": "eighty years old",
+        "ex": "My grandmother is eighty years old.",
+        "exv": "Bà tôi tám mươi tuổi.",
+        "use": "Dùng khi đếm 80; hay gặp khi nói tuổi, phần trăm.",
+        "err": "Eighty nhấn âm đầu; đừng nhầm với eighteen /ˌeɪˈtiːn/ nhấn âm cuối."
+      },
+      {
+        "w": "ninety",
+        "ipa": "/ˈnaɪnti/",
+        "vi": "chín mươi; số 90",
+        "col": "ninety percent",
+        "ex": "Ninety percent of the students passed.",
+        "exv": "Chín mươi phần trăm học viên đã đỗ.",
+        "use": "Dùng khi đếm 90; hay gặp khi nói tỉ lệ phần trăm.",
+        "err": "Ninety nhấn âm đầu; đừng nhầm với nineteen /ˌnaɪnˈtiːn/ nhấn âm cuối."
+      },
+      {
+        "w": "thousand",
+        "ipa": "/ˈθaʊznd/",
+        "vi": "một nghìn; hàng nghìn",
+        "col": "one thousand people",
+        "ex": "One thousand people live in this village.",
+        "exv": "Một nghìn người sống trong ngôi làng này.",
+        "use": "Dùng sau số đếm để nói hàng nghìn: one thousand (= 1.000), two thousand (= 2.000).",
+        "err": "Sau số đếm không thêm 's': nói 'three thousand', không nói 'three thousands'."
+      },
+      {
+        "w": "eleventh",
+        "ipa": "/ɪˈlevnθ/",
+        "vi": "thứ mười một",
+        "col": "the eleventh floor",
+        "ex": "Her room is on the eleventh floor.",
+        "exv": "Phòng của cô ấy ở tầng mười một.",
+        "use": "Dùng khi nói thứ tự từ 11 trở lên: the eleventh + danh từ.",
+        "err": "Eleventh đọc /ɪˈlevnθ/ — thêm /θ/ cuối sau -teen, đừng đọc như eleven."
+      },
+      {
+        "w": "twelfth",
+        "ipa": "/twelfθ/",
+        "vi": "thứ mười hai",
+        "col": "the twelfth of June",
+        "ex": "My birthday is on the twelfth of June.",
+        "exv": "Sinh nhật tôi vào ngày 12 tháng 6.",
+        "use": "Dùng khi nói thứ tự và ngày tháng: the twelfth of June.",
+        "err": "Twelfth đọc /twelfθ/ — âm /v/ thành /f/ trước /θ/, đừng đọc 'tu-en'."
+      },
+      {
+        "w": "thirteenth",
+        "ipa": "/ˌθɜːˈtiːnθ/",
+        "vi": "thứ mười ba",
+        "col": "the thirteenth day",
+        "ex": "Today is the thirteenth day of our holiday.",
+        "exv": "Hôm nay là ngày thứ mười ba của kỳ nghỉ.",
+        "use": "Dùng khi nói thứ tự: the thirteenth + danh từ.",
+        "err": "Thirteenth nhấn âm /ˈtiːn/ rồi thêm /θ/ cuối; đừng nhầm với thirtieth /ˈθɜːtiəθ/."
+      },
+      {
+        "w": "fourteenth",
+        "ipa": "/ˌfɔːˈtiːnθ/",
+        "vi": "thứ mười bốn",
+        "col": "the fourteenth of February",
+        "ex": "Valentine's Day is on the fourteenth of February.",
+        "exv": "Ngày lễ Tình nhân là ngày 14 tháng 2.",
+        "use": "Dùng khi nói thứ tự và ngày tháng: the fourteenth of February.",
+        "err": "Fourteenth nhấn âm /ˈtiːn/ rồi thêm /θ/ cuối; đừng nhầm với fortieth /ˈfɔːtiəθ/."
+      },
+      {
+        "w": "fifteenth",
+        "ipa": "/ˌfɪfˈtiːnθ/",
+        "vi": "thứ mười lăm",
+        "col": "the fifteenth floor",
+        "ex": "The library is on the fifteenth floor.",
+        "exv": "Thư viện ở tầng mười lăm.",
+        "use": "Dùng khi nói thứ tự: the fifteenth + danh từ.",
+        "err": "Fifteenth nhấn âm /ˈtiːn/ rồi thêm /θ/ cuối; đừng nhầm với fiftieth /ˈfɪftiəθ/."
+      },
+      {
+        "w": "sixteenth",
+        "ipa": "/ˌsɪksˈtiːnθ/",
+        "vi": "thứ mười sáu",
+        "col": "the sixteenth century",
+        "ex": "The castle was built in the sixteenth century.",
+        "exv": "Lâu đài được xây vào thế kỷ mười sáu.",
+        "use": "Dùng khi nói thứ tự: the sixteenth + danh từ.",
+        "err": "Sixteenth nhấn âm /ˈtiːn/ rồi thêm /θ/ cuối; đừng nhầm với sixtieth /ˈsɪkstiəθ/."
+      },
+      {
+        "w": "seventeenth",
+        "ipa": "/ˌsevənˈtiːnθ/",
+        "vi": "thứ mười bảy",
+        "col": "the seventeenth of March",
+        "ex": "The course starts on the seventeenth of March.",
+        "exv": "Khóa học bắt đầu vào ngày 17 tháng 3.",
+        "use": "Dùng khi nói thứ tự và ngày tháng: the seventeenth of March.",
+        "err": "Seventeenth nhấn âm /ˈtiːn/ rồi thêm /θ/ cuối; đừng nhầm với seventieth /ˈsevntiəθ/."
+      },
+      {
+        "w": "eighteenth",
+        "ipa": "/ˌeɪˈtiːnθ/",
+        "vi": "thứ mười tám",
+        "col": "the eighteenth birthday",
+        "ex": "She celebrated her eighteenth birthday yesterday.",
+        "exv": "Hôm qua cô ấy đã mừng sinh nhật thứ mười tám.",
+        "use": "Dùng khi nói thứ tự: the eighteenth + danh từ; hay gặp khi nói sinh nhật 18 tuổi.",
+        "err": "Eighteenth nhấn âm /ˈtiːn/ rồi thêm /θ/ cuối; đừng nhầm với eightieth /ˈeɪtiəθ/."
+      },
+      {
+        "w": "nineteenth",
+        "ipa": "/ˌnaɪnˈtiːnθ/",
+        "vi": "thứ mười chín",
+        "col": "the nineteenth century",
+        "ex": "The house was built in the nineteenth century.",
+        "exv": "Ngôi nhà được xây vào thế kỷ mười chín.",
+        "use": "Dùng khi nói thứ tự: the nineteenth + danh từ.",
+        "err": "Nineteenth nhấn âm /ˈtiːn/ rồi thêm /θ/ cuối; đừng nhầm với ninetieth /ˈnaɪntiəθ/."
+      },
+      {
+        "w": "twentieth",
+        "ipa": "/ˈtwentiəθ/",
+        "vi": "thứ hai mươi",
+        "col": "the twentieth century",
+        "ex": "The museum opened in the twentieth century.",
+        "exv": "Bảo tàng mở cửa vào thế kỷ hai mươi.",
+        "use": "Dùng khi nói thứ tự tròn chục: the twentieth + danh từ.",
+        "err": "Twentieth đọc /ˈtwentiəθ/ — twenty đổi 'y' thành 'ie' rồi thêm -th."
+      },
+      {
+        "w": "thirtieth",
+        "ipa": "/ˈθɜːtiəθ/",
+        "vi": "thứ ba mươi",
+        "col": "the thirtieth of April",
+        "ex": "The school year ends on the thirtieth of April.",
+        "exv": "Năm học kết thúc vào ngày 30 tháng 4.",
+        "use": "Dùng khi nói thứ tự và ngày tháng: the thirtieth of April.",
+        "err": "Thirtieth nhấn âm đầu; đừng nhầm với thirteenth /ˌθɜːˈtiːnθ/ nhấn âm cuối."
+      },
+      {
+        "w": "one thousand",
+        "ipa": "/wʌn ˈθaʊznd/",
+        "vi": "một nghìn",
+        "col": "one thousand dollars",
+        "ex": "The bike costs one thousand dollars.",
+        "exv": "Chiếc xe đạp có giá một nghìn đô la.",
+        "use": "Dùng khi nói số tròn nghìn: one thousand (= 1.000); dạng đầy đủ của thousand khi đứng một mình.",
+        "err": "One thousand = 1.000, không phải 100.000; đừng nhầm với one hundred thousand (= 100.000)."
+      }
+    ]
+  }
+];
+CONTENT.vocab.push.apply(CONTENT.vocab, IELTS_VOCAB_V280);
 
 // ---------- v225: 12 muc ngu phap EN C2 (Band 8,5) — tu thiet ke theo mo ta EGP/CEFR Companion muc C2, doi chieu 149 muc cu (khong trung); can doi chieu giao trinh ----------
 var IELTS_GRAMMAR_EXPAND_C2 = [
@@ -207013,6 +207231,69 @@ var TC_VOCAB_EXPAND_V236 = [{"topic":"ETS/IIBC: Tài liệu & giấy tờ văn p
 ] }
 ];
 TC_VOCAB.push.apply(TC_VOCAB, TC_VOCAB_EXPAND_V236);
+// ---------- v280 (04/12/2026): 3 bo tu vung so dem TOEIC (P1 §6.3 — TC 0 the so dem).
+// Tu soan moi bang tieng Viet, IPA en-GB; khong trung headword TC cu (chi co double/billion/once le).
+// Chen vao chang 450 qua buoc v378/v379/v380 (xem TC_STAGES). ----------
+var TC_VOCAB_EXPAND_V280 = [
+{ topic: "Số đếm TOEIC — Số thường 1–20", cards: [
+{ w: "one", ipa: "/wʌn/", vi: "một; số một", col: "one ticket", ex: "I need one ticket to Hanoi.", exv: "Tôi cần một vé đi Hà Nội.", use: "Dùng khi đếm số lượng là 1; one + danh từ số ít.", err: "One đọc /wʌn/ — chữ 'o' đọc như 'o' ngắn, đừng đọc 'ôn'." },
+{ w: "two", ipa: "/tuː/", vi: "hai; số hai", col: "two copies", ex: "Please print two copies of the report.", exv: "Xin in hai bản báo cáo.", use: "Dùng khi đếm số lượng là 2; two + danh từ số nhiều.", err: "Two đọc /tuː/ — chữ 'w' câm, đừng đọc 'tu-ô'." },
+{ w: "three", ipa: "/θriː/", vi: "ba; số ba", col: "three days", ex: "The delivery takes three days.", exv: "Giao hàng mất ba ngày.", use: "Dùng khi đếm số lượng là 3.", err: "Âm /θ/ đầu từ: đặt lưỡi giữa hai hàm răng, thổi nhẹ — đừng đọc thành /t/." },
+{ w: "four", ipa: "/fɔː(r)/", vi: "bốn; số bốn", col: "four people", ex: "Four people work in this office.", exv: "Bốn người làm việc trong văn phòng này.", use: "Dùng khi đếm số lượng là 4.", err: "Four đọc /fɔː/ — âm /r/ cuối chỉ đọc nhẹ ở giọng Mỹ, giọng Anh thường không đọc." },
+{ w: "five", ipa: "/faɪv/", vi: "năm; số năm", col: "five minutes", ex: "The meeting starts in five minutes.", exv: "Cuộc họp bắt đầu sau năm phút nữa.", use: "Dùng khi đếm số lượng là 5; hay gặp khi nói giờ, phút.", err: "Five đọc /faɪv/ — âm /v/ cuối rung, đừng đọc thành /f/." },
+{ w: "six", ipa: "/sɪks/", vi: "sáu; số sáu", col: "six boxes", ex: "We ordered six boxes of paper.", exv: "Chúng tôi đã đặt sáu thùng giấy.", use: "Dùng khi đếm số lượng là 6.", err: "Six đọc /sɪks/ — cụm /ks/ cuối đọc liền, đừng thêm âm /ə/." },
+{ w: "seven", ipa: "/ˈsevn/", vi: "bảy; số bảy", col: "seven o'clock", ex: "The shop opens at seven o'clock.", exv: "Cửa hàng mở cửa lúc bảy giờ.", use: "Dùng khi đếm số lượng là 7; hay gặp khi nói giờ.", err: "Seven đọc /ˈsevn/ — trọng âm ở âm tiết đầu, âm /ə/ giữa đọc nhẹ." },
+{ w: "eight", ipa: "/eɪt/", vi: "tám; số tám", col: "eight hours", ex: "We work eight hours a day.", exv: "Chúng tôi làm việc tám giờ một ngày.", use: "Dùng khi đếm số lượng là 8; hay gặp khi nói giờ làm việc.", err: "Eight đọc /eɪt/ — chữ 'gh' câm, đừng đọc 'ếch-tờ'." },
+{ w: "nine", ipa: "/naɪn/", vi: "chín; số chín", col: "nine months", ex: "The project lasts nine months.", exv: "Dự án kéo dài chín tháng.", use: "Dùng khi đếm số lượng là 9.", err: "Nine đọc /naɪn/ — âm /aɪ/ đọc như 'ai', đừng đọc 'nin'." },
+{ w: "ten", ipa: "/ten/", vi: "mười; số mười", col: "ten dollars", ex: "The ticket costs ten dollars.", exv: "Vé có giá mười đô la.", use: "Dùng khi đếm số lượng là 10; hay gặp khi nói tiền.", err: "Ten đọc /ten/ — âm /e/ ngắn, đừng đọc 'ten' thành 'tên'." },
+{ w: "eleven", ipa: "/ɪˈlevn/", vi: "mười một; số 11", col: "eleven people", ex: "Eleven people joined the training course.", exv: "Mười một người đã tham gia khóa đào tạo.", use: "Dùng khi đếm số lượng là 11.", err: "Eleven đọc /ɪˈlevn/ — trọng âm ở âm tiết thứ hai, đừng đọc 'ê-lê-ven' đều nhau." },
+{ w: "twelve", ipa: "/twelv/", vi: "mười hai; số 12", col: "twelve months", ex: "The contract lasts twelve months.", exv: "Hợp đồng kéo dài mười hai tháng.", use: "Dùng khi đếm số lượng là 12; hay gặp khi nói thời hạn hợp đồng.", err: "Twelve đọc /twelv/ — chữ 'w' đọc nhẹ sau /t/, đừng đọc 'tu-oen'." },
+{ w: "thirteen", ipa: "/ˌθɜːˈtiːn/", vi: "mười ba; số 13", col: "thirteen floors", ex: "This building has thirteen floors.", exv: "Tòa nhà này có mười ba tầng.", use: "Dùng khi đếm số lượng là 13; trọng âm rơi vào -teen.", err: "Thirteen nhấn âm cuối /ˈtiːn/; đừng nhầm với thirty /ˈθɜːti/ nhấn âm đầu." },
+{ w: "fourteen", ipa: "/ˌfɔːˈtiːn/", vi: "mười bốn; số 14", col: "fourteen days", ex: "Please reply within fourteen days.", exv: "Xin trả lời trong vòng mười bốn ngày.", use: "Dùng khi đếm số lượng là 14; hay gặp trong thư công sở khi nói hạn trả lời.", err: "Fourteen nhấn âm cuối /ˈtiːn/; đừng nhầm với forty /ˈfɔːti/ nhấn âm đầu." },
+{ w: "fifteen", ipa: "/ˌfɪfˈtiːn/", vi: "mười lăm; số 15", col: "fifteen minutes", ex: "The break lasts fifteen minutes.", exv: "Giờ nghỉ kéo dài mười lăm phút.", use: "Dùng khi đếm số lượng là 15; hay gặp khi nói thời gian nghỉ.", err: "Fifteen nhấn âm cuối; đừng nhầm với fifty /ˈfɪfti/ nhấn âm đầu." },
+{ w: "sixteen", ipa: "/ˌsɪksˈtiːn/", vi: "mười sáu; số 16", col: "sixteen students", ex: "Sixteen students passed the test.", exv: "Mười sáu học viên đã đỗ bài kiểm tra.", use: "Dùng khi đếm số lượng là 16.", err: "Sixteen nhấn âm cuối /ˈtiːn/; đừng nhầm với sixty /ˈsɪksti/ nhấn âm đầu." },
+{ w: "seventeen", ipa: "/ˌsevənˈtiːn/", vi: "mười bảy; số 17", col: "seventeen pages", ex: "The report has seventeen pages.", exv: "Báo cáo có mười bảy trang.", use: "Dùng khi đếm số lượng là 17.", err: "Seventeen nhấn âm cuối; đừng nhầm với seventy /ˈsevnti/ nhấn âm đầu." },
+{ w: "eighteen", ipa: "/ˌeɪˈtiːn/", vi: "mười tám; số 18", col: "eighteen years old", ex: "You must be eighteen years old to apply.", exv: "Bạn phải đủ mười tám tuổi mới được nộp đơn.", use: "Dùng khi đếm số lượng là 18; hay gặp khi nói tuổi.", err: "Eighteen nhấn âm cuối; đừng nhầm với eighty /ˈeɪti/ nhấn âm đầu." },
+{ w: "nineteen", ipa: "/ˌnaɪnˈtiːn/", vi: "mười chín; số 19", col: "nineteen dollars", ex: "The book costs nineteen dollars.", exv: "Cuốn sách có giá mười chín đô la.", use: "Dùng khi đếm số lượng là 19.", err: "Nineteen nhấn âm cuối; đừng nhầm với ninety /ˈnaɪnti/ nhấn âm đầu." },
+{ w: "twenty", ipa: "/ˈtwenti/", vi: "hai mươi; số 20", col: "twenty people", ex: "Twenty people work in our department.", exv: "Hai mươi người làm việc trong phòng của chúng tôi.", use: "Dùng khi đếm số lượng là 20; là mốc để ghép số 21–29 (twenty-one, twenty-two...).", err: "Twenty đọc /ˈtwenti/ — âm /t/ giữa đọc nhẹ, đừng đọc 'tu-oen-ti' rời rạc." }
+] },
+{ topic: "Số đếm TOEIC — Hàng chục và số lớn", cards: [
+{ w: "thirty", ipa: "/ˈθɜːti/", vi: "ba mươi; số 30", col: "thirty days", ex: "Payment is due within thirty days.", exv: "Phải thanh toán trong vòng ba mươi ngày.", use: "Dùng khi đếm 30; hay gặp trong điều khoản thanh toán (net 30 days).", err: "Thirty nhấn âm đầu /ˈθɜː/; đừng nhầm với thirteen /ˌθɜːˈtiːn/ nhấn âm cuối." },
+{ w: "forty", ipa: "/ˈfɔːti/", vi: "bốn mươi; số 40", col: "forty hours", ex: "She works forty hours a week.", exv: "Cô ấy làm việc bốn mươi giờ một tuần.", use: "Dùng khi đếm 40; hay gặp khi nói giờ làm việc trong tuần.", err: "Forty nhấn âm đầu; đừng nhầm với fourteen /ˌfɔːˈtiːn/ nhấn âm cuối. Chú ý: forty viết không có 'u' (không phải 'fourty')." },
+{ w: "fifty", ipa: "/ˈfɪfti/", vi: "năm mươi; số 50", col: "fifty percent", ex: "Fifty percent of the staff work from home.", exv: "Năm mươi phần trăm nhân viên làm việc tại nhà.", use: "Dùng khi đếm 50; hay gặp khi nói tỉ lệ phần trăm.", err: "Fifty nhấn âm đầu; đừng nhầm với fifteen /ˌfɪfˈtiːn/ nhấn âm cuối." },
+{ w: "sixty", ipa: "/ˈsɪksti/", vi: "sáu mươi; số 60", col: "sixty minutes", ex: "The test lasts sixty minutes.", exv: "Bài kiểm tra kéo dài sáu mươi phút.", use: "Dùng khi đếm 60; hay gặp khi nói thời gian làm bài.", err: "Sixty nhấn âm đầu; đừng nhầm với sixteen /ˌsɪksˈtiːn/ nhấn âm cuối." },
+{ w: "seventy", ipa: "/ˈsevnti/", vi: "bảy mươi; số 70", col: "seventy people", ex: "Seventy people attended the meeting.", exv: "Bảy mươi người đã dự cuộc họp.", use: "Dùng khi đếm 70; hay gặp khi nói số người dự họp.", err: "Seventy nhấn âm đầu; đừng nhầm với seventeen /ˌsevənˈtiːn/ nhấn âm cuối." },
+{ w: "eighty", ipa: "/ˈeɪti/", vi: "tám mươi; số 80", col: "eighty dollars", ex: "The room costs eighty dollars a night.", exv: "Phòng có giá tám mươi đô la một đêm.", use: "Dùng khi đếm 80; hay gặp khi nói giá phòng, giá vé.", err: "Eighty nhấn âm đầu; đừng nhầm với eighteen /ˌeɪˈtiːn/ nhấn âm cuối." },
+{ w: "ninety", ipa: "/ˈnaɪnti/", vi: "chín mươi; số 90", col: "ninety days", ex: "The warranty lasts ninety days.", exv: "Bảo hành kéo dài chín mươi ngày.", use: "Dùng khi đếm 90; hay gặp khi nói thời hạn bảo hành.", err: "Ninety nhấn âm đầu; đừng nhầm với nineteen /ˌnaɪnˈtiːn/ nhấn âm cuối." },
+{ w: "hundred", ipa: "/ˈhʌndrəd/", vi: "một trăm; hàng trăm", col: "one hundred people", ex: "One hundred people work in this factory.", exv: "Một trăm người làm việc trong nhà máy này.", use: "Dùng sau số đếm để nói hàng trăm: one hundred (= 100), two hundred (= 200).", err: "Sau số đếm không thêm 's': nói 'two hundred', không nói 'two hundreds'." },
+{ w: "thousand", ipa: "/ˈθaʊznd/", vi: "một nghìn; hàng nghìn", col: "one thousand dollars", ex: "The computer costs one thousand dollars.", exv: "Chiếc máy tính có giá một nghìn đô la.", use: "Dùng sau số đếm để nói hàng nghìn: one thousand (= 1.000), five thousand (= 5.000).", err: "Sau số đếm không thêm 's': nói 'three thousand', không nói 'three thousands'." },
+{ w: "million", ipa: "/ˈmɪljən/", vi: "một triệu; hàng triệu", col: "one million dollars", ex: "The company earns one million dollars a year.", exv: "Công ty kiếm được một triệu đô la một năm.", use: "Dùng sau số đếm để nói hàng triệu: one million (= 1.000.000).", err: "Sau số đếm không thêm 's': nói 'two million', không nói 'two millions'." },
+{ w: "first", ipa: "/fɜːst/", vi: "thứ nhất; đầu tiên", col: "the first day", ex: "Today is my first day at work.", exv: "Hôm nay là ngày đầu tiên tôi đi làm.", use: "Dùng khi nói thứ tự: the first + danh từ (ngày đầu tiên, lần đầu tiên).", err: "First là số thứ tự (thứ nhất), khác one là số đếm (một) — đừng dùng lẫn." },
+{ w: "second", ipa: "/ˈsekənd/", vi: "thứ hai", col: "the second floor", ex: "My office is on the second floor.", exv: "Văn phòng của tôi ở tầng hai.", use: "Dùng khi nói thứ tự: the second + danh từ (tầng hai, lần thứ hai).", err: "Second là số thứ tự (thứ hai), khác two là số đếm (hai) — đừng dùng lẫn." },
+{ w: "third", ipa: "/θɜːd/", vi: "thứ ba", col: "the third week", ex: "This is the third week of the course.", exv: "Đây là tuần thứ ba của khóa học.", use: "Dùng khi nói thứ tự: the third + danh từ.", err: "Âm /θ/ đầu từ: đặt lưỡi giữa hai hàm răng, thổi nhẹ." },
+{ w: "fourth", ipa: "/fɔːθ/", vi: "thứ tư", col: "the fourth quarter", ex: "Sales rose in the fourth quarter.", exv: "Doanh số đã tăng trong quý tư.", use: "Dùng khi nói thứ tự: the fourth + danh từ; hay gặp khi nói quý trong năm.", err: "Âm cuối /θ/ không rung — chỉ thổi nhẹ qua kẽ răng." },
+{ w: "fifth", ipa: "/fɪfθ/", vi: "thứ năm", col: "the fifth of May", ex: "The meeting is on the fifth of May.", exv: "Cuộc họp diễn ra vào ngày 5 tháng 5.", use: "Dùng khi nói thứ tự và ngày tháng: the fifth of May (ngày 5 tháng 5).", err: "Fifth đọc /fɪfθ/ — âm /f/ rồi /θ/, đừng đọc 'phíp'." },
+{ w: "sixth", ipa: "/sɪksθ/", vi: "thứ sáu", col: "the sixth floor", ex: "The lift stops at the sixth floor.", exv: "Thang máy dừng ở tầng sáu.", use: "Dùng khi nói thứ tự: the sixth + danh từ.", err: "Sixth có hai âm cuối /ksθ/ liền nhau — đọc chậm, bật đủ cả ba âm." },
+{ w: "seventh", ipa: "/ˈsevnθ/", vi: "thứ bảy", col: "the seventh day", ex: "Sunday is the seventh day of the week.", exv: "Chủ nhật là ngày thứ bảy trong tuần.", use: "Dùng khi nói thứ tự: the seventh + danh từ.", err: "Seventh đọc /ˈsevnθ/ — âm /n/ rồi /θ/, đừng bỏ âm /θ/ cuối." },
+{ w: "eighth", ipa: "/eɪtθ/", vi: "thứ tám", col: "the eighth month", ex: "August is the eighth month of the year.", exv: "Tháng Tám là tháng thứ tám trong năm.", use: "Dùng khi nói thứ tự: the eighth + danh từ; hay gặp khi nói tháng.", err: "Eighth đọc /eɪtθ/ — chữ 'gh' câm, chỉ còn /t/ rồi /θ/." },
+{ w: "ninth", ipa: "/naɪnθ/", vi: "thứ chín", col: "the ninth floor", ex: "The canteen is on the ninth floor.", exv: "Nhà ăn ở tầng chín.", use: "Dùng khi nói thứ tự: the ninth + danh từ.", err: "Ninth đọc /naɪnθ/ — âm /n/ rồi /θ/, đừng đọc 'nain' thiếu âm cuối." },
+{ w: "tenth", ipa: "/tenθ/", vi: "thứ mười", col: "the tenth of June", ex: "The report is due on the tenth of June.", exv: "Báo cáo phải nộp vào ngày 10 tháng 6.", use: "Dùng khi nói thứ tự và ngày tháng: the tenth of June (ngày 10 tháng 6).", err: "Tenth đọc /tenθ/ — thêm âm /θ/ cuối, đừng đọc như ten." }
+] },
+{ topic: "Số đếm TOEIC — Số thứ tự 11+ và cách nói số hay gặp", cards: [
+{ w: "eleventh", ipa: "/ɪˈlevnθ/", vi: "thứ mười một", col: "the eleventh floor", ex: "The meeting room is on the eleventh floor.", exv: "Phòng họp ở tầng mười một.", use: "Dùng khi nói thứ tự từ 11 trở lên: the eleventh + danh từ.", err: "Eleventh đọc /ɪˈlevnθ/ — thêm /θ/ cuối sau -teen, đừng đọc như eleven." },
+{ w: "twelfth", ipa: "/twelfθ/", vi: "thứ mười hai", col: "the twelfth of December", ex: "The deadline is the twelfth of December.", exv: "Hạn chót là ngày 12 tháng 12.", use: "Dùng khi nói thứ tự và ngày tháng: the twelfth of December.", err: "Twelfth đọc /twelfθ/ — âm /v/ thành /f/ trước /θ/, đừng đọc 'tu-en'." },
+{ w: "thirteenth", ipa: "/ˌθɜːˈtiːnθ/", vi: "thứ mười ba", col: "the thirteenth day", ex: "Today is the thirteenth day of the trip.", exv: "Hôm nay là ngày thứ mười ba của chuyến đi.", use: "Dùng khi nói thứ tự: the thirteenth + danh từ.", err: "Thirteenth nhấn âm /ˈtiːn/ rồi thêm /θ/ cuối; đừng nhầm với thirtieth /ˈθɜːtiəθ/." },
+{ w: "twentieth", ipa: "/ˈtwentiəθ/", vi: "thứ hai mươi", col: "the twentieth century", ex: "The company was founded in the twentieth century.", exv: "Công ty được thành lập vào thế kỷ hai mươi.", use: "Dùng khi nói thứ tự tròn chục: the twentieth + danh từ (thế kỷ 20).", err: "Twentieth đọc /ˈtwentiəθ/ — twenty đổi 'y' thành 'ie' rồi thêm -th." },
+{ w: "thirtieth", ipa: "/ˈθɜːtiəθ/", vi: "thứ ba mươi", col: "the thirtieth of April", ex: "The course ends on the thirtieth of April.", exv: "Khóa học kết thúc vào ngày 30 tháng 4.", use: "Dùng khi nói thứ tự và ngày tháng: the thirtieth of April.", err: "Thirtieth nhấn âm đầu; đừng nhầm với thirteenth /ˌθɜːˈtiːnθ/ nhấn âm cuối." },
+{ w: "a dozen", ipa: "/ə ˈdʌzn/", vi: "một tá (12 cái)", col: "a dozen eggs", ex: "Please buy a dozen eggs for the office party.", exv: "Xin mua một tá trứng cho bữa tiệc văn phòng.", use: "Dùng khi đếm theo tá: a dozen = 12; hay gặp khi mua đồ theo số lượng.", err: "A dozen = 12 cái, không phải 10 cái; đừng nhầm với 'a couple' (= 2 cái)." },
+{ w: "a couple", ipa: "/ə ˈkʌpl/", vi: "một cặp; hai, vài", col: "a couple of days", ex: "I will finish it in a couple of days.", exv: "Tôi sẽ xong việc trong vài ngày nữa.", use: "Dùng khi nói 'một vài, hai ba': a couple of + danh từ số nhiều; trong công sở thường nghĩa là 'vài' chứ không đúng 2.", err: "A couple of luôn đi với of + danh từ số nhiều: 'a couple of days', không nói 'a couple days' trong văn viết trang trọng." },
+{ w: "triple", ipa: "/ˈtrɪpl/", vi: "gấp ba; tăng gấp ba", col: "triple the price", ex: "The new price is triple the old price.", exv: "Giá mới gấp ba lần giá cũ.", use: "Dùng khi nói gấp ba lần: triple + danh từ, hoặc động từ (to triple = tăng gấp ba).", err: "Triple là gấp ba; đừng nhầm với double (gấp đôi) hay twice (hai lần)." },
+{ w: "half", ipa: "/hɑːf/", vi: "một nửa", col: "half an hour", ex: "The meeting lasts half an hour.", exv: "Cuộc họp kéo dài nửa giờ.", use: "Dùng khi nói một nửa: half (of) + danh từ; half an hour = nửa giờ, half price = nửa giá.", err: "Half đọc /hɑːf/ — chữ 'l' câm, đừng đọc 'han-phờ'." },
+{ w: "quarter", ipa: "/ˈkwɔːtə(r)/", vi: "một phần tư; 15 phút; quý", col: "a quarter of an hour", ex: "The train leaves in a quarter of an hour.", exv: "Tàu khởi hành sau một phần tư giờ nữa.", use: "Dùng khi nói 1/4: a quarter of...; a quarter past seven = 7 giờ 15; the first quarter = quý một.", err: "Quarter có 3 nghĩa hay gặp: 1/4, 15 phút, quý trong năm — xem ngữ cảnh để hiểu đúng." },
+{ w: "percent", ipa: "/pəˈsent/", vi: "phần trăm", col: "ten percent", ex: "Sales rose by ten percent last month.", exv: "Doanh số đã tăng mười phần trăm tháng trước.", use: "Dùng khi nói tỉ lệ: số + percent (ten percent = 10%); trong TOEIC hay gặp ở Part 7 khi đọc biểu đồ.", err: "Percent đọc /pəˈsent/ — trọng âm ở âm tiết thứ hai, đừng nhấn âm đầu." }
+] }
+];
+TC_VOCAB.push.apply(TC_VOCAB, TC_VOCAB_EXPAND_V280);
 
 /* ---------- v227 (20/11/2026): ZH đa âm — 46 dạng GF0025-2021 cấp 1–6 có >1 pinyin mà kho chỉ dạy 1 cách đọc; 39 cách đọc là từ khác hẳn → 40 thẻ mới (kể cả 表示 biǎoshì, GF cấp 2) trong 6 bộ theo cấp GF; 7 dạng chỉ khác thanh nhẹ (地方 dìfāng, 实在 shízai, 精神 jīngshen, 编辑 biānji, 过去 guò·qù, 过 guo, 露 lòu) là cùng một từ nên KHÔNG lập thẻ trùng; 出口 chū∥kǒu cùng âm với chūkǒu đã dạy. Đồng thời sửa 4 pinyin thẻ cũ sai so với nghĩa của chính nó (倒车→dǎochē, 冲→chōng, 当→dāng, 涨→zhǎng). Nội dung tự soạn bằng tiếng Việt, pinyin thanh gốc. ---------- */
 var ZH_DUOYIN_V227 = [
