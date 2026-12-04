@@ -5195,7 +5195,7 @@ function u7PositionText() {
       return "Chương 1 · Bài kiểm tra cuối chương";
     }
     /* DOT SOI-D12 02/11: thi thu co chang rieng theo milestone, khong roi ve Chuong 1 mac dinh. */
-    if (curLesson.type === "mockTest" && curLesson.milestone) return "Thi thử · Chặng " + fmtBandComma(curLesson.milestone);
+    if (curLesson.type === "mockTest" && curLesson.milestone) return curLesson.milestone.indexOf("GT-") === 0 ? "Thi thử · General Training " + (curLesson.milestone.slice(3) === "7.5" ? "7,5+" : curLesson.milestone.slice(3).replace(".", ",")) : "Thi thử · Chặng " + fmtBandComma(curLesson.milestone); /* v279: moc GT khong qua fmtBandComma (se ra NaN) */
     var label = typeMap[curLesson.type] || "Bài học";
     var ch = enLessonChapter(curLesson);
     if (ch) return label + " · " + ch.label + " · " + ch.done + "/" + ch.total + " bước đã xong";
@@ -6907,7 +6907,10 @@ function viewPractice(app) {
     + '<div class="row"><button class="btn" data-phaseexam="1">Mở buổi thi — Đợt 1</button><button class="btn" data-phaseexam="2">Đợt 2</button><button class="btn" data-phaseexam="3">Đợt 3</button></div>'
     + '<details style="margin-top:8px"><summary><b>Xem cách lấy bài theo đợt</b></summary><p class="mut">Mỗi đợt lấy bộ bài khác nhau trong kho, đợt càng sau bài càng khó dần. Nghe/Đọc chấm theo đáp án; Nói/Viết AI chấm 4 tiêu chí (ghi rõ \"Máy ước lượng\").</p></details>'
     + '<h3>Thi thử đúng format</h3>'
+    + '<h3>Thi thử IELTS Academic</h3>'
     + '<div class="row"><button class="btn" data-mocktest="4.5">Thi thử chặng 4,5</button><button class="btn" data-mocktest="5.5">Chặng 5,5</button><button class="btn" data-mocktest="6.5">Chặng 6,5</button><button class="btn" data-mocktest="7.5">Chặng 7,5+</button></div>'
+    + '<h3>Thi thử IELTS General Training</h3>'
+    + '<div class="row"><button class="btn" data-mocktest="GT-4.5">Thi thử GT 4,5</button><button class="btn" data-mocktest="GT-5.5">GT 5,5</button><button class="btn" data-mocktest="GT-6.5">GT 6,5</button><button class="btn" data-mocktest="GT-7.5">GT 7,5+</button></div>'
     + '<p class="mut">Bài kiểm tra cuối chương mở khi bạn học xong 80% số bước của chương đó. Chưa đủ vẫn làm được. Mở ở tab Thế giới cấp độ.</p></details>';
   /* --- Bo tro chuong 1 --- */
   html += '<details class="card" id="practiceGrpSupport"><summary><b>Bổ trợ — chương 1</b></summary>'
@@ -8243,7 +8246,8 @@ function trackMockHTML89() {
     var mkList = state.mockTests || [];
     if (mkList.length) {
       mockHTML = '<section class="card" id="mineMock"><h3>Mốc đã thi thử</h3>' + mkList.map(function (m) {
-        return '<p>Chặng ' + esc(String(m.milestone).replace(".", ",")) + (m.milestone === "7.5" ? "+" : "") + ' (' + esc(m.date) + '): Nghe ' + fmtBandComma(m.listen) + ' · Đọc ' + fmtBandComma(m.read) + ' · Viết ' + fmtBandComma(m.write) + ' · Nói ' + fmtBandComma(m.speak) + ' · <b>Overall ' + fmtBandComma(m.overall) + '</b></p>';
+        var mLab = String(m.milestone).indexOf("GT-") === 0 ? "General Training " + (String(m.milestone).slice(3) === "7.5" ? "7,5+" : String(m.milestone).slice(3).replace(".", ",")) : "Chặng " + String(m.milestone).replace(".", ",") + (m.milestone === "7.5" ? "+" : ""); /* v279: moc GT ghi "General Training", khong phai "Chang GT-" */
+        return '<p>' + esc(mLab) + ' (' + esc(m.date) + '): Nghe ' + fmtBandComma(m.listen) + ' · Đọc ' + fmtBandComma(m.read) + ' · Viết ' + fmtBandComma(m.write) + ' · Nói ' + fmtBandComma(m.speak) + ' · <b>Overall ' + fmtBandComma(m.overall) + '</b></p>';
       }).join("") + '<p class="mut">Band ước lượng, chỉ để tham khảo.</p></section>';
     }
     return mockHTML;
@@ -25911,7 +25915,8 @@ function mockPickByBand(arr, mNum, count, getBand) {
   return { items: picked.map(function (e) { return e.x; }), idxs: picked.map(function (e) { return e.i; }), bands: picked.map(function (e) { return e.b; }), substituted: substituted };
 }
 function buildMockRun(milestone) {
-  var mNum = milestone === "7.5" ? 7.5 : parseFloat(milestone);
+  var isGT = milestone.indexOf("GT-") === 0;
+  var mNum = milestone === "7.5" ? 7.5 : isGT ? parseFloat(milestone.slice(3)) : parseFloat(milestone);
   /* DOT trung 28/10/2026 (T-V10): thi thu Nghe phai du 4 Section x 10 cau nhu
      thi that. Chon theo tung Section (S1->S4), moi Section dung 10 cau (chi
      lay cau type !== "TF" nhu cu, lay theo do gan band trong tung Section);
@@ -25947,9 +25952,12 @@ function buildMockRun(milestone) {
      13+13+14 = 40 cau nhu thi that (thay readingMock cu: moi bai 15-16 cau,
      tong 46 cau/moc truoc v213). Anh xa moc: 4.5->50, 5.5->60, 6.5->65, 7.5+->75. (v265: them MOCKREAD_65/75) */
   var mockReadSet = null;
-  try { mockReadSet = milestone === "4.5" ? IELTS_MOCKREAD_50 : milestone === "5.5" ? IELTS_MOCKREAD_60 : milestone === "6.5" ? IELTS_MOCKREAD_65 : IELTS_MOCKREAD_75; } catch (e) {}
+  try {
+    if (isGT) mockReadSet = milestone === "GT-4.5" ? IELTS_MOCKREAD_GT_50 : milestone === "GT-5.5" ? IELTS_MOCKREAD_GT_60 : milestone === "GT-6.5" ? IELTS_MOCKREAD_GT_65 : IELTS_MOCKREAD_GT_75;
+    else mockReadSet = milestone === "4.5" ? IELTS_MOCKREAD_50 : milestone === "5.5" ? IELTS_MOCKREAD_60 : milestone === "6.5" ? IELTS_MOCKREAD_65 : IELTS_MOCKREAD_75;
+  } catch (e) {}
   var read = mockPickByBand(mockReadSet || CONTENT.readingMock, mNum, 3, function (r) { return r.level; });
-  var t1s = CONTENT.writing.filter(function (w) { return w.type === "Task 1" && w.track !== "G"; });
+  var t1s = CONTENT.writing.filter(function (w) { return w.type === "Task 1" && (isGT ? (w.track === "G" && (w.model || "").split(/\s+/).filter(Boolean).length >= 150) : w.track !== "G"); });
   var t2s = CONTENT.writing.filter(function (w) { return w.type === "Task 2"; });
   var w1 = mockPickByBand(t1s, mNum, 1, function (w) { return w.band; });
   var w2 = mockPickByBand(t2s, mNum, 1, function (w) { return w.band; });
@@ -25958,7 +25966,7 @@ function buildMockRun(milestone) {
     return mockPickByBand(arr, mNum, 1, function (s) { return s.band; });
   });
   return {
-    milestone: milestone, mNum: mNum, stage: "hub",
+    milestone: milestone, mNum: mNum, gt: isGT, stage: "hub",
     guided: !((state.mockGuidedDone || {})[milestone]),
     listen: { groups: groups, gi: 0, c: 0, n: n },
     read: { passages: read.items, pi: 0, c: 0, n: read.items.reduce(function (a, r) { return a + r.questions.length; }, 0) },
@@ -26016,18 +26024,20 @@ function renderMockTest(app, l) {
      Nghe/Doc) nen khong hien man Viet trong. Khong co pending thi giu hanh vi
      cu (vao lai man Viet trong). */
   else if ((mockRun.stage === "write" || mockRun.stage === "speak") && l.examAns === undefined && !l.w1 && state.mockPending && state.mockPending.milestone === l.milestone) mockRun = buildMockRun(l.milestone);
-  var mLabel = l.milestone === "7.5" ? "7,5+" : l.milestone.replace(".", ",");
+  var mLabel = l.milestone.indexOf("GT-") === 0 ? "General Training " + (l.milestone.slice(3) === "7.5" ? "7,5+" : l.milestone.slice(3).replace(".", ",")) : (l.milestone === "7.5" ? "7,5+" : l.milestone.replace(".", ","));
+  var mHub = mockRun.gt ? mLabel : "Chặng " + mLabel;
   if (mockRun.stage === "hub") {
     var sub = "";
-    app.innerHTML = skillHead("Thi thử — Chặng " + mLabel, sub) + '<div class="qblock">' + (mockRun.guided ? '<p><b>Lần đầu: thi có hướng dẫn (không bấm giờ).</b></p>' : '')
+    app.innerHTML = skillHead("Thi thử — " + mHub, sub) + '<div class="qblock">' + (mockRun.guided ? '<p><b>Lần đầu: thi có hướng dẫn (không bấm giờ).</b></p>' : '')
       + '<p><b>Nghe:</b> ' + mockRun.listen.n + ' câu (giọng máy — giọng đọc trình duyệt, không phải giọng thi thật) ' + (mockRun.guided ? '' : '(đồng hồ 30 phút, tham khảo)') + ' — ' + mockRun.listen.groups.map(function (g) { return esc(g.item.topic); }).join(" · ") + '</p>'
       + '<p><b>Đọc:</b> ' + mockRun.read.passages.length + ' bài = ' + mockRun.read.n + ' câu ' + (mockRun.guided ? '' : '(đồng hồ 60 phút, tham khảo)') + ' — ' + mockRun.read.passages.map(function (r) { return esc(r.title) + " (" + esc(r.level) + ")"; }).join(" · ") + '</p>'
       + '<p class="mut">Phần Đọc 40 câu: 3 bài đọc (13 + 13 + 14 câu) như thi thật — điểm tra band trực tiếp, không quy đổi.</p>'
+      + (mockRun.gt ? '<p class="mut">Nghe/Nói giống Academic; Đọc/Viết Task 1 theo format General Training (ielts.org).</p>' : '')
       + '<p><b>Viết:</b> Task 1 — ' + esc(mockRun.write.t1.title) + ' · Task 2 — ' + esc(mockRun.write.t2.title) + ' ' + (mockRun.guided ? '' : '(đồng hồ 60 phút, tham khảo)') + '</p>'
       + '<p><b>Nói:</b> Part 1 — ' + esc(mockRun.speak.scripts[0].topic) + ' · Part 2 — ' + esc(mockRun.speak.scripts[1].topic) + ' · Part 3 — ' + esc(mockRun.speak.scripts[2].topic) + ' ' + (mockRun.guided ? '' : '(đồng hồ 14 phút, tham khảo)') + '</p>'
       + '<p class="mut">Nghe/Đọc chấm theo đáp án. Nói/Viết AI chấm 4 tiêu chí (Máy ước lượng). Phần Nghe (giọng máy): câu hỏi hiện đủ hết, chọn được ngay; nghe hết bài rồi đồng hồ mới tính giờ và mở nút Nộp bài. ' + (mockRun.guided ? 'Lần thi này là dạng có hướng dẫn: không bấm giờ, mỗi phần có mẹo tiếp cận trước khi làm. Làm xong và lưu mốc, các lần sau sẽ thi bấm giờ như thi thật.' : 'Mỗi phần thi có đồng hồ đếm ngược chạy thật, hết giờ bài tự nộp.') + '</p>'
       + videoSlotIf("mockHub:listenTut")
-      + (state.mockPending && state.mockPending.milestone === l.milestone ? '<div class="qblock"><p><b>Có bài thi đang chờ chấm:</b> bài làm chặng ' + mLabel + ' đã lưu (Nghe ' + (state.mockPending.listenC || 0) + '/' + (state.mockPending.listenN || 0) + ' câu, Đọc ' + (state.mockPending.readC || 0) + '/' + (state.mockPending.readN || 0) + ' câu), AI chưa chấm xong. Bấm Tiếp tục chấm để chấm lại khi AI khỏe — bài làm không bị mất.</p><div class="row"><button class="btn btn-primary" id="mkPendingResume">Tiếp tục chấm</button><button class="btn" id="mkPendingDrop">Bỏ bài chờ chấm</button></div></div>' : '')
+      + (state.mockPending && state.mockPending.milestone === l.milestone ? '<div class="qblock"><p><b>Có bài thi đang chờ chấm:</b> bài làm ' + mHub + ' đã lưu (Nghe ' + (state.mockPending.listenC || 0) + '/' + (state.mockPending.listenN || 0) + ' câu, Đọc ' + (state.mockPending.readC || 0) + '/' + (state.mockPending.readN || 0) + ' câu), AI chưa chấm xong. Bấm Tiếp tục chấm để chấm lại khi AI khỏe — bài làm không bị mất.</p><div class="row"><button class="btn btn-primary" id="mkPendingResume">Tiếp tục chấm</button><button class="btn" id="mkPendingDrop">Bỏ bài chờ chấm</button></div></div>' : '')
       + '<button class="btn btn-primary" id="mkStart">' + (mockRun.guided ? 'Bắt đầu thi có hướng dẫn' : 'Bắt đầu thi thử') + '</button></div>';
     wireBack();
     var mkPr = $("#mkPendingResume"); if (mkPr) mkPr.onclick = function () { mockPendingResume(l); render(); };
@@ -26188,7 +26198,7 @@ function renderMockTest(app, l) {
   }
   if (mockRun.stage === "sheet") {
     var lb = rawToBand(mockRun.listen.c, mockRun.listen.n, "listening");
-    var rb = rawToBand(mockRun.read.c, mockRun.read.n, "reading");
+    var rb = rawToBand(mockRun.read.c, mockRun.read.n, mockRun.gt ? "readingGT" : "reading");
     var wb = mockRun.write.band, sb = mockRun.speak.band;
     var overall = Math.round(((lb + rb + wb + sb) / 4) * 2) / 2;
     var tRow = function (label, ms, ref) {
@@ -26197,7 +26207,7 @@ function renderMockTest(app, l) {
       return '<p>' + label + ': ' + mockMin(ms) + ' phút (giới hạn ' + ref + ' phút)' + (mins <= ref ? ' — trong giới hạn.' : ' — quá giới hạn (bài đã tự nộp).') + '</p>';
     };
     if (l.savedSheet) {
-      app.innerHTML = skillHead("Thi thử — Chặng " + mLabel, "Đã lưu mốc thi thử.") + '<div class="summarybox"><h2>Bảng điểm thi thử — Chặng ' + mLabel + '</h2>'
+      app.innerHTML = skillHead("Thi thử — " + mHub, "Đã lưu mốc thi thử.") + '<div class="summarybox"><h2>Bảng điểm thi thử — ' + mHub + '</h2>'
         + '<p>Nghe: <b>' + fmtBandComma(lb) + '</b> (' + mockRun.listen.c + '/' + mockRun.listen.n + ' câu)</p>'
         + '<p>Đọc: <b>' + fmtBandComma(rb) + '</b> (' + mockRun.read.c + '/' + mockRun.read.n + ' câu)</p>'
         + '<p>Viết: <b>' + fmtBandComma(wb) + '</b> ' + (mockRun.write.ai ? '(Máy ước lượng)' : '(Tự đánh giá)') + '</p>'
@@ -26211,7 +26221,7 @@ function renderMockTest(app, l) {
       $("#mkRetakeSaved").onclick = function () { mockRun = buildMockRun(l.milestone); mockRun.retake = true; l.savedSheet = false; render(); };
       return;
     }
-    app.innerHTML = skillHead("Thi thử — Chặng " + mLabel, "Bảng điểm (xem lại trước khi lưu)") + '<div class="summarybox"><h2>Bảng điểm thi thử — Chặng ' + mLabel + '</h2>'
+    app.innerHTML = skillHead("Thi thử — " + mHub, "Bảng điểm (xem lại trước khi lưu)") + '<div class="summarybox"><h2>Bảng điểm thi thử — ' + mHub + '</h2>'
       + '<p>Nghe: <b>' + fmtBandComma(lb) + '</b> (' + mockRun.listen.c + '/' + mockRun.listen.n + ' câu)</p>'
       + '<p>Đọc: <b>' + fmtBandComma(rb) + '</b> (' + mockRun.read.c + '/' + mockRun.read.n + ' câu)</p>'
       + '<p>Viết: <b>' + fmtBandComma(wb) + '</b> ' + (mockRun.write.ai ? '(Máy ước lượng)' : '(Tự đánh giá)') + '</p>'
