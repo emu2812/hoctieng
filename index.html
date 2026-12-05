@@ -26027,6 +26027,14 @@ function buildMockRun(milestone) {
     if (lpBySec[sec]) lpBySec[sec].push({ x: x, i: i, b: b });
   });
   [1, 2, 3, 4].forEach(function (sec) { lpBySec[sec].sort(function (a, b) { return Math.abs(a.b - mNum) - Math.abs(b.b - mNum) || a.i - b.i; }); });
+  /* v282 L4 (05/12/2026): Section 4 — uu tien bo diagram labelling (tu 2 cau COMP "Step/Stage N" tro len) trong nhom cach band <= 0,5, de mock 6.5/7.5+ co labelling so do (truoc day = 0 vi bo moi idx cao bi cac bo cung band lap day 10 cau). Chi doi thu tu trong nhom S4, khong doi cach chon S1/S2/S3. */
+  (function () {
+    var pool = lpBySec[4], tier = [], rest = [], diag = [], other = [];
+    function isDiagram(e) { var n = 0; (e.x.questions || []).forEach(function (q) { if (q.type === "COMP" && /^(Step|Stage)\s*\d/i.test(q.q || "")) n++; }); return n >= 2; }
+    pool.forEach(function (e) { (Math.abs(e.b - mNum) <= 0.5 ? tier : rest).push(e); });
+    tier.forEach(function (e) { (isDiagram(e) ? diag : other).push(e); });
+    lpBySec[4] = diag.concat(other, rest);
+  })();
   var groups = [], n = 0, usedItems = {};
   function mockListenTake(pool, need) {
     for (var gi = 0; gi < pool.length && need > 0; gi++) {
