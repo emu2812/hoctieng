@@ -8085,8 +8085,8 @@ function viewNative(app) {
   var html = trackSwitchHTML() + '<h2>Hội thoại AI</h2>'
     + '<section class="card"><h3>Nói tự do với AI — như nói với người bản địa</h3>'
     + '<p class="mut">Nói tự do, thích gì nói đó, không chấm điểm trong lúc nói. Người trò chuyện với bạn là AI, không phải người thật. Nói live CHỈ ' + lm.viName.toUpperCase() + ' — mic khóa khi AI đang nói.</p>'
-    + '<div class="row" style="margin-top:10px"><button class="btn" data-chat="type">Trò chuyện gõ tay với AI</button> <span class="chip">Đang mở</span></div>'
-    + '<div class="row" style="margin-top:10px"><button class="btn" data-chat="voice">Trò chuyện nói live với AI</button> <span class="chip">Đang mở</span></div></section>'
+    + '<div class="row" style="margin-top:10px"><button class="btn" data-chat="type">Trò chuyện gõ tay với AI</button> <span class="chip">Chỉ VIP</span></div>'
+    + '<div class="row" style="margin-top:10px"><button class="btn" data-chat="voice">Trò chuyện nói live với AI</button> <span class="chip">Chỉ VIP</span></div></section>'
     + '<section class="card"><h3>💬 Chủ đề gợi ý — bấm để mở trò chuyện về chủ đề đó</h3><div class="row">' + topics.map(function (t) { return '<button class="btn" data-chat-topic="' + esc(t) + '">' + esc(t) + ' →</button>'; }).join("") + '</div></section>'
     + '<section class="card"><h3>📖 Bài hội thoại mẫu</h3><p class="mut">Đọc mẫu một lần rồi mở trò chuyện và nói lại theo ý mình.</p>' + nativeSampleHTML() + '</section>';
   app.innerHTML = html;
@@ -27985,7 +27985,7 @@ function viewHomeZh(app) {
 }
 function viewRoadmapZh(app) {
   var html = trackSwitchHTML() + '<h2>Thế giới cấp độ · Tiếng Trung</h2>' + trailHeadHTML("6 chặng theo Giáo trình chuẩn HSK — đi dọc đường mòn, thu nhặt từng bộ từ, từng bài ngữ pháp dọc đường.");
-  html += '<p class="mut">6 chặng theo Giáo trình chuẩn HSK (hệ 6 cấp cũ) + lớp bổ sung HSK 3.0 hệ E. Chặng 1–6 đã có bộ từ riêng cùng ngữ pháp, đọc, nghe, nói, nhập vai, viết, kiểm tra cuối chặng và thi thử HSK; viết chữ (2.115 chữ) và từ điển bấm tra đã mở trong tab Luyện tập.</p>';
+  html += '<p class="mut">6 chặng theo Giáo trình chuẩn HSK (hệ 6 cấp cũ) + lớp bổ sung HSK 3.0 hệ E. Chặng 1–6 đã có bộ từ riêng cùng ngữ pháp, đọc, nghe, nói, nhập vai, viết, kiểm tra cuối chặng và thi thử HSK; viết chữ (2.117 chữ) và từ điển bấm tra đã mở trong tab Luyện tập.</p>';
   var rt = zhSessionTarget();
   html += '<div class="row"><button class="btn btn-primary" id="zhRoadmapNextBtn">Học tiếp: ' + esc(rt.title) + ' →</button></div>';
   html += zhMapHTML(true);
@@ -28063,7 +28063,7 @@ function viewPracticeZh(app) {
   html += '<details><summary><b>Mạch pinyin chặng 1</b></summary><div class="path-v">';
   ZH_PH_STEPS.forEach(function (s, i) { html += zhPhNodeHTML(i); });
   html += '</div></details>';
-  html += '<section class="card" id="zhStrokeCard"><h3>✍️ Viết chữ</h3><p class="mut">2.115 chữ — mỗi chữ đều có sơ đồ thứ tự nét (2.109 chữ có video mẫu; 6 chữ chưa có: 之 俚 忐 忑 素 霾). Bấm vào một chữ để xem và tập viết.</p><details><summary><b>Xem ' + zhStrokesList().length + ' chữ — theo nhóm 10 chữ</b></summary>' + zhStrokeGroupsHTML() + '</details><div class="qblock"><p><b>Video nền tảng viết chữ (xem trước khi tập từng chữ):</b></p>' + videoSlotIf("zhPractice:janus1") + videoSlotIf("zhPractice:janus2") + videoSlotIf("zhPractice:janus3") + '</div></section>';
+  html += '<section class="card" id="zhStrokeCard"><h3>✍️ Viết chữ</h3><p class="mut">2.117 chữ — 2.115 chữ có sơ đồ thứ tự nét (2.109 chữ có video mẫu; 6 chữ chưa có: 之 俚 忐 忑 素 霾; chữ 〇 không có nét nên không có sơ đồ/video; chữ 姻 chưa có sơ đồ/video, bổ sung đợt sau). Bấm vào một chữ để xem và tập viết.</p><details><summary><b>Xem ' + zhStrokesList().length + ' chữ — theo nhóm 10 chữ</b></summary>' + zhStrokeGroupsHTML() + '</details><div class="qblock"><p><b>Video nền tảng viết chữ (xem trước khi tập từng chữ):</b></p>' + videoSlotIf("zhPractice:janus1") + videoSlotIf("zhPractice:janus2") + videoSlotIf("zhPractice:janus3") + '</div></section>';
   var starter = zhSetByKey("starter");
   var s1Sets = zhStageSets(1);
   html += '<details><summary><b>Từ vựng chặng 1 (' + (1 + s1Sets.length) + ' bộ)</b></summary><div class="path-v">' + zhSetNodeHTML(starter) + s1Sets.map(function (d) { return zhSetNodeHTML(d); }).join("") + '</div></details>';
@@ -28638,7 +28638,8 @@ function zhStrokeVideoHTML(e) {
    TP da co tpStrokeOrderSVG (v210): hien thu tu net bang SVG tu du lieu `d`
    (medians hanzi-writer-data), buoc tung net bang nut bam. ZH thieu kha nang
    nay = v248: chi 6/2115 chu chua co video mau (ZH_WRITE_VIDEOS 2109:
-   之 俚 忐 忑 素 霾).
+   之 俚 忐 忑 素 霾). Them: chu 〇 khong co net (khong co so do/video) va chu 姻
+   chua co so do/video (bo sung dot sau, v284-18) — tong chu Han rieng trong kho tu la 2.117.
    Ham nay render that tu ZH_STROKES (khong dung video ngoai, khong bia ID):
    shown = so net dang hien; cur = net dang tap (to mau ho phach + danh so
    tai diem bat dau); net chua toi chi hien mo 0,12; net da qua hien dam.
@@ -28793,7 +28794,7 @@ function renderZhStroke(app, l) {
   var next = list[(idx + 1) % list.length];
   var recalling = !!l.recallMode && !l.compared;
   var html = lessonHead({ title: recalling ? "Viết chữ từ trí nhớ" : "Viết chữ: " + e.han, type: "Tiếng Trung · Viết chữ" });
-  html += '<p class="mut">2.115 chữ — mỗi chữ đều có sơ đồ thứ tự nét (2.109 chữ có video mẫu; 6 chữ chưa có: 之 俚 忐 忑 素 霾). Xem kỹ từng nét rồi tập viết ở khung bên dưới.</p>';
+  html += '<p class="mut">2.117 chữ — 2.115 chữ có sơ đồ thứ tự nét (2.109 chữ có video mẫu; 6 chữ chưa có: 之 俚 忐 忑 素 霾; chữ 〇 không có nét nên không có sơ đồ/video; chữ 姻 chưa có sơ đồ/video, bổ sung đợt sau). Xem kỹ từng nét rồi tập viết ở khung bên dưới.</p>';
   if (recalling) {
     html += '<div class="qblock"><p>Viết từ trí nhớ chữ có pinyin <b>' + esc(e.py) + '</b> — nghĩa: ' + esc(e.vi) + '</p>'
       + '<p class="mut">Tổng số nét: ' + e.d.length + '</p>'
@@ -30228,7 +30229,7 @@ function renderZhWrite(app, l) {
     return;
   }
   /* free: v185 TID U7 — Writing Builder 6 bước (thay khung 3 bước cũ).
-     Giữ nguyên: KHÔNG có AI chấm tiếng Trung (ghi rõ ở bước 5), lưu
+     AI chấm Viết 4 tiêu chí cho ZH (VIP, mẫu EN/TC — v268 V16), lưu
      state.writingAttempts + zhAwardOnce. */
   var key = "zhWrite:" + w.id;
   var zhTask = { key: key, track: "zh", title: "Viết: " + w.title, prompt: w.prompt, model: w.model, modelNote: w.analysis, phrases: w.phrases, guide: w.note, typeNote: "Gõ chữ Hán: gõ pinyin trên điện thoại hoặc máy tính rồi chọn chữ Hán hiện ra — đó là cách gõ thật, không cần viết tay từng nét.", eyebrow: "Tiếng Trung · Viết chặng " + w.stage };
@@ -30486,11 +30487,11 @@ function zhMockBuild(hsk, opts) {
   });
   var readReused = false, writeReused = false;
   var usedPassages = function (srcArr) { var seen = {}, out = []; srcArr.forEach(function (r) { if (!seen[r.id]) { seen[r.id] = 1; out.push(r); } }); return out; };
-  // v213 A2: lat cat theo de mau HSK 3.0 — HSK2 [35,25,0], HSK3 [40,30,10],
+  // v213 A2: lat cat theo de mau hien hanh (he 6 cap cu) — HSK2 [35,25,0], HSK3 [40,30,10],
   // v214 (d): HSK4 [45,40,15]=100, HSK5 [45,45,10]=100,
   // HSK6 [50,50,1]=101 (Viet la 1 bai luan kind "essay", khong phai MCQ).
   if (hsk >= 2 && hsk <= 6) {
-    var tgt = { 2: [35, 25, 0], 3: [40, 30, 10], 4: [45, 40, 15], 5: [45, 45, 10], 6: [50, 50, 1] }[hsk]; /* v214 (d): lat cat theo de mau HSK 3.0 — HSK4/5/6 du cau. */
+    var tgt = { 2: [35, 25, 0], 3: [40, 30, 10], 4: [45, 40, 15], 5: [45, 45, 10], 6: [50, 50, 1] }[hsk]; /* v214 (d): lat cat theo de mau hien hanh (he 6 cap cu) — HSK4/5/6 du cau. */
     lQs = lQs.slice(0, tgt[0]);
     var rQsS = rQs.slice(0, tgt[1]), rSrcS = rSrc.slice(0, tgt[1]);
     var wQsS, wSrcS;
@@ -34159,7 +34160,7 @@ function tpOpenMockIBT1(back) {
 function tpOpenMockIBT2(back) {
   var app = document.getElementById("app"); if (!app) return;
   var skipBanner = tpSkipBanner("m0");
-  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ IBT</p><h2>Thi thử TOPIK II (IBT) · 63 nhiệm vụ · 125 phút · thang 600</h2><p class="mut">Bài tự soạn theo đúng tỉ lệ số câu/giờ/thang điểm IBT (NIIED, từ kỳ IBT lần 5 — 22/02/2025), dạng câu theo khối PBT; không phải đề thi thật. 2 dạng Nghe mới của IBT (True/False, chọn 2 đáp án) theo chia sẻ của người thi chưa được đối chiếu với đề mẫu chính thức nên chưa có trong bài này. Số 51/53/54 là cách gọi theo dạng giấy. 30 câu Nghe + 30 câu Đọc + 3 nhiệm vụ Viết (dạng 51 + 53 + 54; IBT bỏ dạng 52), 1 đồng hồ 125 phút duy nhất, thứ tự Nghe → Đọc → Viết, không có giờ nghỉ giữa các phần (khác dạng giấy chia 2 buổi). Điểm Nghe + Đọc quy về /400 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên kết quả chỉ cho "cấp tối thiểu chắc chắn", không phải cấp chính thức. Ngưỡng cấp chính thức /600: cấp 3 ≥191, cấp 4 ≥291, cấp 5 ≥361, cấp 6 ≥431. Trên thang hiển thị /400 (Nghe+Đọc): cấp tối thiểu 3 từ 193, cấp 4 từ 293, cấp 5 từ 366; cấp 6 không đạt được chỉ từ Nghe+Đọc (tối đa 400 < 431) mà cần thêm điểm Viết. Nhiệm vụ Viết 2 (mô tả số liệu, 200–300 chữ) ghi độ dài theo dạng giấy — chưa có nguồn riêng cho IBT; nhiệm vụ Viết 3 (luận, 400–500 chữ) theo hướng dẫn chính thức IBT của NIIED.</p><div class="row"><button class="btn btn-primary" id="tpIBT2Start">Bắt đầu thi thử IBT</button></div><div id="tpIBT2Body"></div></section>';
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ IBT</p><h2>Thi thử TOPIK II (IBT) · 63 nhiệm vụ · 125 phút · thang 600</h2><p class="mut">Bài tự soạn theo đúng tỉ lệ số câu/giờ/thang điểm IBT (NIIED, từ kỳ IBT lần 5 — 22/02/2025), dạng câu theo khối PBT; không phải đề thi thật. 2 dạng Nghe mới của IBT (True/False, chọn 2 đáp án) theo chia sẻ của người thi chưa được đối chiếu với đề mẫu chính thức nên chưa có trong bài này. Số 51/53/54 là cách gọi theo dạng giấy. 30 câu Nghe + 30 câu Đọc + 3 nhiệm vụ Viết (dạng 51 + 53 + 54; IBT bỏ dạng 52), 1 đồng hồ 125 phút duy nhất, thứ tự Nghe → Đọc → Viết (theo NIIED và đơn vị tổ chức thi tại Việt Nam — IIG; lưu ý: một số nguồn quốc tế ghi thứ tự Đọc và Viết đổi chỗ cho nhau, nên khi thi thật hãy theo đúng hướng dẫn trong phòng thi), không có giờ nghỉ giữa các phần (khác dạng giấy chia 2 buổi). Điểm Nghe + Đọc quy về /400 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên kết quả chỉ cho "cấp tối thiểu chắc chắn", không phải cấp chính thức. Ngưỡng cấp chính thức /600: cấp 3 ≥191, cấp 4 ≥291, cấp 5 ≥361, cấp 6 ≥431. Trên thang hiển thị /400 (Nghe+Đọc): cấp tối thiểu 3 từ 193, cấp 4 từ 293, cấp 5 từ 366; cấp 6 không đạt được chỉ từ Nghe+Đọc (tối đa 400 < 431) mà cần thêm điểm Viết. Nhiệm vụ Viết 2 (mô tả số liệu, 200–300 chữ) ghi độ dài theo dạng giấy — chưa có nguồn riêng cho IBT; nhiệm vụ Viết 3 (luận, 400–500 chữ) theo hướng dẫn chính thức IBT của NIIED.</p><div class="row"><button class="btn btn-primary" id="tpIBT2Start">Bắt đầu thi thử IBT</button></div><div id="tpIBT2Body"></div></section>';
   tpWireBack(back);
   document.getElementById("tpIBT2Start").onclick = function () {
     var body = document.getElementById("tpIBT2Body");
