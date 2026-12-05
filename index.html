@@ -31268,6 +31268,21 @@ function speakExamAiResultHTML(parsed) {
   s += '<p class="mut">Điểm AI là máy ước lượng, chỉ để tham khảo — không phải điểm thi thật (thang thi thật TOEIC/TOPIK Speaking là 0–200).</p>';
   return s;
 }
+/* v283 §6.9: CEFR cho thi thu Noi TOEIC — diem AI cham theo thang 0-100
+   (4 tieu chi, moi tieu chi 0-100, overall = trung binh) nen quy ra thang
+   thi that 0-200 bang cach nhan 2, lam tron theo buoc 10 (diem ETS bao theo
+   buoc 10), roi doi chieu bang ETS "Mapping the TOEIC Tests on the CEFR"
+   qua cefrOfToeicSpeaking. Chi la uoc luong tho — AI khong cham theo thang
+   ETS, khong phai diem thi that. Chi goi khi da co AI cham day du. */
+function tcSpeakCefrHTML(aiOverall) {
+  var est = Math.round((+aiOverall) * 2 / 10) * 10;
+  if (!(est >= 0)) return "";
+  if (est > 200) est = 200;
+  var c = cefrOfToeicSpeaking(est);
+  if (!c) return "";
+  return '<p><b>Điểm Speaking ước lượng: ' + est + '/200 — CEFR ' + esc(c.label) + ' (ước lượng, chỉ để tham khảo)</b></p>'
+    + '<p class="mut">Điểm AI chấm theo thang 0–100; web nhân 2 rồi làm tròn theo bước 10 để quy ra thang 0–200 rồi đối chiếu bảng ETS "Mapping the TOEIC Tests on the CEFR" — chỉ là ước lượng thô, không phải điểm thi thật.</p>';
+}
 function speakExamAiHTML(l, track, items) {
   var openIdx = [];
   items.forEach(function (raw, j) { if (speakExamIsOpen(track, tcTpSpeakExamNorm(track, raw, j))) openIdx.push(j); });
@@ -31278,6 +31293,7 @@ function speakExamAiHTML(l, track, items) {
   var h = '<div class="qblock" id="speakExamAiBlock"><h3>AI chấm sâu 4 tiêu chí</h3><p class="mut">AI chấm thêm từ các bản ghi câu trả lời mở bạn đã ghi âm — điểm đọc to ở bảng trên không đổi, điểm AI không phải điểm thi thật.</p>';
   if (ai.err) h += '<p>' + esc(ai.err) + '</p>';
   if (ai.parsed) h += speakExamAiResultHTML(ai.parsed);
+  if (track === "tc" && ai.parsed && ai.parsed.full && typeof ai.parsed.overall === "number") h += tcSpeakCefrHTML(ai.parsed.overall); /* v283 §6.9: CEFR Speaking TOEIC (chi TC, chi khi da co AI cham) */
   h += '<div class="row"><button class="btn btn-primary" id="speakExamAiBtn"' + (ai.busy ? ' disabled' : '') + '>' + (ai.busy ? 'Đang chấm...' : (ai.parsed ? 'Chấm lại bằng AI' : 'AI chấm Nói 4 tiêu chí (VIP)')) + '</button></div></div>';
   return h;
 }
@@ -32432,6 +32448,12 @@ function renderTcWrite(app, m, id, back, skipBanner) {
       if (aw.parsed && aw.parsed.full) {
         aw.parsed.criteria.forEach(function (c) { h += '<p><b>' + esc(c.name) + ': ' + fmtBandComma(c.band) + '</b> — ' + esc(c.note) + '</p>'; });
         h += '<p><b>Điểm ước lượng bản nháp (thang tham khảo): ' + fmtBandComma(aw.parsed.overall) + '</b> <span class="mut">(Máy ước lượng — không phải điểm ETS)</span></p>';
+        /* v283 §6.9: CEFR cho bai Viet TOEIC — AI cham Viet theo thang band
+           (0-9, nhu IELTS) nen KHONG co diem /200 de dua vao
+           cefrOfToeicWriting (band -> /200 tuyen tinh la bia, ETS khong cong
+           bo bang quy doi); quy CEFR tu band AI qua ieltsBandCefr (bang da co
+           tren web, mau :26320) va ghi ro co so. */
+        if (typeof aw.parsed.overall === "number") { var wc = ieltsBandCefr(fmtBandComma(aw.parsed.overall)); if (wc) h += '<p><b>CEFR (ước lượng, chỉ để tham khảo): ' + esc(wc.label) + '</b> <span class="mut">— quy từ band AI ' + fmtBandComma(aw.parsed.overall) + ' (thang band như IELTS). AI chấm Viết theo thang band nên chưa có điểm TOEIC Writing thang 0–200 để đối chiếu bảng ETS.</span></p>'; }
         if (aw.parsed.good && aw.parsed.good.length) h += '<div class="sumcard"><h3>PHẦN ỔN — giữ nguyên</h3>' + aw.parsed.good.map(function (g) { return '<p><span class="ai-seg ai-seg-green">' + esc(g.quote) + ' <span class="ai-seg-lab">đúng</span></span> — ' + esc(g.why) + ' <button class="btn" data-spec-good="' + esc(g.quote) + '" data-spec-good-why="' + esc(g.why) + '">Lưu cụm này vào Sổ từ/cụm</button></p>'; }).join("") + '</div>';
         if (aw.parsed.fix && aw.parsed.fix.length) h += '<div class="sumcard"><h3>PHẦN CẦN SỬA — chỉ đúng chỗ</h3>' + aw.parsed.fix.map(function (f) { return '<p><span class="ai-seg ai-seg-red">' + esc(f.quote) + ' <span class="ai-seg-lab">sai</span></span> — ' + esc(f.why) + (f.fix ? ' — <b>Sửa thành: ' + esc(f.fix) + '</b>' : '') + '</p>'; }).join("") + '</div>';
         if (aw.parsed.tips && aw.parsed.tips.length) h += '<div class="sumcard"><h3>NOTE — VIẾT HAY HƠN (khuyến nghị nâng cấp, không phải lỗi sai)</h3>' + aw.parsed.tips.map(function (tp) { return '<p>Đoạn: “' + esc(tp.quote) + '” — ' + esc(tp.why) + (tp.rewrite ? ' — <b>Viết lại: ' + esc(tp.rewrite) + '</b>' : '') + '</p>'; }).join("") + '</div>';
