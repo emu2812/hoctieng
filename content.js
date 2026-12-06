@@ -23322,7 +23322,7 @@ const CONTENT = {
       "Not Given"
      ],
      "a": 1,
-     "why": "Đoạn 3 chỉ nói đường phố 'have been painted white in experimental projects' - dự án thử nghiệm, không phải toàn bộ → Trái."
+     "why": "Đoạn 3 chỉ nói đường phố 'have even been painted white in experimental projects' - dự án thử nghiệm, không phải toàn bộ → Trái."
     },
     {
      "type": "TFNG",
@@ -23488,7 +23488,7 @@ const CONTENT = {
       "D"
      ],
      "a": 2,
-     "why": "Đoạn 3: 'Big factories made chocolate faster and cheaper. Soon, normal families could buy it too' → đoạn C nói về máy móc và các gia đình bình thường."
+     "why": "Đoạn 3: 'Big factories made chocolate faster and cheaper' … 'Soon, normal families could buy it too' → đoạn C nói về máy móc và các gia đình bình thường."
     },
     {
      "type": "SC",
@@ -37492,6 +37492,38 @@ const CONTENT = {
    ]
   },
   {
+   "wtype": "Biểu đồ hỗn hợp",
+   "type": "Task 1",
+   "band": "Band 7,0",
+   "title": "Biểu đồ hỗn hợp tròn và bảng: nguồn điện và mức tiêu thụ điện",
+   "prompt": "The pie chart below shows the sources of electricity in a country in 2024, and the table shows electricity use by sector in 2015 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+   "dataDesc": "Biểu đồ hỗn hợp gồm biểu đồ tròn và bảng số liệu về điện của một nước. Biểu đồ tròn: nguồn điện năm 2024 — than đá 38%, khí đốt 27%, thủy điện 18%, điện gió 11%, điện mặt trời 6%. Bảng: mức tiêu thụ điện theo ngành, đơn vị TWh — công nghiệp 420 (2015) → 510 (2024); hộ gia đình 260 → 310; giao thông vận tải 40 → 95; tổng cộng 720 → 915. Xu hướng chính: nhiên liệu hóa thạch vẫn chiếm gần 2/3 nguồn điện, năng lượng tái tạo chiếm 35%; mọi ngành đều tăng tiêu thụ, giao thông tăng mạnh nhất (hơn gấp đôi).",
+   "model": "The pie chart shows where a country's electricity came from in 2024, while the table compares how much electricity different sectors used in 2015 and 2024.\n\nOverall, fossil fuels still produced most of the country's electricity in 2024, although renewable sources supplied nearly one third of the total. At the same time, total electricity use rose in every sector shown in the table, with transport recording by far the largest increase.\n\nIn 2024, coal was the largest single source, generating 38% of electricity, followed by gas at 27%. Together, these two fossil fuels accounted for almost two thirds of supply. Hydroelectric power contributed 18%, while wind and solar power supplied 11% and 6% respectively, giving renewables a combined share of 35%.\n\nThe table shows that industry remained the biggest user, with consumption rising from 420 terawatt hours in 2015 to 510 in 2024. Household use also grew, from 260 to 310 terawatt hours. Transport used the least electricity in both years, but its consumption more than doubled, from 40 to 95 terawatt hours, probably because of the rapid growth of electric vehicles. Overall, total use increased from 720 to 915 terawatt hours, an increase of more than one quarter in nine years.",
+   "analysis": "Cấu trúc 4 đoạn: đoạn 1 paraphrase đề bài, nêu rõ hai nguồn số liệu là biểu đồ tròn và bảng. Đoạn 2 là overview, chỉ ra hai điểm lớn: nhiên liệu hóa thạch vẫn chiếm đa số và tổng tiêu thụ tăng ở mọi ngành, không đưa số liệu chi tiết. Đoạn 3 mô tả biểu đồ tròn theo nhóm (hóa thạch rồi tái tạo). Đoạn 4 mô tả bảng theo từng ngành, kết thúc bằng tổng tăng. Điểm ghi điểm: đọc biểu đồ hỗn hợp bằng cách nhóm số liệu (gộp than + khí, gộp gió + mặt trời), dùng từ nối so sánh như respectively, more than doubled và accounted for.",
+   "phrases": [
+    {
+     "en": "accounted for almost two thirds of supply",
+     "vi": "chiếm gần hai phần ba tổng nguồn cung"
+    },
+    {
+     "en": "more than doubled",
+     "vi": "tăng hơn gấp đôi"
+    },
+    {
+     "en": "respectively",
+     "vi": "lần lượt"
+    },
+    {
+     "en": "renewable sources supplied nearly one third",
+     "vi": "các nguồn tái tạo cung cấp gần một phần ba"
+    },
+    {
+     "en": "recording by far the largest increase",
+     "vi": "ghi nhận mức tăng lớn nhất với khoảng cách rõ rệt"
+    }
+   ]
+  },
+  {
    "wtype": "Biểu đồ tròn",
    "type": "Task 1",
    "band": "Band 6,5",
@@ -37864,8 +37896,11 @@ const CONTENT = {
  ],
  "roleplay": [
   {
+   "id": "en-role-01",
+   "stage": 10,
    "title": "Part-time Job Interview - Phỏng vấn xin việc bán thời gian",
    "setting": "Bạn đến phỏng vấn cho một công việc bán thời gian tại một cửa hàng. Người phỏng vấn hỏi về kinh nghiệm, thời gian rảnh và lý do bạn muốn công việc này.",
+   "you": "Ứng viên xin việc bán thời gian",
    "partner": "Nhà tuyển dụng",
    "goal": "Trả lời rõ ràng, lịch sự và thuyết phục để được nhận vào làm.",
    "band": "Band 6,0",
@@ -37982,11 +38017,15 @@ const CONTENT = {
       "I really hope I can join your team"
      ]
     }
-   ]
+   ],
+   "tip": "Phỏng vấn: trả lời ngắn gọn, nêu kinh nghiệm thật + lý do muốn làm việc, hỏi lại giờ làm rõ ràng."
   },
   {
+   "id": "en-role-02",
+   "stage": 8,
    "title": "Checking in at a Hotel - Nhận phòng khách sạn và hỏi dịch vụ",
    "setting": "Bạn vừa đến một khách sạn sau chuyến đi dài và làm thủ tục nhận phòng, hỏi về bữa sáng, wifi và giờ trả phòng.",
+   "you": "Khách nhận phòng khách sạn",
    "partner": "Lễ tân khách sạn",
    "goal": "Nhận phòng suôn sẻ và hỏi đủ các thông tin cần thiết cho kỳ nghỉ.",
    "band": "Band 5,0",
@@ -38102,11 +38141,15 @@ const CONTENT = {
       "looking forward to our stay"
      ]
     }
-   ]
+   ],
+   "tip": "Nhận phòng: nói rõ tên đặt phòng và số đêm, hỏi giờ trả phòng trước khi lên phòng."
   },
   {
+   "id": "en-role-03",
+   "stage": 8,
    "title": "Booking a Clinic Appointment by Phone - Gọi điện đặt lịch hẹn với phòng khám",
    "setting": "Bạn gọi điện đến phòng khám để đặt lịch hẹn vì không khỏe, cần nói rõ nhu cầu và chọn giờ phù hợp.",
+   "you": "Người gọi điện đặt lịch khám",
    "partner": "Nhân viên phòng khám",
    "goal": "Đặt được lịch hẹn và nắm rõ những gì cần mang theo khi đến khám.",
    "band": "Band 5,0",
@@ -38221,11 +38264,15 @@ const CONTENT = {
       "send me a text message to confirm"
      ]
     }
-   ]
+   ],
+   "tip": "Đặt lịch qua điện thoại: nói rõ triệu chứng chính và giờ rảnh, ghi lại ngày giờ hẹn ngay."
   },
   {
+   "id": "en-role-04",
+   "stage": 9,
    "title": "At the Doctor - Đi khám bệnh và kể triệu chứng cho Bác sĩ",
    "setting": "Bạn đến phòng khám và kể cho Bác sĩ nghe các triệu chứng của mình, trả lời câu hỏi và nghe dặn dò.",
+   "you": "Bệnh nhân đi khám",
    "partner": "Bác sĩ",
    "goal": "Mô tả đúng triệu chứng để Bác sĩ chẩn đoán và kê đơn phù hợp.",
    "band": "Band 5,5",
@@ -38339,11 +38386,15 @@ const CONTENT = {
       "before or after meals"
      ]
     }
-   ]
+   ],
+   "tip": "Kể triệu chứng: nói rõ đau ở đâu, từ khi nào, mức độ ra sao rồi nghe kỹ hướng dẫn."
   },
   {
+   "id": "en-role-05",
+   "stage": 8,
    "title": "Asking the Way and Choosing Transport - Hỏi đường và chọn phương tiện đi lại",
    "setting": "Bạn là khách du lịch bị lạc ở một thành phố lạ và hỏi một người dân địa phương đường đến nơi cần đến cùng cách đi tiện nhất.",
+   "you": "Người hỏi đường",
    "partner": "Người dân địa phương",
    "goal": "Hiểu đúng chỉ đường và chọn được phương tiện phù hợp.",
    "band": "Band 5,0",
@@ -38449,11 +38500,15 @@ const CONTENT = {
      "tip": "Chú ý âm /tʃ/ (which, much, cheaper): Bật âm ch mạnh kèm hơi, môi hơi chu. Cả ba từ which, much và cheaper đều chứa âm này, đừng đọc thành âm s hay x.",
      "chunks": []
     }
-   ]
+   ],
+   "tip": "Hỏi đường: nghe hết chỉ dẫn rồi nhắc lại điểm mốc chính để chắc mình nhớ đúng."
   },
   {
+   "id": "en-role-06",
+   "stage": 10,
    "title": "Class Product Presentation - Thuyết trình giới thiệu sản phẩm trong lớp học",
    "setting": "Trong buổi học, bạn thuyết trình ngắn giới thiệu một sản phẩm hữu ích trước lớp và trả lời một câu hỏi ở cuối.",
+   "you": "Học sinh thuyết trình sản phẩm",
    "partner": "Người dẫn chương trình",
    "goal": "Trình bày có mở đầu, ba ý chính, kết luận rõ ràng và trả lời được câu hỏi.",
    "band": "Band 6,0",
@@ -38602,11 +38657,15 @@ const CONTENT = {
      "tip": "Chú ý âm /θ/ (thank, three, healthy): Cả ba từ đều cần đưa lưỡi ra răng cửa trên và thổi hơi. Luyện đọc cụm: thank you, three hundred, healthy.",
      "chunks": []
     }
-   ]
+   ],
+   "tip": "Thuyết trình sản phẩm: mở đầu nêu tên + lợi ích chính, kết thúc bằng lời mời dùng thử."
   },
   {
+   "id": "en-role-07",
+   "stage": 8,
    "title": "Small Talk with a New Colleague - Trò chuyện xã giao với đồng nghiệp mới",
    "setting": "Bạn mới chuyển đến một công ty và trò chuyện làm quen với một đồng nghiệp trong giờ nghỉ.",
+   "you": "Đồng nghiệp mới",
    "partner": "Đồng nghiệp mới",
    "goal": "Bắt chuyện tự nhiên, hỏi đáp qua lại và giữ không khí thân thiện.",
    "band": "Band 5,0",
@@ -38722,11 +38781,15 @@ const CONTENT = {
       "settle in very quickly"
      ]
     }
-   ]
+   ],
+   "tip": "Small talk với đồng nghiệp mới: hỏi chuyện nhẹ (cuối tuần, sở thích) rồi nhớ tên người ta."
   },
   {
+   "id": "en-role-08",
+   "stage": 10,
    "title": "Group Meeting: Dividing Project Work - Họp nhóm phân công bài tập",
    "setting": "Nhóm của bạn họp để phân công bài tập lớn: ai làm phần nào, hạn chót và lịch gặp lại.",
+   "you": "Thành viên nhóm học tập",
    "partner": "Bạn cùng nhóm",
    "goal": "Thống nhất được phần việc của mình và lịch trình của cả nhóm.",
    "band": "Band 6,0",
@@ -38839,11 +38902,15 @@ const CONTENT = {
       "wait until the last minute"
      ]
     }
-   ]
+   ],
+   "tip": "Họp nhóm: chia việc theo thế mạnh từng người, chốt hạn nộp và người tổng hợp."
   },
   {
+   "id": "en-role-09",
+   "stage": 9,
    "title": "A Polite Complaint about Food Delivery - Phàn nàn lịch sự về dịch vụ giao đồ ăn",
    "setting": "Đồ ăn bạn đặt giao đến rất chậm và còn sai món. Bạn gọi điện phàn nàn một cách lịch sự với nhân viên nhà hàng.",
+   "you": "Khách hàng phàn nàn",
    "partner": "Nhân viên nhà hàng",
    "goal": "Nói rõ vấn đề và đạt được cách xử lý thỏa đáng mà vẫn giữ thái độ lịch sự.",
    "band": "Band 5,5",
@@ -38957,11 +39024,15 @@ const CONTENT = {
       "sorting this out"
      ]
     }
-   ]
+   ],
+   "tip": "Phàn nàn lịch sự: nói rõ vấn đề + món bị sai, đề nghị đổi món hoặc hoàn tiền, giữ giọng nhẹ."
   },
   {
+   "id": "en-role-10",
+   "stage": 8,
    "title": "Shopping and Bargaining at the Market - Mua sắm và trả giá ở chợ",
    "setting": "Bạn mua một món đồ lưu niệm ở chợ và muốn mặc cả để được giá tốt hơn một chút.",
+   "you": "Người mua hàng ở chợ",
    "partner": "Người bán hàng",
    "goal": "Thương lượng khéo để mua được món đồ với giá hợp lý.",
    "band": "Band 5,0",
@@ -39076,11 +39147,15 @@ const CONTENT = {
      "tip": "Nối âm: here is nối thành hia-riz, hundred and nối liền nhau. Trọng âm rơi vào mangoes, hundred and fifty thousand và home. Ngữ điệu xuống vui vẻ ở cuối câu trả tiền.",
      "chunks": []
     }
-   ]
+   ],
+   "tip": "Trả giá ở chợ: khen món hàng trước rồi trả giá thấp hơn một chút, chấp nhận giá giữa."
   },
   {
+   "id": "en-role-11",
+   "stage": 9,
    "title": "Checking in at the Airport - Làm thủ tục ở sân bay",
    "setting": "Bạn làm thủ tục check-in tại sân bay cho một chuyến bay và hỏi về hành lý, ghế ngồi và cổng lên máy bay.",
+   "you": "Hành khách làm thủ tục bay",
    "partner": "Nhân viên hãng bay",
    "goal": "Hoàn tất check-in và nắm rõ giờ có mặt ở cổng lên máy bay.",
    "band": "Band 5,5",
@@ -39191,11 +39266,15 @@ const CONTENT = {
      "tip": "Chú ý âm /tʃ/ (watching, check): Âm ch bật hơi xuất hiện trong watching và check in. Chu môi nhẹ và bật mạnh hơn âm ch tiếng Việt một chút.",
      "chunks": []
     }
-   ]
+   ],
+   "tip": "Làm thủ tục bay: chuẩn bị hộ chiếu và vé, nghe kỹ cửa ra máy bay và giờ lên máy bay."
   },
   {
+   "id": "en-role-12",
+   "stage": 10,
    "title": "Viewing a Flat and Agreeing the Rent - Đi xem phòng và thỏa thuận thuê nhà",
    "setting": "Bạn đi xem một căn phòng cho thuê và hỏi chủ nhà về giá, đồ đạc, hóa đơn và quy định trước khi quyết định.",
+   "you": "Người đi thuê nhà",
    "partner": "Chủ nhà",
    "goal": "Hỏi đủ thông tin quan trọng để quyết định có thuê hay không.",
    "band": "Band 6,0",
@@ -39306,11 +39385,15 @@ const CONTENT = {
      "tip": "Nối âm: showing me around nối liền cả cụm, call you nối thành corl-yu khi nói nhanh. Trọng âm rơi vào around, questions và confirm. Ngữ điệu xuống ấm áp khi chốt lại lời cảm ơn.",
      "chunks": []
     }
-   ]
+   ],
+   "tip": "Đi xem phòng: hỏi đủ tiền thuê, tiền cọc, tiền điện nước và giờ giấc trước khi chốt."
   },
   {
+   "id": "en-role-13",
+   "stage": 1,
    "title": "Shopping at the Supermarket - Mua đồ ở siêu thị",
    "setting": "Bạn vào một siêu thị nhỏ gần nhà để mua sữa, bánh mì và trứng cho bữa sáng. Bạn hỏi nhân viên vị trí đồ, giá tiền và nhờ lấy thêm đồ.",
+   "you": "Khách mua hàng ở siêu thị",
    "partner": "Nhân viên siêu thị",
    "goal": "Hỏi được vị trí và giá, mua đủ ba món cần thiết và thanh toán lịch sự.",
    "band": "Band 0",
@@ -39419,11 +39502,15 @@ const CONTENT = {
       "Thank you very much"
      ]
     }
-   ]
+   ],
+   "tip": "Mua đồ ở siêu thị: hỏi vị trí kệ hàng trước, so sánh giá trước khi chọn."
   },
   {
+   "id": "en-role-14",
+   "stage": 1,
    "title": "Asking the Time and Catching the Bus - Hỏi giờ và đón xe buýt",
    "setting": "Bạn đứng ở trạm xe buýt trước cổng trường và không mang đồng hồ. Bạn hỏi một người đang chờ cùng trạm về giờ hiện tại và chuyến xe đi đến trường.",
+   "you": "Hành khách đi xe buýt",
    "partner": "Người chờ xe cùng trạm",
    "goal": "Hỏi được giờ hiện tại, biết đúng số xe, giờ xe đến và thời gian di chuyển.",
    "band": "Band 0",
@@ -39530,11 +39617,15 @@ const CONTENT = {
       "Thank you so much"
      ]
     }
-   ]
+   ],
+   "tip": "Hỏi giờ và đón xe: hỏi rõ giờ xe chạy và trạm xuống, đến sớm vài phút."
   },
   {
+   "id": "en-role-15",
+   "stage": 11,
    "title": "In-depth Job Interview - Phỏng vấn xin việc chuyên sâu",
    "setting": "Bạn ứng tuyển vị trí chuyên viên truyền thông tại một công ty lớn. Buổi phỏng vấn đi sâu vào kinh nghiệm, cách xử lý khó khăn, điểm yếu và định hướng nghề nghiệp của bạn.",
+   "you": "Ứng viên phỏng vấn xin việc",
    "partner": "Nhà tuyển dụng",
    "goal": "Trả lời sâu, có ví dụ cụ thể và giữ thái độ chuyên nghiệp, trung thực trong suốt buổi phỏng vấn.",
    "band": "Band 6,5",
@@ -39652,11 +39743,15 @@ const CONTENT = {
       "in the long term, I hope to"
      ]
     }
-   ]
+   ],
+   "tip": "Phỏng vấn sâu: kể kinh nghiệm bằng ví dụ cụ thể (việc gì, kết quả ra sao), không nói chung chung."
   },
   {
+   "id": "en-role-16",
+   "stage": 12,
    "title": "Presenting Research and Handling Tough Questions - Thuyết trình và trả lời chất vấn",
    "setting": "Bạn thuyết trình kết quả nghiên cứu về mảng xanh trong đô thị trước hội đồng và khán giả chuyên môn. Sau phần trình bày, bạn phải trả lời các câu hỏi chất vấn khó về bằng chứng, chi phí và tính khả thi.",
+   "you": "Người thuyết trình nghiên cứu",
    "partner": "Người điều phối và khán giả chất vấn",
    "goal": "Trình bày mạch lạc, bảo vệ luận điểm bằng bằng chứng và xử lý chất vấn một cách điềm tĩnh, thuyết phục.",
    "band": "Band 7,0",
@@ -39773,11 +39868,15 @@ const CONTENT = {
       "to conclude, the case rests on"
      ]
     }
-   ]
+   ],
+   "tip": "Thuyết trình nghiên cứu: nêu kết quả chính trước, khi bị chất vấn thì trả lời ngắn rồi mời câu hỏi tiếp."
   },
   {
+   "id": "en-role-17",
+   "stage": 8,
    "title": "Joining a Gym - Đăng ký thẻ thành viên phòng gym",
    "setting": "Bạn đến một phòng gym gần nhà để hỏi đăng ký thẻ thành viên. Nhân viên lễ tân giới thiệu các gói tập và giá tiền, giờ mở cửa, các lớp học nhóm và chính sách tập thử miễn phí trước khi bạn quyết định.",
+   "you": "Khách đăng ký phòng gym",
    "partner": "Nhân viên lễ tân phòng gym",
    "goal": "Hỏi rõ giá các gói, giờ mở cửa, các lớp học và buổi tập thử, rồi đăng ký gói phù hợp nhất với lịch của mình.",
    "band": "Band 5,0",
@@ -39894,11 +39993,15 @@ const CONTENT = {
       "looking forward to starting"
      ]
     }
-   ]
+   ],
+   "tip": "Đăng ký phòng gym: hỏi rõ gói tập, giờ mở cửa và có huấn luyện viên kèm không."
   },
   {
+   "id": "en-role-18",
+   "stage": 8,
    "title": "At the Doctor's - Khám bệnh tại phòng khám",
    "setting": "Bạn cảm thấy không khỏe đã ba ngày nay nên đến một phòng khám gần nhà. Bác sĩ hỏi về các triệu chứng, đo thân nhiệt, kiểm tra tiền sử dị ứng và kê đơn thuốc cho bạn.",
+   "you": "Bệnh nhân đi khám",
    "partner": "Bác sĩ tại phòng khám",
    "goal": "Kể rõ các triệu chứng của mình (đau họng, ho và sốt ba ngày), nói rõ tiền sử dị ứng penicillin và hỏi rõ cách uống thuốc cùng lịch tái khám.",
    "band": "Band 5,0",
@@ -40015,11 +40118,15 @@ const CONTENT = {
       "Thank you very much, doctor"
      ]
     }
-   ]
+   ],
+   "tip": "Khám bệnh: kể triệu chứng theo thứ tự thời gian, nói rõ thuốc đang dùng."
   },
   {
+   "id": "en-role-19",
+   "stage": 10,
    "title": "Explaining a Treatment Plan - Giải thích phác đồ điều trị",
    "setting": "Bạn là bác sĩ điều trị. Bệnh nhân của bạn vừa được chẩn đoán viêm phế quản và đang lo lắng. Bạn cần giải thích phác đồ điều trị, cách uống kháng sinh, tác dụng phụ có thể gặp và lịch tái khám bằng lời lẽ đơn giản, dễ hiểu.",
+   "you": "Bác sĩ giải thích phác đồ",
    "partner": "Bệnh nhân đang lo lắng",
    "goal": "Giải thích rõ phác đồ: uống kháng sinh hai lần một ngày sau bữa ăn trong 7 ngày và phải uống đủ liệu trình, thuốc có thể gây buồn ngủ, tái khám sau một tuần hoặc quay lại ngay nếu sốt cao hơn.",
    "band": "Band 6,0",
@@ -40136,11 +40243,15 @@ const CONTENT = {
       "come back if your fever gets higher"
      ]
     }
-   ]
+   ],
+   "tip": "Giải thích phác đồ: nói từng bước thật chậm, kiểm tra xem bệnh nhân đã hiểu chưa."
   },
   {
+   "id": "en-role-20",
+   "stage": 9,
    "title": "Booking a Specialist Appointment - Đặt lịch khám chuyên khoa",
    "setting": "Bạn gọi điện đến phòng khám tim mạch để đặt lịch khám cho bố của mình. Lễ tân hỏi về giấy giới thiệu từ bác sĩ gia đình, bảo hiểm y tế và đề xuất các khung giờ còn trống.",
+   "you": "Người đặt lịch khám chuyên khoa",
    "partner": "Lễ tân phòng khám tim mạch",
    "goal": "Đặt được lịch khám chuyên khoa tim mạch cho bố: xác nhận có giấy giới thiệu từ bác sĩ gia đình và thẻ bảo hiểm y tế, rồi chọn khung giờ sớm nhất còn trống vào sáng thứ Ba.",
    "band": "Band 5,5",
@@ -40257,7 +40368,8 @@ const CONTENT = {
       "on Tuesday morning"
      ]
     }
-   ]
+   ],
+   "tip": "Đặt lịch chuyên khoa: nói rõ chuyên khoa cần khám và mang theo hồ sơ cũ."
   }
  ],
  "listeningPlus": [
@@ -40387,7 +40499,7 @@ const CONTENT = {
    "section": "Section 2",
    "band": "Band 5,5",
    "topic": "Thông báo chuyến tham quan bảo tàng khoa học",
-   "text": "Welcome to the City Science Museum tour on Saturday the 18th. The bus leaves the main gate at 8:00 and returns at 4:30 in the afternoon. Tickets cost 120.000 đồng for adults and 60000 dong for children under 12 years old. Visitors will watch a 20 minute film and then join a hands-on workshop in Room 3. Please wear comfortable shoes and bring a bottle of water with you. Booking closes on Thursday at 5:00, so please register early at the front desk.",
+   "text": "Welcome to the City Science Museum tour on Saturday the 18th. The bus leaves the main gate at 8:00 and returns at 4:30 in the afternoon. Tickets cost 120,000 dong for adults and 60,000 dong for children under 12 years old. Visitors will watch a 20 minute film and then join a hands-on workshop in Room 3. Please wear comfortable shoes and bring a bottle of water with you. Booking closes on Thursday at 5:00, so please register early at the front desk.",
    "questions": [
     {
      "type": "MC",

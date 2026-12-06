@@ -477,7 +477,7 @@ input[type=text]:focus,input[type=number]:focus,input[type=email]:focus,input[ty
 <header class="app-topbar"><button class="btn" id="tbMenuBtn" aria-label="Mở hoặc đóng thanh bên">☰</button><input type="text" id="tbSearchInp" placeholder="🔍 Tìm bài học…" aria-label="Tìm bài học"><span class="tb-spacer"></span><button id="tutorFloatBtn" aria-label="Hỏi gia sư AI" title="Hỏi gia sư AI — hỏi bài, giải thích">🤖 <span>Hỏi gia sư AI</span></button><button class="btn" id="fmMusicBtn" aria-label="Tắt nhạc rừng" title="Nhạc rừng">🔊</button><button class="btn" id="tbAccountBtn">Tài khoản</button></header>
 <div id="previewBanner"></div>
 <main id="app"><div class="card"><p>Đang tải bài học…</p></div></main>
-<footer id="appFooter"><div><b>🐉 Học ngoại ngữ từ đầu</b><p class="mut">Miễn phí · Không quảng cáo giữa bài.</p></div><p class="mut">Học từ đầu, tới giao tiếp thật.</p></footer>
+<footer id="appFooter"><div><b>🐉 Học ngoại ngữ từ đầu</b><p class="mut">Miễn phí · Không quảng cáo giữa bài.</p></div><p class="mut">Học từ đầu, tới giao tiếp thật.</p><p class="mut">Web không liên kết với và không được chứng nhận bởi IELTS/TOEIC/HSK/TOPIK; đề thi thử do web tự soạn.</p></footer>
 </div>
 </div>
 <div id="toast"></div>
@@ -954,7 +954,7 @@ function wirePhotoWord() {
   }
   wirePhotoDraft();
 }
-function myWordNorm(w) { return String(w || "").trim().toLowerCase(); }
+function myWordNorm(w) { return String(w || "").trim().normalize("NFC").toLowerCase(); }
 function myWordDuplicate(bank, setIdx, w) {
   var n = myWordNorm(w), bankObj = null;
   myWordBanks().forEach(function (b) { if (b.key === bank) bankObj = b; });
@@ -3397,7 +3397,7 @@ function renderWeakPronDrill(app, l) {
   };
   var cb = document.getElementById("wpCheck"); if (cb) cb.onclick = function () {
     var v = (document.getElementById("wpType") || {}).value || "";
-    var norm = function (s) { return String(s || "").trim().toLowerCase(); };
+    var norm = function (s) { return String(s || "").trim().normalize("NFC").toLowerCase(); };
     judge(norm(v) === norm(word));
   };
   var sk = document.getElementById("wpSkip"); if (sk) sk.onclick = function () { l.idx = idx + 1; render(); };
@@ -6507,7 +6507,7 @@ function rbChBody(ch, ci, opts) {
   var isOpen = ch.status === "open";
   var chCefr = ieltsBandCefr(ch.band); /* v212: nhãn CEFR của chương (khung tổ chức) */
   var body = '';
-  if (!opts.embed) body += '<div class="row unit-banner"><b>PHẦN ' + (ci + 1) + ' · Chương ' + esc(ch.band) + ': ' + esc(ch.title) + (chCefr ? ' · CEFR ' + esc(chCefr.label) : '') + '</b><button class="btn" data-gbopen="' + esc(ch.band) + '">📖 Sổ tay chương</button></div>';
+  if (!opts.embed) body += '<div class="row unit-banner" title="Hình quy đổi IELTS–CEFR áp cho band tổng, không áp cho từng kỹ năng/chặng."><b>PHẦN ' + (ci + 1) + ' · Chương ' + esc(ch.band) + ': ' + esc(ch.title) + (chCefr ? ' · CEFR (ước lượng) ' + esc(chCefr.label) : '') + '</b><button class="btn" data-gbopen="' + esc(ch.band) + '">📖 Sổ tay chương</button></div>';
   else body += '<button class="btn" data-gbopen="' + esc(ch.band) + '">📖 Sổ tay chương</button>'; /* v170 FIX (13/11): than nhung bo banner (the tren da co) nhung nut So tay van phai co — moi chuong 1 nut mo so tay */
   body += '<details><summary><b>Mục tiêu</b></summary><p>' + esc(ch.goal) + '</p></details>'
 
@@ -7680,11 +7680,11 @@ function clCalHTML() {
      (1→A1 … 6→C2; so sánh cấp độ, hai bài thi không đo y hệt nhau). */
 var IELTS_BAND_CEFR = {
   "0": { code: null, label: "Dưới A1" },
-  "2,0": { code: "A1", label: "A1" }, "2,5": { code: "A1", label: "A1" },
-  "3,0": { code: "A2", label: "A2" }, "3,5": { code: "A2", label: "A2" },
+  "2,0": { code: "A1", label: "A1 (ước lượng, theo IDP)" }, "2,5": { code: "A1", label: "A1 (ước lượng, theo IDP)" },
+  "3,0": { code: "A2", label: "A2 (ước lượng, theo IDP)" }, "3,5": { code: "A2", label: "A2 (ước lượng, theo IDP)" },
   "4,0": { code: "B1", label: "B1" }, "4,5": { code: "B1", label: "B1" },
   "5,0": { code: "B1", label: "cuối B1 - bắt đầu B2" }, "5,5": { code: "B2", label: "B2 (đầu dải)" },
-  "6,0": { code: "B2", label: "B2" }, "6,5": { code: "B2", label: "B2" },
+  "6,0": { code: "B2", label: "B2" }, "6,5": { code: "B2", label: "B2 (vùng biên B2–C1)" },
   "7,0": { code: "C1", label: "C1" }, "7,5": { code: "C1", label: "C1" },
   "8,0": { code: "C1", label: "C1–C2 (vùng biên)" }, "8,5": { code: "C2", label: "C2" }, "9,0": { code: "C2", label: "C2" }
 };
@@ -7949,8 +7949,8 @@ function cefrGuideHTML() {
   }).join("");
   var conv = "";
   if (tr === "en") conv = '<p>· IELTS: theo bảng IELTS–CEFR chính thức (IELTS.org + IDP) — xem bảng điểm ở mục "Cách tính điểm" ngay trên đây. Band 5,0 = cuối B1 – bắt đầu B2; Band 5,5 = B2 (đầu dải); Band 8,0 là vùng biên C1/C2.</p>';
-  else if (tr === "zh") conv = '<p>· HSK: chuẩn HSK 3.0 (GF0025-2021) chỉ đối chiếu theo 3 bậc (sơ cấp 1–3 ≈ A1–A2, trung cấp 4–6 ≈ B1–B2, cao cấp 7–9 ≈ C1–C2), không có bảng quy đổi 1–1 chính thức — nên web ghi khoảng từng chặng kèm "ước lượng" (HSK 1→A1, 2→A1–A2, 3→A2–B1, 4→B1–B2, 5→B2–C1, 6→B2–C1). C2 tương ứng HSK 3.0 cấp 7–9, chưa có trên web.</p>';
-  else if (tr === "tc") conv = '<p>· TOEIC: theo bảng ETS ("Mapping the TOEIC Tests on the CEFR") — điểm tối thiểu từng phần Nghe 60/110/275/400/490, Đọc 60/115/275/385/455 cho A1/A2/B1/B2/C1; tổng tối thiểu 120/225/550/785/945. TOEIC chỉ quy đổi tới C1, không có C2. Nói/Viết (thang 0–200): Speaking — A1 từ 50, A2 từ 90, B1 từ 120, B2 từ 160, C1 từ 180; Writing — A1 từ 30, A2 từ 70, B1 từ 120, B2 từ 150, C1 từ 180 (điểm ước lượng, chỉ để tham khảo).</p>';
+  else if (tr === "zh") conv = '<p>· HSK: chuẩn HSK 3.0 (GF0025-2021) chỉ đối chiếu theo 3 bậc (sơ cấp 1–3 ≈ A1–A2, trung cấp 4–6 ≈ B1–B2, cao cấp 7–9 ≈ C1–C2), không có bảng quy đổi 1–1 chính thức — nên web ghi khoảng từng chặng kèm "ước lượng" (HSK 1→A1, 2→A1–A2, 3→A2–B1, 4→B1–B2, 5→B2–C1, 6→B2–C1). C2 tương ứng HSK 3.0 cấp 7–9, chưa có trên web. HSK 3.0 áp dụng cho đề thật từ 13/12/2026.</p>';
+  else if (tr === "tc") conv = '<p>· TOEIC Listening & Reading (Nghe–Đọc): theo bảng tham khảo do ETS công bố ("Mapping the TOEIC Tests on the CEFR") — điểm tối thiểu từng phần Nghe 60/110/275/400/490, Đọc 60/115/275/385/455 cho A1/A2/B1/B2/C1; tổng tối thiểu 120/225/550/785/945. TOEIC chỉ quy đổi tới C1, không có C2. Nói/Viết (thang 0–200): Speaking — A1 từ 50, A2 từ 90, B1 từ 120, B2 từ 160, C1 từ 180; Writing — A1 từ 30, A2 từ 70, B1 từ 120, B2 từ 150, C1 từ 180 (điểm ước lượng, chỉ để tham khảo). Bảng CEFR này của ETS áp cho bài thi Nghe–Đọc; điểm /990 của web quy theo bảng tham chiếu Wellington (ETS không công bố bảng chính thức — xem mục "Điểm TOEIC" ngay dưới), không phải điểm ETS công bố.</p>';
   else if (tr === "tp") conv = '<p>· TOPIK: theo bảng so sánh chính thức của NIIED (12/2023): TOPIK 1→A1, 2→A2, 3→B1, 4→B2, 5→C1, 6→C2. Đây là so sánh cấp độ, không phải chứng minh hai bài thi đo cùng kỹ năng.</p>';
   else conv = '<p>· IELTS: theo bảng IELTS–CEFR chính thức (IELTS.org + IDP). Band 5,0 = cuối B1 – bắt đầu B2; Band 5,5 = B2 (đầu dải); Band 8,0 là vùng biên C1/C2.</p>'
     + '<p>· HSK: chuẩn HSK 3.0 (GF0025-2021) chỉ đối chiếu theo 3 bậc (sơ cấp 1–3 ≈ A1–A2, trung cấp 4–6 ≈ B1–B2, cao cấp 7–9 ≈ C1–C2), không có bảng quy đổi 1–1 chính thức — nên web ghi khoảng từng chặng kèm "ước lượng" (HSK 1→A1, 2→A1–A2, 3→A2–B1, 4→B1–B2, 5→B2–C1, 6→B2–C1). C2 tương ứng HSK 3.0 cấp 7–9, chưa có trên web.</p>'
@@ -8012,10 +8012,10 @@ function notesBandTableMergedHTML() {
 /* v122: giai thich thang cham phat am MOT LAN o day (tab Huong dan) — khong
    rai ghi chu cach tinh diem lung tung tren cac man (luat v106). */
 var PRON_TIER_GUIDE_HTML = '<h4>Cách chấm phát âm</h4>'
-  + '<details><summary><b>Máy có nghe ra đúng từ/câu không</b></summary><p>Nghe mẫu rồi đọc to — máy báo nghe ra hay chưa nghe ra. Chỉ cần mic, không cần đăng nhập, không cần camera. Đây chưa phải điểm từng âm.</p></details>'
+  + '<details><summary><b>Máy có nghe ra đúng từ/câu không</b></summary><p>Nghe mẫu rồi đọc to — máy báo nghe ra hay chưa nghe ra. Chỉ cần mic, không cần đăng nhập, không cần camera. Đây chưa phải điểm từng âm. Chấm phát âm dựa trên nhận diện từ, không phải phân tích âm vị; một số lỗi âm vị có thể không bị phát hiện.</p></details>'
   + '<details><summary><b>Âm yếu gom lại</b></summary><p>Các âm hay sai được gom vào mục “Âm yếu của tôi” để ôn lại đúng âm đó.</p></details>'
-  + '<details><summary><b>Thanh điệu tiếng Trung</b></summary><p>Đọc to một âm tiết, máy đo cao độ giọng rồi vẽ đường giọng của bạn so với đường chuẩn của 4 thanh điệu và cho biết đúng hay chưa. Chạy ngay trên máy, không gửi âm thanh đi đâu.</p></details>'
-  + '<p><b>Chấm sâu chỉ cho bài nói dài và chỉ cho VIP:</b> AI chấm 4 tiêu chí (Nói: trôi chảy và mạch lạc, từ vựng, ngữ pháp, phát âm; Viết: đáp ứng đúng đề, mạch lạc và liên kết, từ vựng, ngữ pháp) chỉ áp cho bài nói/viết dài; tài khoản thường không có nút AI.</p>'
+  + '<details><summary><b>Thanh điệu tiếng Trung</b></summary><p>Đọc to một âm tiết, máy đo cao độ giọng rồi vẽ đường giọng của bạn so với đường chuẩn của 4 thanh điệu và cho biết đúng hay chưa. Chạy ngay trên máy, không gửi âm thanh đi đâu. Đây là đo cao độ từng âm tiết, không phải chấm điểm âm vị.</p></details>'
+  + '<p><b>AI chấm 4 tiêu chí chỉ cho bài nói/viết dài và chỉ cho VIP:</b> (Nói: trôi chảy và mạch lạc, từ vựng, ngữ pháp, phát âm; Viết: đáp ứng đúng đề, mạch lạc và liên kết, từ vựng, ngữ pháp) chỉ áp cho bài nói/viết dài; tài khoản thường không có nút AI. (Trong đó, Phát âm chỉ là phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy, không phải chấm từng âm.)</p>'
   + '<p>Chuẩn 80 là chuẩn nội bộ “đủ tốt để đi tiếp” — không khóa thẻ hay bài nào. Chẩn đoán phát âm đầu vào chỉ là ước lượng, không tính đạt chuẩn.</p>';
 function notesScoreHTML89() {
   var t = (typeof state !== "undefined" && state.track) || "en";
@@ -8023,7 +8023,7 @@ function notesScoreHTML89() {
      tier 1 con o guideVocab, tier 2+3 khong con o dau khac). */
   var PRON_TIER23_HTML = '<h4>Cách chấm phát âm</h4>'
     + '<details><summary><b>Âm yếu gom lại</b></summary><p>Các âm hay sai được gom vào mục “Âm yếu của tôi” để ôn lại đúng âm đó.</p></details>'
-    + '<details><summary><b>Thanh điệu tiếng Trung</b></summary><p>Đọc to một âm tiết, máy đo cao độ giọng rồi vẽ đường giọng của bạn so với đường chuẩn của 4 thanh điệu và cho biết đúng hay chưa. Chạy ngay trên máy, không gửi âm thanh đi đâu.</p></details>';
+    + '<details><summary><b>Thanh điệu tiếng Trung</b></summary><p>Đọc to một âm tiết, máy đo cao độ giọng rồi vẽ đường giọng của bạn so với đường chuẩn của 4 thanh điệu và cho biết đúng hay chưa. Chạy ngay trên máy, không gửi âm thanh đi đâu. Đây là đo cao độ từng âm tiết, không phải chấm điểm âm vị.</p></details>';
   if (t === "en") {
     return PRON_TIER23_HTML + '<h4>Bảng quy đổi điểm thô → band (Nghe/Đọc, thang 40 câu)</h4>'
       + '<p>' + RB_BAND_NOTE + '</p>'
@@ -8038,12 +8038,13 @@ function notesScoreHTML89() {
   }
   if (t === "zh") {
     return PRON_TIER23_HTML + '<h4>Điểm HSK</h4>'
-      + '<p>Thi thử HSK: màn kết quả quy ra điểm thang HSK (mỗi phần tối đa 100 điểm; tổng 200/300) kèm số câu đúng từng phần; đỗ khi tổng ≥120/200 (cấp 1–2) hoặc ≥180/300 (cấp 3–6). Điểm chỉ để tham khảo, không phải điểm HSK chính thức.</p>'
+      + '<p>Thi thử HSK: màn kết quả quy ra điểm thang HSK (mỗi phần tối đa 100 điểm; tổng 200/300) kèm số câu đúng từng phần; đỗ khi tổng ≥120/200 (cấp 1–2) hoặc ≥180/300 (cấp 3–4); cấp 5–6 không còn ngưỡng đỗ cố định từ 02/2013 (mốc 180/300 chỉ là mức tham khảo 60% khi xét tuyển). Điểm chỉ để tham khảo, không phải điểm HSK chính thức.</p>'
       + '<p>Thẻ từ tiếng Trung: đọc to chỉ cần mic — máy chỉ kiểm tra có nghe ra đúng từ không, chưa phải chấm từng âm; 80 là mức đủ tốt để đi tiếp, không khóa thẻ, đọc chưa đạt vẫn bấm “Tiếp tục →” được.</p>';
   }
   if (t === "tc") {
     return PRON_TIER23_HTML + '<h4>Điểm TOEIC</h4>'
       + '<p>Thi thử TOEIC: tổng tối đa 990. Điểm quy theo bảng tham chiếu Wellington (tổng hợp từ tài liệu luyện thi ETS) — ETS không công bố bảng chính thức; điểm chỉ là ước lượng, có thể lệch ±5–20 điểm, không tương đương điểm thi thật.</p>'
+      + '<p>Ngưỡng CEFR chỉ là hướng dẫn tối thiểu theo từng phần (Nghe/Đọc riêng) — ETS khuyên đánh giá hai phần riêng thay vì chỉ theo tổng điểm, và không dùng điểm cắt một cách cứng nhắc.</p>'
       + '<p>Thi thử đủ 200 câu; thi thử theo chặng rút gọn 120 câu.</p>'
       + '<p>Chuẩn 80 là chuẩn nội bộ “đủ tốt để đi tiếp” — không khóa thẻ hay bài nào.</p>';
   }
@@ -8238,7 +8239,7 @@ function trackPlanOptions89() {
 /* Một mốc thi thử thành một dòng, theo track. */
 function zhMockLine89(m) {
   var zc = zhStageCefr(m.hsk); /* v212: CEFR theo bậc HSK 3.0 (khoảng, ước lượng) */
-  return 'Thi thử HSK ' + esc(String(m.hsk)) + ' (' + esc(m.date) + '): Nghe ' + m.listen.c + '/' + m.listen.n + ' · Đọc ' + m.read.c + '/' + m.read.n + (m.write.essay ? ' · Viết: 1 bài luận (tự chấm)' : m.write.n === 0 ? ' · Viết: không có phần này' : ' · Viết ' + m.write.c + '/' + m.write.n) + ' · Tổng ' + m.total.c + '/' + m.total.n + ' câu' + (zc ? ' · CEFR (ước lượng): ' + zc.label : '');
+  return 'Thi thử HSK ' + esc(String(m.hsk)) + ' (' + esc(m.date) + '): Nghe ' + m.listen.c + '/' + m.listen.n + ' · Đọc ' + m.read.c + '/' + m.read.n + (m.write.essay ? ' · Viết: 1 bài tóm tắt (缩写, tự chấm)' : m.write.n === 0 ? ' · Viết: không có phần này' : ' · Viết ' + m.write.c + '/' + m.write.n) + ' · Tổng ' + m.total.c + '/' + m.total.n + ' câu' + (zc ? ' · CEFR (ước lượng): ' + zc.label : '');
 }
 function tcMockLine89(m) {
   var lab = { "tc-mock-200": "đủ 200 câu", "tc-mock-450": "chặng 450", "tc-mock-600": "chặng 600", "tc-mock-750": "chặng 750" }[m.milestone] || m.milestone;
@@ -8419,7 +8420,7 @@ function sourcesSelfHTML89() {
 }
 function sourcesStdHTML89() {
   var t = (typeof state !== "undefined" && state.track) || "en";
-  var hskStd = '<p>Nền tảng web theo Giáo trình chuẩn HSK (hệ 6 cấp cũ). Bảng đối chiếu số từ tích lũy: cột “Sách cũ” là thang của bộ giáo trình Bùi gửi; cột “Hệ E” là đề cương thi HSK 3.0 năm 2025 (đã đối chiếu văn bản gốc ngày 25/10/2026). Phần bổ sung từ hệ E (vượt ngoài sách cũ) sẽ có ở đợt sau — web không dùng số hệ F (khung dạy học GF 0025-2021) để ghi nhãn.</p>';
+  var hskStd = '<p>Nền tảng web theo Giáo trình chuẩn HSK (hệ 6 cấp cũ). Bảng đối chiếu số từ tích lũy: cột “Sách cũ” là thang của bộ giáo trình Bùi gửi; cột “Hệ E” là đề cương thi HSK 3.0 năm 2025 (đề thật áp dụng từ 13/12/2026; đã đối chiếu văn bản gốc ngày 25/10/2026). HSK 3.0 Cấp 1–6: 5.400 từ tích lũy (đề cương thi 2025); Cấp 7–9: ≈11.000 từ (chuẩn GF0025-2021: 11.092 từ). Từ mới từng cấp (sách cũ): 150/150/300/600/1.300/2.500; tích lũy: 150/300/600/1.200/2.500/5.000. Phần bổ sung từ hệ E (vượt ngoài sách cũ) sẽ có ở đợt sau — web không dùng số hệ F (khung dạy học GF 0025-2021) để ghi nhãn. Nhãn "HSK1–HSK6" trên web là CẤP theo hệ 6 cấp cũ (HSK 2.0), trừ khi ghi rõ "HSK 3.0". Danh mục học trên web theo khung HSK 2.0 nên có thể khác đề cương thi HSK 3.0 (vd số từ tích lũy, cấu trúc đề) — học theo web là học nền theo khung cũ, thi thật từ 13/12/2026 theo khung mới.</p>'; /* v285-016 (S7/D6) + v285-047 (ZH-S6) */
   if (t === "en") {
     return '<h3>Chuẩn IELTS tham chiếu</h3>'
       + '<p>Nguồn đối chiếu: nghiên cứu chuẩn IELTS chính thống 23/10 (Cambridge / IDP / British Council). Sách cũ có điểm đã lỗi thời nên phải đối chiếu lại, không tin hoàn toàn.</p>'
@@ -9949,7 +9950,7 @@ function pronWordChipsHTML(words, issues, aiRes, track) {
   var note = aiRes
     ? 'Điểm % từng từ: 100% là AI nghe đúng từ đó; dưới 100% là ước lượng từ bản ghi AI nghe được, không phải % riêng của máy chủ.'
     : 'Mỗi từ máy chủ chỉ trả nghe đúng hay chưa đúng nên % từng từ là 100% hoặc 0%; xanh là nghe đúng, đỏ là chưa đúng.';
-  return '<div class="elsa-words"><p><b>Điểm từng từ (AI nghe được):</b></p><p>' + chips + '</p><p class="mut">' + note + '</p></div>';
+  return '<div class="elsa-words"><p><b>Điểm từng từ (suy ra từ kết quả nghe theo từ — chưa phải chấm từng âm):</b></p><p>' + chips + '</p><p class="mut">' + note + '</p></div>';
 }
 /* ---------- v93: PHAT AM KIEU ELSA — loi theo tung am ---------- */
 /* Ghi chu thanh that (dat trong UI): may chu pronounce chi tra "nghe dung /
@@ -9957,7 +9958,7 @@ function pronWordChipsHTML(words, issues, aiRes, track) {
    Cac ket luan duoi day la SUY RA tu ket qua theo tu do (bang tu goc +
    ban ghi AI nghe duoc), ghi ro phuong phap trong giao dien; tuyet doi
    khong gia vo la diem am cua may chu. */
-function elsaNormWord(w) { return String(w || "").toLowerCase().replace(/[^a-zà-ỹ\s']/g, " ").replace(/\s+/g, " ").trim(); }
+function elsaNormWord(w) { return String(w || "").normalize("NFC").toLowerCase().replace(/[^a-zà-ỹ\uac00-\ud7a3\s']/g, " ").replace(/\s+/g, " ").trim(); }
 function elsaLev(a, b) {
   a = String(a || ""); b = String(b || "");
   if (!a && !b) return 1; if (!a || !b) return 0;
@@ -10092,7 +10093,7 @@ function elsaZhSyllableHTML(aiRes) {
   }).join(" ");
   var toneNote = "";
   if (aiRes.toneIssues && aiRes.toneIssues.length) toneNote = '<p class="mut">Thanh điệu cần sửa: ' + aiRes.toneIssues.map(function (t) { return esc(t.char) + ' (' + esc(t.pinyin) + ') — bạn nói thanh ' + t.heardTone; }).join('; ') + '.</p>';
-  return '<div class="elsa-syl"><p><b>Lỗi theo từng âm tiết:</b></p><p>' + chips + '</p>' + toneNote + '</div>';
+  return '<div class="elsa-syl"><p><b>Lỗi theo từng âm tiết (suy ra từ kết quả nghe theo từ — chưa phải chấm từng âm tiết):</b></p><p>' + chips + '</p>' + toneNote + '</div>';
 }
 
 /* ============ v131 — MAN CHI TIET TUNG AM TIET (ELSA muc 6 + P2 "oc sen" + TID U1) ============ */
@@ -10110,6 +10111,7 @@ var SYL_VOWELS = ["i:", "u:", "i", "u", "ɑ:", "ɔ:", "eɪ", "aɪ", "ɔɪ", "ə�
 /* Tra cach doc cua mot tu trong kho tu vung cua track (EN/TC: IPA; TP: phien am
    Latinh). Tra ve "" neu khong co trong kho — man chi tiet ghi ro chu khong doan. */
 function sylFindRead(track, word) {
+  word = String(word || "").normalize("NFC");
   var key = track + ":" + String(word || "").toLowerCase();
   if (key in SYL_IPA_CACHE) return SYL_IPA_CACHE[key];
   var w = String(word || "").toLowerCase(), out = "";
@@ -10765,7 +10767,7 @@ var quizOrderCache = {};
 function quizDispIdx(key, n) { if (!quizOrderCache[key] || quizOrderCache[key].length !== n) { var arr = []; for (var i = 0; i < n; i++) arr.push(i); quizOrderCache[key] = gameShuffle(arr); } return quizOrderCache[key]; }
 function quizDispClear() { quizOrderCache = {}; }
 function quizOptByOrig(sel, origIdx) { var found = null; $$(sel).forEach(function (b) { if (+b.dataset.i === origIdx) found = b; }); return found; }
-function gameNormSent(s) { return String(s || "").toLowerCase().replace(/[.!?,;:'"。、，；：？！·…「」『』（）《》〈〉【】—]/g, "").replace(/\s+/g, " ").trim(); } /* v126: bo ca dau cau tieng Trung */
+function gameNormSent(s) { return String(s || "").normalize("NFC").toLowerCase().replace(/[.!?,;:'"。、，；：？！·…「」『』（）《》〈〉【】—]/g, "").replace(/\s+/g, " ").trim(); } /* v126: bo ca dau cau tieng Trung */
 /* DOT 2e: nguon game track Trung (chi lay tu ngan hang Trung san co).
    - Noi tu: chu Han <-> nghia (the tu zhSets).
    - Giai ma chu: nhin chu Han + nghia, go lai PINYIN (khong can dau thanh).
@@ -10907,7 +10909,7 @@ function renderWeakSession(app, l) {
    Khong khoa, khong tru diem, khong ap luc. Het diem yeu thi bao ro,
    khong sinh bai rong. */
 var WeakEx_MAX = 10;
-function WeakEx_norm(s) { return String(s || "").trim().toLowerCase().replace(/\s+/g, " "); }
+function WeakEx_norm(s) { return String(s || "").trim().normalize("NFC").toLowerCase().replace(/\s+/g, " "); }
 function WeakEx_wordCount(s) { var t = String(s || "").trim(); return t ? t.split(/\s+/).length : 0; }
 function WeakEx_errSort(a, b) {
   var fa = a.fails || 0, fb = b.fails || 0;
@@ -11284,10 +11286,10 @@ var PRON_DIAG_SETS = {
     { w: "though", show: "though", read: "/ðəʊ/", vi: "mặc dù, tuy nhiên", sym: "ð", symVi: "âm /ð/ — đầu lưỡi chạm răng, rung dây thanh", target: { kind: "ph", sym: "ð" } },
     { w: "schedule", show: "schedule", read: "/ˈʃedjuːl/", vi: "lịch trình", sym: "ʃ", symVi: "âm /ʃ/ — môi tròn, lưỡi cong", target: { kind: "ph", sym: "ʃ" } },
     { w: "decision", show: "decision", read: "/dɪˈsɪʒn/", vi: "quyết định", sym: "ʒ", symVi: "âm /ʒ/ — như /ʃ/ nhưng rung dây thanh", target: { kind: "ph", sym: "ʒ" } },
-    { w: "leave", show: "leave", read: "/li:v/", vi: "rời đi, ra khỏi", sym: "i:", symVi: "nguyên âm dài /i:/ — kéo dài, miệng cười", target: { kind: "ph", sym: "i:" } },
+    { w: "leave", show: "leave", read: "/liːv/", vi: "rời đi, ra khỏi", sym: "i:", symVi: "nguyên âm dài /i:/ — kéo dài, miệng cười", target: { kind: "ph", sym: "i:" } },
     { w: "ticket", show: "ticket", read: "/ˈtɪkɪt/", vi: "vé", sym: "ɪ", symVi: "nguyên âm ngắn /ɪ/ — đọc ngắn, dứt khoát", target: { kind: "ph", sym: "ɪ" } },
     { w: "minutes", show: "minutes", read: "/ˈmɪnɪts/", vi: "biên bản họp", sym: "s", symVi: "phụ âm cuối /s/ — đọc rõ tiếng /s/ cuối từ", target: { kind: "ph", sym: "s" } },
-    { w: "terms", show: "terms", read: "/tɜ:mz/", vi: "điều kiện, điều khoản", sym: "z", symVi: "phụ âm cuối /z/ — đọc rõ tiếng /z/ cuối từ", target: { kind: "ph", sym: "z" } },
+    { w: "terms", show: "terms", read: "/tɜːmz/", vi: "điều kiện, điều khoản", sym: "z", symVi: "phụ âm cuối /z/ — đọc rõ tiếng /z/ cuối từ", target: { kind: "ph", sym: "z" } },
     { w: "booking", show: "booking", read: "/ˈbʊkɪŋ/", vi: "đặt chỗ", sym: "ŋ", symVi: "phụ âm cuối /ŋ/ — âm mũi, lưỡi chạm vòm mềm", target: { kind: "ph", sym: "ŋ" } },
     { w: "message", show: "message", read: "/ˈmesɪdʒ/", vi: "tin nhắn", sym: "dʒ", symVi: "âm /dʒ/ — như /tʃ/ nhưng rung dây thanh; chặn hơi rồi xát ra, không bật hơi", target: { kind: "ph", sym: "dʒ" } },
     { w: "fulfill", show: "fulfill", read: "/fʊlˈfɪl/", vi: "thực hiện, đáp ứng", sym: "ʊ", symVi: "nguyên âm ngắn /ʊ/ — môi tròn nhẹ, đọc ngắn", target: { kind: "ph", sym: "ʊ" } },
@@ -11343,7 +11345,7 @@ var PRON_DIAG_SETS = {
     { w: "국어", show: "국어", read: "gugeo · đọc [구거]", vi: "tiếng Hàn — môn quốc ngữ", sym: "biến âm · liên âm", symVi: "biến âm · liên âm — batchim ㄱ của 국 chuyển sang làm phụ âm đầu của 어 nên đọc [구거], không đọc “gugeo”", target: { kind: "tpPron", sym: "biến âm · liên âm" } }
   ]
 };
-function pronDiagNorm(s) { return String(s || "").toLowerCase().replace(/[.!?,;:'"。、，；：？！·…]/g, "").replace(/\s+/g, " ").trim(); }
+function pronDiagNorm(s) { return String(s || "").normalize("NFC").toLowerCase().replace(/[.!?,;:'"。、，；：？！·…]/g, "").replace(/\s+/g, " ").trim(); }
 /* ---------- v122: TANG 1 — thang cham duy nhat cho moi cho "doc to" ----------
    Ke hoach phat am tot nhat §2 ("mot thang, ba tang, mot loi giai thich").
    Nhan giong cua trinh duyet (SpeechRecognition) chi tra loi NHI PHAN "may
@@ -11562,6 +11564,7 @@ var TP_INIT_JAMO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ",
 var TP_MED_JAMO = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
 var TP_FIN_JAMO = ["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
 function tpJamo(word) {
+  word = String(word || "").normalize("NFC");
   var ch = String(word || "")[0]; if (!ch) return null;
   var code = ch.charCodeAt(0) - 0xAC00; if (code < 0 || code > 11171) return null;
   return { init: Math.floor(code / 588), med: Math.floor((code % 588) / 28), fin: code % 28 };
@@ -12465,7 +12468,7 @@ function renderPronDiag(app, l) {
     } else {
       h += '<p><b>Bạn đọc đúng hết ' + sets.length + ' mẫu! 🎉</b></p><p class="mut">Các âm khó trong đợt chẩn đoán này bạn đều đọc được. Hãy xem các âm khó khác nên luyện thêm ở khu phát âm.</p><p><button class="btn" id="pdMore">Xem các âm khó nên luyện thêm →</button></p>';
     }
-    h += '<p class="mut">Chẩn đoán này chấm được âm đơn và phụ âm cuối bằng cách nghe qua trình duyệt — chưa chấm được trọng âm, ngữ điệu hay biến điệu (máy nghe có thể trả đúng chữ dù thanh hơi lệch). Trọng âm và ngữ điệu luyện ở 12 chủ đề phát âm theo band. Chuẩn 80 là chuẩn nội bộ “đủ tốt để đi tiếp” — chẩn đoán không khóa thẻ hay bài nào.</p>'
+    h += '<p class="mut">Chẩn đoán này chỉ nghe ra đúng/sai từng từ mẫu qua trình duyệt, rồi suy ra âm nào hay sai — chưa chấm được từng âm đơn hay phụ âm cuối, chưa chấm được trọng âm, ngữ điệu hay biến điệu (máy nghe có thể trả đúng chữ dù thanh hơi lệch). Trọng âm và ngữ điệu luyện ở 12 chủ đề phát âm theo band. Chuẩn 80 là chuẩn nội bộ “đủ tốt để đi tiếp” — chẩn đoán không khóa thẻ hay bài nào.</p>'
       + '<p><button class="btn btn-primary" id="pdAgain">Kiểm tra lại</button></p></div>';
     app.innerHTML = h;
     wireBack();
@@ -13540,8 +13543,8 @@ var TP4_READ = {
   extra: [{ q: "Buổi trưa Minjun ăn cơm ở đâu?", o: ["Ở nhà ăn.", "Ở nhà.", "Ở trường.", "Ở công ty."], a: 0, why: "식당에서 밥을 먹습니다: ăn cơm ở nhà ăn." }]
 };
 var TP4_SPEAK = [
-  { ko: "안녕하세요. 저는 민수입니다. 저는 학생입니다.", rr: "Annyeonghaseyo. Jeoneun Minsu-imnida. Jeoneun haksaeng-imnida.", vi: "Xin chào. Tôi là Minsu. Tôi là học sinh." },
-  { ko: "저는 매일 아침 7시에 일어나요. 학교에 버스로 가요.", rr: "Jeoneun maeil achim 7-sie ireonayo. Hakgyoe beoseuro gayo.", vi: "Mỗi ngày tôi dậy lúc 7 giờ sáng. Tôi đi xe buýt tới trường." },
+  { ko: "안녕하세요. 저는 민수입니다. 저는 학생입니다.", rr: "Annyeonghaseyo. Jeoneun Minsuimnida. Jeoneun haksaengimnida.", vi: "Xin chào. Tôi là Minsu. Tôi là học sinh." },
+  { ko: "저는 매일 아침 7시에 일어나요. 학교에 버스로 가요.", rr: "Jeoneun maeil achim 7sie ireonayo. Hakgyoe beoseuro gayo.", vi: "Mỗi ngày tôi dậy lúc 7 giờ sáng. Tôi đi xe buýt tới trường." },
   { ko: "저는 한국어를 좋아해요. 한국 드라마를 보면서 공부해요.", rr: "Jeoneun hangugeoreul joahaeyo. Hanguk deuramareul bomyeonseo gongbuhaeyo.", vi: "Tôi thích tiếng Hàn. Tôi học trong lúc xem phim truyền hình Hàn Quốc." }
 ];
 var TP4_WRITE = {
@@ -13569,6 +13572,7 @@ function e4SpeakMatch(transcript, ref, track) {
   }
   var norm = function (x) {
     var s = String(x || "").toLowerCase();
+    if (track === "tp") s = s.normalize("NFC");
     if (track === "tp") s = s.replace(/[^\uac00-\ud7a3a-z0-9\s']/g, " ");
     else s = s.replace(/[^a-z0-9\s']/g, " ");
     return s.replace(/\s+/g, " ").trim();
@@ -14119,7 +14123,7 @@ function vocabKnownRenderResult(resultEl, aiScore, mirrorScore, ok, reason, opts
   opts = opts || {};
   var useBar = !!opts.onSkip;
   var s = '<div class="qblock vocab-result">'
-    + '<p><b>Điểm tiếng AI: ' + (aiScore == null ? 'chưa có' : aiScore + '/100') + '</b></p>';
+    + '<p><b>Điểm nghe theo từ của AI (ước lượng): ' + (aiScore == null ? 'chưa có' : aiScore + '/100') + '</b></p>';
   if (opts.elsa) s += elsaSoundVerdictHTML(opts.elsa.sym, opts.elsa.word, opts.elsa.aiRes, !!opts.elsa.tc);
   if (ok) s += '<p>Đã đạt chuẩn.</p>';
   else {
@@ -14149,7 +14153,7 @@ function vocabKnownGrade(aiScore, mirrorScore, opts) {
   var chk;
   if (micDenied) chk = { ok: false, reason: 'Mic bị từ chối — bật lại quyền mic rồi chấm lại. Chưa tính đạt chuẩn.' };
   else if (aiScore == null) chk = { ok: false, reason: opts.estimatedOnly ? 'Chưa đăng nhập nên điểm tiếng chỉ là ước lượng tại chỗ — chưa tính đạt chuẩn. Đăng nhập ở Hồ sơ của tôi → Tài khoản rồi đọc lại.' : 'Chưa có điểm tiếng AI — đăng nhập ở Hồ sơ của tôi → Tài khoản rồi đọc lại.' };
-  else if (aiScore < 80) chk = { ok: false, reason: 'Điểm tiếng AI ' + aiScore + '/100 chưa đạt 80 — đọc lại cho rõ từng âm.' };
+  else if (aiScore < 80) chk = { ok: false, reason: 'Điểm nghe theo từ của AI (ước lượng) ' + aiScore + '/100 — dưới mốc nội bộ 80, đọc lại cho rõ từng âm.' };
   else chk = { ok: true, reason: 'Đã đạt chuẩn: tiếng AI ' + aiScore + '/100.' };
   var lgIn = false; try { lgIn = !!(typeof authState !== "undefined" && authState.user); } catch (e) {}
   /* v93: luu diem phat am lan gan nhat cua THE NAY (chi khi do duoc it nhat
@@ -14596,8 +14600,8 @@ function vkZhPanelHTML(vk, c, cards, pos, d) {
   } else {
     var zp = d ? zhPronGet(d, pos) : null;
     if (zp && zp.gradedLanguage === "zh" && zp.score != null) {
-      if (zp.score >= 80) h += '<p>AI chấm: ' + zp.score + '% — đã đạt chuẩn 80.</p>';
-      else h += '<p>AI chấm: ' + zp.score + '% — chưa đạt 80, tập lại từ đỏ.</p>';
+      if (zp.score >= 80) h += '<p>AI chấm theo từ (ước lượng): ' + zp.score + '% — trên mốc nội bộ 80.</p>';
+      else h += '<p>AI chấm theo từ (ước lượng): ' + zp.score + '% — dưới mốc nội bộ 80, tập lại từ đỏ.</p>';
       /* v93: loi theo tung am tiet (ELSA) khi may chu tra words[]. */
       if (zp.words && zp.words.length) h += elsaZhSyllableHTML(zp);
     } else if (vk.pronAttempted) {
@@ -16910,7 +16914,7 @@ function phPassCheck(aiScore, mirrorScore, opts) {
   opts = opts || {};
   if (opts.micDenied) return { ok: false, reason: "Mic bị từ chối — bật lại quyền mic rồi tập lại." };
   if (aiScore == null) return { ok: false, reason: "Chưa có điểm AI — cần đăng nhập ở Hồ sơ của tôi → Tài khoản rồi bấm nút “Phát âm” tập lại (AI chấm luôn khi dừng ghi)." };
-  if (aiScore < 80) return { ok: false, reason: "Điểm tiếng AI " + aiScore + "/100 chưa đạt 80 — tập lại từ yếu tô đỏ/vàng." };
+  if (aiScore < 80) return { ok: false, reason: "Điểm nghe theo từ của AI (ước lượng) " + aiScore + "/100 — dưới mốc nội bộ 80, đọc lại cho rõ từng âm." };
   return { ok: true, reason: "Đã đạt chuẩn: tiếng AI " + aiScore + "/100." };
 }
 function phMirrorScoreNow(l) {
@@ -17031,7 +17035,7 @@ function phPracticeFinish(app, step, l, sym, aiScore, mirrorScore) {
       ? { words: MR.lastPronWords, issues: MR.lastPronIssues || [], transcript: MR.lastPronTranscript || "", score: aiScore } : null;
     var phExWord = phExampleWord(sym, pronUseTc(l)); /* v237 W-B: đường TC chấm theo từ TOEIC */
     res.innerHTML = '<div class="qblock">'
-      + '<p><b>Điểm tiếng AI: ' + (aiScore == null ? 'chưa có' : aiScore + '/100') + '</b></p>'
+      + '<p><b>Điểm nghe theo từ của AI (ước lượng): ' + (aiScore == null ? 'chưa có' : aiScore + '/100') + '</b></p>'
       + (phAiRes ? pronWordChipsHTML(MR.lastPronWords, MR.lastPronIssues, phAiRes, "en") : '')
       + elsaSoundVerdictHTML(sym, phExWord, phAiRes, pronUseTc(l))
       + (chk.ok ? '<p>Đã đạt chuẩn — tự qua âm.</p>' : phActs.map(function (a) { return '<p>' + esc(a) + '</p>'; }).join('') + '<p class="mut">Bỏ qua không tính là đạt.</p>')
@@ -18254,8 +18258,8 @@ function mrLocalAudioEstimate(transcript, ref) {
   if (!t) return { score: null, note: "không nghe được bản ghi — hãy đọc to từ ví dụ và thử lại (chưa chấm tiếng)" };
   if (!r) return { score: null, note: "âm này chưa có từ ví dụ để đối chiếu tiếng" };
   var words = t.split(" ");
-  if (words.indexOf(r) >= 0) return { score: 90, note: "nghe đúng từ ví dụ “" + ref + "” — bản ghi trình duyệt chỉ là ước lượng, chưa phải AI chấm" };
-  return { score: 40, note: "nghe được “" + t + "” nhưng chưa đúng từ ví dụ “" + ref + "” — bản ghi trình duyệt chỉ là ước lượng, chưa phải AI chấm" };
+  if (words.indexOf(r) >= 0) return { score: null, note: "nghe đúng từ ví dụ “" + ref + "” — bản ghi trình duyệt chỉ là ước lượng, chưa phải AI chấm" };
+  return { score: null, note: "nghe được “" + t + "” nhưng chưa đúng từ ví dụ “" + ref + "” — bản ghi trình duyệt chỉ là ước lượng, chưa phải AI chấm" };
 }
 function mrCallPronounce(audioBase64, mimeType, referenceText, opts) {
   /* Chi dung cho guong — KHONG cham vao stub callPronounce (buoc 7 phat am). */
@@ -23307,7 +23311,7 @@ function renderSkillWrite(app, l) {
     /* v104: bài tự đối chiếu (thường) ghi rõ "Tự đánh giá — không có band
        máy"; bài VIP có band AI thì giữ nhãn Máy ước lượng như cũ. */
     var attBandLine = att.selfCheck ? "Tự đánh giá — không có band máy (AI chấm chỉ mở cho VIP)"
-      : (att.aiBand != null ? "Band AI chấm: <b>" + fmtBandComma(att.aiBand) + '</b> <span class="mut">(Máy ước lượng — không phải điểm thi thật)</span>' : "Band AI chấm: <b>?</b> <span class=\"mut\">(Máy ước lượng — không phải điểm thi thật)</span>");
+      : (att.aiBand != null ? "Band ước lượng (AI chấm): <b>" + fmtBandComma(att.aiBand) + '</b> <span class="mut">(Máy ước lượng — không phải điểm thi thật)</span>' : "Band ước lượng (AI chấm): <b>?</b> <span class=\"mut\">(Máy ước lượng — không phải điểm thi thật)</span>");
     app.innerHTML = skillHead("Viết — " + w.title, w.type + (w.band ? " · " + w.band : "")) + finishSummaryHTML("Bạn đã hoàn thành bài viết 6 bước!", '<p>' + attBandLine + '</p><p class="mut">Cả hai bản đã lưu trong tiến trình của bạn.</p>', "") + '<div class="qblock"><h3>Đối chiếu 2 cột — bản gốc và bản sửa</h3><div class="row"><div style="flex:1"><b>Bản gốc (bản nháp)</b><p>' + esc(att.draft || "") + '</p></div><div style="flex:1"><b>Bản sửa (đã lưu)</b><p>' + esc(att.rewrite || "") + '</p></div></div><p class="mut">Bản gốc để đối chiếu, bản sửa là bản bạn đã sửa theo ' + (att.selfCheck ? 'những gì rút ra khi đối chiếu bài mẫu' : 'góp ý AI') + ' — cả hai đều đã lưu.</p></div>';
     wireBack();
     var ns = $("#btnNextStep"); if (ns) { ns.textContent = "Về Luyện tập"; ns.onclick = function () { backFromLesson(); }; }
@@ -24182,7 +24186,7 @@ function renderFreeWrite(app, l) {
   if (step === 3) {
     var att = (state.freeWriteAttempts || {})[key] || {};
     var attBandLine = att.selfCheck ? "Tự đánh giá — không có band máy (AI chấm chỉ mở cho VIP)"
-      : (att.aiBand != null ? "Band AI chấm: <b>" + fmtBandComma(att.aiBand) + '</b> <span class="mut">(Máy ước lượng — không phải điểm thi thật)</span>' : "Band AI chấm: <b>?</b> <span class=\"mut\">(Máy ước lượng — không phải điểm thi thật)</span>");
+      : (att.aiBand != null ? "Band ước lượng (AI chấm): <b>" + fmtBandComma(att.aiBand) + '</b> <span class="mut">(Máy ước lượng — không phải điểm thi thật)</span>' : "Band ước lượng (AI chấm): <b>?</b> <span class=\"mut\">(Máy ước lượng — không phải điểm thi thật)</span>");
     app.innerHTML = skillHead("Viết câu tự do — " + src.title, trackLabel + " · Ngữ pháp") + finishSummaryHTML("Bạn đã hoàn thành bài viết câu tự do!", '<p>' + attBandLine + '</p><p class="mut">Cả hai bản đã lưu trong tiến trình của bạn.</p>', "", { starsKey: key })
       + '<div class="qblock"><h3>Đối chiếu 2 cột — câu gốc và câu sửa</h3><div class="row"><div style="flex:1"><b>Câu gốc</b><p>' + esc(att.draft || "") + '</p></div><div style="flex:1"><b>Câu sửa (đã lưu)</b><p>' + esc(att.rewrite || "") + '</p></div></div><p class="mut">Câu gốc để đối chiếu, câu sửa là câu bạn đã sửa theo ' + (att.selfCheck ? 'những gì rút ra khi tự chấm và đối chiếu câu mẫu' : 'góp ý AI') + ' — cả hai đều đã lưu.</p></div>';
     wireBack();
@@ -25003,7 +25007,7 @@ function callAiTutorSpeaking(transcript, refText, pronounceScore, pronounceDetai
       client.auth.getSession().then(function (res) {
         var sess = res && res.data && res.data.session;
         if (!sess || !sess.access_token) { reject(loginMsg); return; }
-        var body = { message: "Chấm bài Nói IELTS này theo đúng 4 tiêu chí chính thức, mỗi tiêu chí 25%: (1) Nói trôi chảy và mạch lạc, (2) Từ vựng, (3) Ngữ pháp và câu, (4) Phát âm. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì band cao, thấp thì band thấp, không bịa ngược). Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <số> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "BÀI MẪU THÍ SINH NÓI THEO:\n" + refText + "\nBẢN GHI NGHE ĐƯỢC CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM TỪNG CÂU:\n" + pronounceDetail };
+        var body = { message: "Chấm bài Nói IELTS này theo đúng 4 tiêu chí chính thức, mỗi tiêu chí 25%: (1) Nói trôi chảy và mạch lạc, (2) Từ vựng, (3) Ngữ pháp và câu, (4) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm). Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì band cao, thấp thì band thấp, không bịa ngược). Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <số> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "BÀI MẪU THÍ SINH NÓI THEO:\n" + refText + "\nBẢN GHI NGHE ĐƯỢC CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM TỪNG CÂU:\n" + pronounceDetail };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
             if (!resp.ok) return aiReject(resp, loginMsg);
@@ -25032,7 +25036,7 @@ function callAiTutorTpWord(transcript, refText, pronounceScore, pronounceDetail)
       client.auth.getSession().then(function (res) {
         var sess = res && res.data && res.data.session;
         if (!sess || !sess.access_token) { reject(loginMsg); return; }
-        var body = { message: "Chấm cách đọc to 1 từ tiếng Hàn này theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm — đọc đúng từng âm tiết, phụ âm cuối (patchim) và âm căng nếu có; (2) Trôi chảy — đọc liền một hơi, không ngập ngừng hay ngắt quãng giữa các âm tiết; (3) Từ vựng — đọc đúng từ cần đọc, không nhầm sang từ khác gần âm; (4) Ngữ pháp và câu — đọc đúng dạng từ như trong câu ví dụ kèm theo, không thêm hay bớt âm tiết làm đổi dạng từ. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì band cao, thấp thì band thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <số> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng từ người học đọc> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng từ yếu> — <vì sao yếu/sai> — Sửa thành: <cách đọc đúng, ghi bằng chữ Hangul + phiên âm>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng từ> — <vì sao nên nâng cấp để đọc hay hơn> — Viết lại: <cách đọc hay hơn, ghi bằng chữ Hangul + phiên âm>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "TỪ CẦN ĐỌC:\n" + refText + "\nBẢN GHI NGHE ĐƯỢC CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM:\n" + pronounceDetail };
+        var body = { message: "Chấm cách đọc to 1 từ tiếng Hàn này theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — đọc đúng từng âm tiết, phụ âm cuối (patchim) và âm căng nếu có; (2) Trôi chảy — đọc liền một hơi, không ngập ngừng hay ngắt quãng giữa các âm tiết; (3) Từ vựng — đọc đúng từ cần đọc, không nhầm sang từ khác gần âm; (4) Ngữ pháp và câu — đọc đúng dạng từ như trong câu ví dụ kèm theo, không thêm hay bớt âm tiết làm đổi dạng từ. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì band cao, thấp thì band thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <số> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng từ người học đọc> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng từ yếu> — <vì sao yếu/sai> — Sửa thành: <cách đọc đúng, ghi bằng chữ Hangul + phiên âm>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng từ> — <vì sao nên nâng cấp để đọc hay hơn> — Viết lại: <cách đọc hay hơn, ghi bằng chữ Hangul + phiên âm>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "TỪ CẦN ĐỌC:\n" + refText + "\nBẢN GHI NGHE ĐƯỢC CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM:\n" + pronounceDetail };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
             if (!resp.ok) {
@@ -25066,7 +25070,7 @@ function callAiTutorTcWord(transcript, refText, pronounceScore, pronounceDetail)
       client.auth.getSession().then(function (res) {
         var sess = res && res.data && res.data.session;
         if (!sess || !sess.access_token) { reject(loginMsg); return; }
-        var body = { message: "Chấm cách đọc to 1 từ TOEIC này theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm — đọc đúng từng âm tiết, trọng âm rơi đúng âm tiết và các âm khó của từ tiếng Anh (giọng Anh-Anh); (2) Trôi chảy — đọc liền một hơi, không ngập ngừng hay ngắt quãng giữa các âm tiết; (3) Từ vựng — đọc đúng từ cần đọc, không nhầm sang từ khác gần âm; (4) Ngữ pháp và câu — đọc đúng dạng từ như trong câu ví dụ kèm theo, không thêm hay bớt âm tiết làm đổi dạng từ. Tiêu chí Phát âm phải neo điểm chấm vừa rồi đã cho (điểm chấm vừa rồi cao thì band cao, thấp thì band thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <số> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng từ người học đọc> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng từ yếu> — <vì sao yếu/sai> — Sửa thành: <cách đọc đúng, ghi bằng từ tiếng Anh + phiên âm>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng từ> — <vì sao nên nâng cấp để đọc hay hơn> — Viết lại: <cách đọc hay hơn, ghi bằng từ tiếng Anh + phiên âm>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "TỪ CẦN ĐỌC:\n" + refText + "\nBẢN GHI NGHE ĐƯỢC CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM CHẤM VỪA RỒI: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM:\n" + pronounceDetail };
+        var body = { message: "Chấm cách đọc to 1 từ TOEIC này theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — đọc đúng từng âm tiết, trọng âm rơi đúng âm tiết và các âm khó của từ tiếng Anh (giọng Anh-Anh); (2) Trôi chảy — đọc liền một hơi, không ngập ngừng hay ngắt quãng giữa các âm tiết; (3) Từ vựng — đọc đúng từ cần đọc, không nhầm sang từ khác gần âm; (4) Ngữ pháp và câu — đọc đúng dạng từ như trong câu ví dụ kèm theo, không thêm hay bớt âm tiết làm đổi dạng từ. Tiêu chí Phát âm phải neo điểm chấm vừa rồi đã cho (điểm chấm vừa rồi cao thì band cao, thấp thì band thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <số> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng từ người học đọc> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng từ yếu> — <vì sao yếu/sai> — Sửa thành: <cách đọc đúng, ghi bằng từ tiếng Anh + phiên âm>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng từ> — <vì sao nên nâng cấp để đọc hay hơn> — Viết lại: <cách đọc hay hơn, ghi bằng từ tiếng Anh + phiên âm>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "TỪ CẦN ĐỌC:\n" + refText + "\nBẢN GHI NGHE ĐƯỢC CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM CHẤM VỪA RỒI: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM:\n" + pronounceDetail };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
             if (!resp.ok) {
@@ -25102,7 +25106,7 @@ function callAiTutorHskkSpeak(transcript, refText, pronounceScore, pronounceDeta
       client.auth.getSession().then(function (res) {
         var sess = res && res.data && res.data.session;
         if (!sess || !sess.access_token) { reject(loginMsg); return; }
-        var body = { message: "Chấm bài nói HSKK 3 cấp (Sơ cấp/Trung cấp/Cao cấp) này theo đúng 4 tiêu chí, mỗi tiêu chí 25%, cho điểm mỗi tiêu chí theo thang 0–100: (1) Phát âm — đọc đúng thanh điệu và pinyin từng âm tiết, đọc rõ từng âm tiết, không lẫn thanh điệu; (2) Trôi chảy và mạch lạc — nói liền mạch, đúng thứ tự ý, không ngập ngừng hay ngắt quãng giữa các câu; (3) Từ vựng — dùng đúng từ đã học cho tình huống/câu hỏi, không dùng sai từ; (4) Ngữ pháp và câu — câu đúng ngữ pháp tiếng Trung, đủ thành phần câu, đúng trật tự từ. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì điểm cao, thấp thì thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <điểm 0–100> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu yếu> — <vì sao yếu/sai> — Sửa thành: <cách nói đúng, ghi bằng chữ Hán + pinyin>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <cách nói hay hơn, ghi bằng chữ Hán + pinyin>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "TÌNH HUỐNG/CÂU HỎI + BÀI MẪU:\n" + refText + "\nBẢN GHI CÂU TRẢ LỜI MỞ CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM:\n" + pronounceDetail };
+        var body = { message: "Chấm bài nói HSKK 3 cấp (Sơ cấp/Trung cấp/Cao cấp) này theo đúng 4 tiêu chí, mỗi tiêu chí 25%, cho điểm mỗi tiêu chí theo thang 0–100: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — đọc đúng thanh điệu và pinyin từng âm tiết, đọc rõ từng âm tiết, không lẫn thanh điệu; (2) Trôi chảy và mạch lạc — nói liền mạch, đúng thứ tự ý, không ngập ngừng hay ngắt quãng giữa các câu; (3) Từ vựng — dùng đúng từ đã học cho tình huống/câu hỏi, không dùng sai từ; (4) Ngữ pháp và câu — câu đúng ngữ pháp tiếng Trung, đủ thành phần câu, đúng trật tự từ. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì điểm cao, thấp thì thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <điểm 0–100> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu yếu> — <vì sao yếu/sai> — Sửa thành: <cách nói đúng, ghi bằng chữ Hán + pinyin>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <cách nói hay hơn, ghi bằng chữ Hán + pinyin>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "TÌNH HUỐNG/CÂU HỎI + BÀI MẪU:\n" + refText + "\nBẢN GHI CÂU TRẢ LỜI MỞ CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM:\n" + pronounceDetail };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
             if (!resp.ok) {
@@ -25139,7 +25143,7 @@ function callAiTutorTcSpeakExam(transcript, refText, pronounceScore, pronounceDe
       client.auth.getSession().then(function (res) {
         var sess = res && res.data && res.data.session;
         if (!sess || !sess.access_token) { reject(loginMsg); return; }
-        var body = { message: "Chấm bài thi Nói TOEIC Speaking này theo rubric ETS TOEIC Speaking, theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm — đọc to rõ, phát âm đúng từng âm tiết, trọng âm rơi đúng chỗ và ngữ điệu lên xuống đúng câu hỏi hay câu trần thuật; (2) Trôi chảy và mạch lạc — nói liền mạch, không ngập ngừng lâu, ý nối nhau rõ ràng, trả lời đúng trọng tâm từng nhiệm vụ (mô tả tranh, trả lời câu hỏi, trả lời theo thông tin cho sẵn, nêu ý kiến); (3) Từ vựng — dùng đúng từ cho từng nhiệm vụ, không dùng sai nghĩa hay nhầm từ gần âm; (4) Ngữ pháp và câu — câu đúng ngữ pháp, đủ chủ ngữ – động từ, dùng đúng thì và dạng câu cho từng nhiệm vụ. Cho điểm mỗi tiêu chí theo thang 0–100. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì điểm cao, thấp thì điểm thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <điểm 0–100> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "ĐỀ VÀ BÀI MẪU TỪNG NHIỆM VỤ MỞ:\n" + refText + "\nBẢN GHI CÂU TRẢ LỜI MỞ CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + (pronounceScore == null ? "chưa đo" : pronounceScore) + "%\nCHI TIẾT PHÁT ÂM TỪNG MỤC ĐỌC TO:\n" + pronounceDetail };
+        var body = { message: "Chấm bài thi Nói TOEIC Speaking này theo rubric ETS TOEIC Speaking, theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — đọc to rõ, phát âm đúng từng âm tiết, trọng âm rơi đúng chỗ và ngữ điệu lên xuống đúng câu hỏi hay câu trần thuật; (2) Trôi chảy và mạch lạc — nói liền mạch, không ngập ngừng lâu, ý nối nhau rõ ràng, trả lời đúng trọng tâm từng nhiệm vụ (mô tả tranh, trả lời câu hỏi, trả lời theo thông tin cho sẵn, nêu ý kiến); (3) Từ vựng — dùng đúng từ cho từng nhiệm vụ, không dùng sai nghĩa hay nhầm từ gần âm; (4) Ngữ pháp và câu — câu đúng ngữ pháp, đủ chủ ngữ – động từ, dùng đúng thì và dạng câu cho từng nhiệm vụ. Cho điểm mỗi tiêu chí theo thang 0–100. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì điểm cao, thấp thì điểm thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <điểm 0–100> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "ĐỀ VÀ BÀI MẪU TỪNG NHIỆM VỤ MỞ:\n" + refText + "\nBẢN GHI CÂU TRẢ LỜI MỞ CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + (pronounceScore == null ? "chưa đo" : pronounceScore) + "%\nCHI TIẾT PHÁT ÂM TỪNG MỤC ĐỌC TO:\n" + pronounceDetail };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
             if (!resp.ok) {
@@ -25174,7 +25178,7 @@ function callAiTutorTpSpeakExam(transcript, refText, pronounceScore, pronounceDe
       client.auth.getSession().then(function (res) {
         var sess = res && res.data && res.data.session;
         if (!sess || !sess.access_token) { reject(loginMsg); return; }
-        var body = { message: "Chấm bài thi Nói TOPIK Speaking này theo rubric TOPIK Speaking, theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm — phát âm tiếng Hàn đúng từng âm tiết, phụ âm cuối (patchim) đúng và âm căng đúng chỗ, không nhầm âm thường với âm căng; (2) Trôi chảy và mạch lạc — nói liền mạch, không ngập ngừng lâu, ý nối nhau rõ ràng, trả lời đúng trọng tâm từng nhiệm vụ trong 6 nhiệm vụ (trả lời câu hỏi, đóng vai theo tranh, kể chuyện theo tranh, hoàn thành hội thoại, đọc hiểu dữ liệu, nêu ý kiến); (3) Từ vựng — dùng đúng từ tiếng Hàn cho từng nhiệm vụ, không dùng sai nghĩa hay nhầm từ gần âm; (4) Ngữ pháp và câu — câu đúng ngữ pháp tiếng Hàn, đúng đuôi câu và dạng câu cho từng nhiệm vụ. Cho điểm mỗi tiêu chí theo thang 0–100. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì điểm cao, thấp thì điểm thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <điểm 0–100> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "ĐỀ VÀ BÀI MẪU TỪNG NHIỆM VỤ MỞ:\n" + refText + "\nBẢN GHI CÂU TRẢ LỜI MỞ CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + (pronounceScore == null ? "chưa đo" : pronounceScore) + "%\nCHI TIẾT PHÁT ÂM TỪNG MỤC ĐỌC TO:\n" + pronounceDetail };
+        var body = { message: "Chấm bài thi Nói TOPIK Speaking này theo rubric TOPIK Speaking, theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — phát âm tiếng Hàn đúng từng âm tiết, phụ âm cuối (patchim) đúng và âm căng đúng chỗ, không nhầm âm thường với âm căng; (2) Trôi chảy và mạch lạc — nói liền mạch, không ngập ngừng lâu, ý nối nhau rõ ràng, trả lời đúng trọng tâm từng nhiệm vụ trong 6 nhiệm vụ (trả lời câu hỏi, đóng vai theo tranh, kể chuyện theo tranh, hoàn thành hội thoại, đọc hiểu dữ liệu, nêu ý kiến); (3) Từ vựng — dùng đúng từ tiếng Hàn cho từng nhiệm vụ, không dùng sai nghĩa hay nhầm từ gần âm; (4) Ngữ pháp và câu — câu đúng ngữ pháp tiếng Hàn, đúng đuôi câu và dạng câu cho từng nhiệm vụ. Cho điểm mỗi tiêu chí theo thang 0–100. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì điểm cao, thấp thì điểm thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <điểm 0–100> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "ĐỀ VÀ BÀI MẪU TỪNG NHIỆM VỤ MỞ:\n" + refText + "\nBẢN GHI CÂU TRẢ LỜI MỞ CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + (pronounceScore == null ? "chưa đo" : pronounceScore) + "%\nCHI TIẾT PHÁT ÂM TỪNG MỤC ĐỌC TO:\n" + pronounceDetail };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
             if (!resp.ok) {
@@ -25399,7 +25403,7 @@ function callAiTutorSpeech5(track, scen, turns, stats) {
         if (!sess || !sess.access_token) { reject(new Error(loginMsg)); return; }
         var sc = rpSpeech5Scale(track);
         var transcript = (turns || []).map(function (t, i) { return "Câu hỏi " + (i + 1) + ": " + (t.q || "") + "\nTrả lời: " + ((t.answer && t.answer.trim()) || "(bỏ qua — chưa trả lời)"); }).join("\n");
-        var msg = "Chấm bài nói dài " + rpLangName(track) + " này theo đúng 5 chiều, theo đúng thứ tự: (1) Phát âm, (2) Ngữ điệu, (3) Trôi chảy, (4) Ngữ pháp, (5) Từ vựng. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: 5 dòng 'PHÁT ÂM: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'NGỮ ĐIỆU: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'TRÔI CHẢY: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'NGỮ PHÁP: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'TỪ VỰNG: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>'; một dòng 'BAND DỰ ĐOÁN: <số theo thang " + sc.band + " (" + sc.range + ")>'; một dòng 'CEFR: <A1/A2/B1/B2/C1/C2>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau. LƯU Ý PHÁT ÂM VÀ NGỮ ĐIỆU: chỉ nhận xét dựa trên bản ghi nghe được (máy nghe ra đúng/sai từ nào) — không bịa điểm % từng âm, không bịa trọng âm từng từ; nếu bản ghi trống hoặc quá ít thì ghi rõ 'chưa đủ dữ liệu để nhận xét'. KHÔNG chấm Coherence (mạch lạc) và Interaction (tương tác) — không nhắc tới 2 chiều này. Band dự đoán chỉ để tham khảo, không phải điểm thi.";
+        var msg = "Chấm bài nói dài " + rpLangName(track) + " này theo đúng 5 chiều, theo đúng thứ tự: (1) Phát âm — chỉ phản hồi theo từ/câu từ bản ghi (AI không nghe được âm thanh, không chấm từng âm), (2) Ngữ điệu — chỉ gợi ý chung từ bản ghi, không đo được ngữ điệu thật, (3) Trôi chảy, (4) Ngữ pháp, (5) Từ vựng. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: 5 dòng 'PHÁT ÂM: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'NGỮ ĐIỆU: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'TRÔI CHẢY: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'NGỮ PHÁP: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'TỪ VỰNG: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>'; một dòng 'BAND DỰ ĐOÁN: <số theo thang " + sc.band + " (" + sc.range + ")>'; một dòng 'CEFR: <A1/A2/B1/B2/C1/C2>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau. LƯU Ý PHÁT ÂM VÀ NGỮ ĐIỆU: chỉ nhận xét dựa trên bản ghi nghe được (máy nghe ra đúng/sai từ nào) — không bịa điểm % từng âm, không bịa trọng âm từng từ; nếu bản ghi trống hoặc quá ít thì ghi rõ 'chưa đủ dữ liệu để nhận xét'. KHÔNG chấm Coherence (mạch lạc) và Interaction (tương tác) — không nhắc tới 2 chiều này. Band dự đoán chỉ để tham khảo, không phải điểm thi.";
         var body = { message: msg, mode: "speaking", context: "TÌNH HUỐNG: " + (scen.title || "") + " — " + (scen.setting || "") + "\nBÀI NÓI DÀI (5 câu trả lời):\n" + transcript + "\nSỐ ĐO THẬT: " + stats.words + " " + stats.unit + ", " + stats.micSecs + " giây nói qua mic (" + stats.micTurns + " lượt), tốc độ " + (stats.wpm == null ? "chưa đo được" : stats.wpm + " " + stats.unit + "/phút") + "." };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
@@ -25515,7 +25519,7 @@ function rpSpeech5ParsedHTML(track, parsed) {
     if (!d) return;
     h += '<p><b>' + esc(parsed.dimName[k]) + ': ' + (d.level === "good" ? "tốt ✓" : "cần sửa") + '</b> — ' + esc(d.tip) + '</p>';
   });
-  h += '<p><b>' + esc(sc.band) + ' dự đoán: ' + (parsed.band != null ? String(parsed.band).replace(".", ",") : "—") + ' (chỉ để tham khảo)</b> · <b>CEFR dự đoán: ' + (parsed.cefr || "—") + ' (chỉ để tham khảo)</b></p></div>';
+  h += '<p><b>' + esc(sc.band) + ' ước lượng nội bộ: ' + (parsed.band != null ? String(parsed.band).replace(".", ",") : "—") + ' (chỉ để tham khảo — không phải điểm thi thật)</b> · <b>CEFR ước lượng: ' + (parsed.cefr || "—") + ' (chỉ để tham khảo)</b></p></div>';
   if (parsed.good && parsed.good.length) h += '<div class="sumcard"><h3>PHẦN ỔN — giữ nguyên</h3>' + parsed.good.map(function (g) { return '<p><span class="ai-seg ai-seg-green">' + esc(g.quote) + ' <span class="ai-seg-lab">đúng</span></span> — ' + esc(g.why) + '</p>'; }).join("") + '</div>';
   if (parsed.fix && parsed.fix.length) h += '<div class="sumcard"><h3>PHẦN CẦN SỬA — chỉ đúng chỗ</h3>' + parsed.fix.map(function (f) { return '<p><span class="ai-seg ai-seg-red">' + esc(f.quote) + ' <span class="ai-seg-lab">sai</span></span> — ' + esc(f.why) + (f.fix ? ' — <b>Sửa thành: ' + esc(f.fix) + '</b>' : '') + '</p>'; }).join("") + '</div>';
   if (parsed.tips && parsed.tips.length) h += '<div class="sumcard"><h3>NOTE — NÓI HAY HƠN (khuyến nghị nâng cấp, không phải lỗi sai)</h3>' + parsed.tips.map(function (t) { return '<p>Câu: “' + esc(t.quote) + '” — ' + esc(t.why) + (t.rewrite ? ' — <b>Viết lại: ' + esc(t.rewrite) + '</b>' : '') + '</p>'; }).join("") + '</div>';
@@ -25586,7 +25590,7 @@ function rpSpeech5HTML(l, track, scen) {
     } else if (s5.busy) h += '<p class="mut">AI đang chấm…</p>';
     else {
       if (s5.err) h += '<p>' + esc(s5.err) + '</p>';
-      h += '<p class="mut">AI chấm theo đúng 5 chiều: phát âm, ngữ điệu, trôi chảy, ngữ pháp, từ vựng — mỗi chiều 1 mẹo sửa. Band dự đoán chỉ để tham khảo, không phải điểm thi.</p>'
+      h += '<p class="mut">AI chấm theo đúng 5 chiều: phát âm, ngữ điệu, trôi chảy, ngữ pháp, từ vựng — mỗi chiều 1 mẹo sửa. Band ước lượng nội bộ chỉ để tham khảo, không phải điểm thi.</p>'
         + '<div class="row"><button class="btn btn-primary" id="rpS5Go">🤖 AI chấm 5 chiều</button></div>';
     }
     h += '</div>';
@@ -26313,8 +26317,8 @@ function renderMockTest(app, l) {
     };
     if (l.savedSheet) {
       app.innerHTML = skillHead("Thi thử — " + mHub, "Đã lưu mốc thi thử.") + '<div class="summarybox"><h2>Bảng điểm thi thử — ' + mHub + '</h2>'
-        + '<p>Nghe: <b>' + fmtBandComma(lb) + '</b> (' + mockRun.listen.c + '/' + mockRun.listen.n + ' câu)</p>'
-        + '<p>Đọc: <b>' + fmtBandComma(rb) + '</b> (' + mockRun.read.c + '/' + mockRun.read.n + ' câu)</p>'
+        + '<p>Nghe: <b>' + fmtBandComma(lb) + ' (ước lượng)</b> (điểm thô ' + mockRun.listen.c + '/' + mockRun.listen.n + ' câu)</p>'
+        + '<p>Đọc: <b>' + fmtBandComma(rb) + ' (ước lượng)</b> (điểm thô ' + mockRun.read.c + '/' + mockRun.read.n + ' câu)</p>'
         + '<p>Viết: <b>' + fmtBandComma(wb) + '</b> ' + (mockRun.write.ai ? '(Máy ước lượng)' : '(Tự đánh giá)') + '</p>'
         + '<p>Nói: <b>' + fmtBandComma(sb) + '</b> ' + (mockRun.speak.ai ? '(Máy ước lượng)' : '(Tự đánh giá)') + (mockRun.speak.revisedBand != null ? ' · chấm lại bản sửa: Band ' + fmtBandComma(mockRun.speak.revisedBand) + ' (chỉ luyện thêm)' : '') + (mockRun.speak.aiParts && mockRun.speak.aiParts.some(function (p) { return p.score != null; }) ? ' · AI phát âm: ' + mockRun.speak.aiParts.map(function (p) { return 'Part ' + p.part + ' ' + (p.score != null ? p.score + '%' : 'chưa chấm'); }).join(', ') + ' (Máy ước lượng)' : '') + '</p>'
         + '<p><b>Overall ước lượng: ' + fmtBandComma(overall) + '</b>' + (function () { var mc = ieltsBandCefr(fmtBandComma(overall)); return mc ? ' · CEFR (tham khảo): <b>' + esc(mc.label) + '</b>' + (mc.code ? ' — ' + esc(cefrCan(mc.code)) : '') : ''; })() + '</p>'
@@ -26327,8 +26331,8 @@ function renderMockTest(app, l) {
       return;
     }
     app.innerHTML = skillHead("Thi thử — " + mHub, "Bảng điểm (xem lại trước khi lưu)") + '<div class="summarybox"><h2>Bảng điểm thi thử — ' + mHub + '</h2>'
-      + '<p>Nghe: <b>' + fmtBandComma(lb) + '</b> (' + mockRun.listen.c + '/' + mockRun.listen.n + ' câu)</p>'
-      + '<p>Đọc: <b>' + fmtBandComma(rb) + '</b> (' + mockRun.read.c + '/' + mockRun.read.n + ' câu)</p>'
+      + '<p>Nghe: <b>' + fmtBandComma(lb) + ' (ước lượng)</b> (điểm thô ' + mockRun.listen.c + '/' + mockRun.listen.n + ' câu)</p>'
+      + '<p>Đọc: <b>' + fmtBandComma(rb) + ' (ước lượng)</b> (điểm thô ' + mockRun.read.c + '/' + mockRun.read.n + ' câu)</p>'
       + '<p>Viết: <b>' + fmtBandComma(wb) + '</b> ' + (mockRun.write.ai ? '(Máy ước lượng)' : '(Tự đánh giá)') + '</p>'
       + '<p>Nói: <b>' + fmtBandComma(sb) + '</b> ' + (mockRun.speak.ai ? '(Máy ước lượng)' : '(Tự đánh giá)') + (mockRun.speak.revisedBand != null ? ' · chấm lại bản sửa: Band ' + fmtBandComma(mockRun.speak.revisedBand) + ' (chỉ luyện thêm)' : '') + (mockRun.speak.aiParts && mockRun.speak.aiParts.some(function (p) { return p.score != null; }) ? ' · AI phát âm: ' + mockRun.speak.aiParts.map(function (p) { return 'Part ' + p.part + ' ' + (p.score != null ? p.score + '%' : 'chưa chấm'); }).join(', ') + ' (Máy ước lượng)' : '') + '</p>'
       + '<p><b>Overall ước lượng: ' + fmtBandComma(overall) + '</b></p>'
@@ -27440,8 +27444,8 @@ function zhStageGuidebookHTML(stage) {
 var ZH_HSK_PARTS = {
   listen: {
     1: { 1: ["Nghe cụm từ, xem tranh, chọn đúng/sai", 5, true], 2: ["Nghe câu, xem tranh, chọn tranh đúng", 5, true], 3: ["Nghe hội thoại, xem tranh, chọn tranh đúng", 5, true], 4: ["Nghe phát biểu, chọn câu đúng (3 lựa chọn)", 5, false] },
-    2: { 1: ["Nghe câu, xem tranh, chọn tranh đúng", 10, true], 2: ["Nghe hội thoại ngắn, chọn tranh đúng", 10, true], 3: ["Nghe hội thoại, chọn đáp án đúng", 10, false], 4: ["Nghe hội thoại dài, chọn đáp án đúng", 5, false] },
-    3: { 1: ["Nghe hội thoại, xem tranh, chọn tranh đúng", 10, true], 2: ["Nghe đoạn văn ngắn, chọn đúng/sai", 10, false], 3: ["Nghe hội thoại, trả lời 2 câu (3 lựa chọn)", 10, false], 4: ["Nghe hội thoại, trả lời 4–5 câu (3 lựa chọn)", 10, false] },
+    2: { 1: ["Nghe câu, xem tranh, chọn đúng/sai", 10, true], 2: ["Nghe hội thoại ngắn, chọn tranh đúng", 10, true], 3: ["Nghe hội thoại, chọn đáp án đúng", 10, false], 4: ["Nghe hội thoại dài, chọn đáp án đúng", 5, false] },
+    3: { 1: ["Nghe hội thoại, xem tranh, chọn tranh đúng", 10, true], 2: ["Nghe đoạn văn ngắn, chọn đúng/sai", 10, false], 3: ["Nghe hội thoại 2 câu, trả lời 1 câu (3 lựa chọn)", 10, false], 4: ["Nghe hội thoại, trả lời 4–5 câu (3 lựa chọn)", 10, false] },
     4: { 1: ["Nghe độc thoại, chọn đúng/sai", 10, false], 2: ["Nghe hội thoại ngắn, trả lời 2 câu", 15, false], 3: ["Nghe hội thoại/đoạn dài, trả lời 4–5 câu", 20, false] },
     5: { 1: ["Nghe hội thoại ngắn (1 câu hỏi mỗi đoạn)", 20, false], 2: ["Nghe hội thoại/đoạn dài, trả lời 4–5 câu", 25, false] },
     6: { 1: ["Nghe đoạn văn ngắn (1 câu hỏi mỗi đoạn)", 15, false], 2: ["Nghe phỏng vấn (3 bài × 5 câu)", 15, false], 3: ["Nghe đoạn văn dài (4–5 câu mỗi đoạn)", 20, false] }
@@ -27739,7 +27743,7 @@ function zhStageBanner(st, done, total, extra) {
      xep chang entry 0-3→1, 4-6→2, 7-9→3, 10-12→4, 13-14→5, 15-16→6; bo tu
      rieng HSK2/HSK3 o chang 2/3; thi thu HSK1-6 song song kiem tra cuoi chang 1-6). */
   var zhCefr = zhStageCefr(st.stage); /* v212: nhãn CEFR theo bậc HSK 3.0 (khoảng, ước lượng) */
-  return '<div class="unit-banner"><b>Chặng ' + st.stage + ' · HSK ' + st.stage + (zhCefr ? ' · CEFR ' + esc(zhCefr.label) : '') + ': ' + esc(st.title) + '</b><p class="mut">' + esc(st.desc) + ' · Từ tích lũy (sách cũ): ' + st.oldCum + ' · Hệ E: ' + st.eCum + (total != null ? ' · Đã xong ' + done + '/' + total + ' bước học' : '') + (extra || '') + '</p></div>';
+  return '<div class="unit-banner"><b>Chặng ' + st.stage + ' · HSK ' + st.stage + (zhCefr ? ' · CEFR ' + esc(zhCefr.label) : '') + ': ' + esc(st.title) + '</b><p class="mut">' + esc(st.desc) + ' · Từ tích lũy (sách cũ): ' + st.oldCum + ' · Hệ E (tích lũy): ' + st.eCum + (total != null ? ' · Đã xong ' + done + '/' + total + ' bước học' : '') + (extra || '') + '</p></div>';
 }
 /* FIX-V32 R2 (V3): khoi Muc tieu + Hoc xong lam duoc cho chang ZH (mau TOEIC/TOPIK). */
 function zhStageGoalsHTML(stage) {
@@ -27814,7 +27818,7 @@ function zhMockCardHTML() {
   /* UI 28/10 (GD-02): the thi thu giu tren ca man chinh (chi 2 nut phu,
      khong phai nut ban do) vi day la loi tat nguoi dung + test ghim. */
   var mm2 = zhMockBuild(2), mm3 = zhMockBuild(3);
-  return '<section class="card"><h3>🎓 Thi thử HSK</h3><p class="mut">Thi thử từ đúng ngân hàng của web — HSK1–6 đủ câu theo hệ 6 cấp cũ (HSK 2.0) (40, 60, 80, 100, 100 và 101 câu). Không có phần Nói (HSKK riêng).</p><div class="row"><button class="btn" data-zhmock="2">Thi thử HSK2 (đủ câu: Nghe ' + mm2.listen.n + ' + Đọc ' + mm2.read.n + ')</button><button class="btn" data-zhmock="3">Thi thử HSK3 (đủ câu: Nghe ' + mm3.listen.n + ' + Đọc ' + mm3.read.n + ' + Viết ' + mm3.write.n + ' câu)</button></div></section>';
+  return '<section class="card"><h3>🎓 Thi thử HSK</h3><p class="mut">Thi thử từ đúng ngân hàng của web — HSK1–6 đủ câu theo hệ 6 cấp cũ (HSK 2.0) (40, 60, 80, 100, 100 và 101 câu). Không có phần Nói (HSKK riêng). Nhãn "HSK1–HSK6" trên web là CẤP theo hệ 6 cấp cũ (HSK 2.0), trừ khi ghi rõ "HSK 3.0".</p><div class="row"><button class="btn" data-zhmock="2">Thi thử HSK2 (đủ câu: Nghe ' + mm2.listen.n + ' + Đọc ' + mm2.read.n + ')</button><button class="btn" data-zhmock="3">Thi thử HSK3 (đủ câu: Nghe ' + mm3.listen.n + ' + Đọc ' + mm3.read.n + ' + Viết ' + mm3.write.n + ' câu)</button></div></section>';
 }
 function zhStage1BodyHTML() {
   var s1Body = '<div class="path-v">';
@@ -27869,14 +27873,15 @@ function zhMapHTML(detailed, onlyStage) {
 function zhSystemEHTML() {
   var rows = ZH_STAGES.map(function (st) { return '<tr><td>Chặng ' + st.stage + '</td><td>' + st.oldCum + '</td><td>' + st.eCum + '</td></tr>'; }).join("");
   return '<details class="card" id="zhSystemE"><summary><b>Lớp bổ sung HSK 3.0 — hệ E </b></summary>'
-    + '<p class="mut">Nền tảng web theo Giáo trình chuẩn HSK (hệ 6 cấp cũ). Bảng dưới đối chiếu số từ tích lũy.</p>'
-    + '<table><tr><th>Chặng</th><th>Sách cũ (tích lũy)</th><th>Hệ E (tích lũy)</th></tr>' + rows + '<tr><td>Chặng 7–9 (hệ E)</td><td>— (ngoài bộ 6 cấp)</td><td>11000</td></tr></table></details>';
+    + '<p class="mut">Nền tảng web theo Giáo trình chuẩn HSK (hệ 6 cấp cũ). Bảng dưới đối chiếu số từ tích lũy. Đề thật sẽ chuyển sang HSK 3.0 từ 13/12/2026 (đề cương thi 2025); lớp bổ sung này chỉ đối chiếu từ vựng theo khung mới, chưa phải đề thi HSK 3.0.</p>'
+    + '<table><tr><th>Chặng</th><th>Sách cũ (tích lũy)</th><th>Hệ E (tích lũy)</th></tr>' + rows + '<tr><td>Chặng 7–9 (hệ E)</td><td>— (ngoài bộ 6 cấp)</td><td>≈11.000 (đề cương thi 2025; chuẩn GF0025-2021: 11.092 từ)</td></tr></table>'
+    + '<p class="mut">Từ mới từng cấp (sách cũ): 150/150/300/600/1.300/2.500; tích lũy: 150/300/600/1.200/2.500/5.000. Hệ E (HSK 3.0 Cấp 1–6): 5.400 từ tích lũy theo đề cương thi 2025.</p></details>'; /* v285-016 (S7/D6): nhan HSK 3.0 Cap 1-6 (5.400 tu — de cuong thi 2025, da doi chieu 06/12/2026; so 5.362 khong co nguon, KHONG ghi) + Cap 7-9 ≈11.000 (GF0025-2021: 11.092 tu); v285-047 (ZH-S6): them day so tu moi tung cap de phan biet voi tich luy */
 }
 function zhHskkHTML() {
   var prevScores = (state.zhHskkScores || []);
   var prevTxt = prevScores.length ? '<p class="mut">Đã lưu trước đây: ' + prevScores.map(function (m) { return (m.level === "elem" ? "Sơ cấp" : m.level === "inter" ? "Trung cấp" : "Cao cấp") + " " + m.date + " — " + m.score + "/100" + (m.pass ? " (Đạt)" : " (Chưa đạt)"); }).join(" · ") + '</p>' : "";
   return '<section class="card" id="zhHskkCard"><h3>Luyện HSKK — thi nói riêng</h3>'
-    + '<p class="mut">HSKK là bài thi nói riêng, thi bằng ghi âm, gồm 3 cấp: Sơ cấp, Trung cấp, Cao cấp. Web giữ mục này riêng, không gộp nói vào đề từng cấp.</p>' /* v170 FIX (13/11): khoi phuc cau 'khong gop noi' bi mat khi gap the V12 — y v117 */
+    + '<p class="mut">HSKK là bài thi nói riêng, thi bằng ghi âm, gồm 3 cấp: Sơ cấp, Trung cấp, Cao cấp. Web giữ mục này riêng, không gộp nói vào đề từng cấp.</p>' + '<p class="mut">HSKK trên web theo khung thi riêng hiện hành (HSK 2.0); từ 13/12/2026, HSK 3.0 có thể gộp nói vào bài thi chính — web sẽ cập nhật sau khi đối chiếu đề cương thi chính thức.</p>' /* v170 FIX (13/11): khoi phuc cau 'khong gop noi' bi mat khi gap the V12 — y v117 */
     + '<details><summary><b>Xem cấu trúc từng cấp HSKK</b></summary>'
     + '<p><b>Sơ cấp:</b> 27 câu (nghe nhắc lại 15 câu, nghe trả lời 10 câu, trả lời câu hỏi 2 câu — mỗi câu trả lời yêu cầu tối thiểu 5 câu nói).</p>'
     + '<p><b>Trung cấp:</b> 14 câu (nghe nhắc lại 10 câu, mô tả tình huống 2 câu, trả lời câu hỏi 2 câu).</p>'
@@ -30449,7 +30454,7 @@ function zhMockOrderMCQ(item, idx) {
   [correct, rot, rev, swp].forEach(function (o) { if (!seen[o]) { seen[o] = true; uniq.push(o); } });
   var shift = uniq.length ? idx % uniq.length : 0;
   var ro = uniq.slice(shift).concat(uniq.slice(0, shift));
-  return { q: "Sắp xếp đúng của các từ: " + words.join(" · ") + " là gì?", o: ro, a: ro.indexOf(correct), why: item.why || "" };
+  return { q: "下列词语的正确顺序是什么：" + words.join(" · ") + "？", o: ro, a: ro.indexOf(correct), why: item.why || "" }; /* v285 D2: cau hoi mock Viet -> tieng Trung */
 }
 function zhMockBuild(hsk, opts) {
   var stage = hsk;
@@ -30483,19 +30488,20 @@ function zhMockBuild(hsk, opts) {
   writesOrdered.forEach(function (w) {
     if (w.kind === "order") { wQs.push(zhMockOrderMCQ(w, wQs.length)); wSrc.push(w); }
     else if (w.kind === "fill") (w.questions || []).forEach(function (qq) { wQs.push(qq); wSrc.push(w); });
-    else if (w.kind === "essay") { essayQs.push({ kind: "essay", q: w.prompt, passage: w.passage, minChars: w.minChars || 400, model: w.model, analysis: w.analysis || "", why: w.analysis || "" }); eSrc.push(w); }
+    else if (w.kind === "essay") { essayQs.push({ kind: "essay", essayKind: w.essayKind || "suoxie", q: w.prompt, passage: w.passage, minChars: w.minChars || 400, model: w.model, analysis: w.analysis || "", why: w.analysis || "" }); eSrc.push(w); }
   });
   var readReused = false, writeReused = false;
   var usedPassages = function (srcArr) { var seen = {}, out = []; srcArr.forEach(function (r) { if (!seen[r.id]) { seen[r.id] = 1; out.push(r); } }); return out; };
-  // v213 A2: lat cat theo de mau hien hanh (he 6 cap cu) — HSK2 [35,25,0], HSK3 [40,30,10],
+  // v213 A2: lat cat theo de mau hien hanh — HSK2 [35,25,0], HSK3 [40,30,10],
   // v214 (d): HSK4 [45,40,15]=100, HSK5 [45,45,10]=100,
   // HSK6 [50,50,1]=101 (Viet la 1 bai luan kind "essay", khong phai MCQ).
   if (hsk >= 2 && hsk <= 6) {
-    var tgt = { 2: [35, 25, 0], 3: [40, 30, 10], 4: [45, 40, 15], 5: [45, 45, 10], 6: [50, 50, 1] }[hsk]; /* v214 (d): lat cat theo de mau hien hanh (he 6 cap cu) — HSK4/5/6 du cau. */
+    var tgt = { 2: [35, 25, 0], 3: [40, 30, 10], 4: [45, 40, 15], 5: [45, 45, 10], 6: [50, 50, 1] }[hsk]; /* v214 (d): lat cat theo de mau hien hanh — HSK4/5/6 du cau. */
     lQs = lQs.slice(0, tgt[0]);
     var rQsS = rQs.slice(0, tgt[1]), rSrcS = rSrc.slice(0, tgt[1]);
     var wQsS, wSrcS;
     if (hsk === 6) { wQsS = essayQs.slice(0, tgt[2]); wSrcS = eSrc.slice(0, tgt[2]); }
+    else if (hsk === 5) { var nE5 = Math.min(essayQs.length, tgt[2]); wQsS = wQs.slice(0, tgt[2] - nE5).concat(essayQs.slice(0, nE5)); wSrcS = wSrc.slice(0, tgt[2] - nE5).concat(eSrc.slice(0, nE5)); } /* v285-067: HSK5 Viet = 8 cau trac nghiem (P1 连词成句 dang don gian hoa) + 2 bai viet doan van ngan that (~80 chu, P2); neu ngan hang chua co essay thi roi ve 10 cau MCQ nhu cu. */
     else { wQsS = wQs.slice(0, tgt[2]); wSrcS = wSrc.slice(0, tgt[2]); }
     if (fresh) {
       readReused = rSrcS.some(function (r) { return zhModDone("zhRead", r.id); });
@@ -30533,7 +30539,11 @@ function zhMockPartMeta(mock, key, hsk) {
 /* v273: diem thang HSK 2.0 — moi phan toi da 100 diem (ti le dung x100, lam tron),
    tong /200 (cap 1–2) hoac /300 (cap 3–6); do khi tong >=120/180 (60%),
    khong nguong tung phan (So tay thi sinh HSK, chinesetest.cn).
-   HSK6: Viet la 1 bai luan tu cham, khong tinh diem — chi ket luan do khi
+   v285 S1: TU 02/2013 CTI DA BO NGUONG DO CO DINH CHO HSK 5–6 (thong bao chinh
+   thuc CTI) — HSK5/6 KHONG con nhan "Do/Chua do" tuyet doi; chi hien diem /300
+   + diem tung ky nang + ghi chu: moc 180/300 (60%) chi la muc tham khao pho bien
+   khi xet tuyen. HSK1–2 (120/200) va HSK3–4 (180/300) giu nguyen.
+   HSK6: Viet la 1 bai tom tat (缩写) tu cham, khong tinh diem — chi ket luan do khi
    Nghe+Doc da >=180; neu chua thi ghi ro chua ket luan duoc. */
 function zhMockScaled(hsk, lc, rc, wc) {
   var ls = lc.n ? Math.round(lc.c / lc.n * 100) : 0;
@@ -30544,7 +30554,12 @@ function zhMockScaled(hsk, lc, rc, wc) {
   if (hsk === 6) {
     var tot6 = ls + rs;
     return { l: ls, r: rs, w: null, total: tot6, max: 200, pass: pass,
-      passNote: tot6 >= 180 ? "Đỗ (Nghe+Đọc ≥180/200, tổng thật ≥180/300)" : "Chưa kết luận được đỗ/trượt — Viết luận tự chấm, chưa cộng điểm" };
+      passNote: "Chưa kết luận được đỗ/trượt — Viết tóm tắt (缩写) tự chấm, chưa cộng điểm; từ tháng 02/2013, CTI đã bãi bỏ ngưỡng đỗ cố định cho HSK 5–6 (mốc 180/300 chỉ là mức tham khảo khi xét tuyển)" };
+  }
+  if (hsk === 5) {
+    var tot5 = ls + rs + (ws == null ? 0 : ws);
+    return { l: ls, r: rs, w: ws, total: tot5, max: 300, pass: null,
+      passNote: (tot5 >= 180 ? "Đạt mốc tham khảo 180/300 (60%) — " : "Chưa đạt mốc tham khảo 180/300 (60%) — ") + "từ tháng 02/2013, CTI đã bãi bỏ ngưỡng đỗ cố định cho HSK 5–6; mốc 180/300 chỉ là mức tham khảo phổ biến khi xét tuyển, không phải ngưỡng đỗ chính thức" };
   }
   var tot = ls + rs + (ws == null ? 0 : ws);
   return { l: ls, r: rs, w: ws, total: tot, max: max, pass: pass,
@@ -30554,7 +30569,7 @@ function zhMockScaledHTML(hsk, lc, rc, wc) {
   var s = zhMockScaled(hsk, lc, rc, wc);
   if (hsk === 6) {
     return '<p>Điểm thang HSK (ước lượng): Nghe <b>' + s.l + '/100</b> · Đọc <b>' + s.r + '/100</b>'
-      + ' · Viết: <b>1 bài luận tự chấm, không tính điểm</b> · <b>Tổng trắc nghiệm ' + s.total + '/200</b>'
+      + ' · Viết: <b>1 bài tóm tắt (缩写) tự chấm, không tính điểm</b> · <b>Tổng trắc nghiệm ' + s.total + '/200</b>'
       + ' (chưa gồm Viết) — <b>' + s.passNote + '</b></p>';
   }
   var h = '<p>Điểm thang HSK (ước lượng): Nghe <b>' + s.l + '/100</b> · Đọc <b>' + s.r + '/100</b>';
@@ -30567,7 +30582,7 @@ function zhMockAdvance(l, timedOut) {
   var meta = zhMockPartMeta(mock, key, l.hsk);
   var ans = l.ans[key] || [];
   /* L8 v268: luan phai du so chu Han moi duoc nop (het gio thi van tu chuyen). */
-  if (!timedOut) { var _eq = meta.qs[l.qi]; if (_eq && _eq.kind === "essay") { var _need = _eq.minChars || 400; var _got = e4ZhCharCount(l.essayText || ""); if (_got < _need) { toast("Bài luận chưa đủ " + _need + " chữ Hán — bạn mới viết " + _got + " chữ Hán. Viết thêm rồi nộp nhé."); return; } } }
+  if (!timedOut) { var _eq = meta.qs[l.qi]; if (_eq && _eq.kind === "essay") { var _need = _eq.minChars || 400; var _etxt = (l.essayTexts && l.essayTexts[l.qi] != null) ? l.essayTexts[l.qi] : ""; var _got = e4ZhCharCount(_etxt); if (_got < _need) { if (_eq.essayKind === "duanwen") toast("Đoạn văn chưa đủ " + _need + " chữ Hán — bạn mới viết " + _got + " chữ Hán. Đề thật yêu cầu khoảng 80 chữ (80字左右); web đặt cổng tối thiểu 80 chữ ở thi thử (quy ước nội bộ). Viết thêm rồi nộp nhé."); else toast("Bài tóm tắt chưa đủ " + _need + " chữ Hán — bạn mới viết " + _got + " chữ Hán. Đề thật yêu cầu khoảng 400 chữ (400字左右); web đặt cổng tối thiểu 400 chữ ở thi thử (quy ước nội bộ). Viết thêm rồi nộp nhé."); return; } } }
   var c = 0; meta.qs.forEach(function (qq, i) { if (qq.o && ans[i] === qq.a) c++; }); /* v214 (d): cau luan khong co o nen khong tinh dung — luan khong cham tu dong. */
   if (!l.scores) l.scores = {};
   l.scores[key] = { c: c, n: meta.qs.length };
@@ -30581,7 +30596,7 @@ function zhMockAdvance(l, timedOut) {
 function renderZhMock(app, l) {
   var hsk = l.hsk;
   if (hsk < 1 || hsk > 6) {
-    app.innerHTML = lessonHead({ title: "Thi thử HSK", type: "Tiếng Trung · Thi thử HSK" })
+    app.innerHTML = lessonHead({ title: "Thi thử HSK (hệ 6 cấp cũ — HSK 2.0)", type: "Tiếng Trung · Thi thử HSK" })
       + '<div class="qblock"><p>Thi thử này chưa có — chặng này chưa có bài nên web không bịa bài thi thử.</p><p><button class="btn btn-primary" id="zhMockBack">Về bản đồ</button></p></div>';
     wireBack(); $("#zhMockBack").onclick = function () { backFromLesson(); }; return;
   }
@@ -30593,22 +30608,22 @@ function renderZhMock(app, l) {
     var prev = (state.zhMockTests || []).filter(function (m) { return m.hsk === hsk; });
     var prevHTML = prev.length ? '<p class="mut">Đã thi trước đây: ' + prev.map(function (m) { return m.date + ' — Nghe ' + m.listen.c + '/' + m.listen.n + ', Đọc ' + m.read.c + '/' + m.read.n + (m.write.n ? ', Viết ' + m.write.c + '/' + m.write.n : ''); }).join(" · ") + '</p>' : '<p class="mut">Chưa có mốc thi thử ' + label + ' nào.</p>';
     var zhFull = mock.total >= ({ 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101 })[hsk];
-    /* v214 (d): HSK4/6 du cau dung dang; HSK5 du tong so cau nhung phan Viet
-       khac dang de that (web luyen sap xep/dien tu, de that la dien tu + 2 bai
-       luan) — ghi ro o tieu de + verdict. */
-    var zhFullTag = (hsk === 5) ? (zhFull ? " (đủ tổng số câu — Viết khác dạng đề thật)" : " (bản rút gọn)") : (zhFull ? " (đủ câu)" : " (bản rút gọn)");
-    app.innerHTML = lessonHead({ title: "Thi thử " + label + zhFullTag, type: "Tiếng Trung · Thi thử HSK" })
+    /* v214 (d): HSK4/6 du cau dung dang; HSK5 du tong so cau. P2 Viet (2 doan van
+       ngan ~80 chu) dung dang de that tu v285-067; P1 van don gian hoa (chon cau
+       dung thay vi tu viet cau) — ghi ro o tieu de + verdict. */
+    var zhFullTag = (hsk === 5) ? (zhFull ? " (đủ tổng số câu — Viết P1 đơn giản hóa)" : " (bản rút gọn)") : (zhFull ? " (đủ câu)" : " (bản rút gọn)");
+    app.innerHTML = lessonHead({ title: "Thi thử " + label + " (hệ 6 cấp cũ — HSK 2.0)" + zhFullTag, type: "Tiếng Trung · Thi thử HSK" })
       + '<div class="qblock">'
-      + (hsk === 1 ? '<p><b>Nghe + Đọc đủ 40 câu theo đề thật (Nghe 20 + Đọc 20);</b> đề thật cấp 1 không có Viết — số câu đếm thật từ ngân hàng của web.</p>' : (hsk === 5 || hsk === 6) ? ((hsk === 5) ? '<p><b>✓ Đủ 100 câu theo hệ 6 cấp cũ (HSK 2.0):</b> Nghe 45/45, Đọc 45/45, Viết 10/10. Phần Viết khác dạng đề thật: 2 câu Viết cuối là dạng chuyển thể (trắc nghiệm) từ 2 bài luận ngắn (~80 chữ) của đề thật — viết luận ngắn thật cần chấm tay/AI nên chưa nối vào thi thử; 8 câu đầu là sắp xếp từ thành câu như đề thật. Số câu đếm thật từ ngân hàng của web.</p>' : '<p><b>✓ Đủ 101 câu theo hệ 6 cấp cũ (HSK 2.0):</b> Nghe 50/50, Đọc 50/50, Viết 1/1 bài luận. Bài luận không chấm điểm tự động — tự chấm theo 4 tiêu chí và đối chiếu với bài mẫu; số câu đếm thật từ ngân hàng của web.</p>') : zhFull ? '<p><b>✓ Đủ câu theo hệ 6 cấp cũ (HSK 2.0):</b> số câu dưới đây đếm thật từ ngân hàng của web, đúng tỉ lệ Nghe/Đọc/Viết của đề mẫu.</p>' : '<p><b>⚠️ Đây là BẢN RÚT GỌN, không phải đề HSK thật:</b> đề HSK thật nhiều câu hơn. Số câu dưới đây đếm thật từ ngân hàng của web.</p>') /* v215 (c): bo clause rut gon cu cua HSK4 — HSK4 du 100/100 tu v214 (d) nen nhanh rut gon khong render voi HSK4; so that hien dong o dong Nghe/Doc/Viet + footer ti le ben duoi. */
+      + (hsk === 1 ? '<p><b>Nghe + Đọc đủ 40 câu theo đề thật (Nghe 20 + Đọc 20);</b> đề thật cấp 1 không có Viết — số câu đếm thật từ ngân hàng của web.</p>' : (hsk === 5 || hsk === 6) ? ((hsk === 5) ? '<p><b>✓ Đủ 100 câu theo hệ 6 cấp cũ (HSK 2.0):</b> Nghe 45/45, Đọc 45/45, Viết 10/10. Phần Viết: 2 bài cuối là viết đoạn văn ngắn thật (~80 chữ) — tự viết rồi đối chiếu bài mẫu, không chấm điểm tự động; 8 câu đầu là sắp xếp từ thành câu (đơn giản hóa: đề thật 连词成句 yêu cầu tự viết câu, ở thi thử chọn câu đúng trong 4 lựa chọn). Số câu đếm thật từ ngân hàng của web.</p>' : '<p><b>✓ Đủ 101 câu theo hệ 6 cấp cũ (HSK 2.0):</b> Nghe 50/50, Đọc 50/50, Viết 1/1 bài tóm tắt (缩写). Bài tóm tắt không chấm điểm tự động — tự chấm theo 4 tiêu chí và đối chiếu với bài mẫu; số câu đếm thật từ ngân hàng của web.</p>') : zhFull ? '<p><b>✓ Đủ câu theo hệ 6 cấp cũ (HSK 2.0):</b> số câu dưới đây đếm thật từ ngân hàng của web, đúng tỉ lệ Nghe/Đọc/Viết của đề mẫu.</p>' : '<p><b>⚠️ Đây là BẢN RÚT GỌN, không phải đề HSK thật:</b> đề HSK thật nhiều câu hơn. Số câu dưới đây đếm thật từ ngân hàng của web.</p>') /* v215 (c): bo clause rut gon cu cua HSK4 — HSK4 du 100/100 tu v214 (d) nen nhanh rut gon khong render voi HSK4; so that hien dong o dong Nghe/Doc/Viet + footer ti le ben duoi. */
       + ((hsk === 1) ? '<p class="mut">Lưu ý: đề thật cấp này có phần dùng tranh (HSK1 Đọc Phần 1–2: nhìn tranh chọn từ/câu đúng); web chưa có bài luyện dạng tranh nên dùng dạng chuyển thể: đáp án bằng chữ thay cho tranh.</p>' : (hsk === 2) ? '<p class="mut">Lưu ý: đề thật cấp này có phần dùng tranh (HSK2 Đọc Phần 1: nhìn tranh chọn câu đúng); web chưa có bài luyện dạng tranh nên dùng dạng chuyển thể: đáp án bằng chữ thay cho tranh.</p>' : '')
       + ((mock.readReused || mock.writeReused) ? '<p class="mut">Lưu ý: ngân hàng còn ít bài chưa luyện nên thi thử này dùng lại một số bài Đọc/Viết bạn đã luyện — kết quả các phần đó chỉ để tham khảo, không phản ánh đúng trình độ làm bài mới.</p>' : '')
       + '<p><b>Nghe:</b> ' + mock.listen.n + ' câu (đồng hồ ' + zhMockMinutes(hsk, 'listen') + ' phút) — ' + mock.listen.segments.map(function (s) { return esc(s.title); }).join(" · ") + '</p>'
       + '<p><b>Đọc:</b> ' + mock.read.n + ' câu (đồng hồ ' + zhMockMinutes(hsk, 'read') + ' phút) — ' + mock.read.passages.map(function (r) { return esc(r.title); }).join(" · ") + '</p>'
-      + (mock.write.n === 0 ? '<p><b>Viết:</b> luyện thêm ngoài đề thi — bài Viết có sẵn ở bước Viết trong chặng. <button class="btn" id="zhMockWriteGo">Mở bài Viết chặng ' + hsk + ' →</button></p>' : (hsk === 6 ? '<p><b>Viết:</b> 1 bài luận (đồng hồ ' + zhMockMinutes(hsk, 'write') + ' phút) — đọc đoạn văn rồi viết bài luận khoảng 400 chữ, tự chấm 4 tiêu chí + đối chiếu bài mẫu.</p>' : '<p><b>Viết' + (zhFull ? "" : " (rút gọn)") + ':</b> ' + mock.write.n + ' câu (đồng hồ ' + zhMockMinutes(hsk, 'write') + ' phút) — sắp xếp từ thành câu + điền từ của ZH_WRITE trong phần thi thử này.' + (hsk === 5 ? ' Ngoài ra, dạng viết đoạn theo đề thật ở cấp này luyện thành bước Viết trong lộ trình (viết bản nháp → đối chiếu bài mẫu 2 cột).' : ' Chưa phải dạng viết đoạn của đề thật.') + (hsk === 5 ? ' HSK5 hiện có 10 câu Viết trong ngân hàng — đã lấy hết.' : '') + '</p>'))
+      + (mock.write.n === 0 ? '<p><b>Viết:</b> luyện thêm ngoài đề thi — bài Viết có sẵn ở bước Viết trong chặng. <button class="btn" id="zhMockWriteGo">Mở bài Viết chặng ' + hsk + ' →</button></p>' : (hsk === 6 ? '<p><b>Viết:</b> 1 bài tóm tắt (缩写) (đồng hồ ' + zhMockMinutes(hsk, 'write') + ' phút: 10 phút đọc + 35 phút viết) — đọc đoạn văn khoảng 1.000 chữ rồi tóm tắt lại thành đoạn văn khoảng 400 chữ, chỉ thuật lại nội dung, không thêm quan điểm; tự chấm 4 tiêu chí + đối chiếu bài mẫu.</p>' : (hsk === 5 ? '<p><b>Viết:</b> 8 câu trắc nghiệm + 2 đoạn văn ngắn (đồng hồ ' + zhMockMinutes(hsk, 'write') + ' phút) — 8 câu sắp xếp từ thành câu (đơn giản hóa: chọn câu đúng thay vì tự viết câu) + 2 đoạn văn ngắn ~80 chữ (tự viết rồi đối chiếu bài mẫu, không chấm điểm tự động). Ngoài ra, dạng viết đoạn theo đề thật ở cấp này luyện thành bước Viết trong lộ trình (viết bản nháp → đối chiếu bài mẫu 2 cột). HSK5 hiện có 10 câu Viết trong ngân hàng — đã lấy hết.</p>' : '<p><b>Viết' + (zhFull ? "" : " (rút gọn)") + ':</b> ' + mock.write.n + ' câu (đồng hồ ' + zhMockMinutes(hsk, 'write') + ' phút) — sắp xếp từ thành câu + điền từ của ZH_WRITE trong phần thi thử này. Chưa phải dạng viết đoạn của đề thật.</p>')))
       + '<p><b>Tổng: ' + mock.total + ' câu.</b> Mỗi phần có đồng hồ đếm ngược chạy thật, hết giờ phần tự chuyển phần tiếp theo; các câu chưa trả lời tính là sai.</p>'
-      + (function () { var zr = { 1: [20, 20, 0], 2: [35, 25, 0], 3: [40, 30, 10], 4: [45, 40, 15], 5: [45, 45, 10], 6: [50, 50, 1] }[hsk] || [0, 0, 0]; var zt = { 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101 }[hsk] || 0; var wTxt = hsk === 6 ? 'Viết ' + mock.write.n + '/1 bài luận' : (zr[2] === 0 ? 'Viết: đề thật không có phần Viết' : 'Viết ' + mock.write.n + '/' + zr[2]); return '<p class="mut">Tỉ lệ so với đề thật (hệ 6 cấp cũ, HSK 2.0): Nghe ' + mock.listen.n + '/' + zr[0] + ' · Đọc ' + mock.read.n + '/' + zr[1] + ' · ' + wTxt + ' — tổng ' + mock.total + '/' + zt + ' câu' + (mock.total >= zt ? ' — đủ câu để gọi sẵn sàng thi.' : ' — chưa đủ câu để gọi sẵn sàng thi.') + (hsk === 5 ? ' Lưu ý: 2 câu Viết cuối là dạng chuyển thể (trắc nghiệm) từ 2 bài luận ngắn (~80 chữ) của đề thật; 8 câu đầu là sắp xếp từ thành câu như đề thật.' : (hsk === 6 ? ' Lưu ý: Viết là 1 bài luận, tự chấm theo 4 tiêu chí, không chấm điểm tự động.' : '')) + '</p>'; })()
-      + '<p class="mut">Không có phần Nói trong đề này — nói thi riêng ở mục HSKK (HSKK là bài thi nói riêng, có AI chấm cho VIP). Chấm Nghe/Đọc/Viết rút gọn theo đáp án; bài luận HSK6 tự chấm theo 4 tiêu chí.</p>'
-      + '<p class="mut">Thi thử này theo hệ 6 cấp cũ (Giáo trình chuẩn HSK); HSK 3.0 ra mắt toàn cầu 13/12/2026 có cấu trúc mới — xem thêm ở Thế giới cấp độ → Lớp bổ sung HSK 3.0.</p>'
+      + (function () { var zr = { 1: [20, 20, 0], 2: [35, 25, 0], 3: [40, 30, 10], 4: [45, 40, 15], 5: [45, 45, 10], 6: [50, 50, 1] }[hsk] || [0, 0, 0]; var zt = { 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101 }[hsk] || 0; var wTxt = hsk === 6 ? 'Viết ' + mock.write.n + '/1 bài tóm tắt (缩写)' : (zr[2] === 0 ? 'Viết: đề thật không có phần Viết' : 'Viết ' + mock.write.n + '/' + zr[2]); return '<p class="mut">Tỉ lệ so với đề thật (hệ 6 cấp cũ, HSK 2.0): Nghe ' + mock.listen.n + '/' + zr[0] + ' · Đọc ' + mock.read.n + '/' + zr[1] + ' · ' + wTxt + ' — tổng ' + mock.total + '/' + zt + ' câu' + (mock.total >= zt ? ' — đủ câu để gọi sẵn sàng thi.' : ' — chưa đủ câu để gọi sẵn sàng thi.') + (hsk === 5 ? ' Lưu ý: 2 bài Viết cuối là viết đoạn văn ngắn thật (~80 chữ); 8 câu đầu là sắp xếp từ thành câu (đơn giản hóa: chọn câu đúng thay vì tự viết câu).' : (hsk === 6 ? ' Lưu ý: Viết là 1 bài tóm tắt (缩写), tự chấm theo 4 tiêu chí, không chấm điểm tự động.' : '')) + '</p>'; })()
+      + '<p class="mut">Không có phần Nói trong đề này — nói thi riêng ở mục HSKK (HSKK là bài thi nói riêng, có AI chấm cho VIP). Chấm Nghe/Đọc/Viết rút gọn theo đáp án; bài tóm tắt (缩写) HSK6 và 2 đoạn văn ngắn HSK5 tự chấm theo 4 tiêu chí, không chấm điểm tự động.</p>'
+      + '<p class="mut">Thi thử này theo hệ 6 cấp cũ (Giáo trình chuẩn HSK); HSK 3.0 ra mắt toàn cầu 13/12/2026 có cấu trúc mới — xem thêm ở Thế giới cấp độ → Lớp bổ sung HSK 3.0. Đề thật sẽ chuyển sang HSK 3.0 từ 13/12/2026 — bài thi thử này vẫn theo hệ 6 cấp cũ (HSK 2.0) cho tới khi web cập nhật khung mới.</p>'
       + '<p class="mut">Muốn luyện thêm bằng giọng thật: đề mẫu chính thức HSK 3.0 tại <a href="https://www.chinesetest.cn" target="_blank" rel="noopener">chinesetest.cn</a> và đề luyện Nghe của <a href="https://www.faustacademy.com/pruefungsmaterial/hsk-1-listening-01" target="_blank" rel="noopener">Faust Academy</a> (mở link ngoài).</p>'
       + prevHTML
       + '<div class="row" style="margin-top:8px"><button class="btn btn-primary" id="zhMockStart">Bắt đầu thi thử →</button></div></div>';
@@ -30616,7 +30631,7 @@ function renderZhMock(app, l) {
     $("#zhMockStart").onclick = function () {
       l.mockDisp = {}; l.zhDisp = {};
       l.ans = {}; ZH_MOCK_ORDER.forEach(function (k) { var mq = zhMockPartMeta(mock, k, hsk).qs; l.ans[k] = mq.map(function () { return -1; }); });
-      l.scores = {}; l.stage = "listen"; l.qi = 0; lessonStart = Date.now(); render();
+      l.scores = {}; l.stage = "listen"; l.qi = 0; l.essayText = ""; l.essayTexts = {}; l.essayPhase = "read"; l.recorded = false; l.saved = false; lessonStart = Date.now(); render();
     };
     var wg = document.getElementById("zhMockWriteGo");
     if (wg) wg.onclick = function () { var wi = -1; (ZH_WRITE || []).forEach(function (w, i) { if (wi < 0 && w.stage === hsk) wi = i; }); if (wi >= 0) openLesson({ type: "zhWrite", idx: wi }); else go("practice"); }; /* v213 A2 */
@@ -30639,16 +30654,23 @@ function renderZhMock(app, l) {
       var mq = zhMockPartMeta(mock, k, hsk); var an = l.ans[k] || [];
       if (!mq.qs.length) return '';
       return '<details class="rule-more"><summary><b>Xem lại phần ' + mq.name + ' (' + (sc[k] ? sc[k].c : 0) + '/' + mq.qs.length + ')</b></summary>' + mq.qs.map(function (qq, i) {
-        if (qq.kind === "essay") { var etxt = l.essayText || ""; var ech = e4ZhCharCount(etxt); var esub = (an[i] === 1); return '<p>· <b>Bài luận:</b> ' + esc(qq.q) + '<br>Bài của bạn (' + (esub ? 'đã nộp, ' + ech + '/' + (qq.minChars || 400) + ' chữ Hán' : 'chưa nộp') + '):<br>' + esc(etxt || "(chưa viết gì)") + '<br><b>Bài mẫu:</b><br>' + esc(qq.model || "") + '<br><span class="mut">' + esc(qq.analysis || "") + '</span></p>'; }
+        if (qq.kind === "essay") { var etxt = (l.essayTexts && l.essayTexts[i] != null) ? l.essayTexts[i] : ""; var ech = e4ZhCharCount(etxt); var esub = (an[i] === 1); return '<p>· <b>' + (qq.essayKind === "duanwen" ? "Đoạn văn ngắn (80字左右):" : "Bài tóm tắt (缩写):") + '</b> ' + esc(qq.q) + '<br>Bài của bạn (' + (esub ? 'đã nộp, ' + ech + '/' + (qq.minChars || 400) + ' chữ Hán' : 'chưa nộp') + '):<br>' + esc(etxt || "(chưa viết gì)") + '<br><b>Bài mẫu:</b><br>' + esc(qq.model || "") + '<br><span class="mut">' + esc(qq.analysis || "") + '</span></p>'; }
         var mine = an[i] == null || an[i] < 0 ? "(chưa trả lời)" : qq.o[an[i]];
-        return '<p>· ' + esc(qq.q) + '<br>Bạn chọn: <b>' + esc(mine) + '</b> — Đáp án đúng: <b>' + esc(qq.o[qq.a]) + '</b> — ' + esc(qq.why || "") + '</p>';
+        return '<p>· ' + esc(qq.q) + (qq.py ? '<br><span class="mut">' + esc(qq.py) + '</span>' : '') + '<br>Bạn chọn: <b>' + esc(mine) + '</b> — Đáp án đúng: <b>' + esc(qq.o[qq.a]) + '</b> — ' + esc(qq.why || "") + '</p>';
       }).join("") + '</details>';
     }).join("");
     var essaySubmitted = hsk === 6 && (l.ans.write || [])[0] === 1;
     var essayChars = e4ZhCharCount(l.essayText || "");
-    var writeLineHTML = wc.n === 0 ? '<p>Viết: <b>luyện thêm ngoài đề thi — bài Viết có sẵn ở bước Viết trong chặng.</b></p>' : (hsk === 6 ? '<p>Viết: <b>1 bài luận — ' + (essaySubmitted ? 'đã nộp ' + essayChars + '/400 chữ Hán (tự chấm, không tính điểm trắc nghiệm)' : 'chưa nộp (tự chấm, không tính điểm trắc nghiệm)') + '</b></p>' : '<p>Viết: <b>' + wc.c + '/' + wc.n + ' câu</b></p>');
-    var totalLineHTML = hsk === 6 ? '<p><b>Tổng trắc nghiệm: ' + (lc.c + rc.c) + '/100 câu đúng</b> + Viết luận 1 bài (tự chấm).</p>' : '<p><b>Tổng: ' + tc + '/' + tn + ' câu</b></p>';
-    var scoreHTML = '<p>Nghe: <b>' + lc.c + '/' + lc.n + ' câu</b></p><p>Đọc: <b>' + rc.c + '/' + rc.n + ' câu</b></p>' + writeLineHTML + totalLineHTML + zhMockScaledHTML(hsk, lc, rc, wc) + '<p class="mut">Điểm thang trên là ước lượng (quy từ tỉ lệ đúng từng phần), chỉ để tham khảo, không phải điểm HSK chính thức.</p><p>CEFR (ước lượng): ' + esc((zhStageCefr(hsk) || {}).label || '') + '.</p>';
+    /* v285-067: HSK5 Viet = 8 cau trac nghiem + 2 doan van ngan tu viet (khong cham tu dong).
+       wc.c chi dem MCQ dung; wc.n=10 gom ca 2 bai luan nen dong Viet + tong thang phai tach
+       rieng: Viet hien X/8 MCQ + so bai luan da nop; tong thang tinh tren MCQ (8 cau) de
+       khong tinh bai luan da nop la sai. */
+    var mcqN5 = hsk === 5 ? mock.write.qs.filter(function (q) { return q.kind !== "essay"; }).length : 0;
+    var eSub5 = 0, eTot5 = 0; if (hsk === 5) { mock.write.qs.forEach(function (q, i) { if (q.kind === "essay") { eTot5++; if ((l.ans.write || [])[i] === 1) eSub5++; } }); }
+    var wcScaled = hsk === 5 ? { c: wc.c, n: mcqN5 } : wc;
+    var writeLineHTML = wc.n === 0 ? '<p>Viết: <b>luyện thêm ngoài đề thi — bài Viết có sẵn ở bước Viết trong chặng.</b></p>' : (hsk === 6 ? '<p>Viết: <b>1 bài tóm tắt (缩写) — ' + (essaySubmitted ? 'đã nộp ' + essayChars + '/400 chữ Hán (tự chấm, không tính điểm trắc nghiệm)' : 'chưa nộp (tự chấm, không tính điểm trắc nghiệm)') + '</b></p>' : (hsk === 5 ? '<p>Viết: <b>' + wc.c + '/' + mcqN5 + ' câu trắc nghiệm (điểm thô) + ' + eSub5 + '/' + eTot5 + ' đoạn văn ngắn đã nộp (tự chấm theo 4 tiêu chí, không tính điểm trắc nghiệm)</b></p>' : '<p>Viết: <b>' + wc.c + '/' + wc.n + ' câu (điểm thô)</b></p>'));
+    var totalLineHTML = hsk === 6 ? '<p><b>Tổng trắc nghiệm: ' + (lc.c + rc.c) + '/100 câu đúng</b> + Viết tóm tắt (缩写) 1 bài (tự chấm).</p>' : (hsk === 5 ? '<p><b>Tổng trắc nghiệm: ' + (lc.c + rc.c + wc.c) + '/' + (lc.n + rc.n + mcqN5) + ' câu đúng</b> + Viết ' + eTot5 + ' đoạn văn ngắn (tự chấm, không tính vào tổng trắc nghiệm).</p>' : '<p><b>Tổng: ' + tc + '/' + tn + ' câu</b></p>');
+    var scoreHTML = '<p>Nghe: <b>' + lc.c + '/' + lc.n + ' câu (điểm thô)</b></p><p>Đọc: <b>' + rc.c + '/' + rc.n + ' câu (điểm thô)</b></p>' + writeLineHTML + totalLineHTML + zhMockScaledHTML(hsk, lc, rc, wcScaled) + '<p class="mut">Điểm thang trên là ước lượng (quy từ tỉ lệ đúng từng phần), chỉ để tham khảo, không phải điểm HSK chính thức.</p><p>CEFR (ước lượng): ' + esc((zhStageCefr(hsk) || {}).label || '') + '.</p>';
     if (l.saved) {
       app.innerHTML = lessonHead({ title: "Thi thử " + label, type: "Tiếng Trung · Thi thử HSK" }, "Đã lưu mốc thi thử.")
         + '<div class="summarybox"><h2>Bảng điểm thi thử — ' + label + '</h2>' + scoreHTML + reviewHTML + '<div class="row" style="margin-top:10px"><button class="btn btn-primary" id="zhMockBack">Về Luyện tập</button></div></div>';
@@ -30661,7 +30683,7 @@ function renderZhMock(app, l) {
     wireBack();
     $("#zhMockSave").onclick = function () {
       if (!state.zhMockTests) state.zhMockTests = [];
-      var saveWrite = hsk === 6 ? { c: 0, n: 1, essay: true, essayChars: e4ZhCharCount(l.essayText || "") } : wc;
+      var saveWrite = hsk === 6 ? { c: 0, n: 1, essay: true, essayChars: e4ZhCharCount(l.essayText || "") } : (hsk === 5 ? { c: wc.c, n: mcqN5 } : wc); /* v285-067: moc HSK5 luu Viet theo 8 cau trac nghiem (2 doan van tu cham khong vao n) */
       state.zhMockTests.push({ hsk: hsk, date: todayStr(), listen: lc, read: rc, write: saveWrite, total: { c: tc, n: tn } });
       saveState(); l.saved = true; render();
     };
@@ -30673,8 +30695,19 @@ function renderZhMock(app, l) {
   var mq = meta.qs[l.qi];
   var mdisp = zhDispFor(l, key + ":" + l.qi, (mq.o || []).length);
   /* v214 (d): cau luan HSK6 — textarea + dem chu, khong phuong an MCQ. */
-  var essayCharsNow = mq.kind === "essay" ? e4ZhCharCount(l.essayText || "") : 0;
-  var essayBlockHTML = mq.kind === "essay" ? '<div class="qblock"><p><b>Đoạn văn để đọc rồi viết luận:</b></p><p class="zh-han">' + esc(mq.passage || "") + '</p><p><b>Đề bài:</b> ' + esc(mq.q) + '</p><textarea id="zhMockEssayText" rows="8" style="width:100%" placeholder="Viết bài luận khoảng ' + (mq.minChars || 400) + ' chữ Hán...">' + esc(l.essayText || "") + '</textarea><p class="mut" id="zhMockEssayCount">Đã viết ' + essayCharsNow + '/' + (mq.minChars || 400) + ' chữ Hán</p><p class="mut">Bài luận không chấm điểm tự động — sau khi nộp, tự chấm theo 4 tiêu chí và đối chiếu với bài mẫu ở màn bảng điểm.</p><div class="row" style="margin-top:8px">' + (l.qi > 0 ? '<button class="btn" id="zhMockPrev">← Câu trước</button>' : '') + '<button class="btn" id="zhMockNext"' + (l.qi + 1 < meta.qs.length ? '' : ' style="display:none"') + '>Câu tiếp theo →</button><button class="btn btn-primary" id="zhMockSubmit">Nộp phần này</button></div></div>' : null;
+  var essayTextNow = mq.kind === "essay" ? ((l.essayTexts && l.essayTexts[l.qi] != null) ? l.essayTexts[l.qi] : "") : "";
+  var essayCharsNow = mq.kind === "essay" ? e4ZhCharCount(essayTextNow) : 0;
+  /* v285 ZH-NEW-07: nhip thi that cua bai tom tat (缩写) — 10 phut doc roi AN doan van goc,
+     35 phut viet (tong 45 phut). Giai doan "read": chi hien doan van + nut bat dau viet;
+     bam nut thi chuyen "write": an doan van, hien o viet. l.essayPhase luu trong lesson.
+     v285-067: bai doan van ngan HSK5 (essayKind "duanwen") khong co doan van de doc — vao
+     thang giai doan "write"; moi bai luan co o viet rieng (l.essayTexts[qi]). */
+  var essayPhase = (mq.essayKind === "duanwen") ? "write" : ((l.essayPhase === "write" || essayTextNow.length > 0) ? "write" : "read");
+  var essayBlockHTML = mq.kind === "essay" ? (essayPhase === "read"
+    ? '<div class="qblock"><p><b>Đoạn văn để đọc (10 phút — lúc đọc không được chép lại hay ghi chép):</b></p><p class="zh-han">' + esc(mq.passage || "") + '</p><p><b>Đề bài:</b> ' + esc(mq.q) + '</p><p class="mut">Nhịp thi thật: đọc đoạn văn trong 10 phút — lúc đọc không được chép lại hay ghi chép; sau đó đoạn văn bị ẩn; viết tóm tắt từ trí nhớ trong 35 phút (tổng 45 phút). Ở thi thử này, đọc xong thì bấm nút dưới — đoạn văn sẽ ẩn và không xem lại được.</p><div class="row" style="margin-top:8px"><button class="btn btn-primary" id="zhMockEssayStartWrite">Đã đọc xong — bắt đầu viết (ẩn đoạn văn) →</button></div></div>' /* v285-068: quy trinh 缩写 3 diem (10 phut doc khong ghi chep -> an doan van -> viet 35 phut tu tri nho, khong quan diem) */
+    : (mq.essayKind === "duanwen"
+      ? '<div class="qblock"><p class="mut">Viết đoạn văn ngắn khoảng ' + (mq.minChars || 80) + ' chữ Hán (80字左右) — tự viết rồi đối chiếu bài mẫu, không chấm điểm tự động.</p><p><b>Đề bài:</b> ' + esc(mq.q) + '</p><textarea id="zhMockEssayText" rows="8" style="width:100%" placeholder="Viết đoạn văn ngắn khoảng ' + (mq.minChars || 80) + ' chữ Hán...">' + esc(essayTextNow) + '</textarea><p class="mut" id="zhMockEssayCount">Đã viết ' + essayCharsNow + '/' + (mq.minChars || 80) + ' chữ Hán</p><p class="mut">Đoạn văn không chấm điểm tự động — sau khi nộp, tự chấm theo 4 tiêu chí và đối chiếu với bài mẫu ở màn bảng điểm.</p><div class="row" style="margin-top:8px">' + (l.qi > 0 ? '<button class="btn" id="zhMockPrev">← Câu trước</button>' : '') + '<button class="btn" id="zhMockNext"' + (l.qi + 1 < meta.qs.length ? '' : ' style="display:none"') + '>Câu tiếp theo →</button><button class="btn btn-primary" id="zhMockSubmit">Nộp phần này</button></div></div>'
+      : '<div class="qblock"><p class="mut">Đoạn văn gốc đã ẩn theo đúng nhịp thi (10 phút đọc không ghi chép + 35 phút viết từ trí nhớ). Viết bài tóm tắt khoảng ' + (mq.minChars || 400) + ' chữ Hán, chỉ thuật lại nội dung, không thêm quan điểm.</p><p><b>Đề bài:</b> ' + esc(mq.q) + '</p><textarea id="zhMockEssayText" rows="8" style="width:100%" placeholder="Viết bài tóm tắt khoảng ' + (mq.minChars || 400) + ' chữ Hán...">' + esc(essayTextNow) + '</textarea><p class="mut" id="zhMockEssayCount">Đã viết ' + essayCharsNow + '/' + (mq.minChars || 400) + ' chữ Hán</p><p class="mut">Bài tóm tắt không chấm điểm tự động — sau khi nộp, tự chấm theo 4 tiêu chí và đối chiếu với bài mẫu ở màn bảng điểm.</p><div class="row" style="margin-top:8px">' + (l.qi > 0 ? '<button class="btn" id="zhMockPrev">← Câu trước</button>' : '') + '<button class="btn" id="zhMockNext"' + (l.qi + 1 < meta.qs.length ? '' : ' style="display:none"') + '>Câu tiếp theo →</button><button class="btn btn-primary" id="zhMockSubmit">Nộp phần này</button></div></div>')) : null;
   var ans = l.ans[key] || [];
   var extra = "";
   if (key === "listen") extra = '<div class="qblock"><p class="mut">Nghe các đoạn rồi trả lời:</p>' + listenVoiceLabelHTML("tts") /* v252: nhan giong may/that */ + mock.listen.segments.map(function (sg, si) { return '<p><b>' + esc(sg.title) + '</b> <button class="btn" data-zhmocklisten="' + si + '">🔊 Nghe đoạn</button></p>'; }).join("") + '</div>';
@@ -30682,17 +30715,18 @@ function renderZhMock(app, l) {
   app.innerHTML = lessonHead({ title: "Thi thử " + label + " — " + meta.name, type: "Tiếng Trung · Thi thử HSK" }, "Phần " + meta.name + ": " + meta.qs.length + " câu · " + (mock.total >= ({ 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101 })[hsk] ? "Đủ câu theo hệ 6 cấp cũ (HSK 2.0)" : "Bản rút gọn — đề HSK thật nhiều câu hơn") + ".")
     + examClockBlock(zhMockMinutes(hsk, key), "Hết giờ phần này tự chuyển phần tiếp theo.")
     + extra
-    + (essayBlockHTML || ('<div class="qblock"><p><b>Câu ' + (l.qi + 1) + '/' + meta.qs.length + ':</b> ' + esc(mq.q) + '</p>'
+    + (essayBlockHTML || ('<div class="qblock"><p><b>Câu ' + (l.qi + 1) + '/' + meta.qs.length + ':</b> ' + esc(mq.q) + '</p>' + (mq.py ? '<p class="mut">' + esc(mq.py) + '</p>' : '') /* v285 D2: cau hoi mock HSK1/2 kem pinyin theo de that */
     + mdisp.map(function (oi, d) { return '<p><button class="btn' + (ans[l.qi] === oi ? ' btn-amber' : '') + '" data-zhmockopt="' + d + '">' + esc(mq.o[oi]) + '</button></p>'; }).join("")
     + '<div class="row" style="margin-top:8px">' + (l.qi > 0 ? '<button class="btn" id="zhMockPrev">← Câu trước</button>' : '') + '<button class="btn" id="zhMockNext"' + (l.qi + 1 < meta.qs.length ? '' : ' style="display:none"') + '>Câu tiếp theo →</button><button class="btn btn-primary" id="zhMockSubmit">Nộp phần này</button></div></div>'));
   wireBack();
   examTimerStart("zhmock:" + hsk + ":" + key, zhMockMinutes(hsk, key), function () { zhMockAdvance(l, true); });
   $$("[data-zhmocklisten]").forEach(function (b) { b.onclick = function () { var sg = mock.listen.segments[+b.dataset.zhmocklisten]; if (sg) zhSpeak(zhListenSpeakText(sg)); }; });
   $$("[data-zhmockopt]").forEach(function (b) { b.onclick = function () { ans[l.qi] = mdisp[+b.dataset.zhmockopt]; saveState(); render(); }; });
-  var et = $("#zhMockEssayText"); if (et) et.oninput = function () { l.essayText = et.value; var n = e4ZhCharCount(et.value); if (!l.ans[key]) l.ans[key] = []; l.ans[key][l.qi] = n > 0 ? 1 : -1; var cc = $("#zhMockEssayCount"); if (cc) cc.textContent = "Đã viết " + n + "/" + (mq.minChars || 400) + " chữ Hán"; saveState(); };
+  var et = $("#zhMockEssayText"); if (et) et.oninput = function () { if (!l.essayTexts) l.essayTexts = {}; l.essayTexts[l.qi] = et.value; l.essayText = et.value; var n = e4ZhCharCount(et.value); if (!l.ans[key]) l.ans[key] = []; l.ans[key][l.qi] = n > 0 ? 1 : -1; var cc = $("#zhMockEssayCount"); if (cc) cc.textContent = "Đã viết " + n + "/" + (mq.minChars || 400) + " chữ Hán"; saveState(); };
   var pv = $("#zhMockPrev"); if (pv) pv.onclick = function () { if (l.qi > 0) { l.qi--; render(); } };
   var nx = $("#zhMockNext"); if (nx) nx.onclick = function () { if (l.qi + 1 < meta.qs.length) { l.qi++; render(); } };
   var sb = $("#zhMockSubmit"); if (sb) sb.onclick = function () { zhMockAdvance(l, false); };
+  var esw = $("#zhMockEssayStartWrite"); if (esw) esw.onclick = function () { l.essayPhase = "write"; saveState(); render(); }; /* v285 ZH-NEW-07: doc xong -> an doan van, bat dau viet tom tat */
 }
 
 /* DOT 18 HSKK (31/10/2026): luyen theo dung phan cua de chinh thuc, giu nguyen hanh vi cu:
@@ -30828,7 +30862,7 @@ function hskkEstimateScore(lv, flat, l) {
   return { parts: parts, extra: extra, total: total, pass: total >= 60 };
 }
 function hskkEstBoxHTML(est) {
-  var h = '<p style="font-size:20px"><b>Điểm ước lượng HSKK: ' + est.total + '/100</b> — ' + (est.pass ? '<b class="ok">Đạt (từ 60 điểm là đạt)</b>' : '<b class="warn">Chưa đạt (cần từ 60 điểm)</b>') + '</p>'
+  var h = '<p style="font-size:20px"><b>Điểm ước lượng HSKK: ' + est.total + '/100</b> — ' + (est.pass ? '<b class="ok">Trên mốc tham khảo 60/100 (mốc nội bộ, không phải ngưỡng đỗ HSKK chính thức)</b>' : '<b class="warn">Dưới mốc tham khảo 60/100 (mốc nội bộ, không phải ngưỡng đỗ HSKK chính thức)</b>') + '</p>'
     + '<p class="mut">Máy ước lượng, chỉ để tham khảo — không phải điểm thi thật. Điểm từng phần (mỗi phần tính bằng nhau): '
     + [1, 2, 3].map(function (n) { var s = est.parts[n].score; return "Phần " + n + " " + (s == null ? "—" : s + "/100"); }).join(" · ") + '.</p>';
   return h;
@@ -31061,7 +31095,7 @@ function renderZhHskk(app, l) {
     zhAwardOnce(meta.done);
     l.zhNext = true;
     var sum = hskkFinishHTML(l, lv, flat, meta, times);
-    app.innerHTML = lessonHead({ title: "Luyện HSKK " + meta.name, type: "Tiếng Trung · HSKK" }) + finishSummaryHTML("Xong bài luyện HSKK " + meta.name + "!", '<p>Bạn đã luyện ' + (lv === "adv" ? "6 câu chính thức + 10 bài luyện thêm" : flat.length + " mục") + ' trong ' + elapsedText() + '.</p>' + sum + '<p class="mut">HSK 3.0 (thi từ 13/12/2026): phần nói gộp vào bài thi chính từ cấp HSK 3 trở lên — chi tiết cần đối chiếu giáo trình.</p>', "", { adaptive: false }) + zhNextStepHTML();
+    app.innerHTML = lessonHead({ title: "Luyện HSKK " + meta.name, type: "Tiếng Trung · HSKK" }) + finishSummaryHTML("Xong bài luyện HSKK " + meta.name + "!", '<p>Bạn đã luyện ' + (lv === "adv" ? "6 câu chính thức + 10 bài luyện thêm" : flat.length + " mục") + ' trong ' + elapsedText() + '.</p>' + sum + '<p class="mut">HSK 3.0 (thi từ 13/12/2026): phần nói có thể gộp vào bài thi chính — web sẽ cập nhật sau khi đối chiếu đề cương thi chính thức.</p>', "", { adaptive: false }) + zhNextStepHTML();
     wireBack();
     wireHskkFinish(l, lv, flat, meta);
     var rb = $("#btnRedo"); if (rb) rb.onclick = function () { l.i = 0; l.hskkT1 = {}; l.hskkSelf = {}; l.hskkOpen = {}; l.hskkAi = null; render(); };
@@ -32678,10 +32712,10 @@ function tcEst(lc, rc, nl, nr) {
 }
 /* DOT V39 02/11: spec cho tung mock TOEIC — m0 giu nguyen y het hanh vi cu; m450/m600/m750 dung mang rieng, 72 phut, moc rieng. Diem tcEst tra bang tham chieu phi tuyen (Wellington, tong hop tu tai lieu luyen thi ETS) theo ti le dung tren 100 cau moi phan; bai rut gon 60 cau quy ve /100 truoc roi tra bang. ETS khong cong bo bang chinh thuc; diem uoc luong co the lech ±5–20 diem so voi diem that. */
 function tcMockSpec(stepId) {
-  if (stepId === "m450") return { step: "m450", title: "Thi thử TOEIC chặng 450 — 120 câu", eyebrow: "TOEIC · THI THỬ THEO CHẶNG", intro1: "120 câu: 60 câu Nghe (Part 1: 3, Part 2: 15, Part 3: 24, Part 4: 18) + 60 câu Đọc (Part 5: 18, Part 6: 10, Part 7: 32), thời gian tham khảo 72 phút. Đây là bài tự soạn theo đúng dạng đề thi thật của ETS, KHÔNG phải đề thi thật. Part 1 dùng mô tả tranh bằng lời (web không có ảnh thật). Điểm chỉ là ước lượng tham khảo.", intro2: "Bài rút gọn 120/200 câu (60%), dùng để luyện theo chặng và ước lượng trình độ.", resultTitle: "Kết quả thi thử TOEIC chặng 450", resultNote: "Điểm này chỉ để tham khảo — bài rút gọn 120 câu, không phải đề thi thật 200 câu.", L: (typeof TC_MOCK450_L !== "undefined") ? TC_MOCK450_L : [], R: (typeof TC_MOCK450_R !== "undefined") ? TC_MOCK450_R : [], minutes: 72, milestone: "tc-mock-450" };
-  if (stepId === "m600") return { step: "m600", title: "Thi thử TOEIC chặng 600 — 120 câu", eyebrow: "TOEIC · THI THỬ THEO CHẶNG", intro1: "120 câu: 60 câu Nghe (Part 1: 3, Part 2: 15, Part 3: 24, Part 4: 18) + 60 câu Đọc (Part 5: 18, Part 6: 10, Part 7: 32), thời gian tham khảo 72 phút. Đây là bài tự soạn theo đúng dạng đề thi thật của ETS, KHÔNG phải đề thi thật. Part 1 dùng mô tả tranh bằng lời (web không có ảnh thật). Điểm chỉ là ước lượng tham khảo.", intro2: "Bài rút gọn 120/200 câu (60%), dùng để luyện theo chặng và ước lượng trình độ.", resultTitle: "Kết quả thi thử TOEIC chặng 600", resultNote: "Điểm này chỉ để tham khảo — bài rút gọn 120 câu, không phải đề thi thật 200 câu.", L: (typeof TC_MOCK600_L !== "undefined") ? TC_MOCK600_L : [], R: (typeof TC_MOCK600_R !== "undefined") ? TC_MOCK600_R : [], minutes: 72, milestone: "tc-mock-600" };
-  if (stepId === "m750") return { step: "m750", title: "Thi thử TOEIC chặng 750 — 120 câu", eyebrow: "TOEIC · THI THỬ THEO CHẶNG", intro1: "120 câu: 60 câu Nghe (Part 1: 3, Part 2: 15, Part 3: 24, Part 4: 18) + 60 câu Đọc (Part 5: 18, Part 6: 10, Part 7: 32), thời gian tham khảo 72 phút. Đây là bài tự soạn theo đúng dạng đề thi thật của ETS, KHÔNG phải đề thi thật. Part 1 dùng mô tả tranh bằng lời (web không có ảnh thật). Điểm chỉ là ước lượng tham khảo.", intro2: "Bài rút gọn 120/200 câu (60%), dùng để luyện theo chặng và ước lượng trình độ.", resultTitle: "Kết quả thi thử TOEIC chặng 750", resultNote: "Điểm này chỉ để tham khảo — bài rút gọn 120 câu, không phải đề thi thật 200 câu.", L: (typeof TC_MOCK750_L !== "undefined") ? TC_MOCK750_L : [], R: (typeof TC_MOCK750_R !== "undefined") ? TC_MOCK750_R : [], minutes: 72, milestone: "tc-mock-750" };
-  return { step: "m0", title: "Thi thử TOEIC chặng 900 — đủ 200 câu", eyebrow: "TOEIC · THI THỬ CHẶNG 900", intro1: "200 câu: 100 câu Nghe (Part 1: 6, Part 2: 25, Part 3: 39, Part 4: 30) + 100 câu Đọc (Part 5: 30, Part 6: 16, Part 7: 54), thời gian tham khảo 120 phút. Đây là bài tự soạn theo đúng tỉ lệ đề thi thật của ETS, KHÔNG phải đề thi thật. Part 1 dùng mô tả tranh bằng lời (web không có ảnh thật). Điểm chỉ là ước lượng tham khảo.", intro2: 'Đủ 200/200 câu (100%) — đủ câu để gọi là "sẵn sàng thi" ở mức số câu.', resultTitle: "Kết quả thi thử TOEIC đủ câu", resultNote: "Điểm này chỉ để tham khảo — bài đủ 200 câu theo đúng tỉ lệ đề thi thật, không phải đề thi thật.", L: TC_MOCK_L, R: TC_MOCK_R, minutes: 120, milestone: "tc-mock-200" };
+  if (stepId === "m450") return { step: "m450", title: "Thi thử TOEIC chặng 450 — 120 câu", eyebrow: "TOEIC · THI THỬ THEO CHẶNG", intro1: "120 câu: 60 câu Nghe (Part 1: 3, Part 2: 15, Part 3: 24, Part 4: 18) + 60 câu Đọc (Part 5: 18, Part 6: 10, Part 7: 32), thời gian tham khảo 72 phút. Đây là bài tự soạn theo đúng dạng đề thi thật của ETS, KHÔNG phải đề thi thật. Part 1 dùng mô tả tranh bằng lời (web không có ảnh thật). Điểm chỉ là ước lượng tham khảo. Khung bối cảnh là khung tự thiết kế của web (tham khảo danh mục 13 bối cảnh trong ETS L&R Handbook: Corporate Development, Dining Out, Entertainment, Finance and Budgeting, General Business, Health, Housing/Corporate Property, Manufacturing, Offices, Personnel, Purchasing, Technical Areas, Travel), không phải chuẩn phủ chính thức của ETS; nội dung bài là tự soạn theo khung đó, không phải đề thi thật của ETS.", intro2: "Bài rút gọn 120/200 câu (60%), dùng để luyện theo chặng và ước lượng trình độ.", resultTitle: "Kết quả thi thử TOEIC chặng 450", resultNote: "Điểm này chỉ để tham khảo — bài rút gọn 120 câu, không phải đề thi thật 200 câu.", L: (typeof TC_MOCK450_L !== "undefined") ? TC_MOCK450_L : [], R: (typeof TC_MOCK450_R !== "undefined") ? TC_MOCK450_R : [], minutes: 72, milestone: "tc-mock-450" };
+  if (stepId === "m600") return { step: "m600", title: "Thi thử TOEIC chặng 600 — 120 câu", eyebrow: "TOEIC · THI THỬ THEO CHẶNG", intro1: "120 câu: 60 câu Nghe (Part 1: 3, Part 2: 15, Part 3: 24, Part 4: 18) + 60 câu Đọc (Part 5: 18, Part 6: 10, Part 7: 32), thời gian tham khảo 72 phút. Đây là bài tự soạn theo đúng dạng đề thi thật của ETS, KHÔNG phải đề thi thật. Part 1 dùng mô tả tranh bằng lời (web không có ảnh thật). Điểm chỉ là ước lượng tham khảo. Khung bối cảnh là khung tự thiết kế của web (tham khảo danh mục 13 bối cảnh trong ETS L&R Handbook: Corporate Development, Dining Out, Entertainment, Finance and Budgeting, General Business, Health, Housing/Corporate Property, Manufacturing, Offices, Personnel, Purchasing, Technical Areas, Travel), không phải chuẩn phủ chính thức của ETS; nội dung bài là tự soạn theo khung đó, không phải đề thi thật của ETS.", intro2: "Bài rút gọn 120/200 câu (60%), dùng để luyện theo chặng và ước lượng trình độ.", resultTitle: "Kết quả thi thử TOEIC chặng 600", resultNote: "Điểm này chỉ để tham khảo — bài rút gọn 120 câu, không phải đề thi thật 200 câu.", L: (typeof TC_MOCK600_L !== "undefined") ? TC_MOCK600_L : [], R: (typeof TC_MOCK600_R !== "undefined") ? TC_MOCK600_R : [], minutes: 72, milestone: "tc-mock-600" };
+  if (stepId === "m750") return { step: "m750", title: "Thi thử TOEIC chặng 750 — 120 câu", eyebrow: "TOEIC · THI THỬ THEO CHẶNG", intro1: "120 câu: 60 câu Nghe (Part 1: 3, Part 2: 15, Part 3: 24, Part 4: 18) + 60 câu Đọc (Part 5: 18, Part 6: 10, Part 7: 32), thời gian tham khảo 72 phút. Đây là bài tự soạn theo đúng dạng đề thi thật của ETS, KHÔNG phải đề thi thật. Part 1 dùng mô tả tranh bằng lời (web không có ảnh thật). Điểm chỉ là ước lượng tham khảo. Khung bối cảnh là khung tự thiết kế của web (tham khảo danh mục 13 bối cảnh trong ETS L&R Handbook: Corporate Development, Dining Out, Entertainment, Finance and Budgeting, General Business, Health, Housing/Corporate Property, Manufacturing, Offices, Personnel, Purchasing, Technical Areas, Travel), không phải chuẩn phủ chính thức của ETS; nội dung bài là tự soạn theo khung đó, không phải đề thi thật của ETS.", intro2: "Bài rút gọn 120/200 câu (60%), dùng để luyện theo chặng và ước lượng trình độ.", resultTitle: "Kết quả thi thử TOEIC chặng 750", resultNote: "Điểm này chỉ để tham khảo — bài rút gọn 120 câu, không phải đề thi thật 200 câu.", L: (typeof TC_MOCK750_L !== "undefined") ? TC_MOCK750_L : [], R: (typeof TC_MOCK750_R !== "undefined") ? TC_MOCK750_R : [], minutes: 72, milestone: "tc-mock-750" };
+  return { step: "m0", title: "Thi thử TOEIC chặng 900 — đủ 200 câu", eyebrow: "TOEIC · THI THỬ CHẶNG 900", intro1: "200 câu: 100 câu Nghe (Part 1: 6, Part 2: 25, Part 3: 39, Part 4: 30) + 100 câu Đọc (Part 5: 30, Part 6: 16, Part 7: 54), thời gian tham khảo 120 phút. Đây là bài tự soạn theo đúng tỉ lệ đề thi thật của ETS, KHÔNG phải đề thi thật. Part 1 dùng mô tả tranh bằng lời (web không có ảnh thật). Điểm chỉ là ước lượng tham khảo. Khung bối cảnh là khung tự thiết kế của web (tham khảo danh mục 13 bối cảnh trong ETS L&R Handbook: Corporate Development, Dining Out, Entertainment, Finance and Budgeting, General Business, Health, Housing/Corporate Property, Manufacturing, Offices, Personnel, Purchasing, Technical Areas, Travel), không phải chuẩn phủ chính thức của ETS; nội dung bài là tự soạn theo khung đó, không phải đề thi thật của ETS.", intro2: 'Đủ 200/200 câu (100%) — đủ câu để gọi là "sẵn sàng thi" ở mức số câu.', resultTitle: "Kết quả thi thử TOEIC đủ câu", resultNote: "Điểm này chỉ để tham khảo — bài đủ 200 câu theo đúng tỉ lệ đề thi thật, không phải đề thi thật.", L: TC_MOCK_L, R: TC_MOCK_R, minutes: 120, milestone: "tc-mock-200" };
 }
 function tcOpenMock(back, stepId) {
   var app = document.getElementById("app"); if (!app) return;
@@ -32719,7 +32753,7 @@ function tcOpenMock(back, stepId) {
       MR.forEach(function (q, i) { if (answers["R" + i] === q.a) rc++; });
       var est = tcEst(lc, rc, ML.length, MR.length);
       tcNorm(); state.tcMockTests.push({ at: Date.now(), l: lc, r: rc, est: est.total, milestone: spec.milestone, nl: ML.length, nr: MR.length }); saveState(); tcMarkDone(spec.step);
-      var rev = '<h3>' + esc(spec.resultTitle) + '</h3><p>Nghe: ' + lc + '/' + ML.length + ' · Đọc: ' + rc + '/' + MR.length + ' · <b>Điểm ước lượng: ' + est.total + '/990</b> · CEFR (tham khảo): ' + esc((cefrOfToeic(est.total) || {}).label || '') + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p class="mut">' + spec.resultNote + '</p>' + '<p class="mut">Bảng tham chiếu (Wellington, tổng hợp từ tài liệu luyện thi ETS) — ETS không công bố bảng chính thức; điểm ước lượng có thể lệch ±5–20 điểm so với điểm thật.</p>';
+      var rev = '<h3>' + esc(spec.resultTitle) + '</h3><p>Nghe: ' + lc + '/' + ML.length + ' · Đọc: ' + rc + '/' + MR.length + ' · <b>Điểm ước lượng: ' + est.total + '/990</b> · CEFR (tham khảo): ' + esc((cefrOfToeic(est.total) || {}).label || '') + ' (Nghe ước lượng ~' + est.l + ' + Đọc ước lượng ~' + est.r + ')</p><p class="mut">CEFR theo tổng chỉ để tham khảo nhanh — ETS khuyên xét Nghe/Đọc riêng.</p><p class="mut">' + spec.resultNote + '</p>' + '<p class="mut">Bảng tham chiếu (Wellington, tổng hợp từ tài liệu luyện thi ETS) — ETS không công bố bảng chính thức; điểm ước lượng có thể lệch ±5–20 điểm so với điểm thật.</p>' + '<p class="mut">Ngưỡng CEFR chỉ là hướng dẫn tối thiểu theo từng phần (Nghe/Đọc riêng) — ETS khuyên đánh giá hai phần riêng thay vì chỉ theo tổng điểm, và không dùng điểm cắt một cách cứng nhắc.</p>';
       rev += '<h3>Xem lại từng câu</h3><p class="mut">Sửa thế này: câu nào chưa đúng thì xem lại lý thuyết của chặng đó rồi mở lại thi thử từ Thế giới cấp độ để làm lại.</p>';
       ML.forEach(function (q, i) { rev += '<p><b>Nghe ' + (i + 1) + ':</b> ' + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["L" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
       MR.forEach(function (q, i) { rev += '<p><b>Đọc ' + (i + 1) + ':</b> ' + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["R" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
@@ -32935,7 +32969,7 @@ function tcTpStageCardHTML(st, i, isTc, forceBody) {
   }
   var stageCefr = isTc ? tcStageCefr(st.score) : null; /* v212/v258: nhãn CEFR của chặng (TC theo bảng ETS; TP dùng tpStageCefr theo bảng NIIED 12/2023 ở nút chặng) */
   var html = '<section class="card chapter-row forest-band-' + bandN + '">'
-    + '<button class="path-node row stage-node' + (isDoneStage ? ' done' : isCurStage ? ' cur' : '') + '" data-stage-node="' + i + '" aria-expanded="' + (isCurStage ? 'true' : 'false') + '"><span class="dotwrap"><span class="dot">' + stIcon + '</span></span><span><span class="pn-title"><b>' + esc(st.title) + '</b></span><br><span class="pn-type">' + (isTc ? 'TOEIC' : 'TOPIK') + ' · CEFR ' + (isTc ? esc(stageCefr ? stageCefr.label : '') : esc(tpStageCefr(i).label)) + ' · ' + (learn.length + finals.length) + ' bước (' + learn.length + ' học · ' + finals.length + ' kiểm tra/thi thử)</span><br><span class="pn-st">' + stTxt + '</span>' + (isCurStage ? ' <span class="chip cl-flag">📍 Bạn đang ở đây</span>' : '') + '</span><span class="chip cur">' + stTxt + ' · ' + (doneLearn + doneFinals) + '/' + (learn.length + finals.length) + ' bước</span></button>'
+    + '<button class="path-node row stage-node' + (isDoneStage ? ' done' : isCurStage ? ' cur' : '') + '" data-stage-node="' + i + '" aria-expanded="' + (isCurStage ? 'true' : 'false') + '"><span class="dotwrap"><span class="dot">' + stIcon + '</span></span><span><span class="pn-title"><b>' + esc(st.title) + '</b></span><br><span class="pn-type">' + (isTc ? 'TOEIC' : 'TOPIK') + ' · CEFR ' + (isTc ? esc(stageCefr ? stageCefr.label : '') : esc(tpStageCefr(i).label)) + ' (tham khảo) · ' + (learn.length + finals.length) + ' bước (' + learn.length + ' học · ' + finals.length + ' kiểm tra/thi thử)</span><br><span class="pn-st">' + stTxt + '</span>' + (isCurStage ? ' <span class="chip cl-flag">📍 Bạn đang ở đây</span>' : '') + '</span><span class="chip cur">' + stTxt + ' · ' + (doneLearn + doneFinals) + '/' + (learn.length + finals.length) + ' bước</span></button>'
     + (showBody ? ('<div class="stage-body"' + (isCurStage ? '' : ' hidden') + '>' + bodyInner + '</div>') : ('<div class="stage-body" hidden data-lazy-stage="' + i + '"></div>'))
     + '</section>';
   return html;
@@ -33755,7 +33789,7 @@ function tpOpenStep(id, backTab) {
   var skipBanner = tpSkipBanner(id);
   if (m.kind === "hangul") {
     var h = TP_HANGUL[m.ref];
-    var html = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · HANGUL · HỌC THEO THỨ TỰ</p><h2>' + esc(h.title) + '</h2><p class="mut">' + h.items.length + ' mục. Học theo thứ tự: bài sau chỉ mở khi xong bài trước. Bấm vào từng mục để hiện cách đọc và ví dụ, bấm 🔊 để nghe tiếng Hàn bằng giọng máy.</p><p class="mut">Bài Hangul chưa có video phát âm — tạm nghe giọng máy ở từng mục (bấm 🔊) để luyện khẩu hình theo mô tả cách đọc.</p>';
+    var html = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · HANGUL · HỌC THEO THỨ TỰ</p><h2>' + esc(h.title) + '</h2><p class="mut">' + h.items.length + ' mục. Học theo thứ tự: bài sau chỉ mở khi xong bài trước. Bấm vào từng mục để hiện cách đọc và ví dụ, bấm 🔊 để nghe tiếng Hàn bằng giọng máy.</p><p class="mut">Chưa có video riêng từng âm — video nhóm có ở màn chi tiết từng âm; tạm nghe giọng máy ở từng mục (bấm 🔊) để luyện khẩu hình theo mô tả cách đọc.</p>';
     html += h.items.map(function (it, i) {
       var wh = tpHangulStrokeHan(it); /* v210: nut Tap viet khi chu cai / am tiet da co thu tu net */
       return '<div class="qblock"><p><b style="font-size:22px">' + esc(it.k) + '</b> <button class="btn tphshow" data-i="' + i + '">Hiện cách đọc</button> <button class="btn tpspeak" data-i="' + i + '">🔊 Nghe</button>' + (wh ? ' <button class="btn tpwrite" data-han="' + esc(wh) + '">✍️ Tập viết</button>' : '') + '</p><p class="tphide mut" data-mean="' + i + '" style="display:none">Cách đọc: <b>' + esc(it.r) + '</b><br>Nghĩa: ' + esc(it.vi) + '<br>Ví dụ: ' + esc(it.ex) + ' (' + esc(it.exr) + ') — ' + esc(it.exv) + '</p></div>';
@@ -33919,7 +33953,7 @@ function tpEst(lc, rc) {
 function tpOpenMock(back) {
   var app = document.getElementById("app"); if (!app) return;
   var skipBanner = tpSkipBanner("m0");
-  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ</p><h2>Thi thử TOPIK I</h2><p class="mut">70 câu: 30 câu Nghe + 40 câu Đọc, thời gian tham khảo 100 phút. Đây là bài tự soạn theo đúng tỉ lệ đề thi thật TOPIK I dạng giấy (70 câu, 100 phút). Ngưỡng cấp theo bảng NIIED (tổng 200 điểm: từ 140 = cấp 2, 80–139 = cấp 1); điểm /200 trên đây tính mỗi câu bằng nhau (đề thật mỗi câu 2–3 điểm) nên cấp chỉ là ước lượng, càng mang tính tham khảo.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK I thi trên máy (IBT): 26 câu Nghe (30 phút) + 26 câu Đọc (40 phút), tổng 70 phút, thang điểm 400 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 400): cấp 1: 123–231, cấp 2: 238–400 (mốc hiển thị đạt được; ngưỡng chính thức NIIED: cấp 1 ≥121, cấp 2 ≥236 — mỗi phần làm tròn về /200 nên tổng 121/235/236 không xuất hiện trên màn hình). Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web đã có thi thử TOPIK I dạng IBT đầy đủ (52 câu · 70 phút) — bấm nút "Thi thử TOPIK I dạng IBT" bên dưới.</p></details><div class="row"><button class="btn btn-primary" id="tpMockStart">Bắt đầu thi thử</button> <button class="btn" id="tpMockIBT1Btn">Thi thử TOPIK I dạng IBT (52 câu · 70 phút) →</button> <button class="btn" id="tpMock2Btn">Thi thử TOPIK II đủ 104 nhiệm vụ →</button></div><div id="tpMockBody"></div></section>';
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ</p><h2>Thi thử TOPIK I</h2><p class="mut">70 câu: 30 câu Nghe + 40 câu Đọc, thời gian tham khảo 100 phút. Đây là bài tự soạn theo đúng tỉ lệ đề thi thật TOPIK I dạng giấy (70 câu, 100 phút). Ngưỡng cấp theo bảng NIIED (tổng 200 điểm: từ 140 = cấp 2, 80–139 = cấp 1); điểm /200 trên đây tính mỗi câu bằng nhau (đề thật: Nghe mỗi câu 3–4 điểm, Đọc mỗi câu 2–3 điểm) nên cấp chỉ là ước lượng, càng mang tính tham khảo.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK I thi trên máy (IBT): 26 câu Nghe (30 phút) + 26 câu Đọc (40 phút), tổng 70 phút, thang điểm 400 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 400): cấp 1: 123–231, cấp 2: 238–400 (mốc hiển thị đạt được; ngưỡng chính thức NIIED: cấp 1 ≥121, cấp 2 ≥236 — mỗi phần làm tròn về /200 nên tổng 121/235/236 không xuất hiện trên màn hình). Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web đã có thi thử TOPIK I dạng IBT đầy đủ (52 câu · 70 phút) — bấm nút "Thi thử TOPIK I dạng IBT" bên dưới.</p></details><div class="row"><button class="btn btn-primary" id="tpMockStart">Bắt đầu thi thử</button> <button class="btn" id="tpMockIBT1Btn">Thi thử TOPIK I dạng IBT (52 câu · 70 phút) →</button> <button class="btn" id="tpMock2Btn">Thi thử TOPIK II đủ 104 nhiệm vụ →</button></div><div id="tpMockBody"></div></section>';
   tpWireBack(back);
   var tpM2Btn = document.getElementById("tpMock2Btn"); if (tpM2Btn) tpM2Btn.onclick = function () { tpOpenMock2(back); };
   var tpIBT1Btn = document.getElementById("tpMockIBT1Btn"); if (tpIBT1Btn) tpIBT1Btn.onclick = function () { tpOpenMockIBT1(back); };
@@ -33953,7 +33987,7 @@ function tpOpenMock(back) {
       TP_MOCK_R.forEach(function (q, i) { if (answers["R" + i] === q.a) rc++; });
       var est = tpEst(lc, rc);
       tpNorm(); state.tpMockTests.push({ at: Date.now(), l: lc, r: rc, est: est.total, level: est.level, den: [30, 40], milestone: "tp-mock-I" }); saveState(); tpMarkDone("m0");
-      var rev = '<h3>Kết quả thi thử TOPIK I</h3><p>Nghe: ' + lc + '/' + TP_MOCK_L.length + ' · Đọc: ' + rc + '/' + TP_MOCK_R.length + ' · <b>Điểm ước lượng: ' + est.total + '/200 — ' + esc(est.level) + ' (tham khảo)</b> · CEFR: ' + ((tpCefrFromLevelStr(est.level) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p class="mut">Cấp này chỉ để tham khảo — bài tự soạn 70 câu đúng tỉ lệ thi thật (30 Nghe + 40 Đọc); ngưỡng 80/140 theo bảng NIIED (thang PBT /200). Lưu ý: mỗi câu tính bằng nhau; đề thật mỗi câu 2–3 điểm nên điểm ước lượng có thể lệch vài chục điểm.</p>';
+      var rev = '<h3>Kết quả thi thử TOPIK I</h3><p>Nghe: ' + lc + '/' + TP_MOCK_L.length + ' câu (điểm thô) · Đọc: ' + rc + '/' + TP_MOCK_R.length + ' câu (điểm thô) · <b>Điểm ước lượng: ' + est.total + '/200 — ' + esc(est.level) + ' (tham khảo)</b> · CEFR: ' + ((tpCefrFromLevelStr(est.level) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p class="mut">Cấp này chỉ để tham khảo — bài tự soạn 70 câu đúng tỉ lệ thi thật (30 Nghe + 40 Đọc); ngưỡng 80/140 theo bảng NIIED (thang PBT /200). Lưu ý: mỗi câu tính bằng nhau; đề thật: Nghe mỗi câu 3–4 điểm, Đọc mỗi câu 2–3 điểm nên điểm ước lượng có thể lệch vài chục điểm. Đối chiếu TOPIK↔CEFR theo bảng của NIIED ngày 28/12/2023 (topik.go.kr, Notices).</p>';
       rev += '<h3>Xem lại từng câu</h3><p class="mut">Sửa thế này: câu nào chưa đúng thì xem lại lý thuyết của chặng đó rồi mở lại thi thử từ Thế giới cấp độ để làm lại.</p>';
       TP_MOCK_L.forEach(function (q, i) { rev += '<p><b>Nghe ' + (i + 1) + ':</b> ' + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["L" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
       TP_MOCK_R.forEach(function (q, i) { rev += '<p><b>Đọc ' + (i + 1) + ':</b> ' + (q.passage ? esc(q.passage) + '<br>' : '') + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["R" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
@@ -33989,7 +34023,7 @@ function tpLevelMin(total) {
 function tpOpenMock2(back, stepId) {
   var app = document.getElementById("app"); if (!app) return;
   var skipBanner = tpSkipBanner(stepId);
-  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ ĐỦ CÂU</p><h2>Thi thử TOPIK II đủ 104 nhiệm vụ</h2><p class="mut">104 nhiệm vụ: 50 câu Nghe + 50 câu Đọc + 4 nhiệm vụ Viết (điền câu kiểu 51, 52 + luận ngắn kiểu 53 + luận dài kiểu 54). Đề thi thật TOPIK II dạng giấy có 104 câu/nhiệm vụ, 300 điểm (Viết = 100 điểm) — bài này đúng 104 nhiệm vụ như đề thật, trong đó Q9–12 phần Đọc có 1 đoạn trình bày bằng bảng số liệu thật (phương tiện đi làm theo năm), còn lại đủ số nhiệm vụ theo đề thật. Đề thật chia 2 buổi: buổi 1 Nghe + Viết 110 phút, nghỉ 30 phút, buổi 2 Đọc 70 phút — bài này cũng chia 2 đồng hồ như vậy (110 phút rồi 70 phút, không tính giờ nghỉ). Điểm Nghe + Đọc quy về /200 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên điểm tổng /300 và cấp vẫn là ước lượng có giới hạn, không mạo nhận là điểm chính thức. Bài thi thử này mở từ bước thi thử riêng của từng cấp 3–6 trên Thế giới cấp độ (mỗi cấp một bước riêng, chung ngân hàng 104 nhiệm vụ). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230 — nhưng bài này chỉ tính Nghe + Đọc /200 (Viết tự chấm, không cộng điểm), nên kết quả chỉ cho “cấp tối thiểu chắc chắn”, không phải cấp chính thức.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK II thi trên máy (IBT): 30 câu Nghe (35 phút) + 30 câu Đọc (40 phút) + 3 nhiệm vụ Viết (50 phút), tổng 125 phút, thang điểm 600 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe, phần Viết gõ bằng bàn phím tiếng Hàn; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 600): cấp 3: 191–290, cấp 4: 291–360, cấp 5: 361–430, cấp 6: 431–600. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web đã có thi thử TOPIK II dạng IBT đầy đủ (63 nhiệm vụ · 125 phút) — bấm nút "Thi thử TOPIK II dạng IBT" bên dưới.</p></details><div class="row"><button class="btn btn-primary" id="tpMock2Start">Bắt đầu thi thử</button> <button class="btn" id="tpMock2IBT2Btn">Thi thử TOPIK II dạng IBT (63 nhiệm vụ · 125 phút) →</button></div><div id="tpMock2Body"></div></section>';
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ ĐỦ CÂU</p><h2>Thi thử TOPIK II đủ 104 nhiệm vụ</h2><p class="mut">104 nhiệm vụ: 50 câu Nghe + 50 câu Đọc + 4 nhiệm vụ Viết (điền câu kiểu 51, 52 + luận ngắn kiểu 53 + luận dài kiểu 54). Đề thi thật TOPIK II dạng giấy có 104 câu/nhiệm vụ, 300 điểm (Viết = 100 điểm) — bài này đúng 104 nhiệm vụ như đề thật, trong đó Q12 phần Đọc trình bày số liệu bằng bảng (phương tiện đi làm theo năm; dạng câu theo bảng/biểu đồ của đề thật), còn lại đủ số nhiệm vụ theo đề thật. Đề thật chia 2 buổi: buổi 1 Nghe + Viết 110 phút, nghỉ 30 phút, buổi 2 Đọc 70 phút — bài này cũng chia 2 đồng hồ như vậy (110 phút rồi 70 phút, không tính giờ nghỉ). Điểm Nghe + Đọc quy về /200 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên điểm tổng /300 và cấp vẫn là ước lượng có giới hạn, không mạo nhận là điểm chính thức. Bài thi thử này mở từ bước thi thử riêng của từng cấp 3–6 trên Thế giới cấp độ (mỗi cấp một bước riêng, chung ngân hàng 104 nhiệm vụ). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230 — nhưng bài này chỉ tính Nghe + Đọc /200 (Viết tự chấm, không cộng điểm), nên kết quả chỉ cho “cấp tối thiểu chắc chắn”, không phải cấp chính thức.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK II thi trên máy (IBT): 30 câu Nghe (35 phút) + 30 câu Đọc (40 phút) + 3 nhiệm vụ Viết (50 phút), tổng 125 phút, thang điểm 600 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe, phần Viết gõ bằng bàn phím tiếng Hàn; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 600): cấp 3: 191–290, cấp 4: 291–360, cấp 5: 361–430, cấp 6: 431–600. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web đã có thi thử TOPIK II dạng IBT đầy đủ (63 nhiệm vụ · 125 phút) — bấm nút "Thi thử TOPIK II dạng IBT" bên dưới.</p></details><div class="row"><button class="btn btn-primary" id="tpMock2Start">Bắt đầu thi thử</button> <button class="btn" id="tpMock2IBT2Btn">Thi thử TOPIK II dạng IBT (63 nhiệm vụ · 125 phút) →</button></div><div id="tpMock2Body"></div></section>';
   tpWireBack(back);
   var tpM2IBTBtn = document.getElementById("tpMock2IBT2Btn"); if (tpM2IBTBtn) tpM2IBTBtn.onclick = function () { tpOpenMockIBT2(back); };
   document.getElementById("tpMock2Start").onclick = function () {
@@ -34034,7 +34068,7 @@ function tpOpenMock2(back, stepId) {
       TP_MOCK2_R.forEach(function (q, i) { if (answers["R" + i] === q.a) rc++; });
       var est = tpEst2(lc, rc);
       tpNorm(); state.tpMockTests.push({ at: Date.now(), l: lc, r: rc, est: est.total, level: "TOPIK II đủ câu — Nghe+Đọc tham khảo, Viết tự chấm", kind: "II", milestone: "tp-mock-II" }); if (stepId) tpMarkDone(stepId); saveState();
-      var rev = '<h3>Kết quả thi thử TOPIK II đủ câu</h3><p>Nghe: ' + lc + '/' + TP_MOCK2_L.length + ' · Đọc: ' + rc + '/' + TP_MOCK2_R.length + ' · <b>Điểm ước lượng Nghe + Đọc: ' + est.total + '/200 (tham khảo)</b> · CEFR tối thiểu: ' + ((tpCefrFromEst(est.total) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p><b>' + tpLevelMin(est.total) + '</b> <span class="mut">Công thức hiển thị: điểm Nghe + Đọc quy về /200, Viết tự chấm KHÔNG cộng vào; tổng thật = điểm này + điểm Viết (0–100). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230. Đây là ước lượng nội bộ, không phải kết quả chính thức.</span></p><p class="mut">Điểm này là ước lượng có giới hạn: đề thật TOPIK II tính trên tổng 300 điểm gồm Viết 100 điểm, còn bài này Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số. Phần Viết hãy tự chấm theo bảng tiêu chí ở trên. Lưu ý: mỗi câu Nghe/Đọc tính bằng nhau; đề thật mỗi câu 2–3 điểm nên điểm ước lượng có thể lệch vài chục điểm.</p>';
+      var rev = '<h3>Kết quả thi thử TOPIK II đủ câu</h3><p>Nghe: ' + lc + '/' + TP_MOCK2_L.length + ' câu (điểm thô) · Đọc: ' + rc + '/' + TP_MOCK2_R.length + ' câu (điểm thô) · <b>Điểm ước lượng Nghe + Đọc: ' + est.total + '/200 (tham khảo)</b> · CEFR tối thiểu: ' + ((tpCefrFromEst(est.total) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p><b>' + tpLevelMin(est.total) + '</b> <span class="mut">Công thức hiển thị: điểm Nghe + Đọc quy về /200, Viết tự chấm KHÔNG cộng vào; tổng thật = điểm này + điểm Viết (0–100). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230. Đây là ước lượng nội bộ, không phải kết quả chính thức.</span></p><p class="mut">Điểm này là ước lượng có giới hạn: đề thật TOPIK II tính trên tổng 300 điểm gồm Viết 100 điểm, còn bài này Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số. Phần Viết hãy tự chấm theo bảng tiêu chí ở trên. Lưu ý: mỗi câu Nghe/Đọc tính bằng nhau; đề thật TOPIK II: Nghe/Đọc mỗi câu 2 điểm; Viết 51/52 = 10 điểm, 53 = 30 điểm, 54 = 50 điểm nên điểm ước lượng có thể lệch vài chục điểm.</p>';
       rev += '<h3>Xem lại từng câu trắc nghiệm</h3><p class="mut">Sửa thế này: câu nào chưa đúng thì xem lại lý thuyết của chặng đó rồi mở lại thi thử từ Thế giới cấp độ để làm lại.</p>';
       TP_MOCK2_L.forEach(function (q, i) { rev += '<p><b>Nghe ' + (i + 1) + ':</b> ' + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["L" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
       TP_MOCK2_R.forEach(function (q, i) { rev += '<p><b>Đọc ' + (i + 1) + ':</b> ' + (q.passage ? esc(q.passage) + '<br>' : '') + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["R" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
@@ -34106,7 +34140,7 @@ function tpEstIBT2(lc, rc) {
 function tpOpenMockIBT1(back) {
   var app = document.getElementById("app"); if (!app) return;
   var skipBanner = tpSkipBanner("m0");
-  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ IBT</p><h2>Thi thử TOPIK I (IBT — thi trên máy) · 52 câu · 70 phút · thang 400</h2><p class="mut">Bài tự soạn theo đúng tỉ lệ số câu/giờ/thang điểm IBT (NIIED, từ kỳ IBT lần 5 — 22/02/2025), dạng câu theo khối PBT; không phải đề thi thật. 2 dạng Nghe mới của IBT (True/False, chọn 2 đáp án) theo chia sẻ của người thi chưa được đối chiếu với đề mẫu chính thức nên chưa có trong bài này. 26 câu Nghe + 26 câu Đọc, 1 đồng hồ 70 phút duy nhất, nộp 1 lần. Ngưỡng cấp IBT (thang 400): cấp 1: 123–231, cấp 2: 238–400 (mốc hiển thị đạt được; ngưỡng chính thức NIIED: cấp 1 ≥121, cấp 2 ≥236 — mỗi phần làm tròn về /200 nên tổng 121/235/236 không xuất hiện trên màn hình); điểm /200 mỗi phần tính mỗi câu bằng nhau (đề thật mỗi câu có trọng số riêng) nên cấp chỉ là ước lượng, mang tính tham khảo. Nghe dùng giọng đọc của trình duyệt (giọng máy), không phải giọng thi thật.</p><div class="row"><button class="btn btn-primary" id="tpIBT1Start">Bắt đầu thi thử IBT</button></div><div id="tpIBT1Body"></div></section>';
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ IBT</p><h2>Thi thử TOPIK I (IBT — thi trên máy) · 52 câu · 70 phút · thang 400</h2><p class="mut">Bài mô phỏng TOPIK IBT, tự soạn theo đúng tỉ lệ số câu/giờ/thang điểm IBT (NIIED, từ kỳ IBT lần 5 — 22/02/2025), dạng câu theo khối PBT; không phải đề thi thật. 2 dạng Nghe mới của IBT (True/False, chọn 2 đáp án) theo chia sẻ của người thi chưa được đối chiếu với đề mẫu chính thức nên chưa có trong bài này. 26 câu Nghe + 26 câu Đọc, 1 đồng hồ 70 phút duy nhất, nộp 1 lần. Ngưỡng cấp IBT (thang 400): cấp 1: 123–231, cấp 2: 238–400 (mốc hiển thị đạt được; ngưỡng chính thức NIIED: cấp 1 ≥121, cấp 2 ≥236 — mỗi phần làm tròn về /200 nên tổng 121/235/236 không xuất hiện trên màn hình); điểm /200 mỗi phần tính mỗi câu bằng nhau (đề thật mỗi câu có trọng số riêng) nên cấp chỉ là ước lượng, mang tính tham khảo. NIIED không công bố điểm từng câu IBT; điểm hiển thị là ước lượng trọng số đều nội bộ. Nghe dùng giọng đọc của trình duyệt (giọng máy), không phải giọng thi thật.</p><div class="row"><button class="btn btn-primary" id="tpIBT1Start">Bắt đầu thi thử IBT</button></div><div id="tpIBT1Body"></div></section>';
   tpWireBack(back);
   document.getElementById("tpIBT1Start").onclick = function () {
     var body = document.getElementById("tpIBT1Body");
@@ -34138,7 +34172,7 @@ function tpOpenMockIBT1(back) {
       TP_MOCK_IBT1_R.forEach(function (q, i) { if (answers["R" + i] === q.a) rc++; });
       var est = tpEstIBT1(lc, rc);
       tpNorm(); state.tpMockTests.push({ at: Date.now(), l: lc, r: rc, est: est.total, level: est.level, den: [26, 26], kind: "IBT1", milestone: "tp-mock-IBT1" }); saveState();
-      var rev = '<h3>Kết quả thi thử TOPIK I (IBT)</h3><p>Nghe: ' + lc + '/' + TP_MOCK_IBT1_L.length + ' · Đọc: ' + rc + '/' + TP_MOCK_IBT1_R.length + ' · <b>Điểm ước lượng: ' + est.total + '/400 — ' + esc(est.level) + ' (tham khảo)</b> · CEFR: ' + ((tpCefrFromLevelStr(est.level) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p class="mut">Cấp này chỉ để tham khảo — bài tự soạn 52 câu đúng tỉ lệ thi thật IBT (26 Nghe + 26 Đọc, 70 phút); ngưỡng chính thức 121/236 theo bảng NIIED (thang IBT /400); tổng hiển thị đạt được gần nhất là 123 (cấp 1) và 238 (cấp 2), vì mỗi phần làm tròn về /200. Lưu ý: mỗi câu tính bằng nhau; đề thật mỗi câu có trọng số riêng nên điểm ước lượng có thể lệch vài chục điểm.</p>';
+      var rev = '<h3>Kết quả thi thử TOPIK I (IBT)</h3><p>Nghe: ' + lc + '/' + TP_MOCK_IBT1_L.length + ' câu (điểm thô) · Đọc: ' + rc + '/' + TP_MOCK_IBT1_R.length + ' câu (điểm thô) · <b>Điểm ước lượng: ' + est.total + '/400 — ' + esc(est.level) + ' (tham khảo)</b> · CEFR: ' + ((tpCefrFromLevelStr(est.level) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p class="mut">Cấp này chỉ để tham khảo — bài tự soạn 52 câu đúng tỉ lệ thi thật IBT (26 Nghe + 26 Đọc, 70 phút); ngưỡng chính thức 121/236 theo bảng NIIED (thang IBT /400); tổng hiển thị đạt được gần nhất là 123 (cấp 1) và 238 (cấp 2), vì mỗi phần làm tròn về /200. Lưu ý: mỗi câu tính bằng nhau; đề thật mỗi câu có trọng số riêng nên điểm ước lượng có thể lệch vài chục điểm. Điểm IBT ước lượng dựa trên thang điểm chính thức; không có công thức từng câu do NIIED công bố.</p>';
       rev += '<h3>Xem lại từng câu</h3><p class="mut">Sửa thế này: câu nào chưa đúng thì xem lại lý thuyết của chặng đó rồi mở lại thi thử từ Thế giới cấp độ để làm lại.</p>';
       TP_MOCK_IBT1_L.forEach(function (q, i) { rev += '<p><b>Nghe ' + (i + 1) + ':</b> ' + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["L" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
       TP_MOCK_IBT1_R.forEach(function (q, i) { rev += '<p><b>Đọc ' + (i + 1) + ':</b> ' + (q.passage ? esc(q.passage) + '<br>' : '') + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["R" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
@@ -34160,7 +34194,7 @@ function tpOpenMockIBT1(back) {
 function tpOpenMockIBT2(back) {
   var app = document.getElementById("app"); if (!app) return;
   var skipBanner = tpSkipBanner("m0");
-  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ IBT</p><h2>Thi thử TOPIK II (IBT) · 63 nhiệm vụ · 125 phút · thang 600</h2><p class="mut">Bài tự soạn theo đúng tỉ lệ số câu/giờ/thang điểm IBT (NIIED, từ kỳ IBT lần 5 — 22/02/2025), dạng câu theo khối PBT; không phải đề thi thật. 2 dạng Nghe mới của IBT (True/False, chọn 2 đáp án) theo chia sẻ của người thi chưa được đối chiếu với đề mẫu chính thức nên chưa có trong bài này. Số 51/53/54 là cách gọi theo dạng giấy. 30 câu Nghe + 30 câu Đọc + 3 nhiệm vụ Viết (dạng 51 + 53 + 54; IBT bỏ dạng 52), 1 đồng hồ 125 phút duy nhất, thứ tự Nghe → Đọc → Viết (theo NIIED và đơn vị tổ chức thi tại Việt Nam — IIG; lưu ý: một số nguồn quốc tế ghi thứ tự Đọc và Viết đổi chỗ cho nhau, nên khi thi thật hãy theo đúng hướng dẫn trong phòng thi), không có giờ nghỉ giữa các phần (khác dạng giấy chia 2 buổi). Điểm Nghe + Đọc quy về /400 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên kết quả chỉ cho "cấp tối thiểu chắc chắn", không phải cấp chính thức. Ngưỡng cấp chính thức /600: cấp 3 ≥191, cấp 4 ≥291, cấp 5 ≥361, cấp 6 ≥431. Trên thang hiển thị /400 (Nghe+Đọc): cấp tối thiểu 3 từ 193, cấp 4 từ 293, cấp 5 từ 366; cấp 6 không đạt được chỉ từ Nghe+Đọc (tối đa 400 < 431) mà cần thêm điểm Viết. Nhiệm vụ Viết 2 (mô tả số liệu, 200–300 chữ) ghi độ dài theo dạng giấy — chưa có nguồn riêng cho IBT; nhiệm vụ Viết 3 (luận, 400–500 chữ) theo hướng dẫn chính thức IBT của NIIED.</p><div class="row"><button class="btn btn-primary" id="tpIBT2Start">Bắt đầu thi thử IBT</button></div><div id="tpIBT2Body"></div></section>';
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ IBT</p><h2>Thi thử TOPIK II (IBT) · 63 nhiệm vụ · 125 phút · thang 600</h2><p class="mut">Bài mô phỏng TOPIK IBT, tự soạn theo đúng tỉ lệ số câu/giờ/thang điểm IBT (NIIED, từ kỳ IBT lần 5 — 22/02/2025), dạng câu theo khối PBT; không phải đề thi thật. 2 dạng Nghe mới của IBT (True/False, chọn 2 đáp án) theo chia sẻ của người thi chưa được đối chiếu với đề mẫu chính thức nên chưa có trong bài này. Số 51/53/54 là cách gọi theo dạng giấy. 30 câu Nghe + 30 câu Đọc + 3 nhiệm vụ Viết (dạng 51 + 53 + 54; IBT bỏ dạng 52), 1 đồng hồ 125 phút duy nhất, thứ tự Nghe → Đọc → Viết (theo NIIED và đơn vị tổ chức thi tại Việt Nam — IIG; lưu ý: một số nguồn quốc tế ghi thứ tự Đọc và Viết đổi chỗ cho nhau, nên khi thi thật hãy theo đúng hướng dẫn trong phòng thi), không có giờ nghỉ giữa các phần (khác dạng giấy chia 2 buổi). Điểm Nghe + Đọc quy về /400 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên kết quả chỉ cho "cấp tối thiểu chắc chắn", không phải cấp chính thức. Ngưỡng cấp chính thức /600: cấp 3 ≥191, cấp 4 ≥291, cấp 5 ≥361, cấp 6 ≥431. Trên thang hiển thị /400 (Nghe+Đọc): cấp tối thiểu 3 từ 193, cấp 4 từ 293, cấp 5 từ 366; cấp 6 không đạt được chỉ từ Nghe+Đọc (tối đa 400 < 431) mà cần thêm điểm Viết. NIIED không công bố điểm từng câu IBT; điểm hiển thị là ước lượng trọng số đều nội bộ. Nhiệm vụ Viết 2 (mô tả số liệu, 200–300 chữ) ghi độ dài theo dạng giấy — chưa có nguồn riêng cho IBT; nhiệm vụ Viết 3 (luận, 400–500 chữ) theo hướng dẫn chính thức IBT của NIIED.</p><div class="row"><button class="btn btn-primary" id="tpIBT2Start">Bắt đầu thi thử IBT</button></div><div id="tpIBT2Body"></div></section>';
   tpWireBack(back);
   document.getElementById("tpIBT2Start").onclick = function () {
     var body = document.getElementById("tpIBT2Body");
@@ -34197,7 +34231,7 @@ function tpOpenMockIBT2(back) {
       TP_MOCK_IBT2_R.forEach(function (q, i) { if (answers["R" + i] === q.a) rc++; });
       var est = tpEstIBT2(lc, rc);
       tpNorm(); state.tpMockTests.push({ at: Date.now(), l: lc, r: rc, est: est.total, level: est.levelMin, kind: "IBT2", milestone: "tp-mock-IBT2" }); saveState();
-      var rev = '<h3>Kết quả thi thử TOPIK II (IBT)</h3><p>Nghe: ' + lc + '/' + TP_MOCK_IBT2_L.length + ' · Đọc: ' + rc + '/' + TP_MOCK_IBT2_R.length + ' · <b>Điểm ước lượng Nghe + Đọc: ' + est.total + '/400 (tham khảo)</b> · CEFR tối thiểu: ' + ((tpCefrFromLevelStr(est.levelMin) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p><b>' + tpLevelMinIBT(est.total) + '</b> <span class="mut">Công thức hiển thị: điểm Nghe + Đọc quy về /400, Viết tự chấm KHÔNG cộng vào; tổng thật = điểm này + điểm Viết (0–200). Ngưỡng cấp chính thức /600: cấp 3 ≥191, cấp 4 ≥291, cấp 5 ≥361, cấp 6 ≥431; trên thang hiển thị /400, cấp tối thiểu 3 từ 193, cấp 4 từ 293, cấp 5 từ 366 (cấp 6 cần thêm điểm Viết). Đây là ước lượng nội bộ, không phải kết quả chính thức.</span></p><p class="mut">Điểm này là ước lượng có giới hạn: đề thật TOPIK II IBT tính trên tổng 600 điểm gồm Viết 200 điểm, còn bài này Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số. Phần Viết hãy tự chấm theo bảng tiêu chí ở trên. Lưu ý: mỗi câu Nghe/Đọc tính bằng nhau; đề thật mỗi câu có trọng số riêng nên điểm ước lượng có thể lệch vài chục điểm.</p>';
+      var rev = '<h3>Kết quả thi thử TOPIK II (IBT)</h3><p>Nghe: ' + lc + '/' + TP_MOCK_IBT2_L.length + ' câu (điểm thô) · Đọc: ' + rc + '/' + TP_MOCK_IBT2_R.length + ' câu (điểm thô) · <b>Điểm ước lượng Nghe + Đọc: ' + est.total + '/400 (tham khảo)</b> · CEFR tối thiểu: ' + ((tpCefrFromLevelStr(est.levelMin) || { label: "" }).label) + ' (Nghe ~' + est.l + ' + Đọc ~' + est.r + ')</p><p><b>' + tpLevelMinIBT(est.total) + '</b> <span class="mut">Công thức hiển thị: điểm Nghe + Đọc quy về /400, Viết tự chấm KHÔNG cộng vào; tổng thật = điểm này + điểm Viết (0–200). Ngưỡng cấp chính thức /600: cấp 3 ≥191, cấp 4 ≥291, cấp 5 ≥361, cấp 6 ≥431; trên thang hiển thị /400, cấp tối thiểu 3 từ 193, cấp 4 từ 293, cấp 5 từ 366 (cấp 6 cần thêm điểm Viết). Đây là ước lượng nội bộ, không phải kết quả chính thức.</span></p><p class="mut">Điểm này là ước lượng có giới hạn: đề thật TOPIK II IBT tính trên tổng 600 điểm gồm Viết 200 điểm, còn bài này Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số. Phần Viết hãy tự chấm theo bảng tiêu chí ở trên. Lưu ý: mỗi câu Nghe/Đọc tính bằng nhau; đề thật mỗi câu có trọng số riêng nên điểm ước lượng có thể lệch vài chục điểm. Điểm IBT ước lượng dựa trên thang điểm chính thức; không có công thức từng câu do NIIED công bố.</p>';
       rev += '<h3>Xem lại từng câu trắc nghiệm</h3><p class="mut">Sửa thế này: câu nào chưa đúng thì xem lại lý thuyết của chặng đó rồi mở lại thi thử từ Thế giới cấp độ để làm lại.</p>';
       TP_MOCK_IBT2_L.forEach(function (q, i) { rev += '<p><b>Nghe ' + (i + 1) + ':</b> ' + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["L" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
       TP_MOCK_IBT2_R.forEach(function (q, i) { rev += '<p><b>Đọc ' + (i + 1) + ':</b> ' + (q.passage ? esc(q.passage) + '<br>' : '') + esc(q.q) + ' — Đáp án đúng: ' + esc(q.o[q.a]) + '. ' + esc(q.why) + (answers["R" + i] === q.a ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>'; });
