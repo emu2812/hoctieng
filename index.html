@@ -1458,7 +1458,7 @@ function loadState() {
   var st = freshState();
   try {
     var raw = localStorage.getItem(LS_NEW);
-    if (raw) { Object.assign(st, JSON.parse(raw)); normHardFails(st); migrateTcTpCards103(st); migrateZhSandhi180(st); migrateZhMerge230(st); migrateZhFill231(st); migrateZhFill243(st); migrateZhFill280(st); return st; }
+    if (raw) { Object.assign(st, JSON.parse(raw)); normHardFails(st); migrateTcTpCards103(st); migrateZhSandhi180(st); migrateZhMerge230(st); migrateZhFill231(st); migrateZhFill243(st); migrateZhFill280(st); migrateSrsShift286(st); return st; }
   } catch (e) {}
   try {
     var old = JSON.parse(localStorage.getItem(LS_OLD) || "null");
@@ -1721,7 +1721,7 @@ function pronSrsWordFor(e) {
   var dg = pronWeakDiagSym(e.track, e.sym);
   if (dg && dg.w) return dg.w;
   if (dg && dg.show) return dg.show;
-  var ex = (e.track === "tc" && typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[e.sym]) ? TC_PH_ALL_EXAMPLES[e.sym] : ((typeof RB_PH_ALL_EXAMPLES !== "undefined") ? RB_PH_ALL_EXAMPLES[e.sym] : null); /* v237 W-B: ôn SRS âm yếu TC đọc từ TOEIC */
+  var ex = (e.track === "tc" && typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[tcSym(e.sym)]) ? TC_PH_ALL_EXAMPLES[tcSym(e.sym)] : ((typeof RB_PH_ALL_EXAMPLES !== "undefined") ? RB_PH_ALL_EXAMPLES[e.sym] : null); /* v237 W-B: ôn SRS âm yếu TC đọc từ TOEIC */
   if (ex) return ex;
   return e.sym;
 }
@@ -2210,6 +2210,145 @@ function migrateZhFill280(st) {
   }
   st.zhFill280Done = true;
 }
+/* v286 (07/12/2026): dich vi tri the vung EN/TC sau dedup SYS-5 + L14 + dup-w
+   (pre-dedup -> nhap hien tai; QĐ-0612-23(3)). Tien trinh luu theo vi tri the
+   (state.cards: EN "s<set>:<pos>", TC "tc:v<set>:<pos>") nen phai remap mot lan
+   khi load state, neu khong se on nham the khac / mat tien do. Map rut gon tu
+   scratch-v286/srs_remap_286_final.json (da va P1: "to apologize" [63][2]->[63][13]);
+   moi bo: o = do dai cu, n = do dai moi,
+   m = {vi tri cu: vi tri moi} (CHI ghi vi tri DICH, vi tri giu nguyen khong ghi),
+   x = {vi tri cu: [bo giu, vi tri moi] | null} (the bi xoa: ve the giu neu co,
+   null = bien mat han -> xoa entry). The giu (keep) + the con o bo khac
+   (survivesElsewhere, gom 11 dup-w) deu doi ve ban con lai; gop trung: giu box
+   LON HON + due SOM HON. TP/ZH khong co bo nao bi anh huong nen khong dong.
+   Map nam TRONG ham (nhu DONOR cua migrateZhMerge230) vi loadState() chay
+   truoc khi cac dong sau trong file duoc thuc thi (var o top-level chua duoc
+   gan gia tri luc do).
+   CHI GOI TREN MOT PHIA (local hoac tai khoan) TRUOC KHI GOP — nhu migrateZhMerge230. */
+function migrateSrsShift286(st) {
+  st = st || (typeof state !== "undefined" ? state : null);
+  if (!st || st.srsShift286Done) return;
+  var MAP = {"EN":{"8":{"o":18,"n":17,"m":{"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16},"x":{"9":[229,2]}},"18":{"o":20,"n":19,"m":{"18":17,"19":18},"x":{"17":[215,6]}},"23":{"o":20,"n":19,"m":{"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"13":[305,8]}},"32":{"o":16,"n":15,"m":{"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14},"x":{"3":null}},"51":{"o":20,"n":19,"m":{"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"4":[31,11]}},"52":{"o":20,"n":19,"m":{},"x":{"19":[18,14]}},"84":{"o":20,"n":19,"m":{"13":12,"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"12":null}},"97":{"o":30,"n":28,"m":{"17":16,"18":17,"19":18,"20":19,"21":20,"22":21,"24":22,"25":23,"26":24,"27":25,"28":26,"29":27},"x":{"16":[53,4],"23":[53,17]}},"103":{"o":29,"n":28,"m":{"15":14,"16":15,"17":16,"18":17,"19":18,"20":19,"21":20,"22":21,"23":22,"24":23,"25":24,"26":25,"27":26,"28":27},"x":{"14":[52,1]}},"111":{"o":20,"n":17,"m":{"12":11,"13":12,"14":13,"15":14,"17":15,"18":16},"x":{"11":[313,15],"16":null,"19":null}},"119":{"o":20,"n":19,"m":{"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"10":[46,7]}},"125":{"o":20,"n":19,"m":{"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"13":[119,6]}},"127":{"o":20,"n":19,"m":{"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"14":[98,25]}},"134":{"o":20,"n":18,"m":{"8":7,"9":8,"10":9,"12":10,"13":11,"14":12,"15":13,"16":14,"17":15,"18":16,"19":17},"x":{"7":null,"11":[245,13]}},"143":{"o":20,"n":19,"m":{"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"2":[42,5]}},"148":{"o":20,"n":19,"m":{"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"3":[324,13]}},"155":{"o":20,"n":18,"m":{"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"19":17},"x":{"8":[245,18],"18":[242,7]}},"161":{"o":20,"n":19,"m":{"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"8":[56,6]}},"162":{"o":20,"n":19,"m":{},"x":{"19":[238,19]}},"169":{"o":20,"n":15,"m":{"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"15":13,"19":14},"x":{"4":null,"14":null,"16":null,"17":[221,10],"18":null}},"171":{"o":20,"n":18,"m":{"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"10":8,"11":9,"12":10,"13":11,"14":12,"15":13,"16":14,"17":15,"18":16,"19":17},"x":{"2":null,"9":null}},"172":{"o":20,"n":18,"m":{"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"15":13,"16":14,"17":15,"18":16,"19":17},"x":{"3":null,"14":null}},"174":{"o":20,"n":19,"m":{"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"7":null}},"177":{"o":20,"n":17,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"8":6,"9":7,"10":8,"11":9,"12":10,"14":11,"15":12,"16":13,"17":14,"18":15,"19":16},"x":{"0":null,"7":null,"13":null}},"183":{"o":20,"n":19,"m":{"18":17,"19":18},"x":{"17":null}},"186":{"o":20,"n":18,"m":{"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"16":14,"17":15,"18":16,"19":17},"x":{"3":[362,0],"15":[406,7]}},"192":{"o":20,"n":18,"m":{"4":3,"5":4,"7":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12,"15":13,"16":14,"17":15,"18":16,"19":17},"x":{"3":[237,4],"6":[401,6]}},"196":{"o":20,"n":17,"m":{"16":14,"17":15,"19":16},"x":{"14":[92,4],"15":[88,4],"18":[91,19]}},"197":{"o":20,"n":19,"m":{"16":15,"17":16,"18":17,"19":18},"x":{"15":null}},"198":{"o":20,"n":18,"m":{},"x":{"18":[72,12],"19":[94,11]}},"199":{"o":20,"n":18,"m":{"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"17":15,"18":16,"19":17},"x":{"6":[4,17],"16":[92,19]}},"205":{"o":20,"n":18,"m":{"10":9,"11":10,"12":11,"13":12,"15":13,"16":14,"17":15,"18":16,"19":17},"x":{"9":[302,0],"14":[218,0]}},"213":{"o":20,"n":19,"m":{"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"9":[7,19]}},"215":{"o":20,"n":19,"m":{"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"2":[93,12]}},"219":{"o":20,"n":19,"m":{"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"6":[59,8]}},"228":{"o":20,"n":19,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"0":[209,5]}},"246":{"o":20,"n":19,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"0":[11,11]}},"247":{"o":20,"n":18,"m":{"2":1,"3":2,"4":3,"5":4,"6":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12,"15":13,"16":14,"17":15,"18":16,"19":17},"x":{"1":[94,14],"7":[72,6]}},"356":{"o":20,"n":19,"m":{"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14,"16":15,"17":16,"18":17,"19":18},"x":{"2":[8,14]}}},"TC":{"25":{"o":15,"n":14,"m":{"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"8":[289,7]}},"26":{"o":15,"n":14,"m":{"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"3":[250,4]}},"27":{"o":15,"n":13,"m":{"10":9,"11":10,"12":11,"14":12},"x":{"9":null,"13":[206,14]}},"31":{"o":15,"n":13,"m":{"8":7,"9":8,"10":9,"11":10,"13":11,"14":12},"x":{"7":[288,0],"12":[261,3]}},"32":{"o":15,"n":13,"m":{"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"12":10,"13":11,"14":12},"x":{"3":[262,0],"11":[262,5]}},"33":{"o":15,"n":10,"m":{"6":4,"7":5,"8":6,"9":7,"10":8,"14":9},"x":{"4":[263,0],"5":[263,12],"11":[263,9],"12":[263,10],"13":[260,7]}},"34":{"o":15,"n":14,"m":{"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"4":[284,1]}},"35":{"o":15,"n":13,"m":{"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"13":11,"14":12},"x":{"4":[267,1],"12":[267,5]}},"36":{"o":15,"n":9,"m":{"4":3,"5":4,"6":5,"9":6,"11":7,"13":8},"x":{"3":[266,2],"7":[266,7],"8":[266,5],"10":[266,3],"12":[297,7],"14":[266,12]}},"37":{"o":15,"n":13,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"13":11,"14":12},"x":{"0":[270,0],"12":[287,10]}},"38":{"o":15,"n":12,"m":{"9":7,"10":8,"11":9,"13":10,"14":11},"x":{"7":[273,6],"8":[252,12],"12":[238,13]}},"39":{"o":15,"n":11,"m":{"4":3,"5":4,"6":5,"8":6,"11":7,"12":8,"13":9,"14":10},"x":{"3":[272,3],"7":[272,6],"9":[272,4],"10":[272,5]}},"40":{"o":15,"n":12,"m":{"3":1,"5":2,"6":3,"7":4,"8":5,"9":6,"10":7,"11":8,"12":9,"13":10,"14":11},"x":{"1":[269,0],"2":[269,4],"4":[269,2]}},"42":{"o":15,"n":10,"m":{"2":1,"4":2,"5":3,"6":4,"7":5,"9":6,"11":7,"12":8,"13":9},"x":{"1":[255,6],"3":[246,8],"8":[231,1],"10":[255,0],"14":[232,0]}},"43":{"o":15,"n":14,"m":{"14":13},"x":{"13":null}},"44":{"o":15,"n":12,"m":{"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"11":8,"12":9,"13":10,"14":11},"x":{"2":[285,0],"9":[284,8],"10":[285,1]}},"45":{"o":15,"n":13,"m":{"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"12":10,"13":11,"14":12},"x":{"3":[284,7],"11":[285,9]}},"47":{"o":15,"n":14,"m":{"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"3":[255,11]}},"48":{"o":15,"n":11,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"9":6,"10":7,"12":8,"13":9,"14":10},"x":{"0":[251,3],"7":[232,1],"8":[240,14],"11":[250,9]}},"50":{"o":15,"n":14,"m":{"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"5":[263,3]}},"51":{"o":15,"n":14,"m":{},"x":{"14":[264,10]}},"52":{"o":15,"n":12,"m":{"2":1,"3":2,"5":3,"6":4,"7":5,"8":6,"9":7,"10":8,"12":9,"13":10,"14":11},"x":{"1":[22,1],"4":[259,13],"11":[260,9]}},"53":{"o":15,"n":14,"m":{"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"5":[278,0]}},"54":{"o":15,"n":14,"m":{"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"8":null}},"55":{"o":15,"n":14,"m":{"11":10,"12":11,"13":12,"14":13},"x":{"10":[271,4]}},"56":{"o":15,"n":14,"m":{"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"6":[267,3]}},"57":{"o":15,"n":12,"m":{"4":3,"5":4,"6":5,"7":6,"9":7,"10":8,"11":9,"12":10,"14":11},"x":{"3":[266,5],"8":[234,7],"13":[234,1]}},"58":{"o":15,"n":14,"m":{},"x":{"14":[269,7]}},"60":{"o":15,"n":13,"m":{"7":6,"8":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"6":null,"9":[265,6]}},"61":{"o":15,"n":10,"m":{"1":0,"4":1,"5":2,"7":3,"8":4,"9":5,"11":6,"12":7,"13":8,"14":9},"x":{"0":[230,8],"2":[236,11],"3":[230,7],"6":[274,11],"10":[243,5]}},"63":{"o":15,"n":14,"m":{"2":13,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"13":11,"14":12},"x":{"2":[63,13],"12":[286,14]}},"64":{"o":15,"n":14,"m":{"11":10,"12":11,"13":12,"14":13},"x":{"10":[291,11]}},"66":{"o":15,"n":14,"m":{"12":11,"13":12,"14":13},"x":{"11":[262,11]}},"67":{"o":15,"n":11,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"7":5,"10":6,"11":7,"12":8,"13":9,"14":10},"x":{"0":[235,13],"6":[283,11],"8":[283,2],"9":[283,3]}},"68":{"o":15,"n":11,"m":{"6":2,"7":3,"8":4,"9":5,"10":6,"11":7,"12":8,"13":9,"14":10},"x":{"2":[268,6],"3":[268,6],"4":[268,0],"5":[268,3]}},"69":{"o":15,"n":13,"m":{"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"7":null,"8":null}},"70":{"o":15,"n":14,"m":{"14":13},"x":{"13":[286,9]}},"71":{"o":15,"n":12,"m":{"8":6,"9":7,"10":8,"11":9,"12":10,"14":11},"x":{"6":[239,0],"7":[257,3],"13":[248,11]}},"72":{"o":15,"n":14,"m":{"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"9":[231,0]}},"76":{"o":15,"n":13,"m":{"2":1,"3":2,"4":3,"5":4,"6":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"1":[280,2],"7":[232,6]}},"78":{"o":15,"n":12,"m":{"7":6,"8":7,"10":8,"11":9,"12":10,"13":11},"x":{"6":[258,2],"9":[241,6],"14":[248,0]}},"80":{"o":15,"n":12,"m":{"12":9,"13":10,"14":11},"x":{"9":[234,11],"10":[278,3],"11":[278,4]}},"81":{"o":15,"n":13,"m":{"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"13":11,"14":12},"x":{"4":[279,10],"12":[278,8]}},"82":{"o":15,"n":14,"m":{"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"9":[274,3]}},"83":{"o":15,"n":13,"m":{"1":0,"2":1,"4":2,"5":3,"6":4,"7":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"0":[267,2],"3":[267,4]}},"84":{"o":15,"n":13,"m":{"6":5,"7":6,"8":7,"9":8,"11":9,"12":10,"13":11,"14":12},"x":{"5":[268,12],"10":[268,10]}},"85":{"o":15,"n":14,"m":{"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"3":[269,6]}},"86":{"o":15,"n":14,"m":{"13":12,"14":13},"x":{"12":[281,9]}},"87":{"o":15,"n":13,"m":{"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"13":11,"14":12},"x":{"5":[275,5],"12":[275,9]}},"88":{"o":15,"n":14,"m":{"14":13},"x":{"13":[245,7]}},"89":{"o":15,"n":14,"m":{"11":10,"12":11,"13":12,"14":13},"x":{"10":[287,13]}},"90":{"o":15,"n":14,"m":{"11":10,"12":11,"13":12,"14":13},"x":{"10":[271,3]}},"92":{"o":15,"n":13,"m":{"7":6,"8":7,"9":8,"10":9,"12":10,"13":11,"14":12},"x":{"6":[237,2],"11":null}},"94":{"o":15,"n":14,"m":{"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"1":[272,2]}},"98":{"o":15,"n":14,"m":{"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"2":[246,1]}},"99":{"o":15,"n":14,"m":{},"x":{"14":[248,8]}},"102":{"o":15,"n":13,"m":{"9":8,"11":9,"12":10,"13":11,"14":12},"x":{"8":[75,7],"10":[232,4]}},"103":{"o":15,"n":13,"m":{"4":2,"5":3,"6":4,"7":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"2":[257,2],"3":[257,1]}},"104":{"o":15,"n":12,"m":{"8":7,"9":8,"11":9,"13":10,"14":11},"x":{"7":[280,9],"10":[254,10],"12":[254,1]}},"106":{"o":15,"n":14,"m":{"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"7":[256,2]}},"107":{"o":15,"n":13,"m":{"6":4,"7":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"4":null,"5":[232,9]}},"108":{"o":15,"n":14,"m":{"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"1":[240,0]}},"109":{"o":15,"n":14,"m":{},"x":{"14":[246,9]}},"110":{"o":15,"n":13,"m":{"10":9,"12":10,"13":11,"14":12},"x":{"9":[264,12],"11":[264,9]}},"111":{"o":15,"n":13,"m":{"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12},"x":{"1":[272,10],"14":[253,11]}},"112":{"o":15,"n":14,"m":{"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"6":[281,6]}},"114":{"o":15,"n":14,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"0":[287,3]}},"115":{"o":15,"n":13,"m":{"4":3,"5":4,"6":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"3":[238,12],"7":[287,7]}},"117":{"o":15,"n":12,"m":{"5":4,"6":5,"7":6,"9":7,"10":8,"11":9,"12":10,"14":11},"x":{"4":[269,10],"8":[269,12],"13":[249,7]}},"118":{"o":15,"n":13,"m":{"12":11,"14":12},"x":{"11":[237,6],"13":[247,7]}},"119":{"o":15,"n":14,"m":{"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"8":[243,7]}},"122":{"o":15,"n":14,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"0":[274,11]}},"124":{"o":15,"n":14,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"0":[283,0]}},"125":{"o":15,"n":14,"m":{"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"7":[237,7]}},"128":{"o":15,"n":14,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"0":[272,2]}},"129":{"o":15,"n":14,"m":{"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"3":[248,7]}},"130":{"o":15,"n":13,"m":{"7":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"6":[251,10],"8":[257,0]}},"131":{"o":15,"n":13,"m":{"9":8,"10":9,"11":10,"12":11,"14":12},"x":{"8":[250,8],"13":[98,5]}},"133":{"o":15,"n":13,"m":{"7":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"5":null,"6":[249,11]}},"134":{"o":15,"n":14,"m":{"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"2":[288,4]}},"135":{"o":15,"n":14,"m":{"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"8":[159,4]}},"138":{"o":15,"n":14,"m":{"12":11,"13":12,"14":13},"x":{"11":[254,7]}},"139":{"o":15,"n":14,"m":{"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"7":[243,3]}},"142":{"o":15,"n":14,"m":{"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"9":[233,6]}},"143":{"o":15,"n":14,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"0":[267,6]}},"144":{"o":15,"n":14,"m":{"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"6":[269,2]}},"147":{"o":15,"n":14,"m":{"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"8":[245,2]}},"148":{"o":15,"n":14,"m":{"14":13},"x":{"13":[261,8]}},"150":{"o":15,"n":14,"m":{"11":10,"12":11,"13":12,"14":13},"x":{"10":[260,14]}},"158":{"o":15,"n":14,"m":{"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"4":[284,4]}},"159":{"o":15,"n":14,"m":{},"x":{"14":[251,7]}},"162":{"o":15,"n":14,"m":{"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"4":[254,2]}},"168":{"o":15,"n":14,"m":{"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"6":[252,0]}},"172":{"o":15,"n":14,"m":{"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"9":[79,7]}},"173":{"o":15,"n":14,"m":{"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"5":[273,1]}},"178":{"o":15,"n":14,"m":{"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"3":[281,10]}},"186":{"o":15,"n":14,"m":{"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"4":null}},"188":{"o":15,"n":14,"m":{"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"6":[247,9]}},"231":{"o":15,"n":14,"m":{"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"6":[136,12]}},"232":{"o":15,"n":13,"m":{"13":11,"14":12},"x":{"11":[107,6],"12":[170,4]}},"234":{"o":15,"n":14,"m":{"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"4":[81,2]}},"235":{"o":15,"n":14,"m":{"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"3":[168,13]}},"237":{"o":15,"n":14,"m":{"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"9":[93,13]}},"241":{"o":15,"n":14,"m":{"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"5":[78,8]}},"242":{"o":15,"n":14,"m":{"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"9":[32,10]}},"243":{"o":15,"n":15,"m":{"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"9":[27,9]}},"244":{"o":15,"n":14,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"0":[71,5]}},"245":{"o":15,"n":14,"m":{"13":12,"14":13},"x":{"12":[88,4]}},"246":{"o":15,"n":13,"m":{"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12},"x":{"1":[54,10],"14":[149,12]}},"248":{"o":15,"n":13,"m":{"1":0,"2":1,"3":2,"5":3,"6":4,"7":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"0":[43,2],"4":[100,3]}},"249":{"o":15,"n":12,"m":{"2":1,"3":2,"4":3,"6":4,"7":5,"8":6,"9":7,"10":8,"12":9,"13":10,"14":11},"x":{"1":[47,13],"5":[29,0],"11":[164,14]}},"250":{"o":15,"n":14,"m":{"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"8":[98,3]}},"252":{"o":15,"n":14,"m":{"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"6":[46,9]}},"253":{"o":15,"n":13,"m":{"2":1,"3":2,"4":3,"6":4,"7":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"1":[63,5],"5":[92,6]}},"254":{"o":15,"n":14,"m":{"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"9":[281,10]}},"255":{"o":15,"n":13,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"0":[72,8],"8":[42,0]}},"256":{"o":15,"n":12,"m":{"3":2,"4":3,"6":4,"7":5,"8":6,"9":7,"10":8,"11":9,"12":10,"14":11},"x":{"2":[106,13],"5":[92,9],"13":[106,6]}},"257":{"o":15,"n":14,"m":{"11":10,"12":11,"13":12,"14":13},"x":{"10":[156,14]}},"259":{"o":15,"n":14,"m":{"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"1":[22,1]}},"261":{"o":15,"n":14,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"0":[19,0]}},"262":{"o":15,"n":13,"m":{"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"1":[49,3],"8":[49,5]}},"263":{"o":15,"n":14,"m":{"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"6":[33,7]}},"264":{"o":15,"n":13,"m":{"6":4,"7":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"4":[31,8],"5":[51,11]}},"266":{"o":15,"n":14,"m":{"12":11,"13":12,"14":13},"x":{"11":[106,3]}},"267":{"o":15,"n":12,"m":{"5":4,"6":5,"8":6,"10":7,"11":8,"12":9,"13":10,"14":11},"x":{"4":[83,1],"7":[35,5],"9":[56,12]}},"269":{"o":15,"n":14,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"0":[40,0]}},"270":{"o":15,"n":12,"m":{"2":1,"4":2,"5":3,"7":4,"8":5,"9":6,"10":7,"11":8,"12":9,"13":10,"14":11},"x":{"1":[287,3],"3":[4,4],"6":[37,6]}},"271":{"o":15,"n":13,"m":{"3":2,"4":3,"5":4,"7":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"2":[90,7],"6":[55,6]}},"272":{"o":15,"n":12,"m":{"5":4,"7":5,"8":6,"9":7,"10":8,"11":9,"13":10,"14":11},"x":{"4":[128,10],"6":[94,6],"12":[111,0]}},"275":{"o":15,"n":14,"m":{"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"4":[78,10]}},"277":{"o":15,"n":13,"m":{"3":2,"4":3,"5":4,"6":5,"7":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"2":[111,7],"8":[20,13]}},"279":{"o":15,"n":12,"m":{"2":1,"4":2,"5":3,"6":4,"7":5,"8":6,"9":7,"10":8,"12":9,"13":10,"14":11},"x":{"1":[36,4],"3":[81,1],"11":[169,0]}},"280":{"o":15,"n":13,"m":{"2":1,"3":2,"4":3,"6":4,"7":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"1":[68,7],"5":[92,5]}},"282":{"o":15,"n":14,"m":{"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"7":[115,11]}},"283":{"o":15,"n":13,"m":{"9":8,"11":9,"12":10,"13":11,"14":12},"x":{"8":[124,10],"10":[124,3]}},"284":{"o":15,"n":14,"m":{"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"3":[34,9]}},"285":{"o":15,"n":14,"m":{"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"0":[62,2]}},"287":{"o":15,"n":14,"m":{"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13},"x":{"7":[37,9]}},"289":{"o":15,"n":13,"m":{"5":3,"6":4,"7":5,"8":6,"9":7,"10":8,"11":9,"12":10,"13":11,"14":12},"x":{"3":[25,0],"4":null}}}};
+  function setOf(track, setIdx) { var t = MAP[track]; return t ? t[String(setIdx)] : null; }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  /* Ket qua doi mot vi tri cu: null = xoa; [bo, vi tri] = khoa dich; undefined = giu nguyen. */
+  function dest(track, setIdx, pos) {
+    var S = setOf(track, setIdx);
+    if (!S) return undefined;
+    pos = +pos;
+    if (pos < 0 || pos >= S.o) return undefined;
+    var k = String(pos);
+    if (S.x && has(S.x, k)) { var t = S.x[k]; return t ? [t[0], t[1]] : null; }
+    if (S.m && has(S.m, k)) return [setIdx, S.m[k]];
+    return undefined;
+  }
+  /* Vi tri hoc do (so) trong mot bo: the song dau tien tu pos tro di; het bo -> n. */
+  function newPosFor(S, pos) {
+    pos = +pos || 0;
+    if (pos >= S.o) return S.n;
+    for (var p = pos; p < S.o; p++) {
+      var k = String(p);
+      if (S.x && has(S.x, k)) continue;
+      if (S.m && has(S.m, k)) return S.m[k];
+      return p;
+    }
+    return S.n;
+  }
+  function parseKey(k) {
+    var m = /^s(\d+):(\d+)$/.exec(k);
+    if (m) return { track: "EN", set: +m[1], pos: +m[2], make: function (ns, np) { return "s" + ns + ":" + np; } };
+    m = /^tc:v(\d+):(\d+)$/.exec(k);
+    if (m) return { track: "TC", set: +m[1], pos: +m[2], make: function (ns, np) { return "tc:v" + ns + ":" + np; } };
+    return null;
+  }
+  function dueVal(d) { return d ? String(d) : "0000-00-00"; } /* due rong = den han ngay */
+  /* Gop 2 entry SRS cung ve mot khoa: box LON HON + due SOM HON (QĐ-0612-23(3)).
+     boxDay lay theo entry thang box; hoa box thi theo entry co due som hon;
+     hoa ca due thi lay boxDay som hon (de ket qua khong phu thuoc thu tu duyet). */
+  function mergeCards(a, b) {
+    if (!a) return b;
+    if (!b) return a;
+    var box = Math.max(a.box || 0, b.box || 0);
+    var due = dueVal(a.due) <= dueVal(b.due) ? (a.due || "") : (b.due || "");
+    var win;
+    if ((a.box || 0) !== (b.box || 0)) win = (a.box || 0) > (b.box || 0) ? a : b;
+    else if (dueVal(a.due) !== dueVal(b.due)) win = dueVal(a.due) < dueVal(b.due) ? a : b;
+    else win = (a.boxDay || "") <= (b.boxDay || "") ? a : b;
+    var out = {};
+    Object.keys(win).forEach(function (k) { out[k] = win[k]; });
+    out.box = box; out.due = due; out.boxDay = win.boxDay || "";
+    return out;
+  }
+  /* Gop 2 ban ghi phat am cung ve mot khoa: giu ban ghi moi nhat; hoa ngay thi diem cao hon. */
+  function mergeWordPron(a, b) {
+    if (!a) return b;
+    if (!b) return a;
+    var da = a.date || "", db = b.date || "";
+    if (da !== db) return da > db ? a : b;
+    return (a.ai || 0) >= (b.ai || 0) ? a : b;
+  }
+  /* Gop 2 meo nho cung ve mot khoa: giu ca hai, sap xep de ket qua khong phu thuoc thu tu duyet. */
+  function mergeMems(a, b) {
+    if (a === b) return a;
+    if (!a) return b;
+    if (!b) return a;
+    var p = [String(a), String(b)].sort();
+    return p[0] + " | " + p[1];
+  }
+  function remapKeyed(obj, mergeFn) {
+    var out = {};
+    Object.keys(obj || {}).forEach(function (k) {
+      var p = parseKey(k);
+      if (!p) { out[k] = obj[k]; return; }
+      var d = dest(p.track, p.set, p.pos);
+      if (d === null) return;
+      var nk = (d === undefined) ? k : p.make(d[0], d[1]);
+      if (has(out, nk)) out[nk] = mergeFn ? mergeFn(obj[k], out[nk]) : out[nk];
+      else out[nk] = obj[k];
+    });
+    return out;
+  }
+  /* state.cards: khoa vi tri thuan tuy — doi / gop / xoa theo map. */
+  if (st.cards) st.cards = remapKeyed(st.cards, mergeCards);
+  /* state.mems: chi co bai EN ghi (khoa "s<set>:<pos>"); doi theo map EN. */
+  if (st.mems) st.mems = remapKeyed(st.mems, mergeMems);
+  /* state.wordPron: khoa the ("s<set>:<pos>" EN, "tc:v<set>:<pos>" TC);
+     khoa ":syl:" (bai phat am theo am) + "tp:" khong theo vi tri the nen giu nguyen. */
+  if (st.wordPron) st.wordPron = remapKeyed(st.wordPron, mergeWordPron);
+  /* state.vocabSkipped: mang khoa — doi tung khoa, xoa the bien mat, khu trung. */
+  if (st.vocabSkipped) {
+    var outSk = [], seenSk = {};
+    st.vocabSkipped.forEach(function (k) {
+      var p = parseKey(k), nk = k;
+      if (p) {
+        var d = dest(p.track, p.set, p.pos);
+        if (d === null) return;
+        if (d !== undefined) nk = p.make(d[0], d[1]);
+      }
+      if (!has(seenSk, nk)) { seenSk[nk] = 1; outSk.push(nk); }
+    });
+    st.vocabSkipped = outSk;
+  }
+  /* state.pos: EN "vocab:<set>" (so). TC luu rieng o state.tcPos["v<set>"]
+     (khong dong bo server, chi o may); TP khong co bo nao bi anh huong. */
+  if (st.pos) {
+    Object.keys(st.pos).forEach(function (k) {
+      var m = /^vocab:(\d+)$/.exec(k);
+      if (!m) return;
+      var S = setOf("EN", +m[1]);
+      if (S) st.pos[k] = newPosFor(S, st.pos[k] || 0);
+    });
+  }
+  if (st.tcPos) {
+    Object.keys(st.tcPos).forEach(function (stepId) {
+      var m = /^v(\d+)$/.exec(stepId);
+      if (!m) return;
+      var S = setOf("TC", +m[1]);
+      if (S) st.tcPos[stepId] = newPosFor(S, st.tcPos[stepId] || 0);
+    });
+  }
+  st.srsShift286Done = true;
+}
 function tcTpDueCards90(isTc) {
   if (isTc) tcNorm(); else tpNorm();
   var t = todayStr(), out = [];
@@ -2576,7 +2715,12 @@ function isLearningStep(s) { return s.id !== "test"; }
 function stepDone(id) { if (id === "gram2") return !!((state.skillDone && state.skillDone["gram2"]) || (state.progress["ch1:gram2"] && state.progress["ch1:gram2"].done)); /* v268 C5: gram2 doi xuong Band 2,0 — xong bai ghi skillDone, giu ca ket qua cu ch1:gram2 (nhu rbStepDone) */ return !!(state.progress["ch1:" + id] && state.progress["ch1:" + id].done); }
 function learningSteps() { return RB_CH1_STEPS.filter(isLearningStep); }
 function doneLearnCount() { return learningSteps().filter(function (s) { return stepDone(s.id); }).length; }
-function gateOpen() { return doneLearnCount() >= RB_CH1_GATE_NEED; }
+/* THAM CHIEU CU — RB_CH1_GATE_NEED la luat gate cu (6/7 buoc mo dau); chi de tham
+   chieu, KHONG dung de mo gate nua. Luat hien tai: gate mo khi lam xong 9/11 buoc
+   Band 0 (80%, rbGateSteps("Band 0") — xem gateOpen()/chapterTestOpen()).
+   (SUA 07/12 v286: khoi phuc hang tham chieu cu, grep tung bao 0.) */
+var RB_CH1_GATE_NEED = { need: 6, total: 7 };
+function gateOpen() { return chapterTestOpen("Band 0"); } /* v286 S3-FN2: mot mau so duy nhat — rbGateSteps("Band 0") 11 buoc, can 9 (80%) */
 function nextLearnStep() { var ls = learningSteps(); for (var i = 0; i < ls.length; i++) if (!stepDone(ls[i].id)) return ls[i]; return null; }
 function finishStep(id) {
   var was = stepDone(id);
@@ -2590,7 +2734,7 @@ function openStep(step, opts) {
   opts = opts || {};
   if (!step) return;
   if (step.id === "test") {
-    /* v274: cổng 80% chương 1 chỉ còn là gợi ý — kiểm tra mở luôn, chưa đủ 6/7 bước vẫn làm được (banner nhắc nhẹ trong bài kiểm tra). */
+    /* v274: cổng 80% chương 1 chỉ còn là gợi ý — kiểm tra mở luôn, chưa đủ 9/11 bước Band 0 vẫn làm được (banner nhắc nhẹ trong bài kiểm tra). (SUA 07/12 v286: luat cu 6/7 buoc mo dau) */
     openLesson({ type: "test" }); return;
   }
   var ns = nextLearnStep();
@@ -5230,7 +5374,7 @@ function enLessonBand(l) {
     else if (l.type === "skillDrill" && l.idx != null) it = C.writingDrills[l.idx];
     else if (l.type === "grammar" && l.gIdx != null && typeof RB_NEW_GRAMMAR !== "undefined") it = RB_NEW_GRAMMAR[l.gIdx];
     else if (l.type === "skillGramOld" && l.idx != null) it = C.grammar[l.idx];
-    else if (l.type === "skillTyping" && l.setIdx != null) it = C.vocab[l.setIdx];
+    else if (l.type === "skillTyping" && l.setIdx != null && typeof typingSets === "function") { try { it = typingSets(l.mode || "coban")[l.setIdx]; } catch (e) { it = null; } }
     else if (l.type === "bkErr" && l.idx != null && typeof BK_VIET_ERRORS !== "undefined") it = BK_VIET_ERRORS[l.idx];
     else if (l.type === "bkLife" && l.idx != null && typeof BK_LIFE !== "undefined") it = BK_LIFE[l.idx];
     else if (l.type === "bkTone" && l.idx != null && typeof BK_TONE !== "undefined") it = BK_TONE[l.idx];
@@ -5987,7 +6131,7 @@ function milestonesHTML() {
 
 /* ============ KHÔNG GIAN BÀI HỌC 3 CỘT: VIDEO | BÀI TẬP | BẢN CHÉP (04/11/2026) ============
    Dùng đúng video + câu thoại đã có: video VOA "Break the News" (id BKNJxpdNAtY,
-   ghi trong content-new.js) và VIDEO_LINES["voa-break-the-news"] (12 câu thật).
+   ghi trong content-new.js) và VIDEO_LINES["voa-break-the-news"] (11 câu thật).
    Không thêm video, không dùng phim của studio khác.
    Mức độ thay đổi THẬT bài tập nghe chép:
    - Dễ: chip đủ từ của câu + gợi ý chữ cái đầu mỗi từ.
@@ -6026,10 +6170,12 @@ function wsChips(sent, level) {
   if (level === "medium") return words.filter(function (w) { return w.replace(/[^A-Za-z]/g, "").length >= 6; });
   return words.slice();
 }
-/* v117 P2: bang IPA cho cac tu trong 12 cau VOA that — chi ghi nhung tu
+/* v117 P2: bang IPA cho cac tu trong 11 cau VOA that — chi ghi nhung tu
    chac chan (theo phat am chuan en-GB, khop giong TTS cua web). Tu nao
-   khong co trong bang thi hien tron, KHONG doan IPA. */
-var WS_IPA = { welcome: "ˈwelkəm", to: "tuː", english: "ˈɪŋɡlɪʃ", in: "ɪn", a: "ə", minute: "ˈmɪnɪt", news: "njuːz", can: "kæn", be: "biː", any: "ˈeni", information: "ˌɪnfəˈmeɪʃn", that: "ðæt", is: "ɪz", well: "wel", new: "njuː", someone: "ˈsʌmwʌn", but: "bʌt", what: "wɒt", does: "dʌz", it: "ɪt", mean: "miːn", means: "miːnz", break: "breɪk", the: "ðə", oh: "əʊ", andrew: "ˈændruː", i: "aɪ", have: "hæv", some: "sʌm", we: "wiː", got: "ɡɒt", raise: "reɪz", and: "ənd", you: "juː", bigger: "ˈbɪɡə", biggest: "ˈbɪɡɪst", than: "ðæn", did: "dɪd", whoa: "wəʊ", "don't": "dəʊnt", want: "wɒnt", my: "maɪ", wife: "waɪf", "she'll": "ʃiːl", she: "ʃiː", mad: "mæd", "didn't": "ˈdɪdnt", get: "ɡet", one: "wʌn", worry: "ˈwʌri", will: "wɪl", tell: "tel", her: "hɜː", phrase: "freɪz", bad: "bæd", or: "ɔː", share: "ʃeə", might: "maɪt", difficult: "ˈdɪfɪkəlt", hear: "hɪə", all: "ɔːl", for: "fɔː", let: "let", me: "miː", try: "traɪ", already: "ɔːlˈredi", told: "təʊld", do: "duː", no: "nəʊ", just: "dʒʌst", opposite: "ˈɒpəzɪt", anyone: "ˈeniwʌn", of: "ɒv", at: "æt", office: "ˈɒfɪs", yay: "jeɪ", now: "naʊ", your: "jɔː" };
+   khong co trong bang thi hien tron, KHONG doan IPA.
+   SUA 07/12 v286: viet lai theo 11 cau that video BKNJxpdNAtY (72 tu) — giu
+   36 key dung, them 36 tu, xoa 42 key thua cua transcript cu (noi ve "raise"). */
+var WS_IPA = { welcome: "ˈwelkəm", to: "tuː", english: "ˈɪŋɡlɪʃ", in: "ɪn", a: "ə", minute: "ˈmɪnɪt", news: "njuːz", can: "kæn", be: "biː", any: "ˈeni", information: "ˌɪnfəˈmeɪʃn", that: "ðæt", is: "ɪz", well: "wel", new: "njuː", someone: "ˈsʌmwʌn", but: "bʌt", what: "wɒt", does: "dʌz", it: "ɪt", mean: "miːn", break: "breɪk", the: "ðə", so: "səʊ", are: "ɑː", you: "juː", all: "ɔːl", ready: "ˈredi", for: "fɔː", our: "aʊə", big: "bɪɡ", work: "wɜːk", trip: "trɪp", brazil: "brəˈzɪl", i: "aɪ", just: "dʒʌst", bought: "bɔːt", travel: "ˈtrævl", shirt: "ʃɜːt", sunglasses: "ˈsʌnɡlɑːsɪz", and: "ənd", this: "ðɪs", guidebook: "ˈɡaɪdbʊk", andrew: "ˈændruː", hate: "heɪt", "you're": "jɔː", not: "nɒt", traveling: "ˈtrævlɪŋ", budget: "ˈbʌdʒɪt", cuts: "kʌts", "there's": "ðeəz", enough: "ɪˈnʌf", money: "ˈmʌni", two: "tuː", borrow: "ˈbɒrəʊ", book: "bʊk", means: "miːnz", tell: "tel", bad: "bæd", something: "ˈsʌmθɪŋ", will: "wɪl", make: "meɪk", them: "ðem", upset: "ʌpˈset", or: "ɔː", sad: "sæd", breaking: "ˈbreɪkɪŋ", hard: "hɑːd", thing: "θɪŋ", do: "duː", hearing: "ˈhɪərɪŋ", about: "əˈbaʊt" };
 /* v117 P2: chon tu de dien trong che do Luyen — tu noi dung (>=4 chu cai,
    khong phai tu chuc nang), toi da 5 tu, cach deu nhau de phu khap cau. */
 var WS_STOP = { a: 1, an: 1, the: 1, to: 1, of: 1, in: 1, on: 1, is: 1, are: 1, was: 1, were: 1, be: 1, been: 1, i: 1, you: 1, he: 1, she: 1, it: 1, we: 1, they: 1, my: 1, your: 1, his: 1, her: 1, our: 1, their: 1, me: 1, him: 1, us: 1, them: 1, do: 1, does: 1, did: 1, have: 1, has: 1, had: 1, will: 1, would: 1, can: 1, could: 1, should: 1, and: 1, or: 1, but: 1, so: 1, that: 1, this: 1, what: 1, who: 1, when: 1, where: 1, why: 1, how: 1, not: 1, no: 1, yes: 1, oh: 1, well: 1, just: 1, now: 1, all: 1, for: 1, at: 1, by: 1, with: 1, from: 1, as: 1, than: 1, then: 1, very: 1, too: 1, some: 1, let: 1 };
@@ -6619,13 +6765,15 @@ function viewRoadmap(app) {
   var done = doneLearnCount(), total = learningSteps().length;
   /* v96 + v213 A2; SUA v266 W1: Chuong 1 gom 7 buoc mo dau (the tren) + 10 buoc Viet + 1 buoc
      Tu vung "Gia dinh (30 tu)" Band 0 (hang Band 0 duoi) = 18 buoc noi dung chuong; "Tien do
-     chang" o stat-strip chi dem 7 buoc mo dau. Luat mo kiem tra (6/7 buoc mo dau)
-     giu nguyen o dong gateRow ben duoi. v267 WB T5: buoc Phat am 44 am KHONG con
+     chang" o stat-strip chi dem 7 buoc mo dau. Luat mo kiem tra hien tai (SUA 07/12
+     v286): gate mo khi lam xong 9/11 buoc Band 0 (80%, rbGateSteps("Band 0")) —
+     luat cu 6/7 buoc mo dau KHONG con ap dung; dong gateRow ben duoi hien dung 9/11.
+     v267 WB T5: buoc Phat am 44 am KHONG con
      trong hang Band 0 nua (dem 2 lan voi pron1 o 7 buoc mo dau). */
   var ch1WSteps = rbGateSteps("Band 0");
   var ch1WDone = ch1WSteps.filter(function (st) { return rbStepDone(st); }).length;
   var ch1TotalAll = total + ch1WSteps.length, ch1DoneAll = done + ch1WDone;
-  var html = trackSwitchHTML() + '<h2>Thế giới cấp độ</h2><p class="mut">Bài kiểm tra cuối chương mở khi bạn học xong 80% số bước của chương đó. Chưa đủ vẫn làm được.</p>' + trailHeadHTML("Đi dọc đường mòn, thu nhặt từng bài học — mỗi trạm là một bước học, đi hết đường mòn là hết lộ trình.");
+  var html = trackSwitchHTML() + '<h2>Thế giới cấp độ</h2><p class="mut">Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó để kết quả phản ánh đúng trình độ.</p>' + trailHeadHTML("Đi dọc đường mòn, thu nhặt từng bài học — mỗi trạm là một bước học, đi hết đường mòn là hết lộ trình.");
   html += '<div class="row" id="myPathLink"><button class="btn btn-primary" id="mapNextGo">Học tiếp →</button><button class="dimlink" id="myPathGo">Lộ trình cá nhân →</button></div>';
   html += '<section class="card forest-band-1"><div class="unit-banner"><b>PHẦN 1 · Chương 1: Chào hỏi và 44 âm · CEFR Dưới A1 — ' + ch1DoneAll + '/' + ch1TotalAll + ' bước (7 mở đầu · 10 Viết + 1 Từ vựng Band 0)</b></div><div id="roadmapBox"><div class="path-v">';
   var clCur = nextLearnStep(); var clCurIdx = clCur ? stepIdx(clCur.id) : -1;
@@ -6634,7 +6782,7 @@ function viewRoadmap(app) {
   RB_CH1_STEPS.forEach(function (s, i) {
     if (s.id === "test") {
       gateHTML += '<div class="card" id="gateRow" style="margin:8px 0"><div class="row"><span class="num">' + (i + 1) + '.</span><b>' + esc(s.title) + '</b><span class="chip">' + esc(s.type) + '</span></div>'
-        + '<p class="mut">Nên làm kiểm tra khi bạn học xong 80% số bước mở đầu (' + RB_CH1_GATE_NEED + '/' + total + ' bước) — chưa đủ vẫn làm được.</p>'
+        + '<p class="mut">Nên làm kiểm tra khi bạn học xong 80% số bước (' + Math.ceil(ch1WSteps.length * 0.8) + '/' + ch1WSteps.length + ' bước) — chưa đủ vẫn làm được.</p>'
         + '<button class="btn" id="gateBtn">' + (state.testDone ? "Đã qua — làm lại" : "Làm bài kiểm tra") + '</button></div>';
       return;
     }
@@ -6968,6 +7116,7 @@ function viewPractice(app) {
       return Object.keys(byLv).map(function (lv) { return '<details style="margin-top:8px"><summary><b>Trạm nền tảng ' + esc(lv) + ' · ' + byLv[lv].length + ' trạm</b></summary><div class="row" style="margin-top:6px">' + byLv[lv].map(function (i) { var g = RB_NEW_GRAMMAR[i]; return '<button class="btn" data-gramnew="' + i + '">' + esc(g.name) + skillDoneMark("gramNew:" + i) + '</button>'; }).join("") + '</div></details>'; }).join("");
     })();
   Object.keys(gramFams).forEach(function (fam) { html += '<details style="margin-top:8px"><summary><b>' + esc(fam) + ' · ' + gramFams[fam].length + ' trạm</b></summary><div class="row" style="margin-top:6px">'; gramFams[fam].forEach(function (i) { var g = CONTENT.grammar[i]; html += '<button class="btn" data-skillgramold="' + i + '">' + esc(g.name) + skillDoneMark("gramOld:" + i) + '</button>'; }); html += '</div></details>'; });
+  html += (function () { var gv = (typeof GRAMMAR_VIDEOS !== "undefined") ? GRAMMAR_VIDEOS : {}; var n = Object.keys(gv).filter(function (k) { return k.indexOf("gramOld:") === 0; }).length; return '<p class="mut">Video minh họa: ' + n + '/' + CONTENT.grammar.length + ' trạm ngữ pháp kho cũ hiện có video đã kiểm chứng. Mở trạm chưa có video sẽ thấy ghi rõ là chưa có video.</p>'; })();
   html += '</details>';
   /* --- Go cau: 3 che do la chip chon --- */
   var typingNextItems = [];
@@ -7003,7 +7152,7 @@ function viewPractice(app) {
     + '<div class="row"><button class="btn" data-mocktest="4.5">Thi thử chặng 4,5</button><button class="btn" data-mocktest="5.5">Chặng 5,5</button><button class="btn" data-mocktest="6.5">Chặng 6,5</button><button class="btn" data-mocktest="7.5">Chặng 7,5+</button></div>'
     + '<h3>Thi thử IELTS General Training</h3>'
     + '<div class="row"><button class="btn" data-mocktest="GT-4.5">Thi thử GT 4,5</button><button class="btn" data-mocktest="GT-5.5">GT 5,5</button><button class="btn" data-mocktest="GT-6.5">GT 6,5</button><button class="btn" data-mocktest="GT-7.5">GT 7,5+</button></div>'
-    + '<p class="mut">Bài kiểm tra cuối chương mở khi bạn học xong 80% số bước của chương đó. Chưa đủ vẫn làm được. Mở ở tab Thế giới cấp độ.</p></details>';
+    + '<p class="mut">Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó để kết quả phản ánh đúng trình độ. Mở ở tab Thế giới cấp độ.</p></details>';
   /* --- Bo tro chuong 1 --- */
   html += '<details class="card" id="practiceGrpSupport"><summary><b>Bổ trợ — chương 1</b></summary>'
     + '<button class="step-row" data-practice="classroom"><span>Từ vựng lớp học đầu tiên (20 từ)</span><span class="st">→</span></button>'
@@ -8420,7 +8569,7 @@ function sourcesSelfHTML89() {
 }
 function sourcesStdHTML89() {
   var t = (typeof state !== "undefined" && state.track) || "en";
-  var hskStd = '<p>Nền tảng web theo Giáo trình chuẩn HSK (hệ 6 cấp cũ). Bảng đối chiếu số từ tích lũy: cột “Sách cũ” là thang của bộ giáo trình Bùi gửi; cột “Hệ E” là đề cương thi HSK 3.0 năm 2025 (đề thật áp dụng từ 13/12/2026; đã đối chiếu văn bản gốc ngày 25/10/2026). HSK 3.0 Cấp 1–6: 5.400 từ tích lũy (đề cương thi 2025); Cấp 7–9: ≈11.000 từ (chuẩn GF0025-2021: 11.092 từ). Từ mới từng cấp (sách cũ): 150/150/300/600/1.300/2.500; tích lũy: 150/300/600/1.200/2.500/5.000. Phần bổ sung từ hệ E (vượt ngoài sách cũ) sẽ có ở đợt sau — web không dùng số hệ F (khung dạy học GF 0025-2021) để ghi nhãn. Nhãn "HSK1–HSK6" trên web là CẤP theo hệ 6 cấp cũ (HSK 2.0), trừ khi ghi rõ "HSK 3.0". Danh mục học trên web theo khung HSK 2.0 nên có thể khác đề cương thi HSK 3.0 (vd số từ tích lũy, cấu trúc đề) — học theo web là học nền theo khung cũ, thi thật từ 13/12/2026 theo khung mới.</p>'; /* v285-016 (S7/D6) + v285-047 (ZH-S6) */
+  var hskStd = '<p>Nền tảng web theo Giáo trình chuẩn HSK (hệ 6 cấp cũ). Bảng đối chiếu số từ tích lũy: cột “Sách cũ” là thang của bộ giáo trình Bùi gửi; cột “Hệ E” là đề cương thi HSK 3.0 năm 2025 (đề thật áp dụng từ 13/12/2026; đã đối chiếu văn bản gốc ngày 25/10/2026). HSK 3.0 Cấp 1–6: 5.400 từ tích lũy (đề cương thi 2025); Cấp 7–9: +5.600 từ (đề cương thi 11/2025; lũy kế 11.000) / +5.636 từ (GF0025-2021; lũy kế 11.092). Từ mới từng cấp (sách cũ): 150/150/300/600/1.300/2.500; tích lũy: 150/300/600/1.200/2.500/5.000. Phần bổ sung từ hệ E (vượt ngoài sách cũ) sẽ có ở đợt sau — web không dùng số hệ F (khung dạy học GF 0025-2021) để ghi nhãn. Nhãn "HSK1–HSK6" trên web là CẤP theo hệ 6 cấp cũ (HSK 2.0), trừ khi ghi rõ "HSK 3.0". Danh mục học trên web theo khung HSK 2.0 nên có thể khác đề cương thi HSK 3.0 (vd số từ tích lũy, cấu trúc đề) — học theo web là học nền theo khung cũ, thi thật từ 13/12/2026 theo khung mới.</p>'; /* v285-016 (S7/D6) + v285-047 (ZH-S6) */
   if (t === "en") {
     return '<h3>Chuẩn IELTS tham chiếu</h3>'
       + '<p>Nguồn đối chiếu: nghiên cứu chuẩn IELTS chính thống 23/10 (Cambridge / IDP / British Council). Sách cũ có điểm đã lỗi thời nên phải đối chiếu lại, không tin hoàn toàn.</p>'
@@ -8943,11 +9092,14 @@ function mergeGuestIntoAccount(guest, acc) {
   try { migrateZhFill243(acc); } catch (e) {}
   try { migrateZhFill280(guest); } catch (e) {}
   try { migrateZhFill280(acc); } catch (e) {}
+  try { migrateSrsShift286(guest); } catch (e) {}
+  try { migrateSrsShift286(acc); } catch (e) {}
   var merged = freshState();
   merged.zhMerge230Done = true;
   merged.zhFill231Done = true;
   merged.zhFill243Done = true;
   merged.zhFill280Done = true;
+  merged.srsShift286Done = true;
   var added = { progress: 0, cards: 0, hard: 0, checkin: 0, studyLog: 0, savedWords: 0, phDone: 0, pos: 0 };
   function mergeMap(field) {
     var g = (guest && guest[field]) || {}, a = (acc && acc[field]) || {};
@@ -9112,6 +9264,7 @@ function syncPull(uid) {
           if (r.item_key === "zhFill231" && r.state) acc.zhFill231Done = !!r.state.done;
           if (r.item_key === "zhFill243" && r.state) acc.zhFill243Done = !!r.state.done;
           if (r.item_key === "zhFill280" && r.state) acc.zhFill280Done = !!r.state.done;
+          if (r.item_key === "srsShift286" && r.state) acc.srsShift286Done = !!r.state.done;
           if (r.item_key === "vip" && r.state) acc.vip = !!r.state.v;
         } else if (r.section === "rb") {
           var k = r.item_key;
@@ -9214,6 +9367,7 @@ function syncPush() {
       row("meta", "zhFill231", { done: !!state.zhFill231Done });
       row("meta", "zhFill243", { done: !!state.zhFill243Done });
       row("meta", "zhFill280", { done: !!state.zhFill280Done });
+      row("meta", "srsShift286", { done: !!state.srsShift286Done });
       row("rb", "progress", state.progress || {});
       row("rb", "cards", state.cards || {});
       row("rb", "phDone", state.phDone || {});
@@ -10018,11 +10172,11 @@ function elsaSoundVerdict(sym, targetWord, aiRes, useTc) {
     /* v239 W-A: duong TC — cap phan biet lay tu TC_PH_PAIRS (du 44 am, tu
        TOEIC that); dong "De nham" suy truc tiep tu truong cua cap, KHONG
        mao nhan cap toi thieu (minimal:false trong du lieu). */
-    var tcp = (typeof TC_PH_PAIRS !== "undefined") ? TC_PH_PAIRS[sym] : null;
+    var tcp = (typeof TC_PH_PAIRS !== "undefined") ? TC_PH_PAIRS[tcSym(sym)] : null;
     if (tcp) {
       var tcPartner = tcp.partner || "";
-      if (tcPartner && String(tcPartner).indexOf("không có") === 0) guide.push("Dễ nhầm: tiếng Việt " + tcPartner + " — \"" + tcp.a + "\" chứa âm /" + sym + "/.");
-      else guide.push("Dễ nhầm với /" + tcPartner + "/: \"" + tcp.a + "\" chứa âm /" + sym + "/, \"" + tcp.b + "\" chứa âm /" + tcPartner + "/.");
+      if (tcPartner && String(tcPartner).indexOf("không có") === 0) guide.push("Dễ nhầm: tiếng Việt " + tcPartner + " — \"" + tcp.a + "\" chứa âm /" + tcSym(sym) + "/.");
+      else guide.push("Dễ nhầm với /" + tcPartner + "/: \"" + tcp.a + "\" chứa âm /" + tcSym(sym) + "/, \"" + tcp.b + "\" chứa âm /" + tcPartner + "/.");
     }
   } else if (pr && RB_PH_PAIR_REASONS && RB_PH_PAIR_REASONS[sym]) {
     var prPartner = (pr && typeof pr === "object") ? pr.partner : pr;
@@ -10107,7 +10261,7 @@ function elsaZhSyllableHTML(aiRes) {
 var SYL_RES = {}; /* khoa track:word -> aiRes gan nhat (man chi tiet lay verdict + "AI nghe duoc…") */
 var SYL_IPA_CACHE = {};
 /* Nguyen am IPA (theo PH_TOK_ORDER: 2 am doi dau + 22 nguyen am don/doi). */
-var SYL_VOWELS = ["i:", "u:", "i", "u", "ɑ:", "ɔ:", "eɪ", "aɪ", "ɔɪ", "əʊ", "aʊ", "ɪə", "eə", "ʊə", "ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ɜ:", "ə"]; /* v168 (N12): +i, +u — elsaSplitSyllables bo roi am tiet co hat nhan /i/, /u/ */
+var SYL_VOWELS = ["i:", "u:", "i", "u", "ɑ:", "ɑ", "ɔ:", "ɔ", "eɪ", "aɪ", "ɔɪ", "əʊ", "oʊ", "aʊ", "ɪə", "ɪr", "eə", "ɛr", "ʊə", "ʊr", "ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ɜ:", "ɝ", "ə", "ɚ"]; /* v286 SYS-2: +8 âm Mỹ để tách âm tiết TC không mất hạt nhân */ /* v168 (N12): +i, +u — elsaSplitSyllables bo roi am tiet co hat nhan /i/, /u/ */
 /* Tra cach doc cua mot tu trong kho tu vung cua track (EN/TC: IPA; TP: phien am
    Latinh). Tra ve "" neu khong co trong kho — man chi tiet ghi ro chu khong doan. */
 function sylFindRead(track, word) {
@@ -10267,7 +10421,7 @@ function sylGuessWeak(word, heard, track) {
 /* So do mieng tinh ve bang code: mat cat khoang mieng, to sang vung can chu y.
    v168 (N14): bang TINH theo am (sym) — khong doan bang tu khoa trong van ban
    huong dan ('rung'/'rang' de bi nham sang vung khac). */
-var SYL_MOUTH_MAP = { "p":"môi","b":"môi","m":"môi","w":"môi","u:":"môi","ʊ":"môi","ɔ:":"môi","əʊ":"môi","aʊ":"môi","ʊə":"môi","ɒ":"môi", "t":"răng","d":"răng","n":"răng","l":"răng","s":"răng","z":"răng","θ":"răng","ð":"răng","tʃ":"răng","dʒ":"răng","ʃ":"răng","ʒ":"răng","f":"răng","v":"răng", "r":"lưỡi","i:":"lưỡi","ɪ":"lưỡi","e":"lưỡi","æ":"lưỡi","ʌ":"lưỡi","ɑ:":"lưỡi","ə":"lưỡi","ɜ:":"lưỡi","eɪ":"lưỡi","aɪ":"lưỡi","ɔɪ":"lưỡi","ɪə":"lưỡi","eə":"lưỡi", "k":"vòm","ɡ":"vòm","ŋ":"vòm", "h":"cổ họng" };
+var SYL_MOUTH_MAP = { "p":"môi","b":"môi","m":"môi","w":"môi","u:":"môi","ʊ":"môi","ɔ:":"môi","ɔ":"môi","əʊ":"môi","oʊ":"môi","aʊ":"môi","ʊə":"môi","ʊr":"môi","ɒ":"môi", "t":"răng","d":"răng","n":"răng","l":"răng","s":"răng","z":"răng","θ":"răng","ð":"răng","tʃ":"răng","dʒ":"răng","ʃ":"răng","ʒ":"răng","f":"răng","v":"răng", "r":"lưỡi","i:":"lưỡi","ɪ":"lưỡi","ɪr":"lưỡi","e":"lưỡi","ɛr":"lưỡi","æ":"lưỡi","ʌ":"lưỡi","ɑ:":"lưỡi","ɑ":"lưỡi","ə":"lưỡi","ɚ":"lưỡi","ɜ:":"lưỡi","ɝ":"lưỡi","eɪ":"lưỡi","aɪ":"lưỡi","ɔɪ":"lưỡi","ɪə":"lưỡi","eə":"lưỡi", "k":"vòm","ɡ":"vòm","ŋ":"vòm", "h":"cổ họng" };
 function sylMouthZone(sym) { return SYL_MOUTH_MAP[String(sym || "")] || "lưỡi"; }
 function sylMouthSVG(zone) {
   var label = { "môi": "Môi", "răng": "Răng trên", "lưỡi": "Lưỡi", "vòm": "Vòm miệng", "mũi": "Mũi", "cổ họng": "Cổ họng" }[zone] || "Lưỡi";
@@ -10529,7 +10683,7 @@ function renderSylDetail(app, l) {
       + '<p class="mut">Mỗi khối chữ Hangul là một âm tiết — dạng phụ âm đầu + nguyên âm (+ batchim). Batchim là phụ âm cuối của một âm tiết tiếng Hàn.</p>';
   }
   if (verdict) {
-    h += '<p><b>Âm /' + esc(sym) + '/ trong từ “' + esc(word) + '”: ' + esc(verdict.label) + '</b>' + (verdict.heard ? '<br><span class="mut">' + esc(verdict.heard) + '</span>' : '') + '</p>'
+    h += '<p><b>Âm /' + esc(track === "tc" ? tcSym(sym) : sym) + '/ trong từ “' + esc(word) + '”: ' + esc(verdict.label) + '</b>' + (verdict.heard ? '<br><span class="mut">' + esc(verdict.heard) + '</span>' : '') + '</p>'
       + '<p class="mut">Cách sửa: ' + esc(verdict.guide.join(" · ")) + '.<br>Kết luận suy ra từ kết quả nghe của AI theo từ (máy chủ chỉ trả nghe đúng/chưa đúng theo từ) — không phải điểm riêng từng âm của máy chủ.</p>';
   } else if (track === "zh" && l.aiRes) {
     var zvList = Object.keys(zhVerdicts).map(function (ch) { return esc(ch) + ": " + esc(zhVerdicts[ch].label); }).join("; ");
@@ -10554,11 +10708,11 @@ function renderSylDetail(app, l) {
     if (te && te.pair) { pairA = { w: te.ex, read: te.exr }; pairB = { w: te.pair.ex, read: te.pair.exr }; pairNote = "Khác nhau ở " + sym + " và " + te.pair.k + " — bộ ba căng/chùng/bật hơi."; }
   } else if (track === "tc") {
     /* v239 W-A: track tc dung cap TC (tu TOEIC that); en dung cap EN nhu cu. */
-    var prTc = (typeof TC_PH_PAIRS !== "undefined") ? TC_PH_PAIRS[sym] : null;
+    var prTc = (typeof TC_PH_PAIRS !== "undefined") ? TC_PH_PAIRS[tcSym(sym)] : null;
     if (prTc) {
       pairA = { w: prTc.a }; pairB = { w: prTc.b };
-      if (prTc.partner && String(prTc.partner).indexOf("không có") === 0) pairNote = "Tiếng Việt " + prTc.partner + " — nghe xem từ có âm /" + sym + "/ hay không.";
-      else pairNote = "Khác nhau ở âm /" + sym + "/ và /" + prTc.partner + "/.";
+      if (prTc.partner && String(prTc.partner).indexOf("không có") === 0) pairNote = "Tiếng Việt " + prTc.partner + " — nghe xem từ có âm /" + tcSym(sym) + "/ hay không.";
+      else pairNote = "Khác nhau ở âm /" + tcSym(sym) + "/ và /" + prTc.partner + "/.";
     }
   } else {
     var pr = (typeof RB_PH_PAIRS !== "undefined") ? RB_PH_PAIRS[sym] : null;
@@ -10589,15 +10743,15 @@ function renderSylDetail(app, l) {
   if (track === "en" || track === "tc") {
     if (syls.length) {
       syls.forEach(function (s, i) {
-        var weak = sym && s.phonemes.indexOf(sym) >= 0;
+        var weak = sym && s.phonemes.indexOf(track === "tc" ? tcSym(sym) : sym) >= 0;
         h += '<p><b>Âm tiết ' + (i + 1) + ': /' + esc(s.text) + '/</b>' + (s.stressed ? ' ● trọng âm — đọc mạnh hơn, cao hơn' : '') + (s.secStressed ? ' ◐ trọng âm phụ — đọc mạnh hơn âm tiết thường nhưng nhẹ hơn trọng âm chính' : '') + (s.note ? ' · ' + esc(s.note) : '') + (weak ? ' · <span class="ai-seg ai-seg-red">âm cần sửa</span>' : '') + '</p>';
         if (weak) {
           var guideTxt = verdict ? verdict.guide.join(" · ") : "";
           if (!guideTxt) { var pe = phEntry(sym) || {}; var mir = (typeof RB_MIRROR_TARGETS !== "undefined" && RB_MIRROR_TARGETS[sym]) || null; guideTxt = ((mir && mir.hint) ? ("Nhìn miệng: " + mir.hint + " · ") : "") + (pe.ex ? ("Cách đặt lưỡi/môi: " + pe.ex) : "cần đối chiếu giáo trình"); }
           h += sylMouthSVG(sylMouthZone(sym)) + '<p class="mut">' + esc(guideTxt) + '</p>';
           var pr2 = (typeof RB_PH_PAIRS !== "undefined") ? RB_PH_PAIRS[sym] : null;
-          if (track === "tc" && typeof TC_PH_PAIRS !== "undefined" && TC_PH_PAIRS[sym]) pr2 = TC_PH_PAIRS[sym];
-          if (pr2) h += '<p class="mut">Cặp âm dễ nhầm với người Việt: ' + ((track === "tc" && pr2.partner && String(pr2.partner).indexOf("không có") === 0) ? ('tiếng Việt ' + esc(pr2.partner) + ' (vd “' + esc(pr2.a) + '”)') : ('/' + esc(sym) + '/ — /' + esc(pr2.partner) + '/ (vd “' + esc(pr2.a) + '” — “' + esc(pr2.b) + '”)')) + '. Nghe phân biệt ở mục 1 rồi đọc theo.</p>';
+          if (track === "tc" && typeof TC_PH_PAIRS !== "undefined" && TC_PH_PAIRS[tcSym(sym)]) pr2 = TC_PH_PAIRS[tcSym(sym)];
+          if (pr2) h += '<p class="mut">Cặp âm dễ nhầm với người Việt: ' + ((track === "tc" && pr2.partner && String(pr2.partner).indexOf("không có") === 0) ? ('tiếng Việt ' + esc(pr2.partner) + ' (vd “' + esc(pr2.a) + '”)') : ('/' + esc(track === "tc" ? tcSym(sym) : sym) + '/ — /' + esc(pr2.partner) + '/ (vd “' + esc(pr2.a) + '” — “' + esc(pr2.b) + '”)')) + '. Nghe phân biệt ở mục 1 rồi đọc theo.</p>';
         }
       });
     } else h += '<p class="mut">Chưa có phiên âm nên chưa tách được âm tiết — cần đối chiếu giáo trình.</p>';
@@ -11262,7 +11416,7 @@ function renderReviewSession(app, l) {
    am rieng (khong co ban do am + bai luyen am nhu EN 44 am hay ZH 4 buoc pinyin)
    nen nut "Hoc ngay" cua TC dan ve khu phat am EN (cung he am tieng Anh), cua TP
    dan ve bai Hangul tuong ung; chan doan thi dung cung khung SR nhu 2 track kia.
-   Mau tu soan 100%, kiem chung theo: EN/TC en-GB; ZH theo Giao trinh chuan HSK
+   Mau tu soan 100%, kiem chung theo: EN en-GB; TC en-US (SUA 07/12 v286); ZH theo Giao trinh chuan HSK
    (5 mau thanh lay dung vi du cua buoc Thanh dieu tren web; bien dieu 3+3 va 不
    theo dung quy tac cua buoc Quy tac); TP theo bai Hangul tren web (phu am co ban
    / cang / bat hoi / 받침). */
@@ -11282,25 +11436,25 @@ var PRON_DIAG_SETS = {
     { w: "cat", show: "cat", read: "/kæt/", vi: "con mèo", sym: "æ", symVi: "nguyên âm /æ/ — miệng mở rộng, âm trầm", target: { kind: "ph", sym: "æ" } }
   ],
   tc: [
-    { w: "thorough", show: "thorough", read: "/ˈθʌrə/", vi: "kỹ lưỡng, tỉ mỉ", sym: "θ", symVi: "âm /θ/ — đầu lưỡi đặt giữa hai hàm răng, thò ra một chút, thổi hơi qua", target: { kind: "ph", sym: "θ" } },
-    { w: "though", show: "though", read: "/ðəʊ/", vi: "mặc dù, tuy nhiên", sym: "ð", symVi: "âm /ð/ — đầu lưỡi chạm răng, rung dây thanh", target: { kind: "ph", sym: "ð" } },
-    { w: "schedule", show: "schedule", read: "/ˈʃedjuːl/", vi: "lịch trình", sym: "ʃ", symVi: "âm /ʃ/ — môi tròn, lưỡi cong", target: { kind: "ph", sym: "ʃ" } },
+    { w: "thorough", show: "thorough", read: "/ˈθɝroʊ/", vi: "kỹ lưỡng, tỉ mỉ", sym: "θ", symVi: "âm /θ/ — đầu lưỡi đặt giữa hai hàm răng, thò ra một chút, thổi hơi qua", target: { kind: "ph", sym: "θ" } },
+    { w: "though", show: "though", read: "/ðoʊ/", vi: "mặc dù, tuy nhiên", sym: "ð", symVi: "âm /ð/ — đầu lưỡi chạm răng, rung dây thanh", target: { kind: "ph", sym: "ð" } },
+    { w: "schedule", show: "schedule", read: "/ˈskedʒuːl/", vi: "lịch trình", sym: "ʃ", symVi: "âm /ʃ/ — môi tròn, lưỡi cong", target: { kind: "ph", sym: "ʃ" } },
     { w: "decision", show: "decision", read: "/dɪˈsɪʒn/", vi: "quyết định", sym: "ʒ", symVi: "âm /ʒ/ — như /ʃ/ nhưng rung dây thanh", target: { kind: "ph", sym: "ʒ" } },
     { w: "leave", show: "leave", read: "/liːv/", vi: "rời đi, ra khỏi", sym: "i:", symVi: "nguyên âm dài /i:/ — kéo dài, miệng cười", target: { kind: "ph", sym: "i:" } },
     { w: "ticket", show: "ticket", read: "/ˈtɪkɪt/", vi: "vé", sym: "ɪ", symVi: "nguyên âm ngắn /ɪ/ — đọc ngắn, dứt khoát", target: { kind: "ph", sym: "ɪ" } },
     { w: "minutes", show: "minutes", read: "/ˈmɪnɪts/", vi: "biên bản họp", sym: "s", symVi: "phụ âm cuối /s/ — đọc rõ tiếng /s/ cuối từ", target: { kind: "ph", sym: "s" } },
-    { w: "terms", show: "terms", read: "/tɜːmz/", vi: "điều kiện, điều khoản", sym: "z", symVi: "phụ âm cuối /z/ — đọc rõ tiếng /z/ cuối từ", target: { kind: "ph", sym: "z" } },
+    { w: "terms", show: "terms", read: "/tɝmz/", vi: "điều kiện, điều khoản", sym: "z", symVi: "phụ âm cuối /z/ — đọc rõ tiếng /z/ cuối từ", target: { kind: "ph", sym: "z" } },
     { w: "booking", show: "booking", read: "/ˈbʊkɪŋ/", vi: "đặt chỗ", sym: "ŋ", symVi: "phụ âm cuối /ŋ/ — âm mũi, lưỡi chạm vòm mềm", target: { kind: "ph", sym: "ŋ" } },
     { w: "message", show: "message", read: "/ˈmesɪdʒ/", vi: "tin nhắn", sym: "dʒ", symVi: "âm /dʒ/ — như /tʃ/ nhưng rung dây thanh; chặn hơi rồi xát ra, không bật hơi", target: { kind: "ph", sym: "dʒ" } },
     { w: "fulfill", show: "fulfill", read: "/fʊlˈfɪl/", vi: "thực hiện, đáp ứng", sym: "ʊ", symVi: "nguyên âm ngắn /ʊ/ — môi tròn nhẹ, đọc ngắn", target: { kind: "ph", sym: "ʊ" } },
     { w: "plan", show: "plan", read: "/plæn/", vi: "kế hoạch", sym: "æ", symVi: "nguyên âm /æ/ — miệng mở rộng, âm trầm", target: { kind: "ph", sym: "æ" } },
     { w: "channel", show: "channel", read: "/ˈtʃænəl/", vi: "kênh (truyền hình)", sym: "tʃ", symVi: "âm /tʃ/ — chặn hơi như /t/ rồi xát ra như /ʃ/; môi hơi chu", target: { kind: "ph", sym: "tʃ" } },
     { w: "available", show: "available", read: "/əˈveɪləbl/", vi: "có sẵn, rảnh", sym: "v", symVi: "âm /v/ — răng trên chạm môi dưới, rung dây thanh", target: { kind: "ph", sym: "v" } },
-    { w: "report", show: "report", read: "/rɪˈpɔːt/", vi: "báo cáo, thông báo (một vấn đề, sự cố)", sym: "r", symVi: "âm /r/ — đầu lưỡi cong lên, không chạm vòm, không rung lưỡi", target: { kind: "ph", sym: "r" } },
+    { w: "report", show: "report", read: "/rɪˈpɔːrt/", vi: "báo cáo, thông báo (một vấn đề, sự cố)", sym: "r", symVi: "âm /r/ — đầu lưỡi cong lên, không chạm vòm, không rung lưỡi", target: { kind: "ph", sym: "r" } },
     { w: "welcome", show: "welcome", read: "/ˈwelkəm/", vi: "được chào đón, được phép", sym: "w", symVi: "âm /w/ — môi tròn lại rồi mở ra nhanh, như “u” ngắn", target: { kind: "ph", sym: "w" } },
-    { w: "service", show: "service", read: "/ˈsɜːvɪs/", vi: "dịch vụ", sym: "ɜ:", symVi: "nguyên âm dài /ɜ:/ — miệng mở vừa, âm kéo dài", target: { kind: "ph", sym: "ɜ:" } },
+    { w: "service", show: "service", read: "/ˈsɝvɪs/", vi: "dịch vụ", sym: "ɜ:", symVi: "nguyên âm dài /ɜ:/ — miệng mở vừa, âm kéo dài", target: { kind: "ph", sym: "ɜ:" } },
     { w: "place", show: "place", read: "/pleɪs/", vi: "đặt (đơn hàng, cuộc gọi)", sym: "eɪ", symVi: "nguyên âm đôi /eɪ/ — trượt từ /e/ sang /ɪ/", target: { kind: "ph", sym: "eɪ" } },
-    { w: "focus", show: "focus", read: "/ˈfəʊkəs/", vi: "tập trung vào", sym: "əʊ", symVi: "nguyên âm đôi /əʊ/ — trượt từ /ə/ sang /ʊ/, môi tròn dần", target: { kind: "ph", sym: "əʊ" } },
+    { w: "focus", show: "focus", read: "/ˈfoʊkəs/", vi: "tập trung vào", sym: "əʊ", symVi: "nguyên âm đôi /əʊ/ — trượt từ /ə/ sang /ʊ/, môi tròn dần", target: { kind: "ph", sym: "əʊ" } },
     { w: "client", show: "client", read: "/ˈklaɪənt/", vi: "khách hàng", sym: "aɪ", symVi: "nguyên âm đôi /aɪ/ — trượt từ /a/ sang /ɪ/, miệng mở rộng rồi khép", target: { kind: "ph", sym: "aɪ" } }
   ],
   zh: [
@@ -12565,7 +12719,7 @@ function pronWeakSymInfo(track, sym) {
   if (track === "en" || track === "tc") {
     var p = (typeof phEntry === "function") ? phEntry(sym) : null;
     var ex = (typeof RB_PH_ALL_EXAMPLES !== "undefined") ? RB_PH_ALL_EXAMPLES[sym] : null;
-    if (track === "tc" && typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[sym]) { var tcC = tcPhCard(TC_PH_ALL_EXAMPLES[sym]); if (p || ex) return { sym: sym, symVi: "âm /" + sym + "/ — ví dụ: " + TC_PH_ALL_EXAMPLES[sym] + (tcC && tcC.vi ? " (" + tcC.vi + ")" : ""), target: { kind: "ph", sym: sym } }; } /* v237 W-B: thẻ Âm yếu TC hiện ví dụ TOEIC */
+    if (track === "tc" && typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[tcSym(sym)]) { var tcC = tcPhCard(TC_PH_ALL_EXAMPLES[tcSym(sym)]); if (p || ex) return { sym: sym, symVi: "âm /" + tcSym(sym) + "/ — ví dụ: " + TC_PH_ALL_EXAMPLES[tcSym(sym)] + (tcC && tcC.vi ? " (" + tcC.vi + ")" : ""), target: { kind: "ph", sym: sym } }; } /* v237 W-B: thẻ Âm yếu TC hiện ví dụ TOEIC */
     if (p || ex) return { sym: sym, symVi: "âm /" + sym + "/ — ví dụ: " + (p ? p.w : ex) + (p && p.vi ? " (" + p.vi + ")" : ""), target: { kind: "ph", sym: sym } };
   }
   return { sym: sym, symVi: "âm /" + sym + "/", target: { kind: "ph", sym: sym } };
@@ -14385,11 +14539,11 @@ function vkMultiKindLabel(kind) {
   return kind === "w2vi" ? "Từ → nghĩa" : kind === "vi2w" ? "Nghĩa → từ" : kind === "listen" ? "Nghe → từ" : kind === "image" ? "Hình → từ" : "Điền vào ví dụ";
 }
 function vkEscapeReg(x) { return String(x).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
-function vkMultiOptions(cards, pos, valFn, correct, kindIdx, extraCards) {
+function vkMultiOptions(cards, pos, valFn, correct, kindIdx, extraCards, banFn) {
   var out = [], seen = {};
-  var push = function (v) { v = (v == null ? "" : String(v)); if (!v || v === String(correct) || seen[v]) return; seen[v] = true; out.push(v); };
-  (cards || []).forEach(function (cd, i) { if (i !== pos) push(valFn(cd)); });
-  if (out.length < 3 && extraCards) extraCards.forEach(function (cd) { push(valFn(cd)); });
+  var push = function (v, cd) { v = (v == null ? "" : String(v)); if (!v || v === String(correct) || seen[v]) return; if (banFn && cd && banFn(cd)) return; seen[v] = true; out.push(v); };
+  (cards || []).forEach(function (cd, i) { if (i !== pos) push(valFn(cd), cd); });
+  if (out.length < 3 && extraCards) extraCards.forEach(function (cd) { push(valFn(cd), cd); });
   out = out.slice(0, 3);
   var at = (pos + (kindIdx || 0)) % 4;
   if (at > out.length) at = out.length;
@@ -14411,7 +14565,8 @@ function vkMultiChoiceEn(card, cards, pos, kind) {
   }
   var extra = [];
   (CONTENT.vocab || []).forEach(function (st) { if (st.cards !== cards) (st.cards || []).forEach(function (cd) { extra.push(cd); }); });
-  var o = vkMultiOptions(cards, pos, valFn, correct, kindIdx, extra);
+  var ban = (kind === "vi2w") ? function (x) { return x.vi === card.vi; } : null;
+  var o = vkMultiOptions(cards, pos, valFn, correct, kindIdx, extra, ban);
   return { kind: kind, q: q, options: o.options, a: o.a, why: why, listenText: listenText };
 }
 function vkMultiChoiceZh(card, cards, pos, kind) {
@@ -14429,7 +14584,8 @@ function vkMultiChoiceZh(card, cards, pos, kind) {
   }
   var extra = [];
   try { zhSets().forEach(function (d) { if (d.set.cards !== cards) (d.set.cards || []).forEach(function (cd) { extra.push(cd); }); }); } catch (e) {}
-  var o = vkMultiOptions(cards, pos, valFn, correct, kindIdx, extra);
+  var ban = (kind === "vi2w") ? function (x) { return x.vi === card.vi; } : null;
+  var o = vkMultiOptions(cards, pos, valFn, correct, kindIdx, extra, ban);
   return { kind: kind, q: q, options: o.options, a: o.a, why: why, listenText: listenText };
 }
 function vkTypeDetail(exp, got) {
@@ -14452,7 +14608,8 @@ function vkMultiChoiceTc(card, cards, pos, kind) {
   }
   var extra = [];
   (typeof TC_VOCAB !== "undefined" ? TC_VOCAB : []).forEach(function (st) { if (st.cards !== cards) (st.cards || []).forEach(function (cd) { extra.push(cd); }); });
-  var o = vkMultiOptions(cards, pos, valFn, correct, kindIdx, extra);
+  var ban = (kind === "vi2w") ? function (x) { return x.vi === card.vi; } : null;
+  var o = vkMultiOptions(cards, pos, valFn, correct, kindIdx, extra, ban);
   return { kind: kind, q: q, options: o.options, a: o.a, why: why, listenText: listenText };
 }
 function vkMultiChoiceTp(card, cards, pos, kind) {
@@ -14470,7 +14627,8 @@ function vkMultiChoiceTp(card, cards, pos, kind) {
   }
   var extra = [];
   (typeof TP_VOCAB !== "undefined" ? TP_VOCAB : []).forEach(function (st) { if (st.cards !== cards) (st.cards || []).forEach(function (cd) { extra.push(cd); }); });
-  var o = vkMultiOptions(cards, pos, valFn, correct, kindIdx, extra);
+  var ban = (kind === "vi2w") ? function (x) { return x.vi === card.vi; } : null;
+  var o = vkMultiOptions(cards, pos, valFn, correct, kindIdx, extra, ban);
   return { kind: kind, q: q, options: o.options, a: o.a, why: why, listenText: listenText };
 }
 function vkTypeScoreEn(input, word) {
@@ -15384,7 +15542,8 @@ function renderGrammar(app, l) {
 function normSkillQ(q) {
   var o = q.o || q.options || null;
   var ans = (q.answer !== undefined && q.answer !== null) ? String(q.answer) : null;
-  return { q: q.q, o: o, a: (o ? q.a : null), answer: ans, why: q.why || "", type: q.type || "", key: q.key || null };
+  /* SUA 07/12 v286 (QĐ-0612-25(6)): giữ whyOrig để hintTierPara đọc được marker 'Đoạn N' (SYS-1 đã gỡ marker khỏi why; câu hỏi trong quiz engine chỉ còn các trường này). */
+  return { q: q.q, o: o, a: (o ? q.a : null), answer: ans, why: q.why || "", whyOrig: q.whyOrig || "", type: q.type || "", key: q.key || null };
 }
 function normAnsText(s) {
   return String(s || "").toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
@@ -15909,8 +16068,9 @@ function hintTierPara(q, lessonId, l, qi) {
   }
   if (!text) return null;
   var paras = String(text).split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean);
-  var m = String(q.why || "").match(/Đoạn\s*(\d+)/);
-  if (m && paras[+m[1] - 1]) return paras[+m[1] - 1];
+  /* SUA 07/12 v286 (QĐ-0612-25(6)): SYS-1 gỡ marker 'Đoạn N' khỏi why — đọc marker từ whyOrig (fallback why). Marker có 2 dạng: số (Đoạn 2) và chữ (Đoạn C = đoạn thứ 3; đã đo 962 câu đọc: whyOrig có marker số 350 + chữ 92, số đều trỏ đúng đoạn, chữ khớp vị trí 83/92 có nhãn "X." + 9 còn lại nhất quán theo vị trí, 0 phản ví dụ). */
+  var m = String(q.whyOrig || q.why || "").match(/Đoạn\s*(\d+|[A-H])(?::|\s|$)/);
+  if (m) { var pi = /^\d+$/.test(m[1]) ? (+m[1] - 1) : (m[1].charCodeAt(0) - 65); if (paras[pi]) return paras[pi]; }
   /* v175 S17: bai Doc ZH/TC/TP chi co 1 doan (khong ghi "Doan N" trong why) thi
      ca bai la doan chua dap an — tra ca bai lam doan goi y bac 2. */
   if (paras.length === 1) return paras[0];
@@ -16719,15 +16879,16 @@ function phBtnHTML(sym, useTc) {
   var ex = phExampleWord(sym, useTc);
   var cls = "", st = "";
   var cur = phNextSym();
-  if (phDone(sym)) { cls = "done"; st = " ✓ Đã xong"; }
-  else if (sym === cur) { cls = "cur"; st = " ▶ Đang học"; }
-  else if (!phOpenSym(sym)) { cls = "lock"; st = " 🔒 Chưa mở"; } /* v211: khoa tuan tu */
-  return '<button class="ph-btn ' + cls + '" data-s="' + esc(sym) + '">/' + esc(sym) + '/<br><span class="mut">' + esc(ex) + '</span><br><span class="mut">' + st + '</span></button>';
+  var key = useTc ? tcEnKey(sym) : sym; /* v286 R6: nut TC — khoa Anh cho state/khoa/data-s, ky hieu My chi de hien (sym co the la key TC hoac key Anh, tcEnKey tra dung ca hai) */
+  if (phDone(key)) { cls = "done"; st = " ✓ Đã xong"; }
+  else if (key === cur) { cls = "cur"; st = " ▶ Đang học"; }
+  else if (!phOpenSym(key)) { cls = "lock"; st = " 🔒 Chưa mở"; } /* v211: khoa tuan tu */
+  return '<button class="ph-btn ' + cls + '" data-s="' + esc(key) + '">/' + esc(useTc ? tcSym(sym) : sym) + '/<br><span class="mut">' + esc(ex) + '</span><br><span class="mut">' + st + '</span></button>'; /* v286 SYS-2: nút TC hiện ký hiệu Mỹ, data-s giữ khóa Anh */
 }
 /* Tách IPA thành từng âm bằng phép khớp dài nhất với bảng 44 âm (kỹ thuật của
    web cũ, dữ kiện là phiên âm của chính thẻ từ trong kho) — "từ chứa âm X"
    là chứa thật theo phiên âm đó, không đoán theo chữ viết. */
-var PH_TOK_ORDER = ["tʃ", "dʒ", "i:", "u:", "i", "u", "ɑ:", "ɔ:", "eɪ", "aɪ", "ɔɪ", "əʊ", "aʊ", "ɪə", "eə", "ʊə", "ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ɜ:", "ə", "p", "b", "t", "d", "k", "ɡ", "f", "v", "θ", "ð", "s", "z", "ʃ", "ʒ", "h", "m", "n", "ŋ", "l", "r", "w", "j"]; /* v168 (N12): +i, +u sau "u:" — "i:"/"u:" dung truoc nen tach dai van dung */
+var PH_TOK_ORDER = ["tʃ", "dʒ", "i:", "u:", "i", "u", "ɑ:", "ɑ", "ɔ:", "ɔɪ", "ɔ", "eɪ", "aɪ", "əʊ", "oʊ", "aʊ", "ɪə", "ɪr", "eə", "ɛr", "ʊə", "ʊr", "ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ɜ:", "ɝ", "ə", "ɚ", "p", "b", "t", "d", "k", "ɡ", "f", "v", "θ", "ð", "s", "z", "ʃ", "ʒ", "h", "m", "n", "ŋ", "l", "r", "w", "j"]; /* v286 SYS-2: +oʊ/ɪr/ɛr/ʊr/ɑ/ɔ/ɚ/ɝ (IPA Mỹ TC); dạng dài trước dạng ngắn cùng đầu (ɑ: trước ɑ, ɪr trước ɪ) */ /* v168 (N12): +i, +u sau "u:" — "i:"/"u:" dung truoc nen tach dai van dung */
 function phTokIpa(ipa) {
   var raw = String(ipa || "").replace(/[/.]/g, "").replace(/ː/g, ":");
   var toks = [], stressed = {};
@@ -16816,10 +16977,10 @@ function phPoolTc() {
   return PH_POOL_TC_CACHE;
 }
 function phExtraWordsTc(sym) {
-  var mainW = (typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[sym]) || "";
+  var mainW = (typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[tcSym(sym)]) || "";
   var seen = {}, out = [];
-  phPoolTc().singles.filter(function (c) { return c.toks.indexOf(sym) >= 0; })
-    .sort(function (a, b) { return phRankScore(sym, a, mainW) - phRankScore(sym, b, mainW); })
+  phPoolTc().singles.filter(function (c) { return c.toks.indexOf(tcSym(sym)) >= 0; })
+    .sort(function (a, b) { return phRankScore(tcSym(sym), a, mainW) - phRankScore(tcSym(sym), b, mainW); })
     .forEach(function (c) {
       var k = c.w.toLowerCase();
       if (k === mainW.toLowerCase() || seen[k]) return;
@@ -16829,15 +16990,15 @@ function phExtraWordsTc(sym) {
 }
 function phExtraPhrasesTc(sym) {
   var seen = {}, out = [];
-  phPoolTc().phrases.filter(function (c) { return c.toks.indexOf(sym) >= 0; })
+  phPoolTc().phrases.filter(function (c) { return c.toks.indexOf(tcSym(sym)) >= 0; })
     .forEach(function (c) { var k = c.w.toLowerCase(); if (!seen[k]) { seen[k] = true; out.push(c); } });
   return out.slice(0, 2);
 }
 function phExtraSentencesTc(sym) {
-  var mainW = (typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[sym]) || "";
+  var mainW = (typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[tcSym(sym)]) || "";
   var seen = {}, out = [];
-  phPoolTc().singles.filter(function (c) { return c.toks.indexOf(sym) >= 0 && c.ex; })
-    .sort(function (a, b) { return phRankScore(sym, a, mainW) - phRankScore(sym, b, mainW); })
+  phPoolTc().singles.filter(function (c) { return c.toks.indexOf(tcSym(sym)) >= 0 && c.ex; })
+    .sort(function (a, b) { return phRankScore(tcSym(sym), a, mainW) - phRankScore(tcSym(sym), b, mainW); })
     .forEach(function (c) {
       var k = c.w.toLowerCase();
       if (k === mainW.toLowerCase() || seen[k]) return;
@@ -16871,8 +17032,28 @@ function tcPhCard(w) {
   }
   return TC_PH_CARD_CACHE[String(w).toLowerCase()] || null;
 }
+/* v286 SYS-2: dịch ký hiệu âm Anh (RB_PH_WAVES / state.phDone / l.sym) sang
+   ký hiệu Mỹ cho đường TC — TC_PH_* và ipa TC_VOCAB đã đổi sang Mỹ, còn khóa
+   trạng thái + bảng 44 âm vẫn dùng ký hiệu Anh (EN là en-GB, không đổi).
+   Lũy thừa (idempotent): ký hiệu Mỹ đưa vào trả ra chính nó, để cả sym Anh
+   ("ɔ:") lẫn sym Mỹ ("ɔ", vd firstSymFromIpa trả về từ ipa Mỹ) đều dùng được.
+   ɒ và ɑ: cùng -> ɑ (LOT-PALM merger: hệ TC còn 43 âm riêng biệt). */
+var TC_SYM_MAP = { "ɒ": "ɑ", "əʊ": "oʊ", "ɪə": "ɪr", "eə": "ɛr", "ʊə": "ʊr", "ɜ:": "ɝ", "ɑ:": "ɑ", "ɔ:": "ɔ", "i:": "i", "u:": "u" };
+function tcSym(sym) { return TC_SYM_MAP[sym] || sym; }
+/* v286 R6 (SUA 07/12 v286): he TC chi con 43 am rieng biet (LOT-PALM merger:
+   ɒ va ɑ: gop thanh ɑ; i:/u:/ɔ:/ɜ: rut ngan; əʊ->oʊ; ɪə/eə/ʊə -> ɪr/ɛr/ʊr).
+   Ban do TC duyet 43 key TC (Object.keys(TC_PH_ALL_EXAMPLES)), khong duyet
+   phAllOrder() (44 nut EN) nua — neu khong nut ɑ: va ɒ cung hien vi du `spa`,
+   nut i: va i cung hien `even`. */
+function tcPhKeys() { var k = (typeof TC_PH_ALL_EXAMPLES !== "undefined") ? Object.keys(TC_PH_ALL_EXAMPLES) : []; return k.length ? k : phAllOrder(); }
+/* Khoa Anh tuong ung cua 1 key TC — nut TC hien ky hieu My nhung data-s GIU
+   khoa Anh (nhu phBtnHTML tu SYS-2) de bam nut van mo dung bai am (phEntry /
+   khoa tuan tu / phDone deu dung khoa Anh). 9 key My khong co trong he Anh:
+   i<-i:, ɑ<-ɑ: (giu ɑ:, bo ɒ), ɔ<-ɔ:, u<-u:, ɝ<-ɜ:, oʊ<-əʊ, ɪr<-ɪə, ɛr<-eə, ʊr<-ʊə. */
+var TC_EN_KEY = { "i": "i:", "ɑ": "ɑ:", "ɔ": "ɔ:", "u": "u:", "ɝ": "ɜ:", "oʊ": "əʊ", "ɪr": "ɪə", "ɛr": "eə", "ʊr": "ʊə" };
+function tcEnKey(usSym) { return TC_EN_KEY[usSym] || usSym; }
 function phExampleWord(sym, useTc) {
-  if (useTc && typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[sym]) return TC_PH_ALL_EXAMPLES[sym];
+  if (useTc && typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[tcSym(sym)]) return TC_PH_ALL_EXAMPLES[tcSym(sym)];
   return (typeof RB_PH_ALL_EXAMPLES !== "undefined" && RB_PH_ALL_EXAMPLES[sym]) || "";
 }
 function phExampleVi(sym, useTc) {
@@ -16880,7 +17061,7 @@ function phExampleVi(sym, useTc) {
   var p = phEntry(sym); return p ? (p.vi || "") : "";
 }
 function phMirrorExWord(sym) {
-  if (typeof MR !== "undefined" && MR && MR.tcPron && typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[sym]) return TC_PH_ALL_EXAMPLES[sym];
+  if (typeof MR !== "undefined" && MR && MR.tcPron && typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[tcSym(sym)]) return TC_PH_ALL_EXAMPLES[tcSym(sym)];
   return (typeof RB_PH_ALL_EXAMPLES !== "undefined" && RB_PH_ALL_EXAMPLES[sym]) || "";
 }
 
@@ -16890,11 +17071,20 @@ function phMapHTML(sym, useTc) {
   var cur = phNextSym();
   var wave = phWaveOf(cur || sym);
   var open = (typeof window !== "undefined" && window.innerWidth && window.innerWidth < 900) ? "" : " open";
-  var groups = [["quen", "Đợt 1 — âm quen", 1], ["lech", "Đợt 2 — âm hay lệch", 2], ["kho", "Đợt 3 — âm khó và âm cuối", 3]].map(function (tri) {
-    var note = RB_PH_DIFF_NOTES[tri[0]];
-    return '<h3>' + tri[1] + ' (' + RB_PH_WAVES[tri[2]].length + ' âm)</h3><p class="mut"><b>' + esc(note.t) + '</b></p><details class="guide-more"><summary><b>Xem ghi chú về nhóm âm</b></summary><p class="mut">' + esc(note.d) + '</p></details><div class="ph-table">' + RB_PH_WAVES[tri[2]].map(function (s) { return phBtnHTML(s, useTc); }).join("") + '</div>';
-  }).join("");
-  return '<section class="ph-map"><details id="phMap"' + open + '><summary>Bản đồ 44 âm — đang học Đợt ' + wave + ' · Đã thuộc ' + donePh + '/44 âm · bấm để ' + (open ? "thu gọn" : "mở đủ bản đồ") + '</summary>' + groups + '<details class="guide-more"><summary><b>Xem chú thích bản đồ 44 âm</b></summary><p class="mut">Âm đã thuộc có ✓, âm đang học nổi bật, âm chưa mở có 🔒. Xong âm trước mới mở âm sau — âm nào đã bỏ qua thì không chặn đường.</p>' + (function () { var cur = (typeof phNextSym === "function") ? phNextSym() : null; return cur ? '<p class="mut">Âm gợi ý học tiếp: /' + esc(cur) + '/.</p>' : '<p class="mut">Đã thuộc hết 44 âm — giỏi lắm!</p>'; })() + '</details></details></section>';
+  var groups, summary;
+  if (useTc) { /* v286 R6: ban do TC 43 nut — duyet 43 key TC, khong duyet 44 nut EN */
+    var tcKeys = tcPhKeys();
+    var tcDone = tcKeys.filter(function (k) { return phDone(tcEnKey(k)); }).length;
+    groups = '<h3>Bản đồ 43 âm — hệ Mỹ (TOEIC)</h3><p class="mut">Hệ âm Mỹ còn 43 âm riêng biệt (LOT–PALM merger: /ɒ/ và /ɑ:/ gộp thành /ɑ/; nguyên âm dài rút ngắn, /əʊ/ thành /oʊ/).</p><div class="ph-table">' + tcKeys.map(function (s) { return phBtnHTML(s, true); }).join("") + '</div>';
+    summary = 'Bản đồ 43 âm — Đã thuộc ' + tcDone + '/43 âm · bấm để ' + (open ? "thu gọn" : "mở đủ bản đồ");
+  } else {
+    groups = [["quen", "Đợt 1 — âm quen", 1], ["lech", "Đợt 2 — âm hay lệch", 2], ["kho", "Đợt 3 — âm khó và âm cuối", 3]].map(function (tri) {
+      var note = RB_PH_DIFF_NOTES[tri[0]];
+      return '<h3>' + tri[1] + ' (' + RB_PH_WAVES[tri[2]].length + ' âm)</h3><p class="mut"><b>' + esc(note.t) + '</b></p><details class="guide-more"><summary><b>Xem ghi chú về nhóm âm</b></summary><p class="mut">' + esc(note.d) + '</p></details><div class="ph-table">' + RB_PH_WAVES[tri[2]].map(function (s) { return phBtnHTML(s, useTc); }).join("") + '</div>';
+    }).join("");
+    summary = 'Bản đồ 44 âm — đang học Đợt ' + wave + ' · Đã thuộc ' + donePh + '/44 âm · bấm để ' + (open ? "thu gọn" : "mở đủ bản đồ");
+  }
+  return '<section class="ph-map"><details id="phMap"' + open + '><summary>' + summary + '</summary>' + groups + '<details class="guide-more"><summary><b>Xem chú thích bản đồ 44 âm</b></summary><p class="mut">Âm đã thuộc có ✓, âm đang học nổi bật, âm chưa mở có 🔒. Xong âm trước mới mở âm sau — âm nào đã bỏ qua thì không chặn đường.</p>' + (function (u) { var cur = (typeof phNextSym === "function") ? phNextSym() : null; return cur ? '<p class="mut">Âm gợi ý học tiếp: /' + esc(u ? tcSym(cur) : cur) + '/.</p>' : '<p class="mut">Đã thuộc hết 44 âm — giỏi lắm!</p>'; })(useTc) + '</details></details></section>';
 }
 var PH_STEP_NAMES = ["Xem + tập", "Nghe phân biệt", "Từ đơn", "Cụm từ", "Câu mẫu", "Thuộc"];
 function phStepGoal(sub, sym) {
@@ -17070,17 +17260,21 @@ function renderPron(app, l) {
   if (l.sound && !phTryOpenSound(l.sound)) { l.sound = null; l.sub = 0; } /* v211: chot chan — duong mo bai nao lot qua cong thi quay ve ban do + hien hop khoa */
   if (l.sound) { renderPronLesson(app, l); return; }
   var html = stepHeader(step, "Học theo thứ tự: xong âm trước mới mở âm sau. Âm đang học nổi bật, âm chưa mở có 🔒 — bấm vào sẽ thấy cần học âm nào trước.");
-  var donePh = phAllOrder().filter(function (s) { return phDone(s); }).length;
-  html += '<p><b>Đã học xong ' + donePh + ' trên 44 âm</b></p><div class="bar" style="margin-top:8px"><i style="width:' + Math.round(donePh / 44 * 100) + '%"></i></div>';
-  var phFirstUndone = phAllOrder().filter(function (s) { return !phDone(s); })[0];
-  html += '<div class="row" style="margin-top:10px"><button class="btn btn-primary" id="phStartNext">' + (phFirstUndone ? 'Bắt đầu với âm đầu tiên chưa học →' : 'Nghe lại từ đầu — 44 âm →') + '</button></div>';
+  var mapTotal = useTcMap ? tcPhKeys().length : 44; /* v286 R6: ban do TC 43 nut */
+  var donePh = useTcMap ? tcPhKeys().filter(function (k) { return phDone(tcEnKey(k)); }).length : phAllOrder().filter(function (s) { return phDone(s); }).length;
+  html += '<p><b>Đã học xong ' + donePh + ' trên ' + mapTotal + ' âm</b></p><div class="bar" style="margin-top:8px"><i style="width:' + Math.round(donePh / mapTotal * 100) + '%"></i></div>';
+  var phFirstUndone = useTcMap ? (function () { var tk = tcPhKeys().filter(function (k) { return !phDone(tcEnKey(k)); })[0]; return tk ? tcEnKey(tk) : null; })() : phAllOrder().filter(function (s) { return !phDone(s); })[0];
+  html += '<div class="row" style="margin-top:10px"><button class="btn btn-primary" id="phStartNext">' + (phFirstUndone ? 'Bắt đầu với âm đầu tiên chưa học →' : 'Nghe lại từ đầu — ' + mapTotal + ' âm →') + '</button></div>';
   html += '<div class="row"><button class="btn' + (phViewMode === "wave" ? " btn-soft" : "") + '" id="phViewWave">Xem theo đợt khó</button><button class="btn' + (phViewMode === "type" ? " btn-soft" : "") + '" id="phViewType">Xem theo loại âm</button></div>';
   var diagTrack = useTcMap ? "tc" : "en"; /* v238 W-B: the chan doan tren ban do 44 am theo track mo ban do */
   var diagPrev = (state.pronDiag || {})[diagTrack];
   var nDiagMap = (PRON_DIAG_SETS[diagTrack] || []).length;
   html += '<section class="card"><h3>🎯 Chẩn đoán phát âm đầu vào</h3><p class="mut">' + nDiagMap + ' mẫu đọc to — mỗi mẫu phủ một âm khó của người Việt. Đọc to từng mẫu, xem mình yếu âm nào, rồi học đúng âm đó. Không khóa bài nào.</p>' + (diagPrev ? '<p> Lần chẩn đoán gần nhất (' + esc(diagPrev.date || "") + '): âm nên học trước ' + (diagPrev.weak || []).map(function (s) { return "/" + esc(s.sym) + "/"; }).join(" ") + '</p>' : '') + '<p><button class="btn" id="phEntryBtn" style="font-size:20px;padding:12px 22px;background:#B45309;color:#fff">Làm chẩn đoán phát âm</button></p></section>';
   html += pronWeakHTML(useTcMap ? "tc" : "en", true); /* v170 V1: man nay da co nut chan doan rieng o tren — an nut trung trong the Am yeu; v237 W-B: đường TC hiện thẻ Âm yếu TC */
-  if (phViewMode === "type") {
+  if (useTcMap) { /* v286 R6: ban do TC duyet 43 key TC (khong chia dot EN) */
+    html += '<p class="mut">Một bảng duy nhất 43 âm hệ Mỹ (TOEIC): /ɒ/ và /ɑ:/ gộp thành /ɑ/, nguyên âm dài rút ngắn — mỗi âm một từ ví dụ TOEIC riêng.</p>';
+    html += '<h3>Bản đồ 43 âm — hệ Mỹ (TOEIC)</h3><div class="ph-table" id="phTable">' + tcPhKeys().map(function (s) { return phBtnHTML(s, true); }).join("") + '</div>';
+  } else if (phViewMode === "type") {
     html += '<p class="mut">Bản đồ 44 âm theo 3 khu: nguyên âm đơn là các âm ngắn gọn rung từ cổ họng, nguyên âm đôi là âm trượt từ âm này sang âm khác, phụ âm được tạo khi môi, răng và lưỡi chặn luồng hơi.</p>';
     RB_PH_TYPE_GROUPS.forEach(function (g) {
       html += '<h3>' + esc(g.t) + '</h3><p class="mut">' + esc(g.d) + '.</p><div class="ph-table" id="phTable">' + g.list.map(function (s) { return phBtnHTML(s, useTcMap); }).join("") + '</div>';
@@ -17109,7 +17303,7 @@ function renderPron(app, l) {
   var vw = $("#phViewWave"); if (vw) vw.onclick = function () { phViewMode = "wave"; render(); };
   var vt = $("#phViewType"); if (vt) vt.onclick = function () { phViewMode = "type"; render(); };
   var peb = $("#phEntryBtn"); if (peb) peb.onclick = function () { openLesson({ type: "pronEntry", track: diagTrack }); }; /* v238 W-B: mo chan doan dung track cua ban do (tc/en) */
-  var psn = $("#phStartNext"); if (psn) psn.onclick = function () { var s0 = phAllOrder().filter(function (s) { return !phDone(s); })[0] || phAllOrder()[0]; if (phTryOpenSound(s0)) { var l2 = { type: "pron", step: stepById("pron1"), sound: s0, sub: 0 }; if (l.tcStep) l2.tcStep = l.tcStep; if (l.tcPron) l2.tcPron = true; openLesson(l2); } }; /* v237 W-B: giữ cờ TC khi bấm "Bắt đầu với âm đầu tiên chưa học" */
+  var psn = $("#phStartNext"); if (psn) psn.onclick = function () { var s0; if (useTcMap) { var tk0 = tcPhKeys().filter(function (k) { return !phDone(tcEnKey(k)); })[0]; s0 = tk0 ? tcEnKey(tk0) : tcEnKey(tcPhKeys()[0]); } else s0 = phAllOrder().filter(function (s) { return !phDone(s); })[0] || phAllOrder()[0]; if (phTryOpenSound(s0)) { var l2 = { type: "pron", step: stepById("pron1"), sound: s0, sub: 0 }; if (l.tcStep) l2.tcStep = l.tcStep; if (l.tcPron) l2.tcPron = true; openLesson(l2); } }; /* v237 W-B: giữ cờ TC khi bấm "Bắt đầu với âm đầu tiên chưa học" */
   var pag = $("#phAdvGo"); if (pag) pag.onclick = function () { var d = $("#phAdvWorkshop"); if (d) { d.open = true; if (d.scrollIntoView) d.scrollIntoView(); } };
   pronWeakWire(app, useTcMap ? "tc" : "en"); pronDiagWireEntry(app); /* v119b */
   $$("#phTable .ph-btn").forEach(function (b) {
@@ -17176,16 +17370,16 @@ function phShadowQuizQsTc(sym) {
   var qs = [];
   var viOpts = uniq(pool.map(function (x) { return phExampleVi(x.s, true); })).filter(function (v) { return v && v.toLowerCase() !== (tcVi || "").toLowerCase(); }).slice(0, 3);
   var o1 = rot([tcVi].concat(viOpts), idx);
-  qs.push({ q: "Từ ví dụ '" + tcW + "' trong video vừa xem có nghĩa là gì?", o: o1, a: o1.indexOf(tcVi), why: "'" + tcW + "' nghĩa là '" + tcVi + "'. Đây là từ ví dụ cho âm /" + sym + "/ trong video vừa xem." });
-  var pair = TC_PH_PAIRS[sym];
+  qs.push({ q: "Từ ví dụ '" + tcW + "' trong video vừa xem có nghĩa là gì?", o: o1, a: o1.indexOf(tcVi), why: "'" + tcW + "' nghĩa là '" + tcVi + "'. Đây là từ ví dụ cho âm /" + tcSym(sym) + "/ trong video vừa xem." });
+  var pair = TC_PH_PAIRS[tcSym(sym)];
   var wOpts = [tcW];
   if (pair && pair.b && pair.b !== tcW) wOpts.push(pair.b);
   pool.forEach(function (x) { var w2 = phExampleWord(x.s, true); if (wOpts.length < 4 && wOpts.indexOf(w2) < 0) wOpts.push(w2); });
   var o2 = rot(wOpts, idx + 1);
-  qs.push({ q: "Từ nào sau đây chứa âm /" + sym + "/ — âm trong video vừa xem?", o: o2, a: o2.indexOf(tcW), why: "'" + tcW + "' chứa âm /" + sym + "/." + (pair && pair.b ? " Đừng nhầm với '" + pair.b + "' — từ đó chứa âm khác, hay nhầm với âm này." : "") });
-  var phr = TC_PH_PHRASES[sym] || { ph: tcW, vi: tcVi };
+  qs.push({ q: "Từ nào sau đây chứa âm /" + tcSym(sym) + "/ — âm trong video vừa xem?", o: o2, a: o2.indexOf(tcW), why: "'" + tcW + "' chứa âm /" + tcSym(sym) + "/." + (pair && pair.b ? " Đừng nhầm với '" + pair.b + "' — từ đó chứa âm khác, hay nhầm với âm này." : "") });
+  var phr = TC_PH_PHRASES[tcSym(sym)] || { ph: tcW, vi: tcVi };
   var phOpts = [phr.ph];
-  pool.forEach(function (x) { var cp = TC_PH_PHRASES[x.s]; if (cp && phOpts.length < 4 && phOpts.map(function (s) { return s.toLowerCase(); }).indexOf(cp.ph.toLowerCase()) < 0 && cp.ph.toLowerCase() !== phr.ph.toLowerCase()) phOpts.push(cp.ph); });
+  pool.forEach(function (x) { var cp = TC_PH_PHRASES[tcSym(x.s)]; if (cp && phOpts.length < 4 && phOpts.map(function (s) { return s.toLowerCase(); }).indexOf(cp.ph.toLowerCase()) < 0 && cp.ph.toLowerCase() !== phr.ph.toLowerCase()) phOpts.push(cp.ph); });
   var o3 = rot(phOpts, idx + 2);
   qs.push({ q: "Cụm nào sau đây dùng từ ví dụ '" + tcW + "'?", o: o3, a: o3.indexOf(phr.ph), why: "Cụm trong bài là '" + phr.ph + "' — nghĩa: " + phr.vi + "." });
   var senMain = p.tcSen || p.sen, senMainVi = p.tcSenVi || p.senVi;
@@ -17227,26 +17421,27 @@ function renderPronLesson(app, l) {
   var p = phEntry(sym);
   if (!p) { toast("Âm này chưa có bài học."); l.sound = null; render(); return; }
   var useTc = pronUseTc(l); /* v237 W-B: đường TC dùng ví dụ TOEIC riêng */
+  var dispSym = useTc ? tcSym(sym) : sym; /* v286 SYS-2: hiển thị ký hiệu Mỹ ở đường TC; sym gốc giữ khóa Anh */
   var exW = useTc ? phExampleWord(sym, true) : p.w;
   var exVi = useTc ? phExampleVi(sym, true) : p.vi;
   var senMain = (useTc && p.tcSen) ? p.tcSen : p.sen;
   var senMainVi = (useTc && p.tcSen) ? p.tcSenVi : p.senVi;
   var sub = l.sub || 0;
   var segUrl = p.vid ? ("https://www.youtube-nocookie.com/embed/" + p.vid + "?rel=0") : "";
-  var phVidCap = p.vid ? ("Video này chỉ dạy đúng âm /" + sym + "/ — " + (p.vch || "video dạy phát âm") + " dạy bằng tiếng Việt, thấy rõ miệng. Xem rồi nghe từ ví dụ bên dưới.") : "";
-  var html = stepHeader(step, "Âm /" + sym + "/ — Đợt " + phWaveOf(sym));
+  var phVidCap = p.vid ? ("Video này chỉ dạy đúng âm /" + dispSym + "/ — " + (p.vch || "video dạy phát âm") + " dạy bằng tiếng Việt, thấy rõ miệng. Xem rồi nghe từ ví dụ bên dưới.") : "";
+  var html = stepHeader(step, "Âm /" + dispSym + "/ — Đợt " + phWaveOf(sym));
   var order44 = phAllOrder(), idx44 = order44.indexOf(sym), done44 = order44.filter(function (s) { return phDone(s); }).length;
   var prev44 = idx44 > 0 ? order44[idx44 - 1] : null, next44 = idx44 < order44.length - 1 ? order44[idx44 + 1] : null;
   html += phMapHTML(sym, useTc);
-  html += '<div class="qblock"><h2 style="text-align:center;font-size:52px;margin:4px 0">/' + esc(sym) + '/</h2>'
+  html += '<div class="qblock"><h2 style="text-align:center;font-size:52px;margin:4px 0">/' + esc(dispSym) + '/</h2>'
     + '<p style="text-align:center;font-size:26px"><b>' + esc(exW) + '</b> <span class="mut">— ' + esc(exVi) + '</span></p>'
     + '<p class="mut" style="text-align:center">Âm ' + (idx44 + 1) + ' trên 44 âm · Đã học xong ' + done44 + '/44 âm</p>'
     + '<div class="row" style="justify-content:center">'
-    + (prev44 ? '<button class="btn" id="phPrevSound">← Âm trước /' + esc(prev44) + '/</button>' : "")
-    + (next44 ? '<button class="btn" id="phNextSound">Âm sau /' + esc(next44) + '/ →</button>' : "")
+    + (prev44 ? '<button class="btn" id="phPrevSound">← Âm trước /' + esc(useTc ? tcSym(prev44) : prev44) + '/</button>' : "")
+    + (next44 ? '<button class="btn" id="phNextSound">Âm sau /' + esc(useTc ? tcSym(next44) : next44) + '/ →</button>' : "")
     + '</div>'
     + '<div class="row" id="phSteps">' + PH_STEP_NAMES.map(function (nm, i) { return '<button class="chip' + (i === sub ? ' cur' : '') + '" data-phstep="' + i + '"' + (i > sub ? ' style="opacity:.55"' : '') + '>Bước ' + (i + 1) + ' — ' + nm + (i < sub ? ' ✓' : '') + '</button>'; }).join("") + '</div>'
-    + '<p><b>Bước ' + (sub + 1) + ' — ' + PH_STEP_NAMES[sub] + ':</b> ' + esc(phStepGoal(sub, sym)) + '</p>';
+    + '<p><b>Bước ' + (sub + 1) + ' — ' + PH_STEP_NAMES[sub] + ':</b> ' + esc(phStepGoal(sub, dispSym)) + '</p>';
   if (sub === 0) {
     html += '<iframe src="' + segUrl + '" id="phSegFrame" allowfullscreen></iframe><p class="mut">' + esc(phVidCap) + '</p>'
       + phDetailHTML(p, useTc)
@@ -17254,30 +17449,30 @@ function renderPronLesson(app, l) {
       + '<div id="phShadowQuiz">' + phShadowQuizHTML(l, sym, useTc) + '</div>'
       + mrLibSectionHTML();
   } else if (sub === 1) {
-    var pair = useTc ? TC_PH_PAIRS[sym] : RB_PH_PAIRS[sym];
+    var pair = useTc ? TC_PH_PAIRS[tcSym(sym)] : RB_PH_PAIRS[sym];
     var pairWhy = useTc ? null : RB_PH_PAIR_REASONS[sym];
-    html += '<p class="mut">Nghe cả 2 từ, rồi chọn từ chứa âm /' + esc(sym) + '/.</p>'
+    html += '<p class="mut">Nghe cả 2 từ, rồi chọn từ chứa âm /' + esc(dispSym) + '/.</p>'
       + (pairWhy ? '<details class="guide-more"><summary><b>Xem lý do cặp âm dễ nhầm</b></summary><p class="mut">' + esc(pairWhy) + '</p></details>' : '')
       + '<div class="row"><button class="btn" id="diffHear1">🔊 Nghe từ 1</button><button class="btn" id="diffHear2">🔊 Nghe từ 2</button></div>'
       + '<div class="row"><button class="btn btn-primary" id="diffReveal"' + (l.diffHeard1 && l.diffHeard2 ? "" : " disabled") + '>Hiện lựa chọn</button></div>'
       + '<div id="diffChoices"></div><div class="why" id="diffWhy"></div>'
-      + (l.diffOk ? '<p><b>Đúng rồi! Từ chứa âm /' + esc(sym) + '/ là “' + esc(pair.a) + '”.</b>' + (pairWhy ? ' ' + esc(pairWhy) : '') + '</p>' : '');
+      + (l.diffOk ? '<p><b>Đúng rồi! Từ chứa âm /' + esc(dispSym) + '/ là “' + esc(pair.a) + '”.</b>' + (pairWhy ? ' ' + esc(pairWhy) : '') + '</p>' : '');
   } else if (sub === 2) {
     var extraW = useTc ? phExtraWordsTc(sym) : phExtraWords(sym);
     l.__t1texts = { w: { text: exW, ref: exW, persist: "word" } };
     extraW.forEach(function (wd, i) { l.__t1texts["exw" + i] = { text: wd.w, ref: wd.w }; });
     html += '<p class="mut">Nghe mẫu rồi đọc to — máy nghe ra đúng từ là được. Chỉ cần mic, không cần camera.</p><p style="font-size:30px"><b>' + esc(exW) + '</b> <span class="mut">— ' + esc(exVi) + '</span></p>'
       + pronP3BlockHTML(l, "w", exW, exVi, "en", true, { sym: sym, word: exW, useTc: useTc }) /* v240: verdict "Dễ nhầm" hiện lại ở kết quả đọc từ đơn (khung P3 thay #phPracticeResult đã gỡ ở v122) */
-      + (extraW.length ? '<p class="mut">Thêm từ chứa âm /' + esc(sym) + '/:</p>' + extraW.map(function (wd, i) { return pronT1BlockHTML(l, "exw" + i, wd.w, (wd.vi || "") + (wd.ipa ? " " + wd.ipa : "")); }).join("") : '<p class="mut">Kho cũ không còn từ nào khác chứa âm này.</p>');
+      + (extraW.length ? '<p class="mut">Thêm từ chứa âm /' + esc(dispSym) + '/:</p>' + extraW.map(function (wd, i) { return pronT1BlockHTML(l, "exw" + i, wd.w, (wd.vi || "") + (wd.ipa ? " " + wd.ipa : "")); }).join("") : '<p class="mut">Kho cũ không còn từ nào khác chứa âm này.</p>');
   } else if (sub === 3) {
-    var phr = useTc ? (TC_PH_PHRASES[sym] || { ph: exW, vi: exVi }) : (RB_PH_PHRASES[sym] || { ph: p.w, vi: p.vi });
+    var phr = useTc ? (TC_PH_PHRASES[tcSym(sym)] || { ph: exW, vi: exVi }) : (RB_PH_PHRASES[sym] || { ph: p.w, vi: p.vi });
     var extraP = useTc ? phExtraPhrasesTc(sym) : phExtraPhrases(sym);
     l.__t1texts = { phr: { text: phr.ph, ref: phr.ph, persist: "phr" } };
     extraP.forEach(function (cp, i) { l.__t1texts["exp" + i] = { text: cp.w, ref: cp.w }; });
     html += '<p class="mut">Đọc từ trong một cụm ngắn, không đọc rời rạc từng từ. Nghe mẫu rồi đọc to — máy nghe ra đúng cụm là được.</p><p style="font-size:26px"><b>' + esc(phr.ph) + '</b></p><p class="mut">' + esc(phr.vi) + '</p>'
       + pronP3BlockHTML(l, "phr", phr.ph, phr.vi, "en", false)
       + '<div class="row"><button class="btn" id="phMirrorOpen">🪞 Soi gương</button></div>' + phMirrorBoxHTML()
-      + (extraP.length ? '<p class="mut">Thêm cụm trong kho cũ chứa âm /' + esc(sym) + '/:</p>' + extraP.map(function (cp, i) { return pronT1BlockHTML(l, "exp" + i, cp.w, cp.vi || ""); }).join("") : '');
+      + (extraP.length ? '<p class="mut">Thêm cụm trong kho cũ chứa âm /' + esc(dispSym) + '/:</p>' + extraP.map(function (cp, i) { return pronT1BlockHTML(l, "exp" + i, cp.w, cp.vi || ""); }).join("") : '');
   } else if (sub === 4) {
     var extraS = useTc ? phExtraSentencesTc(sym) : phExtraSentences(sym);
     l.__t1texts = { sen: { text: senMain, ref: senMain, persist: "sen" } };
@@ -17331,7 +17526,7 @@ function renderPronLesson(app, l) {
   var pv = $("#phPrev"); if (pv) pv.onclick = function () { l.sub = sub - 1; render(); };
   var nx = $("#phNext"); if (nx) nx.onclick = function () { l.sub = sub + 1; render(); };
   /* Bước 6 — Phân biệt: nghe trước, chọn sau; sai vào Sổ lỗi sai, chọn lại tới khi đúng. */
-  var pair = useTc ? TC_PH_PAIRS[sym] : RB_PH_PAIRS[sym];
+  var pair = useTc ? TC_PH_PAIRS[tcSym(sym)] : RB_PH_PAIRS[sym];
   var pairWhy = useTc ? null : RB_PH_PAIR_REASONS[sym];
   var wireDiffChoices = function () {
     $$("#diffChoices .diff-opt").forEach(function (b) {
@@ -17797,7 +17992,7 @@ function mirrorStop() {
    tong >= 50 (khong co thi lay mau dinh cao nhat); resample thanh 8 diem deu;
    tong = round(0.5*trung binh ca qua trinh + 0.3*khung hinh tot nhat + 0.2*luc mo mieng). */
 var MR_PROC_REST = { o: 0, r: 0, s: 0.2 };
-var MR_PROC_START = { "eɪ": "e", "aɪ": "ɑ:", "ɔɪ": "ɔ:", "əʊ": "ə", "aʊ": "ɑ:", "ɪə": "ɪ", "eə": "e", "ʊə": "ʊ" };
+var MR_PROC_START = { "eɪ": "e", "aɪ": "ɑ:", "ɔɪ": "ɔ:", "əʊ": "ə", "oʊ": "ə", "aʊ": "ɑ:", "ɪə": "ɪ", "ɪr": "ɪ", "eə": "e", "ɛr": "e", "ʊə": "ʊ", "ʊr": "ʊ" }; /* v286 SYS-2: +oʊ/ɪr/ɛr/ʊr (điểm bắt đầu glide kiểu Mỹ) */
 function mrScorePoint(obs, tgt) {
   var keys = ["o", "r", "s"], sum = 0, n = 0;
   keys.forEach(function (k) {
@@ -19605,7 +19800,7 @@ function renderChapterTest(app, l) {
   if (!doneBefore && !chapterTestOpen(band)) {
     var steps = rbGateSteps(band);
     var dc = steps.filter(function (st) { return rbStepDone(st); }).length;
-    gateHint = "Hiện xong: " + dc + "/" + steps.length + " bước. Cần: " + Math.ceil(steps.length * 0.8) + " bước là đủ 80%. Bài kiểm tra cuối chương mở khi bạn học xong 80% số bước của chương đó. Chưa đủ vẫn làm được — cứ làm thử để biết mình đang ở đâu, rồi quay lại học nốt các bước còn lại.";
+    gateHint = "Hiện xong: " + dc + "/" + steps.length + " bước. Cần: " + Math.ceil(steps.length * 0.8) + " bước là đủ 80%. Bài kiểm tra mở luôn — nên làm khi đã xong 80% số bước (" + Math.ceil(steps.length * 0.8) + "/" + steps.length + ") để kết quả phản ánh đúng trình độ.";
   }
   if (!l.built) {
     var parts = chapterTestQuestions(band);
@@ -20102,9 +20297,9 @@ function refreshGoalStrips() {
    ap EN/TC; ZH/TP dung luat rieng cua he chu. Che do nghiem ngat chi mo o bai
    co transcript that da kiem chung (130 bai kho + 3 video phu de that + tc-e5: 5 cau khop mo ta video cua kenh). */
 var U9_FILLERS = {
-  en: ["oh", "wow", "uhm", "uh", "um", "hmm", "ah", "yeah", "er"],
+  en: ["oh", "wow", "uhm", "uh", "um", "hmm", "ah", "yeah", "er", "well"],
   zh: ["啊", "呃", "嗯", "哦", "哎"],
-  tc: ["oh", "wow", "uhm", "uh", "um", "hmm", "ah", "yeah", "er"],
+  tc: ["oh", "wow", "uhm", "uh", "um", "hmm", "ah", "yeah", "er", "well"],
   tp: ["어", "음", "아", "에"]
 };
 var U9_WEAK_EN = ["the", "a", "an", "to", "of", "in", "on", "at", "for", "with", "from", "and", "but", "or", "so", "is", "are", "was", "were", "be", "been", "have", "has", "had", "will", "would", "can", "could", "should", "it", "its", "this", "that", "these", "those", "there", "here", "when", "where", "which", "who", "what", "how", "not", "as", "by", "he", "she", "they", "we", "you", "i", "me", "him", "her", "them", "his", "their", "my", "your", "our", "do", "does", "did", "am"];
@@ -20355,6 +20550,7 @@ function renderDictation(app, l) {
   }
   if (l.u9phase) { renderU9QuizPhase(app, l, item, total); return; } /* v186 U9: kiem tra hieu sau chep */
   var si = l.si || 0;
+  if (si < 0) si = 0; if (si >= total) si = total - 1; l.si = si; /* v286-4bD: si ngoai khoang (vd -1 khi cau lookup khong con trong transcript) khong duoc de sent=undefined ghi "Nghe chep: undefined" vao So loi sai */
   var sent = l.sents[si];
   if (!l.typed) l.typed = {};
   if (!l.retrying) l.retrying = {};
@@ -20435,7 +20631,7 @@ function renderDictation(app, l) {
 /* ---------- DOT VIDEO 03/11/2026: khoi video moi + co che 4 dang bai tu cau phu de ---------- */
 function videoNewList(track) {
   var reg = (typeof VIDEO_NEW !== "undefined") ? VIDEO_NEW : [];
-  return reg.filter(function (v) { return v.track === track; });
+  return reg.filter(function (v) { return v.track === track && !v.dead; });
 }
 function videoFormatStatusHTML(v) {
   /* v117 P2: video day chua co phu de that thi chi xem — ghi ro trang thai
@@ -20532,20 +20728,20 @@ function videoVOAReadItem() {
     phrases: [
       { en: "news", vi: "tin tức" },
       { en: "break the news", vi: "báo tin (thường là tin buồn)" },
-      { en: "raise", vi: "sự tăng lương" },
-      { en: "mad", vi: "giận" }
+      { en: "budget cuts", vi: "cắt giảm ngân sách" },
+      { en: "travel guidebook", vi: "sách hướng dẫn du lịch" }
     ],
     questions: [
-      { type: "MC", q: "Ai được tăng lương trong video?", options: ["Chỉ Anna", "Chỉ Andrew", "Cả Anna và Andrew", "Không ai cả"], a: 2, why: "Anna nói: We got a raise! — cả hai đều được tăng lương." },
-      { type: "MC", q: "Theo lời Anna lúc đầu, ai được tăng lương nhiều hơn?", options: ["Anna", "Andrew", "Vợ của Andrew", "Bằng nhau"], a: 1, why: "Anna nói: And you got a bigger raise than I did! — lúc đầu Anna nói Andrew được tăng nhiều hơn." },
-      { type: "MC", q: "Vì sao Andrew không muốn báo tin cho vợ mình?", options: ["Vì anh quên mất", "Vì vợ anh không được tăng lương nên sẽ giận", "Vì anh không thích vợ mình", "Vì vợ anh đang ngủ"], a: 1, why: "Andrew nói: I don't want to break the news to my wife. She'll be mad that she didn't get one." },
-      { type: "MC", q: "Ai sẽ báo tin thay cho Andrew?", options: ["Vợ của Andrew", "Anna", "Sếp của họ", "Không ai"], a: 1, why: "Anna nói: Don't worry. I will tell her." },
-      { type: "MC", q: "Cụm từ \"break the news\" nghĩa là gì?", options: ["Báo tin buồn cho ai đó, hay chia sẻ tin có thể khó nghe", "Đọc báo buổi sáng", "Làm vỡ một cái gì đó", "Chúc mừng ai đó"], a: 0, why: "Anna giải thích: The phrase \"break the news\" means \"to tell someone bad news – or to share news that might be difficult to hear.\"" }
+      { type: "MC", q: "Andrew đã chuẩn bị gì cho chuyến công tác Brazil?", options: ["Áo, kính râm và sách hướng dẫn du lịch", "Vé máy bay và hộ chiếu", "Máy ảnh và ba lô", "Không chuẩn bị gì"], a: 0, why: "Andrew nói: I just bought a new travel shirt, travel sunglasses and this travel guidebook." },
+      { type: "MC", q: "Đồng nghiệp báo tin gì cho Andrew?", options: ["Andrew được tăng lương", "Andrew không được đi công tác vì cắt giảm ngân sách", "Chuyến đi bị hoãn sang tháng sau", "Andrew được đi cùng sếp"], a: 1, why: "Cô ấy nói: Andrew, I hate to break the news, but you're not traveling. But, budget cuts." },
+      { type: "MC", q: "Vì sao chỉ một người được đi công tác?", options: ["Vì không đủ tiền cho cả hai người", "Vì Andrew không có hộ chiếu", "Vì chuyến bay hết chỗ", "Vì Andrew bị ốm"], a: 0, why: "Cô ấy nói: There's not enough money for two." },
+      { type: "MC", q: "Đồng nghiệp muốn mượn Andrew thứ gì?", options: ["Cuốn sách hướng dẫn du lịch", "Chiếc áo mới", "Kính râm", "Tiền đi du lịch"], a: 0, why: "Cô ấy hỏi: But can I borrow that travel book?" },
+      { type: "MC", q: "Cụm từ \"break the news\" nghĩa là gì?", options: ["Báo tin buồn cho ai đó, tin sẽ làm họ buồn hoặc thất vọng", "Đọc báo buổi sáng", "Làm vỡ một cái gì đó", "Chúc mừng ai đó"], a: 0, why: "Người dẫn nói: To break the news means to tell someone bad news, something that will make them upset or sad." }
     ] };
 }
 function videoVOASpeakItem() {
   var lines = videoVOALines();
-  var who = ["Lời dẫn", "Lời dẫn", "Lời dẫn", "Anna", "Andrew", "Anna", "Andrew", "Anna", "Andrew", "Anna", "Andrew", "Anna"];
+  var who = ["Lời dẫn", "Lời dẫn", "Lời dẫn", "Andrew", "Andrew", "Đồng nghiệp", "Đồng nghiệp", "Đồng nghiệp", "Đồng nghiệp", "Lời dẫn", "Lời dẫn"]; /* v286: 11 cau that - nu dong nghiep khong co ten trong video */
   return { topic: "VOA: Break the News — English in a Minute", part: "Shadowing", band: "", lines: lines.map(function (x, i) { return { who: who[i] || "Lời dẫn", en: x.en, vi: x.vi }; }) }; /* v122b: nhu videoSampleSpeakItem — bai Shadowing phai hien nhan Shadowing */
 }
 function videoVOAEnsure() {
@@ -22615,7 +22811,7 @@ function renderSkillRoleplay(app, l) {
     app.innerHTML = skillHead("Nhập vai — " + r.title, "") + finishSummaryHTML("Bạn đã luyện xong tình huống này!", '<p>Thời gian luyện: ' + elapsedText() + '. Hãy luyện lại với vai khác hoặc chọn tình huống khác trong Luyện tập → Nói.</p>', "", { starsKey: "roleplay:" + l.idx, appeal: "roleplay:" + l.idx });
     wireBack();
     var ns = $("#btnNextStep"); if (ns) { ns.textContent = "Về Luyện tập"; ns.onclick = function () { backFromLesson(); }; }
-    $("#btnRedo").onclick = function () { l.done = false; lessonStart = Date.now(); render(); };
+    $("#btnRedo").onclick = function () { l.done = false; l.rpSpoken = {}; lessonStart = Date.now(); render(); };
     return;
   }
   if (!l.theoryDone) {
@@ -22625,16 +22821,23 @@ function renderSkillRoleplay(app, l) {
     $("#rpTheoryGo").onclick = function () { l.theoryDone = true; render(); };
     return;
   }
+  if (!l.rpSpoken) l.rpSpoken = {};
   var turns = r.turns.map(function (t, i) {
     if (t.from === "partner") return '<p><b>' + esc(r.partner) + ':</b> ' + esc(t.text) + ' <button class="btn" data-rpspeak="' + i + '">🔊</button></p>';
-    return '<p><b>Lượt của bạn:</b> ' + esc(t.prompt) + '</p>';
+    if (l.rpSpoken[i]) return '<p><b>Lượt của bạn:</b> ' + esc(t.prompt) + ' <span class="mut">✓ Đã nói xong</span></p>'
+      + '<p class="mut">Câu mẫu: <b>' + esc(t.expect || "") + '</b> <button class="btn" data-rpexpect="' + i + '">🔊</button>'
+      + (t.hint ? '<br>Gợi ý: ' + esc(t.hint) : '')
+      + (t.tip ? '<br>Mẹo: ' + esc(t.tip) : '') + '</p>';
+    return '<p><b>Lượt của bạn:</b> ' + esc(t.prompt) + ' <button class="btn" data-rpspoke="' + i + '">Đã nói xong lượt này — xem câu mẫu</button></p>';
   }).join("");
   app.innerHTML = skillHead("Nhập vai — " + r.title, r.setting) + phaseBarHTML(2) + '<div class="qblock"><p><b>Mục tiêu:</b> ' + esc(r.goal) + '</p>' + turns
     + '<p><b>Cụm câu dùng được:</b> ' + r.chunks.map(function (ch) { return esc(ch); }).join(" · ") + '</p>'
-    + '<p class="mut">Nói thành tiếng theo lượt của bạn, dùng cụm câu gợi ý. Tình huống này không chấm điểm — luyện nói tự do.</p>'
+    + '<p class="mut">Nói thành tiếng theo lượt của bạn, rồi bấm "Đã nói xong lượt này" để xem câu mẫu đối chiếu. Tình huống này không chấm điểm — luyện nói tự do.</p>'
     + '<button class="btn btn-primary" id="rpDone">Đã luyện xong</button></div>';
   wireBack();
   $$("[data-rpspeak]").forEach(function (b) { b.onclick = function () { speak(r.turns[+b.dataset.rpspeak].text); }; });
+  $$("[data-rpexpect]").forEach(function (b) { b.onclick = function () { speak(r.turns[+b.dataset.rpexpect].expect); }; });
+  $$("[data-rpspoke]").forEach(function (b) { b.onclick = function () { l.rpSpoken[+b.dataset.rpspoke] = true; render(); }; });
   $("#rpDone").onclick = function () {
     var was = !!(state.skillDone && state.skillDone["roleplay:" + l.idx]);
     if (!state.skillDone) state.skillDone = {};
@@ -27874,8 +28077,8 @@ function zhSystemEHTML() {
   var rows = ZH_STAGES.map(function (st) { return '<tr><td>Chặng ' + st.stage + '</td><td>' + st.oldCum + '</td><td>' + st.eCum + '</td></tr>'; }).join("");
   return '<details class="card" id="zhSystemE"><summary><b>Lớp bổ sung HSK 3.0 — hệ E </b></summary>'
     + '<p class="mut">Nền tảng web theo Giáo trình chuẩn HSK (hệ 6 cấp cũ). Bảng dưới đối chiếu số từ tích lũy. Đề thật sẽ chuyển sang HSK 3.0 từ 13/12/2026 (đề cương thi 2025); lớp bổ sung này chỉ đối chiếu từ vựng theo khung mới, chưa phải đề thi HSK 3.0.</p>'
-    + '<table><tr><th>Chặng</th><th>Sách cũ (tích lũy)</th><th>Hệ E (tích lũy)</th></tr>' + rows + '<tr><td>Chặng 7–9 (hệ E)</td><td>— (ngoài bộ 6 cấp)</td><td>≈11.000 (đề cương thi 2025; chuẩn GF0025-2021: 11.092 từ)</td></tr></table>'
-    + '<p class="mut">Từ mới từng cấp (sách cũ): 150/150/300/600/1.300/2.500; tích lũy: 150/300/600/1.200/2.500/5.000. Hệ E (HSK 3.0 Cấp 1–6): 5.400 từ tích lũy theo đề cương thi 2025.</p></details>'; /* v285-016 (S7/D6): nhan HSK 3.0 Cap 1-6 (5.400 tu — de cuong thi 2025, da doi chieu 06/12/2026; so 5.362 khong co nguon, KHONG ghi) + Cap 7-9 ≈11.000 (GF0025-2021: 11.092 tu); v285-047 (ZH-S6): them day so tu moi tung cap de phan biet voi tich luy */
+    + '<table><tr><th>Chặng</th><th>Sách cũ (tích lũy)</th><th>Hệ E (tích lũy)</th></tr>' + rows + '<tr><td>Chặng 7–9 (hệ E)</td><td>— (ngoài bộ 6 cấp)</td><td>+5.600 từ (đề cương thi 11/2025; lũy kế 11.000) / +5.636 từ (GF0025-2021; lũy kế 11.092)</td></tr></table>'
+    + '<p class="mut">Từ mới từng cấp (sách cũ): 150/150/300/600/1.300/2.500; tích lũy: 150/300/600/1.200/2.500/5.000. Hệ E (HSK 3.0 Cấp 1–6): 5.400 từ tích lũy theo đề cương thi 2025.</p></details>'; /* v285-016 (S7/D6): nhan HSK 3.0 Cap 1-6 (5.400 tu — de cuong thi 2025, da doi chieu 06/12/2026; so 5.362 khong co nguon, KHONG ghi) + Cap 7-9 +5.600/+5.636 (luy ke 11.000/11.092); v285-047 (ZH-S6): them day so tu moi tung cap de phan biet voi tich luy */
 }
 function zhHskkHTML() {
   var prevScores = (state.zhHskkScores || []);
@@ -30553,7 +30756,7 @@ function zhMockScaled(hsk, lc, rc, wc) {
   var pass = hsk <= 2 ? 120 : 180;
   if (hsk === 6) {
     var tot6 = ls + rs;
-    return { l: ls, r: rs, w: null, total: tot6, max: 200, pass: pass,
+    return { l: ls, r: rs, w: null, total: tot6, max: 200, pass: null,
       passNote: "Chưa kết luận được đỗ/trượt — Viết tóm tắt (缩写) tự chấm, chưa cộng điểm; từ tháng 02/2013, CTI đã bãi bỏ ngưỡng đỗ cố định cho HSK 5–6 (mốc 180/300 chỉ là mức tham khảo khi xét tuyển)" };
   }
   if (hsk === 5) {
@@ -32708,6 +32911,7 @@ function tcEst(lc, rc, nl, nr) {
   var le = tcEstLookup(TC_EST_TABLE_L, lp);
   var re = tcEstLookup(TC_EST_TABLE_R, rp);
   var total = le + re; if (total < 10) total = 10; if (total > 990) total = 990;
+  if (nl + nr < 200 && total > 950) total = 950; /* v286 S3-FN1: bai rut gon (<200 cau) khong tra diem toi da tuyet doi 990 */
   return { l: le, r: re, total: total };
 }
 /* DOT V39 02/11: spec cho tung mock TOEIC — m0 giu nguyen y het hanh vi cu; m450/m600/m750 dung mang rieng, 72 phut, moc rieng. Diem tcEst tra bang tham chieu phi tuyen (Wellington, tong hop tu tai lieu luyen thi ETS) theo ti le dung tren 100 cau moi phan; bai rut gon 60 cau quy ve /100 truoc roi tra bang. ETS khong cong bo bang chinh thuc; diem uoc luong co the lech ±5–20 diem so voi diem that. */
@@ -34023,7 +34227,7 @@ function tpLevelMin(total) {
 function tpOpenMock2(back, stepId) {
   var app = document.getElementById("app"); if (!app) return;
   var skipBanner = tpSkipBanner(stepId);
-  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ ĐỦ CÂU</p><h2>Thi thử TOPIK II đủ 104 nhiệm vụ</h2><p class="mut">104 nhiệm vụ: 50 câu Nghe + 50 câu Đọc + 4 nhiệm vụ Viết (điền câu kiểu 51, 52 + luận ngắn kiểu 53 + luận dài kiểu 54). Đề thi thật TOPIK II dạng giấy có 104 câu/nhiệm vụ, 300 điểm (Viết = 100 điểm) — bài này đúng 104 nhiệm vụ như đề thật, trong đó Q12 phần Đọc trình bày số liệu bằng bảng (phương tiện đi làm theo năm; dạng câu theo bảng/biểu đồ của đề thật), còn lại đủ số nhiệm vụ theo đề thật. Đề thật chia 2 buổi: buổi 1 Nghe + Viết 110 phút, nghỉ 30 phút, buổi 2 Đọc 70 phút — bài này cũng chia 2 đồng hồ như vậy (110 phút rồi 70 phút, không tính giờ nghỉ). Điểm Nghe + Đọc quy về /200 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên điểm tổng /300 và cấp vẫn là ước lượng có giới hạn, không mạo nhận là điểm chính thức. Bài thi thử này mở từ bước thi thử riêng của từng cấp 3–6 trên Thế giới cấp độ (mỗi cấp một bước riêng, chung ngân hàng 104 nhiệm vụ). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230 — nhưng bài này chỉ tính Nghe + Đọc /200 (Viết tự chấm, không cộng điểm), nên kết quả chỉ cho “cấp tối thiểu chắc chắn”, không phải cấp chính thức.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK II thi trên máy (IBT): 30 câu Nghe (35 phút) + 30 câu Đọc (40 phút) + 3 nhiệm vụ Viết (50 phút), tổng 125 phút, thang điểm 600 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe, phần Viết gõ bằng bàn phím tiếng Hàn; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 600): cấp 3: 191–290, cấp 4: 291–360, cấp 5: 361–430, cấp 6: 431–600. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web đã có thi thử TOPIK II dạng IBT đầy đủ (63 nhiệm vụ · 125 phút) — bấm nút "Thi thử TOPIK II dạng IBT" bên dưới.</p></details><div class="row"><button class="btn btn-primary" id="tpMock2Start">Bắt đầu thi thử</button> <button class="btn" id="tpMock2IBT2Btn">Thi thử TOPIK II dạng IBT (63 nhiệm vụ · 125 phút) →</button></div><div id="tpMock2Body"></div></section>';
+  app.innerHTML = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · THI THỬ ĐỦ CÂU</p><h2>Thi thử TOPIK II đủ 104 nhiệm vụ</h2><p class="mut">104 nhiệm vụ: 50 câu Nghe + 50 câu Đọc + 4 nhiệm vụ Viết (điền câu kiểu 51, 52 + luận ngắn kiểu 53 + luận dài kiểu 54). Đề thi thật TOPIK II dạng giấy có 104 câu/nhiệm vụ, 300 điểm (Viết = 100 điểm) — bài này đúng 104 nhiệm vụ như đề thật, trong đó Q12 phần Đọc trình bày số liệu bằng bảng (hoạt động giải trí theo năm; dạng câu theo bảng/biểu đồ của đề thật), còn lại đủ số nhiệm vụ theo đề thật. Đề thật chia 2 buổi: buổi 1 Nghe + Viết 110 phút, nghỉ 30 phút, buổi 2 Đọc 70 phút — bài này cũng chia 2 đồng hồ như vậy (110 phút rồi 70 phút, không tính giờ nghỉ). Điểm Nghe + Đọc quy về /200 chỉ để tham khảo; phần Viết chỉ tự chấm theo bảng tiêu chí, KHÔNG cộng vào điểm số (chưa có máy chấm tự động), nên điểm tổng /300 và cấp vẫn là ước lượng có giới hạn, không mạo nhận là điểm chính thức. Bài thi thử này mở từ bước thi thử riêng của từng cấp 3–6 trên Thế giới cấp độ (mỗi cấp một bước riêng, chung ngân hàng 104 nhiệm vụ). Ngưỡng cấp chính thức /300: cấp 3 ≥120, cấp 4 ≥150, cấp 5 ≥190, cấp 6 ≥230 — nhưng bài này chỉ tính Nghe + Đọc /200 (Viết tự chấm, không cộng điểm), nên kết quả chỉ cho “cấp tối thiểu chắc chắn”, không phải cấp chính thức.</p><details><summary><b>Dạng thi trên máy (IBT) khác gì dạng giấy?</b></summary><p class="mut">TOPIK II thi trên máy (IBT): 30 câu Nghe (35 phút) + 30 câu Đọc (40 phút) + 3 nhiệm vụ Viết (50 phút), tổng 125 phút, thang điểm 600 (mỗi phần 200). Không có giờ nghỉ giữa các phần; thi trên máy tính, nghe bằng tai nghe, phần Viết gõ bằng bàn phím tiếng Hàn; giá trị chứng chỉ như dạng giấy (2 năm). Áp dụng từ kỳ IBT lần 5 (22/02/2025). Ngưỡng cấp IBT (thang 600): cấp 3: 191–290, cấp 4: 291–360, cấp 5: 361–430, cấp 6: 431–600. Lưu ý: có nguồn ở Việt Nam ghi số câu Nghe TOPIK II là 26 thay vì 30 — số trên đây theo quy định của NIIED; khi đăng ký, kiểm tra lại thông báo của kỳ thi cụ thể. Web đã có thi thử TOPIK II dạng IBT đầy đủ (63 nhiệm vụ · 125 phút) — bấm nút "Thi thử TOPIK II dạng IBT" bên dưới.</p></details><div class="row"><button class="btn btn-primary" id="tpMock2Start">Bắt đầu thi thử</button> <button class="btn" id="tpMock2IBT2Btn">Thi thử TOPIK II dạng IBT (63 nhiệm vụ · 125 phút) →</button></div><div id="tpMock2Body"></div></section>';
   tpWireBack(back);
   var tpM2IBTBtn = document.getElementById("tpMock2IBT2Btn"); if (tpM2IBTBtn) tpM2IBTBtn.onclick = function () { tpOpenMockIBT2(back); };
   document.getElementById("tpMock2Start").onclick = function () {

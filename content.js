@@ -89,7 +89,7 @@ const CONTENT = {
     "The rate peaked at 90 units in June before dropping sharply to 40 in July.",
     "Overall, the most striking feature is the rapid growth in online shopping.",
     "In terms of age, the 18-25 group made up the largest share of users.",
-    "The data indicates that renewable energy overtook fossil fuels in 2035."
+    "The data indicates that renewable energy will overtake fossil fuels by 2035."
    ]
   },
   {
@@ -813,7 +813,7 @@ const CONTENT = {
    ]
   },
   {
-   "level": "Band 5,5",
+   "level": "Band 4,0",
    "title": "Công việc văn phòng cơ bản",
    "sentences": [
     "Please send me the report by email before the meeting starts.",
@@ -829,7 +829,7 @@ const CONTENT = {
    ]
   },
   {
-   "level": "Band 5,5",
+   "level": "Band 3,0",
    "title": "Điện thoại và tin nhắn nhanh",
    "sentences": [
     "I missed your call this morning because my phone was silent.",
@@ -845,7 +845,7 @@ const CONTENT = {
    ]
   },
   {
-   "level": "Band 5,5",
+   "level": "Band 3,0",
    "title": "Du lịch và đặt phòng khách sạn",
    "sentences": [
     "We booked a double room with breakfast for three nights.",
@@ -861,7 +861,7 @@ const CONTENT = {
    ]
   },
   {
-   "level": "Band 5,5",
+   "level": "Band 3,5",
    "title": "Dịch vụ khách hàng và đổi trả",
    "sentences": [
     "I would like to return this shirt because it is too small.",
@@ -877,7 +877,7 @@ const CONTENT = {
    ]
   },
   {
-   "level": "Band 5,5",
+   "level": "Band 2,0",
    "title": "Thói quen và sở thích cá nhân",
    "sentences": [
     "Every morning, I go jogging in the park before breakfast.",
@@ -893,7 +893,7 @@ const CONTENT = {
    ]
   },
   {
-   "level": "Band 5,5",
+   "level": "Band 4,5",
    "title": "Đưa ra ý kiến đơn giản",
    "sentences": [
     "In my opinion, learning English online is both fun and useful.",
@@ -909,7 +909,7 @@ const CONTENT = {
    ]
   },
   {
-   "level": "Band 5,5",
+   "level": "Band 4,0",
    "title": "Nguyên nhân kết quả đời thường",
    "sentences": [
     "Because the traffic was terrible, we arrived at work very late.",
@@ -925,7 +925,7 @@ const CONTENT = {
    ]
   },
   {
-   "level": "Band 5,5",
+   "level": "Band 2,5",
    "title": "So sánh trong đời sống",
    "sentences": [
     "This phone is more expensive than the one I bought last year.",
@@ -941,7 +941,7 @@ const CONTENT = {
    ]
   },
   {
-   "level": "Band 5,5",
+   "level": "Band 2,0",
    "title": "Lời mời và hẹn gặp bạn bè",
    "sentences": [
     "Would you like to join us for dinner this Friday evening?",
@@ -957,7 +957,7 @@ const CONTENT = {
    ]
   },
   {
-   "level": "Band 5,5",
+   "level": "Band 2,5",
    "title": "Trải nghiệm cá nhân đáng nhớ",
    "sentences": [
     "Last summer, I volunteered at a small school in the mountains.",
@@ -1517,7 +1517,7 @@ const CONTENT = {
    ]
   },
   {
-   "level": "Band 5,5",
+   "level": "Band 3,5",
    "title": "Câu giao tiếp y tế - hỏi bệnh và dặn dò bệnh nhân",
    "sentences": [
     "How long have you had this pain?",
@@ -2851,14 +2851,7 @@ const CONTENT = {
      "ex": "Students can enter the national gallery free of charge on weekdays.",
      "exv": "Học sinh có thể vào phòng trưng bày quốc gia miễn phí vào các ngày trong tuần."
     },
-    {
-     "w": "orchestra",
-     "ipa": "/ˈɔːkɪstrə/",
-     "vi": "dàn nhạc giao hưởng",
-     "col": "a symphony orchestra",
-     "ex": "The symphony orchestra performed works by several famous European composers.",
-     "exv": "Dàn nhạc giao hưởng đã biểu diễn các tác phẩm của nhiều nhà soạn nhạc châu Âu nổi tiếng."
-    },
+    
     {
      "w": "choreography",
      "ipa": "/ˌkɒriˈɒɡrəfi/",
@@ -2905,7 +2898,9 @@ const CONTENT = {
      "vi": "hiện vật, cổ vật",
      "col": "a historical artefact",
      "ex": "Each historical artefact in the collection tells a story about everyday life in the past.",
-     "exv": "Mỗi hiện vật lịch sử trong bộ sưu tập đều kể một câu chuyện về đời sống thường ngày trong quá khứ."
+     "exv": "Mỗi hiện vật lịch sử trong bộ sưu tập đều kể một câu chuyện về đời sống thường ngày trong quá khứ.",
+     "use": "Danh từ trang trọng, dùng cho đồ vật có giá trị lịch sử hoặc văn hóa — thường gặp trong khảo cổ, lịch sử và bảo tàng. Hay đi kèm tính từ chỉ tuổi đời và giá trị, như historical, ancient, rare, priceless.",
+     "err": "Đừng viết 'artifact' khi đang dùng tiếng Anh-Anh: dạng Anh là 'artefact', dạng Mỹ là 'artifact' — trong track này giữ nhất quán dạng Anh 'artefact'. Âm /t/ ở giữa từ đọc rõ, đừng nuốt âm."
     },
     {
      "w": "festival",
@@ -3301,7 +3296,7 @@ const CONTENT = {
      "ipa": "/kəˈmɜːʃl/",
      "vi": "quảng cáo trên truyền hình hoặc đài phát thanh",
      "col": "a television commercial",
-     "ex": "A thirty second television commercial can cost a company a great deal of money.",
+     "ex": "A thirty-second television commercial can cost a company a great deal of money.",
      "exv": "Một quảng cáo truyền hình dài ba mươi giây có thể khiến một công ty tốn rất nhiều tiền."
     },
     {
@@ -3405,7 +3400,7 @@ const CONTENT = {
      "ipa": "/ˈtʃænl/",
      "vi": "kênh truyền hình",
      "col": "a news channel",
-     "ex": "A twenty four hour news channel reports important events as they happen.",
+     "ex": "A twenty-four-hour news channel reports important events as they happen.",
      "exv": "Một kênh tin tức hai mươi bốn giờ đưa tin về các sự kiện quan trọng ngay khi chúng xảy ra."
     },
     {
@@ -4537,14 +4532,7 @@ const CONTENT = {
      "ex": "Urban redevelopment has transformed the old factory district into offices and flats.",
      "exv": "Cải tạo đô thị đã biến khu nhà máy cũ thành văn phòng và căn hộ."
     },
-    {
-     "w": "skyscraper",
-     "ipa": "/ˈskaɪskreɪpə/",
-     "vi": "tòa nhà chọc trời",
-     "col": "a tall skyscraper",
-     "ex": "A tall skyscraper in the centre offers views across the whole river.",
-     "exv": "Một tòa nhà chọc trời cao ở trung tâm có tầm nhìn ra toàn bộ con sông."
-    },
+    
     {
      "w": "inner city",
      "ipa": "/ˌɪnə ˈsɪti/",
@@ -5340,14 +5328,7 @@ const CONTENT = {
      "ex": "Household chores should be shared fairly among all members.",
      "exv": "Việc nhà nên được chia sẻ công bằng giữa tất cả các thành viên."
     },
-    {
-     "w": "twin",
-     "ipa": "/twɪn/",
-     "vi": "sinh đôi, một trong cặp sinh đôi",
-     "col": "identical twins",
-     "ex": "The identical twins look so similar that teachers sometimes confuse them.",
-     "exv": "Cặp sinh đôi giống hệt nhau trông rất giống nhau đến mức giáo viên đôi khi nhầm lẫn họ."
-    },
+    
     {
      "w": "newborn",
      "ipa": "/ˈnjuːbɔːn/",
@@ -6690,14 +6671,7 @@ const CONTENT = {
      "ex": "Warm water with honey helps my sore throat.",
      "exv": "Nước ấm pha mật ong giúp họng tôi đỡ đau."
     },
-        {
-     "w": "stomachache",
-     "ipa": "/ˈstʌməkeɪk/",
-     "vi": "đau bụng",
-     "col": "have a stomachache",
-     "ex": "She had a stomachache after eating too much street food.",
-     "exv": "Cô ấy bị đau bụng sau khi ăn quá nhiều đồ ăn đường phố."
-    },
+        
     {
      "w": "dizzy",
      "ipa": "/ˈdɪzi/",
@@ -7876,11 +7850,11 @@ const CONTENT = {
      "exv": "Lúc rảnh rỗi, tôi thích nấu ăn cho gia đình."
     },
     {
-     "w": "movie",
-     "ipa": "/ˈmuːvi/",
+     "w": "film",
+     "ipa": "/fɪlm/",
      "vi": "bộ phim chiếu rạp hoặc trên mạng",
-     "col": "watch a movie",
-     "ex": "Shall we watch a movie together this Friday night?",
+     "col": "watch a film",
+     "ex": "Shall we watch a film together this Friday night?",
      "exv": "Tối thứ Sáu này chúng ta cùng xem phim nhé?"
     },
     {
@@ -8730,7 +8704,7 @@ const CONTENT = {
      "w": "take care",
      "ipa": "/teɪk keə/",
      "vi": "giữ gìn sức khỏe nhé - câu chào tạm biệt thân mật",
-     "col": "take care and drive safe",
+     "col": "take care and drive safely",
      "ex": "Take care, and text me when you get home.",
      "exv": "Giữ gìn sức khỏe nhé, và nhắn tin cho tôi khi bạn về đến nhà."
     },
@@ -9026,7 +9000,8 @@ const CONTENT = {
      "vi": "bạn ở cùng căn hộ",
      "col": "look for a quiet flatmate",
      "ex": "Lan is looking for a quiet flatmate to share her flat in District 7.",
-     "exv": "Lan đang tìm một bạn ở cùng căn hộ trầm tính để ở chung căn hộ của cô ấy ở Quận 7."
+     "exv": "Lan đang tìm một bạn ở cùng căn hộ trầm tính để ở chung căn hộ của cô ấy ở Quận 7.",
+     "use": "Flatmate ở chung căn hộ với bạn; nếu ở chung nhà thì gọi là housemate."
     },
     {
      "w": "studio flat",
@@ -9088,8 +9063,8 @@ const CONTENT = {
      "w": "shared bathroom",
      "ipa": "/ʃeəd ˈbɑːθruːm/",
      "vi": "phòng tắm dùng chung với người khác",
-     "col": "share a shared bathroom",
-     "ex": "In this house, four students share a shared bathroom upstairs.",
+     "col": "share a bathroom",
+     "ex": "In this house, four students share a bathroom upstairs.",
      "exv": "Trong ngôi nhà này, bốn sinh viên dùng chung một phòng tắm ở tầng trên."
     },
     {
@@ -9303,7 +9278,7 @@ const CONTENT = {
      "ipa": "/ˈlaɪ ɪn/",
      "vi": "việc ngủ nướng, dậy muộn vào buổi sáng",
      "col": "have a long lie-in",
-     "ex": "On Sundays, I love having a long lie-in until nine o clock.",
+     "ex": "On Sundays, I love having a long lie-in until nine o'clock.",
      "exv": "Vào chủ nhật, tôi thích ngủ nướng đến tận chín giờ sáng."
     },
     {
@@ -9355,11 +9330,11 @@ const CONTENT = {
      "exv": "Bố tôi làm vườn vào mỗi sáng thứ Bảy."
     },
     {
-     "w": "movie night",
-     "ipa": "/ˈmuːvi naɪt/",
+     "w": "film night",
+     "ipa": "/fɪlm naɪt/",
      "vi": "buổi tối ở nhà xem phim cùng nhau",
-     "col": "a family movie night",
-     "ex": "Friday is our family movie night, with popcorn and old films.",
+     "col": "a family film night",
+     "ex": "Friday is our family film night, with popcorn and old films.",
      "exv": "Thứ Sáu là buổi tối xem phim của gia đình tôi, với bỏng ngô và những bộ phim xưa."
     },
     {
@@ -9398,8 +9373,8 @@ const CONTENT = {
      "w": "sleepover",
      "ipa": "/ˈsliːpəʊvə/",
      "vi": "buổi ngủ lại qua đêm ở nhà bạn",
-     "col": "a sleepover at a friend house",
-     "ex": "My daughter had a sleepover at her friend house last Saturday.",
+     "col": "a sleepover at a friend's house",
+     "ex": "My daughter had a sleepover at her friend's house last Saturday.",
      "exv": "Con gái tôi ngủ lại qua đêm ở nhà bạn vào thứ Bảy tuần trước."
     },
     {
@@ -9832,14 +9807,6 @@ const CONTENT = {
      "exv": "Ở bất kỳ tòa nhà mới nào, bạn hãy tìm lối thoát hiểm gần nhất trước."
     },
     {
-     "w": "seatbelt",
-     "ipa": "/ˈsiːtbelt/",
-     "vi": "dây an toàn trên xe",
-     "col": "wear a seatbelt",
-     "ex": "Always wear a seatbelt, even on a short trip in the city.",
-     "exv": "Bạn luôn thắt dây an toàn, ngay cả trong chuyến đi ngắn trong thành phố."
-    },
-    {
      "w": "helmet",
      "ipa": "/ˈhelmɪt/",
      "vi": "mũ bảo hiểm",
@@ -9980,7 +9947,9 @@ const CONTENT = {
      "vi": "vạch kẻ đường dành cho người đi bộ qua đường",
      "col": "use the zebra crossing",
      "ex": "Always use the zebra crossing near the school gate.",
-     "exv": "Bạn luôn đi qua vạch kẻ đường dành cho người đi bộ gần cổng trường."
+     "exv": "Bạn luôn đi qua vạch kẻ đường dành cho người đi bộ gần cổng trường.",
+     "use": "Dùng với 'on' khi đi trên vạch sang đường (on the zebra crossing).",
+     "err": "Zebra crossing là vạch kẻ trên đường; đừng nhầm với 'crossing' (chỗ qua đường nói chung)."
     },
     {
      "w": "bus lane",
@@ -10039,11 +10008,11 @@ const CONTENT = {
      "exv": "Người lớn tuổi thấy khó leo cầu vượt khi mang túi nặng."
     },
     {
-     "w": "parking lot",
-     "ipa": "/ˈpɑːkɪŋ lɒt/",
+     "w": "car park",
+     "ipa": "/ˈkɑː pɑːk/",
      "vi": "bãi đỗ xe",
-     "col": "a full parking lot",
-     "ex": "The parking lot near the stadium was full before the match.",
+     "col": "a full car park",
+     "ex": "The car park near the stadium was full before the match.",
      "exv": "Bãi đỗ xe gần sân vận động đã đầy trước trận đấu."
     },
     {
@@ -10118,14 +10087,6 @@ const CONTENT = {
      "ex": "The bus took a detour because the main road was closed.",
      "exv": "Xe buýt đi đường vòng vì đường chính đang đóng."
     },
-    {
-     "w": "sidewalk",
-     "ipa": "/ˈsaɪdwɔːk/",
-     "vi": "vỉa hè dành cho người đi bộ",
-     "col": "walk on the sidewalk",
-     "ex": "Children should walk on the sidewalk, not on the road.",
-     "exv": "Trẻ em nên đi trên vỉa hè, không đi dưới lòng đường."
-    }
    ]
   },
   {
@@ -10166,12 +10127,14 @@ const CONTENT = {
      "exv": "Các em nhỏ làm bài tập về nhà sau bữa tối mỗi ngày."
     },
     {
-     "w": "recess",
-     "ipa": "/rɪˈses/",
+     "w": "break",
+     "ipa": "/breɪk/",
      "vi": "giờ ra chơi giữa các tiết học",
-     "col": "play outside during recess",
-     "ex": "During recess, the pupils play outside under the big tree.",
-     "exv": "Trong giờ ra chơi, các học sinh chơi ở ngoài dưới cây lớn."
+     "col": "play outside during break",
+     "ex": "During break, the pupils play outside under the big tree.",
+     "exv": "Trong giờ ra chơi, các học sinh chơi ở ngoài dưới cây lớn.",
+     "use": "Dùng khi nói về giờ ra chơi (at break).",
+     "err": "Đừng nhầm break (giờ ra chơi) với 'break' (làm vỡ) — cùng một từ nhưng nghĩa khác theo ngữ cảnh."
     },
     {
      "w": "school trip",
@@ -10238,11 +10201,11 @@ const CONTENT = {
      "exv": "Hiệu trưởng mới đã nói chuyện với toàn thể học sinh vào sáng thứ Hai."
     },
     {
-     "w": "homeroom teacher",
-     "ipa": "/ˈhəʊmruːm ˈtiːtʃə/",
+     "w": "form tutor",
+     "ipa": "/fɔːm ˈtjuːtə/",
      "vi": "giáo viên chủ nhiệm lớp",
-     "col": "ask the homeroom teacher",
-     "ex": "If you feel unwell, tell your homeroom teacher at once.",
+     "col": "ask the form tutor",
+     "ex": "If you feel unwell, tell your form tutor at once.",
      "exv": "Nếu bạn cảm thấy không khỏe, hãy báo ngay cho giáo viên chủ nhiệm."
     },
     {
@@ -10385,7 +10348,7 @@ const CONTENT = {
      "ipa": "/ræp ə ɡɪft/",
      "vi": "gói một món quà",
      "col": "wrap a gift in red paper",
-     "ex": "She wrapped a gift in red paper for her mother birthday.",
+     "ex": "She wrapped a gift in red paper for her mother's birthday.",
      "exv": "Cô ấy gói một món quà bằng giấy đỏ cho sinh nhật của mẹ."
     },
     {
@@ -10433,7 +10396,7 @@ const CONTENT = {
      "ipa": "/ˈfaɪəwɜːks/",
      "vi": "pháo hoa",
      "col": "watch fireworks at midnight",
-     "ex": "We watched fireworks at midnight by the river on New Year Eve.",
+     "ex": "We watched fireworks at midnight by the river on New Year's Eve.",
      "exv": "Chúng tôi xem pháo hoa lúc nửa đêm bên bờ sông vào đêm giao thừa."
     },
     {
@@ -10471,8 +10434,8 @@ const CONTENT = {
      "w": "add to cart",
      "ipa": "/æd tə kɑːt/",
      "vi": "thêm sản phẩm vào giỏ hàng trực tuyến",
-     "col": "add a shirt to cart",
-     "ex": "He added a shirt to cart but waited for a sale before paying.",
+     "col": "add a shirt to the cart",
+     "ex": "He added a shirt to the cart but waited for a sale before paying.",
      "exv": "Anh ấy thêm một chiếc áo vào giỏ hàng nhưng chờ đợt giảm giá mới thanh toán."
     },
     {
@@ -10675,11 +10638,11 @@ const CONTENT = {
      "exv": "Sau bữa tối, các em nhỏ rửa bát đĩa cùng nhau."
     },
     {
-     "w": "take out the trash",
-     "ipa": "/teɪk aʊt ðə træʃ/",
+     "w": "take out the rubbish",
+     "ipa": "/teɪk aʊt ðə ˈrʌbɪʃ/",
      "vi": "mang rác ra ngoài đổ",
-     "col": "take out the trash every evening",
-     "ex": "My brother takes out the trash every evening at seven.",
+     "col": "take out the rubbish every evening",
+     "ex": "My brother takes out the rubbish every evening at seven.",
      "exv": "Em trai tôi mang rác ra ngoài đổ mỗi tối lúc bảy giờ."
     },
     {
@@ -10902,7 +10865,7 @@ const CONTENT = {
      "ipa": "/kjuː ənd eɪ ˈseʃn/",
      "vi": "phần hỏi đáp sau thuyết trình",
      "col": "a short Q&A session",
-     "ex": "We will have a short Q and A session after the main talk.",
+     "ex": "We will have a short Q&A session after the main talk.",
      "exv": "Chúng ta sẽ có phần hỏi đáp ngắn sau bài nói chính."
     },
     {
@@ -10965,7 +10928,7 @@ const CONTENT = {
      "ipa": "/ˈsəʊləʊ ˈtrævl/",
      "vi": "du lịch một mình tự khám phá",
      "col": "try solo travel",
-     "ex": "At twenty five, she tried solo travel for the first time in Hue.",
+     "ex": "At twenty-five, she tried solo travel for the first time in Hue.",
      "exv": "Ở tuổi hai mươi lăm, cô ấy thử du lịch một mình lần đầu tiên ở Huế."
     },
     {
@@ -11033,11 +10996,11 @@ const CONTENT = {
      "exv": "Cô ấy ghi nhật ký du lịch kèm vé và những hình vẽ nhỏ."
     },
     {
-     "w": "travel buddy",
-     "ipa": "/ˈtrævl ˈbʌdi/",
+     "w": "travel mate",
+     "ipa": "/ˈtrævl meɪt/",
      "vi": "bạn đồng hành cùng đi du lịch",
-     "col": "find a travel buddy",
-     "ex": "A good travel buddy shares food, photos, and long bus rides.",
+     "col": "find a travel mate",
+     "ex": "A good travel mate shares food, photos, and long bus rides.",
      "exv": "Một bạn đồng hành tốt chia sẻ đồ ăn, ảnh chụp và những chuyến xe buýt dài."
     },
     {
@@ -11505,7 +11468,7 @@ const CONTENT = {
      "w": "suddenly",
      "ipa": "/ˈsʌdənli/",
      "vi": "đột nhiên, bỗng nhiên",
-     "col": "suddenly rain",
+     "col": "suddenly, it starts to rain",
      "ex": "It suddenly rained very hard.",
      "exv": "Trời bỗng nhiên mưa rất to."
     },
@@ -12416,7 +12379,7 @@ const CONTENT = {
     }
    ]
   }
- ,{"theme":"Bước 1: Học 26 chữ cái A-Z - The Alphabet","topic":"Bảng chữ cái và phát âm","band":"Band 0","cards":[{"w":"A","ipa":"/eɪ/","vi":"Chữ A - đọc là 'ây', viết thường là a.","col":"A - apple: quả táo","ex":"A is for apple.","exv":"A là chữ đầu của từ apple (quả táo).","vid":"KGZFmW3uPJE","ex2":"A - ant: con kiến","tip":"Chữ A giống một cái thang hình tam giác có một thanh ngang ở giữa.","kind":"vowel","ngrp":"ei"},{"w":"B","ipa":"/biː/","vi":"Chữ B - đọc là 'bi', viết thường là b.","col":"B - ball: quả bóng","ex":"B is for ball.","exv":"B là chữ đầu của từ ball (quả bóng).","vid":"f1bcER1Zzak","ex2":"B - book: quyển sách","tip":"Chữ B có hai cái bụng tròn xếp chồng lên nhau, tròn như hai quả bóng ball.","kind":"consonant","ngrp":"ii"},{"w":"C","ipa":"/siː/","vi":"Chữ C - đọc là 'xi', viết thường là c.","col":"C - cat: con mèo","ex":"C is for cat.","exv":"C là chữ đầu của từ cat (con mèo).","vid":"SNgUoinyQUU","ex2":"C - cake: cái bánh","tip":"Chữ C giống vầng trăng khuyết đang mở miệng về phía phải.","kind":"consonant","ngrp":"ii"},{"w":"D","ipa":"/diː/","vi":"Chữ D - đọc là 'đi', viết thường là d.","col":"D - dog: con chó","ex":"D is for dog.","exv":"D là chữ đầu của từ dog (con chó).","vid":"SizYpeJL_UE","ex2":"D - door: cánh cửa","tip":"Chữ D giống cánh cửa cong: một nét thẳng đứng và một cái bụng to.","kind":"consonant","ngrp":"ii"},{"w":"E","ipa":"/iː/","vi":"Chữ E - đọc là 'i', viết thường là e.","col":"E - egg: quả trứng","ex":"E is for egg.","exv":"E là chữ đầu của từ egg (quả trứng).","vid":"BMLtpWCdBeY","ex2":"E - elephant: con voi","tip":"Chữ E giống cái lược có ba răng chĩa ra phía phải.","kind":"vowel","ngrp":"ii"},{"w":"F","ipa":"/ef/","vi":"Chữ F - đọc là 'ép', viết thường là f.","col":"F - fish: con cá","ex":"F is for fish.","exv":"F là chữ đầu của từ fish (con cá).","vid":"LWMED_3Nvig","ex2":"F - frog: con ếch","tip":"Chữ F giống chữ E bị rụng hai răng dưới, chỉ còn hai nét ngang ở trên.","kind":"consonant","ngrp":"e"},{"w":"G","ipa":"/dʒiː/","vi":"Chữ G - đọc là 'gi', viết thường là g.","col":"G - girl: cô gái","ex":"G is for girl.","exv":"G là chữ đầu của từ girl (cô gái).","vid":"39prtfpkRkU","ex2":"G - goat: con dê","tip":"Chữ G giống chữ C có thêm một nét ngang nhỏ chui vào trong như cái móc.","kind":"consonant","ngrp":"ii"},{"w":"H","ipa":"/eɪtʃ/","vi":"Chữ H - đọc là 'ếch', viết thường là h.","col":"H - hat: cái mũ","ex":"H is for hat.","exv":"H là chữ đầu của từ hat (cái mũ).","vid":"PUI5-AphjMg","ex2":"H - hand: bàn tay","tip":"Chữ H giống hai người đứng song song, nắm tay nhau bằng một nét ngang ở giữa.","kind":"consonant","ngrp":"ei"},{"w":"I","ipa":"/aɪ/","vi":"Chữ I - đọc là 'ai', viết thường là i.","col":"I - ice: nước đá","ex":"I is for ice.","exv":"I là chữ đầu của từ ice (nước đá).","vid":"b_gJVJvOA3Q","ex2":"I - insect: con côn trùng","tip":"Chữ I chỉ là một nét thẳng đơn giản; viết thường thì có thêm một dấu chấm ở trên đầu.","kind":"vowel","ngrp":"ai"},{"w":"J","ipa":"/dʒeɪ/","vi":"Chữ J - đọc là 'giây', viết thường là j.","col":"J - juice: nước ép","ex":"J is for juice.","exv":"J là chữ đầu của từ juice (nước ép).","vid":"8wNIYNyG37g","ex2":"J - jacket: cái áo khoác","tip":"Chữ J giống cái móc câu cong lên ở cuối; viết thường cũng có dấu chấm ở trên đầu.","kind":"consonant","ngrp":"ei"},{"w":"K","ipa":"/keɪ/","vi":"Chữ K - đọc là 'cây', viết thường là k.","col":"K - kite: cái diều","ex":"K is for kite.","exv":"K là chữ đầu của từ kite (cái diều).","vid":"jdI2ad0lNpA","ex2":"K - key: cái chìa khóa","tip":"Chữ K giống một người đứng thẳng, giơ một tay lên và đá một chân ra.","kind":"consonant","ngrp":"ei"},{"w":"L","ipa":"/el/","vi":"Chữ L - đọc là 'eo', viết thường là l.","col":"L - lion: con sư tử","ex":"L is for lion.","exv":"L là chữ đầu của từ lion (con sư tử).","vid":"F4BgJ_SAgZ8","ex2":"L - leg: cái chân","tip":"Chữ L giống góc nhà: một nét đứng rồi một nét nằm ở dưới chân.","kind":"consonant","ngrp":"e"},{"w":"M","ipa":"/em/","vi":"Chữ M - đọc là 'em', viết thường là m.","col":"M - milk: sữa","ex":"M is for milk.","exv":"M là chữ đầu của từ milk (sữa).","vid":"WFMI-cV9sq8","ex2":"M - moon: mặt trăng","tip":"Chữ M giống hai ngọn núi đứng sát cạnh nhau.","kind":"consonant","ngrp":"e"},{"w":"N","ipa":"/en/","vi":"Chữ N - đọc là 'en', viết thường là n.","col":"N - nose: cái mũi","ex":"N is for nose.","exv":"N là chữ đầu của từ nose (cái mũi).","vid":"xZx53RedAZ0","ex2":"N - night: ban đêm","tip":"Chữ N giống chữ M bị thiếu một chân: hai nét đứng nối nhau bằng một nét chéo.","kind":"consonant","ngrp":"e"},{"w":"O","ipa":"/əʊ/","vi":"Chữ O - đọc là 'âu', viết thường là o.","col":"O - orange: quả cam","ex":"O is for orange.","exv":"O là chữ đầu của từ orange (quả cam).","vid":"RWbvHZBmrqk","ex2":"O - owl: con cú mèo","tip":"Chữ O tròn xoe như quả cam orange và như cái miệng đang đọc 'âu'.","kind":"vowel","ngrp":"ou"},{"w":"P","ipa":"/piː/","vi":"Chữ P - đọc là 'pi', viết thường là p.","col":"P - pig: con lợn","ex":"P is for pig.","exv":"P là chữ đầu của từ pig (con lợn).","vid":"14hXRz94jRQ","ex2":"P - pen: cái bút","tip":"Chữ P giống lá cờ trên cột: một nét đứng và một cái bụng tròn ở phía trên.","kind":"consonant","ngrp":"ii"},{"w":"Q","ipa":"/kjuː/","vi":"Chữ Q - đọc là 'kiu', viết thường là q.","col":"Q - queen: nữ hoàng","ex":"Q is for queen.","exv":"Q là chữ đầu của từ queen (nữ hoàng).","vid":"L987a64I2cY","ex2":"Q - question: câu hỏi","tip":"Chữ Q giống chữ O có thêm một cái đuôi nhỏ ở góc dưới bên phải.","kind":"consonant","ngrp":"juu"},{"w":"R","ipa":"/ɑː/","vi":"Chữ R - đọc là 'a', viết thường là r.","col":"R - rabbit: con thỏ","ex":"R is for rabbit.","exv":"R là chữ đầu của từ rabbit (con thỏ).","vid":"W5z941Xx2fM","ex2":"R - red: màu đỏ","tip":"Chữ R giống chữ P có thêm một cái chân đá ra phía trước.","kind":"consonant","ngrp":"aa"},{"w":"S","ipa":"/es/","vi":"Chữ S - đọc là 'ét', viết thường là s.","col":"S - sun: mặt trời","ex":"S is for sun.","exv":"S là chữ đầu của từ sun (mặt trời).","vid":"IaFlt1TjM-k","ex2":"S - star: ngôi sao","tip":"Chữ S cong cong như con rắn đang bò, đọc lên nghe 'xì xì' như tiếng rắn.","kind":"consonant","ngrp":"e"},{"w":"T","ipa":"/tiː/","vi":"Chữ T - đọc là 'ti', viết thường là t.","col":"T - tree: cái cây","ex":"T is for tree.","exv":"T là chữ đầu của từ tree (cái cây).","vid":"1yl9p--gElU","ex2":"T - table: cái bàn","tip":"Chữ T giống cái ô nhìn thẳng: một nét ngang ở trên và một cột thẳng ở giữa.","kind":"consonant","ngrp":"ii"},{"w":"U","ipa":"/juː/","vi":"Chữ U - đọc là 'iu', viết thường là u.","col":"U - umbrella: cái ô","ex":"U is for umbrella.","exv":"U là chữ đầu của từ umbrella (cái ô).","vid":"IF59Xs60uRM","ex2":"U - uncle: chú, bác trai","tip":"Chữ U giống cái cốc có hai thành cao và đáy cong, đang chờ rót nước.","kind":"vowel","ngrp":"juu"},{"w":"V","ipa":"/viː/","vi":"Chữ V - đọc là 'vi', viết thường là v.","col":"V - van: xe tải nhỏ","ex":"V is for van.","exv":"V là chữ đầu của từ van (xe tải nhỏ).","vid":"yZjEtwr8Q4o","ex2":"V - violin: cây đàn vĩ cầm","tip":"Chữ V là hai nét chéo gặp nhau ở một điểm nhọn phía dưới.","kind":"consonant","ngrp":"ii"},{"w":"W","ipa":"/ˈdʌbljuː/","vi":"Chữ W - đọc là 'đắp-biu', viết thường là w.","col":"W - water: nước","ex":"W is for water.","exv":"W là chữ đầu của từ water (nước).","vid":"mQZ-c3_EDj4","ex2":"W - window: cửa sổ","tip":"Chữ W là hai chữ V đứng cạnh nhau, nhìn như hai thung lũng liền nhau.","kind":"consonant","ngrp":"juu"},{"w":"X","ipa":"/eks/","vi":"Chữ X - đọc là 'ếch-x', viết thường là x.","col":"X - box: cái hộp","ex":"X is for box.","exv":"X là chữ đầu của từ box (cái hộp).","vid":"3AQUDbEhTm8","ex2":"X - fox: con cáo","tip":"Chữ X là hai nét chéo bắt chéo nhau như dấu nhân.","kind":"consonant","ngrp":"e"},{"w":"Y","ipa":"/waɪ/","vi":"Chữ Y - đọc là 'oai', viết thường là y.","col":"Y - yellow: màu vàng","ex":"Y is for yellow.","exv":"Y là chữ đầu của từ yellow (màu vàng).","vid":"Wa_9FdUyrJ0","ex2":"Y - yo-yo: đồ chơi yo-yo","tip":"Chữ Y giống cái chạc cây: hai nhánh ở trên chụm lại thành một thân ở dưới.","kind":"consonant","ngrp":"ai"},{"w":"Z","ipa":"/zed/","vi":"Chữ Z - đọc là 'dét', viết thường là z.","col":"Z - zoo: vườn thú","ex":"Z is for zoo.","exv":"Z là chữ đầu của từ zoo (vườn thú).","vid":"IDeUZy_iNT4","ex2":"Z - zebra: con ngựa vằn","tip":"Chữ Z đi theo đường zíc zắc: ngang, chéo xuống, rồi ngang. Chú ý cách đọc tên chữ: video đọc 'zee' theo kiểu Mỹ; người Anh và kỳ thi IELTS thường đọc là 'zed'. Bạn học cả hai cách đọc, và ưu tiên đọc 'zed' nhé.","kind":"consonant","ngrp":"e"}]},
+ ,{"theme":"Bước 1: Học 26 chữ cái A-Z - The Alphabet","topic":"Bảng chữ cái và phát âm","band":"Band 0","cards":[{"w":"A","ipa":"/eɪ/","vi":"Chữ A - đọc là 'ây', viết thường là a.","col":"A - apple: quả táo","ex":"A is for apple.","exv":"A là chữ đầu của từ apple (quả táo).","vid":"KGZFmW3uPJE","ex2":"A - apple: quả táo","tip":"Chữ A giống một cái thang hình tam giác có một thanh ngang ở giữa.","kind":"vowel","ngrp":"ei"},{"w":"B","ipa":"/biː/","vi":"Chữ B - đọc là 'bi', viết thường là b.","col":"B - ball: quả bóng","ex":"B is for ball.","exv":"B là chữ đầu của từ ball (quả bóng).","vid":"f1bcER1Zzak","ex2":"B - ball: quả bóng","tip":"Chữ B có hai cái bụng tròn xếp chồng lên nhau, tròn như hai quả bóng ball.","kind":"consonant","ngrp":"ii"},{"w":"C","ipa":"/siː/","vi":"Chữ C - đọc là 'xi', viết thường là c.","col":"C - cat: con mèo","ex":"C is for cat.","exv":"C là chữ đầu của từ cat (con mèo).","vid":"SNgUoinyQUU","ex2":"C - cat: con mèo","tip":"Chữ C giống vầng trăng khuyết đang mở miệng về phía phải.","kind":"consonant","ngrp":"ii"},{"w":"D","ipa":"/diː/","vi":"Chữ D - đọc là 'đi', viết thường là d.","col":"D - dog: con chó","ex":"D is for dog.","exv":"D là chữ đầu của từ dog (con chó).","vid":"SizYpeJL_UE","ex2":"D - dog: con chó","tip":"Chữ D giống cánh cửa cong: một nét thẳng đứng và một cái bụng to.","kind":"consonant","ngrp":"ii"},{"w":"E","ipa":"/iː/","vi":"Chữ E - đọc là 'i', viết thường là e.","col":"E - egg: quả trứng","ex":"E is for egg.","exv":"E là chữ đầu của từ egg (quả trứng).","vid":"BMLtpWCdBeY","ex2":"E - egg: quả trứng","tip":"Chữ E giống cái lược có ba răng chĩa ra phía phải.","kind":"vowel","ngrp":"ii"},{"w":"F","ipa":"/ef/","vi":"Chữ F - đọc là 'ép', viết thường là f.","col":"F - fish: con cá","ex":"F is for fish.","exv":"F là chữ đầu của từ fish (con cá).","vid":"LWMED_3Nvig","ex2":"F - fish: con cá","tip":"Chữ F giống chữ E bị rụng hai răng dưới, chỉ còn hai nét ngang ở trên.","kind":"consonant","ngrp":"e"},{"w":"G","ipa":"/dʒiː/","vi":"Chữ G - đọc là 'gi', viết thường là g.","col":"G - girl: cô gái","ex":"G is for girl.","exv":"G là chữ đầu của từ girl (cô gái).","vid":"39prtfpkRkU","ex2":"G - girl: cô gái","tip":"Chữ G giống chữ C có thêm một nét ngang nhỏ chui vào trong như cái móc.","kind":"consonant","ngrp":"ii"},{"w":"H","ipa":"/eɪtʃ/","vi":"Chữ H - đọc là 'ếch', viết thường là h.","col":"H - hat: cái mũ","ex":"H is for hat.","exv":"H là chữ đầu của từ hat (cái mũ).","vid":"PUI5-AphjMg","ex2":"H - hat: cái mũ","tip":"Chữ H giống hai người đứng song song, nắm tay nhau bằng một nét ngang ở giữa.","kind":"consonant","ngrp":"ei"},{"w":"I","ipa":"/aɪ/","vi":"Chữ I - đọc là 'ai', viết thường là i.","col":"I - ice: nước đá","ex":"I is for ice.","exv":"I là chữ đầu của từ ice (nước đá).","vid":"b_gJVJvOA3Q","ex2":"I - ice: nước đá","tip":"Chữ I chỉ là một nét thẳng đơn giản; viết thường thì có thêm một dấu chấm ở trên đầu.","kind":"vowel","ngrp":"ai"},{"w":"J","ipa":"/dʒeɪ/","vi":"Chữ J - đọc là 'giây', viết thường là j.","col":"J - juice: nước ép","ex":"J is for juice.","exv":"J là chữ đầu của từ juice (nước ép).","vid":"8wNIYNyG37g","ex2":"J - juice: nước ép","tip":"Chữ J giống cái móc câu cong lên ở cuối; viết thường cũng có dấu chấm ở trên đầu.","kind":"consonant","ngrp":"ei"},{"w":"K","ipa":"/keɪ/","vi":"Chữ K - đọc là 'cây', viết thường là k.","col":"K - kite: cái diều","ex":"K is for kite.","exv":"K là chữ đầu của từ kite (cái diều).","vid":"jdI2ad0lNpA","ex2":"K - kite: cái diều","tip":"Chữ K giống một người đứng thẳng, giơ một tay lên và đá một chân ra.","kind":"consonant","ngrp":"ei"},{"w":"L","ipa":"/el/","vi":"Chữ L - đọc là 'eo', viết thường là l.","col":"L - lion: con sư tử","ex":"L is for lion.","exv":"L là chữ đầu của từ lion (con sư tử).","vid":"F4BgJ_SAgZ8","ex2":"L - lion: con sư tử","tip":"Chữ L giống góc nhà: một nét đứng rồi một nét nằm ở dưới chân.","kind":"consonant","ngrp":"e"},{"w":"M","ipa":"/em/","vi":"Chữ M - đọc là 'em', viết thường là m.","col":"M - milk: sữa","ex":"M is for milk.","exv":"M là chữ đầu của từ milk (sữa).","vid":"WFMI-cV9sq8","ex2":"M - milk: sữa","tip":"Chữ M giống hai ngọn núi đứng sát cạnh nhau.","kind":"consonant","ngrp":"e"},{"w":"N","ipa":"/en/","vi":"Chữ N - đọc là 'en', viết thường là n.","col":"N - nose: cái mũi","ex":"N is for nose.","exv":"N là chữ đầu của từ nose (cái mũi).","vid":"xZx53RedAZ0","ex2":"N - nose: cái mũi","tip":"Chữ N giống chữ M bị thiếu một chân: hai nét đứng nối nhau bằng một nét chéo.","kind":"consonant","ngrp":"e"},{"w":"O","ipa":"/əʊ/","vi":"Chữ O - đọc là 'âu', viết thường là o.","col":"O - orange: quả cam","ex":"O is for orange.","exv":"O là chữ đầu của từ orange (quả cam).","vid":"RWbvHZBmrqk","ex2":"O - orange: quả cam","tip":"Chữ O tròn xoe như quả cam orange và như cái miệng đang đọc 'âu'.","kind":"vowel","ngrp":"ou"},{"w":"P","ipa":"/piː/","vi":"Chữ P - đọc là 'pi', viết thường là p.","col":"P - pig: con lợn","ex":"P is for pig.","exv":"P là chữ đầu của từ pig (con lợn).","vid":"14hXRz94jRQ","ex2":"P - pig: con lợn","tip":"Chữ P giống lá cờ trên cột: một nét đứng và một cái bụng tròn ở phía trên.","kind":"consonant","ngrp":"ii"},{"w":"Q","ipa":"/kjuː/","vi":"Chữ Q - đọc là 'kiu', viết thường là q.","col":"Q - queen: nữ hoàng","ex":"Q is for queen.","exv":"Q là chữ đầu của từ queen (nữ hoàng).","vid":"L987a64I2cY","ex2":"Q - queen: nữ hoàng","tip":"Chữ Q giống chữ O có thêm một cái đuôi nhỏ ở góc dưới bên phải.","kind":"consonant","ngrp":"juu"},{"w":"R","ipa":"/ɑː/","vi":"Chữ R - đọc là 'a', viết thường là r.","col":"R - rabbit: con thỏ","ex":"R is for rabbit.","exv":"R là chữ đầu của từ rabbit (con thỏ).","vid":"W5z941Xx2fM","ex2":"R - rabbit: con thỏ","tip":"Chữ R giống chữ P có thêm một cái chân đá ra phía trước.","kind":"consonant","ngrp":"aa"},{"w":"S","ipa":"/es/","vi":"Chữ S - đọc là 'ét', viết thường là s.","col":"S - sun: mặt trời","ex":"S is for sun.","exv":"S là chữ đầu của từ sun (mặt trời).","vid":"IaFlt1TjM-k","ex2":"S - sun: mặt trời","tip":"Chữ S cong cong như con rắn đang bò, đọc lên nghe 'xì xì' như tiếng rắn.","kind":"consonant","ngrp":"e"},{"w":"T","ipa":"/tiː/","vi":"Chữ T - đọc là 'ti', viết thường là t.","col":"T - tree: cái cây","ex":"T is for tree.","exv":"T là chữ đầu của từ tree (cái cây).","vid":"1yl9p--gElU","ex2":"T - tree: cái cây","tip":"Chữ T giống cái ô nhìn thẳng: một nét ngang ở trên và một cột thẳng ở giữa.","kind":"consonant","ngrp":"ii"},{"w":"U","ipa":"/juː/","vi":"Chữ U - đọc là 'iu', viết thường là u.","col":"U - umbrella: cái ô","ex":"U is for umbrella.","exv":"U là chữ đầu của từ umbrella (cái ô).","vid":"IF59Xs60uRM","ex2":"U - umbrella: cái ô","tip":"Chữ U giống cái cốc có hai thành cao và đáy cong, đang chờ rót nước.","kind":"vowel","ngrp":"juu"},{"w":"V","ipa":"/viː/","vi":"Chữ V - đọc là 'vi', viết thường là v.","col":"V - van: xe tải nhỏ","ex":"V is for van.","exv":"V là chữ đầu của từ van (xe tải nhỏ).","vid":"yZjEtwr8Q4o","ex2":"V - van: xe tải nhỏ","tip":"Chữ V là hai nét chéo gặp nhau ở một điểm nhọn phía dưới.","kind":"consonant","ngrp":"ii"},{"w":"W","ipa":"/ˈdʌbljuː/","vi":"Chữ W - đọc là 'đắp-biu', viết thường là w.","col":"W - water: nước","ex":"W is for water.","exv":"W là chữ đầu của từ water (nước).","vid":"mQZ-c3_EDj4","ex2":"W - water: nước","tip":"Chữ W là hai chữ V đứng cạnh nhau, nhìn như hai thung lũng liền nhau.","kind":"consonant","ngrp":"juu"},{"w":"X","ipa":"/eks/","vi":"Chữ X - đọc là 'ếch-x', viết thường là x.","col":"X - box: cái hộp","ex":"X is for box.","exv":"X là chữ đầu của từ box (cái hộp).","vid":"3AQUDbEhTm8","ex2":"X - box: cái hộp","tip":"Chữ X là hai nét chéo bắt chéo nhau như dấu nhân.","kind":"consonant","ngrp":"e"},{"w":"Y","ipa":"/waɪ/","vi":"Chữ Y - đọc là 'oai', viết thường là y.","col":"Y - yellow: màu vàng","ex":"Y is for yellow.","exv":"Y là chữ đầu của từ yellow (màu vàng).","vid":"Wa_9FdUyrJ0","ex2":"Y - yellow: màu vàng","tip":"Chữ Y giống cái chạc cây: hai nhánh ở trên chụm lại thành một thân ở dưới.","kind":"consonant","ngrp":"ai"},{"w":"Z","ipa":"/zed/","vi":"Chữ Z - đọc là 'dét', viết thường là z.","col":"Z - zoo: vườn thú","ex":"Z is for zoo.","exv":"Z là chữ đầu của từ zoo (vườn thú).","vid":"IDeUZy_iNT4","ex2":"Z - zoo: vườn thú","tip":"Chữ Z đi theo đường zíc zắc: ngang, chéo xuống, rồi ngang. Chú ý cách đọc tên chữ: video đọc 'zee' theo kiểu Mỹ; người Anh và kỳ thi IELTS thường đọc là 'zed'. Bạn học cả hai cách đọc, và ưu tiên đọc 'zed' nhé.","kind":"consonant","ngrp":"e"}]},
   {
    "topic": "Công nghệ và truyền thông",
    "theme": "Technology and Society - Công nghệ và xã hội",
@@ -12560,7 +12523,7 @@ const CONTENT = {
     },
     {
      "w": "interactive",
-     "ipa": "/ˌɪntərˈæktɪv/",
+     "ipa": "/ˌɪntəˈræktɪv/",
      "vi": "có tính tương tác",
      "col": "interactive lessons",
      "ex": "Interactive lessons help students remember new words better.",
@@ -13621,7 +13584,10 @@ const CONTENT = {
      "vi": "kết quả nghiên cứu, phát hiện",
      "col": "research findings",
      "ex": "The findings suggest that sleep affects learning ability.",
-     "exv": "Các kết quả nghiên cứu cho thấy giấc ngủ ảnh hưởng đến khả năng học tập."
+     "exv": "Các kết quả nghiên cứu cho thấy giấc ngủ ảnh hưởng đến khả năng học tập.",
+
+    "use": "Findings (số nhiều) là toàn bộ kết quả của một nghiên cứu; một phát hiện riêng lẻ gọi là a finding."
+
     },
     {
      "w": "sample",
@@ -14160,8 +14126,8 @@ const CONTENT = {
      "w": "therapy",
      "ipa": "/ˈθerəpi/",
      "vi": "liệu pháp, trị liệu",
-     "col": "physical therapy",
-     "ex": "After the accident, she needed months of physical therapy.",
+     "col": "physiotherapy",
+     "ex": "After the accident, she needed months of physiotherapy.",
      "exv": "Sau tai nạn, cô ấy cần nhiều tháng vật lý trị liệu."
     },
     {
@@ -14384,7 +14350,7 @@ const CONTENT = {
      "ipa": "/ləˈdʒɪstɪks prəˈvaɪdə/",
      "vi": "nhà cung cấp dịch vụ logistics",
      "col": "a logistics provider",
-     "ex": "A logistics provider moves our goods by truck.",
+     "ex": "A logistics provider moves our goods by lorry.",
      "exv": "Một nhà cung cấp dịch vụ logistics chở hàng của chúng tôi bằng xe tải."
     },
     {
@@ -14840,14 +14806,7 @@ const CONTENT = {
      "ex": "Green logistics uses electric trucks and less plastic.",
      "exv": "Logistics xanh dùng xe tải điện và ít nhựa hơn."
     },
-    {
-     "w": "carbon emissions",
-     "ipa": "/ˈkɑːbən ɪˈmɪʃnz/",
-     "vi": "khí thải carbon",
-     "col": "cut carbon emissions",
-     "ex": "Fewer empty trips cut carbon emissions.",
-     "exv": "Ít chuyến xe rỗng hơn giúp giảm khí thải carbon."
-    },
+    
     {
      "w": "automated sorting",
      "ipa": "/ˈɔːtəmeɪtɪd ˈsɔːtɪŋ/",
@@ -14889,11 +14848,11 @@ const CONTENT = {
      "exv": "Hãy tính khả năng mở rộng trước khi doanh số tăng."
     },
     {
-     "w": "optimization",
+     "w": "optimisation",
      "ipa": "/ˌɒptɪmaɪˈzeɪʃn/",
      "vi": "tối ưu hóa",
-     "col": "route optimization",
-     "ex": "Route optimization saves fuel every day.",
+     "col": "route optimisation",
+     "ex": "Route optimisation saves fuel every day.",
      "exv": "Tối ưu tuyến đường tiết kiệm nhiên liệu mỗi ngày."
     },
     {
@@ -18047,7 +18006,7 @@ const CONTENT = {
       "force",
       "demand"
      ],
-     "a": 1,
+     "a": 0,
      "why": "Tend to indicate diễn đạt xu hướng thận trọng, đúng văn phong học thuật."
     },
     {
@@ -19803,9 +19762,9 @@ const CONTENT = {
      "o": [
       "speak",
       "speaks",
-      "speakes"
+      "speaking"
      ],
-     "a": 2,
+     "a": 1,
      "why": "Anna là một người, số ít, nên speak thêm s thành speaks."
     },
     {
@@ -21956,7 +21915,7 @@ const CONTENT = {
      "q": "There is not ___ coffee in the cup.",
      "o": [
       "many",
-      "any",
+      "a few",
       "much"
      ],
      "a": 2,
@@ -26510,14 +26469,14 @@ const CONTENT = {
     },
     {
      "type": "TFNG",
-     "q": "The night market first opened in 2010.",
+     "q": "The night market has been a popular meeting place since 2010.",
      "options": [
       "True",
       "False",
       "Not Given"
      ],
      "a": 0,
-     "why": "Bài viết: 'It has been a popular meeting place... since 2010' → Đúng theo bài."
+     "why": "Bài viết: 'It has been a popular meeting place for local people since 2010' → Đúng theo bài."
     },
     {
      "type": "TFNG",
@@ -28403,7 +28362,7 @@ const CONTENT = {
   {
    "section": "Section 1",
    "topic": "Đặt lịch cắt tóc",
-   "text": "A: Good morning, Sunny Hair Salon. How can I help you? B: Hi, I would like to book a haircut for this Saturday, please. A: We have two free slots on Saturday, one at 9.30 in the morning and one at 3.15 in the afternoon. B: I will take the morning one, please. A: May I have your name and phone number? B: It is Lan Anh, and my number is 0912 345 678. A: Thank you. A standard cut is 150,000 dong, and it takes about 40 minutes.",
+   "text": "A: Good morning, Sunny Hair Salon. How can I help you? B: Hi, I would like to book a haircut for this Saturday, please. A: We have two free slots on Saturday, one at 9.30 in the morning and one at 3.15 in the afternoon. B: I will take the morning one, please. A: May I have your name and phone number? B: It is Lan Anh, and my number is 0912 345 678. A: Thank you. A standard cut is 80,000 dong, and it takes about 40 minutes.",
    "band": "Band 5,5"
   },
   {
@@ -30054,7 +30013,7 @@ const CONTENT = {
       "buy things on impulse",
       "try things on"
      ],
-     "a": 0,
+     "a": 1,
      "why": "Candidate nói: 'I rarely buy things on impulse.'"
     },
     {
@@ -36411,7 +36370,7 @@ const CONTENT = {
    "prompt": "The chart below shows the percentage of the population using the Internet in Vietnam between 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "dataDesc": "Dữ kiện của biểu đồ (đường): Năm 2000: 0,3% dân số dùng Internet. Năm 2005: 13%. Năm 2010: 31%. Năm 2015: 52%. Năm 2020: 70%. Xu hướng tăng đều, tăng nhanh nhất giai đoạn 2010-2020.",
    "model": "The line graph illustrates the proportion of Vietnamese people who used the Internet over a twenty-year period, from 2000 to 2020.\n\nOverall, Internet use in Vietnam rose dramatically throughout the period. Although the figure was negligible at the start, well over two-thirds of the population were online by 2020.\n\nIn 2000, only 0.3% of Vietnamese people had access to the Internet, making it a rarity at the time. Over the following five years, this figure climbed steadily to 13%, and by 2010 it had more than doubled, reaching 31%.\n\nThe growth accelerated in the second half of the period. By 2015, just over half of the population (52%) were Internet users. The upward trend continued, and the period ended with the figure peaking at 70% in 2020, meaning that Internet access had become the norm rather than the exception.",
-   "analysis": "Cấu trúc 4 đoạn chuẩn Task 1: (1) Paraphrase đề bài bằng từ đồng nghĩa (proportion, used). (2) Overview: nêu xu hướng tổng thể + con số nổi bật nhất, KHÔNG chi tiết - đây là đoạn quyết định band điểm Task Achievement. (3) Chi tiết giai đoạn đầu (2000-2010). (4) Chi tiết giai đoạn sau (2015-2020). Lưu ý: chia số liệu thành 2 nhóm theo thời gian giúp bài mạch lạc; dùng đa dạng cấu trúc so sánh và xu hướng (climbed, more than doubled, peaking at). Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "analysis": "Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu. Cấu trúc 4 đoạn chuẩn Task 1: (1) Paraphrase đề bài bằng từ đồng nghĩa (proportion, used). (2) Overview: nêu xu hướng tổng thể + con số nổi bật nhất, KHÔNG chi tiết - đây là đoạn quyết định band điểm Task Achievement. (3) Chi tiết giai đoạn đầu (2000-2010). (4) Chi tiết giai đoạn sau (2015-2020). Lưu ý: chia số liệu thành 2 nhóm theo thời gian giúp bài mạch lạc; dùng đa dạng cấu trúc so sánh và xu hướng (climbed, more than doubled, peaking at).",
    "phrases": [
     {
      "en": "The line graph illustrates...",
@@ -36475,7 +36434,7 @@ const CONTENT = {
    "prompt": "The table below shows the average monthly spending (in US dollars) of households in three countries on four categories in 2022. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "dataDesc": "Dữ kiện của bảng (USD/tháng): Nhà ở - Nhật 950, Đức 820, Brazil 410. Ăn uống - Nhật 620, Đức 540, Brazil 385. Đi lại - Nhật 210, Đức 260, Brazil 150. Giải trí - Nhật 180, Đức 230, Brazil 95. Tổng Nhật cao nhất (1.960), Đức 1.850, Brazil 1.040. Nhà ở là khoản chi lớn nhất ở cả ba nước.",
    "model": "The table compares the average monthly household expenditure in Japan, Germany and Brazil in 2022, across four categories.\n\nOverall, Japanese households spent the most in total, while Brazilian households spent the least by a considerable margin. In all three countries, housing was by far the largest expense.\n\nIn terms of housing, Japanese families spent $950 per month, somewhat more than German households ($820), and more than double the figure for Brazil ($410). A similar pattern was seen in food spending, where Japan again led with $620, followed by Germany at $540 and Brazil at $385.\n\nTransport and entertainment, however, showed a different pattern. German households spent the most on transport ($260) and entertainment ($230), slightly ahead of Japan in both cases. Brazilian spending remained the lowest in every category, with entertainment costing just $95 per month.",
-   "analysis": "Bảng số liệu cần CHỌN LỌC: không liệt kê hết 12 con số. Bài mẫu nhóm theo hạng mục (nhà ở + ăn uống một đoạn; đi lại + giải trí một đoạn) và chỉ nêu số liệu tiêu biểu. Overview nêu tổng cao nhất/thấp nhất + đặc điểm chung lớn nhất (nhà ở chiếm nhiều nhất). Cụm so sánh đa dạng: by far the largest, more than double, slightly ahead of. Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "analysis": "Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu. Bảng số liệu cần CHỌN LỌC: không liệt kê hết 12 con số. Bài mẫu nhóm theo hạng mục (nhà ở + ăn uống một đoạn; đi lại + giải trí một đoạn) và chỉ nêu số liệu tiêu biểu. Overview nêu tổng cao nhất/thấp nhất + đặc điểm chung lớn nhất (nhà ở chiếm nhiều nhất). Cụm so sánh đa dạng: by far the largest, more than double, slightly ahead of.",
    "phrases": [
     {
      "en": "by a considerable margin",
@@ -36507,7 +36466,7 @@ const CONTENT = {
    "prompt": "The two pie charts below show the sources of electricity generation in a country in 2000 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "dataDesc": "Dữ kiện (2 biểu đồ tròn, % điện sản xuất): 2000 - Than 45%, Khí đốt 25%, Thủy điện 18%, Hạt nhân 8%, Năng lượng tái tạo khác 4%. 2020 - Than 28%, Khí đốt 27%, Thủy điện 16%, Hạt nhân 7%, Tái tạo khác 22%. Than giảm mạnh, tái tạo tăng mạnh nhất, khí đốt gần như giữ nguyên và vươn lên thứ hai.",
    "model": "The pie charts compare the different sources used to generate electricity in a country in 2000 and 2020.\n\nOverall, coal was the main source of electricity in 2000, but its share fell significantly over the twenty years. By contrast, renewable energy saw the most dramatic growth, while natural gas remained relatively stable.\n\nIn 2000, coal accounted for nearly half of all electricity, at 45%. Natural gas was the second-largest source, with a quarter of the total, followed by hydro power at 18%. Nuclear power and other renewables made up the remainder, at 8% and 4% respectively.\n\nBy 2020, the picture had changed considerably. Coal's share had dropped to 28%, although it remained the single largest source. The proportion from renewables had risen more than fivefold to 22%. Meanwhile, natural gas edged up slightly to 27%, overtaking hydro power, which slipped to 16%.",
-   "analysis": "Hai biểu đồ tròn: Overview so sánh 'ảnh lớn' của hai năm. Thân bài chia theo năm, trong mỗi năm xếp nguồn từ lớn đến nhỏ. Chú ý: 'overtaking' dùng khi thứ hạng thay đổi; 'respectively' liệt kê số liệu khớp thứ tự đã nêu; 'more than fivefold' diễn đạt mức tăng gấp nhiều lần. Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "analysis": "Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu. Hai biểu đồ tròn: Overview so sánh 'ảnh lớn' của hai năm. Thân bài chia theo năm, trong mỗi năm xếp nguồn từ lớn đến nhỏ. Chú ý: 'overtaking' dùng khi thứ hạng thay đổi; 'respectively' liệt kê số liệu khớp thứ tự đã nêu; 'more than fivefold' diễn đạt mức tăng gấp nhiều lần.",
    "phrases": [
     {
      "en": "accounted for nearly half of...",
@@ -36603,7 +36562,7 @@ const CONTENT = {
    "prompt": "Some people believe that university education should be free for all students. To what extent do you agree or disagree?",
    "dataDesc": "Dàn ý gợi ý: Mở bài - paraphrase đề + nêu lập trường (đồng ý một phần: miễn phí cho người nghèo và ngành thiết yếu, không miễn phí toàn bộ). Thân 1 - lợi ích của miễn phí: bình đẳng cơ hội, nguồn nhân lực chất lượng cho xã hội. Thân 2 - vấn đề: gánh nặng ngân sách, giảm giá trị bằng cấp, người giàu cũng được hưởng lợi không cần thiết. Kết bài - khẳng định lại lập trường + hướng trung hòa (học bổng, hỗ trợ theo điều kiện).",
    "model": "It is sometimes argued that a university education ought to be provided free of charge to every student. While free tuition would undoubtedly widen access to education, I believe it should be targeted at those who need it most, rather than offered universally.\n\nOn the one hand, abolishing tuition fees would make higher education fairer. At present, talented students from poor families may be discouraged from applying simply because they cannot afford the cost. Society would benefit in the long run, because a better-educated workforce tends to be more productive and innovative, and graduates generally pay more tax over their lifetimes.\n\nOn the other hand, making university entirely free would place an enormous burden on public finances. Universities still require funding, and if students do not pay, taxpayers must, including many who never attended university themselves. Moreover, when education costs nothing, some students may take their studies less seriously, and degrees could lose value if the number of graduates rises too sharply.\n\nIn conclusion, I would argue against universal free tuition. A fairer approach would be to offer generous scholarships and loans to students from disadvantaged backgrounds, and to waive fees in fields where there is a shortage of workers, such as medicine and teaching.",
-   "analysis": "Dạng Opinion: lập trường rõ ngay ở mở bài ('should be targeted... rather than offered universally') và giữ nhất quán đến kết luận. Mỗi đoạn thân bài: câu chủ đề - giải thích - hệ quả/ví dụ. Chú ý cách paraphrase 'free of charge' thay 'free', 'abolishing tuition fees'. Kết luận không đưa ý mới, chỉ khẳng định lại + gợi ý giải pháp trung hòa. Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "analysis": "Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu. Dạng Opinion: lập trường rõ ngay ở mở bài ('should be targeted... rather than offered universally') và giữ nhất quán đến kết luận. Mỗi đoạn thân bài: câu chủ đề - giải thích - hệ quả/ví dụ. Chú ý cách paraphrase 'free of charge' thay 'free', 'abolishing tuition fees'. Kết luận không đưa ý mới, chỉ khẳng định lại + gợi ý giải pháp trung hòa.",
    "phrases": [
     {
      "en": "It is sometimes argued that...",
@@ -36635,7 +36594,7 @@ const CONTENT = {
    "prompt": "Some people think that modern technology has made people more isolated, while others believe it has brought people closer together. Discuss both views and give your own opinion.",
    "dataDesc": "Dàn ý gợi ý: Mở bài - paraphrase + nói sẽ bàn hai phía và đưa ý kiến. Thân 1 - phía cô lập: dùng điện thoại trong bữa ăn, giao tiếp mặt đối mặt giảm, quan hệ hời hợt. Thân 2 - phía gắn kết: giữ liên lạc xa, cộng đồng trực tuyến, người già/bệnh nhân kết nối. Đoạn ý kiến (gộp vào thân 2 hoặc đoạn riêng) - công cụ trung tính, tùy cách dùng; xu hướng gắn kết mạnh hơn. Kết bài - tóm lại hai phía + nhắc lại ý kiến.",
    "model": "The impact of technology on human relationships is widely debated. Some argue that devices have left us more isolated than ever, whereas others claim they have brought us closer together. I tend to side with the latter view, although the concern about isolation is not groundless.\n\nThose who fear isolation point to everyday scenes: families sitting together in silence, each member absorbed in a separate screen. Communication, they argue, has become shallower, with brief messages replacing the long conversations of the past. There is also evidence that heavy social media use is linked to loneliness, partly because people compare their ordinary lives with the highlights of others.\n\nNevertheless, technology has clearly expanded our ability to connect. Grandparents can now video-call grandchildren on another continent, something impossible a generation ago. Online communities allow people with rare interests, or rare illnesses, to find support that their local community cannot provide. During lockdowns, such tools were a lifeline for millions.\n\nIn conclusion, technology is a tool whose effects depend largely on how it is used. While it can certainly encourage shallow interaction, on balance I believe it has strengthened more relationships than it has damaged.",
-   "analysis": "Dạng Discussion bắt buộc bàn ĐỦ hai phía và có ý kiến cá nhân rõ ràng. Bài mẫu: thân 1 = phía A (kèm thừa nhận), thân 2 = phía B kèm ý kiến người viết, kết luận nhấn lại. Cụm chuyển đoạn: 'Those who fear isolation point to...', 'Nevertheless...'. Câu 'I tend to side with the latter view' ở mở bài báo trước lập trường - giám khảo đánh giá cao sự rõ ràng này. Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "analysis": "Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu. Dạng Discussion bắt buộc bàn ĐỦ hai phía và có ý kiến cá nhân rõ ràng. Bài mẫu: thân 1 = phía A (kèm thừa nhận), thân 2 = phía B kèm ý kiến người viết, kết luận nhấn lại. Cụm chuyển đoạn: 'Those who fear isolation point to...', 'Nevertheless...'. Câu 'I tend to side with the latter view' ở mở bài báo trước lập trường - giám khảo đánh giá cao sự rõ ràng này.",
    "phrases": [
     {
      "en": "absorbed in a separate screen",
@@ -36699,7 +36658,7 @@ const CONTENT = {
    "prompt": "Many employees are now able to work from home rather than travelling to an office every day. Do the advantages of this development outweigh the disadvantages?",
    "dataDesc": "Dàn ý gợi ý: Mở bài - paraphrase + lập trường (lợi thế nhỉnh hơn). Thân 1 (lợi thế): tiết kiệm thời gian/tiền đi lại; linh hoạt chăm sóc gia đình; một số người tập trung hơn. Thân 2 (bất lợi): thiếu giao tiếp đồng nghiệp, dễ sao nhãng, ranh giới công việc - đời sống mờ; nhưng có thể khắc phục bằng làm việc kết hợp. Kết bài - nhắc lập trường: mô hình kết hợp là tối ưu.",
    "model": "Working from home has become increasingly common in recent years. While this trend involves certain drawbacks, I believe its advantages are greater, particularly when employees can combine home and office work.\n\nThe benefits of remote work are considerable. Most obviously, employees save the time and money they would otherwise spend commuting, which can amount to several hours a week. They also gain flexibility: parents, for instance, can collect their children from school more easily. Furthermore, many people report that they concentrate better at home, free from office interruptions.\n\nThere are, however, genuine disadvantages. Working alone can be isolating, and spontaneous conversations with colleagues, which often generate new ideas, are largely lost. At home, some employees struggle with distractions, while others find it hard to switch off in the evening because their office is also their living room. That said, these problems can be reduced by a hybrid pattern, in which staff come into the office on certain days.\n\nIn conclusion, the drawbacks of home working are real but manageable, whereas its gains in time, money and flexibility are substantial. For this reason, the advantages outweigh the disadvantages.",
-   "analysis": "Dạng Advantages/Disadvantages có thêm 'outweigh' = phải CHỌN bên thắng và nói rõ ở mở bài lẫn kết luận. Kỹ thuật nâng điểm: thừa nhận bất lợi thật ('genuine disadvantages') rồi hóa giải một phần bằng giải pháp (hybrid) - lập luận hai chiều luôn thuyết phục hơn một chiều. Cụm 'That said' và 'For this reason' giúp chuyển ý mượt. Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "analysis": "Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu. Dạng Advantages/Disadvantages có thêm 'outweigh' = phải CHỌN bên thắng và nói rõ ở mở bài lẫn kết luận. Kỹ thuật nâng điểm: thừa nhận bất lợi thật ('genuine disadvantages') rồi hóa giải một phần bằng giải pháp (hybrid) - lập luận hai chiều luôn thuyết phục hơn một chiều. Cụm 'That said' và 'For this reason' giúp chuyển ý mượt.",
    "phrases": [
     {
      "en": "Do the advantages outweigh the disadvantages?",
@@ -36731,7 +36690,7 @@ const CONTENT = {
    "prompt": "Some people believe that children should not be given smartphones until they are at least 14 years old. To what extent do you agree or disagree?",
    "dataDesc": "Dàn ý gợi ý: Mở bài - paraphrase + đồng ý phần lớn. Thân 1 (tác hại sớm): ảnh hưởng tập trung học tập; nội dung không phù hợp và bắt nạt trực tuyến; thiếu ngủ. Thân 2 (thừa nhận nhu cầu liên lạc): cha mẹ cần liên lạc, an toàn khi đi lại - hóa giải bằng điện thoại cơ bản không internet. Kết bài - khẳng định: giới hạn đến 14 tuổi là hợp lý, kèm giải pháp thay thế.",
    "model": "In recent years, it has become common for children as young as eight or nine to own a smartphone. I largely agree with the suggestion that this age is too young, and that smartphones should be withheld until children are at least fourteen.\n\nThere are several risks associated with early smartphone use. Firstly, these devices are highly distracting: games and social media compete directly with homework and reading, and teachers increasingly report shorter attention spans in class. Secondly, young children are poorly equipped to handle online dangers, including inappropriate content and cyberbullying, which can cause serious distress. Finally, phones in the bedroom frequently disturb sleep, which is essential for healthy development.\n\nAdmittedly, parents have a legitimate need to contact their children, particularly when they travel to school alone. However, this need can easily be met by a basic phone that allows calls and texts but not unrestricted Internet access. Such a device provides safety without exposing the child to the addictive features of a smartphone.\n\nIn conclusion, delaying smartphone ownership until the age of fourteen is a sensible measure. The developmental risks clearly outweigh the convenience, especially as safer alternatives are available.",
-   "analysis": "Dạng Opinion với 'largely agree' (đồng ý phần lớn) - vẫn phải nhất quán. Kỹ thuật mạnh: đoạn 2 dùng cấu trúc thừa nhận + hóa giải (Admittedly... However...) để xử lý luận điểm phản bác thay vì né tránh - giám khảo đánh giá đây là tư duy trưởng thành. Cụm 'poorly equipped to handle' và 'clearly outweigh' là collocation band 7+. Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "analysis": "Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu. Dạng Opinion với 'largely agree' (đồng ý phần lớn) - vẫn phải nhất quán. Kỹ thuật mạnh: đoạn 2 dùng cấu trúc thừa nhận + hóa giải (Admittedly... However...) để xử lý luận điểm phản bác thay vì né tránh - giám khảo đánh giá đây là tư duy trưởng thành. Cụm 'poorly equipped to handle' và 'clearly outweigh' là collocation band 7+.",
    "phrases": [
     {
      "en": "should be withheld until...",
@@ -36795,7 +36754,7 @@ const CONTENT = {
    "prompt": "Childhood obesity has become a serious problem in many countries. What are the main causes of this problem, and what measures can be taken to solve it?",
    "dataDesc": "Dàn ý gợi ý: Nguyên nhân - thực phẩm chế biến sẵn rẻ và nhiều; quảng cáo đồ ăn nhắm vào trẻ; lối sống ít vận động (màn hình, ít chơi ngoài trời); cha mẹ bận rộn nấu ăn ít. Giải pháp - trường học: giáo dục dinh dưỡng, tăng giờ thể dục, căng tin lành mạnh; chính phủ: thuế đồ uống có đường, hạn chế quảng cáo; gia đình: ăn chung, giới hạn thời gian màn hình. Kết - trách nhiệm chung.",
    "model": "In numerous countries, the number of children who are seriously overweight has risen sharply, and the issue is now regarded as a public health crisis. This essay will outline the principal causes and propose measures to address them.\n\nTwo factors stand out. The first is diet: processed food that is high in sugar and fat is cheap, heavily advertised and available everywhere, while many busy parents have little time to cook fresh meals. The second is inactivity. Children today spend far more time in front of screens than previous generations did, and many are driven to school rather than walking or cycling, so daily exercise has declined dramatically.\n\nTackling the problem requires action on several fronts. Schools can teach nutrition and protect time for sport, while ensuring that canteens serve healthy food. Governments can tax sugary drinks, as several countries have successfully done, and restrict advertising aimed at children. Parents, for their part, can set limits on screen time and encourage active play.\n\nIn conclusion, childhood obesity is driven mainly by poor diet and sedentary lifestyles. Because the causes are social as much as individual, the solutions must involve schools, governments and families working together.",
-   "analysis": "Dạng Problem-Solution band 7: nguyên nhân trình bày theo CẶP rõ ràng ('Two factors stand out. The first... The second...'), giải pháp gán cho từng chủ thể (Schools can... Governments can... Parents...). Câu kết nâng tầm: 'the causes are social as much as individual' - nhận định tổng quát thay vì lặp lại máy móc. Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "analysis": "Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu. Dạng Problem-Solution band 7: nguyên nhân trình bày theo CẶP rõ ràng ('Two factors stand out. The first... The second...'), giải pháp gán cho từng chủ thể (Schools can... Governments can... Parents...). Câu kết nâng tầm: 'the causes are social as much as individual' - nhận định tổng quát thay vì lặp lại máy móc.",
    "phrases": [
     {
      "en": "a public health crisis",
@@ -36827,7 +36786,7 @@ const CONTENT = {
    "prompt": "Nowadays, many people measure success purely in terms of salary. Why is this? Is this a positive or negative development?",
    "dataDesc": "Dàn ý gợi ý: Mở bài - paraphrase + trả lời luôn cả hai phần (nguyên nhân + xu hướng tiêu cực). Thân 1 (vì sao): tiền dễ đo và so sánh; xã hội tiêu dùng gắn giá trị với vật chất; mạng xã hội phô trương lối sống; áp lực chi phí sống. Thân 2 (tích cực hay tiêu cực): có mặt tích cực nhỏ - động lực làm việc; nhưng chủ yếu tiêu cực: bỏ qua sức khỏe/gia đình, nghề ý nghĩa nhưng lương thấp bị coi nhẹ, căng thẳng và so sánh không hồi kết. Kết - nhắc lại: thước đo hẹp gây hại nhiều hơn lợi.",
    "model": "Success has traditionally been a broad concept, yet today it is increasingly reduced to a single figure: how much a person earns. This essay will explore the reasons behind this trend before arguing that, on the whole, it is a negative development.\n\nThere are several explanations. Salary is attractive as a measure because it is precise and easy to compare, unlike fulfilment or reputation. In addition, consumer culture constantly associates personal worth with possessions, which are bought with money, so income becomes a convenient scoreboard. Social media reinforces this by broadcasting the expensive holidays and homes of the apparently successful, while the high cost of housing in major cities means money occupies people's thoughts more than ever.\n\nAdmittedly, ambition for a higher salary can motivate people to study and work hard. Nevertheless, the overall effects strike me as harmful. When income is the sole criterion, valuable but modestly paid professions, such as nursing and teaching, are undervalued, and individuals may sacrifice their health and family life in pursuit of status. Worse still, because comparisons have no ceiling, even the well-paid may feel like failures.\n\nIn conclusion, salary dominates our idea of success because it is measurable and because modern culture equates worth with wealth. In my view, this narrow definition does more harm than good, and a richer account of success would include health, relationships and contribution to society.",
-   "analysis": "Dạng hai câu hỏi (two-part question): PHẢI trả lời cả hai câu, bài mẫu dành hẳn một đoạn thân bài cho mỗi câu hỏi và tuyên bố đáp án cho cả hai ngay ở mở bài. Cụm 'strike me as harmful' và 'comparisons have no ceiling' là diễn đạt band 8. Kết luận 'a richer account of success would include...' mở rộng khái niệm thay vì lặp lại. Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "analysis": "Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu. Dạng hai câu hỏi (two-part question): PHẢI trả lời cả hai câu, bài mẫu dành hẳn một đoạn thân bài cho mỗi câu hỏi và tuyên bố đáp án cho cả hai ngay ở mở bài. Cụm 'strike me as harmful' và 'comparisons have no ceiling' là diễn đạt band 8. Kết luận 'a richer account of success would include...' mở rộng khái niệm thay vì lặp lại.",
    "phrases": [
     {
      "en": "reduced to a single figure",
@@ -37498,7 +37457,7 @@ const CONTENT = {
    "title": "Biểu đồ hỗn hợp tròn và bảng: nguồn điện và mức tiêu thụ điện",
    "prompt": "The pie chart below shows the sources of electricity in a country in 2024, and the table shows electricity use by sector in 2015 and 2024. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "dataDesc": "Biểu đồ hỗn hợp gồm biểu đồ tròn và bảng số liệu về điện của một nước. Biểu đồ tròn: nguồn điện năm 2024 — than đá 38%, khí đốt 27%, thủy điện 18%, điện gió 11%, điện mặt trời 6%. Bảng: mức tiêu thụ điện theo ngành, đơn vị TWh — công nghiệp 420 (2015) → 510 (2024); hộ gia đình 260 → 310; giao thông vận tải 40 → 95; tổng cộng 720 → 915. Xu hướng chính: nhiên liệu hóa thạch vẫn chiếm gần 2/3 nguồn điện, năng lượng tái tạo chiếm 35%; mọi ngành đều tăng tiêu thụ, giao thông tăng mạnh nhất (hơn gấp đôi).",
-   "model": "The pie chart shows where a country's electricity came from in 2024, while the table compares how much electricity different sectors used in 2015 and 2024.\n\nOverall, fossil fuels still produced most of the country's electricity in 2024, although renewable sources supplied nearly one third of the total. At the same time, total electricity use rose in every sector shown in the table, with transport recording by far the largest increase.\n\nIn 2024, coal was the largest single source, generating 38% of electricity, followed by gas at 27%. Together, these two fossil fuels accounted for almost two thirds of supply. Hydroelectric power contributed 18%, while wind and solar power supplied 11% and 6% respectively, giving renewables a combined share of 35%.\n\nThe table shows that industry remained the biggest user, with consumption rising from 420 terawatt hours in 2015 to 510 in 2024. Household use also grew, from 260 to 310 terawatt hours. Transport used the least electricity in both years, but its consumption more than doubled, from 40 to 95 terawatt hours, probably because of the rapid growth of electric vehicles. Overall, total use increased from 720 to 915 terawatt hours, an increase of more than one quarter in nine years.",
+   "model": "The pie chart shows where a country's electricity came from in 2024, while the table compares how much electricity different sectors used in 2015 and 2024.\n\nOverall, fossil fuels still produced most of the country's electricity in 2024, although renewable sources supplied just over one third of the total. At the same time, total electricity use rose in every sector shown in the table, with transport recording by far the largest increase.\n\nIn 2024, coal was the largest single source, generating 38% of electricity, followed by gas at 27%. Together, these two fossil fuels accounted for almost two thirds of supply. Hydroelectric power contributed 18%, while wind and solar power supplied 11% and 6% respectively, giving renewables a combined share of 35%.\n\nThe table shows that industry remained the biggest user, with consumption rising from 420 terawatt hours in 2015 to 510 in 2024. Household use also grew, from 260 to 310 terawatt hours. Transport used the least electricity in both years, but its consumption more than doubled, from 40 to 95 terawatt hours, probably because of the rapid growth of electric vehicles. Overall, total use increased from 720 to 915 terawatt hours, an increase of more than one quarter in nine years.",
    "analysis": "Cấu trúc 4 đoạn: đoạn 1 paraphrase đề bài, nêu rõ hai nguồn số liệu là biểu đồ tròn và bảng. Đoạn 2 là overview, chỉ ra hai điểm lớn: nhiên liệu hóa thạch vẫn chiếm đa số và tổng tiêu thụ tăng ở mọi ngành, không đưa số liệu chi tiết. Đoạn 3 mô tả biểu đồ tròn theo nhóm (hóa thạch rồi tái tạo). Đoạn 4 mô tả bảng theo từng ngành, kết thúc bằng tổng tăng. Điểm ghi điểm: đọc biểu đồ hỗn hợp bằng cách nhóm số liệu (gộp than + khí, gộp gió + mặt trời), dùng từ nối so sánh như respectively, more than doubled và accounted for.",
    "phrases": [
     {
@@ -37659,7 +37618,7 @@ const CONTENT = {
    "prompt": "Some people believe that governments should spend more money on preventing diseases than on treating them. To what extent do you agree or disagree?",
    "dataDesc": "Dàn ý gợi ý: Mở bài - paraphrase đề bài và nêu quan điểm đồng ý phần lớn. Thân 1 (phòng bệnh hiệu quả hơn): chương trình tiêm chủng rẻ mà bảo vệ cả cộng đồng; sàng lọc định kỳ phát hiện sớm tiểu đường và ung thư khi còn dễ chữa và ít tốn kém; điều trị muộn cần phẫu thuật, nằm viện dài và thuốc đắt, gây quá tải bệnh viện. Thân 2 (thừa nhận điều trị vẫn thiết yếu): người đã mắc bệnh nặng cần chăm sóc ngay, không thể cắt giảm chi tiêu điều trị trong một sớm một chiều; cần đầu tư cả hai, nhưng cán cân nên chuyển dần sang phòng bệnh. Kết bài - khẳng định chuyển trọng tâm ngân sách sang phòng bệnh là chính sách dài hạn khôn ngoan.",
    "model": "In many countries, most of the health budget is spent on hospitals and treatment, while only a small part goes to prevention. I largely agree that governments should increase spending on preventing diseases rather than focusing mainly on curing them.\n\nPrevention is usually far cheaper and more effective than treatment. A vaccination programme, for example, costs very little per person, yet it can protect a whole community from dangerous diseases. Similarly, regular screening can detect conditions such as diabetes and cancer at an early stage, when they are easier and less expensive to treat. By contrast, late treatment often requires surgery, long hospital stays and costly medicines, which puts enormous pressure on hospitals.\n\nAdmittedly, spending on treatment cannot be reduced overnight. Patients who are already seriously ill need immediate care, and investment in hospitals, emergency services and medical research remains essential. Prevention works slowly over many years, so governments must fund both areas at the same time. The key point is that the balance should gradually change.\n\nIn conclusion, although treatment will always be necessary, shifting more money towards prevention is a wise long-term policy. It saves public money, reduces suffering and leads to a healthier population.",
-   "analysis": "Dạng Opinion với lập trường 'largely agree' (đồng ý phần lớn) và giữ nhất quán từ mở bài đến kết bài. Thân 1 dùng cặp ví dụ song song vaccination programme và regular screening, kèm cấu trúc đối chiếu By contrast để so sánh chi phí. Thân 2 thừa nhận vai trò không thể thay thế của điều trị (cannot be reduced overnight) rồi hóa giải bằng ý 'the balance should gradually change'. Cụm đắt giá: puts enormous pressure on hospitals, at an early stage, a wise long-term policy. Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "analysis": "Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu. Dạng Opinion với lập trường 'largely agree' (đồng ý phần lớn) và giữ nhất quán từ mở bài đến kết bài. Thân 1 dùng cặp ví dụ song song vaccination programme và regular screening, kèm cấu trúc đối chiếu By contrast để so sánh chi phí. Thân 2 thừa nhận vai trò không thể thay thế của điều trị (cannot be reduced overnight) rồi hóa giải bằng ý 'the balance should gradually change'. Cụm đắt giá: puts enormous pressure on hospitals, at an early stage, a wise long-term policy.",
    "phrases": [
     {
      "en": "spending on preventing diseases",
@@ -37691,7 +37650,7 @@ const CONTENT = {
    "prompt": "The bar chart below shows the number of outpatient visits at a city hospital from 2020 to 2023. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
    "dataDesc": "Biểu đồ cột đơn, đơn vị nghìn lượt khám ngoại trú tại một bệnh viện thành phố qua 4 năm. Năm 2020: 120 nghìn lượt. Năm 2021: giảm xuống 105 nghìn lượt, mức thấp nhất của cả giai đoạn. Năm 2022: tăng trở lại lên 140 nghìn lượt, tức tăng 35 nghìn lượt so với năm trước. Năm 2023: đạt 165 nghìn lượt, mức cao nhất, cao hơn năm thấp nhất 60 nghìn lượt và cao hơn năm 2020 là 45 nghìn lượt, tương đương mức tăng 37,5%. Xu hướng chính: giảm nhẹ vào năm 2021 rồi tăng liên tục và rõ rệt trong hai năm cuối.",
    "model": "The bar chart shows how many outpatient visits were recorded at a city hospital between 2020 and 2023.\n\nOverall, the number of visits fell slightly in 2021, but then rose steadily over the following two years. The highest figure was recorded in 2023, while the lowest was in 2021.\n\nIn 2020, the hospital received 120 thousand outpatient visits. In the following year, this figure dropped to 105 thousand, the lowest level of the whole period.\n\nFrom 2021 onwards, however, the trend reversed. Visits climbed to 140 thousand in 2022, an increase of 35 thousand compared with the previous year. The growth continued in 2023, when the hospital recorded 165 thousand visits. This final figure was 60 thousand higher than the lowest point in 2021 and 45 thousand above the level in 2020.",
-   "analysis": "Cấu trúc 4 đoạn chuẩn Task 1: đoạn 1 paraphrase đề bài, đoạn 2 overview nêu xu hướng chung cùng điểm cao nhất và thấp nhất, đoạn 3 mô tả hai năm đầu có xu hướng giảm, đoạn 4 mô tả giai đoạn tăng. Điểm ghi điểm: dùng the trend reversed để đánh dấu điểm đảo chiều xu hướng, và luôn kèm số chênh lệch tuyệt đối (an increase of 35 thousand) thay vì chỉ lặp lại số gốc. Đơn vị thousand được giữ nhất quán trong toàn bài. Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu.",
+   "analysis": "Ghi chú độ dài: bài mẫu luyện được viết ngắn hơn bài thi thật CÓ CHỦ Ý để học cấu trúc và ngôn ngữ (chuẩn thi thật: Task 1 tối thiểu 150 từ, Task 2 tối thiểu 250 từ); khi luyện thi thật, hãy viết đủ số từ tối thiểu. Cấu trúc 4 đoạn chuẩn Task 1: đoạn 1 paraphrase đề bài, đoạn 2 overview nêu xu hướng chung cùng điểm cao nhất và thấp nhất, đoạn 3 mô tả hai năm đầu có xu hướng giảm, đoạn 4 mô tả giai đoạn tăng. Điểm ghi điểm: dùng the trend reversed để đánh dấu điểm đảo chiều xu hướng, và luôn kèm số chênh lệch tuyệt đối (an increase of 35 thousand) thay vì chỉ lặp lại số gốc. Đơn vị thousand được giữ nhất quán trong toàn bài.",
    "phrases": [
     {
      "en": "the number of outpatient visits",
@@ -37814,7 +37773,7 @@ const CONTENT = {
     "The bottles are sorted by colour before being washed."
    ],
    "a": 2,
-   "why": "Câu bị động đúng có dạng 'are + quá khứ phân từ' - 'are sorted'. Câu đầu sai vì 'recycle' chưa chia ở dạng quá khứ phân từ, còn câu thứ hai là câu chủ động nên không phù hợp để mô tả quy trình."
+   "why": "Câu bị động đúng có dạng 'are + quá khứ phân từ' - 'are sorted'. Câu thứ hai sai vì 'recycle' chưa chia ở dạng quá khứ phân từ, còn câu thứ ba là câu chủ động nên không phù hợp để mô tả quy trình."
   },
   {
    "level": "Band 6,5",
@@ -40431,8 +40390,8 @@ const CONTENT = {
       "Next to the market"
      ],
      "a": 3,
-     "why": "Ví dụ: trong đoạn nghe có câu “Trường của Mai nằm ngay cạnh chợ và có 12 phòng học”. Vì vậy đáp án “Next to the market” đúng. Cách làm: nghe kỹ rồi đối chiếu từng ý trong đoạn nghe với đáp án.",
-     "whyOrig": "Ví dụ: trong đoạn nghe có câu “Trường của Mai nằm ngay cạnh chợ và có 12 phòng học”. Vì vậy đáp án “Next to the market” đúng. Cách làm: nghe kỹ rồi đối chiếu từng ý trong đoạn nghe với đáp án.",
+     "why": "Ví dụ: trong đoạn nghe có câu “Her school is next to the market and has 12 classrooms”. Vì vậy đáp án “Next to the market” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+     "whyOrig": "Ví dụ: trong đoạn nghe có câu Trường của Mai nằm ngay cạnh chợ và có 12 phòng học. Vì vậy đáp án “Next to the market” đúng. Cách làm: nghe kỹ rồi đối chiếu từng ý trong đoạn nghe với đáp án.",
      "whyU7": true
     }
    ]
@@ -40489,7 +40448,7 @@ const CONTENT = {
      "type": "SA",
      "q": "How much is the consultation fee?",
      "answer": "200000 dong",
-     "why": "Ví dụ: trong đoạn nghe lễ tân nói phí khám là 200000 đồng. Vì vậy đáp án “200000 dong” đúng. Cách làm: nghe kỹ con số trong đoạn nghe rồi ghi lại đúng như vậy.",
+     "why": "Ví dụ: trong đoạn nghe có câu “A: Doctor Lan is free at 9:30 on Friday and the consultation fee is 200000 dong”. Vì vậy đáp án “200000 dong” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.",
      "whyOrig": "Ví dụ: trong đoạn nghe lễ tân nói phí khám là 200000 đồng. Vì vậy đáp án “200000 dong” đúng. Cách làm: nghe kỹ con số trong đoạn nghe rồi ghi lại đúng như vậy.",
      "whyU7": true
     }
@@ -40553,8 +40512,8 @@ const CONTENT = {
       "Wear comfortable shoes"
      ],
      "a": 1,
-     "why": "Ví dụ: trong đoạn nghe có câu “Du khách sẽ xem một bộ phim 20 phút rồi mới tham gia buổi thực hành”. Vì vậy đáp án “Watch a 20 minute film” đúng. Các đáp án khác nói việc khác trong bài, không phải việc làm trước buổi thực hành.",
-     "whyOrig": "Ví dụ: trong đoạn nghe có câu “Du khách sẽ xem một bộ phim 20 phút rồi mới tham gia buổi thực hành”. Vì vậy đáp án “Watch a 20 minute film” đúng. Các đáp án khác nói việc khác trong bài, không phải việc làm trước buổi thực hành.",
+     "why": "Ví dụ: trong đoạn nghe có câu “Visitors will watch a 20 minute film and then join a hands-on workshop in Room 3”. Vì vậy đáp án “Watch a 20 minute film” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+     "whyOrig": "Ví dụ: trong đoạn nghe có câu Du khách sẽ xem một bộ phim 20 phút rồi mới tham gia buổi thực hành. Vì vậy đáp án “Watch a 20 minute film” đúng. Các đáp án khác nói việc khác trong bài, không phải việc làm trước buổi thực hành.",
      "whyU7": true
     }
    ]
@@ -40617,8 +40576,8 @@ const CONTENT = {
       "Tuesday and Thursday evenings"
      ],
      "a": 3,
-     "why": "Ví dụ: trong đoạn nghe có câu “Tình nguyện viên đọc truyện cho nhóm trẻ vào tối thứ Ba và tối thứ Năm”. Vì vậy đáp án “Tuesday and Thursday evenings” đúng. Đáp án “Monday and Wednesday evenings” sai ngày.",
-     "whyOrig": "Ví dụ: trong đoạn nghe có câu “Tình nguyện viên đọc truyện cho nhóm trẻ vào tối thứ Ba và tối thứ Năm”. Vì vậy đáp án “Tuesday and Thursday evenings” đúng. Đáp án “Monday and Wednesday evenings” sai ngày.",
+     "why": "Ví dụ: trong đoạn nghe có câu “Volunteers will read stories to groups of 6 to 8 children every Tuesday and Thursday evening”. Vì vậy đáp án “Tuesday and Thursday evenings” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+     "whyOrig": "Ví dụ: trong đoạn nghe có câu Tình nguyện viên đọc truyện cho nhóm trẻ vào tối thứ Ba và tối thứ Năm. Vì vậy đáp án Tuesday and Thursday evenings đúng. Đáp án Monday and Wednesday evenings sai ngày.",
      "whyU7": true
     }
    ]
@@ -40675,7 +40634,7 @@ const CONTENT = {
      "type": "COMP",
      "q": "The online questionnaire had ___ questions.",
      "answer": "18",
-     "why": "Ví dụ: trong đoạn nghe nhóm nói họ dùng bảng hỏi trực tuyến gồm 18 câu hỏi, rồi phỏng vấn sâu 12 sinh viên. Vì vậy đáp án “18” đúng, không phải 20.",
+     "why": "Ví dụ: trong đoạn nghe có câu “A: We used an online questionnaire with 18 questions and then interviewed 12 students in depth”. Vì vậy đáp án “18” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.",
      "whyOrig": "Ví dụ: trong đoạn nghe nhóm nói họ dùng bảng hỏi trực tuyến gồm 18 câu hỏi, rồi phỏng vấn sâu 12 sinh viên. Vì vậy đáp án “18” đúng, không phải 20.",
      "whyU7": true
     }
@@ -40739,8 +40698,8 @@ const CONTENT = {
       "120 residents"
      ],
      "a": 1,
-     "why": "Ví dụ: trong đoạn nghe có câu “Mẫu gồm 35 cư dân được phỏng vấn vào học kỳ trước”. Vì vậy đáp án “35 residents” đúng. Số 180 là số người dùng công viên trả lời khảo sát thêm, không phải số cư dân được phỏng vấn.",
-     "whyOrig": "Ví dụ: trong đoạn nghe có câu “Mẫu gồm 35 cư dân được phỏng vấn vào học kỳ trước”. Vì vậy đáp án “35 residents” đúng. Số 180 là số người dùng công viên trả lời khảo sát thêm, không phải số cư dân được phỏng vấn.",
+     "why": "Ví dụ: trong đoạn nghe có câu “B: Did you keep the sample of 35 residents who were interviewed last semester?”. Vì vậy đáp án “35 residents” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+     "whyOrig": "Ví dụ: trong đoạn nghe có câu Mẫu gồm 35 cư dân được phỏng vấn vào học kỳ trước. Vì vậy đáp án “35 residents” đúng. Số 180 là số người dùng công viên trả lời khảo sát thêm, không phải số cư dân được phỏng vấn.",
      "whyU7": true
     }
    ]
@@ -40803,8 +40762,8 @@ const CONTENT = {
       "They make it salty"
      ],
      "a": 0,
-     "why": "Ví dụ: trong đoạn nghe có câu “Vùng đất ngập nước giữ trầm tích và lọc chất ô nhiễm, nhờ đó nước sạch hơn cho các khu dân cư gần đó”. Vì vậy đáp án “They improve it” đúng.",
-     "whyOrig": "Ví dụ: trong đoạn nghe có câu “Vùng đất ngập nước giữ trầm tích và lọc chất ô nhiễm, nhờ đó nước sạch hơn cho các khu dân cư gần đó”. Vì vậy đáp án “They improve it” đúng.",
+     "why": "Ví dụ: trong đoạn nghe có câu “Wetlands also trap sediment and filter pollutants, which improves water quality for nearby neighbourhoods”. Vì vậy đáp án “They improve it” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+     "whyOrig": "Ví dụ: trong đoạn nghe có câu Vùng đất ngập nước giữ trầm tích và lọc chất ô nhiễm, nhờ đó nước sạch hơn cho các khu dân cư gần đó. Vì vậy đáp án They improve it đúng.",
      "whyU7": true
     }
    ]
@@ -40861,8 +40820,8 @@ const CONTENT = {
      "type": "SA",
      "q": "Who must finance collection under effective policy?",
      "answer": "producers",
-     "why": "Ví dụ: trong đoạn nghe có câu “Chính sách hiệu quả đòi hỏi nhà sản xuất chi tiền cho việc thu gom”. Vì vậy đáp án “producers” đúng. Cách làm: nghe kỹ xem ai phải làm việc đó trong đoạn nghe.",
-     "whyOrig": "Ví dụ: trong đoạn nghe có câu “Chính sách hiệu quả đòi hỏi nhà sản xuất chi tiền cho việc thu gom”. Vì vậy đáp án “producers” đúng. Cách làm: nghe kỹ xem ai phải làm việc đó trong đoạn nghe.",
+     "why": "Ví dụ: trong đoạn nghe có câu “Effective policy therefore requires producers to finance collection, while consumers need clear information about repair options and product lifespan”. Vì vậy đáp án “producers” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.",
+     "whyOrig": "Ví dụ: trong đoạn nghe có câu Chính sách hiệu quả đòi hỏi nhà sản xuất chi tiền cho việc thu gom. Vì vậy đáp án “producers” đúng. Cách làm: nghe kỹ xem ai phải làm việc đó trong đoạn nghe.",
      "whyU7": true
     }
    ]
