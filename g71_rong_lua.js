@@ -280,6 +280,12 @@
           if (c.w && c.vi) out.push({ w: String(c.w), vi: String(c.vi), type: String(c.w), py: "",
             theme: "", key: d.key, track: "tc", due: d.due || "" });
         });
+      } else if (tk === "t5" && typeof t5DueCards === "function") {
+        t5DueCards().forEach(function (d) {
+          var c = d.card || {};
+          if (c.w && c.vi) out.push({ w: String(c.w), vi: String(c.vi), type: String(c.w), py: "",
+            theme: "", key: d.key, track: "t5", due: d.due || "" });
+        });
       } else if (tk === "tp" && typeof tpDueCards90 === "function") {
         tpDueCards90().forEach(function (d) {
           var c = d.card || {};
@@ -299,7 +305,7 @@
       if (!item || !item.key) return false;
       if (item.track === "en" && typeof vocabBoxJudge === "function") { vocabBoxJudge(item.key, true); return true; }
       if (item.track === "zh" && typeof zhHardJudge === "function") { zhHardJudge(item.key, true); return true; }
-      if ((item.track === "tc" || item.track === "tp") && typeof vocabBoxJudge === "function") { vocabBoxJudge(item.key, true); return true; }
+      if ((item.track === "tc" || item.track === "tp" || item.track === "t5") && typeof vocabBoxJudge === "function") { vocabBoxJudge(item.key, true); return true; }
     } catch (e) {}
     return false;
   }
@@ -1923,7 +1929,7 @@
       if (!tw) { rlInput.value = ""; return; }
       var tgt = tw.seq || tw.type || tw.w;
       var done = tgt.slice(0, tw.progress);
-      var val = rlInput.value || "";
+      var val = (rlInput.value || "").normalize("NFC");
       if (val === done) return;
       if (val.indexOf(done) !== 0) { rlInput.value = done; return; }
       var rest = val.slice(done.length);
@@ -1955,11 +1961,11 @@
     var isTpTrack = (tk === "tp");
     var tw = rlTargetWord();
     var done = tw ? (tw.seq || tw.type || tw.w).slice(0, tw.progress) : "";
-    if ((rlInput.value || "") !== done && (!rlComposing || !isTpTrack)) {
+    if (((rlInput.value || "").normalize("NFC")) !== done && (!rlComposing || !isTpTrack)) {
       processRlInput();
       tw = rlTargetWord();
       done = tw ? (tw.seq || tw.type || tw.w).slice(0, tw.progress) : "";
-      if (rlInput.value !== done && (!rlComposing || !isTpTrack)) rlInput.value = done;
+      if (((rlInput.value || "").normalize("NFC")) !== done && (!rlComposing || !isTpTrack)) rlInput.value = done;
     }
     var locked = !!(battle.active !== null && battle.words[battle.active] && battle.words[battle.active].status === "advancing");
     rlInput.style.borderColor = locked ? "#F59E0B" : "#C7D2FE";

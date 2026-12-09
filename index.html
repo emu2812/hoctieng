@@ -134,7 +134,7 @@ iframe{width:100%;aspect-ratio:16/9;border:1.5px solid var(--line2);border-radiu
 .chapter-body[hidden],.stage-body[hidden]{display:none}
 body.landing-on #previewBanner,body.landing-on #tutorFloatBtn{display:none}
 .land-grid{display:grid;gap:12px;margin:16px 0}
-@media(min-width:700px){.land-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:700px){.land-grid{grid-template-columns:1fr 1fr}.land-grid .land-opt:last-child{grid-column:1/-1}} /* SUA 10/12 v289: landing 5 o track (them landT5) -> o cuoi span full-width, khong o le nua cot o hang 3 */
 .land-opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:64px;padding:14px 16px;text-align:left;border-width:1.5px}
 .land-opt b{font-size:18px}.zh-han{font-size:56px;line-height:1.4}
 .path-node.skipped .pn-st{color:var(--mut)}
@@ -317,12 +317,12 @@ details>summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 
 /* ---- UI DA NGON NGU (29/10/2026): he thi giac thong nhat, khong doi noi dung ---- */
 .lang-label{margin:10px 0 2px}
-.tracksw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.tracksw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0} /* SUA 10/12 v289: 5 nut track (them t5) -> 5 cot, nut 5 khong rot hang 2 */
 .tracksw .btn{margin:0;padding:12px 8px;text-align:center;font-size:15px;overflow-wrap:break-word;min-width:0} /* v267 A-B6: nhan dai khong tran nut */
 .tracksw .btn.on{background:var(--amber2);border-color:var(--amber)}
 .tracksw .lang-soon{opacity:.62;border-style:dashed;cursor:default}
 .tracksw .lang-soon .soon-tag{display:block;font-size:12px;color:var(--mut);font-weight:400}
-@media(max-width:699px){.tracksw{grid-template-columns:1fr 1fr}}
+@media(max-width:699px){.tracksw{grid-template-columns:1fr 1fr}.tracksw .btn:last-child{grid-column:1/-1}} /* SUA 10/12 v289: mobile giu 2 cot (5 cot o 360px chi ~60px/cot, nhan dai ~130px vo 3 dong) + nut cuoi span full-width, hang 2+2+1 chu khong nut le nua cot */
 .stat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 16px;align-items:center} /* v267 D-C01: 3-5 muc tu dong chia deu, khong con muc le loi xuong hang rieng */
 @media(max-width:699px){.stat-strip{grid-template-columns:1fr 1fr}}
 .stat-strip>*{min-width:0;overflow-wrap:break-word} /* v267 A-B4: o dai khong tran tren 360px */
@@ -502,6 +502,7 @@ input[type=text]:focus,input[type=number]:focus,input[type=email]:focus,input[ty
 <script src="g71_ban_bong_bong.js"></script>
 <script src="g71_rong_lua.js"></script>
 <script src="g71_giai_do.js"></script>
+<script src="track5-pic.js"></script>
 <script>
 "use strict";
 /* ============ SHELL BẢN MỚI — GIAI ĐOẠN 1 ============
@@ -600,7 +601,7 @@ function phDescFull(p) {
 }
 /* ---------- Store: một nguồn số liệu duy nhất ---------- */
 var LS_NEW = "ielts_rebuild_v1", LS_OLD = "ielts_standalone_v1";
-function freshState() { return { progress: {}, cards: {}, hard: {}, xp: 0, checkin: {}, studyLog: {}, savedWords: {}, goal: 30, pos: {}, skipped: [], phDone: {}, phSkipped: [], pronDiag: {}, zhPronDone: {}, zhPronSkipped: [], zhPronSpeak: {}, zhPronDiff: {}, tpPronDone: {}, tpPronSkipped: [], tpPronSpeak: {}, tpPronDiff: {}, vocabSkipped: [], wordPron: {}, pronSrs: {}, chatStars: [], chatReports: [], chatVoicePrefs: {}, testDone: false, chapterTestDone: {}, milestoneDone: {}, entryPlaced: null, entrySkipped: false, pronDiagInviteDismissed: {}, gramRuleOpen: {}, xpClaimed: {}, track: "en", trackChosen: false, authSkipped: false, zhPos: {}, zhDone: {}, zhHard: {}, zhPhDone: {}, zhPhSkipped: [], zhEntrySkipped: false, tcEntryPlaced: null, tcEntrySkipped: false, tpEntryPlaced: null, tpEntrySkipped: false, zhChapterTestDone: {}, zhMockTests: [], zhHskkScores: [], tcDone: {}, tcSpeakSkip: {}, tcHard: [], tcFixedKeys: {}, tcMockTests: [], tpDone: {}, tpSpeakSkip: {}, tpHard: [], tpFixedKeys: {}, tpMockTests: [], mems: {}, unsure: {}, videoUnknown: {}, plan: null, migrated: false, targetBand: null, pace: "vua", subMode: "dual", personalPath: null, personalExplain: "", adaptiveDone: {}, earDisc: {}, onboardingProfile: null, onboardingDone: false, myWords: [], myWordsPronNext: {}, myLinks: [], vipRequests: [], accountMerge: null, phaseExams: [], mockTests: [], skillDone: {}, writingAttempts: {}, specTutor: {}, mockPending: null, phasePending: null, xpMerge: null, forestMusic: true, freeze: { count: 0, used: [], granted: [] }, push: { enabled: false, time: "20:00", types: { srs: true, path: true, checkin: true }, permission: "default", subscribed: false, serverSynced: false, lastLocalDay: "" } }; }
+function freshState() { return { progress: {}, cards: {}, hard: {}, xp: 0, checkin: {}, studyLog: {}, savedWords: {}, goal: 30, pos: {}, skipped: [], phDone: {}, phSkipped: [], pronDiag: {}, zhPronDone: {}, zhPronSkipped: [], zhPronSpeak: {}, zhPronDiff: {}, tpPronDone: {}, tpPronSkipped: [], tpPronSpeak: {}, tpPronDiff: {}, vocabSkipped: [], wordPron: {}, pronSrs: {}, chatStars: [], chatReports: [], chatVoicePrefs: {}, testDone: false, chapterTestDone: {}, milestoneDone: {}, entryPlaced: null, entrySkipped: false, pronDiagInviteDismissed: {}, gramRuleOpen: {}, xpClaimed: {}, track: "en", trackChosen: false, authSkipped: false, zhPos: {}, zhDone: {}, zhHard: {}, zhPhDone: {}, zhPhSkipped: [], zhEntrySkipped: false, tcEntryPlaced: null, tcEntrySkipped: false, tpEntryPlaced: null, tpEntrySkipped: false, zhChapterTestDone: {}, zhMockTests: [], zhHskkScores: [], tcDone: {}, tcSpeakSkip: {}, tcHard: [], tcFixedKeys: {}, tcMockTests: [], t5EntryPlaced: null, t5EntrySkipped: false, t5Done: {}, t5SpeakSkip: {}, t5Hard: [], t5MockTests: [], tpDone: {}, tpSpeakSkip: {}, tpHard: [], tpFixedKeys: {}, tpMockTests: [], mems: {}, unsure: {}, videoUnknown: {}, plan: null, migrated: false, targetBand: null, pace: "vua", subMode: "dual", personalPath: null, personalExplain: "", adaptiveDone: {}, earDisc: {}, onboardingProfile: null, onboardingDone: false, myWords: [], myWordsPronNext: {}, myLinks: [], vipRequests: [], accountMerge: null, phaseExams: [], mockTests: [], skillDone: {}, writingAttempts: {}, specTutor: {}, mockPending: null, phasePending: null, xpMerge: null, forestMusic: true, freeze: { count: 0, used: [], granted: [] }, push: { enabled: false, time: "20:00", types: { srs: true, path: true, checkin: true }, permission: "default", subscribed: false, serverSynced: false, lastLocalDay: "" } }; }
 function saveState() { try { localStorage.setItem(LS_NEW, JSON.stringify(state)); } catch (e) {} try { if (typeof authState !== "undefined" && authState.user) scheduleSyncPush(); } catch (e2) {} }
 
 /* ---------- BỔ SUNG NỘI DUNG — từ cá nhân nhập tay (v73, Bùi lệnh 08:16 05/11) ----------
@@ -620,6 +621,7 @@ function myWordBanks() {
   try { if (typeof CONTENT !== "undefined" && CONTENT.zhVocab) banks.push({ key: "zh", label: "HSK", sets: CONTENT.zhVocab }); } catch (e) {}
   try { if (typeof TC_VOCAB !== "undefined") banks.push({ key: "tc", label: "TOEIC", sets: TC_VOCAB }); } catch (e) {}
   try { if (typeof TP_VOCAB !== "undefined") banks.push({ key: "tp", label: "TOPIK", sets: TP_VOCAB }); } catch (e) {}
+  try { if (typeof T5_VOCAB !== "undefined") banks.push({ key: "t5", label: "Lớp IELTS 0–3", sets: T5_VOCAB }); } catch (e) {}
   return banks;
 }
 function myWordsForSet(bank, setIdx) {
@@ -895,7 +897,7 @@ function wirePhotoEntry() {
    Nut TO + noi bat bang co chu 20px + nen ho phach #B45309 — KHONG dung
    btn-primary de giu luat 1 nut chinh/tab Luyen tap. */
 function photoEntryBigHTML(track) {
-  var id = "photoEntryBig" + (track === "en" ? "En" : track === "zh" ? "Zh" : track === "tc" ? "Tc" : "Tp");
+  var id = "photoEntryBig" + (track === "en" ? "En" : track === "zh" ? "Zh" : track === "tc" ? "Tc" : track === "t5" ? "T5" : "Tp");
   return '<section class="card photo-entry-big" id="' + id + '" style="margin-top:8px"><h3>📷 Chụp ảnh thêm từ</h3>'
     + '<p class="mut">Chụp một đồ vật — máy nhận ra vật đó và thêm từ vào từ vựng của bạn.</p>'
     + '<p><button class="btn" data-photoentry style="font-size:20px;padding:12px 22px;background:#B45309;color:#fff">📷 Chụp ảnh</button></p></section>'; /* v267 WB T11: nut ngan, tieu de the da noi du */
@@ -987,6 +989,7 @@ function myWordOpenSet(bank, setIdx) {
     else if (bank === "zh") openLesson({ type: "zhVocab", setKey: "zhvocab:" + setIdx, idx: setIdx });
     else if (bank === "tc" && typeof tcOpenStep === "function") tcOpenStep("v" + setIdx);
     else if (bank === "tp" && typeof tpOpenStep === "function") tpOpenStep("v" + setIdx);
+    else if (bank === "t5" && typeof t5OpenStep === "function") t5OpenStep("v" + setIdx);
     else go("practice");
   } catch (e) { go("practice"); }
 }
@@ -1639,6 +1642,7 @@ function dueCountAll(track) {
     if (t === "zh") { c.hard = zhDueHard().length; }
     else if (t === "tc") { c.hard = tcDueHard().length; c.cards = tcDueCards90().length; }
     else if (t === "tp") { c.hard = tpDueHard().length; c.cards = tpDueCards90().length; }
+    else if (t === "t5") { var dc5 = t5DueCount(); c.hard = dc5.hard; c.cards = dc5.cards; } /* v288 T5: pron lay tu pronSrsDue("t5") o duoi, khong cong dc5.pron de khoi dem trung */
     else { c.hard = dueHard().length; c.cards = dueCards().length; }
   } catch (e) {}
   try { c.pron = pronSrsDue(t).length; } catch (e) {}
@@ -3026,7 +3030,7 @@ function adaptiveIsDone(key) { var m = state.adaptiveDone || {}; var d = m[today
 function adaptiveMarkDone(key) { if (!key) return; var m = adaptiveDoneMap(); var t = todayStr(); if (!m[t]) m[t] = {}; m[t][key] = true; saveState(); }
 function adaptiveDoneCountToday(track) {
   var m = (state.adaptiveDone || {})[todayStr()] || {};
-  var prefs = { en: ["weak:en", "word:en", "pronSrs:en", "start:en", "step:en", "vocab:en", "mock:en", "phase:en"], zh: ["weak:zh", "word:zh", "pronSrs:zh", "start:zh", "zhReview", "zhTarget", "zhVocab"], tc: ["weak:tc", "word:tc", "pronSrs:tc", "start:tc", "tcHard", "tcStep"], tp: ["weak:tp", "word:tp", "pronSrs:tp", "start:tp", "tpHard", "tpStep"] }[track] || [];
+  var prefs = { en: ["weak:en", "word:en", "pronSrs:en", "start:en", "step:en", "vocab:en", "mock:en", "phase:en"], zh: ["weak:zh", "word:zh", "pronSrs:zh", "start:zh", "zhReview", "zhTarget", "zhVocab"], tc: ["weak:tc", "word:tc", "pronSrs:tc", "start:tc", "tcHard", "tcStep"], tp: ["weak:tp", "word:tp", "pronSrs:tp", "start:tp", "tpHard", "tpStep"], t5: ["weak:t5", "word:t5", "pronSrs:t5", "start:t5", "t5Hard", "t5Step"] }[track] || [];
   var plainEn = ["review", "test", "lesson"];
   var n = 0;
   Object.keys(m).forEach(function (k) { if (prefs.some(function (p) { return k.indexOf(p) === 0; }) || (track === "en" && plainEn.indexOf(k) >= 0)) n++; });
@@ -3069,6 +3073,7 @@ function adaptiveNextStep(track) {
     if (track === "zh") { var z = zhSessionTarget(); return z ? { title: z.title, action: "zhTarget" } : null; }
     if (track === "tc") { var c = tcNextStep(); return c ? { title: c.meta.title, action: "tcStep:" + c.id } : null; }
     if (track === "tp") { var p = tpNextStep(); return p ? { title: p.meta.title, action: "tpStep:" + p.id } : null; }
+    if (track === "t5") { var f5 = t5NextStep(); return f5 ? { title: f5.meta.title, action: "t5Step:" + f5.id } : null; }
   } catch (e) {}
   return null;
 }
@@ -3096,7 +3101,7 @@ function adaptiveNextHTML(track) {
   return '<section class="card" id="adaptiveNext-' + track + '"><p class="eyebrow">GỢI Ý TIẾP THEO · LỘ TRÌNH THÍCH ỨNG</p><h3>' + esc(d.title) + '</h3><p class="mut">' + esc(d.why) + '</p><div class="row"><button class="btn" data-adaptive-go="' + esc(d.action) + '">' + btn + '</button> <button class="btn" data-adaptive-go="profile">📋 Hồ sơ học của tôi →</button></div><p class="mut">Đây chỉ là gợi ý — bạn vẫn học bài nào cũng được, không bị khóa.</p></section>';
 }
 function adaptiveProfileHTML(track) {
-  var labels = { en: "Tiếng Anh · IELTS", zh: "Tiếng Trung · HSK", tc: "TOEIC", tp: "TOPIK · tiếng Hàn" };
+  var labels = { en: "Tiếng Anh · IELTS", zh: "Tiếng Trung · HSK", tc: "TOEIC", tp: "TOPIK · tiếng Hàn", t5: "Lớp IELTS 0–3" };
   var w = pronWeakData(track);
   var due = adaptiveDueCounts(track);
   var wm = adaptiveWeakestMicro(track);
@@ -3206,7 +3211,7 @@ function onbFinish(skip) {
   if (wasEdit) go("mine"); else render();
 }
 function onbHTML(track) {
-  var labels = { en: "TIẾNG ANH", zh: "TIẾNG TRUNG", tc: "TOEIC", tp: "TOPIK" };
+  var labels = { en: "TIẾNG ANH", zh: "TIẾNG TRUNG", tc: "TOEIC", tp: "TOPIK", t5: "LỚP IELTS 0–3" };
   var h = '<section class="card next-card" id="onbCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text">';
   h += '<p class="eyebrow">CHÀO BẠN MỚI · ' + (labels[track] || "TIẾNG ANH") + '</p>';
   if (onbStep === 1) {
@@ -3425,7 +3430,7 @@ function earDiscGrade(track, pairKey, ok) {
 }
 function renderEarDisc(app, l) {
   var track = l.track || state.track || "en";
-  var labels = { en: "IELTS", zh: "HSK", tc: "TOEIC", tp: "TOPIK" };
+  var labels = { en: "IELTS", zh: "HSK", tc: "TOEIC", tp: "TOPIK", t5: "IELTS 0–3" };
   var qWord = track === "zh" ? "pinyin" : "phiên âm";
   if (!l.qs) l.qs = earDiscBuildQs(track);
   var qs = l.qs;
@@ -3572,6 +3577,7 @@ function todayJourneyText(track) {
     if (track === "zh") { var seqZ = null, stZ = 1; try { seqZ = zhFullSeq(); for (var zi = 0; zi < seqZ.length; zi++) if (!seqZ[zi].done) { stZ = seqZ[zi].stage; break; } } catch (e) {} stage = stZ === 0 ? "Chặng 0 · Pinyin" : "Chặng " + stZ + " · HSK " + stZ; }
     else if (track === "tc") { var n = tcNextStep(); stage = n ? ("TOEIC · " + (n.meta && n.meta.title ? n.meta.title : "")) : "TOEIC · đã xong hết các bước"; }
     else if (track === "tp") { var p = tpNextStep(); stage = p ? ("TOPIK · " + (p.meta && p.meta.title ? p.meta.title : "")) : "TOPIK · đã xong hết các bước"; }
+    else if (track === "t5") { var n5 = t5NextStep(); stage = n5 ? ("Lớp IELTS 0–3 · " + (n5.meta && n5.meta.title ? n5.meta.title : "")) : "Lớp IELTS 0–3 · đã xong hết các bước"; }
     else { var info = homePathInfo(); stage = (info.band || "Band 0") + " · " + (info.title || ""); }
   } catch (e3) { stage = ""; }
   return stage; /* v213 A2: bo duoi "Chuoi N ngay · XP" — dai dau trang chu + Ho so da co 2 so nay. */
@@ -3964,12 +3970,12 @@ function yourJourneyInfo(track) {
     var stZ = scZ.stage;
     return { cur: stZ === 0 ? "Pinyin" : "HSK " + stZ, curSub: stZ === 0 ? "Chặng 0" : "Chặng " + stZ, next: stZ === 0 ? "HSK 1" : (stZ < 6 ? "HSK " + (stZ + 1) : null), done: scZ.doneCount, total: scZ.totalSteps, goal: goal };
   }
-  if (track === "tc" || track === "tp") {
+  if (track === "tc" || track === "tp" || track === "t5") {
     var scT = null; try { scT = trackCurrentScope89(); } catch (e) {}
     if (!scT) return null;
-    var stagesT = track === "tc" ? TC_STAGES : TP_STAGES;
+    var stagesT = track === "tc" ? TC_STAGES : (track === "t5" ? T5_STAGES : TP_STAGES);
     var stgT = stagesT[scT.stageIdx] || {};
-    return { cur: stgT.title || scT.scopeLabel, curSub: track === "tc" ? "TOEIC" : "TOPIK", next: scT.stageIdx + 1 < stagesT.length ? stagesT[scT.stageIdx + 1].title : null, done: scT.doneCount, total: scT.totalSteps, goal: goal };
+    return { cur: stgT.title || scT.scopeLabel, curSub: track === "tc" ? "TOEIC" : (track === "t5" ? "Lớp IELTS 0–3" : "TOPIK"), next: scT.stageIdx + 1 < stagesT.length ? stagesT[scT.stageIdx + 1].title : null, done: scT.doneCount, total: scT.totalSteps, goal: goal };
   }
   var startCi = 0;
   try {
@@ -4043,6 +4049,8 @@ function specTodayGo(action) {
   if (parts[0] === "tcStep") { tcOpenStep(parts.slice(1).join(":"), "home"); return; }
   if (parts[0] === "tpHard") { go("review"); return; }
   if (parts[0] === "tpStep") { tpOpenStep(parts.slice(1).join(":"), "home"); return; }
+  if (parts[0] === "t5Hard") { go("review"); return; }
+  if (parts[0] === "t5Step") { t5OpenStep(parts.slice(1).join(":"), "home"); return; }
   if (parts[0] === "zhReview") { go("review"); return; }
   if (parts[0] === "zhTarget") { try { zhOpenTarget(zhSessionTarget()); } catch (e) {} return; }
   if (parts[0] === "zhVocab") { var d = null; try { d = zhSetByKey(parts.slice(1).join(":")); } catch (e) {} if (d) openLesson({ type: "zhVocab", setKey: d.key, idx: d.idx }); return; }
@@ -4750,6 +4758,7 @@ function updateSiteTitle() {
   if (state && state.track === "zh") { h.textContent = "Học tiếng Trung từ đầu"; document.title = "Học tiếng Trung từ đầu — Bản mới"; }
   else if (state && state.track === "tc") { h.textContent = "Học TOEIC từ 450"; document.title = "Học TOEIC từ 450 — Bản mới"; }
   else if (state && state.track === "tp") { h.textContent = "Học TOPIK từ đầu"; document.title = "Học TOPIK từ đầu — Bản mới"; }
+  else if (state && state.track === "t5") { h.textContent = "Lớp IELTS 0–3"; document.title = "Lớp IELTS 0–3 — Bản mới"; }
   else { h.textContent = "Học tiếng Anh từ đầu"; document.title = "Học tiếng Anh từ đầu — Bản mới"; }
 }
 
@@ -5027,11 +5036,11 @@ function render() {
   var app = $("#app");
   if (curLesson) { renderLesson(app); applyLessonLayout(app); u7PositionUpdate(); g3FocusOrder(app); g3VocabFocus(app); updateBottomBar(); return; }
   app.classList.remove("lesson-view");
-  if (curTab === "home") { if (state.track === "zh") viewHomeZh(app); else if (state.track === "tc") viewHomeTc(app); else if (state.track === "tp") viewHomeTp(app); else { viewHome(app); try { pushShowTodayReminder(); } catch (e) {} } }
-  else if (curTab === "roadmap") { if (state.track === "zh") viewRoadmapZh(app); else if (state.track === "tc") viewRoadmapTc(app); else if (state.track === "tp") viewRoadmapTp(app); else viewRoadmap(app); }
+  if (curTab === "home") { if (state.track === "zh") viewHomeZh(app); else if (state.track === "tc") viewHomeTc(app); else if (state.track === "tp") viewHomeTp(app); else if (state.track === "t5") viewHomeT5(app); else { viewHome(app); try { pushShowTodayReminder(); } catch (e) {} } }
+  else if (curTab === "roadmap") { if (state.track === "zh") viewRoadmapZh(app); else if (state.track === "tc") viewRoadmapTc(app); else if (state.track === "tp") viewRoadmapTp(app); else if (state.track === "t5") viewRoadmapT5(app); else viewRoadmap(app); }
   else if (curTab === "mypath") viewMyPath(app);
-  else if (curTab === "practice") { if (state.track === "zh") viewPracticeZh(app); else if (state.track === "tc") viewPracticeTc(app); else if (state.track === "tp") viewPracticeTp(app); else viewPractice(app); }
-  else if (curTab === "review") { if (state.track === "zh") viewReviewZh(app); else if (state.track === "tc") viewReviewTc(app); else if (state.track === "tp") viewReviewTp(app); else viewReview(app); }
+  else if (curTab === "practice") { if (state.track === "zh") viewPracticeZh(app); else if (state.track === "tc") viewPracticeTc(app); else if (state.track === "tp") viewPracticeTp(app); else if (state.track === "t5") viewPracticeT5(app); else viewPractice(app); }
+  else if (curTab === "review") { if (state.track === "zh") viewReviewZh(app); else if (state.track === "tc") viewReviewTc(app); else if (state.track === "tp") viewReviewTp(app); else if (state.track === "t5") viewReviewT5(app); else viewReview(app); }
   else if (curTab === "native") viewNative(app);
   else if (curTab === "games") viewGamesHub(app);
   else if (curTab === "guide") viewGuide(app);
@@ -5595,6 +5604,7 @@ function homeProgressText() {
     if (state.track === "zh") { var scZh = trackCurrentScope89(); return { prog: scZh.doneCount + "/" + scZh.totalSteps, due: trackDueCount90(), pronDue: pd }; } /* v213 A2: 1 mau so scope89 */
     if (state.track === "tc") { var scTc = trackCurrentScope89(); return { prog: scTc.doneCount + "/" + scTc.totalSteps, due: trackDueCount90(), pronDue: pd }; } /* v213 A2: 1 mau so scope89 (chi buoc hoc) */
     if (state.track === "tp") { var scTp = trackCurrentScope89(); return { prog: scTp.doneCount + "/" + scTp.totalSteps, due: trackDueCount90(), pronDue: pd }; } /* v213 A2: 1 mau so scope89 (chi buoc hoc) */
+    if (state.track === "t5") { var scT5 = trackCurrentScope89(); return { prog: scT5.doneCount + "/" + scT5.totalSteps, due: trackDueCount90(), pronDue: pd }; } /* v288 T5: 1 mau so scope89 (chi buoc hoc) */
     var hp = homePathInfo(); return { prog: hp.done + "/" + hp.total, due: trackDueCount90(), pronDue: pd };
   } catch (e) { return { prog: "—", due: 0, pronDue: 0 }; }
 }
@@ -5932,7 +5942,7 @@ function viewGuide(app) {
     + '<p>AI góp ý (nhiệm vụ giao tiếp thật): bấm "Nhận giọng nói thành chữ" trước, rồi mới bấm "AI góp ý". AI chỉ đọc được bản ghi chữ nên chỉ góp ý về ý, từ, câu — không chấm phát âm, không phải điểm thi.</p>'
     + notesScoreHTML89()
     + '</details>'
-    + '<details class="guide-sec" id="guidePass"><summary><b>✅ Luật đạt/không đạt cần biết</b></summary>' + (tr === "zh" ? '<p>Kiểm tra cuối chặng: mỗi phần cần từ 50% đúng lần đầu mới tính qua; chưa qua chỉ cần học lại đúng phần yếu, các phần đã đạt không cần làm lại.</p>' : tr === "tp" ? '<p>Thi thử TOPIK I: tổng /200; từ 140 = cấp 2, 80–139 = cấp 1.</p>' : '') + '<p>Thẻ từ: quyền mic bị từ chối thì không tính đạt chuẩn (gương không tính điểm, chỉ để tự nhìn).</p></details>' /* v267 D-S11: "Luat dat/khong dat" tu details long trong guideScore thanh muc rieng cap cao; khung CEFR doi ve Ho so → Nguon noi dung */
+    + '<details class="guide-sec" id="guidePass"><summary><b>✅ Luật đạt/không đạt cần biết</b></summary>' + (tr === "zh" ? '<p>Kiểm tra cuối chặng: mỗi phần cần từ 50% đúng lần đầu mới tính qua; chưa qua chỉ cần học lại đúng phần yếu, các phần đã đạt không cần làm lại.</p>' : tr === "tp" ? '<p>Thi thử TOPIK I: tổng /200; từ 140 = cấp 2, 80–139 = cấp 1.</p>' : tr === "t5" ? '<p>Kiểm tra cuối tuần lớp IELTS 0–3: nên làm khi xong 80% bước học của tuần.</p>' : '') + '<p>Thẻ từ: quyền mic bị từ chối thì không tính đạt chuẩn (gương không tính điểm, chỉ để tự nhìn).</p></details>' /* v267 D-S11: "Luat dat/khong dat" tu details long trong guideScore thanh muc rieng cap cao; khung CEFR doi ve Ho so → Nguon noi dung */
     + '<details class="guide-sec" id="guideTerms"><summary><b>📖 Thuật ngữ hay gặp</b></summary>' + trackGlossary89().map(function (g) { return '<p><b>' + esc(g.t) + ':</b> ' + esc(g.d) + '</p>'; }).join("") + '</details>'
     + '<details class="guide-sec" id="guideAccount"><summary><b>👤 Tài khoản &amp; VIP</b></summary>'
     + '<p><b>Đăng nhập để làm gì:</b> đồng bộ tiến trình theo tài khoản sang máy khác; khách chỉ lưu trên máy này, đổi máy là mất.</p>'
@@ -6055,7 +6065,7 @@ function homeSearchEntries() {
   var trk = (typeof state !== "undefined" && state.track) || "en";
   out.push({ label: "Chẩn đoán phát âm đầu vào", sub: "đọc to · biết mình yếu âm nào", kind: "prondiag", keys: "phát âm chẩn đoán âm yếu kiểm tra đầu vào" });
   out.push({ label: "Âm yếu của tôi", sub: "Âm còn yếu + từ còn sai, gom theo âm", kind: "pronweak", keys: "phát âm âm yếu từ còn sai" });
-  if (trk === "en" || trk === "tc") out.push({ label: "Phát âm · 44 âm", sub: "Bản đồ 44 âm tiếng Anh", kind: "pronmap", keys: "phát âm 44 âm" });
+  if (trk === "en" || trk === "tc" || trk === "t5") out.push({ label: "Phát âm · 44 âm", sub: "Bản đồ 44 âm tiếng Anh", kind: "pronmap", keys: "phát âm 44 âm" });
   if (trk === "zh") out.push({ label: "Phát âm · Pinyin", sub: "Bản đồ thanh mẫu · vận mẫu · 4 thanh điệu", kind: "pronmapzh", keys: "phát âm pinyin thanh điệu thanh mẫu vận mẫu" });
   if (trk === "tp") out.push({ label: "Phát âm · Hangul", sub: "Bản đồ phụ âm · nguyên âm · batchim", kind: "pronmaptp", keys: "phát âm hangul batchim phụ âm nguyên âm" });
   return out;
@@ -6167,7 +6177,7 @@ function workspaceData(l) {
   } catch (e) {}
   if (!v) v = { key: key, id: "BKNJxpdNAtY", title: "VOA: Break the News — English in a Minute", channel: "VOA Learning English", kind: "giaitri" }; /* v174 N7: fallback VOA phai co key de hien 5 nut dang bai (VIDEO_NEW khong co muc VOA) */
   var lines = (typeof VIDEO_LINES !== "undefined" && VIDEO_LINES[key]) || [];
-  var trackName = { en: "IELTS", zh: "HSK", tc: "TOEIC", tp: "TOPIK" }[track] || "IELTS";
+  var trackName = { en: "IELTS", zh: "HSK", tc: "TOEIC", tp: "TOPIK", t5: "IELTS 0–3" }[track] || "IELTS";
   var kindLabel = (v.kind === "day") ? "Video dạy" : "Video giải trí";
   return { video: v, lines: lines, key: key, track: track, trackName: trackName, kindLabel: kindLabel }; /* v139: tra them track de TTS dung giong */
 }
@@ -8375,6 +8385,15 @@ function trackCurrentScope89() {
     var remZh = items.filter(function (it) { return !it.done; });
     return { track: "zh", scopeLabel: "chặng " + stage, remainCount: remZh.length, totalSteps: items.length, doneCount: items.length - remZh.length, remainMins: null, stage: stage, stageItems: items };
   }
+  if (t === "t5") {
+    var nx5 = t5NextStep();
+    var stageIdx5 = nx5 ? t5StepStage(nx5.id) : T5_STAGES.length - 1;
+    var stg5 = T5_STAGES[stageIdx5] || { steps: [], title: "" };
+    var learnKinds5 = ["vocab", "gram", "pron", "ex"];
+    var learnIds5 = (stg5.steps || []).filter(function (id) { var m = t5StepMeta(id); return m && learnKinds5.indexOf(m.kind) >= 0; });
+    var rem5 = learnIds5.filter(function (id) { return !(state.t5Done || {})[id]; });
+    return { track: "t5", scopeLabel: stg5.title || "Tuần 1", remainCount: rem5.length, totalSteps: learnIds5.length, doneCount: learnIds5.length - rem5.length, remainMins: null, stageIdx: stageIdx5, learnIds: learnIds5 };
+  }
   var isTc = t === "tc";
   var nx = isTc ? tcNextStep() : tpNextStep();
   var stageIdx = 0;
@@ -8531,6 +8550,7 @@ function trackKnownCards89() {
   if (t === "en") return Object.keys(state.cards || {}).filter(function (k) { return /^s\d+:/.test(k) && (state.cards[k].box || 0) >= 5; }).length;
   if (t === "zh") { var n = 0; Object.keys(state.zhHard || {}).forEach(function (k) { var h = state.zhHard[k]; if (h && h.kind === "card" && h.done) n++; }); return n; }
   if (t === "tc") return Object.keys(state.cards || {}).filter(function (k) { return k.indexOf("tc:") === 0 && (state.cards[k].box || 0) >= 5; }).length;
+  if (t === "t5") return t5KnownCount();
   return Object.keys(state.cards || {}).filter(function (k) { return k.indexOf("tp:") === 0 && (state.cards[k].box || 0) >= 5; }).length;
 }
 function trackHardCount89() {
@@ -8538,6 +8558,7 @@ function trackHardCount89() {
   if (t === "en") return Object.keys(state.hard).filter(function (k) { return !state.hard[k].done; }).length;
   if (t === "zh") return Object.keys(state.zhHard || {}).filter(function (k) { return !state.zhHard[k].done; }).length;
   if (t === "tc") return (state.tcHard || []).length;
+  if (t === "t5") return (state.t5Hard || []).length;
   return (state.tpHard || []).length;
 }
 /* Bảng chú giải theo track: mục chung + mục riêng của track. */
@@ -8554,6 +8575,10 @@ function trackGlossary89() {
   if (t === "tc") return base.concat([
     byTitle["IPA"],
     { t: "Điểm TOEIC", d: "Điểm TOEIC (Nghe + Đọc) từ 10 đến 990. Điểm càng cao nghĩa là tiếng Anh công sở càng tốt." }
+  ]);
+  if (t === "t5") return base.concat([
+    byTitle["IPA"],
+    { t: "Lớp IELTS 0–3", d: "Lớp IELTS 0–3 (Daily Vocabulary): từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh, 2 tuần đầu." }
   ]);
   return base.concat([
     { t: "Hangul", d: "Hangul là bảng chữ cái tiếng Hàn: mỗi âm tiết ghép từ phụ âm đầu, nguyên âm và phụ âm cuối (nếu có). Học thuộc bảng Hangul là bước đầu tiên." },
@@ -9204,6 +9229,10 @@ function mergeGuestIntoAccount(guest, acc) {
   ((acc && acc.tpHard) || []).forEach(function (h) { if (!merged.tpHard.some(function (x) { return x.step === h.step && x.q === h.q; })) merged.tpHard.push(h); });
   merged.tpFixedKeys = Object.assign({}, (guest && guest.tpFixedKeys) || {}, (acc && acc.tpFixedKeys) || {}); /* v266 W6 TC#8 */
   merged.tpMockTests = dedupTcTpMockTests(((guest && guest.tpMockTests) || []).concat((acc && acc.tpMockTests) || []));
+  merged.t5Done = Object.assign({}, (guest && guest.t5Done) || {}, (acc && acc.t5Done) || {});
+  merged.t5Hard = (guest && guest.t5Hard) || [];
+  ((acc && acc.t5Hard) || []).forEach(function (h) { if (!merged.t5Hard.some(function (x) { return x.step === h.step && x.q === h.q; })) merged.t5Hard.push(h); });
+  merged.t5MockTests = dedupTcTpMockTests(((guest && guest.t5MockTests) || []).concat((acc && acc.t5MockTests) || []));
   merged.vipRequests = (guest && guest.vipRequests) || [];
   (function () { var seen = {}, out = [];
     ((acc && acc.myWords) || []).forEach(function (m) { if (m && m.id) { seen[m.id] = true; out.push(m); } });
@@ -9309,7 +9338,7 @@ function syncPull(uid) {
           else if (k === "pushOpts") acc.pushOpts = r.state || null;
           else if (k === "entryPlaced") acc.entryPlaced = r.state || null;
           else if (k === "entrySkipped") acc.entrySkipped = !!r.state;
-          else if (k === "track") acc.track = (r.state === "zh" || r.state === "tc" || r.state === "tp") ? r.state : "en";
+          else if (k === "track") acc.track = (r.state === "zh" || r.state === "tc" || r.state === "tp" || r.state === "t5") ? r.state : "en";
           else if (k === "trackChosen") acc.trackChosen = !!r.state;
           else if (k === "authSkipped") acc.authSkipped = !!r.state;
           else if (k === "zhPos") acc.zhPos = r.state || {};
@@ -9332,6 +9361,11 @@ function syncPull(uid) {
           else if (k === "tpDone") acc.tpDone = r.state || {};
           else if (k === "tpHard") acc.tpHard = r.state || [];
           else if (k === "tpMockTests") acc.tpMockTests = r.state || [];
+          else if (k === "t5EntrySkipped") acc.t5EntrySkipped = !!r.state;
+          else if (k === "t5EntryPlaced") acc.t5EntryPlaced = r.state || null;
+          else if (k === "t5Done") acc.t5Done = r.state || {};
+          else if (k === "t5Hard") acc.t5Hard = r.state || [];
+          else if (k === "t5MockTests") acc.t5MockTests = r.state || [];
           else if (k === "pronDiag") acc.pronDiag = r.state || {};
           else if (k === "adaptiveDone") acc.adaptiveDone = r.state || {};
           else if (k === "onboardingProfile") acc.onboardingProfile = r.state || null;
@@ -9432,6 +9466,11 @@ function syncPush() {
       row("rb", "tpDone", state.tpDone || {});
       row("rb", "tpHard", state.tpHard || []);
       row("rb", "tpMockTests", state.tpMockTests || []);
+      row("rb", "t5EntrySkipped", !!state.t5EntrySkipped);
+      row("rb", "t5EntryPlaced", state.t5EntryPlaced || null);
+      row("rb", "t5Done", state.t5Done || {});
+      row("rb", "t5Hard", state.t5Hard || []);
+      row("rb", "t5MockTests", state.t5MockTests || []);
       row("rb", "pronDiag", state.pronDiag || {});
       row("rb", "adaptiveDone", state.adaptiveDone || {});
       row("rb", "onboardingProfile", state.onboardingProfile || null);
@@ -11515,6 +11554,7 @@ var PRON_DIAG_SETS = {
     { w: "국어", show: "국어", read: "gugeo · đọc [구거]", vi: "tiếng Hàn — môn quốc ngữ", sym: "biến âm · liên âm", symVi: "biến âm · liên âm — batchim ㄱ của 국 chuyển sang làm phụ âm đầu của 어 nên đọc [구거], không đọc “gugeo”", target: { kind: "tpPron", sym: "biến âm · liên âm" } }
   ]
 };
+PRON_DIAG_SETS.t5 = PRON_DIAG_SETS.en; /* v288 T5: chan doan phat am dung bo mau EN (12 mau, en-GB) */
 function pronDiagNorm(s) { return String(s || "").normalize("NFC").toLowerCase().replace(/[.!?,;:'"。、，；：？！·…]/g, "").replace(/\s+/g, " ").trim(); }
 /* ---------- v122: TANG 1 — thang cham duy nhat cho moi cho "doc to" ----------
    Ke hoach phat am tot nhat §2 ("mot thang, ba tang, mot loi giai thich").
@@ -11592,7 +11632,7 @@ function pronT1MarkDoneTrack(track, sym) {
     var done = pronT1Store(track, "done");
     if (!done[sym]) {
       done[sym] = true;
-      if (track === "en" || track === "tc") {
+      if (track === "en" || track === "tc" || track === "t5") {
         /* v288 Đ1 S1-C1: thắng ngay từ âm đầu — +1 XP cho mỗi âm mới thuộc qua SR,
            tối đa 10 XP (ngân sách XP của bước pron1, bằng đúng +10 của đường
            gương/AI). state.phSoundXp đếm số âm đã cộng XP. */
@@ -11600,19 +11640,20 @@ function pronT1MarkDoneTrack(track, sym) {
       }
       saveState();
     }
-    if (track === "en" || track === "tc") {
+    if (track === "en" || track === "tc" || track === "t5") {
       /* v288 Đ1 S0-1: đường SR hoàn thành bước pron1 khi đủ 44 âm (trước đây chỉ
          đường gương + AI chấm mới gọi finishStep nên khách kẹt vĩnh viễn 0/7 bước,
-         0 XP). Chỉ EN/TC — chung bản đồ 44 âm, chung kho phDone; ZH/TP có kho +
+         0 XP). Chỉ EN/TC/T5 — chung bản đồ 44 âm, chung kho phDone; ZH/TP có kho +
          luật hoàn thành riêng, không chạm. Gọi đúng 1 lần nhờ guard
          !stepDone("pron1"). XP bước: đã cộng đủ 10 qua từng âm thì finishStep
          noXp; người đã thuộc 44 âm từ trước v288 (chưa từng được cộng XP) thì
-         finishStep cộng +10 như thường. TC: ghi thêm tcDone["p0"] như đường
+         finishStep cộng +10 như thường. TC/T5: ghi thêm tcDone["p0"]/t5Done["p0"] như đường
          gương làm (phCompleteSound). */
       var all = phAllOrder();
       var allDone = all.length > 0 && all.every(function (s) { return phDone(s); });
       if (allDone && !stepDone("pron1")) finishStep("pron1", (state.phSoundXp || 0) >= 10 ? { noXp: true } : {});
       if (allDone && (track === "tc" || (state.track || "en") === "tc") && typeof tcMarkDone === "function") tcMarkDone("p0");
+      if (allDone && (track === "t5" || (state.track || "en") === "t5") && typeof t5MarkDone === "function") t5MarkDone("p0");
     }
   }
   return ok;
@@ -12089,6 +12130,7 @@ function pronAreaCardHTML(track) {
   if (track === "zh") return '<section class="card" id="zhPronAreaCard"><h3>🎯 Phát âm · Pinyin</h3><p class="mut">Thanh mẫu, vận mẫu và 4 thanh điệu — mỗi âm một bài luyện 6 bước: xem + tập, nghe phân biệt, từ đơn, cụm từ, câu mẫu, thuộc. Thanh điệu được chấm thật bằng cách đo cao độ giọng.</p><p><button class="btn" data-pron-area="zh" style="font-size:20px;padding:12px 22px;background:#B45309;color:#fff">Vào mục phát âm Pinyin</button></p></section>';
   if (track === "en") return '<section class="card" id="enPronAreaCard"><h3>🎯 Phát âm · 44 âm</h3><p class="mut">44 âm tiếng Anh — mỗi âm một bài luyện 6 bước: xem + tập, nghe phân biệt, từ đơn, cụm từ, câu mẫu, thuộc.</p><p><button class="btn" data-pron-area="en" style="font-size:20px;padding:12px 22px;background:#B45309;color:#fff">Vào mục phát âm 44 âm</button></p></section>'; /* v267 WB S4: muc Phat am EN */
   if (track === "tp") return '<section class="card" id="tpPronAreaCard"><h3>🎯 Phát âm · Hangul</h3><p class="mut">Phụ âm, nguyên âm và batchim — mỗi âm một bài luyện 6 bước: xem + tập, nghe phân biệt, từ đơn, cụm từ, câu mẫu, thuộc.</p><p><button class="btn" data-pron-area="tp" style="font-size:20px;padding:12px 22px;background:#B45309;color:#fff">Vào mục phát âm Hangul</button></p></section>';
+  if (track === "t5") return '<section class="card" id="t5PronAreaCard"><h3>🎯 Phát âm · 44 âm</h3><p class="mut">44 âm tiếng Anh — mỗi âm một bài luyện 6 bước: xem + tập, nghe phân biệt, từ đơn, cụm từ, câu mẫu, thuộc.</p><p><button class="btn" data-pron-area="t5" style="font-size:20px;padding:12px 22px;background:#B45309;color:#fff">Vào mục phát âm 44 âm</button></p></section>';
   return '<section class="card" id="tcPronAreaCard"><h3>🎯 Phát âm · 44 âm</h3><p class="mut">44 âm tiếng Anh — mỗi âm một bài luyện 6 bước: xem + tập, nghe phân biệt, từ đơn, cụm từ, câu mẫu, thuộc.</p><p><button class="btn" data-pron-area="tc" style="font-size:20px;padding:12px 22px;background:#B45309;color:#fff">Vào mục phát âm 44 âm</button></p></section>';
 }
 function pronAreaWire(scope) {
@@ -12098,6 +12140,7 @@ function pronAreaWire(scope) {
       if (t === "zh") openLesson({ type: "zhPron" });
       else if (t === "tp") openLesson({ type: "tpPron" });
       else if (t === "en") openLesson({ type: "pron", step: stepById("pron1") }); /* v267 WB S4: duong EN mo ban do 44 am tran, khong kem co TC */
+      else if (t === "t5") openLesson({ type: "pron", step: stepById("pron1"), t5Step: "p0" }); /* v288 T5: thẻ #t5PronAreaCard mở bản đồ 44 âm kèm cờ T5 (như TC) */
       else openLesson({ type: "pron", step: stepById("pron1"), tcStep: "p0" }); /* v237 W-B: thẻ #tcPronAreaCard mở bản đồ 44 âm kèm cờ TC (trước đây mở pron1 trần nên bài âm dùng ví dụ EN) */
     };
   });
@@ -12816,7 +12859,8 @@ function pronWeakData(track) {
     if (track === "tc" && k.indexOf("tc:") !== 0) return;
     if (track === "zh" && k.indexOf("zh:") !== 0) return;
     if (track === "tp" && k.indexOf("tp:") !== 0) return;
-    if (track === "en" && (k.indexOf("tc:") === 0 || k.indexOf("tp:") === 0 || k.indexOf("zh:") === 0)) return;
+    if (track === "t5" && k.indexOf("t5:") !== 0) return;
+    if (track === "en" && (k.indexOf("tc:") === 0 || k.indexOf("tp:") === 0 || k.indexOf("zh:") === 0 || k.indexOf("t5:") === 0)) return;
     var _wSrs = (state.pronSrs || {})["w:" + track + ":" + p.word];
     if (_wSrs && _wSrs.done) return; /* v179: tu da tot nghiep SRS thi roi khoi danh sach yeu */
     var info = pronWeakSymInfo(track, p.sym);
@@ -14127,6 +14171,7 @@ function renderLesson(app) {
   else if (l.type === "tpStroke") renderTpStroke(app, l); /* v210: viet chu Hangul */
   else if (l.type === "zhReviewSession") renderZhReviewSession(app, l);
   else if (l.type === "tcTpReviewSession") renderTcTpReviewSession(app, l);
+  else if (l.type === "t5ReviewSession") renderT5ReviewSession(app, l);
   else if (l.type === "zhChapterTest") renderZhChapterTest(app, l);
   else if (l.type === "zhMock") renderZhMock(app, l);
   else if (l.type === "vocab") renderVocab(app, l);
@@ -14948,14 +14993,14 @@ function vocabFlashGrade97(key, grade) {
 function vocabFlashSetFor(l) {
   var bank = l.bank || "en";
   if (bank === "zh") { var d = zhSetByKey(l.setKey); return d ? { topic: d.set.topic, cards: d.set.cards, stage: d.stage } : null; }
-  if (bank === "tc" || bank === "tp") { var s = tcTpVocab5Set(bank, l.stepId); return s ? { topic: s.topic, cards: s.cards } : null; }
+  if (bank === "tc" || bank === "tp" || bank === "t5") { var s = tcTpVocab5Set(bank, l.stepId); return s ? { topic: s.topic, cards: s.cards } : null; }
   var set0 = CONTENT.vocab[l.setIdx];
   return set0 ? { topic: set0.topic, cards: set0.cards } : null;
 }
 function vocabFlashKeyFor(l, i) {
   var bank = l.bank || "en";
   if (bank === "zh") return l.setKey + ":" + i;
-  if (bank === "tc" || bank === "tp") return bank + ":" + l.stepId + ":" + i;
+  if (bank === "tc" || bank === "tp" || bank === "t5") return bank + ":" + l.stepId + ":" + i;
   return "s" + l.setIdx + ":" + i;
 }
 /* Cham flashcard cho the ZH (giong vocabFlashGrade97 nhung tren zhHard):
@@ -15005,8 +15050,8 @@ function vocabNextSetInfo(bank, ref) {
   }
   var nid = tcTpNextVocabStep(bank, ref);
   if (!nid) return null;
-  var m = (bank === "tc" ? tcStepMeta : tpStepMeta)(nid);
-  return { title: m ? m.title : nid, open: function () { if (bank === "tc") tcOpenStep(nid, "practice"); else tpOpenStep(nid, "practice"); } };
+  var m = bank === "tc" ? tcStepMeta(nid) : bank === "t5" ? t5StepMeta(nid) : tpStepMeta(nid);
+  return { title: m ? m.title : nid, open: function () { if (bank === "tc") tcOpenStep(nid, "practice"); else if (bank === "t5") t5OpenStep(nid, "practice"); else tpOpenStep(nid, "practice"); } };
 }
 function renderVocabFlash(app, l) {
   var bank = l.bank || "en";
@@ -15050,7 +15095,7 @@ function renderVocabFlash(app, l) {
     + '<p><span class="mut">' + esc(pronShow) + '</span></p>'
     + '<div class="row"><button class="btn" id="flListen">🔊 Nghe</button>' + (fl.flipped ? '' : '<button class="btn btn-primary" id="flFlip">Lật thẻ — xem nghĩa</button>') + '</div>';
   if (fl.flipped) {
-    html += '<div id="vocabMeaningBody"><p><b>' + esc(c.vi || "") + '</b></p><p>' + esc(c.col || "") + (c.col && c.ex ? ' — ' : '') + esc(c.ex || "") + '</p><p class="mut">' + esc(c.exv || "") + '</p></div>'
+    html += '<div id="vocabMeaningBody"><p><b>' + esc(c.vi || "") + '</b></p><p>' + esc(c.col || "") + (c.col && c.ex ? ' — ' : '') + esc(c.ex || "") + '</p><p class="mut">' + esc(c.exv || "") + '</p>' + (bank === "t5" && c.note ? '<p class="mut">💡 ' + esc(c.note) + '</p>' : '') + '</div>'
       + '<p><b>Tự đánh giá — bạn nhớ từ này tới đâu?</b></p><div class="row">'
       + '<button class="btn" data-flgrade="0">😕 Chưa nhớ</button>'
       + '<button class="btn" data-flgrade="1">🤔 Khó nhớ</button>'
@@ -15102,11 +15147,11 @@ function vocabMethodsHTML97(ref, bank) {
 function vocabMethodsOpen97(bank, ref, mode) {
   if (mode === "flash") {
     if (bank === "zh") openLesson({ type: "vocabFlash", bank: "zh", setKey: ref });
-    else if (bank === "tc" || bank === "tp") openLesson({ type: "vocabFlash", bank: bank, stepId: ref });
+    else if (bank === "tc" || bank === "tp" || bank === "t5") openLesson({ type: "vocabFlash", bank: bank, stepId: ref });
     else openLesson({ type: "vocabFlash", setIdx: ref });
   } else if (mode === "quick") {
     if (bank === "zh") openLesson({ type: "zhVocabQuick", setKey: ref });
-    else if (bank === "tc" || bank === "tp") openLesson({ type: "vocabQuick", bank: bank, stepId: ref });
+    else if (bank === "tc" || bank === "tp" || bank === "t5") openLesson({ type: "vocabQuick", bank: bank, stepId: ref });
     else openLesson({ type: "vocabQuick", setIdx: ref });
   } else if (mode === "review") { backFromLesson(); go("review"); }
 }
@@ -15134,7 +15179,7 @@ function renderVocabQuickCheck(app, l) {
   var pos = qc.order[qc.qi];
   var c = cards[pos];
   var kind = qc.kinds[qc.qi];
-  var ch = bank === "tc" ? vkMultiChoiceTc(c, cards, pos, kind) : (bank === "tp" ? vkMultiChoiceTp(c, cards, pos, kind) : vkMultiChoiceEn(c, cards, pos, kind));
+  var ch = (bank === "tc" || bank === "t5") ? vkMultiChoiceTc(c, cards, pos, kind) : (bank === "tp" ? vkMultiChoiceTp(c, cards, pos, kind) : vkMultiChoiceEn(c, cards, pos, kind));
   if (!qc.answered) {
     var qHtml = '<p><b>Câu ' + (qc.qi + 1) + '/' + qc.order.length + (qc.second ? ' (ôn lại)' : '') + ':</b> ' + esc(ch.q) + ' <span class="mut">(' + vkMultiKindLabel(kind) + ')</span></p>';
     if (kind === "listen") qHtml += '<button class="btn" id="qcListen">🔊 Nghe</button> ';
@@ -17183,11 +17228,12 @@ function phCompleteSound(app, step, l, sym) {
   state.phDone[sym] = true;
   if (state.phSkipped) state.phSkipped = state.phSkipped.filter(function (x) { return x !== sym; });
   saveState();
-  try { adaptiveMarkDone("weak:" + (l.tcStep ? "tc" : "en") + ":" + sym); } catch (err) {}
+  try { adaptiveMarkDone("weak:" + (l.t5Step ? "t5" : l.tcStep ? "tc" : "en") + ":" + sym); } catch (err) {}
   var next = phNextSym();
   if (!next) {
     finishStep(step.id);
     if (l.tcStep && typeof tcMarkDone === "function") tcMarkDone(l.tcStep); /* v167 F3: hoc xong 44 am tu buoc TOEIC p0 thi ghi nhan luon buoc p0 */
+    if (l.t5Step && typeof t5MarkDone === "function") t5MarkDone(l.t5Step); /* v288 T5: hoc xong 44 am tu buoc T5 p0 thi ghi nhan luon buoc p0 */
     app.innerHTML = stepHeader(step) + finishSummaryHTML("Bạn đã học xong 44 âm!",
       '<p>Bạn đã học xong 44 âm tiếng Anh trong ' + elapsedText() + '.</p>', "", { chest: { key: step.id, title: step.title }, starsKey: step.id, appeal: "pron1" });
     wireBack(); wireNextStep();
@@ -21256,10 +21302,11 @@ function tutorCardHTML(track) {
     en: "Bạn tự lập dàn ý Writing hoặc tự soạn câu trả lời Speaking bằng ý của mình trước, AI chỉ nâng cấp chính bài đó: giữ ý, gợi ý cụm nên dùng. AI không viết thay bài cho bạn.",
     zh: "Bạn tự lập dàn ý Viết hoặc tự soạn câu trả lời Nói bằng ý của mình trước, AI chỉ nâng cấp chính bài đó: giữ ý, gợi ý cụm tiếng Trung nên dùng (kèm pinyin). AI không viết thay bài cho bạn.",
     tc: "Bạn tự lập dàn ý email hoặc tự soạn câu trả lời Nói bằng ý của mình trước, AI chỉ nâng cấp chính bài đó: giữ ý, gợi ý cụm tiếng Anh công sở nên dùng. AI không viết thay bài cho bạn.",
-    tp: "Bạn tự lập dàn ý Viết hoặc tự soạn câu trả lời Nói bằng ý của mình trước, AI chỉ nâng cấp chính bài đó: giữ ý, gợi ý cụm tiếng Hàn nên dùng. AI không viết thay bài cho bạn."
+    tp: "Bạn tự lập dàn ý Viết hoặc tự soạn câu trả lời Nói bằng ý của mình trước, AI chỉ nâng cấp chính bài đó: giữ ý, gợi ý cụm tiếng Hàn nên dùng. AI không viết thay bài cho bạn.",
+    t5: "Bạn tự viết câu tiếng Anh đơn giản bằng ý của mình trước (về gia đình, nhà cửa, đồ dùng), AI chỉ nâng cấp chính câu đó: giữ ý, gợi ý từ và cách nói đơn giản hơn. AI không viết thay bài cho bạn."
   };
-  var wBtn = { en: "Lập dàn ý Writing →", zh: "Lập dàn ý Viết →", tc: "Lập dàn ý Email →", tp: "Lập dàn ý Viết →" };
-  var sBtn = { en: "Soạn câu trả lời Speaking →", zh: "Soạn câu trả lời Nói →", tc: "Soạn câu trả lời Nói →", tp: "Soạn câu trả lời Nói →" };
+  var wBtn = { en: "Lập dàn ý Writing →", zh: "Lập dàn ý Viết →", tc: "Lập dàn ý Email →", tp: "Lập dàn ý Viết →", t5: "Viết câu đơn giản →" };
+  var sBtn = { en: "Soạn câu trả lời Speaking →", zh: "Soạn câu trả lời Nói →", tc: "Soạn câu trả lời Nói →", tp: "Soạn câu trả lời Nói →", t5: "Soạn câu trả lời Nói →" };
   var t = intro[track] ? track : "en";
   var h = '<details class="card" id="tutorCard' + track + '"><summary><b>🤖 Trò chuyện AI</b></summary>';
   h += '<p class="mut"><b>Chế độ 1 — Hỏi bài:</b> Trò chuyện với gia sư AI để hỏi bài, luyện nói, và nhận gợi ý học riêng cho bạn.</p>';
@@ -23370,7 +23417,13 @@ function specTutorPrompt(kind, draft, track) {
       newWork: isSpeak ? "không viết một bài nói mới về chủ đề" : "không viết một bài viết mới về chủ đề",
       p1: isSpeak ? "(1) BẢN NÂNG CẤP GIỮ Ý: viết lại câu trả lời, mỗi ý của học viên vẫn ở đúng chỗ, chỉ sửa cách diễn đạt cho tự nhiên và đúng ngữ pháp hơn." : "(1) DÀN Ý ĐÃ NÂNG CẤP: giữ đúng các ý của học viên, mỗi ý một dòng, chỉ sửa cách diễn đạt, thêm từ nối và cụm câu cho mạch lạc hơn.",
       p2: "(2) CỤM NÊN DÙNG: liệt kê từng cụm tiếng Hàn hay dùng được cho chính các ý này, mỗi cụm kèm nghĩa tiếng Việt ngắn và một câu ví dụ.",
-      label: isSpeak ? "CÂU TRẢ LỜI CỦA HỌC VIÊN:" : "DÀN Ý CỦA HỌC VIÊN:" }
+      label: isSpeak ? "CÂU TRẢ LỜI CỦA HỌC VIÊN:" : "DÀN Ý CỦA HỌC VIÊN:" },
+    t5: { role: isSpeak ? "Bạn là trợ giảng Nói tiếng Anh cơ bản (lớp IELTS 0–3)." : "Bạn là trợ giảng Viết tiếng Anh cơ bản (lớp IELTS 0–3).",
+      task: isSpeak ? "Học viên đã TỰ soạn câu trả lời Nói tiếng Anh đơn giản dưới đây bằng ý của mình. Nhiệm vụ của bạn: CHỈ nâng cấp chính bài này" : "Học viên đã TỰ viết câu tiếng Anh đơn giản dưới đây bằng ý của mình. Nhiệm vụ của bạn: CHỈ nâng cấp chính câu này",
+      newWork: isSpeak ? "không viết một bài nói mới về chủ đề" : "không viết một đoạn văn mới về chủ đề",
+      p1: isSpeak ? "(1) BẢN NÂNG CẤP GIỮ Ý: viết lại câu trả lời, mỗi ý của học viên vẫn ở đúng chỗ, chỉ sửa cách diễn đạt cho thật đơn giản và đúng ngữ pháp cơ bản." : "(1) BẢN NÂNG CẤP GIỮ Ý: giữ đúng các ý của học viên, mỗi câu một dòng, chỉ sửa cách diễn đạt cho thật đơn giản và đúng ngữ pháp cơ bản.",
+      p2: "(2) CỤM NÊN DÙNG: liệt kê từng cụm tiếng Anh đơn giản hay dùng được cho chính các ý này, mỗi cụm kèm nghĩa tiếng Việt ngắn và một câu ví dụ.",
+      label: isSpeak ? "CÂU TRẢ LỜI CỦA HỌC VIÊN:" : "CÂU CỦA HỌC VIÊN:" }
   };
   var r = R[track] || R.en;
   return r.role + " " + r.task + " — giữ nguyên ý, giữ nguyên thứ tự ý, không thêm ý mới, " + r.newWork + ", không viết thay bài cho học viên. Trả lời bằng tiếng Việt đơn giản, ví dụ trước - quy tắc sau, theo đúng 3 phần: " + r.p1 + " " + r.p2 + " (3) VÌ SAO SỬA THẾ: giải thích ngắn từng chỗ sửa chính, nói rõ chỗ nào là lỗi sai và chỗ nào chỉ là nâng cấp cho hay hơn.\n\n" + r.label + "\n" + draft;
@@ -23399,6 +23452,12 @@ var SPEC_TUTOR_TXT = {
     guideW: '<p><b>Ví dụ trước:</b> “서론: 온라인 수업이 점점 늘고 있다. 본론 1: 시간을 아낄 수 있다. 본론 2: 직접 만나지 못한다. 결론: 두 가지를 함께 쓰는 것이 좋다.” — rồi viết dàn ý của bạn, mỗi ý một dòng.</p>',
     guideS: '<p><b>Ví dụ trước:</b> “저는 책 읽는 것을 좋아합니다. 책을 읽으면 마음이 편해집니다.” — rồi viết câu trả lời của bạn theo ý của bạn, nói như đang trả lời giám khảo.</p>',
     phW: "Viết dàn ý Viết của bạn ở đây, mỗi ý một dòng...",
+    phS: "Viết câu trả lời Nói của bạn ở đây..." },
+  t5: { writeBtn: "Viết câu đơn giản", speakBtn: "Câu trả lời Nói",
+    titleW: "Trợ giảng — Viết câu đơn giản (lớp IELTS 0–3)", titleS: "Trợ giảng — Câu trả lời Nói (lớp IELTS 0–3)",
+    guideW: '<p><b>Ví dụ trước:</b> “My family has four people. My mother is a teacher.” — rồi viết câu của bạn theo ý của bạn, mỗi câu một dòng.</p>',
+    guideS: '<p><b>Ví dụ trước:</b> “My name is Linh. I live in Hanoi with my family.” — rồi viết câu trả lời của bạn theo ý của bạn, nói như đang trả lời câu hỏi đơn giản.</p>',
+    phW: "Viết câu tiếng Anh đơn giản của bạn ở đây, mỗi câu một dòng...",
     phS: "Viết câu trả lời Nói của bạn ở đây..." }
 };
 function renderSpecTutor(app, l) {
@@ -24067,7 +24126,7 @@ function mwPronTrackOptions() {
 }
 function myWordsPronNextHTML() {
   var nx = state.myWordsPronNext || {}, parts = [];
-  ["en", "zh", "tc", "tp"].forEach(function (tr) {
+  ["en", "zh", "tc", "tp", "t5"].forEach(function (tr) {
     var n = nx[tr];
     if (n && n.due) parts.push(myWordsPronTrackLabel(tr) + " hẹn ôn lại: " + n.due);
   });
@@ -27473,7 +27532,7 @@ function renderSpeechAnalyzer(app, l) {
 /* ---------- TRACK TIENG TRUNG HSK (26/10/2026) ---------- */
 function normZh() {
   if (!state) return;
-  if (state.track !== "zh" && state.track !== "en" && state.track !== "tc" && state.track !== "tp") state.track = "en";
+  if (state.track !== "zh" && state.track !== "en" && state.track !== "tc" && state.track !== "tp" && state.track !== "t5") state.track = "en";
   if (state.trackChosen == null) state.trackChosen = false;
   if (state.authSkipped == null) state.authSkipped = false;
   if (!state.zhPos || typeof state.zhPos !== "object") state.zhPos = {};
@@ -27490,13 +27549,21 @@ function normZh() {
   if (!state.tpSpeakSkip || typeof state.tpSpeakSkip !== "object") state.tpSpeakSkip = {}; /* v274: bai Noi xong ma chua doc to (bam "Bo qua doc to") */
   if (!Array.isArray(state.tpHard)) state.tpHard = [];
   if (!Array.isArray(state.tpMockTests)) state.tpMockTests = [];
+  if (!state.t5Done || typeof state.t5Done !== "object") state.t5Done = {};
+  if (!state.t5SpeakSkip || typeof state.t5SpeakSkip !== "object") state.t5SpeakSkip = {}; /* v288 T5: bai Noi xong ma chua doc to (bam "Bo qua doc to") */
+  if (!Array.isArray(state.t5Hard)) state.t5Hard = [];
+  if (!Array.isArray(state.t5MockTests)) state.t5MockTests = [];
+  if (!state.t5Pos || typeof state.t5Pos !== "object") state.t5Pos = {};
+  if (!Array.isArray(state.t5Skipped)) state.t5Skipped = [];
+  if (!state.t5FixedKeys || typeof state.t5FixedKeys !== "object") state.t5FixedKeys = {};
 }
 function zhSpeak(text, rate, onend) { try { if (window.speechSynthesis && window.SpeechSynthesisUtterance) { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "zh-CN"; u.rate = rate || 0.85; if (onend) u.onend = onend; window.speechSynthesis.speak(u); } } catch (e) {} } /* v126: them rate/onend cho bai nghe chep + podcast tieng Trung */
 function trackSwitchHTML(withLabel) {
   var zh = state.track === "zh";
   var tc = state.track === "tc";
   var tp = state.track === "tp";
-  var bar = '<div class="tracksw" id="trackSwitch" role="group" aria-label="Chọn ngôn ngữ học"><button class="btn' + (state.track === "en" ? " on" : "") + '" data-track-switch="en">Tiếng Anh · IELTS</button><button class="btn' + (zh ? " on" : "") + '" data-track-switch="zh">Tiếng Trung · HSK</button><button class="btn' + (tc ? " on" : "") + '" data-track-switch="tc">TOEIC</button><button class="btn' + (tp ? " on" : "") + '" data-track-switch="tp">Tiếng Hàn · TOPIK</button></div>';
+  var t5 = state.track === "t5";
+  var bar = '<div class="tracksw" id="trackSwitch" role="group" aria-label="Chọn ngôn ngữ học"><button class="btn' + (state.track === "en" ? " on" : "") + '" data-track-switch="en">Tiếng Anh · IELTS</button><button class="btn' + (zh ? " on" : "") + '" data-track-switch="zh">Tiếng Trung · HSK</button><button class="btn' + (tc ? " on" : "") + '" data-track-switch="tc">TOEIC</button><button class="btn' + (tp ? " on" : "") + '" data-track-switch="tp">Tiếng Hàn · TOPIK</button><button class="btn' + (t5 ? " on" : "") + '" data-track-switch="t5">Lớp IELTS 0–3</button></div>';
   return withLabel ? '<p class="eyebrow lang-label" id="langLabel">NGÔN NGỮ ĐANG HỌC</p>' + bar : bar;
 }
 function wireTrackSwitch() {
@@ -27523,13 +27590,14 @@ function landingNeeded() {
 function introContentHTML() {
   return '<div class="hero-pair">' + mascPairHTML(false)
     + '<div class="hero-text"><p class="eyebrow">CHÀO BẠN MỚI</p><h2>Học ngoại ngữ từ đầu, đi từng bước một</h2>'
-    + '<p class="mut">Đây là web học ngoại ngữ miễn phí: học tiếng Anh để thi IELTS, tiếng Trung theo HSK, tiếng Anh công sở theo TOEIC, tiếng Hàn theo TOPIK. Vào học là thấy ngay bước tiếp theo, không phải tự mò.</p></div></div>'
+    + '<p class="mut">Đây là web học ngoại ngữ miễn phí: học tiếng Anh để thi IELTS, tiếng Trung theo HSK, tiếng Anh công sở theo TOEIC, tiếng Hàn theo TOPIK, và lớp IELTS 0–3 cho người mới bắt đầu học tiếng Anh. Vào học là thấy ngay bước tiếp theo, không phải tự mò.</p></div></div>'
     + '<svg viewBox="0 0 360 64" width="100%" role="img" aria-label="Một buổi học mẫu: ví dụ, thực hành, kiểm tra" style="max-width:360px"><rect x="4" y="12" width="100" height="40" rx="8" fill="#fff7e0" stroke="#e8a33d"/><text x="54" y="36" text-anchor="middle" font-size="13">1. Ví dụ</text><text x="116" y="36" text-anchor="middle" font-size="16">→</text><rect x="130" y="12" width="100" height="40" rx="8" fill="#e6f4ea" stroke="#4caf50"/><text x="180" y="36" text-anchor="middle" font-size="13">2. Thực hành</text><text x="242" y="36" text-anchor="middle" font-size="16">→</text><rect x="256" y="12" width="100" height="40" rx="8" fill="#e8efff" stroke="#5b7cff"/><text x="306" y="36" text-anchor="middle" font-size="13">3. Kiểm tra</text></svg>'
-    + '<section><h3>4 con đường học</h3>'
+    + '<section><h3>5 con đường học</h3>'
     + '<p><b>Tiếng Anh · IELTS</b> — nghe, nói, đọc, viết để thi IELTS, từ Band 0 tới 7,5+. Band 0 = mới bắt đầu hoàn toàn.</p>'
     + '<p><b>Tiếng Trung · HSK</b> — chữ Hán, pinyin, nghe, nói, đọc, viết theo 6 cấp HSK. 6 cấp HSK = từ mới bắt đầu (cấp 1) tới thành thạo (cấp 6).</p>'
     + '<p><b>TOEIC · Nghe–Đọc</b> — nghe, đọc công sở để thi TOEIC, từ 450 tới 900+. Điểm TOEIC Nghe–Đọc, càng cao càng giỏi.</p>'
-    + '<p><b>Tiếng Hàn · TOPIK</b> — bảng chữ Hangul, nghe, đọc theo cấp TOPIK I, hướng lên TOPIK II. TOPIK I = cấp 1–2 cơ bản, TOPIK II = cấp 3–6 nâng cao.</p></section>'
+    + '<p><b>Tiếng Hàn · TOPIK</b> — bảng chữ Hangul, nghe, đọc theo cấp TOPIK I, hướng lên TOPIK II. TOPIK I = cấp 1–2 cơ bản, TOPIK II = cấp 3–6 nâng cao.</p>'
+    + '<p><b>Lớp IELTS 0–3</b> — từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh (Daily Vocabulary, 2 tuần đầu).</p></section>'
     + '<section><h3>Học như thế nào</h3>'
     + '<p><b>Bước 1 — Học lý thuyết:</b> từ vựng, ngữ pháp, phát âm, giải thích bằng tiếng Việt đơn giản, ví dụ trước rồi mới tới quy tắc.</p>'
     + '<p><b>Bước 2 — Thực hành:</b> nghe, đọc, nói, viết ngay sau lý thuyết, bài nào cũng có đáp án và giải thích vì sao sai.</p>'
@@ -27561,6 +27629,7 @@ function landingHTML() {
     + '<button class="btn land-opt" id="landZh"><b>Tiếng Trung · HSK</b><span class="mut">Học chữ Hán, pinyin, nghe, nói, đọc, viết theo 6 cấp HSK. 6 cấp = từ mới bắt đầu tới thành thạo.</span></button>'
     + '<button class="btn land-opt" id="landTc"><b>TOEIC · Nghe–Đọc</b><span class="mut">Luyện nghe, đọc công sở để thi TOEIC, từ 450 tới 900+. Điểm TOEIC Nghe–Đọc, càng cao càng giỏi.</span></button>'
     + '<button class="btn land-opt" id="landTp"><b>Tiếng Hàn · TOPIK</b><span class="mut">Học bảng chữ Hangul, nghe, đọc theo cấp TOPIK I, hướng lên TOPIK II. TOPIK I = cấp 1–2 cơ bản, TOPIK II = cấp 3–6 nâng cao.</span></button>'
+    + '<button class="btn land-opt" id="landT5"><b>Lớp IELTS 0–3</b><span class="mut">Từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh (Daily Vocabulary, 2 tuần đầu).</span></button>'
     + '</div></section>';
 }
 /* Man gioi thieu mo lai: chi danh cho nguoi da co track/tien trinh (landingNeeded
@@ -27591,6 +27660,7 @@ function wireLanding() {
   var z = $("#landZh"); if (z) z.onclick = function () { chooseLandingTrack("zh"); };
   var tc = $("#landTc"); if (tc) tc.onclick = function () { chooseLandingTrack("tc"); };
   var tp = $("#landTp"); if (tp) tp.onclick = function () { chooseLandingTrack("tp"); };
+  var t5 = $("#landT5"); if (t5) t5.onclick = function () { chooseLandingTrack("t5"); };
 }
 function isZhNewUser() {
   if (state.zhEntryPlaced || state.zhEntrySkipped) return false;
@@ -32007,15 +32077,15 @@ function paginateQuiz(app, qCls, pfx, finishBtnId) {
    vong render lesson nhu EN/ZH nen tu ve lai sau moi tuong tac). */
 var tcTpVocab5Sess = null;
 function tcTpVocab5Set(track, stepId) {
-  var m = (track === "tc" ? tcStepMeta : tpStepMeta)(stepId);
+  var m = (track === "tc" ? tcStepMeta : track === "t5" ? t5StepMeta : tpStepMeta)(stepId);
   if (!m || m.kind !== "vocab") return null;
-  var s = (track === "tc" ? TC_VOCAB : TP_VOCAB)[m.ref];
+  var s = (track === "tc" ? TC_VOCAB : track === "t5" ? T5_VOCAB : TP_VOCAB)[m.ref];
   return s || null;
 }
 function tcTpVocab5Key(track, stepId, i) { return track + ":" + stepId + ":" + i; }
 function tcTpNextVocabStep(track, stepId) {
-  var order = track === "tc" ? tcFlatOrder() : tpFlatOrder();
-  var meta = track === "tc" ? tcStepMeta : tpStepMeta;
+  var order = track === "tc" ? tcFlatOrder() : track === "t5" ? t5FlatOrder() : tpFlatOrder();
+  var meta = track === "tc" ? tcStepMeta : track === "t5" ? t5StepMeta : tpStepMeta;
   var i = order.indexOf(stepId);
   for (var j = i + 1; j < order.length; j++) { var m = meta(order[j]); if (m && m.kind === "vocab") return order[j]; }
   return null;
@@ -32023,6 +32093,7 @@ function tcTpNextVocabStep(track, stepId) {
 function tcTpRecordVocabError(track, stepId, q, correct, why) {
   try {
     if (track === "tc") tcAddHard(stepId, q, correct, why);
+    else if (track === "t5") t5AddHard(stepId, q, correct, why);
     else tpAddHard(stepId, q, correct, why);
   } catch (e) {}
 }
@@ -32092,7 +32163,7 @@ function tcTpVkPanelHTML(sess, vk, c, cards, pos) {
      trong cau that -> 4 Doc lai (TC: AI cham tung am, diem khong khoa the;
      TP: nghe + doc to, tu xac nhan) -> 5 Go tu. Tu + nghia + cau that hien
      ngay tu buoc 1 (khong lat the, khong peek). */
-  var isTc = sess.track === "tc";
+  var isTc = sess.track === "tc" || sess.track === "t5"; /* v288 T5: the T5 dung duong TC (tieng Anh, speak en-GB, vkMultiChoiceTc) */
   /* v118b (Bui 06:16): bo han hai dong nhan o dau the — "Kieu X/5" (+ hau to diem phat am) va "Buoc nay nho". Diem AI (TC) van hien o khu ket qua cham buoc 4 (#ttCheckResult); TP tu v237 co AI cham sau 4 tieu chi sau khi doc to (chi VIP, xem tpWordAiBlockHTML). */
   var h = '';
   if (vk.step === 0) {
@@ -32189,7 +32260,7 @@ function tcTpVocab5Advance(sess, known) {
   state.cards[key] = { box: box, due: due, boxDay: (known ? tDay : cur.boxDay) };
   if (gained && (cur.box || 0) === 0) { try { var __dsC6 = cards[pos]; if (__dsC6) DaySum_logWord(sess.track, __dsC6.w, __dsC6.vi); } catch (e) {} } /* v215 (5b) */
   if (gained || !known) awardXp(1);
-  var posKey = sess.track === "tc" ? "tcPos" : "tpPos";
+  var posKey = sess.track === "tc" ? "tcPos" : sess.track === "t5" ? "t5Pos" : "tpPos";
   state[posKey][sess.stepId] = pos + 1;
   sess.pos = pos + 1;
   saveState();
@@ -32197,7 +32268,7 @@ function tcTpVocab5Advance(sess, known) {
     /* v103 P1.4: hoc xong ca bo 5 buoc = xong buoc (nhu nut "Xong bai nay"
        (+10 XP) cu): danh dau xong +10 XP — tcMarkDone/tpMarkDone chi
        cong 1 lan (da xong thi tra false). */
-    try { if (sess.track === "tc") tcMarkDone(sess.stepId); else tpMarkDone(sess.stepId); } catch (e) {}
+    try { if (sess.track === "tc") tcMarkDone(sess.stepId); else if (sess.track === "t5") t5MarkDone(sess.stepId); else tpMarkDone(sess.stepId); } catch (e) {}
     renderTcTpVocab5(sess.track, sess.stepId, sess.back); return;
   }
   if ((sess.pos) % 5 === 0) {
@@ -32222,7 +32293,7 @@ function tcTpVocab5Skip(sess) {
   if (sess.wrongs.indexOf(pos) < 0) sess.wrongs.push(pos);
   var cur = state.cards[key] || { box: 0 };
   if (!cur.due) state.cards[key] = { box: cur.box || 0, due: addDaysStr(todayStr(), 1) };
-  var posKey = sess.track === "tc" ? "tcPos" : "tpPos";
+  var posKey = sess.track === "tc" ? "tcPos" : sess.track === "t5" ? "t5Pos" : "tpPos";
   state[posKey][sess.stepId] = pos + 1;
   sess.pos = pos + 1;
   saveState();
@@ -32230,13 +32301,13 @@ function tcTpVocab5Skip(sess) {
   /* v107d: nhu vocabSkipCard cua the Anh — ham nay con duoc goi qua nut Bo qua o thanh duoi sau luot cham, duong do truoc day render ma khong cuon. */ vkScrollCardTop();
 }
 function tcTpVocab5FinishHTML(sess, cards, allSkipped) {
-  var isTc = sess.track === "tc";
-  var meta = (isTc ? tcStepMeta : tpStepMeta)(sess.stepId);
+  var isTc = sess.track === "tc" || sess.track === "t5";
+  var meta = sess.track === "tc" ? tcStepMeta(sess.stepId) : sess.track === "t5" ? t5StepMeta(sess.stepId) : tpStepMeta(sess.stepId);
   var title = meta ? meta.title : sess.stepId;
   var firstTryN = Object.keys(sess.firstTry).filter(function (k) { return sess.firstTry[k]; }).length;
   var wrongHTML = sess.wrongs.length ? '<div class="sumcard"><b>Thẻ chưa vững (' + sess.wrongs.length + '):</b> ' + sess.wrongs.map(function (i) { var cc = cards[i]; return esc(cc.w); }).join(", ") + ' — các thẻ này sẽ xuất hiện lại theo lịch ôn.</div>' : "";
   var nextId = tcTpNextVocabStep(sess.track, sess.stepId);
-  var nextMeta = nextId ? (isTc ? tcStepMeta : tpStepMeta)(nextId) : null;
+  var nextMeta = nextId ? (sess.track === "tc" ? tcStepMeta(nextId) : sess.track === "t5" ? t5StepMeta(nextId) : tpStepMeta(nextId)) : null;
   /* v107b: khong ghi "da hoc xong" khi toan bo qua; mo lai bo da xong thi
      khong hien "0/15 the thuoc ngay lan dau · 0 giay" gia (firstTry rong). */
   var noRunData = Object.keys(sess.firstTry).length === 0;
@@ -32263,17 +32334,18 @@ function tcTpVocab5FinishHTML(sess, cards, allSkipped) {
 function renderTcTpVocab5(track, stepId, back) {
   document.body.classList.add("lesson-vocab"); /* v120: an thanh tren trong suot bai the tu TC/TP */
   var isTc = track === "tc";
-  if (isTc) tcNorm(); else tpNorm();
+  var isT5 = track === "t5";
+  if (isTc) tcNorm(); else if (isT5) t5Norm(); else tpNorm();
   var app = document.getElementById("app"); if (!app) return;
   var s = tcTpVocab5Set(track, stepId);
   if (!s) { toast("Bộ từ này chưa có."); return; }
   var cards = s.cards || [];
-  var meta = (isTc ? tcStepMeta : tpStepMeta)(stepId);
+  var meta = isTc ? tcStepMeta(stepId) : isT5 ? t5StepMeta(stepId) : tpStepMeta(stepId);
   var backTab = back || "practice";
-  var skipBanner = isTc ? tcSkipBanner(stepId) : tpSkipBanner(stepId);
-  var backBtn = isTc ? tcBackBtnHTML(backTab) : tpBackBtnHTML(backTab);
+  var skipBanner = isTc ? tcSkipBanner(stepId) : isT5 ? t5SkipBanner(stepId) : tpSkipBanner(stepId);
+  var backBtn = (isTc || isT5) ? tcBackBtnHTML(backTab) : tpBackBtnHTML(backTab);
   if (!tcTpVocab5Sess || tcTpVocab5Sess.track !== track || tcTpVocab5Sess.stepId !== stepId) {
-    var posKey = isTc ? "tcPos" : "tpPos";
+    var posKey = isTc ? "tcPos" : isT5 ? "t5Pos" : "tpPos";
     tcTpVocab5Sess = { track: track, stepId: stepId, back: backTab, pos: (state[posKey] || {})[stepId] || 0, l: {}, review: null, firstTry: {}, wrongs: [], startedAt: Date.now() };
     lessonStart = Date.now();
   }
@@ -32281,24 +32353,24 @@ function renderTcTpVocab5(track, stepId, back) {
   sess.back = backTab;
   var jumpTo = function (i) {
     sess.pos = Math.max(0, Math.min(cards.length - 1, i));
-    var pk = isTc ? "tcPos" : "tpPos";
+    var pk = isTc ? "tcPos" : isT5 ? "t5Pos" : "tpPos";
     state[pk][stepId] = sess.pos;
     sess.review = null;
     saveState();
     renderTcTpVocab5(track, stepId, backTab);
   };
-  if (isTc) window.__tcShow = jumpTo; else window.__tpShow = jumpTo;
+  if (isTc) window.__tcShow = jumpTo; else if (isT5) window.__t5Show = jumpTo; else window.__tpShow = jumpTo;
   /* Man ket: da hoc het bo (mo lai bo da xong hoac vua hoc xong). */
   if (sess.pos >= cards.length) {
     var allSkipped = true;
     for (var ski = 0; ski < cards.length; ski++) if ((state.vocabSkipped || []).indexOf(tcTpVocab5Key(track, stepId, ski)) < 0) { allSkipped = false; break; }
-    if (!allSkipped) { if (isTc) tcMarkDone(stepId); else tpMarkDone(stepId); }
-    app.innerHTML = backBtn + skipBanner + '<section class="card"><p class="eyebrow">' + (isTc ? "TOEIC" : "TOPIK") + ' · TỪ VỰNG</p><h2>' + esc(s.topic) + '</h2>' + tcTpVocab5FinishHTML(sess, cards, allSkipped) + '</section>';
-    if (isTc) { tcWireBack(backTab); } else { tpWireBack(backTab); }
-    var rd = $("#ttRedo"); if (rd) rd.onclick = function () { var pk2 = isTc ? "tcPos" : "tpPos"; state[pk2][stepId] = 0; sess.pos = 0; sess.firstTry = {}; sess.wrongs = []; sess.review = null; lessonStart = Date.now(); saveState(); renderTcTpVocab5(track, stepId, backTab); };
+    if (!allSkipped) { if (isTc) tcMarkDone(stepId); else if (isT5) t5MarkDone(stepId); else tpMarkDone(stepId); }
+    app.innerHTML = backBtn + skipBanner + '<section class="card"><p class="eyebrow">' + (isTc ? "TOEIC" : isT5 ? "Lớp IELTS 0–3" : "TOPIK") + ' · TỪ VỰNG</p><h2>' + esc(s.topic) + '</h2>' + tcTpVocab5FinishHTML(sess, cards, allSkipped) + '</section>';
+    if (isTc || isT5) { tcWireBack(backTab); } else { tpWireBack(backTab); }
+    var rd = $("#ttRedo"); if (rd) rd.onclick = function () { var pk2 = isTc ? "tcPos" : isT5 ? "t5Pos" : "tpPos"; state[pk2][stepId] = 0; sess.pos = 0; sess.firstTry = {}; sess.wrongs = []; sess.review = null; lessonStart = Date.now(); saveState(); renderTcTpVocab5(track, stepId, backTab); };
     var qb = $("#ttQuick"); if (qb) qb.onclick = function () { openLesson({ type: "vocabQuick", bank: track, stepId: stepId }); };
     var fb = $("#ttFlash"); if (fb) fb.onclick = function () { openLesson({ type: "vocabFlash", bank: track, stepId: stepId }); };
-    var nb = $("#ttNextSet"); if (nb) nb.onclick = function () { var nid = tcTpNextVocabStep(track, stepId); if (nid) { if (isTc) tcOpenStep(nid, backTab); else tpOpenStep(nid, backTab); } };
+    var nb = $("#ttNextSet"); if (nb) nb.onclick = function () { var nid = tcTpNextVocabStep(track, stepId); if (nid) { if (isTc) tcOpenStep(nid, backTab); else if (isT5) t5OpenStep(nid, backTab); else tpOpenStep(nid, backTab); } };
     try { u7PositionUpdate(); } catch (e108c) {}
     return;
   }
@@ -32308,15 +32380,15 @@ function renderTcTpVocab5(track, stepId, back) {
     if (rv.qi >= rv.wrongs.length) { sess.review = null; renderTcTpVocab5(track, stepId, backTab); return; }
     var wItem = rv.wrongs[rv.qi];
     var wc = cards[wItem.pos];
-    var wch = isTc ? vkMultiChoiceTc(wc, cards, wItem.pos, wItem.kind) : vkMultiChoiceTp(wc, cards, wItem.pos, wItem.kind);
-    var vrHtml = backBtn + skipBanner + '<section class="card"><p class="eyebrow">' + (isTc ? "TOEIC" : "TOPIK") + ' · TỪ VỰNG</p><h2>' + esc(s.topic) + '</h2><div class="qblock"><p><b>Câu ' + (rv.qi + 1) + '/' + rv.wrongs.length + ':</b> ' + esc(wch.q) + ' <span class="mut">(' + vkMultiKindLabel(wItem.kind) + ')</span></p>';
+    var wch = (isTc || isT5) ? vkMultiChoiceTc(wc, cards, wItem.pos, wItem.kind) : vkMultiChoiceTp(wc, cards, wItem.pos, wItem.kind);
+    var vrHtml = backBtn + skipBanner + '<section class="card"><p class="eyebrow">' + (isTc ? "TOEIC" : isT5 ? "Lớp IELTS 0–3" : "TOPIK") + ' · TỪ VỰNG</p><h2>' + esc(s.topic) + '</h2><div class="qblock"><p><b>Câu ' + (rv.qi + 1) + '/' + rv.wrongs.length + ':</b> ' + esc(wch.q) + ' <span class="mut">(' + vkMultiKindLabel(wItem.kind) + ')</span></p>';
     if (wItem.kind === "listen") vrHtml += '<button class="btn" id="ttRevListen">🔊 Nghe lại</button> ';
     vrHtml += '<div class="row">' + vkChoiceBtnsHTML("ttrevchoice", wch) + '</div>';
     if (rv.answered) vrHtml += '<div class="why show">' + (rv.picked === wch.a ? 'Đúng rồi — ' : 'Chưa đúng — đáp án đúng: ' + esc(wch.options[wch.a]) + '. ') + esc(wch.why) + '</div><button class="btn btn-primary" id="ttRevNext">' + (rv.qi + 1 >= rv.wrongs.length ? 'Về thẻ tiếp theo →' : 'Câu tiếp theo →') + '</button>';
     vrHtml += '</div></section>';
     app.innerHTML = vrHtml;
-    if (isTc) tcWireBack(backTab); else tpWireBack(backTab);
-    var vrL = $("#ttRevListen"); if (vrL) vrL.onclick = function () { if (isTc) speak(wc.w); else tpSpeak(wc.w); };
+    if (isTc || isT5) tcWireBack(backTab); else tpWireBack(backTab);
+    var vrL = $("#ttRevListen"); if (vrL) vrL.onclick = function () { if (isTc || isT5) speak(wc.w); else tpSpeak(wc.w); };
     $$("[data-ttrevchoice]").forEach(function (b) { b.onclick = function () { if (rv.answered) return; rv.picked = +b.dataset.ttrevchoice; rv.answered = true; renderTcTpVocab5(track, stepId, backTab); }; });
     var vrN = $("#ttRevNext"); if (vrN) vrN.onclick = function () { rv.qi++; rv.answered = false; rv.picked = -1; renderTcTpVocab5(track, stepId, backTab); };
     try { u7PositionUpdate(); } catch (e108c) {}
@@ -32348,13 +32420,13 @@ function renderTcTpVocab5(track, stepId, back) {
   /* v109: anh minh hoa chi hien o buoc 1 + 3 (nhu the Anh/ZH). */
   var ttShowImg = ttStep === 0 || ttStep === 2;
   var ttRound = gd23VocabRound(pos, cards.length);
-  var pronShow = isTc ? (c.ipa || "") : (c.r || "");
+  var pronShow = (isTc || isT5) ? (c.ipa || "") : (c.r || "");
   var html = vkLessonHeadHTML(pos, cards.length, ttStep + 1) + skipBanner + '<section class="card">' /* v120: man hoc chi con thanh tien do + nut X — bo nut Quay lai, tieu de bo, bo dem The/Vong/Nac nho */
     + '<div class="qblock vocab-card"><div class="bigletter' + (ttWordMode === "small" ? ' step2word' : '') + '" id="cardBig">' + (ttWordMode === "mask" ? '···' : esc(c.w)) + '</div>'
     + (ttWordMode === "mask" ? '<p class="mut" style="text-align:center;margin-top:4px">Từ đang được che đi — hãy nhớ lại rồi trả lời</p>' : '')
     + (ttWordMode === "big" ? '<p class="vocab-focus-line"><span class="mut">' + esc(pronShow) + '</span>' + (c.personal ? ' <span class="chip">Cá nhân</span>' : '') + vkUnsureHTML(c) + '</p>' : '')
     + vkCardImageHTML(c, ttShowImg)
-    + (ttShowBody ? '<div id="vocabMeaningBody">' + (ttShowMeaning ? '<p class="vocab-focus-line"><b>' + esc(c.vi || "") + '</b></p>' : '') + '<p>' + esc(ttMaskEx ? vkMaskWord(c.col || "", c.w) : (c.col || "")) + ((c.col && c.ex) ? ' — ' : '') + esc(ttMaskEx ? vkMaskWord(c.ex || "", c.w) : (c.ex || "")) + '</p>' + (ttShowExv ? '<p class="mut">' + esc(c.exv || "") + '</p>' : '') + (c.use ? '<p>📖 <b>Cách dùng:</b> ' + esc(c.use) + '</p>' : '') + (c.err ? '<p>⚠️ <b>Lỗi thường gặp:</b> ' + esc(c.err) + '</p>' : '') + (ttStep === 0 && c.personal && c.myEx && c.sen ? '<p class="mut">Giải thích: ' + esc(c.myEx) + '</p>' : '') + '</div>' : '')
+    + (ttShowBody ? '<div id="vocabMeaningBody">' + (ttShowMeaning ? '<p class="vocab-focus-line"><b>' + esc(c.vi || "") + '</b></p>' : '') + '<p>' + esc(ttMaskEx ? vkMaskWord(c.col || "", c.w) : (c.col || "")) + ((c.col && c.ex) ? ' — ' : '') + esc(ttMaskEx ? vkMaskWord(c.ex || "", c.w) : (c.ex || "")) + '</p>' + (ttShowExv ? '<p class="mut">' + esc(c.exv || "") + '</p>' : '') + (c.use ? '<p>📖 <b>Cách dùng:</b> ' + esc(c.use) + '</p>' : '') + (c.err ? '<p>⚠️ <b>Lỗi thường gặp:</b> ' + esc(c.err) + '</p>' : '') + (ttStep === 0 && c.personal && c.myEx && c.sen ? '<p class="mut">Giải thích: ' + esc(c.myEx) + '</p>' : '') + (ttStep === 0 && isT5 && c.note ? '<p class="mut">💡 ' + esc(c.note) + '</p>' : '') + '</div>' : '')
     + tcTpVkPanelHTML(sess, vk, c, cards, pos)
     /* v124: bo guong video thuong o buoc 4 — thay bang nut guong quy dao MR trong panel (chi-camera, co quy dao). */
     + (ttStep !== 4 ? '<div class="row" style="margin-top:8px"><button class="btn" id="ttListen">🔊 Nghe</button></div>' : '')
@@ -32366,24 +32438,24 @@ function renderTcTpVocab5(track, stepId, back) {
      tpOpenStep ghi thang app.innerHTML nen khong chay u7PositionUpdate(). */
   try { u7PositionUpdate(); } catch (e108c) {}
   try { g3FocusOrder(app); g3VocabFocus(app); } catch (eG3) {}
-  if (isTc) { tcWireBack(backTab); } else { tpWireBack(backTab); }
+  if (isTc || isT5) { tcWireBack(backTab); } else { tpWireBack(backTab); }
   /* v107: khoi phuc HTML ket qua cham phat am lan gan nhat cua the nay (bi
      render xoa) de nguoi hoc van doc duoc diem + phan hoi theo am. */
   if (vk.pronResultHTML) { var tprEl = $("#ttCheckResult"); if (tprEl) { tprEl.innerHTML = vk.pronResultHTML; var tprRb = tprEl.querySelector(".vocab-retry"); if (tprRb) tprRb.onclick = vocabKnownRetry; } }
   try { if (typeof fitBigLetter === "function") fitBigLetter(); } catch (e) {}
   wireVocabMethods97(app, stepId, track);
-  var tl = $("#ttListen"); if (tl) tl.onclick = function () { if (isTc) speak(c.w); else tpSpeak(c.w); };
+  var tl = $("#ttListen"); if (tl) tl.onclick = function () { if (isTc || isT5) speak(c.w); else tpSpeak(c.w); };
   var vkCl = $("#vkCloseBtn"); if (vkCl) vkCl.onclick = function () { go(backTab); }; /* v120: nut X dong man hoc */
   var tpv = $("#ttPrev"); if (tpv) tpv.onclick = function () { if (sess.pos > 0) jumpTo(sess.pos - 1); };
-  var tlm = $("#ttListenModel"); if (tlm) tlm.onclick = function () { vkSpeakBtnState(tlm, c.w, function (done) { if (isTc) speak(c.w, null, done); else tpSpeak(c.w); }, vk); /* v107d: nhu nut Nghe cua the Anh/Trung — bam Nghe cung dua dau the ve khung nhin. */ vkScrollCardTop(); };
+  var tlm = $("#ttListenModel"); if (tlm) tlm.onclick = function () { vkSpeakBtnState(tlm, c.w, function (done) { if (isTc || isT5) speak(c.w, null, done); else tpSpeak(c.w); }, vk); /* v107d: nhu nut Nghe cua the Anh/Trung — bam Nghe cung dua dau the ve khung nhin. */ vkScrollCardTop(); };
   var thn = $("#ttHeardNext"); if (thn) thn.onclick = function () { vk.heard = true; vk.step = 1; renderTcTpVocab5(track, stepId, backTab); vkScrollCardTop(); };
   var tpn = $("#ttPronNext"); if (tpn) tpn.onclick = function () { vk.step = 4; renderTcTpVocab5(track, stepId, backTab); vkScrollCardTop(); };
   var tpr = $("#ttPronRetry"); if (tpr) tpr.onclick = function () { vk.pronDone = false; vk.pronAttempted = false; vk.pronScore = null; vk.pronMirror = null; vk.pronResultHTML = ""; vk.t1 = ""; vk.tpAi = null; vk.tcAi = null; vk.tcHeard = ""; vk.tcScore = null; vk.p3 = p3New(); renderTcTpVocab5(track, stepId, backTab); vkScrollCardTop(); };
-  var tcPe = $("#p3ErrHear"); if (tcPe) tcPe.onclick = function () { if (track === "tc") speak(c.w); else tpSpeak(c.w); };
+  var tcPe = $("#p3ErrHear"); if (tcPe) tcPe.onclick = function () { if (track === "tc" || track === "t5") speak(c.w); else tpSpeak(c.w); };
   var tc = $("#ttTypeCheck"); if (tc) tc.onclick = function () {
     var inp = $("#ttTypeInp"); var val = inp ? inp.value : "";
     vk.typeDraft = val;
-    var sc = isTc ? vkTypeScoreTc(val, c.w) : vkTypeScoreTp(val, c.w);
+    var sc = (isTc || isT5) ? vkTypeScoreTc(val, c.w) : vkTypeScoreTp(val, c.w);
     if (sc.ok) { vk.typeDone = true; vk.typeWhy = ""; renderTcTpVocab5(track, stepId, backTab); }
     else {
       vk.typeWhy = sc.whyText;
@@ -32393,7 +32465,7 @@ function renderTcTpVocab5(track, stepId, back) {
   };
   $$("[data-ttchoice]").forEach(function (b) { b.onclick = function () {
     if (vk.choiceAnswered) return;
-    var ch = vkStepChoice(isTc ? "tc" : "tp", c, cards, pos, vk.step);
+    var ch = vkStepChoice((isTc || isT5) ? "tc" : "tp", c, cards, pos, vk.step);
     var kind = ch.kind;
     var picked = +b.dataset.ttchoice;
     if (picked === ch.a) { vk.choiceAnswered = true; vk.choiceWhy = "Đúng rồi ✓"; /* v267 WB T15: phan hoi 1 dong, tu+nghia da hien tren man */ }
@@ -32407,7 +32479,7 @@ function renderTcTpVocab5(track, stepId, back) {
   }; });
   wirePhotoEntry(); /* v109: nut "Chụp ảnh thêm từ" trong khu từ vựng. */
   var cn = $("#ttChoiceNext"); if (cn) cn.onclick = function () { vk.step = vk.step + 1; vk.choiceAnswered = false; vk.choiceWhy = ""; renderTcTpVocab5(track, stepId, backTab); vkScrollCardTop(); };
-  var cl = $("#ttChoiceListen"); if (cl) cl.onclick = function () { if (isTc) speak(c.w); else tpSpeak(c.w); };
+  var cl = $("#ttChoiceListen"); if (cl) cl.onclick = function () { if (isTc || isT5) speak(c.w); else tpSpeak(c.w); };
   var sk = $("#ttSkipBtn"); if (sk) sk.onclick = function () { tcTpVocab5Skip(sess); vkScrollCardTop(); };
   var pb = $("#ttPronBtn"); if (pb) pb.onclick = function () {
     /* v124: nut guong chi-camera (quy dao) — bam mo, bam lai dung (giu quy dao
@@ -33662,6 +33734,766 @@ function viewReviewTc(app) {
   pronSrsWireReview();
   app.querySelectorAll("[data-tccard-review]").forEach(function (b) { b.onclick = function () { var parts = (b.dataset.tccardReview || "").split(":"); var stepId = parts[0], ci = +parts[1]; tcOpenStep(stepId, "review"); if (window.__tcShow && !isNaN(ci)) window.__tcShow(ci); }; });
   u3WireCause(app); /* v184 TID U3: o chon nguyen nhan tai tung loi */
+}
+
+
+/* ---------- TRACK 5 — LỚP IELTS 0–3 (Daily Vocabulary, 2 tuần) — v288 C2 ----------
+   Nguon du lieu: T5_VOCAB / T5_GRAMMAR / T5_EX / T5_CHECK / T5_STAGES
+   (content-new.js, C1). Track id "t5", hien thi "Lớp IELTS 0–3".
+   Bai tu vung (kind v) tai dung renderTcTpVocab5("t5", ...) — duong TC
+   (tieng Anh, speak en-GB, vkMultiChoiceTc); bai phat am p0 tai dung ban do
+   44 am EN chung kho phDone. Bai tranh dung module track5-pic.js. */
+var T5_STAGE_GOALS = [
+  { goal: "Dùng tiếng Anh cơ bản nhất: đếm số 1–100, đọc giờ, nói ngày–tháng–mùa, dùng đại từ nhân xưng và từ vựng gia đình.",
+    can: ["Đếm và đọc số 1–100, đọc giờ đúng (o'clock, past, to, half past, quarter).", "Nói ngày trong tuần, tháng, mùa với on/in/at đúng.", "Dùng đại từ I/you/he/she/it/we/they, tân ngữ me/him/her và sở hữu my/your/his/her.", "Dùng 72 từ về số, ngày–tháng–mùa và gia đình.", "Dịch câu đơn giản về gia đình và thời gian sang tiếng Anh."] },
+  { goal: "Mô tả nhà cửa và đồ dùng quanh mình bằng câu đơn giản: There is/are, giới từ chỉ vị trí, đồ cá nhân và quần áo.",
+    can: ["Gọi tên 10 phòng trong nhà và 15 đồ dùng trong nhà qua tranh.", "Dùng 11 giới từ chỉ vị trí (in, on, under, behind, between...) qua tranh mèo và hộp.", "Dùng There is/There are để giới thiệu đồ vật trong nhà.", "Dùng 15 từ đồ cá nhân và 14 từ quần áo (kể cả từ luôn số nhiều: glasses, trousers, shorts, socks).", "Dịch câu đơn giản về đồ vật và vị trí sang tiếng Anh."] }
+];
+/* Toa do hotspot tranh gioi tu (SPEC §7.3 — uoc luong bang mat, C4 kiem lai
+   tren web that, nhat la "behind" va "under"). Module track5-pic.js co bang
+   mac dinh giong het; truyen ro qua opts.positions de web lam chu du lieu. */
+var T5_PREP_POSITIONS = {
+  "in": { x_pct: 12, y_pct: 18 }, "on": { x_pct: 30, y_pct: 16 },
+  "under": { x_pct: 46, y_pct: 26 }, "in front of": { x_pct: 64, y_pct: 21 },
+  "behind": { x_pct: 90, y_pct: 22 }, "next to": { x_pct: 18, y_pct: 55 },
+  "above": { x_pct: 35, y_pct: 46 }, "between": { x_pct: 73, y_pct: 56 },
+  "on the left": { x_pct: 11, y_pct: 85 }, "on the right": { x_pct: 86, y_pct: 85 },
+  "opposite": { x_pct: 48, y_pct: 85 }
+};
+/* Bai tap di kem sau moi bai ngu phap (g -> x). */
+var T5_GRAM_EX = { g0: "x0", g1: "x1", g2: "x2", g3: "x3", g4: "x5", g5: "x7", g6: "x9" };
+/* So -> chu (de chap nhan ca dang so lan dang chu o bai dien so/gio, vd "7" = "seven"). */
+var T5_NUM_WORDS = { "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "11": "eleven", "12": "twelve", "13": "thirteen", "14": "fourteen", "15": "fifteen", "16": "sixteen", "17": "seventeen", "18": "eighteen", "19": "nineteen", "20": "twenty", "30": "thirty", "40": "forty", "50": "fifty", "60": "sixty", "70": "seventy", "80": "eighty", "90": "ninety", "100": "one hundred" };
+var t5CheckPoolCache = {};
+function t5VocabSetBySection(sec) {
+  var out = null;
+  (typeof T5_VOCAB !== "undefined" ? T5_VOCAB : []).forEach(function (s) { if (s.section === sec) out = s; });
+  return out;
+}
+function isT5NewUser() {
+  if (state.t5EntryPlaced || state.t5EntrySkipped) return false;
+  if (Object.keys(state.t5Done || {}).length > 0) return false;
+  if ((state.t5Hard || []).length > 0) return false;
+  return true;
+}
+function t5CheckStore() {
+  if (!state.t5CheckDone || typeof state.t5CheckDone !== "object") state.t5CheckDone = {};
+  return state.t5CheckDone;
+}
+function t5SkipBanner(id) {
+  t5Norm();
+  var nx = t5NextStep(); if (!nx || nx.id === id) return "";
+  if (t5StepStatus(id) !== "open") return "";
+  var order = t5FlatOrder(); var oi = order.indexOf(id), ni = order.indexOf(nx.id);
+  if (oi < 0 || ni < 0 || oi <= ni) return "";
+  order.slice(0, oi).forEach(function (s) { var m = t5StepMeta(s); if (!m || m.kind === "check") return; if (t5StepStatus(s) === "open" && state.t5Skipped.indexOf(s) < 0) state.t5Skipped.push(s); });
+  saveState();
+  return ""; /* nhu tcSkipBanner v267 WB T7: bo banner khoi man bai hoc; tac dung phu gom buoc bo qua o tren giu nguyen */
+}
+function t5StepBtnHTML(id, label) {
+  var m = t5StepMeta(id); if (!m) return "";
+  var st = t5StepStatus(id);
+  var mark = st === "done" ? " ✓" : " →";
+  return '<button class="btn" data-t5step="' + esc(id) + '">' + esc(label || m.title) + mark + '</button>';
+}
+function wireT5(scope) {
+  (scope || document).querySelectorAll("[data-t5step]").forEach(function (b) {
+    b.onclick = function () { t5OpenStep(b.dataset.t5step, curTab); };
+  });
+  (scope || document).querySelectorAll("[data-t5next]").forEach(function (b) {
+    b.onclick = function () { var n = t5NextStep(); if (n) t5OpenStep(n.id, curTab); else toast("Bạn đã xong hết các bước lớp IELTS 0–3 hiện có."); };
+  });
+  msWire(scope);
+}
+function t5OpenStep(id, backTab) {
+  t5Norm();
+  var m = t5StepMeta(id); if (!m) return;
+  var app = document.getElementById("app"); if (!app) return;
+  var back = backTab || "practice";
+  var skipBanner = t5SkipBanner(id);
+  if (m.kind === "vocab") { renderTcTpVocab5("t5", id, back); vkScrollCardTop(); return; }
+  if (m.kind === "gram") { t5OpenGram(app, m, id, back, skipBanner); return; }
+  if (m.kind === "ex") { t5OpenEx(app, m, id, back, skipBanner); return; }
+  if (m.kind === "pron") { t5OpenPron(app, m, id, back, skipBanner); return; }
+  if (m.kind === "check") { t5OpenCheck(app, m, id, back, skipBanner); return; }
+}
+/* ---------- Bai ngu phap T5: quy tac + bang + vi du (co nut Nghe) ---------- */
+function t5OpenGram(app, m, id, back, skipBanner) {
+  var g = T5_GRAMMAR[m.ref]; if (!g) { toast("Bài ngữ pháp này chưa có."); return; }
+  var h = tcBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">LỚP IELTS 0–3 · NGỮ PHÁP · MỨC ' + esc(g.level || "0–3") + '</p><h2>' + esc(g.name) + '</h2>';
+  h += '<ol>' + (g.rules || []).map(function (r) { return '<li>' + esc(r) + '</li>'; }).join("") + '</ol>';
+  if (g.table && g.table.headers && g.table.rows) {
+    h += '<table><tr>' + g.table.headers.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join("") + '</tr>'
+      + g.table.rows.map(function (row) { return '<tr>' + row.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join("") + '</tr>'; }).join("") + '</table>';
+  }
+  if (g.notes) {
+    h += Object.keys(g.notes).map(function (k) { return '<p class="mut">💡 <b>' + esc(k) + ':</b> ' + esc(g.notes[k]) + '</p>'; }).join("");
+  }
+  if (g.examples && g.examples.length) {
+    h += '<p><b>Ví dụ:</b></p>' + g.examples.map(function (e, ei) { return '<p>· ' + esc(e.t) + ' <button class="btn" data-t5gramex="' + ei + '">🔊 Nghe</button></p>'; }).join("");
+  }
+  h += '<p class="mut">Làm bài tập đi kèm để nhớ lâu hơn — bài tập nằm ngay sau bài này trong lộ trình.</p>'
+    + '<div class="row"><button class="btn btn-primary" id="t5GramFinish">Xong bài này (+10 XP)</button>'
+    + (T5_GRAM_EX[id] ? '<button class="btn" id="t5GramExBtn">Làm bài tập của bài này →</button>' : '') + '</div></section>';
+  app.innerHTML = h;
+  tcWireBack(back);
+  app.querySelectorAll("[data-t5gramex]").forEach(function (b) { b.onclick = function () { try { speak(g.examples[+b.dataset.t5gramex].s); } catch (e) {} }; });
+  var fin = document.getElementById("t5GramFinish");
+  if (fin) fin.onclick = function () { if (t5MarkDone(id)) { fin.textContent = "Đã xong ✓"; fin.disabled = true; } };
+  var exb = document.getElementById("t5GramExBtn");
+  if (exb) exb.onclick = function () { t5OpenStep(T5_GRAM_EX[id], back); };
+}
+
+/* ---------- Chuan hoa dap an tu luan (dung cho bai tap + kiem tra) ---------- */
+function t5NormAnswer(s) {
+  var t = String(s || "").toLowerCase();
+  t = t.replace(/[’‘]/g, "'").replace(/-/g, " ").replace(/[^a-z0-9: ]/g, " ");
+  var parts = t.split(/\s+/).filter(Boolean).map(function (tok) {
+    if (/^\d+$/.test(tok)) {
+      if (T5_NUM_WORDS[tok]) return T5_NUM_WORDS[tok];
+      var n = parseInt(tok, 10);
+      if (n > 20 && n < 100) { var tens = Math.floor(n / 10) * 10, ones = n % 10; return (T5_NUM_WORDS[String(tens)] || String(tens)) + (ones ? " " + (T5_NUM_WORDS[String(ones)] || String(ones)) : ""); }
+      return tok;
+    }
+    if (tok === "o") return "oh";
+    if (tok === "oclock") return "o'clock";
+    return tok;
+  });
+  return parts.join(" ").replace(/\s+/g, " ").trim();
+}
+function t5SaIsOk(user, model) { return t5NormAnswer(user) !== "" && t5NormAnswer(user) === t5NormAnswer(model); }
+/* ---------- Bai tap T5 ---------- */
+function t5OpenEx(app, m, id, back, skipBanner) {
+  var ex = T5_EX[m.ref]; if (!ex) { toast("Bài tập này chưa có."); return; }
+  var head = tcBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">LỚP IELTS 0–3 · BÀI TẬP · MỤC ' + esc(ex.section || "") + '</p><h2>' + esc(ex.prompt_vi || ("Bài tập mục " + (ex.section || ""))) + '</h2>';
+  if (ex.type === "picture_label") {
+    var vset = t5VocabSetBySection(ex.section);
+    var isRoom = ex.section === "s7";
+    app.innerHTML = head + '<div id="t5PicBox"></div>'
+      + '<div class="row" style="margin-top:10px"><button class="btn btn-primary" id="t5ExFinish" disabled>Xong bài này (+10 XP)</button></div></section>';
+    tcWireBack(back);
+    var box = document.getElementById("t5PicBox");
+    var finBtn = document.getElementById("t5ExFinish");
+    var donePic = function () { if (finBtn) finBtn.disabled = false; };
+    try {
+      var handle = (isRoom ? T5PicExercises.renderT5PicRoom : T5PicExercises.renderT5PicClothes)(box, ex.items || [], {
+        imageSrc: "assets/track5/" + (isRoom ? "t5-room.png" : "t5-clothes.png"),
+        vocab: vset ? vset.cards : [],
+        onComplete: function (r) { t5MarkDone(id); toast("Bài tranh xong: đúng " + r.score + "/" + r.total + " — đã ghi +10 XP."); donePic(); }
+      });
+      if (handle && handle.isDone && handle.isDone()) donePic();
+    } catch (e) { box.innerHTML = '<p class="mut">Bài tranh chưa mở được — thử tải lại trang.</p>'; }
+    if (finBtn) finBtn.onclick = function () { if (t5MarkDone(id)) { finBtn.textContent = "Đã xong ✓"; finBtn.disabled = true; } };
+    return;
+  }
+  if (ex.type === "write_sentences") {
+    var vset8 = t5VocabSetBySection("s8");
+    app.innerHTML = head
+      + '<p class="mut">Bài này không có đáp án duy nhất — 3 câu mẫu dưới đây là gợi ý. Bạn tự viết 3 câu của mình (dùng giới từ đã học) rồi đối chiếu với câu mẫu.</p>'
+      + (ex.items || []).map(function (it, i) { return '<div class="qblock"><p><b>' + esc(it.q) + '</b></p><p class="mut">Câu mẫu: ' + esc(it.a) + ' <button class="btn" data-t5exhear="' + i + '">🔊 Nghe</button></p></div>'; }).join("")
+      + '<div id="t5PicBox"></div>'
+      + '<div class="row" style="margin-top:10px"><button class="btn" id="t5PrepBtn">Mở bài tranh giới từ →</button><button class="btn btn-primary" id="t5ExFinish">Tôi đã viết xong 3 câu (+10 XP)</button></div></section>';
+    tcWireBack(back);
+    app.querySelectorAll("[data-t5exhear]").forEach(function (b) { b.onclick = function () { try { speak(ex.items[+b.dataset.t5exhear].a); } catch (e) {} }; });
+    var pb = document.getElementById("t5PrepBtn");
+    if (pb) pb.onclick = function () {
+      pb.disabled = true;
+      try {
+        T5PicExercises.renderT5Prepositions(document.getElementById("t5PicBox"), vset8 ? vset8.cards : [], {
+          imageSrc: "assets/track5/t5-prepositions.png", vocab: vset8 ? vset8.cards : [], positions: T5_PREP_POSITIONS,
+          onComplete: function (r) { toast("Bài tranh giới từ xong: đúng " + r.score + "/" + r.total + "."); }
+        });
+      } catch (e) { document.getElementById("t5PicBox").innerHTML = '<p class="mut">Bài tranh chưa mở được — thử tải lại trang.</p>'; }
+    };
+    var fin2 = document.getElementById("t5ExFinish");
+    if (fin2) fin2.onclick = function () { if (t5MarkDone(id)) { fin2.textContent = "Đã xong ✓"; fin2.disabled = true; } };
+    return;
+  }
+  /* fill_table / translate_vi_en: tu luan, cham tung cau ngay, phan trang 1 cau/man. */
+  var items = ex.items || [];
+  var st = { answered: {}, score: 0 };
+  var h2 = head + '<p class="mut">Gõ đáp án rồi bấm “Chấm câu này” — đúng/sai biết ngay, câu sai vào Sổ lỗi sai để ôn lại. Đáp án mẫu hiện sau khi chấm.</p>';
+  items.forEach(function (it, i) {
+    h2 += '<div class="qblock t5q"><p><b>Câu ' + (i + 1) + '/' + items.length + ':</b> ' + esc(it.q) + '</p>'
+      + '<div class="row"><input type="text" id="t5sa' + i + '" placeholder="Gõ đáp án…" style="flex:1" autocomplete="off"><button class="btn btn-primary" data-t5sacheck="' + i + '">Chấm câu này</button></div>'
+      + '<div id="t5safb' + i + '"></div></div>';
+  });
+  h2 += '<div class="row" style="margin-top:10px"><button class="btn btn-primary" id="t5ExFinish" disabled>Xong bài này (+10 XP)</button></div></section>';
+  app.innerHTML = h2;
+  tcWireBack(back);
+  var fin3 = document.getElementById("t5ExFinish");
+  var checkOne = function (i) {
+    if (st.answered[i]) return;
+    var it = items[i];
+    var inp = document.getElementById("t5sa" + i);
+    var val = inp ? inp.value : "";
+    var ok = t5SaIsOk(val, it.a);
+    st.answered[i] = { ok: ok, val: val };
+    if (ok) { st.score++; t5HardJudge90(id, it.q, true); } else t5AddHard(id, it.q, it.a, "Đáp án mẫu: " + it.a);
+    if (inp) inp.disabled = true;
+    var btn = app.querySelector('[data-t5sacheck="' + i + '"]'); if (btn) btn.disabled = true;
+    var fb = document.getElementById("t5safb" + i);
+    if (fb) fb.innerHTML = '<div class="why show"><p><b>' + (ok ? 'Đúng rồi ✓' : 'Chưa đúng — đáp án mẫu: ' + esc(it.a)) + '</b></p><p><button class="btn" data-t5sahear="' + i + '">🔊 Nghe đáp án mẫu</button></p></div>';
+    var hb = fb ? fb.querySelector('[data-t5sahear="' + i + '"]') : null;
+    if (hb) hb.onclick = function () { try { speak(it.a); } catch (e) {} };
+    if (Object.keys(st.answered).length >= items.length && fin3) fin3.disabled = false;
+  };
+  items.forEach(function (it, i) {
+    var btn = app.querySelector('[data-t5sacheck="' + i + '"]');
+    if (btn) btn.onclick = function () { checkOne(i); };
+    var inp = document.getElementById("t5sa" + i);
+    if (inp) inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); checkOne(i); } });
+  });
+  if (fin3) fin3.onclick = function () {
+    if (t5MarkDone(id)) { fin3.textContent = "Đã xong ✓"; fin3.disabled = true; }
+    toast("Bài tập xong: đúng " + st.score + "/" + items.length + ".");
+  };
+  paginateQuiz(app, "t5q", "t5", "t5ExFinish");
+}
+/* ---------- Bai phat am p0: ban do 44 am EN ---------- */
+function t5OpenPron(app, m, id, back, skipBanner) {
+  var pr = (typeof TC_PRON !== "undefined" && TC_PRON[0]) ? TC_PRON[0] : null;
+  var done = 0;
+  try { done = Object.keys(state.phDone || {}).filter(function (k) { return state.phDone[k]; }).length; } catch (e) {}
+  app.innerHTML = tcBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">LỚP IELTS 0–3 · PHÁT ÂM</p><h2>' + esc((pr && pr.title) || "Phát âm: 44 âm tiếng Anh") + '</h2>'
+    + '<p class="mut">Học phát âm trước khi học từ mới — thuộc 44 âm rồi thì nghe và đọc từ nào cũng dễ hơn. Bản đồ 44 âm học theo thứ tự: xong âm trước mới mở âm sau.</p>'
+    + '<p><b>Đã thuộc ' + done + '/44 âm.</b></p>'
+    + '<div class="row"><button class="btn btn-primary" id="t5PronMapGo">Vào bản đồ 44 âm →</button></div>'
+    + '<div class="row" style="margin-top:8px"><button class="btn" id="t5PronFinish">Xong bài này (+10 XP)</button></div></section>';
+  tcWireBack(back);
+  document.getElementById("t5PronMapGo").onclick = function () { openLesson({ type: "pron", step: stepById("pron1"), t5Step: id }); };
+  var fin = document.getElementById("t5PronFinish");
+  fin.onclick = function () { if (t5MarkDone(id)) { fin.textContent = "Đã xong ✓"; fin.disabled = true; } };
+}
+
+/* ---------- Kiem tra cuoi tuan: pool lap luc chay tu 101 dap an T5_EX ----------
+   c0 = WEEK 1 (s1,s2,s3,s4,s5) = 57 cau; c1 = WEEK 2 (s6,s7,s9,s10) = 41 cau.
+   s8e1 (3 cau viet cau, khong co dap an duy nhat) KHONG vao pool.
+   fill_table / translate -> SA (cham khoan dung, doi chieu dap an mau);
+   picture_label -> MC (nhieu tu chinh muc do). */
+function t5CheckQuestions(weekIdx) {
+  if (t5CheckPoolCache[weekIdx]) return t5CheckPoolCache[weekIdx];
+  var exIdx = weekIdx === 0 ? [0, 1, 2, 3, 4] : [5, 6, 8, 9];
+  var qs = [];
+  exIdx.forEach(function (ei) {
+    var ex = T5_EX[ei]; if (!ex || !ex.items) return;
+    var vset = t5VocabSetBySection(ex.section);
+    var vmap = {};
+    (vset ? vset.cards : []).forEach(function (c) { vmap[c.w] = c; });
+    ex.items.forEach(function (it, ii) {
+      var key = "c" + weekIdx + ":" + ex.section + "e1#" + ii;
+      if (ex.type === "picture_label") {
+        var pool = ex.items.map(function (x) { return x.a; });
+        var others = pool.filter(function (w, k) { return k !== ii; });
+        var opts = [it.a].concat(others.slice(0, 3));
+        opts = gameShuffle(opts);
+        var v = vmap[it.a] || {};
+        qs.push({ type: "MC", q: it.q, o: opts, a: opts.indexOf(it.a), why: it.a + ": " + (v.vi || "") + ".", key: key, exIdx: ei });
+      } else {
+        qs.push({ type: "SA", q: it.q, a: it.a, why: "Đáp án mẫu: " + it.a, key: key, exIdx: ei });
+      }
+    });
+  });
+  t5CheckPoolCache[weekIdx] = qs;
+  return qs;
+}
+function t5HardJudge90(step, q, ok) {
+  t5Norm();
+  var r = tcTpHardJudge90(state.t5Hard, step, q, ok);
+  if (r && r.done) {
+    try { if (!state.t5FixedKeys) state.t5FixedKeys = {}; state.t5FixedKeys[step + "::" + q] = true; } catch (e) {}
+    try { DaySum_logFixed("t5", step + "::" + q); } catch (e2) {}
+    saveState();
+  }
+  return r;
+}
+function t5HardOptions(h, allHard) {
+  var pools = t5CheckQuestions(0).concat(t5CheckQuestions(1));
+  for (var i = 0; i < pools.length; i++) {
+    var qq = pools[i];
+    if (qq && qq.type === "MC" && qq.q === h.q && qq.o && qq.o.length >= 2) return { options: qq.o.slice(), a: qq.a };
+  }
+  var opts = [String(h.ans)], seen = {};
+  seen[String(h.ans)] = true;
+  (allHard || []).forEach(function (x) {
+    if (opts.length >= 4) return;
+    var v = String(x.ans || "");
+    if (v && !seen[v]) { seen[v] = true; opts.push(v); }
+  });
+  if (opts.length < 2) return null;
+  var at = String(h.q).length % opts.length;
+  var shuffled = opts.slice();
+  var correct = shuffled.splice(0, 1)[0];
+  shuffled.splice(at, 0, correct);
+  return { options: shuffled, a: at };
+}
+function t5OpenCheck(app, m, id, back, skipBanner) {
+  var weekIdx = m.ref;
+  var qs = t5CheckQuestions(weekIdx);
+  var head = tcBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">LỚP IELTS 0–3 · KIỂM TRA CUỐI TUẦN ' + (weekIdx + 1) + '</p><h2>' + esc(m.title) + '</h2>';
+  if (!qs.length) {
+    app.innerHTML = head + '<p>Kiểm tra này chưa mở — quay lại sau nhé.</p><p class="mut">Sắp mở.</p></section>';
+    tcWireBack(back);
+    return;
+  }
+  var st = { answered: {}, score: 0 };
+  var h2 = head + '<p class="mut">Làm từng câu, bấm Chấm để biết đúng/sai ngay. Câu sai vào Sổ lỗi sai để ôn lại. Nên làm khi đã xong 80% bước học của tuần.</p>';
+  qs.forEach(function (qq, i) {
+    h2 += '<div class="qblock t5q"><p><b>Câu ' + (i + 1) + '/' + qs.length + ':</b> ' + esc(qq.q) + '</p>';
+    if (qq.type === "MC") {
+      h2 += '<div class="row">' + qq.o.map(function (op, oi) { return '<button class="btn" data-t5chmc="' + i + ':' + oi + '">' + esc(op) + '</button>'; }).join("") + '</div>';
+    } else {
+      h2 += '<div class="row"><input type="text" id="t5chsa' + i + '" placeholder="Gõ đáp án…" style="flex:1" autocomplete="off"><button class="btn btn-primary" data-t5chsa="' + i + '">Chấm câu này</button></div>';
+    }
+    h2 += '<div id="t5chfb' + i + '"></div></div>';
+  });
+  h2 += '<div class="row" style="margin-top:10px"><button class="btn btn-primary" id="t5FinishBtn" disabled>Xem kết quả</button></div></section>';
+  app.innerHTML = h2;
+  tcWireBack(back);
+  var fin = document.getElementById("t5FinishBtn");
+  var markAnswered = function (i) {
+    if (Object.keys(st.answered).length >= qs.length && fin) fin.disabled = false;
+  };
+  var judgeOne = function (i, ok, pickedText) {
+    var qq = qs[i];
+    if (ok) { st.score++; t5HardJudge90(id, qq.q, true); }
+    else t5AddHard(id, qq.q, qq.type === "MC" ? qq.o[qq.a] : qq.a, qq.why);
+  };
+  qs.forEach(function (qq, i) {
+    if (qq.type === "MC") {
+      app.querySelectorAll('[data-t5chmc^="' + i + ':"]').forEach(function (b) {
+        b.onclick = function () {
+          if (st.answered[i]) return;
+          var oi = +b.dataset.t5chmc.split(":")[1];
+          var ok = oi === qq.a;
+          st.answered[i] = { ok: ok, picked: qq.o[oi] };
+          app.querySelectorAll('[data-t5chmc^="' + i + ':"]').forEach(function (x) { x.disabled = true; });
+          var fb = document.getElementById("t5chfb" + i);
+          if (fb) fb.innerHTML = '<div class="why show"><p><b>' + (ok ? 'Đúng rồi ✓' : 'Chưa đúng — đáp án đúng: ' + esc(qq.o[qq.a])) + '</b></p><p class="mut">' + esc(qq.why) + '</p></div>';
+          judgeOne(i, ok);
+          markAnswered(i);
+        };
+      });
+    } else {
+      var btn = app.querySelector('[data-t5chsa="' + i + '"]');
+      var checkSa = function () {
+        if (st.answered[i]) return;
+        var inp = document.getElementById("t5chsa" + i);
+        var val = inp ? inp.value : "";
+        var ok = t5SaIsOk(val, qq.a);
+        st.answered[i] = { ok: ok, picked: val };
+        if (inp) inp.disabled = true;
+        if (btn) btn.disabled = true;
+        var fb = document.getElementById("t5chfb" + i);
+        if (fb) fb.innerHTML = '<div class="why show"><p><b>' + (ok ? 'Đúng rồi ✓' : 'Chưa đúng — đáp án mẫu: ' + esc(qq.a)) + '</b></p><p><button class="btn" data-t5chhear="' + i + '">🔊 Nghe đáp án mẫu</button></p></div>';
+        var hb = fb ? fb.querySelector('[data-t5chhear="' + i + '"]') : null;
+        if (hb) hb.onclick = function () { try { speak(qq.a); } catch (e) {} };
+        judgeOne(i, ok);
+        markAnswered(i);
+      };
+      if (btn) btn.onclick = checkSa;
+      var inp2 = document.getElementById("t5chsa" + i);
+      if (inp2) inp2.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); checkSa(); } });
+    }
+  });
+  if (fin) fin.onclick = function () {
+    var total = qs.length, score = st.score;
+    t5CheckStore()[id] = { score: score, total: total, at: Date.now() };
+    t5MarkDone(id);
+    saveState();
+    var rev = '<section class="card"><p class="eyebrow">LỚP IELTS 0–3 · KIỂM TRA CUỐI TUẦN ' + (weekIdx + 1) + '</p><h2>Kết quả: ' + score + '/' + total + '</h2>'
+      + '<p>' + (score === total ? 'Xuất sắc — đúng hết! 🎉' : score / total >= 0.8 ? 'Tốt lắm — đã qua mốc 80%!' : 'Chưa qua mốc 80% — xem lại các câu sai bên dưới rồi làm lại khi xong 80% bước học của tuần.') + '</p>'
+      + '<h3>Xem lại từng câu</h3>'
+      + qs.map(function (qq, i) {
+        var a = st.answered[i] || {};
+        var correct = qq.type === "MC" ? qq.o[qq.a] : qq.a;
+        return '<p><b>Câu ' + (i + 1) + ':</b> ' + esc(qq.q) + ' — Đáp án đúng: ' + esc(correct) + '. ' + esc(qq.why) + (a.ok ? ' (Bạn đúng ✓)' : ' (Bạn chưa đúng)') + '</p>';
+      }).join("")
+      + '<div class="row"><button class="btn btn-primary" id="t5CheckRedo">Làm lại</button><button class="btn" id="t5CheckBack">Về Luyện tập</button></div></section>';
+    app.innerHTML = tcBackBtnHTML(back) + rev;
+    tcWireBack(back);
+    document.getElementById("t5CheckRedo").onclick = function () { t5OpenCheck(app, m, id, back, skipBanner); };
+    document.getElementById("t5CheckBack").onclick = function () { go(back); };
+  };
+  paginateQuiz(app, "t5q", "t5", "t5FinishBtn");
+}
+
+/* ---------- Buoi on tron T5 (nhu tcTpReviewSession, kho T5) ---------- */
+function t5ReviewSessionQuestions() {
+  var qs = [];
+  var hardList = t5DueHard();
+  var seenHQ = {};
+  hardList.forEach(function (h) {
+    if (!h || !h.q || !h.ans) return;
+    var k = h.step + "|" + h.q;
+    if (seenHQ[k]) return;
+    seenHQ[k] = true;
+    var o = t5HardOptions(h, hardList);
+    if (!o) return;
+    qs.push({ q: h.q, o: o.options, a: o.a, why: h.why || "", tag: " (câu từng sai)", hardStep: h.step, hardQ: h.q });
+  });
+  var pool = [];
+  T5_VOCAB.forEach(function (s) { (s.cards || []).forEach(function (c) { if (c && c.w && c.vi) pool.push(c); }); });
+  var meaningQ = function (c, tag, posBase) {
+    var distract = [];
+    for (var i = 0; i < pool.length && distract.length < 3; i++) {
+      var v = pool[(pool.indexOf(c) + 1 + i * 7) % pool.length];
+      if (v && v.vi !== c.vi && distract.indexOf(v.vi) < 0) distract.push(v.vi);
+    }
+    var opts = distract.slice(); var pos = posBase % 4;
+    opts.splice(pos, 0, c.vi);
+    return { q: 'Từ "' + c.w + '" nghĩa là gì?' + tag, o: opts, a: pos, why: '"' + c.w + '" nghĩa là ' + c.vi + '.' };
+  };
+  var dueC = t5DueCards();
+  dueC.forEach(function (it, di) { if (it.card) { var dq = meaningQ(it.card, " (thẻ đến hạn)", di); dq.key = it.key; qs.push(dq); } });
+  var dueN = hardList.length + dueC.length;
+  var freshN = dueN ? Math.round(dueN / 4) : 0;
+  var fresh = t5FreshCards().slice(0, freshN);
+  fresh.forEach(function (it, fi) { if (it.card) { var fq = meaningQ(it.card, " (thẻ mới làm quen trước)", fi * 3 + 1); fq.key = it.key; fq.fresh = true; qs.push(fq); } });
+  return qs.slice(0, 20);
+}
+function renderT5ReviewSession(app, l) {
+  var head = lessonHead({ title: "Buổi ôn trộn · Lớp IELTS 0–3", type: "Lớp IELTS 0–3 · Ôn tập" });
+  if (!l.qsBuilt) { l.qsBuilt = true; l.qs = t5ReviewSessionQuestions(); l.qi = 0; l.score = 0; l.picked = -1; l.graduated = 0; l.lastOk = false; l.lastDone = false; }
+  if (!l.qs.length) {
+    app.innerHTML = head + '<div class="qblock"><p>Hôm nay không còn mục nào đến hạn để trộn thành phiên — sang tab Ôn tập ôn từng mục nhé.</p><p><button class="btn btn-primary" id="t5RevToReview">Về Ôn tập</button></p></div>';
+    wireBack(); var zr = document.getElementById("t5RevToReview"); if (zr) zr.onclick = function () { backFromLesson(); go("review"); }; return;
+  }
+  if (l.qi >= l.qs.length) {
+    var notGrad = l.qs.length - (l.graduated || 0);
+    app.innerHTML = head + '<div class="summarybox"><h2>Xong buổi ôn!</h2><p>Bạn đúng ' + l.score + '/' + l.qs.length + ' câu.</p>'
+      + '<p><b>Tốt nghiệp trong buổi này: ' + (l.graduated || 0) + ' mục</b> (đúng đủ lần thứ 2 cách quãng, hoặc thẻ đạt nấc 5).</p>'
+      + (notGrad ? '' : '<p class="mut">Tất cả các mục trong buổi này đều đã tốt nghiệp.</p>')
+      + '<p><button class="btn btn-primary" id="t5RevAgain">Ôn lại buổi này</button> <button class="btn" id="t5RevBack">Về Ôn tập</button></p></div>';
+    wireBack();
+    var ag = document.getElementById("t5RevAgain"); if (ag) ag.onclick = function () { l.qsBuilt = false; l.t5Disp = {}; render(); };
+    var bk = document.getElementById("t5RevBack"); if (bk) bk.onclick = function () { backFromLesson(); go("review"); };
+    return;
+  }
+  var qq = l.qs[l.qi];
+  if (!l.t5Disp) l.t5Disp = {};
+  var d = l.t5Disp[l.qi];
+  if (!d || d.length !== (qq.o || []).length) {
+    d = [];
+    for (var i = 0; i < (qq.o || []).length; i++) d.push(i);
+    d = gameShuffle(d);
+    l.t5Disp[l.qi] = d;
+  }
+  var disp = d;
+  var html = head + '<div class="qblock"><p><b>Câu ' + (l.qi + 1) + '/' + l.qs.length + ':</b> ' + esc(qq.q) + '<span class="mut">' + esc(qq.tag || "") + '</span></p>';
+  disp.forEach(function (oi, di) { html += '<p><button class="btn" data-t5rev="' + di + '">' + esc(qq.o[oi]) + '</button></p>'; });
+  if (l.picked >= 0) {
+    html += '<div class="why show"><p><b>' + (l.lastOk ? 'Đúng rồi!' : 'Chưa đúng — đáp án đúng: ' + esc(qq.o[qq.a])) + '</b>' + (l.lastDone ? ' · Mục này đã tốt nghiệp!' : (l.lastOk ? ' · Chưa tốt nghiệp — cần đúng thêm lần nữa ở lần ôn cách quãng sau.' : '')) + '</p><p class="mut">' + esc(qq.why || "") + '</p><button class="btn btn-primary" id="t5RevNext">Tiếp tục →</button></div>';
+  }
+  html += '</div>';
+  app.innerHTML = html;
+  wireBack();
+  $$("[data-t5rev]").forEach(function (b) { b.onclick = function () {
+    if (l.picked >= 0) return;
+    l.picked = +b.dataset.t5rev;
+    l.lastOk = (disp[l.picked] === qq.a);
+    if (l.lastOk) l.score++;
+    var judged = null, cardRes = null;
+    if (qq.hardStep) judged = t5HardJudge90(qq.hardStep, qq.hardQ, l.lastOk);
+    else if (qq.key && state.cards[qq.key]) cardRes = vocabBoxJudge(qq.key, l.lastOk);
+    l.lastDone = !!((judged && judged.done) || (cardRes && cardRes.box >= 5));
+    if (l.lastDone) l.graduated = (l.graduated || 0) + 1;
+    render();
+  }; });
+  var nx = document.getElementById("t5RevNext"); if (nx) nx.onclick = function () { l.qi++; l.picked = -1; render(); };
+}
+/* ---------- Viec hom nay (T5) ---------- */
+function specTodayT5Items(nextId) {
+  t5Norm();
+  var items = [];
+  if (state.t5Hard.length > 0) items.push({ kind: "t5Hard", key: "t5Hard", title: "Ôn " + state.t5Hard.length + " lỗi sai lớp IELTS 0–3", detail: "Những câu lớp 0–3 bạn làm sai chưa sửa — ôn lại đúng bước đó.", action: "t5Hard" });
+  var n = t5NextStep();
+  var hiddenStep = !!(nextId && n && n.id === nextId);
+  if (n && !hiddenStep) items.push({ kind: "t5Step", key: "t5Step:" + n.id, title: "Học tiếp lớp IELTS 0–3: " + n.meta.title, detail: "Bước tiếp theo trong lộ trình lớp 0–3.", action: "t5Step:" + n.id });
+  var headT5 = todayWeakTasks("t5");
+  var wwT5 = todayWrongWordTask("t5");
+  if (wwT5) headT5.push(wwT5);
+  var psT5 = todayPronSrsTask("t5");
+  if (psT5) headT5.push(psT5);
+  if (isT5NewUser() && !headT5.length) headT5.push({ kind: "start", key: "start:t5", title: "Bắt đầu: phát âm 44 âm tiếng Anh", detail: "Thuộc 44 âm trước khi học từ mới — nghe và đọc từ nào cũng dễ hơn.", action: "t5Step:p0" });
+  items = headT5.concat(items);
+  var plT5 = todayPlanOf(items, "t5");
+  return { items: items, plan: plT5.plan, done: plT5.done, doneToday: plT5.doneToday, extras: plT5.extras, hiddenWork: plT5.hiddenWork };
+}
+function specTodayT5HTML(nextId) {
+  var d = specTodayT5Items(nextId);
+  if (!d.items.length && d.hiddenWork) return "";
+  var h = '<div id="specTodayT5">';
+  h += '<p class="mut">📋 Kế hoạch ngày · 🧭 Hành trình của bạn: ' + esc(todayJourneyText("t5")) + '</p>';
+  if (d.doneToday) h += '<p class="mut">✓ Đã xong hôm nay: ' + d.doneToday + ' việc.</p>';
+  h += yourJourneyHTML("t5");
+  if (d.done) { h += '<h3>Hôm nay đã xong hết việc lớp IELTS 0–3 🎉</h3><p class="mut">Không còn lỗi sai chưa sửa và đã xong hết các bước lớp 0–3 hiện có.</p>'; }
+  else {
+    h += '<h3>' + d.plan.length + ' việc hôm nay</h3>';
+    h += d.plan.map(function (it, i) {
+      return '<p><b>' + (i + 1) + '. ' + esc(it.title) + '</b><br><span class="mut">' + esc(it.detail) + '</span> <button class="btn" data-spec-today="' + esc(it.action) + '">Vào làm →</button></p>';
+    }).join("");
+    if (d.extras && d.extras.length) {
+      h += d.extras.map(function (it) { return '<p class="mut">Đang chờ chấm: <b>' + esc(it.title) + '</b> <button class="btn" data-spec-today="' + esc(it.action) + '">Vào làm →</button></p>'; }).join("");
+    }
+  }
+  return h + '</div>';
+}
+
+/* ---------- 4 man chinh T5 ---------- */
+function viewHomeT5(app) {
+  t5Norm();
+  var fresh = isT5NewUser();
+  var streak = streakDays();
+  var lv = xpLevel(state.xp || 0);
+  var n = t5NextStep();
+  var html = trackSwitchHTML(true);
+  html += '<div class="stat-strip" id="homeStatusStrip"><span>🔥 Chuỗi ' + streak + ' ngày</span><span>' + (state.xp || 0) + ' XP · Cấp ' + lv.level + '</span><span id="homeTodayGoal">' + esc(goalStripMerged()) + '</span>' + homeDueStripHTML("t5") + pronWeakStripHTML() + '</div>';
+  html += homeSearchHTML();
+  html += '<div class="home-main">';
+  html += '<p id="homeGreet">Chào bạn! Hôm nay mình cùng Rồng Lửa học tiếng Anh từ đầu nhé.</p>';
+  html += '<div class="home-clean"><div class="home-hero">';
+  var todayT5HTML = specTodayT5HTML(n ? n.id : null);
+  var planT5HTML = todayT5HTML || yourJourneyHTML("t5");
+  if (fresh) {
+    html += '<section class="card next-card" id="t5EntryWelcome"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">CHÀO BẠN MỚI · LỚP IELTS 0–3</p><h2>Bắt đầu học tiếng Anh từ đầu</h2><p class="mut">Lớp IELTS 0–3 (Daily Vocabulary): từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu — 2 tuần đầu, 28 bước, 137 thẻ từ. Bắt đầu từ phát âm 44 âm rồi học số, giờ, ngày tháng, gia đình, nhà cửa.</p><div class="row"><button class="btn btn-primary" id="t5NextBtn">Bắt đầu học →</button><button class="btn" id="t5HomeMapBtn">Xem lộ trình →</button></div>' + planT5HTML + '</div></div></section>';
+  } else if (n) {
+    html += '<section class="card next-card" id="t5NextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ BUỔI HỌC HÔM NAY · LỚP IELTS 0–3</p><h2>' + esc(n.meta.title) + '</h2><p class="mut">Lớp IELTS 0–3 · Daily Vocabulary, 2 tuần đầu.</p><button class="btn btn-primary" id="t5NextBtn">Học tiếp →</button>' + planT5HTML + '</div></div></section>';
+  } else {
+    html += '<section class="card next-card" id="t5NextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ LỚP IELTS 0–3</p><h2>Bạn đã xong hết các bước lớp IELTS 0–3 hiện có 🎉</h2><p class="mut">Làm lại kiểm tra cuối tuần để giữ phong độ, hoặc ôn lỗi sai ở tab Ôn tập.</p>' + planT5HTML + '</div></div></section>';
+  }
+  html += '</div>';
+  html += homeSideLinksHTML("t5", new Date().getHours());
+  html += '<details class="card" id="homeSuggestMore"><summary><b>Gợi ý học hôm nay</b></summary><details class="card"><summary><b>Lớp IELTS 0–3 là gì?</b></summary><p class="mut">Lớp IELTS 0–3 (Daily Vocabulary) dạy tiếng Anh cơ bản nhất cho người mới bắt đầu: 137 thẻ từ, 7 bài ngữ pháp, 10 bài tập, 2 kiểm tra cuối tuần — học theo thứ tự phát âm → từ vựng → ngữ pháp → bài tập → kiểm tra. Nội dung tự soạn, dạy bằng tiếng Việt.</p><p class="mut">Tiến độ: 137 thẻ từ · 28 bước · 2 chặng · 7 bài ngữ pháp · 10 bài tập · 2 kiểm tra cuối tuần.</p></details></details>';
+  html += '</div></div>';
+  app.innerHTML = html;
+  pronDiagInviteWire(app);
+  DaySum_wire(app);
+  $$("[data-home-daysum]").forEach(function (b) { b.onclick = function () { go("mine"); }; });
+  $$("[data-spec-today]").forEach(function (b) { b.onclick = function () { specTodayGo(b.dataset.specToday); }; });
+  var nb = document.getElementById("t5NextBtn"); if (nb) nb.onclick = function () {
+    var nn = t5NextStep();
+    if (nn) t5OpenStep(nn.id, "home");
+    else go("roadmap");
+  };
+  var mg = document.getElementById("t5HomeMapBtn"); if (mg) mg.onclick = function () { go("roadmap"); };
+  var hwl = document.getElementById("homeWeakLink"); if (hwl) hwl.onclick = function () { pronWeakGo((state.track) || "t5"); };
+  var hds = document.getElementById("homeDueStrip"); if (hds && hds.tagName === "BUTTON") hds.onclick = function () { go("review"); };
+  var wsBtnT5 = $("#wsOpenBtn"); if (wsBtnT5) wsBtnT5.onclick = function () { openLesson({ type: "workspace" }); };
+  msWire(app);
+}
+function viewRoadmapT5(app) {
+  t5Norm();
+  var n = t5NextStep();
+  var html = trackSwitchHTML() + '<h2>Thế giới cấp độ · Lớp IELTS 0–3</h2>' + trailHeadHTML("2 tuần theo Daily Vocabulary — đi dọc đường mòn, thu nhặt từng bài học dọc đường.");
+  html += '<p class="mut">2 tuần: tuần 1 (số, giờ, ngày tháng, đại từ, gia đình) và tuần 2 (nhà cửa, đồ dùng, vị trí, đồ cá nhân, quần áo).</p>';
+  html += '<p class="mut">Kiểm tra cuối tuần mở luôn — nên làm khi đã xong 80% số bước học của tuần để kết quả phản ánh đúng trình độ.</p>';
+  if (n) html += '<div class="row"><button class="btn btn-primary" data-t5next="1">Học tiếp: ' + esc(n.meta.title) + ' →</button></div>';
+  T5_STAGES.forEach(function (st, i) {
+    var doneN = st.steps.filter(function (s) { return t5StepStatus(s) === "done"; }).length;
+    var pct = t5StagePct(i);
+    var goal = T5_STAGE_GOALS[i] || {};
+    html += '<section class="card"><h3>' + esc(st.title) + '</h3>'
+      + '<p class="mut">' + doneN + '/' + st.steps.length + ' bước · ' + pct + '%</p>'
+      + (goal.goal ? '<p><b>Mục tiêu:</b> ' + esc(goal.goal) + '</p>' : '')
+      + (goal.can ? '<p><b>Học xong làm được:</b></p><ul>' + goal.can.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' : '')
+      + '<p><b>Các bước học (' + st.steps.length + '):</b></p>' + roadmapOrderedHTML(st.steps, t5StepBtnHTML)
+      + '</section>';
+  });
+  if (state.t5Skipped.length) html += '<section class="card"><h3>Đã bỏ qua</h3><p class="mut">Các bước bạn học trước mà chưa học nốt — quay lại học khi rảnh:</p><div class="row">' + state.t5Skipped.map(function (s) { return t5StepBtnHTML(s); }).join("") + '</div></section>';
+  var passedT5 = ["c0", "c1"].filter(function (c) { return (state.t5Done || {})[c]; }).length;
+  html += '<section class="card" id="mapCupCard"><div class="path-v"><button class="path-node duo-cup" id="t5MapCupBtn"><span class="dotwrap"><span class="dot">🏆</span></span><span><span class="pn-title">Cúp cuối lộ trình</span><br><span class="pn-type">Lộ trình lớp IELTS 0–3 · 2 tuần</span><br><span class="pn-st">Đã qua ' + passedT5 + '/2 kiểm tra cuối tuần</span></span></button></div></section>';
+  app.innerHTML = html;
+  wireT5(app);
+  var cupBtn = document.getElementById("t5MapCupBtn");
+  if (cupBtn) cupBtn.onclick = function () {
+    var p = ["c0", "c1"].filter(function (c) { return (state.t5Done || {})[c]; }).length;
+    if (p >= 2) toast("Đã hoàn thành toàn bộ lộ trình — tuyệt vời!");
+    else toast("Lộ trình: đã qua " + p + "/2 kiểm tra cuối tuần — học tiếp các tuần chưa xong ở Thế giới cấp độ nhé.");
+  };
+}
+function viewPracticeT5(app) {
+  t5Norm();
+  var n = t5NextStep();
+  var html = trackSwitchHTML() + '<h2>Luyện tập · Lớp IELTS 0–3</h2>'
+    + '<section class="card next-card" id="t5PracticeNextCard"><p class="eyebrow">TIẾP THEO NÊN LUYỆN</p><h3>' + esc(n ? n.meta.title : "Đã xong hết các bước lớp IELTS 0–3 hiện có 🎉") + '</h3>' + (n ? '<button class="btn btn-primary" data-t5next="1">Tiếp theo nên luyện</button>' : '') + '</section>';
+  /* G1 — Tu vung */
+  html += vocabGroupsHTML(T5_STAGES, t5StepBtnHTML, t5StepStatus, t5StepMeta, "t5VocabSearch", "t5VocabGroups", "Từ vựng lớp IELTS 0–3", "t5");
+  html += '<section class="card" id="t5FlashCard"><h3>🃏 Flashcard + kiểm tra nhanh</h3><p class="mut">Mở một bộ từ rồi bấm “Học lại bằng flashcard” hoặc “Kiểm tra nhanh cả bộ” ở màn kết thúc bộ đó — hoặc mở thẳng bộ đầu tiên ở đây.</p><div class="row"><button class="btn" id="t5FlashFirst">🃏 Flashcard bộ đầu tiên (Số 1–100)</button><button class="btn" id="t5QuickFirst">⚡ Kiểm tra nhanh bộ đầu tiên</button></div></section>';
+  html += '<section class="card" id="t5PicCard"><h3>🖼️ Bài tập tranh</h3><p class="mut">Chạm vào tranh rồi chọn từ đúng — đúng +1, sai hiện đáp án. Mỗi bài làm xong ghi +10 XP cho bước bài tập tương ứng.</p>'
+    + '<div class="row"><button class="btn" id="t5PicRoomBtn">Tranh phòng khách: đồ dùng trong nhà (15 từ)</button></div><div id="t5PicRoomBox"></div>'
+    + '<div class="row" style="margin-top:8px"><button class="btn" id="t5PicClothesBtn">Tranh quần áo (14 từ)</button></div><div id="t5PicClothesBox"></div>'
+    + '<div class="row" style="margin-top:8px"><button class="btn" id="t5PicPrepBtn">Tranh mèo + hộp: giới từ chỉ vị trí (11 từ)</button></div><div id="t5PicPrepBox"></div></section>';
+  html += '<section class="card" id="t5WeakCard"><h3>🎯 Ôn điểm yếu</h3><p class="mut">Sinh từ Sổ lỗi sai + âm yếu của bạn.</p><div class="row"><button class="btn" id="t5WeakGoBtn">Luyện điểm yếu của tôi →</button></div></section>';
+  /* G2 — Ngu phap */
+  html += '<section class="card"><h3>Ngữ pháp trọng tâm (7 bài)</h3><p class="mut">Trọng tâm: bảng đại từ (g3), on/in/at theo ngày–tháng–mùa (g2), There is/are (g6), cách đọc số (g0) và giờ (g1).</p><div class="row">' + T5_GRAMMAR.map(function (g, i) { return t5StepBtnHTML("g" + i); }).join("") + '</div></section>';
+  /* G3 — Nghe-noi-doc-viet (trung thuc: file WEEK 1-2 khong co bai nghe/doc rieng) */
+  html += '<section class="card" id="t5ListenCard"><h3>🎧 Nghe — sắp có ở tuần sau</h3><p class="mut">File WEEK 1–2 chưa có bài nghe riêng. Hiện tại, luyện nghe bằng nút 🔊 Nghe ở mỗi thẻ từ và ví dụ ngữ pháp (giọng đọc của trình duyệt).</p></section>';
+  html += '<section class="card" id="t5SpeakCard"><h3>🗣️ Nói — đọc to từ/câu</h3><p class="mut">Đọc to từ trong bài từ vựng (bước 4 của mỗi thẻ, máy chấm bằng mic, đúng từ là được) và đọc to câu ví dụ trong bài ngữ pháp. Bài phát âm 44 âm ở ngay dưới.</p><div class="row"><button class="btn" data-t5step="p0">Luyện phát âm 44 âm →</button></div></section>';
+  html += '<section class="card" id="t5ReadCard"><h3>📖 Đọc — sắp có ở tuần sau</h3><p class="mut">File WEEK 1–2 chưa có bài đọc riêng. Hiện tại, luyện đọc bằng cách đọc to các câu ví dụ trong bài ngữ pháp và đáp án mẫu trong bài dịch.</p></section>';
+  html += '<section class="card" id="t5WriteCard"><h3>✍️ Viết — dịch câu làm bài viết</h3><p class="mut">Bài dịch (x2–x5, x8) chính là bài viết: dịch câu tiếng Việt sang tiếng Anh, tự chấm với đáp án mẫu.</p><div class="row"><button class="btn" data-t5step="x2">Làm bài dịch đầu tiên →</button></div></section>';
+  html += pronDiagEntryHTML("t5");
+  html += pronWeakHTML("t5");
+  html += pronAreaCardHTML("t5");
+  /* G4 — Thi */
+  html += '<section class="card"><h3>Thi — kiểm tra cuối tuần</h3><p class="mut">Mỗi tuần một bài, ở cuối tuần đó. Nên làm khi đã xong 80% bước học của tuần.</p><div class="row">' + t5StepBtnHTML("c0") + t5StepBtnHTML("c1") + '</div>'
+    + (function () { var cd = t5CheckStore(); var ks = Object.keys(cd); if (!ks.length) return '<p class="mut">Chưa có mốc kiểm tra nào — làm kiểm tra cuối tuần ở Thế giới cấp độ, mốc sẽ hiện ở đây.</p>'; return '<h4>Lịch sử kiểm tra</h4>' + ks.map(function (k) { var r = cd[k]; return '<p>' + new Date(r.at).toISOString().slice(0, 10) + ' — ' + esc((t5StepMeta(k) || {}).title || k) + ' — ' + r.score + '/' + r.total + '</p>'; }).join(""); })()
+    + '</section>';
+  /* G5 — Giai tri */
+  html += '<section class="card" id="t5GameCardPractice"><h3>🎬 Giải trí — sắp có</h3><p class="mut">Lớp IELTS 0–3 chưa có video/trò riêng trong file tuần 1–2.</p><div class="row"><button class="btn" id="t5GamesBtn">Chơi game với từ lớp IELTS 0–3 →</button></div><p class="mut">Trò chơi dùng đúng kho từ lớp 0–3 khi bạn đang ở track này.</p></section>';
+  /* G6 — Tro chuyen AI */
+  html += '<section class="card" id="t5AiCard"><h3>🤖 Trò chuyện AI</h3>' + tutorCardHTML("t5") + '<p class="mut">Nhập vai AI: chưa có tình huống riêng cho lớp 0–3.</p></section>';
+  app.innerHTML = html;
+  /* Gom 6 nhom G1-G6 (kieu TC, nhung xay truc tiep, khong doi cho). */
+  (function () {
+    var mkCluster = function (key, title) {
+      var d = document.createElement("details");
+      d.className = "card g1-cluster"; d.setAttribute("data-g6", key);
+      var sm = document.createElement("summary"); var b = document.createElement("b");
+      b.textContent = title; sm.appendChild(b); d.appendChild(sm); return d;
+    };
+    var G1 = mkCluster("G1", "Từ vựng");
+    var G2 = mkCluster("G2", "Ngữ pháp");
+    var G3 = mkCluster("G3", "Luyện nghe-nói-đọc-viết");
+    var G4 = mkCluster("G4", "Thi");
+    var G5 = mkCluster("G5", "Giải trí");
+    var G6 = mkCluster("G6", "Trò chuyện AI");
+    var put = function (cl, el) { if (cl && el) cl.appendChild(el); };
+    var kids = Array.prototype.slice.call(app.children);
+    kids.forEach(function (el) {
+      if (el.id === "t5PracticeNextCard" || el.tagName === "H2") return;
+      var id = el.id || "";
+      var h3 = el.querySelector("h3");
+      var h3t = h3 ? h3.textContent : "";
+      if (id === "t5VocabGroups" || id === "t5FlashCard" || id === "t5PicCard" || id === "t5WeakCard") put(G1, el);
+      else if (h3t.indexOf("Ngữ pháp trọng tâm") === 0) put(G2, el);
+      else if (id === "t5ListenCard" || id === "t5SpeakCard" || id === "t5ReadCard" || id === "t5WriteCard" || id === "t5PronDiagCard" || id === "t5PronWeakCard" || id === "t5PronAreaCard") put(G3, el);
+      else if (h3t.indexOf("Thi — kiểm tra") === 0) put(G4, el);
+      else if (id === "t5GameCardPractice") put(G5, el);
+      else if (id === "t5AiCard") put(G6, el);
+    });
+    var anchor = document.getElementById("t5PracticeNextCard");
+    [G1, G2, G3, G4, G5, G6].forEach(function (cl) {
+      if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(cl, anchor.nextSibling); anchor = cl; }
+    });
+    [G1, G2, G3, G4, G5, G6].forEach(function (cl) {
+      cl.open = false;
+      cl.addEventListener("toggle", function (e) {
+        if (e.target !== cl || !cl.open) return;
+        [G1, G2, G3, G4, G5, G6].forEach(function (o) { if (o !== cl) o.open = false; });
+      });
+    });
+    var nk = null;
+    if (typeof n !== "undefined" && n && n.meta) {
+      var kk = n.meta.kind || "";
+      if (kk === "vocab") nk = "G1";
+      else if (kk === "gram") nk = "G2";
+      else if (kk === "pron" || kk === "ex") nk = "G3";
+      else if (kk === "check") nk = "G4";
+    }
+    if (nk === "G1") G1.open = true; else if (nk === "G2") G2.open = true;
+    else if (nk === "G3") G3.open = true; else if (nk === "G4") G4.open = true;
+  })();
+  wireT5(app);
+  pronDiagWireEntry(app); pronWeakWire(app, "t5"); pronAreaWire(app);
+  var ff = document.getElementById("t5FlashFirst"); if (ff) ff.onclick = function () { openLesson({ type: "vocabFlash", bank: "t5", stepId: "v0" }); };
+  var qf = document.getElementById("t5QuickFirst"); if (qf) qf.onclick = function () { openLesson({ type: "vocabQuick", bank: "t5", stepId: "v0" }); };
+  var wg = document.getElementById("t5WeakGoBtn"); if (wg) wg.onclick = function () { go("review"); };
+  var gb = document.getElementById("t5GamesBtn"); if (gb) gb.onclick = function () { go("games"); };
+  var wirePic = function (btnId, boxId, fn, items, vocab, img, stepId) {
+    var b = document.getElementById(btnId);
+    if (!b) return;
+    b.onclick = function () {
+      b.disabled = true;
+      try {
+        fn(document.getElementById(boxId), items, {
+          imageSrc: img, vocab: vocab,
+          positions: T5_PREP_POSITIONS,
+          onComplete: function (r) { t5MarkDone(stepId); toast("Bài tranh xong: đúng " + r.score + "/" + r.total + " — đã ghi +10 XP."); }
+        });
+      } catch (e) { document.getElementById(boxId).innerHTML = '<p class="mut">Bài tranh chưa mở được — thử tải lại trang.</p>'; }
+    };
+  };
+  wirePic("t5PicRoomBtn", "t5PicRoomBox", T5PicExercises.renderT5PicRoom, T5_EX[6].items, (t5VocabSetBySection("s7") || {}).cards || [], "assets/track5/t5-room.png", "x6");
+  wirePic("t5PicClothesBtn", "t5PicClothesBox", T5PicExercises.renderT5PicClothes, T5_EX[9].items, (t5VocabSetBySection("s10") || {}).cards || [], "assets/track5/t5-clothes.png", "x9");
+  wirePic("t5PicPrepBtn", "t5PicPrepBox", T5PicExercises.renderT5Prepositions, (t5VocabSetBySection("s8") || {}).cards || [], (t5VocabSetBySection("s8") || {}).cards || [], "assets/track5/t5-prepositions.png", "x7");
+  Array.prototype.slice.call(document.querySelectorAll("[data-tutorfloat]")).forEach(function (b) { b.onclick = function () { tutorFloatOpen(); }; });
+  Array.prototype.slice.call(document.querySelectorAll("[data-spectutor]")).forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "specTutor", tutorKind: b.dataset.spectutor }); }; });
+}
+function viewReviewT5(app) {
+  t5Norm();
+  var dueH = t5DueHard(), undueH = t5UndueHard(), dueC = t5DueCards();
+  var dueN = dueH.length + dueC.length;
+  var pdT5 = pronSrsDue("t5");
+  dueN += pdT5.length;
+  var freshN = dueN ? Math.round(dueN / 4) : 0;
+  var freshTotal = t5FreshCards().length;
+  var freshShown = Math.min(freshTotal, freshN);
+  var html = trackSwitchHTML() + '<h2>Ôn tập · Lớp IELTS 0–3</h2><p class="mut">Lịch ôn: ' + RB_SCHEDULE_TEXT + '.</p>';
+  if (dueN > 0) {
+    html += '<section class="card next-card" id="t5ReviewStartCard"><p class="eyebrow">BUỔI ÔN HÔM NAY</p><h3>Ôn ' + dueN + ' mục đến hạn (' + dueH.length + ' câu lỗi sai + ' + dueC.length + ' thẻ trong phiên trộn' + (pdT5.length ? ' + ' + pdT5.length + ' phát âm ôn riêng' : '') + ')</h3><button class="btn btn-primary" id="t5ReviewStartBtn">Bắt đầu buổi ôn</button></section>';
+    html += '<section class="card" id="reviewMix"><h3>Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới</h3><p>Hôm nay: <b>' + dueN + ' mục đến hạn</b> (' + (dueH.length + dueC.length) + ' mục trong phiên trộn' + (pdT5.length ? ' + ' + pdT5.length + ' phát âm ôn riêng' : '') + ') + <b>' + freshShown + ' mục mới</b> (nhãn "Mới").</p>' + (freshShown ? '<p class="mut">' + freshShown + ' thẻ mới làm quen (không hiện tên trước để khỏi lộ đáp án khi vào buổi ôn).</p>' : '<p class="mut">Không còn mục mới chưa học trong kho từ vựng.</p>') + '</section>';
+  }
+  if (dueH.length) {
+    html += '<section class="card"><h3>Sổ lỗi sai — điểm yếu của bạn (' + dueH.length + ')</h3><p class="mut">Các câu bạn từng làm sai — ôn tới khi sửa xong. Bấm "Đã ôn xong" chỉ dời ngày ôn, không tăng nấc: tăng nấc chỉ tính khi bạn trả lời đúng câu đó trong buổi ôn.</p>';
+    var u3DueT5 = dueH.map(function (h) {
+      var m = t5StepMeta(h.step);
+      var itemHTML = '<div class="qblock"><p><b>' + esc(h.q) + '</b></p><p class="mut">Đáp án đúng: ' + esc(h.ans) + ' · ' + esc(h.why) + '</p><p class="mut">Đến hạn: ' + esc(h.due || "ngay hôm nay") + ((h.fails || 0) > 0 ? ' · Đã sai ' + h.fails + ' lần' : '') + '</p><div style="margin:6px 0">' + u3CauseSelectHTML(h, "t5Hard", null, state.t5Hard.indexOf(h), "t5") + '</div><div class="row"><button class="btn" data-t5retry="' + esc(h.step) + '">Ôn lại bước: ' + esc(m ? m.title : h.step) + '</button><button class="btn" data-t5done="' + state.t5Hard.indexOf(h) + '">Đã ôn xong</button></div></div>';
+      return { cause: h.cause || "", html: itemHTML };
+    });
+    html += u3TopCauseHTML(u3DueT5, "t5");
+    html += u3GroupsHTML(u3DueT5, "t5");
+    html += u3StylisticNoteHTML(u3DueT5);
+    html += '</section>';
+  }
+  if (undueH.length) {
+    html += '<section class="card"><h3>Sổ lỗi sai — chưa đến hạn (' + undueH.length + ')</h3><p class="mut">Các câu bạn từng làm sai nhưng chưa tới ngày ôn — chỉ hiện câu hỏi; bấm “Hiện đáp án” để xem đáp án (xem trước không tính là ôn đúng). Tới ngày sẽ tự về buổi ôn ở trên.</p>';
+    var u3UndueT5 = undueH.map(function (h) {
+      var m = t5StepMeta(h.step);
+      var itemHTML = '<div class="qblock"><p><b>' + esc(h.q) + '</b></p><div><button class="btn" data-show-answer>Hiện đáp án</button><p class="mut" data-answer-box hidden>Đáp án đúng: ' + esc(h.ans) + ' · ' + esc(h.why) + '</p></div><p class="mut">Đến hạn: ' + esc(h.due || "chưa rõ") + ((h.fails || 0) > 0 ? ' · Đã sai ' + h.fails + ' lần' : '') + '</p><div style="margin:6px 0">' + u3CauseSelectHTML(h, "t5Hard", null, state.t5Hard.indexOf(h), "t5") + '</div><div class="row"><button class="btn" data-t5retry="' + esc(h.step) + '">Ôn lại bước: ' + esc(m ? m.title : h.step) + '</button></div></div>';
+      return { cause: h.cause || "", html: itemHTML };
+    });
+    html += u3GroupsHTML(u3UndueT5, "t5");
+    html += u3StylisticNoteHTML(u3UndueT5);
+    html += '</section>';
+  }
+  if (dueC.length) {
+    html += '<section class="card"><h3>Thẻ đến hạn (' + dueC.length + ')</h3>';
+    dueC.forEach(function (it) {
+      var m = t5StepMeta(it.stepId);
+      html += '<div class="sumcard"><p><b>Thẻ đến hạn từ ngày ' + esc(it.due || "chưa rõ") + '</b> · Nấc ' + (it.box || 0) + '/5</p><p class="mut">' + esc(m ? m.title : it.stepId) + '</p><div class="row"><button class="btn" data-t5card-review="' + esc(it.stepId) + ':' + it.ci + '">Ôn thẻ này</button></div></div>';
+    });
+    html += '</section>';
+  }
+  html += pronSrsReviewHTML("t5");
+  html += '<section class="card"><h3>Đánh giá quá trình</h3><p><b>Nhiệm vụ thực chiến:</b> Viết câu về gia đình và nhà cửa của bạn bằng tiếng Anh, dùng đúng từ đã học — làm ở Trợ giảng (tab Luyện tập → Trò chuyện AI).</p>';
+  var cd5 = t5CheckStore();
+  var ks5 = Object.keys(cd5);
+  if (ks5.length > 0) {
+    html += '<h4>Lịch sử kiểm tra cuối tuần</h4>';
+    html += ks5.map(function (k) {
+      var r = cd5[k];
+      return '<p>' + new Date(r.at).toISOString().slice(0, 10) + ' — ' + esc((t5StepMeta(k) || {}).title || k) + ' — ' + r.score + '/' + r.total + '</p>';
+    }).join("");
+  } else {
+    html += '<p class="mut">Chưa có mốc kiểm tra nào — làm kiểm tra cuối tuần ở Thế giới cấp độ, mốc sẽ hiện ở đây.</p>';
+  }
+  html += '</section>';
+  if (!dueH.length && !undueH.length && !dueC.length && !pdT5.length) {
+    html += isT5NewUser() ? '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Chưa có gì để ôn — học xong bài đầu tiên, từ nào sai sẽ tự vào Sổ lỗi sai và hiện ở đây.</p></div></div><div class="row"><button class="btn btn-primary" id="t5ReviewNextBtn">Học bài đầu tiên →</button></div></section>' : '<section class="card"><h3>Không còn lỗi sai lớp IELTS 0–3 🎉</h3><p class="mut">Các câu bạn làm sai trong lớp 0–3 sẽ hiện ở đây để ôn lại đúng bước đó, cho tới khi bạn trả lời đúng trong buổi ôn.</p></section>';
+  } else if (dueN === 0) {
+    html += '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Hôm nay không có mục nào đến hạn ôn. Tốt lắm! Cứ học tiếp, mục khó sẽ tự về đây đúng ngày.</p></div></div><div class="row"><button class="btn btn-primary" id="t5ReviewNextBtn">Học tiếp bước kế tiếp</button></div></section>';
+  }
+  app.innerHTML = html;
+  g1ReviewRegroup(app, "t5ReviewStartCard");
+  var rsb = document.getElementById("t5ReviewStartBtn"); if (rsb) rsb.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "t5ReviewSession", bank: "t5" }); };
+  var rnb = document.getElementById("t5ReviewNextBtn"); if (rnb) rnb.onclick = function () { var n = t5NextStep(); if (n) t5OpenStep(n.id, "review"); else go("roadmap"); };
+  app.querySelectorAll("[data-t5done]").forEach(function (b) { b.onclick = function () { confirmPostpone(b, function () { var h = state.t5Hard[+b.dataset.t5done]; if (!h) return; h.due = addDaysStr(todayStr(), RB_INTERVALS[Math.min(h.level || 0, RB_INTERVALS.length - 1)]); saveState(); viewReviewT5(app); wireT5(app); }); }; });
+  wireShowAnswer(app);
+  app.querySelectorAll("[data-t5retry]").forEach(function (b) { b.onclick = function () { var sid = b.dataset.t5retry; t5OpenStep(sid, "review"); }; });
+  pronSrsWireReview();
+  app.querySelectorAll("[data-t5card-review]").forEach(function (b) { b.onclick = function () { var parts = (b.dataset.t5cardReview || "").split(":"); var stepId = parts[0], ci = +parts[1]; t5OpenStep(stepId, "review"); if (window.__t5Show && !isNaN(ci)) window.__t5Show(ci); }; });
+  u3WireCause(app);
 }
 
 

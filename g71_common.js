@@ -220,6 +220,16 @@
         });
         return out.filter(function (x) { return x.cards.length; });
       }
+      if (t === "t5" && typeof T5_VOCAB !== "undefined") {
+        (T5_VOCAB || []).forEach(function (set) {
+          if (!set || !set.cards) return;
+          out.push({ theme: set.topic || "",
+            cards: set.cards.filter(function (c) { return c && c.w && c.vi; })
+              .map(function (c) { return { w: String(c.w), vi: String(c.vi), type: String(c.w),
+                col: String(c.col || ""), ex: String(c.ex || "") }; }) });
+        });
+        return out.filter(function (x) { return x.cards.length; });
+      }
       if (t === "tp" && typeof TP_VOCAB !== "undefined") {
         (TP_VOCAB || []).forEach(function (set) {
           if (!set || !set.cards) return;
