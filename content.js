@@ -1824,7 +1824,8 @@ const CONTENT = {
      "vi": "môi trường sống tự nhiên",
      "col": "natural habitat",
      "ex": "The panda's natural habitat is the bamboo forests of China.",
-     "exv": "Môi trường sống tự nhiên của gấu trúc là các rừng tre ở Trung Quốc."
+     "exv": "Môi trường sống tự nhiên của gấu trúc là các rừng tre ở Trung Quốc.",
+     "use": "Phân biệt: habitat ('natural habitat'); a natural habitat ('a natural habitat')."
     },
     {
      "w": "drought",
@@ -1943,7 +1944,8 @@ const CONTENT = {
      "vi": "sức khỏe tinh thần",
      "col": "mental health problems",
      "ex": "Mental health problems are increasingly common among young people.",
-     "exv": "Các vấn đề sức khỏe tinh thần ngày càng phổ biến ở giới trẻ."
+     "exv": "Các vấn đề sức khỏe tinh thần ngày càng phổ biến ở giới trẻ.",
+     "use": "Phân biệt: mental health ('mental health problems'); mental well-being ('mental well-being')."
     },
     {
      "w": "stress",
@@ -1999,7 +2001,8 @@ const CONTENT = {
      "vi": "tuổi thọ trung bình",
      "col": "increase life expectancy",
      "ex": "Life expectancy has increased due to advances in medicine.",
-     "exv": "Tuổi thọ trung bình đã tăng nhờ những tiến bộ trong y học."
+     "exv": "Tuổi thọ trung bình đã tăng nhờ những tiến bộ trong y học.",
+     "use": "Phân biệt: life expectancy ('increase life expectancy'); average life expectancy ('average life expectancy')."
     }
    ]
   },
@@ -2475,7 +2478,8 @@ const CONTENT = {
      "vi": "hình phạt",
      "col": "severe punishment",
      "ex": "Some people believe that severe punishment deters people from committing crimes.",
-     "exv": "Một số người tin rằng hình phạt nghiêm khắc sẽ ngăn chặn mọi người phạm tội."
+     "exv": "Một số người tin rằng hình phạt nghiêm khắc sẽ ngăn chặn mọi người phạm tội.",
+     "use": "Phân biệt: punishment ('severe punishment'); penalty ('a heavy penalty')."
     },
     {
      "w": "prison",
@@ -2738,7 +2742,8 @@ const CONTENT = {
      "vi": "phòng thí nghiệm",
      "col": "a research laboratory",
      "ex": "The samples were analysed in a research laboratory.",
-     "exv": "Các mẫu đã được phân tích trong một phòng thí nghiệm nghiên cứu."
+     "exv": "Các mẫu đã được phân tích trong một phòng thí nghiệm nghiên cứu.",
+     "use": "Phân biệt: laboratory ('a research laboratory'); lab ('in the lab')."
     },
     {
      "w": "conclusion",
@@ -3035,7 +3040,8 @@ const CONTENT = {
      "vi": "hàng hóa",
      "col": "imported merchandise",
      "ex": "Imported merchandise is often more expensive because of transport costs.",
-     "exv": "Hàng hóa nhập khẩu thường đắt hơn vì chi phí vận chuyển."
+     "exv": "Hàng hóa nhập khẩu thường đắt hơn vì chi phí vận chuyển.",
+     "use": "Phân biệt: merchandise ('imported merchandise'); goods ('deliver the goods')."
     },
     {
      "w": "discount",
@@ -3170,7 +3176,8 @@ const CONTENT = {
      "vi": "lịch trình, thời gian biểu",
      "col": "a bus timetable",
      "ex": "Passengers can check the bus timetable on the company website before travelling.",
-     "exv": "Hành khách có thể xem lịch trình xe buýt trên trang web của công ty trước khi đi."
+     "exv": "Hành khách có thể xem lịch trình xe buýt trên trang web của công ty trước khi đi.",
+     "use": "Phân biệt: timetable ('a bus timetable'); schedule ('a busy schedule')."
     },
     {
      "w": "fare",
@@ -3337,7 +3344,8 @@ const CONTENT = {
      "vi": "nhà xuất bản",
      "col": "a book publisher",
      "ex": "A book publisher may reject a novel if it is unlikely to sell well.",
-     "exv": "Một nhà xuất bản sách có thể từ chối một cuốn tiểu thuyết nếu nó khó có khả năng bán chạy."
+     "exv": "Một nhà xuất bản sách có thể từ chối một cuốn tiểu thuyết nếu nó khó có khả năng bán chạy.",
+     "use": "Phân biệt: publisher ('a book publisher'); publishing house ('a well-known publishing house')."
     },
     {
      "w": "coverage",
@@ -3353,7 +3361,8 @@ const CONTENT = {
      "vi": "phim tài liệu",
      "col": "a nature documentary",
      "ex": "A nature documentary can raise awareness of animals living in remote areas.",
-     "exv": "Một bộ phim tài liệu về thiên nhiên có thể nâng cao nhận thức về các loài động vật sống ở vùng xa xôi."
+     "exv": "Một bộ phim tài liệu về thiên nhiên có thể nâng cao nhận thức về các loài động vật sống ở vùng xa xôi.",
+     "use": "Phân biệt: documentary ('a nature documentary'); a documentary film ('a documentary film')."
     },
     {
      "w": "podcast",
@@ -3385,7 +3394,8 @@ const CONTENT = {
      "vi": "thông báo",
      "col": "an official announcement",
      "ex": "The company made an official announcement about its new service this morning.",
-     "exv": "Công ty đã đưa ra một thông báo chính thức về dịch vụ mới của mình vào sáng nay."
+     "exv": "Công ty đã đưa ra một thông báo chính thức về dịch vụ mới của mình vào sáng nay.",
+     "use": "Phân biệt: announcement ('an official announcement'); notice ('a notice on the board'); announce ('announce the next stop')."
     },
     {
      "w": "editor",
@@ -3655,7 +3665,8 @@ const CONTENT = {
      "vi": "sự tự tin",
      "col": "build confidence",
      "ex": "Small successes at work can build confidence in young employees over time.",
-     "exv": "Những thành công nhỏ trong công việc có thể xây dựng sự tự tin ở nhân viên trẻ theo thời gian."
+     "exv": "Những thành công nhỏ trong công việc có thể xây dựng sự tự tin ở nhân viên trẻ theo thời gian.",
+     "use": "Phân biệt: confidence ('build confidence'); self-confidence ('self-confidence')."
     },
     {
      "w": "awareness",
@@ -3981,7 +3992,8 @@ const CONTENT = {
      "vi": "sách hướng dẫn du lịch",
      "col": "a travel guidebook",
      "ex": "A travel guidebook gives useful advice about transport, food and local customs.",
-     "exv": "Một cuốn sách hướng dẫn du lịch đưa ra lời khuyên hữu ích về giao thông, ẩm thực và phong tục địa phương."
+     "exv": "Một cuốn sách hướng dẫn du lịch đưa ra lời khuyên hữu ích về giao thông, ẩm thực và phong tục địa phương.",
+     "use": "Phân biệt: guidebook ('a travel guidebook'); travel guide ('read a travel guide')."
     },
     {
      "w": "backpacker",
@@ -4658,7 +4670,8 @@ const CONTENT = {
      "vi": "lực lượng lao động",
      "col": "a skilled workforce",
      "ex": "Countries with a skilled workforce are more likely to attract investment from multinational companies.",
-     "exv": "Các quốc gia có lực lượng lao động lành nghề có nhiều khả năng thu hút đầu tư từ các công ty đa quốc gia hơn."
+     "exv": "Các quốc gia có lực lượng lao động lành nghề có nhiều khả năng thu hút đầu tư từ các công ty đa quốc gia hơn.",
+     "use": "Phân biệt: workforce ('a skilled workforce'); labour force ('a skilled labour force')."
     },
     {
      "w": "logistics",
@@ -5111,7 +5124,8 @@ const CONTENT = {
      "vi": "sức bền",
      "col": "build endurance",
      "ex": "Long runs each week help runners build endurance gradually.",
-     "exv": "Chạy dài mỗi tuần giúp người chạy xây dựng sức bền dần dần."
+     "exv": "Chạy dài mỗi tuần giúp người chạy xây dựng sức bền dần dần.",
+     "use": "Phân biệt: endurance ('build endurance'); stamina ('build stamina')."
     },
     {
      "w": "coach",
@@ -5119,7 +5133,8 @@ const CONTENT = {
      "vi": "huấn luyện viên",
      "col": "a head coach",
      "ex": "The head coach changed the practice plan after the poor result.",
-     "exv": "Huấn luyện viên trưởng đã thay đổi kế hoạch tập luyện sau kết quả kém."
+     "exv": "Huấn luyện viên trưởng đã thay đổi kế hoạch tập luyện sau kết quả kém.",
+     "use": "Phân biệt: coach ('a head coach'); trainer ('our trainer')."
     },
     {
      "w": "training",
@@ -5207,7 +5222,8 @@ const CONTENT = {
      "vi": "tinh thần đồng đội",
      "col": "effective teamwork",
      "ex": "Effective teamwork often matters more than individual talent in football.",
-     "exv": "Tinh thần đồng đội hiệu quả thường quan trọng hơn tài năng cá nhân trong bóng đá."
+     "exv": "Tinh thần đồng đội hiệu quả thường quan trọng hơn tài năng cá nhân trong bóng đá.",
+     "use": "Phân biệt: teamwork ('effective teamwork'); team spirit ('team spirit')."
     },
     {
      "w": "stadium",
@@ -6057,7 +6073,8 @@ const CONTENT = {
      "vi": "lịch trình, thời gian biểu",
      "col": "a busy schedule",
      "ex": "My schedule is very busy this week.",
-     "exv": "Lịch trình của tôi tuần này rất bận."
+     "exv": "Lịch trình của tôi tuần này rất bận.",
+     "use": "Phân biệt: schedule ('a busy schedule'); timetable ('a bus timetable')."
     },
     {
      "w": "inbox",
@@ -6455,7 +6472,8 @@ const CONTENT = {
      "vi": "thang máy",
      "col": "take the lift",
      "ex": "The lift is over there, next to the stairs.",
-     "exv": "Thang máy ở đằng kia, ngay cạnh cầu thang bộ."
+     "exv": "Thang máy ở đằng kia, ngay cạnh cầu thang bộ.",
+     "use": "Phân biệt: lift ('take the lift'); elevator ('take the elevator')."
     },
     {
      "w": "stairs",
@@ -7115,7 +7133,8 @@ const CONTENT = {
      "vi": "tài khoản ngân hàng",
      "col": "open an account",
      "ex": "Students can open an account at this bank for free.",
-     "exv": "Sinh viên có thể mở tài khoản tại ngân hàng này miễn phí."
+     "exv": "Sinh viên có thể mở tài khoản tại ngân hàng này miễn phí.",
+     "use": "Phân biệt: account ('open an account'); bank account ('open a bank account')."
     },
     {
      "w": "savings",
@@ -7974,7 +7993,8 @@ const CONTENT = {
      "vi": "học thuộc lòng",
      "col": "memorise new words",
      "ex": "Do not just memorise words, use them in sentences.",
-     "exv": "Đừng chỉ học thuộc từ, hãy dùng chúng trong câu."
+     "exv": "Đừng chỉ học thuộc từ, hãy dùng chúng trong câu.",
+     "use": "Phân biệt: memorise ('memorise new words'); learn by heart ('learn by heart')."
     },
     {
      "w": "skim",
@@ -10619,7 +10639,8 @@ const CONTENT = {
      "vi": "giặt quần áo",
      "col": "do the laundry twice a week",
      "ex": "We do the laundry twice a week and dry it in the sun.",
-     "exv": "Chúng tôi giặt quần áo hai lần một tuần và phơi dưới nắng."
+     "exv": "Chúng tôi giặt quần áo hai lần một tuần và phơi dưới nắng.",
+     "use": "Phân biệt: do the laundry ('do the laundry twice a week'); wash the clothes ('wash the clothes')."
     },
     {
      "w": "ironing",
@@ -11978,7 +11999,8 @@ const CONTENT = {
      "vi": "môn học",
      "col": "my favourite subject",
      "ex": "Maths is my favourite subject at school.",
-     "exv": "Toán là môn học tôi thích nhất ở trường."
+     "exv": "Toán là môn học tôi thích nhất ở trường.",
+     "use": "Phân biệt: subject ('my favourite subject'); school subject ('a favourite school subject')."
     },
         {
      "w": "project",
@@ -12058,7 +12080,8 @@ const CONTENT = {
      "vi": "khách hàng",
      "col": "help customers",
      "ex": "The shop assistant helps customers every day.",
-     "exv": "Nhân viên bán hàng giúp khách hàng mỗi ngày."
+     "exv": "Nhân viên bán hàng giúp khách hàng mỗi ngày.",
+     "use": "Phân biệt: customer ('help customers'); client ('serve a client')."
     },
         {
      "w": "retire",
@@ -12137,7 +12160,8 @@ const CONTENT = {
      "vi": "cơ bắp",
      "col": "strong muscles",
      "ex": "Swimming makes your muscles strong.",
-     "exv": "Bơi lội làm cơ bắp của bạn khỏe hơn."
+     "exv": "Bơi lội làm cơ bắp của bạn khỏe hơn.",
+     "use": "Phân biệt: muscle ('strong muscles'); muscular ('muscular arms')."
     },
     {
      "w": "bone",
@@ -12295,7 +12319,8 @@ const CONTENT = {
      "vi": "sợ",
      "col": "afraid of dogs",
      "ex": "My little sister is afraid of dogs.",
-     "exv": "Em gái tôi sợ chó."
+     "exv": "Em gái tôi sợ chó.",
+     "use": "Phân biệt: afraid ('afraid of dogs'); scared ('a little scared')."
     },
         {
      "w": "satisfied",
@@ -12303,7 +12328,8 @@ const CONTENT = {
      "vi": "hài lòng",
      "col": "satisfied with my work",
      "ex": "I am satisfied with my work this week.",
-     "exv": "Tôi hài lòng với công việc của mình tuần này."
+     "exv": "Tôi hài lòng với công việc của mình tuần này.",
+     "use": "Phân biệt: satisfied ('satisfied with my work'); pleased ('very pleased')."
     },
     {
      "w": "confident",
@@ -12630,7 +12656,8 @@ const CONTENT = {
      "vi": "nghiên cứu thực địa",
      "col": "carry out fieldwork",
      "ex": "The students carried out fieldwork in three rural villages.",
-     "exv": "Các sinh viên đã tiến hành nghiên cứu thực địa tại ba ngôi làng ở nông thôn."
+     "exv": "Các sinh viên đã tiến hành nghiên cứu thực địa tại ba ngôi làng ở nông thôn.",
+     "use": "Phân biệt: fieldwork ('carry out fieldwork'); field study ('a field study in a village')."
     },
     {
      "w": "internship",
@@ -13139,7 +13166,8 @@ const CONTENT = {
      "vi": "lực lượng lao động",
      "col": "the local workforce",
      "ex": "Factories need a skilled workforce to compete globally.",
-     "exv": "Các nhà máy cần lực lượng lao động có tay nghề để cạnh tranh toàn cầu."
+     "exv": "Các nhà máy cần lực lượng lao động có tay nghề để cạnh tranh toàn cầu.",
+     "use": "Phân biệt: labour force ('a skilled labour force'); workforce ('a skilled workforce')."
     },
     {
      "w": "integration",
@@ -13234,7 +13262,8 @@ const CONTENT = {
      "vi": "suy thoái kinh tế",
      "col": "an economic recession",
      "ex": "The recession caused thousands of workers to lose their jobs.",
-     "exv": "Suy thoái kinh tế khiến hàng nghìn lao động mất việc."
+     "exv": "Suy thoái kinh tế khiến hàng nghìn lao động mất việc.",
+     "use": "Phân biệt: recession ('an economic recession'); an economic downturn ('an economic downturn')."
     },
     {
      "w": "investment",
@@ -13242,7 +13271,8 @@ const CONTENT = {
      "vi": "sự đầu tư, khoản đầu tư",
      "col": "foreign investment",
      "ex": "Foreign investment has created millions of jobs in the region.",
-     "exv": "Đầu tư nước ngoài đã tạo ra hàng triệu việc làm trong khu vực."
+     "exv": "Đầu tư nước ngoài đã tạo ra hàng triệu việc làm trong khu vực.",
+     "use": "Phân biệt: funding ('receive funding'); a funding source ('a funding source')."
     },
     {
      "w": "entrepreneur",
@@ -14295,7 +14325,8 @@ const CONTENT = {
      "vi": "hàng hóa",
      "col": "deliver the goods",
      "ex": "We must deliver the goods before Friday.",
-     "exv": "Chúng tôi phải giao hàng hóa trước thứ Sáu."
+     "exv": "Chúng tôi phải giao hàng hóa trước thứ Sáu.",
+     "use": "Phân biệt: goods ('deliver the goods'); merchandise ('imported merchandise')."
     },
     {
      "w": "package",
@@ -15330,7 +15361,8 @@ const CONTENT = {
      "vi": "miễn dịch cộng đồng",
      "col": "reach herd immunity",
      "ex": "When enough people are immune, we reach herd immunity.",
-     "exv": "Khi đủ nhiều người có miễn dịch, cộng đồng đạt miễn dịch cộng đồng."
+     "exv": "Khi đủ nhiều người có miễn dịch, cộng đồng đạt miễn dịch cộng đồng.",
+     "use": "Phân biệt: herd immunity ('reach herd immunity'); community immunity ('community immunity')."
     },
     {
      "w": "mortality",
@@ -15441,7 +15473,8 @@ const CONTENT = {
      "vi": "phương pháp nghiên cứu",
      "col": "research methodology",
      "ex": "Good research methodology avoids bias.",
-     "exv": "Phương pháp nghiên cứu tốt tránh thiên lệch."
+     "exv": "Phương pháp nghiên cứu tốt tránh thiên lệch.",
+     "use": "Phân biệt: research methodology ('research methodology'); research method ('choose a research method')."
     },
     {
      "w": "control group",
@@ -38239,7 +38272,7 @@ const CONTENT = {
     "I have had a bad cough",
     "a sore throat",
     "it hurts a lot when I swallow",
-    "plenty of water",
+    "I feel very tired",
     "before or after meals"
    ],
    "turns": [
@@ -38360,9 +38393,9 @@ const CONTENT = {
    "chunks": [
     "I am trying to get to",
     "Which way should I go from here",
-    "Go straight ahead",
-    "much cheaper",
-    "Thank you so much for your clear directions"
+    "How often do the buses run",
+    "how much is a ticket",
+    "That sounds easy"
    ],
    "turns": [
     {
@@ -38753,11 +38786,11 @@ const CONTENT = {
    "goal": "Thống nhất được phần việc của mình và lịch trình của cả nhóm.",
    "band": "Band 6,0",
    "chunks": [
-    "divide the work clearly",
+    "listing the three main parts",
     "I am happy to write the introduction",
     "shall we set an earlier deadline",
     "wait until the last minute",
-    "go really well"
+    "tell the group early"
    ],
    "turns": [
     {
@@ -38876,7 +38909,7 @@ const CONTENT = {
    "chunks": [
     "I am calling about",
     "instead of",
-    "free of charge",
+    "make sure the soup is hot",
     "I appreciate that",
     "sorting this out"
    ],
@@ -39000,7 +39033,7 @@ const CONTENT = {
     "a bit expensive for me",
     "Can you match that price",
     "That is fair",
-    "come back again soon"
+    "just the mangoes today"
    ],
    "turns": [
     {
@@ -39119,11 +39152,11 @@ const CONTENT = {
    "goal": "Hoàn tất check-in và nắm rõ giờ có mặt ở cổng lên máy bay.",
    "band": "Band 5,5",
    "chunks": [
-    "window seat or an aisle seat",
+    "A window seat, please",
     "still available",
-    "boarding pass",
+    "Is the flight on time today",
     "which gate the flight leaves from",
-    "straight away"
+    "how long it takes to walk there"
    ],
    "turns": [
     {
@@ -39238,11 +39271,11 @@ const CONTENT = {
    "goal": "Hỏi đủ thông tin quan trọng để quyết định có thuê hay không.",
    "band": "Band 6,0",
    "chunks": [
-    "look around",
+    "are pets allowed in the building",
     "bigger than I expected",
     "move in at the beginning of next month",
-    "in advance",
-    "feel free to call me"
+    "How long is the contract",
+    "I will call you tomorrow morning to confirm"
    ],
    "turns": [
     {
@@ -39590,7 +39623,7 @@ const CONTENT = {
    "band": "Band 6,5",
    "chunks": [
     "my greatest strength is",
-    "a concrete example of this is",
+    "One campaign nearly failed",
     "I dealt with the problem by",
     "what I learned from that experience was",
     "in the long term, I hope to"

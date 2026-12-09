@@ -11724,13 +11724,19 @@ function tpJamo(word) {
   return { init: Math.floor(code / 588), med: Math.floor((code % 588) / 28), fin: code % 28 };
 }
 var TP_PRON_PAIRS = { "ㄱ":"ㄲ", "ㄲ":"ㄱ", "ㅋ":"ㄲ", "ㄷ":"ㄸ", "ㄸ":"ㄷ", "ㅌ":"ㄸ", "ㅂ":"ㅃ", "ㅃ":"ㅂ", "ㅍ":"ㅃ", "ㅈ":"ㅉ", "ㅉ":"ㅈ", "ㅊ":"ㅉ", "ㅅ":"ㅆ", "ㅆ":"ㅅ", "ㅏ":"ㅓ", "ㅓ":"ㅏ", "ㅗ":"ㅜ", "ㅜ":"ㅗ", "ㅐ":"ㅔ", "ㅔ":"ㅐ", "ㅡ":"ㅜ", "ㅚ":"ㅞ", "ㅞ":"ㅚ", "ㅑ":"ㅕ", "ㅕ":"ㅑ", "ㅛ":"ㅠ", "ㅠ":"ㅛ", "ㅒ":"ㅖ", "ㅖ":"ㅒ", "ㅘ":"ㅝ", "ㅝ":"ㅘ", "ㅙ":"ㅞ", "ㅟ":"ㅢ", "ㅢ":"ㅟ" };
-function tpPronSounds() {
+/* v287 (D-tp-49sounds): ban do am TP dem dung 49 am = 21 nguyen am + 19 phu am
+   + 9 nhom batchim. 2 muc ghep am tiet ("ㄱ + ㅏ = 가", "ㅎ + ㅏ + ㄱ = 학") la
+   bai luyen ghep am, khong phai am — khong tinh vao 49, nhung van toi duoc o
+   muc "Ghep am tiet" rieng trong tpPronMapHTML. tpPronAllSounds() giu danh
+   sach day du 51 muc theo dung thu tu day cho khoa tuan tu (trackPronOpen /
+   trackPronNext / tpPronNextSym) + dieu huong am truoc/sau trong bai luyen. */
+function tpPronAllSounds() {
   var out = [];
   var groups = (typeof TP_HANGUL !== "undefined" ? TP_HANGUL : []);
   groups.forEach(function (g, gi) {
     (g.items || []).forEach(function (it) {
       var sym = it.k;
-      var gt = (g.title || ""); var grp = gt.indexOf("Nguyên âm") === 0 ? "vowel" : (gt.indexOf("Phụ âm") === 0 ? "init" : (sym.indexOf("받침") === 0 ? "batchim" : "composite")); /* v266 W5: phan loai theo ten nhom (khong theo chi so) — TP_HANGUL doi thu tu: phu am truoc nguyen am doi */
+      var gt = (g.title || ""); var grp = gt.indexOf("Nguyên âm") === 0 ? "vowel" : (gt.indexOf("Phụ âm") === 0 ? "init" : ((sym.indexOf("받침") === 0 || sym.indexOf("겹받침") === 0) ? "batchim" : "composite")); /* v266 W5: phan loai theo ten nhom (khong theo chi so) — TP_HANGUL doi thu tu: phu am truoc nguyen am doi; v287: "겹받침 quen" la nhom batchim doi quen thuoc, dem vao 9 nhom batchim */
       var e = { sym: sym, group: grp, r: it.r, vi: it.vi, ex: it.ex, exr: it.exr, exv: it.exv, vid: it.vid, vch: it.vch, seg: it.seg }; /* v247: passthrough video từng âm (ZH: đoạn seg trong video chung; TP: video nhóm, không seg) — v270 sửa nhãn "riêng" sai */
       if (grp === "batchim") {
         var fins = [];
@@ -11749,14 +11755,20 @@ function tpPronSounds() {
   });
   return out;
 }
+function tpPronSounds() {
+  return tpPronAllSounds().filter(function (e) { return e.group !== "composite"; });
+}
+function tpPronComposite() {
+  return tpPronAllSounds().filter(function (e) { return e.group === "composite"; });
+}
 function tpPronEntry(sym) {
-  var all = tpPronSounds();
+  var all = tpPronAllSounds();
   for (var i = 0; i < all.length; i++) if (all[i].sym === sym) return all[i];
   return null;
 }
 function tpPronDone(sym) { return !!((state.tpPronDone || {})[sym]); }
 function tpPronNextSym() {
-  var all = tpPronSounds();
+  var all = tpPronAllSounds();
   for (var i = 0; i < all.length; i++) if (!tpPronDone(all[i].sym) && (state.tpPronSkipped || []).indexOf(all[i].sym) < 0) return all[i].sym;
   return all.length ? all[0].sym : null;
 }
@@ -11766,14 +11778,14 @@ function tpPronNextSym() {
    am dau tien chua xong + chua bo qua, hoac null khi xong het (khac
    zhPronNextSym/tpPronNextSym — hai ham do tra am dau khi xong het). */
 function trackPronNext(track) {
-  var all = track === "zh" ? zhPronSounds() : tpPronSounds();
+  var all = track === "zh" ? zhPronSounds() : tpPronAllSounds();
   var doneFn = track === "zh" ? zhPronDone : tpPronDone;
   var skipKey = track === "zh" ? "zhPronSkipped" : "tpPronSkipped";
   for (var i = 0; i < all.length; i++) if (!doneFn(all[i].sym) && (state[skipKey] || []).indexOf(all[i].sym) < 0) return all[i].sym;
   return null;
 }
 function trackPronOpen(track, sym) {
-  var all = track === "zh" ? zhPronSounds() : tpPronSounds();
+  var all = track === "zh" ? zhPronSounds() : tpPronAllSounds();
   var idx = -1;
   for (var i = 0; i < all.length; i++) if (all[i].sym === sym) idx = i;
   if (idx < 0) return true;
@@ -11792,15 +11804,28 @@ function trackPronTryOpen(track, sym) {
 }
 function tpPronMapHTML() {
   var groups = (typeof TP_HANGUL !== "undefined" ? TP_HANGUL : []);
+  var compSyms = {}; tpPronComposite().forEach(function (e) { compSyms[e.sym] = true; }); /* v287: 2 bai ghep am tiet khong nam trong ban do 49 am */
   var h = '<section class="card" id="tpPronMapCard"><h3>🗺 Bản đồ âm · Hangul (' + tpPronSounds().length + ' âm)</h3><p class="mut">Bấm vào một âm để vào bài luyện 6 bước của âm đó. Học theo thứ tự: xong âm trước mới mở âm sau — âm chưa mở có 🔒.</p>';
   groups.forEach(function (g) {
     h += '<p><b>' + esc(g.title) + '</b></p><div class="row">';
     (g.items || []).forEach(function (it) {
+      if (compSyms[it.k]) return; /* v287: bai ghep am tiet xuong muc rieng ben duoi */
       var openTp = trackPronOpen("tp", it.k); /* v211: khoa tuan tu */
       h += '<button class="btn' + (openTp ? '' : ' lock') + '" data-pron-sound="' + esc(it.k) + '" data-pron-track="tp">' + esc(it.k) + ' · ' + esc(it.ex || "") + (tpPronDone(it.k) ? ' ✓' : '') + (openTp ? '' : ' 🔒') + '</button>';
     });
     h += '</div>';
   });
+  /* v287: muc Ghep am tiet rieng — 2 bai luyen ghep phu am + nguyen am (+ batchim)
+     thanh am tiet, khong tinh vao 49 am cua ban do. */
+  var comp = tpPronComposite();
+  if (comp.length) {
+    h += '<p><b>Ghép âm tiết</b></p><div class="row">';
+    comp.forEach(function (e) {
+      var openTp = trackPronOpen("tp", e.sym); /* v211: khoa tuan tu */
+      h += '<button class="btn' + (openTp ? '' : ' lock') + '" data-pron-sound="' + esc(e.sym) + '" data-pron-track="tp">' + esc(e.sym) + ' · ' + esc(e.ex || "") + (tpPronDone(e.sym) ? ' ✓' : '') + (openTp ? '' : ' 🔒') + '</button>';
+    });
+    h += '</div><p class="mut">Ghép phụ âm + nguyên âm (+ batchim) thành âm tiết — bài luyện riêng, không tính vào 49 âm của bản đồ.</p>';
+  }
   /* v169 (N33): Phu am cuoi doi (겹받침) — 11 to hop, khong phai 11 am moi nen
      khong them vao ban do 49 am; day o day dang bang quy tac. Truoc phu am/cuoi tu
      chi doc 1 am: 8 nhom doc am trai (ㄳㄱ·ㄵㄴ·ㄶㄴ·ㄼㄹ·ㄽㄹ·ㄾㄹ·ㅄㅂ·ㅀㄹ),
@@ -12091,7 +12116,7 @@ function renderTrackPron(app, l, track) {
   if (!e) { openLesson({ type: lessonType }); return; }
   var sym = e.sym;
   var sub = (typeof l.sub === "number") ? l.sub : 0;
-  var all2 = soundsFn();
+  var all2 = isZh ? soundsFn() : tpPronAllSounds();
   var idx = 0; for (var i = 0; i < all2.length; i++) if (all2[i].sym === sym) idx = i;
   var prevSym = idx > 0 ? all2[idx - 1].sym : null;
   var nextSym = idx < all2.length - 1 ? all2[idx + 1].sym : null;
@@ -12119,7 +12144,7 @@ function renderTrackPron(app, l, track) {
     mainWord = e.ex; pairWord = "";
     if (e.pair) { pairWord = e.pair.ex; }
     else {
-      var sibs = tpPronSounds().filter(function (x) { return x.group === e.group && x.sym !== sym; });
+      var sibs = tpPronAllSounds().filter(function (x) { return x.group === e.group && x.sym !== sym; });
       if (sibs.length) pairWord = sibs[0].ex;
     }
     if (!pairWord) pairWord = mainWord;
@@ -20643,8 +20668,9 @@ function videoFormatStatusHTML(v) {
   return ''; /* v113 B-P3: dong trang thai "chua co" lap duoi moi video — chi giu 1 nhan chung o dau khoi giai tri. */
 }
 var videoNewEntHTML = {};
+var videoNewTulieuHTML = {}; /* v287 F-D B18: video tu lieu (zh-e1) tach khoi giai tri */
 function videoNewDetailHTML(v) {
-  return '<details class="vrow"><summary><b>' + esc(v.title) + ' (' + esc(v.channel) + ' · ' + (v.kind === "day" ? "Dạy" : "Giải trí") + ' · ' + esc(v.lang) + ' · ' + esc(v.level) + ')</b></summary>'
+  return '<details class="vrow"><summary><b>' + esc(v.title) + ' (' + esc(v.channel) + ' · ' + (v.kind === "day" ? "Dạy" : v.kind === "tulieu" ? "Tư liệu" : "Giải trí") + ' · ' + esc(v.lang) + ' · ' + esc(v.level) + ')</b></summary>'
     + vidLazyHTML(v)
     + '<p>' + esc(v.note) + '</p>' + videoFormatStatusHTML(v) + '</details>';
 }
@@ -20661,11 +20687,14 @@ function videoNewBlockHTML(track) {
       + '<div class="row"><button class="btn" data-vsample="dictation">🎧 Thử nghe chép mẫu</button><button class="btn" data-vsample="shadow">🎤 Thử Shadowing mẫu</button><button class="btn" data-vsample="story">📖 Thử truyện mẫu</button><button class="btn" data-vsample="podcast">🎙️ Thử podcast mẫu</button></div></div>';
   }
   videoNewEntHTML[track] = "";
+  videoNewTulieuHTML[track] = "";
   list.forEach(function (v) {
     if (v.kind === "day") html += videoNewDetailHTML(v);
+    else if (v.kind === "tulieu") videoNewTulieuHTML[track] += videoNewDetailHTML(v);
     else videoNewEntHTML[track] += videoNewDetailHTML(v);
   });
-  if (videoNewEntHTML[track]) videoNewEntHTML[track] = '<p class="mut">Video giải trí — xem cho vui; bài tập chỉ mở khi video có phụ đề thật hoặc đủ tư liệu gốc để ra bài.</p>' + videoNewEntHTML[track]; /* v267 WB T3: dong chu phu de theo video giai tri sang G5 */ /* v270: sua cau theo quyet parent 01/12 — tc-e5 co bai tap tu 5 cau mo ta kenh (khong phai phu de that), zh-e10/tp-e10 co phu de that */
+  if (videoNewEntHTML[track]) videoNewEntHTML[track] = '<p class="mut">Video giải trí — xem cho vui; bài tập chỉ mở khi video có phụ đề thật hoặc đủ tư liệu gốc để ra bài.</p>' + videoNewEntHTML[track];
+  if (videoNewTulieuHTML[track]) videoNewTulieuHTML[track] = '<p class="mut">Video tư liệu — chỉ làm tư liệu gốc cho bài học, không phải video giải trí.</p>' + videoNewTulieuHTML[track]; /* v287 F-D B18 */ /* v267 WB T3: dong chu phu de theo video giai tri sang G5 */ /* v270: sua cau theo quyet parent 01/12 — tc-e5 co bai tap tu 5 cau mo ta kenh (khong phai phu de that), zh-e10/tp-e10 co phu de that */
   return html + '</section>';
 }
 function videoSampleLines() {
@@ -26340,7 +26369,7 @@ function renderMockTest(app, l) {
   var mHub = mockRun.gt ? mLabel : "Chặng " + mLabel;
   if (mockRun.stage === "hub") {
     var sub = "";
-    app.innerHTML = skillHead("Thi thử — " + mHub, sub) + '<div class="qblock">' + (mockRun.guided ? '<p><b>Lần đầu: thi có hướng dẫn (không bấm giờ).</b></p>' : '')
+    app.innerHTML = skillHead("Thi thử — " + mHub, sub) + '<div class="qblock">' + '<p class="mut">Bài tự soạn theo đúng format thi thật — không phải đề thi thật.</p>' + (mockRun.guided ? '<p><b>Lần đầu: thi có hướng dẫn (không bấm giờ).</b></p>' : '')
       + '<p><b>Nghe:</b> ' + mockRun.listen.n + ' câu (giọng máy — giọng đọc trình duyệt, không phải giọng thi thật) ' + (mockRun.guided ? '' : '(đồng hồ 30 phút, tham khảo)') + ' — ' + mockRun.listen.groups.map(function (g) { return esc(g.item.topic); }).join(" · ") + '</p>'
       + '<p><b>Đọc:</b> ' + mockRun.read.passages.length + ' bài = ' + mockRun.read.n + ' câu ' + (mockRun.guided ? '' : '(đồng hồ 60 phút, tham khảo)') + ' — ' + mockRun.read.passages.map(function (r) { return esc(r.title) + " (" + esc(r.level) + ")"; }).join(" · ") + '</p>'
       + '<p class="mut">Phần Đọc 40 câu: 3 bài đọc (13 + 13 + 14 câu) như thi thật — điểm tra band trực tiếp, không quy đổi.</p>'
@@ -28382,6 +28411,7 @@ function viewPracticeZh(app) {
     /* v117: the Tro chuyen AI (Gia su AI + ghi chu Tro giang) vao G6. */
     /* v267 WB T3+S11: nhu EN. */
     if (videoNewEntHTML["zh"]) { var entDivZh = document.createElement("div"); entDivZh.id = "videoNewEntzh"; G5.appendChild(entDivZh); }
+    if (videoNewTulieuHTML["zh"]) { var tulDivZh = document.createElement("div"); tulDivZh.id = "videoNewTulieuZh"; G5.appendChild(tulDivZh); } /* v287 F-D B18 */
     var pvZh = document.createElement("p"); pvZh.className = "mut"; pvZh.textContent = "🎧 Nghe thụ động — chỉ nghe và xem cho vui, không có trắc nghiệm, không chấm điểm."; G5.appendChild(pvZh);
     /* v267 WB S4+S5: nhu EN; "Bai kiem tra dau vao" chi la link ve roadmap (the day du o zhMapHTML). */
     var pwZh = document.createElement("section"); pwZh.className = "card"; pwZh.id = "zhPronCard";
@@ -28425,7 +28455,7 @@ function viewPracticeZh(app) {
     Array.prototype.slice.call(document.querySelectorAll("[data-spectutor]")).forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "specTutor", tutorKind: b.dataset.spectutor }); }; });
   })();
   wirePhotoEntry(); /* v118c: nut vao chup anh o muc lon G1 */
-  (function () { var jobs = [{ id: "zhGameCardPractice", html: zhPracticeEntHTML, wire: zhPracticeEntWire }]; if (videoNewEntHTML["zh"]) jobs.push({ id: "videoNewEntzh", html: function () { return videoNewEntHTML["zh"]; }, wire: null }); practiceEntLazy("zh", jobs); practiceEntFlush(); /* v267 WB S11: G5 hien video ngay, khong de "Đang tải…" */ })();
+  (function () { var jobs = [{ id: "zhGameCardPractice", html: zhPracticeEntHTML, wire: zhPracticeEntWire }]; if (videoNewEntHTML["zh"]) jobs.push({ id: "videoNewEntzh", html: function () { return videoNewEntHTML["zh"]; }, wire: null }); if (videoNewTulieuHTML["zh"]) jobs.push({ id: "videoNewTulieuZh", html: function () { return videoNewTulieuHTML["zh"]; }, wire: null }); /* v287 F-D B18 */ practiceEntLazy("zh", jobs); practiceEntFlush(); /* v267 WB S11: G5 hien video ngay, khong de "Đang tải…" */ })();
 }
 /* ---------- DOT 2a (26/10/2026): SRS + So loi sai track Trung ----------
    Giong het ban Anh (dueHard / hardJudge / recordQuizError): lich gian cach
