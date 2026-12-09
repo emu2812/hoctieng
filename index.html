@@ -2715,6 +2715,14 @@ function isLearningStep(s) { return s.id !== "test"; }
 function stepDone(id) { if (id === "gram2") return !!((state.skillDone && state.skillDone["gram2"]) || (state.progress["ch1:gram2"] && state.progress["ch1:gram2"].done)); /* v268 C5: gram2 doi xuong Band 2,0 — xong bai ghi skillDone, giu ca ket qua cu ch1:gram2 (nhu rbStepDone) */ return !!(state.progress["ch1:" + id] && state.progress["ch1:" + id].done); }
 function learningSteps() { return RB_CH1_STEPS.filter(isLearningStep); }
 function doneLearnCount() { return learningSteps().filter(function (s) { return stepDone(s.id); }).length; }
+/* v288 Đ1 S1-C2: Chương 1 = 18 bước nội dung (7 mở đầu + 11 bước học Band 0) — MỘT mẫu số
+   chung cho banner lộ trình + Your Journey + homePathInfo. Trước đây 3 nơi đếm 3 số khác
+   nhau (7 / 11 / 18) nên xong 7/7 mở đầu thì Your Journey nhảy sang Band 2,0 trong khi
+   cổng vẫn đóng. Cổng 80% vẫn tính trên 11 bước học chính (quyết v286: cần 9/11) —
+   không đổi ngầm luật học; dòng cổng ghi rõ "bước học" để hai số không mâu thuẫn. */
+function ch1GateDone() { var gs = rbGateSteps("Band 0"); return gs.filter(function (st) { return rbStepDone(st); }).length; }
+function ch1Done18() { return doneLearnCount() + ch1GateDone(); }
+function ch1Total18() { return learningSteps().length + rbGateSteps("Band 0").length; }
 /* THAM CHIEU CU — RB_CH1_GATE_NEED la luat gate cu (6/7 buoc mo dau); chi de tham
    chieu, KHONG dung de mo gate nua. Luat hien tai: gate mo khi lam xong 9/11 buoc
    Band 0 (80%, rbGateSteps("Band 0") — xem gateOpen()/chapterTestOpen()).
@@ -2722,13 +2730,14 @@ function doneLearnCount() { return learningSteps().filter(function (s) { return 
 var RB_CH1_GATE_NEED = { need: 6, total: 7 };
 function gateOpen() { return chapterTestOpen("Band 0"); } /* v286 S3-FN2: mot mau so duy nhat — rbGateSteps("Band 0") 11 buoc, can 9 (80%) */
 function nextLearnStep() { var ls = learningSteps(); for (var i = 0; i < ls.length; i++) if (!stepDone(ls[i].id)) return ls[i]; return null; }
-function finishStep(id) {
+function finishStep(id, opts) {
   var was = stepDone(id);
   state.progress["ch1:" + id] = { done: true, at: Date.now() };
   if (!was) logStepDone(); /* v161: ghi buoc lo trinh xong vao stepLog cho Your Journey */
   if (!was) { try { DaySum_logStep("en", stepById(id) ? stepById(id).title : id); } catch (e) {} } /* v215 (5b) */
   if (state.skipped.indexOf(id) >= 0) state.skipped = state.skipped.filter(function (x) { return x !== id; });
-  awardXp(was ? 5 : 10); saveState();
+  if (!opts || !opts.noXp) awardXp(was ? 5 : 10); /* v288 Đ1 S0-1: opts.noXp — đường SR đã cộng đủ XP qua từng âm, gọi finishStep chỉ để ghi xong bước, không cộng trùng */
+  saveState();
 }
 function openStep(step, opts) {
   opts = opts || {};
@@ -3969,8 +3978,8 @@ function yourJourneyInfo(track) {
     }
   } catch (e) {}
   if (startCi === 0) {
-    var ls = learningSteps(), dn0 = doneLearnCount();
-    if (dn0 < ls.length) return { cur: "Band 0", curSub: "Chào hỏi và 44 âm", next: RB_CHAPTER_MAP[1].band, done: dn0, total: ls.length, goal: goal };
+    var d18 = ch1Done18(), t18 = ch1Total18(); /* v288 Đ1 S1-C2: mẫu số Chương 1 = 18, không phải 7 */
+    if (d18 < t18) return { cur: "Band 0", curSub: "Chào hỏi và 44 âm", next: RB_CHAPTER_MAP[1].band, done: d18, total: t18, goal: goal };
   }
   for (var ci = Math.max(1, startCi); ci < RB_CHAPTER_MAP.length; ci++) {
     var steps = rbChSteps(RB_CHAPTER_MAP[ci].band), dnc = 0;
@@ -4131,21 +4140,20 @@ function homePathInfo() {
       return { band: state.entryPlaced.band, title: RB_CHAPTER_MAP[ci].title, kind: "rb", steps: steps, done: dn, total: steps.length, ci: ci };
     }
   }
-  /* v213 A2: "Tien do chang" chuong 1 chi dem 7 buoc mo dau (learningSteps).
-     10 buoc Viet + 1 buoc Phat am Band 0 la noi dung chuong (banner Ban do),
-     khong dem vao mau so tien do nay. */
-  var ch1W = (typeof rbGateSteps === "function") ? rbGateSteps("Band 0") : [];
-  var ch1WDone = ch1W.filter(function (st) { return rbStepDone(st); }).length;
-  if (nextLearnStep() || ch1WDone < ch1W.length) return { band: "Band 0", title: ch1.title, kind: "ch1", steps: learningSteps(), done: doneLearnCount(), total: learningSteps().length, ci: 0 };
-  var rb = (typeof rbFirstUndoneAcrossBands === "function") ? rbFirstUndoneAcrossBands() : null;
-  if (rb) {
-    var ci2 = -1;
-    RB_CHAPTER_MAP.forEach(function (c, i) { if (c.band === rb.band) ci2 = i; });
-    var steps2 = rbChSteps(rb.band);
-    var dn2 = steps2.filter(function (st) { return rbStepDone(st); }).length;
-    return { band: rb.band, title: RB_CHAPTER_MAP[ci2 >= 0 ? ci2 : 0].title, kind: "rb", steps: steps2, done: dn2, total: steps2.length, ci: ci2 };
+  /* v288 Đ1 S1-C2: "Tiến độ chặng" chương 1 đếm đủ 18 bước nội dung (7 mở đầu + 11 bước
+     học Band 0) — cùng mẫu số với banner lộ trình. Luật cũ v213 A2 (chỉ đếm 7 bước mở
+     đầu) làm Your Journey nhảy sang Band 2,0 khi cổng 80% vẫn đóng nên bỏ. */
+  if (ch1Done18() < ch1Total18()) return { band: "Band 0", title: ch1.title, kind: "ch1", steps: learningSteps().concat(rbGateSteps("Band 0")), done: ch1Done18(), total: ch1Total18(), ci: 0 };
+  /* v288 Đ1 S1-C2 (sua them 09/12, phat hien nho probe_w1_c2): rbFirstUndoneAcrossBands()
+     tra ve STEP (khong co .band) nen dung rb.band ra undefined + rbChSteps(undefined) = []
+     -> vua xong 18/18 thi trang chu hien tien do "0/0" (homeProgressText) va dong chặng
+     ket o Band 0. Quet thang RB_CHAPTER_MAP nhu yourJourneyInfo de lay band ke tiep. */
+  for (var ci2 = 1; ci2 < RB_CHAPTER_MAP.length; ci2++) {
+    var steps2 = rbChSteps(RB_CHAPTER_MAP[ci2].band), dn2 = 0;
+    steps2.forEach(function (st) { if (rbStepDone(st)) dn2++; });
+    if (dn2 < steps2.length) return { band: RB_CHAPTER_MAP[ci2].band, title: RB_CHAPTER_MAP[ci2].title, kind: "rb", steps: steps2, done: dn2, total: steps2.length, ci: ci2 };
   }
-  return { band: "Band 0", title: ch1.title, kind: "ch1", steps: learningSteps(), done: doneLearnCount(), total: learningSteps().length, ci: 0 };
+  return { band: "Band 0", title: ch1.title, kind: "ch1", steps: learningSteps().concat(rbGateSteps("Band 0")), done: ch1Done18(), total: ch1Total18(), ci: 0 }; /* v288 Đ1 S1-C2: fallback khi xong hết cũng đếm 18 */
 }
 function mascPairHTML(cele) {
   var d = cele ? "msc-dragon-cele" : "msc-dragon";
@@ -4711,6 +4719,14 @@ function practiceEntFillNow(track, jobs) {
     m.dataset.entBuilt = "1";
     try { if (j.wire) j.wire(m); } catch (e) {}
   });
+  /* v288 Đ1 S1-A1: nối lại nút bài tập video ([data-vvideo]) SAU khi đổ nội dung
+     giải trí — trước đây videoLinkWire() chỉ chạy trong myListenLinkWire() TRƯỚC
+     khi fill, job video có wire: null nên 55 nút G5 (EN 15, ZH 5, TC 20, TP 15)
+     không bao giờ được nối. Gọi ở đây thì mọi lần render (lazy timeout / flush /
+     render lại) đều nối. videoLinkWire bỏ qua nút đã nối (__vlinkWired/__voaWired)
+     nên gọi lại an toàn; nút VOA đã được videoVOAWire nối trước fill (khối tĩnh
+     entVideoBlock, không nằm trong khối lazy) nên không bị cướp. */
+  try { if (typeof videoLinkWire === "function") videoLinkWire(); } catch (e) {}
   if (all) practiceEntBuilt[track] = true;
   return all;
 }
@@ -6765,7 +6781,7 @@ function viewRoadmap(app) {
   var done = doneLearnCount(), total = learningSteps().length;
   /* v96 + v213 A2; SUA v266 W1: Chuong 1 gom 7 buoc mo dau (the tren) + 10 buoc Viet + 1 buoc
      Tu vung "Gia dinh (30 tu)" Band 0 (hang Band 0 duoi) = 18 buoc noi dung chuong; "Tien do
-     chang" o stat-strip chi dem 7 buoc mo dau. Luat mo kiem tra hien tai (SUA 07/12
+     chang" o stat-strip + Your Journey dem du 18 buoc (SUA v288 Đ1 S1-C2). Luat mo kiem tra hien tai (SUA 07/12
      v286): gate mo khi lam xong 9/11 buoc Band 0 (80%, rbGateSteps("Band 0")) —
      luat cu 6/7 buoc mo dau KHONG con ap dung; dong gateRow ben duoi hien dung 9/11.
      v267 WB T5: buoc Phat am 44 am KHONG con
@@ -6782,7 +6798,7 @@ function viewRoadmap(app) {
   RB_CH1_STEPS.forEach(function (s, i) {
     if (s.id === "test") {
       gateHTML += '<div class="card" id="gateRow" style="margin:8px 0"><div class="row"><span class="num">' + (i + 1) + '.</span><b>' + esc(s.title) + '</b><span class="chip">' + esc(s.type) + '</span></div>'
-        + '<p class="mut">Nên làm kiểm tra khi bạn học xong 80% số bước (' + Math.ceil(ch1WSteps.length * 0.8) + '/' + ch1WSteps.length + ' bước) — chưa đủ vẫn làm được.</p>'
+        + '<p class="mut">Nên làm kiểm tra khi bạn học xong 80% số bước (' + Math.ceil(ch1WSteps.length * 0.8) + '/' + ch1WSteps.length + ' bước) — tính theo bước học: 10 Viết + 1 Từ vựng Band 0 (7 bước mở đầu không tính vào cổng). Chưa đủ vẫn làm được.</p>'
         + '<button class="btn" id="gateBtn">' + (state.testDone ? "Đã qua — làm lại" : "Làm bài kiểm tra") + '</button></div>';
       return;
     }
@@ -11572,7 +11588,33 @@ function pronT1MarkDoneTrack(track, sym) {
   var spk = (pronT1Store(track, "speak") || {})[sym] || {};
   var diff = (pronT1Store(track, "diff") || {})[sym];
   var ok = !!(diff && spk.word && spk.sen);
-  if (ok) { var done = pronT1Store(track, "done"); if (!done[sym]) { done[sym] = true; saveState(); } }
+  if (ok) {
+    var done = pronT1Store(track, "done");
+    if (!done[sym]) {
+      done[sym] = true;
+      if (track === "en" || track === "tc") {
+        /* v288 Đ1 S1-C1: thắng ngay từ âm đầu — +1 XP cho mỗi âm mới thuộc qua SR,
+           tối đa 10 XP (ngân sách XP của bước pron1, bằng đúng +10 của đường
+           gương/AI). state.phSoundXp đếm số âm đã cộng XP. */
+        if ((state.phSoundXp || 0) < 10) { state.phSoundXp = (state.phSoundXp || 0) + 1; awardXp(1); }
+      }
+      saveState();
+    }
+    if (track === "en" || track === "tc") {
+      /* v288 Đ1 S0-1: đường SR hoàn thành bước pron1 khi đủ 44 âm (trước đây chỉ
+         đường gương + AI chấm mới gọi finishStep nên khách kẹt vĩnh viễn 0/7 bước,
+         0 XP). Chỉ EN/TC — chung bản đồ 44 âm, chung kho phDone; ZH/TP có kho +
+         luật hoàn thành riêng, không chạm. Gọi đúng 1 lần nhờ guard
+         !stepDone("pron1"). XP bước: đã cộng đủ 10 qua từng âm thì finishStep
+         noXp; người đã thuộc 44 âm từ trước v288 (chưa từng được cộng XP) thì
+         finishStep cộng +10 như thường. TC: ghi thêm tcDone["p0"] như đường
+         gương làm (phCompleteSound). */
+      var all = phAllOrder();
+      var allDone = all.length > 0 && all.every(function (s) { return phDone(s); });
+      if (allDone && !stepDone("pron1")) finishStep("pron1", (state.phSoundXp || 0) >= 10 ? { noXp: true } : {});
+      if (allDone && (track === "tc" || (state.track || "en") === "tc") && typeof tcMarkDone === "function") tcMarkDone("p0");
+    }
+  }
   return ok;
 }
 
@@ -19825,7 +19867,7 @@ function renderChapterTest(app, l) {
   if (!doneBefore && !chapterTestOpen(band)) {
     var steps = rbGateSteps(band);
     var dc = steps.filter(function (st) { return rbStepDone(st); }).length;
-    gateHint = "Hiện xong: " + dc + "/" + steps.length + " bước. Cần: " + Math.ceil(steps.length * 0.8) + " bước là đủ 80%. Bài kiểm tra mở luôn — nên làm khi đã xong 80% số bước (" + Math.ceil(steps.length * 0.8) + "/" + steps.length + ") để kết quả phản ánh đúng trình độ.";
+    gateHint = "Hiện xong: " + dc + "/" + steps.length + " bước học. Cần: " + Math.ceil(steps.length * 0.8) + " bước học là đủ 80%. Bài kiểm tra mở luôn — nên làm khi đã xong 80% số bước học (" + Math.ceil(steps.length * 0.8) + "/" + steps.length + ") để kết quả phản ánh đúng trình độ."; /* v288 Đ1 S1-C2: ghi rõ mẫu số cổng là bước học */
   }
   if (!l.built) {
     var parts = chapterTestQuestions(band);
@@ -28332,7 +28374,6 @@ function viewPracticeZh(app) {
   var pb = $("#zhPracticeNextBtn"); if (pb) pb.onclick = function () { zhOpenTarget(zhSessionTarget()); };
   listenHubWire();
   pronDiagWireEntry(app); pronWeakWire(app, "zh"); pronAreaWire(app); /* v119b + v123 */
-  roadmapCardWire(app); /* v267 WB S5: link Chan doan ve roadmap */
   var eb = $("#zhPracticeEntryBtn"); if (eb) eb.onclick = function () { openLesson({ type: "zhEntryFour" }); };
   var eqb2 = $("#zhPracticeEntryQuickBtn"); if (eqb2) eqb2.onclick = function () { openLesson({ type: "zhEntry" }); };
   var fb = $("#zhFaceStartBtn"); if (fb) fb.onclick = function () { var sel = $("#zhFaceSet"); openLesson({ type: "zhFace", setKey: sel ? sel.value : "starter" }); };
@@ -28454,6 +28495,7 @@ function viewPracticeZh(app) {
     /* v129: nut Tro giang (nhom G6) — mo bai specTutor theo track. */
     Array.prototype.slice.call(document.querySelectorAll("[data-spectutor]")).forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "specTutor", tutorKind: b.dataset.spectutor }); }; });
   })();
+  roadmapCardWire(app); /* v288 Đ1 S1-A2: doi xuong SAU IIFE gom nhom (nhu TC/TP) — nut zhPronDiagCard chi duoc tao trong IIFE (:28456) nen goi som o truoc IIFE khong noi duoc */
   wirePhotoEntry(); /* v118c: nut vao chup anh o muc lon G1 */
   (function () { var jobs = [{ id: "zhGameCardPractice", html: zhPracticeEntHTML, wire: zhPracticeEntWire }]; if (videoNewEntHTML["zh"]) jobs.push({ id: "videoNewEntzh", html: function () { return videoNewEntHTML["zh"]; }, wire: null }); if (videoNewTulieuHTML["zh"]) jobs.push({ id: "videoNewTulieuZh", html: function () { return videoNewTulieuHTML["zh"]; }, wire: null }); /* v287 F-D B18 */ practiceEntLazy("zh", jobs); practiceEntFlush(); /* v267 WB S11: G5 hien video ngay, khong de "Đang tải…" */ })();
 }
@@ -33198,6 +33240,8 @@ function tcTpStageCardHTML(st, i, isTc, forceBody) {
     /* v96: khoi kiem tra/thi thu co tieu de dem rieng — truoc day khong co tieu de
        nen 2 nut cuoi trong nhu buoc hoc, gay lech +2/+1 voi so "buoc hoc" ghi tren. */
     if (finalsHTML) bodyInner += '<p class="mut" style="margin-top:8px"><b>Kiểm tra/thi thử (' + finals.length + ') — đã xong ' + doneFinals + '/' + finals.length + '</b></p><div class="path-v">' + finalsHTML + '</div>';
+    /* v288 Đ1 S1-C3: mốc 80% từng chặng (như EN) — cần ceil(0.8×số bước học chặng); tcNextStep/tpNextStep vốn đã dùng ngưỡng 0.8 để gợi ý kiểm tra. */
+    if (learn.length) { var need80 = Math.ceil(learn.length * 0.8); bodyInner += '<p class="mut">Nên làm kiểm tra khi xong 80% số bước học chặng (cần ' + need80 + '/' + learn.length + ') — đã xong ' + doneLearn + '/' + learn.length + '; chưa đủ vẫn làm được.</p>'; }
     /* DOT v56: nhiem vu giao tiep that — buoc cuoi cua chang, sau kiem tra/thi thu. */
     bodyInner += msRowHTML(isTc ? "tc" : "tp", isTc ? st.score : i);
   }
@@ -33213,6 +33257,7 @@ function viewRoadmapTc(app) {
   var n = tcNextStep();
   var html = trackSwitchHTML() + '<h2>Thế giới cấp độ · TOEIC</h2>' + trailHeadHTML("4 chặng theo mục tiêu điểm 450 – 900 — đi dọc đường mòn, thu nhặt từng bài học dọc đường.");
   html += '<p class="mut">4 chặng theo mục tiêu điểm: 450, 600, 750, 900.</p>';
+  html += '<p class="mut">Kiểm tra cuối chặng mở luôn — nên làm khi đã xong 80% số bước học của chặng để kết quả phản ánh đúng trình độ.</p>'; /* v288 Đ1 S1-C3: dòng mốc 80% cho lộ trình TC (như EN/ZH) */
   if (n) html += '<div class="row"><button class="btn btn-primary" data-tcnext="1">Học tiếp: ' + esc(n.meta.title) + ' →</button></div>';
   var curTcIdx = -1; if (n) TC_STAGES.forEach(function (st2, j) { if (st2.steps.indexOf(n.id) >= 0) curTcIdx = j; });
   TC_STAGES.forEach(function (st, i) {
@@ -33587,7 +33632,7 @@ function viewReviewTc(app) {
     html += '</section>';
   }
   html += pronSrsReviewHTML("tc");
-  html += '<section class="card"><h3>Đánh giá quá trình</h3><p><b>Nhiệm vụ thực chiến:</b> Nhập vai công sở — xử lý việc thật bằng tiếng Anh (mở ở tab Luyện tập, mục Nhập vai).</p><div class="row"><button class="btn" id="tcReviewToPracticeBk">Mở Nhập vai ở Luyện tập →</button></div>';
+  html += '<section class="card"><h3>Đánh giá quá trình</h3><p><b>Nhiệm vụ thực chiến:</b> Nhập vai công sở — xử lý việc thật bằng tiếng Anh (mở ở Thế giới cấp độ, theo từng chặng).</p><div class="row"><button class="btn" id="tcReviewToPracticeBk">Mở Nhập vai ở Thế giới cấp độ →</button></div>';
   if (state.tcMockTests.length > 0) {
     html += '<h4>Lịch sử thi thử TOEIC</h4>';
     html += state.tcMockTests.map(function (m) {
@@ -33606,7 +33651,7 @@ function viewReviewTc(app) {
   app.innerHTML = html;
   g1ReviewRegroup(app, "tcReviewStartCard");
   var rsb = $("#tcReviewStartBtn"); if (rsb) rsb.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "tcTpReviewSession", bank: "tc" }); };
-  var tcpb = $("#tcReviewToPracticeBk"); if (tcpb) tcpb.onclick = function () { go("practice"); }; /* v267 D-S01 */
+  var tcpb = $("#tcReviewToPracticeBk"); if (tcpb) tcpb.onclick = function () { go("roadmap"); }; /* v288 Đ1 S1-A3: Nhập vai TC chỉ có ở lộ trình (TC_ROLE trong TC_STAGES), không có mục ở Luyện tập — nút phải mở Thế giới cấp độ, không phải tab Luyện tập */
   var rnb = $("#tcReviewNextBtn"); if (rnb) rnb.onclick = function () { var n = tcNextStep(); if (n) tcOpenStep(n.id, "review"); else go("roadmap"); };
   /* v103 P0.1: "Da on xong" CHI doi ngay on, khong tinh on dung, khong tot
      nghiep, khong XP — muon tot nghiep phai tra loi dung trong buoi on
@@ -34582,6 +34627,7 @@ function viewRoadmapTp(app) {
   var n = tpNextStep();
   var html = trackSwitchHTML() + '<h2>Thế giới cấp độ · TOPIK</h2>' + trailHeadHTML("Hangul học theo thứ tự — đi dọc đường mòn, thu nhặt từng bài học dọc đường.");
   html += '<p class="mut">Hangul học theo thứ tự (bài sau mở khi xong bài trước). Chặng cuối là nền tảng hướng lên TOPIK II.</p>';
+  html += '<p class="mut">Kiểm tra cuối chặng mở luôn — nên làm khi đã xong 80% số bước học của chặng để kết quả phản ánh đúng trình độ.</p>'; /* v288 Đ1 S1-C3: dòng mốc 80% cho lộ trình TP (như EN/ZH) */
   if (n) html += '<div class="row"><button class="btn btn-primary" data-tpnext="1">Học tiếp: ' + esc(n.meta.title) + ' →</button></div>';
   var curTpIdx = -1; if (n) TP_STAGES.forEach(function (st2, j) { if (st2.steps.indexOf(n.id) >= 0) curTpIdx = j; });
   TP_STAGES.forEach(function (st, i) {
@@ -34849,7 +34895,7 @@ function viewReviewTp(app) {
     html += '</section>';
   }
   html += pronSrsReviewHTML("tp");
-  html += '<section class="card"><h3>Đánh giá quá trình</h3><p><b>Nhiệm vụ thực chiến:</b> Nhập vai đời sống — xử lý việc thật bằng tiếng Hàn (mở ở tab Luyện tập, mục Nhập vai).</p><div class="row"><button class="btn" id="tpReviewToPracticeBk">Mở Nhập vai ở Luyện tập →</button></div>';
+  html += '<section class="card"><h3>Đánh giá quá trình</h3><p><b>Nhiệm vụ thực chiến:</b> Nhập vai đời sống — xử lý việc thật bằng tiếng Hàn (mở ở Thế giới cấp độ, theo từng chặng).</p><div class="row"><button class="btn" id="tpReviewToPracticeBk">Mở Nhập vai ở Thế giới cấp độ →</button></div>';
   if (state.tpMockTests.length > 0) {
     html += '<h4>Lịch sử thi thử TOPIK</h4>';
     html += state.tpMockTests.map(function (m) {
@@ -34869,7 +34915,7 @@ function viewReviewTp(app) {
   app.innerHTML = html;
   g1ReviewRegroup(app, "tpReviewStartCard");
   var rsb = $("#tpReviewStartBtn"); if (rsb) rsb.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "tcTpReviewSession", bank: "tp" }); };
-  var tppb = $("#tpReviewToPracticeBk"); if (tppb) tppb.onclick = function () { go("practice"); }; /* v267 D-S01 */
+  var tppb = $("#tpReviewToPracticeBk"); if (tppb) tppb.onclick = function () { go("roadmap"); }; /* v288 Đ1 S1-A3: như TC — Nhập vai TP chỉ có ở lộ trình (TP_ROLE trong TP_STAGES) */
   var rnb = $("#tpReviewNextBtn"); if (rnb) rnb.onclick = function () { var n = tpNextStep(); if (n) tpOpenStep(n.id, "review"); else go("roadmap"); };
   /* v103 P0.1: "Da on xong" CHI doi ngay on, khong tinh on dung, khong tot
      nghiep, khong XP — muon tot nghiep phai tra loi dung trong buoi on
