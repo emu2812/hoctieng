@@ -43,7 +43,7 @@
      dấu/số, âm tiết không dấu giữ nguyên. EN/TC bỏ dấu câu cuối. Hai vế
      (đáp án gõ + đáp án đúng) đều qua hàm này. */
   function normalizeAnswer(raw, track) {
-    var s = String(raw || "").trim().toLowerCase();
+    var s = String(raw || "").trim().normalize("NFC").toLowerCase();
     if (track === "zh") {
       var TONED = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/;
       if (/[1-5]/.test(s) || TONED.test(s)) {
@@ -69,7 +69,7 @@
     return s;
   }
   /* Tách từ Hangul thành từng âm tiết (mỗi âm tiết là 1 ký tự BMP). */
-  function syllablesOf(w) { return String(w || "").split(""); }
+  function syllablesOf(w) { return String(w || "").normalize("NFC").split(""); }
 
   /* Xây 10 câu hỏi từ kho thật của track đang học. Tối đa 5 câu thiếu
      từ (chỉ khi câu ví dụ chứa đúng từ mục tiêu), còn lại là câu hỏi

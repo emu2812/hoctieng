@@ -75,7 +75,7 @@
        dở, không phải vì trả lời sai. */
     typeLetter: function (st, ch, now, minY) {
       if (st.over) return { ok: false };
-      ch = String(ch || "").toLowerCase();
+      ch = String(ch || "").normalize("NFC").toLowerCase();
       if (!ch || ch.length !== 1) return { ok: false };
       if (now < st.graceUntil) return { ok: false, grace: true };
       var minYv = (typeof minY === "number") ? minY : 0;
@@ -471,7 +471,7 @@
         if (!tw) { typeInput.value = ""; return; }
         var tgt = tw.seq || tw.type || tw.w;
         var done = tgt.slice(0, tw.progress);
-        var val = typeInput.value || "";
+        var val = (typeInput.value || "").normalize("NFC");
         if (val === done) return; /* chưa gõ thêm gì */
         if (val.indexOf(done) !== 0) { typeInput.value = done; return; } /* sửa giữa chuỗi: trả lại tiền tố đúng */
         var rest = val.slice(done.length);
@@ -504,7 +504,7 @@
          tiền tố đúng (processInput xử lý chênh lệch rồi trả ô nhập về
          đúng tiền tố). Riêng TP đang ghép thì chờ compositionend như cũ
          (jamo dở chưa thành âm tiết, xử lý sớm sẽ xóa mất). */
-      if ((typeInput.value || "") !== done && (!composing || !isTpTrack)) {
+      if (((typeInput.value || "").normalize("NFC")) !== done && (!composing || !isTpTrack)) {
         processInput();
         tw = LOGIC.targetWord(st, visY());
         done = tw ? (tw.seq || tw.type || tw.w).slice(0, tw.progress) : "";

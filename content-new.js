@@ -327,7 +327,7 @@ var RB_XP_LEVEL_STEP = 700;
 var RB_BAND_TABLE = {
   reading: [[39, 9.0], [37, 8.5], [35, 8.0], [33, 7.5], [30, 7.0], [27, 6.5], [23, 6.0], [19, 5.5], [15, 5.0], [13, 4.5], [10, 4.0], [8, 3.5], [6, 3.0], [4, 2.5], [2, 2.0], [0, 1.0]],
   listening: [[39, 9.0], [37, 8.5], [35, 8.0], [32, 7.5], [30, 7.0], [26, 6.5], [23, 6.0], [18, 5.5], [16, 5.0], [13, 4.5], [10, 4.0], [8, 3.5], [6, 3.0], [4, 2.5], [2, 2.0], [0, 1.0]],
-  readingGT: [[40, 9.0], [39, 8.5], [37, 8.0], [36, 7.5], [34, 7.0], [32, 6.5], [30, 6.0], [27, 5.5], [23, 5.0], [19, 4.5], [15, 4.0], [12, 3.5], [9, 3.0], [6, 2.5], [4, 2.0], [0, 1.0]]
+  readingGT: [[40, 9.0], [39, 8.5], [37, 8.0], [36, 7.5], [34, 7.0], [32, 6.5], [30, 6.0], [27, 5.5], [23, 5.0], [19, 4.5], [15, 4.0], [12, 3.5], [9, 3.0], [6, 2.5], [4, 2.0], [2, 1.5], [0, 1.0]]
 };
 var RB_BAND_NOTE = "Band ước lượng, chỉ để tham khảo.";
 var RB_GLOSSARY = [
@@ -607,7 +607,12 @@ var RB_PH_PAIR_REASONS = {
    Phien am deu lay tu kho da xac minh: EN/TC tu PRON_DIAG_SETS (read) + RB_PH_PAIRS
    (IPA chuan en-GB cua tu thuong); ZH tu PRON_DIAG_SETS + ZH_PH_STEPS (an/ang, j/q/x,
    bien dieu theo GB/T 16159-2012); TP tu PRON_DIAG_SETS (read = RR chuan NIKL:
-   am cang KHONG ghi khi ghep hinh vi; hakgyo chi la cach viet, [hakkyo] la cach doc). */
+   am cang KHONG ghi khi ghep hinh vi; hakgyo chi la cach viet, [hakkyo] la cach doc).
+   Ngoai le v291 (10/12): cap tc-sh-zh dung "special" /ˈspeʃl/ lam vi du /ʃ/ — tu nay
+   KHONG co trong PRON_DIAG_SETS/RB_PH_PAIRS; chon vi /ʃ/ giong nhau ca Anh–My
+   (Cambridge UK/US /ˈspeʃ.əl/, dang rut gon /ˈspeʃl/), thay cho "schedule" /ˈʃedjuːl/
+   (chi dung Anh; My doc /ˈskedʒuːl/ khong co /ʃ/). "schedule" van giu trong
+   TC_VOCAB + PRON_DIAG_SETS.tc o dang My /ˈskedʒuːl/ (sym /dʒ/). */
 var EAR_DISC = {
   en: [
     { key: "en-th-dh", label: "/θ/ – /ð/", syms: ["θ", "ð"], tip: "/θ/ thổi hơi qua kẽ răng, không rung dây thanh; /ð/ rung dây thanh — nghe kỹ có rung hay không.", items: [{ w: "think", t: "/θɪŋk/", vi: "nghĩ" }, { w: "this", t: "/ðɪs/", vi: "cái này" }] },
@@ -621,7 +626,7 @@ var EAR_DISC = {
   ],
   tc: [
     { key: "tc-th-dh", label: "/θ/ – /ð/", syms: ["θ", "ð"], tip: "/θ/ thổi hơi qua kẽ răng, không rung dây thanh; /ð/ rung dây thanh — nghe kỹ có rung hay không.", items: [{ w: "three", t: "/θriː/", vi: "ba" }, { w: "that", t: "/ðæt/", vi: "kia; đó" }] },
-    { key: "tc-sh-zh", label: "/ʃ/ – /ʒ/", syms: ["ʃ", "ʒ"], tip: "/ʒ/ như /ʃ/ nhưng rung dây thanh — nghe kỹ tiếng rung.", items: [{ w: "schedule", t: "/ˈʃedjuːl/", vi: "lịch trình" }, { w: "decision", t: "/dɪˈsɪʒn/", vi: "quyết định" }] },
+    { key: "tc-sh-zh", label: "/ʃ/ – /ʒ/", syms: ["ʃ", "ʒ"], tip: "/ʒ/ như /ʃ/ nhưng rung dây thanh — nghe kỹ tiếng rung.", items: [{ w: "special", t: "/ˈspeʃl/", vi: "đặc biệt" }, { w: "decision", t: "/dɪˈsɪʒn/", vi: "quyết định" }] },
     { key: "tc-ee-i", label: "/iː/ – /ɪ/", syms: ["i:", "ɪ"], tip: "/iː/ kéo dài, miệng cười; /ɪ/ đọc ngắn, dứt khoát.", items: [{ w: "leave", t: "/liːv/", vi: "rời đi; nghỉ phép" }, { w: "live", t: "/lɪv/", vi: "sống" }] },
     { key: "tc-s-z", label: "/s/ – /z/ (âm cuối)", syms: ["s", "z"], tip: "Âm cuối /s/ không rung; /z/ rung — nghe đuôi từ.", items: [{ w: "reports", t: "/rɪˈpɔ:ts/", vi: "báo cáo" }, { w: "orders", t: "/ˈɔ:dəz/", vi: "đơn hàng" }] },
     { key: "tc-s-sh", label: "/s/ – /ʃ/", syms: ["s", "ʃ"], tip: "/ʃ/ môi tròn, lưỡi cong; /s/ môi dẹt — nghe tiếng xát trầm hay sắc.", items: [{ w: "see", t: "/siː/", vi: "nhìn" }, { w: "she", t: "/ʃiː/", vi: "cô ấy" }] },

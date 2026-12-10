@@ -4003,7 +4003,7 @@ function yourJourneyHTML(track) {
   var h = '<div class="card" id="yourJourney" data-track="' + track + '" style="margin-top:8px"><p class="eyebrow">YOUR JOURNEY</p>';
   h += '<p><b>' + esc(info.cur) + '</b>' + (info.curSub ? ' <span class="mut">· ' + esc(info.curSub) + '</span>' : '') + (info.next ? ' → <b>' + esc(info.next) + '</b>' : ' <span class="mut">· đã xong hết các chặng hiện có 🎉</span>') + '</p>';
   h += '<div class="bar"><i style="width:' + pct + '%"></i></div>';
-  /* v213 A2: bo dong "Da xong X/Y buoc chang nay" — thanh bar + uoc tinh thoi gian da du. */
+  h += '<p class="mut">Đã xong ' + info.done + '/' + info.total + ' bước chặng này.</p>'; /* v291 S2-C2: tra lai dong so tien do chang (v213 A2 da bo) — nguoi hoc can con so de bam sat, khong chi thanh bar; dung chung cho ca 5 track vi yourJourneyInfo(track) da tra done/total theo track */
   if (info.next) {
     var est = null; try { est = journeyEstimate(info.total - info.done, info.goal); } catch (e2) {}
     if (est && est.ok) h += '<p class="mut">Học ' + info.goal + ' phút/ngày thì ' + esc(est.text) + ' tới ' + esc(info.next) + '.</p>';
@@ -4013,7 +4013,7 @@ function yourJourneyHTML(track) {
 }
 function specTodayHTML(nextCard) {
   var d = specTodayItems(nextCard);
-  if (!d.items.length && d.hiddenWork) return "";
+  if (!d.items.length && d.hiddenWork) return '<div id="specToday"><p class="mut">📋 Kế hoạch ngày · 🧭 Hành trình của bạn: ' + esc(todayJourneyText("en")) + '</p><p class="mut">Việc hôm nay đang ở thẻ trên rồi — không còn việc nào khác.</p>' + yourJourneyHTML("en") + '</div>'; /* v291 S2-C3: rong vi trung hero thi hien 1 dong trang thai thay vi bien mat han */
   var h = '<div id="specToday">';
   h += '<p class="mut">📋 Kế hoạch ngày · 🧭 Hành trình của bạn: ' + esc(todayJourneyText("en")) + '</p>';
   if (d.doneToday) h += '<p class="mut">✓ Đã xong hôm nay: ' + d.doneToday + ' việc.</p>';
@@ -4094,7 +4094,7 @@ function specTodayZhItems(mainTitle) {
 }
 function specTodayZhHTML(mainTitle) {
   var d = specTodayZhItems(mainTitle);
-  if (!d.items.length && d.hiddenWork) return "";
+  if (!d.items.length && d.hiddenWork) return '<div id="specTodayZh"><p class="mut">📋 Kế hoạch ngày · 🧭 Hành trình của bạn: ' + esc(todayJourneyText("zh")) + '</p><p class="mut">Việc hôm nay đang ở thẻ trên rồi — không còn việc nào khác.</p>' + yourJourneyHTML("zh") + '</div>'; /* v291 S2-C3: nhu EN */
   var h = '<div id="specTodayZh">';
   h += '<p class="mut">📋 Kế hoạch ngày · 🧭 Hành trình của bạn: ' + esc(todayJourneyText("zh")) + '</p>';
   if (d.doneToday) h += '<p class="mut">✓ Đã xong hôm nay: ' + d.doneToday + ' việc.</p>';
@@ -5454,7 +5454,7 @@ function u7PositionText() {
      "<Loai bai> · Chuong <X> · done/total buoc da xong" (khong tien to
      "Vi tri:", khong ten tab o che do xem tab — ten tab da co o H1 +
      chip dang chon; chi con tien do thi hien, khong thi an dong). */
-  var typeMap = { skillRead: "Bài Đọc", skillReadEasy: "Bài Đọc dễ", skillListen: "Bài Nghe ngắn", skillListenLong: "Bài Nghe dài", skillSpeak: "Bài Nói", skillRoleplay: "Luyện nói theo tình huống", skillWrite: "Bài Viết", skillDrill: "Luyện viết", skillGramOld: "Trạm ngữ pháp", skillPronTopic: "Phát âm theo chủ đề", skillTyping: "Gõ câu", skillReview: "Ôn tập kỹ năng", phaseExam: "Buổi thi", phaseSkill: "Buổi luyện", mockTest: "Thi thử", test: "Bài kiểm tra cuối chương", chapterTest: "Kiểm tra cuối chương", milestone: "Nhiệm vụ giao tiếp thật", chat: "Trò chuyện với AI", pron: "Bài phát âm", pronEntry: "Chẩn đoán phát âm đầu vào", pronDiag: "Chẩn đoán phát âm", vocab: "Thẻ từ vựng", grammar: "Trạm ngữ pháp", quickcheck: "Kiểm tra nhanh", vocabQuick: "Kiểm tra nhanh từ vựng", u7trial: "Chơi thử", entryCheck: "Kiểm tra trình độ đầu vào (trắc nghiệm)", entryFour: "Kiểm tra đầu vào 4 kỹ năng", entryPlace: "Xếp lớp đầu vào", tcEntry: "Kiểm tra trình độ TOEIC", tpEntry: "Kiểm tra trình độ TOPIK", dictation: "Nghe chép chính tả", voaListen: "Nghe giọng thật — VOA", /* v252: VOA giong that */ reviewSession: "Buổi ôn trộn", reviewCard: "Thẻ ôn tập", weakSession: "Buổi luyện phần yếu", weakEx: "Luyện điểm yếu của tôi", weakPronDrill: "Luyện âm yếu", earDisc: "Nghe-chọn-phiên-âm", bkErr: "Sửa lỗi Việt", bkLife: "Tình huống đời sống", bkTone: "Luyện thanh điệu", sachB1: "Sách — Từ vựng theo sách", sachB2: "Sách — Nghe theo sách", mixedQuiz: "Trắc nghiệm trộn" };
+  var typeMap = { skillRead: "Bài Đọc", skillReadEasy: "Bài Đọc dễ", skillListen: "Bài Nghe ngắn", skillListenLong: "Bài Nghe dài", skillSpeak: "Bài Nói", skillRoleplay: "Luyện nói theo tình huống", skillWrite: "Bài Viết", skillDrill: "Luyện viết", skillGramOld: "Trạm ngữ pháp", skillPronTopic: "Phát âm theo chủ đề", skillTyping: "Gõ câu", skillReview: "Ôn tập kỹ năng", phaseExam: "Buổi thi", phaseSkill: "Buổi luyện", mockTest: "Thi thử", test: "Bài kiểm tra cuối chương", chapterTest: "Kiểm tra cuối chương", milestone: "Nhiệm vụ giao tiếp thật", chat: "Trò chuyện với AI", pron: "Bài phát âm", pronEntry: "Chẩn đoán phát âm đầu vào", pronDiag: "Chẩn đoán phát âm", vocab: "Thẻ từ vựng", grammar: "Trạm ngữ pháp", quickcheck: "Kiểm tra nhanh", vocabQuick: "Kiểm tra nhanh từ vựng", u7trial: "Chơi thử", entryCheck: "Kiểm tra trình độ đầu vào (trắc nghiệm)", entryFour: "Kiểm tra đầu vào 4 kỹ năng", entryPlace: "Xếp lớp đầu vào", tcEntry: "Kiểm tra trình độ TOEIC", tpEntry: "Kiểm tra trình độ TOPIK", dictation: "Nghe chép chính tả", voaListen: "Nghe giọng thật — VOA", /* v252: VOA giong that */ reviewSession: "Buổi ôn trộn", reviewCard: "Thẻ ôn tập", weakSession: "Buổi luyện phần yếu", weakEx: "Luyện điểm yếu của tôi", weakPronDrill: "Luyện âm yếu", earDisc: "Nghe-chọn-phiên-âm", bkErr: "Sửa lỗi Việt", bkLife: "Tình huống đời sống", bkTone: "Luyện thanh điệu", sachB1: "Sách — Từ vựng theo sách", sachB2: "Sách — Nghe theo sách", mixedQuiz: "Trắc nghiệm trộn", tpFace: "Nhận mặt chữ Hangul" }; /* v291 S2-A12 */
   if (typeof curLesson !== "undefined" && curLesson) {
     if (curLesson.step) {
       var ls = learningSteps(); var li = -1;
@@ -6992,6 +6992,7 @@ function viewPractice(app) {
     + '<section class="card next-card" id="practiceNextCard"><p class="eyebrow">TIẾP THEO NÊN LUYỆN</p><h3>' + esc(pT.title) + '</h3><p class="mut">' + esc(pT.type) + '</p>'
     + '<button class="btn btn-primary" id="practiceNextBtn">Tiếp theo nên luyện</button></section>'
     + practiceFilterHTML(typeEntryRowHTML("en", true)) + dictationCardHTML() + storyCardHTML() + podcastCardHTML()
+  html += '<section class="card" id="enDictCard"><h3>🔍 Tra từ</h3><p class="mut">Tra trong kho từ vựng IELTS (' + CONTENT.vocab.length + ' bộ): gõ từ tiếng Anh hoặc nghĩa tiếng Việt.</p><div class="row"><input type="text" id="enDictInput" placeholder="Ví dụ: curriculum, chương trình giảng dạy..."><button class="btn" id="enDictBtn">Tra từ</button></div><div id="enDictResults"></div></section>'; /* v291 S2-A12: Tra tu chung cho EN (theo mau ZH) */
   /* --- Nhom luyen tap theo muc dich (v76: gop vo boc + noi dung thanh mot khoi) --- */
   html += pronWeakHTML("en") /* v125b: the Am yeu cua toi nhu ZH/TC/TP — lap day slot ppWeakSlot von de trong (khong cham ; de khong dut chuoi += xuong the Tro giang) */
   html += pronAreaCardHTML("en"); /* v267 WB S4: muc Phat am EN — Day tung am (44 am) */
@@ -7174,7 +7175,7 @@ function viewPractice(app) {
     + '<div class="row"><button class="btn" data-mixedquiz="1">Đề tự sinh trộn dạng</button><button class="btn" data-clozespeak="1">Luyện nói cloze</button><button class="btn" data-videounknown="1">Video — đánh dấu không biết</button><button class="btn" data-speechanalyzer="1">Speech Analyzer 5 mảng</button></div></details>';
   /* --- On diem yeu --- */
   html += '<details class="card" id="practiceGrpWeak"><summary><b>🎯 Ôn điểm yếu</b> — lỗi sai + âm yếu</summary>'
-    + '<p class="mut">Tự sinh từ Sổ lỗi sai của bạn: lỗi sai nhiều lần nhất lên đầu, rồi tới âm yếu chưa sửa — nhận diện, xếp từ, gõ, rồi đọc to.</p><p><button class="btn" data-weakex="en">Luyện điểm yếu của tôi</button> <span class="mut">' + WeakEx_count("en") + ' điểm yếu</span></p></details>';
+    + '<p class="mut">Tự sinh từ Sổ lỗi sai của bạn: lỗi sai nhiều lần nhất lên đầu, rồi tới âm yếu chưa sửa — nhận diện, xếp từ, gõ, rồi đọc to.</p><p><button class="btn" data-weakex="en">Luyện điểm yếu của tôi</button> <span class="mut">' + WeakEx_count("en") + ' mục đang ôn</span></p></details>'; /* v291 S2-A8: nhan dem la "muc dang on" (so muc trong hang doi luyen yeu: loi den han + am yeu) — truoc day "0 diem yeu" doc tuong mau thuan voi danh sach loi sach ben duoi (loi Viet theo band la noi dung sach, khong phai muc cua ban). */
   /* --- Lop hoc + noi dung sach --- */
   html += '<details class="card" id="practiceGrpClass"><summary><b>🏫 Lớp học (Classes)</b></summary>' + u8ClassHTML() + '</details>';
   html += '<details class="card" id="practiceGrpBk"><summary><b>📚 Nội dung mới theo nghiên cứu sách</b></summary>' + bkPracticeHTML() + '</details>';
@@ -7212,6 +7213,7 @@ function viewPractice(app) {
   videoVOAWire();
   myListenLinkWire(app);
   listenHubWire();
+  wireDictCard("en"); /* v291 S2-A12 */
   /* v117 P1: gom Luyen tap EN thanh 6 nhom G1-G6 (Bui lenh 19:01 08/11).
      Nhom = 1 <details class="card g1-cluster" data-g6="Gx">; chi gom lai,
      khong xoa noi dung. Luat 1-mo; G5 luon dong khi moi vao (nhu K9 cu).
@@ -7247,6 +7249,7 @@ function viewPractice(app) {
       G5.appendChild(row);
     })();
     put(G1, byId("practiceGrpVocab"));
+    put(G1, byId("enDictCard")); /* v291 S2-A12: Tra tu vao G1 cung Tu vung (nhu ZH) */
     /* v267 WB S15: "Chụp ảnh thêm từ" la con truc tiep dau tien cua G1 (nhu ZH). */
     var phEn = G1.querySelector("#photoEntryBigEn"); if (phEn && G1.firstChild) G1.insertBefore(phEn, G1.firstChild.nextSibling); /* v267 WB S15: querySelector trong G1 vi cum tu vung vua doi vao G1 chua gan document */
     put(G2, byId("practiceGrpGram"));
@@ -14249,6 +14252,7 @@ function renderLesson(app) {
   BAR_RESULT = null; /* man bai moi: khong giu nut ket qua cham cua bai cu */
   if (l.type === "zhVocab") renderZhVocab(app, l);
   else if (l.type === "zhFace") renderZhFace(app, l);
+  else if (l.type === "tpFace") renderTpFace(app, l); /* v291 S2-A12: Nhan mat chu Hangul */
   else if (l.type === "zhPh") renderZhPh(app, l);
   else if (l.type === "zhPron") renderZhPron(app, l);
   else if (l.type === "tpPron") renderTpPron(app, l);
@@ -21758,7 +21762,10 @@ function renderShadowListen(app, l, item, isLong) {
 /* v149 (S12): lua chon ky nang cua bo loc chi hien loai co bai that o track do —
    dem tu pfBuildItems(exam), giu dung thu tu mac dinh. EN du 11 loai; ZH chi
    Tu vung; TC Tu vung/Ngu phap/Doc/Nghe/Noi; TP them Viet. Loai 0 bai (vd
-   Truyen ngan o ZH/TC/TP, Nghe chep/Shadowing/Podcast o TC/TP) khong hien. */
+   Truyen ngan o ZH/TC/TP, Podcast o TC/TP) khong hien.
+   v291 S2-A11: Nghe chep + Shadowing da co trong chi muc ca 3 track (ZH/TC:
+   1 bai that moi loai qua video co phu de that; TP: theo tung bai Nghe);
+   TP them Phat am (buoc Hangul). */
 function pfSkillOptions(tr) {
   var exam = { en: "IELTS", zh: "HSK", tc: "TOEIC", tp: "TOPIK" }[tr] || "IELTS";
   var order = ["Từ vựng", "Ngữ pháp", "Đọc", "Nghe", "Nói", "Phát âm", "Viết", "Viết câu", "Gõ câu", "Nghe chép", "Shadowing", "Drill", "Truyện ngắn", "Podcast"]; /* v157 S19 phan 2/3: them Drill sau Shadowing (mo rong tu Shadowing); v158 S19 phan 3/3: them "Viết câu" sau "Viết"; v167 F3: them "Phát âm" sau "Nói" (chi TC co bai pron) */
@@ -21801,6 +21808,12 @@ function pfBuildItems(exam) {
     (ZH_READING || []).forEach(function (r, i) { items.push({ skill: "Đọc", topic: r.title, band: "HSK " + (r.stage || ""), label: "Đọc: " + r.title, open: open({ type: "zhRead", idx: i }) }); });
     (ZH_WRITE || []).forEach(function (r, i) { items.push({ skill: "Viết", topic: r.title, band: "HSK " + (r.stage || ""), label: "Viết: " + r.title, open: open({ type: "zhWrite", idx: i }) }); });
     (ZH_PH_STEPS || []).forEach(function (s, i) { items.push({ skill: "Phát âm", topic: s.title, band: "HSK 1", label: "Phát âm: " + s.title, open: open({ type: "zhPh", idx: i }) }); });
+    /* v291 S2-A11: Nghe chep + Shadowing vao chi muc Tim bai — ZH chi co 1 bai that
+       moi loai, qua video co phu de that (zh-e10), mo dung nhu hub "Cach luyen nghe"
+       (listenHubGo) — khong gan theo tung bai zhListen vi zhListen la Nghe hieu,
+       khong phai Nghe chep/Shadowing. */
+    items.push({ skill: "Nghe chép", topic: "Video có phụ đề thật — HSK", band: "", label: "Nghe chép — video có phụ đề thật (HSK)", open: function () { var zi = (typeof videoLinesEnsure === "function") ? videoLinesEnsure("zh-e10") : null; if (!zi) { toast("Chưa có phụ đề thật của video track này nên chưa mở được bài tập."); return; } lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "dictation", idx: zi.listen }); } });
+    items.push({ skill: "Shadowing", topic: "Video có phụ đề thật — HSK", band: "", label: "Shadowing — video có phụ đề thật (HSK)", open: function () { var zi2 = (typeof videoLinesEnsure === "function") ? videoLinesEnsure("zh-e10") : null; if (!zi2) { toast("Chưa có phụ đề thật của video track này nên chưa mở được bài tập."); return; } lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "skillSpeak", idx: zi2.speak }); } });
     items.push({ skill: "Đọc", topic: "Luyện trộn 60/20/20", band: "", label: "Luyện trộn 60/20/20 — 10 câu Đọc (6 vừa sức · 2 mới · 2 thử thách)", open: open({ type: "mix60", track: "zh" }) }); /* v154 S17 */
     items.push({ skill: "Drill", topic: "Drill lặp 1 câu", band: "", label: "🔁 Drill lặp 1 câu — lặp 1 câu đến trôi chảy (video/bài đọc)", open: open({ type: "drill", track: "zh" }) }); /* v157 S19 phan 2/3 */
     items.push({ skill: "Viết câu", topic: "Viết câu tự do", band: "", label: "✍️ Viết câu tự do — tự viết 1 câu dùng đúng mẫu ngữ pháp vừa học", open: open({ type: "freeWrite", track: "zh", picker: true }) }); /* v158 S19 phan 3/3 */
@@ -21810,7 +21823,7 @@ function pfBuildItems(exam) {
     var stages = (exam === "TOEIC") ? TC_STAGES : TP_STAGES;
     var metaFn = (exam === "TOEIC") ? tcStepMeta : tpStepMeta;
     var openFn = (exam === "TOEIC") ? tcOpenStep : tpOpenStep;
-    var skillOf = { vocab: "Từ vựng", gram: "Ngữ pháp", listen: "Nghe", read: "Đọc", speak: "Nói", write: "Viết", pron: "Phát âm" }; /* v149 (S12): bai Noi TC/TP co that (TC 8, TP 16) phai co nhan "Nói" de bo loc tim duoc — truoc day roi ve skill "" nen loc "Nói" tra 0 bai; v167 F3: buoc Phat am TC p0-p3 co nhan "Phát âm" (TP khong co kind pron nen khong doi) */
+    var skillOf = { vocab: "Từ vựng", gram: "Ngữ pháp", listen: "Nghe", read: "Đọc", speak: "Nói", write: "Viết", pron: "Phát âm", hangul: "Phát âm" }; /* v149 (S12): bai Noi TC/TP co that (TC 8, TP 16) phai co nhan "Nói" de bo loc tim duoc — truoc day roi ve skill "" nen loc "Nói" tra 0 bai; v167 F3: buoc Phat am TC p0-p3 co nhan "Phát âm" (TP khong co kind pron nen khong doi); v291 S2-A11: buoc Hangul TP (kind "hangul") cung nhan "Phát âm" de loc "Phát âm" tim duoc o TP — TC khong co buoc hangul nen khong doi */
     items.push({ skill: "Đọc", topic: "Luyện trộn 60/20/20", band: "", label: "Luyện trộn 60/20/20 — 10 câu Đọc (6 vừa sức · 2 mới · 2 thử thách)", open: open({ type: "mix60", track: exam === "TOEIC" ? "tc" : "tp" }) }); /* v154 S17: de DAU — loc chi hien 50 bai dau */
     items.push({ skill: "Drill", topic: "Drill lặp 1 câu", band: "", label: "🔁 Drill lặp 1 câu — lặp 1 câu đến trôi chảy (video/bài đọc)", open: open({ type: "drill", track: exam === "TOEIC" ? "tc" : "tp" }) }); /* v157 S19 phan 2/3 */
     items.push({ skill: "Viết câu", topic: "Viết câu tự do", band: "", label: "✍️ Viết câu tự do — tự viết 1 câu dùng đúng mẫu ngữ pháp vừa học", open: open({ type: "freeWrite", track: exam === "TOEIC" ? "tc" : "tp", picker: true }) }); /* v158 S19 phan 3/3 */
@@ -21818,8 +21831,23 @@ function pfBuildItems(exam) {
       st.steps.forEach(function (id) {
         var m = metaFn(id); if (!m) return;
         items.push({ skill: skillOf[m.kind] || "", topic: m.title, band: st.title, label: m.title, open: (function (sid) { return function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openFn(sid, "practice"); }; })(id) });
+        /* v291 S2-A11: TP — Nghe chep + Shadowing theo tung bai Nghe that (TP_LISTEN):
+           mo dung dang bai nhu hub "Cach luyen nghe" (listenHubGo: dictation src
+           "tpListen" + skillListenLong src "tpListen" shadow view). TC khong co
+           dang nay theo tung bai (dictation chi mo duoc qua video tc-e5) nen TC
+           lay 1 muc video o duoi, khong gan theo tung bai Nghe Part. */
+        if (exam === "TOPIK" && m.kind === "listen") {
+          items.push({ skill: "Nghe chép", topic: m.title, band: st.title, label: "Nghe chép: " + m.title, open: open({ type: "dictation", idx: m.ref, src: "tpListen" }) });
+          items.push({ skill: "Shadowing", topic: m.title, band: st.title, label: "Shadowing: " + m.title, open: open({ type: "skillListenLong", idx: m.ref, src: "tpListen", shadow: true, shadowMode: "view", shadowIdx: 0, shadowTurn: "listen" }) });
+        }
       });
     });
+    /* v291 S2-A11: TC — Nghe chep + Shadowing vao chi muc: TC chi co 1 bai that moi
+       loai, qua video co phu de that (tc-e5), mo dung nhu hub "Cach luyen nghe". */
+    if (exam === "TOEIC") {
+      items.push({ skill: "Nghe chép", topic: "Video có 5 câu đúc kết cuối video — TOEIC", band: "", label: "Nghe chép — video TOEIC (tc-e5)", open: function () { var zi = (typeof videoLinesEnsure === "function") ? videoLinesEnsure("tc-e5") : null; if (!zi) { toast("Chưa có phụ đề thật của video track này nên chưa mở được bài tập."); return; } lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "dictation", idx: zi.listen }); } });
+      items.push({ skill: "Shadowing", topic: "Video có 5 câu đúc kết cuối video — TOEIC", band: "", label: "Shadowing — video TOEIC (tc-e5)", open: function () { var zi2 = (typeof videoLinesEnsure === "function") ? videoLinesEnsure("tc-e5") : null; if (!zi2) { toast("Chưa có phụ đề thật của video track này nên chưa mở được bài tập."); return; } lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "skillSpeak", idx: zi2.speak }); } });
+    }
     return items;
   }
   CONTENT.vocab.forEach(function (s, i) { items.push({ skill: "Từ vựng", topic: s.topic, band: s.band || "", label: "Từ vựng: " + s.topic + " (" + s.cards.length + " từ)", open: open({ type: "vocab", setIdx: i }) }); });
@@ -28428,7 +28456,7 @@ function viewHomeZh(app) {
   if (onbShouldShow("zh")) {
     html += onbHTML("zh");
   } else if (fresh) {
-    html += '<section class="card next-card" id="zhEntryWelcome"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">CHÀO BẠN MỚI · TIẾNG TRUNG</p><h2>Bạn muốn bắt đầu từ đâu?</h2><p class="mut">Làm kiểm tra xếp chặng nội bộ của web để xếp đúng chặng (khuyên dùng) — đây không phải đề thi HSK thật. Bỏ qua thì học từ chặng 1.</p><div class="row"><button class="btn btn-primary" id="zhEntryStartBtn">Kiểm tra đầu vào 4 kỹ năng</button><button class="btn" id="zhEntryQuickBtn">Kiểm tra nhanh (chỉ trắc nghiệm)</button><button class="btn" id="zhNextBtn">Bỏ qua, học từ chặng 1</button></div>' + planZhHTML + '</div></div></section>';
+    html += '<section class="card next-card" id="zhEntryWelcome"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">CHÀO BẠN MỚI · TIẾNG TRUNG</p><h2>Bạn muốn bắt đầu từ đâu?</h2><p class="mut">Làm kiểm tra xếp chặng nội bộ của web để xếp đúng chặng (khuyên dùng) — đây không phải đề thi HSK thật. Bỏ qua thì học từ chặng 1.</p><div class="row"><button class="btn btn-primary" id="zhNextBtn">Bỏ qua, học từ chặng 1</button><button class="btn" id="zhEntryStartBtn">Kiểm tra đầu vào 4 kỹ năng</button><button class="btn" id="zhEntryQuickBtn">Kiểm tra nhanh (chỉ trắc nghiệm)</button></div>' + planZhHTML + '</div></div></section>'; /* v291 S2-C1: nut chinh la "Bo qua…" nhu EN — kiem tra dau vao lam nut phu, khong phai nut chinh */
   } else {
     html += '<section class="card next-card" id="zhNextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ BUỔI HỌC HÔM NAY · TIẾNG TRUNG</p><h2>' + esc(tZh.title) + '</h2><p class="mut">' + esc(tZh.type) + '</p><button class="btn btn-primary" id="zhNextBtn">Học tiếp →</button>' + planZhHTML + '</div></div></section>';
   }
@@ -28637,9 +28665,12 @@ function viewPracticeZh(app) {
     var weakCard = document.createElement("details");
     weakCard.className = "card"; weakCard.id = "zhWeakCard";
     weakCard.innerHTML = '<summary><b>🎯 Ôn điểm yếu</b></summary><p class="mut">Sinh từ Sổ lỗi sai + âm yếu của bạn.</p>';
+    var k8p = document.createElement("p");
     var k8b = document.createElement("button"); k8b.className = "btn";
     k8b.textContent = "Luyện điểm yếu của tôi →";
-    k8b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "weakEx", track: "zh" }); }; weakCard.appendChild(k8b);
+    k8b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "weakEx", track: "zh" }); }; k8p.appendChild(k8b);
+    var k8c = document.createElement("span"); k8c.className = "mut"; k8c.textContent = " " + WeakEx_count("zh") + " mục đang ôn"; k8p.appendChild(k8c); /* v291 S2-A8: cung cau truc + nhan dem nhu EN ("muc dang on" = loi den han + am yeu), khong chi nut tran */
+    weakCard.appendChild(k8p);
     var sumText = function (el) { var sm = el.querySelector("summary"); return sm ? sm.textContent : ""; };
     var kids = Array.prototype.slice.call(app.children);
     kids.forEach(function (el) {
@@ -28652,7 +28683,7 @@ function viewPracticeZh(app) {
       else if (st.indexOf("Nghe chặng") === 0 || st.indexOf("Luyện nghe và đọc HSK1") === 0) put(G3, el);
       else if (st.indexOf("Đọc chặng") === 0) put(G3, el);
       else if (st.indexOf("Mạch pinyin") === 0 || st.indexOf("Nói chặng") === 0 || st.indexOf("Nhập vai") === 0) put(G3, el);
-      else if (id === "zhStrokeCard" || st.indexOf("Viết chặng") === 0) put(G3, el);
+      else if (id === "zhStrokeCard" || st.indexOf("Viết chặng") === 0) put(G3, el); /* v291 S2-A9: Viet chu o G3 cung muc Viet (ly do nhu TP: viet chu la ky nang viet, khong phai tu vung) — giu nguyen vi tri, chi ghi ro ly do */
       else if (st.indexOf("🎓 Thi") === 0 || st.indexOf("HSKK") === 0) put(G4, el);
       else if (el.querySelector("#zhPracticeEntryBtn")) put(G4, el);
       else if (id === "zhGameCardPractice") put(G5, el);
@@ -28694,7 +28725,8 @@ function viewPracticeZh(app) {
     [G1, G2, G3, G4, G5, G6].forEach(function (cl) {
       if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(cl, anchor.nextSibling); anchor = cl; }
     });
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(weakCard, anchor.nextSibling);
+    /* v291 S2-A8: "Ôn điểm yếu" len ngay sau G1 nhu EN (v267 WB S12) — truoc day cuoi trang sau G6. */
+    if (G1.parentNode) G1.parentNode.insertBefore(weakCard, G1.nextSibling);
     var nk = null;
     if (typeof t !== "undefined" && t) {
       var tt = (t.type || "") + " " + (t.title || "");
@@ -29229,6 +29261,99 @@ function wireZhDictStroke(app) {
   if (btn) btn.onclick = function () { zhDictRun(); };
   if (inp) inp.onkeydown = function (e) { if (e && e.key === "Enter") zhDictRun(); };
   $$("[data-zhstroke-list]").forEach(function (b) { b.onclick = function () { openLesson({ type: "zhStroke", han: b.dataset.zhstrokeList }); }; });
+}
+/* ---------- v291 S2-A12: "Tra từ" chung cho EN/TC/TP (theo mẫu zhDict) ----------
+   Tra trong kho từ vựng của chính track (EN: CONTENT.vocab; TC: TC_VOCAB;
+   TP: TP_VOCAB) — gõ từ (EN/TC: tiếng Anh; TP: chữ Hangul hoặc phiên âm
+   Latinh) hoặc nghĩa tiếng Việt. Chỉ tra kho thật, không bịa nghĩa.
+   Track lạ trả [] (an toàn với track mới như t5: không giả định track chỉ
+   có en/zh/tc/tp). "Tới thẻ →" mở đúng bộ chứa từ đó, đúng vị trí thẻ. */
+function dictNorm(s) {
+  var t = String(s || "").toLowerCase();
+  try { t = t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) {}
+  t = t.split("đ").join("d").split("Đ").join("d");
+  return t.replace(/[^a-z0-9\u4e00-\u9fff\uac00-\ud7a3\u3130-\u318f]/g, "");
+}
+function dictSearchAll(track, q) {
+  var raw = String(q || "").trim();
+  if (!raw) return [];
+  var qn = dictNorm(raw);
+  var sets = null;
+  if (track === "en") sets = (typeof CONTENT !== "undefined") ? CONTENT.vocab : null;
+  else if (track === "tc") sets = (typeof TC_VOCAB !== "undefined") ? TC_VOCAB : null;
+  else if (track === "tp") sets = (typeof TP_VOCAB !== "undefined") ? TP_VOCAB : null;
+  else return [];
+  var out = [];
+  (sets || []).forEach(function (s, si) {
+    (s.cards || []).forEach(function (c, i) {
+      if (out.length >= 30) return;
+      if (!c.w || !c.vi) return;
+      if (c.w.indexOf(raw) >= 0 || (qn && dictNorm(c.w).indexOf(qn) >= 0) || (qn && dictNorm(c.r || "").indexOf(qn) >= 0) || (qn && dictNorm(c.vi).indexOf(qn) >= 0)) {
+        out.push({ w: c.w, pron: c.ipa || c.r || "", vi: c.vi, col: c.col || "", ex: c.ex || "", exv: c.exv || "", topic: s.topic, setIdx: si, idx: i });
+      }
+    });
+  });
+  return out;
+}
+function dictGoto(track, r) {
+  if (!r) return;
+  if (track === "en") {
+    if (!state.pos) state.pos = {};
+    state.pos["vocab:" + r.setIdx] = r.idx; saveState();
+    openLesson({ type: "vocab", setIdx: r.setIdx });
+    return;
+  }
+  var stepId = "v" + r.setIdx;
+  if (track === "tc") {
+    if (!state.tcPos) state.tcPos = {};
+    state.tcPos[stepId] = r.idx;
+    if (tcTpVocab5Sess && tcTpVocab5Sess.track === "tc" && tcTpVocab5Sess.stepId === stepId) tcTpVocab5Sess = null; /* mo lai phien de doc dung vi tri the moi, khong giu vi tri cu */
+    saveState(); tcOpenStep(stepId, "practice");
+  } else if (track === "tp") {
+    if (!state.tpPos) state.tpPos = {};
+    state.tpPos[stepId] = r.idx;
+    if (tcTpVocab5Sess && tcTpVocab5Sess.track === "tp" && tcTpVocab5Sess.stepId === stepId) tcTpVocab5Sess = null;
+    saveState(); tpOpenStep(stepId, "practice");
+  }
+}
+var dictLastResults = {};
+function dictResultHTML(track, r, i) {
+  return '<div class="qblock"><p style="font-size:20px"><b>' + esc(r.w) + '</b>' + (r.pron ? ' <span class="mut">' + esc(r.pron) + '</span>' : '') + '</p><p>' + esc(r.vi) + '</p>'
+    + (r.col ? '<p class="mut">Cụm đi kèm: ' + esc(r.col) + '</p>' : '')
+    + (r.ex ? '<p>Ví dụ: ' + esc(r.ex) + '</p><p class="mut">' + esc(r.exv || "") + '</p>' : '')
+    + '<p class="mut">Bộ: ' + esc(r.topic) + '</p><div class="row"><button class="btn btn-primary" data-dictgoto="' + track + ':' + i + '">Tới thẻ →</button><button class="btn" data-dicthear="' + track + ':' + i + '">🔊 Nghe</button></div></div>';
+}
+function dictRun(track) {
+  var inp = $("#" + track + "DictInput"), box = $("#" + track + "DictResults");
+  if (!inp || !box) return;
+  var q = inp.value || "";
+  if (!q.trim()) { box.innerHTML = '<p class="mut">Gõ từ cần tra trước đã — từ tiếng Anh/tiếng Hàn hoặc nghĩa tiếng Việt.</p>'; return; }
+  var res = dictSearchAll(track, q);
+  dictLastResults[track] = res;
+  if (!res.length) {
+    box.innerHTML = '<p>Chưa có từ này trong kho. Gợi ý: học tiếp các bộ từ vựng trong tab Luyện tập để gặp thêm từ mới — hoặc thử gõ từ khác hay nghĩa tiếng Việt khác.</p>';
+    return;
+  }
+  box.innerHTML = '<p class="mut">Tìm thấy ' + res.length + ' kết quả cho "' + esc(q.trim()) + '":</p>' + res.map(function (r, i) { return dictResultHTML(track, r, i); }).join("");
+  $$("[data-dictgoto]").forEach(function (b) {
+    b.onclick = function () {
+      var parts = (b.dataset.dictgoto || "").split(":");
+      var r = (dictLastResults[parts[0]] || [])[+parts[1]]; if (!r) return;
+      dictGoto(parts[0], r);
+    };
+  });
+  $$("[data-dicthear]").forEach(function (b) {
+    b.onclick = function () {
+      var parts = (b.dataset.dicthear || "").split(":");
+      var r = (dictLastResults[parts[0]] || [])[+parts[1]]; if (!r) return;
+      try { if (parts[0] === "tp") tpSpeak(r.w); else speak(r.w); } catch (e) {}
+    };
+  });
+}
+function wireDictCard(track) {
+  var btn = $("#" + track + "DictBtn"), inp = $("#" + track + "DictInput");
+  if (btn) btn.onclick = function () { dictRun(track); };
+  if (inp) inp.onkeydown = function (e) { if (e && e.key === "Enter") dictRun(track); };
 }
 function zhShowDictPopup(card, d) {
   var app = $("#app"); if (!app) return;
@@ -29920,6 +30045,117 @@ function renderZhFace(app, l) {
   }; });
   var fh = $("#zhFaceHear"); if (fh) fh.onclick = function () { zhSpeak(it.han); };
   var nx = $("#zhFaceNext"); if (nx) nx.onclick = function () { l.qi++; l.picked = -1; render(); };
+}
+/* ---------- v291 S2-A12: Luyen nhan mat chu Hangul track TOPIK (tpFace) ----------
+   Theo mau zhFace (28/10): tach rieng ky nang NHO MAT CHU — truoc khi tra loi
+   chi hien chu Hangul (hoac chi hien nghia o chieu nguoc), KHONG hien phien am
+   Latinh; sau khi tra loi moi hien romanization + nut nghe. Chi dung the that
+   trong cung bo tu vung TP; dap an nhieu la tu that cung bo, thieu 3 dap an
+   nhieu khac nghia thi bo cau, khong bia. Sai vao So loi sai TP (tpAddHard)
+   nhu quiz. Moi luot toi da 10 cau, xao tron, lam lai thi xao lai luot moi.
+   Khong phai buoc trong chang nen khong doi so buoc. */
+function tpFaceSetByKey(setKey) {
+  var m = null;
+  try { m = tpStepMeta(setKey); } catch (e) {}
+  if (!m || m.kind !== "vocab") return null;
+  var s = (typeof TP_VOCAB !== "undefined") ? TP_VOCAB[m.ref] : null;
+  if (!s) return null;
+  return { set: s, ref: m.ref, stage: tpStepStage(setKey), topic: s.topic };
+}
+function tpFaceItems(setKey) {
+  var d = tpFaceSetByKey(setKey);
+  if (!d) return [];
+  var cards = (d.set.cards || []).filter(function (c) { return c.w && c.vi; });
+  var items = [];
+  gameShuffle(cards.slice()).forEach(function (c, i) {
+    var dir = (i % 2 === 0) ? "w2vi" : "vi2w";
+    if (dir === "w2vi") {
+      var ds = [];
+      cards.forEach(function (p) { if (p.w !== c.w && p.vi !== c.vi && ds.indexOf(p.vi) < 0) ds.push(p.vi); });
+      if (ds.length < 3) return;
+      var opts = gameShuffle([c.vi].concat(gameShuffle(ds).slice(0, 3)));
+      items.push({ w: c.w, r: c.r || "", vi: c.vi, dir: dir, o: opts, a: opts.indexOf(c.vi) });
+    } else {
+      var ds2 = [];
+      cards.forEach(function (p) { if (p.w !== c.w && p.vi !== c.vi && ds2.indexOf(p.w) < 0) ds2.push(p.w); });
+      if (ds2.length < 3) return;
+      var opts2 = gameShuffle([c.w].concat(gameShuffle(ds2).slice(0, 3)));
+      items.push({ w: c.w, r: c.r || "", vi: c.vi, dir: dir, o: opts2, a: opts2.indexOf(c.w) });
+    }
+  });
+  return items.slice(0, 10);
+}
+function renderTpFace(app, l) {
+  var d = tpFaceSetByKey(l.setKey);
+  if (!d) { curLesson = null; render(); return; }
+  if (!l.items) { l.items = tpFaceItems(l.setKey); l.qi = 0; l.score = 0; l.picked = -1; }
+  var stageName = "";
+  try { stageName = (TP_STAGES[d.stage] || {}).title || ""; } catch (e) {}
+  var head = lessonHead({ title: "👁 Nhận mặt chữ Hangul: " + d.set.topic, type: "TOPIK · Nhớ mặt chữ" + (stageName ? " · " + stageName : "") });
+  if (!l.items.length) {
+    app.innerHTML = head + '<div class="qblock"><p>Bộ này chưa đủ thẻ khác nghĩa để luyện nhận mặt chữ (cần ít nhất 4 thẻ khác nghĩa trong cùng bộ).</p><div class="row"><button class="btn btn-primary" id="tpFaceBack">Về Luyện tập</button></div></div>';
+    wireBack();
+    $("#tpFaceBack").onclick = function () { backFromLesson(); go("practice"); };
+    return;
+  }
+  if (l.qi >= l.items.length) {
+    if (!l.xpGiven) { awardXp(10); l.xpGiven = true; }
+    app.innerHTML = head + finishSummaryHTML("Luyện xong!", '<p>Bạn đúng ' + (l.score / 10) + '/' + l.items.length + ' câu.</p>', "", { adaptive: false });
+    wireBack();
+    var rb = $("#btnRedo"); if (rb) rb.onclick = function () { delete l.items; delete l.xpGiven; l.qi = 0; l.score = 0; l.picked = -1; saveState(); render(); };
+    return;
+  }
+  var it = l.items[l.qi];
+  var q = (it.dir === "w2vi")
+    ? '<div style="font-size:64px">' + esc(it.w) + '</div><p class="mut">Từ này nghĩa là gì? (chưa hiện phiên âm Latinh — nhớ mặt chữ trước đã)</p>'
+    : '<p style="font-size:22px"><b>' + esc(it.vi) + '</b></p><p class="mut">Nghĩa này viết bằng chữ Hangul nào?</p>';
+  var body = '<p>Câu ' + (l.qi + 1) + '/' + l.items.length + ' · Điểm: ' + l.score + '</p>' + q + '<div>' + it.o.map(function (o, i) { return '<button class="btn q-opt" data-face="' + i + '">' + esc(o) + '</button>'; }).join("") + '</div>';
+  if (l.picked >= 0) {
+    body += '<div class="why show"><p><b>' + (l.lastOk ? 'Đúng rồi!' : 'Chưa đúng — đáp án đúng: ' + esc(it.o[it.a])) + '</b></p><p>' + esc(it.w) + (it.r ? ' ' + esc(it.r) : '') + ' — ' + esc(it.vi) + '</p><div class="row"><button class="btn" id="tpFaceHear">🔊 Nghe từ</button><button class="btn btn-primary" id="tpFaceNext">Tiếp tục →</button></div></div>';
+  }
+  app.innerHTML = head + '<div class="qblock">' + body + '</div>';
+  wireBack();
+  $$("[data-face]").forEach(function (b) { b.onclick = function () {
+    if (l.picked >= 0) return;
+    l.picked = +b.dataset.face;
+    l.lastOk = (l.picked === it.a);
+    if (l.lastOk) l.score += 10;
+    else { try { tpAddHard("tpFace:" + l.setKey, (it.dir === "w2vi" ? "Nhận mặt chữ Hangul: " + it.w + " nghĩa là gì?" : "Nghĩa \"" + it.vi + "\" viết bằng chữ Hangul nào?"), it.o[it.a], it.w + (it.r ? " " + it.r : "") + " — " + it.vi + "."); } catch (e) {} }
+    saveState(); render();
+  }; });
+  var fh = $("#tpFaceHear"); if (fh) fh.onclick = function () { tpSpeak(it.w); };
+  var nx = $("#tpFaceNext"); if (nx) nx.onclick = function () { l.qi++; l.picked = -1; render(); };
+}
+/* The "Nhan mat chu Hangul" o tab Luyen tap TP: chon bo theo chang (optgroup)
+   nhu zhFaceCard — danh sach bo lay tu TP_STAGES (buoc tu vung that). */
+function tpFaceOptsHTML() {
+  var out = "";
+  TP_STAGES.forEach(function (st) {
+    var ids = (st.steps || []).filter(function (id) { return String(id)[0] === "v"; });
+    if (!ids.length) return;
+    out += '<optgroup label="' + esc(st.title) + '">' + ids.map(function (id) {
+      var m = tpStepMeta(id); if (!m) return "";
+      var s = (typeof TP_VOCAB !== "undefined") ? TP_VOCAB[m.ref] : null; if (!s) return "";
+      return '<option value="' + id + '">' + esc(s.topic) + ' (' + (s.cards || []).length + ' thẻ)</option>';
+    }).join("") + '</optgroup>';
+  });
+  return out;
+}
+function wireTpFaceCard() {
+  var fb = $("#tpFaceStartBtn"); if (fb) fb.onclick = function () { var sel = $("#tpFaceSet"); openLesson({ type: "tpFace", setKey: sel ? sel.value : "v0" }); };
+  var ff = $("#tpFaceFilter"); if (ff) ff.oninput = function () {
+    var q = normSearch(ff.value);
+    var sel = $("#tpFaceSet");
+    if (!sel) return;
+    var firstVis = null;
+    for (var i = 0; i < sel.options.length; i++) {
+      var o = sel.options[i];
+      var show = !q || normSearch(o.text).indexOf(q) >= 0;
+      o.hidden = !show;
+      if (show && !firstVis) firstVis = o;
+    }
+    if (firstVis && sel.selectedOptions[0] && sel.selectedOptions[0].hidden) sel.value = firstVis.value;
+  };
 }
 function renderZhPh(app, l) {
   var step = ZH_PH_STEPS[l.idx];
@@ -31109,7 +31345,7 @@ function renderZhMock(app, l) {
     app.innerHTML = lessonHead({ title: "Thi thử " + label + " (hệ 6 cấp cũ — HSK 2.0)" + zhFullTag, type: "Tiếng Trung · Thi thử HSK" })
       + '<div class="qblock">'
       + (hsk === 1 ? '<p><b>Nghe + Đọc đủ 40 câu theo đề thật (Nghe 20 + Đọc 20);</b> đề thật cấp 1 không có Viết — số câu đếm thật từ ngân hàng của web.</p>' : (hsk === 5 || hsk === 6) ? ((hsk === 5) ? '<p><b>✓ Đủ 100 câu theo hệ 6 cấp cũ (HSK 2.0):</b> Nghe 45/45, Đọc 45/45, Viết 10/10. Phần Viết: 2 bài cuối là viết đoạn văn ngắn thật (~80 chữ) — tự viết rồi đối chiếu bài mẫu, không chấm điểm tự động; 8 câu đầu là sắp xếp từ thành câu (đơn giản hóa: đề thật 连词成句 yêu cầu tự viết câu, ở thi thử chọn câu đúng trong 4 lựa chọn). Số câu đếm thật từ ngân hàng của web.</p>' : '<p><b>✓ Đủ 101 câu theo hệ 6 cấp cũ (HSK 2.0):</b> Nghe 50/50, Đọc 50/50, Viết 1/1 bài tóm tắt (缩写). Bài tóm tắt không chấm điểm tự động — tự chấm theo 4 tiêu chí và đối chiếu với bài mẫu; số câu đếm thật từ ngân hàng của web.</p>') : zhFull ? '<p><b>✓ Đủ câu theo hệ 6 cấp cũ (HSK 2.0):</b> số câu dưới đây đếm thật từ ngân hàng của web, đúng tỉ lệ Nghe/Đọc/Viết của đề mẫu.</p>' : '<p><b>⚠️ Đây là BẢN RÚT GỌN, không phải đề HSK thật:</b> đề HSK thật nhiều câu hơn. Số câu dưới đây đếm thật từ ngân hàng của web.</p>') /* v215 (c): bo clause rut gon cu cua HSK4 — HSK4 du 100/100 tu v214 (d) nen nhanh rut gon khong render voi HSK4; so that hien dong o dong Nghe/Doc/Viet + footer ti le ben duoi. */
-      + ((hsk === 1) ? '<p class="mut">Lưu ý: đề thật cấp này có phần dùng tranh (HSK1 Đọc Phần 1–2: nhìn tranh chọn từ/câu đúng); web chưa có bài luyện dạng tranh nên dùng dạng chuyển thể: đáp án bằng chữ thay cho tranh.</p>' : (hsk === 2) ? '<p class="mut">Lưu ý: đề thật cấp này có phần dùng tranh (HSK2 Đọc Phần 1: nhìn tranh chọn câu đúng); web chưa có bài luyện dạng tranh nên dùng dạng chuyển thể: đáp án bằng chữ thay cho tranh.</p>' : '')
+      + ((hsk === 1) ? '<p class="mut">Lưu ý: đề thật cấp này có phần dùng tranh (HSK1 Đọc Phần 1–2: nhìn tranh chọn từ/câu đúng); web chưa có bài luyện dạng tranh nên dùng dạng chuyển thể: đáp án bằng chữ thay cho tranh. Nghe: đề thật Phần 1–3 đều dùng tranh; web chưa có tranh thật — Phần 1 và Phần 2 chưa có câu luyện nào (0 câu), Phần 3 có 16 câu dạng chuyển thể (đáp án chữ thay tranh).</p>' : (hsk === 2) ? '<p class="mut">Lưu ý: đề thật cấp này có phần dùng tranh (HSK2 Đọc Phần 1: nhìn tranh chọn câu đúng); web chưa có bài luyện dạng tranh nên dùng dạng chuyển thể: đáp án bằng chữ thay cho tranh. Nghe: đề thật Phần 1–2 dùng tranh; web chưa có tranh thật — Phần 1 chưa có câu luyện nào (0 câu), Phần 2 có 20 câu dạng chuyển thể (đáp án chữ thay tranh).</p>' : (hsk === 3) ? '<p class="mut">Lưu ý: đề thật cấp này có phần dùng tranh (HSK3 Nghe Phần 1: nghe hội thoại, xem tranh, chọn tranh đúng); web chưa có tranh thật và chưa có câu luyện nào ở phần này (0 câu).</p>' : '')
       + ((mock.readReused || mock.writeReused) ? '<p class="mut">Lưu ý: ngân hàng còn ít bài chưa luyện nên thi thử này dùng lại một số bài Đọc/Viết bạn đã luyện — kết quả các phần đó chỉ để tham khảo, không phản ánh đúng trình độ làm bài mới.</p>' : '')
       + '<p><b>Nghe:</b> ' + mock.listen.n + ' câu (đồng hồ ' + zhMockMinutes(hsk, 'listen') + ' phút) — ' + mock.listen.segments.map(function (s) { return esc(s.title); }).join(" · ") + '</p>'
       + '<p><b>Đọc:</b> ' + mock.read.n + ' câu (đồng hồ ' + zhMockMinutes(hsk, 'read') + ' phút) — ' + mock.read.passages.map(function (r) { return esc(r.title); }).join(" · ") + '</p>'
@@ -32519,6 +32755,7 @@ function renderTcTpVocab5(track, stepId, back) {
     var rd = $("#ttRedo"); if (rd) rd.onclick = function () { var pk2 = isTc ? "tcPos" : isT5 ? "t5Pos" : "tpPos"; state[pk2][stepId] = 0; sess.pos = 0; sess.firstTry = {}; sess.wrongs = []; sess.review = null; lessonStart = Date.now(); saveState(); renderTcTpVocab5(track, stepId, backTab); };
     var qb = $("#ttQuick"); if (qb) qb.onclick = function () { openLesson({ type: "vocabQuick", bank: track, stepId: stepId }); };
     var fb = $("#ttFlash"); if (fb) fb.onclick = function () { openLesson({ type: "vocabFlash", bank: track, stepId: stepId }); };
+    if (track === "tp") { var tpFb = document.createElement("button"); tpFb.className = "btn"; tpFb.style.marginTop = "10px"; tpFb.textContent = "👁 Luyện nhận mặt chữ bộ này →"; tpFb.onclick = function () { openLesson({ type: "tpFace", setKey: stepId }); }; var tpSec = app.querySelector("section.card"); if (tpSec) tpSec.appendChild(tpFb); } /* v291 S2-A12: nhu nut zhFaceBtn sau khi xong bo tu ZH */
     var nb = $("#ttNextSet"); if (nb) nb.onclick = function () { var nid = tcTpNextVocabStep(track, stepId); if (nid) { if (isTc) tcOpenStep(nid, backTab); else if (isT5) t5OpenStep(nid, backTab); else tpOpenStep(nid, backTab); } };
     try { u7PositionUpdate(); } catch (e108c) {}
     return;
@@ -33292,7 +33529,7 @@ function specTodayTcItems(nextId) {
 }
 function specTodayTcHTML(nextId) {
   var d = specTodayTcItems(nextId);
-  if (!d.items.length && d.hiddenWork) return "";
+  if (!d.items.length && d.hiddenWork) return '<div id="specTodayTc"><p class="mut">📋 Kế hoạch ngày · 🧭 Hành trình của bạn: ' + esc(todayJourneyText("tc")) + '</p><p class="mut">Việc hôm nay đang ở thẻ trên rồi — không còn việc nào khác.</p>' + yourJourneyHTML("tc") + '</div>'; /* v291 S2-C3: nhu EN */
   var h = '<div id="specTodayTc">';
   h += '<p class="mut">📋 Kế hoạch ngày · 🧭 Hành trình của bạn: ' + esc(todayJourneyText("tc")) + '</p>';
   if (d.doneToday) h += '<p class="mut">✓ Đã xong hôm nay: ' + d.doneToday + ' việc.</p>';
@@ -33326,7 +33563,7 @@ function viewHomeTc(app) {
   if (onbShouldShow("tc")) {
     html += onbHTML("tc");
   } else if (fresh) {
-    html += '<section class="card next-card" id="tcEntryWelcome"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">CHÀO BẠN MỚI · TOEIC</p><h2>Bạn muốn bắt đầu từ đâu?</h2><p class="mut">Làm kiểm tra xếp chặng nội bộ của web để xếp đúng chặng (khuyên dùng) — đây không phải đề thi TOEIC thật. Bỏ qua thì học từ Chặng 450.</p><div class="row"><button class="btn btn-primary" id="tcEntryStartBtn">Kiểm tra đầu vào 4 kỹ năng</button><button class="btn" id="tcEntryQuickBtn">Kiểm tra nhanh (chỉ trắc nghiệm)</button><button class="btn" id="tcNextBtn">Bỏ qua, học từ Chặng 450</button></div>' + planTcHTML + '</div></div></section>';
+    html += '<section class="card next-card" id="tcEntryWelcome"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">CHÀO BẠN MỚI · TOEIC</p><h2>Bạn muốn bắt đầu từ đâu?</h2><p class="mut">Làm kiểm tra xếp chặng nội bộ của web để xếp đúng chặng (khuyên dùng) — đây không phải đề thi TOEIC thật. Bỏ qua thì học từ Chặng 450.</p><div class="row"><button class="btn btn-primary" id="tcNextBtn">Bỏ qua, học từ Chặng 450</button><button class="btn" id="tcEntryStartBtn">Kiểm tra đầu vào 4 kỹ năng</button><button class="btn" id="tcEntryQuickBtn">Kiểm tra nhanh (chỉ trắc nghiệm)</button></div>' + planTcHTML + '</div></div></section>'; /* v291 S2-C1: nut chinh la "Bo qua…" nhu EN — kiem tra dau vao lam nut phu */
   } else if (n) {
     html += '<section class="card next-card" id="tcNextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ BUỔI HỌC HÔM NAY · TOEIC</p><h2>' + esc(n.meta.title) + '</h2><p class="mut">Lộ trình TOEIC Nghe–Đọc, từ 450 tới 900+.</p><button class="btn btn-primary" id="tcNextBtn">Học tiếp →</button>' + planTcHTML + '</div></div></section>';
   } else {
@@ -33344,7 +33581,7 @@ function viewHomeTc(app) {
   onbWire(app, (state && state.track) || "en"); /* v183 */
   $$("[data-spec-today]").forEach(function (b) { b.onclick = function () { specTodayGo(b.dataset.specToday); }; });
   var nb = document.getElementById("tcNextBtn"); if (nb) nb.onclick = function () {
-    if (fresh) { state.tcEntrySkipped = true; saveState(); tcOpenStep(TC_STAGES[0].steps[0], "home"); return; }
+    if (fresh) { state.tcEntrySkipped = true; saveState(); openLesson({ type: "pron", step: stepById("pron1"), tcStep: "p0" }); return; } /* v291 S2-C4: "Bo qua" mo thang ban do 44 am nhu EN — khong qua man gioi thieu phat am p0 (tcOpenStep("p0") chi hien man gioi thieu, phai bam them "Vao ban do 44 am"); tcStep "p0" giu de bai am biet duong ve chang TC */
     go("roadmap"); /* v182: nut Hoc tiep di qua Ban do */
   };
   var esb = document.getElementById("tcEntryStartBtn"); if (esb) esb.onclick = function () { openLesson({ type: "tcEntryFour" }); };
@@ -33532,6 +33769,7 @@ function viewPracticeTc(app) {
     + '<section class="card next-card" id="tcPracticeNextCard"><p class="eyebrow">TIẾP THEO NÊN LUYỆN</p><h3>' + esc(n ? n.meta.title : "Đã xong hết các bước TOEIC hiện có 🎉") + '</h3>' + (n ? '<button class="btn btn-primary" data-tcnext="1">Tiếp theo nên luyện</button>' : '') + '</section>';
   html += practiceFilterHTML(typeEntryRowHTML("tc", true), "tc"); /* v267 WB S9: Vao nhanh vao trong the Tim bai nhu EN, khong de section rieng */
   html += vocabGroupsHTML(TC_STAGES, tcStepBtnHTML, tcStepStatus, tcStepMeta, "tcVocabSearch", "tcVocabGroups", "Từ vựng công sở", "tc");
+  html += '<section class="card" id="tcDictCard"><h3>🔍 Tra từ</h3><p class="mut">Tra trong kho từ vựng TOEIC (' + TC_VOCAB.length + ' bộ): gõ từ tiếng Anh công sở hoặc nghĩa tiếng Việt.</p><div class="row"><input type="text" id="tcDictInput" placeholder="Ví dụ: agreement, thỏa thuận..."><button class="btn" id="tcDictBtn">Tra từ</button></div><div id="tcDictResults"></div></section>'; /* v291 S2-A12: Tra tu chung cho TC (theo mau ZH) */
   html += '<section class="card"><h3>Ngữ pháp trọng tâm (' + TC_GRAMMAR.length + ' trạm)</h3><div class="row">' + TC_GRAMMAR.map(function (g, i) { return tcStepBtnHTML("g" + i); }).join("") + '</div></section>';
   html += listenHubHTML("tc");
   /* v246 WB: Nghe thụ động — video (mẫu ZH HSK1): danh sách lấy từ kho VIDEO_NEW kind giaitri đã kiểm chứng của track. */
@@ -33604,15 +33842,19 @@ function viewPracticeTc(app) {
     var weakCard = document.createElement("details");
     weakCard.className = "card"; weakCard.id = "tcWeakCard";
     weakCard.innerHTML = '<summary><b>🎯 Ôn điểm yếu</b></summary><p class="mut">Sinh từ Sổ lỗi sai + âm yếu của bạn.</p>';
+    var k8p = document.createElement("p");
     var k8b = document.createElement("button"); k8b.className = "btn";
     k8b.textContent = "Luyện điểm yếu của tôi →";
-    k8b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "weakEx", track: "tc" }); }; weakCard.appendChild(k8b);
+    k8b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "weakEx", track: "tc" }); }; k8p.appendChild(k8b);
+    var k8c = document.createElement("span"); k8c.className = "mut"; k8c.textContent = " " + WeakEx_count("tc") + " mục đang ôn"; k8p.appendChild(k8c); /* v291 S2-A8: cung cau truc + nhan dem nhu EN ("muc dang on" = loi den han + am yeu), khong chi nut tran */
+    weakCard.appendChild(k8p);
     var h3Text = function (el) { var h = el.querySelector("h3"); return h ? h.textContent : ""; };
     var kids = Array.prototype.slice.call(app.children);
     kids.forEach(function (el) {
       if (el.id === "tcPracticeNextCard" || el.id === "typeEntryRow" || el.tagName === "H2") return;
       var h3 = h3Text(el), id = el.id || "";
       if (id === "tcVocabGroups") put(G1, el);
+      else if (id === "tcDictCard") put(G1, el); /* v291 S2-A12: Tra tu vao G1 cung Tu vung (nhu ZH) */
       else if (h3.indexOf("Ngữ pháp") === 0) put(G2, el);
       else if (id === "listenVideoRow") put(G3, el);
       else if (id === "listenHubCard") put(G3, el);
@@ -33666,7 +33908,8 @@ function viewPracticeTc(app) {
     [G1, G2, G3, G4, G5, G6].forEach(function (cl) {
       if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(cl, anchor.nextSibling); anchor = cl; }
     });
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(weakCard, anchor.nextSibling);
+    /* v291 S2-A8: "Ôn điểm yếu" len ngay sau G1 nhu EN (v267 WB S12) — truoc day cuoi trang sau G6. */
+    if (G1.parentNode) G1.parentNode.insertBefore(weakCard, G1.nextSibling);
     var nk = null;
     if (typeof n !== "undefined" && n && n.meta) {
       var kk = n.meta.kind || "";
@@ -33691,6 +33934,7 @@ function viewPracticeTc(app) {
   listenHubWire();
 
   wireVocabSearch("tcVocabSearch", "tcVocabGroups");
+  wireDictCard("tc"); /* v291 S2-A12 */
   wirePhotoEntry(); /* v118c: nut vao chup anh o muc lon G1 */
   pronDiagWireEntry(app); pronWeakWire(app, "tc"); pronAreaWire(app); /* v119b + v123 */
   roadmapCardWire(app); /* v267 WB S5: link Noi ve roadmap */
@@ -33926,7 +34170,7 @@ var T5_STAGE_GOALS = [
   { goal: "Dùng tiếng Anh cơ bản nhất: đếm số 1–100, đọc giờ, nói ngày–tháng–mùa, dùng đại từ nhân xưng và từ vựng gia đình.",
     can: ["Đếm và đọc số 1–100, đọc giờ đúng (o'clock, past, to, half past, quarter).", "Nói ngày trong tuần, tháng, mùa với on/in/at đúng.", "Dùng đại từ I/you/he/she/it/we/they, tân ngữ me/him/her và sở hữu my/your/his/her.", "Dùng 72 từ về số, ngày–tháng–mùa và gia đình.", "Dịch câu đơn giản về gia đình và thời gian sang tiếng Anh."] },
   { goal: "Mô tả nhà cửa và đồ dùng quanh mình bằng câu đơn giản: There is/are, giới từ chỉ vị trí, đồ cá nhân và quần áo.",
-    can: ["Gọi tên 10 phòng trong nhà và 15 đồ dùng trong nhà qua tranh.", "Dùng 11 giới từ chỉ vị trí (in, on, under, behind, between...) qua tranh mèo và hộp.", "Dùng There is/There are để giới thiệu đồ vật trong nhà.", "Dùng 15 từ đồ cá nhân và 14 từ quần áo (kể cả từ luôn số nhiều: glasses, trousers, shorts, socks).", "Dịch câu đơn giản về đồ vật và vị trí sang tiếng Anh."] }
+    can: ["Gọi tên 5 phòng trong nhà và 15 đồ dùng trong nhà qua tranh.", "Dùng 11 giới từ chỉ vị trí (in, on, under, behind, between...) qua tranh mèo và hộp.", "Dùng There is/There are để giới thiệu đồ vật trong nhà.", "Dùng 15 từ đồ cá nhân và 14 từ quần áo (kể cả từ luôn số nhiều: glasses, trousers, shorts, socks).", "Dịch câu đơn giản về đồ vật và vị trí sang tiếng Anh."] }
 ];
 /* Toa do hotspot tranh gioi tu (SPEC §7.3 — uoc luong bang mat, C4 kiem lai
    tren web that, nhat la "behind" va "under"). Module track5-pic.js co bang
@@ -34397,11 +34641,11 @@ function specTodayT5Items(nextId) {
   if (isT5NewUser() && !headT5.length) headT5.push({ kind: "start", key: "start:t5", title: "Bắt đầu: phát âm 44 âm tiếng Anh", detail: "Thuộc 44 âm trước khi học từ mới — nghe và đọc từ nào cũng dễ hơn.", action: "t5Step:p0" });
   items = headT5.concat(items);
   var plT5 = todayPlanOf(items, "t5");
-  return { items: items, plan: plT5.plan, done: plT5.done, doneToday: plT5.doneToday, extras: plT5.extras, hiddenWork: plT5.hiddenWork };
+  return { items: items, plan: plT5.plan, done: plT5.done, doneToday: plT5.doneToday, extras: plT5.extras, hiddenWork: hiddenStep };
 }
 function specTodayT5HTML(nextId) {
   var d = specTodayT5Items(nextId);
-  if (!d.items.length && d.hiddenWork) return "";
+  if (!d.items.length && d.hiddenWork) return '<div id="specTodayT5"><p class="mut">📋 Kế hoạch ngày · 🧭 Hành trình của bạn: ' + esc(todayJourneyText("t5")) + '</p><p class="mut">Việc hôm nay đang ở thẻ trên rồi — không còn việc nào khác.</p>' + yourJourneyHTML("t5") + '</div>'; /* v291 S2-C3: nhu EN */
   var h = '<div id="specTodayT5">';
   h += '<p class="mut">📋 Kế hoạch ngày · 🧭 Hành trình của bạn: ' + esc(todayJourneyText("t5")) + '</p>';
   if (d.doneToday) h += '<p class="mut">✓ Đã xong hôm nay: ' + d.doneToday + ' việc.</p>';
@@ -34443,7 +34687,7 @@ function viewHomeT5(app) {
   }
   html += '</div>';
   html += homeSideLinksHTML("t5", new Date().getHours());
-  html += '<details class="card" id="homeSuggestMore"><summary><b>Gợi ý học hôm nay</b></summary><details class="card"><summary><b>Lớp IELTS 0–3 là gì?</b></summary><p class="mut">Lớp IELTS 0–3 (Daily Vocabulary) dạy tiếng Anh cơ bản nhất cho người mới bắt đầu: 137 thẻ từ, 7 bài ngữ pháp, 10 bài tập, 2 kiểm tra cuối tuần — học theo thứ tự phát âm → từ vựng → ngữ pháp → bài tập → kiểm tra. Nội dung tự soạn, dạy bằng tiếng Việt.</p><p class="mut">Tiến độ: 137 thẻ từ · 28 bước · 2 chặng · 7 bài ngữ pháp · 10 bài tập · 2 kiểm tra cuối tuần.</p></details></details>';
+  html += '<details class="card" id="homeSuggestMore"><summary><b>Gợi ý học hôm nay</b></summary><details class="card"><summary><b>Lớp IELTS 0–3 là gì?</b></summary><p class="mut">Lớp IELTS 0–3 (Daily Vocabulary) dạy tiếng Anh cơ bản nhất cho người mới bắt đầu: 137 thẻ từ, 7 bài ngữ pháp, 10 bài tập, 2 kiểm tra cuối tuần — học theo thứ tự phát âm → từ vựng → ngữ pháp → bài tập → kiểm tra. Nội dung theo tài liệu Daily Vocabulary của lớp IELTS 0–3, dạy bằng tiếng Việt.</p><p class="mut">Tiến độ: 137 thẻ từ · 28 bước · 2 chặng · 7 bài ngữ pháp · 10 bài tập · 2 kiểm tra cuối tuần.</p></details></details>';
   html += '</div></div>';
   app.innerHTML = html;
   pronDiagInviteWire(app);
@@ -35563,7 +35807,7 @@ function specTodayTpItems(nextId) {
 }
 function specTodayTpHTML(nextId) {
   var d = specTodayTpItems(nextId);
-  if (!d.items.length && d.hiddenWork) return "";
+  if (!d.items.length && d.hiddenWork) return '<div id="specTodayTp"><p class="mut">📋 Kế hoạch ngày · 🧭 Hành trình của bạn: ' + esc(todayJourneyText("tp")) + '</p><p class="mut">Việc hôm nay đang ở thẻ trên rồi — không còn việc nào khác.</p>' + yourJourneyHTML("tp") + '</div>'; /* v291 S2-C3: nhu EN */
   var h = '<div id="specTodayTp">';
   h += '<p class="mut">📋 Kế hoạch ngày · 🧭 Hành trình của bạn: ' + esc(todayJourneyText("tp")) + '</p>';
   if (d.doneToday) h += '<p class="mut">✓ Đã xong hôm nay: ' + d.doneToday + ' việc.</p>';
@@ -35597,7 +35841,7 @@ function viewHomeTp(app) {
   if (onbShouldShow("tp")) {
     html += onbHTML("tp");
   } else if (fresh) {
-    html += '<section class="card next-card" id="tpEntryWelcome"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">CHÀO BẠN MỚI · TOPIK</p><h2>Bạn muốn bắt đầu từ đâu?</h2><p class="mut">Làm kiểm tra xếp chặng nội bộ của web để xếp đúng chặng (khuyên dùng) — đây không phải đề thi TOPIK thật. Bỏ qua thì học từ bảng chữ Hangul.</p><div class="row"><button class="btn btn-primary" id="tpEntryStartBtn">Kiểm tra đầu vào 4 kỹ năng</button><button class="btn" id="tpEntryQuickBtn">Kiểm tra nhanh (chỉ trắc nghiệm)</button><button class="btn" id="tpNextBtn">Bỏ qua, học từ Hangul</button></div>' + planTpHTML + '</div></div></section>';
+    html += '<section class="card next-card" id="tpEntryWelcome"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">CHÀO BẠN MỚI · TOPIK</p><h2>Bạn muốn bắt đầu từ đâu?</h2><p class="mut">Làm kiểm tra xếp chặng nội bộ của web để xếp đúng chặng (khuyên dùng) — đây không phải đề thi TOPIK thật. Bỏ qua thì học từ bảng chữ Hangul.</p><div class="row"><button class="btn btn-primary" id="tpNextBtn">Bỏ qua, học từ Hangul</button><button class="btn" id="tpEntryStartBtn">Kiểm tra đầu vào 4 kỹ năng</button><button class="btn" id="tpEntryQuickBtn">Kiểm tra nhanh (chỉ trắc nghiệm)</button></div>' + planTpHTML + '</div></div></section>'; /* v291 S2-C1: nut chinh la "Bo qua…" nhu EN — kiem tra dau vao lam nut phu */
   } else if (n) {
     html += '<section class="card next-card" id="tpNextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ BUỔI HỌC HÔM NAY · TOPIK</p><h2>' + esc(n.meta.title) + '</h2><p class="mut">Lộ trình TOPIK: Hangul trước, rồi TOPIK I cấp 1–2, hướng lên TOPIK II.</p><button class="btn btn-primary" id="tpNextBtn">Học tiếp →</button>' + planTpHTML + '</div></div></section>';
   } else {
@@ -35702,6 +35946,8 @@ function viewPracticeTp(app) {
   html += '<section class="card" id="tpStrokeCard"><h3>✍️ Viết chữ Hangul</h3><p class="mut">40 chữ cái + 25 âm tiết mẫu (7 mẫu + 18 batchim) — bấm vào một chữ để xem thứ tự nét và tập viết (3 dạng: tập theo thứ tự, điền nét còn thiếu, viết từ trí nhớ). Số nét theo giáo trình Sejong Korean 1; 45/65 mục có video mẫu (video nhóm có chương riêng từng chữ).</p><details><summary><b>Xem ' + tpStrokesList().length + ' mục — theo nhóm</b></summary>' + tpStrokeGroupsHTML() + '</details></section>';
   html += practiceFilterHTML(typeEntryRowHTML("tp", true), "tp"); /* v267 WB S9: Vao nhanh vao trong the Tim bai nhu EN, khong de section rieng */
   html += vocabGroupsHTML(TP_STAGES, tpStepBtnHTML, tpStepStatus, tpStepMeta, "tpVocabSearch", "tpVocabGroups", "Từ vựng đời sống", "tp");
+  html += '<section class="card" id="tpDictCard"><h3>🔍 Tra từ</h3><p class="mut">Tra trong kho từ vựng TOPIK (' + TP_VOCAB.length + ' bộ): gõ chữ Hangul, phiên âm Latinh hoặc nghĩa tiếng Việt.</p><div class="row"><input type="text" id="tpDictInput" placeholder="Ví dụ: 가족, gajok, gia đình..."><button class="btn" id="tpDictBtn">Tra từ</button></div><div id="tpDictResults"></div></section>'; /* v291 S2-A12: Tra tu chung cho TP (theo mau ZH) */
+  html += '<section class="card" id="tpFaceCard"><h3>👁 Nhận mặt chữ Hangul — nhớ mặt chữ từng bộ</h3><p class="mut">Thẻ từ luôn hiện phiên âm Latinh kèm chữ nên dễ học vẹt bằng phiên âm mà chưa nhớ mặt chữ. Bài này tách riêng kỹ năng đó: nhìn chữ Hangul (không có phiên âm) rồi chọn đúng nghĩa — và ngược lại, nhìn nghĩa chọn đúng chữ. Mỗi lượt 10 câu, lấy từ một bộ thật, đáp án nhiễu cũng là từ thật trong cùng bộ (thiếu đáp án nhiễu thì bỏ câu, không bịa). Trả lời sai vào Sổ lỗi sai. Sau khi trả lời mới hiện phiên âm và nút nghe để gắn thêm âm thanh.</p><div class="row"><input id="tpFaceFilter" placeholder="Lọc bộ theo chủ điểm…" style="flex:1"><select id="tpFaceSet">' + tpFaceOptsHTML() + '</select><button class="btn" id="tpFaceStartBtn">Bắt đầu luyện →</button></div></section>'; /* v291 S2-A12: Nhan mat chu Hangul cho TP (theo mau zhFaceCard) */
   /* v195: muc Kinh ngu/Thanh ngu co cat rieng — khong tron vao Ngu phap trong tam; 2 muc rieng (tieu de bat dau "Ngữ pháp" -> vao cum G2 tu dong). */
   html += '<section class="card"><h3>Ngữ pháp trọng tâm (' + TP_GRAMMAR.filter(function (g) { return !g.cat; }).length + ' trạm)</h3><div class="row">' + TP_GRAMMAR.map(function (g, i) { return g.cat ? "" : tpStepBtnHTML("g" + i); }).join("") + '</div></section>';
   html += '<section class="card"><h3>Ngữ pháp · Kính ngữ — 존댓말 (' + TP_GRAMMAR.filter(function (g) { return g.cat === "honorific"; }).length + ' trạm)</h3><div class="row">' + TP_GRAMMAR.map(function (g, i) { return g.cat === "honorific" ? tpStepBtnHTML("g" + i) : ""; }).join("") + '</div></section>';
@@ -35777,9 +36023,12 @@ function viewPracticeTp(app) {
     var weakCard = document.createElement("details");
     weakCard.className = "card"; weakCard.id = "tpWeakCard";
     weakCard.innerHTML = '<summary><b>🎯 Ôn điểm yếu</b></summary><p class="mut">Sinh từ Sổ lỗi sai + âm yếu của bạn.</p>';
+    var k8p = document.createElement("p");
     var k8b = document.createElement("button"); k8b.className = "btn";
     k8b.textContent = "Luyện điểm yếu của tôi →";
-    k8b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "weakEx", track: "tp" }); }; weakCard.appendChild(k8b);
+    k8b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "weakEx", track: "tp" }); }; k8p.appendChild(k8b);
+    var k8c = document.createElement("span"); k8c.className = "mut"; k8c.textContent = " " + WeakEx_count("tp") + " mục đang ôn"; k8p.appendChild(k8c); /* v291 S2-A8: cung cau truc + nhan dem nhu EN ("muc dang on" = loi den han + am yeu), khong chi nut tran */
+    weakCard.appendChild(k8p);
     /* v290 W2 S2-A5: hang Viet cu khong tieu de o dau G3 da doi thanh muc
        tpWriteSec co tieu de, sau muc Doc (xem tren) — khong tao hang wr nua. */
     var h3Text = function (el) { var h = el.querySelector("h3"); return h ? h.textContent : ""; };
@@ -35787,7 +36036,9 @@ function viewPracticeTp(app) {
     kids.forEach(function (el) {
       if (el.id === "tpPracticeNextCard" || el.id === "typeEntryRow" || el.tagName === "H2") return;
       var h3 = h3Text(el), id = el.id || "";
-      if (h3.indexOf("Hangul") === 0 || id === "tpVocabGroups" || id === "tpStrokeCard") put(G1, el); /* v210: the Viet chu Hangul vao G1 cung Hangul */
+      if (h3.indexOf("Hangul") === 0 || id === "tpVocabGroups") put(G1, el);
+      else if (id === "tpDictCard" || id === "tpFaceCard") put(G1, el); /* v291 S2-A12: Tra tu + Nhan mat chu vao G1 cung Tu vung (nhu ZH) */
+      else if (id === "tpStrokeCard") put(G3, el); /* v291 S2-A9: Viet chu la ky nang VIET — ve G3 cung muc Viet nhu ZH, khong o G1 Tu vung nua (v210 cu de G1 cung Hangul; nay thong nhat ca hai track o G3) */
       else if (h3.indexOf("Ngữ pháp") === 0) put(G2, el);
       else if (id === "listenVideoRow") put(G3, el);
       else if (id === "listenHubCard") put(G3, el);
@@ -35805,7 +36056,8 @@ function viewPracticeTp(app) {
     });
     /* v267 WB S15: "Chụp ảnh thêm từ" la con truc tiep dau tien cua G1 (nhu ZH). */
     var phTp = G1.querySelector("#photoEntryBigTp"); if (phTp && G1.firstChild) G1.insertBefore(phTp, G1.firstChild.nextSibling); /* v267 WB S15: nhu EN */
-    var stTp = G1.querySelector("#tpStrokeCard"); if (stTp) G1.appendChild(stTp); /* v267 WB S3: Viet chu sau Hangul + bo tu vung (cuoi G1) — querySelector nhu S15, byId khong thay phan tu trong cum chua gan document */
+    /* v291 S2-A9: Viet chu dat ngay truoc muc Viet trong G3 (cung nhom Viet nhu ZH) — ly do: viet chu la luyen ky nang viet, khong phai tu vung; truoc day o cuoi G1 (v267 WB S3). */
+    var stTp = G3.querySelector("#tpStrokeCard"); var wrTp = G3.querySelector("#tpWriteSec"); if (stTp && wrTp) G3.insertBefore(stTp, wrTp); else if (stTp) G3.appendChild(stTp);
     /* v117: the Tro chuyen AI (Gia su AI + ghi chu Tro giang) vao G6. */
     /* v267 WB T3+S11: nhu EN. */
     if (videoNewEntHTML["tp"]) { var entDivTp = document.createElement("div"); entDivTp.id = "videoNewEnttp"; G5.appendChild(entDivTp); }
@@ -35842,7 +36094,8 @@ function viewPracticeTp(app) {
     [G1, G2, G3, G4, G5, G6].forEach(function (cl) {
       if (anchor && anchor.parentNode) { anchor.parentNode.insertBefore(cl, anchor.nextSibling); anchor = cl; }
     });
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(weakCard, anchor.nextSibling);
+    /* v291 S2-A8: "Ôn điểm yếu" len ngay sau G1 nhu EN (v267 WB S12) — truoc day cuoi trang sau G6. */
+    if (G1.parentNode) G1.parentNode.insertBefore(weakCard, G1.nextSibling);
     var nk = null;
     if (typeof n !== "undefined" && n && n.meta) {
       var kk = n.meta.kind || "";
@@ -35867,6 +36120,7 @@ function viewPracticeTp(app) {
   listenHubWire();
 
   wireVocabSearch("tpVocabSearch", "tpVocabGroups");
+  wireDictCard("tp"); wireTpFaceCard(); /* v291 S2-A12 */
   $$("[data-tpstroke-list]").forEach(function (b) { b.onclick = function () { openLesson({ type: "tpStroke", han: b.dataset.tpstrokeList }); }; }); /* v210: nut mo bai viet chu Hangul */
   wirePhotoEntry(); /* v118c: nut vao chup anh o muc lon G1 */
   pronDiagWireEntry(app); pronWeakWire(app, "tp"); pronAreaWire(app); /* v119b + v123 */
