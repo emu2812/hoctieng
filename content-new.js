@@ -86488,7 +86488,6 @@ var GRAMMAR_VIDEOS = {
   "listenLongEp:53": {id: "gMFf75cWjVg", title: "Lãng phí thực phẩm ở nhà", channel: "ANH NGỮ MS. THẢO", note: "Song ngữ dự phòng (giọng tiếng Anh, phụ đề tiếng Việt trên màn hình): toàn khối ở nhà về lãng phí thực phẩm, khớp chủ đề chung thành phố giảm rác thực phẩm. CỜ: YouTube gắn nhãn nội dung tạo bằng AI; khối ở trường bắt đầu ở 122 giây; ĐÍNH CHÍNH: mốc neo 75 giây cũ là sai (câu 'big problem' ở 6–9 giây), nên dùng 0–119 chứ không cắt 75–119; chỉ phát đoạn 0–119 giây.", start: 0, end: 119},
   "listenLongEp:29": {id: "hJ9kSzMz1Ns", title: "Đặt bánh sinh nhật", channel: "@KVN0320", note: "Song ngữ (dạng hội thoại: giọng tiếng Anh, chữ tiếng Việt trên màn hình): khớp chủ đề chung đặt bánh sinh nhật. CỜ: không phải bài liệt kê từ vựng; chỉ phát đoạn 0–27 giây.", start: 0, end: 27},
   "listenLongEp:52": {id: "45qEAoZiFdY", title: "Câu nói hằng ngày về điện thoại", channel: "Cung hoc tieng Anh", note: "Dạy bằng tiếng Việt: giáo viên giới thiệu các câu nói về điện thoại, khớp chủ đề chung khảo sát thói quen dùng điện thoại. CỜ: về mẫu câu hằng ngày khi dùng điện thoại, KHÔNG riêng khảo sát thói quen hay nghiện điện thoại; chỉ phát đoạn 0–27 giây.", start: 0, end: 27},
-  "listenLongEp:7": {id: "JAV4EtrvpjI", title: "Kinh tế tuần hoàn", channel: "1 Phút Để Biết", note: "Dạy bằng tiếng Việt: khớp hẹp phần kinh tế tuần hoàn (mục 06–07: tuyến tính → tuần hoàn + ứng dụng), khớp chủ đề chung kinh tế tuần hoàn. CỜ: đoạn 0–26 dạy ngoại ứng không tính; chỉ phát đoạn 60–86 giây.", start: 60, end: 86}
 };
 /* B6 (28/10/2026): tu video Giai tri — du lieu goc duy nhat cho ca dong
    "Hoc tu video nay" va nut Luu; khong chep them tu ngoai video. */
@@ -123302,12 +123301,12 @@ var TP_MOCK2_W = [
  },
  {
   "task": 53,
-  "name": "Luận ngắn 53 — 200–300 chữ",
-  "prompt": "Đề: '스마트폰이 학생들의 생활에 미치는 영향에 대해 200–300자로 쓰세요.' (Viết 200–300 chữ về ảnh hưởng của điện thoại thông minh đến đời sống học sinh.) Tự viết nháp, rồi đối chiếu bài mẫu và bảng tiêu chí.",
-  "model": "Bài mẫu (235 chữ, đếm cả khoảng trắng theo chuẩn TOPIK — 띄어쓰기 포함): '스마트폰은 학생들의 생활에 큰 영향을 미칩니다. 먼저, 스마트폰으로 언제든지 정보를 찾을 수 있어 공부에 도움이 됩니다. 또한 친구들과 쉽게 연락할 수 있습니다. 그러나 스마트폰을 너무 많이 사용하면 공부에 집중하기 어려워집니다. 밤늦게까지 스마트폰을 사용하면 잠이 부족해집니다. 따라서 학생들은 시간을 정해서 스마트폰을 사용하는 것이 좋습니다. 스마트폰을 잘 사용하면 좋은 도구가 되지만, 잘못 사용하면 문제가 됩니다.'",
-  "why": "Bài mẫu có mở bài (ảnh hưởng lớn), hai mặt lợi và hại, và kết luận (dùng có giờ giấc). Khi tự chấm, đếm xem bài của bạn có đủ 3 phần này không.",
-  "criteria": "Tự chấm theo 4 ý: (1) đủ 200–300 chữ; (2) có cả mặt lợi và mặt hại; (3) có ý kiến/kết luận của riêng mình; (4) câu văn đúng ngữ pháp, nối câu tự nhiên."
- }
+  "name": "Mô tả số liệu 53 — 200–300 chữ",
+  "prompt": "Đề: 다음 표는 2025년 직장인 400명을 대상으로 점심 식사 장소에 대해 조사한 결과이다. 이 내용을 200–300자로 쓰십시오. 제목을 쓰지 마십시오. -다체로 쓰십시오. (Bảng dưới đây là kết quả khảo sát 400 nhân viên văn phòng năm 2025 về nơi ăn trưa. Hãy viết 200–300 chữ về nội dung này. Không đặt tiêu đề. Viết văn -다.) Số liệu: 회사 구내식당 42% | 근처 식당 31% | 집에서 가져온 도시락 15% | 배달 음식 12%. Tự viết nháp, rồi đối chiếu bài mẫu và bảng tiêu chí.",
+  "model": "Bài mẫu (284 chữ, đếm cả khoảng trắng theo chuẩn TOPIK — 띄어쓰기 포함): '2025년에 직장인 400명을 대상으로 점심 식사 장소에 대해 조사하였다. 가장 많은 사람이 회사 구내식당에서 점심을 먹는다고 답하였으며, 그 비율은 전체의 42%였다. 근처 식당에서 먹는다는 사람은 31%였고, 집에서 가져온 도시락을 먹는다는 사람은 15%였다. 배달 음식을 먹는다는 사람은 12%로 가장 적었다. 이 결과는 직장인 4명 중 3명 가까이가 회사 구내식당이나 근처 식당에서 점심을 먹는다는 것을 보여준다. 반면 집에서 도시락을 가져오거나 배달 음식을 먹는 사람은 전체의 4분의 1 수준이었다.'",
+  "why": "Bài mẫu có đủ 3 phần: mở bài (giới thiệu khảo sát: đối tượng 400 nhân viên văn phòng, năm 2025, nội dung nơi ăn trưa), thân bài (nêu đủ 4 số liệu theo thứ tự từ cao xuống thấp và so sánh: 42% cao nhất, 12% thấp nhất; 42%+31% ≈ 3/4, 15%+12% ≈ 1/4), kết luận (tóm lại xu hướng chung, không nêu ý kiến riêng). Khi mô tả số liệu, phải nêu đủ cả 4 con số và so sánh chúng với nhau, không chỉ liệt kê. Lỗi thường gặp: nêu ý kiến/kết luận riêng (dạng 53 chỉ mô tả số liệu); dùng văn -습니다체 thay vì văn viết -다; quên nêu đối tượng/thời gian khảo sát; đặt tiêu đề (đề yêu cầu không đặt tiêu đề).",
+  "criteria": "Tự chấm theo 4 ý: (1) đủ 200–300 chữ; (2) nêu đủ 4 số liệu (42%, 31%, 15%, 12%), có so sánh (cao nhất/thấp nhất); (3) KHÔNG nêu ý kiến riêng — chỉ mô tả số liệu; (4) viết bằng văn viết -다 nhất quán, câu văn đúng ngữ pháp, dùng đúng cách diễn đạt số liệu (%, -로 나타났다, -에 따르면)."
+ } /* SUA 10/12 v290 W2 DU-TP-12: viet lai hoan toan tu luan neu y kien -습니다체 (bai cu 235 chu, 7/7 cau 니다) sang mo ta so lieu -다체 — dung dang 53 de that, nhat quan TP_WRITE[53] (3 de co bang so lieu, checklist "KHÔNG nêu ý kiến riêng") va mau dung IBT2_W 53 (bang 500 sinh vien, 273 chu, -다체); chu de + so lieu TU SOAN MOI (400 nhan vien van phong, noi an trua), khong chep de TOPIK that */
 ];
 
 // ============================================================
@@ -203457,7 +203456,6 @@ var VIDEO_NEW = [
   { key: "en-w14", track: "en", kind: "day", id: "DlAkb_HjXng", title: "XỬ GỌN Dạng bài True/ False/ Not Given (2 yếu tố để KHÔNG BAO GIỜ SAI)", channel: "Học IELTS 8.0 Cùng Tiến", lang: "Dạy bằng tiếng Việt", level: "IELTS · Đọc", note: "Xử gọn dạng True/False/Not Given: 2 yếu tố để không sai — so sánh và nguyên tắc keywords.", verify: "B" },
   { key: "en-w15", track: "en", kind: "day", id: "D56POkmgiDI", title: "Kinh nghiệm thi 7.5 IELTS Speaking của Hiền Anh", channel: "IELTS Fighter", lang: "Dạy bằng tiếng Việt", level: "IELTS · Nói", note: "Hiền Anh chia sẻ kinh nghiệm thi Speaking đạt 7.5 bằng tiếng Việt: cách luyện và chiến thuật từng Part.", verify: "B" },
   { key: "en-w16", track: "en", kind: "day", id: "RI5GGL9p85I", title: "Tự học IELTS Writing online unit 4: Writing Task 1 - Bar Chart (60 phút)", channel: "IELTS Fighter", lang: "Dạy bằng tiếng Việt", level: "IELTS · Viết", note: "Hướng dẫn viết Writing Task 1 dạng Bar Chart trong 60 phút: phân tích đề, chọn số liệu, dàn ý.", verify: "B" },
-  { key: "en-e1", track: "en", kind: "giaitri", dead: true, id: "MyhDkWM4rR4", title: "Học tiếng Anh qua phim Friends: Ross ngã xuống huyệt trong đám tang | S1 phần 11", channel: "Room English", lang: "Tiếng Anh + giải thích tiếng Việt từng câu", level: "Mọi trình độ · Phim", note: "Đoạn phim Friends S1 phần 11 (Ross ngã xuống huyệt), phân tích hội thoại người bản ngữ + 5 câu hay dùng; có giải thích tiếng Việt. Chưa lấy được phụ đề dùng được nên chỉ xem, chưa có bài tập.", verify: "B" },
   { key: "en-e2", track: "en", kind: "giaitri", id: "3IemlRnnnWI", title: "Học tiếng Anh qua phim Friends: Ross suýt tỏ tình với Rachel trong đêm mất điện | S1 phần 8", channel: "Room English", lang: "Tiếng Anh + giải thích tiếng Việt từng câu", level: "Mọi trình độ · Phim", note: "Đoạn phim Friends S1 phần 8 (Ross suýt tỏ tình với Rachel trong đêm mất điện), phân tích hội thoại + 5 câu hay dùng; có giải thích tiếng Việt. Đã có câu thoại thật (phụ đề của kênh + phụ đề tự động YouTube, kiểm 05/12/2026) để học qua video.", verify: "B" },
   { key: "en-e3", track: "en", kind: "giaitri", id: "v-bfiFit8MY", title: "Học tiếng Anh qua phim Friends: Ross dạy Rachel giặt đồ lần đầu | S1 phần 6", channel: "Room English", lang: "Tiếng Anh + giải thích tiếng Việt từng câu", level: "Mọi trình độ · Phim", note: "Đoạn phim Friends S1 phần 6 (Ross dạy Rachel giặt đồ lần đầu), phân tích hội thoại + 5 câu hay dùng; có giải thích tiếng Việt. Đã có câu thoại thật (phụ đề của kênh + phụ đề tự động YouTube, kiểm 05/12/2026) để học qua video.", verify: "B" },
   { key: "en-e4", track: "en", kind: "giaitri", id: "W89YBCRuRJo", title: "TẬP 4 - P1 Học tiếng anh qua phim Friends. Câu điều kiện, giao tiếp hàng ngày", channel: "Thích học ENG", lang: "Tiếng Anh + giải thích tiếng Việt từng câu", level: "Mọi trình độ · Phim", note: "Học tiếng Anh qua phim Friends tập 4 phần 1: câu điều kiện và giao tiếp hàng ngày; có giải thích tiếng Việt. Đã có câu thoại thật (phụ đề của kênh + phụ đề tự động YouTube, kiểm 05/12/2026) để học qua video.", verify: "B" },
@@ -203621,10 +203619,11 @@ var VIDEO_LINES = {
      - tp-e6/tp-e8: phu de tu dong YouTube (ko); chi lay cau ngan, sach, khop mach
        phim/bai hat; py = phien am Revised Romanization TU SOAN; who o tp-e6 suy
        theo mach canh (nhu tien le tp-e10).
-     17 video con lai CHUA lay duoc phu de: 4 video chet (zh-e1/e8/e9, en-e1),
+     17 video con lai CHUA lay duoc phu de: 1 video chet da go khoi VIDEO_NEW
+     10/12/2026 v290 W2 DU-C-09 (en-e1, oEmbed 404); zh-e1/e8/e9 + tp-e4 + zh-e6
+     da SONG lai (oEmbed 200 ngay 10/12/2026) nhung van chua co phu de dung duoc;
      6 video khong co track phu de (zh-e2/e3/e4/e5, tp-e1, tc-e2), 5 video phu de
-     tu dong nhieu/khong du cau sach (tp-e2/e3/e5/e7/e9), 2 video bi YouTube chan
-     429 khi tai (tp-e4, zh-e6) — khong bia cau. */
+     tu dong nhieu/khong du cau sach (tp-e2/e3/e5/e7/e9) — khong bia cau. */
   "en-e2": [
     { who: "Friends", en: "Okay, come on, somebody, somebody.", vi: "Nào, ai kể đi, ai kể đi." },
     { who: "Friends", en: "That's my sister.", vi: "Em gái tôi đấy." },
