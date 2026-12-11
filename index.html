@@ -519,6 +519,883 @@ function speak(text, rate, onend) { try { if (window.speechSynthesis && window.S
 /* v126: doc cau tieng Trung phai dung giong zh-CN (zhSpeak), khong dung giong en-GB. */
 function hasCJK(s) { return /[\u3400-\u9FFF\uF900-\uFAFF]/.test(String(s || "")); }
 function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, onend); else if (/[\uAC00-\uD7A3]/.test(String(text || ""))) tpSpeak(text, rate, onend); else speak(text, rate, onend); } /* v186 U9: cau Han doc bang ko-KR (truoc day roi ve en-GB) */
+/* v292 PRONUNCIADA — Chấm phát âm từng âm vị, chạy ngay trong trình duyệt.
+   Copy logic loader/scorer/đồng hồ/checkPass của trang thử đã kiểm
+   (scratch-pronunciada/test-page-hf/test.html), chuyển sang phong cách web:
+   var/function, classic script, Promise chain, tiếng Việt.
+   Quy tắc đạt (hiệu chỉnh v3 theo dữ liệu người học thật 11/12/2026, CALIBRATION_V3.md §8)
+   — RIÊNG THEO NGÔN NGỮ: TIẾNG ANH (EN + TC) TRƯỢT nếu từ prob < 0,30
+   hoặc âm vị prob < 0,50; ZH/KO giữ v2 (từ < 0,20 / âm < 0,20) vì chưa có
+   dữ liệu người học thật; total < 0,70 chung cả 3 tiếng;
+   hoặc thanh điệu ZH tone_prob < 0,03 (thanh nghe ≠ thanh cần);
+   tone_prob 0,03–0,05 chỉ gợi ý, không chặn; fluency chỉ hiển thị.
+   Màu từng âm vị: xanh ≥ 80% / vàng 50–79% / đỏ < 50% (đỏ = không đạt với cổng EN).
+   Target giọng: EN Anh-Anh (không -r), TC Anh-Mỹ, ZH zh, TP ko.
+   KHÔNG cổng VIP. KHÔNG động XP/finishStep/SRS/Sổ lỗi sai (bước wiring làm sau).
+   window.PRON_TARGETS do file pronunciada-targets.js nạp lười khi cần (agent khác sinh). */
+(function () {
+  "use strict";
+  /* --- Hằng số (khớp trang thử đã kiểm) --- */
+  var ZIP_URL = "https://huggingface.co/kimitonatsu/pronunciada/resolve/568fda17cd0064dc49fd4ded480e5dd7c002e3a0/browser/pronunciada-browser.zip";
+  var ZIP_SHA256 = "b096f9a2c54b58a880e90b74bf75db7d4f27e513a7391f87c6e2eff82cd6bfa8"; /* LFS oid của zip trên HF */
+  var MODEL_ZIP_PATH = "pronunciada-browser/models/model.onnx";
+  var MODEL_SIZE = 52323977;
+  var MODEL_SHA256 = "b1daf6225cd93a792c7ea2b7159eb8fed11945a38a0af4deaabea06884228308";
+  /* Cổng đạt v3 (CALIBRATION_V3.md §8, 11/12/2026) — RIÊNG THEO NGÔN NGỮ:
+     EN (IELTS Anh-Anh + TOEIC Anh-Mỹ): từ < 0,30 / âm < 0,50;
+     ZH/KO: giữ v2 (từ < 0,20 / âm < 0,20) vì chưa có dữ liệu người học thật
+     để đổi. TOTAL 0,70 chung cả 3 tiếng; tone ZH giữ 0,03/0,05. */
+  var GATES_BY_LANG = {
+    en: { WORD_PROB: 0.30, PHONE_PROB: 0.50 },
+    zh: { WORD_PROB: 0.20, PHONE_PROB: 0.20 },
+    ko: { WORD_PROB: 0.20, PHONE_PROB: 0.20 }
+  };
+  /* Map ngôn ngữ chấm -> cổng: "tc" (TOEIC) chấm tiếng Anh nên dùng cổng EN;
+     "tp" (TOPIK) chấm tiếng Hàn nên dùng cổng KO ("ko" là tên gói trong CDP). */
+  function gatesFor(lang) {
+    if (lang === "tc") lang = "en";
+    else if (lang === "tp") lang = "ko";
+    return GATES_BY_LANG[lang] || GATES_BY_LANG.en;
+  }
+  var GATE_TOTAL = 0.70; /* điểm tổng < 0,70 -> chưa đạt (nội dung sai hẳn) */
+  var GATE_TONE_FAIL = 0.03; /* thanh điệu ZH: tone_prob < 0,03 (thanh nghe ≠ thanh cần) -> chưa đạt (v2-final 11/12/2026) */
+  var GATE_TONE_HINT = 0.05; /* thanh điệu ZH: 0,03 ≤ tone_prob < 0,05 -> chỉ GỢI Ý, không chặn */
+  var IDB_NAME = "pronunciada-web";
+  var IDB_KEY = "pron-model-v1"; /* key có version: đổi model thì đổi key */
+  var CACHE_NAME = "pron-bundle-v1"; /* Cache API riêng cho gói ngôn ngữ; KHÔNG dùng precache sw.js */
+  var LANG_NAMES = { en: "Tiếng Anh (Anh-Anh)", tc: "Tiếng Anh (Anh-Mỹ)", zh: "Tiếng Trung", tp: "Tiếng Hàn", ko: "Tiếng Hàn" };
+  var BUNDLE_FOR = { en: "en", tc: "en", zh: "zh", tp: "ko", ko: "ko" }; /* TC dùng gói en (target Mỹ), TP dùng gói ko */
+  var LANGS = ["en", "tc", "zh", "tp"];
+
+  /* --- Trạng thái trong --- */
+  var scorer = null, scorerLang = null, modelBytes = null;
+  var scorerGen = 0; /* tăng mỗi lần ensure: lần tải cũ không được ghi đè scorer mới */
+  var runtimePromise = null, runtimeReady = false;
+  var scriptPromises = {};
+  var timings = {};
+  var statusText = "Chưa tải công cụ chấm.";
+  var progressFrac = null; /* 0..1 khi đang tải zip lần đầu, null khi không tải */
+  var loading = false;
+
+  function pct(p) { return (p === undefined || p === null || isNaN(p)) ? "—" : Math.round(100 * p) + "%"; }
+  function dbfs(v) { return (20 * Math.log10(Math.max(1e-9, v))).toFixed(1) + " dBFS"; }
+  function langName(lang) { return LANG_NAMES[lang] || lang; }
+  function setStatus(t) { statusText = t; if (typeof PronScore !== "undefined" && PronScore.onStatus) { try { PronScore.onStatus(t); } catch (e) {} } }
+  function setProgress(f, label) {
+    progressFrac = f;
+    if (typeof PronScore !== "undefined" && PronScore.onProgress) { try { PronScore.onProgress(f, label || ""); } catch (e) {} }
+  }
+  function setLoading(v) {
+    loading = v;
+    if (typeof PronScore !== "undefined" && PronScore.onLoadingChange) { try { PronScore.onLoadingChange(v); } catch (e) {} }
+  }
+  function zipUrl() {
+    try { var q = new URLSearchParams(location.search); if (q.get("pronzipurl")) return q.get("pronzipurl"); } catch (e) {}
+    if (window.PRON_ZIP_URL) return window.PRON_ZIP_URL;
+    return ZIP_URL;
+  }
+  function modelUrlOverride() {
+    /* Chỉ để kiểm thử cục bộ (?pronmodelurl=... trỏ file .onnx trần) — KHÔNG dùng khi chạy thật. */
+    try { var q = new URLSearchParams(location.search); if (q.get("pronmodelurl")) return q.get("pronmodelurl"); } catch (e) {}
+    return window.PRON_MODEL_URL || null;
+  }
+
+  /* --- Nạp script động, mỗi src chỉ nạp 1 lần (mẫu photoLoadScript của web) --- */
+  function loadScriptOnce(src) {
+    if (scriptPromises[src]) return scriptPromises[src];
+    var p = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      var done = false;
+      var to = setTimeout(function () { if (!done) { done = true; reject(new Error("hết giờ tải " + src)); } }, 60000);
+      s.onload = function () { if (!done) { done = true; clearTimeout(to); resolve(); } };
+      s.onerror = function () { if (!done) { done = true; clearTimeout(to); reject(new Error("không tải được " + src)); } };
+      s.src = src; document.head.appendChild(s);
+    });
+    scriptPromises[src] = p;
+    return p;
+  }
+
+  /* --- Khởi động runtime WASM (chỉ 1 lần): đặt window.Module trước rồi mới nạp script --- */
+  function loadRuntime() {
+    if (runtimeReady) return Promise.resolve(true);
+    if (runtimePromise) return runtimePromise;
+    runtimePromise = loadScriptOnce("pronunciada.js").then(function () {
+      if (!window.Module) {
+        window.Module = {
+          locateFile: function (path) { return path; },
+          onRuntimeInitialized: function () { runtimeReady = true; }
+        };
+      } else if (!window.Module.onRuntimeInitialized) {
+        window.Module.onRuntimeInitialized = function () { runtimeReady = true; };
+      }
+      return loadScriptOnce("pronunciada-wasm-main.js");
+    }).then(function () {
+      if (runtimeReady) return true;
+      return new Promise(function (res) {
+        var t0 = Date.now();
+        var iv = setInterval(function () {
+          if (runtimeReady) { clearInterval(iv); res(true); }
+          else if (Date.now() - t0 > 30000) { clearInterval(iv); res(false); }
+        }, 100);
+      });
+    }).then(function (ok) {
+      if (!ok) throw new Error("không khởi động được công cụ chấm (hết giờ chờ)");
+      return true;
+    });
+    return runtimePromise;
+  }
+
+  /* --- Cache IndexedDB cho model.onnx (best-effort) --- */
+  function idbOpen() {
+    return new Promise(function (res, rej) {
+      var req;
+      try { req = indexedDB.open(IDB_NAME, 1); } catch (e) { rej(e); return; }
+      req.onupgradeneeded = function () { req.result.createObjectStore("kv"); };
+      req.onsuccess = function () { res(req.result); };
+      req.onerror = function () { rej(req.error); };
+    });
+  }
+  function idbGet(key) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res, rej) {
+        var t = db.transaction("kv", "readonly").objectStore("kv").get(key);
+        t.onsuccess = function () { res(t.result); };
+        t.onerror = function () { rej(t.error); };
+      }).then(function (v) { try { db.close(); } catch (e) {} return v; });
+    }).catch(function () { return undefined; });
+  }
+  function idbPut(key, value) {
+    return idbOpen().then(function (db) {
+      return new Promise(function (res, rej) {
+        var t = db.transaction("kv", "readwrite").objectStore("kv").put(value, key);
+        t.onsuccess = function () { res(); };
+        t.onerror = function () { rej(t.error); };
+      }).then(function () { try { db.close(); } catch (e) {} });
+    }).catch(function () { /* đầy bộ nhớ / chế độ riêng tư thì bỏ qua */ });
+  }
+  function sha256Hex(bytes) {
+    return crypto.subtle.digest("SHA-256", bytes).then(function (d) {
+      return Array.from(new Uint8Array(d)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    });
+  }
+  function fetchBytes(url) {
+    var t0 = performance.now();
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("không tải được " + url + " (HTTP " + r.status + ")");
+      return r.arrayBuffer().then(function (buf) { return { data: new Uint8Array(buf), ms: Math.round(performance.now() - t0) }; });
+    });
+  }
+  /* Lấy byte mô hình: cache IndexedDB -> tải zip HF + giải nén chỉ lấy model.onnx -> kiểm SHA-256 -> lưu cache. */
+  function loadModelBytes(opts) {
+    var t0 = performance.now();
+    var direct = modelUrlOverride();
+    if (direct) {
+      return fetchBytes(direct).then(function (m) {
+        timings.model_fetch_ms = m.ms; timings.model_source = "modelUrl";
+        return m.data;
+      });
+    }
+    return idbGet(IDB_KEY).then(function (cached) {
+      if (cached && cached.zipSha === ZIP_SHA256 && cached.bytes && cached.bytes.length === MODEL_SIZE) {
+        timings.model_fetch_ms = Math.round(performance.now() - t0);
+        timings.model_source = "indexeddb";
+        return cached.bytes;
+      }
+      return loadScriptOnce("fflate.min.js").then(function () {
+        setStatus("Đang tải mô hình chấm (93 MB, lần đầu)…");
+        setProgress(0, "Đang tải mô hình chấm…");
+        return fetch(zipUrl());
+      }).then(function (r) {
+        if (!r.ok) throw new Error("không tải được gói mô hình (HTTP " + r.status + ")");
+        var total = +r.headers.get("content-length") || 93220293;
+        var reader = r.body.getReader();
+        var chunks = [], received = 0;
+        var pump = function () {
+          return reader.read().then(function (x) {
+            if (x.done) return null;
+            chunks.push(x.value); received += x.value.length;
+            setProgress(received / total, "Đang tải mô hình chấm: " + (received / 1048576).toFixed(1) + " / " + (total / 1048576).toFixed(0) + " MB…");
+            setStatus("Đang tải mô hình chấm: " + (received / 1048576).toFixed(1) + " / " + (total / 1048576).toFixed(0) + " MB…");
+            return pump();
+          });
+        };
+        return pump().then(function () {
+          var zip = new Uint8Array(received), off = 0;
+          for (var i = 0; i < chunks.length; i++) { zip.set(chunks[i], off); off += chunks[i].length; }
+          timings.model_zip_fetch_ms = Math.round(performance.now() - t0);
+          var t1 = performance.now();
+          return new Promise(function (res, rej) {
+            window.fflate.unzip(zip, { filter: function (f) { return f.name === MODEL_ZIP_PATH; } }, function (err, o) { err ? rej(err) : res(o); });
+          }).then(function (out) {
+            var mb = out[MODEL_ZIP_PATH];
+            if (!mb || mb.length !== MODEL_SIZE) throw new Error("giải nén mô hình thất bại (sai kích thước)");
+            timings.model_extract_ms = Math.round(performance.now() - t1);
+            return sha256Hex(mb).then(function (hex) {
+              if (hex !== MODEL_SHA256) throw new Error("mô hình tải về không khớp SHA-256");
+              return idbPut(IDB_KEY, { zipSha: ZIP_SHA256, bytes: mb }).then(function () {
+                timings.model_fetch_ms = Math.round(performance.now() - t0);
+                timings.model_source = "zip";
+                setProgress(1, "Đã tải xong mô hình chấm.");
+                return mb;
+              });
+            });
+          });
+        });
+      });
+    });
+  }
+  /* Gói ngôn ngữ .bin: Cache API riêng (tên cache có version), lỗi thì tải thẳng. */
+  function loadBundleBytes(lang) {
+    var bundle = BUNDLE_FOR[lang] || lang;
+    var url = "models/pronunciada-" + bundle + ".bin";
+    if (typeof caches === "undefined") return fetchBytes(url).then(function (b) { return b.data; });
+    return caches.open(CACHE_NAME).then(function (cache) {
+      return cache.match(url).then(function (hit) {
+        if (hit) { timings["bundle_source_" + lang] = "cache"; return hit.arrayBuffer(); }
+        return fetch(url).then(function (r) {
+          if (!r.ok) throw new Error("không tải được " + url + " (HTTP " + r.status + ")");
+          cache.put(url, r.clone()).catch(function () {});
+          timings["bundle_source_" + lang] = "fetch";
+          return r.arrayBuffer();
+        });
+      }).then(function (buf) { return new Uint8Array(buf); });
+    }).catch(function () { return fetchBytes(url).then(function (b) { return b.data; }); });
+  }
+
+  /* --- ensure(lang, opts): tải lười khi gọi lần đầu; chặn đua bằng scorerGen --- */
+  function ensure(lang, opts) {
+    opts = opts || {};
+    if (LANGS.indexOf(lang) < 0 && BUNDLE_FOR[lang] === undefined) return Promise.reject(new Error("ngôn ngữ chưa hỗ trợ: " + lang));
+    var gen = ++scorerGen; /* lần gọi này là mới nhất; lần cũ hơn phải bỏ */
+    if (scorer && scorerLang === lang) return Promise.resolve(true);
+    setLoading(true);
+    setStatus("Đang tải công cụ chấm (" + langName(lang) + ")…");
+    setProgress(null, "");
+    return loadRuntime().then(function () {
+      if (gen !== scorerGen) return false;
+      if (!modelBytes) return loadModelBytes(opts);
+      return modelBytes;
+    }).then(function (mb) {
+      if (gen !== scorerGen) return false;
+      if (mb) modelBytes = mb;
+      return loadBundleBytes(lang);
+    }).then(function (bundleBytes) {
+      if (gen !== scorerGen) return false;
+      var t0 = performance.now();
+      if (scorer) { try { scorer.free(); } catch (e) {} scorer = null; }
+      scorer = window.createPronunciationScorer(window.Module, modelBytes, bundleBytes);
+      scorerLang = lang;
+      timings["create_ms_" + lang] = Math.round(performance.now() - t0);
+      setLoading(false);
+      setProgress(null, "");
+      setStatus("Sẵn sàng. Chọn câu rồi bấm Ghi âm và đọc to, rõ.");
+      return true;
+    }).catch(function (e) {
+      if (gen !== scorerGen) return false;
+      setLoading(false);
+      setProgress(null, "");
+      setStatus("Lỗi tải mô hình: " + (e && e.message ? e.message : e));
+      throw e;
+    });
+  }
+  /* Trước khi chấm: scorer phải khớp đúng ngôn ngữ đang chọn; nếu không thì tải lại đúng gói rồi mới chấm. */
+  function ensureCurrent(lang, opts) {
+    if (scorer && scorerLang === lang) return Promise.resolve(true);
+    return ensure(lang, opts);
+  }
+
+  /* --- Âm thanh: giải mã -> mono 16 kHz (như trang thử) --- */
+  function decode16k(arrayBuffer) {
+    var ctx = new AudioContext();
+    return ctx.decodeAudioData(arrayBuffer).then(function (audio) {
+      try { ctx.close(); } catch (e) {}
+      var off = new OfflineAudioContext(1, Math.ceil(audio.duration * 16000), 16000);
+      var src = off.createBufferSource(); src.buffer = audio; src.connect(off.destination); src.start();
+      return off.startRendering();
+    }).then(function (rendered) { return rendered.getChannelData(0).slice(); });
+  }
+  /* Chẩn đoán mức thu: đỉnh / RMS / tỉ lệ mẫu bị cắt đỉnh. */
+  function diagnose(samples) {
+    var peak = 0, sumSq = 0, clipped = 0, i, v;
+    for (i = 0; i < samples.length; i++) {
+      v = Math.abs(samples[i]);
+      if (v > peak) peak = v;
+      sumSq += samples[i] * samples[i];
+      if (v >= 0.999) clipped++;
+    }
+    var rms = Math.sqrt(sumSq / Math.max(1, samples.length));
+    var d = {
+      peak_dbfs: +dbfs(peak).replace(" dBFS", ""),
+      rms_dbfs: +(20 * Math.log10(Math.max(1e-9, rms))).toFixed(1),
+      clipped_share: +(clipped / Math.max(1, samples.length)).toFixed(4),
+      duration_s: +(samples.length / 16000).toFixed(2)
+    };
+    d.warnings = [];
+    if (d.peak_dbfs < -30) d.warnings.push("Nói nhỏ quá (đỉnh " + d.peak_dbfs + " dBFS) — đọc to hơn rồi chấm lại.");
+    if (d.rms_dbfs < -40) d.warnings.push("Tiếng thu vào rất nhỏ — kiểm tra mic / đọc gần mic hơn.");
+    if (d.clipped_share > 0.01 || d.peak_dbfs >= -1) d.warnings.push("Âm bị vỡ (cắt đỉnh " + (d.clipped_share * 100).toFixed(1) + "%) — đọc nhỏ lại / lùi xa mic một chút.");
+    d.retry_recommended = d.warnings.length > 0;
+    return d;
+  }
+
+  /* --- Ghi âm: đồng hồ mức sống trượt 1 giây + "đang nghe…" 1 giây đầu + "to nhất từ đầu buổi ghi" --- */
+  function meterLabel(winMax, spanMs) {
+    if (winMax >= 0.98) return "quá to, sắp vỡ tiếng";
+    if (winMax < 0.03 && spanMs >= 900) return "quá nhỏ, đọc to hơn";
+    if (winMax < 0.03) return "đang nghe…";
+    return "ổn";
+  }
+  function recordMic(opts) {
+    opts = opts || {};
+    var onLevel = opts.onLevel || null;
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (stream) {
+      var track = stream.getAudioTracks()[0];
+      var settings = (track && track.getSettings) ? track.getSettings() : {};
+      var ctx = new AudioContext();
+      var src = ctx.createMediaStreamSource(stream);
+      var analyser = ctx.createAnalyser(); analyser.fftSize = 512;
+      src.connect(analyser);
+      var buf = new Uint8Array(analyser.fftSize);
+      var meterMax = 0, meterWindow = [];
+      var meterTimer = setInterval(function () {
+        analyser.getByteTimeDomainData(buf);
+        var peak = 0, i, v;
+        for (i = 0; i < buf.length; i++) { v = Math.abs(buf[i] - 128) / 128; if (v > peak) peak = v; }
+        if (peak > meterMax) meterMax = peak;
+        var now = performance.now();
+        meterWindow.push({ t: now, peak: peak });
+        while (meterWindow.length && now - meterWindow[0].t > 1000) meterWindow.shift();
+        var winMax = 0;
+        for (i = 0; i < meterWindow.length; i++) if (meterWindow[i].peak > winMax) winMax = meterWindow[i].peak;
+        var spanMs = meterWindow.length ? now - meterWindow[0].t : 0;
+        if (onLevel) {
+          try {
+            onLevel({
+              pct: Math.min(100, Math.round(winMax * 100)),
+              peakDb: winMax > 0 ? +dbfs(winMax).replace(" dBFS", "") : null,
+              label: meterLabel(winMax, spanMs),
+              hot: winMax >= 0.98,
+              meterMaxDb: meterMax > 0 ? +dbfs(meterMax).replace(" dBFS", "") : null,
+              stopped: false
+            });
+          } catch (e) {}
+        }
+      }, 100);
+      var chunks = [];
+      var rec = new MediaRecorder(stream);
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      var stopped = false;
+      var recObj = {
+        stream: stream,
+        settings: settings,
+        stop: function () {
+          if (stopped) return recObj._done;
+          stopped = true;
+          recObj._done = new Promise(function (resolve, reject) {
+            rec.onstop = function () {
+              clearInterval(meterTimer);
+              stream.getTracks().forEach(function (t) { t.stop(); });
+              try { ctx.close(); } catch (e) {}
+              if (onLevel) { try { onLevel({ pct: 0, peakDb: null, label: "Đã dừng ghi.", hot: false, meterMaxDb: meterMax > 0 ? +dbfs(meterMax).replace(" dBFS", "") : null, stopped: true }); } catch (e) {} }
+              new Blob(chunks).arrayBuffer().then(function (ab) { return decode16k(ab); }).then(function (samples) {
+                var diag = diagnose(samples);
+                resolve({ samples: samples, diag: diag, durationS: diag.duration_s, meterMaxDb: meterMax > 0 ? +dbfs(meterMax).replace(" dBFS", "") : null });
+              }).catch(reject);
+            };
+            try { rec.stop(); } catch (e) { reject(e); }
+          });
+          return recObj._done;
+        }
+      };
+      rec.start();
+      return recObj;
+    }).catch(function (e) {
+      throw new Error("Không mở được mic: " + (e && e.message ? e.message : e) + " — kiểm tra quyền mic của trình duyệt.");
+    });
+  }
+
+  /* --- Chấm: đường đi duy nhất qua scorer (scorer.score(samples, 16000, targetJson, 0.5)) --- */
+  function scoreSamples(samples16k, target) {
+    if (!scorer) throw new Error("Chưa tải xong công cụ chấm — gọi PronScore.ensure(lang) trước.");
+    var targetJson = (typeof target === "string") ? target : JSON.stringify(target);
+    var t0 = performance.now();
+    var result = scorer.score(samples16k, 16000, targetJson, 0.5);
+    result._score_ms = Math.round(performance.now() - t0);
+    if (result.error) throw new Error(result.error);
+    return result;
+  }
+  /* Kiểm đạt theo quy tắc v3 (CALIBRATION_V3.md §8, 11/12/2026) — cổng RIÊNG
+     THEO NGÔN NGỮ: EN (en/tc) từ < 0,30 / âm < 0,50; ZH/KO từ < 0,20 / âm < 0,20;
+     total < 0,70 chung; tone ZH chặn < 0,03 (v2-final giữ nguyên).
+     { passed, reasons[], toneHints[] }. reasons tối đa 2, lấy nặng nhất;
+     toneHints chỉ gợi ý thanh điệu ZH (0,03 ≤ tone_prob < 0,05), không làm trượt.
+     opts.noToneGate=true tắt cả cổng chặn lẫn gợi ý thanh điệu (2 khóa sandhi
+     yi:3/bu:3 — target và ghi chú "đọc" của web lệch nhau, xem PRON_NO_TONE_HINT_KEYS). */
+  function checkPass(result, lang, opts) {
+    lang = lang || scorerLang || "en";
+    var gates = gatesFor(lang);
+    var noToneGate = !!(opts && opts.noToneGate);
+    var reasons = [], toneHints = [];
+    var total = result.scores ? result.scores.total : result.prob;
+    if (!(total >= GATE_TOTAL)) reasons.push("điểm tổng " + pct(total) + " (cần ≥ " + Math.round(GATE_TOTAL * 100) + "%)");
+    var worstWord = null, worstPhone = null, worstTone = null, wi, pi, w, p, s;
+    var words = result.words || [];
+    for (wi = 0; wi < words.length; wi++) {
+      w = words[wi];
+      if (w.prob < gates.WORD_PROB && (!worstWord || w.prob < worstWord.prob)) worstWord = w;
+      var phones = w.phones || [];
+      for (pi = 0; pi < phones.length; pi++) {
+        p = phones[pi];
+        if (p.prob < gates.PHONE_PROB && (!worstPhone || p.prob < worstPhone.prob)) worstPhone = { ipa: p.ipa, prob: p.prob, word: w.text };
+      }
+      if (!noToneGate && lang === "zh" && w.syllables) {
+        for (pi = 0; pi < w.syllables.length; pi++) {
+          s = w.syllables[pi];
+          if (s.tone_prob === null || s.tone_prob === undefined || s.tone_heard === s.tone_expected) continue;
+          if (s.tone_prob < GATE_TONE_FAIL) {
+            if (!worstTone || s.tone_prob < worstTone.prob) worstTone = { text: s.text || w.text, expected: s.tone_expected, prob: s.tone_prob };
+          } else if (s.tone_prob < GATE_TONE_HINT) {
+            toneHints.push((s.text || w.text) + ": cần thanh " + s.tone_expected + " (nghe chưa rõ " + pct(s.tone_prob) + ")");
+          }
+        }
+      }
+    }
+    if (worstWord) reasons.push("từ “" + worstWord.text + "” chưa đúng (" + pct(worstWord.prob) + ")");
+    if (worstPhone) reasons.push("âm /" + worstPhone.ipa + "/ trong “" + worstPhone.word + "” chưa đúng (" + pct(worstPhone.prob) + ")");
+    if (worstTone) reasons.push("thanh điệu “" + worstTone.text + "” chưa đúng (cần thanh " + worstTone.expected + ", nghe chưa rõ " + pct(worstTone.prob) + ")");
+    return { passed: reasons.length === 0, reasons: reasons.slice(0, 2), toneHints: toneHints };
+  }
+  function passProvisional(result, lang) { return checkPass(result, lang).passed; }
+
+  /* --- Hiển thị kết quả: tô màu từng âm vị + điểm từng từ/tổng + thanh điệu ZH + cờ KO --- */
+  var cssInjected = false;
+  function injectCss() {
+    if (cssInjected) return;
+    cssInjected = true;
+    var st = document.createElement("style");
+    st.id = "pronScoreStyle";
+    st.textContent = ".pron-phone{display:inline-block;padding:.1rem .45rem;margin:.1rem;border-radius:6px;font-family:ui-monospace,monospace;cursor:pointer}"
+      + ".pron-good{background:#c8e6c9}.pron-mid{background:#fff9c4}.pron-bad{background:#ffcdd2}"
+      + ".pron-flag{background:#e1bee7;border-radius:4px;padding:0 .3rem;font-size:.85rem}"
+      + ".pron-tone-bad{color:#b00020;font-weight:700}.pron-ok{color:#2e7d32;font-weight:600}.pron-warn{color:#b00020;font-weight:600}";
+    document.head.appendChild(st);
+  }
+  function phoneClass(p) { return p < 0.5 ? "pron-bad" : (p < 0.8 ? "pron-mid" : "pron-good"); }
+  function renderPhonemeResult(el, result, opts) {
+    opts = opts || {};
+    var lang = opts.lang || scorerLang || "en";
+    var target = opts.target || null;
+    var diag = opts.diag || null;
+    var check = checkPass(result, lang, opts);
+    injectCss();
+    var total = result.scores ? result.scores.total : result.prob;
+    var html = "<p>Điểm tổng câu: <b>" + pct(total) + "</b>"
+      + " &nbsp;·&nbsp; độ chính xác: " + pct(result.scores && result.scores.accuracy)
+      + " &nbsp;·&nbsp; trôi chảy: " + pct(result.scores && result.scores.fluency)
+      + " &nbsp;·&nbsp; chấm trong " + (result._score_ms || 0) + " ms</p>";
+    if (check.passed) {
+      html += "<p class=\"pron-ok\">✔ Đạt: nghe hiểu được — các từ đều đúng, không có âm sai rõ.</p>";
+      if (check.toneHints.length) html += "<p class=\"pron-warn\">⚠️ Thanh điệu có thể chưa đúng: " + esc(check.toneHints.join(" · ")) + " — nghe lại mẫu rồi đọc lại câu này. Chỉ là gợi ý, không tính trượt.</p>";
+    } else {
+      html += "<p class=\"pron-warn\">Chưa đạt: " + esc(check.reasons.join(" · ")) + " — đọc lại thoải mái, không bị trừ gì.</p>";
+    }
+    if (diag) {
+      html += "<p>Mức thu: đỉnh " + diag.peak_dbfs + " dBFS · RMS " + diag.rms_dbfs + " dBFS · cắt đỉnh " + (diag.clipped_share * 100).toFixed(1) + "%"
+        + (diag.warnings.length ? "<br><span class=\"pron-warn\">" + esc(diag.warnings.join("<br>")) + "</span>" : " <span class=\"pron-ok\">— mức thu ổn.</span>") + "</p>";
+    }
+    html += "<table><tr><th>Từ / âm tiết</th><th>Điểm</th><th>Từng âm (điểm)</th></tr>";
+    var words = result.words || [];
+    for (var wi = 0; wi < words.length; wi++) {
+      var w = words[wi];
+      var targetWord = (target && target.words) ? target.words[wi] : null;
+      var extra = "";
+      if (lang === "zh" && w.syllables) {
+        var tones = [];
+        for (var si = 0; si < w.syllables.length; si++) {
+          var s = w.syllables[si];
+          if (s.tone_expected === null || s.tone_expected === undefined) continue;
+          var toneFlag = " ✓";
+          if (s.tone_heard !== s.tone_expected) {
+            if (s.tone_prob !== null && s.tone_prob !== undefined && s.tone_prob < GATE_TONE_FAIL) toneFlag = " ✖"; /* < 0,03: chặn (trượt) */
+            else if (s.tone_prob !== null && s.tone_prob !== undefined && s.tone_prob < GATE_TONE_HINT) toneFlag = " ⚠️"; /* 0,03–0,05: chỉ cảnh báo */
+            else toneFlag = ""; /* ≥ 0,05: nghe khác thanh cần nhưng đủ rõ — không gắn cờ (tone_heard vốn không chắc, CALIBRATION.md §3) */
+          }
+          tones.push((s.text || "?") + ": cần thanh " + s.tone_expected + ", nghe thanh " + s.tone_heard + " (" + pct(s.tone_prob) + ")" + toneFlag);
+        }
+        if (tones.length) extra = "<br><span class=\"" + (tones.join(" ").indexOf("⚠️") >= 0 || tones.join(" ").indexOf("✖") >= 0 ? "pron-tone-bad" : "") + "\">Thanh điệu: " + esc(tones.join(" · ")) + "</span>";
+      }
+      if ((lang === "ko" || lang === "tp") && targetWord) {
+        var flags = [];
+        (targetWord.syllables || []).forEach(function (sy) {
+          (sy.phones || []).forEach(function (ph) {
+            if (ph.ipa && ph.ipa.indexOf("ʰ") >= 0) flags.push(ph.ipa + " bật hơi");
+            if (ph.tense === true) flags.push(ph.ipa + " căng");
+          });
+        });
+        if (flags.length) {
+          var uniq = [];
+          flags.forEach(function (f) { if (uniq.indexOf(f) < 0) uniq.push(f); });
+          extra = "<br><span class=\"pron-flag\">" + esc(uniq.join(" · ")) + "</span>";
+        }
+      }
+      var phonesHtml = (w.phones || []).map(function (p) {
+        return "<span class=\"pron-phone " + phoneClass(p.prob) + "\" data-word=\"" + esc(w.text) + "\" data-ipa=\"" + esc(p.ipa) + "\" title=\"Bấm để nghe mẫu\">" + esc(p.ipa) + " " + pct(p.prob) + "</span>";
+      }).join(" ");
+      html += "<tr><td><b>" + esc(w.text) + "</b>" + (w.omitted ? " <span class=\"pron-warn\">(bỏ sót)</span>" : "") + extra + "</td>"
+        + "<td>" + pct(w.prob) + "</td><td>" + phonesHtml + "</td></tr>";
+    }
+    html += "</table>";
+    html += "<p style=\"font-size:.9rem;color:#555\">Xanh ≥ 80% · vàng 50–79% · đỏ &lt; 50%. Bấm vào từng âm để nghe mẫu — điểm từng âm mới là thứ để sửa, không phải điểm tổng.</p>";
+    el.innerHTML = html;
+    /* Bấm vào âm sai (hay bất kỳ âm nào) -> nghe mẫu bằng speak() có sẵn của web + mở video khẩu hình nếu wiring nối callback. */
+    var spans = el.querySelectorAll(".pron-phone");
+    for (var i = 0; i < spans.length; i++) {
+      spans[i].onclick = function () {
+        var word = this.getAttribute("data-word"), sym = this.getAttribute("data-ipa");
+        try { if (typeof speakAuto === "function") speakAuto(word, 0.8); } catch (e) {}
+        if (opts.onOpenMouthVideo) { try { opts.onOpenMouthVideo(sym); } catch (e) {} }
+      };
+    }
+    return check;
+  }
+
+  /* --- Target: nạp lười pronunciada-targets.js khi cần (file do agent khác sinh) --- */
+  function loadTargets() {
+    if (window.PRON_TARGETS) return Promise.resolve(window.PRON_TARGETS);
+    return loadScriptOnce("pronunciada-targets.js").then(function () {
+      if (!window.PRON_TARGETS) throw new Error("chưa có window.PRON_TARGETS sau khi nạp pronunciada-targets.js");
+      return window.PRON_TARGETS;
+    });
+  }
+  function targetFor(lang, idx) {
+    var all = window.PRON_TARGETS || null;
+    if (!all) return null;
+    var list = all[lang] || null;
+    if (!list || !list[idx]) return null;
+    return list[idx];
+  }
+
+  /* --- API công khai --- */
+  var PronScore = {
+    version: "v292",
+    ensure: ensure,
+    ensureCurrent: ensureCurrent,
+    recordMic: recordMic,
+    decode16k: decode16k,
+    diagnose: diagnose,
+    scoreSamples: scoreSamples,
+    checkPass: checkPass,
+    passProvisional: passProvisional,
+    renderPhonemeResult: renderPhonemeResult,
+    loadTargets: loadTargets,
+    targetFor: targetFor,
+    langName: langName,
+    GATES: { en: GATES_BY_LANG.en, zh: GATES_BY_LANG.zh, ko: GATES_BY_LANG.ko, TOTAL: GATE_TOTAL, TONE_FAIL: GATE_TONE_FAIL, TONE_HINT: GATE_TONE_HINT }, /* v3 11/12/2026: cổng WORD/PHONE riêng theo ngôn ngữ (en/tc: 0,30/0,50; zh/ko: 0,20/0,20) */
+    ZIP_URL: ZIP_URL, ZIP_SHA256: ZIP_SHA256, MODEL_SHA256: MODEL_SHA256, MODEL_SIZE: MODEL_SIZE,
+    CACHE_NAME: CACHE_NAME, IDB_KEY: IDB_KEY,
+    timings: timings,
+    onStatus: null, onProgress: null, onLoadingChange: null,
+    get status() { return statusText; },
+    get progress() { return progressFrac; },
+    get loading() { return loading; },
+    get scorerLang() { return scorerLang; },
+    get ready() { return !!scorer; }
+  };
+  window.PronScore = PronScore;
+})();
+
+/* v292 WIRING — Nối PronScore (chấm từng âm vị, chạy ngay trong trình duyệt)
+   vào điểm kiểm đọc to của web. Thay tầng chấm SR nhị phân (nghe ra/không)
+   bằng chấm từng âm vị ở: bài âm 6 bước EN/TC (pronP3Wire mục chính +
+   pronT1Wire mục thêm), bài âm ZH/TP (renderTrackPron, cùng 2 hàm đó),
+   chẩn đoán phát âm (renderPronDiag), biến điệu ZH pha 2 (renderZhSandhi).
+   KHÔNG chạm: entry Nói 4 kỹ năng (giữ SR), khối chấm thanh điệu YIN,
+   nút "Bỏ qua âm này" (bỏ cả âm), mốc 80%, luật SRS, XP/budget bước pron1.
+   Đạt mới ghi vào kho speak/done (như đường SR cũ về mặt hiệu ứng: +1 XP/âm
+   tối đa 10 qua pronT1MarkDoneTrack + finishStep khi đủ 44 âm); trượt KHÔNG
+   động kho (không gỡ lần đạt trước — khác đường SR cũ ở điểm này, theo brief);
+   bỏ qua ở điểm kiểm chỉ chuyển bước, không ghi ✓/XP/mở khóa (hành vi Next v290).
+   Không cổng VIP. Không ghi lỗi đọc chưa đạt vào Sổ lỗi sai (đường SR cũ cũng
+   không ghi — đã kiểm bằng code). Fallback: module/mic lỗi -> hiện rõ lý do +
+   cho dùng lại đường SR cũ, không kẹt bài. */
+var PRON_NO_TONE_HINT_KEYS = { "zh:sandhi:yi:3": true, "zh:sandhi:bu:3": true }; /* v292: target và ghi chú "đọc" của web lệch nhau ở 2 khóa này — tắt gợi ý + cổng chặn thanh điệu, KHÔNG sửa nội dung web (ghi sổ kiểm nội dung đợt sau) */
+var PRON_MAX_REC_MS = 30000; /* tự dừng ghi sau 30 s đề phòng quên bấm Dừng */
+var __pronBusy = false; /* chỉ 1 lượt chấm chạy tại 1 thời điểm (tránh 2 mic chồng nhau) */
+
+/* Ngôn ngữ chấm thật cho 1 lượt đọc: ZH/TP theo track truyền vào; EN/TC theo
+   cờ TC của bài (pronUseTc) — T5 dùng chung bản đồ EN nên ra "en". */
+function pronScoreLang(l, tr) {
+  if (tr === "zh" || tr === "tp") return tr;
+  try { if (typeof pronUseTc === "function" && pronUseTc(l)) return "tc"; } catch (e) {}
+  return "en";
+}
+/* Key tra target trong window.PRON_TARGETS (map phẳng theo key, KHÔNG dùng
+   PronScore.targetFor — hàm đó đọc dạng all[lang][idx], không khớp file thật).
+   kind: word/phr/sen/tone/exw/exp/exs/diag/sandhi. TC đổi sym sang ký hiệu Mỹ. */
+function pronTargetKey(lang, kind, sym, idx) {
+  if (kind === "diag") return lang + ":diag:" + idx;
+  if (kind === "sandhi") return "zh:sandhi:" + sym + ":" + idx; /* sym = "33"/"bu"/"yi" */
+  var lk = sym;
+  if (lang === "tc") { try { lk = tcSym(sym); } catch (e) {} }
+  var key = lang + ":" + kind + ":" + lk;
+  if (idx !== undefined && idx !== null) key += ":" + idx;
+  return key;
+}
+function pronTargetFor(key) {
+  try { var all = window.PRON_TARGETS || null; return all ? (all[key] || null) : null; } catch (e) { return null; }
+}
+/* Tắt gợi ý + cổng chặn thanh điệu: null các trường tone trong bản sao kết quả
+   trước khi render (renderPhonemeResult bỏ qua âm tiết có tone_expected null);
+   đồng thời đặt opts.noToneGate để checkPass cũng bỏ qua tone ở 2 khóa này. */
+function pronStripTone(result) {
+  var c;
+  try { c = JSON.parse(JSON.stringify(result)); } catch (e) { return result; }
+  (c.words || []).forEach(function (w) {
+    (w.syllables || []).forEach(function (s) { s.tone_expected = null; s.tone_heard = null; s.tone_prob = null; });
+  });
+  return c;
+}
+function pronScoreRender(el, result, opts) {
+  opts = opts || {};
+  var res = result;
+  if (opts.key && PRON_NO_TONE_HINT_KEYS[opts.key]) { res = pronStripTone(result); opts.noToneGate = true; } /* v292: 2 khóa sandhi này tắt cả gợi ý lẫn cổng chặn thanh điệu — học viên đọc theo ghi chú của web thì không được trượt vì tone */
+  return PronScore.renderPhonemeResult(el, res, opts);
+}
+/* Target 1 từ cho lượt 2 của phiên P3: lấy đúng mục từ trong target đầy đủ
+   (không sửa tay phone — alts/tense của phone ảnh hưởng trực tiếp tới điểm). */
+function pronSingleWordTarget(fullTarget, wordText) {
+  if (!fullTarget || !fullTarget.words) return null;
+  var norm = function (s) { return String(s || "").normalize("NFC").toLowerCase().replace(/[.!?,;:'"。、，；：？！·…\s]+/g, ""); };
+  var want = norm(wordText);
+  for (var i = 0; i < fullTarget.words.length; i++) {
+    if (norm(fullTarget.words[i].text) === want) {
+      return { format: fullTarget.format, lang: fullTarget.lang, version: fullTarget.version, text: fullTarget.words[i].text, warnings: [], words: [fullTarget.words[i]] };
+    }
+  }
+  return null;
+}
+/* Từ yếu nhất để sửa ở lượt 2: từ đầu tiên (theo thứ tự đọc) có word prob
+   < 0,50 hoặc có âm prob < 0,50; nếu không có thì từ prob thấp nhất. */
+function pronFirstErrWord(result, expected, track) {
+  var words = (result && result.words) || [];
+  var worst = null;
+  for (var i = 0; i < words.length; i++) {
+    var w = words[i];
+    var badPhone = false;
+    (w.phones || []).forEach(function (p) { if (p.prob < 0.5) badPhone = true; });
+    if (w.prob < 0.5 || badPhone) return { word: w.text, idx: i, heard: "" };
+    if (!worst || w.prob < worst.prob) worst = { word: w.text, idx: i, prob: w.prob, heard: "" };
+  }
+  if (worst) return worst;
+  var toks = (track === "zh") ? String(expected || "").replace(/\s+/g, "").split("") : String(expected || "").split(/\s+/).filter(Boolean);
+  return { word: toks[0] || expected || "", idx: 0, heard: "" };
+}
+/* Phiên P3 với điểm PronScore — cùng ngữ nghĩa p3AfterRead, chỉ khác nguồn
+   "nghe được": không còn transcript SR, lỗi lấy từ điểm từng từ/âm. */
+function pronP3AfterScore(p, check, result, expected, track, isWord) {
+  var why = (check.reasons || []).join(" · ");
+  if (p.pass === 1) {
+    if (check.passed) { p.pass = 3; p.noErr = true; p.msg = "✔ Đạt! Không thấy lỗi nào — lượt 3: đọc lại " + (isWord ? "cả từ" : "cả câu") + " ở tốc độ bình thường."; return "pass3"; }
+    p.err = pronFirstErrWord(result, expected, track);
+    p.pass = 2; p.msg = "Chưa đạt: " + why + " Lượt 2 chỉ sửa 1 lỗi: “" + p.err.word + "”.";
+    return "pass2";
+  }
+  if (p.pass === 2) {
+    if (check.passed) { p.pass = 3; p.msg = "✔ Đúng từ “" + p.err.word + "” rồi — lượt 3: đọc lại " + (isWord ? "cả từ" : "cả câu") + " ở tốc độ bình thường."; return "pass3"; }
+    p.msg = "Chưa đạt từ “" + p.err.word + "”: " + why + " — nghe mẫu rồi đọc lại đúng từ này.";
+    return "stay2";
+  }
+  if (check.passed) { p.done = true; p.msg = "✔ Đạt! Đọc lại đúng ở tốc độ bình thường."; return "done"; }
+  p.msg = "Chưa đạt: " + why + " — đọc lại " + (isWord ? "cả từ" : "cả câu") + " ở tốc độ bình thường.";
+  return "stay3";
+}
+/* --- Video khẩu hình khi bấm vào âm trong bảng kết quả --- */
+function pronLessonEntry(lang, sym) {
+  try {
+    if (lang === "zh") return zhPronEntry(sym);
+    if (lang === "tp") return tpPronEntry(sym);
+    return phEntry(sym);
+  } catch (e) { return null; }
+}
+/* Tra video theo IPA của âm vừa bấm: EN/TC tra bảng RB_PH (chuẩn hóa ː→:,
+   TC đổi Mỹ→Anh); ZH tra thanh mẫu (bỏ ʰ); TP không tra được IPA→jamo. */
+function pronVideoEntry(lang, phoneIpa) {
+  var want = String(phoneIpa || "");
+  if (lang === "en" || lang === "tc") {
+    try {
+      var all = RB_PH1.concat(RB_PH2);
+      var norm = function (s) { return String(s || "").replace(/ː/g, ":"); };
+      for (var i = 0; i < all.length; i++) if (norm(all[i].s) === norm(want)) return { entry: all[i], sym: all[i].s };
+      if (lang === "tc" && typeof tcEnKey === "function") {
+        var enKey = tcEnKey(want);
+        for (var j = 0; j < all.length; j++) if (norm(all[j].s) === norm(enKey)) return { entry: all[j], sym: all[j].s };
+      }
+    } catch (e) {}
+    return null;
+  }
+  if (lang === "zh") {
+    try {
+      var e1 = zhPronEntry(want); if (e1) return { entry: e1, sym: e1.sym };
+      var bare = want.replace(/ʰ/g, "");
+      if (bare !== want) { var e2 = zhPronEntry(bare); if (e2) return { entry: e2, sym: e2.sym }; }
+    } catch (e) {}
+    return null;
+  }
+  return null;
+}
+function pronMouthVideoHTML(lang, entry, sym) {
+  if (!entry || !entry.vid) return "";
+  if (lang === "zh" || lang === "tp") {
+    try { return trackPhVideoHTML(entry, sym, lang === "zh"); } catch (e) { return ""; }
+  }
+  var segUrl = "https://www.youtube-nocookie.com/embed/" + entry.vid + "?rel=0";
+  var cap = "Video này chỉ dạy đúng âm /" + sym + "/ — " + (entry.vch || "video dạy phát âm") + " dạy bằng tiếng Việt, thấy rõ miệng. Xem rồi nghe từ ví dụ bên dưới.";
+  return '<iframe src="' + segUrl + '" allowfullscreen></iframe><p class="mut">' + esc(cap) + '</p>';
+}
+/* Callback cho renderPhonemeResult (module đã nghe mẫu bằng speakAuto trước
+   khi gọi): mở video của âm vừa bấm nếu tra được; nếu không thì mở video của
+   âm đang học kèm chú thích rõ; không có video nào thì chỉ ghi rõ. */
+function pronMouthVideoOpener(lang, lessonSym, lessonEntry, slotEl) {
+  return function (phoneIpa) {
+    if (!slotEl) return;
+    var found = pronVideoEntry(lang, phoneIpa);
+    if (found) {
+      slotEl.innerHTML = '<p><b>🎥 Khẩu hình âm /' + esc(found.sym) + '/:</b></p>' + pronMouthVideoHTML(lang, found.entry, found.sym);
+      return;
+    }
+    if (lessonEntry && lessonEntry.vid) {
+      slotEl.innerHTML = '<p><b>🎥 Khẩu hình âm /' + esc(lessonSym) + '/ (âm đang học):</b></p><p class="mut">Âm /' + esc(phoneIpa) + '/ chưa có video khẩu hình riêng — xem video âm đang học rồi nghe mẫu lại.</p>' + pronMouthVideoHTML(lang, lessonEntry, lessonSym);
+      return;
+    }
+    slotEl.innerHTML = '<p class="mut">Âm /' + esc(phoneIpa) + '/ chưa có video khẩu hình riêng — bấm vào âm để nghe mẫu rồi đọc theo.</p>';
+  };
+}
+/* Đồng hồ mức thu: thanh mức + nhãn sống (đang nghe… / ổn / quá nhỏ / quá to). */
+function pronMeterShow(el, lv) {
+  if (!el) return;
+  try {
+    var pct = lv.pct || 0;
+    el.innerHTML = '<div style="height:8px;background:#eee;border-radius:4px;margin:6px 0 2px"><div style="width:' + pct + '%;height:8px;background:#B45309;border-radius:4px"></div></div>'
+      + '<p class="mut">Mức thu: ' + esc(lv.label || "") + ' (' + pct + '%)' + ((lv.meterMaxDb !== null && lv.meterMaxDb !== undefined) ? ' · to nhất từ đầu buổi: ' + lv.meterMaxDb + ' dBFS' : '') + '</p>';
+  } catch (e) {}
+}
+/* Hộp fallback khi không dùng được công cụ chấm mới: hiện rõ lý do + cho dùng
+   lại đường SR cũ (không kẹt bài, không mất tiến độ) hoặc thử lại. */
+function pronShowFallback(cfg, reason) {
+  var el = cfg.resEl;
+  if (cfg.onFail) { try { cfg.onFail(); } catch (e) {} }
+  if (!el) return;
+  var hasSr = false;
+  try { hasSr = !!(window.SpeechRecognition || window.webkitSpeechRecognition); } catch (e) {}
+  var h = '<p class="warn">⚠️ Không dùng được công cụ chấm mới: ' + esc(reason) + '</p>'
+    + '<p class="mut">Bạn vẫn học tiếp được — không mất tiến độ.</p><div class="row">';
+  if (hasSr) h += '<button class="btn btn-primary" data-pron-sr-fallback="1">Dùng cách chấm cũ (nhận giọng trình duyệt)</button>';
+  if (cfg.allowType) h += ' <button class="btn" data-pron-type-fallback="1">Gõ lại thay vì đọc</button>';
+  h += ' <button class="btn" data-pron-retry-load="1">Thử lại công cụ mới</button></div>';
+  el.innerHTML = h;
+  var srBtn = el.querySelector("[data-pron-sr-fallback]");
+  if (srBtn) srBtn.onclick = function () { if (cfg.l) cfg.l.__pronFallback = true; cfg.onSrFallback(); };
+  var tyBtn = el.querySelector("[data-pron-type-fallback]");
+  if (tyBtn) tyBtn.onclick = function () { if (cfg.l) cfg.l.__pronNoMic = true; try { render(); } catch (e) {} };
+  var reBtn = el.querySelector("[data-pron-retry-load]");
+  if (reBtn) reBtn.onclick = function () { pronDoRead(cfg); };
+}
+/* Một lượt đọc bằng PronScore.
+   cfg: { l, lang, targetKey, singleWord?, btn, meterEl, statusEl, resEl,
+   isFullTarget, allowType, onScored(result, check, diag, isFull, scoredTarget),
+   onRetry(msg), onSrFallback(), onSkipRound2(), onFail() }.
+   onScored chỉ gọi khi chấm được; onRetry khi thu được quá nhỏ/không có tiếng
+   (không tính lượt, đọc lại); lỗi module/mic/target -> hộp fallback. */
+function pronDoRead(cfg) {
+  var l = cfg.l;
+  if (__pronBusy) { try { toast("Đang chấm lượt đọc trước — chờ một chút."); } catch (e) {} return; }
+  if (l && l.__pronFallback) { cfg.onSrFallback(); return; }
+  if (typeof PronScore === "undefined") { pronShowFallback(cfg, "Trình duyệt chưa tải được công cụ chấm mới."); return; }
+  __pronBusy = true;
+  var btn = cfg.btn || null;
+  var oldText = btn ? btn.textContent : "";
+  var origClick = btn ? btn.onclick : null;
+  var prevStatus = null, prevProgress = null;
+  try { prevStatus = PronScore.onStatus; prevProgress = PronScore.onProgress; } catch (e) {}
+  var cleanup = function () {
+    __pronBusy = false;
+    try { PronScore.onStatus = prevStatus; PronScore.onProgress = prevProgress; } catch (e) {}
+    if (btn) { try { btn.onclick = origClick; } catch (e) {} }
+  };
+  var setBtn = function (t, dis) { if (btn) { btn.textContent = t; btn.disabled = !!dis; } };
+  try {
+    PronScore.onStatus = function (t) { if (cfg.statusEl) cfg.statusEl.textContent = t; };
+    PronScore.onProgress = function (f, label) { if (cfg.statusEl) cfg.statusEl.textContent = label || (f === null || f === undefined ? "" : Math.round(f * 100) + "%"); };
+  } catch (e) {}
+  setBtn("⏳ Đang tải công cụ chấm…", true);
+  if (cfg.statusEl) cfg.statusEl.textContent = "Đang tải công cụ chấm (lần đầu tải khoảng 93 MB, chỉ 1 lần)…";
+  var target = null;
+  Promise.all([PronScore.ensureCurrent(cfg.lang), PronScore.loadTargets()]).then(function () {
+    var full = pronTargetFor(cfg.targetKey);
+    if (!full) throw new Error("chưa có mục chấm cho bài này (" + cfg.targetKey + ")");
+    if (cfg.singleWord) {
+      target = pronSingleWordTarget(full, cfg.singleWord);
+      if (!target) {
+        cleanup(); setBtn(oldText, false);
+        if (cfg.onFail) { try { cfg.onFail(); } catch (e2) {} }
+        if (cfg.onSkipRound2) cfg.onSkipRound2();
+        return null;
+      }
+    } else target = full;
+    return PronScore.recordMic({ onLevel: function (lv) { pronMeterShow(cfg.meterEl, lv); } });
+  }).then(function (rec) {
+    if (!rec) return;
+    setBtn("⏹ Dừng ghi", false);
+    if (cfg.statusEl) cfg.statusEl.textContent = "Đang ghi — đọc to, rõ rồi bấm Dừng ghi.";
+    if (cfg.meterEl) cfg.meterEl.innerHTML = "";
+    var stopped = false;
+    var finishRec = function () {
+      if (stopped) return; stopped = true;
+      try { clearTimeout(timer); } catch (e) {}
+      setBtn("⏳ Đang chấm…", true);
+      rec.stop().then(function (out) {
+        cleanup(); setBtn(oldText, false);
+        if (!out || !out.samples || out.samples.length < 4800) { cfg.onRetry("Máy chưa nghe được gì — đọc to hơn rồi bấm lại."); return; }
+        var diag = out.diag || null;
+        if (diag && diag.retry_recommended && diag.peak_dbfs < -40) { cfg.onRetry("Tiếng thu vào quá nhỏ (đỉnh " + diag.peak_dbfs + " dBFS) — đọc to hơn / đọc gần mic hơn rồi bấm lại."); return; }
+        var result;
+        try { result = PronScore.scoreSamples(out.samples, target); } catch (e) { pronShowFallback(cfg, "Chấm lỗi: " + (e && e.message ? e.message : e)); return; }
+        var check;
+        try { check = PronScore.checkPass(result, cfg.lang, { noToneGate: !!(cfg.targetKey && PRON_NO_TONE_HINT_KEYS[cfg.targetKey]) }); } catch (e) { check = { passed: false, reasons: ["không chấm được"], toneHints: [] }; }
+        cfg.onScored(result, check, diag, !!cfg.isFullTarget, target);
+      }).catch(function (e) {
+        cleanup(); setBtn(oldText, false);
+        pronShowFallback(cfg, "Không đọc được âm thanh đã ghi: " + (e && e.message ? e.message : e));
+      });
+    };
+    var timer = setTimeout(function () { finishRec(); }, PRON_MAX_REC_MS);
+    if (btn) btn.onclick = finishRec;
+  }).catch(function (e) {
+    cleanup(); setBtn(oldText, false);
+    pronShowFallback(cfg, (e && e.message ? e.message : e));
+  });
+}
+/* Vẽ lại bảng kết quả từng âm đã lưu (sau mỗi lần render lại khối). Kèm nút
+   "Đọc lại" khi chưa đạt — bấm là đọc lại lượt đó, không giới hạn. */
+function pronRefillResult(l, key, lang, sym) {
+  var stored = (l && l.__pronRes) ? l.__pronRes[key] : null;
+  if (!stored) return;
+  var resEl = document.getElementById("pronres-" + key);
+  if (!resEl) return;
+  var slotEl = document.getElementById("pronvid-" + key);
+  var entry = pronLessonEntry(lang, sym);
+  pronScoreRender(resEl, stored.result, { lang: stored.lang, target: stored.target, diag: stored.diag, key: stored.key, onOpenMouthVideo: pronMouthVideoOpener(stored.lang, sym, entry, slotEl) });
+  if (stored.check && !stored.check.passed) {
+    var rb = document.createElement("button");
+    rb.className = "btn btn-primary"; rb.textContent = "🔁 Đọc lại";
+    rb.onclick = function () {
+      var recBtn = document.querySelector('[data-p3-rec="' + key + '"], [data-t1-rec="' + key + '"]');
+      if (recBtn) recBtn.click();
+    };
+    resEl.appendChild(rb);
+  }
+}
+
 /* v252: nhan giong may/that — 1 helper duy nhat cho nhan giong nghe. */
 function listenVoiceLabelHTML(kind) {
   if (kind === "real") return '<p class="mut">🎙 Giọng thật — audio người thật (video).</p>';
@@ -8279,6 +9156,7 @@ function sourcesHTML() {
   h += '<h3>Nguồn video</h3>';
   h += '<p>Video người bản địa nói từ: nguồn YouGlish, dùng video YouTube; chế độ hạn chế đã bật. Video mở trong trang, không rời khỏi bài học.</p>';
   h += '<p>Nhạc rừng: file nhạc thật, thuộc phạm vi công cộng (Public domain — CC0 1.0, "Réveil des oiseaux", Joseph Sardin, 2007, via Wikimedia Commons).</p>';
+  h += '<p>Công cụ chấm phát âm từng âm vị dùng mô hình Pronunciada (mã nguồn Apache-2.0) và dữ liệu ZIPA (CC BY 4.0); mô hình tải từ gói trình duyệt của dự án trên Hugging Face, chấm ngay trong trình duyệt, âm thanh không rời khỏi máy của bạn.</p>'; /* v292: ghi công ZIPA CC BY 4.0 */
   if ((state.track || "en") === "zh" || (state.track || "en") === "en") {
     h += '<p><b>Video lý thuyết pinyin</b> (mở trong trang, không link ra YouTube):</p>';
     h += videoSlotIf("zhPh:tones") + videoSlotIf("zhPh:pairs") + videoSlotIf("zhPh:sandhi") + videoSlotIf("zhPh:bu") + videoSlotIf("zhPh:song");
@@ -11709,8 +12587,11 @@ function pronT1BlockHTML(l, key, label, vi, track) {
   var h = '<div class="qblock" data-t1="' + esc(key) + '"><p><b>' + esc(label) + '</b>' + (vi ? ' <span class="mut">— ' + esc(vi) + '</span>' : '') + '</p>'
     + '<div class="row"><button class="btn" data-t1-hear="' + esc(key) + '">🔊 Nghe mẫu (giọng máy)</button>'
     + '<button class="btn btn-primary" data-t1-rec="' + esc(key) + '">🎤 Đọc to</button></div>'
-    + '<div class="t1-res" id="t1res-' + esc(key) + '">' + (r.tried ? pronTier1VerdictHTML(!!r.ok, r.heard || "") : '') + '</div>'
-    + '<p class="mut" id="t1err-' + esc(key) + '">' + esc(r.err || '') + '</p>';
+    + '<div class="row"><button class="btn" data-t1-skip="' + esc(key) + '">Bỏ qua lượt đọc này →</button></div>'
+    + '<div class="pron-meter" id="pronmeter-' + esc(key) + '"></div><div class="mut" id="pronstatus-' + esc(key) + '"></div>'
+    + '<div class="t1-res" id="t1res-' + esc(key) + '">' + (r.tried ? (r.pron ? '<div id="pronres-' + esc(key) + '"></div>' : pronTier1VerdictHTML(!!r.ok, r.heard || "")) : '') + '</div>'
+    + '<p class="mut" id="t1err-' + esc(key) + '">' + esc(r.err || '') + '</p>'
+    + '<div id="pronvid-' + esc(key) + '"></div>';
   /* v164 P3: khoi tu doi chieu hien ngay sau lan doc cham diem (ghi song song
      trong pronT1Wire); nut ghi rieng chi la du phong khi ban ghi song song
      chua co — an khi da co ban ghi. */
@@ -12377,9 +13258,9 @@ function renderTrackPron(app, l, track) {
     var diffOk5 = !!(pronT1Store(track, "diff") || {})[sym];
     var checks = [
       { ok: diffOk5, label: "Nghe phân biệt — chọn đúng từ chứa âm này" },
-      { ok: !!spk.word, label: "Nói từ đơn — máy nghe ra" },
-      { ok: !!spk.phr, label: "Nói cụm từ — máy nghe ra" },
-      { ok: !!spk.sen, label: "Nói câu mẫu — máy nghe ra" }
+      { ok: !!spk.word, label: "Nói từ đơn — máy chấm từng âm đạt" },
+      { ok: !!spk.phr, label: "Nói cụm từ — máy chấm từng âm đạt" },
+      { ok: !!spk.sen, label: "Nói câu mẫu — máy chấm từng âm đạt" }
     ];
     var allOk = diffOk5 && spk.word && spk.sen;
     h += '<div class="qblock"><p><b>Thuộc âm ' + esc(sym) + ' chưa?</b></p>';
@@ -12427,6 +13308,7 @@ function renderTrackPron(app, l, track) {
   };
   if (l.diffRevealed && !l.diffOk) fillDiffChoices();
   if (sub >= 2 && sub <= 4) {
+    l.__phSkipStep = function () { phNoteUnfinishedMic(l, track, sym, sub, sub + 1); l.sub = sub + 1; render(); }; /* v292: nut "Bỏ qua lượt đọc này" trong khoi P3/T1 goi ham nay */
     pronT1Wire(l, sym, track); /* van noi nut ghi rieng 🎙 trong khoi P3 */
     pronP3Wire(l, key, sym, track); /* v176 N8: muc tieu chinh doc theo phien 3 luot */
     var tb = $("#toneRecBtn");
@@ -12461,36 +13343,75 @@ function pronT1Wire(l, sym, track) {
   $$("[data-t1-hear]").forEach(function (b) { b.onclick = function () { var tx = texts[b.dataset.t1Hear]; if (tx) pronDiagSpeak(tx.track || track || "en", tx.text); }; });
   $$("[data-t1-rec]").forEach(function (b) { b.onclick = function () {
     var key = b.dataset.t1Rec, tx = texts[key]; if (!tx) return;
-    var errEl = document.getElementById("t1err-" + key);
     var tr = tx.track || track || "en";
-    /* v164 P3: ghi song song giong minh trong luc doc to cham tang 1 — dung
-       trong ca 2 callback (dung/sai + loi mic); ban ghi dong bo vao
-       l.phT1[key].selfUrl de khoi tu doi chieu hien ngay. */
+    var sl = pronScoreLang(l, tr);
+    var kind = "word", idx = null;
+    if (key === "w") kind = "word"; else if (key === "phr") kind = "phr"; else if (key === "sen") kind = "sen";
+    else { var m = key.match(/^ex([wps])(\d+)$/); if (!m) return; kind = m[1] === "w" ? "exw" : (m[1] === "p" ? "exp" : "exs"); idx = +m[2]; }
+    var targetKey = pronTargetKey(sl, kind, sym, idx);
     if (!l.p3Par) l.p3Par = {};
     var par = l.p3Par[key] || (l.p3Par[key] = {});
     p3StartParallel(par, "t1self-" + key, "t1selfrow-" + key, tr, tx.text, "", function (peaks, url) { var r2 = l.phT1[key]; if (r2) { r2.selfUrl = url; r2.selfPeaks = peaks; } });
-    pronTier1Start(tr, function (heard) {
-      p3StopParallel(par);
-      var sc = pronTier1Score(heard, tx.ref, tr);
-      if (!l.phT1) l.phT1 = {};
-      var prev = l.phT1[key] || {};
-      l.phT1[key] = { tried: true, ok: sc === 100, heard: heard, err: "", spoke: true, selfUrl: prev.selfUrl, selfPeaks: prev.selfPeaks };
-      if (tx.persist) {
-        var st = pronT1Store(tr, "speak");
-        var sp = st[sym] || (st[sym] = {});
-        sp[tx.persist] = sc === 100;
-        saveState(); pronT1MarkDoneTrack(tr, sym);
+    /* v292: duong SR cu — chi dung khi cong cu cham moi loi (fallback, giu y nguyen). */
+    var srRead = function () {
+      pronTier1Start(tr, function (heard) {
+        p3StopParallel(par);
+        var sc = pronTier1Score(heard, tx.ref, tr);
+        if (!l.phT1) l.phT1 = {};
+        var prev = l.phT1[key] || {};
+        l.phT1[key] = { tried: true, ok: sc === 100, heard: heard, err: "", spoke: true, selfUrl: prev.selfUrl, selfPeaks: prev.selfPeaks };
+        if (tx.persist) {
+          var st = pronT1Store(tr, "speak");
+          var sp = st[sym] || (st[sym] = {});
+          sp[tx.persist] = sc === 100;
+          saveState(); pronT1MarkDoneTrack(tr, sym);
+        }
+        render();
+      }, function (kind) {
+        p3StopParallel(par);
+        var msg = pronTier1ErrText(kind);
+        if (!l.phT1) l.phT1 = {};
+        var prev2 = l.phT1[key] || {};
+        l.phT1[key] = { tried: true, ok: false, heard: "", err: msg, spoke: true, selfUrl: prev2.selfUrl, selfPeaks: prev2.selfPeaks };
+        render();
+      });
+    };
+    pronDoRead({
+      l: l, lang: sl, targetKey: targetKey, btn: b,
+      meterEl: document.getElementById("pronmeter-" + key),
+      statusEl: document.getElementById("pronstatus-" + key),
+      resEl: document.getElementById("t1res-" + key),
+      isFullTarget: true, allowType: false,
+      onFail: function () { p3StopParallel(par); },
+      onRetry: function (msg) {
+        p3StopParallel(par);
+        if (!l.phT1) l.phT1 = {};
+        var pv = l.phT1[key] || {};
+        l.phT1[key] = { tried: true, ok: false, heard: "", err: msg, spoke: true, selfUrl: pv.selfUrl, selfPeaks: pv.selfPeaks };
+        if (typeof curLesson !== "undefined" && curLesson === l) render();
+      },
+      onSrFallback: srRead,
+      onScored: function (result, check, diag, isFull, scoredTarget) {
+        p3StopParallel(par);
+        if (!l.phT1) l.phT1 = {};
+        var prev = l.phT1[key] || {};
+        l.phT1[key] = { tried: true, ok: check.passed, heard: "", err: "", spoke: true, pron: true, selfUrl: prev.selfUrl, selfPeaks: prev.selfPeaks };
+        if (!l.__pronRes) l.__pronRes = {};
+        l.__pronRes[key] = { result: result, check: check, lang: sl, key: targetKey, diag: diag, target: scoredTarget };
+        if (tx.persist && check.passed) {
+          var st = pronT1Store(tr, "speak");
+          var sp = st[sym] || (st[sym] = {});
+          sp[tx.persist] = true;
+          saveState(); pronT1MarkDoneTrack(tr, sym);
+        }
+        if (typeof curLesson !== "undefined" && curLesson === l) render();
       }
-      render();
-    }, function (kind) {
-      p3StopParallel(par);
-      var msg = pronTier1ErrText(kind);
-      if (!l.phT1) l.phT1 = {};
-      var prev2 = l.phT1[key] || {};
-      l.phT1[key] = { tried: true, ok: false, heard: "", err: msg, spoke: true, selfUrl: prev2.selfUrl, selfPeaks: prev2.selfPeaks };
-      render();
     });
   }; });
+  $$("[data-t1-skip]").forEach(function (b) { b.onclick = function () { if (typeof l.__phSkipStep === "function") l.__phSkipStep(); }; });
+  (function () { /* v292: ve lai bang ket qua tung am da luu (neu co) cho moi khoi T1 */
+    Object.keys(l.__t1texts || {}).forEach(function (k) { pronRefillResult(l, k, pronScoreLang(l, (l.__t1texts[k] || {}).track || track || "en"), sym); });
+  })();
   $$("[data-t1-selfrec]").forEach(function (b) { b.onclick = function () {
     var key = b.dataset.t1Selfrec, slot = document.getElementById("t1self-" + key);
     var MRc = (typeof window !== "undefined") ? window.MediaRecorder : null;
@@ -12535,7 +13456,8 @@ function pronP3BlockHTML(l, key, label, vi, track, isWord, verdict) {
   if (!l.__p3) l.__p3 = {};
   var p3 = l.__p3[key] || (l.__p3[key] = p3New());
   var r = (l.phT1 || {})[key] || {};
-  var noMic = !drillHasSr() || mrNoMic();
+  var canPron = (typeof PronScore !== "undefined");
+  var noMic = ((!drillHasSr() && !canPron) || mrNoMic() || !!l.__pronNoMic); /* v292: khong co SR van doc duoc bang PronScore (chi can mic); chi thoat sang go lai khi that su khong co mic */
   var h = '<div class="qblock" data-p3="' + esc(key) + '"><p><b>' + esc(label) + '</b>' + (vi ? ' <span class="mut">— ' + esc(vi) + '</span>' : '') + '</p>'
     + p3BannerHTML(p3, isWord)
     + (p3.pass === 2 && p3.err ? p3GuideHTML(track || "en", p3.err.word, p3.err.heard) : '')
@@ -12546,8 +13468,11 @@ function pronP3BlockHTML(l, key, label, vi, track, isWord, verdict) {
   } else {
     h += '<button class="btn btn-primary" data-p3-rec="' + esc(key) + '">' + esc(p3SpeakLabel(p3, isWord)) + '</button></div>';
   }
-  h += '<div class="t1-res" id="p3res-' + esc(key) + '">' + (p3.msg ? '<p><b>' + esc(p3.msg) + '</b></p>' : '') + (p3.heard ? '<p class="mut">Máy nghe được: “' + esc(p3.heard) + '”</p>' : '') + (r.tried && r.spoke ? pronTier1VerdictHTML(!!r.ok, r.heard || "") : "") + (verdict && r.tried && r.spoke ? elsaSoundVerdictHTML(verdict.sym, verdict.word, phP3VerdictAiRes(verdict.word, r), !!verdict.useTc) : "") + '</div>'
-    + '<p class="mut" id="p3err-' + esc(key) + '">' + esc(r.err || '') + '</p>';
+  h += '<div class="row"><button class="btn" data-p3-skip="' + esc(key) + '">Bỏ qua lượt đọc này →</button></div>'
+    + '<div class="pron-meter" id="pronmeter-' + esc(key) + '"></div><div class="mut" id="pronstatus-' + esc(key) + '"></div>';
+  h += '<div class="t1-res" id="p3res-' + esc(key) + '">' + (p3.msg ? '<p><b>' + esc(p3.msg) + '</b></p>' : '') + (p3.heard ? '<p class="mut">Máy nghe được: “' + esc(p3.heard) + '”</p>' : '') + (r.tried && r.spoke ? (r.pron ? '<div id="pronres-' + esc(key) + '"></div>' : pronTier1VerdictHTML(!!r.ok, r.heard || "")) : "") + (verdict && r.tried && r.spoke && !r.pron ? elsaSoundVerdictHTML(verdict.sym, verdict.word, phP3VerdictAiRes(verdict.word, r), !!verdict.useTc) : "") + '</div>'
+    + '<p class="mut" id="p3err-' + esc(key) + '">' + esc(r.err || '') + '</p>'
+    + '<div id="pronvid-' + esc(key) + '"></div>';
   if (r.tried) h += (r.selfUrl ? '' : '<div class="row" id="t1selfrow-' + esc(key) + '"><button class="btn" data-t1-selfrec="' + esc(key) + '">🎙 Ghi giọng mình để tự nghe</button></div>') + '<div id="t1self-' + esc(key) + '">' + p3SelfCompareInner(track || "en", label, "", r, true, "Chưa ghi được giọng của bạn trong lượt đọc này — bấm “🎙 Ghi giọng mình để tự nghe” để ghi riêng một lượt.") + '</div>';
   return h + '</div>';
 }
@@ -12555,6 +13480,7 @@ function pronP3Wire(l, key, sym, track) {
   var tx = (l.__t1texts || {})[key];
   if (!tx) return;
   var tr = tx.track || track || "en";
+  var sl = pronScoreLang(l, tr);
   var isWord = tx.persist === "word";
   if (!l.__p3) l.__p3 = {};
   var p3 = l.__p3[key] || (l.__p3[key] = p3New());
@@ -12570,28 +13496,59 @@ function pronP3Wire(l, key, sym, track) {
   if (pe) pe.onclick = function () { if (p3.err) pronDiagSpeak(tr, p3.err.word); };
   $$("[data-p3-rec]").forEach(function (b) { b.onclick = function () {
     var tgt = p3Target(p3, tx.text);
+    var sl = pronScoreLang(l, tr);
+    var kind = tx.persist === "word" ? "word" : (tx.persist === "phr" ? "phr" : "sen");
+    var targetKey = pronTargetKey(sl, kind, sym);
+    var isRound2 = (p3.pass === 2 && p3.err && !p3.err.empty);
     if (!l.p3Par) l.p3Par = {};
     var par = l.p3Par[key] || (l.p3Par[key] = {});
     p3StartParallel(par, "t1self-" + key, "t1selfrow-" + key, tr, tx.text, "", function (peaks, url) { var r2 = (l.phT1 || {})[key]; if (r2) { r2.selfUrl = url; r2.selfPeaks = peaks; } });
-    pronTier1Start(tr, function (heard) {
-      p3StopParallel(par);
-      var sc = pronTier1Score(heard, tgt, tr);
-      var res = p3AfterRead(p3, sc === 100, heard, tx.text, tr, isWord);
-      if (res === "retry") { render(); return; }
-      if (!l.phT1) l.phT1 = {};
-      var prev = l.phT1[key] || {};
-      l.phT1[key] = { tried: true, ok: sc === 100, heard: heard, err: "", spoke: true, selfUrl: prev.selfUrl, selfPeaks: prev.selfPeaks };
-      if (tgt === tx.text) persist(sc === 100);
-      render();
-    }, function (kind) {
-      p3StopParallel(par);
-      var msg = pronTier1ErrText(kind);
-      if (!l.phT1) l.phT1 = {};
-      var prev2 = l.phT1[key] || {};
-      l.phT1[key] = { tried: true, ok: false, heard: "", err: msg, spoke: true, selfUrl: prev2.selfUrl, selfPeaks: prev2.selfPeaks };
-      render();
+    /* v292: duong SR cu — chi dung khi cong cu cham moi loi (fallback, giu y
+       nguyen ngu nghia cu, ke ca viec ghi kho khi truot — vi day la duong cu). */
+    var srRead = function () {
+      pronTier1Start(tr, function (heard) {
+        p3StopParallel(par);
+        var sc = pronTier1Score(heard, tgt, tr);
+        var res = p3AfterRead(p3, sc === 100, heard, tx.text, tr, isWord);
+        if (res === "retry") { render(); return; }
+        if (!l.phT1) l.phT1 = {};
+        var prev = l.phT1[key] || {};
+        l.phT1[key] = { tried: true, ok: sc === 100, heard: heard, err: "", spoke: true, selfUrl: prev.selfUrl, selfPeaks: prev.selfPeaks };
+        if (tgt === tx.text) persist(sc === 100);
+        render();
+      }, function (kind) {
+        p3StopParallel(par);
+        var msg = pronTier1ErrText(kind);
+        if (!l.phT1) l.phT1 = {};
+        var prev2 = l.phT1[key] || {};
+        l.phT1[key] = { tried: true, ok: false, heard: "", err: msg, spoke: true, selfUrl: prev2.selfUrl, selfPeaks: prev2.selfPeaks };
+        render();
+      });
+    };
+    pronDoRead({
+      l: l, lang: sl, targetKey: targetKey, singleWord: isRound2 ? p3.err.word : null, btn: b,
+      meterEl: document.getElementById("pronmeter-" + key),
+      statusEl: document.getElementById("pronstatus-" + key),
+      resEl: document.getElementById("p3res-" + key),
+      isFullTarget: !isRound2, allowType: true,
+      onFail: function () { p3StopParallel(par); },
+      onRetry: function (msg) { p3StopParallel(par); p3.msg = msg; if (typeof curLesson !== "undefined" && curLesson === l) render(); },
+      onSkipRound2: function () { p3.pass = 3; p3.msg = "Từ “" + p3.err.word + "” chưa tách được mục chấm riêng — đọc lại cả " + (isWord ? "từ" : "câu") + " ở lượt 3."; if (typeof curLesson !== "undefined" && curLesson === l) render(); },
+      onSrFallback: srRead,
+      onScored: function (result, check, diag, isFull, scoredTarget) {
+        p3StopParallel(par);
+        pronP3AfterScore(p3, check, result, tx.text, tr, isWord);
+        if (!l.phT1) l.phT1 = {};
+        var prev = l.phT1[key] || {};
+        l.phT1[key] = { tried: true, ok: check.passed, heard: "", err: "", spoke: true, pron: true, selfUrl: prev.selfUrl, selfPeaks: prev.selfPeaks };
+        if (!l.__pronRes) l.__pronRes = {};
+        l.__pronRes[key] = { result: result, check: check, lang: sl, key: targetKey, diag: diag, target: scoredTarget };
+        if (isFull && check.passed) persist(true);
+        if (typeof curLesson !== "undefined" && curLesson === l) render();
+      }
     });
   }; });
+  $$("[data-p3-skip]").forEach(function (b) { b.onclick = function () { if (typeof l.__phSkipStep === "function") l.__phSkipStep(); }; });
   $$("[data-p3-check]").forEach(function (b) {
     var doCheck = function () {
       var inp = document.getElementById("p3type-" + key);
@@ -12611,6 +13568,7 @@ function pronP3Wire(l, key, sym, track) {
     var inp2 = document.getElementById("p3type-" + key);
     if (inp2) inp2.addEventListener("keydown", function (e) { if (e.key === "Enter") doCheck(); });
   });
+  pronRefillResult(l, key, sl, sym); /* v292: ve lai bang ket qua tung am da luu (neu co) */
   /* v112b: kiem thiet bi ghi am 1 lan/phien — neu may that su khong co mic thi
      ve lai de hien o go thay vi nut Doc to (noMic doi theo mrNoMic). */
   try { mrCheckDevices(function () { if (curLesson === l) render(); }); } catch (e) {}
@@ -12797,12 +13755,16 @@ function pronDiagOpenArea(track) {
   if (track === "tp") { openLesson({ type: "tpPron" }); return; }
   openLesson({ type: "pron", step: stepById("pron1") });
 }
-function pronDiagOnResult(l, track, tx) {
+function pronDiagOnResult(l, track, tx, scoreOverride, pronData) {
   var sets = PRON_DIAG_SETS[track] || PRON_DIAG_SETS.en;
   var item = sets[l.i];
-  var sc = pronDiagScore(tx, item.w, track);
-  l.scores.push({ w: item.w, show: item.show, read: item.read, vi: item.vi, sym: item.sym, symVi: item.symVi, target: item.target, score: sc, heard: tx });
+  var sc = (scoreOverride !== undefined && scoreOverride !== null) ? scoreOverride : pronDiagScore(tx, item.w, track);
+  var entry = { w: item.w, show: item.show, read: item.read, vi: item.vi, sym: item.sym, symVi: item.symVi, target: item.target, score: sc, heard: tx };
+  if (pronData) { entry.pron = true; entry.pronTotal = pronData.totalPct; }
+  l.scores.push(entry);
   l.lastScore = sc; l.heard = tx; l.scored = true;
+  if (pronData) { l.pronResult = pronData.result; l.pronCheck = pronData.check; l.pronKey = pronData.key; l.pronLang = pronData.lang; l.pronTarget = pronData.target; l.pronDiag = pronData.diag; l.pronTotalText = pronData.totalPct; }
+  else { l.pronResult = null; l.pronCheck = null; l.pronKey = ""; l.pronLang = ""; l.pronTarget = null; l.pronDiag = null; l.pronTotalText = ""; }
   render();
 }
 function pronDiagFinish(l, track) {
@@ -12822,60 +13784,87 @@ function renderPronDiag(app, l) {
   var track = l.track || "en";
   var sets = PRON_DIAG_SETS[track] || PRON_DIAG_SETS.en;
   var names = { en: "Tiếng Anh · IELTS", zh: "Tiếng Trung · HSK", tc: "Tiếng Anh · TOEIC", tp: "Tiếng Hàn · TOPIK" };
-  var head = skillHead("Chẩn đoán phát âm đầu vào", sets.length + " mẫu đọc to — " + (names[track] || "") + ". Đọc to từng mẫu để biết mình yếu âm nào. Kết quả chỉ là ước lượng tại chỗ (nghe bằng trình duyệt), không tính đạt chuẩn; âm yếu sẽ được gợi ý học trước.");
+  var head = skillHead("Chẩn đoán phát âm đầu vào", sets.length + " mẫu đọc to — " + (names[track] || "") + ". Đọc to từng mẫu để biết mình yếu âm nào. Kết quả chỉ là ước lượng tại chỗ (chấm từng âm vị ngay trên máy, không tính đạt chuẩn); âm yếu sẽ được gợi ý học trước.");
   if (l.i === undefined) { l.i = 0; l.scores = []; l.done = false; l.scored = false; l.heard = ""; l.listenMode = false; }
   if (l.done) {
     var prev = (state.pronDiag || {})[track] || { weak: [], scores: l.scores || [] };
     var scores = prev.scores || l.scores || [];
     var weak = prev.weak || [];
     var h = head + '<div class="summarybox"><h2>Kết quả chẩn đoán phát âm</h2>'
-      + scores.map(function (s) { return '<p>' + esc(s.show) + ' <span class="mut">(' + esc(s.read) + ' — ' + esc(s.vi) + ')</span> — nghe được: “' + esc(s.heard || "") + '” — ' + (s.score == null ? (s.skipped ? '— đã bỏ qua' : '— chỉ nghe mẫu') : (s.score === 100 ? '✓ đúng' : '✗ chưa đúng')) + '</p>'; }).join("") + (function () { var sk = scores.filter(function (x) { return x.score == null && x.skipped; }).length, li = scores.filter(function (x) { return x.score == null && !x.skipped; }).length; return (sk || li) ? '<p class="mut">Đã bỏ qua ' + sk + ' mẫu · chỉ nghe ' + li + ' mẫu (không tính vào âm yếu).</p>' : ''; })();
+      + scores.map(function (s) { return '<p>' + esc(s.show) + ' <span class="mut">(' + esc(s.read) + ' — ' + esc(s.vi) + ')</span> — ' + (s.pron ? 'chấm từng âm: điểm tổng ' + esc(s.pronTotal || "") : 'nghe được: “' + esc(s.heard || "") + '”') + ' — ' + (s.score == null ? (s.skipped ? '— đã bỏ qua' : '— chỉ nghe mẫu') : (s.score === 100 ? '✓ đúng' : '✗ chưa đúng')) + '</p>'; }).join("") + (function () { var sk = scores.filter(function (x) { return x.score == null && x.skipped; }).length, li = scores.filter(function (x) { return x.score == null && !x.skipped; }).length; return (sk || li) ? '<p class="mut">Đã bỏ qua ' + sk + ' mẫu · chỉ nghe ' + li + ' mẫu (không tính vào âm yếu).</p>' : ''; })();
     if (weak.length) {
       h += '<p><b>Âm nên học trước (' + weak.length + '):</b></p>' + weak.map(function (w, wi) { return '<p>/' + esc(w.sym) + '/ — ' + esc(w.symVi) + ' <button class="btn btn-sm" data-pd-learn="' + wi + '">Học ngay âm này →</button></p>'; }).join("");
     } else {
       h += '<p><b>Bạn đọc đúng hết ' + sets.length + ' mẫu! 🎉</b></p><p class="mut">Các âm khó trong đợt chẩn đoán này bạn đều đọc được. Hãy xem các âm khó khác nên luyện thêm ở khu phát âm.</p><p><button class="btn" id="pdMore">Xem các âm khó nên luyện thêm →</button></p>';
     }
-    h += '<p class="mut">Chẩn đoán này chỉ nghe ra đúng/sai từng từ mẫu qua trình duyệt, rồi suy ra âm nào hay sai — chưa chấm được từng âm đơn hay phụ âm cuối, chưa chấm được trọng âm, ngữ điệu hay biến điệu (máy nghe có thể trả đúng chữ dù thanh hơi lệch). Trọng âm và ngữ điệu luyện ở 12 chủ đề phát âm theo band. Chuẩn 80 là chuẩn nội bộ “đủ tốt để đi tiếp” — chẩn đoán không khóa thẻ hay bài nào.</p>'
+    h += '<p class="mut">Chẩn đoán này chấm từng âm vị ngay trên máy của bạn (điểm từng âm + từng từ; đạt khi ' + (track === "en" || track === "tc" ? 'không có từ nào dưới 30% hay âm nào dưới 50%, điểm tổng từ 70% trở lên' : (track === "zh" ? 'không có từ hay âm nào dưới 20%, điểm tổng từ 70% trở lên và thanh điệu tiếng Trung không dưới 3%' : 'không có từ hay âm nào dưới 20%, điểm tổng từ 70% trở lên')) + ') rồi suy ra âm nào hay sai — chưa chấm được trọng âm, ngữ điệu hay biến điệu. Trọng âm và ngữ điệu luyện ở 12 chủ đề phát âm theo band. Chuẩn 80 là chuẩn nội bộ “đủ tốt để đi tiếp” — chẩn đoán không khóa thẻ hay bài nào.</p>' /* v3 11/12/2026: ngưỡng đạt riêng theo ngôn ngữ — EN (en/tc) từ 30%/âm 50%, ZH/KO từ/âm 20% */
       + '<p><button class="btn btn-primary" id="pdAgain">Kiểm tra lại</button></p></div>';
     app.innerHTML = h;
     wireBack();
     $$("[data-pd-learn]").forEach(function (b) { b.onclick = function () { var w = weak[+b.dataset.pdLearn]; if (w) pronDiagLearn(track, w); }; });
     var more = $("#pdMore"); if (more) more.onclick = function () { pronDiagOpenArea(track); };
-    $("#pdAgain").onclick = function () { l.done = false; l.i = 0; l.scores = []; l.scored = false; l.heard = ""; l.listenMode = false; render(); };
+    $("#pdAgain").onclick = function () { l.done = false; l.i = 0; l.scores = []; l.scored = false; l.heard = ""; l.listenMode = false; l.pronResult = null; l.pronCheck = null; render(); };
     return;
   }
   var item = sets[l.i];
   var h2 = head + '<div class="qblock"><p><b>Mẫu ' + (l.i + 1) + '/' + sets.length + '</b></p>'
     + '<p style="font-size:48px;text-align:center;line-height:1.2"><b>' + esc(item.show) + '</b></p>'
     + '<p style="text-align:center"><span class="mut">' + esc(item.read) + '</span> — <b>' + esc(item.vi) + '</b></p>'
-    + '<p><button class="btn" id="pdHear">🔊 Nghe mẫu (giọng máy)</button>' + (l.scored || l.listenMode ? '' : ' <button class="btn btn-primary" id="pdRec">🎤 Ghi âm và đọc mẫu này</button> <button class="btn" id="pdSkip">Bỏ qua mẫu này →</button> <button class="btn" id="pdListenInstead">Luyện nghe thay</button>') + '</p><p class="mut" id="pdErr"></p>';
+    + '<p><button class="btn" id="pdHear">🔊 Nghe mẫu (giọng máy)</button>' + (l.scored || l.listenMode ? '' : ' <button class="btn btn-primary" id="pdRec">🎤 Ghi âm và đọc mẫu này</button> <button class="btn" id="pdSkip">Bỏ qua mẫu này →</button> <button class="btn" id="pdListenInstead">Luyện nghe thay</button>') + '</p><p class="mut" id="pdErr"></p><div class="pron-meter" id="pdPronMeter"></div><div class="mut" id="pdPronStatus"></div><div id="pdPronBox"></div>';
   if (l.listenMode) {
     h2 += '<p class="mut">Chế độ luyện nghe: nghe mẫu rồi bấm “Đã nghe” để sang mẫu tiếp — mẫu này không tính điểm, không tính vào âm yếu.</p>'
       + '<p><button class="btn btn-primary" id="pdListened">Đã nghe, sang mẫu tiếp →</button> <button class="btn" id="pdListenBack">Quay lại đọc to</button></p>';
   } else if (l.scored) {
-    h2 += '<p>' + (l.lastScore === 100 ? '✓ Đúng rồi' : '✗ Chưa đúng') + ' — nghe được: “' + esc(l.heard || "") + '”</p>'
-      + '<p><button class="btn btn-primary" id="pdNext">' + (l.i + 1 >= sets.length ? 'Xem kết quả →' : 'Mẫu tiếp theo →') + '</button></p>';
+    if (l.pronResult) {
+      h2 += '<p>' + (l.lastScore === 100 ? '✓ Đạt' : '✗ Chưa đạt') + ' — chấm từng âm, điểm tổng ' + esc(l.pronTotalText || "") + '</p><div id="pdPronRes"></div><div id="pdPronVid"></div>';
+    } else {
+      h2 += '<p>' + (l.lastScore === 100 ? '✓ Đúng rồi' : '✗ Chưa đúng') + ' — nghe được: “' + esc(l.heard || "") + '”</p>';
+    }
+    h2 += '<p><button class="btn btn-primary" id="pdNext">' + (l.i + 1 >= sets.length ? 'Xem kết quả →' : 'Mẫu tiếp theo →') + '</button></p>';
   } else {
-    h2 += '<p class="mut">Bấm Ghi âm rồi đọc to mẫu trên. Nếu trình duyệt không hỗ trợ ghi âm nhận giọng, hãy mở bằng Chrome hoặc Edge.</p>';
+    h2 += '<p class="mut">Bấm Ghi âm rồi đọc to mẫu trên — máy chấm từng âm vị của bạn. Nếu công cụ chấm mới không tải được, bạn vẫn dùng được cách chấm cũ bằng nhận giọng trình duyệt.</p>';
   }
   h2 += '</div>';
   app.innerHTML = h2;
   wireBack();
   $("#pdHear").onclick = function () { pronDiagSpeak(track, item.w); };
+  var pdRes = document.getElementById("pdPronRes");
+  if (pdRes && l.pronResult) { /* v292: ve lai bang ket qua tung am cua mau vua doc */
+    var pdItem = sets[l.i];
+    var pdEntry = pronLessonEntry(track, pdItem.sym);
+    pronScoreRender(pdRes, l.pronResult, { lang: l.pronLang || track, target: l.pronTarget, diag: l.pronDiag, key: l.pronKey, onOpenMouthVideo: pronMouthVideoOpener(l.pronLang || track, pdItem.sym, pdEntry, document.getElementById("pdPronVid")) });
+  }
   var pdRecBtn = $("#pdRec");
   if (pdRecBtn) pdRecBtn.onclick = function () {
     var errEl = document.getElementById("pdErr");
-    pronTier1Start(track, function (tx) { pronDiagOnResult(l, track, tx); }, function (kind) {
-      var msg = pronTier1ErrText(kind);
-      if (errEl) errEl.textContent = msg + " Hoặc bấm “Bỏ qua mẫu này” / “Luyện nghe thay”.";
-      toast(msg);
+    /* v292: duong SR cu — chi dung khi cong cu cham moi loi (fallback, giu y nguyen). */
+    var srRead = function () {
+      pronTier1Start(track, function (tx) { pronDiagOnResult(l, track, tx); }, function (kind) {
+        var msg = pronTier1ErrText(kind);
+        if (errEl) errEl.textContent = msg + " Hoặc bấm “Bỏ qua mẫu này” / “Luyện nghe thay”.";
+        toast(msg);
+      });
+    };
+    var targetKey = pronTargetKey(track, "diag", null, l.i);
+    pronDoRead({
+      l: l, lang: track, targetKey: targetKey, btn: pdRecBtn,
+      meterEl: document.getElementById("pdPronMeter"),
+      statusEl: document.getElementById("pdPronStatus"),
+      resEl: document.getElementById("pdPronBox"),
+      isFullTarget: true, allowType: false,
+      onRetry: function (msg) { if (errEl) errEl.textContent = msg; toast(msg); },
+      onSrFallback: srRead,
+      onScored: function (result, check, diag, isFull, scoredTarget) {
+        var total = result.scores ? result.scores.total : result.prob;
+        pronDiagOnResult(l, track, "", check.passed ? 100 : 0, { result: result, check: check, key: targetKey, lang: track, target: scoredTarget, diag: diag, totalPct: Math.round(100 * (total || 0)) + "%" });
+      }
     });
   };
-  var pdSk = $("#pdSkip"); if (pdSk) pdSk.onclick = function () { l.scores.push({ w: item.w, show: item.show, read: item.read, vi: item.vi, sym: item.sym, symVi: item.symVi, target: item.target, score: null, skipped: true, heard: "" }); l.i++; l.scored = false; l.heard = ""; l.listenMode = false; if (l.i >= sets.length) pronDiagFinish(l, track); render(); };
+  var pdSk = $("#pdSkip"); if (pdSk) pdSk.onclick = function () { l.scores.push({ w: item.w, show: item.show, read: item.read, vi: item.vi, sym: item.sym, symVi: item.symVi, target: item.target, score: null, skipped: true, heard: "" }); l.i++; l.scored = false; l.heard = ""; l.listenMode = false; l.pronResult = null; l.pronCheck = null; if (l.i >= sets.length) pronDiagFinish(l, track); render(); };
   var pdLi = $("#pdListenInstead"); if (pdLi) pdLi.onclick = function () { l.listenMode = true; render(); };
-  var pdLd = $("#pdListened"); if (pdLd) pdLd.onclick = function () { l.scores.push({ w: item.w, show: item.show, read: item.read, vi: item.vi, sym: item.sym, symVi: item.symVi, target: item.target, score: null, listened: true, heard: "" }); l.i++; l.scored = false; l.heard = ""; l.listenMode = false; if (l.i >= sets.length) pronDiagFinish(l, track); render(); };
+  var pdLd = $("#pdListened"); if (pdLd) pdLd.onclick = function () { l.scores.push({ w: item.w, show: item.show, read: item.read, vi: item.vi, sym: item.sym, symVi: item.symVi, target: item.target, score: null, listened: true, heard: "" }); l.i++; l.scored = false; l.heard = ""; l.listenMode = false; l.pronResult = null; l.pronCheck = null; if (l.i >= sets.length) pronDiagFinish(l, track); render(); };
   var pdLb = $("#pdListenBack"); if (pdLb) pdLb.onclick = function () { l.listenMode = false; render(); };
-  var nx = $("#pdNext"); if (nx) nx.onclick = function () { l.i++; l.scored = false; l.heard = ""; if (l.i >= sets.length) pronDiagFinish(l, track); render(); };
+  var nx = $("#pdNext"); if (nx) nx.onclick = function () { l.i++; l.scored = false; l.heard = ""; l.pronResult = null; l.pronCheck = null; if (l.i >= sets.length) pronDiagFinish(l, track); render(); };
 }
 
 /* ---------- v119b ELSA muc 2: "AM YEU CUA TOI" + "TU CON SAI" GOM THEO AM ----------
@@ -17715,7 +18704,7 @@ function renderPronLesson(app, l) {
     var extraW = useTc ? phExtraWordsTc(sym) : phExtraWords(sym);
     l.__t1texts = { w: { text: exW, ref: exW, persist: "word" } };
     extraW.forEach(function (wd, i) { l.__t1texts["exw" + i] = { text: wd.w, ref: wd.w }; });
-    html += '<p class="mut">Nghe mẫu rồi đọc to — máy nghe ra đúng từ là được. Chỉ cần mic, không cần camera.</p><p style="font-size:30px"><b>' + esc(exW) + '</b> <span class="mut">— ' + esc(exVi) + '</span></p>'
+    html += '<p class="mut">Nghe mẫu rồi đọc to — máy chấm từng âm vị, đọc đúng các âm mới đạt. Chỉ cần mic, không cần camera.</p><p style="font-size:30px"><b>' + esc(exW) + '</b> <span class="mut">— ' + esc(exVi) + '</span></p>'
       + pronP3BlockHTML(l, "w", exW, exVi, "en", true, { sym: sym, word: exW, useTc: useTc }) /* v240: verdict "Dễ nhầm" hiện lại ở kết quả đọc từ đơn (khung P3 thay #phPracticeResult đã gỡ ở v122) */
       + (extraW.length ? '<p class="mut">Thêm từ chứa âm /' + esc(dispSym) + '/:</p>' + extraW.map(function (wd, i) { return pronT1BlockHTML(l, "exw" + i, wd.w, (wd.vi || "") + (wd.ipa ? " " + wd.ipa : "")); }).join("") : '<p class="mut">Kho cũ không còn từ nào khác chứa âm này.</p>');
   } else if (sub === 3) {
@@ -17723,7 +18712,7 @@ function renderPronLesson(app, l) {
     var extraP = useTc ? phExtraPhrasesTc(sym) : phExtraPhrases(sym);
     l.__t1texts = { phr: { text: phr.ph, ref: phr.ph, persist: "phr" } };
     extraP.forEach(function (cp, i) { l.__t1texts["exp" + i] = { text: cp.w, ref: cp.w }; });
-    html += '<p class="mut">Đọc từ trong một cụm ngắn, không đọc rời rạc từng từ. Nghe mẫu rồi đọc to — máy nghe ra đúng cụm là được.</p><p style="font-size:26px"><b>' + esc(phr.ph) + '</b></p><p class="mut">' + esc(phr.vi) + '</p>'
+    html += '<p class="mut">Đọc từ trong một cụm ngắn, không đọc rời rạc từng từ. Nghe mẫu rồi đọc to — máy chấm từng âm vị, đọc đúng các âm mới đạt.</p><p style="font-size:26px"><b>' + esc(phr.ph) + '</b></p><p class="mut">' + esc(phr.vi) + '</p>'
       + pronP3BlockHTML(l, "phr", phr.ph, phr.vi, "en", false)
       + '<div class="row"><button class="btn" id="phMirrorOpen">🪞 Soi gương</button></div>' + phMirrorBoxHTML()
       + (extraP.length ? '<p class="mut">Thêm cụm trong kho cũ chứa âm /' + esc(dispSym) + '/:</p>' + extraP.map(function (cp, i) { return pronT1BlockHTML(l, "exp" + i, cp.w, cp.vi || ""); }).join("") : '');
@@ -17731,7 +18720,7 @@ function renderPronLesson(app, l) {
     var extraS = useTc ? phExtraSentencesTc(sym) : phExtraSentences(sym);
     l.__t1texts = { sen: { text: senMain, ref: senMain, persist: "sen" } };
     extraS.forEach(function (sn, i) { l.__t1texts["exs" + i] = { text: sn.ex, ref: sn.ex }; });
-    html += '<p class="mut">Shadowing — nghe câu mẫu rồi nhại lại ngay theo nhịp mẫu. Máy nghe ra đúng câu là được.</p><p style="font-size:22px"><b>' + esc(senMain) + '</b></p><p class="mut">' + esc(senMainVi) + '</p>'
+    html += '<p class="mut">Shadowing — nghe câu mẫu rồi nhại lại ngay theo nhịp mẫu. Máy chấm từng âm vị — đọc đúng các âm mới đạt.</p><p style="font-size:22px"><b>' + esc(senMain) + '</b></p><p class="mut">' + esc(senMainVi) + '</p>'
       + pronP3BlockHTML(l, "sen", senMain, senMainVi, "en", false)
       + (extraS.length ? '<p class="mut">Thêm câu trong kho cũ chứa từ có âm /' + esc(sym) + '/:</p>' + extraS.map(function (sn, i) { return pronT1BlockHTML(l, "exs" + i, sn.ex, sn.exv || ""); }).join("") : '');
   } else {
@@ -17740,9 +18729,9 @@ function renderPronLesson(app, l) {
     var done5 = pronT1MarkDone(sym);
     html += '<div class="qblock"><h3>Thuộc âm /' + esc(sym) + '/</h3>'
       + '<p>' + (diffOk5 ? '✓' : '○') + ' Nghe phân biệt — chọn đúng từ chứa âm này</p>'
-      + '<p>' + (spk5.word ? '✓' : '○') + ' Đọc từ đơn — máy nghe ra từ “' + esc(exW) + '”</p>'
-      + '<p>' + (spk5.phr ? '✓' : '○') + ' Đọc cụm từ — máy nghe ra cụm mẫu</p>'
-      + '<p>' + (spk5.sen ? '✓' : '○') + ' Đọc câu mẫu — máy nghe ra câu mẫu</p>'
+      + '<p>' + (spk5.word ? '✓' : '○') + ' Đọc từ đơn “' + esc(exW) + '” — máy chấm từng âm đạt</p>'
+      + '<p>' + (spk5.phr ? '✓' : '○') + ' Đọc cụm từ — máy chấm từng âm đạt</p>'
+      + '<p>' + (spk5.sen ? '✓' : '○') + ' Đọc câu mẫu — máy chấm từng âm đạt</p>'
       + (done5 ? '<p><b>Âm này đã thuộc ✓</b> — nghe phân biệt đúng và đọc to được từ + câu mẫu.</p>' : '<p class="mut">Còn chỗ chưa ✓ — bấm viên thuốc bước phía trên để quay lại màn đó luyện tiếp.</p>')
       + '<div class="row"><button class="btn" id="phBackToPractice">← Xem lại màn đầu</button>' + (next44 ? '<button class="btn btn-primary" id="phNextSound2">Âm sau /' + esc(next44) + '/ →</button>' : '') + '</div></div>'
       + '<details class="guide-more"><summary><b>Xem thêm: tự đánh giá màu xanh/vàng/đỏ</b></summary><p class="mut">Chỉ để tự nghe, không dùng để đánh dấu đã thuộc.</p>'
@@ -17772,7 +18761,7 @@ function renderPronLesson(app, l) {
   if (psNext2) psNext2.onclick = function () { if (next44 && phTryOpenSound(next44)) { l.sound = next44; l.sub = 0; l.diffOk = false; l.diffHeard1 = false; l.diffHeard2 = false; l.diffRevealed = false; l.diffLogged = false; l.phT1 = {}; l.__p3 = {}; l.p3Par = {}; render(); } }; /* v211: khoa tuan tu (truoc day nhay thang khong qua cong) */
   var phHe = $("#phHearEx"); if (phHe) phHe.onclick = function () { speak(exW); l.shadowDone = true; l.shadowDoneSym = sym; render(); };
   var phTc = $("#phTcSenHear"); if (phTc) phTc.onclick = function () { speak(p.tcSen); }; /* v174 S3: nghe cau cong so (chi track TC) */
-  if (sub === 2 || sub === 3 || sub === 4) { pronT1Wire(l, sym); pronP3Wire(l, sub === 2 ? "w" : (sub === 3 ? "phr" : "sen"), sym); /* v176 N8: muc tieu chinh doc theo phien 3 luot; cac muc them (exw/exp/exs) van 1 luot qua pronT1Wire */ }
+  if (sub === 2 || sub === 3 || sub === 4) { l.__phSkipStep = function () { phNoteUnfinishedMic(l, useTc ? "tc" : "en", sym, sub, sub + 1); l.sub = sub + 1; render(); }; pronT1Wire(l, sym); pronP3Wire(l, sub === 2 ? "w" : (sub === 3 ? "phr" : "sen"), sym); /* v176 N8: muc tieu chinh doc theo phien 3 luot; cac muc them (exw/exp/exs) van 1 luot qua pronT1Wire */ }
   if (sub === 3) { phMirrorWire(l); } /* v213: guong chi o buoc 4 (sub 3, Cum tu) */
   var phBack = $("#phBackToPractice");
   if (phBack) phBack.onclick = function () { l.sub = 0; render(); };
@@ -30368,7 +31357,8 @@ function renderZhSandhi(app, l, step) {
       + '<p>Viết: <b>' + esc(ri.py) + '</b> · Đọc: <b>' + esc(ri.read) + '</b></p>'
       + '<p class="mut">' + esc(ri.vi) + '</p>'
       + '<div class="row"><button class="btn" id="zhSdReadHear">🔊 Nghe mẫu (giọng máy)</button> <button class="btn btn-primary" id="zhSdReadRec">🎤 Đọc to</button> <button class="btn" id="zhSdReadTone">🎵 Chấm thanh điệu</button></div>'
-      + '<div id="zhSdReadRes">' + (rr.tried ? pronTier1VerdictHTML(!!rr.ok, rr.heard || "") : '') + '</div>'
+      + '<div class="pron-meter" id="zhSdPronMeter"></div><div class="mut" id="zhSdPronStatus"></div>'
+      + '<div id="zhSdReadRes">' + (rr.pron ? '<div id="zhSdPronRes"></div>' : (rr.tried ? pronTier1VerdictHTML(!!rr.ok, rr.heard || "") : '')) + '</div><div id="zhSdPronVid"></div>'
       + (rr.err ? '<p class="mut">' + esc(rr.err) + '</p>' : '')
       + (rr.toneRes ? toneYinResultHTML(rr.toneRes.points, rr.toneRes.sc, rr.toneRes.tone) + '<p class="mut">Máy đo cả cụm từ nên điểm chỉ để tham khảo — nghe mẫu rồi so bằng tai mới là chuẩn.</p>' : '')
       + (rr.toneErr ? '<p class="mut">' + esc(rr.toneErr) + '</p>' : '')
@@ -30380,17 +31370,43 @@ function renderZhSandhi(app, l, step) {
     app.innerHTML = html5;
     wireBack();
     var rh = $("#zhSdReadHear"); if (rh) rh.onclick = function () { zhSpeak(ri.han); };
+    var sdRes = document.getElementById("zhSdPronRes");
+    if (sdRes && rr.pron && rr.pronResult) { /* v292: ve lai bang ket qua tung am cua cau vua doc */
+      pronScoreRender(sdRes, rr.pronResult, { lang: "zh", target: rr.pronTarget, diag: rr.pronDiag, key: rr.pronKey, onOpenMouthVideo: pronMouthVideoOpener("zh", null, null, document.getElementById("zhSdPronVid")) });
+    }
     var rrec = $("#zhSdReadRec"); if (rrec) rrec.onclick = function () {
-      rrec.disabled = true; rrec.textContent = "⏺ Đang nghe…";
-      pronTier1Start("zh", function (heard) {
-        var sc = pronTier1Score(heard, ri.han, "zh");
-        if (!l.sdRead) l.sdRead = {};
-        l.sdRead[l.sdIdx] = Object.assign({}, rr, { tried: true, ok: sc === 100, heard: heard, err: "" });
-        render();
-      }, function (kind) {
-        if (!l.sdRead) l.sdRead = {};
-        l.sdRead[l.sdIdx] = Object.assign({}, rr, { tried: true, ok: false, heard: "", err: pronTier1ErrText(kind) });
-        render();
+      /* v292: duong SR cu — chi dung khi cong cu cham moi loi (fallback, giu y nguyen). */
+      var srRead = function () {
+        rrec.disabled = true; rrec.textContent = "⏺ Đang nghe…";
+        pronTier1Start("zh", function (heard) {
+          var sc = pronTier1Score(heard, ri.han, "zh");
+          if (!l.sdRead) l.sdRead = {};
+          l.sdRead[l.sdIdx] = Object.assign({}, rr, { tried: true, ok: sc === 100, heard: heard, err: "" });
+          render();
+        }, function (kind) {
+          if (!l.sdRead) l.sdRead = {};
+          l.sdRead[l.sdIdx] = Object.assign({}, rr, { tried: true, ok: false, heard: "", err: pronTier1ErrText(kind) });
+          render();
+        });
+      };
+      var targetKey = pronTargetKey("zh", "sandhi", step.sandhi, l.sdIdx);
+      pronDoRead({
+        l: l, lang: "zh", targetKey: targetKey, btn: rrec,
+        meterEl: document.getElementById("zhSdPronMeter"),
+        statusEl: document.getElementById("zhSdPronStatus"),
+        resEl: document.getElementById("zhSdReadRes"),
+        isFullTarget: true, allowType: false,
+        onRetry: function (msg) {
+          if (!l.sdRead) l.sdRead = {};
+          l.sdRead[l.sdIdx] = Object.assign({}, rr, { tried: true, ok: false, heard: "", err: msg });
+          render();
+        },
+        onSrFallback: srRead,
+        onScored: function (result, check, diag, isFull, scoredTarget) {
+          if (!l.sdRead) l.sdRead = {};
+          l.sdRead[l.sdIdx] = Object.assign({}, rr, { tried: true, ok: check.passed, heard: "", err: "", pron: true, pronResult: result, pronCheck: check, pronKey: targetKey, pronTarget: scoredTarget, pronDiag: diag });
+          render();
+        }
       });
     };
     var rt = $("#zhSdReadTone"); if (rt) rt.onclick = function () {
