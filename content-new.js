@@ -102568,7 +102568,7 @@ var ZH_SPEAK = [ {
    { "sp": "A", "han": "我叫大明，很高兴认识你。", "py": "Wǒ jiào Dà Míng, hěn gāoxìng rènshi nǐ.", "vi": "Tôi tên là Đại Minh, rất vui được quen bạn." },
    { "sp": "B", "han": "我也很高兴认识你。", "py": "Wǒ yě hěn gāoxìng rènshi nǐ.", "vi": "Tôi cũng rất vui được quen bạn." }
   ],
-  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
  },
  {
   "id": "giadinh", "stage": 2, "title": "Nói về gia đình", "topic": "Gia đình",
@@ -102579,7 +102579,7 @@ var ZH_SPEAK = [ {
    { "sp": "A", "han": "你妹妹今年多大了？", "py": "Nǐ mèimei jīnnián duō dà le?", "vi": "Em gái bạn năm nay mấy tuổi?" },
    { "sp": "B", "han": "她今年十岁，上小学三年级。", "py": "Tā jīnnián shí suì, shàng xiǎoxué sān niánjí.", "vi": "Em ấy năm nay 10 tuổi, học lớp 3 tiểu học." }
   ],
-  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
  },
  {
   "id": "truonghoc", "stage": 2, "title": "Ở trường học", "topic": "Trường học",
@@ -102590,7 +102590,7 @@ var ZH_SPEAK = [ {
    { "sp": "A", "han": "我是一班的。你们班有多少学生？", "py": "Wǒ shì yī bān de. Nǐmen bān yǒu duōshao xuésheng?", "vi": "Tôi học lớp 1. Lớp bạn có bao nhiêu học sinh?" },
    { "sp": "B", "han": "我们班有三十个学生。", "py": "Wǒmen bān yǒu sānshí gè xuésheng.", "vi": "Lớp chúng tôi có 30 học sinh." }
   ],
-  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
  },
  {
   "id": "muasam", "stage": 2, "title": "Mua quần áo", "topic": "Mua sắm",
@@ -102602,7 +102602,7 @@ var ZH_SPEAK = [ {
    { "sp": "B", "han": "好吧，一百二十块，你要吗？", "py": "Hǎo ba, yī bǎi èrshí kuài, nǐ yào ma?", "vi": "Được rồi, 120 tệ, bạn có lấy không?" },
    { "sp": "A", "han": "好，我要了。", "py": "Hǎo, wǒ yào le.", "vi": "Được, tôi lấy." }
   ],
-  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
  },
  {
   "id": "anuong", "stage": 2, "title": "Gọi món ăn", "topic": "Ăn uống",
@@ -102613,7 +102613,7 @@ var ZH_SPEAK = [ {
    { "sp": "A", "han": "我想吃米饭和鱼。", "py": "Wǒ xiǎng chī mǐfàn hé yú.", "vi": "Tôi muốn ăn cơm và cá." },
    { "sp": "B", "han": "好，我们再要两杯水。", "py": "Hǎo, wǒmen zài yào liǎng bēi shuǐ.", "vi": "Được, chúng mình gọi thêm hai cốc nước." }
   ],
-  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
  },
  {
   "id": "thoitiet", "stage": 2, "title": "Nói về thời tiết", "topic": "Thời tiết",
@@ -102624,7 +102624,7 @@ var ZH_SPEAK = [ {
    { "sp": "A", "han": "明天会更冷吗？", "py": "Míngtiān huì gèng lěng ma?", "vi": "Ngày mai có lạnh hơn không?" },
    { "sp": "B", "han": "天气预报说明天会晴天，但是风很大。", "py": "Tiānqì yùbào shuō míngtiān huì qíngtiān, dànshì fēng hěn dà.", "vi": "Dự báo nói mai trời nắng, nhưng gió rất to." }
   ],
-  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
  },
  {
   "id": "dilam", "stage": 3, "title": "Nói về công việc", "topic": "Đi làm",
@@ -102636,7 +102636,7 @@ var ZH_SPEAK = [ {
    { "sp": "B", "han": "你的工作忙吗？", "py": "Nǐ de gōngzuò máng ma?", "vi": "Công việc của bạn có bận không?" },
    { "sp": "A", "han": "有时候很忙，不过我很喜欢。", "py": "Yǒu shíhou hěn máng, bùguò wǒ hěn xǐhuan.", "vi": "Có lúc rất bận, nhưng tôi rất thích." }
   ],
-  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
  },
  {
   "id": "dilai", "stage": 3, "title": "Đi xe buýt", "topic": "Đi lại",
@@ -102647,7 +102647,7 @@ var ZH_SPEAK = [ {
    { "sp": "A", "han": "要多长时间？", "py": "Yào duō cháng shíjiān?", "vi": "Mất bao lâu?" },
    { "sp": "B", "han": "大概二十分钟。", "py": "Dàgài èrshí fēnzhōng.", "vi": "Khoảng 20 phút." }
   ],
-  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
  },
  {
   "id": "suckhoe", "stage": 3, "title": "Bị cảm", "topic": "Sức khỏe",
@@ -102659,7 +102659,7 @@ var ZH_SPEAK = [ {
    { "sp": "B", "han": "吃了，还喝了很多水。", "py": "Chī le, hái hē le hěn duō shuǐ.", "vi": "Uống rồi, còn uống rất nhiều nước." },
    { "sp": "A", "han": "那你早点儿休息吧。", "py": "Nà nǐ zǎo diǎnr xiūxi ba.", "vi": "Vậy bạn nghỉ sớm nhé." }
   ],
-  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
  },
  {
   "id": "banbe", "stage": 3, "title": "Hẹn bạn bè", "topic": "Bạn bè",
@@ -102670,7 +102670,7 @@ var ZH_SPEAK = [ {
    { "sp": "A", "han": "好啊，几点见？", "py": "Hǎo a, jǐ diǎn jiàn?", "vi": "Được, mấy giờ gặp?" },
    { "sp": "B", "han": "上午九点，在公园门口见。", "py": "Shàngwǔ jiǔ diǎn, zài gōngyuán ménkǒu jiàn.", "vi": "9 giờ sáng, gặp ở cổng công viên." }
   ],
-  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
  },
  {
   "id": "dulich", "stage": 3, "title": "Đi du lịch", "topic": "Du lịch",
@@ -102681,7 +102681,7 @@ var ZH_SPEAK = [ {
    { "sp": "A", "han": "你打算去几天？", "py": "Nǐ dǎsuan qù jǐ tiān?", "vi": "Bạn định đi mấy ngày?" },
    { "sp": "B", "han": "大概五天。", "py": "Dàgài wǔ tiān.", "vi": "Khoảng 5 ngày." }
   ],
-  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
  },
  {
   "id": "sothich", "stage": 3, "title": "Sở thích của bạn", "topic": "Sở thích",
@@ -102692,7 +102692,7 @@ var ZH_SPEAK = [ {
    { "sp": "A", "han": "你喜欢什么音乐？", "py": "Nǐ xǐhuan shénme yīnyuè?", "vi": "Bạn thích nhạc gì?" },
    { "sp": "B", "han": "我喜欢轻音乐，听了很放松。", "py": "Wǒ xǐhuan qīng yīnyuè, tīng le hěn fàngsōng.", "vi": "Tôi thích nhạc nhẹ, nghe rất thư giãn." }
   ],
-  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
   }
  ];
 var ZH_ROLE = [ {
@@ -103411,7 +103411,7 @@ ZH_SPEAK.push.apply(ZH_SPEAK, [
 {"sp": "B", "han": "我负责第一部分，你负责第二部分。", "py": "Wǒ fùzé dì yī bùfen, nǐ fùzé dì èr bùfen.", "vi": "Tôi phụ trách phần đầu, bạn phụ trách phần hai."},
 {"sp": "A", "han": "星期五我们再开会检查进度。", "py": "Xīngqīwǔ wǒmen zài kāihuì jiǎnchá jìndù.", "vi": "Thứ Sáu chúng ta họp lại kiểm tra tiến độ."}
 ],
-"note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+"note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
 },
 {
 "id": "s4-speak-thuenha", "stage": 4, "title": "Xem nhà thuê", "topic": "Thuê nhà",
@@ -103423,7 +103423,7 @@ ZH_SPEAK.push.apply(ZH_SPEAK, [
 {"sp": "B", "han": "可以，冰箱和洗衣机都可以用。", "py": "Kěyǐ, bīngxiāng hé xǐyījī dōu kěyǐ yòng.", "vi": "Được, tủ lạnh và máy giặt đều dùng được."},
 {"sp": "A", "han": "那我下个月一号搬进来。", "py": "Nà wǒ xià gè yuè yī hào bān jìnlai.", "vi": "Vậy mùng 1 tháng sau tôi dọn vào."}
 ],
-"note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+"note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
 },
 {
 "id": "s4-speak-khambenh", "stage": 4, "title": "Ở phòng khám", "topic": "Khám bệnh",
@@ -103435,7 +103435,7 @@ ZH_SPEAK.push.apply(ZH_SPEAK, [
 {"sp": "B", "han": "先做检查，再开药给你。", "py": "Xiān zuò jiǎnchá, zài kāi yào gěi nǐ.", "vi": "Kiểm tra trước, rồi kê thuốc cho bạn."},
 {"sp": "A", "han": "谢谢医生，我会多休息。", "py": "Xièxie yīshēng, wǒ huì duō xiūxi.", "vi": "Cảm ơn bác sĩ, tôi sẽ nghỉ ngơi nhiều."}
 ],
-"note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+"note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
 },
 {
 "id": "s4-speak-muasam", "stage": 4, "title": "Đổi áo mua trên mạng", "topic": "Mua sắm",
@@ -103447,7 +103447,7 @@ ZH_SPEAK.push.apply(ZH_SPEAK, [
 {"sp": "B", "han": "不用，这次免费。", "py": "Bù yòng, zhè cì miǎnfèi.", "vi": "Không, lần này miễn phí."},
 {"sp": "A", "han": "太好了，谢谢！", "py": "Tài hǎo le, xièxie!", "vi": "Tuyệt quá, cảm ơn!"}
 ],
-"note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+"note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
 },
 {
 "id": "s4-speak-dulich", "stage": 4, "title": "Lên kế hoạch leo núi", "topic": "Du lịch",
@@ -103459,7 +103459,7 @@ ZH_SPEAK.push.apply(ZH_SPEAK, [
 {"sp": "B", "han": "要带水和雨衣吗？", "py": "Yào dài shuǐ hé yǔyī ma?", "vi": "Cần mang nước và áo mưa không?"},
 {"sp": "A", "han": "要带，山上天气变化很快。", "py": "Yào dài, shān shang tiānqì biànhuà hěn kuài.", "vi": "Cần mang, thời tiết trên núi thay đổi rất nhanh."}
 ],
-"note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+"note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
 },
 {
 "id": "s4-speak-moitruong", "stage": 4, "title": "Trồng cây ở khu phố", "topic": "Môi trường",
@@ -103471,7 +103471,7 @@ ZH_SPEAK.push.apply(ZH_SPEAK, [
 {"sp": "B", "han": "对，分类以后回收更容易。", "py": "Duì, fēnlèi yǐhòu huíshōu gèng róngyì.", "vi": "Đúng, phân loại xong tái chế dễ hơn."},
 {"sp": "A", "han": "好，我先告诉邻居们。", "py": "Hǎo, wǒ xiān gàosu línjūmen.", "vi": "Được, tôi báo cho hàng xóm trước."}
 ],
-"note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+"note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
 }
 ]);
 ZH_ROLE.push.apply(ZH_ROLE, [
@@ -104016,37 +104016,37 @@ ZH_SPEAK.push(
 { "sp": "A", "han": "这个项目的目的是帮助学生更好地学习中文。", "py": "Zhège xiàngmù de mùdì shì bāngzhù xuésheng gèng hǎo de xuéxí Zhōngwén.", "vi": "Mục đích của dự án này là giúp học sinh học tiếng Trung tốt hơn." },
 { "sp": "A", "han": "我们先调查了学生的需要，然后设计了三个部分。", "py": "Wǒmen xiān diàochá le xuésheng de xūyào, ránhòu shèjì le sān gè bùfen.", "vi": "Chúng tôi đã khảo sát nhu cầu của học sinh trước, rồi thiết kế ba phần." },
 { "sp": "A", "han": "第一部分是词汇，第二部分是语法，第三部分是练习。", "py": "Dì yī bùfen shì cíhuì, dì èr bùfen shì yǔfǎ, dì sān bùfen shì liànxí.", "vi": "Phần đầu là từ vựng, phần hai là ngữ pháp, phần ba là luyện tập." },
-{ "sp": "A", "han": "谢谢大家，有问题可以问我。", "py": "Xièxie dàjiā, yǒu wèntí kěyǐ wèn wǒ.", "vi": "Cảm ơn mọi người, có câu hỏi cứ hỏi tôi." } ], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+{ "sp": "A", "han": "谢谢大家，有问题可以问我。", "py": "Xièxie dàjiā, yǒu wèntí kěyǐ wèn wǒ.", "vi": "Cảm ơn mọi người, có câu hỏi cứ hỏi tôi." } ], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { "id": "s5-speak-tranhluan", "stage": 5, "title": "Tranh luận: học online hay học trực tiếp", "topic": "Học tập", "hook": "“我觉得网上学习更方便” — tranh luận bắt đầu bằng việc nêu ý kiến của mình.", "lines": [
 { "sp": "A", "han": "我觉得网上学习更方便，在家里就能上课。", "py": "Wǒ juéde wǎngshang xuéxí gèng fāngbiàn, zài jiā lǐ jiù néng shàng kè.", "vi": "Tôi thấy học online tiện hơn, ở nhà cũng học được." },
 { "sp": "B", "han": "但是在家里学习很容易分心，没有课堂的气氛。", "py": "Dànshì zài jiā lǐ xuéxí hěn róngyì fēn xīn, méiyǒu kètáng de qìfēn.", "vi": "Nhưng học ở nhà rất dễ mất tập trung, không có không khí lớp học." },
 { "sp": "A", "han": "网上学习可以看回放，不懂的地方可以多看几遍。", "py": "Wǎngshang xuéxí kěyǐ kàn huífàng, bù dǒng de dìfang kěyǐ duō kàn jǐ biàn.", "vi": "Học online có thể xem lại, chỗ không hiểu có thể xem nhiều lần." },
 { "sp": "B", "han": "可是面对面学习可以直接问老师，马上得到回答。", "py": "Kěshì miàn duì miàn xuéxí kěyǐ zhíjiē wèn lǎoshī, mǎshàng dédào huídá.", "vi": "Nhưng học trực tiếp có thể hỏi thầy ngay, được trả lời ngay." },
-{ "sp": "A", "han": "我同意，两种方式各有好处，最重要的是适合自己。", "py": "Wǒ tóngyì, liǎng zhǒng fāngshì gè yǒu hǎochù, zuì zhòngyào de shì shìhé zìjǐ.", "vi": "Tôi đồng ý, hai cách đều có lợi, quan trọng nhất là phù hợp với mình." } ], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+{ "sp": "A", "han": "我同意，两种方式各有好处，最重要的是适合自己。", "py": "Wǒ tóngyì, liǎng zhǒng fāngshì gè yǒu hǎochù, zuì zhòngyào de shì shìhé zìjǐ.", "vi": "Tôi đồng ý, hai cách đều có lợi, quan trọng nhất là phù hợp với mình." } ], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { "id": "s5-speak-kechuyen", "stage": 5, "title": "Kể chuyện ngày đầu đi làm", "topic": "Công việc", "hook": "“我第一天上班的时候，特别紧张” — kể chuyện bắt đầu bằng thời gian và cảm xúc.", "lines": [
 { "sp": "A", "han": "我第一天上班的时候，特别紧张。", "py": "Wǒ dì yī tiān shàng bān de shíhou, tèbié jǐnzhāng.", "vi": "Ngày đầu đi làm, tôi đặc biệt căng thẳng." },
 { "sp": "A", "han": "早上，我提前半个小时就到了公司。", "py": "Zǎoshang, wǒ tíqián bàn gè xiǎoshí jiù dào le gōngsī.", "vi": "Buổi sáng, tôi đến công ty sớm nửa tiếng." },
 { "sp": "A", "han": "经理先带我认识了同事，然后告诉我今天的任务。", "py": "Jīnglǐ xiān dài wǒ rènshi le tóngshì, ránhòu gàosu wǒ jīntiān de rènwu.", "vi": "Quản lý dẫn tôi làm quen đồng nghiệp trước, rồi nói nhiệm vụ hôm nay." },
 { "sp": "A", "han": "中午，同事们请我一起吃饭，我就不紧张了。", "py": "Zhōngwǔ, tóngshìmen qǐng wǒ yī qǐ chī fàn, wǒ jiù bù jǐnzhāng le.", "vi": "Trưa, đồng nghiệp mời tôi ăn cùng, tôi hết căng thẳng." },
-{ "sp": "A", "han": "现在想起来，那一天过得很快，也很有意思。", "py": "Xiànzài xiǎng qǐlái, nà yī tiān guò de hěn kuài, yě hěn yǒu yìsi.", "vi": "Giờ nghĩ lại, ngày đó trôi rất nhanh và cũng rất thú vị." } ], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+{ "sp": "A", "han": "现在想起来，那一天过得很快，也很有意思。", "py": "Xiànzài xiǎng qǐlái, nà yī tiān guò de hěn kuài, yě hěn yǒu yìsi.", "vi": "Giờ nghĩ lại, ngày đó trôi rất nhanh và cũng rất thú vị." } ], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { "id": "s5-speak-gioithieubanthan", "stage": 5, "title": "Giới thiệu bản thân khi phỏng vấn", "topic": "Công việc", "hook": "“我叫小李，去年大学毕业” — phỏng vấn bắt đầu bằng tên và học vấn.", "lines": [
 { "sp": "A", "han": "我叫小李，去年大学毕业，学的是教育。", "py": "Wǒ jiào Xiǎo Lǐ, qùnián dàxué bìyè, xué de shì jiàoyù.", "vi": "Tôi tên Tiểu Lý, năm ngoái tốt nghiệp đại học, học ngành giáo dục." },
 { "sp": "A", "han": "毕业以后，我在一家公司做了一年销售。", "py": "Bìyè yǐhòu, wǒ zài yī jiā gōngsī zuò le yī nián xiāoshòu.", "vi": "Sau khi tốt nghiệp, tôi làm bán hàng một năm ở một công ty." },
 { "sp": "A", "han": "这份工作让我学会了怎么跟不同的人交流。", "py": "Zhè fèn gōngzuò ràng wǒ xuéhuì le zěnme gēn bù tóng de rén jiāoliú.", "vi": "Công việc này dạy tôi cách giao tiếp với những người khác nhau." },
 { "sp": "A", "han": "我希望能在这个公司继续学习，做出成绩。", "py": "Wǒ xīwàng néng zài zhège gōngsī jìxù xuéxí, zuò chū chéngjì.", "vi": "Tôi hy vọng được tiếp tục học hỏi ở công ty này và đạt thành tích." },
-{ "sp": "A", "han": "谢谢你们给我这个机会。", "py": "Xièxie nǐmen gěi wǒ zhège jīhuì.", "vi": "Cảm ơn các bạn đã cho tôi cơ hội này." } ], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+{ "sp": "A", "han": "谢谢你们给我这个机会。", "py": "Xièxie nǐmen gěi wǒ zhège jīhuì.", "vi": "Cảm ơn các bạn đã cho tôi cơ hội này." } ], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { "id": "s5-speak-kehoach", "stage": 5, "title": "Kế hoạch cuối tuần", "topic": "Đời sống", "hook": "“这个周末你有什么计划？” — nói về kế hoạch bắt đầu bằng câu hỏi.", "lines": [
 { "sp": "A", "han": "这个周末你有什么计划？", "py": "Zhège zhōumò nǐ yǒu shénme jìhuà?", "vi": "Cuối tuần này bạn có kế hoạch gì?" },
 { "sp": "B", "han": "星期六上午我想去图书馆看书，下午去公园跑步。", "py": "Xīngqī liù shàngwǔ wǒ xiǎng qù túshūguǎn kàn shū, xiàwǔ qù gōngyuán pǎo bù.", "vi": "Sáng thứ bảy tôi muốn đến thư viện đọc sách, chiều đi công viên chạy bộ." },
 { "sp": "A", "han": "星期天呢？", "py": "Xīngqī tiān ne?", "vi": "Chủ nhật thì sao?" },
 { "sp": "B", "han": "星期天我打算在家休息，顺便整理一下房间。", "py": "Xīngqī tiān wǒ dǎsuàn zài jiā xiūxi, shùnbiàn zhěnglǐ yī xià fángjiān.", "vi": "Chủ nhật tôi định ở nhà nghỉ, tiện thể dọn dẹp phòng." },
-{ "sp": "A", "han": "好计划，周末过后我们再一起去爬山吧。", "py": "Hǎo jìhuà, zhōumò guò hòu wǒmen zài yī qǐ qù pá shān ba.", "vi": "Kế hoạch hay, sau cuối tuần chúng ta lại cùng đi leo núi nhé." } ], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+{ "sp": "A", "han": "好计划，周末过后我们再一起去爬山吧。", "py": "Hǎo jìhuà, zhōumò guò hòu wǒmen zài yī qǐ qù pá shān ba.", "vi": "Kế hoạch hay, sau cuối tuần chúng ta lại cùng đi leo núi nhé." } ], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { "id": "s5-speak-congnghe", "stage": 5, "title": "Ý kiến về công nghệ", "topic": "Đời sống", "hook": "“现在的生活离不开手机” — nói ý kiến bắt đầu bằng một nhận xét chung.", "lines": [
 { "sp": "A", "han": "现在的生活离不开手机，什么事都能在手机上做。", "py": "Xiànzài de shēnghuó lí bù kāi shǒujī, shénme shì dōu néng zài shǒujī shang zuò.", "vi": "Cuộc sống bây giờ không thể thiếu điện thoại, việc gì cũng làm được trên điện thoại." },
 { "sp": "B", "han": "是啊，买东西、学习、跟朋友聊天都很方便。", "py": "Shì a, mǎi dōngxi, xuéxí, gēn péngyou liáotiān dōu hěn fāngbiàn.", "vi": "Đúng vậy, mua đồ, học tập, trò chuyện với bạn bè đều rất tiện." },
 { "sp": "A", "han": "但是，很多人每天看手机的时间太长了，对眼睛不好。", "py": "Dànshì, hěn duō rén měitiān kàn shǒujī de shíjiān tài cháng le, duì yǎnjing bù hǎo.", "vi": "Nhưng nhiều người xem điện thoại quá lâu mỗi ngày, không tốt cho mắt." },
 { "sp": "B", "han": "你说得对，我们应该控制时间，多出去走走。", "py": "Nǐ shuō de duì, wǒmen yīnggāi kòngzhì shíjiān, duō chū qù zǒu zou.", "vi": "Bạn nói đúng, chúng ta nên kiểm soát thời gian, ra ngoài đi dạo nhiều hơn." },
-{ "sp": "A", "han": "科技是好东西，关键是怎么用它。", "py": "Kējì shì hǎo dōngxi, guānjiàn shì zěnme yòng tā.", "vi": "Công nghệ là thứ tốt, quan trọng là dùng nó thế nào." } ], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." }
+{ "sp": "A", "han": "科技是好东西，关键是怎么用它。", "py": "Kējì shì hǎo dōngxi, guānjiàn shì zěnme yòng tā.", "vi": "Công nghệ là thứ tốt, quan trọng là dùng nó thế nào." } ], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." }
 );
 ZH_ROLE.push(
 { "id": "s5-role-thuongluong", "stage": 5, "title": "Thương lượng lương", "setting": "Văn phòng công ty", "you": "Ứng viên xin việc", "partner": "Quản lý nhân sự", "goal": "Nêu mức lương mong muốn, nghe đề nghị của công ty, chốt thỏa thuận lịch sự.", "turns": [
@@ -104090,7 +104090,7 @@ ZH_WRITE.push(
 );
 // Pha 2 (c) — Phan he HSK chang 6 (tu soan 100%, theo mau chang 4/5).
 var ZH_S6_NOTE = "Nhãn HSK là mức đặt theo chủ đề/trình độ. Chấm đúng/sai ngay theo đáp án; câu sai vào Sổ lỗi sai để ôn giãn cách.";
-var ZH_S6_NOTE_SPEAK = "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP).";
+var ZH_S6_NOTE_SPEAK = "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP).";
 var ZH_S6_NOTE_ROLE = "Bài này là tự luyện nhập vai, chưa chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm.";
 var ZH_S6_NOTE_FREE = "Nhãn HSK là mức đặt theo chủ đề/trình độ. Bài viết tự do: VIP có AI chấm 4 tiêu chí ở bước 5; tài khoản thường tự đối chiếu với đoạn mẫu theo bảng tiêu chí.";
 ZH_GRAMMAR.push(
@@ -104590,7 +104590,7 @@ var N3 = "Nhãn HSK là mức đặt theo chủ đề/trình độ.";
 var N4 = "Nhãn HSK là mức đặt theo chủ đề/trình độ.";
 var N5 = "Nhãn HSK là mức đặt theo chủ đề/trình độ.";
 var N6 = "Nhãn HSK là mức đặt theo chủ đề/trình độ.";
-function spNote(st) { return "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."; }
+function spNote(st) { return "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."; }
 function roNote(st) { return "Thoại đối tác nghe bằng giọng đọc máy zh-CN. Tình huống này là tự luyện nhập vai, không chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm."; }
 var RO_TIP = "Học để dùng được, không học vẹt: hiểu ý từng lượt rồi nói lại bằng lời của mình cũng được. Đối tác nói gì chưa hiểu thì bấm Nghe lại.";
 
@@ -105482,7 +105482,7 @@ ZH_SPEAK.push.apply(ZH_SPEAK, [
    {"sp": "B", "han": "我的老师很好。你的同学是你的朋友吗？", "py": "Wǒ de lǎoshī hěn hǎo. Nǐ de tóngxué shì nǐ de péngyou ma?", "vi": "Thầy cô của tôi rất tốt. Bạn học của bạn có phải là bạn của bạn không?"},
    {"sp": "A", "han": "是。我的同学是我的朋友。", "py": "Shì. Wǒ de tóngxué shì wǒ de péngyou.", "vi": "Đúng. Bạn học của tôi là bạn của tôi."}
   ],
-  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
+  "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."
  }
 ]);
 
@@ -152276,7 +152276,7 @@ var ZH_SPEAK_EXPAND15_THIN = [
    { sp: "A", han: "你是学生吗？", py: "Nǐ shì xuésheng ma?", vi: "Bạn là học sinh phải không?" },
    { sp: "B", han: "是，我是学生。你也是学生吗？", py: "Shì, wǒ shì xuésheng. Nǐ yě shì xuésheng ma?", vi: "Đúng, tôi là học sinh. Bạn cũng là học sinh phải không?" },
    { sp: "A", han: "是，我们是学生。再见！", py: "Shì, wǒmen shì xuésheng. Zàijiàn!", vi: "Đúng, chúng ta đều là học sinh. Tạm biệt!" } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "s1-speak15-gia-dinh", stage: 1, title: "Gia đình của tôi", topic: "Gia đình",
   hook: "“我家有四口人” — đếm người trong nhà và nói nghề của bố mẹ.",
   lines: [
@@ -152285,7 +152285,7 @@ var ZH_SPEAK_EXPAND15_THIN = [
    { sp: "A", han: "你的哥哥是学生吗？", py: "Nǐ de gēge shì xuésheng ma?", vi: "Anh trai bạn là học sinh phải không?" },
    { sp: "B", han: "不是，他是老师。我的妈妈也是老师。", py: "Bù shì, tā shì lǎoshī. Wǒ de māma yě shì lǎoshī.", vi: "Không phải, anh ấy là giáo viên. Mẹ tôi cũng là giáo viên." },
    { sp: "A", han: "你的家人很好。", py: "Nǐ de jiārén hěn hǎo.", vi: "Gia đình bạn đều rất tốt." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "s1-speak15-so-dem", stage: 1, title: "Đếm số 1 đến 10", topic: "Số đếm",
   hook: "“一、二、三……” — đếm từ 1 đến 10 rồi hỏi tuổi nhau.",
   lines: [
@@ -152294,7 +152294,7 @@ var ZH_SPEAK_EXPAND15_THIN = [
    { sp: "A", han: "你今年多少岁？", py: "Nǐ jīnnián duōshao suì?", vi: "Năm nay bạn mấy tuổi?" },
    { sp: "B", han: "我今年十岁。", py: "Wǒ jīnnián shí suì.", vi: "Năm nay tôi 10 tuổi." },
    { sp: "A", han: "很好，我们会说了！", py: "Hěn hǎo, wǒmen huì shuō le!", vi: "Tốt lắm, chúng ta đều biết đếm rồi!" } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "s1-speak15-thoi-gian", stage: 1, title: "Mấy giờ rồi?", topic: "Thời gian",
   hook: "“现在七点吗？” — hỏi giờ và nói giờ vào học, giờ tan học.",
   lines: [
@@ -152303,7 +152303,7 @@ var ZH_SPEAK_EXPAND15_THIN = [
    { sp: "A", han: "我们八点上课，对吗？", py: "Wǒmen bā diǎn shàng kè, duì ma?", vi: "Chúng ta 8 giờ vào học, đúng không?" },
    { sp: "B", han: "对，八点上课，十二点下课。", py: "Duì, bā diǎn shàng kè, shí'èr diǎn xià kè.", vi: "Đúng, 8 giờ vào học, 12 giờ tan học." },
    { sp: "A", han: "好的，我们七点四十五去学校。", py: "Hǎo de, wǒmen qī diǎn sìshíwǔ qù xuéxiào.", vi: "Được, chúng ta 7 giờ 45 đi học." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "s1-speak15-lop-hoc", stage: 1, title: "Trong lớp học", topic: "Lớp học",
   hook: "“这是你的书吗？” — hỏi đồ vật trong lớp học ở đâu.",
   lines: [
@@ -152312,7 +152312,7 @@ var ZH_SPEAK_EXPAND15_THIN = [
    { sp: "A", han: "你的椅子在哪儿？", py: "Nǐ de yǐzi zài nǎr?", vi: "Ghế của bạn ở đâu?" },
    { sp: "B", han: "我的椅子在教室。老师在教室吗？", py: "Wǒ de yǐzi zài jiàoshì. Lǎoshī zài jiàoshì ma?", vi: "Ghế của tôi ở trong lớp học. Thầy cô có ở trong lớp học không?" },
    { sp: "A", han: "老师在教室外面。", py: "Lǎoshī zài jiàoshì wàimiàn.", vi: "Thầy cô ở ngoài lớp học." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "s1-speak15-mua-do", stage: 1, title: "Mua táo ở cửa hàng", topic: "Mua đồ",
   hook: "“我要买苹果” — mua đồ và hỏi giá tiền.",
   lines: [
@@ -152321,7 +152321,7 @@ var ZH_SPEAK_EXPAND15_THIN = [
    { sp: "A", han: "我要买五个苹果。多少钱？", py: "Wǒ yào mǎi wǔ gè píngguǒ. Duōshao qián?", vi: "Tôi muốn mua 5 quả táo. Bao nhiêu tiền?" },
    { sp: "B", han: "一共十块。", py: "Yīgòng shí kuài.", vi: "Tổng cộng 10 tệ." },
    { sp: "A", han: "好的，给你十块。谢谢！", py: "Hǎo de, gěi nǐ shí kuài. Xièxie!", vi: "Được, đưa bạn 10 tệ. Cảm ơn!" } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "s1-speak15-an-uong", stage: 1, title: "Hôm nay ăn gì?", topic: "Ăn uống",
   hook: "“你喜欢吃什么？” — nói món ăn và đồ uống mình thích.",
   lines: [
@@ -152330,7 +152330,7 @@ var ZH_SPEAK_EXPAND15_THIN = [
    { sp: "A", han: "我喜欢吃面条。你喜欢喝什么？", py: "Wǒ xǐhuan chī miàntiáo. Nǐ xǐhuan hē shénme?", vi: "Tôi thích ăn mì. Bạn thích uống gì?" },
    { sp: "B", han: "我喜欢喝水和牛奶。", py: "Wǒ xǐhuan hē shuǐ hé niúnǎi.", vi: "Tôi thích uống nước và sữa." },
    { sp: "A", han: "我也喜欢喝水。我们一起吃饭！", py: "Wǒ yě xǐhuan hē shuǐ. Wǒmen yīqǐ chī fàn!", vi: "Tôi cũng thích uống nước. Chúng ta cùng ăn cơm nhé!" } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "s1-speak15-ban-be", stage: 1, title: "Bạn của tôi", topic: "Bạn bè",
   hook: "“这是我的朋友” — giới thiệu bạn và nói cùng học tiếng Trung.",
   lines: [
@@ -152339,7 +152339,7 @@ var ZH_SPEAK_EXPAND15_THIN = [
    { sp: "A", han: "小红是我的同学，我们一起学习汉语。", py: "Xiǎo Hóng shì wǒ de tóngxué, wǒmen yīqǐ xuéxí Hànyǔ.", vi: "Tiểu Hồng là bạn học của tôi, chúng tôi cùng học tiếng Trung." },
    { sp: "B", han: "你的汉语很好！", py: "Nǐ de Hànyǔ hěn hǎo!", vi: "Tiếng Trung của bạn rất tốt!" },
    { sp: "A", han: "谢谢！我们是好朋友。", py: "Xièxie! Wǒmen shì hǎo péngyou.", vi: "Cảm ơn! Chúng ta đều là bạn tốt." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "s1-speak15-nha-toi", stage: 1, title: "Nhà tôi", topic: "Nhà ở",
   hook: "“你的家在哪儿？” — nói nhà mình ở đâu và nhà có lớn không.",
   lines: [
@@ -152348,7 +152348,7 @@ var ZH_SPEAK_EXPAND15_THIN = [
    { sp: "A", han: "我的家也在河内。", py: "Wǒ de jiā yě zài Hénèi.", vi: "Nhà tôi cũng ở Hà Nội." },
    { sp: "B", han: "你的家大吗？", py: "Nǐ de jiā dà ma?", vi: "Nhà bạn có lớn không?" },
    { sp: "A", han: "我的家不大，很好。", py: "Wǒ de jiā bù dà, hěn hǎo.", vi: "Nhà tôi không lớn, rất tốt." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." }
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Lời thoại chỉ dùng từ chặng 1. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." }
 ];
 var ZH_WRITE_EXPAND15_THIN = [
 { id: "s1-write15-chao-hoi", stage: 1, title: "Điền từ: Chào hỏi", kind: "fill",
@@ -158949,7 +158949,7 @@ var ZH_SPEAK_EXPAND17 = [
    { sp: "A", han: "两块钱，很便宜。", py: "Liǎng kuài qián, hěn piányi.", vi: "Hai đồng, rất rẻ." },
    { sp: "B", han: "我们在下一个车站下车吗？", py: "Wǒmen zài xià yī gè chēzhàn xià chē ma?", vi: "Chúng mình xuống ở trạm tiếp theo à?" },
    { sp: "A", han: "对，下一个车站下车。", py: "Duì, xià yī gè chēzhàn xià chē.", vi: "Đúng, xuống ở trạm tiếp theo." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "zh17s2b", stage: 2, title: "Hỏi đường đi công viên", topic: "Hỏi đường",
   hook: "“公园在前面，你往前面走。” — chỉ đường đi công viên: 往前面走 là đi về phía trước.",
   lines: [
@@ -158958,7 +158958,7 @@ var ZH_SPEAK_EXPAND17 = [
    { sp: "A", han: "前面左转吗？", py: "Qiánmiàn zuǒ zhuǎn ma?", vi: "Phía trước rẽ trái à?" },
    { sp: "B", han: "对，左转，再走五分钟就到了。", py: "Duì, zuǒ zhuǎn, zài zǒu wǔ fēnzhōng jiù dào le.", vi: "Đúng, rẽ trái, đi thêm năm phút nữa là đến." },
    { sp: "A", han: "谢谢，再见。", py: "Xièxie, zàijiàn.", vi: "Cảm ơn, tạm biệt." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "zh17s3a", stage: 3, title: "Đặt bàn ăn tối", topic: "Ăn uống",
   hook: "“晚上我们去饭馆吃饭吧。” — rủ nhau đi ăn tối ở quán: 去饭馆吃饭 là đi quán ăn cơm.",
   lines: [
@@ -158967,7 +158967,7 @@ var ZH_SPEAK_EXPAND17 = [
    { sp: "A", han: "四个人，六点去。", py: "Sì gè rén, liù diǎn qù.", vi: "Bốn người, 6 giờ đi." },
    { sp: "B", han: "我们要预订吗？", py: "Wǒmen yào yùdìng ma?", vi: "Chúng mình có cần đặt trước không?" },
    { sp: "A", han: "要，我给饭馆打电话。", py: "Yào, wǒ gěi fànguǎn dǎ diànhuà.", vi: "Cần, tôi gọi điện cho quán." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "zh17s4a", stage: 4, title: "Thuê xe đạp đi chơi", topic: "Đi lại",
   hook: "“我们租自行车去公园吧。” — rủ nhau thuê xe đạp đi công viên: 租自行车 là thuê xe đạp.",
   lines: [
@@ -158976,7 +158976,7 @@ var ZH_SPEAK_EXPAND17 = [
    { sp: "A", han: "一天二十块钱，很便宜。", py: "Yī tiān èrshí kuài qián, hěn piányi.", vi: "Một ngày hai mươi đồng, rất rẻ." },
    { sp: "B", han: "我们租两辆自行车吧。", py: "Wǒmen zū liǎng liàng zìxíngchē ba.", vi: "Chúng mình thuê hai chiếc xe đạp nhé." },
    { sp: "A", han: "好，下午我们骑车去公园。", py: "Hǎo, xiàwǔ wǒmen qí chē qù gōngyuán.", vi: "Được, buổi chiều chúng mình đạp xe đi công viên." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "zh17s4b", stage: 4, title: "Đi khám răng", topic: "Sức khỏe",
   hook: "“我牙疼，想去医院看牙。” — nói bị đau răng và muốn đi khám: 牙疼 là đau răng.",
   lines: [
@@ -158985,7 +158985,7 @@ var ZH_SPEAK_EXPAND17 = [
    { sp: "A", han: "疼两天了，昨天晚上很疼。", py: "Téng liǎng tiān le, zuótiān wǎnshang hěn téng.", vi: "Đau hai ngày rồi, tối qua rất đau." },
    { sp: "B", han: "医生会给你检查，也会给你吃药。", py: "Yīshēng huì gěi nǐ jiǎnchá, yě huì gěi nǐ chī yào.", vi: "Bác sĩ sẽ khám cho bạn, cũng sẽ cho bạn uống thuốc." },
    { sp: "A", han: "好，谢谢你，我现在就去医院。", py: "Hǎo, xièxie nǐ, wǒ xiànzài jiù qù yīyuàn.", vi: "Được, cảm ơn bạn, tôi đi bệnh viện ngay bây giờ." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "zh17s5a", stage: 5, title: "Bàn về làm thêm", topic: "Công việc",
   hook: "“大学生做兼职，可以得到工作经验。” — nói về làm thêm của sinh viên: 做兼职 là làm thêm, 工作经验 là kinh nghiệm làm việc.",
   lines: [
@@ -158994,7 +158994,7 @@ var ZH_SPEAK_EXPAND17 = [
    { sp: "A", han: "你一个星期工作几天？", py: "Nǐ yī gè xīngqī gōngzuò jǐ tiān?", vi: "Một tuần bạn làm việc mấy ngày?" },
    { sp: "B", han: "工作两天，星期六和星期天。", py: "Gōngzuò liǎng tiān, xīngqīliù hé xīngqītiān.", vi: "Làm hai ngày, thứ Bảy và chủ nhật." },
    { sp: "A", han: "做兼职很好，可以得到工作经验。", py: "Zuò jiānzhí hěn hǎo, kěyǐ dédào gōngzuò jīngyàn.", vi: "Làm thêm rất tốt, có thể có kinh nghiệm làm việc." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "zh17s5b", stage: 5, title: "Chọn môn học kỳ sau", topic: "Học tập",
   hook: "“下个学期，你想学什么？” — hỏi học gì vào học kỳ sau: 学习电脑 là học máy tính.",
   lines: [
@@ -159003,7 +159003,7 @@ var ZH_SPEAK_EXPAND17 = [
    { sp: "A", han: "电脑课难吗？", py: "Diànnǎo kè nán ma?", vi: "Môn máy tính có khó không?" },
    { sp: "B", han: "不难，老师很好，课也很有意思。", py: "Bù nán, lǎoshī hěn hǎo, kè yě hěn yǒu yìsi.", vi: "Không khó, thầy cô rất tốt, môn học cũng rất thú vị." },
    { sp: "A", han: "好，我也学习电脑。", py: "Hǎo, wǒ yě xuéxí diànnǎo.", vi: "Được, tôi cũng học máy tính." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "zh17s6a", stage: 6, title: "Ở thành phố hay về quê làm việc", topic: "Công việc",
   hook: "“年轻人应该去大城市工作，还是回老家工作？” — nêu lựa chọn nghề nghiệp cho người trẻ: 回老家工作 là về quê làm việc.",
   lines: [
@@ -159012,7 +159012,7 @@ var ZH_SPEAK_EXPAND17 = [
    { sp: "A", han: "老家生活轻松，但是工作机会少。", py: "Lǎojiā shēnghuó qīngsōng, dànshì gōngzuò jīhuì shǎo.", vi: "Quê nhà cuộc sống thoải mái, nhưng ít cơ hội việc làm." },
    { sp: "B", han: "我觉得，先去大城市学习几年，再回老家工作。", py: "Wǒ juéde, xiān qù dà chéngshì xuéxí jǐ nián, zài huí lǎojiā gōngzuò.", vi: "Tôi thấy, trước hết đi thành phố lớn học vài năm, rồi về quê làm việc." },
    { sp: "A", han: "这个想法很好，又能学习，又能回家。", py: "Zhè gè xiǎngfǎ hěn hǎo, yòu néng xuéxí, yòu néng huí jiā.", vi: "Ý này rất hay, vừa có thể học tập, vừa có thể về nhà." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." },
 { id: "zh17s6b", stage: 6, title: "Ý kiến về học trực tuyến", topic: "Học tập",
   hook: "“在网上学习很方便，但是需要自律。” — nêu hai mặt của học trực tuyến: 自律 là tự kỷ luật.",
   lines: [
@@ -159021,7 +159021,7 @@ var ZH_SPEAK_EXPAND17 = [
    { sp: "A", han: "对，在家里学习，很容易分心。", py: "Duì, zài jiālǐ xuéxí, hěn róngyì fēnxīn.", vi: "Đúng, học ở nhà, rất dễ mất tập trung." },
    { sp: "B", han: "所以，我每天早上学习两个小时，也做学习计划。", py: "Suǒyǐ, wǒ měi tiān zǎoshang xuéxí liǎng gè xiǎoshí, yě zuò xuéxí jìhuà.", vi: "Vì vậy, mỗi sáng tôi học hai giờ, cũng làm kế hoạch học tập." },
    { sp: "A", han: "这个办法很好，我也要做学习计划。", py: "Zhè gè bànfǎ hěn hǎo, wǒ yě yào zuò xuéxí jìhuà.", vi: "Cách này rất hay, tôi cũng sẽ làm kế hoạch học tập." } ],
-  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." }
+  note: "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." }
 ];
 var ZH_WRITE_EXPAND17 = [
 { id: "zh17w2a", stage: 2, title: "Sắp xếp: Mỗi sáng tôi uống sữa", kind: "order",
@@ -167234,7 +167234,7 @@ ZH_SPEAK.push({ id: "s1-speak-yanse", stage: 1, title: "Hỏi màu sắc và c�
   { sp: "A", han: "我今天很高兴。谢谢你。", py: "Wǒ jīntiān hěn gāoxìng. Xièxie nǐ.", vi: "Hôm nay tôi rất vui. Cảm ơn bạn." },
   { sp: "B", han: "我也很高兴。", py: "Wǒ yě hěn gāoxìng.", vi: "Tôi cũng rất vui." }
   ],
-  note: "Nói bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." });
+  note: "Nói bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)." });
 ZH_WRITE.push({ id: "s1-write-yanse", stage: 1, title: "Điền từ: Màu sắc và cảm xúc", kind: "fill",
   prompt: "Chọn từ đúng điền vào chỗ trống trong các câu về màu sắc và cảm xúc.",
   questions: [
@@ -215236,13 +215236,13 @@ ZH_READING.push(
    { q: "超市里的人多吗？", o: ["人很多", "人很少", "没有人", "只有一个人"], a: 0, why: "人很多: rất đông người — 超市里人很多。" }
   ] }
 );
-ZH_SPEAK.push({"id": "s2-chunjie", "stage": 2, "title": "Chúc Tết bằng tiếng Trung", "topic": "Lễ hội", "hook": "“新年快乐！” — chúc Tết là câu đầu tiên cần thuộc khi sang năm mới.", "lines": [{"sp": "A", "han": "新年快乐！你好吗？", "py": "Xīnnián kuàilè! Nǐ hǎo ma?", "vi": "Chúc mừng năm mới! Bạn có khỏe không?"}, {"sp": "B", "han": "新年快乐！我很好，谢谢。你呢？", "py": "Xīnnián kuàilè! Wǒ hěn hǎo, xièxie. Nǐ ne?", "vi": "Chúc mừng năm mới! Tôi rất khỏe, cảm ơn. Còn bạn?"}, {"sp": "A", "han": "今年你有什么新年愿望？", "py": "Jīnnián nǐ yǒu shénme xīnnián yuànwàng?", "vi": "Năm nay bạn có nguyện vọng năm mới gì?"}, {"sp": "B", "han": "我希望全家人都健康快乐。", "py": "Wǒ xīwàng quán jiā rén dōu jiànkāng kuàilè.", "vi": "Tôi mong cả gia đình đều mạnh khỏe, vui vẻ."}], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
-ZH_SPEAK.push({"id": "s3-zhongqiu", "stage": 3, "title": "Kể về Tết Trung thu", "topic": "Lễ hội", "hook": "“中秋快乐！” — Trung thu là dịp ngắm trăng và đoàn viên.", "lines": [{"sp": "A", "han": "中秋节你回老家了吗？", "py": "Zhōngqiūjié nǐ huí lǎojiā le ma?", "vi": "Trung thu bạn có về quê không?"}, {"sp": "B", "han": "回了。和全家人一起吃了月饼。", "py": "Huí le. Hé quán jiā rén yīqǐ chī le yuèbǐng.", "vi": "Về rồi. Tôi đã cùng cả gia đình ăn bánh trung thu."}, {"sp": "A", "han": "月亮大吗？", "py": "Yuèliang dà ma?", "vi": "Mặt trăng có to không?"}, {"sp": "B", "han": "很大很圆，我们一起赏月了。", "py": "Hěn dà hěn yuán, wǒmen yīqǐ shǎng yuè le.", "vi": "Vừa to vừa tròn, chúng tôi đã cùng nhau ngắm trăng."}], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
-ZH_SPEAK.push({"id": "s4-liyi", "stage": 4, "title": "Chào hỏi lịch sự bằng tiếng Trung", "topic": "Lễ nghi", "hook": "“您好！” — gặp người lớn thì chào bằng 您, không dùng 你.", "lines": [{"sp": "A", "han": "您好！请问您是王老师吗？", "py": "Nín hǎo! Qǐngwèn nín shì Wáng lǎoshī ma?", "vi": "Chào ngài! Xin hỏi ngài có phải thầy Vương không?"}, {"sp": "B", "han": "是的，我是。你好！", "py": "Shì de, wǒ shì. Nǐ hǎo!", "vi": "Đúng rồi, tôi đây. Chào bạn!"}, {"sp": "A", "han": "王老师，这是我给您带的礼物。", "py": "Wáng lǎoshī, zhè shì wǒ gěi nín dài de lǐwù.", "vi": "Thầy Vương, đây là quà tôi mang tặng thầy."}, {"sp": "B", "han": "谢谢你！你太客气了。", "py": "Xièxie nǐ! Nǐ tài kèqi le.", "vi": "Cảm ơn bạn! Bạn khách sáo quá."}], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
-ZH_SPEAK.push({"id": "s5-chizhuo-moicom", "stage": 5, "title": "Mời cơm và cảm ơn trên bàn ăn", "topic": "Ẩm thực", "hook": "“多吃一点！” — chủ nhà mời ăn thêm là thể hiện sự hiếu khách.", "lines": [{"sp": "A", "han": "请多吃一点！这个菜很好吃。", "py": "Qǐng duō chī yīdiǎn! Zhège cài hěn hǎochī.", "vi": "Mời ăn thêm một chút! Món này ngon lắm."}, {"sp": "B", "han": "谢谢！已经吃得很饱了。", "py": "Xièxie! Yǐjīng chī de hěn bǎo le.", "vi": "Cảm ơn! Tôi đã ăn rất no rồi."}, {"sp": "A", "han": "再喝一点汤吧。", "py": "Zài hē yīdiǎn tāng ba.", "vi": "Húp thêm một chút canh nhé."}, {"sp": "B", "han": "好的，谢谢！今天的饭菜真好吃。", "py": "Hǎo de, xièxie! Jīntiān de fàncài zhēn hǎochī.", "vi": "Được, cảm ơn! Cơm hôm nay ngon thật."}], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
-ZH_SPEAK.push({"id": "s1-cha", "stage": 1, "title": "Mời bạn uống trà", "topic": "Ẩm thực", "hook": "“请喝茶！” — mời trà là câu đầu tiên khi khách đến nhà.", "lines": [{"sp": "A", "han": "请喝茶！", "py": "Qǐng hē chá!", "vi": "Mời uống trà!"}, {"sp": "B", "han": "谢谢！这是什么茶？", "py": "Xièxie! Zhè shì shénme chá?", "vi": "Cảm ơn! Đây là trà gì?"}, {"sp": "A", "han": "这是绿茶，很好喝。", "py": "Zhè shì lǜchá, hěn hǎohē.", "vi": "Đây là trà xanh, rất ngon."}, {"sp": "B", "han": "真好喝！我很喜欢。", "py": "Zhēn hǎohē! Wǒ hěn xǐhuān.", "vi": "Ngon thật! Tôi rất thích."}], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
-ZH_SPEAK.push({"id": "s6-changcheng", "stage": 6, "title": "Kể về Vạn Lý Trường Thành", "topic": "Lịch sử", "hook": "“不到长城非好汉。” — chưa đến Trường Thành thì chưa phải hảo hán.", "lines": [{"sp": "A", "han": "你去过长城吗？", "py": "Nǐ qù guò Chángchéng ma?", "vi": "Bạn đã từng đến Trường Thành chưa?"}, {"sp": "B", "han": "去过！我去的是八达岭。", "py": "Qù guò! Wǒ qù de shì Bādálǐng.", "vi": "Đi rồi! Tôi đi Bát Đạt Lĩnh."}, {"sp": "A", "han": "长城长吗？爬上去累吗？", "py": "Chángchéng cháng ma? Pá shangqù lèi ma?", "vi": "Trường Thành có dài không? Leo lên có mệt không?"}, {"sp": "B", "han": "很长，也很累，但是站在上面看远方，真的很美。", "py": "Hěn cháng, yě hěn lèi, dànshì zhàn zài shàngmian kàn yuǎnfāng, zhēn de hěn měi.", "vi": "Rất dài, cũng rất mệt, nhưng đứng trên đó nhìn ra xa thì thật sự rất đẹp."}], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
-ZH_SPEAK.push({"id":"s4-duanwujie","stage":4,"title":"Kể về Tết Đoan Ngọ","topic":"Lễ hội","hook":"“端午安康！” — Đoan Ngọ chúc nhau an khang, vì đây là ngày tưởng nhớ Khuất Nguyên.","lines":[{"sp":"A","han":"端午节你吃粽子了吗？","py":"Duānwǔjié nǐ chī zòngzi le ma?","vi":"Tết Đoan Ngọ bạn đã ăn bánh ú chưa?"},{"sp":"B","han":"吃了！我妈妈包的粽子很好吃。","py":"Chī le! Wǒ māma bāo de zòngzi hěn hǎochī.","vi":"Ăn rồi! Bánh ú mẹ tôi gói ngon lắm."},{"sp":"A","han":"你去看赛龙舟了吗？","py":"Nǐ qù kàn sài lóngzhōu le ma?","vi":"Bạn có đi xem đua thuyền rồng không?"},{"sp":"B","han":"去了！几十个人一起划船，跟着鼓声，真热闹。","py":"Qù le! Jǐ shí ge rén yīqǐ huá chuán, gēnzhe gǔshēng, zhēn rènao.","vi":"Đi rồi! Mấy chục người cùng chèo thuyền theo tiếng trống, náo nhiệt thật."}],"note":"Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này là tự luyện nói nhại, chưa chấm điểm — bài luyện Nói chỉ tự đối chiếu, không có AI chấm (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
+ZH_SPEAK.push({"id": "s2-chunjie", "stage": 2, "title": "Chúc Tết bằng tiếng Trung", "topic": "Lễ hội", "hook": "“新年快乐！” — chúc Tết là câu đầu tiên cần thuộc khi sang năm mới.", "lines": [{"sp": "A", "han": "新年快乐！你好吗？", "py": "Xīnnián kuàilè! Nǐ hǎo ma?", "vi": "Chúc mừng năm mới! Bạn có khỏe không?"}, {"sp": "B", "han": "新年快乐！我很好，谢谢。你呢？", "py": "Xīnnián kuàilè! Wǒ hěn hǎo, xièxie. Nǐ ne?", "vi": "Chúc mừng năm mới! Tôi rất khỏe, cảm ơn. Còn bạn?"}, {"sp": "A", "han": "今年你有什么新年愿望？", "py": "Jīnnián nǐ yǒu shénme xīnnián yuànwàng?", "vi": "Năm nay bạn có nguyện vọng năm mới gì?"}, {"sp": "B", "han": "我希望全家人都健康快乐。", "py": "Wǒ xīwàng quán jiā rén dōu jiànkāng kuàilè.", "vi": "Tôi mong cả gia đình đều mạnh khỏe, vui vẻ."}], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
+ZH_SPEAK.push({"id": "s3-zhongqiu", "stage": 3, "title": "Kể về Tết Trung thu", "topic": "Lễ hội", "hook": "“中秋快乐！” — Trung thu là dịp ngắm trăng và đoàn viên.", "lines": [{"sp": "A", "han": "中秋节你回老家了吗？", "py": "Zhōngqiūjié nǐ huí lǎojiā le ma?", "vi": "Trung thu bạn có về quê không?"}, {"sp": "B", "han": "回了。和全家人一起吃了月饼。", "py": "Huí le. Hé quán jiā rén yīqǐ chī le yuèbǐng.", "vi": "Về rồi. Tôi đã cùng cả gia đình ăn bánh trung thu."}, {"sp": "A", "han": "月亮大吗？", "py": "Yuèliang dà ma?", "vi": "Mặt trăng có to không?"}, {"sp": "B", "han": "很大很圆，我们一起赏月了。", "py": "Hěn dà hěn yuán, wǒmen yīqǐ shǎng yuè le.", "vi": "Vừa to vừa tròn, chúng tôi đã cùng nhau ngắm trăng."}], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
+ZH_SPEAK.push({"id": "s4-liyi", "stage": 4, "title": "Chào hỏi lịch sự bằng tiếng Trung", "topic": "Lễ nghi", "hook": "“您好！” — gặp người lớn thì chào bằng 您, không dùng 你.", "lines": [{"sp": "A", "han": "您好！请问您是王老师吗？", "py": "Nín hǎo! Qǐngwèn nín shì Wáng lǎoshī ma?", "vi": "Chào ngài! Xin hỏi ngài có phải thầy Vương không?"}, {"sp": "B", "han": "是的，我是。你好！", "py": "Shì de, wǒ shì. Nǐ hǎo!", "vi": "Đúng rồi, tôi đây. Chào bạn!"}, {"sp": "A", "han": "王老师，这是我给您带的礼物。", "py": "Wáng lǎoshī, zhè shì wǒ gěi nín dài de lǐwù.", "vi": "Thầy Vương, đây là quà tôi mang tặng thầy."}, {"sp": "B", "han": "谢谢你！你太客气了。", "py": "Xièxie nǐ! Nǐ tài kèqi le.", "vi": "Cảm ơn bạn! Bạn khách sáo quá."}], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
+ZH_SPEAK.push({"id": "s5-chizhuo-moicom", "stage": 5, "title": "Mời cơm và cảm ơn trên bàn ăn", "topic": "Ẩm thực", "hook": "“多吃一点！” — chủ nhà mời ăn thêm là thể hiện sự hiếu khách.", "lines": [{"sp": "A", "han": "请多吃一点！这个菜很好吃。", "py": "Qǐng duō chī yīdiǎn! Zhège cài hěn hǎochī.", "vi": "Mời ăn thêm một chút! Món này ngon lắm."}, {"sp": "B", "han": "谢谢！已经吃得很饱了。", "py": "Xièxie! Yǐjīng chī de hěn bǎo le.", "vi": "Cảm ơn! Tôi đã ăn rất no rồi."}, {"sp": "A", "han": "再喝一点汤吧。", "py": "Zài hē yīdiǎn tāng ba.", "vi": "Húp thêm một chút canh nhé."}, {"sp": "B", "han": "好的，谢谢！今天的饭菜真好吃。", "py": "Hǎo de, xièxie! Jīntiān de fàncài zhēn hǎochī.", "vi": "Được, cảm ơn! Cơm hôm nay ngon thật."}], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
+ZH_SPEAK.push({"id": "s1-cha", "stage": 1, "title": "Mời bạn uống trà", "topic": "Ẩm thực", "hook": "“请喝茶！” — mời trà là câu đầu tiên khi khách đến nhà.", "lines": [{"sp": "A", "han": "请喝茶！", "py": "Qǐng hē chá!", "vi": "Mời uống trà!"}, {"sp": "B", "han": "谢谢！这是什么茶？", "py": "Xièxie! Zhè shì shénme chá?", "vi": "Cảm ơn! Đây là trà gì?"}, {"sp": "A", "han": "这是绿茶，很好喝。", "py": "Zhè shì lǜchá, hěn hǎohē.", "vi": "Đây là trà xanh, rất ngon."}, {"sp": "B", "han": "真好喝！我很喜欢。", "py": "Zhēn hǎohē! Wǒ hěn xǐhuān.", "vi": "Ngon thật! Tôi rất thích."}], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
+ZH_SPEAK.push({"id": "s6-changcheng", "stage": 6, "title": "Kể về Vạn Lý Trường Thành", "topic": "Lịch sử", "hook": "“不到长城非好汉。” — chưa đến Trường Thành thì chưa phải hảo hán.", "lines": [{"sp": "A", "han": "你去过长城吗？", "py": "Nǐ qù guò Chángchéng ma?", "vi": "Bạn đã từng đến Trường Thành chưa?"}, {"sp": "B", "han": "去过！我去的是八达岭。", "py": "Qù guò! Wǒ qù de shì Bādálǐng.", "vi": "Đi rồi! Tôi đi Bát Đạt Lĩnh."}, {"sp": "A", "han": "长城长吗？爬上去累吗？", "py": "Chángchéng cháng ma? Pá shangqù lèi ma?", "vi": "Trường Thành có dài không? Leo lên có mệt không?"}, {"sp": "B", "han": "很长，也很累，但是站在上面看远方，真的很美。", "py": "Hěn cháng, yě hěn lèi, dànshì zhàn zài shàngmian kàn yuǎnfāng, zhēn de hěn měi.", "vi": "Rất dài, cũng rất mệt, nhưng đứng trên đó nhìn ra xa thì thật sự rất đẹp."}], "note": "Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
+ZH_SPEAK.push({"id":"s4-duanwujie","stage":4,"title":"Kể về Tết Đoan Ngọ","topic":"Lễ hội","hook":"“端午安康！” — Đoan Ngọ chúc nhau an khang, vì đây là ngày tưởng nhớ Khuất Nguyên.","lines":[{"sp":"A","han":"端午节你吃粽子了吗？","py":"Duānwǔjié nǐ chī zòngzi le ma?","vi":"Tết Đoan Ngọ bạn đã ăn bánh ú chưa?"},{"sp":"B","han":"吃了！我妈妈包的粽子很好吃。","py":"Chī le! Wǒ māma bāo de zòngzi hěn hǎochī.","vi":"Ăn rồi! Bánh ú mẹ tôi gói ngon lắm."},{"sp":"A","han":"你去看赛龙舟了吗？","py":"Nǐ qù kàn sài lóngzhōu le ma?","vi":"Bạn có đi xem đua thuyền rồng không?"},{"sp":"B","han":"去了！几十个人一起划船，跟着鼓声，真热闹。","py":"Qù le! Jǐ shí ge rén yīqǐ huá chuán, gēnzhe gǔshēng, zhēn rènao.","vi":"Đi rồi! Mấy chục người cùng chèo thuyền theo tiếng trống, náo nhiệt thật."}],"note":"Nghe bằng giọng đọc máy zh-CN, không phải audio thu sẵn. Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng); bài luyện này không có AI chấm 4 tiêu chí (AI chấm 4 tiêu chí chỉ ở bài thi Nói HSKK, dành cho VIP)."});
 ZH_ROLE.push({"id": "s2-bainian", "stage": 2, "title": "Đi chúc Tết", "setting": "Mùng Một Tết. Bạn đến nhà họ hàng chúc Tết.", "you": "Khách chúc Tết", "partner": "Bà họ hàng", "goal": "Chúc Tết lịch sự, nhận lì xì và cảm ơn.", "turns": [{"from": "partner", "han": "新年好！快请进。", "py": "Xīnnián hǎo! Kuài qǐng jìn.", "vi": "Chúc mừng năm mới! Mau vào nhà đi."}, {"from": "you", "han": "新年快乐！祝您身体健康！", "py": "Xīnnián kuàilè! Zhù nín shēntǐ jiànkāng!", "vi": "Chúc mừng năm mới! Chúc bà mạnh khỏe!"}, {"from": "partner", "han": "谢谢！你也一样，学习进步！", "py": "Xièxie! Nǐ yě yīyàng, xuéxí jìnbù!", "vi": "Cảm ơn! Cháu cũng vậy, học tập tiến bộ nhé!"}, {"from": "you", "han": "谢谢！这是我给您带的礼物。", "py": "Xièxie! Zhè shì wǒ gěi nín dài de lǐwù.", "vi": "Cảm ơn bà! Đây là quà tôi mang tặng bà."}, {"from": "partner", "han": "你太客气了。来，拿个红包。", "py": "Nǐ tài kèqi le. Lái, ná ge hóngbāo.", "vi": "Cháu khách sáo quá. Này, nhận bao lì xì đi."}, {"from": "you", "han": "谢谢！祝您新年快乐，万事如意！", "py": "Xièxie! Zhù nín xīnnián kuàilè, wànshì rúyì!", "vi": "Cảm ơn bà! Chúc bà năm mới vui vẻ, vạn sự như ý!"}], "chunks": ["新年快乐！ — Chúc mừng năm mới!", "祝您身体健康！ — Chúc bà mạnh khỏe!", "谢谢！ — Cảm ơn!", "红包 — Bao lì xì"], "tip": "Chúc Tết người lớn: dùng 您 (nín, kính ngữ) thay vì 你; nhận lì xì thì nhận bằng hai tay và cảm ơn.", "note": "Thoại đối tác nghe bằng giọng đọc máy zh-CN. Tình huống này là tự luyện nhập vai, không chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm."});
 ZH_ROLE.push({"id": "s3-shangyue", "stage": 3, "title": "Cùng gia đình ngắm trăng", "setting": "Tối Trung thu. Bạn cùng gia đình ngồi trong sân ngắm trăng.", "you": "Con cháu trong nhà", "partner": "Ông nội", "goal": "Ngắm trăng cùng gia đình, ăn bánh trung thu và chúc nhau vui vẻ.", "turns": [{"from": "partner", "han": "今晚的月亮真圆啊！", "py": "Jīn wǎn de yuèliang zhēn yuán a!", "vi": "Trăng tối nay thật tròn!"}, {"from": "you", "han": "是啊，爷爷。我们一起吃月饼吧。", "py": "Shì a, yéye. Wǒmen yīqǐ chī yuèbǐng ba.", "vi": "Vâng, ông nội. Chúng ta cùng ăn bánh trung thu nhé."}, {"from": "partner", "han": "好。月饼是圆的，代表一家人团团圆圆。", "py": "Hǎo. Yuèbǐng shì yuán de, dàibiǎo yī jiā rén tuántuán yuányuán.", "vi": "Được. Bánh trung thu hình tròn, tượng trưng cho gia đình đoàn viên sum họp."}, {"from": "you", "han": "爷爷，您先吃。", "py": "Yéye, nín xiān chī.", "vi": "Ông nội, ông ăn trước đi."}, {"from": "partner", "han": "好孩子。你也吃。", "py": "Hǎo háizi. Nǐ yě chī.", "vi": "Cháu ngoan. Cháu cũng ăn đi."}, {"from": "you", "han": "月饼真好吃！中秋快乐，爷爷！", "py": "Yuèbǐng zhēn hǎochī! Zhōngqiū kuàilè, yéye!", "vi": "Bánh trung thu ngon thật! Trung thu vui vẻ, ông nội!"}], "chunks": ["中秋快乐！ — Trung thu vui vẻ!", "月饼 — Bánh trung thu", "赏月 — Ngắm trăng", "团团圆圆 — Đoàn viên sum họp"], "tip": "Ăn bánh trung thu: mời người lớn ăn trước; bánh tròn tượng trưng cho đoàn viên — nói được ý này là hiểu văn hóa Trung thu.", "note": "Thoại đối tác nghe bằng giọng đọc máy zh-CN. Tình huống này là tự luyện nhập vai, không chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm."});
 ZH_ROLE.push({"id": "s4-songli", "stage": 4, "title": "Tặng quà cho thầy giáo", "setting": "Bạn đến nhà thầy giáo, mang theo một hộp trà làm quà.", "you": "Học trò", "partner": "Thầy giáo (王老师)", "goal": "Tặng quà lịch sự: đưa bằng hai tay, dùng kính ngữ.", "turns": [{"from": "you", "han": "王老师，您好！", "py": "Wáng lǎoshī, nín hǎo!", "vi": "Thầy Vương, chào thầy!"}, {"from": "partner", "han": "你好！快请进。", "py": "Nǐ hǎo! Kuài qǐng jìn.", "vi": "Chào bạn! Mau vào nhà đi."}, {"from": "you", "han": "这是我给您带的茶叶，请您收下。", "py": "Zhè shì wǒ gěi nín dài de cháyè, qǐng nín shōu xià.", "vi": "Đây là trà tôi mang tặng thầy, xin thầy nhận cho."}, {"from": "partner", "han": "谢谢！你太客气了。", "py": "Xièxie! Nǐ tài kèqi le.", "vi": "Cảm ơn! Bạn khách sáo quá."}, {"from": "you", "han": "不客气。我很感谢您教我中文。", "py": "Bú kèqi. Wǒ hěn gǎnxiè nín jiāo wǒ Zhōngwén.", "vi": "Không có gì. Tôi rất cảm ơn thầy đã dạy tôi tiếng Trung."}, {"from": "partner", "han": "你学习很努力，老师很高兴。", "py": "Nǐ xuéxí hěn nǔlì, lǎoshī hěn gāoxìng.", "vi": "Bạn học rất chăm chỉ, thầy rất vui."}], "chunks": ["您好！ — Chào ngài!", "请您收下。 — Xin ngài nhận cho.", "谢谢！ — Cảm ơn!", "不客气。 — Không có gì."], "tip": "Tặng quà người lớn: đưa bằng hai tay, nói “请您收下”; gọi thầy cô bằng họ + 老师, không gọi thẳng tên.", "note": "Thoại đối tác nghe bằng giọng đọc máy zh-CN. Tình huống này là tự luyện nhập vai, không chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù)."});
