@@ -1066,16 +1066,16 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
       }
     }
     if (worstWord) reasons.push("từ “" + worstWord.text + "” chưa đúng (" + pct(worstWord.prob) + ")");
-    if (worstPhone) reasons.push("âm /" + worstPhone.ipa + "/ trong “" + worstPhone.word + "” chưa đúng (" + pct(worstPhone.prob) + ")");
+    if (worstPhone) reasons.push("âm /" + dispPhone(worstPhone.ipa) + "/ trong “" + worstPhone.word + "” chưa đúng (" + pct(worstPhone.prob) + ")");
     if (worstTone) reasons.push("thanh điệu “" + worstTone.text + "” chưa đúng (cần thanh " + worstTone.expected + ", nghe chưa rõ " + pct(worstTone.prob) + ")");
-    var scoreReason = worstScore ? ("âm /" + worstScore.ipa + "/ trong “" + worstScore.word + "” điểm âm " + pct(worstScore.score) + " (cần ≥ " + Math.round(GATE_PHONE_SCORE_EN * 100) + "%)") : null;
+    var scoreReason = worstScore ? ("âm /" + dispPhone(worstScore.ipa) + "/ trong “" + worstScore.word + "” điểm âm " + pct(worstScore.score) + " (cần ≥ " + Math.round(GATE_PHONE_SCORE_EN * 100) + "%)") : null;
     if (scoreReason) reasons.push(scoreReason);
     var outReasons = reasons.slice(0, 2);
     if (scoreReason && outReasons.indexOf(scoreReason) < 0) outReasons.push(scoreReason); /* lý do cổng score phải nêu tên âm (REPORT_PROSCORE §0 đk 3) */
     /* v294: lỗi chính duy nhất theo ưu tiên đối chiếu (gắn ngoài) > điểm âm >
        âm prob > thanh điệu > từ > tổng; kèm dữ kiện có cấu trúc để P3 sửa
        đúng lỗi và gán âm yếu đúng âm sai thật (không suy từ chữ lý do). */
-    var mainReason = scoreReason || (worstPhone ? reasons.filter(function (r) { return r.indexOf("âm /" + worstPhone.ipa + "/") === 0; })[0] : null)
+    var mainReason = scoreReason || (worstPhone ? reasons.filter(function (r) { return r.indexOf("âm /" + dispPhone(worstPhone.ipa) + "/") === 0; })[0] : null)
       || (worstTone ? reasons.filter(function (r) { return r.indexOf("thanh điệu") === 0; })[0] : null) || outReasons[0] || "";
     var mainKind = scoreReason ? "score" : (worstPhone ? "phone" : (worstTone ? "tone" : (worstWord ? "word" : (reasons.length ? "total" : ""))));
     return { passed: reasons.length === 0, reasons: outReasons, toneHints: toneHints, mainReason: mainReason, mainKind: mainKind,
@@ -1115,7 +1115,7 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
     var reason = "";
     if (failed) {
       reason = "nghe giống “" + altText + "” hơn “" + targetText + "”";
-      if (meta.targetIpa) reason += " — âm đích /" + meta.targetIpa + "/" + (meta.altIpa ? " (nghe như /" + meta.altIpa + "/)" : "");
+      if (meta.targetIpa) reason += " — âm đích /" + dispPhone(meta.targetIpa) + "/" + (meta.altIpa ? " (nghe như /" + dispPhone(meta.altIpa) + "/)" : "");
     }
     return { passed: !failed, diffWord: diffWord, diffPhone: diffPhone, altText: altText, targetText: targetText, reason: reason };
   }
@@ -1131,24 +1131,24 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
     "n": "Đầu lưỡi chạm chỗ lợi ngay sau răng trên, ngân qua mũi.",
     "ŋ": "Đọc “ng” cuối từ rồi dừng, đừng thêm “g” phía sau.",
     "p": "Mím môi rồi bật hơi mạnh; tay trước miệng phải thấy hơi.",
-    "b": "Như /p/ nhưng cổ họng rung.",
+    "b": "Mím môi bật ra, cổ họng rung — đặt tay lên cổ phải thấy rung.",
     "t": "Đầu lưỡi chạm chỗ lợi sau răng trên rồi bật ra kèm hơi; cuối từ cũng bật rõ, đừng nuốt.",
-    "d": "Như /t/ nhưng cổ họng rung; cuối từ đừng nuốt.",
+    "d": "Đầu lưỡi chạm chỗ lợi sau răng trên rồi bật ra, cổ họng rung; cuối từ đừng nuốt.",
     "k": "Phần sau của lưỡi nâng lên chạm phía trong trên của miệng rồi bật hơi ra.",
-    "g": "Như /k/ nhưng cổ họng rung.",
+    "g": "Phần sau lưỡi nâng lên chạm phía trong trên của miệng rồi bật ra, cổ họng rung.",
     "f": "Răng trên chạm nhẹ môi dưới rồi thổi, như “ph” trong “phở”.",
-    "v": "Như /f/ nhưng cổ họng rung.",
+    "v": "Răng trên chạm nhẹ môi dưới rồi thổi, cổ họng rung.",
     "θ": "Thò đầu lưỡi giữa hai răng rồi thổi hơi.",
-    "ð": "Lưỡi giữa hai răng như /θ/ nhưng cổ họng rung.",
+    "ð": "Thò đầu lưỡi giữa hai răng rồi thổi hơi, cổ họng rung.",
     "s": "Răng gần khép, đầu lưỡi gần chỗ lợi sau răng trên, xì hơi dài và mảnh.",
-    "z": "Như /s/ nhưng cổ họng rung ong ong.",
+    "z": "Răng gần khép, đầu lưỡi gần chỗ lợi sau răng trên, xì hơi dài và mảnh, cổ họng rung.",
     "ʃ": "Môi hơi chu ra, lưỡi đưa ra sau một chút, xì hơi tròn và mềm.",
-    "ʒ": "Như /ʃ/ nhưng cổ họng rung.",
-    "tʃ": "Bật lưỡi như /t/ rồi xì ngay như /ʃ/, dính liền.",
-    "dʒ": "Như /tʃ/ nhưng cổ họng rung.",
+    "ʒ": "Môi hơi chu ra, lưỡi đưa ra sau một chút, xì hơi tròn và mềm, cổ họng rung.",
+    "tʃ": "Chặn lưỡi bật ra rồi xì hơi ngay sau đó, dính liền nhau.",
+    "dʒ": "Chặn lưỡi bật ra rồi xì hơi ngay sau đó, dính liền nhau, cổ họng rung.",
     "h": "Há miệng theo nguyên âm sau, thở hơi ra rõ.",
     "l": "Đầu lưỡi chạm chỗ lợi sau răng trên, hơi thoát ra hai bên lưỡi.",
-    "l̴": "Đầu lưỡi chạm chỗ lợi sau răng trên, phần sau lưỡi nâng lên, đọc trầm và tối hơn.",
+    "l̴": "Đầu lưỡi chạm chỗ lợi sau răng trên, phần sau lưỡi nâng lên; đọc trầm xuống, đừng đọc nhẹ như “l” đầu từ.",
     "r": "Đầu lưỡi cong lên nhưng không chạm vào đâu, không rung lưỡi; môi hơi tròn.",
     "ɹ": "Đầu lưỡi cong lên nhưng không chạm vào đâu, không rung lưỡi; môi hơi tròn.",
     "w": "Chu môi như “u” rồi mở nhanh sang nguyên âm sau.",
@@ -1201,9 +1201,9 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
     "ɑ": "Miệng mở rộng đọc “a” (phần a trong -ang/-ao).",
     "ɛ": "Miệng mở vừa, đọc gần như “e” (phần e trong -ie/-ian).",
     "ə": "Đọc nhẹ và lướt, gần như “ơ” ngắn (phần e trong -en/-eng).",
-    "ɤ": "Môi không tròn, đọc từ sâu trong miệng, gần như “ơ” (e trong ge, ke).",
+    "ɤ": "Môi không tròn, miệng mở vừa, đọc như “ơ” ngắn (e trong ge, ke).",
     "i": "Miệng cười nhẹ, lưỡi nâng cao.",
-    "ɨ": "Giữ nguyên vị trí lưỡi của âm đầu rồi ngân nhẹ tiếp (zhi/chi/shi/ri, zi/ci/si).",
+    "ɨ": "Đọc xong âm đầu thì giữ nguyên miệng và lưỡi rồi ngân nhẹ tiếp, nghe như “ư” rất ngắn (zhi, zi).",
     "u": "Chu môi như huýt sáo.",
     "ʊ": "Môi tròn nhẹ, đọc ngắn (phần u trong -ou/-ong).",
     "y": "Chu môi như đọc “u” nhưng trong miệng đọc “i” (ü).",
@@ -1303,10 +1303,10 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
       "ɪ>ɛ": "Đang nghe như /ɛ/: khép miệng bớt, lưỡi cao hơn.",
       "eɪ>ɛ": "Đang nghe như /ɛ/ đơn: trượt thêm lên “i” ở cuối.",
       "eɪ>e": "Chưa nghe rõ phần trượt: đọc “ê” rồi trượt lên “i”.",
-      "aɪ>i": "Mất phần “a” đầu: há “a” rõ rồi mới khép lên “i”.",
-      "aɪ>aʊ": "Đang trượt về “u”: cuối âm phải dẹt miệng lên “i”.",
+      "aɪ>i": "Đang nghe thiếu phần “a” đầu: há “a” rõ rồi mới khép lên “i”.",
+      "aɪ>aʊ": "Đang nghe trượt về “u”: cuối âm phải dẹt miệng lên “i”.",
       "aɪ>ɔɪ": "Âm đầu đang tròn: há “a” không tròn môi rồi lên “i”.",
-      "oʊ>ɑ": "Chưa tròn môi cuối: tròn môi dần về “u”.",
+      "oʊ>ɑ": "Đang nghe thiếu phần tròn môi cuối: tròn môi dần về “u”.",
       "ɔ>ɜ˞": "Đang nghe như “ơ”: tròn môi lại, lưỡi lùi sau.",
       "ɜ˞>ɔ": "Đang nghe như /ɔ/: thả lỏng môi, lưỡi ở giữa miệng.",
       "ɜ˞>ɛ": "Đang nghe như /ɛ/: lưỡi ở giữa, kéo dài như “ơ”.",
@@ -1317,7 +1317,7 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
       "t>d": "Đang nghe như /d/: tắt rung cổ họng, bật hơi rõ hơn.",
       "l>r": "Đang nghe như /r/: đầu lưỡi phải chạm chỗ lợi sau răng trên.",
       "ɹ>l": "Đang nghe như /l/: đầu lưỡi cong lên, không chạm vào đâu cả.",
-      "l̴>ɜ˞": "Âm cuối đang thành “ơ”: đầu lưỡi chạm chỗ lợi sau răng trên, đọc trầm xuống."
+      "l̴>ɜ˞": "Đang nghe thành “ơ”: đầu lưỡi chạm chỗ lợi sau răng trên, đọc trầm xuống."
     },
     zh: {
       "n>l": "Đang nghe như l: hơi phải ra bằng mũi, đầu lưỡi chạm chỗ lợi sau răng trên.",
@@ -1327,16 +1327,16 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
       "p>pʰ": "Đang thổi hơi mạnh như p: đọc nhẹ như b, đừng thổi hơi ra.",
       "k>kʰ": "Đang thổi hơi mạnh như k: đọc nhẹ như g, đừng thổi hơi ra.",
       "tɕ>tɕʰ": "Đang thổi hơi mạnh như q: đọc nhẹ như j, đừng thổi hơi ra.",
-      "tɕʰ>tɕ": "Chưa thổi hơi ra: đọc q kèm hơi thổi mạnh, tay trước miệng phải thấy hơi.",
+      "tɕʰ>tɕ": "Đang nghe thiếu hơi thổi ra: đọc q kèm hơi thổi mạnh, tay trước miệng phải thấy hơi.",
       "ɕ>tɕ": "Đang nghe như j: đừng chặn lưỡi bật ra, chỉ xì hơi qua khe hẹp.",
       "f>x": "Đang nghe như h: răng trên phải chạm môi dưới.",
-      "ʈʂ>ts": "Lưỡi chưa cuộn: cuộn đầu lưỡi lên cho zh.",
-      "ʈʂʰ>tsʰ": "Lưỡi chưa cuộn: cuộn đầu lưỡi lên và bật hơi cho ch.",
-      "ʂ>s": "Lưỡi chưa cuộn: cuộn đầu lưỡi lên cho sh.",
+      "ʈʂ>ts": "Đang nghe như z: cuộn đầu lưỡi lên cho zh.",
+      "ʈʂʰ>tsʰ": "Đang nghe như c: cuộn đầu lưỡi lên và bật hơi cho ch.",
+      "ʂ>s": "Đang nghe như s: cuộn đầu lưỡi lên cho sh.",
       "ʐ>l": "Đang nghe như l: cuộn đầu lưỡi lên, cổ họng rung nhẹ.",
       "y>u": "Đang nghe như u: môi chu như u nhưng lưỡi như i (ü).",
-      "aɪ>eɪ": "Âm đầu chưa mở: há “a” rộng rồi khép lên i (ai).",
-      "ɑʊ>oʊ": "Âm đầu chưa mở: há “a” rộng rồi tròn môi (ao)."
+      "aɪ>eɪ": "Đang nghe âm đầu chưa mở: há “a” rộng rồi khép lên i (ai).",
+      "ɑʊ>oʊ": "Đang nghe âm đầu chưa mở: há “a” rộng rồi tròn môi (ao)."
     },
     tp: {
       "tʃ>tʃʰ": "Đang thổi hơi mạnh như ㅊ: đọc ㅈ nhẹ, đừng thổi hơi ra.",
@@ -1347,15 +1347,27 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
       "l>n": "Đang nghe như ㄴ: đầu lưỡi chạm chỗ lợi sau răng trên, hơi không qua mũi.",
       "k>n": "Âm cuối đang thành -n: chặn phần sau lưỡi lại cho -k, đừng ngân qua mũi.",
       "p>m": "Âm cuối đang thành -m: mím môi chặn lại cho -p, đừng ngân qua mũi.",
-      "h>": "Âm ㅎ đang mất: thở hơi nhẹ cho rõ ở đầu từ."
+      "h>": "Đang nghe mất âm ㅎ: thở hơi nhẹ cho rõ ở đầu từ."
     }
   };
   /* TP tense đối chiếu: target thường nghe thành căng và ngược lại.
      altIpa bằng targetIpa nên phải khóa theo cờ tense, không theo IPA. */
   var PRON_TIP_TP_TENSE_PAIR = {
     "plain>tense": "Đang nghe gồng và mạnh quá như âm căng: thả lỏng cổ họng, bật nhẹ hơn.",
-    "tense>plain": "Chưa đủ gồng và gọn (âm căng): cổ họng hơi gồng, bật mạnh nhưng đừng thổi hơi ra."
+    "tense>plain": "Đang nghe chưa đủ gồng và gọn (âm căng): cổ họng hơi gồng, bật mạnh nhưng đừng thổi hơi ra."
   };
+  /* v297 (Agent B): nhan vi tri cua mot am trong tu — de dong tong ket
+     khong mo ho khi cung ky hieu am xuat hien 2 lan (S2-01 v296: "test"
+     /t/ dau do + /t/ cuoi xanh). TP: am cuoi am tiet / am cang ghi rieng. */
+  function pronPosLabel(pi, total, tp, lang) {
+    /* v297: nhan ngan "dau/giua/cuoi" (khong "dau tu") de lop dau giu
+       trong ngan sach QT-34 45 tu (test v294); van ro vi dong nao cung
+       noi ve cac am trong 1 tu. TP: am cuoi khoi chu giu "cuoi chu". */
+    var pos = (pi === 0) ? "đầu" : (pi === total - 1 ? "cuối" : "giữa");
+    if (tp && tp.isFinal && (lang === "tp" || lang === "ko")) return "cuối chữ";
+    if (tp && tp.phone && tp.phone.tense === true) return pos + ", căng";
+    return pos;
+  }
   function pronTipFor(lang, ipa, targetPhone, isFinal) {
     if (lang === "zh") return PRON_TIP_ZH[ipa] || "";
     if (lang === "tp" || lang === "ko") {
@@ -1455,7 +1467,7 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
     function places(refs, withIpa) {
       var seen = [], out = [];
       refs.forEach(function (r) {
-        var p = withIpa ? "/" + r.ipa + "/ trong “" + r.word + "”" : "“" + r.word + "”";
+        var p = withIpa ? "/" + dispPhone(r.ipa) + "/" + (r.pos ? " " + r.pos : "") + " trong “" + r.word + "”" : "“" + r.word + "”";
         if (seen.indexOf(p) < 0) { seen.push(p); out.push(p); }
       });
       var head = out.join(", ");
@@ -1468,6 +1480,10 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
         var tp = dw.flat[pi] || {};
         if (dp.state === "bad") {
           var heardIpa = "", heardText = "", body = "";
+          /* v297: contrast cap tu (phoneIdx -1, vd "right" nghe thanh
+             "righ") — giu lai altText/altIpa de dong sua am do noi duoc
+             "may nghe thanh gi" (dong contrast-word rieng da bo). */
+          if (conActive && con.wordIdx === wi && con.phoneIdx === -1) { heardIpa = con.altIpa || ""; heardText = con.altText || ""; }
           if (conActive && con.wordIdx === wi && con.phoneIdx === pi) {
             heardIpa = con.altIpa || ""; heardText = con.altText || "";
             var pairTable = PRON_TIP_PAIR[lang === "tc" || lang === "t5" ? "en" : lang] || {};
@@ -1476,12 +1492,12 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
               body = (tp.phone && tp.phone.tense === true)
                 ? PRON_TIP_TP_TENSE_PAIR["tense>plain"] : PRON_TIP_TP_TENSE_PAIR["plain>tense"];
             }
-            if (!body && heardIpa === "(mất âm cuối)") body = "Âm cuối đang bị nuốt mất: giữ rõ âm /" + dp.ipa + "/ ở cuối từ, đừng bỏ.";
-            if (!body && heardIpa) body = "Nghe gần như /" + heardIpa + "/ — " + (pronTipFor(lang, dp.ipa, tp.phone, tp.isFinal) || "nghe mẫu rồi đọc lại âm này.");
+            if (!body && heardIpa === "(mất âm cuối)") body = "Âm cuối đang bị nuốt mất: giữ rõ âm /" + dispPhone(dp.ipa) + "/ ở cuối từ, đừng bỏ.";
+            if (!body && heardIpa) body = "Nghe gần như /" + dispPhone(heardIpa) + "/ — " + (pronTipFor(lang, dp.ipa, tp.phone, tp.isFinal) || "nghe mẫu rồi đọc lại âm này.");
             if (!body && heardText) body = "Nghe gần giống “" + heardText + "” — " + (pronTipFor(lang, dp.ipa, tp.phone, tp.isFinal) || "nghe mẫu rồi đọc lại âm này.");
           }
           if (!body) body = pronTipFor(lang, dp.ipa, tp.phone, tp.isFinal);
-          if (!body) body = "Nghe mẫu rồi đọc lại riêng âm /" + dp.ipa + "/ cho rõ.";
+          if (!body) body = "Nghe mẫu rồi đọc lại riêng âm /" + dispPhone(dp.ipa) + "/.";
           /* v296 (Linh 15:33): moi am do co du 2 y — (1) CHUA DAT DO DAU tu
              du kien cham that: contrast nghe thanh am khac, prob thap, hoac
              diem cham thap; (2) SUA THE NAO = meo mieng/luoi/hoi o body.
@@ -1489,26 +1505,39 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
              nhan (vd "may nghe am nay chua ro"). Body da mo dau bang
              "Dang nghe nhu/Nghe gan nhu/Am cuoi dang bi nuot" thi giu nguyen
              vi da co ca do dau + cach sua. */
-          var causeKnown = /^(Đang nghe như|Nghe gần như|Âm cuối đang bị nuốt)/.test(body);
+          /* v297: "Am cuoi dang..." (cap doi chieu / mat am cuoi) da co
+             nguyen nhan; "Am cuoi -k:" (meo TP_FINAL) chi la cach sua nen
+             van them tien to do dau phia truoc. */
+          var causeKnown = /^(Đang|Nghe|Âm cuối đang)/.test(body);
           if (!causeKnown) {
             var cause = "";
-            if (conActive && con.wordIdx === wi && con.phoneIdx === pi && heardIpa) cause = "máy nghe thành /" + heardIpa + "/";
+            if (conActive && con.wordIdx === wi && con.phoneIdx === pi && heardIpa) cause = "máy nghe thành /" + dispPhone(heardIpa) + "/";
             else if (conActive && con.wordIdx === wi && con.phoneIdx === pi && heardText) cause = "máy nghe giống “" + heardText + "”";
+            else if (conActive && con.wordIdx === wi && con.phoneIdx === -1 && heardText) cause = "máy nghe thành “" + heardText + "”";
             else if (typeof dp.prob === "number" && !isNaN(dp.prob) && dp.prob < gates.PHONE_PROB) cause = "máy nghe âm này chưa rõ (độ chắc chắn thấp)";
             else cause = "máy chấm âm này chưa đạt";
             body = cause + " — " + body;
           }
+          /* SUA 12/12 v297 (C2): KHOI PHUC dong noi them "; nghe giống "X"
+             hơn "Y"" ma B (6a) da bo vi tuong trung dong contrast-word.
+             That ra trong renderPhonemeResult day la CACH DUY NHAT ly do
+             doi chieu cap-tu hien ra: details LOC co y loai contrast.reason
+             (comment v296: dong ghi chu lop dau da neu), mainReason khong
+             render o lop dau; bo dong nay la mat han cau "nghe giống "nan"
+             hơn "man"" o ca man/nan (test v293 C3 giu tu v293). Dong chi
+             chay khi heardText CHUA co trong body nen khong lap lai ca
+             "right" (body da co "righ" trong tien to do dau). */
           if (heardText && body.indexOf(heardText) < 0) body = body.replace(/\.$/, "") + "; nghe giống “" + heardText + "” hơn “" + (con.targetText || w.text || "") + "”.";
           var tenseKey = tp.phone && tp.phone.tense === true ? ":tense" : "";
           var finalKey = tp.isFinal && (lang === "tp" || lang === "ko") ? ":final" : "";
           (function (bodyCopy) {
             push(lang + ":bad:" + dp.ipa + tenseKey + finalKey + ">" + heardIpa,
-              { wi: wi, pi: pi, kind: "phone", ipa: dp.ipa, word: w.text || "" },
+              { wi: wi, pi: pi, kind: "phone", ipa: dp.ipa, word: w.text || "", pos: pronPosLabel(pi, dw.phones.length, tp, lang) },
               function (refs) { return places(refs, true) + ": " + bodyCopy; });
           })(body);
         } else if (dp.state === "unknown") {
           push(lang + ":unknown:" + dp.ipa,
-            { wi: wi, pi: pi, kind: "unknown", ipa: dp.ipa, word: w.text || "" },
+            { wi: wi, pi: pi, kind: "unknown", ipa: dp.ipa, word: w.text || "", pos: pronPosLabel(pi, dw.phones.length, tp, lang) },
             function (refs) { return places(refs, true) + ": máy chưa nghe rõ âm này — nghe mẫu rồi đọc lại."; });
         }
       });
@@ -1529,7 +1558,7 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
             (function (expNameCopy) {
               push("zh:tone-hint:" + exp,
                 { wi: wi, pi: -1, syl: si, kind: "tone-hint", ipa: "thanh " + expNameCopy, word: sy.text || w.text || "" },
-                function (refs) { return places(refs, false) + " cần thanh " + expNameCopy + ", máy nghe chưa rõ — nghe mẫu rồi đọc lại nếu muốn (chưa tính trượt)."; });
+                function (refs) { return places(refs, false) + " cần thanh " + expNameCopy + " — máy nghe chưa rõ, nghe mẫu rồi đọc lại (chưa tính trượt)."; });
             })(expName);
           }
         });
@@ -1558,19 +1587,19 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
         (function (allGoodCopy, wordText) {
           notes.push({ key: lang + ":word:" + wi, refs: [{ wi: wi, pi: -1, kind: "word", ipa: "", word: wordText }],
             lineFn: function () { return allGoodCopy
-              ? "Các âm trong “" + wordText + "” đều đạt, nhưng đọc liền cả từ chưa đạt — nghe mẫu rồi đọc lại cả từ một hơi."
+              ? "Đọc liền cả từ “" + wordText + "” chưa đạt — nghe mẫu rồi đọc lại cả từ một hơi."
               : "Cả từ “" + wordText + "” chưa đạt vì máy chưa nghe rõ hết các âm — nghe mẫu rồi đọc lại."; } });
         })(allGood, w.text || "");
       }
     });
-    if (conActive && con.phoneIdx === -1) {
+    if (conActive && con.phoneIdx === -1 && !anyBadAll0) {
       var cwi = typeof con.wordIdx === "number" ? con.wordIdx : 0;
       var cw = (result.words || [])[cwi] || {};
       notes.push({ key: lang + ":contrast-word:" + cwi, refs: [{ wi: cwi, pi: -1, kind: "contrast-word", ipa: con.targetIpa || "", word: cw.text || con.targetText || "" }],
         lineFn: function () {
           var s = "Nghe gần giống “" + (con.altText || "") + "” hơn “" + (con.targetText || cw.text || "") + "”";
-          if (con.targetIpa) s += " — chú ý âm /" + con.targetIpa + "/" + (con.altIpa ? " (nghe như /" + con.altIpa + "/)" : "");
-          return s + " — nghe mẫu rồi đọc lại từ này.";
+          if (con.targetIpa) s += " — âm /" + dispPhone(con.targetIpa) + "/" + (con.altIpa ? " nghe như " + (con.altIpa === "(mất âm cuối)" ? "mất âm cuối" : "/" + dispPhone(con.altIpa) + "/") : "");
+          return s + ".";
         } });
     }
     var total = result.scores ? result.scores.total : result.prob;
@@ -1580,16 +1609,16 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
       var allGoodAll = allPhones.length > 0 && allPhones.every(function (dp) { return dp.state === "good"; });
       notes.push({ key: lang + ":total", refs: [{ wi: -1, pi: -1, kind: "total", ipa: "", word: "" }],
         lineFn: function () { return allGoodAll
-          ? "Các âm đều đạt, nhưng đọc liền cả câu chưa đạt — nghe mẫu rồi đọc lại liền mạch một hơi."
+          ? "Đọc liền cả câu chưa đạt — nghe mẫu rồi đọc lại liền mạch một hơi."
           : "Chưa đạt vì máy chưa nghe rõ hết các âm — nghe mẫu rồi đọc lại."; } });
     }
     if (!dispWords.length || dispWords.every(function (dw) { return !dw.phones.length; })) {
       notes.push({ key: lang + ":no-phones", refs: [{ wi: -1, pi: -1, kind: "unknown", ipa: "", word: "" }],
-        lineFn: function () { return "Chưa đo được từng âm ở lượt này — máy chưa nghe rõ, — nghe mẫu rồi đọc lại."; } });
+        lineFn: function () { return "Chưa đo được từng âm ở lượt này — máy chưa nghe rõ, nghe mẫu rồi đọc lại."; } });
     }
-    if (con && con.feedback && con.altText) {
+    if (con && con.feedback && con.altText && !anyBadAll0) {
       notes.push({ key: lang + ":feedback", refs: [{ wi: typeof con.wordIdx === "number" ? con.wordIdx : -1, pi: -1, kind: "feedback", ipa: "", word: con.targetText || "" }],
-        lineFn: function () { return "Gợi ý: máy nghe gần giống “" + con.altText + "” — nghe mẫu rồi đọc lại nếu muốn (chưa tính trượt)."; } });
+        lineFn: function () { return "Nghe gần giống “" + con.altText + "” — nghe mẫu rồi đọc lại (chưa tính trượt)."; } });
     }
     /* v296 (Linh 14:55): nhan xet du 3 y ro tung y — (1) phan CHUA DAT
        liet ke du am do, (2) phan DA DAT liet ke du am xanh BANG CHU (khong
@@ -1597,11 +1626,12 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
        Am chua nghe ro co dong rieng san, khong xep vao dat/chua dat. */
     var sumBad = [], sumGood = [], anyPhoneSum = false;
     dispWords.forEach(function (dw) {
-      var bads = [], goods = [];
-      dw.phones.forEach(function (dp) {
+      var bads = [], goods = [], seenBad = {}, seenGood = {};
+      dw.phones.forEach(function (dp, pi) {
         anyPhoneSum = true;
-        if (dp.state === "bad") bads.push("/" + dp.ipa + "/");
-        else if (dp.state === "good") goods.push("/" + dp.ipa + "/");
+        var lbl = "/" + dispPhone(dp.ipa) + "/ " + pronPosLabel(pi, dw.phones.length, dw.flat[pi] || {}, lang);
+        if (dp.state === "bad" && !seenBad[lbl]) { seenBad[lbl] = 1; bads.push(lbl); }
+        else if (dp.state === "good" && !seenGood[lbl]) { seenGood[lbl] = 1; goods.push(lbl); }
       });
       if (lang === "zh" && dw.word.syllables) dw.word.syllables.forEach(function (sy) {
         if (sy.tone_expected === null || sy.tone_expected === undefined) return;
@@ -1617,7 +1647,7 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
       var sumNotes = [
         { key: lang + ":sum-bad", refs: [{ wi: -1, pi: -1, kind: "sum-bad", ipa: "", word: "" }],
           lineFn: function () { return sumBad.length
-            ? "✗ Chưa đạt: " + sumBad.join("; ") + " — cách sửa ở dưới đây."
+            ? "✗ Chưa đạt: " + sumBad.join("; ") + "."
             : "✗ Chưa đạt: không có âm nào đỏ."; } },
         { key: lang + ":sum-good", refs: [{ wi: -1, pi: -1, kind: "sum-good", ipa: "", word: "" }],
           lineFn: function () { return sumGood.length
@@ -1675,7 +1705,7 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
     var open = (lang === "zh" || lang === "tp" || lang === "ko") ? "[" : "/";
     var close = (lang === "zh" || lang === "tp" || lang === "ko") ? "]" : "/";
     var plainIpa = dispWords.map(function (dw) {
-      return dw.phones.map(function (dp) { return dp.ipa; }).join("");
+      return dw.phones.map(function (dp) { return dispPhone(dp.ipa); }).join("");
     }).join(" ");
     var html = '<div class="pron-focus" data-pron-focus="1">';
     html += '<p class="pron-verdict ' + (check.passed ? "pron-ok" : "pron-warn") + '">' + (check.passed ? "Đạt ✓" : "Chưa đạt ✗") + " · " + pct(total) + ' <span class="mut">(máy ước lượng)</span></p>';
@@ -1694,7 +1724,7 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
           }
           var tense = (lang === "tp" || lang === "ko") && tp.phone && tp.phone.tense === true;
           var stateLabel = dp.state === "bad" ? "chưa đạt" : (dp.state === "good" ? "đạt" : "chưa đo được");
-          inner += '<button type="button" class="pron-phone pron-ph is-' + dp.state + " pron-" + dp.state + '" data-wi="' + wi + '" data-pi="' + pi + '" data-word="' + esc(w.text || "") + '" data-ipa="' + esc(dp.ipa) + '"' + (dp.fromTarget ? ' data-target-only="1"' : "") + ' aria-label="Âm ' + esc(dp.ipa) + (tense ? " căng" : "") + " " + stateLabel + ' — bấm nghe mẫu">' + esc(dp.ipa)
+          inner += '<button type="button" class="pron-phone pron-ph is-' + dp.state + " pron-" + dp.state + '" data-wi="' + wi + '" data-pi="' + pi + '" data-word="' + esc(w.text || "") + '" data-ipa="' + esc(dispPhone(dp.ipa)) + '"' + (dp.fromTarget ? ' data-target-only="1"' : "") + ' aria-label="Âm ' + esc(dispPhone(dp.ipa)) + (tense ? " căng" : "") + " " + stateLabel + ' — bấm nghe mẫu">' + esc(dispPhone(dp.ipa))
             + (tense ? '<span class="pron-tense" aria-hidden="true">căng</span>' : "") + "</button>";
           /* ZH: số thanh superscript sau âm tiết (đỏ khi thanh trượt, gợi ý
              không đỏ, noToneGate không đánh dấu). Căn theo flat target;
@@ -1999,7 +2029,7 @@ function pronTargetKey(lang, kind, sym, idx) {
   if (kind === "sandhi") return "zh:sandhi:" + sym + ":" + idx; /* sym = "33"/"bu"/"yi" */
   if (kind === "bs") return "tp:bs:" + sym + ":" + idx; /* v293 biến âm TP: sym = lessonIdx, idx = exIdx (hợp đồng C1) */
   if (kind === "spk") return lang + ":spk:" + sym + ":" + idx; /* v293 ZH + v294 EN/TC/TP: sym = lessonRef, idx = sentIdx */
-  var lk = sym;
+  var lk = dispPhone(sym);
   if (lang === "tc") { try { lk = tcSym(sym); } catch (e) {} }
   var key = lang + ":" + kind + ":" + lk;
   if (idx !== undefined && idx !== null) key += ":" + idx;
@@ -2142,7 +2172,7 @@ function pronFlowAnchorData(track, sym) {
   try {
     if (track === "en" || track === "tc") {
       var useTc = track === "tc", p = phEntry(sym);
-      d.dispSym = useTc ? tcSym(sym) : sym;
+      d.dispSym = dispPhone(useTc ? tcSym(sym) : sym);
       d.anchor = phExampleWord(sym, useTc); d.anchorVi = phExampleVi(sym, useTc);
       var pair = useTc ? TC_PH_PAIRS[tcSym(sym)] : RB_PH_PAIRS[sym];
       d.pairWord = pronFlowSafePairWord(track, sym, d.anchor, pair && pair.b);
@@ -2412,8 +2442,8 @@ function pronPerceptionWire(l, track, sym) {
       return '<button class="btn perc-opt" data-i="' + i + '" style="min-height:44px"><b>' + esc(main) + '</b> <span class="mut">' + esc(sub) + '</span></button>';
     }).join("");
     b.innerHTML = '<div class="qblock"><p><b>Nghe phân biệt ' + esc(st.contrast ? st.contrast.label : "") + '</b> · câu ' + (st.idx + 1) + '/' + st.items.length + (it.novelPair ? ' · từ mới' : '') + '</p>'
-      + '<p class="mut">' + (it.contextType === "sentence" ? "Nghe cả câu, chú ý từ đích rồi chọn đúng." : "Nghe từ rồi chọn đúng.") + ' Giọng máy — chưa phải nhiều giọng thật.</p>'
-      + ((tr === "zh" || tr === "tp") ? '<p class="mut">Phiên âm trong bài này cần đối chiếu giáo trình.</p>' : '')
+      + '<p class="mut">' + (it.contextType === "sentence" ? "Nghe cả câu, chú ý từ đích rồi chọn đúng." : "Nghe từ rồi chọn đúng.") + (st.idx === 0 ? ' Giọng máy — chưa phải nhiều giọng thật.' : '') + '</p>'
+      + ((tr === "zh" || tr === "tp") && st.idx === 0 ? '<p class="mut">Phiên âm trong bài này cần đối chiếu giáo trình.</p>' : '')
       + '<div class="row"><button class="btn' + (st.answered ? '' : ' btn-primary pron-main-btn') + '" id="percHear">🔊 Nghe</button></div>'
       + '<div class="row">' + optHtml + '</div>'
       + '<div id="percFeed">' + (st.msg || "") + '</div>'
@@ -2649,7 +2679,7 @@ function pronWordTargetKey(track, sym, word) {
     if (!want) return null;
     var cands = [];
     if (sym) {
-      var lk = sym;
+      var lk = dispPhone(sym);
       if (lang === "tc") { try { lk = tcSym(sym); } catch (e) {} }
       cands.push(lang + ":word:" + lk);
       for (var i = 0; i < 40; i++) cands.push(lang + ":exw:" + lk + ":" + i);
@@ -2990,7 +3020,7 @@ function pronLessonEntry(lang, sym) {
 /* Tra video theo IPA của âm vừa bấm: EN/TC tra bảng RB_PH (chuẩn hóa ː→:,
    TC đổi Mỹ→Anh); ZH tra thanh mẫu (bỏ ʰ); TP không tra được IPA→jamo. */
 function pronVideoEntry(lang, phoneIpa) {
-  var want = String(phoneIpa || "");
+  var want = dispPhone(String(phoneIpa || ""));
   if (lang === "en" || lang === "tc") {
     try {
       var all = RB_PH1.concat(RB_PH2);
@@ -3030,14 +3060,14 @@ function pronMouthVideoOpener(lang, lessonSym, lessonEntry, slotEl) {
     if (!slotEl) return;
     var found = pronVideoEntry(lang, phoneIpa);
     if (found) {
-      slotEl.innerHTML = '<p><b>🎥 Khẩu hình âm /' + esc(found.sym) + '/:</b></p>' + pronMouthVideoHTML(lang, found.entry, found.sym);
+      slotEl.innerHTML = '<p><b>🎥 Khẩu hình âm /' + esc(dispPhone(found.sym)) + '/:</b></p>' + pronMouthVideoHTML(lang, found.entry, found.sym);
       return;
     }
     if (lessonEntry && lessonEntry.vid) {
-      slotEl.innerHTML = '<p><b>🎥 Khẩu hình âm /' + esc(lessonSym) + '/ (âm đang học):</b></p><p class="mut">Âm /' + esc(phoneIpa) + '/ chưa có video khẩu hình riêng — xem video âm đang học rồi nghe mẫu lại.</p>' + pronMouthVideoHTML(lang, lessonEntry, lessonSym);
+      slotEl.innerHTML = '<p><b>🎥 Khẩu hình âm /' + esc(dispPhone(lessonSym)) + '/ (âm đang học):</b></p><p class="mut">Âm /' + esc(dispPhone(phoneIpa)) + '/ chưa có video khẩu hình riêng — xem video âm đang học rồi nghe mẫu lại.</p>' + pronMouthVideoHTML(lang, lessonEntry, lessonSym);
       return;
     }
-    slotEl.innerHTML = '<p class="mut">Âm /' + esc(phoneIpa) + '/ chưa có video khẩu hình riêng — bấm vào âm để nghe mẫu rồi đọc theo.</p>';
+    slotEl.innerHTML = '<p class="mut">Âm /' + esc(dispPhone(phoneIpa)) + '/ chưa có video khẩu hình riêng — bấm vào âm để nghe mẫu rồi đọc theo.</p>';
   };
 }
 /* Đồng hồ mức thu: thanh mức + nhãn sống (đang nghe… / ổn / quá nhỏ / quá to). */
@@ -4386,7 +4416,7 @@ function pronSrsJudge(key, ok) {
   }
   saveState(); return e;
 }
-function pronSrsLabel(e) { return e.kind === "word" ? ('Từ "' + e.word + '" — âm /' + e.sym + '/') : ('Âm /' + e.sym + '/' + (e.symVi ? ' — ' + e.symVi : '')); }
+function pronSrsLabel(e) { return e.kind === "word" ? ('Từ "' + e.word + '" — âm /' + dispPhone(e.sym) + '/') : ('Âm /' + dispPhone(e.sym) + '/' + (e.symVi ? ' — ' + dispPhone(e.symVi) : '')); }
 function pronSrsWordFor(e) {
   if (e.kind === "word") return e.word;
   var d = null; try { d = pronWeakData(e.track); } catch (err) {}
@@ -4395,7 +4425,7 @@ function pronSrsWordFor(e) {
   var dg = pronWeakDiagSym(e.track, e.sym);
   if (dg && dg.w) return dg.w;
   if (dg && dg.show) return dg.show;
-  var ex = (e.track === "tc" && typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[tcSym(e.sym)]) ? TC_PH_ALL_EXAMPLES[tcSym(e.sym)] : ((typeof RB_PH_ALL_EXAMPLES !== "undefined") ? RB_PH_ALL_EXAMPLES[e.sym] : null); /* v237 W-B: ôn SRS âm yếu TC đọc từ TOEIC */
+  var ex = (e.track === "tc" && typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[tcSym(dispPhone(e.sym))]) ? TC_PH_ALL_EXAMPLES[tcSym(dispPhone(e.sym))] : ((typeof RB_PH_ALL_EXAMPLES !== "undefined") ? RB_PH_ALL_EXAMPLES[dispPhone(e.sym)] : null); /* v237 W-B: ôn SRS âm yếu TC đọc từ TOEIC */
   if (ex) return ex;
   return e.sym;
 }
@@ -5629,7 +5659,7 @@ function todayWeakTasks(track) {
     if (out.length >= 2) return;
     if (adaptiveIsDone("weak:" + track + ":" + i)) return;
     var words = (s.words || []).slice(0, 3).map(function (w) { return w.show || w.w || ""; }).filter(Boolean);
-    out.push({ kind: "weak", key: "weak:" + track + ":" + s.sym, title: "Luyện âm yếu /" + s.sym + "/ — " + s.words.length + " từ còn sai",
+    out.push({ kind: "weak", key: "weak:" + track + ":" + s.sym, title: "Luyện âm yếu /" + dispPhone(s.sym) + "/ — " + s.words.length + " từ còn sai",
       detail: (words.length ? "Từ còn sai: " + words.join(", ") + ". " : "") + "Học ngay âm này ở bài âm.",
       action: "weak:" + track + ":" + i });
   });
@@ -5753,7 +5783,7 @@ function adaptiveNextStep(track) {
 }
 function adaptiveNextData(track) {
   var w = adaptiveWeakestSound(track);
-  if (w) return { kind: "weak", title: "Luyện lại âm /" + w.sym + "/ trước", why: "Vì bạn còn yếu âm /" + w.sym + "/ (" + w.words.length + " từ còn sai) — luyện lại âm này trước khi sang bài mới.", action: "weakSym:" + track + ":" + w.sym, sym: w.sym };
+  if (w) return { kind: "weak", title: "Luyện lại âm /" + dispPhone(w.sym) + "/ trước", why: "Vì bạn còn yếu âm /" + dispPhone(w.sym) + "/ (" + w.words.length + " từ còn sai) — luyện lại âm này trước khi sang bài mới.", action: "weakSym:" + track + ":" + w.sym, sym: w.sym };
   var due = adaptiveDueCounts(track);
   if (due.total > 0) return { kind: "review", title: "Ôn mục đến hạn", why: "Vì còn mục đến hạn ôn hôm nay — ôn xong rồi học bài mới sẽ nhớ lâu hơn.", action: "review" }; /* v213 A2: bo so muc den han — so chi giu o hero "On truoc" / VIEC HOM NAY. */
   var good = false;
@@ -5771,7 +5801,7 @@ function adaptiveNextData(track) {
 function adaptiveNextHTML(track) {
   var d = null; try { d = adaptiveNextData(track); } catch (e) {}
   if (!d) return "";
-  var btn = d.kind === "weak" ? "Luyện âm /" + esc(d.sym || "") + "/ ngay →" : d.kind === "review" ? "Vào ôn ngay →" : d.kind === "step" ? "Học bài này →" : "Vào Ôn tập →";
+  var btn = d.kind === "weak" ? "Luyện âm /" + esc(dispPhone(d.sym || "")) + "/ ngay →" : d.kind === "review" ? "Vào ôn ngay →" : d.kind === "step" ? "Học bài này →" : "Vào Ôn tập →";
   return '<section class="card" id="adaptiveNext-' + track + '"><p class="eyebrow">GỢI Ý TIẾP THEO · LỘ TRÌNH THÍCH ỨNG</p><h3>' + esc(d.title) + '</h3><p class="mut">' + esc(d.why) + '</p><div class="row"><button class="btn" data-adaptive-go="' + esc(d.action) + '">' + btn + '</button> <button class="btn" data-adaptive-go="profile">📋 Hồ sơ học của tôi →</button></div><p class="mut">Đây chỉ là gợi ý — bạn vẫn học bài nào cũng được, không bị khóa.</p></section>';
 }
 function adaptiveProfileHTML(track) {
@@ -5788,7 +5818,7 @@ function adaptiveProfileHTML(track) {
   if (w.sounds.length) {
     h += '<h4>Âm yếu của tôi (' + w.sounds.length + ' âm · ' + (w.totalWords || 0) + ' từ còn sai)</h4>';
     w.sounds.slice(0, 5).forEach(function (s) {
-      h += '<p><b>/' + esc(s.sym) + '/</b> — ' + s.words.length + ' từ còn sai <button class="btn" data-adaptive-go="weakSym:' + track + ':' + esc(s.sym) + '">Học ngay →</button></p>';
+      h += '<p><b>/' + esc(dispPhone(s.sym)) + '/</b> — ' + s.words.length + ' từ còn sai <button class="btn" data-adaptive-go="weakSym:' + track + ':' + esc(s.sym) + '">Học ngay →</button></p>';
     });
     h += '<p><button class="btn" data-adaptive-go="pronSrs:' + track + '">🎤 Luyện âm yếu của tôi →</button></p>';
   } else {
@@ -12794,7 +12824,7 @@ function pronWordChipsHTML(words, issues, aiRes, track) {
     cls = pct == null ? "ai-seg" : (ok ? "ai-seg ai-seg-green" : "ai-seg ai-seg-red"); /* v295 binary theo verdict nghe đúng/chưa đúng, bỏ vàng; % giữ nguyên */
     var ipaAttr = hint && hint.ipa ? hint.ipa : (track ? sylFindRead(track, w) : "");
     var heardAttr = hint && hint.heard ? hint.heard : "";
-    return '<span class="' + cls + '" data-elsa-word="' + esc(w) + '" data-elsa-pct="' + (pct == null ? "" : pct) + '"' + (track ? ' data-elsa-track="' + esc(track) + '"' : '') + (ipaAttr ? ' data-elsa-ipa="' + esc(ipaAttr) + '"' : '') + (heardAttr ? ' data-elsa-heard="' + esc(heardAttr) + '"' : '') + ' title="Bấm để xem chi tiết từng âm tiết">' + esc(w) + ' ' + (ok ? '✓ ' : '✗ ') + tag + (hint ? ' (' + esc(hint.ipa || hint.sound || '') + ')' : '') + '</span>';
+    return '<span class="' + cls + '" data-elsa-word="' + esc(w) + '" data-elsa-pct="' + (pct == null ? "" : pct) + '"' + (track ? ' data-elsa-track="' + esc(track) + '"' : '') + (ipaAttr ? ' data-elsa-ipa="' + esc(ipaAttr) + '"' : '') + (heardAttr ? ' data-elsa-heard="' + esc(heardAttr) + '"' : '') + ' title="Bấm để xem chi tiết từng âm tiết">' + esc(w) + ' ' + (ok ? '✓ ' : '✗ ') + tag + (hint ? ' (' + esc(dispPhone(hint.ipa || hint.sound || '')) + ')' : '') + '</span>';
   }).join(' ');
   var note = aiRes
     ? '100% là AI nghe đúng từ đó; dưới 100% là máy ước lượng từ bản ghi nghe được, không phải điểm riêng từng âm.'
@@ -12808,17 +12838,16 @@ function pronWordChipsHTML(words, issues, aiRes, track) {
     if (hint2.heard) bits.push("máy nghe được “" + esc(hint2.heard) + "”");
     else bits.push("máy chấm từ này chưa đạt");
     if (hint2.sound || hint2.ipa) {
-      bits.push("chú ý âm /" + esc(hint2.sound || hint2.ipa) + "/");
       var _tip = (typeof PronScore !== "undefined" && PronScore.guidance && track) ? PronScore.guidance.tipFor(track === "t5" ? "en" : track, hint2.sound || hint2.ipa, null, false) : "";
-      if (_tip) bits.push(esc(_tip.replace(/\.$/, "")));
+      bits.push("/" + esc(dispPhone(hint2.sound || hint2.ipa)) + "/" + (_tip ? ": " + esc(_tip.replace(/\.$/, "")) : ""));
     }
-    return bits.length ? "<li>“" + esc(wd.word) + "”: " + bits.join(" — ") + "; nghe mẫu rồi đọc lại.</li>" : "";
+    return bits.length ? "<li>“" + esc(wd.word) + "”: " + bits.join(" — ") + ".</li>" : "";
   }).filter(Boolean);
   /* v296 (Linh 14:55): liet ke bang chu tu da dat/chua dat + cach sua o dong duoi */
   var okWords = words.filter(function (wd) { return wd && wd.ok; }).map(function (wd) { return "“" + esc(wd.word) + "”"; });
   var badWords = words.filter(function (wd) { return wd && !wd.ok; }).map(function (wd) { return "“" + esc(wd.word) + "”"; });
   var sumHtml = '<ul class="pron-notes">'
-    + "<li>✗ Chưa đạt: " + (badWords.length ? badWords.join(", ") + (fixNotes.length ? " — cách sửa ở các dòng dưới đây." : " — nghe mẫu rồi đọc lại các từ này.") : "không có từ nào đỏ.") + "</li>"
+    + "<li>✗ Chưa đạt: " + (badWords.length ? badWords.join(", ") + "." : "không có từ nào đỏ.") + "</li>"
     + "<li>✓ Đã đạt: " + (okWords.length ? okWords.join(", ") + "." : "chưa có từ nào đạt ở lượt này.") + "</li></ul>";
   return '<div class="elsa-words"><p><b>Từng từ: xanh = đúng, đỏ = chưa đúng</b></p><p>' + chips + '</p>' + sumHtml
     + (fixNotes.length ? '<ul class="pron-notes">' + fixNotes.join("") + "</ul>" : "")
@@ -12879,7 +12908,30 @@ function elsaWordPct(target, aiRes) {
    Guide lay tu du lieu san co: RB_MIRROR_TARGETS (khau hinh) + phEntry (mo ta
    am) + RB_PH_PAIRS (cap de nham); am nao thieu du lieu thi ghi "can doi chieu
    giao trinh" thay vi ket luan. */
+/* v297 (Agent B): doi thuat ngu kho trong ghi chu lay tu du lieu cu
+   (phEntry.ex, RB_MIRROR_TARGETS, RB_PH_PAIR_REASONS) sang loi doi thuong —
+   khong sua du lieu goc content-new.js (con dung o man bai hoc), chi doi
+   luc hien ghi chu cai thien. Ham GLOBAL (elsaSoundVerdictHTML va
+   renderSylDetail la ham top-level, khong thay duoc ham trong IIFE). */
+function pronPlainText(txt) {
+  if (!txt) return "";
+  var pairs = [["không rung dây thanh", "cổ họng không rung"], ["rung dây thanh", "cổ họng rung"],
+    ["dây thanh", "cổ họng"], ["nướu sau răng trên", "chỗ lợi sau răng trên"],
+    ["nướu trên", "chỗ lợi sau răng trên"], ["nướu", "chỗ lợi sau răng trên"],
+    ["vòm mềm", "phía trong trên của miệng"], ["vòm cứng", "phía trên của miệng"],
+    ["vòm miệng", "phía trên của miệng"], ["vòm", "phía trên của miệng"],
+    ["âm mũi", "âm đi qua mũi"], ["cặp tối thiểu", "cặp từ chỉ khác một âm"],
+    ["cặp đối lập", "cặp âm đối nhau"], ["âm xát", "âm xì hơi"],
+    ["hữu thanh", "cổ họng rung"], ["vô thanh", "cổ họng không rung"],
+    ["dark l", "âm /l/ cuối từ"], ["ma sát", "xì hơi"], ["batchim", "âm cuối"],
+    ["âm tiết", "phần của từ"], ["phát âm cho rõ", "đọc rõ"],
+    ["Chú ý ", ""], ["chú ý ", ""]];
+  var out = String(txt);
+  pairs.forEach(function (pr) { out = out.split(pr[0]).join(pr[1]); });
+  return out;
+}
 function elsaSoundVerdict(sym, targetWord, aiRes, useTc) {
+  sym = dispPhone(sym);
   var ent = phEntry(sym) || {};
   var mir = (typeof RB_MIRROR_TARGETS !== "undefined" && RB_MIRROR_TARGETS[sym]) || null;
   var guide = [];
@@ -12908,7 +12960,7 @@ function elsaSoundVerdict(sym, targetWord, aiRes, useTc) {
   var issue = null;
   for (var i = 0; i < iss.length; i++) if (elsaNormWord(iss[i].word) === elsaNormWord(targetWord)) { issue = iss[i]; break; }
   if (p.pct === 100) return { level: "correct", label: "✓ Đúng", heard: "", guide: guide };
-  var badSound = issue && issue.sound ? String(issue.sound) : "";
+  var badSound = issue && issue.sound ? dispPhone(String(issue.sound)) : "";
   var sim = (p.pct != null ? p.pct : 0) / 100;
   var aiScore = (aiRes.score != null) ? aiRes.score : null;
   var heardTxt = issue && issue.heard ? "AI nghe được “" + issue.heard + "”" : (aiRes.transcript ? "AI nghe được “" + aiRes.transcript + "”" : "");
@@ -12923,6 +12975,7 @@ function elsaSoundVerdict(sym, targetWord, aiRes, useTc) {
 /* v93: khoi verdict chi 2 dong <p> de panel ket qua van gon (diem + verdict 2
    dong + hanh dong + bo qua = toi da 5 dong <p>); noi dung day du nhu cu. */
 function elsaSoundVerdictHTML(sym, targetWord, aiRes, useTc) {
+  sym = dispPhone(sym);
   var v = elsaSoundVerdict(sym, targetWord, aiRes, useTc);
   var vCls = v.level === "correct" ? "ai-seg ai-seg-green" : (v.level === "none" ? "ai-seg" : "ai-seg ai-seg-red"); /* v295 binary: gần đúng = chưa đạt (đỏ), verdict/ngưỡng AI giữ nguyên */
   var h = '<div class="elsa-verdict" data-elsa-verdict="' + v.level + '" data-elsa-sym="' + esc(sym) + '">'
@@ -12930,14 +12983,20 @@ function elsaSoundVerdictHTML(sym, targetWord, aiRes, useTc) {
   if (v.level === "none") h += '<p class="mut">Chưa đo được lần này nên chưa kết luận âm đúng hay sai.</p>';
   else {
     var _plainTip = (typeof PronScore !== "undefined" && PronScore.guidance && sym) ? PronScore.guidance.tipFor(useTc ? "tc" : "en", sym, null, false) : "";
-    var _guidePlain = v.guide.join(" · ").replace(/nướu sau răng trên/g, "chỗ lợi sau răng trên").replace(/nướu trên/g, "chỗ lợi sau răng trên").replace(/nướu/g, "chỗ lợi sau răng trên")
-      .replace(/vòm mềm/g, "phía trong trên của miệng").replace(/vòm cứng/g, "phía trên của miệng")
-      .replace(/dây thanh/g, "cổ họng").replace(/batchim/g, "âm cuối").replace(/âm tiết/g, "phần của từ");
+    var _guidePlain = pronPlainText(v.guide.join(" · "));
+    /* SUA 12/12 v297 (C2): B (verdict-short) bo toan bo guide khoi details
+       "Điểm này từ đâu?" — dung cho phan "Nhìn miệng/Cách đặt" (trung voi
+       dong "Cách sửa" o tren) NHUNG vo tinh bo mat ca cau "Dễ nhầm…"
+       (cap de nham TC/EN) — thong tin KHONG trung lap o dau khac khi
+       _plainTip co gia tri; test v239/v240 giu tu v266 W1 E07. Khoi phuc
+       RIENG cac cau "Dễ nhầm" vao details, van khong khoi phuc phan guide
+       trung lap. */
+    var _deNham = pronPlainText(v.guide.filter(function (g) { return String(g).indexOf("Dễ nhầm") === 0; }).join(" · "));
     h += '<p>' + (v.level === "correct"
         ? "✓ Đã đạt: " + (sym ? "âm /" + esc(sym) + "/ trong “" + esc(targetWord) + "”" : "từ “" + esc(targetWord) + "”") + ". ✗ Chưa đạt: không có phần nào đỏ ở thẻ này."
-        : "✗ Chưa đạt: " + (sym ? "âm /" + esc(sym) + "/ trong “" + esc(targetWord) + "”" : "từ “" + esc(targetWord) + "”") + " — " + (v.heard ? esc(v.heard) : "máy chấm âm này chưa đạt") + "; cách sửa ngay dưới đây.") + '</p>'
+        : "✗ Chưa đạt: " + (sym ? "âm /" + esc(sym) + "/ trong “" + esc(targetWord) + "”" : "từ “" + esc(targetWord) + "”") + " — " + (v.heard ? esc(v.heard) : "máy chấm âm này chưa đạt") + ".") + '</p>'
       + '<p>Cách sửa: ' + esc(_plainTip || _guidePlain) + '</p>'
-      + '<details class="pron-detail"><summary>Điểm này từ đâu?</summary><p class="mut">Máy ước lượng từ kết quả nghe theo từng từ, không phải điểm riêng từng âm. ' + esc(_guidePlain) + '</p></details>';
+      + '<details class="pron-detail"><summary>Điểm này từ đâu?</summary><p class="mut">Máy ước lượng từ kết quả nghe theo từng từ, không phải điểm riêng từng âm.' + (_deNham ? ' ' + esc(_deNham) : '') + '</p></details>';
   }
   /* v131: nut mo man chi tiet tung am tiet cua dung tu nay (ELSA muc 6). */
   h += '<p><button class="dimlink" data-syl-detail-word="' + esc(targetWord) + '" data-syl-detail-sym="' + esc(sym || "") + '">🔍 Xem chi tiết từng âm tiết →</button></p>';
@@ -12975,12 +13034,12 @@ function elsaZhSyllableHTML(aiRes) {
     return '<span class="' + cls + '" data-elsa-syl="' + esc(ch) + '" data-elsa-track="zh"' + (pyAttr ? ' data-elsa-pinyin="' + esc(pyAttr) + '"' : '') + (tone ? ' data-elsa-heard-tone="' + tone.heardTone + '"' : '') + ' title="Bấm để xem chi tiết âm tiết này">' + esc(ch) + ' ' + tag + '</span>';
   }).join(" ");
   var toneNote = "";
-  if (aiRes.toneIssues && aiRes.toneIssues.length) toneNote = '<ul class="pron-notes">' + aiRes.toneIssues.map(function (t) { return "<li>“" + esc(t.char) + "” (" + esc(t.pinyin) + "): máy nghe như thanh " + t.heardTone + " — nghe mẫu, đọc chậm lại đúng thanh của " + esc(t.pinyin) + " rồi đọc lại.</li>"; }).join("") + "</ul>"; /* v295 ghi chú dưới dãy */
+  if (aiRes.toneIssues && aiRes.toneIssues.length) toneNote = '<ul class="pron-notes">' + aiRes.toneIssues.map(function (t) { return "<li>“" + esc(t.char) + "” (" + esc(t.pinyin) + "): máy nghe như thanh " + t.heardTone + " — đọc chậm lại đúng thanh rồi đọc lại.</li>"; }).join("") + "</ul>"; /* v297 ghi chú dưới dãy, gọn */
   /* v296 (Linh 14:55): liet ke bang chu chu da dat/chua dat + cach sua o dong duoi */
   var okCh = aiRes.words.filter(function (wd) { return wd && wd.ok; }).map(function (wd) { return "“" + esc(wd.word) + "”"; });
   var badCh = aiRes.words.filter(function (wd) { return wd && !wd.ok; }).map(function (wd) { return "“" + esc(wd.word) + "”"; });
   var zhSum = '<ul class="pron-notes">'
-    + "<li>✗ Chưa đạt: " + (badCh.length ? badCh.join(", ") + (toneNote ? " — cách sửa ở các dòng dưới đây." : " — nghe mẫu, đọc chậm lại từng chữ rồi đọc lại.") : "không có chữ nào đỏ.") + "</li>"
+    + "<li>✗ Chưa đạt: " + (badCh.length ? badCh.join(", ") + "." : "không có chữ nào đỏ.") + "</li>"
     + "<li>✓ Đã đạt: " + (okCh.length ? okCh.join(", ") + "." : "chưa có chữ nào đạt ở lượt này.") + "</li></ul>";
   return '<div class="elsa-syl"><p><b>Lỗi theo từng âm tiết (suy ra từ kết quả nghe theo từ — chưa phải chấm từng âm tiết):</b></p><p>' + chips + '</p>' + zhSum + toneNote + '</div>';
 }
@@ -13108,13 +13167,13 @@ var SYL_GUESS_EN = [
   { w: "th", h: "t", msg: "có thể bạn đọc /θ/ thành /t/ — đầu lưỡi chưa đưa ra giữa hai răng" },
   { w: "th", h: "d", msg: "có thể bạn đọc /ð/ thành /d/ — đầu lưỡi chưa đưa ra giữa hai răng" },
   { w: "sh", h: "s", msg: "có thể bạn đọc /ʃ/ thành /s/ — môi chưa chu ra, lưỡi chưa đưa ra sau một chút" },
-  { w: "s", h: "sh", msg: "có thể bạn đọc /s/ thành /ʃ/ — lưỡi chưa hạ thấp" },
+  { w: "s", h: "sh", msg: "có thể bạn đọc /s/ thành /ʃ/ — môi chưa chu ra, lưỡi chưa đưa ra sau một chút" },
   { w: "l", h: "n", msg: "có thể bạn đọc /l/ thành /n/ — đầu lưỡi chưa chạm chỗ lợi sau răng trên, hơi đang ra qua mũi" },
   { w: "r", h: "l", msg: "có thể bạn đọc /r/ thành /l/ — đầu lưỡi đang chạm chỗ lợi sau răng trên; hãy cong lưỡi lên, không chạm vào đâu" },
   { w: "v", h: "b", msg: "có thể bạn đọc /v/ thành /b/ — răng trên chưa chạm môi dưới" },
   { w: "z", h: "s", msg: "có thể bạn đọc /z/ thành /s/ — cổ họng chưa rung; đặt tay lên cổ họng phải thấy rung" },
-  { w: "ng", h: "n", msg: "có thể bạn đọc /ŋ/ thành /n/ — lưỡi chưa lùi về sau" },
-  { w: "ch", h: "t", msg: "có thể bạn đọc /tʃ/ thành /t/ — thiếu pha xì hơi sau khi bật lưỡi (âm /tʃ/ là bật + xì, không chỉ bật)" },
+  { w: "ng", h: "n", msg: "có thể bạn đọc /ŋ/ thành /n/ — nâng phần sau lưỡi lên, ngân qua mũi như “ng” cuối từ" },
+  { w: "ch", h: "t", msg: "có thể bạn đọc /tʃ/ thành /t/ — phải bật lưỡi rồi xì hơi ngay sau đó, dính liền nhau" },
   { w: "j", h: "ch", msg: "có thể bạn đọc /dʒ/ thành /tʃ/ — cổ họng chưa rung; đặt tay lên cổ họng phải thấy rung" }
 ];
 function sylGuessWeak(word, heard, track) {
@@ -13123,11 +13182,11 @@ function sylGuessWeak(word, heard, track) {
     var jw = tpJamo(word), jh = tpJamo(heard);
     if (jw && jh) {
       var iw = TP_INIT_JAMO[jw.init], ih = TP_INIT_JAMO[jh.init];
-      if (iw && ih && iw !== ih) return "Máy nghe thành “" + heard + "” — có thể bạn đọc /" + iw + "/ thành /" + ih + "/. (Suy luận từ bản ghi, không phải kết luận chấm — nghe mẫu rồi đọc lại để kiểm chứng.)";
+      if (iw && ih && iw !== ih) return "Máy nghe thành “" + heard + "” — có thể bạn đọc /" + iw + "/ thành /" + ih + "/. (Máy đoán từ bản ghi — nghe mẫu rồi đọc lại để kiểm chứng.)";
     }
-    return "Máy nghe thành “" + heard + "” — chưa rõ lệch ở âm nào; nghe mẫu rồi đọc lại chậm từng phần. (Suy luận từ bản ghi, không phải kết luận chấm.)";
+    return "Máy nghe thành “" + heard + "” — chưa rõ lệch ở âm nào; nghe mẫu rồi đọc lại chậm từng phần. (Máy đoán từ bản ghi.)";
   }
-  if (track === "zh") return "Máy nghe thành “" + heard + "” — so thanh điệu ở từng chữ bên dưới để biết mình lệch thanh nào. (Suy luận từ bản ghi, không phải kết luận chấm.)";
+  if (track === "zh") return "Máy nghe thành “" + heard + "” — so thanh điệu ở từng chữ bên dưới để biết mình lệch thanh nào. (Máy đoán từ bản ghi.)";
   var w = String(word).toLowerCase(), h = String(heard).toLowerCase();
   /* v169 (N37): tach tu thanh don vi am — "sh"/"ch"/"th"/"ng" la 1 don vi,
      khong khop nham chu "s" nam trong "sh" (ship→sheep: /ʃ/ nghe dung, loi o nguyen am).
@@ -13146,12 +13205,12 @@ function sylGuessWeak(word, heard, track) {
     if (wu[i] !== hu[i]) {
       for (var j = 0; j < SYL_GUESS_EN.length; j++) {
         var g = SYL_GUESS_EN[j];
-        if (g.w === wu[i] && g.h === hu[i]) return "Máy nghe thành “" + heard + "” — " + g.msg + ". (Suy luận từ bản ghi, không phải kết luận chấm — nghe mẫu rồi đọc lại để kiểm chứng.)";
+        if (g.w === wu[i] && g.h === hu[i]) return "Máy nghe thành “" + heard + "” — " + g.msg + ". (Máy đoán từ bản ghi — nghe mẫu rồi đọc lại để kiểm chứng.)";
       }
       break;
     }
   }
-  return "Máy nghe thành “" + heard + "” — chưa rõ lệch ở âm nào; nghe mẫu rồi đọc lại chậm từng phần. (Suy luận từ bản ghi, không phải kết luận chấm.)";
+  return "Máy nghe thành “" + heard + "” — chưa rõ lệch ở âm nào; nghe mẫu rồi đọc lại chậm từng phần. (Máy đoán từ bản ghi.)";
 }
 /* So do mieng tinh ve bang code: mat cat khoang mieng, to sang vung can chu y.
    v168 (N14): bang TINH theo am (sym) — khong doan bang tu khoa trong van ban
@@ -13176,7 +13235,7 @@ function sylMouthSVG(zone) {
     + '<path d="M22 34 Q32 12 50 24" fill="none"' + mui + '/>'
     + '<path d="M266 56 L266 122" fill="none"' + hong + '/>'
     + '<path d="M288 88 L252 88" stroke="#0D9488" stroke-width="2" stroke-dasharray="4 3"/>'
-    + '<text x="150" y="164" text-anchor="middle" font-size="12" fill="#92400E">Chỗ cần chú ý: ' + label + '</text></svg>'
+    + '<text x="150" y="164" text-anchor="middle" font-size="12" fill="#92400E">Nhìn vào: ' + label + '</text></svg>'
     + '<p class="mut">Sơ đồ minh họa vị trí đặt lưỡi/môi — không phải ảnh chụp miệng thật.</p>';
 }
 /* Chuong khi doc dung / buzz khi doc sai (ELSA §3: phan hoi am thanh ngay). */
@@ -13354,7 +13413,7 @@ if (typeof document !== "undefined" && !window.__sylDeleg) { window.__sylDeleg =
 /* Man chi tiet tung am tiet — thu tu su pham: nghe phan biet truoc -> nghe mau
    (co oc sen) -> doc theo tung am tiet -> doc lai cham tang 1. */
 function tpBatchimNote(fin) {
-  var head = "Âm cuối /" + fin + "/ (batchim — âm chặn ở cuối khối chữ): ";
+  var head = "Âm cuối /" + fin + "/: ";
   if (fin === "ㅁ" || fin === "ㅂ" || fin === "ㅍ") return head + "mím môi lại rồi dừng, không bật hơi ra ngoài.";
   if (fin === "ㅇ") return head + "ngân qua mũi như “ng” cuối từ, miệng vẫn mở, đừng thêm tiếng g.";
   if (fin === "ㄴ") return head + "đầu lưỡi chạm chỗ lợi sau răng trên, hơi ra qua mũi.";
@@ -13362,13 +13421,13 @@ function tpBatchimNote(fin) {
   if (fin === "ㄱ" || fin === "ㄲ" || fin === "ㅋ") return head + "phần sau lưỡi chặn lại rồi dừng, không bật tiếng ra.";
   if (fin === "ㅎ") return head + "không khép miệng; nó làm âm sau bật hơi mạnh hơn (vd 좋다 đọc [조타]).";
   if (fin === "ㅅ" || fin === "ㅆ" || fin === "ㅈ" || fin === "ㅉ" || fin === "ㅊ" || fin === "ㅌ" || fin === "ㄷ") return head + "đọc chặn thành tiếng “t” ngắn ở đầu lưỡi, không bật hơi ra.";
-  return head + "đây là hai âm cuối ghép nhau, khi đọc chỉ phát một trong hai; âm đọc thật xem mục Biến âm bên dưới.";
+  return head + "hai âm cuối ghép nhau — khi đọc chỉ đọc một âm trong hai âm đó; âm nào đọc thật thì xem mục Biến âm bên dưới.";
 }
 function renderSylDetail(app, l) {
   var track = l.track || "en";
   pronPreload(track === "t5" ? "en" : track); /* v295: chi tiết âm tiết */
   var word = l.word || "";
-  var sym = l.sym || "";
+  var sym = dispPhone(l.sym || "");
   var speakFn = function (txt, rate) { if (track === "zh") zhSpeak(txt, rate); else if (track === "tp") tpSpeak(txt, rate); else speak(txt, rate); };
   var syls = [], zhChars = [], tpChars = [], verdict = null;
   var zhVerdicts = {};
@@ -13397,11 +13456,11 @@ function renderSylDetail(app, l) {
       return { ch: ch, init: j ? TP_INIT_JAMO[j.init] : "", med: j ? TP_MED_JAMO[j.med] : "", fin: j ? TP_FIN_JAMO[j.fin] : "" };
     });
   } else {
-    syls = elsaSplitSyllables(l.ipa);
+    syls = elsaSplitSyllables(dispPhone(l.ipa));
     if (l.aiRes && sym) verdict = elsaSoundVerdict(sym, word, l.aiRes, track === "tc");
   }
   var modelPeaks = sylModelPeaks(track, syls, zhChars, tpChars); /* v155 S18: duong bao tham chieu cho giong mau */
-  var readLine = track === "zh" ? ("Pinyin: " + (l.pinyin || "chưa có")) : (track === "tp" ? ("Phiên âm Latinh: " + (l.ipa || "chưa có trong kho")) : ("IPA: " + (l.ipa || "chưa có phiên âm trong kho")));
+  var readLine = track === "zh" ? ("Pinyin: " + (l.pinyin || "chưa có")) : (track === "tp" ? ("Phiên âm Latinh: " + (l.ipa || "chưa có trong kho")) : ("IPA: " + (dispPhone(l.ipa) || "chưa có phiên âm trong kho")));
   var h = lessonHead({ id: "", title: "Chi tiết âm tiết — “" + word + "”", type: "Phát âm" }, "");
   /* --- Tu + cach doc + verdict --- */
   h += '<div class="qblock"><p style="font-size:26px"><b>' + esc(word) + '</b></p><p class="mut">' + esc(readLine) + '</p>';
@@ -13485,7 +13544,7 @@ function renderSylDetail(app, l) {
         if (weak) {
           var guideTxt = verdict ? verdict.guide.join(" · ") : "";
           if (!guideTxt) { var pe = phEntry(sym) || {}; var mir = (typeof RB_MIRROR_TARGETS !== "undefined" && RB_MIRROR_TARGETS[sym]) || null; guideTxt = ((mir && mir.hint) ? ("Nhìn miệng: " + mir.hint + " · ") : "") + (pe.ex ? ("Cách đặt lưỡi/môi: " + pe.ex) : "cần đối chiếu giáo trình"); }
-          h += sylMouthSVG(sylMouthZone(sym)) + '<p class="mut">' + esc(guideTxt) + '</p>';
+          h += sylMouthSVG(sylMouthZone(sym)) + '<p class="mut">' + esc(pronPlainText(guideTxt)) + '</p>';
           var pr2 = (typeof RB_PH_PAIRS !== "undefined") ? RB_PH_PAIRS[sym] : null;
           if (track === "tc" && typeof TC_PH_PAIRS !== "undefined" && TC_PH_PAIRS[tcSym(sym)]) pr2 = TC_PH_PAIRS[tcSym(sym)];
           if (pr2) h += '<p class="mut">Cặp âm dễ nhầm với người Việt: ' + ((track === "tc" && pr2.partner && String(pr2.partner).indexOf("không có") === 0) ? ('tiếng Việt ' + esc(pr2.partner) + ' (vd “' + esc(pr2.a) + '”)') : ('/' + esc(track === "tc" ? tcSym(sym) : sym) + '/ — /' + esc(pr2.partner) + '/ (vd “' + esc(pr2.a) + '” — “' + esc(pr2.b) + '”)')) + '. Nghe phân biệt ở mục 1 rồi đọc theo.</p>';
@@ -13943,7 +14002,7 @@ function WeakEx_build(track) {
 }
 function WeakEx_fixText(step) {
   var it = step.item;
-  if (it.src === "pron") return (it.symVi || ("Âm /" + it.sym + "/")) + " — nghe mẫu rồi đọc to từ “" + it.word + "”.";
+  if (it.src === "pron") return (dispPhone(it.symVi) || ("Âm /" + dispPhone(it.sym) + "/")) + " — nghe mẫu rồi đọc to từ “" + it.word + "”.";
   var correct = String((it.o || [])[it.a] || "");
   var t = "Nguyên nhân: " + u3CauseLabel(it.cause || "", step.track || "") + ". Đáp án đúng: " + correct + ".";
   if (it.why) t += " " + it.why;
@@ -14001,7 +14060,7 @@ function renderWeakEx(app, l) {
   }
   var step = steps[l.i];
   var it = step.item;
-  var tag = it.src === "pron" ? ("Âm /" + it.sym + "/ · " + it.nWords + " từ còn sai") : ("Đã sai " + (it.fails || 0) + " lần");
+  var tag = it.src === "pron" ? ("Âm /" + dispPhone(it.sym) + "/ · " + it.nWords + " từ còn sai") : ("Đã sai " + (it.fails || 0) + " lần");
   var html = head + '<div class="qblock"><p><b>Câu ' + (l.i + 1) + '/' + steps.length + '</b> · ' + WeakEx_stageLabel(step.stage) + ' · ' + esc(tag) + '</p>';
   if (step.stage === "recog") {
     html += '<p><b>' + esc(it.q) + '</b></p>'
@@ -14020,7 +14079,7 @@ function renderWeakEx(app, l) {
       + '<div class="row"><input id="WeakExType" placeholder="Gõ đáp án đúng…" style="flex:1;min-width:160px"><button class="btn btn-primary" id="WeakExCheck">Kiểm tra</button></div>'
       + '<div class="why" id="WeakExWhy"></div><button class="btn btn-primary" id="WeakExNext" style="display:none">Tiếp tục →</button>';
   } else {
-    html += '<p style="font-size:30px"><b>' + esc(it.word) + '</b></p><p class="mut">' + esc(it.symVi || ("Âm /" + it.sym + "/")) + '</p><p class="mut">Nghe mẫu rồi đọc to — từ có mục chấm của bài âm thì máy chấm từng âm vị (máy ước lượng), không có thì máy kiểm tra nghe ra đúng từ. Không có mic thì gõ lại từ.</p>'
+    html += '<p style="font-size:30px"><b>' + esc(it.word) + '</b></p><p class="mut">' + esc(dispPhone(it.symVi) || ("Âm /" + dispPhone(it.sym) + "/")) + '</p><p class="mut">Nghe mẫu rồi đọc to — từ có mục chấm của bài âm thì máy chấm từng âm vị (máy ước lượng), không có thì máy kiểm tra nghe ra đúng từ. Không có mic thì gõ lại từ.</p>'
       + '<div class="row"><button class="btn" id="WeakExHear">🔊 Nghe mẫu (giọng máy)</button><button class="btn btn-primary" id="WeakExRec">🎤 Đọc to</button></div>'
       + '<p id="WeakExRecMsg" class="mut"></p><div class="pron-meter" id="WeakExMeter"></div><div class="mut" id="WeakExStatus"></div><div id="WeakExPronRes"></div>'
       + '<div class="row"><input id="WeakExType" placeholder="Hoặc gõ lại từ này…" style="flex:1;min-width:160px"><button class="btn" id="WeakExCheck">Kiểm tra</button></div>'
@@ -14837,7 +14896,7 @@ function toneYinResultHTML(points, sc, expectedTone) {
   var h = toneYinCurveSVG(points, expectedTone);
   if (!sc) return h;
   if (sc.ok) h += '<p class="ok" style="font-size:18px">✓ Đúng ' + esc(zhToneName(expectedTone)) + ' — điểm thanh điệu ' + sc.score + '/100.</p>';
-  else if (sc.best !== expectedTone) h += '<p class="warn" style="font-size:18px">Nghe giống ' + esc(zhToneName(sc.best)) + ' hơn ' + esc(zhToneName(expectedTone)) + ' — điểm ' + sc.score + '/100. Nghe mẫu rồi đọc lại, chú ý hướng lên/xuống của giọng.</p>';
+  else if (sc.best !== expectedTone) h += '<p class="warn" style="font-size:18px">Nghe giống ' + esc(zhToneName(sc.best)) + ' hơn ' + esc(zhToneName(expectedTone)) + ' — điểm ' + sc.score + '/100. Nghe mẫu rồi đọc lại.</p>';
   else h += '<p class="warn" style="font-size:18px">Chưa rõ ' + esc(zhToneName(expectedTone)) + ' — điểm ' + sc.score + '/100. Đọc to hơn, một hơi một âm tiết.</p>';
   h += '<p class="mut">Chấm thanh điệu — chạy ngay trên máy, không gửi âm thanh đi đâu.</p>';
   return h;
@@ -15005,8 +15064,8 @@ function renderTrackPron(app, l, track) {
     data.extraSentences.forEach(function (x, i7) { l.__t1texts["exs" + i7] = { text: x.text, ref: x.text, track: track }; });
     h += '<p class="mut">Cụm rồi câu đều chứa từ neo “' + esc(data.anchor) + '”. Nghe mẫu, nhại ngay theo nhịp mẫu (shadowing thật).</p>'
       + pronT1BlockHTML(l, "phr", data.phrase, data.phraseVi, track)
-      + '<div class="row"><button class="btn" id="phMirrorOpen">🪞 Soi gương</button></div>' + phMirrorBoxHTML()
       + pronP3BlockHTML(l, "sen", data.sentence, data.sentenceVi, track, false)
+      + '<div class="row"><button class="btn" id="phMirrorOpen">🪞 Soi gương</button></div>' + phMirrorBoxHTML() /* v297 D5b QT-34: gương phụ xuống cuối màn, không chen giữa cụm → câu */
       + ((data.extraPhrases.length || data.extraSentences.length)
         ? '<details class="guide-more"><summary><b>Luyện thêm cụm/câu chứa âm này</b></summary>'
           + data.extraPhrases.concat(data.extraSentences).map(function (x) { return '<p>' + esc(x.text) + ' <span class="mut">' + esc(x.sub || "") + '</span> <button class="btn" data-extra-hear="' + esc(x.text) + '">🔊</button></p>'; }).join("") + '</details>' : '');
@@ -15438,7 +15497,7 @@ function pronDiagEntryHTML(track) {
   var nDiag = (PRON_DIAG_SETS[track] || []).length;
   return '<section class="card" id="' + track + 'PronDiagCard"><h3>🎯 Chẩn đoán phát âm đầu vào</h3>'
     + '<p class="mut">' + nDiag + ' mẫu đọc to — mỗi mẫu phủ một âm khó của người Việt. Đọc to từng mẫu, xem mình yếu âm nào, rồi học đúng âm đó. Không khóa bài nào.</p>'
-    + (prev ? '<p>Lần chẩn đoán gần nhất (' + esc(prev.date || "") + '): âm nên học trước ' + (prev.weak || []).map(function (w) { return "/" + esc(w.sym) + "/"; }).join(" ") + '</p>' : '')
+    + (prev ? '<p>Lần chẩn đoán gần nhất (' + esc(prev.date || "") + '): âm nên học trước ' + (prev.weak || []).map(function (w) { return "/" + esc(dispPhone(w.sym)) + "/"; }).join(" ") + '</p>' : '')
     + '<p><button class="btn" data-pd-entry="' + track + '" style="font-size:20px;padding:12px 22px;background:#B45309;color:#fff">Làm chẩn đoán phát âm</button></p></section>';
 }
 function pronDiagWireEntry(scope) {
@@ -15511,7 +15570,7 @@ function pronDiagInviteWire(scope) {
 function pronDiagLearn(track, w) {
   var t = w.target || {};
   if (t.kind === "ph") {
-    var sym = t.sym;
+    var sym = dispPhone(t.sym);
     if (!RB_PH_ALL_EXAMPLES || !RB_PH_ALL_EXAMPLES[sym]) { openStep(stepById("pron1")); return; }
     if (phTryOpenSound(sym, track === "tc" ? { tcPron: true } : null)) { var ll = { type: "pron", step: stepById("pron1"), sound: sym, sub: 0 }; if (track === "tc") ll.tcPron = true; openLesson(ll); } /* v237 W-B: "Học ngay" từ chẩn đoán TC mở bài âm kèm cờ TC */
     return;
@@ -15583,7 +15642,7 @@ function renderPronDiag(app, l) {
     var weak = prev.weak || [];
     var h = head + '<div class="summarybox"><h2>Kết quả chẩn đoán phát âm</h2>'; /* v294 âm yếu chính trước, bảng mẫu phụ gập sau */
     if (weak.length) {
-      h += '<p><b>Âm nên học trước (' + weak.length + '):</b></p>' + weak.map(function (w, wi) { return '<p>/' + esc(w.sym) + '/ — ' + esc(w.symVi) + ' <button class="btn btn-sm" data-pd-learn="' + wi + '">Học ngay âm này →</button></p>'; }).join("");
+      h += '<p><b>Âm nên học trước (' + weak.length + '):</b></p>' + weak.map(function (w, wi) { return '<p>/' + esc(dispPhone(w.sym)) + '/ — ' + esc(w.symVi) + ' <button class="btn btn-sm" data-pd-learn="' + wi + '">Học ngay âm này →</button></p>'; }).join("");
     } else {
       h += '<p><b>Bạn đọc đúng hết ' + sets.length + ' mẫu! 🎉</b></p><p class="mut">Các âm khó trong đợt chẩn đoán này bạn đều đọc được. Hãy xem các âm khó khác nên luyện thêm ở khu phát âm.</p><p><button class="btn" id="pdMore">Xem các âm khó nên luyện thêm →</button></p>';
     }
@@ -15705,19 +15764,19 @@ function pronWeakSymInfo(track, sym) {
      roi fallback mo ban do EN — "thanh 3" thi khong loi vi co trong bo chan doan.) */
   if (track === "zh") {
     var ze = (typeof zhPronEntry === "function") ? zhPronEntry(sym) : null;
-    if (ze) return { sym: sym, symVi: ze.desc || ("âm /" + sym + "/"), target: { kind: "zhPron", sym: sym } };
-    return { sym: sym, symVi: "âm /" + sym + "/ — mở bản đồ âm tiếng Trung để học lại", target: { kind: "zhPron" } };
+    if (ze) return { sym: sym, symVi: ze.desc || ("âm /" + dispPhone(sym) + "/"), target: { kind: "zhPron", sym: sym } };
+    return { sym: sym, symVi: "âm /" + dispPhone(sym) + "/ — mở bản đồ âm tiếng Trung để học lại", target: { kind: "zhPron" } };
   }
   /* v123: tu con sai TP buoc 4 luu sym la jamo tran ("ㄱ") — khong co trong bo
      chan doan ("ㄱ chùng") nen tra thang ve bai am Hangul. */
-  if (track === "tp") { var te = tpPronEntry(sym); if (te) return { sym: sym, symVi: "âm /" + sym + "/ — ví dụ: " + te.ex + " (" + te.exv + ")", target: { kind: "tpPron", sym: sym } }; }
+  if (track === "tp") { var te = tpPronEntry(sym); if (te) return { sym: sym, symVi: "âm /" + dispPhone(sym) + "/ — ví dụ: " + te.ex + " (" + te.exv + ")", target: { kind: "tpPron", sym: sym } }; }
   if (track === "en" || track === "tc") {
     var p = (typeof phEntry === "function") ? phEntry(sym) : null;
     var ex = (typeof RB_PH_ALL_EXAMPLES !== "undefined") ? RB_PH_ALL_EXAMPLES[sym] : null;
-    if (track === "tc" && typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[tcSym(sym)]) { var tcC = tcPhCard(TC_PH_ALL_EXAMPLES[tcSym(sym)]); if (p || ex) return { sym: sym, symVi: "âm /" + tcSym(sym) + "/ — ví dụ: " + TC_PH_ALL_EXAMPLES[tcSym(sym)] + (tcC && tcC.vi ? " (" + tcC.vi + ")" : ""), target: { kind: "ph", sym: sym } }; } /* v237 W-B: thẻ Âm yếu TC hiện ví dụ TOEIC */
-    if (p || ex) return { sym: sym, symVi: "âm /" + sym + "/ — ví dụ: " + (p ? p.w : ex) + (p && p.vi ? " (" + p.vi + ")" : ""), target: { kind: "ph", sym: sym } };
+    if (track === "tc" && typeof TC_PH_ALL_EXAMPLES !== "undefined" && TC_PH_ALL_EXAMPLES[tcSym(sym)]) { var tcC = tcPhCard(TC_PH_ALL_EXAMPLES[tcSym(sym)]); if (p || ex) return { sym: sym, symVi: "âm /" + dispPhone(tcSym(sym)) + "/ — ví dụ: " + TC_PH_ALL_EXAMPLES[tcSym(sym)] + (tcC && tcC.vi ? " (" + tcC.vi + ")" : ""), target: { kind: "ph", sym: sym } }; } /* v237 W-B: thẻ Âm yếu TC hiện ví dụ TOEIC */
+    if (p || ex) return { sym: sym, symVi: "âm /" + dispPhone(sym) + "/ — ví dụ: " + (p ? p.w : ex) + (p && p.vi ? " (" + p.vi + ")" : ""), target: { kind: "ph", sym: sym } };
   }
-  return { sym: sym, symVi: "âm /" + sym + "/", target: { kind: "ph", sym: sym } };
+  return { sym: sym, symVi: "âm /" + dispPhone(sym) + "/", target: { kind: "ph", sym: sym } };
 }
 function pronWeakData(track) {
   var bySym = {}, order = [];
@@ -15729,7 +15788,7 @@ function pronWeakData(track) {
        khong bao gio roi ve ban do 44 am EN. */
     if (!target) { var info = pronWeakSymInfo(track, sym); if (info) { target = info.target; if (!symVi) symVi = info.symVi; } }
     var e = bySym[sym];
-    if (!e) { e = { sym: sym, symVi: symVi || ("âm /" + sym + "/"), target: target || null, words: [], seen: {} }; bySym[sym] = e; order.push(sym); }
+    if (!e) { e = { sym: sym, symVi: symVi || ("âm /" + dispPhone(sym) + "/"), target: target || null, words: [], seen: {} }; bySym[sym] = e; order.push(sym); }
     if (word && word.w && !e.seen[word.w]) { e.seen[word.w] = true; e.words.push(word); }
     if (word && word.src === "diag") e.fromDiag = true;
   };
@@ -15769,9 +15828,9 @@ function pronWeakHTML(track, hideEntry) {
       /* v172 F5: nguoi xep chang >=2 ma chan doan yeu thanh/van mau thi goi y
          on lai dung buoc Pinyin do (nut phu, khong thay nut "Hoc ngay"). */
       var zhPhIdx = (track === "zh" && state.zhEntryPlaced && state.zhEntryPlaced.stage >= 2) ? zhPhStepForSym(s.sym) : -1;
-      return '<div class="weak-sound" data-weak-sym="' + esc(s.sym) + '"><p><b>/' + esc(s.sym) + '/</b> — ' + esc(s.symVi) + ' · <b>' + s.words.length + ' từ còn sai</b> <button class="btn btn-sm" data-pd-weak-learn="' + i + '">Học ngay âm này →</button>'
+      return '<div class="weak-sound" data-weak-sym="' + esc(dispPhone(s.sym)) + '"><p><b>/' + esc(dispPhone(s.sym)) + '/</b> — ' + esc(s.symVi) + ' · <b>' + s.words.length + ' từ còn sai</b> <button class="btn btn-sm" data-pd-weak-learn="' + i + '">Học ngay âm này →</button>'
         + (zhPhIdx >= 0 ? ' <button class="btn btn-sm" data-pd-zhph-learn="' + i + '">Ôn lại bước Pinyin: ' + esc(ZH_PH_STEPS[zhPhIdx].title) + '</button>' : '') + '</p>'
-        + (shown.length ? '<p class="mut">Từ còn sai (bấm vào từ để xem chi tiết từng âm tiết): ' + shown.map(function (w) { return '<span class="ai-seg" data-elsa-word="' + esc(w.w || w.show) + '" data-elsa-track="' + track + '" data-elsa-sym="' + esc(s.sym) + '" title="Bấm để xem chi tiết từng âm tiết">' + esc(w.show) + '</span>' + (w.read ? ' (' + esc(w.read) + ')' : '') + (w.vi ? ' — ' + esc(w.vi) : ''); }).join('; ') + (more > 0 ? '; …còn ' + more + ' từ nữa' : '') + '.</p>' : '<p class="mut">Âm này yếu trong chẩn đoán — chưa ghi từ sai cụ thể.</p>')
+        + (shown.length ? '<p class="mut">Từ còn sai (bấm vào từ để xem chi tiết từng âm tiết): ' + shown.map(function (w) { return '<span class="ai-seg" data-elsa-word="' + esc(w.w || w.show) + '" data-elsa-track="' + track + '" data-elsa-sym="' + esc(dispPhone(s.sym)) + '" title="Bấm để xem chi tiết từng âm tiết">' + esc(w.show) + '</span>' + (w.read ? ' (' + esc(w.read) + ')' : '') + (w.vi ? ' — ' + esc(w.vi) : ''); }).join('; ') + (more > 0 ? '; …còn ' + more + ' từ nữa' : '') + '.</p>' : '<p class="mut">Âm này yếu trong chẩn đoán — chưa ghi từ sai cụ thể.</p>')
         + '</div>';
     }).join("");
   }
@@ -15805,7 +15864,7 @@ function pronWeakStripHTML() {
   var track = (typeof state !== "undefined" && state.track) || "en";
   var d = pronWeakData(track);
   if (!d.sounds.length) return "";
-  var syms = d.sounds.slice(0, 5).map(function (s) { return "/" + s.sym + "/"; }).join(" ");
+  var syms = d.sounds.slice(0, 5).map(function (s) { return "/" + dispPhone(s.sym) + "/"; }).join(" ");
   return '<button class="dimlink" id="homeWeakLink">🎯 Âm yếu: ' + esc(syms) + ' · ' + d.totalWords + ' từ còn sai →</button>';
 }
 /* v267 D-A13: so muc den han on trong stat-strip trang chu — dung dueCountAll
@@ -19901,7 +19960,7 @@ function phTryOpenSound(sym, extra) {
   var cur = phNextSym();
   var tc = (typeof curLesson !== "undefined" && curLesson && curLesson.tcStep) ? curLesson.tcStep : null;
   var tcp = (typeof curLesson !== "undefined" && curLesson && curLesson.tcPron) ? true : false; /* v237 W-B: giu co TC khi mo qua hop khoa */
-  showLockModal("Âm /" + sym + "/ mở khi bạn học xong âm /" + cur + "/ trước đã — phát âm học theo thứ tự. Âm yếu từ chẩn đoán thì mở thẳng để sửa đúng bệnh; âm đã bỏ qua cũng không chặn đường.", "/" + cur + "/", function () { var l2 = { type: "pron", step: stepById("pron1"), sound: cur, sub: 0 }; if (tc) l2.tcStep = tc; if (tcp) l2.tcPron = true; if (extra) { if (extra.tcStep) l2.tcStep = extra.tcStep; if (extra.tcPron) l2.tcPron = true; } openLesson(l2); });
+  showLockModal("Âm /" + dispPhone(sym) + "/ mở khi bạn học xong âm /" + cur + "/ trước đã — phát âm học theo thứ tự. Âm yếu từ chẩn đoán thì mở thẳng để sửa đúng bệnh; âm đã bỏ qua cũng không chặn đường.", "/" + cur + "/", function () { var l2 = { type: "pron", step: stepById("pron1"), sound: cur, sub: 0 }; if (tc) l2.tcStep = tc; if (tcp) l2.tcPron = true; if (extra) { if (extra.tcStep) l2.tcStep = extra.tcStep; if (extra.tcPron) l2.tcPron = true; } openLesson(l2); });
   return false;
 }
 function phBtnHTML(sym, useTc) {
@@ -19912,11 +19971,17 @@ function phBtnHTML(sym, useTc) {
   if (phDone(key)) { cls = "done"; st = " ✓ Đã xong"; }
   else if (key === cur) { cls = "cur"; st = " ▶ Đang học"; }
   else if (!phOpenSym(key)) { cls = "lock"; st = " 🔒 Chưa mở"; } /* v211: khoa tuan tu */
-  return '<button class="ph-btn ' + cls + '" data-s="' + esc(key) + '">/' + esc(useTc ? tcSym(sym) : sym) + '/<br><span class="mut">' + esc(ex) + '</span><br><span class="mut">' + st + '</span></button>'; /* v286 SYS-2: nút TC hiện ký hiệu Mỹ, data-s giữ khóa Anh */
+  return '<button class="ph-btn ' + cls + '" data-s="' + esc(key) + '">/' + esc(dispPhone(useTc ? tcSym(sym) : sym)) + '/<br><span class="mut">' + esc(ex) + '</span><br><span class="mut">' + st + '</span></button>'; /* v286 SYS-2: nút TC hiện ký hiệu Mỹ, data-s giữ khóa Anh */
 }
 /* Tách IPA thành từng âm bằng phép khớp dài nhất với bảng 44 âm (kỹ thuật của
    web cũ, dữ kiện là phiên âm của chính thẻ từ trong kho) — "từ chứa âm X"
    là chứa thật theo phiên âm đó, không đoán theo chữ viết. */
+/* v297 (Linh 12/12): HIEN THI cho nguoi hoc — am /ɹ/ (U+0279, ky hieu IPA
+   cua am r tieng Anh/My trong du lieu cham) hien la "r" cho nguoi hoc quen.
+   CHI doi luc hien thi: du lieu goc/target/prob/khoa tra cuu giu nguyen ɹ.
+   Moi cho hien ky hieu am cho nguoi hoc deu di qua ham nay. */
+function dispPhone(s) { return String(s == null ? "" : s).replace(/ɹ/g, "r"); }
+
 var PH_TOK_ORDER = ["tʃ", "dʒ", "i:", "u:", "i", "u", "ɑ:", "ɑ", "ɔ:", "ɔɪ", "ɔ", "eɪ", "aɪ", "əʊ", "oʊ", "aʊ", "ɪə", "ɪr", "eə", "ɛr", "ʊə", "ʊr", "ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ɜ:", "ɝ", "ə", "ɚ", "p", "b", "t", "d", "k", "ɡ", "f", "v", "θ", "ð", "s", "z", "ʃ", "ʒ", "h", "m", "n", "ŋ", "l", "r", "w", "j"]; /* v286 SYS-2: +oʊ/ɪr/ɛr/ʊr/ɑ/ɔ/ɚ/ɝ (IPA Mỹ TC); dạng dài trước dạng ngắn cùng đầu (ɑ: trước ɑ, ɪr trước ɪ) */ /* v168 (N12): +i, +u sau "u:" — "i:"/"u:" dung truoc nen tach dai van dung */
 function phTokIpa(ipa) {
   var raw = String(ipa || "").replace(/[/.]/g, "").replace(/ː/g, ":");
@@ -20117,6 +20182,7 @@ function phMapHTML(sym, useTc, keepOpen) {
 }
 var PH_STEP_NAMES = PRON_FLOW_SCREEN_NAMES.slice(); /* v294: 7 màn, gồm Track 5 */
 function phStepGoal(sub, sym) {
+  sym = dispPhone(sym);
   var goals = [
     "Nghe từ neo của âm /" + sym + "/.",
     "Chỉ xem video khẩu hình của âm /" + sym + "/.",
@@ -20310,7 +20376,7 @@ function renderPron(app, l) {
   var diagTrack = useTcMap ? "tc" : "en"; /* v238 W-B: the chan doan tren ban do 44 am theo track mo ban do */
   var diagPrev = (state.pronDiag || {})[diagTrack];
   var nDiagMap = (PRON_DIAG_SETS[diagTrack] || []).length;
-  html += '<section class="card"><h3>🎯 Chẩn đoán phát âm đầu vào</h3><p class="mut">' + nDiagMap + ' mẫu đọc to — mỗi mẫu phủ một âm khó của người Việt. Đọc to từng mẫu, xem mình yếu âm nào, rồi học đúng âm đó. Không khóa bài nào.</p>' + (diagPrev ? '<p> Lần chẩn đoán gần nhất (' + esc(diagPrev.date || "") + '): âm nên học trước ' + (diagPrev.weak || []).map(function (s) { return "/" + esc(s.sym) + "/"; }).join(" ") + '</p>' : '') + '<p><button class="btn" id="phEntryBtn" style="font-size:20px;padding:12px 22px;background:#B45309;color:#fff">Làm chẩn đoán phát âm</button></p></section>';
+  html += '<section class="card"><h3>🎯 Chẩn đoán phát âm đầu vào</h3><p class="mut">' + nDiagMap + ' mẫu đọc to — mỗi mẫu phủ một âm khó của người Việt. Đọc to từng mẫu, xem mình yếu âm nào, rồi học đúng âm đó. Không khóa bài nào.</p>' + (diagPrev ? '<p> Lần chẩn đoán gần nhất (' + esc(diagPrev.date || "") + '): âm nên học trước ' + (diagPrev.weak || []).map(function (s) { return "/" + esc(dispPhone(s.sym)) + "/"; }).join(" ") + '</p>' : '') + '<p><button class="btn" id="phEntryBtn" style="font-size:20px;padding:12px 22px;background:#B45309;color:#fff">Làm chẩn đoán phát âm</button></p></section>';
   html += pronWeakHTML(useTcMap ? "tc" : "en", true) + pronSupraEntryHTML(useTcMap ? "tc" : "en"); /* v170 V1: man nay da co nut chan doan rieng o tren — an nut trung trong the Am yeu; v237 W-B: đường TC hiện thẻ Âm yếu TC */
   if (useTcMap) { /* v286 R6: ban do TC duyet 43 key TC (khong chia dot EN) */
     html += '<p class="mut">Một bảng duy nhất 43 âm hệ Mỹ (TOEIC): /ɒ/ và /ɑ:/ gộp thành /ɑ/, nguyên âm dài rút ngắn — mỗi âm một từ ví dụ TOEIC riêng.</p>';
@@ -20439,8 +20505,8 @@ function renderPronLesson(app, l) {
     var hookNote = data.suprasegmentalHook ? '<p class="mut">Có thêm mục nhịp/trọng âm cho cụm này ở phần luyện thêm.</p>' : "";
     html += '<p class="mut">Cụm rồi câu đều chứa từ neo “' + esc(data.anchor) + '”. Nghe mẫu, nhại ngay theo nhịp mẫu (shadowing thật), máy chấm từng âm.</p>' + hookNote
       + pronT1BlockHTML(l, "phr", data.phrase, data.phraseVi, track)
-      + '<div class="row"><button class="btn" id="phMirrorOpen">🪞 Soi gương</button></div>' + phMirrorBoxHTML()
       + pronP3BlockHTML(l, "sen", data.sentence, data.sentenceVi, track, false)
+      + '<div class="row"><button class="btn" id="phMirrorOpen">🪞 Soi gương</button></div>' + phMirrorBoxHTML() /* v297 D5a QT-34: gương phụ xuống cuối màn, không chen giữa cụm → câu */
       + ((data.extraPhrases.length || data.extraSentences.length)
         ? '<details class="guide-more"><summary><b>Luyện thêm cụm/câu chứa âm này</b></summary>'
           + data.extraPhrases.concat(data.extraSentences).map(function (x) { return '<p>' + esc(x.text) + ' <span class="mut">' + esc(x.sub || "") + '</span> <button class="btn" data-extra-hear="' + esc(x.text) + '">🔊</button></p>'; }).join("") + "</details>" : "");
@@ -21637,7 +21703,7 @@ function mirrorStartGUM(slot) {
   });
 }
 function firstSymFromIpa(ipa) {
-  var s = String(ipa || "").replace(/[\/\sˈˌː]/g, "");
+  var s = String(ipa || "").replace(/ɹ/g, "r").replace(/[\/\sˈˌː]/g, "");
   if (s.length >= 2 && RB_PH_ALL_EXAMPLES[s.slice(0, 2)]) return s.slice(0, 2);
   return s[0] || "m";
 }
@@ -27178,7 +27244,7 @@ function renderPronSrs(app, l) {
   if (l.psTyped) h += '<p class="mut">Bạn gõ: “' + esc(l.psTyped) + '”</p>';
   if (l.psMsg && !l.psOk && !l.psPractice) h += '<div class="row"><button class="btn btn-primary pron-main-btn" id="psRetryPractice">🎤 Đọc lại luyện ngay (không tính lượt ôn)</button><button class="dimlink" id="psNext">Mục tiếp theo →</button><button class="dimlink" id="psDone">Về Ôn tập</button></div>';
   else if (l.psMsg) h += '<div class="row"><button class="btn btn-primary" id="psNext">Mục phát âm tiếp theo →</button><button class="btn" id="psDone">Về Ôn tập</button></div>';
-  h += '<div id="psPronRes"></div></div><div id="percV294"></div>'; /* v293 bang diem + v294 C perception on am yeu cung mot cho */
+  h += '<div id="psPronRes"></div></div><details class="guide-more"><summary><b>Luyện thêm: nghe phân biệt âm này</b></summary><div id="percV294"></div></details>'; /* v297 D3 QT-34: perception là luyện thêm, gập gọn dưới màn ôn từ */
   app.innerHTML = h;
   wireBack();
   $("#psPlay").onclick = function () { drillSpeak(word, track); };
@@ -27862,7 +27928,7 @@ function wireExamSpeakPart(l, script, opts) {
         + sens.map(function (sn) {
           return '<p><b>' + esc(sn.text) + '</b> — ' + sn.ok + '/' + sn.total + ' từ đúng (' + sn.pct + '%)'
             + sn.words.filter(function (w) { return !w.ok; }).map(function (w) {
-              return '<br>· <b>' + esc(w.word) + '</b>' + (w.issue ? ' — nghe thành “' + esc(w.issue.heard || "?") + '”, âm /' + esc(w.issue.ipa || "") + '/ (' + esc(w.issue.sound || "") + ')' : ' — chưa nghe được');
+              return '<br>· <b>' + esc(w.word) + '</b>' + (w.issue ? ' — nghe thành “' + esc(w.issue.heard || "?") + '”, âm /' + esc(dispPhone(w.issue.ipa || "")) + '/ (' + esc(dispPhone(w.issue.sound || "")) + ')' : ' — chưa nghe được');
             }).join("") + '</p>';
         }).join("")
         + '</div>';
@@ -33599,7 +33665,7 @@ function renderZhSpeak(app, l) {
     + '<p><b>Một lượt một màn:</b> nghe mẫu, nhắc lại ngay (shadowing), bấm Đọc to để máy chấm từng âm (máy ước lượng). Điểm đọc chỉ để phản hồi — nút “Đã luyện xong” vẫn chỉ cần nghe hết các lượt. Không có AI chấm 4 tiêu chí ở bài luyện này.</p>'
     + '<div class="row"><button class="btn" id="zhSpeakAll">🔊 Nghe toàn đoạn</button></div>'
     + '<p class="mut" id="zhSpeakCur">Đang ở lượt ' + (spCur + 1) + '/' + s.lines.length + '.</p>'
-    + (s.id === "chaohoi" ? videoSlotIf("zhSpeak:chaohoi1") + videoSlotIf("zhSpeak:chaohoi2") + videoSlotIf("zhSpeak:chaohoi3") : "")
+    + (s.id === "chaohoi" ? '<details class="guide-more"><summary><b>Xem video bài này</b></summary>' + videoSlotIf("zhSpeak:chaohoi1") + videoSlotIf("zhSpeak:chaohoi2") + videoSlotIf("zhSpeak:chaohoi3") + '</details>' : "")
     + '</div>';
   (function () {
     var ln = s.lines[spCur] || {}, i = spCur;
@@ -33613,7 +33679,7 @@ function renderZhSpeak(app, l) {
   /* v187 TID U10: muc "Noi tu do" — tra loi bang loi cua minh voi goi y 4 tang
      + noi lai so sanh. Them vao, khong doi cong "Da luyen xong" (chi can nghe
      het cac luot) — day la cho thieu theo QT-05 (ZH truoc day chi shadowing). */
-  html += '<h3>Nói tự do (không câu mẫu cố định — không chấm theo target)</h3><div id="zhSp10Slot"></div>';
+  html += '<details class="guide-more"><summary><b>Nói tự do (thêm — không câu mẫu cố định, không chấm theo target)</b></summary><div id="zhSp10Slot"></div></details>';
   app.innerHTML = html;
   wireBack();
   sp10Mount($("#zhSp10Slot"), sp10TaskZh(s));
@@ -35963,10 +36029,10 @@ function renderTcSpeak(app, m, id, back, skipBanner) {
       + '<h3>1. Đọc mẫu</h3><p class="mut">Một câu một màn: nghe mẫu rồi đọc to. Có mục chấm từng âm thì máy chấm từng âm (máy ước lượng); chưa có thì máy chỉ kiểm tra nghe ra hay không và nói rõ. Nút Xong mở khi nghe hết câu mẫu và đọc to ít nhất 1 câu, hoặc bấm Bỏ qua đọc to.</p>'
       + '<div class="row"><button class="btn" id="tcSpeakAll">🔊 Nghe toàn đoạn</button></div>'
       + '<p class="mut" id="tcSpeakHeard">Đã nghe: 0/' + s.lines.length + ' câu.</p><p class="mut" id="tcSpeakRead">Đã đọc to: 0 câu — cần ít nhất 1 câu để mở nút Xong.</p>' + lines
-      + '<h3>2. Nói tự do (không câu mẫu cố định — không chấm theo target)</h3><div id="tcSp10Slot"></div>'
-      + '<h3>3. Tự đối chiếu 4 tiêu chí</h3><div class="qblock"><p class="mut">Nghe lại giọng mình (nếu đã ghi) rồi tích vào tiêu chí bạn thấy mình đã làm được. Tài khoản VIP được AI chấm 4 tiêu chí ở bài thi Nói; bài luyện này chỉ tự đối chiếu.</p>'
+      + '<details class="guide-more"><summary><b>2. Nói tự do (thêm — không câu mẫu cố định, không chấm theo target)</b></summary><div id="tcSp10Slot"></div></details>'
+      + '<details class="guide-more"><summary><b>3. Tự đối chiếu 4 tiêu chí (thêm)</b></summary><div class="qblock"><p class="mut">Nghe lại giọng mình (nếu đã ghi) rồi tích vào tiêu chí bạn thấy mình đã làm được. Tài khoản VIP được AI chấm 4 tiêu chí ở bài thi Nói; bài luyện này chỉ tự đối chiếu.</p>'
       + critHTML
-      + '<details><summary><b>Xem bài mẫu để đối chiếu</b></summary><p>' + esc(s.sample) + '</p></details></div>'
+      + '<details><summary><b>Xem bài mẫu để đối chiếu</b></summary><p>' + esc(s.sample) + '</p></details></div></details>'
       + '<div class="row"><button class="btn" id="tcSpeakFinish" disabled>Xong bài này (+10 XP)</button><button class="btn" id="tcSpeakSkip">Bỏ qua đọc to</button></div></section>';
   }
   app.innerHTML = theoryHTML();
@@ -38051,10 +38117,10 @@ function renderTpSpeak(app, m, id, back, skipBanner) {
       + '<h3>1. Đọc mẫu</h3><p class="mut">Một câu một màn: nghe mẫu rồi đọc to. Có mục chấm từng âm thì máy chấm từng âm (máy ước lượng); chưa có thì máy chỉ kiểm tra nghe ra hay không và nói rõ. Nút Xong mở khi nghe hết câu mẫu và đọc to ít nhất 1 câu, hoặc bấm Bỏ qua đọc to.</p>'
       + '<div class="row"><button class="btn" id="tpSpeakAll">🔊 Nghe toàn đoạn</button></div>'
       + '<p class="mut" id="tpSpeakHeard">Đã nghe: 0/' + s.lines.length + ' câu.</p><p class="mut" id="tpSpeakRead">Đã đọc to: 0 câu — cần ít nhất 1 câu để mở nút Xong.</p>' + lines
-      + '<h3>2. Nói tự do (không câu mẫu cố định — không chấm theo target)</h3><div id="tpSp10Slot"></div>'
-      + '<h3>3. Tự đối chiếu 4 tiêu chí</h3><div class="qblock"><p class="mut">Nghe lại giọng mình (nếu đã ghi) rồi tích vào tiêu chí bạn thấy mình đã làm được. Tài khoản VIP được AI chấm 4 tiêu chí ở bài thi Nói; bài luyện này chỉ tự đối chiếu.</p>'
+      + '<details class="guide-more"><summary><b>2. Nói tự do (thêm — không câu mẫu cố định, không chấm theo target)</b></summary><div id="tpSp10Slot"></div></details>'
+      + '<details class="guide-more"><summary><b>3. Tự đối chiếu 4 tiêu chí (thêm)</b></summary><div class="qblock"><p class="mut">Nghe lại giọng mình (nếu đã ghi) rồi tích vào tiêu chí bạn thấy mình đã làm được. Tài khoản VIP được AI chấm 4 tiêu chí ở bài thi Nói; bài luyện này chỉ tự đối chiếu.</p>'
       + critHTML
-      + '<details><summary><b>Xem bài mẫu để đối chiếu</b></summary><p>' + esc(s.sample) + '</p><p class="mut">' + esc(s.sampleVi || "") + '</p></details></div>'
+      + '<details><summary><b>Xem bài mẫu để đối chiếu</b></summary><p>' + esc(s.sample) + '</p><p class="mut">' + esc(s.sampleVi || "") + '</p></details></div></details>'
       + '<div class="row"><button class="btn" id="tpSpeakFinish" disabled>Xong bài này (+10 XP)</button><button class="btn" id="tpSpeakSkip">Bỏ qua đọc to</button></div></section>';
   }
   app.innerHTML = theoryHTML();
