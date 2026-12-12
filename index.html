@@ -97,8 +97,8 @@ iframe{width:100%;aspect-ratio:16/9;border:1.5px solid var(--line2);border-radiu
 .chat-msg.ai{background:#fff}
 .mr-diag{font-weight:600}
 .ai-seg{cursor:pointer;padding:2px 5px;border-radius:7px;line-height:1.9}
-.ai-seg-red{background:#FDECEA;border:1.5px solid #D9534F;color:#8B1E1E}
-.ai-seg-green{background:#EAF7F0;border:1.5px solid #1E9E6A;color:#14532D}
+.ai-seg-red{background:#F5B7B1;border:2px solid #B71C1C;color:#641E16;font-weight:700}
+.ai-seg-green{background:#A9DFBF;border:2px solid #146C2E;color:#0B3D1E;font-weight:700}
 .ai-seg-amber{background:#FEF3C7;border:1.5px solid #D97706;color:#78350F}
 .ai-seg-lab{font-size:12px;font-weight:700;margin-left:3px}
 .btn-soft{background:#FFF3D6;border-color:#E8C87A;color:#1F2430;font-weight:700}
@@ -1128,29 +1128,29 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
      Không đổi engine/cổng/XP/SRS. */
   var PRON_TIP_EN = {
     "m": "Mím hai môi, ngân qua mũi — mũi phải rung.",
-    "n": "Đầu lưỡi chạm nướu trên, ngân qua mũi.",
+    "n": "Đầu lưỡi chạm chỗ lợi ngay sau răng trên, ngân qua mũi.",
     "ŋ": "Đọc “ng” cuối từ rồi dừng, đừng thêm “g” phía sau.",
     "p": "Mím môi rồi bật hơi mạnh; tay trước miệng phải thấy hơi.",
     "b": "Như /p/ nhưng cổ họng rung.",
-    "t": "Đầu lưỡi bật khỏi nướu kèm hơi; cuối từ vẫn bật rõ.",
+    "t": "Đầu lưỡi chạm chỗ lợi sau răng trên rồi bật ra kèm hơi; cuối từ cũng bật rõ, đừng nuốt.",
     "d": "Như /t/ nhưng cổ họng rung; cuối từ đừng nuốt.",
-    "k": "Lưng lưỡi chạm vòm mềm rồi bật hơi.",
+    "k": "Phần sau của lưỡi nâng lên chạm phía trong trên của miệng rồi bật hơi ra.",
     "g": "Như /k/ nhưng cổ họng rung.",
     "f": "Răng trên chạm nhẹ môi dưới rồi thổi, như “ph” trong “phở”.",
     "v": "Như /f/ nhưng cổ họng rung.",
     "θ": "Thò đầu lưỡi giữa hai răng rồi thổi hơi.",
     "ð": "Lưỡi giữa hai răng như /θ/ nhưng cổ họng rung.",
-    "s": "Răng gần khép, lưỡi gần nướu, xì dài và mảnh.",
+    "s": "Răng gần khép, đầu lưỡi gần chỗ lợi sau răng trên, xì hơi dài và mảnh.",
     "z": "Như /s/ nhưng cổ họng rung ong ong.",
-    "ʃ": "Môi hơi chu, lưỡi sau lợi trên, xì tròn và mềm.",
+    "ʃ": "Môi hơi chu ra, lưỡi đưa ra sau một chút, xì hơi tròn và mềm.",
     "ʒ": "Như /ʃ/ nhưng cổ họng rung.",
     "tʃ": "Bật lưỡi như /t/ rồi xì ngay như /ʃ/, dính liền.",
     "dʒ": "Như /tʃ/ nhưng cổ họng rung.",
     "h": "Há miệng theo nguyên âm sau, thở hơi ra rõ.",
-    "l": "Đầu lưỡi chạm nướu trên, hơi thoát hai bên lưỡi.",
-    "l̴": "Đầu lưỡi chạm nướu, nâng phần sau lưỡi lên cho trầm, tối.",
-    "r": "Đầu lưỡi cong lên, không chạm đâu cả, không rung lưỡi.",
-    "ɹ": "Đầu lưỡi cong lên, không chạm đâu cả, không rung lưỡi.",
+    "l": "Đầu lưỡi chạm chỗ lợi sau răng trên, hơi thoát ra hai bên lưỡi.",
+    "l̴": "Đầu lưỡi chạm chỗ lợi sau răng trên, phần sau lưỡi nâng lên, đọc trầm và tối hơn.",
+    "r": "Đầu lưỡi cong lên nhưng không chạm vào đâu, không rung lưỡi; môi hơi tròn.",
+    "ɹ": "Đầu lưỡi cong lên nhưng không chạm vào đâu, không rung lưỡi; môi hơi tròn.",
     "w": "Chu môi như “u” rồi mở nhanh sang nguyên âm sau.",
     "j": "Đọc “i” thật nhanh rồi trượt ngay sang âm sau.",
     "i": "Môi cười, lưỡi cao ra trước, kéo dài rõ.",
@@ -1159,124 +1159,124 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
     "e": "Miệng mở vừa, âm ngắn, đừng kéo thành “ê”.",
     "ɛ": "Miệng mở vừa, âm ngắn, đừng kéo thành “ê”.",
     "æ": "Há rộng, hạ hàm — âm giữa “a” và “e”.",
-    "ɑ": "Há to miệng, lưỡi thấp lùi sau, âm từ cổ họng.",
-    "ɔ": "Môi tròn vừa, lưỡi lùi sau; đừng đọc thành “o” ngắn.",
+    "ɑ": "Há to miệng như nói “a” thật rộng, lưỡi để thấp.",
+    "ɔ": "Môi tròn vừa, đọc kéo dài hơn “o” ngắn một chút.",
     "ʊ": "Môi tròn nhẹ, âm ngắn và thả lỏng.",
     "u": "Chu môi mạnh như thổi nến, kéo dài rõ.",
     "ʌ": "Miệng mở vừa, lưỡi ở giữa, âm ngắn tựa “ă”.",
-    "ɜ˞": "Miệng thả lỏng, lưỡi ở giữa, kéo dài như “ơ” + cong lưỡi nhẹ.",
-    "ə": "Đọc lướt thật nhẹ và nhanh, không đọc rõ thành “ơ”.",
+    "ɜ˞": "Miệng thả lỏng, đọc như “ơ” kéo dài rồi cong đầu lưỡi nhẹ lên.",
+    "ə": "Đọc lướt thật nhẹ và nhanh, gần như nuốt đi, đừng đọc rõ thành “ơ”.",
     "eɪ": "Đọc “ê” rồi trượt lên “i”, miệng dẹt dần.",
-    "aɪ": "Há “a” rồi khép dần lên “i”.",
+    "aɪ": "Há miệng đọc “a” rõ trước, rồi khép dần miệng lên “i”.",
     "aʊ": "Há “a” rồi tròn môi về “u”.",
     "ɔɪ": "Môi tròn “o” rồi dẹt ra “i”.",
-    "oʊ": "Bắt đầu ở giữa miệng rồi tròn môi dần về “u”."
+    "oʊ": "Đọc “ô” rồi tròn môi dần về “u”, hai phần dính liền nhau."
   };
 
   /* ZH: phone IPA của target (không phải pinyin). Bật hơi = ʰ. */
   var PRON_TIP_ZH = {
-    "p": "Môi mím bật nhẹ, KHÔNG bật hơi (b trong pinyin).",
-    "pʰ": "Môi mím bật kèm luồng hơi mạnh (p trong pinyin).",
+    "p": "Mím môi bật nhẹ, đừng thổi hơi mạnh ra (chữ b trong pinyin).",
+    "pʰ": "Mím môi bật ra kèm hơi thổi mạnh, tay trước miệng thấy hơi (p trong pinyin).",
     "m": "Mím môi, hơi ra bằng mũi.",
     "f": "Răng trên chạm môi dưới, thổi hơi ra.",
-    "t": "Đầu lưỡi chạm lợi trên, KHÔNG bật hơi (d trong pinyin).",
-    "tʰ": "Đầu lưỡi chạm lợi, bật hơi mạnh (t trong pinyin).",
-    "n": "Đầu lưỡi chạm lợi, hơi ra bằng mũi; cuối âm tiết giữ rõ -n.",
-    "l": "Đầu lưỡi chạm lợi, hơi thoát hai bên lưỡi.",
-    "k": "Cuống lưỡi nâng lên, KHÔNG bật hơi (g trong pinyin).",
-    "kʰ": "Cuống lưỡi nâng, bật hơi mạnh (k trong pinyin).",
-    "x": "Hơi xát từ cuống họng (h trong pinyin), không dùng môi-răng.",
-    "tɕ": "Mặt lưỡi nâng gần vòm cứng, bật nhẹ không hơi (j).",
-    "tɕʰ": "Mặt lưỡi nâng gần vòm cứng, bật hơi mạnh (q).",
-    "ɕ": "Mặt lưỡi nâng gần vòm cứng, xì hơi qua khe hẹp (x).",
-    "ʈʂ": "Đầu lưỡi cuộn lên chạm vòm, bật nhẹ không hơi (zh).",
-    "ʈʂʰ": "Đầu lưỡi cuộn lên, bật hơi mạnh (ch).",
-    "ʂ": "Đầu lưỡi cuộn lên, xì hơi nhẹ (sh).",
-    "ʐ": "Đầu lưỡi cuộn lên, ma sát nhẹ và rung dây thanh (r).",
-    "ts": "Đầu lưỡi chạm răng, bật nhẹ không hơi (z).",
-    "tsʰ": "Đầu lưỡi chạm chân răng, bật hơi mạnh (c).",
-    "s": "Đầu lưỡi gần răng trên, xì hơi mảnh (s).",
-    "ŋ": "Kết thúc -ng: cuống lưỡi nâng, vang ở mũi sau, không thêm g.",
+    "t": "Đầu lưỡi chạm chỗ lợi sau răng trên, bật nhẹ, đừng thổi hơi mạnh (d trong pinyin).",
+    "tʰ": "Đầu lưỡi chạm chỗ lợi sau răng trên rồi bật ra kèm hơi mạnh (t trong pinyin).",
+    "n": "Đầu lưỡi chạm chỗ lợi sau răng trên, hơi ra bằng mũi; ở cuối từ giữ rõ tiếng -n.",
+    "l": "Đầu lưỡi chạm chỗ lợi sau răng trên, hơi thoát ra hai bên lưỡi.",
+    "k": "Phần sau của lưỡi nâng lên, bật nhẹ, đừng thổi hơi mạnh (g trong pinyin).",
+    "kʰ": "Phần sau của lưỡi nâng lên rồi bật ra kèm hơi mạnh (k trong pinyin).",
+    "x": "Thổi hơi từ sâu trong cổ họng (h trong pinyin), răng không chạm môi.",
+    "tɕ": "Phần giữa lưỡi nâng lên gần phía trên miệng, bật nhẹ, đừng thổi hơi mạnh (j).",
+    "tɕʰ": "Phần giữa lưỡi nâng lên gần phía trên miệng, bật ra kèm hơi mạnh (q).",
+    "ɕ": "Phần giữa lưỡi nâng lên gần phía trên miệng, xì hơi qua khe hẹp (x).",
+    "ʈʂ": "Đầu lưỡi cuộn ngược lên phía trên miệng, bật nhẹ, đừng thổi hơi mạnh (zh).",
+    "ʈʂʰ": "Đầu lưỡi cuộn ngược lên phía trên miệng, bật ra kèm hơi mạnh (ch).",
+    "ʂ": "Đầu lưỡi cuộn ngược lên phía trên miệng, xì hơi ra (sh).",
+    "ʐ": "Đầu lưỡi cuộn ngược lên, cổ họng rung nhẹ khi đọc (r).",
+    "ts": "Đầu lưỡi chạm răng trên, bật nhẹ, đừng thổi hơi mạnh (z).",
+    "tsʰ": "Đầu lưỡi chạm răng trên rồi bật ra kèm hơi mạnh (c).",
+    "s": "Đầu lưỡi để gần răng trên, xì hơi mảnh ra (s).",
+    "ŋ": "Kết thúc bằng -ng như “ng” cuối từ tiếng Việt, đừng thêm tiếng g phía sau.",
     "a": "Miệng mở rộng, đọc rõ “a”.",
-    "ɑ": "Miệng mở rộng, lưỡi thấp lùi sau (phần a trong -ang/-ao).",
-    "ɛ": "Miệng mở vừa, lưỡi ra trước (phần e trong -ie/-ian).",
-    "ə": "Âm giữa miệng, đọc nhẹ (phần e trong -en/-eng).",
-    "ɤ": "Lưỡi lùi sau, môi không tròn (e đứng một mình: ge, ke).",
+    "ɑ": "Miệng mở rộng đọc “a” (phần a trong -ang/-ao).",
+    "ɛ": "Miệng mở vừa, đọc gần như “e” (phần e trong -ie/-ian).",
+    "ə": "Đọc nhẹ và lướt, gần như “ơ” ngắn (phần e trong -en/-eng).",
+    "ɤ": "Môi không tròn, đọc từ sâu trong miệng, gần như “ơ” (e trong ge, ke).",
     "i": "Miệng cười nhẹ, lưỡi nâng cao.",
-    "ɨ": "Giữ lưỡi đúng vị trí âm đầu rồi ngân nhẹ (zhi/chi/shi/ri, zi/ci/si).",
+    "ɨ": "Giữ nguyên vị trí lưỡi của âm đầu rồi ngân nhẹ tiếp (zhi/chi/shi/ri, zi/ci/si).",
     "u": "Chu môi như huýt sáo.",
-    "ʊ": "Môi tròn nhẹ, âm ngắn (phần u trong -ou/-ong).",
-    "y": "Môi chu như “u” nhưng lưỡi như “i” (ü).",
-    "œ": "Môi chu như “u”, lưỡi như “i” rồi mở sang e (üe).",
-    "ɯ": "Môi không tròn, lưỡi lùi sau (phần u trong -ui/-un sau âm đầu).",
+    "ʊ": "Môi tròn nhẹ, đọc ngắn (phần u trong -ou/-ong).",
+    "y": "Chu môi như đọc “u” nhưng trong miệng đọc “i” (ü).",
+    "œ": "Chu môi như “u”, trong miệng như “i” rồi mở sang “e” (üe).",
+    "ɯ": "Môi không tròn, đọc lướt nhẹ ở phía sau miệng (phần u trong -ui/-un).",
     "j": "Trượt nhanh từ “i” sang nguyên âm sau.",
     "w": "Chu môi trượt nhanh từ “u” sang nguyên âm sau.",
-    "ɥ": "Chu môi như ü rồi trượt nhanh sang âm sau.",
+    "ɥ": "Chu môi như đọc ü rồi trượt nhanh sang âm sau.",
     "aɪ": "Mở rộng “a” rồi khép dần lên “i” (ai).",
     "eɪ": "Mở vừa rồi khép dần lên “i” (ei).",
     "ɑʊ": "Mở rộng “a” rồi tròn môi về “o/u” (ao).",
     "oʊ": "Môi tròn “o” rồi khép dần về “u” (ou).",
-    "ɔ": "Môi tròn, lưỡi lùi sau (phần o trong -ong).",
-    "ɑɻ": "Cuộn đầu lưỡi lên ở cuối âm, vang như r cuối (er).",
-    "ɻ": "Cuộn đầu lưỡi lên, vang nhẹ ở cuối âm."
+    "ɔ": "Môi tròn, đọc “o” ngắn (phần o trong -ong).",
+    "ɑɻ": "Đọc xong cuộn đầu lưỡi lên ở cuối, nghe như có tiếng r nhẹ (er).",
+    "ɻ": "Cuộn đầu lưỡi lên ở cuối âm, nghe như tiếng r rất nhẹ."
   };
 
   var PRON_TIP_ZH_TONE = {
     1: "Thanh 1: giữ giọng cao và đều, một nốt cao từ đầu đến cuối.",
     2: "Thanh 2: giọng đi lên rõ, như đang hỏi “hả?”.",
-    3: "Thanh 3: hạ giọng xuống thấp; nói liền thường chỉ xuống rồi dừng.",
+    3: "Thanh 3: hạ giọng xuống thật thấp rồi mới lên nhẹ; nói nhanh thì chỉ cần xuống thấp.",
     4: "Thanh 4: giọng đi xuống dứt khoát, như quát ngắn.",
-    5: "Thanh nhẹ: đọc ngắn, nhẹ và lướt, không nhấn."
+    5: "Thanh nhẹ: đọc thật ngắn, nhẹ và lướt qua, không nhấn mạnh."
   };
 
   /* TP/KO: tense là cờ riêng (target phone.tense), không nằm trong IPA;
      bật hơi nằm trong IPA (ʰ). Vị trí cuối âm tiết (batchim) đổi mẹo. */
   var PRON_TIP_TP = {
-    "k": "Cuống lưỡi chạm vòm mềm, bật nhẹ, không bật hơi.",
-    "t": "Đầu lưỡi chạm lợi trên, bật nhẹ, không bật hơi.",
-    "p": "Mím môi bật nhẹ, không bật hơi.",
-    "tʃ": "Lưỡi chạm vòm, bật nhẹ như “ch” không hơi, không rung.",
-    "s": "Xì hơi mảnh; trước i/y đọc mềm gần “sh”.",
-    "ʃ": "Mặt lưỡi nâng, xì mềm như “sh” nhẹ.",
-    "kʰ": "Bật hơi mạnh như “kh”; tay trước miệng phải thấy hơi.",
-    "tʰ": "Bật hơi mạnh như “th” bật hơi.",
-    "pʰ": "Bật hơi mạnh như “ph” bật hơi.",
-    "tʃʰ": "Như “ch” bật hơi mạnh.",
-    "b": "Môi bật nhẹ, có rung nhẹ giữa hai nguyên âm.",
+    "k": "Phần sau của lưỡi nâng lên chạm phía trong trên của miệng, bật nhẹ, đừng thổi hơi mạnh.",
+    "t": "Đầu lưỡi chạm chỗ lợi sau răng trên, bật nhẹ, đừng thổi hơi mạnh.",
+    "p": "Mím môi bật nhẹ, đừng thổi hơi mạnh ra.",
+    "tʃ": "Lưỡi chạm phía trên miệng, bật nhẹ như “ch” nhưng đừng thổi hơi mạnh.",
+    "s": "Xì hơi mảnh ra; đứng trước i/y thì đọc mềm hơn, gần như “sh” nhẹ.",
+    "ʃ": "Phần giữa lưỡi nâng lên, xì hơi mềm như “sh” nhẹ.",
+    "kʰ": "Bật ra kèm hơi thổi mạnh như “kh”; đặt tay trước miệng phải thấy hơi.",
+    "tʰ": "Đầu lưỡi chạm chỗ lợi sau răng trên rồi bật ra kèm hơi thổi mạnh.",
+    "pʰ": "Mím môi rồi bật ra kèm hơi thổi mạnh; tay trước miệng phải thấy hơi.",
+    "tʃʰ": "Như “ch” nhưng bật ra kèm hơi thổi mạnh.",
+    "b": "Mím môi bật nhẹ, cổ họng rung nhẹ.",
     "m": "Mím môi, hơi ra bằng mũi.",
-    "n": "Đầu lưỡi chạm lợi, hơi ra bằng mũi.",
-    "ŋ": "Âm “ng” cuối âm tiết: cuống lưỡi nâng, vang mũi sau.",
-    "l": "Đầu lưỡi chạm lợi; cuối âm tiết giữ rõ “l”.",
-    "r": "Chạm lưỡi nhẹ một lần như “r” gõ, không rung dài.",
-    "h": "Thở hơi nhẹ từ cổ họng; giữa nguyên âm đọc rất nhẹ.",
+    "n": "Đầu lưỡi chạm chỗ lợi sau răng trên, hơi ra bằng mũi.",
+    "ŋ": "Âm “ng” ở cuối: phần sau lưỡi nâng lên, ngân qua mũi, đừng thêm tiếng g.",
+    "l": "Đầu lưỡi chạm chỗ lợi sau răng trên; ở cuối từ giữ rõ tiếng “l”.",
+    "r": "Đầu lưỡi gõ nhẹ một lần rồi thôi, không rung lưỡi dài.",
+    "h": "Thở hơi nhẹ từ cổ họng ra; ở giữa từ đọc thật nhẹ.",
     "a": "Miệng mở rộng như “a”.",
-    "ɔ": "Miệng mở vừa, môi hơi tròn, trầm hơn “ơ” (ㅓ).",
-    "o": "Môi tròn lại như “ô” (ㅗ), đừng mở thành ㅓ.",
+    "ɔ": "Miệng mở vừa, môi chỉ hơi tròn, đọc trầm hơn “ơ” một chút (ㅓ).",
+    "o": "Tròn môi lại đọc như “ô” (ㅗ), đừng mở miệng rộng ra.",
     "u": "Chu môi như huýt sáo nhẹ (ㅜ).",
-    "ɯi": "Đọc “ưi” liền một hơi (ㅢ); giữa từ nhẹ thành “i”.",
-    "ə": "Âm lướt giữa miệng, đọc nhẹ và ngắn.",
+    "ɯi": "Đọc “ưi” liền một hơi (ㅢ); ở giữa từ đọc nhẹ gần như “i”.",
+    "ə": "Đọc lướt thật nhẹ và ngắn, gần như nuốt đi.",
     "e": "Miệng mở vừa như “ê/e” (ㅔ/ㅐ), đừng kéo dài.",
     "i": "Miệng cười nhẹ, lưỡi nâng cao.",
     "j": "Trượt nhanh từ “i” sang nguyên âm sau.",
     "w": "Chu môi trượt nhanh từ “u/o” sang nguyên âm sau."
   };
   var PRON_TIP_TP_TENSE = {
-    "k": "Âm căng ㄲ: cổ họng gồng, bật “k” căng, KHÔNG bật hơi.",
-    "t": "Âm căng ㄸ: cổ họng gồng, bật “t” căng, KHÔNG bật hơi.",
-    "p": "Âm căng ㅃ: cổ họng gồng, bật “p” căng, KHÔNG bật hơi.",
-    "tʃ": "Âm căng ㅉ: cổ họng gồng, bật “ch” căng, KHÔNG bật hơi.",
-    "s": "Âm căng ㅆ: xì “s” căng và mạnh hơn ㅅ thường.",
-    "ʃ": "Âm căng ㅆ trước i/y: xì mềm nhưng căng, mạnh hơn thường."
+    "k": "Âm ㄲ đọc gồng và gọn: cổ họng hơi gồng, bật “k” mạnh nhưng đừng thổi hơi ra.",
+    "t": "Âm ㄸ đọc gồng và gọn: cổ họng hơi gồng, bật “t” mạnh nhưng đừng thổi hơi ra.",
+    "p": "Âm ㅃ đọc gồng và gọn: mím môi bật “p” mạnh nhưng đừng thổi hơi ra.",
+    "tʃ": "Âm ㅉ đọc gồng và gọn: bật “ch” mạnh nhưng đừng thổi hơi ra.",
+    "s": "Âm ㅆ xì “s” mạnh và gọn hơn ㅅ thường, cổ họng hơi gồng.",
+    "ʃ": "Âm ㅆ trước i/y: xì mềm nhưng mạnh và gọn hơn thường, cổ họng hơi gồng."
   };
   /* Batchim: phone cuối âm tiết, đọc chặn, không bật ra. */
   var PRON_TIP_TP_FINAL = {
-    "k": "Batchim -k: chặn cuống lưỡi rồi dừng, không bật hơi ra.",
-    "t": "Batchim -t: chặn đầu lưỡi ở lợi rồi dừng, không bật ra.",
-    "p": "Batchim -p: mím môi chặn rồi dừng, không bật ra.",
-    "n": "Batchim -n: đầu lưỡi chạm lợi, ngân mũi ngắn.",
-    "m": "Batchim -m: mím môi, ngân mũi ngắn.",
-    "ŋ": "Batchim -ng: cuống lưỡi nâng, ngân mũi sau.",
-    "l": "Batchim -l: đầu lưỡi chạm lợi, giữ rõ “l” cuối."
+    "k": "Âm cuối -k: phần sau lưỡi chặn lại rồi dừng hẳn, không bật tiếng ra ngoài.",
+    "t": "Âm cuối -t: đầu lưỡi chặn ở chỗ lợi sau răng trên rồi dừng, không bật ra.",
+    "p": "Âm cuối -p: mím chặt môi rồi dừng, không bật tiếng ra ngoài.",
+    "n": "Âm cuối -n: đầu lưỡi chạm chỗ lợi sau răng trên, ngân qua mũi ngắn.",
+    "m": "Âm cuối -m: mím môi, ngân qua mũi ngắn.",
+    "ŋ": "Âm cuối -ng: phần sau lưỡi nâng lên, ngân qua mũi như “ng” cuối từ.",
+    "l": "Âm cuối -l: đầu lưỡi chạm chỗ lợi sau răng trên, giữ rõ tiếng “l” ở cuối."
   };
 
   /* Cặp đối chiếu đã biết (alt/heard): câu sửa riêng cho đúng cặp.
@@ -1312,49 +1312,49 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
       "ɜ˞>ɛ": "Đang nghe như /ɛ/: lưỡi ở giữa, kéo dài như “ơ”.",
       "dʒ>j": "Đang nghe như /j/: chặn lưỡi bật như /tʃ/ và rung cổ họng.",
       "l>n": "Đang nghe như /n/: hơi thoát hai bên lưỡi, không qua mũi.",
-      "ŋ>n": "Đang nghe như /n/: cuống lưỡi nâng, vang mũi sau như “ng”.",
+      "ŋ>n": "Đang nghe như /n/: nâng phần sau lưỡi lên, ngân qua mũi như “ng” cuối từ.",
       "p>b": "Đang nghe như /b/: tắt rung cổ họng, bật hơi mạnh hơn.",
       "t>d": "Đang nghe như /d/: tắt rung cổ họng, bật hơi rõ hơn.",
-      "l>r": "Đang nghe như /r/: đầu lưỡi phải chạm nướu trên.",
-      "ɹ>l": "Đang nghe như /l/: đầu lưỡi cong lên, không chạm nướu.",
-      "l̴>ɜ˞": "Âm cuối đang thành “ơ”: đầu lưỡi chạm nướu, nâng sau lưỡi."
+      "l>r": "Đang nghe như /r/: đầu lưỡi phải chạm chỗ lợi sau răng trên.",
+      "ɹ>l": "Đang nghe như /l/: đầu lưỡi cong lên, không chạm vào đâu cả.",
+      "l̴>ɜ˞": "Âm cuối đang thành “ơ”: đầu lưỡi chạm chỗ lợi sau răng trên, đọc trầm xuống."
     },
     zh: {
-      "n>l": "Đang nghe như l: hơi phải ra bằng mũi, đầu lưỡi chạm lợi.",
+      "n>l": "Đang nghe như l: hơi phải ra bằng mũi, đầu lưỡi chạm chỗ lợi sau răng trên.",
       "l>n": "Đang nghe như n: hơi thoát hai bên lưỡi, không qua mũi.",
-      "n>ŋ": "Cuối âm đang thành -ng: đầu lưỡi chạm lợi cho -n rõ.",
-      "t>tʰ": "Đang bật hơi như t: đọc d nhẹ, không bật hơi.",
-      "p>pʰ": "Đang bật hơi như p: đọc b nhẹ, không bật hơi.",
-      "k>kʰ": "Đang bật hơi như k: đọc g nhẹ, không bật hơi.",
-      "tɕ>tɕʰ": "Đang bật hơi như q: đọc j nhẹ, không bật hơi.",
-      "tɕʰ>tɕ": "Chưa bật hơi: đọc q kèm luồng hơi mạnh.",
-      "ɕ>tɕ": "Đang nghe như j: đừng chặn bật, chỉ xì hơi qua khe hẹp.",
+      "n>ŋ": "Cuối từ đang thành -ng: đầu lưỡi chạm chỗ lợi sau răng trên để rõ tiếng -n.",
+      "t>tʰ": "Đang thổi hơi mạnh như t: đọc nhẹ như d, đừng thổi hơi ra.",
+      "p>pʰ": "Đang thổi hơi mạnh như p: đọc nhẹ như b, đừng thổi hơi ra.",
+      "k>kʰ": "Đang thổi hơi mạnh như k: đọc nhẹ như g, đừng thổi hơi ra.",
+      "tɕ>tɕʰ": "Đang thổi hơi mạnh như q: đọc nhẹ như j, đừng thổi hơi ra.",
+      "tɕʰ>tɕ": "Chưa thổi hơi ra: đọc q kèm hơi thổi mạnh, tay trước miệng phải thấy hơi.",
+      "ɕ>tɕ": "Đang nghe như j: đừng chặn lưỡi bật ra, chỉ xì hơi qua khe hẹp.",
       "f>x": "Đang nghe như h: răng trên phải chạm môi dưới.",
       "ʈʂ>ts": "Lưỡi chưa cuộn: cuộn đầu lưỡi lên cho zh.",
       "ʈʂʰ>tsʰ": "Lưỡi chưa cuộn: cuộn đầu lưỡi lên và bật hơi cho ch.",
       "ʂ>s": "Lưỡi chưa cuộn: cuộn đầu lưỡi lên cho sh.",
-      "ʐ>l": "Đang nghe như l: cuộn lưỡi lên, ma sát nhẹ và rung.",
+      "ʐ>l": "Đang nghe như l: cuộn đầu lưỡi lên, cổ họng rung nhẹ.",
       "y>u": "Đang nghe như u: môi chu như u nhưng lưỡi như i (ü).",
       "aɪ>eɪ": "Âm đầu chưa mở: há “a” rộng rồi khép lên i (ai).",
       "ɑʊ>oʊ": "Âm đầu chưa mở: há “a” rộng rồi tròn môi (ao)."
     },
     tp: {
-      "tʃ>tʃʰ": "Đang bật hơi như ㅊ: đọc ㅈ nhẹ, không bật hơi.",
+      "tʃ>tʃʰ": "Đang thổi hơi mạnh như ㅊ: đọc ㅈ nhẹ, đừng thổi hơi ra.",
       "ɔ>o": "Đang nghe như ㅗ: mở miệng vừa, môi chỉ hơi tròn (ㅓ).",
-      "ə>u": "Đang nghe như ㅜ: thả lỏng môi, âm lướt ngắn.",
+      "ə>u": "Đang nghe như ㅜ: thả lỏng môi, đọc lướt thật nhẹ và ngắn.",
       "e>u": "Đang nghe như ㅜ: môi không chu, mở vừa như “ê”.",
-      "ŋ>n": "Batchim đang thành -n: cuống lưỡi nâng cho -ng.",
-      "l>n": "Đang nghe như ㄴ: đầu lưỡi chạm lợi, hơi không qua mũi.",
-      "k>n": "Batchim đang thành -n: chặn cuống lưỡi cho -k, không ngân mũi.",
-      "p>m": "Batchim đang thành -m: mím môi chặn -p, không ngân mũi.",
-      "h>": "Âm ㅎ đang mất: thở hơi nhẹ rõ ở đầu âm tiết."
+      "ŋ>n": "Âm cuối đang thành -n: nâng phần sau lưỡi lên để rõ tiếng -ng.",
+      "l>n": "Đang nghe như ㄴ: đầu lưỡi chạm chỗ lợi sau răng trên, hơi không qua mũi.",
+      "k>n": "Âm cuối đang thành -n: chặn phần sau lưỡi lại cho -k, đừng ngân qua mũi.",
+      "p>m": "Âm cuối đang thành -m: mím môi chặn lại cho -p, đừng ngân qua mũi.",
+      "h>": "Âm ㅎ đang mất: thở hơi nhẹ cho rõ ở đầu từ."
     }
   };
   /* TP tense đối chiếu: target thường nghe thành căng và ngược lại.
      altIpa bằng targetIpa nên phải khóa theo cờ tense, không theo IPA. */
   var PRON_TIP_TP_TENSE_PAIR = {
-    "plain>tense": "Đang nghe như âm căng: thả lỏng cổ họng, bật nhẹ hơn.",
-    "tense>plain": "Chưa đủ căng: gồng cổ họng, bật căng và không bật hơi."
+    "plain>tense": "Đang nghe gồng và mạnh quá như âm căng: thả lỏng cổ họng, bật nhẹ hơn.",
+    "tense>plain": "Chưa đủ gồng và gọn (âm căng): cổ họng hơi gồng, bật mạnh nhưng đừng thổi hơi ra."
   };
   function pronTipFor(lang, ipa, targetPhone, isFinal) {
     if (lang === "zh") return PRON_TIP_ZH[ipa] || "";
@@ -1389,22 +1389,22 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
     st.textContent = ".pron-focus{max-width:560px;margin:0 auto;text-align:center}"
       + ".pron-focus .pron-verdict{font-size:1.15rem;margin:.4rem 0}"
       + ".pron-ipa{font-size:clamp(1.55rem,7.5vw,2.05rem);line-height:1.5;text-align:center;margin:.35rem 0;overflow-wrap:anywhere}"
-      + ".pron-word{white-space:nowrap}.pron-word-bad{border-bottom:3px solid #d9534f}"
-      + ".pron-ph{font:inherit;background:none;border:0;margin:0;padding:.02em .035em;border-radius:.16em;cursor:pointer;color:inherit;min-height:44px;vertical-align:baseline}"
+      + ".pron-word{white-space:nowrap}.pron-word-bad{}"
+      + ".pron-ph{font:inherit;font-weight:700;background:none;border:0;margin:0 .05em;padding:.03em .1em;border-radius:.22em;cursor:pointer;color:inherit;min-height:44px;vertical-align:baseline}"
       + ".pron-ph:focus-visible{outline:3px solid #b45309;outline-offset:1px}"
-      + ".pron-ph.is-bad,.pron-bad{background:#ffcdd2;color:#8b1e1e;box-shadow:inset 0 -3px #d9534f}"
-      + ".pron-ph.is-good,.pron-good{background:#c8e6c9;color:#14532d}"
-      + ".pron-ph.is-unknown,.pron-unknown{background:#eceff1;color:#37474f;box-shadow:inset 0 -3px #90a4ae}"
+      + ".pron-ph.is-bad,.pron-bad{background:#B71C1C;color:#fff;box-shadow:inset 0 -4px #5F0000,inset 0 0 0 2px #5F0000}"
+      + ".pron-ph.is-good,.pron-good{background:#146C2E;color:#fff;box-shadow:inset 0 -4px #083D1A,inset 0 0 0 2px #083D1A}"
+      + ".pron-ph.is-unknown,.pron-unknown{background:#ECEFF1;color:#37474F;box-shadow:inset 0 -4px #78909C,inset 0 0 0 2px #78909C}"
       + ".pron-ipa-mark,.pron-stress{color:#555}"
-      + ".pron-tone{font-size:.52em;font-weight:700;color:#2e7d32}"
-      + ".pron-tone.is-bad{background:none;box-shadow:none;color:#b00020}"
+      + ".pron-tone{font-size:.52em;font-weight:800;color:#146C2E}"
+      + ".pron-tone.is-bad{background:#B71C1C;box-shadow:none;color:#fff;border-radius:.2em;padding:0 .12em}"
       + ".pron-tone.is-hint{color:#555;text-decoration:underline dotted}"
       + ".pron-tense{font-size:.48em;font-weight:700;color:#6a1b9a;vertical-align:super}"
       + ".pron-omitted{color:#b00020;font-size:.55em;font-weight:700;vertical-align:super}"
       + ".pron-notes{text-align:left;margin:.4rem auto;max-width:560px;padding-left:1.25rem;line-height:1.45}"
       + ".pron-notes li{margin:.25rem 0}"
       + ".pron-flag{background:#e1bee7;border-radius:4px;padding:0 .3rem;font-size:.85rem}"
-      + ".pron-tone-bad{color:#b00020;font-weight:700}.pron-ok{color:#2e7d32;font-weight:600}.pron-warn{color:#b00020;font-weight:600}"
+      + ".pron-tone-bad{color:#B71C1C;font-weight:700}.pron-ok{color:#146C2E;font-weight:700}.pron-warn{color:#B71C1C;font-weight:700}.pron-legend{font-size:.92rem;color:#444;margin:.1rem 0}"
       + ".pron-detail{text-align:left;margin-top:.6rem}"
       + ".pron-detail summary{cursor:pointer;min-height:44px;display:flex;align-items:center}";
     document.head.appendChild(st);
@@ -1476,12 +1476,28 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
               body = (tp.phone && tp.phone.tense === true)
                 ? PRON_TIP_TP_TENSE_PAIR["tense>plain"] : PRON_TIP_TP_TENSE_PAIR["plain>tense"];
             }
-            if (!body && heardIpa === "(mất âm cuối)") body = "Âm cuối đang bị nuốt: bật/giữ rõ /" + dp.ipa + "/ ở cuối từ.";
+            if (!body && heardIpa === "(mất âm cuối)") body = "Âm cuối đang bị nuốt mất: giữ rõ âm /" + dp.ipa + "/ ở cuối từ, đừng bỏ.";
             if (!body && heardIpa) body = "Nghe gần như /" + heardIpa + "/ — " + (pronTipFor(lang, dp.ipa, tp.phone, tp.isFinal) || "nghe mẫu rồi đọc lại âm này.");
             if (!body && heardText) body = "Nghe gần giống “" + heardText + "” — " + (pronTipFor(lang, dp.ipa, tp.phone, tp.isFinal) || "nghe mẫu rồi đọc lại âm này.");
           }
           if (!body) body = pronTipFor(lang, dp.ipa, tp.phone, tp.isFinal);
           if (!body) body = "Nghe mẫu rồi đọc lại riêng âm /" + dp.ipa + "/ cho rõ.";
+          /* v296 (Linh 15:33): moi am do co du 2 y — (1) CHUA DAT DO DAU tu
+             du kien cham that: contrast nghe thanh am khac, prob thap, hoac
+             diem cham thap; (2) SUA THE NAO = meo mieng/luoi/hoi o body.
+             Khong du du kien thi ghi dung muc du kien co, khong bia nguyen
+             nhan (vd "may nghe am nay chua ro"). Body da mo dau bang
+             "Dang nghe nhu/Nghe gan nhu/Am cuoi dang bi nuot" thi giu nguyen
+             vi da co ca do dau + cach sua. */
+          var causeKnown = /^(Đang nghe như|Nghe gần như|Âm cuối đang bị nuốt)/.test(body);
+          if (!causeKnown) {
+            var cause = "";
+            if (conActive && con.wordIdx === wi && con.phoneIdx === pi && heardIpa) cause = "máy nghe thành /" + heardIpa + "/";
+            else if (conActive && con.wordIdx === wi && con.phoneIdx === pi && heardText) cause = "máy nghe giống “" + heardText + "”";
+            else if (typeof dp.prob === "number" && !isNaN(dp.prob) && dp.prob < gates.PHONE_PROB) cause = "máy nghe âm này chưa rõ (độ chắc chắn thấp)";
+            else cause = "máy chấm âm này chưa đạt";
+            body = cause + " — " + body;
+          }
           if (heardText && body.indexOf(heardText) < 0) body = body.replace(/\.$/, "") + "; nghe giống “" + heardText + "” hơn “" + (con.targetText || w.text || "") + "”.";
           var tenseKey = tp.phone && tp.phone.tense === true ? ":tense" : "";
           var finalKey = tp.isFinal && (lang === "tp" || lang === "ko") ? ":final" : "";
@@ -1493,7 +1509,7 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
         } else if (dp.state === "unknown") {
           push(lang + ":unknown:" + dp.ipa,
             { wi: wi, pi: pi, kind: "unknown", ipa: dp.ipa, word: w.text || "" },
-            function (refs) { return places(refs, true) + ": chưa đo được âm này — nghe mẫu rồi đọc lại."; });
+            function (refs) { return places(refs, true) + ": máy chưa nghe rõ âm này — nghe mẫu rồi đọc lại."; });
         }
       });
       if (lang === "zh" && w.syllables) {
@@ -1513,34 +1529,38 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
             (function (expNameCopy) {
               push("zh:tone-hint:" + exp,
                 { wi: wi, pi: -1, syl: si, kind: "tone-hint", ipa: "thanh " + expNameCopy, word: sy.text || w.text || "" },
-                function (refs) { return places(refs, false) + " cần thanh " + expNameCopy + ", nghe chưa rõ — nghe mẫu rồi đọc lại nếu muốn (chưa tính trượt)."; });
+                function (refs) { return places(refs, false) + " cần thanh " + expNameCopy + ", máy nghe chưa rõ — nghe mẫu rồi đọc lại nếu muốn (chưa tính trượt)."; });
             })(expName);
           }
         });
       }
     });
-    /* Phạm vi: omitted / cả từ / contrast cấp từ / tổng / feedbackOnly. */
+    /* Phạm vi (v296): bỏ sót/chưa đo từng từ vẫn nêu riêng. Dòng phạm vi
+       cả-từ/điểm-tổng CHỈ hiện khi không có âm đỏ nào (mọi âm đều xanh
+       hoặc chưa đo) và chỉ MỘT dòng duy nhất — có âm đỏ thì ghi chú từng
+       âm đỏ ở trên đã đủ, không lặp "cả từ chưa đạt"+"điểm tổng chưa đạt". */
+    var anyBadAll0 = dispWords.some(function (dw) { return dw.phones.some(function (dp) { return dp.state === "bad"; }); });
+    var scopeShown = false;
     dispWords.forEach(function (dw, wi) {
       var w = dw.word;
       var anyBad = dw.phones.some(function (dp) { return dp.state === "bad"; });
       if (w.omitted) {
         notes.push({ key: lang + ":omitted:" + wi, refs: [{ wi: wi, pi: -1, kind: "omitted", ipa: "", word: w.text || "" }],
-          lineFn: function () { return "Từ “" + (w.text || "") + "” bị bỏ sót — đọc đủ mọi từ, nghe mẫu rồi đọc lại."; } });
+          lineFn: function () { return "Từ “" + (w.text || "") + "” bị bỏ sót — đọc đủ mọi từ nhé."; } });
       } else if (dw.missingWord) {
         notes.push({ key: lang + ":missing-word:" + wi, refs: [{ wi: wi, pi: -1, kind: "missing-word", ipa: "", word: w.text || "" }],
-          lineFn: function () { return "Từ “" + (w.text || "") + "” chưa đo được ở lượt này — đọc đủ mọi từ, nghe mẫu rồi đọc lại."; } });
-      } else if (typeof w.prob === "number" && !isNaN(w.prob) && w.prob < gates.WORD_PROB) {
+          lineFn: function () { return "Từ “" + (w.text || "") + "” chưa đo được ở lượt này — máy chưa nghe rõ, đọc đủ mọi từ rồi thử lại."; } });
+      } else if (!anyBadAll0 && !scopeShown && typeof w.prob === "number" && !isNaN(w.prob) && w.prob < gates.WORD_PROB) {
         /* v295 fix S2: chi noi "deu dat" khi co phone va moi phone good;
            unknown/rong thi noi chua do, khong khang dinh dat. */
+        scopeShown = true;
         var allGood = dw.phones.length > 0 && dw.phones.every(function (dp) { return dp.state === "good"; });
-        (function (anyBadCopy, allGoodCopy, wordText) {
+        (function (allGoodCopy, wordText) {
           notes.push({ key: lang + ":word:" + wi, refs: [{ wi: wi, pi: -1, kind: "word", ipa: "", word: wordText }],
-            lineFn: function () { return anyBadCopy
-              ? "Cả từ “" + wordText + "” chưa đạt — sửa các âm đỏ rồi đọc liền cả từ."
-              : allGoodCopy
-              ? "Các âm trong “" + wordText + "” đều đạt; cả từ chưa đạt — đọc liền cả từ, nghe mẫu rồi đọc lại."
-              : "Cả từ “" + wordText + "” chưa đạt vì chưa đo được hết các âm — nghe mẫu rồi đọc lại."; } });
-        })(anyBad, allGood, w.text || "");
+            lineFn: function () { return allGoodCopy
+              ? "Các âm trong “" + wordText + "” đều đạt, nhưng đọc liền cả từ chưa đạt — nghe mẫu rồi đọc lại cả từ một hơi."
+              : "Cả từ “" + wordText + "” chưa đạt vì máy chưa nghe rõ hết các âm — nghe mẫu rồi đọc lại."; } });
+        })(allGood, w.text || "");
       }
     });
     if (conActive && con.phoneIdx === -1) {
@@ -1550,29 +1570,61 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
         lineFn: function () {
           var s = "Nghe gần giống “" + (con.altText || "") + "” hơn “" + (con.targetText || cw.text || "") + "”";
           if (con.targetIpa) s += " — chú ý âm /" + con.targetIpa + "/" + (con.altIpa ? " (nghe như /" + con.altIpa + "/)" : "");
-          return s + ", nghe mẫu rồi đọc lại.";
+          return s + " — nghe mẫu rồi đọc lại từ này.";
         } });
     }
     var total = result.scores ? result.scores.total : result.prob;
-    if (typeof total === "number" && !isNaN(total) && total < GATE_TOTAL) {
-      var anyBadAll = dispWords.some(function (dw) { return dw.phones.some(function (dp) { return dp.state === "bad"; }); });
+    if (!anyBadAll0 && !scopeShown && typeof total === "number" && !isNaN(total) && total < GATE_TOTAL) {
       var allPhones = [];
       dispWords.forEach(function (dw) { dw.phones.forEach(function (dp) { allPhones.push(dp); }); });
       var allGoodAll = allPhones.length > 0 && allPhones.every(function (dp) { return dp.state === "good"; });
       notes.push({ key: lang + ":total", refs: [{ wi: -1, pi: -1, kind: "total", ipa: "", word: "" }],
-        lineFn: function () { return anyBadAll
-          ? "Điểm tổng chưa đạt — sửa các âm đỏ rồi đọc liền mạch cả câu."
-          : allGoodAll
-          ? "Các âm đều đạt; điểm tổng chưa đạt — đọc liền mạch cả câu, nghe mẫu rồi đọc lại."
-          : "Điểm tổng chưa đạt vì chưa đo được hết các âm — nghe mẫu rồi đọc lại."; } });
+        lineFn: function () { return allGoodAll
+          ? "Các âm đều đạt, nhưng đọc liền cả câu chưa đạt — nghe mẫu rồi đọc lại liền mạch một hơi."
+          : "Chưa đạt vì máy chưa nghe rõ hết các âm — nghe mẫu rồi đọc lại."; } });
     }
     if (!dispWords.length || dispWords.every(function (dw) { return !dw.phones.length; })) {
       notes.push({ key: lang + ":no-phones", refs: [{ wi: -1, pi: -1, kind: "unknown", ipa: "", word: "" }],
-        lineFn: function () { return "Chưa đo được từng âm ở lượt này — nghe mẫu rồi đọc lại."; } });
+        lineFn: function () { return "Chưa đo được từng âm ở lượt này — máy chưa nghe rõ, — nghe mẫu rồi đọc lại."; } });
     }
     if (con && con.feedback && con.altText) {
       notes.push({ key: lang + ":feedback", refs: [{ wi: typeof con.wordIdx === "number" ? con.wordIdx : -1, pi: -1, kind: "feedback", ipa: "", word: con.targetText || "" }],
-        lineFn: function () { return "Gợi ý: nghe gần giống “" + con.altText + "” — nghe mẫu rồi đọc lại nếu muốn (chưa tính trượt)."; } });
+        lineFn: function () { return "Gợi ý: máy nghe gần giống “" + con.altText + "” — nghe mẫu rồi đọc lại nếu muốn (chưa tính trượt)."; } });
+    }
+    /* v296 (Linh 14:55): nhan xet du 3 y ro tung y — (1) phan CHUA DAT
+       liet ke du am do, (2) phan DA DAT liet ke du am xanh BANG CHU (khong
+       chi to mau), (3) cach sua tung am do o cac dong ghi chu ngay duoi.
+       Am chua nghe ro co dong rieng san, khong xep vao dat/chua dat. */
+    var sumBad = [], sumGood = [], anyPhoneSum = false;
+    dispWords.forEach(function (dw) {
+      var bads = [], goods = [];
+      dw.phones.forEach(function (dp) {
+        anyPhoneSum = true;
+        if (dp.state === "bad") bads.push("/" + dp.ipa + "/");
+        else if (dp.state === "good") goods.push("/" + dp.ipa + "/");
+      });
+      if (lang === "zh" && dw.word.syllables) dw.word.syllables.forEach(function (sy) {
+        if (sy.tone_expected === null || sy.tone_expected === undefined) return;
+        var ts2 = toneState(lang, sy, opts);
+        var tName = "thanh " + (sy.tone_expected === 5 ? "nhẹ" : sy.tone_expected);
+        if (ts2 === "bad") bads.push(tName + " của “" + (sy.text || dw.word.text || "") + "”");
+        else if (sy.tone_heard === sy.tone_expected) goods.push(tName + " của “" + (sy.text || dw.word.text || "") + "”");
+      });
+      if (bads.length) sumBad.push(dispWords.length === 1 ? bads.join(" ") : "“" + (dw.word.text || "") + "”: " + bads.join(" "));
+      if (goods.length) sumGood.push(dispWords.length === 1 ? goods.join(" ") : "“" + (dw.word.text || "") + "”: " + goods.join(" "));
+    });
+    if (anyPhoneSum) {
+      var sumNotes = [
+        { key: lang + ":sum-bad", refs: [{ wi: -1, pi: -1, kind: "sum-bad", ipa: "", word: "" }],
+          lineFn: function () { return sumBad.length
+            ? "✗ Chưa đạt: " + sumBad.join("; ") + " — cách sửa ở dưới đây."
+            : "✗ Chưa đạt: không có âm nào đỏ."; } },
+        { key: lang + ":sum-good", refs: [{ wi: -1, pi: -1, kind: "sum-good", ipa: "", word: "" }],
+          lineFn: function () { return sumGood.length
+            ? "✓ Đã đạt: " + sumGood.join("; ") + "."
+            : "✓ Đã đạt: chưa có âm nào đạt ở lượt này."; } }
+      ];
+      notes = sumNotes.concat(notes);
     }
     notes.forEach(function (n) { n.line = n.lineFn(n.refs); });
     return notes;
@@ -1600,7 +1652,7 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
       var tw = (target && target.words) ? target.words[wi] : null;
       var flat = pronFlatTarget(tw);
       var phones = (w.phones || []).map(function (ph, pi) {
-        return { ipa: ph.ipa, state: phoneState(lang, wi, pi, ph, result), fromTarget: false };
+        return { ipa: ph.ipa, state: phoneState(lang, wi, pi, ph, result), fromTarget: false, prob: ph.prob, score: ph.score };
       });
       for (var pi2 = phones.length; pi2 < flat.length; pi2++) {
         phones.push({ ipa: flat[pi2].phone.ipa, state: "unknown", fromTarget: true });
@@ -1670,6 +1722,8 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
       return '<span class="pron-word' + (wordBad ? " pron-word-bad" : "") + '" data-word="' + esc(w.text || "") + '">' + inner + "</span>";
     }).join(" ");
     html += '<span class="pron-ipa-mark" aria-hidden="true">' + close + "</span></p>";
+    if (dispWords.some(function (dw) { return dw.phones.some(function (dp) { return dp.state === "unknown"; }); }))
+      html += '<p class="pron-legend">Xanh = đạt · Đỏ = chưa đạt · Xám = máy chưa nghe rõ âm này</p>';
     if (notes.length) {
       html += '<ul class="pron-notes">' + notes.map(function (n) {
         var refs = n.refs.map(function (r) {
@@ -1682,6 +1736,17 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
        điệu, cờ căng/bật hơi, cảnh báo diag. Không lặp dãy âm + % từng âm,
        không số kỹ thuật ở lớp đầu. */
     var detail = "";
+    /* v296: so ky thuat (%/nguong/ly do cong) chi o chi tiet gap, khong o lop dau. */
+    /* v296: ly do contrast tho khong lap lai o chi tiet — dong ghi chu
+       lop dau da neu nguyen nhan ("Dang nghe nhu /X/") + cach sua. */
+    if (!check.passed && check.reasons && check.reasons.length) {
+      var detailReasons = check.reasons.filter(function (r) {
+        return !(result._contrast && result._contrast.reason && r === result._contrast.reason);
+      });
+      if (detailReasons.length) detail += "<ul>" + detailReasons.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>";
+    }
+    if (check.toneHints && check.toneHints.length)
+      detail += "<ul>" + check.toneHints.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>";
     if (diag && diag.warnings && diag.warnings.length) detail += '<p class="pron-warn">' + esc(diag.warnings.join(" ")) + "</p>";
     var wordLines = words.map(function (w, wi) {
       var tw = (target && target.words) ? target.words[wi] : null;
@@ -12732,19 +12797,32 @@ function pronWordChipsHTML(words, issues, aiRes, track) {
     return '<span class="' + cls + '" data-elsa-word="' + esc(w) + '" data-elsa-pct="' + (pct == null ? "" : pct) + '"' + (track ? ' data-elsa-track="' + esc(track) + '"' : '') + (ipaAttr ? ' data-elsa-ipa="' + esc(ipaAttr) + '"' : '') + (heardAttr ? ' data-elsa-heard="' + esc(heardAttr) + '"' : '') + ' title="Bấm để xem chi tiết từng âm tiết">' + esc(w) + ' ' + (ok ? '✓ ' : '✗ ') + tag + (hint ? ' (' + esc(hint.ipa || hint.sound || '') + ')' : '') + '</span>';
   }).join(' ');
   var note = aiRes
-    ? 'Điểm % từng từ: 100% là AI nghe đúng từ đó; dưới 100% là ước lượng từ bản ghi AI nghe được, không phải % riêng của máy chủ.'
-    : 'Mỗi từ máy chủ chỉ trả nghe đúng hay chưa đúng nên % từng từ là 100% hoặc 0%; xanh là nghe đúng, đỏ là chưa đúng.';
+    ? '100% là AI nghe đúng từ đó; dưới 100% là máy ước lượng từ bản ghi nghe được, không phải điểm riêng từng âm.'
+    : 'Máy chỉ trả nghe đúng hay chưa đúng theo từng từ nên % là 100% hoặc 0%.';
   /* v295: ghi chú cải thiện phía dưới cho từ chưa đạt khi có dữ kiện (âm lỗi/nghe được) */
   var fixNotes = words.filter(function (wd) { return wd && !wd.ok && iss[String(wd.word || "").toLowerCase()]; }).map(function (wd) {
     var hint2 = iss[String(wd.word || "").toLowerCase()];
     var bits = [];
-    if (hint2.sound || hint2.ipa) bits.push("chú ý âm /" + esc(hint2.sound || hint2.ipa) + "/");
-    if (hint2.heard) bits.push("AI nghe được “" + esc(hint2.heard) + "”");
+    /* v296 (Linh 15:33): do dau truoc, sua the nao sau — nghe duoc tu nao
+       la du kien that; khong co heard thi ghi dung muc cham chua dat. */
+    if (hint2.heard) bits.push("máy nghe được “" + esc(hint2.heard) + "”");
+    else bits.push("máy chấm từ này chưa đạt");
+    if (hint2.sound || hint2.ipa) {
+      bits.push("chú ý âm /" + esc(hint2.sound || hint2.ipa) + "/");
+      var _tip = (typeof PronScore !== "undefined" && PronScore.guidance && track) ? PronScore.guidance.tipFor(track === "t5" ? "en" : track, hint2.sound || hint2.ipa, null, false) : "";
+      if (_tip) bits.push(esc(_tip.replace(/\.$/, "")));
+    }
     return bits.length ? "<li>“" + esc(wd.word) + "”: " + bits.join(" — ") + "; nghe mẫu rồi đọc lại.</li>" : "";
   }).filter(Boolean);
-  return '<div class="elsa-words"><p><b>Điểm từng từ (suy ra từ kết quả nghe theo từ — chưa phải chấm từng âm):</b></p><p>' + chips + '</p>'
+  /* v296 (Linh 14:55): liet ke bang chu tu da dat/chua dat + cach sua o dong duoi */
+  var okWords = words.filter(function (wd) { return wd && wd.ok; }).map(function (wd) { return "“" + esc(wd.word) + "”"; });
+  var badWords = words.filter(function (wd) { return wd && !wd.ok; }).map(function (wd) { return "“" + esc(wd.word) + "”"; });
+  var sumHtml = '<ul class="pron-notes">'
+    + "<li>✗ Chưa đạt: " + (badWords.length ? badWords.join(", ") + (fixNotes.length ? " — cách sửa ở các dòng dưới đây." : " — nghe mẫu rồi đọc lại các từ này.") : "không có từ nào đỏ.") + "</li>"
+    + "<li>✓ Đã đạt: " + (okWords.length ? okWords.join(", ") + "." : "chưa có từ nào đạt ở lượt này.") + "</li></ul>";
+  return '<div class="elsa-words"><p><b>Từng từ: xanh = đúng, đỏ = chưa đúng</b></p><p>' + chips + '</p>' + sumHtml
     + (fixNotes.length ? '<ul class="pron-notes">' + fixNotes.join("") + "</ul>" : "")
-    + '<p class="mut">' + note + '</p></div>';
+    + '<details class="pron-detail"><summary>Vì sao có %?</summary><p class="mut">' + note + '</p></details></div>';
 }
 /* ---------- v93: PHAT AM KIEU ELSA — loi theo tung am ---------- */
 /* Ghi chu thanh that (dat trong UI): may chu pronounce chi tra "nghe dung /
@@ -12835,7 +12913,7 @@ function elsaSoundVerdict(sym, targetWord, aiRes, useTc) {
   var aiScore = (aiRes.score != null) ? aiRes.score : null;
   var heardTxt = issue && issue.heard ? "AI nghe được “" + issue.heard + "”" : (aiRes.transcript ? "AI nghe được “" + aiRes.transcript + "”" : "");
   if (badSound && badSound === sym)
-    return { level: "incorrect", label: "✗ Sai", heard: heardTxt + " — máy chủ định vị lỗi ở đúng âm /" + sym + "/ này", guide: guide };
+    return { level: "incorrect", label: "✗ Sai", heard: heardTxt + " — máy nghe lỗi ở đúng âm /" + sym + "/ này", guide: guide };
   if (badSound && PH_TOK_ORDER.indexOf(badSound) >= 0)
     return { level: "correct", label: "✓ Đúng", heard: "Âm này nghe đúng — lỗi nằm ở âm /" + badSound + "/ trong từ" + (heardTxt ? " (" + heardTxt + ")" : ""), guide: guide };
   if ((aiScore != null && aiScore >= 60) || sim >= 0.6)
@@ -12849,8 +12927,18 @@ function elsaSoundVerdictHTML(sym, targetWord, aiRes, useTc) {
   var vCls = v.level === "correct" ? "ai-seg ai-seg-green" : (v.level === "none" ? "ai-seg" : "ai-seg ai-seg-red"); /* v295 binary: gần đúng = chưa đạt (đỏ), verdict/ngưỡng AI giữ nguyên */
   var h = '<div class="elsa-verdict" data-elsa-verdict="' + v.level + '" data-elsa-sym="' + esc(sym) + '">'
     + '<p><b>' + (sym ? 'Âm /' + esc(sym) + '/ trong từ “' + esc(targetWord) + '”' : 'Từ “' + esc(targetWord) + '” (chưa rõ âm đầu — thẻ này không có phiên âm)') + ': <span class="' + vCls + '">' + esc(v.label) + '</span></b>' + (v.heard ? '<br><span class="mut">' + esc(v.heard) + '</span>' : '') + '</p>';
-  if (v.level === "none") h += '<p class="mut">Chưa có điểm AI cho lần tập này (chưa đăng nhập, AI chưa trả, hoặc chưa ghi được âm thanh) — chưa đo được nên chưa kết luận lỗi âm.</p>';
-  else h += '<p class="mut">Cách sửa: ' + esc(v.guide.join(" · ")) + '.<br>Kết luận suy ra từ kết quả nghe của AI theo từ (máy chủ chỉ trả nghe đúng/chưa đúng theo từ) — không phải điểm riêng từng âm của máy chủ.</p>';
+  if (v.level === "none") h += '<p class="mut">Chưa đo được lần này nên chưa kết luận âm đúng hay sai.</p>';
+  else {
+    var _plainTip = (typeof PronScore !== "undefined" && PronScore.guidance && sym) ? PronScore.guidance.tipFor(useTc ? "tc" : "en", sym, null, false) : "";
+    var _guidePlain = v.guide.join(" · ").replace(/nướu sau răng trên/g, "chỗ lợi sau răng trên").replace(/nướu trên/g, "chỗ lợi sau răng trên").replace(/nướu/g, "chỗ lợi sau răng trên")
+      .replace(/vòm mềm/g, "phía trong trên của miệng").replace(/vòm cứng/g, "phía trên của miệng")
+      .replace(/dây thanh/g, "cổ họng").replace(/batchim/g, "âm cuối").replace(/âm tiết/g, "phần của từ");
+    h += '<p>' + (v.level === "correct"
+        ? "✓ Đã đạt: " + (sym ? "âm /" + esc(sym) + "/ trong “" + esc(targetWord) + "”" : "từ “" + esc(targetWord) + "”") + ". ✗ Chưa đạt: không có phần nào đỏ ở thẻ này."
+        : "✗ Chưa đạt: " + (sym ? "âm /" + esc(sym) + "/ trong “" + esc(targetWord) + "”" : "từ “" + esc(targetWord) + "”") + " — " + (v.heard ? esc(v.heard) : "máy chấm âm này chưa đạt") + "; cách sửa ngay dưới đây.") + '</p>'
+      + '<p>Cách sửa: ' + esc(_plainTip || _guidePlain) + '</p>'
+      + '<details class="pron-detail"><summary>Điểm này từ đâu?</summary><p class="mut">Máy ước lượng từ kết quả nghe theo từng từ, không phải điểm riêng từng âm. ' + esc(_guidePlain) + '</p></details>';
+  }
   /* v131: nut mo man chi tiet tung am tiet cua dung tu nay (ELSA muc 6). */
   h += '<p><button class="dimlink" data-syl-detail-word="' + esc(targetWord) + '" data-syl-detail-sym="' + esc(sym || "") + '">🔍 Xem chi tiết từng âm tiết →</button></p>';
   return h + '</div>';
@@ -12887,8 +12975,14 @@ function elsaZhSyllableHTML(aiRes) {
     return '<span class="' + cls + '" data-elsa-syl="' + esc(ch) + '" data-elsa-track="zh"' + (pyAttr ? ' data-elsa-pinyin="' + esc(pyAttr) + '"' : '') + (tone ? ' data-elsa-heard-tone="' + tone.heardTone + '"' : '') + ' title="Bấm để xem chi tiết âm tiết này">' + esc(ch) + ' ' + tag + '</span>';
   }).join(" ");
   var toneNote = "";
-  if (aiRes.toneIssues && aiRes.toneIssues.length) toneNote = '<ul class="pron-notes">' + aiRes.toneIssues.map(function (t) { return "<li>“" + esc(t.char) + "” (" + esc(t.pinyin) + "): bạn nói thanh " + t.heardTone + " — nghe mẫu, đọc chậm đúng thanh của " + esc(t.pinyin) + " rồi đọc lại.</li>"; }).join("") + "</ul>"; /* v295 ghi chú dưới dãy */
-  return '<div class="elsa-syl"><p><b>Lỗi theo từng âm tiết (suy ra từ kết quả nghe theo từ — chưa phải chấm từng âm tiết):</b></p><p>' + chips + '</p>' + toneNote + '</div>';
+  if (aiRes.toneIssues && aiRes.toneIssues.length) toneNote = '<ul class="pron-notes">' + aiRes.toneIssues.map(function (t) { return "<li>“" + esc(t.char) + "” (" + esc(t.pinyin) + "): máy nghe như thanh " + t.heardTone + " — nghe mẫu, đọc chậm lại đúng thanh của " + esc(t.pinyin) + " rồi đọc lại.</li>"; }).join("") + "</ul>"; /* v295 ghi chú dưới dãy */
+  /* v296 (Linh 14:55): liet ke bang chu chu da dat/chua dat + cach sua o dong duoi */
+  var okCh = aiRes.words.filter(function (wd) { return wd && wd.ok; }).map(function (wd) { return "“" + esc(wd.word) + "”"; });
+  var badCh = aiRes.words.filter(function (wd) { return wd && !wd.ok; }).map(function (wd) { return "“" + esc(wd.word) + "”"; });
+  var zhSum = '<ul class="pron-notes">'
+    + "<li>✗ Chưa đạt: " + (badCh.length ? badCh.join(", ") + (toneNote ? " — cách sửa ở các dòng dưới đây." : " — nghe mẫu, đọc chậm lại từng chữ rồi đọc lại.") : "không có chữ nào đỏ.") + "</li>"
+    + "<li>✓ Đã đạt: " + (okCh.length ? okCh.join(", ") + "." : "chưa có chữ nào đạt ở lượt này.") + "</li></ul>";
+  return '<div class="elsa-syl"><p><b>Lỗi theo từng âm tiết (suy ra từ kết quả nghe theo từ — chưa phải chấm từng âm tiết):</b></p><p>' + chips + '</p>' + zhSum + toneNote + '</div>';
 }
 
 /* ============ v131 — MAN CHI TIET TUNG AM TIET (ELSA muc 6 + P2 "oc sen" + TID U1) ============ */
@@ -13013,15 +13107,15 @@ function elsaSplitSyllables(ipa) {
 var SYL_GUESS_EN = [
   { w: "th", h: "t", msg: "có thể bạn đọc /θ/ thành /t/ — đầu lưỡi chưa đưa ra giữa hai răng" },
   { w: "th", h: "d", msg: "có thể bạn đọc /ð/ thành /d/ — đầu lưỡi chưa đưa ra giữa hai răng" },
-  { w: "sh", h: "s", msg: "có thể bạn đọc /ʃ/ thành /s/ — môi chưa tròn, đầu lưỡi chưa nâng lên phía sau lợi trên" },
+  { w: "sh", h: "s", msg: "có thể bạn đọc /ʃ/ thành /s/ — môi chưa chu ra, lưỡi chưa đưa ra sau một chút" },
   { w: "s", h: "sh", msg: "có thể bạn đọc /s/ thành /ʃ/ — lưỡi chưa hạ thấp" },
-  { w: "l", h: "n", msg: "có thể bạn đọc /l/ thành /n/ — đầu lưỡi chưa chạm nướu trên" },
-  { w: "r", h: "l", msg: "có thể bạn đọc /r/ thành /l/ — đầu lưỡi chưa cong lên và lùi vào trong mà vẫn chạm nướu trên như khi đọc /l/" },
+  { w: "l", h: "n", msg: "có thể bạn đọc /l/ thành /n/ — đầu lưỡi chưa chạm chỗ lợi sau răng trên, hơi đang ra qua mũi" },
+  { w: "r", h: "l", msg: "có thể bạn đọc /r/ thành /l/ — đầu lưỡi đang chạm chỗ lợi sau răng trên; hãy cong lưỡi lên, không chạm vào đâu" },
   { w: "v", h: "b", msg: "có thể bạn đọc /v/ thành /b/ — răng trên chưa chạm môi dưới" },
-  { w: "z", h: "s", msg: "có thể bạn đọc /z/ thành /s/ — dây thanh chưa rung" },
+  { w: "z", h: "s", msg: "có thể bạn đọc /z/ thành /s/ — cổ họng chưa rung; đặt tay lên cổ họng phải thấy rung" },
   { w: "ng", h: "n", msg: "có thể bạn đọc /ŋ/ thành /n/ — lưỡi chưa lùi về sau" },
   { w: "ch", h: "t", msg: "có thể bạn đọc /tʃ/ thành /t/ — thiếu pha xì hơi sau khi bật lưỡi (âm /tʃ/ là bật + xì, không chỉ bật)" },
-  { w: "j", h: "ch", msg: "có thể bạn đọc /dʒ/ thành /tʃ/ — dây thanh chưa rung" }
+  { w: "j", h: "ch", msg: "có thể bạn đọc /dʒ/ thành /tʃ/ — cổ họng chưa rung; đặt tay lên cổ họng phải thấy rung" }
 ];
 function sylGuessWeak(word, heard, track) {
   if (!word || !heard || String(word).toLowerCase() === String(heard).toLowerCase()) return "";
@@ -13031,7 +13125,7 @@ function sylGuessWeak(word, heard, track) {
       var iw = TP_INIT_JAMO[jw.init], ih = TP_INIT_JAMO[jh.init];
       if (iw && ih && iw !== ih) return "Máy nghe thành “" + heard + "” — có thể bạn đọc /" + iw + "/ thành /" + ih + "/. (Suy luận từ bản ghi, không phải kết luận chấm — nghe mẫu rồi đọc lại để kiểm chứng.)";
     }
-    return "Máy nghe thành “" + heard + "” — chưa định vị được âm nào lệch; nghe mẫu rồi đọc lại, chú ý từng âm tiết. (Suy luận từ bản ghi, không phải kết luận chấm.)";
+    return "Máy nghe thành “" + heard + "” — chưa rõ lệch ở âm nào; nghe mẫu rồi đọc lại chậm từng phần. (Suy luận từ bản ghi, không phải kết luận chấm.)";
   }
   if (track === "zh") return "Máy nghe thành “" + heard + "” — so thanh điệu ở từng chữ bên dưới để biết mình lệch thanh nào. (Suy luận từ bản ghi, không phải kết luận chấm.)";
   var w = String(word).toLowerCase(), h = String(heard).toLowerCase();
@@ -13057,7 +13151,7 @@ function sylGuessWeak(word, heard, track) {
       break;
     }
   }
-  return "Máy nghe thành “" + heard + "” — chưa định vị được âm nào lệch; nghe mẫu rồi đọc lại, chú ý từng âm tiết. (Suy luận từ bản ghi, không phải kết luận chấm.)";
+  return "Máy nghe thành “" + heard + "” — chưa rõ lệch ở âm nào; nghe mẫu rồi đọc lại chậm từng phần. (Suy luận từ bản ghi, không phải kết luận chấm.)";
 }
 /* So do mieng tinh ve bang code: mat cat khoang mieng, to sang vung can chu y.
    v168 (N14): bang TINH theo am (sym) — khong doan bang tu khoa trong van ban
@@ -13260,14 +13354,15 @@ if (typeof document !== "undefined" && !window.__sylDeleg) { window.__sylDeleg =
 /* Man chi tiet tung am tiet — thu tu su pham: nghe phan biet truoc -> nghe mau
    (co oc sen) -> doc theo tung am tiet -> doc lai cham tang 1. */
 function tpBatchimNote(fin) {
-  if (fin === "ㅁ" || fin === "ㅂ" || fin === "ㅍ") return "Batchim /" + fin + "/ là phụ âm cuối âm tiết — đọc mím môi lại ở phụ âm đó, không bật hơi ra ngoài.";
-  if (fin === "ㅇ") return "Batchim /ㅇ/ là phụ âm cuối âm tiết — đọc [ŋ], hơi đi qua mũi, miệng vẫn mở.";
-  if (fin === "ㄴ") return "Batchim /ㄴ/ là phụ âm cuối âm tiết — đầu lưỡi chạm lợi trên, hơi đi qua mũi.";
-  if (fin === "ㄹ") return "Batchim /ㄹ/ là phụ âm cuối âm tiết — đầu lưỡi chạm lợi trên, hơi đi hai bên lưỡi.";
-  if (fin === "ㄱ" || fin === "ㄲ" || fin === "ㅋ") return "Batchim /" + fin + "/ là phụ âm cuối âm tiết — cuống lưỡi chạm vòm mềm, hơi dừng lại ở đó, không bật ra.";
-  if (fin === "ㅎ") return "Batchim /ㅎ/ là phụ âm cuối âm tiết — bản thân nó không khép miệng mà làm bật hơi phụ âm sau (vd 좋다 đọc [조타]).";
-  if (fin === "ㅅ" || fin === "ㅆ" || fin === "ㅈ" || fin === "ㅉ" || fin === "ㅊ" || fin === "ㅌ" || fin === "ㄷ") return "Batchim /" + fin + "/ là phụ âm cuối âm tiết — đọc thành [t], tắc nhẹ ở đầu lưỡi, không bật hơi ra ngoài.";
-  return "Batchim /" + fin + "/ là phụ âm cuối âm tiết (batchim kép) — khi đọc chỉ phát một trong hai phụ âm; âm đọc thật xem mục Biến âm bên dưới.";
+  var head = "Âm cuối /" + fin + "/ (batchim — âm chặn ở cuối khối chữ): ";
+  if (fin === "ㅁ" || fin === "ㅂ" || fin === "ㅍ") return head + "mím môi lại rồi dừng, không bật hơi ra ngoài.";
+  if (fin === "ㅇ") return head + "ngân qua mũi như “ng” cuối từ, miệng vẫn mở, đừng thêm tiếng g.";
+  if (fin === "ㄴ") return head + "đầu lưỡi chạm chỗ lợi sau răng trên, hơi ra qua mũi.";
+  if (fin === "ㄹ") return head + "đầu lưỡi chạm chỗ lợi sau răng trên, giữ rõ tiếng “l” ở cuối.";
+  if (fin === "ㄱ" || fin === "ㄲ" || fin === "ㅋ") return head + "phần sau lưỡi chặn lại rồi dừng, không bật tiếng ra.";
+  if (fin === "ㅎ") return head + "không khép miệng; nó làm âm sau bật hơi mạnh hơn (vd 좋다 đọc [조타]).";
+  if (fin === "ㅅ" || fin === "ㅆ" || fin === "ㅈ" || fin === "ㅉ" || fin === "ㅊ" || fin === "ㅌ" || fin === "ㄷ") return head + "đọc chặn thành tiếng “t” ngắn ở đầu lưỡi, không bật hơi ra.";
+  return head + "đây là hai âm cuối ghép nhau, khi đọc chỉ phát một trong hai; âm đọc thật xem mục Biến âm bên dưới.";
 }
 function renderSylDetail(app, l) {
   var track = l.track || "en";
@@ -14129,7 +14224,7 @@ var PRON_DIAG_SETS = {
     { w: "ship", show: "ship", read: "/ʃɪp/", vi: "con tàu", sym: "ɪ", symVi: "nguyên âm ngắn /ɪ/ — đọc ngắn, dứt khoát", target: { kind: "ph", sym: "ɪ" } },
     { w: "cats", show: "cats", read: "/kæts/", vi: "những con mèo", sym: "s", symVi: "phụ âm cuối /s/ — đọc rõ tiếng /s/ cuối từ", target: { kind: "ph", sym: "s" } },
     { w: "dogs", show: "dogs", read: "/dɒɡz/", vi: "những con chó", sym: "z", symVi: "phụ âm cuối /z/ — đọc rõ tiếng /z/ cuối từ", target: { kind: "ph", sym: "z" } },
-    { w: "sing", show: "sing", read: "/sɪŋ/", vi: "hát", sym: "ŋ", symVi: "phụ âm cuối /ŋ/ — âm mũi, lưỡi chạm vòm mềm", target: { kind: "ph", sym: "ŋ" } },
+    { w: "sing", show: "sing", read: "/sɪŋ/", vi: "hát", sym: "ŋ", symVi: "âm cuối /ŋ/ — ngân qua mũi như “ng” cuối từ, đừng thêm tiếng g", target: { kind: "ph", sym: "ŋ" } },
     { w: "watch", show: "watch", read: "/wɒtʃ/", vi: "xem", sym: "tʃ", symVi: "âm /tʃ/ — chặn hơi như /t/ rồi xát ra như /ʃ/; môi hơi chu", target: { kind: "ph", sym: "tʃ" } },
     { w: "book", show: "book", read: "/bʊk/", vi: "quyển sách", sym: "ʊ", symVi: "nguyên âm ngắn /ʊ/ — môi tròn nhẹ, đọc ngắn", target: { kind: "ph", sym: "ʊ" } },
     { w: "cat", show: "cat", read: "/kæt/", vi: "con mèo", sym: "æ", symVi: "nguyên âm /æ/ — miệng mở rộng, âm trầm", target: { kind: "ph", sym: "æ" } }
@@ -14143,7 +14238,7 @@ var PRON_DIAG_SETS = {
     { w: "ticket", show: "ticket", read: "/ˈtɪkɪt/", vi: "vé", sym: "ɪ", symVi: "nguyên âm ngắn /ɪ/ — đọc ngắn, dứt khoát", target: { kind: "ph", sym: "ɪ" } },
     { w: "minutes", show: "minutes", read: "/ˈmɪnɪts/", vi: "biên bản họp", sym: "s", symVi: "phụ âm cuối /s/ — đọc rõ tiếng /s/ cuối từ", target: { kind: "ph", sym: "s" } },
     { w: "terms", show: "terms", read: "/tɝmz/", vi: "điều kiện, điều khoản", sym: "z", symVi: "phụ âm cuối /z/ — đọc rõ tiếng /z/ cuối từ", target: { kind: "ph", sym: "z" } },
-    { w: "booking", show: "booking", read: "/ˈbʊkɪŋ/", vi: "đặt chỗ", sym: "ŋ", symVi: "phụ âm cuối /ŋ/ — âm mũi, lưỡi chạm vòm mềm", target: { kind: "ph", sym: "ŋ" } },
+    { w: "booking", show: "booking", read: "/ˈbʊkɪŋ/", vi: "đặt chỗ", sym: "ŋ", symVi: "âm cuối /ŋ/ — ngân qua mũi như “ng” cuối từ, đừng thêm tiếng g", target: { kind: "ph", sym: "ŋ" } },
     { w: "message", show: "message", read: "/ˈmesɪdʒ/", vi: "tin nhắn", sym: "dʒ", symVi: "âm /dʒ/ — như /tʃ/ nhưng rung dây thanh; chặn hơi rồi xát ra, không bật hơi", target: { kind: "ph", sym: "dʒ" } },
     { w: "fulfill", show: "fulfill", read: "/fʊlˈfɪl/", vi: "thực hiện, đáp ứng", sym: "ʊ", symVi: "nguyên âm ngắn /ʊ/ — môi tròn nhẹ, đọc ngắn", target: { kind: "ph", sym: "ʊ" } },
     { w: "plan", show: "plan", read: "/plæn/", vi: "kế hoạch", sym: "æ", symVi: "nguyên âm /æ/ — miệng mở rộng, âm trầm", target: { kind: "ph", sym: "æ" } },
@@ -15512,7 +15607,7 @@ function renderPronDiag(app, l) {
       + '<p><button class="btn btn-primary" id="pdListened">Đã nghe, sang mẫu tiếp →</button> <button class="btn" id="pdListenBack">Quay lại đọc to</button></p>';
   } else if (l.scored) {
     if (l.pronResult) {
-      h2 += '<p>' + (l.lastScore === 100 ? '✓ Đạt' : '✗ Chưa đạt') + ' — chấm từng âm, điểm tổng ' + esc(l.pronTotalText || "") + '</p><div id="pdPronRes"></div><div id="pdPronVid"></div>';
+      h2 += '<p><b>' + (l.lastScore === 100 ? '✓ Đạt' : '✗ Chưa đạt — xem âm đỏ ở dưới') + '</b></p><div id="pdPronRes"></div><div id="pdPronVid"></div>';
     } else {
       h2 += '<p>' + (l.lastScore === 100 ? '✓ Đúng rồi' : '✗ Chưa đúng') + ' — nghe được: “' + esc(l.heard || "") + '”</p>';
     }
@@ -27151,9 +27246,13 @@ function pronSrsMark(l, ok, heard, typed, pronCheck) { /* v293: pronCheck có kh
     l.psMsg = "✓ Đúng! Nhưng chưa đến ngày hẹn ôn lại" + (_pe && _pe.due ? " (" + _pe.due + ")" : "") + " nên lần này chưa tính — đúng lần nữa vào ngày hẹn mới tốt nghiệp.";
   } else if (ok) {
     awardXp(5);
-    l.psMsg = (e && e.done) ? "✓ Đúng! Âm này đã tốt nghiệp — rời hàng đợi ôn." : "✓ Đúng! Chuỗi đúng: " + (e ? e.streak : 1) + "/2 — hẹn ôn lại ngày " + (e ? (e.due || "mai") : "mai") + ".";
+    l.psMsg = (e && e.done) ? "✓ Đúng! Mục này đã xong hẳn — không cần ôn nữa." : "✓ Đúng! Hẹn ôn lại ngày " + (e ? (e.due || "mai") : "mai") + " — đúng thêm một lần nữa là xong hẳn.";
   } else {
-    l.psMsg = pronCheck ? ("✗ Chưa đạt: " + (pronCheck.reasons || []).join(" · ") + " — nấc giữ nguyên, chuỗi đúng về 0, hẹn ôn lại ngày mai.") : "✗ Máy chưa nghe ra đúng từ — nấc giữ nguyên, chuỗi đúng về 0, hẹn ôn lại ngày mai.";
+    l.psMsg = pronCheck
+      ? ((pronCheck.worstPhone || pronCheck.worstScore || pronCheck.mainKind === "contrast")
+        ? "✗ Chưa đạt — sửa âm đỏ ở dưới rồi đọc lại. Mai ôn lại mục này."
+        : "✗ Chưa đạt — nghe mẫu rồi đọc lại. Mai ôn lại mục này.")
+      : "✗ Máy chưa nghe ra đúng từ — nghe mẫu rồi đọc lại. Mai ôn lại mục này.";
   }
   saveState(); render();
 }
@@ -28160,7 +28259,7 @@ function callAiTutorSpeaking(transcript, refText, pronounceScore, pronounceDetai
       client.auth.getSession().then(function (res) {
         var sess = res && res.data && res.data.session;
         if (!sess || !sess.access_token) { reject(loginMsg); return; }
-        var body = { message: "Chấm bài Nói IELTS này theo đúng 4 tiêu chí chính thức, mỗi tiêu chí 25%: (1) Nói trôi chảy và mạch lạc, (2) Từ vựng, (3) Ngữ pháp và câu, (4) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm). Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì band cao, thấp thì band thấp, không bịa ngược). Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <số> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "BÀI MẪU THÍ SINH NÓI THEO:\n" + refText + "\nBẢN GHI NGHE ĐƯỢC CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM TỪNG CÂU:\n" + pronounceDetail };
+        var body = { message: "Chấm bài Nói IELTS này theo đúng 4 tiêu chí chính thức, mỗi tiêu chí 25%: (1) Nói trôi chảy và mạch lạc, (2) Từ vựng, (3) Ngữ pháp và câu, (4) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm). Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì band cao, thấp thì band thấp, không bịa ngược). Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <số> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Nhận xét bằng tiếng Việt đời thường, ngắn, dễ hiểu ngay lần đầu: nói rõ miệng/lưỡi/hơi phải làm thế nào, ví dụ trước - quy tắc sau. Tránh thuật ngữ khó như nướu, vòm mềm, âm tiết, batchim, âm căng; nếu buộc phải dùng thì giải thích ngay bằng lời thường.", mode: "speaking", context: "BÀI MẪU THÍ SINH NÓI THEO:\n" + refText + "\nBẢN GHI NGHE ĐƯỢC CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM TỪNG CÂU:\n" + pronounceDetail };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
             if (!resp.ok) return aiReject(resp, loginMsg);
@@ -28189,7 +28288,7 @@ function callAiTutorTpWord(transcript, refText, pronounceScore, pronounceDetail)
       client.auth.getSession().then(function (res) {
         var sess = res && res.data && res.data.session;
         if (!sess || !sess.access_token) { reject(loginMsg); return; }
-        var body = { message: "Chấm cách đọc to 1 từ tiếng Hàn này theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — đọc đúng từng âm tiết, phụ âm cuối (patchim) và âm căng nếu có; (2) Trôi chảy — đọc liền một hơi, không ngập ngừng hay ngắt quãng giữa các âm tiết; (3) Từ vựng — đọc đúng từ cần đọc, không nhầm sang từ khác gần âm; (4) Ngữ pháp và câu — đọc đúng dạng từ như trong câu ví dụ kèm theo, không thêm hay bớt âm tiết làm đổi dạng từ. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì band cao, thấp thì band thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <số> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng từ người học đọc> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng từ yếu> — <vì sao yếu/sai> — Sửa thành: <cách đọc đúng, ghi bằng chữ Hangul + phiên âm>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng từ> — <vì sao nên nâng cấp để đọc hay hơn> — Viết lại: <cách đọc hay hơn, ghi bằng chữ Hangul + phiên âm>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "TỪ CẦN ĐỌC:\n" + refText + "\nBẢN GHI NGHE ĐƯỢC CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM:\n" + pronounceDetail };
+        var body = { message: "Chấm cách đọc to 1 từ tiếng Hàn này theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — đọc đúng từng âm tiết, phụ âm cuối (patchim) và âm căng nếu có; (2) Trôi chảy — đọc liền một hơi, không ngập ngừng hay ngắt quãng giữa các âm tiết; (3) Từ vựng — đọc đúng từ cần đọc, không nhầm sang từ khác gần âm; (4) Ngữ pháp và câu — đọc đúng dạng từ như trong câu ví dụ kèm theo, không thêm hay bớt âm tiết làm đổi dạng từ. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì band cao, thấp thì band thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <số> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng từ người học đọc> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng từ yếu> — <vì sao yếu/sai> — Sửa thành: <cách đọc đúng, ghi bằng chữ Hangul + phiên âm>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng từ> — <vì sao nên nâng cấp để đọc hay hơn> — Viết lại: <cách đọc hay hơn, ghi bằng chữ Hangul + phiên âm>'. Nhận xét bằng tiếng Việt đời thường, ngắn, dễ hiểu ngay lần đầu: nói rõ miệng/lưỡi/hơi phải làm thế nào, ví dụ trước - quy tắc sau. Tránh thuật ngữ khó như nướu, vòm mềm, âm tiết, batchim, âm căng; nếu buộc phải dùng thì giải thích ngay bằng lời thường.", mode: "speaking", context: "TỪ CẦN ĐỌC:\n" + refText + "\nBẢN GHI NGHE ĐƯỢC CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM:\n" + pronounceDetail };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
             if (!resp.ok) {
@@ -28223,7 +28322,7 @@ function callAiTutorTcWord(transcript, refText, pronounceScore, pronounceDetail)
       client.auth.getSession().then(function (res) {
         var sess = res && res.data && res.data.session;
         if (!sess || !sess.access_token) { reject(loginMsg); return; }
-        var body = { message: "Chấm cách đọc to 1 từ TOEIC này theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — đọc đúng từng âm tiết, trọng âm rơi đúng âm tiết và các âm khó của từ tiếng Anh (giọng Anh-Anh); (2) Trôi chảy — đọc liền một hơi, không ngập ngừng hay ngắt quãng giữa các âm tiết; (3) Từ vựng — đọc đúng từ cần đọc, không nhầm sang từ khác gần âm; (4) Ngữ pháp và câu — đọc đúng dạng từ như trong câu ví dụ kèm theo, không thêm hay bớt âm tiết làm đổi dạng từ. Tiêu chí Phát âm phải neo điểm chấm vừa rồi đã cho (điểm chấm vừa rồi cao thì band cao, thấp thì band thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <số> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng từ người học đọc> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng từ yếu> — <vì sao yếu/sai> — Sửa thành: <cách đọc đúng, ghi bằng từ tiếng Anh + phiên âm>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng từ> — <vì sao nên nâng cấp để đọc hay hơn> — Viết lại: <cách đọc hay hơn, ghi bằng từ tiếng Anh + phiên âm>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "TỪ CẦN ĐỌC:\n" + refText + "\nBẢN GHI NGHE ĐƯỢC CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM CHẤM VỪA RỒI: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM:\n" + pronounceDetail };
+        var body = { message: "Chấm cách đọc to 1 từ TOEIC này theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — đọc đúng từng âm tiết, trọng âm rơi đúng âm tiết và các âm khó của từ tiếng Anh (giọng Anh-Anh); (2) Trôi chảy — đọc liền một hơi, không ngập ngừng hay ngắt quãng giữa các âm tiết; (3) Từ vựng — đọc đúng từ cần đọc, không nhầm sang từ khác gần âm; (4) Ngữ pháp và câu — đọc đúng dạng từ như trong câu ví dụ kèm theo, không thêm hay bớt âm tiết làm đổi dạng từ. Tiêu chí Phát âm phải neo điểm chấm vừa rồi đã cho (điểm chấm vừa rồi cao thì band cao, thấp thì band thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <số> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng từ người học đọc> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng từ yếu> — <vì sao yếu/sai> — Sửa thành: <cách đọc đúng, ghi bằng từ tiếng Anh + phiên âm>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng từ> — <vì sao nên nâng cấp để đọc hay hơn> — Viết lại: <cách đọc hay hơn, ghi bằng từ tiếng Anh + phiên âm>'. Nhận xét bằng tiếng Việt đời thường, ngắn, dễ hiểu ngay lần đầu: nói rõ miệng/lưỡi/hơi phải làm thế nào, ví dụ trước - quy tắc sau. Tránh thuật ngữ khó như nướu, vòm mềm, âm tiết, batchim, âm căng; nếu buộc phải dùng thì giải thích ngay bằng lời thường.", mode: "speaking", context: "TỪ CẦN ĐỌC:\n" + refText + "\nBẢN GHI NGHE ĐƯỢC CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM CHẤM VỪA RỒI: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM:\n" + pronounceDetail };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
             if (!resp.ok) {
@@ -28259,7 +28358,7 @@ function callAiTutorHskkSpeak(transcript, refText, pronounceScore, pronounceDeta
       client.auth.getSession().then(function (res) {
         var sess = res && res.data && res.data.session;
         if (!sess || !sess.access_token) { reject(loginMsg); return; }
-        var body = { message: "Chấm bài nói HSKK 3 cấp (Sơ cấp/Trung cấp/Cao cấp) này theo đúng 4 tiêu chí, mỗi tiêu chí 25%, cho điểm mỗi tiêu chí theo thang 0–100: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — đọc đúng thanh điệu và pinyin từng âm tiết, đọc rõ từng âm tiết, không lẫn thanh điệu; (2) Trôi chảy và mạch lạc — nói liền mạch, đúng thứ tự ý, không ngập ngừng hay ngắt quãng giữa các câu; (3) Từ vựng — dùng đúng từ đã học cho tình huống/câu hỏi, không dùng sai từ; (4) Ngữ pháp và câu — câu đúng ngữ pháp tiếng Trung, đủ thành phần câu, đúng trật tự từ. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì điểm cao, thấp thì thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <điểm 0–100> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu yếu> — <vì sao yếu/sai> — Sửa thành: <cách nói đúng, ghi bằng chữ Hán + pinyin>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <cách nói hay hơn, ghi bằng chữ Hán + pinyin>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "TÌNH HUỐNG/CÂU HỎI + BÀI MẪU:\n" + refText + "\nBẢN GHI CÂU TRẢ LỜI MỞ CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM:\n" + pronounceDetail };
+        var body = { message: "Chấm bài nói HSKK 3 cấp (Sơ cấp/Trung cấp/Cao cấp) này theo đúng 4 tiêu chí, mỗi tiêu chí 25%, cho điểm mỗi tiêu chí theo thang 0–100: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — đọc đúng thanh điệu và pinyin từng âm tiết, đọc rõ từng âm tiết, không lẫn thanh điệu; (2) Trôi chảy và mạch lạc — nói liền mạch, đúng thứ tự ý, không ngập ngừng hay ngắt quãng giữa các câu; (3) Từ vựng — dùng đúng từ đã học cho tình huống/câu hỏi, không dùng sai từ; (4) Ngữ pháp và câu — câu đúng ngữ pháp tiếng Trung, đủ thành phần câu, đúng trật tự từ. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì điểm cao, thấp thì thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <điểm 0–100> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu yếu> — <vì sao yếu/sai> — Sửa thành: <cách nói đúng, ghi bằng chữ Hán + pinyin>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <cách nói hay hơn, ghi bằng chữ Hán + pinyin>'. Nhận xét bằng tiếng Việt đời thường, ngắn, dễ hiểu ngay lần đầu: nói rõ miệng/lưỡi/hơi phải làm thế nào, ví dụ trước - quy tắc sau. Tránh thuật ngữ khó như nướu, vòm mềm, âm tiết, batchim, âm căng; nếu buộc phải dùng thì giải thích ngay bằng lời thường.", mode: "speaking", context: "TÌNH HUỐNG/CÂU HỎI + BÀI MẪU:\n" + refText + "\nBẢN GHI CÂU TRẢ LỜI MỞ CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + pronounceScore + "%\nCHI TIẾT PHÁT ÂM:\n" + pronounceDetail };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
             if (!resp.ok) {
@@ -28296,7 +28395,7 @@ function callAiTutorTcSpeakExam(transcript, refText, pronounceScore, pronounceDe
       client.auth.getSession().then(function (res) {
         var sess = res && res.data && res.data.session;
         if (!sess || !sess.access_token) { reject(loginMsg); return; }
-        var body = { message: "Chấm bài thi Nói TOEIC Speaking này theo rubric ETS TOEIC Speaking, theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — đọc to rõ, phát âm đúng từng âm tiết, trọng âm rơi đúng chỗ và ngữ điệu lên xuống đúng câu hỏi hay câu trần thuật; (2) Trôi chảy và mạch lạc — nói liền mạch, không ngập ngừng lâu, ý nối nhau rõ ràng, trả lời đúng trọng tâm từng nhiệm vụ (mô tả tranh, trả lời câu hỏi, trả lời theo thông tin cho sẵn, nêu ý kiến); (3) Từ vựng — dùng đúng từ cho từng nhiệm vụ, không dùng sai nghĩa hay nhầm từ gần âm; (4) Ngữ pháp và câu — câu đúng ngữ pháp, đủ chủ ngữ – động từ, dùng đúng thì và dạng câu cho từng nhiệm vụ. Cho điểm mỗi tiêu chí theo thang 0–100. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì điểm cao, thấp thì điểm thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <điểm 0–100> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "ĐỀ VÀ BÀI MẪU TỪNG NHIỆM VỤ MỞ:\n" + refText + "\nBẢN GHI CÂU TRẢ LỜI MỞ CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + (pronounceScore == null ? "chưa đo" : pronounceScore) + "%\nCHI TIẾT PHÁT ÂM TỪNG MỤC ĐỌC TO:\n" + pronounceDetail };
+        var body = { message: "Chấm bài thi Nói TOEIC Speaking này theo rubric ETS TOEIC Speaking, theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — đọc to rõ, phát âm đúng từng âm tiết, trọng âm rơi đúng chỗ và ngữ điệu lên xuống đúng câu hỏi hay câu trần thuật; (2) Trôi chảy và mạch lạc — nói liền mạch, không ngập ngừng lâu, ý nối nhau rõ ràng, trả lời đúng trọng tâm từng nhiệm vụ (mô tả tranh, trả lời câu hỏi, trả lời theo thông tin cho sẵn, nêu ý kiến); (3) Từ vựng — dùng đúng từ cho từng nhiệm vụ, không dùng sai nghĩa hay nhầm từ gần âm; (4) Ngữ pháp và câu — câu đúng ngữ pháp, đủ chủ ngữ – động từ, dùng đúng thì và dạng câu cho từng nhiệm vụ. Cho điểm mỗi tiêu chí theo thang 0–100. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì điểm cao, thấp thì điểm thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <điểm 0–100> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Nhận xét bằng tiếng Việt đời thường, ngắn, dễ hiểu ngay lần đầu: nói rõ miệng/lưỡi/hơi phải làm thế nào, ví dụ trước - quy tắc sau. Tránh thuật ngữ khó như nướu, vòm mềm, âm tiết, batchim, âm căng; nếu buộc phải dùng thì giải thích ngay bằng lời thường.", mode: "speaking", context: "ĐỀ VÀ BÀI MẪU TỪNG NHIỆM VỤ MỞ:\n" + refText + "\nBẢN GHI CÂU TRẢ LỜI MỞ CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + (pronounceScore == null ? "chưa đo" : pronounceScore) + "%\nCHI TIẾT PHÁT ÂM TỪNG MỤC ĐỌC TO:\n" + pronounceDetail };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
             if (!resp.ok) {
@@ -28331,7 +28430,7 @@ function callAiTutorTpSpeakExam(transcript, refText, pronounceScore, pronounceDe
       client.auth.getSession().then(function (res) {
         var sess = res && res.data && res.data.session;
         if (!sess || !sess.access_token) { reject(loginMsg); return; }
-        var body = { message: "Chấm bài thi Nói TOPIK Speaking này theo rubric TOPIK Speaking, theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — phát âm tiếng Hàn đúng từng âm tiết, phụ âm cuối (patchim) đúng và âm căng đúng chỗ, không nhầm âm thường với âm căng; (2) Trôi chảy và mạch lạc — nói liền mạch, không ngập ngừng lâu, ý nối nhau rõ ràng, trả lời đúng trọng tâm từng nhiệm vụ trong 6 nhiệm vụ (trả lời câu hỏi, đóng vai theo tranh, kể chuyện theo tranh, hoàn thành hội thoại, đọc hiểu dữ liệu, nêu ý kiến); (3) Từ vựng — dùng đúng từ tiếng Hàn cho từng nhiệm vụ, không dùng sai nghĩa hay nhầm từ gần âm; (4) Ngữ pháp và câu — câu đúng ngữ pháp tiếng Hàn, đúng đuôi câu và dạng câu cho từng nhiệm vụ. Cho điểm mỗi tiêu chí theo thang 0–100. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì điểm cao, thấp thì điểm thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <điểm 0–100> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau.", mode: "speaking", context: "ĐỀ VÀ BÀI MẪU TỪNG NHIỆM VỤ MỞ:\n" + refText + "\nBẢN GHI CÂU TRẢ LỜI MỞ CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + (pronounceScore == null ? "chưa đo" : pronounceScore) + "%\nCHI TIẾT PHÁT ÂM TỪNG MỤC ĐỌC TO:\n" + pronounceDetail };
+        var body = { message: "Chấm bài thi Nói TOPIK Speaking này theo rubric TOPIK Speaking, theo đúng 4 tiêu chí, mỗi tiêu chí 25%: (1) Phát âm (chỉ phản hồi theo từ/câu từ bản ghi + điểm nghe theo từ máy đã đo; AI không nghe được âm thanh nên không chấm từng âm) — phát âm tiếng Hàn đúng từng âm tiết, phụ âm cuối (patchim) đúng và âm căng đúng chỗ, không nhầm âm thường với âm căng; (2) Trôi chảy và mạch lạc — nói liền mạch, không ngập ngừng lâu, ý nối nhau rõ ràng, trả lời đúng trọng tâm từng nhiệm vụ trong 6 nhiệm vụ (trả lời câu hỏi, đóng vai theo tranh, kể chuyện theo tranh, hoàn thành hội thoại, đọc hiểu dữ liệu, nêu ý kiến); (3) Từ vựng — dùng đúng từ tiếng Hàn cho từng nhiệm vụ, không dùng sai nghĩa hay nhầm từ gần âm; (4) Ngữ pháp và câu — câu đúng ngữ pháp tiếng Hàn, đúng đuôi câu và dạng câu cho từng nhiệm vụ. Cho điểm mỗi tiêu chí theo thang 0–100. Tiêu chí Phát âm phải neo điểm pronounce đã cho (điểm pronounce cao thì điểm cao, thấp thì điểm thấp, không bịa ngược). Chỉ chấm theo bản ghi nghe được — không bịa thêm từ người học không nói, không bịa điểm % từng âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: mỗi tiêu chí một dòng dạng 'TIÊU CHÍ: <tên tiêu chí> | Band <điểm 0–100> | <nhận xét ngắn>'; một dòng 'BAND CHUNG: <số>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Nhận xét bằng tiếng Việt đời thường, ngắn, dễ hiểu ngay lần đầu: nói rõ miệng/lưỡi/hơi phải làm thế nào, ví dụ trước - quy tắc sau. Tránh thuật ngữ khó như nướu, vòm mềm, âm tiết, batchim, âm căng; nếu buộc phải dùng thì giải thích ngay bằng lời thường.", mode: "speaking", context: "ĐỀ VÀ BÀI MẪU TỪNG NHIỆM VỤ MỞ:\n" + refText + "\nBẢN GHI CÂU TRẢ LỜI MỞ CỦA NGƯỜI HỌC:\n" + transcript + "\nĐIỂM PHÁT ÂM TỪ HÀM PRONOUNCE: " + (pronounceScore == null ? "chưa đo" : pronounceScore) + "%\nCHI TIẾT PHÁT ÂM TỪNG MỤC ĐỌC TO:\n" + pronounceDetail };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
             if (!resp.ok) {
@@ -28363,7 +28462,7 @@ function callAiTutorRoleplay(track, scen, turns) {
         var sess = res && res.data && res.data.session;
         if (!sess || !sess.access_token) { reject(new Error(loginMsg)); return; }
         var transcript = (turns || []).map(function (t, i) { return "Câu hỏi " + (i + 1) + ": " + (t.q || "") + "\nTrả lời: " + ((t.answer && t.answer.trim()) || "(bỏ qua — chưa trả lời)"); }).join("\n");
-        var msg = "Chấm buổi đóng vai " + rpLangName(track) + " này theo đúng 3 chiều: (1) Từ vựng, (2) Ngữ pháp, (3) Phát âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: 3 dòng 'TỪ VỰNG: <nhận xét ngắn>' / 'NGỮ PHÁP: <nhận xét ngắn>' / 'PHÁT ÂM: <nhận xét ngắn>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau. LƯU Ý PHÁT ÂM: chỉ nhận xét dựa trên bản ghi nghe được (máy nghe ra đúng/sai từ nào) — không bịa điểm % từng âm; nếu bản ghi trống hoặc quá ít thì ghi rõ 'chưa đủ dữ liệu để nhận xét phát âm'. KHÔNG cho điểm số, không band.";
+        var msg = "Chấm buổi đóng vai " + rpLangName(track) + " này theo đúng 3 chiều: (1) Từ vựng, (2) Ngữ pháp, (3) Phát âm. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: 3 dòng 'TỪ VỰNG: <nhận xét ngắn>' / 'NGỮ PHÁP: <nhận xét ngắn>' / 'PHÁT ÂM: <nhận xét ngắn>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Nhận xét bằng tiếng Việt đời thường, ngắn, dễ hiểu ngay lần đầu: nói rõ miệng/lưỡi/hơi phải làm thế nào, ví dụ trước - quy tắc sau. Tránh thuật ngữ khó như nướu, vòm mềm, âm tiết, batchim, âm căng; nếu buộc phải dùng thì giải thích ngay bằng lời thường. LƯU Ý PHÁT ÂM: chỉ nhận xét dựa trên bản ghi nghe được (máy nghe ra đúng/sai từ nào) — không bịa điểm % từng âm; nếu bản ghi trống hoặc quá ít thì ghi rõ 'chưa đủ dữ liệu để nhận xét phát âm'. KHÔNG cho điểm số, không band.";
         var body = { message: msg, mode: "chat", context: "TÌNH HUỐNG: " + (scen.title || "") + " — " + (scen.setting || "") + "\nBUỔI ĐÓNG VAI (5 câu hỏi tiếp nối):\n" + transcript };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
@@ -28556,7 +28655,7 @@ function callAiTutorSpeech5(track, scen, turns, stats) {
         if (!sess || !sess.access_token) { reject(new Error(loginMsg)); return; }
         var sc = rpSpeech5Scale(track);
         var transcript = (turns || []).map(function (t, i) { return "Câu hỏi " + (i + 1) + ": " + (t.q || "") + "\nTrả lời: " + ((t.answer && t.answer.trim()) || "(bỏ qua — chưa trả lời)"); }).join("\n");
-        var msg = "Chấm bài nói dài " + rpLangName(track) + " này theo đúng 5 chiều, theo đúng thứ tự: (1) Phát âm — chỉ phản hồi theo từ/câu từ bản ghi (AI không nghe được âm thanh, không chấm từng âm), (2) Ngữ điệu — chỉ gợi ý chung từ bản ghi, không đo được ngữ điệu thật, (3) Trôi chảy, (4) Ngữ pháp, (5) Từ vựng. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: 5 dòng 'PHÁT ÂM: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'NGỮ ĐIỆU: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'TRÔI CHẢY: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'NGỮ PHÁP: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'TỪ VỰNG: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>'; một dòng 'BAND DỰ ĐOÁN: <số theo thang " + sc.band + " (" + sc.range + ")>'; một dòng 'CEFR: <A1/A2/B1/B2/C1/C2>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Dùng tiếng Việt đơn giản, ví dụ trước - quy tắc sau. LƯU Ý PHÁT ÂM VÀ NGỮ ĐIỆU: chỉ nhận xét dựa trên bản ghi nghe được (máy nghe ra đúng/sai từ nào) — không bịa điểm % từng âm, không bịa trọng âm từng từ; nếu bản ghi trống hoặc quá ít thì ghi rõ 'chưa đủ dữ liệu để nhận xét'. KHÔNG chấm Coherence (mạch lạc) và Interaction (tương tác) — không nhắc tới 2 chiều này. Band dự đoán chỉ để tham khảo, không phải điểm thi.";
+        var msg = "Chấm bài nói dài " + rpLangName(track) + " này theo đúng 5 chiều, theo đúng thứ tự: (1) Phát âm — chỉ phản hồi theo từ/câu từ bản ghi (AI không nghe được âm thanh, không chấm từng âm), (2) Ngữ điệu — chỉ gợi ý chung từ bản ghi, không đo được ngữ điệu thật, (3) Trôi chảy, (4) Ngữ pháp, (5) Từ vựng. Trả lời ĐÚNG định dạng sau, không viết thêm gì khác: 5 dòng 'PHÁT ÂM: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'NGỮ ĐIỆU: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'TRÔI CHẢY: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'NGỮ PHÁP: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>' / 'TỪ VỰNG: <tốt/cần sửa> — <mẹo sửa đúng 1 câu>'; một dòng 'BAND DỰ ĐOÁN: <số theo thang " + sc.band + " (" + sc.range + ")>'; một dòng 'CEFR: <A1/A2/B1/B2/C1/C2>'; sau đó ít nhất 1 dòng 'TỐT: <trích đúng câu/từ người học nói> — <vì sao tốt>'; ít nhất 1 dòng 'SỬA: <trích đúng câu/từ yếu> — <vì sao yếu/sai> — Sửa thành: <câu đúng>'; ít nhất 1 dòng 'KHUYẾN NGHỊ: <trích đúng câu/từ> — <vì sao nên nâng cấp để nói hay hơn> — Viết lại: <câu nói hay hơn>'. Nhận xét bằng tiếng Việt đời thường, ngắn, dễ hiểu ngay lần đầu: nói rõ miệng/lưỡi/hơi phải làm thế nào, ví dụ trước - quy tắc sau. Tránh thuật ngữ khó như nướu, vòm mềm, âm tiết, batchim, âm căng; nếu buộc phải dùng thì giải thích ngay bằng lời thường. LƯU Ý PHÁT ÂM VÀ NGỮ ĐIỆU: chỉ nhận xét dựa trên bản ghi nghe được (máy nghe ra đúng/sai từ nào) — không bịa điểm % từng âm, không bịa trọng âm từng từ; nếu bản ghi trống hoặc quá ít thì ghi rõ 'chưa đủ dữ liệu để nhận xét'. KHÔNG chấm Coherence (mạch lạc) và Interaction (tương tác) — không nhắc tới 2 chiều này. Band dự đoán chỉ để tham khảo, không phải điểm thi.";
         var body = { message: msg, mode: "speaking", context: "TÌNH HUỐNG: " + (scen.title || "") + " — " + (scen.setting || "") + "\nBÀI NÓI DÀI (5 câu trả lời):\n" + transcript + "\nSỐ ĐO THẬT: " + stats.words + " " + stats.unit + ", " + stats.micSecs + " giây nói qua mic (" + stats.micTurns + " lượt), tốc độ " + (stats.wpm == null ? "chưa đo được" : stats.wpm + " " + stats.unit + "/phút") + "." };
         fetch(supabaseFnUrl("ai-tutor"), { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sess.access_token, "apikey": window.SUPABASE_ANON_KEY || "" }, body: JSON.stringify(body) })
           .then(function (resp) {
