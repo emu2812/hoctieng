@@ -1541,7 +1541,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "curriculum",
-     "ipa": "/kəˈrɪkjələm/",
+     "ipa": "/kəˈɹɪkjələm/",
      "vi": "chương trình giảng dạy",
      "col": "the school curriculum",
      "ex": "The school curriculum should include practical skills that students need in adult life.",
@@ -1549,7 +1549,7 @@ const CONTENT = {
     },
     {
      "w": "compulsory",
-     "ipa": "/kəmˈpʌlsəri/",
+     "ipa": "/kəmˈpʌlsəɹi/",
      "vi": "bắt buộc",
      "col": "compulsory education",
      "ex": "Education is compulsory for all children between the ages of 6 and 16 in most countries.",
@@ -1557,7 +1557,7 @@ const CONTENT = {
     },
     {
      "w": "literacy",
-     "ipa": "/ˈlɪtərəsi/",
+     "ipa": "/ˈlɪtəɹəsi/",
      "vi": "khả năng đọc viết, biết chữ",
      "col": "literacy rate",
      "ex": "The literacy rate has risen steadily thanks to investment in primary education.",
@@ -1581,7 +1581,7 @@ const CONTENT = {
     },
     {
      "w": "lecture",
-     "ipa": "/ˈlektʃə(r)/",
+     "ipa": "/ˈlektʃə(ɹ)/",
      "vi": "bài giảng",
      "col": "attend a lecture",
      "ex": "Many students prefer to watch recorded lectures at their own pace.",
@@ -1589,7 +1589,7 @@ const CONTENT = {
     },
     {
      "w": "seminar",
-     "ipa": "/ˈsemɪnɑː(r)/",
+     "ipa": "/ˈsemɪnɑː(ɹ)/",
      "vi": "buổi thảo luận chuyên đề",
      "col": "a seminar on",
      "ex": "The department held a seminar on modern teaching methods.",
@@ -1597,7 +1597,7 @@ const CONTENT = {
     },
     {
      "w": "degree",
-     "ipa": "/dɪˈɡriː/",
+     "ipa": "/dɪˈɡɹiː/",
      "vi": "bằng cấp đại học",
      "col": "a university degree",
      "ex": "A university degree can significantly improve a person's job prospects.",
@@ -1605,7 +1605,7 @@ const CONTENT = {
     },
     {
      "w": "graduate",
-     "ipa": "/ˈɡrædʒuət/",
+     "ipa": "/ˈɡɹædʒuət/",
      "vi": "sinh viên tốt nghiệp",
      "col": "a recent graduate",
      "ex": "Recent graduates often struggle to find work without experience.",
@@ -1613,7 +1613,7 @@ const CONTENT = {
     },
     {
      "w": "undergraduate",
-     "ipa": "/ˌʌndəˈɡrædʒuət/",
+     "ipa": "/ˌʌndəˈɡɹædʒuət/",
      "vi": "sinh viên chưa tốt nghiệp",
      "col": "undergraduate courses",
      "ex": "Undergraduate courses usually last for three or four years.",
@@ -1653,7 +1653,7 @@ const CONTENT = {
     },
     {
      "w": "critical thinking",
-     "ipa": "/ˈkrɪtɪkl ˈθɪŋkɪŋ/",
+     "ipa": "/ˈkɹɪtɪkl ˈθɪŋkɪŋ/",
      "vi": "tư duy phản biện",
      "col": "develop critical thinking",
      "ex": "Universities should help students develop critical thinking rather than memorise facts.",
@@ -1661,7 +1661,7 @@ const CONTENT = {
     },
     {
      "w": "plagiarism",
-     "ipa": "/ˈpleɪdʒərɪzəm/",
+     "ipa": "/ˈpleɪdʒəɹɪzəm/",
      "vi": "đạo văn",
      "col": "commit plagiarism",
      "ex": "Plagiarism is regarded as a serious offence in academic institutions.",
@@ -1669,7 +1669,7 @@ const CONTENT = {
     },
     {
      "w": "enrol",
-     "ipa": "/ɪnˈrəʊl/",
+     "ipa": "/ɪnˈɹəʊl/",
      "vi": "đăng ký học, ghi danh",
      "col": "enrol on a course",
      "ex": "Thousands of students enrol on English courses every year.",
@@ -1693,7 +1693,7 @@ const CONTENT = {
     },
     {
      "w": "peer pressure",
-     "ipa": "/pɪə ˈpreʃə(r)/",
+     "ipa": "/pɪə ˈpɹeʃə(ɹ)/",
      "vi": "áp lực từ bạn bè đồng trang lứa",
      "col": "face peer pressure",
      "ex": "Teenagers often face peer pressure to behave in certain ways.",
@@ -1724,7 +1724,7 @@ const CONTENT = {
     },
     {
      "w": "carbon footprint",
-     "ipa": "/ˌkɑːbən ˈfʊtprɪnt/",
+     "ipa": "/ˌkɑːbən ˈfʊtpɹɪnt/",
      "vi": "dấu chân carbon (lượng khí thải gây ra)",
      "col": "reduce your carbon footprint",
      "ex": "Flying less often is an effective way to reduce your carbon footprint.",
@@ -1732,7 +1732,7 @@ const CONTENT = {
     },
     {
      "w": "renewable",
-     "ipa": "/rɪˈnjuːəbl/",
+     "ipa": "/ɹɪˈnjuːəbl/",
      "vi": "có thể tái tạo",
      "col": "renewable energy",
      "ex": "Renewable energy sources such as wind and solar power are becoming cheaper.",
@@ -1748,7 +1748,7 @@ const CONTENT = {
     },
     {
      "w": "deforestation",
-     "ipa": "/diːˌfɒrɪˈsteɪʃn/",
+     "ipa": "/diːˌfɒɹɪˈsteɪʃn/",
      "vi": "nạn phá rừng",
      "col": "rapid deforestation",
      "ex": "Deforestation is destroying the habitats of countless species.",
@@ -1780,7 +1780,7 @@ const CONTENT = {
     },
     {
      "w": "recycle",
-     "ipa": "/ˌriːˈsaɪkəl/",
+     "ipa": "/ˌɹiːˈsaɪkəl/",
      "vi": "tái chế",
      "col": "recycle plastic",
      "ex": "Households should be encouraged to recycle plastic, glass and paper.",
@@ -1804,7 +1804,7 @@ const CONTENT = {
     },
     {
      "w": "greenhouse gases",
-     "ipa": "/ˈɡriːnhaʊs ˈɡæsɪz/",
+     "ipa": "/ˈɡɹiːnhaʊs ˈɡæsɪz/",
      "vi": "các khí nhà kính",
      "col": "greenhouse gas emissions",
      "ex": "Greenhouse gases trap heat in the atmosphere and warm the planet.",
@@ -1829,7 +1829,7 @@ const CONTENT = {
     },
     {
      "w": "drought",
-     "ipa": "/draʊt/",
+     "ipa": "/dɹaʊt/",
      "vi": "hạn hán",
      "col": "a severe drought",
      "ex": "The region suffered a severe drought that destroyed most of the crops.",
@@ -1908,7 +1908,7 @@ const CONTENT = {
     },
     {
      "w": "treatment",
-     "ipa": "/ˈtriːtmənt/",
+     "ipa": "/ˈtɹiːtmənt/",
      "vi": "việc điều trị, phương pháp chữa trị",
      "col": "receive treatment",
      "ex": "Early treatment greatly increases the chances of recovery.",
@@ -1924,7 +1924,7 @@ const CONTENT = {
     },
     {
      "w": "nutrition",
-     "ipa": "/njuˈtrɪʃn/",
+     "ipa": "/njuˈtɹɪʃn/",
      "vi": "dinh dưỡng",
      "col": "good nutrition",
      "ex": "Good nutrition in childhood affects health throughout a person's life.",
@@ -1949,7 +1949,7 @@ const CONTENT = {
     },
     {
      "w": "stress",
-     "ipa": "/stres/",
+     "ipa": "/stɹes/",
      "vi": "sự căng thẳng",
      "col": "suffer from stress",
      "ex": "Employees who suffer from stress are more likely to take time off work.",
@@ -1965,7 +1965,7 @@ const CONTENT = {
     },
         {
      "w": "recovery",
-     "ipa": "/rɪˈkʌvəri/",
+     "ipa": "/ɹɪˈkʌvəɹi/",
      "vi": "sự hồi phục",
      "col": "make a full recovery",
      "ex": "With proper care, most patients make a full recovery.",
@@ -1973,7 +1973,7 @@ const CONTENT = {
     },
     {
      "w": "healthcare",
-     "ipa": "/ˈhelθ keə(r)/",
+     "ipa": "/ˈhelθ keə(ɹ)/",
      "vi": "dịch vụ chăm sóc sức khỏe",
      "col": "public healthcare",
      "ex": "Access to healthcare should be a basic right for everyone.",
@@ -1981,7 +1981,7 @@ const CONTENT = {
     },
     {
      "w": "prescription",
-     "ipa": "/prɪˈskrɪpʃn/",
+     "ipa": "/pɹɪˈskɹɪpʃn/",
      "vi": "đơn thuốc",
      "col": "a doctor's prescription",
      "ex": "Some medicines can only be bought with a doctor's prescription.",
@@ -2045,7 +2045,7 @@ const CONTENT = {
     },
     {
      "w": "software",
-     "ipa": "/ˈsɒftweə(r)/",
+     "ipa": "/ˈsɒftweə(ɹ)/",
      "vi": "phần mềm",
      "col": "develop software",
      "ex": "The company develops software for online education.",
@@ -2053,7 +2053,7 @@ const CONTENT = {
     },
     {
      "w": "privacy",
-     "ipa": "/ˈprɪvəsi/",
+     "ipa": "/ˈpɹɪvəsi/",
      "vi": "quyền riêng tư",
      "col": "protect privacy",
      "ex": "Many users are concerned that technology companies do not protect their privacy.",
@@ -2085,7 +2085,7 @@ const CONTENT = {
     },
     {
      "w": "breakthrough",
-     "ipa": "/ˈbreɪkθruː/",
+     "ipa": "/ˈbɹeɪkθɹuː/",
      "vi": "bước đột phá",
      "col": "a scientific breakthrough",
      "ex": "Scientists have made a breakthrough in the treatment of the disease.",
@@ -2101,7 +2101,7 @@ const CONTENT = {
     },
     {
      "w": "cybercrime",
-     "ipa": "/ˈsaɪbəkraɪm/",
+     "ipa": "/ˈsaɪbəkɹaɪm/",
      "vi": "tội phạm mạng",
      "col": "combat cybercrime",
      "ex": "Governments are investing heavily in measures to combat cybercrime.",
@@ -2109,7 +2109,7 @@ const CONTENT = {
     },
     {
      "w": "screen time",
-     "ipa": "/ˈskriːn taɪm/",
+     "ipa": "/ˈskɹiːn taɪm/",
      "vi": "thời gian dùng màn hình",
      "col": "limit screen time",
      "ex": "Parents are advised to limit their children's screen time.",
@@ -2133,7 +2133,7 @@ const CONTENT = {
     },
     {
      "w": "replace",
-     "ipa": "/rɪˈpleɪs/",
+     "ipa": "/ɹɪˈpleɪs/",
      "vi": "thay thế",
      "col": "replace human workers",
      "ex": "Some fear that robots will eventually replace human workers in many industries.",
@@ -2172,7 +2172,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "career",
-     "ipa": "/kəˈrɪə(r)/",
+     "ipa": "/kəˈɹɪə(ɹ)/",
      "vi": "sự nghiệp",
      "col": "a successful career",
      "ex": "A successful career often requires years of dedication and hard work.",
@@ -2180,7 +2180,7 @@ const CONTENT = {
     },
     {
      "w": "salary",
-     "ipa": "/ˈsæləri/",
+     "ipa": "/ˈsæləɹi/",
      "vi": "lương (theo tháng/năm)",
      "col": "a high salary",
      "ex": "Many graduates are more interested in job satisfaction than a high salary.",
@@ -2196,7 +2196,7 @@ const CONTENT = {
     },
     {
      "w": "employer",
-     "ipa": "/ɪmˈplɔɪə(r)/",
+     "ipa": "/ɪmˈplɔɪə(ɹ)/",
      "vi": "người sử dụng lao động, chủ",
      "col": "a major employer",
      "ex": "The factory is a major employer in the local area.",
@@ -2212,7 +2212,7 @@ const CONTENT = {
     },
     {
      "w": "profession",
-     "ipa": "/prəˈfeʃn/",
+     "ipa": "/pɹəˈfeʃn/",
      "vi": "nghề chuyên môn",
      "col": "the medical profession",
      "ex": "The medical profession requires many years of training.",
@@ -2228,7 +2228,7 @@ const CONTENT = {
     },
     {
      "w": "experience",
-     "ipa": "/ɪkˈspɪəriəns/",
+     "ipa": "/ɪkˈspɪəɹiəns/",
      "vi": "kinh nghiệm",
      "col": "work experience",
      "ex": "Employers often prefer candidates with relevant work experience.",
@@ -2236,7 +2236,7 @@ const CONTENT = {
     },
     {
      "w": "promotion",
-     "ipa": "/prəˈməʊʃn/",
+     "ipa": "/pɹəˈməʊʃn/",
      "vi": "sự thăng chức",
      "col": "get a promotion",
      "ex": "She worked hard for years before she got a promotion.",
@@ -2244,7 +2244,7 @@ const CONTENT = {
     },
     {
      "w": "retirement",
-     "ipa": "/rɪˈtaɪəmənt/",
+     "ipa": "/ɹɪˈtaɪəmənt/",
      "vi": "sự nghỉ hưu",
      "col": "early retirement",
      "ex": "Early retirement is a dream for many workers, but few can afford it.",
@@ -2300,7 +2300,7 @@ const CONTENT = {
     },
     {
      "w": "manual labour",
-     "ipa": "/ˈmænjuəl ˈleɪbə(r)/",
+     "ipa": "/ˈmænjuəl ˈleɪbə(ɹ)/",
      "vi": "lao động chân tay",
      "col": "do manual labour",
      "ex": "Machines have reduced the amount of manual labour needed in agriculture.",
@@ -2316,7 +2316,7 @@ const CONTENT = {
     },
         {
      "w": "resign",
-     "ipa": "/rɪˈzaɪn/",
+     "ipa": "/ɹɪˈzaɪn/",
      "vi": "từ chức, xin nghỉ việc",
      "col": "resign from a job",
      "ex": "He decided to resign from his job and start his own company.",
@@ -2363,7 +2363,7 @@ const CONTENT = {
     },
     {
      "w": "generation",
-     "ipa": "/ˌdʒenəˈreɪʃn/",
+     "ipa": "/ˌdʒenəˈɹeɪʃn/",
      "vi": "thế hệ",
      "col": "the younger generation",
      "ex": "The younger generation is more comfortable with technology than their parents.",
@@ -2371,7 +2371,7 @@ const CONTENT = {
     },
     {
      "w": "tradition",
-     "ipa": "/trəˈdɪʃn/",
+     "ipa": "/tɹəˈdɪʃn/",
      "vi": "truyền thống",
      "col": "a long-standing tradition",
      "ex": "Festivals are a long-standing tradition that brings families together.",
@@ -2379,7 +2379,7 @@ const CONTENT = {
     },
     {
      "w": "culture",
-     "ipa": "/ˈkʌltʃə(r)/",
+     "ipa": "/ˈkʌltʃə(ɹ)/",
      "vi": "văn hóa",
      "col": "local culture",
      "ex": "Travelling abroad gives people a chance to experience another culture.",
@@ -2387,7 +2387,7 @@ const CONTENT = {
     },
         {
      "w": "immigration",
-     "ipa": "/ˌɪmɪˈɡreɪʃn/",
+     "ipa": "/ˌɪmɪˈɡɹeɪʃn/",
      "vi": "sự nhập cư",
      "col": "immigration policy",
      "ex": "Immigration can bring economic benefits as well as social challenges.",
@@ -2395,7 +2395,7 @@ const CONTENT = {
     },
         {
      "w": "volunteer",
-     "ipa": "/ˌvɒlənˈtɪə(r)/",
+     "ipa": "/ˌvɒlənˈtɪə(ɹ)/",
      "vi": "tình nguyện viên; làm tình nguyện",
      "col": "volunteer work",
      "ex": "Volunteer work allows young people to contribute to society.",
@@ -2403,7 +2403,7 @@ const CONTENT = {
     },
     {
      "w": "charity",
-     "ipa": "/ˈtʃærəti/",
+     "ipa": "/ˈtʃæɹəti/",
      "vi": "tổ chức từ thiện, lòng nhân ái",
      "col": "give to charity",
      "ex": "Many wealthy individuals give a large share of their income to charity.",
@@ -2435,7 +2435,7 @@ const CONTENT = {
     },
     {
      "w": "relationship",
-     "ipa": "/rɪˈleɪʃnʃɪp/",
+     "ipa": "/ɹɪˈleɪʃnʃɪp/",
      "vi": "mối quan hệ",
      "col": "a close relationship",
      "ex": "Grandparents often have a close relationship with their grandchildren.",
@@ -2443,7 +2443,7 @@ const CONTENT = {
     },
     {
      "w": "responsibility",
-     "ipa": "/rɪˌspɒnsəˈbɪləti/",
+     "ipa": "/ɹɪˌspɒnsəˈbɪləti/",
      "vi": "trách nhiệm",
      "col": "social responsibility",
      "ex": "Businesses have a social responsibility towards the communities they serve.",
@@ -2458,7 +2458,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "crime",
-     "ipa": "/kraɪm/",
+     "ipa": "/kɹaɪm/",
      "vi": "tội phạm, tội ác",
      "col": "the crime rate",
      "ex": "The crime rate has fallen steadily over the past decade.",
@@ -2466,7 +2466,7 @@ const CONTENT = {
     },
     {
      "w": "criminal",
-     "ipa": "/ˈkrɪmɪnl/",
+     "ipa": "/ˈkɹɪmɪnl/",
      "vi": "tội phạm (người); thuộc tội phạm",
      "col": "a criminal record",
      "ex": "A criminal record can make it extremely difficult to find employment.",
@@ -2483,7 +2483,7 @@ const CONTENT = {
     },
     {
      "w": "prison",
-     "ipa": "/ˈprɪzn/",
+     "ipa": "/ˈpɹɪzn/",
      "vi": "nhà tù",
      "col": "be sent to prison",
      "ex": "He was sent to prison for five years for the robbery.",
@@ -2491,7 +2491,7 @@ const CONTENT = {
     },
     {
      "w": "offender",
-     "ipa": "/əˈfendə(r)/",
+     "ipa": "/əˈfendə(ɹ)/",
      "vi": "người phạm tội",
      "col": "young offenders",
      "ex": "Young offenders should be given a chance to change their behaviour.",
@@ -2587,7 +2587,7 @@ const CONTENT = {
     },
     {
      "w": "deter",
-     "ipa": "/dɪˈtɜː(r)/",
+     "ipa": "/dɪˈtɜː(ɹ)/",
      "vi": "ngăn chặn, răn đe",
      "col": "deter crime",
      "ex": "CCTV cameras are often installed to deter crime in public places.",
@@ -2595,7 +2595,7 @@ const CONTENT = {
     },
     {
      "w": "rehabilitation",
-     "ipa": "/ˌriːəˌbɪlɪˈteɪʃn/",
+     "ipa": "/ˌɹiːəˌbɪlɪˈteɪʃn/",
      "vi": "sự cải tạo, tái hòa nhập",
      "col": "offender rehabilitation",
      "ex": "Rehabilitation programmes help offenders return to society after prison.",
@@ -2603,7 +2603,7 @@ const CONTENT = {
     },
     {
      "w": "security",
-     "ipa": "/sɪˈkjʊərəti/",
+     "ipa": "/sɪˈkjʊəɹəti/",
      "vi": "an ninh, sự an toàn",
      "col": "national security",
      "ex": "Airports have tightened security in recent years.",
@@ -2618,7 +2618,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "research",
-     "ipa": "/rɪˈsɜːtʃ/",
+     "ipa": "/ɹɪˈsɜːtʃ/",
      "vi": "nghiên cứu",
      "col": "carry out research",
      "ex": "Scientists carry out research to find cures for serious diseases.",
@@ -2626,7 +2626,7 @@ const CONTENT = {
     },
     {
      "w": "experiment",
-     "ipa": "/ɪkˈsperɪmənt/",
+     "ipa": "/ɪkˈspeɹɪmənt/",
      "vi": "thí nghiệm",
      "col": "conduct an experiment",
      "ex": "The team conducted an experiment to test the new drug.",
@@ -2634,7 +2634,7 @@ const CONTENT = {
     },
     {
      "w": "theory",
-     "ipa": "/ˈθɪəri/",
+     "ipa": "/ˈθɪəɹi/",
      "vi": "học thuyết, lý thuyết",
      "col": "the theory of evolution",
      "ex": "The theory of evolution transformed our understanding of life on Earth.",
@@ -2650,7 +2650,7 @@ const CONTENT = {
     },
     {
      "w": "discovery",
-     "ipa": "/dɪˈskʌvəri/",
+     "ipa": "/dɪˈskʌvəɹi/",
      "vi": "khám phá, phát hiện",
      "col": "a scientific discovery",
      "ex": "The discovery of penicillin saved millions of lives.",
@@ -2690,7 +2690,7 @@ const CONTENT = {
     },
     {
      "w": "gravity",
-     "ipa": "/ˈɡrævəti/",
+     "ipa": "/ˈɡɹævəti/",
      "vi": "trọng lực",
      "col": "the force of gravity",
      "ex": "The force of gravity keeps the planets in orbit around the Sun.",
@@ -2698,7 +2698,7 @@ const CONTENT = {
     },
     {
      "w": "atmosphere",
-     "ipa": "/ˈætməsfɪə(r)/",
+     "ipa": "/ˈætməsfɪə(ɹ)/",
      "vi": "khí quyển",
      "col": "the Earth's atmosphere",
      "ex": "The Earth's atmosphere protects us from harmful radiation.",
@@ -2738,7 +2738,7 @@ const CONTENT = {
     },
     {
      "w": "laboratory",
-     "ipa": "/ləˈbɒrətri/",
+     "ipa": "/ləˈbɒɹətɹi/",
      "vi": "phòng thí nghiệm",
      "col": "a research laboratory",
      "ex": "The samples were analysed in a research laboratory.",
@@ -2763,7 +2763,7 @@ const CONTENT = {
     },
     {
      "w": "accurate",
-     "ipa": "/ˈækjərət/",
+     "ipa": "/ˈækjəɹət/",
      "vi": "chính xác",
      "col": "accurate measurements",
      "ex": "Accurate measurements are essential for the experiment to succeed.",
@@ -2786,7 +2786,7 @@ const CONTENT = {
    "cards": [
         {
      "w": "folklore",
-     "ipa": "/ˈfəʊklɔː(r)/",
+     "ipa": "/ˈfəʊklɔː(ɹ)/",
      "vi": "văn hóa dân gian, truyện dân gian",
      "col": "local folklore",
      "ex": "Local folklore often explains natural events through imaginative stories passed down orally.",
@@ -2810,7 +2810,7 @@ const CONTENT = {
     },
     {
      "w": "sculpture",
-     "ipa": "/ˈskʌlptʃə(r)/",
+     "ipa": "/ˈskʌlptʃə(ɹ)/",
      "vi": "tác phẩm điêu khắc, nghệ thuật điêu khắc",
      "col": "a marble sculpture",
      "ex": "A marble sculpture of a horse stands at the entrance to the museum.",
@@ -2818,7 +2818,7 @@ const CONTENT = {
     },
     {
      "w": "portrait",
-     "ipa": "/ˈpɔːtreɪt/",
+     "ipa": "/ˈpɔːtɹeɪt/",
      "vi": "chân dung",
      "col": "paint a portrait",
      "ex": "The artist spent three months painting a portrait of the elderly woman.",
@@ -2826,7 +2826,7 @@ const CONTENT = {
     },
     {
      "w": "manuscript",
-     "ipa": "/ˈmænjuskrɪpt/",
+     "ipa": "/ˈmænjuskɹɪpt/",
      "vi": "bản thảo viết tay",
      "col": "an original manuscript",
      "ex": "The library keeps an original manuscript written more than two hundred years ago.",
@@ -2834,7 +2834,7 @@ const CONTENT = {
     },
     {
      "w": "ceremony",
-     "ipa": "/ˈserəməni/",
+     "ipa": "/ˈseɹəməni/",
      "vi": "buổi lễ, nghi lễ",
      "col": "a traditional ceremony",
      "ex": "A traditional ceremony is held every spring to welcome the new harvest season.",
@@ -2842,7 +2842,7 @@ const CONTENT = {
     },
     {
      "w": "ritual",
-     "ipa": "/ˈrɪtʃuəl/",
+     "ipa": "/ˈɹɪtʃuəl/",
      "vi": "nghi thức",
      "col": "a daily ritual",
      "ex": "Drinking tea together can become a daily ritual that brings a family closer.",
@@ -2850,7 +2850,7 @@ const CONTENT = {
     },
     {
      "w": "gallery",
-     "ipa": "/ˈɡæləri/",
+     "ipa": "/ˈɡæləɹi/",
      "vi": "phòng trưng bày nghệ thuật",
      "col": "a national gallery",
      "ex": "Students can enter the national gallery free of charge on weekdays.",
@@ -2859,7 +2859,7 @@ const CONTENT = {
     
     {
      "w": "choreography",
-     "ipa": "/ˌkɒriˈɒɡrəfi/",
+     "ipa": "/ˌkɒɹiˈɒɡɹəfi/",
      "vi": "nghệ thuật biên đạo múa",
      "col": "modern choreography",
      "ex": "Modern choreography allows dancers to express emotions through free movement.",
@@ -2867,7 +2867,7 @@ const CONTENT = {
     },
     {
      "w": "composer",
-     "ipa": "/kəmˈpəʊzə(r)/",
+     "ipa": "/kəmˈpəʊzə(ɹ)/",
      "vi": "nhà soạn nhạc",
      "col": "a classical composer",
      "ex": "The young classical composer wrote her first major work at the age of twenty.",
@@ -2891,7 +2891,7 @@ const CONTENT = {
     },
     {
      "w": "playwright",
-     "ipa": "/ˈpleɪraɪt/",
+     "ipa": "/ˈpleɪɹaɪt/",
      "vi": "nhà viết kịch",
      "col": "a successful playwright",
      "ex": "A successful playwright understands how dialogue reveals a character on stage.",
@@ -2917,7 +2917,7 @@ const CONTENT = {
     },
         {
      "w": "craftsmanship",
-     "ipa": "/ˈkrɑːftsmənʃɪp/",
+     "ipa": "/ˈkɹɑːftsmənʃɪp/",
      "vi": "tay nghề thủ công tinh xảo",
      "col": "fine craftsmanship",
      "ex": "Fine craftsmanship is still valued in villages where goods are made by hand.",
@@ -2932,7 +2932,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "brand",
-     "ipa": "/brænd/",
+     "ipa": "/bɹænd/",
      "vi": "thương hiệu",
      "col": "a well-known brand",
      "ex": "A well-known brand can charge higher prices because customers trust its quality.",
@@ -2940,7 +2940,7 @@ const CONTENT = {
     },
     {
      "w": "revenue",
-     "ipa": "/ˈrevənjuː/",
+     "ipa": "/ˈɹevənjuː/",
      "vi": "doanh thu",
      "col": "annual revenue",
      "ex": "The company increased its annual revenue by selling products in new markets.",
@@ -2948,7 +2948,7 @@ const CONTENT = {
     },
     {
      "w": "profit",
-     "ipa": "/ˈprɒfɪt/",
+     "ipa": "/ˈpɹɒfɪt/",
      "vi": "lợi nhuận",
      "col": "make a profit",
      "ex": "Small shops often struggle to make a profit when rents rise quickly.",
@@ -2964,7 +2964,7 @@ const CONTENT = {
     },
     {
      "w": "shareholder",
-     "ipa": "/ˈʃeəhəʊldə(r)/",
+     "ipa": "/ˈʃeəhəʊldə(ɹ)/",
      "vi": "cổ đông",
      "col": "a major shareholder",
      "ex": "A major shareholder can influence important decisions at the annual meeting.",
@@ -2980,7 +2980,7 @@ const CONTENT = {
     },
     {
      "w": "competitor",
-     "ipa": "/kəmˈpetɪtə(r)/",
+     "ipa": "/kəmˈpetɪtə(ɹ)/",
      "vi": "đối thủ cạnh tranh",
      "col": "a main competitor",
      "ex": "Our main competitor has recently reduced prices to attract more buyers.",
@@ -2988,7 +2988,7 @@ const CONTENT = {
     },
     {
      "w": "franchise",
-     "ipa": "/ˈfræntʃaɪz/",
+     "ipa": "/ˈfɹæntʃaɪz/",
      "vi": "nhượng quyền thương mại, cửa hàng nhượng quyền",
      "col": "a franchise business",
      "ex": "Running a franchise business is less risky than starting a company from nothing.",
@@ -3004,7 +3004,7 @@ const CONTENT = {
     },
     {
      "w": "enterprise",
-     "ipa": "/ˈentəpraɪz/",
+     "ipa": "/ˈentəpɹaɪz/",
      "vi": "doanh nghiệp, xí nghiệp",
      "col": "a small enterprise",
      "ex": "A small enterprise in the countryside can create jobs for local workers.",
@@ -3012,7 +3012,7 @@ const CONTENT = {
     },
     {
      "w": "supplier",
-     "ipa": "/səˈplaɪə(r)/",
+     "ipa": "/səˈplaɪə(ɹ)/",
      "vi": "nhà cung cấp",
      "col": "a reliable supplier",
      "ex": "Factories need a reliable supplier to avoid delays in production.",
@@ -3028,7 +3028,7 @@ const CONTENT = {
     },
     {
      "w": "retail",
-     "ipa": "/ˈriːteɪl/",
+     "ipa": "/ˈɹiːteɪl/",
      "vi": "bán lẻ",
      "col": "the retail sector",
      "ex": "The retail sector has changed greatly since online shopping became popular.",
@@ -3053,7 +3053,7 @@ const CONTENT = {
     },
     {
      "w": "expenditure",
-     "ipa": "/ɪkˈspendɪtʃə(r)/",
+     "ipa": "/ɪkˈspendɪtʃə(ɹ)/",
      "vi": "chi tiêu, khoản chi",
      "col": "monthly expenditure",
      "ex": "Families should record monthly expenditure in order to save more effectively.",
@@ -3061,7 +3061,7 @@ const CONTENT = {
     },
     {
      "w": "turnover",
-     "ipa": "/ˈtɜːnəʊvə(r)/",
+     "ipa": "/ˈtɜːnəʊvə(ɹ)/",
      "vi": "doanh số, vòng quay",
      "col": "high staff turnover",
      "ex": "High staff turnover can harm a company because training new workers is costly.",
@@ -3116,7 +3116,7 @@ const CONTENT = {
     },
     {
      "w": "infrastructure",
-     "ipa": "/ˈɪnfrəstrʌktʃə(r)/",
+     "ipa": "/ˈɪnfɹəstɹʌktʃə(ɹ)/",
      "vi": "cơ sở hạ tầng",
      "col": "transport infrastructure",
      "ex": "Good transport infrastructure allows goods to move quickly between regions.",
@@ -3124,7 +3124,7 @@ const CONTENT = {
     },
     {
      "w": "pedestrian",
-     "ipa": "/pɪˈdestriən/",
+     "ipa": "/pɪˈdestɹiən/",
      "vi": "người đi bộ",
      "col": "a pedestrian crossing",
      "ex": "Drivers must stop at a pedestrian crossing when people are waiting to cross.",
@@ -3140,7 +3140,7 @@ const CONTENT = {
     },
     {
      "w": "freight",
-     "ipa": "/freɪt/",
+     "ipa": "/fɹeɪt/",
      "vi": "hàng hóa vận chuyển, vận tải hàng hóa",
      "col": "freight transport",
      "ex": "Freight transport by rail is often cheaper than transport by road for heavy goods.",
@@ -3181,7 +3181,7 @@ const CONTENT = {
     },
     {
      "w": "fare",
-     "ipa": "/feə(r)/",
+     "ipa": "/feə(ɹ)/",
      "vi": "giá vé, tiền vé",
      "col": "a train fare",
      "ex": "The train fare for students is lower during term time in this country.",
@@ -3189,7 +3189,7 @@ const CONTENT = {
     },
     {
      "w": "route",
-     "ipa": "/ruːt/",
+     "ipa": "/ɹuːt/",
      "vi": "tuyến đường, lộ trình",
      "col": "a direct route",
      "ex": "Taking a direct route to the airport saves both time and money.",
@@ -3197,7 +3197,7 @@ const CONTENT = {
     },
     {
      "w": "runway",
-     "ipa": "/ˈrʌnweɪ/",
+     "ipa": "/ˈɹʌnweɪ/",
      "vi": "đường băng sân bay",
      "col": "an airport runway",
      "ex": "The airport runway was closed for two hours because of heavy snow.",
@@ -3205,7 +3205,7 @@ const CONTENT = {
     },
     {
      "w": "harbour",
-     "ipa": "/ˈhɑːbə(r)/",
+     "ipa": "/ˈhɑːbə(ɹ)/",
      "vi": "bến cảng, cảng biển",
      "col": "a fishing harbour",
      "ex": "Small boats return to the fishing harbour early in the morning with their catch.",
@@ -3229,7 +3229,7 @@ const CONTENT = {
     },
     {
      "w": "ferry",
-     "ipa": "/ˈferi/",
+     "ipa": "/ˈfeɹi/",
      "vi": "phà",
      "col": "take a ferry",
      "ex": "Many islanders take a ferry to the mainland for work and shopping.",
@@ -3268,7 +3268,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "broadcast",
-     "ipa": "/ˈbrɔːdkɑːst/",
+     "ipa": "/ˈbɹɔːdkɑːst/",
      "vi": "phát sóng, chương trình phát sóng",
      "col": "a live broadcast",
      "ex": "A live broadcast of the match was watched by millions of people at home.",
@@ -3292,7 +3292,7 @@ const CONTENT = {
     },
     {
      "w": "reporter",
-     "ipa": "/rɪˈpɔːtə(r)/",
+     "ipa": "/ɹɪˈpɔːtə(ɹ)/",
      "vi": "phóng viên",
      "col": "a television reporter",
      "ex": "A television reporter interviewed residents about the new housing project.",
@@ -3332,7 +3332,7 @@ const CONTENT = {
     },
     {
      "w": "viewer",
-     "ipa": "/ˈvjuːə(r)/",
+     "ipa": "/ˈvjuːə(ɹ)/",
      "vi": "người xem truyền hình",
      "col": "television viewers",
      "ex": "Television viewers now expect programmes to be available at any time of day.",
@@ -3340,7 +3340,7 @@ const CONTENT = {
     },
     {
      "w": "publisher",
-     "ipa": "/ˈpʌblɪʃə(r)/",
+     "ipa": "/ˈpʌblɪʃə(ɹ)/",
      "vi": "nhà xuất bản",
      "col": "a book publisher",
      "ex": "A book publisher may reject a novel if it is unlikely to sell well.",
@@ -3349,7 +3349,7 @@ const CONTENT = {
     },
     {
      "w": "coverage",
-     "ipa": "/ˈkʌvərɪdʒ/",
+     "ipa": "/ˈkʌvəɹɪdʒ/",
      "vi": "việc đưa tin, phạm vi đưa tin",
      "col": "news coverage",
      "ex": "News coverage of the election dominated television schedules for several weeks.",
@@ -3357,7 +3357,7 @@ const CONTENT = {
     },
     {
      "w": "documentary",
-     "ipa": "/ˌdɒkjuˈmentri/",
+     "ipa": "/ˌdɒkjuˈmentɹi/",
      "vi": "phim tài liệu",
      "col": "a nature documentary",
      "ex": "A nature documentary can raise awareness of animals living in remote areas.",
@@ -3374,7 +3374,7 @@ const CONTENT = {
     },
     {
      "w": "subscription",
-     "ipa": "/səbˈskrɪpʃn/",
+     "ipa": "/səbˈskɹɪpʃn/",
      "vi": "sự đăng ký thuê bao, phí thuê bao",
      "col": "a monthly subscription",
      "ex": "Many young people pay a monthly subscription to watch films online.",
@@ -3382,7 +3382,7 @@ const CONTENT = {
     },
     {
      "w": "celebrity",
-     "ipa": "/səˈlebrəti/",
+     "ipa": "/səˈlebɹəti/",
      "vi": "người nổi tiếng",
      "col": "a famous celebrity",
      "ex": "When a famous celebrity supports a product, sales may rise for a short period.",
@@ -3399,7 +3399,7 @@ const CONTENT = {
     },
     {
      "w": "editor",
-     "ipa": "/ˈedɪtə(r)/",
+     "ipa": "/ˈedɪtə(ɹ)/",
      "vi": "biên tập viên",
      "col": "a newspaper editor",
      "ex": "A newspaper editor decides which stories will appear on the front page.",
@@ -3423,7 +3423,7 @@ const CONTENT = {
     },
     {
      "w": "livestream",
-     "ipa": "/ˈlaɪvstriːm/",
+     "ipa": "/ˈlaɪvstɹiːm/",
      "vi": "phát trực tiếp trên mạng",
      "col": "watch a livestream",
      "ex": "Students who cannot attend the event can watch a livestream on their phones.",
@@ -3438,7 +3438,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "nutrient",
-     "ipa": "/ˈnjuːtriənt/",
+     "ipa": "/ˈnjuːtɹiənt/",
      "vi": "chất dinh dưỡng",
      "col": "an essential nutrient",
      "ex": "Iron is an essential nutrient that helps the body produce healthy blood.",
@@ -3446,7 +3446,7 @@ const CONTENT = {
     },
     {
      "w": "calorie",
-     "ipa": "/ˈkæləri/",
+     "ipa": "/ˈkæləɹi/",
      "vi": "ca lo, đơn vị năng lượng trong thực phẩm",
      "col": "count calories",
      "ex": "People who want to lose weight often count calories at every meal.",
@@ -3454,7 +3454,7 @@ const CONTENT = {
     },
     {
      "w": "protein",
-     "ipa": "/ˈprəʊtiːn/",
+     "ipa": "/ˈpɹəʊtiːn/",
      "vi": "chất đạm",
      "col": "a source of protein",
      "ex": "Eggs are an affordable source of protein for many families.",
@@ -3470,7 +3470,7 @@ const CONTENT = {
     },
     {
      "w": "mineral",
-     "ipa": "/ˈmɪnərəl/",
+     "ipa": "/ˈmɪnəɹəl/",
      "vi": "khoáng chất",
      "col": "an important mineral",
      "ex": "Calcium is an important mineral for building strong bones in childhood.",
@@ -3478,7 +3478,7 @@ const CONTENT = {
     },
     {
      "w": "fibre",
-     "ipa": "/ˈfaɪbə(r)/",
+     "ipa": "/ˈfaɪbə(ɹ)/",
      "vi": "chất xơ",
      "col": "dietary fibre",
      "ex": "Dietary fibre from vegetables helps the digestive system work properly.",
@@ -3486,7 +3486,7 @@ const CONTENT = {
     },
     {
      "w": "ingredient",
-     "ipa": "/ɪnˈɡriːdiənt/",
+     "ipa": "/ɪnˈɡɹiːdiənt/",
      "vi": "nguyên liệu, thành phần món ăn",
      "col": "a key ingredient",
      "ex": "Fresh herbs are a key ingredient in many dishes from the south of the country.",
@@ -3494,7 +3494,7 @@ const CONTENT = {
     },
     {
      "w": "recipe",
-     "ipa": "/ˈresəpi/",
+     "ipa": "/ˈɹesəpi/",
      "vi": "công thức nấu ăn",
      "col": "follow a recipe",
      "ex": "Beginners should follow a recipe carefully the first time they cook a dish.",
@@ -3518,7 +3518,7 @@ const CONTENT = {
     },
     {
      "w": "vegetarian",
-     "ipa": "/ˌvedʒəˈteəriən/",
+     "ipa": "/ˌvedʒəˈteəɹiən/",
      "vi": "người ăn chay, thuộc về ăn chay",
      "col": "a vegetarian diet",
      "ex": "A vegetarian diet can be healthy if it includes a wide variety of foods.",
@@ -3542,7 +3542,7 @@ const CONTENT = {
     },
     {
      "w": "beverage",
-     "ipa": "/ˈbevərɪdʒ/",
+     "ipa": "/ˈbevəɹɪdʒ/",
      "vi": "đồ uống",
      "col": "a sugary beverage",
      "ex": "A sugary beverage provides energy but very few useful nutrients.",
@@ -3566,7 +3566,7 @@ const CONTENT = {
     },
     {
      "w": "flavour",
-     "ipa": "/ˈfleɪvə(r)/",
+     "ipa": "/ˈfleɪvə(ɹ)/",
      "vi": "hương vị",
      "col": "a strong flavour",
      "ex": "The soup has a strong flavour because the cook added several spices.",
@@ -3574,7 +3574,7 @@ const CONTENT = {
     },
     {
      "w": "preservative",
-     "ipa": "/prɪˈzɜːvətɪv/",
+     "ipa": "/pɹɪˈzɜːvətɪv/",
      "vi": "chất bảo quản thực phẩm",
      "col": "an artificial preservative",
      "ex": "Some consumers avoid foods that contain an artificial preservative.",
@@ -3590,7 +3590,7 @@ const CONTENT = {
     },
     {
      "w": "carbohydrate",
-     "ipa": "/ˌkɑːbəʊˈhaɪdreɪt/",
+     "ipa": "/ˌkɑːbəʊˈhaɪdɹeɪt/",
      "vi": "chất bột đường",
      "col": "a rich source of carbohydrate",
      "ex": "Rice is a rich source of carbohydrate in the daily meals of many Asian families.",
@@ -3605,7 +3605,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "behaviour",
-     "ipa": "/bɪˈheɪvjə(r)/",
+     "ipa": "/bɪˈheɪvjə(ɹ)/",
      "vi": "hành vi",
      "col": "human behaviour",
      "ex": "Psychologists study human behaviour in order to understand how people think and feel.",
@@ -3653,7 +3653,7 @@ const CONTENT = {
     },
         {
      "w": "counsellor",
-     "ipa": "/ˈkaʊnsələ(r)/",
+     "ipa": "/ˈkaʊnsələ(ɹ)/",
      "vi": "người tư vấn tâm lý",
      "col": "a school counsellor",
      "ex": "A school counsellor can help teenagers deal with pressure from examinations.",
@@ -3694,7 +3694,7 @@ const CONTENT = {
     },
     {
      "w": "fear",
-     "ipa": "/fɪə(r)/",
+     "ipa": "/fɪə(ɹ)/",
      "vi": "nỗi sợ hãi",
      "col": "a fear of failure",
      "ex": "A fear of failure can stop students from trying difficult tasks.",
@@ -3702,7 +3702,7 @@ const CONTENT = {
     },
     {
      "w": "memory",
-     "ipa": "/ˈmeməri/",
+     "ipa": "/ˈmeməɹi/",
      "vi": "trí nhớ, ký ức",
      "col": "short-term memory",
      "ex": "Short-term memory helps us remember a phone number for a few seconds only.",
@@ -3734,7 +3734,7 @@ const CONTENT = {
     },
     {
      "w": "trauma",
-     "ipa": "/ˈtrɔːmə/",
+     "ipa": "/ˈtɹɔːmə/",
      "vi": "sang chấn tâm lý",
      "col": "childhood trauma",
      "ex": "Childhood trauma can influence the way adults form close relationships later in life.",
@@ -3742,7 +3742,7 @@ const CONTENT = {
     },
     {
      "w": "relaxation",
-     "ipa": "/ˌriːlækˈseɪʃn/",
+     "ipa": "/ˌɹiːlækˈseɪʃn/",
      "vi": "sự thư giãn",
      "col": "relaxation techniques",
      "ex": "Simple relaxation techniques such as deep breathing can reduce tension quickly.",
@@ -3773,7 +3773,7 @@ const CONTENT = {
     },
     {
      "w": "hemisphere",
-     "ipa": "/ˈhemɪsfɪə(r)/",
+     "ipa": "/ˈhemɪsfɪə(ɹ)/",
      "vi": "bán cầu",
      "col": "the northern hemisphere",
      "ex": "Winter in the northern hemisphere occurs between December and February.",
@@ -3781,7 +3781,7 @@ const CONTENT = {
     },
     {
      "w": "equator",
-     "ipa": "/ɪˈkweɪtə(r)/",
+     "ipa": "/ɪˈkweɪtə(ɹ)/",
      "vi": "xích đạo, đường xích đạo",
      "col": "near the equator",
      "ex": "Countries near the equator have warm weather throughout the whole year.",
@@ -3861,7 +3861,7 @@ const CONTENT = {
     },
     {
      "w": "terrain",
-     "ipa": "/təˈreɪn/",
+     "ipa": "/təˈɹeɪn/",
      "vi": "địa hình",
      "col": "mountainous terrain",
      "ex": "Building roads through mountainous terrain is both difficult and expensive.",
@@ -3869,7 +3869,7 @@ const CONTENT = {
     },
     {
      "w": "border",
-     "ipa": "/ˈbɔːdə(r)/",
+     "ipa": "/ˈbɔːdə(ɹ)/",
      "vi": "biên giới, đường biên",
      "col": "a national border",
      "ex": "The river forms a natural national border between the two neighbouring countries.",
@@ -3877,7 +3877,7 @@ const CONTENT = {
     },
     {
      "w": "rural",
-     "ipa": "/ˈrʊərəl/",
+     "ipa": "/ˈɹʊəɹəl/",
      "vi": "thuộc nông thôn",
      "col": "a rural area",
      "ex": "Life in a rural area is quieter, but public services may be limited.",
@@ -3932,7 +3932,7 @@ const CONTENT = {
     },
     {
      "w": "itinerary",
-     "ipa": "/aɪˈtɪnərəri/",
+     "ipa": "/aɪˈtɪnəɹəɹi/",
      "vi": "lịch trình chuyến đi",
      "col": "a detailed itinerary",
      "ex": "A detailed itinerary helps travellers make the best use of their limited time.",
@@ -3956,7 +3956,7 @@ const CONTENT = {
     },
     {
      "w": "traveller",
-     "ipa": "/ˈtrævələ(r)/",
+     "ipa": "/ˈtɹævələ(ɹ)/",
      "vi": "du khách, người đi du lịch",
      "col": "an independent traveller",
      "ex": "An independent traveller prefers to plan every part of the journey alone.",
@@ -3964,7 +3964,7 @@ const CONTENT = {
     },
     {
      "w": "holidaymaker",
-     "ipa": "/ˈhɒlədeɪmeɪkə(r)/",
+     "ipa": "/ˈhɒlədeɪmeɪkə(ɹ)/",
      "vi": "người đi nghỉ, khách nghỉ dưỡng",
      "col": "British holidaymakers",
      "ex": "British holidaymakers often choose seaside towns for their summer break.",
@@ -3972,7 +3972,7 @@ const CONTENT = {
     },
     {
      "w": "resort",
-     "ipa": "/rɪˈzɔːt/",
+     "ipa": "/ɹɪˈzɔːt/",
      "vi": "khu nghỉ dưỡng",
      "col": "a seaside resort",
      "ex": "A seaside resort can provide jobs for hundreds of local people each summer.",
@@ -3980,7 +3980,7 @@ const CONTENT = {
     },
     {
      "w": "souvenir",
-     "ipa": "/ˌsuːvəˈnɪə(r)/",
+     "ipa": "/ˌsuːvəˈnɪə(ɹ)/",
      "vi": "quà lưu niệm",
      "col": "buy a souvenir",
      "ex": "Many visitors buy a souvenir to remind them of their holiday abroad.",
@@ -3997,7 +3997,7 @@ const CONTENT = {
     },
     {
      "w": "backpacker",
-     "ipa": "/ˈbækpækə(r)/",
+     "ipa": "/ˈbækpækə(ɹ)/",
      "vi": "du khách ba lô, người du lịch bụi",
      "col": "a young backpacker",
      "ex": "A young backpacker often stays in cheap hostels and travels by local bus.",
@@ -4053,7 +4053,7 @@ const CONTENT = {
     },
     {
      "w": "adventure",
-     "ipa": "/ədˈventʃə(r)/",
+     "ipa": "/ədˈventʃə(ɹ)/",
      "vi": "cuộc phiêu lưu, chuyến mạo hiểm",
      "col": "an adventure holiday",
      "ex": "An adventure holiday such as climbing or rafting appeals to energetic young people.",
@@ -4061,7 +4061,7 @@ const CONTENT = {
     },
     {
      "w": "cruise",
-     "ipa": "/kruːz/",
+     "ipa": "/kɹuːz/",
      "vi": "chuyến du lịch bằng tàu thủy",
      "col": "go on a cruise",
      "ex": "Older couples often go on a cruise to visit several ports in one holiday.",
@@ -4100,7 +4100,7 @@ const CONTENT = {
     },
     {
      "w": "irrigation",
-     "ipa": "/ˌɪrɪˈɡeɪʃn/",
+     "ipa": "/ˌɪɹɪˈɡeɪʃn/",
      "vi": "sự tưới tiêu",
      "col": "an irrigation system",
      "ex": "An efficient irrigation system helps farmers save water during dry months.",
@@ -4140,7 +4140,7 @@ const CONTENT = {
     },
     {
      "w": "arable",
-     "ipa": "/ˈærəbl/",
+     "ipa": "/ˈæɹəbl/",
      "vi": "có thể canh tác được",
      "col": "arable land",
      "ex": "Only a small proportion of the land is arable in this mountainous region.",
@@ -4196,7 +4196,7 @@ const CONTENT = {
     },
     {
      "w": "dairy",
-     "ipa": "/ˈdeəri/",
+     "ipa": "/ˈdeəɹi/",
      "vi": "thuộc về sữa, ngành sữa",
      "col": "a dairy farm",
      "ex": "She grew up on a dairy farm where cows were milked every morning.",
@@ -4220,7 +4220,7 @@ const CONTENT = {
     },
     {
      "w": "grain",
-     "ipa": "/ɡreɪn/",
+     "ipa": "/ɡɹeɪn/",
      "vi": "ngũ cốc, hạt lương thực",
      "col": "grain production",
      "ex": "Climate change is expected to reduce grain production in some of the driest regions of the world.",
@@ -4228,7 +4228,7 @@ const CONTENT = {
     },
     {
      "w": "tractor",
-     "ipa": "/ˈtræktə/",
+     "ipa": "/ˈtɹæktə/",
      "vi": "máy kéo, máy cày",
      "col": "drive a tractor",
      "ex": "Modern farmers drive a tractor instead of working entirely by hand.",
@@ -4267,7 +4267,7 @@ const CONTENT = {
     },
     {
      "w": "hydroelectric",
-     "ipa": "/ˌhaɪdrəʊɪˈlektrɪk/",
+     "ipa": "/ˌhaɪdɹəʊɪˈlektɹɪk/",
      "vi": "thủy điện",
      "col": "hydroelectric power",
      "ex": "Hydroelectric power is generated by water flowing through dams.",
@@ -4299,7 +4299,7 @@ const CONTENT = {
     },
     {
      "w": "generator",
-     "ipa": "/ˈdʒenəreɪtə/",
+     "ipa": "/ˈdʒenəɹeɪtə/",
      "vi": "máy phát điện",
      "col": "an emergency generator",
      "ex": "The hospital uses an emergency generator when the main supply fails.",
@@ -4307,7 +4307,7 @@ const CONTENT = {
     },
     {
      "w": "petroleum",
-     "ipa": "/pəˈtrəʊliəm/",
+     "ipa": "/pəˈtɹəʊliəm/",
      "vi": "dầu mỏ",
      "col": "petroleum products",
      "ex": "Petroleum products are used to make fuel, plastic and many chemicals.",
@@ -4331,7 +4331,7 @@ const CONTENT = {
     },
     {
      "w": "grid",
-     "ipa": "/ɡrɪd/",
+     "ipa": "/ɡɹɪd/",
      "vi": "lưới điện",
      "col": "the national grid",
      "ex": "Solar farms supply power to the national grid during the day.",
@@ -4363,7 +4363,7 @@ const CONTENT = {
     },
     {
      "w": "extraction",
-     "ipa": "/ɪkˈstrækʃn/",
+     "ipa": "/ɪkˈstɹækʃn/",
      "vi": "sự khai thác",
      "col": "oil extraction",
      "ex": "Oil extraction in deep water requires complex technology and careful safety checks.",
@@ -4371,7 +4371,7 @@ const CONTENT = {
     },
     {
      "w": "electricity",
-     "ipa": "/ɪˌlekˈtrɪsəti/",
+     "ipa": "/ɪˌlekˈtɹɪsəti/",
      "vi": "điện",
      "col": "generate electricity",
      "ex": "Wind and sunlight can be used to generate electricity for remote villages.",
@@ -4395,7 +4395,7 @@ const CONTENT = {
     },
     {
      "w": "hydropower",
-     "ipa": "/ˈhaɪdrəʊpaʊə/",
+     "ipa": "/ˈhaɪdɹəʊpaʊə/",
      "vi": "thủy điện, năng lượng nước",
      "col": "a hydropower station",
      "ex": "The new hydropower station provides clean power for the whole valley.",
@@ -4410,7 +4410,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "metropolis",
-     "ipa": "/məˈtrɒpəlɪs/",
+     "ipa": "/məˈtɹɒpəlɪs/",
      "vi": "đô thị lớn",
      "col": "a growing metropolis",
      "ex": "As a growing metropolis, the city needs better public transport to reduce traffic congestion.",
@@ -4434,7 +4434,7 @@ const CONTENT = {
     },
     {
      "w": "high-rise",
-     "ipa": "/ˈhaɪ raɪz/",
+     "ipa": "/ˈhaɪ ɹaɪz/",
      "vi": "nhà cao tầng",
      "col": "a high-rise building",
      "ex": "A high-rise building can provide homes for hundreds of families on a small plot of land.",
@@ -4442,7 +4442,7 @@ const CONTENT = {
     },
     {
      "w": "resident",
-     "ipa": "/ˈrezɪdənt/",
+     "ipa": "/ˈɹezɪdənt/",
      "vi": "cư dân",
      "col": "a local resident",
      "ex": "A local resident said the new park had improved the area greatly.",
@@ -4450,7 +4450,7 @@ const CONTENT = {
     },
     {
      "w": "sprawl",
-     "ipa": "/sprɔːl/",
+     "ipa": "/spɹɔːl/",
      "vi": "sự mở rộng đô thị thiếu quy hoạch",
      "col": "urban sprawl",
      "ex": "Urban sprawl can destroy farmland around growing cities.",
@@ -4490,7 +4490,7 @@ const CONTENT = {
     },
     {
      "w": "metropolitan",
-     "ipa": "/ˌmetrəˈpɒlɪtən/",
+     "ipa": "/ˌmetɹəˈpɒlɪtən/",
      "vi": "thuộc đô thị lớn",
      "col": "a metropolitan area",
      "ex": "Public transport is essential in a large metropolitan area.",
@@ -4506,7 +4506,7 @@ const CONTENT = {
     },
     {
      "w": "overcrowding",
-     "ipa": "/ˌəʊvəˈkraʊdɪŋ/",
+     "ipa": "/ˌəʊvəˈkɹaʊdɪŋ/",
      "vi": "sự quá đông đúc",
      "col": "severe overcrowding",
      "ex": "Severe overcrowding in cities can put pressure on hospitals and schools.",
@@ -4538,7 +4538,7 @@ const CONTENT = {
     },
     {
      "w": "redevelopment",
-     "ipa": "/ˌriːdɪˈveləpmənt/",
+     "ipa": "/ˌɹiːdɪˈveləpmənt/",
      "vi": "sự tái phát triển, cải tạo đô thị",
      "col": "urban redevelopment",
      "ex": "Urban redevelopment has transformed the old factory district into offices and flats.",
@@ -4555,7 +4555,7 @@ const CONTENT = {
     },
     {
      "w": "green space",
-     "ipa": "/ˈɡriːn speɪs/",
+     "ipa": "/ˈɡɹiːn speɪs/",
      "vi": "không gian xanh",
      "col": "public green space",
      "ex": "Public green space gives people a place to relax and exercise.",
@@ -4610,7 +4610,7 @@ const CONTENT = {
     },
     {
      "w": "tariff",
-     "ipa": "/ˈtærɪf/",
+     "ipa": "/ˈtæɹɪf/",
      "vi": "thuế quan",
      "col": "a trade tariff",
      "ex": "A trade tariff makes foreign products more expensive in local shops.",
@@ -4634,7 +4634,7 @@ const CONTENT = {
     },
     {
      "w": "corporation",
-     "ipa": "/ˌkɔːpəˈreɪʃn/",
+     "ipa": "/ˌkɔːpəˈɹeɪʃn/",
      "vi": "tập đoàn, tổng công ty",
      "col": "a large corporation",
      "ex": "A large corporation often has offices in many major cities.",
@@ -4723,7 +4723,7 @@ const CONTENT = {
     },
     {
      "w": "cooperation",
-     "ipa": "/kəʊˌɒpəˈreɪʃn/",
+     "ipa": "/kəʊˌɒpəˈɹeɪʃn/",
      "vi": "sự hợp tác",
      "col": "international cooperation",
      "ex": "International cooperation is needed to solve problems that affect every country.",
@@ -4738,7 +4738,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "predator",
-     "ipa": "/ˈpredətə/",
+     "ipa": "/ˈpɹedətə/",
      "vi": "động vật săn mồi",
      "col": "a top predator",
      "ex": "A top predator helps keep the numbers of other animals in balance.",
@@ -4746,7 +4746,7 @@ const CONTENT = {
     },
     {
      "w": "prey",
-     "ipa": "/preɪ/",
+     "ipa": "/pɹeɪ/",
      "vi": "con mồi",
      "col": "hunt prey",
      "ex": "Lions hunt prey mainly at night when temperatures are cooler.",
@@ -4762,7 +4762,7 @@ const CONTENT = {
     },
     {
      "w": "reptile",
-     "ipa": "/ˈreptaɪl/",
+     "ipa": "/ˈɹeptaɪl/",
      "vi": "loài bò sát",
      "col": "a cold-blooded reptile",
      "ex": "A cold-blooded reptile depends on the sun to warm its body.",
@@ -4818,7 +4818,7 @@ const CONTENT = {
     },
     {
      "w": "sanctuary",
-     "ipa": "/ˈsæŋktʃuəri/",
+     "ipa": "/ˈsæŋktʃuəɹi/",
      "vi": "khu trú ẩn an toàn cho động vật",
      "col": "a wildlife sanctuary",
      "ex": "A wildlife sanctuary provides a safe home for injured animals.",
@@ -4826,7 +4826,7 @@ const CONTENT = {
     },
     {
      "w": "migration",
-     "ipa": "/maɪˈɡreɪʃn/",
+     "ipa": "/maɪˈɡɹeɪʃn/",
      "vi": "sự di cư",
      "col": "annual migration",
      "ex": "The annual migration of birds covers thousands of kilometres each year.",
@@ -4929,7 +4929,7 @@ const CONTENT = {
     },
     {
      "w": "ruins",
-     "ipa": "/ˈruːɪnz/",
+     "ipa": "/ˈɹuːɪnz/",
      "vi": "tàn tích",
      "col": "the ruins of a castle",
      "ex": "Visitors walk among the ruins of a castle built eight centuries ago.",
@@ -4937,7 +4937,7 @@ const CONTENT = {
     },
     {
      "w": "emperor",
-     "ipa": "/ˈempərə/",
+     "ipa": "/ˈempəɹə/",
      "vi": "hoàng đế",
      "col": "a powerful emperor",
      "ex": "A powerful emperor ruled the country for more than forty years.",
@@ -4953,7 +4953,7 @@ const CONTENT = {
     },
     {
      "w": "revolution",
-     "ipa": "/ˌrevəˈluːʃn/",
+     "ipa": "/ˌɹevəˈluːʃn/",
      "vi": "cuộc cách mạng",
      "col": "a political revolution",
      "ex": "A political revolution changed the government completely.",
@@ -5001,7 +5001,7 @@ const CONTENT = {
     },
     {
      "w": "preservation",
-     "ipa": "/ˌprezəˈveɪʃn/",
+     "ipa": "/ˌpɹezəˈveɪʃn/",
      "vi": "sự bảo tồn, gìn giữ",
      "col": "the preservation of old buildings",
      "ex": "The preservation of old buildings helps future visitors understand the past.",
@@ -5009,7 +5009,7 @@ const CONTENT = {
     },
     {
      "w": "restoration",
-     "ipa": "/ˌrestəˈreɪʃn/",
+     "ipa": "/ˌɹestəˈɹeɪʃn/",
      "vi": "sự trùng tu, phục hồi",
      "col": "a full restoration",
      "ex": "The temple is closed for a full restoration that will take two years.",
@@ -5025,7 +5025,7 @@ const CONTENT = {
     },
     {
      "w": "era",
-     "ipa": "/ˈɪərə/",
+     "ipa": "/ˈɪəɹə/",
      "vi": "kỷ nguyên, thời đại",
      "col": "a new era",
      "ex": "The arrival of printing began a new era in education.",
@@ -5033,7 +5033,7 @@ const CONTENT = {
     },
     {
      "w": "pyramid",
-     "ipa": "/ˈpɪrəmɪd/",
+     "ipa": "/ˈpɪɹəmɪd/",
      "vi": "kim tự tháp",
      "col": "the pyramids of Giza",
      "ex": "The pyramids of Giza remain one of the most remarkable achievements of ancient engineering.",
@@ -5041,7 +5041,7 @@ const CONTENT = {
     },
     {
      "w": "chronological",
-     "ipa": "/ˌkrɒnəˈlɒdʒɪkl/",
+     "ipa": "/ˌkɹɒnəˈlɒdʒɪkl/",
      "vi": "theo thứ tự thời gian",
      "col": "in chronological order",
      "ex": "The events are presented in chronological order in the museum display.",
@@ -5057,7 +5057,7 @@ const CONTENT = {
     },
     {
      "w": "fortress",
-     "ipa": "/ˈfɔːtrəs/",
+     "ipa": "/ˈfɔːtɹəs/",
      "vi": "pháo đài",
      "col": "a stone fortress",
      "ex": "Soldiers defended the stone fortress against attacks from the sea.",
@@ -5096,7 +5096,7 @@ const CONTENT = {
     },
     {
      "w": "referee",
-     "ipa": "/ˌrefəˈriː/",
+     "ipa": "/ˌɹefəˈɹiː/",
      "vi": "trọng tài",
      "col": "a match referee",
      "ex": "The match referee stopped the game because of heavy rain.",
@@ -5120,7 +5120,7 @@ const CONTENT = {
     },
     {
      "w": "endurance",
-     "ipa": "/ɪnˈdjʊərəns/",
+     "ipa": "/ɪnˈdjʊəɹəns/",
      "vi": "sức bền",
      "col": "build endurance",
      "ex": "Long runs each week help runners build endurance gradually.",
@@ -5138,7 +5138,7 @@ const CONTENT = {
     },
     {
      "w": "training",
-     "ipa": "/ˈtreɪnɪŋ/",
+     "ipa": "/ˈtɹeɪnɪŋ/",
      "vi": "sự tập luyện",
      "col": "daily training",
      "ex": "Daily training is necessary for anyone who wants to compete at a high level.",
@@ -5146,7 +5146,7 @@ const CONTENT = {
     },
     {
      "w": "recreation",
-     "ipa": "/ˌrekriˈeɪʃn/",
+     "ipa": "/ˌɹekɹiˈeɪʃn/",
      "vi": "hoạt động giải trí",
      "col": "outdoor recreation",
      "ex": "Outdoor recreation such as cycling and hiking is popular at weekends.",
@@ -5170,7 +5170,7 @@ const CONTENT = {
     },
     {
      "w": "marathon",
-     "ipa": "/ˈmærəθən/",
+     "ipa": "/ˈmæɹəθən/",
      "vi": "cuộc chạy marathon",
      "col": "run a marathon",
      "ex": "Thousands of people run a marathon in the capital each spring.",
@@ -5186,7 +5186,7 @@ const CONTENT = {
     },
     {
      "w": "victory",
-     "ipa": "/ˈvɪktəri/",
+     "ipa": "/ˈvɪktəɹi/",
      "vi": "chiến thắng",
      "col": "a narrow victory",
      "ex": "The team celebrated a narrow victory by a single point.",
@@ -5258,7 +5258,7 @@ const CONTENT = {
     },
     {
      "w": "parenthood",
-     "ipa": "/ˈpeərənhʊd/",
+     "ipa": "/ˈpeəɹənhʊd/",
      "vi": "việc làm cha mẹ",
      "col": "early parenthood",
      "ex": "Early parenthood can be joyful but also very tiring for young couples.",
@@ -5282,7 +5282,7 @@ const CONTENT = {
     },
     {
      "w": "relative",
-     "ipa": "/ˈrelətɪv/",
+     "ipa": "/ˈɹelətɪv/",
      "vi": "họ hàng",
      "col": "a close relative",
      "ex": "A close relative often helps the family in times of need.",
@@ -5290,7 +5290,7 @@ const CONTENT = {
     },
     {
      "w": "upbringing",
-     "ipa": "/ˈʌpbrɪŋɪŋ/",
+     "ipa": "/ˈʌpbɹɪŋɪŋ/",
      "vi": "sự nuôi dạy",
      "col": "a strict upbringing",
      "ex": "A strict upbringing taught him to be polite and hardworking.",
@@ -5314,7 +5314,7 @@ const CONTENT = {
     },
     {
      "w": "marriage",
-     "ipa": "/ˈmærɪdʒ/",
+     "ipa": "/ˈmæɹɪdʒ/",
      "vi": "hôn nhân, cuộc hôn nhân",
      "col": "a happy marriage",
      "ex": "A happy marriage is built on respect and honesty.",
@@ -5363,7 +5363,7 @@ const CONTENT = {
     },
     {
      "w": "trust",
-     "ipa": "/trʌst/",
+     "ipa": "/tɹʌst/",
      "vi": "sự tin tưởng",
      "col": "mutual trust",
      "ex": "Mutual trust is the foundation of any close friendship.",
@@ -5379,7 +5379,7 @@ const CONTENT = {
     },
     {
      "w": "compromise",
-     "ipa": "/ˈkɒmprəmaɪz/",
+     "ipa": "/ˈkɒmpɹəmaɪz/",
      "vi": "sự thỏa hiệp",
      "col": "reach a compromise",
      "ex": "Both sides had to reach a compromise to keep the family united.",
@@ -5409,7 +5409,7 @@ const CONTENT = {
     },
     {
      "w": "letter",
-     "ipa": "/ˈletə(r)/",
+     "ipa": "/ˈletə(ɹ)/",
      "vi": "chữ cái",
      "col": "a capital letter",
      "ex": "Write your name with a capital letter.",
@@ -5433,7 +5433,7 @@ const CONTENT = {
     },
     {
      "w": "answer",
-     "ipa": "/ˈɑːnsə(r)/",
+     "ipa": "/ˈɑːnsə(ɹ)/",
      "vi": "câu trả lời, trả lời",
      "col": "answer a question",
      "ex": "She can answer the question now.",
@@ -5449,7 +5449,7 @@ const CONTENT = {
     },
     {
      "w": "read",
-     "ipa": "/riːd/",
+     "ipa": "/ɹiːd/",
      "vi": "đọc",
      "col": "read a book",
      "ex": "I read a book every night.",
@@ -5457,7 +5457,7 @@ const CONTENT = {
     },
     {
      "w": "write",
-     "ipa": "/raɪt/",
+     "ipa": "/ɹaɪt/",
      "vi": "viết",
      "col": "write your name",
      "ex": "Please write your name here.",
@@ -5489,7 +5489,7 @@ const CONTENT = {
     },
     {
      "w": "repeat",
-     "ipa": "/rɪˈpiːt/",
+     "ipa": "/ɹɪˈpiːt/",
      "vi": "lặp lại, nhắc lại",
      "col": "repeat after me",
      "ex": "Please repeat three and this slowly.",
@@ -5529,7 +5529,7 @@ const CONTENT = {
     },
     {
      "w": "practice",
-     "ipa": "/ˈpræktɪs/",
+     "ipa": "/ˈpɹæktɪs/",
      "vi": "luyện tập, thực hành",
      "col": "practice speaking",
      "ex": "Practice saying three aloud every day.",
@@ -5568,7 +5568,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "number",
-     "ipa": "/ˈnʌmbə(r)/",
+     "ipa": "/ˈnʌmbə(ɹ)/",
      "vi": "con số, số",
      "col": "a phone number",
      "ex": "What is your phone number?",
@@ -5592,7 +5592,7 @@ const CONTENT = {
     },
     {
      "w": "three",
-     "ipa": "/θriː/",
+     "ipa": "/θɹiː/",
      "vi": "ba",
      "col": "three friends",
      "ex": "We have three lessons today.",
@@ -5608,7 +5608,7 @@ const CONTENT = {
     },
     {
      "w": "hundred",
-     "ipa": "/ˈhʌndrəd/",
+     "ipa": "/ˈhʌndɹəd/",
      "vi": "một trăm",
      "col": "one hundred people",
      "ex": "One hundred students are here today.",
@@ -5632,7 +5632,7 @@ const CONTENT = {
     },
     {
      "w": "tomorrow",
-     "ipa": "/təˈmɒrəʊ/",
+     "ipa": "/təˈmɒɹəʊ/",
      "vi": "ngày mai",
      "col": "tomorrow morning",
      "ex": "We have a test tomorrow morning.",
@@ -5648,7 +5648,7 @@ const CONTENT = {
     },
     {
      "w": "hour",
-     "ipa": "/ˈaʊə(r)/",
+     "ipa": "/ˈaʊə(ɹ)/",
      "vi": "giờ, tiếng đồng hồ",
      "col": "an hour",
      "ex": "The film lasts for one hour.",
@@ -5680,7 +5680,7 @@ const CONTENT = {
     },
     {
      "w": "year",
-     "ipa": "/jɪə(r)/",
+     "ipa": "/jɪə(ɹ)/",
      "vi": "năm",
      "col": "this year",
      "ex": "She is ten years old this year.",
@@ -5710,7 +5710,7 @@ const CONTENT = {
     },
     {
      "w": "mother",
-     "ipa": "/ˈmʌðə(r)/",
+     "ipa": "/ˈmʌðə(ɹ)/",
      "vi": "mẹ",
      "col": "my mother",
      "ex": "My mother is a good cook.",
@@ -5718,7 +5718,7 @@ const CONTENT = {
     },
     {
      "w": "father",
-     "ipa": "/ˈfɑːðə(r)/",
+     "ipa": "/ˈfɑːðə(ɹ)/",
      "vi": "bố, cha",
      "col": "my father",
      "ex": "My father works in Hanoi.",
@@ -5726,7 +5726,7 @@ const CONTENT = {
     },
     {
      "w": "sister",
-     "ipa": "/ˈsɪstə(r)/",
+     "ipa": "/ˈsɪstə(ɹ)/",
      "vi": "chị gái, em gái",
      "col": "my little sister",
      "ex": "My sister is a primary student.",
@@ -5734,7 +5734,7 @@ const CONTENT = {
     },
     {
      "w": "brother",
-     "ipa": "/ˈbrʌðə(r)/",
+     "ipa": "/ˈbɹʌðə(ɹ)/",
      "vi": "anh trai, em trai",
      "col": "my older brother",
      "ex": "My brother likes playing football.",
@@ -5742,7 +5742,7 @@ const CONTENT = {
     },
     {
      "w": "grandmother",
-     "ipa": "/ˈɡrænmʌðə(r)/",
+     "ipa": "/ˈɡɹænmʌðə(ɹ)/",
      "vi": "bà",
      "col": "my grandmother",
      "ex": "My grandmother lives with us.",
@@ -5750,7 +5750,7 @@ const CONTENT = {
     },
     {
      "w": "grandfather",
-     "ipa": "/ˈɡrænfɑːðə(r)/",
+     "ipa": "/ˈɡɹænfɑːðə(ɹ)/",
      "vi": "ông",
      "col": "my grandfather",
      "ex": "My grandfather is very kind.",
@@ -5774,7 +5774,7 @@ const CONTENT = {
     },
     {
      "w": "friend",
-     "ipa": "/frend/",
+     "ipa": "/fɹend/",
      "vi": "bạn",
      "col": "a good friend",
      "ex": "Lan is my best friend.",
@@ -5782,7 +5782,7 @@ const CONTENT = {
     },
     {
      "w": "teacher",
-     "ipa": "/ˈtiːtʃə(r)/",
+     "ipa": "/ˈtiːtʃə(ɹ)/",
      "vi": "giáo viên",
      "col": "an English teacher",
      "ex": "Our teacher is very friendly.",
@@ -5838,7 +5838,7 @@ const CONTENT = {
     },
             {
      "w": "driver",
-     "ipa": "/ˈdraɪvə/",
+     "ipa": "/ˈdɹaɪvə/",
      "vi": "tài xế, người lái xe",
      "col": "a bus driver",
      "ex": "The bus driver is very careful.",
@@ -5861,7 +5861,7 @@ const CONTENT = {
     },
     {
      "w": "drink",
-     "ipa": "/drɪŋk/",
+     "ipa": "/dɹɪŋk/",
      "vi": "uống",
      "col": "drink water",
      "ex": "I drink water every day.",
@@ -5893,7 +5893,7 @@ const CONTENT = {
     },
     {
      "w": "breakfast",
-     "ipa": "/ˈbrekfəst/",
+     "ipa": "/ˈbɹekfəst/",
      "vi": "bữa sáng",
      "col": "have breakfast",
      "ex": "I have breakfast at seven.",
@@ -5909,7 +5909,7 @@ const CONTENT = {
     },
     {
      "w": "dinner",
-     "ipa": "/ˈdɪnə(r)/",
+     "ipa": "/ˈdɪnə(ɹ)/",
      "vi": "bữa tối",
      "col": "have dinner",
      "ex": "My family has dinner together.",
@@ -5917,7 +5917,7 @@ const CONTENT = {
     },
     {
      "w": "water",
-     "ipa": "/ˈwɔːtə(r)/",
+     "ipa": "/ˈwɔːtə(ɹ)/",
      "vi": "nước",
      "col": "a glass of water",
      "ex": "Please drink some water now.",
@@ -5925,7 +5925,7 @@ const CONTENT = {
     },
     {
      "w": "rice",
-     "ipa": "/raɪs/",
+     "ipa": "/ɹaɪs/",
      "vi": "cơm, gạo",
      "col": "eat rice",
      "ex": "We eat rice for lunch.",
@@ -5933,7 +5933,7 @@ const CONTENT = {
     },
     {
      "w": "bread",
-     "ipa": "/bred/",
+     "ipa": "/bɹed/",
      "vi": "bánh mì",
      "col": "a piece of bread",
      "ex": "I eat bread for breakfast.",
@@ -5957,7 +5957,7 @@ const CONTENT = {
     },
     {
      "w": "room",
-     "ipa": "/ruːm/",
+     "ipa": "/ɹuːm/",
      "vi": "phòng",
      "col": "my room",
      "ex": "My room is small but tidy.",
@@ -6045,7 +6045,7 @@ const CONTENT = {
     },
     {
      "w": "briefing",
-     "ipa": "/ˈbriːfɪŋ/",
+     "ipa": "/ˈbɹiːfɪŋ/",
      "vi": "buổi phổ biến thông tin ngắn trước khi làm việc",
      "col": "a morning briefing",
      "ex": "The team has a short briefing every Monday morning.",
@@ -6094,7 +6094,7 @@ const CONTENT = {
     },
     {
      "w": "recipient",
-     "ipa": "/rɪˈsɪpiənt/",
+     "ipa": "/ɹɪˈsɪpiənt/",
      "vi": "người nhận thư hoặc email",
      "col": "the main recipient",
      "ex": "Check the recipient address before you press send.",
@@ -6102,7 +6102,7 @@ const CONTENT = {
     },
     {
      "w": "clarify",
-     "ipa": "/ˈklærɪfaɪ/",
+     "ipa": "/ˈklæɹɪfaɪ/",
      "vi": "làm rõ, giải thích cho rõ",
      "col": "clarify the task",
      "ex": "Could you clarify the task for the new staff?",
@@ -6126,7 +6126,7 @@ const CONTENT = {
     },
     {
      "w": "reschedule",
-     "ipa": "/ˌriːˈʃedjuːl/",
+     "ipa": "/ˌɹiːˈʃedjuːl/",
      "vi": "đổi sang một giờ khác",
      "col": "reschedule a call",
      "ex": "Can we reschedule our call to Thursday afternoon?",
@@ -6150,7 +6150,7 @@ const CONTENT = {
     },
     {
      "w": "summary",
-     "ipa": "/ˈsʌməri/",
+     "ipa": "/ˈsʌməɹi/",
      "vi": "bản tóm tắt ngắn gọn",
      "col": "write a summary",
      "ex": "He wrote a one-page summary of the report.",
@@ -6158,7 +6158,7 @@ const CONTENT = {
     },
     {
      "w": "draft",
-     "ipa": "/drɑːft/",
+     "ipa": "/dɹɑːft/",
      "vi": "bản nháp chưa hoàn chỉnh",
      "col": "the first draft",
      "ex": "This is only the first draft of the email.",
@@ -6166,7 +6166,7 @@ const CONTENT = {
     },
     {
      "w": "approve",
-     "ipa": "/əˈpruːv/",
+     "ipa": "/əˈpɹuːv/",
      "vi": "phê duyệt, đồng ý cho làm",
      "col": "approve a plan",
      "ex": "The director will approve the plan tomorrow.",
@@ -6237,7 +6237,7 @@ const CONTENT = {
     },
     {
      "w": "reference",
-     "ipa": "/ˈrefrəns/",
+     "ipa": "/ˈɹefɹəns/",
      "vi": "thư giới thiệu về năng lực của bạn",
      "col": "a letter of reference",
      "ex": "My old manager wrote a letter of reference for me.",
@@ -6245,7 +6245,7 @@ const CONTENT = {
     },
     {
      "w": "strength",
-     "ipa": "/streŋθ/",
+     "ipa": "/stɹeŋθ/",
      "vi": "điểm mạnh của một người",
      "col": "my main strength",
      "ex": "My main strength is working well with customers.",
@@ -6261,7 +6261,7 @@ const CONTENT = {
     },
     {
      "w": "reliable",
-     "ipa": "/rɪˈlaɪəbl/",
+     "ipa": "/ɹɪˈlaɪəbl/",
      "vi": "đáng tin cậy, luôn đúng hẹn",
      "col": "a reliable worker",
      "ex": "Companies in Vietnam value reliable workers highly.",
@@ -6309,7 +6309,7 @@ const CONTENT = {
     },
     {
      "w": "probation",
-     "ipa": "/prəˈbeɪʃn/",
+     "ipa": "/pɹəˈbeɪʃn/",
      "vi": "thời gian thử việc",
      "col": "a probation period",
      "ex": "The probation period usually lasts two months.",
@@ -6317,7 +6317,7 @@ const CONTENT = {
     },
     {
      "w": "contract",
-     "ipa": "/ˈkɒntrækt/",
+     "ipa": "/ˈkɒntɹækt/",
      "vi": "hợp đồng lao động",
      "col": "sign a contract",
      "ex": "Please read the contract carefully before you sign it.",
@@ -6356,7 +6356,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "reception",
-     "ipa": "/rɪˈsepʃn/",
+     "ipa": "/ɹɪˈsepʃn/",
      "vi": "quầy lễ tân của khách sạn",
      "col": "at the reception desk",
      "ex": "Please leave your key card at the reception desk.",
@@ -6428,7 +6428,7 @@ const CONTENT = {
     },
     {
      "w": "room service",
-     "ipa": "/ˈruːm sɜːvɪs/",
+     "ipa": "/ˈɹuːm sɜːvɪs/",
      "vi": "dịch vụ mang đồ ăn lên phòng",
      "col": "order room service",
      "ex": "We were tired, so we ordered room service for dinner.",
@@ -6444,7 +6444,7 @@ const CONTENT = {
     },
     {
      "w": "single room",
-     "ipa": "/ˈsɪŋɡl ruːm/",
+     "ipa": "/ˈsɪŋɡl ɹuːm/",
      "vi": "phòng cho một người ở",
      "col": "a single room for one night",
      "ex": "I only need a single room for one night.",
@@ -6452,7 +6452,7 @@ const CONTENT = {
     },
     {
      "w": "double room",
-     "ipa": "/ˈdʌbl ruːm/",
+     "ipa": "/ˈdʌbl ɹuːm/",
      "vi": "phòng cho hai người ở",
      "col": "a double room",
      "ex": "They asked for a double room for their holiday in Nha Trang.",
@@ -6524,7 +6524,7 @@ const CONTENT = {
     },
     {
      "w": "arrival",
-     "ipa": "/əˈraɪvl/",
+     "ipa": "/əˈɹaɪvl/",
      "vi": "sự đến nơi",
      "col": "arrival time",
      "ex": "Our arrival time in Da Nang is nine in the morning.",
@@ -6620,7 +6620,7 @@ const CONTENT = {
     },
     {
      "w": "train station",
-     "ipa": "/ˈtreɪn steɪʃn/",
+     "ipa": "/ˈtɹeɪn steɪʃn/",
      "vi": "nhà ga xe lửa",
      "col": "the main train station",
      "ex": "Hanoi train station is in the centre of the city.",
@@ -6636,7 +6636,7 @@ const CONTENT = {
     },
     {
      "w": "return ticket",
-     "ipa": "/rɪˈtɜːn ˈtɪkɪt/",
+     "ipa": "/ɹɪˈtɜːn ˈtɪkɪt/",
      "vi": "vé khứ hồi, cả đi và về",
      "col": "a return ticket",
      "ex": "A return ticket is cheaper than two single tickets.",
@@ -6652,7 +6652,7 @@ const CONTENT = {
     },
     {
      "w": "directions",
-     "ipa": "/dəˈrekʃnz/",
+     "ipa": "/dəˈɹekʃnz/",
      "vi": "lời chỉ đường đến một nơi",
      "col": "ask for directions",
      "ex": "We asked a local man for directions to the market.",
@@ -6683,7 +6683,7 @@ const CONTENT = {
     },
         {
      "w": "sore throat",
-     "ipa": "/sɔː θrəʊt/",
+     "ipa": "/sɔː θɹəʊt/",
      "vi": "đau họng, rát cổ họng",
      "col": "a sore throat",
      "ex": "Warm water with honey helps my sore throat.",
@@ -6740,7 +6740,7 @@ const CONTENT = {
     },
     {
      "w": "blood pressure",
-     "ipa": "/ˈblʌd ˌpreʃə/",
+     "ipa": "/ˈblʌd ˌpɹeʃə/",
      "vi": "huyết áp",
      "col": "check your blood pressure",
      "ex": "The nurse will check your blood pressure first.",
@@ -6748,7 +6748,7 @@ const CONTENT = {
     },
     {
      "w": "temperature",
-     "ipa": "/ˈtemprətʃə/",
+     "ipa": "/ˈtempɹətʃə/",
      "vi": "nhiệt độ cơ thể khi khám bệnh",
      "col": "take your temperature",
      "ex": "She took the temperature of the child with care.",
@@ -6772,7 +6772,7 @@ const CONTENT = {
     },
         {
      "w": "rest",
-     "ipa": "/rest/",
+     "ipa": "/ɹest/",
      "vi": "nghỉ ngơi để khỏe lại",
      "col": "get some rest",
      "ex": "You look tired, you should get some rest.",
@@ -6795,7 +6795,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "stretch",
-     "ipa": "/stretʃ/",
+     "ipa": "/stɹetʃ/",
      "vi": "duỗi người, kéo giãn cơ",
      "col": "stretch your back",
      "ex": "Stretch your back after sitting at a desk all day.",
@@ -6819,7 +6819,7 @@ const CONTENT = {
     },
     {
      "w": "breathe",
-     "ipa": "/briːð/",
+     "ipa": "/bɹiːð/",
      "vi": "hít thở",
      "col": "breathe slowly",
      "ex": "Breathe slowly and try to relax before the test.",
@@ -6851,7 +6851,7 @@ const CONTENT = {
     },
     {
      "w": "eye strain",
-     "ipa": "/ˈaɪ streɪn/",
+     "ipa": "/ˈaɪ stɹeɪn/",
      "vi": "mỏi mắt vì nhìn màn hình lâu",
      "col": "cause eye strain",
      "ex": "Reading on a phone in the dark can cause eye strain.",
@@ -6859,7 +6859,7 @@ const CONTENT = {
     },
     {
      "w": "sunscreen",
-     "ipa": "/ˈsʌnskriːn/",
+     "ipa": "/ˈsʌnskɹiːn/",
      "vi": "kem chống nắng",
      "col": "wear sunscreen",
      "ex": "Wear sunscreen when you go to the beach in Quy Nhon.",
@@ -6875,7 +6875,7 @@ const CONTENT = {
     },
     {
      "w": "early riser",
-     "ipa": "/ˈɜːli ˈraɪzə/",
+     "ipa": "/ˈɜːli ˈɹaɪzə/",
      "vi": "người hay dậy sớm",
      "col": "be an early riser",
      "ex": "My grandfather is an early riser who wakes at five.",
@@ -6899,7 +6899,7 @@ const CONTENT = {
     },
     {
      "w": "sugary",
-     "ipa": "/ˈʃʊɡəri/",
+     "ipa": "/ˈʃʊɡəɹi/",
      "vi": "có nhiều đường, ngọt gắt",
      "col": "sugary drinks",
      "ex": "Sugary drinks are bad for your teeth.",
@@ -6907,7 +6907,7 @@ const CONTENT = {
     },
     {
      "w": "fried food",
-     "ipa": "/fraɪd fuːd/",
+     "ipa": "/fɹaɪd fuːd/",
      "vi": "đồ ăn chiên rán nhiều dầu",
      "col": "avoid fried food",
      "ex": "The doctor told him to avoid fried food for a month.",
@@ -6947,7 +6947,7 @@ const CONTENT = {
     },
     {
      "w": "hydration",
-     "ipa": "/haɪˈdreɪʃn/",
+     "ipa": "/haɪˈdɹeɪʃn/",
      "vi": "việc uống đủ nước cho cơ thể",
      "col": "good hydration",
      "ex": "Good hydration is important when the weather is hot.",
@@ -6970,7 +6970,7 @@ const CONTENT = {
     },
     {
      "w": "refund",
-     "ipa": "/ˈriːfʌnd/",
+     "ipa": "/ˈɹiːfʌnd/",
      "vi": "tiền hoàn lại cho khách",
      "col": "ask for a refund",
      "ex": "You can ask for a refund within seven days.",
@@ -6978,7 +6978,7 @@ const CONTENT = {
     },
     {
      "w": "warranty",
-     "ipa": "/ˈwɒrənti/",
+     "ipa": "/ˈwɒɹənti/",
      "vi": "thời gian bảo hành sản phẩm",
      "col": "a two-year warranty",
      "ex": "This phone comes with a two-year warranty.",
@@ -7018,7 +7018,7 @@ const CONTENT = {
     },
     {
      "w": "replacement",
-     "ipa": "/rɪˈpleɪsmənt/",
+     "ipa": "/ɹɪˈpleɪsmənt/",
      "vi": "sản phẩm thay thế cái bị lỗi",
      "col": "send a replacement",
      "ex": "The shop will send a replacement for the broken kettle.",
@@ -7034,7 +7034,7 @@ const CONTENT = {
     },
     {
      "w": "delivery",
-     "ipa": "/dɪˈlɪvəri/",
+     "ipa": "/dɪˈlɪvəɹi/",
      "vi": "việc giao hàng đến tận nơi",
      "col": "free delivery",
      "ex": "The store offers free delivery inside the city.",
@@ -7042,7 +7042,7 @@ const CONTENT = {
     },
     {
      "w": "tracking number",
-     "ipa": "/ˈtrækɪŋ nʌmbə/",
+     "ipa": "/ˈtɹækɪŋ nʌmbə/",
      "vi": "mã vận đơn để theo dõi gói hàng",
      "col": "check the tracking number",
      "ex": "Use the tracking number to see where your parcel is.",
@@ -7058,7 +7058,7 @@ const CONTENT = {
     },
     {
      "w": "receipt",
-     "ipa": "/rɪˈsiːt/",
+     "ipa": "/ɹɪˈsiːt/",
      "vi": "hóa đơn, biên lai mua hàng",
      "col": "keep the receipt",
      "ex": "Keep the receipt in case you need to return the item.",
@@ -7114,7 +7114,7 @@ const CONTENT = {
     },
     {
      "w": "free of charge",
-     "ipa": "/friː əv tʃɑːdʒ/",
+     "ipa": "/fɹiː əv tʃɑːdʒ/",
      "vi": "miễn phí, không phải trả tiền",
      "col": "repair free of charge",
      "ex": "They repaired my watch free of charge.",
@@ -7154,7 +7154,7 @@ const CONTENT = {
     },
     {
      "w": "withdraw",
-     "ipa": "/wɪðˈdrɔː/",
+     "ipa": "/wɪðˈdɹɔː/",
      "vi": "rút tiền khỏi tài khoản",
      "col": "withdraw cash",
      "ex": "You can withdraw cash at any machine of this bank.",
@@ -7162,7 +7162,7 @@ const CONTENT = {
     },
     {
      "w": "transfer",
-     "ipa": "/trænsˈfɜː/",
+     "ipa": "/tɹænsˈfɜː/",
      "vi": "chuyển tiền từ tài khoản này sang tài khoản khác",
      "col": "transfer money online",
      "ex": "I often transfer money online to my parents.",
@@ -7186,7 +7186,7 @@ const CONTENT = {
     },
     {
      "w": "interest",
-     "ipa": "/ˈɪntrəst/",
+     "ipa": "/ˈɪntɹəst/",
      "vi": "tiền lãi khi gửi hoặc vay tiền",
      "col": "pay interest",
      "ex": "The bank pays interest on savings every month.",
@@ -7194,7 +7194,7 @@ const CONTENT = {
     },
     {
      "w": "borrow",
-     "ipa": "/ˈbɒrəʊ/",
+     "ipa": "/ˈbɒɹəʊ/",
      "vi": "vay, mượn tiền hoặc đồ vật",
      "col": "borrow money from the bank",
      "ex": "He did not want to borrow money from the bank.",
@@ -7242,7 +7242,7 @@ const CONTENT = {
     },
     {
      "w": "branch",
-     "ipa": "/brɑːntʃ/",
+     "ipa": "/bɹɑːntʃ/",
      "vi": "chi nhánh ngân hàng",
      "col": "a local branch",
      "ex": "The bank has a local branch near my office.",
@@ -7274,7 +7274,7 @@ const CONTENT = {
     },
     {
      "w": "currency",
-     "ipa": "/ˈkʌrənsi/",
+     "ipa": "/ˈkʌɹənsi/",
      "vi": "đơn vị tiền tệ của một nước",
      "col": "foreign currency",
      "ex": "You should change some currency before flying abroad.",
@@ -7353,7 +7353,7 @@ const CONTENT = {
     },
     {
      "w": "grilled",
-     "ipa": "/ɡrɪld/",
+     "ipa": "/ɡɹɪld/",
      "vi": "được nướng trên lửa hoặc vỉ",
      "col": "grilled chicken",
      "ex": "Grilled chicken with lemon leaves smells wonderful.",
@@ -7369,7 +7369,7 @@ const CONTENT = {
     },
     {
      "w": "crispy",
-     "ipa": "/ˈkrɪspi/",
+     "ipa": "/ˈkɹɪspi/",
      "vi": "giòn rụm khi ăn",
      "col": "crispy spring rolls",
      "ex": "These spring rolls are crispy and taste great.",
@@ -7464,7 +7464,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "price tag",
-     "ipa": "/ˈpraɪs tæɡ/",
+     "ipa": "/ˈpɹaɪs tæɡ/",
      "vi": "nhãn ghi giá trên món hàng",
      "col": "check the price tag",
      "ex": "Always check the price tag before you decide.",
@@ -7488,7 +7488,7 @@ const CONTENT = {
     },
     {
      "w": "fitting room",
-     "ipa": "/ˈfɪtɪŋ ruːm/",
+     "ipa": "/ˈfɪtɪŋ ɹuːm/",
      "vi": "phòng thử đồ trong cửa hàng",
      "col": "in the fitting room",
      "ex": "You can try the shirt on in the fitting room.",
@@ -7496,7 +7496,7 @@ const CONTENT = {
     },
     {
      "w": "try on",
-     "ipa": "/traɪ ɒn/",
+     "ipa": "/tɹaɪ ɒn/",
      "vi": "mặc thử quần áo hoặc giày",
      "col": "try on a pair of shoes",
      "ex": "She tried on three pairs of shoes before choosing one.",
@@ -7608,7 +7608,7 @@ const CONTENT = {
     },
     {
      "w": "gift wrap",
-     "ipa": "/ˈɡɪft ræp/",
+     "ipa": "/ˈɡɪft ɹæp/",
      "vi": "giấy gói quà, dịch vụ gói quà",
      "col": "free gift wrap",
      "ex": "The shop offers free gift wrap before Tet.",
@@ -7647,7 +7647,7 @@ const CONTENT = {
     },
     {
      "w": "proud",
-     "ipa": "/praʊd/",
+     "ipa": "/pɹaʊd/",
      "vi": "tự hào về ai đó hoặc việc gì đó",
      "col": "proud of her son",
      "ex": "She is proud of her son for passing the exam.",
@@ -7663,7 +7663,7 @@ const CONTENT = {
     },
     {
      "w": "embarrassed",
-     "ipa": "/ɪmˈbærəst/",
+     "ipa": "/ɪmˈbæɹəst/",
      "vi": "xấu hổ, ngượng ngùng",
      "col": "feel embarrassed",
      "ex": "She felt embarrassed when she forgot his name.",
@@ -7671,7 +7671,7 @@ const CONTENT = {
     },
     {
      "w": "relieved",
-     "ipa": "/rɪˈliːvd/",
+     "ipa": "/ɹɪˈliːvd/",
      "vi": "nhẹ nhõm sau khi lo lắng qua đi",
      "col": "feel relieved",
      "ex": "I felt relieved when the plane landed safely.",
@@ -7687,7 +7687,7 @@ const CONTENT = {
     },
     {
      "w": "grateful",
-     "ipa": "/ˈɡreɪtfl/",
+     "ipa": "/ˈɡɹeɪtfl/",
      "vi": "biết ơn ai đó đã giúp đỡ",
      "col": "grateful for the help",
      "ex": "We are grateful for all the help from our neighbours.",
@@ -7711,7 +7711,7 @@ const CONTENT = {
     },
     {
      "w": "surprised",
-     "ipa": "/səˈpraɪzd/",
+     "ipa": "/səˈpɹaɪzd/",
      "vi": "ngạc nhiên, bất ngờ",
      "col": "surprised by the news",
      "ex": "Everyone was surprised by the good news.",
@@ -7719,7 +7719,7 @@ const CONTENT = {
     },
     {
      "w": "worried",
-     "ipa": "/ˈwʌrid/",
+     "ipa": "/ˈwʌɹid/",
      "vi": "lo lắng về điều gì đó",
      "col": "worried about the exam",
      "ex": "She is worried about the exam next week.",
@@ -7775,7 +7775,7 @@ const CONTENT = {
     },
     {
      "w": "frustrated",
-     "ipa": "/frʌˈstreɪtɪd/",
+     "ipa": "/fɹʌˈstɹeɪtɪd/",
      "vi": "bực bội vì cố mãi không thành công",
      "col": "frustrated with the computer",
      "ex": "He felt frustrated when the computer stopped working again.",
@@ -7798,7 +7798,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "introduce",
-     "ipa": "/ˌɪntrəˈdjuːs/",
+     "ipa": "/ˌɪntɹəˈdjuːs/",
      "vi": "giới thiệu người này với người khác",
      "col": "introduce myself",
      "ex": "Let me introduce myself, my name is Linh.",
@@ -7830,7 +7830,7 @@ const CONTENT = {
     },
     {
      "w": "rainy",
-     "ipa": "/ˈreɪni/",
+     "ipa": "/ˈɹeɪni/",
      "vi": "có mưa, trời mưa",
      "col": "a rainy afternoon",
      "ex": "We stayed at home on that rainy afternoon.",
@@ -7846,7 +7846,7 @@ const CONTENT = {
     },
     {
      "w": "traffic",
-     "ipa": "/ˈtræfɪk/",
+     "ipa": "/ˈtɹæfɪk/",
      "vi": "xe cộ lưu thông trên đường",
      "col": "heavy traffic",
      "ex": "The traffic in Hanoi is heavy at seven in the morning.",
@@ -7862,7 +7862,7 @@ const CONTENT = {
     },
     {
      "w": "free time",
-     "ipa": "/friː taɪm/",
+     "ipa": "/fɹiː taɪm/",
      "vi": "thời gian rảnh rỗi",
      "col": "in my free time",
      "ex": "In my free time, I like cooking for my family.",
@@ -7894,7 +7894,7 @@ const CONTENT = {
     },
     {
      "w": "lunch break",
-     "ipa": "/ˈlʌntʃ breɪk/",
+     "ipa": "/ˈlʌntʃ bɹeɪk/",
      "vi": "giờ nghỉ trưa",
      "col": "during the lunch break",
      "ex": "We often chat during the lunch break at the office.",
@@ -7981,7 +7981,7 @@ const CONTENT = {
     },
     {
      "w": "revise",
-     "ipa": "/rɪˈvaɪz/",
+     "ipa": "/ɹɪˈvaɪz/",
      "vi": "ôn lại bài đã học",
      "col": "revise for an exam",
      "ex": "I revise my lessons every evening before a test.",
@@ -7989,7 +7989,7 @@ const CONTENT = {
     },
     {
      "w": "memorise",
-     "ipa": "/ˈmeməraɪz/",
+     "ipa": "/ˈmeməɹaɪz/",
      "vi": "học thuộc lòng",
      "col": "memorise new words",
      "ex": "Do not just memorise words, use them in sentences.",
@@ -8014,7 +8014,7 @@ const CONTENT = {
     },
     {
      "w": "dictionary",
-     "ipa": "/ˈdɪkʃənri/",
+     "ipa": "/ˈdɪkʃənɹi/",
      "vi": "từ điển tra nghĩa của từ",
      "col": "use a dictionary",
      "ex": "Use a dictionary when you meet a difficult word.",
@@ -8038,7 +8038,7 @@ const CONTENT = {
     },
     {
      "w": "concentrate",
-     "ipa": "/ˈkɒnsntreɪt/",
+     "ipa": "/ˈkɒnsntɹeɪt/",
      "vi": "tập trung chú ý vào một việc",
      "col": "concentrate on the lesson",
      "ex": "Turn off your phone so you can concentrate on the lesson.",
@@ -8046,7 +8046,7 @@ const CONTENT = {
     },
     {
      "w": "distraction",
-     "ipa": "/dɪˈstrækʃn/",
+     "ipa": "/dɪˈstɹækʃn/",
      "vi": "thứ làm mất tập trung",
      "col": "avoid distractions",
      "ex": "A quiet room helps me avoid distractions when studying.",
@@ -8054,7 +8054,7 @@ const CONTENT = {
     },
     {
      "w": "break down",
-     "ipa": "/breɪk daʊn/",
+     "ipa": "/bɹeɪk daʊn/",
      "vi": "chia một việc lớn thành phần nhỏ dễ làm",
      "col": "break down a big task",
      "ex": "Break down a big task into small steps.",
@@ -8078,7 +8078,7 @@ const CONTENT = {
     },
     {
      "w": "study group",
-     "ipa": "/ˈstʌdi ɡruːp/",
+     "ipa": "/ˈstʌdi ɡɹuːp/",
      "vi": "nhóm bạn cùng học với nhau",
      "col": "join a study group",
      "ex": "Join a study group if you want to practise speaking.",
@@ -8086,7 +8086,7 @@ const CONTENT = {
     },
     {
      "w": "progress",
-     "ipa": "/ˈprəʊɡres/",
+     "ipa": "/ˈpɹəʊɡɹes/",
      "vi": "sự tiến bộ trong học tập",
      "col": "make progress",
      "ex": "You will make progress if you practise a little every day.",
@@ -8102,7 +8102,7 @@ const CONTENT = {
     },
     {
      "w": "review",
-     "ipa": "/rɪˈvjuː/",
+     "ipa": "/ɹɪˈvjuː/",
      "vi": "xem lại, ôn lại nhanh",
      "col": "review the lesson",
      "ex": "Review the lesson on the same day you learn it.",
@@ -8125,7 +8125,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "approach",
-     "ipa": "/əˈprəʊtʃ/",
+     "ipa": "/əˈpɹəʊtʃ/",
      "vi": "cách tiếp cận, cách làm một việc",
      "col": "a new approach to learning",
      "ex": "This book offers a new approach to learning English.",
@@ -8189,7 +8189,7 @@ const CONTENT = {
     },
     {
      "w": "process",
-     "ipa": "/ˈprəʊses/",
+     "ipa": "/ˈpɹəʊses/",
      "vi": "quá trình gồm nhiều bước liên tiếp",
      "col": "a slow process",
      "ex": "Learning a language is a slow process that takes time.",
@@ -8197,7 +8197,7 @@ const CONTENT = {
     },
     {
      "w": "structure",
-     "ipa": "/ˈstrʌktʃə/",
+     "ipa": "/ˈstɹʌktʃə/",
      "vi": "cấu trúc, cách sắp xếp các phần",
      "col": "the structure of an essay",
      "ex": "A clear structure makes an essay easy to follow.",
@@ -8213,7 +8213,7 @@ const CONTENT = {
     },
     {
      "w": "require",
-     "ipa": "/rɪˈkwaɪə/",
+     "ipa": "/ɹɪˈkwaɪə/",
      "vi": "đòi hỏi, cần phải có",
      "col": "require hard work",
      "ex": "Good results require hard work over a long time.",
@@ -8269,7 +8269,7 @@ const CONTENT = {
     },
     {
      "w": "various",
-     "ipa": "/ˈveəriəs/",
+     "ipa": "/ˈveəɹiəs/",
      "vi": "nhiều loại khác nhau",
      "col": "various reasons",
      "ex": "People move to the city for various reasons.",
@@ -8292,7 +8292,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "make a reservation",
-     "ipa": "/meɪk ə ˌrezəˈveɪʃn/",
+     "ipa": "/meɪk ə ˌɹezəˈveɪʃn/",
      "vi": "đặt chỗ trước ở nhà hàng hoặc khách sạn",
      "col": "make a reservation for two",
      "ex": "I would like to make a reservation for two tonight.",
@@ -8300,7 +8300,7 @@ const CONTENT = {
     },
     {
      "w": "take a break",
-     "ipa": "/teɪk ə breɪk/",
+     "ipa": "/teɪk ə bɹeɪk/",
      "vi": "nghỉ giải lao một lúc",
      "col": "take a short break",
      "ex": "Let us take a short break after this lesson.",
@@ -8356,7 +8356,7 @@ const CONTENT = {
     },
     {
      "w": "make friends",
-     "ipa": "/meɪk frendz/",
+     "ipa": "/meɪk fɹendz/",
      "vi": "kết bạn với người mới",
      "col": "make friends at school",
      "ex": "She found it easy to make friends at her new school.",
@@ -8388,7 +8388,7 @@ const CONTENT = {
     },
     {
      "w": "make a promise",
-     "ipa": "/meɪk ə ˈprɒmɪs/",
+     "ipa": "/meɪk ə ˈpɹɒmɪs/",
      "vi": "hứa một điều gì đó",
      "col": "make a promise to someone",
      "ex": "He made a promise to visit his parents every month.",
@@ -8412,7 +8412,7 @@ const CONTENT = {
     },
     {
      "w": "have a try",
-     "ipa": "/hæv ə traɪ/",
+     "ipa": "/hæv ə tɹaɪ/",
      "vi": "thử làm một lần xem sao",
      "col": "have a try at cooking",
      "ex": "You should have a try at cooking pho at home.",
@@ -8436,7 +8436,7 @@ const CONTENT = {
     },
     {
      "w": "take an umbrella",
-     "ipa": "/teɪk ən ʌmˈbrelə/",
+     "ipa": "/teɪk ən ʌmˈbɹelə/",
      "vi": "mang theo ô khi ra ngoài",
      "col": "take an umbrella with you",
      "ex": "Take an umbrella with you, it may rain this afternoon.",
@@ -8483,7 +8483,7 @@ const CONTENT = {
     },
     {
      "w": "in a hurry",
-     "ipa": "/ɪn ə ˈhʌri/",
+     "ipa": "/ɪn ə ˈhʌɹi/",
      "vi": "đang vội, đang gấp",
      "col": "be in a hurry",
      "ex": "Sorry, I cannot talk now, I am in a hurry.",
@@ -8523,7 +8523,7 @@ const CONTENT = {
     },
     {
      "w": "no problem",
-     "ipa": "/nəʊ ˈprɒbləm/",
+     "ipa": "/nəʊ ˈpɹɒbləm/",
      "vi": "không sao đâu, không vấn đề gì",
      "col": "no problem at all",
      "ex": "Thanks for your help. No problem at all.",
@@ -8547,7 +8547,7 @@ const CONTENT = {
     },
     {
      "w": "on your own",
-     "ipa": "/ɒn jɔːr əʊn/",
+     "ipa": "/ɒn jɔːɹ əʊn/",
      "vi": "tự mình, một mình làm",
      "col": "do it on your own",
      "ex": "Try to write the first sentence on your own.",
@@ -8571,7 +8571,7 @@ const CONTENT = {
     },
     {
      "w": "from time to time",
-     "ipa": "/frəm taɪm tə taɪm/",
+     "ipa": "/fɹəm taɪm tə taɪm/",
      "vi": "thỉnh thoảng, đôi khi",
      "col": "from time to time",
      "ex": "We still visit our old school from time to time.",
@@ -8611,7 +8611,7 @@ const CONTENT = {
     },
     {
      "w": "right away",
-     "ipa": "/raɪt əˈweɪ/",
+     "ipa": "/ɹaɪt əˈweɪ/",
      "vi": "ngay lập tức, ngay bây giờ",
      "col": "come right away",
      "ex": "Please come to the office right away.",
@@ -8642,7 +8642,7 @@ const CONTENT = {
     },
     {
      "w": "I was wondering if",
-     "ipa": "/aɪ wəz ˈwʌndərɪŋ ɪf/",
+     "ipa": "/aɪ wəz ˈwʌndəɹɪŋ ɪf/",
      "vi": "tôi đang tự hỏi liệu - cách hỏi nhờ vả nhẹ nhàng",
      "col": "I was wondering if you could help me",
      "ex": "I was wondering if you could check this form for me.",
@@ -8650,7 +8650,7 @@ const CONTENT = {
     },
     {
      "w": "sorry to bother you",
-     "ipa": "/ˈsɒri tə ˈbɒðə juː/",
+     "ipa": "/ˈsɒɹi tə ˈbɒðə juː/",
      "vi": "xin lỗi đã làm phiền bạn - nói trước khi nhờ việc",
      "col": "sorry to bother you, but",
      "ex": "Sorry to bother you, but could you show me the way to the library?",
@@ -8666,7 +8666,7 @@ const CONTENT = {
     },
     {
      "w": "no worries at all",
-     "ipa": "/nəʊ ˈwʌriz ət ɔːl/",
+     "ipa": "/nəʊ ˈwʌɹiz ət ɔːl/",
      "vi": "không sao đâu, đừng lo - đáp lại lời cảm ơn hoặc xin lỗi",
      "col": "no worries at all, happy to help",
      "ex": "No worries at all, I am happy to help any time.",
@@ -8730,7 +8730,7 @@ const CONTENT = {
     },
     {
      "w": "see you around",
-     "ipa": "/siː juː əˈraʊnd/",
+     "ipa": "/siː juː əˈɹaʊnd/",
      "vi": "hẹn gặp lại bạn quanh đây - tạm biệt người hay gặp ở khu vực quen",
      "col": "see you around the office block",
      "ex": "See you around at the weekend market.",
@@ -8738,7 +8738,7 @@ const CONTENT = {
     },
     {
      "w": "drop me a line",
-     "ipa": "/drɒp miː ə laɪn/",
+     "ipa": "/dɹɒp miː ə laɪn/",
      "vi": "nhắn cho tôi vài dòng nhé - cách nói thân mật khi muốn giữ liên lạc",
      "col": "drop me a line sometime",
      "ex": "Drop me a line when you arrive in Can Tho.",
@@ -8762,7 +8762,7 @@ const CONTENT = {
     },
     {
      "w": "I really appreciate it",
-     "ipa": "/aɪ ˈrɪəli əˈpriːʃieɪt ɪt/",
+     "ipa": "/aɪ ˈɹɪəli əˈpɹiːʃieɪt ɪt/",
      "vi": "tôi thật sự rất cảm ơn - cảm ơn trang trọng và chân thành",
      "col": "I really appreciate it, truly",
      "ex": "You drove me to the station, and I really appreciate it.",
@@ -8778,7 +8778,7 @@ const CONTENT = {
     },
     {
      "w": "excuse me for a moment",
-     "ipa": "/ɪkˈskjuːz miː fər ə ˈməʊmənt/",
+     "ipa": "/ɪkˈskjuːz miː fəɹ ə ˈməʊmənt/",
      "vi": "xin phép tôi đi một lát - nói khi cần rời đi ngắn",
      "col": "excuse me for a moment, please",
      "ex": "Excuse me for a moment, I need to take this call outside.",
@@ -8833,7 +8833,7 @@ const CONTENT = {
     },
     {
      "w": "let us wrap up",
-     "ipa": "/let ʌs ræp ʌp/",
+     "ipa": "/let ʌs ɹæp ʌp/",
      "vi": "chúng ta kết thúc nhé - khép lại buổi họp hoặc công việc",
      "col": "let us wrap up for today",
      "ex": "It is almost five, so let us wrap up for today.",
@@ -8849,7 +8849,7 @@ const CONTENT = {
     },
     {
      "w": "get the ball rolling",
-     "ipa": "/ɡet ðə bɔːl ˈrəʊlɪŋ/",
+     "ipa": "/ɡet ðə bɔːl ˈɹəʊlɪŋ/",
      "vi": "bắt đầu triển khai đi - khởi động một việc đang chờ",
      "col": "get the ball rolling on the project",
      "ex": "Let us get the ball rolling and book the room for the training.",
@@ -8921,7 +8921,7 @@ const CONTENT = {
     },
     {
      "w": "take it from there",
-     "ipa": "/teɪk ɪt frəm ðeə/",
+     "ipa": "/teɪk ɪt fɹəm ðeə/",
      "vi": "từ đó làm tiếp - bắt đầu ở một điểm rồi tính tiếp",
      "col": "start small and take it from there",
      "ex": "Let us test the plan with one class and take it from there.",
@@ -8929,7 +8929,7 @@ const CONTENT = {
     },
     {
      "w": "run it by me",
-     "ipa": "/rʌn ɪt baɪ miː/",
+     "ipa": "/ɹʌn ɪt baɪ miː/",
      "vi": "cho tôi xem qua trước - dặn ai đó trình ý tưởng để mình góp ý",
      "col": "run it by me before Friday",
      "ex": "Please write the draft and run it by me before Friday.",
@@ -8937,7 +8937,7 @@ const CONTENT = {
     },
     {
      "w": "sooner rather than later",
-     "ipa": "/ˈsuːnə ˈrɑːðə ðən ˈleɪtə/",
+     "ipa": "/ˈsuːnə ˈɹɑːðə ðən ˈleɪtə/",
      "vi": "càng sớm càng tốt, đừng để muộn - nhấn mạnh nên làm sớm",
      "col": "better sooner rather than later",
      "ex": "We should book the hall sooner rather than later.",
@@ -8945,7 +8945,7 @@ const CONTENT = {
     },
     {
      "w": "back on track",
-     "ipa": "/bæk ɒn træk/",
+     "ipa": "/bæk ɒn tɹæk/",
      "vi": "quay lại đúng tiến độ - trở lại nhịp làm việc sau trục trặc",
      "col": "get the work back on track",
      "ex": "After the rain delay, the team worked hard to get back on track.",
@@ -8976,7 +8976,7 @@ const CONTENT = {
     },
     {
      "w": "house rules",
-     "ipa": "/haʊs ruːlz/",
+     "ipa": "/haʊs ɹuːlz/",
      "vi": "nội quy của nhà cho thuê mà người thuê phải theo",
      "col": "follow the house rules",
      "ex": "The landlord explained the house rules about guests and noise.",
@@ -9057,7 +9057,7 @@ const CONTENT = {
     },
     {
      "w": "notice period",
-     "ipa": "/ˈnəʊtɪs ˈpɪəriəd/",
+     "ipa": "/ˈnəʊtɪs ˈpɪəɹiəd/",
      "vi": "thời gian báo trước khi dọn đi theo hợp đồng",
      "col": "a notice period of 30 days",
      "ex": "The lease has a notice period of 30 days before you move out.",
@@ -9073,7 +9073,7 @@ const CONTENT = {
     },
     {
      "w": "ground floor",
-     "ipa": "/ɡraʊnd flɔː/",
+     "ipa": "/ɡɹaʊnd flɔː/",
      "vi": "tầng trệt, tầng dưới cùng của tòa nhà",
      "col": "a flat on the ground floor",
      "ex": "My grandmother prefers a flat on the ground floor because of the stairs.",
@@ -9081,7 +9081,7 @@ const CONTENT = {
     },
     {
      "w": "shared bathroom",
-     "ipa": "/ʃeəd ˈbɑːθruːm/",
+     "ipa": "/ʃeəd ˈbɑːθɹuːm/",
      "vi": "phòng tắm dùng chung với người khác",
      "col": "share a bathroom",
      "ex": "In this house, four students share a bathroom upstairs.",
@@ -9184,7 +9184,7 @@ const CONTENT = {
     },
     {
      "w": "group chat",
-     "ipa": "/ɡruːp tʃæt/",
+     "ipa": "/ɡɹuːp tʃæt/",
      "vi": "nhóm chat nhiều người",
      "col": "a family group chat",
      "ex": "Our family group chat is full of photos of the new baby.",
@@ -9232,7 +9232,7 @@ const CONTENT = {
     },
     {
      "w": "low battery",
-     "ipa": "/ləʊ ˈbætəri/",
+     "ipa": "/ləʊ ˈbætəɹi/",
      "vi": "pin yếu sắp hết",
      "col": "my phone battery is low",
      "ex": "My phone battery is low, so let us talk quickly.",
@@ -9256,7 +9256,7 @@ const CONTENT = {
     },
     {
      "w": "ringtone",
-     "ipa": "/ˈrɪŋtəʊn/",
+     "ipa": "/ˈɹɪŋtəʊn/",
      "vi": "nhạc chuông điện thoại",
      "col": "a loud ringtone",
      "ex": "His ringtone is so loud that the whole class can hear it.",
@@ -9303,7 +9303,7 @@ const CONTENT = {
     },
     {
      "w": "brunch",
-     "ipa": "/brʌntʃ/",
+     "ipa": "/bɹʌntʃ/",
      "vi": "bữa ăn gộp sáng và trưa, thường vào cuối tuần",
      "col": "have brunch with friends",
      "ex": "We had brunch with friends at a small cafe in Thao Dien.",
@@ -9327,7 +9327,7 @@ const CONTENT = {
     },
     {
      "w": "day trip",
-     "ipa": "/deɪ trɪp/",
+     "ipa": "/deɪ tɹɪp/",
      "vi": "chuyến đi chơi trong ngày rồi về",
      "col": "a day trip to Vung Tau",
      "ex": "We took a day trip to Vung Tau and came home before dark.",
@@ -9367,7 +9367,7 @@ const CONTENT = {
     },
     {
      "w": "karaoke",
-     "ipa": "/ˌkæriˈəʊki/",
+     "ipa": "/ˌkæɹiˈəʊki/",
      "vi": "hát karaoke",
      "col": "sing karaoke at home",
      "ex": "My cousins sing karaoke at home every Tet holiday.",
@@ -9375,7 +9375,7 @@ const CONTENT = {
     },
     {
      "w": "bike ride",
-     "ipa": "/baɪk raɪd/",
+     "ipa": "/baɪk ɹaɪd/",
      "vi": "buổi đạp xe đi chơi",
      "col": "go for a bike ride",
      "ex": "Let us go for a bike ride along the river early tomorrow.",
@@ -9415,7 +9415,7 @@ const CONTENT = {
     },
     {
      "w": "street food",
-     "ipa": "/striːt fuːd/",
+     "ipa": "/stɹiːt fuːd/",
      "vi": "ẩm thực đường phố, món ăn bán ở vỉa hè",
      "col": "try street food",
      "ex": "Visitors to Hanoi should try street food in the evening markets.",
@@ -9470,7 +9470,7 @@ const CONTENT = {
     },
     {
      "w": "drizzle",
-     "ipa": "/ˈdrɪzl/",
+     "ipa": "/ˈdɹɪzl/",
      "vi": "mưa phùn, mưa nhỏ lất phất",
      "col": "light drizzle all morning",
      "ex": "There was light drizzle all morning, so the roads were wet.",
@@ -9518,7 +9518,7 @@ const CONTENT = {
     },
     {
      "w": "frosty",
-     "ipa": "/ˈfrɒsti/",
+     "ipa": "/ˈfɹɒsti/",
      "vi": "lạnh có sương giá",
      "col": "a frosty night in the mountains",
      "ex": "We saw a frosty night in the mountains near Sa Pa last winter.",
@@ -9558,7 +9558,7 @@ const CONTENT = {
     },
     {
      "w": "breeze",
-     "ipa": "/briːz/",
+     "ipa": "/bɹiːz/",
      "vi": "làn gió nhẹ mát",
      "col": "a cool breeze from the sea",
      "ex": "A cool breeze from the sea made the evening pleasant.",
@@ -9590,7 +9590,7 @@ const CONTENT = {
     },
     {
      "w": "rainbow",
-     "ipa": "/ˈreɪnbəʊ/",
+     "ipa": "/ˈɹeɪnbəʊ/",
      "vi": "cầu vồng",
      "col": "a rainbow after the rain",
      "ex": "The children ran outside to see a rainbow after the rain.",
@@ -9614,7 +9614,7 @@ const CONTENT = {
     },
     {
      "w": "freezing cold",
-     "ipa": "/ˈfriːzɪŋ kəʊld/",
+     "ipa": "/ˈfɹiːzɪŋ kəʊld/",
      "vi": "lạnh buốt, rét cắt da",
      "col": "freezing cold nights in winter",
      "ex": "The village has freezing cold nights in winter, so fires burn all evening.",
@@ -9645,7 +9645,7 @@ const CONTENT = {
     },
     {
      "w": "router",
-     "ipa": "/ˈruːtə/",
+     "ipa": "/ˈɹuːtə/",
      "vi": "thiết bị phát mạng wifi trong nhà",
      "col": "restart the router",
      "ex": "If the internet is slow, restart the router and wait two minutes.",
@@ -9661,7 +9661,7 @@ const CONTENT = {
     },
     {
      "w": "screenshot",
-     "ipa": "/ˈskriːnʃɒt/",
+     "ipa": "/ˈskɹiːnʃɒt/",
      "vi": "ảnh chụp màn hình",
      "col": "take a screenshot",
      "ex": "Take a screenshot of the map so we can use it offline.",
@@ -9685,7 +9685,7 @@ const CONTENT = {
     },
     {
      "w": "cloud storage",
-     "ipa": "/klaʊd ˈstɔːrɪdʒ/",
+     "ipa": "/klaʊd ˈstɔːɹɪdʒ/",
      "vi": "kho lưu trữ trực tuyến trên mạng",
      "col": "save files in cloud storage",
      "ex": "She saves her school files in cloud storage to use at home.",
@@ -9701,7 +9701,7 @@ const CONTENT = {
     },
     {
      "w": "touchscreen",
-     "ipa": "/ˈtʌtʃskriːn/",
+     "ipa": "/ˈtʌtʃskɹiːn/",
      "vi": "màn hình cảm ứng",
      "col": "a large touchscreen",
      "ex": "The ticket machine has a large touchscreen in Vietnamese and English.",
@@ -9741,7 +9741,7 @@ const CONTENT = {
     },
     {
      "w": "streaming",
-     "ipa": "/ˈstriːmɪŋ/",
+     "ipa": "/ˈstɹiːmɪŋ/",
      "vi": "việc xem phim hoặc nghe nhạc trực tuyến",
      "col": "watch films by streaming",
      "ex": "My parents watch old films by streaming them in the evening.",
@@ -9749,7 +9749,7 @@ const CONTENT = {
     },
     {
      "w": "fingerprint",
-     "ipa": "/ˈfɪŋɡəprɪnt/",
+     "ipa": "/ˈfɪŋɡəpɹɪnt/",
      "vi": "vân tay, dấu vân tay dùng để mở khóa",
      "col": "unlock with a fingerprint",
      "ex": "You can unlock this phone with a fingerprint in one second.",
@@ -9804,7 +9804,7 @@ const CONTENT = {
     },
     {
      "w": "fire extinguisher",
-     "ipa": "/ˈfaɪər ɪkˌstɪŋɡwɪʃə/",
+     "ipa": "/ˈfaɪəɹ ɪkˌstɪŋɡwɪʃə/",
      "vi": "bình chữa cháy",
      "col": "use a fire extinguisher",
      "ex": "Every floor of the building has a fire extinguisher near the stairs.",
@@ -9852,7 +9852,7 @@ const CONTENT = {
     },
     {
      "w": "slippery",
-     "ipa": "/ˈslɪpəri/",
+     "ipa": "/ˈslɪpəɹi/",
      "vi": "trơn, dễ trượt ngã",
      "col": "a slippery floor after cleaning",
      "ex": "The floor is slippery after cleaning, so walk slowly.",
@@ -9860,7 +9860,7 @@ const CONTENT = {
     },
     {
      "w": "fire drill",
-     "ipa": "/ˈfaɪə drɪl/",
+     "ipa": "/ˈfaɪə dɹɪl/",
      "vi": "buổi diễn tập phòng cháy và thoát nạn",
      "col": "join a fire drill at school",
      "ex": "Our school holds a fire drill twice a year.",
@@ -9908,7 +9908,7 @@ const CONTENT = {
     },
     {
      "w": "sprain",
-     "ipa": "/spreɪn/",
+     "ipa": "/spɹeɪn/",
      "vi": "bong gân, trật khớp nhẹ",
      "col": "a sprain in the ankle",
      "ex": "He got a sprain in his ankle while playing football.",
@@ -9924,7 +9924,7 @@ const CONTENT = {
     },
     {
      "w": "reflective vest",
-     "ipa": "/rɪˈflektɪv vest/",
+     "ipa": "/ɹɪˈflektɪv vest/",
      "vi": "áo phản quang mặc để dễ được nhìn thấy",
      "col": "wear a reflective vest at night",
      "ex": "Road workers wear a reflective vest at night for safety.",
@@ -9955,7 +9955,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "traffic light",
-     "ipa": "/ˈtræfɪk laɪt/",
+     "ipa": "/ˈtɹæfɪk laɪt/",
      "vi": "đèn giao thông xanh đỏ",
      "col": "wait at the traffic light",
      "ex": "Wait at the traffic light until it turns green for walkers.",
@@ -9963,7 +9963,7 @@ const CONTENT = {
     },
     {
      "w": "zebra crossing",
-     "ipa": "/ˈzebrə ˈkrɒsɪŋ/",
+     "ipa": "/ˈzebɹə ˈkɹɒsɪŋ/",
      "vi": "vạch kẻ đường dành cho người đi bộ qua đường",
      "col": "use the zebra crossing",
      "ex": "Always use the zebra crossing near the school gate.",
@@ -9989,7 +9989,7 @@ const CONTENT = {
     },
     {
      "w": "ride-hailing app",
-     "ipa": "/raɪd ˈheɪlɪŋ æp/",
+     "ipa": "/ɹaɪd ˈheɪlɪŋ æp/",
      "vi": "ứng dụng gọi xe qua điện thoại",
      "col": "order a car on a ride-hailing app",
      "ex": "She ordered a car on a ride-hailing app when it started to rain.",
@@ -9997,7 +9997,7 @@ const CONTENT = {
     },
     {
      "w": "one-way street",
-     "ipa": "/wʌn weɪ striːt/",
+     "ipa": "/wʌn weɪ stɹiːt/",
      "vi": "đường một chiều",
      "col": "turn into a one-way street",
      "ex": "Be careful, this is a one-way street, so do not turn back.",
@@ -10005,7 +10005,7 @@ const CONTENT = {
     },
     {
      "w": "roundabout",
-     "ipa": "/ˈraʊndəbaʊt/",
+     "ipa": "/ˈɹaʊndəbaʊt/",
      "vi": "vòng xuyến, bùng binh giao thông",
      "col": "go around the roundabout",
      "ex": "The bus goes around the roundabout and stops near the market.",
@@ -10021,7 +10021,7 @@ const CONTENT = {
     },
     {
      "w": "footbridge",
-     "ipa": "/ˈfʊtbrɪdʒ/",
+     "ipa": "/ˈfʊtbɹɪdʒ/",
      "vi": "cầu vượt dành cho người đi bộ",
      "col": "climb the footbridge",
      "ex": "Old people find it hard to climb the footbridge with heavy bags.",
@@ -10037,7 +10037,7 @@ const CONTENT = {
     },
     {
      "w": "rush hour",
-     "ipa": "/rʌʃ ˈaʊə/",
+     "ipa": "/ɹʌʃ ˈaʊə/",
      "vi": "giờ cao điểm đông xe",
      "col": "travel outside rush hour",
      "ex": "We leave home early to travel outside rush hour.",
@@ -10045,7 +10045,7 @@ const CONTENT = {
     },
     {
      "w": "traffic jam",
-     "ipa": "/ˈtræfɪk dʒæm/",
+     "ipa": "/ˈtɹæfɪk dʒæm/",
      "vi": "tắc đường, kẹt xe",
      "col": "be stuck in a traffic jam",
      "ex": "The taxi was stuck in a traffic jam for forty minutes.",
@@ -10069,7 +10069,7 @@ const CONTENT = {
     },
     {
      "w": "main road",
-     "ipa": "/meɪn rəʊd/",
+     "ipa": "/meɪn ɹəʊd/",
      "vi": "đường chính, trục đường lớn",
      "col": "cross the main road carefully",
      "ex": "Look both ways before you cross the main road.",
@@ -10077,7 +10077,7 @@ const CONTENT = {
     },
     {
      "w": "side street",
-     "ipa": "/saɪd striːt/",
+     "ipa": "/saɪd stɹiːt/",
      "vi": "đường nhỏ, phố phụ bên cạnh đường chính",
      "col": "a quiet side street",
      "ex": "Our house is on a quiet side street near a small park.",
@@ -10085,7 +10085,7 @@ const CONTENT = {
     },
     {
      "w": "street sign",
-     "ipa": "/striːt saɪn/",
+     "ipa": "/stɹiːt saɪn/",
      "vi": "biển tên đường hoặc biển chỉ đường",
      "col": "read the street sign",
      "ex": "Read the street sign to check you are on the right road.",
@@ -10101,7 +10101,7 @@ const CONTENT = {
     },
     {
      "w": "detour",
-     "ipa": "/ˈdiːtʊə(r)/",
+     "ipa": "/ˈdiːtʊə(ɹ)/",
      "vi": "đoạn đường vòng để tránh chỗ tắc hoặc đang sửa đường",
      "col": "take a detour",
      "ex": "The bus took a detour because the main road was closed.",
@@ -10124,7 +10124,7 @@ const CONTENT = {
     },
     {
      "w": "best friend",
-     "ipa": "/best frend/",
+     "ipa": "/best fɹend/",
      "vi": "bạn thân nhất",
      "col": "my best friend since childhood",
      "ex": "Linh is my best friend, and we tell each other everything.",
@@ -10132,7 +10132,7 @@ const CONTENT = {
     },
     {
      "w": "group project",
-     "ipa": "/ɡruːp ˈprɒdʒekt/",
+     "ipa": "/ɡɹuːp ˈpɹɒdʒekt/",
      "vi": "bài tập dự án làm theo nhóm",
      "col": "finish a group project",
      "ex": "Our class finished a group project about clean water.",
@@ -10148,7 +10148,7 @@ const CONTENT = {
     },
     {
      "w": "break",
-     "ipa": "/breɪk/",
+     "ipa": "/bɹeɪk/",
      "vi": "giờ ra chơi giữa các tiết học",
      "col": "play outside during break",
      "ex": "During break, the pupils play outside under the big tree.",
@@ -10158,7 +10158,7 @@ const CONTENT = {
     },
     {
      "w": "school trip",
-     "ipa": "/skuːl trɪp/",
+     "ipa": "/skuːl tɹɪp/",
      "vi": "chuyến đi tham quan do trường tổ chức",
      "col": "go on a school trip",
      "ex": "Our class went on a school trip to a farm near the city.",
@@ -10198,7 +10198,7 @@ const CONTENT = {
     },
     {
      "w": "classroom",
-     "ipa": "/ˈklɑːsruːm/",
+     "ipa": "/ˈklɑːsɹuːm/",
      "vi": "phòng học, lớp học",
      "col": "a bright classroom",
      "ex": "Our classroom has six windows and a wall of student drawings.",
@@ -10206,7 +10206,7 @@ const CONTENT = {
     },
     {
      "w": "playground",
-     "ipa": "/ˈpleɪɡraʊnd/",
+     "ipa": "/ˈpleɪɡɹaʊnd/",
      "vi": "sân chơi trong trường",
      "col": "play in the playground",
      "ex": "The younger children play in the playground after lunch.",
@@ -10214,7 +10214,7 @@ const CONTENT = {
     },
     {
      "w": "principal",
-     "ipa": "/ˈprɪnsəpl/",
+     "ipa": "/ˈpɹɪnsəpl/",
      "vi": "hiệu trưởng của trường",
      "col": "meet the principal",
      "ex": "The new principal spoke to all students on Monday morning.",
@@ -10230,7 +10230,7 @@ const CONTENT = {
     },
     {
      "w": "class monitor",
-     "ipa": "/klɑːs ˈmɒnɪtə(r)/",
+     "ipa": "/klɑːs ˈmɒnɪtə(ɹ)/",
      "vi": "lớp trưởng, bạn học sinh giúp cô giáo quản lớp",
      "col": "our class monitor",
      "ex": "Our class monitor reminds everyone about the school trip on Friday.",
@@ -10254,7 +10254,7 @@ const CONTENT = {
     },
     {
      "w": "pen friend",
-     "ipa": "/pen frend/",
+     "ipa": "/pen fɹend/",
      "vi": "bạn qua thư, bạn thư từ ở xa",
      "col": "write to a pen friend",
      "ex": "She writes to a pen friend in Japan about school life.",
@@ -10277,7 +10277,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "family reunion",
-     "ipa": "/ˈfæməli riːˈjuːniən/",
+     "ipa": "/ˈfæməli ɹiːˈjuːniən/",
      "vi": "buổi họp mặt đoàn tụ gia đình",
      "col": "a big family reunion",
      "ex": "Our family reunion in the village brought together forty relatives.",
@@ -10285,7 +10285,7 @@ const CONTENT = {
     },
     {
      "w": "wedding anniversary",
-     "ipa": "/ˈwedɪŋ ˌænɪˈvɜːsəri/",
+     "ipa": "/ˈwedɪŋ ˌænɪˈvɜːsəɹi/",
      "vi": "kỷ niệm ngày cưới",
      "col": "celebrate a wedding anniversary",
      "ex": "My parents celebrated their thirtieth wedding anniversary with a small dinner.",
@@ -10365,7 +10365,7 @@ const CONTENT = {
     },
     {
      "w": "wrap a gift",
-     "ipa": "/ræp ə ɡɪft/",
+     "ipa": "/ɹæp ə ɡɪft/",
      "vi": "gói một món quà",
      "col": "wrap a gift in red paper",
      "ex": "She wrapped a gift in red paper for her mother's birthday.",
@@ -10397,7 +10397,7 @@ const CONTENT = {
     },
     {
      "w": "dragon dance",
-     "ipa": "/ˈdræɡən dɑːns/",
+     "ipa": "/ˈdɹæɡən dɑːns/",
      "vi": "múa rồng trong lễ hội",
      "col": "watch a dragon dance",
      "ex": "Thousands of people watched a dragon dance in the main square.",
@@ -10421,7 +10421,7 @@ const CONTENT = {
     },
     {
      "w": "five-fruit tray",
-     "ipa": "/faɪv fruːt treɪ/",
+     "ipa": "/faɪv fɹuːt tɹeɪ/",
      "vi": "mâm ngũ quả ngày Tết",
      "col": "prepare a five-fruit tray",
      "ex": "Every Tet, my mother prepares a five-fruit tray for the altar table.",
@@ -10429,7 +10429,7 @@ const CONTENT = {
     },
     {
      "w": "year-end party",
-     "ipa": "/jɪər end ˈpɑːti/",
+     "ipa": "/jɪəɹ end ˈpɑːti/",
      "vi": "tiệc tất niên cuối năm",
      "col": "a company year-end party",
      "ex": "The company year-end party had music, games, and lucky draws.",
@@ -10468,7 +10468,7 @@ const CONTENT = {
     },
     {
      "w": "promo code",
-     "ipa": "/ˈprəʊməʊ kəʊd/",
+     "ipa": "/ˈpɹəʊməʊ kəʊd/",
      "vi": "mã khuyến mãi để được giảm giá",
      "col": "enter a promo code",
      "ex": "Enter the promo code before you pay to save twenty thousand dong.",
@@ -10476,7 +10476,7 @@ const CONTENT = {
     },
     {
      "w": "free shipping",
-     "ipa": "/friː ˈʃɪpɪŋ/",
+     "ipa": "/fɹiː ˈʃɪpɪŋ/",
      "vi": "miễn phí vận chuyển, giao hàng không mất phí",
      "col": "offer free shipping",
      "ex": "This shop offers free shipping for orders over three hundred thousand dong.",
@@ -10484,7 +10484,7 @@ const CONTENT = {
     },
     {
      "w": "delivery fee",
-     "ipa": "/dɪˈlɪvəri fiː/",
+     "ipa": "/dɪˈlɪvəɹi fiː/",
      "vi": "phí giao hàng",
      "col": "pay a small delivery fee",
      "ex": "We paid a small delivery fee because our house is far from the city.",
@@ -10492,7 +10492,7 @@ const CONTENT = {
     },
     {
      "w": "track my order",
-     "ipa": "/træk maɪ ˈɔːdə/",
+     "ipa": "/tɹæk maɪ ˈɔːdə/",
      "vi": "theo dõi hành trình đơn hàng",
      "col": "track my order on the app",
      "ex": "I can track my order on the app and see the driver on the map.",
@@ -10500,7 +10500,7 @@ const CONTENT = {
     },
     {
      "w": "return policy",
-     "ipa": "/rɪˈtɜːn ˈpɒləsi/",
+     "ipa": "/ɹɪˈtɜːn ˈpɒləsi/",
      "vi": "chính sách đổi trả hàng",
      "col": "read the return policy",
      "ex": "Read the return policy before you buy shoes online.",
@@ -10508,7 +10508,7 @@ const CONTENT = {
     },
     {
      "w": "money-back guarantee",
-     "ipa": "/ˈmʌni bæk ˌɡærənˈtiː/",
+     "ipa": "/ˈmʌni bæk ˌɡæɹənˈtiː/",
      "vi": "cam kết hoàn tiền nếu khách không hài lòng",
      "col": "a 30-day money-back guarantee",
      "ex": "The online store offers a 30-day money-back guarantee on all headphones.",
@@ -10540,7 +10540,7 @@ const CONTENT = {
     },
     {
      "w": "product review",
-     "ipa": "/ˈprɒdʌkt rɪˈvjuː/",
+     "ipa": "/ˈpɹɒdʌkt ɹɪˈvjuː/",
      "vi": "bài đánh giá sản phẩm của người mua trước",
      "col": "read a product review",
      "ex": "Read a product review with photos before you trust a new seller.",
@@ -10548,7 +10548,7 @@ const CONTENT = {
     },
     {
      "w": "star rating",
-     "ipa": "/stɑː ˈreɪtɪŋ/",
+     "ipa": "/stɑː ˈɹeɪtɪŋ/",
      "vi": "điểm đánh giá theo số sao",
      "col": "a high star rating",
      "ex": "A high star rating does not always mean the product is good.",
@@ -10572,7 +10572,7 @@ const CONTENT = {
     },
     {
      "w": "cash on delivery",
-     "ipa": "/kæʃ ɒn dɪˈlɪvəri/",
+     "ipa": "/kæʃ ɒn dɪˈlɪvəɹi/",
      "vi": "thanh toán tiền mặt khi nhận hàng",
      "col": "pay cash on delivery",
      "ex": "Many older buyers prefer to pay cash on delivery.",
@@ -10580,7 +10580,7 @@ const CONTENT = {
     },
     {
      "w": "estimated delivery",
-     "ipa": "/ˈestɪmeɪtɪd dɪˈlɪvəri/",
+     "ipa": "/ˈestɪmeɪtɪd dɪˈlɪvəɹi/",
      "vi": "thời gian giao hàng dự kiến",
      "col": "estimated delivery in three days",
      "ex": "The estimated delivery is three days, just in time for the party.",
@@ -10635,7 +10635,7 @@ const CONTENT = {
     },
     {
      "w": "do the laundry",
-     "ipa": "/duː ðə ˈlɔːndri/",
+     "ipa": "/duː ðə ˈlɔːndɹi/",
      "vi": "giặt quần áo",
      "col": "do the laundry twice a week",
      "ex": "We do the laundry twice a week and dry it in the sun.",
@@ -10660,7 +10660,7 @@ const CONTENT = {
     },
     {
      "w": "take out the rubbish",
-     "ipa": "/teɪk aʊt ðə ˈrʌbɪʃ/",
+     "ipa": "/teɪk aʊt ðə ˈɹʌbɪʃ/",
      "vi": "mang rác ra ngoài đổ",
      "col": "take out the rubbish every evening",
      "ex": "My brother takes out the rubbish every evening at seven.",
@@ -10684,7 +10684,7 @@ const CONTENT = {
     },
     {
      "w": "broom",
-     "ipa": "/bruːm/",
+     "ipa": "/bɹuːm/",
      "vi": "cái chổi quét nhà",
      "col": "a broom behind the door",
      "ex": "Keep a broom behind the door for quick cleaning.",
@@ -10716,7 +10716,7 @@ const CONTENT = {
     },
     {
      "w": "air the room",
-     "ipa": "/eə ðə ruːm/",
+     "ipa": "/eə ðə ɹuːm/",
      "vi": "mở cửa để phòng thoáng khí",
      "col": "air the room in the morning",
      "ex": "Open the windows and air the room in the morning.",
@@ -10811,7 +10811,7 @@ const CONTENT = {
     },
     {
      "w": "presenter",
-     "ipa": "/prɪˈzentə/",
+     "ipa": "/pɹɪˈzentə/",
      "vi": "người trình bày, người thuyết trình",
      "col": "the first presenter",
      "ex": "The first presenter spoke clearly and answered every question.",
@@ -10827,7 +10827,7 @@ const CONTENT = {
     },
     {
      "w": "projector",
-     "ipa": "/prəˈdʒektə/",
+     "ipa": "/pɹəˈdʒektə/",
      "vi": "máy chiếu hình ảnh lên màn hình",
      "col": "turn on the projector",
      "ex": "Turn on the projector five minutes before the class starts.",
@@ -10835,7 +10835,7 @@ const CONTENT = {
     },
     {
      "w": "microphone",
-     "ipa": "/ˈmaɪkrəfəʊn/",
+     "ipa": "/ˈmaɪkɹəfəʊn/",
      "vi": "mic, thiết bị thu tiếng nói",
      "col": "speak into the microphone",
      "ex": "Speak into the microphone so the back row can hear you.",
@@ -10907,7 +10907,7 @@ const CONTENT = {
     },
     {
      "w": "rehearse",
-     "ipa": "/rɪˈhɜːs/",
+     "ipa": "/ɹɪˈhɜːs/",
      "vi": "tập dượt trước khi trình bày thật",
      "col": "rehearse the talk twice",
      "ex": "Rehearse the talk twice at home to feel calm tomorrow.",
@@ -10931,7 +10931,7 @@ const CONTENT = {
     },
     {
      "w": "opening remarks",
-     "ipa": "/ˈəʊpnɪŋ rɪˈmɑːks/",
+     "ipa": "/ˈəʊpnɪŋ ɹɪˈmɑːks/",
      "vi": "lời mở đầu ngắn trước buổi họp hoặc sự kiện",
      "col": "make brief opening remarks",
      "ex": "The head teacher made brief opening remarks and welcomed the parents.",
@@ -10946,7 +10946,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "solo travel",
-     "ipa": "/ˈsəʊləʊ ˈtrævl/",
+     "ipa": "/ˈsəʊləʊ ˈtɹævl/",
      "vi": "du lịch một mình tự khám phá",
      "col": "try solo travel",
      "ex": "At twenty-five, she tried solo travel for the first time in Hue.",
@@ -10954,7 +10954,7 @@ const CONTENT = {
     },
     {
      "w": "road trip",
-     "ipa": "/rəʊd trɪp/",
+     "ipa": "/ɹəʊd tɹɪp/",
      "vi": "chuyến đi đường dài bằng xe qua nhiều nơi",
      "col": "a road trip along the coast",
      "ex": "Our road trip along the coast took us through five fishing villages.",
@@ -10970,7 +10970,7 @@ const CONTENT = {
     },
     {
      "w": "breathtaking view",
-     "ipa": "/ˈbreθteɪkɪŋ vjuː/",
+     "ipa": "/ˈbɹeθteɪkɪŋ vjuː/",
      "vi": "cảnh đẹp đến nghẹt thở, rất ấn tượng",
      "col": "a breathtaking view from the top",
      "ex": "From the top of the hill, we had a breathtaking view of the bay.",
@@ -10986,7 +10986,7 @@ const CONTENT = {
     },
     {
      "w": "sunrise hike",
-     "ipa": "/ˈsʌnraɪz haɪk/",
+     "ipa": "/ˈsʌnɹaɪz haɪk/",
      "vi": "buổi leo núi hoặc đi bộ ngắm bình minh",
      "col": "a sunrise hike to the peak",
      "ex": "The sunrise hike to the peak started at four in the morning.",
@@ -11010,7 +11010,7 @@ const CONTENT = {
     },
     {
      "w": "travel diary",
-     "ipa": "/ˈtrævl ˈdaɪəri/",
+     "ipa": "/ˈtɹævl ˈdaɪəɹi/",
      "vi": "nhật ký du lịch ghi lại chuyến đi",
      "col": "keep a travel diary",
      "ex": "She keeps a travel diary with tickets and small drawings.",
@@ -11018,7 +11018,7 @@ const CONTENT = {
     },
     {
      "w": "travel mate",
-     "ipa": "/ˈtrævl meɪt/",
+     "ipa": "/ˈtɹævl meɪt/",
      "vi": "bạn đồng hành cùng đi du lịch",
      "col": "find a travel mate",
      "ex": "A good travel mate shares food, photos, and long bus rides.",
@@ -11026,7 +11026,7 @@ const CONTENT = {
     },
     {
      "w": "language barrier",
-     "ipa": "/ˈlæŋɡwɪdʒ ˈbæriə/",
+     "ipa": "/ˈlæŋɡwɪdʒ ˈbæɹiə/",
      "vi": "rào cản ngôn ngữ khi giao tiếp với người nước ngoài",
      "col": "break the language barrier",
      "ex": "Smiles and simple drawings helped us break the language barrier.",
@@ -11042,7 +11042,7 @@ const CONTENT = {
     },
     {
      "w": "off the beaten track",
-     "ipa": "/ɒf ðə ˈbiːtn træk/",
+     "ipa": "/ɒf ðə ˈbiːtn tɹæk/",
      "vi": "xa đường mòn quen thuộc, nơi ít khách du lịch đến",
      "col": "a village off the beaten track",
      "ex": "We cycled to a village off the beaten track and met kind farmers.",
@@ -11058,7 +11058,7 @@ const CONTENT = {
     },
     {
      "w": "travel light",
-     "ipa": "/ˈtrævl laɪt/",
+     "ipa": "/ˈtɹævl laɪt/",
      "vi": "đi du lịch gọn nhẹ, mang ít hành lý",
      "col": "learn to travel light",
      "ex": "Travel light and you can walk from the station to your room.",
@@ -11121,7 +11121,7 @@ const CONTENT = {
     },
     {
      "w": "public library",
-     "ipa": "/ˈpʌblɪk ˈlaɪbrəri/",
+     "ipa": "/ˈpʌblɪk ˈlaɪbɹəɹi/",
      "vi": "thư viện công cộng mở cho mọi người",
      "col": "borrow books from a public library",
      "ex": "Children can borrow books free from a public library.",
@@ -11145,7 +11145,7 @@ const CONTENT = {
     },
     {
      "w": "rubbish collection",
-     "ipa": "/ˈrʌbɪʃ kəˈlekʃn/",
+     "ipa": "/ˈɹʌbɪʃ kəˈlekʃn/",
      "vi": "việc thu gom rác theo lịch của khu vực",
      "col": "rubbish collection on Tuesdays",
      "ex": "Rubbish collection in our street happens on Tuesdays and Fridays.",
@@ -11169,7 +11169,7 @@ const CONTENT = {
     },
     {
      "w": "street lighting",
-     "ipa": "/striːt ˈlaɪtɪŋ/",
+     "ipa": "/stɹiːt ˈlaɪtɪŋ/",
      "vi": "hệ thống đèn đường chiếu sáng ban đêm",
      "col": "improve street lighting",
      "ex": "Better street lighting makes the walk home safer at night.",
@@ -11265,7 +11265,7 @@ const CONTENT = {
     },
     {
      "w": "library card",
-     "ipa": "/ˈlaɪbrəri kɑːd/",
+     "ipa": "/ˈlaɪbɹəɹi kɑːd/",
      "vi": "thẻ thư viện để mượn sách",
      "col": "renew a library card",
      "ex": "I renewed my library card online in two minutes.",
@@ -11328,7 +11328,7 @@ const CONTENT = {
     },
     {
      "w": "laundry",
-     "ipa": "/ˈlɔːndri/",
+     "ipa": "/ˈlɔːndɹi/",
      "vi": "quần áo cần giặt, việc giặt giũ",
      "col": "do the laundry",
      "ex": "I do the laundry twice a week.",
@@ -11336,7 +11336,7 @@ const CONTENT = {
     },
     {
      "w": "rubbish",
-     "ipa": "/ˈrʌbɪʃ/",
+     "ipa": "/ˈɹʌbɪʃ/",
      "vi": "rác",
      "col": "take out the rubbish",
      "ex": "Dad takes out the rubbish every night.",
@@ -11352,7 +11352,7 @@ const CONTENT = {
     },
     {
      "w": "drive",
-     "ipa": "/draɪv/",
+     "ipa": "/dɹaɪv/",
      "vi": "lái xe",
      "col": "drive a car",
      "ex": "My father can drive a car very well.",
@@ -11368,7 +11368,7 @@ const CONTENT = {
     },
     {
      "w": "ride",
-     "ipa": "/raɪd/",
+     "ipa": "/ɹaɪd/",
      "vi": "đi, cưỡi (xe đạp, xe máy, ngựa)",
      "col": "ride a bike",
      "ex": "I ride my bike to school.",
@@ -11376,7 +11376,7 @@ const CONTENT = {
     },
     {
      "w": "draw",
-     "ipa": "/drɔː/",
+     "ipa": "/dɹɔː/",
      "vi": "vẽ",
      "col": "draw a picture",
      "ex": "The child can draw a nice picture.",
@@ -11416,7 +11416,7 @@ const CONTENT = {
     },
     {
      "w": "carry",
-     "ipa": "/ˈkæri/",
+     "ipa": "/ˈkæɹi/",
      "vi": "mang, vác, xách",
      "col": "carry a bag",
      "ex": "He carries a heavy bag to the market.",
@@ -11591,7 +11591,7 @@ const CONTENT = {
     },
     {
      "w": "trip",
-     "ipa": "/trɪp/",
+     "ipa": "/tɹɪp/",
      "vi": "chuyến đi ngắn",
      "col": "a school trip",
      "ex": "Our class went on a trip to the zoo.",
@@ -11630,7 +11630,7 @@ const CONTENT = {
     },
     {
      "w": "strong",
-     "ipa": "/strɒŋ/",
+     "ipa": "/stɹɒŋ/",
      "vi": "khỏe, mạnh",
      "col": "strong arms",
      "ex": "The farmer has strong arms.",
@@ -11654,7 +11654,7 @@ const CONTENT = {
     },
     {
      "w": "friendly",
-     "ipa": "/ˈfrendli/",
+     "ipa": "/ˈfɹendli/",
      "vi": "thân thiện",
      "col": "a friendly smile",
      "ex": "The shopkeeper has a friendly smile.",
@@ -11702,7 +11702,7 @@ const CONTENT = {
     },
     {
      "w": "round",
-     "ipa": "/raʊnd/",
+     "ipa": "/ɹaʊnd/",
      "vi": "tròn",
      "col": "a round table",
      "ex": "We sat around a round table.",
@@ -11726,7 +11726,7 @@ const CONTENT = {
     },
     {
      "w": "bright",
-     "ipa": "/braɪt/",
+     "ipa": "/bɹaɪt/",
      "vi": "sáng, rực rỡ",
      "col": "bright colours",
      "ex": "She wears bright colours.",
@@ -11797,7 +11797,7 @@ const CONTENT = {
     },
         {
      "w": "river",
-     "ipa": "/ˈrɪvə/",
+     "ipa": "/ˈɹɪvə/",
      "vi": "sông",
      "col": "cross the river",
      "ex": "A small boat crossed the river.",
@@ -11805,7 +11805,7 @@ const CONTENT = {
     },
     {
      "w": "bridge",
-     "ipa": "/brɪdʒ/",
+     "ipa": "/bɹɪdʒ/",
      "vi": "cầu (bắc qua sông)",
      "col": "walk across the bridge",
      "ex": "We walked across the bridge at sunset.",
@@ -11813,7 +11813,7 @@ const CONTENT = {
     },
         {
      "w": "crossroads",
-     "ipa": "/ˈkrɒsrəʊdz/",
+     "ipa": "/ˈkɹɒsɹəʊdz/",
      "vi": "ngã tư",
      "col": "at the crossroads",
      "ex": "Turn left at the crossroads.",
@@ -11821,7 +11821,7 @@ const CONTENT = {
     },
     {
      "w": "straight",
-     "ipa": "/streɪt/",
+     "ipa": "/stɹeɪt/",
      "vi": "thẳng (go straight là đi thẳng)",
      "col": "go straight on",
      "ex": "Go straight on for two hundred metres.",
@@ -11837,7 +11837,7 @@ const CONTENT = {
     },
     {
      "w": "arrive",
-     "ipa": "/əˈraɪv/",
+     "ipa": "/əˈɹaɪv/",
      "vi": "đến nơi",
      "col": "arrive at the station",
      "ex": "We arrived at the station at noon.",
@@ -11932,7 +11932,7 @@ const CONTENT = {
     },
     {
      "w": "promise",
-     "ipa": "/ˈprɒmɪs/",
+     "ipa": "/ˈpɹɒmɪs/",
      "vi": "hứa",
      "col": "promise to help",
      "ex": "He promised to help me with maths.",
@@ -11940,7 +11940,7 @@ const CONTENT = {
     },
     {
      "w": "ready",
-     "ipa": "/ˈredi/",
+     "ipa": "/ˈɹedi/",
      "vi": "sẵn sàng",
      "col": "get ready",
      "ex": "Get ready, the bus is coming.",
@@ -11948,7 +11948,7 @@ const CONTENT = {
     },
         {
      "w": "free",
-     "ipa": "/friː/",
+     "ipa": "/fɹiː/",
      "vi": "rảnh; miễn phí",
      "col": "free time",
      "ex": "Are you free this evening?",
@@ -11956,7 +11956,7 @@ const CONTENT = {
     },
             {
      "w": "rain",
-     "ipa": "/reɪn/",
+     "ipa": "/ɹeɪn/",
      "vi": "mưa; cơn mưa",
      "col": "heavy rain",
      "ex": "I think it is going to rain.",
@@ -12004,7 +12004,7 @@ const CONTENT = {
     },
         {
      "w": "project",
-     "ipa": "/ˈprɒdʒekt/",
+     "ipa": "/ˈpɹɒdʒekt/",
      "vi": "dự án, bài tập lớn",
      "col": "a group project",
      "ex": "We have worked on this project for two weeks.",
@@ -12012,7 +12012,7 @@ const CONTENT = {
     },
     {
      "w": "result",
-     "ipa": "/rɪˈzʌlt/",
+     "ipa": "/ɹɪˈzʌlt/",
      "vi": "kết quả",
      "col": "exam results",
      "ex": "She was happy with her exam results.",
@@ -12020,7 +12020,7 @@ const CONTENT = {
     },
     {
      "w": "improve",
-     "ipa": "/ɪmˈpruːv/",
+     "ipa": "/ɪmˈpɹuːv/",
      "vi": "cải thiện, tiến bộ",
      "col": "improve your English",
      "ex": "If you read every day, your English will improve.",
@@ -12085,7 +12085,7 @@ const CONTENT = {
     },
         {
      "w": "retire",
-     "ipa": "/rɪˈtaɪə/",
+     "ipa": "/ɹɪˈtaɪə/",
      "vi": "nghỉ hưu",
      "col": "retire at sixty",
      "ex": "My grandfather retired at sixty.",
@@ -12181,7 +12181,7 @@ const CONTENT = {
     },
     {
      "w": "brain",
-     "ipa": "/breɪn/",
+     "ipa": "/bɹeɪn/",
      "vi": "não, bộ não",
      "col": "good for the brain",
      "ex": "Reading is good for the brain.",
@@ -12189,7 +12189,7 @@ const CONTENT = {
     },
     {
      "w": "fresh",
-     "ipa": "/freʃ/",
+     "ipa": "/fɹeʃ/",
      "vi": "tươi, trong lành",
      "col": "fresh air",
      "ex": "Open the window and let in some fresh air.",
@@ -12204,7 +12204,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "forest",
-     "ipa": "/ˈfɒrɪst/",
+     "ipa": "/ˈfɒɹɪst/",
      "vi": "rừng",
      "col": "a thick forest",
      "ex": "Many wild animals live in this forest.",
@@ -12276,7 +12276,7 @@ const CONTENT = {
     },
                 {
      "w": "protect",
-     "ipa": "/prəˈtekt/",
+     "ipa": "/pɹəˈtekt/",
      "vi": "bảo vệ",
      "col": "protect nature",
      "ex": "We must protect nature for our children.",
@@ -12299,7 +12299,7 @@ const CONTENT = {
    "cards": [
                             {
      "w": "relaxed",
-     "ipa": "/rɪˈlækst/",
+     "ipa": "/ɹɪˈlækst/",
      "vi": "thư giãn, thoải mái",
      "col": "feel relaxed",
      "ex": "After the holiday, she felt relaxed and happy.",
@@ -12307,7 +12307,7 @@ const CONTENT = {
     },
     {
      "w": "angry",
-     "ipa": "/ˈæŋɡri/",
+     "ipa": "/ˈæŋɡɹi/",
      "vi": "tức giận",
      "col": "angry with someone",
      "ex": "He was angry with his brother for breaking his phone.",
@@ -12315,7 +12315,7 @@ const CONTENT = {
     },
     {
      "w": "afraid",
-     "ipa": "/əˈfreɪd/",
+     "ipa": "/əˈfɹeɪd/",
      "vi": "sợ",
      "col": "afraid of dogs",
      "ex": "My little sister is afraid of dogs.",
@@ -12341,7 +12341,7 @@ const CONTENT = {
     },
     {
      "w": "agree",
-     "ipa": "/əˈɡriː/",
+     "ipa": "/əˈɡɹiː/",
      "vi": "đồng ý",
      "col": "agree with you",
      "ex": "I agree with you about this plan.",
@@ -12349,7 +12349,7 @@ const CONTENT = {
     },
     {
      "w": "disagree",
-     "ipa": "/ˌdɪsəˈɡriː/",
+     "ipa": "/ˌdɪsəˈɡɹiː/",
      "vi": "không đồng ý",
      "col": "disagree about money",
      "ex": "They often disagree about money.",
@@ -12373,7 +12373,7 @@ const CONTENT = {
     },
     {
      "w": "prefer",
-     "ipa": "/prɪˈfɜː/",
+     "ipa": "/pɹɪˈfɜː/",
      "vi": "thích hơn",
      "col": "prefer tea to coffee",
      "ex": "I prefer the countryside to the city.",
@@ -12381,7 +12381,7 @@ const CONTENT = {
     },
     {
      "w": "reason",
-     "ipa": "/ˈriːzən/",
+     "ipa": "/ˈɹiːzən/",
      "vi": "lý do",
      "col": "the reason for",
      "ex": "The main reason for his success is hard work.",
@@ -12429,7 +12429,7 @@ const CONTENT = {
     },
     {
      "w": "algorithm",
-     "ipa": "/ˈælɡərɪðəm/",
+     "ipa": "/ˈælɡəɹɪðəm/",
      "vi": "thuật toán",
      "col": "a search algorithm",
      "ex": "The algorithm decides which posts users see first.",
@@ -12437,7 +12437,7 @@ const CONTENT = {
     },
     {
      "w": "breakthrough",
-     "ipa": "/ˈbreɪkθruː/",
+     "ipa": "/ˈbɹeɪkθɹuː/",
      "vi": "bước đột phá",
      "col": "a major breakthrough",
      "ex": "Scientists have made a major breakthrough in cancer research.",
@@ -12453,7 +12453,7 @@ const CONTENT = {
     },
     {
      "w": "streamline",
-     "ipa": "/ˈstriːmlaɪn/",
+     "ipa": "/ˈstɹiːmlaɪn/",
      "vi": "tinh gọn, hợp lý hóa (quy trình)",
      "col": "streamline the process",
      "ex": "The company streamlined the process to save time and money.",
@@ -12461,7 +12461,7 @@ const CONTENT = {
     },
     {
      "w": "encryption",
-     "ipa": "/ɪnˈkrɪpʃn/",
+     "ipa": "/ɪnˈkɹɪpʃn/",
      "vi": "sự mã hóa",
      "col": "data encryption",
      "ex": "Encryption protects personal messages from hackers.",
@@ -12469,7 +12469,7 @@ const CONTENT = {
     },
     {
      "w": "cybercrime",
-     "ipa": "/ˈsaɪbəkraɪm/",
+     "ipa": "/ˈsaɪbəkɹaɪm/",
      "vi": "tội phạm mạng",
      "col": "commit cybercrime",
      "ex": "Cybercrime costs the world economy billions of dollars every year.",
@@ -12477,7 +12477,7 @@ const CONTENT = {
     },
     {
      "w": "sensor",
-     "ipa": "/ˈsensə(r)/",
+     "ipa": "/ˈsensə(ɹ)/",
      "vi": "cảm biến",
      "col": "a temperature sensor",
      "ex": "The sensor turns the lights on when someone enters the room.",
@@ -12485,7 +12485,7 @@ const CONTENT = {
     },
     {
      "w": "robotics",
-     "ipa": "/rəʊˈbɒtɪks/",
+     "ipa": "/ɹəʊˈbɒtɪks/",
      "vi": "ngành robot học",
      "col": "industrial robotics",
      "ex": "Robotics is changing the way cars are manufactured.",
@@ -12525,7 +12525,7 @@ const CONTENT = {
     },
     {
      "w": "upgrade",
-     "ipa": "/ʌpˈɡreɪd/",
+     "ipa": "/ʌpˈɡɹeɪd/",
      "vi": "nâng cấp",
      "col": "upgrade the software",
      "ex": "You should upgrade the software to fix security problems.",
@@ -12533,7 +12533,7 @@ const CONTENT = {
     },
     {
      "w": "privacy",
-     "ipa": "/ˈprɪvəsi/",
+     "ipa": "/ˈpɹɪvəsi/",
      "vi": "quyền riêng tư, sự riêng tư",
      "col": "respect privacy",
      "ex": "Social media users are increasingly worried about privacy.",
@@ -12549,7 +12549,7 @@ const CONTENT = {
     },
     {
      "w": "interactive",
-     "ipa": "/ˌɪntəˈræktɪv/",
+     "ipa": "/ˌɪntəˈɹæktɪv/",
      "vi": "có tính tương tác",
      "col": "interactive lessons",
      "ex": "Interactive lessons help students remember new words better.",
@@ -12565,7 +12565,7 @@ const CONTENT = {
     },
     {
      "w": "drone",
-     "ipa": "/drəʊn/",
+     "ipa": "/dɹəʊn/",
      "vi": "thiết bị bay không người lái",
      "col": "a delivery drone",
      "ex": "Drones are now used to deliver medicine to remote areas.",
@@ -12580,7 +12580,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "postgraduate",
-     "ipa": "/ˌpəʊstˈɡrædʒuət/",
+     "ipa": "/ˌpəʊstˈɡɹædʒuət/",
      "vi": "sau đại học; học viên sau đại học",
      "col": "a postgraduate course",
      "ex": "She is doing a postgraduate course in public health.",
@@ -12604,7 +12604,7 @@ const CONTENT = {
     },
     {
      "w": "seminar",
-     "ipa": "/ˈsemɪnɑː(r)/",
+     "ipa": "/ˈsemɪnɑː(ɹ)/",
      "vi": "buổi hội thảo chuyên đề, thảo luận nhóm nhỏ",
      "col": "attend a seminar",
      "ex": "Students attend a weekly seminar to discuss research papers.",
@@ -12620,7 +12620,7 @@ const CONTENT = {
     },
     {
      "w": "accreditation",
-     "ipa": "/əˌkredɪˈteɪʃn/",
+     "ipa": "/əˌkɹedɪˈteɪʃn/",
      "vi": "sự kiểm định, công nhận chất lượng",
      "col": "official accreditation",
      "ex": "The programme received official accreditation last year.",
@@ -12636,7 +12636,7 @@ const CONTENT = {
     },
     {
      "w": "plagiarism",
-     "ipa": "/ˈpleɪdʒərɪzəm/",
+     "ipa": "/ˈpleɪdʒəɹɪzəm/",
      "vi": "đạo văn",
      "col": "commit plagiarism",
      "ex": "Students who commit plagiarism may fail the course.",
@@ -12677,7 +12677,7 @@ const CONTENT = {
     },
     {
      "w": "interdisciplinary",
-     "ipa": "/ˌɪntəˈdɪsəplɪnəri/",
+     "ipa": "/ˌɪntəˈdɪsəplɪnəɹi/",
      "vi": "liên ngành",
      "col": "an interdisciplinary approach",
      "ex": "Climate change requires an interdisciplinary approach.",
@@ -12693,7 +12693,7 @@ const CONTENT = {
     },
     {
      "w": "enrol",
-     "ipa": "/ɪnˈrəʊl/",
+     "ipa": "/ɪnˈɹəʊl/",
      "vi": "ghi danh, đăng ký học",
      "col": "enrol on a course",
      "ex": "More than 500 students enrol on this course every year.",
@@ -12709,7 +12709,7 @@ const CONTENT = {
     },
     {
      "w": "peer review",
-     "ipa": "/pɪə rɪˈvjuː/",
+     "ipa": "/pɪə ɹɪˈvjuː/",
      "vi": "bình duyệt đồng cấp",
      "col": "peer-reviewed research",
      "ex": "The journal only publishes peer-reviewed research.",
@@ -12748,7 +12748,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "broadcast",
-     "ipa": "/ˈbrɔːdkɑːst/",
+     "ipa": "/ˈbɹɔːdkɑːst/",
      "vi": "phát sóng; chương trình phát sóng",
      "col": "a live broadcast",
      "ex": "The match was shown in a live broadcast around the world.",
@@ -12780,7 +12780,7 @@ const CONTENT = {
     },
     {
      "w": "propaganda",
-     "ipa": "/ˌprɒpəˈɡændə/",
+     "ipa": "/ˌpɹɒpəˈɡændə/",
      "vi": "tuyên truyền",
      "col": "political propaganda",
      "ex": "The channel was accused of spreading propaganda.",
@@ -12788,7 +12788,7 @@ const CONTENT = {
     },
     {
      "w": "viral",
-     "ipa": "/ˈvaɪrəl/",
+     "ipa": "/ˈvaɪɹəl/",
      "vi": "lan truyền nhanh trên mạng",
      "col": "go viral",
      "ex": "The video went viral within a few hours.",
@@ -12796,7 +12796,7 @@ const CONTENT = {
     },
     {
      "w": "influencer",
-     "ipa": "/ˈɪnfluənsə(r)/",
+     "ipa": "/ˈɪnfluənsə(ɹ)/",
      "vi": "người có ảnh hưởng trên mạng",
      "col": "a social media influencer",
      "ex": "Brands pay influencers to promote their products online.",
@@ -12812,7 +12812,7 @@ const CONTENT = {
     },
     {
      "w": "stereotype",
-     "ipa": "/ˈsteriətaɪp/",
+     "ipa": "/ˈsteɹiətaɪp/",
      "vi": "khuôn mẫu, định kiến rập khuôn",
      "col": "challenge stereotypes",
      "ex": "Films can help challenge stereotypes about old people.",
@@ -12820,7 +12820,7 @@ const CONTENT = {
     },
     {
      "w": "coverage",
-     "ipa": "/ˈkʌvərɪdʒ/",
+     "ipa": "/ˈkʌvəɹɪdʒ/",
      "vi": "sự đưa tin",
      "col": "media coverage",
      "ex": "The election received extensive media coverage.",
@@ -12828,7 +12828,7 @@ const CONTENT = {
     },
     {
      "w": "editorial",
-     "ipa": "/ˌedɪˈtɔːriəl/",
+     "ipa": "/ˌedɪˈtɔːɹiəl/",
      "vi": "bài xã luận",
      "col": "a newspaper editorial",
      "ex": "The editorial criticised the government's new policy.",
@@ -12836,7 +12836,7 @@ const CONTENT = {
     },
     {
      "w": "controversial",
-     "ipa": "/ˌkɒntrəˈvɜːʃl/",
+     "ipa": "/ˌkɒntɹəˈvɜːʃl/",
      "vi": "gây tranh cãi",
      "col": "a controversial decision",
      "ex": "The new law proved highly controversial.",
@@ -12860,7 +12860,7 @@ const CONTENT = {
     },
     {
      "w": "representation",
-     "ipa": "/ˌreprɪzenˈteɪʃn/",
+     "ipa": "/ˌɹepɹɪzenˈteɪʃn/",
      "vi": "sự đại diện; cách thể hiện trên truyền thông",
      "col": "media representation",
      "ex": "The representation of women in films has improved gradually.",
@@ -12876,7 +12876,7 @@ const CONTENT = {
     },
     {
      "w": "subscription",
-     "ipa": "/səbˈskrɪpʃn/",
+     "ipa": "/səbˈskɹɪpʃn/",
      "vi": "sự đăng ký thuê bao, gói cước",
      "col": "a monthly subscription",
      "ex": "Many readers now pay a monthly subscription for online news.",
@@ -12900,7 +12900,7 @@ const CONTENT = {
     },
     {
      "w": "trending",
-     "ipa": "/ˈtrendɪŋ/",
+     "ipa": "/ˈtɹendɪŋ/",
      "vi": "đang thịnh hành, theo xu hướng",
      "col": "a trending topic",
      "ex": "The hashtag became a trending topic overnight.",
@@ -12923,7 +12923,7 @@ const CONTENT = {
     },
     {
      "w": "deforestation",
-     "ipa": "/diːˌfɒrɪˈsteɪʃn/",
+     "ipa": "/diːˌfɒɹɪˈsteɪʃn/",
      "vi": "nạn phá rừng",
      "col": "tropical deforestation",
      "ex": "Deforestation destroys the homes of thousands of species.",
@@ -12971,7 +12971,7 @@ const CONTENT = {
     },
     {
      "w": "greenhouse gas",
-     "ipa": "/ˈɡriːnhaʊs ɡæs/",
+     "ipa": "/ˈɡɹiːnhaʊs ɡæs/",
      "vi": "khí nhà kính",
      "col": "greenhouse gas emissions",
      "ex": "Greenhouse gases trap heat in the atmosphere.",
@@ -12987,7 +12987,7 @@ const CONTENT = {
     },
     {
      "w": "erosion",
-     "ipa": "/ɪˈrəʊʒn/",
+     "ipa": "/ɪˈɹəʊʒn/",
      "vi": "sự xói mòn",
      "col": "soil erosion",
      "ex": "Heavy rain causes soil erosion on the hills.",
@@ -13003,7 +13003,7 @@ const CONTENT = {
     },
     {
      "w": "glacier",
-     "ipa": "/ˈɡlæsiə(r)/",
+     "ipa": "/ˈɡlæsiə(ɹ)/",
      "vi": "sông băng",
      "col": "a melting glacier",
      "ex": "The glacier has shrunk by half in fifty years.",
@@ -13019,7 +13019,7 @@ const CONTENT = {
     },
     {
      "w": "atmosphere",
-     "ipa": "/ˈætməsfɪə(r)/",
+     "ipa": "/ˈætməsfɪə(ɹ)/",
      "vi": "khí quyển",
      "col": "the upper atmosphere",
      "ex": "Carbon dioxide stays in the atmosphere for hundreds of years.",
@@ -13027,7 +13027,7 @@ const CONTENT = {
     },
     {
      "w": "drought",
-     "ipa": "/draʊt/",
+     "ipa": "/dɹaʊt/",
      "vi": "hạn hán",
      "col": "a severe drought",
      "ex": "The region suffered a severe drought last summer.",
@@ -13035,7 +13035,7 @@ const CONTENT = {
     },
     {
      "w": "renewable",
-     "ipa": "/rɪˈnjuːəbl/",
+     "ipa": "/ɹɪˈnjuːəbl/",
      "vi": "có thể tái tạo",
      "col": "renewable energy",
      "ex": "Renewable energy now provides a third of the country's electricity.",
@@ -13059,7 +13059,7 @@ const CONTENT = {
     },
     {
      "w": "carbon footprint",
-     "ipa": "/ˌkɑːbən ˈfʊtprɪnt/",
+     "ipa": "/ˌkɑːbən ˈfʊtpɹɪnt/",
      "vi": "dấu chân carbon, lượng phát thải của một cá nhân hoặc tổ chức",
      "col": "reduce your carbon footprint",
      "ex": "Flying less is an effective way to reduce your carbon footprint.",
@@ -13106,7 +13106,7 @@ const CONTENT = {
     },
     {
      "w": "migration",
-     "ipa": "/maɪˈɡreɪʃn/",
+     "ipa": "/maɪˈɡɹeɪʃn/",
      "vi": "sự di cư",
      "col": "international migration",
      "ex": "International migration has increased steadily since 2000.",
@@ -13130,7 +13130,7 @@ const CONTENT = {
     },
     {
      "w": "heritage",
-     "ipa": "/ˈherɪtɪdʒ/",
+     "ipa": "/ˈheɹɪtɪdʒ/",
      "vi": "di sản",
      "col": "cultural heritage",
      "ex": "Traditional festivals are an important part of our cultural heritage.",
@@ -13146,7 +13146,7 @@ const CONTENT = {
     },
     {
      "w": "consumerism",
-     "ipa": "/kənˈsjuːmərɪzəm/",
+     "ipa": "/kənˈsjuːməɹɪzəm/",
      "vi": "chủ nghĩa tiêu dùng",
      "col": "a culture of consumerism",
      "ex": "Consumerism encourages people to buy things they do not need.",
@@ -13154,7 +13154,7 @@ const CONTENT = {
     },
     {
      "w": "remittance",
-     "ipa": "/rɪˈmɪtns/",
+     "ipa": "/ɹɪˈmɪtns/",
      "vi": "kiều hối, tiền gửi về quê",
      "col": "send remittances",
      "ex": "Workers abroad send remittances to their families every month.",
@@ -13171,7 +13171,7 @@ const CONTENT = {
     },
     {
      "w": "integration",
-     "ipa": "/ˌɪntɪˈɡreɪʃn/",
+     "ipa": "/ˌɪntɪˈɡɹeɪʃn/",
      "vi": "sự hội nhập, hòa nhập",
      "col": "economic integration",
      "ex": "Economic integration has brought the region closer together.",
@@ -13187,7 +13187,7 @@ const CONTENT = {
     },
     {
      "w": "trade",
-     "ipa": "/treɪd/",
+     "ipa": "/tɹeɪd/",
      "vi": "thương mại, buôn bán",
      "col": "international trade",
      "ex": "International trade creates jobs in both rich and poor countries.",
@@ -13211,7 +13211,7 @@ const CONTENT = {
     },
     {
      "w": "barrier",
-     "ipa": "/ˈbæriə(r)/",
+     "ipa": "/ˈbæɹiə(ɹ)/",
      "vi": "rào cản",
      "col": "a language barrier",
      "ex": "The language barrier made it hard for her to find a job abroad.",
@@ -13219,7 +13219,7 @@ const CONTENT = {
     },
     {
      "w": "trend",
-     "ipa": "/trend/",
+     "ipa": "/tɹend/",
      "vi": "xu hướng",
      "col": "a growing trend",
      "ex": "There is a growing trend towards working for foreign companies.",
@@ -13258,7 +13258,7 @@ const CONTENT = {
     },
     {
      "w": "recession",
-     "ipa": "/rɪˈseʃn/",
+     "ipa": "/ɹɪˈseʃn/",
      "vi": "suy thoái kinh tế",
      "col": "an economic recession",
      "ex": "The recession caused thousands of workers to lose their jobs.",
@@ -13276,7 +13276,7 @@ const CONTENT = {
     },
     {
      "w": "entrepreneur",
-     "ipa": "/ˌɒntrəprəˈnɜː(r)/",
+     "ipa": "/ˌɒntɹəpɹəˈnɜː(ɹ)/",
      "vi": "doanh nhân, người khởi nghiệp",
      "col": "a young entrepreneur",
      "ex": "The young entrepreneur started her company with very little money.",
@@ -13284,7 +13284,7 @@ const CONTENT = {
     },
     {
      "w": "bankruptcy",
-     "ipa": "/ˈbæŋkrʌptsi/",
+     "ipa": "/ˈbæŋkɹʌptsi/",
      "vi": "sự phá sản",
      "col": "face bankruptcy",
      "ex": "Many small restaurants faced bankruptcy during the pandemic.",
@@ -13316,7 +13316,7 @@ const CONTENT = {
     },
     {
      "w": "shareholder",
-     "ipa": "/ˈʃeəhəʊldə(r)/",
+     "ipa": "/ˈʃeəhəʊldə(ɹ)/",
      "vi": "cổ đông",
      "col": "major shareholders",
      "ex": "Shareholders were disappointed by the fall in profits.",
@@ -13324,7 +13324,7 @@ const CONTENT = {
     },
     {
      "w": "revenue",
-     "ipa": "/ˈrevənjuː/",
+     "ipa": "/ˈɹevənjuː/",
      "vi": "doanh thu",
      "col": "annual revenue",
      "ex": "The company's annual revenue doubled in three years.",
@@ -13332,7 +13332,7 @@ const CONTENT = {
     },
     {
      "w": "expenditure",
-     "ipa": "/ɪkˈspendɪtʃə(r)/",
+     "ipa": "/ɪkˈspendɪtʃə(ɹ)/",
      "vi": "chi tiêu, khoản chi",
      "col": "government expenditure",
      "ex": "Government expenditure on healthcare has increased.",
@@ -13356,7 +13356,7 @@ const CONTENT = {
     },
     {
      "w": "profit",
-     "ipa": "/ˈprɒfɪt/",
+     "ipa": "/ˈpɹɒfɪt/",
      "vi": "lợi nhuận",
      "col": "make a profit",
      "ex": "Small shops find it hard to make a profit nowadays.",
@@ -13380,7 +13380,7 @@ const CONTENT = {
     },
     {
      "w": "productivity",
-     "ipa": "/ˌprɒdʌkˈtɪvəti/",
+     "ipa": "/ˌpɹɒdʌkˈtɪvəti/",
      "vi": "năng suất",
      "col": "improve productivity",
      "ex": "New technology can improve productivity in offices.",
@@ -13388,7 +13388,7 @@ const CONTENT = {
     },
     {
      "w": "consumer",
-     "ipa": "/kənˈsjuːmə(r)/",
+     "ipa": "/kənˈsjuːmə(ɹ)/",
      "vi": "người tiêu dùng",
      "col": "consumer rights",
      "ex": "Consumers are now better protected by law.",
@@ -13396,7 +13396,7 @@ const CONTENT = {
     },
     {
      "w": "market share",
-     "ipa": "/ˈmɑːkɪt ʃeə(r)/",
+     "ipa": "/ˈmɑːkɪt ʃeə(ɹ)/",
      "vi": "thị phần",
      "col": "gain market share",
      "ex": "The brand gained market share after cutting its prices.",
@@ -13435,7 +13435,7 @@ const CONTENT = {
     },
     {
      "w": "paradigm",
-     "ipa": "/ˈpærədaɪm/",
+     "ipa": "/ˈpæɹədaɪm/",
      "vi": "mô hình tư duy, khuôn mẫu lý thuyết",
      "col": "a paradigm shift",
      "ex": "The internet caused a paradigm shift in education.",
@@ -13443,7 +13443,7 @@ const CONTENT = {
     },
     {
      "w": "framework",
-     "ipa": "/ˈfreɪmwɜːk/",
+     "ipa": "/ˈfɹeɪmwɜːk/",
      "vi": "khuôn khổ, khung lý thuyết",
      "col": "a theoretical framework",
      "ex": "The report provides a framework for future research.",
@@ -13451,7 +13451,7 @@ const CONTENT = {
     },
     {
      "w": "correlation",
-     "ipa": "/ˌkɒrəˈleɪʃn/",
+     "ipa": "/ˌkɒɹəˈleɪʃn/",
      "vi": "sự tương quan",
      "col": "a strong correlation",
      "ex": "There is a strong correlation between income and life expectancy.",
@@ -13459,7 +13459,7 @@ const CONTENT = {
     },
     {
      "w": "variable",
-     "ipa": "/ˈveəriəbl/",
+     "ipa": "/ˈveəɹiəbl/",
      "vi": "biến số",
      "col": "an independent variable",
      "ex": "Age is an important variable in this study.",
@@ -13467,7 +13467,7 @@ const CONTENT = {
     },
     {
      "w": "criterion",
-     "ipa": "/kraɪˈtɪəriən/",
+     "ipa": "/kɹaɪˈtɪəɹiən/",
      "vi": "tiêu chí (số nhiều: criteria)",
      "col": "meet the criteria",
      "ex": "Applicants must meet all the criteria to be selected.",
@@ -13483,7 +13483,7 @@ const CONTENT = {
     },
     {
      "w": "interpretation",
-     "ipa": "/ɪnˌtɜːprɪˈteɪʃn/",
+     "ipa": "/ɪnˌtɜːpɹɪˈteɪʃn/",
      "vi": "cách lý giải, diễn giải",
      "col": "open to interpretation",
      "ex": "The data is open to more than one interpretation.",
@@ -13555,7 +13555,7 @@ const CONTENT = {
     },
     {
      "w": "proportion",
-     "ipa": "/prəˈpɔːʃn/",
+     "ipa": "/pɹəˈpɔːʃn/",
      "vi": "tỷ lệ, tỷ trọng",
      "col": "a large proportion",
      "ex": "A large proportion of students work part-time.",
@@ -13578,7 +13578,7 @@ const CONTENT = {
     },
     {
      "w": "laboratory",
-     "ipa": "/ləˈbɒrətri/",
+     "ipa": "/ləˈbɒɹətɹi/",
      "vi": "phòng thí nghiệm",
      "col": "a research laboratory",
      "ex": "The laboratory is closed on Sundays.",
@@ -13645,7 +13645,7 @@ const CONTENT = {
     },
     {
      "w": "accuracy",
-     "ipa": "/ˈækjərəsi/",
+     "ipa": "/ˈækjəɹəsi/",
      "vi": "độ chính xác",
      "col": "check the accuracy",
      "ex": "Journalists must check the accuracy of their information.",
@@ -13653,7 +13653,7 @@ const CONTENT = {
     },
     {
      "w": "precision",
-     "ipa": "/prɪˈsɪʒn/",
+     "ipa": "/pɹɪˈsɪʒn/",
      "vi": "độ chính xác cao, sự tỉ mỉ",
      "col": "with great precision",
      "ex": "The instruments measure temperature with great precision.",
@@ -13685,7 +13685,7 @@ const CONTENT = {
     },
     {
      "w": "peer-reviewed",
-     "ipa": "/ˌpɪə rɪˈvjuːd/",
+     "ipa": "/ˌpɪə ɹɪˈvjuːd/",
      "vi": "được bình duyệt đồng cấp",
      "col": "a peer-reviewed journal",
      "ex": "The results were published in a peer-reviewed journal.",
@@ -13693,7 +13693,7 @@ const CONTENT = {
     },
     {
      "w": "discovery",
-     "ipa": "/dɪˈskʌvəri/",
+     "ipa": "/dɪˈskʌvəɹi/",
      "vi": "khám phá, phát hiện",
      "col": "a major discovery",
      "ex": "The discovery of penicillin changed medicine forever.",
@@ -13701,7 +13701,7 @@ const CONTENT = {
     },
     {
      "w": "theory",
-     "ipa": "/ˈθɪəri/",
+     "ipa": "/ˈθɪəɹi/",
      "vi": "lý thuyết",
      "col": "in theory",
      "ex": "In theory, the plan should work, but practice may differ.",
@@ -13717,7 +13717,7 @@ const CONTENT = {
     },
     {
      "w": "trial",
-     "ipa": "/ˈtraɪəl/",
+     "ipa": "/ˈtɹaɪəl/",
      "vi": "cuộc thử nghiệm (lâm sàng)",
      "col": "a clinical trial",
      "ex": "The new drug is now in clinical trials.",
@@ -13740,7 +13740,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "morality",
-     "ipa": "/məˈræləti/",
+     "ipa": "/məˈɹæləti/",
      "vi": "đạo đức, luân lý",
      "col": "public morality",
      "ex": "Questions of morality are central to debates about technology.",
@@ -13780,7 +13780,7 @@ const CONTENT = {
     },
     {
      "w": "free will",
-     "ipa": "/ˌfriː ˈwɪl/",
+     "ipa": "/ˌfɹiː ˈwɪl/",
      "vi": "ý chí tự do",
      "col": "believe in free will",
      "ex": "Philosophers still debate whether free will truly exists.",
@@ -13836,7 +13836,7 @@ const CONTENT = {
     },
     {
      "w": "integrity",
-     "ipa": "/ɪnˈteɡrəti/",
+     "ipa": "/ɪnˈteɡɹəti/",
      "vi": "sự chính trực, liêm chính",
      "col": "personal integrity",
      "ex": "Integrity is essential for anyone in public office.",
@@ -13844,7 +13844,7 @@ const CONTENT = {
     },
     {
      "w": "tolerance",
-     "ipa": "/ˈtɒlərəns/",
+     "ipa": "/ˈtɒləɹəns/",
      "vi": "sự khoan dung",
      "col": "religious tolerance",
      "ex": "Tolerance allows people of different beliefs to live together peacefully.",
@@ -13852,7 +13852,7 @@ const CONTENT = {
     },
     {
      "w": "prejudice",
-     "ipa": "/ˈpredʒədɪs/",
+     "ipa": "/ˈpɹedʒədɪs/",
      "vi": "định kiến, thành kiến",
      "col": "overcome prejudice",
      "ex": "Education is the best way to overcome prejudice.",
@@ -13939,7 +13939,7 @@ const CONTENT = {
     },
     {
      "w": "blood pressure",
-     "ipa": "/ˈblʌd ˌpreʃə/",
+     "ipa": "/ˈblʌd ˌpɹeʃə/",
      "vi": "huyết áp",
      "col": "high blood pressure",
      "ex": "The nurse checks my blood pressure every morning.",
@@ -13955,7 +13955,7 @@ const CONTENT = {
     },
     {
      "w": "prescription",
-     "ipa": "/prɪˈskrɪpʃn/",
+     "ipa": "/pɹɪˈskɹɪpʃn/",
      "vi": "đơn thuốc",
      "col": "write a prescription",
      "ex": "The doctor wrote a prescription for some painkillers.",
@@ -13987,7 +13987,7 @@ const CONTENT = {
     },
     {
      "w": "treatment",
-     "ipa": "/ˈtriːtmənt/",
+     "ipa": "/ˈtɹiːtmənt/",
      "vi": "điều trị, phương pháp điều trị",
      "col": "receive treatment",
      "ex": "He is receiving treatment at a hospital in the city.",
@@ -14035,7 +14035,7 @@ const CONTENT = {
     },
     {
      "w": "sore throat",
-     "ipa": "/sɔː θrəʊt/",
+     "ipa": "/sɔː θɹəʊt/",
      "vi": "đau họng",
      "col": "have a sore throat",
      "ex": "I have a sore throat, so drinking warm water helps.",
@@ -14051,7 +14051,7 @@ const CONTENT = {
     },
     {
      "w": "temperature",
-     "ipa": "/ˈtemprətʃə/",
+     "ipa": "/ˈtempɹətʃə/",
      "vi": "nhiệt độ, thân nhiệt",
      "col": "take your temperature",
      "ex": "The nurse took my temperature and said it was normal.",
@@ -14059,7 +14059,7 @@ const CONTENT = {
     },
     {
      "w": "recover",
-     "ipa": "/rɪˈkʌvə/",
+     "ipa": "/ɹɪˈkʌvə/",
      "vi": "hồi phục, khỏi bệnh",
      "col": "recover from an illness",
      "ex": "It took him two weeks to recover from the flu.",
@@ -14082,7 +14082,7 @@ const CONTENT = {
     },
     {
      "w": "surgery",
-     "ipa": "/ˈsɜːdʒəri/",
+     "ipa": "/ˈsɜːdʒəɹi/",
      "vi": "phẫu thuật, ca mổ",
      "col": "have surgery",
      "ex": "He had surgery on his knee last month.",
@@ -14098,7 +14098,7 @@ const CONTENT = {
     },
     {
      "w": "chronic",
-     "ipa": "/ˈkrɒnɪk/",
+     "ipa": "/ˈkɹɒnɪk/",
      "vi": "mạn tính, kéo dài",
      "col": "a chronic disease",
      "ex": "Diabetes is a chronic disease that needs long-term care.",
@@ -14154,7 +14154,7 @@ const CONTENT = {
     },
     {
      "w": "therapy",
-     "ipa": "/ˈθerəpi/",
+     "ipa": "/ˈθeɹəpi/",
      "vi": "liệu pháp, trị liệu",
      "col": "physiotherapy",
      "ex": "After the accident, she needed months of physiotherapy.",
@@ -14178,7 +14178,7 @@ const CONTENT = {
     },
     {
      "w": "procedure",
-     "ipa": "/prəˈsiːdʒə/",
+     "ipa": "/pɹəˈsiːdʒə/",
      "vi": "thủ thuật, quy trình y khoa",
      "col": "a surgical procedure",
      "ex": "The procedure usually takes less than an hour.",
@@ -14194,7 +14194,7 @@ const CONTENT = {
     },
     {
      "w": "referral",
-     "ipa": "/rɪˈfɜːrəl/",
+     "ipa": "/ɹɪˈfɜːɹəl/",
      "vi": "giấy giới thiệu, chuyển tuyến",
      "col": "a referral letter",
      "ex": "You need a referral from your GP to see this specialist.",
@@ -14218,7 +14218,7 @@ const CONTENT = {
     },
     {
      "w": "prevention",
-     "ipa": "/prɪˈvenʃn/",
+     "ipa": "/pɹɪˈvenʃn/",
      "vi": "phòng ngừa, phòng bệnh",
      "col": "disease prevention",
      "ex": "Prevention is always better and cheaper than cure.",
@@ -14249,7 +14249,7 @@ const CONTENT = {
     },
     {
      "w": "approved supplier",
-     "ipa": "/əˈpruːvd səˈplaɪə/",
+     "ipa": "/əˈpɹuːvd səˈplaɪə/",
      "vi": "nhà cung cấp đã duyệt",
      "col": "an approved supplier",
      "ex": "We only buy from an approved supplier.",
@@ -14265,7 +14265,7 @@ const CONTENT = {
     },
     {
      "w": "inventory",
-     "ipa": "/ˈɪnvəntri/",
+     "ipa": "/ˈɪnvəntɹi/",
      "vi": "hàng tồn kho",
      "col": "check the inventory",
      "ex": "We check the inventory every Friday afternoon.",
@@ -14281,7 +14281,7 @@ const CONTENT = {
     },
     {
      "w": "delivery time",
-     "ipa": "/dɪˈlɪvəri taɪm/",
+     "ipa": "/dɪˈlɪvəɹi taɪm/",
      "vi": "thời gian giao hàng",
      "col": "a short delivery time",
      "ex": "A short delivery time makes customers happy.",
@@ -14289,7 +14289,7 @@ const CONTENT = {
     },
     {
      "w": "retailer",
-     "ipa": "/ˈriːteɪlə/",
+     "ipa": "/ˈɹiːteɪlə/",
      "vi": "nhà bán lẻ",
      "col": "a local retailer",
      "ex": "A local retailer sells our products in town.",
@@ -14305,7 +14305,7 @@ const CONTENT = {
     },
     {
      "w": "distributor",
-     "ipa": "/dɪˈstrɪbjətə/",
+     "ipa": "/dɪˈstɹɪbjətə/",
      "vi": "nhà phân phối",
      "col": "an official distributor",
      "ex": "She works as an official distributor for the brand.",
@@ -14346,7 +14346,7 @@ const CONTENT = {
     },
     {
      "w": "transport",
-     "ipa": "/ˈtrænspɔːt/",
+     "ipa": "/ˈtɹænspɔːt/",
      "vi": "vận tải",
      "col": "road transport",
      "ex": "Road transport is cheaper for short trips.",
@@ -14354,7 +14354,7 @@ const CONTENT = {
     },
     {
      "w": "storage",
-     "ipa": "/ˈstɔːrɪdʒ/",
+     "ipa": "/ˈstɔːɹɪdʒ/",
      "vi": "việc lưu kho",
      "col": "storage costs",
      "ex": "Storage costs rise when goods stay too long.",
@@ -14378,7 +14378,7 @@ const CONTENT = {
     },
     {
      "w": "logistics provider",
-     "ipa": "/ləˈdʒɪstɪks prəˈvaɪdə/",
+     "ipa": "/ləˈdʒɪstɪks pɹəˈvaɪdə/",
      "vi": "nhà cung cấp dịch vụ logistics",
      "col": "a logistics provider",
      "ex": "A logistics provider moves our goods by lorry.",
@@ -14457,7 +14457,7 @@ const CONTENT = {
     },
     {
      "w": "wrapping",
-     "ipa": "/ˈræpɪŋ/",
+     "ipa": "/ˈɹæpɪŋ/",
      "vi": "việc bọc hàng",
      "col": "plastic wrapping",
      "ex": "Plastic wrapping keeps the boxes dry.",
@@ -14489,7 +14489,7 @@ const CONTENT = {
     },
     {
      "w": "rack",
-     "ipa": "/ræk/",
+     "ipa": "/ɹæk/",
      "vi": "giá kệ lớn",
      "col": "a storage rack",
      "ex": "Heavy boxes go on a low storage rack.",
@@ -14497,7 +14497,7 @@ const CONTENT = {
     },
     {
      "w": "crate",
-     "ipa": "/kreɪt/",
+     "ipa": "/kɹeɪt/",
      "vi": "thùng gỗ lớn",
      "col": "a wooden crate",
      "ex": "Fruit travels in a wooden crate.",
@@ -14513,7 +14513,7 @@ const CONTENT = {
     },
     {
      "w": "fragile",
-     "ipa": "/ˈfrædʒaɪl/",
+     "ipa": "/ˈfɹædʒaɪl/",
      "vi": "dễ vỡ",
      "col": "fragile goods",
      "ex": "Mark the box 'fragile' if the goods break easily.",
@@ -14545,7 +14545,7 @@ const CONTENT = {
     },
     {
      "w": "forklift driver",
-     "ipa": "/ˈfɔːklɪft ˈdraɪvə/",
+     "ipa": "/ˈfɔːklɪft ˈdɹaɪvə/",
      "vi": "tài xế xe nâng",
      "col": "a trained forklift driver",
      "ex": "A trained forklift driver moves heavy pallets safely.",
@@ -14553,7 +14553,7 @@ const CONTENT = {
     },
     {
      "w": "stockroom",
-     "ipa": "/ˈstɒkruːm/",
+     "ipa": "/ˈstɒkɹuːm/",
      "vi": "phòng chứa hàng",
      "col": "in the stockroom",
      "ex": "Extra boxes are kept in the stockroom.",
@@ -14576,7 +14576,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "customs declaration",
-     "ipa": "/ˈkʌstəmz ˌdekləˈreɪʃn/",
+     "ipa": "/ˈkʌstəmz ˌdekləˈɹeɪʃn/",
      "vi": "tờ khai hải quan",
      "col": "fill in a customs declaration",
      "ex": "Fill in a customs declaration before you ship the box.",
@@ -14584,7 +14584,7 @@ const CONTENT = {
     },
     {
      "w": "clearance",
-     "ipa": "/ˈklɪərəns/",
+     "ipa": "/ˈklɪəɹəns/",
      "vi": "việc thông quan",
      "col": "customs clearance",
      "ex": "Customs clearance can take two days.",
@@ -14592,7 +14592,7 @@ const CONTENT = {
     },
     {
      "w": "tracking",
-     "ipa": "/ˈtrækɪŋ/",
+     "ipa": "/ˈtɹækɪŋ/",
      "vi": "việc theo dõi hành trình",
      "col": "parcel tracking",
      "ex": "Parcel tracking shows where your box is now.",
@@ -14600,7 +14600,7 @@ const CONTENT = {
     },
     {
      "w": "distribution",
-     "ipa": "/ˌdɪstrɪˈbjuːʃn/",
+     "ipa": "/ˌdɪstɹɪˈbjuːʃn/",
      "vi": "phân phối",
      "col": "a distribution centre",
      "ex": "A new distribution centre opened near the port.",
@@ -14608,7 +14608,7 @@ const CONTENT = {
     },
     {
      "w": "shipping route",
-     "ipa": "/ˈʃɪpɪŋ ruːt/",
+     "ipa": "/ˈʃɪpɪŋ ɹuːt/",
      "vi": "tuyến vận chuyển",
      "col": "a new shipping route",
      "ex": "A new shipping route cuts two days off the trip.",
@@ -14624,7 +14624,7 @@ const CONTENT = {
     },
     {
      "w": "carrier",
-     "ipa": "/ˈkæriə/",
+     "ipa": "/ˈkæɹiə/",
      "vi": "hãng vận chuyển",
      "col": "a reliable carrier",
      "ex": "Choose a reliable carrier for urgent goods.",
@@ -14640,7 +14640,7 @@ const CONTENT = {
     },
     {
      "w": "transit",
-     "ipa": "/ˈtrænzɪt/",
+     "ipa": "/ˈtɹænzɪt/",
      "vi": "quá cảnh, đang vận chuyển",
      "col": "in transit",
      "ex": "Your parcel is still in transit.",
@@ -14648,7 +14648,7 @@ const CONTENT = {
     },
     {
      "w": "delivery deadline",
-     "ipa": "/dɪˈlɪvəri ˈdedlaɪn/",
+     "ipa": "/dɪˈlɪvəɹi ˈdedlaɪn/",
      "vi": "hạn giao hàng",
      "col": "meet the delivery deadline",
      "ex": "We must meet the delivery deadline.",
@@ -14664,7 +14664,7 @@ const CONTENT = {
     },
     {
      "w": "express",
-     "ipa": "/ɪkˈspres/",
+     "ipa": "/ɪkˈspɹes/",
      "vi": "chuyển phát nhanh",
      "col": "express delivery",
      "ex": "Express delivery costs more but arrives sooner.",
@@ -14672,7 +14672,7 @@ const CONTENT = {
     },
     {
      "w": "courier",
-     "ipa": "/ˈkʊriə/",
+     "ipa": "/ˈkʊɹiə/",
      "vi": "người giao hàng nhanh",
      "col": "a motorbike courier",
      "ex": "A motorbike courier delivers small parcels in the city.",
@@ -14712,7 +14712,7 @@ const CONTENT = {
     },
     {
      "w": "freight forwarder",
-     "ipa": "/ˈfreɪt ˈfɔːwədə/",
+     "ipa": "/ˈfɹeɪt ˈfɔːwədə/",
      "vi": "công ty giao nhận vận tải",
      "col": "contact a freight forwarder",
      "ex": "Contact a freight forwarder to ship goods abroad.",
@@ -14743,7 +14743,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "procurement",
-     "ipa": "/prəˈkjʊəmənt/",
+     "ipa": "/pɹəˈkjʊəmənt/",
      "vi": "thu mua",
      "col": "a procurement team",
      "ex": "The procurement team buys raw materials.",
@@ -14759,7 +14759,7 @@ const CONTENT = {
     },
     {
      "w": "last-mile delivery",
-     "ipa": "/ˈlɑːst maɪl dɪˈlɪvəri/",
+     "ipa": "/ˈlɑːst maɪl dɪˈlɪvəɹi/",
      "vi": "giao chặng cuối",
      "col": "last-mile delivery costs",
      "ex": "Last-mile delivery costs the most in the chain.",
@@ -14775,7 +14775,7 @@ const CONTENT = {
     },
     {
      "w": "reverse logistics",
-     "ipa": "/rɪˈvɜːs ləˈdʒɪstɪks/",
+     "ipa": "/ɹɪˈvɜːs ləˈdʒɪstɪks/",
      "vi": "logistics ngược (hàng trả lại)",
      "col": "manage reverse logistics",
      "ex": "Shops must manage reverse logistics for returned goods.",
@@ -14799,7 +14799,7 @@ const CONTENT = {
     },
     {
      "w": "streamline operations",
-     "ipa": "/ˈstriːmlaɪn ˌɒpəˈreɪʃnz/",
+     "ipa": "/ˈstɹiːmlaɪn ˌɒpəˈɹeɪʃnz/",
      "vi": "tinh gọn vận hành",
      "col": "streamline operations",
      "ex": "We streamlined operations and saved two days.",
@@ -14823,7 +14823,7 @@ const CONTENT = {
     },
     {
      "w": "price negotiation",
-     "ipa": "/ˈpraɪs nɪˌɡəʊʃiˈeɪʃn/",
+     "ipa": "/ˈpɹaɪs nɪˌɡəʊʃiˈeɪʃn/",
      "vi": "đàm phán giá",
      "col": "a price negotiation",
      "ex": "A price negotiation saved us 10 percent.",
@@ -14831,7 +14831,7 @@ const CONTENT = {
     },
     {
      "w": "green logistics",
-     "ipa": "/ˈɡriːn ləˈdʒɪstɪks/",
+     "ipa": "/ˈɡɹiːn ləˈdʒɪstɪks/",
      "vi": "logistics xanh",
      "col": "green logistics",
      "ex": "Green logistics uses electric trucks and less plastic.",
@@ -14848,7 +14848,7 @@ const CONTENT = {
     },
     {
      "w": "real-time",
-     "ipa": "/ˈrɪəl taɪm/",
+     "ipa": "/ˈɹɪəl taɪm/",
      "vi": "theo thời gian thực",
      "col": "real-time tracking",
      "ex": "Real-time tracking shows every truck on a map.",
@@ -14856,7 +14856,7 @@ const CONTENT = {
     },
     {
      "w": "data integration",
-     "ipa": "/ˈdeɪtə ˌɪntɪˈɡreɪʃn/",
+     "ipa": "/ˈdeɪtə ˌɪntɪˈɡɹeɪʃn/",
      "vi": "tích hợp dữ liệu",
      "col": "data integration",
      "ex": "Data integration joins sales and warehouse data.",
@@ -14864,7 +14864,7 @@ const CONTENT = {
     },
     {
      "w": "service contract",
-     "ipa": "/ˈsɜːvɪs ˈkɒntrækt/",
+     "ipa": "/ˈsɜːvɪs ˈkɒntɹækt/",
      "vi": "hợp đồng dịch vụ",
      "col": "sign a service contract",
      "ex": "Sign a service contract before the first shipment.",
@@ -14911,7 +14911,7 @@ const CONTENT = {
     },
     {
      "w": "paediatrics",
-     "ipa": "/ˌpiːdiˈætrɪks/",
+     "ipa": "/ˌpiːdiˈætɹɪks/",
      "vi": "khoa nhi",
      "col": "a paediatrics ward",
      "ex": "Children are treated in paediatrics.",
@@ -14919,7 +14919,7 @@ const CONTENT = {
     },
     {
      "w": "neurology",
-     "ipa": "/njʊəˈrɒlədʒi/",
+     "ipa": "/njʊəˈɹɒlədʒi/",
      "vi": "khoa thần kinh",
      "col": "a neurology doctor",
      "ex": "A neurology doctor treats headaches and seizures.",
@@ -14959,7 +14959,7 @@ const CONTENT = {
     },
     {
      "w": "physiotherapist",
-     "ipa": "/ˌfɪziəʊˈθerəpɪst/",
+     "ipa": "/ˌfɪziəʊˈθeɹəpɪst/",
      "vi": "chuyên viên vật lý trị liệu",
      "col": "see a physiotherapist",
      "ex": "See a physiotherapist after a leg injury.",
@@ -14967,7 +14967,7 @@ const CONTENT = {
     },
     {
      "w": "radiologist",
-     "ipa": "/ˌreɪdiˈɒlədʒɪst/",
+     "ipa": "/ˌɹeɪdiˈɒlədʒɪst/",
      "vi": "bác sĩ chẩn đoán hình ảnh",
      "col": "a radiologist reads the scan",
      "ex": "A radiologist reads the scan and writes a report.",
@@ -14991,7 +14991,7 @@ const CONTENT = {
     },
     {
      "w": "paramedic",
-     "ipa": "/ˌpærəˈmedɪk/",
+     "ipa": "/ˌpæɹəˈmedɪk/",
      "vi": "nhân viên cấp cứu",
      "col": "call a paramedic",
      "ex": "Call a paramedic for a serious accident.",
@@ -15023,7 +15023,7 @@ const CONTENT = {
     },
     {
      "w": "general practitioner",
-     "ipa": "/ˈdʒenrəl prækˈtɪʃnə/",
+     "ipa": "/ˈdʒenɹəl pɹækˈtɪʃnə/",
      "vi": "bác sĩ đa khoa",
      "col": "see your general practitioner",
      "ex": "See your general practitioner first for a cough.",
@@ -15031,7 +15031,7 @@ const CONTENT = {
     },
     {
      "w": "psychiatry",
-     "ipa": "/saɪˈkaɪətri/",
+     "ipa": "/saɪˈkaɪətɹi/",
      "vi": "khoa tâm thần",
      "col": "a psychiatry department",
      "ex": "The psychiatry department treats anxiety and depression.",
@@ -15078,7 +15078,7 @@ const CONTENT = {
     },
     {
      "w": "urine test",
-     "ipa": "/ˈjʊərɪn test/",
+     "ipa": "/ˈjʊəɹɪn test/",
      "vi": "xét nghiệm nước tiểu",
      "col": "a urine test",
      "ex": "A urine test can show kidney problems.",
@@ -15102,7 +15102,7 @@ const CONTENT = {
     },
     {
      "w": "testing laboratory",
-     "ipa": "/ˈtestɪŋ ləˈbɒrətri/",
+     "ipa": "/ˈtestɪŋ ləˈbɒɹətɹi/",
      "vi": "phòng xét nghiệm",
      "col": "a testing laboratory",
      "ex": "The sample goes to a testing laboratory.",
@@ -15118,7 +15118,7 @@ const CONTENT = {
     },
     {
      "w": "X-ray",
-     "ipa": "/ˈeks reɪ/",
+     "ipa": "/ˈeks ɹeɪ/",
      "vi": "chụp X-quang",
      "col": "take an X-ray",
      "ex": "Take an X-ray to check the broken bone.",
@@ -15126,7 +15126,7 @@ const CONTENT = {
     },
     {
      "w": "MRI scan",
-     "ipa": "/ˌem ɑːr ˈaɪ skæn/",
+     "ipa": "/ˌem ɑːɹ ˈaɪ skæn/",
      "vi": "chụp cộng hưởng từ",
      "col": "an MRI scan",
      "ex": "An MRI scan shows soft tissues clearly.",
@@ -15142,7 +15142,7 @@ const CONTENT = {
     },
     {
      "w": "ultrasound",
-     "ipa": "/ˈʌltrəsaʊnd/",
+     "ipa": "/ˈʌltɹəsaʊnd/",
      "vi": "siêu âm",
      "col": "an ultrasound scan",
      "ex": "An ultrasound scan checks the baby's growth.",
@@ -15158,7 +15158,7 @@ const CONTENT = {
     },
     {
      "w": "cholesterol",
-     "ipa": "/kəˈlestərɒl/",
+     "ipa": "/kəˈlestəɹɒl/",
      "vi": "cholesterol",
      "col": "high cholesterol",
      "ex": "High cholesterol raises heart risk.",
@@ -15198,7 +15198,7 @@ const CONTENT = {
     },
     {
      "w": "bacterial culture",
-     "ipa": "/bækˈtɪəriəl ˈkʌltʃə/",
+     "ipa": "/bækˈtɪəɹiəl ˈkʌltʃə/",
      "vi": "nuôi cấy vi khuẩn",
      "col": "a bacterial culture",
      "ex": "A bacterial culture finds which germ causes the illness.",
@@ -15206,7 +15206,7 @@ const CONTENT = {
     },
     {
      "w": "microscope",
-     "ipa": "/ˈmaɪkrəskəʊp/",
+     "ipa": "/ˈmaɪkɹəskəʊp/",
      "vi": "kính hiển vi",
      "col": "under a microscope",
      "ex": "Look at the sample under a microscope.",
@@ -15222,7 +15222,7 @@ const CONTENT = {
     },
     {
      "w": "syringe",
-     "ipa": "/sɪˈrɪndʒ/",
+     "ipa": "/sɪˈɹɪndʒ/",
      "vi": "ống tiêm",
      "col": "a sterile syringe",
      "ex": "Use a sterile syringe for every injection.",
@@ -15253,7 +15253,7 @@ const CONTENT = {
     },
     {
      "w": "outbreak",
-     "ipa": "/ˈaʊtbreɪk/",
+     "ipa": "/ˈaʊtbɹeɪk/",
      "vi": "đợt bùng phát dịch",
      "col": "an outbreak of flu",
      "ex": "An outbreak of flu closed the school.",
@@ -15261,7 +15261,7 @@ const CONTENT = {
     },
     {
      "w": "quarantine",
-     "ipa": "/ˈkwɒrəntiːn/",
+     "ipa": "/ˈkwɒɹəntiːn/",
      "vi": "cách ly",
      "col": "in quarantine",
      "ex": "Travellers stayed in quarantine for five days.",
@@ -15269,7 +15269,7 @@ const CONTENT = {
     },
     {
      "w": "transmission",
-     "ipa": "/trænzˈmɪʃn/",
+     "ipa": "/tɹænzˈmɪʃn/",
      "vi": "sự lây truyền",
      "col": "stop transmission",
      "ex": "Masks help stop transmission of flu.",
@@ -15317,7 +15317,7 @@ const CONTENT = {
     },
     {
      "w": "variant",
-     "ipa": "/ˈveəriənt/",
+     "ipa": "/ˈveəɹiənt/",
      "vi": "biến thể (virus)",
      "col": "a new variant",
      "ex": "A new variant spreads faster than the old one.",
@@ -15349,7 +15349,7 @@ const CONTENT = {
     },
     {
      "w": "contact tracing",
-     "ipa": "/ˈkɒntækt ˈtreɪsɪŋ/",
+     "ipa": "/ˈkɒntækt ˈtɹeɪsɪŋ/",
      "vi": "truy vết tiếp xúc",
      "col": "contact tracing",
      "ex": "Contact tracing finds people who met the patient.",
@@ -15405,7 +15405,7 @@ const CONTENT = {
    "cards": [
     {
      "w": "clinical trial",
-     "ipa": "/ˈklɪnɪkl ˈtraɪəl/",
+     "ipa": "/ˈklɪnɪkl ˈtɹaɪəl/",
      "vi": "thử nghiệm lâm sàng",
      "col": "join a clinical trial",
      "ex": "Patients may join a clinical trial for a new drug.",
@@ -15445,7 +15445,7 @@ const CONTENT = {
     },
     {
      "w": "systematic review",
-     "ipa": "/ˌsɪstəmætɪk rɪˈvjuː/",
+     "ipa": "/ˌsɪstəmætɪk ɹɪˈvjuː/",
      "vi": "tổng quan hệ thống",
      "col": "a systematic review",
      "ex": "A systematic review sums up many studies.",
@@ -15461,7 +15461,7 @@ const CONTENT = {
     },
     {
      "w": "research hypothesis",
-     "ipa": "/rɪˈsɜːtʃ haɪˈpɒθəsɪs/",
+     "ipa": "/ɹɪˈsɜːtʃ haɪˈpɒθəsɪs/",
      "vi": "giả thuyết nghiên cứu",
      "col": "test a research hypothesis",
      "ex": "Test a research hypothesis with real data.",
@@ -15469,7 +15469,7 @@ const CONTENT = {
     },
     {
      "w": "research methodology",
-     "ipa": "/rɪˈsɜːtʃ ˌmeθəˈdɒlədʒi/",
+     "ipa": "/ɹɪˈsɜːtʃ ˌmeθəˈdɒlədʒi/",
      "vi": "phương pháp nghiên cứu",
      "col": "research methodology",
      "ex": "Good research methodology avoids bias.",
@@ -15478,7 +15478,7 @@ const CONTENT = {
     },
     {
      "w": "control group",
-     "ipa": "/kənˈtrəʊl ɡruːp/",
+     "ipa": "/kənˈtɹəʊl ɡɹuːp/",
      "vi": "nhóm đối chứng",
      "col": "a control group",
      "ex": "A control group gets no new treatment.",
@@ -15502,7 +15502,7 @@ const CONTENT = {
     },
     {
      "w": "randomised",
-     "ipa": "/ˈrændəmaɪzd/",
+     "ipa": "/ˈɹændəmaɪzd/",
      "vi": "ngẫu nhiên hóa",
      "col": "a randomised trial",
      "ex": "A randomised trial assigns patients by chance.",
@@ -15510,7 +15510,7 @@ const CONTENT = {
     },
     {
      "w": "research publication",
-     "ipa": "/rɪˈsɜːtʃ ˌpʌblɪˈkeɪʃn/",
+     "ipa": "/ɹɪˈsɜːtʃ ˌpʌblɪˈkeɪʃn/",
      "vi": "công bố nghiên cứu",
      "col": "a research publication",
      "ex": "A research publication shares results with doctors.",
@@ -15526,7 +15526,7 @@ const CONTENT = {
     },
     {
      "w": "protocol",
-     "ipa": "/ˈprəʊtəkɒl/",
+     "ipa": "/ˈpɹəʊtəkɒl/",
      "vi": "phác đồ nghiên cứu",
      "col": "follow the protocol",
      "ex": "Follow the protocol exactly in every trial.",
@@ -15534,7 +15534,7 @@ const CONTENT = {
     },
     {
      "w": "trial participant",
-     "ipa": "/ˈtraɪəl pɑːˈtɪsɪpənt/",
+     "ipa": "/ˈtɹaɪəl pɑːˈtɪsɪpənt/",
      "vi": "người tham gia thử nghiệm",
      "col": "a trial participant",
      "ex": "Every trial participant can leave at any time.",
@@ -15558,7 +15558,7 @@ const CONTENT = {
     },
     {
      "w": "reproducibility",
-     "ipa": "/ˌriːprədjuːsəˈbɪləti/",
+     "ipa": "/ˌɹiːpɹədjuːsəˈbɪləti/",
      "vi": "khả năng lặp lại (kết quả)",
      "col": "test reproducibility",
      "ex": "Test reproducibility by repeating the study.",
@@ -33311,7 +33311,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Let us talk about tea and coffee. Do you prefer tea or coffee?",
      "vi": "Chúng ta hãy nói về trà và cà phê. Bạn thích trà hay cà phê hơn?",
-     "ipa": "let əs tɔːk əˈbaʊt tiː ənd ˈkɒfi. də jə prɪˈfɜː tiː ɔː ˈkɒfi",
+     "ipa": "let əs tɔːk əˈbaʊt tiː ənd ˈkɒfi. də jə pɹɪˈfɜː tiː ɔː ˈkɒfi",
      "link": "Câu hỏi lựa chọn: lên giọng ở 'tea' và xuống giọng ở 'coffee'; 'let us' nối âm đọc gọn.",
      "chunks": [
       "Let us talk about",
@@ -33322,7 +33322,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I prefer tea, especially green tea, because it tastes light and it helps me relax after a long day at work.",
      "vi": "Tôi thích trà hơn, nhất là trà xanh, vì vị của nó nhẹ nhàng và nó giúp tôi thư giãn sau một ngày làm việc dài.",
-     "ipa": "aɪ prɪˈfɜː tiː ɪˈspeʃəli ɡriːn tiː bɪˈkɒz ɪt teɪsts laɪt ənd ɪt helps mi rɪˈlæks ˈɑːftə ə lɒŋ deɪ ət wɜːk",
+     "ipa": "aɪ pɹɪˈfɜː tiː ɪˈspeʃəli ɡɹiːn tiː bɪˈkɒz ɪt teɪsts laɪt ənd ɪt helps mi ɹɪˈlæks ˈɑːftə ə lɒŋ deɪ ət wɜːk",
      "link": "Nhấn 'prefer', 'green tea', 'relax'; 'and' đọc yếu thành ənd.",
      "chunks": [
       "I prefer tea",
@@ -33334,7 +33334,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "How often do you drink tea?",
      "vi": "Bạn uống trà thường xuyên đến mức nào?",
-     "ipa": "haʊ ˈɒfən də jə drɪŋk tiː",
+     "ipa": "haʊ ˈɒfən də jə dɹɪŋk tiː",
      "link": "Câu hỏi How often xuống giọng cuối câu; 'do you' đọc gọn thành də jə.",
      "chunks": [
       "How often do you"
@@ -33344,7 +33344,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I drink it almost every morning with my breakfast, and sometimes I have another cup in the afternoon with my colleagues.",
      "vi": "Tôi uống trà gần như mỗi sáng cùng bữa sáng, và đôi khi tôi uống thêm một tách vào buổi chiều cùng đồng nghiệp.",
-     "ipa": "aɪ drɪŋk ɪt ˈɔːlməʊst ˈevri ˈmɔːnɪŋ wɪð maɪ ˈbrekfəst ənd ˈsʌmtaɪmz aɪ həv əˈnʌðə kʌp ɪn ði ˌɑːftəˈnuːn wɪð maɪ ˈkɒliːɡz",
+     "ipa": "aɪ dɹɪŋk ɪt ˈɔːlməʊst ˈevɹi ˈmɔːnɪŋ wɪð maɪ ˈbɹekfəst ənd ˈsʌmtaɪmz aɪ həv əˈnʌðə kʌp ɪn ði ˌɑːftəˈnuːn wɪð maɪ ˈkɒliːɡz",
      "link": "Nối âm 'drink it' và 'cup in'; ngắt nhịp nhẹ sau 'breakfast'.",
      "chunks": [
       "almost every morning",
@@ -33357,7 +33357,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Do people in your country drink more tea or more coffee?",
      "vi": "Người dân ở đất nước bạn uống trà nhiều hơn hay cà phê nhiều hơn?",
-     "ipa": "də ˈpiːpəl ɪn jə ˈkʌntri drɪŋk mɔː tiː ɔː mɔː ˈkɒfi",
+     "ipa": "də ˈpiːpəl ɪn jə ˈkʌntɹi dɹɪŋk mɔː tiː ɔː mɔː ˈkɒfi",
      "link": "Hai vế 'more tea / more coffee' đối nhau: vế đầu lên giọng nhẹ, vế sau xuống giọng.",
      "chunks": [
       "in your country",
@@ -33368,7 +33368,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I think coffee is more popular with young people in big cities, but older people in my family still drink tea every day at home.",
      "vi": "Tôi nghĩ cà phê phổ biến hơn với người trẻ ở các thành phố lớn, nhưng người lớn tuổi trong gia đình tôi vẫn uống trà mỗi ngày ở nhà.",
-     "ipa": "aɪ θɪŋk ˈkɒfi ɪz mɔː ˈpɒpjələ wɪð jʌŋ ˈpiːpəl ɪn bɪɡ ˈsɪtiz bət ˈəʊldə ˈpiːpəl ɪn maɪ ˈfæməli stɪl drɪŋk tiː ˈevri deɪ ət həʊm",
+     "ipa": "aɪ θɪŋk ˈkɒfi ɪz mɔː ˈpɒpjələ wɪð jʌŋ ˈpiːpəl ɪn bɪɡ ˈsɪtiz bət ˈəʊldə ˈpiːpəl ɪn maɪ ˈfæməli stɪl dɹɪŋk tiː ˈevɹi deɪ ət həʊm",
      "link": "Âm /θ/ trong 'think' đặt đầu lưỡi chạm răng trên; 'but' đọc yếu bət; bật rõ âm cuối k trong 'drink'.",
      "chunks": [
       "more popular with young people",
@@ -33380,7 +33380,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Would you like to try coffee from other countries in the future?",
      "vi": "Trong tương lai bạn có muốn thử cà phê từ các nước khác không?",
-     "ipa": "wʊd ju laɪk tə traɪ ˈkɒfi frəm ˈʌðə ˈkʌntriz ɪn ðə ˈfjuːtʃə",
+     "ipa": "wʊd ju laɪk tə tɹaɪ ˈkɒfi fɹəm ˈʌðə ˈkʌntɹiz ɪn ðə ˈfjuːtʃə",
      "link": "'Would you' nói nhanh nối thành wʊdʒə; 'like to' đọc yếu tə; lên giọng nhẹ cuối câu hỏi yes/no.",
      "chunks": [
       "Would you like to try",
@@ -33391,7 +33391,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Yes, I would love to try Italian coffee one day, although I think Vietnamese coffee is already strong and delicious enough for me.",
      "vi": "Có, một ngày nào đó tôi rất muốn thử cà phê Ý, mặc dù tôi nghĩ cà phê Việt Nam đã đủ đậm và ngon đối với tôi rồi.",
-     "ipa": "jes aɪ wəd lʌv tə traɪ ɪˈtæliən ˈkɒfi wʌn deɪ ɔːlˈðəʊ aɪ θɪŋk ˌvjetnəˈmiːz ˈkɒfi ɪz ɔːlˈredi strɒŋ ənd dɪˈlɪʃəs ɪˈnʌf fə miː",
+     "ipa": "jes aɪ wəd lʌv tə tɹaɪ ɪˈtæliən ˈkɒfi wʌn deɪ ɔːlˈðəʊ aɪ θɪŋk ˌvjetnəˈmiːz ˈkɒfi ɪz ɔːlˈɹedi stɹɒŋ ənd dɪˈlɪʃəs ɪˈnʌf fə miː",
      "link": "'would love to' là cụm mở đầu lịch sự; âm /ð/ trong 'although' để lưỡi giữa hai hàm răng; 'strong and' nối âm.",
      "chunks": [
       "I would love to try",
@@ -33444,7 +33444,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Let us talk about public transport. How do you usually travel to work or university?",
      "vi": "Chúng ta hãy nói về phương tiện công cộng. Bạn thường đi làm hoặc đi học bằng phương tiện gì?",
-     "ipa": "let əs tɔːk əˈbaʊt ˈpʌblɪk ˈtrænspɔːt. haʊ də jə ˈjuːʒuəli ˈtrævəl tə wɜːk ɔː ˌjuːnɪˈvɜːsəti",
+     "ipa": "let əs tɔːk əˈbaʊt ˈpʌblɪk ˈtɹænspɔːt. haʊ də jə ˈjuːʒuəli ˈtɹævəl tə wɜːk ɔː ˌjuːnɪˈvɜːsəti",
      "link": "'public transport' nhấn âm đầu mỗi từ; 'travel to' đọc yếu tə; câu hỏi How xuống giọng.",
      "chunks": [
       "public transport",
@@ -33455,7 +33455,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I usually take the bus because it is cheap and the stop is only five minutes from my house on foot.",
      "vi": "Tôi thường đi xe buýt vì nó rẻ và điểm dừng chỉ cách nhà tôi năm phút đi bộ.",
-     "ipa": "aɪ ˈjuːʒuəli teɪk ðə bʌs bɪˈkɒz ɪt ɪz tʃiːp ənd ðə stɒp ɪz ˈəʊnli faɪv ˈmɪnɪts frəm maɪ haʊs ɒn fʊt",
+     "ipa": "aɪ ˈjuːʒuəli teɪk ðə bʌs bɪˈkɒz ɪt ɪz tʃiːp ənd ðə stɒp ɪz ˈəʊnli faɪv ˈmɪnɪts fɹəm maɪ haʊs ɒn fʊt",
      "link": "Nối âm 'stop is'; âm cuối p trong 'cheap' và 'stop' phải bật rõ; 'on foot' là cụm cố định.",
      "chunks": [
       "take the bus",
@@ -33467,7 +33467,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Is public transport in your city convenient?",
      "vi": "Phương tiện công cộng ở thành phố của bạn có thuận tiện không?",
-     "ipa": "ɪz ˈpʌblɪk ˈtrænspɔːt ɪn jə ˈsɪti kənˈviːniənt",
+     "ipa": "ɪz ˈpʌblɪk ˈtɹænspɔːt ɪn jə ˈsɪti kənˈviːniənt",
      "link": "Câu hỏi yes/no lên giọng ở cuối, rơi vào 'convenient'.",
      "chunks": [
       "in your city"
@@ -33477,7 +33477,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "It is getting better. There are more bus routes now than five years ago, but the buses are still very crowded during the rush hour.",
      "vi": "Nó đang tốt dần lên. Hiện có nhiều tuyến xe buýt hơn so với năm năm trước, nhưng xe vẫn rất đông vào giờ cao điểm.",
-     "ipa": "ɪt ɪz ˈɡetɪŋ ˈbetə. ðeə ə mɔː bʌs ruːts naʊ ðən faɪv jɪəz əˈɡəʊ bət ðə ˈbʌsɪz ə stɪl ˈveri ˈkraʊdɪd ˈdjʊərɪŋ ðə rʌʃ ˈaʊə",
+     "ipa": "ɪt ɪz ˈɡetɪŋ ˈbetə. ðeə ə mɔː bʌs ɹuːts naʊ ðən faɪv jɪəz əˈɡəʊ bət ðə ˈbʌsɪz ə stɪl ˈveɹi ˈkɹaʊdɪd ˈdjʊəɹɪŋ ðə ɹʌʃ ˈaʊə",
      "link": "Nhấn 'still very crowded' ở vế sau; 'more bus routes' đọc liền một nhịp.",
      "chunks": [
       "getting better",
@@ -33489,7 +33489,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Do you prefer travelling by bus or by motorbike?",
      "vi": "Bạn thích đi lại bằng xe buýt hay xe máy hơn?",
-     "ipa": "də jə prɪˈfɜː ˈtrævəlɪŋ baɪ bʌs ɔː baɪ ˈməʊtəbaɪk",
+     "ipa": "də jə pɹɪˈfɜː ˈtɹævəlɪŋ baɪ bʌs ɔː baɪ ˈməʊtəbaɪk",
      "link": "'by bus / by motorbike' song song: vế đầu lên giọng, vế sau xuống giọng.",
      "chunks": [
       "travelling by bus",
@@ -33500,7 +33500,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "For short trips I prefer my motorbike because it is faster, but for longer journeys across the city I choose the bus so that I can read or rest.",
      "vi": "Với những chuyến đi ngắn tôi thích xe máy hơn vì nhanh hơn, nhưng với những chuyến dài qua thành phố tôi chọn xe buýt để có thể đọc sách hoặc nghỉ ngơi.",
-     "ipa": "fə ʃɔːt trɪps aɪ prɪˈfɜː maɪ ˈməʊtəbaɪk bɪˈkɒz ɪt ɪz ˈfɑːstə bət fə ˈlɒŋɡə ˈdʒɜːniz əˈkrɒs ðə ˈsɪti aɪ tʃuːz ðə bʌs səʊ ðət aɪ kən riːd ɔː rest",
+     "ipa": "fə ʃɔːt tɹɪps aɪ pɹɪˈfɜː maɪ ˈməʊtəbaɪk bɪˈkɒz ɪt ɪz ˈfɑːstə bət fə ˈlɒŋɡə ˈdʒɜːniz əˈkɹɒs ðə ˈsɪti aɪ tʃuːz ðə bʌs səʊ ðət aɪ kən ɹiːd ɔː ɹest",
      "link": "Cấu trúc song song 'For short trips... but for longer journeys...' ngắt nhịp ở dấu phẩy; 'so that' nối liền, 'can' đọc yếu kən.",
      "chunks": [
       "For short trips",
@@ -33513,7 +33513,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "How could public transport be improved in your city?",
      "vi": "Phương tiện công cộng ở thành phố của bạn có thể được cải thiện như thế nào?",
-     "ipa": "haʊ kʊd ˈpʌblɪk ˈtrænspɔːt bi ɪmˈpruːvd ɪn jə ˈsɪti",
+     "ipa": "haʊ kʊd ˈpʌblɪk ˈtɹænspɔːt bi ɪmˈpɹuːvd ɪn jə ˈsɪti",
      "link": "'could public' nối âm nhẹ; nhấn 'improved'; câu hỏi How xuống giọng.",
      "chunks": [
       "be improved",
@@ -33524,7 +33524,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I think the city should build more metro lines and make tickets cheaper for students, so fewer people need to drive every day.",
      "vi": "Tôi nghĩ thành phố nên xây thêm các tuyến tàu điện ngầm và giảm giá vé cho học sinh, sinh viên, để ít người phải tự lái xe mỗi ngày hơn.",
-     "ipa": "aɪ θɪŋk ðə ˈsɪti ʃəd bɪld mɔː ˈmetrəʊ laɪnz ənd meɪk ˈtɪkɪts ˈtʃiːpə fə ˈstjuːdnts səʊ ˈfjuːə ˈpiːpəl niːd tə draɪv ˈevri deɪ",
+     "ipa": "aɪ θɪŋk ðə ˈsɪti ʃəd bɪld mɔː ˈmetɹəʊ laɪnz ənd meɪk ˈtɪkɪts ˈtʃiːpə fə ˈstjuːdnts səʊ ˈfjuːə ˈpiːpəl niːd tə dɹaɪv ˈevɹi deɪ",
      "link": "'should' đọc yếu ʃəd; liệt kê 'metro lines and make tickets cheaper' nhấn đều hai vế; bật rõ 'need to drive'.",
      "chunks": [
       "build more metro lines",
@@ -33577,7 +33577,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Now I am going to give you a topic and I would like you to talk about it for one to two minutes. I would like you to describe a meal you enjoyed with your family.",
      "vi": "Bây giờ tôi sẽ đưa cho bạn một chủ đề và bạn hãy nói về nó trong một đến hai phút. Bạn hãy mô tả một bữa ăn ngon mà bạn đã thưởng thức cùng gia đình.",
-     "ipa": "naʊ aɪ əm ˈɡəʊɪŋ tə ɡɪv ju ə ˈtɒpɪk ənd aɪ wəd laɪk ju tə tɔːk əˈbaʊt ɪt fə wʌn tə tuː ˈmɪnɪts. aɪ wəd laɪk ju tə dɪˈskraɪb ə miːl ju ɪnˈdʒɔɪd wɪð jə ˈfæməli",
+     "ipa": "naʊ aɪ əm ˈɡəʊɪŋ tə ɡɪv ju ə ˈtɒpɪk ənd aɪ wəd laɪk ju tə tɔːk əˈbaʊt ɪt fə wʌn tə tuː ˈmɪnɪts. aɪ wəd laɪk ju tə dɪˈskɹaɪb ə miːl ju ɪnˈdʒɔɪd wɪð jə ˈfæməli",
      "link": "Lời dẫn của giám khảo đọc rõ từng phần; 'going to' đọc gọn ɡəʊɪŋ tə.",
      "chunks": [
       "I am going to give you a topic",
@@ -33589,7 +33589,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I would like to talk about a family hotpot dinner at my grandmother's house last winter, on the evening before the Lunar New Year holiday.",
      "vi": "Tôi muốn kể về một bữa lẩu gia đình tại nhà bà tôi vào mùa đông năm ngoái, vào buổi tối trước kỳ nghỉ Tết Nguyên đán.",
-     "ipa": "aɪ wəd laɪk tə tɔːk əˈbaʊt ə ˈfæməli ˈhɒtpɒt ˈdɪnə ət maɪ ˈɡrænmʌðəz haʊs lɑːst ˈwɪntə ɒn ði ˈiːvnɪŋ bɪˈfɔː ðə ˈluːnə njuː jɪə ˈhɒlədeɪ",
+     "ipa": "aɪ wəd laɪk tə tɔːk əˈbaʊt ə ˈfæməli ˈhɒtpɒt ˈdɪnə ət maɪ ˈɡɹænmʌðəz haʊs lɑːst ˈwɪntə ɒn ði ˈiːvnɪŋ bɪˈfɔː ðə ˈluːnə njuː jɪə ˈhɒlədeɪ",
      "link": "Mở bài Part 2 bằng cụm 'I would like to talk about'; nối âm 'dinner at'; âm /ð/ trong 'grandmother's'.",
      "chunks": [
       "I would like to talk about",
@@ -33602,7 +33602,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "My grandmother prepared a huge pot of chicken broth with mushrooms, fresh vegetables and thin slices of beef. Around the table there were my parents, my younger brother, two cousins and me, and everyone helped to cook the food together in the middle of the table.",
      "vi": "Bà tôi đã chuẩn bị một nồi nước dùng gà lớn với nấm, rau tươi và những lát thịt bò mỏng. Quanh bàn có bố mẹ tôi, em trai tôi, hai anh chị em họ và tôi, mọi người cùng nhau nhúng đồ ăn ở giữa bàn.",
-     "ipa": "maɪ ˈɡrænmʌðə prɪˈpeəd ə hjuːdʒ pɒt əv ˈtʃɪkɪn brɒθ wɪð ˈmʌʃruːmz freʃ ˈvedʒtəbəlz ənd θɪn ˈslaɪsɪz əv biːf. əˈraʊnd ðə ˈteɪbəl ðeə wə maɪ ˈpeərənts maɪ ˈjʌŋɡə ˈbrʌðə tuː ˈkʌzənz ənd miː ənd ˈevriwʌn helpt tə kʊk ðə fuːd təˈɡeðə ɪn ðə ˈmɪdəl əv ðə ˈteɪbəl",
+     "ipa": "maɪ ˈɡɹænmʌðə pɹɪˈpeəd ə hjuːdʒ pɒt əv ˈtʃɪkɪn bɹɒθ wɪð ˈmʌʃɹuːmz fɹeʃ ˈvedʒtəbəlz ənd θɪn ˈslaɪsɪz əv biːf. əˈɹaʊnd ðə ˈteɪbəl ðeə wə maɪ ˈpeəɹənts maɪ ˈjʌŋɡə ˈbɹʌðə tuː ˈkʌzənz ənd miː ənd ˈevɹiwʌn helpt tə kʊk ðə fuːd təˈɡeðə ɪn ðə ˈmɪdəl əv ðə ˈteɪbəl",
      "link": "Danh sách món ăn đọc theo nhịp, mỗi món ngắt nhẹ; phân biệt /θ/ trong 'broth' và /ð/ trong 'together'; 'pot of' nối âm.",
      "chunks": [
       "a huge pot of chicken broth",
@@ -33615,7 +33615,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "What made the meal special was not only the taste, although the broth was rich and delicious. The best part was the atmosphere: we told funny stories from our childhood, my grandfather sang an old song, and nobody looked at their phones for the whole evening.",
      "vi": "Điều làm bữa ăn trở nên đặc biệt không chỉ là hương vị, dù nước dùng rất đậm đà và ngon. Phần tuyệt nhất là bầu không khí: chúng tôi kể những câu chuyện vui thời thơ ấu, ông tôi hát một bài hát cũ, và không ai nhìn vào điện thoại suốt cả buổi tối.",
-     "ipa": "wɒt meɪd ðə miːl ˈspeʃəl wəz nɒt ˈəʊnli ðə teɪst ɔːlˈðəʊ ðə brɒθ wəz rɪtʃ ənd dɪˈlɪʃəs. ðə best pɑːt wəz ði ˈætməsfɪə wi təʊld ˈfʌni ˈstɔːriz frəm aʊə ˈtʃaɪldhʊd maɪ ˈɡrænfɑːðə sæŋ ən əʊld sɒŋ ənd ˈnəʊbədi lʊkt ət ðeə fəʊnz fə ðə həʊl ˈiːvnɪŋ",
+     "ipa": "wɒt meɪd ðə miːl ˈspeʃəl wəz nɒt ˈəʊnli ðə teɪst ɔːlˈðəʊ ðə bɹɒθ wəz ɹɪtʃ ənd dɪˈlɪʃəs. ðə best pɑːt wəz ði ˈætməsfɪə wi təʊld ˈfʌni ˈstɔːɹiz fɹəm aʊə ˈtʃaɪldhʊd maɪ ˈɡɹænfɑːðə sæŋ ən əʊld sɒŋ ənd ˈnəʊbədi lʊkt ət ðeə fəʊnz fə ðə həʊl ˈiːvnɪŋ",
      "link": "Cấu trúc nhấn mạnh 'What made the meal special was...' nhấn vào 'special'; ngắt rõ sau 'atmosphere'.",
      "chunks": [
       "What made the meal special",
@@ -33628,7 +33628,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I enjoyed that meal so much because it reminded me that a great meal is really about the people around the table. These days everyone in my family is busy with work and study, so evenings like that have become rare, and I hope we can repeat the dinner again this winter.",
      "vi": "Tôi rất thích bữa ăn đó vì nó nhắc tôi rằng một bữa ăn ngon thật ra nằm ở những người ngồi quanh bàn. Ngày nay mọi người trong gia đình tôi đều bận rộn với công việc và học tập, nên những buổi tối như vậy đã trở nên hiếm hoi, và tôi hy vọng chúng tôi có thể lặp lại bữa tối đó vào mùa đông năm nay.",
-     "ipa": "aɪ ɪnˈdʒɔɪd ðæt miːl səʊ mʌtʃ bɪˈkɒz ɪt rɪˈmaɪndɪd mi ðət ə ɡreɪt miːl ɪz ˈrɪəli əˈbaʊt ðə ˈpiːpəl əˈraʊnd ðə ˈteɪbəl. ðiːz deɪz ˈevriwʌn ɪn maɪ ˈfæməli ɪz ˈbɪzi wɪð wɜːk ənd ˈstʌdi səʊ ˈiːvnɪŋz laɪk ðæt həv bɪˈkʌm reə ənd aɪ həʊp wi kən rɪˈpiːt ðə ˈdɪnə əˈɡen ðɪs ˈwɪntə",
+     "ipa": "aɪ ɪnˈdʒɔɪd ðæt miːl səʊ mʌtʃ bɪˈkɒz ɪt ɹɪˈmaɪndɪd mi ðət ə ɡɹeɪt miːl ɪz ˈɹɪəli əˈbaʊt ðə ˈpiːpəl əˈɹaʊnd ðə ˈteɪbəl. ðiːz deɪz ˈevɹiwʌn ɪn maɪ ˈfæməli ɪz ˈbɪzi wɪð wɜːk ənd ˈstʌdi səʊ ˈiːvnɪŋz laɪk ðæt həv bɪˈkʌm ɹeə ənd aɪ həʊp wi kən ɹɪˈpiːt ðə ˈdɪnə əˈɡen ðɪs ˈwɪntə",
      "link": "'reminded me that' nối liền mạch; kết bài xuống giọng dứt khoát ở 'this winter'; nhấn 'rare'.",
      "chunks": [
       "reminded me that",
@@ -33652,7 +33652,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Not very often, maybe three or four times a year on special occasions, which is exactly why that hotpot dinner stays in my memory so clearly.",
      "vi": "Không thường xuyên lắm, có lẽ ba hoặc bốn lần một năm vào những dịp đặc biệt, và đó chính là lý do bữa lẩu đó còn in rõ trong ký ức của tôi.",
-     "ipa": "nɒt ˈveri ˈɒfən ˈmeɪbi θriː ɔː fɔː taɪmz ə jɪə ɒn ˈspeʃəl əˈkeɪʒənz wɪtʃ ɪz ɪɡˈzæktli waɪ ðæt ˈhɒtpɒt ˈdɪnə steɪz ɪn maɪ ˈmeməri səʊ ˈklɪəli",
+     "ipa": "nɒt ˈveɹi ˈɒfən ˈmeɪbi θɹiː ɔː fɔː taɪmz ə jɪə ɒn ˈspeʃəl əˈkeɪʒənz wɪtʃ ɪz ɪɡˈzæktli waɪ ðæt ˈhɒtpɒt ˈdɪnə steɪz ɪn maɪ ˈmeməɹi səʊ ˈklɪəli",
      "link": "'three or four times a year' đọc thành một nhịp; âm /θ/ trong 'three'; nhấn 'exactly why' và 'so clearly'.",
      "chunks": [
       "Not very often",
@@ -33706,7 +33706,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Now I would like you to talk about a topic for one to two minutes. Please describe a decision that changed your life.",
      "vi": "Bây giờ bạn hãy nói về một chủ đề trong một đến hai phút. Hãy mô tả một quyết định đã thay đổi cuộc đời bạn.",
-     "ipa": "naʊ aɪ wəd laɪk ju tə tɔːk əˈbaʊt ə ˈtɒpɪk fə wʌn tə tuː ˈmɪnɪts. pliːz dɪˈskraɪb ə dɪˈsɪʒən ðət tʃeɪndʒd jə laɪf",
+     "ipa": "naʊ aɪ wəd laɪk ju tə tɔːk əˈbaʊt ə ˈtɒpɪk fə wʌn tə tuː ˈmɪnɪts. pliːz dɪˈskɹaɪb ə dɪˈsɪʒən ðət tʃeɪndʒd jə laɪf",
      "link": "Lời dẫn trang trọng đọc chậm, rõ; 'changed your' nối âm.",
      "chunks": [
       "talk about a topic",
@@ -33717,7 +33717,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "The most important decision I have ever made was leaving a comfortable office job in sales three years ago in order to train as a primary school teacher.",
      "vi": "Quyết định quan trọng nhất tôi từng đưa ra là rời bỏ một công việc văn phòng thoải mái trong ngành bán hàng ba năm trước để đi học và trở thành giáo viên tiểu học.",
-     "ipa": "ðə məʊst ɪmˈpɔːtənt dɪˈsɪʒən aɪ həv ˈevə meɪd wəz ˈliːvɪŋ ə ˈkʌmftəbəl ˈɒfɪs dʒɒb ɪn seɪlz θriː jɪəz əˈɡəʊ ɪn ˈɔːdə tə treɪn əz ə ˈpraɪməri skuːl ˈtiːtʃə",
+     "ipa": "ðə məʊst ɪmˈpɔːtənt dɪˈsɪʒən aɪ həv ˈevə meɪd wəz ˈliːvɪŋ ə ˈkʌmftəbəl ˈɒfɪs dʒɒb ɪn seɪlz θɹiː jɪəz əˈɡəʊ ɪn ˈɔːdə tə tɹeɪn əz ə ˈpɹaɪməɹi skuːl ˈtiːtʃə",
      "link": "Mở bài bằng cấu trúc so sánh nhất 'The most important decision I have ever made'; ngắt nhịp sau 'three years ago'; 'in order to' đọc liền.",
      "chunks": [
       "The most important decision I have ever made",
@@ -33729,7 +33729,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "At that time I was earning a good salary, but I felt empty at the end of every working day because my job was only about numbers and targets. One weekend I volunteered at a community class for poor children in my hometown, and seeing their excitement when they learned something new made me realise what I truly wanted to do with my life.",
      "vi": "Khi đó tôi có mức lương tốt, nhưng cuối mỗi ngày làm việc tôi thấy trống rỗng vì công việc chỉ xoay quanh các con số và chỉ tiêu. Một cuối tuần, tôi làm tình nguyện tại một lớp học cộng đồng cho trẻ em nghèo ở quê nhà, và khi thấy sự hào hứng của các em lúc học được điều mới, tôi nhận ra mình thật sự muốn làm gì trong đời.",
-     "ipa": "ət ðæt taɪm aɪ wəz ˈɜːnɪŋ ə ɡʊd ˈsæləri bət aɪ felt ˈempti ət ði end əv ˈevri ˈwɜːkɪŋ deɪ bɪˈkɒz maɪ dʒɒb wəz ˈəʊnli əˈbaʊt ˈnʌmbəz ənd ˈtɑːɡɪts. wʌn ˌwiːkˈend aɪ ˌvɒlənˈtɪəd ət ə kəˈmjuːnəti klɑːs fə pʊə ˈtʃɪldrən ɪn maɪ ˈhəʊmtaʊn ənd ˈsiːɪŋ ðeə ɪkˈsaɪtmənt wen ðeɪ lɜːnd ˈsʌmθɪŋ njuː meɪd mi ˈrɪəlaɪz wɒt aɪ ˈtruːli ˈwɒntɪd tə duː wɪð maɪ laɪf",
+     "ipa": "ət ðæt taɪm aɪ wəz ˈɜːnɪŋ ə ɡʊd ˈsæləɹi bət aɪ felt ˈempti ət ði end əv ˈevɹi ˈwɜːkɪŋ deɪ bɪˈkɒz maɪ dʒɒb wəz ˈəʊnli əˈbaʊt ˈnʌmbəz ənd ˈtɑːɡɪts. wʌn ˌwiːkˈend aɪ ˌvɒlənˈtɪəd ət ə kəˈmjuːnəti klɑːs fə pʊə ˈtʃɪldɹən ɪn maɪ ˈhəʊmtaʊn ənd ˈsiːɪŋ ðeə ɪkˈsaɪtmənt wen ðeɪ lɜːnd ˈsʌmθɪŋ njuː meɪd mi ˈɹɪəlaɪz wɒt aɪ ˈtɹuːli ˈwɒntɪd tə duː wɪð maɪ laɪf",
      "link": "Tương phản 'earning a good salary / felt empty' - nhấn 'empty'; cụm phân từ 'seeing their excitement...' mở đầu vế sau, ngắt nhẹ sau đó.",
      "chunks": [
       "At that time",
@@ -33742,7 +33742,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "The change was not easy at all. I had to study in the evenings for a teaching certificate, live on much less money for over a year, and ignore relatives who said I was throwing away a safe career. Nevertheless, I kept going because for the first time my daily work had a clear meaning.",
      "vi": "Sự thay đổi đó không hề dễ dàng. Tôi phải học vào buổi tối để lấy chứng chỉ sư phạm, sống với ít tiền hơn nhiều trong hơn một năm, và bỏ qua những người thân nói rằng tôi đang vứt bỏ một sự nghiệp an toàn. Tuy vậy, tôi vẫn tiếp tục vì lần đầu tiên công việc hằng ngày của tôi có ý nghĩa rõ ràng.",
-     "ipa": "ðə tʃeɪndʒ wəz nɒt ˈiːzi ət ɔːl. aɪ həd tə ˈstʌdi ɪn ði ˈiːvnɪŋz fər ə ˈtiːtʃɪŋ səˈtɪfɪkət lɪv ɒn mʌtʃ les ˈmʌni fər ˈəʊvə ə jɪə ənd ɪɡˈnɔː ˈrelətɪvz huː sed aɪ wəz ˈθrəʊɪŋ əˈweɪ ə seɪf kəˈrɪə. ˌnevəðəˈles aɪ kept ˈɡəʊɪŋ bɪˈkɒz fə ðə fɜːst taɪm maɪ ˈdeɪli wɜːk həd ə klɪə ˈmiːnɪŋ",
+     "ipa": "ðə tʃeɪndʒ wəz nɒt ˈiːzi ət ɔːl. aɪ həd tə ˈstʌdi ɪn ði ˈiːvnɪŋz fəɹ ə ˈtiːtʃɪŋ səˈtɪfɪkət lɪv ɒn mʌtʃ les ˈmʌni fəɹ ˈəʊvə ə jɪə ənd ɪɡˈnɔː ˈɹelətɪvz huː sed aɪ wəz ˈθɹəʊɪŋ əˈweɪ ə seɪf kəˈɹɪə. ˌnevəðəˈles aɪ kept ˈɡəʊɪŋ bɪˈkɒz fə ðə fɜːst taɪm maɪ ˈdeɪli wɜːk həd ə klɪə ˈmiːnɪŋ",
      "link": "'not easy at all' nhấn 'at all'; liệt kê 'study..., live..., and ignore...' đọc đều nhịp; 'Nevertheless' mở câu kết, ngắt sau đó.",
      "chunks": [
       "not easy at all",
@@ -33755,7 +33755,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Looking back, that single decision changed almost everything: my daily routine, my friendships and even the way I judge success. I earn less than before, yet I go home tired but satisfied, and I honestly believe that taking a risk for meaningful work is one of the bravest things a person can do.",
      "vi": "Nhìn lại, quyết định duy nhất đó đã thay đổi gần như mọi thứ: thói quen sinh hoạt, các mối quan hệ bạn bè và cả cách tôi đánh giá thành công. Tôi kiếm được ít tiền hơn trước, nhưng tôi về nhà với sự mệt mỏi đầy thỏa mãn, và tôi thật lòng tin rằng dám mạo hiểm vì một công việc có ý nghĩa là một trong những điều dũng cảm nhất một người có thể làm.",
-     "ipa": "ˈlʊkɪŋ bæk ðæt ˈsɪŋɡəl dɪˈsɪʒən tʃeɪndʒd ˈɔːlməʊst ˈevriθɪŋ maɪ ˈdeɪli ruːˈtiːn maɪ ˈfrendʃɪps ənd ˈiːvən ðə weɪ aɪ dʒʌdʒ səkˈses. aɪ ɜːn les ðən bɪˈfɔː jet aɪ ɡəʊ həʊm ˈtaɪəd bət ˈsætɪsfaɪd ənd aɪ ˈɒnɪstli bɪˈliːv ðət ˈteɪkɪŋ ə rɪsk fə ˈmiːnɪŋfəl wɜːk ɪz wʌn əv ðə ˈbreɪvɪst θɪŋz ə ˈpɜːsən kən duː",
+     "ipa": "ˈlʊkɪŋ bæk ðæt ˈsɪŋɡəl dɪˈsɪʒən tʃeɪndʒd ˈɔːlməʊst ˈevɹiθɪŋ maɪ ˈdeɪli ɹuːˈtiːn maɪ ˈfɹendʃɪps ənd ˈiːvən ðə weɪ aɪ dʒʌdʒ səkˈses. aɪ ɜːn les ðən bɪˈfɔː jet aɪ ɡəʊ həʊm ˈtaɪəd bət ˈsætɪsfaɪd ənd aɪ ˈɒnɪstli bɪˈliːv ðət ˈteɪkɪŋ ə ɹɪsk fə ˈmiːnɪŋfəl wɜːk ɪz wʌn əv ðə ˈbɹeɪvɪst θɪŋz ə ˈpɜːsən kən duː",
      "link": "'Looking back' mở kết bài, ngắt sau dấu phẩy; tương phản 'earn less... yet... tired but satisfied'; âm /θ/ trong 'things'.",
      "chunks": [
       "Looking back",
@@ -33768,7 +33768,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Thank you. Do you think most people are afraid of making big life decisions?",
      "vi": "Cảm ơn bạn. Bạn có nghĩ phần lớn mọi người đều sợ đưa ra những quyết định lớn trong đời không?",
-     "ipa": "θæŋk juː. də jə θɪŋk məʊst ˈpiːpəl ə əˈfreɪd əv ˈmeɪkɪŋ bɪɡ laɪf dɪˈsɪʒənz",
+     "ipa": "θæŋk juː. də jə θɪŋk məʊst ˈpiːpəl ə əˈfɹeɪd əv ˈmeɪkɪŋ bɪɡ laɪf dɪˈsɪʒənz",
      "link": "Câu hỏi yes/no lên giọng cuối; 'afraid of making' nối âm.",
      "chunks": [
       "most people",
@@ -33780,7 +33780,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Yes, I do, because a big decision usually means giving up security and facing an uncertain future, so many people prefer to stay unhappy rather than take the risk of change.",
      "vi": "Tôi nghĩ là có, vì một quyết định lớn thường đồng nghĩa với việc từ bỏ sự an toàn và đối mặt với một tương lai không chắc chắn, nên nhiều người thà ở yên trong sự không hạnh phúc còn hơn mạo hiểm thay đổi.",
-     "ipa": "jes aɪ duː bɪˈkɒz ə bɪɡ dɪˈsɪʒən ˈjuːʒuəli miːnz ˈɡɪvɪŋ ʌp sɪˈkjʊərəti ənd ˈfeɪsɪŋ ən ʌnˈsɜːtən ˈfjuːtʃə səʊ ˈmeni ˈpiːpəl prɪˈfɜː tə steɪ ʌnˈhæpi ˈrɑːðə ðən teɪk ðə rɪsk əv tʃeɪndʒ",
+     "ipa": "jes aɪ duː bɪˈkɒz ə bɪɡ dɪˈsɪʒən ˈjuːʒuəli miːnz ˈɡɪvɪŋ ʌp sɪˈkjʊəɹəti ənd ˈfeɪsɪŋ ən ʌnˈsɜːtən ˈfjuːtʃə səʊ ˈmeni ˈpiːpəl pɹɪˈfɜː tə steɪ ʌnˈhæpi ˈɹɑːðə ðən teɪk ðə ɹɪsk əv tʃeɪndʒ",
      "link": "Trả lời ngắn 'Yes, I do' rồi mở rộng; hai cụm 'giving up... and facing...' song song đọc đều nhịp; 'rather than' nối liền.",
      "chunks": [
       "giving up security",
@@ -33844,7 +33844,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I believe homes will become smaller but far smarter. Because land in city centres is extremely expensive, most young people will live in compact apartments where technology controls the lighting, the temperature and even the cleaning, so a small space can still feel comfortable.",
      "vi": "Tôi tin rằng nhà ở sẽ trở nên nhỏ hơn nhưng thông minh hơn nhiều. Vì đất ở trung tâm thành phố cực kỳ đắt, phần lớn người trẻ sẽ sống trong các căn hộ nhỏ gọn, nơi công nghệ điều khiển ánh sáng, nhiệt độ và cả việc dọn dẹp, để một không gian nhỏ vẫn có thể thoải mái.",
-     "ipa": "aɪ bɪˈliːv həʊmz wəl bɪˈkʌm ˈsmɔːlə bət fɑː ˈsmɑːtə. bɪˈkɒz lænd ɪn ˈsɪti ˈsentəz ɪz ɪkˈstriːmli ɪkˈspensɪv məʊst jʌŋ ˈpiːpəl wəl lɪv ɪn kəmˈpækt əˈpɑːtmənts weə tekˈnɒlədʒi kənˈtrəʊlz ðə ˈlaɪtɪŋ ðə ˈtemprətʃə ənd ˈiːvən ðə ˈkliːnɪŋ səʊ ə smɔːl speɪs kən stɪl fiːl ˈkʌmftəbəl",
+     "ipa": "aɪ bɪˈliːv həʊmz wəl bɪˈkʌm ˈsmɔːlə bət fɑː ˈsmɑːtə. bɪˈkɒz lænd ɪn ˈsɪti ˈsentəz ɪz ɪkˈstɹiːmli ɪkˈspensɪv məʊst jʌŋ ˈpiːpəl wəl lɪv ɪn kəmˈpækt əˈpɑːtmənts weə tekˈnɒlədʒi kənˈtɹəʊlz ðə ˈlaɪtɪŋ ðə ˈtempɹətʃə ənd ˈiːvən ðə ˈkliːnɪŋ səʊ ə smɔːl speɪs kən stɪl fiːl ˈkʌmftəbəl",
      "link": "Tương phản 'smaller but far smarter' nhấn cả hai tính từ; liệt kê 'the lighting, the temperature and even the cleaning' tăng dần, nhấn 'even the cleaning'.",
      "chunks": [
       "become smaller but far smarter",
@@ -33857,7 +33857,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Do you think more people will choose to live in the countryside instead?",
      "vi": "Bạn có nghĩ nhiều người sẽ chọn sống ở nông thôn thay vào đó không?",
-     "ipa": "də jə θɪŋk mɔː ˈpiːpəl wəl tʃuːz tə lɪv ɪn ðə ˈkʌntrisaɪd ɪnˈsted",
+     "ipa": "də jə θɪŋk mɔː ˈpiːpəl wəl tʃuːz tə lɪv ɪn ðə ˈkʌntɹisaɪd ɪnˈsted",
      "link": "Câu hỏi yes/no lên giọng ở 'instead' cuối câu.",
      "chunks": [
       "choose to live",
@@ -33868,7 +33868,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "To some extent, yes. Remote work now allows many office workers to live outside the city, where houses are cheaper and the air is cleaner. However, cities will always attract people because of better hospitals, universities and entertainment, so I expect a balance between the two rather than a complete move to the countryside.",
      "vi": "Ở một mức độ nào đó thì đúng vậy. Làm việc từ xa hiện cho phép nhiều nhân viên văn phòng sống ngoài thành phố, nơi nhà rẻ hơn và không khí trong lành hơn. Tuy nhiên, thành phố sẽ luôn thu hút mọi người nhờ bệnh viện, trường đại học và dịch vụ giải trí tốt hơn, nên tôi dự đoán sẽ có sự cân bằng giữa hai lựa chọn thay vì một cuộc chuyển dịch hoàn toàn về nông thôn.",
-     "ipa": "tə sʌm ɪkˈstent jes. rɪˈməʊt wɜːk naʊ əˈlaʊz ˈmeni ˈɒfɪs ˈwɜːkəz tə lɪv ˌaʊtˈsaɪd ðə ˈsɪti weə ˈhaʊzɪz ə ˈtʃiːpə ənd ði eə ɪz ˈkliːnə. haʊˈevə ˈsɪtiz wəl ˈɔːlweɪz əˈtrækt ˈpiːpəl bɪˈkɒz əv ˈbetə ˈhɒspɪtəlz ˌjuːnɪˈvɜːsətiz ənd ˌentəˈteɪnmənt səʊ aɪ ɪkˈspekt ə ˈbæləns bɪˈtwiːn ðə tuː ˈrɑːðə ðən ə kəmˈpliːt muːv tə ðə ˈkʌntrisaɪd",
+     "ipa": "tə sʌm ɪkˈstent jes. ɹɪˈməʊt wɜːk naʊ əˈlaʊz ˈmeni ˈɒfɪs ˈwɜːkəz tə lɪv ˌaʊtˈsaɪd ðə ˈsɪti weə ˈhaʊzɪz ə ˈtʃiːpə ənd ði eə ɪz ˈkliːnə. haʊˈevə ˈsɪtiz wəl ˈɔːlweɪz əˈtɹækt ˈpiːpəl bɪˈkɒz əv ˈbetə ˈhɒspɪtəlz ˌjuːnɪˈvɜːsətiz ənd ˌentəˈteɪnmənt səʊ aɪ ɪkˈspekt ə ˈbæləns bɪˈtwiːn ðə tuː ˈɹɑːðə ðən ə kəmˈpliːt muːv tə ðə ˈkʌntɹisaɪd",
      "link": "Mở đầu nhượng bộ 'To some extent, yes'; 'However' mở vế đối lập; kết bằng 'rather than' dẫn về kết luận cân bằng.",
      "chunks": [
       "To some extent",
@@ -33892,7 +33892,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "In my view, they should build more social housing near public transport and limit the number of empty investment properties in city centres. If homes are treated mainly as products for profit, ordinary families will never be able to compete, so housing policy has to protect residents first.",
      "vi": "Theo tôi, chính phủ nên xây thêm nhà ở xã hội gần các tuyến giao thông công cộng và hạn chế số căn hộ đầu tư bỏ trống ở trung tâm thành phố. Nếu nhà ở bị coi chủ yếu là hàng hóa để kiếm lời, các gia đình bình thường sẽ không bao giờ cạnh tranh nổi, vì vậy chính sách nhà ở phải bảo vệ người dân trước tiên.",
-     "ipa": "ɪn maɪ vjuː ðeɪ ʃəd bɪld mɔː ˈsəʊʃəl ˈhaʊzɪŋ nɪə ˈpʌblɪk ˈtrænspɔːt ənd ˈlɪmɪt ðə ˈnʌmbə əv ˈempti ɪnˈvestmənt ˈprɒpətiz ɪn ˈsɪti ˈsentəz. ɪf həʊmz ə ˈtriːtɪd ˈmeɪnli əz ˈprɒdʌkts fə ˈprɒfɪt ˈɔːdɪnəri ˈfæməliz wəl ˈnevə bi ˈeɪbəl tə kəmˈpiːt səʊ ˈhaʊzɪŋ ˈpɒləsi həz tə prəˈtekt ˈrezɪdənts fɜːst",
+     "ipa": "ɪn maɪ vjuː ðeɪ ʃəd bɪld mɔː ˈsəʊʃəl ˈhaʊzɪŋ nɪə ˈpʌblɪk ˈtɹænspɔːt ənd ˈlɪmɪt ðə ˈnʌmbə əv ˈempti ɪnˈvestmənt ˈpɹɒpətiz ɪn ˈsɪti ˈsentəz. ɪf həʊmz ə ˈtɹiːtɪd ˈmeɪnli əz ˈpɹɒdʌkts fə ˈpɹɒfɪt ˈɔːdɪnəɹi ˈfæməliz wəl ˈnevə bi ˈeɪbəl tə kəmˈpiːt səʊ ˈhaʊzɪŋ ˈpɒləsi həz tə pɹəˈtekt ˈɹezɪdənts fɜːst",
      "link": "'In my view' mở quan điểm; câu điều kiện 'If homes are treated...' đọc liền mạch, nhấn kết 'protect residents first'.",
      "chunks": [
       "In my view",
@@ -33916,7 +33916,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Probably managing growth without destroying quality of life. A future city may have fast transport and tall green buildings, but if it becomes too crowded, too noisy and too expensive, people will not actually enjoy living there, so planners must put human happiness at the centre of every design.",
      "vi": "Có lẽ là quản lý sự tăng trưởng mà không phá hủy chất lượng sống. Một thành phố tương lai có thể có giao thông nhanh và các tòa nhà xanh cao tầng, nhưng nếu nó trở nên quá đông đúc, quá ồn ào và quá đắt đỏ, người dân sẽ không thật sự thích sống ở đó, vì vậy những người lập kế hoạch phải đặt hạnh phúc con người ở trung tâm của mọi thiết kế.",
-     "ipa": "ˈprɒbəbli ˈmænɪdʒɪŋ ɡrəʊθ wɪˈðaʊt dɪˈstrɔɪɪŋ ˈkwɒləti əv laɪf. ə ˈfjuːtʃə ˈsɪti meɪ həv fɑːst ˈtrænspɔːt ənd tɔːl ɡriːn ˈbɪldɪŋz bət ɪf ɪt bɪˈkʌmz tuː ˈkraʊdɪd tuː ˈnɔɪzi ənd tuː ɪkˈspensɪv ˈpiːpəl wəl nɒt ˈæktʃuəli ɪnˈdʒɔɪ ˈlɪvɪŋ ðeə səʊ ˈplænəz məst pʊt ˈhjuːmən ˈhæpinəs ət ðə ˈsentə əv ˈevri dɪˈzaɪn",
+     "ipa": "ˈpɹɒbəbli ˈmænɪdʒɪŋ ɡɹəʊθ wɪˈðaʊt dɪˈstɹɔɪɪŋ ˈkwɒləti əv laɪf. ə ˈfjuːtʃə ˈsɪti meɪ həv fɑːst ˈtɹænspɔːt ənd tɔːl ɡɹiːn ˈbɪldɪŋz bət ɪf ɪt bɪˈkʌmz tuː ˈkɹaʊdɪd tuː ˈnɔɪzi ənd tuː ɪkˈspensɪv ˈpiːpəl wəl nɒt ˈæktʃuəli ɪnˈdʒɔɪ ˈlɪvɪŋ ðeə səʊ ˈplænəz məst pʊt ˈhjuːmən ˈhæpinəs ət ðə ˈsentə əv ˈevɹi dɪˈzaɪn",
      "link": "Ba tính từ 'too crowded, too noisy and too expensive' đọc tăng dần đều nhịp; kết luận nhấn 'human happiness'.",
      "chunks": [
       "managing growth",
@@ -33928,7 +33928,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Thank you very much. That is the end of the speaking test.",
      "vi": "Cảm ơn bạn rất nhiều. Phần thi nói kết thúc ở đây.",
-     "ipa": "θæŋk ju ˈveri mʌtʃ. ðæt ɪz ði end əv ðə ˈspiːkɪŋ test",
+     "ipa": "θæŋk ju ˈveɹi mʌtʃ. ðæt ɪz ði end əv ðə ˈspiːkɪŋ test",
      "link": "Câu kết thúc kỳ thi đọc rõ ràng, xuống giọng dứt khoát.",
      "chunks": [
       "the end of the speaking test"
@@ -33979,7 +33979,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "We have been talking about the media. Why do you think false information spreads so quickly on social media today?",
      "vi": "Chúng ta vừa nói về truyền thông. Theo bạn, vì sao thông tin sai lệch lan truyền nhanh như vậy trên mạng xã hội ngày nay?",
-     "ipa": "wi həv biːn ˈtɔːkɪŋ əˈbaʊt ðə ˈmiːdiə. waɪ də jə θɪŋk fɔːls ˌɪnfəˈmeɪʃən spredz səʊ ˈkwɪkli ɒn ˈsəʊʃəl ˈmiːdiə təˈdeɪ",
+     "ipa": "wi həv biːn ˈtɔːkɪŋ əˈbaʊt ðə ˈmiːdiə. waɪ də jə θɪŋk fɔːls ˌɪnfəˈmeɪʃən spɹedz səʊ ˈkwɪkli ɒn ˈsəʊʃəl ˈmiːdiə təˈdeɪ",
      "link": "Câu hỏi Why xuống giọng; nhấn 'false information' và 'so quickly'.",
      "chunks": [
       "false information",
@@ -33990,7 +33990,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Mainly because emotional content travels faster than careful facts. A shocking headline creates anger or fear within seconds, and most users share it before checking anything, whereas a balanced report takes time to read and rarely produces the same strong reaction.",
      "vi": "Chủ yếu vì nội dung gây xúc động lan truyền nhanh hơn các sự thật được kiểm chứng kỹ. Một tiêu đề gây sốc tạo ra sự giận dữ hoặc sợ hãi chỉ trong vài giây, và hầu hết người dùng chia sẻ nó trước khi kiểm tra bất cứ điều gì, trong khi một bản tin cân bằng cần thời gian để đọc và hiếm khi tạo ra phản ứng mạnh tương tự.",
-     "ipa": "ˈmeɪnli bɪˈkɒz ɪˈməʊʃənəl ˈkɒntent ˈtrævəlz ˈfɑːstə ðən ˈkeəfəl fækts. ə ˈʃɒkɪŋ ˈhedlaɪn kriˈeɪts ˈæŋɡə ɔː fɪə wɪˈðɪn ˈsekəndz ənd məʊst ˈjuːzəz ʃeə ɪt bɪˈfɔː ˈtʃekɪŋ ˈeniθɪŋ ˈweərəz ə ˈbælənst rɪˈpɔːt teɪks taɪm tə riːd ənd ˈreəli prəˈdjuːsɪz ðə seɪm strɒŋ riˈækʃən",
+     "ipa": "ˈmeɪnli bɪˈkɒz ɪˈməʊʃənəl ˈkɒntent ˈtɹævəlz ˈfɑːstə ðən ˈkeəfəl fækts. ə ˈʃɒkɪŋ ˈhedlaɪn kɹiˈeɪts ˈæŋɡə ɔː fɪə wɪˈðɪn ˈsekəndz ənd məʊst ˈjuːzəz ʃeə ɪt bɪˈfɔː ˈtʃekɪŋ ˈeniθɪŋ ˈweəɹəz ə ˈbælənst ɹɪˈpɔːt teɪks taɪm tə ɹiːd ənd ˈɹeəli pɹəˈdjuːsɪz ðə seɪm stɹɒŋ ɹiˈækʃən",
      "link": "Mở đầu trả lời thẳng 'Mainly because...'; 'whereas' mở vế đối lập, nhấn hai phía tương phản.",
      "chunks": [
       "Mainly because",
@@ -34003,7 +34003,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Who should be responsible for stopping false information: the platforms, the government or the users themselves?",
      "vi": "Ai nên chịu trách nhiệm ngăn chặn thông tin sai lệch: các nền tảng, chính phủ hay chính người dùng?",
-     "ipa": "huː ʃəd bi rɪˈspɒnsəbəl fə ˈstɒpɪŋ fɔːls ˌɪnfəˈmeɪʃən ðə ˈplætfɔːmz ðə ˈɡʌvənmənt ɔː ðə ˈjuːzəz ðəmˈselvz",
+     "ipa": "huː ʃəd bi ɹɪˈspɒnsəbəl fə ˈstɒpɪŋ fɔːls ˌɪnfəˈmeɪʃən ðə ˈplætfɔːmz ðə ˈɡʌvənmənt ɔː ðə ˈjuːzəz ðəmˈselvz",
      "link": "Câu hỏi liệt kê ba lựa chọn: hai lựa chọn đầu lên giọng nhẹ, lựa chọn cuối xuống giọng.",
      "chunks": [
       "be responsible for",
@@ -34014,7 +34014,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "It has to be a shared responsibility. Platforms should remove clearly dangerous content and show corrections clearly, governments can set transparent rules, but in the end individual users must learn to question any story that seems designed to make them angry. No single group can solve the problem alone.",
      "vi": "Đó phải là trách nhiệm chia sẻ. Các nền tảng nên gỡ bỏ nội dung nguy hiểm rõ ràng và hiển thị thông tin đính chính rõ ràng, chính phủ có thể đặt ra các quy định minh bạch, nhưng cuối cùng từng người dùng phải học cách đặt câu hỏi trước bất kỳ câu chuyện nào dường như được tạo ra để khiến họ giận dữ. Không một nhóm nào có thể tự mình giải quyết vấn đề.",
-     "ipa": "ɪt həz tə bi ə ʃeəd rɪˌspɒnsəˈbɪləti. ˈplætfɔːmz ʃəd rɪˈmuːv ˈklɪəli ˈdeɪndʒərəs ˈkɒntent ənd ʃəʊ kəˈrekʃənz ˈklɪəli ˈɡʌvənmənts kən set trænˈspærənt ruːlz bət ɪn ði end ˌɪndɪˈvɪdʒuəl ˈjuːzəz məst lɜːn tə ˈkwestʃən ˈeni ˈstɔːri ðət siːmz dɪˈzaɪnd tə meɪk ðəm ˈæŋɡri. nəʊ ˈsɪŋɡəl ɡruːp kən sɒlv ðə ˈprɒbləm əˈləʊn",
+     "ipa": "ɪt həz tə bi ə ʃeəd ɹɪˌspɒnsəˈbɪləti. ˈplætfɔːmz ʃəd ɹɪˈmuːv ˈklɪəli ˈdeɪndʒəɹəs ˈkɒntent ənd ʃəʊ kəˈɹekʃənz ˈklɪəli ˈɡʌvənmənts kən set tɹænˈspæɹənt ɹuːlz bət ɪn ði end ˌɪndɪˈvɪdʒuəl ˈjuːzəz məst lɜːn tə ˈkwestʃən ˈeni ˈstɔːɹi ðət siːmz dɪˈzaɪnd tə meɪk ðəm ˈæŋɡɹi. nəʊ ˈsɪŋɡəl ɡɹuːp kən sɒlv ðə ˈpɹɒbləm əˈləʊn",
      "link": "Luận điểm 'a shared responsibility' nhấn 'shared'; ba chủ thể đọc song song đều nhịp; câu kết xuống giọng khẳng định.",
      "chunks": [
       "a shared responsibility",
@@ -34027,7 +34027,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Some people say traditional newspapers are no longer necessary. Do you agree?",
      "vi": "Một số người nói báo giấy truyền thống không còn cần thiết nữa. Bạn có đồng ý không?",
-     "ipa": "sʌm ˈpiːpəl seɪ trəˈdɪʃənəl ˈnjuːzpeɪpəz ə nəʊ ˈlɒŋɡə ˈnesəsəri. də jə əˈɡriː",
+     "ipa": "sʌm ˈpiːpəl seɪ tɹəˈdɪʃənəl ˈnjuːzpeɪpəz ə nəʊ ˈlɒŋɡə ˈnesəsəɹi. də jə əˈɡɹiː",
      "link": "'Do you agree?' ngắn và lên giọng rõ để hỏi ý kiến.",
      "chunks": [
       "traditional newspapers",
@@ -34039,7 +34039,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I disagree, at least for now. Professional journalists are trained to verify sources and they can be held responsible for serious mistakes, which creates a level of trust that anonymous accounts simply cannot offer. Having said that, newspapers must adapt by publishing online and explaining how they check their facts, otherwise young readers will drift away.",
      "vi": "Tôi không đồng ý, ít nhất là vào lúc này. Các nhà báo chuyên nghiệp được đào tạo để kiểm chứng nguồn tin và họ phải chịu trách nhiệm khi mắc sai lầm nghiêm trọng, điều này tạo ra mức độ tin cậy mà các tài khoản ẩn danh không thể mang lại. Tuy vậy, báo chí phải thích nghi bằng cách xuất bản trực tuyến và giải thích cách họ kiểm chứng thông tin, nếu không độc giả trẻ sẽ rời xa.",
-     "ipa": "aɪ ˌdɪsəˈɡriː ət liːst fə naʊ. prəˈfeʃənəl ˈdʒɜːnəlɪsts ə treɪnd tə ˈverɪfaɪ ˈsɔːsɪz ənd ðeɪ kən bi held rɪˈspɒnsəbəl fə ˈsɪəriəs mɪˈsteɪks wɪtʃ kriˈeɪts ə ˈlevəl əv trʌst ðət əˈnɒnɪməs əˈkaʊnts ˈsɪmpli ˈkænɒt ˈɒfə. ˈhævɪŋ sed ðæt ˈnjuːzpeɪpəz məst əˈdæpt baɪ ˈpʌblɪʃɪŋ ɒnˈlaɪn ənd ɪkˈspleɪnɪŋ haʊ ðeɪ tʃek ðeə fækts ˈʌðəwaɪz jʌŋ ˈriːdəz wəl drɪft əˈweɪ",
+     "ipa": "aɪ ˌdɪsəˈɡɹiː ət liːst fə naʊ. pɹəˈfeʃənəl ˈdʒɜːnəlɪsts ə tɹeɪnd tə ˈveɹɪfaɪ ˈsɔːsɪz ənd ðeɪ kən bi held ɹɪˈspɒnsəbəl fə ˈsɪəɹiəs mɪˈsteɪks wɪtʃ kɹiˈeɪts ə ˈlevəl əv tɹʌst ðət əˈnɒnɪməs əˈkaʊnts ˈsɪmpli ˈkænɒt ˈɒfə. ˈhævɪŋ sed ðæt ˈnjuːzpeɪpəz məst əˈdæpt baɪ ˈpʌblɪʃɪŋ ɒnˈlaɪn ənd ɪkˈspleɪnɪŋ haʊ ðeɪ tʃek ðeə fækts ˈʌðəwaɪz jʌŋ ˈɹiːdəz wəl dɹɪft əˈweɪ",
      "link": "Phản đối lịch sự 'I disagree, at least for now'; 'Having said that' là cụm nhượng bộ band cao, ngắt sau đó; nhấn 'held responsible'.",
      "chunks": [
       "at least for now",
@@ -34063,7 +34063,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Schools should teach media literacy as a normal subject, not as an occasional talk. Students need practical skills: checking who published a story, comparing several sources and recognising images that have been edited. If these habits are formed early, the next generation will be much harder to fool.",
      "vi": "Nhà trường nên dạy kỹ năng truyền thông như một môn học bình thường, không phải một buổi nói chuyện thỉnh thoảng. Học sinh cần các kỹ năng thực tế: kiểm tra ai đã đăng một tin, so sánh nhiều nguồn khác nhau và nhận biết hình ảnh đã bị chỉnh sửa. Nếu những thói quen này được hình thành sớm, thế hệ sau sẽ khó bị lừa hơn nhiều.",
-     "ipa": "skuːlz ʃəd tiːtʃ ˈmiːdiə ˈlɪtərəsi əz ə ˈnɔːməl ˈsʌbdʒɪkt nɒt əz ən əˈkeɪʒənəl tɔːk. ˈstjuːdnts niːd ˈpræktɪkəl skɪlz ˈtʃekɪŋ huː ˈpʌblɪʃt ə ˈstɔːri kəmˈpeərɪŋ ˈsevrəl ˈsɔːsɪz ənd ˈrekəɡnaɪzɪŋ ˈɪmɪdʒɪz ðət həv biːn ˈedɪtɪd. ɪf ðiːz ˈhæbɪts ə fɔːmd ˈɜːli ðə nekst ˌdʒenəˈreɪʃən wəl bi mʌtʃ ˈhɑːdə tə fuːl",
+     "ipa": "skuːlz ʃəd tiːtʃ ˈmiːdiə ˈlɪtəɹəsi əz ə ˈnɔːməl ˈsʌbdʒɪkt nɒt əz ən əˈkeɪʒənəl tɔːk. ˈstjuːdnts niːd ˈpɹæktɪkəl skɪlz ˈtʃekɪŋ huː ˈpʌblɪʃt ə ˈstɔːɹi kəmˈpeəɹɪŋ ˈsevɹəl ˈsɔːsɪz ənd ˈɹekəɡnaɪzɪŋ ˈɪmɪdʒɪz ðət həv biːn ˈedɪtɪd. ɪf ðiːz ˈhæbɪts ə fɔːmd ˈɜːli ðə nekst ˌdʒenəˈɹeɪʃən wəl bi mʌtʃ ˈhɑːdə tə fuːl",
      "link": "Tương phản 'as a normal subject, not as an occasional talk' nhấn hai vế; liệt kê ba kỹ năng bằng cụm -ing đều nhịp; câu điều kiện kết nhấn 'harder to fool'.",
      "chunks": [
       "media literacy",
@@ -34076,7 +34076,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Thank you very much. That brings us to the end of the speaking test.",
      "vi": "Cảm ơn bạn rất nhiều. Phần thi nói kết thúc ở đây.",
-     "ipa": "θæŋk ju ˈveri mʌtʃ. ðæt brɪŋz əs tə ði end əv ðə ˈspiːkɪŋ test",
+     "ipa": "θæŋk ju ˈveɹi mʌtʃ. ðæt bɹɪŋz əs tə ði end əv ðə ˈspiːkɪŋ test",
      "link": "Câu kết thúc kỳ thi; 'brings us to' nối âm liền mạch.",
      "chunks": [
       "brings us to the end"
@@ -34173,7 +34173,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Do you have any brothers or sisters?",
      "vi": "Bạn có anh chị em nào không?",
-     "ipa": "də jə hæv ˈeni ˈbrʌðəz ɔː ˈsɪstəz",
+     "ipa": "də jə hæv ˈeni ˈbɹʌðəz ɔː ˈsɪstəz",
      "link": "Câu hỏi Yes/No lên giọng ở cuối; 'brothers or sisters' nối âm nhẹ.",
      "chunks": [
       "Do you have",
@@ -34249,7 +34249,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "My school starts at seven o'clock. I go to school by bike every day.",
      "vi": "Trường tôi bắt đầu lúc bảy giờ. Tôi đi học bằng xe đạp mỗi ngày.",
-     "ipa": "maɪ skuːl stɑːts ət ˈsevən əˈklɒk. aɪ ɡəʊ tə skuːl baɪ baɪk ˈevri deɪ",
+     "ipa": "maɪ skuːl stɑːts ət ˈsevən əˈklɒk. aɪ ɡəʊ tə skuːl baɪ baɪk ˈevɹi deɪ",
      "link": "'starts at' nối âm thành start-sat; 'go to school' đọc liền một cụm.",
      "chunks": [
       "starts at seven o'clock",
@@ -34284,7 +34284,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "What is your favourite subject?",
      "vi": "Môn học yêu thích của bạn là gì?",
-     "ipa": "wɒt ɪz jɔː ˈfeɪvərɪt ˈsʌbdʒɪkt",
+     "ipa": "wɒt ɪz jɔː ˈfeɪvəɹɪt ˈsʌbdʒɪkt",
      "link": "Trọng âm của favourite rơi vào âm đầu: FAY-vuh-rit; subject nhấn âm đầu.",
      "chunks": [
       "your favourite subject"
@@ -34294,7 +34294,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "My favourite subject is English because I love songs in English.",
      "vi": "Môn yêu thích của tôi là tiếng Anh vì tôi yêu các bài hát tiếng Anh.",
-     "ipa": "maɪ ˈfeɪvərɪt ˈsʌbdʒɪkt ɪz ˈɪŋɡlɪʃ bɪˈkɒz aɪ lʌv sɒŋz ɪn ˈɪŋɡlɪʃ",
+     "ipa": "maɪ ˈfeɪvəɹɪt ˈsʌbdʒɪkt ɪz ˈɪŋɡlɪʃ bɪˈkɒz aɪ lʌv sɒŋz ɪn ˈɪŋɡlɪʃ",
      "link": "'because' nhấn âm hai; âm cuối /z/ của songs phải rõ.",
      "chunks": [
       "My favourite subject is English",
@@ -34358,7 +34358,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I usually get up at six o'clock, wash my face and have breakfast with my family.",
      "vi": "Tôi thường dậy lúc sáu giờ, rửa mặt và ăn sáng cùng gia đình.",
-     "ipa": "aɪ ˈjuːʒuəli ɡet ʌp ət sɪks əˈklɒk wɒʃ maɪ feɪs ənd hæv ˈbrekfəst wɪð maɪ ˈfæməli",
+     "ipa": "aɪ ˈjuːʒuəli ɡet ʌp ət sɪks əˈklɒk wɒʃ maɪ feɪs ənd hæv ˈbɹekfəst wɪð maɪ ˈfæməli",
      "link": "'get up at' nối âm liền: get-up-at; liệt kê ba việc với ngữ điệu lên ở hai việc đầu, xuống ở việc cuối.",
      "chunks": [
       "get up at six o'clock",
@@ -34370,7 +34370,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Can you cook your own breakfast?",
      "vi": "Bạn có thể tự nấu bữa sáng không?",
-     "ipa": "kən jə kʊk jɔː əʊn ˈbrekfəst",
+     "ipa": "kən jə kʊk jɔː əʊn ˈbɹekfəst",
      "link": "Câu hỏi với Can lên giọng ở cuối; 'can you' đọc nhanh thành kuh-nyuh.",
      "chunks": [
       "Can you cook",
@@ -34381,7 +34381,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Yes, I can. I can cook rice and eggs, but I cannot make bread.",
      "vi": "Có, tôi có thể. Tôi nấu được cơm và trứng, nhưng tôi không làm được bánh mì.",
-     "ipa": "jes aɪ kæn. aɪ kən kʊk raɪs ənd eɡz bət aɪ ˈkænɒt meɪk bred",
+     "ipa": "jes aɪ kæn. aɪ kən kʊk ɹaɪs ənd eɡz bət aɪ ˈkænɒt meɪk bɹed",
      "link": "Phân biệt can (kæn, trả lời ngắn) và cannot (KÆN-not, nhấn âm đầu); âm cuối /s/ của eggs.",
      "chunks": [
       "Yes, I can",
@@ -34456,7 +34456,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Let us talk about free time. What do you like doing in your free time?",
      "vi": "Chúng ta hãy nói về thời gian rảnh. Bạn thích làm gì trong thời gian rảnh?",
-     "ipa": "let əs tɔːk əˈbaʊt friː taɪm. wɒt də jə laɪk ˈduːɪŋ ɪn jɔː friː taɪm",
+     "ipa": "let əs tɔːk əˈbaʊt fɹiː taɪm. wɒt də jə laɪk ˈduːɪŋ ɪn jɔː fɹiː taɪm",
      "link": "'What do you like doing' đọc liền một cụm; âm /ŋ/ cuối doing không đọc thành /n/.",
      "chunks": [
       "Let us talk about free time",
@@ -34468,7 +34468,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I like playing football with my friends and listening to music at home.",
      "vi": "Tôi thích chơi bóng đá với bạn bè và nghe nhạc ở nhà.",
-     "ipa": "aɪ laɪk ˈpleɪɪŋ ˈfʊtbɔːl wɪð maɪ frendz ənd ˈlɪsənɪŋ tə ˈmjuːzɪk ət həʊm",
+     "ipa": "aɪ laɪk ˈpleɪɪŋ ˈfʊtbɔːl wɪð maɪ fɹendz ənd ˈlɪsənɪŋ tə ˈmjuːzɪk ət həʊm",
      "link": "Sau like dùng động từ thêm -ing: playing, listening; 'listening to' nối âm nhẹ.",
      "chunks": [
       "playing football with my friends",
@@ -34501,7 +34501,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Can you play any musical instrument?",
      "vi": "Bạn có chơi được nhạc cụ nào không?",
-     "ipa": "kən jə pleɪ ˈeni ˈmjuːzɪkəl ˈɪnstrəmənt",
+     "ipa": "kən jə pleɪ ˈeni ˈmjuːzɪkəl ˈɪnstɹəmənt",
      "link": "'musical instrument' nhấn âm đầu của instrument: IN-stru-ment.",
      "chunks": [
       "play any musical instrument"
@@ -34576,7 +34576,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Yesterday morning, I got up late and had a big breakfast with my grandmother.",
      "vi": "Sáng hôm qua, tôi dậy muộn và ăn một bữa sáng thịnh soạn với bà tôi.",
-     "ipa": "ˈjestədeɪ ˈmɔːnɪŋ aɪ ɡɒt ʌp leɪt ənd hæd ə bɪɡ ˈbrekfəst wɪð maɪ ˈɡrænmʌðə",
+     "ipa": "ˈjestədeɪ ˈmɔːnɪŋ aɪ ɡɒt ʌp leɪt ənd hæd ə bɪɡ ˈbɹekfəst wɪð maɪ ˈɡɹænmʌðə",
      "link": "'got up' nối âm thành got-tup; had là quá khứ của have, âm cuối /d/ rõ.",
      "chunks": [
       "got up late",
@@ -34621,7 +34621,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "In the evening, I read a story and went to bed at ten o'clock.",
      "vi": "Buổi tối, tôi đọc một câu chuyện và đi ngủ lúc mười giờ.",
-     "ipa": "ɪn ði ˈiːvnɪŋ aɪ red ə ˈstɔːri ənd went tə bed ət ten əˈklɒk",
+     "ipa": "ɪn ði ˈiːvnɪŋ aɪ ɹed ə ˈstɔːɹi ənd went tə bed ət ten əˈklɒk",
      "link": "read ở quá khứ đọc là RED (không phải reed); 'went to bed' là cụm cố định chỉ việc đi ngủ.",
      "chunks": [
       "read a story",
@@ -34708,7 +34708,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Children are playing in the park, and some old men are sitting under the trees.",
      "vi": "Trẻ em đang chơi trong công viên, và vài cụ ông đang ngồi dưới bóng cây.",
-     "ipa": "ˈtʃɪldrən ɑː ˈpleɪɪŋ ɪn ðə pɑːk ənd səm əʊld men ɑː ˈsɪtɪŋ ˈʌndə ðə triːz",
+     "ipa": "ˈtʃɪldɹən ɑː ˈpleɪɪŋ ɪn ðə pɑːk ənd səm əʊld men ɑː ˈsɪtɪŋ ˈʌndə ðə tɹiːz",
      "link": "Hai vế tiếp diễn song song: are playing, are sitting; men là số nhiều bất quy tắc của man.",
      "chunks": [
       "Children are playing in the park",
@@ -34731,7 +34731,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I like cool, dry weather best because I can walk and play outside all day.",
      "vi": "Tôi thích thời tiết mát và khô nhất vì tôi có thể đi bộ và chơi ngoài trời cả ngày.",
-     "ipa": "aɪ laɪk kuːl draɪ ˈweðə best bɪˈkɒz aɪ kən wɔːk ənd pleɪ ˌaʊtˈsaɪd ɔːl deɪ",
+     "ipa": "aɪ laɪk kuːl dɹaɪ ˈweðə best bɪˈkɒz aɪ kən wɔːk ənd pleɪ ˌaʊtˈsaɪd ɔːl deɪ",
      "link": "'because I can' mở đầu lý do; 'all day' nối âm thành awl-day.",
      "chunks": [
       "cool, dry weather",
@@ -34784,7 +34784,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Let us talk about a happy memory. Can you describe a happy day you remember?",
      "vi": "Chúng ta hãy nói về một kỷ niệm vui. Bạn có thể kể một ngày vui mà bạn còn nhớ không?",
-     "ipa": "let əs tɔːk əˈbaʊt ə ˈhæpi ˈmeməri. kən jə dɪˈskraɪb ə ˈhæpi deɪ jə rɪˈmembə",
+     "ipa": "let əs tɔːk əˈbaʊt ə ˈhæpi ˈmeməɹi. kən jə dɪˈskɹaɪb ə ˈhæpi deɪ jə ɹɪˈmembə",
      "link": "'describe' nhấn âm hai: dis-KRYBE; nhớ xuống giọng cuối câu hỏi Can you khi hỏi lịch sự.",
      "chunks": [
       "Let us talk about a happy memory",
@@ -34796,7 +34796,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Last summer, my family went to the beach for three days. It was my happiest holiday ever.",
      "vi": "Mùa hè năm ngoái, gia đình tôi đi biển trong ba ngày. Đó là kỳ nghỉ vui nhất của tôi từ trước đến nay.",
-     "ipa": "lɑːst ˈsʌmə maɪ ˈfæməli went tə ðə biːtʃ fə θriː deɪz. ɪt wəz maɪ ˈhæpiɪst ˈhɒlədeɪ ˈevə",
+     "ipa": "lɑːst ˈsʌmə maɪ ˈfæməli went tə ðə biːtʃ fə θɹiː deɪz. ɪt wəz maɪ ˈhæpiɪst ˈhɒlədeɪ ˈevə",
      "link": "'happiest' là so sánh nhất của happy (y thành i); 'ever' ở cuối tăng sức nhấn mạnh.",
      "chunks": [
       "Last summer",
@@ -34819,7 +34819,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "We swam in the sea every morning, built a big castle from sand, and ate fresh fish for dinner.",
      "vi": "Chúng tôi bơi ở biển mỗi sáng, xây một lâu đài lớn bằng cát, và ăn cá tươi vào bữa tối.",
-     "ipa": "wi swæm ɪn ðə siː ˈevri ˈmɔːnɪŋ bɪlt ə bɪɡ ˈkɑːsəl frəm sænd ənd et freʃ fɪʃ fə ˈdɪnə",
+     "ipa": "wi swæm ɪn ðə siː ˈevɹi ˈmɔːnɪŋ bɪlt ə bɪɡ ˈkɑːsəl fɹəm sænd ənd et fɹeʃ fɪʃ fə ˈdɪnə",
      "link": "Ba động từ quá khứ bất quy tắc liên tiếp: swam, built, ate - âm cuối phải rõ từng từ.",
      "chunks": [
       "swam in the sea",
@@ -34842,7 +34842,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Because my whole family was together, and we laughed more than on any other trip.",
      "vi": "Vì cả gia đình tôi được ở bên nhau, và chúng tôi cười nhiều hơn bất kỳ chuyến đi nào khác.",
-     "ipa": "bɪˈkɒz maɪ həʊl ˈfæməli wəz təˈɡeðə ənd wi lɑːft mɔː ðən ɒn ˈeni ˈʌðə trɪp",
+     "ipa": "bɪˈkɒz maɪ həʊl ˈfæməli wəz təˈɡeðə ənd wi lɑːft mɔː ðən ɒn ˈeni ˈʌðə tɹɪp",
      "link": "'more than' là so sánh hơn; 'whole family' nhấn WHOLE để chỉ đầy đủ cả nhà.",
      "chunks": [
       "my whole family was together",
@@ -34907,7 +34907,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I am going to visit my grandparents in the countryside. We are going to pick fruit in their garden.",
      "vi": "Tôi sẽ về thăm ông bà ở quê. Chúng tôi sẽ hái trái cây trong vườn của ông bà.",
-     "ipa": "aɪ əm ˈɡəʊɪŋ tə ˈvɪzɪt maɪ ˈɡrænpeərənts ɪn ðə ˈkʌntrisaɪd. wi ɑː ˈɡəʊɪŋ tə pɪk fruːt ɪn ðeə ˈɡɑːdən",
+     "ipa": "aɪ əm ˈɡəʊɪŋ tə ˈvɪzɪt maɪ ˈɡɹænpeəɹənts ɪn ðə ˈkʌntɹisaɪd. wi ɑː ˈɡəʊɪŋ tə pɪk fɹuːt ɪn ðeə ˈɡɑːdən",
      "link": "Cấu trúc be going to nhắc lại hai lần cho hai chủ ngữ I và We; âm cuối /t/ của visit và fruit.",
      "chunks": [
       "visit my grandparents",
@@ -34919,7 +34919,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Are you going to travel anywhere next summer?",
      "vi": "Mùa hè tới bạn có dự định đi đâu không?",
-     "ipa": "ɑː jə ˈɡəʊɪŋ tə ˈtrævəl ˈeniweə nekst ˈsʌmə",
+     "ipa": "ɑː jə ˈɡəʊɪŋ tə ˈtɹævəl ˈeniweə nekst ˈsʌmə",
      "link": "Câu hỏi Are you going to lên giọng ở cuối; anywhere dùng trong câu hỏi.",
      "chunks": [
       "Are you going to travel anywhere",
@@ -34930,7 +34930,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Yes, I am going to travel to Da Lat with my class. It is going to be colder there than in my city.",
      "vi": "Có, tôi sẽ đi Đà Lạt cùng lớp. Ở đó sẽ lạnh hơn thành phố của tôi.",
-     "ipa": "jes aɪ əm ˈɡəʊɪŋ tə ˈtrævəl tə də lɑːt wɪð maɪ klɑːs. ɪt ɪz ˈɡəʊɪŋ tə bi ˈkəʊldə ðeə ðən ɪn maɪ ˈsɪti",
+     "ipa": "jes aɪ əm ˈɡəʊɪŋ tə ˈtɹævəl tə də lɑːt wɪð maɪ klɑːs. ɪt ɪz ˈɡəʊɪŋ tə bi ˈkəʊldə ðeə ðən ɪn maɪ ˈsɪti",
      "link": "'colder than' so sánh hơn dự đoán; 'going to be' đọc liền một cụm.",
      "chunks": [
       "travel to Da Lat with my class",
@@ -34953,7 +34953,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I am going to be a teacher because I love children and I want to help them learn.",
      "vi": "Tôi sẽ trở thành giáo viên vì tôi yêu trẻ em và muốn giúp chúng học hành.",
-     "ipa": "aɪ əm ˈɡəʊɪŋ tə bi ə ˈtiːtʃə bɪˈkɒz aɪ lʌv ˈtʃɪldrən ənd aɪ wɒnt tə help ðəm lɜːn",
+     "ipa": "aɪ əm ˈɡəʊɪŋ tə bi ə ˈtiːtʃə bɪˈkɒz aɪ lʌv ˈtʃɪldɹən ənd aɪ wɒnt tə help ðəm lɜːn",
      "link": "'want to help them learn' chuỗi động từ nối tiếp; them đọc nhẹ thành th'm khi nói nhanh.",
      "chunks": [
       "going to be a teacher",
@@ -35017,7 +35017,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I have learned English for three years, but I have spoken it seriously for only six months.",
      "vi": "Tôi đã học tiếng Anh được ba năm, nhưng tôi mới luyện nói nghiêm túc được sáu tháng.",
-     "ipa": "aɪ həv lɜːnd ˈɪŋɡlɪʃ fə θriː jɪəz bət aɪ həv ˈspəʊkən ɪt ˈsɪəriəsli fə ˈəʊnli sɪks mʌnθs",
+     "ipa": "aɪ həv lɜːnd ˈɪŋɡlɪʃ fə θɹiː jɪəz bət aɪ həv ˈspəʊkən ɪt ˈsɪəɹiəsli fə ˈəʊnli sɪks mʌnθs",
      "link": "Cặp for + khoảng thời gian: for three years, for six months; spoken là phân từ của speak.",
      "chunks": [
       "learned English for three years",
@@ -35029,7 +35029,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "If you practise every day, will your speaking improve?",
      "vi": "Nếu bạn luyện tập mỗi ngày, khả năng nói của bạn có tiến bộ không?",
-     "ipa": "ɪf jə ˈpræktɪs ˈevri deɪ wɪl jɔː ˈspiːkɪŋ ɪmˈpruːv",
+     "ipa": "ɪf jə ˈpɹæktɪs ˈevɹi deɪ wɪl jɔː ˈspiːkɪŋ ɪmˈpɹuːv",
      "link": "Câu điều kiện loại 1: If + hiện tại đơn, will + động từ; lên giọng ở cuối câu hỏi.",
      "chunks": [
       "If you practise every day",
@@ -35040,7 +35040,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Yes, I think so. If I speak a little every day, I will feel more confident soon.",
      "vi": "Có, tôi nghĩ vậy. Nếu tôi nói một chút mỗi ngày, tôi sẽ sớm cảm thấy tự tin hơn.",
-     "ipa": "jes aɪ θɪŋk səʊ. ɪf aɪ spiːk ə ˈlɪtəl ˈevri deɪ aɪ wɪl fiːl mɔː ˈkɒnfɪdənt suːn",
+     "ipa": "jes aɪ θɪŋk səʊ. ɪf aɪ spiːk ə ˈlɪtəl ˈevɹi deɪ aɪ wɪl fiːl mɔː ˈkɒnfɪdənt suːn",
      "link": "'more confident' dùng more vì confident là tính từ dài; nghỉ ngắn sau mệnh đề if.",
      "chunks": [
       "If I speak a little every day",
@@ -35116,7 +35116,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Let us talk about your neighbourhood. Can you describe the area where you live?",
      "vi": "Chúng ta hãy nói về khu phố của bạn. Bạn có thể mô tả khu vực nơi bạn sống không?",
-     "ipa": "let əs tɔːk əˈbaʊt jɔː ˈneɪbəhʊd. kən jə dɪˈskraɪb ði ˈeəriə weə jə lɪv",
+     "ipa": "let əs tɔːk əˈbaʊt jɔː ˈneɪbəhʊd. kən jə dɪˈskɹaɪb ði ˈeəɹiə weə jə lɪv",
      "link": "'neighbourhood' nhấn âm đầu: NAY-buh-hood; 'describe' nhấn âm hai.",
      "chunks": [
       "Let us talk about your neighbourhood",
@@ -35128,7 +35128,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I live in a quiet area near the river. There is a small park where I have walked my dog for years.",
      "vi": "Tôi sống ở một khu yên tĩnh gần sông. Có một công viên nhỏ nơi tôi đã dắt chó đi dạo nhiều năm nay.",
-     "ipa": "aɪ lɪv ɪn ə ˈkwaɪət ˈeəriə nɪə ðə ˈrɪvə. ðeə ɪz ə smɔːl pɑːk weə aɪ həv wɔːkt maɪ dɒɡ fə jɪəz",
+     "ipa": "aɪ lɪv ɪn ə ˈkwaɪət ˈeəɹiə nɪə ðə ˈɹɪvə. ðeə ɪz ə smɔːl pɑːk weə aɪ həv wɔːkt maɪ dɒɡ fə jɪəz",
      "link": "'where I have walked' kết hợp mệnh đề quan hệ và hiện tại hoàn thành; for years chỉ thời gian kéo dài tới nay.",
      "chunks": [
       "a quiet area near the river",
@@ -35140,7 +35140,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "What changes have you seen in your area?",
      "vi": "Bạn đã thấy những thay đổi nào ở khu vực của mình?",
-     "ipa": "wɒt ˈtʃeɪndʒɪz həv jə siːn ɪn jɔː ˈeəriə",
+     "ipa": "wɒt ˈtʃeɪndʒɪz həv jə siːn ɪn jɔː ˈeəɹiə",
      "link": "'have you seen' hiện tại hoàn thành; seen là phân từ của see, âm cuối /n/ rõ.",
      "chunks": [
       "What changes have you seen",
@@ -35151,7 +35151,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "A new supermarket has opened near my house, and the roads have become wider and cleaner.",
      "vi": "Một siêu thị mới đã mở gần nhà tôi, và các con đường đã trở nên rộng và sạch hơn.",
-     "ipa": "ə njuː ˈsuːpəmɑːkɪt həz ˈəʊpənd nɪə maɪ haʊs ənd ðə rəʊdz həv bɪˈkʌm ˈwaɪdə ənd ˈkliːnə",
+     "ipa": "ə njuː ˈsuːpəmɑːkɪt həz ˈəʊpənd nɪə maɪ haʊs ənd ðə ɹəʊdz həv bɪˈkʌm ˈwaɪdə ənd ˈkliːnə",
      "link": "Hai động từ hoàn thành nối bằng and: has opened, have become; âm cuối /d/ của opened.",
      "chunks": [
       "A new supermarket has opened",
@@ -35163,7 +35163,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "If a friend visited your area, where would you take them?",
      "vi": "Nếu một người bạn đến thăm khu của bạn, bạn sẽ dẫn họ đi đâu?",
-     "ipa": "ɪf ə frend ˈvɪzɪtɪd jɔː ˈeəriə weə wəd jə teɪk ðəm",
+     "ipa": "ɪf ə fɹend ˈvɪzɪtɪd jɔː ˈeəɹiə weə wəd jə teɪk ðəm",
      "link": "Câu này mượn mẫu điều kiện với would cho tình huống giả định nhẹ; would rút gọn nhẹ khi nói.",
      "chunks": [
       "If a friend visited your area",
@@ -35174,7 +35174,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I would take them to the old market first. It sells the best street food in our town.",
      "vi": "Tôi sẽ dẫn họ đến chợ cổ trước. Nơi đó bán đồ ăn đường phố ngon nhất thị trấn chúng tôi.",
-     "ipa": "aɪ wəd teɪk ðəm tə ði əʊld ˈmɑːkɪt fɜːst. ɪt selz ðə best striːt fuːd ɪn ˈaʊə taʊn",
+     "ipa": "aɪ wəd teɪk ðəm tə ði əʊld ˈmɑːkɪt fɜːst. ɪt selz ðə best stɹiːt fuːd ɪn ˈaʊə taʊn",
      "link": "'the best' là so sánh nhất; âm cuối /z/ của sells nối tiếp mạch câu.",
      "chunks": [
       "take them to the old market first",
@@ -35238,7 +35238,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Yes, I do. I take photos almost every day with my phone, especially when I travel with my family.",
      "vi": "Có, tôi rất thích. Tôi chụp ảnh gần như mỗi ngày bằng điện thoại, đặc biệt khi đi du lịch cùng gia đình.",
-     "ipa": "jes aɪ duː. aɪ teɪk ˈfəʊtəʊz ˈɔːlməʊst ˈevri deɪ wɪð maɪ fəʊn ɪˈspeʃəli wen aɪ ˈtrævəl wɪð maɪ ˈfæməli",
+     "ipa": "jes aɪ duː. aɪ teɪk ˈfəʊtəʊz ˈɔːlməʊst ˈevɹi deɪ wɪð maɪ fəʊn ɪˈspeʃəli wen aɪ ˈtɹævəl wɪð maɪ ˈfæməli",
      "link": "'especially' nhấn âm hai; nghỉ ngắn trước especially để thêm ý nhấn.",
      "chunks": [
       "take photos almost every day",
@@ -35261,7 +35261,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I mostly take photos of food, old streets and my little daughter. She grows so fast that I want to keep every moment.",
      "vi": "Tôi chủ yếu chụp đồ ăn, phố cổ và con gái nhỏ của tôi. Con bé lớn nhanh quá nên tôi muốn giữ lại mọi khoảnh khắc.",
-     "ipa": "aɪ ˈməʊstli teɪk ˈfəʊtəʊz əv fuːd əʊld striːts ənd maɪ ˈlɪtəl ˈdɔːtə. ʃi ɡrəʊz səʊ fɑːst ðət aɪ wɒnt tə kiːp ˈevri ˈməʊmənt",
+     "ipa": "aɪ ˈməʊstli teɪk ˈfəʊtəʊz əv fuːd əʊld stɹiːts ənd maɪ ˈlɪtəl ˈdɔːtə. ʃi ɡɹəʊz səʊ fɑːst ðət aɪ wɒnt tə kiːp ˈevɹi ˈməʊmənt",
      "link": "'so fast that' cấu trúc quá... đến nỗi; 'keep every moment' giữ nguyên cụm.",
      "chunks": [
       "photos of food, old streets",
@@ -35273,7 +35273,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Do you prefer taking photos or being in photos?",
      "vi": "Bạn thích chụp ảnh hay thích được chụp ảnh hơn?",
-     "ipa": "də jə prɪˈfɜː ˈteɪkɪŋ ˈfəʊtəʊz ɔː ˈbiːɪŋ ɪn ˈfəʊtəʊz",
+     "ipa": "də jə pɹɪˈfɜː ˈteɪkɪŋ ˈfəʊtəʊz ɔː ˈbiːɪŋ ɪn ˈfəʊtəʊz",
      "link": "prefer A or B: nhấn hai vế đối nhau taking / being; prefer nhấn âm hai.",
      "chunks": [
       "Do you prefer",
@@ -35284,7 +35284,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I prefer taking photos because I feel shy in front of the camera. Behind it, I can look at the world more carefully.",
      "vi": "Tôi thích chụp ảnh hơn vì tôi ngại trước ống kính. Sau ống kính, tôi có thể ngắm thế giới kỹ hơn.",
-     "ipa": "aɪ prɪˈfɜː ˈteɪkɪŋ ˈfəʊtəʊz bɪˈkɒz aɪ fiːl ʃaɪ ɪn frʌnt əv ðə ˈkæmərə. bɪˈhaɪnd ɪt aɪ kən lʊk ət ðə wɜːld mɔː ˈkeəfəli",
+     "ipa": "aɪ pɹɪˈfɜː ˈteɪkɪŋ ˈfəʊtəʊz bɪˈkɒz aɪ fiːl ʃaɪ ɪn fɹʌnt əv ðə ˈkæməɹə. bɪˈhaɪnd ɪt aɪ kən lʊk ət ðə wɜːld mɔː ˈkeəfəli",
      "link": "'in front of' và 'behind' tạo cặp tương phản; âm cuối /d/ của behind nối nhẹ sang it.",
      "chunks": [
       "I prefer taking photos",
@@ -35348,7 +35348,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "To be honest, not really. I only go shopping when I need something, usually once or twice a month.",
      "vi": "Thật lòng mà nói thì không hẳn. Tôi chỉ đi mua sắm khi cần gì đó, thường một hoặc hai lần một tháng.",
-     "ipa": "tə bi ˈɒnɪst nɒt ˈrɪəli. aɪ ˈəʊnli ɡəʊ ˈʃɒpɪŋ wen aɪ niːd ˈsʌmθɪŋ ˈjuːʒuəli wʌns ɔː twaɪs ə mʌnθ",
+     "ipa": "tə bi ˈɒnɪst nɒt ˈɹɪəli. aɪ ˈəʊnli ɡəʊ ˈʃɒpɪŋ wen aɪ niːd ˈsʌmθɪŋ ˈjuːʒuəli wʌns ɔː twaɪs ə mʌnθ",
      "link": "'To be honest' là cụm mở đầu thật lòng; 'once or twice a month' cụm tần suất.",
      "chunks": [
       "To be honest, not really",
@@ -35360,7 +35360,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Do you prefer shopping online or in real shops?",
      "vi": "Bạn thích mua sắm trực tuyến hay ở cửa hàng thật hơn?",
-     "ipa": "də jə prɪˈfɜː ˈʃɒpɪŋ ˌɒnˈlaɪn ɔː ɪn rɪəl ʃɒps",
+     "ipa": "də jə pɹɪˈfɜː ˈʃɒpɪŋ ˌɒnˈlaɪn ɔː ɪn ɹɪəl ʃɒps",
      "link": "'online' nhấn âm hai; cặp đối online / in real shops nhấn đều hai vế.",
      "chunks": [
       "shopping online",
@@ -35371,7 +35371,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I prefer shopping online because it saves time and I can compare prices easily. However, for clothes, I still go to real shops to try things on.",
      "vi": "Tôi thích mua trực tuyến hơn vì tiết kiệm thời gian và dễ so sánh giá. Tuy nhiên, với quần áo, tôi vẫn ra cửa hàng thật để thử.",
-     "ipa": "aɪ prɪˈfɜː ˈʃɒpɪŋ ˌɒnˈlaɪn bɪˈkɒz ɪt seɪvz taɪm ənd aɪ kən kəmˈpeə ˈpraɪsɪz ˈiːzɪli. haʊˈevə fə kləʊðz aɪ stɪl ɡəʊ tə rɪəl ʃɒps tə traɪ θɪŋz ɒn",
+     "ipa": "aɪ pɹɪˈfɜː ˈʃɒpɪŋ ˌɒnˈlaɪn bɪˈkɒz ɪt seɪvz taɪm ənd aɪ kən kəmˈpeə ˈpɹaɪsɪz ˈiːzɪli. haʊˈevə fə kləʊðz aɪ stɪl ɡəʊ tə ɹɪəl ʃɒps tə tɹaɪ θɪŋz ɒn",
      "link": "'However' đổi hướng lập luận, ngắt hơi rõ trước nó; 'try things on' cụm thử đồ.",
      "chunks": [
       "saves time",
@@ -35393,7 +35393,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Last week I bought a pair of running shoes online. They were on sale, so they cost only half the normal price.",
      "vi": "Tuần trước tôi mua một đôi giày chạy bộ trên mạng. Chúng đang giảm giá nên chỉ bằng nửa giá thường.",
-     "ipa": "lɑːst wiːk aɪ bɔːt ə peə əv ˈrʌnɪŋ ʃuːz ˌɒnˈlaɪn. ðeɪ wə ɒn seɪl səʊ ðeɪ kɒst ˈəʊnli hɑːf ðə ˈnɔːməl praɪs",
+     "ipa": "lɑːst wiːk aɪ bɔːt ə peə əv ˈɹʌnɪŋ ʃuːz ˌɒnˈlaɪn. ðeɪ wə ɒn seɪl səʊ ðeɪ kɒst ˈəʊnli hɑːf ðə ˈnɔːməl pɹaɪs",
      "link": "'a pair of' dùng cho đồ đi đôi; 'on sale' cụm giảm giá; 'half the normal price' nhấn HALF.",
      "chunks": [
       "a pair of running shoes",
@@ -35446,7 +35446,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Now I am going to give you a topic. Describe a trip that was special to you. You should say: where you went, who you went with, what you did there, and explain why this trip was special to you. You have one minute to prepare, then speak for one to two minutes.",
      "vi": "Bây giờ tôi sẽ cho bạn một chủ đề. Hãy mô tả một chuyến đi đặc biệt với bạn. Bạn nên nói: bạn đã đi đâu, đi với ai, bạn đã làm gì ở đó, và giải thích vì sao chuyến đi này đặc biệt với bạn. Bạn có một phút chuẩn bị, sau đó nói trong một đến hai phút.",
-     "ipa": "naʊ aɪ əm ˈɡəʊɪŋ tə ɡɪv jə ə ˈtɒpɪk. dɪˈskraɪb ə trɪp ðət wəz ˈspeʃəl tə juː. jə ʃəd seɪ weə jə went huː jə went wɪð wɒt jə dɪd ðeə ənd ɪkˈspleɪn waɪ ðɪs trɪp wəz ˈspeʃəl tə juː. jə həv wʌn ˈmɪnɪt tə prɪˈpeə ðen spiːk fə wʌn tə tuː ˈmɪnɪts",
+     "ipa": "naʊ aɪ əm ˈɡəʊɪŋ tə ɡɪv jə ə ˈtɒpɪk. dɪˈskɹaɪb ə tɹɪp ðət wəz ˈspeʃəl tə juː. jə ʃəd seɪ weə jə went huː jə went wɪð wɒt jə dɪd ðeə ənd ɪkˈspleɪn waɪ ðɪs tɹɪp wəz ˈspeʃəl tə juː. jə həv wʌn ˈmɪnɪt tə pɹɪˈpeə ðen spiːk fə wʌn tə tuː ˈmɪnɪts",
      "link": "Đây là dòng chứa cue card đầy đủ của Part 2: đọc chậm, nhấn vào bốn ý cần nói (where, who, what, why).",
      "chunks": [
       "Describe a trip that was special to you",
@@ -35458,7 +35458,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "A trip that was really special to me was my journey to Sa Pa with three close friends two years ago. We had just finished our final exams at university, so we wanted to relax before starting our first jobs.",
      "vi": "Một chuyến đi thật sự đặc biệt với tôi là chuyến đi Sa Pa cùng ba người bạn thân hai năm trước. Chúng tôi vừa thi xong kỳ thi cuối ở đại học nên muốn thư giãn trước khi bắt đầu công việc đầu tiên.",
-     "ipa": "ə trɪp ðət wəz ˈrɪəli ˈspeʃəl tə mi wəz maɪ ˈdʒɜːni tə sə pɑː wɪð θriː kləʊs frendz tuː jɪəz əˈɡəʊ. wi həd dʒəst ˈfɪnɪʃt ˈaʊə ˈfaɪnəl ɪɡˈzæmz ət ˌjuːnɪˈvɜːsəti səʊ wi ˈwɒntɪd tə rɪˈlæks bɪˈfɔː ˈstɑːtɪŋ ˈaʊə fɜːst dʒɒbz",
+     "ipa": "ə tɹɪp ðət wəz ˈɹɪəli ˈspeʃəl tə mi wəz maɪ ˈdʒɜːni tə sə pɑː wɪð θɹiː kləʊs fɹendz tuː jɪəz əˈɡəʊ. wi həd dʒəst ˈfɪnɪʃt ˈaʊə ˈfaɪnəl ɪɡˈzæmz ət ˌjuːnɪˈvɜːsəti səʊ wi ˈwɒntɪd tə ɹɪˈlæks bɪˈfɔː ˈstɑːtɪŋ ˈaʊə fɜːst dʒɒbz",
      "link": "Âm cuối: finished có /t/, started dạng nguyên thể sau before; 'two years ago' cụm quá khứ rõ mốc.",
      "chunks": [
       "A trip that was really special to me",
@@ -35470,7 +35470,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "During the four days there, we walked through green rice terraces, visited small villages, and tried local food like grilled corn and herbal chicken soup. On the last morning, we got up at five to watch the sunrise above a sea of clouds, and honestly, no photo could describe that feeling.",
      "vi": "Trong bốn ngày ở đó, chúng tôi đi bộ qua những ruộng bậc thang xanh mướt, thăm các bản làng nhỏ và thử món ăn địa phương như ngô nướng và canh gà thảo mộc. Sáng cuối cùng, chúng tôi dậy lúc năm giờ để ngắm bình minh trên biển mây, và thật lòng, không bức ảnh nào tả được cảm giác đó.",
-     "ipa": "ˈdjʊərɪŋ ðə fɔː deɪz ðeə wi wɔːkt θruː ɡriːn raɪs ˈterəsɪz ˈvɪzɪtɪd smɔːl ˈvɪlɪdʒɪz ənd traɪd ˈləʊkəl fuːd laɪk ɡrɪld kɔːn ənd ˈhɜːbəl ˈtʃɪkɪn suːp. ɒn ðə lɑːst ˈmɔːnɪŋ wi ɡɒt ʌp ət faɪv tə wɒtʃ ðə ˈsʌnraɪz əˈbʌv ə siː əv klaʊdz ənd ˈɒnɪstli nəʊ ˈfəʊtəʊ kəd dɪˈskraɪb ðæt ˈfiːlɪŋ",
+     "ipa": "ˈdjʊəɹɪŋ ðə fɔː deɪz ðeə wi wɔːkt θɹuː ɡɹiːn ɹaɪs ˈteɹəsɪz ˈvɪzɪtɪd smɔːl ˈvɪlɪdʒɪz ənd tɹaɪd ˈləʊkəl fuːd laɪk ɡɹɪld kɔːn ənd ˈhɜːbəl ˈtʃɪkɪn suːp. ɒn ðə lɑːst ˈmɔːnɪŋ wi ɡɒt ʌp ət faɪv tə wɒtʃ ðə ˈsʌnɹaɪz əˈbʌv ə siː əv klaʊdz ənd ˈɒnɪstli nəʊ ˈfəʊtəʊ kəd dɪˈskɹaɪb ðæt ˈfiːlɪŋ",
      "link": "Ba động từ quá khứ song song walked, visited, tried; 'a sea of clouds' hình ảnh biển mây; ngắt hơi theo từng ý.",
      "chunks": [
       "green rice terraces",
@@ -35482,7 +35482,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "The reason this trip means so much to me is that it was the last time the four of us were all together. Now we work in different cities, but whenever I feel tired, I look at those photos and remember that peaceful mountain air.",
      "vi": "Lý do chuyến đi này ý nghĩa với tôi đến vậy là vì đó là lần cuối cả bốn chúng tôi ở bên nhau. Giờ chúng tôi làm việc ở các thành phố khác nhau, nhưng mỗi khi mệt, tôi nhìn lại những bức ảnh đó và nhớ về không khí núi rừng yên bình ấy.",
-     "ipa": "ðə ˈriːzən ðɪs trɪp miːnz səʊ mʌtʃ tə mi ɪz ðət ɪt wəz ðə lɑːst taɪm ðə fɔː əv əs wə ɔːl təˈɡeðə. naʊ wi wɜːk ɪn ˈdɪfrənt ˈsɪtiz bət wenˈevə aɪ fiːl ˈtaɪəd aɪ lʊk ət ðəʊz ˈfəʊtəʊz ənd rɪˈmembə ðæt ˈpiːsfəl ˈmaʊntɪn eə",
+     "ipa": "ðə ˈɹiːzən ðɪs tɹɪp miːnz səʊ mʌtʃ tə mi ɪz ðət ɪt wəz ðə lɑːst taɪm ðə fɔː əv əs wə ɔːl təˈɡeðə. naʊ wi wɜːk ɪn ˈdɪfɹənt ˈsɪtiz bət wenˈevə aɪ fiːl ˈtaɪəd aɪ lʊk ət ðəʊz ˈfəʊtəʊz ənd ɹɪˈmembə ðæt ˈpiːsfəl ˈmaʊntɪn eə",
      "link": "'The reason... is that' mẫu kết bài Part 2; whenever mở mệnh đề thời gian ở hiện tại đơn.",
      "chunks": [
       "The reason this trip means so much",
@@ -35494,7 +35494,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Thank you. Do you think travelling with friends is better than travelling alone?",
      "vi": "Cảm ơn bạn. Bạn có nghĩ đi du lịch với bạn bè tốt hơn đi một mình không?",
-     "ipa": "θæŋk juː. də jə θɪŋk ˈtrævəlɪŋ wɪð frendz ɪz ˈbetə ðən ˈtrævəlɪŋ əˈləʊn",
+     "ipa": "θæŋk juː. də jə θɪŋk ˈtɹævəlɪŋ wɪð fɹendz ɪz ˈbetə ðən ˈtɹævəlɪŋ əˈləʊn",
      "link": "Câu hỏi nối sau Part 2; so sánh 'better than' nhấn BETTER.",
      "chunks": [
       "travelling with friends",
@@ -35505,7 +35505,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "For me, yes. Friends make the journey more fun and help when problems happen, although travelling alone can teach you to be independent.",
      "vi": "Với tôi thì có. Bạn bè làm chuyến đi vui hơn và giúp đỡ khi có sự cố, mặc dù đi một mình có thể dạy bạn tính tự lập.",
-     "ipa": "fə miː jes. frendz meɪk ðə ˈdʒɜːni mɔː fʌn ənd help wen ˈprɒbləmz ˈhæpən ɔːlˈðəʊ ˈtrævəlɪŋ əˈləʊn kən tiːtʃ jə tə bi ˌɪndɪˈpendənt",
+     "ipa": "fə miː jes. fɹendz meɪk ðə ˈdʒɜːni mɔː fʌn ənd help wen ˈpɹɒbləmz ˈhæpən ɔːlˈðəʊ ˈtɹævəlɪŋ əˈləʊn kən tiːtʃ jə tə bi ˌɪndɪˈpendənt",
      "link": "'although' mở vế nhượng bộ cuối câu để cân bằng ý; independent nhấn âm ba.",
      "chunks": [
       "make the journey more fun",
@@ -35558,7 +35558,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Now I am going to give you a topic. Describe a skill you learned as a child. You should say: what the skill is, who taught you it, how you learned it, and explain how this skill is useful to you now. You have one minute to prepare, then speak for one to two minutes.",
      "vi": "Bây giờ tôi sẽ cho bạn một chủ đề. Hãy mô tả một kỹ năng bạn đã học khi còn nhỏ. Bạn nên nói: đó là kỹ năng gì, ai đã dạy bạn, bạn học nó như thế nào, và giải thích kỹ năng này hữu ích với bạn hiện nay ra sao. Bạn có một phút chuẩn bị, sau đó nói trong một đến hai phút.",
-     "ipa": "naʊ aɪ əm ˈɡəʊɪŋ tə ɡɪv jə ə ˈtɒpɪk. dɪˈskraɪb ə skɪl jə lɜːnd əz ə tʃaɪld. jə ʃəd seɪ wɒt ðə skɪl ɪz huː tɔːt jə ɪt haʊ jə lɜːnd ɪt ənd ɪkˈspleɪn haʊ ðɪs skɪl ɪz ˈjuːsfəl tə jə naʊ. jə həv wʌn ˈmɪnɪt tə prɪˈpeə ðen spiːk fə wʌn tə tuː ˈmɪnɪts",
+     "ipa": "naʊ aɪ əm ˈɡəʊɪŋ tə ɡɪv jə ə ˈtɒpɪk. dɪˈskɹaɪb ə skɪl jə lɜːnd əz ə tʃaɪld. jə ʃəd seɪ wɒt ðə skɪl ɪz huː tɔːt jə ɪt haʊ jə lɜːnd ɪt ənd ɪkˈspleɪn haʊ ðɪs skɪl ɪz ˈjuːsfəl tə jə naʊ. jə həv wʌn ˈmɪnɪt tə pɹɪˈpeə ðen spiːk fə wʌn tə tuː ˈmɪnɪts",
      "link": "Dòng chứa cue card đầy đủ của Part 2; bốn ý cần nói được nối bằng dấu phẩy, đọc rành mạch từng ý.",
      "chunks": [
       "Describe a skill you learned as a child",
@@ -35570,7 +35570,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "A skill I learned as a child is swimming. I learned it when I was eight years old, during a long, hot summer in my hometown, which has a wide river running through it.",
      "vi": "Một kỹ năng tôi học khi còn nhỏ là bơi lội. Tôi học nó khi tám tuổi, trong một mùa hè dài và nóng ở quê tôi, nơi có một con sông rộng chảy qua.",
-     "ipa": "ə skɪl aɪ lɜːnd əz ə tʃaɪld ɪz ˈswɪmɪŋ. aɪ lɜːnd ɪt wen aɪ wəz eɪt jɪəz əʊld ˈdjʊərɪŋ ə lɒŋ hɒt ˈsʌmə ɪn maɪ ˈhəʊmtaʊn wɪtʃ həz ə waɪd ˈrɪvə ˈrʌnɪŋ θruː ɪt",
+     "ipa": "ə skɪl aɪ lɜːnd əz ə tʃaɪld ɪz ˈswɪmɪŋ. aɪ lɜːnd ɪt wen aɪ wəz eɪt jɪəz əʊld ˈdjʊəɹɪŋ ə lɒŋ hɒt ˈsʌmə ɪn maɪ ˈhəʊmtaʊn wɪtʃ həz ə waɪd ˈɹɪvə ˈɹʌnɪŋ θɹuː ɪt",
      "link": "Mệnh đề quan hệ which bổ sung thông tin quê hương; running là dạng rút gọn tự nhiên sau river.",
      "chunks": [
       "A skill I learned as a child",
@@ -35582,7 +35582,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "My grandfather taught me. At first, I was afraid of the deep water and held onto his shoulders all the time. Little by little, he showed me how to move my arms, kick my legs and breathe at the right moment. After about a month of practice every afternoon, I could finally swim across the river by myself.",
      "vi": "Ông tôi đã dạy tôi. Ban đầu, tôi sợ nước sâu và bám chặt lấy vai ông suốt. Dần dần, ông chỉ cho tôi cách quạt tay, đạp chân và thở đúng lúc. Sau khoảng một tháng luyện tập mỗi buổi chiều, cuối cùng tôi đã có thể tự bơi qua sông.",
-     "ipa": "maɪ ˈɡrænfɑːðə tɔːt mi. ət fɜːst aɪ wəz əˈfreɪd əv ðə diːp ˈwɔːtə ənd held ˈɒntə hɪz ˈʃəʊldəz ɔːl ðə taɪm. ˈlɪtəl baɪ ˈlɪtəl hi ʃəʊd mi haʊ tə muːv maɪ ɑːmz kɪk maɪ leɡz ənd briːð ət ðə raɪt ˈməʊmənt. ˈɑːftə əˈbaʊt ə mʌnθ əv ˈpræktɪs ˈevri ˌɑːftəˈnuːn aɪ kəd ˈfaɪnəli swɪm əˈkrɒs ðə ˈrɪvə baɪ maɪˈself",
+     "ipa": "maɪ ˈɡɹænfɑːðə tɔːt mi. ət fɜːst aɪ wəz əˈfɹeɪd əv ðə diːp ˈwɔːtə ənd held ˈɒntə hɪz ˈʃəʊldəz ɔːl ðə taɪm. ˈlɪtəl baɪ ˈlɪtəl hi ʃəʊd mi haʊ tə muːv maɪ ɑːmz kɪk maɪ leɡz ənd bɹiːð ət ðə ɹaɪt ˈməʊmənt. ˈɑːftə əˈbaʊt ə mʌnθ əv ˈpɹæktɪs ˈevɹi ˌɑːftəˈnuːn aɪ kəd ˈfaɪnəli swɪm əˈkɹɒs ðə ˈɹɪvə baɪ maɪˈself",
      "link": "'Little by little' cụm dần dần ở đầu đoạn chuyển ý; ba động từ nguyên thể song song move, kick, breathe sau how to.",
      "chunks": [
       "My grandfather taught me",
@@ -35594,7 +35594,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "This skill is still very useful to me now. Swimming keeps me fit, helps me relax after work, and most importantly, it could save a life one day. I am really grateful to my grandfather for those summer lessons.",
      "vi": "Kỹ năng này vẫn rất hữu ích với tôi hiện nay. Bơi lội giữ cho tôi khỏe, giúp tôi thư giãn sau giờ làm, và quan trọng nhất, một ngày nào đó nó có thể cứu một mạng người. Tôi thật sự biết ơn ông vì những buổi học mùa hè ấy.",
-     "ipa": "ðɪs skɪl ɪz stɪl ˈveri ˈjuːsfəl tə mi naʊ. ˈswɪmɪŋ kiːps mi fɪt helps mi rɪˈlæks ˈɑːftə wɜːk ənd məʊst ɪmˈpɔːtəntli ɪt kəd seɪv ə laɪf wʌn deɪ. aɪ əm ˈrɪəli ˈɡreɪtfəl tə maɪ ˈɡrænfɑːðə fə ðəʊz ˈsʌmə ˈlesənz",
+     "ipa": "ðɪs skɪl ɪz stɪl ˈveɹi ˈjuːsfəl tə mi naʊ. ˈswɪmɪŋ kiːps mi fɪt helps mi ɹɪˈlæks ˈɑːftə wɜːk ənd məʊst ɪmˈpɔːtəntli ɪt kəd seɪv ə laɪf wʌn deɪ. aɪ əm ˈɹɪəli ˈɡɹeɪtfəl tə maɪ ˈɡɹænfɑːðə fə ðəʊz ˈsʌmə ˈlesənz",
      "link": "'most importantly' nhấn ý quan trọng nhất; grateful to somebody for something là cấu trúc biết ơn chuẩn.",
      "chunks": [
       "still very useful to me now",
@@ -35606,7 +35606,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Thank you. Should every child learn to swim, in your opinion?",
      "vi": "Cảm ơn bạn. Theo bạn, mọi trẻ em có nên học bơi không?",
-     "ipa": "θæŋk juː. ʃəd ˈevri tʃaɪld lɜːn tə swɪm ɪn jɔː əˈpɪnjən",
+     "ipa": "θæŋk juː. ʃəd ˈevɹi tʃaɪld lɜːn tə swɪm ɪn jɔː əˈpɪnjən",
      "link": "Câu hỏi nối sau Part 2; 'in your opinion' đặt cuối để mời nêu quan điểm.",
      "chunks": [
       "Should every child learn to swim",
@@ -35617,7 +35617,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Definitely. In a country with many rivers and a long coastline like mine, swimming is not just a sport. It is a basic safety skill.",
      "vi": "Chắc chắn là có. Ở một đất nước nhiều sông và bờ biển dài như nước tôi, bơi lội không chỉ là môn thể thao. Nó là một kỹ năng an toàn cơ bản.",
-     "ipa": "ˈdefɪnətli. ɪn ə ˈkʌntri wɪð ˈmeni ˈrɪvəz ənd ə lɒŋ ˈkəʊstlaɪn laɪk maɪn ˈswɪmɪŋ ɪz nɒt dʒəst ə spɔːt. ɪt ɪz ə ˈbeɪsɪk ˈseɪfti skɪl",
+     "ipa": "ˈdefɪnətli. ɪn ə ˈkʌntɹi wɪð ˈmeni ˈɹɪvəz ənd ə lɒŋ ˈkəʊstlaɪn laɪk maɪn ˈswɪmɪŋ ɪz nɒt dʒəst ə spɔːt. ɪt ɪz ə ˈbeɪsɪk ˈseɪfti skɪl",
      "link": "Cặp 'not just... It is' tạo nhịp nhấn; coastline nhấn âm đầu.",
      "chunks": [
       "Definitely",
@@ -35681,7 +35681,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Yes, I do. I play badminton with my colleagues twice a week after work. It helps me relax and stay healthy.",
      "vi": "Có, tôi có chơi. Tôi chơi cầu lông với đồng nghiệp hai lần một tuần sau giờ làm. Nó giúp tôi thư giãn và khỏe mạnh.",
-     "ipa": "jes aɪ duː. aɪ pleɪ ˈbædmɪntən wɪð maɪ ˈkɒliːɡz twaɪs ə wiːk ˈɑːftə wɜːk. ɪt helps mi rɪˈlæks ənd steɪ ˈhelθi",
+     "ipa": "jes aɪ duː. aɪ pleɪ ˈbædmɪntən wɪð maɪ ˈkɒliːɡz twaɪs ə wiːk ˈɑːftə wɜːk. ɪt helps mi ɹɪˈlæks ənd steɪ ˈhelθi",
      "link": "'twice a week' là cụm tần suất rất hay dùng ở Part 1; 'stay healthy' giữ nguyên cụm.",
      "chunks": [
       "play badminton with my colleagues",
@@ -35704,7 +35704,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I exercise about three times a week. Apart from badminton, I go jogging in the park near my house every Sunday morning.",
      "vi": "Tôi tập khoảng ba lần một tuần. Ngoài cầu lông, tôi đi chạy bộ ở công viên gần nhà vào mỗi sáng Chủ nhật.",
-     "ipa": "aɪ ˈeksəsaɪz əˈbaʊt θriː taɪmz ə wiːk. əˈpɑːt frəm ˈbædmɪntən aɪ ɡəʊ ˈdʒɒɡɪŋ ɪn ðə pɑːk nɪə maɪ haʊs ˈevri ˈsʌndeɪ ˈmɔːnɪŋ",
+     "ipa": "aɪ ˈeksəsaɪz əˈbaʊt θɹiː taɪmz ə wiːk. əˈpɑːt fɹəm ˈbædmɪntən aɪ ɡəʊ ˈdʒɒɡɪŋ ɪn ðə pɑːk nɪə maɪ haʊs ˈevɹi ˈsʌndeɪ ˈmɔːnɪŋ",
      "link": "Âm /θ/ trong three: đặt đầu lưỡi chạm nhẹ răng trên rồi thổi hơi ra; 'go jogging' là cụm cố định chỉ đi chạy bộ.",
      "chunks": [
       "three times a week",
@@ -35727,7 +35727,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Yes, especially football. I rarely miss a match of the national team, and watching games with my friends is always exciting.",
      "vi": "Có, đặc biệt là bóng đá. Tôi hiếm khi bỏ lỡ một trận của đội tuyển quốc gia, và xem bóng cùng bạn bè luôn rất hào hứng.",
-     "ipa": "jes ɪˈspeʃəli ˈfʊtbɔːl. aɪ ˈreəli mɪs ə mætʃ əv ðə ˈnæʃənəl tiːm ənd ˈwɒtʃɪŋ ɡeɪmz wɪð maɪ frendz ɪz ˈɔːlweɪz ɪkˈsaɪtɪŋ",
+     "ipa": "jes ɪˈspeʃəli ˈfʊtbɔːl. aɪ ˈɹeəli mɪs ə mætʃ əv ðə ˈnæʃənəl tiːm ənd ˈwɒtʃɪŋ ɡeɪmz wɪð maɪ fɹendz ɪz ˈɔːlweɪz ɪkˈsaɪtɪŋ",
      "link": "'rarely miss' là cách nói tự nhiên; 'national team' giữ nguyên cụm đội tuyển quốc gia.",
      "chunks": [
       "especially football",
@@ -35739,7 +35739,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Who is your favourite sports player?",
      "vi": "Cầu thủ yêu thích của bạn là ai?",
-     "ipa": "huː ɪz jə ˈfeɪvərɪt spɔːts ˈpleɪə",
+     "ipa": "huː ɪz jə ˈfeɪvəɹɪt spɔːts ˈpleɪə",
      "link": "favourite nhấn âm đầu, âm /v/ rõ răng-môi; player đọc hai âm tiết.",
      "chunks": [
       "Who is your favourite",
@@ -35750,7 +35750,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "My favourite player is Quang Hai, a midfielder of the Vietnam national team. I admire his free kicks and the way he stays calm under pressure.",
      "vi": "Cầu thủ yêu thích của tôi là Quang Hải, tiền vệ của đội tuyển quốc gia Việt Nam. Tôi ngưỡng mộ những cú đá phạt của anh ấy và cách anh ấy giữ bình tĩnh dưới áp lực.",
-     "ipa": "maɪ ˈfeɪvərɪt ˈpleɪə ɪz kwɑːŋ haɪ ə ˌmɪdˈfiːldə əv ðə ˌvjetˈnæm ˈnæʃənəl tiːm. aɪ ədˈmaɪə hɪz friː kɪks ənd ðə weɪ hi steɪz kɑːm ˈʌndə ˈpreʃə",
+     "ipa": "maɪ ˈfeɪvəɹɪt ˈpleɪə ɪz kwɑːŋ haɪ ə ˌmɪdˈfiːldə əv ðə ˌvjetˈnæm ˈnæʃənəl tiːm. aɪ ədˈmaɪə hɪz fɹiː kɪks ənd ðə weɪ hi steɪz kɑːm ˈʌndə ˈpɹeʃə",
      "link": "'under pressure' là cụm rất đắt ở Part 1; admire nhấn âm hai.",
      "chunks": [
       "a midfielder of the Vietnam national team",
@@ -35819,7 +35819,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I usually play with a group of close friends from my university. We rent a small artificial pitch near my house and play there every Sunday morning.",
      "vi": "Tôi thường chơi với một nhóm bạn thân ở trường đại học. Chúng tôi thuê một sân cỏ nhân tạo nhỏ gần nhà tôi và chơi ở đó vào mỗi sáng Chủ nhật.",
-     "ipa": "aɪ ˈjuːʒuəli pleɪ wɪð ə ɡruːp əv kləʊs frendz frəm maɪ ˌjuːnɪˈvɜːsəti. wi rent ə smɔːl ˌɑːtɪˈfɪʃəl pɪtʃ nɪə maɪ haʊs ənd pleɪ ðeə ˈevri ˈsʌndeɪ ˈmɔːnɪŋ",
+     "ipa": "aɪ ˈjuːʒuəli pleɪ wɪð ə ɡɹuːp əv kləʊs fɹendz fɹəm maɪ ˌjuːnɪˈvɜːsəti. wi ɹent ə smɔːl ˌɑːtɪˈfɪʃəl pɪtʃ nɪə maɪ haʊs ənd pleɪ ðeə ˈevɹi ˈsʌndeɪ ˈmɔːnɪŋ",
      "link": "Nối âm: group of nối liền thành một nhịp; 'every Sunday morning' là cụm thời gian quen thuộc.",
      "chunks": [
       "a group of close friends",
@@ -35831,7 +35831,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "The game normally lasts about ninety minutes, although we often stay longer to chat and have breakfast together afterwards.",
      "vi": "Trận đấu thường kéo dài khoảng chín mươi phút, dù chúng tôi hay ở lại lâu hơn để trò chuyện và ăn sáng cùng nhau sau đó.",
-     "ipa": "ðə ɡeɪm ˈnɔːməli lɑːsts əˈbaʊt ˈnaɪnti ˈmɪnɪts ɔːlˈðəʊ wi ˈɒfən steɪ ˈlɒŋɡə tə tʃæt ənd həv ˈbrekfəst təˈɡeðə ˈɑːftəwədz",
+     "ipa": "ðə ɡeɪm ˈnɔːməli lɑːsts əˈbaʊt ˈnaɪnti ˈmɪnɪts ɔːlˈðəʊ wi ˈɒfən steɪ ˈlɒŋɡə tə tʃæt ənd həv ˈbɹekfəst təˈɡeðə ˈɑːftəwədz",
      "link": "'although' mở mệnh đề nhượng bộ; nghỉ ngắn trước afterwards để kết ý.",
      "chunks": [
       "lasts about ninety minutes",
@@ -35842,7 +35842,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "What I love most about football is the teamwork. You cannot win on your own, so everyone has to pass, run and support each other for the whole match.",
      "vi": "Điều tôi yêu nhất ở bóng đá là tinh thần đồng đội. Bạn không thể thắng một mình, nên mọi người phải chuyền bóng, chạy và hỗ trợ nhau trong suốt trận đấu.",
-     "ipa": "wɒt aɪ lʌv məʊst əˈbaʊt ˈfʊtbɔːl ɪz ðə ˈtiːmwɜːk. jə ˈkænɒt wɪn ɒn jɔː əʊn səʊ ˈevriwʌn həz tə pɑːs rʌn ənd səˈpɔːt iːtʃ ˈʌðə fə ðə həʊl mætʃ",
+     "ipa": "wɒt aɪ lʌv məʊst əˈbaʊt ˈfʊtbɔːl ɪz ðə ˈtiːmwɜːk. jə ˈkænɒt wɪn ɒn jɔː əʊn səʊ ˈevɹiwʌn həz tə pɑːs ɹʌn ənd səˈpɔːt iːtʃ ˈʌðə fə ðə həʊl mætʃ",
      "link": "Cấu trúc 'What I love most about... is...' là câu nhấn mạnh rất hợp Part 2; 'support each other' giữ nguyên cụm.",
      "chunks": [
       "What I love most about football",
@@ -35854,7 +35854,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Playing regularly also keeps me fit. After a week of sitting in class, running on the pitch helps me release stress and sleep better at night.",
      "vi": "Chơi thường xuyên cũng giúp tôi khỏe mạnh. Sau một tuần ngồi học trong lớp, chạy trên sân giúp tôi xả căng thẳng và ngủ ngon hơn vào ban đêm.",
-     "ipa": "ˈpleɪɪŋ ˈreɡjələli ˈɔːlsəʊ kiːps mi fɪt. ˈɑːftə ə wiːk əv ˈsɪtɪŋ ɪn klɑːs ˈrʌnɪŋ ɒn ðə pɪtʃ helps mi rɪˈliːs stres ənd sliːp ˈbetə ət naɪt",
+     "ipa": "ˈpleɪɪŋ ˈɹeɡjələli ˈɔːlsəʊ kiːps mi fɪt. ˈɑːftə ə wiːk əv ˈsɪtɪŋ ɪn klɑːs ˈɹʌnɪŋ ɒn ðə pɪtʃ helps mi ɹɪˈliːs stɹes ənd sliːp ˈbetə ət naɪt",
      "link": "'keeps me fit' ngắn gọn mà đắt; 'release stress' là cụm chuẩn khi nói về lợi ích của thể thao.",
      "chunks": [
       "keeps me fit",
@@ -35866,7 +35866,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "One of my best memories is scoring the winning goal in a friendly match last year. My friends lifted me up, and I still smile whenever I think about it.",
      "vi": "Một trong những kỷ niệm đẹp nhất của tôi là ghi bàn thắng quyết định trong một trận giao hữu năm ngoái. Các bạn đã nhấc bổng tôi lên, và đến giờ tôi vẫn mỉm cười mỗi khi nghĩ về nó.",
-     "ipa": "wʌn əv maɪ best ˈmeməriz ɪz ˈskɔːrɪŋ ðə ˈwɪnɪŋ ɡəʊl ɪn ə ˈfrendli mætʃ lɑːst jɪə. maɪ frendz ˈlɪftɪd mi ʌp ənd aɪ stɪl smaɪl wenˈevə aɪ θɪŋk əˈbaʊt ɪt",
+     "ipa": "wʌn əv maɪ best ˈmeməɹiz ɪz ˈskɔːɹɪŋ ðə ˈwɪnɪŋ ɡəʊl ɪn ə ˈfɹendli mætʃ lɑːst jɪə. maɪ fɹendz ˈlɪftɪd mi ʌp ənd aɪ stɪl smaɪl wenˈevə aɪ θɪŋk əˈbaʊt ɪt",
      "link": "'One of my best memories is...' là mẫu mở đầu kể kỷ niệm; trọng âm rơi vào winning goal.",
      "chunks": [
       "One of my best memories",
@@ -35877,7 +35877,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "All in all, football is more than a game to me. It keeps me healthy, brings my friends together and gives me energy for a new week.",
      "vi": "Tóm lại, bóng đá với tôi không chỉ là một trò chơi. Nó giữ cho tôi khỏe mạnh, gắn kết bạn bè và cho tôi năng lượng cho một tuần mới.",
-     "ipa": "ɔːl ɪn ɔːl ˈfʊtbɔːl ɪz mɔː ðən ə ɡeɪm tə mi. ɪt kiːps mi ˈhelθi brɪŋz maɪ frendz təˈɡeðə ənd ɡɪvz mi ˈenədʒi fə ə njuː wiːk",
+     "ipa": "ɔːl ɪn ɔːl ˈfʊtbɔːl ɪz mɔː ðən ə ɡeɪm tə mi. ɪt kiːps mi ˈhelθi bɹɪŋz maɪ fɹendz təˈɡeðə ənd ɡɪvz mi ˈenədʒi fə ə njuː wiːk",
      "link": "'All in all' kết bài Part 2; ba lợi ích liệt kê song song healthy - friends - energy cho câu kết đầy đặn.",
      "chunks": [
       "All in all",
@@ -35935,7 +35935,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "To some extent, yes. Top athletes train for many years, their careers are short, and they generate huge income for clubs and broadcasters through ticket sales and advertising. However, the gap between star players and ordinary workers is hard to justify, especially when people in essential jobs like nursing earn so little in comparison.",
      "vi": "Ở một mức độ nào đó thì có. Các vận động viên hàng đầu tập luyện nhiều năm, sự nghiệp của họ ngắn, và họ tạo ra nguồn thu khổng lồ cho câu lạc bộ và các đài truyền hình qua bán vé và quảng cáo. Tuy nhiên, khoảng cách giữa cầu thủ ngôi sao và người lao động bình thường thật khó biện minh, nhất là khi những người làm công việc thiết yếu như điều dưỡng lại thu nhập quá ít ỏi so với họ.",
-     "ipa": "tə sʌm ɪkˈstent jes. tɒp ˈæθliːts treɪn fə ˈmeni jɪəz ðeə kəˈrɪəz ɑː ʃɔːt ənd ðeɪ ˈdʒenəreɪt hjuːdʒ ˈɪnkʌm fə klʌbz ənd ˈbrɔːdkɑːstəz θruː ˈtɪkɪt seɪlz ənd ˈædvətaɪzɪŋ. haʊˈevə ðə ɡæp bɪˈtwiːn stɑː ˈpleɪəz ənd ˈɔːdənəri ˈwɜːkəz ɪz hɑːd tə ˈdʒʌstɪfaɪ ɪˈspeʃəli wen ˈpiːpəl ɪn ɪˈsenʃəl dʒɒbz laɪk ˈnɜːsɪŋ ɜːn səʊ ˈlɪtəl ɪn kəmˈpærɪsən",
+     "ipa": "tə sʌm ɪkˈstent jes. tɒp ˈæθliːts tɹeɪn fə ˈmeni jɪəz ðeə kəˈɹɪəz ɑː ʃɔːt ənd ðeɪ ˈdʒenəɹeɪt hjuːdʒ ˈɪnkʌm fə klʌbz ənd ˈbɹɔːdkɑːstəz θɹuː ˈtɪkɪt seɪlz ənd ˈædvətaɪzɪŋ. haʊˈevə ðə ɡæp bɪˈtwiːn stɑː ˈpleɪəz ənd ˈɔːdənəɹi ˈwɜːkəz ɪz hɑːd tə ˈdʒʌstɪfaɪ ɪˈspeʃəli wen ˈpiːpəl ɪn ɪˈsenʃəl dʒɒbz laɪk ˈnɜːsɪŋ ɜːn səʊ ˈlɪtəl ɪn kəmˈpæɹɪsən",
      "link": "'To some extent' mở đầu bằng nhượng bộ một phần - mẫu câu rất đắt ở Part 3; 'in comparison' khép lại phép so sánh.",
      "chunks": [
       "To some extent",
@@ -35952,7 +35952,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "It depends on how we define sport. E-sports players need quick reactions, strategy and intense concentration, and they train for hours every day, just like traditional athletes. On the other hand, physical movement is minimal, so I would call it a sport of the mind rather than a sport in the traditional sense.",
      "vi": "Điều đó tùy thuộc vào cách chúng ta định nghĩa thể thao. Người chơi thể thao điện tử cần phản xạ nhanh, chiến thuật và sự tập trung cao độ, và họ tập luyện nhiều giờ mỗi ngày, giống như vận động viên truyền thống. Mặt khác, vận động thể chất là tối thiểu, nên tôi sẽ gọi nó là một môn thể thao của trí tuệ hơn là thể thao theo nghĩa truyền thống.",
-     "ipa": "ɪt dɪˈpendz ɒn haʊ wi dɪˈfaɪn spɔːt. ˈiːspɔːts ˈpleɪəz niːd kwɪk riˈækʃənz ˈstrætədʒi ənd ɪnˈtens ˌkɒnsənˈtreɪʃən ənd ðeɪ treɪn fə ˈaʊəz ˈevri deɪ dʒʌst laɪk trəˈdɪʃənəl ˈæθliːts. ɒn ði ˈʌðə hænd ˈfɪzɪkəl ˈmuːvmənt ɪz ˈmɪnɪməl səʊ aɪ wəd kɔːl ɪt ə spɔːt əv ðə maɪnd ˈrɑːðə ðən ə spɔːt ɪn ðə trəˈdɪʃənəl sens",
+     "ipa": "ɪt dɪˈpendz ɒn haʊ wi dɪˈfaɪn spɔːt. ˈiːspɔːts ˈpleɪəz niːd kwɪk ɹiˈækʃənz ˈstɹætədʒi ənd ɪnˈtens ˌkɒnsənˈtɹeɪʃən ənd ðeɪ tɹeɪn fə ˈaʊəz ˈevɹi deɪ dʒʌst laɪk tɹəˈdɪʃənəl ˈæθliːts. ɒn ði ˈʌðə hænd ˈfɪzɪkəl ˈmuːvmənt ɪz ˈmɪnɪməl səʊ aɪ wəd kɔːl ɪt ə spɔːt əv ðə maɪnd ˈɹɑːðə ðən ə spɔːt ɪn ðə tɹəˈdɪʃənəl sens",
      "link": "'It depends on how we define...' là cách mở câu trả lời tranh luận an toàn; 'on the other hand' chuyển sang vế đối lập.",
      "chunks": [
       "It depends on how we define sport",
@@ -35969,7 +35969,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Hosting an event like the Olympics brings global attention, boosts tourism and encourages investment in new stadiums, roads and airports. It can also inspire young people to take up sport. That said, the cost is enormous, and some host cities have been left with debts and stadiums that nobody uses, so governments need to plan very carefully.",
      "vi": "Đăng cai một sự kiện như Thế vận hội mang lại sự chú ý toàn cầu, thúc đẩy du lịch và khuyến khích đầu tư vào sân vận động, đường sá và sân bay mới. Nó cũng có thể truyền cảm hứng cho giới trẻ chơi thể thao. Tuy vậy, chi phí là khổng lồ, và một số thành phố đăng cai đã bị để lại với nợ nần và những sân vận động không ai dùng, nên các chính phủ cần lên kế hoạch rất cẩn thận.",
-     "ipa": "ˈhəʊstɪŋ ən ɪˈvent laɪk ði əˈlɪmpɪks brɪŋz ˈɡləʊbəl əˈtenʃən buːsts ˈtʊərɪzəm ənd ɪnˈkʌrɪdʒɪz ɪnˈvestmənt ɪn njuː ˈsteɪdiəmz rəʊdz ənd ˈeəpɔːts. ɪt kən ˈɔːlsəʊ ɪnˈspaɪə jʌŋ ˈpiːpəl tə teɪk ʌp spɔːt. ðət sed ðə kɒst ɪz ɪˈnɔːməs ənd sʌm həʊst ˈsɪtiz həv biːn left wɪð dets ənd ˈsteɪdiəmz ðət ˈnəʊbədi ˈjuːzɪz səʊ ˈɡʌvənmənts niːd tə plæn ˈveri ˈkeəfəli",
+     "ipa": "ˈhəʊstɪŋ ən ɪˈvent laɪk ði əˈlɪmpɪks bɹɪŋz ˈɡləʊbəl əˈtenʃən buːsts ˈtʊəɹɪzəm ənd ɪnˈkʌɹɪdʒɪz ɪnˈvestmənt ɪn njuː ˈsteɪdiəmz ɹəʊdz ənd ˈeəpɔːts. ɪt kən ˈɔːlsəʊ ɪnˈspaɪə jʌŋ ˈpiːpəl tə teɪk ʌp spɔːt. ðət sed ðə kɒst ɪz ɪˈnɔːməs ənd sʌm həʊst ˈsɪtiz həv biːn left wɪð dets ənd ˈsteɪdiəmz ðət ˈnəʊbədi ˈjuːzɪz səʊ ˈɡʌvənmənts niːd tə plæn ˈveɹi ˈkeəfəli",
      "link": "'That said' dùng để quay lại mặt trái sau khi nêu lợi ích; 'take up sport' là cụm bắt đầu chơi thể thao.",
      "chunks": [
       "boosts tourism",
@@ -36033,7 +36033,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "As a doctor, I try to set a good example for my patients. I exercise for thirty minutes every morning and eat plenty of vegetables and fruit.",
      "vi": "Là một bác sĩ, tôi cố gắng làm gương tốt cho bệnh nhân của mình. Tôi tập thể dục 30 phút mỗi sáng và ăn nhiều rau cùng trái cây.",
-     "ipa": "əz ə ˈdɒktə aɪ traɪ tə set ə ɡʊd ɪɡˈzɑːmpəl fə maɪ ˈpeɪʃənts. aɪ ˈeksəsaɪz fə ˈθɜːti ˈmɪnɪts ˈevri ˈmɔːnɪŋ ənd iːt ˈplenti əv ˈvedʒtəbəlz ənd fruːt",
+     "ipa": "əz ə ˈdɒktə aɪ tɹaɪ tə set ə ɡʊd ɪɡˈzɑːmpəl fə maɪ ˈpeɪʃənts. aɪ ˈeksəsaɪz fə ˈθɜːti ˈmɪnɪts ˈevɹi ˈmɔːnɪŋ ənd iːt ˈplenti əv ˈvedʒtəbəlz ənd fɹuːt",
      "link": "'set a good example' là cụm rất hay ở Part 1, nghĩa là làm gương tốt; plenty of nối âm nhẹ.",
      "chunks": [
       "As a doctor",
@@ -36045,7 +36045,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Do you have regular health check-ups?",
      "vi": "Bạn có khám sức khỏe định kỳ không?",
-     "ipa": "də jə hæv ˈreɡjələ helθ ˈtʃek ʌps",
+     "ipa": "də jə hæv ˈɹeɡjələ helθ ˈtʃek ʌps",
      "link": "regular nhấn âm đầu; check-ups là danh từ ghép, có -s ở dạng số nhiều.",
      "chunks": [
       "regular health check-ups"
@@ -36055,7 +36055,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Yes, I have a full check-up once a year. I check my blood pressure and do blood tests, because prevention is always better than cure.",
      "vi": "Có, tôi khám sức khỏe tổng quát mỗi năm một lần. Tôi kiểm tra huyết áp và làm xét nghiệm máu, vì phòng bệnh luôn tốt hơn chữa bệnh.",
-     "ipa": "jes aɪ hæv ə fʊl ˈtʃek ʌp wʌns ə jɪə. aɪ tʃek maɪ blʌd ˈpreʃə ənd duː blʌd tests bɪˈkɒz prɪˈvenʃən ɪz ˈɔːlweɪz ˈbetə ðən kjʊə",
+     "ipa": "jes aɪ hæv ə fʊl ˈtʃek ʌp wʌns ə jɪə. aɪ tʃek maɪ blʌd ˈpɹeʃə ənd duː blʌd tests bɪˈkɒz pɹɪˈvenʃən ɪz ˈɔːlweɪz ˈbetə ðən kjʊə",
      "link": "'once a year' là cụm tần suất chuẩn; prevention is better than cure là câu nói nổi tiếng về phòng bệnh.",
      "chunks": [
       "a full check-up once a year",
@@ -36067,7 +36067,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "How many hours do you sleep every night?",
      "vi": "Mỗi đêm bạn ngủ bao nhiêu tiếng?",
-     "ipa": "haʊ ˈmeni ˈaʊəz də jə sliːp ˈevri naɪt",
+     "ipa": "haʊ ˈmeni ˈaʊəz də jə sliːp ˈevɹi naɪt",
      "link": "How many đi với danh từ đếm được hours; âm /aʊ/ trong how và hours giống nhau.",
      "chunks": [
       "How many hours",
@@ -36090,7 +36090,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Is your job stressful?",
      "vi": "Công việc của bạn có căng thẳng không?",
-     "ipa": "ɪz jə dʒɒb ˈstresfəl",
+     "ipa": "ɪz jə dʒɒb ˈstɹesfəl",
      "link": "stressful nhấn âm đầu; câu hỏi Yes/No lên giọng nhẹ ở cuối.",
      "chunks": [
       "Is your job",
@@ -36101,7 +36101,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Yes, it can be very stressful, especially in the emergency department during the night shift. To relax, I usually listen to music and spend time with my family.",
      "vi": "Có, đôi khi rất căng thẳng, đặc biệt là ở khoa cấp cứu trong ca trực đêm. Để thư giãn, tôi thường nghe nhạc và dành thời gian cho gia đình.",
-     "ipa": "jes ɪt kən bi ˈveri ˈstresfəl ɪˈspeʃəli ɪn ði ɪˈmɜːdʒənsi dɪˈpɑːtmənt ˈdjʊərɪŋ ðə naɪt ʃɪft. tə rɪˈlæks aɪ ˈjuːʒuəli ˈlɪsən tə ˈmjuːzɪk ənd spend taɪm wɪð maɪ ˈfæməli",
+     "ipa": "jes ɪt kən bi ˈveɹi ˈstɹesfəl ɪˈspeʃəli ɪn ði ɪˈmɜːdʒənsi dɪˈpɑːtmənt ˈdjʊəɹɪŋ ðə naɪt ʃɪft. tə ɹɪˈlæks aɪ ˈjuːʒuəli ˈlɪsən tə ˈmjuːzɪk ənd spend taɪm wɪð maɪ ˈfæməli",
      "link": "'night shift' là ca trực đêm; spend time with somebody là cụm dành thời gian cho ai đó.",
      "chunks": [
       "in the emergency department",
@@ -36171,7 +36171,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I first met him about ten years ago when I was doing my training at his hospital. At that time, I was just a shy medical student, while he was already a well-known heart specialist with over twenty years of experience.",
      "vi": "Tôi gặp bác sĩ lần đầu khoảng mười năm trước, khi tôi đang thực tập tại bệnh viện của bác sĩ. Khi đó, tôi chỉ là một sinh viên y khoa nhút nhát, còn bác sĩ đã là một chuyên gia tim mạch nổi tiếng với hơn hai mươi năm kinh nghiệm.",
-     "ipa": "aɪ fɜːst met hɪm əˈbaʊt ten jɪəz əˈɡəʊ wen aɪ wəz ˈduːɪŋ maɪ ˈtreɪnɪŋ ət hɪz ˈhɒspɪtəl. ət ðæt taɪm aɪ wəz dʒʌst ə ʃaɪ ˈmedɪkəl ˈstjuːdənt waɪl hi wəz ɔːlˈredi ə wel nəʊn hɑːt ˈspeʃəlɪst wɪð ˈəʊvə ˈtwenti jɪəz əv ɪkˈspɪəriəns",
+     "ipa": "aɪ fɜːst met hɪm əˈbaʊt ten jɪəz əˈɡəʊ wen aɪ wəz ˈduːɪŋ maɪ ˈtɹeɪnɪŋ ət hɪz ˈhɒspɪtəl. ət ðæt taɪm aɪ wəz dʒʌst ə ʃaɪ ˈmedɪkəl ˈstjuːdənt waɪl hi wəz ɔːlˈɹedi ə wel nəʊn hɑːt ˈspeʃəlɪst wɪð ˈəʊvə ˈtwenti jɪəz əv ɪkˈspɪəɹiəns",
      "link": "'ten years ago' mở mốc quá khứ rõ ràng; well-known là tính từ ghép nghĩa là nổi tiếng.",
      "chunks": [
       "I first met him",
@@ -36183,7 +36183,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "As head of the cardiology department, he treats hundreds of patients with heart disease every month. He also carries out complex operations and gives lectures to young doctors.",
      "vi": "Là trưởng khoa tim mạch, bác sĩ điều trị hàng trăm bệnh nhân mắc bệnh tim mỗi tháng. Bác sĩ cũng thực hiện các ca phẫu thuật phức tạp và giảng dạy cho các bác sĩ trẻ.",
-     "ipa": "əz hed əv ðə ˌkɑːdiˈɒlədʒi dɪˈpɑːtmənt hi triːts ˈhʌndrədz əv ˈpeɪʃənts wɪð hɑːt dɪˈziːz ˈevri mʌnθ. hi ˈɔːlsəʊ ˈkæriz aʊt ˈkɒmpleks ˌɒpəˈreɪʃənz ənd ɡɪvz ˈlektʃəz tə jʌŋ ˈdɒktəz",
+     "ipa": "əz hed əv ðə ˌkɑːdiˈɒlədʒi dɪˈpɑːtmənt hi tɹiːts ˈhʌndɹədz əv ˈpeɪʃənts wɪð hɑːt dɪˈziːz ˈevɹi mʌnθ. hi ˈɔːlsəʊ ˈkæɹiz aʊt ˈkɒmpleks ˌɒpəˈɹeɪʃənz ənd ɡɪvz ˈlektʃəz tə jʌŋ ˈdɒktəz",
      "link": "carry out là cụm động từ trang trọng nghĩa là thực hiện; hundreds of nhấn mạnh số lượng lớn.",
      "chunks": [
       "head of the cardiology department",
@@ -36207,7 +36207,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "I will never forget one night shift when an elderly patient arrived in a critical condition. Doctor Minh stayed at the hospital all night, checking on the man every hour, and in the end he saved his life.",
      "vi": "Tôi không bao giờ quên một ca trực đêm khi một bệnh nhân lớn tuổi được đưa đến trong tình trạng nguy kịch. Bác sĩ Minh đã ở lại bệnh viện suốt đêm, kiểm tra cho ông cụ mỗi giờ, và cuối cùng đã cứu sống ông.",
-     "ipa": "aɪ wɪl ˈnevə fəˈɡet wʌn naɪt ʃɪft wen ən ˈeldəli ˈpeɪʃənt əˈraɪvd ɪn ə ˈkrɪtɪkəl kənˈdɪʃn. ˈdɒktə mɪŋ steɪd ət ðə ˈhɒspɪtəl ɔːl naɪt ˈtʃekɪŋ ɒn ðə mæn ˈevri ˈaʊə ənd ɪn ði end hi seɪvd hɪz laɪf",
+     "ipa": "aɪ wɪl ˈnevə fəˈɡet wʌn naɪt ʃɪft wen ən ˈeldəli ˈpeɪʃənt əˈɹaɪvd ɪn ə ˈkɹɪtɪkəl kənˈdɪʃn. ˈdɒktə mɪŋ steɪd ət ðə ˈhɒspɪtəl ɔːl naɪt ˈtʃekɪŋ ɒn ðə mæn ˈevɹi ˈaʊə ənd ɪn ði end hi seɪvd hɪz laɪf",
      "link": "'in a critical condition' nghĩa là trong tình trạng nguy kịch; in the end kết lại câu chuyện.",
      "chunks": [
       "one night shift",
@@ -36219,7 +36219,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "To me, he is a real role model for young doctors. Working with him has taught me that a good doctor needs both skilled hands and a warm heart.",
      "vi": "Với tôi, bác sĩ là một tấm gương thực sự cho các bác sĩ trẻ. Làm việc cùng bác sĩ đã dạy tôi rằng một bác sĩ giỏi cần cả đôi tay lành nghề và một trái tim ấm áp.",
-     "ipa": "tə miː hi ɪz ə rɪəl rəʊl ˈmɒdəl fə jʌŋ ˈdɒktəz. ˈwɜːkɪŋ wɪð hɪm həz tɔːt mi ðət ə ɡʊd ˈdɒktə niːdz bəʊθ skɪld hændz ənd ə wɔːm hɑːt",
+     "ipa": "tə miː hi ɪz ə ɹɪəl ɹəʊl ˈmɒdəl fə jʌŋ ˈdɒktəz. ˈwɜːkɪŋ wɪð hɪm həz tɔːt mi ðət ə ɡʊd ˈdɒktə niːdz bəʊθ skɪld hændz ənd ə wɔːm hɑːt",
      "link": "Cặp đối xứng 'skilled hands and a warm heart' là hình ảnh kết bài rất đắt: tay nghề giỏi và trái tim ấm áp.",
      "chunks": [
       "a real role model",
@@ -36272,7 +36272,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "What are the main differences between public and private healthcare?",
      "vi": "Những khác biệt chính giữa y tế công và y tế tư là gì?",
-     "ipa": "wɒt ə ðə meɪn ˈdɪfrənsɪz bɪˈtwiːn ˈpʌblɪk ənd ˈpraɪvət ˈhelθkeə",
+     "ipa": "wɒt ə ðə meɪn ˈdɪfɹənsɪz bɪˈtwiːn ˈpʌblɪk ənd ˈpɹaɪvət ˈhelθkeə",
      "link": "public và private đều nhấn âm đầu; healthcare là danh từ ghép.",
      "chunks": [
       "the main differences between",
@@ -36283,7 +36283,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Public hospitals are funded by the government, so treatment is cheaper or even free, but they are often crowded and patients may wait a long time. Private hospitals, on the other hand, offer faster service and better facilities, although their fees are much higher.",
      "vi": "Bệnh viện công được nhà nước cấp ngân sách nên chi phí điều trị rẻ hơn hoặc thậm chí miễn phí, nhưng thường quá tải và bệnh nhân có thể phải chờ lâu. Ngược lại, bệnh viện tư cung cấp dịch vụ nhanh hơn và cơ sở vật chất tốt hơn, dù viện phí cao hơn nhiều.",
-     "ipa": "ˈpʌblɪk ˈhɒspɪtəlz ə ˈfʌndɪd baɪ ðə ˈɡʌvənmənt səʊ ˈtriːtmənt ɪz ˈtʃiːpə ɔːr ˈiːvən friː bət ðeɪ ər ˈɒfən ˈkraʊdɪd ənd ˈpeɪʃənts meɪ weɪt ə lɒŋ taɪm. ˈpraɪvət ˈhɒspɪtəlz ɒn ði ˈʌðə hænd ˈɒfə ˈfɑːstə ˈsɜːvɪs ənd ˈbetə fəˈsɪlətiz ɔːlˈðəʊ ðeə fiːz ə mʌtʃ ˈhaɪə",
+     "ipa": "ˈpʌblɪk ˈhɒspɪtəlz ə ˈfʌndɪd baɪ ðə ˈɡʌvənmənt səʊ ˈtɹiːtmənt ɪz ˈtʃiːpə ɔːɹ ˈiːvən fɹiː bət ðeɪ əɹ ˈɒfən ˈkɹaʊdɪd ənd ˈpeɪʃənts meɪ weɪt ə lɒŋ taɪm. ˈpɹaɪvət ˈhɒspɪtəlz ɒn ði ˈʌðə hænd ˈɒfə ˈfɑːstə ˈsɜːvɪs ənd ˈbetə fəˈsɪlətiz ɔːlˈðəʊ ðeə fiːz ə mʌtʃ ˈhaɪə",
      "link": "'on the other hand' là cụm chuyển ý đối lập kinh điển ở Part 3; funded by the government là cấu trúc bị động hay dùng.",
      "chunks": [
       "funded by the government",
@@ -36295,7 +36295,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Why do many people say that prevention is better than cure?",
      "vi": "Vì sao nhiều người nói phòng bệnh tốt hơn chữa bệnh?",
-     "ipa": "waɪ də ˈmeni ˈpiːpəl seɪ ðət prɪˈvenʃən ɪz ˈbetə ðən kjʊə",
+     "ipa": "waɪ də ˈmeni ˈpiːpəl seɪ ðət pɹɪˈvenʃən ɪz ˈbetə ðən kjʊə",
      "link": "prevention nhấn âm hai; cure đọc là /kjʊə/.",
      "chunks": [
       "prevention is better than cure"
@@ -36305,7 +36305,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Because preventing a disease is usually far cheaper and less painful than treating it. For example, vaccination programmes and regular screening can stop serious illnesses at an early stage, which saves both money and lives.",
      "vi": "Vì phòng bệnh thường rẻ hơn và ít đau đớn hơn nhiều so với chữa bệnh. Ví dụ, các chương trình tiêm chủng và sàng lọc định kỳ có thể ngăn chặn bệnh nặng từ giai đoạn sớm, giúp tiết kiệm cả tiền bạc và sinh mạng.",
-     "ipa": "bɪˈkɒz prɪˈventɪŋ ə dɪˈziːz ɪz ˈjuːʒuəli fɑː ˈtʃiːpə ənd les ˈpeɪnfəl ðən ˈtriːtɪŋ ɪt. fər ɪɡˈzɑːmpəl ˌvæksɪˈneɪʃn ˈprəʊɡræmz ənd ˈreɡjələ ˈskriːnɪŋ kən stɒp ˈsɪəriəs ˈɪlnəsɪz ət ən ˈɜːli steɪdʒ wɪtʃ seɪvz bəʊθ ˈmʌni ənd laɪvz",
+     "ipa": "bɪˈkɒz pɹɪˈventɪŋ ə dɪˈziːz ɪz ˈjuːʒuəli fɑː ˈtʃiːpə ənd les ˈpeɪnfəl ðən ˈtɹiːtɪŋ ɪt. fəɹ ɪɡˈzɑːmpəl ˌvæksɪˈneɪʃn ˈpɹəʊɡɹæmz ənd ˈɹeɡjələ ˈskɹiːnɪŋ kən stɒp ˈsɪəɹiəs ˈɪlnəsɪz ət ən ˈɜːli steɪdʒ wɪtʃ seɪvz bəʊθ ˈmʌni ənd laɪvz",
      "link": "'at an early stage' là cụm chỉ giai đoạn sớm; saves both money and lives kết câu gọn và mạnh.",
      "chunks": [
       "far cheaper and less painful",
@@ -36328,7 +36328,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Technology has transformed medicine in many ways. Doctors can now keep electronic health records, examine patients online through telemedicine, and use advanced machines to diagnose diseases more accurately than before.",
      "vi": "Công nghệ đã thay đổi y học theo nhiều cách. Bác sĩ giờ đây có thể lưu hồ sơ sức khỏe điện tử, khám bệnh trực tuyến qua y tế từ xa và dùng máy móc hiện đại để chẩn đoán bệnh chính xác hơn trước.",
-     "ipa": "tekˈnɒlədʒi həz trænsˈfɔːmd ˈmedsn ɪn ˈmeni weɪz. ˈdɒktəz kən naʊ kiːp ɪˌlekˈtrɒnɪk helθ ˈrekɔːdz ɪɡˈzæmɪn ˈpeɪʃənts ˌɒnˈlaɪn θruː ˌteliˈmedsn ənd juːz ədˈvɑːnst məˈʃiːnz tə ˈdaɪəɡnəʊz dɪˈziːzɪz mɔːr ˈækjərətli ðən bɪˈfɔː",
+     "ipa": "tekˈnɒlədʒi həz tɹænsˈfɔːmd ˈmedsn ɪn ˈmeni weɪz. ˈdɒktəz kən naʊ kiːp ɪˌlekˈtɹɒnɪk helθ ˈɹekɔːdz ɪɡˈzæmɪn ˈpeɪʃənts ˌɒnˈlaɪn θɹuː ˌteliˈmedsn ənd juːz ədˈvɑːnst məˈʃiːnz tə ˈdaɪəɡnəʊz dɪˈziːzɪz mɔːɹ ˈækjəɹətli ðən bɪˈfɔː",
      "link": "telemedicine là từ khóa của y tế hiện đại; diagnose nhấn âm đầu.",
      "chunks": [
       "electronic health records",
@@ -36340,7 +36340,7 @@ const CONTENT = {
      "who": "Examiner",
      "en": "Do you think every family should have their own family doctor?",
      "vi": "Bạn có nghĩ mỗi gia đình nên có một bác sĩ gia đình riêng không?",
-     "ipa": "də jə θɪŋk ˈevri ˈfæməli ʃʊd hæv ðeər əʊn ˈfæməli ˈdɒktə",
+     "ipa": "də jə θɪŋk ˈevɹi ˈfæməli ʃʊd hæv ðeəɹ əʊn ˈfæməli ˈdɒktə",
      "link": "Câu hỏi ý kiến ở Part 3 thường mở đầu bằng Do you think...; trả lời nên nêu quan điểm ngay ở câu đầu.",
      "chunks": [
       "every family",
@@ -36351,7 +36351,7 @@ const CONTENT = {
      "who": "Candidate",
      "en": "Yes, I believe so. A family doctor knows the medical history of the whole family, so he or she can give better advice and notice health problems early, before they become serious.",
      "vi": "Có, tôi nghĩ vậy. Bác sĩ gia đình nắm rõ tiền sử bệnh của cả gia đình, nên có thể đưa ra lời khuyên tốt hơn và phát hiện sớm các vấn đề sức khỏe, trước khi chúng trở nên nghiêm trọng.",
-     "ipa": "jes aɪ bɪˈliːv səʊ. ə ˈfæməli ˈdɒktə nəʊz ðə ˈmedɪkəl ˈhɪstəri əv ðə həʊl ˈfæməli səʊ hi ɔː ʃi kən ɡɪv ˈbetər ədˈvaɪs ənd ˈnəʊtɪs helθ ˈprɒbləmz ˈɜːli bɪˈfɔː ðeɪ bɪˈkʌm ˈsɪəriəs",
+     "ipa": "jes aɪ bɪˈliːv səʊ. ə ˈfæməli ˈdɒktə nəʊz ðə ˈmedɪkəl ˈhɪstəɹi əv ðə həʊl ˈfæməli səʊ hi ɔː ʃi kən ɡɪv ˈbetəɹ ədˈvaɪs ənd ˈnəʊtɪs helθ ˈpɹɒbləmz ˈɜːli bɪˈfɔː ðeɪ bɪˈkʌm ˈsɪəɹiəs",
      "link": "'medical history' là tiền sử bệnh, thuật ngữ bác sĩ dùng hằng ngày; before they become serious là mệnh đề thời gian kết câu.",
      "chunks": [
       "the medical history of the whole family",
