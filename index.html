@@ -2118,7 +2118,7 @@ function pronFlowWordIpaToks(track, word) {
     var phw = null;
     var src = track === "tc" ? (typeof PH_WORDS_TC !== "undefined" ? PH_WORDS_TC : {}) : (typeof PH_WORDS_EN !== "undefined" ? PH_WORDS_EN : {});
     Object.keys(src).forEach(function (k) { (src[k] || []).forEach(function (it) { if (it.w && it.w.toLowerCase() === String(word).toLowerCase() && it.ipa) phw = it.ipa; }); });
-    if (phw) return phTokIpa(phw).toks;
+    if (phw) return phTokIpa(phw).toks.map(phoneKey); /* v299 B: nhu phPool */
   } catch (e) {}
   return null;
 }
@@ -2126,7 +2126,7 @@ function pronFlowWordIpaToks(track, word) {
 function pronFlowWordHasSym(track, word, sym) {
   var toks = pronFlowWordIpaToks(track, word);
   if (!toks) return null;
-  var want = track === "tc" ? tcSym(sym) : sym;
+  var want = phoneKey(track === "tc" ? tcSym(sym) : sym); /* v299 B: chap ca khoa "r" va dang hien thi */
   return toks.indexOf(want) >= 0;
 }
 function pronFlowSafePairWord(track, sym, anchor, pairWord) {
@@ -8578,7 +8578,8 @@ function viewGamesHub(app) {
       + '<div class="row"><button class="btn" data-g71game="' + c.key + '">Chơi ngay</button></div></section>';
   });
   html += '</div>';
-  html += '<div class="row"><button class="btn" id="g71HubHome">← Về trang chủ</button></div>';
+  /* v299 QT-34 (E2): BO nut "Ve trang chu" cuoi hub game — sidebar da co
+     "Bat dau"; wiring #g71HubHome o duoi da null-guard (if (back)). */
   app.innerHTML = html;
   /* v113 G1 §4e: hub Tro choi — G0 Tiep theo + G1 Choi sau + G2 Choi nhanh. */
   (function () {
@@ -8601,9 +8602,9 @@ function viewGamesHub(app) {
     var g0 = document.createElement("section");
     g0.className = "card next-card"; g0.id = "gamesNextCard";
     g0.innerHTML = '<p class="eyebrow">TIẾP THEO NÊN CHƠI</p><h3>🔥 Rồng Lửa — game chủ lực</h3><p class="mut">5 vùng × 10 ải · bắt đầu với Rồng Lửa, game sâu nhất của web.</p><div class="row"><button class="btn btn-primary" data-g71game="ronglua">Bắt đầu với Rồng Lửa →</button></div>';
-    var g1 = mk("G1", "Chơi sâu — Rồng Lửa · Giải Đố", false);
+    var g1 = mk("G1", "Chơi sâu — Giải Đố", false); /* v299 QT-34 (E3): G1 chi con Giai Do — the Rong Lua trung voi hero G0 da bo */
     var g2 = mk("G2", "Chơi nhanh — Luyện Gõ · Rồng Bay · Bắn Bong Bóng", true);
-    [byKey("ronglua"), byKey("giaido")].forEach(function (c) { if (c) g1.querySelector(".g91-games-grid").appendChild(c); });
+    [byKey("giaido")].forEach(function (c) { if (c) g1.querySelector(".g91-games-grid").appendChild(c); }); /* v299 QT-34 (E3): the Rong Lua trong G1 trung hero G0 — khong dua vao cum nua, the goc bi grid.remove() cung loai khoi DOM */
     [byKey("go"), byKey("dragon"), byKey("bubble")].forEach(function (c) { if (c) g2.querySelector(".g91-games-grid").appendChild(c); });
     var g3 = document.createElement("p"); g3.className = "mut";
     g3.innerHTML = 'Luật game: xem ở tab <a href="#" id="gamesGuideLink">Trợ giúp → Luật game</a>.';
@@ -10142,24 +10143,14 @@ function g1ReviewRegroup(app, startCardId) {
     var h0 = pronSecs[0].querySelector("h3");
     pronDet.open = !!(h0 && /đến hạn/.test(h0.textContent) && h0.textContent.indexOf("chưa đến hạn") < 0);
   }
-  /* v267 D-S06/S-09: du 7 cum theo thu tu moi — cum nao chua co thi hien
-     "Chua co — se co sau" thay vi an han (tru cum Cum da luu cua EN: D-11 an han khi trong). */
-  var tr = (typeof state !== "undefined" && state.track) || "en";
-  var mkPlaceholder = function (id, title) {
-    var d = mkDet(id, title);
-    var p = document.createElement("p"); p.className = "mut";
-    p.textContent = "Chưa có — sẽ có sau.";
-    d.appendChild(p);
-    return d;
-  };
-  if (!r1) { r1 = mkPlaceholder("reviewGrpHard", "Sổ lỗi sai"); app.appendChild(r1); }
-  var r2b = document.getElementById("reviewGrpCards");
-  if (!r2b) { r2b = mkPlaceholder("reviewGrpCards", "Thẻ đến hạn"); app.appendChild(r2b); }
-  if (!pronDet) { pronDet = mkPlaceholder("reviewGrpPron", "Phát âm"); app.appendChild(pronDet); }
+  /* v299 QT-34 (E4): cum on trong thi KHONG hien — DAO quyet v267 D-S06/S-09
+     (hien "Chua co — se co sau" thay vi an). Cum chi xuat hien khi co noi
+     dung that; khi rong, the hero cuoi viewReview* (1 cau + nut Hoc tiep)
+     la cai chinh duy nhat cua tab. Khong mat du lieu: lich SRS/So loi sai
+     khong doi, chi bo be mat rong khoi DOM. */
+  var r2b = document.getElementById("reviewGrpCards"); /* v299: giu lookup — dong sap xep thu tu o cuoi ham van dung r2b/savedDet/evSec (null khi trong, filter loai) */
   var savedDet = document.getElementById("reviewGrpSaved");
-  if (!savedDet && tr !== "en") { savedDet = mkPlaceholder("reviewGrpSaved", "Cụm đã lưu đến hạn ôn"); app.appendChild(savedDet); }
   var evSec = document.getElementById("reviewGrpEval");
-  if (!evSec) { evSec = mkPlaceholder("reviewGrpEval", "Đánh giá quá trình"); app.appendChild(evSec); }
   /* v267 D-S06: "Cau dung nhung chua chac" la muc con cua So loi sai — dua vao trong cum Sổ lỗi sai. */
   var uns = document.getElementById("unsureList");
   if (uns && r1) r1.appendChild(uns);
@@ -13056,7 +13047,7 @@ function elsaZhSyllableHTML(aiRes) {
 var SYL_RES = {}; /* khoa track:word -> aiRes gan nhat (man chi tiet lay verdict + "AI nghe duoc…") */
 var SYL_IPA_CACHE = {};
 /* Nguyen am IPA (theo PH_TOK_ORDER: 2 am doi dau + 22 nguyen am don/doi). */
-var SYL_VOWELS = ["i:", "u:", "i", "u", "ɑ:", "ɑ", "ɔ:", "ɔ", "eɪ", "aɪ", "ɔɪ", "əʊ", "oʊ", "aʊ", "ɪə", "ɪr", "eə", "ɛr", "ʊə", "ʊr", "ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ɜ:", "ɝ", "ə", "ɚ"]; /* v286 SYS-2: +8 âm Mỹ để tách âm tiết TC không mất hạt nhân */ /* v168 (N12): +i, +u — elsaSplitSyllables bo roi am tiet co hat nhan /i/, /u/ */
+var SYL_VOWELS = ["i:", "u:", "i", "u", "ɑ:", "ɑ", "ɔ:", "ɔ", "eɪ", "aɪ", "ɔɪ", "əʊ", "oʊ", "aʊ", "ɪə", "ɪr", "ɪɹ", "eə", "ɛr", "ɛɹ", "ʊə", "ʊr", "ʊɹ", "ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ɜ:", "ɝ", "ə", "ɚ"]; /* v286 SYS-2: +8 âm Mỹ để tách âm tiết TC không mất hạt nhân */ /* v168 (N12): +i, +u — elsaSplitSyllables bo roi am tiet co hat nhan /i/, /u/ */
 /* Tra cach doc cua mot tu trong kho tu vung cua track (EN/TC: IPA; TP: phien am
    Latinh). Tra ve "" neu khong co trong kho — man chi tiet ghi ro chu khong doan. */
 function sylFindRead(track, word) {
@@ -13108,11 +13099,11 @@ function sylFindZh(han) {
 function sylOnsetLen(cluster) {
   if (!cluster.length) return 0;
   var L = cluster.length;
-  if (L >= 3) { var t3 = cluster.slice(L - 3); if (t3[0] === "s" && (t3[1] === "p" || t3[1] === "t" || t3[1] === "k") && (t3[2] === "l" || t3[2] === "r" || t3[2] === "w" || t3[2] === "j")) return 3; }
+  if (L >= 3) { var t3 = cluster.slice(L - 3); if (t3[0] === "s" && (t3[1] === "p" || t3[1] === "t" || t3[1] === "k") && (t3[2] === "l" || t3[2] === "r" || t3[2] === "ɹ" || t3[2] === "w" || t3[2] === "j")) return 3; /* SUA 13/12 v299: ɹ nhu r (broad ɹ Agent B — cum onset spr/str/skr) */ }
   if (L >= 2) {
     var t2 = cluster.slice(L - 2);
     var obs = ["p", "b", "t", "d", "k", "ɡ", "f", "v", "θ", "ð", "s", "z", "ʃ", "ʒ", "tʃ", "dʒ", "h"];
-    if (obs.indexOf(t2[0]) >= 0 && ["l", "r", "w", "j"].indexOf(t2[1]) >= 0) return 2;
+    if (obs.indexOf(t2[0]) >= 0 && ["l", "r", "ɹ", "w", "j"].indexOf(t2[1]) >= 0) return 2; /* SUA 13/12 v299: ɹ nhu r (broad ɹ Agent B — cum onset ɡɹ/tɹ/kɹ...; truoc day chi r nen /dɪˈɡɹiː/ tach sai thanh dɪɡ● + ɹiː, trong am roi nham am tiet) */
     if ((t2[0] === "m" || t2[0] === "n") && t2[1] === "j") return 2; /* mj/nj: chi truoc /j/ moi la onset kep (amuse, renew); mr/nr/ml/nl khong phai onset tieng Anh */
     if (t2[0] === "s" && ["p", "t", "k", "m", "n"].indexOf(t2[1]) >= 0) return 2;
   }
@@ -13216,7 +13207,7 @@ function sylGuessWeak(word, heard, track) {
 /* So do mieng tinh ve bang code: mat cat khoang mieng, to sang vung can chu y.
    v168 (N14): bang TINH theo am (sym) — khong doan bang tu khoa trong van ban
    huong dan ('rung'/'rang' de bi nham sang vung khac). */
-var SYL_MOUTH_MAP = { "p":"môi","b":"môi","m":"môi","w":"môi","u:":"môi","ʊ":"môi","ɔ:":"môi","ɔ":"môi","əʊ":"môi","oʊ":"môi","aʊ":"môi","ʊə":"môi","ʊr":"môi","ɒ":"môi", "t":"răng","d":"răng","n":"răng","l":"răng","s":"răng","z":"răng","θ":"răng","ð":"răng","tʃ":"răng","dʒ":"răng","ʃ":"răng","ʒ":"răng","f":"răng","v":"răng", "r":"lưỡi","i:":"lưỡi","ɪ":"lưỡi","ɪr":"lưỡi","e":"lưỡi","ɛr":"lưỡi","æ":"lưỡi","ʌ":"lưỡi","ɑ:":"lưỡi","ɑ":"lưỡi","ə":"lưỡi","ɚ":"lưỡi","ɜ:":"lưỡi","ɝ":"lưỡi","eɪ":"lưỡi","aɪ":"lưỡi","ɔɪ":"lưỡi","ɪə":"lưỡi","eə":"lưỡi", "k":"vòm","ɡ":"vòm","ŋ":"vòm", "h":"cổ họng" };
+var SYL_MOUTH_MAP = { "p":"môi","b":"môi","m":"môi","w":"môi","u:":"môi","ʊ":"môi","ɔ:":"môi","ɔ":"môi","əʊ":"môi","oʊ":"môi","aʊ":"môi","ʊə":"môi","ʊr":"môi","ʊɹ":"môi","ɒ":"môi", "t":"răng","d":"răng","n":"răng","l":"răng","s":"răng","z":"răng","θ":"răng","ð":"răng","tʃ":"răng","dʒ":"răng","ʃ":"răng","ʒ":"răng","f":"răng","v":"răng", "r":"lưỡi","ɹ":"lưỡi","i:":"lưỡi" /* SUA 13/12 v299: ɹ nhu r */,"ɪ":"lưỡi","ɪr":"lưỡi","ɪɹ":"lưỡi","e":"lưỡi","ɛr":"lưỡi","ɛɹ":"lưỡi","æ":"lưỡi","ʌ":"lưỡi","ɑ:":"lưỡi","ɑ":"lưỡi","ə":"lưỡi","ɚ":"lưỡi","ɜ:":"lưỡi","ɝ":"lưỡi","eɪ":"lưỡi","aɪ":"lưỡi","ɔɪ":"lưỡi","ɪə":"lưỡi","eə":"lưỡi", "k":"vòm","ɡ":"vòm","ŋ":"vòm", "h":"cổ họng" };
 function sylMouthZone(sym) { return SYL_MOUTH_MAP[String(sym || "")] || "lưỡi"; }
 function sylMouthSVG(zone) {
   var label = { "môi": "Môi", "răng": "Răng trên", "lưỡi": "Lưỡi", "vòm": "Vòm miệng", "mũi": "Mũi", "cổ họng": "Cổ họng" }[zone] || "Lưỡi";
@@ -19994,7 +19985,7 @@ function dispSymKey(sym) { return sym === "r" ? "ɹ" : sym; }
 /* v298: ban co track cua dispSymKey — track khac EN/TC/T5 (ZH/TP) giu nguyen. */
 function dispSymTrack(track, sym) { return (track === "en" || track === "tc" || track === "t5") ? dispSymKey(sym) : sym; }
 
-var PH_TOK_ORDER = ["tʃ", "dʒ", "i:", "u:", "i", "u", "ɑ:", "ɑ", "ɔ:", "ɔɪ", "ɔ", "eɪ", "aɪ", "əʊ", "oʊ", "aʊ", "ɪə", "ɪr", "eə", "ɛr", "ʊə", "ʊr", "ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ɜ:", "ɝ", "ə", "ɚ", "p", "b", "t", "d", "k", "ɡ", "f", "v", "θ", "ð", "s", "z", "ʃ", "ʒ", "h", "m", "n", "ŋ", "l", "ɹ", "r", "w", "j"]; /* v298: +ɹ (am r tieng Anh/My trong du lieu cham — tokenizer/tach am tiet giu ɹ, khong nuot mat; phTokIpa da day ɹ ra token rieng) */ /* v286 SYS-2: +oʊ/ɪr/ɛr/ʊr/ɑ/ɔ/ɚ/ɝ (IPA Mỹ TC); dạng dài trước dạng ngắn cùng đầu (ɑ: trước ɑ, ɪr trước ɪ) */ /* v168 (N12): +i, +u sau "u:" — "i:"/"u:" dung truoc nen tach dai van dung */
+var PH_TOK_ORDER = ["tʃ", "dʒ", "i:", "u:", "i", "u", "ɑ:", "ɑ", "ɔ:", "ɔɪ", "ɔ", "eɪ", "aɪ", "əʊ", "oʊ", "aʊ", "ɪə", "ɪr", "ɪɹ", "eə", "ɛr", "ɛɹ", "ʊə", "ʊr", "ʊɹ", "ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ɜ:", "ɝ", "ə", "ɚ", "p", "b", "t", "d", "k", "ɡ", "f", "v", "θ", "ð", "s", "z", "ʃ", "ʒ", "h", "m", "n", "ŋ", "l", "ɹ", "r", "w", "j"]; /* v298: +ɹ (am r tieng Anh/My trong du lieu cham — tokenizer/tach am tiet giu ɹ, khong nuot mat; phTokIpa da day ɹ ra token rieng) */ /* v286 SYS-2: +oʊ/ɪr/ɛr/ʊr/ɑ/ɔ/ɚ/ɝ (IPA Mỹ TC); dạng dài trước dạng ngắn cùng đầu (ɑ: trước ɑ, ɪr trước ɪ) */ /* v168 (N12): +i, +u sau "u:" — "i:"/"u:" dung truoc nen tach dai van dung */
 function phTokIpa(ipa) {
   var raw = String(ipa || "").replace(/[/.]/g, "").replace(/ː/g, ":");
   var toks = [], stressed = {};
@@ -20020,7 +20011,7 @@ function phPool() {
   (CONTENT.vocab || []).forEach(function (v) {
     (v.cards || []).forEach(function (cd) {
       if (!cd || !cd.w || cd.w.length < 2 || /\d/.test(cd.w)) return;
-      var t = phTokIpa(cd.ipa);
+      var t = phTokIpa(cd.ipa); t.toks = t.toks.map(phoneKey); /* v299 B: toks tra cuu giu khoa "r" (du lieu ipa da doi sang ky hieu chuan) */
       if (cd.w.indexOf(" ") >= 0) phrases.push({ w: cd.w, ipa: cd.ipa || "", vi: cd.vi || "", toks: t.toks });
       else singles.push({ w: cd.w, ipa: cd.ipa || "", vi: cd.vi || "", ex: cd.ex || "", exv: cd.exv || "", col: cd.col || "", toks: t.toks, stressed: t.stressed });
     });
@@ -20074,7 +20065,7 @@ function phPoolTc() {
   (typeof TC_VOCAB !== "undefined" ? TC_VOCAB : []).forEach(function (v) {
     (v.cards || []).forEach(function (cd) {
       if (!cd || !cd.w || cd.w.length < 2 || /\d/.test(cd.w)) return;
-      var t = phTokIpa(cd.ipa);
+      var t = phTokIpa(cd.ipa); t.toks = t.toks.map(phoneKey); /* v299 B: toks tra cuu giu khoa "r" (du lieu ipa da doi sang ky hieu chuan) */
       if (cd.w.indexOf(" ") >= 0) phrases.push({ w: cd.w, ipa: cd.ipa || "", vi: cd.vi || "", toks: t.toks });
       else singles.push({ w: cd.w, ipa: cd.ipa || "", vi: cd.vi || "", ex: cd.ex || "", exv: cd.exv || "", col: cd.col || "", toks: t.toks, stressed: t.stressed });
     });
@@ -23693,10 +23684,9 @@ function videoNewBlockHTML(track) {
   var entN = list.length - dayN;
   var html = '<section class="card" id="videoNewCard' + track + '"><h3>🎬 Video mới — ' + trackName + ' (' + dayN + ' video dạy)</h3>'
     + myListenLinksHTML(track); /* v267 WB T3: the nay chi giu video DAY; video giai tri + dong chu phu de ve G5 */
-  if (track === "en") {
-    html += '<div class="qblock"><h3>🧪 Mẫu thử cơ chế 4 dạng bài (nghe bằng âm thanh — câu tự soạn, chưa có video)</h3>'
-      + '<div class="row"><button class="btn" data-vsample="dictation">🎧 Thử nghe chép mẫu</button><button class="btn" data-vsample="shadow">🎤 Thử Shadowing mẫu</button><button class="btn" data-vsample="story">📖 Thử truyện mẫu</button><button class="btn" data-vsample="podcast">🎙️ Thử podcast mẫu</button></div></div>';
-  }
+  /* v299 QT-34 (E1): BO khoi "Mau thu co che 4 dang bai" (EN) — be mat thu
+     nghiem, khong phai viec hoc; 4 nut data-vsample da bo khoi DOM. Ham
+     videoSample.../videoSampleWire con lai khong hien be mat nao. */
   videoNewEntHTML[track] = "";
   videoNewTulieuHTML[track] = "";
   list.forEach(function (v) {
@@ -37075,7 +37065,8 @@ function viewReviewTc(app) {
   }
   html += '</section>';
   if (!dueH.length && !undueH.length && !dueC.length && !pdTc.length) {
-    html += isNewUser() ? '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Chưa có gì để ôn — học xong bài đầu tiên, từ nào sai sẽ tự vào Sổ lỗi sai và hiện ở đây.</p></div></div><div class="row"><button class="btn btn-primary" id="tcReviewNextBtn">Học bài đầu tiên →</button></div></section>' : '<section class="card"><h3>Không còn lỗi sai TOEIC 🎉</h3><p class="mut">Các câu bạn làm sai trong track TOEIC sẽ hiện ở đây để ôn lại đúng bước đó, cho tới khi bạn trả lời đúng trong buổi ôn.</p></section>';
+    html += isNewUser() ? '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Chưa có gì để ôn — học xong bài đầu tiên, từ nào sai sẽ tự vào Sổ lỗi sai và hiện ở đây.</p></div></div><div class="row"><button class="btn btn-primary" id="tcReviewNextBtn">Học bài đầu tiên →</button></div></section>' : '<section class="card"><h3>Không còn lỗi sai TOEIC 🎉</h3><p class="mut">Các câu bạn làm sai trong track TOEIC sẽ hiện ở đây để ôn lại đúng bước đó, cho tới khi bạn trả lời đúng trong buổi ôn.</p></section>'
+ + '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Hôm nay không có mục nào đến hạn ôn. Tốt lắm! Cứ học tiếp, mục khó sẽ tự về đây đúng ngày.</p></div></div><div class="row"><button class="btn btn-primary" id="tcReviewNextBtn">Học tiếp bước kế tiếp</button></div></section>'; /* v299 QT-34 (E5): them hero + nut chinh cho nguoi hoc cu TC */
   } else if (dueN === 0) {
     html += '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Hôm nay không có mục nào đến hạn ôn. Tốt lắm! Cứ học tiếp, mục khó sẽ tự về đây đúng ngày.</p></div></div><div class="row"><button class="btn btn-primary" id="tcReviewNextBtn">Học tiếp bước kế tiếp</button></div></section>';
   }
@@ -37839,7 +37830,8 @@ function viewReviewT5(app) {
   }
   html += '</section>';
   if (!dueH.length && !undueH.length && !dueC.length && !pdT5.length) {
-    html += isT5NewUser() ? '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Chưa có gì để ôn — học xong bài đầu tiên, từ nào sai sẽ tự vào Sổ lỗi sai và hiện ở đây.</p></div></div><div class="row"><button class="btn btn-primary" id="t5ReviewNextBtn">Học bài đầu tiên →</button></div></section>' : '<section class="card"><h3>Không còn lỗi sai lớp IELTS 0–3 🎉</h3><p class="mut">Các câu bạn làm sai trong lớp 0–3 sẽ hiện ở đây để ôn lại đúng bước đó, cho tới khi bạn trả lời đúng trong buổi ôn.</p></section>';
+    html += isT5NewUser() ? '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Chưa có gì để ôn — học xong bài đầu tiên, từ nào sai sẽ tự vào Sổ lỗi sai và hiện ở đây.</p></div></div><div class="row"><button class="btn btn-primary" id="t5ReviewNextBtn">Học bài đầu tiên →</button></div></section>' : '<section class="card"><h3>Không còn lỗi sai lớp IELTS 0–3 🎉</h3><p class="mut">Các câu bạn làm sai trong lớp 0–3 sẽ hiện ở đây để ôn lại đúng bước đó, cho tới khi bạn trả lời đúng trong buổi ôn.</p></section>'
+ + '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Hôm nay không có mục nào đến hạn ôn. Tốt lắm! Cứ học tiếp, mục khó sẽ tự về đây đúng ngày.</p></div></div><div class="row"><button class="btn btn-primary" id="t5ReviewNextBtn">Học tiếp bước kế tiếp</button></div></section>'; /* v299 QT-34 (E5): them hero + nut chinh cho nguoi hoc cu T5 */
   } else if (dueN === 0) {
     html += '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Hôm nay không có mục nào đến hạn ôn. Tốt lắm! Cứ học tiếp, mục khó sẽ tự về đây đúng ngày.</p></div></div><div class="row"><button class="btn btn-primary" id="t5ReviewNextBtn">Học tiếp bước kế tiếp</button></div></section>';
   }
@@ -39169,7 +39161,8 @@ function viewReviewTp(app) {
   }
   html += '</section>';
   if (!dueH.length && !undueH.length && !dueC.length && !pdTp.length) {
-    html += isNewUser() ? '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Chưa có gì để ôn — học xong bài đầu tiên, từ nào sai sẽ tự vào Sổ lỗi sai và hiện ở đây.</p></div></div><div class="row"><button class="btn btn-primary" id="tpReviewNextBtn">Học bài đầu tiên →</button></div></section>' : '<section class="card"><h3>Không còn lỗi sai TOPIK 🎉</h3><p class="mut">Các câu bạn làm sai trong track TOPIK sẽ hiện ở đây để ôn lại đúng bước đó, cho tới khi bạn trả lời đúng trong buổi ôn.</p></section>';
+    html += isNewUser() ? '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Chưa có gì để ôn — học xong bài đầu tiên, từ nào sai sẽ tự vào Sổ lỗi sai và hiện ở đây.</p></div></div><div class="row"><button class="btn btn-primary" id="tpReviewNextBtn">Học bài đầu tiên →</button></div></section>' : '<section class="card"><h3>Không còn lỗi sai TOPIK 🎉</h3><p class="mut">Các câu bạn làm sai trong track TOPIK sẽ hiện ở đây để ôn lại đúng bước đó, cho tới khi bạn trả lời đúng trong buổi ôn.</p></section>'
+ + '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Hôm nay không có mục nào đến hạn ôn. Tốt lắm! Cứ học tiếp, mục khó sẽ tự về đây đúng ngày.</p></div></div><div class="row"><button class="btn btn-primary" id="tpReviewNextBtn">Học tiếp bước kế tiếp</button></div></section>'; /* v299 QT-34 (E5): them hero + nut chinh cho nguoi hoc cu TP */
   } else if (dueN === 0) {
     html += '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>Hôm nay không có mục nào đến hạn ôn. Tốt lắm! Cứ học tiếp, mục khó sẽ tự về đây đúng ngày.</p></div></div><div class="row"><button class="btn btn-primary" id="tpReviewNextBtn">Học tiếp bước kế tiếp</button></div></section>';
   }
