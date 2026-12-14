@@ -1545,7 +1545,11 @@ const CONTENT = {
      "vi": "chương trình giảng dạy",
      "col": "the school curriculum",
      "ex": "The school curriculum should include practical skills that students need in adult life.",
-     "exv": "Chương trình học nên bao gồm những kỹ năng thực tế mà học sinh cần trong cuộc sống trưởng thành."
+     "exv": "Chương trình học nên bao gồm những kỹ năng thực tế mà học sinh cần trong cuộc sống trưởng thành.",
+
+     "use": "Danh từ chỉ chương trình học của một trường hay một môn học; hay đi kèm school, national. Dùng trong văn viết học thuật khi bàn về giáo dục.",
+
+     "err": "Đừng nhầm curriculum với syllabus: curriculum là toàn bộ chương trình học, syllabus là đề cương chi tiết của một môn học."
     },
     {
      "w": "compulsory",
@@ -1553,7 +1557,11 @@ const CONTENT = {
      "vi": "bắt buộc",
      "col": "compulsory education",
      "ex": "Education is compulsory for all children between the ages of 6 and 16 in most countries.",
-     "exv": "Giáo dục là bắt buộc đối với mọi trẻ em từ 6 đến 16 tuổi ở hầu hết các quốc gia."
+     "exv": "Giáo dục là bắt buộc đối với mọi trẻ em từ 6 đến 16 tuổi ở hầu hết các quốc gia.",
+
+     "use": "Tính từ chỉ điều bắt buộc theo luật hay quy định; thường đi trước danh từ như education, school, subject. Dùng trong văn viết về giáo dục và luật.",
+
+     "err": "Đừng nhầm compulsory với compulsive: compulsory là bắt buộc theo quy định, compulsive là không kiềm chế được, như compulsive behaviour."
     },
     {
      "w": "literacy",
@@ -1561,7 +1569,11 @@ const CONTENT = {
      "vi": "khả năng đọc viết, biết chữ",
      "col": "literacy rate",
      "ex": "The literacy rate has risen steadily thanks to investment in primary education.",
-     "exv": "Tỷ lệ biết chữ đã tăng ổn định nhờ đầu tư vào giáo dục tiểu học."
+     "exv": "Tỷ lệ biết chữ đã tăng ổn định nhờ đầu tư vào giáo dục tiểu học.",
+
+     "use": "Danh từ không đếm được, chỉ khả năng đọc và viết; hay đi kèm rate, level, programme. Dùng khi bàn về giáo dục cơ bản.",
+
+     "err": "Đừng thêm -s: literacy không đếm được, không nói literacies. Đừng nhầm với literature — literacy là khả năng đọc viết, literature là văn học."
     },
     {
      "w": "scholarship",
@@ -1569,7 +1581,11 @@ const CONTENT = {
      "vi": "học bổng",
      "col": "win a scholarship",
      "ex": "She won a scholarship to study medicine at a leading university.",
-     "exv": "Cô ấy giành được học bổng để học y khoa tại một trường đại học hàng đầu."
+     "exv": "Cô ấy giành được học bổng để học y khoa tại một trường đại học hàng đầu.",
+
+     "use": "Danh từ chỉ học bổng; hay đi với win, receive, apply for. Dùng khi nói về hỗ trợ tài chính cho việc học.",
+
+     "err": "Đừng nhầm scholarship với student loan: scholarship là học bổng không phải trả lại, student loan là tiền vay đi học phải trả sau. Đọc âm /ʃ/ ở giữa, đừng đọc thành /s/."
     },
     {
      "w": "assignment",
@@ -1577,7 +1593,11 @@ const CONTENT = {
      "vi": "bài tập được giao",
      "col": "submit an assignment",
      "ex": "Students must submit their assignments before the end of the week.",
-     "exv": "Sinh viên phải nộp bài tập trước cuối tuần."
+     "exv": "Sinh viên phải nộp bài tập trước cuối tuần.",
+
+     "use": "Danh từ chỉ bài tập được giao, thường có hạn nộp; hay đi với submit, complete, hand in. Dùng trong văn viết về học tập.",
+
+     "err": "Đừng nhầm assignment với homework: assignment là bài tập có hạn nộp và thường được chấm điểm, homework là bài tập về nhà nói chung."
     },
     {
      "w": "lecture",
@@ -1585,7 +1605,11 @@ const CONTENT = {
      "vi": "bài giảng",
      "col": "attend a lecture",
      "ex": "Many students prefer to watch recorded lectures at their own pace.",
-     "exv": "Nhiều sinh viên thích xem các bài giảng đã ghi lại theo tốc độ của riêng mình."
+     "exv": "Nhiều sinh viên thích xem các bài giảng đã ghi lại theo tốc độ của riêng mình.",
+
+     "use": "Danh từ chỉ bài giảng ở đại học, thường cho đông sinh viên; hay đi với attend, give, deliver. Động từ lecture nghĩa là giảng bài.",
+
+     "err": "Đừng nhầm lecture với lesson: lecture là bài giảng đại học cho đông người, lesson là tiết học ở trường phổ thông. Nói attend a lecture, không nói join a lecture."
     },
     {
      "w": "seminar",
@@ -1593,7 +1617,11 @@ const CONTENT = {
      "vi": "buổi thảo luận chuyên đề",
      "col": "a seminar on",
      "ex": "The department held a seminar on modern teaching methods.",
-     "exv": "Khoa đã tổ chức một buổi thảo luận về các phương pháp giảng dạy hiện đại."
+     "exv": "Khoa đã tổ chức một buổi thảo luận về các phương pháp giảng dạy hiện đại.",
+
+     "use": "Danh từ chỉ buổi thảo luận chuyên đề với nhóm nhỏ; hay đi với a seminar on + chủ đề. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng đọc seminar thiếu âm /n/ cuối — đọc đủ /ˈsemɪnɑː(ɹ)/. Đừng nhầm với conference: seminar nhỏ và có thảo luận, conference lớn và có nhiều bài trình bày."
     },
     {
      "w": "degree",
@@ -1601,7 +1629,11 @@ const CONTENT = {
      "vi": "bằng cấp đại học",
      "col": "a university degree",
      "ex": "A university degree can significantly improve a person's job prospects.",
-     "exv": "Bằng đại học có thể cải thiện đáng kể cơ hội việc làm của một người."
+     "exv": "Bằng đại học có thể cải thiện đáng kể cơ hội việc làm của một người.",
+
+     "use": "Danh từ chỉ bằng đại học; hay đi với a university degree, get a degree in + môn học. Dùng khi nói về trình độ học vấn.",
+
+     "err": "Đừng nói a degree of university — nói a university degree hoặc a degree in economics. Đừng nhầm với diploma: degree là bằng đại học, diploma là chứng chỉ hay bằng cấp thấp hơn."
     },
     {
      "w": "graduate",
@@ -1609,7 +1641,11 @@ const CONTENT = {
      "vi": "sinh viên tốt nghiệp",
      "col": "a recent graduate",
      "ex": "Recent graduates often struggle to find work without experience.",
-     "exv": "Sinh viên mới tốt nghiệp thường gặp khó khăn khi tìm việc vì thiếu kinh nghiệm."
+     "exv": "Sinh viên mới tốt nghiệp thường gặp khó khăn khi tìm việc vì thiếu kinh nghiệm.",
+
+     "use": "Danh từ chỉ người vừa tốt nghiệp; hay đi với a recent graduate. Động từ graduate nghĩa là tốt nghiệp, đi với from.",
+
+     "err": "Đừng nhầm trọng âm: danh từ graduate đọc /ˈɡɹædʒuət/, động từ graduate đọc /ˈɡɹædʒueɪt/. Nói graduate from university, không nói graduate of university."
     },
     {
      "w": "undergraduate",
@@ -1617,7 +1653,11 @@ const CONTENT = {
      "vi": "sinh viên chưa tốt nghiệp",
      "col": "undergraduate courses",
      "ex": "Undergraduate courses usually last for three or four years.",
-     "exv": "Các khóa học đại học thường kéo dài ba hoặc bốn năm."
+     "exv": "Các khóa học đại học thường kéo dài ba hoặc bốn năm.",
+
+     "use": "Danh từ chỉ sinh viên chưa tốt nghiệp; hay đi với undergraduate courses, undergraduate students. Dùng khi phân biệt với postgraduate.",
+
+     "err": "Đừng viết undergraduated — undergraduate đã là danh từ và tính từ hoàn chỉnh, không thêm -d. Đừng nhầm với postgraduate: undergraduate là chưa tốt nghiệp, postgraduate là sau đại học."
     },
     {
      "w": "academic",
@@ -1625,7 +1665,11 @@ const CONTENT = {
      "vi": "thuộc học thuật, việc học",
      "col": "academic achievement",
      "ex": "There is a clear link between sleep and academic achievement.",
-     "exv": "Có mối liên hệ rõ ràng giữa giấc ngủ và thành tích học tập."
+     "exv": "Có mối liên hệ rõ ràng giữa giấc ngủ và thành tích học tập.",
+
+     "use": "Tính từ chỉ thuộc học thuật, việc học; hay đi trước danh từ như achievement, year, writing. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng dùng academic thay cho academy: academic là tính từ, academy là danh từ chỉ học viện. Đọc âm /k/ ở giữa, đừng đọc thành /s/."
     },
     {
      "w": "tuition fees",
@@ -1633,7 +1677,11 @@ const CONTENT = {
      "vi": "học phí",
      "col": "pay tuition fees",
      "ex": "Rising tuition fees have made higher education unaffordable for many families.",
-     "exv": "Học phí tăng cao đã khiến giáo dục đại học trở nên quá đắt đỏ với nhiều gia đình."
+     "exv": "Học phí tăng cao đã khiến giáo dục đại học trở nên quá đắt đỏ với nhiều gia đình.",
+
+     "use": "Cụm danh từ số nhiều chỉ học phí; hay đi với pay, rise, increase. Dùng trong văn viết về chi phí giáo dục.",
+
+     "err": "Luôn dùng số nhiều fees: nói tuition fees, không nói tuition fee khi nói chung. Đừng nhầm với school fees — tuition fees thường chỉ học phí đại học."
     },
     {
      "w": "distance learning",
@@ -1641,7 +1689,11 @@ const CONTENT = {
      "vi": "học từ xa",
      "col": "distance learning courses",
      "ex": "Distance learning allows people in remote areas to access quality education.",
-     "exv": "Học từ xa cho phép người dân vùng xa tiếp cận giáo dục chất lượng."
+     "exv": "Học từ xa cho phép người dân vùng xa tiếp cận giáo dục chất lượng.",
+
+     "use": "Cụm danh từ chỉ hình thức học từ xa qua mạng; hay đi với courses, programmes. Dùng khi bàn về phương thức học hiện đại.",
+
+     "err": "Đừng viết distant learning — cụm đúng là distance learning. Đừng nhầm với online learning: distance learning nhấn mạnh khoảng cách địa lý, online learning nhấn mạnh học qua mạng."
     },
     {
      "w": "vocational",
@@ -1649,7 +1701,11 @@ const CONTENT = {
      "vi": "thuộc đào tạo nghề",
      "col": "vocational training",
      "ex": "Vocational training prepares students for specific jobs such as plumbing and nursing.",
-     "exv": "Đào tạo nghề chuẩn bị cho học viên những công việc cụ thể như sửa ống nước và điều dưỡng."
+     "exv": "Đào tạo nghề chuẩn bị cho học viên những công việc cụ thể như sửa ống nước và điều dưỡng.",
+
+     "use": "Tính từ chỉ đào tạo nghề; hay đi trước training, education, courses. Dùng khi bàn về hướng học nghề.",
+
+     "err": "Đừng nhầm vocational với vacation: vocational là thuộc nghề nghiệp, vacation là kỳ nghỉ. Đọc âm /v/ đầu, đừng đọc thành /f/."
     },
     {
      "w": "critical thinking",
@@ -1657,7 +1713,11 @@ const CONTENT = {
      "vi": "tư duy phản biện",
      "col": "develop critical thinking",
      "ex": "Universities should help students develop critical thinking rather than memorise facts.",
-     "exv": "Các trường đại học nên giúp sinh viên phát triển tư duy phản biện thay vì ghi nhớ máy móc các sự kiện."
+     "exv": "Các trường đại học nên giúp sinh viên phát triển tư duy phản biện thay vì ghi nhớ máy móc các sự kiện.",
+
+     "use": "Cụm danh từ chỉ tư duy phản biện; hay đi với develop, encourage, teach. Dùng trong văn viết học thuật về giáo dục.",
+
+     "err": "Đừng dịch critical là chỉ trích: trong critical thinking, critical nghĩa là phân tích, đánh giá, không phải chê bai. Nói develop critical thinking, không nói learn critical thinking."
     },
     {
      "w": "plagiarism",
@@ -1665,7 +1725,11 @@ const CONTENT = {
      "vi": "đạo văn",
      "col": "commit plagiarism",
      "ex": "Plagiarism is regarded as a serious offence in academic institutions.",
-     "exv": "Đạo văn được coi là một lỗi nghiêm trọng trong các cơ sở học thuật."
+     "exv": "Đạo văn được coi là một lỗi nghiêm trọng trong các cơ sở học thuật.",
+
+     "use": "Danh từ không đếm được chỉ hành vi đạo văn; hay đi với commit plagiarism. Dùng trong văn viết học thuật về liêm chính học thuật.",
+
+     "err": "Đừng thêm -s: plagiarism không đếm được. Nói commit plagiarism, không nói do plagiarism. Đừng nhầm với copyright — plagiarism là sao chép không ghi nguồn, copyright là bản quyền."
     },
     {
      "w": "enrol",
@@ -1673,7 +1737,11 @@ const CONTENT = {
      "vi": "đăng ký học, ghi danh",
      "col": "enrol on a course",
      "ex": "Thousands of students enrol on English courses every year.",
-     "exv": "Hàng nghìn học viên đăng ký các khóa học tiếng Anh mỗi năm."
+     "exv": "Hàng nghìn học viên đăng ký các khóa học tiếng Anh mỗi năm.",
+
+     "use": "Động từ chỉ đăng ký học; hay đi với enrol on a course, enrol in hoặc at a school. Dùng khi nói về nhập học.",
+
+     "err": "Dạng Anh là enrol (một chữ l), dạng Mỹ là enroll (hai chữ l) — track này dùng dạng Anh enrol. Quá khứ là enrolled, nhân đôi l rồi thêm -ed."
     },
     {
      "w": "knowledge",
@@ -1681,7 +1749,11 @@ const CONTENT = {
      "vi": "kiến thức",
      "col": "gain knowledge",
      "ex": "Reading widely is one of the best ways to gain knowledge.",
-     "exv": "Đọc rộng là một trong những cách tốt nhất để thu nạp kiến thức."
+     "exv": "Đọc rộng là một trong những cách tốt nhất để thu nạp kiến thức.",
+
+     "use": "Danh từ không đếm được chỉ kiến thức; hay đi với gain, acquire, share knowledge. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng thêm -s và đừng dùng a: knowledge không đếm được, nói gain knowledge chứ không nói a knowledge hay knowledges. Đừng đọc âm /k/ đầu — k câm, đọc /ˈnɒlɪdʒ/."
     },
     {
      "w": "discipline",
@@ -1689,7 +1761,11 @@ const CONTENT = {
      "vi": "ngành học; kỷ luật",
      "col": "an academic discipline",
      "ex": "Psychology has become an increasingly popular academic discipline.",
-     "exv": "Tâm lý học đã trở thành một ngành học ngày càng phổ biến."
+     "exv": "Tâm lý học đã trở thành một ngành học ngày càng phổ biến.",
+
+     "use": "Danh từ chỉ một ngành học hoặc kỷ luật; hay đi với an academic discipline. Nghĩa theo ngữ cảnh, xem ví dụ để phân biệt.",
+
+     "err": "Đừng nhầm hai nghĩa: academic discipline là ngành học, school discipline là kỷ luật ở trường. Đọc âm /s/ ở giữa, đừng đọc thành /ʃ/."
     },
     {
      "w": "peer pressure",
@@ -1697,7 +1773,11 @@ const CONTENT = {
      "vi": "áp lực từ bạn bè đồng trang lứa",
      "col": "face peer pressure",
      "ex": "Teenagers often face peer pressure to behave in certain ways.",
-     "exv": "Thanh thiếu niên thường đối mặt với áp lực từ bạn bè để hành xử theo những cách nhất định."
+     "exv": "Thanh thiếu niên thường đối mặt với áp lực từ bạn bè để hành xử theo những cách nhất định.",
+
+     "use": "Cụm danh từ chỉ áp lực từ bạn bè cùng trang lứa; hay đi với face, deal with, resist peer pressure. Dùng khi bàn về tuổi teen.",
+
+     "err": "Peer ở đây là bạn cùng lứa, không phải bạn học nói chung — đừng dịch peer pressure thành áp lực từ bạn học chung chung. Nói face peer pressure, không nói meet peer pressure."
     }
    ]
   },
@@ -1712,7 +1792,11 @@ const CONTENT = {
      "vi": "sự ô nhiễm",
      "col": "air pollution",
      "ex": "Air pollution is a major cause of respiratory diseases in large cities.",
-     "exv": "Ô nhiễm không khí là nguyên nhân chính gây ra các bệnh về đường hô hấp ở các thành phố lớn."
+     "exv": "Ô nhiễm không khí là nguyên nhân chính gây ra các bệnh về đường hô hấp ở các thành phố lớn.",
+
+     "use": "Danh từ không đếm được chỉ sự ô nhiễm; hay đi với air, water, noise pollution. Dùng trong văn viết về môi trường.",
+
+     "err": "Đừng thêm -s: pollution không đếm được, không nói pollutions. Động từ là pollute, danh từ chỉ người gây ô nhiễm là polluter."
     },
     {
      "w": "emission",
@@ -1720,7 +1804,11 @@ const CONTENT = {
      "vi": "khí thải, lượng phát thải",
      "col": "carbon emissions",
      "ex": "Governments have pledged to cut carbon emissions by 40 percent before 2035.",
-     "exv": "Các chính phủ đã cam kết cắt giảm 40 phần trăm khí thải carbon trước năm 2035."
+     "exv": "Các chính phủ đã cam kết cắt giảm 40 phần trăm khí thải carbon trước năm 2035.",
+
+     "use": "Danh từ chỉ khí thải; thường dùng số nhiều emissions, hay đi với carbon, cut, reduce. Dùng trong văn viết về biến đổi khí hậu.",
+
+     "err": "Thường dùng số nhiều: nói cut carbon emissions, ít dùng emission số ít khi nói chung. Đừng nhầm với admission — emission là phát thải, admission là sự nhận vào."
     },
     {
      "w": "carbon footprint",
@@ -1728,7 +1816,11 @@ const CONTENT = {
      "vi": "dấu chân carbon (lượng khí thải gây ra)",
      "col": "reduce your carbon footprint",
      "ex": "Flying less often is an effective way to reduce your carbon footprint.",
-     "exv": "Đi máy bay ít hơn là một cách hiệu quả để giảm dấu chân carbon của bạn."
+     "exv": "Đi máy bay ít hơn là một cách hiệu quả để giảm dấu chân carbon của bạn.",
+
+     "use": "Cụm danh từ chỉ lượng khí thải carbon do một người hay hoạt động gây ra; hay đi với reduce, lower. Dùng trong văn viết về môi trường.",
+
+     "err": "Đừng dịch từng chữ thành dấu chân carbon rồi hiểu theo nghĩa đen — đây là cụm chỉ lượng phát thải. Luôn dùng footprint số ít trong cụm này, không nói carbon footprints khi nói về một người."
     },
     {
      "w": "renewable",
@@ -1736,7 +1828,11 @@ const CONTENT = {
      "vi": "có thể tái tạo",
      "col": "renewable energy",
      "ex": "Renewable energy sources such as wind and solar power are becoming cheaper.",
-     "exv": "Các nguồn năng lượng tái tạo như gió và mặt trời đang trở nên rẻ hơn."
+     "exv": "Các nguồn năng lượng tái tạo như gió và mặt trời đang trở nên rẻ hơn.",
+
+     "use": "Tính từ chỉ có thể tái tạo; hay đi trước energy, resources. Dùng khi bàn về năng lượng sạch.",
+
+     "err": "Đừng nhầm renewable với reusable: renewable là tái tạo được từ thiên nhiên, reusable là dùng lại được. Nói renewable energy, không nói renewable energies khi nói chung."
     },
     {
      "w": "sustainable",
@@ -1744,7 +1840,11 @@ const CONTENT = {
      "vi": "bền vững",
      "col": "sustainable development",
      "ex": "Sustainable development meets today's needs without harming future generations.",
-     "exv": "Phát triển bền vững đáp ứng nhu cầu hôm nay mà không gây hại cho các thế hệ tương lai."
+     "exv": "Phát triển bền vững đáp ứng nhu cầu hôm nay mà không gây hại cho các thế hệ tương lai.",
+
+     "use": "Tính từ chỉ bền vững; hay đi trước development, growth, farming. Dùng trong văn viết về môi trường và kinh tế.",
+
+     "err": "Đừng viết substainable — đúng là sus-tain-able. Đừng dùng sustainable cho mọi thứ tốt: nó chỉ sự phát triển không làm hại tương lai, không phải từ chung cho tốt."
     },
     {
      "w": "deforestation",
@@ -1752,7 +1852,11 @@ const CONTENT = {
      "vi": "nạn phá rừng",
      "col": "rapid deforestation",
      "ex": "Deforestation is destroying the habitats of countless species.",
-     "exv": "Nạn phá rừng đang hủy hoại môi trường sống của vô số loài sinh vật."
+     "exv": "Nạn phá rừng đang hủy hoại môi trường sống của vô số loài sinh vật.",
+
+     "use": "Danh từ không đếm được chỉ nạn phá rừng; hay đi với rapid, stop, prevent deforestation. Dùng trong văn viết về môi trường.",
+
+     "err": "Đừng thêm -s: deforestation không đếm được. Động từ là deforest, đừng viết deforestation thành động từ. Nói stop deforestation, không nói stop the deforest."
     },
     {
      "w": "biodiversity",
@@ -1760,7 +1864,11 @@ const CONTENT = {
      "vi": "đa dạng sinh học",
      "col": "protect biodiversity",
      "ex": "National parks play a vital role in protecting biodiversity.",
-     "exv": "Các vườn quốc gia đóng vai trò thiết yếu trong việc bảo vệ đa dạng sinh học."
+     "exv": "Các vườn quốc gia đóng vai trò thiết yếu trong việc bảo vệ đa dạng sinh học.",
+
+     "use": "Danh từ không đếm được chỉ đa dạng sinh học; hay đi với protect, loss of biodiversity. Dùng trong văn viết về thiên nhiên.",
+
+     "err": "Đừng viết bio-diversity có gạch nối — viết liền biodiversity. Đừng nhầm với biology: biodiversity là sự đa dạng sinh vật, biology là môn sinh học."
     },
     {
      "w": "ecosystem",
@@ -1768,7 +1876,11 @@ const CONTENT = {
      "vi": "hệ sinh thái",
      "col": "a fragile ecosystem",
      "ex": "Even a small change in temperature can damage a fragile ecosystem.",
-     "exv": "Ngay cả một thay đổi nhỏ về nhiệt độ cũng có thể phá vỡ một hệ sinh thái mong manh."
+     "exv": "Ngay cả một thay đổi nhỏ về nhiệt độ cũng có thể phá vỡ một hệ sinh thái mong manh.",
+
+     "use": "Danh từ chỉ hệ sinh thái; hay đi với a fragile ecosystem, protect the ecosystem. Dùng trong văn viết về môi trường.",
+
+     "err": "Đừng viết eco-system có gạch nối — viết liền ecosystem. Đừng nhầm với environment: ecosystem là hệ sinh thái gồm sinh vật và môi trường sống, environment là môi trường nói chung."
     },
     {
      "w": "conservation",
@@ -1776,7 +1888,11 @@ const CONTENT = {
      "vi": "sự bảo tồn",
      "col": "wildlife conservation",
      "ex": "Wildlife conservation requires cooperation between governments and local people.",
-     "exv": "Bảo tồn động vật hoang dã đòi hỏi sự hợp tác giữa chính phủ và người dân địa phương."
+     "exv": "Bảo tồn động vật hoang dã đòi hỏi sự hợp tác giữa chính phủ và người dân địa phương.",
+
+     "use": "Danh từ không đếm được chỉ sự bảo tồn; hay đi với wildlife, nature conservation. Dùng trong văn viết về môi trường.",
+
+     "err": "Đừng nhầm conservation với conversation: conservation là bảo tồn, conversation là cuộc trò chuyện. Đọc âm /s/ ở giữa, đừng đọc thành /ʃ/."
     },
     {
      "w": "recycle",
@@ -1784,7 +1900,11 @@ const CONTENT = {
      "vi": "tái chế",
      "col": "recycle plastic",
      "ex": "Households should be encouraged to recycle plastic, glass and paper.",
-     "exv": "Các hộ gia đình nên được khuyến khích tái chế nhựa, thủy tinh và giấy."
+     "exv": "Các hộ gia đình nên được khuyến khích tái chế nhựa, thủy tinh và giấy.",
+
+     "use": "Động từ chỉ tái chế; hay đi với recycle plastic, glass and paper. Dùng khi nói về xử lý rác thải.",
+
+     "err": "Đừng nhầm recycle với reuse: recycle là tái chế thành sản phẩm mới, reuse là dùng lại đồ cũ. Quá khứ là recycled, thêm -d."
     },
     {
      "w": "waste",
@@ -1792,7 +1912,11 @@ const CONTENT = {
      "vi": "rác thải, chất thải",
      "col": "household waste",
      "ex": "The average household produces over a tonne of waste each year.",
-     "exv": "Mỗi hộ gia đình trung bình thải ra hơn một tấn rác mỗi năm."
+     "exv": "Mỗi hộ gia đình trung bình thải ra hơn một tấn rác mỗi năm.",
+
+     "use": "Danh từ không đếm được chỉ rác thải; hay đi với household, industrial waste. Động từ waste nghĩa là lãng phí.",
+
+     "err": "Đừng thêm -s khi nói chung: waste không đếm được, nói household waste chứ không nói household wastes. Đừng nhầm với waist — waste là rác, waist là vòng eo."
     },
     {
      "w": "fossil fuels",
@@ -1800,7 +1924,11 @@ const CONTENT = {
      "vi": "các nhiên liệu hóa thạch",
      "col": "burn fossil fuels",
      "ex": "Burning fossil fuels releases large amounts of carbon dioxide into the atmosphere.",
-     "exv": "Đốt nhiên liệu hóa thạch thải một lượng lớn khí carbon dioxide vào khí quyển."
+     "exv": "Đốt nhiên liệu hóa thạch thải một lượng lớn khí carbon dioxide vào khí quyển.",
+
+     "use": "Cụm danh từ số nhiều chỉ nhiên liệu hóa thạch; hay đi với burn, rely on fossil fuels. Dùng trong văn viết về năng lượng.",
+
+     "err": "Luôn dùng số nhiều fuels trong cụm này, không dùng fossil fuel số ít khi nói chung về than, dầu, khí. Đừng đọc fossil thành fo-sin — đọc đủ /ˈfɒsl/."
     },
     {
      "w": "greenhouse gases",
@@ -1808,7 +1936,11 @@ const CONTENT = {
      "vi": "các khí nhà kính",
      "col": "greenhouse gas emissions",
      "ex": "Greenhouse gases trap heat in the atmosphere and warm the planet.",
-     "exv": "Khí nhà kính giữ nhiệt trong khí quyển và làm trái đất nóng lên."
+     "exv": "Khí nhà kính giữ nhiệt trong khí quyển và làm trái đất nóng lên.",
+
+     "use": "Cụm danh từ số nhiều chỉ khí nhà kính; hay đi với emissions, reduce greenhouse gases. Dùng trong văn viết về khí hậu.",
+
+     "err": "Luôn dùng số nhiều gases trong cụm này. Đừng dịch greenhouse thành nhà kính trồng cây rồi hiểu sai — greenhouse gases là khí giữ nhiệt trong khí quyển."
     },
     {
      "w": "endangered species",
@@ -1816,7 +1948,11 @@ const CONTENT = {
      "vi": "loài có nguy cơ tuyệt chủng",
      "col": "protect endangered species",
      "ex": "Many endangered species are threatened by illegal hunting.",
-     "exv": "Nhiều loài có nguy cơ tuyệt chủng đang bị đe dọa bởi nạn săn bắt trái phép."
+     "exv": "Nhiều loài có nguy cơ tuyệt chủng đang bị đe dọa bởi nạn săn bắt trái phép.",
+
+     "use": "Cụm danh từ chỉ loài có nguy cơ tuyệt chủng; hay đi với protect, save endangered species. Dùng trong văn viết về bảo tồn.",
+
+     "err": "Species số ít và số nhiều cùng dạng: nói an endangered species và many endangered species, không thêm -s. Đừng nhầm với dangerous species — endangered là có nguy cơ tuyệt chủng."
     },
     {
      "w": "habitat",
@@ -1833,7 +1969,11 @@ const CONTENT = {
      "vi": "hạn hán",
      "col": "a severe drought",
      "ex": "The region suffered a severe drought that destroyed most of the crops.",
-     "exv": "Khu vực này trải qua một đợt hạn hán nghiêm trọng phá hủy hầu hết mùa màng."
+     "exv": "Khu vực này trải qua một đợt hạn hán nghiêm trọng phá hủy hầu hết mùa màng.",
+
+     "use": "Danh từ chỉ hạn hán; hay đi với a severe drought, suffer a drought. Dùng khi bàn về khí hậu và nông nghiệp.",
+
+     "err": "Đừng đọc âm gh — drought đọc /dɹaʊt/, gh câm. Đừng nhầm với flood: drought là thiếu nước, flood là thừa nước."
     },
     {
      "w": "flood",
@@ -1841,7 +1981,11 @@ const CONTENT = {
      "vi": "lũ lụt",
      "col": "a devastating flood",
      "ex": "Devastating floods have become more frequent due to climate change.",
-     "exv": "Các trận lũ tàn khốc đã trở nên thường xuyên hơn do biến đổi khí hậu."
+     "exv": "Các trận lũ tàn khốc đã trở nên thường xuyên hơn do biến đổi khí hậu.",
+
+     "use": "Danh từ chỉ lũ lụt; hay đi với a devastating flood. Động từ flood nghĩa là ngập lụt. Dùng khi bàn về thiên tai.",
+
+     "err": "Đừng nhầm flood với flow: flood là lũ lụt, flow là dòng chảy. Danh từ flood đếm được, nói a flood hoặc floods. Quá khứ là flooded, thêm -ed."
     },
     {
      "w": "global warming",
@@ -1849,7 +1993,11 @@ const CONTENT = {
      "vi": "sự nóng lên toàn cầu",
      "col": "combat global warming",
      "ex": "Immediate action is needed to combat global warming.",
-     "exv": "Cần hành động ngay lập tức để chống lại sự nóng lên toàn cầu."
+     "exv": "Cần hành động ngay lập tức để chống lại sự nóng lên toàn cầu.",
+
+     "use": "Cụm danh từ chỉ sự nóng lên toàn cầu; hay đi với combat, tackle, stop global warming. Dùng trong văn viết về khí hậu.",
+
+     "err": "Đừng nhầm global warming với climate change: global warming là nóng lên, climate change là biến đổi khí hậu nói chung, rộng hơn. Luôn viết đủ cụm, không viết tắt GW trong văn viết."
     },
     {
      "w": "extinction",
@@ -1857,7 +2005,11 @@ const CONTENT = {
      "vi": "sự tuyệt chủng",
      "col": "face extinction",
      "ex": "Hundreds of species face extinction because their habitats are disappearing.",
-     "exv": "Hàng trăm loài đối mặt với nguy cơ tuyệt chủng vì môi trường sống của chúng đang biến mất."
+     "exv": "Hàng trăm loài đối mặt với nguy cơ tuyệt chủng vì môi trường sống của chúng đang biến mất.",
+
+     "use": "Danh từ không đếm được chỉ sự tuyệt chủng; hay đi với face extinction, risk extinction. Dùng trong văn viết về bảo tồn.",
+
+     "err": "Đừng thêm -s: extinction không đếm được. Động từ là become extinct, đừng viết extinct thành động từ. Nói face extinction, không nói meet extinction."
     },
     {
      "w": "contamination",
@@ -1865,7 +2017,11 @@ const CONTENT = {
      "vi": "sự ô nhiễm, nhiễm bẩn",
      "col": "water contamination",
      "ex": "Water contamination from industrial waste poses a serious health risk.",
-     "exv": "Ô nhiễm nguồn nước từ chất thải công nghiệp gây ra nguy cơ nghiêm trọng cho sức khỏe."
+     "exv": "Ô nhiễm nguồn nước từ chất thải công nghiệp gây ra nguy cơ nghiêm trọng cho sức khỏe.",
+
+     "use": "Danh từ không đếm được chỉ sự ô nhiễm, nhiễm bẩn; hay đi với water, soil contamination. Dùng trong văn viết về môi trường và sức khỏe.",
+
+     "err": "Đừng nhầm contamination với pollution: contamination nhấn mạnh chất bẩn lẫn vào nước, đất hay thực phẩm; pollution rộng hơn. Động từ là contaminate."
     }
    ]
   },
@@ -1880,7 +2036,11 @@ const CONTENT = {
      "vi": "bệnh béo phì",
      "col": "childhood obesity",
      "ex": "Childhood obesity has become a growing concern in many developed countries.",
-     "exv": "Béo phì ở trẻ em đã trở thành mối lo ngại ngày càng lớn ở nhiều nước phát triển."
+     "exv": "Béo phì ở trẻ em đã trở thành mối lo ngại ngày càng lớn ở nhiều nước phát triển.",
+
+     "use": "Danh từ không đếm được chỉ bệnh béo phì; hay đi với childhood obesity, fight obesity. Dùng trong văn viết về sức khỏe.",
+
+     "err": "Đừng thêm -s: obesity không đếm được. Tính từ là obese, đừng viết obesity thành tính từ. Đừng nhầm với overweight — obesity là béo phì mức bệnh lý."
     },
     {
      "w": "disease",
@@ -1888,7 +2048,11 @@ const CONTENT = {
      "vi": "bệnh tật",
      "col": "heart disease",
      "ex": "Heart disease remains the leading cause of death worldwide.",
-     "exv": "Bệnh tim vẫn là nguyên nhân gây tử vong hàng đầu trên toàn thế giới."
+     "exv": "Bệnh tim vẫn là nguyên nhân gây tử vong hàng đầu trên toàn thế giới.",
+
+     "use": "Danh từ chỉ bệnh tật; hay đi với heart disease, prevent disease. Dùng trong văn viết về sức khỏe.",
+
+     "err": "Đừng nhầm disease với illness: disease là bệnh có tên gọi cụ thể, illness là tình trạng ốm nói chung. Nói heart disease, không nói heart illness."
     },
     {
      "w": "infection",
@@ -1896,7 +2060,11 @@ const CONTENT = {
      "vi": "sự nhiễm trùng, bệnh truyền nhiễm",
      "col": "spread an infection",
      "ex": "Washing hands regularly helps prevent the spread of infection.",
-     "exv": "Rửa tay thường xuyên giúp ngăn chặn sự lây lan của nhiễm trùng."
+     "exv": "Rửa tay thường xuyên giúp ngăn chặn sự lây lan của nhiễm trùng.",
+
+     "use": "Danh từ chỉ sự nhiễm trùng; hay đi với spread, prevent an infection. Dùng trong văn viết về sức khỏe.",
+
+     "err": "Đừng nhầm infection với injection: infection là nhiễm trùng, injection là mũi tiêm. Động từ là infect, tính từ là infectious — đừng viết infection thành động từ."
     },
     {
      "w": "symptom",
@@ -1904,7 +2072,11 @@ const CONTENT = {
      "vi": "triệu chứng",
      "col": "show symptoms",
      "ex": "Patients who show symptoms should seek medical advice immediately.",
-     "exv": "Bệnh nhân có triệu chứng nên tìm kiếm lời khuyên y tế ngay lập tức."
+     "exv": "Bệnh nhân có triệu chứng nên tìm kiếm lời khuyên y tế ngay lập tức.",
+
+     "use": "Danh từ chỉ triệu chứng; hay đi với show, have symptoms. Dùng trong văn viết y tế và sức khỏe.",
+
+     "err": "Đừng đọc âm p — symptom đọc /ˈsɪmptəm/, p câm. Số nhiều là symptoms. Đừng nhầm với signal: symptom là dấu hiệu bệnh, signal là tín hiệu nói chung."
     },
     {
      "w": "treatment",
@@ -1912,7 +2084,11 @@ const CONTENT = {
      "vi": "việc điều trị, phương pháp chữa trị",
      "col": "receive treatment",
      "ex": "Early treatment greatly increases the chances of recovery.",
-     "exv": "Điều trị sớm làm tăng đáng kể khả năng hồi phục."
+     "exv": "Điều trị sớm làm tăng đáng kể khả năng hồi phục.",
+
+     "use": "Danh từ chỉ việc điều trị; hay đi với receive, get treatment. Dùng trong văn viết về sức khỏe.",
+
+     "err": "Đừng nhầm treatment với medicine: treatment là quá trình điều trị, medicine là thuốc. Nói receive treatment, không nói take treatment — take đi với medicine."
     },
             {
      "w": "immune system",
@@ -1920,7 +2096,11 @@ const CONTENT = {
      "vi": "hệ miễn dịch",
      "col": "a strong immune system",
      "ex": "A balanced diet and enough sleep help maintain a strong immune system.",
-     "exv": "Chế độ ăn cân bằng và ngủ đủ giấc giúp duy trì hệ miễn dịch khỏe mạnh."
+     "exv": "Chế độ ăn cân bằng và ngủ đủ giấc giúp duy trì hệ miễn dịch khỏe mạnh.",
+
+     "use": "Cụm danh từ chỉ hệ miễn dịch; hay đi với a strong hoặc weak immune system. Dùng trong văn viết về sức khỏe.",
+
+     "err": "Đừng viết immune system thành một từ — viết hai từ riêng. Tính từ là immune, đừng viết immuned vì không có từ này."
     },
     {
      "w": "nutrition",
@@ -1928,7 +2108,11 @@ const CONTENT = {
      "vi": "dinh dưỡng",
      "col": "good nutrition",
      "ex": "Good nutrition in childhood affects health throughout a person's life.",
-     "exv": "Dinh dưỡng tốt thời thơ ấu ảnh hưởng đến sức khỏe trong suốt cuộc đời."
+     "exv": "Dinh dưỡng tốt thời thơ ấu ảnh hưởng đến sức khỏe trong suốt cuộc đời.",
+
+     "use": "Danh từ không đếm được chỉ dinh dưỡng; hay đi với good hoặc poor nutrition. Dùng trong văn viết về sức khỏe và thực phẩm.",
+
+     "err": "Đừng thêm -s: nutrition không đếm được. Đừng nhầm với nutrient — nutrition là dinh dưỡng nói chung, nutrient là chất dinh dưỡng cụ thể."
     },
     {
      "w": "balanced diet",
@@ -1936,7 +2120,11 @@ const CONTENT = {
      "vi": "chế độ ăn cân bằng",
      "col": "eat a balanced diet",
      "ex": "Doctors advise people to eat a balanced diet rich in vegetables.",
-     "exv": "Các bác sĩ khuyên mọi người ăn chế độ cân bằng giàu rau xanh."
+     "exv": "Các bác sĩ khuyên mọi người ăn chế độ cân bằng giàu rau xanh.",
+
+     "use": "Cụm danh từ chỉ chế độ ăn cân bằng; hay đi với eat, follow a balanced diet. Dùng khi bàn về sức khỏe.",
+
+     "err": "Luôn có a trước balanced diet: eat a balanced diet, không nói eat balanced diet. Đừng nhầm diet với regime: diet là chế độ ăn, không phải chế độ nói chung."
     },
     {
      "w": "mental health",
@@ -1953,7 +2141,11 @@ const CONTENT = {
      "vi": "sự căng thẳng",
      "col": "suffer from stress",
      "ex": "Employees who suffer from stress are more likely to take time off work.",
-     "exv": "Nhân viên bị căng thẳng có nhiều khả năng nghỉ làm hơn."
+     "exv": "Nhân viên bị căng thẳng có nhiều khả năng nghỉ làm hơn.",
+
+     "use": "Danh từ không đếm được chỉ sự căng thẳng; hay đi với suffer from stress, reduce stress. Dùng khi bàn về sức khỏe tinh thần.",
+
+     "err": "Đừng thêm -s khi nói chung: stress không đếm được, không nói stresses. Nói suffer from stress, không nói suffer stress. Tính từ là stressed, đừng nhầm với stressing."
     },
     {
      "w": "addiction",
@@ -1961,7 +2153,11 @@ const CONTENT = {
      "vi": "sự nghiện",
      "col": "an addiction to",
      "ex": "Addiction to social media is a growing problem among teenagers.",
-     "exv": "Nghiện mạng xã hội là một vấn đề ngày càng lớn trong giới thiếu niên."
+     "exv": "Nghiện mạng xã hội là một vấn đề ngày càng lớn trong giới thiếu niên.",
+
+     "use": "Danh từ chỉ sự nghiện; hay đi với an addiction to + danh từ. Dùng khi bàn về sức khỏe và xã hội.",
+
+     "err": "Luôn có to sau addiction: an addiction to social media, không nói an addiction of social media. Đừng nhầm với habit — addiction là nghiện, khó bỏ, nặng hơn habit."
     },
         {
      "w": "recovery",
@@ -1969,7 +2165,11 @@ const CONTENT = {
      "vi": "sự hồi phục",
      "col": "make a full recovery",
      "ex": "With proper care, most patients make a full recovery.",
-     "exv": "Với sự chăm sóc đúng cách, hầu hết bệnh nhân đều hồi phục hoàn toàn."
+     "exv": "Với sự chăm sóc đúng cách, hầu hết bệnh nhân đều hồi phục hoàn toàn.",
+
+     "use": "Danh từ không đếm được chỉ sự hồi phục; hay đi với make a full recovery. Dùng trong văn viết về sức khỏe.",
+
+     "err": "Đừng thêm -s: recovery không đếm được khi nói về hồi phục sức khỏe. Nói make a full recovery, không nói have a recovery. Động từ là recover."
     },
     {
      "w": "healthcare",
@@ -1977,7 +2177,11 @@ const CONTENT = {
      "vi": "dịch vụ chăm sóc sức khỏe",
      "col": "public healthcare",
      "ex": "Access to healthcare should be a basic right for everyone.",
-     "exv": "Tiếp cận dịch vụ chăm sóc sức khỏe nên là quyền cơ bản của mọi người."
+     "exv": "Tiếp cận dịch vụ chăm sóc sức khỏe nên là quyền cơ bản của mọi người.",
+
+     "use": "Danh từ không đếm được chỉ dịch vụ chăm sóc sức khỏe; hay đi với public, free healthcare. Dùng trong văn viết về xã hội.",
+
+     "err": "Viết liền healthcare (một từ) trong tiếng Anh-Anh; health care viết rời là dạng Mỹ. Đừng thêm -s: healthcare không đếm được."
     },
     {
      "w": "prescription",
@@ -1985,7 +2189,11 @@ const CONTENT = {
      "vi": "đơn thuốc",
      "col": "a doctor's prescription",
      "ex": "Some medicines can only be bought with a doctor's prescription.",
-     "exv": "Một số loại thuốc chỉ có thể mua khi có đơn của bác sĩ."
+     "exv": "Một số loại thuốc chỉ có thể mua khi có đơn của bác sĩ.",
+
+     "use": "Danh từ chỉ đơn thuốc; hay đi với a doctor's prescription, get a prescription. Dùng khi nói về khám chữa bệnh.",
+
+     "err": "Đừng nhầm prescription với description: prescription là đơn thuốc, description là sự mô tả. Nói with a prescription, không nói by a prescription."
     },
         {
      "w": "epidemic",
@@ -1993,7 +2201,11 @@ const CONTENT = {
      "vi": "dịch bệnh",
      "col": "an epidemic of",
      "ex": "The government took swift action to control the epidemic.",
-     "exv": "Chính phủ đã hành động nhanh chóng để kiểm soát dịch bệnh."
+     "exv": "Chính phủ đã hành động nhanh chóng để kiểm soát dịch bệnh.",
+
+     "use": "Danh từ chỉ dịch bệnh lan rộng; hay đi với an epidemic of + bệnh. Dùng trong văn viết về sức khỏe cộng đồng.",
+
+     "err": "Đừng nhầm epidemic với pandemic: epidemic là dịch trong một vùng, pandemic là đại dịch toàn cầu. Tính từ cũng là epidemic, đừng viết epidemical."
     },
     {
      "w": "life expectancy",
@@ -2017,7 +2229,11 @@ const CONTENT = {
      "vi": "sự đổi mới, sáng kiến",
      "col": "technological innovation",
      "ex": "Technological innovation has transformed the way businesses operate.",
-     "exv": "Đổi mới công nghệ đã thay đổi cách các doanh nghiệp vận hành."
+     "exv": "Đổi mới công nghệ đã thay đổi cách các doanh nghiệp vận hành.",
+
+     "use": "Danh từ chỉ sự đổi mới; hay đi với technological innovation. Dùng trong văn viết về công nghệ và kinh tế.",
+
+     "err": "Đừng nhầm innovation với invention: innovation là đổi mới, áp dụng cái mới vào thực tế; invention là phát minh ra cái chưa từng có. Nói technological innovation, không nói technology innovation."
     },
     {
      "w": "automation",
@@ -2025,7 +2241,11 @@ const CONTENT = {
      "vi": "sự tự động hóa",
      "col": "increasing automation",
      "ex": "Increasing automation in factories has reduced the need for manual labour.",
-     "exv": "Tự động hóa ngày càng tăng trong các nhà máy đã làm giảm nhu cầu lao động thủ công."
+     "exv": "Tự động hóa ngày càng tăng trong các nhà máy đã làm giảm nhu cầu lao động thủ công.",
+
+     "use": "Danh từ không đếm được chỉ sự tự động hóa; hay đi với increasing automation. Dùng trong văn viết về công nghệ và việc làm.",
+
+     "err": "Đừng thêm -s: automation không đếm được. Động từ là automate, đừng viết automation thành động từ. Đọc âm /t/ ở giữa, đừng nuốt âm."
     },
     {
      "w": "artificial intelligence",
@@ -2033,7 +2253,11 @@ const CONTENT = {
      "vi": "trí tuệ nhân tạo",
      "col": "artificial intelligence systems",
      "ex": "Artificial intelligence systems can now diagnose diseases with remarkable accuracy.",
-     "exv": "Các hệ thống trí tuệ nhân tạo hiện có thể chẩn đoán bệnh với độ chính xác đáng kinh ngạc."
+     "exv": "Các hệ thống trí tuệ nhân tạo hiện có thể chẩn đoán bệnh với độ chính xác đáng kinh ngạc.",
+
+     "use": "Cụm danh từ chỉ trí tuệ nhân tạo; hay đi với artificial intelligence systems. Viết tắt là AI. Dùng trong văn viết về công nghệ.",
+
+     "err": "Đừng viết tắt AI ngay lần đầu nhắc tới trong bài viết — viết đủ artificial intelligence rồi mới dùng AI. Đừng nhầm với human intelligence — artificial là nhân tạo, do máy tạo ra."
     },
     {
      "w": "device",
@@ -2041,7 +2265,11 @@ const CONTENT = {
      "vi": "thiết bị",
      "col": "an electronic device",
      "ex": "Children now spend several hours a day using electronic devices.",
-     "exv": "Trẻ em hiện dành vài giờ mỗi ngày để sử dụng các thiết bị điện tử."
+     "exv": "Trẻ em hiện dành vài giờ mỗi ngày để sử dụng các thiết bị điện tử.",
+
+     "use": "Danh từ chỉ thiết bị; hay đi với an electronic device. Dùng khi nói về công nghệ.",
+
+     "err": "Đừng nhầm device với devise: device là danh từ chỉ thiết bị, devise là động từ nghĩ ra kế hoạch. Đọc âm /s/ cuối, đừng đọc thành /z/."
     },
     {
      "w": "software",
@@ -2049,7 +2277,11 @@ const CONTENT = {
      "vi": "phần mềm",
      "col": "develop software",
      "ex": "The company develops software for online education.",
-     "exv": "Công ty phát triển phần mềm cho giáo dục trực tuyến."
+     "exv": "Công ty phát triển phần mềm cho giáo dục trực tuyến.",
+
+     "use": "Danh từ không đếm được chỉ phần mềm; hay đi với develop, install software. Dùng khi nói về máy tính.",
+
+     "err": "Đừng thêm -s và đừng dùng a: software không đếm được, nói develop software chứ không nói softwares hay a software. Đừng nhầm với hardware — software là phần mềm, hardware là phần cứng."
     },
     {
      "w": "privacy",
@@ -2057,7 +2289,11 @@ const CONTENT = {
      "vi": "quyền riêng tư",
      "col": "protect privacy",
      "ex": "Many users are concerned that technology companies do not protect their privacy.",
-     "exv": "Nhiều người dùng lo ngại rằng các công ty công nghệ không bảo vệ quyền riêng tư của họ."
+     "exv": "Nhiều người dùng lo ngại rằng các công ty công nghệ không bảo vệ quyền riêng tư của họ.",
+
+     "use": "Danh từ không đếm được chỉ quyền riêng tư; hay đi với protect, respect privacy. Dùng trong văn viết về công nghệ và xã hội.",
+
+     "err": "Đừng thêm -s: privacy không đếm được. Tính từ là private, đừng viết privacy thành tính từ. Đọc âm /v/ ở giữa, đừng đọc thành /f/."
     },
         {
      "w": "gadget",
@@ -2065,7 +2301,11 @@ const CONTENT = {
      "vi": "thiết bị, đồ công nghệ nhỏ",
      "col": "the latest gadget",
      "ex": "Young people are often eager to buy the latest gadget.",
-     "exv": "Giới trẻ thường háo hức mua những món đồ công nghệ mới nhất."
+     "exv": "Giới trẻ thường háo hức mua những món đồ công nghệ mới nhất.",
+
+     "use": "Danh từ chỉ thiết bị nhỏ, đồ công nghệ; hay đi với the latest gadget. Dùng trong văn nói và văn viết thân mật.",
+
+     "err": "Đừng dùng gadget cho máy móc lớn — gadget chỉ đồ nhỏ, tiện ích. Đọc âm /dʒ/ đầu và giữa, đừng đọc thành /g/ cứng."
     },
     {
      "w": "digital",
@@ -2073,7 +2313,11 @@ const CONTENT = {
      "vi": "kỹ thuật số",
      "col": "the digital age",
      "ex": "In the digital age, information can be shared instantly across the globe.",
-     "exv": "Trong thời đại kỹ thuật số, thông tin có thể được chia sẻ tức thì trên toàn cầu."
+     "exv": "Trong thời đại kỹ thuật số, thông tin có thể được chia sẻ tức thì trên toàn cầu.",
+
+     "use": "Tính từ chỉ kỹ thuật số; hay đi trước age, technology, world. Dùng khi bàn về công nghệ hiện đại.",
+
+     "err": "Đừng nhầm digital với digit: digital là tính từ chỉ số, digit là danh từ chỉ chữ số. Nói the digital age, không nói the digital time."
     },
     {
      "w": "invention",
@@ -2081,7 +2325,11 @@ const CONTENT = {
      "vi": "phát minh",
      "col": "a remarkable invention",
      "ex": "The printing press was a remarkable invention that changed education forever.",
-     "exv": "Máy in là một phát minh đáng chú ý đã thay đổi giáo dục mãi mãi."
+     "exv": "Máy in là một phát minh đáng chú ý đã thay đổi giáo dục mãi mãi.",
+
+     "use": "Danh từ chỉ phát minh; hay đi với a remarkable invention. Dùng trong văn viết về khoa học và lịch sử.",
+
+     "err": "Đừng nhầm invention với innovation: invention là phát minh ra cái mới, innovation là đổi mới, ứng dụng cái mới. Động từ là invent."
     },
     {
      "w": "breakthrough",
@@ -2089,7 +2337,11 @@ const CONTENT = {
      "vi": "bước đột phá",
      "col": "a scientific breakthrough",
      "ex": "Scientists have made a breakthrough in the treatment of the disease.",
-     "exv": "Các nhà khoa học đã đạt được bước đột phá trong điều trị căn bệnh này."
+     "exv": "Các nhà khoa học đã đạt được bước đột phá trong điều trị căn bệnh này.",
+
+     "use": "Danh từ chỉ bước đột phá; hay đi với a scientific breakthrough, make a breakthrough. Dùng trong văn viết về khoa học.",
+
+     "err": "Viết liền breakthrough (một từ), không viết break through khi làm danh từ — break through là cụm động từ. Nói make a breakthrough, không nói do a breakthrough."
     },
     {
      "w": "virtual",
@@ -2097,7 +2349,11 @@ const CONTENT = {
      "vi": "ảo, trực tuyến",
      "col": "virtual reality",
      "ex": "Virtual reality allows medical students to practise surgery safely.",
-     "exv": "Thực tế ảo cho phép sinh viên y khoa thực hành phẫu thuật một cách an toàn."
+     "exv": "Thực tế ảo cho phép sinh viên y khoa thực hành phẫu thuật một cách an toàn.",
+
+     "use": "Tính từ chỉ ảo, trực tuyến; hay đi trước reality, world, meeting. Dùng khi nói về công nghệ.",
+
+     "err": "Đừng dịch virtual là gần như — trong virtual reality, virtual nghĩa là ảo, mô phỏng. Nói virtual reality, không nói virtual world khi nói về công nghệ thực tế ảo."
     },
     {
      "w": "cybercrime",
@@ -2105,7 +2361,11 @@ const CONTENT = {
      "vi": "tội phạm mạng",
      "col": "combat cybercrime",
      "ex": "Governments are investing heavily in measures to combat cybercrime.",
-     "exv": "Các chính phủ đang đầu tư mạnh vào các biện pháp chống tội phạm mạng."
+     "exv": "Các chính phủ đang đầu tư mạnh vào các biện pháp chống tội phạm mạng.",
+
+     "use": "Danh từ không đếm được chỉ tội phạm mạng; hay đi với combat, fight cybercrime. Dùng trong văn viết về công nghệ và pháp luật.",
+
+     "err": "Viết liền cybercrime (một từ), không viết cyber crime hai từ. Đừng thêm -s: cybercrime không đếm được."
     },
     {
      "w": "screen time",
@@ -2113,7 +2373,11 @@ const CONTENT = {
      "vi": "thời gian dùng màn hình",
      "col": "limit screen time",
      "ex": "Parents are advised to limit their children's screen time.",
-     "exv": "Phụ huynh được khuyên nên giới hạn thời gian dùng màn hình của con cái."
+     "exv": "Phụ huynh được khuyên nên giới hạn thời gian dùng màn hình của con cái.",
+
+     "use": "Cụm danh từ chỉ thời gian dùng màn hình; hay đi với limit, reduce screen time. Dùng khi bàn về trẻ em và công nghệ.",
+
+     "err": "Viết hai từ riêng screen time, không viết screentime liền. Đừng nhầm với screen size — screen time là thời gian dùng màn hình, screen size là kích cỡ màn hình."
     },
     {
      "w": "access",
@@ -2121,7 +2385,11 @@ const CONTENT = {
      "vi": "quyền truy cập, tiếp cận",
      "col": "have access to",
      "ex": "Not everyone has access to high-speed internet in rural areas.",
-     "exv": "Không phải ai ở vùng nông thôn cũng có thể tiếp cận internet tốc độ cao."
+     "exv": "Không phải ai ở vùng nông thôn cũng có thể tiếp cận internet tốc độ cao.",
+
+     "use": "Danh từ chỉ quyền truy cập, tiếp cận; hay đi với have access to + danh từ. Dùng trong văn viết về công nghệ và giáo dục.",
+
+     "err": "Luôn có to sau access: have access to the internet, không nói have access of. Access không đếm được khi chỉ quyền truy cập — không nói an access."
     },
     {
      "w": "convenient",
@@ -2129,7 +2397,11 @@ const CONTENT = {
      "vi": "tiện lợi",
      "col": "a convenient way",
      "ex": "Online banking is a convenient way to manage money.",
-     "exv": "Ngân hàng trực tuyến là một cách tiện lợi để quản lý tiền bạc."
+     "exv": "Ngân hàng trực tuyến là một cách tiện lợi để quản lý tiền bạc.",
+
+     "use": "Tính từ chỉ tiện lợi; hay đi với a convenient way, it is convenient to + động từ. Dùng trong văn viết hàng ngày.",
+
+     "err": "Đừng nhầm convenient với comfortable: convenient là tiện lợi, comfortable là thoải mái. Cấu trúc: it is convenient to do something, không nói it is convenient for do something."
     },
     {
      "w": "replace",
@@ -2137,7 +2409,11 @@ const CONTENT = {
      "vi": "thay thế",
      "col": "replace human workers",
      "ex": "Some fear that robots will eventually replace human workers in many industries.",
-     "exv": "Một số người lo ngại robot cuối cùng sẽ thay thế con người trong nhiều ngành."
+     "exv": "Một số người lo ngại robot cuối cùng sẽ thay thế con người trong nhiều ngành.",
+
+     "use": "Động từ chỉ thay thế; hay đi với replace A with B. Dùng khi nói về công nghệ và việc làm.",
+
+     "err": "Cấu trúc đúng: replace human workers with robots, không nói replace robots for human workers. Quá khứ là replaced, thêm -d."
     },
     {
      "w": "advanced",
@@ -2145,7 +2421,11 @@ const CONTENT = {
      "vi": "tiên tiến",
      "col": "advanced technology",
      "ex": "Advanced technology has made space travel increasingly affordable.",
-     "exv": "Công nghệ tiên tiến đã khiến du hành vũ trụ ngày càng trở nên phải chăng hơn."
+     "exv": "Công nghệ tiên tiến đã khiến du hành vũ trụ ngày càng trở nên phải chăng hơn.",
+
+     "use": "Tính từ chỉ tiên tiến; hay đi trước technology, level, skills. Dùng trong văn viết về công nghệ và giáo dục.",
+
+     "err": "Đừng nhầm advanced với advance: advanced là tính từ chỉ tiên tiến, advance là động từ tiến lên. Nói advanced technology, không nói advance technology."
     },
     {
      "w": "communicate",
@@ -2153,7 +2433,11 @@ const CONTENT = {
      "vi": "giao tiếp, liên lạc",
      "col": "communicate with",
      "ex": "People now communicate with friends abroad instantly and at no cost.",
-     "exv": "Mọi người hiện giao tiếp với bạn bè ở nước ngoài ngay lập tức và không tốn chi phí."
+     "exv": "Mọi người hiện giao tiếp với bạn bè ở nước ngoài ngay lập tức và không tốn chi phí.",
+
+     "use": "Động từ chỉ giao tiếp; hay đi với communicate with + người. Dùng khi nói về ngôn ngữ và công nghệ.",
+
+     "err": "Luôn có with sau communicate khi nói về người: communicate with friends, không nói communicate to friends. Đừng viết comunicate thiếu m — đúng là com-mu-ni-cate."
     },
     {
      "w": "efficient",
@@ -2161,7 +2445,11 @@ const CONTENT = {
      "vi": "hiệu quả, tiết kiệm công sức",
      "col": "an efficient system",
      "ex": "Modern software makes office work far more efficient than it used to be.",
-     "exv": "Phần mềm hiện đại giúp công việc văn phòng hiệu quả hơn nhiều so với trước đây."
+     "exv": "Phần mềm hiện đại giúp công việc văn phòng hiệu quả hơn nhiều so với trước đây.",
+
+     "use": "Tính từ chỉ hiệu quả, tiết kiệm công sức; hay đi với an efficient system, way, method. Dùng trong văn viết về công việc và công nghệ.",
+
+     "err": "Đừng nhầm efficient với effective: efficient là tiết kiệm công sức, effective là đạt kết quả. Nói an efficient system, không nói a efficient system — dùng an vì efficient bắt đầu bằng nguyên âm."
     }
    ]
   },
@@ -2176,7 +2464,11 @@ const CONTENT = {
      "vi": "sự nghiệp",
      "col": "a successful career",
      "ex": "A successful career often requires years of dedication and hard work.",
-     "exv": "Một sự nghiệp thành công thường đòi hỏi nhiều năm cống hiến và làm việc chăm chỉ."
+     "exv": "Một sự nghiệp thành công thường đòi hỏi nhiều năm cống hiến và làm việc chăm chỉ.",
+
+     "use": "Danh từ chỉ sự nghiệp; hay đi với a successful career, pursue a career. Dùng khi nói về việc làm.",
+
+     "err": "Đừng nhầm career với job: career là sự nghiệp lâu dài, job là công việc cụ thể. Nói a successful career, không nói a success career."
     },
     {
      "w": "salary",
@@ -2184,7 +2476,11 @@ const CONTENT = {
      "vi": "lương (theo tháng/năm)",
      "col": "a high salary",
      "ex": "Many graduates are more interested in job satisfaction than a high salary.",
-     "exv": "Nhiều sinh viên tốt nghiệp quan tâm đến sự hài lòng trong công việc hơn là mức lương cao."
+     "exv": "Nhiều sinh viên tốt nghiệp quan tâm đến sự hài lòng trong công việc hơn là mức lương cao.",
+
+     "use": "Danh từ chỉ lương theo tháng hoặc năm; hay đi với a high hoặc low salary. Dùng khi nói về việc làm.",
+
+     "err": "Đừng nhầm salary với wage: salary là lương tháng hoặc năm, wage là tiền công theo giờ hoặc tuần. Nói earn a salary, không nói take a salary."
     },
     {
      "w": "employee",
@@ -2192,7 +2488,11 @@ const CONTENT = {
      "vi": "nhân viên, người lao động",
      "col": "a loyal employee",
      "ex": "A good manager treats every employee with respect.",
-     "exv": "Một quản lý tốt đối xử với mọi nhân viên bằng sự tôn trọng."
+     "exv": "Một quản lý tốt đối xử với mọi nhân viên bằng sự tôn trọng.",
+
+     "use": "Danh từ chỉ nhân viên, người lao động; hay đi với a loyal employee. Dùng khi nói về nơi làm việc.",
+
+     "err": "Đừng nhầm employee với employer: employee là người lao động, employer là người sử dụng lao động. Trọng âm ở âm tiết thứ hai: /ɪmˈplɔɪiː/."
     },
     {
      "w": "employer",
@@ -2200,7 +2500,11 @@ const CONTENT = {
      "vi": "người sử dụng lao động, chủ",
      "col": "a major employer",
      "ex": "The factory is a major employer in the local area.",
-     "exv": "Nhà máy là đơn vị tuyển dụng lớn trong khu vực địa phương."
+     "exv": "Nhà máy là đơn vị tuyển dụng lớn trong khu vực địa phương.",
+
+     "use": "Danh từ chỉ người sử dụng lao động; hay đi với a major employer. Dùng khi nói về việc làm.",
+
+     "err": "Đừng nhầm employer với employee: employer là chủ, người thuê lao động; employee là nhân viên. Trọng âm ở âm tiết thứ hai: /ɪmˈplɔɪə(ɹ)/."
     },
     {
      "w": "unemployment",
@@ -2208,7 +2512,11 @@ const CONTENT = {
      "vi": "thất nghiệp",
      "col": "the unemployment rate",
      "ex": "The unemployment rate fell after the government created new training programmes.",
-     "exv": "Tỷ lệ thất nghiệp giảm sau khi chính phủ tạo ra các chương trình đào tạo mới."
+     "exv": "Tỷ lệ thất nghiệp giảm sau khi chính phủ tạo ra các chương trình đào tạo mới.",
+
+     "use": "Danh từ không đếm được chỉ tình trạng thất nghiệp; hay đi với the unemployment rate. Dùng trong văn viết về kinh tế.",
+
+     "err": "Đừng thêm -s: unemployment không đếm được. Tính từ là unemployed, đừng viết unemployment thành tính từ. Nói the unemployment rate, không nói the unemployment ratio."
     },
     {
      "w": "profession",
@@ -2216,7 +2524,11 @@ const CONTENT = {
      "vi": "nghề chuyên môn",
      "col": "the medical profession",
      "ex": "The medical profession requires many years of training.",
-     "exv": "Ngành y đòi hỏi nhiều năm đào tạo."
+     "exv": "Ngành y đòi hỏi nhiều năm đào tạo.",
+
+     "use": "Danh từ chỉ nghề chuyên môn; hay đi với the medical profession. Dùng trong văn viết về việc làm.",
+
+     "err": "Đừng nhầm profession với job: profession là nghề cần đào tạo chuyên môn, job là công việc nói chung. Đọc âm /ʃ/ ở giữa, đừng đọc thành /s/."
     },
     {
      "w": "qualification",
@@ -2224,7 +2536,11 @@ const CONTENT = {
      "vi": "bằng cấp, trình độ chuyên môn",
      "col": "formal qualifications",
      "ex": "Formal qualifications are important, but practical experience also matters.",
-     "exv": "Bằng cấp chính thức rất quan trọng, nhưng kinh nghiệm thực tế cũng quan trọng không kém."
+     "exv": "Bằng cấp chính thức rất quan trọng, nhưng kinh nghiệm thực tế cũng quan trọng không kém.",
+
+     "use": "Danh từ chỉ bằng cấp, trình độ chuyên môn; hay đi với formal qualifications, thường dùng số nhiều. Dùng khi nói về việc làm.",
+
+     "err": "Thường dùng số nhiều qualifications khi nói về bằng cấp nói chung. Đừng nhầm với quality — qualification là trình độ, quality là chất lượng."
     },
     {
      "w": "experience",
@@ -2232,7 +2548,11 @@ const CONTENT = {
      "vi": "kinh nghiệm",
      "col": "work experience",
      "ex": "Employers often prefer candidates with relevant work experience.",
-     "exv": "Nhà tuyển dụng thường ưu tiên những ứng viên có kinh nghiệm làm việc liên quan."
+     "exv": "Nhà tuyển dụng thường ưu tiên những ứng viên có kinh nghiệm làm việc liên quan.",
+
+     "use": "Danh từ không đếm được chỉ kinh nghiệm; hay đi với work experience. Dùng khi nói về việc làm.",
+
+     "err": "Đừng thêm -s khi nói về kinh nghiệm làm việc: work experience không đếm được, không nói experiences. Nói relevant work experience, không nói working experience."
     },
     {
      "w": "promotion",
@@ -2240,7 +2560,11 @@ const CONTENT = {
      "vi": "sự thăng chức",
      "col": "get a promotion",
      "ex": "She worked hard for years before she got a promotion.",
-     "exv": "Cô ấy đã làm việc chăm chỉ nhiều năm trước khi được thăng chức."
+     "exv": "Cô ấy đã làm việc chăm chỉ nhiều năm trước khi được thăng chức.",
+
+     "use": "Danh từ chỉ sự thăng chức; hay đi với get a promotion. Dùng khi nói về sự nghiệp.",
+
+     "err": "Đừng nhầm promotion với advertisement: promotion trong công việc là thăng chức, trong kinh doanh mới là quảng cáo. Nói get a promotion, không nói take a promotion."
     },
     {
      "w": "retirement",
@@ -2248,7 +2572,11 @@ const CONTENT = {
      "vi": "sự nghỉ hưu",
      "col": "early retirement",
      "ex": "Early retirement is a dream for many workers, but few can afford it.",
-     "exv": "Nghỉ hưu sớm là mơ ước của nhiều người lao động, nhưng ít ai có đủ khả năng tài chính."
+     "exv": "Nghỉ hưu sớm là mơ ước của nhiều người lao động, nhưng ít ai có đủ khả năng tài chính.",
+
+     "use": "Danh từ không đếm được chỉ sự nghỉ hưu; hay đi với early retirement. Dùng khi nói về việc làm và tuổi già.",
+
+     "err": "Đừng thêm -s: retirement không đếm được khi nói chung. Động từ là retire, đừng viết retirement thành động từ. Nói early retirement, không nói soon retirement."
     },
     {
      "w": "workload",
@@ -2256,7 +2584,11 @@ const CONTENT = {
      "vi": "khối lượng công việc",
      "col": "a heavy workload",
      "ex": "Nurses often face a heavy workload due to staff shortages.",
-     "exv": "Điều dưỡng viên thường phải đối mặt với khối lượng công việc nặng nề do thiếu nhân sự."
+     "exv": "Điều dưỡng viên thường phải đối mặt với khối lượng công việc nặng nề do thiếu nhân sự.",
+
+     "use": "Danh từ chỉ khối lượng công việc; hay đi với a heavy hoặc light workload. Dùng khi nói về công việc.",
+
+     "err": "Viết liền workload (một từ), không viết work load hai từ. Đừng nhầm với work time — workload là lượng việc, không phải thời gian làm việc."
     },
     {
      "w": "colleague",
@@ -2264,7 +2596,11 @@ const CONTENT = {
      "vi": "đồng nghiệp",
      "col": "work colleagues",
      "ex": "Getting along with colleagues is essential for a happy workplace.",
-     "exv": "Hòa đồng với đồng nghiệp là điều cần thiết cho một môi trường làm việc vui vẻ."
+     "exv": "Hòa đồng với đồng nghiệp là điều cần thiết cho một môi trường làm việc vui vẻ.",
+
+     "use": "Danh từ chỉ đồng nghiệp; hay đi với work colleagues. Dùng khi nói về nơi làm việc.",
+
+     "err": "Đừng viết collegue thiếu a — đúng là col-le-a-gue. Đừng nhầm với college: colleague là đồng nghiệp, college là trường cao đẳng."
     },
     {
      "w": "flexible",
@@ -2272,7 +2608,11 @@ const CONTENT = {
      "vi": "linh hoạt",
      "col": "flexible working hours",
      "ex": "Flexible working hours allow parents to balance work and family life.",
-     "exv": "Giờ làm việc linh hoạt cho phép các bậc cha mẹ cân bằng công việc và gia đình."
+     "exv": "Giờ làm việc linh hoạt cho phép các bậc cha mẹ cân bằng công việc và gia đình.",
+
+     "use": "Tính từ chỉ linh hoạt; hay đi với flexible working hours, be flexible. Dùng khi nói về công việc và thời gian.",
+
+     "err": "Đừng nhầm flexible với flexibly: flexible là tính từ, flexibly là trạng từ. Nói flexible working hours, không nói flexibly working hours."
     },
     {
      "w": "self-employed",
@@ -2280,7 +2620,11 @@ const CONTENT = {
      "vi": "tự kinh doanh, làm nghề tự do",
      "col": "be self-employed",
      "ex": "Many designers choose to be self-employed so they can select their own projects.",
-     "exv": "Nhiều nhà thiết kế chọn tự kinh doanh để có thể tự chọn dự án của mình."
+     "exv": "Nhiều nhà thiết kế chọn tự kinh doanh để có thể tự chọn dự án của mình.",
+
+     "use": "Cụm tính từ chỉ tự kinh doanh; hay đi với be self-employed. Dùng khi nói về hình thức làm việc.",
+
+     "err": "Viết có gạch nối self-employed, không viết rời self employed. Nói be self-employed, không nói do self-employed."
     },
     {
      "w": "overtime",
@@ -2288,7 +2632,11 @@ const CONTENT = {
      "vi": "giờ làm thêm",
      "col": "work overtime",
      "ex": "Factory workers are often required to work overtime during busy periods.",
-     "exv": "Công nhân nhà máy thường phải làm thêm giờ trong những giai đoạn bận rộn."
+     "exv": "Công nhân nhà máy thường phải làm thêm giờ trong những giai đoạn bận rộn.",
+
+     "use": "Danh từ không đếm được chỉ giờ làm thêm; hay đi với work overtime. Dùng khi nói về công việc.",
+
+     "err": "Viết liền overtime (một từ) khi làm danh từ; over time viết rời nghĩa là theo thời gian. Nói work overtime, không nói do overtime."
     },
     {
      "w": "income",
@@ -2296,7 +2644,11 @@ const CONTENT = {
      "vi": "thu nhập",
      "col": "a stable income",
      "ex": "A stable income gives families a sense of security.",
-     "exv": "Thu nhập ổn định mang lại cho các gia đình cảm giác an tâm."
+     "exv": "Thu nhập ổn định mang lại cho các gia đình cảm giác an tâm.",
+
+     "use": "Danh từ chỉ thu nhập; hay đi với a stable hoặc high income. Dùng trong văn viết về kinh tế và gia đình.",
+
+     "err": "Đừng nhầm income với salary: income là thu nhập nói chung gồm nhiều nguồn, salary chỉ lương từ việc làm. Nói a stable income, không nói stable incomes khi nói chung về thu nhập của một gia đình."
     },
     {
      "w": "manual labour",
@@ -2304,7 +2656,11 @@ const CONTENT = {
      "vi": "lao động chân tay",
      "col": "do manual labour",
      "ex": "Machines have reduced the amount of manual labour needed in agriculture.",
-     "exv": "Máy móc đã làm giảm lượng lao động chân tay cần thiết trong nông nghiệp."
+     "exv": "Máy móc đã làm giảm lượng lao động chân tay cần thiết trong nông nghiệp.",
+
+     "use": "Cụm danh từ chỉ lao động chân tay; hay đi với do manual labour. Dùng trong văn viết về việc làm và kinh tế.",
+
+     "err": "Đừng nhầm labour với labor: labour là dạng Anh, labor là dạng Mỹ — track này dùng labour. Nói do manual labour, không nói make manual labour."
     },
     {
      "w": "job satisfaction",
@@ -2312,7 +2668,11 @@ const CONTENT = {
      "vi": "sự hài lòng với công việc",
      "col": "job satisfaction levels",
      "ex": "Studies show that job satisfaction strongly affects productivity.",
-     "exv": "Các nghiên cứu cho thấy sự hài lòng với công việc ảnh hưởng mạnh đến năng suất."
+     "exv": "Các nghiên cứu cho thấy sự hài lòng với công việc ảnh hưởng mạnh đến năng suất.",
+
+     "use": "Cụm danh từ chỉ sự hài lòng với công việc; hay đi với job satisfaction levels. Dùng trong văn viết về việc làm.",
+
+     "err": "Đừng viết job satisfactory — satisfaction là danh từ, satisfactory là tính từ. Động từ chia số ít: job satisfaction affects productivity, không nói affect."
     },
         {
      "w": "resign",
@@ -2320,7 +2680,11 @@ const CONTENT = {
      "vi": "từ chức, xin nghỉ việc",
      "col": "resign from a job",
      "ex": "He decided to resign from his job and start his own company.",
-     "exv": "Anh ấy quyết định nghỉ việc và thành lập công ty của riêng mình."
+     "exv": "Anh ấy quyết định nghỉ việc và thành lập công ty của riêng mình.",
+
+     "use": "Động từ chỉ từ chức; hay đi với resign from a job. Dùng khi nói về sự nghiệp.",
+
+     "err": "Luôn có from sau resign: resign from a job, không nói resign a job. Quá khứ là resigned. Đừng nhầm với retire — resign là xin nghỉ việc, retire là nghỉ hưu."
     }
    ]
   },
@@ -2335,7 +2699,11 @@ const CONTENT = {
      "vi": "cộng đồng",
      "col": "the local community",
      "ex": "Libraries play an important role in the local community.",
-     "exv": "Thư viện đóng vai trò quan trọng trong cộng đồng địa phương."
+     "exv": "Thư viện đóng vai trò quan trọng trong cộng đồng địa phương.",
+
+     "use": "Danh từ chỉ cộng đồng; hay đi với the local community. Dùng trong văn viết về xã hội.",
+
+     "err": "Đừng viết comunity thiếu m — đúng là com-mu-ni-ty. Nói the local community, không nói the local communities khi nói chung về một khu vực."
     },
     {
      "w": "population",
@@ -2343,7 +2711,11 @@ const CONTENT = {
      "vi": "dân số",
      "col": "the ageing population",
      "ex": "The ageing population is putting pressure on healthcare systems.",
-     "exv": "Dân số già hóa đang gây áp lực lên các hệ thống chăm sóc sức khỏe."
+     "exv": "Dân số già hóa đang gây áp lực lên các hệ thống chăm sóc sức khỏe.",
+
+     "use": "Danh từ chỉ dân số; hay đi với the ageing population. Dùng trong văn viết về xã hội.",
+
+     "err": "Đừng nhầm population với people: population là dân số, con số thống kê; people là con người. Động từ chia số ít: the population is ageing, không nói the population are ageing."
     },
         {
      "w": "poverty",
@@ -2351,7 +2723,11 @@ const CONTENT = {
      "vi": "sự nghèo đói",
      "col": "live in poverty",
      "ex": "Millions of people still live in poverty despite global economic growth.",
-     "exv": "Hàng triệu người vẫn sống trong nghèo đói bất chấp tăng trưởng kinh tế toàn cầu."
+     "exv": "Hàng triệu người vẫn sống trong nghèo đói bất chấp tăng trưởng kinh tế toàn cầu.",
+
+     "use": "Danh từ không đếm được chỉ sự nghèo đói; hay đi với live in poverty, fight poverty. Dùng trong văn viết về xã hội.",
+
+     "err": "Đừng thêm -s: poverty không đếm được. Tính từ là poor, đừng viết poverty thành tính từ. Nói live in poverty, không nói live with poverty."
     },
     {
      "w": "inequality",
@@ -2359,7 +2735,11 @@ const CONTENT = {
      "vi": "sự bất bình đẳng",
      "col": "income inequality",
      "ex": "Income inequality between the rich and the poor continues to widen.",
-     "exv": "Bất bình đẳng thu nhập giữa người giàu và người nghèo tiếp tục gia tăng."
+     "exv": "Bất bình đẳng thu nhập giữa người giàu và người nghèo tiếp tục gia tăng.",
+
+     "use": "Danh từ không đếm được chỉ sự bất bình đẳng; hay đi với income inequality. Dùng trong văn viết về xã hội và kinh tế.",
+
+     "err": "Đừng nhầm inequality với unequality — không có từ unequality, đúng là in-e-quality. Nói income inequality, không nói income unequality."
     },
     {
      "w": "generation",
@@ -2367,7 +2747,11 @@ const CONTENT = {
      "vi": "thế hệ",
      "col": "the younger generation",
      "ex": "The younger generation is more comfortable with technology than their parents.",
-     "exv": "Thế hệ trẻ thoải mái với công nghệ hơn cha mẹ của chúng."
+     "exv": "Thế hệ trẻ thoải mái với công nghệ hơn cha mẹ của chúng.",
+
+     "use": "Danh từ chỉ thế hệ; hay đi với the younger hoặc older generation. Dùng trong văn viết về xã hội.",
+
+     "err": "Đừng nhầm generation với gender: generation là thế hệ, gender là giới tính. Động từ chia số ít: the younger generation is, không nói the younger generation are."
     },
     {
      "w": "tradition",
@@ -2375,7 +2759,11 @@ const CONTENT = {
      "vi": "truyền thống",
      "col": "a long-standing tradition",
      "ex": "Festivals are a long-standing tradition that brings families together.",
-     "exv": "Các lễ hội là một truyền thống lâu đời giúp gắn kết các gia đình."
+     "exv": "Các lễ hội là một truyền thống lâu đời giúp gắn kết các gia đình.",
+
+     "use": "Danh từ chỉ truyền thống; hay đi với a long-standing tradition. Dùng trong văn viết về văn hóa và xã hội.",
+
+     "err": "Đừng nhầm tradition với traditional: tradition là danh từ, traditional là tính từ. Nói a long-standing tradition, không nói a long tradition standing."
     },
     {
      "w": "culture",
@@ -2383,7 +2771,11 @@ const CONTENT = {
      "vi": "văn hóa",
      "col": "local culture",
      "ex": "Travelling abroad gives people a chance to experience another culture.",
-     "exv": "Du lịch nước ngoài cho mọi người cơ hội trải nghiệm một nền văn hóa khác."
+     "exv": "Du lịch nước ngoài cho mọi người cơ hội trải nghiệm một nền văn hóa khác.",
+
+     "use": "Danh từ chỉ văn hóa; hay đi với local, different culture. Dùng trong văn viết về xã hội và du lịch.",
+
+     "err": "Đừng thêm -s khi nói chung: culture không đếm được khi chỉ văn hóa nói chung. Nói experience another culture, không nói experience other culture — other đi với danh từ số nhiều."
     },
         {
      "w": "immigration",
@@ -2391,7 +2783,11 @@ const CONTENT = {
      "vi": "sự nhập cư",
      "col": "immigration policy",
      "ex": "Immigration can bring economic benefits as well as social challenges.",
-     "exv": "Nhập cư có thể mang lại lợi ích kinh tế cũng như những thách thức xã hội."
+     "exv": "Nhập cư có thể mang lại lợi ích kinh tế cũng như những thách thức xã hội.",
+
+     "use": "Danh từ không đếm được chỉ sự nhập cư; hay đi với immigration policy. Dùng trong văn viết về xã hội.",
+
+     "err": "Đừng nhầm immigration với emigration: immigration là nhập cư vào, emigration là di cư ra khỏi. Đừng thêm -s: immigration không đếm được."
     },
         {
      "w": "volunteer",
@@ -2399,7 +2795,11 @@ const CONTENT = {
      "vi": "tình nguyện viên; làm tình nguyện",
      "col": "volunteer work",
      "ex": "Volunteer work allows young people to contribute to society.",
-     "exv": "Công tác tình nguyện cho phép giới trẻ đóng góp cho xã hội."
+     "exv": "Công tác tình nguyện cho phép giới trẻ đóng góp cho xã hội.",
+
+     "use": "Danh từ chỉ tình nguyện viên, động từ chỉ làm tình nguyện; hay đi với volunteer work. Dùng khi nói về cộng đồng.",
+
+     "err": "Đừng nhầm volunteer với voluntary: volunteer là danh từ và động từ, voluntary là tính từ chỉ tự nguyện. Nói do volunteer work, không nói make volunteer work."
     },
     {
      "w": "charity",
@@ -2407,7 +2807,11 @@ const CONTENT = {
      "vi": "tổ chức từ thiện, lòng nhân ái",
      "col": "give to charity",
      "ex": "Many wealthy individuals give a large share of their income to charity.",
-     "exv": "Nhiều người giàu dành một phần lớn thu nhập của mình cho từ thiện."
+     "exv": "Nhiều người giàu dành một phần lớn thu nhập của mình cho từ thiện.",
+
+     "use": "Danh từ chỉ tổ chức từ thiện hoặc lòng nhân ái; hay đi với give to charity. Dùng trong văn viết về xã hội.",
+
+     "err": "Đừng nhầm charity với character: charity là từ thiện, character là tính cách. Nói give to charity, không nói give for charity."
     },
     {
      "w": "media",
@@ -2415,7 +2819,11 @@ const CONTENT = {
      "vi": "truyền thông",
      "col": "the mass media",
      "ex": "The mass media has a powerful influence on public opinion.",
-     "exv": "Truyền thông đại chúng có ảnh hưởng mạnh mẽ đến dư luận."
+     "exv": "Truyền thông đại chúng có ảnh hưởng mạnh mẽ đến dư luận.",
+
+     "use": "Danh từ chỉ truyền thông; hay đi với the mass media, social media. Dùng trong văn viết về xã hội và công nghệ.",
+
+     "err": "Media là số nhiều của medium, không viết mediums. The mass media thường đi với động từ số ít khi coi là một khối: The mass media has, không phải have."
     },
     {
      "w": "advertising",
@@ -2423,7 +2831,11 @@ const CONTENT = {
      "vi": "quảng cáo",
      "col": "online advertising",
      "ex": "Online advertising can encourage children to demand unnecessary products.",
-     "exv": "Quảng cáo trực tuyến có thể khuyến khích trẻ em đòi mua những sản phẩm không cần thiết."
+     "exv": "Quảng cáo trực tuyến có thể khuyến khích trẻ em đòi mua những sản phẩm không cần thiết.",
+
+     "use": "Danh từ không đếm được chỉ hoạt động quảng cáo; hay đi với online advertising. Dùng trong văn viết về kinh doanh và truyền thông.",
+
+     "err": "Đừng thêm -s: advertising không đếm được. Đừng nhầm với advertisement — advertising là hoạt động quảng cáo nói chung, advertisement là một mẫu quảng cáo cụ thể."
     },
             {
      "w": "lifestyle",
@@ -2431,7 +2843,11 @@ const CONTENT = {
      "vi": "lối sống",
      "col": "a healthy lifestyle",
      "ex": "A healthy lifestyle includes regular exercise and a balanced diet.",
-     "exv": "Một lối sống lành mạnh bao gồm tập thể dục thường xuyên và chế độ ăn cân bằng."
+     "exv": "Một lối sống lành mạnh bao gồm tập thể dục thường xuyên và chế độ ăn cân bằng.",
+
+     "use": "Danh từ chỉ lối sống; hay đi với a healthy lifestyle. Dùng trong văn viết về sức khỏe và xã hội.",
+
+     "err": "Viết liền lifestyle (một từ), không viết life style hai từ. Nói a healthy lifestyle, không nói a health lifestyle — healthy là tính từ."
     },
     {
      "w": "relationship",
@@ -2439,7 +2855,11 @@ const CONTENT = {
      "vi": "mối quan hệ",
      "col": "a close relationship",
      "ex": "Grandparents often have a close relationship with their grandchildren.",
-     "exv": "Ông bà thường có mối quan hệ thân thiết với các cháu."
+     "exv": "Ông bà thường có mối quan hệ thân thiết với các cháu.",
+
+     "use": "Danh từ chỉ mối quan hệ; hay đi với a close relationship, have a relationship with. Dùng trong văn viết về gia đình và xã hội.",
+
+     "err": "Đừng nhầm relationship với relation: relationship là mối quan hệ nói chung, relation thường chỉ họ hàng. Nói have a close relationship with, không nói have a close relationship to."
     },
     {
      "w": "responsibility",
@@ -2447,7 +2867,11 @@ const CONTENT = {
      "vi": "trách nhiệm",
      "col": "social responsibility",
      "ex": "Businesses have a social responsibility towards the communities they serve.",
-     "exv": "Các doanh nghiệp có trách nhiệm xã hội đối với cộng đồng mà họ phục vụ."
+     "exv": "Các doanh nghiệp có trách nhiệm xã hội đối với cộng đồng mà họ phục vụ.",
+
+     "use": "Danh từ chỉ trách nhiệm; hay đi với social responsibility, take responsibility for. Dùng trong văn viết về kinh doanh và xã hội.",
+
+     "err": "Cấu trúc: take responsibility for something, không nói take responsibility of. Số nhiều là responsibilities, đổi y thành ies."
     }
    ]
   },
@@ -2462,7 +2886,11 @@ const CONTENT = {
      "vi": "tội phạm, tội ác",
      "col": "the crime rate",
      "ex": "The crime rate has fallen steadily over the past decade.",
-     "exv": "Tỷ lệ tội phạm đã giảm ổn định trong thập kỷ qua."
+     "exv": "Tỷ lệ tội phạm đã giảm ổn định trong thập kỷ qua.",
+
+     "use": "Danh từ chỉ tội phạm, tội ác nói chung; hay đi với the crime rate, commit a crime. Dùng trong văn viết về pháp luật và xã hội.",
+
+     "err": "Crime không đếm được khi chỉ tội phạm nói chung; đếm được khi chỉ một vụ cụ thể: commit a crime. Đừng nhầm với criminal — crime là danh từ chỉ tội, criminal là người phạm tội."
     },
     {
      "w": "criminal",
@@ -2470,7 +2898,11 @@ const CONTENT = {
      "vi": "tội phạm (người); thuộc tội phạm",
      "col": "a criminal record",
      "ex": "A criminal record can make it extremely difficult to find employment.",
-     "exv": "Tiền án có thể khiến việc tìm việc làm trở nên cực kỳ khó khăn."
+     "exv": "Tiền án có thể khiến việc tìm việc làm trở nên cực kỳ khó khăn.",
+
+     "use": "Danh từ chỉ người phạm tội, tính từ chỉ thuộc tội phạm; hay đi với a criminal record. Nghĩa theo ngữ cảnh.",
+
+     "err": "Đừng nhầm criminal với crime: criminal là người phạm tội hoặc tính từ, crime là tội ác. Nói a criminal record, không nói a crime record."
     },
     {
      "w": "punishment",
@@ -2487,7 +2919,11 @@ const CONTENT = {
      "vi": "nhà tù",
      "col": "be sent to prison",
      "ex": "He was sent to prison for five years for the robbery.",
-     "exv": "Anh ta bị tống giam năm năm vì tội cướp."
+     "exv": "Anh ta bị tống giam năm năm vì tội cướp.",
+
+     "use": "Danh từ chỉ nhà tù; hay đi với be sent to prison, in prison. Dùng trong văn viết về pháp luật.",
+
+     "err": "Nói be sent to prison không có the — in prison cũng không có the khi nói về việc bị giam. Có the khi chỉ tòa nhà cụ thể: the prison on the hill."
     },
     {
      "w": "offender",
@@ -2495,7 +2931,11 @@ const CONTENT = {
      "vi": "người phạm tội",
      "col": "young offenders",
      "ex": "Young offenders should be given a chance to change their behaviour.",
-     "exv": "Những người phạm tội trẻ tuổi nên được trao cơ hội thay đổi hành vi."
+     "exv": "Những người phạm tội trẻ tuổi nên được trao cơ hội thay đổi hành vi.",
+
+     "use": "Danh từ chỉ người phạm tội; hay đi với young offenders. Dùng trong văn viết về pháp luật, trang trọng hơn criminal.",
+
+     "err": "Đừng nhầm offender với offence: offender là người phạm tội, offence là hành vi phạm tội. Nói young offenders, không nói young offences khi chỉ người."
     },
     {
      "w": "victim",
@@ -2503,7 +2943,11 @@ const CONTENT = {
      "vi": "nạn nhân",
      "col": "a victim of crime",
      "ex": "Victims of crime often need psychological support.",
-     "exv": "Nạn nhân của tội phạm thường cần được hỗ trợ về tâm lý."
+     "exv": "Nạn nhân của tội phạm thường cần được hỗ trợ về tâm lý.",
+
+     "use": "Danh từ chỉ nạn nhân; hay đi với a victim of crime. Dùng trong văn viết về pháp luật và xã hội.",
+
+     "err": "Luôn có of sau victim: a victim of crime, không nói a victim from crime. Đừng nhầm với winner — victim là nạn nhân, không phải người thua cuộc."
     },
     {
      "w": "theft",
@@ -2511,7 +2955,11 @@ const CONTENT = {
      "vi": "sự trộm cắp",
      "col": "car theft",
      "ex": "Car theft has decreased thanks to improved security technology.",
-     "exv": "Nạn trộm xe đã giảm nhờ công nghệ an ninh được cải thiện."
+     "exv": "Nạn trộm xe đã giảm nhờ công nghệ an ninh được cải thiện.",
+
+     "use": "Danh từ không đếm được chỉ sự trộm cắp; hay đi với car theft, theft of. Dùng trong văn viết về pháp luật.",
+
+     "err": "Đừng thêm -s: theft không đếm được khi nói chung. Đừng nhầm với thief — theft là hành vi trộm, thief là kẻ trộm. Nói car theft, không nói car thief khi chỉ hành vi."
     },
     {
      "w": "violence",
@@ -2519,7 +2967,11 @@ const CONTENT = {
      "vi": "bạo lực",
      "col": "an act of violence",
      "ex": "Many argue that violence in films can influence young viewers.",
-     "exv": "Nhiều người cho rằng bạo lực trong phim có thể ảnh hưởng đến khán giả trẻ."
+     "exv": "Nhiều người cho rằng bạo lực trong phim có thể ảnh hưởng đến khán giả trẻ.",
+
+     "use": "Danh từ không đếm được chỉ bạo lực; hay đi với an act of violence. Dùng trong văn viết về xã hội và truyền thông.",
+
+     "err": "Đừng thêm -s: violence không đếm được. Tính từ là violent, đừng viết violence thành tính từ. Nói an act of violence, không nói a violence."
     },
     {
      "w": "law",
@@ -2527,7 +2979,11 @@ const CONTENT = {
      "vi": "luật, pháp luật",
      "col": "break the law",
      "ex": "People who break the law must face the consequences.",
-     "exv": "Những người vi phạm pháp luật phải đối mặt với hậu quả."
+     "exv": "Những người vi phạm pháp luật phải đối mặt với hậu quả.",
+
+     "use": "Danh từ chỉ luật, pháp luật; hay đi với break the law, obey the law. Dùng trong văn viết về xã hội.",
+
+     "err": "Đừng nhầm law với rule: law là luật của nhà nước, rule là quy định nội bộ của trường hay công ty. Nói break the law, không nói break a law khi nói chung."
     },
     {
      "w": "legal",
@@ -2535,7 +2991,11 @@ const CONTENT = {
      "vi": "hợp pháp, thuộc pháp luật",
      "col": "legal advice",
      "ex": "It is essential to seek legal advice before signing a contract.",
-     "exv": "Điều cần thiết là tìm kiếm tư vấn pháp lý trước khi ký hợp đồng."
+     "exv": "Điều cần thiết là tìm kiếm tư vấn pháp lý trước khi ký hợp đồng.",
+
+     "use": "Tính từ chỉ hợp pháp hoặc thuộc pháp luật; hay đi với legal advice, legal action. Dùng trong văn viết về pháp luật.",
+
+     "err": "Đừng nhầm legal với lawful: legal là đúng luật, lawful cũng là hợp pháp nhưng ít dùng hơn. Trái nghĩa là illegal, không phải unlegal."
     },
     {
      "w": "illegal",
@@ -2543,7 +3003,11 @@ const CONTENT = {
      "vi": "bất hợp pháp",
      "col": "illegal activities",
      "ex": "Illegal activities such as drug trafficking harm entire communities.",
-     "exv": "Các hoạt động bất hợp pháp như buôn bán ma túy gây hại cho cả cộng đồng."
+     "exv": "Các hoạt động bất hợp pháp như buôn bán ma túy gây hại cho cả cộng đồng.",
+
+     "use": "Tính từ chỉ bất hợp pháp; hay đi trước activities, drugs, immigration. Dùng trong văn viết về pháp luật.",
+
+     "err": "Đừng viết unlegal — trái nghĩa của legal là illegal với tiền tố il-. Nói illegal activities, không nói illegal actions khi chỉ hành vi phạm pháp nói chung."
     },
     {
      "w": "police",
@@ -2551,7 +3015,11 @@ const CONTENT = {
      "vi": "cảnh sát",
      "col": "the police force",
      "ex": "A visible police force can reassure the public and deter crime.",
-     "exv": "Lực lượng cảnh sát hiện diện rõ ràng có thể trấn an công chúng và ngăn chặn tội phạm."
+     "exv": "Lực lượng cảnh sát hiện diện rõ ràng có thể trấn an công chúng và ngăn chặn tội phạm.",
+
+     "use": "Danh từ chỉ cảnh sát; hay đi với the police force. Luôn coi là số nhiều trong tiếng Anh-Anh. Dùng trong văn viết về xã hội.",
+
+     "err": "Police luôn đi với động từ số nhiều: the police are, không nói the police is. Không dùng a police — nói a police officer khi chỉ một cảnh sát."
     },
     {
      "w": "court",
@@ -2559,7 +3027,11 @@ const CONTENT = {
      "vi": "tòa án",
      "col": "go to court",
      "ex": "The case will go to court early next year.",
-     "exv": "Vụ việc sẽ ra tòa vào đầu năm tới."
+     "exv": "Vụ việc sẽ ra tòa vào đầu năm tới.",
+
+     "use": "Danh từ chỉ tòa án; hay đi với go to court. Dùng trong văn viết về pháp luật.",
+
+     "err": "Nói go to court không có the khi ra tòa xử án. Đừng nhầm court với yard: court là tòa án, yard là sân. Trong thể thao, court là sân thi đấu."
     },
     {
      "w": "judge",
@@ -2567,7 +3039,11 @@ const CONTENT = {
      "vi": "thẩm phán",
      "col": "a high court judge",
      "ex": "The judge decided that the evidence was not strong enough.",
-     "exv": "Thẩm phán quyết định rằng bằng chứng chưa đủ mạnh."
+     "exv": "Thẩm phán quyết định rằng bằng chứng chưa đủ mạnh.",
+
+     "use": "Danh từ chỉ thẩm phán; hay đi với a high court judge. Động từ judge nghĩa là xét xử, đánh giá.",
+
+     "err": "Đừng nhầm judge với lawyer: judge là thẩm phán xử án, lawyer là luật sư bào chữa. Động từ judge đi với tân ngữ trực tiếp, không cần giới từ."
     },
         {
      "w": "sentence",
@@ -2575,7 +3051,11 @@ const CONTENT = {
      "vi": "bản án, mức án",
      "col": "a prison sentence",
      "ex": "He received a prison sentence of ten years.",
-     "exv": "Anh ta nhận mức án tù mười năm."
+     "exv": "Anh ta nhận mức án tù mười năm.",
+
+     "use": "Danh từ chỉ bản án trong bài này; hay đi với a prison sentence. Sentence còn nghĩa là câu văn — phân biệt theo ngữ cảnh.",
+
+     "err": "Đừng nhầm hai nghĩa: a prison sentence là bản án, a sentence là câu văn. Nói receive a prison sentence, không nói get a sentence khi chỉ bản án."
     },
     {
      "w": "fine",
@@ -2583,7 +3063,11 @@ const CONTENT = {
      "vi": "tiền phạt",
      "col": "pay a fine",
      "ex": "Drivers who park illegally have to pay a heavy fine.",
-     "exv": "Tài xế đỗ xe trái phép phải nộp phạt nặng."
+     "exv": "Tài xế đỗ xe trái phép phải nộp phạt nặng.",
+
+     "use": "Danh từ chỉ tiền phạt; hay đi với pay a fine. Fine còn là tính từ chỉ tốt — phân biệt theo ngữ cảnh.",
+
+     "err": "Đừng nhầm fine (tiền phạt) với fee (phí dịch vụ): fine là phạt vì vi phạm, fee là phí phải trả cho dịch vụ. Nói pay a heavy fine, không nói pay a heavy fee khi bị phạt."
     },
     {
      "w": "deter",
@@ -2591,7 +3075,11 @@ const CONTENT = {
      "vi": "ngăn chặn, răn đe",
      "col": "deter crime",
      "ex": "CCTV cameras are often installed to deter crime in public places.",
-     "exv": "Camera giám sát thường được lắp đặt để ngăn chặn tội phạm ở nơi công cộng."
+     "exv": "Camera giám sát thường được lắp đặt để ngăn chặn tội phạm ở nơi công cộng.",
+
+     "use": "Động từ chỉ ngăn chặn, răn đe; hay đi với deter crime, deter somebody from doing something. Dùng trong văn viết về pháp luật.",
+
+     "err": "Cấu trúc: deter somebody from doing something, không nói deter somebody to do something. Quá khứ là deterred, nhân đôi r rồi thêm -ed."
     },
     {
      "w": "rehabilitation",
@@ -2599,7 +3087,11 @@ const CONTENT = {
      "vi": "sự cải tạo, tái hòa nhập",
      "col": "offender rehabilitation",
      "ex": "Rehabilitation programmes help offenders return to society after prison.",
-     "exv": "Các chương trình cải tạo giúp người phạm tội trở lại xã hội sau khi ra tù."
+     "exv": "Các chương trình cải tạo giúp người phạm tội trở lại xã hội sau khi ra tù.",
+
+     "use": "Danh từ không đếm được chỉ sự cải tạo, tái hòa nhập; hay đi với offender rehabilitation, rehabilitation programmes. Dùng trong văn viết về pháp luật.",
+
+     "err": "Đừng thêm -s: rehabilitation không đếm được khi nói chung. Động từ là rehabilitate, đừng viết rehabilitation thành động từ. Đọc âm /b/ ở giữa, đừng đọc thành /p/."
     },
     {
      "w": "security",
@@ -2607,7 +3099,11 @@ const CONTENT = {
      "vi": "an ninh, sự an toàn",
      "col": "national security",
      "ex": "Airports have tightened security in recent years.",
-     "exv": "Các sân bay đã thắt chặt an ninh trong những năm gần đây."
+     "exv": "Các sân bay đã thắt chặt an ninh trong những năm gần đây.",
+
+     "use": "Danh từ không đếm được chỉ an ninh, sự an toàn; hay đi với national security. Dùng trong văn viết về xã hội.",
+
+     "err": "Đừng thêm -s: security không đếm được khi chỉ an ninh nói chung. Đừng nhầm với safety — security là an ninh chống tội phạm, safety là an toàn khỏi tai nạn."
     }
    ]
   },
@@ -2622,7 +3118,11 @@ const CONTENT = {
      "vi": "nghiên cứu",
      "col": "carry out research",
      "ex": "Scientists carry out research to find cures for serious diseases.",
-     "exv": "Các nhà khoa học tiến hành nghiên cứu để tìm cách chữa các bệnh nghiêm trọng."
+     "exv": "Các nhà khoa học tiến hành nghiên cứu để tìm cách chữa các bệnh nghiêm trọng.",
+
+     "use": "Danh từ không đếm được chỉ nghiên cứu; hay đi với carry out, do research. Động từ research nghĩa là nghiên cứu.",
+
+     "err": "Đừng thêm -s và đừng dùng a: research không đếm được, nói carry out research chứ không nói a research hay researches. Danh từ đọc /ˈɹiːsɜːtʃ/, động từ đọc /ɹɪˈsɜːtʃ/."
     },
     {
      "w": "experiment",
@@ -2630,7 +3130,11 @@ const CONTENT = {
      "vi": "thí nghiệm",
      "col": "conduct an experiment",
      "ex": "The team conducted an experiment to test the new drug.",
-     "exv": "Nhóm đã tiến hành một thí nghiệm để kiểm tra loại thuốc mới."
+     "exv": "Nhóm đã tiến hành một thí nghiệm để kiểm tra loại thuốc mới.",
+
+     "use": "Danh từ chỉ thí nghiệm; hay đi với conduct, carry out an experiment. Động từ experiment nghĩa là làm thí nghiệm.",
+
+     "err": "Đừng nhầm trọng âm: danh từ experiment đọc /ɪkˈspeɹɪmənt/, động từ đọc /ɪkˈspeɹɪment/ với âm e ở cuối. Nói conduct an experiment, không nói do an experiment."
     },
     {
      "w": "theory",
@@ -2638,7 +3142,11 @@ const CONTENT = {
      "vi": "học thuyết, lý thuyết",
      "col": "the theory of evolution",
      "ex": "The theory of evolution transformed our understanding of life on Earth.",
-     "exv": "Học thuyết tiến hóa đã thay đổi cách hiểu của chúng ta về sự sống trên Trái Đất."
+     "exv": "Học thuyết tiến hóa đã thay đổi cách hiểu của chúng ta về sự sống trên Trái Đất.",
+
+     "use": "Danh từ chỉ học thuyết, lý thuyết; hay đi với the theory of evolution. Dùng trong văn viết khoa học.",
+
+     "err": "Đừng nhầm theory với theorem: theory là học thuyết giải thích, theorem là định lý toán học đã chứng minh. Nói the theory of evolution, không nói the evolution theory."
     },
     {
      "w": "evidence-based",
@@ -2646,7 +3154,11 @@ const CONTENT = {
      "vi": "dựa trên bằng chứng",
      "col": "evidence-based medicine",
      "ex": "Modern healthcare should be guided by evidence-based medicine.",
-     "exv": "Y tế hiện đại nên được hướng dẫn bởi y học dựa trên bằng chứng."
+     "exv": "Y tế hiện đại nên được hướng dẫn bởi y học dựa trên bằng chứng.",
+
+     "use": "Cụm tính từ chỉ dựa trên bằng chứng; hay đi trước medicine, practice, policy. Dùng trong văn viết học thuật.",
+
+     "err": "Viết có gạch nối evidence-based khi đứng trước danh từ. Đừng viết evidence-base thiếu d — đúng là evidence-based với -d ở cuối."
     },
     {
      "w": "discovery",
@@ -2654,7 +3166,11 @@ const CONTENT = {
      "vi": "khám phá, phát hiện",
      "col": "a scientific discovery",
      "ex": "The discovery of penicillin saved millions of lives.",
-     "exv": "Việc phát hiện ra penicillin đã cứu sống hàng triệu người."
+     "exv": "Việc phát hiện ra penicillin đã cứu sống hàng triệu người.",
+
+     "use": "Danh từ chỉ khám phá, phát hiện; hay đi với a scientific discovery, make a discovery. Dùng trong văn viết khoa học.",
+
+     "err": "Đừng nhầm discovery với invention: discovery là phát hiện cái đã có sẵn, invention là phát minh ra cái mới. Nói make a discovery, không nói do a discovery."
     },
     {
      "w": "genetics",
@@ -2662,7 +3178,11 @@ const CONTENT = {
      "vi": "di truyền học",
      "col": "the study of genetics",
      "ex": "Advances in genetics may allow doctors to prevent diseases before birth.",
-     "exv": "Những tiến bộ trong di truyền học có thể cho phép bác sĩ ngăn ngừa bệnh tật trước khi sinh."
+     "exv": "Những tiến bộ trong di truyền học có thể cho phép bác sĩ ngăn ngừa bệnh tật trước khi sinh.",
+
+     "use": "Danh từ chỉ di truyền học; hay đi với the study of genetics, advances in genetics. Dùng trong văn viết khoa học.",
+
+     "err": "Genetics là danh từ số ít dù tận cùng bằng -s: advances in genetics is, không nói are. Đừng nhầm với genetic — genetic là tính từ, genetics là danh từ chỉ ngành học."
     },
     {
      "w": "organism",
@@ -2670,7 +3190,11 @@ const CONTENT = {
      "vi": "sinh vật",
      "col": "a living organism",
      "ex": "Every living organism needs water to survive.",
-     "exv": "Mọi sinh vật sống đều cần nước để tồn tại."
+     "exv": "Mọi sinh vật sống đều cần nước để tồn tại.",
+
+     "use": "Danh từ chỉ sinh vật; hay đi với a living organism. Dùng trong văn viết khoa học.",
+
+     "err": "Đừng viết orgnism thiếu a — đúng là or-ga-nism. Đừng nhầm với organisation: organism là sinh vật, organisation là tổ chức."
     },
     {
      "w": "species",
@@ -2678,7 +3202,11 @@ const CONTENT = {
      "vi": "loài (sinh vật)",
      "col": "a species of bird",
      "ex": "This species of bird is found only in remote mountain regions.",
-     "exv": "Loài chim này chỉ được tìm thấy ở những vùng núi hẻo lánh."
+     "exv": "Loài chim này chỉ được tìm thấy ở những vùng núi hẻo lánh.",
+
+     "use": "Danh từ chỉ loài sinh vật; hay đi với a species of bird. Số ít và số nhiều cùng dạng species.",
+
+     "err": "Đừng thêm -s: species số ít và số nhiều đều là species, không có speciess. Nói this species is và these species are — động từ theo ngữ cảnh."
     },
     {
      "w": "climate",
@@ -2686,7 +3214,11 @@ const CONTENT = {
      "vi": "khí hậu",
      "col": "a changing climate",
      "ex": "Farmers are adapting their crops to a changing climate.",
-     "exv": "Nông dân đang điều chỉnh cây trồng của họ cho phù hợp với khí hậu đang thay đổi."
+     "exv": "Nông dân đang điều chỉnh cây trồng của họ cho phù hợp với khí hậu đang thay đổi.",
+
+     "use": "Danh từ chỉ khí hậu; hay đi với a changing climate. Dùng trong văn viết về môi trường.",
+
+     "err": "Đừng nhầm climate với weather: climate là khí hậu lâu dài của một vùng, weather là thời tiết từng ngày. Nói a changing climate, không nói a changing weather."
     },
     {
      "w": "gravity",
@@ -2694,7 +3226,11 @@ const CONTENT = {
      "vi": "trọng lực",
      "col": "the force of gravity",
      "ex": "The force of gravity keeps the planets in orbit around the Sun.",
-     "exv": "Lực hấp dẫn giữ các hành tinh trong quỹ đạo quanh Mặt Trời."
+     "exv": "Lực hấp dẫn giữ các hành tinh trong quỹ đạo quanh Mặt Trời.",
+
+     "use": "Danh từ không đếm được chỉ trọng lực; hay đi với the force of gravity. Dùng trong văn viết khoa học.",
+
+     "err": "Đừng thêm -s và đừng dùng a: gravity không đếm được, nói the force of gravity. Đừng nhầm với grave — gravity là trọng lực, grave là nghiêm trọng hoặc ngôi mộ."
     },
     {
      "w": "atmosphere",
@@ -2702,7 +3238,11 @@ const CONTENT = {
      "vi": "khí quyển",
      "col": "the Earth's atmosphere",
      "ex": "The Earth's atmosphere protects us from harmful radiation.",
-     "exv": "Khí quyển của Trái Đất bảo vệ chúng ta khỏi bức xạ có hại."
+     "exv": "Khí quyển của Trái Đất bảo vệ chúng ta khỏi bức xạ có hại.",
+
+     "use": "Danh từ chỉ khí quyển; hay đi với the Earth's atmosphere. Dùng trong văn viết khoa học.",
+
+     "err": "Đừng nhầm atmosphere với air: atmosphere là khí quyển bao quanh Trái Đất, air là không khí nói chung. Nói the Earth's atmosphere, không nói the Earth atmosphere."
     },
     {
      "w": "analysis",
@@ -2710,7 +3250,11 @@ const CONTENT = {
      "vi": "sự phân tích",
      "col": "detailed analysis",
      "ex": "A detailed analysis of the data revealed an unexpected pattern.",
-     "exv": "Một phân tích chi tiết về dữ liệu đã cho thấy một quy luật bất ngờ."
+     "exv": "Một phân tích chi tiết về dữ liệu đã cho thấy một quy luật bất ngờ.",
+
+     "use": "Danh từ chỉ sự phân tích; hay đi với a detailed analysis, an analysis of. Dùng trong văn viết học thuật.",
+
+     "err": "Số nhiều là analyses, đọc /əˈnæləsiːz/, không phải analysiss. Đừng nhầm với analyse — analyse là động từ, analysis là danh từ."
     },
     {
      "w": "hypothesis",
@@ -2718,7 +3262,11 @@ const CONTENT = {
      "vi": "giả thuyết",
      "col": "test a hypothesis",
      "ex": "Experiments are designed to test a hypothesis rather than prove it directly.",
-     "exv": "Các thí nghiệm được thiết kế để kiểm tra một giả thuyết thay vì chứng minh nó trực tiếp."
+     "exv": "Các thí nghiệm được thiết kế để kiểm tra một giả thuyết thay vì chứng minh nó trực tiếp.",
+
+     "use": "Danh từ chỉ giả thuyết; hay đi với test a hypothesis. Dùng trong văn viết khoa học.",
+
+     "err": "Số nhiều là hypotheses, đọc /haɪˈpɒθəsiːz/, không phải hypothesiss. Đừng nhầm với theory: hypothesis là giả thuyết chưa kiểm chứng, theory là học thuyết đã được kiểm chứng nhiều."
     },
     {
      "w": "data collection",
@@ -2726,7 +3274,11 @@ const CONTENT = {
      "vi": "việc thu thập dữ liệu",
      "col": "methods of data collection",
      "ex": "Careful data collection is the foundation of reliable research.",
-     "exv": "Thu thập dữ liệu cẩn thận là nền tảng của nghiên cứu đáng tin cậy."
+     "exv": "Thu thập dữ liệu cẩn thận là nền tảng của nghiên cứu đáng tin cậy.",
+
+     "use": "Cụm danh từ chỉ việc thu thập dữ liệu; hay đi với methods of data collection. Dùng trong văn viết học thuật.",
+
+     "err": "Data là số nhiều của datum trong văn viết học thuật: data are, không nói data is khi viết trang trọng. Nói methods of data collection, không nói data collecting methods."
     },
     {
      "w": "phenomenon",
@@ -2734,7 +3286,11 @@ const CONTENT = {
      "vi": "hiện tượng",
      "col": "a natural phenomenon",
      "ex": "The northern lights are a natural phenomenon admired by tourists.",
-     "exv": "Cực quang là một hiện tượng tự nhiên được du khách ngưỡng mộ."
+     "exv": "Cực quang là một hiện tượng tự nhiên được du khách ngưỡng mộ.",
+
+     "use": "Danh từ chỉ hiện tượng; hay đi với a natural phenomenon. Dùng trong văn viết khoa học.",
+
+     "err": "Số nhiều là phenomena, không phải phenomenons. Đừng nhầm với phantom — phenomenon là hiện tượng, phantom là bóng ma. Nói a natural phenomenon, không nói a nature phenomenon."
     },
     {
      "w": "laboratory",
@@ -2751,7 +3307,11 @@ const CONTENT = {
      "vi": "kết luận",
      "col": "draw a conclusion",
      "ex": "It is too early to draw a firm conclusion from such a small sample.",
-     "exv": "Còn quá sớm để rút ra kết luận chắc chắn từ một mẫu nhỏ như vậy."
+     "exv": "Còn quá sớm để rút ra kết luận chắc chắn từ một mẫu nhỏ như vậy.",
+
+     "use": "Danh từ chỉ kết luận; hay đi với draw, reach a conclusion. Dùng trong văn viết học thuật.",
+
+     "err": "Nói draw a conclusion, không nói make a conclusion. Đừng nhầm với introduction: conclusion là phần kết, introduction là phần mở đầu."
     },
     {
      "w": "significant",
@@ -2759,7 +3319,11 @@ const CONTENT = {
      "vi": "đáng kể, quan trọng",
      "col": "a significant difference",
      "ex": "The study found a significant difference between the two groups.",
-     "exv": "Nghiên cứu phát hiện ra sự khác biệt đáng kể giữa hai nhóm."
+     "exv": "Nghiên cứu phát hiện ra sự khác biệt đáng kể giữa hai nhóm.",
+
+     "use": "Tính từ chỉ đáng kể, quan trọng; hay đi với a significant difference, change, increase. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng nhầm significant với important: significant nhấn mạnh khác biệt có ý nghĩa thống kê hoặc đáng kể, important là quan trọng nói chung. Nói a significant difference, không nói a significant important."
     },
     {
      "w": "accurate",
@@ -2767,7 +3331,11 @@ const CONTENT = {
      "vi": "chính xác",
      "col": "accurate measurements",
      "ex": "Accurate measurements are essential for the experiment to succeed.",
-     "exv": "Các phép đo chính xác là điều cần thiết để thí nghiệm thành công."
+     "exv": "Các phép đo chính xác là điều cần thiết để thí nghiệm thành công.",
+
+     "use": "Tính từ chỉ chính xác; hay đi với accurate measurements, information. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng nhầm accurate với exact: accurate là chính xác, gần đúng; exact là đúng tuyệt đối từng con số. Nói accurate measurements, không nói exactly measurements — exactly là trạng từ."
     },
     {
      "w": "solar system",
@@ -2775,7 +3343,11 @@ const CONTENT = {
      "vi": "hệ mặt trời",
      "col": "our solar system",
      "ex": "Scientists continue to explore planets beyond our solar system.",
-     "exv": "Các nhà khoa học tiếp tục khám phá các hành tinh ngoài hệ mặt trời của chúng ta."
+     "exv": "Các nhà khoa học tiếp tục khám phá các hành tinh ngoài hệ mặt trời của chúng ta.",
+
+     "use": "Cụm danh từ chỉ hệ Mặt Trời; hay đi với our solar system. Dùng trong văn viết khoa học.",
+
+     "err": "Đừng viết solar system thành một từ — viết hai từ riêng. Nói our solar system, không nói the solar system of us. Đừng nhầm với universe — solar system chỉ hệ Mặt Trời, universe là vũ trụ."
     }
    ]
   },
@@ -2790,7 +3362,11 @@ const CONTENT = {
      "vi": "văn hóa dân gian, truyện dân gian",
      "col": "local folklore",
      "ex": "Local folklore often explains natural events through imaginative stories passed down orally.",
-     "exv": "Truyện dân gian địa phương thường giải thích các hiện tượng tự nhiên qua những câu chuyện giàu trí tưởng tượng được truyền miệng."
+     "exv": "Truyện dân gian địa phương thường giải thích các hiện tượng tự nhiên qua những câu chuyện giàu trí tưởng tượng được truyền miệng.",
+
+     "use": "Danh từ không đếm được chỉ văn hóa dân gian; hay đi với local folklore. Dùng trong văn viết về văn hóa.",
+
+     "err": "Đừng thêm -s: folklore không đếm được. Đừng nhầm với folk song — folklore là văn hóa dân gian nói chung, folk song là dân ca. Viết liền folklore, một từ."
     },
     {
      "w": "masterpiece",
@@ -2798,7 +3374,11 @@ const CONTENT = {
      "vi": "kiệt tác",
      "col": "a literary masterpiece",
      "ex": "Many critics regard the novel as a literary masterpiece of the twentieth century.",
-     "exv": "Nhiều nhà phê bình coi cuốn tiểu thuyết là một kiệt tác văn học của thế kỷ hai mươi."
+     "exv": "Nhiều nhà phê bình coi cuốn tiểu thuyết là một kiệt tác văn học của thế kỷ hai mươi.",
+
+     "use": "Danh từ chỉ kiệt tác; hay đi với a literary masterpiece. Dùng trong văn viết về nghệ thuật.",
+
+     "err": "Viết liền masterpiece (một từ), không viết master piece hai từ. Đừng dùng masterpiece cho tác phẩm bình thường — chỉ dùng cho tác phẩm xuất sắc nhất."
     },
     {
      "w": "exhibition",
@@ -2806,7 +3386,11 @@ const CONTENT = {
      "vi": "triển lãm, cuộc trưng bày",
      "col": "an art exhibition",
      "ex": "The art exhibition attracted thousands of visitors during its first week.",
-     "exv": "Cuộc triển lãm nghệ thuật đã thu hút hàng nghìn khách tham quan trong tuần đầu tiên."
+     "exv": "Cuộc triển lãm nghệ thuật đã thu hút hàng nghìn khách tham quan trong tuần đầu tiên.",
+
+     "use": "Danh từ chỉ triển lãm; hay đi với an art exhibition. Dùng trong văn viết về nghệ thuật.",
+
+     "err": "Đừng nhầm exhibition với exhibit: exhibition là cuộc triển lãm, exhibit là vật trưng bày hoặc động từ trưng bày. Nói an art exhibition, không nói an art exhibit khi chỉ cuộc triển lãm."
     },
     {
      "w": "sculpture",
@@ -2814,7 +3398,11 @@ const CONTENT = {
      "vi": "tác phẩm điêu khắc, nghệ thuật điêu khắc",
      "col": "a marble sculpture",
      "ex": "A marble sculpture of a horse stands at the entrance to the museum.",
-     "exv": "Một tác phẩm điêu khắc bằng đá cẩm thạch hình con ngựa đứng ở lối vào bảo tàng."
+     "exv": "Một tác phẩm điêu khắc bằng đá cẩm thạch hình con ngựa đứng ở lối vào bảo tàng.",
+
+     "use": "Danh từ chỉ tác phẩm điêu khắc hoặc nghệ thuật điêu khắc; hay đi với a marble sculpture. Dùng trong văn viết về nghệ thuật.",
+
+     "err": "Đừng nhầm sculpture với statue: sculpture là tác phẩm điêu khắc nói chung, statue là tượng một người hay vật cụ thể. Nói a marble sculpture, không nói a marble statue khi chỉ tác phẩm nghệ thuật."
     },
     {
      "w": "portrait",
@@ -2822,7 +3410,11 @@ const CONTENT = {
      "vi": "chân dung",
      "col": "paint a portrait",
      "ex": "The artist spent three months painting a portrait of the elderly woman.",
-     "exv": "Họa sĩ đã dành ba tháng để vẽ chân dung người phụ nữ lớn tuổi."
+     "exv": "Họa sĩ đã dành ba tháng để vẽ chân dung người phụ nữ lớn tuổi.",
+
+     "use": "Danh từ chỉ chân dung; hay đi với paint, draw a portrait. Dùng trong văn viết về nghệ thuật.",
+
+     "err": "Đừng nhầm portrait với photo: portrait là chân dung vẽ hoặc chụp có tính nghệ thuật, photo là ảnh chụp nói chung. Nói paint a portrait, không nói draw a photo."
     },
     {
      "w": "manuscript",
@@ -2830,7 +3422,11 @@ const CONTENT = {
      "vi": "bản thảo viết tay",
      "col": "an original manuscript",
      "ex": "The library keeps an original manuscript written more than two hundred years ago.",
-     "exv": "Thư viện lưu giữ một bản thảo gốc được viết cách đây hơn hai trăm năm."
+     "exv": "Thư viện lưu giữ một bản thảo gốc được viết cách đây hơn hai trăm năm.",
+
+     "use": "Danh từ chỉ bản thảo viết tay; hay đi với an original manuscript. Dùng trong văn viết về văn học và lịch sử.",
+
+     "err": "Đừng viết manuskript — đúng là manu-script. Đừng nhầm với script: manuscript là bản thảo gốc viết tay, script là kịch bản. Nói an original manuscript, không nói an old manuscript khi chỉ bản gốc."
     },
     {
      "w": "ceremony",
@@ -2838,7 +3434,11 @@ const CONTENT = {
      "vi": "buổi lễ, nghi lễ",
      "col": "a traditional ceremony",
      "ex": "A traditional ceremony is held every spring to welcome the new harvest season.",
-     "exv": "Một buổi lễ truyền thống được tổ chức vào mỗi mùa xuân để chào đón mùa thu hoạch mới."
+     "exv": "Một buổi lễ truyền thống được tổ chức vào mỗi mùa xuân để chào đón mùa thu hoạch mới.",
+
+     "use": "Danh từ chỉ buổi lễ, nghi lễ; hay đi với a traditional ceremony, hold a ceremony. Dùng trong văn viết về văn hóa.",
+
+     "err": "Đừng nhầm ceremony với festival: ceremony là buổi lễ trang trọng, festival là lễ hội vui chơi. Nói hold a ceremony, không nói make a ceremony."
     },
     {
      "w": "ritual",
@@ -2846,7 +3446,11 @@ const CONTENT = {
      "vi": "nghi thức",
      "col": "a daily ritual",
      "ex": "Drinking tea together can become a daily ritual that brings a family closer.",
-     "exv": "Uống trà cùng nhau có thể trở thành một nghi thức hằng ngày giúp gia đình gắn kết hơn."
+     "exv": "Uống trà cùng nhau có thể trở thành một nghi thức hằng ngày giúp gia đình gắn kết hơn.",
+
+     "use": "Danh từ chỉ nghi thức; hay đi với a daily ritual. Dùng trong văn viết về văn hóa và đời sống.",
+
+     "err": "Đừng nhầm ritual với routine: ritual là nghi thức có ý nghĩa văn hóa, routine là việc lặp lại hằng ngày. Nói a daily ritual, không nói a daily routine khi chỉ nghi thức."
     },
     {
      "w": "gallery",
@@ -2854,7 +3458,11 @@ const CONTENT = {
      "vi": "phòng trưng bày nghệ thuật",
      "col": "a national gallery",
      "ex": "Students can enter the national gallery free of charge on weekdays.",
-     "exv": "Học sinh có thể vào phòng trưng bày quốc gia miễn phí vào các ngày trong tuần."
+     "exv": "Học sinh có thể vào phòng trưng bày quốc gia miễn phí vào các ngày trong tuần.",
+
+     "use": "Danh từ chỉ phòng trưng bày nghệ thuật; hay đi với a national gallery. Dùng trong văn viết về nghệ thuật.",
+
+     "err": "Đừng nhầm gallery với museum: gallery trưng bày tranh và tác phẩm nghệ thuật, museum trưng bày hiện vật lịch sử và khoa học. Nói visit a gallery, không nói visit a museum khi chỉ phòng tranh."
     },
     
     {
@@ -2863,7 +3471,11 @@ const CONTENT = {
      "vi": "nghệ thuật biên đạo múa",
      "col": "modern choreography",
      "ex": "Modern choreography allows dancers to express emotions through free movement.",
-     "exv": "Nghệ thuật biên đạo múa hiện đại cho phép vũ công thể hiện cảm xúc qua chuyển động tự do."
+     "exv": "Nghệ thuật biên đạo múa hiện đại cho phép vũ công thể hiện cảm xúc qua chuyển động tự do.",
+
+     "use": "Danh từ không đếm được chỉ nghệ thuật biên đạo múa; hay đi với modern choreography. Dùng trong văn viết về nghệ thuật.",
+
+     "err": "Đừng thêm -s: choreography không đếm được. Đừng viết choregraphy thiếu o — đúng là choreo-graphy. Đừng nhầm với dance — choreography là nghệ thuật biên đạo, dance là điệu múa."
     },
     {
      "w": "composer",
@@ -2871,7 +3483,11 @@ const CONTENT = {
      "vi": "nhà soạn nhạc",
      "col": "a classical composer",
      "ex": "The young classical composer wrote her first major work at the age of twenty.",
-     "exv": "Nhà soạn nhạc cổ điển trẻ đã viết tác phẩm lớn đầu tiên ở tuổi hai mươi."
+     "exv": "Nhà soạn nhạc cổ điển trẻ đã viết tác phẩm lớn đầu tiên ở tuổi hai mươi.",
+
+     "use": "Danh từ chỉ nhà soạn nhạc; hay đi với a classical composer. Dùng trong văn viết về âm nhạc.",
+
+     "err": "Đừng nhầm composer với musician: composer là người sáng tác nhạc, musician là người chơi nhạc nói chung. Nói a classical composer, không nói a classic composer — classic là cổ điển theo nghĩa kinh điển."
     },
     {
      "w": "melody",
@@ -2879,7 +3495,11 @@ const CONTENT = {
      "vi": "giai điệu",
      "col": "a gentle melody",
      "ex": "A gentle melody played on the piano can help listeners relax after work.",
-     "exv": "Một giai điệu nhẹ nhàng chơi bằng đàn piano có thể giúp người nghe thư giãn sau giờ làm việc."
+     "exv": "Một giai điệu nhẹ nhàng chơi bằng đàn piano có thể giúp người nghe thư giãn sau giờ làm việc.",
+
+     "use": "Danh từ chỉ giai điệu; hay đi với a gentle melody. Dùng trong văn viết về âm nhạc.",
+
+     "err": "Đừng nhầm melody với music: melody là giai điệu của một bài, music là âm nhạc nói chung. Nói a gentle melody, không nói a gentle music."
     },
     {
      "w": "costume",
@@ -2887,7 +3507,11 @@ const CONTENT = {
      "vi": "trang phục biểu diễn",
      "col": "traditional costume",
      "ex": "Performers wore a colourful traditional costume during the opening dance.",
-     "exv": "Các nghệ sĩ biểu diễn mặc trang phục truyền thống nhiều màu sắc trong điệu múa mở màn."
+     "exv": "Các nghệ sĩ biểu diễn mặc trang phục truyền thống nhiều màu sắc trong điệu múa mở màn.",
+
+     "use": "Danh từ chỉ trang phục biểu diễn; hay đi với traditional costume. Dùng trong văn viết về văn hóa và nghệ thuật.",
+
+     "err": "Đừng nhầm costume với clothes: costume là trang phục biểu diễn hoặc truyền thống, clothes là quần áo hằng ngày. Nói wear a traditional costume, không nói wear traditional clothes khi chỉ trang phục lễ hội."
     },
     {
      "w": "playwright",
@@ -2895,7 +3519,11 @@ const CONTENT = {
      "vi": "nhà viết kịch",
      "col": "a successful playwright",
      "ex": "A successful playwright understands how dialogue reveals a character on stage.",
-     "exv": "Một nhà viết kịch thành công hiểu cách lời thoại bộc lộ nhân vật trên sân khấu."
+     "exv": "Một nhà viết kịch thành công hiểu cách lời thoại bộc lộ nhân vật trên sân khấu.",
+
+     "use": "Danh từ chỉ nhà viết kịch; hay đi với a successful playwright. Dùng trong văn viết về văn học và sân khấu.",
+
+     "err": "Đừng viết playwriter — đúng là play-wright, với wright là người thợ làm ra. Đừng nhầm với novelist: playwright viết kịch, novelist viết tiểu thuyết."
     },
     {
      "w": "artefact",
@@ -2913,7 +3541,11 @@ const CONTENT = {
      "vi": "lễ hội",
      "col": "a music festival",
      "ex": "The annual music festival gives local bands a chance to perform for a large crowd.",
-     "exv": "Lễ hội âm nhạc hằng năm cho các ban nhạc địa phương cơ hội biểu diễn trước đám đông lớn."
+     "exv": "Lễ hội âm nhạc hằng năm cho các ban nhạc địa phương cơ hội biểu diễn trước đám đông lớn.",
+
+     "use": "Danh từ chỉ lễ hội; hay đi với a music festival. Dùng trong văn viết về văn hóa và du lịch.",
+
+     "err": "Đừng nhầm festival với ceremony: festival là lễ hội vui chơi đông người, ceremony là buổi lễ trang trọng. Nói attend a festival, không nói join a festival."
     },
         {
      "w": "craftsmanship",
@@ -2921,7 +3553,11 @@ const CONTENT = {
      "vi": "tay nghề thủ công tinh xảo",
      "col": "fine craftsmanship",
      "ex": "Fine craftsmanship is still valued in villages where goods are made by hand.",
-     "exv": "Tay nghề thủ công tinh xảo vẫn được trân trọng ở những làng nghề nơi hàng hóa được làm bằng tay."
+     "exv": "Tay nghề thủ công tinh xảo vẫn được trân trọng ở những làng nghề nơi hàng hóa được làm bằng tay.",
+
+     "use": "Danh từ không đếm được chỉ tay nghề thủ công tinh xảo; hay đi với fine craftsmanship. Dùng trong văn viết về văn hóa và nghề thủ công.",
+
+     "err": "Đừng thêm -s: craftsmanship không đếm được. Đừng viết craftmanship thiếu s — đúng là crafts-man-ship. Nói fine craftsmanship, không nói good craftsmanship khi chỉ tay nghề tinh xảo."
     }
    ]
   },
@@ -2936,7 +3572,11 @@ const CONTENT = {
      "vi": "thương hiệu",
      "col": "a well-known brand",
      "ex": "A well-known brand can charge higher prices because customers trust its quality.",
-     "exv": "Một thương hiệu nổi tiếng có thể bán giá cao hơn vì khách hàng tin tưởng vào chất lượng của nó."
+     "exv": "Một thương hiệu nổi tiếng có thể bán giá cao hơn vì khách hàng tin tưởng vào chất lượng của nó.",
+
+     "use": "Danh từ chỉ thương hiệu; hay đi với a well-known brand. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng nhầm brand với trademark: brand là thương hiệu, trademark là nhãn hiệu đã đăng ký bảo hộ. Nói a well-known brand, không nói a famous brand khi chỉ thương hiệu lớn."
     },
     {
      "w": "revenue",
@@ -2944,7 +3584,11 @@ const CONTENT = {
      "vi": "doanh thu",
      "col": "annual revenue",
      "ex": "The company increased its annual revenue by selling products in new markets.",
-     "exv": "Công ty đã tăng doanh thu hằng năm bằng cách bán sản phẩm ở các thị trường mới."
+     "exv": "Công ty đã tăng doanh thu hằng năm bằng cách bán sản phẩm ở các thị trường mới.",
+
+     "use": "Danh từ chỉ doanh thu; hay đi với annual revenue. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng nhầm revenue với profit: revenue là doanh thu, profit là lợi nhuận sau khi trừ chi phí. Nói increase revenue, không nói increase profit khi chỉ doanh thu."
     },
     {
      "w": "profit",
@@ -2952,7 +3596,11 @@ const CONTENT = {
      "vi": "lợi nhuận",
      "col": "make a profit",
      "ex": "Small shops often struggle to make a profit when rents rise quickly.",
-     "exv": "Các cửa hàng nhỏ thường khó có lợi nhuận khi tiền thuê mặt bằng tăng nhanh."
+     "exv": "Các cửa hàng nhỏ thường khó có lợi nhuận khi tiền thuê mặt bằng tăng nhanh.",
+
+     "use": "Danh từ chỉ lợi nhuận; hay đi với make a profit. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Nói make a profit, không nói do a profit. Đừng nhầm với benefit — profit là lợi nhuận bằng tiền, benefit là lợi ích nói chung."
     },
     {
      "w": "investment",
@@ -2960,7 +3608,11 @@ const CONTENT = {
      "vi": "khoản đầu tư, sự đầu tư",
      "col": "long-term investment",
      "ex": "Education is a long-term investment that benefits both individuals and society.",
-     "exv": "Giáo dục là một khoản đầu tư dài hạn mang lại lợi ích cho cả cá nhân và xã hội."
+     "exv": "Giáo dục là một khoản đầu tư dài hạn mang lại lợi ích cho cả cá nhân và xã hội.",
+
+     "use": "Danh từ chỉ khoản đầu tư; hay đi với a long-term investment. Dùng trong văn viết về kinh doanh và giáo dục.",
+
+     "err": "Đừng nhầm investment với invest: investment là danh từ, invest là động từ. Nói a long-term investment, không nói a long investment — long-term là tính từ ghép."
     },
     {
      "w": "shareholder",
@@ -2968,7 +3620,11 @@ const CONTENT = {
      "vi": "cổ đông",
      "col": "a major shareholder",
      "ex": "A major shareholder can influence important decisions at the annual meeting.",
-     "exv": "Một cổ đông lớn có thể ảnh hưởng đến các quyết định quan trọng tại cuộc họp thường niên."
+     "exv": "Một cổ đông lớn có thể ảnh hưởng đến các quyết định quan trọng tại cuộc họp thường niên.",
+
+     "use": "Danh từ chỉ cổ đông; hay đi với a major shareholder. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Viết liền shareholder (một từ), không viết share holder hai từ. Đừng nhầm với stakeholder — shareholder là cổ đông góp vốn, stakeholder là bên liên quan nói chung."
     },
     {
      "w": "budget",
@@ -2976,7 +3632,11 @@ const CONTENT = {
      "vi": "ngân sách",
      "col": "an advertising budget",
      "ex": "The team must plan its advertising budget carefully before launching the product.",
-     "exv": "Nhóm phải lên kế hoạch ngân sách quảng cáo cẩn thận trước khi ra mắt sản phẩm."
+     "exv": "Nhóm phải lên kế hoạch ngân sách quảng cáo cẩn thận trước khi ra mắt sản phẩm.",
+
+     "use": "Danh từ chỉ ngân sách; hay đi với an advertising budget, plan a budget. Động từ budget nghĩa là lập ngân sách.",
+
+     "err": "Đừng nhầm budget với price: budget là ngân sách dự kiến, price là giá bán. Nói plan a budget, không nói make a budget khi chỉ lập ngân sách."
     },
     {
      "w": "competitor",
@@ -2984,7 +3644,11 @@ const CONTENT = {
      "vi": "đối thủ cạnh tranh",
      "col": "a main competitor",
      "ex": "Our main competitor has recently reduced prices to attract more buyers.",
-     "exv": "Đối thủ cạnh tranh chính của chúng tôi gần đây đã giảm giá để thu hút thêm người mua."
+     "exv": "Đối thủ cạnh tranh chính của chúng tôi gần đây đã giảm giá để thu hút thêm người mua.",
+
+     "use": "Danh từ chỉ đối thủ cạnh tranh; hay đi với a main competitor. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng nhầm competitor với competition: competitor là đối thủ, competition là sự cạnh tranh. Nói a main competitor, không nói a main competition khi chỉ đối thủ."
     },
     {
      "w": "franchise",
@@ -2992,7 +3656,11 @@ const CONTENT = {
      "vi": "nhượng quyền thương mại, cửa hàng nhượng quyền",
      "col": "a franchise business",
      "ex": "Running a franchise business is less risky than starting a company from nothing.",
-     "exv": "Điều hành một doanh nghiệp nhượng quyền ít rủi ro hơn so với việc bắt đầu một công ty từ con số không."
+     "exv": "Điều hành một doanh nghiệp nhượng quyền ít rủi ro hơn so với việc bắt đầu một công ty từ con số không.",
+
+     "use": "Danh từ chỉ nhượng quyền thương mại; hay đi với a franchise business. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng đọc franchise thành fran-chai — đọc /ˈfɹæntʃaɪz/. Nói run a franchise, không nói open a franchise khi chỉ điều hành cửa hàng nhượng quyền."
     },
     {
      "w": "monopoly",
@@ -3000,7 +3668,11 @@ const CONTENT = {
      "vi": "thế độc quyền",
      "col": "hold a monopoly",
      "ex": "Governments may intervene when one firm holds a monopoly over an essential service.",
-     "exv": "Chính phủ có thể can thiệp khi một công ty nắm giữ thế độc quyền đối với một dịch vụ thiết yếu."
+     "exv": "Chính phủ có thể can thiệp khi một công ty nắm giữ thế độc quyền đối với một dịch vụ thiết yếu.",
+
+     "use": "Danh từ chỉ thế độc quyền; hay đi với hold a monopoly. Dùng trong văn viết về kinh tế.",
+
+     "err": "Đừng nhầm monopoly với monopole — đúng là mono-poly. Nói hold a monopoly over a service, không nói have a monopoly of a service."
     },
     {
      "w": "enterprise",
@@ -3008,7 +3680,11 @@ const CONTENT = {
      "vi": "doanh nghiệp, xí nghiệp",
      "col": "a small enterprise",
      "ex": "A small enterprise in the countryside can create jobs for local workers.",
-     "exv": "Một doanh nghiệp nhỏ ở nông thôn có thể tạo việc làm cho người lao động địa phương."
+     "exv": "Một doanh nghiệp nhỏ ở nông thôn có thể tạo việc làm cho người lao động địa phương.",
+
+     "use": "Danh từ chỉ doanh nghiệp; hay đi với a small enterprise. Dùng trong văn viết về kinh doanh, trang trọng hơn company.",
+
+     "err": "Đừng nhầm enterprise với entertainment: enterprise là doanh nghiệp, entertainment là giải trí. Nói a small enterprise, không nói a small company khi viết trang trọng."
     },
     {
      "w": "supplier",
@@ -3016,7 +3692,11 @@ const CONTENT = {
      "vi": "nhà cung cấp",
      "col": "a reliable supplier",
      "ex": "Factories need a reliable supplier to avoid delays in production.",
-     "exv": "Các nhà máy cần một nhà cung cấp đáng tin cậy để tránh chậm trễ trong sản xuất."
+     "exv": "Các nhà máy cần một nhà cung cấp đáng tin cậy để tránh chậm trễ trong sản xuất.",
+
+     "use": "Danh từ chỉ nhà cung cấp; hay đi với a reliable supplier. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng nhầm supplier với provider: supplier cung cấp hàng hóa, provider cung cấp dịch vụ. Nói a reliable supplier, không nói a reliable provider khi chỉ nhà cung cấp hàng."
     },
     {
      "w": "wholesale",
@@ -3024,7 +3704,11 @@ const CONTENT = {
      "vi": "bán buôn, bán sỉ",
      "col": "wholesale prices",
      "ex": "Retailers buy goods at wholesale prices and sell them at a higher price.",
-     "exv": "Người bán lẻ mua hàng với giá bán buôn và bán lại với giá cao hơn."
+     "exv": "Người bán lẻ mua hàng với giá bán buôn và bán lại với giá cao hơn.",
+
+     "use": "Tính từ và danh từ chỉ bán buôn; hay đi với wholesale prices. Trái nghĩa là retail. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng nhầm wholesale với retail: wholesale là bán buôn số lượng lớn, retail là bán lẻ cho người tiêu dùng. Nói buy at wholesale prices, không nói buy in wholesale."
     },
     {
      "w": "retail",
@@ -3032,7 +3716,11 @@ const CONTENT = {
      "vi": "bán lẻ",
      "col": "the retail sector",
      "ex": "The retail sector has changed greatly since online shopping became popular.",
-     "exv": "Ngành bán lẻ đã thay đổi nhiều kể từ khi mua sắm trực tuyến trở nên phổ biến."
+     "exv": "Ngành bán lẻ đã thay đổi nhiều kể từ khi mua sắm trực tuyến trở nên phổ biến.",
+
+     "use": "Danh từ và tính từ chỉ bán lẻ; hay đi với the retail sector. Trái nghĩa là wholesale. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng nhầm retail với detail: retail là bán lẻ, detail là chi tiết. Nói the retail sector, không nói the retail industry khi chỉ ngành bán lẻ."
     },
     {
      "w": "merchandise",
@@ -3049,7 +3737,11 @@ const CONTENT = {
      "vi": "giảm giá, chiết khấu",
      "col": "offer a discount",
      "ex": "Shops often offer a discount at the end of the season to clear old stock.",
-     "exv": "Các cửa hàng thường giảm giá vào cuối mùa để bán hết hàng tồn cũ."
+     "exv": "Các cửa hàng thường giảm giá vào cuối mùa để bán hết hàng tồn cũ.",
+
+     "use": "Danh từ chỉ giảm giá; hay đi với offer a discount. Động từ discount nghĩa là giảm giá.",
+
+     "err": "Nói offer a discount, không nói give a discount khi chỉ cửa hàng giảm giá. Đừng nhầm với sale — discount là mức giảm giá, sale là đợt bán hàng giảm giá."
     },
     {
      "w": "expenditure",
@@ -3057,7 +3749,11 @@ const CONTENT = {
      "vi": "chi tiêu, khoản chi",
      "col": "monthly expenditure",
      "ex": "Families should record monthly expenditure in order to save more effectively.",
-     "exv": "Các gia đình nên ghi lại chi tiêu hằng tháng để tiết kiệm hiệu quả hơn."
+     "exv": "Các gia đình nên ghi lại chi tiêu hằng tháng để tiết kiệm hiệu quả hơn.",
+
+     "use": "Danh từ chỉ chi tiêu, khoản chi; hay đi với monthly expenditure. Dùng trong văn viết về kinh tế, trang trọng hơn spending.",
+
+     "err": "Đừng nhầm expenditure với expense: expenditure là chi tiêu nói chung, expense là một khoản chi cụ thể. Nói monthly expenditure, không nói monthly expenditures khi nói chung."
     },
     {
      "w": "turnover",
@@ -3065,7 +3761,11 @@ const CONTENT = {
      "vi": "doanh số, vòng quay",
      "col": "high staff turnover",
      "ex": "High staff turnover can harm a company because training new workers is costly.",
-     "exv": "Tỷ lệ thay đổi nhân sự cao có thể gây hại cho công ty vì đào tạo nhân viên mới rất tốn kém."
+     "exv": "Tỷ lệ thay đổi nhân sự cao có thể gây hại cho công ty vì đào tạo nhân viên mới rất tốn kém.",
+
+     "use": "Danh từ chỉ doanh số hoặc vòng quay nhân sự; hay đi với high staff turnover. Nghĩa theo ngữ cảnh.",
+
+     "err": "Đừng nhầm hai nghĩa: staff turnover là tỷ lệ nhân viên nghỉ việc, turnover còn là doanh số. Nói high staff turnover, không nói high turnover staff."
     },
     {
      "w": "negotiation",
@@ -3073,7 +3773,11 @@ const CONTENT = {
      "vi": "sự đàm phán, thương lượng",
      "col": "price negotiation",
      "ex": "Price negotiation is a normal part of buying property in many countries.",
-     "exv": "Thương lượng giá là một phần bình thường khi mua bất động sản ở nhiều quốc gia."
+     "exv": "Thương lượng giá là một phần bình thường khi mua bất động sản ở nhiều quốc gia.",
+
+     "use": "Danh từ chỉ sự đàm phán; hay đi với price negotiation. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng nhầm negotiation với discussion: negotiation là đàm phán để đạt thỏa thuận, discussion là thảo luận nói chung. Nói price negotiation, không nói price discussion khi chỉ thương lượng giá."
     },
     {
      "w": "partnership",
@@ -3081,7 +3785,11 @@ const CONTENT = {
      "vi": "quan hệ đối tác, công ty hợp danh",
      "col": "a business partnership",
      "ex": "A business partnership works well when both sides share goals and duties clearly.",
-     "exv": "Một quan hệ đối tác kinh doanh hoạt động tốt khi cả hai bên chia sẻ rõ ràng mục tiêu và trách nhiệm."
+     "exv": "Một quan hệ đối tác kinh doanh hoạt động tốt khi cả hai bên chia sẻ rõ ràng mục tiêu và trách nhiệm.",
+
+     "use": "Danh từ chỉ quan hệ đối tác; hay đi với a business partnership. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng nhầm partnership với friendship: partnership là quan hệ đối tác làm ăn, friendship là tình bạn. Nói a business partnership, không nói a business partner ship hai từ."
     },
     {
      "w": "loyalty",
@@ -3089,7 +3797,11 @@ const CONTENT = {
      "vi": "sự trung thành",
      "col": "brand loyalty",
      "ex": "Brand loyalty means customers keep buying the same product for many years.",
-     "exv": "Sự trung thành với thương hiệu có nghĩa là khách hàng tiếp tục mua cùng một sản phẩm trong nhiều năm."
+     "exv": "Sự trung thành với thương hiệu có nghĩa là khách hàng tiếp tục mua cùng một sản phẩm trong nhiều năm.",
+
+     "use": "Danh từ không đếm được chỉ sự trung thành; hay đi với brand loyalty. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng thêm -s: loyalty không đếm được. Tính từ là loyal, đừng viết loyalty thành tính từ. Nói brand loyalty, không nói brand loyal khi chỉ sự trung thành."
     }
    ]
   },
@@ -3104,7 +3816,11 @@ const CONTENT = {
      "vi": "đi lại hằng ngày giữa nhà và nơi làm việc",
      "col": "a long commute",
      "ex": "A long commute by train can leave workers feeling tired before the day begins.",
-     "exv": "Việc đi lại hằng ngày một quãng đường dài bằng tàu có thể khiến người lao động cảm thấy mệt mỏi trước khi ngày mới bắt đầu."
+     "exv": "Việc đi lại hằng ngày một quãng đường dài bằng tàu có thể khiến người lao động cảm thấy mệt mỏi trước khi ngày mới bắt đầu.",
+
+     "use": "Động từ chỉ đi lại hằng ngày giữa nhà và nơi làm việc; hay đi với a long commute. Danh từ commute nghĩa là chuyến đi lại hằng ngày.",
+
+     "err": "Đừng nhầm commute với communicate: commute là đi lại, communicate là giao tiếp. Nói a long commute, không nói a long commuting khi chỉ chuyến đi."
     },
     {
      "w": "congestion",
@@ -3112,7 +3828,11 @@ const CONTENT = {
      "vi": "tắc nghẽn giao thông",
      "col": "traffic congestion",
      "ex": "Traffic congestion in large cities wastes fuel and increases air pollution levels.",
-     "exv": "Tắc nghẽn giao thông ở các thành phố lớn lãng phí nhiên liệu và làm tăng mức độ ô nhiễm không khí."
+     "exv": "Tắc nghẽn giao thông ở các thành phố lớn lãng phí nhiên liệu và làm tăng mức độ ô nhiễm không khí.",
+
+     "use": "Danh từ không đếm được chỉ tắc nghẽn giao thông; hay đi với traffic congestion. Dùng trong văn viết về đô thị.",
+
+     "err": "Đừng thêm -s: congestion không đếm được. Đừng nhầm với traffic jam — congestion là tình trạng tắc nghẽn, traffic jam là vụ kẹt xe cụ thể. Nói traffic congestion, không nói congestions."
     },
     {
      "w": "infrastructure",
@@ -3120,7 +3840,11 @@ const CONTENT = {
      "vi": "cơ sở hạ tầng",
      "col": "transport infrastructure",
      "ex": "Good transport infrastructure allows goods to move quickly between regions.",
-     "exv": "Cơ sở hạ tầng giao thông tốt cho phép hàng hóa di chuyển nhanh giữa các vùng."
+     "exv": "Cơ sở hạ tầng giao thông tốt cho phép hàng hóa di chuyển nhanh giữa các vùng.",
+
+     "use": "Danh từ không đếm được chỉ cơ sở hạ tầng; hay đi với transport infrastructure. Dùng trong văn viết về kinh tế và đô thị.",
+
+     "err": "Đừng thêm -s: infrastructure không đếm được. Đừng viết infastructure thiếu r — đúng là infra-structure. Nói transport infrastructure, không nói transport infrastructures."
     },
     {
      "w": "pedestrian",
@@ -3128,7 +3852,11 @@ const CONTENT = {
      "vi": "người đi bộ",
      "col": "a pedestrian crossing",
      "ex": "Drivers must stop at a pedestrian crossing when people are waiting to cross.",
-     "exv": "Tài xế phải dừng lại ở vạch sang đường dành cho người đi bộ khi có người đang chờ sang đường."
+     "exv": "Tài xế phải dừng lại ở vạch sang đường dành cho người đi bộ khi có người đang chờ sang đường.",
+
+     "use": "Danh từ chỉ người đi bộ; hay đi với a pedestrian crossing. Tính từ pedestrian nghĩa là thuộc người đi bộ.",
+
+     "err": "Đừng nhầm pedestrian với passenger: pedestrian là người đi bộ, passenger là hành khách trên xe. Nói a pedestrian crossing, không nói a pedestrian cross."
     },
     {
      "w": "vehicle",
@@ -3136,7 +3864,11 @@ const CONTENT = {
      "vi": "phương tiện giao thông, xe cộ",
      "col": "a motor vehicle",
      "ex": "Every motor vehicle in the city centre must pass an emissions test each year.",
-     "exv": "Mọi phương tiện cơ giới trong trung tâm thành phố phải vượt qua kiểm tra khí thải mỗi năm."
+     "exv": "Mọi phương tiện cơ giới trong trung tâm thành phố phải vượt qua kiểm tra khí thải mỗi năm.",
+
+     "use": "Danh từ chỉ phương tiện giao thông; hay đi với a motor vehicle. Dùng trong văn viết về giao thông.",
+
+     "err": "Đừng viết vehical — đúng là ve-hi-cle. Đừng dùng vehicle cho xe đạp — vehicle thường chỉ xe có động cơ. Nói a motor vehicle, không nói a motor car khi chỉ phương tiện nói chung."
     },
     {
      "w": "freight",
@@ -3144,7 +3876,11 @@ const CONTENT = {
      "vi": "hàng hóa vận chuyển, vận tải hàng hóa",
      "col": "freight transport",
      "ex": "Freight transport by rail is often cheaper than transport by road for heavy goods.",
-     "exv": "Vận tải hàng hóa bằng đường sắt thường rẻ hơn vận tải bằng đường bộ đối với hàng nặng."
+     "exv": "Vận tải hàng hóa bằng đường sắt thường rẻ hơn vận tải bằng đường bộ đối với hàng nặng.",
+
+     "use": "Danh từ không đếm được chỉ hàng hóa vận chuyển; hay đi với freight transport. Dùng trong văn viết về logistics.",
+
+     "err": "Đừng thêm -s: freight không đếm được khi chỉ hàng hóa nói chung. Đừng nhầm với cargo — freight là hàng vận chuyển nói chung, cargo là hàng trên tàu hoặc máy bay. Đọc âm /t/ cuối, đừng nuốt âm."
     },
     {
      "w": "motorway",
@@ -3152,7 +3888,11 @@ const CONTENT = {
      "vi": "đường cao tốc",
      "col": "a busy motorway",
      "ex": "A new motorway has shortened the journey between the two industrial cities.",
-     "exv": "Một đường cao tốc mới đã rút ngắn hành trình giữa hai thành phố công nghiệp."
+     "exv": "Một đường cao tốc mới đã rút ngắn hành trình giữa hai thành phố công nghiệp.",
+
+     "use": "Danh từ chỉ đường cao tốc trong tiếng Anh-Anh; hay đi với a busy motorway. Dùng trong văn viết về giao thông.",
+
+     "err": "Motorway là từ Anh-Anh; dạng Mỹ là highway hoặc freeway — track này dùng motorway. Đừng viết motor way hai từ — viết liền motorway."
     },
     {
      "w": "junction",
@@ -3160,7 +3900,11 @@ const CONTENT = {
      "vi": "nút giao thông, ngã giao",
      "col": "a road junction",
      "ex": "Accidents often happen at a road junction where visibility is poor.",
-     "exv": "Tai nạn thường xảy ra tại một nút giao thông nơi tầm nhìn bị hạn chế."
+     "exv": "Tai nạn thường xảy ra tại một nút giao thông nơi tầm nhìn bị hạn chế.",
+
+     "use": "Danh từ chỉ nút giao thông; hay đi với a road junction. Dùng trong văn viết về giao thông.",
+
+     "err": "Đừng nhầm junction với crossroads: junction là nút giao nói chung, crossroads là ngã tư cụ thể. Nói a road junction, không nói a road cross."
     },
     {
      "w": "passenger",
@@ -3168,7 +3912,11 @@ const CONTENT = {
      "vi": "hành khách",
      "col": "a passenger train",
      "ex": "The passenger train was full, so many people had to stand for the whole journey.",
-     "exv": "Chuyến tàu chở khách đã đầy, vì vậy nhiều người phải đứng suốt hành trình."
+     "exv": "Chuyến tàu chở khách đã đầy, vì vậy nhiều người phải đứng suốt hành trình.",
+
+     "use": "Danh từ chỉ hành khách; hay đi với a passenger train. Dùng trong văn viết về giao thông.",
+
+     "err": "Đừng nhầm passenger với pedestrian: passenger là hành khách trên phương tiện, pedestrian là người đi bộ. Nói a passenger train, không nói a passenger car khi chỉ tàu chở khách."
     },
     {
      "w": "timetable",
@@ -3185,7 +3933,11 @@ const CONTENT = {
      "vi": "giá vé, tiền vé",
      "col": "a train fare",
      "ex": "The train fare for students is lower during term time in this country.",
-     "exv": "Giá vé tàu dành cho sinh viên thấp hơn trong thời gian học kỳ ở quốc gia này."
+     "exv": "Giá vé tàu dành cho sinh viên thấp hơn trong thời gian học kỳ ở quốc gia này.",
+
+     "use": "Danh từ chỉ giá vé, tiền vé; hay đi với a train fare. Dùng trong văn viết về giao thông.",
+
+     "err": "Đừng nhầm fare với fee: fare là giá vé đi lại, fee là phí dịch vụ nói chung. Nói a train fare, không nói a train fee. Đừng nhầm với fair — fare là giá vé, fair là công bằng."
     },
     {
      "w": "route",
@@ -3193,7 +3945,11 @@ const CONTENT = {
      "vi": "tuyến đường, lộ trình",
      "col": "a direct route",
      "ex": "Taking a direct route to the airport saves both time and money.",
-     "exv": "Đi theo tuyến đường trực tiếp đến sân bay giúp tiết kiệm cả thời gian và tiền bạc."
+     "exv": "Đi theo tuyến đường trực tiếp đến sân bay giúp tiết kiệm cả thời gian và tiền bạc.",
+
+     "use": "Danh từ chỉ tuyến đường; hay đi với a direct route. Dùng trong văn viết về giao thông và du lịch.",
+
+     "err": "Trong tiếng Anh-Anh, route đọc /ɹuːt/; dạng Mỹ đọc /ɹaʊt/ — track này dùng /ɹuːt/. Nói take a direct route, không nói go a direct route."
     },
     {
      "w": "runway",
@@ -3201,7 +3957,11 @@ const CONTENT = {
      "vi": "đường băng sân bay",
      "col": "an airport runway",
      "ex": "The airport runway was closed for two hours because of heavy snow.",
-     "exv": "Đường băng sân bay đã bị đóng trong hai giờ vì tuyết rơi dày."
+     "exv": "Đường băng sân bay đã bị đóng trong hai giờ vì tuyết rơi dày.",
+
+     "use": "Danh từ chỉ đường băng sân bay; hay đi với an airport runway. Dùng trong văn viết về hàng không.",
+
+     "err": "Đừng nhầm runway với road: runway là đường băng cho máy bay, road là đường cho xe. Viết liền runway, một từ. Nói an airport runway, không nói a plane runway."
     },
     {
      "w": "harbour",
@@ -3209,7 +3969,11 @@ const CONTENT = {
      "vi": "bến cảng, cảng biển",
      "col": "a fishing harbour",
      "ex": "Small boats return to the fishing harbour early in the morning with their catch.",
-     "exv": "Các thuyền nhỏ trở về bến cảng cá vào sáng sớm với mẻ cá của mình."
+     "exv": "Các thuyền nhỏ trở về bến cảng cá vào sáng sớm với mẻ cá của mình.",
+
+     "use": "Danh từ chỉ bến cảng; hay đi với a fishing harbour. Dùng trong văn viết về giao thông và du lịch.",
+
+     "err": "Dạng Anh là harbour với ou, dạng Mỹ là harbor với o — track này dùng harbour. Đừng nhầm với port: harbour là bến cảng có nước lặng, port là cảng nói chung."
     },
     {
      "w": "vessel",
@@ -3217,7 +3981,11 @@ const CONTENT = {
      "vi": "tàu lớn, thuyền lớn",
      "col": "a cargo vessel",
      "ex": "A large cargo vessel can carry thousands of containers across the ocean.",
-     "exv": "Một tàu chở hàng lớn có thể chở hàng nghìn công ten nơ qua đại dương."
+     "exv": "Một tàu chở hàng lớn có thể chở hàng nghìn công ten nơ qua đại dương.",
+
+     "use": "Danh từ chỉ tàu lớn; hay đi với a cargo vessel. Dùng trong văn viết trang trọng về hàng hải.",
+
+     "err": "Vessel là từ trang trọng chỉ tàu lớn — đừng dùng cho thuyền nhỏ, thuyền nhỏ là boat. Nói a cargo vessel, không nói a cargo ship khi viết trang trọng."
     },
     {
      "w": "cargo",
@@ -3225,7 +3993,11 @@ const CONTENT = {
      "vi": "hàng hóa trên tàu hoặc máy bay",
      "col": "heavy cargo",
      "ex": "Heavy cargo is normally loaded onto ships rather than aeroplanes.",
-     "exv": "Hàng hóa nặng thường được chất lên tàu thay vì máy bay."
+     "exv": "Hàng hóa nặng thường được chất lên tàu thay vì máy bay.",
+
+     "use": "Danh từ không đếm được chỉ hàng hóa trên tàu hoặc máy bay; hay đi với heavy cargo. Dùng trong văn viết về logistics.",
+
+     "err": "Đừng thêm -s: cargo không đếm được khi nói chung. Đừng nhầm với freight — cargo là hàng trên tàu hoặc máy bay, freight là hàng vận chuyển nói chung."
     },
     {
      "w": "ferry",
@@ -3233,7 +4005,11 @@ const CONTENT = {
      "vi": "phà",
      "col": "take a ferry",
      "ex": "Many islanders take a ferry to the mainland for work and shopping.",
-     "exv": "Nhiều người dân trên đảo đi phà vào đất liền để làm việc và mua sắm."
+     "exv": "Nhiều người dân trên đảo đi phà vào đất liền để làm việc và mua sắm.",
+
+     "use": "Danh từ chỉ phà; hay đi với take a ferry. Dùng trong văn viết về giao thông.",
+
+     "err": "Đừng nhầm ferry với fairy: ferry là phà, fairy là nàng tiên. Nói take a ferry, không nói go by ferry boat — ferry đã đủ nghĩa."
     },
     {
      "w": "cyclist",
@@ -3241,7 +4017,11 @@ const CONTENT = {
      "vi": "người đi xe đạp",
      "col": "a keen cyclist",
      "ex": "A keen cyclist may ride more than one hundred kilometres at the weekend.",
-     "exv": "Một người đam mê xe đạp có thể đạp hơn một trăm ki lô mét vào cuối tuần."
+     "exv": "Một người đam mê xe đạp có thể đạp hơn một trăm ki lô mét vào cuối tuần.",
+
+     "use": "Danh từ chỉ người đi xe đạp; hay đi với a keen cyclist. Dùng trong văn viết về giao thông và thể thao.",
+
+     "err": "Đừng nhầm cyclist với cycle: cyclist là người đi xe đạp, cycle là động từ đạp xe hoặc danh từ chu kỳ. Nói a keen cyclist, không nói a good cycle khi chỉ người."
     },
     {
      "w": "terminal",
@@ -3249,7 +4029,11 @@ const CONTENT = {
      "vi": "nhà ga, bến cuối",
      "col": "an airport terminal",
      "ex": "The new airport terminal can serve millions of passengers every year.",
-     "exv": "Nhà ga sân bay mới có thể phục vụ hàng triệu hành khách mỗi năm."
+     "exv": "Nhà ga sân bay mới có thể phục vụ hàng triệu hành khách mỗi năm.",
+
+     "use": "Danh từ chỉ nhà ga, bến cuối; hay đi với an airport terminal. Dùng trong văn viết về giao thông.",
+
+     "err": "Đừng nhầm terminal với station: terminal là nhà ga lớn, thường là điểm cuối, station là ga nói chung. Nói an airport terminal, không nói an airport station."
     },
     {
      "w": "toll",
@@ -3257,7 +4041,11 @@ const CONTENT = {
      "vi": "phí cầu đường",
      "col": "pay a toll",
      "ex": "Drivers pay a toll to use the bridge, and the money is spent on repairs.",
-     "exv": "Tài xế trả phí cầu đường để sử dụng cầu, và số tiền này được dùng cho việc sửa chữa."
+     "exv": "Tài xế trả phí cầu đường để sử dụng cầu, và số tiền này được dùng cho việc sửa chữa.",
+
+     "use": "Danh từ chỉ phí cầu đường; hay đi với pay a toll. Dùng trong văn viết về giao thông.",
+
+     "err": "Đừng nhầm toll với tax: toll là phí dùng cầu đường, tax là thuế. Nói pay a toll, không nói pay tolls khi chỉ một lần trả phí."
     }
    ]
   },
@@ -3272,7 +4060,11 @@ const CONTENT = {
      "vi": "phát sóng, chương trình phát sóng",
      "col": "a live broadcast",
      "ex": "A live broadcast of the match was watched by millions of people at home.",
-     "exv": "Buổi phát sóng trực tiếp trận đấu đã được hàng triệu người xem tại nhà."
+     "exv": "Buổi phát sóng trực tiếp trận đấu đã được hàng triệu người xem tại nhà.",
+
+     "use": "Danh từ và động từ chỉ phát sóng; hay đi với a live broadcast. Dùng trong văn viết về truyền thông.",
+
+     "err": "Quá khứ của broadcast vẫn là broadcast, không thêm -ed. Đừng viết broadcasted trong văn viết trang trọng. Nói a live broadcast, không nói a living broadcast."
     },
     {
      "w": "headline",
@@ -3280,7 +4072,11 @@ const CONTENT = {
      "vi": "tiêu đề lớn trên báo",
      "col": "a newspaper headline",
      "ex": "A newspaper headline should be short, clear and attractive to readers.",
-     "exv": "Một tiêu đề lớn trên báo nên ngắn gọn, rõ ràng và thu hút người đọc."
+     "exv": "Một tiêu đề lớn trên báo nên ngắn gọn, rõ ràng và thu hút người đọc.",
+
+     "use": "Danh từ chỉ tiêu đề lớn trên báo; hay đi với a newspaper headline. Dùng trong văn viết về truyền thông.",
+
+     "err": "Viết liền headline (một từ), không viết head line hai từ. Đừng nhầm với title — headline là tiêu đề báo, title là tên sách, bài hát hoặc phim."
     },
     {
      "w": "journalism",
@@ -3288,7 +4084,11 @@ const CONTENT = {
      "vi": "nghề báo, báo chí",
      "col": "quality journalism",
      "ex": "Quality journalism plays an important role in informing the public about social issues.",
-     "exv": "Báo chí chất lượng đóng vai trò quan trọng trong việc cung cấp thông tin cho công chúng về các vấn đề xã hội."
+     "exv": "Báo chí chất lượng đóng vai trò quan trọng trong việc cung cấp thông tin cho công chúng về các vấn đề xã hội.",
+
+     "use": "Danh từ không đếm được chỉ nghề báo; hay đi với quality journalism. Dùng trong văn viết về truyền thông.",
+
+     "err": "Đừng thêm -s: journalism không đếm được. Đừng nhầm với journalist — journalism là nghề báo, journalist là nhà báo. Nói quality journalism, không nói good journalism khi chỉ báo chí chất lượng."
     },
     {
      "w": "reporter",
@@ -3296,7 +4096,11 @@ const CONTENT = {
      "vi": "phóng viên",
      "col": "a television reporter",
      "ex": "A television reporter interviewed residents about the new housing project.",
-     "exv": "Một phóng viên truyền hình đã phỏng vấn người dân về dự án nhà ở mới."
+     "exv": "Một phóng viên truyền hình đã phỏng vấn người dân về dự án nhà ở mới.",
+
+     "use": "Danh từ chỉ phóng viên; hay đi với a television reporter. Dùng trong văn viết về truyền thông.",
+
+     "err": "Đừng nhầm reporter với journalist: reporter là phóng viên đưa tin trực tiếp, journalist là nhà báo nói chung. Nói a television reporter, không nói a TV reporter khi viết trang trọng."
     },
     {
      "w": "commercial",
@@ -3304,7 +4108,11 @@ const CONTENT = {
      "vi": "quảng cáo trên truyền hình hoặc đài phát thanh",
      "col": "a television commercial",
      "ex": "A thirty-second television commercial can cost a company a great deal of money.",
-     "exv": "Một quảng cáo truyền hình dài ba mươi giây có thể khiến một công ty tốn rất nhiều tiền."
+     "exv": "Một quảng cáo truyền hình dài ba mươi giây có thể khiến một công ty tốn rất nhiều tiền.",
+
+     "use": "Danh từ chỉ quảng cáo trên truyền hình hoặc đài; hay đi với a television commercial. Commercial còn là tính từ chỉ thương mại.",
+
+     "err": "Đừng nhầm commercial với advertisement: commercial là quảng cáo trên truyền hình hoặc đài, advertisement là mẫu quảng cáo nói chung. Nói a thirty-second commercial, không nói a thirty-second advertisement khi chỉ quảng cáo TV."
     },
     {
      "w": "billboard",
@@ -3312,7 +4120,11 @@ const CONTENT = {
      "vi": "bảng quảng cáo lớn ngoài trời",
      "col": "a large billboard",
      "ex": "A large billboard near the motorway is seen by thousands of drivers each day.",
-     "exv": "Một bảng quảng cáo lớn gần đường cao tốc được hàng nghìn tài xế nhìn thấy mỗi ngày."
+     "exv": "Một bảng quảng cáo lớn gần đường cao tốc được hàng nghìn tài xế nhìn thấy mỗi ngày.",
+
+     "use": "Danh từ chỉ bảng quảng cáo lớn ngoài trời; hay đi với a large billboard. Dùng trong văn viết về quảng cáo.",
+
+     "err": "Viết liền billboard (một từ), không viết bill board hai từ. Đừng nhầm với poster — billboard là bảng quảng cáo lớn ngoài trời, poster là áp phích nhỏ hơn."
     },
     {
      "w": "slogan",
@@ -3320,7 +4132,11 @@ const CONTENT = {
      "vi": "khẩu hiệu quảng cáo",
      "col": "a catchy slogan",
      "ex": "A catchy slogan helps customers remember a product long after seeing the advert.",
-     "exv": "Một khẩu hiệu quảng cáo dễ nhớ giúp khách hàng nhớ đến sản phẩm rất lâu sau khi xem quảng cáo."
+     "exv": "Một khẩu hiệu quảng cáo dễ nhớ giúp khách hàng nhớ đến sản phẩm rất lâu sau khi xem quảng cáo.",
+
+     "use": "Danh từ chỉ khẩu hiệu quảng cáo; hay đi với a catchy slogan. Dùng trong văn viết về quảng cáo.",
+
+     "err": "Đừng nhầm slogan với motto: slogan là khẩu hiệu quảng cáo ngắn gọn, motto là phương châm sống của một người hay tổ chức. Nói a catchy slogan, không nói a nice slogan khi chỉ khẩu hiệu dễ nhớ."
     },
     {
      "w": "campaign",
@@ -3328,7 +4144,11 @@ const CONTENT = {
      "vi": "chiến dịch",
      "col": "an advertising campaign",
      "ex": "An advertising campaign on social networks can reach young customers very quickly.",
-     "exv": "Một chiến dịch quảng cáo trên mạng xã hội có thể tiếp cận khách hàng trẻ rất nhanh."
+     "exv": "Một chiến dịch quảng cáo trên mạng xã hội có thể tiếp cận khách hàng trẻ rất nhanh.",
+
+     "use": "Danh từ chỉ chiến dịch; hay đi với an advertising campaign. Động từ campaign nghĩa là vận động tranh cử hoặc quảng cáo.",
+
+     "err": "Đừng nhầm campaign với camping: campaign là chiến dịch, camping là cắm trại. Nói an advertising campaign, không nói an advertisement campaign."
     },
     {
      "w": "viewer",
@@ -3336,7 +4156,11 @@ const CONTENT = {
      "vi": "người xem truyền hình",
      "col": "television viewers",
      "ex": "Television viewers now expect programmes to be available at any time of day.",
-     "exv": "Người xem truyền hình ngày nay mong đợi các chương trình có sẵn vào bất kỳ thời điểm nào trong ngày."
+     "exv": "Người xem truyền hình ngày nay mong đợi các chương trình có sẵn vào bất kỳ thời điểm nào trong ngày.",
+
+     "use": "Danh từ chỉ người xem truyền hình; hay đi với television viewers, thường dùng số nhiều. Dùng trong văn viết về truyền thông.",
+
+     "err": "Đừng nhầm viewer với audience: viewer là người xem truyền hình, audience là khán giả nói chung gồm cả nghe đài và xem biểu diễn. Nói television viewers, không nói television audiences khi chỉ người xem TV."
     },
     {
      "w": "publisher",
@@ -3353,7 +4177,11 @@ const CONTENT = {
      "vi": "việc đưa tin, phạm vi đưa tin",
      "col": "news coverage",
      "ex": "News coverage of the election dominated television schedules for several weeks.",
-     "exv": "Việc đưa tin về cuộc bầu cử đã chiếm phần lớn thời lượng truyền hình trong vài tuần."
+     "exv": "Việc đưa tin về cuộc bầu cử đã chiếm phần lớn thời lượng truyền hình trong vài tuần.",
+
+     "use": "Danh từ không đếm được chỉ việc đưa tin; hay đi với news coverage. Dùng trong văn viết về truyền thông.",
+
+     "err": "Đừng thêm -s: coverage không đếm được. Đừng nhầm với cover — cover là bìa hoặc động từ che phủ, coverage là việc đưa tin. Nói news coverage, không nói news cover."
     },
     {
      "w": "documentary",
@@ -3370,7 +4198,11 @@ const CONTENT = {
      "vi": "chương trình âm thanh trực tuyến",
      "col": "a weekly podcast",
      "ex": "Listening to a weekly podcast is a convenient way to practise a foreign language.",
-     "exv": "Nghe một chương trình âm thanh trực tuyến hằng tuần là một cách thuận tiện để luyện tập ngoại ngữ."
+     "exv": "Nghe một chương trình âm thanh trực tuyến hằng tuần là một cách thuận tiện để luyện tập ngoại ngữ.",
+
+     "use": "Danh từ chỉ chương trình âm thanh trực tuyến; hay đi với a weekly podcast. Động từ podcast nghĩa là nghe hoặc làm podcast.",
+
+     "err": "Viết liền podcast (một từ), không viết pod cast hai từ. Đừng nhầm với broadcast — podcast là chương trình nghe theo yêu cầu, broadcast là phát sóng trực tiếp."
     },
     {
      "w": "subscription",
@@ -3378,7 +4210,11 @@ const CONTENT = {
      "vi": "sự đăng ký thuê bao, phí thuê bao",
      "col": "a monthly subscription",
      "ex": "Many young people pay a monthly subscription to watch films online.",
-     "exv": "Nhiều người trẻ trả phí thuê bao hằng tháng để xem phim trực tuyến."
+     "exv": "Nhiều người trẻ trả phí thuê bao hằng tháng để xem phim trực tuyến.",
+
+     "use": "Danh từ chỉ sự đăng ký thuê bao; hay đi với a monthly subscription. Dùng trong văn viết về truyền thông và dịch vụ.",
+
+     "err": "Đừng nhầm subscription với subscribe: subscription là danh từ, subscribe là động từ. Nói pay a subscription, không nói pay a subscribe."
     },
     {
      "w": "celebrity",
@@ -3386,7 +4222,11 @@ const CONTENT = {
      "vi": "người nổi tiếng",
      "col": "a famous celebrity",
      "ex": "When a famous celebrity supports a product, sales may rise for a short period.",
-     "exv": "Khi một người nổi tiếng quảng bá một sản phẩm, doanh số có thể tăng trong một thời gian ngắn."
+     "exv": "Khi một người nổi tiếng quảng bá một sản phẩm, doanh số có thể tăng trong một thời gian ngắn.",
+
+     "use": "Danh từ chỉ người nổi tiếng; hay đi với a famous celebrity. Dùng trong văn viết về truyền thông và xã hội.",
+
+     "err": "Đừng nhầm celebrity với star: celebrity là người nổi tiếng nhờ truyền thông, star là ngôi sao có tài năng nổi bật. Đừng viết celibrity thiếu e — đúng là ce-le-bri-ty."
     },
     {
      "w": "announcement",
@@ -3403,7 +4243,11 @@ const CONTENT = {
      "vi": "biên tập viên",
      "col": "a newspaper editor",
      "ex": "A newspaper editor decides which stories will appear on the front page.",
-     "exv": "Một biên tập viên báo quyết định những tin tức nào sẽ xuất hiện trên trang nhất."
+     "exv": "Một biên tập viên báo quyết định những tin tức nào sẽ xuất hiện trên trang nhất.",
+
+     "use": "Danh từ chỉ biên tập viên; hay đi với a newspaper editor. Dùng trong văn viết về truyền thông và xuất bản.",
+
+     "err": "Đừng nhầm editor với author: editor là biên tập viên sửa bài, author là tác giả viết bài. Nói a newspaper editor, không nói a newspaper author."
     },
     {
      "w": "channel",
@@ -3411,7 +4255,11 @@ const CONTENT = {
      "vi": "kênh truyền hình",
      "col": "a news channel",
      "ex": "A twenty-four-hour news channel reports important events as they happen.",
-     "exv": "Một kênh tin tức hai mươi bốn giờ đưa tin về các sự kiện quan trọng ngay khi chúng xảy ra."
+     "exv": "Một kênh tin tức hai mươi bốn giờ đưa tin về các sự kiện quan trọng ngay khi chúng xảy ra.",
+
+     "use": "Danh từ chỉ kênh truyền hình; hay đi với a news channel. Dùng trong văn viết về truyền thông.",
+
+     "err": "Đừng nhầm channel với programme: channel là kênh, programme là chương trình trên kênh đó. Nói a news channel, không nói a news programme khi chỉ kênh tin tức."
     },
     {
      "w": "interview",
@@ -3419,7 +4267,11 @@ const CONTENT = {
      "vi": "cuộc phỏng vấn",
      "col": "a radio interview",
      "ex": "In a radio interview, the writer explained why she chose such a difficult topic.",
-     "exv": "Trong một cuộc phỏng vấn trên đài phát thanh, nhà văn đã giải thích vì sao bà chọn một chủ đề khó như vậy."
+     "exv": "Trong một cuộc phỏng vấn trên đài phát thanh, nhà văn đã giải thích vì sao bà chọn một chủ đề khó như vậy.",
+
+     "use": "Danh từ chỉ cuộc phỏng vấn; hay đi với a radio interview. Động từ interview nghĩa là phỏng vấn.",
+
+     "err": "Đừng nhầm interview với meeting: interview là phỏng vấn có câu hỏi, meeting là cuộc họp. Nói give an interview, không nói make an interview."
     },
     {
      "w": "livestream",
@@ -3427,7 +4279,11 @@ const CONTENT = {
      "vi": "phát trực tiếp trên mạng",
      "col": "watch a livestream",
      "ex": "Students who cannot attend the event can watch a livestream on their phones.",
-     "exv": "Học sinh không thể tham dự sự kiện có thể xem buổi phát trực tiếp trên điện thoại của mình."
+     "exv": "Học sinh không thể tham dự sự kiện có thể xem buổi phát trực tiếp trên điện thoại của mình.",
+
+     "use": "Danh từ và động từ chỉ phát trực tiếp trên mạng; hay đi với watch a livestream. Dùng khi nói về truyền thông trực tuyến.",
+
+     "err": "Viết liền livestream (một từ), không viết live stream hai từ khi làm danh từ. Nói watch a livestream, không nói see a livestream."
     }
    ]
   },
@@ -3442,7 +4298,11 @@ const CONTENT = {
      "vi": "chất dinh dưỡng",
      "col": "an essential nutrient",
      "ex": "Iron is an essential nutrient that helps the body produce healthy blood.",
-     "exv": "Sắt là một chất dinh dưỡng thiết yếu giúp cơ thể tạo ra máu khỏe mạnh."
+     "exv": "Sắt là một chất dinh dưỡng thiết yếu giúp cơ thể tạo ra máu khỏe mạnh.",
+
+     "use": "Danh từ chỉ chất dinh dưỡng; hay đi với an essential nutrient. Dùng trong văn viết về sức khỏe và thực phẩm.",
+
+     "err": "Đừng nhầm nutrient với nutrition: nutrient là một chất dinh dưỡng cụ thể, nutrition là dinh dưỡng nói chung. Nói an essential nutrient, không nói an essential nutrition."
     },
     {
      "w": "calorie",
@@ -3450,7 +4310,11 @@ const CONTENT = {
      "vi": "ca lo, đơn vị năng lượng trong thực phẩm",
      "col": "count calories",
      "ex": "People who want to lose weight often count calories at every meal.",
-     "exv": "Những người muốn giảm cân thường đếm lượng ca lo trong mỗi bữa ăn."
+     "exv": "Những người muốn giảm cân thường đếm lượng ca lo trong mỗi bữa ăn.",
+
+     "use": "Danh từ chỉ ca lo, đơn vị năng lượng trong thực phẩm; hay đi với count calories. Dùng trong văn viết về sức khỏe.",
+
+     "err": "Thường dùng số nhiều calories khi nói về ăn uống: count calories, không nói count calorie. Đừng viết calory — đúng là ca-lo-rie."
     },
     {
      "w": "protein",
@@ -3458,7 +4322,11 @@ const CONTENT = {
      "vi": "chất đạm",
      "col": "a source of protein",
      "ex": "Eggs are an affordable source of protein for many families.",
-     "exv": "Trứng là một nguồn chất đạm có giá phải chăng đối với nhiều gia đình."
+     "exv": "Trứng là một nguồn chất đạm có giá phải chăng đối với nhiều gia đình.",
+
+     "use": "Danh từ chỉ chất đạm; hay đi với a source of protein. Dùng trong văn viết về dinh dưỡng.",
+
+     "err": "Protein không đếm được khi nói chung: a source of protein, không nói a protein hay proteins. Đừng đọc âm e đầu thành /e/ ngắn — đọc /ˈpɹəʊtiːn/."
     },
     {
      "w": "vitamin",
@@ -3466,7 +4334,11 @@ const CONTENT = {
      "vi": "vi ta min",
      "col": "vitamin deficiency",
      "ex": "A vitamin deficiency can cause tiredness and a weak ability to fight illness.",
-     "exv": "Thiếu vi ta min có thể gây mệt mỏi và làm suy giảm khả năng chống lại bệnh tật."
+     "exv": "Thiếu vi ta min có thể gây mệt mỏi và làm suy giảm khả năng chống lại bệnh tật.",
+
+     "use": "Danh từ chỉ vi ta min; hay đi với vitamin deficiency. Dùng trong văn viết về dinh dưỡng.",
+
+     "err": "Đừng nhầm vitamin với mineral: vitamin là vi ta min, mineral là khoáng chất. Nói vitamin deficiency, không nói lack of vitamin khi viết trang trọng."
     },
     {
      "w": "mineral",
@@ -3474,7 +4346,11 @@ const CONTENT = {
      "vi": "khoáng chất",
      "col": "an important mineral",
      "ex": "Calcium is an important mineral for building strong bones in childhood.",
-     "exv": "Canxi là một khoáng chất quan trọng để xây dựng hệ xương chắc khỏe trong thời thơ ấu."
+     "exv": "Canxi là một khoáng chất quan trọng để xây dựng hệ xương chắc khỏe trong thời thơ ấu.",
+
+     "use": "Danh từ chỉ khoáng chất; hay đi với an important mineral. Dùng trong văn viết về dinh dưỡng và địa chất.",
+
+     "err": "Đừng nhầm mineral với vitamin: mineral là khoáng chất như canxi, vitamin là vi ta min. Nói an important mineral, không nói a mineral important — tính từ đứng trước danh từ."
     },
     {
      "w": "fibre",
@@ -3482,7 +4358,11 @@ const CONTENT = {
      "vi": "chất xơ",
      "col": "dietary fibre",
      "ex": "Dietary fibre from vegetables helps the digestive system work properly.",
-     "exv": "Chất xơ trong rau củ giúp hệ tiêu hóa hoạt động đúng cách."
+     "exv": "Chất xơ trong rau củ giúp hệ tiêu hóa hoạt động đúng cách.",
+
+     "use": "Danh từ không đếm được chỉ chất xơ; hay đi với dietary fibre. Dùng trong văn viết về dinh dưỡng.",
+
+     "err": "Dạng Anh là fibre, dạng Mỹ là fiber — track này dùng fibre. Đừng thêm -s: fibre không đếm được khi nói chung. Nói dietary fibre, không nói food fibre."
     },
     {
      "w": "ingredient",
@@ -3490,7 +4370,11 @@ const CONTENT = {
      "vi": "nguyên liệu, thành phần món ăn",
      "col": "a key ingredient",
      "ex": "Fresh herbs are a key ingredient in many dishes from the south of the country.",
-     "exv": "Các loại thảo mộc tươi là một nguyên liệu chính trong nhiều món ăn của miền nam đất nước."
+     "exv": "Các loại thảo mộc tươi là một nguyên liệu chính trong nhiều món ăn của miền nam đất nước.",
+
+     "use": "Danh từ chỉ nguyên liệu, thành phần món ăn; hay đi với a key ingredient. Dùng trong văn viết về ẩm thực.",
+
+     "err": "Đừng nhầm ingredient với recipe: ingredient là nguyên liệu, recipe là công thức nấu ăn. Nói a key ingredient, không nói a main ingredient khi chỉ thành phần quan trọng nhất."
     },
     {
      "w": "recipe",
@@ -3498,7 +4382,11 @@ const CONTENT = {
      "vi": "công thức nấu ăn",
      "col": "follow a recipe",
      "ex": "Beginners should follow a recipe carefully the first time they cook a dish.",
-     "exv": "Người mới bắt đầu nên làm theo công thức nấu ăn cẩn thận trong lần đầu tiên nấu một món ăn."
+     "exv": "Người mới bắt đầu nên làm theo công thức nấu ăn cẩn thận trong lần đầu tiên nấu một món ăn.",
+
+     "use": "Danh từ chỉ công thức nấu ăn; hay đi với follow a recipe. Dùng trong văn viết về ẩm thực.",
+
+     "err": "Đừng đọc recipe thành re-cip — đọc /ˈɹesɪpi/. Nói follow a recipe, không nói follow a receipt — receipt là hóa đơn, recipe là công thức nấu ăn."
     },
     {
      "w": "appetite",
@@ -3506,7 +4394,11 @@ const CONTENT = {
      "vi": "sự thèm ăn, khẩu vị",
      "col": "a healthy appetite",
      "ex": "Regular exercise usually gives children a healthy appetite at mealtimes.",
-     "exv": "Tập thể dục đều đặn thường giúp trẻ em có khẩu vị tốt vào giờ ăn."
+     "exv": "Tập thể dục đều đặn thường giúp trẻ em có khẩu vị tốt vào giờ ăn.",
+
+     "use": "Danh từ chỉ sự thèm ăn; hay đi với a healthy appetite, have an appetite. Dùng trong văn viết về sức khỏe.",
+
+     "err": "Nói have a healthy appetite, không nói have healthy appetite — luôn có a. Đừng nhầm với hungry: appetite là cảm giác thèm ăn, hungry là đói."
     },
     {
      "w": "digestion",
@@ -3514,7 +4406,11 @@ const CONTENT = {
      "vi": "sự tiêu hóa",
      "col": "aid digestion",
      "ex": "Drinking water during meals can aid digestion for many people.",
-     "exv": "Uống nước trong bữa ăn có thể hỗ trợ tiêu hóa đối với nhiều người."
+     "exv": "Uống nước trong bữa ăn có thể hỗ trợ tiêu hóa đối với nhiều người.",
+
+     "use": "Danh từ không đếm được chỉ sự tiêu hóa; hay đi với aid digestion. Dùng trong văn viết về sức khỏe.",
+
+     "err": "Đừng thêm -s: digestion không đếm được. Động từ là digest, đừng viết digestion thành động từ. Nói aid digestion, không nói help the digestion."
     },
     {
      "w": "vegetarian",
@@ -3522,7 +4418,11 @@ const CONTENT = {
      "vi": "người ăn chay, thuộc về ăn chay",
      "col": "a vegetarian diet",
      "ex": "A vegetarian diet can be healthy if it includes a wide variety of foods.",
-     "exv": "Một chế độ ăn chay có thể lành mạnh nếu nó bao gồm nhiều loại thực phẩm đa dạng."
+     "exv": "Một chế độ ăn chay có thể lành mạnh nếu nó bao gồm nhiều loại thực phẩm đa dạng.",
+
+     "use": "Danh từ chỉ người ăn chay, tính từ chỉ thuộc về ăn chay; hay đi với a vegetarian diet. Dùng trong văn viết về thực phẩm.",
+
+     "err": "Đừng nhầm vegetarian với vegan: vegetarian không ăn thịt nhưng ăn trứng, sữa; vegan không ăn mọi sản phẩm động vật. Nói a vegetarian diet, không nói a vegetable diet."
     },
     {
      "w": "organic",
@@ -3530,7 +4430,11 @@ const CONTENT = {
      "vi": "hữu cơ",
      "col": "organic vegetables",
      "ex": "Organic vegetables are grown without artificial chemicals, so they often cost more.",
-     "exv": "Rau hữu cơ được trồng mà không dùng hóa chất nhân tạo, vì vậy chúng thường có giá cao hơn."
+     "exv": "Rau hữu cơ được trồng mà không dùng hóa chất nhân tạo, vì vậy chúng thường có giá cao hơn.",
+
+     "use": "Tính từ chỉ hữu cơ; hay đi trước vegetables, food, farming. Dùng trong văn viết về thực phẩm và nông nghiệp.",
+
+     "err": "Đừng nhầm organic với natural: organic là hữu cơ, trồng không hóa chất; natural là tự nhiên nói chung. Nói organic vegetables, không nói organical vegetables — không có từ organical."
     },
     {
      "w": "portion",
@@ -3538,7 +4442,11 @@ const CONTENT = {
      "vi": "khẩu phần, phần ăn",
      "col": "a large portion",
      "ex": "Eating a large portion late at night may lead to poor sleep.",
-     "exv": "Ăn một khẩu phần lớn vào đêm khuya có thể dẫn đến giấc ngủ kém."
+     "exv": "Ăn một khẩu phần lớn vào đêm khuya có thể dẫn đến giấc ngủ kém.",
+
+     "use": "Danh từ chỉ khẩu phần, phần ăn; hay đi với a large portion. Dùng trong văn viết về ẩm thực và sức khỏe.",
+
+     "err": "Đừng nhầm portion với part: portion là khẩu phần ăn, part là phần nói chung. Nói a large portion, không nói a big portion khi chỉ khẩu phần lớn."
     },
     {
      "w": "beverage",
@@ -3546,7 +4454,11 @@ const CONTENT = {
      "vi": "đồ uống",
      "col": "a sugary beverage",
      "ex": "A sugary beverage provides energy but very few useful nutrients.",
-     "exv": "Một loại đồ uống có đường cung cấp năng lượng nhưng rất ít chất dinh dưỡng có ích."
+     "exv": "Một loại đồ uống có đường cung cấp năng lượng nhưng rất ít chất dinh dưỡng có ích.",
+
+     "use": "Danh từ chỉ đồ uống; hay đi với a sugary beverage. Dùng trong văn viết trang trọng, thay cho drink.",
+
+     "err": "Beverage là từ trang trọng chỉ đồ uống — trong văn nói hằng ngày dùng drink. Đừng viết bevarage thiếu e — đúng là be-ve-rage. Nói a sugary beverage, không nói a sweet beverage."
     },
     {
      "w": "snack",
@@ -3554,7 +4466,11 @@ const CONTENT = {
      "vi": "món ăn nhẹ, đồ ăn vặt",
      "col": "a healthy snack",
      "ex": "Fruit is a healthy snack that children can take to school easily.",
-     "exv": "Trái cây là một món ăn nhẹ lành mạnh mà trẻ em có thể dễ dàng mang đến trường."
+     "exv": "Trái cây là một món ăn nhẹ lành mạnh mà trẻ em có thể dễ dàng mang đến trường.",
+
+     "use": "Danh từ chỉ món ăn nhẹ; hay đi với a healthy snack. Dùng trong văn viết về thực phẩm.",
+
+     "err": "Đừng nhầm snack với meal: snack là món ăn nhẹ giữa bữa, meal là bữa ăn chính. Nói have a healthy snack, không nói eat a snack meal."
     },
     {
      "w": "cuisine",
@@ -3562,7 +4478,11 @@ const CONTENT = {
      "vi": "ẩm thực, phong cách nấu nướng",
      "col": "local cuisine",
      "ex": "Trying local cuisine is one of the most enjoyable parts of travelling abroad.",
-     "exv": "Thưởng thức ẩm thực địa phương là một trong những phần thú vị nhất khi đi du lịch nước ngoài."
+     "exv": "Thưởng thức ẩm thực địa phương là một trong những phần thú vị nhất khi đi du lịch nước ngoài.",
+
+     "use": "Danh từ không đếm được chỉ ẩm thực; hay đi với local cuisine. Dùng trong văn viết về du lịch và văn hóa.",
+
+     "err": "Đừng thêm -s: cuisine không đếm được khi nói chung. Đọc /kwɪˈziːn/, đừng đọc thành kui-sin. Nói local cuisine, không nói local food khi viết trang trọng về ẩm thực."
     },
     {
      "w": "flavour",
@@ -3570,7 +4490,11 @@ const CONTENT = {
      "vi": "hương vị",
      "col": "a strong flavour",
      "ex": "The soup has a strong flavour because the cook added several spices.",
-     "exv": "Món súp có hương vị đậm vì đầu bếp đã thêm nhiều loại gia vị."
+     "exv": "Món súp có hương vị đậm vì đầu bếp đã thêm nhiều loại gia vị.",
+
+     "use": "Danh từ chỉ hương vị; hay đi với a strong flavour. Dùng trong văn viết về ẩm thực.",
+
+     "err": "Dạng Anh là flavour với ou, dạng Mỹ là flavor với o — track này dùng flavour. Đừng nhầm với taste: flavour là hương vị gồm mùi và vị, taste chỉ vị giác."
     },
     {
      "w": "preservative",
@@ -3578,7 +4502,11 @@ const CONTENT = {
      "vi": "chất bảo quản thực phẩm",
      "col": "an artificial preservative",
      "ex": "Some consumers avoid foods that contain an artificial preservative.",
-     "exv": "Một số người tiêu dùng tránh các thực phẩm có chứa chất bảo quản nhân tạo."
+     "exv": "Một số người tiêu dùng tránh các thực phẩm có chứa chất bảo quản nhân tạo.",
+
+     "use": "Danh từ chỉ chất bảo quản thực phẩm; hay đi với an artificial preservative. Dùng trong văn viết về thực phẩm.",
+
+     "err": "Đừng nhầm preservative với preserve: preservative là danh từ chỉ chất bảo quản, preserve là động từ bảo quản. Nói an artificial preservative, không nói a chemical preserve."
     },
     {
      "w": "allergy",
@@ -3586,7 +4514,11 @@ const CONTENT = {
      "vi": "dị ứng",
      "col": "a food allergy",
      "ex": "A food allergy can be dangerous, so restaurants must label dishes clearly.",
-     "exv": "Dị ứng thực phẩm có thể nguy hiểm, vì vậy các nhà hàng phải ghi nhãn món ăn rõ ràng."
+     "exv": "Dị ứng thực phẩm có thể nguy hiểm, vì vậy các nhà hàng phải ghi nhãn món ăn rõ ràng.",
+
+     "use": "Danh từ chỉ dị ứng; hay đi với a food allergy, have an allergy to. Dùng trong văn viết về sức khỏe.",
+
+     "err": "Luôn có to sau allergy: have an allergy to peanuts, không nói have an allergy of peanuts. Tính từ là allergic, đừng viết allergy thành tính từ."
     },
     {
      "w": "carbohydrate",
@@ -3594,7 +4526,11 @@ const CONTENT = {
      "vi": "chất bột đường",
      "col": "a rich source of carbohydrate",
      "ex": "Rice is a rich source of carbohydrate in the daily meals of many Asian families.",
-     "exv": "Gạo là một nguồn chất bột đường dồi dào trong bữa ăn hằng ngày của nhiều gia đình châu Á."
+     "exv": "Gạo là một nguồn chất bột đường dồi dào trong bữa ăn hằng ngày của nhiều gia đình châu Á.",
+
+     "use": "Danh từ chỉ chất bột đường; hay đi với a rich source of carbohydrate. Dùng trong văn viết về dinh dưỡng.",
+
+     "err": "Trong văn viết về dinh dưỡng, carbohydrate thường dùng số nhiều carbohydrates: foods rich in carbohydrates. Đừng nhầm với calorie — carbohydrate là chất bột đường, calorie là đơn vị năng lượng."
     }
    ]
   },
@@ -3609,7 +4545,11 @@ const CONTENT = {
      "vi": "hành vi",
      "col": "human behaviour",
      "ex": "Psychologists study human behaviour in order to understand how people think and feel.",
-     "exv": "Các nhà tâm lý học nghiên cứu hành vi con người để hiểu cách con người suy nghĩ và cảm nhận."
+     "exv": "Các nhà tâm lý học nghiên cứu hành vi con người để hiểu cách con người suy nghĩ và cảm nhận.",
+
+     "use": "Danh từ không đếm được chỉ hành vi; hay đi với human behaviour. Dùng trong văn viết về tâm lý và xã hội.",
+
+     "err": "Dạng Anh là behaviour với ou, dạng Mỹ là behavior với o — track này dùng behaviour. Đừng thêm -s: behaviour không đếm được khi nói chung."
     },
     {
      "w": "emotion",
@@ -3617,7 +4557,11 @@ const CONTENT = {
      "vi": "cảm xúc",
      "col": "a strong emotion",
      "ex": "Music can create a strong emotion even when there are no words at all.",
-     "exv": "Âm nhạc có thể tạo ra một cảm xúc mạnh ngay cả khi không có lời nào cả."
+     "exv": "Âm nhạc có thể tạo ra một cảm xúc mạnh ngay cả khi không có lời nào cả.",
+
+     "use": "Danh từ chỉ cảm xúc; hay đi với a strong emotion. Dùng trong văn viết về tâm lý.",
+
+     "err": "Đừng nhầm emotion với feeling: emotion là cảm xúc mạnh như giận, sợ; feeling là cảm giác nói chung. Nói a strong emotion, không nói a strong feeling khi chỉ cảm xúc mạnh."
     },
     {
      "w": "perception",
@@ -3625,7 +4569,11 @@ const CONTENT = {
      "vi": "sự nhận thức, cách nhìn nhận",
      "col": "public perception",
      "ex": "Public perception of a company can change quickly after a serious mistake.",
-     "exv": "Cách nhìn nhận của công chúng về một công ty có thể thay đổi nhanh chóng sau một sai lầm nghiêm trọng."
+     "exv": "Cách nhìn nhận của công chúng về một công ty có thể thay đổi nhanh chóng sau một sai lầm nghiêm trọng.",
+
+     "use": "Danh từ chỉ sự nhận thức, cách nhìn nhận; hay đi với public perception. Dùng trong văn viết học thuật.",
+
+     "err": "Luôn có of sau perception: public perception of a company, không nói public perception about a company. Đừng nhầm với perspective — perception là cách nhìn nhận, perspective là góc nhìn."
     },
     {
      "w": "anxiety",
@@ -3633,7 +4581,11 @@ const CONTENT = {
      "vi": "sự lo âu",
      "col": "suffer from anxiety",
      "ex": "Many students suffer from anxiety before important examinations each year.",
-     "exv": "Nhiều học sinh bị lo âu trước các kỳ thi quan trọng mỗi năm."
+     "exv": "Nhiều học sinh bị lo âu trước các kỳ thi quan trọng mỗi năm.",
+
+     "use": "Danh từ không đếm được chỉ sự lo âu; hay đi với suffer from anxiety. Dùng trong văn viết về tâm lý.",
+
+     "err": "Đừng thêm -s: anxiety không đếm được. Tính từ là anxious, đừng viết anxiety thành tính từ. Nói suffer from anxiety, không nói suffer anxiety."
     },
     {
      "w": "motivation",
@@ -3641,7 +4593,11 @@ const CONTENT = {
      "vi": "động lực",
      "col": "intrinsic motivation",
      "ex": "Intrinsic motivation is more powerful than rewards when learning a new skill.",
-     "exv": "Động lực nội tại mạnh hơn phần thưởng khi học một kỹ năng mới."
+     "exv": "Động lực nội tại mạnh hơn phần thưởng khi học một kỹ năng mới.",
+
+     "use": "Danh từ chỉ động lực; hay đi với intrinsic motivation. Dùng trong văn viết về tâm lý và giáo dục.",
+
+     "err": "Đừng nhầm motivation với motive: motivation là động lực nói chung, motive là động cơ của một hành động cụ thể. Nói intrinsic motivation, không nói inner motivation."
     },
     {
      "w": "personality",
@@ -3649,7 +4605,11 @@ const CONTENT = {
      "vi": "tính cách, nhân cách",
      "col": "personality traits",
      "ex": "Personality traits such as patience can affect how well a person works in a team.",
-     "exv": "Các nét tính cách như sự kiên nhẫn có thể ảnh hưởng đến khả năng làm việc nhóm của một người."
+     "exv": "Các nét tính cách như sự kiên nhẫn có thể ảnh hưởng đến khả năng làm việc nhóm của một người.",
+
+     "use": "Danh từ chỉ tính cách; hay đi với personality traits. Dùng trong văn viết về tâm lý.",
+
+     "err": "Đừng nhầm personality với character: personality là tính cách thể hiện ra ngoài, character là phẩm chất đạo đức bên trong. Nói personality traits, không nói personality characters."
     },
         {
      "w": "counsellor",
@@ -3657,7 +4617,11 @@ const CONTENT = {
      "vi": "người tư vấn tâm lý",
      "col": "a school counsellor",
      "ex": "A school counsellor can help teenagers deal with pressure from examinations.",
-     "exv": "Một người tư vấn tâm lý học đường có thể giúp thanh thiếu niên đối phó với áp lực từ các kỳ thi."
+     "exv": "Một người tư vấn tâm lý học đường có thể giúp thanh thiếu niên đối phó với áp lực từ các kỳ thi.",
+
+     "use": "Danh từ chỉ người tư vấn tâm lý; hay đi với a school counsellor. Dùng trong văn viết về giáo dục.",
+
+     "err": "Dạng Anh là counsellor với hai l, dạng Mỹ là counselor với một l — track này dùng counsellor. Đừng nhầm với teacher: counsellor tư vấn tâm lý, teacher dạy học."
     },
     {
      "w": "confidence",
@@ -3674,7 +4638,11 @@ const CONTENT = {
      "vi": "sự nhận thức, sự hiểu biết",
      "col": "self-awareness",
      "ex": "Self-awareness allows people to recognise their strengths and weaknesses honestly.",
-     "exv": "Sự tự nhận thức cho phép con người nhận ra điểm mạnh và điểm yếu của mình một cách trung thực."
+     "exv": "Sự tự nhận thức cho phép con người nhận ra điểm mạnh và điểm yếu của mình một cách trung thực.",
+
+     "use": "Danh từ không đếm được chỉ sự nhận thức; hay đi với self-awareness, raise awareness. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng thêm -s: awareness không đếm được. Luôn có of sau awareness: awareness of the problem, không nói awareness about the problem. Nói raise awareness, không nói rise awareness."
     },
     {
      "w": "instinct",
@@ -3682,7 +4650,11 @@ const CONTENT = {
      "vi": "bản năng",
      "col": "a natural instinct",
      "ex": "Protecting their children is a natural instinct for most parents.",
-     "exv": "Bảo vệ con cái là một bản năng tự nhiên của hầu hết các bậc cha mẹ."
+     "exv": "Bảo vệ con cái là một bản năng tự nhiên của hầu hết các bậc cha mẹ.",
+
+     "use": "Danh từ chỉ bản năng; hay đi với a natural instinct. Dùng trong văn viết về tâm lý và sinh học.",
+
+     "err": "Đừng nhầm instinct với intuition: instinct là bản năng bẩm sinh, intuition là trực giác. Nói a natural instinct, không nói a nature instinct."
     },
     {
      "w": "habit",
@@ -3690,7 +4662,11 @@ const CONTENT = {
      "vi": "thói quen",
      "col": "break a habit",
      "ex": "It is difficult to break a habit that has continued for many years.",
-     "exv": "Thật khó để từ bỏ một thói quen đã kéo dài trong nhiều năm."
+     "exv": "Thật khó để từ bỏ một thói quen đã kéo dài trong nhiều năm.",
+
+     "use": "Danh từ chỉ thói quen; hay đi với break a habit, have a habit of doing something. Dùng trong văn viết về đời sống.",
+
+     "err": "Nói break a habit, không nói stop a habit. Cấu trúc: have a habit of doing something, không nói have a habit to do something."
     },
     {
      "w": "fear",
@@ -3698,7 +4674,11 @@ const CONTENT = {
      "vi": "nỗi sợ hãi",
      "col": "a fear of failure",
      "ex": "A fear of failure can stop students from trying difficult tasks.",
-     "exv": "Nỗi sợ thất bại có thể ngăn học sinh thử sức với những nhiệm vụ khó."
+     "exv": "Nỗi sợ thất bại có thể ngăn học sinh thử sức với những nhiệm vụ khó.",
+
+     "use": "Danh từ chỉ nỗi sợ hãi; hay đi với a fear of failure. Động từ fear nghĩa là sợ. Dùng trong văn viết về tâm lý.",
+
+     "err": "Luôn có of sau fear khi chỉ đối tượng sợ: a fear of failure, không nói a fear about failure. Đừng nhầm với afraid — afraid là tính từ, fear là danh từ và động từ."
     },
     {
      "w": "memory",
@@ -3706,7 +4686,11 @@ const CONTENT = {
      "vi": "trí nhớ, ký ức",
      "col": "short-term memory",
      "ex": "Short-term memory helps us remember a phone number for a few seconds only.",
-     "exv": "Trí nhớ ngắn hạn giúp chúng ta nhớ một số điện thoại chỉ trong vài giây."
+     "exv": "Trí nhớ ngắn hạn giúp chúng ta nhớ một số điện thoại chỉ trong vài giây.",
+
+     "use": "Danh từ chỉ trí nhớ; hay đi với short-term memory, long-term memory. Dùng trong văn viết về tâm lý.",
+
+     "err": "Đừng nhầm memory với mind: memory là trí nhớ, mind là tâm trí nói chung. Nói short-term memory, không nói short memory. Số nhiều memories chỉ ký ức, không phải trí nhớ."
     },
     {
      "w": "intelligence",
@@ -3714,7 +4698,11 @@ const CONTENT = {
      "vi": "trí thông minh",
      "col": "emotional intelligence",
      "ex": "Emotional intelligence is important for leaders who manage large teams.",
-     "exv": "Trí tuệ cảm xúc rất quan trọng đối với những nhà lãnh đạo quản lý các nhóm lớn."
+     "exv": "Trí tuệ cảm xúc rất quan trọng đối với những nhà lãnh đạo quản lý các nhóm lớn.",
+
+     "use": "Danh từ không đếm được chỉ trí thông minh; hay đi với emotional intelligence. Dùng trong văn viết về tâm lý.",
+
+     "err": "Đừng thêm -s: intelligence không đếm được. Đừng nhầm với knowledge — intelligence là trí thông minh, knowledge là kiến thức. Nói emotional intelligence, không nói emotion intelligence."
     },
     {
      "w": "attitude",
@@ -3722,7 +4710,11 @@ const CONTENT = {
      "vi": "thái độ",
      "col": "a positive attitude",
      "ex": "A positive attitude towards learning can improve results at school considerably.",
-     "exv": "Một thái độ tích cực đối với việc học có thể cải thiện đáng kể kết quả ở trường."
+     "exv": "Một thái độ tích cực đối với việc học có thể cải thiện đáng kể kết quả ở trường.",
+
+     "use": "Danh từ chỉ thái độ; hay đi với a positive attitude, have an attitude towards. Dùng trong văn viết về tâm lý và xã hội.",
+
+     "err": "Luôn có towards sau attitude: a positive attitude towards learning, không nói a positive attitude to learning. Đừng nhầm với altitude — attitude là thái độ, altitude là độ cao."
     },
     {
      "w": "self-esteem",
@@ -3730,7 +4722,11 @@ const CONTENT = {
      "vi": "lòng tự trọng, sự tự đánh giá bản thân",
      "col": "low self-esteem",
      "ex": "Children with low self-esteem may avoid speaking in front of the class.",
-     "exv": "Trẻ em có lòng tự trọng thấp có thể tránh nói trước lớp."
+     "exv": "Trẻ em có lòng tự trọng thấp có thể tránh nói trước lớp.",
+
+     "use": "Cụm danh từ chỉ lòng tự trọng; hay đi với low hoặc high self-esteem. Dùng trong văn viết về tâm lý.",
+
+     "err": "Viết có gạch nối self-esteem, không viết rời self esteem. Đừng nhầm với self-confidence: self-esteem là tự đánh giá bản thân, self-confidence là tự tin vào khả năng."
     },
     {
      "w": "trauma",
@@ -3738,7 +4734,11 @@ const CONTENT = {
      "vi": "sang chấn tâm lý",
      "col": "childhood trauma",
      "ex": "Childhood trauma can influence the way adults form close relationships later in life.",
-     "exv": "Sang chấn tâm lý thời thơ ấu có thể ảnh hưởng đến cách người trưởng thành xây dựng các mối quan hệ thân thiết sau này trong cuộc sống."
+     "exv": "Sang chấn tâm lý thời thơ ấu có thể ảnh hưởng đến cách người trưởng thành xây dựng các mối quan hệ thân thiết sau này trong cuộc sống.",
+
+     "use": "Danh từ chỉ sang chấn tâm lý; hay đi với childhood trauma. Dùng trong văn viết về tâm lý.",
+
+     "err": "Trauma đếm được khi chỉ một sang chấn cụ thể: a childhood trauma. Đừng nhầm với tragedy — trauma là sang chấn tâm lý, tragedy là bi kịch. Số nhiều là traumas."
     },
     {
      "w": "relaxation",
@@ -3746,7 +4746,11 @@ const CONTENT = {
      "vi": "sự thư giãn",
      "col": "relaxation techniques",
      "ex": "Simple relaxation techniques such as deep breathing can reduce tension quickly.",
-     "exv": "Các kỹ thuật thư giãn đơn giản như hít thở sâu có thể giảm căng thẳng nhanh chóng."
+     "exv": "Các kỹ thuật thư giãn đơn giản như hít thở sâu có thể giảm căng thẳng nhanh chóng.",
+
+     "use": "Danh từ không đếm được chỉ sự thư giãn; hay đi với relaxation techniques. Dùng trong văn viết về sức khỏe.",
+
+     "err": "Đừng thêm -s: relaxation không đếm được khi nói chung. Động từ là relax, đừng viết relaxation thành động từ. Nói relaxation techniques, không nói relaxing techniques."
     },
     {
      "w": "childhood",
@@ -3754,7 +4758,11 @@ const CONTENT = {
      "vi": "thời thơ ấu",
      "col": "early childhood",
      "ex": "Experiences in early childhood shape the way the brain develops.",
-     "exv": "Những trải nghiệm trong thời thơ ấu đầu đời định hình cách bộ não phát triển."
+     "exv": "Những trải nghiệm trong thời thơ ấu đầu đời định hình cách bộ não phát triển.",
+
+     "use": "Danh từ không đếm được chỉ thời thơ ấu; hay đi với early childhood. Dùng trong văn viết về đời sống.",
+
+     "err": "Đừng thêm -s: childhood không đếm được. Đừng nhầm với childish — childhood là thời thơ ấu, childish là trẻ con theo nghĩa tiêu cực. Nói in early childhood, không nói in the early childhood."
     }
    ]
   },
@@ -3769,7 +4777,11 @@ const CONTENT = {
      "vi": "lục địa, châu lục",
      "col": "the African continent",
      "ex": "The African continent contains more than fifty countries with different languages.",
-     "exv": "Lục địa châu Phi bao gồm hơn năm mươi quốc gia với các ngôn ngữ khác nhau."
+     "exv": "Lục địa châu Phi bao gồm hơn năm mươi quốc gia với các ngôn ngữ khác nhau.",
+
+     "use": "Danh từ chỉ lục địa; hay đi với the African continent. Dùng trong văn viết địa lý.",
+
+     "err": "Đừng nhầm continent với country: continent là lục địa gồm nhiều nước, country là một quốc gia. Nói the African continent, không nói Africa continent."
     },
     {
      "w": "hemisphere",
@@ -3777,7 +4789,11 @@ const CONTENT = {
      "vi": "bán cầu",
      "col": "the northern hemisphere",
      "ex": "Winter in the northern hemisphere occurs between December and February.",
-     "exv": "Mùa đông ở bán cầu bắc diễn ra từ tháng mười hai đến tháng hai."
+     "exv": "Mùa đông ở bán cầu bắc diễn ra từ tháng mười hai đến tháng hai.",
+
+     "use": "Danh từ chỉ bán cầu; hay đi với the northern hemisphere. Dùng trong văn viết địa lý.",
+
+     "err": "Đừng viết hemisphere thành hemispher thiếu e — đúng là hemi-sphere. Nói the northern hemisphere, không nói the north hemisphere."
     },
     {
      "w": "equator",
@@ -3785,7 +4801,11 @@ const CONTENT = {
      "vi": "xích đạo, đường xích đạo",
      "col": "near the equator",
      "ex": "Countries near the equator have warm weather throughout the whole year.",
-     "exv": "Các quốc gia gần xích đạo có thời tiết ấm áp quanh năm."
+     "exv": "Các quốc gia gần xích đạo có thời tiết ấm áp quanh năm.",
+
+     "use": "Danh từ chỉ xích đạo; hay đi với near the equator. Luôn có the trước equator.",
+
+     "err": "Luôn có the: the equator, không nói equator đứng một mình. Đừng nhầm với latitude — equator là đường xích đạo, latitude là vĩ độ nói chung."
     },
     {
      "w": "latitude",
@@ -3793,7 +4813,11 @@ const CONTENT = {
      "vi": "vĩ độ",
      "col": "at a latitude of",
      "ex": "Places at a high latitude receive very little sunlight in winter.",
-     "exv": "Những nơi ở vĩ độ cao nhận được rất ít ánh sáng mặt trời vào mùa đông."
+     "exv": "Những nơi ở vĩ độ cao nhận được rất ít ánh sáng mặt trời vào mùa đông.",
+
+     "use": "Danh từ chỉ vĩ độ; hay đi với at a latitude of + số. Dùng trong văn viết địa lý.",
+
+     "err": "Đừng nhầm latitude với longitude: latitude là vĩ độ (ngang), longitude là kinh độ (dọc). Nói at a latitude of 20 degrees, không nói in a latitude of."
     },
     {
      "w": "longitude",
@@ -3801,7 +4825,11 @@ const CONTENT = {
      "vi": "kinh độ",
      "col": "lines of longitude",
      "ex": "Lines of longitude help sailors work out their exact position at sea.",
-     "exv": "Các đường kinh tuyến giúp thủy thủ xác định vị trí chính xác của mình trên biển."
+     "exv": "Các đường kinh tuyến giúp thủy thủ xác định vị trí chính xác của mình trên biển.",
+
+     "use": "Danh từ chỉ kinh độ; hay đi với lines of longitude. Dùng trong văn viết địa lý.",
+
+     "err": "Đừng nhầm longitude với latitude: longitude là kinh độ (dọc), latitude là vĩ độ (ngang). Nói lines of longitude, không nói longitude lines."
     },
     {
      "w": "valley",
@@ -3809,7 +4837,11 @@ const CONTENT = {
      "vi": "thung lũng",
      "col": "a river valley",
      "ex": "Farmers grow rice on the flat land of the river valley.",
-     "exv": "Nông dân trồng lúa trên vùng đất bằng phẳng của thung lũng sông."
+     "exv": "Nông dân trồng lúa trên vùng đất bằng phẳng của thung lũng sông.",
+
+     "use": "Danh từ chỉ thung lũng; hay đi với a river valley. Dùng trong văn viết địa lý.",
+
+     "err": "Đừng nhầm valley với village: valley là thung lũng, village là làng. Số nhiều là valleys, không đổi y thành ies vì trước y là nguyên âm e."
     },
     {
      "w": "desert",
@@ -3817,7 +4849,11 @@ const CONTENT = {
      "vi": "sa mạc",
      "col": "a hot desert",
      "ex": "Few plants can survive in a hot desert where rain is extremely rare.",
-     "exv": "Rất ít loài cây có thể sống sót trong một sa mạc nóng nơi mưa cực kỳ hiếm."
+     "exv": "Rất ít loài cây có thể sống sót trong một sa mạc nóng nơi mưa cực kỳ hiếm.",
+
+     "use": "Danh từ chỉ sa mạc; hay đi với a hot desert. Desert còn là động từ chỉ bỏ rơi — phân biệt theo ngữ cảnh và trọng âm.",
+
+     "err": "Danh từ desert đọc /ˈdezət/, động từ desert (bỏ rơi) đọc /dɪˈzɜːt/. Đừng nhầm với dessert — dessert là món tráng miệng, đọc /dɪˈzɜːt/."
     },
         {
      "w": "volcano",
@@ -3825,7 +4861,11 @@ const CONTENT = {
      "vi": "núi lửa",
      "col": "an active volcano",
      "ex": "People living near an active volcano must be ready to leave their homes quickly.",
-     "exv": "Người dân sống gần một ngọn núi lửa đang hoạt động phải sẵn sàng rời khỏi nhà nhanh chóng."
+     "exv": "Người dân sống gần một ngọn núi lửa đang hoạt động phải sẵn sàng rời khỏi nhà nhanh chóng.",
+
+     "use": "Danh từ chỉ núi lửa; hay đi với an active volcano. Dùng trong văn viết địa lý.",
+
+     "err": "Số nhiều là volcanoes, thêm -es, không phải volcanos. Đừng nhầm với mountain — volcano là núi lửa phun dung nham, mountain là núi nói chung."
     },
     {
      "w": "coastline",
@@ -3833,7 +4873,11 @@ const CONTENT = {
      "vi": "đường bờ biển",
      "col": "a long coastline",
      "ex": "The country has a long coastline with many natural harbours and sandy beaches.",
-     "exv": "Đất nước có một đường bờ biển dài với nhiều cảng tự nhiên và bãi biển cát."
+     "exv": "Đất nước có một đường bờ biển dài với nhiều cảng tự nhiên và bãi biển cát.",
+
+     "use": "Danh từ chỉ đường bờ biển; hay đi với a long coastline. Dùng trong văn viết địa lý và du lịch.",
+
+     "err": "Viết liền coastline (một từ), không viết coast line hai từ. Đừng nhầm với beach — coastline là đường bờ biển, beach là bãi biển."
     },
     {
      "w": "island",
@@ -3841,7 +4885,11 @@ const CONTENT = {
      "vi": "đảo, hòn đảo",
      "col": "a tropical island",
      "ex": "A tropical island often depends on fishing and tourism for its income.",
-     "exv": "Một hòn đảo nhiệt đới thường phụ thuộc vào đánh bắt cá và du lịch để có thu nhập."
+     "exv": "Một hòn đảo nhiệt đới thường phụ thuộc vào đánh bắt cá và du lịch để có thu nhập.",
+
+     "use": "Danh từ chỉ đảo; hay đi với a tropical island. Dùng trong văn viết địa lý và du lịch.",
+
+     "err": "Đừng đọc âm s — island đọc /ˈaɪlənd/, s câm. Đừng nhầm với isle: island là đảo nói chung, isle là từ văn học chỉ đảo nhỏ."
     },
     {
      "w": "peninsula",
@@ -3849,7 +4897,11 @@ const CONTENT = {
      "vi": "bán đảo",
      "col": "a narrow peninsula",
      "ex": "A narrow peninsula stretches into the sea and is surrounded by water on three sides.",
-     "exv": "Một bán đảo hẹp vươn ra biển và được bao quanh bởi nước ở ba phía."
+     "exv": "Một bán đảo hẹp vươn ra biển và được bao quanh bởi nước ở ba phía.",
+
+     "use": "Danh từ chỉ bán đảo; hay đi với a narrow peninsula. Dùng trong văn viết địa lý.",
+
+     "err": "Đừng nhầm peninsula với island: peninsula là bán đảo nối với đất liền, island là đảo tách biệt. Nói a narrow peninsula, không nói a small peninsula khi chỉ hình dạng hẹp."
     },
     {
      "w": "delta",
@@ -3857,7 +4909,11 @@ const CONTENT = {
      "vi": "đồng bằng châu thổ",
      "col": "a river delta",
      "ex": "A river delta is formed when a river deposits soil at its mouth over time.",
-     "exv": "Một đồng bằng châu thổ sông được hình thành khi một con sông bồi đắp đất ở cửa sông theo thời gian."
+     "exv": "Một đồng bằng châu thổ sông được hình thành khi một con sông bồi đắp đất ở cửa sông theo thời gian.",
+
+     "use": "Danh từ chỉ đồng bằng châu thổ; hay đi với a river delta. Dùng trong văn viết địa lý.",
+
+     "err": "Đừng nhầm delta với valley: delta là đồng bằng châu thổ ở cửa sông, valley là thung lũng. Nói a river delta, không nói a delta river."
     },
     {
      "w": "terrain",
@@ -3865,7 +4921,11 @@ const CONTENT = {
      "vi": "địa hình",
      "col": "mountainous terrain",
      "ex": "Building roads through mountainous terrain is both difficult and expensive.",
-     "exv": "Xây dựng đường qua địa hình núi vừa khó khăn vừa tốn kém."
+     "exv": "Xây dựng đường qua địa hình núi vừa khó khăn vừa tốn kém.",
+
+     "use": "Danh từ không đếm được chỉ địa hình; hay đi với mountainous terrain. Dùng trong văn viết địa lý.",
+
+     "err": "Đừng thêm -s: terrain không đếm được khi nói chung. Đừng nhầm với territory — terrain là địa hình, territory là lãnh thổ. Nói mountainous terrain, không nói mountain terrain."
     },
     {
      "w": "border",
@@ -3873,7 +4933,11 @@ const CONTENT = {
      "vi": "biên giới, đường biên",
      "col": "a national border",
      "ex": "The river forms a natural national border between the two neighbouring countries.",
-     "exv": "Con sông tạo thành một biên giới quốc gia tự nhiên giữa hai quốc gia lân cận."
+     "exv": "Con sông tạo thành một biên giới quốc gia tự nhiên giữa hai quốc gia lân cận.",
+
+     "use": "Danh từ chỉ biên giới; hay đi với a national border. Động từ border nghĩa là giáp ranh.",
+
+     "err": "Đừng nhầm border với boundary: border là biên giới quốc gia, boundary là ranh giới nói chung. Nói a national border, không nói a country border."
     },
     {
      "w": "rural",
@@ -3881,7 +4945,11 @@ const CONTENT = {
      "vi": "thuộc nông thôn",
      "col": "a rural area",
      "ex": "Life in a rural area is quieter, but public services may be limited.",
-     "exv": "Cuộc sống ở một khu vực nông thôn yên tĩnh hơn, nhưng các dịch vụ công có thể bị hạn chế."
+     "exv": "Cuộc sống ở một khu vực nông thôn yên tĩnh hơn, nhưng các dịch vụ công có thể bị hạn chế.",
+
+     "use": "Tính từ chỉ thuộc nông thôn; hay đi với a rural area. Trái nghĩa là urban. Dùng trong văn viết về xã hội.",
+
+     "err": "Đừng nhầm rural với rustic: rural là thuộc nông thôn, rustic là mộc mạc, thôn quê theo nghĩa phong cách. Nói a rural area, không nói a rural region khi chỉ vùng nông thôn."
     },
     {
      "w": "inland",
@@ -3889,7 +4957,11 @@ const CONTENT = {
      "vi": "nội địa, trong đất liền",
      "col": "inland towns",
      "ex": "Inland towns are usually less humid than towns situated on the coast.",
-     "exv": "Các thị trấn nội địa thường ít ẩm hơn các thị trấn nằm trên bờ biển."
+     "exv": "Các thị trấn nội địa thường ít ẩm hơn các thị trấn nằm trên bờ biển.",
+
+     "use": "Tính từ và trạng từ chỉ nội địa; hay đi với inland towns. Dùng trong văn viết địa lý.",
+
+     "err": "Đừng nhầm inland với inside: inland là trong đất liền, xa biển; inside là bên trong. Nói inland towns, không nói inside towns khi chỉ thị trấn nội địa."
     },
     {
      "w": "landscape",
@@ -3897,7 +4969,11 @@ const CONTENT = {
      "vi": "phong cảnh, cảnh quan",
      "col": "a natural landscape",
      "ex": "The natural landscape of the region includes forests, lakes and gentle hills.",
-     "exv": "Cảnh quan tự nhiên của vùng bao gồm rừng, hồ và những ngọn đồi thoai thoải."
+     "exv": "Cảnh quan tự nhiên của vùng bao gồm rừng, hồ và những ngọn đồi thoai thoải.",
+
+     "use": "Danh từ chỉ phong cảnh; hay đi với a natural landscape. Dùng trong văn viết về địa lý và nghệ thuật.",
+
+     "err": "Đừng nhầm landscape với scenery: landscape là cảnh quan gồm địa hình, scenery là cảnh đẹp mắt. Nói a natural landscape, không nói a nature landscape."
     },
     {
      "w": "mountain",
@@ -3905,7 +4981,11 @@ const CONTENT = {
      "vi": "núi",
      "col": "a mountain range",
      "ex": "A long mountain range separates the dry plains from the wet coastal region.",
-     "exv": "Một dãy núi dài ngăn cách đồng bằng khô hạn với vùng ven biển ẩm ướt."
+     "exv": "Một dãy núi dài ngăn cách đồng bằng khô hạn với vùng ven biển ẩm ướt.",
+
+     "use": "Danh từ chỉ núi; hay đi với a mountain range. Dùng trong văn viết địa lý và du lịch.",
+
+     "err": "Đừng nhầm mountain với hill: mountain là núi cao, hill là đồi thấp. Nói a mountain range, không nói a mountain chain khi chỉ dãy núi."
     },
     {
      "w": "waterfall",
@@ -3913,7 +4993,11 @@ const CONTENT = {
      "vi": "thác nước",
      "col": "a famous waterfall",
      "ex": "Visitors travel long distances to see the famous waterfall after the rainy season.",
-     "exv": "Du khách đi quãng đường dài để ngắm thác nước nổi tiếng sau mùa mưa."
+     "exv": "Du khách đi quãng đường dài để ngắm thác nước nổi tiếng sau mùa mưa.",
+
+     "use": "Danh từ chỉ thác nước; hay đi với a famous waterfall. Dùng trong văn viết địa lý và du lịch.",
+
+     "err": "Viết liền waterfall (một từ), không viết water fall hai từ. Đừng nhầm với waterflow — waterfall là thác nước, waterflow là dòng nước chảy."
     }
    ]
   },
@@ -3928,7 +5012,11 @@ const CONTENT = {
      "vi": "điểm đến",
      "col": "a popular tourist destination",
      "ex": "The old town has become a popular tourist destination in recent years.",
-     "exv": "Phố cổ đã trở thành một điểm đến du lịch phổ biến trong những năm gần đây."
+     "exv": "Phố cổ đã trở thành một điểm đến du lịch phổ biến trong những năm gần đây.",
+
+     "use": "Danh từ chỉ điểm đến; hay đi với a popular tourist destination. Dùng trong văn viết về du lịch.",
+
+     "err": "Đừng nhầm destination với destiny: destination là điểm đến, destiny là số phận. Nói a popular tourist destination, không nói a popular travel destination khi chỉ điểm đến du lịch."
     },
     {
      "w": "itinerary",
@@ -3936,7 +5024,11 @@ const CONTENT = {
      "vi": "lịch trình chuyến đi",
      "col": "a detailed itinerary",
      "ex": "A detailed itinerary helps travellers make the best use of their limited time.",
-     "exv": "Một lịch trình chi tiết giúp du khách tận dụng tốt nhất quỹ thời gian hạn chế của mình."
+     "exv": "Một lịch trình chi tiết giúp du khách tận dụng tốt nhất quỹ thời gian hạn chế của mình.",
+
+     "use": "Danh từ chỉ lịch trình chuyến đi; hay đi với a detailed itinerary. Dùng trong văn viết về du lịch.",
+
+     "err": "Đừng viết itenary thiếu i — đúng là i-ti-ne-ra-ry. Đọc /aɪˈtɪnəɹəɹi/, đừng đọc thành i-ti-ne-ra-ri. Nói a detailed itinerary, không nói a travel itinerary khi chỉ lịch trình."
     },
     {
      "w": "accommodation",
@@ -3944,7 +5036,11 @@ const CONTENT = {
      "vi": "chỗ ở khi đi du lịch",
      "col": "comfortable accommodation",
      "ex": "Visitors can find comfortable accommodation at reasonable prices near the station.",
-     "exv": "Du khách có thể tìm thấy chỗ ở thoải mái với giá hợp lý gần nhà ga."
+     "exv": "Du khách có thể tìm thấy chỗ ở thoải mái với giá hợp lý gần nhà ga.",
+
+     "use": "Danh từ không đếm được chỉ chỗ ở khi đi du lịch; hay đi với comfortable accommodation. Dùng trong văn viết về du lịch.",
+
+     "err": "Đừng viết accomodation thiếu c hoặc m — đúng là ac-com-mo-da-tion với hai c và hai m. Đừng thêm -s: accommodation không đếm được."
     },
     {
      "w": "sightseeing",
@@ -3952,7 +5048,11 @@ const CONTENT = {
      "vi": "việc tham quan ngắm cảnh",
      "col": "go sightseeing",
      "ex": "Tourists usually go sightseeing on their first day in a new city.",
-     "exv": "Du khách thường đi tham quan ngắm cảnh vào ngày đầu tiên ở một thành phố mới."
+     "exv": "Du khách thường đi tham quan ngắm cảnh vào ngày đầu tiên ở một thành phố mới.",
+
+     "use": "Danh từ không đếm được chỉ việc tham quan; hay đi với go sightseeing. Dùng trong văn viết về du lịch.",
+
+     "err": "Nói go sightseeing, không nói do sightseeing. Đừng viết sight seeing hai từ — viết liền sightseeing. Đừng thêm -s: sightseeing không đếm được."
     },
     {
      "w": "traveller",
@@ -3960,7 +5060,11 @@ const CONTENT = {
      "vi": "du khách, người đi du lịch",
      "col": "an independent traveller",
      "ex": "An independent traveller prefers to plan every part of the journey alone.",
-     "exv": "Một du khách độc lập thích tự lên kế hoạch cho mọi phần của chuyến đi."
+     "exv": "Một du khách độc lập thích tự lên kế hoạch cho mọi phần của chuyến đi.",
+
+     "use": "Danh từ chỉ du khách; hay đi với an independent traveller. Dùng trong văn viết về du lịch.",
+
+     "err": "Dạng Anh là traveller với hai l, dạng Mỹ là traveler với một l — track này dùng traveller. Đừng nhầm với tourist: traveller là người đi du lịch tự do, tourist là khách du lịch nói chung."
     },
     {
      "w": "holidaymaker",
@@ -3968,7 +5072,11 @@ const CONTENT = {
      "vi": "người đi nghỉ, khách nghỉ dưỡng",
      "col": "British holidaymakers",
      "ex": "British holidaymakers often choose seaside towns for their summer break.",
-     "exv": "Khách nghỉ dưỡng người Anh thường chọn các thị trấn ven biển cho kỳ nghỉ hè của mình."
+     "exv": "Khách nghỉ dưỡng người Anh thường chọn các thị trấn ven biển cho kỳ nghỉ hè của mình.",
+
+     "use": "Danh từ chỉ người đi nghỉ; hay đi với British holidaymakers. Dùng trong văn viết về du lịch, từ Anh-Anh.",
+
+     "err": "Holidaymaker là từ Anh-Anh; tiếng Mỹ nói vacationer. Viết liền holidaymaker, một từ. Nói British holidaymakers, không nói British tourists khi chỉ người đi nghỉ dưỡng."
     },
     {
      "w": "resort",
@@ -3976,7 +5084,11 @@ const CONTENT = {
      "vi": "khu nghỉ dưỡng",
      "col": "a seaside resort",
      "ex": "A seaside resort can provide jobs for hundreds of local people each summer.",
-     "exv": "Một khu nghỉ dưỡng ven biển có thể cung cấp việc làm cho hàng trăm người dân địa phương mỗi mùa hè."
+     "exv": "Một khu nghỉ dưỡng ven biển có thể cung cấp việc làm cho hàng trăm người dân địa phương mỗi mùa hè.",
+
+     "use": "Danh từ chỉ khu nghỉ dưỡng; hay đi với a seaside resort. Dùng trong văn viết về du lịch.",
+
+     "err": "Đừng nhầm resort với hotel: resort là khu nghỉ dưỡng có nhiều dịch vụ, hotel chỉ là khách sạn. Nói a seaside resort, không nói a sea resort."
     },
     {
      "w": "souvenir",
@@ -3984,7 +5096,11 @@ const CONTENT = {
      "vi": "quà lưu niệm",
      "col": "buy a souvenir",
      "ex": "Many visitors buy a souvenir to remind them of their holiday abroad.",
-     "exv": "Nhiều du khách mua một món quà lưu niệm để gợi nhớ về kỳ nghỉ ở nước ngoài của mình."
+     "exv": "Nhiều du khách mua một món quà lưu niệm để gợi nhớ về kỳ nghỉ ở nước ngoài của mình.",
+
+     "use": "Danh từ chỉ quà lưu niệm; hay đi với buy a souvenir. Dùng trong văn viết về du lịch.",
+
+     "err": "Đừng viết suvenir thiếu o — đúng là sou-ve-nir, từ gốc Pháp. Đọc /ˌsuːvənˈɪə(ɹ)/, đừng đọc thành su-ve-nia. Nói buy a souvenir, không nói buy souvenir thiếu a."
     },
     {
      "w": "guidebook",
@@ -4001,7 +5117,11 @@ const CONTENT = {
      "vi": "du khách ba lô, người du lịch bụi",
      "col": "a young backpacker",
      "ex": "A young backpacker often stays in cheap hostels and travels by local bus.",
-     "exv": "Một du khách ba lô trẻ thường ở trong nhà nghỉ giá rẻ và di chuyển bằng xe buýt địa phương."
+     "exv": "Một du khách ba lô trẻ thường ở trong nhà nghỉ giá rẻ và di chuyển bằng xe buýt địa phương.",
+
+     "use": "Danh từ chỉ du khách ba lô; hay đi với a young backpacker. Dùng trong văn viết về du lịch.",
+
+     "err": "Viết liền backpacker (một từ), không viết back packer hai từ. Đừng nhầm với tourist: backpacker là du khách ba lô tiết kiệm, tourist là khách du lịch nói chung."
     },
     {
      "w": "hospitality",
@@ -4009,7 +5129,11 @@ const CONTENT = {
      "vi": "sự hiếu khách, ngành dịch vụ khách sạn",
      "col": "the hospitality industry",
      "ex": "The hospitality industry needs staff who can speak more than one language.",
-     "exv": "Ngành dịch vụ khách sạn cần nhân viên có thể nói được nhiều hơn một ngôn ngữ."
+     "exv": "Ngành dịch vụ khách sạn cần nhân viên có thể nói được nhiều hơn một ngôn ngữ.",
+
+     "use": "Danh từ không đếm được chỉ sự hiếu khách hoặc ngành khách sạn; hay đi với the hospitality industry. Dùng trong văn viết về du lịch.",
+
+     "err": "Đừng thêm -s: hospitality không đếm được. Đừng nhầm với hospital — hospitality là sự hiếu khách, hospital là bệnh viện. Nói the hospitality industry, không nói the hotel industry khi chỉ ngành dịch vụ."
     },
     {
      "w": "landmark",
@@ -4017,7 +5141,11 @@ const CONTENT = {
      "vi": "địa danh nổi tiếng, mốc nổi bật",
      "col": "a famous landmark",
      "ex": "The tower is a famous landmark that can be seen from almost anywhere in the city.",
-     "exv": "Tháp là một địa danh nổi tiếng có thể nhìn thấy từ hầu hết mọi nơi trong thành phố."
+     "exv": "Tháp là một địa danh nổi tiếng có thể nhìn thấy từ hầu hết mọi nơi trong thành phố.",
+
+     "use": "Danh từ chỉ địa danh nổi tiếng; hay đi với a famous landmark. Dùng trong văn viết về du lịch.",
+
+     "err": "Viết liền landmark (một từ), không viết land mark hai từ. Đừng nhầm với landscape — landmark là địa danh nổi bật, landscape là phong cảnh."
     },
     {
      "w": "excursion",
@@ -4025,7 +5153,11 @@ const CONTENT = {
      "vi": "chuyến tham quan ngắn",
      "col": "a day excursion",
      "ex": "The hotel organises a day excursion to the mountains every weekend.",
-     "exv": "Khách sạn tổ chức một chuyến tham quan trong ngày lên núi vào mỗi cuối tuần."
+     "exv": "Khách sạn tổ chức một chuyến tham quan trong ngày lên núi vào mỗi cuối tuần.",
+
+     "use": "Danh từ chỉ chuyến tham quan ngắn; hay đi với a day excursion. Dùng trong văn viết về du lịch.",
+
+     "err": "Đừng nhầm excursion với journey: excursion là chuyến tham quan ngắn trong ngày, journey là hành trình dài. Nói a day excursion, không nói a day trip khi viết trang trọng."
     },
     {
      "w": "booking",
@@ -4033,7 +5165,11 @@ const CONTENT = {
      "vi": "việc đặt chỗ trước",
      "col": "an online booking",
      "ex": "An online booking can be changed easily if travel plans are altered.",
-     "exv": "Việc đặt chỗ trực tuyến có thể được thay đổi dễ dàng nếu kế hoạch chuyến đi thay đổi."
+     "exv": "Việc đặt chỗ trực tuyến có thể được thay đổi dễ dàng nếu kế hoạch chuyến đi thay đổi.",
+
+     "use": "Danh từ chỉ việc đặt chỗ trước; hay đi với an online booking, make a booking. Dùng trong văn viết về du lịch.",
+
+     "err": "Nói make a booking, không nói do a booking. Đừng nhầm với reservation — booking là đặt chỗ nói chung, reservation thường chỉ đặt bàn hoặc đặt phòng trang trọng."
     },
     {
      "w": "passport",
@@ -4041,7 +5177,11 @@ const CONTENT = {
      "vi": "hộ chiếu",
      "col": "a valid passport",
      "ex": "You need a valid passport to enter most foreign countries by air.",
-     "exv": "Bạn cần một hộ chiếu còn hiệu lực để nhập cảnh vào hầu hết các quốc gia nước ngoài bằng đường hàng không."
+     "exv": "Bạn cần một hộ chiếu còn hiệu lực để nhập cảnh vào hầu hết các quốc gia nước ngoài bằng đường hàng không.",
+
+     "use": "Danh từ chỉ hộ chiếu; hay đi với a valid passport. Dùng trong văn viết về du lịch.",
+
+     "err": "Đừng nhầm passport với password: passport là hộ chiếu, password là mật khẩu. Nói a valid passport, không nói a new passport khi chỉ hộ chiếu còn hạn."
     },
     {
      "w": "journey",
@@ -4049,7 +5189,11 @@ const CONTENT = {
      "vi": "hành trình, chuyến đi",
      "col": "a long journey",
      "ex": "After a long journey by bus, the travellers rested at a small guest house.",
-     "exv": "Sau một hành trình dài bằng xe buýt, các du khách đã nghỉ tại một nhà khách nhỏ."
+     "exv": "Sau một hành trình dài bằng xe buýt, các du khách đã nghỉ tại một nhà khách nhỏ.",
+
+     "use": "Danh từ chỉ hành trình, chuyến đi; hay đi với a long journey. Dùng trong văn viết về du lịch.",
+
+     "err": "Đừng nhầm journey với travel: journey là một chuyến đi cụ thể, travel là việc đi lại nói chung và không đếm được. Nói a long journey, không nói a long travel."
     },
     {
      "w": "adventure",
@@ -4057,7 +5201,11 @@ const CONTENT = {
      "vi": "cuộc phiêu lưu, chuyến mạo hiểm",
      "col": "an adventure holiday",
      "ex": "An adventure holiday such as climbing or rafting appeals to energetic young people.",
-     "exv": "Một kỳ nghỉ mạo hiểm như leo núi hoặc chèo thuyền vượt thác thu hút những người trẻ năng động."
+     "exv": "Một kỳ nghỉ mạo hiểm như leo núi hoặc chèo thuyền vượt thác thu hút những người trẻ năng động.",
+
+     "use": "Danh từ chỉ cuộc phiêu lưu; hay đi với an adventure holiday. Dùng trong văn viết về du lịch.",
+
+     "err": "Đừng nhầm adventure với venture: adventure là cuộc phiêu lưu, venture là việc mạo hiểm làm ăn. Tính từ là adventurous, đừng viết adventure thành tính từ."
     },
     {
      "w": "cruise",
@@ -4065,7 +5213,11 @@ const CONTENT = {
      "vi": "chuyến du lịch bằng tàu thủy",
      "col": "go on a cruise",
      "ex": "Older couples often go on a cruise to visit several ports in one holiday.",
-     "exv": "Các cặp vợ chồng lớn tuổi thường đi du lịch bằng tàu thủy để thăm nhiều cảng trong một kỳ nghỉ."
+     "exv": "Các cặp vợ chồng lớn tuổi thường đi du lịch bằng tàu thủy để thăm nhiều cảng trong một kỳ nghỉ.",
+
+     "use": "Danh từ chỉ chuyến du lịch bằng tàu thủy; hay đi với go on a cruise. Động từ cruise nghĩa là đi tàu thủy.",
+
+     "err": "Nói go on a cruise, không nói go to a cruise. Đừng nhầm với cross — cruise là đi tàu thủy du lịch, cross là băng qua. Đọc âm /z/ cuối, đừng đọc thành /s/."
     },
     {
      "w": "campsite",
@@ -4073,7 +5225,11 @@ const CONTENT = {
      "vi": "khu cắm trại",
      "col": "a lakeside campsite",
      "ex": "Families enjoy staying at a lakeside campsite because children can swim and play safely.",
-     "exv": "Các gia đình thích ở tại một khu cắm trại bên hồ vì trẻ em có thể bơi và chơi một cách an toàn."
+     "exv": "Các gia đình thích ở tại một khu cắm trại bên hồ vì trẻ em có thể bơi và chơi một cách an toàn.",
+
+     "use": "Danh từ chỉ khu cắm trại; hay đi với a lakeside campsite. Dùng trong văn viết về du lịch.",
+
+     "err": "Viết liền campsite (một từ), không viết camp site hai từ. Đừng nhầm với camping — campsite là khu cắm trại, camping là hoạt động cắm trại."
     },
     {
      "w": "visa",
@@ -4081,7 +5237,11 @@ const CONTENT = {
      "vi": "thị thực, giấy phép nhập cảnh",
      "col": "apply for a visa",
      "ex": "Visitors from some countries must apply for a visa several weeks before travelling.",
-     "exv": "Du khách từ một số quốc gia phải xin thị thực vài tuần trước khi đi du lịch."
+     "exv": "Du khách từ một số quốc gia phải xin thị thực vài tuần trước khi đi du lịch.",
+
+     "use": "Danh từ chỉ thị thực; hay đi với apply for a visa. Dùng trong văn viết về du lịch.",
+
+     "err": "Nói apply for a visa, không nói apply a visa. Số nhiều là visas, thêm -s. Đừng nhầm với passport — visa là giấy phép nhập cảnh, passport là hộ chiếu."
     }
    ]
   },
@@ -4096,7 +5256,11 @@ const CONTENT = {
      "vi": "thu hoạch, mùa thu hoạch",
      "col": "a rich harvest",
      "ex": "Farmers expect a rich harvest this year because rainfall has been plentiful.",
-     "exv": "Nông dân kỳ vọng một mùa thu hoạch bội thu năm nay vì lượng mưa dồi dào."
+     "exv": "Nông dân kỳ vọng một mùa thu hoạch bội thu năm nay vì lượng mưa dồi dào.",
+
+     "use": "Danh từ chỉ thu hoạch; hay đi với a rich harvest. Động từ harvest nghĩa là thu hoạch.",
+
+     "err": "Đừng nhầm harvest với autumn: harvest là vụ thu hoạch, autumn là mùa thu. Nói a rich harvest, không nói a big harvest khi chỉ vụ mùa bội thu."
     },
     {
      "w": "irrigation",
@@ -4104,7 +5268,11 @@ const CONTENT = {
      "vi": "sự tưới tiêu",
      "col": "an irrigation system",
      "ex": "An efficient irrigation system helps farmers save water during dry months.",
-     "exv": "Một hệ thống tưới tiêu hiệu quả giúp nông dân tiết kiệm nước trong những tháng khô hạn."
+     "exv": "Một hệ thống tưới tiêu hiệu quả giúp nông dân tiết kiệm nước trong những tháng khô hạn.",
+
+     "use": "Danh từ không đếm được chỉ sự tưới tiêu; hay đi với an irrigation system. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Đừng thêm -s: irrigation không đếm được. Động từ là irrigate, đừng viết irrigation thành động từ. Nói an irrigation system, không nói a watering system khi chỉ hệ thống tưới tiêu."
     },
     {
      "w": "fertiliser",
@@ -4112,7 +5280,11 @@ const CONTENT = {
      "vi": "phân bón",
      "col": "chemical fertiliser",
      "ex": "Excessive use of chemical fertiliser can damage the soil in the long term.",
-     "exv": "Việc lạm dụng phân bón hóa học có thể làm hại đất về lâu dài."
+     "exv": "Việc lạm dụng phân bón hóa học có thể làm hại đất về lâu dài.",
+
+     "use": "Danh từ chỉ phân bón; hay đi với chemical fertiliser. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Dạng Anh là fertiliser với -iser, dạng Mỹ là fertilizer với -izer — track này dùng fertiliser. Đừng nhầm với pesticide — fertiliser là phân bón, pesticide là thuốc trừ sâu."
     },
     {
      "w": "pesticide",
@@ -4120,7 +5292,11 @@ const CONTENT = {
      "vi": "thuốc trừ sâu",
      "col": "spray pesticide",
      "ex": "Farmers spray pesticide to protect their crops from insects.",
-     "exv": "Nông dân phun thuốc trừ sâu để bảo vệ cây trồng khỏi côn trùng."
+     "exv": "Nông dân phun thuốc trừ sâu để bảo vệ cây trồng khỏi côn trùng.",
+
+     "use": "Danh từ chỉ thuốc trừ sâu; hay đi với spray pesticide. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Đừng nhầm pesticide với fertiliser: pesticide là thuốc trừ sâu, fertiliser là phân bón. Nói spray pesticide, không nói use pesticide spray khi chỉ phun thuốc."
     },
     {
      "w": "livestock",
@@ -4128,7 +5304,11 @@ const CONTENT = {
      "vi": "gia súc, vật nuôi",
      "col": "raise livestock",
      "ex": "Many families in the area raise livestock as their main source of income.",
-     "exv": "Nhiều gia đình trong vùng chăn nuôi gia súc làm nguồn thu nhập chính."
+     "exv": "Nhiều gia đình trong vùng chăn nuôi gia súc làm nguồn thu nhập chính.",
+
+     "use": "Danh từ chỉ gia súc; hay đi với raise livestock. Coi là số nhiều khi chỉ đàn gia súc. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Livestock không có dạng số ít riêng — nói livestock are, không nói a livestock hay livestocks. Đừng nhầm với cattle: livestock là gia súc nói chung, cattle chỉ trâu bò."
     },
     {
      "w": "cultivation",
@@ -4136,7 +5316,11 @@ const CONTENT = {
      "vi": "sự canh tác, trồng trọt",
      "col": "rice cultivation",
      "ex": "Rice cultivation requires large amounts of water and careful planning.",
-     "exv": "Canh tác lúa đòi hỏi lượng nước lớn và kế hoạch cẩn thận."
+     "exv": "Canh tác lúa đòi hỏi lượng nước lớn và kế hoạch cẩn thận.",
+
+     "use": "Danh từ không đếm được chỉ sự canh tác; hay đi với rice cultivation. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Đừng thêm -s: cultivation không đếm được khi nói chung. Động từ là cultivate, đừng viết cultivation thành động từ. Nói rice cultivation, không nói rice growing khi viết trang trọng."
     },
     {
      "w": "arable",
@@ -4144,7 +5328,11 @@ const CONTENT = {
      "vi": "có thể canh tác được",
      "col": "arable land",
      "ex": "Only a small proportion of the land is arable in this mountainous region.",
-     "exv": "Chỉ một tỉ lệ nhỏ đất đai có thể canh tác được ở vùng núi này."
+     "exv": "Chỉ một tỉ lệ nhỏ đất đai có thể canh tác được ở vùng núi này.",
+
+     "use": "Tính từ chỉ có thể canh tác được; hay đi trước land. Dùng trong văn viết về nông nghiệp và địa lý.",
+
+     "err": "Arable thường đứng trước danh từ: arable land. Đừng nhầm với fertile — arable là đất có thể canh tác, fertile là đất màu mỡ. Nói arable land, không nói farming land khi chỉ đất canh tác được."
     },
     {
      "w": "orchard",
@@ -4152,7 +5340,11 @@ const CONTENT = {
      "vi": "vườn cây ăn quả",
      "col": "an apple orchard",
      "ex": "The family owns an apple orchard on the hillside near their village.",
-     "exv": "Gia đình sở hữu một vườn táo trên sườn đồi gần làng của họ."
+     "exv": "Gia đình sở hữu một vườn táo trên sườn đồi gần làng của họ.",
+
+     "use": "Danh từ chỉ vườn cây ăn quả; hay đi với an apple orchard. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Đừng nhầm orchard với garden: orchard là vườn cây ăn quả, garden là vườn nói chung. Nói an apple orchard, không nói an apple garden."
     },
     {
      "w": "plough",
@@ -4160,7 +5352,11 @@ const CONTENT = {
      "vi": "cái cày, cày ruộng",
      "col": "plough the field",
      "ex": "In the past, farmers used buffaloes to plough the field.",
-     "exv": "Trong quá khứ, nông dân dùng trâu để cày ruộng."
+     "exv": "Trong quá khứ, nông dân dùng trâu để cày ruộng.",
+
+     "use": "Danh từ chỉ cái cày, động từ chỉ cày ruộng; hay đi với plough the field. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Dạng Anh là plough, dạng Mỹ là plow — track này dùng plough. Đừng đọc âm gh — plough đọc /plaʊ/, gh câm. Nói plough the field, không nói plough the ground khi chỉ cày ruộng."
     },
     {
      "w": "pasture",
@@ -4168,7 +5364,11 @@ const CONTENT = {
      "vi": "đồng cỏ chăn thả",
      "col": "green pasture",
      "ex": "Cattle graze on green pasture throughout the summer months.",
-     "exv": "Gia súc gặm cỏ trên đồng cỏ xanh suốt những tháng mùa hè."
+     "exv": "Gia súc gặm cỏ trên đồng cỏ xanh suốt những tháng mùa hè.",
+
+     "use": "Danh từ chỉ đồng cỏ chăn thả; hay đi với green pasture. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Đừng nhầm pasture với past: pasture là đồng cỏ, past là quá khứ. Nói green pasture, không nói grass pasture khi chỉ đồng cỏ chăn thả."
     },
     {
      "w": "seedling",
@@ -4176,7 +5376,11 @@ const CONTENT = {
      "vi": "cây con, cây giống",
      "col": "plant seedlings",
      "ex": "Workers plant seedlings in neat rows at the start of the season.",
-     "exv": "Công nhân trồng cây con thành những hàng ngay ngắn vào đầu vụ."
+     "exv": "Công nhân trồng cây con thành những hàng ngay ngắn vào đầu vụ.",
+
+     "use": "Danh từ chỉ cây con, cây giống; hay đi với plant seedlings. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Đừng nhầm seedling với seed: seedling là cây con đã mọc, seed là hạt giống. Nói plant seedlings, không nói plant seeds khi chỉ trồng cây con."
     },
         {
      "w": "soil",
@@ -4184,7 +5388,11 @@ const CONTENT = {
      "vi": "đất trồng, đất",
      "col": "fertile soil",
      "ex": "Crops grow best in fertile soil that contains plenty of natural nutrients.",
-     "exv": "Cây trồng phát triển tốt nhất trong đất trồng phì nhiêu chứa nhiều chất dinh dưỡng tự nhiên."
+     "exv": "Cây trồng phát triển tốt nhất trong đất trồng phì nhiêu chứa nhiều chất dinh dưỡng tự nhiên.",
+
+     "use": "Danh từ không đếm được chỉ đất trồng; hay đi với fertile soil. Dùng trong văn viết về nông nghiệp và môi trường.",
+
+     "err": "Đừng thêm -s: soil không đếm được khi nói chung. Đừng nhầm với ground — soil là đất trồng giàu dinh dưỡng, ground là mặt đất nói chung. Nói fertile soil, không nói fertile ground khi chỉ đất trồng."
     },
     {
      "w": "yield",
@@ -4192,7 +5400,11 @@ const CONTENT = {
      "vi": "sản lượng, năng suất cây trồng",
      "col": "a high yield",
      "ex": "New farming methods have produced a high yield of rice this season.",
-     "exv": "Các phương pháp canh tác mới đã cho sản lượng lúa cao trong vụ này."
+     "exv": "Các phương pháp canh tác mới đã cho sản lượng lúa cao trong vụ này.",
+
+     "use": "Danh từ chỉ sản lượng; hay đi với a high yield. Động từ yield nghĩa là cho ra, sản xuất. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Đừng nhầm yield với year: yield là sản lượng, year là năm. Nói a high yield, không nói a high production khi chỉ sản lượng cây trồng."
     },
     {
      "w": "dairy",
@@ -4200,7 +5412,11 @@ const CONTENT = {
      "vi": "thuộc về sữa, ngành sữa",
      "col": "a dairy farm",
      "ex": "She grew up on a dairy farm where cows were milked every morning.",
-     "exv": "Cô ấy lớn lên ở một trang trại bò sữa nơi bò được vắt sữa mỗi sáng."
+     "exv": "Cô ấy lớn lên ở một trang trại bò sữa nơi bò được vắt sữa mỗi sáng.",
+
+     "use": "Tính từ chỉ thuộc về sữa; hay đi với a dairy farm, dairy products. Dùng trong văn viết về nông nghiệp và thực phẩm.",
+
+     "err": "Đừng nhầm dairy với daily: dairy là thuộc sữa, daily là hằng ngày. Nói a dairy farm, không nói a milk farm."
     },
     {
      "w": "barn",
@@ -4208,7 +5424,11 @@ const CONTENT = {
      "vi": "nhà kho, chuồng trại",
      "col": "a wooden barn",
      "ex": "The farmer stored grain and tools in a wooden barn.",
-     "exv": "Người nông dân cất giữ ngũ cốc và dụng cụ trong một nhà kho bằng gỗ."
+     "exv": "Người nông dân cất giữ ngũ cốc và dụng cụ trong một nhà kho bằng gỗ.",
+
+     "use": "Danh từ chỉ nhà kho, chuồng trại; hay đi với a wooden barn. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Đừng nhầm barn với bar: barn là nhà kho nông trại, bar là quán rượu. Nói a wooden barn, không nói a wood barn — wooden là tính từ."
     },
     {
      "w": "sowing",
@@ -4216,7 +5436,11 @@ const CONTENT = {
      "vi": "sự gieo hạt",
      "col": "sowing seeds",
      "ex": "Sowing seeds at the right time is essential for a successful crop.",
-     "exv": "Gieo hạt đúng thời điểm là điều thiết yếu cho một vụ mùa thành công."
+     "exv": "Gieo hạt đúng thời điểm là điều thiết yếu cho một vụ mùa thành công.",
+
+     "use": "Danh từ chỉ sự gieo hạt; hay đi với sowing seeds. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Đừng nhầm sowing với sewing: sowing là gieo hạt, sewing là may vá. Nói sowing seeds, không nói sowing plants khi chỉ gieo hạt."
     },
     {
      "w": "grain",
@@ -4224,7 +5448,11 @@ const CONTENT = {
      "vi": "ngũ cốc, hạt lương thực",
      "col": "grain production",
      "ex": "Climate change is expected to reduce grain production in some of the driest regions of the world.",
-     "exv": "Biến đổi khí hậu được dự báo sẽ làm giảm sản lượng ngũ cốc ở một số vùng khô hạn nhất trên thế giới."
+     "exv": "Biến đổi khí hậu được dự báo sẽ làm giảm sản lượng ngũ cốc ở một số vùng khô hạn nhất trên thế giới.",
+
+     "use": "Danh từ chỉ ngũ cốc; hay đi với grain production. Dùng trong văn viết về nông nghiệp và thực phẩm.",
+
+     "err": "Grain không đếm được khi nói chung về ngũ cốc: grain production, không nói grains production. Đừng nhầm với grand — grain là hạt, grand là vĩ đại."
     },
     {
      "w": "tractor",
@@ -4232,7 +5460,11 @@ const CONTENT = {
      "vi": "máy kéo, máy cày",
      "col": "drive a tractor",
      "ex": "Modern farmers drive a tractor instead of working entirely by hand.",
-     "exv": "Nông dân hiện đại lái máy kéo thay vì làm việc hoàn toàn bằng tay."
+     "exv": "Nông dân hiện đại lái máy kéo thay vì làm việc hoàn toàn bằng tay.",
+
+     "use": "Danh từ chỉ máy kéo; hay đi với drive a tractor. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Đừng nhầm tractor với truck: tractor là máy kéo nông nghiệp, truck là xe tải. Nói drive a tractor, không nói drive tractor thiếu a."
     },
     {
      "w": "fertility",
@@ -4240,7 +5472,11 @@ const CONTENT = {
      "vi": "độ phì nhiêu",
      "col": "soil fertility",
      "ex": "Farmers add compost to improve soil fertility naturally.",
-     "exv": "Nông dân bón phân hữu cơ để cải thiện độ phì nhiêu của đất một cách tự nhiên."
+     "exv": "Nông dân bón phân hữu cơ để cải thiện độ phì nhiêu của đất một cách tự nhiên.",
+
+     "use": "Danh từ không đếm được chỉ độ phì nhiêu; hay đi với soil fertility. Dùng trong văn viết về nông nghiệp.",
+
+     "err": "Đừng thêm -s: fertility không đếm được. Tính từ là fertile, đừng viết fertility thành tính từ. Nói soil fertility, không nói soil fertile khi chỉ độ phì nhiêu."
     }
    ]
   },
@@ -4255,7 +5491,11 @@ const CONTENT = {
      "vi": "sự tiêu thụ",
      "col": "energy consumption",
      "ex": "Energy consumption rises sharply during very hot weather.",
-     "exv": "Mức tiêu thụ năng lượng tăng mạnh trong thời tiết rất nóng."
+     "exv": "Mức tiêu thụ năng lượng tăng mạnh trong thời tiết rất nóng.",
+
+     "use": "Danh từ không đếm được chỉ sự tiêu thụ; hay đi với energy consumption. Dùng trong văn viết về năng lượng và kinh tế.",
+
+     "err": "Đừng thêm -s: consumption không đếm được khi nói chung. Động từ là consume, đừng viết consumption thành động từ. Nói energy consumption, không nói energy consuming."
     },
     {
      "w": "turbine",
@@ -4263,7 +5503,11 @@ const CONTENT = {
      "vi": "tua bin",
      "col": "a wind turbine",
      "ex": "A wind turbine converts moving air into electrical power.",
-     "exv": "Một tua bin gió chuyển đổi không khí chuyển động thành điện năng."
+     "exv": "Một tua bin gió chuyển đổi không khí chuyển động thành điện năng.",
+
+     "use": "Danh từ chỉ tua bin; hay đi với a wind turbine. Dùng trong văn viết về năng lượng.",
+
+     "err": "Đừng nhầm turbine với engine: turbine là tua bin biến năng lượng thành điện, engine là động cơ. Nói a wind turbine, không nói a wind engine."
     },
     {
      "w": "hydroelectric",
@@ -4271,7 +5515,11 @@ const CONTENT = {
      "vi": "thủy điện",
      "col": "hydroelectric power",
      "ex": "Hydroelectric power is generated by water flowing through dams.",
-     "exv": "Thủy điện được tạo ra bởi dòng nước chảy qua các đập."
+     "exv": "Thủy điện được tạo ra bởi dòng nước chảy qua các đập.",
+
+     "use": "Tính từ chỉ thủy điện; hay đi với hydroelectric power. Dùng trong văn viết về năng lượng.",
+
+     "err": "Đừng viết hydro-electric có gạch nối — viết liền hydroelectric. Nói hydroelectric power, không nói water electric power."
     },
     {
      "w": "geothermal",
@@ -4279,7 +5527,11 @@ const CONTENT = {
      "vi": "địa nhiệt",
      "col": "geothermal energy",
      "ex": "Geothermal energy uses heat from below the surface of the Earth.",
-     "exv": "Năng lượng địa nhiệt sử dụng nhiệt từ dưới bề mặt Trái Đất."
+     "exv": "Năng lượng địa nhiệt sử dụng nhiệt từ dưới bề mặt Trái Đất.",
+
+     "use": "Tính từ chỉ địa nhiệt; hay đi với geothermal energy. Dùng trong văn viết về năng lượng.",
+
+     "err": "Đừng viết geo-thermal có gạch nối — viết liền geothermal. Nói geothermal energy, không nói underground heat energy khi chỉ năng lượng địa nhiệt."
     },
     {
      "w": "biomass",
@@ -4287,7 +5539,11 @@ const CONTENT = {
      "vi": "sinh khối",
      "col": "biomass fuel",
      "ex": "Biomass fuel is produced from plant material such as wood and straw.",
-     "exv": "Nhiên liệu sinh khối được sản xuất từ nguyên liệu thực vật như gỗ và rơm."
+     "exv": "Nhiên liệu sinh khối được sản xuất từ nguyên liệu thực vật như gỗ và rơm.",
+
+     "use": "Danh từ không đếm được chỉ sinh khối; hay đi với biomass fuel. Dùng trong văn viết về năng lượng.",
+
+     "err": "Viết liền biomass (một từ), không viết bio mass hai từ. Đừng thêm -s: biomass không đếm được. Nói biomass fuel, không nói bio fuel khi chỉ nhiên liệu sinh khối."
     },
     {
      "w": "insulation",
@@ -4295,7 +5551,11 @@ const CONTENT = {
      "vi": "vật liệu cách nhiệt, sự cách nhiệt",
      "col": "roof insulation",
      "ex": "Good roof insulation keeps houses warm and reduces energy bills.",
-     "exv": "Vật liệu cách nhiệt mái tốt giúp nhà ấm và giảm hóa đơn năng lượng."
+     "exv": "Vật liệu cách nhiệt mái tốt giúp nhà ấm và giảm hóa đơn năng lượng.",
+
+     "use": "Danh từ không đếm được chỉ vật liệu cách nhiệt; hay đi với roof insulation. Dùng trong văn viết về nhà ở và năng lượng.",
+
+     "err": "Đừng thêm -s: insulation không đếm được. Động từ là insulate, đừng viết insulation thành động từ. Nói roof insulation, không nói roof insulate."
     },
     {
      "w": "generator",
@@ -4303,7 +5563,11 @@ const CONTENT = {
      "vi": "máy phát điện",
      "col": "an emergency generator",
      "ex": "The hospital uses an emergency generator when the main supply fails.",
-     "exv": "Bệnh viện sử dụng máy phát điện khẩn cấp khi nguồn chính bị mất."
+     "exv": "Bệnh viện sử dụng máy phát điện khẩn cấp khi nguồn chính bị mất.",
+
+     "use": "Danh từ chỉ máy phát điện; hay đi với an emergency generator. Dùng trong văn viết về năng lượng.",
+
+     "err": "Đừng nhầm generator với engine: generator là máy phát điện, engine là động cơ. Nói an emergency generator, không nói an electric generator khi chỉ máy phát dự phòng."
     },
     {
      "w": "petroleum",
@@ -4311,7 +5575,11 @@ const CONTENT = {
      "vi": "dầu mỏ",
      "col": "petroleum products",
      "ex": "Petroleum products are used to make fuel, plastic and many chemicals.",
-     "exv": "Các sản phẩm từ dầu mỏ được dùng để làm nhiên liệu, nhựa và nhiều hóa chất."
+     "exv": "Các sản phẩm từ dầu mỏ được dùng để làm nhiên liệu, nhựa và nhiều hóa chất.",
+
+     "use": "Danh từ không đếm được chỉ dầu mỏ; hay đi với petroleum products. Dùng trong văn viết về năng lượng.",
+
+     "err": "Đừng thêm -s: petroleum không đếm được. Đừng nhầm với petrol — petroleum là dầu mỏ thô, petrol là xăng. Nói petroleum products, không nói petroleum oils."
     },
     {
      "w": "nuclear",
@@ -4319,7 +5587,11 @@ const CONTENT = {
      "vi": "hạt nhân",
      "col": "nuclear power",
      "ex": "Nuclear power can produce large amounts of electricity from a small amount of fuel.",
-     "exv": "Điện hạt nhân có thể sản xuất lượng điện lớn từ một lượng nhiên liệu nhỏ."
+     "exv": "Điện hạt nhân có thể sản xuất lượng điện lớn từ một lượng nhiên liệu nhỏ.",
+
+     "use": "Tính từ chỉ hạt nhân; hay đi với nuclear power, nuclear energy. Dùng trong văn viết về năng lượng.",
+
+     "err": "Đừng đọc nuclear thành nu-cu-lar sai thứ tự — đọc /ˈnjuːkliə(ɹ)/. Nói nuclear power, không nói atomic power khi chỉ điện hạt nhân hiện đại."
     },
     {
      "w": "outage",
@@ -4327,7 +5599,11 @@ const CONTENT = {
      "vi": "sự mất điện",
      "col": "a power outage",
      "ex": "A power outage left thousands of homes in darkness last night.",
-     "exv": "Một sự cố mất điện khiến hàng nghìn ngôi nhà chìm trong bóng tối đêm qua."
+     "exv": "Một sự cố mất điện khiến hàng nghìn ngôi nhà chìm trong bóng tối đêm qua.",
+
+     "use": "Danh từ chỉ sự mất điện; hay đi với a power outage. Dùng trong văn viết về năng lượng.",
+
+     "err": "Đừng nhầm outage với outrage: outage là mất điện, outrage là sự phẫn nộ. Nói a power outage, không nói a power cut khi viết trang trọng."
     },
     {
      "w": "grid",
@@ -4335,7 +5611,11 @@ const CONTENT = {
      "vi": "lưới điện",
      "col": "the national grid",
      "ex": "Solar farms supply power to the national grid during the day.",
-     "exv": "Các trang trại điện mặt trời cung cấp điện cho lưới điện quốc gia vào ban ngày."
+     "exv": "Các trang trại điện mặt trời cung cấp điện cho lưới điện quốc gia vào ban ngày.",
+
+     "use": "Danh từ chỉ lưới điện; hay đi với the national grid. Dùng trong văn viết về năng lượng.",
+
+     "err": "Luôn có the: the national grid, không nói national grid đứng một mình. Đừng nhầm với network — grid là lưới điện, network là mạng lưới nói chung."
     },
         {
      "w": "fuel",
@@ -4343,7 +5623,11 @@ const CONTENT = {
      "vi": "nhiên liệu",
      "col": "fuel prices",
      "ex": "When fuel prices rise, the cost of transport usually increases too.",
-     "exv": "Khi giá nhiên liệu tăng, chi phí vận chuyển thường cũng tăng."
+     "exv": "Khi giá nhiên liệu tăng, chi phí vận chuyển thường cũng tăng.",
+
+     "use": "Danh từ chỉ nhiên liệu; hay đi với fuel prices. Dùng trong văn viết về năng lượng và giao thông.",
+
+     "err": "Fuel không đếm được khi nói chung: fuel prices, không nói fuels prices. Đừng nhầm với food — fuel là nhiên liệu, food là thực phẩm. Nói fuel prices, không nói petrol prices khi chỉ nhiên liệu nói chung."
     },
     {
      "w": "heating",
@@ -4351,7 +5635,11 @@ const CONTENT = {
      "vi": "hệ thống sưởi",
      "col": "central heating",
      "ex": "Most homes in the north have central heating during the winter.",
-     "exv": "Hầu hết nhà ở miền bắc có hệ thống sưởi trung tâm vào mùa đông."
+     "exv": "Hầu hết nhà ở miền bắc có hệ thống sưởi trung tâm vào mùa đông.",
+
+     "use": "Danh từ chỉ hệ thống sưởi; hay đi với central heating. Dùng trong văn viết về nhà ở.",
+
+     "err": "Đừng nhầm heating với heat: heating là hệ thống sưởi, heat là hơi nóng. Nói central heating, không nói central heat khi chỉ hệ thống sưởi."
     },
     {
      "w": "depletion",
@@ -4359,7 +5647,11 @@ const CONTENT = {
      "vi": "sự cạn kiệt",
      "col": "resource depletion",
      "ex": "Resource depletion is a serious concern as the world uses more raw materials.",
-     "exv": "Sự cạn kiệt tài nguyên là mối lo ngại nghiêm trọng khi thế giới dùng nhiều nguyên liệu thô hơn."
+     "exv": "Sự cạn kiệt tài nguyên là mối lo ngại nghiêm trọng khi thế giới dùng nhiều nguyên liệu thô hơn.",
+
+     "use": "Danh từ không đếm được chỉ sự cạn kiệt; hay đi với resource depletion. Dùng trong văn viết về môi trường và kinh tế.",
+
+     "err": "Đừng thêm -s: depletion không đếm được. Động từ là deplete, đừng viết depletion thành động từ. Nói resource depletion, không nói resource lacking."
     },
     {
      "w": "extraction",
@@ -4367,7 +5659,11 @@ const CONTENT = {
      "vi": "sự khai thác",
      "col": "oil extraction",
      "ex": "Oil extraction in deep water requires complex technology and careful safety checks.",
-     "exv": "Khai thác dầu ở vùng nước sâu đòi hỏi công nghệ phức tạp và kiểm tra an toàn cẩn thận."
+     "exv": "Khai thác dầu ở vùng nước sâu đòi hỏi công nghệ phức tạp và kiểm tra an toàn cẩn thận.",
+
+     "use": "Danh từ không đếm được chỉ sự khai thác; hay đi với oil extraction. Dùng trong văn viết về năng lượng.",
+
+     "err": "Đừng thêm -s: extraction không đếm được khi nói chung. Động từ là extract, đừng viết extraction thành động từ. Nói oil extraction, không nói oil taking."
     },
     {
      "w": "electricity",
@@ -4375,7 +5671,11 @@ const CONTENT = {
      "vi": "điện",
      "col": "generate electricity",
      "ex": "Wind and sunlight can be used to generate electricity for remote villages.",
-     "exv": "Gió và ánh nắng mặt trời có thể được dùng để tạo điện cho những làng xa xôi."
+     "exv": "Gió và ánh nắng mặt trời có thể được dùng để tạo điện cho những làng xa xôi.",
+
+     "use": "Danh từ không đếm được chỉ điện; hay đi với generate electricity. Dùng trong văn viết về năng lượng.",
+
+     "err": "Đừng thêm -s và đừng dùng a: electricity không đếm được, nói generate electricity. Đừng nhầm với electric — electric là tính từ, electricity là danh từ."
     },
     {
      "w": "appliance",
@@ -4383,7 +5683,11 @@ const CONTENT = {
      "vi": "thiết bị gia dụng",
      "col": "a household appliance",
      "ex": "Choosing a household appliance that uses less energy can lower monthly bills.",
-     "exv": "Chọn thiết bị gia dụng dùng ít năng lượng hơn có thể giảm hóa đơn hằng tháng."
+     "exv": "Chọn thiết bị gia dụng dùng ít năng lượng hơn có thể giảm hóa đơn hằng tháng.",
+
+     "use": "Danh từ chỉ thiết bị gia dụng; hay đi với a household appliance. Dùng trong văn viết về nhà ở.",
+
+     "err": "Đừng nhầm appliance với application: appliance là thiết bị gia dụng, application là đơn xin hoặc ứng dụng. Nói a household appliance, không nói a home appliance khi chỉ thiết bị gia dụng."
     },
     {
      "w": "voltage",
@@ -4391,7 +5695,11 @@ const CONTENT = {
      "vi": "điện áp",
      "col": "high voltage",
      "ex": "Workers must take special care near high voltage cables.",
-     "exv": "Công nhân phải đặc biệt cẩn thận gần cáp điện áp cao."
+     "exv": "Công nhân phải đặc biệt cẩn thận gần cáp điện áp cao.",
+
+     "use": "Danh từ không đếm được chỉ điện áp; hay đi với high voltage. Dùng trong văn viết về điện.",
+
+     "err": "Đừng thêm -s: voltage không đếm được khi nói chung. Đừng nhầm với volume — voltage là điện áp, volume là âm lượng hoặc thể tích. Nói high voltage, không nói high electricity."
     },
     {
      "w": "hydropower",
@@ -4399,7 +5707,11 @@ const CONTENT = {
      "vi": "thủy điện, năng lượng nước",
      "col": "a hydropower station",
      "ex": "The new hydropower station provides clean power for the whole valley.",
-     "exv": "Trạm thủy điện mới cung cấp điện sạch cho toàn bộ thung lũng."
+     "exv": "Trạm thủy điện mới cung cấp điện sạch cho toàn bộ thung lũng.",
+
+     "use": "Danh từ không đếm được chỉ thủy điện; hay đi với a hydropower station. Dùng trong văn viết về năng lượng.",
+
+     "err": "Viết liền hydropower (một từ), không viết hydro power hai từ. Đừng nhầm với hydroelectric — hydropower là danh từ chỉ năng lượng nước, hydroelectric là tính từ."
     }
    ]
   },
@@ -4414,7 +5726,11 @@ const CONTENT = {
      "vi": "đô thị lớn",
      "col": "a growing metropolis",
      "ex": "As a growing metropolis, the city needs better public transport to reduce traffic congestion.",
-     "exv": "Là một đô thị lớn đang phát triển, thành phố cần giao thông công cộng tốt hơn để giảm tắc nghẽn giao thông."
+     "exv": "Là một đô thị lớn đang phát triển, thành phố cần giao thông công cộng tốt hơn để giảm tắc nghẽn giao thông.",
+
+     "use": "Danh từ chỉ đô thị lớn; hay đi với a growing metropolis. Dùng trong văn viết về đô thị.",
+
+     "err": "Đừng nhầm metropolis với city: metropolis là đô thị lớn, trung tâm vùng; city là thành phố nói chung. Số nhiều là metropolises, không phải metropolis."
     },
     {
      "w": "suburb",
@@ -4422,7 +5738,11 @@ const CONTENT = {
      "vi": "vùng ngoại ô",
      "col": "a quiet suburb",
      "ex": "Many families move to a quiet suburb to enjoy more living space.",
-     "exv": "Nhiều gia đình chuyển đến vùng ngoại ô yên tĩnh để có không gian sống rộng hơn."
+     "exv": "Nhiều gia đình chuyển đến vùng ngoại ô yên tĩnh để có không gian sống rộng hơn.",
+
+     "use": "Danh từ chỉ vùng ngoại ô; hay đi với a quiet suburb. Dùng trong văn viết về đô thị.",
+
+     "err": "Đừng nhầm suburb với village: suburb là ngoại ô của thành phố, village là làng nông thôn. Nói a quiet suburb, không nói a quiet outskirt khi chỉ ngoại ô."
     },
     {
      "w": "density",
@@ -4430,7 +5750,11 @@ const CONTENT = {
      "vi": "mật độ",
      "col": "population density",
      "ex": "Population density is much higher in coastal cities than in remote mountain areas.",
-     "exv": "Mật độ dân số ở các thành phố ven biển cao hơn nhiều so với các vùng núi xa xôi."
+     "exv": "Mật độ dân số ở các thành phố ven biển cao hơn nhiều so với các vùng núi xa xôi.",
+
+     "use": "Danh từ không đếm được chỉ mật độ; hay đi với population density. Dùng trong văn viết về đô thị và địa lý.",
+
+     "err": "Đừng thêm -s: density không đếm được khi nói chung. Tính từ là dense, đừng viết density thành tính từ. Nói population density, không nói people density."
     },
     {
      "w": "high-rise",
@@ -4438,7 +5762,11 @@ const CONTENT = {
      "vi": "nhà cao tầng",
      "col": "a high-rise building",
      "ex": "A high-rise building can provide homes for hundreds of families on a small plot of land.",
-     "exv": "Một tòa nhà cao tầng có thể cung cấp nhà ở cho hàng trăm gia đình trên một mảnh đất nhỏ."
+     "exv": "Một tòa nhà cao tầng có thể cung cấp nhà ở cho hàng trăm gia đình trên một mảnh đất nhỏ.",
+
+     "use": "Cụm tính từ chỉ nhà cao tầng; hay đi với a high-rise building. Dùng trong văn viết về đô thị.",
+
+     "err": "Viết có gạch nối high-rise khi đứng trước danh từ. Đừng viết highrise liền — đúng là high-rise. Nói a high-rise building, không nói a tall building khi chỉ nhà cao tầng."
     },
     {
      "w": "resident",
@@ -4446,7 +5774,11 @@ const CONTENT = {
      "vi": "cư dân",
      "col": "a local resident",
      "ex": "A local resident said the new park had improved the area greatly.",
-     "exv": "Một cư dân địa phương cho biết công viên mới đã cải thiện khu vực rất nhiều."
+     "exv": "Một cư dân địa phương cho biết công viên mới đã cải thiện khu vực rất nhiều.",
+
+     "use": "Danh từ chỉ cư dân; hay đi với a local resident. Dùng trong văn viết về đô thị.",
+
+     "err": "Đừng nhầm resident với citizen: resident là cư dân sống ở một nơi, citizen là công dân có quốc tịch. Nói a local resident, không nói a local citizen khi chỉ cư dân."
     },
     {
      "w": "sprawl",
@@ -4454,7 +5786,11 @@ const CONTENT = {
      "vi": "sự mở rộng đô thị thiếu quy hoạch",
      "col": "urban sprawl",
      "ex": "Urban sprawl can destroy farmland around growing cities.",
-     "exv": "Sự mở rộng đô thị thiếu quy hoạch có thể phá hủy đất nông nghiệp quanh các thành phố đang phát triển."
+     "exv": "Sự mở rộng đô thị thiếu quy hoạch có thể phá hủy đất nông nghiệp quanh các thành phố đang phát triển.",
+
+     "use": "Danh từ không đếm được chỉ sự mở rộng đô thị thiếu quy hoạch; hay đi với urban sprawl. Dùng trong văn viết về đô thị.",
+
+     "err": "Đừng thêm -s: sprawl không đếm được khi chỉ sự mở rộng đô thị. Động từ sprawl nghĩa là lan ra, đừng viết sprawl thành tính từ. Nói urban sprawl, không nói city sprawl."
     },
     {
      "w": "amenities",
@@ -4462,7 +5798,11 @@ const CONTENT = {
      "vi": "tiện ích, tiện nghi công cộng",
      "col": "local amenities",
      "ex": "Good local amenities such as shops and schools are important for families.",
-     "exv": "Các tiện ích địa phương tốt như cửa hàng và trường học rất quan trọng với gia đình."
+     "exv": "Các tiện ích địa phương tốt như cửa hàng và trường học rất quan trọng với gia đình.",
+
+     "use": "Danh từ số nhiều chỉ tiện ích công cộng; hay đi với local amenities. Dùng trong văn viết về đô thị.",
+
+     "err": "Amenities luôn dùng số nhiều, không có dạng số ít amenity trong nghĩa tiện ích. Nói local amenities, không nói local amenity khi chỉ tiện ích chung."
     },
     {
      "w": "outskirts",
@@ -4470,7 +5810,11 @@ const CONTENT = {
      "vi": "vùng rìa thành phố",
      "col": "on the outskirts",
      "ex": "New housing is often built on the outskirts of the city.",
-     "exv": "Nhà ở mới thường được xây ở vùng rìa thành phố."
+     "exv": "Nhà ở mới thường được xây ở vùng rìa thành phố.",
+
+     "use": "Danh từ số nhiều chỉ vùng rìa thành phố; hay đi với on the outskirts. Dùng trong văn viết về đô thị.",
+
+     "err": "Outskirts luôn dùng số nhiều và đi với on: on the outskirts of the city, không nói in the outskirts. Đừng viết outskirt số ít."
     },
     {
      "w": "skyline",
@@ -4478,7 +5822,11 @@ const CONTENT = {
      "vi": "đường chân trời với các tòa nhà",
      "col": "a city skyline",
      "ex": "At night, the city skyline is lit by thousands of windows.",
-     "exv": "Vào ban đêm, đường chân trời của thành phố được thắp sáng bởi hàng nghìn cửa sổ."
+     "exv": "Vào ban đêm, đường chân trời của thành phố được thắp sáng bởi hàng nghìn cửa sổ.",
+
+     "use": "Danh từ chỉ đường chân trời với các tòa nhà; hay đi với a city skyline. Dùng trong văn viết về đô thị.",
+
+     "err": "Viết liền skyline (một từ), không viết sky line hai từ. Đừng nhầm với horizon — skyline là đường chân trời có tòa nhà, horizon là đường chân trời nói chung."
     },
     {
      "w": "housing estate",
@@ -4486,7 +5834,11 @@ const CONTENT = {
      "vi": "khu nhà ở, khu dân cư",
      "col": "a new housing estate",
      "ex": "A new housing estate is being built near the railway station.",
-     "exv": "Một khu nhà ở mới đang được xây gần ga xe lửa."
+     "exv": "Một khu nhà ở mới đang được xây gần ga xe lửa.",
+
+     "use": "Cụm danh từ chỉ khu nhà ở; hay đi với a new housing estate. Dùng trong văn viết về đô thị, từ Anh-Anh.",
+
+     "err": "Housing estate là từ Anh-Anh; tiếng Mỹ nói housing development. Nói a new housing estate, không nói a new house estate."
     },
     {
      "w": "metropolitan",
@@ -4494,7 +5846,11 @@ const CONTENT = {
      "vi": "thuộc đô thị lớn",
      "col": "a metropolitan area",
      "ex": "Public transport is essential in a large metropolitan area.",
-     "exv": "Giao thông công cộng là thiết yếu ở một khu đô thị lớn."
+     "exv": "Giao thông công cộng là thiết yếu ở một khu đô thị lớn.",
+
+     "use": "Tính từ chỉ thuộc đô thị lớn; hay đi với a metropolitan area. Dùng trong văn viết về đô thị.",
+
+     "err": "Đừng nhầm metropolitan với metropolis: metropolitan là tính từ, metropolis là danh từ. Nói a metropolitan area, không nói a metropolis area."
     },
     {
      "w": "dwelling",
@@ -4502,7 +5858,11 @@ const CONTENT = {
      "vi": "nơi ở, nhà ở",
      "col": "a private dwelling",
      "ex": "Each private dwelling in the block has its own small balcony.",
-     "exv": "Mỗi nhà ở riêng trong khu nhà đều có ban công nhỏ của riêng mình."
+     "exv": "Mỗi nhà ở riêng trong khu nhà đều có ban công nhỏ của riêng mình.",
+
+     "use": "Danh từ chỉ nơi ở; hay đi với a private dwelling. Dùng trong văn viết trang trọng về nhà ở.",
+
+     "err": "Dwelling là từ trang trọng chỉ nơi ở — trong văn nói dùng house hoặc home. Đừng nhầm với building: dwelling là nơi có người ở, building là tòa nhà nói chung."
     },
     {
      "w": "overcrowding",
@@ -4510,7 +5870,11 @@ const CONTENT = {
      "vi": "sự quá đông đúc",
      "col": "severe overcrowding",
      "ex": "Severe overcrowding in cities can put pressure on hospitals and schools.",
-     "exv": "Tình trạng quá đông đúc nghiêm trọng ở các thành phố có thể gây áp lực lên bệnh viện và trường học."
+     "exv": "Tình trạng quá đông đúc nghiêm trọng ở các thành phố có thể gây áp lực lên bệnh viện và trường học.",
+
+     "use": "Danh từ không đếm được chỉ sự quá đông đúc; hay đi với severe overcrowding. Dùng trong văn viết về đô thị.",
+
+     "err": "Đừng thêm -s: overcrowding không đếm được. Đừng nhầm với crowded — crowded là tính từ, overcrowding là danh từ. Nói severe overcrowding, không nói serious overcrowding khi chỉ quá đông."
     },
     {
      "w": "commuter",
@@ -4518,7 +5882,11 @@ const CONTENT = {
      "vi": "người đi làm xa hằng ngày",
      "col": "a daily commuter",
      "ex": "A daily commuter may spend two hours travelling to work and back.",
-     "exv": "Một người đi làm xa hằng ngày có thể mất hai giờ để đi làm và trở về."
+     "exv": "Một người đi làm xa hằng ngày có thể mất hai giờ để đi làm và trở về.",
+
+     "use": "Danh từ chỉ người đi làm xa hằng ngày; hay đi với a daily commuter. Dùng trong văn viết về đô thị và giao thông.",
+
+     "err": "Đừng nhầm commuter với passenger: commuter là người đi làm xa hằng ngày, passenger là hành khách nói chung. Nói a daily commuter, không nói a daily passenger khi chỉ người đi làm xa."
     },
     {
      "w": "pavement",
@@ -4526,7 +5894,11 @@ const CONTENT = {
      "vi": "vỉa hè",
      "col": "walk along the pavement",
      "ex": "Children are taught to walk along the pavement rather than in the road for safety reasons.",
-     "exv": "Trẻ em được dạy đi trên vỉa hè thay vì đi dưới lòng đường vì lý do an toàn."
+     "exv": "Trẻ em được dạy đi trên vỉa hè thay vì đi dưới lòng đường vì lý do an toàn.",
+
+     "use": "Danh từ chỉ vỉa hè trong tiếng Anh-Anh; hay đi với walk along the pavement. Dùng trong văn viết về đô thị.",
+
+     "err": "Pavement trong tiếng Anh-Anh là vỉa hè; tiếng Mỹ nói sidewalk — track này dùng pavement. Đừng nhầm với road: pavement là vỉa hè cho người đi bộ, road là đường cho xe."
     },
     {
      "w": "neighbourhood",
@@ -4534,7 +5906,11 @@ const CONTENT = {
      "vi": "khu phố, khu dân cư",
      "col": "a friendly neighbourhood",
      "ex": "She lives in a friendly neighbourhood where people know each other well.",
-     "exv": "Cô ấy sống trong một khu phố thân thiện nơi mọi người biết rõ về nhau."
+     "exv": "Cô ấy sống trong một khu phố thân thiện nơi mọi người biết rõ về nhau.",
+
+     "use": "Danh từ chỉ khu phố; hay đi với a friendly neighbourhood. Dùng trong văn viết về đô thị.",
+
+     "err": "Dạng Anh là neighbourhood với ou, dạng Mỹ là neighborhood với o — track này dùng neighbourhood. Đừng nhầm với neighbour: neighbourhood là khu phố, neighbour là người hàng xóm."
     },
     {
      "w": "redevelopment",
@@ -4542,7 +5918,11 @@ const CONTENT = {
      "vi": "sự tái phát triển, cải tạo đô thị",
      "col": "urban redevelopment",
      "ex": "Urban redevelopment has transformed the old factory district into offices and flats.",
-     "exv": "Cải tạo đô thị đã biến khu nhà máy cũ thành văn phòng và căn hộ."
+     "exv": "Cải tạo đô thị đã biến khu nhà máy cũ thành văn phòng và căn hộ.",
+
+     "use": "Danh từ không đếm được chỉ sự tái phát triển đô thị; hay đi với urban redevelopment. Dùng trong văn viết về đô thị.",
+
+     "err": "Đừng thêm -s: redevelopment không đếm được khi nói chung. Động từ là redevelop, đừng viết redevelopment thành động từ. Nói urban redevelopment, không nói city rebuilding khi viết trang trọng."
     },
     
     {
@@ -4551,7 +5931,11 @@ const CONTENT = {
      "vi": "khu nội thành cũ",
      "col": "the inner city",
      "ex": "Many inner city areas need investment in housing and public services.",
-     "exv": "Nhiều khu nội thành cũ cần đầu tư vào nhà ở và dịch vụ công cộng."
+     "exv": "Nhiều khu nội thành cũ cần đầu tư vào nhà ở và dịch vụ công cộng.",
+
+     "use": "Cụm danh từ chỉ khu nội thành cũ; hay đi với the inner city. Dùng trong văn viết về đô thị.",
+
+     "err": "Luôn có the: the inner city, không nói inner city đứng một mình. Đừng nhầm với downtown — inner city là khu nội thành cũ thường nghèo, downtown là trung tâm thành phố."
     },
     {
      "w": "green space",
@@ -4559,7 +5943,11 @@ const CONTENT = {
      "vi": "không gian xanh",
      "col": "public green space",
      "ex": "Public green space gives people a place to relax and exercise.",
-     "exv": "Không gian xanh công cộng cho mọi người nơi thư giãn và tập thể dục."
+     "exv": "Không gian xanh công cộng cho mọi người nơi thư giãn và tập thể dục.",
+
+     "use": "Cụm danh từ chỉ không gian xanh; hay đi với public green space. Dùng trong văn viết về đô thị.",
+
+     "err": "Viết hai từ riêng green space, không viết greenspace liền. Nói public green space, không nói public green area khi chỉ không gian xanh công cộng."
     }
    ]
   },
@@ -4574,7 +5962,11 @@ const CONTENT = {
      "vi": "đa quốc gia",
      "col": "a multinational company",
      "ex": "A multinational company may employ workers in dozens of countries.",
-     "exv": "Một công ty đa quốc gia có thể thuê lao động ở hàng chục quốc gia."
+     "exv": "Một công ty đa quốc gia có thể thuê lao động ở hàng chục quốc gia.",
+
+     "use": "Tính từ chỉ đa quốc gia; hay đi với a multinational company. Danh từ multinational chỉ công ty đa quốc gia.",
+
+     "err": "Đừng nhầm multinational với international: multinational là công ty có chi nhánh nhiều nước, international là quốc tế nói chung. Nói a multinational company, không nói an international company khi chỉ công ty đa quốc gia."
     },
     {
      "w": "export",
@@ -4582,7 +5974,11 @@ const CONTENT = {
      "vi": "hàng xuất khẩu, sự xuất khẩu",
      "col": "a major export",
      "ex": "Rice is a major export for several countries in Southeast Asia.",
-     "exv": "Gạo là mặt hàng xuất khẩu chính của một số quốc gia ở Đông Nam Á."
+     "exv": "Gạo là mặt hàng xuất khẩu chính của một số quốc gia ở Đông Nam Á.",
+
+     "use": "Danh từ chỉ hàng xuất khẩu; hay đi với a major export. Động từ export nghĩa là xuất khẩu.",
+
+     "err": "Đừng nhầm export với import: export là xuất khẩu ra ngoài, import là nhập khẩu vào. Danh từ export đọc /ˈekspɔːt/, động từ đọc /ɪkˈspɔːt/."
     },
     {
      "w": "import",
@@ -4590,7 +5986,11 @@ const CONTENT = {
      "vi": "hàng nhập khẩu, sự nhập khẩu",
      "col": "the import of oil",
      "ex": "The import of oil has become more expensive in recent years.",
-     "exv": "Việc nhập khẩu dầu đã trở nên đắt đỏ hơn trong những năm gần đây."
+     "exv": "Việc nhập khẩu dầu đã trở nên đắt đỏ hơn trong những năm gần đây.",
+
+     "use": "Danh từ chỉ hàng nhập khẩu; hay đi với the import of oil. Động từ import nghĩa là nhập khẩu.",
+
+     "err": "Đừng nhầm import với export: import là nhập khẩu vào, export là xuất khẩu ra ngoài. Danh từ import đọc /ˈɪmpɔːt/, động từ đọc /ɪmˈpɔːt/."
     },
     {
      "w": "outsourcing",
@@ -4598,7 +5998,11 @@ const CONTENT = {
      "vi": "thuê ngoài",
      "col": "outsourcing jobs",
      "ex": "Outsourcing jobs to other countries can reduce costs for a business.",
-     "exv": "Thuê ngoài công việc sang các quốc gia khác có thể giảm chi phí cho một doanh nghiệp."
+     "exv": "Thuê ngoài công việc sang các quốc gia khác có thể giảm chi phí cho một doanh nghiệp.",
+
+     "use": "Danh từ không đếm được chỉ thuê ngoài; hay đi với outsourcing jobs. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Viết liền outsourcing (một từ), không viết out sourcing hai từ. Đừng thêm -s: outsourcing không đếm được. Nói outsourcing jobs, không nói outsource jobs khi chỉ việc thuê ngoài."
     },
     {
      "w": "supply chain",
@@ -4606,7 +6010,11 @@ const CONTENT = {
      "vi": "chuỗi cung ứng",
      "col": "a global supply chain",
      "ex": "A global supply chain can be disrupted by storms or political problems.",
-     "exv": "Một chuỗi cung ứng toàn cầu có thể bị gián đoạn bởi bão hoặc các vấn đề chính trị."
+     "exv": "Một chuỗi cung ứng toàn cầu có thể bị gián đoạn bởi bão hoặc các vấn đề chính trị.",
+
+     "use": "Cụm danh từ chỉ chuỗi cung ứng; hay đi với a global supply chain. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Viết hai từ riêng supply chain, không viết supplychain liền. Nói a global supply chain, không nói a world supply chain."
     },
     {
      "w": "tariff",
@@ -4614,7 +6022,11 @@ const CONTENT = {
      "vi": "thuế quan",
      "col": "a trade tariff",
      "ex": "A trade tariff makes foreign products more expensive in local shops.",
-     "exv": "Thuế quan thương mại khiến sản phẩm nước ngoài đắt hơn ở các cửa hàng địa phương."
+     "exv": "Thuế quan thương mại khiến sản phẩm nước ngoài đắt hơn ở các cửa hàng địa phương.",
+
+     "use": "Danh từ chỉ thuế quan; hay đi với a trade tariff. Dùng trong văn viết về kinh tế.",
+
+     "err": "Đừng nhầm tariff với tax: tariff là thuế quan đánh vào hàng nhập khẩu, tax là thuế nói chung. Nói a trade tariff, không nói a trade tax khi chỉ thuế quan."
     },
     {
      "w": "interdependence",
@@ -4622,7 +6034,11 @@ const CONTENT = {
      "vi": "sự phụ thuộc lẫn nhau",
      "col": "economic interdependence",
      "ex": "Economic interdependence means that a crisis in one country can affect others.",
-     "exv": "Sự phụ thuộc lẫn nhau về kinh tế có nghĩa là khủng hoảng ở một quốc gia có thể ảnh hưởng đến các quốc gia khác."
+     "exv": "Sự phụ thuộc lẫn nhau về kinh tế có nghĩa là khủng hoảng ở một quốc gia có thể ảnh hưởng đến các quốc gia khác.",
+
+     "use": "Danh từ không đếm được chỉ sự phụ thuộc lẫn nhau; hay đi với economic interdependence. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng thêm -s: interdependence không đếm được. Đừng nhầm với independence — interdependence là phụ thuộc lẫn nhau, independence là độc lập. Nói economic interdependence, không nói economic dependence khi chỉ phụ thuộc lẫn nhau."
     },
     {
      "w": "mobility",
@@ -4630,7 +6046,11 @@ const CONTENT = {
      "vi": "sự di chuyển, tính lưu động",
      "col": "labour mobility",
      "ex": "Labour mobility allows workers to move where jobs are available.",
-     "exv": "Tính lưu động lao động cho phép người lao động di chuyển đến nơi có việc làm."
+     "exv": "Tính lưu động lao động cho phép người lao động di chuyển đến nơi có việc làm.",
+
+     "use": "Danh từ không đếm được chỉ sự di chuyển; hay đi với labour mobility. Dùng trong văn viết về kinh tế.",
+
+     "err": "Đừng thêm -s: mobility không đếm được. Tính từ là mobile, đừng viết mobility thành tính từ. Nói labour mobility, không nói worker mobility khi chỉ sự lưu động lao động."
     },
     {
      "w": "corporation",
@@ -4638,7 +6058,11 @@ const CONTENT = {
      "vi": "tập đoàn, tổng công ty",
      "col": "a large corporation",
      "ex": "A large corporation often has offices in many major cities.",
-     "exv": "Một tập đoàn lớn thường có văn phòng ở nhiều thành phố lớn."
+     "exv": "Một tập đoàn lớn thường có văn phòng ở nhiều thành phố lớn.",
+
+     "use": "Danh từ chỉ tập đoàn; hay đi với a large corporation. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng nhầm corporation với company: corporation là tập đoàn lớn, company là công ty nói chung. Nói a large corporation, không nói a big corporation khi chỉ tập đoàn lớn."
     },
     {
      "w": "overseas",
@@ -4646,7 +6070,11 @@ const CONTENT = {
      "vi": "ở nước ngoài",
      "col": "overseas markets",
      "ex": "Many small firms now sell their products in overseas markets.",
-     "exv": "Nhiều công ty nhỏ hiện bán sản phẩm của họ ở thị trường nước ngoài."
+     "exv": "Nhiều công ty nhỏ hiện bán sản phẩm của họ ở thị trường nước ngoài.",
+
+     "use": "Tính từ và trạng từ chỉ ở nước ngoài; hay đi với overseas markets. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng nhầm overseas với abroad: overseas nhấn mạnh qua biển, abroad là ở nước ngoài nói chung. Nói overseas markets, không nói oversea markets — luôn có s ở cuối."
     },
     {
      "w": "customs",
@@ -4654,7 +6082,11 @@ const CONTENT = {
      "vi": "hải quan",
      "col": "go through customs",
      "ex": "Traders must provide detailed documents when their goods go through customs at the border.",
-     "exv": "Thương nhân phải cung cấp hồ sơ chi tiết khi hàng hóa của họ qua hải quan tại biên giới."
+     "exv": "Thương nhân phải cung cấp hồ sơ chi tiết khi hàng hóa của họ qua hải quan tại biên giới.",
+
+     "use": "Danh từ chỉ hải quan; hay đi với go through customs. Luôn dùng số nhiều. Dùng trong văn viết về thương mại và du lịch.",
+
+     "err": "Customs luôn dùng số nhiều, không có dạng số ít custom trong nghĩa hải quan. Nói go through customs, không nói pass customs khi chỉ qua hải quan."
     },
     {
      "w": "exchange",
@@ -4662,7 +6094,11 @@ const CONTENT = {
      "vi": "sự trao đổi",
      "col": "an exchange programme",
      "ex": "An exchange programme gives students a chance to study in another country.",
-     "exv": "Một chương trình trao đổi cho sinh viên cơ hội học tập ở một quốc gia khác."
+     "exv": "Một chương trình trao đổi cho sinh viên cơ hội học tập ở một quốc gia khác.",
+
+     "use": "Danh từ chỉ sự trao đổi; hay đi với an exchange programme. Động từ exchange nghĩa là trao đổi.",
+
+     "err": "Đừng nhầm exchange với change: exchange là trao đổi hai chiều, change là thay đổi. Nói an exchange programme, không nói a changing programme."
     },
     {
      "w": "workforce",
@@ -4679,7 +6115,11 @@ const CONTENT = {
      "vi": "hậu cần",
      "col": "global logistics",
      "ex": "Efficient global logistics allows fresh food to be transported between continents within a few days.",
-     "exv": "Hậu cần toàn cầu hiệu quả cho phép thực phẩm tươi sống được vận chuyển giữa các châu lục trong vòng vài ngày."
+     "exv": "Hậu cần toàn cầu hiệu quả cho phép thực phẩm tươi sống được vận chuyển giữa các châu lục trong vòng vài ngày.",
+
+     "use": "Danh từ chỉ hậu cần; hay đi với global logistics. Coi là số ít dù tận cùng bằng -s. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Logistics là danh từ số ít dù tận cùng bằng -s: logistics is, không nói logistics are. Đừng viết logistic thiếu s — đúng là lo-gis-tics."
     },
     {
      "w": "expansion",
@@ -4687,7 +6127,11 @@ const CONTENT = {
      "vi": "sự mở rộng",
      "col": "rapid expansion",
      "ex": "The rapid expansion of online shopping has changed how people buy goods.",
-     "exv": "Sự mở rộng nhanh chóng của mua sắm trực tuyến đã thay đổi cách mọi người mua hàng."
+     "exv": "Sự mở rộng nhanh chóng của mua sắm trực tuyến đã thay đổi cách mọi người mua hàng.",
+
+     "use": "Danh từ không đếm được chỉ sự mở rộng; hay đi với rapid expansion. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng thêm -s: expansion không đếm được khi nói chung. Động từ là expand, đừng viết expansion thành động từ. Nói rapid expansion, không nói fast expansion khi chỉ mở rộng nhanh."
     },
     {
      "w": "localisation",
@@ -4695,7 +6139,11 @@ const CONTENT = {
      "vi": "bản địa hóa",
      "col": "product localisation",
      "ex": "Product localisation means adapting goods to suit local tastes and language.",
-     "exv": "Bản địa hóa sản phẩm có nghĩa là điều chỉnh hàng hóa cho phù hợp với sở thích và ngôn ngữ địa phương."
+     "exv": "Bản địa hóa sản phẩm có nghĩa là điều chỉnh hàng hóa cho phù hợp với sở thích và ngôn ngữ địa phương.",
+
+     "use": "Danh từ không đếm được chỉ bản địa hóa; hay đi với product localisation. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Dạng Anh là localisation với -ise, dạng Mỹ là localization với -ize — track này dùng localisation. Đừng nhầm với location — localisation là bản địa hóa, location là địa điểm."
     },
     {
      "w": "connectivity",
@@ -4703,7 +6151,11 @@ const CONTENT = {
      "vi": "khả năng kết nối",
      "col": "internet connectivity",
      "ex": "Better internet connectivity helps rural firms reach customers in other countries.",
-     "exv": "Khả năng kết nối internet tốt hơn giúp các công ty ở nông thôn tiếp cận khách hàng ở các quốc gia khác."
+     "exv": "Khả năng kết nối internet tốt hơn giúp các công ty ở nông thôn tiếp cận khách hàng ở các quốc gia khác.",
+
+     "use": "Danh từ không đếm được chỉ khả năng kết nối; hay đi với internet connectivity. Dùng trong văn viết về công nghệ.",
+
+     "err": "Đừng thêm -s: connectivity không đếm được. Đừng nhầm với connection — connectivity là khả năng kết nối, connection là một kết nối cụ thể. Nói internet connectivity, không nói internet connection khi chỉ khả năng kết nối."
     },
     {
      "w": "worldwide",
@@ -4711,7 +6163,11 @@ const CONTENT = {
      "vi": "trên toàn thế giới",
      "col": "worldwide sales",
      "ex": "Worldwide sales of the product doubled within two years.",
-     "exv": "Doanh số toàn thế giới của sản phẩm đã tăng gấp đôi trong vòng hai năm."
+     "exv": "Doanh số toàn thế giới của sản phẩm đã tăng gấp đôi trong vòng hai năm.",
+
+     "use": "Tính từ và trạng từ chỉ trên toàn thế giới; hay đi với worldwide sales. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Viết liền worldwide (một từ), không viết world wide hai từ. Đừng nhầm với global — worldwide nhấn mạnh khắp nơi trên thế giới, global là toàn cầu nói chung."
     },
     {
      "w": "competition",
@@ -4719,7 +6175,11 @@ const CONTENT = {
      "vi": "sự cạnh tranh",
      "col": "international competition",
      "ex": "International competition forces companies to improve quality and lower prices.",
-     "exv": "Cạnh tranh quốc tế buộc các công ty cải thiện chất lượng và giảm giá."
+     "exv": "Cạnh tranh quốc tế buộc các công ty cải thiện chất lượng và giảm giá.",
+
+     "use": "Danh từ không đếm được chỉ sự cạnh tranh; hay đi với international competition. Dùng trong văn viết về kinh doanh.",
+
+     "err": "Đừng thêm -s: competition không đếm được khi nói chung. Đừng nhầm với competitor — competition là sự cạnh tranh, competitor là đối thủ. Nói international competition, không nói international competitions khi nói chung."
     },
     {
      "w": "cooperation",
@@ -4727,7 +6187,11 @@ const CONTENT = {
      "vi": "sự hợp tác",
      "col": "international cooperation",
      "ex": "International cooperation is needed to solve problems that affect every country.",
-     "exv": "Hợp tác quốc tế là cần thiết để giải quyết các vấn đề ảnh hưởng đến mọi quốc gia."
+     "exv": "Hợp tác quốc tế là cần thiết để giải quyết các vấn đề ảnh hưởng đến mọi quốc gia.",
+
+     "use": "Danh từ không đếm được chỉ sự hợp tác; hay đi với international cooperation. Dùng trong văn viết về chính trị và kinh doanh.",
+
+     "err": "Đừng thêm -s: cooperation không đếm được. Đừng nhầm với corporation — cooperation là hợp tác, corporation là tập đoàn. Nói international cooperation, không nói international cooperations."
     }
    ]
   },
@@ -4742,7 +6206,11 @@ const CONTENT = {
      "vi": "động vật săn mồi",
      "col": "a top predator",
      "ex": "A top predator helps keep the numbers of other animals in balance.",
-     "exv": "Một động vật săn mồi hàng đầu giúp giữ số lượng các loài khác ở mức cân bằng."
+     "exv": "Một động vật săn mồi hàng đầu giúp giữ số lượng các loài khác ở mức cân bằng.",
+
+     "use": "Danh từ chỉ động vật săn mồi; hay đi với a top predator. Dùng trong văn viết về sinh học.",
+
+     "err": "Đừng nhầm predator với prey: predator là kẻ săn mồi, prey là con mồi. Nói a top predator, không nói a top hunter khi chỉ động vật săn mồi đầu chuỗi."
     },
     {
      "w": "prey",
@@ -4750,7 +6218,11 @@ const CONTENT = {
      "vi": "con mồi",
      "col": "hunt prey",
      "ex": "Lions hunt prey mainly at night when temperatures are cooler.",
-     "exv": "Sư tử săn mồi chủ yếu vào ban đêm khi nhiệt độ mát hơn."
+     "exv": "Sư tử săn mồi chủ yếu vào ban đêm khi nhiệt độ mát hơn.",
+
+     "use": "Danh từ chỉ con mồi; hay đi với hunt prey. Động từ prey nghĩa là săn mồi, đi với on hoặc upon.",
+
+     "err": "Đừng nhầm prey với pray: prey là con mồi, pray là cầu nguyện. Động từ prey đi với on: prey on smaller animals, không nói prey smaller animals."
     },
     {
      "w": "mammal",
@@ -4758,7 +6230,11 @@ const CONTENT = {
      "vi": "động vật có vú",
      "col": "a marine mammal",
      "ex": "The dolphin is a marine mammal that breathes air through a hole on its head.",
-     "exv": "Cá heo là động vật có vú sống ở biển thở bằng một lỗ trên đầu."
+     "exv": "Cá heo là động vật có vú sống ở biển thở bằng một lỗ trên đầu.",
+
+     "use": "Danh từ chỉ động vật có vú; hay đi với a marine mammal. Dùng trong văn viết về sinh học.",
+
+     "err": "Đừng nhầm mammal với animal: mammal là động vật có vú, animal là động vật nói chung. Nói a marine mammal, không nói a sea mammal khi chỉ thú biển."
     },
     {
      "w": "reptile",
@@ -4766,7 +6242,11 @@ const CONTENT = {
      "vi": "loài bò sát",
      "col": "a cold-blooded reptile",
      "ex": "A cold-blooded reptile depends on the sun to warm its body.",
-     "exv": "Một loài bò sát máu lạnh phụ thuộc vào mặt trời để làm ấm cơ thể."
+     "exv": "Một loài bò sát máu lạnh phụ thuộc vào mặt trời để làm ấm cơ thể.",
+
+     "use": "Danh từ chỉ loài bò sát; hay đi với a cold-blooded reptile. Dùng trong văn viết về sinh học.",
+
+     "err": "Đừng nhầm reptile với amphibian: reptile là bò sát sống trên cạn, amphibian là lưỡng cư sống cả trên cạn và dưới nước. Nói a cold-blooded reptile, không nói a cold reptile."
     },
     {
      "w": "amphibian",
@@ -4774,7 +6254,11 @@ const CONTENT = {
      "vi": "loài lưỡng cư",
      "col": "a common amphibian",
      "ex": "The frog is a common amphibian that lives both in water and on land.",
-     "exv": "Ếch là loài lưỡng cư phổ biến sống cả dưới nước và trên cạn."
+     "exv": "Ếch là loài lưỡng cư phổ biến sống cả dưới nước và trên cạn.",
+
+     "use": "Danh từ chỉ loài lưỡng cư; hay đi với a common amphibian. Dùng trong văn viết về sinh học.",
+
+     "err": "Đừng nhầm amphibian với reptile: amphibian sống cả trên cạn và dưới nước, reptile sống chủ yếu trên cạn. Nói a common amphibian, không nói a water animal khi chỉ lưỡng cư."
     },
     {
      "w": "nocturnal",
@@ -4782,7 +6266,11 @@ const CONTENT = {
      "vi": "hoạt động về đêm",
      "col": "a nocturnal animal",
      "ex": "The owl is a nocturnal animal that hunts in darkness.",
-     "exv": "Cú là loài hoạt động về đêm săn mồi trong bóng tối."
+     "exv": "Cú là loài hoạt động về đêm săn mồi trong bóng tối.",
+
+     "use": "Tính từ chỉ hoạt động về đêm; hay đi với a nocturnal animal. Trái nghĩa là diurnal. Dùng trong văn viết về sinh học.",
+
+     "err": "Đừng nhầm nocturnal với night: nocturnal là tính từ chỉ hoạt động về đêm, night là danh từ chỉ ban đêm. Nói a nocturnal animal, không nói a night animal."
     },
     {
      "w": "herbivore",
@@ -4790,7 +6278,11 @@ const CONTENT = {
      "vi": "động vật ăn cỏ",
      "col": "a large herbivore",
      "ex": "A large herbivore such as an elephant needs huge amounts of plant food each day.",
-     "exv": "Một động vật ăn cỏ lớn như voi cần lượng thức ăn thực vật khổng lồ mỗi ngày."
+     "exv": "Một động vật ăn cỏ lớn như voi cần lượng thức ăn thực vật khổng lồ mỗi ngày.",
+
+     "use": "Danh từ chỉ động vật ăn cỏ; hay đi với a large herbivore. Dùng trong văn viết về sinh học.",
+
+     "err": "Đừng nhầm herbivore với carnivore: herbivore ăn thực vật, carnivore ăn thịt. Nói a large herbivore, không nói a plant-eating animal khi viết trang trọng."
     },
     {
      "w": "carnivore",
@@ -4798,7 +6290,11 @@ const CONTENT = {
      "vi": "động vật ăn thịt",
      "col": "a strict carnivore",
      "ex": "A strict carnivore cannot survive on plants alone.",
-     "exv": "Một động vật ăn thịt thuần túy không thể sống chỉ bằng thực vật."
+     "exv": "Một động vật ăn thịt thuần túy không thể sống chỉ bằng thực vật.",
+
+     "use": "Danh từ chỉ động vật ăn thịt; hay đi với a strict carnivore. Dùng trong văn viết về sinh học.",
+
+     "err": "Đừng nhầm carnivore với herbivore: carnivore ăn thịt, herbivore ăn thực vật. Nói a strict carnivore, không nói a meat-eating animal khi viết trang trọng."
     },
     {
      "w": "poaching",
@@ -4806,7 +6302,11 @@ const CONTENT = {
      "vi": "săn trộm",
      "col": "elephant poaching",
      "ex": "Elephant poaching remains a serious problem in some parts of Africa.",
-     "exv": "Săn trộm voi vẫn là vấn đề nghiêm trọng ở một số vùng của châu Phi."
+     "exv": "Săn trộm voi vẫn là vấn đề nghiêm trọng ở một số vùng của châu Phi.",
+
+     "use": "Danh từ không đếm được chỉ săn trộm; hay đi với elephant poaching. Dùng trong văn viết về bảo tồn.",
+
+     "err": "Đừng thêm -s: poaching không đếm được. Đừng nhầm với hunting — poaching là săn trộm trái phép, hunting là săn bắn nói chung. Nói elephant poaching, không nói elephant hunting khi chỉ săn trộm."
     },
     {
      "w": "captivity",
@@ -4814,7 +6314,11 @@ const CONTENT = {
      "vi": "tình trạng nuôi nhốt",
      "col": "in captivity",
      "ex": "Some rare animals breed successfully in captivity in modern zoos.",
-     "exv": "Một số loài động vật hiếm sinh sản thành công trong điều kiện nuôi nhốt ở các vườn thú hiện đại."
+     "exv": "Một số loài động vật hiếm sinh sản thành công trong điều kiện nuôi nhốt ở các vườn thú hiện đại.",
+
+     "use": "Danh từ không đếm được chỉ tình trạng nuôi nhốt; hay đi với in captivity. Dùng trong văn viết về động vật.",
+
+     "err": "Nói in captivity, không nói in the captivity. Đừng nhầm với prison — captivity là nuôi nhốt trong sở thú, prison là nhà tù cho người."
     },
     {
      "w": "sanctuary",
@@ -4822,7 +6326,11 @@ const CONTENT = {
      "vi": "khu trú ẩn an toàn cho động vật",
      "col": "a wildlife sanctuary",
      "ex": "A wildlife sanctuary provides a safe home for injured animals.",
-     "exv": "Một khu trú ẩn cho động vật hoang dã cung cấp nơi ở an toàn cho động vật bị thương."
+     "exv": "Một khu trú ẩn cho động vật hoang dã cung cấp nơi ở an toàn cho động vật bị thương.",
+
+     "use": "Danh từ chỉ khu trú ẩn an toàn cho động vật; hay đi với a wildlife sanctuary. Dùng trong văn viết về bảo tồn.",
+
+     "err": "Đừng nhầm sanctuary với zoo: sanctuary là khu trú ẩn bảo vệ động vật, zoo là sở thú trưng bày. Nói a wildlife sanctuary, không nói an animal sanctuary khi chỉ khu bảo tồn."
     },
     {
      "w": "migration",
@@ -4830,7 +6338,11 @@ const CONTENT = {
      "vi": "sự di cư",
      "col": "annual migration",
      "ex": "The annual migration of birds covers thousands of kilometres each year.",
-     "exv": "Cuộc di cư hằng năm của chim bao phủ hàng nghìn ki-lô-mét mỗi năm."
+     "exv": "Cuộc di cư hằng năm của chim bao phủ hàng nghìn ki-lô-mét mỗi năm.",
+
+     "use": "Danh từ chỉ sự di cư; hay đi với annual migration. Dùng trong văn viết về sinh học và xã hội.",
+
+     "err": "Đừng nhầm migration với immigration: migration là di cư nói chung, immigration là nhập cư vào một nước. Nói annual migration, không nói yearly migration khi chỉ di cư hằng năm."
     },
     {
      "w": "hibernation",
@@ -4838,7 +6350,11 @@ const CONTENT = {
      "vi": "sự ngủ đông",
      "col": "enter hibernation",
      "ex": "Bears enter hibernation before the coldest part of winter arrives.",
-     "exv": "Gấu bắt đầu ngủ đông trước khi phần lạnh nhất của mùa đông đến."
+     "exv": "Gấu bắt đầu ngủ đông trước khi phần lạnh nhất của mùa đông đến.",
+
+     "use": "Danh từ không đếm được chỉ sự ngủ đông; hay đi với enter hibernation. Dùng trong văn viết về sinh học.",
+
+     "err": "Nói enter hibernation, không nói go to hibernation. Đừng thêm -s: hibernation không đếm được. Đừng nhầm với sleep — hibernation là ngủ đông dài, sleep là giấc ngủ thường."
     },
     {
      "w": "camouflage",
@@ -4846,7 +6362,11 @@ const CONTENT = {
      "vi": "sự ngụy trang",
      "col": "natural camouflage",
      "ex": "Natural camouflage helps small animals hide from larger hunters.",
-     "exv": "Sự ngụy trang tự nhiên giúp động vật nhỏ trốn khỏi những kẻ săn lớn hơn."
+     "exv": "Sự ngụy trang tự nhiên giúp động vật nhỏ trốn khỏi những kẻ săn lớn hơn.",
+
+     "use": "Danh từ không đếm được chỉ sự ngụy trang; hay đi với natural camouflage. Dùng trong văn viết về sinh học.",
+
+     "err": "Đừng thêm -s: camouflage không đếm được. Đọc /ˈkæməflɑːʒ/, đừng đọc thành ca-mốt-phờ-lát. Nói natural camouflage, không nói nature camouflage."
     },
     {
      "w": "fur",
@@ -4854,7 +6374,11 @@ const CONTENT = {
      "vi": "lông thú",
      "col": "thick fur",
      "ex": "Thick fur protects polar bears from freezing temperatures.",
-     "exv": "Bộ lông dày bảo vệ gấu Bắc Cực khỏi nhiệt độ đóng băng."
+     "exv": "Bộ lông dày bảo vệ gấu Bắc Cực khỏi nhiệt độ đóng băng.",
+
+     "use": "Danh từ không đếm được chỉ lông thú; hay đi với thick fur. Dùng trong văn viết về động vật.",
+
+     "err": "Đừng thêm -s: fur không đếm được khi nói chung. Đừng nhầm với hair — fur là lông thú, hair là tóc hoặc lông người. Nói thick fur, không nói thick hair khi chỉ lông thú."
     },
     {
      "w": "feather",
@@ -4862,7 +6386,11 @@ const CONTENT = {
      "vi": "lông vũ",
      "col": "a soft feather",
      "ex": "A soft feather from the nest showed that birds had lived there recently.",
-     "exv": "Một chiếc lông vũ mềm từ tổ cho thấy chim đã sống ở đó gần đây."
+     "exv": "Một chiếc lông vũ mềm từ tổ cho thấy chim đã sống ở đó gần đây.",
+
+     "use": "Danh từ chỉ lông vũ; hay đi với a soft feather. Dùng trong văn viết về động vật.",
+
+     "err": "Đừng nhầm feather với fur: feather là lông vũ của chim, fur là lông thú. Nói a soft feather, không nói a soft fur khi chỉ lông chim."
     },
     {
      "w": "claw",
@@ -4870,7 +6398,11 @@ const CONTENT = {
      "vi": "móng vuốt",
      "col": "sharp claws",
      "ex": "The cat uses its sharp claws to climb trees quickly.",
-     "exv": "Mèo dùng móng vuốt sắc để leo cây nhanh chóng."
+     "exv": "Mèo dùng móng vuốt sắc để leo cây nhanh chóng.",
+
+     "use": "Danh từ chỉ móng vuốt; hay đi với sharp claws, thường dùng số nhiều. Dùng trong văn viết về động vật.",
+
+     "err": "Thường dùng số nhiều claws khi chỉ móng vuốt của một con vật. Đừng nhầm với nail — claw là móng vuốt của thú, nail là móng tay người. Nói sharp claws, không nói sharp nails khi chỉ móng thú."
     },
     {
      "w": "beak",
@@ -4878,7 +6410,11 @@ const CONTENT = {
      "vi": "mỏ chim",
      "col": "a strong beak",
      "ex": "This bird has a strong beak for cracking hard seeds.",
-     "exv": "Loài chim này có mỏ khỏe để tách các hạt cứng."
+     "exv": "Loài chim này có mỏ khỏe để tách các hạt cứng.",
+
+     "use": "Danh từ chỉ mỏ chim; hay đi với a strong beak. Dùng trong văn viết về động vật.",
+
+     "err": "Đừng nhầm beak với mouth: beak là mỏ chim, mouth là miệng nói chung. Nói a strong beak, không nói a strong mouth khi chỉ mỏ chim."
     },
     {
      "w": "wilderness",
@@ -4886,7 +6422,11 @@ const CONTENT = {
      "vi": "vùng hoang dã",
      "col": "a remote wilderness",
      "ex": "Few people live in this remote wilderness far from any town.",
-     "exv": "Ít người sống ở vùng hoang dã xa xôi này cách xa mọi thị trấn."
+     "exv": "Ít người sống ở vùng hoang dã xa xôi này cách xa mọi thị trấn.",
+
+     "use": "Danh từ không đếm được chỉ vùng hoang dã; hay đi với a remote wilderness. Dùng trong văn viết về địa lý.",
+
+     "err": "Đừng thêm -s: wilderness không đếm được khi nói chung. Đừng nhầm với desert — wilderness là vùng hoang dã, desert là sa mạc. Nói a remote wilderness, không nói a far wilderness."
     },
     {
      "w": "domesticated",
@@ -4894,7 +6434,11 @@ const CONTENT = {
      "vi": "đã thuần hóa",
      "col": "a domesticated animal",
      "ex": "The dog was one of the first domesticated animals kept by humans.",
-     "exv": "Chó là một trong những động vật thuần hóa đầu tiên được con người nuôi."
+     "exv": "Chó là một trong những động vật thuần hóa đầu tiên được con người nuôi.",
+
+     "use": "Tính từ chỉ đã thuần hóa; hay đi với a domesticated animal. Dùng trong văn viết về sinh học và lịch sử.",
+
+     "err": "Đừng nhầm domesticated với domestic: domesticated là đã thuần hóa, domestic là trong nhà hoặc nội địa. Nói a domesticated animal, không nói a domestic animal khi chỉ vật nuôi thuần hóa."
     }
    ]
   },
@@ -4909,7 +6453,11 @@ const CONTENT = {
      "vi": "cổ đại, cổ xưa",
      "col": "ancient history",
      "ex": "Ancient history can teach us how early societies organised themselves.",
-     "exv": "Lịch sử cổ đại có thể dạy chúng ta cách các xã hội sơ khai tự tổ chức."
+     "exv": "Lịch sử cổ đại có thể dạy chúng ta cách các xã hội sơ khai tự tổ chức.",
+
+     "use": "Tính từ chỉ cổ đại; hay đi với ancient history. Dùng trong văn viết về lịch sử.",
+
+     "err": "Đừng nhầm ancient với old: ancient là cổ đại, hàng nghìn năm; old là cũ nói chung. Nói ancient history, không nói old history khi chỉ lịch sử cổ đại."
     },
     {
      "w": "tomb",
@@ -4917,7 +6465,11 @@ const CONTENT = {
      "vi": "lăng mộ, ngôi mộ cổ",
      "col": "an ancient tomb",
      "ex": "Archaeologists discovered an ancient tomb containing pottery and tools that reveal how people lived thousands of years ago.",
-     "exv": "Các nhà khảo cổ học đã phát hiện một lăng mộ cổ chứa đồ gốm và công cụ cho thấy con người sống như thế nào cách đây hàng nghìn năm."
+     "exv": "Các nhà khảo cổ học đã phát hiện một lăng mộ cổ chứa đồ gốm và công cụ cho thấy con người sống như thế nào cách đây hàng nghìn năm.",
+
+     "use": "Danh từ chỉ lăng mộ; hay đi với an ancient tomb. Dùng trong văn viết về lịch sử và khảo cổ.",
+
+     "err": "Đừng nhầm tomb với grave: tomb là lăng mộ lớn, grave là ngôi mộ thường. Nói an ancient tomb, không nói an ancient grave khi chỉ lăng mộ cổ."
     },
     {
      "w": "monument",
@@ -4925,7 +6477,11 @@ const CONTENT = {
      "vi": "đài tưởng niệm, công trình kỷ niệm",
      "col": "a historic monument",
      "ex": "The city is famous for a historic monument in its central square.",
-     "exv": "Thành phố nổi tiếng với một công trình kỷ niệm lịch sử ở quảng trường trung tâm."
+     "exv": "Thành phố nổi tiếng với một công trình kỷ niệm lịch sử ở quảng trường trung tâm.",
+
+     "use": "Danh từ chỉ đài tưởng niệm; hay đi với a historic monument. Dùng trong văn viết về lịch sử.",
+
+     "err": "Đừng nhầm monument với statue: monument là công trình kỷ niệm, statue là tượng một người. Nói a historic monument, không nói a historic statue khi chỉ đài tưởng niệm."
     },
     {
      "w": "ruins",
@@ -4933,7 +6489,11 @@ const CONTENT = {
      "vi": "tàn tích",
      "col": "the ruins of a castle",
      "ex": "Visitors walk among the ruins of a castle built eight centuries ago.",
-     "exv": "Du khách đi dạo giữa tàn tích của một lâu đài được xây tám thế kỷ trước."
+     "exv": "Du khách đi dạo giữa tàn tích của một lâu đài được xây tám thế kỷ trước.",
+
+     "use": "Danh từ số nhiều chỉ tàn tích; hay đi với the ruins of a castle. Dùng trong văn viết về lịch sử.",
+
+     "err": "Ruins luôn dùng số nhiều, không có dạng số ít ruin trong nghĩa tàn tích. Nói the ruins of a castle, không nói the ruin of a castle."
     },
     {
      "w": "emperor",
@@ -4941,7 +6501,11 @@ const CONTENT = {
      "vi": "hoàng đế",
      "col": "a powerful emperor",
      "ex": "A powerful emperor ruled the country for more than forty years.",
-     "exv": "Một hoàng đế quyền lực đã cai trị đất nước hơn bốn mươi năm."
+     "exv": "Một hoàng đế quyền lực đã cai trị đất nước hơn bốn mươi năm.",
+
+     "use": "Danh từ chỉ hoàng đế; hay đi với a powerful emperor. Dùng trong văn viết về lịch sử.",
+
+     "err": "Đừng nhầm emperor với king: emperor là hoàng đế của đế chế, king là vua của một vương quốc. Nói a powerful emperor, không nói a powerful king khi chỉ hoàng đế."
     },
     {
      "w": "dynasty",
@@ -4949,7 +6513,11 @@ const CONTENT = {
      "vi": "triều đại",
      "col": "a ruling dynasty",
      "ex": "The ruling dynasty built many temples and roads during its long rule.",
-     "exv": "Triều đại cầm quyền đã xây nhiều đền và đường trong thời gian cai trị dài của mình."
+     "exv": "Triều đại cầm quyền đã xây nhiều đền và đường trong thời gian cai trị dài của mình.",
+
+     "use": "Danh từ chỉ triều đại; hay đi với a ruling dynasty. Dùng trong văn viết về lịch sử.",
+
+     "err": "Đừng nhầm dynasty với generation: dynasty là triều đại cai trị, generation là thế hệ. Nói a ruling dynasty, không nói a ruling generation."
     },
     {
      "w": "revolution",
@@ -4957,7 +6525,11 @@ const CONTENT = {
      "vi": "cuộc cách mạng",
      "col": "a political revolution",
      "ex": "A political revolution changed the government completely.",
-     "exv": "Một cuộc cách mạng chính trị đã thay đổi hoàn toàn chính phủ."
+     "exv": "Một cuộc cách mạng chính trị đã thay đổi hoàn toàn chính phủ.",
+
+     "use": "Danh từ chỉ cuộc cách mạng; hay đi với a political revolution. Dùng trong văn viết về lịch sử.",
+
+     "err": "Đừng nhầm revolution với rotation: revolution là cách mạng hoặc vòng quay, rotation là sự quay. Nói a political revolution, không nói a political rotation."
     },
     {
      "w": "independence",
@@ -4965,7 +6537,11 @@ const CONTENT = {
      "vi": "sự độc lập",
      "col": "gain independence",
      "ex": "The country gained independence after a long struggle.",
-     "exv": "Đất nước giành được độc lập sau một cuộc đấu tranh lâu dài."
+     "exv": "Đất nước giành được độc lập sau một cuộc đấu tranh lâu dài.",
+
+     "use": "Danh từ không đếm được chỉ sự độc lập; hay đi với gain independence. Dùng trong văn viết về lịch sử.",
+
+     "err": "Nói gain independence, không nói get independence. Đừng thêm -s: independence không đếm được. Trái nghĩa là dependence, không phải undependence."
     },
     {
      "w": "colony",
@@ -4973,7 +6549,11 @@ const CONTENT = {
      "vi": "thuộc địa",
      "col": "a trading colony",
      "ex": "The port town was once a trading colony used by ships from abroad.",
-     "exv": "Thị trấn cảng từng là một thuộc địa thương mại được tàu thuyền nước ngoài sử dụng."
+     "exv": "Thị trấn cảng từng là một thuộc địa thương mại được tàu thuyền nước ngoài sử dụng.",
+
+     "use": "Danh từ chỉ thuộc địa; hay đi với a trading colony. Dùng trong văn viết về lịch sử.",
+
+     "err": "Số nhiều là colonies, đổi y thành ies. Đừng nhầm với country — colony là thuộc địa bị cai trị, country là quốc gia độc lập. Nói a trading colony, không nói a trading country."
     },
     {
      "w": "empire",
@@ -4981,7 +6561,11 @@ const CONTENT = {
      "vi": "đế chế",
      "col": "a vast empire",
      "ex": "A vast empire once stretched across three continents.",
-     "exv": "Một đế chế rộng lớn từng trải dài qua ba châu lục."
+     "exv": "Một đế chế rộng lớn từng trải dài qua ba châu lục.",
+
+     "use": "Danh từ chỉ đế chế; hay đi với a vast empire. Dùng trong văn viết về lịch sử.",
+
+     "err": "Đừng nhầm empire với kingdom: empire là đế chế gồm nhiều vùng, kingdom là vương quốc. Nói a vast empire, không nói a big empire khi chỉ đế chế rộng lớn."
     },
     {
      "w": "archaeologist",
@@ -4989,7 +6573,11 @@ const CONTENT = {
      "vi": "nhà khảo cổ học",
      "col": "a team of archaeologists",
      "ex": "A team of archaeologists discovered tools buried deep underground.",
-     "exv": "Một nhóm các nhà khảo cổ học đã phát hiện công cụ bị chôn sâu dưới lòng đất."
+     "exv": "Một nhóm các nhà khảo cổ học đã phát hiện công cụ bị chôn sâu dưới lòng đất.",
+
+     "use": "Danh từ chỉ nhà khảo cổ học; hay đi với a team of archaeologists. Dùng trong văn viết về lịch sử.",
+
+     "err": "Đừng viết archeologist thiếu a — dạng Anh là archaeologist với ae. Đừng nhầm với historian: archaeologist khai quật hiện vật, historian nghiên cứu tài liệu."
     },
     {
      "w": "excavation",
@@ -4997,7 +6585,11 @@ const CONTENT = {
      "vi": "sự khai quật",
      "col": "an excavation site",
      "ex": "Work at the excavation site revealed the walls of an old house.",
-     "exv": "Công việc tại địa điểm khai quật đã làm lộ ra tường của một ngôi nhà cũ."
+     "exv": "Công việc tại địa điểm khai quật đã làm lộ ra tường của một ngôi nhà cũ.",
+
+     "use": "Danh từ chỉ sự khai quật; hay đi với an excavation site. Dùng trong văn viết về khảo cổ.",
+
+     "err": "Đừng nhầm excavation với exploration: excavation là khai quật, exploration là thám hiểm. Động từ là excavate, đừng viết excavation thành động từ."
     },
     {
      "w": "preservation",
@@ -5005,7 +6597,11 @@ const CONTENT = {
      "vi": "sự bảo tồn, gìn giữ",
      "col": "the preservation of old buildings",
      "ex": "The preservation of old buildings helps future visitors understand the past.",
-     "exv": "Việc bảo tồn các tòa nhà cũ giúp du khách tương lai hiểu về quá khứ."
+     "exv": "Việc bảo tồn các tòa nhà cũ giúp du khách tương lai hiểu về quá khứ.",
+
+     "use": "Danh từ chỉ sự bảo tồn; hay đi với the preservation of old buildings. Dùng trong văn viết về lịch sử.",
+
+     "err": "Đừng nhầm preservation với conservation: preservation là gìn giữ nguyên trạng, conservation là bảo tồn và sử dụng bền vững. Nói the preservation of old buildings, không nói the preserving of old buildings."
     },
     {
      "w": "restoration",
@@ -5013,7 +6609,11 @@ const CONTENT = {
      "vi": "sự trùng tu, phục hồi",
      "col": "a full restoration",
      "ex": "The temple is closed for a full restoration that will take two years.",
-     "exv": "Ngôi đền đóng cửa để trùng tu toàn diện kéo dài hai năm."
+     "exv": "Ngôi đền đóng cửa để trùng tu toàn diện kéo dài hai năm.",
+
+     "use": "Danh từ chỉ sự trùng tu, phục hồi; hay đi với a full restoration. Dùng trong văn viết về lịch sử và kiến trúc.",
+
+     "err": "Đừng nhầm restoration với repair: restoration là trùng tu di tích, repair là sửa chữa đồ vật nói chung. Nói a full restoration, không nói a full repair khi chỉ trùng tu."
     },
     {
      "w": "descendant",
@@ -5021,7 +6621,11 @@ const CONTENT = {
      "vi": "hậu duệ, con cháu",
      "col": "a direct descendant",
      "ex": "He is a direct descendant of the family that built the house.",
-     "exv": "Ông là hậu duệ trực hệ của gia đình đã xây ngôi nhà."
+     "exv": "Ông là hậu duệ trực hệ của gia đình đã xây ngôi nhà.",
+
+     "use": "Danh từ chỉ hậu duệ; hay đi với a direct descendant. Dùng trong văn viết về lịch sử và gia đình.",
+
+     "err": "Đừng nhầm descendant với ancestor: descendant là con cháu đời sau, ancestor là tổ tiên đời trước. Nói a direct descendant of, không nói a descendant from."
     },
     {
      "w": "era",
@@ -5029,7 +6633,11 @@ const CONTENT = {
      "vi": "kỷ nguyên, thời đại",
      "col": "a new era",
      "ex": "The arrival of printing began a new era in education.",
-     "exv": "Sự xuất hiện của in ấn đã mở đầu một kỷ nguyên mới trong giáo dục."
+     "exv": "Sự xuất hiện của in ấn đã mở đầu một kỷ nguyên mới trong giáo dục.",
+
+     "use": "Danh từ chỉ kỷ nguyên; hay đi với a new era. Dùng trong văn viết về lịch sử.",
+
+     "err": "Đừng nhầm era với error: era là thời đại, error là lỗi. Nói a new era, không nói a new age khi chỉ kỷ nguyên lịch sử."
     },
     {
      "w": "pyramid",
@@ -5037,7 +6645,11 @@ const CONTENT = {
      "vi": "kim tự tháp",
      "col": "the pyramids of Giza",
      "ex": "The pyramids of Giza remain one of the most remarkable achievements of ancient engineering.",
-     "exv": "Các kim tự tháp ở Giza vẫn là một trong những thành tựu đáng chú ý nhất của kỹ thuật cổ đại."
+     "exv": "Các kim tự tháp ở Giza vẫn là một trong những thành tựu đáng chú ý nhất của kỹ thuật cổ đại.",
+
+     "use": "Danh từ chỉ kim tự tháp; hay đi với the pyramids of Giza. Dùng trong văn viết về lịch sử.",
+
+     "err": "Đừng viết piramid thiếu y — đúng là py-ra-mid. Nói the pyramids of Giza, không nói Giza pyramids khi chỉ kim tự tháp Giza."
     },
     {
      "w": "chronological",
@@ -5045,7 +6657,11 @@ const CONTENT = {
      "vi": "theo thứ tự thời gian",
      "col": "in chronological order",
      "ex": "The events are presented in chronological order in the museum display.",
-     "exv": "Các sự kiện được trình bày theo thứ tự thời gian trong khu trưng bày của bảo tàng."
+     "exv": "Các sự kiện được trình bày theo thứ tự thời gian trong khu trưng bày của bảo tàng.",
+
+     "use": "Tính từ chỉ theo thứ tự thời gian; hay đi với in chronological order. Dùng trong văn viết học thuật.",
+
+     "err": "Nói in chronological order, không nói in chronology order. Đừng viết chronogical thiếu o — đúng là chrono-logical. Trái nghĩa là reverse chronological order."
     },
     {
      "w": "legacy",
@@ -5053,7 +6669,11 @@ const CONTENT = {
      "vi": "di sản để lại",
      "col": "a lasting legacy",
      "ex": "The leader left a lasting legacy of schools and public libraries.",
-     "exv": "Nhà lãnh đạo để lại một di sản lâu dài là các trường học và thư viện công cộng."
+     "exv": "Nhà lãnh đạo để lại một di sản lâu dài là các trường học và thư viện công cộng.",
+
+     "use": "Danh từ chỉ di sản để lại; hay đi với a lasting legacy. Dùng trong văn viết về lịch sử.",
+
+     "err": "Đừng nhầm legacy với legend: legacy là di sản để lại, legend là truyền thuyết. Nói a lasting legacy, không nói a long legacy."
     },
     {
      "w": "fortress",
@@ -5061,7 +6681,11 @@ const CONTENT = {
      "vi": "pháo đài",
      "col": "a stone fortress",
      "ex": "Soldiers defended the stone fortress against attacks from the sea.",
-     "exv": "Binh lính bảo vệ pháo đài đá chống lại các cuộc tấn công từ biển."
+     "exv": "Binh lính bảo vệ pháo đài đá chống lại các cuộc tấn công từ biển.",
+
+     "use": "Danh từ chỉ pháo đài; hay đi với a stone fortress. Dùng trong văn viết về lịch sử.",
+
+     "err": "Đừng nhầm fortress với castle: fortress là pháo đài quân sự, castle là lâu đài. Nói a stone fortress, không nói a stone castle khi chỉ pháo đài."
     }
    ]
   },
@@ -5076,7 +6700,11 @@ const CONTENT = {
      "vi": "vận động viên",
      "col": "an Olympic athlete",
      "ex": "An Olympic athlete trains for many years before reaching the highest level.",
-     "exv": "Một vận động viên Olympic tập luyện nhiều năm trước khi đạt đến trình độ cao nhất."
+     "exv": "Một vận động viên Olympic tập luyện nhiều năm trước khi đạt đến trình độ cao nhất.",
+
+     "use": "Danh từ chỉ vận động viên; hay đi với an Olympic athlete. Dùng trong văn viết về thể thao.",
+
+     "err": "Đừng đọc athlete thành a-thờ-lét — đọc /ˈæθliːt/, âm th là /θ/. Đừng nhầm với athletic — athletic là tính từ, athlete là danh từ."
     },
     {
      "w": "tournament",
@@ -5084,7 +6712,11 @@ const CONTENT = {
      "vi": "giải đấu",
      "col": "a football tournament",
      "ex": "A football tournament in the city attracted teams from twenty schools.",
-     "exv": "Một giải đấu bóng đá trong thành phố thu hút các đội từ hai mươi trường."
+     "exv": "Một giải đấu bóng đá trong thành phố thu hút các đội từ hai mươi trường.",
+
+     "use": "Danh từ chỉ giải đấu; hay đi với a football tournament. Dùng trong văn viết về thể thao.",
+
+     "err": "Đừng nhầm tournament với championship: tournament là giải đấu gồm nhiều trận, championship là giải vô địch. Nói a football tournament, không nói a football competition khi chỉ giải đấu."
     },
     {
      "w": "championship",
@@ -5092,7 +6724,11 @@ const CONTENT = {
      "vi": "giải vô địch",
      "col": "win a championship",
      "ex": "The team worked hard all season to win a championship.",
-     "exv": "Đội đã làm việc chăm chỉ cả mùa để giành chức vô địch."
+     "exv": "Đội đã làm việc chăm chỉ cả mùa để giành chức vô địch.",
+
+     "use": "Danh từ chỉ giải vô địch; hay đi với win a championship. Dùng trong văn viết về thể thao.",
+
+     "err": "Nói win a championship, không nói win the championship khi chỉ giành một chức vô địch nói chung. Đừng nhầm với champion — champion là nhà vô địch, championship là giải vô địch."
     },
     {
      "w": "referee",
@@ -5100,7 +6736,11 @@ const CONTENT = {
      "vi": "trọng tài",
      "col": "a match referee",
      "ex": "The match referee stopped the game because of heavy rain.",
-     "exv": "Trọng tài trận đấu đã dừng trận đấu vì mưa lớn."
+     "exv": "Trọng tài trận đấu đã dừng trận đấu vì mưa lớn.",
+
+     "use": "Danh từ chỉ trọng tài; hay đi với a match referee. Dùng trong văn viết về thể thao.",
+
+     "err": "Đừng nhầm referee với umpire: referee là trọng tài bóng đá, umpire là trọng tài tennis hoặc bóng chày. Nói a match referee, không nói a game referee."
     },
     {
      "w": "opponent",
@@ -5108,7 +6748,11 @@ const CONTENT = {
      "vi": "đối thủ",
      "col": "a strong opponent",
      "ex": "She faced a strong opponent in the final round of the contest.",
-     "exv": "Cô ấy đối mặt với một đối thủ mạnh ở vòng cuối của cuộc thi."
+     "exv": "Cô ấy đối mặt với một đối thủ mạnh ở vòng cuối của cuộc thi.",
+
+     "use": "Danh từ chỉ đối thủ; hay đi với a strong opponent. Dùng trong văn viết về thể thao.",
+
+     "err": "Đừng nhầm opponent với enemy: opponent là đối thủ trong thi đấu, enemy là kẻ thù. Nói a strong opponent, không nói a strong enemy khi chỉ đối thủ thể thao."
     },
     {
      "w": "spectator",
@@ -5116,7 +6760,11 @@ const CONTENT = {
      "vi": "khán giả",
      "col": "thousands of spectators",
      "ex": "Thousands of spectators cheered loudly during the final match.",
-     "exv": "Hàng nghìn khán giả cổ vũ lớn trong trận chung kết."
+     "exv": "Hàng nghìn khán giả cổ vũ lớn trong trận chung kết.",
+
+     "use": "Danh từ chỉ khán giả; hay đi với thousands of spectators, thường dùng số nhiều. Dùng trong văn viết về thể thao.",
+
+     "err": "Đừng nhầm spectator với viewer: spectator là khán giả xem trực tiếp tại sân, viewer là người xem truyền hình. Nói thousands of spectators, không nói thousands of viewers khi chỉ khán giả trên sân."
     },
     {
      "w": "endurance",
@@ -5142,7 +6790,11 @@ const CONTENT = {
      "vi": "sự tập luyện",
      "col": "daily training",
      "ex": "Daily training is necessary for anyone who wants to compete at a high level.",
-     "exv": "Tập luyện hằng ngày là cần thiết cho bất kỳ ai muốn thi đấu ở trình độ cao."
+     "exv": "Tập luyện hằng ngày là cần thiết cho bất kỳ ai muốn thi đấu ở trình độ cao.",
+
+     "use": "Danh từ không đếm được chỉ sự tập luyện; hay đi với daily training. Dùng trong văn viết về thể thao.",
+
+     "err": "Đừng thêm -s: training không đếm được. Đừng nhầm với practice — training là tập luyện có kế hoạch, practice là luyện tập nói chung. Nói daily training, không nói everyday training."
     },
     {
      "w": "recreation",
@@ -5150,7 +6802,11 @@ const CONTENT = {
      "vi": "hoạt động giải trí",
      "col": "outdoor recreation",
      "ex": "Outdoor recreation such as cycling and hiking is popular at weekends.",
-     "exv": "Hoạt động giải trí ngoài trời như đạp xe và đi bộ đường dài phổ biến vào cuối tuần."
+     "exv": "Hoạt động giải trí ngoài trời như đạp xe và đi bộ đường dài phổ biến vào cuối tuần.",
+
+     "use": "Danh từ không đếm được chỉ hoạt động giải trí; hay đi với outdoor recreation. Dùng trong văn viết về đời sống.",
+
+     "err": "Đừng thêm -s: recreation không đếm được khi nói chung. Đừng nhầm với entertainment — recreation là hoạt động giải trí tích cực, entertainment là giải trí nói chung. Nói outdoor recreation, không nói outdoor activities khi viết trang trọng."
     },
     {
      "w": "hobby",
@@ -5158,7 +6814,11 @@ const CONTENT = {
      "vi": "sở thích",
      "col": "a favourite hobby",
      "ex": "Painting is her favourite hobby in her free time.",
-     "exv": "Vẽ tranh là sở thích yêu thích của cô ấy trong thời gian rảnh."
+     "exv": "Vẽ tranh là sở thích yêu thích của cô ấy trong thời gian rảnh.",
+
+     "use": "Danh từ chỉ sở thích; hay đi với a favourite hobby. Dùng trong văn viết về đời sống.",
+
+     "err": "Số nhiều là hobbies, đổi y thành ies. Nói a favourite hobby, không nói a favourite habit — hobby là sở thích, habit là thói quen."
     },
     {
      "w": "gymnasium",
@@ -5166,7 +6826,11 @@ const CONTENT = {
      "vi": "phòng tập thể dục",
      "col": "a school gymnasium",
      "ex": "The school gymnasium is used for basketball and indoor games.",
-     "exv": "Phòng tập của trường được dùng cho bóng rổ và các trò chơi trong nhà."
+     "exv": "Phòng tập của trường được dùng cho bóng rổ và các trò chơi trong nhà.",
+
+     "use": "Danh từ chỉ phòng tập thể dục; hay đi với a school gymnasium. Dạng ngắn trong văn nói là gym.",
+
+     "err": "Đừng viết gymnassium sai chính tả — đúng là gym-na-si-um. Số nhiều là gymnasiums. Trong văn nói dùng gym, không dùng gymnasium."
     },
     {
      "w": "marathon",
@@ -5174,7 +6838,11 @@ const CONTENT = {
      "vi": "cuộc chạy marathon",
      "col": "run a marathon",
      "ex": "Thousands of people run a marathon in the capital each spring.",
-     "exv": "Hàng nghìn người chạy marathon ở thủ đô mỗi mùa xuân."
+     "exv": "Hàng nghìn người chạy marathon ở thủ đô mỗi mùa xuân.",
+
+     "use": "Danh từ chỉ cuộc chạy marathon; hay đi với run a marathon. Dùng trong văn viết về thể thao.",
+
+     "err": "Nói run a marathon, không nói do a marathon. Đừng nhầm với race — marathon là cuộc chạy đường dài 42 km, race là cuộc đua nói chung."
     },
     {
      "w": "sponsorship",
@@ -5182,7 +6850,11 @@ const CONTENT = {
      "vi": "sự tài trợ",
      "col": "corporate sponsorship",
      "ex": "Corporate sponsorship helps small clubs buy equipment and travel to matches.",
-     "exv": "Tài trợ doanh nghiệp giúp các câu lạc bộ nhỏ mua thiết bị và đi lại thi đấu."
+     "exv": "Tài trợ doanh nghiệp giúp các câu lạc bộ nhỏ mua thiết bị và đi lại thi đấu.",
+
+     "use": "Danh từ không đếm được chỉ sự tài trợ; hay đi với corporate sponsorship. Dùng trong văn viết về thể thao và kinh doanh.",
+
+     "err": "Đừng thêm -s: sponsorship không đếm được khi nói chung. Động từ là sponsor, đừng viết sponsorship thành động từ. Nói corporate sponsorship, không nói company sponsorship."
     },
     {
      "w": "victory",
@@ -5190,7 +6862,11 @@ const CONTENT = {
      "vi": "chiến thắng",
      "col": "a narrow victory",
      "ex": "The team celebrated a narrow victory by a single point.",
-     "exv": "Đội ăn mừng một chiến thắng sít sao với cách biệt một điểm."
+     "exv": "Đội ăn mừng một chiến thắng sít sao với cách biệt một điểm.",
+
+     "use": "Danh từ chỉ chiến thắng; hay đi với a narrow victory. Dùng trong văn viết về thể thao.",
+
+     "err": "Đừng nhầm victory với win: victory là danh từ chỉ chiến thắng, win là động từ. Nói a narrow victory, không nói a small victory khi chỉ chiến thắng sát nút."
     },
     {
      "w": "defeat",
@@ -5198,7 +6874,11 @@ const CONTENT = {
      "vi": "thất bại, sự thua trận",
      "col": "suffer a defeat",
      "ex": "Even great teams sometimes suffer a defeat and must learn from it.",
-     "exv": "Ngay cả các đội giỏi đôi khi cũng chịu thất bại và phải học hỏi từ đó."
+     "exv": "Ngay cả các đội giỏi đôi khi cũng chịu thất bại và phải học hỏi từ đó.",
+
+     "use": "Danh từ chỉ thất bại; hay đi với suffer a defeat. Động từ defeat nghĩa là đánh bại.",
+
+     "err": "Nói suffer a defeat, không nói get a defeat. Đừng nhầm với failure — defeat là thua trận, failure là thất bại nói chung. Quá khứ của động từ là defeated."
     },
     {
      "w": "amateur",
@@ -5206,7 +6886,11 @@ const CONTENT = {
      "vi": "nghiệp dư",
      "col": "an amateur player",
      "ex": "An amateur player takes part in sport mainly for enjoyment, not for money.",
-     "exv": "Một người chơi nghiệp dư tham gia thể thao chủ yếu vì niềm vui, không phải vì tiền."
+     "exv": "Một người chơi nghiệp dư tham gia thể thao chủ yếu vì niềm vui, không phải vì tiền.",
+
+     "use": "Danh từ và tính từ chỉ nghiệp dư; hay đi với an amateur player. Trái nghĩa là professional. Dùng trong văn viết về thể thao.",
+
+     "err": "Đừng đọc amateur thành a-ma-tơ — đọc /ˈæmətə(ɹ)/. Đừng nhầm với beginner: amateur là người chơi không chuyên, beginner là người mới bắt đầu."
     },
     {
      "w": "medal",
@@ -5214,7 +6898,11 @@ const CONTENT = {
      "vi": "huy chương",
      "col": "win a gold medal",
      "ex": "Athletes who win a gold medal often become role models for young people in their home country.",
-     "exv": "Các vận động viên giành huy chương vàng thường trở thành hình mẫu cho người trẻ ở quê hương của họ."
+     "exv": "Các vận động viên giành huy chương vàng thường trở thành hình mẫu cho người trẻ ở quê hương của họ.",
+
+     "use": "Danh từ chỉ huy chương; hay đi với win a gold medal. Dùng trong văn viết về thể thao.",
+
+     "err": "Đừng nhầm medal với metal: medal là huy chương, metal là kim loại — đọc gần giống nhau, viết khác nhau. Nói win a gold medal, không nói get a gold medal."
     },
     {
      "w": "teamwork",
@@ -5231,7 +6919,11 @@ const CONTENT = {
      "vi": "sân vận động",
      "col": "a sports stadium",
      "ex": "The new sports stadium can hold fifty thousand people.",
-     "exv": "Sân vận động thể thao mới có thể chứa năm mươi nghìn người."
+     "exv": "Sân vận động thể thao mới có thể chứa năm mươi nghìn người.",
+
+     "use": "Danh từ chỉ sân vận động; hay đi với a sports stadium. Dùng trong văn viết về thể thao.",
+
+     "err": "Số nhiều là stadiums, không phải stadia trong tiếng Anh hiện đại. Đừng nhầm với station — stadium là sân vận động, station là nhà ga. Nói a sports stadium, không nói a sport stadium."
     }
    ]
   },
@@ -5246,7 +6938,11 @@ const CONTENT = {
      "vi": "anh chị em ruột",
      "col": "a younger sibling",
      "ex": "She helps her younger sibling with homework every evening.",
-     "exv": "Cô ấy giúp em của mình làm bài tập mỗi tối."
+     "exv": "Cô ấy giúp em của mình làm bài tập mỗi tối.",
+
+     "use": "Danh từ chỉ anh chị em ruột; hay đi với a younger sibling. Dùng trong văn viết về gia đình.",
+
+     "err": "Sibling là anh chị em ruột không phân biệt trai hay gái — đừng dịch thành em trai hay em gái. Nói a younger sibling, không nói a younger brother or sister khi chỉ chung."
     },
     {
      "w": "spouse",
@@ -5254,7 +6950,11 @@ const CONTENT = {
      "vi": "vợ hoặc chồng",
      "col": "support your spouse",
      "ex": "It is important to support your spouse during difficult times.",
-     "exv": "Điều quan trọng là hỗ trợ vợ hoặc chồng của bạn trong những thời điểm khó khăn."
+     "exv": "Điều quan trọng là hỗ trợ vợ hoặc chồng của bạn trong những thời điểm khó khăn.",
+
+     "use": "Danh từ chỉ vợ hoặc chồng; hay đi với support your spouse. Dùng trong văn viết trang trọng về gia đình.",
+
+     "err": "Spouse là từ trang trọng chỉ vợ hoặc chồng — trong văn nói dùng husband hoặc wife. Đừng viết sponse thiếu u — đúng là spou-se."
     },
     {
      "w": "parenthood",
@@ -5262,7 +6962,11 @@ const CONTENT = {
      "vi": "việc làm cha mẹ",
      "col": "early parenthood",
      "ex": "Early parenthood can be joyful but also very tiring for young couples.",
-     "exv": "Việc làm cha mẹ sớm có thể vui nhưng cũng rất mệt mỏi đối với các cặp đôi trẻ."
+     "exv": "Việc làm cha mẹ sớm có thể vui nhưng cũng rất mệt mỏi đối với các cặp đôi trẻ.",
+
+     "use": "Danh từ không đếm được chỉ việc làm cha mẹ; hay đi với early parenthood. Dùng trong văn viết về gia đình.",
+
+     "err": "Đừng thêm -s: parenthood không đếm được. Đừng nhầm với childhood — parenthood là việc làm cha mẹ, childhood là thời thơ ấu. Nói early parenthood, không nói young parenthood."
     },
     {
      "w": "adulthood",
@@ -5270,7 +6974,11 @@ const CONTENT = {
      "vi": "tuổi trưởng thành",
      "col": "reach adulthood",
      "ex": "Many young people continue to live with their parents after they reach adulthood because housing is expensive.",
-     "exv": "Nhiều người trẻ vẫn tiếp tục sống với cha mẹ sau khi đến tuổi trưởng thành vì nhà ở đắt đỏ."
+     "exv": "Nhiều người trẻ vẫn tiếp tục sống với cha mẹ sau khi đến tuổi trưởng thành vì nhà ở đắt đỏ.",
+
+     "use": "Danh từ không đếm được chỉ tuổi trưởng thành; hay đi với reach adulthood. Dùng trong văn viết về đời sống.",
+
+     "err": "Nói reach adulthood, không nói get adulthood. Đừng thêm -s: adulthood không đếm được. Đừng nhầm với adult — adult là danh từ và tính từ, adulthood là danh từ chỉ giai đoạn."
     },
     {
      "w": "adolescence",
@@ -5278,7 +6986,11 @@ const CONTENT = {
      "vi": "tuổi vị thành niên",
      "col": "during adolescence",
      "ex": "During adolescence, young people become more independent from their parents.",
-     "exv": "Trong tuổi vị thành niên, người trẻ trở nên độc lập hơn với cha mẹ."
+     "exv": "Trong tuổi vị thành niên, người trẻ trở nên độc lập hơn với cha mẹ.",
+
+     "use": "Danh từ không đếm được chỉ tuổi vị thành niên; hay đi với during adolescence. Dùng trong văn viết về tâm lý.",
+
+     "err": "Đừng thêm -s: adolescence không đếm được. Đừng nhầm với teenager — adolescence là giai đoạn tuổi vị thành niên, teenager là người ở tuổi đó. Nói during adolescence, không nói in adolescence."
     },
     {
      "w": "relative",
@@ -5286,7 +6998,11 @@ const CONTENT = {
      "vi": "họ hàng",
      "col": "a close relative",
      "ex": "A close relative often helps the family in times of need.",
-     "exv": "Một người họ hàng thân thiết thường giúp gia đình khi cần."
+     "exv": "Một người họ hàng thân thiết thường giúp gia đình khi cần.",
+
+     "use": "Danh từ chỉ họ hàng; hay đi với a close relative. Tính từ relative nghĩa là tương đối.",
+
+     "err": "Đừng nhầm relative với relationship: relative là danh từ chỉ họ hàng, relationship là mối quan hệ. Nói a close relative, không nói a close relation khi chỉ họ hàng."
     },
     {
      "w": "upbringing",
@@ -5294,7 +7010,11 @@ const CONTENT = {
      "vi": "sự nuôi dạy",
      "col": "a strict upbringing",
      "ex": "A strict upbringing taught him to be polite and hardworking.",
-     "exv": "Sự nuôi dạy nghiêm khắc dạy anh ấy lễ phép và chăm chỉ."
+     "exv": "Sự nuôi dạy nghiêm khắc dạy anh ấy lễ phép và chăm chỉ.",
+
+     "use": "Danh từ không đếm được chỉ sự nuôi dạy; hay đi với a strict upbringing. Dùng trong văn viết về gia đình.",
+
+     "err": "Đừng thêm -s: upbringing không đếm được. Đừng viết up-bringing có gạch nối — viết liền upbringing. Nói a strict upbringing, không nói a strict education khi chỉ cách nuôi dạy."
     },
     {
      "w": "bond",
@@ -5302,7 +7022,11 @@ const CONTENT = {
      "vi": "mối liên kết, tình cảm gắn bó",
      "col": "a strong bond",
      "ex": "There is a strong bond between the two sisters that others find hard to understand.",
-     "exv": "Có một mối liên kết mạnh mẽ giữa hai chị em mà người khác khó hiểu."
+     "exv": "Có một mối liên kết mạnh mẽ giữa hai chị em mà người khác khó hiểu.",
+
+     "use": "Danh từ chỉ mối liên kết; hay đi với a strong bond. Động từ bond nghĩa là gắn bó.",
+
+     "err": "Đừng nhầm bond với band: bond là mối liên kết, band là ban nhạc hoặc dải. Nói a strong bond, không nói a strong band khi chỉ tình cảm gắn bó."
     },
     {
      "w": "divorce",
@@ -5310,7 +7034,11 @@ const CONTENT = {
      "vi": "sự ly hôn",
      "col": "a divorce rate",
      "ex": "The divorce rate has risen in many countries in recent decades.",
-     "exv": "Tỉ lệ ly hôn đã tăng ở nhiều quốc gia trong những thập kỷ gần đây."
+     "exv": "Tỉ lệ ly hôn đã tăng ở nhiều quốc gia trong những thập kỷ gần đây.",
+
+     "use": "Danh từ chỉ sự ly hôn; hay đi với a divorce rate. Động từ divorce nghĩa là ly hôn.",
+
+     "err": "Nói get divorced, không nói get divorce. Đừng nhầm với separation — divorce là ly hôn hợp pháp, separation là ly thân. Nói the divorce rate, không nói divorce rates khi nói chung."
     },
     {
      "w": "marriage",
@@ -5318,7 +7046,11 @@ const CONTENT = {
      "vi": "hôn nhân, cuộc hôn nhân",
      "col": "a happy marriage",
      "ex": "A happy marriage is built on respect and honesty.",
-     "exv": "Một cuộc hôn nhân hạnh phúc được xây dựng trên sự tôn trọng và trung thực."
+     "exv": "Một cuộc hôn nhân hạnh phúc được xây dựng trên sự tôn trọng và trung thực.",
+
+     "use": "Danh từ chỉ hôn nhân; hay đi với a happy marriage. Dùng trong văn viết về gia đình.",
+
+     "err": "Đừng nhầm marriage với wedding: marriage là hôn nhân, wedding là lễ cưới. Nói a happy marriage, không nói a happy wedding khi chỉ cuộc hôn nhân."
     },
     {
      "w": "engagement",
@@ -5326,7 +7058,11 @@ const CONTENT = {
      "vi": "sự đính hôn",
      "col": "an engagement ring",
      "ex": "He gave her an engagement ring at a small family dinner.",
-     "exv": "Anh ấy tặng cô ấy một chiếc nhẫn đính hôn tại một bữa tối gia đình nhỏ."
+     "exv": "Anh ấy tặng cô ấy một chiếc nhẫn đính hôn tại một bữa tối gia đình nhỏ.",
+
+     "use": "Danh từ chỉ sự đính hôn; hay đi với an engagement ring. Dùng trong văn viết về gia đình.",
+
+     "err": "Đừng nhầm engagement với wedding: engagement là đính hôn, wedding là lễ cưới. Nói an engagement ring, không nói a wedding ring khi chỉ nhẫn đính hôn."
     },
     {
      "w": "guardian",
@@ -5334,7 +7070,11 @@ const CONTENT = {
      "vi": "người giám hộ",
      "col": "the child's guardian",
      "ex": "The child's guardian is responsible for his education and health.",
-     "exv": "Người giám hộ của đứa trẻ chịu trách nhiệm về giáo dục và sức khỏe của bé."
+     "exv": "Người giám hộ của đứa trẻ chịu trách nhiệm về giáo dục và sức khỏe của bé.",
+
+     "use": "Danh từ chỉ người giám hộ; hay đi với the child's guardian. Dùng trong văn viết về gia đình và pháp luật.",
+
+     "err": "Đừng nhầm guardian với parent: guardian là người giám hộ hợp pháp, parent là cha mẹ ruột. Nói the child's guardian, không nói the child guardian."
     },
     {
      "w": "household",
@@ -5342,7 +7082,11 @@ const CONTENT = {
      "vi": "hộ gia đình",
      "col": "household chores",
      "ex": "Household chores should be shared fairly among all members.",
-     "exv": "Việc nhà nên được chia sẻ công bằng giữa tất cả các thành viên."
+     "exv": "Việc nhà nên được chia sẻ công bằng giữa tất cả các thành viên.",
+
+     "use": "Danh từ chỉ hộ gia đình; hay đi với household chores. Dùng trong văn viết về gia đình.",
+
+     "err": "Đừng nhầm household với family: household là hộ gia đình sống chung một nhà, family là gia đình theo quan hệ huyết thống. Nói household chores, không nói family chores."
     },
     
     {
@@ -5351,7 +7095,11 @@ const CONTENT = {
      "vi": "trẻ sơ sinh",
      "col": "a newborn baby",
      "ex": "A newborn baby needs constant care during the first few weeks.",
-     "exv": "Một trẻ sơ sinh cần chăm sóc liên tục trong vài tuần đầu."
+     "exv": "Một trẻ sơ sinh cần chăm sóc liên tục trong vài tuần đầu.",
+
+     "use": "Danh từ và tính từ chỉ trẻ sơ sinh; hay đi với a newborn baby. Dùng trong văn viết về gia đình.",
+
+     "err": "Viết liền newborn (một từ), không viết new born hai từ. Nói a newborn baby, không nói a new baby khi chỉ trẻ sơ sinh."
     },
     {
      "w": "affection",
@@ -5359,7 +7107,11 @@ const CONTENT = {
      "vi": "tình cảm yêu thương",
      "col": "show affection",
      "ex": "Grandparents often show affection by telling stories and giving small gifts.",
-     "exv": "Ông bà thường thể hiện tình cảm yêu thương bằng cách kể chuyện và tặng những món quà nhỏ."
+     "exv": "Ông bà thường thể hiện tình cảm yêu thương bằng cách kể chuyện và tặng những món quà nhỏ.",
+
+     "use": "Danh từ không đếm được chỉ tình cảm yêu thương; hay đi với show affection. Dùng trong văn viết về gia đình.",
+
+     "err": "Đừng thêm -s: affection không đếm được. Nói show affection, không nói show affections. Đừng nhầm với love — affection là tình cảm yêu thương nhẹ nhàng, love là tình yêu."
     },
     {
      "w": "trust",
@@ -5367,7 +7119,11 @@ const CONTENT = {
      "vi": "sự tin tưởng",
      "col": "mutual trust",
      "ex": "Mutual trust is the foundation of any close friendship.",
-     "exv": "Sự tin tưởng lẫn nhau là nền tảng của bất kỳ tình bạn thân thiết nào."
+     "exv": "Sự tin tưởng lẫn nhau là nền tảng của bất kỳ tình bạn thân thiết nào.",
+
+     "use": "Danh từ chỉ sự tin tưởng; hay đi với mutual trust. Động từ trust nghĩa là tin tưởng.",
+
+     "err": "Đừng nhầm trust với believe: trust là tin tưởng một người, believe là tin một điều là đúng. Nói mutual trust, không nói mutual believe."
     },
     {
      "w": "conflict",
@@ -5375,7 +7131,11 @@ const CONTENT = {
      "vi": "xung đột, mâu thuẫn",
      "col": "a family conflict",
      "ex": "A family conflict can often be solved by listening calmly to each other.",
-     "exv": "Một mâu thuẫn gia đình thường có thể được giải quyết bằng cách lắng nghe nhau một cách bình tĩnh."
+     "exv": "Một mâu thuẫn gia đình thường có thể được giải quyết bằng cách lắng nghe nhau một cách bình tĩnh.",
+
+     "use": "Danh từ chỉ xung đột; hay đi với a family conflict. Động từ conflict nghĩa là mâu thuẫn.",
+
+     "err": "Đừng nhầm trọng âm: danh từ conflict đọc /ˈkɒnflɪkt/, động từ đọc /kənˈflɪkt/. Nói solve a conflict, không nói finish a conflict."
     },
     {
      "w": "compromise",
@@ -5383,7 +7143,11 @@ const CONTENT = {
      "vi": "sự thỏa hiệp",
      "col": "reach a compromise",
      "ex": "Both sides had to reach a compromise to keep the family united.",
-     "exv": "Cả hai bên phải đạt được thỏa hiệp để giữ gia đình đoàn kết."
+     "exv": "Cả hai bên phải đạt được thỏa hiệp để giữ gia đình đoàn kết.",
+
+     "use": "Danh từ chỉ sự thỏa hiệp; hay đi với reach a compromise. Động từ compromise nghĩa là thỏa hiệp.",
+
+     "err": "Nói reach a compromise, không nói make a compromise. Đừng nhầm với promise — compromise là thỏa hiệp, promise là hứa. Đọc /ˈkɒmpɹəmaɪz/, đừng đọc thành com-pro-mai."
     },
     {
      "w": "ancestor",
@@ -5391,7 +7155,11 @@ const CONTENT = {
      "vi": "tổ tiên",
      "col": "a distant ancestor",
      "ex": "A distant ancestor of hers was a famous doctor in the nineteenth century.",
-     "exv": "Một tổ tiên xa của cô ấy là một bác sĩ nổi tiếng vào thế kỷ mười chín."
+     "exv": "Một tổ tiên xa của cô ấy là một bác sĩ nổi tiếng vào thế kỷ mười chín.",
+
+     "use": "Danh từ chỉ tổ tiên; hay đi với a distant ancestor. Dùng trong văn viết về lịch sử và gia đình.",
+
+     "err": "Đừng nhầm ancestor với descendant: ancestor là tổ tiên đời trước, descendant là con cháu đời sau. Nói a distant ancestor, không nói an old ancestor."
     }
    ]
   },
@@ -6025,7 +7793,11 @@ const CONTENT = {
      "vi": "danh sách việc cần bàn trong cuộc họp",
      "col": "meeting agenda",
      "ex": "Please check the agenda before the meeting starts.",
-     "exv": "Vui lòng xem chương trình họp trước khi cuộc họp bắt đầu."
+     "exv": "Vui lòng xem chương trình họp trước khi cuộc họp bắt đầu.",
+
+     "use": "Danh từ chỉ danh sách việc cần bàn trong cuộc họp; hay đi với meeting agenda, check the agenda. Dùng khi nói về công việc.",
+
+     "err": "Agenda là danh từ số ít dù tận cùng bằng -a: check the agenda, không nói check the agendas khi chỉ một cuộc họp. Đừng nhầm với schedule — agenda là danh sách việc cần bàn, schedule là lịch trình."
     },
     {
      "w": "memo",
@@ -6033,7 +7805,11 @@ const CONTENT = {
      "vi": "bản ghi nhớ ngắn trong công ty",
      "col": "write a memo",
      "ex": "The manager sent a memo about the new office hours.",
-     "exv": "Quản lý đã gửi một bản ghi nhớ về giờ làm việc mới của văn phòng."
+     "exv": "Quản lý đã gửi một bản ghi nhớ về giờ làm việc mới của văn phòng.",
+
+     "use": "Danh từ chỉ bản ghi nhớ ngắn trong công ty; hay đi với write a memo, send a memo. Dùng khi nói về công việc.",
+
+     "err": "Số nhiều là memos, thêm -s. Đừng nhầm với memory — memo là bản ghi nhớ, memory là trí nhớ. Nói write a memo, không nói write memo thiếu a."
     },
     {
      "w": "deadline",
@@ -6041,7 +7817,11 @@ const CONTENT = {
      "vi": "hạn chót phải xong việc",
      "col": "meet a deadline",
      "ex": "We have to meet the deadline this Friday.",
-     "exv": "Chúng ta phải kịp hạn chót vào thứ Sáu này."
+     "exv": "Chúng ta phải kịp hạn chót vào thứ Sáu này.",
+
+     "use": "Danh từ chỉ hạn chót phải xong việc; hay đi với meet a deadline. Dùng khi nói về công việc.",
+
+     "err": "Nói meet a deadline, không nói finish a deadline. Viết liền deadline (một từ), không viết dead line hai từ."
     },
     {
      "w": "briefing",
@@ -6049,7 +7829,11 @@ const CONTENT = {
      "vi": "buổi phổ biến thông tin ngắn trước khi làm việc",
      "col": "a morning briefing",
      "ex": "The team has a short briefing every Monday morning.",
-     "exv": "Cả nhóm có một buổi phổ biến ngắn vào mỗi sáng thứ Hai."
+     "exv": "Cả nhóm có một buổi phổ biến ngắn vào mỗi sáng thứ Hai.",
+
+     "use": "Danh từ chỉ buổi phổ biến thông tin ngắn; hay đi với a morning briefing. Dùng khi nói về công việc.",
+
+     "err": "Đừng nhầm briefing với meeting: briefing là buổi phổ biến thông tin ngắn, meeting là cuộc họp bàn bạc. Nói a morning briefing, không nói a morning meeting khi chỉ buổi phổ biến."
     },
     {
      "w": "update",
@@ -6057,7 +7841,11 @@ const CONTENT = {
      "vi": "thông tin mới nhất về một việc",
      "col": "give an update",
      "ex": "Could you give me an update on the project?",
-     "exv": "Bạn cho tôi biết thông tin mới nhất về dự án được không?"
+     "exv": "Bạn cho tôi biết thông tin mới nhất về dự án được không?",
+
+     "use": "Danh từ chỉ thông tin mới nhất; hay đi với give an update. Động từ update nghĩa là cập nhật.",
+
+     "err": "Nói give me an update on the project, không nói give me an update about the project. Đừng nhầm với news — update là thông tin mới nhất về một việc đang làm, news là tin tức nói chung."
     },
     {
      "w": "teammate",
@@ -6065,7 +7853,11 @@ const CONTENT = {
      "vi": "người cùng nhóm làm việc",
      "col": "a helpful teammate",
      "ex": "Lan is a helpful teammate who always supports others.",
-     "exv": "Lan là một đồng đội nhiệt tình, luôn hỗ trợ mọi người."
+     "exv": "Lan là một đồng đội nhiệt tình, luôn hỗ trợ mọi người.",
+
+     "use": "Danh từ chỉ người cùng nhóm làm việc; hay đi với a helpful teammate. Dùng khi nói về công việc.",
+
+     "err": "Viết liền teammate (một từ), không viết team mate hai từ. Đừng nhầm với colleague — teammate là người cùng nhóm, colleague là đồng nghiệp nói chung."
     },
     {
      "w": "schedule",
@@ -6082,7 +7874,11 @@ const CONTENT = {
      "vi": "hộp thư đến trong email",
      "col": "check your inbox",
      "ex": "Please check your inbox for the meeting invitation.",
-     "exv": "Vui lòng kiểm tra hộp thư đến để xem thư mời họp."
+     "exv": "Vui lòng kiểm tra hộp thư đến để xem thư mời họp.",
+
+     "use": "Danh từ chỉ hộp thư đến trong email; hay đi với check your inbox. Dùng khi nói về công việc.",
+
+     "err": "Viết liền inbox (một từ), không viết in box hai từ. Nói check your inbox, không nói open your inbox khi chỉ kiểm tra thư đến."
     },
     {
      "w": "attachment",
@@ -6090,7 +7886,11 @@ const CONTENT = {
      "vi": "tệp đính kèm trong email",
      "col": "open the attachment",
      "ex": "Do not forget to open the attachment in my email.",
-     "exv": "Đừng quên mở tệp đính kèm trong email của tôi nhé."
+     "exv": "Đừng quên mở tệp đính kèm trong email của tôi nhé.",
+
+     "use": "Danh từ chỉ tệp đính kèm trong email; hay đi với open the attachment. Dùng khi nói về công việc.",
+
+     "err": "Đừng nhầm attachment với attach: attachment là danh từ chỉ tệp đính kèm, attach là động từ đính kèm. Nói open the attachment, không nói open the attach."
     },
     {
      "w": "recipient",
@@ -6098,7 +7898,11 @@ const CONTENT = {
      "vi": "người nhận thư hoặc email",
      "col": "the main recipient",
      "ex": "Check the recipient address before you press send.",
-     "exv": "Hãy kiểm tra địa chỉ người nhận trước khi bấm gửi."
+     "exv": "Hãy kiểm tra địa chỉ người nhận trước khi bấm gửi.",
+
+     "use": "Danh từ chỉ người nhận thư hoặc email; hay đi với the main recipient. Dùng khi nói về công việc.",
+
+     "err": "Đừng nhầm recipient với receiver: recipient là người nhận thư, receiver là người nhận nói chung hoặc máy thu. Nói check the recipient address, không nói check the receiver address khi chỉ người nhận thư."
     },
     {
      "w": "clarify",
@@ -6106,7 +7910,11 @@ const CONTENT = {
      "vi": "làm rõ, giải thích cho rõ",
      "col": "clarify the task",
      "ex": "Could you clarify the task for the new staff?",
-     "exv": "Bạn làm rõ nhiệm vụ cho nhân viên mới được không?"
+     "exv": "Bạn làm rõ nhiệm vụ cho nhân viên mới được không?",
+
+     "use": "Động từ chỉ làm rõ; hay đi với clarify the task. Dùng khi nói về công việc.",
+
+     "err": "Đừng nhầm clarify với clear: clarify là làm rõ bằng giải thích, clear là dọn sạch hoặc rõ ràng. Nói clarify the task, không nói clear the task."
     },
     {
      "w": "confirm",
@@ -6114,7 +7922,11 @@ const CONTENT = {
      "vi": "xác nhận lại cho chắc chắn",
      "col": "confirm the time",
      "ex": "Please confirm the time of the meeting by email.",
-     "exv": "Vui lòng xác nhận thời gian cuộc họp qua email."
+     "exv": "Vui lòng xác nhận thời gian cuộc họp qua email.",
+
+     "use": "Động từ chỉ xác nhận lại; hay đi với confirm the time. Dùng khi nói về công việc.",
+
+     "err": "Confirm đi với tân ngữ trực tiếp: confirm the time, không nói confirm about the time. Đừng nhầm với inform — confirm là xác nhận, inform là thông báo."
     },
     {
      "w": "postpone",
@@ -6122,7 +7934,11 @@ const CONTENT = {
      "vi": "hoãn sang lúc khác",
      "col": "postpone a meeting",
      "ex": "We had to postpone the meeting until next week.",
-     "exv": "Chúng tôi phải hoãn cuộc họp sang tuần sau."
+     "exv": "Chúng tôi phải hoãn cuộc họp sang tuần sau.",
+
+     "use": "Động từ chỉ hoãn sang lúc khác; hay đi với postpone a meeting. Dùng khi nói về công việc.",
+
+     "err": "Đừng nhầm postpone với delay: postpone là hoãn sang thời gian khác đã định, delay là chậm lại không hẹn trước. Nói postpone a meeting until next week, không nói postpone a meeting to next week."
     },
     {
      "w": "reschedule",
@@ -6130,7 +7946,11 @@ const CONTENT = {
      "vi": "đổi sang một giờ khác",
      "col": "reschedule a call",
      "ex": "Can we reschedule our call to Thursday afternoon?",
-     "exv": "Chúng ta đổi cuộc gọi sang chiều thứ Năm được không?"
+     "exv": "Chúng ta đổi cuộc gọi sang chiều thứ Năm được không?",
+
+     "use": "Động từ chỉ đổi sang một giờ khác; hay đi với reschedule a call. Dùng khi nói về công việc.",
+
+     "err": "Đừng viết re-schedule có gạch nối — viết liền reschedule. Nói reschedule a call to Thursday, không nói reschedule a call on Thursday."
     },
     {
      "w": "follow up",
@@ -6138,7 +7958,11 @@ const CONTENT = {
      "vi": "theo dõi tiếp và nhắc lại sau",
      "col": "follow up an email",
      "ex": "I will follow up this email with a phone call tomorrow.",
-     "exv": "Ngày mai tôi sẽ gọi điện để theo dõi tiếp email này."
+     "exv": "Ngày mai tôi sẽ gọi điện để theo dõi tiếp email này.",
+
+     "use": "Cụm động từ chỉ theo dõi tiếp và nhắc lại sau; hay đi với follow up an email. Dùng khi nói về công việc.",
+
+     "err": "Viết hai từ riêng follow up khi làm động từ; follow-up có gạch nối khi làm danh từ hoặc tính từ. Nói follow up an email, không nói follow an email."
     },
     {
      "w": "hand over",
@@ -6146,7 +7970,11 @@ const CONTENT = {
      "vi": "bàn giao việc cho người khác",
      "col": "hand over the work",
      "ex": "She will hand over her work before going on leave.",
-     "exv": "Cô ấy sẽ bàn giao công việc trước khi nghỉ phép."
+     "exv": "Cô ấy sẽ bàn giao công việc trước khi nghỉ phép.",
+
+     "use": "Cụm động từ chỉ bàn giao việc cho người khác; hay đi với hand over the work. Dùng khi nói về công việc.",
+
+     "err": "Viết hai từ riêng hand over khi làm động từ; handover viết liền khi làm danh từ. Nói hand over the work, không nói hand the work khi chỉ bàn giao."
     },
     {
      "w": "summary",
@@ -6154,7 +7982,11 @@ const CONTENT = {
      "vi": "bản tóm tắt ngắn gọn",
      "col": "write a summary",
      "ex": "He wrote a one-page summary of the report.",
-     "exv": "Anh ấy viết một bản tóm tắt dài một trang về báo cáo."
+     "exv": "Anh ấy viết một bản tóm tắt dài một trang về báo cáo.",
+
+     "use": "Danh từ chỉ bản tóm tắt ngắn gọn; hay đi với write a summary. Dùng khi nói về công việc.",
+
+     "err": "Đừng nhầm summary với conclusion: summary là tóm tắt nội dung, conclusion là kết luận. Nói write a summary of the report, không nói write a summary about the report."
     },
     {
      "w": "draft",
@@ -6162,7 +7994,11 @@ const CONTENT = {
      "vi": "bản nháp chưa hoàn chỉnh",
      "col": "the first draft",
      "ex": "This is only the first draft of the email.",
-     "exv": "Đây mới chỉ là bản nháp đầu tiên của email."
+     "exv": "Đây mới chỉ là bản nháp đầu tiên của email.",
+
+     "use": "Danh từ chỉ bản nháp; hay đi với the first draft. Động từ draft nghĩa là soạn thảo.",
+
+     "err": "Đừng nhầm draft với draught: draft là bản nháp, draught là luồng gió hoặc bia hơi. Nói the first draft, không nói the first draught."
     },
     {
      "w": "approve",
@@ -6170,7 +8006,11 @@ const CONTENT = {
      "vi": "phê duyệt, đồng ý cho làm",
      "col": "approve a plan",
      "ex": "The director will approve the plan tomorrow.",
-     "exv": "Giám đốc sẽ phê duyệt kế hoạch vào ngày mai."
+     "exv": "Giám đốc sẽ phê duyệt kế hoạch vào ngày mai.",
+
+     "use": "Động từ chỉ phê duyệt; hay đi với approve a plan. Dùng khi nói về công việc.",
+
+     "err": "Approve đi với tân ngữ trực tiếp: approve a plan, không nói approve for a plan. Đừng nhầm với agree — approve là phê duyệt, agree là đồng ý. Quá khứ là approved, nhân đôi v rồi thêm -ed."
     },
     {
      "w": "urgent",
@@ -6178,7 +8018,11 @@ const CONTENT = {
      "vi": "khẩn cấp, cần làm ngay",
      "col": "an urgent matter",
      "ex": "This is an urgent matter, so please reply soon.",
-     "exv": "Đây là việc khẩn cấp nên hãy trả lời sớm nhé."
+     "exv": "Đây là việc khẩn cấp nên hãy trả lời sớm nhé.",
+
+     "use": "Tính từ chỉ khẩn cấp; hay đi với an urgent matter. Dùng khi nói về công việc.",
+
+     "err": "Đừng nhầm urgent với emergency: urgent là tính từ chỉ khẩn cấp, emergency là danh từ chỉ tình huống khẩn cấp. Nói an urgent matter, không nói an emergency matter."
     }
    ]
   },
@@ -6193,7 +8037,11 @@ const CONTENT = {
      "vi": "vị trí việc làm đang trống",
      "col": "a job vacancy",
      "ex": "The company has a vacancy for a sales assistant in Hanoi.",
-     "exv": "Công ty đang có một vị trí trống cho nhân viên bán hàng tại Hà Nội."
+     "exv": "Công ty đang có một vị trí trống cho nhân viên bán hàng tại Hà Nội.",
+
+     "use": "Danh từ chỉ vị trí việc làm đang trống; hay đi với a job vacancy. Dùng khi nói về việc làm.",
+
+     "err": "Số nhiều là vacancies, đổi y thành ies. Đừng nhầm với vacation — vacancy là vị trí trống, vacation là kỳ nghỉ. Nói a job vacancy, không nói a job vacant khi chỉ vị trí trống."
     },
     {
      "w": "candidate",
@@ -6201,7 +8049,11 @@ const CONTENT = {
      "vi": "người ứng tuyển vào một vị trí",
      "col": "a strong candidate",
      "ex": "She is a strong candidate for the team leader position.",
-     "exv": "Cô ấy là ứng viên sáng giá cho vị trí trưởng nhóm."
+     "exv": "Cô ấy là ứng viên sáng giá cho vị trí trưởng nhóm.",
+
+     "use": "Danh từ chỉ người ứng tuyển; hay đi với a strong candidate for a position. Dùng khi nói về việc làm.",
+
+     "err": "Luôn có for sau candidate: a strong candidate for the position, không nói a strong candidate of the position. Đừng nhầm với applicant — candidate là ứng viên đã qua vòng lọc, applicant là người nộp đơn nói chung."
     },
     {
      "w": "application",
@@ -6209,7 +8061,11 @@ const CONTENT = {
      "vi": "đơn ứng tuyển, hồ sơ xin việc",
      "col": "send an application",
      "ex": "I sent my application to three companies last week.",
-     "exv": "Tuần trước tôi đã gửi hồ sơ ứng tuyển tới ba công ty."
+     "exv": "Tuần trước tôi đã gửi hồ sơ ứng tuyển tới ba công ty.",
+
+     "use": "Danh từ chỉ đơn ứng tuyển; hay đi với send an application. Dùng khi nói về việc làm.",
+
+     "err": "Đừng nhầm application với apply: application là danh từ chỉ đơn, apply là động từ nộp đơn. Nói send an application to a company, không nói send an application for a company."
     },
     {
      "w": "cover letter",
@@ -6217,7 +8073,11 @@ const CONTENT = {
      "vi": "thư xin việc gửi kèm hồ sơ",
      "col": "write a cover letter",
      "ex": "Your cover letter should be short and clear.",
-     "exv": "Thư xin việc của bạn nên ngắn gọn và rõ ràng."
+     "exv": "Thư xin việc của bạn nên ngắn gọn và rõ ràng.",
+
+     "use": "Cụm danh từ chỉ thư xin việc gửi kèm hồ sơ; hay đi với write a cover letter. Dùng khi nói về việc làm.",
+
+     "err": "Viết hai từ riêng cover letter, không viết coverletter liền. Nói write a cover letter, không nói write a covering letter khi chỉ thư xin việc."
     },
     {
      "w": "hire",
@@ -6225,7 +8085,11 @@ const CONTENT = {
      "vi": "tuyển người vào làm việc",
      "col": "hire new staff",
      "ex": "The restaurant plans to hire two new staff this month.",
-     "exv": "Nhà hàng dự định tuyển hai nhân viên mới trong tháng này."
+     "exv": "Nhà hàng dự định tuyển hai nhân viên mới trong tháng này.",
+
+     "use": "Động từ chỉ tuyển người vào làm việc; hay đi với hire new staff. Dùng khi nói về việc làm.",
+
+     "err": "Đừng nhầm hire với fire: hire là tuyển vào, fire là sa thải. Nói hire new staff, không nói hire new staffs — staff không đếm được."
     },
     {
      "w": "shortlist",
@@ -6233,7 +8097,11 @@ const CONTENT = {
      "vi": "danh sách rút gọn các ứng viên tốt nhất",
      "col": "be on the shortlist",
      "ex": "Only five people are on the shortlist for the job.",
-     "exv": "Chỉ có năm người nằm trong danh sách rút gọn cho công việc này."
+     "exv": "Chỉ có năm người nằm trong danh sách rút gọn cho công việc này.",
+
+     "use": "Danh từ chỉ danh sách rút gọn ứng viên; hay đi với be on the shortlist. Động từ shortlist nghĩa là đưa vào danh sách rút gọn.",
+
+     "err": "Viết liền shortlist (một từ), không viết short list hai từ. Nói be on the shortlist, không nói be in the shortlist."
     },
     {
      "w": "reference",
@@ -6241,7 +8109,11 @@ const CONTENT = {
      "vi": "thư giới thiệu về năng lực của bạn",
      "col": "a letter of reference",
      "ex": "My old manager wrote a letter of reference for me.",
-     "exv": "Quản lý cũ đã viết thư giới thiệu cho tôi."
+     "exv": "Quản lý cũ đã viết thư giới thiệu cho tôi.",
+
+     "use": "Danh từ chỉ thư giới thiệu; hay đi với a letter of reference. Dùng khi nói về việc làm.",
+
+     "err": "Nói a letter of reference, không nói a reference letter khi chỉ thư giới thiệu. Đừng nhầm với refer — refer là động từ giới thiệu, reference là danh từ."
     },
     {
      "w": "strength",
@@ -6249,7 +8121,11 @@ const CONTENT = {
      "vi": "điểm mạnh của một người",
      "col": "my main strength",
      "ex": "My main strength is working well with customers.",
-     "exv": "Điểm mạnh lớn nhất của tôi là làm việc tốt với khách hàng."
+     "exv": "Điểm mạnh lớn nhất của tôi là làm việc tốt với khách hàng.",
+
+     "use": "Danh từ chỉ điểm mạnh; hay đi với my main strength. Dùng khi nói về việc làm.",
+
+     "err": "Đừng nhầm strength với strong: strength là danh từ chỉ điểm mạnh, strong là tính từ. Nói my main strength, không nói my main strong."
     },
     {
      "w": "weakness",
@@ -6257,7 +8133,11 @@ const CONTENT = {
      "vi": "điểm yếu cần cải thiện",
      "col": "my biggest weakness",
      "ex": "My biggest weakness is speaking in front of a big group.",
-     "exv": "Điểm yếu lớn nhất của tôi là nói trước một nhóm đông người."
+     "exv": "Điểm yếu lớn nhất của tôi là nói trước một nhóm đông người.",
+
+     "use": "Danh từ chỉ điểm yếu; hay đi với my biggest weakness. Dùng khi nói về việc làm.",
+
+     "err": "Đừng nhầm weakness với weak: weakness là danh từ chỉ điểm yếu, weak là tính từ. Nói my biggest weakness, không nói my biggest weak."
     },
     {
      "w": "reliable",
@@ -6265,7 +8145,11 @@ const CONTENT = {
      "vi": "đáng tin cậy, luôn đúng hẹn",
      "col": "a reliable worker",
      "ex": "Companies in Vietnam value reliable workers highly.",
-     "exv": "Các công ty ở Việt Nam rất coi trọng người lao động đáng tin cậy."
+     "exv": "Các công ty ở Việt Nam rất coi trọng người lao động đáng tin cậy.",
+
+     "use": "Tính từ chỉ đáng tin cậy; hay đi với a reliable worker. Dùng khi nói về việc làm.",
+
+     "err": "Đừng nhầm reliable với rely: reliable là tính từ, rely là động từ. Nói a reliable worker, không nói a rely worker. Động từ đi với on: rely on somebody."
     },
     {
      "w": "punctual",
@@ -6273,7 +8157,11 @@ const CONTENT = {
      "vi": "luôn đúng giờ",
      "col": "be punctual for work",
      "ex": "She is always punctual and never arrives late.",
-     "exv": "Cô ấy luôn đúng giờ và không bao giờ đến muộn."
+     "exv": "Cô ấy luôn đúng giờ và không bao giờ đến muộn.",
+
+     "use": "Tính từ chỉ luôn đúng giờ; hay đi với be punctual for work. Dùng khi nói về việc làm.",
+
+     "err": "Cấu trúc: be punctual for work, không nói be punctual at work. Đừng nhầm với on time — punctual là tính từ chỉ người đúng giờ, on time là cụm trạng từ."
     },
     {
      "w": "motivated",
@@ -6281,7 +8169,11 @@ const CONTENT = {
      "vi": "có động lực, hăng hái làm việc",
      "col": "highly motivated",
      "ex": "We are looking for a motivated person to join our team.",
-     "exv": "Chúng tôi đang tìm một người có động lực để gia nhập nhóm."
+     "exv": "Chúng tôi đang tìm một người có động lực để gia nhập nhóm.",
+
+     "use": "Tính từ chỉ có động lực; hay đi với highly motivated. Dùng khi nói về việc làm.",
+
+     "err": "Đừng nhầm motivated với motivating: motivated là có động lực, motivating là gây động lực cho người khác. Nói highly motivated, không nói high motivated."
     },
     {
      "w": "challenge",
@@ -6289,7 +8181,11 @@ const CONTENT = {
      "vi": "thử thách khó nhưng thú vị",
      "col": "a new challenge",
      "ex": "This job is a new challenge for me.",
-     "exv": "Công việc này là một thử thách mới đối với tôi."
+     "exv": "Công việc này là một thử thách mới đối với tôi.",
+
+     "use": "Danh từ chỉ thử thách; hay đi với a new challenge. Động từ challenge nghĩa là thách thức.",
+
+     "err": "Đừng nhầm challenge với chance: challenge là thử thách, chance là cơ hội. Nói a new challenge for me, không nói a new challenge to me."
     },
     {
      "w": "achievement",
@@ -6297,7 +8193,11 @@ const CONTENT = {
      "vi": "thành tích đã đạt được",
      "col": "a proud achievement",
      "ex": "Passing the exam was a proud achievement for him.",
-     "exv": "Đỗ kỳ thi là một thành tích đáng tự hào của anh ấy."
+     "exv": "Đỗ kỳ thi là một thành tích đáng tự hào của anh ấy.",
+
+     "use": "Danh từ chỉ thành tích; hay đi với a proud achievement. Dùng khi nói về việc làm và học tập.",
+
+     "err": "Đừng nhầm achievement với achieve: achievement là danh từ, achieve là động từ. Nói a proud achievement, không nói a proud achieve."
     },
     {
      "w": "goal",
@@ -6305,7 +8205,11 @@ const CONTENT = {
      "vi": "mục tiêu muốn đạt được",
      "col": "a career goal",
      "ex": "My goal is to become a head nurse in five years.",
-     "exv": "Mục tiêu của tôi là trở thành điều dưỡng trưởng trong năm năm tới."
+     "exv": "Mục tiêu của tôi là trở thành điều dưỡng trưởng trong năm năm tới.",
+
+     "use": "Danh từ chỉ mục tiêu; hay đi với a career goal. Dùng khi nói về việc làm và học tập.",
+
+     "err": "Đừng nhầm goal với target: goal là mục tiêu dài hạn, target là chỉ tiêu cụ thể cần đạt. Nói a career goal, không nói a career target khi chỉ mục tiêu nghề nghiệp."
     },
     {
      "w": "probation",
@@ -6313,7 +8217,11 @@ const CONTENT = {
      "vi": "thời gian thử việc",
      "col": "a probation period",
      "ex": "The probation period usually lasts two months.",
-     "exv": "Thời gian thử việc thường kéo dài hai tháng."
+     "exv": "Thời gian thử việc thường kéo dài hai tháng.",
+
+     "use": "Danh từ chỉ thời gian thử việc; hay đi với a probation period. Dùng khi nói về việc làm.",
+
+     "err": "Đừng nhầm probation với promotion: probation là thử việc, promotion là thăng chức. Nói a probation period, không nói a probation time."
     },
     {
      "w": "contract",
@@ -6321,7 +8229,11 @@ const CONTENT = {
      "vi": "hợp đồng lao động",
      "col": "sign a contract",
      "ex": "Please read the contract carefully before you sign it.",
-     "exv": "Vui lòng đọc kỹ hợp đồng trước khi ký."
+     "exv": "Vui lòng đọc kỹ hợp đồng trước khi ký.",
+
+     "use": "Danh từ chỉ hợp đồng; hay đi với sign a contract. Động từ contract nghĩa là ký hợp đồng hoặc co lại.",
+
+     "err": "Đừng nhầm trọng âm: danh từ contract đọc /ˈkɒntɹækt/, động từ đọc /kənˈtɹækt/. Nói sign a contract, không nói sign contract thiếu a."
     },
     {
      "w": "full-time",
@@ -6329,7 +8241,11 @@ const CONTENT = {
      "vi": "làm việc toàn thời gian",
      "col": "a full-time job",
      "ex": "She is looking for a full-time job near her home.",
-     "exv": "Cô ấy đang tìm một công việc toàn thời gian gần nhà."
+     "exv": "Cô ấy đang tìm một công việc toàn thời gian gần nhà.",
+
+     "use": "Cụm tính từ chỉ làm việc toàn thời gian; hay đi với a full-time job. Dùng khi nói về việc làm.",
+
+     "err": "Viết có gạch nối full-time khi đứng trước danh từ: a full-time job. Đừng viết fulltime liền. Nói a full-time job, không nói a full time job."
     },
     {
      "w": "part-time",
@@ -6337,7 +8253,11 @@ const CONTENT = {
      "vi": "làm việc bán thời gian",
      "col": "a part-time job",
      "ex": "Many students in Hanoi have a part-time job.",
-     "exv": "Nhiều sinh viên ở Hà Nội có việc làm thêm bán thời gian."
+     "exv": "Nhiều sinh viên ở Hà Nội có việc làm thêm bán thời gian.",
+
+     "use": "Cụm tính từ chỉ làm việc bán thời gian; hay đi với a part-time job. Dùng khi nói về việc làm.",
+
+     "err": "Viết có gạch nối part-time khi đứng trước danh từ: a part-time job. Đừng viết parttime liền. Nói a part-time job, không nói a part time job."
     },
     {
      "w": "workplace",
@@ -6345,7 +8265,11 @@ const CONTENT = {
      "vi": "nơi làm việc",
      "col": "a friendly workplace",
      "ex": "A friendly workplace makes people want to stay.",
-     "exv": "Một nơi làm việc thân thiện khiến mọi người muốn gắn bó."
+     "exv": "Một nơi làm việc thân thiện khiến mọi người muốn gắn bó.",
+
+     "use": "Danh từ chỉ nơi làm việc; hay đi với a friendly workplace. Dùng khi nói về việc làm.",
+
+     "err": "Viết liền workplace (một từ), không viết work place hai từ. Đừng nhầm với office — workplace là nơi làm việc nói chung, office là văn phòng."
     }
    ]
   },
@@ -6360,7 +8284,11 @@ const CONTENT = {
      "vi": "quầy lễ tân của khách sạn",
      "col": "at the reception desk",
      "ex": "Please leave your key card at the reception desk.",
-     "exv": "Vui lòng để lại thẻ khóa tại quầy lễ tân."
+     "exv": "Vui lòng để lại thẻ khóa tại quầy lễ tân.",
+
+     "use": "Danh từ chỉ quầy lễ tân; hay đi với at the reception desk. Dùng khi nói về khách sạn.",
+
+     "err": "Đừng nhầm reception với receipt: reception là quầy lễ tân, receipt là hóa đơn. Nói at the reception desk, không nói at reception desk thiếu the."
     },
     {
      "w": "check in",
@@ -6368,7 +8296,11 @@ const CONTENT = {
      "vi": "làm thủ tục nhận phòng",
      "col": "check in at a hotel",
      "ex": "We can check in at the hotel after two in the afternoon.",
-     "exv": "Chúng ta có thể nhận phòng khách sạn sau hai giờ chiều."
+     "exv": "Chúng ta có thể nhận phòng khách sạn sau hai giờ chiều.",
+
+     "use": "Cụm động từ chỉ làm thủ tục nhận phòng; hay đi với check in at a hotel. Dùng khi nói về du lịch.",
+
+     "err": "Viết hai từ riêng check in khi làm động từ; check-in có gạch nối khi làm danh từ. Nói check in at a hotel, không nói check into a hotel khi chỉ làm thủ tục nhận phòng."
     },
     {
      "w": "check out",
@@ -6376,7 +8308,11 @@ const CONTENT = {
      "vi": "làm thủ tục trả phòng",
      "col": "check out before noon",
      "ex": "Guests must check out before noon.",
-     "exv": "Khách phải trả phòng trước mười hai giờ trưa."
+     "exv": "Khách phải trả phòng trước mười hai giờ trưa.",
+
+     "use": "Cụm động từ chỉ làm thủ tục trả phòng; hay đi với check out before noon. Dùng khi nói về du lịch.",
+
+     "err": "Viết hai từ riêng check out khi làm động từ; check-out có gạch nối khi làm danh từ. Nói check out before noon, không nói check off khi chỉ trả phòng."
     },
     {
      "w": "key card",
@@ -6384,7 +8320,11 @@ const CONTENT = {
      "vi": "thẻ từ dùng để mở cửa phòng",
      "col": "a hotel key card",
      "ex": "My key card does not work, can you help me?",
-     "exv": "Thẻ khóa của tôi không mở được cửa, bạn giúp tôi được không?"
+     "exv": "Thẻ khóa của tôi không mở được cửa, bạn giúp tôi được không?",
+
+     "use": "Cụm danh từ chỉ thẻ từ mở cửa phòng; hay đi với a hotel key card. Dùng khi nói về khách sạn.",
+
+     "err": "Viết hai từ riêng key card, không viết keycard liền. Nói my key card does not work, không nói my key does not work khi chỉ thẻ từ."
     },
     {
      "w": "luggage",
@@ -6392,7 +8332,11 @@ const CONTENT = {
      "vi": "hành lý mang theo khi đi xa",
      "col": "heavy luggage",
      "ex": "The staff helped us carry our heavy luggage upstairs.",
-     "exv": "Nhân viên đã giúp chúng tôi mang hành lý nặng lên lầu."
+     "exv": "Nhân viên đã giúp chúng tôi mang hành lý nặng lên lầu.",
+
+     "use": "Danh từ không đếm được chỉ hành lý; hay đi với heavy luggage. Dùng khi nói về du lịch.",
+
+     "err": "Đừng thêm -s và đừng dùng a: luggage không đếm được, nói heavy luggage chứ không nói luggages hay a luggage. Đừng nhầm với baggage — luggage và baggage cùng nghĩa, luggage thông dụng hơn."
     },
     {
      "w": "suitcase",
@@ -6400,7 +8344,11 @@ const CONTENT = {
      "vi": "va li đựng quần áo",
      "col": "pack a suitcase",
      "ex": "I need to pack my suitcase tonight.",
-     "exv": "Tối nay tôi cần xếp đồ vào va li."
+     "exv": "Tối nay tôi cần xếp đồ vào va li.",
+
+     "use": "Danh từ chỉ va li; hay đi với pack a suitcase. Dùng khi nói về du lịch.",
+
+     "err": "Viết liền suitcase (một từ), không viết suit case hai từ. Nói pack a suitcase, không nói pack suitcase thiếu a."
     },
         {
      "w": "pillow",
@@ -6408,7 +8356,11 @@ const CONTENT = {
      "vi": "cái gối nằm",
      "col": "an extra pillow",
      "ex": "The bed is soft but I need an extra pillow.",
-     "exv": "Giường rất êm nhưng tôi cần thêm một chiếc gối."
+     "exv": "Giường rất êm nhưng tôi cần thêm một chiếc gối.",
+
+     "use": "Danh từ chỉ cái gối; hay đi với an extra pillow. Dùng khi nói về khách sạn.",
+
+     "err": "Đừng nhầm pillow với blanket: pillow là gối nằm, blanket là chăn đắp. Nói an extra pillow, không nói a pillow more khi xin thêm gối."
     },
     {
      "w": "blanket",
@@ -6416,7 +8368,11 @@ const CONTENT = {
      "vi": "chăn mỏng để đắp",
      "col": "a warm blanket",
      "ex": "It is cold in Da Lat, so we asked for a warm blanket.",
-     "exv": "Ở Đà Lạt trời lạnh nên chúng tôi xin thêm một chiếc chăn ấm."
+     "exv": "Ở Đà Lạt trời lạnh nên chúng tôi xin thêm một chiếc chăn ấm.",
+
+     "use": "Danh từ chỉ chăn đắp; hay đi với a warm blanket. Dùng khi nói về khách sạn.",
+
+     "err": "Đừng nhầm blanket với pillow: blanket là chăn đắp, pillow là gối nằm. Nói a warm blanket, không nói a warm cover khi chỉ chăn."
     },
     {
      "w": "air conditioning",
@@ -6424,7 +8380,11 @@ const CONTENT = {
      "vi": "máy điều hòa không khí",
      "col": "turn on the air conditioning",
      "ex": "Please turn on the air conditioning, the room is hot.",
-     "exv": "Vui lòng bật điều hòa lên, phòng nóng quá."
+     "exv": "Vui lòng bật điều hòa lên, phòng nóng quá.",
+
+     "use": "Cụm danh từ chỉ máy điều hòa; hay đi với turn on the air conditioning. Dùng khi nói về khách sạn và nhà ở.",
+
+     "err": "Nói turn on the air conditioning, không nói open the air conditioning. Viết đủ cụm air conditioning, không viết tắt AC trong văn viết trang trọng."
     },
     {
      "w": "room service",
@@ -6432,7 +8392,11 @@ const CONTENT = {
      "vi": "dịch vụ mang đồ ăn lên phòng",
      "col": "order room service",
      "ex": "We were tired, so we ordered room service for dinner.",
-     "exv": "Chúng tôi mệt nên đã gọi dịch vụ mang đồ ăn lên phòng cho bữa tối."
+     "exv": "Chúng tôi mệt nên đã gọi dịch vụ mang đồ ăn lên phòng cho bữa tối.",
+
+     "use": "Cụm danh từ chỉ dịch vụ mang đồ ăn lên phòng; hay đi với order room service. Dùng khi nói về khách sạn.",
+
+     "err": "Viết hai từ riêng room service, không viết roomservice liền. Nói order room service, không nói call room service khi chỉ gọi đồ ăn lên phòng."
     },
     {
      "w": "buffet",
@@ -6440,7 +8404,11 @@ const CONTENT = {
      "vi": "tiệc tự chọn, ăn bao nhiêu tùy ý",
      "col": "a breakfast buffet",
      "ex": "The hotel offers a breakfast buffet from six to nine.",
-     "exv": "Khách sạn phục vụ bữa sáng tự chọn từ sáu giờ đến chín giờ."
+     "exv": "Khách sạn phục vụ bữa sáng tự chọn từ sáu giờ đến chín giờ.",
+
+     "use": "Danh từ chỉ tiệc tự chọn; hay đi với a breakfast buffet. Dùng khi nói về khách sạn và ăn uống.",
+
+     "err": "Đọc buffet là /ˈbʊfeɪ/, đừng đọc thành búp-phê theo tiếng Pháp. Nói a breakfast buffet, không nói a breakfast buffets khi chỉ một bữa tiệc."
     },
     {
      "w": "single room",
@@ -6448,7 +8416,11 @@ const CONTENT = {
      "vi": "phòng cho một người ở",
      "col": "a single room for one night",
      "ex": "I only need a single room for one night.",
-     "exv": "Tôi chỉ cần một phòng đơn cho một đêm."
+     "exv": "Tôi chỉ cần một phòng đơn cho một đêm.",
+
+     "use": "Cụm danh từ chỉ phòng cho một người; hay đi với a single room for one night. Dùng khi nói về khách sạn.",
+
+     "err": "Đừng nhầm single room với double room: single room là phòng một người, double room là phòng hai người. Nói a single room for one night, không nói a single room one night."
     },
     {
      "w": "double room",
@@ -6456,7 +8428,11 @@ const CONTENT = {
      "vi": "phòng cho hai người ở",
      "col": "a double room",
      "ex": "They asked for a double room for their holiday in Nha Trang.",
-     "exv": "Họ xin một phòng đôi cho kỳ nghỉ ở Nha Trang."
+     "exv": "Họ xin một phòng đôi cho kỳ nghỉ ở Nha Trang.",
+
+     "use": "Cụm danh từ chỉ phòng cho hai người; hay đi với a double room. Dùng khi nói về khách sạn.",
+
+     "err": "Đừng nhầm double room với twin room: double room là phòng giường đôi, twin room là phòng hai giường đơn. Nói a double room, không nói a double bed room."
     },
     {
      "w": "floor",
@@ -6464,7 +8440,11 @@ const CONTENT = {
      "vi": "tầng của một tòa nhà",
      "col": "on the third floor",
      "ex": "Our room is on the third floor of the hotel.",
-     "exv": "Phòng của chúng tôi ở tầng ba của khách sạn."
+     "exv": "Phòng của chúng tôi ở tầng ba của khách sạn.",
+
+     "use": "Danh từ chỉ tầng của tòa nhà; hay đi với on the third floor. Dùng khi nói về khách sạn và nhà ở.",
+
+     "err": "Trong tiếng Anh-Anh, tầng trệt là ground floor, tầng 1 là first floor — on the third floor là tầng 3 theo cách đếm Anh. Nói on the third floor, không nói at the third floor."
     },
     {
      "w": "lift",
@@ -6481,7 +8461,11 @@ const CONTENT = {
      "vi": "cầu thang bộ",
      "col": "walk up the stairs",
      "ex": "The lift was busy, so we walked up the stairs.",
-     "exv": "Thang máy đang đông nên chúng tôi đi cầu thang bộ lên."
+     "exv": "Thang máy đang đông nên chúng tôi đi cầu thang bộ lên.",
+
+     "use": "Danh từ số nhiều chỉ cầu thang bộ; hay đi với walk up the stairs. Dùng khi nói về nhà ở.",
+
+     "err": "Stairs luôn dùng số nhiều, không có dạng số ít stair trong nghĩa cầu thang. Nói walk up the stairs, không nói walk up stair."
     },
     {
      "w": "view",
@@ -6489,7 +8473,11 @@ const CONTENT = {
      "vi": "cảnh nhìn ra từ phòng hoặc cửa sổ",
      "col": "a view of the sea",
      "ex": "From our window we had a lovely view of the sea.",
-     "exv": "Từ cửa sổ phòng, chúng tôi nhìn ra cảnh biển rất đẹp."
+     "exv": "Từ cửa sổ phòng, chúng tôi nhìn ra cảnh biển rất đẹp.",
+
+     "use": "Danh từ chỉ cảnh nhìn ra từ phòng; hay đi với a view of the sea. Dùng khi nói về khách sạn và du lịch.",
+
+     "err": "Luôn có of sau view: a view of the sea, không nói a view to the sea. Đừng nhầm với sight — view là cảnh nhìn từ một chỗ, sight là cảnh tượng nói chung."
     },
         {
      "w": "comfortable",
@@ -6497,7 +8485,11 @@ const CONTENT = {
      "vi": "thoải mái, dễ chịu",
      "col": "a comfortable bed",
      "ex": "After a long day of travel, the comfortable bed felt great.",
-     "exv": "Sau một ngày di chuyển dài, chiếc giường êm ái thật dễ chịu."
+     "exv": "Sau một ngày di chuyển dài, chiếc giường êm ái thật dễ chịu.",
+
+     "use": "Tính từ chỉ thoải mái; hay đi với a comfortable bed. Dùng khi nói về khách sạn và đời sống.",
+
+     "err": "Đừng đọc comfortable thành com-for-ta-ble bốn âm — đọc /ˈkʌmftəbl/, chỉ ba âm tiết. Đừng nhầm với convenient: comfortable là thoải mái, convenient là tiện lợi."
     }
    ]
   },
@@ -6512,7 +8504,11 @@ const CONTENT = {
      "vi": "thẻ lên máy bay",
      "col": "show your boarding pass",
      "ex": "Please show your boarding pass at the gate.",
-     "exv": "Vui lòng xuất trình thẻ lên máy bay tại cửa ra."
+     "exv": "Vui lòng xuất trình thẻ lên máy bay tại cửa ra.",
+
+     "use": "Cụm danh từ chỉ thẻ lên máy bay; hay đi với show your boarding pass. Dùng khi nói về hàng không.",
+
+     "err": "Viết hai từ riêng boarding pass, không viết boardingpass liền. Nói show your boarding pass, không nói show your ticket khi chỉ thẻ lên máy bay."
     },
     {
      "w": "departure",
@@ -6520,7 +8516,11 @@ const CONTENT = {
      "vi": "sự khởi hành, giờ bay đi",
      "col": "departure time",
      "ex": "The departure time is printed on your ticket.",
-     "exv": "Giờ khởi hành được in trên vé của bạn."
+     "exv": "Giờ khởi hành được in trên vé của bạn.",
+
+     "use": "Danh từ chỉ sự khởi hành; hay đi với departure time. Dùng khi nói về du lịch và hàng không.",
+
+     "err": "Đừng nhầm departure với arrival: departure là khởi hành đi, arrival là đến nơi. Nói departure time, không nói leaving time khi chỉ giờ khởi hành."
     },
     {
      "w": "arrival",
@@ -6528,7 +8528,11 @@ const CONTENT = {
      "vi": "sự đến nơi",
      "col": "arrival time",
      "ex": "Our arrival time in Da Nang is nine in the morning.",
-     "exv": "Giờ đến Đà Nẵng của chúng tôi là chín giờ sáng."
+     "exv": "Giờ đến Đà Nẵng của chúng tôi là chín giờ sáng.",
+
+     "use": "Danh từ chỉ sự đến nơi; hay đi với arrival time. Dùng khi nói về du lịch và hàng không.",
+
+     "err": "Đừng nhầm arrival với arrive: arrival là danh từ, arrive là động từ. Nói arrival time, không nói arriving time."
     },
     {
      "w": "delay",
@@ -6536,7 +8540,11 @@ const CONTENT = {
      "vi": "sự chậm trễ, hoãn chuyến",
      "col": "a two-hour delay",
      "ex": "The flight had a two-hour delay because of the rain.",
-     "exv": "Chuyến bay bị hoãn hai giờ vì trời mưa."
+     "exv": "Chuyến bay bị hoãn hai giờ vì trời mưa.",
+
+     "use": "Danh từ chỉ sự chậm trễ; hay đi với a two-hour delay. Động từ delay nghĩa là hoãn, làm chậm.",
+
+     "err": "Đừng nhầm delay với late: delay là danh từ và động từ chỉ chậm trễ, late là tính từ chỉ muộn. Nói a two-hour delay, không nói a two hours delay — two-hour có gạch nối khi đứng trước danh từ."
     },
     {
      "w": "gate",
@@ -6544,7 +8552,11 @@ const CONTENT = {
      "vi": "cửa ra máy bay ở sân bay",
      "col": "gate number",
      "ex": "Check the gate number on the big screen.",
-     "exv": "Hãy xem số cửa ra trên màn hình lớn."
+     "exv": "Hãy xem số cửa ra trên màn hình lớn.",
+
+     "use": "Danh từ chỉ cửa ra máy bay ở sân bay; hay đi với gate number. Dùng khi nói về hàng không.",
+
+     "err": "Đừng nhầm gate với door: gate là cửa ra máy bay ở sân bay, door là cửa nói chung. Nói check the gate number, không nói check the door number khi ở sân bay."
     },
     {
      "w": "window seat",
@@ -6552,7 +8564,11 @@ const CONTENT = {
      "vi": "ghế ngồi cạnh cửa sổ máy bay",
      "col": "choose a window seat",
      "ex": "I always choose a window seat to watch the clouds.",
-     "exv": "Tôi luôn chọn ghế cạnh cửa sổ để ngắm mây."
+     "exv": "Tôi luôn chọn ghế cạnh cửa sổ để ngắm mây.",
+
+     "use": "Cụm danh từ chỉ ghế ngồi cạnh cửa sổ máy bay; hay đi với choose a window seat. Dùng khi nói về hàng không.",
+
+     "err": "Đừng nhầm window seat với aisle seat: window seat là ghế cạnh cửa sổ, aisle seat là ghế cạnh lối đi. Nói choose a window seat, không nói choose window seat thiếu a."
     },
     {
      "w": "aisle seat",
@@ -6560,7 +8576,11 @@ const CONTENT = {
      "vi": "ghế ngồi cạnh lối đi",
      "col": "an aisle seat",
      "ex": "My father prefers an aisle seat so he can stand up easily.",
-     "exv": "Bố tôi thích ghế cạnh lối đi để dễ đứng dậy."
+     "exv": "Bố tôi thích ghế cạnh lối đi để dễ đứng dậy.",
+
+     "use": "Cụm danh từ chỉ ghế ngồi cạnh lối đi; hay đi với an aisle seat. Dùng khi nói về hàng không.",
+
+     "err": "Đừng đọc âm s trong aisle — aisle đọc /aɪl/, s câm. Đừng nhầm với window seat: aisle seat là ghế cạnh lối đi, window seat là ghế cạnh cửa sổ. Nói an aisle seat, không nói a aisle seat."
     },
     {
      "w": "cabin bag",
@@ -6568,7 +8588,11 @@ const CONTENT = {
      "vi": "túi xách mang lên khoang máy bay",
      "col": "a small cabin bag",
      "ex": "Only one small cabin bag is free on this flight.",
-     "exv": "Chỉ một túi xách nhỏ mang lên khoang là miễn phí trên chuyến bay này."
+     "exv": "Chỉ một túi xách nhỏ mang lên khoang là miễn phí trên chuyến bay này.",
+
+     "use": "Cụm danh từ chỉ túi xách mang lên khoang máy bay; hay đi với a small cabin bag. Dùng khi nói về hàng không, từ Anh-Anh.",
+
+     "err": "Cabin bag là từ Anh-Anh; tiếng Mỹ nói carry-on bag. Nói a small cabin bag, không nói a small cabin luggage khi chỉ túi xách tay."
     },
     {
      "w": "take off",
@@ -6576,7 +8600,11 @@ const CONTENT = {
      "vi": "cất cánh, bay lên",
      "col": "take off on time",
      "ex": "The plane will take off on time this evening.",
-     "exv": "Máy bay sẽ cất cánh đúng giờ vào tối nay."
+     "exv": "Máy bay sẽ cất cánh đúng giờ vào tối nay.",
+
+     "use": "Cụm động từ chỉ cất cánh; hay đi với take off on time. Dùng khi nói về hàng không.",
+
+     "err": "Viết hai từ riêng take off khi làm động từ; takeoff viết liền khi làm danh từ. Nói the plane will take off, không nói the plane will take offs."
     },
     {
      "w": "land",
@@ -6584,7 +8612,11 @@ const CONTENT = {
      "vi": "hạ cánh xuống mặt đất",
      "col": "land safely",
      "ex": "The plane will land safely despite the strong wind.",
-     "exv": "Máy bay sẽ hạ cánh an toàn dù gió mạnh."
+     "exv": "Máy bay sẽ hạ cánh an toàn dù gió mạnh.",
+
+     "use": "Động từ chỉ hạ cánh; hay đi với land safely. Danh từ land nghĩa là đất liền. Dùng khi nói về hàng không.",
+
+     "err": "Đừng nhầm land với landing: land là động từ, landing là danh từ chỉ sự hạ cánh. Nói land safely, không nói landing safely khi chỉ hành động hạ cánh."
     },
     {
      "w": "flight attendant",
@@ -6592,7 +8624,11 @@ const CONTENT = {
      "vi": "tiếp viên hàng không",
      "col": "ask the flight attendant",
      "ex": "Ask the flight attendant if you need water.",
-     "exv": "Hãy hỏi tiếp viên hàng không nếu bạn cần nước."
+     "exv": "Hãy hỏi tiếp viên hàng không nếu bạn cần nước.",
+
+     "use": "Cụm danh từ chỉ tiếp viên hàng không; hay đi với ask the flight attendant. Dùng khi nói về hàng không.",
+
+     "err": "Flight attendant là cách gọi hiện đại; steward và stewardess là từ cũ, tránh dùng. Nói ask the flight attendant, không nói ask the stewardess."
     },
     {
      "w": "seat belt",
@@ -6600,7 +8636,11 @@ const CONTENT = {
      "vi": "dây an toàn trên ghế ngồi",
      "col": "fasten your seat belt",
      "ex": "Please fasten your seat belt before the plane moves.",
-     "exv": "Vui lòng thắt dây an toàn trước khi máy bay di chuyển."
+     "exv": "Vui lòng thắt dây an toàn trước khi máy bay di chuyển.",
+
+     "use": "Cụm danh từ chỉ dây an toàn trên ghế; hay đi với fasten your seat belt. Dùng khi nói về hàng không và giao thông.",
+
+     "err": "Viết hai từ riêng seat belt, không viết seatbelt liền. Nói fasten your seat belt, không nói wear your seat belt khi chỉ thắt dây an toàn."
     },
     {
      "w": "taxi",
@@ -6608,7 +8648,11 @@ const CONTENT = {
      "vi": "xe taxi",
      "col": "take a taxi",
      "ex": "We took a taxi from the airport to our hotel.",
-     "exv": "Chúng tôi đi taxi từ sân bay về khách sạn."
+     "exv": "Chúng tôi đi taxi từ sân bay về khách sạn.",
+
+     "use": "Danh từ chỉ xe taxi; hay đi với take a taxi. Dùng khi nói về giao thông.",
+
+     "err": "Nói take a taxi, không nói go by taxi khi chỉ đi taxi. Đừng nhầm với cab — taxi và cab cùng nghĩa, taxi thông dụng hơn."
     },
     {
      "w": "bus stop",
@@ -6616,7 +8660,11 @@ const CONTENT = {
      "vi": "điểm dừng xe buýt",
      "col": "at the bus stop",
      "ex": "The bus stop is right in front of the station.",
-     "exv": "Điểm dừng xe buýt nằm ngay trước nhà ga."
+     "exv": "Điểm dừng xe buýt nằm ngay trước nhà ga.",
+
+     "use": "Cụm danh từ chỉ điểm dừng xe buýt; hay đi với at the bus stop. Dùng khi nói về giao thông.",
+
+     "err": "Viết hai từ riêng bus stop, không viết busstop liền. Nói at the bus stop, không nói in the bus stop."
     },
     {
      "w": "train station",
@@ -6624,7 +8672,11 @@ const CONTENT = {
      "vi": "nhà ga xe lửa",
      "col": "the main train station",
      "ex": "Hanoi train station is in the centre of the city.",
-     "exv": "Ga Hà Nội nằm ở trung tâm thành phố."
+     "exv": "Ga Hà Nội nằm ở trung tâm thành phố.",
+
+     "use": "Cụm danh từ chỉ nhà ga xe lửa; hay đi với the main train station. Dùng khi nói về giao thông.",
+
+     "err": "Đừng nhầm train station với bus station: train station là ga xe lửa, bus station là bến xe buýt. Nói the main train station, không nói the main station khi chỉ ga xe lửa."
     },
         {
      "w": "one-way ticket",
@@ -6632,7 +8684,11 @@ const CONTENT = {
      "vi": "vé một chiều, chỉ đi không về",
      "col": "a one-way ticket to Hue",
      "ex": "I bought a one-way ticket to Hue for my cousin.",
-     "exv": "Tôi mua vé một chiều đi Huế cho em họ."
+     "exv": "Tôi mua vé một chiều đi Huế cho em họ.",
+
+     "use": "Cụm danh từ chỉ vé một chiều; hay đi với a one-way ticket to + nơi. Dùng khi nói về du lịch.",
+
+     "err": "Viết có gạch nối one-way khi đứng trước danh từ: a one-way ticket. Đừng nhầm với return ticket — one-way ticket chỉ đi không về, return ticket là vé khứ hồi."
     },
     {
      "w": "return ticket",
@@ -6640,7 +8696,11 @@ const CONTENT = {
      "vi": "vé khứ hồi, cả đi và về",
      "col": "a return ticket",
      "ex": "A return ticket is cheaper than two single tickets.",
-     "exv": "Vé khứ hồi rẻ hơn hai vé một chiều."
+     "exv": "Vé khứ hồi rẻ hơn hai vé một chiều.",
+
+     "use": "Cụm danh từ chỉ vé khứ hồi; hay đi với a return ticket. Dùng khi nói về du lịch, từ Anh-Anh.",
+
+     "err": "Return ticket là từ Anh-Anh; tiếng Mỹ nói round-trip ticket. Nói a return ticket is cheaper than two single tickets, không nói a return ticket is cheaper than two singles."
     },
     {
      "w": "map",
@@ -6648,7 +8708,11 @@ const CONTENT = {
      "vi": "bản đồ chỉ đường",
      "col": "a city map",
      "ex": "This city map helps visitors find the old quarter.",
-     "exv": "Bản đồ thành phố này giúp du khách tìm khu phố cổ."
+     "exv": "Bản đồ thành phố này giúp du khách tìm khu phố cổ.",
+
+     "use": "Danh từ chỉ bản đồ; hay đi với a city map. Dùng khi nói về du lịch.",
+
+     "err": "Đừng nhầm map với plan: map là bản đồ địa lý, plan là kế hoạch hoặc sơ đồ. Nói a city map, không nói a city plan khi chỉ bản đồ thành phố."
     },
     {
      "w": "directions",
@@ -6656,7 +8720,11 @@ const CONTENT = {
      "vi": "lời chỉ đường đến một nơi",
      "col": "ask for directions",
      "ex": "We asked a local man for directions to the market.",
-     "exv": "Chúng tôi hỏi một người dân địa phương đường đến chợ."
+     "exv": "Chúng tôi hỏi một người dân địa phương đường đến chợ.",
+
+     "use": "Danh từ số nhiều chỉ lời chỉ đường; hay đi với ask for directions. Dùng khi nói về du lịch.",
+
+     "err": "Directions luôn dùng số nhiều khi chỉ lời chỉ đường: ask for directions, không nói ask for direction. Đừng nhầm với direction — direction số ít là hướng."
     }
    ]
   },
@@ -6671,7 +8739,11 @@ const CONTENT = {
      "vi": "cuộc hẹn khám đã đặt trước",
      "col": "make an appointment",
      "ex": "I made an appointment with the dentist for Saturday.",
-     "exv": "Tôi đã đặt lịch hẹn với nha sĩ vào thứ Bảy."
+     "exv": "Tôi đã đặt lịch hẹn với nha sĩ vào thứ Bảy.",
+
+     "use": "Danh từ chỉ cuộc hẹn đã đặt trước; hay đi với make an appointment. Dùng khi nói về khám bệnh và công việc.",
+
+     "err": "Nói make an appointment, không nói do an appointment. Đừng nhầm với meeting — appointment là cuộc hẹn đã đặt trước với bác sĩ, meeting là cuộc họp."
     },
     {
      "w": "fever",
@@ -6679,7 +8751,11 @@ const CONTENT = {
      "vi": "sốt, thân nhiệt cao hơn bình thường",
      "col": "have a fever",
      "ex": "The child has a fever, so she stays home today.",
-     "exv": "Đứa bé bị sốt nên hôm nay ở nhà."
+     "exv": "Đứa bé bị sốt nên hôm nay ở nhà.",
+
+     "use": "Danh từ chỉ sốt; hay đi với have a fever. Dùng khi nói về sức khỏe.",
+
+     "err": "Nói have a fever, không nói have fever thiếu a. Đừng nhầm với temperature — fever là sốt, temperature là nhiệt độ. Tính từ là feverish, đừng viết fever thành tính từ."
     },
         {
      "w": "sore throat",
@@ -6687,7 +8763,11 @@ const CONTENT = {
      "vi": "đau họng, rát cổ họng",
      "col": "a sore throat",
      "ex": "Warm water with honey helps my sore throat.",
-     "exv": "Nước ấm pha mật ong giúp họng tôi đỡ đau."
+     "exv": "Nước ấm pha mật ong giúp họng tôi đỡ đau.",
+
+     "use": "Cụm danh từ chỉ đau họng; hay đi với a sore throat. Dùng khi nói về sức khỏe.",
+
+     "err": "Nói a sore throat, không nói sore throat thiếu a. Đừng nhầm sore với sour — sore là đau, sour là chua. Tính từ sore đứng trước danh từ throat."
     },
         
     {
@@ -6696,7 +8776,11 @@ const CONTENT = {
      "vi": "chóng mặt, choáng váng",
      "col": "feel dizzy",
      "ex": "I feel dizzy when I stand up too fast.",
-     "exv": "Tôi thấy chóng mặt khi đứng dậy quá nhanh."
+     "exv": "Tôi thấy chóng mặt khi đứng dậy quá nhanh.",
+
+     "use": "Tính từ chỉ chóng mặt; hay đi với feel dizzy. Dùng khi nói về sức khỏe.",
+
+     "err": "Nói feel dizzy, không nói feel dizziness — dizziness là danh từ. Đừng nhầm với busy: dizzy là chóng mặt, busy là bận rộn. Đọc /ˈdɪzi/, đừng đọc thành đi-di."
     },
     {
      "w": "painkiller",
@@ -6704,7 +8788,11 @@ const CONTENT = {
      "vi": "thuốc giảm đau",
      "col": "take a painkiller",
      "ex": "The doctor said I could take a painkiller at night.",
-     "exv": "Bác sĩ nói tôi có thể uống thuốc giảm đau vào ban đêm."
+     "exv": "Bác sĩ nói tôi có thể uống thuốc giảm đau vào ban đêm.",
+
+     "use": "Danh từ chỉ thuốc giảm đau; hay đi với take a painkiller. Dùng khi nói về sức khỏe.",
+
+     "err": "Viết liền painkiller (một từ), không viết pain killer hai từ. Nói take a painkiller, không nói drink a painkiller."
     },
     {
      "w": "medicine",
@@ -6712,7 +8800,11 @@ const CONTENT = {
      "vi": "thuốc chữa bệnh nói chung",
      "col": "take medicine",
      "ex": "Remember to take your medicine after lunch.",
-     "exv": "Nhớ uống thuốc sau bữa trưa nhé."
+     "exv": "Nhớ uống thuốc sau bữa trưa nhé.",
+
+     "use": "Danh từ không đếm được chỉ thuốc chữa bệnh; hay đi với take medicine. Dùng khi nói về sức khỏe.",
+
+     "err": "Đừng thêm -s và đừng dùng a: medicine không đếm được, nói take medicine chứ không nói medicines hay a medicine. Đừng nhầm với drug — medicine là thuốc chữa bệnh, drug là thuốc nói chung gồm cả ma túy."
     },
     {
      "w": "tablet",
@@ -6720,7 +8812,11 @@ const CONTENT = {
      "vi": "viên thuốc nén",
      "col": "two tablets a day",
      "ex": "Take two tablets a day with water.",
-     "exv": "Uống hai viên thuốc mỗi ngày với nước."
+     "exv": "Uống hai viên thuốc mỗi ngày với nước.",
+
+     "use": "Danh từ chỉ viên thuốc nén; hay đi với two tablets a day. Dùng khi nói về sức khỏe.",
+
+     "err": "Đừng nhầm tablet với capsule: tablet là viên nén, capsule là viên nang. Nói two tablets a day, không nói two tablet a day — tablet đếm được, thêm -s."
     },
         {
      "w": "pharmacist",
@@ -6728,7 +8824,11 @@ const CONTENT = {
      "vi": "dược sĩ bán thuốc ở hiệu thuốc",
      "col": "ask the pharmacist",
      "ex": "Ask the pharmacist how to use this cream.",
-     "exv": "Hãy hỏi dược sĩ cách dùng loại kem này."
+     "exv": "Hãy hỏi dược sĩ cách dùng loại kem này.",
+
+     "use": "Danh từ chỉ dược sĩ bán thuốc; hay đi với ask the pharmacist. Dùng khi nói về sức khỏe.",
+
+     "err": "Đừng nhầm pharmacist với chemist: pharmacist là dược sĩ, chemist trong tiếng Anh-Anh cũng là hiệu thuốc. Nói ask the pharmacist, không nói ask the doctor khi chỉ dược sĩ."
     },
     {
      "w": "clinic",
@@ -6736,7 +8836,11 @@ const CONTENT = {
      "vi": "phòng khám nhỏ",
      "col": "a local clinic",
      "ex": "There is a small clinic near my house in Ha Dong.",
-     "exv": "Có một phòng khám nhỏ gần nhà tôi ở Hà Đông."
+     "exv": "Có một phòng khám nhỏ gần nhà tôi ở Hà Đông.",
+
+     "use": "Danh từ chỉ phòng khám nhỏ; hay đi với a local clinic. Dùng khi nói về sức khỏe.",
+
+     "err": "Đừng nhầm clinic với hospital: clinic là phòng khám nhỏ, hospital là bệnh viện lớn. Nói a local clinic, không nói a small hospital khi chỉ phòng khám."
     },
     {
      "w": "blood pressure",
@@ -6744,7 +8848,11 @@ const CONTENT = {
      "vi": "huyết áp",
      "col": "check your blood pressure",
      "ex": "The nurse will check your blood pressure first.",
-     "exv": "Điều dưỡng sẽ đo huyết áp cho bạn trước."
+     "exv": "Điều dưỡng sẽ đo huyết áp cho bạn trước.",
+
+     "use": "Cụm danh từ chỉ huyết áp; hay đi với check your blood pressure. Dùng khi nói về sức khỏe.",
+
+     "err": "Viết hai từ riêng blood pressure, không viết bloodpressure liền. Nói check your blood pressure, không nói measure your blood pressure khi chỉ kiểm tra huyết áp."
     },
     {
      "w": "temperature",
@@ -6752,7 +8860,11 @@ const CONTENT = {
      "vi": "nhiệt độ cơ thể khi khám bệnh",
      "col": "take your temperature",
      "ex": "She took the temperature of the child with care.",
-     "exv": "Cô ấy đo thân nhiệt cho đứa bé một cách cẩn thận."
+     "exv": "Cô ấy đo thân nhiệt cho đứa bé một cách cẩn thận.",
+
+     "use": "Danh từ chỉ nhiệt độ cơ thể; hay đi với take your temperature. Dùng khi nói về sức khỏe.",
+
+     "err": "Nói take your temperature, không nói measure your temperature khi chỉ đo thân nhiệt. Đừng nhầm với fever — temperature là nhiệt độ, fever là sốt."
     },
     {
      "w": "bandage",
@@ -6760,7 +8872,11 @@ const CONTENT = {
      "vi": "băng gạc quấn vết thương",
      "col": "put on a bandage",
      "ex": "He put a clean bandage on the cut.",
-     "exv": "Anh ấy băng một miếng gạc sạch lên vết cắt."
+     "exv": "Anh ấy băng một miếng gạc sạch lên vết cắt.",
+
+     "use": "Danh từ chỉ băng gạc; hay đi với put on a bandage. Động từ bandage nghĩa là băng bó.",
+
+     "err": "Nói put on a bandage, không nói wear a bandage. Đừng nhầm với plaster — bandage là băng gạc quấn, plaster là miếng dán vết thương nhỏ."
     },
     {
      "w": "ointment",
@@ -6768,7 +8884,11 @@ const CONTENT = {
      "vi": "thuốc mỡ bôi ngoài da",
      "col": "apply the ointment",
      "ex": "Apply the ointment to your skin twice a day.",
-     "exv": "Bôi thuốc mỡ lên da hai lần mỗi ngày."
+     "exv": "Bôi thuốc mỡ lên da hai lần mỗi ngày.",
+
+     "use": "Danh từ chỉ thuốc mỡ bôi ngoài da; hay đi với apply the ointment. Dùng khi nói về sức khỏe.",
+
+     "err": "Nói apply the ointment, không nói put the ointment khi chỉ bôi thuốc mỡ. Đừng nhầm với cream — ointment là thuốc mỡ, cream là kem bôi."
     },
         {
      "w": "rest",
@@ -6776,7 +8896,11 @@ const CONTENT = {
      "vi": "nghỉ ngơi để khỏe lại",
      "col": "get some rest",
      "ex": "You look tired, you should get some rest.",
-     "exv": "Bạn trông mệt lắm, nên nghỉ ngơi một chút đi."
+     "exv": "Bạn trông mệt lắm, nên nghỉ ngơi một chút đi.",
+
+     "use": "Danh từ chỉ nghỉ ngơi; hay đi với get some rest. Động từ rest nghĩa là nghỉ ngơi.",
+
+     "err": "Nói get some rest, không nói take some rest. Đừng nhầm với sleep — rest là nghỉ ngơi, sleep là ngủ. Tính từ là rested, đừng viết rest thành tính từ."
     },
     {
      "w": "check-up",
@@ -6784,7 +8908,11 @@ const CONTENT = {
      "vi": "khám sức khỏe tổng quát",
      "col": "a yearly check-up",
      "ex": "My parents have a yearly check-up at the hospital.",
-     "exv": "Bố mẹ tôi khám sức khỏe tổng quát hằng năm tại bệnh viện."
+     "exv": "Bố mẹ tôi khám sức khỏe tổng quát hằng năm tại bệnh viện.",
+
+     "use": "Cụm danh từ chỉ khám sức khỏe tổng quát; hay đi với a yearly check-up. Dùng khi nói về sức khỏe.",
+
+     "err": "Viết có gạch nối check-up khi làm danh từ; check up viết rời khi làm động từ. Nói a yearly check-up, không nói a yearly check khi chỉ khám tổng quát."
     }
    ]
   },
@@ -6799,7 +8927,11 @@ const CONTENT = {
      "vi": "duỗi người, kéo giãn cơ",
      "col": "stretch your back",
      "ex": "Stretch your back after sitting at a desk all day.",
-     "exv": "Hãy duỗi lưng sau khi ngồi bàn làm việc cả ngày."
+     "exv": "Hãy duỗi lưng sau khi ngồi bàn làm việc cả ngày.",
+
+     "use": "Động từ chỉ duỗi người; hay đi với stretch your back. Danh từ stretch nghĩa là sự duỗi người.",
+
+     "err": "Đừng nhầm stretch với stress: stretch là duỗi người, stress là căng thẳng. Nói stretch your back, không nói stretch your body khi chỉ duỗi lưng."
     },
     {
      "w": "jogging",
@@ -6807,7 +8939,11 @@ const CONTENT = {
      "vi": "chạy bộ chậm để tập thể dục",
      "col": "go jogging",
      "ex": "My sister goes jogging around West Lake every morning.",
-     "exv": "Chị tôi chạy bộ quanh Hồ Tây mỗi sáng."
+     "exv": "Chị tôi chạy bộ quanh Hồ Tây mỗi sáng.",
+
+     "use": "Danh từ chỉ chạy bộ chậm; hay đi với go jogging. Dùng khi nói về thể thao.",
+
+     "err": "Nói go jogging, không nói do jogging. Đừng nhầm với running — jogging là chạy chậm để tập thể dục, running là chạy nói chung. Viết jogging với hai g."
     },
     {
      "w": "workout",
@@ -6815,7 +8951,11 @@ const CONTENT = {
      "vi": "buổi tập thể dục",
      "col": "a home workout",
      "ex": "A short home workout is better than no exercise at all.",
-     "exv": "Một buổi tập ngắn tại nhà vẫn tốt hơn là không tập gì."
+     "exv": "Một buổi tập ngắn tại nhà vẫn tốt hơn là không tập gì.",
+
+     "use": "Danh từ chỉ buổi tập thể dục; hay đi với a home workout. Dùng khi nói về thể thao.",
+
+     "err": "Viết liền workout (một từ) khi làm danh từ; work out viết rời khi làm động từ. Nói a home workout, không nói a home work out."
     },
     {
      "w": "breathe",
@@ -6823,7 +8963,11 @@ const CONTENT = {
      "vi": "hít thở",
      "col": "breathe slowly",
      "ex": "Breathe slowly and try to relax before the test.",
-     "exv": "Hãy hít thở chậm và cố thư giãn trước giờ kiểm tra."
+     "exv": "Hãy hít thở chậm và cố thư giãn trước giờ kiểm tra.",
+
+     "use": "Động từ chỉ hít thở; hay đi với breathe slowly. Dùng khi nói về sức khỏe.",
+
+     "err": "Đừng nhầm breathe với breath: breathe là động từ hít thở, breath là danh từ hơi thở. Nói breathe slowly, không nói breath slowly. Đọc âm /ð/ cuối, đừng đọc thành /θ/."
     },
     {
      "w": "posture",
@@ -6831,7 +8975,11 @@ const CONTENT = {
      "vi": "tư thế ngồi hoặc đứng",
      "col": "good posture",
      "ex": "Good posture helps you avoid back pain.",
-     "exv": "Tư thế đúng giúp bạn tránh đau lưng."
+     "exv": "Tư thế đúng giúp bạn tránh đau lưng.",
+
+     "use": "Danh từ chỉ tư thế ngồi hoặc đứng; hay đi với good posture. Dùng khi nói về sức khỏe.",
+
+     "err": "Đừng nhầm posture với position: posture là tư thế của cơ thể, position là vị trí. Nói good posture, không nói good position khi chỉ tư thế ngồi."
     },
     {
      "w": "energetic",
@@ -6839,7 +8987,11 @@ const CONTENT = {
      "vi": "tràn đầy năng lượng",
      "col": "feel energetic",
      "ex": "I feel energetic after sleeping for eight hours.",
-     "exv": "Tôi thấy tràn đầy năng lượng sau khi ngủ tám giờ."
+     "exv": "Tôi thấy tràn đầy năng lượng sau khi ngủ tám giờ.",
+
+     "use": "Tính từ chỉ tràn đầy năng lượng; hay đi với feel energetic. Dùng khi nói về sức khỏe.",
+
+     "err": "Đừng nhầm energetic với energy: energetic là tính từ, energy là danh từ. Nói feel energetic, không nói feel energy."
     },
     {
      "w": "fatigue",
@@ -6847,7 +8999,11 @@ const CONTENT = {
      "vi": "sự mệt mỏi kéo dài",
      "col": "suffer from fatigue",
      "ex": "Driving for ten hours can cause fatigue.",
-     "exv": "Lái xe mười giờ liền có thể gây mệt mỏi."
+     "exv": "Lái xe mười giờ liền có thể gây mệt mỏi.",
+
+     "use": "Danh từ không đếm được chỉ sự mệt mỏi kéo dài; hay đi với suffer from fatigue. Dùng trong văn viết trang trọng về sức khỏe.",
+
+     "err": "Đừng thêm -s: fatigue không đếm được. Fatigue là từ trang trọng chỉ mệt mỏi kéo dài — trong văn nói dùng tiredness. Nói suffer from fatigue, không nói suffer fatigue."
     },
     {
      "w": "eye strain",
@@ -6855,7 +9011,11 @@ const CONTENT = {
      "vi": "mỏi mắt vì nhìn màn hình lâu",
      "col": "cause eye strain",
      "ex": "Reading on a phone in the dark can cause eye strain.",
-     "exv": "Đọc điện thoại trong bóng tối có thể gây mỏi mắt."
+     "exv": "Đọc điện thoại trong bóng tối có thể gây mỏi mắt.",
+
+     "use": "Cụm danh từ chỉ mỏi mắt; hay đi với cause eye strain. Dùng khi nói về sức khỏe.",
+
+     "err": "Viết hai từ riêng eye strain, không viết eyestrain liền. Nói cause eye strain, không nói make eye strain."
     },
     {
      "w": "sunscreen",
@@ -6863,7 +9023,11 @@ const CONTENT = {
      "vi": "kem chống nắng",
      "col": "wear sunscreen",
      "ex": "Wear sunscreen when you go to the beach in Quy Nhon.",
-     "exv": "Hãy bôi kem chống nắng khi đi biển ở Quy Nhơn."
+     "exv": "Hãy bôi kem chống nắng khi đi biển ở Quy Nhơn.",
+
+     "use": "Danh từ chỉ kem chống nắng; hay đi với wear sunscreen. Dùng khi nói về du lịch và sức khỏe.",
+
+     "err": "Viết liền sunscreen (một từ), không viết sun screen hai từ. Nói wear sunscreen, không nói use sunscreen khi chỉ bôi kem chống nắng."
     },
     {
      "w": "meditation",
@@ -6871,7 +9035,11 @@ const CONTENT = {
      "vi": "thiền, ngồi tĩnh tâm",
      "col": "morning meditation",
      "ex": "Ten minutes of meditation helps her start the day calmly.",
-     "exv": "Mười phút thiền giúp cô ấy bắt đầu ngày mới bình tĩnh."
+     "exv": "Mười phút thiền giúp cô ấy bắt đầu ngày mới bình tĩnh.",
+
+     "use": "Danh từ không đếm được chỉ thiền; hay đi với morning meditation. Dùng khi nói về sức khỏe tinh thần.",
+
+     "err": "Đừng thêm -s: meditation không đếm được khi nói chung. Động từ là meditate, đừng viết meditation thành động từ. Nói morning meditation, không nói morning meditating."
     },
     {
      "w": "early riser",
@@ -6879,7 +9047,11 @@ const CONTENT = {
      "vi": "người hay dậy sớm",
      "col": "be an early riser",
      "ex": "My grandfather is an early riser who wakes at five.",
-     "exv": "Ông tôi là người hay dậy sớm, ông thức dậy lúc năm giờ."
+     "exv": "Ông tôi là người hay dậy sớm, ông thức dậy lúc năm giờ.",
+
+     "use": "Cụm danh từ chỉ người hay dậy sớm; hay đi với be an early riser. Dùng khi nói về đời sống.",
+
+     "err": "Nói be an early riser, không nói be early riser thiếu an. Đừng nhầm với morning person — early riser là người dậy sớm, morning person là người thích buổi sáng."
     },
     {
      "w": "bedtime",
@@ -6887,7 +9059,11 @@ const CONTENT = {
      "vi": "giờ đi ngủ",
      "col": "a regular bedtime",
      "ex": "Children need a regular bedtime to grow well.",
-     "exv": "Trẻ em cần giờ đi ngủ đều đặn để phát triển tốt."
+     "exv": "Trẻ em cần giờ đi ngủ đều đặn để phát triển tốt.",
+
+     "use": "Danh từ chỉ giờ đi ngủ; hay đi với a regular bedtime. Dùng khi nói về đời sống.",
+
+     "err": "Viết liền bedtime (một từ), không viết bed time hai từ. Nói a regular bedtime, không nói a regular sleeping time."
     },
     {
      "w": "nap",
@@ -6895,7 +9071,11 @@ const CONTENT = {
      "vi": "giấc ngủ ngắn vào ban ngày",
      "col": "take a nap",
      "ex": "A short nap after lunch makes me feel fresh.",
-     "exv": "Một giấc ngủ ngắn sau bữa trưa giúp tôi tỉnh táo."
+     "exv": "Một giấc ngủ ngắn sau bữa trưa giúp tôi tỉnh táo.",
+
+     "use": "Danh từ chỉ giấc ngủ ngắn ban ngày; hay đi với take a nap. Dùng khi nói về đời sống.",
+
+     "err": "Nói take a nap, không nói have a nap. Đừng nhầm với sleep — nap là giấc ngủ ngắn ban ngày, sleep là giấc ngủ nói chung."
     },
     {
      "w": "sugary",
@@ -6903,7 +9083,11 @@ const CONTENT = {
      "vi": "có nhiều đường, ngọt gắt",
      "col": "sugary drinks",
      "ex": "Sugary drinks are bad for your teeth.",
-     "exv": "Đồ uống nhiều đường không tốt cho răng của bạn."
+     "exv": "Đồ uống nhiều đường không tốt cho răng của bạn.",
+
+     "use": "Tính từ chỉ có nhiều đường; hay đi với sugary drinks. Dùng khi nói về thực phẩm.",
+
+     "err": "Đừng nhầm sugary với sweet: sugary là nhiều đường, có hại; sweet là ngọt nói chung. Nói sugary drinks, không nói sweet drinks khi chỉ đồ uống nhiều đường."
     },
     {
      "w": "fried food",
@@ -6911,7 +9095,11 @@ const CONTENT = {
      "vi": "đồ ăn chiên rán nhiều dầu",
      "col": "avoid fried food",
      "ex": "The doctor told him to avoid fried food for a month.",
-     "exv": "Bác sĩ bảo anh ấy kiêng đồ chiên rán trong một tháng."
+     "exv": "Bác sĩ bảo anh ấy kiêng đồ chiên rán trong một tháng.",
+
+     "use": "Cụm danh từ chỉ đồ ăn chiên rán; hay đi với avoid fried food. Dùng khi nói về thực phẩm.",
+
+     "err": "Fried food không đếm được khi nói chung: avoid fried food, không nói avoid fried foods. Đừng nhầm với fast food — fried food là đồ chiên, fast food là đồ ăn nhanh."
     },
     {
      "w": "boiled",
@@ -6919,7 +9107,11 @@ const CONTENT = {
      "vi": "được luộc trong nước sôi",
      "col": "boiled eggs",
      "ex": "She eats two boiled eggs for breakfast.",
-     "exv": "Cô ấy ăn hai quả trứng luộc vào bữa sáng."
+     "exv": "Cô ấy ăn hai quả trứng luộc vào bữa sáng.",
+
+     "use": "Tính từ chỉ được luộc; hay đi với boiled eggs. Dùng khi nói về thực phẩm.",
+
+     "err": "Đừng nhầm boiled với boiling: boiled là đã luộc chín, boiling là đang sôi. Nói boiled eggs, không nói boiling eggs khi chỉ trứng luộc."
     },
     {
      "w": "floss",
@@ -6927,7 +9119,11 @@ const CONTENT = {
      "vi": "chỉ nha khoa làm sạch kẽ răng",
      "col": "floss your teeth",
      "ex": "Dentists say we should floss our teeth every night.",
-     "exv": "Nha sĩ nói chúng ta nên dùng chỉ nha khoa mỗi tối."
+     "exv": "Nha sĩ nói chúng ta nên dùng chỉ nha khoa mỗi tối.",
+
+     "use": "Động từ chỉ làm sạch kẽ răng bằng chỉ nha khoa; hay đi với floss your teeth. Danh từ floss nghĩa là chỉ nha khoa.",
+
+     "err": "Đừng nhầm floss với brush: floss là làm sạch kẽ răng bằng chỉ, brush là đánh răng. Nói floss your teeth, không nói clean your teeth with floss khi chỉ dùng chỉ nha khoa."
     },
     {
      "w": "weight",
@@ -6935,7 +9131,11 @@ const CONTENT = {
      "vi": "cân nặng của cơ thể",
      "col": "gain weight",
      "ex": "He gained weight during the long holiday.",
-     "exv": "Anh ấy tăng cân trong kỳ nghỉ dài."
+     "exv": "Anh ấy tăng cân trong kỳ nghỉ dài.",
+
+     "use": "Danh từ chỉ cân nặng; hay đi với gain weight, lose weight. Dùng khi nói về sức khỏe.",
+
+     "err": "Đừng thêm -s: weight không đếm được khi chỉ cân nặng. Nói gain weight, không nói gain weights. Đừng nhầm với weigh — weigh là động từ cân, weight là danh từ."
     },
     {
      "w": "walking",
@@ -6943,7 +9143,11 @@ const CONTENT = {
      "vi": "việc đi bộ tập thể dục",
      "col": "daily walking",
      "ex": "Daily walking is a simple way to stay healthy.",
-     "exv": "Đi bộ hằng ngày là cách đơn giản để giữ sức khỏe."
+     "exv": "Đi bộ hằng ngày là cách đơn giản để giữ sức khỏe.",
+
+     "use": "Danh từ chỉ việc đi bộ; hay đi với daily walking. Dùng khi nói về sức khỏe.",
+
+     "err": "Nói daily walking, không nói everyday walking. Đừng nhầm với walk — walking là danh từ chỉ việc đi bộ, walk là động từ hoặc danh từ chỉ cuộc đi bộ."
     },
     {
      "w": "hydration",
@@ -6951,7 +9155,11 @@ const CONTENT = {
      "vi": "việc uống đủ nước cho cơ thể",
      "col": "good hydration",
      "ex": "Good hydration is important when the weather is hot.",
-     "exv": "Uống đủ nước rất quan trọng khi trời nóng."
+     "exv": "Uống đủ nước rất quan trọng khi trời nóng.",
+
+     "use": "Danh từ không đếm được chỉ việc uống đủ nước; hay đi với good hydration. Dùng khi nói về sức khỏe.",
+
+     "err": "Đừng thêm -s: hydration không đếm được. Đừng nhầm với water — hydration là việc uống đủ nước, water là nước. Nói good hydration, không nói good water drinking."
     }
    ]
   },
@@ -6966,7 +9174,11 @@ const CONTENT = {
      "vi": "lời phàn nàn về sản phẩm hoặc dịch vụ",
      "col": "make a complaint",
      "ex": "The guest made a complaint about the cold food.",
-     "exv": "Vị khách đã phàn nàn về món ăn bị nguội."
+     "exv": "Vị khách đã phàn nàn về món ăn bị nguội.",
+
+     "use": "Danh từ chỉ lời phàn nàn; hay đi với make a complaint. Dùng khi nói về dịch vụ khách hàng.",
+
+     "err": "Nói make a complaint, không nói do a complaint. Đừng nhầm với complain — complain là động từ, complaint là danh từ. Nói make a complaint about the food, không nói make a complaint for the food."
     },
     {
      "w": "refund",
@@ -6974,7 +9186,11 @@ const CONTENT = {
      "vi": "tiền hoàn lại cho khách",
      "col": "ask for a refund",
      "ex": "You can ask for a refund within seven days.",
-     "exv": "Bạn có thể yêu cầu hoàn tiền trong vòng bảy ngày."
+     "exv": "Bạn có thể yêu cầu hoàn tiền trong vòng bảy ngày.",
+
+     "use": "Danh từ chỉ tiền hoàn lại; hay đi với ask for a refund. Động từ refund nghĩa là hoàn tiền.",
+
+     "err": "Đừng nhầm trọng âm: danh từ refund đọc /ˈɹiːfʌnd/, động từ đọc /ɹɪˈfʌnd/. Nói ask for a refund, không nói ask a refund."
     },
     {
      "w": "warranty",
@@ -6982,7 +9198,11 @@ const CONTENT = {
      "vi": "thời gian bảo hành sản phẩm",
      "col": "a two-year warranty",
      "ex": "This phone comes with a two-year warranty.",
-     "exv": "Chiếc điện thoại này được bảo hành hai năm."
+     "exv": "Chiếc điện thoại này được bảo hành hai năm.",
+
+     "use": "Danh từ chỉ thời gian bảo hành; hay đi với a two-year warranty. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng nhầm warranty với guarantee: warranty là bảo hành bằng văn bản, guarantee là sự đảm bảo nói chung. Nói a two-year warranty, không nói a two years warranty."
     },
     {
      "w": "helpline",
@@ -6990,7 +9210,11 @@ const CONTENT = {
      "vi": "đường dây nóng hỗ trợ khách hàng",
      "col": "call the helpline",
      "ex": "Call the helpline if the app stops working.",
-     "exv": "Hãy gọi đường dây nóng nếu ứng dụng ngừng hoạt động."
+     "exv": "Hãy gọi đường dây nóng nếu ứng dụng ngừng hoạt động.",
+
+     "use": "Danh từ chỉ đường dây nóng hỗ trợ; hay đi với call the helpline. Dùng khi nói về dịch vụ khách hàng.",
+
+     "err": "Viết liền helpline (một từ), không viết help line hai từ. Nói call the helpline, không nói call helpline thiếu the."
     },
     {
      "w": "queue",
@@ -6998,7 +9222,11 @@ const CONTENT = {
      "vi": "hàng người xếp chờ đến lượt",
      "col": "wait in a queue",
      "ex": "There was a long queue at the bank this morning.",
-     "exv": "Sáng nay có một hàng dài chờ ở ngân hàng."
+     "exv": "Sáng nay có một hàng dài chờ ở ngân hàng.",
+
+     "use": "Danh từ chỉ hàng người xếp chờ; hay đi với wait in a queue. Động từ queue nghĩa là xếp hàng.",
+
+     "err": "Queue là từ Anh-Anh chỉ xếp hàng; tiếng Mỹ nói line — track này dùng queue. Đọc /kjuː/, đừng đọc thành quơ-ơ. Nói wait in a queue, không nói wait in line khi viết theo Anh-Anh."
     },
     {
      "w": "polite",
@@ -7006,7 +9234,11 @@ const CONTENT = {
      "vi": "lịch sự, lễ phép",
      "col": "a polite reply",
      "ex": "A polite reply can calm an unhappy customer.",
-     "exv": "Một câu trả lời lịch sự có thể làm dịu khách hàng đang bực."
+     "exv": "Một câu trả lời lịch sự có thể làm dịu khách hàng đang bực.",
+
+     "use": "Tính từ chỉ lịch sự; hay đi với a polite reply. Dùng khi nói về giao tiếp.",
+
+     "err": "Đừng nhầm polite với police: polite là lịch sự, police là cảnh sát. Trạng từ là politely, đừng viết polite thành trạng từ. Nói a polite reply, không nói a politely reply."
     },
     {
      "w": "solution",
@@ -7014,7 +9246,11 @@ const CONTENT = {
      "vi": "cách giải quyết vấn đề",
      "col": "find a solution",
      "ex": "Let us find a solution that works for both sides.",
-     "exv": "Chúng ta hãy tìm cách giải quyết phù hợp cho cả hai bên."
+     "exv": "Chúng ta hãy tìm cách giải quyết phù hợp cho cả hai bên.",
+
+     "use": "Danh từ chỉ cách giải quyết; hay đi với find a solution. Dùng khi nói về công việc.",
+
+     "err": "Luôn có to sau solution: find a solution to the problem, không nói find a solution for the problem. Đừng nhầm với solve — solve là động từ, solution là danh từ."
     },
     {
      "w": "replacement",
@@ -7022,7 +9258,11 @@ const CONTENT = {
      "vi": "sản phẩm thay thế cái bị lỗi",
      "col": "send a replacement",
      "ex": "The shop will send a replacement for the broken kettle.",
-     "exv": "Cửa hàng sẽ gửi một ấm thay thế cho chiếc ấm bị hỏng."
+     "exv": "Cửa hàng sẽ gửi một ấm thay thế cho chiếc ấm bị hỏng.",
+
+     "use": "Danh từ chỉ sản phẩm thay thế; hay đi với send a replacement. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng nhầm replacement với replace: replacement là danh từ, replace là động từ. Nói send a replacement, không nói send a replace."
     },
     {
      "w": "faulty",
@@ -7030,7 +9270,11 @@ const CONTENT = {
      "vi": "bị lỗi, không hoạt động đúng",
      "col": "a faulty product",
      "ex": "You can return a faulty product free of charge.",
-     "exv": "Bạn có thể trả lại sản phẩm bị lỗi mà không mất phí."
+     "exv": "Bạn có thể trả lại sản phẩm bị lỗi mà không mất phí.",
+
+     "use": "Tính từ chỉ bị lỗi; hay đi với a faulty product. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng nhầm faulty với fault: faulty là tính từ, fault là danh từ chỉ lỗi. Nói a faulty product, không nói a fault product."
     },
     {
      "w": "delivery",
@@ -7038,7 +9282,11 @@ const CONTENT = {
      "vi": "việc giao hàng đến tận nơi",
      "col": "free delivery",
      "ex": "The store offers free delivery inside the city.",
-     "exv": "Cửa hàng giao hàng miễn phí trong nội thành."
+     "exv": "Cửa hàng giao hàng miễn phí trong nội thành.",
+
+     "use": "Danh từ chỉ việc giao hàng; hay đi với free delivery. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng nhầm delivery với deliver: delivery là danh từ, deliver là động từ. Nói free delivery, không nói free deliver."
     },
     {
      "w": "tracking number",
@@ -7046,7 +9294,11 @@ const CONTENT = {
      "vi": "mã vận đơn để theo dõi gói hàng",
      "col": "check the tracking number",
      "ex": "Use the tracking number to see where your parcel is.",
-     "exv": "Dùng mã vận đơn để xem gói hàng của bạn đang ở đâu."
+     "exv": "Dùng mã vận đơn để xem gói hàng của bạn đang ở đâu.",
+
+     "use": "Cụm danh từ chỉ mã vận đơn; hay đi với check the tracking number. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Viết hai từ riêng tracking number, không viết trackingnumber liền. Nói check the tracking number, không nói check tracking number thiếu the."
     },
     {
      "w": "order",
@@ -7054,7 +9306,11 @@ const CONTENT = {
      "vi": "đơn hàng đã đặt mua",
      "col": "place an order",
      "ex": "I placed an order for a new laptop yesterday.",
-     "exv": "Hôm qua tôi đã đặt mua một chiếc máy tính xách tay mới."
+     "exv": "Hôm qua tôi đã đặt mua một chiếc máy tính xách tay mới.",
+
+     "use": "Danh từ chỉ đơn hàng; hay đi với place an order. Động từ order nghĩa là đặt hàng.",
+
+     "err": "Nói place an order, không nói make an order. Đừng nhầm với command — order là đơn hàng, command là mệnh lệnh."
     },
     {
      "w": "receipt",
@@ -7062,7 +9318,11 @@ const CONTENT = {
      "vi": "hóa đơn, biên lai mua hàng",
      "col": "keep the receipt",
      "ex": "Keep the receipt in case you need to return the item.",
-     "exv": "Hãy giữ hóa đơn phòng khi bạn cần trả lại món đồ."
+     "exv": "Hãy giữ hóa đơn phòng khi bạn cần trả lại món đồ.",
+
+     "use": "Danh từ chỉ hóa đơn; hay đi với keep the receipt. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng nhầm receipt với recipe: receipt là hóa đơn, recipe là công thức nấu ăn. Đọc /ɹɪˈsiːt/, p câm. Nói keep the receipt, không nói keep receipt thiếu the."
     },
     {
      "w": "damaged",
@@ -7070,7 +9330,11 @@ const CONTENT = {
      "vi": "bị hư hỏng, bị vỡ",
      "col": "a damaged box",
      "ex": "The box arrived damaged, but the phone inside was fine.",
-     "exv": "Chiếc hộp đến nơi bị móp hỏng, nhưng điện thoại bên trong vẫn nguyên vẹn."
+     "exv": "Chiếc hộp đến nơi bị móp hỏng, nhưng điện thoại bên trong vẫn nguyên vẹn.",
+
+     "use": "Tính từ chỉ bị hư hỏng; hay đi với a damaged box. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng nhầm damaged với damage: damaged là tính từ, damage là danh từ và động từ. Nói a damaged box, không nói a damage box."
     },
     {
      "w": "apologise",
@@ -7078,7 +9342,11 @@ const CONTENT = {
      "vi": "xin lỗi một cách lịch sự",
      "col": "apologise for the delay",
      "ex": "We apologise for the delay in replying to your email.",
-     "exv": "Chúng tôi xin lỗi vì đã trả lời email của bạn chậm."
+     "exv": "Chúng tôi xin lỗi vì đã trả lời email của bạn chậm.",
+
+     "use": "Động từ chỉ xin lỗi; hay đi với apologise for the delay. Dùng khi nói về dịch vụ khách hàng.",
+
+     "err": "Dạng Anh là apologise với -ise, dạng Mỹ là apologize với -ize — track này dùng apologise. Luôn có for sau apologise: apologise for the delay, không nói apologise about the delay."
     },
     {
      "w": "patience",
@@ -7086,7 +9354,11 @@ const CONTENT = {
      "vi": "sự kiên nhẫn chờ đợi",
      "col": "thank you for your patience",
      "ex": "Thank you for your patience while we fix the problem.",
-     "exv": "Cảm ơn bạn đã kiên nhẫn trong lúc chúng tôi khắc phục sự cố."
+     "exv": "Cảm ơn bạn đã kiên nhẫn trong lúc chúng tôi khắc phục sự cố.",
+
+     "use": "Danh từ không đếm được chỉ sự kiên nhẫn; hay đi với thank you for your patience. Dùng khi nói về giao tiếp.",
+
+     "err": "Đừng thêm -s: patience không đếm được. Đừng nhầm với patient — patient là tính từ chỉ kiên nhẫn hoặc danh từ chỉ bệnh nhân. Nói thank you for your patience, không nói thank you for your patient."
     },
     {
      "w": "advisor",
@@ -7094,7 +9366,11 @@ const CONTENT = {
      "vi": "nhân viên tư vấn cho khách hàng",
      "col": "a customer advisor",
      "ex": "A customer advisor will call you back this afternoon.",
-     "exv": "Một nhân viên tư vấn sẽ gọi lại cho bạn chiều nay."
+     "exv": "Một nhân viên tư vấn sẽ gọi lại cho bạn chiều nay.",
+
+     "use": "Danh từ chỉ nhân viên tư vấn; hay đi với a customer advisor. Dùng khi nói về dịch vụ khách hàng.",
+
+     "err": "Đừng nhầm advisor với adviser — cả hai đều đúng, advisor thông dụng hơn trong kinh doanh. Đừng nhầm với advice: advisor là người tư vấn, advice là lời khuyên."
     },
     {
      "w": "feedback",
@@ -7102,7 +9378,11 @@ const CONTENT = {
      "vi": "ý kiến phản hồi của khách hàng",
      "col": "give feedback",
      "ex": "Your feedback helps us serve customers better.",
-     "exv": "Ý kiến phản hồi của bạn giúp chúng tôi phục vụ khách hàng tốt hơn."
+     "exv": "Ý kiến phản hồi của bạn giúp chúng tôi phục vụ khách hàng tốt hơn.",
+
+     "use": "Danh từ không đếm được chỉ ý kiến phản hồi; hay đi với give feedback. Dùng khi nói về dịch vụ khách hàng.",
+
+     "err": "Đừng thêm -s: feedback không đếm được, không nói feedbacks. Nói give feedback, không nói give a feedback."
     },
     {
      "w": "voucher",
@@ -7110,7 +9390,11 @@ const CONTENT = {
      "vi": "phiếu giảm giá hoặc phiếu quà tặng",
      "col": "a gift voucher",
      "ex": "The shop gave me a voucher for my next visit.",
-     "exv": "Cửa hàng tặng tôi một phiếu giảm giá cho lần ghé sau."
+     "exv": "Cửa hàng tặng tôi một phiếu giảm giá cho lần ghé sau.",
+
+     "use": "Danh từ chỉ phiếu giảm giá hoặc phiếu quà tặng; hay đi với a gift voucher. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng nhầm voucher với coupon: voucher là phiếu quà tặng hoặc giảm giá, coupon là phiếu giảm giá cắt ra. Nói a gift voucher, không nói a gift coupon khi chỉ phiếu quà tặng."
     },
     {
      "w": "free of charge",
@@ -7118,7 +9402,11 @@ const CONTENT = {
      "vi": "miễn phí, không phải trả tiền",
      "col": "repair free of charge",
      "ex": "They repaired my watch free of charge.",
-     "exv": "Họ đã sửa đồng hồ cho tôi mà không lấy tiền."
+     "exv": "Họ đã sửa đồng hồ cho tôi mà không lấy tiền.",
+
+     "use": "Cụm tính từ chỉ miễn phí; hay đi với repair free of charge. Dùng khi nói về dịch vụ.",
+
+     "err": "Đừng nhầm free of charge với free: free of charge nhấn mạnh không phải trả tiền cho dịch vụ, free là miễn phí nói chung. Nói repair free of charge, không nói repair free charge."
     }
    ]
   },
@@ -7142,7 +9430,11 @@ const CONTENT = {
      "vi": "tiền tiết kiệm để dành",
      "col": "my savings",
      "ex": "She used her savings to buy a motorbike.",
-     "exv": "Cô ấy dùng tiền tiết kiệm để mua một chiếc xe máy."
+     "exv": "Cô ấy dùng tiền tiết kiệm để mua một chiếc xe máy.",
+
+     "use": "Danh từ số nhiều chỉ tiền tiết kiệm; hay đi với my savings. Dùng khi nói về tài chính.",
+
+     "err": "Savings luôn dùng số nhiều, không có dạng số ít saving trong nghĩa tiền tiết kiệm. Nói use my savings, không nói use my saving."
     },
     {
      "w": "deposit",
@@ -7150,7 +9442,11 @@ const CONTENT = {
      "vi": "nộp tiền vào tài khoản",
      "col": "make a deposit",
      "ex": "I need to make a deposit before the bank closes.",
-     "exv": "Tôi cần nộp tiền vào tài khoản trước khi ngân hàng đóng cửa."
+     "exv": "Tôi cần nộp tiền vào tài khoản trước khi ngân hàng đóng cửa.",
+
+     "use": "Danh từ chỉ tiền nộp vào tài khoản; hay đi với make a deposit. Động từ deposit nghĩa là nộp tiền.",
+
+     "err": "Nói make a deposit, không nói do a deposit. Đừng nhầm với withdrawal — deposit là nộp tiền vào, withdrawal là rút tiền ra."
     },
     {
      "w": "withdraw",
@@ -7158,7 +9454,11 @@ const CONTENT = {
      "vi": "rút tiền khỏi tài khoản",
      "col": "withdraw cash",
      "ex": "You can withdraw cash at any machine of this bank.",
-     "exv": "Bạn có thể rút tiền mặt tại bất kỳ máy rút tiền nào của ngân hàng này."
+     "exv": "Bạn có thể rút tiền mặt tại bất kỳ máy rút tiền nào của ngân hàng này.",
+
+     "use": "Động từ chỉ rút tiền; hay đi với withdraw cash. Dùng khi nói về ngân hàng.",
+
+     "err": "Quá khứ là withdrew, quá khứ phân từ là withdrawn — không phải withdrawed. Nói withdraw cash, không nói withdraw cashes — cash không đếm được."
     },
     {
      "w": "transfer",
@@ -7166,7 +9466,11 @@ const CONTENT = {
      "vi": "chuyển tiền từ tài khoản này sang tài khoản khác",
      "col": "transfer money online",
      "ex": "I often transfer money online to my parents.",
-     "exv": "Tôi thường chuyển tiền trực tuyến cho bố mẹ."
+     "exv": "Tôi thường chuyển tiền trực tuyến cho bố mẹ.",
+
+     "use": "Động từ chỉ chuyển tiền; hay đi với transfer money online. Danh từ transfer nghĩa là sự chuyển tiền.",
+
+     "err": "Đừng nhầm trọng âm: danh từ transfer đọc /ˈtɹænsfɜː(ɹ)/, động từ đọc /tɹænsˈfɜː(ɹ)/. Nói transfer money to my parents, không nói transfer money for my parents."
     },
     {
      "w": "balance",
@@ -7174,7 +9478,11 @@ const CONTENT = {
      "vi": "số dư còn lại trong tài khoản",
      "col": "check your balance",
      "ex": "Check your balance before paying for the course.",
-     "exv": "Hãy kiểm tra số dư trước khi đóng tiền khóa học."
+     "exv": "Hãy kiểm tra số dư trước khi đóng tiền khóa học.",
+
+     "use": "Danh từ chỉ số dư trong tài khoản; hay đi với check your balance. Dùng khi nói về ngân hàng.",
+
+     "err": "Đừng nhầm balance với bill: balance là số dư tài khoản, bill là hóa đơn phải trả. Nói check your balance, không nói check your bill khi chỉ số dư."
     },
     {
      "w": "loan",
@@ -7182,7 +9490,11 @@ const CONTENT = {
      "vi": "khoản tiền vay ngân hàng",
      "col": "take out a loan",
      "ex": "They took out a loan to repair their house.",
-     "exv": "Họ vay ngân hàng một khoản tiền để sửa nhà."
+     "exv": "Họ vay ngân hàng một khoản tiền để sửa nhà.",
+
+     "use": "Danh từ chỉ khoản tiền vay; hay đi với take out a loan. Dùng khi nói về ngân hàng.",
+
+     "err": "Nói take out a loan, không nói take a loan. Đừng nhầm với borrow — loan là danh từ chỉ khoản vay, borrow là động từ vay. Quá khứ của động từ lend là lent."
     },
     {
      "w": "interest",
@@ -7190,7 +9502,11 @@ const CONTENT = {
      "vi": "tiền lãi khi gửi hoặc vay tiền",
      "col": "pay interest",
      "ex": "The bank pays interest on savings every month.",
-     "exv": "Ngân hàng trả lãi tiền gửi tiết kiệm hằng tháng."
+     "exv": "Ngân hàng trả lãi tiền gửi tiết kiệm hằng tháng.",
+
+     "use": "Danh từ chỉ tiền lãi; hay đi với pay interest. Dùng khi nói về ngân hàng.",
+
+     "err": "Đừng nhầm interest với interesting: interest là danh từ chỉ tiền lãi hoặc sự quan tâm, interesting là tính từ chỉ thú vị. Nói pay interest, không nói pay interests."
     },
     {
      "w": "borrow",
@@ -7198,7 +9514,11 @@ const CONTENT = {
      "vi": "vay, mượn tiền hoặc đồ vật",
      "col": "borrow money from the bank",
      "ex": "He did not want to borrow money from the bank.",
-     "exv": "Anh ấy không muốn vay tiền ngân hàng."
+     "exv": "Anh ấy không muốn vay tiền ngân hàng.",
+
+     "use": "Động từ chỉ vay, mượn; hay đi với borrow money from the bank. Dùng khi nói về tài chính.",
+
+     "err": "Đừng nhầm borrow với lend: borrow là vay vào, lend là cho vay ra. Nói borrow money from the bank, không nói borrow money to the bank."
     },
     {
      "w": "lend",
@@ -7206,7 +9526,11 @@ const CONTENT = {
      "vi": "cho người khác vay tiền",
      "col": "lend money to a friend",
      "ex": "The bank lends money to people who can pay it back.",
-     "exv": "Ngân hàng cho những người có khả năng trả nợ vay tiền."
+     "exv": "Ngân hàng cho những người có khả năng trả nợ vay tiền.",
+
+     "use": "Động từ chỉ cho vay; hay đi với lend money to a friend. Dùng khi nói về tài chính.",
+
+     "err": "Đừng nhầm lend với borrow: lend là cho vay ra, borrow là vay vào. Quá khứ là lent, không phải lended. Nói lend money to a friend, không nói lend money for a friend."
     },
     {
      "w": "debt",
@@ -7214,7 +9538,11 @@ const CONTENT = {
      "vi": "khoản nợ phải trả",
      "col": "clear a debt",
      "ex": "He worked hard for two years to clear his debt.",
-     "exv": "Anh ấy làm việc chăm chỉ hai năm để trả hết nợ."
+     "exv": "Anh ấy làm việc chăm chỉ hai năm để trả hết nợ.",
+
+     "use": "Danh từ chỉ khoản nợ; hay đi với clear a debt. Dùng khi nói về tài chính.",
+
+     "err": "Đừng đọc âm b — debt đọc /det/, b câm. Đừng nhầm với debit — debt là khoản nợ, debit là ghi nợ. Nói be in debt, không nói have debt."
     },
     {
      "w": "cash",
@@ -7222,7 +9550,11 @@ const CONTENT = {
      "vi": "tiền mặt",
      "col": "pay in cash",
      "ex": "Small shops in the village only take cash.",
-     "exv": "Các cửa hàng nhỏ ở làng chỉ nhận tiền mặt."
+     "exv": "Các cửa hàng nhỏ ở làng chỉ nhận tiền mặt.",
+
+     "use": "Danh từ không đếm được chỉ tiền mặt; hay đi với pay in cash. Dùng khi nói về tài chính.",
+
+     "err": "Đừng thêm -s: cash không đếm được. Nói pay in cash, không nói pay by cash. Đừng nhầm với money — cash là tiền mặt, money là tiền nói chung."
     },
     {
      "w": "coins",
@@ -7230,7 +9562,11 @@ const CONTENT = {
      "vi": "tiền xu",
      "col": "small coins",
      "ex": "I keep small coins in a jar for the bus.",
-     "exv": "Tôi để tiền xu lẻ trong một chiếc lọ để đi xe buýt."
+     "exv": "Tôi để tiền xu lẻ trong một chiếc lọ để đi xe buýt.",
+
+     "use": "Danh từ số nhiều chỉ tiền xu; hay đi với small coins. Dùng khi nói về tài chính.",
+
+     "err": "Coins luôn dùng số nhiều khi chỉ tiền xu nói chung. Đừng nhầm với notes — coins là tiền xu, notes là tiền giấy. Nói small coins, không nói small coin khi chỉ nhiều đồng xu."
     },
     {
      "w": "wallet",
@@ -7238,7 +9574,11 @@ const CONTENT = {
      "vi": "cái ví đựng tiền",
      "col": "a leather wallet",
      "ex": "He left his wallet on the cafe table.",
-     "exv": "Anh ấy để quên ví trên bàn quán cà phê."
+     "exv": "Anh ấy để quên ví trên bàn quán cà phê.",
+
+     "use": "Danh từ chỉ cái ví đựng tiền; hay đi với a leather wallet. Dùng khi nói về đời sống.",
+
+     "err": "Đừng nhầm wallet với purse: wallet là ví của nam, purse là ví của nữ hoặc túi xách nhỏ. Nói a leather wallet, không nói a leather purse khi chỉ ví nam."
     },
     {
      "w": "branch",
@@ -7246,7 +9586,11 @@ const CONTENT = {
      "vi": "chi nhánh ngân hàng",
      "col": "a local branch",
      "ex": "The bank has a local branch near my office.",
-     "exv": "Ngân hàng có một chi nhánh gần văn phòng của tôi."
+     "exv": "Ngân hàng có một chi nhánh gần văn phòng của tôi.",
+
+     "use": "Danh từ chỉ chi nhánh ngân hàng; hay đi với a local branch. Dùng khi nói về tài chính.",
+
+     "err": "Đừng nhầm branch với bank: branch là chi nhánh, bank là ngân hàng nói chung. Nói a local branch, không nói a local bank office khi chỉ chi nhánh."
     },
     {
      "w": "cash machine",
@@ -7254,7 +9598,11 @@ const CONTENT = {
      "vi": "máy rút tiền tự động",
      "col": "use a cash machine",
      "ex": "There is a cash machine outside the supermarket.",
-     "exv": "Có một máy rút tiền ở bên ngoài siêu thị."
+     "exv": "Có một máy rút tiền ở bên ngoài siêu thị.",
+
+     "use": "Cụm danh từ chỉ máy rút tiền; hay đi với use a cash machine. Dùng khi nói về ngân hàng, từ Anh-Anh.",
+
+     "err": "Cash machine là từ Anh-Anh; tiếng Mỹ nói ATM — track này dùng cash machine. Nói use a cash machine, không nói use an ATM khi viết theo Anh-Anh."
     },
     {
      "w": "PIN",
@@ -7262,7 +9610,11 @@ const CONTENT = {
      "vi": "mã số bí mật của thẻ ngân hàng",
      "col": "enter your PIN",
      "ex": "Never tell anyone your PIN, not even bank staff.",
-     "exv": "Không bao giờ nói mã PIN cho bất kỳ ai, kể cả nhân viên ngân hàng."
+     "exv": "Không bao giờ nói mã PIN cho bất kỳ ai, kể cả nhân viên ngân hàng.",
+
+     "use": "Danh từ chỉ mã số bí mật của thẻ ngân hàng; hay đi với enter your PIN. Dùng khi nói về ngân hàng.",
+
+     "err": "Đừng nói PIN number — PIN đã có nghĩa là Personal Identification Number, nói PIN number là thừa. Nói enter your PIN, không nói enter your PIN number."
     },
     {
      "w": "fee",
@@ -7270,7 +9622,11 @@ const CONTENT = {
      "vi": "khoản phí phải trả cho dịch vụ",
      "col": "a small service fee",
      "ex": "The bank charges a small service fee each month.",
-     "exv": "Ngân hàng thu một khoản phí dịch vụ nhỏ mỗi tháng."
+     "exv": "Ngân hàng thu một khoản phí dịch vụ nhỏ mỗi tháng.",
+
+     "use": "Danh từ chỉ khoản phí dịch vụ; hay đi với a small service fee. Dùng khi nói về tài chính.",
+
+     "err": "Đừng nhầm fee với fare: fee là phí dịch vụ, fare là giá vé đi lại. Nói a small service fee, không nói a small service fare."
     },
     {
      "w": "currency",
@@ -7278,7 +9634,11 @@ const CONTENT = {
      "vi": "đơn vị tiền tệ của một nước",
      "col": "foreign currency",
      "ex": "You should change some currency before flying abroad.",
-     "exv": "Bạn nên đổi một ít ngoại tệ trước khi bay ra nước ngoài."
+     "exv": "Bạn nên đổi một ít ngoại tệ trước khi bay ra nước ngoài.",
+
+     "use": "Danh từ chỉ đơn vị tiền tệ; hay đi với foreign currency. Dùng khi nói về tài chính.",
+
+     "err": "Đừng nhầm currency với money: currency là đơn vị tiền tệ của một nước, money là tiền nói chung. Nói foreign currency, không nói foreign money khi chỉ ngoại tệ."
     },
     {
      "w": "pay back",
@@ -7286,7 +9646,11 @@ const CONTENT = {
      "vi": "trả lại tiền đã vay",
      "col": "pay back a loan",
      "ex": "She will pay back the loan in twelve months.",
-     "exv": "Cô ấy sẽ trả hết khoản vay trong mười hai tháng."
+     "exv": "Cô ấy sẽ trả hết khoản vay trong mười hai tháng.",
+
+     "use": "Cụm động từ chỉ trả lại tiền đã vay; hay đi với pay back a loan. Dùng khi nói về tài chính.",
+
+     "err": "Viết hai từ riêng pay back khi làm động từ; payback viết liền khi làm danh từ. Nói pay back the loan in twelve months, không nói pay the loan in twelve months khi chỉ trả lại tiền vay."
     }
    ]
   },
@@ -7301,7 +9665,11 @@ const CONTENT = {
      "vi": "thực đơn của nhà hàng",
      "col": "look at the menu",
      "ex": "Let us look at the menu before we sit down.",
-     "exv": "Chúng ta xem thực đơn trước khi ngồi vào bàn nhé."
+     "exv": "Chúng ta xem thực đơn trước khi ngồi vào bàn nhé.",
+
+     "use": "Danh từ chỉ thực đơn; hay đi với look at the menu. Dùng khi nói về nhà hàng.",
+
+     "err": "Đừng nhầm menu với bill: menu là thực đơn, bill là hóa đơn. Nói look at the menu, không nói see the menu khi chỉ xem thực đơn."
     },
     {
      "w": "waiter",
@@ -7309,7 +9677,11 @@ const CONTENT = {
      "vi": "người phục vụ bàn trong nhà hàng",
      "col": "call the waiter",
      "ex": "We called the waiter to ask for more water.",
-     "exv": "Chúng tôi gọi nhân viên phục vụ để xin thêm nước."
+     "exv": "Chúng tôi gọi nhân viên phục vụ để xin thêm nước.",
+
+     "use": "Danh từ chỉ người phục vụ bàn; hay đi với call the waiter. Dùng khi nói về nhà hàng.",
+
+     "err": "Đừng nhầm waiter với waitress: waiter là nam phục vụ, waitress là nữ phục vụ. Nói call the waiter, không nói call waiter thiếu the."
     },
     {
      "w": "starter",
@@ -7317,7 +9689,11 @@ const CONTENT = {
      "vi": "món khai vị ăn đầu bữa",
      "col": "a light starter",
      "ex": "Spring rolls make a light starter before the main dish.",
-     "exv": "Nem cuốn là món khai vị nhẹ nhàng trước món chính."
+     "exv": "Nem cuốn là món khai vị nhẹ nhàng trước món chính.",
+
+     "use": "Danh từ chỉ món khai vị; hay đi với a light starter. Dùng khi nói về nhà hàng.",
+
+     "err": "Đừng nhầm starter với dessert: starter là món khai vị đầu bữa, dessert là món tráng miệng cuối bữa. Nói a light starter, không nói a light beginning."
     },
     {
      "w": "main course",
@@ -7325,7 +9701,11 @@ const CONTENT = {
      "vi": "món chính của bữa ăn",
      "col": "the main course",
      "ex": "For the main course, I chose grilled fish with rice.",
-     "exv": "Ở món chính, tôi chọn cá nướng ăn với cơm."
+     "exv": "Ở món chính, tôi chọn cá nướng ăn với cơm.",
+
+     "use": "Cụm danh từ chỉ món chính; hay đi với the main course. Dùng khi nói về nhà hàng.",
+
+     "err": "Viết hai từ riêng main course, không viết maincourse liền. Nói the main course, không nói the main dish khi chỉ món chính trong thực đơn."
     },
     {
      "w": "dessert",
@@ -7333,7 +9713,11 @@ const CONTENT = {
      "vi": "món tráng miệng ngọt cuối bữa",
      "col": "order a dessert",
      "ex": "The children always order a dessert after dinner.",
-     "exv": "Bọn trẻ luôn gọi món tráng miệng sau bữa tối."
+     "exv": "Bọn trẻ luôn gọi món tráng miệng sau bữa tối.",
+
+     "use": "Danh từ chỉ món tráng miệng; hay đi với order a dessert. Dùng khi nói về nhà hàng.",
+
+     "err": "Đừng nhầm dessert với desert: dessert là món tráng miệng, đọc /dɪˈzɜːt/; desert là sa mạc, đọc /ˈdezət/. Nói order a dessert, không nói order dessert thiếu a."
     },
     {
      "w": "bill",
@@ -7341,7 +9725,11 @@ const CONTENT = {
      "vi": "hóa đơn thanh toán ở nhà hàng",
      "col": "ask for the bill",
      "ex": "We asked for the bill after the meal.",
-     "exv": "Chúng tôi xin hóa đơn sau bữa ăn."
+     "exv": "Chúng tôi xin hóa đơn sau bữa ăn.",
+
+     "use": "Danh từ chỉ hóa đơn thanh toán; hay đi với ask for the bill. Dùng khi nói về nhà hàng.",
+
+     "err": "Bill là từ Anh-Anh chỉ hóa đơn nhà hàng; tiếng Mỹ nói check — track này dùng bill. Nói ask for the bill, không nói ask the bill."
     },
     {
      "w": "spicy",
@@ -7349,7 +9737,11 @@ const CONTENT = {
      "vi": "cay, có nhiều ớt",
      "col": "spicy food",
      "ex": "Thai food is often spicy and sour.",
-     "exv": "Đồ ăn Thái thường cay và chua."
+     "exv": "Đồ ăn Thái thường cay và chua.",
+
+     "use": "Tính từ chỉ cay; hay đi với spicy food. Dùng khi nói về ẩm thực.",
+
+     "err": "Đừng nhầm spicy với hot: spicy là cay vì ớt, hot là nóng về nhiệt độ. Nói spicy food, không nói hot food khi chỉ món cay."
     },
     {
      "w": "grilled",
@@ -7357,7 +9749,11 @@ const CONTENT = {
      "vi": "được nướng trên lửa hoặc vỉ",
      "col": "grilled chicken",
      "ex": "Grilled chicken with lemon leaves smells wonderful.",
-     "exv": "Gà nướng lá chanh thơm nức."
+     "exv": "Gà nướng lá chanh thơm nức.",
+
+     "use": "Tính từ chỉ được nướng trên lửa hoặc vỉ; hay đi với grilled chicken. Dùng khi nói về ẩm thực.",
+
+     "err": "Đừng nhầm grilled với fried: grilled là nướng, fried là chiên rán. Nói grilled chicken, không nói grilled chickens khi chỉ món gà nướng nói chung."
     },
     {
      "w": "steamed",
@@ -7365,7 +9761,11 @@ const CONTENT = {
      "vi": "được hấp chín bằng hơi nước",
      "col": "steamed vegetables",
      "ex": "Steamed vegetables are light and healthy.",
-     "exv": "Rau hấp nhẹ bụng và tốt cho sức khỏe."
+     "exv": "Rau hấp nhẹ bụng và tốt cho sức khỏe.",
+
+     "use": "Tính từ chỉ được hấp chín bằng hơi nước; hay đi với steamed vegetables. Dùng khi nói về ẩm thực.",
+
+     "err": "Đừng nhầm steamed với boiled: steamed là hấp bằng hơi nước, boiled là luộc trong nước. Nói steamed vegetables, không nói steaming vegetables khi chỉ món rau hấp."
     },
     {
      "w": "crispy",
@@ -7373,7 +9773,11 @@ const CONTENT = {
      "vi": "giòn rụm khi ăn",
      "col": "crispy spring rolls",
      "ex": "These spring rolls are crispy and taste great.",
-     "exv": "Những chiếc nem này giòn rụm và rất ngon."
+     "exv": "Những chiếc nem này giòn rụm và rất ngon.",
+
+     "use": "Tính từ chỉ giòn rụm; hay đi với crispy spring rolls. Dùng khi nói về ẩm thực.",
+
+     "err": "Đừng nhầm crispy với crunchy: crispy là giòn rụm, mỏng; crunchy là giòn cứng, kêu rôm rốp. Nói crispy spring rolls, không nói crispy rolls thiếu spring khi chỉ chả giò."
     },
     {
      "w": "sour",
@@ -7381,7 +9785,11 @@ const CONTENT = {
      "vi": "có vị chua",
      "col": "a sour soup",
      "ex": "Canh chua is a sour soup loved in the south of Vietnam.",
-     "exv": "Canh chua là món canh có vị chua được yêu thích ở miền Nam Việt Nam."
+     "exv": "Canh chua là món canh có vị chua được yêu thích ở miền Nam Việt Nam.",
+
+     "use": "Tính từ chỉ có vị chua; hay đi với a sour soup. Dùng khi nói về ẩm thực.",
+
+     "err": "Đừng nhầm sour với sweet: sour là chua, sweet là ngọt. Nói a sour soup, không nói a sour taste khi chỉ món canh chua."
     },
     {
      "w": "salty",
@@ -7389,7 +9797,11 @@ const CONTENT = {
      "vi": "mặn, có nhiều muối",
      "col": "too salty",
      "ex": "This soup is a bit too salty for me.",
-     "exv": "Món canh này hơi mặn đối với tôi."
+     "exv": "Món canh này hơi mặn đối với tôi.",
+
+     "use": "Tính từ chỉ mặn; hay đi với too salty. Dùng khi nói về ẩm thực.",
+
+     "err": "Đừng nhầm salty với salt: salty là tính từ chỉ mặn, salt là danh từ chỉ muối. Nói too salty, không nói too salt."
     },
     {
      "w": "sweet",
@@ -7397,7 +9809,11 @@ const CONTENT = {
      "vi": "có vị ngọt",
      "col": "sweet tea",
      "ex": "She likes sweet tea with a lot of ice.",
-     "exv": "Cô ấy thích trà ngọt cho nhiều đá."
+     "exv": "Cô ấy thích trà ngọt cho nhiều đá.",
+
+     "use": "Tính từ chỉ có vị ngọt; hay đi với sweet tea. Dùng khi nói về ẩm thực.",
+
+     "err": "Đừng nhầm sweet với sugary: sweet là ngọt nói chung, sugary là nhiều đường. Nói sweet tea, không nói sweet water khi chỉ trà ngọt."
     },
     {
      "w": "bowl",
@@ -7405,7 +9821,11 @@ const CONTENT = {
      "vi": "cái bát, cái tô",
      "col": "a bowl of pho",
      "ex": "A hot bowl of pho is perfect on a cold morning.",
-     "exv": "Một tô phở nóng hổi là lựa chọn hoàn hảo vào buổi sáng lạnh."
+     "exv": "Một tô phở nóng hổi là lựa chọn hoàn hảo vào buổi sáng lạnh.",
+
+     "use": "Danh từ chỉ cái bát, cái tô; hay đi với a bowl of pho. Dùng khi nói về ẩm thực.",
+
+     "err": "Đừng nhầm bowl với plate: bowl là bát sâu, plate là đĩa phẳng. Nói a bowl of pho, không nói a plate of pho."
     },
     {
      "w": "chopsticks",
@@ -7413,7 +9833,11 @@ const CONTENT = {
      "vi": "đôi đũa để gắp thức ăn",
      "col": "use chopsticks",
      "ex": "Foreign visitors often learn to use chopsticks in Vietnam.",
-     "exv": "Du khách nước ngoài thường học dùng đũa khi đến Việt Nam."
+     "exv": "Du khách nước ngoài thường học dùng đũa khi đến Việt Nam.",
+
+     "use": "Danh từ số nhiều chỉ đôi đũa; hay đi với use chopsticks. Dùng khi nói về ẩm thực Việt Nam.",
+
+     "err": "Chopsticks luôn dùng số nhiều, không có dạng số ít chopstick trong nghĩa đôi đũa. Nói use chopsticks, không nói use chopstick."
     },
     {
      "w": "spoon",
@@ -7421,7 +9845,11 @@ const CONTENT = {
      "vi": "cái thìa, cái muỗng",
      "col": "a soup spoon",
      "ex": "Please bring me a spoon for the soup.",
-     "exv": "Vui lòng mang cho tôi một cái thìa để ăn canh."
+     "exv": "Vui lòng mang cho tôi một cái thìa để ăn canh.",
+
+     "use": "Danh từ chỉ cái thìa; hay đi với a soup spoon. Dùng khi nói về ẩm thực.",
+
+     "err": "Đừng nhầm spoon với fork: spoon là thìa, fork là nĩa. Nói a soup spoon, không nói a soup fork."
     },
     {
      "w": "fork",
@@ -7429,7 +9857,11 @@ const CONTENT = {
      "vi": "cái nĩa ăn đồ Tây",
      "col": "a knife and fork",
      "ex": "The waiter gave us a knife and fork for the steak.",
-     "exv": "Nhân viên phục vụ mang dao và nĩa cho món bít tết."
+     "exv": "Nhân viên phục vụ mang dao và nĩa cho món bít tết.",
+
+     "use": "Danh từ chỉ cái nĩa; hay đi với a knife and fork. Dùng khi nói về ẩm thực.",
+
+     "err": "Đừng nhầm fork với spoon: fork là nĩa, spoon là thìa. Nói a knife and fork, không nói a fork and knife khi chỉ bộ dao nĩa."
     },
     {
      "w": "napkin",
@@ -7437,7 +9869,11 @@ const CONTENT = {
      "vi": "khăn giấy hoặc khăn ăn",
      "col": "a paper napkin",
      "ex": "He wiped his hands with a paper napkin.",
-     "exv": "Anh ấy lau tay bằng khăn giấy."
+     "exv": "Anh ấy lau tay bằng khăn giấy.",
+
+     "use": "Danh từ chỉ khăn ăn; hay đi với a paper napkin. Dùng khi nói về nhà hàng.",
+
+     "err": "Đừng nhầm napkin với towel: napkin là khăn ăn nhỏ, towel là khăn tắm hoặc khăn lau lớn. Nói a paper napkin, không nói a paper towel khi chỉ khăn giấy ăn."
     },
     {
      "w": "chef's special",
@@ -7445,7 +9881,11 @@ const CONTENT = {
      "vi": "món đặc biệt của đầu bếp",
      "col": "try the chef's special",
      "ex": "Let us try the chef's special tonight.",
-     "exv": "Tối nay chúng ta thử món đặc biệt của đầu bếp nhé."
+     "exv": "Tối nay chúng ta thử món đặc biệt của đầu bếp nhé.",
+
+     "use": "Cụm danh từ chỉ món đặc biệt của đầu bếp; hay đi với try the chef's special. Dùng khi nói về nhà hàng.",
+
+     "err": "Đừng quên dấu phẩy trên: chef's special, không nói chefs special. Nói try the chef's special, không nói try chef special thiếu the."
     },
     {
      "w": "takeaway",
@@ -7453,7 +9893,11 @@ const CONTENT = {
      "vi": "đồ ăn mua mang về",
      "col": "order a takeaway",
      "ex": "We were busy, so we ordered a takeaway for lunch.",
-     "exv": "Chúng tôi bận nên đã đặt đồ ăn mang về cho bữa trưa."
+     "exv": "Chúng tôi bận nên đã đặt đồ ăn mang về cho bữa trưa.",
+
+     "use": "Danh từ chỉ đồ ăn mua mang về; hay đi với order a takeaway. Dùng khi nói về ẩm thực, từ Anh-Anh.",
+
+     "err": "Takeaway là từ Anh-Anh; tiếng Mỹ nói takeout — track này dùng takeaway. Viết liền takeaway (một từ). Nói order a takeaway, không nói order takeaway thiếu a."
     }
    ]
   },
@@ -7468,7 +9912,11 @@ const CONTENT = {
      "vi": "nhãn ghi giá trên món hàng",
      "col": "check the price tag",
      "ex": "Always check the price tag before you decide.",
-     "exv": "Luôn xem nhãn giá trước khi quyết định mua."
+     "exv": "Luôn xem nhãn giá trước khi quyết định mua.",
+
+     "use": "Cụm danh từ chỉ nhãn ghi giá; hay đi với check the price tag. Dùng khi nói về mua sắm.",
+
+     "err": "Viết hai từ riêng price tag, không viết pricetag liền. Nói check the price tag, không nói see the price tag khi chỉ kiểm tra giá."
     },
     {
      "w": "bargain",
@@ -7476,7 +9924,11 @@ const CONTENT = {
      "vi": "món hời, giá rẻ hơn bình thường",
      "col": "a real bargain",
      "ex": "This jacket was a real bargain at the weekend market.",
-     "exv": "Chiếc áo khoác này là một món hời thật sự ở chợ cuối tuần."
+     "exv": "Chiếc áo khoác này là một món hời thật sự ở chợ cuối tuần.",
+
+     "use": "Danh từ chỉ món hời; hay đi với a real bargain. Động từ bargain nghĩa là mặc cả.",
+
+     "err": "Đừng nhầm bargain với cheap: bargain là món hời, giá rẻ hơn bình thường; cheap là rẻ nói chung. Nói a real bargain, không nói a real cheap khi chỉ món hời."
     },
     {
      "w": "cashier",
@@ -7484,7 +9936,11 @@ const CONTENT = {
      "vi": "nhân viên thu ngân",
      "col": "pay the cashier",
      "ex": "Please pay the cashier at the front of the shop.",
-     "exv": "Vui lòng thanh toán cho thu ngân ở phía trước cửa hàng."
+     "exv": "Vui lòng thanh toán cho thu ngân ở phía trước cửa hàng.",
+
+     "use": "Danh từ chỉ nhân viên thu ngân; hay đi với pay the cashier. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng nhầm cashier với cash machine: cashier là nhân viên thu ngân, cash machine là máy rút tiền. Nói pay the cashier, không nói pay cashier thiếu the."
     },
     {
      "w": "fitting room",
@@ -7492,7 +9948,11 @@ const CONTENT = {
      "vi": "phòng thử đồ trong cửa hàng",
      "col": "in the fitting room",
      "ex": "You can try the shirt on in the fitting room.",
-     "exv": "Bạn có thể thử chiếc áo này trong phòng thử đồ."
+     "exv": "Bạn có thể thử chiếc áo này trong phòng thử đồ.",
+
+     "use": "Cụm danh từ chỉ phòng thử đồ; hay đi với in the fitting room. Dùng khi nói về mua sắm.",
+
+     "err": "Viết hai từ riêng fitting room, không viết fittingroom liền. Nói in the fitting room, không nói in fitting room thiếu the."
     },
     {
      "w": "try on",
@@ -7500,7 +9960,11 @@ const CONTENT = {
      "vi": "mặc thử quần áo hoặc giày",
      "col": "try on a pair of shoes",
      "ex": "She tried on three pairs of shoes before choosing one.",
-     "exv": "Cô ấy thử ba đôi giày trước khi chọn một đôi."
+     "exv": "Cô ấy thử ba đôi giày trước khi chọn một đôi.",
+
+     "use": "Cụm động từ chỉ mặc thử; hay đi với try on a pair of shoes. Dùng khi nói về mua sắm.",
+
+     "err": "Quá khứ là tried on, đổi y thành i rồi thêm -ed. Nói try on a pair of shoes, không nói try a pair of shoes khi chỉ mặc thử."
     },
     {
      "w": "size",
@@ -7508,7 +9972,11 @@ const CONTENT = {
      "vi": "cỡ, kích thước của quần áo hoặc giày",
      "col": "the wrong size",
      "ex": "This shirt is the wrong size for my brother.",
-     "exv": "Chiếc áo này sai cỡ đối với em trai tôi."
+     "exv": "Chiếc áo này sai cỡ đối với em trai tôi.",
+
+     "use": "Danh từ chỉ cỡ quần áo hoặc giày; hay đi với the wrong size. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng nhầm size với shape: size là cỡ, shape là hình dạng. Nói the wrong size, không nói the wrong sizes khi chỉ một cỡ sai."
     },
     {
      "w": "tight",
@@ -7516,7 +9984,11 @@ const CONTENT = {
      "vi": "chật, bó sát người",
      "col": "too tight",
      "ex": "These jeans are too tight around the waist.",
-     "exv": "Chiếc quần bò này quá chật ở vòng eo."
+     "exv": "Chiếc quần bò này quá chật ở vòng eo.",
+
+     "use": "Tính từ chỉ chật, bó sát; hay đi với too tight. Trái nghĩa là loose. Dùng khi nói về quần áo.",
+
+     "err": "Đừng nhầm tight với small: tight là chật, bó sát; small là nhỏ nói chung. Nói too tight around the waist, không nói too small around the waist."
     },
     {
      "w": "loose",
@@ -7524,7 +9996,11 @@ const CONTENT = {
      "vi": "rộng rãi, không bó sát",
      "col": "a loose shirt",
      "ex": "He prefers a loose shirt in hot weather.",
-     "exv": "Anh ấy thích áo rộng trong thời tiết nóng."
+     "exv": "Anh ấy thích áo rộng trong thời tiết nóng.",
+
+     "use": "Tính từ chỉ rộng rãi; hay đi với a loose shirt. Trái nghĩa là tight. Dùng khi nói về quần áo.",
+
+     "err": "Đừng nhầm loose với lose: loose là rộng, lose là mất hoặc thua. Nói a loose shirt, không nói a lose shirt. Đọc /luːs/, đừng đọc thành /luːz/."
     },
     {
      "w": "quality",
@@ -7532,7 +10008,11 @@ const CONTENT = {
      "vi": "chất lượng của sản phẩm",
      "col": "good quality",
      "ex": "The shoes are not cheap, but the quality is very good.",
-     "exv": "Đôi giày không rẻ nhưng chất lượng rất tốt."
+     "exv": "Đôi giày không rẻ nhưng chất lượng rất tốt.",
+
+     "use": "Danh từ không đếm được chỉ chất lượng; hay đi với good quality. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng thêm -s: quality không đếm được khi nói chung. Nói good quality, không nói good qualities khi chỉ chất lượng sản phẩm."
     },
     {
      "w": "cheap",
@@ -7540,7 +10020,11 @@ const CONTENT = {
      "vi": "rẻ tiền",
      "col": "cheap but useful",
      "ex": "This bag is cheap but useful for school.",
-     "exv": "Chiếc cặp này rẻ nhưng rất tiện cho việc đi học."
+     "exv": "Chiếc cặp này rẻ nhưng rất tiện cho việc đi học.",
+
+     "use": "Tính từ chỉ rẻ tiền; hay đi với cheap but useful. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng nhầm cheap với inexpensive: cheap là rẻ, đôi khi hàm ý kém chất lượng; inexpensive là rẻ mà không chê. Nói this bag is cheap, không nói this bag is cheap price — cheap là tính từ, không phải danh từ."
     },
     {
      "w": "expensive",
@@ -7548,7 +10032,11 @@ const CONTENT = {
      "vi": "đắt tiền",
      "col": "too expensive",
      "ex": "That watch is too expensive for a student.",
-     "exv": "Chiếc đồng hồ đó quá đắt đối với một sinh viên."
+     "exv": "Chiếc đồng hồ đó quá đắt đối với một sinh viên.",
+
+     "use": "Tính từ chỉ đắt tiền; hay đi với too expensive. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng nhầm expensive với dear: expensive là đắt tiền, dear là thân mến hoặc đắt theo cách cũ. Nói too expensive for a student, không nói too dear for a student."
     },
     {
      "w": "offer",
@@ -7556,7 +10044,11 @@ const CONTENT = {
      "vi": "chương trình ưu đãi, giảm giá",
      "col": "a special offer",
      "ex": "The shop has a special offer on fruit this week.",
-     "exv": "Cửa hàng có ưu đãi đặc biệt cho hoa quả tuần này."
+     "exv": "Cửa hàng có ưu đãi đặc biệt cho hoa quả tuần này.",
+
+     "use": "Danh từ chỉ chương trình ưu đãi; hay đi với a special offer. Động từ offer nghĩa là đề nghị, ưu đãi.",
+
+     "err": "Đừng nhầm offer với sale: offer là chương trình ưu đãi, sale là đợt giảm giá. Nói a special offer on fruit, không nói a special sale on fruit khi chỉ ưu đãi."
     },
     {
      "w": "sale",
@@ -7564,7 +10056,11 @@ const CONTENT = {
      "vi": "đợt giảm giá bán hàng",
      "col": "in the summer sale",
      "ex": "I bought this dress in the summer sale.",
-     "exv": "Tôi mua chiếc váy này trong đợt giảm giá mùa hè."
+     "exv": "Tôi mua chiếc váy này trong đợt giảm giá mùa hè.",
+
+     "use": "Danh từ chỉ đợt giảm giá; hay đi với in the summer sale. Dùng khi nói về mua sắm.",
+
+     "err": "Nói in the summer sale, không nói on the summer sale. Đừng nhầm với sell — sell là động từ bán, sale là danh từ chỉ đợt giảm giá."
     },
     {
      "w": "market stall",
@@ -7572,7 +10068,11 @@ const CONTENT = {
      "vi": "sạp hàng nhỏ trong chợ",
      "col": "a small market stall",
      "ex": "Her mother runs a small market stall selling vegetables.",
-     "exv": "Mẹ cô ấy có một sạp nhỏ bán rau trong chợ."
+     "exv": "Mẹ cô ấy có một sạp nhỏ bán rau trong chợ.",
+
+     "use": "Cụm danh từ chỉ sạp hàng nhỏ trong chợ; hay đi với a small market stall. Dùng khi nói về mua sắm.",
+
+     "err": "Viết hai từ riêng market stall, không viết marketstall liền. Nói a small market stall, không nói a small stall market."
     },
     {
      "w": "handmade",
@@ -7580,7 +10080,11 @@ const CONTENT = {
      "vi": "làm bằng tay, thủ công",
      "col": "handmade gifts",
      "ex": "Tourists love handmade gifts from Hoi An.",
-     "exv": "Du khách rất thích quà thủ công từ Hội An."
+     "exv": "Du khách rất thích quà thủ công từ Hội An.",
+
+     "use": "Tính từ chỉ làm bằng tay; hay đi với handmade gifts. Dùng khi nói về mua sắm và thủ công.",
+
+     "err": "Viết liền handmade (một từ), không viết hand made hai từ. Nói handmade gifts, không nói hand gifts."
     },
     {
      "w": "plastic bag",
@@ -7588,7 +10092,11 @@ const CONTENT = {
      "vi": "túi nilon đựng đồ",
      "col": "a plastic bag",
      "ex": "Bring your own bag instead of using a plastic bag.",
-     "exv": "Hãy mang túi riêng thay vì dùng túi nilon."
+     "exv": "Hãy mang túi riêng thay vì dùng túi nilon.",
+
+     "use": "Cụm danh từ chỉ túi nilon; hay đi với a plastic bag. Dùng khi nói về mua sắm và môi trường.",
+
+     "err": "Viết hai từ riêng plastic bag, không viết plasticbag liền. Nói a plastic bag, không nói a nylon bag khi chỉ túi nilon."
     },
     {
      "w": "change",
@@ -7596,7 +10104,11 @@ const CONTENT = {
      "vi": "tiền thừa được trả lại",
      "col": "keep the change",
      "ex": "The driver told me to keep the change.",
-     "exv": "Người lái xe bảo tôi giữ lại tiền thừa."
+     "exv": "Người lái xe bảo tôi giữ lại tiền thừa.",
+
+     "use": "Danh từ chỉ tiền thừa được trả lại; hay đi với keep the change. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng nhầm change với exchange: change là tiền thừa, exchange là sự trao đổi. Nói keep the change, không nói keep change thiếu the."
     },
     {
      "w": "pay by card",
@@ -7604,7 +10116,11 @@ const CONTENT = {
      "vi": "thanh toán bằng thẻ ngân hàng",
      "col": "pay by card or cash",
      "ex": "You can pay by card or cash at this store.",
-     "exv": "Bạn có thể thanh toán bằng thẻ hoặc tiền mặt ở cửa hàng này."
+     "exv": "Bạn có thể thanh toán bằng thẻ hoặc tiền mặt ở cửa hàng này.",
+
+     "use": "Cụm động từ chỉ thanh toán bằng thẻ; hay đi với pay by card or cash. Dùng khi nói về mua sắm.",
+
+     "err": "Nói pay by card, không nói pay with card. Đừng nhầm với pay in cash — pay by card là trả bằng thẻ, pay in cash là trả bằng tiền mặt."
     },
     {
      "w": "gift wrap",
@@ -7612,7 +10128,11 @@ const CONTENT = {
      "vi": "giấy gói quà, dịch vụ gói quà",
      "col": "free gift wrap",
      "ex": "The shop offers free gift wrap before Tet.",
-     "exv": "Cửa hàng gói quà miễn phí trước dịp Tết."
+     "exv": "Cửa hàng gói quà miễn phí trước dịp Tết.",
+
+     "use": "Danh từ chỉ giấy gói quà; hay đi với free gift wrap. Động từ gift-wrap nghĩa là gói quà.",
+
+     "err": "Viết hai từ riêng gift wrap khi làm danh từ; gift-wrap có gạch nối khi làm động từ. Nói free gift wrap, không nói free wrapping paper khi chỉ dịch vụ gói quà."
     },
     {
      "w": "seller",
@@ -7620,7 +10140,11 @@ const CONTENT = {
      "vi": "người bán hàng",
      "col": "a friendly seller",
      "ex": "A friendly seller at Ben Thanh Market helped us choose.",
-     "exv": "Một người bán hàng thân thiện ở chợ Bến Thành đã giúp chúng tôi chọn đồ."
+     "exv": "Một người bán hàng thân thiện ở chợ Bến Thành đã giúp chúng tôi chọn đồ.",
+
+     "use": "Danh từ chỉ người bán hàng; hay đi với a friendly seller. Dùng khi nói về mua sắm.",
+
+     "err": "Đừng nhầm seller với buyer: seller là người bán, buyer là người mua. Nói a friendly seller, không nói a friendly shopkeeper khi chỉ người bán ở chợ."
     }
    ]
   },
@@ -7635,7 +10159,11 @@ const CONTENT = {
      "vi": "hào hứng, phấn khích",
      "col": "excited about the trip",
      "ex": "The children are excited about the trip to the zoo.",
-     "exv": "Bọn trẻ rất hào hứng về chuyến đi sở thú."
+     "exv": "Bọn trẻ rất hào hứng về chuyến đi sở thú.",
+
+     "use": "Tính từ chỉ hào hứng; hay đi với excited about the trip. Dùng khi nói về cảm xúc.",
+
+     "err": "Đừng nhầm excited với exciting: excited là cảm thấy hào hứng, exciting là gây hào hứng. Nói excited about the trip, không nói exciting about the trip. Luôn có about sau excited."
     },
     {
      "w": "nervous",
@@ -7643,7 +10171,11 @@ const CONTENT = {
      "vi": "lo lắng, hồi hộp",
      "col": "feel nervous",
      "ex": "I always feel nervous before a job interview.",
-     "exv": "Tôi luôn thấy hồi hộp trước một buổi phỏng vấn xin việc."
+     "exv": "Tôi luôn thấy hồi hộp trước một buổi phỏng vấn xin việc.",
+
+     "use": "Tính từ chỉ lo lắng; hay đi với feel nervous. Dùng khi nói về cảm xúc.",
+
+     "err": "Đừng nhầm nervous với anxious: nervous là hồi hộp trước sự kiện, anxious là lo âu kéo dài. Nói feel nervous before an interview, không nói feel nervous in an interview."
     },
     {
      "w": "proud",
@@ -7651,7 +10183,11 @@ const CONTENT = {
      "vi": "tự hào về ai đó hoặc việc gì đó",
      "col": "proud of her son",
      "ex": "She is proud of her son for passing the exam.",
-     "exv": "Bà ấy tự hào về con trai vì đã đỗ kỳ thi."
+     "exv": "Bà ấy tự hào về con trai vì đã đỗ kỳ thi.",
+
+     "use": "Tính từ chỉ tự hào; hay đi với proud of her son. Dùng khi nói về cảm xúc.",
+
+     "err": "Luôn có of sau proud: proud of her son, không nói proud about her son. Đừng nhầm với pride — pride là danh từ chỉ niềm tự hào, proud là tính từ."
     },
     {
      "w": "lonely",
@@ -7659,7 +10195,11 @@ const CONTENT = {
      "vi": "cô đơn, cảm thấy một mình",
      "col": "feel lonely",
      "ex": "He felt lonely during his first month abroad.",
-     "exv": "Anh ấy cảm thấy cô đơn trong tháng đầu tiên ở nước ngoài."
+     "exv": "Anh ấy cảm thấy cô đơn trong tháng đầu tiên ở nước ngoài.",
+
+     "use": "Tính từ chỉ cô đơn; hay đi với feel lonely. Dùng khi nói về cảm xúc.",
+
+     "err": "Đừng nhầm lonely với alone: lonely là cảm thấy cô đơn, alone là một mình về mặt vật lý. Nói feel lonely, không nói feel alone khi chỉ cảm giác cô đơn."
     },
     {
      "w": "embarrassed",
@@ -7667,7 +10207,11 @@ const CONTENT = {
      "vi": "xấu hổ, ngượng ngùng",
      "col": "feel embarrassed",
      "ex": "She felt embarrassed when she forgot his name.",
-     "exv": "Cô ấy thấy ngượng khi quên mất tên anh ấy."
+     "exv": "Cô ấy thấy ngượng khi quên mất tên anh ấy.",
+
+     "use": "Tính từ chỉ xấu hổ; hay đi với feel embarrassed. Dùng khi nói về cảm xúc.",
+
+     "err": "Đừng nhầm embarrassed với embarrassing: embarrassed là cảm thấy xấu hổ, embarrassing là gây xấu hổ. Nói feel embarrassed, không nói feel embarrassing."
     },
     {
      "w": "relieved",
@@ -7675,7 +10219,11 @@ const CONTENT = {
      "vi": "nhẹ nhõm sau khi lo lắng qua đi",
      "col": "feel relieved",
      "ex": "I felt relieved when the plane landed safely.",
-     "exv": "Tôi thấy nhẹ nhõm khi máy bay hạ cánh an toàn."
+     "exv": "Tôi thấy nhẹ nhõm khi máy bay hạ cánh an toàn.",
+
+     "use": "Tính từ chỉ nhẹ nhõm; hay đi với feel relieved. Dùng khi nói về cảm xúc.",
+
+     "err": "Đừng nhầm relieved với relaxed: relieved là nhẹ nhõm sau khi lo lắng qua đi, relaxed là thư giãn. Nói feel relieved, không nói feel relaxing."
     },
     {
      "w": "disappointed",
@@ -7683,7 +10231,11 @@ const CONTENT = {
      "vi": "thất vọng vì kết quả không như mong đợi",
      "col": "disappointed with the result",
      "ex": "He was disappointed with his test result.",
-     "exv": "Anh ấy thất vọng với kết quả bài kiểm tra của mình."
+     "exv": "Anh ấy thất vọng với kết quả bài kiểm tra của mình.",
+
+     "use": "Tính từ chỉ thất vọng; hay đi với disappointed with the result. Dùng khi nói về cảm xúc.",
+
+     "err": "Nói disappointed with the result, không nói disappointed about the result. Đừng nhầm với disappointing: disappointed là cảm thấy thất vọng, disappointing là gây thất vọng."
     },
     {
      "w": "grateful",
@@ -7691,7 +10243,11 @@ const CONTENT = {
      "vi": "biết ơn ai đó đã giúp đỡ",
      "col": "grateful for the help",
      "ex": "We are grateful for all the help from our neighbours.",
-     "exv": "Chúng tôi biết ơn mọi sự giúp đỡ của hàng xóm."
+     "exv": "Chúng tôi biết ơn mọi sự giúp đỡ của hàng xóm.",
+
+     "use": "Tính từ chỉ biết ơn; hay đi với grateful for the help. Dùng khi nói về cảm xúc.",
+
+     "err": "Luôn có for sau grateful: grateful for the help, không nói grateful about the help. Đừng nhầm với thankful — grateful là biết ơn sâu sắc, thankful là cảm ơn nói chung."
     },
     {
      "w": "jealous",
@@ -7699,7 +10255,11 @@ const CONTENT = {
      "vi": "ghen tị với người khác",
      "col": "jealous of her success",
      "ex": "There is no reason to be jealous of her success.",
-     "exv": "Không có lý do gì để ghen tị với thành công của cô ấy."
+     "exv": "Không có lý do gì để ghen tị với thành công của cô ấy.",
+
+     "use": "Tính từ chỉ ghen tị; hay đi với jealous of her success. Dùng khi nói về cảm xúc.",
+
+     "err": "Luôn có of sau jealous: jealous of her success, không nói jealous about her success. Đừng nhầm với envious — jealous là ghen tị vì sợ mất, envious là thèm muốn cái người khác có."
     },
     {
      "w": "bored",
@@ -7707,7 +10267,11 @@ const CONTENT = {
      "vi": "chán vì không có gì thú vị",
      "col": "get bored",
      "ex": "The students got bored during the long lesson.",
-     "exv": "Học sinh thấy chán trong tiết học dài."
+     "exv": "Học sinh thấy chán trong tiết học dài.",
+
+     "use": "Tính từ chỉ chán; hay đi với get bored. Dùng khi nói về cảm xúc.",
+
+     "err": "Đừng nhầm bored với boring: bored là cảm thấy chán, boring là gây chán. Nói get bored, không nói get boring."
     },
     {
      "w": "surprised",
@@ -7715,7 +10279,11 @@ const CONTENT = {
      "vi": "ngạc nhiên, bất ngờ",
      "col": "surprised by the news",
      "ex": "Everyone was surprised by the good news.",
-     "exv": "Mọi người đều ngạc nhiên trước tin vui đó."
+     "exv": "Mọi người đều ngạc nhiên trước tin vui đó.",
+
+     "use": "Tính từ chỉ ngạc nhiên; hay đi với surprised by the news. Dùng khi nói về cảm xúc.",
+
+     "err": "Nói surprised by the news, không nói surprised about the news. Đừng nhầm với surprising: surprised là cảm thấy ngạc nhiên, surprising là gây ngạc nhiên."
     },
     {
      "w": "worried",
@@ -7723,7 +10291,11 @@ const CONTENT = {
      "vi": "lo lắng về điều gì đó",
      "col": "worried about the exam",
      "ex": "She is worried about the exam next week.",
-     "exv": "Cô ấy đang lo lắng về kỳ thi tuần sau."
+     "exv": "Cô ấy đang lo lắng về kỳ thi tuần sau.",
+
+     "use": "Tính từ chỉ lo lắng; hay đi với worried about the exam. Dùng khi nói về cảm xúc.",
+
+     "err": "Luôn có about sau worried: worried about the exam, không nói worried for the exam. Đừng nhầm với worrying: worried là cảm thấy lo, worrying là gây lo lắng."
     },
     {
      "w": "calm",
@@ -7731,7 +10303,11 @@ const CONTENT = {
      "vi": "bình tĩnh, không hoảng hốt",
      "col": "stay calm",
      "ex": "Stay calm and breathe slowly when you feel stressed.",
-     "exv": "Hãy giữ bình tĩnh và hít thở chậm khi bạn thấy căng thẳng."
+     "exv": "Hãy giữ bình tĩnh và hít thở chậm khi bạn thấy căng thẳng.",
+
+     "use": "Tính từ chỉ bình tĩnh; hay đi với stay calm. Động từ calm nghĩa là làm dịu. Dùng khi nói về cảm xúc.",
+
+     "err": "Đừng nhầm calm với quiet: calm là bình tĩnh, quiet là yên lặng. Nói stay calm, không nói stay quiet khi chỉ giữ bình tĩnh."
     },
     {
      "w": "cheerful",
@@ -7739,7 +10315,11 @@ const CONTENT = {
      "vi": "vui vẻ, hay cười",
      "col": "a cheerful person",
      "ex": "Our teacher is a cheerful person who smiles a lot.",
-     "exv": "Cô giáo của chúng tôi là người vui vẻ hay cười."
+     "exv": "Cô giáo của chúng tôi là người vui vẻ hay cười.",
+
+     "use": "Tính từ chỉ vui vẻ; hay đi với a cheerful person. Dùng khi nói về cảm xúc.",
+
+     "err": "Đừng nhầm cheerful với happy: cheerful là vui vẻ, hay cười; happy là hạnh phúc nói chung. Nói a cheerful person, không nói a happy person khi chỉ người hay cười."
     },
     {
      "w": "annoyed",
@@ -7747,7 +10327,11 @@ const CONTENT = {
      "vi": "bực mình, khó chịu vì bị làm phiền",
      "col": "annoyed by the noise",
      "ex": "He was annoyed by the noise from the street.",
-     "exv": "Anh ấy bực mình vì tiếng ồn từ ngoài đường."
+     "exv": "Anh ấy bực mình vì tiếng ồn từ ngoài đường.",
+
+     "use": "Tính từ chỉ bực mình; hay đi với annoyed by the noise. Dùng khi nói về cảm xúc.",
+
+     "err": "Nói annoyed by the noise, không nói annoyed about the noise. Đừng nhầm với annoying: annoyed là cảm thấy bực, annoying là gây bực mình."
     },
     {
      "w": "homesick",
@@ -7755,7 +10339,11 @@ const CONTENT = {
      "vi": "nhớ nhà khi ở xa",
      "col": "feel homesick",
      "ex": "Students living far away often feel homesick at Tet.",
-     "exv": "Sinh viên ở xa nhà thường nhớ nhà vào dịp Tết."
+     "exv": "Sinh viên ở xa nhà thường nhớ nhà vào dịp Tết.",
+
+     "use": "Tính từ chỉ nhớ nhà; hay đi với feel homesick. Dùng khi nói về cảm xúc.",
+
+     "err": "Viết liền homesick (một từ), không viết home sick hai từ. Nói feel homesick, không nói miss home sick khi chỉ nhớ nhà."
     },
     {
      "w": "overwhelmed",
@@ -7763,7 +10351,11 @@ const CONTENT = {
      "vi": "choáng ngợp vì quá nhiều việc",
      "col": "feel overwhelmed",
      "ex": "She felt overwhelmed by the amount of homework.",
-     "exv": "Cô ấy thấy choáng ngợp vì khối lượng bài tập quá nhiều."
+     "exv": "Cô ấy thấy choáng ngợp vì khối lượng bài tập quá nhiều.",
+
+     "use": "Tính từ chỉ choáng ngợp; hay đi với feel overwhelmed. Dùng khi nói về cảm xúc.",
+
+     "err": "Đừng nhầm overwhelmed với busy: overwhelmed là choáng ngợp vì quá nhiều, busy là bận rộn. Nói feel overwhelmed by the homework, không nói feel overwhelmed about the homework."
     },
     {
      "w": "content",
@@ -7771,7 +10363,11 @@ const CONTENT = {
      "vi": "hài lòng với những gì mình có",
      "col": "content with her life",
      "ex": "My grandmother is content with her quiet life in the village.",
-     "exv": "Bà tôi hài lòng với cuộc sống yên bình ở quê."
+     "exv": "Bà tôi hài lòng với cuộc sống yên bình ở quê.",
+
+     "use": "Tính từ chỉ hài lòng; hay đi với content with her life. Dùng khi nói về cảm xúc.",
+
+     "err": "Đừng nhầm trọng âm: tính từ content (hài lòng) đọc /kənˈtent/, danh từ content (nội dung) đọc /ˈkɒntent/. Nói content with her life, không nói content about her life."
     },
     {
      "w": "frustrated",
@@ -7779,7 +10375,11 @@ const CONTENT = {
      "vi": "bực bội vì cố mãi không thành công",
      "col": "frustrated with the computer",
      "ex": "He felt frustrated when the computer stopped working again.",
-     "exv": "Anh ấy bực bội khi máy tính lại ngừng làm việc."
+     "exv": "Anh ấy bực bội khi máy tính lại ngừng làm việc.",
+
+     "use": "Tính từ chỉ bực bội; hay đi với frustrated with the computer. Dùng khi nói về cảm xúc.",
+
+     "err": "Nói frustrated with the computer, không nói frustrated about the computer. Đừng nhầm với annoying: frustrated là bực vì cố mãi không được, annoying là gây khó chịu."
     },
     {
      "w": "delighted",
@@ -7787,7 +10387,11 @@ const CONTENT = {
      "vi": "rất vui, vô cùng hài lòng",
      "col": "delighted with the gift",
      "ex": "She was delighted with the birthday gift from her class.",
-     "exv": "Cô ấy vô cùng vui với món quà sinh nhật từ lớp học."
+     "exv": "Cô ấy vô cùng vui với món quà sinh nhật từ lớp học.",
+
+     "use": "Tính từ chỉ rất vui; hay đi với delighted with the gift. Dùng khi nói về cảm xúc.",
+
+     "err": "Nói delighted with the gift, không nói delighted about the gift. Đừng nhầm với happy: delighted là rất vui, mạnh hơn happy."
     }
    ]
   },
@@ -7802,7 +10406,11 @@ const CONTENT = {
      "vi": "giới thiệu người này với người khác",
      "col": "introduce myself",
      "ex": "Let me introduce myself, my name is Linh.",
-     "exv": "Để tôi tự giới thiệu, tôi tên là Linh."
+     "exv": "Để tôi tự giới thiệu, tôi tên là Linh.",
+
+     "use": "Động từ chỉ giới thiệu; hay đi với introduce myself. Dùng khi nói về giao tiếp.",
+
+     "err": "Cấu trúc: introduce myself, không nói introduce me. Khi giới thiệu người này với người khác: introduce Linh to Nam, không nói introduce Linh with Nam."
     },
     {
      "w": "compliment",
@@ -7810,7 +10418,11 @@ const CONTENT = {
      "vi": "lời khen xã giao",
      "col": "give a compliment",
      "ex": "A kind compliment can make the day better for someone.",
-     "exv": "Một lời khen tử tế có thể làm ngày của ai đó vui hơn."
+     "exv": "Một lời khen tử tế có thể làm ngày của ai đó vui hơn.",
+
+     "use": "Danh từ chỉ lời khen; hay đi với give a compliment. Động từ compliment nghĩa là khen ngợi.",
+
+     "err": "Đừng nhầm compliment với complement: compliment là lời khen, complement là phần bổ sung cho hoàn chỉnh. Nói give a compliment, không nói give compliment thiếu a."
     },
         {
      "w": "weather",
@@ -7818,7 +10430,11 @@ const CONTENT = {
      "vi": "thời tiết ngoài trời",
      "col": "lovely weather",
      "ex": "What lovely weather for a walk in the park.",
-     "exv": "Thời tiết thật đẹp để đi dạo trong công viên."
+     "exv": "Thời tiết thật đẹp để đi dạo trong công viên.",
+
+     "use": "Danh từ không đếm được chỉ thời tiết; hay đi với lovely weather. Dùng khi nói về đời sống.",
+
+     "err": "Đừng thêm -s và đừng dùng a: weather không đếm được, nói lovely weather chứ không nói a lovely weather. Đừng nhầm với climate — weather là thời tiết từng ngày, climate là khí hậu."
     },
     {
      "w": "sunny",
@@ -7826,7 +10442,11 @@ const CONTENT = {
      "vi": "có nắng, trời nắng đẹp",
      "col": "a sunny day",
      "ex": "It was a sunny day, so we had lunch outside.",
-     "exv": "Hôm đó trời nắng đẹp nên chúng tôi ăn trưa ngoài trời."
+     "exv": "Hôm đó trời nắng đẹp nên chúng tôi ăn trưa ngoài trời.",
+
+     "use": "Tính từ chỉ có nắng; hay đi với a sunny day. Dùng khi nói về thời tiết.",
+
+     "err": "Đừng nhầm sunny với sun: sunny là tính từ chỉ có nắng, sun là danh từ chỉ mặt trời. Nói a sunny day, không nói a sun day."
     },
     {
      "w": "rainy",
@@ -7834,7 +10454,11 @@ const CONTENT = {
      "vi": "có mưa, trời mưa",
      "col": "a rainy afternoon",
      "ex": "We stayed at home on that rainy afternoon.",
-     "exv": "Chúng tôi ở nhà vào buổi chiều mưa hôm đó."
+     "exv": "Chúng tôi ở nhà vào buổi chiều mưa hôm đó.",
+
+     "use": "Tính từ chỉ có mưa; hay đi với a rainy afternoon. Dùng khi nói về thời tiết.",
+
+     "err": "Đừng nhầm rainy với rain: rainy là tính từ chỉ có mưa, rain là danh từ và động từ. Nói a rainy afternoon, không nói a rain afternoon."
     },
     {
      "w": "hometown",
@@ -7842,7 +10466,11 @@ const CONTENT = {
      "vi": "quê quán, nơi sinh ra và lớn lên",
      "col": "my hometown",
      "ex": "My hometown is a small town near the sea.",
-     "exv": "Quê tôi là một thị trấn nhỏ gần biển."
+     "exv": "Quê tôi là một thị trấn nhỏ gần biển.",
+
+     "use": "Danh từ chỉ quê quán; hay đi với my hometown. Dùng khi nói về đời sống.",
+
+     "err": "Viết liền hometown (một từ), không viết home town hai từ. Nói my hometown, không nói my home town khi chỉ quê quán."
     },
     {
      "w": "traffic",
@@ -7850,7 +10478,11 @@ const CONTENT = {
      "vi": "xe cộ lưu thông trên đường",
      "col": "heavy traffic",
      "ex": "The traffic in Hanoi is heavy at seven in the morning.",
-     "exv": "Giao thông ở Hà Nội rất đông lúc bảy giờ sáng."
+     "exv": "Giao thông ở Hà Nội rất đông lúc bảy giờ sáng.",
+
+     "use": "Danh từ không đếm được chỉ xe cộ lưu thông; hay đi với heavy traffic. Dùng khi nói về giao thông.",
+
+     "err": "Đừng thêm -s và đừng dùng a: traffic không đếm được, nói heavy traffic chứ không nói traffics hay a traffic. Đừng nhầm với jam — traffic là xe cộ, jam là tắc đường."
     },
     {
      "w": "busy",
@@ -7858,7 +10490,11 @@ const CONTENT = {
      "vi": "bận rộn, nhiều việc",
      "col": "busy at work",
      "ex": "Sorry I missed your call, I was busy at work.",
-     "exv": "Xin lỗi tôi đã lỡ cuộc gọi của bạn, lúc đó tôi đang bận việc."
+     "exv": "Xin lỗi tôi đã lỡ cuộc gọi của bạn, lúc đó tôi đang bận việc.",
+
+     "use": "Tính từ chỉ bận rộn; hay đi với busy at work. Dùng khi nói về đời sống.",
+
+     "err": "Đừng nhầm busy với business: busy là tính từ chỉ bận, business là danh từ chỉ kinh doanh. Nói busy at work, không nói busy in work."
     },
     {
      "w": "free time",
@@ -7866,7 +10502,11 @@ const CONTENT = {
      "vi": "thời gian rảnh rỗi",
      "col": "in my free time",
      "ex": "In my free time, I like cooking for my family.",
-     "exv": "Lúc rảnh rỗi, tôi thích nấu ăn cho gia đình."
+     "exv": "Lúc rảnh rỗi, tôi thích nấu ăn cho gia đình.",
+
+     "use": "Cụm danh từ chỉ thời gian rảnh; hay đi với in my free time. Dùng khi nói về đời sống.",
+
+     "err": "Nói in my free time, không nói in free time thiếu my. Đừng nhầm với spare time — free time là thời gian rảnh, spare time là thời gian dư ra."
     },
     {
      "w": "film",
@@ -7874,7 +10514,11 @@ const CONTENT = {
      "vi": "bộ phim chiếu rạp hoặc trên mạng",
      "col": "watch a film",
      "ex": "Shall we watch a film together this Friday night?",
-     "exv": "Tối thứ Sáu này chúng ta cùng xem phim nhé?"
+     "exv": "Tối thứ Sáu này chúng ta cùng xem phim nhé?",
+
+     "use": "Danh từ chỉ bộ phim; hay đi với watch a film. Dùng khi nói về giải trí, từ Anh-Anh.",
+
+     "err": "Film là từ Anh-Anh; tiếng Mỹ nói movie — track này dùng film. Nói watch a film, không nói look at a film."
     },
     {
      "w": "football",
@@ -7882,7 +10526,11 @@ const CONTENT = {
      "vi": "môn bóng đá",
      "col": "play football",
      "ex": "The boys play football in the school yard after class.",
-     "exv": "Các bạn nam chơi bóng đá ở sân trường sau giờ học."
+     "exv": "Các bạn nam chơi bóng đá ở sân trường sau giờ học.",
+
+     "use": "Danh từ chỉ môn bóng đá; hay đi với play football. Dùng khi nói về thể thao, từ Anh-Anh.",
+
+     "err": "Football là từ Anh-Anh chỉ bóng đá; tiếng Mỹ nói soccer — track này dùng football. Nói play football, không nói play the football."
     },
     {
      "w": "coffee",
@@ -7890,7 +10538,11 @@ const CONTENT = {
      "vi": "cà phê",
      "col": "have a coffee",
      "ex": "Would you like to have a coffee with me tomorrow?",
-     "exv": "Ngày mai bạn uống cà phê với tôi không?"
+     "exv": "Ngày mai bạn uống cà phê với tôi không?",
+
+     "use": "Danh từ chỉ cà phê; hay đi với have a coffee. Dùng khi nói về đời sống.",
+
+     "err": "Coffee không đếm được khi chỉ cà phê nói chung, nhưng đếm được khi chỉ một tách: have a coffee. Đừng nhầm với cafe — coffee là cà phê, cafe là quán cà phê."
     },
     {
      "w": "lunch break",
@@ -7898,7 +10550,11 @@ const CONTENT = {
      "vi": "giờ nghỉ trưa",
      "col": "during the lunch break",
      "ex": "We often chat during the lunch break at the office.",
-     "exv": "Chúng tôi thường trò chuyện trong giờ nghỉ trưa ở văn phòng."
+     "exv": "Chúng tôi thường trò chuyện trong giờ nghỉ trưa ở văn phòng.",
+
+     "use": "Cụm danh từ chỉ giờ nghỉ trưa; hay đi với during the lunch break. Dùng khi nói về công việc.",
+
+     "err": "Viết hai từ riêng lunch break, không viết lunchbreak liền. Nói during the lunch break, không nói in the lunch break."
     },
     {
      "w": "plans",
@@ -7906,7 +10562,11 @@ const CONTENT = {
      "vi": "kế hoạch dự định làm",
      "col": "weekend plans",
      "ex": "Do you have any plans for this weekend?",
-     "exv": "Cuối tuần này bạn có kế hoạch gì không?"
+     "exv": "Cuối tuần này bạn có kế hoạch gì không?",
+
+     "use": "Danh từ số nhiều chỉ kế hoạch; hay đi với weekend plans. Dùng khi nói về đời sống.",
+
+     "err": "Plans luôn dùng số nhiều khi chỉ kế hoạch cuối tuần: any plans for this weekend, không nói any plan. Đừng nhầm với plan — plan số ít là một kế hoạch cụ thể."
     },
     {
      "w": "invitation",
@@ -7914,7 +10574,11 @@ const CONTENT = {
      "vi": "lời mời đến dự một sự kiện",
      "col": "accept an invitation",
      "ex": "Thank you for the invitation to your wedding.",
-     "exv": "Cảm ơn bạn đã mời tôi dự đám cưới."
+     "exv": "Cảm ơn bạn đã mời tôi dự đám cưới.",
+
+     "use": "Danh từ chỉ lời mời; hay đi với accept an invitation. Dùng khi nói về đời sống.",
+
+     "err": "Nói accept an invitation, không nói receive an invitation khi chỉ nhận lời mời. Đừng nhầm với invite — invite là động từ, invitation là danh từ."
     },
     {
      "w": "phone number",
@@ -7922,7 +10586,11 @@ const CONTENT = {
      "vi": "số điện thoại liên lạc",
      "col": "save my phone number",
      "ex": "Please save my phone number so we can talk again.",
-     "exv": "Hãy lưu số điện thoại của tôi để chúng ta nói chuyện tiếp nhé."
+     "exv": "Hãy lưu số điện thoại của tôi để chúng ta nói chuyện tiếp nhé.",
+
+     "use": "Cụm danh từ chỉ số điện thoại; hay đi với save my phone number. Dùng khi nói về giao tiếp.",
+
+     "err": "Viết hai từ riêng phone number, không viết phonenumber liền. Nói save my phone number, không nói save my number khi chỉ số điện thoại."
     },
     {
      "w": "keep in touch",
@@ -7930,7 +10598,11 @@ const CONTENT = {
      "vi": "giữ liên lạc với nhau",
      "col": "keep in touch with old friends",
      "ex": "Let us keep in touch after you move to Da Nang.",
-     "exv": "Chúng ta giữ liên lạc nhé sau khi bạn chuyển đến Đà Nẵng."
+     "exv": "Chúng ta giữ liên lạc nhé sau khi bạn chuyển đến Đà Nẵng.",
+
+     "use": "Cụm động từ chỉ giữ liên lạc; hay đi với keep in touch with old friends. Dùng khi nói về giao tiếp.",
+
+     "err": "Luôn có with sau keep in touch: keep in touch with old friends, không nói keep in touch old friends. Đừng nhầm với contact — keep in touch là giữ liên lạc lâu dài, contact là liên hệ một lần."
     },
     {
      "w": "see you soon",
@@ -7938,7 +10610,11 @@ const CONTENT = {
      "vi": "hẹn sớm gặp lại, câu chào tạm biệt thân mật",
      "col": "see you soon",
      "ex": "It was nice talking to you, see you soon.",
-     "exv": "Rất vui được nói chuyện với bạn, hẹn sớm gặp lại."
+     "exv": "Rất vui được nói chuyện với bạn, hẹn sớm gặp lại.",
+
+     "use": "Cụm chào tạm biệt thân mật chỉ hẹn sớm gặp lại; hay đi cuối cuộc trò chuyện. Dùng khi nói về giao tiếp.",
+
+     "err": "See you soon là câu chào thân mật, không dùng trong thư trang trọng — thư trang trọng dùng Best regards. Đừng viết see you soon thành see you later khi hẹn gặp sớm."
     },
     {
      "w": "long time no see",
@@ -7946,7 +10622,11 @@ const CONTENT = {
      "vi": "lâu rồi không gặp, câu chào khi gặp lại",
      "col": "long time no see",
      "ex": "Long time no see, how is your family in Hue?",
-     "exv": "Lâu rồi không gặp, gia đình bạn ở Huế có khỏe không?"
+     "exv": "Lâu rồi không gặp, gia đình bạn ở Huế có khỏe không?",
+
+     "use": "Cụm chào khi gặp lại sau lâu không gặp; hay đi đầu cuộc trò chuyện. Dùng khi nói về giao tiếp thân mật.",
+
+     "err": "Long time no see là câu chào thân mật, không dùng trong văn viết trang trọng. Đừng dịch từng chữ sang tiếng Việt rồi dùng sai ngữ cảnh — đây là cụm cố định."
     }
    ]
   },
@@ -7961,7 +10641,11 @@ const CONTENT = {
      "vi": "đánh dấu bằng bút dạ quang",
      "col": "highlight the key words",
      "ex": "Highlight the key words in each paragraph.",
-     "exv": "Hãy đánh dấu các từ khóa trong mỗi đoạn văn."
+     "exv": "Hãy đánh dấu các từ khóa trong mỗi đoạn văn.",
+
+     "use": "Động từ chỉ đánh dấu bằng bút dạ quang; hay đi với highlight the key words. Danh từ highlight nghĩa là điểm nổi bật.",
+
+     "err": "Đừng nhầm highlight với underline: highlight là đánh dấu bằng màu, underline là gạch chân. Nói highlight the key words, không nói mark the key words khi chỉ đánh dấu."
     },
     {
      "w": "underline",
@@ -7969,7 +10653,11 @@ const CONTENT = {
      "vi": "gạch chân dưới từ quan trọng",
      "col": "underline new words",
      "ex": "Underline new words and look them up later.",
-     "exv": "Gạch chân các từ mới và tra nghĩa sau."
+     "exv": "Gạch chân các từ mới và tra nghĩa sau.",
+
+     "use": "Động từ chỉ gạch chân; hay đi với underline new words. Dùng khi nói về học tập.",
+
+     "err": "Viết liền underline (một từ), không viết under line hai từ. Nói underline new words, không nói underline the new words khi chỉ gạch chân từ mới."
     },
     {
      "w": "take notes",
@@ -7977,7 +10665,11 @@ const CONTENT = {
      "vi": "ghi chép khi nghe hoặc đọc",
      "col": "take notes in class",
      "ex": "Good students take notes while the teacher is speaking.",
-     "exv": "Học sinh giỏi ghi chép trong lúc thầy cô đang giảng."
+     "exv": "Học sinh giỏi ghi chép trong lúc thầy cô đang giảng.",
+
+     "use": "Cụm động từ chỉ ghi chép; hay đi với take notes in class. Dùng khi nói về học tập.",
+
+     "err": "Nói take notes, không nói take note khi chỉ ghi chép bài. Đừng nhầm với write notes — take notes là ghi chép khi nghe, write notes là viết ghi chú."
     },
     {
      "w": "revise",
@@ -7985,7 +10677,11 @@ const CONTENT = {
      "vi": "ôn lại bài đã học",
      "col": "revise for an exam",
      "ex": "I revise my lessons every evening before a test.",
-     "exv": "Tôi ôn lại bài mỗi tối trước kỳ kiểm tra."
+     "exv": "Tôi ôn lại bài mỗi tối trước kỳ kiểm tra.",
+
+     "use": "Động từ chỉ ôn lại bài; hay đi với revise for an exam. Dùng khi nói về học tập, từ Anh-Anh.",
+
+     "err": "Revise là từ Anh-Anh chỉ ôn lại; tiếng Mỹ nói review — track này dùng revise. Nói revise for an exam, không nói revise an exam."
     },
     {
      "w": "memorise",
@@ -8002,7 +10698,11 @@ const CONTENT = {
      "vi": "đọc lướt nhanh để nắm ý chính",
      "col": "skim the text",
      "ex": "First, skim the text to understand the main idea.",
-     "exv": "Đầu tiên, hãy đọc lướt văn bản để nắm ý chính."
+     "exv": "Đầu tiên, hãy đọc lướt văn bản để nắm ý chính.",
+
+     "use": "Động từ chỉ đọc lướt nhanh; hay đi với skim the text. Dùng khi nói về kỹ năng đọc.",
+
+     "err": "Đừng nhầm skim với scan: skim là đọc lướt để nắm ý chính, scan là đọc quét để tìm thông tin cụ thể. Nói skim the text to understand the main idea, không nói skim the text for the date — tìm thông tin cụ thể là scan, không phải skim."
     },
     {
      "w": "scan",
@@ -8010,7 +10710,11 @@ const CONTENT = {
      "vi": "đọc quét nhanh để tìm thông tin cụ thể",
      "col": "scan for the date",
      "ex": "Scan the passage for the date of the event.",
-     "exv": "Đọc quét đoạn văn để tìm ngày diễn ra sự kiện."
+     "exv": "Đọc quét đoạn văn để tìm ngày diễn ra sự kiện.",
+
+     "use": "Động từ chỉ đọc quét nhanh; hay đi với scan for the date. Dùng khi nói về kỹ năng đọc.",
+
+     "err": "Đừng nhầm scan với skim: scan là đọc quét để tìm thông tin cụ thể, skim là đọc lướt để nắm ý chính. Nói scan for the date, không nói scan the date."
     },
     {
      "w": "dictionary",
@@ -8018,7 +10722,11 @@ const CONTENT = {
      "vi": "từ điển tra nghĩa của từ",
      "col": "use a dictionary",
      "ex": "Use a dictionary when you meet a difficult word.",
-     "exv": "Hãy dùng từ điển khi bạn gặp một từ khó."
+     "exv": "Hãy dùng từ điển khi bạn gặp một từ khó.",
+
+     "use": "Danh từ chỉ từ điển; hay đi với use a dictionary. Dùng khi nói về học tập.",
+
+     "err": "Đừng nhầm dictionary với vocabulary: dictionary là cuốn từ điển, vocabulary là vốn từ vựng. Nói use a dictionary, không nói use dictionary thiếu a."
     },
     {
      "w": "flashcard",
@@ -8026,7 +10734,11 @@ const CONTENT = {
      "vi": "thẻ nhỏ học từ vựng hai mặt",
      "col": "make flashcards",
      "ex": "She makes flashcards to learn twenty words a week.",
-     "exv": "Cô ấy làm thẻ học từ để học hai mươi từ mỗi tuần."
+     "exv": "Cô ấy làm thẻ học từ để học hai mươi từ mỗi tuần.",
+
+     "use": "Danh từ chỉ thẻ học từ vựng; hay đi với make flashcards, thường dùng số nhiều. Dùng khi nói về học tập.",
+
+     "err": "Viết liền flashcard (một từ), không viết flash card hai từ. Thường dùng số nhiều flashcards khi chỉ bộ thẻ. Nói make flashcards, không nói make flash cards."
     },
     {
      "w": "time management",
@@ -8034,7 +10746,11 @@ const CONTENT = {
      "vi": "kỹ năng quản lý thời gian",
      "col": "good time management",
      "ex": "Good time management helps students feel calm before exams.",
-     "exv": "Quản lý thời gian tốt giúp học sinh bình tĩnh trước kỳ thi."
+     "exv": "Quản lý thời gian tốt giúp học sinh bình tĩnh trước kỳ thi.",
+
+     "use": "Cụm danh từ chỉ kỹ năng quản lý thời gian; hay đi với good time management. Dùng khi nói về học tập.",
+
+     "err": "Viết hai từ riêng time management, không viết timemanagement liền. Nói good time management, không nói good time manage."
     },
     {
      "w": "concentrate",
@@ -8042,7 +10758,11 @@ const CONTENT = {
      "vi": "tập trung chú ý vào một việc",
      "col": "concentrate on the lesson",
      "ex": "Turn off your phone so you can concentrate on the lesson.",
-     "exv": "Hãy tắt điện thoại để bạn có thể tập trung vào bài học."
+     "exv": "Hãy tắt điện thoại để bạn có thể tập trung vào bài học.",
+
+     "use": "Động từ chỉ tập trung; hay đi với concentrate on the lesson. Dùng khi nói về học tập.",
+
+     "err": "Luôn có on sau concentrate: concentrate on the lesson, không nói concentrate in the lesson. Đừng nhầm với focus — concentrate là tập trung chú ý, focus là hướng sự chú ý vào."
     },
     {
      "w": "distraction",
@@ -8050,7 +10770,11 @@ const CONTENT = {
      "vi": "thứ làm mất tập trung",
      "col": "avoid distractions",
      "ex": "A quiet room helps me avoid distractions when studying.",
-     "exv": "Một căn phòng yên tĩnh giúp tôi tránh mất tập trung khi học."
+     "exv": "Một căn phòng yên tĩnh giúp tôi tránh mất tập trung khi học.",
+
+     "use": "Danh từ chỉ thứ làm mất tập trung; hay đi với avoid distractions. Dùng khi nói về học tập.",
+
+     "err": "Đừng nhầm distraction với disturb: distraction là danh từ chỉ thứ gây xao nhãng, disturb là động từ làm phiền. Nói avoid distractions, không nói avoid distracting things."
     },
     {
      "w": "break down",
@@ -8058,7 +10782,11 @@ const CONTENT = {
      "vi": "chia một việc lớn thành phần nhỏ dễ làm",
      "col": "break down a big task",
      "ex": "Break down a big task into small steps.",
-     "exv": "Hãy chia một việc lớn thành các bước nhỏ."
+     "exv": "Hãy chia một việc lớn thành các bước nhỏ.",
+
+     "use": "Cụm động từ chỉ chia nhỏ việc lớn; hay đi với break down a big task. Dùng khi nói về học tập.",
+
+     "err": "Viết hai từ riêng break down khi làm động từ; breakdown viết liền khi làm danh từ. Nói break down a big task, không nói break a big task."
     },
     {
      "w": "model answer",
@@ -8066,7 +10794,11 @@ const CONTENT = {
      "vi": "bài trả lời mẫu để học theo",
      "col": "read a model answer",
      "ex": "Read the model answer and note the useful phrases.",
-     "exv": "Hãy đọc bài trả lời mẫu và ghi lại các cụm từ hữu ích."
+     "exv": "Hãy đọc bài trả lời mẫu và ghi lại các cụm từ hữu ích.",
+
+     "use": "Cụm danh từ chỉ bài trả lời mẫu; hay đi với read a model answer. Dùng khi nói về học tập.",
+
+     "err": "Viết hai từ riêng model answer, không viết modelanswer liền. Nói read a model answer, không nói read model answer thiếu a."
     },
     {
      "w": "self-study",
@@ -8074,7 +10806,11 @@ const CONTENT = {
      "vi": "tự học một mình không có thầy cô",
      "col": "daily self-study",
      "ex": "Daily self-study of thirty minutes brings real progress.",
-     "exv": "Tự học ba mươi phút mỗi ngày mang lại tiến bộ thật sự."
+     "exv": "Tự học ba mươi phút mỗi ngày mang lại tiến bộ thật sự.",
+
+     "use": "Danh từ không đếm được chỉ tự học; hay đi với daily self-study. Dùng khi nói về học tập.",
+
+     "err": "Viết có gạch nối self-study, không viết rời self study. Đừng thêm -s: self-study không đếm được. Nói daily self-study, không nói self study every day khi chỉ việc tự học."
     },
     {
      "w": "study group",
@@ -8082,7 +10818,11 @@ const CONTENT = {
      "vi": "nhóm bạn cùng học với nhau",
      "col": "join a study group",
      "ex": "Join a study group if you want to practise speaking.",
-     "exv": "Hãy tham gia nhóm học nếu bạn muốn luyện nói."
+     "exv": "Hãy tham gia nhóm học nếu bạn muốn luyện nói.",
+
+     "use": "Cụm danh từ chỉ nhóm bạn cùng học; hay đi với join a study group. Dùng khi nói về học tập.",
+
+     "err": "Viết hai từ riêng study group, không viết studygroup liền. Nói join a study group, không nói join study group thiếu a."
     },
     {
      "w": "progress",
@@ -8090,7 +10830,11 @@ const CONTENT = {
      "vi": "sự tiến bộ trong học tập",
      "col": "make progress",
      "ex": "You will make progress if you practise a little every day.",
-     "exv": "Bạn sẽ tiến bộ nếu luyện tập một chút mỗi ngày."
+     "exv": "Bạn sẽ tiến bộ nếu luyện tập một chút mỗi ngày.",
+
+     "use": "Danh từ không đếm được chỉ sự tiến bộ; hay đi với make progress. Dùng khi nói về học tập.",
+
+     "err": "Đừng thêm -s và đừng dùng a: progress không đếm được, nói make progress chứ không nói a progress hay progresses. Nói make progress, không nói make progresses."
     },
     {
      "w": "common mistake",
@@ -8098,7 +10842,11 @@ const CONTENT = {
      "vi": "lỗi sai hay gặp khi học",
      "col": "a common mistake in writing",
      "ex": "Using the wrong tense is a common mistake in writing.",
-     "exv": "Dùng sai thì là một lỗi hay gặp khi viết."
+     "exv": "Dùng sai thì là một lỗi hay gặp khi viết.",
+
+     "use": "Cụm danh từ chỉ lỗi sai hay gặp; hay đi với a common mistake in writing. Dùng khi nói về học tập.",
+
+     "err": "Nói a common mistake, không nói a common error khi chỉ lỗi sai của người học. Đừng nhầm với fault — mistake là lỗi sai, fault là lỗi do mình gây ra."
     },
     {
      "w": "review",
@@ -8106,7 +10854,11 @@ const CONTENT = {
      "vi": "xem lại, ôn lại nhanh",
      "col": "review the lesson",
      "ex": "Review the lesson on the same day you learn it.",
-     "exv": "Hãy ôn lại bài ngay trong ngày bạn học bài đó."
+     "exv": "Hãy ôn lại bài ngay trong ngày bạn học bài đó.",
+
+     "use": "Động từ chỉ xem lại, ôn lại; hay đi với review the lesson. Dùng khi nói về học tập.",
+
+     "err": "Đừng nhầm review với revise: review là xem lại nhanh, revise là ôn lại kỹ cho kỳ thi. Nói review the lesson, không nói revise the lesson khi chỉ xem lại nhanh."
     },
     {
      "w": "target",
@@ -8114,7 +10866,11 @@ const CONTENT = {
      "vi": "mục tiêu điểm số hoặc kết quả cần đạt",
      "col": "reach my target",
      "ex": "My target is to reach band six in six months.",
-     "exv": "Mục tiêu của tôi là đạt band 6 trong sáu tháng."
+     "exv": "Mục tiêu của tôi là đạt band 6 trong sáu tháng.",
+
+     "use": "Danh từ chỉ mục tiêu điểm số; hay đi với reach my target. Động từ target nghĩa là nhắm tới.",
+
+     "err": "Nói reach my target, không nói reach to my target. Đừng nhầm với goal — target là mục tiêu cụ thể có con số, goal là mục tiêu nói chung."
     }
    ]
   },
@@ -8129,7 +10885,11 @@ const CONTENT = {
      "vi": "cách tiếp cận, cách làm một việc",
      "col": "a new approach to learning",
      "ex": "This book offers a new approach to learning English.",
-     "exv": "Cuốn sách này đưa ra cách tiếp cận mới để học tiếng Anh."
+     "exv": "Cuốn sách này đưa ra cách tiếp cận mới để học tiếng Anh.",
+
+     "use": "Danh từ chỉ cách tiếp cận; hay đi với a new approach to learning. Động từ approach nghĩa là tiếp cận.",
+
+     "err": "Luôn có to sau approach: a new approach to learning, không nói a new approach of learning. Đừng nhầm với method — approach là cách tiếp cận, method là phương pháp cụ thể."
     },
     {
      "w": "aspect",
@@ -8137,7 +10897,11 @@ const CONTENT = {
      "vi": "một khía cạnh của vấn đề",
      "col": "an important aspect",
      "ex": "Health is an important aspect of a happy life.",
-     "exv": "Sức khỏe là một khía cạnh quan trọng của cuộc sống hạnh phúc."
+     "exv": "Sức khỏe là một khía cạnh quan trọng của cuộc sống hạnh phúc.",
+
+     "use": "Danh từ chỉ một khía cạnh; hay đi với an important aspect. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng nhầm aspect với respect: aspect là khía cạnh, respect là sự tôn trọng. Nói an important aspect of a happy life, không nói an important aspect in a happy life."
     },
     {
      "w": "concept",
@@ -8145,7 +10909,11 @@ const CONTENT = {
      "vi": "khái niệm, ý tưởng trừu tượng",
      "col": "a difficult concept",
      "ex": "The teacher explained the difficult concept with an example.",
-     "exv": "Giáo viên giải thích khái niệm khó bằng một ví dụ."
+     "exv": "Giáo viên giải thích khái niệm khó bằng một ví dụ.",
+
+     "use": "Danh từ chỉ khái niệm; hay đi với a difficult concept. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng nhầm concept với idea: concept là khái niệm trừu tượng, idea là ý tưởng nói chung. Nói a difficult concept, không nói a difficult idea khi chỉ khái niệm khó."
     },
     {
      "w": "context",
@@ -8153,7 +10921,11 @@ const CONTENT = {
      "vi": "ngữ cảnh, hoàn cảnh xung quanh",
      "col": "in this context",
      "ex": "The meaning of a word depends on its context.",
-     "exv": "Nghĩa của một từ phụ thuộc vào ngữ cảnh của nó."
+     "exv": "Nghĩa của một từ phụ thuộc vào ngữ cảnh của nó.",
+
+     "use": "Danh từ chỉ ngữ cảnh; hay đi với in this context. Dùng trong văn viết học thuật.",
+
+     "err": "Nói in this context, không nói in this contexts. Đừng nhầm với text — context là ngữ cảnh xung quanh, text là văn bản. Luôn có in trước context."
     },
     {
      "w": "define",
@@ -8161,7 +10933,11 @@ const CONTENT = {
      "vi": "định nghĩa, giải thích nghĩa rõ ràng",
      "col": "define a word",
      "ex": "Can you define this term in simple words?",
-     "exv": "Bạn có thể định nghĩa thuật ngữ này bằng lời đơn giản không?"
+     "exv": "Bạn có thể định nghĩa thuật ngữ này bằng lời đơn giản không?",
+
+     "use": "Động từ chỉ định nghĩa; hay đi với define a word. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng nhầm define với describe: define là định nghĩa, describe là mô tả. Nói define this term in simple words, không nói define about this term."
     },
     {
      "w": "factor",
@@ -8169,7 +10945,11 @@ const CONTENT = {
      "vi": "yếu tố ảnh hưởng đến kết quả",
      "col": "a key factor",
      "ex": "Sleep is a key factor in good health.",
-     "exv": "Giấc ngủ là yếu tố quan trọng đối với sức khỏe tốt."
+     "exv": "Giấc ngủ là yếu tố quan trọng đối với sức khỏe tốt.",
+
+     "use": "Danh từ chỉ yếu tố; hay đi với a key factor. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng nhầm factor với fact: factor là yếu tố ảnh hưởng, fact là sự thật. Nói a key factor in good health, không nói a key factor of good health."
     },
     {
      "w": "function",
@@ -8177,7 +10957,11 @@ const CONTENT = {
      "vi": "chức năng, nhiệm vụ của một vật",
      "col": "the main function",
      "ex": "The main function of the heart is to pump blood.",
-     "exv": "Chức năng chính của tim là bơm máu."
+     "exv": "Chức năng chính của tim là bơm máu.",
+
+     "use": "Danh từ chỉ chức năng; hay đi với the main function. Động từ function nghĩa là hoạt động.",
+
+     "err": "Luôn có of sau function: the main function of the heart, không nói the main function for the heart. Đừng nhầm với purpose — function là chức năng, purpose là mục đích."
     },
     {
      "w": "method",
@@ -8185,7 +10969,11 @@ const CONTENT = {
      "vi": "phương pháp làm việc có hệ thống",
      "col": "a study method",
      "ex": "Each student needs a study method that works for them.",
-     "exv": "Mỗi học sinh cần một phương pháp học phù hợp với mình."
+     "exv": "Mỗi học sinh cần một phương pháp học phù hợp với mình.",
+
+     "use": "Danh từ chỉ phương pháp; hay đi với a study method. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng nhầm method với way: method là phương pháp có hệ thống, way là cách nói chung. Nói a study method, không nói a study way."
     },
     {
      "w": "process",
@@ -8193,7 +10981,11 @@ const CONTENT = {
      "vi": "quá trình gồm nhiều bước liên tiếp",
      "col": "a slow process",
      "ex": "Learning a language is a slow process that takes time.",
-     "exv": "Học một ngôn ngữ là quá trình chậm và cần thời gian."
+     "exv": "Học một ngôn ngữ là quá trình chậm và cần thời gian.",
+
+     "use": "Danh từ chỉ quá trình; hay đi với a slow process. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng nhầm process với progress: process là quá trình, progress là sự tiến bộ. Nói a slow process, không nói a slow progress khi chỉ quá trình học."
     },
     {
      "w": "structure",
@@ -8201,7 +10993,11 @@ const CONTENT = {
      "vi": "cấu trúc, cách sắp xếp các phần",
      "col": "the structure of an essay",
      "ex": "A clear structure makes an essay easy to follow.",
-     "exv": "Cấu trúc rõ ràng giúp bài luận dễ theo dõi."
+     "exv": "Cấu trúc rõ ràng giúp bài luận dễ theo dõi.",
+
+     "use": "Danh từ chỉ cấu trúc; hay đi với the structure of an essay. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng nhầm structure với construction: structure là cấu trúc, cách sắp xếp; construction là việc xây dựng. Nói a clear structure, không nói a clear construction khi chỉ cấu trúc bài viết."
     },
     {
      "w": "occur",
@@ -8209,7 +11005,11 @@ const CONTENT = {
      "vi": "xảy ra, xuất hiện",
      "col": "occur in nature",
      "ex": "Floods often occur in central Vietnam in October.",
-     "exv": "Lũ lụt thường xảy ra ở miền Trung Việt Nam vào tháng Mười."
+     "exv": "Lũ lụt thường xảy ra ở miền Trung Việt Nam vào tháng Mười.",
+
+     "use": "Động từ chỉ xảy ra; hay đi với occur in nature. Dùng trong văn viết trang trọng, thay cho happen.",
+
+     "err": "Đừng nhầm occur với happen: occur là từ trang trọng chỉ xảy ra, happen là từ thông thường. Nói floods often occur, không nói floods often happen khi viết trang trọng. Quá khứ là occurred, nhân đôi r."
     },
     {
      "w": "require",
@@ -8217,7 +11017,11 @@ const CONTENT = {
      "vi": "đòi hỏi, cần phải có",
      "col": "require hard work",
      "ex": "Good results require hard work over a long time.",
-     "exv": "Kết quả tốt đòi hỏi sự chăm chỉ trong thời gian dài."
+     "exv": "Kết quả tốt đòi hỏi sự chăm chỉ trong thời gian dài.",
+
+     "use": "Động từ chỉ đòi hỏi; hay đi với require hard work. Dùng trong văn viết học thuật.",
+
+     "err": "Require đi với tân ngữ trực tiếp: require hard work, không nói require for hard work. Đừng nhầm với request — require là đòi hỏi, request là yêu cầu lịch sự."
     },
     {
      "w": "involve",
@@ -8225,7 +11029,11 @@ const CONTENT = {
      "vi": "bao gồm, liên quan đến",
      "col": "involve many people",
      "ex": "The project will involve many people from three schools.",
-     "exv": "Dự án sẽ liên quan đến nhiều người từ ba trường học."
+     "exv": "Dự án sẽ liên quan đến nhiều người từ ba trường học.",
+
+     "use": "Động từ chỉ bao gồm, liên quan đến; hay đi với involve many people. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng nhầm involve với include: involve là liên quan đến, bao gồm ai đó vào việc; include là bao gồm cái gì đó trong danh sách. Nói involve many people, không nói involve many persons."
     },
     {
      "w": "indicate",
@@ -8233,7 +11041,11 @@ const CONTENT = {
      "vi": "cho thấy, chỉ ra dấu hiệu",
      "col": "indicate a problem",
      "ex": "A high temperature may indicate a problem in the body.",
-     "exv": "Thân nhiệt cao có thể cho thấy cơ thể đang có vấn đề."
+     "exv": "Thân nhiệt cao có thể cho thấy cơ thể đang có vấn đề.",
+
+     "use": "Động từ chỉ cho thấy; hay đi với indicate a problem. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng nhầm indicate với show: indicate là cho thấy dấu hiệu, show là cho xem trực tiếp. Nói may indicate a problem, không nói may indicate about a problem."
     },
     {
      "w": "benefit",
@@ -8241,7 +11053,11 @@ const CONTENT = {
      "vi": "lợi ích mang lại cho ai đó",
      "col": "a clear benefit",
      "ex": "Reading every day has a clear benefit for students.",
-     "exv": "Đọc sách mỗi ngày mang lại lợi ích rõ ràng cho học sinh."
+     "exv": "Đọc sách mỗi ngày mang lại lợi ích rõ ràng cho học sinh.",
+
+     "use": "Danh từ chỉ lợi ích; hay đi với a clear benefit. Động từ benefit nghĩa là mang lại lợi ích.",
+
+     "err": "Nói a clear benefit for students, không nói a clear benefit to students. Động từ benefit đi với from: benefit from reading, không nói benefit of reading."
     },
     {
      "w": "major",
@@ -8249,7 +11065,11 @@ const CONTENT = {
      "vi": "lớn, quan trọng hơn các phần khác",
      "col": "a major problem",
      "ex": "Traffic is a major problem in big cities.",
-     "exv": "Giao thông là vấn đề lớn ở các thành phố lớn."
+     "exv": "Giao thông là vấn đề lớn ở các thành phố lớn.",
+
+     "use": "Tính từ chỉ lớn, quan trọng; hay đi với a major problem. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng nhầm major với mayor: major là tính từ chỉ lớn, mayor là danh từ chỉ thị trưởng. Nói a major problem, không nói a major trouble."
     },
     {
      "w": "similar",
@@ -8257,7 +11077,11 @@ const CONTENT = {
      "vi": "giống nhau, tương tự nhau",
      "col": "similar to each other",
      "ex": "The two villages are similar to each other in many ways.",
-     "exv": "Hai ngôi làng giống nhau ở nhiều điểm."
+     "exv": "Hai ngôi làng giống nhau ở nhiều điểm.",
+
+     "use": "Tính từ chỉ giống nhau; hay đi với similar to each other. Dùng trong văn viết học thuật.",
+
+     "err": "Luôn có to sau similar: similar to each other, không nói similar with each other. Đừng nhầm với same — similar là tương tự, same là giống hệt."
     },
     {
      "w": "specific",
@@ -8265,7 +11089,11 @@ const CONTENT = {
      "vi": "cụ thể, rõ ràng từng điểm",
      "col": "a specific example",
      "ex": "Please give a specific example to support your idea.",
-     "exv": "Hãy đưa ra một ví dụ cụ thể để làm rõ ý của bạn."
+     "exv": "Hãy đưa ra một ví dụ cụ thể để làm rõ ý của bạn.",
+
+     "use": "Tính từ chỉ cụ thể; hay đi với a specific example. Dùng trong văn viết học thuật.",
+
+     "err": "Đừng nhầm specific với special: specific là cụ thể, special là đặc biệt. Nói give a specific example, không nói give a special example khi chỉ ví dụ cụ thể."
     },
     {
      "w": "various",
@@ -8273,7 +11101,11 @@ const CONTENT = {
      "vi": "nhiều loại khác nhau",
      "col": "various reasons",
      "ex": "People move to the city for various reasons.",
-     "exv": "Mọi người chuyển đến thành phố vì nhiều lý do khác nhau."
+     "exv": "Mọi người chuyển đến thành phố vì nhiều lý do khác nhau.",
+
+     "use": "Tính từ chỉ nhiều loại khác nhau; hay đi với various reasons. Luôn đi với danh từ số nhiều.",
+
+     "err": "Various luôn đi với danh từ số nhiều: various reasons, không nói various reason. Đừng nhầm với several — various nhấn mạnh khác nhau, several chỉ số lượng vài cái."
     },
     {
      "w": "available",
@@ -8281,7 +11113,11 @@ const CONTENT = {
      "vi": "có sẵn để dùng hoặc để mua",
      "col": "available online",
      "ex": "The course materials are available online for all students.",
-     "exv": "Tài liệu khóa học có sẵn trên mạng cho mọi học sinh."
+     "exv": "Tài liệu khóa học có sẵn trên mạng cho mọi học sinh.",
+
+     "use": "Tính từ chỉ có sẵn; hay đi với available online. Dùng trong văn viết học thuật và công việc.",
+
+     "err": "Cấu trúc: be available for somebody, không nói be available to somebody. Đừng nhầm với able — available là có sẵn, able là có khả năng."
     }
    ]
   },
@@ -8296,7 +11132,11 @@ const CONTENT = {
      "vi": "đặt chỗ trước ở nhà hàng hoặc khách sạn",
      "col": "make a reservation for two",
      "ex": "I would like to make a reservation for two tonight.",
-     "exv": "Tôi muốn đặt bàn cho hai người tối nay."
+     "exv": "Tôi muốn đặt bàn cho hai người tối nay.",
+
+     "use": "Cụm động từ chỉ đặt chỗ trước; hay đi với make a reservation for two. Dùng khi nói về nhà hàng và khách sạn.",
+
+     "err": "Nói make a reservation, không nói do a reservation. Đừng nhầm với book — make a reservation là đặt chỗ trang trọng, book là đặt chỗ nói chung."
     },
     {
      "w": "take a break",
@@ -8304,7 +11144,11 @@ const CONTENT = {
      "vi": "nghỉ giải lao một lúc",
      "col": "take a short break",
      "ex": "Let us take a short break after this lesson.",
-     "exv": "Chúng ta nghỉ giải lao một lát sau bài này nhé."
+     "exv": "Chúng ta nghỉ giải lao một lát sau bài này nhé.",
+
+     "use": "Cụm động từ chỉ nghỉ giải lao; hay đi với take a short break. Dùng khi nói về học tập và công việc.",
+
+     "err": "Nói take a break, không nói have a break khi chỉ nghỉ giải lao ngắn. Đừng nhầm với rest — take a break là nghỉ ngắn giữa việc, rest là nghỉ ngơi nói chung."
     },
     {
      "w": "make a decision",
@@ -8312,7 +11156,11 @@ const CONTENT = {
      "vi": "đưa ra quyết định",
      "col": "make a quick decision",
      "ex": "Take your time, you do not need to make a quick decision.",
-     "exv": "Cứ từ từ, bạn không cần đưa ra quyết định vội vàng."
+     "exv": "Cứ từ từ, bạn không cần đưa ra quyết định vội vàng.",
+
+     "use": "Cụm động từ chỉ đưa ra quyết định; hay đi với make a quick decision. Dùng khi nói về công việc.",
+
+     "err": "Nói make a decision, không nói do a decision. Đừng nhầm với decide — decide là động từ, make a decision là cụm động từ. Quá khứ là made a decision."
     },
     {
      "w": "do homework",
@@ -8320,7 +11168,11 @@ const CONTENT = {
      "vi": "làm bài tập về nhà",
      "col": "do homework after dinner",
      "ex": "The children do homework after dinner every day.",
-     "exv": "Bọn trẻ làm bài tập về nhà sau bữa tối mỗi ngày."
+     "exv": "Bọn trẻ làm bài tập về nhà sau bữa tối mỗi ngày.",
+
+     "use": "Cụm động từ chỉ làm bài tập về nhà; hay đi với do homework after dinner. Dùng khi nói về học tập.",
+
+     "err": "Nói do homework, không nói make homework. Đừng nhầm với do housework — do homework là làm bài tập, do housework là làm việc nhà."
     },
     {
      "w": "take a photo",
@@ -8328,7 +11180,11 @@ const CONTENT = {
      "vi": "chụp một bức ảnh",
      "col": "take a photo of the beach",
      "ex": "Can you take a photo of us on the beach?",
-     "exv": "Bạn chụp cho chúng tôi một bức ảnh trên bãi biển được không?"
+     "exv": "Bạn chụp cho chúng tôi một bức ảnh trên bãi biển được không?",
+
+     "use": "Cụm động từ chỉ chụp ảnh; hay đi với take a photo of somebody. Dùng khi nói về du lịch.",
+
+     "err": "Nói take a photo, không nói make a photo. Đừng nhầm với take a picture — take a photo và take a picture cùng nghĩa, photo thông dụng hơn."
     },
     {
      "w": "have a shower",
@@ -8336,7 +11192,11 @@ const CONTENT = {
      "vi": "tắm vòi sen",
      "col": "have a quick shower",
      "ex": "I usually have a quick shower before breakfast.",
-     "exv": "Tôi thường tắm nhanh trước bữa sáng."
+     "exv": "Tôi thường tắm nhanh trước bữa sáng.",
+
+     "use": "Cụm động từ chỉ tắm vòi sen; hay đi với have a quick shower. Dùng khi nói về đời sống, từ Anh-Anh.",
+
+     "err": "Have a shower là từ Anh-Anh; tiếng Mỹ nói take a shower — track này dùng have a shower. Nói have a quick shower, không nói take a quick shower khi viết theo Anh-Anh."
     },
     {
      "w": "make a phone call",
@@ -8344,7 +11204,11 @@ const CONTENT = {
      "vi": "gọi một cuộc điện thoại",
      "col": "make an important phone call",
      "ex": "He stepped outside to make an important phone call.",
-     "exv": "Anh ấy bước ra ngoài để gọi một cuộc điện thoại quan trọng."
+     "exv": "Anh ấy bước ra ngoài để gọi một cuộc điện thoại quan trọng.",
+
+     "use": "Cụm động từ chỉ gọi điện thoại; hay đi với make an important phone call. Dùng khi nói về công việc.",
+
+     "err": "Nói make a phone call, không nói do a phone call. Đừng nhầm với call — make a phone call là cụm đầy đủ, call là động từ ngắn gọn."
     },
     {
      "w": "take a seat",
@@ -8352,7 +11216,11 @@ const CONTENT = {
      "vi": "ngồi xuống, lời mời ngồi",
      "col": "please take a seat",
      "ex": "Please take a seat, the doctor will see you soon.",
-     "exv": "Mời bạn ngồi, Bác sĩ sẽ khám cho bạn ngay."
+     "exv": "Mời bạn ngồi, Bác sĩ sẽ khám cho bạn ngay.",
+
+     "use": "Cụm động từ chỉ ngồi xuống; hay đi với please take a seat. Dùng khi mời khách ngồi.",
+
+     "err": "Nói please take a seat, không nói please sit a seat. Đừng nhầm với sit down — take a seat là lời mời lịch sự, sit down là câu lệnh."
     },
     {
      "w": "make friends",
@@ -8360,7 +11228,11 @@ const CONTENT = {
      "vi": "kết bạn với người mới",
      "col": "make friends at school",
      "ex": "She found it easy to make friends at her new school.",
-     "exv": "Cô ấy thấy dễ dàng kết bạn ở trường mới."
+     "exv": "Cô ấy thấy dễ dàng kết bạn ở trường mới.",
+
+     "use": "Cụm động từ chỉ kết bạn; hay đi với make friends at school. Dùng khi nói về đời sống.",
+
+     "err": "Nói make friends, không nói do friends. Đừng nhầm với meet friends — make friends là kết bạn mới, meet friends là gặp bạn đã quen."
     },
     {
      "w": "do the washing-up",
@@ -8368,7 +11240,11 @@ const CONTENT = {
      "vi": "rửa bát đĩa sau bữa ăn",
      "col": "do the washing-up together",
      "ex": "In our family, we do the washing-up together.",
-     "exv": "Trong gia đình tôi, mọi người cùng nhau rửa bát."
+     "exv": "Trong gia đình tôi, mọi người cùng nhau rửa bát.",
+
+     "use": "Cụm động từ chỉ rửa bát đĩa; hay đi với do the washing-up together. Dùng khi nói về gia đình, từ Anh-Anh.",
+
+     "err": "Do the washing-up là từ Anh-Anh; tiếng Mỹ nói do the dishes — track này dùng do the washing-up. Nói do the washing-up, không nói wash the dishes khi chỉ rửa bát sau bữa ăn."
     },
     {
      "w": "make an effort",
@@ -8376,7 +11252,11 @@ const CONTENT = {
      "vi": "cố gắng, bỏ công sức",
      "col": "make a real effort",
      "ex": "If you make a real effort, your English will improve.",
-     "exv": "Nếu bạn thật sự cố gắng, tiếng Anh của bạn sẽ tiến bộ."
+     "exv": "Nếu bạn thật sự cố gắng, tiếng Anh của bạn sẽ tiến bộ.",
+
+     "use": "Cụm động từ chỉ cố gắng; hay đi với make a real effort. Dùng khi nói về học tập.",
+
+     "err": "Nói make an effort, không nói do an effort. Đừng nhầm với try — make an effort là bỏ công sức, try là thử làm. Nói make a real effort, không nói make a big effort."
     },
     {
      "w": "make a suggestion",
@@ -8384,7 +11264,11 @@ const CONTENT = {
      "vi": "đưa ra một đề xuất, gợi ý",
      "col": "make a helpful suggestion",
      "ex": "May I make a suggestion about the weekend plan?",
-     "exv": "Tôi đưa ra một gợi ý về kế hoạch cuối tuần được không?"
+     "exv": "Tôi đưa ra một gợi ý về kế hoạch cuối tuần được không?",
+
+     "use": "Cụm động từ chỉ đưa ra đề xuất; hay đi với make a helpful suggestion. Dùng khi nói về công việc.",
+
+     "err": "Nói make a suggestion, không nói give a suggestion. Đừng nhầm với advice — make a suggestion là đề xuất, advice là lời khuyên."
     },
     {
      "w": "make a promise",
@@ -8392,7 +11276,11 @@ const CONTENT = {
      "vi": "hứa một điều gì đó",
      "col": "make a promise to someone",
      "ex": "He made a promise to visit his parents every month.",
-     "exv": "Anh ấy hứa sẽ về thăm bố mẹ mỗi tháng."
+     "exv": "Anh ấy hứa sẽ về thăm bố mẹ mỗi tháng.",
+
+     "use": "Cụm động từ chỉ hứa; hay đi với make a promise to someone. Dùng khi nói về đời sống.",
+
+     "err": "Nói make a promise, không nói do a promise. Quá khứ là made a promise. Đừng nhầm với swear — make a promise là hứa, swear là thề."
     },
     {
      "w": "take a chance",
@@ -8400,7 +11288,11 @@ const CONTENT = {
      "vi": "liều thử một cơ hội",
      "col": "take a chance on something new",
      "ex": "Sometimes you have to take a chance on something new.",
-     "exv": "Đôi khi bạn phải liều thử một điều mới mẻ."
+     "exv": "Đôi khi bạn phải liều thử một điều mới mẻ.",
+
+     "use": "Cụm động từ chỉ liều thử một cơ hội; hay đi với take a chance on something new. Dùng khi nói về đời sống.",
+
+     "err": "Nói take a chance, không nói take chance thiếu a. Đừng nhầm với take an opportunity — take a chance là liều thử, take an opportunity là nắm cơ hội."
     },
     {
      "w": "have a look",
@@ -8408,7 +11300,11 @@ const CONTENT = {
      "vi": "nhìn qua, xem qua một chút",
      "col": "have a quick look",
      "ex": "Can I have a quick look at your notes?",
-     "exv": "Tôi xem nhanh ghi chép của bạn một chút được không?"
+     "exv": "Tôi xem nhanh ghi chép của bạn một chút được không?",
+
+     "use": "Cụm động từ chỉ nhìn qua; hay đi với have a quick look. Dùng khi nói về đời sống.",
+
+     "err": "Nói have a look at your notes, không nói have a look your notes — luôn có at sau look. Đừng nhầm với look at — have a look là nhìn qua nhanh, look at là nhìn."
     },
     {
      "w": "have a try",
@@ -8416,7 +11312,11 @@ const CONTENT = {
      "vi": "thử làm một lần xem sao",
      "col": "have a try at cooking",
      "ex": "You should have a try at cooking pho at home.",
-     "exv": "Bạn nên thử nấu phở tại nhà một lần xem sao."
+     "exv": "Bạn nên thử nấu phở tại nhà một lần xem sao.",
+
+     "use": "Cụm động từ chỉ thử làm một lần; hay đi với have a try at cooking. Dùng khi nói về đời sống.",
+
+     "err": "Nói have a try at cooking, không nói have a try to cook. Đừng nhầm với try — have a try là thử một lần xem sao, try là cố làm."
     },
     {
      "w": "take a bath",
@@ -8424,7 +11324,11 @@ const CONTENT = {
      "vi": "tắm bồn, ngâm mình trong bồn tắm",
      "col": "take a warm bath",
      "ex": "After the long trip, she took a warm bath.",
-     "exv": "Sau chuyến đi dài, cô ấy ngâm mình trong bồn nước ấm."
+     "exv": "Sau chuyến đi dài, cô ấy ngâm mình trong bồn nước ấm.",
+
+     "use": "Cụm động từ chỉ tắm bồn; hay đi với take a warm bath. Dùng khi nói về đời sống, từ Anh-Anh.",
+
+     "err": "Take a bath là tắm bồn; have a shower là tắm vòi sen — đừng nhầm hai cụm. Nói take a warm bath, không nói take a bath warm."
     },
     {
      "w": "make a noise",
@@ -8432,7 +11336,11 @@ const CONTENT = {
      "vi": "gây tiếng ồn, làm ồn",
      "col": "make too much noise",
      "ex": "Please do not make too much noise in the library.",
-     "exv": "Vui lòng đừng gây quá nhiều tiếng ồn trong thư viện."
+     "exv": "Vui lòng đừng gây quá nhiều tiếng ồn trong thư viện.",
+
+     "use": "Cụm động từ chỉ gây tiếng ồn; hay đi với make too much noise. Dùng khi nói về đời sống.",
+
+     "err": "Nói make too much noise, không nói do too much noise. Đừng nhầm với sound — make a noise là gây ồn, sound là âm thanh nói chung."
     },
     {
      "w": "take an umbrella",
@@ -8440,7 +11348,11 @@ const CONTENT = {
      "vi": "mang theo ô khi ra ngoài",
      "col": "take an umbrella with you",
      "ex": "Take an umbrella with you, it may rain this afternoon.",
-     "exv": "Mang theo ô nhé, chiều nay có thể mưa đấy."
+     "exv": "Mang theo ô nhé, chiều nay có thể mưa đấy.",
+
+     "use": "Cụm động từ chỉ mang theo ô; hay đi với take an umbrella with you. Dùng khi nói về đời sống.",
+
+     "err": "Nói take an umbrella with you, không nói bring an umbrella with you khi dặn mang theo. Đừng nhầm với carry — take là mang theo khi đi, carry là xách trên tay."
     },
     {
      "w": "do the housework",
@@ -8448,7 +11360,11 @@ const CONTENT = {
      "vi": "làm việc nhà như quét dọn, giặt giũ",
      "col": "share the housework",
      "ex": "Both parents share the housework at the weekend.",
-     "exv": "Cả bố và mẹ cùng chia sẻ việc nhà vào cuối tuần."
+     "exv": "Cả bố và mẹ cùng chia sẻ việc nhà vào cuối tuần.",
+
+     "use": "Cụm động từ chỉ làm việc nhà; hay đi với share the housework. Dùng khi nói về gia đình.",
+
+     "err": "Nói do the housework, không nói make the housework. Đừng nhầm với do homework — do the housework là làm việc nhà, do homework là làm bài tập."
     }
    ]
   },
@@ -8463,7 +11379,11 @@ const CONTENT = {
      "vi": "tùy thuộc vào, còn tùy",
      "col": "it depends on the weather",
      "ex": "We may go out tonight, it depends on the weather.",
-     "exv": "Tối nay chúng ta có thể ra ngoài, còn tùy vào thời tiết."
+     "exv": "Tối nay chúng ta có thể ra ngoài, còn tùy vào thời tiết.",
+
+     "use": "Cụm động từ chỉ tùy thuộc vào; hay đi với it depends on the weather. Dùng khi nói về đời sống.",
+
+     "err": "Luôn có on sau depends: it depends on the weather, không nói it depends the weather. Đừng viết depend on thành depends of."
     },
     {
      "w": "by the way",
@@ -8471,7 +11391,11 @@ const CONTENT = {
      "vi": "nhân tiện, à mà này",
      "col": "by the way",
      "ex": "By the way, have you met our new teacher?",
-     "exv": "À mà này, bạn đã gặp giáo viên mới của chúng ta chưa?"
+     "exv": "À mà này, bạn đã gặp giáo viên mới của chúng ta chưa?",
+
+     "use": "Cụm từ chỉ nhân tiện; hay đi đầu câu để chuyển chủ đề. Dùng khi nói về giao tiếp.",
+
+     "err": "By the way đứng đầu câu hoặc cuối câu, không đứng giữa câu. Đừng nhầm với in the way — by the way là nhân tiện, in the way là cản đường."
     },
     {
      "w": "as soon as possible",
@@ -8479,7 +11403,11 @@ const CONTENT = {
      "vi": "càng sớm càng tốt",
      "col": "as soon as possible",
      "ex": "Please send me the file as soon as possible.",
-     "exv": "Vui lòng gửi tệp cho tôi càng sớm càng tốt."
+     "exv": "Vui lòng gửi tệp cho tôi càng sớm càng tốt.",
+
+     "use": "Cụm từ chỉ càng sớm càng tốt; hay đi cuối câu yêu cầu. Viết tắt là ASAP trong văn viết thân mật.",
+
+     "err": "Đừng viết as soon as posible thiếu s — đúng là pos-si-ble. Nói as soon as possible, không nói as soon as you can khi muốn nhấn mạnh gấp."
     },
     {
      "w": "in a hurry",
@@ -8487,7 +11415,11 @@ const CONTENT = {
      "vi": "đang vội, đang gấp",
      "col": "be in a hurry",
      "ex": "Sorry, I cannot talk now, I am in a hurry.",
-     "exv": "Xin lỗi, tôi không nói chuyện bây giờ được, tôi đang vội."
+     "exv": "Xin lỗi, tôi không nói chuyện bây giờ được, tôi đang vội.",
+
+     "use": "Cụm từ chỉ đang vội; hay đi với be in a hurry. Dùng khi nói về đời sống.",
+
+     "err": "Nói be in a hurry, không nói be in hurry thiếu a. Đừng nhầm với hurry up — in a hurry là đang vội, hurry up là nhanh lên."
     },
     {
      "w": "on the way",
@@ -8495,7 +11427,11 @@ const CONTENT = {
      "vi": "trên đường đi đến một nơi",
      "col": "on the way home",
      "ex": "I will buy some bread on the way home.",
-     "exv": "Tôi sẽ mua ít bánh mì trên đường về nhà."
+     "exv": "Tôi sẽ mua ít bánh mì trên đường về nhà.",
+
+     "use": "Cụm từ chỉ trên đường đi; hay đi với on the way home. Dùng khi nói về đời sống.",
+
+     "err": "Nói on the way home, không nói in the way home. Đừng nhầm với in the way — on the way là trên đường đi, in the way là cản đường."
     },
     {
      "w": "at least",
@@ -8503,7 +11439,11 @@ const CONTENT = {
      "vi": "ít nhất, tối thiểu là",
      "col": "at least once a week",
      "ex": "You should call your parents at least once a week.",
-     "exv": "Bạn nên gọi cho bố mẹ ít nhất một lần mỗi tuần."
+     "exv": "Bạn nên gọi cho bố mẹ ít nhất một lần mỗi tuần.",
+
+     "use": "Cụm từ chỉ ít nhất; hay đi với at least once a week. Dùng khi nói về đời sống.",
+
+     "err": "Đừng nhầm at least với at last: at least là ít nhất, at last là cuối cùng. Nói at least once a week, không nói at least one time a week."
     },
     {
      "w": "in fact",
@@ -8511,7 +11451,11 @@ const CONTENT = {
      "vi": "thực ra, sự thật là",
      "col": "in fact",
      "ex": "He looks young, in fact he is forty years old.",
-     "exv": "Anh ấy trông trẻ, thực ra anh ấy đã bốn mươi tuổi."
+     "exv": "Anh ấy trông trẻ, thực ra anh ấy đã bốn mươi tuổi.",
+
+     "use": "Cụm từ chỉ thực ra; hay đi đầu câu để đính chính. Dùng khi nói về đời sống.",
+
+     "err": "Đừng nhầm in fact với in the fact — đúng là in fact, không có the. Nói in fact he is forty, không nói in the fact he is forty."
     },
     {
      "w": "of course",
@@ -8519,7 +11463,11 @@ const CONTENT = {
      "vi": "tất nhiên, đương nhiên rồi",
      "col": "of course you can",
      "ex": "Of course you can sit here with us.",
-     "exv": "Tất nhiên bạn có thể ngồi ở đây với chúng tôi."
+     "exv": "Tất nhiên bạn có thể ngồi ở đây với chúng tôi.",
+
+     "use": "Cụm từ chỉ tất nhiên; hay đi đầu câu trả lời. Dùng khi nói về giao tiếp.",
+
+     "err": "Đừng viết ofcourse liền — viết hai từ riêng of course. Nói of course you can, không nói of course can you khi trả lời đồng ý."
     },
     {
      "w": "no problem",
@@ -8527,7 +11475,11 @@ const CONTENT = {
      "vi": "không sao đâu, không vấn đề gì",
      "col": "no problem at all",
      "ex": "Thanks for your help. No problem at all.",
-     "exv": "Cảm ơn bạn đã giúp. Không sao đâu."
+     "exv": "Cảm ơn bạn đã giúp. Không sao đâu.",
+
+     "use": "Cụm từ chỉ không sao đâu; hay đi sau lời cảm ơn. Dùng khi nói về giao tiếp thân mật.",
+
+     "err": "No problem là câu đáp thân mật, không dùng trong thư trang trọng — thư trang trọng dùng You are welcome. Nói no problem at all, không nói no problems khi đáp lại cảm ơn."
     },
     {
      "w": "never mind",
@@ -8535,7 +11487,11 @@ const CONTENT = {
      "vi": "đừng bận tâm, thôi bỏ qua đi",
      "col": "never mind about that",
      "ex": "Never mind about the mistake, everyone makes them.",
-     "exv": "Đừng bận tâm về lỗi sai đó, ai cũng mắc lỗi cả."
+     "exv": "Đừng bận tâm về lỗi sai đó, ai cũng mắc lỗi cả.",
+
+     "use": "Cụm từ chỉ đừng bận tâm; hay đi với never mind about that. Dùng khi nói về giao tiếp.",
+
+     "err": "Viết hai từ riêng never mind, không viết nevermind liền. Nói never mind about that, không nói never mind that khi chỉ bỏ qua."
     },
     {
      "w": "just a moment",
@@ -8543,7 +11499,11 @@ const CONTENT = {
      "vi": "chờ một lát nhé",
      "col": "just a moment, please",
      "ex": "Just a moment, please, I will check for you.",
-     "exv": "Chờ một lát nhé, tôi sẽ kiểm tra cho bạn."
+     "exv": "Chờ một lát nhé, tôi sẽ kiểm tra cho bạn.",
+
+     "use": "Cụm từ chỉ chờ một lát; hay đi với just a moment, please. Dùng khi nói về giao tiếp.",
+
+     "err": "Nói just a moment, please, không nói just moment thiếu a. Đừng nhầm với wait a minute — just a moment là chờ một lát lịch sự, wait a minute là chờ một phút."
     },
     {
      "w": "on your own",
@@ -8551,7 +11511,11 @@ const CONTENT = {
      "vi": "tự mình, một mình làm",
      "col": "do it on your own",
      "ex": "Try to write the first sentence on your own.",
-     "exv": "Hãy thử tự viết câu đầu tiên một mình."
+     "exv": "Hãy thử tự viết câu đầu tiên một mình.",
+
+     "use": "Cụm từ chỉ tự mình; hay đi với do it on your own. Dùng khi nói về học tập.",
+
+     "err": "Nói do it on your own, không nói do it by your own. Đừng nhầm với alone — on your own là tự mình làm, alone là một mình."
     },
     {
      "w": "in the end",
@@ -8559,7 +11523,11 @@ const CONTENT = {
      "vi": "cuối cùng thì, kết quả là",
      "col": "in the end",
      "ex": "In the end, we decided to stay at home.",
-     "exv": "Cuối cùng, chúng tôi quyết định ở nhà."
+     "exv": "Cuối cùng, chúng tôi quyết định ở nhà.",
+
+     "use": "Cụm từ chỉ cuối cùng thì; hay đi đầu câu hoặc cuối câu. Dùng khi nói về đời sống.",
+
+     "err": "Đừng nhầm in the end với at the end: in the end là cuối cùng thì, kết quả là; at the end là ở cuối của một vật hay thời gian. Nói in the end we decided, không nói at the end we decided."
     },
     {
      "w": "all day long",
@@ -8567,7 +11535,11 @@ const CONTENT = {
      "vi": "suốt cả ngày dài",
      "col": "work all day long",
      "ex": "The farmers worked all day long in the fields.",
-     "exv": "Những người nông dân làm việc suốt cả ngày ngoài đồng."
+     "exv": "Những người nông dân làm việc suốt cả ngày ngoài đồng.",
+
+     "use": "Cụm từ chỉ suốt cả ngày; hay đi với work all day long. Dùng khi nói về đời sống.",
+
+     "err": "Đừng nhầm all day long với all day: all day long nhấn mạnh suốt cả ngày dài. Nói work all day long, không nói work all days long."
     },
     {
      "w": "from time to time",
@@ -8575,7 +11547,11 @@ const CONTENT = {
      "vi": "thỉnh thoảng, đôi khi",
      "col": "from time to time",
      "ex": "We still visit our old school from time to time.",
-     "exv": "Thỉnh thoảng chúng tôi vẫn về thăm trường cũ."
+     "exv": "Thỉnh thoảng chúng tôi vẫn về thăm trường cũ.",
+
+     "use": "Cụm từ chỉ thỉnh thoảng; hay đi giữa câu hoặc cuối câu. Dùng khi nói về đời sống.",
+
+     "err": "Đừng nhầm from time to time với sometimes: from time to time là thỉnh thoảng, không thường xuyên; sometimes là đôi khi. Nói from time to time, không nói from times to times."
     },
     {
      "w": "in my opinion",
@@ -8583,7 +11559,11 @@ const CONTENT = {
      "vi": "theo ý kiến của tôi",
      "col": "in my opinion",
      "ex": "In my opinion, reading is the best way to learn words.",
-     "exv": "Theo ý kiến của tôi, đọc là cách tốt nhất để học từ."
+     "exv": "Theo ý kiến của tôi, đọc là cách tốt nhất để học từ.",
+
+     "use": "Cụm từ chỉ theo ý kiến của tôi; hay đi đầu câu trong văn viết. Dùng khi nói về quan điểm.",
+
+     "err": "Nói in my opinion, không nói in my opinions. Đừng nhầm với to me — in my opinion là theo ý kiến của tôi, to me là đối với tôi."
     },
     {
      "w": "as well",
@@ -8591,7 +11571,11 @@ const CONTENT = {
      "vi": "cũng, thêm nữa",
      "col": "come as well",
      "ex": "Her brother came to the party as well.",
-     "exv": "Anh trai cô ấy cũng đến dự bữa tiệc."
+     "exv": "Anh trai cô ấy cũng đến dự bữa tiệc.",
+
+     "use": "Cụm từ chỉ cũng, thêm nữa; hay đi cuối câu. Dùng khi nói về đời sống.",
+
+     "err": "As well đứng cuối câu, không đứng đầu câu. Đừng nhầm với also — as well là cũng, thêm nữa; also là cũng nhưng đứng giữa câu. Nói her brother came as well, không nói her brother as well came."
     },
     {
      "w": "a bit of",
@@ -8599,7 +11583,11 @@ const CONTENT = {
      "vi": "một chút, một ít",
      "col": "a bit of sugar",
      "ex": "I only take a bit of sugar in my tea.",
-     "exv": "Tôi chỉ cho một ít đường vào trà."
+     "exv": "Tôi chỉ cho một ít đường vào trà.",
+
+     "use": "Cụm từ chỉ một chút; hay đi với a bit of sugar. Dùng khi nói về đời sống.",
+
+     "err": "A bit of đi với danh từ không đếm được: a bit of sugar, không nói a bit of sugars. Đừng nhầm với a few — a bit of đi với danh từ không đếm được, a few đi với danh từ đếm được số nhiều."
     },
     {
      "w": "lots of",
@@ -8607,7 +11595,11 @@ const CONTENT = {
      "vi": "rất nhiều",
      "col": "lots of people",
      "ex": "There were lots of people at the market this morning.",
-     "exv": "Sáng nay ở chợ có rất nhiều người."
+     "exv": "Sáng nay ở chợ có rất nhiều người.",
+
+     "use": "Cụm từ chỉ rất nhiều; hay đi với lots of people. Dùng khi nói về đời sống thân mật.",
+
+     "err": "Lots of đi với danh từ số nhiều hoặc không đếm được: lots of people, không nói lots of person. Đừng nhầm với a lot of — lots of là cách nói thân mật của a lot of."
     },
     {
      "w": "right away",
@@ -8615,7 +11607,11 @@ const CONTENT = {
      "vi": "ngay lập tức, ngay bây giờ",
      "col": "come right away",
      "ex": "Please come to the office right away.",
-     "exv": "Vui lòng đến văn phòng ngay lập tức."
+     "exv": "Vui lòng đến văn phòng ngay lập tức.",
+
+     "use": "Cụm từ chỉ ngay lập tức; hay đi với come right away. Dùng khi nói về công việc.",
+
+     "err": "Nói come right away, không nói come right now khi muốn nhấn mạnh ngay lập tức. Đừng nhầm với at once — right away là ngay bây giờ, at once là cùng một lúc."
     }
    ]
   },
@@ -8630,7 +11626,11 @@ const CONTENT = {
      "vi": "bạn có phiền nếu - cách hỏi xin phép rất lịch sự",
      "col": "would you mind if I open the window",
      "ex": "Would you mind if I open the window a little?",
-     "exv": "Bạn có phiền nếu tôi mở cửa sổ một chút không?"
+     "exv": "Bạn có phiền nếu tôi mở cửa sổ một chút không?",
+
+     "use": "Cụm từ chỉ bạn có phiền nếu; hay đi với would you mind if I + quá khứ đơn. Dùng khi hỏi xin phép rất lịch sự.",
+
+     "err": "Sau would you mind if thường dùng quá khứ đơn: would you mind if I opened the window — dạng lịch sự nhất. Đừng nhầm với do you mind if — do you mind if dùng hiện tại đơn."
     },
     {
      "w": "do you mind if I",
@@ -8638,7 +11638,11 @@ const CONTENT = {
      "vi": "bạn có phiền nếu tôi - mở đầu câu xin phép",
      "col": "do you mind if I sit here",
      "ex": "Do you mind if I sit here next to you?",
-     "exv": "Bạn có phiền nếu tôi ngồi ở đây cạnh bạn không?"
+     "exv": "Bạn có phiền nếu tôi ngồi ở đây cạnh bạn không?",
+
+     "use": "Cụm từ chỉ bạn có phiền nếu tôi; hay đi với do you mind if I + hiện tại đơn. Dùng khi hỏi xin phép.",
+
+     "err": "Sau do you mind if dùng hiện tại đơn: do you mind if I sit here, không nói do you mind if I sat here. Đừng nhầm với would you mind if — would you mind if dùng quá khứ đơn."
     },
     {
      "w": "I was wondering if",
@@ -8646,7 +11650,11 @@ const CONTENT = {
      "vi": "tôi đang tự hỏi liệu - cách hỏi nhờ vả nhẹ nhàng",
      "col": "I was wondering if you could help me",
      "ex": "I was wondering if you could check this form for me.",
-     "exv": "Tôi đang tự hỏi liệu bạn có thể kiểm tra giúp tôi tờ đơn này không."
+     "exv": "Tôi đang tự hỏi liệu bạn có thể kiểm tra giúp tôi tờ đơn này không.",
+
+     "use": "Cụm từ chỉ tôi đang tự hỏi liệu; hay đi với I was wondering if you could + động từ. Dùng khi nhờ vả nhẹ nhàng.",
+
+     "err": "Sau I was wondering if dùng could hoặc would: I was wondering if you could help me, không nói I was wondering if you can help me. Đừng nhầm với I wonder if — I was wondering if lịch sự hơn."
     },
     {
      "w": "sorry to bother you",
@@ -8654,7 +11662,11 @@ const CONTENT = {
      "vi": "xin lỗi đã làm phiền bạn - nói trước khi nhờ việc",
      "col": "sorry to bother you, but",
      "ex": "Sorry to bother you, but could you show me the way to the library?",
-     "exv": "Xin lỗi đã làm phiền bạn, nhưng bạn có thể chỉ cho tôi đường đến thư viện không?"
+     "exv": "Xin lỗi đã làm phiền bạn, nhưng bạn có thể chỉ cho tôi đường đến thư viện không?",
+
+     "use": "Cụm từ chỉ xin lỗi đã làm phiền; hay đi trước câu nhờ việc. Dùng khi nói về giao tiếp lịch sự.",
+
+     "err": "Nói sorry to bother you, but could you show me, không nói sorry to bother you, but can you show me khi nhờ việc lịch sự. Đừng nhầm với excuse me — sorry to bother you là xin lỗi trước khi nhờ, excuse me là xin phép chú ý."
     },
     {
      "w": "thanks a million",
@@ -8662,7 +11674,11 @@ const CONTENT = {
      "vi": "cảm ơn bạn rất nhiều - cách cảm ơn thân mật",
      "col": "thanks a million for your help",
      "ex": "Thanks a million for helping me carry these bags.",
-     "exv": "Cảm ơn bạn rất nhiều vì đã giúp tôi xách những túi này."
+     "exv": "Cảm ơn bạn rất nhiều vì đã giúp tôi xách những túi này.",
+
+     "use": "Cụm từ chỉ cảm ơn rất nhiều; hay đi với thanks a million for your help. Dùng khi nói về giao tiếp thân mật.",
+
+     "err": "Thanks a million là cách cảm ơn thân mật, không dùng trong thư trang trọng — thư trang trọng dùng Thank you very much. Nói thanks a million for your help, không nói thanks millions."
     },
     {
      "w": "no worries at all",
@@ -8670,7 +11686,11 @@ const CONTENT = {
      "vi": "không sao đâu, đừng lo - đáp lại lời cảm ơn hoặc xin lỗi",
      "col": "no worries at all, happy to help",
      "ex": "No worries at all, I am happy to help any time.",
-     "exv": "Không sao đâu, tôi luôn sẵn lòng giúp đỡ."
+     "exv": "Không sao đâu, tôi luôn sẵn lòng giúp đỡ.",
+
+     "use": "Cụm từ chỉ không sao đâu; hay đi sau lời cảm ơn hoặc xin lỗi. Dùng khi nói về giao tiếp thân mật.",
+
+     "err": "No worries at all là câu đáp thân mật, không dùng trong thư trang trọng. Nói no worries at all, không nói no worry at all."
     },
     {
      "w": "after you",
@@ -8678,7 +11698,11 @@ const CONTENT = {
      "vi": "mời bạn đi trước - nói khi nhường đường hoặc nhường cửa",
      "col": "after you, please",
      "ex": "Please go through the door first, after you.",
-     "exv": "Mời bạn đi qua cửa trước, mời bạn trước."
+     "exv": "Mời bạn đi qua cửa trước, mời bạn trước.",
+
+     "use": "Cụm từ chỉ mời bạn đi trước; hay đi khi nhường đường hoặc nhường cửa. Dùng khi nói về giao tiếp lịch sự.",
+
+     "err": "After you là câu mời lịch sự, không phải câu lệnh. Nói after you, please, không nói you first khi nhường cửa một cách lịch sự."
     },
     {
      "w": "help yourself",
@@ -8686,7 +11710,11 @@ const CONTENT = {
      "vi": "cứ tự nhiên lấy, cứ tự nhiên dùng - mời khách tự phục vụ",
      "col": "help yourself to some cake",
      "ex": "Please help yourself to some cake and tea.",
-     "exv": "Bạn cứ tự nhiên lấy bánh và trà nhé."
+     "exv": "Bạn cứ tự nhiên lấy bánh và trà nhé.",
+
+     "use": "Cụm động từ chỉ cứ tự nhiên lấy; hay đi với help yourself to some cake. Dùng khi mời khách.",
+
+     "err": "Luôn có to sau help yourself: help yourself to some cake, không nói help yourself some cake. Đừng nhầm với serve yourself — help yourself là mời khách tự lấy, serve yourself là tự phục vụ."
     },
     {
      "w": "make yourself at home",
@@ -8694,7 +11722,11 @@ const CONTENT = {
      "vi": "cứ tự nhiên như ở nhà - nói với khách đến chơi nhà",
      "col": "make yourself at home and relax",
      "ex": "Come in and make yourself at home.",
-     "exv": "Mời bạn vào nhà và cứ tự nhiên như ở nhà nhé."
+     "exv": "Mời bạn vào nhà và cứ tự nhiên như ở nhà nhé.",
+
+     "use": "Cụm từ chỉ cứ tự nhiên như ở nhà; hay đi khi đón khách đến chơi nhà. Dùng khi nói về giao tiếp.",
+
+     "err": "Nói make yourself at home, không nói make yourself home thiếu at. Đừng nhầm với feel at home — make yourself at home là lời mời, feel at home là cảm thấy thoải mái."
     },
     {
      "w": "it has been ages",
@@ -8702,7 +11734,11 @@ const CONTENT = {
      "vi": "lâu lắm rồi mới gặp lại - chào bạn cũ sau thời gian dài",
      "col": "it has been ages since we last met",
      "ex": "It has been ages since we last met at university!",
-     "exv": "Lâu lắm rồi chúng ta mới gặp lại từ hồi đại học!"
+     "exv": "Lâu lắm rồi chúng ta mới gặp lại từ hồi đại học!",
+
+     "use": "Cụm từ chỉ lâu lắm rồi mới gặp lại; hay đi với it has been ages since we last met. Dùng khi chào bạn cũ.",
+
+     "err": "Nói it has been ages since we last met, không nói it is ages since we last met. Đừng nhầm với long time no see — it has been ages nhấn mạnh thời gian dài, long time no see là câu chào."
     },
     {
      "w": "how have you been",
@@ -8710,7 +11746,11 @@ const CONTENT = {
      "vi": "dạo này bạn thế nào - hỏi thăm bạn lâu ngày mới gặp",
      "col": "how have you been lately",
      "ex": "How have you been since you moved to Can Tho?",
-     "exv": "Dạo này bạn thế nào kể từ khi chuyển đến Cần Thơ?"
+     "exv": "Dạo này bạn thế nào kể từ khi chuyển đến Cần Thơ?",
+
+     "use": "Cụm từ chỉ dạo này bạn thế nào; hay đi khi hỏi thăm bạn lâu ngày. Dùng khi nói về giao tiếp.",
+
+     "err": "Nói how have you been lately, không nói how are you been. Đừng nhầm với how are you — how have you been hỏi về thời gian đã qua, how are you hỏi hiện tại."
     },
     {
      "w": "good to see you",
@@ -8718,7 +11758,11 @@ const CONTENT = {
      "vi": "rất vui được gặp bạn - câu chào thân thiện",
      "col": "good to see you again",
      "ex": "Good to see you again after such a long summer.",
-     "exv": "Rất vui được gặp lại bạn sau một mùa hè dài như vậy."
+     "exv": "Rất vui được gặp lại bạn sau một mùa hè dài như vậy.",
+
+     "use": "Cụm từ chỉ rất vui được gặp bạn; hay đi với good to see you again. Dùng khi chào hỏi thân mật.",
+
+     "err": "Nói good to see you again, không nói good to see you back. Đừng nhầm với nice to meet you — good to see you là chào người đã quen, nice to meet you là chào người mới quen."
     },
     {
      "w": "take care",
@@ -8726,7 +11770,11 @@ const CONTENT = {
      "vi": "giữ gìn sức khỏe nhé - câu chào tạm biệt thân mật",
      "col": "take care and drive safely",
      "ex": "Take care, and text me when you get home.",
-     "exv": "Giữ gìn sức khỏe nhé, và nhắn tin cho tôi khi bạn về đến nhà."
+     "exv": "Giữ gìn sức khỏe nhé, và nhắn tin cho tôi khi bạn về đến nhà.",
+
+     "use": "Cụm từ chỉ giữ gìn sức khỏe nhé; hay đi cuối cuộc trò chuyện. Dùng khi chào tạm biệt thân mật.",
+
+     "err": "Take care là câu chào tạm biệt thân mật, không dùng trong thư trang trọng. Nói take care and drive safely, không nói take care of yourself khi chỉ chào tạm biệt ngắn."
     },
     {
      "w": "see you around",
@@ -8734,7 +11782,11 @@ const CONTENT = {
      "vi": "hẹn gặp lại bạn quanh đây - tạm biệt người hay gặp ở khu vực quen",
      "col": "see you around the office block",
      "ex": "See you around at the weekend market.",
-     "exv": "Hẹn gặp lại bạn ở chợ cuối tuần nhé."
+     "exv": "Hẹn gặp lại bạn ở chợ cuối tuần nhé.",
+
+     "use": "Cụm từ chỉ hẹn gặp lại quanh đây; hay đi cuối cuộc trò chuyện. Dùng khi nói về giao tiếp.",
+
+     "err": "See you around là câu chào tạm biệt thân mật, không dùng trong thư trang trọng. Nói see you around, không nói see you round khi chỉ hẹn gặp lại."
     },
     {
      "w": "drop me a line",
@@ -8742,7 +11794,11 @@ const CONTENT = {
      "vi": "nhắn cho tôi vài dòng nhé - cách nói thân mật khi muốn giữ liên lạc",
      "col": "drop me a line sometime",
      "ex": "Drop me a line when you arrive in Can Tho.",
-     "exv": "Khi nào đến Cần Thơ thì nhắn cho tôi vài dòng nhé."
+     "exv": "Khi nào đến Cần Thơ thì nhắn cho tôi vài dòng nhé.",
+
+     "use": "Cụm từ chỉ nhắn cho tôi vài dòng; hay đi với drop me a line sometime. Dùng khi muốn giữ liên lạc.",
+
+     "err": "Nói drop me a line, không nói drop me a letter. Đừng nhầm với write to me — drop me a line là nhắn vài dòng thân mật, write to me là viết thư."
     },
     {
      "w": "sounds good to me",
@@ -8750,7 +11806,11 @@ const CONTENT = {
      "vi": "nghe hay đấy, tôi đồng ý - đáp lại một gợi ý",
      "col": "sounds good to me, let us do it",
      "ex": "A picnic on Sunday sounds good to me.",
-     "exv": "Một buổi dã ngoại vào chủ nhật nghe hay đấy, tôi đồng ý."
+     "exv": "Một buổi dã ngoại vào chủ nhật nghe hay đấy, tôi đồng ý.",
+
+     "use": "Cụm từ chỉ nghe hay đấy, tôi đồng ý; hay đi sau một gợi ý. Dùng khi nói về giao tiếp.",
+
+     "err": "Sounds good to me nhấn mạnh tôi đồng ý; that sounds good chỉ nhận xét chung. Nói sounds good to me, không nói sound good to me — sounds chia số ít."
     },
     {
      "w": "that would be lovely",
@@ -8758,7 +11818,11 @@ const CONTENT = {
      "vi": "thế thì tuyệt quá - nhận lời mời một cách vui vẻ",
      "col": "that would be lovely, thank you",
      "ex": "Tea at your house this evening? That would be lovely.",
-     "exv": "Uống trà ở nhà bạn tối nay à? Thế thì tuyệt quá."
+     "exv": "Uống trà ở nhà bạn tối nay à? Thế thì tuyệt quá.",
+
+     "use": "Cụm từ chỉ thế thì tuyệt quá; hay đi khi nhận lời mời. Dùng khi nói về giao tiếp.",
+
+     "err": "Nói that would be lovely, thank you, không nói that is lovely khi nhận lời mời. Đừng nhầm với that sounds lovely — that would be lovely là nhận lời, that sounds lovely là khen ý tưởng."
     },
     {
      "w": "I really appreciate it",
@@ -8766,7 +11830,11 @@ const CONTENT = {
      "vi": "tôi thật sự rất cảm ơn - cảm ơn trang trọng và chân thành",
      "col": "I really appreciate it, truly",
      "ex": "You drove me to the station, and I really appreciate it.",
-     "exv": "Bạn đã chở tôi ra ga, và tôi thật sự rất cảm ơn."
+     "exv": "Bạn đã chở tôi ra ga, và tôi thật sự rất cảm ơn.",
+
+     "use": "Cụm từ chỉ tôi thật sự rất cảm ơn; hay đi sau khi được giúp đỡ. Dùng khi nói về giao tiếp trang trọng.",
+
+     "err": "Nói I really appreciate it, không nói I really appreciate. Đừng nhầm với thank you — I really appreciate it là cảm ơn chân thành và trang trọng hơn."
     },
     {
      "w": "do not mention it",
@@ -8774,7 +11842,11 @@ const CONTENT = {
      "vi": "không có gì đâu - đáp lại lời cảm ơn một cách lịch sự",
      "col": "do not mention it, it was easy",
      "ex": "Do not mention it, the form only took me two minutes.",
-     "exv": "Không có gì đâu, tờ đơn đó tôi chỉ làm mất hai phút thôi."
+     "exv": "Không có gì đâu, tờ đơn đó tôi chỉ làm mất hai phút thôi.",
+
+     "use": "Cụm từ chỉ không có gì đâu; hay đi sau lời cảm ơn. Dùng khi nói về giao tiếp lịch sự.",
+
+     "err": "Do not mention it là câu đáp lịch sự, không dùng trong văn nói thân mật — văn nói thân mật dùng No problem. Nói do not mention it, không nói do not mention about it."
     },
     {
      "w": "excuse me for a moment",
@@ -8782,7 +11854,11 @@ const CONTENT = {
      "vi": "xin phép tôi đi một lát - nói khi cần rời đi ngắn",
      "col": "excuse me for a moment, please",
      "ex": "Excuse me for a moment, I need to take this call outside.",
-     "exv": "Xin phép tôi đi một lát, tôi cần nghe cuộc gọi này ở bên ngoài."
+     "exv": "Xin phép tôi đi một lát, tôi cần nghe cuộc gọi này ở bên ngoài.",
+
+     "use": "Cụm từ chỉ xin phép đi một lát; hay đi với excuse me for a moment, please. Dùng khi nói về giao tiếp.",
+
+     "err": "Nói excuse me for a moment, please, không nói excuse me a moment thiếu for. Đừng nhầm với sorry — excuse me là xin phép trước khi rời đi, sorry là xin lỗi sau khi làm sai."
     }
    ]
   },
@@ -8797,7 +11873,11 @@ const CONTENT = {
      "vi": "chúng ta bắt đầu thôi - mở đầu buổi họp hoặc buổi làm việc",
      "col": "let us get started with the first item",
      "ex": "Everyone is here now, so let us get started.",
-     "exv": "Mọi người đã có mặt đầy đủ, vậy chúng ta bắt đầu thôi."
+     "exv": "Mọi người đã có mặt đầy đủ, vậy chúng ta bắt đầu thôi.",
+
+     "use": "Cụm từ chỉ chúng ta bắt đầu thôi; hay đi đầu buổi họp hoặc buổi làm việc. Dùng khi nói về công việc.",
+
+     "err": "Nói let us get started, không nói let us get start — started là quá khứ phân từ. Đừng nhầm với begin — let us get started là mở đầu buổi họp, begin là bắt đầu nói chung."
     },
     {
      "w": "keep me posted",
@@ -8805,7 +11885,11 @@ const CONTENT = {
      "vi": "cứ báo lại cho tôi nhé - dặn người khác cập nhật tin tức",
      "col": "keep me posted on any changes",
      "ex": "Please keep me posted if the delivery time changes.",
-     "exv": "Bạn cứ báo lại cho tôi nếu thời gian giao hàng thay đổi nhé."
+     "exv": "Bạn cứ báo lại cho tôi nếu thời gian giao hàng thay đổi nhé.",
+
+     "use": "Cụm động từ chỉ cứ báo lại cho tôi nhé; hay đi với keep me posted on any changes. Dùng khi nói về công việc.",
+
+     "err": "Luôn có on sau keep me posted: keep me posted on any changes, không nói keep me posted about any changes. Đừng nhầm với update me — keep me posted là báo lại khi có thay đổi, update me là cập nhật thông tin."
     },
     {
      "w": "I will get back to you",
@@ -8813,7 +11897,11 @@ const CONTENT = {
      "vi": "tôi sẽ trả lời lại bạn sau - hứa phản hồi khi có thông tin",
      "col": "I will get back to you by Friday",
      "ex": "Let me check the file first, and I will get back to you by Friday.",
-     "exv": "Để tôi kiểm tra hồ sơ trước, và tôi sẽ trả lời lại bạn trước thứ Sáu."
+     "exv": "Để tôi kiểm tra hồ sơ trước, và tôi sẽ trả lời lại bạn trước thứ Sáu.",
+
+     "use": "Cụm từ chỉ tôi sẽ trả lời lại bạn sau; hay đi với I will get back to you by Friday. Dùng khi nói về công việc.",
+
+     "err": "Nói I will get back to you by Friday, không nói I will get back you by Friday — luôn có to sau back. Đừng nhầm với reply — get back to you là trả lời sau khi kiểm tra, reply là trả lời ngay."
     },
     {
      "w": "let us touch base",
@@ -8821,7 +11909,11 @@ const CONTENT = {
      "vi": "chúng ta trao đổi nhanh nhé - hẹn liên lạc lại để cập nhật",
      "col": "let us touch base next week",
      "ex": "Let us touch base next week about the training plan.",
-     "exv": "Chúng ta trao đổi nhanh vào tuần sau về kế hoạch đào tạo nhé."
+     "exv": "Chúng ta trao đổi nhanh vào tuần sau về kế hoạch đào tạo nhé.",
+
+     "use": "Cụm từ chỉ chúng ta trao đổi nhanh nhé; hay đi với let us touch base next week. Dùng khi nói về công việc.",
+
+     "err": "Let us touch base là cụm thân mật trong công việc, không dùng trong thư trang trọng. Nói let us touch base next week, không nói let us touch bases."
     },
     {
      "w": "bear with me",
@@ -8829,7 +11921,11 @@ const CONTENT = {
      "vi": "thông cảm chờ tôi một chút - nói khi cần thêm thời gian",
      "col": "bear with me for a second",
      "ex": "Bear with me while I find the right document on my laptop.",
-     "exv": "Thông cảm chờ tôi một chút trong lúc tôi tìm đúng tài liệu trên máy tính xách tay."
+     "exv": "Thông cảm chờ tôi một chút trong lúc tôi tìm đúng tài liệu trên máy tính xách tay.",
+
+     "use": "Cụm từ chỉ thông cảm chờ tôi một chút; hay đi với bear with me for a second. Dùng khi nói về công việc.",
+
+     "err": "Đừng nhầm bear với bare: bear with me là chờ tôi một chút, bare là trần trụi. Nói bear with me, không nói bear me khi chỉ xin chờ."
     },
     {
      "w": "let us wrap up",
@@ -8837,7 +11933,11 @@ const CONTENT = {
      "vi": "chúng ta kết thúc nhé - khép lại buổi họp hoặc công việc",
      "col": "let us wrap up for today",
      "ex": "It is almost five, so let us wrap up for today.",
-     "exv": "Đã gần 5 giờ rồi, vậy chúng ta kết thúc hôm nay ở đây nhé."
+     "exv": "Đã gần 5 giờ rồi, vậy chúng ta kết thúc hôm nay ở đây nhé.",
+
+     "use": "Cụm từ chỉ chúng ta kết thúc nhé; hay đi với let us wrap up for today. Dùng khi nói về công việc.",
+
+     "err": "Nói let us wrap up for today, không nói let us wrap today. Đừng nhầm với finish — wrap up là kết thúc buổi họp, finish là hoàn thành việc."
     },
     {
      "w": "in a nutshell",
@@ -8845,7 +11945,11 @@ const CONTENT = {
      "vi": "nói ngắn gọn là - mở đầu câu tóm tắt",
      "col": "in a nutshell, the plan works",
      "ex": "In a nutshell, the new plan saves us two hours a week.",
-     "exv": "Nói ngắn gọn là, kế hoạch mới giúp chúng ta tiết kiệm hai giờ mỗi tuần."
+     "exv": "Nói ngắn gọn là, kế hoạch mới giúp chúng ta tiết kiệm hai giờ mỗi tuần.",
+
+     "use": "Cụm từ chỉ nói ngắn gọn là; hay đi đầu câu tóm tắt. Dùng khi nói về công việc.",
+
+     "err": "In a nutshell đứng đầu câu tóm tắt, không đứng cuối câu. Nói in a nutshell, the plan works, không nói the plan works in a nutshell."
     },
     {
      "w": "get the ball rolling",
@@ -8853,7 +11957,11 @@ const CONTENT = {
      "vi": "bắt đầu triển khai đi - khởi động một việc đang chờ",
      "col": "get the ball rolling on the project",
      "ex": "Let us get the ball rolling and book the room for the training.",
-     "exv": "Chúng ta bắt đầu triển khai đi và đặt phòng cho buổi đào tạo."
+     "exv": "Chúng ta bắt đầu triển khai đi và đặt phòng cho buổi đào tạo.",
+
+     "use": "Cụm thành ngữ chỉ bắt đầu triển khai; hay đi với get the ball rolling on the project. Dùng khi nói về công việc.",
+
+     "err": "Get the ball rolling là thành ngữ chỉ bắt đầu triển khai, không dịch từng chữ thành lăn bóng. Nói get the ball rolling, không nói start the ball rolling."
     },
     {
      "w": "call it a day",
@@ -8861,7 +11969,11 @@ const CONTENT = {
      "vi": "nghỉ hôm nay thôi - dừng làm việc khi đã đủ muộn hoặc đã xong phần chính",
      "col": "let us call it a day",
      "ex": "We have finished the main tasks, so let us call it a day.",
-     "exv": "Chúng ta đã xong các việc chính, vậy nghỉ hôm nay thôi."
+     "exv": "Chúng ta đã xong các việc chính, vậy nghỉ hôm nay thôi.",
+
+     "use": "Cụm thành ngữ chỉ nghỉ hôm nay thôi; hay đi với let us call it a day. Dùng khi nói về công việc.",
+
+     "err": "Call it a day là thành ngữ chỉ dừng làm việc, không dịch từng chữ thành gọi một ngày. Nói let us call it a day, không nói let us finish the day."
     },
     {
      "w": "on short notice",
@@ -8869,7 +11981,11 @@ const CONTENT = {
      "vi": "báo trước rất gấp - việc được thông báo sát giờ",
      "col": "a meeting on short notice",
      "ex": "Sorry for calling this meeting on short notice.",
-     "exv": "Xin lỗi vì đã triệu tập cuộc họp này với thông báo rất gấp."
+     "exv": "Xin lỗi vì đã triệu tập cuộc họp này với thông báo rất gấp.",
+
+     "use": "Cụm từ chỉ báo trước rất gấp; hay đi với a meeting on short notice. Dùng khi nói về công việc.",
+
+     "err": "Nói a meeting on short notice, không nói a meeting in short notice. Đừng nhầm với at short notice — on short notice và at short notice cùng nghĩa, on thông dụng hơn trong tiếng Mỹ."
     },
     {
      "w": "for the time being",
@@ -8877,7 +11993,11 @@ const CONTENT = {
      "vi": "tạm thời lúc này - dùng cho sắp xếp tạm",
      "col": "for the time being, use this desk",
      "ex": "For the time being, please use the desk near the window.",
-     "exv": "Tạm thời lúc này, bạn hãy dùng bàn gần cửa sổ nhé."
+     "exv": "Tạm thời lúc này, bạn hãy dùng bàn gần cửa sổ nhé.",
+
+     "use": "Cụm từ chỉ tạm thời lúc này; hay đi với for the time being, use this desk. Dùng khi nói về công việc.",
+
+     "err": "For the time being chỉ sắp xếp tạm thời, không phải lâu dài. Nói for the time being, use this desk, không nói for the time, use this desk."
     },
     {
      "w": "in the meantime",
@@ -8885,7 +12005,11 @@ const CONTENT = {
      "vi": "trong lúc chờ đợi - việc làm xen giữa hai việc khác",
      "col": "in the meantime, please read this",
      "ex": "The room is not ready yet, so in the meantime, please read this note.",
-     "exv": "Phòng chưa sẵn sàng, vậy trong lúc chờ đợi, bạn hãy đọc ghi chú này nhé."
+     "exv": "Phòng chưa sẵn sàng, vậy trong lúc chờ đợi, bạn hãy đọc ghi chú này nhé.",
+
+     "use": "Cụm từ chỉ trong lúc chờ đợi; hay đi với in the meantime, please read this. Dùng khi nói về công việc.",
+
+     "err": "Đừng nhầm in the meantime với meanwhile: in the meantime là trong lúc chờ đợi, meanwhile là trong khi đó. Nói in the meantime, please read this, không nói in meantime thiếu the."
     },
     {
      "w": "moving on to",
@@ -8893,7 +12017,11 @@ const CONTENT = {
      "vi": "chuyển sang phần tiếp theo - dẫn dắt trong họp hoặc thuyết trình",
      "col": "moving on to the next point",
      "ex": "Moving on to the next point, let us look at the costs for June.",
-     "exv": "Chuyển sang phần tiếp theo, chúng ta hãy xem chi phí tháng Sáu."
+     "exv": "Chuyển sang phần tiếp theo, chúng ta hãy xem chi phí tháng Sáu.",
+
+     "use": "Cụm từ chỉ chuyển sang phần tiếp theo; hay đi với moving on to the next point. Dùng khi dẫn dắt trong họp.",
+
+     "err": "Nói moving on to the next point, không nói moving to the next point. Đừng nhầm với go on — moving on to là chuyển sang phần tiếp, go on là tiếp tục."
     },
     {
      "w": "to sum up",
@@ -8901,7 +12029,11 @@ const CONTENT = {
      "vi": "tóm lại là - mở đầu phần kết luận ngắn",
      "col": "to sum up, we agree on the plan",
      "ex": "To sum up, we will start the course in early October.",
-     "exv": "Tóm lại là, chúng ta sẽ bắt đầu khóa học vào đầu tháng Mười."
+     "exv": "Tóm lại là, chúng ta sẽ bắt đầu khóa học vào đầu tháng Mười.",
+
+     "use": "Cụm từ chỉ tóm lại là; hay đi đầu phần kết luận. Dùng khi nói về công việc.",
+
+     "err": "To sum up đứng đầu câu kết luận, không đứng cuối câu. Nói to sum up, we agree on the plan, không nói we agree on the plan to sum up."
     },
     {
      "w": "as soon as you can",
@@ -8909,7 +12041,11 @@ const CONTENT = {
      "vi": "càng sớm càng tốt khi bạn có thể - nhắc việc nhẹ nhàng mà vẫn rõ ràng",
      "col": "send it as soon as you can",
      "ex": "Please send me the list as soon as you can today.",
-     "exv": "Bạn gửi cho tôi danh sách càng sớm càng tốt trong hôm nay nhé."
+     "exv": "Bạn gửi cho tôi danh sách càng sớm càng tốt trong hôm nay nhé.",
+
+     "use": "Cụm từ chỉ càng sớm càng tốt khi bạn có thể; hay đi cuối câu nhắc việc. Dùng khi nói về công việc.",
+
+     "err": "Đừng nhầm as soon as you can với as soon as possible: as soon as you can là khi bạn có thể, as soon as possible là càng sớm càng tốt. Nói send it as soon as you can, không nói send it soon as you can."
     },
     {
      "w": "on the same page",
@@ -8917,7 +12053,11 @@ const CONTENT = {
      "vi": "cùng hiểu giống nhau - mọi người thống nhất cách hiểu",
      "col": "make sure we are on the same page",
      "ex": "Before we start, let us make sure we are on the same page about the goal.",
-     "exv": "Trước khi bắt đầu, chúng ta hãy chắc chắn mọi người cùng hiểu giống nhau về mục tiêu."
+     "exv": "Trước khi bắt đầu, chúng ta hãy chắc chắn mọi người cùng hiểu giống nhau về mục tiêu.",
+
+     "use": "Cụm thành ngữ chỉ cùng hiểu giống nhau; hay đi với make sure we are on the same page. Dùng khi nói về công việc.",
+
+     "err": "On the same page là thành ngữ chỉ cùng hiểu giống nhau, không dịch từng chữ thành cùng một trang. Nói make sure we are on the same page, không nói make sure we are in the same page."
     },
     {
      "w": "take it from there",
@@ -8925,7 +12065,11 @@ const CONTENT = {
      "vi": "từ đó làm tiếp - bắt đầu ở một điểm rồi tính tiếp",
      "col": "start small and take it from there",
      "ex": "Let us test the plan with one class and take it from there.",
-     "exv": "Chúng ta hãy thử kế hoạch với một lớp và từ đó làm tiếp."
+     "exv": "Chúng ta hãy thử kế hoạch với một lớp và từ đó làm tiếp.",
+
+     "use": "Cụm từ chỉ từ đó làm tiếp; hay đi với start small and take it from there. Dùng khi nói về công việc.",
+
+     "err": "Take it from there là cụm chỉ làm tiếp từ một điểm, không dịch từng chữ thành lấy nó từ đó. Nói start small and take it from there, không nói start small and take it from here khi chỉ làm tiếp từ điểm đã chọn."
     },
     {
      "w": "run it by me",
@@ -8933,7 +12077,11 @@ const CONTENT = {
      "vi": "cho tôi xem qua trước - dặn ai đó trình ý tưởng để mình góp ý",
      "col": "run it by me before Friday",
      "ex": "Please write the draft and run it by me before Friday.",
-     "exv": "Bạn hãy viết bản nháp và cho tôi xem qua trước thứ Sáu nhé."
+     "exv": "Bạn hãy viết bản nháp và cho tôi xem qua trước thứ Sáu nhé.",
+
+     "use": "Cụm từ chỉ cho tôi xem qua trước; hay đi với run it by me before Friday. Dùng khi nói về công việc.",
+
+     "err": "Nói run it by me before Friday, không nói run it to me before Friday. Đừng nhầm với show me — run it by me là trình ý tưởng để góp ý, show me là cho xem."
     },
     {
      "w": "sooner rather than later",
@@ -8941,7 +12089,11 @@ const CONTENT = {
      "vi": "càng sớm càng tốt, đừng để muộn - nhấn mạnh nên làm sớm",
      "col": "better sooner rather than later",
      "ex": "We should book the hall sooner rather than later.",
-     "exv": "Chúng ta nên đặt hội trường càng sớm càng tốt, đừng để muộn."
+     "exv": "Chúng ta nên đặt hội trường càng sớm càng tốt, đừng để muộn.",
+
+     "use": "Cụm từ chỉ càng sớm càng tốt; hay đi với better sooner rather than later. Dùng khi nói về công việc.",
+
+     "err": "Nói sooner rather than later, không nói sooner than later thiếu rather. Đừng nhầm với as soon as possible — sooner rather than later nhấn mạnh đừng để muộn."
     },
     {
      "w": "back on track",
@@ -8949,7 +12101,11 @@ const CONTENT = {
      "vi": "quay lại đúng tiến độ - trở lại nhịp làm việc sau trục trặc",
      "col": "get the work back on track",
      "ex": "After the rain delay, the team worked hard to get back on track.",
-     "exv": "Sau đợt chậm vì mưa, cả nhóm đã làm việc chăm chỉ để quay lại đúng tiến độ."
+     "exv": "Sau đợt chậm vì mưa, cả nhóm đã làm việc chăm chỉ để quay lại đúng tiến độ.",
+
+     "use": "Cụm từ chỉ quay lại đúng tiến độ; hay đi với get the work back on track. Dùng khi nói về công việc.",
+
+     "err": "Nói get the work back on track, không nói get the work on track khi chỉ quay lại tiến độ sau trục trặc. Đừng nhầm với on time — back on track là đúng tiến độ, on time là đúng giờ."
     }
    ]
   },
@@ -8964,7 +12120,11 @@ const CONTENT = {
      "vi": "chủ nhà, người cho thuê nhà",
      "col": "a friendly landlord",
      "ex": "Our landlord lives in Hanoi and visits the flat once a month.",
-     "exv": "Chủ nhà của chúng tôi sống ở Hà Nội và ghé thăm căn hộ mỗi tháng một lần."
+     "exv": "Chủ nhà của chúng tôi sống ở Hà Nội và ghé thăm căn hộ mỗi tháng một lần.",
+
+     "use": "Danh từ chỉ chủ nhà; hay đi với a friendly landlord. Dùng khi nói về thuê nhà.",
+
+     "err": "Đừng nhầm landlord với tenant: landlord là chủ nhà cho thuê, tenant là người thuê nhà. Nói a friendly landlord, không nói a friendly owner khi chỉ chủ nhà cho thuê."
     },
     {
      "w": "tenant",
@@ -8972,7 +12132,11 @@ const CONTENT = {
      "vi": "người thuê nhà",
      "col": "the previous tenant",
      "ex": "The previous tenant left the flat very clean.",
-     "exv": "Người thuê nhà trước đã để lại căn hộ rất sạch sẽ."
+     "exv": "Người thuê nhà trước đã để lại căn hộ rất sạch sẽ.",
+
+     "use": "Danh từ chỉ người thuê nhà; hay đi với the previous tenant. Dùng khi nói về thuê nhà.",
+
+     "err": "Đừng nhầm tenant với landlord: tenant là người thuê nhà, landlord là chủ nhà. Nói the previous tenant, không nói the previous renter khi chỉ người thuê trước."
     },
     {
      "w": "house rules",
@@ -8980,7 +12144,11 @@ const CONTENT = {
      "vi": "nội quy của nhà cho thuê mà người thuê phải theo",
      "col": "follow the house rules",
      "ex": "The landlord explained the house rules about guests and noise.",
-     "exv": "Chủ nhà giải thích nội quy về khách đến chơi và tiếng ồn."
+     "exv": "Chủ nhà giải thích nội quy về khách đến chơi và tiếng ồn.",
+
+     "use": "Cụm danh từ chỉ nội quy nhà cho thuê; hay đi với follow the house rules. Dùng khi nói về thuê nhà.",
+
+     "err": "Viết hai từ riêng house rules, không viết houserules liền. Nói follow the house rules, không nói follow house rules thiếu the."
     },
     {
      "w": "lease",
@@ -8988,7 +12156,11 @@ const CONTENT = {
      "vi": "hợp đồng thuê nhà",
      "col": "sign a one-year lease",
      "ex": "They signed a one-year lease for a small house near the school.",
-     "exv": "Họ đã ký hợp đồng thuê nhà một năm cho một ngôi nhà nhỏ gần trường."
+     "exv": "Họ đã ký hợp đồng thuê nhà một năm cho một ngôi nhà nhỏ gần trường.",
+
+     "use": "Danh từ chỉ hợp đồng thuê nhà; hay đi với sign a one-year lease. Dùng khi nói về thuê nhà.",
+
+     "err": "Đừng nhầm lease với rent: lease là hợp đồng thuê dài hạn, rent là tiền thuê hoặc động từ thuê. Nói sign a one-year lease, không nói sign a one-year rent."
     },
     {
      "w": "furnished",
@@ -8996,7 +12168,11 @@ const CONTENT = {
      "vi": "có sẵn đồ đạc trong nhà",
      "col": "a fully furnished flat",
      "ex": "The flat is fully furnished, so we only brought our clothes.",
-     "exv": "Căn hộ có sẵn đầy đủ đồ đạc, nên chúng tôi chỉ mang theo quần áo."
+     "exv": "Căn hộ có sẵn đầy đủ đồ đạc, nên chúng tôi chỉ mang theo quần áo.",
+
+     "use": "Tính từ chỉ có sẵn đồ đạc; hay đi với a fully furnished flat. Dùng khi nói về thuê nhà.",
+
+     "err": "Đừng nhầm furnished với furniture: furnished là tính từ chỉ có sẵn đồ đạc, furniture là danh từ chỉ đồ đạc. Nói a fully furnished flat, không nói a fully furniture flat."
     },
     {
      "w": "utilities",
@@ -9004,7 +12180,11 @@ const CONTENT = {
      "vi": "các dịch vụ thiết yếu trong nhà như điện, nước, mạng",
      "col": "utilities are not included",
      "ex": "Utilities are not included in the monthly price.",
-     "exv": "Các dịch vụ điện, nước và mạng không nằm trong giá thuê hằng tháng."
+     "exv": "Các dịch vụ điện, nước và mạng không nằm trong giá thuê hằng tháng.",
+
+     "use": "Danh từ số nhiều chỉ các dịch vụ thiết yếu; hay đi với utilities are not included. Dùng khi nói về thuê nhà.",
+
+     "err": "Utilities luôn dùng số nhiều, không có dạng số ít utility trong nghĩa dịch vụ. Nói utilities are not included, không nói utility is not included."
     },
     {
      "w": "viewing",
@@ -9012,7 +12192,11 @@ const CONTENT = {
      "vi": "buổi đi xem nhà trước khi thuê",
      "col": "book a viewing this Saturday",
      "ex": "We booked a viewing this Saturday to see the flat in person.",
-     "exv": "Chúng tôi đã đặt một buổi xem nhà vào thứ Bảy này để xem căn hộ trực tiếp."
+     "exv": "Chúng tôi đã đặt một buổi xem nhà vào thứ Bảy này để xem căn hộ trực tiếp.",
+
+     "use": "Danh từ chỉ buổi đi xem nhà; hay đi với book a viewing. Dùng khi nói về thuê nhà.",
+
+     "err": "Nói book a viewing, không nói book a view. Đừng nhầm với visit — viewing là buổi đi xem nhà trước khi thuê, visit là thăm nói chung."
     },
     {
      "w": "flatmate",
@@ -9029,7 +12213,11 @@ const CONTENT = {
      "vi": "căn hộ studio, phòng ở và bếp chung một không gian",
      "col": "rent a small studio flat",
      "ex": "He rents a small studio flat near his university in Thu Duc.",
-     "exv": "Anh ấy thuê một căn hộ studio nhỏ gần trường đại học của mình ở Thủ Đức."
+     "exv": "Anh ấy thuê một căn hộ studio nhỏ gần trường đại học của mình ở Thủ Đức.",
+
+     "use": "Cụm danh từ chỉ căn hộ studio; hay đi với rent a small studio flat. Dùng khi nói về thuê nhà, từ Anh-Anh.",
+
+     "err": "Studio flat là từ Anh-Anh; tiếng Mỹ nói studio apartment — track này dùng studio flat. Nói rent a small studio flat, không nói rent a studio room."
     },
     {
      "w": "balcony",
@@ -9037,7 +12225,11 @@ const CONTENT = {
      "vi": "ban công",
      "col": "a balcony with plants",
      "ex": "Our new flat has a balcony where we grow small tomato plants.",
-     "exv": "Căn hộ mới của chúng tôi có ban công, nơi chúng tôi trồng những cây cà chua nhỏ."
+     "exv": "Căn hộ mới của chúng tôi có ban công, nơi chúng tôi trồng những cây cà chua nhỏ.",
+
+     "use": "Danh từ chỉ ban công; hay đi với a balcony with plants. Dùng khi nói về thuê nhà.",
+
+     "err": "Đừng nhầm balcony với terrace: balcony là ban công nhỏ gắn ngoài nhà, terrace là sân thượng rộng. Nói a balcony with plants, không nói a terrace with plants khi chỉ ban công."
     },
     {
      "w": "move in",
@@ -9045,7 +12237,11 @@ const CONTENT = {
      "vi": "dọn vào nhà mới ở",
      "col": "move in next Monday",
      "ex": "We will move in next Monday after the cleaning team finishes.",
-     "exv": "Chúng tôi sẽ dọn vào ở thứ Hai tới sau khi đội vệ sinh làm xong."
+     "exv": "Chúng tôi sẽ dọn vào ở thứ Hai tới sau khi đội vệ sinh làm xong.",
+
+     "use": "Cụm động từ chỉ dọn vào nhà mới ở; hay đi với move in next Monday. Dùng khi nói về thuê nhà.",
+
+     "err": "Nói move in next Monday, không nói move into next Monday. Đừng nhầm với move out — move in là dọn vào, move out là dọn ra."
     },
     {
      "w": "move out",
@@ -9053,7 +12249,11 @@ const CONTENT = {
      "vi": "dọn ra khỏi nhà thuê",
      "col": "move out at the end of June",
      "ex": "The family will move out at the end of June.",
-     "exv": "Gia đình đó sẽ dọn ra khỏi nhà vào cuối tháng Sáu."
+     "exv": "Gia đình đó sẽ dọn ra khỏi nhà vào cuối tháng Sáu.",
+
+     "use": "Cụm động từ chỉ dọn ra khỏi nhà thuê; hay đi với move out at the end of June. Dùng khi nói về thuê nhà.",
+
+     "err": "Nói move out at the end of June, không nói move out in the end of June. Đừng nhầm với move in — move out là dọn ra, move in là dọn vào."
     },
     {
      "w": "notice period",
@@ -9061,7 +12261,11 @@ const CONTENT = {
      "vi": "thời gian báo trước khi dọn đi theo hợp đồng",
      "col": "a notice period of 30 days",
      "ex": "The lease has a notice period of 30 days before you move out.",
-     "exv": "Hợp đồng thuê có thời gian báo trước là 30 ngày trước khi bạn dọn đi."
+     "exv": "Hợp đồng thuê có thời gian báo trước là 30 ngày trước khi bạn dọn đi.",
+
+     "use": "Cụm danh từ chỉ thời gian báo trước khi dọn đi; hay đi với a notice period of 30 days. Dùng khi nói về thuê nhà.",
+
+     "err": "Viết hai từ riêng notice period, không viết noticeperiod liền. Nói a notice period of 30 days, không nói a 30 days notice period."
     },
     {
      "w": "key handover",
@@ -9069,7 +12273,11 @@ const CONTENT = {
      "vi": "việc bàn giao chìa khóa nhà",
      "col": "key handover at the front door",
      "ex": "The key handover will happen at the front door at 9 in the morning.",
-     "exv": "Việc bàn giao chìa khóa sẽ diễn ra ở cửa chính lúc 9 giờ sáng."
+     "exv": "Việc bàn giao chìa khóa sẽ diễn ra ở cửa chính lúc 9 giờ sáng.",
+
+     "use": "Cụm danh từ chỉ việc bàn giao chìa khóa nhà; hay đi với key handover at the front door. Dùng khi nói về thuê nhà.",
+
+     "err": "Viết hai từ riêng key handover, không viết keyhandover liền. Nói the key handover will happen, không nói the key handover will be happen — happen không dùng bị động."
     },
     {
      "w": "ground floor",
@@ -9077,7 +12285,11 @@ const CONTENT = {
      "vi": "tầng trệt, tầng dưới cùng của tòa nhà",
      "col": "a flat on the ground floor",
      "ex": "My grandmother prefers a flat on the ground floor because of the stairs.",
-     "exv": "Bà tôi thích một căn hộ ở tầng trệt vì ngại leo cầu thang."
+     "exv": "Bà tôi thích một căn hộ ở tầng trệt vì ngại leo cầu thang.",
+
+     "use": "Cụm danh từ chỉ tầng trệt trong tiếng Anh-Anh; hay đi với a flat on the ground floor. Dùng khi nói về nhà ở.",
+
+     "err": "Trong tiếng Anh-Anh, tầng trệt là ground floor, tầng 1 là first floor — tiếng Mỹ gọi tầng trệt là first floor. Nói a flat on the ground floor, không nói a flat in the ground floor."
     },
     {
      "w": "shared bathroom",
@@ -9085,7 +12297,11 @@ const CONTENT = {
      "vi": "phòng tắm dùng chung với người khác",
      "col": "share a bathroom",
      "ex": "In this house, four students share a bathroom upstairs.",
-     "exv": "Trong ngôi nhà này, bốn sinh viên dùng chung một phòng tắm ở tầng trên."
+     "exv": "Trong ngôi nhà này, bốn sinh viên dùng chung một phòng tắm ở tầng trên.",
+
+     "use": "Cụm danh từ chỉ phòng tắm dùng chung; hay đi với share a bathroom. Dùng khi nói về nhà ở.",
+
+     "err": "Nói share a bathroom, không nói share bathroom thiếu a. Đừng nhầm với private bathroom — shared bathroom là dùng chung, private bathroom là riêng."
     },
     {
      "w": "parking space",
@@ -9093,7 +12309,11 @@ const CONTENT = {
      "vi": "chỗ để xe",
      "col": "a parking space for motorbikes",
      "ex": "The building has a parking space for motorbikes near the gate.",
-     "exv": "Tòa nhà có một chỗ để xe máy gần cổng."
+     "exv": "Tòa nhà có một chỗ để xe máy gần cổng.",
+
+     "use": "Cụm danh từ chỉ chỗ để xe; hay đi với a parking space for motorbikes. Dùng khi nói về nhà ở.",
+
+     "err": "Viết hai từ riêng parking space, không viết parkingspace liền. Nói a parking space for motorbikes, không nói a parking spaces số nhiều."
     },
     {
      "w": "tenancy",
@@ -9101,7 +12321,11 @@ const CONTENT = {
      "vi": "thời gian thuê nhà theo hợp đồng",
      "col": "during the tenancy",
      "ex": "During the tenancy, tenants must keep the flat clean and tidy.",
-     "exv": "Trong thời gian thuê nhà, người thuê phải giữ căn hộ sạch sẽ và gọn gàng."
+     "exv": "Trong thời gian thuê nhà, người thuê phải giữ căn hộ sạch sẽ và gọn gàng.",
+
+     "use": "Danh từ chỉ thời gian thuê nhà theo hợp đồng; hay đi với during the tenancy. Dùng khi nói về thuê nhà.",
+
+     "err": "Đừng nhầm tenancy với tenant: tenancy là thời gian thuê, tenant là người thuê. Nói during the tenancy, không nói during the tenant."
     },
     {
      "w": "vacant",
@@ -9109,7 +12333,11 @@ const CONTENT = {
      "vi": "trống, chưa có người ở hoặc thuê",
      "col": "a vacant room near the market",
      "ex": "There is a vacant room near the market, and it is ready this week.",
-     "exv": "Có một phòng trống gần chợ, và phòng sẵn sàng trong tuần này."
+     "exv": "Có một phòng trống gần chợ, và phòng sẵn sàng trong tuần này.",
+
+     "use": "Tính từ chỉ trống, chưa có người ở; hay đi với a vacant room. Dùng khi nói về thuê nhà.",
+
+     "err": "Đừng nhầm vacant với empty: vacant là trống, chưa có người thuê; empty là trống rỗng nói chung. Nói a vacant room, không nói an empty room khi chỉ phòng chưa có người thuê."
     },
     {
      "w": "inclusive",
@@ -9117,7 +12345,11 @@ const CONTENT = {
      "vi": "đã bao gồm mọi chi phí trong giá",
      "col": "rent inclusive of water and internet",
      "ex": "The price is inclusive of water and internet, so there are no extra bills.",
-     "exv": "Giá đã bao gồm nước và mạng, nên không có hóa đơn phát sinh thêm."
+     "exv": "Giá đã bao gồm nước và mạng, nên không có hóa đơn phát sinh thêm.",
+
+     "use": "Tính từ chỉ đã bao gồm mọi chi phí; hay đi với rent inclusive of water and internet. Dùng khi nói về thuê nhà.",
+
+     "err": "Luôn có of sau inclusive: inclusive of water and internet, không nói inclusive water and internet. Đừng nhầm với include — include là động từ, inclusive là tính từ."
     }
    ]
   },
@@ -9132,7 +12364,11 @@ const CONTENT = {
      "vi": "cuộc gọi nhỡ",
      "col": "a missed call from Mum",
      "ex": "I saw a missed call from my mum and phoned her straight away.",
-     "exv": "Tôi thấy một cuộc gọi nhỡ của mẹ và gọi lại cho mẹ ngay lập tức."
+     "exv": "Tôi thấy một cuộc gọi nhỡ của mẹ và gọi lại cho mẹ ngay lập tức.",
+
+     "use": "Cụm danh từ chỉ cuộc gọi nhỡ; hay đi với a missed call from Mum. Dùng khi nói về điện thoại.",
+
+     "err": "Viết hai từ riêng missed call, không viết missedcall liền. Nói a missed call from Mum, không nói a miss call — missed là quá khứ phân từ."
     },
     {
      "w": "call back",
@@ -9140,7 +12376,11 @@ const CONTENT = {
      "vi": "gọi lại cho ai đó",
      "col": "call back in ten minutes",
      "ex": "I am in class now, so I will call back in ten minutes.",
-     "exv": "Tôi đang trong lớp, nên tôi sẽ gọi lại sau mười phút."
+     "exv": "Tôi đang trong lớp, nên tôi sẽ gọi lại sau mười phút.",
+
+     "use": "Cụm động từ chỉ gọi lại; hay đi với call back in ten minutes. Dùng khi nói về điện thoại.",
+
+     "err": "Viết hai từ riêng call back khi làm động từ; callback viết liền khi làm danh từ. Nói I will call back in ten minutes, không nói I will call in ten minutes."
     },
     {
      "w": "voicemail",
@@ -9148,7 +12388,11 @@ const CONTENT = {
      "vi": "tin nhắn thoại trong hộp thư thoại",
      "col": "leave a voicemail",
      "ex": "If I do not answer, please leave a voicemail.",
-     "exv": "Nếu tôi không nghe máy, bạn hãy để lại tin nhắn thoại nhé."
+     "exv": "Nếu tôi không nghe máy, bạn hãy để lại tin nhắn thoại nhé.",
+
+     "use": "Danh từ chỉ tin nhắn thoại; hay đi với leave a voicemail. Dùng khi nói về điện thoại.",
+
+     "err": "Viết liền voicemail (một từ), không viết voice mail hai từ. Nói leave a voicemail, không nói leave voicemail thiếu a."
     },
     {
      "w": "hang up",
@@ -9156,7 +12400,11 @@ const CONTENT = {
      "vi": "cúp máy, kết thúc cuộc gọi",
      "col": "hang up by mistake",
      "ex": "Sorry, I pressed the wrong button and hung up by mistake.",
-     "exv": "Xin lỗi, tôi bấm nhầm nút và cúp máy do nhầm lẫn."
+     "exv": "Xin lỗi, tôi bấm nhầm nút và cúp máy do nhầm lẫn.",
+
+     "use": "Cụm động từ chỉ cúp máy; hay đi với hang up by mistake. Dùng khi nói về điện thoại.",
+
+     "err": "Quá khứ là hung up, không phải hanged up. Nói hang up by mistake, không nói hung up by mistake ở thì hiện tại — hung up là quá khứ."
     },
     {
      "w": "pick up",
@@ -9164,7 +12412,11 @@ const CONTENT = {
      "vi": "nhấc máy nghe điện thoại",
      "col": "pick up the phone quickly",
      "ex": "She picked up the phone quickly because she was waiting for the call.",
-     "exv": "Cô ấy nhấc máy rất nhanh vì cô ấy đang chờ cuộc gọi đó."
+     "exv": "Cô ấy nhấc máy rất nhanh vì cô ấy đang chờ cuộc gọi đó.",
+
+     "use": "Cụm động từ chỉ nhấc máy nghe điện thoại; hay đi với pick up the phone quickly. Dùng khi nói về điện thoại.",
+
+     "err": "Nói pick up the phone, không nói pick the phone. Đừng nhầm với hang up — pick up là nhấc máy nghe, hang up là cúp máy."
     },
     {
      "w": "hold on",
@@ -9172,7 +12424,11 @@ const CONTENT = {
      "vi": "chờ một chút khi đang gọi điện",
      "col": "hold on a minute",
      "ex": "Hold on a minute, I will write down that address for you.",
-     "exv": "Chờ một chút, tôi sẽ ghi lại địa chỉ đó cho bạn."
+     "exv": "Chờ một chút, tôi sẽ ghi lại địa chỉ đó cho bạn.",
+
+     "use": "Cụm động từ chỉ chờ một chút khi đang gọi điện; hay đi với hold on a minute. Dùng khi nói về điện thoại.",
+
+     "err": "Nói hold on a minute, không nói hold on minute thiếu a. Đừng nhầm với wait — hold on là chờ máy, wait là chờ nói chung."
     },
     {
      "w": "leave a message",
@@ -9180,7 +12436,11 @@ const CONTENT = {
      "vi": "để lại lời nhắn khi người kia không nghe máy",
      "col": "leave a message after the beep",
      "ex": "Please leave a message after the beep, and I will reply tonight.",
-     "exv": "Bạn hãy để lại lời nhắn sau tiếng bíp, và tôi sẽ trả lời tối nay."
+     "exv": "Bạn hãy để lại lời nhắn sau tiếng bíp, và tôi sẽ trả lời tối nay.",
+
+     "use": "Cụm động từ chỉ để lại lời nhắn; hay đi với leave a message after the beep. Dùng khi nói về điện thoại.",
+
+     "err": "Nói leave a message after the beep, không nói leave message after the beep thiếu a. Đừng nhầm với send a message — leave a message là để lại lời nhắn khi không nghe máy."
     },
     {
      "w": "group chat",
@@ -9188,7 +12448,11 @@ const CONTENT = {
      "vi": "nhóm chat nhiều người",
      "col": "a family group chat",
      "ex": "Our family group chat is full of photos of the new baby.",
-     "exv": "Nhóm chat gia đình của chúng tôi đầy ảnh của em bé mới sinh."
+     "exv": "Nhóm chat gia đình của chúng tôi đầy ảnh của em bé mới sinh.",
+
+     "use": "Cụm danh từ chỉ nhóm chat nhiều người; hay đi với a family group chat. Dùng khi nói về điện thoại.",
+
+     "err": "Viết hai từ riêng group chat, không viết groupchat liền. Nói a family group chat, không nói a family group chats số nhiều."
     },
     {
      "w": "voice note",
@@ -9196,7 +12460,11 @@ const CONTENT = {
      "vi": "tin nhắn ghi âm ngắn trong ứng dụng chat",
      "col": "send a voice note",
      "ex": "He sent a voice note because typing on the bus was hard.",
-     "exv": "Anh ấy gửi tin nhắn ghi âm vì gõ chữ trên xe buýt rất khó."
+     "exv": "Anh ấy gửi tin nhắn ghi âm vì gõ chữ trên xe buýt rất khó.",
+
+     "use": "Cụm danh từ chỉ tin nhắn ghi âm ngắn; hay đi với send a voice note. Dùng khi nói về điện thoại.",
+
+     "err": "Viết hai từ riêng voice note, không viết voicenote liền. Nói send a voice note, không nói send voice note thiếu a."
     },
     {
      "w": "speakerphone",
@@ -9204,7 +12472,11 @@ const CONTENT = {
      "vi": "loa ngoài của điện thoại",
      "col": "put the call on speakerphone",
      "ex": "Put the call on speakerphone so we can all hear Grandpa.",
-     "exv": "Bật loa ngoài đi để tất cả chúng ta đều nghe được tiếng ông."
+     "exv": "Bật loa ngoài đi để tất cả chúng ta đều nghe được tiếng ông.",
+
+     "use": "Danh từ chỉ loa ngoài của điện thoại; hay đi với put the call on speakerphone. Dùng khi nói về điện thoại.",
+
+     "err": "Viết liền speakerphone (một từ), không viết speaker phone hai từ. Nói put the call on speakerphone, không nói put the call in speakerphone."
     },
     {
      "w": "dial",
@@ -9212,7 +12484,11 @@ const CONTENT = {
      "vi": "bấm số để gọi điện",
      "col": "dial the wrong number",
      "ex": "I dialled the wrong number and said sorry to a stranger.",
-     "exv": "Tôi bấm nhầm số và đã xin lỗi một người lạ."
+     "exv": "Tôi bấm nhầm số và đã xin lỗi một người lạ.",
+
+     "use": "Động từ chỉ bấm số để gọi điện; hay đi với dial the wrong number. Dùng khi nói về điện thoại.",
+
+     "err": "Quá khứ trong tiếng Anh-Anh là dialled, nhân đôi l — dạng Mỹ là dialed với một l. Nói dial the wrong number, không nói dial wrong number thiếu the."
     },
     {
      "w": "top up",
@@ -9220,7 +12496,11 @@ const CONTENT = {
      "vi": "nạp thêm tiền vào tài khoản điện thoại",
      "col": "top up my phone credit",
      "ex": "I need to top up my phone credit before the trip to Sa Pa.",
-     "exv": "Tôi cần nạp thêm tiền điện thoại trước chuyến đi Sa Pa."
+     "exv": "Tôi cần nạp thêm tiền điện thoại trước chuyến đi Sa Pa.",
+
+     "use": "Cụm động từ chỉ nạp thêm tiền vào tài khoản điện thoại; hay đi với top up my phone credit. Dùng khi nói về điện thoại.",
+
+     "err": "Viết hai từ riêng top up khi làm động từ; top-up có gạch nối khi làm danh từ. Nói top up my phone credit, không nói top my phone credit."
     },
     {
      "w": "mute",
@@ -9228,7 +12508,11 @@ const CONTENT = {
      "vi": "tắt tiếng, tắt mic",
      "col": "mute your microphone",
      "ex": "Please mute your microphone during the online lesson.",
-     "exv": "Bạn hãy tắt mic trong buổi học trực tuyến nhé."
+     "exv": "Bạn hãy tắt mic trong buổi học trực tuyến nhé.",
+
+     "use": "Động từ chỉ tắt tiếng, tắt mic; hay đi với mute your microphone. Dùng khi nói về học trực tuyến.",
+
+     "err": "Đừng nhầm mute với silent: mute là tắt tiếng mic, silent là im lặng nói chung. Nói mute your microphone, không nói close your microphone."
     },
     {
      "w": "low battery",
@@ -9236,7 +12520,11 @@ const CONTENT = {
      "vi": "pin yếu sắp hết",
      "col": "my phone battery is low",
      "ex": "My phone battery is low, so let us talk quickly.",
-     "exv": "Pin điện thoại của tôi yếu rồi, nên chúng ta nói nhanh nhé."
+     "exv": "Pin điện thoại của tôi yếu rồi, nên chúng ta nói nhanh nhé.",
+
+     "use": "Cụm danh từ chỉ pin yếu; hay đi với my phone battery is low. Dùng khi nói về điện thoại.",
+
+     "err": "Nói my phone battery is low, không nói my phone is low battery. Đừng nhầm với dead battery — low battery là pin yếu, dead battery là hết pin."
     },
     {
      "w": "poor signal",
@@ -9244,7 +12532,11 @@ const CONTENT = {
      "vi": "sóng yếu, tín hiệu kém",
      "col": "poor signal in the hills",
      "ex": "There is poor signal in the hills near Da Lat, so calls often stop.",
-     "exv": "Ở vùng đồi gần Đà Lạt sóng yếu, nên các cuộc gọi thường bị ngắt."
+     "exv": "Ở vùng đồi gần Đà Lạt sóng yếu, nên các cuộc gọi thường bị ngắt.",
+
+     "use": "Cụm danh từ chỉ sóng yếu; hay đi với poor signal in the hills. Dùng khi nói về điện thoại.",
+
+     "err": "Nói poor signal, không nói poor signals số nhiều khi chỉ sóng yếu nói chung. Đừng nhầm với no signal — poor signal là sóng yếu, no signal là không có sóng."
     },
     {
      "w": "text back",
@@ -9252,7 +12544,11 @@ const CONTENT = {
      "vi": "nhắn tin trả lời lại",
      "col": "text back when you are free",
      "ex": "Please text back when you are free this evening.",
-     "exv": "Bạn hãy nhắn tin trả lời khi bạn rảnh tối nay nhé."
+     "exv": "Bạn hãy nhắn tin trả lời khi bạn rảnh tối nay nhé.",
+
+     "use": "Cụm động từ chỉ nhắn tin trả lời lại; hay đi với text back when you are free. Dùng khi nói về điện thoại.",
+
+     "err": "Viết hai từ riêng text back, không viết textback liền. Nói text back when you are free, không nói text back me when you are free — tân ngữ đứng sau cụm động từ."
     },
     {
      "w": "ringtone",
@@ -9260,7 +12556,11 @@ const CONTENT = {
      "vi": "nhạc chuông điện thoại",
      "col": "a loud ringtone",
      "ex": "His ringtone is so loud that the whole class can hear it.",
-     "exv": "Nhạc chuông của anh ấy to đến mức cả lớp đều nghe thấy."
+     "exv": "Nhạc chuông của anh ấy to đến mức cả lớp đều nghe thấy.",
+
+     "use": "Danh từ chỉ nhạc chuông điện thoại; hay đi với a loud ringtone. Dùng khi nói về điện thoại.",
+
+     "err": "Viết liền ringtone (một từ), không viết ring tone hai từ. Nói a loud ringtone, không nói a loud ring tone."
     },
     {
      "w": "contact list",
@@ -9268,7 +12568,11 @@ const CONTENT = {
      "vi": "danh sách liên lạc trong điện thoại",
      "col": "save a number in my contact list",
      "ex": "I saved the new number in my contact list last night.",
-     "exv": "Tôi đã lưu số mới vào danh sách liên lạc tối qua."
+     "exv": "Tôi đã lưu số mới vào danh sách liên lạc tối qua.",
+
+     "use": "Cụm danh từ chỉ danh sách liên lạc; hay đi với save a number in my contact list. Dùng khi nói về điện thoại.",
+
+     "err": "Viết hai từ riêng contact list, không viết contactlist liền. Nói save a number in my contact list, không nói save a number on my contact list."
     },
     {
      "w": "forward a message",
@@ -9276,7 +12580,11 @@ const CONTENT = {
      "vi": "chuyển tiếp một tin nhắn cho người khác",
      "col": "forward a message to the group",
      "ex": "Can you forward a message to the group about the new time?",
-     "exv": "Bạn có thể chuyển tiếp tin nhắn cho nhóm về giờ mới không?"
+     "exv": "Bạn có thể chuyển tiếp tin nhắn cho nhóm về giờ mới không?",
+
+     "use": "Cụm động từ chỉ chuyển tiếp tin nhắn; hay đi với forward a message to the group. Dùng khi nói về điện thoại.",
+
+     "err": "Nói forward a message to the group, không nói forward a message for the group. Đừng nhầm với send — forward là chuyển tiếp tin đã nhận, send là gửi tin mới."
     },
     {
      "w": "delete a message",
@@ -9284,7 +12592,11 @@ const CONTENT = {
      "vi": "xóa một tin nhắn",
      "col": "delete a message by mistake",
      "ex": "She deleted a message by mistake and asked me to send it again.",
-     "exv": "Cô ấy xóa nhầm một tin nhắn và nhờ tôi gửi lại."
+     "exv": "Cô ấy xóa nhầm một tin nhắn và nhờ tôi gửi lại.",
+
+     "use": "Cụm động từ chỉ xóa một tin nhắn; hay đi với delete a message by mistake. Dùng khi nói về điện thoại.",
+
+     "err": "Nói delete a message by mistake, không nói delete a message by mistakes số nhiều. Đừng nhầm với remove — delete là xóa hẳn, remove là gỡ ra."
     }
    ]
   },
@@ -9299,7 +12611,11 @@ const CONTENT = {
      "vi": "việc ngủ nướng, dậy muộn vào buổi sáng",
      "col": "have a long lie-in",
      "ex": "On Sundays, I love having a long lie-in until nine o'clock.",
-     "exv": "Vào chủ nhật, tôi thích ngủ nướng đến tận chín giờ sáng."
+     "exv": "Vào chủ nhật, tôi thích ngủ nướng đến tận chín giờ sáng.",
+
+     "use": "Danh từ chỉ việc ngủ nướng; hay đi với have a long lie-in. Dùng khi nói về đời sống, từ Anh-Anh.",
+
+     "err": "Lie-in là từ Anh-Anh chỉ ngủ nướng; tiếng Mỹ nói sleep in — track này dùng lie-in. Viết có gạch nối lie-in. Nói have a long lie-in, không nói have a long lie in thiếu gạch nối."
     },
     {
      "w": "brunch",
@@ -9307,7 +12623,11 @@ const CONTENT = {
      "vi": "bữa ăn gộp sáng và trưa, thường vào cuối tuần",
      "col": "have brunch with friends",
      "ex": "We had brunch with friends at a small cafe in Thao Dien.",
-     "exv": "Chúng tôi ăn bữa gộp sáng trưa với bạn bè ở một quán cà phê nhỏ ở Thảo Điền."
+     "exv": "Chúng tôi ăn bữa gộp sáng trưa với bạn bè ở một quán cà phê nhỏ ở Thảo Điền.",
+
+     "use": "Danh từ chỉ bữa ăn gộp sáng và trưa; hay đi với have brunch with friends. Dùng khi nói về đời sống.",
+
+     "err": "Brunch là từ ghép của breakfast và lunch — đừng viết brunch thành breakfast lunch. Nói have brunch with friends, không nói have brunchs số nhiều."
     },
     {
      "w": "picnic",
@@ -9315,7 +12635,11 @@ const CONTENT = {
      "vi": "buổi dã ngoại ăn uống ngoài trời",
      "col": "have a picnic by the lake",
      "ex": "The children had a picnic by the lake and flew a kite.",
-     "exv": "Các em nhỏ dã ngoại bên hồ và thả diều."
+     "exv": "Các em nhỏ dã ngoại bên hồ và thả diều.",
+
+     "use": "Danh từ chỉ buổi dã ngoại ăn uống ngoài trời; hay đi với have a picnic by the lake. Dùng khi nói về đời sống.",
+
+     "err": "Nói have a picnic, không nói do a picnic. Đừng nhầm với barbecue — picnic là dã ngoại ăn uống, barbecue là tiệc nướng ngoài trời."
     },
     {
      "w": "barbecue",
@@ -9323,7 +12647,11 @@ const CONTENT = {
      "vi": "tiệc nướng ngoài trời",
      "col": "a garden barbecue",
      "ex": "My uncle held a garden barbecue for the whole street.",
-     "exv": "Chú tôi tổ chức tiệc nướng trong vườn cho cả con phố."
+     "exv": "Chú tôi tổ chức tiệc nướng trong vườn cho cả con phố.",
+
+     "use": "Danh từ chỉ tiệc nướng ngoài trời; hay đi với a garden barbecue. Dùng khi nói về đời sống.",
+
+     "err": "Đừng viết barbeque thiếu c — đúng là bar-be-cue. Nói a garden barbecue, không nói a garden grill khi chỉ tiệc nướng."
     },
     {
      "w": "day trip",
@@ -9331,7 +12659,11 @@ const CONTENT = {
      "vi": "chuyến đi chơi trong ngày rồi về",
      "col": "a day trip to Vung Tau",
      "ex": "We took a day trip to Vung Tau and came home before dark.",
-     "exv": "Chúng tôi đi chơi trong ngày đến Vũng Tàu và về nhà trước khi trời tối."
+     "exv": "Chúng tôi đi chơi trong ngày đến Vũng Tàu và về nhà trước khi trời tối.",
+
+     "use": "Cụm danh từ chỉ chuyến đi chơi trong ngày; hay đi với a day trip to Vung Tau. Dùng khi nói về du lịch.",
+
+     "err": "Viết hai từ riêng day trip, không viết daytrip liền. Nói a day trip to Vung Tau, không nói a one day trip to Vung Tau khi chỉ chuyến đi trong ngày — day trip là cụm cố định."
     },
     {
      "w": "weekend market",
@@ -9339,7 +12671,11 @@ const CONTENT = {
      "vi": "chợ phiên chỉ họp vào cuối tuần",
      "col": "visit a weekend market",
      "ex": "Tourists love to visit a weekend market in the old town of Hoi An.",
-     "exv": "Du khách thích ghé chợ phiên cuối tuần ở phố cổ Hội An."
+     "exv": "Du khách thích ghé chợ phiên cuối tuần ở phố cổ Hội An.",
+
+     "use": "Cụm danh từ chỉ chợ phiên cuối tuần; hay đi với visit a weekend market. Dùng khi nói về du lịch.",
+
+     "err": "Viết hai từ riêng weekend market, không viết weekendmarket liền. Nói visit a weekend market, không nói visit weekend market thiếu a."
     },
     {
      "w": "gardening",
@@ -9347,7 +12683,11 @@ const CONTENT = {
      "vi": "việc làm vườn, chăm cây",
      "col": "do some gardening",
      "ex": "My father does some gardening every Saturday morning.",
-     "exv": "Bố tôi làm vườn vào mỗi sáng thứ Bảy."
+     "exv": "Bố tôi làm vườn vào mỗi sáng thứ Bảy.",
+
+     "use": "Danh từ chỉ việc làm vườn; hay đi với do some gardening. Dùng khi nói về đời sống.",
+
+     "err": "Nói do some gardening, không nói make some gardening. Đừng nhầm với garden — gardening là việc làm vườn, garden là khu vườn."
     },
     {
      "w": "film night",
@@ -9355,7 +12695,11 @@ const CONTENT = {
      "vi": "buổi tối ở nhà xem phim cùng nhau",
      "col": "a family film night",
      "ex": "Friday is our family film night, with popcorn and old films.",
-     "exv": "Thứ Sáu là buổi tối xem phim của gia đình tôi, với bỏng ngô và những bộ phim xưa."
+     "exv": "Thứ Sáu là buổi tối xem phim của gia đình tôi, với bỏng ngô và những bộ phim xưa.",
+
+     "use": "Cụm danh từ chỉ buổi tối xem phim; hay đi với a family film night. Dùng khi nói về đời sống.",
+
+     "err": "Viết hai từ riêng film night, không viết filmnight liền. Nói a family film night, không nói a family movie night khi viết theo Anh-Anh."
     },
     {
      "w": "board game",
@@ -9363,7 +12707,11 @@ const CONTENT = {
      "vi": "trò chơi cờ bàn chơi theo nhóm",
      "col": "play a board game",
      "ex": "When it rains, we stay in and play a board game together.",
-     "exv": "Khi trời mưa, chúng tôi ở trong nhà và chơi cờ bàn cùng nhau."
+     "exv": "Khi trời mưa, chúng tôi ở trong nhà và chơi cờ bàn cùng nhau.",
+
+     "use": "Cụm danh từ chỉ trò chơi cờ bàn; hay đi với play a board game. Dùng khi nói về đời sống.",
+
+     "err": "Viết hai từ riêng board game, không viết boardgame liền. Nói play a board game, không nói play board game thiếu a."
     },
     {
      "w": "karaoke",
@@ -9371,7 +12719,11 @@ const CONTENT = {
      "vi": "hát karaoke",
      "col": "sing karaoke at home",
      "ex": "My cousins sing karaoke at home every Tet holiday.",
-     "exv": "Các anh chị em họ của tôi hát karaoke ở nhà mỗi dịp Tết."
+     "exv": "Các anh chị em họ của tôi hát karaoke ở nhà mỗi dịp Tết.",
+
+     "use": "Danh từ chỉ hát karaoke; hay đi với sing karaoke at home. Dùng khi nói về đời sống.",
+
+     "err": "Đừng viết karaoke thành karoke thiếu a — đúng là ka-ra-o-ke. Nói sing karaoke at home, không nói sing karaoke song."
     },
     {
      "w": "bike ride",
@@ -9379,7 +12731,11 @@ const CONTENT = {
      "vi": "buổi đạp xe đi chơi",
      "col": "go for a bike ride",
      "ex": "Let us go for a bike ride along the river early tomorrow.",
-     "exv": "Sáng mai chúng ta đạp xe dọc bờ sông sớm nhé."
+     "exv": "Sáng mai chúng ta đạp xe dọc bờ sông sớm nhé.",
+
+     "use": "Cụm danh từ chỉ buổi đạp xe đi chơi; hay đi với go for a bike ride. Dùng khi nói về đời sống.",
+
+     "err": "Nói go for a bike ride, không nói go a bike ride. Đừng nhầm với cycling — bike ride là buổi đạp xe đi chơi, cycling là môn đạp xe."
     },
     {
      "w": "fishing",
@@ -9387,7 +12743,11 @@ const CONTENT = {
      "vi": "việc đi câu cá thư giãn",
      "col": "go fishing with Grandpa",
      "ex": "The boys go fishing with their grandpa at a pond near the village.",
-     "exv": "Các cậu bé đi câu cá với ông ở một ao gần làng."
+     "exv": "Các cậu bé đi câu cá với ông ở một ao gần làng.",
+
+     "use": "Danh từ chỉ việc đi câu cá; hay đi với go fishing with Grandpa. Dùng khi nói về đời sống.",
+
+     "err": "Nói go fishing, không nói do fishing. Đừng nhầm với fish — fishing là việc đi câu, fish là con cá hoặc động từ câu cá."
     },
     {
      "w": "sleepover",
@@ -9395,7 +12755,11 @@ const CONTENT = {
      "vi": "buổi ngủ lại qua đêm ở nhà bạn",
      "col": "a sleepover at a friend's house",
      "ex": "My daughter had a sleepover at her friend's house last Saturday.",
-     "exv": "Con gái tôi ngủ lại qua đêm ở nhà bạn vào thứ Bảy tuần trước."
+     "exv": "Con gái tôi ngủ lại qua đêm ở nhà bạn vào thứ Bảy tuần trước.",
+
+     "use": "Danh từ chỉ buổi ngủ lại qua đêm ở nhà bạn; hay đi với a sleepover at a friend's house. Dùng khi nói về đời sống.",
+
+     "err": "Viết liền sleepover (một từ), không viết sleep over hai từ khi làm danh từ. Nói a sleepover at a friend's house, không nói a sleep night."
     },
     {
      "w": "window shopping",
@@ -9403,7 +12767,11 @@ const CONTENT = {
      "vi": "đi ngắm hàng ở cửa hàng mà chưa mua",
      "col": "go window shopping",
      "ex": "We went window shopping in the city centre and bought nothing.",
-     "exv": "Chúng tôi đi ngắm hàng ở trung tâm thành phố và không mua gì cả."
+     "exv": "Chúng tôi đi ngắm hàng ở trung tâm thành phố và không mua gì cả.",
+
+     "use": "Cụm danh từ chỉ đi ngắm hàng mà chưa mua; hay đi với go window shopping. Dùng khi nói về đời sống.",
+
+     "err": "Nói go window shopping, không nói go window shop thiếu -ping. Đừng nhầm với shopping — window shopping là chỉ ngắm không mua, shopping là mua sắm."
     },
     {
      "w": "catch up",
@@ -9411,7 +12779,11 @@ const CONTENT = {
      "vi": "gặp nhau để trò chuyện cập nhật tin tức của nhau",
      "col": "catch up with old friends",
      "ex": "Weekends are for catching up with old friends over coffee.",
-     "exv": "Cuối tuần là dịp gặp bạn cũ để trò chuyện cập nhật bên ly cà phê."
+     "exv": "Cuối tuần là dịp gặp bạn cũ để trò chuyện cập nhật bên ly cà phê.",
+
+     "use": "Cụm động từ chỉ gặp nhau trò chuyện cập nhật tin tức; hay đi với catch up with old friends. Dùng khi nói về đời sống.",
+
+     "err": "Luôn có with sau catch up: catch up with old friends, không nói catch up old friends. Đừng nhầm với meet — catch up là gặp để trò chuyện lâu, meet là gặp nói chung."
     },
     {
      "w": "street food",
@@ -9419,7 +12791,11 @@ const CONTENT = {
      "vi": "ẩm thực đường phố, món ăn bán ở vỉa hè",
      "col": "try street food",
      "ex": "Visitors to Hanoi should try street food in the evening markets.",
-     "exv": "Du khách đến Hà Nội nên thử ẩm thực đường phố ở các chợ buổi tối."
+     "exv": "Du khách đến Hà Nội nên thử ẩm thực đường phố ở các chợ buổi tối.",
+
+     "use": "Cụm danh từ chỉ ẩm thực đường phố; hay đi với try street food. Dùng khi nói về du lịch.",
+
+     "err": "Viết hai từ riêng street food, không viết streetfood liền. Nói try street food, không nói try street foods số nhiều."
     },
     {
      "w": "live music",
@@ -9427,7 +12803,11 @@ const CONTENT = {
      "vi": "nhạc sống, nhạc biểu diễn trực tiếp",
      "col": "listen to live music",
      "ex": "There is live music at the park every Sunday evening.",
-     "exv": "Ở công viên có nhạc sống vào mỗi tối chủ nhật."
+     "exv": "Ở công viên có nhạc sống vào mỗi tối chủ nhật.",
+
+     "use": "Cụm danh từ chỉ nhạc sống; hay đi với listen to live music. Dùng khi nói về đời sống.",
+
+     "err": "Tính từ live trong live music đọc /laɪv/, đừng đọc thành /lɪv/ như động từ live. Nói listen to live music, không nói listen live music thiếu to."
     },
     {
      "w": "weekend getaway",
@@ -9435,7 +12815,11 @@ const CONTENT = {
      "vi": "chuyến đi ngắn cuối tuần để nghỉ ngơi",
      "col": "a weekend getaway to the beach",
      "ex": "They planned a weekend getaway to the beach to rest after exams.",
-     "exv": "Họ lên kế hoạch cho chuyến đi ngắn cuối tuần ra biển để nghỉ ngơi sau kỳ thi."
+     "exv": "Họ lên kế hoạch cho chuyến đi ngắn cuối tuần ra biển để nghỉ ngơi sau kỳ thi.",
+
+     "use": "Cụm danh từ chỉ chuyến đi ngắn cuối tuần; hay đi với a weekend getaway to the beach. Dùng khi nói về du lịch.",
+
+     "err": "Viết hai từ riêng weekend getaway, không viết weekendgetaway liền. Nói a weekend getaway to the beach, không nói a weekend getaways số nhiều."
     },
     {
      "w": "football match",
@@ -9443,7 +12827,11 @@ const CONTENT = {
      "vi": "trận bóng đá",
      "col": "watch a football match",
      "ex": "Millions of fans watched the football match on television last night.",
-     "exv": "Hàng triệu người hâm mộ đã xem trận bóng đá trên truyền hình tối qua."
+     "exv": "Hàng triệu người hâm mộ đã xem trận bóng đá trên truyền hình tối qua.",
+
+     "use": "Cụm danh từ chỉ trận bóng đá; hay đi với watch a football match. Dùng khi nói về thể thao.",
+
+     "err": "Viết hai từ riêng football match, không viết footballmatch liền. Nói watch a football match, không nói watch football match thiếu a."
     },
     {
      "w": "photo walk",
@@ -9451,7 +12839,11 @@ const CONTENT = {
      "vi": "buổi đi dạo chụp ảnh quanh khu vực đẹp",
      "col": "go on a photo walk",
      "ex": "Our club went on a photo walk around the old quarter at sunrise.",
-     "exv": "Câu lạc bộ của chúng tôi đi dạo chụp ảnh quanh khu phố cổ lúc bình minh."
+     "exv": "Câu lạc bộ của chúng tôi đi dạo chụp ảnh quanh khu phố cổ lúc bình minh.",
+
+     "use": "Cụm danh từ chỉ buổi đi dạo chụp ảnh; hay đi với go on a photo walk. Dùng khi nói về du lịch.",
+
+     "err": "Nói go on a photo walk, không nói go a photo walk thiếu on. Viết hai từ riêng photo walk, không viết photowalk liền."
     }
    ]
   },
@@ -9466,7 +12858,11 @@ const CONTENT = {
      "vi": "ánh nắng mặt trời",
      "col": "warm sunshine in the morning",
      "ex": "We dried the blankets in the warm sunshine this morning.",
-     "exv": "Chúng tôi phơi chăn dưới ánh nắng ấm sáng nay."
+     "exv": "Chúng tôi phơi chăn dưới ánh nắng ấm sáng nay.",
+
+     "use": "Danh từ không đếm được chỉ ánh nắng mặt trời; hay đi với warm sunshine in the morning. Dùng khi nói về thời tiết.",
+
+     "err": "Đừng thêm -s: sunshine không đếm được. Đừng nhầm với sunlight — sunshine là ánh nắng ấm, sunlight là ánh sáng mặt trời. Nói warm sunshine, không nói warm sunshines — sunshine không đếm được."
     },
     {
      "w": "drizzle",
@@ -9474,7 +12870,11 @@ const CONTENT = {
      "vi": "mưa phùn, mưa nhỏ lất phất",
      "col": "light drizzle all morning",
      "ex": "There was light drizzle all morning, so the roads were wet.",
-     "exv": "Cả buổi sáng có mưa phùn nhẹ, nên đường bị ướt."
+     "exv": "Cả buổi sáng có mưa phùn nhẹ, nên đường bị ướt.",
+
+     "use": "Danh từ chỉ mưa phùn; hay đi với light drizzle all morning. Động từ drizzle nghĩa là mưa phùn.",
+
+     "err": "Đừng nhầm drizzle với rain: drizzle là mưa phùn nhỏ, rain là mưa nói chung. Nói light drizzle, không nói light rain khi chỉ mưa phùn."
     },
     {
      "w": "thunderstorm",
@@ -9482,7 +12882,11 @@ const CONTENT = {
      "vi": "cơn giông có sấm và mưa lớn",
      "col": "a heavy thunderstorm at night",
      "ex": "A heavy thunderstorm at night cut the power in our street.",
-     "exv": "Một cơn giông lớn vào ban đêm đã làm mất điện ở phố của chúng tôi."
+     "exv": "Một cơn giông lớn vào ban đêm đã làm mất điện ở phố của chúng tôi.",
+
+     "use": "Danh từ chỉ cơn giông có sấm; hay đi với a heavy thunderstorm at night. Dùng khi nói về thời tiết.",
+
+     "err": "Viết liền thunderstorm (một từ), không viết thunder storm hai từ. Đừng nhầm với lightning — thunderstorm là cơn giông, lightning là tia chớp."
     },
     {
      "w": "shower",
@@ -9490,7 +12894,11 @@ const CONTENT = {
      "vi": "cơn mưa rào ngắn",
      "col": "a short shower in the afternoon",
      "ex": "We waited under a shop roof during a short shower.",
-     "exv": "Chúng tôi đứng chờ dưới mái hiên cửa hàng trong một cơn mưa rào ngắn."
+     "exv": "Chúng tôi đứng chờ dưới mái hiên cửa hàng trong một cơn mưa rào ngắn.",
+
+     "use": "Danh từ chỉ cơn mưa rào ngắn; hay đi với a short shower in the afternoon. Shower còn nghĩa là tắm vòi sen.",
+
+     "err": "Đừng nhầm hai nghĩa: a short shower là cơn mưa rào ngắn, have a shower là tắm vòi sen. Nói a short shower, không nói a short rain khi chỉ mưa rào."
     },
     {
      "w": "humid",
@@ -9498,7 +12906,11 @@ const CONTENT = {
      "vi": "nồm ẩm, không khí nhiều hơi nước",
      "col": "hot and humid weather",
      "ex": "The weather in Hanoi is hot and humid in July.",
-     "exv": "Thời tiết ở Hà Nội nóng và nồm ẩm vào tháng Bảy."
+     "exv": "Thời tiết ở Hà Nội nóng và nồm ẩm vào tháng Bảy.",
+
+     "use": "Tính từ chỉ nồm ẩm; hay đi với hot and humid weather. Dùng khi nói về thời tiết.",
+
+     "err": "Đừng nhầm humid với wet: humid là ẩm vì hơi nước trong không khí, wet là ướt. Nói hot and humid weather, không nói hot and wet weather khi chỉ trời nồm ẩm."
     },
     {
      "w": "muggy",
@@ -9506,7 +12918,11 @@ const CONTENT = {
      "vi": "oi bức, nóng ẩm khó chịu",
      "col": "a muggy evening",
      "ex": "It was a muggy evening, and nobody wanted to cook.",
-     "exv": "Đó là một buổi tối oi bức, và không ai muốn nấu ăn."
+     "exv": "Đó là một buổi tối oi bức, và không ai muốn nấu ăn.",
+
+     "use": "Tính từ chỉ oi bức; hay đi với a muggy evening. Dùng khi nói về thời tiết.",
+
+     "err": "Đừng nhầm muggy với humid: muggy là oi bức, khó chịu; humid là ẩm nói chung. Nói a muggy evening, không nói a muggy day khi chỉ buổi tối oi bức."
     },
     {
      "w": "chilly",
@@ -9514,7 +12930,11 @@ const CONTENT = {
      "vi": "se lạnh, hơi lạnh",
      "col": "a chilly morning in December",
      "ex": "It was a chilly morning in December, so I wore a thick jacket.",
-     "exv": "Đó là một buổi sáng se lạnh tháng Mười hai, nên tôi mặc áo khoác dày."
+     "exv": "Đó là một buổi sáng se lạnh tháng Mười hai, nên tôi mặc áo khoác dày.",
+
+     "use": "Tính từ chỉ se lạnh; hay đi với a chilly morning in December. Dùng khi nói về thời tiết.",
+
+     "err": "Đừng nhầm chilly với cold: chilly là se lạnh, cold là lạnh. Nói a chilly morning, không nói a cold morning khi chỉ buổi sáng se lạnh."
     },
     {
      "w": "frosty",
@@ -9522,7 +12942,11 @@ const CONTENT = {
      "vi": "lạnh có sương giá",
      "col": "a frosty night in the mountains",
      "ex": "We saw a frosty night in the mountains near Sa Pa last winter.",
-     "exv": "Chúng tôi gặp một đêm lạnh có sương giá ở vùng núi gần Sa Pa mùa đông năm ngoái."
+     "exv": "Chúng tôi gặp một đêm lạnh có sương giá ở vùng núi gần Sa Pa mùa đông năm ngoái.",
+
+     "use": "Tính từ chỉ lạnh có sương giá; hay đi với a frosty night in the mountains. Dùng khi nói về thời tiết.",
+
+     "err": "Đừng nhầm frosty với cold: frosty là lạnh có sương giá, cold là lạnh nói chung. Nói a frosty night, không nói a frost night."
     },
     {
      "w": "windy",
@@ -9530,7 +12954,11 @@ const CONTENT = {
      "vi": "có gió, nhiều gió",
      "col": "a windy day at the beach",
      "ex": "It was too windy at the beach to fly our kite safely.",
-     "exv": "Ở bãi biển gió quá nhiều nên không thả diều an toàn được."
+     "exv": "Ở bãi biển gió quá nhiều nên không thả diều an toàn được.",
+
+     "use": "Tính từ chỉ có gió; hay đi với a windy day at the beach. Dùng khi nói về thời tiết.",
+
+     "err": "Đừng nhầm windy với wind: windy là tính từ chỉ có gió, wind là danh từ chỉ gió. Nói a windy day, không nói a wind day."
     },
     {
      "w": "overcast",
@@ -9538,7 +12966,11 @@ const CONTENT = {
      "vi": "trời u ám, mây che kín",
      "col": "an overcast sky",
      "ex": "The sky was overcast, but it did not rain all day.",
-     "exv": "Bầu trời u ám, nhưng cả ngày không mưa."
+     "exv": "Bầu trời u ám, nhưng cả ngày không mưa.",
+
+     "use": "Tính từ chỉ trời u ám; hay đi với an overcast sky. Dùng khi nói về thời tiết.",
+
+     "err": "Nói an overcast sky, không nói a overcast sky — dùng an vì overcast bắt đầu bằng nguyên âm. Đừng nhầm với cloudy — overcast là mây che kín, cloudy là nhiều mây."
     },
     {
      "w": "foggy",
@@ -9546,7 +12978,11 @@ const CONTENT = {
      "vi": "có sương mù",
      "col": "a foggy road early in the morning",
      "ex": "Drivers must slow down on a foggy road early in the morning.",
-     "exv": "Tài xế phải đi chậm trên đường có sương mù vào sáng sớm."
+     "exv": "Tài xế phải đi chậm trên đường có sương mù vào sáng sớm.",
+
+     "use": "Tính từ chỉ có sương mù; hay đi với a foggy road early in the morning. Dùng khi nói về thời tiết.",
+
+     "err": "Đừng nhầm foggy với misty: foggy là sương mù dày, misty là sương mờ nhẹ. Nói a foggy road, không nói a misty road khi chỉ đường sương mù dày."
     },
     {
      "w": "misty",
@@ -9554,7 +12990,11 @@ const CONTENT = {
      "vi": "có sương mờ nhẹ",
      "col": "a misty lake at dawn",
      "ex": "The lake looked beautiful and misty at dawn.",
-     "exv": "Hồ trông đẹp và có sương mờ lúc bình minh."
+     "exv": "Hồ trông đẹp và có sương mờ lúc bình minh.",
+
+     "use": "Tính từ chỉ có sương mờ nhẹ; hay đi với a misty lake at dawn. Dùng khi nói về thời tiết.",
+
+     "err": "Đừng nhầm misty với foggy: misty là sương mờ nhẹ, foggy là sương mù dày. Nói a misty lake, không nói a foggy lake khi chỉ hồ sương mờ."
     },
     {
      "w": "breeze",
@@ -9562,7 +13002,11 @@ const CONTENT = {
      "vi": "làn gió nhẹ mát",
      "col": "a cool breeze from the sea",
      "ex": "A cool breeze from the sea made the evening pleasant.",
-     "exv": "Làn gió mát từ biển khiến buổi tối trở nên dễ chịu."
+     "exv": "Làn gió mát từ biển khiến buổi tối trở nên dễ chịu.",
+
+     "use": "Danh từ chỉ làn gió nhẹ; hay đi với a cool breeze from the sea. Dùng khi nói về thời tiết.",
+
+     "err": "Đừng nhầm breeze với wind: breeze là gió nhẹ mát, wind là gió nói chung. Nói a cool breeze, không nói a cool breezes số nhiều."
     },
     {
      "w": "downpour",
@@ -9570,7 +13014,11 @@ const CONTENT = {
      "vi": "cơn mưa như trút nước",
      "col": "a sudden downpour",
      "ex": "A sudden downpour flooded our small street in ten minutes.",
-     "exv": "Một cơn mưa như trút nước bất ngờ đã làm ngập con phố nhỏ của chúng tôi trong mười phút."
+     "exv": "Một cơn mưa như trút nước bất ngờ đã làm ngập con phố nhỏ của chúng tôi trong mười phút.",
+
+     "use": "Danh từ chỉ cơn mưa như trút nước; hay đi với a sudden downpour. Dùng khi nói về thời tiết.",
+
+     "err": "Viết liền downpour (một từ), không viết down pour hai từ. Đừng nhầm với shower — downpour là mưa như trút, shower là mưa rào ngắn."
     },
     {
      "w": "hail",
@@ -9578,7 +13026,11 @@ const CONTENT = {
      "vi": "mưa đá",
      "col": "small hail in spring",
      "ex": "Small hail fell in spring and broke some roof tiles.",
-     "exv": "Mưa đá nhỏ rơi vào mùa xuân và làm vỡ một số viên ngói."
+     "exv": "Mưa đá nhỏ rơi vào mùa xuân và làm vỡ một số viên ngói.",
+
+     "use": "Danh từ chỉ mưa đá; hay đi với small hail in spring. Động từ hail nghĩa là mưa đá.",
+
+     "err": "Đừng nhầm hail với snow: hail là mưa đá, snow là tuyết. Nói small hail, không nói small snow khi chỉ mưa đá nhỏ."
     },
     {
      "w": "lightning",
@@ -9586,7 +13038,11 @@ const CONTENT = {
      "vi": "tia chớp, sét đánh sáng trời",
      "col": "bright lightning in the sky",
      "ex": "Bright lightning lit the sky just before the thunder.",
-     "exv": "Tia chớp sáng rực làm sáng bầu trời ngay trước tiếng sấm."
+     "exv": "Tia chớp sáng rực làm sáng bầu trời ngay trước tiếng sấm.",
+
+     "use": "Danh từ không đếm được chỉ tia chớp; hay đi với bright lightning in the sky. Dùng khi nói về thời tiết.",
+
+     "err": "Đừng thêm -s: lightning không đếm được. Đừng nhầm với thunder — lightning là tia chớp, thunder là tiếng sấm. Nói bright lightning, không nói bright thunder khi chỉ chớp."
     },
     {
      "w": "rainbow",
@@ -9594,7 +13050,11 @@ const CONTENT = {
      "vi": "cầu vồng",
      "col": "a rainbow after the rain",
      "ex": "The children ran outside to see a rainbow after the rain.",
-     "exv": "Các em nhỏ chạy ra ngoài để xem cầu vồng sau cơn mưa."
+     "exv": "Các em nhỏ chạy ra ngoài để xem cầu vồng sau cơn mưa.",
+
+     "use": "Danh từ chỉ cầu vồng; hay đi với a rainbow after the rain. Dùng khi nói về thời tiết.",
+
+     "err": "Viết liền rainbow (một từ), không viết rain bow hai từ. Nói a rainbow after the rain, không nói a rainbows số nhiều."
     },
     {
      "w": "weather forecast",
@@ -9602,7 +13062,11 @@ const CONTENT = {
      "vi": "bản tin dự báo thời tiết",
      "col": "check the weather forecast",
      "ex": "Check the weather forecast before you plan the picnic.",
-     "exv": "Bạn hãy xem dự báo thời tiết trước khi lên kế hoạch dã ngoại."
+     "exv": "Bạn hãy xem dự báo thời tiết trước khi lên kế hoạch dã ngoại.",
+
+     "use": "Cụm danh từ chỉ bản tin dự báo thời tiết; hay đi với check the weather forecast. Dùng khi nói về thời tiết.",
+
+     "err": "Viết hai từ riêng weather forecast, không viết weatherforecast liền. Nói check the weather forecast, không nói check weather forecast thiếu the."
     },
     {
      "w": "scorching",
@@ -9610,7 +13074,11 @@ const CONTENT = {
      "vi": "nóng như thiêu đốt",
      "col": "a scorching afternoon in June",
      "ex": "It was a scorching afternoon in June, and the ice shop was full.",
-     "exv": "Đó là một buổi chiều tháng Sáu nóng như thiêu đốt, và quán kem đông kín người."
+     "exv": "Đó là một buổi chiều tháng Sáu nóng như thiêu đốt, và quán kem đông kín người.",
+
+     "use": "Tính từ chỉ nóng như thiêu đốt; hay đi với a scorching afternoon in June. Dùng khi nói về thời tiết.",
+
+     "err": "Đừng nhầm scorching với hot: scorching là nóng như thiêu đốt, hot là nóng nói chung. Nói a scorching afternoon, không nói a scorching day khi chỉ buổi chiều nắng gắt."
     },
     {
      "w": "freezing cold",
@@ -9618,7 +13086,11 @@ const CONTENT = {
      "vi": "lạnh buốt, rét cắt da",
      "col": "freezing cold nights in winter",
      "ex": "The village has freezing cold nights in winter, so fires burn all evening.",
-     "exv": "Ngôi làng có những đêm mùa đông lạnh buốt, nên lửa cháy suốt buổi tối."
+     "exv": "Ngôi làng có những đêm mùa đông lạnh buốt, nên lửa cháy suốt buổi tối.",
+
+     "use": "Cụm tính từ chỉ lạnh buốt; hay đi với freezing cold nights in winter. Dùng khi nói về thời tiết.",
+
+     "err": "Viết hai từ riêng freezing cold, không viết freezingcold liền. Nói freezing cold nights, không nói freezing cold night số ít khi chỉ nhiều đêm."
     }
    ]
   },
@@ -9633,7 +13105,11 @@ const CONTENT = {
      "vi": "cục sạc, bộ sạc điện thoại hoặc máy tính",
      "col": "a phone charger",
      "ex": "I always carry a phone charger in my school bag.",
-     "exv": "Tôi luôn mang theo một cục sạc điện thoại trong cặp đi học."
+     "exv": "Tôi luôn mang theo một cục sạc điện thoại trong cặp đi học.",
+
+     "use": "Danh từ chỉ cục sạc; hay đi với a phone charger. Dùng khi nói về công nghệ.",
+
+     "err": "Đừng nhầm charger với charge: charger là danh từ chỉ cục sạc, charge là động từ sạc. Nói a phone charger, không nói a phone charge."
     },
     {
      "w": "passcode",
@@ -9641,7 +13117,11 @@ const CONTENT = {
      "vi": "mã số mở khóa thiết bị",
      "col": "enter your passcode",
      "ex": "Enter your passcode to open the tablet.",
-     "exv": "Bạn nhập mã số để mở máy tính bảng."
+     "exv": "Bạn nhập mã số để mở máy tính bảng.",
+
+     "use": "Danh từ chỉ mã số mở khóa thiết bị; hay đi với enter your passcode. Dùng khi nói về công nghệ.",
+
+     "err": "Đừng nhầm passcode với password: passcode là mã số mở khóa thiết bị, password là mật khẩu tài khoản. Nói enter your passcode, không nói enter your password khi chỉ mã mở khóa."
     },
     {
      "w": "router",
@@ -9649,7 +13129,11 @@ const CONTENT = {
      "vi": "thiết bị phát mạng wifi trong nhà",
      "col": "restart the router",
      "ex": "If the internet is slow, restart the router and wait two minutes.",
-     "exv": "Nếu mạng chậm, bạn hãy khởi động lại thiết bị phát wifi và chờ hai phút."
+     "exv": "Nếu mạng chậm, bạn hãy khởi động lại thiết bị phát wifi và chờ hai phút.",
+
+     "use": "Danh từ chỉ thiết bị phát mạng wifi; hay đi với restart the router. Dùng khi nói về công nghệ.",
+
+     "err": "Trong tiếng Anh-Anh, router đọc /ˈɹuːtə(ɹ)/; dạng Mỹ đọc /ˈɹaʊtə(ɹ)/ — track này dùng /ˈɹuːtə(ɹ)/. Nói restart the router, không nói restart router thiếu the."
     },
     {
      "w": "bluetooth",
@@ -9657,7 +13141,11 @@ const CONTENT = {
      "vi": "kết nối không dây tầm ngắn giữa các thiết bị",
      "col": "connect by bluetooth",
      "ex": "You can connect the speaker to your phone by bluetooth.",
-     "exv": "Bạn có thể kết nối loa với điện thoại bằng bluetooth."
+     "exv": "Bạn có thể kết nối loa với điện thoại bằng bluetooth.",
+
+     "use": "Danh từ chỉ kết nối không dây tầm ngắn; hay đi với connect by bluetooth. Dùng khi nói về công nghệ.",
+
+     "err": "Bluetooth là tên thương hiệu, viết thường khi chỉ kết nối nói chung. Nói connect by bluetooth, không nói connect bluetooth thiếu by."
     },
     {
      "w": "screenshot",
@@ -9665,7 +13153,11 @@ const CONTENT = {
      "vi": "ảnh chụp màn hình",
      "col": "take a screenshot",
      "ex": "Take a screenshot of the map so we can use it offline.",
-     "exv": "Bạn hãy chụp màn hình bản đồ để chúng ta dùng khi không có mạng."
+     "exv": "Bạn hãy chụp màn hình bản đồ để chúng ta dùng khi không có mạng.",
+
+     "use": "Danh từ chỉ ảnh chụp màn hình; hay đi với take a screenshot. Động từ screenshot nghĩa là chụp màn hình.",
+
+     "err": "Viết liền screenshot (một từ), không viết screen shot hai từ. Nói take a screenshot, không nói take screenshot thiếu a."
     },
     {
      "w": "app update",
@@ -9673,7 +13165,11 @@ const CONTENT = {
      "vi": "bản cập nhật của ứng dụng",
      "col": "install the latest app update",
      "ex": "Please install the latest app update to fix the sound problem.",
-     "exv": "Bạn hãy cài bản cập nhật ứng dụng mới nhất để sửa lỗi âm thanh."
+     "exv": "Bạn hãy cài bản cập nhật ứng dụng mới nhất để sửa lỗi âm thanh.",
+
+     "use": "Cụm danh từ chỉ bản cập nhật ứng dụng; hay đi với install the latest app update. Dùng khi nói về công nghệ.",
+
+     "err": "Viết hai từ riêng app update, không viết appupdate liền. Nói install the latest app update, không nói install app update thiếu the."
     },
     {
      "w": "backup",
@@ -9681,7 +13177,11 @@ const CONTENT = {
      "vi": "bản sao lưu dữ liệu để dự phòng",
      "col": "make a backup of your photos",
      "ex": "Make a backup of your photos before you change your phone.",
-     "exv": "Bạn hãy sao lưu ảnh trước khi đổi điện thoại."
+     "exv": "Bạn hãy sao lưu ảnh trước khi đổi điện thoại.",
+
+     "use": "Danh từ chỉ bản sao lưu dữ liệu; hay đi với make a backup of your photos. Dùng khi nói về công nghệ.",
+
+     "err": "Viết liền backup (một từ) khi làm danh từ; back up viết rời khi làm động từ. Nói make a backup, không nói make backup thiếu a."
     },
     {
      "w": "cloud storage",
@@ -9689,7 +13189,11 @@ const CONTENT = {
      "vi": "kho lưu trữ trực tuyến trên mạng",
      "col": "save files in cloud storage",
      "ex": "She saves her school files in cloud storage to use at home.",
-     "exv": "Cô ấy lưu bài tập của trường trong kho lưu trữ trực tuyến để dùng ở nhà."
+     "exv": "Cô ấy lưu bài tập của trường trong kho lưu trữ trực tuyến để dùng ở nhà.",
+
+     "use": "Cụm danh từ chỉ kho lưu trữ trực tuyến; hay đi với save files in cloud storage. Dùng khi nói về công nghệ.",
+
+     "err": "Viết hai từ riêng cloud storage, không viết cloudstorage liền. Nói save files in cloud storage, không nói save files on cloud storage."
     },
     {
      "w": "notification",
@@ -9697,7 +13201,11 @@ const CONTENT = {
      "vi": "thông báo hiện trên màn hình thiết bị",
      "col": "turn off a noisy notification",
      "ex": "I turn off every noisy notification during family dinner.",
-     "exv": "Tôi tắt mọi thông báo ồn ào trong bữa tối gia đình."
+     "exv": "Tôi tắt mọi thông báo ồn ào trong bữa tối gia đình.",
+
+     "use": "Danh từ chỉ thông báo trên màn hình; hay đi với turn off a noisy notification. Dùng khi nói về công nghệ.",
+
+     "err": "Đừng nhầm notification với notice: notification là thông báo trên thiết bị, notice là thông báo nói chung. Nói turn off a notification, không nói turn off notification thiếu a."
     },
     {
      "w": "touchscreen",
@@ -9705,7 +13213,11 @@ const CONTENT = {
      "vi": "màn hình cảm ứng",
      "col": "a large touchscreen",
      "ex": "The ticket machine has a large touchscreen in Vietnamese and English.",
-     "exv": "Máy bán vé có màn hình cảm ứng lớn bằng tiếng Việt và tiếng Anh."
+     "exv": "Máy bán vé có màn hình cảm ứng lớn bằng tiếng Việt và tiếng Anh.",
+
+     "use": "Danh từ chỉ màn hình cảm ứng; hay đi với a large touchscreen. Dùng khi nói về công nghệ.",
+
+     "err": "Viết liền touchscreen (một từ), không viết touch screen hai từ. Nói a large touchscreen, không nói a touchscreen large — tính từ đứng trước danh từ."
     },
     {
      "w": "earbuds",
@@ -9713,7 +13225,11 @@ const CONTENT = {
      "vi": "tai nghe nhét tai nhỏ không dây hoặc có dây",
      "col": "a pair of earbuds",
      "ex": "He lost a pair of earbuds on the bus to school.",
-     "exv": "Anh ấy đánh mất một đôi tai nghe nhét tai trên xe buýt đến trường."
+     "exv": "Anh ấy đánh mất một đôi tai nghe nhét tai trên xe buýt đến trường.",
+
+     "use": "Danh từ số nhiều chỉ tai nghe nhét tai; hay đi với a pair of earbuds. Dùng khi nói về công nghệ.",
+
+     "err": "Earbuds luôn dùng số nhiều, nói a pair of earbuds. Đừng nhầm với headphones — earbuds là tai nghe nhét tai, headphones là tai nghe chụp tai."
     },
     {
      "w": "video call",
@@ -9721,7 +13237,11 @@ const CONTENT = {
      "vi": "cuộc gọi có hình ảnh qua mạng",
      "col": "have a video call with family",
      "ex": "We have a video call with my sister in Australia every Sunday.",
-     "exv": "Chúng tôi gọi video với chị gái tôi ở Úc vào mỗi chủ nhật."
+     "exv": "Chúng tôi gọi video với chị gái tôi ở Úc vào mỗi chủ nhật.",
+
+     "use": "Cụm danh từ chỉ cuộc gọi có hình ảnh; hay đi với have a video call with family. Dùng khi nói về công nghệ.",
+
+     "err": "Viết hai từ riêng video call, không viết videocall liền. Nói have a video call, không nói make video call thiếu a."
     },
     {
      "w": "search engine",
@@ -9729,7 +13249,11 @@ const CONTENT = {
      "vi": "công cụ tìm kiếm trên mạng",
      "col": "use a search engine",
      "ex": "Use a search engine to find the opening hours of the museum.",
-     "exv": "Bạn dùng công cụ tìm kiếm để tìm giờ mở cửa của bảo tàng."
+     "exv": "Bạn dùng công cụ tìm kiếm để tìm giờ mở cửa của bảo tàng.",
+
+     "use": "Cụm danh từ chỉ công cụ tìm kiếm; hay đi với use a search engine. Dùng khi nói về công nghệ.",
+
+     "err": "Viết hai từ riêng search engine, không viết searchengine liền. Nói use a search engine, không nói use search engine thiếu a."
     },
     {
      "w": "power bank",
@@ -9737,7 +13261,11 @@ const CONTENT = {
      "vi": "pin sạc dự phòng mang theo người",
      "col": "charge a phone with a power bank",
      "ex": "On long train trips, I charge my phone with a power bank.",
-     "exv": "Trong những chuyến tàu dài, tôi sạc điện thoại bằng pin dự phòng."
+     "exv": "Trong những chuyến tàu dài, tôi sạc điện thoại bằng pin dự phòng.",
+
+     "use": "Cụm danh từ chỉ pin sạc dự phòng; hay đi với charge a phone with a power bank. Dùng khi nói về công nghệ.",
+
+     "err": "Viết hai từ riêng power bank, không viết powerbank liền. Nói charge a phone with a power bank, không nói charge a phone by a power bank."
     },
     {
      "w": "streaming",
@@ -9745,7 +13273,11 @@ const CONTENT = {
      "vi": "việc xem phim hoặc nghe nhạc trực tuyến",
      "col": "watch films by streaming",
      "ex": "My parents watch old films by streaming them in the evening.",
-     "exv": "Bố mẹ tôi xem phim xưa bằng cách phát trực tuyến vào buổi tối."
+     "exv": "Bố mẹ tôi xem phim xưa bằng cách phát trực tuyến vào buổi tối.",
+
+     "use": "Danh từ không đếm được chỉ việc xem trực tuyến; hay đi với watch films by streaming. Dùng khi nói về công nghệ.",
+
+     "err": "Đừng thêm -s: streaming không đếm được. Nói watch films by streaming, không nói watch films by stream."
     },
     {
      "w": "fingerprint",
@@ -9753,7 +13285,11 @@ const CONTENT = {
      "vi": "vân tay, dấu vân tay dùng để mở khóa",
      "col": "unlock with a fingerprint",
      "ex": "You can unlock this phone with a fingerprint in one second.",
-     "exv": "Bạn có thể mở khóa chiếc điện thoại này bằng vân tay trong một giây."
+     "exv": "Bạn có thể mở khóa chiếc điện thoại này bằng vân tay trong một giây.",
+
+     "use": "Danh từ chỉ vân tay; hay đi với unlock with a fingerprint. Dùng khi nói về công nghệ.",
+
+     "err": "Viết liền fingerprint (một từ), không viết finger print hai từ. Nói unlock with a fingerprint, không nói unlock by fingerprint."
     },
     {
      "w": "airplane mode",
@@ -9761,7 +13297,11 @@ const CONTENT = {
      "vi": "chế độ máy bay, tắt sóng trên thiết bị",
      "col": "turn on airplane mode",
      "ex": "Please turn on airplane mode before the plane takes off.",
-     "exv": "Bạn hãy bật chế độ máy bay trước khi máy bay cất cánh."
+     "exv": "Bạn hãy bật chế độ máy bay trước khi máy bay cất cánh.",
+
+     "use": "Cụm danh từ chỉ chế độ máy bay; hay đi với turn on airplane mode. Dùng khi nói về công nghệ.",
+
+     "err": "Viết hai từ riêng airplane mode, không viết airplanemode liền. Nói turn on airplane mode, không nói turn airplane mode thiếu on."
     },
     {
      "w": "offline",
@@ -9769,7 +13309,11 @@ const CONTENT = {
      "vi": "ngoại tuyến, không có mạng",
      "col": "work offline on the train",
      "ex": "I downloaded the book so I can read offline on the train.",
-     "exv": "Tôi đã tải cuốn sách xuống để có thể đọc khi không có mạng trên tàu."
+     "exv": "Tôi đã tải cuốn sách xuống để có thể đọc khi không có mạng trên tàu.",
+
+     "use": "Tính từ và trạng từ chỉ ngoại tuyến; hay đi với work offline on the train. Dùng khi nói về công nghệ.",
+
+     "err": "Viết liền offline (một từ), không viết off line hai từ. Đừng nhầm với online — offline là không có mạng, online là có mạng. Nói work offline, không nói work offlines."
     },
     {
      "w": "smartwatch",
@@ -9777,7 +13321,11 @@ const CONTENT = {
      "vi": "đồng hồ thông minh đeo tay",
      "col": "a smartwatch that counts steps",
      "ex": "Her smartwatch counts her steps and reminds her to drink water.",
-     "exv": "Đồng hồ thông minh của cô ấy đếm bước chân và nhắc cô ấy uống nước."
+     "exv": "Đồng hồ thông minh của cô ấy đếm bước chân và nhắc cô ấy uống nước.",
+
+     "use": "Danh từ chỉ đồng hồ thông minh; hay đi với a smartwatch that counts steps. Dùng khi nói về công nghệ.",
+
+     "err": "Viết liền smartwatch (một từ), không viết smart watch hai từ. Nói a smartwatch, không nói a smart watch."
     },
     {
      "w": "QR code",
@@ -9785,7 +13333,11 @@ const CONTENT = {
      "vi": "mã QR để quét bằng điện thoại",
      "col": "scan a QR code",
      "ex": "Scan the QR code on the table to see the menu.",
-     "exv": "Bạn quét mã QR trên bàn để xem thực đơn."
+     "exv": "Bạn quét mã QR trên bàn để xem thực đơn.",
+
+     "use": "Cụm danh từ chỉ mã QR; hay đi với scan a QR code. Dùng khi nói về công nghệ.",
+
+     "err": "Viết QR code với QR viết hoa, không viết qr code thường. Nói scan a QR code, không nói scan QR code thiếu a."
     }
    ]
   },
@@ -9800,7 +13352,11 @@ const CONTENT = {
      "vi": "sơ cứu ban đầu khi có người bị thương",
      "col": "give first aid",
      "ex": "The teacher gave first aid to the boy who fell in the yard.",
-     "exv": "Cô giáo đã sơ cứu cho cậu bé bị ngã trong sân."
+     "exv": "Cô giáo đã sơ cứu cho cậu bé bị ngã trong sân.",
+
+     "use": "Danh từ không đếm được chỉ sơ cứu ban đầu; hay đi với give first aid. Dùng khi nói về sức khỏe.",
+
+     "err": "Viết hai từ riêng first aid, không viết firstaid liền. Nói give first aid, không nói give the first aid khi chỉ sơ cứu nói chung."
     },
     {
      "w": "fire extinguisher",
@@ -9808,7 +13364,11 @@ const CONTENT = {
      "vi": "bình chữa cháy",
      "col": "use a fire extinguisher",
      "ex": "Every floor of the building has a fire extinguisher near the stairs.",
-     "exv": "Mỗi tầng của tòa nhà đều có một bình chữa cháy gần cầu thang."
+     "exv": "Mỗi tầng của tòa nhà đều có một bình chữa cháy gần cầu thang.",
+
+     "use": "Cụm danh từ chỉ bình chữa cháy; hay đi với use a fire extinguisher. Dùng khi nói về an toàn.",
+
+     "err": "Viết hai từ riêng fire extinguisher, không viết fireextinguisher liền. Nói use a fire extinguisher, không nói use fire extinguisher thiếu a."
     },
     {
      "w": "smoke alarm",
@@ -9816,7 +13376,11 @@ const CONTENT = {
      "vi": "thiết bị báo khói, báo cháy sớm",
      "col": "a smoke alarm in the kitchen",
      "ex": "The smoke alarm in the kitchen went off when the soup boiled over.",
-     "exv": "Thiết bị báo khói trong bếp kêu lên khi nồi canh sôi trào."
+     "exv": "Thiết bị báo khói trong bếp kêu lên khi nồi canh sôi trào.",
+
+     "use": "Cụm danh từ chỉ thiết bị báo khói; hay đi với a smoke alarm in the kitchen. Dùng khi nói về an toàn.",
+
+     "err": "Viết hai từ riêng smoke alarm, không viết smokealarm liền. Đừng nhầm với fire alarm — smoke alarm báo khói, fire alarm báo cháy nói chung. Nói a smoke alarm, không nói a smoke alarn."
     },
     {
      "w": "emergency exit",
@@ -9824,7 +13388,11 @@ const CONTENT = {
      "vi": "lối thoát hiểm khi có sự cố",
      "col": "find the nearest emergency exit",
      "ex": "In any new building, find the nearest emergency exit first.",
-     "exv": "Ở bất kỳ tòa nhà mới nào, bạn hãy tìm lối thoát hiểm gần nhất trước."
+     "exv": "Ở bất kỳ tòa nhà mới nào, bạn hãy tìm lối thoát hiểm gần nhất trước.",
+
+     "use": "Cụm danh từ chỉ lối thoát hiểm; hay đi với find the nearest emergency exit. Dùng khi nói về an toàn.",
+
+     "err": "Viết hai từ riêng emergency exit, không viết emergencyexit liền. Nói find the nearest emergency exit, không nói find nearest emergency exit thiếu the."
     },
     {
      "w": "helmet",
@@ -9832,7 +13400,11 @@ const CONTENT = {
      "vi": "mũ bảo hiểm",
      "col": "wear a helmet on a motorbike",
      "ex": "In Vietnam, riders must wear a helmet on a motorbike.",
-     "exv": "Ở Việt Nam, người đi xe máy phải đội mũ bảo hiểm."
+     "exv": "Ở Việt Nam, người đi xe máy phải đội mũ bảo hiểm.",
+
+     "use": "Danh từ chỉ mũ bảo hiểm; hay đi với wear a helmet on a motorbike. Dùng khi nói về an toàn giao thông.",
+
+     "err": "Đừng nhầm helmet với hat: helmet là mũ bảo hiểm, hat là mũ nói chung. Nói wear a helmet, không nói wear helmet thiếu a."
     },
     {
      "w": "life jacket",
@@ -9840,7 +13412,11 @@ const CONTENT = {
      "vi": "áo phao cứu sinh",
      "col": "put on a life jacket",
      "ex": "Children must put on a life jacket before the boat leaves.",
-     "exv": "Trẻ em phải mặc áo phao trước khi thuyền rời bến."
+     "exv": "Trẻ em phải mặc áo phao trước khi thuyền rời bến.",
+
+     "use": "Cụm danh từ chỉ áo phao cứu sinh; hay đi với put on a life jacket. Dùng khi nói về an toàn trên thuyền.",
+
+     "err": "Viết hai từ riêng life jacket, không viết lifejacket liền. Nói put on a life jacket, không nói put a life jacket thiếu on."
     },
     {
      "w": "warning sign",
@@ -9848,7 +13424,11 @@ const CONTENT = {
      "vi": "biển báo nguy hiểm hoặc cảnh báo",
      "col": "read the warning sign",
      "ex": "Read the warning sign before you swim in this river.",
-     "exv": "Bạn hãy đọc biển báo cảnh báo trước khi bơi ở con sông này."
+     "exv": "Bạn hãy đọc biển báo cảnh báo trước khi bơi ở con sông này.",
+
+     "use": "Cụm danh từ chỉ biển báo nguy hiểm; hay đi với read the warning sign. Dùng khi nói về an toàn.",
+
+     "err": "Viết hai từ riêng warning sign, không viết warningsign liền. Nói read the warning sign, không nói read warning sign thiếu the."
     },
     {
      "w": "slippery",
@@ -9856,7 +13436,11 @@ const CONTENT = {
      "vi": "trơn, dễ trượt ngã",
      "col": "a slippery floor after cleaning",
      "ex": "The floor is slippery after cleaning, so walk slowly.",
-     "exv": "Sàn nhà trơn sau khi lau, nên bạn hãy đi chậm thôi."
+     "exv": "Sàn nhà trơn sau khi lau, nên bạn hãy đi chậm thôi.",
+
+     "use": "Tính từ chỉ trơn, dễ trượt; hay đi với a slippery floor after cleaning. Dùng khi nói về an toàn.",
+
+     "err": "Đừng nhầm slippery với smooth: slippery là trơn dễ trượt, smooth là nhẵn mịn. Nói a slippery floor, không nói a slip floor."
     },
     {
      "w": "fire drill",
@@ -9864,7 +13448,11 @@ const CONTENT = {
      "vi": "buổi diễn tập phòng cháy và thoát nạn",
      "col": "join a fire drill at school",
      "ex": "Our school holds a fire drill twice a year.",
-     "exv": "Trường chúng tôi tổ chức diễn tập phòng cháy hai lần một năm."
+     "exv": "Trường chúng tôi tổ chức diễn tập phòng cháy hai lần một năm.",
+
+     "use": "Cụm danh từ chỉ buổi diễn tập phòng cháy; hay đi với join a fire drill at school. Dùng khi nói về an toàn.",
+
+     "err": "Viết hai từ riêng fire drill, không viết firedrill liền. Nói join a fire drill, không nói do a fire drill khi chỉ tham gia diễn tập."
     },
     {
      "w": "evacuate",
@@ -9872,7 +13460,11 @@ const CONTENT = {
      "vi": "sơ tán, di chuyển người đến nơi an toàn",
      "col": "evacuate the building calmly",
      "ex": "When the alarm rings, evacuate the building calmly and quickly.",
-     "exv": "Khi chuông báo kêu, bạn hãy sơ tán khỏi tòa nhà một cách bình tĩnh và nhanh chóng."
+     "exv": "Khi chuông báo kêu, bạn hãy sơ tán khỏi tòa nhà một cách bình tĩnh và nhanh chóng.",
+
+     "use": "Động từ chỉ sơ tán; hay đi với evacuate the building calmly. Dùng khi nói về an toàn.",
+
+     "err": "Đừng nhầm evacuate với escape: evacuate là sơ tán có tổ chức, escape là thoát ra. Nói evacuate the building, không nói evacuate building thiếu the."
     },
     {
      "w": "emergency number",
@@ -9880,7 +13472,11 @@ const CONTENT = {
      "vi": "số điện thoại khẩn cấp",
      "col": "call the emergency number",
      "ex": "Teach children to call the emergency number when they see a fire.",
-     "exv": "Bạn hãy dạy trẻ gọi số khẩn cấp khi thấy hỏa hoạn."
+     "exv": "Bạn hãy dạy trẻ gọi số khẩn cấp khi thấy hỏa hoạn.",
+
+     "use": "Cụm danh từ chỉ số điện thoại khẩn cấp; hay đi với call the emergency number. Dùng khi nói về an toàn.",
+
+     "err": "Viết hai từ riêng emergency number, không viết emergencynumber liền. Nói call the emergency number, không nói call emergency number thiếu the."
     },
     {
      "w": "bleeding",
@@ -9888,7 +13484,11 @@ const CONTENT = {
      "vi": "sự chảy máu",
      "col": "stop the bleeding with a cloth",
      "ex": "Press a clean cloth on the cut to stop the bleeding.",
-     "exv": "Bạn hãy ấn một miếng vải sạch lên vết cắt để cầm máu."
+     "exv": "Bạn hãy ấn một miếng vải sạch lên vết cắt để cầm máu.",
+
+     "use": "Danh từ không đếm được chỉ sự chảy máu; hay đi với stop the bleeding with a cloth. Dùng khi nói về sơ cứu.",
+
+     "err": "Đừng thêm -s: bleeding không đếm được. Nói stop the bleeding, không nói stop bleeding thiếu the khi chỉ cầm máu vết thương."
     },
     {
      "w": "choking",
@@ -9896,7 +13496,11 @@ const CONTENT = {
      "vi": "bị nghẹn, hóc thức ăn hoặc vật lạ",
      "col": "a child choking on a sweet",
      "ex": "The nurse helped a child who was choking on a sweet.",
-     "exv": "Cô y tá đã giúp một em bé bị nghẹn vì viên kẹo."
+     "exv": "Cô y tá đã giúp một em bé bị nghẹn vì viên kẹo.",
+
+     "use": "Danh từ chỉ bị nghẹn; hay đi với a child choking on a sweet. Dùng khi nói về sơ cứu.",
+
+     "err": "Luôn có on sau choking: choking on a sweet, không nói choking a sweet. Đừng nhầm với cough — choking là nghẹn, cough là ho."
     },
     {
      "w": "faint",
@@ -9904,7 +13508,11 @@ const CONTENT = {
      "vi": "ngất xỉu trong thời gian ngắn",
      "col": "feel faint in the heat",
      "ex": "She felt faint in the heat and sat down in the shade.",
-     "exv": "Cô ấy cảm thấy sắp ngất vì nóng và ngồi xuống dưới bóng râm."
+     "exv": "Cô ấy cảm thấy sắp ngất vì nóng và ngồi xuống dưới bóng râm.",
+
+     "use": "Động từ chỉ ngất xỉu; hay đi với feel faint in the heat. Tính từ faint nghĩa là ngất hoặc mờ nhạt.",
+
+     "err": "Đừng nhầm faint với fall: faint là ngất, fall là ngã. Nói feel faint in the heat, không nói feel fainted in the heat — feel faint dùng tính từ."
     },
     {
      "w": "sprain",
@@ -9912,7 +13520,11 @@ const CONTENT = {
      "vi": "bong gân, trật khớp nhẹ",
      "col": "a sprain in the ankle",
      "ex": "He got a sprain in his ankle while playing football.",
-     "exv": "Anh ấy bị bong gân ở mắt cá chân khi đang chơi bóng đá."
+     "exv": "Anh ấy bị bong gân ở mắt cá chân khi đang chơi bóng đá.",
+
+     "use": "Danh từ chỉ bong gân; hay đi với a sprain in the ankle. Động từ sprain nghĩa là làm bong gân.",
+
+     "err": "Đừng nhầm sprain với break: sprain là bong gân, break là gãy xương. Nói a sprain in the ankle, không nói a sprain on the ankle."
     },
     {
      "w": "burn",
@@ -9920,7 +13532,11 @@ const CONTENT = {
      "vi": "vết bỏng do lửa hoặc vật nóng",
      "col": "a small burn on the hand",
      "ex": "Put a small burn under cool water for ten minutes.",
-     "exv": "Bạn hãy đặt vết bỏng nhỏ dưới vòi nước mát trong mười phút."
+     "exv": "Bạn hãy đặt vết bỏng nhỏ dưới vòi nước mát trong mười phút.",
+
+     "use": "Danh từ chỉ vết bỏng; hay đi với a small burn on the hand. Động từ burn nghĩa là làm bỏng.",
+
+     "err": "Đừng nhầm burn với fire: burn là vết bỏng, fire là lửa. Nói a small burn on the hand, không nói a small burn in the hand."
     },
     {
      "w": "reflective vest",
@@ -9928,7 +13544,11 @@ const CONTENT = {
      "vi": "áo phản quang mặc để dễ được nhìn thấy",
      "col": "wear a reflective vest at night",
      "ex": "Road workers wear a reflective vest at night for safety.",
-     "exv": "Công nhân làm đường mặc áo phản quang vào ban đêm để an toàn."
+     "exv": "Công nhân làm đường mặc áo phản quang vào ban đêm để an toàn.",
+
+     "use": "Cụm danh từ chỉ áo phản quang; hay đi với wear a reflective vest at night. Dùng khi nói về an toàn.",
+
+     "err": "Viết hai từ riêng reflective vest, không viết reflectivevest liền. Nói wear a reflective vest, không nói wear reflective vest thiếu a."
     },
     {
      "w": "emergency contact",
@@ -9936,7 +13556,11 @@ const CONTENT = {
      "vi": "người liên lạc khẩn cấp trong hồ sơ hoặc điện thoại",
      "col": "add an emergency contact",
      "ex": "Add an emergency contact to your phone lock screen.",
-     "exv": "Bạn hãy thêm người liên lạc khẩn cấp vào màn hình khóa điện thoại."
+     "exv": "Bạn hãy thêm người liên lạc khẩn cấp vào màn hình khóa điện thoại.",
+
+     "use": "Cụm danh từ chỉ người liên lạc khẩn cấp; hay đi với add an emergency contact. Dùng khi nói về an toàn.",
+
+     "err": "Viết hai từ riêng emergency contact, không viết emergencycontact liền. Nói add an emergency contact, không nói add emergency contact thiếu an."
     },
     {
      "w": "call for help",
@@ -9944,7 +13568,11 @@ const CONTENT = {
      "vi": "kêu gọi sự giúp đỡ khi gặp nguy hiểm",
      "col": "call for help loudly",
      "ex": "If you are lost in the forest, call for help loudly and stay where you are.",
-     "exv": "Nếu bạn lạc trong rừng, hãy kêu gọi sự giúp đỡ thật to và ở yên tại chỗ."
+     "exv": "Nếu bạn lạc trong rừng, hãy kêu gọi sự giúp đỡ thật to và ở yên tại chỗ.",
+
+     "use": "Cụm động từ chỉ kêu gọi sự giúp đỡ; hay đi với call for help loudly. Dùng khi nói về an toàn.",
+
+     "err": "Nói call for help loudly, không nói call help loudly thiếu for. Đừng nhầm với ask for help — call for help là kêu to cầu cứu, ask for help là nhờ giúp."
     }
    ]
   },
@@ -9959,7 +13587,11 @@ const CONTENT = {
      "vi": "đèn giao thông xanh đỏ",
      "col": "wait at the traffic light",
      "ex": "Wait at the traffic light until it turns green for walkers.",
-     "exv": "Bạn chờ ở đèn giao thông cho đến khi đèn chuyển xanh cho người đi bộ."
+     "exv": "Bạn chờ ở đèn giao thông cho đến khi đèn chuyển xanh cho người đi bộ.",
+
+     "use": "Cụm danh từ chỉ đèn giao thông; hay đi với wait at the traffic light. Dùng khi nói về giao thông.",
+
+     "err": "Viết hai từ riêng traffic light, không viết trafficlight liền. Nói wait at the traffic light, không nói wait at traffic light thiếu the."
     },
     {
      "w": "zebra crossing",
@@ -9977,7 +13609,11 @@ const CONTENT = {
      "vi": "làn đường dành riêng cho xe buýt",
      "col": "the bus lane is for buses only",
      "ex": "Cars must not drive in the bus lane during rush hour.",
-     "exv": "Ô tô không được đi vào làn xe buýt trong giờ cao điểm."
+     "exv": "Ô tô không được đi vào làn xe buýt trong giờ cao điểm.",
+
+     "use": "Cụm danh từ chỉ làn đường xe buýt; hay đi với the bus lane is for buses only. Dùng khi nói về giao thông.",
+
+     "err": "Viết hai từ riêng bus lane, không viết buslane liền. Nói the bus lane is for buses only, không nói the bus lane is only for bus."
     },
     {
      "w": "bike taxi",
@@ -9985,7 +13621,11 @@ const CONTENT = {
      "vi": "xe ôm, taxi bằng xe máy",
      "col": "book a bike taxi",
      "ex": "I booked a bike taxi to get through the busy old quarter.",
-     "exv": "Tôi đặt một chuyến xe ôm để đi qua khu phố cổ đông đúc."
+     "exv": "Tôi đặt một chuyến xe ôm để đi qua khu phố cổ đông đúc.",
+
+     "use": "Cụm danh từ chỉ xe ôm; hay đi với book a bike taxi. Dùng khi nói về giao thông Việt Nam.",
+
+     "err": "Viết hai từ riêng bike taxi, không viết biketaxi liền. Nói book a bike taxi, không nói book bike taxi thiếu a."
     },
     {
      "w": "ride-hailing app",
@@ -9993,7 +13633,11 @@ const CONTENT = {
      "vi": "ứng dụng gọi xe qua điện thoại",
      "col": "order a car on a ride-hailing app",
      "ex": "She ordered a car on a ride-hailing app when it started to rain.",
-     "exv": "Cô ấy gọi một chiếc xe trên ứng dụng gọi xe khi trời bắt đầu mưa."
+     "exv": "Cô ấy gọi một chiếc xe trên ứng dụng gọi xe khi trời bắt đầu mưa.",
+
+     "use": "Cụm danh từ chỉ ứng dụng gọi xe; hay đi với order a car on a ride-hailing app. Dùng khi nói về giao thông.",
+
+     "err": "Viết có gạch nối ride-hailing app. Nói order a car on a ride-hailing app, không nói order a car in a ride-hailing app."
     },
     {
      "w": "one-way street",
@@ -10001,7 +13645,11 @@ const CONTENT = {
      "vi": "đường một chiều",
      "col": "turn into a one-way street",
      "ex": "Be careful, this is a one-way street, so do not turn back.",
-     "exv": "Cẩn thận, đây là đường một chiều, nên đừng quay đầu lại."
+     "exv": "Cẩn thận, đây là đường một chiều, nên đừng quay đầu lại.",
+
+     "use": "Cụm danh từ chỉ đường một chiều; hay đi với turn into a one-way street. Dùng khi nói về giao thông.",
+
+     "err": "Viết có gạch nối one-way street. Nói a one-way street, không nói a one way street thiếu gạch nối khi làm tính từ trước danh từ."
     },
     {
      "w": "roundabout",
@@ -10009,7 +13657,11 @@ const CONTENT = {
      "vi": "vòng xuyến, bùng binh giao thông",
      "col": "go around the roundabout",
      "ex": "The bus goes around the roundabout and stops near the market.",
-     "exv": "Xe buýt đi vòng qua vòng xuyến và dừng gần chợ."
+     "exv": "Xe buýt đi vòng qua vòng xuyến và dừng gần chợ.",
+
+     "use": "Danh từ chỉ vòng xuyến; hay đi với go around the roundabout. Dùng khi nói về giao thông.",
+
+     "err": "Viết liền roundabout (một từ), không viết round about hai từ. Nói go around the roundabout, không nói go around roundabout thiếu the."
     },
     {
      "w": "underpass",
@@ -10017,7 +13669,11 @@ const CONTENT = {
      "vi": "đường hầm cho người hoặc xe đi dưới đường lớn",
      "col": "walk through the underpass",
      "ex": "Students walk through the underpass to cross the wide road safely.",
-     "exv": "Học sinh đi qua đường hầm để qua đường lớn một cách an toàn."
+     "exv": "Học sinh đi qua đường hầm để qua đường lớn một cách an toàn.",
+
+     "use": "Danh từ chỉ đường hầm cho người đi bộ; hay đi với walk through the underpass. Dùng khi nói về giao thông.",
+
+     "err": "Viết liền underpass (một từ), không viết under pass hai từ. Nói walk through the underpass, không nói walk under the underpass."
     },
     {
      "w": "footbridge",
@@ -10025,7 +13681,11 @@ const CONTENT = {
      "vi": "cầu vượt dành cho người đi bộ",
      "col": "climb the footbridge",
      "ex": "Old people find it hard to climb the footbridge with heavy bags.",
-     "exv": "Người lớn tuổi thấy khó leo cầu vượt khi mang túi nặng."
+     "exv": "Người lớn tuổi thấy khó leo cầu vượt khi mang túi nặng.",
+
+     "use": "Danh từ chỉ cầu vượt cho người đi bộ; hay đi với climb the footbridge. Dùng khi nói về giao thông.",
+
+     "err": "Viết liền footbridge (một từ), không viết foot bridge hai từ. Nói climb the footbridge, không nói climb footbridge thiếu the."
     },
     {
      "w": "car park",
@@ -10033,7 +13693,11 @@ const CONTENT = {
      "vi": "bãi đỗ xe",
      "col": "a full car park",
      "ex": "The car park near the stadium was full before the match.",
-     "exv": "Bãi đỗ xe gần sân vận động đã đầy trước trận đấu."
+     "exv": "Bãi đỗ xe gần sân vận động đã đầy trước trận đấu.",
+
+     "use": "Cụm danh từ chỉ bãi đỗ xe; hay đi với a full car park. Từ Anh-Anh; tiếng Mỹ nói parking lot.",
+
+     "err": "Car park là từ Anh-Anh — tiếng Mỹ nói parking lot, track này dùng car park. Viết hai từ riêng car park. Nói a full car park, không nói a full parking lot khi viết theo Anh-Anh."
     },
     {
      "w": "rush hour",
@@ -10041,7 +13705,11 @@ const CONTENT = {
      "vi": "giờ cao điểm đông xe",
      "col": "travel outside rush hour",
      "ex": "We leave home early to travel outside rush hour.",
-     "exv": "Chúng tôi rời nhà sớm để đi lại ngoài giờ cao điểm."
+     "exv": "Chúng tôi rời nhà sớm để đi lại ngoài giờ cao điểm.",
+
+     "use": "Cụm danh từ chỉ giờ cao điểm; hay đi với travel outside rush hour. Dùng khi nói về giao thông.",
+
+     "err": "Viết hai từ riêng rush hour, không viết rushhour liền. Nói travel outside rush hour, không nói travel outside of rush hour."
     },
     {
      "w": "traffic jam",
@@ -10049,7 +13717,11 @@ const CONTENT = {
      "vi": "tắc đường, kẹt xe",
      "col": "be stuck in a traffic jam",
      "ex": "The taxi was stuck in a traffic jam for forty minutes.",
-     "exv": "Chiếc taxi bị kẹt trong cảnh tắc đường suốt bốn mươi phút."
+     "exv": "Chiếc taxi bị kẹt trong cảnh tắc đường suốt bốn mươi phút.",
+
+     "use": "Cụm danh từ chỉ tắc đường; hay đi với be stuck in a traffic jam. Dùng khi nói về giao thông.",
+
+     "err": "Viết hai từ riêng traffic jam, không viết trafficjam liền. Nói be stuck in a traffic jam, không nói be stuck in traffic jam thiếu a."
     },
     {
      "w": "get lost",
@@ -10057,7 +13729,11 @@ const CONTENT = {
      "vi": "bị lạc đường",
      "col": "get lost in a new city",
      "ex": "It is easy to get lost in a new city without a map.",
-     "exv": "Rất dễ bị lạc đường ở một thành phố mới nếu không có bản đồ."
+     "exv": "Rất dễ bị lạc đường ở một thành phố mới nếu không có bản đồ.",
+
+     "use": "Cụm động từ chỉ bị lạc đường; hay đi với get lost in a new city. Dùng khi nói về giao thông.",
+
+     "err": "Nói get lost in a new city, không nói get lost at a new city. Đừng nhầm với lose — get lost là bị lạc, lose là làm mất."
     },
     {
      "w": "shortcut",
@@ -10065,7 +13741,11 @@ const CONTENT = {
      "vi": "đường tắt đi nhanh hơn",
      "col": "take a shortcut through the alley",
      "ex": "Local people take a shortcut through the alley to the station.",
-     "exv": "Người dân địa phương đi đường tắt qua con ngõ để ra ga."
+     "exv": "Người dân địa phương đi đường tắt qua con ngõ để ra ga.",
+
+     "use": "Danh từ chỉ đường tắt; hay đi với take a shortcut through the alley. Dùng khi nói về giao thông.",
+
+     "err": "Viết liền shortcut (một từ), không viết short cut hai từ. Nói take a shortcut, không nói take shortcut thiếu a."
     },
     {
      "w": "main road",
@@ -10073,7 +13753,11 @@ const CONTENT = {
      "vi": "đường chính, trục đường lớn",
      "col": "cross the main road carefully",
      "ex": "Look both ways before you cross the main road.",
-     "exv": "Bạn hãy nhìn cả hai phía trước khi qua đường chính."
+     "exv": "Bạn hãy nhìn cả hai phía trước khi qua đường chính.",
+
+     "use": "Cụm danh từ chỉ đường chính; hay đi với cross the main road carefully. Dùng khi nói về giao thông.",
+
+     "err": "Viết hai từ riêng main road, không viết mainroad liền. Nói cross the main road, không nói cross main road thiếu the."
     },
     {
      "w": "side street",
@@ -10081,7 +13765,11 @@ const CONTENT = {
      "vi": "đường nhỏ, phố phụ bên cạnh đường chính",
      "col": "a quiet side street",
      "ex": "Our house is on a quiet side street near a small park.",
-     "exv": "Nhà chúng tôi ở trên một con phố phụ yên tĩnh gần một công viên nhỏ."
+     "exv": "Nhà chúng tôi ở trên một con phố phụ yên tĩnh gần một công viên nhỏ.",
+
+     "use": "Cụm danh từ chỉ đường nhỏ; hay đi với a quiet side street. Dùng khi nói về giao thông.",
+
+     "err": "Viết hai từ riêng side street, không viết sidestreet liền. Nói a quiet side street, không nói a quiet street side."
     },
     {
      "w": "street sign",
@@ -10089,7 +13777,11 @@ const CONTENT = {
      "vi": "biển tên đường hoặc biển chỉ đường",
      "col": "read the street sign",
      "ex": "Read the street sign to check you are on the right road.",
-     "exv": "Bạn hãy đọc biển tên đường để kiểm tra xem mình có đang ở đúng đường không."
+     "exv": "Bạn hãy đọc biển tên đường để kiểm tra xem mình có đang ở đúng đường không.",
+
+     "use": "Cụm danh từ chỉ biển tên đường; hay đi với read the street sign. Dùng khi nói về giao thông.",
+
+     "err": "Viết hai từ riêng street sign, không viết streetsign liền. Nói read the street sign, không nói read street sign thiếu the."
     },
     {
      "w": "navigation app",
@@ -10097,7 +13789,11 @@ const CONTENT = {
      "vi": "ứng dụng dẫn đường, chỉ đường trên điện thoại",
      "col": "follow a navigation app",
      "ex": "The driver followed a navigation app to avoid the closed road.",
-     "exv": "Tài xế làm theo ứng dụng dẫn đường để tránh con đường đang đóng."
+     "exv": "Tài xế làm theo ứng dụng dẫn đường để tránh con đường đang đóng.",
+
+     "use": "Cụm danh từ chỉ ứng dụng dẫn đường; hay đi với follow a navigation app. Dùng khi nói về giao thông.",
+
+     "err": "Viết hai từ riêng navigation app, không viết navigationapp liền. Nói follow a navigation app, không nói follow navigation app thiếu a."
     },
     {
      "w": "detour",
@@ -10105,7 +13801,11 @@ const CONTENT = {
      "vi": "đoạn đường vòng để tránh chỗ tắc hoặc đang sửa đường",
      "col": "take a detour",
      "ex": "The bus took a detour because the main road was closed.",
-     "exv": "Xe buýt đi đường vòng vì đường chính đang đóng."
+     "exv": "Xe buýt đi đường vòng vì đường chính đang đóng.",
+
+     "use": "Danh từ chỉ đoạn đường vòng; hay đi với take a detour. Động từ detour nghĩa là đi đường vòng.",
+
+     "err": "Đừng nhầm detour với shortcut: detour là đường vòng tránh tắc, shortcut là đường tắt. Nói take a detour, không nói take detour thiếu a."
     },
    ]
   },
@@ -10120,7 +13820,11 @@ const CONTENT = {
      "vi": "bạn cùng trường",
      "col": "an old schoolmate",
      "ex": "I met an old schoolmate at the book fair last week.",
-     "exv": "Tôi gặp một bạn cùng trường cũ ở hội sách tuần trước."
+     "exv": "Tôi gặp một bạn cùng trường cũ ở hội sách tuần trước.",
+
+     "use": "Danh từ chỉ bạn cùng trường; hay đi với an old schoolmate. Dùng khi nói về trường học.",
+
+     "err": "Viết liền schoolmate (một từ), không viết school mate hai từ. Đừng nhầm với classmate — schoolmate là bạn cùng trường, classmate là bạn cùng lớp."
     },
     {
      "w": "best friend",
@@ -10128,7 +13832,11 @@ const CONTENT = {
      "vi": "bạn thân nhất",
      "col": "my best friend since childhood",
      "ex": "Linh is my best friend, and we tell each other everything.",
-     "exv": "Linh là bạn thân nhất của tôi, và chúng tôi kể cho nhau nghe mọi chuyện."
+     "exv": "Linh là bạn thân nhất của tôi, và chúng tôi kể cho nhau nghe mọi chuyện.",
+
+     "use": "Cụm danh từ chỉ bạn thân nhất; hay đi với my best friend since childhood. Dùng khi nói về trường học.",
+
+     "err": "Viết hai từ riêng best friend, không viết bestfriend liền. Nói my best friend, không nói my best friends số nhiều khi chỉ một người."
     },
     {
      "w": "group project",
@@ -10136,7 +13844,11 @@ const CONTENT = {
      "vi": "bài tập dự án làm theo nhóm",
      "col": "finish a group project",
      "ex": "Our class finished a group project about clean water.",
-     "exv": "Lớp chúng tôi đã hoàn thành một dự án nhóm về nước sạch."
+     "exv": "Lớp chúng tôi đã hoàn thành một dự án nhóm về nước sạch.",
+
+     "use": "Cụm danh từ chỉ bài tập dự án theo nhóm; hay đi với finish a group project. Dùng khi nói về trường học.",
+
+     "err": "Viết hai từ riêng group project, không viết groupproject liền. Nói finish a group project, không nói finish group project thiếu a."
     },
     {
      "w": "homework",
@@ -10144,7 +13856,11 @@ const CONTENT = {
      "vi": "bài tập về nhà",
      "col": "do homework after dinner",
      "ex": "The children do their homework after dinner every day.",
-     "exv": "Các em nhỏ làm bài tập về nhà sau bữa tối mỗi ngày."
+     "exv": "Các em nhỏ làm bài tập về nhà sau bữa tối mỗi ngày.",
+
+     "use": "Danh từ không đếm được chỉ bài tập về nhà; hay đi với do homework after dinner. Dùng khi nói về trường học.",
+
+     "err": "Đừng thêm -s: homework không đếm được. Nói do homework, không nói do homeworks."
     },
     {
      "w": "break",
@@ -10162,7 +13878,11 @@ const CONTENT = {
      "vi": "chuyến đi tham quan do trường tổ chức",
      "col": "go on a school trip",
      "ex": "Our class went on a school trip to a farm near the city.",
-     "exv": "Lớp chúng tôi đi tham quan một nông trại gần thành phố do trường tổ chức."
+     "exv": "Lớp chúng tôi đi tham quan một nông trại gần thành phố do trường tổ chức.",
+
+     "use": "Cụm danh từ chỉ chuyến tham quan của trường; hay đi với go on a school trip. Dùng khi nói về trường học.",
+
+     "err": "Viết hai từ riêng school trip, không viết schooltrip liền. Nói go on a school trip, không nói go to a school trip."
     },
     {
      "w": "school uniform",
@@ -10170,7 +13890,11 @@ const CONTENT = {
      "vi": "đồng phục học sinh",
      "col": "wear a school uniform",
      "ex": "Students in this school wear a school uniform with white shirts.",
-     "exv": "Học sinh trường này mặc đồng phục với áo sơ mi trắng."
+     "exv": "Học sinh trường này mặc đồng phục với áo sơ mi trắng.",
+
+     "use": "Cụm danh từ chỉ đồng phục học sinh; hay đi với wear a school uniform. Dùng khi nói về trường học.",
+
+     "err": "Viết hai từ riêng school uniform, không viết schooluniform liền. Nói wear a school uniform, không nói wear school uniform thiếu a."
     },
     {
      "w": "school bag",
@@ -10178,7 +13902,11 @@ const CONTENT = {
      "vi": "cặp sách đi học",
      "col": "a heavy school bag",
      "ex": "His school bag is heavy because of all the story books.",
-     "exv": "Cặp sách của cậu ấy nặng vì toàn sách truyện."
+     "exv": "Cặp sách của cậu ấy nặng vì toàn sách truyện.",
+
+     "use": "Cụm danh từ chỉ cặp sách; hay đi với a heavy school bag. Dùng khi nói về trường học.",
+
+     "err": "Viết hai từ riêng school bag theo thẻ này, không viết schoolbag liền. Nói a heavy school bag, không nói a heavy bag school."
     },
     {
      "w": "pencil case",
@@ -10186,7 +13914,11 @@ const CONTENT = {
      "vi": "hộp bút",
      "col": "keep pens in a pencil case",
      "ex": "She keeps her pens and ruler in a bright red pencil case.",
-     "exv": "Cô ấy để bút và thước trong một hộp bút màu đỏ tươi."
+     "exv": "Cô ấy để bút và thước trong một hộp bút màu đỏ tươi.",
+
+     "use": "Cụm danh từ chỉ hộp bút; hay đi với keep pens in a pencil case. Dùng khi nói về trường học.",
+
+     "err": "Viết hai từ riêng pencil case, không viết pencilcase liền. Nói keep pens in a pencil case, không nói keep pens in pencil case thiếu a."
     },
     {
      "w": "notebook",
@@ -10194,7 +13926,11 @@ const CONTENT = {
      "vi": "quyển vở ghi chép",
      "col": "write in a notebook",
      "ex": "He writes new English words in a small notebook every day.",
-     "exv": "Anh ấy viết từ tiếng Anh mới vào một quyển vở nhỏ mỗi ngày."
+     "exv": "Anh ấy viết từ tiếng Anh mới vào một quyển vở nhỏ mỗi ngày.",
+
+     "use": "Danh từ chỉ quyển vở ghi chép; hay đi với write in a notebook. Dùng khi nói về trường học.",
+
+     "err": "Viết liền notebook (một từ), không viết note book hai từ. Nói write in a notebook, không nói write in notebook thiếu a."
     },
     {
      "w": "classroom",
@@ -10202,7 +13938,11 @@ const CONTENT = {
      "vi": "phòng học, lớp học",
      "col": "a bright classroom",
      "ex": "Our classroom has six windows and a wall of student drawings.",
-     "exv": "Phòng học của chúng tôi có sáu cửa sổ và một bức tường đầy tranh vẽ của học sinh."
+     "exv": "Phòng học của chúng tôi có sáu cửa sổ và một bức tường đầy tranh vẽ của học sinh.",
+
+     "use": "Danh từ chỉ phòng học; hay đi với a bright classroom. Dùng khi nói về trường học.",
+
+     "err": "Viết liền classroom (một từ), không viết class room hai từ. Nói a bright classroom, không nói a bright class room."
     },
     {
      "w": "playground",
@@ -10210,7 +13950,11 @@ const CONTENT = {
      "vi": "sân chơi trong trường",
      "col": "play in the playground",
      "ex": "The younger children play in the playground after lunch.",
-     "exv": "Các em nhỏ hơn chơi ở sân chơi của trường sau bữa trưa."
+     "exv": "Các em nhỏ hơn chơi ở sân chơi của trường sau bữa trưa.",
+
+     "use": "Danh từ chỉ sân chơi trong trường; hay đi với play in the playground. Dùng khi nói về trường học.",
+
+     "err": "Viết liền playground (một từ), không viết play ground hai từ. Nói play in the playground, không nói play in playground thiếu the."
     },
     {
      "w": "principal",
@@ -10218,7 +13962,11 @@ const CONTENT = {
      "vi": "hiệu trưởng của trường",
      "col": "meet the principal",
      "ex": "The new principal spoke to all students on Monday morning.",
-     "exv": "Hiệu trưởng mới đã nói chuyện với toàn thể học sinh vào sáng thứ Hai."
+     "exv": "Hiệu trưởng mới đã nói chuyện với toàn thể học sinh vào sáng thứ Hai.",
+
+     "use": "Danh từ chỉ hiệu trưởng; hay đi với meet the principal. Dùng khi nói về trường học.",
+
+     "err": "Đừng nhầm principal với principle: principal là hiệu trưởng, principle là nguyên tắc. Nói meet the principal, không nói meet the principle."
     },
     {
      "w": "form tutor",
@@ -10226,7 +13974,11 @@ const CONTENT = {
      "vi": "giáo viên chủ nhiệm lớp",
      "col": "ask the form tutor",
      "ex": "If you feel unwell, tell your form tutor at once.",
-     "exv": "Nếu bạn cảm thấy không khỏe, hãy báo ngay cho giáo viên chủ nhiệm."
+     "exv": "Nếu bạn cảm thấy không khỏe, hãy báo ngay cho giáo viên chủ nhiệm.",
+
+     "use": "Cụm danh từ chỉ giáo viên chủ nhiệm; hay đi với ask the form tutor. Từ Anh-Anh; tiếng Mỹ nói homeroom teacher.",
+
+     "err": "Form tutor là từ Anh-Anh — tiếng Mỹ nói homeroom teacher, track này dùng form tutor. Viết hai từ riêng form tutor. Nói ask the form tutor, không nói ask form tutor thiếu the."
     },
     {
      "w": "class monitor",
@@ -10234,7 +13986,11 @@ const CONTENT = {
      "vi": "lớp trưởng, bạn học sinh giúp cô giáo quản lớp",
      "col": "our class monitor",
      "ex": "Our class monitor reminds everyone about the school trip on Friday.",
-     "exv": "Lớp trưởng nhắc mọi người về chuyến đi dã ngoại của trường vào thứ Sáu."
+     "exv": "Lớp trưởng nhắc mọi người về chuyến đi dã ngoại của trường vào thứ Sáu.",
+
+     "use": "Cụm danh từ chỉ lớp trưởng; hay đi với our class monitor. Dùng khi nói về trường học.",
+
+     "err": "Viết hai từ riêng class monitor, không viết classmonitor liền. Nói our class monitor, không nói our monitor class."
     },
     {
      "w": "seatmate",
@@ -10242,7 +13998,11 @@ const CONTENT = {
      "vi": "bạn ngồi cùng bàn hoặc cùng chỗ",
      "col": "share a book with my seatmate",
      "ex": "I share my book with my seatmate when she forgets hers.",
-     "exv": "Tôi chia sẻ sách với bạn ngồi cùng bàn khi cô ấy quên mang sách."
+     "exv": "Tôi chia sẻ sách với bạn ngồi cùng bàn khi cô ấy quên mang sách.",
+
+     "use": "Danh từ chỉ bạn ngồi cùng bàn; hay đi với share a book with my seatmate. Dùng khi nói về trường học.",
+
+     "err": "Viết liền seatmate (một từ), không viết seat mate hai từ. Đừng nhầm với classmate — seatmate là bạn ngồi cùng bàn, classmate là bạn cùng lớp."
     },
     {
      "w": "class party",
@@ -10250,7 +14010,11 @@ const CONTENT = {
      "vi": "buổi liên hoan của lớp",
      "col": "hold a class party",
      "ex": "We held a class party with songs and fruit juice before the holiday.",
-     "exv": "Chúng tôi tổ chức buổi liên hoan lớp với các bài hát và nước trái cây trước kỳ nghỉ."
+     "exv": "Chúng tôi tổ chức buổi liên hoan lớp với các bài hát và nước trái cây trước kỳ nghỉ.",
+
+     "use": "Cụm danh từ chỉ buổi liên hoan của lớp; hay đi với hold a class party. Dùng khi nói về trường học.",
+
+     "err": "Viết hai từ riêng class party, không viết classparty liền. Nói hold a class party, không nói hold class party thiếu a."
     },
     {
      "w": "pen friend",
@@ -10258,7 +14022,11 @@ const CONTENT = {
      "vi": "bạn qua thư, bạn thư từ ở xa",
      "col": "write to a pen friend",
      "ex": "She writes to a pen friend in Japan about school life.",
-     "exv": "Cô ấy viết thư cho một người bạn qua thư ở Nhật Bản về cuộc sống ở trường."
+     "exv": "Cô ấy viết thư cho một người bạn qua thư ở Nhật Bản về cuộc sống ở trường.",
+
+     "use": "Cụm danh từ chỉ bạn qua thư; hay đi với write to a pen friend. Dùng khi nói về trường học.",
+
+     "err": "Viết hai từ riêng pen friend theo thẻ này, không viết penfriend liền. Nói write to a pen friend, không nói write a pen friend thiếu to."
     },
     {
      "w": "schoolyard",
@@ -10266,7 +14034,11 @@ const CONTENT = {
      "vi": "sân trường",
      "col": "sing in the schoolyard",
      "ex": "Every Monday, students sing the national song in the schoolyard.",
-     "exv": "Mỗi thứ Hai, học sinh hát quốc ca ở sân trường."
+     "exv": "Mỗi thứ Hai, học sinh hát quốc ca ở sân trường.",
+
+     "use": "Danh từ chỉ sân trường; hay đi với sing in the schoolyard. Dùng khi nói về trường học.",
+
+     "err": "Viết liền schoolyard (một từ), không viết school yard hai từ. Nói sing in the schoolyard, không nói sing on the schoolyard."
     }
    ]
   },
@@ -10281,7 +14053,11 @@ const CONTENT = {
      "vi": "buổi họp mặt đoàn tụ gia đình",
      "col": "a big family reunion",
      "ex": "Our family reunion in the village brought together forty relatives.",
-     "exv": "Buổi họp mặt gia đình ở quê đã quy tụ bốn mươi người họ hàng."
+     "exv": "Buổi họp mặt gia đình ở quê đã quy tụ bốn mươi người họ hàng.",
+
+     "use": "Cụm danh từ chỉ buổi họp mặt đoàn tụ gia đình; hay đi với a big family reunion. Dùng khi nói về gia đình.",
+
+     "err": "Viết hai từ riêng family reunion, không viết familyreunion liền. Nói a big family reunion, không nói a big family reunions số nhiều."
     },
     {
      "w": "wedding anniversary",
@@ -10289,7 +14065,11 @@ const CONTENT = {
      "vi": "kỷ niệm ngày cưới",
      "col": "celebrate a wedding anniversary",
      "ex": "My parents celebrated their thirtieth wedding anniversary with a small dinner.",
-     "exv": "Bố mẹ tôi kỷ niệm ba mươi năm ngày cưới bằng một bữa tối nhỏ."
+     "exv": "Bố mẹ tôi kỷ niệm ba mươi năm ngày cưới bằng một bữa tối nhỏ.",
+
+     "use": "Cụm danh từ chỉ kỷ niệm ngày cưới; hay đi với celebrate a wedding anniversary. Dùng khi nói về gia đình.",
+
+     "err": "Viết hai từ riêng wedding anniversary, không viết weddinganniversary liền. Nói celebrate a wedding anniversary, không nói celebrate wedding anniversary thiếu a."
     },
     {
      "w": "baby shower",
@@ -10297,7 +14077,11 @@ const CONTENT = {
      "vi": "tiệc mừng em bé sắp chào đời",
      "col": "hold a baby shower",
      "ex": "Her sisters held a baby shower with cakes and tiny clothes.",
-     "exv": "Các chị của cô ấy tổ chức tiệc mừng em bé sắp chào đời với bánh và quần áo nhỏ xinh."
+     "exv": "Các chị của cô ấy tổ chức tiệc mừng em bé sắp chào đời với bánh và quần áo nhỏ xinh.",
+
+     "use": "Cụm danh từ chỉ tiệc mừng em bé sắp chào đời; hay đi với hold a baby shower. Dùng khi nói về gia đình.",
+
+     "err": "Viết hai từ riêng baby shower, không viết babyshower liền. Nói hold a baby shower, không nói hold baby shower thiếu a."
     },
     {
      "w": "housewarming party",
@@ -10305,7 +14089,11 @@ const CONTENT = {
      "vi": "tiệc tân gia, mừng nhà mới",
      "col": "invite friends to a housewarming party",
      "ex": "They invited close friends to a housewarming party last Sunday.",
-     "exv": "Họ mời bạn thân đến tiệc tân gia vào chủ nhật tuần trước."
+     "exv": "Họ mời bạn thân đến tiệc tân gia vào chủ nhật tuần trước.",
+
+     "use": "Cụm danh từ chỉ tiệc tân gia; hay đi với invite friends to a housewarming party. Dùng khi nói về gia đình.",
+
+     "err": "Viết hai từ riêng housewarming party, không viết housewarmingparty liền. Nói invite friends to a housewarming party, không nói invite friends to housewarming party thiếu a."
     },
     {
      "w": "birthday party",
@@ -10313,7 +14101,11 @@ const CONTENT = {
      "vi": "tiệc sinh nhật",
      "col": "a surprise birthday party",
      "ex": "We planned a surprise birthday party for Grandma at her house.",
-     "exv": "Chúng tôi lên kế hoạch tổ chức tiệc sinh nhật bất ngờ cho bà tại nhà bà."
+     "exv": "Chúng tôi lên kế hoạch tổ chức tiệc sinh nhật bất ngờ cho bà tại nhà bà.",
+
+     "use": "Cụm danh từ chỉ tiệc sinh nhật; hay đi với a surprise birthday party. Dùng khi nói về gia đình.",
+
+     "err": "Viết hai từ riêng birthday party, không viết birthdayparty liền. Nói a surprise birthday party, không nói a surprise birthday parties số nhiều."
     },
     {
      "w": "Tet holiday",
@@ -10321,7 +14113,11 @@ const CONTENT = {
      "vi": "kỳ nghỉ Tết Nguyên đán",
      "col": "during the Tet holiday",
      "ex": "During the Tet holiday, trains to the north are always full.",
-     "exv": "Trong kỳ nghỉ Tết Nguyên đán, tàu đi miền Bắc luôn đông kín."
+     "exv": "Trong kỳ nghỉ Tết Nguyên đán, tàu đi miền Bắc luôn đông kín.",
+
+     "use": "Cụm danh từ chỉ kỳ nghỉ Tết Nguyên đán; hay đi với during the Tet holiday. Dùng khi nói về lễ Tết Việt Nam.",
+
+     "err": "Viết Tet với T hoa vì là tên riêng. Nói during the Tet holiday, không nói during Tet holiday thiếu the."
     },
     {
      "w": "Mid-Autumn Festival",
@@ -10329,7 +14125,11 @@ const CONTENT = {
      "vi": "Tết Trung thu",
      "col": "celebrate the Mid-Autumn Festival",
      "ex": "Children carry lanterns and celebrate the Mid-Autumn Festival in the streets.",
-     "exv": "Trẻ em rước đèn và đón Tết Trung thu trên đường phố."
+     "exv": "Trẻ em rước đèn và đón Tết Trung thu trên đường phố.",
+
+     "use": "Cụm danh từ chỉ Tết Trung thu; hay đi với celebrate the Mid-Autumn Festival. Viết hoa vì là tên lễ.",
+
+     "err": "Viết hoa Mid-Autumn Festival vì là tên lễ. Nói celebrate the Mid-Autumn Festival, không nói celebrate Mid-Autumn Festival thiếu the."
     },
     {
      "w": "Lunar New Year",
@@ -10337,7 +14137,11 @@ const CONTENT = {
      "vi": "Tết âm lịch, năm mới theo lịch âm",
      "col": "before Lunar New Year",
      "ex": "Families clean their homes before Lunar New Year.",
-     "exv": "Các gia đình dọn dẹp nhà cửa trước Tết âm lịch."
+     "exv": "Các gia đình dọn dẹp nhà cửa trước Tết âm lịch.",
+
+     "use": "Cụm danh từ chỉ Tết âm lịch; hay đi với before Lunar New Year. Viết hoa vì là tên lễ.",
+
+     "err": "Viết hoa Lunar New Year vì là tên lễ. Nói before Lunar New Year, không nói before Lunar New Years số nhiều."
     },
     {
      "w": "lucky money",
@@ -10345,7 +14149,11 @@ const CONTENT = {
      "vi": "tiền lì xì mừng tuổi đầu năm",
      "col": "give lucky money to children",
      "ex": "Grandparents give lucky money to children in red envelopes.",
-     "exv": "Ông bà lì xì cho các cháu trong những phong bao đỏ."
+     "exv": "Ông bà lì xì cho các cháu trong những phong bao đỏ.",
+
+     "use": "Cụm danh từ chỉ tiền lì xì; hay đi với give lucky money to children. Dùng khi nói về lễ Tết Việt Nam.",
+
+     "err": "Viết hai từ riêng lucky money, không viết luckymoney liền. Nói give lucky money to children, không nói give lucky money for children."
     },
     {
      "w": "family meal",
@@ -10353,7 +14161,11 @@ const CONTENT = {
      "vi": "bữa ăn sum họp của gia đình",
      "col": "a warm family meal",
      "ex": "Sunday lunch is a warm family meal with three generations.",
-     "exv": "Bữa trưa chủ nhật là bữa ăn sum họp ấm cúng của gia đình với ba thế hệ."
+     "exv": "Bữa trưa chủ nhật là bữa ăn sum họp ấm cúng của gia đình với ba thế hệ.",
+
+     "use": "Cụm danh từ chỉ bữa ăn sum họp gia đình; hay đi với a warm family meal. Dùng khi nói về gia đình.",
+
+     "err": "Viết hai từ riêng family meal, không viết familymeal liền. Nói a warm family meal, không nói a warm family meals số nhiều."
     },
     {
      "w": "photo album",
@@ -10361,7 +14173,11 @@ const CONTENT = {
      "vi": "quyển album ảnh gia đình",
      "col": "look at an old photo album",
      "ex": "We looked at an old photo album and laughed at our baby pictures.",
-     "exv": "Chúng tôi xem một quyển album ảnh cũ và cười vì những tấm ảnh hồi bé của mình."
+     "exv": "Chúng tôi xem một quyển album ảnh cũ và cười vì những tấm ảnh hồi bé của mình.",
+
+     "use": "Cụm danh từ chỉ quyển album ảnh; hay đi với look at an old photo album. Dùng khi nói về gia đình.",
+
+     "err": "Viết hai từ riêng photo album, không viết photoalbum liền. Nói look at an old photo album, không nói look at old photo album thiếu an."
     },
     {
      "w": "wrap a gift",
@@ -10369,7 +14185,11 @@ const CONTENT = {
      "vi": "gói một món quà",
      "col": "wrap a gift in red paper",
      "ex": "She wrapped a gift in red paper for her mother's birthday.",
-     "exv": "Cô ấy gói một món quà bằng giấy đỏ cho sinh nhật của mẹ."
+     "exv": "Cô ấy gói một món quà bằng giấy đỏ cho sinh nhật của mẹ.",
+
+     "use": "Cụm động từ chỉ gói một món quà; hay đi với wrap a gift in red paper. Dùng khi nói về gia đình.",
+
+     "err": "Quá khứ là wrapped, nhân đôi p rồi thêm -ed. Nói wrap a gift in red paper, không nói wrap gift in red paper thiếu a."
     },
     {
      "w": "guest list",
@@ -10377,7 +14197,11 @@ const CONTENT = {
      "vi": "danh sách khách mời",
      "col": "write the guest list",
      "ex": "Mum wrote the guest list for the wedding two months early.",
-     "exv": "Mẹ đã viết danh sách khách mời cho đám cưới sớm hai tháng."
+     "exv": "Mẹ đã viết danh sách khách mời cho đám cưới sớm hai tháng.",
+
+     "use": "Cụm danh từ chỉ danh sách khách mời; hay đi với write the guest list. Dùng khi nói về gia đình.",
+
+     "err": "Viết hai từ riêng guest list, không viết guestlist liền. Nói write the guest list, không nói write guest list thiếu the."
     },
     {
      "w": "homecoming",
@@ -10385,7 +14209,11 @@ const CONTENT = {
      "vi": "việc trở về nhà sau thời gian xa quê",
      "col": "a happy homecoming",
      "ex": "His homecoming after three years abroad made the whole family cry.",
-     "exv": "Việc trở về nhà của anh ấy sau ba năm ở nước ngoài khiến cả gia đình rơi nước mắt."
+     "exv": "Việc trở về nhà của anh ấy sau ba năm ở nước ngoài khiến cả gia đình rơi nước mắt.",
+
+     "use": "Danh từ chỉ việc trở về nhà sau thời gian xa quê; hay đi với a happy homecoming. Dùng khi nói về gia đình.",
+
+     "err": "Viết liền homecoming (một từ), không viết home coming hai từ. Nói a happy homecoming, không nói a happy homecomings số nhiều."
     },
     {
      "w": "mooncake",
@@ -10393,7 +14221,11 @@ const CONTENT = {
      "vi": "bánh trung thu",
      "col": "share a mooncake",
      "ex": "We shared a mooncake and drank hot tea under the full moon.",
-     "exv": "Chúng tôi chia nhau một chiếc bánh trung thu và uống trà nóng dưới trăng tròn."
+     "exv": "Chúng tôi chia nhau một chiếc bánh trung thu và uống trà nóng dưới trăng tròn.",
+
+     "use": "Danh từ chỉ bánh trung thu; hay đi với share a mooncake. Dùng khi nói về lễ Tết Việt Nam.",
+
+     "err": "Viết liền mooncake (một từ), không viết moon cake hai từ. Nói share a mooncake, không nói share mooncake thiếu a."
     },
     {
      "w": "dragon dance",
@@ -10401,7 +14233,11 @@ const CONTENT = {
      "vi": "múa rồng trong lễ hội",
      "col": "watch a dragon dance",
      "ex": "Thousands of people watched a dragon dance in the main square.",
-     "exv": "Hàng nghìn người xem múa rồng ở quảng trường chính."
+     "exv": "Hàng nghìn người xem múa rồng ở quảng trường chính.",
+
+     "use": "Cụm danh từ chỉ múa rồng; hay đi với watch a dragon dance. Dùng khi nói về lễ hội.",
+
+     "err": "Viết hai từ riêng dragon dance, không viết dragondance liền. Nói watch a dragon dance, không nói watch dragon dance thiếu a."
     },
     {
      "w": "lantern",
@@ -10409,7 +14245,11 @@ const CONTENT = {
      "vi": "đèn lồng",
      "col": "carry a star lantern",
      "ex": "Each child carried a star lantern during the festival night.",
-     "exv": "Mỗi em nhỏ cầm một chiếc đèn lồng hình ngôi sao trong đêm lễ hội."
+     "exv": "Mỗi em nhỏ cầm một chiếc đèn lồng hình ngôi sao trong đêm lễ hội.",
+
+     "use": "Danh từ chỉ đèn lồng; hay đi với carry a star lantern. Dùng khi nói về lễ hội.",
+
+     "err": "Đừng nhầm lantern với lamp: lantern là đèn lồng, lamp là đèn bàn. Nói carry a star lantern, không nói carry star lantern thiếu a."
     },
     {
      "w": "fireworks",
@@ -10417,7 +14257,11 @@ const CONTENT = {
      "vi": "pháo hoa",
      "col": "watch fireworks at midnight",
      "ex": "We watched fireworks at midnight by the river on New Year's Eve.",
-     "exv": "Chúng tôi xem pháo hoa lúc nửa đêm bên bờ sông vào đêm giao thừa."
+     "exv": "Chúng tôi xem pháo hoa lúc nửa đêm bên bờ sông vào đêm giao thừa.",
+
+     "use": "Danh từ số nhiều chỉ pháo hoa; hay đi với watch fireworks at midnight. Dùng khi nói về lễ hội.",
+
+     "err": "Fireworks luôn dùng số nhiều, nói watch fireworks. Đừng nhầm với firework — firework số ít chỉ một quả pháo hoa."
     },
     {
      "w": "five-fruit tray",
@@ -10425,7 +14269,11 @@ const CONTENT = {
      "vi": "mâm ngũ quả ngày Tết",
      "col": "prepare a five-fruit tray",
      "ex": "Every Tet, my mother prepares a five-fruit tray for the altar table.",
-     "exv": "Mỗi dịp Tết, mẹ tôi chuẩn bị một mâm ngũ quả cho bàn thờ."
+     "exv": "Mỗi dịp Tết, mẹ tôi chuẩn bị một mâm ngũ quả cho bàn thờ.",
+
+     "use": "Cụm danh từ chỉ mâm ngũ quả; hay đi với prepare a five-fruit tray. Dùng khi nói về lễ Tết Việt Nam.",
+
+     "err": "Viết có gạch nối five-fruit tray. Nói prepare a five-fruit tray, không nói prepare five-fruit tray thiếu a."
     },
     {
      "w": "year-end party",
@@ -10433,7 +14281,11 @@ const CONTENT = {
      "vi": "tiệc tất niên cuối năm",
      "col": "a company year-end party",
      "ex": "The company year-end party had music, games, and lucky draws.",
-     "exv": "Tiệc tất niên của công ty có âm nhạc, trò chơi và bốc thăm may mắn."
+     "exv": "Tiệc tất niên của công ty có âm nhạc, trò chơi và bốc thăm may mắn.",
+
+     "use": "Cụm danh từ chỉ tiệc tất niên; hay đi với a company year-end party. Dùng khi nói về lễ Tết Việt Nam.",
+
+     "err": "Viết có gạch nối year-end party. Nói a company year-end party, không nói a company year end party thiếu gạch nối."
     }
    ]
   },
@@ -10448,7 +14300,11 @@ const CONTENT = {
      "vi": "cửa hàng bán hàng trên mạng",
      "col": "buy from an online store",
      "ex": "I buy books from an online store that delivers to my village.",
-     "exv": "Tôi mua sách từ một cửa hàng trực tuyến có giao hàng đến làng của tôi."
+     "exv": "Tôi mua sách từ một cửa hàng trực tuyến có giao hàng đến làng của tôi.",
+
+     "use": "Cụm danh từ chỉ cửa hàng trên mạng; hay đi với buy from an online store. Dùng khi nói về mua sắm.",
+
+     "err": "Viết hai từ riêng online store, không viết onlinestore liền. Nói buy from an online store, không nói buy from online store thiếu an."
     },
     {
      "w": "add to cart",
@@ -10456,7 +14312,11 @@ const CONTENT = {
      "vi": "thêm sản phẩm vào giỏ hàng trực tuyến",
      "col": "add a shirt to the cart",
      "ex": "He added a shirt to the cart but waited for a sale before paying.",
-     "exv": "Anh ấy thêm một chiếc áo vào giỏ hàng nhưng chờ đợt giảm giá mới thanh toán."
+     "exv": "Anh ấy thêm một chiếc áo vào giỏ hàng nhưng chờ đợt giảm giá mới thanh toán.",
+
+     "use": "Cụm động từ chỉ thêm sản phẩm vào giỏ hàng; hay đi với add a shirt to the cart. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Nói add a shirt to the cart, không nói add a shirt in the cart. Đừng nhầm với buy — add to cart là thêm vào giỏ, buy là mua."
     },
     {
      "w": "checkout",
@@ -10464,7 +14324,11 @@ const CONTENT = {
      "vi": "bước thanh toán khi mua hàng trực tuyến",
      "col": "go to checkout",
      "ex": "Check the total price carefully when you go to checkout.",
-     "exv": "Bạn hãy kiểm tra kỹ tổng số tiền khi đến bước thanh toán."
+     "exv": "Bạn hãy kiểm tra kỹ tổng số tiền khi đến bước thanh toán.",
+
+     "use": "Danh từ chỉ bước thanh toán; hay đi với go to checkout. Động từ check out viết rời nghĩa là thanh toán.",
+
+     "err": "Viết liền checkout (một từ) khi làm danh từ; check out viết rời khi làm động từ. Nói go to checkout, không nói go to the checkout khi chỉ bước thanh toán trực tuyến."
     },
     {
      "w": "promo code",
@@ -10472,7 +14336,11 @@ const CONTENT = {
      "vi": "mã khuyến mãi để được giảm giá",
      "col": "enter a promo code",
      "ex": "Enter the promo code before you pay to save twenty thousand dong.",
-     "exv": "Bạn nhập mã khuyến mãi trước khi thanh toán để tiết kiệm hai mươi nghìn đồng."
+     "exv": "Bạn nhập mã khuyến mãi trước khi thanh toán để tiết kiệm hai mươi nghìn đồng.",
+
+     "use": "Cụm danh từ chỉ mã khuyến mãi; hay đi với enter a promo code. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Viết hai từ riêng promo code, không viết promocode liền. Nói enter a promo code, không nói enter promo code thiếu a."
     },
     {
      "w": "free shipping",
@@ -10480,7 +14348,11 @@ const CONTENT = {
      "vi": "miễn phí vận chuyển, giao hàng không mất phí",
      "col": "offer free shipping",
      "ex": "This shop offers free shipping for orders over three hundred thousand dong.",
-     "exv": "Cửa hàng này miễn phí vận chuyển cho đơn hàng trên ba trăm nghìn đồng."
+     "exv": "Cửa hàng này miễn phí vận chuyển cho đơn hàng trên ba trăm nghìn đồng.",
+
+     "use": "Cụm danh từ chỉ miễn phí vận chuyển; hay đi với offer free shipping. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Viết hai từ riêng free shipping, không viết freeshipping liền. Nói offer free shipping, không nói offer free ship."
     },
     {
      "w": "delivery fee",
@@ -10488,7 +14360,11 @@ const CONTENT = {
      "vi": "phí giao hàng",
      "col": "pay a small delivery fee",
      "ex": "We paid a small delivery fee because our house is far from the city.",
-     "exv": "Chúng tôi trả một khoản phí giao hàng nhỏ vì nhà chúng tôi xa thành phố."
+     "exv": "Chúng tôi trả một khoản phí giao hàng nhỏ vì nhà chúng tôi xa thành phố.",
+
+     "use": "Cụm danh từ chỉ phí giao hàng; hay đi với pay a small delivery fee. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Viết hai từ riêng delivery fee, không viết deliveryfee liền. Nói pay a small delivery fee, không nói pay small delivery fee thiếu a."
     },
     {
      "w": "track my order",
@@ -10496,7 +14372,11 @@ const CONTENT = {
      "vi": "theo dõi hành trình đơn hàng",
      "col": "track my order on the app",
      "ex": "I can track my order on the app and see the driver on the map.",
-     "exv": "Tôi có thể theo dõi đơn hàng trên ứng dụng và thấy tài xế trên bản đồ."
+     "exv": "Tôi có thể theo dõi đơn hàng trên ứng dụng và thấy tài xế trên bản đồ.",
+
+     "use": "Cụm động từ chỉ theo dõi đơn hàng; hay đi với track my order on the app. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Nói track my order on the app, không nói track order on the app thiếu my. Đừng nhầm với follow — track là theo dõi hành trình, follow là theo dõi nói chung."
     },
     {
      "w": "return policy",
@@ -10504,7 +14384,11 @@ const CONTENT = {
      "vi": "chính sách đổi trả hàng",
      "col": "read the return policy",
      "ex": "Read the return policy before you buy shoes online.",
-     "exv": "Bạn hãy đọc chính sách đổi trả trước khi mua giày trực tuyến."
+     "exv": "Bạn hãy đọc chính sách đổi trả trước khi mua giày trực tuyến.",
+
+     "use": "Cụm danh từ chỉ chính sách đổi trả; hay đi với read the return policy. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Viết hai từ riêng return policy, không viết returnpolicy liền. Nói read the return policy, không nói read return policy thiếu the."
     },
     {
      "w": "money-back guarantee",
@@ -10512,7 +14396,11 @@ const CONTENT = {
      "vi": "cam kết hoàn tiền nếu khách không hài lòng",
      "col": "a 30-day money-back guarantee",
      "ex": "The online store offers a 30-day money-back guarantee on all headphones.",
-     "exv": "Cửa hàng trực tuyến cam kết hoàn tiền trong 30 ngày cho mọi tai nghe."
+     "exv": "Cửa hàng trực tuyến cam kết hoàn tiền trong 30 ngày cho mọi tai nghe.",
+
+     "use": "Cụm danh từ chỉ cam kết hoàn tiền; hay đi với a 30-day money-back guarantee. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Viết có gạch nối money-back guarantee. Nói a 30-day money-back guarantee, không nói a 30 days money-back guarantee."
     },
     {
      "w": "gift card",
@@ -10520,7 +14408,11 @@ const CONTENT = {
      "vi": "thẻ quà tặng có sẵn tiền trong thẻ để mua hàng",
      "col": "a gift card for her birthday",
      "ex": "He received a gift card and used it to buy a backpack online.",
-     "exv": "Anh ấy nhận được một thẻ quà tặng và dùng nó để mua một chiếc ba lô trên mạng."
+     "exv": "Anh ấy nhận được một thẻ quà tặng và dùng nó để mua một chiếc ba lô trên mạng.",
+
+     "use": "Cụm danh từ chỉ thẻ quà tặng; hay đi với a gift card for her birthday. Dùng khi nói về mua sắm.",
+
+     "err": "Viết hai từ riêng gift card, không viết giftcard liền. Nói a gift card for her birthday, không nói a gift card to her birthday."
     },
     {
      "w": "flash sale",
@@ -10528,7 +14420,11 @@ const CONTENT = {
      "vi": "đợt bán giảm giá chớp nhoáng trong thời gian ngắn",
      "col": "a flash sale at noon",
      "ex": "The flash sale at noon sold out all the cheap headphones in minutes.",
-     "exv": "Đợt bán giảm giá chớp nhoáng lúc trưa đã bán hết mọi tai nghe giá rẻ trong vài phút."
+     "exv": "Đợt bán giảm giá chớp nhoáng lúc trưa đã bán hết mọi tai nghe giá rẻ trong vài phút.",
+
+     "use": "Cụm danh từ chỉ đợt bán giảm giá chớp nhoáng; hay đi với a flash sale at noon. Dùng khi nói về mua sắm.",
+
+     "err": "Viết hai từ riêng flash sale, không viết flashsale liền. Nói a flash sale at noon, không nói a flash sale in noon."
     },
     {
      "w": "wishlist",
@@ -10536,7 +14432,11 @@ const CONTENT = {
      "vi": "danh sách món muốn mua để lưu lại sau",
      "col": "save shoes to my wishlist",
      "ex": "I saved those shoes to my wishlist for next month.",
-     "exv": "Tôi lưu đôi giày đó vào danh sách muốn mua cho tháng sau."
+     "exv": "Tôi lưu đôi giày đó vào danh sách muốn mua cho tháng sau.",
+
+     "use": "Danh từ chỉ danh sách món muốn mua; hay đi với save shoes to my wishlist. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Viết liền wishlist (một từ), không viết wish list hai từ. Nói save shoes to my wishlist, không nói save shoes to wishlist thiếu my."
     },
     {
      "w": "product review",
@@ -10544,7 +14444,11 @@ const CONTENT = {
      "vi": "bài đánh giá sản phẩm của người mua trước",
      "col": "read a product review",
      "ex": "Read a product review with photos before you trust a new seller.",
-     "exv": "Bạn hãy đọc bài đánh giá sản phẩm có ảnh trước khi tin một người bán mới."
+     "exv": "Bạn hãy đọc bài đánh giá sản phẩm có ảnh trước khi tin một người bán mới.",
+
+     "use": "Cụm danh từ chỉ bài đánh giá sản phẩm; hay đi với read a product review. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Viết hai từ riêng product review, không viết productreview liền. Nói read a product review, không nói read product review thiếu a."
     },
     {
      "w": "star rating",
@@ -10552,7 +14456,11 @@ const CONTENT = {
      "vi": "điểm đánh giá theo số sao",
      "col": "a high star rating",
      "ex": "A high star rating does not always mean the product is good.",
-     "exv": "Điểm đánh giá nhiều sao không phải lúc nào cũng có nghĩa sản phẩm tốt."
+     "exv": "Điểm đánh giá nhiều sao không phải lúc nào cũng có nghĩa sản phẩm tốt.",
+
+     "use": "Cụm danh từ chỉ điểm đánh giá theo số sao; hay đi với a high star rating. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Viết hai từ riêng star rating, không viết starrating liền. Nói a high star rating, không nói a high stars rating."
     },
     {
      "w": "size chart",
@@ -10560,7 +14468,11 @@ const CONTENT = {
      "vi": "bảng kích cỡ quần áo hoặc giày",
      "col": "check the size chart",
      "ex": "Check the size chart because this brand runs small.",
-     "exv": "Bạn hãy xem bảng kích cỡ vì thương hiệu này có kích thước nhỏ hơn bình thường."
+     "exv": "Bạn hãy xem bảng kích cỡ vì thương hiệu này có kích thước nhỏ hơn bình thường.",
+
+     "use": "Cụm danh từ chỉ bảng kích cỡ; hay đi với check the size chart. Dùng khi nói về mua sắm.",
+
+     "err": "Viết hai từ riêng size chart, không viết sizechart liền. Nói check the size chart, không nói check size chart thiếu the."
     },
     {
      "w": "sold out",
@@ -10568,7 +14480,11 @@ const CONTENT = {
      "vi": "đã bán hết, hết hàng",
      "col": "the red dress is sold out",
      "ex": "Sorry, the red dress in your size is sold out.",
-     "exv": "Xin lỗi, chiếc váy đỏ đúng cỡ của bạn đã bán hết."
+     "exv": "Xin lỗi, chiếc váy đỏ đúng cỡ của bạn đã bán hết.",
+
+     "use": "Cụm tính từ chỉ đã bán hết; hay đi với the red dress is sold out. Dùng khi nói về mua sắm.",
+
+     "err": "Viết hai từ riêng sold out, không viết soldout liền. Nói the red dress is sold out, không nói the red dress is sell out."
     },
     {
      "w": "cash on delivery",
@@ -10576,7 +14492,11 @@ const CONTENT = {
      "vi": "thanh toán tiền mặt khi nhận hàng",
      "col": "pay cash on delivery",
      "ex": "Many older buyers prefer to pay cash on delivery.",
-     "exv": "Nhiều người mua lớn tuổi thích thanh toán tiền mặt khi nhận hàng."
+     "exv": "Nhiều người mua lớn tuổi thích thanh toán tiền mặt khi nhận hàng.",
+
+     "use": "Cụm danh từ chỉ thanh toán tiền mặt khi nhận hàng; hay đi với pay cash on delivery. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Viết ba từ riêng cash on delivery, không viết cashondelivery liền. Nói pay cash on delivery, không nói pay by cash on delivery."
     },
     {
      "w": "estimated delivery",
@@ -10584,7 +14504,11 @@ const CONTENT = {
      "vi": "thời gian giao hàng dự kiến",
      "col": "estimated delivery in three days",
      "ex": "The estimated delivery is three days, just in time for the party.",
-     "exv": "Thời gian giao hàng dự kiến là ba ngày, vừa kịp cho buổi tiệc."
+     "exv": "Thời gian giao hàng dự kiến là ba ngày, vừa kịp cho buổi tiệc.",
+
+     "use": "Cụm danh từ chỉ thời gian giao hàng dự kiến; hay đi với estimated delivery in three days. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Viết hai từ riêng estimated delivery, không viết estimateddelivery liền. Nói estimated delivery in three days, không nói estimated delivery after three days."
     },
     {
      "w": "order confirmation",
@@ -10592,7 +14516,11 @@ const CONTENT = {
      "vi": "tin nhắn hoặc thư xác nhận đơn hàng",
      "col": "receive an order confirmation",
      "ex": "You will receive an order confirmation by email in five minutes.",
-     "exv": "Bạn sẽ nhận được thư xác nhận đơn hàng qua thư điện tử trong năm phút."
+     "exv": "Bạn sẽ nhận được thư xác nhận đơn hàng qua thư điện tử trong năm phút.",
+
+     "use": "Cụm danh từ chỉ thư xác nhận đơn hàng; hay đi với receive an order confirmation. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Viết hai từ riêng order confirmation, không viết orderconfirmation liền. Nói receive an order confirmation, không nói receive order confirmation thiếu an."
     },
     {
      "w": "live shopping",
@@ -10600,7 +14528,11 @@ const CONTENT = {
      "vi": "mua sắm qua buổi phát trực tiếp bán hàng",
      "col": "watch live shopping at night",
      "ex": "My aunt watches live shopping at night and buys kitchen tools.",
-     "exv": "Dì tôi xem mua sắm qua phát trực tiếp vào ban đêm và mua dụng cụ nhà bếp."
+     "exv": "Dì tôi xem mua sắm qua phát trực tiếp vào ban đêm và mua dụng cụ nhà bếp.",
+
+     "use": "Cụm danh từ chỉ mua sắm qua phát trực tiếp; hay đi với watch live shopping at night. Dùng khi nói về mua sắm trực tuyến.",
+
+     "err": "Viết hai từ riêng live shopping, không viết liveshopping liền. Nói watch live shopping, không nói watch live shoppings số nhiều."
     }
    ]
   },
@@ -10615,7 +14547,11 @@ const CONTENT = {
      "vi": "quét sàn nhà",
      "col": "sweep the floor every morning",
      "ex": "Grandma sweeps the floor every morning before breakfast.",
-     "exv": "Bà quét sàn nhà mỗi sáng trước bữa sáng."
+     "exv": "Bà quét sàn nhà mỗi sáng trước bữa sáng.",
+
+     "use": "Cụm động từ chỉ quét sàn; hay đi với sweep the floor every morning. Dùng khi nói về việc nhà.",
+
+     "err": "Quá khứ là swept, không phải sweeped. Nói sweep the floor every morning, không nói sweep floor every morning thiếu the."
     },
     {
      "w": "mop the floor",
@@ -10623,7 +14559,11 @@ const CONTENT = {
      "vi": "lau sàn nhà bằng cây lau",
      "col": "mop the floor after cooking",
      "ex": "We mop the floor after cooking because oil makes it sticky.",
-     "exv": "Chúng tôi lau sàn nhà sau khi nấu ăn vì dầu làm sàn dính."
+     "exv": "Chúng tôi lau sàn nhà sau khi nấu ăn vì dầu làm sàn dính.",
+
+     "use": "Cụm động từ chỉ lau sàn; hay đi với mop the floor after cooking. Dùng khi nói về việc nhà.",
+
+     "err": "Đừng nhầm mop với sweep: mop là lau sàn bằng cây lau ướt, sweep là quét sàn. Nói mop the floor, không nói mop floor thiếu the."
     },
     {
      "w": "dust the shelves",
@@ -10631,7 +14571,11 @@ const CONTENT = {
      "vi": "phủi bụi trên kệ",
      "col": "dust the shelves on Sundays",
      "ex": "On Sundays, I dust the shelves and water the plants on the balcony.",
-     "exv": "Vào chủ nhật, tôi phủi bụi trên kệ và tưới cây ở ban công."
+     "exv": "Vào chủ nhật, tôi phủi bụi trên kệ và tưới cây ở ban công.",
+
+     "use": "Cụm động từ chỉ phủi bụi trên kệ; hay đi với dust the shelves on Sundays. Dùng khi nói về việc nhà.",
+
+     "err": "Đừng nhầm dust với clean: dust là phủi bụi, clean là làm sạch nói chung. Nói dust the shelves, không nói dust shelves thiếu the."
     },
     {
      "w": "do the laundry",
@@ -10648,7 +14592,11 @@ const CONTENT = {
      "vi": "việc là ủi quần áo",
      "col": "do the ironing at night",
      "ex": "My mother does the ironing at night while watching the news.",
-     "exv": "Mẹ tôi là ủi quần áo vào ban đêm trong lúc xem tin tức."
+     "exv": "Mẹ tôi là ủi quần áo vào ban đêm trong lúc xem tin tức.",
+
+     "use": "Danh từ không đếm được chỉ việc là ủi; hay đi với do the ironing at night. Dùng khi nói về việc nhà.",
+
+     "err": "Đừng thêm -s: ironing không đếm được. Nói do the ironing, không nói do ironing thiếu the khi chỉ việc là ủi."
     },
     {
      "w": "washing-up",
@@ -10656,7 +14604,11 @@ const CONTENT = {
      "vi": "việc rửa bát đĩa sau bữa ăn",
      "col": "do the washing-up together",
      "ex": "After dinner, the children do the washing-up together.",
-     "exv": "Sau bữa tối, các em nhỏ rửa bát đĩa cùng nhau."
+     "exv": "Sau bữa tối, các em nhỏ rửa bát đĩa cùng nhau.",
+
+     "use": "Danh từ không đếm được chỉ việc rửa bát; hay đi với do the washing-up together. Từ Anh-Anh; tiếng Mỹ nói do the dishes.",
+
+     "err": "Washing-up là từ Anh-Anh — tiếng Mỹ nói do the dishes, track này dùng washing-up. Viết có gạch nối washing-up. Nói do the washing-up, không nói do washing-up thiếu the."
     },
     {
      "w": "take out the rubbish",
@@ -10664,7 +14616,11 @@ const CONTENT = {
      "vi": "mang rác ra ngoài đổ",
      "col": "take out the rubbish every evening",
      "ex": "My brother takes out the rubbish every evening at seven.",
-     "exv": "Em trai tôi mang rác ra ngoài đổ mỗi tối lúc bảy giờ."
+     "exv": "Em trai tôi mang rác ra ngoài đổ mỗi tối lúc bảy giờ.",
+
+     "use": "Cụm động từ chỉ mang rác ra ngoài đổ; hay đi với take out the rubbish every evening. Từ Anh-Anh; tiếng Mỹ nói take out the trash.",
+
+     "err": "Take out the rubbish là từ Anh-Anh — tiếng Mỹ nói take out the trash, track này dùng rubbish. Nói take out the rubbish, không nói take out rubbish thiếu the."
     },
     {
      "w": "water the plants",
@@ -10672,7 +14628,11 @@ const CONTENT = {
      "vi": "tưới cây trong nhà hoặc ở ban công",
      "col": "water the plants before school",
      "ex": "She waters the plants before school so they stay green.",
-     "exv": "Cô ấy tưới cây trước khi đi học để cây luôn xanh tốt."
+     "exv": "Cô ấy tưới cây trước khi đi học để cây luôn xanh tốt.",
+
+     "use": "Cụm động từ chỉ tưới cây; hay đi với water the plants before school. Dùng khi nói về việc nhà.",
+
+     "err": "Đừng nhầm water với rain: water the plants là tưới cây, rain là mưa. Nói water the plants, không nói water plants thiếu the."
     },
     {
      "w": "vacuum cleaner",
@@ -10680,7 +14640,11 @@ const CONTENT = {
      "vi": "máy hút bụi",
      "col": "use a vacuum cleaner",
      "ex": "We use a vacuum cleaner on the carpet every weekend.",
-     "exv": "Chúng tôi dùng máy hút bụi trên thảm vào mỗi cuối tuần."
+     "exv": "Chúng tôi dùng máy hút bụi trên thảm vào mỗi cuối tuần.",
+
+     "use": "Cụm danh từ chỉ máy hút bụi; hay đi với use a vacuum cleaner. Dùng khi nói về việc nhà.",
+
+     "err": "Viết hai từ riêng vacuum cleaner, không viết vacuumcleaner liền. Nói use a vacuum cleaner, không nói use vacuum cleaner thiếu a."
     },
     {
      "w": "broom",
@@ -10688,7 +14652,11 @@ const CONTENT = {
      "vi": "cái chổi quét nhà",
      "col": "a broom behind the door",
      "ex": "Keep a broom behind the door for quick cleaning.",
-     "exv": "Bạn để một cái chổi sau cửa để dọn dẹp nhanh."
+     "exv": "Bạn để một cái chổi sau cửa để dọn dẹp nhanh.",
+
+     "use": "Danh từ chỉ cái chổi; hay đi với a broom behind the door. Dùng khi nói về việc nhà.",
+
+     "err": "Đừng nhầm broom với brush: broom là chổi quét nhà, brush là bàn chải. Nói a broom behind the door, không nói a broom in the door."
     },
     {
      "w": "light bulb",
@@ -10696,7 +14664,11 @@ const CONTENT = {
      "vi": "bóng đèn điện",
      "col": "change a light bulb",
      "ex": "He stood on a chair to change the light bulb in the hallway.",
-     "exv": "Anh ấy đứng lên ghế để thay bóng đèn ở hành lang."
+     "exv": "Anh ấy đứng lên ghế để thay bóng đèn ở hành lang.",
+
+     "use": "Danh từ chỉ bóng đèn điện; hay đi với change a light bulb. Dùng khi nói về việc nhà.",
+
+     "err": "Viết hai từ riêng light bulb, không viết lightbulb liền — dạng Anh-Anh thường viết light bulb. Nói change a light bulb, không nói change light bulb thiếu a."
     },
     {
      "w": "leaking tap",
