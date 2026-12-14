@@ -36,11 +36,11 @@ var RB_NEW_GRAMMAR = [
   {
     fam: "Câu nền tảng đầu tiên", level: "Band 0", name: "Tôi là... (I am...)",
     hook: "Muốn giới thiệu mình, chỉ cần hai chữ: I am — rồi thêm tên, nghề, hoặc cảm xúc.",
-    explain: "Nghe hai câu này trước: 'I am Nam.' (Tôi là Nam.) 'I am a student.' (Tôi là học sinh.) Quy tắc rất ngắn: I am + tên / nghề / tính từ. Chữ 'am' chỉ đi với 'I' — một mình 'I' dùng 'am', không dùng 'is' hay 'are'.",
+    explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: I am + tên / nghề / tính từ. Chữ 'am' chỉ đi với 'I' — một mình 'I' dùng 'am', không dùng 'is' hay 'are'.",
     examples: ["I am Nam.", "I am a student.", "I am happy."],
     tip: "Hãy tưởng tượng chữ 'am' như cái bóng chỉ đi với 'I' — I và am luôn đi một cặp, không đi với ai khác.",
-    model: "Cô giáo hỏi: Tell me about you. Bạn đáp: I am Nam. I am a student. I am happy today.",
-    modelVi: "Cô giáo hỏi: Hãy kể về bạn. Bạn đáp: Tôi là Nam. Tôi là học sinh. Hôm nay tôi vui.",
+    model: "Cô giáo hỏi: Tell me about you. Bạn đáp bằng 3 câu vừa nghe: tên, nghề, rồi cảm xúc hôm nay.",
+    modelVi: "Cô giáo hỏi: Hãy kể về bạn. Bạn đáp bằng 3 câu vừa nghe: tên, nghề, rồi cảm xúc hôm nay.",
     quiz: [
       { q: "___ Nam.", o: ["I am", "I is", "I are"], a: 0, why: "Chủ ngữ I luôn đi với am: I am Nam." },
       { q: "I ___ a teacher.", o: ["am", "is", "are"], a: 0, why: "I đi với am, không dùng is/are." },
@@ -55,11 +55,11 @@ var RB_NEW_GRAMMAR = [
   {
     fam: "Câu nền tảng đầu tiên", level: "Band 0", name: "Đây là... (This is...)",
     hook: "Muốn chỉ một đồ vật hay một người, chỉ cần: This is — rồi thêm tên đồ vật.",
-    explain: "Nghe hai câu này trước: 'This is a book.' (Đây là một quyển sách.) 'This is my friend, Anna.' (Đây là bạn tôi, Anna.) Quy tắc: This is + một đồ vật / một người ở gần mình. 'This' nghĩa là 'cái này / người này' — thứ ở gần, chỉ tay tới được.",
+    explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: This is + một đồ vật / một người ở gần mình. 'This' nghĩa là 'cái này / người này' — thứ ở gần, chỉ tay tới được.",
     examples: ["This is a book.", "This is my friend, Anna.", "This is my school."],
     tip: "Hãy tưởng tượng tay bạn đang chỉ vào đồ vật ở ngay trước mặt — thứ ở gần mới dùng This.",
-    model: "Bạn chỉ quyển sách: This is a book. Bạn giới thiệu bạn mình: This is my friend, Anna.",
-    modelVi: "Bạn chỉ quyển sách: Đây là một quyển sách. Bạn giới thiệu bạn mình: Đây là bạn tôi, Anna.",
+    model: "Bạn chỉ quyển sách rồi giới thiệu bạn mình, dùng lại 3 câu vừa nghe.",
+    modelVi: "Bạn chỉ quyển sách rồi giới thiệu bạn mình, dùng lại 3 câu vừa nghe.",
     quiz: [
       { q: "___ a pen.", o: ["This is", "This are", "This be"], a: 0, why: "This is + đồ vật số ít." },
       { q: "This is ___ friend, Lan.", o: ["my", "me", "I"], a: 0, why: "my + người: my friend." },
@@ -74,11 +74,11 @@ var RB_NEW_GRAMMAR = [
   {
     fam: "Câu nền tảng đầu tiên", level: "Band 2,0", name: "Tôi tên là... (My name is...)", /* v267 WB S7: doi xuong chuong 2 (Band 2,0) */
     hook: "Câu đầu tiên khi làm quen: My name is — rồi thêm tên của bạn.",
-    explain: "Nghe hai câu này trước: 'My name is Linh.' (Tôi tên là Linh.) 'My name is Nam. Nice to meet you!' (Tôi tên là Nam. Rất vui được gặp bạn!) Quy tắc: My name is + tên. 'My' nghĩa là 'của tôi' — my name = tên của tôi. Nói xong tên, thêm 'Nice to meet you!' cho lịch sự.",
+    explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: My name is + tên. 'My' nghĩa là 'của tôi' — my name = tên của tôi. Nói xong tên, thêm câu chào lịch sự ở cuối như câu thứ hai vừa nghe.",
     examples: ["My name is Linh.", "My name is Nam. Nice to meet you!", "Hello! My name is Anna."],
     tip: "Hãy tưởng tượng 'My name is' như một tấm bảng tên bạn đeo trước ngực — đọc lên là người ta biết tên bạn.",
-    model: "A: Hello! What is your name? B: My name is Linh. Nice to meet you!",
-    modelVi: "A: Xin chào! Bạn tên là gì? B: Tôi tên là Linh. Rất vui được gặp bạn!",
+    model: "A: Hello! What is your name? B: (Đáp bằng câu giới thiệu tên vừa nghe, thêm câu chào lịch sự ở cuối.)",
+    modelVi: "A: Xin chào! Bạn tên là gì? B: (Đáp bằng câu giới thiệu tên vừa nghe, thêm câu chào lịch sự ở cuối.)",
     quiz: [
       { q: "___ Linh.", o: ["My name is", "My name are", "My name be"], a: 0, why: "My name is + tên." },
       { q: "'My' trong 'My name' nghĩa là:", o: ["của tôi", "của bạn", "của anh ấy"], a: 0, why: "My = của tôi; my name = tên của tôi." },
@@ -336,7 +336,9 @@ var RB_GLOSSARY = [
   { t: "Chặng", d: "Một chặng là một đoạn đường học; bạn có thể học theo thứ tự hoặc nhảy tới chặng khác, bước nào bỏ qua sẽ gom vào 'Đã bỏ qua'." },
   { t: "Ôn giãn cách", d: "Ôn giãn cách là ôn lại đúng lúc sắp quên, các lần ôn cách nhau xa dần: 1-3-7-14-30 ngày." },
   { t: "IPA", d: "IPA là bảng ký hiệu phiên âm quốc tế: mỗi âm tiếng Anh có một ký hiệu riêng, viết giữa hai dấu gạch chéo như /i:/. Nhìn phiên âm là biết cách đọc một từ, kể cả từ bạn chưa gặp bao giờ." },
-  { t: "Band", d: "Band là thang điểm của IELTS, từ 0 đến 9. Band càng cao nghĩa là tiếng Anh càng tốt." }
+  { t: "Band", d: "Band là thang điểm của IELTS, từ 0 đến 9. Band càng cao nghĩa là tiếng Anh càng tốt." },
+  { t: "Âm vị", d: "Âm vị là âm nhỏ nhất trong một từ. Ví dụ từ 'cat' có 3 âm vị: /k/, /æ/ và /t/. Máy chấm từng âm vị nghĩa là máy chấm riêng từng âm nhỏ đó, không chỉ nghe ra đúng từ hay không." },
+  { t: "Điểm tự làm", d: "Điểm tự làm cho biết bạn tự làm được bao nhiêu trong một câu hay một bước: 1,0 là tự làm hết, không nhờ gợi ý nào; nhờ gợi ý càng nhiều, điểm càng thấp (0,7 rồi 0,4 rồi 0,1). Đây không phải điểm thi." }
 ];
 
 // ---------- 9. ĐƯỜNG DÂY AI (giữ nguyên hợp đồng, chưa gọi khi chưa đăng nhập) ----------
@@ -363,7 +365,7 @@ var RB_CH1_GUIDEBOOK = {
   goal: "Học xong chương này, bạn đọc đúng 44 âm tiếng Anh theo đợt khó, rồi dùng âm đó để hiểu 20 từ dùng trong lớp học, chào hỏi và giới thiệu tên bằng tiếng Anh (I am..., This is..., My name is... — câu My name is... học qua bài Nói chào hỏi), nghe hiểu đoạn chào hỏi ngắn dùng I am... và đọc hiểu đoạn giới thiệu ngắn dùng This is....", /* v267 WB S7 */
   grammar: ["Tôi là... (I am...)", "Đây là... (This is...)"] , /* v267 WB S7: "Tôi tên là..." doi xuong chuong 2 */
   phrases: ["Hello! (Xin chào!)", "My name is... (Tôi tên là...)", "Thank you! (Cảm ơn bạn!)", "Nice to meet you! (Rất vui được gặp bạn!)"],
-  mistakes: ["Đọc âm dài thành âm ngắn (ship thành sheep do /ɪ/ và /i:/ lẫn nhau)", "Nuốt âm cuối của từ tiếng Anh (life thiếu /f/)", "Đọc /r/ rung như r tiếng Việt"]
+  mistakes: ["Đọc âm dài thành âm ngắn (ship thành sheep do /ɪ/ và /i:/ lẫn nhau)", "Nuốt âm cuối của từ tiếng Anh (life thiếu /f/)", "Đọc /ɹ/ rung như r tiếng Việt"]
 };
 
 /* ---------- V7 (01/11/2026): bai Nghe + Doc ngan cho Chuong 1 (tu soan 100%,
@@ -544,7 +546,7 @@ var RB_MIRROR_TARGETS = {
 // câu đầu thành 6 âm gồm /ʃ/. Cảnh báo âm cuối giữ nguyên.
 var RB_PH_DIFF_NOTES = {
   quen: { t: "Dễ - âm quen với người Việt", d: "Các âm này tiếng Việt có âm gần giống nên học nhanh. Chỉ cần chú ý độ dài hơi (âm dài như /i:/, /u:/, /ɑ:/ phải kéo dài hơn hẳn âm ngắn) và vị trí lưỡi là nghe đã rõ ràng." },
-  lech: { t: "Vừa - âm hay đọc lệch", d: "Các âm này có một âm quen gần giống trong tiếng Việt nên rất dễ bị đọc trượt sang âm quen: /ɪ/ hay thành /i:/ (ship thành sheep), /ʊ/ hay thành /u:/, /əʊ/ hay thành 'ô', /r/ hay rung như r tiếng Việt. Nghe kỹ điểm khác nhau của từng cặp rồi mới đọc theo." },
+  lech: { t: "Vừa - âm hay đọc lệch", d: "Các âm này có một âm quen gần giống trong tiếng Việt nên rất dễ bị đọc trượt sang âm quen: /ɪ/ hay thành /i:/ (ship thành sheep), /ʊ/ hay thành /u:/, /əʊ/ hay thành 'ô', /ɹ/ hay rung như r tiếng Việt. Nghe kỹ điểm khác nhau của từng cặp rồi mới đọc theo." },
   kho: { t: "Khó - âm khó và âm cuối", d: "Đây là các âm tiếng Việt chuẩn không có (/θ/, /ð/, /æ/, /ɜ:/, /ʒ/, /ʃ/) - phải học khẩu hình mới hẳn, đừng cố tìm âm Việt thay thế. Riêng chuyện ÂM CUỐI: người Việt còn hay 'nuốt' âm cuối của từ (đọc 'cat' thiếu /t/, 'bus' thiếu /s/, 'watched' thiếu /t/) làm người nghe không hiểu hoặc hiểu sai thì - khi luyện các âm phụ âm, hãy bật hẳn âm cuối ra rồi dừng một nhịp mới sang từ tiếp theo." }
 };
 // Khu loại âm — đúng định nghĩa web cũ (báo cáo 6.1). Đợt khó vẫn là thứ tự học chính;
@@ -1911,7 +1913,7 @@ var BK_FORMAT = [
   { old: "Sách cũ có khi mô tả Nói như một bài phỏng vấn dài duy nhất.",
     now: "Nói chính thức: 3 phần, 11-14 phút. Part 1 hỏi đáp chủ đề quen thuộc (4-5 phút), Part 2 nói 1-2 phút sau 1 phút chuẩn bị, Part 3 thảo luận mở rộng chủ đề Part 2 (4-5 phút)." },
   { old: "Sách cũ hay in bảng 'bao nhiêu phần trăm thì lên bậc' hoặc '200 giờ = 1 band'.",
-    now: "Không nhà cung cấp chính thống nào công bố ngưỡng % qua bậc; '200 giờ = 1 band' không phải chuẩn hiện hành. Cambridge tính giờ tích lũy theo cấp CEFR, còn IELTS.org ghi khoảng 3 tháng lên tối đa 0,5 band. Mốc 80% của web này là chuẩn nội bộ, không phải chuẩn IELTS." },
+    now: "Không nhà cung cấp chính thống nào công bố ngưỡng % qua bậc; '200 giờ = 1 band' không phải chuẩn hiện hành. Cambridge tính giờ tích lũy theo cấp độ, còn IELTS.org ghi khoảng 3 tháng lên tối đa 0,5 band. Mốc 80% của web này là chuẩn nội bộ, không phải chuẩn IELTS." },
   { old: "Sách cũ viết cho thi giấy, chưa nhắc thi trên máy tính.",
     now: "Hiện nay có cả thi giấy và thi trên máy tính với cùng format 4 kỹ năng. Bài thi thử theo format trên; phần Đọc của web có 40 câu như thi thật (3 bài đọc, 13 + 13 + 14 câu) — điểm tra band trực tiếp, không quy đổi. (SUA v213: 46 -> 40 cau do thi thu dung bo IELTS_MOCKREAD rieng, du 40 cau nhu thi that.)" }
 ];
@@ -23944,7 +23946,7 @@ if (typeof CONTENT !== "undefined") { CONTENT.zhVocab = [
 
 var RB_READ_FORM_GUIDE = {
   MC: { t: "Trắc nghiệm — chọn 1 đáp án đúng", how: "Ví dụ: câu hỏi hỏi ý chính của đoạn 2. Cách làm: đọc câu hỏi trước, gạch chân từ khóa, rồi đọc đoạn để tìm ý — đừng chọn đáp án chỉ vì thấy đúng từ trong bài, đáp án đó thường chỉ đúng một nửa.", ex: "Q: What is the main idea of paragraph 2? → Đáp án đúng phải bao quát cả đoạn, không chỉ một câu.", trap: "Đáp án nhắc lại nguyên từ trong bài nhưng chỉ đúng một chi tiết nhỏ — đó là bẫy thường gặp nhất." },
-  TFNG: { t: "True / False / Not Given", how: "Ví dụ: 'The library opens at 8 am.' Cách làm: tìm câu trong bài nói về giờ mở cửa. Khớp hoàn toàn → True. Trái ngược → False. Bài không nhắc tới → Not Given (không phải False).", ex: "Bài chỉ nói 'The library is open in the morning' mà không nói giờ → đáp án là Not Given.", trap: "Nhầm Not Given với False: không thấy thông tin không có nghĩa là sai — chỉ chọn False khi bài nói ngược lại." },
+  TFNG: { t: "True / False / Not Given", how: "Cách làm: đọc câu hỏi trước, tìm câu trong bài nói về đúng chi tiết đó. Khớp hoàn toàn → True. Trái ngược → False. Bài không nhắc tới → Not Given (không phải False).", ex: "Câu hỏi hỏi về một chi tiết mà bài không hề nhắc tới → đáp án là Not Given (không phải False).", trap: "Nhầm Not Given với False: không thấy thông tin không có nghĩa là sai — chỉ chọn False khi bài nói ngược lại." },
   SC: { t: "Hoàn thành câu — chọn từ trong bài", how: "Ví dụ: 'The market sells ___ every morning.' Cách làm: đọc câu, đoán loại từ cần điền (danh từ? số?), rồi tìm đúng từ trong bài — không tự bịa từ ngoài bài.", ex: "'The market sells fresh vegetables every morning.' → điền 'fresh vegetables'.", trap: "Điền từ đồng nghĩa của mình thay vì từ trong bài — dạng này chỉ tính đúng khi dùng đúng từ trong bài." },
   MH: { t: "Matching Headings — nối tiêu đề", how: "Ví dụ: tiêu đề 'A new way to learn'. Cách làm: đọc tiêu đề trước để biết ý chính cần tìm, rồi đọc lướt từng đoạn lấy ý chính — không đọc kỹ từng câu.", ex: "Đoạn nói về học qua video ngắn → tiêu đề 'Learning with short videos'.", trap: "Chọn tiêu đề chỉ khớp một ví dụ trong đoạn — tiêu đề đúng phải khớp ý chính cả đoạn." },
   MINFO: { t: "Matching Information — tìm đoạn chứa thông tin", how: "Ví dụ: 'a reason why people move to cities'. Cách làm: đọc thông tin cần tìm, gạch chân từ khóa, rồi quét từng đoạn — thông tin có thể nằm ở bất kỳ đoạn nào, thứ tự không theo bài.", ex: "'Many people move for better jobs' → đoạn đó chứa lý do.", trap: "Đọc theo thứ tự từ đầu đến cuối và dừng ở đoạn đầu tiên thấy từ giống — hãy quét hết các đoạn." },
@@ -23956,7 +23958,7 @@ var RB_READ_FORM_GUIDE = {
   SAQ: { t: "Trả lời ngắn — không quá 3 từ", how: "Ví dụ: 'What does the museum display?' Cách làm: tìm câu trả lời trong bài, chép đúng từ trong bài, không quá 3 từ — không thêm từ của mình.", ex: "Bài viết 'The museum displays ancient coins' → trả lời 'ancient coins' (2 từ).", trap: "Trả lời bằng câu đầy đủ của mình — dạng này chỉ tính đúng khi ngắn gọn và đúng từ trong bài." }
 };
 
-var RB_LISTEN_SHORT_GUIDE = { how: "Ví dụ: bạn nghe 'I bought two tickets for Friday.' Cách nghe: nghe bắt từ khóa — số (two), tên, ngày (Friday) — vì 3 câu lựa chọn chỉ khác nhau ở 1-2 từ đó. Nghe xong, đọc lại 3 câu và chọn câu khớp hoàn toàn.", ex: "'I bought two tickets for Friday.' khác với 'I bought two tickets for Sunday.' ở đúng một từ: Friday.", trap: "Chọn câu nghe giống nhất theo cảm giác — hãy so từng từ khóa (số, tên, ngày) với câu vừa nghe." };
+var RB_LISTEN_SHORT_GUIDE = { how: "Cách nghe: nghe bắt từ khóa — số, tên, ngày — vì 3 câu lựa chọn chỉ khác nhau ở 1-2 từ đó. Nghe xong, đọc lại 3 câu và chọn câu khớp hoàn toàn.", ex: "Nghe bắt đúng từ khóa rồi so từng từ với 3 câu lựa chọn — chỉ khác một từ cũng đổi đáp án.", trap: "Chọn câu nghe giống nhất theo cảm giác — hãy so từng từ khóa (số, tên, ngày) với câu vừa nghe." };
 
 var RB_LISTEN_TYPE_GUIDE = {
   MC: { t: "Trắc nghiệm", how: "Ví dụ: 'Where will they meet?' Cách làm: nghe câu hỏi, gạch chân từ khóa, nghe đoạn để tìm ý — đáp án đúng bao quát ý, không chỉ nhắc lại một từ nghe được.", ex: "Nghe thấy 'library' trong bài chưa chắc đáp án là library — hãy nghe cả câu.", trap: "Chọn đáp án chứa từ nghe rõ nhất — đó thường là bẫy, đáp án đúng nằm ở ý sau đó." },
@@ -86341,7 +86343,7 @@ var GRAMMAR_VIDEOS = {
   "listenLong:map1": { id: "_KLGlBMUDJk", title: "Dạng gắn nhãn bản đồ — phần 1", channel: "Tự Học IELTS", note: "Dạy bằng tiếng Việt: phần 1 — cách làm dạng gắn nhãn bản đồ.", start: 0, end: 938 },
   "listenLong:map2": { id: "KQNi-jWJmdc", title: "Dạng gắn nhãn bản đồ/sơ đồ — phần 2", channel: "IELTS Tactics", note: "Dạy bằng tiếng Việt: phần 2 — cách làm dạng gắn nhãn bản đồ/sơ đồ. Khác kênh/góc với khóa map1, giữ 2 khóa riêng.", start: 0, end: 1500 },
   "mockHub:listenTut": { id: "g-qi2PQtius", title: "Hướng dẫn thi Listening online", channel: "Testuru", note: "Dạy bằng tiếng Việt: hướng dẫn thi Listening online, không phải video mẹo chung.", start: 0, end: 164 },
-  "mockSheet:lizMock": { id: "IZlFuWcwzGE", title: "Bài mocktest Speaking đủ 3 phần kèm phản hồi", channel: "IELTS Fighter", note: "CỜ BẮT BUỘC GHI RÕ: video là bài mocktest Speaking đủ 3 phần kèm phản hồi tiếng Việt ở cuối; phần thí sinh nói tiếng Anh là bản chất của bài thi, tiêu chí tiếng Việt áp cho phần khung/phản hồi của giáo viên.", start: 0, end: 967 },
+  "mockSheet:lizMock": { id: "IZlFuWcwzGE", title: "Bài thi thử Speaking đủ 3 phần kèm phản hồi", channel: "IELTS Fighter", note: "CỜ BẮT BUỘC GHI RÕ: video là bài thi thử Speaking đủ 3 phần kèm phản hồi tiếng Việt ở cuối; phần thí sinh nói tiếng Anh là bản chất của bài thi, tiêu chí tiếng Việt áp cho phần khung/phản hồi của giáo viên.", start: 0, end: 967 },
   "mockSheet:band9": { id: "EPARK9w7lvM", title: "Bài giải đề chủ đề Beauty (giáo viên 9.0 Speaking)", channel: "The IELTS Workshop TPHCM", note: "Dạy bằng tiếng Việt. Giới hạn: bài giải đề một chủ đề Beauty của giáo viên 9.0 Speaking, không phải tổng hợp nhiều đáp án Band 9.", start: 0, end: 2671 },
   "mockSheet:band7": { id: "ZmAMh5vmhD8", title: "Bài thi mẫu Speaking Band 7 kèm phân tích", channel: "The IELTS Workshop", note: "Dạy bằng tiếng Việt: bài thi mẫu Band 7 kèm phân tích. CỜ: mới nghe đoạn đầu ~50 giây của video dài 64 phút, chưa nghe hết toàn bộ.", start: 0, end: 3862 },
   "pronAdv:linking": { id: "gHe4Gm2Qs5E", title: "Nối âm: 4 nguyên tắc nối âm", channel: "Ms Hoa Giao Tiếp", note: "Dạy bằng tiếng Việt: nối âm chung, 4 nguyên tắc. Thấy rõ mặt + khẩu hình.", start: 0, end: 573 },
@@ -86404,10 +86406,10 @@ var GRAMMAR_VIDEOS = {
   "gramOld:67": { id: "56q4XAGayZg", title: "So sánh hơn với -er và more", channel: "KISS English Center", note: "Dạy bằng tiếng Việt (Ms Thủy): tính từ ngắn và tính từ dài", start: 0, end: 897 },
   "pronAdv:wasWere": { id: "sJhFmKDQ3rQ", title: "Cách đọc was/were", channel: "Lesh Phát Âm Chuẩn Giọng Mỹ", note: "Dạy bằng tiếng Việt: cách đọc was/were. Thấy rõ mặt + khẩu hình.", start: 0, end: 278 },
   "pronAdv:assimTP": {id: "WlEo5Fuk50Q", title: "Đồng hóa /t/ + /p/", channel: "Khởi nghiệp cùng Fed English", note: "Dạy bằng tiếng Việt (DailyC 05), mặt và khẩu hình rõ: đồng hóa /t/ + /p/. CỜ: ví dụ đã kiểm chứng chỉ là 'that person', 'light blue', 'pocket money' — cụm 'that pen' CHƯA kiểm chứng; đoạn 300–360 giây không có /t/ trước /k/ nên không lẫn với assimTK; chỉ phát đoạn 150–210 giây.", start: 150, end: 210},
-  "pronAdv:intrusiveR": {id: "4hCEHOlcrc0", title: "Pronunciation: The intrusive /r/", channel: "Ms Hoa Giao Tiếp", note: "Dạy bằng tiếng Việt: thêm âm R, ví dụ “I saw a movie” thành “I sawr a movie”. CỜ: đoạn nằm trong phần nối âm, trước phần nuốt âm; khác linking R (không có chữ r sẵn), không lẫn với khóa linkingR.", start: 381, end: 410},
+  "pronAdv:intrusiveR": {id: "4hCEHOlcrc0", title: "Pronunciation: The intrusive /ɹ/", channel: "Ms Hoa Giao Tiếp", note: "Dạy bằng tiếng Việt: thêm âm R, ví dụ “I saw a movie” thành “I sawr a movie”. CỜ: đoạn nằm trong phần nối âm, trước phần nuốt âm; khác linking R (không có chữ r sẵn), không lẫn với khóa linkingR.", start: 381, end: 410},
   "pronAdv:cvLinking": { id: "gHe4Gm2Qs5E", title: "Nối âm: phụ âm nối sang nguyên âm (nguyên tắc 1)", channel: "Ms Hoa Giao Tiếp", note: "Dạy bằng tiếng Việt: chỉ nguyên tắc 1 phụ âm–nguyên âm. Cùng video với khóa nối âm chung nhưng đoạn khác.", start: 28, end: 166 },
   "pronAdv:the2ways": {id: "AW0-Bfcq-xM", title: "Pronunciation: Two different ways to pronounce the English word 'the'", channel: "Jimmy Ha", note: "Dạy bằng tiếng Việt: hai cách đọc “the” — /ðə/ trước phụ âm, /ðiː/ trước nguyên âm, cuối video có dạng nhấn mạnh /ðiː/. Đã nghe toàn video; mặt giáo viên cận, nhìn rõ.", start: 0, end: 87},
-  "pronAdv:linkingR": {id: "FS6IWaaS5B0", title: "Nối âm /r/ — linking R và intrusive R", channel: "Tiếng Anh Global Success", note: "Song ngữ dự phòng (thuyết minh tiếng Anh, phụ đề tiếng Việt trên màn hình đã đọc kiểm tra, không phải phụ đề tự động) — Sách Mềm. CỜ BẮT BUỘC: video dùng 'linking /r/' theo nghĩa rộng, LẪN ví dụ intrusive R ('saw a', 'draw attention') với linking R thật ('more adverts', 'for example') nên KHÔNG được giới thiệu như bài chỉ dạy linking R thuần túy (web đã có bài intrusiveR riêng); chỉ phát đoạn 85–173 giây.", start: 85, end: 173},
+  "pronAdv:linkingR": {id: "FS6IWaaS5B0", title: "Nối âm /ɹ/ — linking R và intrusive R", channel: "Tiếng Anh Global Success", note: "Song ngữ dự phòng (thuyết minh tiếng Anh, phụ đề tiếng Việt trên màn hình đã đọc kiểm tra, không phải phụ đề tự động) — Sách Mềm. CỜ BẮT BUỘC: video dùng 'linking /ɹ/' theo nghĩa rộng, LẪN ví dụ intrusive R ('saw a', 'draw attention') với linking R thật ('more adverts', 'for example') nên KHÔNG được giới thiệu như bài chỉ dạy linking R thuần túy (web đã có bài intrusiveR riêng); chỉ phát đoạn 85–173 giây.", start: 85, end: 173},
   "pronAdv:haveTo": {id: "Z5ARG_s_FiI", title: "Pronunciation: 'Have to'", channel: "Moon ESL", note: "Dạy bằng tiếng Việt: “have to” đọc rút gọn “hafta”, ví dụ “I have to go to school”, rồi “has to”. Khung giây 35 ghi “have to” → “hafta”, mặt giáo viên lớn, miệng rõ, phụ đề tiếng Việt.", start: 23, end: 47},
   "pronAdv:linkingW": { id: "4G5erQS-J-c", title: "Nối âm /w/", channel: "Tiếng Anh Tiếng Em", note: "Dạy bằng tiếng Việt: chỉ đoạn thêm /w/. Giáo viên lên hình khung nhỏ bên phải nhưng mặt rõ, miệng đang nói.", start: 402, end: 451 },
   "pronAdv:andFluent": {id: "4G5erQS-J-c", title: "Pronunciation: How do fluent speakers pronounce 'and'?", channel: "Tiếng Anh Tiếng Em", note: "Dạy bằng tiếng Việt: “and” bỏ âm /d/ trong nói trôi chảy, ví dụ “and pushed…”, “you and me”. CỜ: đoạn ngắn 17 giây trong phần luyện tập đoạn văn; đoạn phụ 680–687 cũng nói “and thì mình bỏ d đi”.", start: 990, end: 1007},
@@ -106022,7 +106024,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
   ]);
   CONTENT.grammar.push.apply(CONTENT.grammar, [
     {"fam": "Động từ và sở thích", "hook": "Muốn nói thích gì, dùng like hoặc love, rồi tới cái mình thích hoặc việc mình thích làm.", "level": "Band 2,0", "name": "like và love + V-ing — nói sở thích",
-     "explain": "Nhìn ví dụ trước nhé. Lan nói: I like apples. Nam nói: I like swimming. Hoa nói: She loves reading. Cả lớp nói: They love playing football. Sau ví dụ là quy tắc. Ta dùng like hoặc love để nói sở thích. Sau like/love, ta dùng danh từ (apples, football) hoặc động từ thêm -ing (swimming, reading). Với he, she và một người, like thành likes, love thành loves.",
+     "explain": "Nghe lại 3 câu trên, rồi đọc quy tắc: Ta dùng like hoặc love để nói sở thích. Sau like/love, ta dùng danh từ (apples, football) hoặc động từ thêm -ing (swimming, reading). Với he, she và một người, like thành likes, love thành loves.",
      "examples": ["I like swimming.", "She loves reading books.", "They like playing football."],
      "tip": "Nhớ: sau like/love, động từ thêm -ing, không dùng dạng nguyên thể.",
      "model": "I like reading, and I love swimming on Sundays.",
@@ -106054,7 +106056,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
        {"q": "___ is your birthday? It is in May.", "o": ["What", "Where", "Who", "When"], "a": 3, "why": "Hỏi thời gian, dùng When."}
      ]},
     {"fam": "Giới từ", "hook": "Muốn nói đồ vật ở đâu, dùng giới từ chỉ chỗ sau be.", "level": "Band 2,0", "name": "Giới từ chỉ chỗ: under, behind, next to, between, in front of",
-     "explain": "Nhìn ví dụ trước nhé. The cat is under the table. The school is behind the park. My house is next to the shop. The book is between the pen and the ruler. The bus stop is in front of the school. Sau ví dụ là quy tắc. under là ở dưới, behind là ở phía sau, next to là ở cạnh, between là ở giữa hai vật, in front of là ở phía trước.",
+     "explain": "Nghe lại 3 câu trên, rồi đọc quy tắc: under là ở dưới, behind là ở phía sau, next to là ở cạnh, between là ở giữa hai vật, in front of là ở phía trước.",
      "examples": ["The cat is under the table.", "My house is next to the shop.", "The book is between the pen and the ruler."],
      "tip": "between dùng khi vật ở giữa hai vật khác.",
      "model": "My bag is under the desk, next to my chair.",
@@ -106478,7 +106480,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
   ]);
   CONTENT.grammar.push.apply(CONTENT.grammar, [
     {"fam": "So sánh", "hook": "Muốn nói cái này hơn cái kia, dùng tính từ thêm -er hoặc more + tính từ, rồi tới than.", "level": "Band 2,5", "name": "So sánh hơn với -er và more",
-     "explain": "Nhìn ví dụ trước nhé. My brother is taller than me. This book is more interesting than that book. Her bag is bigger than my bag. Sau ví dụ là quy tắc. Tính từ ngắn (tall, big) thêm -er: taller, bigger; tính từ một âm tiết kết thúc bằng một nguyên âm + một phụ âm thì gấp đôi phụ âm cuối: big thành bigger. Tính từ dài (interesting, beautiful) dùng more + tính từ. Sau tính từ so sánh luôn có than.",
+     "explain": "Nghe lại 3 câu trên, rồi đọc quy tắc: Tính từ ngắn (tall, big) thêm -er: taller, bigger; tính từ một âm tiết kết thúc bằng một nguyên âm + một phụ âm thì gấp đôi phụ âm cuối: big thành bigger. Tính từ dài (interesting, beautiful) dùng more + tính từ. Sau tính từ so sánh luôn có than.",
      "examples": ["My brother is taller than me.", "This book is more interesting than that book.", "Her bag is bigger than my bag."],
      "tip": "Sau tính từ so sánh luôn có than, đừng quên.",
      "model": "My school is bigger than her school, and my bag is more beautiful than her bag.",
@@ -106494,7 +106496,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
        {"q": "This story is ___ than that story.", "o": ["funny", "funnier", "funniest", "more funny"], "a": 1, "why": "Tính từ kết thúc bằng y đổi thành i rồi thêm -er: funnier."}
      ]},
     {"fam": "Từ nối", "hook": "Muốn nối hai ý, dùng and (và), but (nhưng), because (vì).", "level": "Band 2,5", "name": "Nối câu bằng and, but và because",
-     "explain": "Nhìn ví dụ trước nhé. I like apples and bananas. It is sunny, but it is windy. I stay at home because I am sick. Sau ví dụ là quy tắc. and nối hai ý giống nhau hoặc cùng hướng, but nối hai ý trái nhau, because nối lý do: ý sau because là lý do của ý trước.",
+     "explain": "Nghe lại 3 câu trên, rồi đọc quy tắc: and nối hai ý giống nhau hoặc cùng hướng, but nối hai ý trái nhau, because nối lý do: ý sau because là lý do của ý trước.",
      "examples": ["I like apples and bananas.", "It is sunny, but it is windy.", "I stay at home because I am sick."],
      "tip": "because đứng trước lý do, không đứng trước kết quả.",
      "model": "I like football and badminton, but I stay at home today because I have a cold.",
@@ -106510,7 +106512,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
        {"q": "Lan is happy ___ she wins the game.", "o": ["and", "but", "because", "so"], "a": 2, "why": "Ý sau là lý do (thắng trận), nối bằng because."}
      ]},
     {"fam": "Thì quá khứ", "hook": "Muốn nói hôm qua ở đâu, thế nào, dùng was/were thay cho am/is/are.", "level": "Band 2,5", "name": "was và were — hôm qua ở đâu, thế nào",
-     "explain": "Nhìn ví dụ trước nhé. Yesterday I was at home. She was happy. They were at school. We were tired. Sau ví dụ là quy tắc. was/were là dạng quá khứ của am/is/are, dùng với yesterday (hôm qua), last night (tối qua). I, he, she, it và một người hay một vật đi với was. You, we, they và nhiều người hay nhiều vật đi với were.",
+     "explain": "Nghe lại 3 câu trên, rồi đọc quy tắc: was/were là dạng quá khứ của am/is/are, dùng với yesterday (hôm qua), last night (tối qua). I, he, she, it và một người hay một vật đi với was. You, we, they và nhiều người hay nhiều vật đi với were.",
      "examples": ["Yesterday I was at home.", "She was happy.", "They were at school."],
      "tip": "was đi với một người, were đi với nhiều người — giống is/are.",
      "model": "Yesterday we were at the park, and the weather was sunny.",
@@ -106874,7 +106876,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
   ]);
   CONTENT.grammar.push.apply(CONTENT.grammar, [
     {"fam": "Thì quá khứ", "hook": "Muốn kể việc đã xong hôm qua, tuần trước, dùng động từ thêm -ed.", "level": "Band 3,0", "name": "Quá khứ đơn với -ed — việc đã xong",
-     "explain": "Nhìn ví dụ trước nhé. Yesterday I played football. Last week we watched a film. She cleaned her room yesterday. Sau ví dụ là quy tắc. Động từ có quy tắc thêm -ed: play thành played, watch thành watched. Động từ kết thúc bằng e chỉ thêm -d: live thành lived. Động từ kết thúc bằng phụ âm + y đổi y thành i rồi thêm -ed: study thành studied. Dùng với yesterday (hôm qua), last week (tuần trước), last Sunday (Chủ nhật tuần trước).",
+     "explain": "Nghe lại 3 câu trên, rồi đọc quy tắc: Động từ có quy tắc thêm -ed: play thành played, watch thành watched. Động từ kết thúc bằng e chỉ thêm -d: live thành lived. Động từ kết thúc bằng phụ âm + y đổi y thành i rồi thêm -ed: study thành studied. Dùng với yesterday (hôm qua), last week (tuần trước), last Sunday (Chủ nhật tuần trước).",
      "examples": ["Yesterday I played football.", "Last week we watched a film.", "She cleaned her room yesterday."],
      "tip": "Động từ thêm -ed có cách đọc khác nhau, nhưng cách viết thì theo quy tắc trên.",
      "model": "Last Sunday, I visited my grandma and played with my cousins.",
@@ -106890,7 +106892,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
        {"q": "We ___ at the party last week.", "o": ["dance", "danced", "dancing", "dances"], "a": 1, "why": "dance kết thúc bằng e nên chỉ thêm -d: danced."}
      ]},
     {"fam": "Câu hỏi", "hook": "Muốn hỏi về việc đã qua, dùng did cùng từ Wh- đặt lên đầu.", "level": "Band 3,0", "name": "Câu hỏi Wh- ở quá khứ đơn: What did you do?",
-     "explain": "Nhìn ví dụ trước nhé. What did you do yesterday? I played football. Where did you go last Sunday? I went to the park. Who did you meet? I met my friend Hoa. Sau ví dụ là quy tắc. Công thức: từ Wh- + did + chủ ngữ + động từ nguyên thể. did đã mang nghĩa quá khứ nên động từ sau did không thêm -ed: did you play, không phải did you played. Trả lời ở quá khứ.",
+     "explain": "Nghe lại 3 câu trên, rồi đọc quy tắc: Công thức: từ Wh- + did + chủ ngữ + động từ nguyên thể. did đã mang nghĩa quá khứ nên động từ sau did không thêm -ed: did you play, không phải did you played. Trả lời ở quá khứ.",
      "examples": ["What did you do yesterday?", "Where did you go last Sunday?", "Who did you meet?"],
      "tip": "Sau did, động từ về dạng nguyên thể: did you play, không phải did you played.",
      "model": "What did you eat yesterday? I ate rice and fish.",
@@ -106906,7 +106908,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
        {"q": "Who did you ___ with yesterday?", "o": ["play", "played", "playing", "plays"], "a": 0, "why": "Sau did, động từ về dạng nguyên thể: play."}
      ]},
     {"fam": "So sánh", "hook": "Muốn nói nhất trong nhóm, dùng the + tính từ thêm -est hoặc the most + tính từ.", "level": "Band 3,0", "name": "So sánh nhất với the -est và the most",
-     "explain": "Nhìn ví dụ trước nhé. Lan is the tallest girl in my class. This book is the most interesting book I have. Mai is the best student. Sau ví dụ là quy tắc. Tính từ ngắn thêm -est và có the phía trước: tall thành the tallest. Tính từ dài dùng the most + tính từ: the most interesting. Hai trường hợp đặc biệt, học thuộc: good thành the best, bad thành the worst.",
+     "explain": "Nghe lại 3 câu trên, rồi đọc quy tắc: Tính từ ngắn thêm -est và có the phía trước: tall thành the tallest. Tính từ dài dùng the most + tính từ: the most interesting. Hai trường hợp đặc biệt, học thuộc: good thành the best, bad thành the worst.",
      "examples": ["Lan is the tallest girl in my class.", "This book is the most interesting book I have.", "Mai is the best student."],
      "tip": "So sánh nhất luôn có the phía trước.",
      "model": "My grandma is the best cook in my family, and her pho is the most delicious food I know.",
@@ -107564,7 +107566,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
   CONTENT.grammar.push.apply(CONTENT.grammar, [
     // ---------- BAND 3.5 — NGỮ PHÁP ----------
     { fam: "Câu hỏi và câu trả lời", hook: "Muốn người nghe gật đầu đồng ý, hãy thêm một cái đuôi nhỏ cuối câu như thêm dấu hỏi nhẹ vào cuối lời nói.", level: "Band 3,5", name: "Câu hỏi đuôi đơn giản - ...isn't it? / ...don't you?",
-      explain: "Nghe hai câu này trước: You like pho, don't you? (Bạn thích phở, đúng không?) She is kind, isn't she? (Cô ấy tốt bụng, đúng không?) Sau ví dụ là quy tắc. Câu hỏi đuôi là một đuôi ngắn cuối câu để hỏi lại cho chắc. Câu chính khẳng định thì đuôi phủ định: like thành don't you, is thành isn't she. Câu chính phủ định thì đuôi khẳng định: You do not like tea, do you? Đuôi luôn dùng trợ động từ giống câu chính và chủ ngữ là đại từ: you, she, he, they.",
+      explain: "Nghe lại 2 câu trên, rồi đọc quy tắc: Câu hỏi đuôi là một đuôi ngắn cuối câu để hỏi lại cho chắc. Câu chính khẳng định thì đuôi phủ định: like thành don't you, is thành isn't she. Câu chính phủ định thì đuôi khẳng định: You do not like tea, do you? Đuôi luôn dùng trợ động từ giống câu chính và chủ ngữ là đại từ: you, she, he, they.",
       examples: ["You like pho, don't you?", "She is kind, isn't she?"],
       tip: "Hãy tưởng tượng đuôi câu như một cái gương: câu chính sáng thì gương tối, câu chính tối thì gương sáng — khẳng định đối phủ định, phủ định đối khẳng định.",
       model: "A: This park is beautiful, isn't it? B: Yes, it is. We walk here every morning.",
@@ -107580,7 +107582,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
         { q: "It is a sunny day, ___?", o: ["is it", "isn't it", "does it", "don't it"], a: 1, why: "Câu chính khẳng định với is nên đuôi phủ định là isn't it." }
       ] },
     { fam: "Miêu tả người và vật", hook: "Khi thấy điều gì đẹp hay đáng yêu, người Anh thường bật ra một câu cảm thán ngắn như tiếng reo lên.", level: "Band 3,5", name: "Câu cảm thán What a...! / How...!",
-      explain: "Nghe hai câu này trước: What a beautiful garden! (Khu vườn đẹp làm sao!) How kind she is! (Cô ấy tốt bụng làm sao!) Sau ví dụ là quy tắc. Khen một vật thì dùng What + a/an + tính từ + danh từ: What a nice day! What a kind teacher! Khen một tính chất thì dùng How + tính từ + chủ ngữ + động từ: How tall he is! How fast she runs! Câu cảm thán luôn có dấu chấm than ở cuối.",
+      explain: "Nghe lại 2 câu trên, rồi đọc quy tắc: Khen một vật thì dùng What + a/an + tính từ + danh từ: What a nice day! What a kind teacher! Khen một tính chất thì dùng How + tính từ + chủ ngữ + động từ: How tall he is! How fast she runs! Câu cảm thán luôn có dấu chấm than ở cuối.",
       examples: ["What a beautiful garden!", "How kind she is!"],
       tip: "Hãy nhớ: What đi với danh từ (What a...), How đi với tính từ (How...). Thấy danh từ thì chọn What, thấy tính từ đứng một mình thì chọn How.",
       model: "What a lovely morning! How fresh the air is! We walk to the market together.",
@@ -107596,7 +107598,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
         { q: "___ big this house is!", o: ["What", "How", "Which", "Why"], a: 1, why: "Khen tính chất big với chủ ngữ và động từ nên dùng How." }
       ] },
     { fam: "Giới từ và phương hướng", hook: "Đi qua cầu, đi dọc sông, đi xuyên rừng — mỗi đường đi có một giới từ riêng như mỗi con đường có một biển chỉ dẫn riêng.", level: "Band 3,5", name: "Giới từ chỉ di chuyển - across, along, through, past",
-      explain: "Nghe hai câu này trước: We walk across the bridge. (Chúng tôi đi qua cầu.) We walk along the river. (Chúng tôi đi dọc bờ sông.) Sau ví dụ là quy tắc. Across là đi qua mặt phẳng hoặc từ bên này sang bên kia: across the bridge, across the street. Along là đi dọc theo một đường dài: along the river, along the lane. Through là đi xuyên qua bên trong: through the forest, through the gate. Past là đi ngang qua một vật mà không dừng lại: past the temple, past my house.",
+      explain: "Nghe lại 2 câu trên, rồi đọc quy tắc: Across là đi qua mặt phẳng hoặc từ bên này sang bên kia: across the bridge, across the street. Along là đi dọc theo một đường dài: along the river, along the lane. Through là đi xuyên qua bên trong: through the forest, through the gate. Past là đi ngang qua một vật mà không dừng lại: past the temple, past my house.",
       examples: ["We walk across the bridge.", "We walk along the river."],
       tip: "Hãy vẽ trong đầu: across là gạch ngang qua cầu, along là đường thẳng dọc sông, through là mũi tên xuyên qua rừng, past là đi ngang qua mà không ghé vào.",
       model: "We walk along the river, across the small bridge, and past the old temple to my grandma's house.",
@@ -107613,7 +107615,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
       ] },
     // ---------- BAND 4.0 — NGỮ PHÁP ----------
     { fam: "Câu hỏi trong câu", hook: "Hỏi một cách lịch sự giống như gõ cửa trước khi vào nhà: thêm Can you tell me... rồi mới hỏi điều mình cần.", level: "Band 4,0", name: "Câu hỏi gián tiếp đơn giản - Can you tell me...?",
-      explain: "Nghe hai câu này trước: Can you tell me where the library is? (Bạn cho tôi biết thư viện ở đâu được không?) Do you know what time the bus comes? (Bạn có biết xe buýt tới lúc mấy giờ không?) Sau ví dụ là quy tắc. Trong câu hỏi gián tiếp, phần hỏi sau Can you tell me / Do you know trở về thứ tự câu kể: từ hỏi + chủ ngữ + động từ, không đảo trợ động từ lên trước chủ ngữ. Nói Where is the library? khi hỏi trực tiếp, nhưng nói where the library is khi hỏi gián tiếp.",
+      explain: "Nghe lại 2 câu trên, rồi đọc quy tắc: Trong câu hỏi gián tiếp, phần hỏi sau Can you tell me / Do you know trở về thứ tự câu kể: từ hỏi + chủ ngữ + động từ, không đảo trợ động từ lên trước chủ ngữ. Nói Where is the library? khi hỏi trực tiếp, nhưng nói where the library is khi hỏi gián tiếp.",
       examples: ["Can you tell me where the library is?", "Do you know what time the bus comes?"],
       tip: "Hãy nhớ: sau Can you tell me và Do you know, câu hỏi cởi áo dấu hỏi ra và mặc áo câu kể vào — chủ ngữ đứng trước động từ.",
       model: "Excuse me, can you tell me where the bus stop is? Do you know what time the next bus comes?",
@@ -107629,7 +107631,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
         { q: "Do you know how old the temple ___?", o: ["is", "are", "does", "be"], a: 0, why: "Câu hỏi gián tiếp dùng thứ tự câu kể: how old the temple is." }
       ] },
     { fam: "Lượng và mức độ", hook: "Quá nóng thì không ăn được, đủ lớn thì tự nấu được — too và enough là hai cái cân đo mức độ vừa hay quá.", level: "Band 4,0", name: "Too...to và enough to - đủ và quá để làm gì",
-      explain: "Nghe hai câu này trước: The soup is too hot to eat. (Canh quá nóng nên không ăn được.) She is old enough to cook alone. (Cô ấy đủ lớn để tự nấu ăn.) Sau ví dụ là quy tắc. Too + tính từ + to + động từ nghĩa là quá... nên không thể: too small to wear, too tired to walk. Tính từ + enough + to + động từ nghĩa là đủ... để: old enough to cook, strong enough to carry. Chú ý vị trí: too đứng trước tính từ, enough đứng sau tính từ.",
+      explain: "Nghe lại 2 câu trên, rồi đọc quy tắc: Too + tính từ + to + động từ nghĩa là quá... nên không thể: too small to wear, too tired to walk. Tính từ + enough + to + động từ nghĩa là đủ... để: old enough to cook, strong enough to carry. Chú ý vị trí: too đứng trước tính từ, enough đứng sau tính từ.",
       examples: ["The soup is too hot to eat.", "She is old enough to cook alone."],
       tip: "Hãy nhớ: too là quá tải nên đứng trước tính từ, enough là vừa đủ nên đứng sau tính từ — too hot, hot enough.",
       model: "The bag is too heavy to carry, but my brother is strong enough to help me with it.",
@@ -107645,7 +107647,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
         { q: "My little brother is not strong ___ to carry this box.", o: ["too", "enough", "very", "much"], a: 1, why: "Chưa đủ khỏe để xách hộp nên dùng strong enough với not: not strong enough to carry." }
       ] },
     { fam: "Kể chuyện trước - sau", hook: "Kể chuyện giống như xếp hai tấm ảnh theo thứ tự thời gian: tấm ảnh cũ hơn đeo nhãn had + V3.", level: "Band 4,0", name: "Thì quá khứ hoàn thành mở đầu - had + V3",
-      explain: "Nghe hai câu này trước: I had finished my homework before Mum came home. (Tôi đã làm xong bài tập trước khi mẹ về nhà.) She had never seen snow before that trip. (Cô ấy chưa bao giờ thấy tuyết trước chuyến đi đó.) Sau ví dụ là quy tắc. Quá khứ hoàn thành (had + V3) dùng cho việc xảy ra trước một việc khác trong quá khứ. Việc trước dùng had + V3, việc sau dùng quá khứ đơn. Dấu hiệu thường gặp: before, after, by the time, already, never... before.",
+      explain: "Nghe lại 2 câu trên, rồi đọc quy tắc: Quá khứ hoàn thành (had + V3) dùng cho việc xảy ra trước một việc khác trong quá khứ. Việc trước dùng had + V3, việc sau dùng quá khứ đơn. Dấu hiệu thường gặp: before, after, by the time, already, never... before.",
       examples: ["I had finished my homework before Mum came home.", "She had never seen snow before that trip."],
       tip: "Hãy nhớ: trong hai việc quá khứ, việc nào cũ hơn thì đeo nhãn had — had finished đứng trước came home.",
       model: "By the time the bus came, we had waited for half an hour and had read two chapters of our book.",
@@ -107662,7 +107664,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
       ] },
     // ---------- BAND 4.5 — NGỮ PHÁP ----------
     { fam: "Câu bị động", hook: "Khi việc cần làm quan trọng hơn người làm, hãy để việc đứng lên trước: Homework should be finished.", level: "Band 4,5", name: "Bị động với động từ khuyết thiếu - should be done",
-      explain: "Nghe hai câu này trước: Homework should be finished on time. (Bài tập nên được làm xong đúng hạn.) Rubbish should be sorted every day. (Rác nên được phân loại mỗi ngày.) Sau ví dụ là quy tắc. Câu bị động với động từ khuyết thiếu có dạng: chủ ngữ + can/could/should/must + be + V3. Người làm việc không quan trọng hoặc không cần nêu thì bỏ đi. So sánh: We should sort rubbish (chúng ta nên phân loại rác) với Rubbish should be sorted (rác nên được phân loại).",
+      explain: "Nghe lại 2 câu trên, rồi đọc quy tắc: Câu bị động với động từ khuyết thiếu có dạng: chủ ngữ + can/could/should/must + be + V3. Người làm việc không quan trọng hoặc không cần nêu thì bỏ đi. So sánh: We should sort rubbish (chúng ta nên phân loại rác) với Rubbish should be sorted (rác nên được phân loại).",
       examples: ["Homework should be finished on time.", "Rubbish should be sorted every day."],
       tip: "Hãy nhớ công thức ba nhịp: động từ khuyết thiếu + be + V3 — should be done, must be kept, can be reused.",
       model: "Old books can be donated to the library, and plastic bottles should be reused, not thrown away.",
@@ -107678,7 +107680,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
         { q: "The rules must ___ by everyone.", o: ["follow", "be followed", "following", "followed"], a: 1, why: "Bị động với must có dạng must + be + V3: must be followed." }
       ] },
     { fam: "Thời gian và việc làm", hook: "Nói về thời gian giống như kể tiền tiêu: It takes... là trả bao lâu cho một việc, spend... là tiêu bao lâu vào một việc.", level: "Band 4,5", name: "It takes...to... và spend...V-ing - nói về thời gian",
-      explain: "Nghe hai câu này trước: It takes me twenty minutes to walk to school. (Tôi mất hai mươi phút để đi bộ tới trường.) I spend two hours reading every evening. (Tôi dành hai giờ để đọc sách mỗi tối.) Sau ví dụ là quy tắc. It takes + người + khoảng thời gian + to + động từ: It takes us an hour to cook dinner. Spend + khoảng thời gian + V-ing: She spends thirty minutes jogging. Chú ý: sau spend là V-ing, sau to trong It takes là động từ nguyên thể.",
+      explain: "Nghe lại 2 câu trên, rồi đọc quy tắc: It takes + người + khoảng thời gian + to + động từ: It takes us an hour to cook dinner. Spend + khoảng thời gian + V-ing: She spends thirty minutes jogging. Chú ý: sau spend là V-ing, sau to trong It takes là động từ nguyên thể.",
       examples: ["It takes me twenty minutes to walk to school.", "I spend two hours reading every evening."],
       tip: "Hãy nhớ: It takes... to... giống như trả tiền bằng thời gian, spend... V-ing giống như tiêu thời gian vào việc gì — takes đi với to, spend đi với V-ing.",
       model: "It takes me ten minutes to cycle to the market, and I spend an hour cooking dinner for my family.",
@@ -107694,7 +107696,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
         { q: "He spends an hour ___ English songs.", o: ["listen", "to listen", "listening", "listens"], a: 2, why: "Sau spend + thời gian là V-ing: listening." }
       ] },
     { fam: "So sánh đặc biệt", hook: "Càng đọc nhiều càng biết nhiều từ — so sánh kép nói về hai điều cùng tăng lên như hai đầu của một cái bập bênh.", level: "Band 4,5", name: "So sánh kép - The more...the more...",
-      explain: "Nghe hai câu này trước: The more you read, the more words you learn. (Bạn càng đọc nhiều, bạn càng học được nhiều từ.) The earlier you start, the better you speak. (Bạn bắt đầu càng sớm, bạn nói càng tốt.) Sau ví dụ là quy tắc. So sánh kép có dạng: The + so sánh hơn + chủ ngữ + động từ, the + so sánh hơn + chủ ngữ + động từ. Hai vế đều bắt đầu bằng The và đều có dạng so sánh hơn: more, earlier, better, harder. Đây là cách nói rất hay trong bài viết ý kiến.",
+      explain: "Nghe lại 2 câu trên, rồi đọc quy tắc: So sánh kép có dạng: The + so sánh hơn + chủ ngữ + động từ, the + so sánh hơn + chủ ngữ + động từ. Hai vế đều bắt đầu bằng The và đều có dạng so sánh hơn: more, earlier, better, harder. Đây là cách nói rất hay trong bài viết ý kiến.",
       examples: ["The more you read, the more words you learn.", "The earlier you start, the better you speak."],
       tip: "Hãy nhớ: so sánh kép luôn có hai chữ The mở đầu hai vế — The more..., the more... — như hai cái cân cùng nặng lên.",
       model: "The more carefully you listen, the more clearly you understand, and the more you practise, the more confident you feel.",
@@ -108814,7 +108816,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
       hook: "Muốn kể chuyện đã xảy ra hôm qua, chỉ cần đổi động từ sang dạng quá khứ: went, watched, cooked.",
       level: "Band 5,0",
       name: "Thì quá khứ đơn với yesterday và last week",
-      explain: "Nhìn hai câu này trước nhé: I watched a film yesterday. (Hôm qua tôi đã xem một bộ phim.) She cooked lunch last Sunday. (Chủ nhật tuần trước cô ấy đã nấu bữa trưa.) Sau ví dụ là quy tắc: kể việc đã xong trong quá khứ thì dùng quá khứ đơn. Động từ có quy tắc thêm -ed (watched, cooked), động từ bất quy tắc đổi hẳn dạng (go thành went, see thành saw). Dấu hiệu thường gặp: yesterday, last week, last Sunday, ago.",
+      explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: kể việc đã xong trong quá khứ thì dùng quá khứ đơn. Động từ có quy tắc thêm -ed (watched, cooked), động từ bất quy tắc đổi hẳn dạng (go thành went, see thành saw). Dấu hiệu thường gặp: yesterday, last week, last Sunday, ago.",
       examples: ["I watched a film yesterday.", "She cooked lunch last Sunday.", "We went to the market last week."],
       tip: "Hãy tưởng tượng yesterday và last week như hai tấm vé quay ngược thời gian — thấy chúng là biết câu phải ở quá khứ.",
       model: "A: What did you do last weekend? B: I went to the market with my mother. We bought vegetables and cooked a big lunch.",
@@ -108835,7 +108837,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
       hook: "Muốn hỏi ai đó, chỉ cần đặt do, does hoặc did lên đầu câu: Do you like...? Did you go...?",
       level: "Band 5,0",
       name: "Câu hỏi Yes/No và Wh- với do, does, did",
-      explain: "Nhìn hai câu này trước nhé: Do you like football? (Bạn có thích bóng đá không?) Where did you go last weekend? (Cuối tuần trước bạn đã đi đâu?) Sau ví dụ là quy tắc: hỏi ở hiện tại thì dùng Do với I/you/we/they và Does với he/she/it; hỏi ở quá khứ thì dùng Did cho mọi chủ ngữ, và động từ chính trở về dạng gốc (go, không phải went). Câu hỏi Wh- thì đặt từ hỏi (where, when, what, who) lên trước do/does/did.",
+      explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: hỏi ở hiện tại thì dùng Do với I/you/we/they và Does với he/she/it; hỏi ở quá khứ thì dùng Did cho mọi chủ ngữ, và động từ chính trở về dạng gốc (go, không phải went). Câu hỏi Wh- thì đặt từ hỏi (where, when, what, who) lên trước do/does/did.",
       examples: ["Do you like football?", "Does she work on Sunday?", "Where did you go last weekend?"],
       tip: "Hãy nhớ: did đã mang nghĩa quá khứ rồi nên động từ sau nó phải về dạng gốc — Did you go, không phải Did you went.",
       model: "A: Do you like cooking? B: Yes, I do. A: What did you cook yesterday? B: I cooked fried rice.",
@@ -109221,7 +109223,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
       hook: "Muốn nói một việc được làm mà không cần nói ai làm, chỉ cần be + phân từ 2: is made, are grown.",
       level: "Band 5,5",
       name: "Bị động hiện tại đơn cho mô tả sự vật",
-      explain: "Nhìn hai câu này trước nhé: Rice is grown in many parts of Vietnam. (Lúa được trồng ở nhiều vùng của Việt Nam.) These books are printed in Hanoi. (Những cuốn sách này được in ở Hà Nội.) Sau ví dụ là quy tắc: câu bị động hiện tại đơn có dạng be + phân từ 2 (is grown, are printed). Dùng bị động khi người làm không quan trọng, hoặc khi muốn nhấn mạnh đối tượng chịu tác động. Chủ ngữ số ít dùng is, chủ ngữ số nhiều dùng are.",
+      explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: câu bị động hiện tại đơn có dạng be + phân từ 2 (is grown, are printed). Dùng bị động khi người làm không quan trọng, hoặc khi muốn nhấn mạnh đối tượng chịu tác động. Chủ ngữ số ít dùng is, chủ ngữ số nhiều dùng are.",
       examples: ["Rice is grown in many parts of Vietnam.", "These books are printed in Hanoi.", "English is spoken in many countries."],
       tip: "Hãy tưởng tượng bị động như đổi vai chính: đối tượng chịu tác động lên đầu câu, còn người làm có thể biến mất khỏi câu.",
       model: "A: Where is this coffee made? B: It is made in a small factory near my town. The beans are grown by local farmers.",
@@ -109242,7 +109244,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
       hook: "Muốn nói rõ một người hay một vật là ai, là cái nào, chỉ cần thêm who, which hoặc that: the woman who helps me.",
       level: "Band 5,5",
       name: "Mệnh đề quan hệ who, which, that cơ bản",
-      explain: "Nhìn hai câu này trước nhé: The woman who helps me is my neighbour. (Người phụ nữ giúp tôi là hàng xóm của tôi.) This is the book that I bought yesterday. (Đây là cuốn sách tôi đã mua hôm qua.) Sau ví dụ là quy tắc: who dùng cho người, which dùng cho vật, that dùng được cho cả người và vật. Mệnh đề quan hệ đứng ngay sau danh từ nó mô tả, và giúp câu nói rõ danh từ đó là ai hay là cái nào.",
+      explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: who dùng cho người, which dùng cho vật, that dùng được cho cả người và vật. Mệnh đề quan hệ đứng ngay sau danh từ nó mô tả, và giúp câu nói rõ danh từ đó là ai hay là cái nào.",
       examples: ["The woman who helps me is my neighbour.", "This is the book that I bought yesterday.", "I like the park which is near my house."],
       tip: "Hãy nhớ: who cho người, which cho vật — nhầm hai từ này là lỗi hay gặp nhất ở mệnh đề quan hệ.",
       model: "A: Who is that man? B: He is the teacher who taught me English last year. He has a library which has many old books.",
@@ -109615,7 +109617,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
       hook: "Muốn đưa một câu hỏi vào trong câu khẳng định, chỉ cần đổi thứ tự: What surprises me is that prices rose.",
       level: "Band 6,0",
       name: "Mệnh đề danh từ với what và that trong Task 2",
-      explain: "Nhìn hai câu này trước nhé: What surprises me is that prices rose so quickly. (Điều làm tôi ngạc nhiên là giá đã tăng nhanh đến vậy.) I believe that education should be free. (Tôi tin rằng giáo dục nên miễn phí.) Sau ví dụ là quy tắc: mệnh đề danh từ đóng vai trò chủ ngữ hoặc tân ngữ trong câu. Khi mệnh đề bắt đầu bằng what, nó giữ thứ tự khẳng định (what surprises me, không phải what does surprise me). Khi mệnh đề bắt đầu bằng that sau động từ như believe, think, argue, that có thể lược bỏ trong văn nói nhưng nên giữ trong văn viết học thuật.",
+      explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: mệnh đề danh từ đóng vai trò chủ ngữ hoặc tân ngữ trong câu. Khi mệnh đề bắt đầu bằng what, nó giữ thứ tự khẳng định (what surprises me, không phải what does surprise me). Khi mệnh đề bắt đầu bằng that sau động từ như believe, think, argue, that có thể lược bỏ trong văn nói nhưng nên giữ trong văn viết học thuật.",
       examples: ["What surprises me is that prices rose so quickly.", "I believe that education should be free.", "What matters most is not speed but accuracy."],
       tip: "Hãy nhớ: mệnh đề danh từ không giữ thứ tự câu hỏi — What you need is practice, không phải What do you need is practice.",
       model: "What worries many parents is that children spend too much time online. I argue that schools should teach digital skills from an early age.",
@@ -109633,10 +109635,10 @@ ZH_WRITE.push.apply(ZH_WRITE, [
     },
     {
       fam: "Tính từ, trạng từ và so sánh",
-      hook: "Muốn nói càng... càng..., chỉ cần the more... the more...: The more you practise, the better you become.",
+      hook: "Muốn nói càng... càng..., chỉ cần the more... the more...",
       level: "Band 6,0",
       name: "So sánh kép: the more... the more...",
-      explain: "Nhìn hai câu này trước nhé: The more you practise, the better you become. (Bạn càng luyện tập, bạn càng giỏi.) The earlier we start, the easier the task becomes. (Chúng ta bắt đầu càng sớm, nhiệm vụ càng trở nên dễ dàng.) Sau ví dụ là quy tắc: so sánh kép có hai vế, mỗi vế bắt đầu bằng the + dạng so sánh hơn (more, better, earlier, easier). Vế đầu nêu điều kiện thay đổi, vế sau nêu kết quả thay đổi theo. Hai vế đều không có động từ be thừa và không dùng than.",
+      explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: so sánh kép có hai vế, mỗi vế bắt đầu bằng the + dạng so sánh hơn (more, better, earlier, easier). Vế đầu nêu điều kiện thay đổi, vế sau nêu kết quả thay đổi theo. Hai vế đều không có động từ be thừa và không dùng than.",
       examples: ["The more you practise, the better you become.", "The earlier we start, the easier the task becomes.", "The more crowded the city is, the higher the rents are."],
       tip: "Hãy tưởng tượng so sánh kép như một cái cân hai đầu: một đầu nặng lên thì đầu kia cũng thay đổi theo.",
       model: "The more time students spend reading, the richer their vocabulary becomes. The less sleep they get, the harder it is to concentrate.",
@@ -110026,10 +110028,10 @@ ZH_WRITE.push.apply(ZH_WRITE, [
   CONTENT.grammar.push.apply(CONTENT.grammar, [
     {
       fam: "Câu điều kiện và giả định",
-      hook: "Muốn ước về hiện tại bằng quá khứ, chỉ cần wish + quá khứ đơn: I wish I had more time.",
+      hook: "Muốn ước về hiện tại bằng quá khứ, chỉ cần wish + quá khứ đơn.",
       level: "Band 6,5",
       name: "Câu giả định với wish ở hiện tại và quá khứ",
-      explain: "Nhìn hai câu này trước nhé: I wish I had more time. (Ước gì tôi có nhiều thời gian hơn.) I wish I had started earlier. (Ước gì tôi đã bắt đầu sớm hơn.) Sau ví dụ là quy tắc: wish + quá khứ đơn diễn tả ước muốn trái với hiện tại (had more time, trong khi thực tế là không có nhiều thời gian). Wish + quá khứ hoàn thành (had started) diễn tả sự tiếc nuối về quá khứ, việc đã không xảy ra. Chú ý: với wish, ngôi I/he/she dùng were trong văn trang trọng (I wish I were taller), nhưng was cũng được chấp nhận trong văn nói.",
+      explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: wish + quá khứ đơn diễn tả ước muốn trái với hiện tại (had more time, trong khi thực tế là không có nhiều thời gian). Wish + quá khứ hoàn thành (had started) diễn tả sự tiếc nuối về quá khứ, việc đã không xảy ra. Chú ý: với wish, ngôi I/he/she dùng were trong văn trang trọng (I wish I were taller), nhưng was cũng được chấp nhận trong văn nói.",
       examples: ["I wish I had more time.", "I wish I had started earlier.", "I wish I were taller."],
       tip: "Hãy nhớ công thức lùi một thì: ước hiện tại thì lùi về quá khứ đơn, tiếc quá khứ thì lùi về quá khứ hoàn thành.",
       model: "A: Are you happy with your English? B: Not really. I wish I spoke more fluently. I wish I had practised speaking every day last year.",
@@ -110050,7 +110052,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
       hook: "Muốn tường thuật ý kiến một cách học thuật, đừng chỉ dùng said — hãy dùng argue, claim, suggest: Researchers argue that...",
       level: "Band 6,5",
       name: "Câu tường thuật với động từ tường thuật đa dạng",
-      explain: "Nhìn hai câu này trước nhé: Researchers argue that sleep improves memory. (Các nhà nghiên cứu cho rằng giấc ngủ cải thiện trí nhớ.) The report suggests that cities should invest in cycling lanes. (Báo cáo đề xuất rằng thành phố nên đầu tư vào làn đường xe đạp.) Sau ví dụ là quy tắc: động từ tường thuật mang sắc thái riêng — argue là lập luận có bằng chứng, claim là khẳng định (có thể chưa chứng minh), suggest là đề xuất, warn là cảnh báo. Sau các động từ này thường là mệnh đề that. Chọn đúng động từ giúp bài viết Task 2 và bài nói Part 3 nghe học thuật và chính xác hơn là chỉ dùng said.",
+      explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: động từ tường thuật mang sắc thái riêng — argue là lập luận có bằng chứng, claim là khẳng định (có thể chưa chứng minh), suggest là đề xuất, warn là cảnh báo. Sau các động từ này thường là mệnh đề that. Chọn đúng động từ giúp bài viết Task 2 và bài nói Part 3 nghe học thuật và chính xác hơn là chỉ dùng said.",
       examples: ["Researchers argue that sleep improves memory.", "The report suggests that cities should invest in cycling lanes.", "Critics warn that the plan may increase costs."],
       tip: "Hãy tưởng tượng mỗi động từ tường thuật là một mức độ chắc chắn khác nhau: suggest nhẹ nhất, argue mạnh hơn, warn mang tính cảnh báo.",
       model: "A recent study claims that short naps improve concentration. However, doctors warn that long naps can disturb night sleep.",
@@ -110443,7 +110445,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
       hook: "Muốn thêm thông tin phụ vào câu mà không làm đứt ý chính, chỉ cần mệnh đề quan hệ không xác định giữa hai dấu phẩy: my brother, who lives in Hanoi, ...",
       level: "Band 7,0",
       name: "Mệnh đề quan hệ không xác định và rút gọn",
-      explain: "Nhìn hai câu này trước nhé: My brother, who lives in Hanoi, is a doctor. (Anh trai tôi, người sống ở Hà Nội, là Bác sĩ.) The book written in 2020 is still popular. (Cuốn sách được viết năm 2020 vẫn phổ biến.) Sau ví dụ là quy tắc: mệnh đề quan hệ không xác định thêm thông tin phụ về danh từ đã xác định, đặt giữa hai dấu phẩy và không dùng that. Bỏ mệnh đề này đi, câu chính vẫn đầy đủ nghĩa. Dạng rút gọn bỏ đại từ quan hệ và trợ động từ be: the book which was written in 2020 thành the book written in 2020; the students who are studying abroad thành the students studying abroad.",
+      explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: mệnh đề quan hệ không xác định thêm thông tin phụ về danh từ đã xác định, đặt giữa hai dấu phẩy và không dùng that. Bỏ mệnh đề này đi, câu chính vẫn đầy đủ nghĩa. Dạng rút gọn bỏ đại từ quan hệ và trợ động từ be: the book which was written in 2020 thành the book written in 2020; the students who are studying abroad thành the students studying abroad.",
       examples: ["My brother, who lives in Hanoi, is a doctor.", "The book written in 2020 is still popular.", "The students studying abroad will return next year."],
       tip: "Hãy kiểm tra bằng cách bỏ mệnh đề giữa hai dấu phẩy: nếu câu chính vẫn trọn nghĩa thì đó là mệnh đề không xác định, dùng đúng rồi.",
       model: "Hanoi, which is the capital of Vietnam, attracts millions of visitors. The report published last month highlights the same problem.",
@@ -110464,7 +110466,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
       hook: "Muốn nói mức độ chắc chắn một cách tinh tế, đừng chỉ dùng must — hãy phân biệt must, should và ought to.",
       level: "Band 7,0",
       name: "Sắc thái động từ khuyết thiếu trong lập luận",
-      explain: "Nhìn hai câu này trước nhé: Governments must act now. (Chính phủ phải hành động ngay.) Governments should consider the cost. (Chính phủ nên cân nhắc chi phí.) Sau ví dụ là quy tắc: must diễn tả bắt buộc mạnh hoặc kết luận chắc chắn; should diễn tả lời khuyên hoặc kỳ vọng hợp lý, nhẹ hơn must; ought to gần nghĩa với should nhưng trang trọng hơn và ít dùng trong văn nói. Trong lập luận Task 2, dùng must cho mọi đề xuất nghe áp đặt; xen kẽ should và ought to giúp giọng văn cân bằng và thuyết phục hơn.",
+      explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: must diễn tả bắt buộc mạnh hoặc kết luận chắc chắn; should diễn tả lời khuyên hoặc kỳ vọng hợp lý, nhẹ hơn must; ought to gần nghĩa với should nhưng trang trọng hơn và ít dùng trong văn nói. Trong lập luận Task 2, dùng must cho mọi đề xuất nghe áp đặt; xen kẽ should và ought to giúp giọng văn cân bằng và thuyết phục hơn.",
       examples: ["Governments must act now.", "Governments should consider the cost.", "Students ought to read widely, not only for exams."],
       tip: "Hãy xếp mức độ mạnh dần: could (có thể) — should/ought to (nên) — must (phải) — và chọn đúng mức cho từng lập luận.",
       model: "Cities must protect green spaces. At the same time, planners should listen to residents, and developers ought to explain their plans clearly.",
@@ -110878,7 +110880,7 @@ ZH_WRITE.push.apply(ZH_WRITE, [
       hook: "Muốn nối ý một cách tinh tế ở band cao, đừng chỉ dùng but và however — hãy dùng nevertheless, notwithstanding và albeit.",
       level: "Band 7,5+",
       name: "Từ nối học thuật tinh tế: nevertheless, notwithstanding, albeit",
-      explain: "Nhìn ba câu này trước nhé: The plan is expensive. Nevertheless, it is worth trying. (Kế hoạch tốn kém. Tuy vậy, nó đáng thử.) Notwithstanding the cost, the plan is worth trying. (Bất chấp chi phí, kế hoạch đáng thử.) The plan, albeit expensive, is worth trying. (Kế hoạch, dù tốn kém, đáng thử.) Sau ví dụ là quy tắc: nevertheless là trạng từ nối, đứng đầu câu hoặc sau chủ ngữ, nghĩa là tuy vậy; notwithstanding là giới từ, đứng trước danh từ hoặc cụm danh từ, nghĩa là bất chấp; albeit là liên từ rút gọn, đứng trước tính từ hoặc cụm tính từ, nghĩa là dù. Ba từ này cùng diễn tả nhượng bộ nhưng khác nhau về vị trí và dạng từ đi kèm — nhầm vị trí là lỗi hay gặp nhất.",
+      explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: nevertheless là trạng từ nối, đứng đầu câu hoặc sau chủ ngữ, nghĩa là tuy vậy; notwithstanding là giới từ, đứng trước danh từ hoặc cụm danh từ, nghĩa là bất chấp; albeit là liên từ rút gọn, đứng trước tính từ hoặc cụm tính từ, nghĩa là dù. Ba từ này cùng diễn tả nhượng bộ nhưng khác nhau về vị trí và dạng từ đi kèm — nhầm vị trí là lỗi hay gặp nhất.",
       examples: ["The plan is expensive. Nevertheless, it is worth trying.", "Notwithstanding the cost, the plan is worth trying.", "The plan, albeit expensive, is worth trying."],
       tip: "Hãy nhớ theo dạng từ đi kèm: nevertheless + cả câu, notwithstanding + danh từ, albeit + tính từ.",
       model: "The survey, albeit limited in size, provides useful insights. Notwithstanding its limitations, the report is widely cited. Nevertheless, its conclusions should be treated with care.",
@@ -113944,7 +113946,7 @@ var TC_ROLE = [
 ];
 
 var TC_PRON = [
-  { title: "Phát âm: 44 âm tiếng Anh", mode: "map" },
+  { title: "Phát âm: 43 âm tiếng Anh", mode: "map" },
   { title: "Phát âm: Trọng âm từ công sở", mode: "topic", topic: 0 },
   { title: "Phát âm: Nối âm trong câu dài", mode: "topic", topic: 4 },
   { title: "Phát âm: Ngữ điệu trong họp và thuyết trình", mode: "topic", topic: 7 },
@@ -120181,7 +120183,7 @@ TC_READ.push.apply(TC_READ, TC_READ_EXPAND);
    T5_EX: 10 bai tap / 101 dap an nguyen van (a_note ghi ro dap an do
    Muse soan). T5_CHECK: c0/c1, qs: [] = "Sap mo" (pool se lap sau tu
    101 dap an). T5_STAGES: 2 chang WEEK 1/2, 28 buoc (g->v->x, p0 tai
-   dung 44 am EN qua TC_PRON[0]). Khoa SRS "t5:<stepId>:<cardIdx>".
+   dung 44 am EN (title rieng 44 am, khong lay TC_PRON[0] — TC 43 am). Khoa SRS "t5:<stepId>:<cardIdx>".
    Chen ngay sau khoi merge TC/TP/IELTS (pure insertion, khong sua dong
    cu — tranh bay strip v262). Tuan sau: T5_VOCAB_W3 + push.apply sau
    khoi nay. KHONG dong CONTENT.vocab (pin 422 bo / 8.532 the).
@@ -120225,7 +120227,7 @@ function t5StepMeta(id) {
   if (k === "v") { var s = (typeof T5_VOCAB !== "undefined") ? T5_VOCAB[n] : null; return s ? { kind: "vocab", title: "Từ vựng: " + s.topic, ref: n } : null; }
   if (k === "g") { var g = (typeof T5_GRAMMAR !== "undefined") ? T5_GRAMMAR[n] : null; return g ? { kind: "gram", title: "Ngữ pháp: " + g.name, ref: n } : null; }
   if (k === "x") { var x = (typeof T5_EX !== "undefined") ? T5_EX[n] : null; return x ? { kind: "ex", title: "Bài tập: " + x.prompt_vi, ref: n, section: x.section, count: (x.items || []).length } : null; }
-  if (k === "p" && id === "p0") { var pr = (typeof TC_PRON !== "undefined" && TC_PRON[0]) ? TC_PRON[0] : null; return { kind: "pron", title: (pr && pr.title) || "Phát âm: 44 âm tiếng Anh", ref: 0, pronSrc: "TC_PRON" }; }
+  if (k === "p" && id === "p0") { return { kind: "pron", title: "Phát âm: 44 âm tiếng Anh", ref: 0, pronSrc: "TC_PRON" }; } /* v300 N9-S1: T5 44 am EN — khong lay title TC_PRON[0] (TC 43 am) */
   if (k === "c") { var ck = (typeof T5_CHECK !== "undefined") ? T5_CHECK[n] : null; return ck ? { kind: "check", title: ck.title, ref: n, pool: (ck.qs || []).length, status: ck.status || "soon" } : null; }
   return null;
 }
@@ -120550,7 +120552,7 @@ CONTENT.grammar.push.apply(CONTENT.grammar, [
   {
     fam: "Câu nền tảng đầu tiên", level: "Band 0", name: "Chào hỏi + to be: I am / You are / He is / She is",
     hook: "Muốn chào hỏi và giới thiệu người khác, chỉ cần nhớ: I am, You are, He is, She is.",
-    explain: "Nghe mấy câu này trước: 'Hello! I am Mai.' (Xin chào! Tôi là Mai.) 'You are Lan.' (Bạn là Lan.) 'He is my brother.' (Anh ấy là em trai tôi.) 'She is my sister.' (Cô ấy là chị gái tôi.) Quy tắc rất ngắn: I đi với am, You đi với are, He/She đi với is. Nói 'I am' khi nói về mình, 'You are' khi nói với người đối diện, 'He is/She is' khi nói về người khác.",
+    explain: "Nghe lại 4 câu trên, rồi đọc quy tắc rất ngắn: I đi với am, You đi với are, He/She đi với is. Nói 'I am' khi nói về mình, 'You are' khi nói với người đối diện, 'He is/She is' khi nói về người khác.",
     examples: ["Hello! I am Mai.", "You are Lan.", "He is my brother.", "She is my sister."],
     tip: "Nhớ theo cặp: I–am, You–are, He/She–is. Đừng tráo cặp: I không đi với is, He không đi với am.",
     model: "A: Hello! I am Mai. You are Lan, right? B: Yes! He is my brother, Nam. She is my sister, Hoa.",
@@ -120566,7 +120568,7 @@ CONTENT.grammar.push.apply(CONTENT.grammar, [
   {
     fam: "Câu nền tảng đầu tiên", level: "Band 0", name: "Số 1–20 + my/your — nói tuổi và đồ của mình",
     hook: "Muốn nói tuổi và đồ của ai, chỉ cần nhớ: my là của tôi, your là của bạn, và đếm từ one đến twenty.",
-    explain: "Nghe mấy câu này trước: 'I am nine years old.' (Tôi 9 tuổi.) 'This is my book.' (Đây là sách của tôi.) 'Is this your pen?' (Đây có phải bút của bạn không?) Quy tắc rất ngắn: my/your đứng trước danh từ (my book, your pen); số đếm đi theo thứ tự one, two, three...; nói tuổi dùng I am + số + years old.",
+    explain: "Nghe lại 4 câu trên, rồi đọc quy tắc rất ngắn: my/your đứng trước danh từ (my book, your pen); số đếm đi theo thứ tự one, two, three...; nói tuổi dùng I am + số + years old.",
     examples: ["I am nine years old.", "This is my book.", "Is this your pen?", "One, two, three, four, five."],
     tip: "Nhớ: my/your không đứng một mình — sau nó phải có đồ vật (my book, your pen). Đếm nhẩm theo nhịp one–two–three cho khỏi nhảy số.",
     model: "A: How old are you? B: I am nine years old. A: Is this your book? B: Yes, this is my book.",
@@ -121195,7 +121197,7 @@ CONTENT.grammar.push({
   hook: "Kể chuyện hay bắt đầu bằng việc đang diễn ra, rồi việc chính ập tới — ba thì quá khứ chia nhau ba vai đó.",
   level: "Band 5,0",
   name: "Kể chuyện bằng thì quá khứ — quá khứ đơn, tiếp diễn, hoàn thành",
-  explain: "Ví dụ trước: Yesterday, I was walking home when it started to rain. I had forgotten my umbrella, so I got wet. (Hôm qua, tôi đang đi bộ về nhà thì trời bắt đầu mưa. Tôi đã quên ô ở nhà nên tôi bị ướt.) Quy tắc: kể chuyện dùng quá khứ đơn cho việc chính (started, got); quá khứ tiếp diễn cho việc đang diễn ra làm nền (was walking); quá khứ hoàn thành cho việc đã xong trước một việc khác trong quá khứ (had forgotten — quên trước khi mưa). Thứ tự: hoàn thành (trước nhất) → tiếp diễn (nền) → đơn (việc chính).",
+  explain: "Nghe lại 3 câu trên, rồi đọc quy tắc: kể chuyện dùng quá khứ đơn cho việc chính (started, got); quá khứ tiếp diễn cho việc đang diễn ra làm nền (was walking); quá khứ hoàn thành cho việc đã xong trước một việc khác trong quá khứ (had forgotten — quên trước khi mưa). Thứ tự: hoàn thành (trước nhất) → tiếp diễn (nền) → đơn (việc chính).",
   examples: ["Yesterday, I was walking home when it started to rain.", "I had forgotten my umbrella, so I got wet.", "While she was cooking, the phone rang."],
   quiz: [
     { q: "I ___ home when it started to rain.", o: ["walked", "was walking", "had walked"], a: 1, why: "Việc đang diễn ra làm nền (đi bộ về nhà) dùng quá khứ tiếp diễn: was walking." },
