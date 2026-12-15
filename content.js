@@ -22846,7 +22846,7 @@ const CONTENT = {
       "is being of"
      ],
      "a": 0,
-     "why": "increase là danh từ số ít không đếm được theo nghĩa vụ: has been."
+     "why": "a significant increase là cụm danh từ số ít nên dùng has been (There has been a significant increase…)."
     },
     {
      "q": "It is essential ___ every student has access to a library.",
@@ -23799,7 +23799,7 @@ const CONTENT = {
    "hook": "Một vật chưa rõ thì gọi a hoặc an, vật đã rõ thì gọi the, nhiều vật thì thêm s: như điểm danh từng món đồ trong phòng.",
    "level": "Band 3,0",
    "name": "Danh từ số nhiều và a, an, the",
-   "explain": "Nhìn ví dụ trước nhé. Minh mua một quyển sách ở hiệu sách: Minh buys a book. Lan ăn một quả táo ở nhà: Lan eats an apple. Quyển sách trên bàn của cô giáo thì ai cũng biết rõ: The book is on the desk. Sau ví dụ là quy tắc. Mạo từ (từ nhỏ đứng trước danh từ: a, an, the) đứng trước danh từ. Dùng a trước từ bắt đầu bằng phụ âm. Dùng an trước từ bắt đầu bằng nguyên âm a, e, i, o, u. Dùng the khi người nghe đã biết rõ vật đó. Danh từ số nhiều thường thêm s. Từ kết thúc bằng s, ch, sh, x thì thêm es.",
+   "explain": "Nhìn ví dụ trước nhé. Minh mua một quyển sách ở hiệu sách: Minh buys a book. Lan ăn một quả táo ở nhà: Lan eats an apple. Quyển sách trên bàn của cô giáo thì ai cũng biết rõ: The book is on the desk. Sau ví dụ là quy tắc. Mạo từ (từ nhỏ đứng trước danh từ: a, an, the) đứng trước danh từ. Dùng a trước từ bắt đầu bằng âm phụ âm, an trước từ bắt đầu bằng âm nguyên âm — nhìn vào âm đầu nghe được, không nhìn chữ cái đầu: an hour (h câm), a university (âm /j/ như phụ âm). Dùng the khi người nghe đã biết rõ vật đó. Danh từ số nhiều thường thêm s. Từ kết thúc bằng s, ch, sh, x thì thêm es.",
    "examples": [
     "I have a pen and an orange.",
     "The cats are in the garden."
