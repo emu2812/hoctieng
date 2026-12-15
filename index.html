@@ -5515,7 +5515,51 @@ function ch1Total18() { return learningSteps().length + rbGateSteps("Band 0").le
    (SUA 07/12 v286: khoi phuc hang tham chieu cu, grep tung bao 0.) */
 var RB_CH1_GATE_NEED = { need: 6, total: 7 };
 function gateOpen() { return chapterTestOpen("Band 0"); } /* v286 S3-FN2: mot mau so duy nhat — rbGateSteps("Band 0") 11 buoc, can 9 (80%) */
-function nextLearnStep() { var ls = learningSteps(); for (var i = 0; i < ls.length; i++) if (!stepDone(ls[i].id)) return ls[i]; return null; }
+function nextCh1Step() { var ls = learningSteps(); for (var i = 0; i < ls.length; i++) if (!stepDone(ls[i].id)) return ls[i]; return null; }
+/* v302 PLACE: MOT ham buoc tiep theo, mot nguon su that (QT-28/QT-34).
+   - Da xep Band khac 0: buoc chua xong dau tien TU CHANG DA XEP tro di (cung
+     logic startCi theo band nhu yourJourneyInfo/homePathInfo: quet
+     RB_CHAPTER_MAP tu band da xep; het chang nay thi sang chang ke; het tat
+     ca thi null). Tra ve buoc RB dang {kind:"rbLesson", lesson, band,
+     doneKey} — mo qua openStep()/openRoadmapStepLesson().
+   - Chua xep lop (va chua bo qua kiem tra): buoc tiep theo = kiem tra dau
+     vao {kind:"entry"} — mo bai entryPlace, khong mo pron1.
+   - Da xep Band 0 hoac da bo qua kiem tra: buoc chuong 1 nhu cu. */
+function nextLearnStep() {
+  var p = state.entryPlaced;
+  if (p && p.band && p.band !== "Band 0") {
+    if (typeof rbChSteps === "function" && typeof RB_CHAPTER_MAP !== "undefined") {
+      var bands = RB_CHAPTER_MAP.map(function (c) { return c.band; });
+      var start = bands.indexOf(p.band); if (start < 0) start = 0;
+      for (var i = start; i < bands.length; i++) {
+        var steps = rbChSteps(bands[i]);
+        for (var j = 0; j < steps.length; j++) {
+          if (!rbStepDone(steps[j])) return { id: steps[j].doneKey, kind: "rbLesson", title: steps[j].title, type: steps[j].type, lesson: steps[j].lesson, band: bands[i], doneKey: steps[j].doneKey };
+        }
+      }
+    }
+    return null;
+  }
+  if (!p || !p.band) {
+    if (!state.entrySkipped) return { id: "entryPlace", kind: "entry", title: "Kiểm tra trình độ đầu vào", type: "Kiểm tra đầu vào · xếp đúng chặng", mins: 15 };
+  }
+  return nextCh1Step();
+}
+/* v302 PLACE: thu tu TOAN CUC cua mot buoc de so sanh nhay coc xuyen chuong.
+   stepIdx() chi biet buoc chuong 1 (tra -1 cho buoc RB) nen khong so duoc
+   buoc khac chuong; ham nay tra chi so chuong 1 (0-7) hoac chi so RB
+   (1000 + thu tu trong toan bo RB_CHAPTER_MAP), -1 neu khong biet. */
+function stepOrderIdx(id) {
+  var ci = stepIdx(id); if (ci >= 0) return ci;
+  if (typeof rbChSteps === "function" && typeof RB_CHAPTER_MAP !== "undefined") {
+    var n = 1000;
+    for (var bi = 0; bi < RB_CHAPTER_MAP.length; bi++) {
+      var steps = rbChSteps(RB_CHAPTER_MAP[bi].band);
+      for (var si = 0; si < steps.length; si++) { if (steps[si].doneKey === id) return n; n++; }
+    }
+  }
+  return -1;
+}
 function finishStep(id, opts) {
   var was = stepDone(id);
   state.progress["ch1:" + id] = { done: true, at: Date.now() };
@@ -5532,10 +5576,16 @@ function openStep(step, opts) {
     /* v274: cổng 80% chương 1 chỉ còn là gợi ý — kiểm tra mở luôn, chưa đủ 9/11 bước Band 0 vẫn làm được (banner nhắc nhẹ trong bài kiểm tra). (SUA 07/12 v286: luat cu 6/7 buoc mo dau) */
     openLesson({ type: "test" }); return;
   }
+  /* v302 PLACE: buoc tiep theo la kiem tra dau vao thi mo thang bai entryPlace. */
+  if (step.id === "entryPlace" || step.kind === "entry") { openLesson({ type: "entryPlace" }); return; }
   var ns = nextLearnStep();
   /* DOT UI-FIX 31/10: xem truoc khong danh dau bo qua, khong hien hop thoai nhay coc. */
-  if (opts.preview) { openLessonFor(step, { preview: true }); return; }
-  if (ns && step.id !== ns.id && stepIdx(step.id) > stepIdx(ns.id) && !nudgeShown && !opts.noNudge) {
+  if (opts.preview) { if (step.kind === "rbLesson" && step.lesson) openRoadmapStepLesson(step.lesson); else openLessonFor(step, { preview: true }); return; }
+  /* v302 PLACE: so nhay coc bang stepOrderIdx() (xuyen chuong) thay vi stepIdx()
+     (chi biet chuong 1). ns la kiem tra dau vao (order -1) thi khong nhac
+     nhay coc — nguoi chua xep van mo tu do cac buoc chuong 1. */
+  var nsOrd = ns ? stepOrderIdx(ns.id) : -1;
+  if (ns && nsOrd >= 0 && step.id !== ns.id && stepOrderIdx(step.id) > nsOrd && !nudgeShown && !opts.noNudge) {
     nudgeShown = true;
     var box = $("#nudgeBox");
     box.innerHTML = "<h2>Bạn đang nhảy cóc</h2><p>Bước này nằm sau bước tiếp theo của bạn (" + esc(ns.title) + "). Bạn vẫn có thể học trước — khi đó các bước bị bỏ qua mới vào danh sách 'Đã bỏ qua' để quay lại học nốt. Chỉ xem lý thuyết thì không tính là bỏ qua.</p>"
@@ -5548,17 +5598,17 @@ function openStep(step, opts) {
         if (stepIdx(s.id) < stepIdx(step.id) && !stepDone(s.id) && state.skipped.indexOf(s.id) < 0) state.skipped.push(s.id);
       });
       saveState();
-      openLessonFor(step);
+      if (step.kind === "rbLesson" && step.lesson) openRoadmapStepLesson(step.lesson); else openLessonFor(step);
     };
-    $("#nudgeBack").onclick = function () { $("#nudgeModal").style.display = "none"; openLessonFor(ns); };
-    $("#nudgePreview").onclick = function () { $("#nudgeModal").style.display = "none"; openLessonFor(step, { preview: true }); };
+    $("#nudgeBack").onclick = function () { $("#nudgeModal").style.display = "none"; openStep(ns, { noNudge: true }); };
+    $("#nudgePreview").onclick = function () { $("#nudgeModal").style.display = "none"; openStep(step, { preview: true }); };
     return;
   }
   /* v107b: BO nhanh danh dau lang o tren — chi nac nao nguoi hoc da doc hop thoai
      nhay coc va chon "Van hoc buoc nay" moi ghi "Da bo qua" (nhanh nudgeGo).
      Nhay lang lan sau (hop thoai da tat) ma van ghi thi nac chua hoc cung bi
      ghi "Da bo qua" sai su that. */
-  openLessonFor(step);
+  if (step.kind === "rbLesson" && step.lesson) openRoadmapStepLesson(step.lesson); else openLessonFor(step);
 }
 /* DOT UI-FIX 31/10: hop khoa noi ro hoc xong bai nao thi mo + nut dan toi dung bai do. */
 function showLockModal(reasonHTML, nextTitle, onGo) {
@@ -5616,10 +5666,14 @@ function rbFirstUndoneFromBand(band) {
   return null;
 }
 function placedTarget() {
+  /* v302 PLACE: dung chung nextLearnStep() — bo cach tinh rieng bang
+     rbFirstUndoneStep() (ham do tra buoc dau chang ke ca khi chang da xong
+     het, sai khi chang da xep xong het). */
   var p = state.entryPlaced; if (!p || !p.band) return null;
-  if (p.band === "Band 0") { var ns0 = nextLearnStep(); return ns0 ? { kind: "step", title: ns0.title, type: ns0.type, step: ns0 } : null; }
-  var st = rbFirstUndoneStep(p.band) || rbFirstUndoneFromBand(p.band);
-  return st ? { kind: "lesson", title: st.title, type: st.type, lesson: st.lesson } : null;
+  var ns = null; try { ns = nextLearnStep(); } catch (e) {}
+  if (!ns) return null;
+  if (ns.kind === "rbLesson") return { kind: "lesson", title: ns.title, type: ns.type, lesson: ns.lesson };
+  return { kind: "step", title: ns.title, type: ns.type, step: ns };
 }
 /* v182: buoc hien tai tren Ban do — dong bo voi placedTarget()/sessionTarget():
    nguoi da xep chang (kiem tra dau vao) thi buoc hien tai nam o chuong da xep,
@@ -5639,12 +5693,20 @@ function mapCurStep() {
 function sessionTarget() {
   var due = dueCount();
   if (due > 0) return { kind: "review", title: "Ôn " + due + " mục đến hạn", type: "Ôn đúng ngày · Sổ lỗi sai" };
-  if (learningSteps().every(function (s) { return stepDone(s.id); }) && !state.testDone) return { kind: "test", title: "Bài kiểm tra cuối chương 1", type: "Kiểm tra cuối chương" };
+  /* v302 PLACE: nguoi da xep chang (Band khac 0) thi muc tieu la buoc dau
+     chang da xep — truoc kiem tra cuoi chuong 1 (luong cu dat kiem tra
+     chuong 1 truoc nen nguoi da xep Band 4,0 ma xong chuong 1 lai bi dan
+     ve kiem tra chuong 1). */
   var pt = placedTarget(); if (pt) return pt;
+  if (learningSteps().every(function (s) { return stepDone(s.id); }) && !state.testDone) return { kind: "test", title: "Bài kiểm tra cuối chương 1", type: "Kiểm tra cuối chương" };
+  /* v302 PLACE: chua xep lop thi buoc tiep theo la kiem tra dau vao — truoc
+     lo trinh rieng (pp cua nguoi chua xep la chuong 1). */
+  var nsE = null; try { nsE = nextLearnStep(); } catch (e) {}
+  if (nsE && nsE.kind === "entry") return { kind: "step", title: nsE.title, type: nsE.type, step: nsE };
   var pp = null;
   try { if (typeof authState !== "undefined" && authState.user) pp = buildPersonalPath().items[0]; } catch (e) {}
   if (pp && pp.stepId) { var st2 = stepById(pp.stepId); if (st2) return { kind: "step", title: st2.title, type: st2.type, step: st2, fromPp: true }; }
-  var ns = nextLearnStep();
+  var ns = nsE;
   if (ns) return { kind: "step", title: ns.title, type: ns.type, step: ns };
   var rb = (typeof rbFirstUndoneAcrossBands === "function") ? rbFirstUndoneAcrossBands() : null;
   if (rb) return { kind: "lesson", title: rb.title, type: rb.type, lesson: rb.lesson };
@@ -5692,7 +5754,13 @@ function specTodayItems(nextCard) {
   var hideStep = !!(nextCard && nextCard.step && ns && nextCard.step.id === ns.id);
   var hideTest = !!(nextCard && nextCard.kind === "test");
   var hideLesson = false;
-  if (ns && !hideStep) items.push({ kind: "step", key: "step:en:" + ns.id, title: "Học tiếp: " + ns.title, detail: ns.type + " · bước tiếp theo trong chương 1.", action: "step:" + ns.id });
+  if (ns && !hideStep) {
+    /* v302 PLACE: buoc tiep theo co 3 dang — buoc RB da xep (lesson), kiem tra
+       dau vao (entry), buoc chuong 1 (step) — moi dang mot muc + mot action. */
+    if (ns.kind === "rbLesson") { hideLesson = !!(nextCard && nextCard.kind === "lesson" && nextCard.title === ns.title); if (!hideLesson) items.push({ kind: "lesson", key: "lesson", title: "Học tiếp: " + ns.title, detail: ns.type || "Lộ trình đã xếp lớp.", action: "lesson" }); }
+    else if (ns.kind === "entry") items.push({ kind: "entry", key: "entry", title: "Làm kiểm tra trình độ đầu vào", detail: "Kiểm tra ngắn — web xếp đúng chặng cho bạn, không học lan man từ đầu.", action: "entry" });
+    else items.push({ kind: "step", key: "step:en:" + ns.id, title: "Học tiếp: " + ns.title, detail: ns.type + " · bước tiếp theo trong chương 1.", action: "step:" + ns.id });
+  }
   else if (!state.testDone && gateOpen() && !hideTest) items.push({ kind: "test", key: "test", title: "Bài kiểm tra cuối chương 1", detail: "Đã đủ 80% bước chương 1 — kiểm tra mở rồi.", action: "test" });
   else { var pt = null; try { pt = placedTarget(); } catch (e) {} if (pt && pt.lesson) { hideLesson = !!(nextCard && nextCard.kind === "lesson" && nextCard.title === pt.title); if (!hideLesson) items.push({ kind: "lesson", key: "lesson", title: "Học tiếp: " + pt.title, detail: pt.type || "Lộ trình đã xếp lớp.", action: "lesson" }); } }
   specUnfinishedVocab().forEach(function (u) {
@@ -9194,7 +9262,7 @@ function viewHome(app) {
   var ll = $("#loginLink"); if (ll) { try { ll.textContent = (typeof authState !== "undefined" && authState.user) ? "Tài khoản: " + authState.user.email : "Đăng nhập"; } catch (e) {} }
   var nbHome = $("#nextBtn"); if (nbHome) nbHome.onclick = function () {
     if (trulyNew) { state.entrySkipped = true; saveState(); var first = learningSteps()[0]; if (first) openStep(first, { noNudge: true }); return; } /* nguoi moi tinh: nut Bo qua mo thang bai dau de thang ngay */
-    if (fresh) { state.entrySkipped = true; saveState(); } /* v300 N12 (QT-34): nut Hoc tiep vao thang bai tiep theo, khong qua Ban do nua — roadmap van vao duoc qua sidebar; chi ve roadmap khi khong xac dinh duoc bai tiep theo */
+    /* v302 PLACE: KHONG danh dau entrySkipped o day — bam "Hoc tiep" khong phai bo qua kiem tra (chi nut "Bo qua, hoc tu dau" moi danh dau). Neu khong, lan bam sau se roi ve pron1 thay vi kiem tra dau vao. */
     if (t) { openSessionTarget(t); return; }
     go("roadmap");
   };
@@ -9285,7 +9353,8 @@ function personalPathCardHTML() {
   var paceBtn = function (p, label) { return '<button class="btn' + (pace === p ? ' btn-amber' : '') + '" data-pace="' + p + '">' + label + '</button>'; };
   var h = '<section class="card" id="ppCard"><h3>Lộ trình cá nhân — Cá nhân hóa cực chi tiết</h3>';
   h += '<p>Nhịp độ: ' + paceBtn("nhanh", "Tăng tốc") + ' ' + paceBtn("vua", "Vừa") + ' ' + paceBtn("ky", "Kỹ hơn") + '</p>';
-  h += '<p>Đã xong ' + pp.done + '/' + pp.total + ' bước ' + (pp.scopeLabel || 'chương 1') + (pp.dueCount ? ' · ' + pp.dueCount + ' ' + (pp.dueLabel || 'mục đến hạn ôn') : '') + '</p>';
+  /* v302 PLACE: da xep Band khac 0 thi bo dong "da xong x/y buoc chuong 1" (sai chang — lo trinh rieng o day chi tinh chuong 1). */
+  if (!(state.entryPlaced && state.entryPlaced.band && state.entryPlaced.band !== "Band 0")) h += '<p>Đã xong ' + pp.done + '/' + pp.total + ' bước ' + (pp.scopeLabel || 'chương 1') + (pp.dueCount ? ' · ' + pp.dueCount + ' ' + (pp.dueLabel || 'mục đến hạn ôn') : '') + '</p>';
   h += curCefrLine(); /* v212: trình độ CEFR hiện tại của người học */
   if (pp.reasons.length) h += '<ul>' + pp.reasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join("") + '</ul>';
   if (!pp.items.length) { h += '<p>Chưa có bước tiếp theo trong lộ trình riêng.</p>'; }
@@ -9330,7 +9399,9 @@ function myPathEntryCardHTML(placed) {
 function viewMyPath(app) {
   var html = trackSwitchHTML() + '<h2>Lộ trình cá nhân</h2>';
   if (typeof authState === "undefined" || !authState.user) {
-    var ppPrev = null; try { ppPrev = buildPersonalPath(); } catch (e) {}
+    /* v302 PLACE: da xep Band khac 0 thi KHONG hien xem truoc chuong 1 (sai chang) — chi hien khi chua xep hoac Band 0. */
+    var placedBandMy = (state.entryPlaced && state.entryPlaced.band) || null;
+    var ppPrev = null; try { ppPrev = (placedBandMy && placedBandMy !== "Band 0") ? null : buildPersonalPath(); } catch (e) {}
     var prevHTML = "";
     if (ppPrev && ppPrev.items && ppPrev.items.length) {
       prevHTML = '<details class="card"><summary><b>Xem trước lộ trình riêng của bạn</b> — đã xong ' + ppPrev.done + '/' + ppPrev.total + ' bước ' + esc(ppPrev.scopeLabel || '') + '</summary><ol>' + ppPrev.items.slice(0, 5).map(function (it) { return '<li><b>' + esc(it.title) + '</b>' + (it.reason ? '<br><span class="mut">' + esc(it.reason) + '</span>' : '') + '</li>'; }).join("") + '</ol>' + (ppPrev.more ? '<p class="mut">Còn ' + ppPrev.more + ' bước nữa trong lộ trình.</p>' : '') + '<p class="mut">Đăng nhập để lưu lộ trình này vào tài khoản và xem đầy đủ.</p></details>';
@@ -9346,10 +9417,18 @@ function viewMyPath(app) {
   }
   var pp = buildPersonalPath();
   var nx = pp.items[0];
+  /* v302 PLACE E10: da xep Band khac 0 thi khoi "Bat dau hoc ngay" lay buoc
+     tiep theo tu placedTarget() (buoc chua xong dau tien tu chang da xep)
+     thay vi pp.items[0] (buildPersonalPath chi biet chuong 1). Chua xep /
+     Band 0 / placedTarget null thi giu nguyen hanh vi cu. */
+  var ptMy = null;
+  try { if (state.entryPlaced && state.entryPlaced.band && state.entryPlaced.band !== "Band 0") ptMy = placedTarget(); } catch (e) {}
   html += '<section class="card" id="myPathNext"><h3>Bắt đầu học ngay</h3>'
-    + (nx ? '<p>Bước tiếp theo: <b>' + esc(nx.title) + '</b>' + (nx.reason ? '<br><span class="mut">' + esc(nx.reason) + '</span>' : '') + '</p>'
+    + (ptMy ? '<p>Bước tiếp theo: <b>' + esc(ptMy.title) + '</b></p>'
       + '<button class="btn btn-primary" id="myPathStart">Vào học</button>'
-      : '<p>Bạn đã xong chương 1 — hãy ôn tập mỗi ngày để nhớ lâu.</p><button class="btn btn-primary" id="myPathStart">Vào Ôn tập</button>')
+      : (nx ? '<p>Bước tiếp theo: <b>' + esc(nx.title) + '</b>' + (nx.reason ? '<br><span class="mut">' + esc(nx.reason) + '</span>' : '') + '</p>'
+      + '<button class="btn btn-primary" id="myPathStart">Vào học</button>'
+      : '<p>Bạn đã xong chương 1 — hãy ôn tập mỗi ngày để nhớ lâu.</p><button class="btn btn-primary" id="myPathStart">Vào Ôn tập</button>'))
     + '</section>';
   html += personalPathCardHTML();
   html += myPathEntryCardHTML(!!state.entryPlaced);
@@ -9357,6 +9436,10 @@ function viewMyPath(app) {
   var mpe2 = $("#myPathEntryBtn"); if (mpe2) mpe2.onclick = function () { openLesson({ type: "entryPlace" }); };
   var ms = $("#myPathStart");
   if (ms) ms.onclick = function () {
+    /* v302 PLACE E10: da xep chang thi mo dung buoc placedTarget() — cung
+       duong mo nhu openSessionTarget(): lesson -> openRoadmapStepLesson,
+       step -> openStep. */
+    if (ptMy) { if (ptMy.kind === "lesson" && ptMy.lesson) openRoadmapStepLesson(ptMy.lesson); else if (ptMy.step) openStep(ptMy.step, { noNudge: true }); else go("review"); return; }
     if (nx && nx.stepId) openStep(stepById(nx.stepId), { noNudge: true });
     else go("review");
   };
@@ -9662,7 +9745,7 @@ function viewRoadmap(app) {
   var gb = $("#gateBtn"); if (gb) gb.onclick = function () { openStep(stepById("test")); };
 
   var mrB = $("#midReviewBtn"); if (mrB) mrB.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "midReview" }); };
-  var mc1 = $("#mapCh1"); if (mc1) mc1.onclick = function () { var ns = nextLearnStep(); openStep(ns || stepById("pron1"), { noNudge: true }); };
+  var mc1 = $("#mapCh1"); if (mc1) mc1.onclick = function () { var ns = nextCh1Step(); openStep(ns || stepById("pron1"), { noNudge: true }); }; /* v302 PLACE: nut "Vao hoc chuong 1" mo buoc chuong 1 — khong dung nextLearnStep() (da xep thi no dan sang chang da xep) */
 
 
 
@@ -16141,7 +16224,7 @@ function renderSkillGramOld(app, l) {
   var qcDone = !!(state.skillDone && state.skillDone["gramOld:" + l.idx]);
   var qcBtn = (qcEligible && !qcDone) ? ' <button class="btn btn-amber" id="gramOldQuick">Tôi đã học qua rồi — kiểm tra nhanh 3 câu</button>' : '';
   var qcNote = qcEligible ? '<p class="mut">Kiểm tra nhanh chỉ bỏ qua bước dạy lại — bạn vẫn làm kiểm tra cuối chương như thường.</p>' : '';
-  app.innerHTML = skillHead(l.title || g.name, (g.fam || "") + " · " + (g.level || "")) + gramPhaseBarHTML("theory") + '<div class="qblock"><p class="mut">' + esc(g.hook || "") + '</p><p><b>Ví dụ trước:</b></p>' + (g.examples || []).map(function (e) { return '<p>· ' + esc(e) + '</p>'; }).join("") + '<p><b>Quy tắc:</b> ' + esc(g.explain || "") + '</p>' + (misOld ? '<p><b>Lỗi hay gặp:</b> ' + esc(misOld) + '</p>' : "") + videoSlotHTML("gramOld:" + l.idx) + '<p class="mut">Bài này có ' + (g.quiz || []).length + ' câu hỏi thực hành.</p><p><button class="btn btn-primary" id="gramOldStart">Vào luyện tập →</button> <button class="btn" id="gramOldAi">AI giải thích điểm ngữ pháp này</button>' + qcBtn + '</p>' + qcNote + '<div class="why" id="gramOldAiOut"></div></div>';
+  app.innerHTML = skillHead(l.title || g.name, (g.fam || "") + " · " + (g.level || "")) + gramPhaseBarHTML("theory") + '<p class="mut">Mức Band ở đây là quy ước tham chiếu nội bộ của web, không phải chuẩn IELTS chính thức.</p>' + '<div class="qblock"><p class="mut">' + esc(g.hook || "") + '</p><p><b>Ví dụ trước:</b></p>' + (g.examples || []).map(function (e) { return '<p>· ' + esc(e) + '</p>'; }).join("") + '<p><b>Quy tắc:</b> ' + esc(g.explain || "") + '</p>' + (misOld ? '<p><b>Lỗi hay gặp:</b> ' + esc(misOld) + '</p>' : "") + videoSlotHTML("gramOld:" + l.idx) + '<p class="mut">Bài này có ' + (g.quiz || []).length + ' câu hỏi thực hành.</p><p><button class="btn btn-primary" id="gramOldStart">Vào luyện tập →</button> <button class="btn" id="gramOldAi">AI giải thích điểm ngữ pháp này</button>' + qcBtn + '</p>' + qcNote + '<div class="why" id="gramOldAiOut"></div></div>';
   wireBack();
   $("#gramOldStart").onclick = function () { l.quiz = true; lessonStart = Date.now(); render(); };
   var qb2 = $("#gramOldQuick"); if (qb2) qb2.onclick = function () { l.quickcheck = true; l.clRetryOrig = null; l.clRetry = false; lessonStart = Date.now(); runWrong = []; runFirstTry = {}; render(); };
