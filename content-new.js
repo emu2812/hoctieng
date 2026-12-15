@@ -5,13 +5,53 @@
 //  Gỡ file này là về lại nội dung cũ.
 // ============================================================
 
-// ---------- 2. BỘ 20 TỪ LỚP HỌC (vocab set 24) — sửa B1-B4 ----------
+// ---------- 2. v303 L-08: BỘ 20 TỪ CHÀO HỎI / GIỚI THIỆU (vocab set 24) ----------
+// Bộ từ cũ (20 từ meta về việc học: alphabet, letter, word, ...) dời thành bộ
+// từ phụ ở CUỐI FILE (đẩy ở khối cuối content-new.js, suppIdx = 422 thật —
+// xem khối cuối file; KHÔNG push ở section 2 vì lúc đó kho mới có 89 bộ nên
+// suppIdx sẽ là 89 và dịch +1 mọi bộ >= 89 — lỗi S0, CHECK §2.1). Bộ phụ
+// không gắn band, vẫn mở được ở tab Luyện tập + nút Bổ trợ chương 1, id bước
+// "classroom-supp"); set 24 giữ nguyên chỉ số để mọi khóa SRS/doneKey cũ theo
+// setIdx không lệch. 18/20 từ mới xuất hiện trong bài Nghe + bài Đọc chương 1
+// (đo bằng script, ngưỡng ≥80%); 2 từ còn lại (city, live) xuất hiện trong
+// bài Nói speak0; friend/school nằm trong ví dụ ngữ pháp gram1. IPA theo
+// chuẩn Anh (en-GB) như track EN.
 (function () {
   if (typeof CONTENT === "undefined") return;
   var s = CONTENT.vocab[24];
-  s.topic = "Từ vựng lớp học đầu tiên";
-  s.theme = "Từ vựng lớp học đầu tiên - First Classroom Words";
-  var fix = {
+  var oldCards = (s.cards || []).slice();
+  s.topic = "Chào hỏi và giới thiệu";
+  s.theme = "Chào hỏi và giới thiệu - Greetings and Introductions";
+  var GREET_CARDS = [
+    { w: "hello", ipa: "/həˈləʊ/", vi: "xin chào", col: "say hello", ex: "Hello! I am Anna.", exv: "Xin chào! Tôi là Anna." },
+    { w: "name", ipa: "/neɪm/", vi: "tên", col: "my name, your name", ex: "My name is Linh.", exv: "Tôi tên là Linh." },
+    { w: "student", ipa: "/ˈstjuːdənt/", vi: "học sinh", col: "a student", ex: "I am a student.", exv: "Tôi là học sinh." },
+    { w: "teacher", ipa: "/ˈtiːtʃə/", vi: "giáo viên", col: "my teacher", ex: "I am a teacher.", exv: "Tôi là giáo viên." },
+    { w: "friend", ipa: "/frend/", vi: "bạn", col: "my friend, a good friend", ex: "This is my friend, Anna.", exv: "Đây là bạn của tôi, Anna." },
+    { w: "book", ipa: "/bʊk/", vi: "quyển sách", col: "a book, my book", ex: "This is a book.", exv: "Đây là một quyển sách." },
+    { w: "pen", ipa: "/pen/", vi: "cây bút", col: "a pen, my pen", ex: "This is a pen.", exv: "Đây là một cây bút." },
+    { w: "school", ipa: "/skuːl/", vi: "trường học", col: "my school, at school", ex: "This is my school.", exv: "Đây là trường học của tôi." },
+    { w: "big", ipa: "/bɪɡ/", vi: "to, lớn", col: "a big city, a big book", ex: "Hanoi is a big city.", exv: "Hà Nội là một thành phố lớn." },
+    { w: "small", ipa: "/smɔːl/", vi: "nhỏ", col: "a small pen", ex: "The pen is small.", exv: "Cây bút thì nhỏ." },
+    { w: "nice", ipa: "/naɪs/", vi: "vui, tốt đẹp", col: "nice to meet you", ex: "Nice to meet you, Minh!", exv: "Rất vui được gặp bạn, Minh!" },
+    { w: "meet", ipa: "/miːt/", vi: "gặp", col: "meet you, nice to meet you", ex: "Nice to meet you too, Anna!", exv: "Tôi cũng rất vui được gặp bạn, Anna!" },
+    { w: "happy", ipa: "/ˈhæpi/", vi: "vui vẻ, hạnh phúc", col: "happy today, I am happy", ex: "I am happy today.", exv: "Hôm nay tôi rất vui." },
+    { w: "thank", ipa: "/θæŋk/", vi: "cảm ơn", col: "thank you", ex: "I am fine, thank you.", exv: "Tôi khỏe, cảm ơn bạn." },
+    { w: "fine", ipa: "/faɪn/", vi: "khỏe, tốt", col: "I am fine", ex: "I am fine today.", exv: "Hôm nay tôi khỏe." },
+    { w: "today", ipa: "/təˈdeɪ/", vi: "hôm nay", col: "today, happy today", ex: "How are you today?", exv: "Hôm nay bạn có khỏe không?" },
+    { w: "city", ipa: "/ˈsɪti/", vi: "thành phố", col: "a big city", ex: "It is a big city.", exv: "Đó là một thành phố lớn." },
+    { w: "live", ipa: "/lɪv/", vi: "sống, ở", col: "live in Hanoi", ex: "I live in Hanoi.", exv: "Tôi sống ở Hà Nội." },
+    { w: "my", ipa: "/maɪ/", vi: "của tôi", col: "my name, my friend, my school", ex: "My name is Anna.", exv: "Tôi tên là Anna." },
+    { w: "you", ipa: "/juː/", vi: "bạn", col: "thank you, meet you", ex: "Thank you!", exv: "Cảm ơn bạn!" }
+  ];
+  s.cards = GREET_CARDS;
+  // (S0 fix) KHONG push bo phu o day: section 2 chay khi CONTENT.vocab.length
+  // moi = 89 (content.js chi dinh nghia 89 bo dau) nen push o day dat bo phu o
+  // index 89 va dich +1 moi bo co index goc >= 89 (328 buoc doi nghia). Ap lai
+  // 7 chinh sua cu len the cu (map fix goc cua section 2 truoc L-08 — CHECK
+  // §2.3; the tho trong content.js khac ban runtime da sua o dung 7 cho nay),
+  // giu the da sua o bien toan cuc; push that o CUOI content-new.js.
+  var SUPP_FIX = {
     "letter": { ipa: "/ˈletə/" },
     "answer": { ipa: "/ˈɑːnsə/" },
     "say": { ex: "Say hello to your teacher.", exv: "Hãy chào thầy cô giáo của bạn." },
@@ -20,7 +60,9 @@
     "practice": { ex: "We practice English every day.", exv: "Chúng ta luyện tập tiếng Anh mỗi ngày." },
     "sound": { ex: "Listen! What sound is that?", exv: "Hãy nghe! Đó là âm gì?" }
   };
-  s.cards.forEach(function (c) { if (fix[c.w]) Object.assign(c, fix[c.w]); });
+  oldCards.forEach(function (c) { if (SUPP_FIX[c.w]) Object.assign(c, SUPP_FIX[c.w]); });
+  if (typeof window !== "undefined") { window.RB_CLASSROOM_SUPP_OLD_CARDS = oldCards; }
+  if (typeof globalThis !== "undefined") { try { globalThis.RB_CLASSROOM_SUPP_OLD_CARDS = oldCards; } catch (e) {} }
 })();
 
 // ---------- 3. NHÃN CHƯƠNG BAND 0 (D2) + NHÃN NGHE (E) ----------
@@ -92,51 +134,17 @@ var RB_NEW_GRAMMAR = [
   }
 ];
 
-// ---------- 5. BÀI KIỂM TRA CUỐI CHƯƠNG 1 (D3) ----------
-// Không hỏi bằng ký hiệu IPA trần — hỏi bằng từ ví dụ. Hai phần, mỗi phần phải đạt từ 50% trở lên.
-// EXPAND18 (31/10/2026): kiem tra cuoi chuong 1 tu 8 cau len 30 cau, giu nguyen 8 cau cu
-// (idx 0-7) va ten 2 phan; 22 cau moi (idx 8-29) van dung ban chat chuong 1 (phat am
-// cap toi thieu, chao hoi, cau I am / This is / My name is, so, loi lich su hang ngay).
-// KHONG dung pool chapterTestQuestions (Ngu phap/Doc/Nghe dai) vi pool do khong co
-// phan phat am (trong tam chuong 1) va cong cua no la 8/10 buoc Viet, khac cong 6/7
-// cua chuong 1 (RB_CH1_GATE_NEED) — xem bao cao dot. Cong cua bai kiem tra khong
-// doi theo V7 (chi cong Chuong 1 doi tu 4/5 sang 6/7 do them 2 buoc Nghe/Doc).
-var RB_CH1_TEST = {
-  title: "Bài kiểm tra cuối chương 1",
-  parts: [{"name":"Âm và câu nói hàng ngày","idx":[0,1,3,5,7,8,9,10,12,14,15,17,18,20,21,23,25,27]},{"name":"Âm và chào hỏi","idx":[2,4,6,11,13,16,19,22,24,26,28,29]}],
-  questions: [
+// ---------- KIEM TRA NHANH (tuy chon, khong bao gio la cong) ----------
+// v303 GAP: bo han kho kiem tra cu (30 cau cua bai kiem tra cuoi chuong 1 cu)
+// — bai kiem tra chuong moi dung pool chapterTestQuestions. Chi giu lai 4 cau
+// (idx cu 0, 2, 4, 6) lam bo rieng cho Kiem tra nhanh (renderQuickcheck),
+// giu nguyen noi dung 4 cau (phat am cap toi thieu + chao hoi + loi lich su).
+var RB_QUICKCHECK_QS = [
     { q: "Từ nào có âm giống âm trong từ 'ship'?", o: ["fish","sheep","cat","sun"], a: 0, why: "fish và ship đều có âm 'i' ngắn, nghe giống nhau; sheep có âm 'i' dài, nghe khác." },
-    { q: "Khi muốn hỏi thăm 'Bạn có khỏe không?', câu nào đúng?", o: ["How are you?","How old are you?","Where are you?","What is your name?"], a: 0, why: "How are you? nghĩa là 'Bạn có khỏe không?' — câu hỏi thăm khi gặp nhau; trả lời: I'm fine, thank you." },
     { q: "Từ nào đọc giống âm trong 'see': sea hay cat?", o: ["sea","cat","dog","sun"], a: 0, why: "sea đọc là /siː/, giống âm trong see; cat đọc là /kæt/, khác âm." },
-    { q: "Bạn muốn nói 'Tôi là học sinh', câu nào đúng?", o: ["I am a student.","I is a student.","I are a student.","I be a student."], a: 0, why: "I luôn đi với am: I am a student." },
     { q: "Khi gặp người mới, câu chào nào đúng nhất?", o: ["Hello! My name is...","Goodbye!","Thank you!","Sorry!"], a: 0, why: "Gặp người mới: chào Hello rồi giới thiệu tên." },
-    { q: "Từ nào có âm giống âm trong từ 'book'?", o: ["good","food","cat","sun"], a: 0, why: "good và book đều có âm 'u' ngắn, nghe giống nhau; food có âm 'u' dài, nghe khác." },
-    { q: "'Thank you' nghĩa là gì?", o: ["Cảm ơn bạn","Xin chào","Tạm biệt","Xin lỗi"], a: 0, why: "'Thank you' nghĩa là 'Cảm ơn bạn' — câu nói lịch sự dùng rất nhiều mỗi ngày." },
-    { q: "Sau khi giới thiệu tên, câu lịch sự nên nói thêm là gì?", o: ["Nice to meet you!","Goodbye!","Thank you!","Sorry!"], a: 0, why: "Nice to meet you! nghĩa là 'Rất vui được gặp bạn', nói ngay khi làm quen." },
-    { q: "Từ nào có âm giống âm trong từ 'cat'?", o: ["cap","cup","dog","sun"], a: 0, why: "cap và cat đều có âm 'a' ngắn, nghe giống nhau; cup có âm 'u' ngắn, nghe khác." },
-    { q: "Bạn muốn nói 'Đây là quyển sách của tôi', câu nào đúng?", o: ["This is my book.","This are my book.","This is my books.","This my book."], a: 0, why: "This is + my + danh từ số ít: This is my book." },
-    { q: "Từ nào có âm giống âm trong từ 'pen'?", o: ["ten","tin","pin","sun"], a: 0, why: "ten và pen đều có âm 'e' ngắn, nghe giống nhau; tin và pin có âm 'i' ngắn, nghe khác." },
-    { q: "Khi tạm biệt bạn bè cuối buổi học, câu nào đúng nhất?", o: ["Goodbye! See you tomorrow!","Hello! My name is...","Thank you!","Sorry!"], a: 0, why: "Cuối buổi học thì chào tạm biệt: Goodbye! See you tomorrow! (Tạm biệt! Hẹn gặp lại ngày mai!)." },
-    { q: "Từ nào có âm giống âm trong từ 'sun'?", o: ["cup","cap","soap","see"], a: 0, why: "cup và sun đều có âm 'u' ngắn, nghe giống nhau; cap có âm 'a' ngắn, nghe khác." },
-    { q: "Bạn muốn hỏi 'Bạn tên là gì?', câu nào đúng?", o: ["What is your name?","How are you?","How old are you?","Where are you?"], a: 0, why: "What is your name? nghĩa là 'Bạn tên là gì?' — câu hỏi tên khi làm quen." },
-    { q: "Từ nào có âm giống âm trong từ 'dog'?", o: ["frog","duck","door","desk"], a: 0, why: "frog và dog đều có âm 'o' ngắn, nghe giống nhau; duck có âm 'u' ngắn, nghe khác." },
-    { q: "Bạn muốn nói 'Tôi mười tuổi', câu nào đúng?", o: ["I am ten years old.","I is ten years old.","I are ten years old.","I be ten years old."], a: 0, why: "I luôn đi với am: I am ten years old." },
-    { q: "Khi ai đó nói 'Thank you', bạn nên đáp lại thế nào?", o: ["You're welcome!","Goodbye!","Sorry!","Nice to meet you!"], a: 0, why: "You're welcome! nghĩa là 'Không có gì!' — câu đáp lại lời cảm ơn." },
-    { q: "Từ nào có âm giống âm trong từ 'fish'?", o: ["dish","food","feet","face"], a: 0, why: "dish và fish đều có âm 'i' ngắn, nghe giống nhau; food và feet có âm dài, nghe khác." },
-    { q: "Bạn muốn nói 'Đây là bạn tôi, Lan', câu nào đúng?", o: ["This is my friend, Lan.","This are my friend, Lan.","This is my friends, Lan.","This my friend, Lan."], a: 0, why: "This is + my friend + tên: This is my friend, Lan." },
-    { q: "Buổi sáng gặp cô giáo, bạn chào thế nào?", o: ["Good morning!","Good night!","Goodbye!","Thank you!"], a: 0, why: "Buổi sáng gặp nhau thì chào Good morning! (Chào buổi sáng!)." },
-    { q: "Từ nào có âm giống âm trong từ 'tea'?", o: ["sea","sit","ten","top"], a: 0, why: "sea và tea đều có âm 'i' dài, nghe giống nhau; sit có âm 'i' ngắn, nghe khác." },
-    { q: "Bạn muốn nói 'Tôi là học sinh lớp 6', câu nào đúng?", o: ["I am a student in class 6.","I is a student in class 6.","I are a student in class 6.","I be a student in class 6."], a: 0, why: "I luôn đi với am: I am a student in class 6." },
-    { q: "Khi bạn muốn xin lỗi vì đến muộn, câu nào đúng?", o: ["Sorry, I am late.","Thank you, I am late.","Hello, I am late.","Goodbye, I am late."], a: 0, why: "Sorry, I am late. nghĩa là 'Xin lỗi, tôi đến muộn.' — câu xin lỗi khi đến muộn." },
-    { q: "Từ nào có âm giống âm trong từ 'red'?", o: ["bed","book","ball","bus"], a: 0, why: "bed và red đều có âm 'e' ngắn, nghe giống nhau; book có âm 'u' ngắn, nghe khác." },
-    { q: "Bạn muốn hỏi và đáp lại lời hỏi thăm sức khỏe, cặp nào đúng?", o: ["A: How are you? B: I am fine, thank you.","A: How are you? B: My name is Lan.","A: How are you? B: I am ten.","A: How are you? B: Goodbye!"], a: 0, why: "Hỏi thăm sức khỏe: How are you? — đáp: I am fine, thank you. (Tôi khỏe, cảm ơn bạn.)." },
-    { q: "Từ nào có âm giống âm trong từ 'hat'?", o: ["cat","hot","hut","hen"], a: 0, why: "cat và hat đều có âm 'a' ngắn, nghe giống nhau; hot có âm 'o' ngắn, nghe khác." },
-    { q: "Bạn muốn nói 'Tôi tên là Minh, rất vui được gặp bạn', câu nào đúng?", o: ["My name is Minh. Nice to meet you!","My name are Minh. Nice to meet you!","I name is Minh. Nice to meet you!","My name is Minh. Goodbye!"], a: 0, why: "My name is + tên, rồi nói Nice to meet you! khi làm quen." },
-    { q: "Từ nào có âm giống âm trong từ 'cup'?", o: ["sun","cap","soap","see"], a: 0, why: "sun và cup đều có âm 'u' ngắn, nghe giống nhau; cap có âm 'a' ngắn, nghe khác." },
-    { q: "Khi gặp bạn mới lần đầu, thứ tự đúng là gì?", o: ["Chào Hello, nói tên, rồi nói Nice to meet you!","Chào Goodbye, nói tên, rồi nói Thank you!","Nói Thank you, chào Hello, rồi nói tên.","Nói tên, chào Goodbye, rồi nói Sorry!"], a: 0, why: "Gặp bạn mới: chào Hello, giới thiệu tên, rồi nói Nice to meet you! (Rất vui được gặp bạn!)." },
-    { q: "'Good night' dùng khi nào?", o: ["Trước khi đi ngủ vào buổi tối","Buổi sáng khi gặp nhau","Buổi trưa khi ăn cơm","Khi gặp bạn mới"], a: 0, why: "Good night nghĩa là 'Chúc ngủ ngon' — nói trước khi đi ngủ vào buổi tối, không phải lời chào buổi sáng." }
-  ]
-};
+    { q: "'Thank you' nghĩa là gì?", o: ["Cảm ơn bạn","Xin chào","Tạm biệt","Xin lỗi"], a: 0, why: "'Thank you' nghĩa là 'Cảm ơn bạn' — câu nói lịch sự dùng rất nhiều mỗi ngày." }
+];
 
 // ---------- 7. PHÁT ÂM: BẢNG 44 ÂM THEO PHÂN LOẠI MỚI + ĐỢT 1 ----------
 var RB_PH_WAVES = {
@@ -348,21 +356,20 @@ var RB_AI = {
 };
 
 // ---------- 10. LỘ TRÌNH CHƯƠNG 1 (thứ tự HIỂN THỊ) ----------
-// Hàng kiểm tra cuối chương đứng sau 7 bước học.
-// Cổng mở khi học xong 6/7 bước học (mốc 80% — chuẩn nội bộ của web, không phải chuẩn IELTS).
+// v303 GAP: chi 7 buoc hoc — kiem tra cuoi chuong 1 mo bang renderChapterTest
+// (nut trong than chuong o Lo trinh); cong mo tinh theo 11 buoc Band 0 (can 9).
 var RB_CH1_STEPS = [
   { id: "pron1", kind: "pron", wave: 1, title: "đọc đúng 44 âm tiếng Anh", type: "Phát âm · 44 âm", mins: 15 },
-  { id: "classroom", kind: "vocab", setIdx: 24, deckNo: 2, title: "hiểu và nói 20 từ dùng trong lớp học", type: "Từ vựng · Từ lớp học", mins: 8 },
+  { id: "classroom", kind: "vocab", setIdx: 24, deckNo: 2, title: "hiểu và nói 20 từ chào hỏi và giới thiệu", type: "Từ vựng · Chào hỏi và giới thiệu", mins: 8 },
   { id: "gram0", kind: "grammar", gIdx: 0, title: "tự giới thiệu 'Tôi là...'", type: "Ngữ pháp · Câu đầu tiên", mins: 6 },
   { id: "listen0", kind: "ch1listen", title: "nghe hiểu đoạn chào hỏi ngắn dùng 'Tôi là...'", type: "Nghe · Chào hỏi", mins: 5 },
   { id: "speak0", kind: "speak", speakIdx: 30, title: "nói lời chào hỏi và giới thiệu tên", type: "Nói · Chào hỏi", mins: 6 }, /* v267 WB S7: bai Noi chao hoi (CONTENT.speaking[30] Greetings, Band 0) vao sau Nghe — nghe roi noi; gram2 doi xuong chuong 2 */
   { id: "gram1", kind: "grammar", gIdx: 1, title: "chỉ đồ vật và giới thiệu người 'Đây là...'", type: "Ngữ pháp · Câu đầu tiên", mins: 6 },
   { id: "read0", kind: "ch1read", title: "đọc hiểu đoạn giới thiệu ngắn dùng 'Đây là...'", type: "Đọc · Giới thiệu", mins: 5 },
-  { id: "test", kind: "test", title: "Bài kiểm tra cuối chương 1", type: "Đánh giá", mins: 10 },
 ];
 var RB_CH1_GATE_NEED = 6; /* v286 S3-FN2: cong Chuong 1 nay dung chapterTestOpen("Band 0") — rbGateSteps 11 buoc, can 9; hang nay chi con de tham chieu cu (80% cua 7 buoc mo dau). */
 var RB_CH1_GUIDEBOOK = {
-  goal: "Học xong chương này, bạn đọc đúng 44 âm tiếng Anh theo đợt khó, rồi dùng âm đó để hiểu 20 từ dùng trong lớp học, chào hỏi và giới thiệu tên bằng tiếng Anh (I am..., This is..., My name is... — câu My name is... học qua bài Nói chào hỏi), nghe hiểu đoạn chào hỏi ngắn dùng I am... và đọc hiểu đoạn giới thiệu ngắn dùng This is....", /* v267 WB S7 */
+  goal: "Học xong chương này, bạn đọc đúng 44 âm tiếng Anh theo đợt khó, rồi dùng âm đó để hiểu 20 từ chào hỏi và giới thiệu, chào hỏi và giới thiệu tên bằng tiếng Anh (I am..., This is..., My name is... — câu My name is... học qua bài Nói chào hỏi), nghe hiểu đoạn chào hỏi ngắn dùng I am... và đọc hiểu đoạn giới thiệu ngắn dùng This is....", /* v267 WB S7 */
   grammar: ["Tôi là... (I am...)", "Đây là... (This is...)"] , /* v267 WB S7: "Tôi tên là..." doi xuong chuong 2 */
   phrases: ["Hello! (Xin chào!)", "My name is... (Tôi tên là...)", "Thank you! (Cảm ơn bạn!)", "Nice to meet you! (Rất vui được gặp bạn!)"],
   mistakes: ["Đọc âm dài thành âm ngắn (ship thành sheep do /ɪ/ và /i:/ lẫn nhau)", "Nuốt âm cuối của từ tiếng Anh (life thiếu /f/)", "Đọc /ɹ/ rung như r tiếng Việt"]
@@ -374,8 +381,8 @@ var RB_CH1_GUIDEBOOK = {
 var RB_CH1_LISTEN = {
   title: "Nghe · Chào hỏi",
   intro: "Nghe đoạn chào hỏi rất ngắn (2 người gặp nhau), rồi trả lời 3 câu hỏi. Nghe bao nhiêu lần cũng được.",
-  script: "A: Hello! I am Anna. I am a student.\nB: Hello, Anna! I am Minh. I am a teacher.\nA: Nice to meet you, Minh!\nB: Nice to meet you too, Anna!",
-  scriptVi: "A: Xin chào! Tôi là Anna. Tôi là học sinh.\nB: Chào Anna! Tôi là Minh. Tôi là giáo viên.\nA: Rất vui được gặp bạn, Minh!\nB: Tôi cũng rất vui được gặp bạn, Anna!",
+  script: "A: Hello! I am Anna. I am a student.\nB: Hello, Anna! I am Minh. I am a teacher.\nA: Nice to meet you, Minh!\nB: Nice to meet you too, Anna!\nA: Good morning! How are you today?\nB: I am fine, thank you. I am happy today.\nA: This is my friend Lan. This is my school.\nB: Thank you! Goodbye!",
+  scriptVi: "A: Xin chào! Tôi là Anna. Tôi là học sinh.\nB: Chào Anna! Tôi là Minh. Tôi là giáo viên.\nA: Rất vui được gặp bạn, Minh!\nB: Tôi cũng rất vui được gặp bạn, Anna!\nA: Chào buổi sáng! Hôm nay bạn có khỏe không?\nB: Tôi khỏe, cảm ơn bạn. Hôm nay tôi rất vui.\nA: Đây là bạn của tôi, Lan. Đây là trường học của tôi.\nB: Cảm ơn bạn! Tạm biệt!",
   rule: "'I am...' nghĩa là 'Tôi là...' — dùng để tự giới thiệu tên và nghề của mình. Ví dụ: I am Anna. (Tôi là Anna.)",
   qs: [
     { q: "Anna là học sinh hay giáo viên?", o: ["Học sinh", "Giáo viên", "Bác sĩ", "Bạn của Minh"], a: 0, why: "Anna nói: 'I am a student.' — student nghĩa là học sinh." },
@@ -385,9 +392,9 @@ var RB_CH1_LISTEN = {
 };
 var RB_CH1_READ = {
   title: "Đọc · Giới thiệu",
-  intro: "Đọc đoạn giới thiệu rất ngắn (5 câu), rồi trả lời 3 câu hỏi. Bản dịch tiếng Việt ở ngay dưới đoạn.",
-  passage: "This is Lan. This is a book. This is a pen. The book is big. The pen is small.",
-  passageVi: "Đây là Lan. Đây là một quyển sách. Đây là một cây bút. Quyển sách thì to. Cây bút thì nhỏ.",
+  intro: "Đọc đoạn giới thiệu rất ngắn (8 câu), rồi trả lời 3 câu hỏi. Bản dịch tiếng Việt ở ngay dưới đoạn.",
+  passage: "This is Lan. This is a book. This is a pen. The book is big. The pen is small. My name is Lan. I am a student. I am happy today.",
+  passageVi: "Đây là Lan. Đây là một quyển sách. Đây là một cây bút. Quyển sách thì to. Cây bút thì nhỏ. Tôi tên là Lan. Tôi là học sinh. Hôm nay tôi rất vui.",
   rule: "'This is...' nghĩa là 'Đây là...' — dùng để chỉ đồ vật hoặc giới thiệu người ở gần mình. Ví dụ: This is a book. (Đây là một quyển sách.)",
   qs: [
     { q: "'This is a book.' nghĩa là gì?", o: ["Đây là một quyển sách.", "Đây là một cây bút.", "Tôi là một quyển sách.", "Quyển sách thì to."], a: 0, why: "'This is...' nghĩa là 'Đây là...'; book nghĩa là quyển sách." },
@@ -671,7 +678,7 @@ var EAR_DISC = {
 // Mục tiêu và năng lực làm được tự soạn theo chuẩn IELTS từng band, không sao chép.
 // Chương chưa dựng xong ghi "sắp mở" — không bịa nội dung bài học bên trong.
 var RB_CHAPTER_MAP = [
-  { band: "Band 0", title: "Chào hỏi và 44 âm", status: "open", goal: "Đọc đúng 44 âm tiếng Anh theo đợt khó, rồi dùng âm đó để hiểu 20 từ lớp học, chào hỏi và giới thiệu tên bằng tiếng Anh (I am... / This is... / My name is... — câu My name is... học qua bài Nói chào hỏi).", can: ["Đọc đúng 44 âm tiếng Anh", "Hiểu 20 từ lớp học", "Chào hỏi và giới thiệu tên"] }, /* v267 WB S7: gram2 (My name is...) doi xuong chuong 2, chuong 1 day qua bai Noi */
+  { band: "Band 0", title: "Chào hỏi và 44 âm", status: "open", goal: "Đọc đúng 44 âm tiếng Anh theo đợt khó, rồi dùng âm đó để hiểu 20 từ chào hỏi và giới thiệu, chào hỏi và giới thiệu tên bằng tiếng Anh (I am... / This is... / My name is... — câu My name is... học qua bài Nói chào hỏi).", can: ["Đọc đúng 44 âm tiếng Anh", "Hiểu 20 từ chào hỏi và giới thiệu", "Chào hỏi và giới thiệu tên"] }, /* v267 WB S7: gram2 (My name is...) doi xuong chuong 2, chuong 1 day qua bai Noi */
   { band: "Band 2,0", title: "Câu đơn giản và từ quen thuộc", status: "open", goal: "Hiểu và nói những câu rất đơn giản về bản thân và những việc quen thuộc hằng ngày.", can: ["Nói câu đơn về tên, tuổi, nơi ở", "Hiểu câu hỏi đơn giản khi nói chậm và rõ"] },
   { band: "Band 2,5", title: "Nói về bản thân và gia đình", status: "open", goal: "Kể ngắn gọn về gia đình, bạn bè và thói quen hằng ngày bằng câu đơn nối nhau.", can: ["Giới thiệu gia đình bằng vài câu đơn", "Nói về việc mình làm mỗi ngày"] },
   { band: "Band 3,0", title: "Giao tiếp đơn giản hằng ngày", status: "open", goal: "Xoay xở trong các tình huống quen thuộc: mua đồ, hỏi đường, hỏi giờ.", can: ["Hỏi và trả lời về giá cả, giờ giấc", "Hiểu biển báo và thông báo ngắn"] },
@@ -1015,15 +1022,247 @@ function rbBuildChSteps() {
     var pron = arr.splice(pi, 1)[0];
     arr.splice(2, 0, pron);
   });
+  // v303 L-09/L-10: gom chum chu de + xen ky nang (chi doi thu tu, giu tap buoc).
+  Object.keys(out).forEach(function (b) {
+    if (b === "Band 0") return;
+    out[b] = rbClusterChSteps0910(b, out[b]);
+  });
   return out;
 }
+
+// ---------- v303 L-09/L-10: GOM CHUM CHU DE + XEN KY NANG DAY HON ----------
+// Chi sap lai THU TU buoc da co (EN, rbChSteps); tap buoc moi chuong khong doi,
+// tru chuong Band 7,0 them dung 1 buoc diem nghi giua chuong (mid, khong tinh
+// cong 80%). Moi chuong 3-4 chum; trong chum: tu vung -> Nghe -> Noi -> Doc ->
+// Viet (theo bang cham hop nhat v303 §3 muc 7); ngu phap long dau chum (ly
+// thuyet truoc, thuc hanh sau); phat am giu o idx 2; on xen ke giu cuoi chuong.
+// Gom chum theo tu khoa noi dung that: tu vung cua chum (tu + chu de) so voi
+// tu khoa bai ky nang (script/bai doc/dong thoai/tieu de) — ky nang nao khong
+// trung tu khoa voi chum nao thi xep theo vi tri goc de can bang so luong.
+// Moi 2 bo tu vung → 1 bai ky nang (muc tieu xen ke L-10, khong phai gioi han cung); khong co chuoi
+// >10 buoc cung 1 loai. Band 7,0: 4 chum, chia 2 nua (chum 1-2 | chum 3-4),
+// diem nghi giua chuong o ranh gioi 2 nua. Band 0 giu nguyen. ZH/TC/TP khong
+// dung rbChSteps (cau truc chang rieng, chua do du thu tu) nen khong doi o day.
+var RB_CH_CLUSTERS = {};
+var RB_CH_MID_INDEX = {};
+var RB_CH_CLUSTER_RANGES = {};
+var RB_SKILL_RANK_L0910 = { "Ngữ pháp": 0, "Nghe ngắn": 1, "Nghe dài": 2, "Nghe giọng thật": 3, "Nói": 4, "Nhập vai": 5, "Đọc": 6, "Viết": 7, "Luyện viết": 8, "Gõ câu": 9, "Phát âm": 10 };
+var RB_STEP_KEY_STOP = { "the": 1, "and": 1, "for": 1, "with": 1, "that": 1, "this": 1, "from": 1, "about": 1, "your": 1, "you": 1, "are": 1, "was": 1, "were": 1, "have": 1, "has": 1, "will": 1, "can": 1, "cua": 1, "va": 1, "cac": 1, "mot": 1, "nhung": 1, "trong": 1, "bai": 1, "chuong": 1, "hoc": 1, "tieng": 1, "anh": 1, "band": 1 };
+function rbStepKeys0910(st) {
+  var txt = (st.title || "") + " ";
+  try {
+    var L = st.lesson || {};
+    if (L.type === "vocab") { var s = CONTENT.vocab[L.setIdx]; if (s) { txt += (s.topic || "") + " "; (s.cards || []).forEach(function (c) { txt += (c.w || "") + " " + (c.col || "") + " "; }); } }
+    else if (L.type === "skillGramOld") { var g = CONTENT.grammar[L.idx]; if (g) txt += (g.name || "") + " " + ((g.examples || []).join(" ")); }
+    else if (L.type === "skillRead") { var r = CONTENT.reading[L.idx]; if (r) txt += (r.title || "") + " " + (r.text || r.passage || ""); }
+    else if (L.type === "skillListen") { var li = CONTENT.listening[L.idx]; if (li) txt += (li.topic || "") + " " + (li.script || ""); }
+    else if (L.type === "skillListenLong") { var lp = CONTENT.listeningPlus[L.idx]; if (lp) txt += (lp.topic || "") + " " + (lp.script || ""); }
+    else if (L.type === "voaListen") { var v = (typeof VOA_LISTEN_EN !== "undefined" ? VOA_LISTEN_EN[L.idx] : null); if (v) txt += (v.title || "") + " " + (v.script || ""); }
+    else if (L.type === "skillSpeak") { var sp = CONTENT.speaking[L.idx]; if (sp) txt += (sp.topic || "") + " " + ((sp.lines || []).map(function (x) { return x.en || ""; }).join(" ")); }
+    else if (L.type === "skillRoleplay") { var rp = CONTENT.roleplay[L.idx]; if (rp) txt += (rp.title || "") + " " + (rp.setting || ""); }
+    else if (L.type === "skillWrite") { var w = CONTENT.writing[L.idx]; if (w) txt += (w.title || ""); }
+    else if (L.type === "skillDrill") { var d = CONTENT.writingDrills[L.idx]; if (d) txt += (d.title || ""); }
+  } catch (e) {}
+  var out = {};
+  var m = String(txt).toLowerCase().match(/[a-zà-ỹ]+/g) || [];
+  m.forEach(function (wd) { if (wd.length >= 3 && !RB_STEP_KEY_STOP[wd]) out[wd] = 1; });
+  return out;
+}
+function rbClusterHalf0910(list, K) {
+  var vocab = [], skills = [];
+  list.forEach(function (s, i) { s.__oi0910 = i; if (s.type === "Từ vựng") vocab.push(s); else skills.push(s); });
+  if (!vocab.length || !skills.length) return { ordered: list.slice(), clusters: [] };
+  // 1) Gom bo tu vung thanh K nhom lien nhau (tam thoi chia deu), gan ky nang
+  // theo tu khoa trung lap (uu tien chum it buoc khi hoa diem).
+  var groups = [], gi, per = Math.floor(vocab.length / K), rem = vocab.length % K, vi = 0;
+  for (gi = 0; gi < K; gi++) { var take = per + (gi < rem ? 1 : 0); groups.push(vocab.slice(vi, vi + take)); vi += take; }
+  var gKeys = groups.map(function (g) { var k = {}; g.forEach(function (s) { var ks = rbStepKeys0910(s); Object.keys(ks).forEach(function (x) { k[x] = 1; }); }); return k; });
+  var assigned = groups.map(function () { return []; });
+  var target = groups.map(function (g) { return Math.max(1, Math.round(skills.length * g.length / vocab.length)); });
+  skills.forEach(function (s) {
+    var ks = rbStepKeys0910(s), best = -1, bestScore = 0;
+    gKeys.forEach(function (gk, k) { var sc = 0; Object.keys(ks).forEach(function (x) { if (gk[x]) sc++; }); if (sc > bestScore) { bestScore = sc; best = k; } });
+    if (best < 0) best = Math.min(K - 1, Math.floor(s.__oi0910 / Math.max(1, list.length) * K));
+    else {
+      var ratio = 1e9;
+      for (var k2 = 0; k2 < K; k2++) { var sc2 = 0; Object.keys(ks).forEach(function (x) { if (gKeys[k2][x]) sc2++; }); if (sc2 === bestScore) { var r2 = assigned[k2].length / target[k2]; if (r2 < ratio) { ratio = r2; best = k2; } } }
+    }
+    assigned[best].push(s);
+  });
+  // 2) Dam bao moi chum co du Nghe/Doc/Noi/Viet khi kho chuong cho phep
+  // (so buoc cua nhom >= so chum): chuyen 1 buoc tu chum thua (>=2) sang chum
+  // thieu, uu tien buoc trung tu khoa voi chum dich nhat.
+  function grpOf(t) { if (t === "Nghe ngắn" || t === "Nghe dài" || t === "Nghe giọng thật") return "Nghe"; return t; }
+  ["Nghe", "Đọc", "Nói", "Viết"].forEach(function (need) {
+    groups.forEach(function (g, k) {
+      var has = assigned[k].some(function (s) { return grpOf(s.type) === need; });
+      if (has) return;
+      var bestD = -1, bestS = null, bestScore = -1;
+      assigned.forEach(function (lst, d) {
+        if (d === k) return;
+        var cnt = lst.filter(function (s) { return grpOf(s.type) === need; }).length;
+        if (cnt < 2) return;
+        lst.forEach(function (s) {
+          if (grpOf(s.type) !== need) return;
+          var ks = rbStepKeys0910(s), sc = 0;
+          Object.keys(ks).forEach(function (x) { if (gKeys[k][x]) sc++; });
+          if (sc > bestScore) { bestScore = sc; bestD = d; bestS = s; }
+        });
+      });
+      if (bestS) { assigned[bestD].splice(assigned[bestD].indexOf(bestS), 1); assigned[k].push(bestS); }
+    });
+  });
+  // 3) Can bang SO LUONG ky nang giua cac chum (chenh <= 1 khi co the): chuyen
+  // buoc tu chum dong nhat sang chum it nhat, uu tien buoc trung tu khoa dich.
+  // (Neu khong can bang, chum it ky nang se co khoang tu vung dai >10 buoc.)
+  var balanced = false;
+  while (!balanced) {
+    balanced = true;
+    var mx = 0, mn = 1e9, kMx = -1, kMn = -1;
+    assigned.forEach(function (lst, k) { if (lst.length > mx) { mx = lst.length; kMx = k; } if (lst.length < mn) { mn = lst.length; kMn = k; } });
+    if (mx - mn <= 1) break;
+    var cand = null, candScore = -1;
+    assigned[kMx].forEach(function (s) {
+      // khong lay buoc duy nhat cua nhom Nghe/Doc/Noi/Viet trong chum dong
+      var g2 = grpOf(s.type);
+      if (["Nghe", "Đọc", "Nói", "Viết"].indexOf(g2) >= 0 && assigned[kMx].filter(function (x) { return grpOf(x.type) === g2; }).length < 2) return;
+      var ks = rbStepKeys0910(s), sc = 0;
+      Object.keys(ks).forEach(function (x) { if (gKeys[kMn][x]) sc++; });
+      if (sc > candScore) { candScore = sc; cand = s; }
+    });
+    if (!cand) break;
+    assigned[kMx].splice(assigned[kMx].indexOf(cand), 1);
+    assigned[kMn].push(cand);
+    balanced = false;
+  }
+  // 4) Chia lai bo tu vung TY LE voi so ky nang moi chum (V_k ~ (S_k+1)): chum
+  // it ky nang nhan it bo tu hon, khoang tu vung moi chum deu nhau, khong co
+  // chum 31 bo/3 ky nang nhu chia deu.
+  var gaps = assigned.map(function (lst) { return lst.length + 1; });
+  var totGaps = gaps.reduce(function (a, b) { return a + b; }, 0);
+  var newGroups = [], vpos = 0;
+  assigned.forEach(function (lst, k) {
+    var share = (k === assigned.length - 1) ? (vocab.length - vpos) : Math.round(vocab.length * gaps[k] / totGaps);
+    if (share < 0) share = 0;
+    if (share > vocab.length - vpos) share = vocab.length - vpos;
+    newGroups.push(vocab.slice(vpos, vpos + share));
+    vpos += share;
+  });
+  groups = newGroups;
+  gKeys = groups.map(function (g) { var k = {}; g.forEach(function (s) { var ks = rbStepKeys0910(s); Object.keys(ks).forEach(function (x) { k[x] = 1; }); }); return k; });
+  // 5) Thu tu trong chum:
+  //   a) Ky nang: seed 1 buoc moi loai theo hang (Ngu phap -> Nghe -> Noi ->
+  //      Doc -> Viet ...), roi tron tham hut phan con lai — vua giu lan xuat
+  //      hien dau theo hang, vua tranh chuoi dai cung 1 loai (tron theo ty le
+  //      nen loai troi cung khong don cuc). Giu thu tu goc trong cung loai.
+  //   b) Tu vung: chia deu vao cac khoang giua cac ky nang; khoang dau/cuoi
+  //      <=2 bo de ranh 2 chum khong noi thanh chuoi dai; khoang giua
+  //      <= ceil((V-4)/(S-1)) — chuong nhieu tu vung it ky nang (Band 8,5)
+  //      thi khoang giua dai hon nhung van <=10.
+  var clusters = [], ordered = [];
+  groups.forEach(function (g, k) {
+    var byType = {};
+    assigned[k].forEach(function (s) { (byType[s.type] = byType[s.type] || []).push(s); });
+    var skillKinds = Object.keys(byType).sort(function (a, b) {
+      var ra = (RB_SKILL_RANK_L0910[a] == null ? 99 : RB_SKILL_RANK_L0910[a]);
+      var rb = (RB_SKILL_RANK_L0910[b] == null ? 99 : RB_SKILL_RANK_L0910[b]);
+      return ra - rb;
+    }).map(function (t) {
+      byType[t].sort(function (a, b) { return a.__oi0910 - b.__oi0910; });
+      return { key: t, items: byType[t].slice(), total: byType[t].length };
+    });
+    var totalSkills = assigned[k].length;
+    var sk = [];
+    skillKinds.forEach(function (kd) { if (kd.items.length) sk.push(kd.items.shift()); });
+    var placed = {};
+    skillKinds.forEach(function (kd) { placed[kd.key] = 1; });
+    var remTotal = totalSkills - sk.length;
+    for (var qi = 0; qi < remTotal; qi++) {
+      var bestK = null, bestDef = -1e9;
+      skillKinds.forEach(function (kd) {
+        if (!kd.items.length) return;
+        var def = (qi + sk.length) * kd.total / totalSkills - placed[kd.key];
+        if (def > bestDef + 1e-9) { bestDef = def; bestK = kd; }
+      });
+      if (!bestK) break;
+      sk.push(bestK.items.shift());
+      placed[bestK.key]++;
+    }
+    var types = {}, overlap = 0;
+    assigned[k].forEach(function (s) { types[s.type] = (types[s.type] || 0) + 1; var ks = rbStepKeys0910(s), hit = false; Object.keys(ks).forEach(function (x) { if (gKeys[k][x]) hit = true; }); if (hit) overlap++; });
+    var label = (g[0] ? String(g[0].title || "").split(" — ")[0].split(" (")[0] : "Chung");
+    clusters.push({ label: label, vocab: g.map(function (s) { return s.title; }), nVocab: g.length, nSkills: assigned[k].length, types: types, overlapSkills: overlap });
+    var V = g.length, S = sk.length, vq = g.slice(), seq = [];
+    if (S === 0) { seq = vq.slice(); }
+    else {
+      var firstGap = Math.min(2, V), lastGap = Math.min(2, V - firstGap);
+      var R = V - firstGap - lastGap, midGaps = S - 1;
+      var gapsArr = [firstGap];
+      if (midGaps > 0) {
+        var mBase = Math.floor(R / midGaps), mRem = R % midGaps;
+        for (var mg = 0; mg < midGaps; mg++) gapsArr.push(mBase + (mg < mRem ? 1 : 0));
+      }
+      gapsArr.push(lastGap);
+      for (var si2 = 0; si2 <= S; si2++) {
+        for (var tj2 = 0; tj2 < gapsArr[si2] && vq.length; tj2++) seq.push(vq.shift());
+        if (si2 < S) seq.push(sk[si2]);
+      }
+      while (vq.length) seq.push(vq.shift());
+    }
+    seq.forEach(function (s) { ordered.push(s); });
+  });
+  return { ordered: ordered, clusters: clusters };
+}
+function rbClusterChSteps0910(band, steps) {
+  var tails = steps.filter(function (s) { return s.review; });
+  var rest0 = steps.filter(function (s) { return !s.review; });
+  var pron = null;
+  var rest = rest0.filter(function (s) { if (!pron && s.type === "Phát âm") { pron = s; return false; } return true; });
+  if (!rest.length) return steps;
+  var out, clusters;
+  if (band === "Band 7,0") {
+    var half = Math.ceil(rest.length / 2);
+    var h1 = rbClusterHalf0910(rest.slice(0, half), 2);
+    var h2 = rbClusterHalf0910(rest.slice(half), 2);
+    // P0-5 (A) 16/12 v303: sap on dinh buoc Viet theo chi so goc trong tung nua —
+    // khoi phuc dung thu tu v302 (don -> quy trinh -> ban do -> hon hop);
+    // gom cum cua ky nang khac giu nguyen; chi doi vi tri hien thi, khong doi doneKey.
+    [h1, h2].forEach(function (h) {
+      var w = h.ordered.filter(function (s) { return s.type === "Viết"; });
+      w.sort(function (a, b) { return a.__oi0910 - b.__oi0910; });
+      var wi = 0;
+      h.ordered = h.ordered.map(function (s) { return s.type === "Viết" ? w[wi++] : s; });
+    });
+    clusters = h1.clusters.concat(h2.clusters);
+    clusters.forEach(function (c, i) { c.half = i < 2 ? 1 : 2; });
+    var mid = { title: "Điểm nghỉ giữa chương — ôn lại nửa đầu chương Band 7,0", type: "Ôn xen kẽ", lesson: { type: "skillReview", band: "Band 7,0", mid: true }, doneKey: "reviewMid:Band 7,0", mid: true };
+    out = h1.ordered.concat([mid]).concat(h2.ordered);
+  } else {
+    var K = steps.length >= 150 ? 4 : 3;
+    var h = rbClusterHalf0910(rest, K);
+    clusters = h.clusters;
+    out = h.ordered;
+  }
+  RB_CH_CLUSTERS[band] = clusters;
+  var ranges = [], pos = 0;
+  clusters.forEach(function (c) { var len = c.nVocab + c.nSkills; ranges.push({ start: pos, end: pos + len - 1 }); pos += len; });
+  if (band === "Band 7,0") { ranges.forEach(function (r) { if (r.start >= Math.ceil(rest.length / 2)) { r.start += 1; r.end += 1; } }); }
+  if (pron) { ranges.forEach(function (r) { if (r.start >= 2) { r.start += 1; r.end += 1; } else if (r.end >= 2) { r.end += 1; } }); }
+  RB_CH_CLUSTER_RANGES[band] = ranges;
+  if (pron) out.splice(Math.min(2, out.length), 0, pron);
+  if (band === "Band 7,0") {
+    for (var i = 0; i < out.length; i++) if (out[i].mid) { RB_CH_MID_INDEX[band] = i; break; }
+  }
+  return out.concat(tails);
+}
+
 function rbChSteps(band) {
   if (!RB_CH_STEPS_CACHE) RB_CH_STEPS_CACHE = rbBuildChSteps();
   return RB_CH_STEPS_CACHE[band] || [];
 }
 // P0-4/P0-9: buoc tinh cong 80% = toan bo buoc tru buoc "lam quen" (familiar).
 function rbGateSteps(band) {
-  return rbChSteps(band).filter(function (st) { return !st.familiar && !st.review; });
+  return rbChSteps(band).filter(function (st) { return !st.familiar && !st.review && !st.mid; });
 }
 function rbChMissing(band) {
   var have = {};
@@ -24503,6 +24742,20 @@ var RB_LISTEN_TYPE_GUIDE = {
 };
 
 var RB_SPEAK_CRITERIA_TXT = "trôi chảy và mạch lạc; từ vựng; ngữ pháp đúng và đa dạng; phát âm.";
+// v303 L-11: khung Nói Part 1 chia 2 nấc theo band — Band 0–2,5 chỉ dùng cụm
+// đơn giản (I like / I think / For example); Band 3,0+ mới thêm cụm trung cấp
+// (To be honest / That is because). Part 2/3 giữ nguyên. EN trước; ZH dùng
+// shadowing, TC/TP dùng renderer thi Nói riêng — không có khung Part 1 tương
+// ứng nên không đổi (đã đo: không có RB_SPEAK_PART_FRAME ở các track đó).
+var RB_SPEAK_PART_FRAME_P1_LOW = { frame: "Trả lời trực tiếp, rồi thêm 1 lý do và 1 ví dụ ngắn. Ví dụ: 'Yes, I like reading. I read every night. For example, my favourite book is...'", phrases: ["I like...", "I think...", "For example, ..."] };
+var RB_SPEAK_P1_LOW_BANDS = ["Band 0", "Band 2,0", "Band 2,5"];
+function rbSpeakPartFrame(partNum, band) {
+  if (partNum === 1 && band) {
+    var b = String(band).replace(".", ",");
+    if (RB_SPEAK_P1_LOW_BANDS.indexOf(b) >= 0) return RB_SPEAK_PART_FRAME_P1_LOW;
+  }
+  return RB_SPEAK_PART_FRAME[partNum] || RB_SPEAK_PART_FRAME[1];
+}
 var RB_SPEAK_PART_FRAME = {
   1: { frame: "Trả lời trực tiếp, rồi thêm 1 lý do và 1 ví dụ ngắn. Ví dụ: 'Yes, I love reading. I read every night because it helps me relax. My favourite book is...'", phrases: ["To be honest, ...", "I usually...", "For example, ...", "That is because..."] },
   2: { frame: "Mở đầu (nói về cái gì), rồi kể 2-3 ý theo gợi ý trên thẻ, kết bằng cảm nghĩ. Ví dụ: 'I would like to talk about... First,... Also,... So, ...'", phrases: ["I would like to talk about...", "One reason is...", "Another thing is...", "Overall, ..."] },
@@ -160160,7 +160413,7 @@ TC_GRAMMAR.push.apply(TC_GRAMMAR, TC_GRAMMAR_EXPAND_V262);
 // Noi +21 (S_EXPAND18), Nghe ngan +3 (LS_EXPAND18). Noi dung 100% tu soan.
 // Bai Noi moi KHONG nam trong RB_SPEAK_FAMILIAR nen deu la bai chinh thuc,
 // tinh cong; bai Part 3 band thap khong them (Part 3 band thap la 'lam quen').
-// Kiem tra cuoi chuong 1 (RB_CH1_TEST) mo rong o dau file, khong o day.
+// Kiem tra cuoi chuong 1 dung pool chapterTestQuestions (xay tu ngan hang), khong o day.
 // ============================================================
 var LP_EXPAND18_A = [
  {
@@ -204597,26 +204850,6 @@ tp: [
 };
 /* v197 EN: use/err cho 112 the mo dau (Band 0: set 24, 69; Band 2,0: set 25, 26, 95) */
 (function(){var P=[
-[24,0,"Dùng khi nói về bảng chữ cái tiếng Anh.","Người Việt hay đọc thiếu âm /f/ ở giữa — đọc đủ /ˈælfəbet/, không phải 'a-la-bet'."],
-[24,1,"Dùng khi nói về một chữ cái cụ thể (a capital letter = chữ hoa).","Đừng nhầm 'letter' (chữ cái) với 'latter' (cái sau) — phát âm khác nhau."],
-[24,2,"Dùng khi nói về một từ trong câu hoặc trong bài (a new word).","Đừng đọc 'word' thành /wɔːd/ — en-GB đọc /wɜːd/, âm /ɜː/ như 'ơ' kéo dài."],
-[24,3,"Dùng khi hỏi hoặc nhắc tới câu hỏi (ask a question).","Đừng nói 'make a question' — đúng là 'ask a question'."],
-[24,4,"Vừa là danh từ (câu trả lời), vừa là động từ (trả lời).","Đừng nói 'answer to a question' khi làm động từ — nói 'answer a question'."],
-[24,5,"Dùng khi yêu cầu đánh vần một từ theo từng chữ cái.","Đừng nhầm 'spell' (đánh vần) với 'spelling' (cách viết chính tả) — spell là động từ."],
-[24,6,"Dùng khi nói về việc đọc sách, báo, bài (read a book).","Quá khứ của read vẫn viết là 'read' nhưng đọc /red/ — đừng đọc /riːd/ cho quá khứ."],
-[24,7,"Dùng khi nói về việc viết chữ, viết tên, viết bài.","Đừng đọc chữ w câm — write đọc /raɪt/, không phải /wraɪt/."],
-[24,8,"Dùng khi nói về việc nói một ngôn ngữ (speak English). Phân biệt: speak (Dùng khi nói về việc nói một ngôn ngữ (speak English)); say (Dùng khi nhắc lại lời ai đó nói (say hello)).","Đừng nói 'speak to' khi nói về ngôn ngữ — nói 'speak English', không phải 'speak to English'."],
-[24,9,"Luôn đi với 'to' khi có đối tượng nghe (listen to the teacher).","Lỗi hay gặp nhất: quên 'to' — nói 'listen to me', không phải 'listen me'."],
-[24,10,"Dùng khi nhắc lại lời ai đó nói (say hello). Phân biệt: say (Dùng khi nhắc lại lời ai đó nói (say hello)); speak (Dùng khi nói về việc nói một ngôn ngữ (speak English)).","Đừng nhầm say với tell — say không có tân ngữ chỉ người (say hello, không phải 'say me hello')."],
-[24,11,"Dùng khi yêu cầu nhắc lại (repeat after me).","Đừng đọc 'repeat' thiếu âm /t/ cuối — bật rõ /t/ trong /rɪˈpiːt/."],
-[24,12,"Dùng khi nói mình hiểu bài, hiểu ai đó (understand a lesson).","Đừng nói 'understand about' — nói 'understand the lesson', không cần giới từ."],
-[24,13,"Dùng khi hỏi nghĩa của từ (What does this word mean?).","Đừng nhầm mean (có nghĩa là) với 'means' (phương tiện) — nghĩa khác nhau."],
-[24,14,"Dùng khi đưa ví dụ (for example).","Đừng viết tắt 'ex' trong bài viết trang trọng — viết đủ 'for example'."],
-[24,15,"Dùng khi nói về việc học một môn, một kỹ năng (learn English). Phân biệt: learn (Dùng khi nói về việc học một môn, một kỹ năng (learn English)); study (Dùng khi học bài, học môn nào đó (study English)).","Đừng nhầm learn (học) với teach (dạy) — learn là mình học, teach là mình dạy người khác."],
-[24,16,"Dùng khi nói về luyện tập (practice speaking).","Danh từ và động từ viết giống nhau 'practice' (en-GB) — đừng thêm 's' sau practice khi làm động từ."],
-[24,17,"Dùng khi nói về âm thanh hoặc một âm trong từ.","Đừng nhầm 'sound' (âm thanh) với 'voice' (giọng nói) — sound là âm nói chung."],
-[24,18,"Dùng khi hỏi hoặc nói tên người, tên vật (your full name).","Đừng trả lời 'What's your name?' thiếu 'is' — phải đủ chủ ngữ + động từ: 'My name is ...'."],
-[24,19,"Dùng khi nói về một dòng trong bài đọc (read the first line).","Đừng nhầm 'line' (dòng) với 'row' (hàng) — đọc bài thì dùng line."],
 [69,0,"Nguyên âm — dùng để gọi tên chữ cái khi đánh vần hoặc đọc mã.","Dễ nhầm với âm /a/ trong 'apple' — tên chữ A đọc /eɪ/, còn từ apple đọc /ˈæpl/."],
 [69,1,"Phụ âm — dùng để gọi tên chữ cái khi đánh vần hoặc đọc mã.","Dễ nhầm B với P khi nghe — B đọc /biː/, P đọc /piː/."],
 [69,2,"Phụ âm — dùng để gọi tên chữ cái khi đánh vần hoặc đọc mã.","C đọc /siː/ — đừng đọc 'xê' như tiếng Việt khi đánh vần tiếng Anh."],
@@ -216851,5 +217084,57 @@ CONTENT.writing.push.apply(CONTENT.writing, GT_LETTERS_NEW);
 [49,20,"Tính từ chỉ nóng ngột ngạt; hay đi với a sweltering day. Dùng khi nói về thời tiết.","Đừng nhầm sweltering với hot: sweltering là nóng ngột ngạt, hot là nóng nói chung. Nói a sweltering day, không nói a hot day khi chỉ ngày nóng ngột ngạt.","sweltering"],
 [49,21,"Tính từ chỉ âm u, mờ; hay đi với a murky sky. Dùng khi nói về thời tiết.","Đừng nhầm murky với dark: murky là âm u, mờ; dark là tối. Nói a murky sky, không nói a dark sky khi chỉ trời âm u.","murky"],
 [49,22,"Danh từ chỉ bão lớn; hay đi với a wild tempest. Dùng trong văn viết trang trọng về thời tiết.","Tempest là từ trang trọng chỉ bão lớn — trong văn nói dùng storm. Đừng nhầm với temple: tempest là bão, temple là đền chùa. Nói a wild tempest, không nói a big tempest.","tempest"]
+];
+P.forEach(function(r){var s=CONTENT.vocab[r[0]];if(!s||!s.cards||!s.cards[r[1]])return;var c=s.cards[r[1]];if(c.w!==r[4])return;c.use=r[2];c.err=r[3];});})();
+
+// ---------- v303 L-08 (S0 fix): BO PHU DAY O CUOI FILE ----------
+// Section 2 (dau file) chay khi CONTENT.vocab.length = 89 (content.js chi
+// dinh nghia 89 bo dau) nen push o do dat bo phu o index 89 va dich +1 toan
+// bo 333 bo co index goc >= 89 (328 buoc doi nghia + SRS + the sau [421]/[371]
+// giao sai bo). Push o CUOI file — sau moi dot push.apply, sau ca 2 cho push
+// the sau [421]/[371] va sau P.forEach cuoi file — thi suppIdx = 422 that
+// (base 422 bo, index 0..421), moi bo goc giu nguyen index, migration
+// s24 -> s422. RB_CLASSROOM_SUPP_SETIDX / RB_EXTRA_STEPS chi doc lazy
+// (loadState/merge/stepById, sau khi nap het script) nen dat o day van kip.
+(function () {
+  if (typeof CONTENT === "undefined") return;
+  var oldCards = null;
+  try { oldCards = (typeof globalThis !== "undefined" ? globalThis.RB_CLASSROOM_SUPP_OLD_CARDS : null) || (typeof window !== "undefined" ? window.RB_CLASSROOM_SUPP_OLD_CARDS : null); } catch (e) {}
+  if (!oldCards || !oldCards.length) return;
+  var suppIdx = CONTENT.vocab.length;
+  CONTENT.vocab.push({ topic: "Từ vựng lớp học đầu tiên (bổ trợ)", theme: "Từ vựng lớp học đầu tiên - First Classroom Words (bổ trợ)", cards: oldCards });
+  var RB_SUPP = suppIdx;
+  if (typeof window !== "undefined") { window.RB_CLASSROOM_SUPP_SETIDX = RB_SUPP; }
+  if (typeof globalThis !== "undefined") { try { globalThis.RB_CLASSROOM_SUPP_SETIDX = RB_SUPP; } catch (e) {} }
+  var RB_CLASSROOM_SUPP_SETIDX = RB_SUPP;
+  if (typeof window !== "undefined") { window.RB_EXTRA_STEPS = [{ id: "classroom-supp", kind: "vocab", setIdx: RB_SUPP, title: "20 từ dùng trong lớp học (bổ trợ)", type: "Từ vựng · Từ lớp học (bổ trợ)", mins: 8 }]; }
+  if (typeof globalThis !== "undefined") { try { globalThis.RB_EXTRA_STEPS = [{ id: "classroom-supp", kind: "vocab", setIdx: RB_SUPP, title: "20 từ dùng trong lớp học (bổ trợ)", type: "Từ vựng · Từ lớp học (bổ trợ)", mins: 8 }]; } catch (e) {} }
+})();
+
+/* v303 FIX-S1 (USEERR-24/422): use/err cua 20 tu lop hoc cu — doi tu [24,i]
+   sang bo phu [422,i]. Dat O DAY (sau push bo phu) vi khoi P giua file chay
+   truoc khi bo 422 ton tai (doi so tai cho gay crash: vocab[422] undefined);
+   guard theo w (mau khoi v301 WR-EN) de khong bao gio gan nham tu. */
+(function(){var P=[
+[422,0,"Dùng khi nói về bảng chữ cái tiếng Anh.","Người Việt hay đọc thiếu âm /f/ ở giữa — đọc đủ /ˈælfəbet/, không phải 'a-la-bet'.","alphabet"],
+[422,1,"Dùng khi nói về một chữ cái cụ thể (a capital letter = chữ hoa).","Đừng nhầm 'letter' (chữ cái) với 'latter' (cái sau) — phát âm khác nhau.","letter"],
+[422,2,"Dùng khi nói về một từ trong câu hoặc trong bài (a new word).","Đừng đọc 'word' thành /wɔːd/ — en-GB đọc /wɜːd/, âm /ɜː/ như 'ơ' kéo dài.","word"],
+[422,3,"Dùng khi hỏi hoặc nhắc tới câu hỏi (ask a question).","Đừng nói 'make a question' — đúng là 'ask a question'.","question"],
+[422,4,"Vừa là danh từ (câu trả lời), vừa là động từ (trả lời).","Đừng nói 'answer to a question' khi làm động từ — nói 'answer a question'.","answer"],
+[422,5,"Dùng khi yêu cầu đánh vần một từ theo từng chữ cái.","Đừng nhầm 'spell' (đánh vần) với 'spelling' (cách viết chính tả) — spell là động từ.","spell"],
+[422,6,"Dùng khi nói về việc đọc sách, báo, bài (read a book).","Quá khứ của read vẫn viết là 'read' nhưng đọc /red/ — đừng đọc /riːd/ cho quá khứ.","read"],
+[422,7,"Dùng khi nói về việc viết chữ, viết tên, viết bài.","Đừng đọc chữ w câm — write đọc /raɪt/, không phải /wraɪt/.","write"],
+[422,8,"Dùng khi nói về việc nói một ngôn ngữ (speak English). Phân biệt: speak (Dùng khi nói về việc nói một ngôn ngữ (speak English)); say (Dùng khi nhắc lại lời ai đó nói (say hello)).","Đừng nói 'speak to' khi nói về ngôn ngữ — nói 'speak English', không phải 'speak to English'.","speak"],
+[422,9,"Luôn đi với 'to' khi có đối tượng nghe (listen to the teacher).","Lỗi hay gặp nhất: quên 'to' — nói 'listen to me', không phải 'listen me'.","listen"],
+[422,10,"Dùng khi nhắc lại lời ai đó nói (say hello). Phân biệt: say (Dùng khi nhắc lại lời ai đó nói (say hello)); speak (Dùng khi nói về việc nói một ngôn ngữ (speak English)).","Đừng nhầm say với tell — say không có tân ngữ chỉ người (say hello, không phải 'say me hello').","say"],
+[422,11,"Dùng khi yêu cầu nhắc lại (repeat after me).","Đừng đọc 'repeat' thiếu âm /t/ cuối — bật rõ /t/ trong /rɪˈpiːt/.","repeat"],
+[422,12,"Dùng khi nói mình hiểu bài, hiểu ai đó (understand a lesson).","Đừng nói 'understand about' — nói 'understand the lesson', không cần giới từ.","understand"],
+[422,13,"Dùng khi hỏi nghĩa của từ (What does this word mean?).","Đừng nhầm mean (có nghĩa là) với 'means' (phương tiện) — nghĩa khác nhau.","mean"],
+[422,14,"Dùng khi đưa ví dụ (for example).","Đừng viết tắt 'ex' trong bài viết trang trọng — viết đủ 'for example'.","example"],
+[422,15,"Dùng khi nói về việc học một môn, một kỹ năng (learn English). Phân biệt: learn (Dùng khi nói về việc học một môn, một kỹ năng (learn English)); study (Dùng khi học bài, học môn nào đó (study English)).","Đừng nhầm learn (học) với teach (dạy) — learn là mình học, teach là mình dạy người khác.","learn"],
+[422,16,"Dùng khi nói về luyện tập (practice speaking).","Danh từ và động từ viết giống nhau 'practice' (en-GB) — đừng thêm 's' sau practice khi làm động từ.","practice"],
+[422,17,"Dùng khi nói về âm thanh hoặc một âm trong từ.","Đừng nhầm 'sound' (âm thanh) với 'voice' (giọng nói) — sound là âm nói chung.","sound"],
+[422,18,"Dùng khi hỏi hoặc nói tên người, tên vật (your full name).","Đừng trả lời 'What's your name?' thiếu 'is' — phải đủ chủ ngữ + động từ: 'My name is ...'.","name"],
+[422,19,"Dùng khi nói về một dòng trong bài đọc (read the first line).","Đừng nhầm 'line' (dòng) với 'row' (hàng) — đọc bài thì dùng line.","line"]
 ];
 P.forEach(function(r){var s=CONTENT.vocab[r[0]];if(!s||!s.cards||!s.cards[r[1]])return;var c=s.cards[r[1]];if(c.w!==r[4])return;c.use=r[2];c.err=r[3];});})();
