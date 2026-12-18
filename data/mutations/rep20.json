@@ -1,0 +1,3341 @@
+{
+  "format": "hoctieng-mutation-table/1",
+  "file": "mutations/rep20.json",
+  "kind": "rep20",
+  "count": 277,
+  "schema": "schemas/mutation-table.json",
+  "entries": [
+    {
+      "set": 95,
+      "card": 9,
+      "fields": {
+        "w": "teapot",
+        "ipa": "/ˈtiːpɒt/",
+        "vi": "ấm trà",
+        "col": "a hot teapot",
+        "ex": "Mum pours tea from a hot teapot.",
+        "exv": "Mẹ rót trà từ ấm trà nóng."
+      }
+    },
+    {
+      "set": 96,
+      "card": 13,
+      "fields": {
+        "w": "pencil",
+        "ipa": "/ˈpensl/",
+        "vi": "bút chì",
+        "col": "a new pencil",
+        "ex": "I have a new pencil.",
+        "exv": "Tôi có một cây bút chì mới."
+      }
+    },
+    {
+      "set": 96,
+      "card": 19,
+      "fields": {
+        "w": "awake",
+        "ipa": "/əˈweɪk/",
+        "vi": "đã thức dậy",
+        "col": "wide awake",
+        "ex": "I am wide awake now.",
+        "exv": "Bây giờ tôi đã tỉnh ngủ hẳn."
+      }
+    },
+    {
+      "set": 97,
+      "card": 2,
+      "fields": {
+        "w": "mate",
+        "ipa": "/meɪt/",
+        "vi": "bạn thân",
+        "col": "my mate",
+        "ex": "Nam is my mate.",
+        "exv": "Nam là bạn thân của tôi."
+      }
+    },
+    {
+      "set": 97,
+      "card": 7,
+      "fields": {
+        "w": "tiny",
+        "ipa": "/ˈtaɪni/",
+        "vi": "nhỏ bé",
+        "col": "a tiny girl",
+        "ex": "Mai is a tiny girl.",
+        "exv": "Mai là một cô bé nhỏ bé."
+      }
+    },
+    {
+      "set": 97,
+      "card": 15,
+      "fields": {
+        "w": "supper",
+        "ipa": "/ˈsʌpə(ɹ)/",
+        "vi": "bữa tối",
+        "col": "eat supper",
+        "ex": "We eat supper at home.",
+        "exv": "Chúng ta ăn tối ở nhà."
+      }
+    },
+    {
+      "set": 101,
+      "card": 5,
+      "fields": {
+        "w": "grow",
+        "ipa": "/ɡɹəʊ/",
+        "vi": "trồng",
+        "col": "grow flowers",
+        "ex": "I grow flowers in the yard.",
+        "exv": "Tôi trồng hoa trong sân."
+      }
+    },
+    {
+      "set": 101,
+      "card": 8,
+      "fields": {
+        "w": "duster",
+        "ipa": "/ˈdʌstə(ɹ)/",
+        "vi": "cây phủi bụi",
+        "col": "a new duster",
+        "ex": "This duster is new.",
+        "exv": "Cây phủi bụi này mới."
+      }
+    },
+    {
+      "set": 102,
+      "card": 3,
+      "fields": {
+        "w": "stormy",
+        "ipa": "/ˈstɔːmi/",
+        "vi": "có bão",
+        "col": "a stormy day",
+        "ex": "It is a stormy day.",
+        "exv": "Hôm nay là một ngày có bão."
+      }
+    },
+    {
+      "set": 102,
+      "card": 15,
+      "fields": {
+        "w": "forecast",
+        "ipa": "/ˈfɔːkɑːst/",
+        "vi": "dự báo thời tiết",
+        "col": "check the forecast",
+        "ex": "Check the forecast today.",
+        "exv": "Hãy xem dự báo thời tiết hôm nay."
+      }
+    },
+    {
+      "set": 103,
+      "card": 3,
+      "fields": {
+        "w": "rickshaw",
+        "ipa": "/ˈɹɪkʃɔː/",
+        "vi": "xe xích lô",
+        "col": "take a rickshaw",
+        "ex": "We take a rickshaw home.",
+        "exv": "Chúng ta đi xích lô về nhà."
+      }
+    },
+    {
+      "set": 103,
+      "card": 10,
+      "fields": {
+        "w": "park",
+        "ipa": "/pɑːk/",
+        "vi": "đỗ xe",
+        "col": "park a car",
+        "ex": "Dad parks the car.",
+        "exv": "Bố đỗ ô tô."
+      }
+    },
+    {
+      "set": 103,
+      "card": 13,
+      "fields": {
+        "w": "flyover",
+        "ipa": "/ˈflaɪəʊvə/",
+        "vi": "cầu vượt",
+        "col": "at the flyover",
+        "ex": "Cross the road at the flyover.",
+        "exv": "Hãy qua đường ở cầu vượt."
+      }
+    },
+    {
+      "set": 104,
+      "card": 18,
+      "fields": {
+        "w": "drill",
+        "ipa": "/dɹɪl/",
+        "vi": "bài tập luyện",
+        "col": "do a drill",
+        "ex": "We do a drill every day.",
+        "exv": "Chúng ta tập một bài luyện mỗi ngày."
+      }
+    },
+    {
+      "set": 105,
+      "card": 16,
+      "fields": {
+        "w": "juicy",
+        "ipa": "/ˈdʒuːsi/",
+        "vi": "mọng nước",
+        "col": "very juicy",
+        "ex": "This fruit is very juicy.",
+        "exv": "Quả này rất mọng nước."
+      }
+    },
+    {
+      "set": 106,
+      "card": 2,
+      "fields": {
+        "w": "sneeze",
+        "ipa": "/sniːz/",
+        "vi": "hắt hơi",
+        "col": "sneeze loudly",
+        "ex": "She sneezes loudly.",
+        "exv": "Cô ấy hắt hơi to."
+      }
+    },
+    {
+      "set": 106,
+      "card": 5,
+      "fields": {
+        "w": "toothache",
+        "ipa": "/ˈtuːθeɪk/",
+        "vi": "đau răng",
+        "col": "a bad toothache",
+        "ex": "I have a bad toothache.",
+        "exv": "Tôi bị đau răng nặng."
+      }
+    },
+    {
+      "set": 106,
+      "card": 17,
+      "fields": {
+        "w": "plaster",
+        "ipa": "/ˈplɑːstə(ɹ)/",
+        "vi": "miếng dán vết thương",
+        "col": "a clean plaster",
+        "ex": "The nurse puts a plaster on.",
+        "exv": "Cô y tá dán miếng dán vết thương lại."
+      }
+    },
+    {
+      "set": 108,
+      "card": 0,
+      "fields": {
+        "w": "seaside",
+        "ipa": "/ˈsiːsaɪd/",
+        "vi": "vùng ven biển (nơi nghỉ mát)",
+        "col": "at the seaside",
+        "ex": "We swim at the seaside.",
+        "exv": "Chúng ta bơi ở bờ biển."
+      }
+    },
+    {
+      "set": 108,
+      "card": 19,
+      "fields": {
+        "w": "outing",
+        "ipa": "/ˈaʊtɪŋ/",
+        "vi": "chuyến đi chơi",
+        "col": "a school outing",
+        "ex": "It is a school outing.",
+        "exv": "Đó là một chuyến đi chơi của trường."
+      }
+    },
+    {
+      "set": 109,
+      "card": 2,
+      "fields": {
+        "w": "meadow",
+        "ipa": "/ˈmedəʊ/",
+        "vi": "đồng cỏ",
+        "col": "a green meadow",
+        "ex": "The meadow is green.",
+        "exv": "Đồng cỏ xanh."
+      }
+    },
+    {
+      "set": 109,
+      "card": 18,
+      "fields": {
+        "w": "pebble",
+        "ipa": "/ˈpebl/",
+        "vi": "viên sỏi",
+        "col": "a small pebble",
+        "ex": "I pick up a small pebble.",
+        "exv": "Tôi nhặt một viên sỏi nhỏ."
+      }
+    },
+    {
+      "set": 111,
+      "card": 14,
+      "fields": {
+        "w": "baked",
+        "ipa": "/beɪkt/",
+        "vi": "nướng bằng lò",
+        "col": "baked fish",
+        "ex": "Baked fish is healthy.",
+        "exv": "Cá nướng lò tốt cho sức khỏe."
+      }
+    },
+    {
+      "set": 112,
+      "card": 0,
+      "fields": {
+        "w": "glad",
+        "ipa": "/ɡlæd/",
+        "vi": "vui mừng",
+        "col": "very glad",
+        "ex": "I am very glad.",
+        "exv": "Tôi rất vui mừng."
+      }
+    },
+    {
+      "set": 112,
+      "card": 5,
+      "fields": {
+        "w": "sleepy",
+        "ipa": "/ˈsliːpi/",
+        "vi": "buồn ngủ",
+        "col": "a little sleepy",
+        "ex": "He is a little sleepy.",
+        "exv": "Anh ấy hơi buồn ngủ.",
+        "use": "Buồn ngủ nói chung vì mệt hoặc thiếu ngủ; chưa hẳn đã sắp thiếp đi. Phân biệt: sleepy (Buồn ngủ nói chung vì mệt hoặc thiếu ngủ;); drowsy (Lơ mơ, mắt díp lại, sắp ngủ gục — nặng hơn 'sleepy').",
+        "err": "Đừng nhầm với 'drowsy': 'sleepy' là cảm giác buồn ngủ nói chung, còn 'drowsy' nhấn mạnh trạng thái lơ mơ, mắt díp lại, sắp ngủ gục."
+      }
+    },
+    {
+      "set": 112,
+      "card": 17,
+      "fields": {
+        "w": "loud",
+        "ipa": "/laʊd/",
+        "vi": "ồn",
+        "col": "a loud class",
+        "ex": "Our class is loud.",
+        "exv": "Lớp chúng ta ồn."
+      }
+    },
+    {
+      "set": 113,
+      "card": 5,
+      "fields": {
+        "w": "peaceful",
+        "ipa": "/ˈpiːsfl/",
+        "vi": "yên bình",
+        "col": "a peaceful street",
+        "ex": "Our street is peaceful in the evening.",
+        "exv": "Phố của chúng tôi yên bình vào buổi tối."
+      }
+    },
+    {
+      "set": 114,
+      "card": 2,
+      "fields": {
+        "w": "freezer",
+        "ipa": "/ˈfɹiːzə(ɹ)/",
+        "vi": "ngăn đá",
+        "col": "in the freezer",
+        "ex": "The ice is in the freezer.",
+        "exv": "Đá ở trong ngăn đá."
+      }
+    },
+    {
+      "set": 114,
+      "card": 8,
+      "fields": {
+        "w": "saucer",
+        "ipa": "/ˈsɔːsə(ɹ)/",
+        "vi": "đĩa lót chén",
+        "col": "a small saucer",
+        "ex": "Put the cup on a small saucer.",
+        "exv": "Đặt chén lên đĩa lót nhỏ."
+      }
+    },
+    {
+      "set": 114,
+      "card": 11,
+      "fields": {
+        "w": "saucepan",
+        "ipa": "/ˈsɔːspən/",
+        "vi": "nồi nhỏ có tay cầm",
+        "col": "a small saucepan",
+        "ex": "Heat the milk in a small saucepan.",
+        "exv": "Hãy đun sữa trong một nồi nhỏ."
+      }
+    },
+    {
+      "set": 114,
+      "card": 18,
+      "fields": {
+        "w": "bitter",
+        "ipa": "/ˈbɪtə(ɹ)/",
+        "vi": "đắng",
+        "col": "too bitter",
+        "ex": "This soup is too bitter for me.",
+        "exv": "Bát canh này quá đắng với tôi."
+      }
+    },
+    {
+      "set": 115,
+      "card": 11,
+      "fields": {
+        "w": "crop",
+        "ipa": "/kɹɒp/",
+        "vi": "vụ mùa",
+        "col": "a good crop",
+        "ex": "The rice crop keeps the whole village busy.",
+        "exv": "Vụ lúa khiến cả làng bận rộn."
+      }
+    },
+    {
+      "set": 116,
+      "card": 16,
+      "fields": {
+        "w": "cashew",
+        "ipa": "/ˈkæʃuː/",
+        "vi": "hạt điều",
+        "col": "roasted cashews",
+        "ex": "Roasted cashews smell very good.",
+        "exv": "Hạt điều rang thơm lắm."
+      }
+    },
+    {
+      "set": 117,
+      "card": 5,
+      "fields": {
+        "w": "bedding",
+        "ipa": "/ˈbedɪŋ/",
+        "vi": "chăn ga gối",
+        "col": "wash the bedding",
+        "ex": "We wash the bedding on Sunday.",
+        "exv": "Chúng tôi giặt chăn ga gối vào Chủ nhật."
+      }
+    },
+    {
+      "set": 117,
+      "card": 9,
+      "fields": {
+        "w": "rag",
+        "ipa": "/ɹæɡ/",
+        "vi": "giẻ lau",
+        "col": "a clean rag",
+        "ex": "Wipe the table with a clean rag.",
+        "exv": "Lau bàn bằng giẻ lau sạch."
+      }
+    },
+    {
+      "set": 117,
+      "card": 13,
+      "fields": {
+        "w": "quilt",
+        "ipa": "/kwɪlt/",
+        "vi": "chăn bông",
+        "col": "a warm quilt",
+        "ex": "Cover yourself with a warm quilt.",
+        "exv": "Đắp chăn bông ấm vào."
+      }
+    },
+    {
+      "set": 118,
+      "card": 2,
+      "fields": {
+        "w": "hopscotch",
+        "ipa": "/ˈhɒpskɒtʃ/",
+        "vi": "trò nhảy lò cò",
+        "col": "play hopscotch",
+        "ex": "She plays hopscotch with friends.",
+        "exv": "Cô bé chơi nhảy lò cò với bạn."
+      }
+    },
+    {
+      "set": 119,
+      "card": 0,
+      "fields": {
+        "w": "owner",
+        "ipa": "/ˈəʊnə(ɹ)/",
+        "vi": "chủ nhà",
+        "col": "ask the owner",
+        "ex": "Ask the owner before you paint the room.",
+        "exv": "Hãy hỏi chủ nhà trước khi sơn phòng."
+      }
+    },
+    {
+      "set": 119,
+      "card": 16,
+      "fields": {
+        "w": "invoice",
+        "ipa": "/ˈɪnvɔɪs/",
+        "vi": "hóa đơn",
+        "col": "keep the invoice",
+        "ex": "Keep the invoice after you pay.",
+        "exv": "Hãy giữ hóa đơn sau khi trả tiền."
+      }
+    },
+    {
+      "set": 120,
+      "card": 9,
+      "fields": {
+        "w": "wait",
+        "ipa": "/weɪt/",
+        "vi": "sự chờ đợi",
+        "col": "a long wait",
+        "ex": "Rain causes a long wait today.",
+        "exv": "Mưa gây chờ đợi lâu hôm nay."
+      }
+    },
+    {
+      "set": 120,
+      "card": 16,
+      "fields": {
+        "w": "crowd",
+        "ipa": "/kɹaʊd/",
+        "vi": "đám đông",
+        "col": "join the crowd",
+        "ex": "Join the crowd and wait your turn.",
+        "exv": "Nhập vào đám đông và đợi tới lượt mình."
+      }
+    },
+    {
+      "set": 121,
+      "card": 5,
+      "fields": {
+        "w": "charge",
+        "ipa": "/tʃɑːdʒ/",
+        "vi": "khoản phí",
+        "col": "pay a charge",
+        "ex": "Pay a charge if you return the book late.",
+        "exv": "Nộp phí nếu bạn trả sách muộn."
+      }
+    },
+    {
+      "set": 122,
+      "card": 0,
+      "fields": {
+        "w": "cookbook",
+        "ipa": "/ˈkʊkbʊk/",
+        "vi": "sách nấu ăn",
+        "col": "follow a cookbook",
+        "ex": "Follow the cookbook and the soup will be good.",
+        "exv": "Làm theo sách nấu ăn thì canh sẽ ngon."
+      }
+    },
+    {
+      "set": 122,
+      "card": 5,
+      "fields": {
+        "w": "spice",
+        "ipa": "/spaɪs/",
+        "vi": "gia vị",
+        "col": "add spice",
+        "ex": "Add spice to the fish.",
+        "exv": "Thêm gia vị vào cá."
+      }
+    },
+    {
+      "set": 122,
+      "card": 18,
+      "fields": {
+        "w": "pudding",
+        "ipa": "/ˈpʊdɪŋ/",
+        "vi": "bánh pudding",
+        "col": "a sweet pudding",
+        "ex": "Pudding is a sweet dish after dinner.",
+        "exv": "Bánh pudding là món ngọt sau bữa tối."
+      }
+    },
+    {
+      "set": 124,
+      "card": 19,
+      "fields": {
+        "w": "cosy",
+        "ipa": "/ˈkəʊzi/",
+        "vi": "ấm cúng",
+        "col": "a cosy room",
+        "ex": "Music makes the room cosy.",
+        "exv": "Âm nhạc khiến căn phòng ấm cúng."
+      }
+    },
+    {
+      "set": 125,
+      "card": 12,
+      "fields": {
+        "w": "energy",
+        "ipa": "/ˈenədʒi/",
+        "vi": "năng lượng",
+        "col": "save energy",
+        "ex": "Turn off the light to save energy.",
+        "exv": "Tắt đèn để tiết kiệm năng lượng."
+      }
+    },
+    {
+      "set": 127,
+      "card": 9,
+      "fields": {
+        "w": "bat",
+        "ipa": "/bæt/",
+        "vi": "vợt bóng bàn",
+        "col": "a new bat",
+        "ex": "Dad buys me a new bat.",
+        "exv": "Bố mua cho tôi một cây vợt bóng bàn mới."
+      }
+    },
+    {
+      "set": 127,
+      "card": 18,
+      "fields": {
+        "w": "trophy",
+        "ipa": "/ˈtɹəʊfi/",
+        "vi": "chiếc cúp",
+        "col": "win a trophy",
+        "ex": "Our small team wins a trophy.",
+        "exv": "Đội nhỏ của chúng tôi giành được một chiếc cúp."
+      }
+    },
+    {
+      "set": 128,
+      "card": 6,
+      "fields": {
+        "w": "pause",
+        "ipa": "/pɔːz/",
+        "vi": "giờ nghỉ ngắn",
+        "col": "a short pause",
+        "ex": "We get a short pause at noon.",
+        "exv": "Chúng tôi được nghỉ ngắn lúc giữa trưa."
+      }
+    },
+    {
+      "set": 128,
+      "card": 11,
+      "fields": {
+        "w": "waitress",
+        "ipa": "/ˈweɪtɹəs/",
+        "vi": "nhân viên phục vụ nữ",
+        "col": "a polite waitress",
+        "ex": "A polite waitress brings the menu quickly.",
+        "exv": "Nhân viên phục vụ nữ lịch sự mang thực đơn tới nhanh."
+      }
+    },
+    {
+      "set": 130,
+      "card": 18,
+      "fields": {
+        "w": "secret",
+        "ipa": "/ˈsiːkɹət/",
+        "vi": "bí mật",
+        "col": "keep it secret",
+        "ex": "Keep your address secret and do not share it.",
+        "exv": "Giữ kín địa chỉ của bạn và đừng chia sẻ nó."
+      }
+    },
+    {
+      "set": 95,
+      "card": 4,
+      "fields": {
+        "w": "ladle",
+        "ipa": "/ˈleɪdəl/",
+        "vi": "cái vá múc canh",
+        "col": "a big ladle",
+        "ex": "Take a big ladle, please.",
+        "exv": "Hãy lấy một cái vá lớn."
+      }
+    },
+    {
+      "set": 96,
+      "card": 4,
+      "fields": {
+        "w": "butter",
+        "ipa": "/ˈbʌtə(ɹ)/",
+        "vi": "bơ",
+        "col": "a little butter",
+        "ex": "I eat butter with bread for breakfast.",
+        "exv": "Tôi ăn bơ với bánh mì vào bữa sáng."
+      }
+    },
+    {
+      "set": 96,
+      "card": 16,
+      "fields": {
+        "w": "tram",
+        "ipa": "/tɹæm/",
+        "vi": "xe điện",
+        "col": "by tram",
+        "ex": "I go to school by tram.",
+        "exv": "Tôi đi học bằng xe điện."
+      }
+    },
+    {
+      "set": 97,
+      "card": 5,
+      "fields": {
+        "w": "silly",
+        "ipa": "/ˈsɪli/",
+        "vi": "ngớ ngẩn, buồn cười",
+        "col": "a silly story",
+        "ex": "He tells a silly story.",
+        "exv": "Anh ấy kể một câu chuyện buồn cười."
+      }
+    },
+    {
+      "set": 97,
+      "card": 8,
+      "fields": {
+        "w": "new",
+        "ipa": "/nuː/",
+        "vi": "mới",
+        "col": "a new teacher",
+        "ex": "Our teacher is new.",
+        "exv": "Cô giáo của chúng tôi mới tới."
+      }
+    },
+    {
+      "set": 97,
+      "card": 18,
+      "fields": {
+        "w": "hum",
+        "ipa": "/hʌm/",
+        "vi": "ngân nga",
+        "col": "hum a song",
+        "ex": "We hum a song in class.",
+        "exv": "Chúng ta ngân nga một bài hát trong lớp."
+      }
+    },
+    {
+      "set": 99,
+      "card": 14,
+      "fields": {
+        "w": "affordable",
+        "ipa": "/əˈfɔːdəbl/",
+        "vi": "giá phải chăng",
+        "col": "very affordable",
+        "ex": "These apples are very affordable.",
+        "exv": "Những quả táo này giá rất phải chăng."
+      }
+    },
+    {
+      "set": 101,
+      "card": 3,
+      "fields": {
+        "w": "wipe",
+        "ipa": "/waɪp/",
+        "vi": "lau",
+        "col": "wipe the table",
+        "ex": "I wipe the table.",
+        "exv": "Tôi lau bàn."
+      }
+    },
+    {
+      "set": 102,
+      "card": 16,
+      "fields": {
+        "w": "heat",
+        "ipa": "/hiːt/",
+        "vi": "cái nóng",
+        "col": "strong heat",
+        "ex": "The heat is strong today.",
+        "exv": "Hôm nay trời nóng gắt."
+      }
+    },
+    {
+      "set": 103,
+      "card": 6,
+      "fields": {
+        "w": "minibus",
+        "ipa": "/ˈmɪnibʌs/",
+        "vi": "xe buýt nhỏ",
+        "col": "take a minibus",
+        "ex": "We take a minibus across the town.",
+        "exv": "Chúng ta đi xe buýt nhỏ qua thị trấn."
+      }
+    },
+    {
+      "set": 103,
+      "card": 11,
+      "fields": {
+        "w": "jam",
+        "ipa": "/dʒæm/",
+        "vi": "tắc đường",
+        "col": "a long jam",
+        "ex": "There is a long jam.",
+        "exv": "Đường đang tắc dài."
+      }
+    },
+    {
+      "set": 103,
+      "card": 14,
+      "fields": {
+        "w": "zebra crossing",
+        "ipa": "/ˈziːbɹə ˈkɹɒsɪŋ/",
+        "vi": "vạch sang đường",
+        "col": "on the zebra crossing",
+        "ex": "Walk on the zebra crossing.",
+        "exv": "Hãy đi bộ trên vạch sang đường."
+      }
+    },
+    {
+      "set": 103,
+      "card": 18,
+      "fields": {
+        "w": "rider",
+        "ipa": "/ˈɹaɪdə(ɹ)/",
+        "vi": "người đi xe",
+        "col": "many riders",
+        "ex": "There are many riders.",
+        "exv": "Có nhiều người đi xe."
+      }
+    },
+    {
+      "set": 104,
+      "card": 9,
+      "fields": {
+        "w": "kick",
+        "ipa": "/kɪk/",
+        "vi": "cú đá",
+        "col": "a good kick",
+        "ex": "Minh has a good kick.",
+        "exv": "Minh có một cú đá hay."
+      }
+    },
+    {
+      "set": 104,
+      "card": 19,
+      "fields": {
+        "w": "fit",
+        "ipa": "/fɪt/",
+        "vi": "khỏe mạnh, cân đối",
+        "col": "stay fit",
+        "ex": "Sport keeps us fit.",
+        "exv": "Thể thao giúp chúng ta khỏe mạnh."
+      }
+    },
+    {
+      "set": 106,
+      "card": 7,
+      "fields": {
+        "w": "pill",
+        "ipa": "/pɪl/",
+        "vi": "viên thuốc",
+        "col": "take a pill",
+        "ex": "Take your pill.",
+        "exv": "Hãy uống viên thuốc của bạn."
+      }
+    },
+    {
+      "set": 106,
+      "card": 11,
+      "fields": {
+        "w": "pharmacy",
+        "ipa": "/ˈfɑːməsi/",
+        "vi": "hiệu thuốc",
+        "col": "a small pharmacy",
+        "ex": "There is a small pharmacy.",
+        "exv": "Có một hiệu thuốc nhỏ."
+      }
+    },
+    {
+      "set": 106,
+      "card": 19,
+      "fields": {
+        "w": "doze",
+        "ipa": "/dəʊz/",
+        "vi": "chợp mắt",
+        "col": "doze a bit",
+        "ex": "Doze a bit, please.",
+        "exv": "Hãy chợp mắt một chút nhé."
+      }
+    },
+    {
+      "set": 107,
+      "card": 6,
+      "fields": {
+        "w": "lab",
+        "ipa": "/læb/",
+        "vi": "phòng thí nghiệm",
+        "col": "in the lab",
+        "ex": "Teachers work in the lab.",
+        "exv": "Thầy cô làm việc trong phòng thí nghiệm."
+      }
+    },
+    {
+      "set": 108,
+      "card": 1,
+      "fields": {
+        "w": "shore",
+        "ipa": "/ʃɔː(ɹ)/",
+        "vi": "bờ (mép nước)",
+        "col": "on the shore",
+        "ex": "Waves wash the shore.",
+        "exv": "Sóng vỗ vào bờ.",
+        "use": "Shore là mép đất gặp nước; seaside là cả vùng ven biển nơi người ta nghỉ mát."
+      }
+    },
+    {
+      "set": 109,
+      "card": 0,
+      "fields": {
+        "w": "stream",
+        "ipa": "/stɹiːm/",
+        "vi": "dòng suối",
+        "col": "a long stream",
+        "ex": "The stream is long.",
+        "exv": "Dòng suối dài."
+      }
+    },
+    {
+      "set": 109,
+      "card": 3,
+      "fields": {
+        "w": "slope",
+        "ipa": "/sləʊp/",
+        "vi": "sườn dốc",
+        "col": "a small slope",
+        "ex": "We climb a small slope.",
+        "exv": "Chúng ta leo một sườn dốc nhỏ."
+      }
+    },
+    {
+      "set": 109,
+      "card": 9,
+      "fields": {
+        "w": "gust",
+        "ipa": "/ɡʌst/",
+        "vi": "cơn gió mạnh",
+        "col": "a strong gust",
+        "ex": "The gust is strong.",
+        "exv": "Cơn gió mạnh."
+      }
+    },
+    {
+      "set": 109,
+      "card": 16,
+      "fields": {
+        "w": "twig",
+        "ipa": "/twɪɡ/",
+        "vi": "cành nhỏ",
+        "col": "a green twig",
+        "ex": "The twig is green.",
+        "exv": "Cành nhỏ xanh."
+      }
+    },
+    {
+      "set": 111,
+      "card": 15,
+      "fields": {
+        "w": "fried",
+        "ipa": "/fɹaɪd/",
+        "vi": "rán",
+        "col": "fried eggs",
+        "ex": "We eat fried eggs.",
+        "exv": "Chúng ta ăn trứng rán."
+      }
+    },
+    {
+      "set": 112,
+      "card": 2,
+      "fields": {
+        "w": "upset",
+        "ipa": "/ʌpˈset/",
+        "vi": "bực bội, buồn",
+        "col": "very upset",
+        "ex": "He is very upset.",
+        "exv": "Anh ấy rất bực bội."
+      }
+    },
+    {
+      "set": 112,
+      "card": 19,
+      "fields": {
+        "w": "joyful",
+        "ipa": "/ˈdʒɔɪfl/",
+        "vi": "vui vẻ",
+        "col": "a joyful girl",
+        "ex": "Lan is a joyful girl.",
+        "exv": "Lan là một cô bé vui vẻ."
+      }
+    },
+    {
+      "set": 113,
+      "card": 3,
+      "fields": {
+        "w": "caring",
+        "ipa": "/ˈkeəɹɪŋ/",
+        "vi": "hay quan tâm",
+        "col": "a caring friend",
+        "ex": "My neighbour is caring when my bike breaks.",
+        "exv": "Hàng xóm của tôi hay quan tâm khi xe đạp của tôi hỏng."
+      }
+    },
+    {
+      "set": 113,
+      "card": 9,
+      "fields": {
+        "w": "lean",
+        "ipa": "/liːn/",
+        "vi": "mảnh mai",
+        "col": "a lean girl",
+        "ex": "The lean girl runs fast in the morning.",
+        "exv": "Cô gái mảnh mai chạy nhanh vào buổi sáng."
+      }
+    },
+    {
+      "set": 114,
+      "card": 15,
+      "fields": {
+        "w": "chop",
+        "ipa": "/tʃɒp/",
+        "vi": "thái, chặt",
+        "col": "chop the bread",
+        "ex": "Chop the bread and share it with us.",
+        "exv": "Thái bánh mì và chia cho chúng tôi."
+      }
+    },
+    {
+      "set": 114,
+      "card": 19,
+      "fields": {
+        "w": "iced",
+        "ipa": "/aɪst/",
+        "vi": "ướp lạnh",
+        "col": "iced tea",
+        "ex": "Grandpa likes iced tea after lunch.",
+        "exv": "Ông thích trà đá sau bữa trưa."
+      }
+    },
+    {
+      "set": 115,
+      "card": 13,
+      "fields": {
+        "w": "tend",
+        "ipa": "/tend/",
+        "vi": "chăm sóc",
+        "col": "tend the chickens",
+        "ex": "My brother tends the chickens every morning.",
+        "exv": "Em trai tôi chăm sóc gà mỗi sáng."
+      }
+    },
+    {
+      "set": 116,
+      "card": 0,
+      "fields": {
+        "w": "hawker",
+        "ipa": "/ˈhɔːkə(ɹ)/",
+        "vi": "người bán hàng rong",
+        "col": "a friendly hawker",
+        "ex": "A friendly hawker sells flowers at the gate.",
+        "exv": "Một người bán hàng rong thân thiện bán hoa ở cổng chợ."
+      }
+    },
+    {
+      "set": 116,
+      "card": 6,
+      "fields": {
+        "w": "basil",
+        "ipa": "/ˈbæzəl/",
+        "vi": "rau húng quế",
+        "col": "fresh basil",
+        "ex": "Mum buys fresh basil for the soup.",
+        "exv": "Mẹ mua rau húng quế tươi cho bát canh."
+      }
+    },
+    {
+      "set": 117,
+      "card": 2,
+      "fields": {
+        "w": "polish",
+        "ipa": "/ˈpɒlɪʃ/",
+        "vi": "lau bóng",
+        "col": "polish the table",
+        "ex": "Please polish the table before guests come.",
+        "exv": "Hãy lau bóng bàn trước khi khách tới."
+      }
+    },
+    {
+      "set": 117,
+      "card": 7,
+      "fields": {
+        "w": "basin",
+        "ipa": "/ˈbeɪsn/",
+        "vi": "chậu",
+        "col": "a basin of water",
+        "ex": "Carry a basin of water to the garden.",
+        "exv": "Mang một chậu nước ra vườn."
+      }
+    },
+    {
+      "set": 117,
+      "card": 11,
+      "fields": {
+        "w": "blind",
+        "ipa": "/blaɪnd/",
+        "vi": "mành, rèm cuốn",
+        "col": "draw the blind",
+        "ex": "Draw the blind when the sun is strong.",
+        "exv": "Kéo rèm cuốn khi nắng gắt."
+      }
+    },
+    {
+      "set": 117,
+      "card": 15,
+      "fields": {
+        "w": "cabinet",
+        "ipa": "/ˈkæbɪnət/",
+        "vi": "tủ",
+        "col": "in the cabinet",
+        "ex": "The books are in the cabinet.",
+        "exv": "Sách ở trong tủ."
+      }
+    },
+    {
+      "set": 118,
+      "card": 16,
+      "fields": {
+        "w": "chant",
+        "ipa": "/tʃænt/",
+        "vi": "hát đồng thanh, hô",
+        "col": "chant together",
+        "ex": "We chant together before lunch.",
+        "exv": "Chúng tôi hát đồng thanh trước bữa trưa."
+      }
+    },
+    {
+      "set": 119,
+      "card": 11,
+      "fields": {
+        "w": "terrace",
+        "ipa": "/ˈteɹəs/",
+        "vi": "sân thượng, hiên",
+        "col": "on the terrace",
+        "ex": "We grow flowers on the terrace.",
+        "exv": "Chúng tôi trồng hoa ngoài sân thượng."
+      }
+    },
+    {
+      "set": 119,
+      "card": 17,
+      "fields": {
+        "w": "repayment",
+        "ipa": "/ɹɪˈpeɪmənt/",
+        "vi": "tiền hoàn trả",
+        "col": "ask for a repayment",
+        "ex": "Ask for a repayment if you move out early.",
+        "exv": "Hãy xin hoàn tiền nếu bạn chuyển đi sớm."
+      }
+    },
+    {
+      "set": 120,
+      "card": 2,
+      "fields": {
+        "w": "pass",
+        "ipa": "/pɑːs/",
+        "vi": "vé tháng, thẻ đi xe",
+        "col": "a bus pass",
+        "ex": "Check your pass before you leave.",
+        "exv": "Hãy kiểm tra thẻ đi xe trước khi đi."
+      }
+    },
+    {
+      "set": 120,
+      "card": 13,
+      "fields": {
+        "w": "switch",
+        "ipa": "/swɪtʃ/",
+        "vi": "chuyển, đổi",
+        "col": "switch to route 12",
+        "ex": "Switch to route 12 at the crossroads.",
+        "exv": "Chuyển sang tuyến 12 ở ngã tư."
+      }
+    },
+    {
+      "set": 120,
+      "card": 18,
+      "fields": {
+        "w": "prompt",
+        "ipa": "/pɹɒmpt/",
+        "vi": "đúng giờ",
+        "col": "always prompt",
+        "ex": "Route 32 is always prompt.",
+        "exv": "Tuyến 32 luôn đúng giờ."
+      }
+    },
+    {
+      "set": 121,
+      "card": 15,
+      "fields": {
+        "w": "reread",
+        "ipa": "/ˌɹiːˈɹiːd/",
+        "vi": "đọc lại",
+        "col": "reread the notes",
+        "ex": "Reread the notes with your group.",
+        "exv": "Đọc lại ghi chú cùng nhóm của bạn."
+      }
+    },
+    {
+      "set": 122,
+      "card": 1,
+      "fields": {
+        "w": "seasoning",
+        "ipa": "/ˈsiːznɪŋ/",
+        "vi": "gia vị",
+        "col": "fresh seasoning",
+        "ex": "Buy fresh seasoning in the morning.",
+        "exv": "Mua gia vị tươi vào buổi sáng."
+      }
+    },
+    {
+      "set": 122,
+      "card": 19,
+      "fields": {
+        "w": "treat",
+        "ipa": "/tɹiːt/",
+        "vi": "món ăn vặt, món ngon",
+        "col": "an evening treat",
+        "ex": "An evening treat of fruit is a good idea.",
+        "exv": "Ăn vặt buổi tối bằng trái cây là ý hay."
+      }
+    },
+    {
+      "set": 124,
+      "card": 14,
+      "fields": {
+        "w": "moment",
+        "ipa": "/ˈməʊmənt/",
+        "vi": "khoảnh khắc",
+        "col": "a happy moment",
+        "ex": "That day is a happy moment for us.",
+        "exv": "Ngày đó là khoảnh khắc vui của chúng tôi."
+      }
+    },
+    {
+      "set": 125,
+      "card": 5,
+      "fields": {
+        "w": "jar",
+        "ipa": "/dʒɑː(ɹ)/",
+        "vi": "lọ thủy tinh",
+        "col": "a glass jar",
+        "ex": "A glass jar lasts longer than a plastic one.",
+        "exv": "Lọ thủy tinh dùng được lâu hơn lọ nhựa."
+      }
+    },
+    {
+      "set": 125,
+      "card": 14,
+      "fields": {
+        "w": "bath",
+        "ipa": "/bɑːθ/",
+        "vi": "tắm bồn",
+        "col": "a short bath",
+        "ex": "A short bath saves a lot of water.",
+        "exv": "Tắm bồn ngắn tiết kiệm nhiều nước."
+      }
+    },
+    {
+      "set": 126,
+      "card": 17,
+      "fields": {
+        "w": "bedtime story",
+        "ipa": "/ˈbedtaɪm ˈstɔːɹi/",
+        "vi": "truyện kể trước giờ ngủ",
+        "col": "a bedtime story",
+        "ex": "Mum reads a bedtime story every night.",
+        "exv": "Mẹ đọc truyện trước giờ ngủ mỗi tối."
+      }
+    },
+    {
+      "set": 127,
+      "card": 3,
+      "fields": {
+        "w": "trainer",
+        "ipa": "/ˈtɹeɪnə(ɹ)/",
+        "vi": "huấn luyện viên",
+        "col": "our trainer",
+        "ex": "Our trainer teaches us to play fair.",
+        "exv": "Huấn luyện viên dạy chúng tôi chơi đẹp."
+      }
+    },
+    {
+      "set": 127,
+      "card": 7,
+      "fields": {
+        "w": "point",
+        "ipa": "/pɔɪnt/",
+        "vi": "điểm số",
+        "col": "the first point",
+        "ex": "The first point comes after ten minutes.",
+        "exv": "Điểm số đầu tiên tới sau mười phút."
+      }
+    },
+    {
+      "set": 127,
+      "card": 19,
+      "fields": {
+        "w": "loss",
+        "ipa": "/lɒs/",
+        "vi": "thất bại, thua",
+        "col": "learn from loss",
+        "ex": "We learn from loss and play better next time.",
+        "exv": "Chúng tôi học từ thất bại và chơi tốt hơn lần sau."
+      }
+    },
+    {
+      "set": 128,
+      "card": 13,
+      "fields": {
+        "w": "request",
+        "ipa": "/ɹɪˈkwest/",
+        "vi": "yêu cầu, đơn gọi món",
+        "col": "take a request",
+        "ex": "Take the request and repeat it back.",
+        "exv": "Nhận yêu cầu và nhắc lại cho chắc."
+      }
+    },
+    {
+      "set": 128,
+      "card": 19,
+      "fields": {
+        "w": "opening",
+        "ipa": "/ˈəʊpnɪŋ/",
+        "vi": "vị trí trống",
+        "col": "an opening in summer",
+        "ex": "There is an opening in summer at the cafe.",
+        "exv": "Có một vị trí trống vào mùa hè ở quán cà phê."
+      }
+    },
+    {
+      "set": 129,
+      "card": 5,
+      "fields": {
+        "w": "cascade",
+        "ipa": "/kæˈskeɪd/",
+        "vi": "thác nhỏ",
+        "col": "a tall cascade",
+        "ex": "A tall cascade falls into a green pool.",
+        "exv": "Thác nhỏ cao đổ xuống hồ nước xanh."
+      }
+    },
+    {
+      "set": 129,
+      "card": 19,
+      "fields": {
+        "w": "expedition",
+        "ipa": "/ˌekspəˈdɪʃn/",
+        "vi": "chuyến thám hiểm",
+        "col": "a small expedition",
+        "ex": "Every trip is a small expedition.",
+        "exv": "Mỗi chuyến đi là một cuộc thám hiểm nhỏ."
+      }
+    },
+    {
+      "set": 130,
+      "card": 15,
+      "fields": {
+        "w": "vlog",
+        "ipa": "/vlɒɡ/",
+        "vi": "video blog",
+        "col": "a study vlog",
+        "ex": "This study vlog posts every Sunday.",
+        "exv": "Kênh video học tập này đăng bài mỗi Chủ nhật."
+      }
+    },
+    {
+      "set": 96,
+      "card": 6,
+      "fields": {
+        "w": "yoghurt",
+        "ipa": "/ˈjɒɡət/",
+        "vi": "sữa chua",
+        "col": "a cup of yoghurt",
+        "ex": "I eat a cup of yoghurt in the morning.",
+        "exv": "Tôi ăn một cốc sữa chua vào buổi sáng."
+      }
+    },
+    {
+      "set": 97,
+      "card": 1,
+      "fields": {
+        "w": "tutor",
+        "ipa": "/ˈtjuːtə(ɹ)/",
+        "vi": "gia sư",
+        "col": "my tutor",
+        "ex": "My tutor helps me with maths.",
+        "exv": "Gia sư giúp tôi học toán."
+      }
+    },
+    {
+      "set": 97,
+      "card": 6,
+      "fields": {
+        "w": "handsome",
+        "ipa": "/ˈhænsəm/",
+        "vi": "đẹp trai",
+        "col": "a handsome boy",
+        "ex": "Minh is a handsome boy.",
+        "exv": "Minh là một cậu bé đẹp trai."
+      }
+    },
+    {
+      "set": 97,
+      "card": 9,
+      "fields": {
+        "w": "elderly",
+        "ipa": "/ˈeldəli/",
+        "vi": "lớn tuổi",
+        "col": "an elderly man",
+        "ex": "My grandpa is an elderly man.",
+        "exv": "Ông tôi là một người đàn ông lớn tuổi."
+      }
+    },
+    {
+      "set": 99,
+      "card": 15,
+      "fields": {
+        "w": "pricey",
+        "ipa": "/ˈpɹaɪsi/",
+        "vi": "đắt",
+        "col": "too pricey",
+        "ex": "This fish is too pricey.",
+        "exv": "Con cá này đắt quá."
+      }
+    },
+    {
+      "set": 101,
+      "card": 4,
+      "fields": {
+        "w": "bake",
+        "ipa": "/beɪk/",
+        "vi": "nướng bánh",
+        "col": "bake bread",
+        "ex": "Mum bakes bread.",
+        "exv": "Mẹ nướng bánh mì."
+      }
+    },
+    {
+      "set": 101,
+      "card": 7,
+      "fields": {
+        "w": "litter",
+        "ipa": "/ˈlɪtə(ɹ)/",
+        "vi": "rác vụn",
+        "col": "pick up litter",
+        "ex": "I pick up litter in the yard.",
+        "exv": "Tôi nhặt rác vụn trong sân."
+      }
+    },
+    {
+      "set": 101,
+      "card": 13,
+      "fields": {
+        "w": "bedroom",
+        "ipa": "/ˈbedɹuːm/",
+        "vi": "phòng ngủ",
+        "col": "my bedroom",
+        "ex": "My bedroom is clean.",
+        "exv": "Phòng ngủ của tôi sạch sẽ."
+      }
+    },
+    {
+      "set": 103,
+      "card": 9,
+      "fields": {
+        "w": "pedal",
+        "ipa": "/ˈpedl/",
+        "vi": "đạp xe",
+        "col": "pedal slowly",
+        "ex": "I pedal slowly to school.",
+        "exv": "Tôi đạp xe chậm rãi đến trường."
+      }
+    },
+    {
+      "set": 103,
+      "card": 12,
+      "fields": {
+        "w": "crossing",
+        "ipa": "/ˈkɹɒsɪŋ/",
+        "vi": "chỗ qua đường",
+        "col": "at the crossing",
+        "ex": "Stop at the crossing and look left.",
+        "exv": "Hãy dừng lại ở chỗ qua đường và nhìn sang trái."
+      }
+    },
+    {
+      "set": 103,
+      "card": 15,
+      "fields": {
+        "w": "tunnel",
+        "ipa": "/ˈtʌnl/",
+        "vi": "đường hầm",
+        "col": "a long tunnel",
+        "ex": "The tunnel is long and dark.",
+        "exv": "Đường hầm dài và tối."
+      }
+    },
+    {
+      "set": 103,
+      "card": 19,
+      "fields": {
+        "w": "petrol station",
+        "ipa": "/ˈpetɹəl ˈsteɪʃn/",
+        "vi": "trạm xăng",
+        "col": "a petrol station",
+        "ex": "Stop at a petrol station before the motorway.",
+        "exv": "Hãy dừng ở trạm xăng trước khi vào đường cao tốc."
+      }
+    },
+    {
+      "set": 104,
+      "card": 17,
+      "fields": {
+        "w": "captain",
+        "ipa": "/ˈkæptɪn/",
+        "vi": "đội trưởng",
+        "col": "our captain",
+        "ex": "Our captain is kind and fair.",
+        "exv": "Đội trưởng của chúng tôi tốt bụng và công bằng."
+      }
+    },
+    {
+      "set": 105,
+      "card": 14,
+      "fields": {
+        "w": "tea",
+        "ipa": "/tiː/",
+        "vi": "trà",
+        "col": "a cup of tea",
+        "ex": "Dad drinks a cup of tea.",
+        "exv": "Bố uống một cốc trà."
+      }
+    },
+    {
+      "set": 106,
+      "card": 12,
+      "fields": {
+        "w": "relax",
+        "ipa": "/ɹɪˈlæks/",
+        "vi": "thư giãn",
+        "col": "relax at home",
+        "ex": "Relax at home today.",
+        "exv": "Hôm nay hãy thư giãn ở nhà."
+      }
+    },
+    {
+      "set": 107,
+      "card": 7,
+      "fields": {
+        "w": "hall",
+        "ipa": "/hɔːl/",
+        "vi": "sảnh lớn (phòng sinh hoạt chung)",
+        "col": "in the school hall",
+        "ex": "We sing in the school hall.",
+        "exv": "Chúng ta hát trong sảnh trường.",
+        "use": "Hall là phòng lớn đa năng trong trường; khác auditorium có sân khấu và ghế ngồi cố định."
+      }
+    },
+    {
+      "set": 107,
+      "card": 13,
+      "fields": {
+        "w": "textbook",
+        "ipa": "/ˈtekstbʊk/",
+        "vi": "sách giáo khoa",
+        "col": "a big textbook",
+        "ex": "Open your textbook, please.",
+        "exv": "Hãy mở sách giáo khoa nhé."
+      }
+    },
+    {
+      "set": 108,
+      "card": 2,
+      "fields": {
+        "w": "cliff",
+        "ipa": "/klɪf/",
+        "vi": "vách đá",
+        "col": "a high cliff",
+        "ex": "The cliff is high.",
+        "exv": "Vách đá cao."
+      }
+    },
+    {
+      "set": 108,
+      "card": 9,
+      "fields": {
+        "w": "postcard",
+        "ipa": "/ˈpəʊstkɑːd/",
+        "vi": "bưu thiếp",
+        "col": "a small postcard",
+        "ex": "Mum buys a small postcard.",
+        "exv": "Mẹ mua một tấm bưu thiếp nhỏ."
+      }
+    },
+    {
+      "set": 109,
+      "card": 10,
+      "fields": {
+        "w": "landslide",
+        "ipa": "/ˈlændslaɪd/",
+        "vi": "sạt lở đất",
+        "col": "a big landslide",
+        "ex": "The landslide is dangerous.",
+        "exv": "Vụ sạt lở đất nguy hiểm."
+      }
+    },
+    {
+      "set": 112,
+      "card": 4,
+      "fields": {
+        "w": "thrilled",
+        "ipa": "/θɹɪld/",
+        "vi": "rất hào hứng",
+        "col": "very thrilled",
+        "ex": "We are very thrilled.",
+        "exv": "Chúng ta rất hào hứng."
+      }
+    },
+    {
+      "set": 112,
+      "card": 7,
+      "fields": {
+        "w": "pleased",
+        "ipa": "/pliːzd/",
+        "vi": "hài lòng",
+        "col": "very pleased",
+        "ex": "Dad is very pleased.",
+        "exv": "Bố rất hài lòng."
+      }
+    },
+    {
+      "set": 113,
+      "card": 1,
+      "fields": {
+        "w": "gentle",
+        "ipa": "/ˈdʒentl/",
+        "vi": "hiền, nhẹ nhàng",
+        "col": "a gentle smile",
+        "ex": "He has a gentle smile for everyone.",
+        "exv": "Anh ấy nở nụ cười hiền với mọi người."
+      }
+    },
+    {
+      "set": 113,
+      "card": 4,
+      "fields": {
+        "w": "respectful",
+        "ipa": "/ɹɪˈspektfl/",
+        "vi": "lễ phép",
+        "col": "respectful words",
+        "ex": "Please and thank you are respectful words.",
+        "exv": "Làm ơn và cảm ơn là những lời lễ phép."
+      }
+    },
+    {
+      "set": 114,
+      "card": 0,
+      "fields": {
+        "w": "pantry",
+        "ipa": "/ˈpæntɹi/",
+        "vi": "phòng chứa đồ ăn",
+        "col": "in the pantry",
+        "ex": "Mum keeps food in the pantry.",
+        "exv": "Mẹ cất đồ ăn trong phòng chứa đồ."
+      }
+    },
+    {
+      "set": 114,
+      "card": 7,
+      "fields": {
+        "w": "tray",
+        "ipa": "/tɹeɪ/",
+        "vi": "khay",
+        "col": "a clean tray",
+        "ex": "Put the fish on a clean tray.",
+        "exv": "Đặt cá lên một chiếc khay sạch."
+      }
+    },
+    {
+      "set": 115,
+      "card": 14,
+      "fields": {
+        "w": "chill",
+        "ipa": "/tʃɪl/",
+        "vi": "hơi lạnh",
+        "col": "morning chill",
+        "ex": "A morning chill cools the village lane.",
+        "exv": "Hơi lạnh buổi sớm làm mát ngõ làng."
+      }
+    },
+    {
+      "set": 116,
+      "card": 15,
+      "fields": {
+        "w": "sugarcane",
+        "ipa": "/ˈʃʊɡəkeɪn/",
+        "vi": "mía",
+        "col": "sugarcane juice",
+        "ex": "Sugarcane juice is cool on a hot day.",
+        "exv": "Nước mía mát lạnh trong ngày nóng."
+      }
+    },
+    {
+      "set": 117,
+      "card": 8,
+      "fields": {
+        "w": "dustpan",
+        "ipa": "/ˈdʌstpæn/",
+        "vi": "hốt rác",
+        "col": "a new dustpan",
+        "ex": "Mum buys a new dustpan at the market.",
+        "exv": "Mẹ mua một cái hốt rác mới ở chợ."
+      }
+    },
+    {
+      "set": 117,
+      "card": 17,
+      "fields": {
+        "w": "neat",
+        "ipa": "/niːt/",
+        "vi": "gọn gàng",
+        "col": "a neat room",
+        "ex": "Keep your room neat every day.",
+        "exv": "Hãy giữ phòng gọn gàng mỗi ngày."
+      }
+    },
+    {
+      "set": 118,
+      "card": 17,
+      "fields": {
+        "w": "skip",
+        "ipa": "/skɪp/",
+        "vi": "nhảy nhẹ",
+        "col": "skip together",
+        "ex": "Children skip together at the party.",
+        "exv": "Trẻ con cùng nhảy nhẹ trong buổi liên hoan."
+      }
+    },
+    {
+      "set": 119,
+      "card": 18,
+      "fields": {
+        "w": "housemate",
+        "ipa": "/ˈhaʊsmeɪt/",
+        "vi": "bạn cùng nhà",
+        "col": "a new housemate",
+        "ex": "A new housemate moves in next Monday.",
+        "exv": "Bạn cùng nhà mới sẽ chuyển tới vào thứ Hai tới.",
+        "use": "Housemate ở chung nhà với bạn; nếu ở chung căn hộ thì gọi là flatmate."
+      }
+    },
+    {
+      "set": 120,
+      "card": 3,
+      "fields": {
+        "w": "cost",
+        "ipa": "/kɒst/",
+        "vi": "chi phí",
+        "col": "the trip cost",
+        "ex": "The trip cost is seven thousand dong.",
+        "exv": "Chi phí chuyến đi là bảy nghìn đồng."
+      }
+    },
+    {
+      "set": 121,
+      "card": 0,
+      "fields": {
+        "w": "clerk",
+        "ipa": "/klɑːk/",
+        "vi": "nhân viên quầy",
+        "col": "ask the clerk",
+        "ex": "Ask the clerk for help with the catalogue.",
+        "exv": "Hãy hỏi nhân viên quầy để được giúp tra mục lục."
+      }
+    },
+    {
+      "set": 121,
+      "card": 16,
+      "fields": {
+        "w": "due date",
+        "ipa": "/ˈdjuː deɪt/",
+        "vi": "ngày hết hạn",
+        "col": "meet the due date",
+        "ex": "We must meet the due date on Friday.",
+        "exv": "Chúng tôi phải kịp ngày hết hạn vào thứ Sáu."
+      }
+    },
+    {
+      "set": 122,
+      "card": 2,
+      "fields": {
+        "w": "serving",
+        "ipa": "/ˈsɜːvɪŋ/",
+        "vi": "suất ăn",
+        "col": "a small serving",
+        "ex": "Give Grandpa a small serving of rice.",
+        "exv": "Cho ông một suất cơm nhỏ."
+      }
+    },
+    {
+      "set": 122,
+      "card": 11,
+      "fields": {
+        "w": "honey",
+        "ipa": "/ˈhʌni/",
+        "vi": "mật ong",
+        "col": "a little honey",
+        "ex": "A little honey makes the sauce soft.",
+        "exv": "Một chút mật ong làm nước sốt dịu lại."
+      }
+    },
+    {
+      "set": 122,
+      "card": 14,
+      "fields": {
+        "w": "noodles",
+        "ipa": "/ˈnuːdlz/",
+        "vi": "mì",
+        "col": "a bowl of noodles",
+        "ex": "We eat a bowl of noodles with fish.",
+        "exv": "Chúng tôi ăn một bát mì với cá."
+      }
+    },
+    {
+      "set": 124,
+      "card": 15,
+      "fields": {
+        "w": "snapshot",
+        "ipa": "/ˈsnæpʃɒt/",
+        "vi": "ảnh chụp nhanh",
+        "col": "take a snapshot",
+        "ex": "Take a snapshot of the whole family.",
+        "exv": "Chụp một tấm ảnh nhanh cả gia đình."
+      }
+    },
+    {
+      "set": 125,
+      "card": 6,
+      "fields": {
+        "w": "basket",
+        "ipa": "/ˈbɑːskɪt/",
+        "vi": "giỏ",
+        "col": "a market basket",
+        "ex": "Carry a basket to the market.",
+        "exv": "Mang giỏ đi chợ."
+      }
+    },
+    {
+      "set": 125,
+      "card": 16,
+      "fields": {
+        "w": "stroll",
+        "ipa": "/stɹəʊl/",
+        "vi": "đi dạo",
+        "col": "stroll to the market",
+        "ex": "We stroll to the market every morning.",
+        "exv": "Chúng tôi đi dạo ra chợ mỗi sáng."
+      }
+    },
+    {
+      "set": 126,
+      "card": 12,
+      "fields": {
+        "w": "bookshop",
+        "ipa": "/ˈbʊkʃɒp/",
+        "vi": "hiệu sách",
+        "col": "the school bookshop",
+        "ex": "The school bookshop opens at seven.",
+        "exv": "Hiệu sách trường mở cửa lúc bảy giờ."
+      }
+    },
+    {
+      "set": 127,
+      "card": 1,
+      "fields": {
+        "w": "warm up",
+        "ipa": "/wɔːm ʌp/",
+        "vi": "khởi động",
+        "col": "warm up your legs",
+        "ex": "Warm up your legs before you run.",
+        "exv": "Giãn cơ chân trước khi chạy."
+      }
+    },
+    {
+      "set": 127,
+      "card": 4,
+      "fields": {
+        "w": "squad",
+        "ipa": "/skwɒd/",
+        "vi": "đội",
+        "col": "a football squad",
+        "ex": "Our squad practises on Saturday.",
+        "exv": "Đội của chúng tôi tập luyện vào thứ Bảy."
+      }
+    },
+    {
+      "set": 128,
+      "card": 1,
+      "fields": {
+        "w": "roster",
+        "ipa": "/ˈɹɒstə(ɹ)/",
+        "vi": "lịch làm việc",
+        "col": "check the roster",
+        "ex": "Check the roster before you plan your week.",
+        "exv": "Xem lịch làm việc trước khi sắp xếp tuần của bạn."
+      }
+    },
+    {
+      "set": 128,
+      "card": 10,
+      "fields": {
+        "w": "barista",
+        "ipa": "/bəˈɹɪstə/",
+        "vi": "nhân viên pha cà phê",
+        "col": "pay the barista",
+        "ex": "Pay the barista at the counter.",
+        "exv": "Trả tiền cho nhân viên pha cà phê ở quầy."
+      }
+    },
+    {
+      "set": 128,
+      "card": 14,
+      "fields": {
+        "w": "price list",
+        "ipa": "/pɹaɪs lɪst/",
+        "vi": "bảng giá",
+        "col": "read the price list",
+        "ex": "Read the price list before you choose.",
+        "exv": "Đọc bảng giá trước khi chọn món."
+      }
+    },
+    {
+      "set": 129,
+      "card": 0,
+      "fields": {
+        "w": "rucksack",
+        "ipa": "/ˈɹʌksæk/",
+        "vi": "ba lô",
+        "col": "pack a rucksack",
+        "ex": "Pack a rucksack with water and a raincoat.",
+        "exv": "Xếp ba lô với nước và áo mưa."
+      }
+    },
+    {
+      "set": 129,
+      "card": 6,
+      "fields": {
+        "w": "cavern",
+        "ipa": "/ˈkævən/",
+        "vi": "hang lớn",
+        "col": "a dark cavern",
+        "ex": "Bring a lamp into the dark cavern.",
+        "exv": "Mang đèn vào hang lớn tối."
+      }
+    },
+    {
+      "set": 129,
+      "card": 10,
+      "fields": {
+        "w": "pier",
+        "ipa": "/pɪə(ɹ)/",
+        "vi": "cầu cảng",
+        "col": "at the pier",
+        "ex": "Boats wait at the pier in the morning.",
+        "exv": "Thuyền đợi ở cầu cảng vào buổi sáng."
+      }
+    },
+    {
+      "set": 129,
+      "card": 15,
+      "fields": {
+        "w": "leader",
+        "ipa": "/ˈliːdə(ɹ)/",
+        "vi": "người dẫn đầu",
+        "col": "a local leader",
+        "ex": "A local leader shows us the old streets.",
+        "exv": "Người dẫn đầu địa phương dẫn chúng tôi thăm phố cổ."
+      }
+    },
+    {
+      "set": 130,
+      "card": 17,
+      "fields": {
+        "w": "alert",
+        "ipa": "/əˈlɜːt/",
+        "vi": "cảnh báo, thông báo",
+        "col": "turn off the alert",
+        "ex": "Turn off the alert when you study.",
+        "exv": "Tắt thông báo khi bạn học."
+      }
+    },
+    {
+      "set": 96,
+      "card": 3,
+      "fields": {
+        "w": "porridge",
+        "ipa": "/ˈpɒɹɪdʒ/",
+        "vi": "cháo",
+        "col": "a bowl of porridge",
+        "ex": "We eat a bowl of porridge.",
+        "exv": "Chúng ta ăn một bát cháo."
+      }
+    },
+    {
+      "set": 98,
+      "card": 19,
+      "fields": {
+        "w": "tuck",
+        "ipa": "/tʌk/",
+        "vi": "sơ vin",
+        "col": "tuck a shirt in",
+        "ex": "He tucks his shirt in.",
+        "exv": "Anh ấy sơ vin áo."
+      }
+    },
+    {
+      "set": 103,
+      "card": 17,
+      "fields": {
+        "w": "conductor",
+        "ipa": "/kənˈdʌktə/",
+        "vi": "nhân viên soát vé",
+        "col": "a bus conductor",
+        "ex": "The conductor checks tickets.",
+        "exv": "Nhân viên soát vé kiểm tra vé."
+      }
+    },
+    {
+      "set": 107,
+      "card": 11,
+      "fields": {
+        "w": "whiteboard",
+        "ipa": "/ˈwaɪtbɔːd/",
+        "vi": "bảng trắng",
+        "col": "a whiteboard marker",
+        "ex": "The teacher writes on the whiteboard.",
+        "exv": "Giáo viên viết lên bảng trắng."
+      }
+    },
+    {
+      "set": 108,
+      "card": 3,
+      "fields": {
+        "w": "bay",
+        "ipa": "/beɪ/",
+        "vi": "vịnh",
+        "col": "a quiet bay",
+        "ex": "We swim in a quiet bay.",
+        "exv": "Chúng ta bơi trong một vịnh yên tĩnh."
+      }
+    },
+    {
+      "set": 115,
+      "card": 17,
+      "fields": {
+        "w": "tricycle",
+        "ipa": "/ˈtɹaɪsɪkəl/",
+        "vi": "xe ba bánh",
+        "col": "a small tricycle",
+        "ex": "The child rides a tricycle.",
+        "exv": "Đứa trẻ đạp xe ba bánh."
+      }
+    },
+    {
+      "set": 116,
+      "card": 4,
+      "fields": {
+        "w": "coin",
+        "ipa": "/kɔɪn/",
+        "vi": "đồng xu",
+        "col": "a small coin",
+        "ex": "She pays with a coin.",
+        "exv": "Cô ấy trả bằng một đồng xu."
+      }
+    },
+    {
+      "set": 116,
+      "card": 13,
+      "fields": {
+        "w": "durian",
+        "ipa": "/ˈdʊəɹiən/",
+        "vi": "sầu riêng",
+        "col": "a ripe durian",
+        "ex": "This durian smells strong.",
+        "exv": "Quả sầu riêng này mùi rất nồng."
+      }
+    },
+    {
+      "set": 118,
+      "card": 15,
+      "fields": {
+        "w": "sketch",
+        "ipa": "/sketʃ/",
+        "vi": "phác thảo",
+        "col": "sketch a cat",
+        "ex": "He sketches a cat quickly.",
+        "exv": "Anh ấy phác thảo một con mèo rất nhanh."
+      }
+    },
+    {
+      "set": 120,
+      "card": 1,
+      "fields": {
+        "w": "depot",
+        "ipa": "/ˈdiːpəʊ/",
+        "vi": "bãi xe",
+        "col": "a bus depot",
+        "ex": "Buses park at the depot.",
+        "exv": "Xe buýt đỗ ở bãi xe."
+      }
+    },
+    {
+      "set": 123,
+      "card": 17,
+      "fields": {
+        "w": "courtyard",
+        "ipa": "/ˈkɔːtjɑːd/",
+        "vi": "sân trong",
+        "col": "a small courtyard",
+        "ex": "We sit in the courtyard.",
+        "exv": "Chúng ta ngồi ở sân trong."
+      }
+    },
+    {
+      "set": 127,
+      "card": 2,
+      "fields": {
+        "w": "sprint",
+        "ipa": "/spɹɪnt/",
+        "vi": "chạy nước rút",
+        "col": "sprint fast",
+        "ex": "He sprints fast at the end.",
+        "exv": "Anh ấy chạy nước rút rất nhanh ở đoạn cuối."
+      }
+    },
+    {
+      "set": 129,
+      "card": 7,
+      "fields": {
+        "w": "monastery",
+        "ipa": "/ˈmɒnəstɹi/",
+        "vi": "tu viện",
+        "col": "an old monastery",
+        "ex": "We visit an old monastery.",
+        "exv": "Chúng ta thăm một tu viện cổ."
+      }
+    },
+    {
+      "set": 129,
+      "card": 11,
+      "fields": {
+        "w": "canoe",
+        "ipa": "/kəˈnuː/",
+        "vi": "xuồng",
+        "col": "a small canoe",
+        "ex": "They cross the river by canoe.",
+        "exv": "Họ qua sông bằng xuồng."
+      }
+    },
+    {
+      "set": 97,
+      "card": 0,
+      "fields": {
+        "w": "pal",
+        "ipa": "/pæl/",
+        "vi": "bạn thân",
+        "col": "a good pal",
+        "ex": "He is my good pal.",
+        "exv": "Anh ấy là bạn thân của tôi."
+      }
+    },
+    {
+      "set": 101,
+      "card": 6,
+      "fields": {
+        "w": "scrub the sink",
+        "ipa": "/skɹʌb ðə sɪŋk/",
+        "vi": "cọ bồn rửa",
+        "col": "scrub the sink",
+        "ex": "Scrub the sink every week.",
+        "exv": "Hãy cọ bồn rửa mỗi tuần."
+      }
+    },
+    {
+      "set": 101,
+      "card": 12,
+      "fields": {
+        "w": "sheet",
+        "ipa": "/ʃiːt/",
+        "vi": "ga trải giường",
+        "col": "a clean sheet",
+        "ex": "Mum changes the sheet.",
+        "exv": "Mẹ thay ga trải giường."
+      }
+    },
+    {
+      "set": 106,
+      "card": 3,
+      "fields": {
+        "w": "shiver",
+        "ipa": "/ˈʃɪvə/",
+        "vi": "run (vì lạnh)",
+        "col": "shiver with cold",
+        "ex": "He shivers with cold.",
+        "exv": "Anh ấy run vì lạnh."
+      }
+    },
+    {
+      "set": 109,
+      "card": 19,
+      "fields": {
+        "w": "shell",
+        "ipa": "/ʃel/",
+        "vi": "vỏ sò",
+        "col": "a pink shell",
+        "ex": "She finds a pink shell.",
+        "exv": "Cô ấy tìm thấy một vỏ sò màu hồng."
+      }
+    },
+    {
+      "set": 112,
+      "card": 6,
+      "fields": {
+        "w": "drowsy",
+        "ipa": "/ˈdɹaʊzi/",
+        "vi": "buồn ngủ",
+        "col": "feel drowsy",
+        "ex": "I feel drowsy after lunch.",
+        "exv": "Tôi thấy buồn ngủ sau bữa trưa.",
+        "use": "Lơ mơ, mắt díp lại, sắp ngủ gục — nặng hơn 'sleepy'. Phân biệt: drowsy (Lơ mơ, mắt díp lại, sắp ngủ gục — nặng hơn 'sleepy'); sleepy (Buồn ngủ nói chung vì mệt hoặc thiếu ngủ;).",
+        "err": "Đừng nhầm với 'sleepy': 'drowsy' là trạng thái lơ mơ sắp ngủ gục, còn 'sleepy' chỉ là cảm giác buồn ngủ nói chung."
+      }
+    },
+    {
+      "set": 113,
+      "card": 6,
+      "fields": {
+        "w": "rowdy",
+        "ipa": "/ˈɹaʊdi/",
+        "vi": "ồn ào, quậy",
+        "col": "rowdy children",
+        "ex": "Rowdy children shout in the yard.",
+        "exv": "Trẻ con quậy hét ầm ĩ trong sân."
+      }
+    },
+    {
+      "set": 114,
+      "card": 3,
+      "fields": {
+        "w": "wok",
+        "ipa": "/wɒk/",
+        "vi": "chảo sâu lòng",
+        "col": "a hot wok",
+        "ex": "Mum fries rice in a wok.",
+        "exv": "Mẹ chiên cơm trong chảo sâu lòng."
+      }
+    },
+    {
+      "set": 114,
+      "card": 6,
+      "fields": {
+        "w": "platter",
+        "ipa": "/ˈplætə/",
+        "vi": "đĩa lớn",
+        "col": "a big platter",
+        "ex": "Put the fish on a platter.",
+        "exv": "Đặt cá lên đĩa lớn."
+      }
+    },
+    {
+      "set": 114,
+      "card": 9,
+      "fields": {
+        "w": "sponge",
+        "ipa": "/spʌndʒ/",
+        "vi": "miếng bọt biển",
+        "col": "a wet sponge",
+        "ex": "Wipe the table with a sponge.",
+        "exv": "Lau bàn bằng miếng bọt biển."
+      }
+    },
+    {
+      "set": 118,
+      "card": 6,
+      "fields": {
+        "w": "seesaw",
+        "ipa": "/ˈsiːsɔː/",
+        "vi": "bập bênh",
+        "col": "a wooden seesaw",
+        "ex": "Children play on the seesaw.",
+        "exv": "Trẻ con chơi bập bênh."
+      }
+    },
+    {
+      "set": 121,
+      "card": 8,
+      "fields": {
+        "w": "photocopy",
+        "ipa": "/ˈfəʊtəʊkɒpi/",
+        "vi": "bản photocopy",
+        "col": "make a photocopy",
+        "ex": "Please make a photocopy for me.",
+        "exv": "Hãy photocopy giúp tôi một bản."
+      }
+    },
+    {
+      "set": 122,
+      "card": 13,
+      "fields": {
+        "w": "broth",
+        "ipa": "/bɹɒθ/",
+        "vi": "nước dùng",
+        "col": "hot broth",
+        "ex": "Drink hot broth when cold.",
+        "exv": "Uống nước dùng nóng khi trời lạnh."
+      }
+    },
+    {
+      "set": 127,
+      "card": 11,
+      "fields": {
+        "w": "goalkeeper",
+        "ipa": "/ˈɡəʊlkiːpə/",
+        "vi": "thủ môn",
+        "col": "a brave goalkeeper",
+        "ex": "The goalkeeper stops the ball.",
+        "exv": "Thủ môn chặn quả bóng."
+      }
+    },
+    {
+      "set": 129,
+      "card": 8,
+      "fields": {
+        "w": "shrine",
+        "ipa": "/ʃɹaɪn/",
+        "vi": "miếu",
+        "col": "an old shrine",
+        "ex": "We visit an old shrine.",
+        "exv": "Chúng ta thăm một ngôi miếu cổ."
+      }
+    },
+    {
+      "set": 129,
+      "card": 12,
+      "fields": {
+        "w": "dusk",
+        "ipa": "/dʌsk/",
+        "vi": "chạng vạng",
+        "col": "at dusk",
+        "ex": "Birds fly home at dusk.",
+        "exv": "Chim bay về tổ lúc chạng vạng."
+      }
+    },
+    {
+      "set": 95,
+      "card": 5,
+      "fields": {
+        "w": "skewer",
+        "ipa": "/ˈskjuːə/",
+        "vi": "xiên nướng",
+        "col": "a meat skewer",
+        "ex": "Grill the meat skewer.",
+        "exv": "Nướng xiên thịt."
+      }
+    },
+    {
+      "set": 96,
+      "card": 1,
+      "fields": {
+        "w": "soak",
+        "ipa": "/səʊk/",
+        "vi": "ngâm",
+        "col": "soak clothes",
+        "ex": "Soak the clothes first.",
+        "exv": "Ngâm quần áo trước."
+      }
+    },
+    {
+      "set": 96,
+      "card": 17,
+      "fields": {
+        "w": "depart",
+        "ipa": "/dɪˈpɑːt/",
+        "vi": "khởi hành",
+        "col": "depart early",
+        "ex": "We depart early tomorrow.",
+        "exv": "Chúng ta khởi hành sớm ngày mai."
+      }
+    },
+    {
+      "set": 97,
+      "card": 19,
+      "fields": {
+        "w": "doodle",
+        "ipa": "/ˈduːdəl/",
+        "vi": "vẽ nguệch ngoạc",
+        "col": "doodle a star",
+        "ex": "The boy doodles a star.",
+        "exv": "Cậu bé vẽ nguệch ngoạc một ngôi sao."
+      }
+    },
+    {
+      "set": 102,
+      "card": 19,
+      "fields": {
+        "w": "gale",
+        "ipa": "/ɡeɪl/",
+        "vi": "gió mạnh",
+        "col": "a strong gale",
+        "ex": "A gale shakes the trees.",
+        "exv": "Gió mạnh làm cây rung chuyển."
+      }
+    },
+    {
+      "set": 107,
+      "card": 1,
+      "fields": {
+        "w": "auditorium",
+        "ipa": "/ˌɔːdɪˈtɔːɹiəm/",
+        "vi": "hội trường (có sân khấu)",
+        "col": "a big auditorium",
+        "ex": "Pupils meet in the auditorium.",
+        "exv": "Học sinh gặp nhau ở hội trường.",
+        "use": "Auditorium là hội trường có sân khấu, dùng cho buổi diễn, buổi lễ; khác hall là phòng lớn đa năng trong trường."
+      }
+    },
+    {
+      "set": 109,
+      "card": 4,
+      "fields": {
+        "w": "prairie",
+        "ipa": "/ˈpɹeəɹi/",
+        "vi": "thảo nguyên",
+        "col": "a wide prairie",
+        "ex": "Horses run on the prairie.",
+        "exv": "Ngựa chạy trên thảo nguyên."
+      }
+    },
+    {
+      "set": 109,
+      "card": 17,
+      "fields": {
+        "w": "trunk",
+        "ipa": "/tɹʌŋk/",
+        "vi": "thân cây",
+        "col": "a thick trunk",
+        "ex": "The tree has a thick trunk.",
+        "exv": "Cây có thân rất to."
+      }
+    },
+    {
+      "set": 110,
+      "card": 2,
+      "fields": {
+        "w": "baker",
+        "ipa": "/ˈbeɪkə/",
+        "vi": "thợ làm bánh",
+        "col": "a busy baker",
+        "ex": "The baker makes bread early.",
+        "exv": "Thợ làm bánh làm bánh từ sớm."
+      }
+    },
+    {
+      "set": 113,
+      "card": 7,
+      "fields": {
+        "w": "muscular",
+        "ipa": "/ˈmʌskjələ/",
+        "vi": "cơ bắp",
+        "col": "muscular arms",
+        "ex": "He has muscular arms.",
+        "exv": "Anh ấy có cánh tay cơ bắp."
+      }
+    },
+    {
+      "set": 113,
+      "card": 15,
+      "fields": {
+        "w": "nod",
+        "ipa": "/nɒd/",
+        "vi": "gật đầu",
+        "col": "nod hello",
+        "ex": "She nods hello to me.",
+        "exv": "Cô ấy gật đầu chào tôi."
+      }
+    },
+    {
+      "set": 114,
+      "card": 4,
+      "fields": {
+        "w": "steamer",
+        "ipa": "/ˈstiːmə/",
+        "vi": "xửng hấp",
+        "col": "a bamboo steamer",
+        "ex": "Steam rice in a steamer.",
+        "exv": "Hấp cơm bằng xửng."
+      }
+    },
+    {
+      "set": 114,
+      "card": 16,
+      "fields": {
+        "w": "dice",
+        "ipa": "/daɪs/",
+        "vi": "thái hạt lựu",
+        "col": "dice an onion",
+        "ex": "Dice the onion finely.",
+        "exv": "Thái hành tây thành hạt lựu nhỏ."
+      }
+    },
+    {
+      "set": 115,
+      "card": 8,
+      "fields": {
+        "w": "hedge",
+        "ipa": "/hedʒ/",
+        "vi": "hàng rào cây",
+        "col": "a green hedge",
+        "ex": "A hedge grows by the house.",
+        "exv": "Hàng rào cây mọc bên nhà."
+      }
+    },
+    {
+      "set": 117,
+      "card": 0,
+      "fields": {
+        "w": "vacuum",
+        "ipa": "/ˈvækjuːm/",
+        "vi": "hút bụi",
+        "col": "vacuum the floor",
+        "ex": "Vacuum the floor daily.",
+        "exv": "Hút bụi sàn hằng ngày."
+      }
+    },
+    {
+      "set": 117,
+      "card": 4,
+      "fields": {
+        "w": "hang",
+        "ipa": "/hæŋ/",
+        "vi": "phơi, treo",
+        "col": "hang clothes",
+        "ex": "Hang the clothes outside.",
+        "exv": "Phơi quần áo ngoài trời."
+      }
+    },
+    {
+      "set": 118,
+      "card": 7,
+      "fields": {
+        "w": "gravel",
+        "ipa": "/ˈɡɹævəl/",
+        "vi": "sỏi nhỏ",
+        "col": "gravel paths",
+        "ex": "We walk on gravel paths.",
+        "exv": "Chúng ta đi trên đường rải sỏi."
+      }
+    },
+    {
+      "set": 119,
+      "card": 3,
+      "fields": {
+        "w": "down payment",
+        "ipa": "/daʊn ˈpeɪmənt/",
+        "vi": "tiền trả trước",
+        "col": "pay a down payment",
+        "ex": "Pay a down payment first.",
+        "exv": "Trả trước một khoản tiền đặt cọc."
+      }
+    },
+    {
+      "set": 120,
+      "card": 14,
+      "fields": {
+        "w": "stand",
+        "ipa": "/stænd/",
+        "vi": "bến đỗ",
+        "col": "a taxi stand",
+        "ex": "Wait at the taxi stand.",
+        "exv": "Đợi ở bến taxi."
+      }
+    },
+    {
+      "set": 121,
+      "card": 12,
+      "fields": {
+        "w": "abstract",
+        "ipa": "/ˈæbstɹækt/",
+        "vi": "bản tóm tắt",
+        "col": "write an abstract",
+        "ex": "Write a short abstract.",
+        "exv": "Viết một bản tóm tắt ngắn."
+      }
+    },
+    {
+      "set": 123,
+      "card": 2,
+      "fields": {
+        "w": "sapling",
+        "ipa": "/ˈsæplɪŋ/",
+        "vi": "cây non",
+        "col": "a young sapling",
+        "ex": "Plant the sapling carefully.",
+        "exv": "Trồng cây non cẩn thận."
+      }
+    },
+    {
+      "set": 123,
+      "card": 15,
+      "fields": {
+        "w": "manure",
+        "ipa": "/məˈnjʊə/",
+        "vi": "phân chuồng",
+        "col": "fresh manure",
+        "ex": "Manure helps plants grow.",
+        "exv": "Phân chuồng giúp cây lớn."
+      }
+    },
+    {
+      "set": 127,
+      "card": 8,
+      "fields": {
+        "w": "arena",
+        "ipa": "/əˈɹiːnə/",
+        "vi": "nhà thi đấu",
+        "col": "a big arena",
+        "ex": "Fans fill the arena.",
+        "exv": "Khán giả lấp đầy nhà thi đấu."
+      }
+    },
+    {
+      "set": 130,
+      "card": 8,
+      "fields": {
+        "w": "username",
+        "ipa": "/ˈjuːzəneɪm/",
+        "vi": "tên đăng nhập",
+        "col": "a new username",
+        "ex": "Choose a username.",
+        "exv": "Chọn một tên đăng nhập."
+      }
+    },
+    {
+      "set": 95,
+      "card": 3,
+      "fields": {
+        "w": "mug",
+        "ipa": "/mʌɡ/",
+        "vi": "cốc có quai",
+        "col": "a big mug",
+        "ex": "Drink tea from a mug.",
+        "exv": "Uống trà bằng cốc có quai."
+      }
+    },
+    {
+      "set": 99,
+      "card": 16,
+      "fields": {
+        "w": "crisp",
+        "ipa": "/kɹɪsp/",
+        "vi": "giòn, tươi",
+        "col": "a crisp apple",
+        "ex": "This apple is crisp.",
+        "exv": "Quả táo này giòn."
+      }
+    },
+    {
+      "set": 101,
+      "card": 2,
+      "fields": {
+        "w": "spotless",
+        "ipa": "/ˈspɒtləs/",
+        "vi": "sạch bóng",
+        "col": "a spotless floor",
+        "ex": "The floor is spotless.",
+        "exv": "Sàn nhà sạch bóng."
+      }
+    },
+    {
+      "set": 104,
+      "card": 0,
+      "fields": {
+        "w": "handball",
+        "ipa": "/ˈhændbɔːl/",
+        "vi": "bóng ném",
+        "col": "play handball",
+        "ex": "We play handball at school.",
+        "exv": "Chúng ta chơi bóng ném ở trường."
+      }
+    },
+    {
+      "set": 107,
+      "card": 4,
+      "fields": {
+        "w": "cloakroom",
+        "ipa": "/ˈkləʊkɹuːm/",
+        "vi": "phòng gửi đồ",
+        "col": "a school cloakroom",
+        "ex": "Leave bags in the cloakroom.",
+        "exv": "Để túi ở phòng gửi đồ."
+      }
+    },
+    {
+      "set": 109,
+      "card": 12,
+      "fields": {
+        "w": "blizzard",
+        "ipa": "/ˈblɪzəd/",
+        "vi": "bão tuyết",
+        "col": "a cold blizzard",
+        "ex": "A blizzard hits the town.",
+        "exv": "Bão tuyết ập đến thị trấn."
+      }
+    },
+    {
+      "set": 112,
+      "card": 9,
+      "fields": {
+        "w": "sincere",
+        "ipa": "/sɪnˈsɪə/",
+        "vi": "chân thành",
+        "col": "a sincere friend",
+        "ex": "A sincere friend never lies.",
+        "exv": "Người bạn chân thành không bao giờ nói dối."
+      }
+    },
+    {
+      "set": 113,
+      "card": 2,
+      "fields": {
+        "w": "grin",
+        "ipa": "/ɡɹɪn/",
+        "vi": "cười toe toét",
+        "col": "grin happily",
+        "ex": "The boy grins happily.",
+        "exv": "Cậu bé cười toe toét vui vẻ."
+      }
+    },
+    {
+      "set": 113,
+      "card": 8,
+      "fields": {
+        "w": "wavy",
+        "ipa": "/ˈweɪvi/",
+        "vi": "gợn sóng (tóc)",
+        "col": "wavy hair",
+        "ex": "She has wavy hair.",
+        "exv": "Cô ấy có mái tóc gợn sóng."
+      }
+    },
+    {
+      "set": 113,
+      "card": 18,
+      "fields": {
+        "w": "hand back",
+        "ipa": "/hænd bæk/",
+        "vi": "trả lại",
+        "col": "hand back",
+        "ex": "Hand back my pen.",
+        "exv": "Trả lại bút cho tôi."
+      }
+    },
+    {
+      "set": 114,
+      "card": 5,
+      "fields": {
+        "w": "teaspoon",
+        "ipa": "/ˈtiːspuːn/",
+        "vi": "thìa cà phê",
+        "col": "a small teaspoon",
+        "ex": "Stir with a teaspoon.",
+        "exv": "Khuấy bằng thìa cà phê."
+      }
+    },
+    {
+      "set": 117,
+      "card": 1,
+      "fields": {
+        "w": "squeegee",
+        "ipa": "/ˈskwiːdʒi/",
+        "vi": "cây gạt nước",
+        "col": "a window squeegee",
+        "ex": "Clean glass with a squeegee.",
+        "exv": "Lau kính bằng cây gạt nước."
+      }
+    },
+    {
+      "set": 119,
+      "card": 4,
+      "fields": {
+        "w": "statement",
+        "ipa": "/ˈsteɪtmənt/",
+        "vi": "bảng sao kê",
+        "col": "a bank statement",
+        "ex": "Check your bank statement.",
+        "exv": "Kiểm tra bảng sao kê ngân hàng."
+      }
+    },
+    {
+      "set": 121,
+      "card": 14,
+      "fields": {
+        "w": "footnote",
+        "ipa": "/ˈfʊtnəʊt/",
+        "vi": "chú thích",
+        "col": "a short footnote",
+        "ex": "Read the footnote below.",
+        "exv": "Đọc chú thích ở phía dưới."
+      }
+    },
+    {
+      "set": 122,
+      "card": 12,
+      "fields": {
+        "w": "cinnamon",
+        "ipa": "/ˈsɪnəmən/",
+        "vi": "quế",
+        "col": "a little cinnamon",
+        "ex": "Add cinnamon to the cake.",
+        "exv": "Thêm quế vào bánh."
+      }
+    },
+    {
+      "set": 123,
+      "card": 7,
+      "fields": {
+        "w": "sunbeam",
+        "ipa": "/ˈsʌnbiːm/",
+        "vi": "tia nắng",
+        "col": "a warm sunbeam",
+        "ex": "A sunbeam falls on the floor.",
+        "exv": "Một tia nắng rơi xuống sàn."
+      }
+    },
+    {
+      "set": 125,
+      "card": 18,
+      "fields": {
+        "w": "rainwater",
+        "ipa": "/ˈɹeɪnwɔːtə/",
+        "vi": "nước mưa",
+        "col": "collect rainwater",
+        "ex": "Collect rainwater for the garden.",
+        "exv": "Hãy hứng nước mưa cho khu vườn."
+      }
+    },
+    {
+      "set": 126,
+      "card": 16,
+      "fields": {
+        "w": "bestseller",
+        "ipa": "/ˌbestˈselə/",
+        "vi": "sách bán chạy nhất",
+        "col": "a bestseller",
+        "ex": "This novel is a bestseller.",
+        "exv": "Cuốn tiểu thuyết này là sách bán chạy nhất."
+      }
+    },
+    {
+      "set": 127,
+      "card": 5,
+      "fields": {
+        "w": "semifinal",
+        "ipa": "/ˌsemɪˈfaɪnəl/",
+        "vi": "bán kết",
+        "col": "a tough semifinal",
+        "ex": "Our team wins the semifinal.",
+        "exv": "Đội ta thắng trận bán kết."
+      }
+    },
+    {
+      "set": 128,
+      "card": 16,
+      "fields": {
+        "w": "apprentice",
+        "ipa": "/əˈpɹentɪs/",
+        "vi": "học việc",
+        "col": "a young apprentice",
+        "ex": "He works as an apprentice.",
+        "exv": "Anh ấy làm học việc."
+      }
+    },
+    {
+      "set": 129,
+      "card": 2,
+      "fields": {
+        "w": "lodge",
+        "ipa": "/lɒdʒ/",
+        "vi": "nhà nghỉ nhỏ",
+        "col": "a mountain lodge",
+        "ex": "We sleep at a lodge.",
+        "exv": "Chúng ta ngủ ở nhà nghỉ nhỏ."
+      }
+    },
+    {
+      "set": 129,
+      "card": 16,
+      "fields": {
+        "w": "keepsake",
+        "ipa": "/ˈkiːpseɪk/",
+        "vi": "vật kỷ niệm",
+        "col": "a small keepsake",
+        "ex": "Keep this keepsake forever.",
+        "exv": "Giữ vật kỷ niệm này mãi mãi."
+      }
+    },
+    {
+      "set": 130,
+      "card": 13,
+      "fields": {
+        "w": "spam",
+        "ipa": "/spæm/",
+        "vi": "thư rác",
+        "col": "delete spam",
+        "ex": "Delete spam every day.",
+        "exv": "Xóa thư rác mỗi ngày."
+      }
+    },
+    {
+      "set": 95,
+      "card": 15,
+      "fields": {
+        "w": "peeler",
+        "ipa": "/ˈpiːlə/",
+        "vi": "dao gọt vỏ",
+        "col": "a vegetable peeler",
+        "ex": "Peel the carrots with a peeler.",
+        "exv": "Hãy gọt cà rốt bằng dao gọt vỏ."
+      }
+    },
+    {
+      "set": 100,
+      "card": 17,
+      "fields": {
+        "w": "canyon",
+        "ipa": "/ˈkænjən/",
+        "vi": "hẻm núi, hẻm vực",
+        "col": "a deep canyon",
+        "ex": "The river cuts a deep canyon.",
+        "exv": "Dòng sông khoét thành hẻm núi sâu."
+      }
+    },
+    {
+      "set": 102,
+      "card": 1,
+      "fields": {
+        "w": "drizzly",
+        "ipa": "/ˈdɹɪzli/",
+        "vi": "mưa phùn",
+        "col": "a drizzly day",
+        "ex": "It is drizzly today.",
+        "exv": "Hôm nay mưa phùn."
+      }
+    },
+    {
+      "set": 102,
+      "card": 7,
+      "fields": {
+        "w": "tempest",
+        "ipa": "/ˈtempɪst/",
+        "vi": "bão lớn",
+        "col": "a wild tempest",
+        "ex": "A tempest shakes the house.",
+        "exv": "Bão lớn làm nhà rung chuyển."
+      }
+    },
+    {
+      "set": 105,
+      "card": 17,
+      "fields": {
+        "w": "tangy",
+        "ipa": "/ˈtæŋi/",
+        "vi": "chua chua, thơm",
+        "col": "a tangy lemon",
+        "ex": "This lemon tastes tangy.",
+        "exv": "Quả chanh này có vị chua thơm."
+      }
+    },
+    {
+      "set": 107,
+      "card": 12,
+      "fields": {
+        "w": "sharpener",
+        "ipa": "/ˈʃɑːpənə/",
+        "vi": "gọt bút chì",
+        "col": "a pencil sharpener",
+        "ex": "Sharpen with a sharpener.",
+        "exv": "Gọt bút bằng gọt bút chì."
+      }
+    },
+    {
+      "set": 108,
+      "card": 7,
+      "fields": {
+        "w": "motel",
+        "ipa": "/məʊˈtel/",
+        "vi": "nhà nghỉ ven đường",
+        "col": "a cheap motel",
+        "ex": "We sleep at a motel.",
+        "exv": "Chúng ta ngủ ở nhà nghỉ ven đường."
+      }
+    },
+    {
+      "set": 108,
+      "card": 14,
+      "fields": {
+        "w": "voyage",
+        "ipa": "/ˈvɔɪɪdʒ/",
+        "vi": "chuyến đi biển dài",
+        "col": "a long voyage",
+        "ex": "They enjoy the voyage.",
+        "exv": "Họ thích chuyến đi biển dài."
+      }
+    },
+    {
+      "set": 112,
+      "card": 10,
+      "fields": {
+        "w": "courteous",
+        "ipa": "/ˈkɜːtiəs/",
+        "vi": "lịch thiệp",
+        "col": "a courteous boy",
+        "ex": "He is courteous to guests.",
+        "exv": "Cậu bé lịch thiệp với khách."
+      }
+    },
+    {
+      "set": 113,
+      "card": 19,
+      "fields": {
+        "w": "contribute",
+        "ipa": "/kənˈtɹɪbjuːt/",
+        "vi": "đóng góp",
+        "col": "contribute money",
+        "ex": "We contribute money to help.",
+        "exv": "Chúng ta đóng góp tiền để giúp đỡ."
+      }
+    },
+    {
+      "set": 116,
+      "card": 17,
+      "fields": {
+        "w": "almond",
+        "ipa": "/ˈɑːmənd/",
+        "vi": "hạnh nhân",
+        "col": "roasted almond",
+        "ex": "She eats a roasted almond.",
+        "exv": "Cô ấy ăn hạnh nhân rang."
+      }
+    },
+    {
+      "set": 119,
+      "card": 1,
+      "fields": {
+        "w": "mortgage",
+        "ipa": "/ˈmɔːɡɪdʒ/",
+        "vi": "thế chấp",
+        "col": "pay a mortgage",
+        "ex": "They pay a mortgage monthly.",
+        "exv": "Họ trả tiền thế chấp hằng tháng."
+      }
+    },
+    {
+      "set": 123,
+      "card": 13,
+      "fields": {
+        "w": "beetle",
+        "ipa": "/ˈbiːtəl/",
+        "vi": "bọ cánh cứng",
+        "col": "a black beetle",
+        "ex": "A beetle crawls on leaves.",
+        "exv": "Một con bọ cánh cứng bò trên lá."
+      }
+    },
+    {
+      "set": 101,
+      "card": 0,
+      "fields": {
+        "w": "sanitise",
+        "ipa": "/ˈsænɪtaɪz/",
+        "vi": "khử trùng",
+        "col": "sanitise hands",
+        "ex": "Sanitise your hands first.",
+        "exv": "Khử trùng tay trước."
+      }
+    },
+    {
+      "set": 102,
+      "card": 2,
+      "fields": {
+        "w": "murky",
+        "ipa": "/ˈmɜːki/",
+        "vi": "âm u, mờ",
+        "col": "a murky sky",
+        "ex": "The sky is murky today.",
+        "exv": "Hôm nay trời âm u."
+      }
+    },
+    {
+      "set": 106,
+      "card": 0,
+      "fields": {
+        "w": "migraine",
+        "ipa": "/ˈmaɪɡɹeɪn/",
+        "vi": "đau nửa đầu",
+        "col": "a bad migraine",
+        "ex": "She has a migraine.",
+        "exv": "Cô ấy bị đau nửa đầu."
+      }
+    },
+    {
+      "set": 106,
+      "card": 8,
+      "fields": {
+        "w": "physician",
+        "ipa": "/fɪˈzɪʃən/",
+        "vi": "bác sĩ",
+        "col": "a kind physician",
+        "ex": "The physician checks the boy.",
+        "exv": "Bác sĩ kiểm tra cậu bé."
+      }
+    },
+    {
+      "set": 109,
+      "card": 1,
+      "fields": {
+        "w": "creek",
+        "ipa": "/kɹiːk/",
+        "vi": "lạch nhỏ",
+        "col": "a clear creek",
+        "ex": "Fish swim in the creek.",
+        "exv": "Cá bơi trong lạch nhỏ."
+      }
+    },
+    {
+      "set": 116,
+      "card": 3,
+      "fields": {
+        "w": "coupon",
+        "ipa": "/ˈkuːpɒn/",
+        "vi": "phiếu giảm giá",
+        "col": "a discount coupon",
+        "ex": "She uses a coupon.",
+        "exv": "Cô ấy dùng phiếu giảm giá."
+      }
+    },
+    {
+      "set": 116,
+      "card": 12,
+      "fields": {
+        "w": "lychee",
+        "ipa": "/ˈlaɪtʃiː/",
+        "vi": "vải",
+        "col": "sweet lychee",
+        "ex": "Lychee is sweet in summer.",
+        "exv": "Vải ngọt vào mùa hè."
+      }
+    },
+    {
+      "set": 117,
+      "card": 12,
+      "fields": {
+        "w": "duvet",
+        "ipa": "/ˈduːveɪ/",
+        "vi": "chăn lông vũ",
+        "col": "a soft duvet",
+        "ex": "Sleep under a soft duvet.",
+        "exv": "Ngủ dưới chăn lông vũ ấm."
+      }
+    },
+    {
+      "set": 119,
+      "card": 12,
+      "fields": {
+        "w": "lobby",
+        "ipa": "/ˈlɒbi/",
+        "vi": "sảnh",
+        "col": "a hotel lobby",
+        "ex": "Wait in the lobby.",
+        "exv": "Đợi ở sảnh."
+      }
+    },
+    {
+      "set": 102,
+      "card": 0,
+      "fields": {
+        "w": "sweltering",
+        "ipa": "/ˈsweltəɹɪŋ/",
+        "vi": "nóng ngột ngạt",
+        "col": "a sweltering day",
+        "ex": "Today is sweltering.",
+        "exv": "Hôm nay nóng ngột ngạt."
+      }
+    },
+    {
+      "set": 106,
+      "card": 9,
+      "fields": {
+        "w": "orderly",
+        "ipa": "/ˈɔːdəli/",
+        "vi": "hộ lý",
+        "col": "a hospital orderly",
+        "ex": "The orderly helps patients.",
+        "exv": "Hộ lý giúp đỡ bệnh nhân."
+      }
+    },
+    {
+      "set": 125,
+      "card": 19,
+      "fields": {
+        "w": "upcycle",
+        "ipa": "/ˌʌpˈsaɪkl/",
+        "vi": "tái chế thành đồ có giá trị hơn",
+        "col": "upcycle old clothes",
+        "ex": "Upcycle old clothes into bags.",
+        "exv": "Hãy tái chế quần áo cũ thành túi xách."
+      }
+    },
+    {
+      "set": 128,
+      "card": 7,
+      "fields": {
+        "w": "pay cheque",
+        "ipa": "/ˈpeɪ tʃek/",
+        "vi": "tiền lương",
+        "col": "a monthly pay cheque",
+        "ex": "He gets his pay cheque today.",
+        "exv": "Hôm nay anh ấy nhận lương."
+      }
+    },
+    {
+      "set": 102,
+      "card": 8,
+      "fields": {
+        "w": "sprinkle",
+        "ipa": "/ˈspɹɪŋkəl/",
+        "vi": "mưa lất phất",
+        "col": "a light sprinkle",
+        "ex": "A sprinkle wets the road.",
+        "exv": "Mưa lất phất làm ướt đường."
+      }
+    },
+    {
+      "set": 127,
+      "card": 17,
+      "fields": {
+        "w": "warmup",
+        "ipa": "/ˈwɔːmʌp/",
+        "vi": "khởi động",
+        "col": "a quick warmup",
+        "ex": "Do a warmup first.",
+        "exv": "Khởi động nhanh trước đã."
+      }
+    },
+    {
+      "set": 108,
+      "card": 13,
+      "fields": {
+        "w": "chart",
+        "ipa": "/tʃɑːt/",
+        "vi": "hải đồ",
+        "col": "a sea chart",
+        "ex": "Sailors read a sea chart.",
+        "exv": "Thủy thủ đọc hải đồ."
+      }
+    },
+    {
+      "set": 109,
+      "card": 8,
+      "fields": {
+        "w": "haze",
+        "ipa": "/heɪz/",
+        "vi": "màn sương mỏng",
+        "col": "morning haze",
+        "ex": "Haze covers the field.",
+        "exv": "Sương mỏng phủ cánh đồng."
+      }
+    },
+    {
+      "set": 116,
+      "card": 14,
+      "fields": {
+        "w": "persimmon",
+        "ipa": "/pəˈsɪmən/",
+        "vi": "hồng",
+        "col": "sweet persimmon",
+        "ex": "Persimmon is sweet in autumn.",
+        "exv": "Hồng ngọt vào mùa thu."
+      }
+    },
+    {
+      "set": 122,
+      "card": 8,
+      "fields": {
+        "w": "turmeric",
+        "ipa": "/ˈtɜːməɹɪk/",
+        "vi": "nghệ",
+        "col": "fresh turmeric",
+        "ex": "Add turmeric to the soup.",
+        "exv": "Thêm nghệ tươi vào canh."
+      }
+    },
+    {
+      "set": 106,
+      "card": 4,
+      "fields": {
+        "w": "tremble",
+        "ipa": "/ˈtɹembəl/",
+        "vi": "run rẩy",
+        "col": "tremble with cold",
+        "ex": "He trembles with cold.",
+        "exv": "Anh ấy run rẩy vì lạnh."
+      }
+    },
+    {
+      "set": 112,
+      "card": 16,
+      "fields": {
+        "w": "hushed",
+        "ipa": "/hʌʃt/",
+        "vi": "im phăng phắc",
+        "col": "a hushed room",
+        "ex": "The room is hushed.",
+        "exv": "Căn phòng im phăng phắc."
+      }
+    },
+    {
+      "set": 114,
+      "card": 10,
+      "fields": {
+        "w": "spout",
+        "ipa": "/spaʊt/",
+        "vi": "vòi (ấm)",
+        "col": "a teapot spout",
+        "ex": "Water pours from the spout.",
+        "exv": "Nước chảy ra từ vòi ấm."
+      }
+    },
+    {
+      "set": 108,
+      "card": 16,
+      "fields": {
+        "w": "ramble",
+        "ipa": "/ˈɹæmbəl/",
+        "vi": "đi dạo dài",
+        "col": "ramble in town",
+        "ex": "We ramble in the old town.",
+        "exv": "Chúng ta đi dạo dài trong phố cổ."
+      }
+    },
+    {
+      "set": 111,
+      "card": 19,
+      "fields": {
+        "w": "banquet",
+        "ipa": "/ˈbæŋkwɪt/",
+        "vi": "tiệc lớn",
+        "col": "a big banquet",
+        "ex": "We join a big banquet.",
+        "exv": "Chúng ta dự một bữa tiệc lớn."
+      }
+    }
+  ]
+}

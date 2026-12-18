@@ -1,0 +1,74 @@
+{
+  "format": "hoctieng-mutation-table/1",
+  "file": "mutations/fix-ipa-58.json",
+  "kind": "fixIpa58",
+  "count": 13,
+  "schema": "schemas/mutation-table.json",
+  "entries": [
+    {
+      "w": "full-time",
+      "old": "/ˌfʌl ˈtaɪm/",
+      "nw": "/ˌfʊl ˈtaɪm/"
+    },
+    {
+      "w": "artificial intelligence",
+      "old": "/ˌɑːtɪfɪʃl ɪnˈtelɪdʒəns/",
+      "nw": "/ˌɑːtɪˈfɪʃl ɪnˈtelɪdʒəns/"
+    },
+    {
+      "w": "rush hour",
+      "old": "/ɹʌʃ ˈaʊə/",
+      "nw": "/ˈɹʌʃ ˌaʊə(ɹ)/"
+    },
+    {
+      "w": "smoke alarm",
+      "old": "/sməʊk əˈlɑːm/",
+      "nw": "/ˈsməʊk əˌlɑːm/"
+    },
+    {
+      "w": "peer review",
+      "old": "/pɪə ɹɪˈvjuː/",
+      "nw": "/ˈpɪə ɹɪˌvjuː/"
+    },
+    {
+      "w": "fire extinguisher",
+      "old": "/ˈfaɪəɹ ɪkˌstɪŋɡwɪʃə/",
+      "nw": "/ˈfaɪə(ɹ) ɪkˈstɪŋɡwɪʃə/"
+    },
+    {
+      "w": "first aid",
+      "old": "/fɜːst eɪd/",
+      "nw": "/ˌfɜːst ˈeɪd/"
+    },
+    {
+      "w": "light bulb",
+      "old": "/laɪt bʌlb/",
+      "nw": "/ˈlaɪt bʌlb/"
+    },
+    {
+      "w": "group chat",
+      "old": "/ɡɹuːp tʃæt/",
+      "nw": "/ˈɡɹuːp tʃæt/"
+    },
+    {
+      "w": "on your own",
+      "old": "/ɒn jɔːɹ əʊn/",
+      "nw": "/ɒn jɔː(ɹ) əʊn/"
+    },
+    {
+      "w": "excuse me for a moment",
+      "old": "/ɪkˈskjuːz miː fəɹ ə ˈməʊmənt/",
+      "nw": "/ɪkˈskjuːz miː fə(ɹ) ə ˈməʊmənt/"
+    },
+    {
+      "w": "year-end party",
+      "old": "/jɪəɹ end ˈpɑːti/",
+      "nw": "/jɪə(ɹ) end ˈpɑːti/"
+    },
+    {
+      "w": "MRI scan",
+      "old": "/ˌem ɑːɹ ˈaɪ skæn/",
+      "nw": "/ˌem ɑː(ɹ) ˈaɪ skæn/"
+    }
+  ]
+}

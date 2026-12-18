@@ -1,0 +1,125 @@
+{
+  "format": "hoctieng-mutation-table/1",
+  "file": "mutations/tc-mock-l-pre.json",
+  "kind": "tcMockLPre",
+  "count": 10,
+  "schema": "schemas/mutation-table.json",
+  "questions": [
+    {
+      "script": "When does the store open? At 8 a.m. every day.",
+      "q": "Cửa hàng mở cửa lúc nào?",
+      "o": [
+        "8 giờ sáng mỗi ngày.",
+        "9 giờ sáng mỗi ngày.",
+        "8 giờ tối."
+      ],
+      "a": 0,
+      "why": "Đáp án: At 8 a.m. every day."
+    },
+    {
+      "script": "Who is in charge of the project? Ms. Lan is.",
+      "q": "Ai phụ trách dự án?",
+      "o": [
+        "Cô Lan.",
+        "Anh Nam.",
+        "Giám đốc."
+      ],
+      "a": 0,
+      "why": "Đáp án: Ms. Lan is."
+    },
+    {
+      "script": "Where can I find the printer? Next to the meeting room.",
+      "q": "Máy in ở đâu?",
+      "o": [
+        "Cạnh phòng họp.",
+        "Trong phòng giám đốc.",
+        "Ở tầng 1."
+      ],
+      "a": 0,
+      "why": "Đáp án: Next to the meeting room."
+    },
+    {
+      "script": "Why is the office closed today? Because of a public holiday.",
+      "q": "Vì sao văn phòng đóng cửa hôm nay?",
+      "o": [
+        "Vì ngày lễ.",
+        "Vì mất điện.",
+        "Vì chuyển văn phòng."
+      ],
+      "a": 0,
+      "why": "Đáp án: Because of a public holiday."
+    },
+    {
+      "script": "Man: The client meeting is at 3 p.m. tomorrow. Woman: I will prepare the slides this afternoon. Man: Thank you. Please also print 20 copies of the report.",
+      "q": "Cuộc họp với khách hàng lúc nào?",
+      "o": [
+        "3 giờ chiều ngày mai.",
+        "3 giờ chiều hôm nay.",
+        "10 giờ sáng ngày mai.",
+        "2 giờ chiều ngày mai."
+      ],
+      "a": 0,
+      "why": "Người đàn ông nói: at 3 p.m. tomorrow."
+    },
+    {
+      "script": "Man: The client meeting is at 3 p.m. tomorrow. Woman: I will prepare the slides this afternoon. Man: Thank you. Please also print 20 copies of the report.",
+      "q": "Người phụ nữ sẽ làm gì chiều nay?",
+      "o": [
+        "Chuẩn bị slide.",
+        "Chuẩn bị tài liệu họp.",
+        "Gọi cho khách hàng.",
+        "Chuẩn bị báo cáo."
+      ],
+      "a": 0,
+      "why": "Cô ấy nói: I will prepare the slides this afternoon."
+    },
+    {
+      "script": "Man: The client meeting is at 3 p.m. tomorrow. Woman: I will prepare the slides this afternoon. Man: Thank you. Please also print 20 copies of the report.",
+      "q": "Cần in bao nhiêu bản báo cáo?",
+      "o": [
+        "20 bản.",
+        "30 bản.",
+        "10 bản.",
+        "15 bản."
+      ],
+      "a": 0,
+      "why": "Người đàn ông nói: print 20 copies of the report."
+    },
+    {
+      "script": "Good morning. This is a reminder that the company dinner is on Friday at 7 p.m. at Sunrise Restaurant. Please confirm your attendance by Wednesday. Dress code: smart casual. We look forward to seeing you there.",
+      "q": "Bữa tối công ty diễn ra khi nào, ở đâu?",
+      "o": [
+        "Thứ Sáu 7 giờ tối, nhà hàng Sunrise.",
+        "Thứ Bảy 7 giờ tối, nhà hàng Sunrise.",
+        "Thứ Sáu 6 giờ tối, văn phòng.",
+        "Thứ Năm 7 giờ tối, nhà hàng Sunrise."
+      ],
+      "a": 0,
+      "why": "Thông báo: Friday at 7 p.m. at Sunrise Restaurant."
+    },
+    {
+      "script": "Good morning. This is a reminder that the company dinner is on Friday at 7 p.m. at Sunrise Restaurant. Please confirm your attendance by Wednesday. Dress code: smart casual. We look forward to seeing you there.",
+      "q": "Cần xác nhận tham dự trước khi nào?",
+      "o": [
+        "Trước thứ Tư.",
+        "Trước thứ Sáu.",
+        "Trước thứ Hai.",
+        "Trước thứ Năm."
+      ],
+      "a": 0,
+      "why": "Thông báo: confirm your attendance by Wednesday."
+    },
+    {
+      "script": "Good morning. This is a reminder that the company dinner is on Friday at 7 p.m. at Sunrise Restaurant. Please confirm your attendance by Wednesday. Dress code: smart casual. We look forward to seeing you there.",
+      "q": "Trang phục yêu cầu là gì?",
+      "o": [
+        "Smart casual (lịch sự, thoải mái).",
+        "Vest và cà vạt.",
+        "Đồng phục công ty.",
+        "Trang phục thể thao."
+      ],
+      "a": 0,
+      "why": "Thông báo: Dress code: smart casual."
+    }
+  ]
+}
