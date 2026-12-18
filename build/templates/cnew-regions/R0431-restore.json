@@ -1,0 +1,38 @@
+{
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Different societies have responded differently”. Vì vậy đáp án “differently” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'Different societies have responded differently.' 'What is striking is that there is no global agreement, even though the consequences of a decision in one country could affect the whole human gene pool.' (Các xã hội phản ứng khác nhau — không có thỏa thuận toàn cầu.)\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Residents who live near busy nightlife areas may suffer from noise and disturbed sleep, which can affect their health and work”. Vì vậy đáp án “Noise and disturbed sleep” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'Residents who live near busy nightlife areas may suffer from noise and disturbed sleep, which can affect their health and work.'\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: The remaining responses show a consistent pattern across age groups, which suggests that most respondents took the survey seriously”. Vì vậy đáp án “They show a consistent pattern across age groups, suggesting most respondents took the survey seriously” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'The remaining responses show a consistent pattern across age groups, which suggests that most respondents took the survey seriously.' Hai người cũng đồng ý khảo sát trung thực về hạn chế mới đáng tin, chứ không phải che giấu hạn chế.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

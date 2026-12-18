@@ -1,0 +1,38 @@
+{
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “It is for my daughter. She is ten years old”. Vì vậy đáp án “The customer's daughter” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe khách nói bánh dành cho con gái của mình, bé mười tuổi và rất thích sô-cô-la. Vì vậy đáp án The customer's daughter đúng, không phải con trai.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “B: Yes, the library is open on Sunday, from 8 o'clock to 5 o'clock”. Vì vậy đáp án “5 o'clock” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên nói thư viện mở cửa Chủ nhật từ 8 giờ đến 5 giờ. Vì vậy đáp án “5 o'clock” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Do not go out in heavy rain and strong wind”. Vì vậy đáp án “Go out in heavy rain” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe thông báo dặn học sinh ở nhà, không ra ngoài khi mưa to và gió mạnh. Vì vậy đáp án “Go out in heavy rain” đúng vì đây là việc bị cấm.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

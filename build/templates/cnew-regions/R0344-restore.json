@@ -1,0 +1,26 @@
+{
+ "[0,\"note\"]": {
+  "raw": "N4",
+  "reason": "ident"
+ },
+ "[1,\"note\"]": {
+  "raw": "N4",
+  "reason": "ident"
+ },
+ "[2,\"note\"]": {
+  "raw": "N5",
+  "reason": "ident"
+ },
+ "[3,\"note\"]": {
+  "raw": "N5",
+  "reason": "ident"
+ },
+ "[4,\"note\"]": {
+  "raw": "N6",
+  "reason": "ident"
+ },
+ "[5,\"note\"]": {
+  "raw": "N6",
+  "reason": "ident"
+ }
+}

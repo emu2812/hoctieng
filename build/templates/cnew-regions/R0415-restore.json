@@ -1,0 +1,38 @@
+{
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “B: Some students said the pressure felt a little lower at first, but most of them got used to it within a few days”. Vì vậy đáp án “It felt a little lower” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'Some students said the pressure felt a little lower at first, but most of them got used to it within a few days.'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “In conclusion, artificial intelligence can support recruitment, but it should not make final decisions alone”. Vì vậy đáp án “alone” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'artificial intelligence can support recruitment, but it should not make final decisions alone. Human judgement remains essential...' (AI chỉ hỗ trợ tuyển dụng, không nên tự quyết định cuối cùng.)\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The fee is 2 million dong, but the company will pay half for staff who complete the course”. Vì vậy đáp án “Half of the fee” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'the company will pay half for staff who complete the course.' (Công ty chỉ trả một nửa cho nhân viên hoàn thành khóa học, không phải toàn bộ.)\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

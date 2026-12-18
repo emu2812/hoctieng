@@ -1,0 +1,482 @@
+{
+ "[0,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: My full name is Tran Minh Anh”. Vì vậy đáp án “Anh” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe cô gái nói tên đầy đủ của mình là Tran Minh Anh. Vì vậy đáp án “Anh” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: The twelfth of March, two thousand and eight”. Vì vậy đáp án “March” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe cô gái nói ngày sinh của mình là ngày 12 tháng 3. Vì vậy đáp án “March” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: Number 24, Le Loi Street”. Vì vậy đáp án “Le Loi” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe cô gái nói địa chỉ của mình là số 24 đường Lê Lợi. Vì vậy đáp án “Le Loi” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The membership fee is fifty thousand dong a year”. Vì vậy đáp án “fifty” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên nói phí thành viên là năm mươi nghìn đồng một năm. Vì vậy đáp án “fifty” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: Zero nine one two, three four five, six seven eight”. Vì vậy đáp án “three” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên nói mỗi lần được mượn ba quyển sách. Vì vậy đáp án “three” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “B: On Friday, the fifth of June”. Vì vậy đáp án “June” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe khách nói muốn đến vào thứ Sáu, ngày 5 tháng 6. Vì vậy đáp án “June” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “B: Two adults and one child”. Vì vậy đáp án “child” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe khách nói đoàn có hai người lớn và một trẻ em. Vì vậy đáp án “child” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Can I have a room on the third floor, please?”. Vì vậy đáp án “third” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe khách muốn một phòng ở tầng ba. Vì vậy đáp án “third” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: Yes, room 305 is free”. Vì vậy đáp án “305” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên nói phòng 305 còn trống. Vì vậy đáp án “305” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “I would like to book a room for two nights, please”. Vì vậy đáp án “two” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên dặn khách đến nhận phòng sau hai giờ chiều. Vì vậy đáp án “two” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The museum opened in 1995, and it has three floors”. Vì vậy đáp án “1995” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe hướng dẫn viên nói bảo tàng mở cửa từ năm 1995. Vì vậy đáp án “1995” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The museum opened in 1995, and it has three floors”. Vì vậy đáp án “three” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe hướng dẫn viên nói bảo tàng có ba tầng. Vì vậy đáp án “three” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “On the first floor, there is a large model of the old town”. Vì vậy đáp án “town” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe hướng dẫn viên nói tầng một có mô hình lớn của phố cổ. Vì vậy đáp án “town” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Our tour will take about ninety minutes”. Vì vậy đáp án “ninety” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe hướng dẫn viên nói chuyến tham quan kéo dài khoảng chín mươi phút. Vì vậy đáp án “ninety” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “We will meet again at the main entrance at eleven o'clock”. Vì vậy đáp án “eleven” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe hướng dẫn viên dặn mọi người gặp lại nhau ở cửa chính lúc mười một giờ. Vì vậy đáp án “eleven” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Last year we had forty members, and we met every Friday afternoon”. Vì vậy đáp án “forty” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe chủ nhiệm nói năm ngoái câu lạc bộ có bốn mươi thành viên. Vì vậy đáp án “forty” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “We will meet on Tuesday evenings, from seven to eight thirty”. Vì vậy đáp án “Tuesday” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe chủ nhiệm nói năm nay câu lạc bộ họp vào tối thứ Ba. Vì vậy đáp án “Tuesday” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Our first activity is a speaking contest on the twentieth of October”. Vì vậy đáp án “October” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe chủ nhiệm nói cuộc thi nói diễn ra vào ngày 20 tháng 10. Vì vậy đáp án “October” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “We also need two new volunteers to help with the club website”. Vì vậy đáp án “two” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe chủ nhiệm nói câu lạc bộ cần hai tình nguyện viên mới phụ trách trang web. Vì vậy đáp án “two” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The membership fee this year is one hundred thousand dong”. Vì vậy đáp án “one hundred” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe chủ nhiệm nói phí thành viên năm nay là một trăm nghìn đồng. Vì vậy đáp án “one hundred” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “We asked two hundred students”. Vì vậy đáp án “two hundred” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe người trình bày nói khảo sát hỏi hai trăm học sinh. Vì vậy đáp án “two hundred” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “First, eighty students travel by bus”. Vì vậy đáp án “eighty” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe người trình bày nói tám mươi học sinh đi xe buýt, nhóm đông nhất. Vì vậy đáp án “eighty” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Fifty students travel by bicycle, and forty students walk to school”. Vì vậy đáp án “fifty” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe người trình bày nói năm mươi học sinh đi xe đạp. Vì vậy đáp án “fifty” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Twenty students travel by motorbike, and only ten students travel by car”. Vì vậy đáp án “twenty” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe người trình bày nói hai mươi học sinh đi xe máy. Vì vậy đáp án “twenty” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Twenty students travel by motorbike, and only ten students travel by car”. Vì vậy đáp án “ten” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe người trình bày nói chỉ mười học sinh đi ô tô. Vì vậy đáp án “ten” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “We asked three hundred students about the library”. Vì vậy đáp án “three hundred” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe người trình bày nói khảo sát hỏi ba trăm học sinh về thư viện. Vì vậy đáp án “three hundred” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Two hundred students say it is the best place to study”. Vì vậy đáp án “two hundred” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe người trình bày nói hai trăm học sinh thích phòng đọc yên tĩnh nhất. Vì vậy đáp án “two hundred” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “However, one hundred and fifty students say there are not enough computers”. Vì vậy đáp án “one hundred and fifty” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe người trình bày nói một trăm năm mươi học sinh cho rằng không đủ máy tính. Vì vậy đáp án “one hundred and fifty” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “However, one hundred and fifty students say there are not enough computers”. Vì vậy đáp án “one hundred” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe người trình bày nói một trăm học sinh muốn có thêm sách mới, nhất là sách tiếng Anh. Vì vậy đáp án “one hundred” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Eighty students want the library to open longer in the evening, until nine o'clock”. Vì vậy đáp án “nine” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe người trình bày nói tám mươi học sinh muốn thư viện mở tới chín giờ tối. Vì vậy đáp án “nine” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “First, people put old newspapers and boxes into recycling bins”. Vì vậy đáp án “bins” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói bước đầu là người dân bỏ giấy cũ vào thùng tái chế. Vì vậy đáp án “bins” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Then, a truck collects the paper and takes it to a recycling factory”. Vì vậy đáp án “factory” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói xe tải chở giấy tới nhà máy tái chế. Vì vậy đáp án “factory” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Next, machines mix the clean paper with water to make a soft material called pulp”. Vì vậy đáp án “pulp” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói máy trộn giấy sạch với nước để tạo ra bột giấy gọi là pulp. Vì vậy đáp án “pulp” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “After that, large rollers flatten the pulp into thin sheets”. Vì vậy đáp án “rollers” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói các trục lăn lớn ép bột giấy thành tấm mỏng. Vì vậy đáp án “rollers” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Recycling one tonne of paper can save about seventeen trees”. Vì vậy đáp án “seventeen” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói tái chế một tấn giấy có thể cứu khoảng mười bảy cây. Vì vậy đáp án “seventeen” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “First, a female frog lays eggs in the water”. Vì vậy đáp án “eggs” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói ếch cái đẻ trứng trong nước. Vì vậy đáp án “eggs” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “After a few days, the eggs hatch into tadpoles”. Vì vậy đáp án “tadpoles” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói sau vài ngày trứng nở thành nòng nọc. Vì vậy đáp án “tadpoles” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Tadpoles live in the water and breathe through gills”. Vì vậy đáp án “gills” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói nòng nọc sống trong nước và thở bằng mang. Vì vậy đáp án “gills” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “This stage takes about six weeks”. Vì vậy đáp án “six” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói giai đoạn mọc chân kéo dài khoảng sáu tuần. Vì vậy đáp án “six” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Finally, the adult frogs return to the water to lay eggs, and the cycle starts again”. Vì vậy đáp án “again” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói ếch trưởng thành quay lại nước để đẻ trứng và vòng đời bắt đầu lại. Vì vậy đáp án “again” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trang Quản lý — Web học tiếng</title>
+<!--
+  TRANG QUẢN LÝ — web học tiếng của Linh (Giai đoạn 1).
+  Một file tĩnh duy nhất, không bước build. Form sinh ra từ JSON Schema
+  (xem khối <script id="admin-core">); KHÔNG có đường sửa mã thô
+  (không ô nhập JSON tự do, không eval / Function với dữ liệu người dùng).
+  Chỉ sửa NHÁP (bảng drafts Supabase) rồi gửi kiểm qua Edge Function
+  "admin-ghi" → PR GitHub → 4 cửa kiểm → mới được Đăng.
+  Anon key Supabase dưới đây là khóa publishable, công khai theo thiết kế
+  Supabase; TUYỆT ĐỐI không có khóa service role hay token GitHub trong file này.
+  Hợp đồng chung (W1 đang làm Edge Function + 3 bảng):
+    Edge Function: https://buejrmnxdwzbnoqgvcpi.supabase.co/functions/v1/admin-ghi
+    actions: create-pr | pr-status | publish | restore
+    Bảng thật (W1, schema.sql — FIX6 18/12/2026): drafts(user_id, collection,
+    record_id, patch jsonb, status, updated_at; UNIQUE user_id,collection,
+    record_id), admin_log(user_id, action, detail jsonb),
+    publish_runs(pr_number, branch, status, gates jsonb, detail jsonb).
+    Quyền admin tra bảng admin_users bằng JWT (không dùng app_metadata.role).
+    Repo xem trước: emu2812/hoctieng-preview.
+  Khi W1 chưa triển khai Edge Function xong, bật "Chế độ thử (mock)" ở cuối trang
+  để chạy bằng phản hồi giả — xem ADMIN_TEST_REPORT.md.
+-->
+<style>
+:root{
+  --bg:#fdf8ef; --surface:#fffdf7; --surface2:#f7ecd4; --text:#241d12; --muted:#6b5d45;
+  --border:#e3d5b8; --accent:#b45309; --accent2:#d97706; --ok:#15803d; --bad:#b91c1c;
+  --warn:#a16207; --radius:12px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.5}
+header.top{position:sticky;top:0;z-index:20;background:var(--surface);
+  border-bottom:1px solid var(--border);padding:10px 14px;display:flex;
+  align-items:center;gap:10px;flex-wrap:wrap}
+header.top h1{font-size:18px;margin:0;flex:1;min-width:160px}
+header.top .who{font-size:13px;color:var(--muted);word-break:break-all}
+main{max-width:1060px;margin:0 auto;padding:14px 12px 60px}
+h2{font-size:18px;margin:22px 0 8px}
+h3{font-size:16px;margin:16px 0 6px}
+p.hint{color:var(--muted);font-size:14px;margin:4px 0 10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px;margin:10px 0}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:15px}
+label .req{color:var(--bad)}
+label .opt{color:var(--muted);font-weight:400;font-size:13px}
+input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{
+  width:100%;padding:11px 10px;font-size:16px;border:1px solid var(--border);
+  border-radius:9px;background:#fff;color:var(--text)}
+input:disabled,select:disabled,textarea:disabled{background:#f1ead9;color:var(--muted)}
+textarea{min-height:88px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);outline-offset:1px}
+.field{margin:10px 0}
+.field .hint{font-size:13px;color:var(--muted);margin:3px 0 0}
+.field .err{font-size:13px;color:var(--bad);margin:3px 0 0;display:none}
+.field.invalid input,.field.invalid textarea,.field.invalid select{border-color:var(--bad)}
+.field.invalid .err{display:block}
+.btn{display:inline-block;min-height:46px;padding:11px 18px;font-size:16px;font-weight:600;
+  border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;
+  cursor:pointer;margin:4px 6px 4px 0;text-decoration:none;text-align:center}
+.btn.secondary{background:var(--surface);color:var(--accent);border-color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--border)}
+.btn.danger{background:var(--bad);border-color:var(--bad)}
+.btn:disabled{background:#cbbfa5;border-color:#cbbfa5;color:#fff;cursor:not-allowed}
+.btn.small{min-height:38px;padding:7px 12px;font-size:14px}
+.msg{padding:10px 12px;border-radius:9px;margin:10px 0;font-size:14px;display:none}
+.msg.show{display:block}
+.msg.err{background:#fdecec;color:#7f1d1d;border:1px solid #f3c2c2}
+.msg.ok{background:#e9f7ee;color:#14532d;border:1px solid #bfe6c8}
+.msg.warn{background:#fdf3d7;color:#713f12;border:1px solid #f0dc9a}
+.msg.info{background:#eef4fb;color:#1e3a5f;border:1px solid #c3d9ef}
+/* Tìm kiếm */
+.searchbox{display:flex;gap:8px}
+.searchbox input{flex:1;font-size:17px;padding:13px 12px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+@media(min-width:640px){.filters{grid-template-columns:repeat(4,1fr)}}
+.result{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:8px 0;
+  background:#fff;cursor:pointer}
+.result:hover{border-color:var(--accent2)}
+.result .t{font-weight:700}
+.result .s{font-size:13px;color:var(--muted)}
+.result .tag{display:inline-block;font-size:12px;background:var(--surface2);
+  border-radius:20px;padding:2px 9px;margin-right:6px;color:var(--muted)}
+/* 2 cột live - nháp */
+.cols{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+.col{border:1px solid var(--border);border-radius:var(--radius);padding:12px;background:var(--surface)}
+.col.live{background:#fbf6ea}
+.col h3{margin-top:0}
+.col h3 .pill{font-size:12px;font-weight:600;border-radius:20px;padding:2px 9px;margin-left:6px}
+.pill.live{background:#e7e2d2;color:#57534e}
+.pill.draft{background:#fde9c8;color:#92400e}
+dl.ro{margin:0}
+dl.ro dt{font-weight:700;font-size:13px;color:var(--muted);margin:10px 0 2px}
+dl.ro dd{margin:0;white-space:pre-wrap;word-break:break-word}
+dl.ro dd.changed{background:#fef3c7;border-radius:6px;padding:2px 6px;margin:0 -6px}
+.arr{border:1px solid var(--border);border-radius:10px;padding:10px;margin:10px 0;background:#fff}
+.arr>.arr-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.arr>.arr-head b{font-size:15px}
+fieldset{border:1px solid var(--border);border-radius:10px;padding:10px;margin:10px 0}
+legend{font-weight:700;padding:0 6px}
+/* Cửa kiểm */
+.gates{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:640px){.gates{grid-template-columns:repeat(4,1fr)}}
+.gate{border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
+.gate .st{font-weight:800;font-size:15px}
+.gate.pass{border-color:#86c79a;background:#eefaf1}.gate.pass .st{color:var(--ok)}
+.gate.fail{border-color:#e5a3a3;background:#fdf0f0}.gate.fail .st{color:var(--bad)}
+.gate.pending{border-color:#e8d9ae;background:#fdf8e3}.gate.pending .st{color:var(--warn)}
+.gate.running{border-color:#bcd3ee;background:#eef4fb}.gate.running .st{color:#1d4ed8}
+.gate small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+/* Tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 4px}
+.tabs button{min-height:44px;padding:9px 16px;font-size:15px;font-weight:600;border-radius:10px 10px 0 0;
+  border:1px solid var(--border);border-bottom:none;background:var(--surface2);cursor:pointer;color:var(--text)}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--accent)}
+.tabpanel{border:1px solid var(--border);border-radius:0 var(--radius) var(--radius) var(--radius);
+  padding:12px;background:var(--surface)}
+.item{border-bottom:1px solid var(--border);padding:10px 2px}
+.item:last-child{border-bottom:none}
+.item .t{font-weight:700}
+.item .s{font-size:13px;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+table.log{width:100%;border-collapse:collapse;font-size:14px}
+table.log td,table.log th{border-bottom:1px solid var(--border);padding:7px 4px;text-align:left;vertical-align:top}
+table.log th{color:var(--muted);font-size:13px}
+/* Modal */
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:50;
+  align-items:flex-end;justify-content:center}
+.modal-back.show{display:flex}
+.modal{background:var(--surface);border-radius:14px 14px 0 0;padding:18px;max-width:560px;width:100%;
+  max-height:88vh;overflow:auto}
+@media(min-width:640px){.modal-back{align-items:center}.modal{border-radius:14px}}
+.modal h3{margin-top:0}
+.modal .conseq{background:#fdf3d7;border:1px solid #f0dc9a;border-radius:9px;padding:10px 12px;
+  font-size:14px;margin:10px 0}
+.modal .conseq li{margin:3px 0}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:60;
+  background:#292524;color:#fff;padding:11px 18px;border-radius:10px;font-size:15px;
+  display:none;max-width:92vw;text-align:center}
+#toast.show{display:block}
+footer{margin-top:30px;border-top:1px solid var(--border);padding-top:12px;font-size:13px;color:var(--muted)}
+footer label{display:inline;font-weight:400}
+.hidden{display:none!important}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
+.qr-secret{background:#f1ead9;border:1px dashed var(--border);border-radius:8px;
+  padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Trang Quản lý — Web học tiếng</h1>
+  <span class="who hidden" id="whoBox"></span>
+  <button class="btn ghost small hidden" id="logoutBtn" type="button">Đăng xuất</button>
+</header>
+<main>
+
+<!-- ============ ĐĂNG NHẬP ============ -->
+<section id="loginView" class="card">
+  <h2 style="margin-top:0">Đăng nhập</h2>
+  <p class="hint">Chỉ tài khoản của Linh (quyền quản trị) mới vào được. Đăng nhập gồm email + mật khẩu + mã xác thực 6 số (MFA).</p>
+  <form id="loginForm">
+    <div class="field"><label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" autocomplete="username" required></div>
+    <div class="field"><label for="loginPass">Mật khẩu</label>
+      <input type="password" id="loginPass" autocomplete="current-password" required></div>
+    <button class="btn" id="loginBtn" type="submit">Đăng nhập</button>
+  </form>
+  <div id="loginMsg" class="msg err" role="alert"></div>
+
+  <div id="mfaBox" class="hidden">
+    <h3>Nhập mã xác thực (MFA)</h3>
+    <p class="hint">Mở ứng dụng xác thực trên điện thoại và nhập mã 6 số đang hiện.</p>
+    <div class="field"><label for="mfaCode">Mã 6 số</label>
+      <input type="text" id="mfaCode" inputmode="numeric" autocomplete="one-time-code"
+        maxlength="6" pattern="[0-9]{6}" placeholder="123456"></div>
+    <button class="btn" id="mfaVerifyBtn" type="button">Xác nhận mã</button>
+    <div id="mfaMsg" class="msg err" role="alert"></div>
+  </div>
+
+  <div id="mfaEnrollBox" class="hidden">
+    <h3>Bật xác thực 2 lớp (chỉ làm 1 lần)</h3>
+    <p class="hint">Tài khoản này chưa bật MFA. Quét mã hoặc nhập khóa bí mật dưới đây vào
+      ứng dụng xác thực (Google Authenticator / Microsoft Authenticator), rồi nhập mã 6 số để hoàn tất.
+      Hãy cất mã khôi phục in ra giấy sau khi bật xong.</p>
+    <p>Mã bí mật:</p>
+    <p class="qr-secret" id="mfaSecret"></p>
+    <p class="hint mono" id="mfaUri"></p>
+    <div class="field"><label for="mfaEnrollCode">Mã 6 số từ ứng dụng xác thực</label>
+      <input type="text" id="mfaEnrollCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="123456"></div>
+    <button class="btn" id="mfaEnrollVerifyBtn" type="button">Hoàn tất bật MFA</button>
+    <div id="mfaEnrollMsg" class="msg err" role="alert"></div>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section id="appView" class="hidden">
+
+  <section aria-label="Tìm kiếm">
+    <h2>Tìm nội dung để sửa</h2>
+    <p class="hint">GĐ1 tìm trong: thẻ từ (từ vựng), bài đọc, video. Gõ tên, chủ đề hoặc một chữ trong bài.
+      Chỉ tải file của bộ sưu tập đang tìm — mở trang không tải nội dung.</p>
+    <div class="searchbox">
+      <input type="text" id="q" placeholder="Ví dụ: routine, Urban Farming, en-w1…" aria-label="Tìm kiếm">
+      <button class="btn" id="searchBtn" type="button">Tìm</button>
+    </div>
+    <div class="filters">
+      <div class="field"><label for="fTrack">Track</label>
+        <select id="fTrack">
+          <option value="">Tất cả track</option>
+          <option value="en">IELTS (tiếng Anh)</option>
+          <option value="zh">HSK (tiếng Trung)</option>
+          <option value="tc">TOEIC</option>
+          <option value="tp">TOPIK (tiếng Hàn)</option>
+          <option value="t5">Track 5 (lớp IELTS 0–3)</option>
+        </select></div>
+      <div class="field"><label for="fColl">Bộ sưu tập</label>
+        <select id="fColl">
+          <option value="">Tất cả</option>
+          <option value="vocab">Thẻ từ</option>
+          <option value="reading">Bài đọc</option>
+          <option value="video">Video</option>
+        </select></div>
+      <div class="field"><label for="fLevel">Cấp độ</label>
+        <select id="fLevel"><option value="">Tất cả cấp độ</option></select></div>
+      <div class="field"><label for="fTopic">Chủ đề</label>
+        <select id="fTopic"><option value="">Tất cả chủ đề</option></select></div>
+    </div>
+    <p class="hint" id="searchMeta"></p>
+    <div id="results" aria-live="polite"></div>
+  </section>
+
+  <section id="editor" class="hidden" aria-label="Sửa mục">
+    <h2 id="recTitle">Sửa mục</h2>
+    <p class="hint" id="recMeta"></p>
+    <div class="cols">
+      <div class="col live">
+        <h3>Bản đang live <span class="pill live">CHỈ ĐỌC</span></h3>
+        <div id="liveCol"></div>
+      </div>
+      <div class="col">
+        <h3>Bản nháp <span class="pill draft">SỬA ĐƯỢC</span></h3>
+        <form id="draftForm" novalidate></form>
+        <div id="formMsg" class="msg err" role="alert"></div>
+      </div>
+    </div>
+    <div class="card">
+      <button class="btn" id="saveDraftBtn" type="button">Lưu nháp</button>
+      <button class="btn secondary" id="submitBtn" type="button">Gửi kiểm</button>
+      <button class="btn secondary" id="previewBtn" type="button">Xem như học viên</button>
+      <button class="btn" id="publishBtn" type="button" disabled>Đăng</button>
+      <button class="btn ghost" id="addCardBtn" type="button">+ Thêm thẻ vào bộ này</button>
+      <button class="btn ghost" id="softDeleteBtn" type="button">Ẩn mục này (xóa mềm)</button>
+      <p class="hint">Lưu nháp chỉ lưu vào Supabase, chưa đụng gì tới web live.
+        “Gửi kiểm” tạo PR để máy kiểm 4 cửa. Nút “Đăng” chỉ mở khi cả 4 cửa đều xanh.</p>
+      <div id="actionMsg" class="msg info" role="status"></div>
+    </div>
+    <div class="card" id="gatesCard">
+      <h3 style="margin-top:0">Kiểm trước khi đăng — 4 cửa</h3>
+      <div class="gates">
+        <div class="gate pending" id="gate-schema"><div class="st">Chưa kiểm</div><b>1. Schema</b><small>Đúng cấu trúc, đủ trường bắt buộc</small></div>
+        <div class="gate pending" id="gate-build"><div class="st">Chưa kiểm</div><b>2. Build</b><small>Dựng lại file web, không trùng/mất id</small></div>
+        <div class="gate pending" id="gate-video"><div class="st">Chưa kiểm</div><b>3. Video + link</b><small>Video còn xem được, link không hỏng</small></div>
+        <div class="gate pending" id="gate-suite"><div class="st">Chưa kiểm</div><b>4. Suite</b><small>Bộ kiểm của web: 0 lỗi thật</small></div>
+      </div>
+      <p class="hint" id="gateMsg">Chưa gửi kiểm. Gửi kiểm xong, trạng thái 4 cửa hiện ở đây.</p>
+      <p><a id="prLink" class="hidden" href="#" target="_blank" rel="noopener">Mở Pull Request trên GitHub</a><br>
+         <a id="previewLink" class="hidden" href="#" target="_blank" rel="noopener">Mở bản xem trước (như học viên)</a></p>
+    </div>
+  </section>
+
+  <section aria-label="Lịch sử, thùng rác, nhật ký">
+    <div class="tabs" role="tablist">
+      <button type="button" id="tabHistory" role="tab" aria-selected="true">Lịch sử</button>
+      <button type="button" id="tabTrash" role="tab" aria-selected="false">Thùng rác</button>
+      <button type="button" id="tabLog" role="tab" aria-selected="false">Nhật ký</button>
+    </div>
+    <div class="tabpanel" id="panelHistory" role="tabpanel">
+      <p class="hint">20 bản đăng gần nhất. Bấm “Khôi phục” để đưa bản cũ vào nháp rồi kiểm lại và đăng — không đăng thẳng.</p>
+      <div id="historyList"></div>
+      <button class="btn secondary small" id="historyMoreBtn" type="button">Xem thêm (20 bản cũ hơn)</button>
+    </div>
+    <div class="tabpanel hidden" id="panelTrash" role="tabpanel">
+      <p class="hint">Mục đã ẩn khỏi lộ trình nhưng dữ liệu còn nguyên. Bấm “Khôi phục” là hiện lại, 1 nút.
+        “Xóa hẳn” chỉ có ở đây, chỉ sau 30 ngày kể từ khi ẩn, và phải gõ đúng tên mục để xác nhận.</p>
+      <div id="trashList"></div>
+    </div>
+    <div class="tabpanel hidden" id="panelLog" role="tabpanel">
+      <p class="hint">Ai — khi nào — đổi gì (50 dòng gần nhất).</p>
+      <div id="logList"></div>
+    </div>
+  </section>
+</section>
+
+<footer>
+  <p>Trang Quản lý v1 (Giai đoạn 1) — Git làm kho duy nhất, Supabase làm cửa ra vào,
+    GitHub Actions làm máy kiểm. Mọi lần đăng đều qua Pull Request; quay về bản cũ bằng
+    tab Lịch sử hoặc nút Revert trên PR đã merge.</p>
+  <p><label><input type="checkbox" id="mockToggle"> Chế độ thử (mock Edge Function — chỉ dùng khi Edge Function chưa triển khai; không dùng để đăng thật)</label></p>
+  <p id="footNote"></p>
+</footer>
+</main>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div id="modalInputWrap" class="field hidden">
+      <label id="modalInputLabel" for="modalInput"></label>
+      <input type="text" id="modalInput" autocomplete="off">
+      <p class="hint" id="modalInputHint"></p>
+    </div>
+    <div style="text-align:right;margin-top:14px">
+      <button class="btn ghost" id="modalCancel" type="button">Hủy</button>
+      <button class="btn danger" id="modalOk" type="button">Xác nhận</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="admin-core">
+/* =====================================================================
+   ADMIN CORE — logic thuần, KHÔNG dùng DOM (chạy được trong Node để kiểm thử).
+   Mọi hàm ở đây chỉ nhận dữ liệu vào, trả chuỗi/lỗi ra. Việc đọc/ghi mạng,
+   Supabase, DOM nằm ở khối app phía dưới.
+   ===================================================================== */
+(function (root) {
+'use strict';
+
+/* ---- Cau hinh (hop dong chung GD1) ---- */
+var ADMIN = {
+  SUPABASE_URL: 'https://buejrmnxdwzbnoqgvcpi.supabase.co',
+  /* Khoa publishable (anon) - cong khai theo thiet ke Supabase. */
+  SUPABASE_ANON_KEY: 'sb_publishable_mMeZxThlik7DBoWbZqf8dg_JsW9thWg',
+  EDGE_FUNCTION: 'admin-ghi',
+  LIVE_REPO: 'emu2812/hoctieng',
+  PREVIEW_REPO: 'emu2812/hoctieng-preview',
+  PREVIEW_BASE: 'https://emu2812.github.io/hoctieng-preview/',
+  LIVE_BASE: 'https://emu2812.github.io/hoctieng/',
+  CACHE_VERSION: 'ielts-cache-v305',
+  /* Nguon du lieu live: sau migration, data/*.json nam tren main cua repo live.
+     Thu tu thu khi tai: (1) data/ (khi admin.html o goc repo),
+     (2) ../data/ (khi chay thu cuc bo trong scratch-admin/admin/),
+     (3) raw.githubusercontent main. */
+  DATA_BASES: ['data/', '../data/',
+    'https://raw.githubusercontent.com/emu2812/hoctieng/main/data/'],
+  VIDEO_ID_RE: /^[A-Za-z0-9_-]{11}$/,
+  IPA_RE: /^\/.+\/$/,
+  BAND_RE: /^Band (0|[2-8],[05])\+?$/,
+  TRASH_AFTER_DAYS: 30
+};
+
+/* ---- Manifest bo suu tap GD1 (rut tu schema/layout.json) ----
+   Moi bo: file JSON chua ban ghi, schema tuong ung, ten hien thi.
+   Ghi chú: vocab tach 3 file theo chi so (vocab-a 0-211, vocab-b1 212-353,
+   vocab-b2 354-422); _idx la chi so runtime, form CAM doi. */
+var COLLECTIONS = {
+  vocab: {
+    label: 'Thẻ từ', kind: 'vocab',
+    files: ['content/vocab-a.json', 'content/vocab-b1.json', 'content/vocab-b2.json'],
+    schema: 'vocab-set', recordLabel: function (r) { return (r.topic || 'Bộ từ') + (r.band ? ' · ' + r.band : ''); },
+    searchText: function (r) { return [r.topic, r.theme, r.band].concat((r.cards || []).map(function (c) { return c.w + ' ' + c.vi; })).join(' '); },
+    trackOf: function () { return 'en'; }
+  },
+  reading: {
+    label: 'Bài đọc', kind: 'reading',
+    files: ['content/reading.json'],
+    schema: 'reading-set', recordLabel: function (r) { return r.title || '(không tiêu đề)'; },
+    searchText: function (r) { return [r.topic, r.level, r.title, r.text, r.translation || ''].join(' '); },
+    trackOf: function () { return 'en'; }
+  },
+  video: {
+    label: 'Video', kind: 'video',
+    files: ['globals/globals-video.json'],
+    schema: 'video-registry', recordLabel: function (r) { return r.title || r.key || ''; },
+    searchText: function (r) { return [r.key, r.title, r.channel, r.level, r.note].join(' '); },
+    trackOf: function (r) { return r.track || ''; }
+  }
+};
+
+/* ---- Schema da giai $ref (ban sao thu gon dung cho form) ----
+   Chi chua cac field cua JSON NGUON (pre-mutation). Cac field chi co o
+   trang thai runtime (whyOrig/whyU7) KHONG co trong form — form chi sua
+   du lieu goc. Ban goc day du: schema/schemas/*.json (doi chieu trong test). */
+var SCHEMAS = {
+'vocab-set': {
+  type: 'object', title: 'Bộ từ vựng', additionalProperties: false,
+  required: ['topic', 'theme', 'cards', '_idx'],
+  properties: {
+    _idx:   { type: 'integer', minimum: 0, readOnly: true },
+    topic:  { type: 'string' },
+    theme:  { type: 'string' },
+    band:   { type: 'string', pattern: ADMIN.BAND_RE.source },
+    cards:  { type: 'array', minItems: 1, items: {
+      type: 'object', additionalProperties: false,
+      required: ['w', 'ipa', 'vi', 'col', 'ex', 'exv'],
+      properties: {
+        w:    { type: 'string', minLength: 1 },
+        ipa:  { type: 'string', pattern: ADMIN.IPA_RE.source },
+        vi:   { type: 'string' },
+        col:  { type: 'string' },
+        ex:   { type: 'string' },
+        exv:  { type: 'string' },
+        use:  { type: 'string' },
+        err:  { type: 'string' },
+        vid:  { type: 'string', pattern: ADMIN.VIDEO_ID_RE.source, videoSelect: true },
+        ex2:  { type: 'string' },
+        kind: { type: 'string' },
+        ngrp: { type: 'string' },
+        tip:  { type: 'string' }
+      }
+    } }
+  }
+},
+'reading-set': {
+  type: 'object', title: 'Bài đọc', additionalProperties: false,
+  required: ['topic', 'level', 'title', 'text', 'questions', '_idx'],
+  properties: {
+    _idx:        { type: 'integer', minimum: 0, readOnly: true },
+    topic:       { type: 'string' },
+    level:       { type: 'string', pattern: ADMIN.BAND_RE.source },
+    title:       { type: 'string' },
+    text:        { type: 'string', textarea: true },
+    translation: { type: 'string', textarea: true },
+    phrases:     { type: 'array', minItems: 1, items: {
+      type: 'object', additionalProperties: false, required: ['en', 'vi'],
+      properties: { en: { type: 'string' }, vi: { type: 'string' } }
+    } },
+    questions:   { type: 'array', minItems: 1, items: {
+      type: 'object', additionalProperties: false, required: ['type', 'q', 'why'],
+      anyOf: [{ required: ['a'] }, { required: ['answer'] }],
+      properties: {
+        type:    { type: 'string' },
+        q:       { type: 'string', textarea: true },
+        o:       { type: 'array', minItems: 2, items: { type: 'string' } },
+        options: { type: 'array', minItems: 2, items: { type: 'string' } },
+        a:       { type: 'integer', minimum: 0 },
+        answer:  { type: 'string' },
+        why:     { type: 'string', textarea: true },
+        newType: { type: 'string' }
+      }
+    } }
+  }
+},
+/* Mot muc VIDEO_NEW trong registry video (globals-video.json).
+   Ghi chú: field 'id' o day chinh la ID YouTube 11 ky tu (khong phai 'vid'). */
+'video-registry': {
+  type: 'object', title: 'Video', additionalProperties: false,
+  required: ['key', 'track', 'kind', 'id', 'title', 'channel', 'lang', 'level', 'note', 'verify'],
+  properties: {
+    key:     { type: 'string', readOnly: true },
+    track:   { type: 'string', datalist: ['en', 'zh', 'tc', 'tp'] },
+    kind:    { type: 'string', datalist: ['day', 'tulieu', 'giaitri'] },
+    id:      { type: 'string', pattern: ADMIN.VIDEO_ID_RE.source },
+    title:   { type: 'string' },
+    channel: { type: 'string' },
+    lang:    { type: 'string' },
+    level:   { type: 'string' },
+    note:    { type: 'string', textarea: true },
+    verify:  { type: 'string', minLength: 1 }
+  }
+}
+};
+
+/* ---- Nhan tieng Viet cho tung field (khoa: schemaKey + '.' + duong dan) ---- */
+var VI_LABELS = {
+  'vocab-set._idx': 'Số thứ tự bộ (chỉ đọc)',
+  'vocab-set.topic': 'Chủ đề',
+  'vocab-set.theme': 'Chủ đề (tiếng Anh)',
+  'vocab-set.band': 'Cấp độ (Band)',
+  'vocab-set.cards': 'Danh sách thẻ từ',
+  'vocab-set.cards.w': 'Tu',
+  'vocab-set.cards.ipa': 'Phiên âm IPA',
+  'vocab-set.cards.vi': 'Nghĩa tiếng Việt',
+  'vocab-set.cards.col': 'Cụm từ',
+  'vocab-set.cards.ex': 'Ví dụ (tiếng Anh)',
+  'vocab-set.cards.exv': 'Ví dụ (tiếng Việt)',
+  'vocab-set.cards.use': 'Cách dùng',
+  'vocab-set.cards.err': 'Lỗi thường gặp',
+  'vocab-set.cards.vid': 'Video minh họa',
+  'vocab-set.cards.ex2': 'Ví dụ 2',
+  'vocab-set.cards.kind': 'Loại thẻ',
+  'vocab-set.cards.ngrp': 'Nhóm âm',
+  'vocab-set.cards.tip': 'Mẹo nhớ',
+  'reading-set._idx': 'Số thứ tự bài (chỉ đọc)',
+  'reading-set.topic': 'Chủ đề',
+  'reading-set.level': 'Cấp độ (Band)',
+  'reading-set.title': 'Tiêu đề bài đọc',
+  'reading-set.text': 'Bài đọc (tiếng Anh)',
+  'reading-set.translation': 'Bản dịch tiếng Việt',
+  'reading-set.phrases': 'Cụm từ trong bài',
+  'reading-set.phrases.en': 'Cụm từ (tiếng Anh)',
+  'reading-set.phrases.vi': 'Cụm từ (tiếng Việt)',
+  'reading-set.questions': 'Câu hỏi',
+  'reading-set.questions.type': 'Dạng câu',
+  'reading-set.questions.q': 'Câu hỏi',
+  'reading-set.questions.o': 'Các lựa chọn (cách viết o)',
+  'reading-set.questions.options': 'Các lựa chọn (cách viết options)',
+  'reading-set.questions.a': 'Đáp án đúng (số thứ tự, bắt đầu từ 0)',
+  'reading-set.questions.answer': 'Đáp án (dạng chữ, vd True/False)',
+  'reading-set.questions.why': 'Giải thích',
+  'reading-set.questions.newType': 'Dạng mới',
+  'video-registry.key': 'Mã video',
+  'video-registry.track': 'Track',
+  'video-registry.kind': 'Loại video',
+  'video-registry.id': 'ID YouTube (11 ký tự)',
+  'video-registry.title': 'Tiêu đề video',
+  'video-registry.channel': 'Kenh',
+  'video-registry.lang': 'Ngôn ngữ dạy',
+  'video-registry.level': 'Cấp độ',
+  'video-registry.note': 'Ghi chú',
+  'video-registry.verify': 'Mã kiểm chứng'
+};
+
+/* ---- Helper thuan ---- */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function clone(v) { return JSON.parse(JSON.stringify(v)); }
+function fold(s) {
+  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+function labelFor(schemaKey, path) {
+  /* Bo chi so mang (cards.0.w -> cards.w) truoc khi tra nhan. */
+  var norm = String(path).split('.').filter(function (s) { return !/^[0-9]+$/.test(s); }).join('.');
+  var k = schemaKey + '.' + norm;
+  if (VI_LABELS[k]) return VI_LABELS[k];
+  var last = path.split('.').pop();
+  return last;
+}
+function isRequired(schema, field) {
+  return (schema.required || []).indexOf(field) !== -1;
+}
+/* Liet ke moi duong dan field trong schema (de kiem: form khong co o ngoai schema). */
+function schemaFieldPaths(schema, prefix, out) {
+  out = out || [];
+  if (!schema || schema.type !== 'object' || !schema.properties) return out;
+  Object.keys(schema.properties).forEach(function (f) {
+    var p = prefix ? prefix + '.' + f : f;
+    out.push(p);
+    var sub = schema.properties[f];
+    if (sub.type === 'array' && sub.items) {
+      /* 'N' = cho chi so mang (cards.N.w, questions.N.options.N). */
+      if (sub.items.type === 'object') schemaFieldPaths(sub.items, p + '.N', out);
+      else out.push(p + '.N');
+    } else if (sub.type === 'object') {
+      schemaFieldPaths(sub, p, out);
+    }
+  });
+  return out;
+}
+
+/* ---- Kiem du lieu theo schema (client; may chu kiem lai bang ajv o cua 1) ---- */
+function validateRecord(schemaKey, value) {
+  var schema = SCHEMAS[schemaKey];
+  var errors = [];
+  if (!schema) { errors.push({ path: '', message: 'Không biết loại ' + schemaKey }); return errors; }
+  validateValue(schema, value, '', errors, schemaKey);
+  return errors;
+}
+function validateValue(schema, value, path, errors, schemaKey) {
+  var label = path ? labelFor(schemaKey, path) : 'Mục này';
+  if (schema.type === 'object') {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) {
+      errors.push({ path: path, message: label + ': phải là một đối tượng' }); return;
+    }
+    (schema.required || []).forEach(function (f) {
+      if (value[f] === undefined || value[f] === null || value[f] === '') {
+        errors.push({ path: path ? path + '.' + f : f, message: labelFor(schemaKey, path ? path + '.' + f : f) + ': bắt buộc, không được để trống' });
+      }
+    });
+    Object.keys(value).forEach(function (f) {
+      var sub = (schema.properties || {})[f];
+      if (!sub) {
+        if (schema.additionalProperties === false) {
+          errors.push({ path: path ? path + '.' + f : f, message: 'Trường "' + f + '" không có trong schema — không được thêm' });
+        }
+        return;
+      }
+      validateValue(sub, value[f], path ? path + '.' + f : f, errors, schemaKey);
+    });
+    (schema.anyOf || []).forEach(function () { /* anyOf rieng cho cau hoi: xu ly o duoi */ });
+    if (schema.anyOf && schema.anyOf.length) {
+      var ok = schema.anyOf.some(function (alt) {
+        return (alt.required || []).every(function (f) { return value[f] !== undefined && value[f] !== null && value[f] !== ''; });
+      });
+      if (!ok) {
+        errors.push({ path: path, message: label + ': phải có đáp án — điền số thứ tự (a) hoặc đáp án dạng chữ (answer)' });
+      }
+    }
+    return;
+  }
+  if (schema.type === 'array') {
+    if (!Array.isArray(value)) { errors.push({ path: path, message: label + ': phải là danh sách' }); return; }
+    if (schema.minItems && value.length < schema.minItems) {
+      errors.push({ path: path, message: label + ': cần ít nhất ' + schema.minItems + ' mục' });
+    }
+    value.forEach(function (item, i) {
+      validateValue(schema.items, item, path + '.' + i, errors, schemaKey);
+    });
+    return;
+  }
+  if (schema.type === 'string') {
+    if (typeof value !== 'string') { errors.push({ path: path, message: label + ': phải là chữ' }); return; }
+    if (schema.minLength && value.length < schema.minLength) {
+      errors.push({ path: path, message: label + ': cần ít nhất ' + schema.minLength + ' ký tự' });
+    }
+    if (schema.pattern) {
+      var re = new RegExp(schema.pattern);
+      if (!re.test(value)) {
+        errors.push({ path: path, message: label + ': sai định dạng (cần dùng mẫu ' + schema.pattern + ')' });
+      }
+    }
+    return;
+  }
+  if (schema.type === 'integer') {
+    if (typeof value !== 'number' || Math.floor(value) !== value) {
+      errors.push({ path: path, message: label + ': phải là số nguyên' }); return;
+    }
+    if (schema.minimum !== undefined && value < schema.minimum) {
+      errors.push({ path: path, message: label + ': phải >= ' + schema.minimum });
+    }
+    return;
+  }
+  if (schema.type === 'boolean') {
+    if (typeof value !== 'boolean') errors.push({ path: path, message: label + ': phải là đúng/sai' });
+  }
+}
+
+/* ---- Render form tu schema (tra ve chuoi HTML; khong cham DOM) ----
+   Quy tac: chi render field co trong schema; field 'id'/'_idx' chi doc;
+   field tuy chon vang mat thi khong render, chi hien nut "+ Thêm truong";
+   field 'vid' cua the tu render dang danh sach chon tu registry video. */
+function renderFormHTML(schemaKey, record, opts) {
+  opts = opts || {};
+  var schema = SCHEMAS[schemaKey];
+  if (!schema) return '<p>Không biết loại ' + esc(schemaKey) + '</p>';
+  return renderObjectFields(schemaKey, schema, record || {}, '', opts, 0);
+}
+function renderObjectFields(schemaKey, schema, record, basePath, opts, depth) {
+  var html = '';
+  Object.keys(schema.properties).forEach(function (field) {
+    var sub = schema.properties[field];
+    var path = basePath ? basePath + '.' + field : field;
+    var present = record && Object.prototype.hasOwnProperty.call(record, field);
+    var req = isRequired(schema, field);
+    if (!present && !req) return; /* tuy chon vang mat: khong render, chi hien trong nut them */
+    html += renderField(schemaKey, sub, present ? record[field] : undefined, path, field, req, opts, depth);
+  });
+  /* Nut them field tuy chon chua co */
+  var missing = Object.keys(schema.properties).filter(function (f) {
+    return !isRequired(schema, f) && !(record && Object.prototype.hasOwnProperty.call(record, f));
+  });
+  if (missing.length) {
+    html += '<div class="field"><label>Thêm trường (tùy chọn)</label><div>';
+    missing.forEach(function (f) {
+      html += '<button type="button" class="btn ghost small" data-add-field="' + esc(basePath ? basePath + '.' + f : f) + '">+ ' + esc(labelFor(schemaKey, basePath ? basePath + '.' + f : f)) + '</button> ';
+    });
+    html += '</div><p class="hint">Chỉ thêm được trường có trong schema — không có ô nào ngoài schema.</p></div>';
+  }
+  return html;
+}
+function renderField(schemaKey, sub, value, path, field, req, opts, depth) {
+  var label = labelFor(schemaKey, path);
+  var reqMark = req ? ' <span class="req">*</span>' : ' <span class="opt">(tùy chọn)</span>';
+  /* Chi doc: _idx (chi so runtime) va field nao schema danh dau readOnly
+     (vd key cua video — dinh danh on dinh, doi se dut lien ket).
+     Rieng 'id' cua VIDEO_NEW la ID YouTube, SUA DUOC (doi video = doi id);
+     'id' chi doc chi ap cho id dinh danh ban ghi (roleplay, Giai doan 2). */
+  var ro = sub.readOnly || field === '_idx';
+  var dis = ro ? ' disabled' : '';
+  var roNote = ro ? '<p class="hint">Chỉ đọc — đổi định danh này sẽ làm lệch tiến trình học viên.</p>' : '';
+  var html = '<div class="field" data-field-path="' + esc(path) + '">';
+  html += '<label>' + esc(label) + reqMark + '</label>';
+  if (sub.type === 'string') {
+    if (sub.videoSelect) {
+      html += renderVideoSelect(path, value, opts.videoList || []);
+      html += '<p class="hint">Chọn từ danh sách video có sẵn — không gõ tay ID. ID phải đúng 11 ký tự [A-Za-z0-9_-].</p>';
+    } else if (sub.textarea || (typeof value === 'string' && (value.length > 120 || value.indexOf('\n') !== -1))) {
+      html += '<textarea data-path="' + esc(path) + '"' + dis + '>' + esc(value == null ? '' : value) + '</textarea>';
+    } else if (sub.datalist) {
+      html += '<input type="text" list="dl-' + esc(path.replace(/[^A-Za-z0-9]/g, '-')) + '" data-path="' + esc(path) + '" value="' + esc(value == null ? '' : value) + '"' + dis + '>';
+      html += '<datalist id="dl-' + esc(path.replace(/[^A-Za-z0-9]/g, '-')) + '">';
+      sub.datalist.forEach(function (v) { html += '<option value="' + esc(v) + '">'; });
+      html += '</datalist>';
+    } else {
+      html += '<input type="text" data-path="' + esc(path) + '" value="' + esc(value == null ? '' : value) + '"' + dis +
+        (sub.pattern ? ' pattern="' + esc(sub.pattern) + '"' : '') + '>';
+      if (sub.pattern === ADMIN.VIDEO_ID_RE.source) {
+        html += '<p class="hint">ID video YouTube: đúng 11 ký tự, chỉ gồm chữ cái, số, _ và -.</p>';
+      } else if (sub.pattern === ADMIN.IPA_RE.source) {
+        html += '<p class="hint">Phiên âm phải bắt đầu và kết thúc bằng dấu / — ví dụ /kəˈɹɪkjələm/.</p>';
+      } else if (sub.pattern === ADMIN.BAND_RE.source) {
+        html += '<p class="hint">Ví dụ: Band 6,0 — hoặc Band 7,5+.</p>';
+      }
+    }
+  } else if (sub.type === 'integer') {
+    html += '<input type="number" step="1" data-path="' + esc(path) + '" value="' + esc(value == null ? '' : value) + '"' + dis +
+      (sub.minimum !== undefined ? ' min="' + sub.minimum + '"' : '') + '>';
+  } else if (sub.type === 'boolean') {
+    html += '<label style="font-weight:400"><input type="checkbox" data-path="' + esc(path) + '" data-type="boolean"' + (value ? ' checked' : '') + dis + '> Đúng</label>';
+  } else if (sub.type === 'array') {
+    html += renderArrayField(schemaKey, sub, value || [], path, opts, depth);
+  } else if (sub.type === 'object') {
+    html += '<fieldset><legend>' + esc(label) + '</legend>' +
+      renderObjectFields(schemaKey, sub, value || {}, path, opts, depth + 1) + '</fieldset>';
+  }
+  html += roNote + '<p class="err"></p></div>';
+  return html;
+}
+function renderArrayField(schemaKey, sub, arr, path, opts, depth) {
+  var html = '';
+  var itemSchema = sub.items || {};
+  var isObj = itemSchema.type === 'object';
+  arr.forEach(function (item, i) {
+    var ipath = path + '.' + i;
+    var itemLabel = labelFor(schemaKey, path) + ' ' + (i + 1);
+    if (isObj) {
+      html += '<fieldset class="arr"><legend>' + esc(itemLabel) + '</legend>' +
+        renderObjectFields(schemaKey, itemSchema, item, ipath, opts, depth + 1) +
+        '<button type="button" class="btn ghost small" data-remove-item="' + esc(ipath) + '">Xóa mục này</button></fieldset>';
+    } else {
+      html += '<div class="field"><label>' + esc(itemLabel) + '</label>' +
+        '<input type="text" data-path="' + esc(ipath) + '" value="' + esc(item == null ? '' : item) + '">' +
+        ' <button type="button" class="btn ghost small" data-remove-item="' + esc(ipath) + '">Xóa</button></div>';
+    }
+  });
+  html += '<button type="button" class="btn secondary small" data-add-item="' + esc(path) + '">+ Thêm ' + esc(labelFor(schemaKey, path)) + '</button>';
+  return html;
+}
+function renderVideoSelect(path, value, videoList) {
+  /* Giu lai gia tri hien tai ke ca khi no khong nam trong registry
+     (26 video chu cai cua bo 69 deu ngoai VIDEO_NEW) — khong duoc lam mat
+     video khi luu. Nguoi dung chi chon duoc video trong registry hoac giu
+     nguyen video cu; muon doi sang video ngoai registry thi sua o form Video. */
+  var html = '<select data-path="' + esc(path) + '">';
+  html += '<option value="">— Không có video —</option>';
+  var inList = videoList.some(function (v) { return v.id === value; });
+  if (value && !inList) {
+    html += '<option value="' + esc(value) + '" selected>' + esc(value) + ' — video hiện tại (ngoài danh sách registry)</option>';
+  }
+  videoList.forEach(function (v) {
+    var sel = (v.id === value) ? ' selected' : '';
+    html += '<option value="' + esc(v.id) + '"' + sel + '>' + esc(v.title || v.key) + ' — ' + esc(v.channel || '') + ' (' + esc(v.id) + ')</option>';
+  });
+  html += '</select>';
+  return html;
+}
+
+/* ---- Cot live (chi doc) + danh dau field da doi so voi nhap ---- */
+function changedPaths(live, draft, base, out) {
+  out = out || [];
+  base = base || '';
+  var keys = {};
+  [live, draft].forEach(function (o) { if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { keys[k] = true; }); });
+  Object.keys(keys).forEach(function (k) {
+    var p = base ? base + '.' + k : k;
+    var a = live ? live[k] : undefined;
+    var b = draft ? draft[k] : undefined;
+    if (JSON.stringify(a) !== JSON.stringify(b)) {
+      if (a && b && typeof a === 'object' && typeof b === 'object') changedPaths(a, b, p, out);
+      else out.push(p);
+    }
+  });
+  return out;
+}
+/* ---- Nhap patch-only (FIX6 loi 2): drafts chi luu field da doi ----
+   patch = object phang {duong.dan.cham: gia tri moi}, vd {"cards.0.vi": "..."}.
+   Gia tri null = xoa field do (field tuy chon bi go khoi form). Tinh patch
+   tu live vs nhap bang changedPaths (W2 da danh dau field doi); ap patch
+   len ban live de duoc ban nhap day du. patchToOps doi patch thanh ops cho
+   Edge Function create-pr (duong dan file: records[N]... / VIDEO_NEW[N]...). */
+function buildPatch(live, draft) {
+  var patch = {};
+  var paths = changedPaths(live || {}, draft || {});
+  paths.forEach(function (p) {
+    var v = getPathValue(draft, p.split('.'));
+    patch[p] = (v === undefined ? null : v);
+  });
+  return patch;
+}
+function getPathValue(obj, segs) {
+  var cur = obj;
+  for (var i = 0; i < segs.length; i++) {
+    if (cur == null) return undefined;
+    cur = cur[/^[0-9]+$/.test(segs[i]) ? parseInt(segs[i], 10) : segs[i]];
+  }
+  return cur;
+}
+function unsetPath(obj, segs) {
+  var cur = obj;
+  for (var i = 0; i < segs.length - 1; i++) {
+    if (cur == null) return;
+    cur = cur[/^[0-9]+$/.test(segs[i]) ? parseInt(segs[i], 10) : segs[i]];
+  }
+  if (cur == null) return;
+  var last = segs[segs.length - 1];
+  if (/^[0-9]+$/.test(last) && Array.isArray(cur)) cur.splice(parseInt(last, 10), 1);
+  else delete cur[last];
+}
+function applyPatch(live, patch) {
+  var out = clone(live);
+  Object.keys(patch || {}).forEach(function (p) {
+    var v = patch[p];
+    if (v === null) unsetPath(out, p.split('.'));
+    else setPathValue(out, p.split('.'), clone(v));
+  });
+  return out;
+}
+function setPathValue(obj, segs, val) {
+  var cur = obj;
+  for (var i = 0; i < segs.length - 1; i++) {
+    var seg = segs[i];
+    var nextIsNum = /^[0-9]+$/.test(segs[i + 1]);
+    if (/^[0-9]+$/.test(seg)) {
+      seg = parseInt(seg, 10);
+      if (cur[seg] === undefined) cur[seg] = nextIsNum ? [] : {};
+      cur = cur[seg];
+    } else {
+      if (cur[seg] === undefined) cur[seg] = nextIsNum ? [] : {};
+      cur = cur[seg];
+    }
+  }
+  var last = segs[segs.length - 1];
+  if (/^[0-9]+$/.test(last)) cur[parseInt(last, 10)] = val;
+  else cur[last] = val;
+}
+function patchToOps(patch, fileIdx, isVideo) {
+  var base = isVideo ? 'globals.VIDEO_NEW[' + fileIdx + ']' : 'records[' + fileIdx + ']';
+  var ops = [];
+  Object.keys(patch || {}).forEach(function (p) {
+    var v = patch[p];
+    if (v === null) ops.push({ op: 'unset', path: base + '.' + p });
+    else ops.push({ op: 'set', path: base + '.' + p, value: v });
+  });
+  return ops;
+}
+function renderReadOnlyHTML(schemaKey, record, draft) {
+  var schema = SCHEMAS[schemaKey];
+  if (!schema || !record) return '<p>Chưa có bản live.</p>';
+  var changed = draft ? changedPaths(record, draft) : [];
+  function isChanged(path) { return changed.some(function (p) { return p === path || p.indexOf(path + '.') === 0; }); }
+  var html = '<dl class="ro">';
+  Object.keys(schema.properties).forEach(function (field) {
+    if (record[field] === undefined) return;
+    var path = field;
+    var label = labelFor(schemaKey, path);
+    var val = record[field];
+    var cls = isChanged(path) ? ' class="changed"' : '';
+    html += '<dt>' + esc(label) + (isChanged(path) ? ' (đã đổi ở nháp)' : '') + '</dt><dd' + cls + '>';
+    html += renderValueHTML(schemaKey, schema.properties[field], val, path);
+    html += '</dd>';
+  });
+  return html + '</dl>';
+}
+function renderValueHTML(schemaKey, sub, val, path) {
+  if (val === null || val === undefined) return '<i>(trống)</i>';
+  if (Array.isArray(val)) {
+    if (!val.length) return '<i>(danh sách trống)</i>';
+    if (sub.items && sub.items.type === 'object') {
+      return val.map(function (item, i) {
+        var parts = [];
+        Object.keys(item).forEach(function (f) {
+          parts.push('<b>' + esc(labelFor(schemaKey, path + '.' + f)) + ':</b> ' + esc(String(item[f] == null ? '' : (typeof item[f] === 'object' ? JSON.stringify(item[f]) : item[f]))));
+        });
+        return (i + 1) + '. ' + parts.join(' · ');
+      }).join('<br>');
+    }
+    return val.map(function (x) { return esc(String(x)); }).join('<br>');
+  }
+  if (typeof val === 'object') {
+    return Object.keys(val).map(function (f) {
+      return '<b>' + esc(labelFor(schemaKey, path + '.' + f)) + ':</b> ' + esc(String(val[f]));
+    }).join('<br>');
+  }
+  return esc(String(val));
+}
+
+/* ---- Mock Edge Function (chi dung khi W1 chua trien khai xong) ----
+   Tra ve dung hinh dang hop dong: create-pr tra pr_number + 4 cua o
+   trang thai pending; pr-status lan 1 pending, lan 2 tro di tat ca xanh. */
+var MockEdge = {
+  _statusCalls: 0,
+  _published: false,
+  reset: function () { this._statusCalls = 0; this._published = false; },
+  call: function (action, body) {
+    if (action === 'create-pr') {
+      this._statusCalls = 0;
+      var slugSrc = (body && body.title) || 'test';
+      return { ok: true, mock: true, pr_number: 128,
+        pr_url: 'https://github.com/emu2812/hoctieng/pull/128',
+        preview_url: ADMIN.PREVIEW_BASE,
+        branch: 'admin/mock-' + String(slugSrc).replace(/[^A-Za-z0-9-]/g, '-').slice(0, 40),
+        checks: { schema: 'pending', build: 'pending', video: 'pending', suite: 'pending' },
+        message: 'MOCK: đã tạo PR #128 (giả). 4 cửa đang chạy.' };
+    }
+    if (action === 'pr-status') {
+      this._statusCalls++;
+      var allPass = this._statusCalls >= 2;
+      var st = allPass ? 'pass' : 'running';
+      /* Sau publish (mock): PR da merge, MD5 live khop — de luyen duong
+         merged_cho_deploy cua FIX6 loi 4 ngay ca o che do thu. */
+      if (this._published && allPass) {
+        return { ok: true, mock: true, pr_number: body && body.pr_number,
+          merged: true, state: 'closed',
+          checks: { schema: 'pass', build: 'pass', video: 'pass', suite: 'pass' },
+          md5_live: [
+            { file: 'index.html', khop: true }, { file: 'content.js', khop: true },
+            { file: 'content-new.js', khop: true }, { file: 'sw.js', khop: true }
+          ],
+          message: 'MOCK: PR đã merge, MD5 live khớp 4/4 (giả).' };
+      }
+      return { ok: true, mock: true, pr_number: body && body.pr_number,
+        checks: { schema: st, build: st, video: st, suite: st },
+        details: allPass
+          ? { schema: 'Hợp lệ theo schema', build: 'Build thành công, không trùng/mất id', video: 'Video còn xem được', suite: '0 lỗi thật' }
+          : { schema: 'Đang kiểm…', build: 'Đang kiểm…', video: 'Đang kiểm…', suite: 'Đang kiểm…' },
+        message: allPass ? 'MOCK: 4 cửa đều xanh — được phép Đăng.' : 'MOCK: đang kiểm…' };
+    }
+    if (action === 'publish') {
+      /* Edge that tra merged_cho_deploy cho PR moi (FIX6 loi 4): mock lam
+         y het de luyen duong poll deploy; version giu de test 9.4 qua. */
+      this._published = true;
+      this._statusCalls = 0;
+      return { ok: true, mock: true, version: 'v306', status: 'merged_cho_deploy',
+        message: 'MOCK: đã merge PR (giả), Pages đang deploy (giả) — trang tự kiểm MD5 live.' };
+    }
+    if (action === 'restore') {
+      return { ok: true, mock: true,
+        data: { topic: 'Khôi phục (mock)', theme: 'Restored', band: 'Band 6,0', cards: [], _idx: 0 },
+        message: 'MOCK: đã lấy bản cũ về nháp (giả). Kiểm tra lại rồi mới Đăng.' };
+    }
+    return { ok: false, mock: true, message: 'MOCK: không biết action ' + action };
+  }
+};
+
+/* ---- Xuat cho trinh duyet + Node (module.exports neu co) ---- */
+var AdminCore = {
+  ADMIN: ADMIN, COLLECTIONS: COLLECTIONS, SCHEMAS: SCHEMAS, VI_LABELS: VI_LABELS,
+  esc: esc, clone: clone, fold: fold, labelFor: labelFor,
+  schemaFieldPaths: schemaFieldPaths,
+  validateRecord: validateRecord, renderFormHTML: renderFormHTML,
+  renderReadOnlyHTML: renderReadOnlyHTML, changedPaths: changedPaths,
+  buildPatch: buildPatch, applyPatch: applyPatch, patchToOps: patchToOps,
+  MockEdge: MockEdge
+};
+if (typeof module !== 'undefined' && module.exports) module.exports = AdminCore;
+root.AdminCore = AdminCore;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+/* =====================================================================
+   ADMIN APP — DOM + Supabase + mạng. Dùng AdminCore (khối trên) cho
+   schema/render/kiểm tra. Không sửa dữ liệu live trực tiếp bao giờ.
+   Hợp đồng bảng Supabase THAT (W1, supabase/schema.sql — FIX6 18/12/2026,
+   khong con la gia dinh):
+     drafts: id, user_id, collection, record_id, patch(jsonb),
+             status('draft'|'submitted'|'published'|'trashed'), updated_at;
+             khoa duy nhat (user_id, collection, record_id).
+             Nhap la patch-only: patch = {duong.dan.cham: gia tri moi},
+             null = xoa field. Khong co cot file/data/hidden/hidden_at.
+     publish_runs: id, pr_number, branch, status, gates(jsonb),
+             detail(jsonb), created_at, updated_at.
+     admin_log: id, user_id, action, detail(jsonb), created_at.
+     admin_users: user_id (PK), email, role, created_at — quyen admin tra
+             bang SELECT dong cua minh (policy admin_users_self_read da co).
+   Edge Function admin-ghi: POST {SUPABASE_URL}/functions/v1/admin-ghi
+   với header apikey + Authorization Bearer <access_token>,
+   body {action:'create-pr'|'pr-status'|'publish'|'restore', ...}.
+   create-pr that can: {title, reason, changes:[{file:'data/...', ops:[...]}]}
+   hoac xoa han: {delete_permanent:true, collection, record_id, file, title}.
+   pr-status that tra {gates, merged, md5_live, can_publish, ...}.
+   publish PR moi tra {status:'merged_cho_deploy'} — poll pr-status cho
+   toi khi MD5 xanh (khong cho deployed trong 1 lan goi).
+   ===================================================================== */
+(function () {
+'use strict';
+var C = window.AdminCore;
+var $ = function (id) { return document.getElementById(id); };
+var sb = null;          /* Supabase client */
+var sessionUser = null; /* user da dang nhap + MFA + role admin */
+var mockMode = false;
+var cache = {};         /* file JSON da tai: duong dan -> noi dung */
+var dataBaseWorking = null;
+var videoListCache = null;
+var current = null;     /* {coll, idx, key, file, fileIdx, live, draft, pr} */
+var currentPr = null;   /* {pr_number, pr_url, preview_url, checks} */
+var pollTimer = null, pollCount = 0;
+var historyOffset = 0;
+
+function showMsg(el, text, kind) {
+  if (!el) return;
+  el.textContent = text || '';
+  el.className = 'msg show ' + (kind || 'info');
+  if (!text) el.className = 'msg';
+}
+function toast(text) {
+  var t = $('toast'); t.textContent = text; t.classList.add('show');
+  setTimeout(function () { t.classList.remove('show'); }, 3500);
+}
+function esc(s) { return C.esc(s); }
+
+/* ---------- Supabase client ---------- */
+function initSupabase() {
+  if (!window.supabase || !window.supabase.createClient) return null;
+  try {
+    return window.supabase.createClient(C.ADMIN.SUPABASE_URL, C.ADMIN.SUPABASE_ANON_KEY);
+  } catch (e) { return null; }
+}
+
+/* ---------- Dang nhap + MFA + quyen admin ----------
+   FIX6 loi 1: quyen admin that nam trong bang admin_users (W1), KHONG nam
+   trong app_metadata/user_metadata.role — Linh khong co role do nen cach
+   kiem cu khoa Linh o ngoai. Kiem bang PostgREST voi JWT cua chinh user:
+   GET admin_users?user_id=eq.<uid> — co dong tra ve thi la admin. RLS da
+   cho phep SELECT dung dong cua minh (policy admin_users_self_read trong
+   schema.sql, da kiem co that tren DB) nen khong can them policy. Loi
+   truy van -> tu choi (fail-secure), khong cho vao. */
+async function isAdmin(user) {
+  if (!user || !sb) return false;
+  try {
+    var r = await sb.from('admin_users').select('user_id').eq('user_id', user.id).maybeSingle();
+    if (r.error) return false;
+    return !!(r.data && r.data.user_id);
+  } catch (e) { return false; }
+}
+var mfaFactorId = null, mfaChallengeId = null, enrollFactorId = null;
+async function enterApp() {
+  $('loginView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  $('whoBox').classList.remove('hidden');
+  $('logoutBtn').classList.remove('hidden');
+  $('whoBox').textContent = sessionUser.email + ' · quản trị viên';
+  var note = 'Bạn đang làm việc trên bản ' + C.ADMIN.CACHE_VERSION +
+    ' · Repo: ' + C.ADMIN.LIVE_REPO + ' · Xem trước: ' + C.ADMIN.PREVIEW_REPO;
+  $('footNote').textContent = note;
+  loadHistory(true);
+  /* Mo deep-link ?edit=vocab:12 | reading:3 | video:en-w1 (nut "Sửa cho nay" o ban xem truoc) */
+  var edit = new URLSearchParams(location.search).get('edit');
+  if (edit) {
+    var parts = edit.split(':');
+    if (parts.length === 2) openRecord(parts[0], parts[1]);
+  }
+}
+function denyAccess(msg) {
+  showMsg($('loginMsg'), msg || 'Tài khoản này không có quyền quản trị. Chỉ tài khoản của Linh mới vào được trang này.', 'err');
+}
+async function afterPasswordLogin() {
+  /* Sau mat khau: bat buoc MFA. Kiem tra factor TOTP da xac minh chua. */
+  var lf = await sb.auth.mfa.listFactors();
+  var totp = (lf.data && lf.data.totp) || [];
+  var verified = totp.filter(function (f) { return f.status === 'verified'; });
+  if (verified.length) {
+    mfaFactorId = verified[0].id;
+    var ch = await sb.auth.mfa.challenge({ factorId: mfaFactorId });
+    if (ch.error || !ch.data) { showMsg($('loginMsg'), 'Không tạo được thử thách MFA: ' + (ch.error && ch.error.message), 'err'); return; }
+    mfaChallengeId = ch.data.id;
+    $('loginForm').classList.add('hidden');
+    $('mfaBox').classList.remove('hidden');
+    $('mfaCode').focus();
+  } else {
+    /* Chua co MFA: bat buoc dang ky (enroll) truoc khi vao. */
+    $('loginForm').classList.add('hidden');
+    $('mfaEnrollBox').classList.remove('hidden');
+    var en = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Dien thoai cua Linh' });
+    if (en.error || !en.data || !en.data.totp) {
+      showMsg($('loginMsg'), 'Không bật được MFA: ' + (en.error && en.error.message), 'err'); return;
+    }
+    enrollFactorId = en.data.id;
+    $('mfaSecret').textContent = en.data.totp.secret;
+    $('mfaUri').textContent = en.data.totp.uri;
+  }
+}
+async function checkRoleAndEnter() {
+  var u = await sb.auth.getUser();
+  sessionUser = u.data && u.data.user;
+  if (!sessionUser) { denyAccess('Không lấy được thông tin tài khoản.'); return; }
+  if (!(await isAdmin(sessionUser))) {
+    await sb.auth.signOut();
+    sessionUser = null;
+    denyAccess();
+    return;
+  }
+  enterApp();
+}
+
+$('loginForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  if (!sb) { showMsg($('loginMsg'), 'Chưa tải được thư viện Supabase. Kiểm tra mạng rồi tải lại trang.', 'err'); return; }
+  showMsg($('loginMsg'), '', 'info');
+  var r = await sb.auth.signInWithPassword({
+    email: $('loginEmail').value.trim(), password: $('loginPass').value
+  });
+  if (r.error) { showMsg($('loginMsg'), 'Đăng nhập thất bại: ' + r.error.message, 'err'); return; }
+  afterPasswordLogin();
+});
+$('mfaVerifyBtn').addEventListener('click', async function () {
+  var code = $('mfaCode').value.trim();
+  if (!/^[0-9]{6}$/.test(code)) { showMsg($('mfaMsg'), 'Nhập mã 6 số.', 'err'); return; }
+  var v = await sb.auth.mfa.verify({ factorId: mfaFactorId, challengeId: mfaChallengeId, code: code });
+  if (v.error) { showMsg($('mfaMsg'), 'Mã sai hoặc hết hạn: ' + v.error.message, 'err'); return; }
+  checkRoleAndEnter();
+});
+$('mfaEnrollVerifyBtn').addEventListener('click', async function () {
+  var code = $('mfaEnrollCode').value.trim();
+  if (!/^[0-9]{6}$/.test(code)) { showMsg($('mfaEnrollMsg'), 'Nhập mã 6 số.', 'err'); return; }
+  var v = await sb.auth.mfa.verify({ factorId: enrollFactorId, challengeId: null, code: code });
+  if (v.error) { showMsg($('mfaEnrollMsg'), 'Mã sai: ' + v.error.message + '. Thử lại mã mới trong ứng dụng.', 'err'); return; }
+  showMsg($('mfaEnrollMsg'), 'Đã bật MFA. Hãy cất mã khôi phục in ra giấy.', 'ok');
+  $('mfaEnrollBox').classList.add('hidden');
+  checkRoleAndEnter();
+});
+$('logoutBtn').addEventListener('click', async function () {
+  if (sb) await sb.auth.signOut();
+  location.reload();
+});
+
+/* ---------- Tai du lieu live (chi doc; thu lan luot cac DATA_BASES) ---------- */
+async function fetchJSON(relPath) {
+  if (cache[relPath]) return cache[relPath];
+  var bases = dataBaseWorking ? [dataBaseWorking].concat(C.ADMIN.DATA_BASES) : C.ADMIN.DATA_BASES;
+  var lastErr = null;
+  for (var i = 0; i < bases.length; i++) {
+    try {
+      var r = await fetch(bases[i] + relPath);
+      if (!r.ok) { lastErr = new Error('HTTP ' + r.status); continue; }
+      var j = await r.json();
+      cache[relPath] = j;
+      dataBaseWorking = bases[i];
+      return j;
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error('Khong tai duoc ' + relPath);
+}
+async function loadCollectionRecords(collKey) {
+  var coll = C.COLLECTIONS[collKey];
+  var out = [];
+  for (var i = 0; i < coll.files.length; i++) {
+    var env = await fetchJSON(coll.files[i]);
+    if (collKey === 'video') {
+      var list = (env.globals && env.globals.VIDEO_NEW) || [];
+      list.forEach(function (v) { out.push({ record: v, file: coll.files[i] }); });
+    } else {
+      (env.records || []).forEach(function (r) { out.push({ record: r, file: coll.files[i] }); });
+    }
+  }
+  return out;
+}
+async function loadVideoList() {
+  if (videoListCache) return videoListCache;
+  var env = await fetchJSON('globals/globals-video.json');
+  videoListCache = (env.globals && env.globals.VIDEO_NEW) || [];
+  return videoListCache;
+}
+
+/* ---------- Tim kiem (tai luoi: chi tai file cua bo dang tim) ---------- */
+function levelOptionsFor(records) {
+  var set = {};
+  records.forEach(function (x) {
+    var v = x.record.band || x.record.level || '';
+    if (v) set[v] = true;
+  });
+  return Object.keys(set).sort();
+}
+function topicOptionsFor(records) {
+  var set = {};
+  records.forEach(function (x) {
+    var v = x.record.topic || x.record.theme || '';
+    if (v) set[v] = true;
+  });
+  return Object.keys(set).sort();
+}
+function fillSelect(sel, values, allLabel) {
+  var cur = sel.value;
+  sel.innerHTML = '<option value="">' + esc(allLabel) + '</option>';
+  values.forEach(function (v) {
+    var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o);
+  });
+  sel.value = cur;
+}
+async function runSearch() {
+  var q = C.fold($('q').value.trim());
+  var collKey = $('fColl').value;
+  var track = $('fTrack').value;
+  var level = $('fLevel').value;
+  var topic = $('fTopic').value;
+  var keys = collKey ? [collKey] : ['vocab', 'reading', 'video'];
+  var results = [];
+  var loaded = 0;
+  showMsg($('searchMeta'), 'Đang tìm…', 'info');
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    var recs;
+    try { recs = await loadCollectionRecords(k); }
+    catch (e) { showMsg($('searchMeta'), 'Không tải được bộ ' + C.COLLECTIONS[k].label + ': ' + e.message, 'err'); continue; }
+    loaded += recs.length;
+    if (k === 'vocab' || k === 'reading') {
+      fillSelect($('fLevel'), levelOptionsFor(recs), 'Tất cả cấp độ');
+      fillSelect($('fTopic'), topicOptionsFor(recs), 'Tất cả chủ đề');
+    }
+    recs.forEach(function (x) {
+      var r = x.record;
+      if (track && C.COLLECTIONS[k].trackOf(r) !== track) return;
+      if (level && (r.band || r.level) !== level) return;
+      if (topic && (r.topic || r.theme) !== topic) return;
+      var hay = C.fold(C.COLLECTIONS[k].searchText(r));
+      if (q && hay.indexOf(q) === -1) return;
+      var idVal = (r._idx !== undefined) ? String(r._idx) : (r.key || '');
+      results.push({ coll: k, idx: idVal, file: x.file, record: r });
+    });
+  }
+  results = results.slice(0, 50);
+  var box = $('results');
+  box.innerHTML = '';
+  showMsg($('searchMeta'), 'Tìm thấy ' + results.length + ' mục' +
+    (results.length >= 50 ? ' (chỉ hiện 50 mục đầu — thử hẹp bộ lọc)' : '') +
+    ' · đã tải ' + loaded + ' bản ghi.', 'info');
+  if (!results.length) {
+    box.innerHTML = '<p class="hint">Không có kết quả trong phạm vi GĐ1 (thẻ từ, bài đọc, video).' +
+      (track === 't5' ? ' Track 5 nằm trong bảng globals, form sửa sẽ có ở Giai đoạn 2.' : '') + '</p>';
+    return;
+  }
+  results.forEach(function (res) {
+    var d = document.createElement('div');
+    d.className = 'result'; d.tabIndex = 0;
+    d.setAttribute('role', 'button');
+    var sub = (res.record.topic || res.record.theme || '') +
+      ((res.record.band || res.record.level) ? ' · ' + (res.record.band || res.record.level) : '') +
+      ' · ' + res.file;
+    d.innerHTML = '<span class="tag">' + esc(C.COLLECTIONS[res.coll].label) + '</span>' +
+      '<span class="t">' + esc(C.COLLECTIONS[res.coll].recordLabel(res.record)) + '</span>' +
+      '<div class="s">' + esc(sub) + '</div>';
+    d.addEventListener('click', function () { openRecord(res.coll, res.idx); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Enter') openRecord(res.coll, res.idx); });
+    box.appendChild(d);
+  });
+}
+$('searchBtn').addEventListener('click', runSearch);
+$('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') runSearch(); });
+['fColl', 'fTrack', 'fLevel', 'fTopic'].forEach(function (id) {
+  $(id).addEventListener('change', runSearch);
+});
+
+/* ---------- Mo muc de sua: 2 cot live - nhap ---------- */
+function recordKeyFor(coll, idx) { return coll + ':' + idx; }
+async function openRecord(collKey, idx) {
+  var coll = C.COLLECTIONS[collKey];
+  if (!coll) { toast('Khong biet bo suu tap ' + collKey); return; }
+  var recs;
+  try { recs = await loadCollectionRecords(collKey); }
+  catch (e) { toast('Không tải được dữ liệu: ' + e.message); return; }
+  var found = null;
+  recs.forEach(function (x) {
+    var idVal = (x.record._idx !== undefined) ? String(x.record._idx) : (x.record.key || '');
+    if (idVal === String(idx)) found = x;
+  });
+  if (!found) { toast('Không tìm thấy mục ' + collKey + ':' + idx); return; }
+  var key = recordKeyFor(collKey, idx);
+  var live = C.clone(found.record);
+  var draft = null;
+  if (sb && !mockMode) {
+    try {
+      /* FIX6 loi 2: drafts that chi co cot patch — nap patch roi ap len live. */
+      var dr = await sb.from('drafts').select('patch').eq('collection', collKey).eq('record_id', key).eq('user_id', sessionUser.id).maybeSingle();
+      if (dr.data && dr.data.patch) draft = C.applyPatch(live, dr.data.patch);
+    } catch (e) { /* chua co nhap: dung ban live */ }
+  }
+  /* Vi tri cua ban ghi trong file (de doi patch thanh ops cho create-pr):
+     content: chi so trong records[]; video: chi so trong VIDEO_NEW[]. */
+  var fileIdx = -1;
+  try {
+    var env = await fetchJSON(found.file);
+    if (collKey === 'video') {
+      var vlist = (env.globals && env.globals.VIDEO_NEW) || [];
+      for (var vi = 0; vi < vlist.length; vi++) { if (vlist[vi].key === found.record.key) { fileIdx = vi; break; } }
+    } else {
+      var recs = env.records || [];
+      for (var ri = 0; ri < recs.length; ri++) { if (String(recs[ri]._idx) === String(idx)) { fileIdx = ri; break; } }
+    }
+  } catch (e) { /* khong tinh duoc fileIdx: Gui kiem se bao loi ro */ }
+  current = {
+    coll: collKey, idx: String(idx), key: key, file: found.file, fileIdx: fileIdx,
+    live: live, draft: draft ? C.clone(draft) : C.clone(live), pr: null
+  };
+  currentPr = null;
+  renderEditor();
+  $('editor').classList.remove('hidden');
+  $('editor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function renderEditor() {
+  var coll = C.COLLECTIONS[current.coll];
+  $('recTitle').textContent = 'Sửa ' + coll.label.toLowerCase() + ': ' + coll.recordLabel(current.live);
+  $('recMeta').textContent = 'Bộ: ' + coll.label + ' · File: ' + current.file +
+    ' · Khóa: ' + current.key + ' · _idx' + (current.live._idx !== undefined ? ' = ' + current.live._idx : ' (video: khóa = ' + (current.live.key || '') + ')');
+  $('liveCol').innerHTML = C.renderReadOnlyHTML(coll.schema, current.live, current.draft);
+  renderDraftForm();
+  $('addCardBtn').classList.toggle('hidden', current.coll !== 'vocab');
+  updatePublishButton();
+  setGates(null);
+  $('prLink').classList.add('hidden');
+  $('previewLink').classList.add('hidden');
+  showMsg($('actionMsg'), '', 'info');
+}
+async function renderDraftForm() {
+  var coll = C.COLLECTIONS[current.coll];
+  var videoList = [];
+  if (current.coll === 'vocab') {
+    try { videoList = await loadVideoList(); } catch (e) { videoList = []; }
+  }
+  $('draftForm').innerHTML = C.renderFormHTML(coll.schema, current.draft, { videoList: videoList });
+}
+/* Gom du lieu tu form ve dung cau truc long nhau theo data-path. */
+function collectForm() {
+  var out = {};
+  var inputs = $('draftForm').querySelectorAll('[data-path]');
+  inputs.forEach(function (el) {
+    /* Gom ca input disabled (vd _idx chi doc): gia tri cua no van la
+       mot phan cua ban ghi, bo di se lam validate bao thieu truong bat buoc. */
+    var path = el.getAttribute('data-path').split('.');
+    var val;
+    if (el.type === 'checkbox') val = el.checked;
+    else if (el.type === 'number') val = el.value === '' ? undefined : parseInt(el.value, 10);
+    else val = el.value;
+    setPath(out, path, val);
+  });
+  return pruneEmpty(out, current.coll);
+}
+function setPath(obj, path, val) {
+  var cur = obj;
+  for (var i = 0; i < path.length - 1; i++) {
+    var seg = path[i];
+    var nextIsNum = /^[0-9]+$/.test(path[i + 1]);
+    if (/^[0-9]+$/.test(seg)) {
+      seg = parseInt(seg, 10);
+      if (!Array.isArray(cur)) { /* khong xay ra voi duong dan hop le */ }
+      if (cur[seg] === undefined) cur[seg] = nextIsNum ? [] : {};
+      cur = cur[seg];
+    } else {
+      if (cur[seg] === undefined) cur[seg] = nextIsNum ? [] : {};
+      cur = cur[seg];
+    }
+  }
+  var last = path[path.length - 1];
+  if (/^[0-9]+$/.test(last)) cur[parseInt(last, 10)] = val;
+  else cur[last] = val;
+}
+/* Bo field chuoi tuy chon dang trong (schema quy dinh: vang mat != null);
+   giu lai field bat buoc de bo kiem bao loi dung cho. */
+function pruneEmpty(obj, collKey) {
+  var schema = C.SCHEMAS[C.COLLECTIONS[collKey].schema];
+  function walk(o, s) {
+    if (!o || typeof o !== 'object') return o;
+    if (Array.isArray(o)) {
+      return o.map(function (it) { return walk(it, s && s.items); }).filter(function (it) { return it !== undefined; });
+    }
+    Object.keys(o).forEach(function (k) {
+      var sub = s && s.properties && s.properties[k];
+      var req = s && (s.required || []).indexOf(k) !== -1;
+      if (o[k] === undefined) { delete o[k]; return; }
+      if (typeof o[k] === 'string' && o[k] === '' && !req) { delete o[k]; return; }
+      if (o[k] && typeof o[k] === 'object') o[k] = walk(o[k], sub);
+    });
+    return o;
+  }
+  return walk(C.clone(obj), schema);
+}
+/* Cap nhat current.draft moi khi go (de nut them/xoa khong lam mat chu da go). */
+$('draftForm').addEventListener('input', function () {
+  if (!current) return;
+  current.draft = collectForm();
+  $('liveCol').innerHTML = C.renderReadOnlyHTML(C.COLLECTIONS[current.coll].schema, current.live, current.draft);
+});
+/* Nut them/xoa field va muc trong mang (uy quyen theo schema). */
+$('draftForm').addEventListener('click', function (e) {
+  if (!current) return;
+  var t = e.target;
+  var addField = t.getAttribute && t.getAttribute('data-add-field');
+  var addItem = t.getAttribute && t.getAttribute('data-add-item');
+  var remItem = t.getAttribute && t.getAttribute('data-remove-item');
+  if (!addField && !addItem && !remItem) return;
+  e.preventDefault();
+  current.draft = collectForm();
+  if (addField) {
+    setPath(current.draft, addField.split('.'), defaultForPath(addField));
+  } else if (addItem) {
+    var arr = getPath(current.draft, addItem.split('.'));
+    if (Array.isArray(arr)) arr.push(defaultItemFor(addItem));
+  } else if (remItem) {
+    var segs = remItem.split('.');
+    var idx = parseInt(segs.pop(), 10);
+    var parent = getPath(current.draft, segs);
+    if (Array.isArray(parent)) parent.splice(idx, 1);
+  }
+  renderDraftForm();
+});
+function getPath(obj, segs) {
+  var cur = obj;
+  for (var i = 0; i < segs.length; i++) {
+    if (cur == null) return undefined;
+    cur = cur[/^[0-9]+$/.test(segs[i]) ? parseInt(segs[i], 10) : segs[i]];
+  }
+  return cur;
+}
+function defaultForPath(path) {
+  if (/(^|\.)(cards|questions|phrases|o|options)$/.test(path)) return [];
+  return '';
+}
+function defaultItemFor(path) {
+  if (path === 'cards') return { w: '', ipa: '', vi: '', col: '', ex: '', exv: '' };
+  if (path === 'questions') return { type: 'MC', q: '', o: ['', ''], a: 0, why: '' };
+  if (path === 'phrases') return { en: '', vi: '' };
+  return '';
+}
+
+/* ---------- Lưu nháp (Supabase drafts, patch-only) ---------- */
+function validateCurrentDraft() {
+  var coll = C.COLLECTIONS[current.coll];
+  /* 'hidden' la co ngoai schema (thiet ke §2.4: an mem) — khong dem vao
+     kiem tra form; Edge Function se kiem rieng khi Gui kiem. */
+  var probe = C.clone(current.draft);
+  delete probe.hidden;
+  var errs = C.validateRecord(coll.schema, probe);
+  if (errs.length) {
+    showMsg($('formMsg'), 'Chưa lưu được — sửa các lỗi sau:\n• ' + errs.map(function (e) { return e.message; }).join('\n• '), 'err');
+    return false;
+  }
+  showMsg($('formMsg'), '', 'info');
+  return true;
+}
+$('saveDraftBtn').addEventListener('click', async function () {
+  if (!current) return;
+  /* collectForm chi gom field co trong form — giu lai co hidden (neu co)
+     vi form khong co o nhap nao cho no. */
+  var prevHidden = current.draft ? current.draft.hidden : undefined;
+  current.draft = collectForm();
+  if (prevHidden !== undefined) current.draft.hidden = prevHidden;
+  if (!validateCurrentDraft()) return;
+  if (mockMode) {
+    showMsg($('actionMsg'), 'MOCK: đã lưu nháp (giả) — không ghi Supabase thật.', 'ok');
+    toast('Đã lưu nháp (mock).');
+    return;
+  }
+  if (!sb) { showMsg($('actionMsg'), 'Chưa có kết nối Supabase.', 'err'); return; }
+  /* FIX6 loi 2: upsert theo cot that + khoa duy nhat that. */
+  var row = {
+    user_id: sessionUser.id, collection: current.coll, record_id: current.key,
+    patch: C.buildPatch(current.live, current.draft), status: 'draft',
+    updated_at: new Date().toISOString()
+  };
+  var r = await sb.from('drafts').upsert(row, { onConflict: 'user_id,collection,record_id' });
+  if (r.error) { showMsg($('actionMsg'), 'Lưu nháp thất bại: ' + r.error.message, 'err'); return; }
+  logAction('save-draft', current.key, 'Lưu nháp ' + current.key);
+  showMsg($('actionMsg'), 'Đã lưu nháp lúc ' + new Date().toLocaleString('vi-VN') + '. Tắt máy giữa chừng cũng không mất.', 'ok');
+  toast('Đã lưu nháp.');
+});
+async function logAction(action, recordKey, detail) {
+  if (!sb || mockMode) return;
+  try {
+    /* FIX6 loi 2: admin_log that chi co (user_id, action, detail jsonb). */
+    await sb.from('admin_log').insert({
+      user_id: sessionUser.id, action: action,
+      detail: { record_key: recordKey, note: detail }
+    });
+  } catch (e) { /* nhat ky la phu; W1 co the chi cho ghi phia server */ }
+}
+
+/* ---------- Edge Function admin-ghi ---------- */
+async function callEdge(action, body) {
+  if (mockMode) {
+    await new Promise(function (res) { setTimeout(res, 300); });
+    return C.MockEdge.call(action, body || {});
+  }
+  if (!sb) throw new Error('Chưa có kết nối Supabase.');
+  var sess = await sb.auth.getSession();
+  var token = sess.data && sess.data.session && sess.data.session.access_token;
+  if (!token) throw new Error('Phiên đăng nhập đã hết. Đăng nhập lại.');
+  var r = await fetch(C.ADMIN.SUPABASE_URL + '/functions/v1/' + C.ADMIN.EDGE_FUNCTION, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'apikey': C.ADMIN.SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + token },
+    body: JSON.stringify(Object.assign({ action: action }, body || {}))
+  });
+  if (r.status === 404) throw new Error('Edge Function admin-ghi chưa được triển khai (W1). Bật "Chế độ thử (mock)" ở cuối trang để chạy thử.');
+  var j = await r.json().catch(function () { return {}; });
+  if (!r.ok) throw new Error((j && (j.message || j.error)) || ('Edge Function tra HTTP ' + r.status));
+  return j;
+}
+
+/* ---------- Gui kiem + 4 cua + Dang ---------- */
+function setGates(checks, details) {
+  var defs = [
+    ['schema', '1. Schema'], ['build', '2. Build'],
+    ['video', '3. Video + link'], ['suite', '4. Suite']
+  ];
+  defs.forEach(function (d) {
+    var el = $('gate-' + d[0]);
+    var st = (checks && checks[d[0]]) || 'pending';
+    var label = { pass: 'Xanh', fail: 'Đỏ', pending: 'Chưa kiểm', running: 'Đang kiểm…' }[st] || st;
+    el.className = 'gate ' + (st === 'pass' ? 'pass' : st === 'fail' ? 'fail' : st === 'running' ? 'running' : 'pending');
+    el.querySelector('.st').textContent = label;
+    var small = el.querySelector('small');
+    if (details && details[d[0]]) small.textContent = details[d[0]];
+  });
+  updatePublishButton();
+}
+function updatePublishButton() {
+  var btn = $('publishBtn');
+  if (!currentPr || !currentPr.checks) { btn.disabled = true; return; }
+  var allPass = ['schema', 'build', 'video', 'suite'].every(function (k) { return currentPr.checks[k] === 'pass'; });
+  btn.disabled = !allPass;
+}
+$('submitBtn').addEventListener('click', async function () {
+  if (!current) return;
+  var prevHidden = current.draft ? current.draft.hidden : undefined;
+  current.draft = collectForm();
+  if (prevHidden !== undefined) current.draft.hidden = prevHidden;
+  if (!validateCurrentDraft()) return;
+  showMsg($('actionMsg'), 'Đang gửi kiểm…', 'info');
+  try {
+    /* FIX6 (ngoai 4 loi — hop dong create-pr that cua W1): Edge can
+       {title, reason, changes:[{file, ops}]}; doi patch thanh ops. */
+    var patch = C.buildPatch(current.live, current.draft);
+    var ops = C.patchToOps(patch, current.fileIdx, current.coll === 'video');
+    if (!ops.length) { showMsg($('actionMsg'), 'Không có gì thay đổi so với bản live — sửa gì đó rồi Gửi kiểm lại.', 'err'); return; }
+    if (current.fileIdx < 0) { showMsg($('actionMsg'), 'Không xác định được vị trí bản ghi trong file — tải lại trang rồi thử lại.', 'err'); return; }
+    var label = C.COLLECTIONS[current.coll].recordLabel(current.live);
+    var res = await callEdge('create-pr', {
+      title: 'Sửa ' + C.COLLECTIONS[current.coll].label.toLowerCase() + ' ' + current.key + ' — ' + label,
+      reason: 'Admin: sửa ' + current.key + ' — ' + label,
+      changes: [{ file: 'data/' + current.file, ops: ops }]
+    });
+    /* Edge that tra {pr_number, url} + khong co gates; mock tra pr_url +
+       checks — chuan hoa ve 1 dang de phan duoi dung chung. */
+    currentPr = { pr_number: res.pr_number, pr_url: res.url || res.pr_url || '',
+      preview_url: res.preview_url || C.ADMIN.PREVIEW_BASE,
+      checks: res.gates || res.checks || null };
+    setGates(currentPr.checks);
+    if (currentPr.pr_url) {
+      var a = $('prLink'); a.href = currentPr.pr_url; a.textContent = 'Mo Pull Request #' + (res.pr_number || '') + ' tren GitHub'; a.classList.remove('hidden');
+    }
+    if (currentPr.preview_url) {
+      var p = $('previewLink'); p.href = currentPr.preview_url; p.textContent = 'Mo ban xem truoc (nhu hoc vien)'; p.classList.remove('hidden');
+    }
+    showMsg($('gateMsg'), (res.message || 'Đã gửi kiểm.') + ' Trang sẽ tự cập nhật trạng thái 4 cửa.', 'info');
+    showMsg($('actionMsg'), 'Đã gửi kiểm. Chờ máy chạy 4 cửa (schema, build, video, suite).', 'ok');
+    logAction('submit-check', current.key, 'Gửi kiểm PR #' + (res.pr_number || '?'));
+    startPolling();
+  } catch (e) {
+    showMsg($('actionMsg'), 'Gửi kiểm thất bại: ' + e.message, 'err');
+  }
+});
+function startPolling() {
+  stopPolling();
+  pollCount = 0;
+  pollTimer = setInterval(async function () {
+    pollCount++;
+    if (pollCount > 45 || !currentPr) { stopPolling(); return; }
+    try {
+      var res = await callEdge('pr-status', { pr_number: currentPr.pr_number });
+      /* Edge that tra 'gates'; mock tra 'checks' — chuan hoa ve 1 dang. */
+      currentPr.checks = res.gates || res.checks;
+      setGates(currentPr.checks, res.details);
+      showMsg($('gateMsg'), res.message || '', 'info');
+      if (res.merged) {
+        stopPolling();
+        var md = res.md5_live || [];
+        var mdOk = md.length > 0 && md.every(function (x) { return x.khop; });
+        showMsg($('gateMsg'), mdOk ? 'PR đã merge và live đã khớp MD5 — đăng xong.' : (res.message || 'PR đã merge — kiểm MD5 live trong tab Lịch sử.'), mdOk ? 'ok' : 'info');
+        return;
+      }
+      var allPass = !!currentPr.checks && ['schema', 'build', 'video', 'suite'].every(function (k) { return currentPr.checks[k] === 'pass'; });
+      var anyFail = !!currentPr.checks && ['schema', 'build', 'video', 'suite'].some(function (k) { return currentPr.checks[k] === 'fail'; });
+      if (allPass) {
+        stopPolling();
+        showMsg($('gateMsg'), '4 cửa đều xanh — mở bản xem trước kiểm tra như học viên rồi bấm Đăng.', 'ok');
+      } else if (anyFail) {
+        stopPolling();
+        showMsg($('gateMsg'), 'Có cửa đỏ — nút Đăng đang khóa. Sửa theo đúng chỗ đỏ rồi Gửi kiểm lại.', 'err');
+      }
+    } catch (e) { stopPolling(); showMsg($('gateMsg'), 'Không lấy được trạng thái kiểm: ' + e.message, 'err'); }
+  }, 20000);
+}
+function stopPolling() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+/* ---------- FIX6 loi 4: poll deploy sau khi publish tra merged_cho_deploy ----------
+   Sau W1b, publish PR moi tra {status:'merged_cho_deploy'} (khong cho deploy
+   trong 1 lan goi vi Pages mat 2–3 phut). Hien "Đã merge, đang chờ deploy"
+   roi poll pr-status moi 20 giay (toi da 15 lan ~ 5 phut) cho toi khi MD5
+   xanh hoac loi; giu nguyen xu ly 'deployed' o nut Dang ben duoi. */
+var deployTimer = null, deployCount = 0;
+function pollDeploy(prNumber) {
+  if (deployTimer) { clearInterval(deployTimer); deployTimer = null; }
+  deployCount = 0;
+  deployTimer = setInterval(async function () {
+    deployCount++;
+    if (deployCount > 15) {
+      clearInterval(deployTimer); deployTimer = null;
+      showMsg($('actionMsg'), 'Deploy quá 5 phút chưa xong — mở tab Lịch sử kiểm lại sau, hoặc mở PR trên GitHub xem.', 'warn');
+      return;
+    }
+    try {
+      var res = await callEdge('pr-status', { pr_number: prNumber });
+      if (!res.merged) return; /* chua merge xong tren GitHub: doi tiep */
+      var md = res.md5_live || [];
+      var allOk = md.length > 0 && md.every(function (x) { return x.khop; });
+      clearInterval(deployTimer); deployTimer = null;
+      if (allOk) {
+        showMsg($('actionMsg'), 'Đã đăng xong — live đã khớp MD5 ' + md.length + '/' + md.length + '. Kiểm tra lại trên web live trước khi làm tiếp.', 'ok');
+        toast('Đã đăng xong.');
+      } else {
+        showMsg($('actionMsg'), 'PR đã merge nhưng MD5 live chưa khớp — mở PR trên GitHub xem, hoặc kiểm lại sau ít phút.', 'err');
+      }
+      loadHistory(true);
+    } catch (e) {
+      clearInterval(deployTimer); deployTimer = null;
+      showMsg($('actionMsg'), 'Không kiểm được trạng thái deploy: ' + e.message, 'err');
+    }
+  }, 20000);
+}
+$('previewBtn').addEventListener('click', function () {
+  var url = (currentPr && currentPr.preview_url) || C.ADMIN.PREVIEW_BASE;
+  window.open(url, '_blank', 'noopener');
+});
+$('publishBtn').addEventListener('click', async function () {
+  if (!currentPr || $('publishBtn').disabled) return;
+  var ok = await showConfirm({
+    title: 'Đăng bản này lên web live?',
+    body: 'Bạn sắp đăng PR #' + (currentPr.pr_number || '') + ' (' + current.key + ').',
+    consequences: [
+      'Toàn bộ PR sẽ lên live nguyên khối — học viên sẽ thấy bản mới ngay.',
+      'Cache sẽ tăng lên bản mới (hiện ' + C.ADMIN.CACHE_VERSION + '); máy tự kiểm MD5 live 4/4 sau khi đăng.',
+      'Nếu đăng sai, quay về bằng tab Lịch sử hoặc nút Revert trên PR đã merge.'
+    ],
+    okLabel: 'Đăng ngay'
+  });
+  if (!ok) return;
+  showMsg($('actionMsg'), 'Đang đăng…', 'info');
+  try {
+    var res = await callEdge('publish', { pr_number: currentPr.pr_number });
+    /* FIX6 loi 4: PR moi tra merged_cho_deploy — hien trang thai cho va
+       poll pr-status cho toi khi MD5 xanh (khong bao sai la da xong). */
+    if (res.status === 'merged_cho_deploy') {
+      showMsg($('actionMsg'), 'Đã merge, đang chờ deploy — trang tự kiểm MD5 live, không cần bấm lại.', 'info');
+      logAction('publish', current.key, 'Đăng PR #' + currentPr.pr_number + ' → đã merge, chờ deploy');
+      pollDeploy(currentPr.pr_number);
+      return;
+    }
+    showMsg($('actionMsg'), (res.message || 'Đã đăng.') + ' Kiểm tra lại trên web live trước khi làm tiếp.', 'ok');
+    logAction('publish', current.key, 'Đăng PR #' + currentPr.pr_number + ' → ' + (res.version || res.status || ''));
+    toast('Đã đăng xong.');
+    loadHistory(true);
+  } catch (e) {
+    showMsg($('actionMsg'), 'Đăng thất bại: ' + e.message, 'err');
+  }
+});
+
+/* ---------- Them the / Xoa mem ---------- */
+$('addCardBtn').addEventListener('click', function () {
+  if (!current || current.coll !== 'vocab') return;
+  current.draft = collectForm();
+  if (!Array.isArray(current.draft.cards)) current.draft.cards = [];
+  current.draft.cards.push({ w: '', ipa: '', vi: '', col: '', ex: '', exv: '' });
+  renderDraftForm();
+  toast('Đã thêm 1 thẻ mới ở cuối bộ — điền đủ thông tin rồi Lưu nháp.');
+});
+$('softDeleteBtn').addEventListener('click', async function () {
+  if (!current) return;
+  var label = C.COLLECTIONS[current.coll].recordLabel(current.live);
+  var ok = await showConfirm({
+    title: 'Ẩn mục này khỏi lộ trình?',
+    body: 'Mục: ' + label + ' (' + current.key + ')',
+    consequences: [
+      'Mục sẽ biến khỏi lộ trình, học viên không thấy nữa.',
+      'Dữ liệu KHÔNG mất: mục vào tab Thùng rác, khôi phục được bằng 1 nút.',
+      'Thay đổi chỉ có hiệu lực sau khi Gửi kiểm → 4 cửa xanh → Đăng.'
+    ],
+    okLabel: 'Ẩn mục này'
+  });
+  if (!ok) return;
+  if (mockMode) { showMsg($('actionMsg'), 'MOCK: đã ẩn mục (giả).', 'ok'); toast('Đã ẩn mục (mock).'); loadTrash(); return; }
+  if (!sb) { showMsg($('actionMsg'), 'Chưa có kết nối Supabase.', 'err'); return; }
+  /* FIX6 loi 2: an mem = nhap patch-only {hidden:true} + status='trashed'
+     (khong con cot hidden/file/data trong bang that). Giu co hidden trong
+     current.draft de Gui kiem sau nay doi duoc patch thanh ops. */
+  current.draft = collectForm();
+  current.draft.hidden = true;
+  var patch = C.buildPatch(current.live, current.draft);
+  var row = {
+    user_id: sessionUser.id, collection: current.coll, record_id: current.key,
+    patch: patch, status: 'trashed',
+    updated_at: new Date().toISOString()
+  };
+  var r = await sb.from('drafts').upsert(row, { onConflict: 'user_id,collection,record_id' });
+  if (r.error) { showMsg($('actionMsg'), 'Ẩn mục thất bại: ' + r.error.message, 'err'); return; }
+  logAction('soft-delete', current.key, 'Ẩn mục ' + current.key);
+  showMsg($('actionMsg'), 'Đã ẩn mục. Nhớ bấm Gửi kiểm rồi Đăng để thay đổi lên live.', 'ok');
+  loadTrash();
+});
+
+/* ---------- Tab Lich su / Thung rac / Nhat ky ---------- */
+function selectTab(which) {
+  ['History', 'Trash', 'Log'].forEach(function (t) {
+    $('tab' + t).setAttribute('aria-selected', t === which ? 'true' : 'false');
+    $('panel' + t).classList.toggle('hidden', t !== which);
+  });
+  if (which === 'History') loadHistory(true);
+  if (which === 'Trash') loadTrash();
+  if (which === 'Log') loadLog();
+}
+$('tabHistory').addEventListener('click', function () { selectTab('History'); });
+$('tabTrash').addEventListener('click', function () { selectTab('Trash'); });
+$('tabLog').addEventListener('click', function () { selectTab('Log'); });
+
+async function loadHistory(reset) {
+  if (reset) historyOffset = 0;
+  var box = $('historyList');
+  if (mockMode) {
+    box.innerHTML = '<div class="item"><div class="t">v305 — MOCK (giả)</div><div class="s">18/12/2026 · Thêm Tuần 3 Track 5 (Lesson 1 lớp IELTS 0–3) · PR #127 · Đăng bởi Linh</div>' +
+      '<button type="button" class="btn secondary small" data-mock-restore="1">Khôi phục bản này</button></div>' +
+      '<p class="hint">Chế độ thử: lịch sử thật (bảng publish_runs) sẽ hiện khi W1 làm xong bảng + có dữ liệu.</p>';
+    box.querySelector('[data-mock-restore]').addEventListener('click', async function () {
+      var ok = await showConfirm({ title: 'Khôi phục bản v305?', body: 'Bản cũ sẽ ghi vào nháp — không đăng thẳng.',
+        consequences: ['Bản cũ ghi vào nháp, Linh kiểm tra lại.', 'Sau đó Gửi kiểm → 4 cửa xanh → mới được Đăng.', 'Khôi phục sai vẫn hoàn tác được bằng cách khôi phục bản mới hơn.'], okLabel: 'Khôi phục vào nháp' });
+      if (ok) toast('MOCK: đã ghi bản v305 vào nháp (giả).');
+    });
+    return;
+  }
+  if (!sb) { box.innerHTML = '<p class="hint">Chưa có kết nối Supabase.</p>'; return; }
+  var r = await sb.from('publish_runs').select('*').order('created_at', { ascending: false }).range(historyOffset, historyOffset + 19);
+  if (r.error) { box.innerHTML = '<p class="hint">Không đọc được lịch sử: ' + esc(r.error.message) + '</p>'; return; }
+  if (!r.data || !r.data.length) { if (historyOffset === 0) box.innerHTML = '<p class="hint">Chưa có bản đăng nào.</p>'; return; }
+  if (historyOffset === 0) box.innerHTML = '';
+  r.data.forEach(function (run) {
+    var d = document.createElement('div');
+    d.className = 'item';
+    /* FIX6 (hop dong that): publish_runs khong co cot version/pr_url/note —
+       tieu de + link nam trong detail jsonb. */
+    var runTitle = (run.detail && run.detail.title) || run.version || ('PR #' + run.pr_number);
+    var runPrUrl = run.pr_url || (run.detail && run.detail.pr_url) || '';
+    d.innerHTML = '<div class="t">' + esc(runTitle) + '</div>' +
+      '<div class="s">' + esc(run.created_at || '') + ' · ' + esc(run.status || '') +
+      (runPrUrl ? ' · <a href="' + esc(runPrUrl) + '" target="_blank" rel="noopener">PR</a>' : '') + '</div>';
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn secondary small'; b.textContent = 'Khôi phục bản này';
+    b.addEventListener('click', function () { restoreRun(run); });
+    d.appendChild(b);
+    box.appendChild(d);
+  });
+  historyOffset += r.data.length;
+}
+$('historyMoreBtn').addEventListener('click', function () { loadHistory(false); });
+
+async function restoreRun(run) {
+  var ok = await showConfirm({
+    title: 'Khôi phục bản ' + (run.version || ('PR #' + run.pr_number)) + '?',
+    body: 'Bản cũ sẽ ghi vào nháp — KHÔNG đăng thẳng.',
+    consequences: [
+      'Ban cu ghi vao nhap, Linh kiem tra lai truoc khi dang.',
+      'Sau đó Gửi kiểm → 4 cửa xanh → mới được Đăng.',
+      'Khôi phục sai vẫn hoàn tác được bằng cách khôi phục bản mới hơn.'
+    ],
+    okLabel: 'Khôi phục vào nháp'
+  });
+  if (!ok) return;
+  try {
+    /* FIX7: lay ma commit tu publish_runs.detail — merge_commit_sha (ban da
+       dang) uu tien hon head_sha (ban tao PR); ban dang truoc 18/12/2026
+       chua luu SHA thi gui pr_number de Edge tu tra qua GitHub API
+       (merge_commit_sha neu da merge, khong thi head.sha). */
+    var det = (run.detail && typeof run.detail === 'object') ? run.detail : {};
+    var sha = det.merge_commit_sha || det.head_sha || '';
+    var body = (/^[0-9a-f]{40}$/i.test(sha)) ? { commit: sha } : { pr_number: run.pr_number };
+    var res = await callEdge('restore', body);
+    if (res.data) {
+      /* Edge Function trả {collection, file, data}; nếu chưa có thì nhận
+         dạng từ hình dạng dữ liệu: cards -> vocab, questions -> reading,
+         key+track -> video. */
+      var coll = res.collection;
+      if (!coll) {
+        if (Array.isArray(res.data.cards)) coll = 'vocab';
+        else if (Array.isArray(res.data.questions)) coll = 'reading';
+        else if (res.data.key && res.data.track) coll = 'video';
+        else coll = 'vocab';
+      }
+      var idx = res.data._idx !== undefined ? String(res.data._idx) : (res.data.key || '?');
+      current = { coll: coll, idx: idx, key: recordKeyFor(coll, idx),
+        file: res.file || '(khôi phục)', live: C.clone(res.data), draft: C.clone(res.data), pr: null };
+      renderEditor();
+      $('editor').classList.remove('hidden');
+      toast('Đã ghi bản cũ vào nháp. Kiểm tra rồi Gửi kiểm.');
+    } else {
+      toast(res.message || 'Đã gửi lệnh khôi phục.');
+    }
+    logAction('restore', 'run:' + run.id, 'Khôi phục bản ' + (run.version || run.pr_number));
+  } catch (e) { toast('Khôi phục thất bại: ' + e.message); }
+}
+
+async function loadTrash() {
+  var box = $('trashList');
+  if (mockMode) {
+    box.innerHTML = '<div class="item"><div class="t">Thẻ từ “routine” — MOCK (giả)</div>' +
+      '<div class="s">Ẩn ngày 17/12/2026 · bởi Linh · còn 29 ngày trước khi được xóa hẳn</div>' +
+      '<button type="button" class="btn secondary small">Khôi phục</button></div>' +
+      '<p class="hint">Chế độ thử: thùng rác thật (bảng drafts, status=\'trashed\') sẽ hiện khi W1 làm xong.</p>';
+    return;
+  }
+  if (!sb) { box.innerHTML = '<p class="hint">Chưa có kết nối Supabase.</p>'; return; }
+  box.innerHTML = '<p class="hint">Đang tải thùng rác…</p>';
+  /* (i) Nhap da dua vao thung rac: drafts status='trashed' (FIX6 loi 2 —
+     bang that khong co cot hidden/hidden_at). Ngay an = updated_at. */
+  var r = await sb.from('drafts').select('*').eq('status', 'trashed').order('updated_at', { ascending: false });
+  if (r.error) { box.innerHTML = '<p class="hint">Không đọc được thùng rác: ' + esc(r.error.message) + '</p>'; return; }
+  var items = (r.data || []).map(function (row) { return { kind: 'draft', row: row }; });
+  /* (ii) Ban ghi live da hidden:true trong JSON (doc tu du lieu da tai).
+     FIX7 (quyet dinh da chot): JSON khong luu ngay an nen muc nay CHI co
+     nut Khoi phuc, KHONG co nut Xoa han — ghi chu giai thich cach lay ngay
+     an (khoi phuc roi an lai qua thung rac de co ngay). */
+  var liveHidden = await findLiveHidden();
+  liveHidden.forEach(function (h) { items.push({ kind: 'live', rec: h }); });
+  if (!items.length) { box.innerHTML = '<p class="hint">Thùng rác đang trống.</p>'; return; }
+  box.innerHTML = '';
+  items.forEach(function (it) {
+    if (it.kind === 'draft') renderTrashDraft(box, it.row);
+    else renderTrashLive(box, it.rec);
+  });
+}
+/* Quet cac bo suu tap GĐ1, tra ve ban ghi live co hidden === true. */
+async function findLiveHidden() {
+  var out = [];
+  var keys = Object.keys(C.COLLECTIONS);
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    var recs;
+    try { recs = await loadCollectionRecords(k); }
+    catch (e) { continue; }
+    recs.forEach(function (x) {
+      if (x.record && x.record.hidden === true) {
+        var idx = (x.record._idx !== undefined) ? String(x.record._idx) : (x.record.key || '');
+        out.push({ coll: k, idx: idx, key: recordKeyFor(k, idx), file: x.file, record: x.record });
+      }
+    });
+  }
+  return out;
+}
+function trashLabelFromPatch(patch, recordId) {
+  if (patch) {
+    if (typeof patch.topic === 'string' && patch.topic) return patch.topic;
+    if (typeof patch.title === 'string' && patch.title) return patch.title;
+    if (typeof patch.key === 'string' && patch.key) return patch.key;
+  }
+  return recordId;
+}
+function renderTrashDraft(box, row) {
+  var hiddenAt = row.updated_at ? new Date(row.updated_at) : null;
+  var days = hiddenAt ? Math.floor((Date.now() - hiddenAt.getTime()) / 86400000) : 0;
+  var canPurge = days >= C.ADMIN.TRASH_AFTER_DAYS;
+  var label = trashLabelFromPatch(row.patch, row.record_id);
+  var by = (row.user_id === sessionUser.id) ? sessionUser.email : String(row.user_id || '?');
+  var div = document.createElement('div');
+  div.className = 'item';
+  div.innerHTML = '<div class="t">' + esc(label) + '</div><div class="s">' + esc(row.record_id) +
+    ' · Ẩn ngày ' + esc(hiddenAt ? hiddenAt.toLocaleString('vi-VN') : '?') +
+    ' · bởi ' + esc(by) + ' · ' +
+    (canPurge ? 'đã qua 30 ngày — được xóa hẳn' : 'còn ' + (C.ADMIN.TRASH_AFTER_DAYS - days) + ' ngày nữa mới được xóa hẳn') + '</div>';
+  var rb = document.createElement('button');
+  rb.type = 'button'; rb.className = 'btn secondary small'; rb.textContent = 'Khôi phục';
+  rb.addEventListener('click', async function () {
+    /* Khoi phuc = dua nhap ve status='draft' (patch giu nguyen). */
+    var rr = await sb.from('drafts').update({ status: 'draft', updated_at: new Date().toISOString() }).eq('id', row.id);
+    if (rr.error) { toast('Khôi phục thất bại: ' + rr.error.message); return; }
+    logAction('trash-restore', row.record_id, 'Khôi phục từ thùng rác');
+    toast('Đã khôi phục ' + row.record_id + '. Nhớ Gửi kiểm rồi Đăng để hiện lại trên live.');
+    loadTrash();
+  });
+  div.appendChild(rb);
+  if (canPurge) {
+    var pb = document.createElement('button');
+    pb.type = 'button'; pb.className = 'btn danger small'; pb.textContent = 'Xóa hẳn';
+    pb.addEventListener('click', function () { purgeItem(row, label); });
+    div.appendChild(pb);
+  }
+  box.appendChild(div);
+}
+function renderTrashLive(box, h) {
+  var label = C.COLLECTIONS[h.coll].recordLabel(h.record);
+  var div = document.createElement('div');
+  div.className = 'item';
+  /* FIX7: muc live-hidden CHI co nut Khoi phuc (khong co nut Xoa han vi
+     khong ro ngay an) + ghi chu dung cau da chot. */
+  div.innerHTML = '<div class="t">' + esc(label) + '</div><div class="s">' + esc(h.key) +
+    ' · đã ẩn trên live — Chưa tính được 30 ngày vì không rõ ngày ẩn — muốn xóa hẳn thì khôi phục rồi ẩn lại qua thùng rác để có ngày' + '</div>';
+  var rb = document.createElement('button');
+  rb.type = 'button'; rb.className = 'btn secondary small'; rb.textContent = 'Khôi phục';
+  rb.addEventListener('click', async function () {
+    /* Khoi phuc (ii) = nhap moi dat hidden=false (FIX6 loi 2). */
+    var rr = await sb.from('drafts').upsert({
+      user_id: sessionUser.id, collection: h.coll, record_id: h.key,
+      patch: { hidden: false }, status: 'draft',
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id,collection,record_id' });
+    if (rr.error) { toast('Khôi phục thất bại: ' + rr.error.message); return; }
+    logAction('trash-restore', h.key, 'Khôi phục mục đã ẩn trên live');
+    toast('Đã ghi nháp khôi phục ' + h.key + ' (hidden=false). Mở mục rồi Gửi kiểm → Đăng để hiện lại trên live.');
+    loadTrash();
+  });
+  div.appendChild(rb);
+  box.appendChild(div);
+}
+async function purgeItem(row, label) {
+  var ok1 = await showConfirm({
+    title: 'Xóa hẳn mục này?',
+    body: 'Mục: ' + label + ' (' + row.record_id + ') — đã ẩn hơn 30 ngày.',
+    consequences: [
+      'Xóa hẳn là MẤT VĨNH VIỄN: dữ liệu của mục này biến khỏi JSON và khỏi lộ trình.',
+      'Chỉ còn cách lấy lại bằng cách khôi phục bản cũ từ tab Lịch sử (nếu bản đó còn).',
+      'Thao tác này cũng phải qua Gửi kiểm → 4 cửa xanh → Đăng mới có hiệu lực.'
+    ],
+    okLabel: 'Tôi hiểu — tiếp tục'
+  });
+  if (!ok1) return;
+  var typed = await showConfirm({
+    title: 'Bước 2/2 — gõ đúng tên mục để xác nhận',
+    body: 'Gõ đúng tên mục để xóa hẳn. Không gõ đúng thì không xóa.',
+    inputLabel: 'Gõ đúng tên: ' + label,
+    inputHint: 'Phân biệt chữ hoa/thường.',
+    okLabel: 'Xóa hẳn ngay'
+  });
+  if (typed === null) return;
+  if (typed !== label) { toast('Tên gõ không khớp — không xóa.'); return; }
+  try {
+    /* FIX6 loi 3: drafts khong luu file — tim file chua ban ghi bang cach
+       nap bo suu tap roi doi chieu _idx/key. Server tu kiem 30 ngay
+       (updated_at cua nhap trashed) truoc khi mo PR xoa that. */
+    var file = null;
+    try {
+      var recs = await loadCollectionRecords(row.collection);
+      var loc = String(row.record_id).split(':').slice(1).join(':') || String(row.record_id);
+      for (var i = 0; i < recs.length; i++) {
+        var rv = (recs[i].record._idx !== undefined) ? String(recs[i].record._idx) : (recs[i].record.key || '');
+        if (rv === loc) { file = recs[i].file; break; }
+      }
+    } catch (e) { /* bao loi o duoi */ }
+    if (!file) { toast('Không tìm thấy file chứa mục này — không xóa hẳn được.'); return; }
+    var res = await callEdge('create-pr', {
+      title: 'Xóa hẳn ' + row.record_id + ' (' + label + ')',
+      reason: 'Admin: xóa hẳn ' + row.record_id + ' (' + label + ') — đã ẩn hơn 30 ngày',
+      collection: row.collection, record_id: row.record_id, file: 'data/' + file,
+      delete_permanent: true
+    });
+    logAction('purge', row.record_id, 'Xóa hẳn ' + row.record_id + ' (PR #' + (res.pr_number || '?') + ')');
+    toast('Đã gửi yêu cầu xóa hẳn (PR #' + (res.pr_number || '?') + '). Chờ 4 cửa xanh rồi Đăng.');
+    loadTrash();
+  } catch (e) { toast('Gửi xóa hẳn thất bại: ' + e.message); }
+}
+
+async function loadLog() {
+  var box = $('logList');
+  if (mockMode) {
+    box.innerHTML = '<table class="log"><tr><th>Luc</th><th>Ai</th><th>Viec</th><th>Muc</th></tr>' +
+      '<tr><td>18/12 15:00</td><td>Linh</td><td>Luu nhap</td><td>vocab:0</td></tr>' +
+      '<tr><td>18/12 14:58</td><td>Linh</td><td>Gui kiem</td><td>reading:3</td></tr></table>' +
+      '<p class="hint">Chế độ thử: nhật ký thật (bảng admin_log) sẽ hiện khi W1 làm xong.</p>';
+    return;
+  }
+  if (!sb) { box.innerHTML = '<p class="hint">Chưa có kết nối Supabase.</p>'; return; }
+  var r = await sb.from('admin_log').select('*').order('created_at', { ascending: false }).limit(50);
+  if (r.error) { box.innerHTML = '<p class="hint">Không đọc được nhật ký: ' + esc(r.error.message) + '</p>'; return; }
+  if (!r.data || !r.data.length) { box.innerHTML = '<p class="hint">Chưa có dòng nhật ký nào.</p>'; return; }
+  var html = '<table class="log"><tr><th>Luc</th><th>Ai</th><th>Viec</th><th>Muc</th></tr>';
+  r.data.forEach(function (row) {
+    /* FIX6 (hop dong that): admin_log chi co (user_id, action, detail jsonb);
+       muc + ghi chu nam trong detail. */
+    var det = (row.detail && typeof row.detail === 'object') ? row.detail : {};
+    var who = (row.user_id === sessionUser.id) ? sessionUser.email : String(row.user_id || '').slice(0, 8);
+    html += '<tr><td>' + esc(row.created_at || '') + '</td><td>' + esc(who) +
+      '</td><td>' + esc(row.action || '') + '</td><td>' + esc(det.record_key || '') +
+      (det.note ? '<br><span style="color:var(--muted)">' + esc(det.note) + '</span>' : '') + '</td></tr>';
+  });
+  box.innerHTML = html + '</table>';
+}
+
+/* ---------- Modal xac nhan (moi thao tac xoa/dang/quay lai deu co) ---------- */
+function showConfirm(opts) {
+  return new Promise(function (resolve) {
+    $('modalTitle').textContent = opts.title || 'Xác nhận';
+    var body = '<p>' + esc(opts.body || '') + '</p>';
+    if (opts.consequences && opts.consequences.length) {
+      body += '<div class="conseq"><b>Hậu quả:</b><ul>' +
+        opts.consequences.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>';
+    }
+    $('modalBody').innerHTML = body;
+    var needInput = !!opts.inputLabel;
+    $('modalInputWrap').classList.toggle('hidden', !needInput);
+    if (needInput) {
+      $('modalInputLabel').textContent = opts.inputLabel;
+      $('modalInputHint').textContent = opts.inputHint || '';
+      $('modalInput').value = '';
+    }
+    $('modalOk').textContent = opts.okLabel || 'Xác nhận';
+    $('modalBack').classList.add('show');
+    if (needInput) $('modalInput').focus(); else $('modalOk').focus();
+    function close(val) {
+      $('modalBack').classList.remove('show');
+      $('modalOk').onclick = null;
+      $('modalCancel').onclick = null;
+      resolve(val);
+    }
+    $('modalOk').onclick = function () { close(needInput ? $('modalInput').value : true); };
+    $('modalCancel').onclick = function () { close(needInput ? null : false); };
+    $('modalBack').onclick = function (e) { if (e.target === $('modalBack')) close(needInput ? null : false); };
+  });
+}
+
+/* ---------- Che do thu (mock) ---------- */
+$('mockToggle').addEventListener('change', function () {
+  mockMode = $('mockToggle').checked;
+  try { localStorage.setItem('admin-mock', mockMode ? '1' : '0'); } catch (e) {}
+  C.MockEdge.reset();
+  toast(mockMode ? 'Đã bật chế độ thử (mock) — mọi lệnh ghi/đăng đều là giả.' : 'Đã tắt chế độ thử — dùng Edge Function thật.');
+});
+
+/* ---------- Khoi dong ---------- */
+(function init() {
+  try { mockMode = localStorage.getItem('admin-mock') === '1'; } catch (e) {}
+  $('mockToggle').checked = mockMode;
+  sb = initSupabase();
+  if (!sb) {
+    showMsg($('loginMsg'), 'Chưa tải được thư viện Supabase (cdn.jsdelivr.net). Kiểm tra mạng rồi tải lại trang.', 'err');
+    $('loginBtn').disabled = true;
+    return;
+  }
+  sb.auth.getSession().then(async function (r) {
+    var sess = r.data && r.data.session;
+    if (!sess) return;
+    sessionUser = sess.user;
+    if (!(await isAdmin(sessionUser))) { await sb.auth.signOut(); sessionUser = null; denyAccess(); return; }
+    var aal = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    var lvl = aal.data && aal.data.currentLevel;
+    if (lvl === 'aal2') { enterApp(); return; }
+    /* Da dang nhap nhung chua qua MFA: mo lai buoc MFA. */
+    afterPasswordLogin();
+  });
+})();
+})();
+</script>
+</body>
+</html>

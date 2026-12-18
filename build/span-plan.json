@@ -1,0 +1,883 @@
+{
+ "tplMd5": "9a6369ffc96a42e2e9239d5fc58c088b",
+ "tplLines": 8900,
+ "spans": [
+  {
+   "name": "#1",
+   "action": "remove",
+   "start": 1167,
+   "end": 5411,
+   "startLine": 19,
+   "endLine": 66,
+   "markers": []
+  },
+  {
+   "name": "m02a",
+   "action": "remove",
+   "start": 75495,
+   "end": 75852,
+   "startLine": 1298,
+   "endLine": 1302,
+   "markers": []
+  },
+  {
+   "name": "m02b",
+   "action": "remove",
+   "start": 164794,
+   "end": 165184,
+   "startLine": 2778,
+   "endLine": 2792,
+   "markers": []
+  },
+  {
+   "name": "#20",
+   "action": "remove",
+   "start": 165934,
+   "end": 210426,
+   "startLine": 2802,
+   "endLine": 2812,
+   "markers": []
+  },
+  {
+   "name": "#21",
+   "action": "partial",
+   "start": 210853,
+   "end": 222186,
+   "startLine": 2820,
+   "endLine": 3007,
+   "markers": [
+    "R0436",
+    "R0437",
+    "R0438",
+    "R0439",
+    "R0440",
+    "R0441"
+   ],
+   "keep": {
+    "start": 220553,
+    "end": 220917,
+    "startLine": 2983,
+    "endLine": 2995,
+    "markers": [
+     "R0436",
+     "R0437",
+     "R0438",
+     "R0439",
+     "R0440",
+     "R0441"
+    ]
+   },
+   "removeParts": [
+    {
+     "start": 210853,
+     "end": 220553
+    },
+    {
+     "start": 220917,
+     "end": 222186
+    }
+   ],
+   "removeMarkers": []
+  },
+  {
+   "name": "#22",
+   "action": "partial-pushes",
+   "start": 224110,
+   "end": 243317,
+   "startLine": 3040,
+   "endLine": 3197,
+   "markers": [
+    "R0443",
+    "R0444",
+    "R0445",
+    "R0446",
+    "R0447",
+    "R0448",
+    "R0449",
+    "R0450",
+    "R0451",
+    "R0452",
+    "R0453",
+    "R0454",
+    "R0455",
+    "R0456",
+    "R0457",
+    "R0458",
+    "R0459",
+    "R0460",
+    "R0461",
+    "R0462",
+    "R0463",
+    "R0464",
+    "R0465"
+   ],
+   "keepCalls": [
+    {
+     "start": 241104,
+     "end": 241249,
+     "startLine": 3146,
+     "endLine": 3152,
+     "markers": [
+      "R0443",
+      "R0444",
+      "R0445",
+      "R0446",
+      "R0447"
+     ]
+    },
+    {
+     "start": 241588,
+     "end": 241782,
+     "startLine": 3159,
+     "endLine": 3167,
+     "markers": [
+      "R0448",
+      "R0449",
+      "R0450",
+      "R0451",
+      "R0452",
+      "R0453",
+      "R0454"
+     ]
+    },
+    {
+     "start": 242149,
+     "end": 242368,
+     "startLine": 3174,
+     "endLine": 3183,
+     "markers": [
+      "R0455",
+      "R0456",
+      "R0457",
+      "R0458",
+      "R0459",
+      "R0460",
+      "R0461",
+      "R0462"
+     ]
+    },
+    {
+     "start": 242664,
+     "end": 242761,
+     "startLine": 3189,
+     "endLine": 3193,
+     "markers": [
+      "R0463",
+      "R0464",
+      "R0465"
+     ]
+    }
+   ],
+   "keepMarkers": [
+    "R0443",
+    "R0444",
+    "R0445",
+    "R0446",
+    "R0447",
+    "R0448",
+    "R0449",
+    "R0450",
+    "R0451",
+    "R0452",
+    "R0453",
+    "R0454",
+    "R0455",
+    "R0456",
+    "R0457",
+    "R0458",
+    "R0459",
+    "R0460",
+    "R0461",
+    "R0462",
+    "R0463",
+    "R0464",
+    "R0465"
+   ],
+   "removeParts": [
+    {
+     "start": 224110,
+     "end": 241104
+    },
+    {
+     "start": 241249,
+     "end": 241588
+    },
+    {
+     "start": 241782,
+     "end": 242149
+    },
+    {
+     "start": 242368,
+     "end": 242664
+    },
+    {
+     "start": 242761,
+     "end": 243317
+    }
+   ],
+   "removeMarkers": []
+  },
+  {
+   "name": "#23",
+   "action": "remove",
+   "start": 243670,
+   "end": 244125,
+   "startLine": 3204,
+   "endLine": 3209,
+   "markers": []
+  },
+  {
+   "name": "#24",
+   "action": "remove",
+   "start": 244497,
+   "end": 259511,
+   "startLine": 3215,
+   "endLine": 3225,
+   "markers": []
+  },
+  {
+   "name": "#25",
+   "action": "remove",
+   "start": 259907,
+   "end": 268932,
+   "startLine": 3231,
+   "endLine": 3273,
+   "markers": []
+  },
+  {
+   "name": "#26",
+   "action": "remove",
+   "start": 269339,
+   "end": 273927,
+   "startLine": 3279,
+   "endLine": 3336,
+   "markers": []
+  },
+  {
+   "name": "#27",
+   "action": "remove",
+   "start": 274353,
+   "end": 289454,
+   "startLine": 3343,
+   "endLine": 3409,
+   "markers": []
+  },
+  {
+   "name": "#28",
+   "action": "remove",
+   "start": 289781,
+   "end": 290450,
+   "startLine": 3414,
+   "endLine": 3434,
+   "markers": []
+  },
+  {
+   "name": "m02c",
+   "action": "remove",
+   "start": 290914,
+   "end": 291304,
+   "startLine": 3441,
+   "endLine": 3455,
+   "markers": []
+  },
+  {
+   "name": "#30",
+   "action": "replace",
+   "start": 356618,
+   "end": 358401,
+   "startLine": 4337,
+   "endLine": 4375,
+   "markers": []
+  },
+  {
+   "name": "#31",
+   "action": "remove",
+   "start": 358616,
+   "end": 359129,
+   "startLine": 4380,
+   "endLine": 4390,
+   "markers": []
+  },
+  {
+   "name": "#32",
+   "action": "remove",
+   "start": 359620,
+   "end": 360560,
+   "startLine": 4398,
+   "endLine": 4417,
+   "markers": []
+  },
+  {
+   "name": "#33",
+   "action": "remove",
+   "start": 371040,
+   "end": 372069,
+   "startLine": 4572,
+   "endLine": 4594,
+   "markers": []
+  },
+  {
+   "name": "#34",
+   "action": "remove",
+   "start": 402341,
+   "end": 404033,
+   "startLine": 4812,
+   "endLine": 4834,
+   "markers": []
+  },
+  {
+   "name": "#35",
+   "action": "remove",
+   "start": 404376,
+   "end": 405733,
+   "startLine": 4841,
+   "endLine": 4859,
+   "markers": []
+  },
+  {
+   "name": "#36",
+   "action": "remove",
+   "start": 412002,
+   "end": 417208,
+   "startLine": 4977,
+   "endLine": 5088,
+   "markers": []
+  },
+  {
+   "name": "#37",
+   "action": "remove",
+   "start": 420030,
+   "end": 530517,
+   "startLine": 5123,
+   "endLine": 5128,
+   "markers": []
+  },
+  {
+   "name": "#38",
+   "action": "remove",
+   "start": 531067,
+   "end": 555689,
+   "startLine": 5136,
+   "endLine": 5141,
+   "markers": []
+  },
+  {
+   "name": "#39",
+   "action": "remove",
+   "start": 558061,
+   "end": 569852,
+   "startLine": 5177,
+   "endLine": 5266,
+   "markers": []
+  },
+  {
+   "name": "#40",
+   "action": "remove",
+   "start": 569918,
+   "end": 583256,
+   "startLine": 5268,
+   "endLine": 5366,
+   "markers": []
+  },
+  {
+   "name": "#41",
+   "action": "remove",
+   "start": 583326,
+   "end": 596519,
+   "startLine": 5368,
+   "endLine": 5446,
+   "markers": []
+  },
+  {
+   "name": "#42",
+   "action": "remove",
+   "start": 596587,
+   "end": 605798,
+   "startLine": 5448,
+   "endLine": 5526,
+   "markers": []
+  },
+  {
+   "name": "#43",
+   "action": "remove",
+   "start": 605897,
+   "end": 620050,
+   "startLine": 5528,
+   "endLine": 5628,
+   "markers": []
+  },
+  {
+   "name": "#44",
+   "action": "remove",
+   "start": 620136,
+   "end": 633626,
+   "startLine": 5630,
+   "endLine": 5722,
+   "markers": []
+  },
+  {
+   "name": "#45",
+   "action": "remove",
+   "start": 633681,
+   "end": 646687,
+   "startLine": 5724,
+   "endLine": 5802,
+   "markers": []
+  },
+  {
+   "name": "#46",
+   "action": "remove",
+   "start": 646748,
+   "end": 659082,
+   "startLine": 5804,
+   "endLine": 5893,
+   "markers": []
+  },
+  {
+   "name": "#47",
+   "action": "remove",
+   "start": 659155,
+   "end": 674660,
+   "startLine": 5895,
+   "endLine": 5995,
+   "markers": []
+  },
+  {
+   "name": "#48",
+   "action": "remove",
+   "start": 674746,
+   "end": 685695,
+   "startLine": 5997,
+   "endLine": 6081,
+   "markers": []
+  },
+  {
+   "name": "#49",
+   "action": "remove",
+   "start": 685755,
+   "end": 700317,
+   "startLine": 6083,
+   "endLine": 6161,
+   "markers": []
+  },
+  {
+   "name": "#50",
+   "action": "remove",
+   "start": 700383,
+   "end": 710480,
+   "startLine": 6163,
+   "endLine": 6241,
+   "markers": []
+  },
+  {
+   "name": "#51",
+   "action": "remove",
+   "start": 710567,
+   "end": 727010,
+   "startLine": 6243,
+   "endLine": 6349,
+   "markers": []
+  },
+  {
+   "name": "#52",
+   "action": "remove",
+   "start": 727095,
+   "end": 740312,
+   "startLine": 6351,
+   "endLine": 6449,
+   "markers": []
+  },
+  {
+   "name": "#53",
+   "action": "remove",
+   "start": 740372,
+   "end": 753715,
+   "startLine": 6451,
+   "endLine": 6529,
+   "markers": []
+  },
+  {
+   "name": "#54",
+   "action": "remove",
+   "start": 753781,
+   "end": 763372,
+   "startLine": 6531,
+   "endLine": 6609,
+   "markers": []
+  },
+  {
+   "name": "#55",
+   "action": "remove",
+   "start": 763373,
+   "end": 910666,
+   "startLine": 6610,
+   "endLine": 7614,
+   "markers": []
+  },
+  {
+   "name": "#57",
+   "action": "remove",
+   "start": 912072,
+   "end": 917694,
+   "startLine": 7634,
+   "endLine": 7747,
+   "markers": []
+  },
+  {
+   "name": "#58",
+   "action": "remove",
+   "start": 917971,
+   "end": 919319,
+   "startLine": 7753,
+   "endLine": 7777,
+   "markers": []
+  },
+  {
+   "name": "#66",
+   "action": "replace",
+   "start": 941360,
+   "end": 970551,
+   "startLine": 8267,
+   "endLine": 8697,
+   "markers": []
+  },
+  {
+   "name": "#67",
+   "action": "remove",
+   "start": 973470,
+   "end": 974638,
+   "startLine": 8774,
+   "endLine": 8774,
+   "markers": []
+  },
+  {
+   "name": "#68",
+   "action": "remove",
+   "start": 977246,
+   "end": 977745,
+   "startLine": 8820,
+   "endLine": 8834,
+   "markers": []
+  },
+  {
+   "name": "#69",
+   "action": "remove",
+   "start": 977889,
+   "end": 979903,
+   "startLine": 8838,
+   "endLine": 8847,
+   "markers": []
+  },
+  {
+   "name": "#70",
+   "action": "replace",
+   "start": 980577,
+   "end": 981452,
+   "startLine": 8858,
+   "endLine": 8871,
+   "markers": [
+    "R1179",
+    "R1180",
+    "R1181"
+   ]
+  },
+  {
+   "name": "#71",
+   "action": "remove",
+   "start": 981757,
+   "end": 985406,
+   "startLine": 8877,
+   "endLine": 8899,
+   "markers": []
+  }
+ ],
+ "kept": [
+  {
+   "name": "#21-s25",
+   "start": 220553,
+   "end": 220917
+  },
+  {
+   "name": "#22-push",
+   "start": 241104,
+   "end": 241249
+  },
+  {
+   "name": "#22-push",
+   "start": 241588,
+   "end": 241782
+  },
+  {
+   "name": "#22-push",
+   "start": 242149,
+   "end": 242368
+  },
+  {
+   "name": "#22-push",
+   "start": 242664,
+   "end": 242761
+  }
+ ],
+ "removedParts": [
+  {
+   "name": "#1",
+   "start": 1167,
+   "end": 5411
+  },
+  {
+   "name": "m02a",
+   "start": 75495,
+   "end": 75852
+  },
+  {
+   "name": "m02b",
+   "start": 164794,
+   "end": 165184
+  },
+  {
+   "name": "#20",
+   "start": 165934,
+   "end": 210426
+  },
+  {
+   "name": "#21",
+   "start": 210853,
+   "end": 220553
+  },
+  {
+   "name": "#21",
+   "start": 220917,
+   "end": 222186
+  },
+  {
+   "name": "#22",
+   "start": 224110,
+   "end": 241104
+  },
+  {
+   "name": "#22",
+   "start": 241249,
+   "end": 241588
+  },
+  {
+   "name": "#22",
+   "start": 241782,
+   "end": 242149
+  },
+  {
+   "name": "#22",
+   "start": 242368,
+   "end": 242664
+  },
+  {
+   "name": "#22",
+   "start": 242761,
+   "end": 243317
+  },
+  {
+   "name": "#23",
+   "start": 243670,
+   "end": 244125
+  },
+  {
+   "name": "#24",
+   "start": 244497,
+   "end": 259511
+  },
+  {
+   "name": "#25",
+   "start": 259907,
+   "end": 268932
+  },
+  {
+   "name": "#26",
+   "start": 269339,
+   "end": 273927
+  },
+  {
+   "name": "#27",
+   "start": 274353,
+   "end": 289454
+  },
+  {
+   "name": "#28",
+   "start": 289781,
+   "end": 290450
+  },
+  {
+   "name": "m02c",
+   "start": 290914,
+   "end": 291304
+  },
+  {
+   "name": "#30",
+   "start": 356618,
+   "end": 358401
+  },
+  {
+   "name": "#31",
+   "start": 358616,
+   "end": 359129
+  },
+  {
+   "name": "#32",
+   "start": 359620,
+   "end": 360560
+  },
+  {
+   "name": "#33",
+   "start": 371040,
+   "end": 372069
+  },
+  {
+   "name": "#34",
+   "start": 402341,
+   "end": 404033
+  },
+  {
+   "name": "#35",
+   "start": 404376,
+   "end": 405733
+  },
+  {
+   "name": "#36",
+   "start": 412002,
+   "end": 417208
+  },
+  {
+   "name": "#37",
+   "start": 420030,
+   "end": 530517
+  },
+  {
+   "name": "#38",
+   "start": 531067,
+   "end": 555689
+  },
+  {
+   "name": "#39",
+   "start": 558061,
+   "end": 569852
+  },
+  {
+   "name": "#40",
+   "start": 569918,
+   "end": 583256
+  },
+  {
+   "name": "#41",
+   "start": 583326,
+   "end": 596519
+  },
+  {
+   "name": "#42",
+   "start": 596587,
+   "end": 605798
+  },
+  {
+   "name": "#43",
+   "start": 605897,
+   "end": 620050
+  },
+  {
+   "name": "#44",
+   "start": 620136,
+   "end": 633626
+  },
+  {
+   "name": "#45",
+   "start": 633681,
+   "end": 646687
+  },
+  {
+   "name": "#46",
+   "start": 646748,
+   "end": 659082
+  },
+  {
+   "name": "#47",
+   "start": 659155,
+   "end": 674660
+  },
+  {
+   "name": "#48",
+   "start": 674746,
+   "end": 685695
+  },
+  {
+   "name": "#49",
+   "start": 685755,
+   "end": 700317
+  },
+  {
+   "name": "#50",
+   "start": 700383,
+   "end": 710480
+  },
+  {
+   "name": "#51",
+   "start": 710567,
+   "end": 727010
+  },
+  {
+   "name": "#52",
+   "start": 727095,
+   "end": 740312
+  },
+  {
+   "name": "#53",
+   "start": 740372,
+   "end": 753715
+  },
+  {
+   "name": "#54",
+   "start": 753781,
+   "end": 763372
+  },
+  {
+   "name": "#55",
+   "start": 763373,
+   "end": 910666
+  },
+  {
+   "name": "#57",
+   "start": 912072,
+   "end": 917694
+  },
+  {
+   "name": "#58",
+   "start": 917971,
+   "end": 919319
+  },
+  {
+   "name": "#66",
+   "start": 941360,
+   "end": 970551
+  },
+  {
+   "name": "#67",
+   "start": 973470,
+   "end": 974638
+  },
+  {
+   "name": "#68",
+   "start": 977246,
+   "end": 977745
+  },
+  {
+   "name": "#69",
+   "start": 977889,
+   "end": 979903
+  },
+  {
+   "name": "#70",
+   "start": 980577,
+   "end": 981452
+  },
+  {
+   "name": "#71",
+   "start": 981757,
+   "end": 985406
+  }
+ ]
+}

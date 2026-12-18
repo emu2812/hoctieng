@@ -1,0 +1,59 @@
+{
+ "truncate": [
+  {
+   "path": "[\"vocab\",25,\"cards\"]",
+   "litLen": 16,
+   "jsonLen": 22
+  },
+  {
+   "path": "[\"reading\",45,\"questions\"]",
+   "litLen": 5,
+   "jsonLen": 7
+  },
+  {
+   "path": "[\"reading\",46,\"questions\"]",
+   "litLen": 5,
+   "jsonLen": 9
+  },
+  {
+   "path": "[\"reading\",49,\"questions\"]",
+   "litLen": 5,
+   "jsonLen": 9
+  },
+  {
+   "path": "[\"reading\",50,\"questions\"]",
+   "litLen": 5,
+   "jsonLen": 7
+  },
+  {
+   "path": "[\"reading\",51,\"questions\"]",
+   "litLen": 5,
+   "jsonLen": 9
+  },
+  {
+   "path": "[\"reading\",52,\"questions\"]",
+   "litLen": 5,
+   "jsonLen": 7
+  },
+  {
+   "path": "[\"reading\",53,\"questions\"]",
+   "litLen": 5,
+   "jsonLen": 13
+  }
+ ],
+ "stripKeys": [],
+ "counts": {
+  "typing": 95,
+  "vocab": 89,
+  "grammar": 64,
+  "reading": 61,
+  "listening": 205,
+  "speaking": 71,
+  "writing": 41,
+  "trial": 16,
+  "roleplay": 20,
+  "listeningPlus": 14,
+  "writingDrills": 24,
+  "zeroTest": 6
+ }
+}

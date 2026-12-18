@@ -1,0 +1,362 @@
+{
+ "[0,\"h\"]": {
+  "raw": ".8",
+  "reason": "jsonstringify-mismatch (json=0.8)"
+ },
+ "[0,\"f\"]": {
+  "raw": ".85",
+  "reason": "jsonstringify-mismatch (json=0.85)"
+ },
+ "[0,\"o\"]": {
+  "raw": ".3",
+  "reason": "jsonstringify-mismatch (json=0.3)"
+ },
+ "[0,\"tip\"]": {
+  "raw": ".25",
+  "reason": "jsonstringify-mismatch (json=0.25)"
+ },
+ "[1,\"h\"]": {
+  "raw": ".65",
+  "reason": "jsonstringify-mismatch (json=0.65)"
+ },
+ "[1,\"f\"]": {
+  "raw": ".2",
+  "reason": "jsonstringify-mismatch (json=0.2)"
+ },
+ "[1,\"r\"]": {
+  "raw": ".6",
+  "reason": "jsonstringify-mismatch (json=0.6)"
+ },
+ "[1,\"o\"]": {
+  "raw": ".3",
+  "reason": "jsonstringify-mismatch (json=0.3)"
+ },
+ "[2,\"h\"]": {
+  "raw": ".35",
+  "reason": "jsonstringify-mismatch (json=0.35)"
+ },
+ "[2,\"f\"]": {
+  "raw": ".4",
+  "reason": "jsonstringify-mismatch (json=0.4)"
+ },
+ "[2,\"o\"]": {
+  "raw": ".55",
+  "reason": "jsonstringify-mismatch (json=0.55)"
+ },
+ "[2,\"tip\"]": {
+  "raw": ".15",
+  "reason": "jsonstringify-mismatch (json=0.15)"
+ },
+ "[3,\"h\"]": {
+  "raw": ".12",
+  "reason": "jsonstringify-mismatch (json=0.12)"
+ },
+ "[3,\"f\"]": {
+  "raw": ".15",
+  "reason": "jsonstringify-mismatch (json=0.15)"
+ },
+ "[3,\"r\"]": {
+  "raw": ".35",
+  "reason": "jsonstringify-mismatch (json=0.35)"
+ },
+ "[3,\"o\"]": {
+  "raw": ".75",
+  "reason": "jsonstringify-mismatch (json=0.75)"
+ },
+ "[4,\"h\"]": {
+  "raw": ".65",
+  "reason": "jsonstringify-mismatch (json=0.65)"
+ },
+ "[4,\"f\"]": {
+  "raw": ".6",
+  "reason": "jsonstringify-mismatch (json=0.6)"
+ },
+ "[4,\"o\"]": {
+  "raw": ".35",
+  "reason": "jsonstringify-mismatch (json=0.35)"
+ },
+ "[4,\"tip\"]": {
+  "raw": ".15",
+  "reason": "jsonstringify-mismatch (json=0.15)"
+ },
+ "[5,\"h\"]": {
+  "raw": ".5",
+  "reason": "jsonstringify-mismatch (json=0.5)"
+ },
+ "[5,\"f\"]": {
+  "raw": ".6",
+  "reason": "jsonstringify-mismatch (json=0.6)"
+ },
+ "[5,\"o\"]": {
+  "raw": ".45",
+  "reason": "jsonstringify-mismatch (json=0.45)"
+ },
+ "[5,\"tip\"]": {
+  "raw": ".15",
+  "reason": "jsonstringify-mismatch (json=0.15)"
+ },
+ "[6,\"h\"]": {
+  "raw": ".6",
+  "reason": "jsonstringify-mismatch (json=0.6)"
+ },
+ "[6,\"f\"]": {
+  "raw": ".35",
+  "reason": "jsonstringify-mismatch (json=0.35)"
+ },
+ "[6,\"r\"]": {
+  "raw": ".3",
+  "reason": "jsonstringify-mismatch (json=0.3)"
+ },
+ "[6,\"o\"]": {
+  "raw": ".35",
+  "reason": "jsonstringify-mismatch (json=0.35)"
+ },
+ "[6,\"tip\"]": {
+  "raw": ".05",
+  "reason": "jsonstringify-mismatch (json=0.05)"
+ },
+ "[7,\"h\"]": {
+  "raw": ".6",
+  "reason": "jsonstringify-mismatch (json=0.6)"
+ },
+ "[7,\"f\"]": {
+  "raw": ".3",
+  "reason": "jsonstringify-mismatch (json=0.3)"
+ },
+ "[7,\"r\"]": {
+  "raw": ".5",
+  "reason": "jsonstringify-mismatch (json=0.5)"
+ },
+ "[7,\"o\"]": {
+  "raw": ".35",
+  "reason": "jsonstringify-mismatch (json=0.35)"
+ },
+ "[7,\"tip\"]": {
+  "raw": ".05",
+  "reason": "jsonstringify-mismatch (json=0.05)"
+ },
+ "[8,\"h\"]": {
+  "raw": ".5",
+  "reason": "jsonstringify-mismatch (json=0.5)"
+ },
+ "[8,\"f\"]": {
+  "raw": ".5",
+  "reason": "jsonstringify-mismatch (json=0.5)"
+ },
+ "[8,\"o\"]": {
+  "raw": ".35",
+  "reason": "jsonstringify-mismatch (json=0.35)"
+ },
+ "[8,\"tip\"]": {
+  "raw": ".1",
+  "reason": "jsonstringify-mismatch (json=0.1)"
+ },
+ "[9,\"h\"]": {
+  "raw": ".4",
+  "reason": "jsonstringify-mismatch (json=0.4)"
+ },
+ "[9,\"f\"]": {
+  "raw": ".7",
+  "reason": "jsonstringify-mismatch (json=0.7)"
+ },
+ "[9,\"o\"]": {
+  "raw": ".15",
+  "reason": "jsonstringify-mismatch (json=0.15)"
+ },
+ "[9,\"tip\"]": {
+  "raw": ".3",
+  "reason": "jsonstringify-mismatch (json=0.3)"
+ },
+ "[10,\"h\"]": {
+  "raw": ".6",
+  "reason": "jsonstringify-mismatch (json=0.6)"
+ },
+ "[10,\"f\"]": {
+  "raw": ".8",
+  "reason": "jsonstringify-mismatch (json=0.8)"
+ },
+ "[10,\"o\"]": {
+  "raw": ".15",
+  "reason": "jsonstringify-mismatch (json=0.15)"
+ },
+ "[10,\"tip\"]": {
+  "raw": ".7",
+  "reason": "jsonstringify-mismatch (json=0.7)"
+ },
+ "[11,\"h\"]": {
+  "raw": ".55",
+  "reason": "jsonstringify-mismatch (json=0.55)"
+ },
+ "[11,\"f\"]": {
+  "raw": ".7",
+  "reason": "jsonstringify-mismatch (json=0.7)"
+ },
+ "[11,\"r\"]": {
+  "raw": ".35",
+  "reason": "jsonstringify-mismatch (json=0.35)"
+ },
+ "[11,\"o\"]": {
+  "raw": ".3",
+  "reason": "jsonstringify-mismatch (json=0.3)"
+ },
+ "[11,\"tip\"]": {
+  "raw": ".8",
+  "reason": "jsonstringify-mismatch (json=0.8)"
+ },
+ "[12,\"h\"]": {
+  "raw": ".55",
+  "reason": "jsonstringify-mismatch (json=0.55)"
+ },
+ "[12,\"f\"]": {
+  "raw": ".7",
+  "reason": "jsonstringify-mismatch (json=0.7)"
+ },
+ "[12,\"r\"]": {
+  "raw": ".35",
+  "reason": "jsonstringify-mismatch (json=0.35)"
+ },
+ "[12,\"o\"]": {
+  "raw": ".3",
+  "reason": "jsonstringify-mismatch (json=0.3)"
+ },
+ "[12,\"tip\"]": {
+  "raw": ".8",
+  "reason": "jsonstringify-mismatch (json=0.8)"
+ },
+ "[13,\"h\"]": {
+  "raw": ".55",
+  "reason": "jsonstringify-mismatch (json=0.55)"
+ },
+ "[13,\"f\"]": {
+  "raw": ".55",
+  "reason": "jsonstringify-mismatch (json=0.55)"
+ },
+ "[13,\"r\"]": {
+  "raw": ".4",
+  "reason": "jsonstringify-mismatch (json=0.4)"
+ },
+ "[13,\"o\"]": {
+  "raw": ".3",
+  "reason": "jsonstringify-mismatch (json=0.3)"
+ },
+ "[13,\"tip\"]": {
+  "raw": ".5",
+  "reason": "jsonstringify-mismatch (json=0.5)"
+ },
+ "[14,\"h\"]": {
+  "raw": ".7",
+  "reason": "jsonstringify-mismatch (json=0.7)"
+ },
+ "[14,\"f\"]": {
+  "raw": ".2",
+  "reason": "jsonstringify-mismatch (json=0.2)"
+ },
+ "[14,\"r\"]": {
+  "raw": ".9",
+  "reason": "jsonstringify-mismatch (json=0.9)"
+ },
+ "[14,\"o\"]": {
+  "raw": ".25",
+  "reason": "jsonstringify-mismatch (json=0.25)"
+ },
+ "[15,\"h\"]": {
+  "raw": ".25",
+  "reason": "jsonstringify-mismatch (json=0.25)"
+ },
+ "[15,\"f\"]": {
+  "raw": ".85",
+  "reason": "jsonstringify-mismatch (json=0.85)"
+ },
+ "[15,\"o\"]": {
+  "raw": ".8",
+  "reason": "jsonstringify-mismatch (json=0.8)"
+ },
+ "[15,\"tip\"]": {
+  "raw": ".2",
+  "reason": "jsonstringify-mismatch (json=0.2)"
+ },
+ "[16,\"h\"]": {
+  "raw": ".55",
+  "reason": "jsonstringify-mismatch (json=0.55)"
+ },
+ "[16,\"f\"]": {
+  "raw": ".5",
+  "reason": "jsonstringify-mismatch (json=0.5)"
+ },
+ "[16,\"r\"]": {
+  "raw": ".1",
+  "reason": "jsonstringify-mismatch (json=0.1)"
+ },
+ "[16,\"o\"]": {
+  "raw": ".4",
+  "reason": "jsonstringify-mismatch (json=0.4)"
+ },
+ "[16,\"tip\"]": {
+  "raw": ".1",
+  "reason": "jsonstringify-mismatch (json=0.1)"
+ },
+ "[17,\"h\"]": {
+  "raw": ".4",
+  "reason": "jsonstringify-mismatch (json=0.4)"
+ },
+ "[17,\"f\"]": {
+  "raw": ".95",
+  "reason": "jsonstringify-mismatch (json=0.95)"
+ },
+ "[17,\"o\"]": {
+  "raw": ".2",
+  "reason": "jsonstringify-mismatch (json=0.2)"
+ },
+ "[18,\"h\"]": {
+  "raw": ".4",
+  "reason": "jsonstringify-mismatch (json=0.4)"
+ },
+ "[18,\"f\"]": {
+  "raw": ".95",
+  "reason": "jsonstringify-mismatch (json=0.95)"
+ },
+ "[18,\"o\"]": {
+  "raw": ".2",
+  "reason": "jsonstringify-mismatch (json=0.2)"
+ },
+ "[19,\"h\"]": {
+  "raw": ".6",
+  "reason": "jsonstringify-mismatch (json=0.6)"
+ },
+ "[19,\"f\"]": {
+  "raw": ".6",
+  "reason": "jsonstringify-mismatch (json=0.6)"
+ },
+ "[19,\"r\"]": {
+  "raw": ".45",
+  "reason": "jsonstringify-mismatch (json=0.45)"
+ },
+ "[19,\"o\"]": {
+  "raw": ".25",
+  "reason": "jsonstringify-mismatch (json=0.25)"
+ },
+ "[19,\"tip\"]": {
+  "raw": ".55",
+  "reason": "jsonstringify-mismatch (json=0.55)"
+ },
+ "[20,\"h\"]": {
+  "raw": ".6",
+  "reason": "jsonstringify-mismatch (json=0.6)"
+ },
+ "[20,\"f\"]": {
+  "raw": ".6",
+  "reason": "jsonstringify-mismatch (json=0.6)"
+ },
+ "[20,\"r\"]": {
+  "raw": ".45",
+  "reason": "jsonstringify-mismatch (json=0.45)"
+ },
+ "[20,\"o\"]": {
+  "raw": ".25",
+  "reason": "jsonstringify-mismatch (json=0.25)"
+ },
+ "[20,\"tip\"]": {
+  "raw": ".55",
+  "reason": "jsonstringify-mismatch (json=0.55)"
+ }
+}

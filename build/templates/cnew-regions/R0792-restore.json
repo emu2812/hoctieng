@@ -1,0 +1,14 @@
+{
+ "[\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Dark chocolate contains substances that appear to be good for the heart, though scientists warn that chocolate also contains sugar and fat”. Vì vậy đáp án “No” đúng. Cách làm: đối chiếu từng ý trong câu hỏi với đoạn câu trong bài. Bài nói ngược lại thì câu này sai.\"",
+  "reason": "value-diff"
+ },
+ "[\"whyOrig\"]": {
+  "raw": "\"Đoạn E nói ngược lại: 'scientists warn that chocolate also contains sugar and fat' → No.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

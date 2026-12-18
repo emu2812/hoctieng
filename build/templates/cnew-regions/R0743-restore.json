@@ -1,0 +1,22 @@
+{
+ "[6,\"passage\"]": {
+  "raw": "\"다음은 2025년에 20대부터 50대 이상까지 한국인 1,000명을 대상으로 하루 평균 독서 시간을 조사한 결과이다.\\n연령대 | 하루 평균 독서 시간\\n20대 | 15분\\n30대 | 20분\\n40대 | 25분\\n50대 이상 | 35분\\n독서 이유 | 비율\\n지식을 얻기 위해서 | 45%\\n재미를 위해서 | 30%\\n스트레스를 풀기 위해서 | 15%\\n기타 | 10%\\n독서 이유 비율은 책을 읽는 사람을 기준으로 한 것이다. 나이가 많을수록 독서 시간이 긴 것으로 나타났다. 반면 \\'책을 읽지 않는다\\'고 답한 사람도 20퍼센트나 되었다. 전문가들은 짧은 시간이라도 매일 책을 읽는 습관이 중요하다고 조언한다.\"",
+  "reason": "jsonstringify-mismatch (json=\"다음은 2025년에 20대부터 50대 이상까지 한국인 1,000명을 대상으로 하루 평균 독서 시간을 조사한 결과이다.\\n연령대 | 하루 평균 독서 시간\\n20대 | 15분\\n30대 | 20분\\n40대 | 25분\\n50대 이상 | 35분\\n독서 이유 | 비율\\n지식을 얻기 위해서 | 45%\\n재미를 위해서 | 30%\\n스트레스를 풀기 위해서 | 15%\\n기타 | 10%\\n독서 이유 비율은 책을 읽는 사람을 기준으로 한 것이다. 나이가 많을수록 독서 시간이 긴 것으로 나타났다. 반면 '책을 읽지 않는다'고 답한 사람도 20퍼센트나 되었다. 전문가들은 짧은 시간이라도 매일 책을 읽는 습관이 중요하다고 조언한다.\")"
+ },
+ "[6,\"passagev\"]": {
+  "raw": "\"Dưới đây là kết quả khảo sát thời gian đọc sách trung bình mỗi ngày với 1.000 người Hàn Quốc từ độ tuổi 20 đến trên 50 vào năm 2025.\\nĐộ tuổi | Thời gian đọc sách trung bình mỗi ngày\\nTuổi 20 | 15 phút\\nTuổi 30 | 20 phút\\nTuổi 40 | 25 phút\\nTrên 50 tuổi | 35 phút\\nLý do đọc sách | Tỉ lệ\\nĐể có kiến thức | 45%\\nĐể giải trí | 30%\\nĐể xả stress | 15%\\nLý do khác | 10%\\nTỉ lệ lý do đọc sách tính trên số người có đọc sách. Tuổi càng cao thì thời gian đọc sách càng dài. Ngược lại, cũng có tới 20% trả lời là \\'không đọc sách\\'. Các chuyên gia khuyên rằng dù thời gian ngắn, thói quen đọc sách mỗi ngày cũng rất quan trọng.\"",
+  "reason": "jsonstringify-mismatch (json=\"Dưới đây là kết quả khảo sát thời gian đọc sách trung bình mỗi ngày với 1.000 người Hàn Quốc từ độ tuổi 20 đến trên 50 vào năm 2025.\\nĐộ tuổi | Thời gian đọc sách trung bình mỗi ngày\\nTuổi 20 | 15 phút\\nTuổi 30 | 20 phút\\nTuổi 40 | 25 phút\\nTrên 50 tuổi | 35 phút\\nLý do đọc sách | Tỉ lệ\\nĐể có kiến thức | 45%\\nĐể giải trí | 30%\\nĐể xả stress | 15%\\nLý do khác | 10%\\nTỉ lệ lý do đọc sách tính trên số người có đọc sách. Tuổi càng cao thì thời gian đọc sách càng dài. Ngược lại, cũng có tới 20% trả lời là 'không đọc sách'. Các chuyên gia khuyên rằng dù thời gian ngắn, thói quen đọc sách mỗi ngày cũng rất quan trọng.\")"
+ },
+ "[7,\"qs\",2,\"why\"]": {
+  "raw": "\"버스 | 15% | 18% — xe buýt tăng từ 15% lên 18%, nên \\'xe buýt đã giảm\\' là sai.\"",
+  "reason": "jsonstringify-mismatch (json=\"버스 | 15% | 18% — xe buýt tăng từ 15% lên 18%, nên 'xe buýt đã giảm' là sai.\")"
+ },
+ "[8,\"passage\"]": {
+  "raw": "\"다음은 한국의 온라인 쇼핑 이용자 수 변화를 나타낸 것이다.\\n연도 | 온라인 쇼핑 이용자 수\\n2020년 | 2,000만 명\\n2021년 | 2,400만 명\\n2022년 | 2,600만 명\\n2023년 | 2,800만 명\\n2024년 | 3,100만 명\\n특히 2020년과 2021년 사이에는 이용자가 400만 명이나 늘었는데, 이는 사람들이 집에서 쇼핑하는 시간이 늘어났기 때문으로 보인다. 온라인 쇼핑을 이용하는 이유로는 \\'편리해서\\'가 가장 많았고, \\'가격이 싸서\\'가 그 뒤를 이었다. 앞으로도 온라인 쇼핑 이용자는 계속 늘어날 것으로 보인다.\"",
+  "reason": "jsonstringify-mismatch (json=\"다음은 한국의 온라인 쇼핑 이용자 수 변화를 나타낸 것이다.\\n연도 | 온라인 쇼핑 이용자 수\\n2020년 | 2,000만 명\\n2021년 | 2,400만 명\\n2022년 | 2,600만 명\\n2023년 | 2,800만 명\\n2024년 | 3,100만 명\\n특히 2020년과 2021년 사이에는 이용자가 400만 명이나 늘었는데, 이는 사람들이 집에서 쇼핑하는 시간이 늘어났기 때문으로 보인다. 온라인 쇼핑을 이용하는 이유로는 '편리해서'가 가장 많았고, '가격이 싸서'가 그 뒤를 이었다. 앞으로도 온라인 쇼핑 이용자는 계속 늘어날 것으로 보인다.\")"
+ },
+ "[8,\"passagev\"]": {
+  "raw": "\"Dưới đây là sự thay đổi số người mua sắm trực tuyến ở Hàn Quốc.\\nNăm | Số người mua sắm trực tuyến\\n2020 | 20 triệu người\\n2021 | 24 triệu người\\n2022 | 26 triệu người\\n2023 | 28 triệu người\\n2024 | Hơn 31 triệu người\\nĐặc biệt từ 2020 đến 2021, số người dùng tăng tới 4 triệu người, có vẻ vì mọi người có nhiều thời gian mua sắm ở nhà hơn. Lý do dùng mua sắm trực tuyến: \\'vì tiện lợi\\' nhiều nhất, tiếp theo là \\'vì giá rẻ\\'. Dự kiến số người mua sắm trực tuyến sẽ còn tiếp tục tăng.\"",
+  "reason": "jsonstringify-mismatch (json=\"Dưới đây là sự thay đổi số người mua sắm trực tuyến ở Hàn Quốc.\\nNăm | Số người mua sắm trực tuyến\\n2020 | 20 triệu người\\n2021 | 24 triệu người\\n2022 | 26 triệu người\\n2023 | 28 triệu người\\n2024 | Hơn 31 triệu người\\nĐặc biệt từ 2020 đến 2021, số người dùng tăng tới 4 triệu người, có vẻ vì mọi người có nhiều thời gian mua sắm ở nhà hơn. Lý do dùng mua sắm trực tuyến: 'vì tiện lợi' nhiều nhất, tiếp theo là 'vì giá rẻ'. Dự kiến số người mua sắm trực tuyến sẽ còn tiếp tục tăng.\")"
+ }
+}

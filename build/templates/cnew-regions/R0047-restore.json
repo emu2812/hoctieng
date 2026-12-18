@@ -1,0 +1,146 @@
+{
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Please come to Room 5 on Monday evening and bring your book and a notebook”. Vì vậy đáp án “Her book and a notebook” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên dặn Thu Ha đến phòng 5 vào tối thứ Hai và mang theo sách cùng vở ghi. Vì vậy đáp án Her book and a notebook đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: Do I turn left or right at the traffic lights?”. Vì vậy đáp án “Turn left” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe người chỉ đường dặn rẽ trái ở đèn giao thông, rồi đi qua bưu điện. Vì vậy đáp án “Turn left” đúng, không phải rẽ phải.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “B: Please bring your tickets and your identity cards”. Vì vậy đáp án “Their tickets and identity cards” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên dặn khách mang theo vé và giấy tờ tùy thân cho chuyến đi. Vì vậy đáp án Their tickets and identity cards đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “B: No, I am afraid it is closed on Sunday”. Vì vậy đáp án “No, it is closed on Sunday” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên nói Tôi e là bưu điện đóng cửa vào Chủ nhật. Vì vậy đáp án No, it is closed on Sunday đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “All students from class 6 to class 9 will take part in the event”. Vì vậy đáp án “9” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe thông báo mời phụ huynh đến xem các cuộc thi từ 9 giờ. Vì vậy đáp án “9” đúng. Cách làm: nghe kỹ con số trong đoạn nghe rồi ghi lại đúng như vậy.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Please stay on the paths and do not pick the flowers”. Vì vậy đáp án “Pick the flowers” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe hướng dẫn viên dặn du khách đi trên lối đi và không được hái hoa. Vì vậy đáp án “Pick the flowers” đúng vì đây là việc bị cấm.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “After the clean-up, there will be a free lunch in the park for all volunteers at 12 o'clock”. Vì vậy đáp án “12 o'clock” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe bản tin nói sau khi dọn dẹp sẽ có bữa trưa miễn phí trong công viên cho mọi tình nguyện viên lúc 12 giờ. Vì vậy đáp án “12 o'clock” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Twice a year, the club organises a small tournament, and the winners receive medals and small gifts”. Vì vậy đáp án “twice” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe phần giới thiệu nói câu lạc bộ tổ chức một giải đấu nhỏ hai lần một năm. Vì vậy đáp án “twice” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: The job pays 35000 dong an hour, and you will work about 12 hours a week”. Vì vậy đáp án “About 12 hours” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe người phỏng vấn nói ứng viên sẽ làm việc khoảng 12 giờ mỗi tuần. Vì vậy đáp án “About 12 hours” đúng. Số 35000 là tiền lương một giờ, không phải số giờ làm.\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “It means you should eat more vegetables, fruit and whole grains, and eat less fried food, salt and sugar”. Vì vậy đáp án “You should eat more vegetables, fruit and whole grains” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe bài tư vấn nói chế độ ăn lành mạnh không có nghĩa là phải ngừng hẳn các món yêu thích, mà là ăn nhiều rau, quả và ngũ cốc nguyên hạt hơn. Vì vậy đáp án “You should eat more vegetables, fruit and whole grains” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Our deadline is Friday next week, and we will meet again on Wednesday afternoon in the library to check our work”. Vì vậy đáp án “Friday next week” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhóm nói hạn chót là thứ Sáu tuần tới, và họ sẽ gặp lại nhau vào chiều thứ Tư ở thư viện. Vì vậy đáp án “Friday next week” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A good essay usually has three main paragraphs: advantages, disadvantages and your opinion”. Vì vậy đáp án “paragraph” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe Nam nói sẽ viết lại đoạn thứ hai tối nay và mang đến buổi gặp tiếp theo vào thứ Năm. Vì vậy đáp án “paragraph” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

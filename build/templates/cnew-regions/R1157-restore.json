@@ -1,0 +1,50 @@
+{
+ "[\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “In the morning, they say 'Good morning!'”. Vì vậy đáp án “Good morning!” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Đoạn 1: In the morning, they say “Good morning!”\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “It is a friendly greeting”. Vì vậy đáp án “a friendly greeting” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Đoạn 2: It is a friendly greeting.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The usual answer is short: 'I’m fine, thanks”. Vì vậy đáp án “'I’m fine, thanks. And you?'” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Đoạn 2: The usual answer is short: “I’m fine, thanks. And you?”\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “When you meet someone for the first time, say your name and shake hands”. Vì vậy đáp án “say your name and shake hands” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Đoạn 3: say your name and shake hands.\"",
+  "reason": "literal-only-key"
+ }
+}

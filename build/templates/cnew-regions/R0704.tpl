@@ -1,0 +1,65 @@
+[
+{ id: __MUSE_LEAF_0__, stage: __MUSE_LEAF_1__, title: __MUSE_LEAF_2__, kind: __MUSE_LEAF_3__,
+  prompt: __MUSE_LEAF_4__,
+  questions: [
+   { q: __MUSE_LEAF_5__, o: [__MUSE_LEAF_6__, __MUSE_LEAF_7__, __MUSE_LEAF_8__, __MUSE_LEAF_9__], a: __MUSE_LEAF_10__, why: __MUSE_LEAF_11__ },
+   { q: __MUSE_LEAF_12__, o: [__MUSE_LEAF_13__, __MUSE_LEAF_14__, __MUSE_LEAF_15__, __MUSE_LEAF_16__], a: __MUSE_LEAF_17__, why: __MUSE_LEAF_18__ },
+   { q: __MUSE_LEAF_19__, o: [__MUSE_LEAF_20__, __MUSE_LEAF_21__, __MUSE_LEAF_22__, __MUSE_LEAF_23__], a: __MUSE_LEAF_24__, why: __MUSE_LEAF_25__ },
+   { q: __MUSE_LEAF_26__, o: [__MUSE_LEAF_27__, __MUSE_LEAF_28__, __MUSE_LEAF_29__, __MUSE_LEAF_30__], a: __MUSE_LEAF_31__, why: __MUSE_LEAF_32__ } ] },
+{ id: __MUSE_LEAF_33__, stage: __MUSE_LEAF_34__, title: __MUSE_LEAF_35__, kind: __MUSE_LEAF_36__,
+  prompt: __MUSE_LEAF_37__,
+  questions: [
+   { q: __MUSE_LEAF_38__, o: [__MUSE_LEAF_39__, __MUSE_LEAF_40__, __MUSE_LEAF_41__, __MUSE_LEAF_42__], a: __MUSE_LEAF_43__, why: __MUSE_LEAF_44__ },
+   { q: __MUSE_LEAF_45__, o: [__MUSE_LEAF_46__, __MUSE_LEAF_47__, __MUSE_LEAF_48__, __MUSE_LEAF_49__], a: __MUSE_LEAF_50__, why: __MUSE_LEAF_51__ },
+   { q: __MUSE_LEAF_52__, o: [__MUSE_LEAF_53__, __MUSE_LEAF_54__, __MUSE_LEAF_55__, __MUSE_LEAF_56__], a: __MUSE_LEAF_57__, why: __MUSE_LEAF_58__ },
+   { q: __MUSE_LEAF_59__, o: [__MUSE_LEAF_60__, __MUSE_LEAF_61__, __MUSE_LEAF_62__, __MUSE_LEAF_63__], a: __MUSE_LEAF_64__, why: __MUSE_LEAF_65__ } ] },
+{ id: __MUSE_LEAF_66__, stage: __MUSE_LEAF_67__, title: __MUSE_LEAF_68__, kind: __MUSE_LEAF_69__,
+  prompt: __MUSE_LEAF_70__,
+  questions: [
+   { q: __MUSE_LEAF_71__, o: [__MUSE_LEAF_72__, __MUSE_LEAF_73__, __MUSE_LEAF_74__, __MUSE_LEAF_75__], a: __MUSE_LEAF_76__, why: __MUSE_LEAF_77__ },
+   { q: __MUSE_LEAF_78__, o: [__MUSE_LEAF_79__, __MUSE_LEAF_80__, __MUSE_LEAF_81__, __MUSE_LEAF_82__], a: __MUSE_LEAF_83__, why: __MUSE_LEAF_84__ },
+   { q: __MUSE_LEAF_85__, o: [__MUSE_LEAF_86__, __MUSE_LEAF_87__, __MUSE_LEAF_88__, __MUSE_LEAF_89__], a: __MUSE_LEAF_90__, why: __MUSE_LEAF_91__ },
+   { q: __MUSE_LEAF_92__, o: [__MUSE_LEAF_93__, __MUSE_LEAF_94__, __MUSE_LEAF_95__, __MUSE_LEAF_96__], a: __MUSE_LEAF_97__, why: __MUSE_LEAF_98__ } ] },
+{ id: __MUSE_LEAF_99__, stage: __MUSE_LEAF_100__, title: __MUSE_LEAF_101__, kind: __MUSE_LEAF_102__,
+  prompt: __MUSE_LEAF_103__,
+  questions: [
+   { q: __MUSE_LEAF_104__, o: [__MUSE_LEAF_105__, __MUSE_LEAF_106__, __MUSE_LEAF_107__, __MUSE_LEAF_108__], a: __MUSE_LEAF_109__, why: __MUSE_LEAF_110__ },
+   { q: __MUSE_LEAF_111__, o: [__MUSE_LEAF_112__, __MUSE_LEAF_113__, __MUSE_LEAF_114__, __MUSE_LEAF_115__], a: __MUSE_LEAF_116__, why: __MUSE_LEAF_117__ },
+   { q: __MUSE_LEAF_118__, o: [__MUSE_LEAF_119__, __MUSE_LEAF_120__, __MUSE_LEAF_121__, __MUSE_LEAF_122__], a: __MUSE_LEAF_123__, why: __MUSE_LEAF_124__ },
+   { q: __MUSE_LEAF_125__, o: [__MUSE_LEAF_126__, __MUSE_LEAF_127__, __MUSE_LEAF_128__, __MUSE_LEAF_129__], a: __MUSE_LEAF_130__, why: __MUSE_LEAF_131__ } ] },
+{ id: __MUSE_LEAF_132__, stage: __MUSE_LEAF_133__, title: __MUSE_LEAF_134__, kind: __MUSE_LEAF_135__,
+  prompt: __MUSE_LEAF_136__,
+  questions: [
+   { q: __MUSE_LEAF_137__, o: [__MUSE_LEAF_138__, __MUSE_LEAF_139__, __MUSE_LEAF_140__, __MUSE_LEAF_141__], a: __MUSE_LEAF_142__, why: __MUSE_LEAF_143__ },
+   { q: __MUSE_LEAF_144__, o: [__MUSE_LEAF_145__, __MUSE_LEAF_146__, __MUSE_LEAF_147__, __MUSE_LEAF_148__], a: __MUSE_LEAF_149__, why: __MUSE_LEAF_150__ },
+   { q: __MUSE_LEAF_151__, o: [__MUSE_LEAF_152__, __MUSE_LEAF_153__, __MUSE_LEAF_154__, __MUSE_LEAF_155__], a: __MUSE_LEAF_156__, why: __MUSE_LEAF_157__ },
+   { q: __MUSE_LEAF_158__, o: [__MUSE_LEAF_159__, __MUSE_LEAF_160__, __MUSE_LEAF_161__, __MUSE_LEAF_162__], a: __MUSE_LEAF_163__, why: __MUSE_LEAF_164__ } ] },
+{ id: __MUSE_LEAF_165__, stage: __MUSE_LEAF_166__, title: __MUSE_LEAF_167__, kind: __MUSE_LEAF_168__,
+  prompt: __MUSE_LEAF_169__,
+  questions: [
+   { q: __MUSE_LEAF_170__, o: [__MUSE_LEAF_171__, __MUSE_LEAF_172__, __MUSE_LEAF_173__, __MUSE_LEAF_174__], a: __MUSE_LEAF_175__, why: __MUSE_LEAF_176__ },
+   { q: __MUSE_LEAF_177__, o: [__MUSE_LEAF_178__, __MUSE_LEAF_179__, __MUSE_LEAF_180__, __MUSE_LEAF_181__], a: __MUSE_LEAF_182__, why: __MUSE_LEAF_183__ },
+   { q: __MUSE_LEAF_184__, o: [__MUSE_LEAF_185__, __MUSE_LEAF_186__, __MUSE_LEAF_187__, __MUSE_LEAF_188__], a: __MUSE_LEAF_189__, why: __MUSE_LEAF_190__ },
+   { q: __MUSE_LEAF_191__, o: [__MUSE_LEAF_192__, __MUSE_LEAF_193__, __MUSE_LEAF_194__, __MUSE_LEAF_195__], a: __MUSE_LEAF_196__, why: __MUSE_LEAF_197__ } ] },
+{ id: __MUSE_LEAF_198__, stage: __MUSE_LEAF_199__, title: __MUSE_LEAF_200__, kind: __MUSE_LEAF_201__,
+  prompt: __MUSE_LEAF_202__,
+  questions: [
+   { q: __MUSE_LEAF_203__, o: [__MUSE_LEAF_204__, __MUSE_LEAF_205__, __MUSE_LEAF_206__, __MUSE_LEAF_207__], a: __MUSE_LEAF_208__, why: __MUSE_LEAF_209__ },
+   { q: __MUSE_LEAF_210__, o: [__MUSE_LEAF_211__, __MUSE_LEAF_212__, __MUSE_LEAF_213__, __MUSE_LEAF_214__], a: __MUSE_LEAF_215__, why: __MUSE_LEAF_216__ },
+   { q: __MUSE_LEAF_217__, o: [__MUSE_LEAF_218__, __MUSE_LEAF_219__, __MUSE_LEAF_220__, __MUSE_LEAF_221__], a: __MUSE_LEAF_222__, why: __MUSE_LEAF_223__ },
+   { q: __MUSE_LEAF_224__, o: [__MUSE_LEAF_225__, __MUSE_LEAF_226__, __MUSE_LEAF_227__, __MUSE_LEAF_228__], a: __MUSE_LEAF_229__, why: __MUSE_LEAF_230__ } ] },
+{ id: __MUSE_LEAF_231__, stage: __MUSE_LEAF_232__, title: __MUSE_LEAF_233__, kind: __MUSE_LEAF_234__,
+  prompt: __MUSE_LEAF_235__,
+  questions: [
+   { q: __MUSE_LEAF_236__, o: [__MUSE_LEAF_237__, __MUSE_LEAF_238__, __MUSE_LEAF_239__, __MUSE_LEAF_240__], a: __MUSE_LEAF_241__, why: __MUSE_LEAF_242__ },
+   { q: __MUSE_LEAF_243__, o: [__MUSE_LEAF_244__, __MUSE_LEAF_245__, __MUSE_LEAF_246__, __MUSE_LEAF_247__], a: __MUSE_LEAF_248__, why: __MUSE_LEAF_249__ },
+   { q: __MUSE_LEAF_250__, o: [__MUSE_LEAF_251__, __MUSE_LEAF_252__, __MUSE_LEAF_253__, __MUSE_LEAF_254__], a: __MUSE_LEAF_255__, why: __MUSE_LEAF_256__ },
+   { q: __MUSE_LEAF_257__, o: [__MUSE_LEAF_258__, __MUSE_LEAF_259__, __MUSE_LEAF_260__, __MUSE_LEAF_261__], a: __MUSE_LEAF_262__, why: __MUSE_LEAF_263__ } ] },
+{ id: __MUSE_LEAF_264__, stage: __MUSE_LEAF_265__, title: __MUSE_LEAF_266__, kind: __MUSE_LEAF_267__,
+  prompt: __MUSE_LEAF_268__,
+  questions: [
+   { q: __MUSE_LEAF_269__, o: [__MUSE_LEAF_270__, __MUSE_LEAF_271__, __MUSE_LEAF_272__, __MUSE_LEAF_273__], a: __MUSE_LEAF_274__, why: __MUSE_LEAF_275__ },
+   { q: __MUSE_LEAF_276__, o: [__MUSE_LEAF_277__, __MUSE_LEAF_278__, __MUSE_LEAF_279__, __MUSE_LEAF_280__], a: __MUSE_LEAF_281__, why: __MUSE_LEAF_282__ },
+   { q: __MUSE_LEAF_283__, o: [__MUSE_LEAF_284__, __MUSE_LEAF_285__, __MUSE_LEAF_286__, __MUSE_LEAF_287__], a: __MUSE_LEAF_288__, why: __MUSE_LEAF_289__ },
+   { q: __MUSE_LEAF_290__, o: [__MUSE_LEAF_291__, __MUSE_LEAF_292__, __MUSE_LEAF_293__, __MUSE_LEAF_294__], a: __MUSE_LEAF_295__, why: __MUSE_LEAF_296__ } ] }
+]

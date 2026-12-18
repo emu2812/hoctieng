@@ -1,0 +1,38 @@
+{
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “First-year students are the most satisfied, at 86 percent, while final-year students are the least satisfied, at 68 percent”. Vì vậy đáp án “86 percent” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'First-year students are the most satisfied, at 86 percent, while final-year students are the least satisfied, at 68 percent.'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “In my view, the sharing economy is neither a revolution nor a passing fashion”. Vì vậy đáp án “a useful addition to traditional ownership” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'In my view, the sharing economy is neither a revolution nor a passing fashion. It is a useful addition to traditional ownership...' (Giảng viên không gọi đó là một cuộc cách mạng, mà là một bổ sung hữu ích cho hình thức sở hữu truyền thống.)\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “They must provide housing, jobs and services for new arrivals, often with limited budgets”. Vì vậy đáp án “Housing, jobs and services for new arrivals” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'They must provide housing, jobs and services for new arrivals, often with limited budgets.' Câu hỏi then chốt trong bài là các xã hội có chuẩn bị trước hay không, chứ không phải di cư có xảy ra hay không.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

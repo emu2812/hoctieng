@@ -1,0 +1,63 @@
+[
+{"topic":__MUSE_LEAF_0__,"level":__MUSE_LEAF_1__,"title":__MUSE_LEAF_2__,
+"text":__MUSE_LEAF_3__,
+"questions":[
+{"type":__MUSE_LEAF_4__,"q":__MUSE_LEAF_5__,"o":[__MUSE_LEAF_6__,__MUSE_LEAF_7__,__MUSE_LEAF_8__,__MUSE_LEAF_9__],"options":[__MUSE_LEAF_10__,__MUSE_LEAF_11__,__MUSE_LEAF_12__,__MUSE_LEAF_13__],"a":__MUSE_LEAF_14__,"why":__MUSE_LEAF_15__},
+{"type":__MUSE_LEAF_16__,"q":__MUSE_LEAF_17__,"o":[__MUSE_LEAF_18__,__MUSE_LEAF_19__,__MUSE_LEAF_20__,__MUSE_LEAF_21__],"options":[__MUSE_LEAF_22__,__MUSE_LEAF_23__,__MUSE_LEAF_24__,__MUSE_LEAF_25__],"a":__MUSE_LEAF_26__,"why":__MUSE_LEAF_27__},
+{"type":__MUSE_LEAF_28__,"q":__MUSE_LEAF_29__,"o":[__MUSE_LEAF_30__,__MUSE_LEAF_31__,__MUSE_LEAF_32__],"options":[__MUSE_LEAF_33__,__MUSE_LEAF_34__,__MUSE_LEAF_35__],"a":__MUSE_LEAF_36__,"why":__MUSE_LEAF_37__},
+{"type":__MUSE_LEAF_38__,"q":__MUSE_LEAF_39__,"o":[__MUSE_LEAF_40__,__MUSE_LEAF_41__,__MUSE_LEAF_42__,__MUSE_LEAF_43__],"options":[__MUSE_LEAF_44__,__MUSE_LEAF_45__,__MUSE_LEAF_46__,__MUSE_LEAF_47__],"a":__MUSE_LEAF_48__,"why":__MUSE_LEAF_49__},
+{"type":__MUSE_LEAF_50__,"q":__MUSE_LEAF_51__,"o":[__MUSE_LEAF_52__,__MUSE_LEAF_53__,__MUSE_LEAF_54__,__MUSE_LEAF_55__],"options":[__MUSE_LEAF_56__,__MUSE_LEAF_57__,__MUSE_LEAF_58__,__MUSE_LEAF_59__],"a":__MUSE_LEAF_60__,"why":__MUSE_LEAF_61__},
+{"type":__MUSE_LEAF_62__,"q":__MUSE_LEAF_63__,"o":[__MUSE_LEAF_64__,__MUSE_LEAF_65__,__MUSE_LEAF_66__],"options":[__MUSE_LEAF_67__,__MUSE_LEAF_68__,__MUSE_LEAF_69__],"a":__MUSE_LEAF_70__,"why":__MUSE_LEAF_71__},
+{"type":__MUSE_LEAF_72__,"q":__MUSE_LEAF_73__,"o":[__MUSE_LEAF_74__,__MUSE_LEAF_75__,__MUSE_LEAF_76__,__MUSE_LEAF_77__],"options":[__MUSE_LEAF_78__,__MUSE_LEAF_79__,__MUSE_LEAF_80__,__MUSE_LEAF_81__],"a":__MUSE_LEAF_82__,"why":__MUSE_LEAF_83__},
+{"type":__MUSE_LEAF_84__,"q":__MUSE_LEAF_85__,"o":[__MUSE_LEAF_86__,__MUSE_LEAF_87__,__MUSE_LEAF_88__],"options":[__MUSE_LEAF_89__,__MUSE_LEAF_90__,__MUSE_LEAF_91__],"a":__MUSE_LEAF_92__,"why":__MUSE_LEAF_93__},
+{"type":__MUSE_LEAF_94__,"q":__MUSE_LEAF_95__,"o":[__MUSE_LEAF_96__,__MUSE_LEAF_97__,__MUSE_LEAF_98__,__MUSE_LEAF_99__],"options":[__MUSE_LEAF_100__,__MUSE_LEAF_101__,__MUSE_LEAF_102__,__MUSE_LEAF_103__],"a":__MUSE_LEAF_104__,"why":__MUSE_LEAF_105__},
+{"type":__MUSE_LEAF_106__,"q":__MUSE_LEAF_107__,"o":[__MUSE_LEAF_108__,__MUSE_LEAF_109__,__MUSE_LEAF_110__,__MUSE_LEAF_111__],"options":[__MUSE_LEAF_112__,__MUSE_LEAF_113__,__MUSE_LEAF_114__,__MUSE_LEAF_115__],"a":__MUSE_LEAF_116__,"why":__MUSE_LEAF_117__},
+{"type":__MUSE_LEAF_118__,"q":__MUSE_LEAF_119__,"o":[__MUSE_LEAF_120__,__MUSE_LEAF_121__,__MUSE_LEAF_122__],"options":[__MUSE_LEAF_123__,__MUSE_LEAF_124__,__MUSE_LEAF_125__],"a":__MUSE_LEAF_126__,"why":__MUSE_LEAF_127__},
+{"type":__MUSE_LEAF_128__,"q":__MUSE_LEAF_129__,"o":[__MUSE_LEAF_130__,__MUSE_LEAF_131__,__MUSE_LEAF_132__,__MUSE_LEAF_133__],"options":[__MUSE_LEAF_134__,__MUSE_LEAF_135__,__MUSE_LEAF_136__,__MUSE_LEAF_137__],"a":__MUSE_LEAF_138__,"why":__MUSE_LEAF_139__},
+{"type":__MUSE_LEAF_140__,"q":__MUSE_LEAF_141__,"o":[__MUSE_LEAF_142__,__MUSE_LEAF_143__,__MUSE_LEAF_144__,__MUSE_LEAF_145__],"options":[__MUSE_LEAF_146__,__MUSE_LEAF_147__,__MUSE_LEAF_148__,__MUSE_LEAF_149__],"a":__MUSE_LEAF_150__,"why":__MUSE_LEAF_151__},
+{"type": __MUSE_LEAF_152__, "q": __MUSE_LEAF_153__, "o": [__MUSE_LEAF_154__, __MUSE_LEAF_155__, __MUSE_LEAF_156__], "options": [__MUSE_LEAF_157__, __MUSE_LEAF_158__, __MUSE_LEAF_159__], "a": __MUSE_LEAF_160__, "why": __MUSE_LEAF_161__}, // v207-NG
+{"type": __MUSE_LEAF_162__, "q": __MUSE_LEAF_163__, "o": [__MUSE_LEAF_164__, __MUSE_LEAF_165__, __MUSE_LEAF_166__], "options": [__MUSE_LEAF_167__, __MUSE_LEAF_168__, __MUSE_LEAF_169__], "a": __MUSE_LEAF_170__, "why": __MUSE_LEAF_171__}, // v207-NG
+{"type": __MUSE_LEAF_172__, "q": __MUSE_LEAF_173__, "o": [__MUSE_LEAF_174__, __MUSE_LEAF_175__, __MUSE_LEAF_176__], "options": [__MUSE_LEAF_177__, __MUSE_LEAF_178__, __MUSE_LEAF_179__], "a": __MUSE_LEAF_180__, "why": __MUSE_LEAF_181__} // v208-YES
+],
+"translation":__MUSE_LEAF_182__,
+"phrases":[{"en":__MUSE_LEAF_183__,"vi":__MUSE_LEAF_184__},{"en":__MUSE_LEAF_185__,"vi":__MUSE_LEAF_186__},{"en":__MUSE_LEAF_187__,"vi":__MUSE_LEAF_188__},{"en":__MUSE_LEAF_189__,"vi":__MUSE_LEAF_190__},{"en":__MUSE_LEAF_191__,"vi":__MUSE_LEAF_192__}]},
+{"topic":__MUSE_LEAF_193__,"level":__MUSE_LEAF_194__,"title":__MUSE_LEAF_195__,
+"text":__MUSE_LEAF_196__,
+"questions":[
+{"type":__MUSE_LEAF_197__,"q":__MUSE_LEAF_198__,"o":[__MUSE_LEAF_199__,__MUSE_LEAF_200__,__MUSE_LEAF_201__,__MUSE_LEAF_202__],"options":[__MUSE_LEAF_203__,__MUSE_LEAF_204__,__MUSE_LEAF_205__,__MUSE_LEAF_206__],"a":__MUSE_LEAF_207__,"why":__MUSE_LEAF_208__},
+{"type":__MUSE_LEAF_209__,"q":__MUSE_LEAF_210__,"o":[__MUSE_LEAF_211__,__MUSE_LEAF_212__,__MUSE_LEAF_213__,__MUSE_LEAF_214__],"options":[__MUSE_LEAF_215__,__MUSE_LEAF_216__,__MUSE_LEAF_217__,__MUSE_LEAF_218__],"a":__MUSE_LEAF_219__,"why":__MUSE_LEAF_220__},
+{"type":__MUSE_LEAF_221__,"q":__MUSE_LEAF_222__,"o":[__MUSE_LEAF_223__,__MUSE_LEAF_224__,__MUSE_LEAF_225__],"options":[__MUSE_LEAF_226__,__MUSE_LEAF_227__,__MUSE_LEAF_228__],"a":__MUSE_LEAF_229__,"why":__MUSE_LEAF_230__},
+{"type":__MUSE_LEAF_231__,"q":__MUSE_LEAF_232__,"o":[__MUSE_LEAF_233__,__MUSE_LEAF_234__,__MUSE_LEAF_235__,__MUSE_LEAF_236__],"options":[__MUSE_LEAF_237__,__MUSE_LEAF_238__,__MUSE_LEAF_239__,__MUSE_LEAF_240__],"a":__MUSE_LEAF_241__,"why":__MUSE_LEAF_242__},
+{"type":__MUSE_LEAF_243__,"q":__MUSE_LEAF_244__,"o":[__MUSE_LEAF_245__,__MUSE_LEAF_246__,__MUSE_LEAF_247__,__MUSE_LEAF_248__],"options":[__MUSE_LEAF_249__,__MUSE_LEAF_250__,__MUSE_LEAF_251__,__MUSE_LEAF_252__],"a":__MUSE_LEAF_253__,"why":__MUSE_LEAF_254__},
+{"type":__MUSE_LEAF_255__,"q":__MUSE_LEAF_256__,"o":[__MUSE_LEAF_257__,__MUSE_LEAF_258__,__MUSE_LEAF_259__],"options":[__MUSE_LEAF_260__,__MUSE_LEAF_261__,__MUSE_LEAF_262__],"a":__MUSE_LEAF_263__,"why":__MUSE_LEAF_264__},
+{"type":__MUSE_LEAF_265__,"q":__MUSE_LEAF_266__,"o":[__MUSE_LEAF_267__,__MUSE_LEAF_268__,__MUSE_LEAF_269__,__MUSE_LEAF_270__],"options":[__MUSE_LEAF_271__,__MUSE_LEAF_272__,__MUSE_LEAF_273__,__MUSE_LEAF_274__],"a":__MUSE_LEAF_275__,"why":__MUSE_LEAF_276__},
+{"type":__MUSE_LEAF_277__,"q":__MUSE_LEAF_278__,"o":[__MUSE_LEAF_279__,__MUSE_LEAF_280__,__MUSE_LEAF_281__],"options":[__MUSE_LEAF_282__,__MUSE_LEAF_283__,__MUSE_LEAF_284__],"a":__MUSE_LEAF_285__,"why":__MUSE_LEAF_286__},
+{"type":__MUSE_LEAF_287__,"q":__MUSE_LEAF_288__,"o":[__MUSE_LEAF_289__,__MUSE_LEAF_290__,__MUSE_LEAF_291__,__MUSE_LEAF_292__],"options":[__MUSE_LEAF_293__,__MUSE_LEAF_294__,__MUSE_LEAF_295__,__MUSE_LEAF_296__],"a":__MUSE_LEAF_297__,"why":__MUSE_LEAF_298__},
+{"type":__MUSE_LEAF_299__,"q":__MUSE_LEAF_300__,"o":[__MUSE_LEAF_301__,__MUSE_LEAF_302__,__MUSE_LEAF_303__,__MUSE_LEAF_304__],"options":[__MUSE_LEAF_305__,__MUSE_LEAF_306__,__MUSE_LEAF_307__,__MUSE_LEAF_308__],"a":__MUSE_LEAF_309__,"why":__MUSE_LEAF_310__},
+{"type":__MUSE_LEAF_311__,"q":__MUSE_LEAF_312__,"o":[__MUSE_LEAF_313__,__MUSE_LEAF_314__,__MUSE_LEAF_315__],"options":[__MUSE_LEAF_316__,__MUSE_LEAF_317__,__MUSE_LEAF_318__],"a":__MUSE_LEAF_319__,"why":__MUSE_LEAF_320__},
+{"type":__MUSE_LEAF_321__,"q":__MUSE_LEAF_322__,"o":[__MUSE_LEAF_323__,__MUSE_LEAF_324__,__MUSE_LEAF_325__,__MUSE_LEAF_326__],"options":[__MUSE_LEAF_327__,__MUSE_LEAF_328__,__MUSE_LEAF_329__,__MUSE_LEAF_330__],"a":__MUSE_LEAF_331__,"why":__MUSE_LEAF_332__},
+{"type":__MUSE_LEAF_333__,"q":__MUSE_LEAF_334__,"o":[__MUSE_LEAF_335__,__MUSE_LEAF_336__,__MUSE_LEAF_337__,__MUSE_LEAF_338__],"options":[__MUSE_LEAF_339__,__MUSE_LEAF_340__,__MUSE_LEAF_341__,__MUSE_LEAF_342__],"a":__MUSE_LEAF_343__,"why":__MUSE_LEAF_344__},
+{"type": __MUSE_LEAF_345__, "q": __MUSE_LEAF_346__, "o": [__MUSE_LEAF_347__, __MUSE_LEAF_348__, __MUSE_LEAF_349__], "options": [__MUSE_LEAF_350__, __MUSE_LEAF_351__, __MUSE_LEAF_352__], "a": __MUSE_LEAF_353__, "why": __MUSE_LEAF_354__}, // v207-NG
+{"type": __MUSE_LEAF_355__, "q": __MUSE_LEAF_356__, "o": [__MUSE_LEAF_357__, __MUSE_LEAF_358__, __MUSE_LEAF_359__], "options": [__MUSE_LEAF_360__, __MUSE_LEAF_361__, __MUSE_LEAF_362__], "a": __MUSE_LEAF_363__, "why": __MUSE_LEAF_364__} // v207-NG
+],
+"translation":__MUSE_LEAF_365__,
+"phrases":[{"en":__MUSE_LEAF_366__,"vi":__MUSE_LEAF_367__},{"en":__MUSE_LEAF_368__,"vi":__MUSE_LEAF_369__},{"en":__MUSE_LEAF_370__,"vi":__MUSE_LEAF_371__},{"en":__MUSE_LEAF_372__,"vi":__MUSE_LEAF_373__},{"en":__MUSE_LEAF_374__,"vi":__MUSE_LEAF_375__}]},
+{"topic":__MUSE_LEAF_376__,"level":__MUSE_LEAF_377__,"title":__MUSE_LEAF_378__,
+"text":__MUSE_LEAF_379__,
+"questions":[
+{"type":__MUSE_LEAF_380__,"q":__MUSE_LEAF_381__,"o":[__MUSE_LEAF_382__,__MUSE_LEAF_383__,__MUSE_LEAF_384__,__MUSE_LEAF_385__],"options":[__MUSE_LEAF_386__,__MUSE_LEAF_387__,__MUSE_LEAF_388__,__MUSE_LEAF_389__],"a":__MUSE_LEAF_390__,"why":__MUSE_LEAF_391__},
+{"type":__MUSE_LEAF_392__,"q":__MUSE_LEAF_393__,"o":[__MUSE_LEAF_394__,__MUSE_LEAF_395__,__MUSE_LEAF_396__,__MUSE_LEAF_397__],"options":[__MUSE_LEAF_398__,__MUSE_LEAF_399__,__MUSE_LEAF_400__,__MUSE_LEAF_401__],"a":__MUSE_LEAF_402__,"why":__MUSE_LEAF_403__},
+{"type":__MUSE_LEAF_404__,"q":__MUSE_LEAF_405__,"o":[__MUSE_LEAF_406__,__MUSE_LEAF_407__,__MUSE_LEAF_408__],"options":[__MUSE_LEAF_409__,__MUSE_LEAF_410__,__MUSE_LEAF_411__],"a":__MUSE_LEAF_412__,"why":__MUSE_LEAF_413__},
+{"type":__MUSE_LEAF_414__,"q":__MUSE_LEAF_415__,"o":[__MUSE_LEAF_416__,__MUSE_LEAF_417__,__MUSE_LEAF_418__,__MUSE_LEAF_419__],"options":[__MUSE_LEAF_420__,__MUSE_LEAF_421__,__MUSE_LEAF_422__,__MUSE_LEAF_423__],"a":__MUSE_LEAF_424__,"why":__MUSE_LEAF_425__},
+{"type":__MUSE_LEAF_426__,"q":__MUSE_LEAF_427__,"o":[__MUSE_LEAF_428__,__MUSE_LEAF_429__,__MUSE_LEAF_430__,__MUSE_LEAF_431__],"options":[__MUSE_LEAF_432__,__MUSE_LEAF_433__,__MUSE_LEAF_434__,__MUSE_LEAF_435__],"a":__MUSE_LEAF_436__,"why":__MUSE_LEAF_437__},
+{"type":__MUSE_LEAF_438__,"q":__MUSE_LEAF_439__,"o":[__MUSE_LEAF_440__,__MUSE_LEAF_441__,__MUSE_LEAF_442__],"options":[__MUSE_LEAF_443__,__MUSE_LEAF_444__,__MUSE_LEAF_445__],"a":__MUSE_LEAF_446__,"why":__MUSE_LEAF_447__},
+{"type":__MUSE_LEAF_448__,"q":__MUSE_LEAF_449__,"o":[__MUSE_LEAF_450__,__MUSE_LEAF_451__,__MUSE_LEAF_452__,__MUSE_LEAF_453__],"options":[__MUSE_LEAF_454__,__MUSE_LEAF_455__,__MUSE_LEAF_456__,__MUSE_LEAF_457__],"a":__MUSE_LEAF_458__,"why":__MUSE_LEAF_459__},
+{"type":__MUSE_LEAF_460__,"q":__MUSE_LEAF_461__,"o":[__MUSE_LEAF_462__,__MUSE_LEAF_463__,__MUSE_LEAF_464__],"options":[__MUSE_LEAF_465__,__MUSE_LEAF_466__,__MUSE_LEAF_467__],"a":__MUSE_LEAF_468__,"why":__MUSE_LEAF_469__},
+{"type":__MUSE_LEAF_470__,"q":__MUSE_LEAF_471__,"o":[__MUSE_LEAF_472__,__MUSE_LEAF_473__,__MUSE_LEAF_474__,__MUSE_LEAF_475__],"options":[__MUSE_LEAF_476__,__MUSE_LEAF_477__,__MUSE_LEAF_478__,__MUSE_LEAF_479__],"a":__MUSE_LEAF_480__,"why":__MUSE_LEAF_481__},
+{"type":__MUSE_LEAF_482__,"q":__MUSE_LEAF_483__,"o":[__MUSE_LEAF_484__,__MUSE_LEAF_485__,__MUSE_LEAF_486__,__MUSE_LEAF_487__],"options":[__MUSE_LEAF_488__,__MUSE_LEAF_489__,__MUSE_LEAF_490__,__MUSE_LEAF_491__],"a":__MUSE_LEAF_492__,"why":__MUSE_LEAF_493__},
+{"type":__MUSE_LEAF_494__,"q":__MUSE_LEAF_495__,"o":[__MUSE_LEAF_496__,__MUSE_LEAF_497__,__MUSE_LEAF_498__],"options":[__MUSE_LEAF_499__,__MUSE_LEAF_500__,__MUSE_LEAF_501__],"a":__MUSE_LEAF_502__,"why":__MUSE_LEAF_503__},
+{"type":__MUSE_LEAF_504__,"q":__MUSE_LEAF_505__,"o":[__MUSE_LEAF_506__,__MUSE_LEAF_507__,__MUSE_LEAF_508__,__MUSE_LEAF_509__],"options":[__MUSE_LEAF_510__,__MUSE_LEAF_511__,__MUSE_LEAF_512__,__MUSE_LEAF_513__],"a":__MUSE_LEAF_514__,"why":__MUSE_LEAF_515__},
+{"type":__MUSE_LEAF_516__,"q":__MUSE_LEAF_517__,"o":[__MUSE_LEAF_518__,__MUSE_LEAF_519__,__MUSE_LEAF_520__,__MUSE_LEAF_521__],"options":[__MUSE_LEAF_522__,__MUSE_LEAF_523__,__MUSE_LEAF_524__,__MUSE_LEAF_525__],"a":__MUSE_LEAF_526__,"why":__MUSE_LEAF_527__},
+{"type":__MUSE_LEAF_528__,"q":__MUSE_LEAF_529__,"o":[__MUSE_LEAF_530__,__MUSE_LEAF_531__,__MUSE_LEAF_532__,__MUSE_LEAF_533__],"options":[__MUSE_LEAF_534__,__MUSE_LEAF_535__,__MUSE_LEAF_536__,__MUSE_LEAF_537__],"a":__MUSE_LEAF_538__,"why":__MUSE_LEAF_539__},
+{"type": __MUSE_LEAF_540__, "q": __MUSE_LEAF_541__, "o": [__MUSE_LEAF_542__, __MUSE_LEAF_543__, __MUSE_LEAF_544__], "options": [__MUSE_LEAF_545__, __MUSE_LEAF_546__, __MUSE_LEAF_547__], "a": __MUSE_LEAF_548__, "why": __MUSE_LEAF_549__} // v207-NG
+],"translation":__MUSE_LEAF_550__,"phrases":[{"en": __MUSE_LEAF_551__, "vi": __MUSE_LEAF_552__}, {"en": __MUSE_LEAF_553__, "vi": __MUSE_LEAF_554__}, {"en": __MUSE_LEAF_555__, "vi": __MUSE_LEAF_556__}, {"en": __MUSE_LEAF_557__, "vi": __MUSE_LEAF_558__}, {"en": __MUSE_LEAF_559__, "vi": __MUSE_LEAF_560__}]}]

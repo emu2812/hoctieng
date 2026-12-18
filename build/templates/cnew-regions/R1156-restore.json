@@ -1,0 +1,50 @@
+{
+ "[\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “In both countries, arriving late to a meeting is seen as rude”. Vì vậy đáp án “seen as rude in both the US and the UK” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Đoạn 1: In both countries, arriving late to a meeting is seen as rude.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Second, use titles until you are invited to use first names”. Vì vậy đáp án “use titles such as 'Mr Smith' or 'Ms Lee'” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Đoạn 2: use titles until you are invited to use first names.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Make requests with 'Could you please...'”. Vì vậy đáp án “'Could you please...?'” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Đoạn 3: Make requests with “Could you please...” instead of direct orders.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Finally, small talk matters: a short, friendly chat about the weekend before a meeting helps everyone relax”. Vì vậy đáp án “It helps everyone relax” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Đoạn 3: a short, friendly chat about the weekend before a meeting helps everyone relax.\"",
+  "reason": "literal-only-key"
+ }
+}

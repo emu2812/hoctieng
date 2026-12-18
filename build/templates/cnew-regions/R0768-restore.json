@@ -1,0 +1,122 @@
+{
+ "[0,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Step 1: the dirty water flows through screens”. Vì vậy đáp án “screens” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói bước đầu tiên, nước bẩn chảy qua các tấm lọc để loại bỏ vật lớn. Vì vậy đáp án “screens” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Here, sand and small stones sink to the bottom of the tanks, and workers remove them”. Vì vậy đáp án “bottom” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói bước thứ hai, cát và đá nhỏ chìm xuống đáy bể. Vì vậy đáp án “bottom” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Air is pumped into these tanks, and bacteria in the water eat the waste and break it down into harmless substances”. Vì vậy đáp án “bacteria” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói bước thứ ba, không khí được bơm vào bể để vi khuẩn phân hủy chất thải. Vì vậy đáp án “bacteria” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “In these tanks, the clean water rises to the top, while the remaining sludge sinks to the bottom”. Vì vậy đáp án “top” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói bước thứ tư, trong bể lắng, nước sạch nổi lên trên. Vì vậy đáp án “top” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “After that, it is safe to release the water into the river”. Vì vậy đáp án “released into the river” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói sau khi khử trùng bằng clo, nước sạch an toàn để xả ra sông. Vì vậy đáp án released into the river đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Step 1: rainwater is stored in a reservoir behind a large dam”. Vì vậy đáp án “reservoir” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói bước đầu tiên, nước mưa được trữ trong một hồ chứa phía sau đập lớn. Vì vậy đáp án “reservoir” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Step 2: when electricity is needed, water is allowed to flow down through large pipes called penstocks”. Vì vậy đáp án “penstocks” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói bước thứ hai, nước chảy xuống qua các ống lớn gọi là penstock. Vì vậy đáp án “penstocks” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Step 3: at the bottom of the pipes, the fast-moving water hits the blades of turbines and turns them”. Vì vậy đáp án “turbines” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói bước thứ ba, nước chảy nhanh đập vào cánh quạt của tua-bin và làm chúng quay. Vì vậy đáp án “turbines” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Step 4: each turbine is connected to a generator”. Vì vậy đáp án “generator” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói bước thứ tư, mỗi tua-bin nối với một máy phát điện, và máy phát điện sản xuất ra điện. Vì vậy đáp án “generator” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Step 5: finally, transformers increase the voltage of the electricity, so that it can travel long distances through power lines to homes, schools and factories”. Vì vậy đáp án “It goes through transformers and then along power lines” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe giảng viên nói cuối cùng, máy biến áp tăng điện áp để điện có thể truyền đi xa qua đường dây tới nhà dân, trường học và nhà máy. Vì vậy đáp án It goes through transformers and then along power lines đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

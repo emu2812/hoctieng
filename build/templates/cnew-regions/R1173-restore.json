@@ -1,0 +1,50 @@
+{
+ "[0,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The golden rule is simple: criticise the argument, respect the speaker”. Vì vậy đáp án “Criticise the argument, respect the speaker” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Đoạn 1: criticise the argument, respect the speaker.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Phrases like 'I see your point, but...'”. Vì vậy đáp án “'I see your point, but...'” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Đoạn 1: 'I see your point, but...'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Instead of saying 'You are wrong', a debater says 'The evidence suggests a different conclusion' and then gives a reason or an example”. Vì vậy đáp án “Say 'The evidence suggests a different conclusion' and give a reason” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Đoạn 2: 'The evidence suggests a different conclusion'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “In English-speaking cultures, a respectful disagreement is often welcomed as a sign of independent thinking”. Vì vậy đáp án “a sign of independent thinking” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Đoạn 3: a respectful disagreement is often welcomed as a sign of independent thinking.\"",
+  "reason": "literal-only-key"
+ }
+}

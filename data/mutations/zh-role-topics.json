@@ -1,0 +1,165 @@
+{
+  "format": "hoctieng-mutation-table/1",
+  "file": "mutations/zh-role-topics.json",
+  "kind": "zhRoleTopics",
+  "count": 39,
+  "schema": "schemas/mutation-table.json",
+  "entries": [
+    {
+      "id": "benhvien",
+      "topic": "Sức khỏe"
+    },
+    {
+      "id": "benxe",
+      "topic": "Đi lại"
+    },
+    {
+      "id": "cuahang",
+      "topic": "Mua sắm"
+    },
+    {
+      "id": "goidien",
+      "topic": "Hẹn gặp"
+    },
+    {
+      "id": "hoiduong",
+      "topic": "Đi lại"
+    },
+    {
+      "id": "khachsan",
+      "topic": "Du lịch"
+    },
+    {
+      "id": "nhahang",
+      "topic": "Ẩm thực"
+    },
+    {
+      "id": "p3-s2-ro-tro",
+      "topic": "Nhà ở"
+    },
+    {
+      "id": "p3-s2-ro-xebuyt",
+      "topic": "Đi lại"
+    },
+    {
+      "id": "p3-s3-ro-cho",
+      "topic": "Mua sắm"
+    },
+    {
+      "id": "p3-s3-ro-hocline",
+      "topic": "Học tập"
+    },
+    {
+      "id": "p3-s3-ro-que",
+      "topic": "Gia đình"
+    },
+    {
+      "id": "p3-s4-ro-tro",
+      "topic": "Nhà ở"
+    },
+    {
+      "id": "p3-s4-ro-xebuyt",
+      "topic": "Đi lại"
+    },
+    {
+      "id": "p3-s5-ro-hocline",
+      "topic": "Học tập"
+    },
+    {
+      "id": "p3-s5-ro-tro",
+      "topic": "Nhà ở"
+    },
+    {
+      "id": "p3-s6-ro-hocline",
+      "topic": "Học tập"
+    },
+    {
+      "id": "p3-s6-ro-tro",
+      "topic": "Nhà ở"
+    },
+    {
+      "id": "s1-qingcha",
+      "topic": "Ẩm thực"
+    },
+    {
+      "id": "s2-bainian",
+      "topic": "Lễ hội"
+    },
+    {
+      "id": "s3-shangyue",
+      "topic": "Lễ hội"
+    },
+    {
+      "id": "s4-duanwujie",
+      "topic": "Lễ hội"
+    },
+    {
+      "id": "s4-role-khambenh",
+      "topic": "Sức khỏe"
+    },
+    {
+      "id": "s4-role-khieunai",
+      "topic": "Mua sắm"
+    },
+    {
+      "id": "s4-role-phongvan",
+      "topic": "Công việc"
+    },
+    {
+      "id": "s4-role-thuenha",
+      "topic": "Nhà ở"
+    },
+    {
+      "id": "s4-songli",
+      "topic": "Lễ nghi"
+    },
+    {
+      "id": "s5-qingke",
+      "topic": "Ẩm thực"
+    },
+    {
+      "id": "s5-role-hoptac",
+      "topic": "Công việc"
+    },
+    {
+      "id": "s5-role-thuongluong",
+      "topic": "Công việc"
+    },
+    {
+      "id": "s5-role-trahang",
+      "topic": "Mua sắm"
+    },
+    {
+      "id": "s5-role-tuvan",
+      "topic": "Học tập"
+    },
+    {
+      "id": "s6-pachangcheng",
+      "topic": "Lịch sử"
+    },
+    {
+      "id": "s6-role-damphan",
+      "topic": "Công việc"
+    },
+    {
+      "id": "s6-role-datlichkham",
+      "topic": "Sức khỏe"
+    },
+    {
+      "id": "s6-role-doihang",
+      "topic": "Mua sắm"
+    },
+    {
+      "id": "s6-role-tuvannghe",
+      "topic": "Công việc"
+    },
+    {
+      "id": "truonghocrole",
+      "topic": "Học tập"
+    },
+    {
+      "id": "wan-shang",
+      "topic": "Ẩm thực"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{ topic: __MUSE_LEAF_0__, level: __MUSE_LEAF_1__, title: __MUSE_LEAF_2__, text: __MUSE_LEAF_3__, questions: [
+      { type: __MUSE_LEAF_4__, q: __MUSE_LEAF_5__, options: [__MUSE_LEAF_6__, __MUSE_LEAF_7__, __MUSE_LEAF_8__, __MUSE_LEAF_9__], a: __MUSE_LEAF_10__, why: __MUSE_LEAF_11__ },
+      { type: __MUSE_LEAF_12__, q: __MUSE_LEAF_13__, options: [__MUSE_LEAF_14__, __MUSE_LEAF_15__, __MUSE_LEAF_16__, __MUSE_LEAF_17__], a: __MUSE_LEAF_18__, why: __MUSE_LEAF_19__ },
+      { type: __MUSE_LEAF_20__, q: __MUSE_LEAF_21__, options: [__MUSE_LEAF_22__, __MUSE_LEAF_23__, __MUSE_LEAF_24__, __MUSE_LEAF_25__], a: __MUSE_LEAF_26__, why: __MUSE_LEAF_27__ },
+      { type: __MUSE_LEAF_28__, q: __MUSE_LEAF_29__, options: [__MUSE_LEAF_30__, __MUSE_LEAF_31__, __MUSE_LEAF_32__, __MUSE_LEAF_33__], a: __MUSE_LEAF_34__, why: __MUSE_LEAF_35__ },
+      { type: __MUSE_LEAF_36__, q: __MUSE_LEAF_37__, options: [__MUSE_LEAF_38__, __MUSE_LEAF_39__, __MUSE_LEAF_40__, __MUSE_LEAF_41__], a: __MUSE_LEAF_42__, why: __MUSE_LEAF_43__ } ], translation: __MUSE_LEAF_44__, phrases: [{ en: __MUSE_LEAF_45__, vi: __MUSE_LEAF_46__ }, { en: __MUSE_LEAF_47__, vi: __MUSE_LEAF_48__ }, { en: __MUSE_LEAF_49__, vi: __MUSE_LEAF_50__ }] }

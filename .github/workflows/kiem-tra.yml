@@ -1,0 +1,153 @@
+# kiem-tra.yml — 4 cua kiem chay tren moi PR (trang Quan ly, GĐ1).
+#
+# NGUYEN TAC:
+# - Moi cua la 1 job rieng, ten job = ten check ma branch protection yeu cau
+#   (xem BRANCH_PROTECTION_SPEC.md). Cua do = nut "Dang" khoa.
+# - KHONG co cua "byte-khop voi live": build v2.1 KHAC byte voi live theo thiet
+#   ke (JSON compact 1 dong/bo, thu tu key khac, GEN vat chat hoa). Cua 2 chi
+#   kiem build thanh cong + parse duoc + id khong trung + dem khop layout.
+# - Suite day du 591 file KHONG chay tren moi PR (chay lau, RAM lon): cua 4
+#   chi chay tang nhanh (kiem dem + smoke). Tang day du la job rieng
+#   "suite-day-du", chi chay khi PR co nhan "kiem-day-du" hoac duoc dispatch.
+# - GITHUB_TOKEN chi dung de DOC (checkout) — KHONG dung de ghi (ghi bang
+#   GITHUB_TOKEN khong kich hoat workflow moi, bay GitHub §1.11). Workflow nay
+#   khong ghi gi len repo.
+# - Baseline suite v305 bi nhiem (nhieu test nap content.js cu): cua 4 + suite
+#   day du CHI chay tren output build cua PR trong cay test rieng, khong chay
+#   tren cay that, khong nap file cu (xem run-full-suite.sh).
+name: Kiem tra PR (4 cua)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "data/**"
+      - "schema/**"
+      - "build/**"
+      - ".github/**"
+      - "admin.html"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: kiem-tra-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cua-1-schema:
+    name: "Cửa 1 — Schema"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install jsonschema
+      - name: Validate JSON doi theo dung 30 schema that
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 .github/scripts/ci/validate_changed.py --diff \
+              "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}"
+          else
+            python3 .github/scripts/ci/validate_changed.py --all
+          fi
+
+  cua-2-build:
+    name: "Cửa 2 — Build"
+    needs: cua-1-schema
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build JSON -> content.js + content-new.js
+        run: bash .github/scripts/ci/run-build.sh "$GITHUB_WORKSPACE"
+      - name: Parse check (node --check)
+        run: |
+          node --check build/out/content.js
+          node --check build/out/content-new.js
+      - name: ID check (khong trung; dem khop layout)
+        run: node .github/scripts/ci/check_ids.js build/out/content.js build/out/content-new.js .
+      - name: Luu output build (de cua 4 dung lai)
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-out-${{ github.event.pull_request.number || github.run_id }}
+          path: build/out
+          retention-days: 7
+
+  cua-3-video-link:
+    name: "Cửa 3 — Video + Link"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Khoi phuc cache ket qua oEmbed/link 24h
+        uses: actions/cache@v4
+        with:
+          path: .cache/media-cache.json
+          key: media-cache-${{ github.event.pull_request.number || 'main' }}
+          restore-keys: media-cache-
+      - name: Kiem vid/link doi trong PR (oEmbed, khong API key)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 .github/scripts/ci/check_changed_media.py --diff \
+              "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}" \
+              --cache .cache/media-cache.json
+          else
+            echo "workflow_dispatch: khong co PR — bo qua cua 3 (khong co file doi de kiem)"
+          fi
+
+  cua-4-nhanh:
+    name: "Cửa 4 — Suite nhanh"
+    needs: cua-2-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Tai output build cua cua 2
+        uses: actions/download-artifact@v4
+        with:
+          name: build-out-${{ github.event.pull_request.number || github.run_id }}
+          path: build/out
+      - name: Kiem dem + id + smoke tren output build cua PR
+        run: node .github/scripts/ci/fast_checks.js build/out/content.js build/out/content-new.js .
+
+  suite-day-du:
+    name: "Suite đầy đủ (nhãn kiem-day-du)"
+    needs: cua-2-build
+    if: contains(github.event.pull_request.labels.*.name, 'kiem-day-du')
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Tai output build cua cua 2
+        uses: actions/download-artifact@v4
+        with:
+          name: build-out-${{ github.event.pull_request.number || github.run_id }}
+          path: build/out
+      - name: Chay full suite 591 file tren cay test rieng
+        run: bash .github/scripts/ci/run-full-suite.sh "$GITHUB_WORKSPACE" /tmp/hoctieng-test-tree /tmp/hoctieng-suite-logs
+      - name: Luu log suite
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: suite-day-du-${{ github.event.pull_request.number }}
+          path: /tmp/hoctieng-suite-logs
+          retention-days: 14

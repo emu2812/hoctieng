@@ -1,0 +1,1199 @@
+{
+  "format": "hoctieng-mutation-table/1",
+  "file": "mutations/repvocab.json",
+  "kind": "repVocab",
+  "count": 79,
+  "schema": "schemas/mutation-table.json",
+  "entries": [
+    {
+      "set": 95,
+      "card": 15,
+      "oldW": "peeler",
+      "nw": {
+        "w": "towel",
+        "ipa": "/ˈtaʊəl/",
+        "vi": "cái khăn",
+        "col": "a clean towel",
+        "ex": "She dries her hands with a clean towel.",
+        "exv": "Cô ấy lau tay bằng một chiếc khăn sạch."
+      },
+      "pushOldTo": 114,
+      "block": "#26"
+    },
+    {
+      "set": 95,
+      "card": 16,
+      "oldW": "soap",
+      "nw": {
+        "w": "tray",
+        "ipa": "/tɹeɪ/",
+        "vi": "cái khay",
+        "col": "a food tray",
+        "ex": "She puts the cups on a tray.",
+        "exv": "Cô ấy đặt các cốc lên khay."
+      },
+      "pushOldTo": 114,
+      "block": "#26"
+    },
+    {
+      "set": 96,
+      "card": 1,
+      "oldW": "soak",
+      "nw": {
+        "w": "wash",
+        "ipa": "/wɒʃ/",
+        "vi": "rửa",
+        "col": "wash your hands",
+        "ex": "Wash your hands before breakfast.",
+        "exv": "Rửa tay trước bữa sáng."
+      },
+      "pushOldTo": 115,
+      "block": "#26"
+    },
+    {
+      "set": 96,
+      "card": 16,
+      "oldW": "tram",
+      "nw": {
+        "w": "bus",
+        "ipa": "/bʌs/",
+        "vi": "xe buýt",
+        "col": "by bus",
+        "ex": "We go to school by bus.",
+        "exv": "Chúng tôi đi học bằng xe buýt."
+      },
+      "pushOldTo": 120,
+      "block": "#26"
+    },
+    {
+      "set": 97,
+      "card": 2,
+      "oldW": "mate",
+      "nw": {
+        "w": "classmate",
+        "ipa": "/ˈklɑːsmeɪt/",
+        "vi": "bạn cùng lớp",
+        "col": "my classmate",
+        "ex": "My classmate sits next to me.",
+        "exv": "Bạn cùng lớp ngồi cạnh tôi."
+      },
+      "pushOldTo": 39,
+      "block": "#26"
+    },
+    {
+      "set": 97,
+      "card": 18,
+      "oldW": "hum",
+      "nw": {
+        "w": "chat",
+        "ipa": "/tʃæt/",
+        "vi": "trò chuyện",
+        "col": "chat with friends",
+        "ex": "We chat with friends after class.",
+        "exv": "Chúng tôi trò chuyện với bạn bè sau giờ học."
+      },
+      "pushOldTo": 48,
+      "block": "#26"
+    },
+    {
+      "set": 97,
+      "card": 19,
+      "oldW": "doodle",
+      "nw": {
+        "w": "lesson",
+        "ipa": "/ˈlesn/",
+        "vi": "bài học",
+        "col": "a new lesson",
+        "ex": "Today we learn a new lesson.",
+        "exv": "Hôm nay chúng tôi học một bài học mới."
+      },
+      "pushOldTo": 48,
+      "block": "#26"
+    },
+    {
+      "set": 100,
+      "card": 17,
+      "oldW": "canyon",
+      "nw": {
+        "w": "paw",
+        "ipa": "/pɔː/",
+        "vi": "bàn chân (thú)",
+        "col": "the dog's paw",
+        "ex": "The dog hurt its paw.",
+        "exv": "Con chó bị đau chân."
+      },
+      "pushOldTo": 14,
+      "block": "#26"
+    },
+    {
+      "set": 101,
+      "card": 0,
+      "oldW": "sanitise",
+      "nw": {
+        "w": "clean",
+        "ipa": "/kliːn/",
+        "vi": "dọn sạch",
+        "col": "clean the room",
+        "ex": "Mum asks me to clean the room.",
+        "exv": "Mẹ nhờ tôi dọn sạch phòng."
+      },
+      "pushOldTo": 56,
+      "block": "#26"
+    },
+    {
+      "set": 101,
+      "card": 2,
+      "oldW": "spotless",
+      "nw": {
+        "w": "tidy",
+        "ipa": "/ˈtaɪdi/",
+        "vi": "gọn gàng",
+        "col": "a tidy room",
+        "ex": "Keep your room tidy.",
+        "exv": "Giữ phòng của bạn gọn gàng."
+      },
+      "pushOldTo": 56,
+      "block": "#26"
+    },
+    {
+      "set": 101,
+      "card": 6,
+      "oldW": "scrub the sink",
+      "nw": {
+        "w": "brush",
+        "ipa": "/bɹʌʃ/",
+        "vi": "chải (lông)",
+        "col": "brush the dog",
+        "ex": "She brushes the dog every morning.",
+        "exv": "Cô ấy chải lông cho chó mỗi sáng."
+      },
+      "pushOldTo": 56,
+      "block": "#26"
+    },
+    {
+      "set": 102,
+      "card": 0,
+      "oldW": "sweltering",
+      "nw": {
+        "w": "warm",
+        "ipa": "/wɔːm/",
+        "vi": "ấm",
+        "col": "warm weather",
+        "ex": "It is warm today.",
+        "exv": "Hôm nay trời ấm."
+      },
+      "pushOldTo": 49,
+      "block": "#26"
+    },
+    {
+      "set": 102,
+      "card": 2,
+      "oldW": "murky",
+      "nw": {
+        "w": "cloudy",
+        "ipa": "/ˈklaʊdi/",
+        "vi": "nhiều mây",
+        "col": "a cloudy day",
+        "ex": "It is a cloudy day.",
+        "exv": "Hôm nay trời nhiều mây."
+      },
+      "pushOldTo": 49,
+      "block": "#26"
+    },
+    {
+      "set": 102,
+      "card": 7,
+      "oldW": "tempest",
+      "nw": {
+        "w": "storm",
+        "ipa": "/stɔːm/",
+        "vi": "cơn bão",
+        "col": "a big storm",
+        "ex": "A big storm is coming.",
+        "exv": "Một cơn bão lớn đang đến."
+      },
+      "pushOldTo": 49,
+      "block": "#26"
+    },
+    {
+      "set": 102,
+      "card": 19,
+      "oldW": "gale",
+      "nw": {
+        "w": "wind",
+        "ipa": "/wɪnd/",
+        "vi": "gió",
+        "col": "strong wind",
+        "ex": "There is a strong wind today.",
+        "exv": "Hôm nay gió mạnh."
+      },
+      "pushOldTo": 49,
+      "block": "#26"
+    },
+    {
+      "set": 103,
+      "card": 19,
+      "oldW": "petrol station",
+      "nw": {
+        "w": "ride",
+        "ipa": "/ɹaɪd/",
+        "vi": "đi (xe)",
+        "col": "ride a bike",
+        "ex": "I ride a bike to school.",
+        "exv": "Tôi đạp xe đi học."
+      },
+      "pushOldTo": 31,
+      "block": "#26"
+    },
+    {
+      "set": 106,
+      "card": 0,
+      "oldW": "migraine",
+      "nw": {
+        "w": "headache",
+        "ipa": "/ˈhedeɪk/",
+        "vi": "đau đầu",
+        "col": "a bad headache",
+        "ex": "I have a bad headache today.",
+        "exv": "Hôm nay tôi bị đau đầu nặng."
+      },
+      "pushOldTo": 79,
+      "block": "#26"
+    },
+    {
+      "set": 106,
+      "card": 4,
+      "oldW": "tremble",
+      "nw": {
+        "w": "cough",
+        "ipa": "/kɒf/",
+        "vi": "ho",
+        "col": "a bad cough",
+        "ex": "He has a bad cough.",
+        "exv": "Anh ấy bị ho nặng."
+      },
+      "pushOldTo": 79,
+      "block": "#26"
+    },
+    {
+      "set": 106,
+      "card": 8,
+      "oldW": "physician",
+      "nw": {
+        "w": "doctor",
+        "ipa": "/ˈdɒktə/",
+        "vi": "bác sĩ",
+        "col": "see a doctor",
+        "ex": "You should see a doctor.",
+        "exv": "Bạn nên đi gặp bác sĩ."
+      },
+      "pushOldTo": 85,
+      "block": "#26"
+    },
+    {
+      "set": 106,
+      "card": 9,
+      "oldW": "orderly",
+      "nw": {
+        "w": "nurse",
+        "ipa": "/nɜːs/",
+        "vi": "y tá",
+        "col": "the nurse",
+        "ex": "The nurse checks my temperature.",
+        "exv": "Y tá đo nhiệt độ cho tôi."
+      },
+      "pushOldTo": 85,
+      "block": "#26"
+    },
+    {
+      "set": 70,
+      "card": 12,
+      "oldW": "innovation",
+      "nw": {
+        "w": "ingenuity",
+        "ipa": "/ˌɪndʒɪˈnjuːɪti/",
+        "vi": "sự khéo léo, óc sáng tạo",
+        "col": "human ingenuity",
+        "ex": "Human ingenuity has produced many useful inventions.",
+        "exv": "Óc sáng tạo của con người đã tạo ra nhiều phát minh hữu ích."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 70,
+      "card": 0,
+      "oldW": "automation",
+      "nw": {
+        "w": "mechanisation",
+        "ipa": "/ˌmekənaɪˈzeɪʃn/",
+        "vi": "sự cơ giới hóa",
+        "col": "the mechanisation of farming",
+        "ex": "The mechanisation of farming has reduced hard manual work.",
+        "exv": "Cơ giới hóa nông nghiệp đã giảm bớt lao động chân tay nặng nhọc."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 70,
+      "card": 15,
+      "oldW": "privacy",
+      "nw": {
+        "w": "secrecy",
+        "ipa": "/ˈsiːkɹəsi/",
+        "vi": "sự bí mật",
+        "col": "in secrecy",
+        "ex": "The talks were held in secrecy.",
+        "exv": "Các cuộc đàm phán được tổ chức trong bí mật."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 70,
+      "card": 16,
+      "oldW": "gadget",
+      "nw": {
+        "w": "wearable",
+        "ipa": "/ˈweəɹəbl/",
+        "vi": "thiết bị đeo được",
+        "col": "a wearable device",
+        "ex": "A smartwatch is a popular wearable device.",
+        "exv": "Đồng hồ thông minh là một thiết bị đeo phổ biến."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 70,
+      "card": 3,
+      "oldW": "breakthrough",
+      "nw": {
+        "w": "advance",
+        "ipa": "/ədˈvɑːns/",
+        "vi": "bước tiến",
+        "col": "a major advance",
+        "ex": "This is a major advance in medicine.",
+        "exv": "Đây là một bước tiến lớn trong y học."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 70,
+      "card": 11,
+      "oldW": "virtual",
+      "nw": {
+        "w": "simulated",
+        "ipa": "/ˈsɪmjʊleɪtɪd/",
+        "vi": "mô phỏng",
+        "col": "a simulated environment",
+        "ex": "Pilots train in a simulated environment.",
+        "exv": "Phi công tập luyện trong môi trường mô phỏng."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 70,
+      "card": 7,
+      "oldW": "cybercrime",
+      "nw": {
+        "w": "phishing",
+        "ipa": "/ˈfɪʃɪŋ/",
+        "vi": "lừa đảo trực tuyến",
+        "col": "a phishing email",
+        "ex": "Do not click on links in a phishing email.",
+        "exv": "Đừng bấm vào liên kết trong email lừa đảo trực tuyến."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 71,
+      "card": 15,
+      "oldW": "assignment",
+      "nw": {
+        "w": "submission",
+        "ipa": "/səbˈmɪʃn/",
+        "vi": "bài nộp",
+        "col": "hand in a submission",
+        "ex": "Students must hand in their submission by Friday.",
+        "exv": "Sinh viên phải nộp bài trước thứ Sáu."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 71,
+      "card": 3,
+      "oldW": "seminar",
+      "nw": {
+        "w": "workshop",
+        "ipa": "/ˈwɜːkʃɒp/",
+        "vi": "hội thảo thực hành",
+        "col": "attend a workshop",
+        "ex": "She attended a workshop on academic writing.",
+        "exv": "Cô ấy đã tham dự một hội thảo thực hành về viết học thuật."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 71,
+      "card": 18,
+      "oldW": "distance learning",
+      "nw": {
+        "w": "online course",
+        "ipa": "/ˈɒnlaɪn kɔːs/",
+        "vi": "khóa học trực tuyến",
+        "col": "take an online course",
+        "ex": "He took an online course in statistics.",
+        "exv": "Anh ấy đã học một khóa trực tuyến về thống kê."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 71,
+      "card": 11,
+      "oldW": "vocational",
+      "nw": {
+        "w": "apprenticeship",
+        "ipa": "/əˈpɹentɪʃɪp/",
+        "vi": "học nghề",
+        "col": "start an apprenticeship",
+        "ex": "After school, he started an apprenticeship with a local company.",
+        "exv": "Sau khi ra trường, anh ấy bắt đầu học nghề tại một công ty địa phương."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 71,
+      "card": 7,
+      "oldW": "plagiarism",
+      "nw": {
+        "w": "collusion",
+        "ipa": "/kəˈluːʒn/",
+        "vi": "sự thông đồng (gian lận)",
+        "col": "accused of collusion",
+        "ex": "Two students were accused of collusion in the exam.",
+        "exv": "Hai sinh viên bị tố thông đồng gian lận trong kỳ thi."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 71,
+      "card": 14,
+      "oldW": "enrol",
+      "nw": {
+        "w": "matriculate",
+        "ipa": "/məˈtɹɪkjʊleɪt/",
+        "vi": "nhập học (đại học)",
+        "col": "matriculate at university",
+        "ex": "She matriculated at Oxford in 2020.",
+        "exv": "Cô ấy nhập học tại Oxford vào năm 2020."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 72,
+      "card": 0,
+      "oldW": "broadcast",
+      "nw": {
+        "w": "telecast",
+        "ipa": "/ˈtelɪkɑːst/",
+        "vi": "chương trình phát sóng (truyền hình)",
+        "col": "a live telecast",
+        "ex": "The match was shown in a live telecast.",
+        "exv": "Trận đấu được chiếu trong chương trình phát sóng trực tiếp."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 72,
+      "card": 1,
+      "oldW": "headline",
+      "nw": {
+        "w": "front page",
+        "ipa": "/ˈfɹʌnt peɪdʒ/",
+        "vi": "trang nhất",
+        "col": "on the front page",
+        "ex": "The story appeared on the front page.",
+        "exv": "Câu chuyện xuất hiện trên trang nhất."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 72,
+      "card": 18,
+      "oldW": "journalism",
+      "nw": {
+        "w": "reporting",
+        "ipa": "/ɹɪˈpɔːtɪŋ/",
+        "vi": "nghề đưa tin",
+        "col": "accurate reporting",
+        "ex": "Accurate reporting helps people trust the news.",
+        "exv": "Đưa tin chính xác giúp mọi người tin tưởng tin tức."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 72,
+      "card": 7,
+      "oldW": "campaign",
+      "nw": {
+        "w": "initiative",
+        "ipa": "/ɪˈnɪʃətɪv/",
+        "vi": "sáng kiến, chiến dịch",
+        "col": "a new initiative",
+        "ex": "The government launched a new initiative to reduce waste.",
+        "exv": "Chính phủ phát động một sáng kiến mới để giảm rác thải."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 72,
+      "card": 9,
+      "oldW": "coverage",
+      "nw": {
+        "w": "publicity",
+        "ipa": "/pʌbˈlɪsəti/",
+        "vi": "sự quảng bá, đưa tin rộng rãi",
+        "col": "gain publicity",
+        "ex": "The event gained a lot of publicity.",
+        "exv": "Sự kiện nhận được nhiều sự đưa tin rộng rãi."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 72,
+      "card": 16,
+      "oldW": "subscription",
+      "nw": {
+        "w": "membership",
+        "ipa": "/ˈmembəʃɪp/",
+        "vi": "tư cách thành viên",
+        "col": "a yearly membership",
+        "ex": "A yearly membership costs fifty dollars.",
+        "exv": "Tư cách thành viên một năm có giá năm mươi đô la."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 73,
+      "card": 0,
+      "oldW": "emission",
+      "nw": {
+        "w": "pollutant",
+        "ipa": "/pəˈluːtənt/",
+        "vi": "chất gây ô nhiễm",
+        "col": "air pollutant",
+        "ex": "Cars are a major source of air pollutants.",
+        "exv": "Ô tô là nguồn chính gây ra các chất ô nhiễm không khí."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 73,
+      "card": 18,
+      "oldW": "carbon footprint",
+      "nw": {
+        "w": "carbon neutral",
+        "ipa": "/ˌkɑːbən ˈnjuːtɹəl/",
+        "vi": "trung hòa các-bon",
+        "col": "become carbon neutral",
+        "ex": "The company aims to become carbon neutral by 2030.",
+        "exv": "Công ty đặt mục tiêu trung hòa các-bon vào năm 2030."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 73,
+      "card": 15,
+      "oldW": "renewable",
+      "nw": {
+        "w": "reusable",
+        "ipa": "/ˌɹiːˈjuːzəbl/",
+        "vi": "tái sử dụng được",
+        "col": "reusable bag",
+        "ex": "Bring a reusable bag when you go shopping.",
+        "exv": "Hãy mang túi tái sử dụng được khi đi mua sắm."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 73,
+      "card": 1,
+      "oldW": "deforestation",
+      "nw": {
+        "w": "logging",
+        "ipa": "/ˈlɒɡɪŋ/",
+        "vi": "việc chặt phá rừng",
+        "col": "illegal logging",
+        "ex": "Illegal logging destroys the homes of many animals.",
+        "exv": "Chặt phá rừng trái phép phá hủy nhà của nhiều loài động vật."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 73,
+      "card": 2,
+      "oldW": "biodiversity",
+      "nw": {
+        "w": "wildlife",
+        "ipa": "/ˈwaɪldlaɪf/",
+        "vi": "động vật hoang dã",
+        "col": "protect wildlife",
+        "ex": "National parks help protect wildlife.",
+        "exv": "Các vườn quốc gia giúp bảo vệ động vật hoang dã."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 73,
+      "card": 3,
+      "oldW": "ecosystem",
+      "nw": {
+        "w": "food web",
+        "ipa": "/ˈfuːd web/",
+        "vi": "lưới thức ăn",
+        "col": "part of the food web",
+        "ex": "Every animal is part of the food web.",
+        "exv": "Mỗi loài động vật đều là một phần của lưới thức ăn."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 73,
+      "card": 8,
+      "oldW": "conservation",
+      "nw": {
+        "w": "safeguarding",
+        "ipa": "/ˈseɪfɡɑːdɪŋ/",
+        "vi": "sự bảo vệ",
+        "col": "the safeguarding of nature",
+        "ex": "The safeguarding of nature needs money and laws.",
+        "exv": "Việc bảo vệ thiên nhiên cần tiền và luật pháp."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 73,
+      "card": 4,
+      "oldW": "habitat",
+      "nw": {
+        "w": "wetland",
+        "ipa": "/ˈwetlənd/",
+        "vi": "vùng đất ngập nước",
+        "col": "protect wetlands",
+        "ex": "Wetlands are home to many birds.",
+        "exv": "Vùng đất ngập nước là nhà của nhiều loài chim."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 73,
+      "card": 14,
+      "oldW": "drought",
+      "nw": {
+        "w": "water shortage",
+        "ipa": "/ˈwɔːtə ˈʃɔːtɪdʒ/",
+        "vi": "sự thiếu nước",
+        "col": "a serious water shortage",
+        "ex": "The town faces a serious water shortage every summer.",
+        "exv": "Thị trấn đối mặt với tình trạng thiếu nước nghiêm trọng mỗi mùa hè."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 73,
+      "card": 5,
+      "oldW": "extinction",
+      "nw": {
+        "w": "endangerment",
+        "ipa": "/ɪnˈdeɪndʒəmənt/",
+        "vi": "sự đe dọa tuyệt chủng",
+        "col": "the endangerment of species",
+        "ex": "Hunting has led to the endangerment of many species.",
+        "exv": "Săn bắn đã khiến nhiều loài bị đe dọa tuyệt chủng."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 73,
+      "card": 16,
+      "oldW": "contamination",
+      "nw": {
+        "w": "toxic waste",
+        "ipa": "/ˈtɒksɪk weɪst/",
+        "vi": "chất thải độc hại",
+        "col": "dump toxic waste",
+        "ex": "Factories must not dump toxic waste into rivers.",
+        "exv": "Các nhà máy không được đổ chất thải độc hại xuống sông."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 74,
+      "card": 1,
+      "oldW": "multinational",
+      "nw": {
+        "w": "transnational",
+        "ipa": "/tɹænzˈnæʃənl/",
+        "vi": "xuyên quốc gia",
+        "col": "a transnational company",
+        "ex": "A transnational company has offices in many countries.",
+        "exv": "Một công ty xuyên quốc gia có văn phòng ở nhiều nước."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 74,
+      "card": 14,
+      "oldW": "export",
+      "nw": {
+        "w": "overseas trade",
+        "ipa": "/ˈəʊvəsiːz tɹeɪd/",
+        "vi": "thương mại với nước ngoài",
+        "col": "grow overseas trade",
+        "ex": "The country wants to grow its overseas trade.",
+        "exv": "Đất nước muốn phát triển thương mại với nước ngoài."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 74,
+      "card": 15,
+      "oldW": "import",
+      "nw": {
+        "w": "influx",
+        "ipa": "/ˈɪnflʌks/",
+        "vi": "sự đổ vào",
+        "col": "an influx of goods",
+        "ex": "An influx of cheap goods can hurt local shops.",
+        "exv": "Sự đổ vào của hàng giá rẻ có thể gây hại cho cửa hàng địa phương."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 74,
+      "card": 2,
+      "oldW": "outsourcing",
+      "nw": {
+        "w": "offshoring",
+        "ipa": "/ˈɒfʃɔːɹɪŋ/",
+        "vi": "chuyển việc ra nước ngoài",
+        "col": "the offshoring of jobs",
+        "ex": "The offshoring of jobs worries many workers.",
+        "exv": "Việc chuyển việc làm ra nước ngoài khiến nhiều người lao động lo lắng."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 74,
+      "card": 10,
+      "oldW": "workforce",
+      "nw": {
+        "w": "labour force",
+        "ipa": "/ˈleɪbə fɔːs/",
+        "vi": "lực lượng lao động",
+        "col": "a skilled labour force",
+        "ex": "The country needs a skilled labour force.",
+        "exv": "Đất nước cần một lực lượng lao động có tay nghề."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 75,
+      "card": 9,
+      "oldW": "revenue",
+      "nw": {
+        "w": "proceeds",
+        "ipa": "/ˈpɹəʊsiːdz/",
+        "vi": "tiền thu được",
+        "col": "the proceeds from sales",
+        "ex": "The proceeds from sales will go to charity.",
+        "exv": "Tiền thu được từ bán hàng sẽ dành cho từ thiện."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 75,
+      "card": 13,
+      "oldW": "profit",
+      "nw": {
+        "w": "earnings",
+        "ipa": "/ˈɜːnɪŋz/",
+        "vi": "thu nhập, lợi nhuận",
+        "col": "annual earnings",
+        "ex": "The company's annual earnings rose by 10%.",
+        "exv": "Thu nhập hằng năm của công ty tăng 10%."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 75,
+      "card": 2,
+      "oldW": "investment",
+      "nw": {
+        "w": "funding",
+        "ipa": "/ˈfʌndɪŋ/",
+        "vi": "nguồn tài trợ",
+        "col": "receive funding",
+        "ex": "The project received funding from the government.",
+        "exv": "Dự án nhận được tài trợ từ chính phủ."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 75,
+      "card": 8,
+      "oldW": "shareholder",
+      "nw": {
+        "w": "stakeholder",
+        "ipa": "/ˈsteɪkhəʊldə/",
+        "vi": "bên liên quan",
+        "col": "key stakeholders",
+        "ex": "The company listens to its key stakeholders.",
+        "exv": "Công ty lắng nghe các bên liên quan chính."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 75,
+      "card": 14,
+      "oldW": "budget",
+      "nw": {
+        "w": "allocation",
+        "ipa": "/ˌæləˈkeɪʃn/",
+        "vi": "sự phân bổ (ngân sách)",
+        "col": "budget allocation",
+        "ex": "The budget allocation for schools increased this year.",
+        "exv": "Ngân sách phân bổ cho trường học tăng trong năm nay."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 75,
+      "card": 7,
+      "oldW": "monopoly",
+      "nw": {
+        "w": "oligopoly",
+        "ipa": "/ˌɒlɪˈɡɒpəli/",
+        "vi": "thị trường độc quyền nhóm",
+        "col": "an oligopoly market",
+        "ex": "Only a few firms control an oligopoly market.",
+        "exv": "Chỉ một vài công ty kiểm soát thị trường độc quyền nhóm."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 75,
+      "card": 10,
+      "oldW": "expenditure",
+      "nw": {
+        "w": "outlay",
+        "ipa": "/ˈaʊtleɪ/",
+        "vi": "chi phí bỏ ra",
+        "col": "a large outlay",
+        "ex": "Buying a house is a large outlay for most families.",
+        "exv": "Mua nhà là một khoản chi lớn đối với hầu hết gia đình."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 77,
+      "card": 16,
+      "oldW": "theory",
+      "nw": {
+        "w": "principle",
+        "ipa": "/ˈpɹɪnsəpl/",
+        "vi": "nguyên lý",
+        "col": "a basic principle",
+        "ex": "This is a basic principle of science.",
+        "exv": "Đây là một nguyên lý cơ bản của khoa học."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 77,
+      "card": 15,
+      "oldW": "discovery",
+      "nw": {
+        "w": "finding",
+        "ipa": "/ˈfaɪndɪŋ/",
+        "vi": "phát hiện (nghiên cứu)",
+        "col": "a key finding",
+        "ex": "A key finding of the study was published last year.",
+        "exv": "Một phát hiện chính của nghiên cứu đã được công bố năm ngoái.",
+        "use": "A finding là một phát hiện riêng lẻ; toàn bộ kết quả nghiên cứu gọi là findings."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 77,
+      "card": 1,
+      "oldW": "laboratory",
+      "nw": {
+        "w": "research centre",
+        "ipa": "/ɹɪˈsɜːtʃ ˈsentə/",
+        "vi": "trung tâm nghiên cứu",
+        "col": "a research centre",
+        "ex": "She works at a research centre in Hanoi.",
+        "exv": "Cô ấy làm việc tại một trung tâm nghiên cứu ở Hà Nội."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 79,
+      "card": 5,
+      "oldW": "appointment",
+      "nw": {
+        "w": "consultation",
+        "ipa": "/ˌkɒnsəlˈteɪʃn/",
+        "vi": "buổi khám",
+        "col": "a medical consultation",
+        "ex": "I have a medical consultation tomorrow.",
+        "exv": "Ngày mai tôi có buổi khám bệnh."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 79,
+      "card": 1,
+      "oldW": "fever",
+      "nw": {
+        "w": "chills",
+        "ipa": "/tʃɪlz/",
+        "vi": "cơn ớn lạnh",
+        "col": "have the chills",
+        "ex": "He has the chills and feels cold.",
+        "exv": "Anh ấy bị ớn lạnh và cảm thấy lạnh."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 79,
+      "card": 2,
+      "oldW": "cough",
+      "nw": {
+        "w": "sniffle",
+        "ipa": "/ˈsnɪfl/",
+        "vi": "sự sụt sịt",
+        "col": "a sniffle",
+        "ex": "She has a sniffle and a runny nose.",
+        "exv": "Cô ấy bị sụt sịt và chảy nước mũi."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 79,
+      "card": 16,
+      "oldW": "sore throat",
+      "nw": {
+        "w": "hoarseness",
+        "ipa": "/ˈhɔːsnəs/",
+        "vi": "sự khàn tiếng",
+        "col": "suffer from hoarseness",
+        "ex": "The singer suffers from hoarseness after the show.",
+        "exv": "Ca sĩ bị khàn tiếng sau buổi biểu diễn."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 79,
+      "card": 3,
+      "oldW": "headache",
+      "nw": {
+        "w": "tension headache",
+        "ipa": "/ˈtenʃn ˈhedeɪk/",
+        "vi": "đau đầu do căng thẳng",
+        "col": "a tension headache",
+        "ex": "Stress at work can cause a tension headache.",
+        "exv": "Căng thẳng trong công việc có thể gây đau đầu do căng thẳng."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 79,
+      "card": 17,
+      "oldW": "stomachache",
+      "nw": {
+        "w": "nausea",
+        "ipa": "/ˈnɔːziə/",
+        "vi": "cảm giác buồn nôn",
+        "col": "feel nauseous",
+        "ex": "The medicine made her feel nauseous.",
+        "exv": "Thuốc khiến cô ấy cảm thấy buồn nôn."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 79,
+      "card": 15,
+      "oldW": "dizzy",
+      "nw": {
+        "w": "light-headed",
+        "ipa": "/ˈlaɪt ˈhedɪd/",
+        "vi": "choáng váng",
+        "col": "feel light-headed",
+        "ex": "I feel light-headed when I stand up too fast.",
+        "exv": "Tôi cảm thấy choáng váng khi đứng dậy quá nhanh."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 79,
+      "card": 11,
+      "oldW": "medicine",
+      "nw": {
+        "w": "remedy",
+        "ipa": "/ˈɹemədi/",
+        "vi": "phương thuốc",
+        "col": "a home remedy",
+        "ex": "Honey and lemon are a home remedy for a cough.",
+        "exv": "Mật ong và chanh là phương thuốc tại nhà trị ho."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 79,
+      "card": 13,
+      "oldW": "clinic",
+      "nw": {
+        "w": "health centre",
+        "ipa": "/ˈhelθ ˈsentə/",
+        "vi": "trung tâm y tế",
+        "col": "the local health centre",
+        "ex": "The local health centre opens at 8 a.m.",
+        "exv": "Trung tâm y tế địa phương mở cửa lúc 8 giờ sáng."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 79,
+      "card": 4,
+      "oldW": "blood pressure",
+      "nw": {
+        "w": "pulse",
+        "ipa": "/pʌls/",
+        "vi": "mạch",
+        "col": "check your pulse",
+        "ex": "The nurse checks your pulse first.",
+        "exv": "Y tá đo mạch của bạn trước."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 79,
+      "card": 18,
+      "oldW": "temperature",
+      "nw": {
+        "w": "body temperature",
+        "ipa": "/ˈbɒdi ˈtempɹətʃə/",
+        "vi": "nhiệt độ cơ thể",
+        "col": "take your body temperature",
+        "ex": "The nurse takes your body temperature with a thermometer.",
+        "exv": "Y tá đo nhiệt độ cơ thể của bạn bằng nhiệt kế."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 79,
+      "card": 14,
+      "oldW": "check-up",
+      "nw": {
+        "w": "screening",
+        "ipa": "/ˈskɹiːnɪŋ/",
+        "vi": "khám sàng lọc",
+        "col": "a health screening",
+        "ex": "A health screening can find problems early.",
+        "exv": "Khám sàng lọc sức khỏe có thể phát hiện sớm vấn đề."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 101,
+      "card": 0,
+      "oldW": "clean",
+      "nw": {
+        "w": "wash the car",
+        "ipa": "/wɒʃ ðə kɑː/",
+        "vi": "rửa xe ô tô",
+        "col": "wash the car",
+        "ex": "Dad asks me to wash the car on Sunday.",
+        "exv": "Bố nhờ tôi rửa xe ô tô vào Chủ nhật.",
+        "use": "Dùng khi rửa xe ô tô bằng nước và xà phòng (wash the car).",
+        "err": "Đừng nhầm wash (rửa bằng nước) với clean (dọn sạch) — rửa xe là 'wash', dọn phòng là 'clean'."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    },
+    {
+      "set": 101,
+      "card": 2,
+      "oldW": "tidy",
+      "nw": {
+        "w": "feed the dog",
+        "ipa": "/fiːd ðə dɒɡ/",
+        "vi": "cho chó ăn",
+        "col": "feed the dog",
+        "ex": "Please feed the dog in the morning.",
+        "exv": "Hãy cho chó ăn vào buổi sáng nhé.",
+        "use": "Dùng khi cho chó ăn (feed the dog).",
+        "err": "Feed là động từ bất quy tắc: feed – fed – fed — 'I fed the dog yesterday' (hôm qua tôi đã cho chó ăn)."
+      },
+      "pushOldTo": null,
+      "block": "#27"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+ "[\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “It tells other people that you do not respect their time”. Vì vậy đáp án “you do not respect their time” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Đoạn 1: It tells other people that you do not respect their time.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “For business meetings, arrive a few minutes early”. Vì vậy đáp án “arrive a few minutes early” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Đoạn 2: For business meetings, arrive a few minutes early.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “If you cannot be on time, send a short message: 'Sorry, I will be ten minutes late.'”. Vì vậy đáp án “send a short message to explain” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Đoạn 2: send a short message: “Sorry, I will be ten minutes late.”\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “For a party, arriving a little late is normal”. Vì vậy đáp án “normal” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Đoạn 3: For a party, arriving a little late is normal.\"",
+  "reason": "literal-only-key"
+ }
+}

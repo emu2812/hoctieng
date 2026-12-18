@@ -1,0 +1,14 @@
+{
+ "[\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Their experience suggests that successful volunteering depends less on money than on organisation: clear tasks, regular hours and a warm welcome for newcomers”. Vì vậy đáp án “organisation: clear tasks, regular hours and a warm welcome for newcomers” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[\"whyOrig\"]": {
+  "raw": "\"Đoạn cuối: 'successful volunteering depends less on money than on organisation: clear tasks, regular hours and a warm welcome for newcomers'.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

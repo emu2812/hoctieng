@@ -1,0 +1,1202 @@
+{
+ "[0,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Lan reads a book for twenty minutes before she goes to bed every night”. Vì vậy đáp án “20 minutes.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: twenty minutes before she goes to bed.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “She likes short stories because they are easy to finish”. Vì vậy đáp án “Because they are easy to finish.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: short stories because they are easy to finish.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Her mother says reading helps her sleep better than watching videos”. Vì vậy đáp án “Sleeping better than watching videos.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: reading helps her sleep better than watching videos.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “She has read twelve books this year, and she wants to read twenty by December”. Vì vậy đáp án “Has read 12 books, wants to read 20.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: twelve books this year, twenty by December.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “When she reads, her mind becomes calm, and she falls asleep quickly”. Vì vậy đáp án “It becomes calm, and she falls asleep quickly.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: her mind becomes calm, and she falls asleep quickly.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “In the Mekong Delta, many people buy and sell goods on boats”. Vì vậy đáp án “In the Mekong Delta.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: In the Mekong Delta.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Early in the morning, hundreds of boats gather on the river”. Vì vậy đáp án “Early in the morning.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: Early in the morning.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Each boat sells one main product, such as pineapples, watermelons or coffee”. Vì vậy đáp án “One main product, for example pineapples, watermelons or coffee.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: Each boat sells one main product.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Sellers hang a sample of their product on a long pole so buyers can see it from far away”. Vì vậy đáp án “Hang a sample of the product on a long pole.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: hang a sample on a long pole.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Tourists love to visit these markets because they are colourful, noisy and full of life”. Vì vậy đáp án “Because it is colourful, noisy and full of life.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: colourful, noisy and full of life.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Every morning at 5:30, Mr Tuan goes to the park near his house”. Vì vậy đáp án “5:30.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: at 5:30.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “He walks for thirty minutes, then does gentle exercises with a group of old friends”. Vì vậy đáp án “30 minutes, then does gentle exercises with his group of older friends.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: walks for thirty minutes, then does gentle exercises.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “They stretch their arms and legs, breathe deeply, and laugh a lot”. Vì vậy đáp án “Stretching arms and legs, breathing deeply, laughing a lot.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: stretch arms and legs, breathe deeply, laugh a lot.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Mr Tuan says morning exercise gives him energy for the whole day”. Vì vậy đáp án “Energy for the whole day.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: gives him energy for the whole day.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “He has done this for ten years, and he has never felt better”. Vì vậy đáp án “10 years.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: for ten years.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Hoa learns English by watching films with English subtitles”. Vì vậy đáp án “By watching films with English subtitles.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: watching films with English subtitles.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “At first, she understood only a few words”. Vì vậy đáp án “Only a few words.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: only a few words.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “After six months, she can understand most of a simple film”. Vì vậy đáp án “Understand most of a simple film.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: understand most of a simple film.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “She writes new words in a small notebook and practises them the next day”. Vì vậy đáp án “Writes them in a small notebook and practises them the next day.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: writes new words in a notebook and practises them the next day.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Her teacher says this method works because films show real conversations, not just textbook sentences”. Vì vậy đáp án “Films show real conversations, not just textbook sentences.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: films show real conversations, not just textbook sentences.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Several Vietnamese cities now offer public bicycles that anyone can rent with a phone app”. Vì vậy đáp án “With a phone app.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: rent with a phone app.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Users unlock a bike, ride it to another station, and lock it again”. Vì vậy đáp án “Unlocks it, rides to another station, locks it again.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: unlock, ride to another station, lock again.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The first thirty minutes are often free, so short trips cost nothing”. Vì vậy đáp án “Usually free, so short trips cost nothing.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: first thirty minutes are often free.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Supporters say public bikes reduce traffic and pollution”. Vì vậy đáp án “Less traffic and less pollution.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: reduce traffic and pollution.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Critics worry about broken bikes and bikes left in the wrong places. Cities are solving these problems by repairing bikes quickly and fining users who leave bikes badly”. Vì vậy đáp án “Repairs bikes quickly and fines users who leave them in the wrong place.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: repairing bikes quickly and fining users.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Many teachers now ask students to work in groups because group work teaches more than subject knowledge”. Vì vậy đáp án “Because group work teaches more than subject knowledge.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: group work teaches more than subject knowledge.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “In a group, students must explain their ideas, listen to others, and agree on a plan”. Vì vậy đáp án “Explain ideas, listen to others, agree on a plan.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: explain ideas, listen, agree on a plan.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Group work is not always easy: sometimes one person does all the work, or members disagree”. Vì vậy đáp án “Sometimes one person does all the work, or members disagree.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: one person does all the work, or members disagree.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Good teachers solve this by giving each member a clear role and by marking both the group result and each person's contribution”. Vì vậy đáp án “Gives each member a clear role and marks both the group result and each person's contribution.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: clear role + mark group result and each contribution.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “These skills are useful in almost every job”. Vì vậy đáp án “In almost every job.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: useful in almost every job.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “In some remote villages, people still collect water from rivers and wells”. Vì vậy đáp án “From rivers and wells.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: rivers and wells.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “This water may look clean, but it can contain bacteria that cause stomach diseases”. Vì vậy đáp án “Bacteria that cause stomach diseases.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: bacteria that cause stomach diseases.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “A simple solution is a ceramic water filter, which costs little and lasts for years”. Vì vậy đáp án “A ceramic water filter, cheap and lasting for years.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: ceramic water filter, costs little, lasts for years.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Health workers teach families how to use and clean the filter”. Vì vậy đáp án “How to use and clean the filter.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: how to use and clean the filter.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “After one year of using filters, several villages reported far fewer cases of diarrhoea, especially among young children”. Vì vậy đáp án “Far fewer cases of diarrhoea, especially among young children.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: far fewer cases of diarrhoea, especially among young children.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “A digital library lets readers borrow e-books without visiting a building”. Vì vậy đáp án “Borrow e-books without visiting a building.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: borrow e-books without visiting a building.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “A student in a small town can read the same books as a student in a big city, as long as both have internet access”. Vì vậy đáp án “Internet.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: as long as both have internet access.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Digital libraries also save space and money: one server can hold more books than a large building”. Vì vậy đáp án “Space and money: one server holds more books than a large building.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: save space and money.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “However, some readers still prefer paper books because they like turning real pages and because screens hurt their eyes after a long time”. Vì vậy đáp án “They like turning real pages, and screens tire their eyes after a long time.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: turning real pages, screens hurt eyes.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The best libraries today offer both: paper books for those who love them, and e-books for those who need them quickly”. Vì vậy đáp án “Both: paper books for paper-book lovers, e-books for people who need them quickly.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: offer both.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Nam eats breakfast at home before school. His mother cooks rice porridge with chicken, or bread with eggs”. Vì vậy đáp án “At home; rice porridge with chicken or bread with eggs.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: at home; rice porridge with chicken, or bread with eggs.\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Nam says a good breakfast helps him concentrate in class”. Vì vậy đáp án “Concentrating in class.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: helps him concentrate in class.\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “His friend Binh often skips breakfast because he wakes up late”. Vì vậy đáp án “Because he gets up late.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: wakes up late.\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Binh feels tired by 10 a.m. and cannot focus”. Vì vậy đáp án “Tired and unable to concentrate.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: feels tired by 10 a.m. and cannot focus.\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Their teacher tells the class: never skip breakfast, even if you are in a hurry”. Vì vậy đáp án “Never skip breakfast, even when you are in a hurry.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: never skip breakfast, even if you are in a hurry.\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Mrs Hoa grows vegetables on her small balcony”. Vì vậy đáp án “On a small balcony.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: on her small balcony.\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “She plants morning glory, herbs and chilli in old boxes”. Vì vậy đáp án “Morning glory, herbs and chilli, in old boxes.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: morning glory, herbs and chilli in old boxes.\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Every morning, she waters them and checks for insects”. Vì vậy đáp án “Waters them and checks for insects.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: waters them and checks for insects.\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Her vegetables are fresh, safe and free”. Vì vậy đáp án “Fresh, safe and free.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: fresh, safe and free.\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “She says growing vegetables is relaxing, and her grandchildren love to pick them”. Vì vậy đáp án “Pick vegetables.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: grandchildren love to pick them.\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Responsible travel means enjoying a place without harming it”. Vì vậy đáp án “Enjoying a place without harming it.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: enjoying a place without harming it.\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Tourists should not leave rubbish on beaches, should not buy products made from endangered animals, and should respect local customs”. Vì vậy đáp án “Leave rubbish on the beach, buy products from endangered animals, and disrespect local customs.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: should not leave rubbish, buy endangered products, disrespect customs.\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Small actions matter: using a refillable bottle, walking instead of driving short distances, and eating at local restaurants help both the environment and local people”. Vì vậy đáp án “Use a refillable bottle, walk instead of driving short distances, eat in local restaurants.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: refillable bottle, walking, local restaurants.\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Travel companies now offer tours that employ local guides and share profits with villages”. Vì vậy đáp án “Tours that employ local guides and share profits with villages.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: employ local guides and share profits with villages.\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Travellers who choose these tours help tourism become a force for good”. Vì vậy đáp án “It helps tourism become a force for good.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: help tourism become a force for good.\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Many learners forget new words quickly because they only read them once”. Vì vậy đáp án “Because they only read them once.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: only read them once.\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Experts suggest a better way: meet a word many times in different contexts”. Vì vậy đáp án “Meeting a word many times in different contexts.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: meet a word many times in different contexts.\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Read it in a story, hear it in a song, use it in a sentence, and review it after one day, three days and one week”. Vì vậy đáp án “Reading in a story, hearing in a song, using in a sentence.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: story, song, sentence.\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Read it in a story, hear it in a song, use it in a sentence, and review it after one day, three days and one week”. Vì vậy đáp án “After 1 day, 3 days and 1 week.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: after one day, three days and one week.\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Ten words learned well are better than fifty words forgotten tomorrow”. Vì vậy đáp án “Better than 50 words forgotten by tomorrow.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: Ten words learned well are better than fifty words forgotten tomorrow.\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Every day, thousands of students ride motorbikes and bicycles to school in Vietnam”. Vì vậy đáp án “By motorbike and bicycle.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: motorbikes and bicycles.\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Many accidents happen because riders do not wear helmets, use phones while riding, or ride too fast”. Vì vậy đáp án “Riders do not wear helmets, use their phones while riding, or ride too fast.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: no helmets, phones, too fast.\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Schools now teach road safety: always wear a helmet, never use a phone while riding, and follow traffic lights”. Vì vậy đáp án “Always wear a helmet, do not use a phone while riding, obey traffic lights.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: helmet, no phone, traffic lights.\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Parents should also set a good example by obeying the rules themselves”. Vì vậy đáp án “Set a good example by obeying the rules themselves.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: set a good example by obeying rules.\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “A few simple habits can save lives”. Vì vậy đáp án “Save lives.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: A few simple habits can save lives.\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “A family can save a lot of electricity with small changes”. Vì vậy đáp án “With small changes.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: small changes.\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Use LED bulbs, which use less power and last longer”. Vì vậy đáp án “They use less electricity and last longer.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: less power and last longer.\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Do not leave the television on standby all night”. Vì vậy đáp án “On standby.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: on standby all night.\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “In summer, use a fan instead of air conditioning when possible, and keep curtains closed during the hottest hours to keep rooms cool”. Vì vậy đáp án “Use a fan, and close the curtains in the hottest hours to keep the room cool.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: fan instead of air conditioning, curtains closed.\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “These habits also save money: a family that follows them can cut its electricity bill by twenty percent or more”. Vì vậy đáp án “20% or more.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: by twenty percent or more.\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Some jobs that exist today may disappear in twenty years, while new jobs that we cannot imagine yet will appear”. Vì vậy đáp án “Some jobs today may disappear, while new jobs we cannot imagine will appear.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: some jobs disappear, new jobs appear.\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Robots and software can already do repetitive tasks faster than humans”. Vì vậy đáp án “Repetitive tasks.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: repetitive tasks faster than humans.\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “However, jobs that need creativity, care for other people, and complex problem-solving are harder to replace”. Vì vậy đáp án “Jobs that need creativity, caring for other people and solving complex problems.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: creativity, care, complex problem-solving.\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “A nurse who comforts a patient, a teacher who inspires a class, and a designer who invents something new all use skills that machines do not have”. Vì vậy đáp án “A nurse comforting a patient, a teacher inspiring pupils, a designer inventing something new.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: nurse, teacher, designer examples.\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The best preparation for the future is not to memorise facts, but to learn how to learn”. Vì vậy đáp án “Not memorising facts, but learning how to learn.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: learn how to learn.\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Many people remember song lyrics from years ago, even when they forget other things”. Vì vậy đáp án “Song lyrics.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: song lyrics from years ago.\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Scientists think music helps memory because songs combine words with rhythm and melody, giving the brain several ways to store the same information”. Vì vậy đáp án “Because songs combine words with rhythm and melody, giving the brain several ways to store the same information.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: words with rhythm and melody, several ways to store.\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “This is why teachers sometimes use songs to teach vocabulary and why patients with memory problems can sometimes sing old songs”. Vì vậy đáp án “Because songs help memory (for the reason above).” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: teachers use songs to teach vocabulary (vì nhạc giúp nhớ).\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “This is why teachers sometimes use songs to teach vocabulary and why patients with memory problems can sometimes sing old songs”. Vì vậy đáp án “Sing old songs.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: patients can sometimes sing old songs.\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Music does not replace study, but it can make learning more enjoyable and more lasting”. Vì vậy đáp án “No; but it can make learning more enjoyable and longer-lasting.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: does not replace study, but makes learning more enjoyable and lasting.\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Mrs Mai goes to the traditional market every morning”. Vì vậy đáp án “Every morning.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: every morning.\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “She buys fresh fish, vegetables and fruit”. Vì vậy đáp án “Fresh fish, vegetables and fruit.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: fresh fish, vegetables and fruit.\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Prices are not fixed: she can bargain a little”. Vì vậy đáp án “No; she can bargain a little.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: Prices are not fixed: she can bargain.\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The market is noisy and crowded, but Mrs Mai loves it”. Vì vậy đáp án “Noisy and crowded, but Mrs Mai loves it.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: noisy and crowded, but Mrs Mai loves it.\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “She says supermarkets are cleaner and quieter, but they do not have the friendly feeling of the market”. Vì vậy đáp án “Supermarkets are cleaner and quieter, but they do not have the friendly feeling of the market.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: supermarkets are cleaner and quieter, but lack friendly feeling.\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The internet gives children access to more knowledge than any library in history”. Vì vậy đáp án “More knowledge than any library in history.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: more knowledge than any library in history.\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “A child can watch science experiments, learn a new language, and talk to friends far away”. Vì vậy đáp án “Watch science experiments, learn a new language, talk to friends far away.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: science experiments, new language, friends far away.\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “However, the internet also has risks: false information, strangers, and games that take too much time”. Vì vậy đáp án “False information, strangers, games that take too much time.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: false information, strangers, games.\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Parents and teachers should teach children to check information, to never share personal details, and to balance online time with outdoor play”. Vì vậy đáp án “Check information, never share personal information, balance time online with playing outside.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: check information, never share personal details, balance online time.\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “With good guidance, the internet is a powerful tool for learning”. Vì vậy đáp án “A powerful tool for learning.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: a powerful tool for learning.\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “They like the smell of new pages and the feeling of holding a book”. Vì vậy đáp án “They like the smell of new pages and the feeling of holding a book.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[18,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: smell of new pages, feeling of holding a book.\"",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Others prefer e-books because one small device can hold thousands of books, and they can read in the dark with a built-in light”. Vì vậy đáp án “A small device holds thousands of books, and they can read in the dark with a built-in light.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[18,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: thousands of books, read in the dark with built-in light.\"",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “E-books are also cheaper and easier to carry when travelling”. Vì vậy đáp án “They are cheaper and easier to carry when travelling.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[18,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: cheaper and easier to carry when travelling.\"",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “There is no right answer: the best choice depends on the reader”. Vì vậy đáp án “No; the best choice depends on the reader.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[18,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: no right answer; depends on the reader.\"",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Many people read both, choosing paper at home and e-books on a journey”. Vì vậy đáp án “They choose paper books at home and e-books when travelling.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[18,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: paper at home and e-books on a journey.\"",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Volunteering means giving your time to help others without pay”. Vì vậy đáp án “Giving time to help others without being paid.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[19,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài: giving time to help others without pay.\"",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Students can volunteer at hospitals, libraries, or environmental clean-ups”. Vì vậy đáp án “In hospitals, libraries, or environmental clean-ups.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[19,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài: hospitals, libraries, environmental clean-ups.\"",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Volunteering teaches responsibility, teamwork and empathy”. Vì vậy đáp án “Responsibility, teamwork and empathy.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[19,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài: responsibility, teamwork and empathy.\"",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “It also looks good on a job application because employers value people who care about their community”. Vì vậy đáp án “Because employers value people who care about the community.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[19,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài: employers value people who care about community.\"",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Most importantly, volunteers often say they gain more than they give: new friends, new skills, and a stronger feeling of belonging”. Vì vậy đáp án “More than they give: new friends, new skills, a stronger sense of belonging.” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[19,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài: gain more than they give: friends, skills, belonging.\"",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

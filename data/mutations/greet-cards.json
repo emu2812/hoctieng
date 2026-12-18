@@ -1,0 +1,199 @@
+{
+  "format": "hoctieng-mutation-table/1",
+  "file": "mutations/greet-cards.json",
+  "kind": "greetCards",
+  "count": 20,
+  "schema": "schemas/mutation-table.json",
+  "topic": "Chào hỏi và giới thiệu",
+  "theme": "Chào hỏi và giới thiệu - Greetings and Introductions",
+  "cards": [
+    {
+      "w": "hello",
+      "ipa": "/həˈləʊ/",
+      "vi": "xin chào",
+      "col": "say hello",
+      "ex": "Hello! I am Anna.",
+      "exv": "Xin chào! Tôi là Anna."
+    },
+    {
+      "w": "name",
+      "ipa": "/neɪm/",
+      "vi": "tên",
+      "col": "my name, your name",
+      "ex": "My name is Linh.",
+      "exv": "Tôi tên là Linh."
+    },
+    {
+      "w": "student",
+      "ipa": "/ˈstjuːdənt/",
+      "vi": "học sinh",
+      "col": "a student",
+      "ex": "I am a student.",
+      "exv": "Tôi là học sinh."
+    },
+    {
+      "w": "teacher",
+      "ipa": "/ˈtiːtʃə/",
+      "vi": "giáo viên",
+      "col": "my teacher",
+      "ex": "I am a teacher.",
+      "exv": "Tôi là giáo viên."
+    },
+    {
+      "w": "friend",
+      "ipa": "/frend/",
+      "vi": "bạn",
+      "col": "my friend, a good friend",
+      "ex": "This is my friend, Anna.",
+      "exv": "Đây là bạn của tôi, Anna."
+    },
+    {
+      "w": "book",
+      "ipa": "/bʊk/",
+      "vi": "quyển sách",
+      "col": "a book, my book",
+      "ex": "This is a book.",
+      "exv": "Đây là một quyển sách."
+    },
+    {
+      "w": "pen",
+      "ipa": "/pen/",
+      "vi": "cây bút",
+      "col": "a pen, my pen",
+      "ex": "This is a pen.",
+      "exv": "Đây là một cây bút."
+    },
+    {
+      "w": "school",
+      "ipa": "/skuːl/",
+      "vi": "trường học",
+      "col": "my school, at school",
+      "ex": "This is my school.",
+      "exv": "Đây là trường học của tôi."
+    },
+    {
+      "w": "big",
+      "ipa": "/bɪɡ/",
+      "vi": "to, lớn",
+      "col": "a big city, a big book",
+      "ex": "Hanoi is a big city.",
+      "exv": "Hà Nội là một thành phố lớn."
+    },
+    {
+      "w": "small",
+      "ipa": "/smɔːl/",
+      "vi": "nhỏ",
+      "col": "a small pen",
+      "ex": "The pen is small.",
+      "exv": "Cây bút thì nhỏ."
+    },
+    {
+      "w": "nice",
+      "ipa": "/naɪs/",
+      "vi": "vui, tốt đẹp",
+      "col": "nice to meet you",
+      "ex": "Nice to meet you, Minh!",
+      "exv": "Rất vui được gặp bạn, Minh!"
+    },
+    {
+      "w": "meet",
+      "ipa": "/miːt/",
+      "vi": "gặp",
+      "col": "meet you, nice to meet you",
+      "ex": "Nice to meet you too, Anna!",
+      "exv": "Tôi cũng rất vui được gặp bạn, Anna!"
+    },
+    {
+      "w": "happy",
+      "ipa": "/ˈhæpi/",
+      "vi": "vui vẻ, hạnh phúc",
+      "col": "happy today, I am happy",
+      "ex": "I am happy today.",
+      "exv": "Hôm nay tôi rất vui."
+    },
+    {
+      "w": "thank",
+      "ipa": "/θæŋk/",
+      "vi": "cảm ơn",
+      "col": "thank you",
+      "ex": "I am fine, thank you.",
+      "exv": "Tôi khỏe, cảm ơn bạn."
+    },
+    {
+      "w": "fine",
+      "ipa": "/faɪn/",
+      "vi": "khỏe, tốt",
+      "col": "I am fine",
+      "ex": "I am fine today.",
+      "exv": "Hôm nay tôi khỏe."
+    },
+    {
+      "w": "today",
+      "ipa": "/təˈdeɪ/",
+      "vi": "hôm nay",
+      "col": "today, happy today",
+      "ex": "How are you today?",
+      "exv": "Hôm nay bạn có khỏe không?"
+    },
+    {
+      "w": "city",
+      "ipa": "/ˈsɪti/",
+      "vi": "thành phố",
+      "col": "a big city",
+      "ex": "It is a big city.",
+      "exv": "Đó là một thành phố lớn."
+    },
+    {
+      "w": "live",
+      "ipa": "/lɪv/",
+      "vi": "sống, ở",
+      "col": "live in Hanoi",
+      "ex": "I live in Hanoi.",
+      "exv": "Tôi sống ở Hà Nội."
+    },
+    {
+      "w": "my",
+      "ipa": "/maɪ/",
+      "vi": "của tôi",
+      "col": "my name, my friend, my school",
+      "ex": "My name is Anna.",
+      "exv": "Tôi tên là Anna."
+    },
+    {
+      "w": "you",
+      "ipa": "/juː/",
+      "vi": "bạn",
+      "col": "thank you, meet you",
+      "ex": "Thank you!",
+      "exv": "Cảm ơn bạn!"
+    }
+  ],
+  "suppFix": {
+    "letter": {
+      "ipa": "/ˈletə/"
+    },
+    "answer": {
+      "ipa": "/ˈɑːnsə/"
+    },
+    "say": {
+      "ex": "Say hello to your teacher.",
+      "exv": "Hãy chào thầy cô giáo của bạn."
+    },
+    "listen": {
+      "ex": "Listen to your teacher, please.",
+      "exv": "Hãy nghe thầy cô giáo của bạn nhé."
+    },
+    "repeat": {
+      "ex": "Please repeat after me: hello.",
+      "exv": "Hãy nhắc lại theo tôi: hello."
+    },
+    "practice": {
+      "ex": "We practice English every day.",
+      "exv": "Chúng ta luyện tập tiếng Anh mỗi ngày."
+    },
+    "sound": {
+      "ex": "Listen! What sound is that?",
+      "exv": "Hãy nghe! Đó là âm gì?"
+    }
+  }
+}

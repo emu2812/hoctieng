@@ -1,0 +1,146 @@
+{
+ "[0,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Homes, schools and shopping malls all have air conditioning”. Vì vậy đáp án “A” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"A là Dubai, thành phố dùng điều hòa ở nhà, trường học và trung tâm mua sắm.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “many people drink iced tea and sit under big trees in the park”. Vì vậy đáp án “B” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"B là Hà Nội, nơi mọi người uống trà đá dưới bóng cây lớn.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “people close the shutters of their windows in the morning”. Vì vậy đáp án “C” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"C là Seville, nơi người dân đóng cửa chớp vào buổi sáng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The streets are narrow, so the tall houses give shade to people who walk there”. Vì vậy đáp án “C” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"C là Seville, nơi đường phố hẹp và nhà cao che bóng mát.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “You open the lid on top and pour cold water into the kettle”. Vì vậy đáp án “lid” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'you open the lid on top' — mở nắp trên cùng để đổ nước vào.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “a metal coil at the bottom becomes very hot”. Vì vậy đáp án “coil” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'a metal coil at the bottom becomes very hot' — cuộn dây kim loại ở đáy nóng lên.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “You press the switch on the side”. Vì vậy đáp án “switch” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'you press the switch on the side' — bấm công tắc ở bên hông.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “you pour the hot water out through the spout at the front”. Vì vậy đáp án “spout” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'you pour the hot water out through the spout at the front' — rót nước nóng qua vòi ở phía trước.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The town swimming pool is open from May to September”. Vì vậy đáp án “May to September” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'the town swimming pool is open from May to September' — hồ bơi mở từ tháng 5 đến tháng 9.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “A ticket for a child under 12 costs 25,000 dong”. Vì vậy đáp án “25,000 dong” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'a ticket for a child under 12 costs 25,000 dong' — vé trẻ em dưới 12 tuổi giá 25.000 đồng.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “There are four lifeguards at the pool every day”. Vì vậy đáp án “four” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'there are four lifeguards at the pool every day' — có bốn nhân viên cứu hộ mỗi ngày.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Swimming lessons for children start at 8 o'clock on Saturday morning”. Vì vậy đáp án “8 o'clock on Saturday morning” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'swimming lessons for children start at 8 o'clock on Saturday morning' — lớp học bơi bắt đầu lúc 8 giờ sáng thứ Bảy.\"",
+  "reason": "literal-only-key"
+ }
+}

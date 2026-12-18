@@ -1,0 +1,1082 @@
+{
+ "[0,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Mai works in a coffee shop on Saturday mornings, and she says the job teaches her to talk to customers politely”. Vì vậy đáp án “In a coffee shop on Saturday mornings” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Mai làm việc ở quán cà phê sáng thứ Bảy vì bài nghe nói Mai làm ở quán cà phê sáng thứ Bảy\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Mai works in a coffee shop on Saturday mornings, and she says the job teaches her to talk to customers politely”. Vì vậy đáp án “To talk to customers politely” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Công việc dạy Mai nói chuyện lịch sự với khách hàng vì bài nghe nói công việc dạy Mai nói chuyện lịch sự với khách\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Nam works as a tutor for younger students, and he says explaining lessons helps him understand his own subjects better”. Vì vậy đáp án “He works as a tutor for younger students” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Nam làm gia sư cho học sinh nhỏ hơn vì bài nghe nói Nam làm gia sư cho học sinh nhỏ hơn\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Nam works as a tutor for younger students, and he says explaining lessons helps him understand his own subjects better”. Vì vậy đáp án “It helps him understand his own subjects better” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Việc giảng bài giúp Nam hiểu rõ hơn môn học của mình vì bài nghe nói giảng bài giúp Nam hiểu môn học của mình hơn\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Both agree that a part-time job should not take more than ten hours a week, because study must come first”. Vì vậy đáp án “Ten hours” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Cả hai đồng ý việc làm thêm không nên quá mười giờ một tuần vì bài nghe nói không nên quá mười giờ một tuần\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A teacher and two students are planning a class trip to a national park”. Vì vậy đáp án “To a national park” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Chuyến dã ngoại đến một vườn quốc gia vì bài nghe nói chuyến đi đến vườn quốc gia\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The teacher says the trip will be on the second Saturday of next month, and the bus will leave school at 7 o'clock in the morning”. Vì vậy đáp án “On the second Saturday of next month” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Chuyến đi vào thứ Bảy thứ hai của tháng tới vì bài nghe nói chuyến đi vào thứ Bảy thứ hai tháng tới\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The teacher says the trip will be on the second Saturday of next month, and the bus will leave school at 7 o'clock in the morning”. Vì vậy đáp án “At 7 o'clock” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Xe buýt rời trường lúc 7 giờ sáng vì bài nghe nói xe rời trường lúc 7 giờ sáng\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Each student should bring a hat, a water bottle, and a raincoat, because the weather in the forest can change quickly”. Vì vậy đáp án “A hat, a water bottle, and a raincoat” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Mỗi học sinh nên mang mũ, chai nước và áo mưa vì bài nghe nói mỗi học sinh mang ba thứ đó\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The trip costs 150,000 dong per student, including lunch”. Vì vậy đáp án “150,000 dong” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Chuyến đi giá 150.000 đồng mỗi học sinh vì bài nghe nêu rõ giá chuyến đi\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Linh likes online lessons because she can watch them again when she does not understand something”. Vì vậy đáp án “Because she can watch them again when she does not understand” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Linh thích bài học trực tuyến vì cô có thể xem lại khi không hiểu, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Tuan prefers face-to-face classes because he can ask the teacher questions at once and talk to friends after class”. Vì vậy đáp án “Because he can ask the teacher questions at once and talk to friends after class” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Tuấn thích lớp trực tiếp vì anh hỏi giáo viên ngay và nói chuyện với bạn sau giờ học, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Both agree that online learning needs strong self-discipline, because it is easy to get distracted at home”. Vì vậy đáp án “Strong self-discipline” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Cả hai đồng ý học trực tuyến cần tính tự giác cao vì bài nghe nói học trực tuyến cần tự giác cao\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Both agree that online learning needs strong self-discipline, because it is easy to get distracted at home”. Vì vậy đáp án “Because it is easy to get distracted at home” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Tính tự giác quan trọng vì ở nhà rất dễ bị xao nhãng, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “They decide to study together twice a week, one day online and one day in the library”. Vì vậy đáp án “Twice a week, one day online and one day in the library” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Họ quyết định học cùng nhau hai lần một tuần, một ngày trực tuyến và một ngày ở thư viện, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Hoa suggests healthy eating, because many young people eat too much fast food”. Vì vậy đáp án “Healthy eating” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Hoa gợi ý ăn uống lành mạnh vì bài nghe nói Hoa gợi ý ăn uống lành mạnh\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Hoa suggests healthy eating, because many young people eat too much fast food”. Vì vậy đáp án “Because many young people eat too much fast food” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Hoa gợi ý ăn uống lành mạnh vì nhiều người trẻ ăn quá nhiều đồ ăn nhanh, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Minh suggests public transport, because traffic in their city is getting worse every year”. Vì vậy đáp án “Because traffic in their city is getting worse every year” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Minh gợi ý giao thông công cộng vì giao thông thành phố ngày càng tệ mỗi năm, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Lan suggests a third topic, reading habits, but the group thinks there is not enough recent data”. Vì vậy đáp án “Because there is not enough recent data” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Nhóm không chọn thói quen đọc vì không có đủ dữ liệu mới, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “In the end, they choose public transport, and they divide the work: Hoa will collect data, Minh will make slides, and Lan will practise the talk”. Vì vậy đáp án “Practise the talk” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Lan sẽ luyện nói vì bài nghe nói Lan luyện bài nói\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Student: I am thinking about a summer internship at a small start-up company”. Vì vậy đáp án “A summer internship at a small start-up company” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Sinh viên đang nghĩ về thực tập hè ở công ty khởi nghiệp nhỏ vì sinh viên nói đang nghĩ về thực tập hè ở công ty khởi nghiệp nhỏ\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Tutor: It can be a good choice, because in a small company you may try many different tasks, from talking to customers to helping with social media”. Vì vậy đáp án “You may try many different tasks” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Lợi thế của công ty nhỏ là được thử nhiều việc khác nhau vì gia sư nói ở công ty nhỏ có thể thử nhiều việc\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Student: But I worry the pay is low and there is no clear training plan”. Vì vậy đáp án “Low pay and no clear training plan” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Sinh viên lo lương thấp và không có kế hoạch đào tạo rõ ràng vì sinh viên nói lo hai điều đó\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Before you accept, ask what you will learn, who will guide you, and how your work will be checked”. Vì vậy đáp án “What you will learn, who will guide you, and how your work will be checked” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Sinh viên nên hỏi sẽ học gì, ai hướng dẫn, và công việc được đánh giá thế nào, theo lời gia sư\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A good internship should give you clear tasks and regular feedback, not just free work”. Vì vậy đáp án “Clear tasks and regular feedback, not just free work” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Thực tập tốt nên cho nhiệm vụ rõ ràng và phản hồi thường xuyên, không chỉ làm việc miễn phí, theo gia sư\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Trees cool the air in summer, because their leaves give shade and release water into the air”. Vì vậy đáp án “Their leaves give shade and release water into the air” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Cây làm mát không khí vì lá tạo bóng mát và thải nước vào không khí, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Trees also clean the air by catching dust on their leaves”. Vì vậy đáp án “By catching dust on their leaves” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Cây làm sạch không khí bằng cách giữ bụi trên lá vì bài giảng nói cây giữ bụi trên lá\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “In addition, green spaces help people feel calmer and encourage them to walk and exercise”. Vì vậy đáp án “They help people feel calmer and encourage walking and exercise” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Không gian xanh giúp mọi người bình tĩnh hơn và khuyến khích đi bộ, tập thể dục, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “However, planting trees is not enough: cities must also protect old trees, water young trees in dry months, and choose kinds of trees that suit the local climate”. Vì vậy đáp án “Protect old trees, water young trees in dry months, and choose suitable kinds of trees” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Thành phố phải bảo vệ cây già, tưới cây non tháng khô, và chọn loại cây phù hợp, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A city with healthy trees is cooler, cleaner, and more pleasant to live in”. Vì vậy đáp án “A city with healthy trees is cooler, cleaner, and more pleasant to live in” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Thông điệp chính là thành phố có cây khỏe mạnh thì mát hơn, sạch hơn và dễ sống hơn, theo câu cuối bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “They found that classrooms use a lot of electricity for lights and air conditioners, even when no one is in the room”. Vì vậy đáp án “Classrooms use a lot of electricity even when empty” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Học sinh phát hiện lớp học dùng nhiều điện ngay cả khi không có ai vì bài nghe nói lớp dùng nhiều điện dù không có ai trong phòng\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Their plan has three parts: put up reminders to turn off lights, ask teachers to set air conditioners at 26 degrees, and check electricity use every week”. Vì vậy đáp án “Put up reminders to turn off lights” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Phần đầu của kế hoạch là dán nhắc nhở tắt đèn vì bài nghe nói kế hoạch gồm dán nhắc nhở tắt đèn\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Their plan has three parts: put up reminders to turn off lights, ask teachers to set air conditioners at 26 degrees, and check electricity use every week”. Vì vậy đáp án “26 degrees” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Họ đề nghị đặt điều hòa ở 26 độ vì bài nghe nói đề nghị đặt điều hòa 26 độ\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Their plan has three parts: put up reminders to turn off lights, ask teachers to set air conditioners at 26 degrees, and check electricity use every week”. Vì vậy đáp án “Every week” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Họ sẽ kiểm tra mức dùng điện mỗi tuần vì bài nghe nói kiểm tra mức dùng điện mỗi tuần\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “They hope the project will cut the school's electricity use by ten per cent in three months”. Vì vậy đáp án “By ten per cent in three months” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Họ hy vọng giảm mười phần trăm trong ba tháng vì bài nghe nói hy vọng giảm mười phần trăm trong ba tháng\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Student: I am planning a small research project about how students use social media for study”. Vì vậy đáp án “How students use social media for study” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Đề tài nghiên cứu về cách sinh viên dùng mạng xã hội để học vì sinh viên nói dự án về cách sinh viên dùng mạng xã hội để học\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “For example: do students who join study groups online get better results than those who study alone?”. Vì vậy đáp án “Do students who join study groups online get better results than those who study alone?” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Gia sư đưa ví dụ câu hỏi rõ ràng về nhóm học trực tuyến so với tự học vì gia sư nói ví dụ đó\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Tutor: For a small project, 30 to 40 students is enough, but you must ask students from different classes, not only your friends”. Vì vậy đáp án “30 to 40 students” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Sinh viên nên hỏi 30 đến 40 sinh viên vì gia sư nói với dự án nhỏ 30 đến 40 sinh viên là đủ\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Tutor: For a small project, 30 to 40 students is enough, but you must ask students from different classes, not only your friends”. Vì vậy đáp án “Not only friends, to avoid a one-sided sample” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Sinh viên phải hỏi các lớp khác nhau, không chỉ bạn bè, vì gia sư nói phải hỏi sinh viên từ các lớp khác nhau, không chỉ bạn bè\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Tutor: Use a simple chart and explain what the chart shows in plain words”. Vì vậy đáp án “Use a simple chart and explain what it shows in plain words” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Sinh viên nên dùng biểu đồ đơn giản và giải thích bằng lời đơn giản vì gia sư nói dùng biểu đồ đơn giản và giải thích\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “When you learn something new, your brain first stores it in a fragile form”. Vì vậy đáp án “Your brain first stores it in a fragile form” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Khi học điều mới, não lưu trữ nó ở dạng dễ mất vì bài giảng nói não lưu thông tin mới ở dạng dễ mất\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “During deep sleep, the brain replays the new information and moves it into long-term memory”. Vì vậy đáp án “It replays new information and moves it into long-term memory” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Trong giấc ngủ sâu, não phát lại thông tin mới và chuyển vào trí nhớ dài hạn vì bài giảng nói não phát lại và chuyển thông tin vào trí nhớ dài hạn\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “That is why students who sleep well after studying often remember more the next day than students who stay up all night”. Vì vậy đáp án “Because sleep moves new learning into long-term memory” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Sinh viên ngủ ngon nhớ nhiều hơn vì giấc ngủ chuyển việc học mới vào trí nhớ dài hạn, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Short naps can also help, but they cannot fully replace a full night of sleep”. Vì vậy đáp án “They can help, but cannot fully replace a full night of sleep” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Giấc ngủ ngắn có thể giúp nhưng không thay thế hoàn toàn giấc ngủ đêm đầy đủ vì bài giảng nói ngủ ngắn không thay thế hoàn toàn giấc ngủ đêm\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The practical advice is simple: study in the day, review briefly in the evening, and then sleep well”. Vì vậy đáp án “Study in the day, review briefly in the evening, and then sleep well” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Lời khuyên là học ban ngày, ôn ngắn buổi tối, rồi ngủ ngon, theo câu cuối bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Student: My survey about study habits got only 20 replies, and most of them are from my own class”. Vì vậy đáp án “Only 20 replies, mostly from the student's own class” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Khảo sát chỉ có 20 câu trả lời, hầu hết từ lớp của sinh viên, vì sinh viên nói khảo sát chỉ nhận 20 câu trả lời từ lớp mình\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “People who answer online surveys are often those who already care about the topic, so your results may be one-sided”. Vì vậy đáp án “Because people who answer online surveys often already care about the topic” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Kết quả có thể một chiều vì người trả lời khảo sát trực tuyến thường đã quan tâm đến chủ đề, theo gia sư\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Tutor: First, try to reach more students from different years and subjects”. Vì vậy đáp án “Reach more students from different years and subjects” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Gợi ý đầu tiên là tiếp cận thêm sinh viên từ các khóa và môn khác nhau vì gia sư nói đầu tiên hãy tiếp cận thêm sinh viên khác khóa khác môn\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Second, keep the survey short, under ten questions, so more people finish it”. Vì vậy đáp án “Under ten questions” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Khảo sát nên dưới mười câu hỏi vì gia sư nói giữ khảo sát ngắn, dưới mười câu hỏi\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Finally, say clearly in your report who answered and who did not, so readers can judge the limits of your results”. Vì vậy đáp án “Who answered and who did not, so readers can judge the limits” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Sinh viên nên nói rõ ai đã trả lời và ai không để người đọc đánh giá giới hạn, theo gia sư\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Lan: In our group presentation, only two of us did most of the work. The third member hardly came to meetings”. Vì vậy đáp án “Only two members did most of the work; the third hardly came to meetings” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Lan nói chỉ hai người làm hầu hết việc, thành viên thứ ba hầu như không họp, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “We need a clear plan next time: divide the work in writing, set a deadline for each part, and meet briefly every week to check progress”. Vì vậy đáp án “Divide work in writing, set a deadline for each part, and meet briefly every week” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Kế hoạch tới nên chia việc bằng văn bản, đặt hạn chót từng phần, và họp ngắn mỗi tuần, theo Minh\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Minh: First, talk to the member directly and give him one clear task with a deadline”. Vì vậy đáp án “Talk to him directly and give him one clear task with a deadline” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Nhóm nên nói trực tiếp với thành viên đó và giao một nhiệm vụ rõ ràng kèm hạn chót vì Minh nói hãy nói trực tiếp trước\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “If he still does nothing, then tell the teacher with facts, not complaints”. Vì vậy đáp án “Tell the teacher with facts, not complaints” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Nếu anh ấy vẫn không làm gì, hãy nói với giáo viên bằng sự thật, không phải lời phàn nàn, theo Minh\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Lan: That sounds fair. I will talk to him tomorrow”. Vì vậy đáp án “Talk to the inactive member” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ngày mai Lan sẽ nói chuyện với thành viên đó vì Lan nói ngày mai cô sẽ nói chuyện với anh ấy\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Remote work has changed how many people work, but its effect on productivity is not simple”. Vì vậy đáp án “It is not simple” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài giảng nói ảnh hưởng của làm việc từ xa đến năng suất không đơn giản vì bài giảng nói ảnh hưởng không đơn giản\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “On the one hand, workers save travel time and can focus better at home without office noise”. Vì vậy đáp án “Workers save travel time and can focus better without office noise” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Lợi thế là tiết kiệm thời gian đi lại và tập trung tốt hơn không có tiếng ồn văn phòng, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “On the other hand, some workers feel lonely, and managers find it harder to guide new staff from a distance”. Vì vậy đáp án “Some workers feel lonely, and managers find it harder to guide new staff from a distance” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Nhược điểm là một số người cảm thấy cô đơn và quản lý khó hướng dẫn nhân viên mới từ xa, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Research shows mixed results: output rises for tasks that need quiet focus, but falls for tasks that need quick teamwork and new ideas”. Vì vậy đáp án “Tasks that need quiet focus” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Sản lượng tăng với những việc cần tập trung yên tĩnh vì bài giảng nói sản lượng tăng với việc cần tập trung yên tĩnh\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The best approach, many experts say, is a mix: some days at home for focused work, and some days in the office for teamwork and training”. Vì vậy đáp án “A mix: some days at home for focused work, and some days in the office for teamwork and training” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Nhiều chuyên gia khuyên kết hợp: vài ngày ở nhà cho việc tập trung và vài ngày ở văn phòng cho làm việc nhóm và đào tạo, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Most of it comes from land: rubbish washed from streets and rivers into the sea”. Vì vậy đáp án “From land: rubbish washed from streets and rivers into the sea” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Hầu hết nhựa đại dương đến từ đất liền: rác từ đường phố và sông trôi ra biển, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Once in the sea, plastic breaks into smaller and smaller pieces, but it does not disappear”. Vì vậy đáp án “It breaks into smaller pieces but does not disappear” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Nhựa ở biển vỡ thành mảnh nhỏ hơn nhưng không biến mất vì bài giảng nói nhựa vỡ thành mảnh nhỏ nhưng không biến mất\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Sea animals may eat these pieces by mistake, and the pieces can also carry harmful chemicals”. Vì vậy đáp án “Sea animals may eat them by mistake, and the pieces can carry harmful chemicals” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Động vật biển có thể ăn nhầm mảnh nhựa, và mảnh nhựa mang hóa chất độc hại, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Cleaning the oceans alone cannot solve the problem, because new plastic keeps arriving”. Vì vậy đáp án “Because new plastic keeps arriving” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Chỉ dọn đại dương không giải quyết được vì nhựa mới vẫn tiếp tục đến, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The real solution must start on land: use less single-use plastic, sort rubbish properly, and design products that can be used again or recycled easily”. Vì vậy đáp án “Use less single-use plastic, sort rubbish properly, and design reusable or easily recyclable products” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài giảng khuyên dùng ít nhựa dùng một lần, phân loại rác đúng cách, và thiết kế sản phẩm dùng lại hoặc tái chế dễ dàng, theo câu cuối\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Second, it creates new work, such as checking AI results, training AI systems, and designing services that use AI safely”. Vì vậy đáp án “It takes over routine tasks and creates new work” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"AI đảm nhận nhiệm vụ lặp lại và tạo ra công việc mới vì bài giảng nói AI thay đổi công việc theo hai cách: đảm nhận việc lặp lại và tạo việc mới\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “First, it takes over routine tasks, such as sorting data or answering simple questions, which can make some jobs disappear”. Vì vậy đáp án “Sorting data or answering simple questions” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ví dụ nhiệm vụ lặp lại là sắp xếp dữ liệu hoặc trả lời câu hỏi đơn giản vì bài giảng nêu hai ví dụ đó\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Second, it creates new work, such as checking AI results, training AI systems, and designing services that use AI safely”. Vì vậy đáp án “Checking AI results, training AI systems, and designing services that use AI safely” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ví dụ công việc mới là kiểm tra kết quả AI, đào tạo hệ thống AI, và thiết kế dịch vụ dùng AI an toàn, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The key question is not whether jobs will change, but whether workers will get the training to move from old tasks to new ones”. Vì vậy đáp án “Whether workers will get training to move from old tasks to new ones” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Câu hỏi then chốt là người lao động có được đào tạo để chuyển từ nhiệm vụ cũ sang mới hay không, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Countries and companies that invest in retraining early are likely to adjust more smoothly than those that wait until jobs are already lost”. Vì vậy đáp án “Countries and companies that invest in retraining early” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Các quốc gia và công ty đầu tư đào tạo lại sớm có khả năng thích ứng suôn sẻ hơn, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Crowded housing, long commutes, and constant noise can raise stress, especially for people who rarely see green space”. Vì vậy đáp án “Crowded housing, long commutes, and constant noise” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Ba áp lực thành phố là nhà ở chật chội, đi lại dài, và tiếng ồn liên tục vì bài giảng nêu ba áp lực đó\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Crowded housing, long commutes, and constant noise can raise stress, especially for people who rarely see green space”. Vì vậy đáp án “People who rarely see green space” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Những người hiếm khi thấy không gian xanh đặc biệt chịu căng thẳng vì bài giảng nói căng thẳng tăng đặc biệt với người hiếm thấy không gian xanh\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Yet cities also offer strong advantages: better access to health care, education, and social support”. Vì vậy đáp án “Better access to health care, education, and social support” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Thành phố mang lại tiếp cận chăm sóc sức khỏe, giáo dục và hỗ trợ xã hội tốt hơn vì bài giảng nêu ba lợi thế đó\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Research suggests the healthiest cities are not the quietest ones, but those that balance density with nature: parks within walking distance, safe streets for walking, and neighbourhoods where people know each other”. Vì vậy đáp án “Balancing density with nature: parks within walking distance, safe streets, and neighbourhoods where people know each other” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Thành phố khỏe mạnh nhất cân bằng mật độ với thiên nhiên: công viên gần, đường an toàn, khu phố mọi người biết nhau, theo nghiên cứu trong bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Urban design, in this view, is not only about buildings, but about daily life and well-being”. Vì vậy đáp án “Not only buildings, but daily life and well-being” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Quy hoạch đô thị không chỉ về tòa nhà mà về đời sống hằng ngày và hạnh phúc, theo câu cuối bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Education is often described as the great equaliser, but in practice it can also widen gaps”. Vì vậy đáp án “The great equaliser” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Giáo dục thường được mô tả là công cụ san bằng vĩ đại vì bài giảng nói giáo dục thường được mô tả như vậy\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Children from wealthier families often get extra tutoring, books, and quiet study space, while children from poorer families may work part-time and study in crowded homes”. Vì vậy đáp án “Extra tutoring, books, and quiet study space” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Trẻ em gia đình khá giả thường được học thêm, sách và không gian học yên tĩnh vì bài giảng nêu ba lợi thế đó\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Children from wealthier families often get extra tutoring, books, and quiet study space, while children from poorer families may work part-time and study in crowded homes”. Vì vậy đáp án “Working part-time and studying in crowded homes” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Trẻ em gia đình nghèo hơn có thể làm thêm và học trong nhà chật chội vì bài giảng nói trẻ nghèo hơn làm thêm và học trong nhà chật\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Extra help for struggling students, free meals, and safe study spaces after school have all been shown to help”. Vì vậy đáp án “Extra help for struggling students, free meals, and safe study spaces after school” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ba biện pháp giúp ích là giúp thêm học sinh khó khăn, bữa ăn miễn phí, và không gian học an toàn sau giờ học, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Equal education, therefore, does not mean identical treatment: it means giving more support to those who start with less”. Vì vậy đáp án “Giving more support to those who start with less, not identical treatment” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Giáo dục bình đẳng có nghĩa là hỗ trợ nhiều hơn cho người bắt đầu với ít hơn, không phải đối xử giống hệt nhau, theo câu cuối bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Higher temperatures can shorten the growing season for some crops, while heavier rain can wash away soil and damage young plants”. Vì vậy đáp án “They can shorten the growing season for some crops” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Nhiệt độ cao hơn có thể rút ngắn mùa sinh trưởng của một số cây trồng vì bài giảng nói nhiệt độ cao rút ngắn mùa sinh trưởng\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Higher temperatures can shorten the growing season for some crops, while heavier rain can wash away soil and damage young plants”. Vì vậy đáp án “It can wash away soil and damage young plants” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Mưa lớn hơn có thể cuốn trôi đất và làm hỏng cây non vì bài giảng nói mưa lớn cuốn trôi đất và làm hỏng cây non\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Farmers are responding in several ways: planting kinds of crops that resist heat and drought, saving rainwater for dry months, and changing planting dates to match new weather patterns”. Vì vậy đáp án “Planting heat- and drought-resistant crops, saving rainwater, and changing planting dates” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Nông dân trồng giống chịu nóng và hạn, tích trữ nước mưa, và thay đổi ngày gieo trồng, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “However, small farmers often lack money and information to make these changes alone”. Vì vậy đáp án “They lack money and information to make changes alone” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Nông dân nhỏ thường thiếu tiền và thông tin để tự thay đổi vì bài giảng nói nông dân nhỏ thiếu tiền và thông tin\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Support from governments and researchers, such as cheap weather forecasts and small loans, can decide whether a farming family adapts or falls behind”. Vì vậy đáp án “Cheap weather forecasts and small loans from governments and researchers” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Dự báo thời tiết rẻ và khoản vay nhỏ có thể quyết định gia đình nông dân thích ứng hay tụt lại, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Globalisation spreads films, food, and fashion around the world, and many people worry that local cultures will disappear”. Vì vậy đáp án “That local cultures will disappear” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Nhiều người lo văn hóa địa phương sẽ biến mất vì bài giảng nói nhiều người lo văn hóa địa phương biến mất\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “In many places, global products are adapted to local tastes: fast-food menus change, films are remade with local stories, and festivals gain new forms without losing their core meaning”. Vì vậy đáp án “They are often adapted to local tastes” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bằng chứng cho thấy sản phẩm toàn cầu thường được điều chỉnh theo khẩu vị địa phương vì bài giảng nói sản phẩm toàn cầu được điều chỉnh theo khẩu vị địa phương\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “In many places, global products are adapted to local tastes: fast-food menus change, films are remade with local stories, and festivals gain new forms without losing their core meaning”. Vì vậy đáp án “Fast-food menus change, films are remade with local stories, and festivals gain new forms” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ví dụ điều chỉnh địa phương là thực đơn thức ăn nhanh thay đổi, phim làm lại với chuyện địa phương, lễ hội có hình thức mới, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “At the same time, small languages and crafts do face real pressure, especially when young people move to big cities”. Vì vậy đáp án “Small languages and crafts, especially when young people move to big cities” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ngôn ngữ nhỏ và nghề thủ công thực sự chịu áp lực, đặc biệt khi người trẻ chuyển đến thành phố lớn, theo bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The strongest protection for a culture, researchers argue, is not isolation, but active use: when people speak, cook, sing, and celebrate in their own way every day, a culture stays alive even in a connected world”. Vì vậy đáp án “Active daily use: speaking, cooking, singing, and celebrating in one's own way, not isolation” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Sự bảo vệ mạnh nhất là sử dụng tích cực hằng ngày, không phải tách biệt, theo câu cuối bài giảng\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

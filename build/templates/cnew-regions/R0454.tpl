@@ -1,0 +1,5 @@
+{ id: __MUSE_LEAF_0__, stage: __MUSE_LEAF_1__,  title: __MUSE_LEAF_2__, setting: __MUSE_LEAF_3__, you: __MUSE_LEAF_4__, partner: __MUSE_LEAF_5__, goal: __MUSE_LEAF_6__, band: __MUSE_LEAF_7__, chunks: [__MUSE_LEAF_8__, __MUSE_LEAF_9__, __MUSE_LEAF_10__, __MUSE_LEAF_11__, __MUSE_LEAF_12__], turns: [
+      { from: __MUSE_LEAF_13__, text: __MUSE_LEAF_14__ },
+      { from: __MUSE_LEAF_15__, prompt: __MUSE_LEAF_16__, expect: __MUSE_LEAF_17__, keywords: [__MUSE_LEAF_18__, __MUSE_LEAF_19__, __MUSE_LEAF_20__, __MUSE_LEAF_21__], hint: __MUSE_LEAF_22__, tip: __MUSE_LEAF_23__ },
+      { from: __MUSE_LEAF_24__, text: __MUSE_LEAF_25__ },
+      { from: __MUSE_LEAF_26__, prompt: __MUSE_LEAF_27__, expect: __MUSE_LEAF_28__, keywords: [__MUSE_LEAF_29__, __MUSE_LEAF_30__, __MUSE_LEAF_31__, __MUSE_LEAF_32__], hint: __MUSE_LEAF_33__, tip: __MUSE_LEAF_34__ } ], tip: __MUSE_LEAF_35__ }

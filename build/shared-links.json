@@ -1,0 +1,892 @@
+[
+ {
+  "source": "IELTS_GRAMMAR_EXPAND",
+  "target": "CONTENT.grammar",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_GRAMMAR_EXPAND_C2",
+  "target": "CONTENT.grammar",
+  "mode": "apply"
+ },
+ {
+  "source": "LS_EXPAND18",
+  "target": "CONTENT.listening",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_LISTEN_EXPAND",
+  "target": "CONTENT.listeningPlus",
+  "mode": "apply"
+ },
+ {
+  "source": "LP_EXPAND18_A",
+  "target": "CONTENT.listeningPlus",
+  "mode": "apply"
+ },
+ {
+  "source": "LP_EXPAND18_B",
+  "target": "CONTENT.listeningPlus",
+  "mode": "apply"
+ },
+ {
+  "source": "LP_EXPAND18_C",
+  "target": "CONTENT.listeningPlus",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_READ_EXPAND15_THIN",
+  "target": "CONTENT.reading",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_READING_EXPAND",
+  "target": "CONTENT.reading",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_MOCKREAD_50",
+  "target": "CONTENT.readingMock",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_MOCKREAD_60",
+  "target": "CONTENT.readingMock",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_MOCKREAD_70",
+  "target": "CONTENT.readingMock",
+  "mode": "apply"
+ },
+ {
+  "source": "READING_EXPAND19",
+  "target": "CONTENT.reading",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_SPEAK_EXPAND_D14",
+  "target": "CONTENT.speaking",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_SPEAK_EXPAND15_THIN",
+  "target": "CONTENT.speaking",
+  "mode": "apply"
+ },
+ {
+  "source": "S_EXPAND18",
+  "target": "CONTENT.speaking",
+  "mode": "apply"
+ },
+ {
+  "source": "SPEAKING_EXPAND19",
+  "target": "CONTENT.speaking",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_BAND0_D",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND_A",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND_B",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND_C2",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND_D14",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND10",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND11",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND12",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND13",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND2",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND3",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND4",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND5",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND6",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND7",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND8",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_EXPAND9",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_VOCAB_V280",
+  "target": "CONTENT.vocab",
+  "mode": "apply"
+ },
+ {
+  "source": "IELTS_DRILLS_EXPAND",
+  "target": "CONTENT.writingDrills",
+  "mode": "apply"
+ },
+ {
+  "source": "GT_LETTERS_NEW",
+  "target": "CONTENT.writing",
+  "mode": "apply"
+ },
+ {
+  "source": "W_EXPAND18_A",
+  "target": "CONTENT.writing",
+  "mode": "apply"
+ },
+ {
+  "source": "W_EXPAND18_B",
+  "target": "CONTENT.writing",
+  "mode": "apply"
+ },
+ {
+  "source": "W_EXPAND18_C",
+  "target": "CONTENT.writing",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_DUOYIN_V227",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND_E1",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND_E2",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND10",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND11",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND12",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND13",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND2",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND3",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND4",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND5",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND6",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND7",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND8",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_EXPAND9",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_VOCAB_HSK6_D",
+  "target": "CONTENT.zhVocab",
+  "mode": "apply"
+ },
+ {
+  "source": "T5_CHECK_W3",
+  "target": "T5_CHECK",
+  "mode": "apply"
+ },
+ {
+  "source": "T5_EX_W3",
+  "target": "T5_EX",
+  "mode": "apply"
+ },
+ {
+  "source": "T5_GRAMMAR_W3",
+  "target": "T5_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "T5_STAGES_W3",
+  "target": "T5_STAGES",
+  "mode": "apply"
+ },
+ {
+  "source": "T5_VOCAB_W3",
+  "target": "T5_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_GRAMMAR_EXPAND",
+  "target": "TC_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_GRAMMAR_EXPAND_V262",
+  "target": "TC_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_GRAMMAR_EXPAND17",
+  "target": "TC_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_GRAMMAR_EXPAND18",
+  "target": "TC_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_GRAMMAR_EXPAND19",
+  "target": "TC_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_LISTEN_EXPAND",
+  "target": "TC_LISTEN",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_LISTEN_EXPAND_C1",
+  "target": "TC_LISTEN",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_LISTEN_EXPAND_C2",
+  "target": "TC_LISTEN",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_LISTEN_EXPAND_D14",
+  "target": "TC_LISTEN",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_LISTEN_EXPAND15",
+  "target": "TC_LISTEN",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_READ_EXPAND",
+  "target": "TC_READ",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_READ_EXPAND_C1",
+  "target": "TC_READ",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_READ_EXPAND_C2",
+  "target": "TC_READ",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_READ_EXPAND_D14",
+  "target": "TC_READ",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_READ_EXPAND_V264",
+  "target": "TC_READ",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_READ_EXPAND15",
+  "target": "TC_READ",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND_D14",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND_V226",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND_V235",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND_V236",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND_V280",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND10",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND11",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND12",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND13",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND14",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND2",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND3",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND4",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND5",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND6",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND7",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND8",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TC_VOCAB_EXPAND9",
+  "target": "TC_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_CHECK_EXPAND16_L3",
+  "target": "TP_CHECK",
+  "mode": "push"
+ },
+ {
+  "source": "TP_CHECK_EXPAND16_L4",
+  "target": "TP_CHECK",
+  "mode": "push"
+ },
+ {
+  "source": "TP_CHECK_EXPAND16_L5",
+  "target": "TP_CHECK",
+  "mode": "push"
+ },
+ {
+  "source": "TP_CHECK_EXPAND16_L6",
+  "target": "TP_CHECK",
+  "mode": "push"
+ },
+ {
+  "source": "TP_GRAMMAR_EXPAND",
+  "target": "TP_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_GRAMMAR_EXPAND_V190",
+  "target": "TP_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_GRAMMAR_EXPAND_V195",
+  "target": "TP_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_GRAMMAR_EXPAND_V259",
+  "target": "TP_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_GRAMMAR_EXPAND_V263",
+  "target": "TP_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_GRAMMAR_EXPAND16_L3",
+  "target": "TP_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_GRAMMAR_EXPAND16_L4",
+  "target": "TP_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_GRAMMAR_EXPAND16_L5",
+  "target": "TP_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_GRAMMAR_EXPAND16_L6",
+  "target": "TP_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_LISTEN_EXPAND",
+  "target": "TP_LISTEN",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_LISTEN_EXPAND16_L3",
+  "target": "TP_LISTEN",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_LISTEN_EXPAND16_L4",
+  "target": "TP_LISTEN",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_LISTEN_EXPAND16_L5",
+  "target": "TP_LISTEN",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_LISTEN_EXPAND16_L6",
+  "target": "TP_LISTEN",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_LISTEN_EXPAND18",
+  "target": "TP_LISTEN",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_LISTEN_V266",
+  "target": "TP_LISTEN",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_MOCK_L_EXPAND",
+  "target": "TP_MOCK_L",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_MOCK_R_EXPAND",
+  "target": "TP_MOCK_R",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_MOCK3_L",
+  "target": "TP_MOCK2_L",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_MOCK3_R",
+  "target": "TP_MOCK2_R",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_MOCK3_W",
+  "target": "TP_MOCK2_W",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_READ_EXPAND",
+  "target": "TP_READ",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_READ_EXPAND16_L3",
+  "target": "TP_READ",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_READ_EXPAND16_L4",
+  "target": "TP_READ",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_READ_EXPAND16_L5",
+  "target": "TP_READ",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_READ_EXPAND16_L6",
+  "target": "TP_READ",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_READ_EXPAND18",
+  "target": "TP_READ",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_READ_V266",
+  "target": "TP_READ",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_STAGE_EXPAND16_L3",
+  "target": "TP_STAGES",
+  "mode": "push"
+ },
+ {
+  "source": "TP_STAGE_EXPAND16_L4",
+  "target": "TP_STAGES",
+  "mode": "push"
+ },
+ {
+  "source": "TP_STAGE_EXPAND16_L5",
+  "target": "TP_STAGES",
+  "mode": "push"
+ },
+ {
+  "source": "TP_STAGE_EXPAND16_L6",
+  "target": "TP_STAGES",
+  "mode": "push"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND_D1_L5",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND_D14",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND_D2A_L6",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND_D2B_L6",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND1",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND16_L3",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND16_L4",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND16_L5",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND16_L6",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND2",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND3",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND4",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND5",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND6",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_EXPAND7",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "TP_VOCAB_V266",
+  "target": "TP_VOCAB",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_GRAMMAR_EXPAND",
+  "target": "ZH_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_GRAMMAR_EXPAND_E2",
+  "target": "ZH_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_GRAMMAR_EXPAND17",
+  "target": "ZH_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_GRAMMAR_EXPAND192A",
+  "target": "ZH_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_GRAMMAR_EXPAND192B",
+  "target": "ZH_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_GRAMMAR_EXPAND192C",
+  "target": "ZH_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_GRAMMAR_EXPAND192D",
+  "target": "ZH_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_GRAMMAR_EXPAND192E",
+  "target": "ZH_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_GRAMMAR_EXPAND194A",
+  "target": "ZH_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_GRAMMAR_EXPAND194B",
+  "target": "ZH_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_GRAMMAR_EXPAND194C",
+  "target": "ZH_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_GRAMMAR_EXPAND194D",
+  "target": "ZH_GRAMMAR",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_LISTEN_EXPAND",
+  "target": "ZH_LISTENING",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_LISTEN_EXPAND_V214D",
+  "target": "ZH_LISTENING",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_LISTEN_EXPAND17",
+  "target": "ZH_LISTENING",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_LISTEN_EXPAND18",
+  "target": "ZH_LISTENING",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_LISTEN_EXPAND3",
+  "target": "ZH_LISTENING",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_READ_EXPAND15_THIN",
+  "target": "ZH_READING",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_READ_EXPAND3",
+  "target": "ZH_READING",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_READING_EXPAND",
+  "target": "ZH_READING",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_READING_EXPAND17",
+  "target": "ZH_READING",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_SPEAK_EXPAND15_THIN",
+  "target": "ZH_SPEAK",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_SPEAK_EXPAND17",
+  "target": "ZH_SPEAK",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_WRITE_EXPAND",
+  "target": "ZH_WRITE",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_WRITE_EXPAND_E2",
+  "target": "ZH_WRITE",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_WRITE_EXPAND_V214D",
+  "target": "ZH_WRITE",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_WRITE_EXPAND15_THIN",
+  "target": "ZH_WRITE",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_WRITE_EXPAND17",
+  "target": "ZH_WRITE",
+  "mode": "apply"
+ },
+ {
+  "source": "ZH_WRITE_EXPAND3",
+  "target": "ZH_WRITE",
+  "mode": "apply"
+ }
+]

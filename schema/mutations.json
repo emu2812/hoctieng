@@ -1,0 +1,997 @@
+{
+  "date": "2026-12-17",
+  "format": "hoctieng-runtime-mutations/1",
+  "loadOrderFrame": {
+    "dataInJson": "khong — khung, khong phai buoc bien doi.",
+    "id": "M00",
+    "ifReordered": "Day sai thu tu la lech chi so / xoay sai tap dap an (vd suppIdx 422 thanh 89, lech +1 moi bo >= 89 — loi S0 theo comment khoi #1).",
+    "kind": "frame",
+    "name": "load-order-frame",
+    "orderVsOthers": "Khung cho moi buoc. Rieng rang buoc cung: khoi push quiz ZH phai chay TRUOC IIFE xoay dap an (comment L153499-153500).",
+    "what": "Thu tu nap = thu tu file: content.js truoc (12 bo, 706 ban ghi), content-new.js sau (them 1.619 ban ghi + 2 bo moi zhVocab, readingMock). Trong content-new.js, gap array khai bao truoc khi IIFE dung no; IIFE chay theo thu tu dong."
+  },
+  "openItemsForWC": [
+    "DA GIAI (W-C 17/12/2026): M01 — 20 the chao hoi + SUPP_FIX (7 tu/12 field), xac minh set24 tho vs set422 tho.",
+    "DA GIAI: M13/M19 — bang patch day du (2.382 muc) + ngu nghia: code ghi de vo dieu kien, thuc te chi ADD (5.071 ADD / 4 NOOP / 0 OVERWRITE / 0 MISMATCH, v5).",
+    "DA GIAI: M04/M18 — phan chia 14/8 da xac minh bang cach doc code (#28/#68); M06 void (khong co khoi vocab-splice rieng).",
+    "DA GIAI: M02 — u7nApplyWhy luy thua + chuan hoa why (cat dau ngoac) truoc khi luu whyOrig; M02c chay sau repRead nen whyOrig tai duong repRead thuoc ve cau moi.",
+    "DA GIAI: M17 — topic ZH_ROLE lay tu map cung _t (39 khoa), khong phai tu ten role.",
+    "DA GIAI: M03/M05/M08/M12/M15 — dac ta day du tac dong tung khoi (277 REP, 34 repRead, 9 FIX section, chi doi thu tu, 13 IPA).",
+    "DA GIAI: RB_CH_STEPS_CACHE (null, cache luoi) / RB_CLASSROOM_SUPP_OLD_CARDS (dan xuat tu set 24 + SUPP_FIX) / RB_CLASSROOM_SUPP_SETIDX (=422) / RB_EXTRA_STEPS (literal #70, CO trong JSON) — phan biet xong, xem layout.json excludedFromJson.",
+    "CON MO (cho W-D): Provenance — bang doan chi so [firstIdx,lastIdx] cho moi bo CONTENT (nguon: content.js / ten global / so khoi IIFE). W-C chi lam phan re (content.js vs content-new.js + C2 range [329,420]).",
+    "CON MO (cho W-D/coordinator): 4 file JSON vuot 2.000.000 byte that — quyet dinh tach file hay chap nhan (xem EXTRACT_REPORT.md)."
+  ],
+  "purpose": "JSON nguon chi chua DU LIEU THO (pre-mutation). De tai tao dung trang thai runtime (2.325 ban ghi CONTENT, truong hop da xoay/viet lai/vat), script build phai phat lai cac buoc duoi day THEO DUNG THU TU nay trong bo nho, roi kiem tra snapshot runtime khop voi kiem ke truoc khi sinh file JS. CAC BUOC KHONG DUOC DOI THU TU: hau qua neu doi ghi o moi buoc.",
+  "runtimeSnapshotChecks": [
+    "Tong ban ghi CONTENT = 2.325 (truoc content-new.js: 706; tang +1.619).",
+    "Tong JSON CONTENT runtime = 9.643.582 byte.",
+    "vocab = 423 bo / 8.552 the; zhVocab = 441 bo / 9.649 the; grammar = 161 bo / 1.386 cau quiz.",
+    "reading 974 cau + listeningPlus 810 cau deu co whyOrig + whyU7=true; readingMock 304 cau KHONG co.",
+    "22 lenh dropVocab deu chay, 0 tu con sot.",
+    "trial doi 11/16 cau, zeroTest doi 5/6 cau (rotList).",
+    "TC_OPT4: 429 muc GEN, moi cau TC co 4 lua chon.",
+    "Toan bo CONTENT JSON-serializable (0 function/undefined/regex/Date/getter, sau toi da 6).",
+    "2.554 truong ID video (2.466 ID rieng biet); ID duoc phep lap (vd -7RaanNNcJE x14)."
+  ],
+  "source": "Kiem ke W-A: CENSUS.md §4 + manifest.json runtimeMutations (17/12/2026). Thu tu = thu tu dong trong content-new.js = thu tu nap = thu tu phat lai BAT BUOC.",
+  "steps": [
+    {
+      "appliesTo": [
+        "CONTENT.vocab[24]",
+        "CONTENT.vocab[422] (bo phu, day o khoi cuoi file)"
+      ],
+      "block": "#1",
+      "dataInJson": {
+        "rawSet24": "content/vocab-a.json _idx 24 (20 tu meta goc, lay tu content.js).",
+        "rawSet422": "content/vocab-b2.json _idx 422 (20 tu meta + SUPP_FIX, xem duoi).",
+        "replacementCards": [
+          {
+            "w": "hello",
+            "ipa": "/həˈləʊ/",
+            "vi": "xin chào",
+            "col": "say hello",
+            "ex": "Hello! I am Anna.",
+            "exv": "Xin chào! Tôi là Anna."
+          },
+          {
+            "w": "name",
+            "ipa": "/neɪm/",
+            "vi": "tên",
+            "col": "my name, your name",
+            "ex": "My name is Linh.",
+            "exv": "Tôi tên là Linh."
+          },
+          {
+            "w": "student",
+            "ipa": "/ˈstjuːdənt/",
+            "vi": "học sinh",
+            "col": "a student",
+            "ex": "I am a student.",
+            "exv": "Tôi là học sinh."
+          },
+          {
+            "w": "teacher",
+            "ipa": "/ˈtiːtʃə/",
+            "vi": "giáo viên",
+            "col": "my teacher",
+            "ex": "I am a teacher.",
+            "exv": "Tôi là giáo viên."
+          },
+          {
+            "w": "friend",
+            "ipa": "/frend/",
+            "vi": "bạn",
+            "col": "my friend, a good friend",
+            "ex": "This is my friend, Anna.",
+            "exv": "Đây là bạn của tôi, Anna."
+          },
+          {
+            "w": "book",
+            "ipa": "/bʊk/",
+            "vi": "quyển sách",
+            "col": "a book, my book",
+            "ex": "This is a book.",
+            "exv": "Đây là một quyển sách."
+          },
+          {
+            "w": "pen",
+            "ipa": "/pen/",
+            "vi": "cây bút",
+            "col": "a pen, my pen",
+            "ex": "This is a pen.",
+            "exv": "Đây là một cây bút."
+          },
+          {
+            "w": "school",
+            "ipa": "/skuːl/",
+            "vi": "trường học",
+            "col": "my school, at school",
+            "ex": "This is my school.",
+            "exv": "Đây là trường học của tôi."
+          },
+          {
+            "w": "big",
+            "ipa": "/bɪɡ/",
+            "vi": "to, lớn",
+            "col": "a big city, a big book",
+            "ex": "Hanoi is a big city.",
+            "exv": "Hà Nội là một thành phố lớn."
+          },
+          {
+            "w": "small",
+            "ipa": "/smɔːl/",
+            "vi": "nhỏ",
+            "col": "a small pen",
+            "ex": "The pen is small.",
+            "exv": "Cây bút thì nhỏ."
+          },
+          {
+            "w": "nice",
+            "ipa": "/naɪs/",
+            "vi": "vui, tốt đẹp",
+            "col": "nice to meet you",
+            "ex": "Nice to meet you, Minh!",
+            "exv": "Rất vui được gặp bạn, Minh!"
+          },
+          {
+            "w": "meet",
+            "ipa": "/miːt/",
+            "vi": "gặp",
+            "col": "meet you, nice to meet you",
+            "ex": "Nice to meet you too, Anna!",
+            "exv": "Tôi cũng rất vui được gặp bạn, Anna!"
+          },
+          {
+            "w": "happy",
+            "ipa": "/ˈhæpi/",
+            "vi": "vui vẻ, hạnh phúc",
+            "col": "happy today, I am happy",
+            "ex": "I am happy today.",
+            "exv": "Hôm nay tôi rất vui."
+          },
+          {
+            "w": "thank",
+            "ipa": "/θæŋk/",
+            "vi": "cảm ơn",
+            "col": "thank you",
+            "ex": "I am fine, thank you.",
+            "exv": "Tôi khỏe, cảm ơn bạn."
+          },
+          {
+            "w": "fine",
+            "ipa": "/faɪn/",
+            "vi": "khỏe, tốt",
+            "col": "I am fine",
+            "ex": "I am fine today.",
+            "exv": "Hôm nay tôi khỏe."
+          },
+          {
+            "w": "today",
+            "ipa": "/təˈdeɪ/",
+            "vi": "hôm nay",
+            "col": "today, happy today",
+            "ex": "How are you today?",
+            "exv": "Hôm nay bạn có khỏe không?"
+          },
+          {
+            "w": "city",
+            "ipa": "/ˈsɪti/",
+            "vi": "thành phố",
+            "col": "a big city",
+            "ex": "It is a big city.",
+            "exv": "Đó là một thành phố lớn."
+          },
+          {
+            "w": "live",
+            "ipa": "/lɪv/",
+            "vi": "sống, ở",
+            "col": "live in Hanoi",
+            "ex": "I live in Hanoi.",
+            "exv": "Tôi sống ở Hà Nội."
+          },
+          {
+            "w": "my",
+            "ipa": "/maɪ/",
+            "vi": "của tôi",
+            "col": "my name, my friend, my school",
+            "ex": "My name is Anna.",
+            "exv": "Tôi tên là Anna."
+          },
+          {
+            "w": "you",
+            "ipa": "/juː/",
+            "vi": "bạn",
+            "col": "thank you, meet you",
+            "ex": "Thank you!",
+            "exv": "Cảm ơn bạn!"
+          }
+        ],
+        "suppFix": {
+          "letter": {
+            "ipa": "/ˈletə/"
+          },
+          "answer": {
+            "ipa": "/ˈɑːnsə/"
+          },
+          "say": {
+            "ex": "Say hello to your teacher.",
+            "exv": "Hãy chào thầy cô giáo của bạn."
+          },
+          "listen": {
+            "ex": "Listen to your teacher, please.",
+            "exv": "Hãy nghe thầy cô giáo của bạn nhé."
+          },
+          "repeat": {
+            "ex": "Please repeat after me: hello.",
+            "exv": "Hãy nhắc lại theo tôi: hello."
+          },
+          "practice": {
+            "ex": "We practice English every day.",
+            "exv": "Chúng ta luyện tập tiếng Anh mỗi ngày."
+          },
+          "sound": {
+            "ex": "Listen! What sound is that?",
+            "exv": "Hãy nghe! Đó là âm gì?"
+          }
+        },
+        "suppFixNote": "SUPP_FIX sua 7 tu / 12 field tren ban sao oldCards (slice() chi sao chep mang, KHONG sao chep doi tuong the — oldCards, set 24 goc va set 422 DUNG CHUNG doi tuong the o runtime; xem M32/#70)."
+      },
+      "id": "M01",
+      "ifReordered": "W-B GHI SAI: the tho cua set 24 KHONG giong het the cua set 422. Dung la: raw set24 = 20 tu meta NGUYEN (khong SUPP_FIX); raw set422 = 20 tu meta + SUPP_FIX (7 tu khac, 12 field khac). Build phai KIEM TRA: set422 == set24 + SUPP_FIX (dung 7 tu/12 field), neu khac thi du lieu trich sai.",
+      "kind": "data",
+      "lines": "L19-66",
+      "name": "set24-replace",
+      "orderVsOthers": "Chay DAU TIEN (L19). Truoc moi buoc khac; khong tuong tac voi xoay dap an (set 24 la the tu, khong phai cau hoi). Hoan tat o M32 (#70, cuoi file) — set 422 chi xuat hien sau #70.",
+      "verification": "Sau M01+M32: vocab[24].cards[0].w == 'hello' (tu chao hoi); vocab[422].cards la 20 tu meta voi SUPP_FIX (vd letter ipa /ˈletə/, say ex 'Say hello to your teacher.'). V6: 7 tu khac / 12 field khac giua set24 tho va set422 tho; v5: replay #1+#70+#71 khop runtime 0 lech.",
+      "what": "Thay TOAN BO 20 the cua vocab set 24 (tu meta ve viec hoc: alphabet, letter, word, ...) bang 20 tu chao hoi/gioi thieu (hello, name, student, teacher, ..., you — xem replacementCards). 20 tu cu DOI THANH bo phu: oldCards = s.cards.slice() + SUPP_FIX (7 tu, 12 field), roi #70 (M32) day thanh set 422.",
+      "loadOrder": 1
+    },
+    {
+      "appliesTo": [
+        "CONTENT.reading[].questions[]",
+        "CONTENT.listeningPlus[].questions[]"
+      ],
+      "block": "#2",
+      "dataInJson": "khong — ham u7nApplyWhy + cac hang u7n* (u7nANSWER_LABELS, u7nNUM_WORDS, u7nMORPH_SUFFIX, u7nHAND_*, u7nSTOP) la code/du lieu cong cu; cac hang JSON-duoc nam trong globals-misc.json; 2 hang RegExp o lai trong code build (khong phai JSON).",
+      "id": "M02a",
+      "ifReordered": "Neu chi chay 1 lan o day: cac cau day sau L1991 se thieu whyOrig/whyU7 (runtime doi 974/974 + 810/810 cau deu co).",
+      "kind": "code-replay",
+      "lines": "L1991-1995",
+      "name": "why-u7-early",
+      "orderVsOthers": "Chay som (L1991), TRUOC hau het cac khoi day reading/listeningPlus. Cac cau day SAU khoi nay duoc viet lai o M02b/M02c.",
+      "verification": "Sau M02a+b+c: moi cau reading (974) + listeningPlus (810) deu co whyOrig (string) + whyU7 === true.",
+      "what": "Viet lai field why cua moi cau reading + listeningPlus len khuon U7 (ham u7nApplyWhy). Giu why goc o whyOrig, gan co whyU7=true. Ham u7nApplyWhy LUY THUA (co whyU7 thi bo qua — da xac minh) va CHUAN HOA why truoc khi luu whyOrig (cat dau ngoac quanh evidence, 'plain-noquote') — nen why tho trong JSON = why da chuan hoa, khong phai byte-giong-het why trong content.js o cho co dau ngoac.",
+      "loadOrder": 2
+    },
+    {
+      "appliesTo": [
+        "CONTENT.reading[].questions[]",
+        "CONTENT.listeningPlus[].questions[]"
+      ],
+      "block": "#19",
+      "dataInJson": "khong — nhu M02a.",
+      "id": "M02b",
+      "ifReordered": "Nhu M02a: thieu whyOrig/whyU7 o cac cau day sau L1991.",
+      "kind": "code-replay",
+      "lines": "L111770-111784",
+      "name": "why-u7-mid",
+      "orderVsOthers": "Sau M02a, sau khoi day #17/#18, truoc M04 (drop-1).",
+      "verification": "Nhu M02a.",
+      "what": "Viet lai why len khuon U7 cho cac cau reading/listeningPlus duoc day sau M02a (tieu de: 'DOT 3: nang 395 why Doc/Nghe dang cu len khuon u7').",
+      "loadOrder": 3
+    },
+    {
+      "appliesTo": [
+        "CONTENT.vocab (theo tieu de khoi; doi tuong chinh xac chua do)"
+      ],
+      "block": "#20",
+      "dataInJson": "277 muc thay TOAN BO the vocab [set, card, {w, ipa, vi, col, ex, exv}] — bang day du o extract/tables/tables.json tables.misc.rep20 (W-C trich tu khoi #20).",
+      "id": "M03",
+      "ifReordered": "Chay dung vi tri (sau M02b, truoc M22/#21). Doi tuong la the vocab nen khong tuong tac voi M02 (why) hay M14 (xoay).",
+      "kind": "code-replay",
+      "lines": "L111794-111804",
+      "name": "dago-patch",
+      "orderVsOthers": "Sau M02b, truoc M04. Doi tuong la vocab (the tu) nen khong tuong tac voi M02a/M02b/M02c (why) hay M16 (xoay dap an).",
+      "verification": "v5: replay #20 roi so tung the voi runtime — 0 lech (25.286 the).",
+      "what": "Patch DOT 3 cu: thay the TOAN BO the tu vung tai 277 vi tri [set, card] (moi muc la 1 the moi day du 6 field w/ipa/vi/col/ex/exv). Khong co guard — ghi de truc tiep.",
+      "loadOrder": 4
+    },
+    {
+      "id": "M22",
+      "name": "writing-grammar-bands-s25",
+      "block": "#21",
+      "lines": "L111812-111999",
+      "kind": "code-replay",
+      "appliesTo": [
+        "CONTENT.writing",
+        "CONTENT.grammar",
+        "CONTENT.vocab",
+        "CONTENT.typing",
+        "CONTENT.writingDrills"
+      ],
+      "what": "Gan track + noi hau to title cho writing; noi hau to ten grammar; gan band cho vocab/writingDrills; gan chBand cho typing; day +6 the (four/five/six/seven/eight/nine) vao vocab set 25. CHI TAC DONG BAN GHI TON TAI LUC CHAY (#21-time, do bang partial load): writing 95, grammar 94, vocab 131, writingDrills 66 (typing 131, khong doi) — cac ban ghi push SAU #21 giu nguyen literal (vd writing 95-158 giu track/title goc; writing[63,66].band bi GHI DE thanh 'Band 5,5' o runtime, literal tho la 'Band 2,5'/'Band 3,0').",
+      "dataInJson": "Cac map/chi so trong code khoi #21 (LETTER_TY, GRAM_REVIEW, VOCAB_TOPIC, TYPING_CHBAND...). Chi tiet do W-C: writing track theo wtype/type (letter->G, Task 1->A, Task 2->AG, else N) + hau to tuong ung (' · General Training'/' · Academic'/' · Academic + General Training'/' · Nền tảng', chi noi khi title chua co); grammar[72,50,81].name += suffix; vocab[39,44].band='Band 4,5', vocab[31,52].band='Band 5,5'; writingDrills[0,1,2,3,54,55].band='Band 3,0', [4,5,6,7,56,57].band='Band 5,0'; typing chBand tu TYPING_CHBAND.",
+      "orderVsOthers": "Sau M03 (#20), truoc M23 (#22). Vong lap writing/grammar/vocab chi chay tren tien to ton tai luc do (xem what).",
+      "ifReordered": "Neu chay tren toan bo mang (khong cat ngan theo #21-time): writing 95-158 bi noi hau to title sai + track sai (v5 lan 1 lech writing[95]).",
+      "verification": "v5 (sau khi cat ngan dung #21-time): writing khop runtime 0 lech.",
+      "loadOrder": 5
+    },
+    {
+      "id": "M23",
+      "name": "roadmap-rb-fixes",
+      "block": "#22",
+      "lines": "L112047-112287",
+      "kind": "code-replay",
+      "appliesTo": [
+        "RB_CHAPTER_MAP",
+        "RB_PRON_TOPICS",
+        "CONTENT.grammar",
+        "CONTENT.vocab",
+        "CONTENT.writing",
+        "CONTENT.typing",
+        "RB_READ_FORM_GUIDE"
+      ],
+      "what": "ROADMAP: sua can-do RB_CHAPTER_MAP; sua RB_PRON_TOPICS theo RB_PRON_FIX (title/explain/examples/quiz theo band); grammar[8].level 'Band 4,5'->'Band 3,5', grammar[33].level 'Band 7,5+'->'Band 4,5'; vocab[21,83,86].band='Band 6,5'; writing[85].band='Band 5,5', writing[5].band 'Band 7,0'->'Band 5,5'; typing chBand theo TYPING_CHBAND_ROADMAP; RB_READ_FORM_GUIDE.INF = {...} (them khoa INF — raw chi co 11 khoa, runtime 12). KEM day ban ghi: grammar.push, roleplay.push, listening.push, reading.push. Cung gioi han #21-time nhu M22.",
+      "dataInJson": "Cac map/chi so trong code khoi #22 (RB_PRON_FIX, TYPING_CHBAND_ROADMAP, RB_READ_FORM_GUIDE.INF...).",
+      "orderVsOthers": "Sau M22 (#21), truoc M24 (#23). RB_PRON_FIX tac dong qua RB_PRON_TOPICS_BY_BAND (cung doi tuong voi mang RB_PRON_TOPICS — build phai giu tham chieu chung).",
+      "ifReordered": "Neu khong noi RB_PRON_TOPICS_BY_BAND voi mang: fix chi sua ban sao trong dict, mang khong doi (v5 lan 1 lech rbPronTopics).",
+      "verification": "v5 (sau khi noi tham chieu + cat ngan): rbPronTopics + rbPronTopicsByBand + rbReadFormGuide khop runtime 0 lech.",
+      "loadOrder": 6
+    },
+    {
+      "id": "M24",
+      "name": "listeningplus-section-6",
+      "block": "#23",
+      "lines": "L112294-112299",
+      "kind": "code-replay",
+      "appliesTo": [
+        "CONTENT.listeningPlus"
+      ],
+      "what": "Doi section listeningPlus: 6 topic Band 5,0 ('Đặt lịch khám với Bác sĩ Lan', 'Đăng ký lớp học nấu ăn tại trung tâm cộng đồng', 'Bệnh nhân đặt lịch khám qua điện thoại', 'Đăng ký thẻ thư viện khu phố', 'Hỏi về lớp học bơi cho trẻ em', 'Hướng dẫn tham quan nhà văn hóa khu phố') doi Section 1/2 thanh Section 3. W-B ghi sai '5 topic' — dung la 6.",
+      "dataInJson": "Bang 6 chuoi topic o extract/tables/tables.json tables.maps.topics23.",
+      "orderVsOthers": "Sau M23 (#22), truoc M25 (#24). Cung voi M08 (#32, 9 muc) thi tong 15 ban ghi duoc doi section.",
+      "ifReordered": "Khong anh huong buoc khac (doi tuong rieng).",
+      "verification": "V6: renamed=15 (6 tu #23 + 9 tu #32); v5: listeningPlus khop 0 lech.",
+      "loadOrder": 7
+    },
+    {
+      "id": "M25",
+      "name": "zh-grammar-rewrite-s4",
+      "block": "#24",
+      "lines": "L112305-112315",
+      "kind": "code-replay",
+      "appliesTo": [
+        "ZH_GRAMMAR"
+      ],
+      "what": "Viet lai 5 muc ngu phap ZH s4 (ZH_GRAMMAR chi so 12-16: s4-suiran, s4-budan, s4-ruguo, s4-ba, s4-bei): thay hook/rule/tip/examples/quiz (toan bo quiz) + speak (neu co) bang map NEW trong code. Du lieu tho giu quiz goc.",
+      "dataInJson": "Map NEW (5 muc s4-*) trong code khoi #24 — W-D port nguyen van; du lieu tho (quiz goc) o globals-zh-a1.json ZH_GRAMMAR[12..16].",
+      "orderVsOthers": "Sau M24 (#23), truoc M05 (#25). Chay TRUOC M14 (#57) de quiz moi duoc xoay dung (v4 loai 5 muc nay khoi kiem tra bao toan dap an).",
+      "ifReordered": "Neu chay sau M14: quiz moi khong duoc xoay, dap an lech vi tri so voi runtime.",
+      "verification": "v5: zhGrammar khop runtime 0 lech (R compare bao ca 5 quiz moi).",
+      "loadOrder": 8
+    },
+    {
+      "appliesTo": [
+        "CONTENT.reading"
+      ],
+      "block": "#25",
+      "dataInJson": "34 muc thay cau hoi doc [passIdx, oldQ, nq] — bang day du o extract/tables/tables.json tables.repRead['#25'] (W-C trich tu khoi #25). passIdx: 24,25,26,27,28,29,39,40,41,42,43,44,63,65,94,95,96,98,99,100. Khop bang noi dung cau cu (oldQ).",
+      "id": "M05",
+      "ifReordered": "Chua biet — ghi theo thu tu file.",
+      "kind": "code-replay",
+      "lines": "L112321-112363",
+      "name": "reading-transform",
+      "orderVsOthers": "Sau M04, truoc M06.",
+      "verification": "V3: 34/34 muc khop (R.q == nq.q va raw.q == oldQ); v5: 0 lech cau hoi (10.487 cau).",
+      "what": "Thay the 34 cau hoi doc (repRead): tai moi passIdx, tim cau co noi dung == oldQ roi thay bang cau moi nq (ca q/o/a/why). Chay TRUOC M02c nen whyOrig cua cac cau nay o runtime thuoc ve cau MOI.",
+      "loadOrder": 9
+    },
+    {
+      "appliesTo": [
+        "CONTENT.vocab"
+      ],
+      "block": "—",
+      "dataInJson": "khong co — buoc ao.",
+      "id": "M06",
+      "ifReordered": "Khong ap dung (buoc ao).",
+      "kind": "void",
+      "lines": "—",
+      "name": "vocab-splice",
+      "orderVsOthers": "Khong ap dung (buoc ao).",
+      "verification": "Grep toan file: chi co 2 dinh nghia dropVocab (L112505 #28, L217076 #68); khong co ham splice vocab nao khac.",
+      "what": "VOID (W-C 17/12/2026): KHONG TON TAI khoi vocab-splice rieng. The vocab-card splice duy nhat la cua chinh ham dropVocab (M04/#28 + M18/#68) — M06 cua W-B la doc nham: khoi #28 vua la dropVocab vua bi ghi nhan thanh 2 buoc (M04 + M06). Khong co code nao de phat lai cho buoc nay; build BO QUA.",
+      "loadOrder": null,
+      "status": "void"
+    },
+    {
+      "id": "M26",
+      "name": "repvocab-pushold",
+      "block": "#26",
+      "lines": "L112369-112426",
+      "kind": "code-replay",
+      "appliesTo": [
+        "CONTENT.vocab"
+      ],
+      "what": "repVocab + pushOld, 20 lan goi: thay the cu [set, pos, oldW] bang the moi nw (6 field), dong thoi SAO the CU sang set khac (pushOld, co guard trung: bo qua neu set dich da co tu do). Vd (95,15,peeler->towel)+pushOld(114), (96,1,soak->wash)+pushOld(115), (102,0,sweltering->warm)+pushOld(49), (103,19,'petrol station'->ride)+pushOld(31). Ca 20 pushOld deu chay (V6).",
+      "dataInJson": "20 muc {set, card, oldW, nw} + pushOld [toSet] o extract/tables/tables.json tables.repVocab['#26'] / tables.misc.pushOld26 (cap 1:1 theo thu tu goi).",
+      "orderVsOthers": "Sau M05 (#25), truoc M27 (#27). M27 noi tiep 2 the do M26 tao ra (clean, tidy) — thu tu M26->M27 la bat buoc.",
+      "ifReordered": "Neu dao M26/M27: M27 khong tim thay the clean/tidy de thay (guard oldW khong khop).",
+      "verification": "V6: pushOld 20/20 chay; raw vocab 8.554 the = runtime 8.552 + 22 drop - 20 pushOld; v5: 0 lech the.",
+      "loadOrder": 10
+    },
+    {
+      "id": "M27",
+      "name": "repvocab-chain",
+      "block": "#27",
+      "lines": "L112433-112499",
+      "kind": "code-replay",
+      "appliesTo": [
+        "CONTENT.vocab"
+      ],
+      "what": "repVocab (khong pushOld), 59 lan goi — phien ban nay tra ve true. Trong do 2 muc noi tiep M26: (101,0,clean->'wash the car') sau khi M26 doi sanitise->clean; (101,2,tidy->'feed the dog') sau khi M26 doi spotless->tidy. Cac muc con lai thay the truc tiep [set, pos, oldW] bang nw.",
+      "dataInJson": "59 muc {set, card, oldW, nw} o extract/tables/tables.json tables.repVocab['#27'].",
+      "orderVsOthers": "Sau M26 (#26), truoc M04 (#28 drop — drop xoa ca the do repVocab tao ra, vd bus/wash/ride).",
+      "ifReordered": "Nhu M26: thu tu chuoi la bat buoc.",
+      "verification": "v5: 0 lech the (25.286 the).",
+      "loadOrder": 11
+    },
+    {
+      "appliesTo": [
+        "CONTENT.vocab"
+      ],
+      "block": "#28",
+      "dataInJson": {
+        "calls": [
+          {
+            "idx": 7,
+            "set": 114,
+            "w": "tray"
+          },
+          {
+            "idx": 17,
+            "set": 113,
+            "w": "chat"
+          },
+          {
+            "idx": 18,
+            "set": 106,
+            "w": "warm"
+          },
+          {
+            "idx": 19,
+            "set": 103,
+            "w": "ride"
+          },
+          {
+            "idx": 16,
+            "set": 96,
+            "w": "bus"
+          },
+          {
+            "idx": 2,
+            "set": 96,
+            "w": "brush"
+          },
+          {
+            "idx": 1,
+            "set": 96,
+            "w": "wash"
+          },
+          {
+            "idx": 10,
+            "set": 79,
+            "w": "treatment"
+          },
+          {
+            "idx": 9,
+            "set": 79,
+            "w": "infection"
+          },
+          {
+            "idx": 8,
+            "set": 79,
+            "w": "allergy"
+          },
+          {
+            "idx": 6,
+            "set": 79,
+            "w": "prescription"
+          },
+          {
+            "idx": 0,
+            "set": 79,
+            "w": "symptom"
+          },
+          {
+            "idx": 3,
+            "set": 74,
+            "w": "migration"
+          },
+          {
+            "idx": 13,
+            "set": 73,
+            "w": "atmosphere"
+          }
+        ],
+        "note": "W-C DA XAC MINH bang cach doc code: 14 lenh drop thuoc khoi #28 (L112504-112524), KHONG phai #22. #22 la khoi ROADMAP (RB_* + day ban ghi). dropVocab dinh nghia 2 lan: L112505 (#28) va L217076 (#68). Thu tu TRONG moi set giam dan (vd set 79: 10,9,8,6,0) — xoa tu chi so cao xuong thap de chi so truoc khong lech."
+      },
+      "id": "M04",
+      "ifReordered": "Neu patch (M14/M20) chay truoc khi cat: chi so card lech, patch roi vao sai the hoac guard khop tu that bai.",
+      "kind": "data",
+      "lines": "L112504-112524",
+      "name": "dropvocab-1",
+      "orderVsOthers": "Sau M05 (#25 repRead) va M27 (#27 repVocab) — drop chay SAU repVocab nen co the xoa ca the do repVocab tao ra (vd bus [96,16], wash [96,1], ride [103,19]). Truoc M02c (#29).",
+      "verification": "Sau ca M04+M19: 0/22 tu con sot o runtime (kiem ke dropCheck); so the moi set khop dropCheck.setCardsNow (vd set 79 = 17 the).",
+      "what": "Xoa trung the tu luc nap: moi lenh xoa 1 the theo [setIdx, cardIdx, tu] co guard kiem tra w khop moi cat. 14 lenh trong khoi nay (tap 1).",
+      "loadOrder": 12
+    },
+    {
+      "appliesTo": [
+        "CONTENT.reading[].questions[]",
+        "CONTENT.listeningPlus[].questions[]"
+      ],
+      "block": "#29",
+      "dataInJson": "khong — nhu M02a.",
+      "id": "M02c",
+      "ifReordered": "u7nApplyWhy luy thua (da xac minh W-C) — goi lai khong doi ket qua; nhung thu tu doi voi repRead la bat buoc (xem orderVsOthers).",
+      "kind": "code-replay",
+      "lines": "L112531-112545",
+      "name": "why-u7-late",
+      "orderVsOthers": "Sau M04 (drop-1, #28) va M05 (repRead, #25) — VI TRI NAY QUAN TRONG: vi M02c chay SAU repRead, whyOrig tai cac duong repRead thuoc ve CAU HOI MOI (nq), khong phai cau cu. M06 trong ban W-B la buoc ao (da void). La lan viet-lai-why cuoi cung.",
+      "verification": "Nhu M02a. readingMock KHONG thuoc dien: 304 cau readingMock o runtime KHONG co whyOrig/whyU7 — build phai kiem tra readingMock van giu why goc, khong bi viet lai.",
+      "what": "Viet lai why len khuon U7 cho cac cau reading/listeningPlus con lai (cung mau tryCatch nhu M02a/M02b).",
+      "loadOrder": 13
+    },
+    {
+      "id": "M28",
+      "name": "mock-push-part-rotate",
+      "block": "#30",
+      "lines": "L153731-153769",
+      "kind": "code-replay",
+      "appliesTo": [
+        "TC_MOCK_L",
+        "TC_MOCK_R",
+        "TP_MOCK2_L",
+        "TP_MOCK2_R",
+        "TP_MOCK2_W",
+        "ZH_LISTENING",
+        "ZH_READING",
+        "ZH_WRITE"
+      ],
+      "what": "Gop mock + xoay theo chi so: push.apply gop TC_MOCK3/TP_MOCK3/ZH EXPAND3; gan part (bucketL / passage?7:5); sap xep lai theo part (TC_MOCK_L theo [1,2,3,4], TC_MOCK_R theo [5,6,7]); xoay q.o theo chi so (rot(q,i) / rot(q,qi++) — chi xoay o, khong xoay options; TP_MOCK2_L/R dung chung bo dem qi voi ZH_LISTENING->ZH_READING->ZH_WRITE). NGUYEN LY THOI GIAN XOAY: truoc khi xoay cat ngan ZH_LISTENING->52, ZH_READING->51, ZH_WRITE->45 section (do o #30-time, L153769; cac section day sau khong bao gio bi xoay o runtime nhung CO trong du lieu tho).",
+      "dataInJson": "Code khoi #30 (7 dong goi rot) — W-D port nguyen van; do dai cat ngan do W-C bang partial load.",
+      "orderVsOthers": "Sau M02c (#29), truoc M07 (#31 — xoay TP_MOCK2 lan 2 theo hash).",
+      "ifReordered": "Neu khong cat ngan: ZH_LISTENING[52].questions[1] lech dau tien (qi=209, runtime shift 0 = khong xoay).",
+      "verification": "v4: rotation replay (cat ngan dung) khop runtime 10.487/10.487 cau; probeDeep ZH_LISTENING/READING/WRITE + TP_MOCK2_L/R khop.",
+      "loadOrder": 14
+    },
+    {
+      "appliesTo": [
+        "Cau hoi TOPIK II (TP_* globals — tap chinh xac TBD-W-C)"
+      ],
+      "block": "#31",
+      "dataInJson": "khong — code (ham xoay + quy tac ma noi dung).",
+      "id": "M07",
+      "ifReordered": "Neu M14 chay truoc M07: thu tu dap an cuoi khac (xoay khong giao hoan khi ham bam khac nhau).",
+      "kind": "code-replay",
+      "lines": "L153774-153784",
+      "name": "topik2-rotate",
+      "orderVsOthers": "TRUOC rotList (M14). Neu M16 cung xoay cac cau nay thi ket qua cuoi = xoay kep (M07 roi M16) — W-C phai xac dinh tap cau cua M07 co giao voi tap cua M14 khong.",
+      "verification": "v4: probeDeep TP_MOCK2_L/R khop runtime; v5: 0 lech cau hoi (10.487 cau).",
+      "what": "Xoay lai dap an TOPIK II theo ma noi dung cau (khong theo chi so) — DOT 3b 30/10/2026. Tap cau KHONG giao voi M14: M07 chi xoay TP_MOCK2_L/R; rotList (M14) khong xoay TP_MOCK2. NHUNG TP_MOCK2_L/R bi xoay 2 LAN: #30 (M28, theo chi so) roi #31 (M07, theo hash noi dung).",
+      "loadOrder": 15
+    },
+    {
+      "appliesTo": [
+        "CONTENT.listeningPlus"
+      ],
+      "block": "#32",
+      "dataInJson": "9 muc {band, topic} — bang day du o extract/tables/tables.json tables.maps.fix32. Band 5,0: 'Đặt phòng khách sạn qua điện thoại', 'Thông báo ở thư viện'; Band 5,5: 6 muc (bao tang khoa hoc, dat ban nha hang, be boi khu pho, lop ve cuoi tuan, dang ky khoa hoc, huong dan tham quan bao tang); Band 6,5: 'Giới thiệu khóa đào tạo kỹ năng thuyết trình cho nhân viên'. Guard: band+topic khop + section /^Section [12]$/ -> 'Section 3'.",
+      "id": "M08",
+      "ifReordered": "Chua biet — ghi theo thu tu file.",
+      "kind": "code-replay",
+      "lines": "L153792-153811",
+      "name": "listeningplus-transform",
+      "orderVsOthers": "Sau M07, truoc cac khoi dan xen (M09-M11).",
+      "verification": "V6: renamed=15 (6 tu #23 + 9 tu #32), tat ca raw S1/S2 -> runtime S3; v5: listeningPlus khop 0 lech.",
+      "what": "Doi section listeningPlus: 9 ban ghi (band+topic khop) doi Section 1/2 thanh Section 3. Cung voi M24 (#23, 6 topic Band 5,0) thi tong 15 ban ghi duoc doi section (V6 xac minh).",
+      "loadOrder": 16
+    },
+    {
+      "appliesTo": [
+        "Danh sach buoc dan xuat (rbChSteps) — KHONG sua ban ghi CONTENT."
+      ],
+      "block": "#33",
+      "dataInJson": "khong — sap xep danh sach dan xuat.",
+      "id": "M09",
+      "ifReordered": "Thu tu hien thi cua chang doi, nhung ban ghi goc khong doi — anh huong thap, van giu thu tu file.",
+      "kind": "code-replay",
+      "lines": "L159319-159341",
+      "name": "interleave-a",
+      "orderVsOthers": "Sau M08. Chi tac dong thu tu hien thi cua chang, khong doi du lieu goc.",
+      "verification": "Danh sach buoc dan xuat khong mat buoc, doneKey giu nguyen.",
+      "what": "Noi buoc moi vao chang: dan xen deu giua cac vi tri cung loai hien co (sort/splice/push).",
+      "loadOrder": 17
+    },
+    {
+      "appliesTo": [
+        "Danh sach buoc dan xuat — KHONG sua ban ghi CONTENT."
+      ],
+      "block": "#34",
+      "dataInJson": "khong.",
+      "id": "M10",
+      "ifReordered": "Nhu M09.",
+      "kind": "code-replay",
+      "lines": "L168673-168695",
+      "name": "interleave-b",
+      "orderVsOthers": "Sau M09.",
+      "verification": "Nhu M09.",
+      "what": "Noi buoc moi vao chang (dot dan xen) — nhu M09.",
+      "loadOrder": 18
+    },
+    {
+      "appliesTo": [
+        "Danh sach buoc dan xuat — KHONG sua ban ghi CONTENT."
+      ],
+      "block": "#35",
+      "dataInJson": "khong.",
+      "id": "M11",
+      "ifReordered": "Nhu M09.",
+      "kind": "code-replay",
+      "lines": "L168702-168720",
+      "name": "interleave-c",
+      "orderVsOthers": "Sau M10.",
+      "verification": "Nhu M09.",
+      "what": "Noi buoc moi dot (c2) vao chang 750/900: dan xen deu — nhu M09/M10.",
+      "loadOrder": 19
+    },
+    {
+      "appliesTo": [
+        "Tien trinh + cau truc chang dan xuat (TC/TP). Ban ghi goc co the bi sap xep lai — TBD-W-C."
+      ],
+      "block": "#36",
+      "dataInJson": "CHI DOI THU TU (W-C doc khoi #36): interleaveStage/interleaveStage450 sap xep lai st.steps trong TC_STAGES/TP_STAGES (stage 450 can steps.length===304, HEAD [p0,p4,p5], TAIL [r126,r62,s8,o32,c0,m450]). KHONG doi noi dung ban ghi nao — khong co ban ghi nao bi doi field.",
+      "id": "M12",
+      "ifReordered": "Co the lech chi so patch/drop neu khoi nay doi thu tu ban ghi.",
+      "kind": "code-replay",
+      "lines": "L204079-204190",
+      "name": "progress-transform",
+      "orderVsOthers": "Sau M11, truoc M13 (patch-1 use/err). Neu khoi nay sap xep lai ban ghi thi moi chi so [set, card] o M13/M18/M19 phai hieu theo thu tu SAU M12.",
+      "verification": "v5: TC_STAGES/TP_STAGES (qua probe) khop runtime; khong co field nao lech.",
+      "what": "Bien doi lon (for/while/map/filter/sort/splice): giu nguyen tien trinh cu (tcDone/tpDone gan theo id buoc), khong mat tien trinh khi doi cau truc chang.",
+      "loadOrder": 20
+    },
+    {
+      "id": "M29",
+      "name": "reading-translation-53",
+      "block": "#37",
+      "lines": "L204517-204522",
+      "kind": "code-replay",
+      "appliesTo": [
+        "CONTENT.reading"
+      ],
+      "what": "Ghi de ban dich reading (STORY_VI_53, 96 khoa): translation[chi so] = ban dich moi. QUAN TRONG: 20 ban ghi 123-142 KHONG CO translation o du lieu tho — ban dich cua chung do chinh buoc nay TAO RA o runtime (khong phai ghi de). Tong so ban ghi reading bi doi translation = 96 (V6: rawPresent 174/194, runtimePresent 194/194, diffCount 96).",
+      "dataInJson": "Map STORY_VI_53 (96 khoa) o extract/tables/tables.json tables.maps.storyVi53.",
+      "orderVsOthers": "Sau M12 (#36), truoc M30 (#38). #38 ghi de mot tap con cua #37 — thu tu #37->#38 la bat buoc.",
+      "ifReordered": "Neu dao #37/#38: cac khoa chung se mang gia tri cua #37 thay vi #38.",
+      "verification": "V6: readingTranslation diffCount 96; v5: khop runtime 0 lech.",
+      "loadOrder": 21
+    },
+    {
+      "id": "M30",
+      "name": "reading-translation-55",
+      "block": "#38",
+      "lines": "L204530-204535",
+      "kind": "code-replay",
+      "appliesTo": [
+        "CONTENT.reading"
+      ],
+      "what": "Ghi de ban dich reading (STORY_VI_55, 23 khoa) — tap con cua cac khoa #37 (M29). Chay SAU #37 nen gia tri cua #38 thang o cac khoa chung.",
+      "dataInJson": "Map STORY_VI_55 (23 khoa) o extract/tables/tables.json tables.maps.storyVi55.",
+      "orderVsOthers": "Sau M29 (#37), truoc M13 (#39-55).",
+      "ifReordered": "Nhu M29.",
+      "verification": "V6 + v5: khop runtime 0 lech.",
+      "loadOrder": 22
+    },
+    {
+      "appliesTo": [
+        "CONTENT.vocab[].cards[]",
+        "CONTENT.zhVocab[].cards[]",
+        "TP_* (col)"
+      ],
+      "block": "#39-#55",
+      "dataInJson": {
+        "format": "17 khoi patch thuan (function(){var P=[...]; P.forEach(...);})(); W-B ghi sai pham vi #39-#50 — dung la #39-#55. Bang day du o extract/tables/tables.json tables.patch['#39'..'#55'] (2.355 muc).",
+        "perBlock": {
+          "#39": 86,
+          "#40": 95,
+          "#41": 75,
+          "#42": 75,
+          "#43": 97,
+          "#44": 89,
+          "#45": 75,
+          "#46": 86,
+          "#47": 98,
+          "#48": 81,
+          "#49": 75,
+          "#50": 75,
+          "#51": 103,
+          "#52": 95,
+          "#53": 75,
+          "#54": 75,
+          "#55": 1000
+        },
+        "entryShapes": "#39-#54 vocab/zhVocab/TC: [set, card, use, err] (4 phan tu, KHONG co tu); TP #42/#46/#50/#54: [set, card, col, use, err] (5 phan tu, khong co tu); #55 TP: [set, card, use, err] (4 phan tu).",
+        "waves": "v197/v198/v199/v301 (theo comment tung khoi)."
+      },
+      "id": "M13",
+      "ifReordered": "Neu chay truoc M04/M06/M12: chi so card lech, patch roi sai the hoac guard that bai.",
+      "kind": "data",
+      "lines": "L204866-207303",
+      "name": "use-err-patch-1",
+      "openQuestion": "Overwrite-vs-skip chua quyet — anh huong truc tiep den byte-khop.",
+      "orderVsOthers": "SAU M04 (drop-1) va M12 — chi so card hieu theo trang thai sau cac buoc cat/sap truoc do. TRUOC M14 (rotList) nhung khong tuong tac (the tu vs cau hoi).",
+      "verification": "v5 patchClass #39-#55: 2.355 muc, ADD 5.017 / NOOP 4 / OVERWRITE 0 / MISMATCH 0; so tung the voi runtime: 0 lech (25.286 the).",
+      "what": "Gan use/err (va col cho TP) cho tung the theo [set, card] — KHONG co guard kiem tra tu, KHONG co guard ton tai (17 khoi dau): gan truc tiep c.use=r[2]; c.err=r[3] (TP: c.col=r[2]; c.use=r[3]; c.err=r[4]). NGU NGHIA (muc mo a): code cho phep GHI DE vo dieu kien, NHUNG do truc tiep (v5 patchClass, 2.382 muc) chung minh thuc te chi ADD: 5.017 field ADD, 4 NOOP, 0 OVERWRITE, 0 MISMATCH — vi the tho chua co use/err/col tai cac vi tri patch. 4 NOOP o #47 (set 101 the 0/2: 'wash the car'/'feed the dog') do gia tri patch trung voi gia tri ma repVocab #27 da dat trong literal nw.",
+      "loadOrder": 23
+    },
+    {
+      "appliesTo": [
+        "CONTENT.grammar",
+        "CONTENT.reading",
+        "CONTENT.listeningPlus",
+        "CONTENT.trial",
+        "CONTENT.zeroTest",
+        "CONTENT.readingMock",
+        "ZH/TC/TP grammar/read/listen globals",
+        "ZH_PH_STEPS",
+        "ZH_ENTRY_QS",
+        "SACH86_B1",
+        "SACH86_B2"
+      ],
+      "block": "#57",
+      "dataInJson": "Code (ham rotList + ham bam FNV-1a). W-D phai port NGUYEN VAN ham xoay tu khoi #57. Chi tiet do W-C (17/12/2026): rot(q,shift) xoay CA o va options cung shift, q.a=(q.a-s+n)%n; shift = fnv((q.q||'') + '\\u0000' + String(opts[q.a])); skipQ bo qua khi: khong co opts, len<2, a khong hop le, co type != 'MC', cau chua '“r” trong pinyin', dap an trung nhau sau chuan hoa, dap an META (tat ca cac dap an tren / all of the above / ...), toan so tang/giam dan. Muc tieu: CONTENT.grammar/reading/listeningPlus, trial/zeroTest, ZH_GRAMMAR, TC_GRAMMAR, TP_GRAMMAR, ZH_PH_STEPS, ZH_ENTRY_QS, TC_READ, TP_READ, TC_LISTEN, TP_LISTEN, SACH86_B1/B2; readingMock dung skipMockQ rieng. NGUYEN LY THOI GIAN XOAY (quan trong cho build): rotation chi thay du lieu TON TAI luc chay — truoc #57 cat ngan grammar->149, reading->182, TC_READ->120, TP_READ->80 roi noi lai duoi sau khi xoay (do o #57-time, L207349). Cac ban ghi day SAU #57 khong bao gio bi xoay o runtime nhung CO trong du lieu tho.",
+      "dualFieldRule": "Cau co ca 2 truong o va options thi xoay ca 2 cung mot shift.",
+      "id": "M14",
+      "ifReordered": "Neu M16 chay truoc M14: dap an thu 4 cua TC cung bi xoay -> a sai. Neu day cau hoi sau M16: cau moi khong xoay -> dap an dung don ve 1 vi tri (dung loi goc ma rotList sinh ra de sua: ngu phap ZH 93% o A, TP 85% o A).",
+      "kind": "code-replay",
+      "lines": "L207350-207463",
+      "measuredImpact": {
+        "grammar": "420/614 cau cu doi thu tu + a",
+        "listeningPlus": "26/44 cau khop duoc doi",
+        "reading": "76/266 cau khop duoc doi",
+        "readingMock": "284 cau MC thuoc dien xoay (toan bo moi trong file nay nen khong co trang thai truoc de dem)",
+        "trial": "11/16 cau doi",
+        "zeroTest": "5/6 cau doi"
+      },
+      "name": "rotlist",
+      "orderVsOthers": "SAU moi khoi day cau hoi (ZH quiz push phai chay TRUOC — comment L153499-153500). TRUOC M16 (TC_OPT4): dap an sinh them o M16 KHONG bi xoay. Cac cau hoi day SAU khoi nay (neu co) se KHONG duoc xoay.",
+      "skipRules": [
+        "Cau co lua chon trung nhau",
+        "Cau so co thu tu tang/giam",
+        "Cau co tu meta",
+        "Cau TFNG/YNNG (True/False/Not Given giu thu tu chuan IELTS)"
+      ],
+      "verification": "v4: rotation replay khop runtime 10.487/10.487 cau; probeDeep 11/11 global; grammar xoay 881/1.386 cau (kiem ke dem 420/614 tren mau khac).",
+      "what": "Xoay vong thu tu cac lua chon trac nghiem bang ham bam FNV-1a cua (cau hoi + dap an dung), roi cap nhat lai chi so a. Tinh xac dinh (khong dung so ngau nhien — toan file khong co Math.random/shuffle).",
+      "loadOrder": 24
+    },
+    {
+      "appliesTo": [
+        "CONTENT.vocab"
+      ],
+      "block": "#58",
+      "dataInJson": "13 muc sua IPA [w, ipa cu, ipa moi] — bang day du o extract/tables/tables.json tables.misc.fix58. full-time, artificial intelligence, rush hour, smoke alarm, peer review, fire extinguisher, first aid, light bulb, group chat, on your own, excuse me for a moment, year-end party, MRI scan. Guard: w + ipa cu khop moi sua.",
+      "id": "M15",
+      "ifReordered": "Chua biet — ghi theo thu tu file.",
+      "kind": "code-replay",
+      "lines": "L207469-207493",
+      "name": "vocab-transform",
+      "orderVsOthers": "Sau M14, truoc M16. Neu khoi nay doi the tu thi co the tuong tac voi M19 (patch-2) qua chi so card.",
+      "verification": "v5: replay #58 roi so tung the voi runtime — 0 lech (25.286 the).",
+      "what": "Sua IPA (FIX): 13 tu vung co ipa sai duoc sua lai (guard w + ipa cu khop).",
+      "loadOrder": 25
+    },
+    {
+      "appliesTo": [
+        "TC_LISTEN",
+        "TC_READ (globals)"
+      ],
+      "block": "#66",
+      "dataInJson": "khong — code sinh dap an (khoi #66, 431 dong). Dap an sinh them KHONG luu trong JSON nguon; build phat lai code de sinh.",
+      "id": "M16",
+      "ifReordered": "Neu chay truoc M14: dap an thu 4 bi xoay cung, a lech. Neu bo qua: cau TC chi co 3 lua chon, a sai o 429 muc.",
+      "kind": "code-replay",
+      "lines": "L216462-216892",
+      "name": "tc-opt4",
+      "orderVsOthers": "SAU M14 (rotList): dap an sinh them KHONG bi xoay. Day la rang buoc thu tu cung nhat trong toan bo manifest.",
+      "verification": "So muc GEN = 429; __TC_OPT4_LIST.length == 429; moi cau TC co 4 lua chon sau M16.",
+      "what": "Sinh them 1 lua chon (dap an thu 4) cho cau hoi TC_LISTEN/TC_READ (429 muc GEN), chen bang splice, dieu chinh a (pos <= a thi a++). Ghi them 2 global luc nap: window.__TC_OPT4_LIST (429) va window.__TC_OPT4_STATS.",
+      "loadOrder": 26
+    },
+    {
+      "appliesTo": [
+        "ZH_ROLE (global)"
+      ],
+      "block": "#67",
+      "dataInJson": "Gia tri topic lay tu MAP CUNG _t trong code (39 khoa id->topic), KHONG phai tu ten role — bang day du o extract/tables/tables.json tables.misc.topic67. Vd 'benhvien'->'Sức khỏe', 'benxe'->'Đi lại', 'cuahang'->'Mua sắm', 'khachsan'->'Du lịch', 'nhahang'->'Ẩm thực'. W-C xac minh: raw ZH_ROLE khong co topic o ca 39 muc (V6 zhRoleTopicAbsent=true).",
+      "id": "M17",
+      "ifReordered": "Khong anh huong buoc khac.",
+      "kind": "code-replay",
+      "lines": "L217024",
+      "name": "zh-role-topic",
+      "orderVsOthers": "Sau M16, truoc M18. Doc lap voi cac buoc khac.",
+      "verification": "v5: zhRole khop runtime (39/39 co topic sau M17).",
+      "what": "Gan truong topic cho 39 ZH_ROLE (0/39 -> 39/39) de dem van hoa (v284-19).",
+      "loadOrder": 27
+    },
+    {
+      "appliesTo": [
+        "CONTENT.vocab"
+      ],
+      "block": "#68",
+      "dataInJson": {
+        "calls": [
+          {
+            "idx": 23,
+            "set": 97,
+            "w": "pen friend"
+          },
+          {
+            "idx": 16,
+            "set": 97,
+            "w": "break"
+          },
+          {
+            "idx": 14,
+            "set": 103,
+            "w": "zebra crossing"
+          },
+          {
+            "idx": 18,
+            "set": 111,
+            "w": "recipe"
+          },
+          {
+            "idx": 13,
+            "set": 111,
+            "w": "steamed"
+          },
+          {
+            "idx": 10,
+            "set": 119,
+            "w": "flatmate"
+          },
+          {
+            "idx": 13,
+            "set": 125,
+            "w": "tap"
+          },
+          {
+            "idx": 14,
+            "set": 127,
+            "w": "trainers"
+          }
+        ],
+        "note": "Phan chia 14/8 nhu M04 (suy ra tu thu tu danh sach kiem ke); W-C xac minh bang cach doc khoi #68. Trong set 97: 23 truoc 16 (giam dan); set 111: 18 truoc 13 (giam dan)."
+      },
+      "id": "M18",
+      "ifReordered": "Neu M20 chay truoc M18: patch-2 co the roi vao the sap bi xoa, hoac chi so lech.",
+      "kind": "data",
+      "lines": "L217075-217089",
+      "name": "dropvocab-2",
+      "orderVsOthers": "SAU M16/M17, TRUOC M19 (patch-2). Chi so card hieu theo trang thai sau M04/M06/M12/M15.",
+      "verification": "Nhu M04: 0/22 tu con sot; setCardsNow khop dropCheck.",
+      "what": "Xoa trung the tu luc nap (tap 2): 8 lenh [setIdx, cardIdx, tu] co guard, chay o cuoi file.",
+      "loadOrder": 28
+    },
+    {
+      "id": "M31",
+      "name": "use-err-patch-v301-7",
+      "block": "#69",
+      "lines": "L217093-217102",
+      "kind": "code-replay",
+      "appliesTo": [
+        "CONTENT.vocab"
+      ],
+      "what": "Patch v301, 7 the: canyon [14,19], petrol station [31,19], hum [48,20], doodle [48,21], sweltering [49,20], murky [49,21], tempest [49,22] — day la cac the do pushOld (M26) sao sang, chi co 6 field goc nen patch ADD use/err. Muc [set, card, use, err, word] CO guard ton tai + guard tu khop.",
+      "dataInJson": "7 muc o extract/tables/tables.json tables.patch['#69'].",
+      "orderVsOthers": "Sau M18 (#68 drop-2), truoc M32 (#70). La buoc patch rieng, KHONG thuoc M19 (#71).",
+      "ifReordered": "Khong anh huong buoc khac (doi tuong rieng).",
+      "verification": "v5 patchClass #69: 7 muc, ADD 14 / OVERWRITE 0 / NOOP 0 / MISMATCH 0.",
+      "loadOrder": 29
+    },
+    {
+      "id": "M32",
+      "name": "push-set422",
+      "block": "#70",
+      "lines": "L217113-217126",
+      "kind": "code-replay",
+      "appliesTo": [
+        "CONTENT.vocab[422]",
+        "RB_CLASSROOM_SUPP_SETIDX",
+        "RB_EXTRA_STEPS"
+      ],
+      "what": "Day bo phu set 422: suppIdx = CONTENT.vocab.length (=422); push {topic:'Từ vựng lớp học đầu tiên (bổ trợ)', theme:'Từ vựng lớp học đầu tiên - First Classroom Words (bổ trợ)', cards:oldCards} (oldCards = the meta cu + SUPP_FIX tu M01); dat RB_CLASSROOM_SUPP_SETIDX = 422 va RB_EXTRA_STEPS = [{id:'classroom-supp', kind:'vocab', setIdx:422, ...}]. Buoc LAP RAP (assembly), khong phai bien doi gia tri — nhung BAT BUOC de tai tao runtime (set 422 + 2 global dan xuat). Tham chieu chung: set422.cards CHINH LA oldCards (cung doi tuong the voi set 24 goc) — patch #71 (M19) sua the set 422 thi OLD_CARDS cung thay theo.",
+      "dataInJson": "Du lieu tho set 422 da co san o content/vocab-b2.json _idx 422 (20 tu meta + SUPP_FIX); RB_EXTRA_STEPS (1 muc) o globals-rb.json; SETIDX=422 (dan xuat, khong luu JSON).",
+      "orderVsOthers": "Sau M31 (#69), truoc M19 (#71 — patch the set 422, can set 422 da ton tai). Hoan tat M01 (#1).",
+      "ifReordered": "Neu chay truoc M31: khong anh huong (M31 patch the goc, khong phai set 422). Neu chay sau M19: M19 khong tim thay set 422.",
+      "verification": "V6: set422UseErrAbsent (tho chua co use/err); v5: suppOldCards + suppSetIdx + extraSteps khop runtime.",
+      "loadOrder": 30
+    },
+    {
+      "appliesTo": [
+        "CONTENT.vocab (20 tu lop hoc, lien quan set 24/422 — TBD-W-C xac minh tap set)"
+      ],
+      "block": "#71",
+      "dataInJson": {
+        "patchTable": "20 muc [set, card, use, err, word] — bang day du o extract/tables/tables.json tables.patch['#71']. CO guard ton tai + guard tu khop (if c.w!==r[4] return), nhung khi guard qua thi gan vo dieu kien. Muc tieu: 20 the set 422 (bo phu lop hoc).",
+        "empirical": "v5 patchClass #71: 20 muc, ADD 40 / OVERWRITE 0 / NOOP 0 / MISMATCH 0 (the tho set 422 chua co use/err)."
+      },
+      "id": "M19",
+      "ifReordered": "Neu chay truoc M18: patch co the roi vao the sap bi xoa.",
+      "kind": "data",
+      "lines": "L217132-217154",
+      "name": "use-err-patch-2",
+      "openQuestion": "Nhu M13: overwrite-vs-skip chua quyet.",
+      "orderVsOthers": "CUOI CUNG trong cac buoc bien doi. SAU M18 (drop-2) — chi so card hieu theo trang thai sau khi cat.",
+      "verification": "v5: replay #71 roi so tung the voi runtime — 0 lech; suppOldCards khop (nho tham chieu chung set422/OLD_CARDS).",
+      "what": "Gan use/err cho 20 tu lop hoc (FIX-S1, khoi patch cuoi file) theo [set, card, use, err, word] co guard tu. Khoi bien doi cuoi cung cua file; sau no chi con dong trong. #69 (M31, v301 patch 7 the) la buoc rieng, khong thuoc M19.",
+      "loadOrder": 31
+    },
+    {
+      "appliesTo": [
+        "Danh sach dan xuat (rbChSteps, t5 due list)"
+      ],
+      "block": "nhieu vi tri",
+      "dataInJson": "khong — khong co du lieu JSON, khong co buoc build. Ghi o day de W-D KHONG nham sap xep ban ghi JSON theo cac ham nay.",
+      "id": "M20",
+      "ifReordered": "Khong anh huong du lieu goc.",
+      "kind": "informational",
+      "lines": "rbSortBlock (gap 2); t5SortDue90 L121117-121124",
+      "name": "derived-sorts",
+      "orderVsOthers": "Khong anh huong thu tu cac buoc bien doi ban ghi.",
+      "verification": "Khong doi — chi la ghi chu.",
+      "what": "Sap xep DANH SACH DAN XUAT, khong sua ban ghi: rbSortBlock sap buoc trong chang (on dinh, giu doneKey); t5SortDue90 sap danh sach on Track 5 theo han (90 ngay).",
+      "loadOrder": 32
+    },
+    {
+      "appliesTo": [
+        "window (runtime)"
+      ],
+      "block": "nhieu vi tri",
+      "dataInJson": "khong — dan xuat.",
+      "id": "M21",
+      "ifReordered": "Khong anh huong du lieu goc.",
+      "kind": "informational",
+      "lines": "gap 3 (L21460); khoi #66; cac khoi day bo tro",
+      "name": "window-globals-at-load",
+      "orderVsOthers": "Phu thuoc ket qua M01 (set 24 cu), M16 (__TC_OPT4_*).",
+      "verification": "Sau build: RB_CLASSROOM_SUPP_SETIDX == 422; __TC_OPT4_LIST.length == 429.",
+      "what": "Cac global window chi ton tai SAU khi nap: RB_CLASSROOM_SUPP_OLD_CARDS, RB_CLASSROOM_SUPP_SETIDX (= 422), RB_EXTRA_STEPS, __TC_OPT4_LIST (429), __TC_OPT4_STATS. Build tai tao chung tu du lieu JSON + ket qua cac buoc tren, khong luu truoc trong JSON (tru khi W-C xac minh co global nao la du lieu goc).",
+      "loadOrder": 33
+    }
+  ],
+  "stepCount": {
+    "w-b-text": "W-B viet 'M00 + M01-M21' (tinh ra 22) nhung manifest co 23 muc — vi M02 tach 3 (M02a/b/c) nen 21 nhan M01-M21 thanh 23 buoc + khung M00.",
+    "w-c-recount": "Dem lai dung tu code (17/12/2026): 31 buoc theo khoi (#1, #2, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #29, #30, #31, #32, #33, #34, #35, #36, #37, #38, #39-#55, #57, #58, #66, #67, #68, #69, #70, #71) + M20 (derived sorts) + M21 (window globals) = 33 buoc + khung M00. Mang steps co 34 muc (33 buoc + 1 muc void M06 giu lai de ro lich su). W-B thieu 11 buoc (#21, #22, #23, #24, #26, #27, #30, #37, #38, #69, #70 — them thanh M22-M32; trong do #70 la lap rap, 10 buoc con lai la bien doi gia tri/thu tu), sai block M04 (#22->#28), sai pham vi M13 (#39-#50->#39-#55), sai xac minh M01 (set24/set422 khong giong het).",
+    "totalSteps": 33,
+    "frame": "M00",
+    "voidSteps": [
+      "M06"
+    ]
+  },
+  "wcChanges": [
+    "M01: them replacementCards (20 the) + suppFix (7 tu) + sua xac minh set24/set422 (khac nhau 7 tu/12 field).",
+    "M02a/M02c: ghi luy thua + chuan hoa why; M02c chay sau repRead.",
+    "M03: 277 REP (tham chieu tables.json). M05: 34 repRead (tham chieu tables.json).",
+    "M04: block #22->#28; M06: void (buoc ao).",
+    "M07: khong giao M14; TP_MOCK2 xoay 2 lan (#30 + #31). M08: 9 FIX (tham chieu tables.json).",
+    "M12: chi doi thu tu. M13: #39-#55 (2.355 muc) + bang patch + ngu nghia ADD-only thuc te.",
+    "M14: nguyen ly thoi gian xoay + do dai cat ngan #57-time. M15: 13 IPA. M17: map _t 39 khoa. M19: 20 the + ADD-only.",
+    "Them M22 (#21), M23 (#22), M24 (#23), M25 (#24), M26 (#26), M27 (#27), M28 (#30), M29 (#37), M30 (#38), M31 (#69), M32 (#70).",
+    "Sap lai toan bo steps theo dung thu tu nap + them loadOrder 1..33.",
+    "openItemsForWC: 7 muc DA GIAI, 2 muc CON MO (provenance day du + quyet dinh tach file >2MB)."
+  ],
+  "updatedBy": "W-C 2026-12-17: doi chieu tung khoi voi code goc + verify v5 (replay toan bo mutation khop runtime 0 lech)."
+}
