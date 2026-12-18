@@ -21,23 +21,22 @@
 
 ---
 
-## (a) Đăng nhập lần đầu + bật MFA
+## (a) Đăng nhập (mật khẩu + link Gmail)
 
-MFA là "mật khẩu thứ hai": mỗi lần đăng nhập, ngoài mật khẩu Linh còn phải gõ 1 mã 6 số trong app trên điện thoại. Bật 1 lần duy nhất, dùng mãi về sau.
+Từ 18/12/2026 (Linh quyết, thay cho MFA TOTP): không còn app xác thực, không còn mã bí mật trên giấy. Đăng nhập 2 bước:
 
-Tài khoản admin duy nhất là **`linhmemrise01@gmail.com`** (đã xác minh ngày 18/12/2026 — chỉ tài khoản này có quyền quản trị).
+Tài khoản admin có 2 tài khoản: **`linhmemrise01@gmail.com`** và **`nhl.14.lucky@gmail.com`** (tài khoản thứ hai Linh xác nhận ngày 17/12/2026). Cả hai dùng chung luồng này.
 
 1. Mở trang Quản lý trên điện thoại.
-2. Gõ email `linhmemrise01@gmail.com`, gõ mật khẩu, bấm "Đăng nhập".
-3. **Không có thư xác nhận email nào được gửi** — dự án đã tắt xác nhận email từ trước, nên Linh đăng nhập được ngay, không cần mở email tìm link xác nhận.
-4. Vì tài khoản chưa bật MFA, trang **tự hiện hộp "Bật xác thực 2 lớp (chỉ làm 1 lần)"** — không cần bấm thêm nút nào. Hộp này hiện 1 dãy chữ/số gọi là **"Mã bí mật"**.
-5. **Chép ngay dãy "Mã bí mật" ra giấy, cất kỹ ở chỗ chỉ Linh biết** (ví dụ kẹp trong sổ tay giấy). **Làm bước này TRƯỚC khi bấm "Hoàn tất bật MFA"**, vì bấm xong hộp này biến mất, không xem lại được dãy đó nữa. Dãy này chính là chìa khóa khôi phục nếu mất điện thoại — xem §(m). Trang Quản lý **không hiện mã khôi phục riêng** và **không có mã QR** để quét ở Giai đoạn 1 — chỉ có dãy "Mã bí mật" dạng chữ này.
-6. Mở app authenticator trên điện thoại (Google Authenticator hoặc Microsoft Authenticator — tải miễn phí trên CH Play nếu chưa có), chọn **"Nhập khóa thiết lập"** (Enter a setup key), gõ đúng dãy "Mã bí mật" vừa chép. (Tên tài khoản trong app đặt tùy ý, ví dụ "Web học tiếng".)
-7. App hiện 1 mã 6 số. Gõ mã đó vào ô "Mã 6 số từ ứng dụng xác thực" trên trang Quản lý, bấm **"Hoàn tất bật MFA"**.
-8. Trang báo "Đã bật MFA…" rồi vào thẳng trang Quản lý.
-9. Đăng xuất (nút "Đăng xuất" ở góc trên) rồi đăng nhập lại 1 lần để chắc chắn MFA chạy: gõ mật khẩu xong, trang hiện hộp "Nhập mã xác thực (MFA)" — mở app authenticator, gõ mã 6 số đang hiện, bấm **"Xác nhận mã"**, vào được là xong.
+2. Gõ email, gõ mật khẩu, bấm "Đăng nhập".
+3. Trang gửi 1 link đăng nhập về Gmail của tài khoản đó. Mở Gmail (cả mục Spam), bấm vào link "Đăng nhập trang Quản lý" là vào được — không cần gõ gì thêm. Link có hiệu lực 1 giờ, chỉ dùng được 1 lần.
+4. Nếu chưa thấy thư: đợi vài phút (thư có thể đến chậm), rồi bấm "Gửi lại link" trên trang Quản lý. Mỗi giờ chỉ gửi được tối đa 2 thư cho 1 email, nên đừng bấm gửi lại nhiều lần.
 
-**Lưu ý:** từ lần sau, mỗi lần đăng nhập Linh đều cần mã 6 số trong app authenticator. Mã này đổi mỗi 30 giây, không cần nhớ, chỉ cần mở app ra xem.
+**Lưu ý:** nút "Đăng" chỉ chạy khi Linh đã vào bằng link Gmail (máy chủ kiểm tra). Vào bằng mật khẩu mà chưa bấm link thì bấm "Đăng" sẽ báo lỗi — đăng xuất rồi đăng nhập lại để nhận link mới.
+
+**Vì sao là link chứ không phải mã số để gõ:** gói miễn phí của Supabase không cho sửa mẫu email, nên thư mặc định chỉ có link, không có mã số để gõ. Muốn gõ mã số thì phải nâng cấp gói trả phí hoặc tự cài máy chủ thư riêng — Linh quyết sau. Đã kiểm chứng ngày 18/12/2026: thư của Supabase gửi về Gmail có thể đến chậm hoặc không đến (2 thư test gửi lúc 22:48 và 22:51, đến 23:09 vẫn chưa thấy) — nếu link mãi không về, xem §(m).
+
+**Hệ quả bảo mật (Linh đã chấp nhận để đơn giản):** ai vào được Gmail của Linh thì đăng nhập + Đăng được. Không chia sẻ mật khẩu trang Quản lý hay quyền vào Gmail cho ai. Không có gì là "an toàn tuyệt đối" ở đây.
 
 ---
 
@@ -186,7 +185,7 @@ Tên 4 cửa dưới đây là tên job thật trong file kiểm `kiem-tra.yml` 
 
 **Đăng là nguyên khối:** hoặc cả gói thay đổi lên cùng lúc, hoặc không lên gì. Học viên không bao giờ thấy nửa bản.
 
-**Nếu bấm "Đăng" mà báo "Để đăng bài, hãy xác thực lại bằng mã MFA…":** phiên đăng nhập đã hết mức xác thực MFA. Đăng xuất rồi đăng nhập lại (lúc đăng nhập trang sẽ hỏi mã 6 số), rồi bấm "Đăng" lại.
+**Nếu bấm "Đăng" mà báo "Để đăng bài, hãy xác thực lại bằng Gmail…":** phiên đăng nhập chưa qua bước link Gmail. Đăng xuất rồi đăng nhập lại (lúc đăng nhập trang sẽ gửi link về Gmail — mở Gmail bấm link), rồi bấm "Đăng" lại.
 
 ---
 
@@ -241,7 +240,7 @@ Xóa hẳn là **mất thật** — không khôi phục được. Vì vậy hệ
 
 ---
 
-## (m) Quên mật khẩu / mất MFA thì làm gì
+## (m) Quên mật khẩu / mất quyền vào Gmail thì làm gì
 
 ### Quên mật khẩu đăng nhập trang Quản lý
 
@@ -253,19 +252,15 @@ Trang đăng nhập của trang Quản lý **không có nút "Quên mật khẩu
 4. Tìm tài khoản `linhmemrise01@gmail.com`, bấm vào để mở.
 5. Tìm mục gửi email đặt lại mật khẩu (**"Send password reset email"**) rồi bấm.
 6. Mở email `linhmemrise01@gmail.com`, bấm link đặt lại mật khẩu trong thư (link có hạn — làm ngay khi nhận được thư).
-7. Đặt mật khẩu mới, đăng nhập lại trang Quản lý bình thường. (Mật khẩu mới vẫn cần mã MFA 6 số như thường lệ.)
+7. Đặt mật khẩu mới, đăng nhập lại trang Quản lý bình thường (vẫn cần bấm link Gmail gửi sau bước mật khẩu như §a).
 
-### Mất điện thoại / mất app authenticator (không lấy được mã 6 số)
+### Mất quyền vào Gmail (không nhận được link đăng nhập)
 
-**Cách 1 — dùng lại "Mã bí mật" đã cất (§a bước 5):** lấy tờ giấy đã chép dãy "Mã bí mật" lúc bật MFA, mở app authenticator trên điện thoại mới, chọn "Nhập khóa thiết lập" (Enter a setup key), gõ đúng dãy đó vào — app sẽ hiện lại đúng mã 6 số như điện thoại cũ. Đăng nhập bình thường, không cần làm gì thêm.
+Đăng nhập trang Quản lý bắt buộc phải bấm link gửi về Gmail — mất quyền vào Gmail thì không vào được trang Quản lý nữa. Làm theo thứ tự:
 
-**Cách 2 — mất cả tờ giấy chép "Mã bí mật":** không còn cách nào tự vào được nữa. Vào Supabase Dashboard → **Authentication** → **Users** → bấm vào tài khoản `linhmemrise01@gmail.com` → tìm mục MFA của tài khoản, gỡ factor MFA cũ (Unenroll). Sau đó đăng nhập lại trang Quản lý — trang sẽ bắt bật MFA lại từ đầu theo §(a) (nhớ chép dãy "Mã bí mật" mới ra giấy lần này). Trong lúc chờ, Linh vẫn sửa được web bằng đường lui §(n) (sửa JSON trực tiếp trên GitHub).
-
-### Đổi điện thoại mới (còn điện thoại cũ)
-
-1. Trên điện thoại mới, cài app authenticator.
-2. Trên điện thoại cũ, mở app authenticator, dùng chức năng "Chuyển tài khoản" (xuất mã) sang điện thoại mới — hoặc vào trang Quản lý, dùng Cách 1 ở trên (gõ lại dãy "Mã bí mật" đã cất ra giấy vào app mới).
-3. Chép dãy "Mã bí mật" mới ra giấy, cất kỹ, hủy tờ giấy cũ. (Trang Quản lý không có mã khôi phục riêng — dãy "Mã bí mật" chính là thứ cần cất.)
+1. **Khôi phục tài khoản Google trước:** mở trang khôi phục tài khoản Google trên điện thoại, làm theo hướng dẫn của Google (số điện thoại / email khôi phục đã đăng ký). Lấy lại được Gmail thì đăng nhập trang Quản lý bình thường.
+2. **Không khôi phục được Gmail:** vào Supabase Dashboard → **Authentication** → **Users** → bấm vào tài khoản admin → đổi email sang một địa chỉ Gmail khác còn dùng được, rồi đăng nhập trang Quản lý bằng email mới (mật khẩu giữ nguyên, link sẽ gửi về email mới). Trong lúc chờ, Linh vẫn sửa được web bằng đường lui §(n) (sửa JSON trực tiếp trên GitHub).
+3. **Thư link mãi không về dù Gmail vẫn vào được:** máy chủ thư dùng chung của Supabase có thể gửi chậm hoặc bị Gmail chặn (đã gặp thật ngày 18/12/2026: 2 thư test gửi đi mà hơn 20 phút chưa thấy). Kiểm tra mục Spam, đợi thêm, rồi bấm "Gửi lại link" (tối đa 2 thư/giờ). Vẫn không về thì phải tự cài máy chủ thư riêng (cần mật khẩu ứng dụng Gmail) hoặc nâng cấp gói Supabase trả phí — hai việc này cần Linh làm, ghi lại để nhờ hỗ trợ.
 
 ---
 
@@ -306,7 +301,7 @@ Trang đăng nhập của trang Quản lý **không có nút "Quên mật khẩu
 Cứ 6 tháng, Muse nhắc Linh kiểm tra 3 thứ (có cron nhắc tự động trong chat — xem `CRON_6_THANG.md`):
 
 1. **Credential GitHub App còn dùng được không:** vào trang Quản lý, sửa thử 1 chữ nhỏ rồi bấm "Gửi kiểm". Kiểm chạy được, không báo lỗi credential, là còn dùng được. Nếu báo lỗi credential (hết hạn / bị thu hồi): tạo lại theo hướng dẫn trong `LINH_STEPS.md` bước 2–3b (cài lại App, dán lại 3 secret vào Supabase + 3 secret vào repo).
-2. **"Mã bí mật" MFA còn cất ở đâu:** tìm lại tờ giấy chép dãy "Mã bí mật" lúc bật MFA (§a bước 5). Còn tờ giấy, đọc được, cất ở chỗ an toàn → đạt. Mất tờ giấy → bật lại MFA mới ngay (§m, mục mất điện thoại, Cách 2) và chép dãy mới ra giấy.
+2. **Link Gmail còn nhận được không:** đăng xuất khỏi trang Quản lý rồi đăng nhập lại 1 lần, xem thư link có về Gmail không (cả mục Spam). Về bình thường → đạt. Không về → xem §(m) mục "Thư link mãi không về".
 3. **Sổ tay còn đúng với trang hiện tại không:** mở sổ tay này, đối chiếu tên các nút, tên các tab với trang Quản lý thật. Chỗ nào khác (đổi tên nút, thêm loại nội dung mới) thì ghi chú lại và nhờ cập nhật sổ tay lên v2.
 
 ---
@@ -318,9 +313,9 @@ Cứ 6 tháng, Muse nhắc Linh kiểm tra 3 thứ (có cron nhắc tự động
 - **Sửa nhầm, chưa đăng?** Nháp chưa đăng thì live không đổi. Trang không có nút "Hủy nháp" — muốn bỏ chỗ sửa sai, mở lại mục đó, nhìn cột live bên trái để gõ lại đúng giá trị cũ vào cột nháp bên phải, rồi bấm "Lưu nháp" lại.
 - **Sửa nhầm, đã đăng rồi?** Dùng §(j) (Đường 1) hoặc §(k) (Đường 2) để quay về bản cũ.
 - **Muốn sửa loại nội dung chưa có form (ngữ pháp, nghe, nói, viết, Track 5…)?** Giai đoạn 1 chỉ có form thẻ từ / bài đọc / video. Các loại khác có form ở Giai đoạn 2. Trong lúc chờ, dùng đường lui sửa JSON trực tiếp trên github.com (§n) — nhớ chỉ sửa đúng chỗ, không đổi `id`.
-- **Có ai khác đăng nhập được trang Quản lý không?** Không — chỉ tài khoản admin `linhmemrise01@gmail.com`, có MFA. Đừng chia sẻ mật khẩu hay dãy "Mã bí mật" cho ai.
+- **Có ai khác đăng nhập được trang Quản lý không?** Không — chỉ 2 tài khoản admin (`linhmemrise01@gmail.com`, `nhl.14.lucky@gmail.com`), đăng nhập bằng mật khẩu + link gửi về Gmail. Đừng chia sẻ mật khẩu hay quyền vào Gmail cho ai.
 - **Sổ tay này cất ở đâu?** 1 bản trong repo (`scratch-admin/docs/SO_TAY_QUAN_LY.md`) và 1 bản trong trang Quản lý. Bản trong repo là bản chính để cập nhật.
 
 ---
 
-*Sổ tay v1.1 — viết theo thiết kế `THIET_KE_TRANG_QUAN_LY.md` §2.3, §2.4, §2.6, đã đối chiếu tên thật với `admin.html` (2.044 dòng), `github/workflows/kiem-tra.yml` (tên job 4 cửa + job suite đầy đủ) và `github/BRANCH_PROTECTION_SPEC.md` ngày 18/12/2026. Ảnh chụp từng bước sẽ bổ sung ở v2 khi trang Quản lý làm xong (Giai đoạn 2, mục 5). Nút "Sửa chỗ này" trên trang xem trước có trong thiết kế nhưng chưa làm ở Giai đoạn 1 — sẽ bổ sung ở Giai đoạn 2. Các tên trong sổ tay này đã chốt trong hợp đồng chung: repo `emu2812/hoctieng`, repo xem trước `emu2812/hoctieng-preview`, Edge Function `admin-ghi` (ACTIVE), tài khoản admin `linhmemrise01@gmail.com`, bảng `admin_users` / `drafts` / `admin_log` / `publish_runs`, cache hiện tại `ielts-cache-v305` (bump duy nhất trong `dang.yml` sau merge).*
+*Sổ tay v1.2 — cập nhật 18/12/2026: bỏ hẳn MFA TOTP, đăng nhập bằng mật khẩu + link Gmail (§a, §m, §o, hỏi đáp — Linh quyết 22:43 18/12). Viết theo thiết kế `THIET_KE_TRANG_QUAN_LY.md` §2.3, §2.4, §2.6, đã đối chiếu tên thật với `admin.html` (2.073 dòng), `github/workflows/kiem-tra.yml` (tên job 4 cửa + job suite đầy đủ) và `github/BRANCH_PROTECTION_SPEC.md` ngày 18/12/2026. Ảnh chụp từng bước sẽ bổ sung ở v2 khi trang Quản lý làm xong (Giai đoạn 2, mục 5). Nút "Sửa chỗ này" trên trang xem trước có trong thiết kế nhưng chưa làm ở Giai đoạn 1 — sẽ bổ sung ở Giai đoạn 2. Các tên trong sổ tay này đã chốt trong hợp đồng chung: repo `emu2812/hoctieng`, repo xem trước `emu2812/hoctieng-preview`, Edge Function `admin-ghi` (ACTIVE), tài khoản admin `linhmemrise01@gmail.com` + `nhl.14.lucky@gmail.com`, bảng `admin_users` / `drafts` / `admin_log` / `publish_runs`, cache hiện tại `ielts-cache-v306` (bump duy nhất trong `dang.yml` sau merge).*
