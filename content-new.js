@@ -317,7 +317,7 @@ var TC_PH_PAIRS = {
 
 // ---------- 8. LỊCH ÔN, XP, THANG ĐIỂM, GHI CHÚ ----------
 var RB_INTERVALS = [1, 3, 7, 14, 30];
-var RB_SCHEDULE_TEXT = "1-3-7-14-30 ngày";
+var RB_SCHEDULE_TEXT = "1-3-7-14-30 ngày (lịch riêng của web)"; /* v306 (b): ghi nhan lich SRS la lich rieng cua web */
 var RB_XP_RULES = [
   { what: "Học xong một bài", xp: 10 },
   { what: "Làm lại một bài đã xong", xp: 5 },
@@ -332,17 +332,26 @@ var RB_XP_RULES = [
 ];
 var RB_XP_LEVELS = [0, 50, 120, 220, 350, 520, 750, 1050, 1450, 2000];
 var RB_XP_LEVEL_STEP = 700;
+/* v306 (a) NGUON GOC BANG QUY DOI (doi chieu truc tiep bang chinh thuc IDP/ielts.org 18/12/2026):
+   - Hang Band 9,0–4,0 theo bang quy doi IDP cong bo, web lay moc duoi cua moi khoang:
+     Nghe 4,0 = 11–12 cau dung (web lay 11, sua tu 10); Doc Hoc thuat 4,0 = 10–12 (lay 10);
+     GT 4,0 = 15. Moc 5,0/6,0/7,0/8,0 khop ca 3 bang (Nghe 16/23/30/35; Doc 15/23/30/35).
+   - IDP KHONG cong bo moc nao duoi Band 4,0: moi hang duoi 4,0 (3,5 tro xuong, ke ca
+     hang 1,5 moi them) la web ngoai suy theo bang thuong dung, KHONG phai moc chinh thuc.
+   - 0 cau dung van tinh Band 1,0 vi Band 0 chinh thuc nghia la khong lam bai (IDP:
+     "Did not attempt the test"); bai da lam thi it nhat cung la Band 1 (Non-user).
+   - Bang GT giu nguyen (da co [2,1.5]; [4,2.0] la hang ghim theo QĐ-0612-25(7)). */
 var RB_BAND_TABLE = {
-  reading: [[39, 9.0], [37, 8.5], [35, 8.0], [33, 7.5], [30, 7.0], [27, 6.5], [23, 6.0], [19, 5.5], [15, 5.0], [13, 4.5], [10, 4.0], [8, 3.5], [6, 3.0], [4, 2.5], [2, 2.0], [0, 1.0]],
-  listening: [[39, 9.0], [37, 8.5], [35, 8.0], [32, 7.5], [30, 7.0], [26, 6.5], [23, 6.0], [18, 5.5], [16, 5.0], [13, 4.5], [10, 4.0], [8, 3.5], [6, 3.0], [4, 2.5], [2, 2.0], [0, 1.0]],
+  reading: [[39, 9.0], [37, 8.5], [35, 8.0], [33, 7.5], [30, 7.0], [27, 6.5], [23, 6.0], [19, 5.5], [15, 5.0], [13, 4.5], [10, 4.0], [8, 3.5], [6, 3.0], [4, 2.5], [2, 2.0], [1, 1.5], [0, 1.0]],
+  listening: [[39, 9.0], [37, 8.5], [35, 8.0], [32, 7.5], [30, 7.0], [26, 6.5], [23, 6.0], [18, 5.5], [16, 5.0], [13, 4.5], [11, 4.0], [8, 3.5], [6, 3.0], [4, 2.5], [2, 2.0], [1, 1.5], [0, 1.0]],
   readingGT: [[40, 9.0], [39, 8.5], [37, 8.0], [36, 7.5], [34, 7.0], [32, 6.5], [30, 6.0], [27, 5.5], [23, 5.0], [19, 4.5], [15, 4.0], [12, 3.5], [9, 3.0], [6, 2.5], [4, 2.0], [2, 1.5], [0, 1.0]]
 };
-var RB_BAND_NOTE = "Band ước lượng, chỉ để tham khảo.";
+var RB_BAND_NOTE = "Band ước lượng, chỉ để tham khảo. Bảng đúng cho bài đủ 40 câu (bài ngắn được quy về 40 câu). Dưới Band 4,0 IDP không công bố mốc — web ngoại suy; 0 câu đúng tính Band 1,0 vì Band 0 nghĩa là không làm bài."; /* v306 (c): chu thich 40 cau + ngoai suy duoi 4,0 + 0 cau → 1,0 */
 var RB_GLOSSARY = [
   { t: "Nấc nhớ", d: "Mỗi thẻ từ có 5 nấc nhớ, đúng thì lên nấc, đủ 5 nấc là thuộc hẳn." },
   { t: "Sổ lỗi sai", d: "Nơi gom mọi câu bạn làm sai để ôn lại sau, tới khi sửa xong mới thôi." },
   { t: "Chặng", d: "Một chặng là một đoạn đường học; bạn có thể học theo thứ tự hoặc nhảy tới chặng khác, bước nào bỏ qua sẽ gom vào 'Đã bỏ qua'." },
-  { t: "Ôn giãn cách", d: "Ôn giãn cách là ôn lại đúng lúc sắp quên, các lần ôn cách nhau xa dần: 1-3-7-14-30 ngày." },
+  { t: "Ôn giãn cách", d: "Ôn giãn cách là ôn lại đúng lúc sắp quên, các lần ôn cách nhau xa dần: 1-3-7-14-30 ngày. Đây là lịch riêng của web." }, /* v306 (b) */
   { t: "IPA", d: "IPA là bảng ký hiệu phiên âm quốc tế: mỗi âm tiếng Anh có một ký hiệu riêng, viết giữa hai dấu gạch chéo như /i:/. Nhìn phiên âm là biết cách đọc một từ, kể cả từ bạn chưa gặp bao giờ." },
   { t: "Band", d: "Band là thang điểm của IELTS, từ 0 đến 9. Band càng cao nghĩa là tiếng Anh càng tốt." },
   { t: "Âm vị", d: "Âm vị là âm nhỏ nhất trong một từ. Ví dụ từ 'cat' có 3 âm vị: /k/, /æ/ và /t/. Máy chấm từng âm vị nghĩa là máy chấm riêng từng âm nhỏ đó, không chỉ nghe ra đúng từ hay không." },

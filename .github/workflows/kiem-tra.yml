@@ -26,6 +26,17 @@ on:
       - "build/**"
       - ".github/**"
       - "admin.html"
+      # SUA 19/12 v306: PR day noi dung web (index/content/sw.js...) cung phai
+      # kich hoat 4 cua — neu khong, ruleset doi 4 check xanh se khong bao gio
+      # duoc thoa va PR khong merge duoc (kiem-tra chi chay khi file doi nam
+      # trong paths). Them dung cac file runtime o goc repo, khong noi ruleset.
+      - "index.html"
+      - "content.js"
+      - "content-new.js"
+      - "sw.js"
+      - "config.js"
+      - "g71_*.js"
+      - "pronunciada-vocab-*.js"
   workflow_dispatch:
 
 permissions:
