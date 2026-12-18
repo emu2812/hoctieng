@@ -1,0 +1,110 @@
+{
+ "[\"reading\",0,1]": {
+  "raw": "9.0",
+  "reason": "jsonstringify-mismatch (json=9)"
+ },
+ "[\"reading\",2,1]": {
+  "raw": "8.0",
+  "reason": "jsonstringify-mismatch (json=8)"
+ },
+ "[\"reading\",4,1]": {
+  "raw": "7.0",
+  "reason": "jsonstringify-mismatch (json=7)"
+ },
+ "[\"reading\",6,1]": {
+  "raw": "6.0",
+  "reason": "jsonstringify-mismatch (json=6)"
+ },
+ "[\"reading\",8,1]": {
+  "raw": "5.0",
+  "reason": "jsonstringify-mismatch (json=5)"
+ },
+ "[\"reading\",10,1]": {
+  "raw": "4.0",
+  "reason": "jsonstringify-mismatch (json=4)"
+ },
+ "[\"reading\",12,1]": {
+  "raw": "3.0",
+  "reason": "jsonstringify-mismatch (json=3)"
+ },
+ "[\"reading\",14,1]": {
+  "raw": "2.0",
+  "reason": "jsonstringify-mismatch (json=2)"
+ },
+ "[\"reading\",15,1]": {
+  "raw": "1.0",
+  "reason": "jsonstringify-mismatch (json=1)"
+ },
+ "[\"listening\",0,1]": {
+  "raw": "9.0",
+  "reason": "jsonstringify-mismatch (json=9)"
+ },
+ "[\"listening\",2,1]": {
+  "raw": "8.0",
+  "reason": "jsonstringify-mismatch (json=8)"
+ },
+ "[\"listening\",4,1]": {
+  "raw": "7.0",
+  "reason": "jsonstringify-mismatch (json=7)"
+ },
+ "[\"listening\",6,1]": {
+  "raw": "6.0",
+  "reason": "jsonstringify-mismatch (json=6)"
+ },
+ "[\"listening\",8,1]": {
+  "raw": "5.0",
+  "reason": "jsonstringify-mismatch (json=5)"
+ },
+ "[\"listening\",10,1]": {
+  "raw": "4.0",
+  "reason": "jsonstringify-mismatch (json=4)"
+ },
+ "[\"listening\",12,1]": {
+  "raw": "3.0",
+  "reason": "jsonstringify-mismatch (json=3)"
+ },
+ "[\"listening\",14,1]": {
+  "raw": "2.0",
+  "reason": "jsonstringify-mismatch (json=2)"
+ },
+ "[\"listening\",15,1]": {
+  "raw": "1.0",
+  "reason": "jsonstringify-mismatch (json=1)"
+ },
+ "[\"readingGT\",0,1]": {
+  "raw": "9.0",
+  "reason": "jsonstringify-mismatch (json=9)"
+ },
+ "[\"readingGT\",2,1]": {
+  "raw": "8.0",
+  "reason": "jsonstringify-mismatch (json=8)"
+ },
+ "[\"readingGT\",4,1]": {
+  "raw": "7.0",
+  "reason": "jsonstringify-mismatch (json=7)"
+ },
+ "[\"readingGT\",6,1]": {
+  "raw": "6.0",
+  "reason": "jsonstringify-mismatch (json=6)"
+ },
+ "[\"readingGT\",8,1]": {
+  "raw": "5.0",
+  "reason": "jsonstringify-mismatch (json=5)"
+ },
+ "[\"readingGT\",10,1]": {
+  "raw": "4.0",
+  "reason": "jsonstringify-mismatch (json=4)"
+ },
+ "[\"readingGT\",12,1]": {
+  "raw": "3.0",
+  "reason": "jsonstringify-mismatch (json=3)"
+ },
+ "[\"readingGT\",14,1]": {
+  "raw": "2.0",
+  "reason": "jsonstringify-mismatch (json=2)"
+ },
+ "[\"readingGT\",16,1]": {
+  "raw": "1.0",
+  "reason": "jsonstringify-mismatch (json=1)"
+ }
+}

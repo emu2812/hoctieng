@@ -1,0 +1,62 @@
+{
+ "[0,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Trong đoạn nghe: 'let us go to the market' — hai mẹ con đi chợ.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Mum: Mai, let us go to the market”. Vì vậy đáp án “To the market” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Trong đoạn nghe: 'We buy rice, eggs and apples' — mua gạo, trứng và táo.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Mum: We buy rice, eggs and apples”. Vì vậy đáp án “Rice, eggs and apples” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Trong đoạn nghe: 'The apples are 20000 dong' — táo giá 20000 đồng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Mum: The apples are 20000 dong”. Vì vậy đáp án “20000” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Mai: Five apples, please”. Vì vậy đáp án “Five apples” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: Mai nói 'Five apples, please.' (Mai muốn 5 quả táo.)\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Trong đoạn nghe: 'The eggs are 30000 dong' — trứng giá 30000 đồng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Mum: The eggs are 30000 dong”. Vì vậy đáp án “30000 dong” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

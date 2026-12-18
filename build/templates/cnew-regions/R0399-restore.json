@@ -1,0 +1,50 @@
+{
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “We have two small children, so we want to eat early. A: No problem”. Vì vậy đáp án “Because they have two small children and want to eat early” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'We have two small children, so we want to eat early.' (Nhà có hai con nhỏ nên muốn ăn sớm.)\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “On Saturday and Sunday, it will open at 7 o'clock and close at 8 o'clock in the evening”. Vì vậy đáp án “7” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'On Saturday and Sunday, it will open at 7 o'clock and close at 8 o'clock in the evening.' Bài nghe cũng nói rõ 'please do not bring food into the pool area'.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The monthly fee is 250000 dong, and this includes paper and paint”. Vì vậy đáp án “250000 dong, including paper and paint” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'The monthly fee is 250000 dong, and this includes paper and paint.' (Phí tháng là 250000 đồng, đã gồm giấy và màu vẽ; chỉ cần tự mang cọ.)\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “B: We will meet at the school gate at 7:30 in the morning, and the bus will leave at 8 o'clock”. Vì vậy đáp án “7:30 in the morning” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'We will meet at the school gate at 7:30 in the morning, and the bus will leave at 8 o'clock.'\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

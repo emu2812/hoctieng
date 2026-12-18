@@ -1,0 +1,20 @@
+[
+    {"wtype": __MUSE_LEAF_0__, "type": __MUSE_LEAF_1__, "band": __MUSE_LEAF_2__, "title": __MUSE_LEAF_3__,
+     "prompt": __MUSE_LEAF_4__,
+     "dataDesc": __MUSE_LEAF_5__,
+     "model": __MUSE_LEAF_6__,
+     "analysis": __MUSE_LEAF_7__,
+     "phrases": [{"en": __MUSE_LEAF_8__, "vi": __MUSE_LEAF_9__}, {"en": __MUSE_LEAF_10__, "vi": __MUSE_LEAF_11__}, {"en": __MUSE_LEAF_12__, "vi": __MUSE_LEAF_13__}, {"en": __MUSE_LEAF_14__, "vi": __MUSE_LEAF_15__}]},
+    {"wtype": __MUSE_LEAF_16__, "type": __MUSE_LEAF_17__, "band": __MUSE_LEAF_18__, "title": __MUSE_LEAF_19__,
+     "prompt": __MUSE_LEAF_20__,
+     "dataDesc": __MUSE_LEAF_21__,
+     "model": __MUSE_LEAF_22__,
+     "analysis": __MUSE_LEAF_23__,
+     "phrases": [{"en": __MUSE_LEAF_24__, "vi": __MUSE_LEAF_25__}, {"en": __MUSE_LEAF_26__, "vi": __MUSE_LEAF_27__}, {"en": __MUSE_LEAF_28__, "vi": __MUSE_LEAF_29__}, {"en": __MUSE_LEAF_30__, "vi": __MUSE_LEAF_31__}]},
+    {"wtype": __MUSE_LEAF_32__, "type": __MUSE_LEAF_33__, "band": __MUSE_LEAF_34__, "title": __MUSE_LEAF_35__,
+     "prompt": __MUSE_LEAF_36__,
+     "dataDesc": __MUSE_LEAF_37__,
+     "model": __MUSE_LEAF_38__,
+     "analysis": __MUSE_LEAF_39__,
+     "phrases": [{"en": __MUSE_LEAF_40__, "vi": __MUSE_LEAF_41__}, {"en": __MUSE_LEAF_42__, "vi": __MUSE_LEAF_43__}, {"en": __MUSE_LEAF_44__, "vi": __MUSE_LEAF_45__}, {"en": __MUSE_LEAF_46__, "vi": __MUSE_LEAF_47__}]}
+  ]

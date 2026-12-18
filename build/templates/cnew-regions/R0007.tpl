@@ -1,0 +1,1 @@
+{ "eɪ": __MUSE_LEAF_0__, "aɪ": __MUSE_LEAF_1__, "ɔɪ": __MUSE_LEAF_2__, "əʊ": __MUSE_LEAF_3__, "aʊ": __MUSE_LEAF_4__, "ɪə": __MUSE_LEAF_5__, "eə": __MUSE_LEAF_6__, "ʊə": __MUSE_LEAF_7__ }

@@ -1,0 +1,10 @@
+{
+ "[\"questions\",0,\"why\"]": {
+  "raw": "\"Đèn không tắt, email nửa đêm, nhân viên đăng nhập lại sau câu hỏi của quản lý — suy ra “tự do” này khiến nhân viên làm nhiều hơn, không ít hơn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",3,\"why\"]": {
+  "raw": "\"Đèn sáng cả đêm, tin nhắn nửa đêm — “không ngủ” là ý ngầm: công việc không bao giờ thực sự dừng.\"",
+  "reason": "value-diff"
+ }
+}
