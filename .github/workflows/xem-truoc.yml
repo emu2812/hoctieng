@@ -84,6 +84,8 @@ jobs:
           # Dong bo cay site (tru .git); file nao o preview ma khong con o PR thi xoa.
           rsync -a --delete --exclude=.git --exclude=.github ./ /tmp/preview-repo/
           cd /tmp/preview-repo
+          git config user.name "hoctieng-admin-bot"
+          git config user.email "admin-bot@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
             echo "Preview khong doi so voi lan truoc — khong commit moi."
