@@ -1,0 +1,14 @@
+{
+ "[\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The earliest version appeared in Germany in 1817: a wooden machine with two wheels that the rider pushed along with his feet”. Vì vậy đáp án “A” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[\"whyOrig\"]": {
+  "raw": "\"Đoạn A: 'The earliest version appeared in Germany in 1817'.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "[\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Artificial light, late-night screens and irregular working hours have cut average sleep by more than an hour compared with a century ago”. Vì vậy đáp án “an hour” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[\"whyOrig\"]": {
+  "raw": "\"Đoạn 4: 'have cut average sleep by more than an hour compared with a century ago'.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "[\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Regular walking makes the heart stronger and reduces the risk of heart disease”. Vì vậy đáp án “stronger and reduces the risk of heart disease” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[\"whyOrig\"]": {
+  "raw": "\"Đoạn B: 'Regular walking makes the heart stronger and reduces the risk of heart disease'.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

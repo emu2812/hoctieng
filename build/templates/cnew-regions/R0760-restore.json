@@ -1,0 +1,1202 @@
+{
+ "[0,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Next Saturday, our school will hold a reading festival in the main hall”. Vì vậy đáp án “Next Saturday” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Trường tổ chức ngày hội đọc sách thứ Bảy tới vì bài nghe nói ngày hội vào thứ Bảy tới\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Next Saturday, our school will hold a reading festival in the main hall”. Vì vậy đáp án “In the main hall” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ngày hội ở hội trường chính vì bài nghe nói ngày hội ở hội trường chính\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The festival starts at 8 o'clock and finishes at 4 o'clock”. Vì vậy đáp án “At 4 o'clock” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ngày hội kết thúc lúc 4 giờ vì bài nghe nói ngày hội kết thúc lúc 4 giờ\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Students can bring their favourite books and read with friends”. Vì vậy đáp án “Their favourite books” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Học sinh có thể mang sách yêu thích vì bài nghe nói học sinh có thể mang sách yêu thích đến\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “There will also be a small book fair, where you can buy books at low prices”. Vì vậy đáp án “Buy books at low prices” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Học sinh có thể mua sách giá thấp ở hội chợ sách nhỏ vì bài nghe nói hội chợ bán sách giá thấp\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “First, we will visit the pottery workshop, where workers make bowls and cups by hand”. Vì vậy đáp án “The pottery workshop” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Du khách thăm xưởng gốm trước vì bài nghe nói đầu tiên thăm xưởng gốm\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “First, we will visit the pottery workshop, where workers make bowls and cups by hand”. Vì vậy đáp án “Bowls and cups by hand” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Thợ làm bát và cốc bằng tay ở xưởng gốm vì bài nghe nói thợ làm bát và cốc bằng tay\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Please do not touch the machines, and please stay with your group”. Vì vậy đáp án “Touch the machines” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Du khách không được chạm vào máy móc vì bài nghe dặn đừng chạm vào máy móc\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The tour lasts two hours, and we will finish at the village shop, where you can buy small gifts for your family”. Vì vậy đáp án “Two hours” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Chuyến tham quan kéo dài hai giờ vì bài nghe nói chuyến tham quan kéo dài hai giờ\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The tour lasts two hours, and we will finish at the village shop, where you can buy small gifts for your family”. Vì vậy đáp án “At the village shop” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Chuyến tham quan kết thúc ở cửa hàng của làng vì bài nghe nói kết thúc ở cửa hàng của làng\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The school will open extra English classes in the evening from next week”. Vì vậy đáp án “Extra English classes in the evening” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Trường mở các lớp tiếng Anh thêm buổi tối từ tuần tới vì bài nghe nói trường mở lớp tiếng Anh thêm buổi tối\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The classes are for students in grades 6 and 7”. Vì vậy đáp án “Students in grades 6 and 7” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Các lớp dành cho học sinh khối 6 và 7 vì bài nghe nói lớp dành cho khối 6 và 7\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “They will be on Tuesday and Thursday, from 5 to 6.30 in the afternoon”. Vì vậy đáp án “On Tuesday and Thursday” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Các lớp học thứ Ba và thứ Năm vì bài nghe nói lớp học thứ Ba và thứ Năm\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The classes are free, but students must sign up before Friday”. Vì vậy đáp án “They are free” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Các lớp miễn phí vì bài nghe nói các lớp miễn phí\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The classes are free, but students must sign up before Friday”. Vì vậy đáp án “Sign up” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Học sinh phải đăng ký trước thứ Sáu vì bài nghe nói học sinh phải đăng ký trước thứ Sáu\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Our new school library opened last month”. Vì vậy đáp án “Last month” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Thư viện mới mở cửa tháng trước vì bài nghe nói thư viện mở tháng trước\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “It has more than 5,000 books, including story books, science books and dictionaries”. Vì vậy đáp án “More than 5,000 books” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Thư viện có hơn 5.000 cuốn sách vì bài nghe nói thư viện có hơn 5.000 cuốn\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Students can borrow two books at a time and keep them for two weeks”. Vì vậy đáp án “Two books” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Học sinh có thể mượn hai cuốn một lúc vì bài nghe nói học sinh mượn hai cuốn một lúc\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Students can borrow two books at a time and keep them for two weeks”. Vì vậy đáp án “For two weeks” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Học sinh giữ sách trong hai tuần vì bài nghe nói giữ sách hai tuần\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The library is open from Monday to Friday, from 7 in the morning to 5 in the afternoon”. Vì vậy đáp án “From Monday to Friday, 7 a.m. to 5 p.m.” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Thư viện mở thứ Hai đến thứ Sáu, 7 giờ sáng đến 5 giờ chiều, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Next Sunday, our neighbourhood will hold a sports day at the community park”. Vì vậy đáp án “Next Sunday” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Khu phố tổ chức ngày hội thể thao Chủ nhật tới vì bài nghe nói ngày hội vào Chủ nhật tới\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Next Sunday, our neighbourhood will hold a sports day at the community park”. Vì vậy đáp án “At the community park” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ngày hội ở công viên cộng đồng vì bài nghe nói ngày hội ở công viên cộng đồng\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “People can join a team for free, but they must wear sports shoes”. Vì vậy đáp án “Sports shoes” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Người tham gia phải mang giày thể thao vì bài nghe nói phải mang giày thể thao\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The sports day starts at 8 o'clock in the morning”. Vì vậy đáp án “At 8 o'clock” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ngày hội bắt đầu lúc 8 giờ sáng vì bài nghe nói ngày hội bắt đầu lúc 8 giờ sáng\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The best teams will get small prizes, and everyone can enjoy free fruit juice”. Vì vậy đáp án “Fruit juice” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Mọi người được uống nước trái cây miễn phí vì bài nghe nói mọi người được uống nước trái cây miễn phí\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The neighbourhood reading club meets every Saturday morning at the community house”. Vì vậy đáp án “Every Saturday morning” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Câu lạc bộ họp mỗi sáng thứ Bảy vì bài nghe nói câu lạc bộ họp sáng thứ Bảy\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The neighbourhood reading club meets every Saturday morning at the community house”. Vì vậy đáp án “At the community house” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Câu lạc bộ họp ở nhà cộng đồng vì bài nghe nói câu lạc bộ họp ở nhà cộng đồng\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Last month, members read a book about a boy who travels around the world”. Vì vậy đáp án “A book about a boy who travels around the world” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Tháng trước các thành viên đọc sách về cậu bé đi du lịch vòng quanh thế giới vì bài nghe nói như vậy\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “This month, they will read a book about animals in the forest”. Vì vậy đáp án “A book about animals in the forest” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Tháng này họ sẽ đọc sách về động vật trong rừng vì bài nghe nói tháng này đọc sách về động vật trong rừng\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “New members are welcome, and they do not need to pay anything to join”. Vì vậy đáp án “Nothing” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Thành viên mới không cần trả tiền vì bài nghe nói họ không cần trả tiền để tham gia\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Bus number 12 goes from the city centre to the weekend market”. Vì vậy đáp án “Bus number 12” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Xe buýt số 12 đi đến chợ cuối tuần vì bài nghe nói xe số 12 đi đến chợ cuối tuần\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The bus leaves every 20 minutes, from 6 o'clock in the morning to 9 o'clock at night”. Vì vậy đáp án “Every 20 minutes” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Xe chạy mỗi 20 phút vì bài nghe nói xe chạy mỗi 20 phút\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The ticket costs 10,000 dong, and you can buy it on the bus”. Vì vậy đáp án “10,000 dong” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Vé giá 10.000 đồng vì bài nghe nêu rõ giá vé\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Please get off at the third stop, in front of the big supermarket”. Vì vậy đáp án “At the third stop, in front of the big supermarket” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Hành khách xuống ở trạm thứ ba, trước siêu thị lớn, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The market is a five-minute walk from there”. Vì vậy đáp án “A five-minute walk” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Chợ cách trạm xe năm phút đi bộ vì bài nghe nói chợ cách đó năm phút đi bộ\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “From next Monday, the swimming pool will open one hour earlier, at 6 o'clock in the morning, so that people can swim before work”. Vì vậy đáp án “From next Monday” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bể bơi mở sớm hơn từ thứ Hai tới vì bài nghe nói từ thứ Hai tới bể mở sớm hơn\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “From next Monday, the swimming pool will open one hour earlier, at 6 o'clock in the morning, so that people can swim before work”. Vì vậy đáp án “At 6 o'clock” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bể bơi mở lúc 6 giờ sáng vì bài nghe nói bể mở lúc 6 giờ sáng\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “From next Monday, the swimming pool will open one hour earlier, at 6 o'clock in the morning, so that people can swim before work”. Vì vậy đáp án “So people can swim before work” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bể mở sớm hơn để mọi người bơi trước giờ làm việc vì bài nghe nói bể mở sớm để mọi người bơi trước giờ làm\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “On Sundays, the pool will be closed for cleaning”. Vì vậy đáp án “On Sundays, for cleaning” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bể đóng cửa Chủ nhật để vệ sinh vì bài nghe nói Chủ nhật bể đóng cửa để vệ sinh\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Please bring your own towel, because the pool does not lend towels anymore”. Vì vậy đáp án “Their own towel” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Người bơi phải mang khăn của mình vì bài nghe nói bể không còn cho mượn khăn nữa\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “This Saturday, we will clean the park together”. Vì vậy đáp án “This Saturday” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Các hàng xóm dọn công viên thứ Bảy này vì bài nghe nói thứ Bảy này dọn công viên\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “We will meet at the park gate at 8 o'clock in the morning”. Vì vậy đáp án “At the park gate” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Họ gặp nhau ở cổng công viên vì bài nghe nói gặp nhau ở cổng công viên\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “We will meet at the park gate at 8 o'clock in the morning”. Vì vậy đáp án “At 8 o'clock” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Họ gặp nhau lúc 8 giờ sáng vì bài nghe nói gặp nhau lúc 8 giờ sáng\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Please bring gloves and a water bottle”. Vì vậy đáp án “Gloves and a water bottle” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Mọi người nên mang găng tay và chai nước vì bài nghe dặn mang găng tay và chai nước\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “At noon, we will have lunch together in the park”. Vì vậy đáp án “Have lunch together in the park” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Buổi trưa họ ăn trưa cùng nhau trong công viên vì bài nghe nói buổi trưa ăn trưa cùng nhau trong công viên\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Every month, the town holds a craft fair in the central square”. Vì vậy đáp án “Every month” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Hội chợ thủ công tổ chức mỗi tháng vì bài nghe nói mỗi tháng thị trấn tổ chức hội chợ\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Every month, the town holds a craft fair in the central square”. Vì vậy đáp án “In the central square” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Hội chợ ở quảng trường trung tâm vì bài nghe nói hội chợ ở quảng trường trung tâm\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Local people sell handmade bags, hats, paintings and wooden toys”. Vì vậy đáp án “Handmade bags, hats, paintings and wooden toys” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Người dân bán túi, mũ, tranh và đồ chơi gỗ làm bằng tay vì bài nghe liệt kê các mặt hàng đó\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Visitors can also watch workers make pottery and learn how to paint a small pot”. Vì vậy đáp án “Paint a small pot” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Du khách có thể học vẽ một chiếc chậu nhỏ vì bài nghe nói du khách học cách vẽ chậu nhỏ\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The fair is free to enter, but visitors should bring cash because most sellers do not take cards”. Vì vậy đáp án “Because most sellers do not take cards” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Du khách nên mang tiền mặt vì hầu hết người bán không nhận thẻ, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “I am here to interview for a part-time job at the bookshop”. Vì vậy đáp án “A part-time job at the bookshop” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Người nói phỏng vấn việc làm thêm ở hiệu sách vì câu đầu tiên nói người nói phỏng vấn việc làm thêm ở hiệu sách\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “I am a second-year student, and I can work on Saturday and Sunday afternoons”. Vì vậy đáp án “On Saturday and Sunday afternoons” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Người nói có thể làm chiều thứ Bảy và Chủ nhật vì bài nghe nói người nói làm được chiều thứ Bảy và Chủ nhật\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “I love books and I often help my friends choose books to read”. Vì vậy đáp án “Choose books to read” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Người nói thường giúp bạn chọn sách để đọc vì bài nghe nói người nói giúp bạn chọn sách\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “I am careful and friendly, and I can use a computer well”. Vì vậy đáp án “Careful and friendly” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Người nói nói mình cẩn thận và thân thiện vì bài nghe nói người nói cẩn thận và thân thiện\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “I hope to learn how a bookshop works while I study at university”. Vì vậy đáp án “How a bookshop works” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Người nói mong học cách một hiệu sách hoạt động vì câu cuối bài nghe nói người nói mong học cách hiệu sách hoạt động\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Today I will talk about saving water at home”. Vì vậy đáp án “Saving water at home” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài nói về tiết kiệm nước ở nhà vì câu đầu tiên nói bài nói về tiết kiệm nước ở nhà\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “First, turn off the tap while you brush your teeth”. Vì vậy đáp án “Turn off the tap” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bạn nên khóa vòi khi đánh răng vì bài nghe khuyên khóa vòi khi đánh răng\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “This simple habit can save about six litres of water each time”. Vì vậy đáp án “About six litres” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Thói quen này tiết kiệm khoảng sáu lít nước mỗi lần vì bài nghe nói tiết kiệm khoảng sáu lít mỗi lần\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Second, take a short shower instead of a bath”. Vì vậy đáp án “A short shower” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Tắm vòi sen ngắn tốt hơn tắm bồn vì bài nghe khuyên tắm vòi sen ngắn thay vì tắm bồn\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Third, check your taps often, because a leaking tap can waste a lot of water every day”. Vì vậy đáp án “Because a leaking tap can waste a lot of water every day” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bạn nên kiểm tra vòi thường xuyên vì vòi rò rỉ lãng phí rất nhiều nước mỗi ngày, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Minh and Hoa are planning a charity book sale at their school”. Vì vậy đáp án “A charity book sale at their school” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Minh và Hoa lên kế hoạch bán sách gây quỹ ở trường vì câu đầu tiên nói hai bạn lên kế hoạch bán sách gây quỹ\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “They will ask students to give old books they no longer read”. Vì vậy đáp án “Old books they no longer read” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Họ sẽ xin học sinh tặng sách cũ không còn đọc vì bài nghe nói họ xin sách cũ mà học sinh không còn đọc\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The sale will be on the last Friday of this month, in the school hall, from 8 o'clock to 12 o'clock”. Vì vậy đáp án “On the last Friday of this month” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Buổi bán vào thứ Sáu cuối cùng của tháng này vì bài nghe nói buổi bán vào thứ Sáu cuối tháng\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The money will buy new books for a small village school”. Vì vậy đáp án “New books for a small village school” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Số tiền sẽ mua sách mới cho trường làng nhỏ vì bài nghe nói tiền mua sách mới cho trường làng nhỏ\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Minh will make posters, and Hoa will write a short announcement for the school radio”. Vì vậy đáp án “Write a short announcement for the school radio” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Hoa sẽ viết thông báo ngắn cho đài phát thanh trường vì bài nghe nói Hoa viết thông báo cho đài trường\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The city library is looking for weekend volunteers”. Vì vậy đáp án “Weekend volunteers” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Thư viện thành phố tìm tình nguyện viên cuối tuần vì câu đầu tiên nói thư viện tìm tình nguyện viên cuối tuần\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Volunteers will help visitors find books, put returned books back on the shelves, and read stories to young children on Saturday mornings”. Vì vậy đáp án “Read stories to young children” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Tình nguyện viên đọc truyện cho trẻ nhỏ sáng thứ Bảy vì bài nghe nói tình nguyện viên đọc truyện cho trẻ sáng thứ Bảy\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Volunteers must be at least 15 years old and able to work four hours a week”. Vì vậy đáp án “15 years old” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Tình nguyện viên phải ít nhất 15 tuổi vì bài nghe nói tình nguyện viên phải ít nhất 15 tuổi\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Volunteers must be at least 15 years old and able to work four hours a week”. Vì vậy đáp án “Four hours” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Tình nguyện viên làm bốn giờ một tuần vì bài nghe nói tình nguyện viên làm được bốn giờ một tuần\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Anyone interested should fill in a form at the library desk before the end of this month”. Vì vậy đáp án “Fill in a form at the library desk before the end of this month” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[13,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Người quan tâm nên điền đơn ở quầy thư viện trước cuối tháng này vì câu cuối bài nghe nói như vậy\"",
+  "reason": "literal-only-key"
+ },
+ "[13,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Today, our class visited a recycling factory outside the town”. Vì vậy đáp án “A recycling factory” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Lớp thăm một nhà máy tái chế vì câu đầu tiên nói lớp thăm nhà máy tái chế\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “First, workers sort bottles, paper and cans into different groups”. Vì vậy đáp án “Bottles, paper and cans into different groups” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Công nhân phân loại chai, giấy và lon thành các nhóm vì bài nghe nói công nhân phân loại chai, giấy và lon\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Then machines wash and cut the materials into small pieces”. Vì vậy đáp án “Wash and cut the materials into small pieces” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Máy rửa và cắt vật liệu thành mảnh nhỏ vì bài nghe nói máy rửa và cắt vật liệu thành mảnh nhỏ\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Finally, the pieces are made into new products, such as new bottles and notebooks”. Vì vậy đáp án “New products, such as new bottles and notebooks” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Các mảnh được làm thành sản phẩm mới như chai mới và vở mới vì bài nghe nói các mảnh thành sản phẩm mới\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “We all agreed to sort our rubbish at home from now on”. Vì vậy đáp án “Sort their rubbish at home” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[14,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Học sinh đồng ý phân loại rác ở nhà từ nay vì câu cuối bài nghe nói học sinh đồng ý phân loại rác ở nhà\"",
+  "reason": "literal-only-key"
+ },
+ "[14,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Lan: Our group project is about air pollution in our city”. Vì vậy đáp án “Air pollution in their city” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Dự án nhóm về ô nhiễm không khí ở thành phố vì Lan nói dự án về ô nhiễm không khí\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Minh: I think we should collect information about the main causes”. Vì vậy đáp án “Collect information about the main causes” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Minh gợi ý thu thập thông tin về nguyên nhân chính vì Minh nói nên thu thập thông tin về nguyên nhân chính\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “I can interview people in our neighbourhood about what they see every day”. Vì vậy đáp án “Interview people in the neighbourhood” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Hoa đề nghị phỏng vấn người dân trong khu phố vì Hoa nói cô có thể phỏng vấn người dân khu phố\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Lan: And I will take photos of busy roads in the morning”. Vì vậy đáp án “Take photos of busy roads in the morning” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Lan sẽ chụp ảnh đường đông đúc buổi sáng vì Lan nói cô sẽ chụp ảnh đường đông buổi sáng\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Minh: Then we can meet again on Thursday and write our report together”. Vì vậy đáp án “On Thursday” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[15,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Nhóm sẽ gặp lại vào thứ Năm vì Minh nói nhóm gặp lại thứ Năm để cùng viết báo cáo\"",
+  "reason": "literal-only-key"
+ },
+ "[15,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “I do not know how to start”. Vì vậy đáp án “Starting the essay” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Học sinh cần giúp bắt đầu bài luận vì học sinh nói em không biết bắt đầu thế nào\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “First, write a short introduction that says what your essay is about”. Vì vậy đáp án “Say what the essay is about” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Mở bài nên nói bài luận về điều gì vì gia sư nói mở bài nói bài luận về gì\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Then choose two or three main ideas for the body”. Vì vậy đáp án “Two or three” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Học sinh nên chọn hai hoặc ba ý chính cho thân bài vì gia sư nói chọn hai hoặc ba ý chính\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Tutor: Yes, one example for each idea is enough”. Vì vậy đáp án “One example” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Gia sư gợi ý một ví dụ cho mỗi ý vì gia sư nói một ví dụ cho mỗi ý là đủ\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Finally, finish with a short conclusion that repeats your main opinion”. Vì vậy đáp án “Repeat the main opinion in a short way” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[16,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Kết bài nên nhắc lại quan điểm chính một cách ngắn gọn vì gia sư nói kết bài nhắc lại quan điểm chính\"",
+  "reason": "literal-only-key"
+ },
+ "[16,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Two students are talking about a class survey on sleep”. Vì vậy đáp án “Sleep” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Khảo sát của lớp về giấc ngủ vì bài nghe nói hai sinh viên nói về khảo sát về giấc ngủ\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Anna says most students in their class sleep less than seven hours a night”. Vì vậy đáp án “Less than seven hours” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Hầu hết học sinh ngủ ít hơn bảy giờ mỗi đêm vì Anna nói hầu hết học sinh ngủ ít hơn bảy giờ\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Tom thinks students use their phones too late at night, so they cannot fall asleep early”. Vì vậy đáp án “Because they use their phones too late at night” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Tom nghĩ học sinh dùng điện thoại quá muộn vào ban đêm nên không ngủ sớm được, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Anna suggests the class should make a simple plan: no phones after 10 o'clock, and a regular bedtime”. Vì vậy đáp án “No phones after 10 o'clock, and a regular bedtime” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Anna gợi ý không dùng điện thoại sau 10 giờ và giờ đi ngủ đều đặn vì Anna nói lớp nên làm kế hoạch đó\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Tom agrees, but he says the plan will only work if everyone tries it for at least two weeks”. Vì vậy đáp án “For at least two weeks” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[17,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Tom nói mọi người nên thử kế hoạch ít nhất hai tuần vì Tom nói kế hoạch chỉ hiệu quả nếu mọi người thử ít nhất hai tuần\"",
+  "reason": "literal-only-key"
+ },
+ "[17,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Student A: Have you heard about the new bike-sharing station near our school?”. Vì vậy đáp án “Near their school” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[18,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Trạm chia sẻ xe đạp mới gần trường của họ vì học sinh A nói trạm gần trường\"",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “You can borrow a bike with a student card and return it to any station in the city”. Vì vậy đáp án “A student card” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[18,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Học sinh có thể mượn xe bằng thẻ học sinh vì học sinh B nói mượn xe bằng thẻ học sinh\"",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “You can borrow a bike with a student card and return it to any station in the city”. Vì vậy đáp án “To any station in the city” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[18,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Học sinh có thể trả xe ở bất kỳ trạm nào trong thành phố vì học sinh B nói trả xe ở bất kỳ trạm nào\"",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Student B: The first 30 minutes are free for students, and after that it costs 5,000 dong every 30 minutes”. Vì vậy đáp án “Free” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[18,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"30 phút đầu miễn phí cho học sinh vì học sinh B nói 30 phút đầu miễn phí cho học sinh\"",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Student B: The first 30 minutes are free for students, and after that it costs 5,000 dong every 30 minutes”. Vì vậy đáp án “5,000 dong every 30 minutes” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[18,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Sau 30 phút đầu, giá 5.000 đồng mỗi 30 phút vì học sinh B nói sau đó giá 5.000 đồng mỗi 30 phút\"",
+  "reason": "literal-only-key"
+ },
+ "[18,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Interviewer: Why do you want this weekend job as a tour guide?”. Vì vậy đáp án “A weekend job as a tour guide” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[19,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Ứng viên phỏng vấn việc làm cuối tuần làm hướng dẫn viên vì người phỏng vấn hỏi về công việc hướng dẫn viên cuối tuần\"",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Applicant: Because I love my town and I enjoy talking to visitors”. Vì vậy đáp án “Because he loves his town and enjoys talking to visitors” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[19,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Ứng viên muốn công việc vì yêu thị trấn và thích nói chuyện với du khách, theo bài nghe\"",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “I know a lot about the old streets and the history of our town”. Vì vậy đáp án “The old streets and the history of the town” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[19,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Ứng viên biết nhiều về phố cổ và lịch sử thị trấn vì ứng viên nói biết nhiều về phố cổ và lịch sử\"",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Applicant: Yes, I can speak English quite well, and I am learning more every day”. Vì vậy đáp án “Quite well” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[19,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Ứng viên nói tiếng Anh khá tốt vì ứng viên nói mình nói tiếng Anh khá tốt\"",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Applicant: Yes, I am free both days, and I can start next weekend”. Vì vậy đáp án “Next weekend” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[19,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ứng viên có thể bắt đầu từ cuối tuần tới vì ứng viên nói có thể bắt đầu cuối tuần tới\"",
+  "reason": "literal-only-key"
+ },
+ "[19,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

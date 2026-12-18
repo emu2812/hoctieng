@@ -1,0 +1,362 @@
+{
+ "[0,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The library is on the north side of the campus, next to the car park”. Vì vậy đáp án “A — Library” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'The library is on the north side of the campus, next to the car park. On the map, the library is number 1.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “To the west of the library is the sports hall, number 3, where students play basketball and badminton”. Vì vậy đáp án “C — Sports hall” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'To the west of the library is the sports hall, number 3, where students play basketball and badminton.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Behind the cafeteria, on the east side, is the student centre, number 5”. Vì vậy đáp án “E — Student centre” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'Behind the cafeteria, on the east side, is the student centre, number 5.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “It is open from seven in the morning to six in the evening, and lunch costs about forty thousand dong”. Vì vậy đáp án “At six in the evening” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'It is open from seven in the morning to six in the evening.'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “It is open from seven in the morning to six in the evening, and lunch costs about forty thousand dong”. Vì vậy đáp án “forty” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'lunch costs about forty thousand dong.'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The ticket office is just inside the entrance, on your left”. Vì vậy đáp án “A — Ticket office” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'The ticket office is just inside the entrance, on your left. On the map, the ticket office is number 1.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Turn right from the main hall, and you will find the history gallery, number 3”. Vì vậy đáp án “C — History gallery” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'Turn right from the main hall, and you will find the history gallery, number 3.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Next to the art gallery, on the east side, is the gift shop, number 5, where you can buy books and postcards”. Vì vậy đáp án “E — Gift shop” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'Next to the art gallery, on the east side, is the gift shop, number 5, where you can buy books and postcards.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Tickets cost fifty thousand dong for adults and twenty thousand for children”. Vì vậy đáp án “Twenty thousand dong” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'Tickets cost fifty thousand dong for adults and twenty thousand for children.'\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “It is open until five o'clock”. Vì vậy đáp án “five” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: The café, number 6, is near the entrance, on the right side. It is open until five o'clock.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “On the west side of the lake is the playground, number 2, with swings and slides for children”. Vì vậy đáp án “B — Playground” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'On the west side of the lake is the playground, number 2, with swings and slides for children.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “North of the lake is the rose garden, number 4, with more than fifty kinds of roses”. Vì vậy đáp án “D — Rose garden” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'North of the lake is the rose garden, number 4, with more than fifty kinds of roses.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “West of the visitor centre is the car park, number 6”. Vì vậy đáp án “F — Car park” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'West of the visitor centre is the car park, number 6.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “On the east side of the lake is the boathouse, number 3, where you can hire a small boat for thirty thousand dong an hour”. Vì vậy đáp án “Thirty thousand dong” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'On the east side of the lake is the boathouse, number 3, where you can hire a small boat for thirty thousand dong an hour.'\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Just inside the entrance is the visitor centre, number 1, where you can get a free map and ask for help”. Vì vậy đáp án “a free map” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'Just inside the entrance is the visitor centre, number 1, where you can get a free map and ask for help.'\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Just inside the entrance is the reception desk, number 1, where you give your name and get a number”. Vì vậy đáp án “A — Reception desk” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'Just inside the entrance is the reception desk, number 1, where you give your name and get a number.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Walk straight ahead from reception, and you will find the X-ray department, number 4, on the north side of the building”. Vì vậy đáp án “D — X-ray department” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'Walk straight ahead from reception, and you will find the X-ray department, number 4, on the north side of the building.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Finally, the lift to the upper floors, number 7, is behind the reception desk”. Vì vậy đáp án “G — Lift” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'Finally, the lift to the upper floors, number 7, is behind the reception desk.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “To the left of reception is the pharmacy, number 2, where you collect your medicine after seeing the doctor”. Vì vậy đáp án “At the pharmacy” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'To the left of reception is the pharmacy, number 2, where you collect your medicine after seeing the doctor.'\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The laboratory is open from seven in the morning to five in the afternoon”. Vì vậy đáp án “five” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'The laboratory is open from seven in the morning to five in the afternoon.'\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “In front of reception is the swimming pool, number 2, which is twenty-five metres long”. Vì vậy đáp án “B — Swimming pool” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'In front of reception is the swimming pool, number 2, which is twenty-five metres long.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “To the east of the pool is the gym, number 3, with running machines and weights”. Vì vậy đáp án “C — Gym” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'To the east of the pool is the gym, number 3, with running machines and weights.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Behind the sports hall is the tennis court, number 5, which you can book for one hundred thousand dong an hour”. Vì vậy đáp án “E — Tennis court” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'Behind the sports hall is the tennis court, number 5, which you can book for one hundred thousand dong an hour.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Membership costs three hundred thousand dong a month”. Vì vậy đáp án “Three hundred thousand dong” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'Membership costs three hundred thousand dong a month.'\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The gym is open from six in the morning to ten at night”. Vì vậy đáp án “ten” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'The gym is open from six in the morning to ten at night.'\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Turn right, and you will find the museum, number 3, on the north side of River Road”. Vì vậy đáp án “C — Museum” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'Turn right, and you will find the museum, number 3, on the north side of River Road.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Behind the theatre is the night market, number 5, which opens at six in the evening and sells food, clothes and souvenirs”. Vì vậy đáp án “E — Night market” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'Behind the theatre is the night market, number 5, which opens at six in the evening and sells food, clothes and souvenirs.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Finally, the hospital, number 8, is in the north-east corner of the map, on Hospital Road”. Vì vậy đáp án “H — Hospital” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: \\'Finally, the hospital, number 8, is in the north-east corner of the map, on Hospital Road.\\'\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Opposite the museum is the old theatre, number 4, which was built in 1920 and still shows plays every weekend”. Vì vậy đáp án “In 1920” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'Opposite the museum is the old theatre, number 4, which was built in 1920 and still shows plays every weekend.'\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Behind the theatre is the night market, number 5, which opens at six in the evening and sells food, clothes and souvenirs”. Vì vậy đáp án “six” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'the night market, number 5, which opens at six in the evening...'\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

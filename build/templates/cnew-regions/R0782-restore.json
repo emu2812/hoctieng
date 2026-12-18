@@ -1,0 +1,14 @@
+{
+ "[\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “In districts where trees have been planted, residents report sleeping better during heatwaves, and local shops even record higher sales because people linger longer in pleasant, shaded streets”. Vì vậy đáp án “report sleeping better during heatwaves” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[\"whyOrig\"]": {
+  "raw": "\"Đoạn B: 'residents report sleeping better during heatwaves'.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

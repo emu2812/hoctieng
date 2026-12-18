@@ -1,0 +1,14 @@
+{
+ "[\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Dark chocolate contains substances that appear to be good for the heart, though scientists warn that chocolate also contains sugar and fat”. Vì vậy đáp án “Yes” đúng. Cách làm: đối chiếu từng ý trong câu hỏi với đoạn câu trong bài. Bài nói đúng như vậy thì câu này đúng.\"",
+  "reason": "value-diff"
+ },
+ "[\"whyOrig\"]": {
+  "raw": "\"Đoạn E: 'Dark chocolate contains substances that appear to be good for the heart' → Yes.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

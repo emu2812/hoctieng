@@ -1,0 +1,50 @@
+{
+ "[\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “If you visit Britain, you will quickly learn one important rule: always join the queue”. Vì vậy đáp án “always join the queue” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Đoạn 1: always join the queue.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “If you are not sure where the queue ends, ask: 'Is this the end of the queue?'”. Vì vậy đáp án “'Is this the end of the queue?'” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Đoạn 1: If you are not sure where the queue ends, ask: “Is this the end of the queue?”\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “British people also say 'sorry' very often. They say 'sorry' when they walk past someone in a narrow place, when they want to ask a question, and even when something is not their fault”. Vì vậy đáp án “Because 'sorry' is often just a polite way to begin” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Đoạn 2: “Sorry” is not always a real apology. Often it is just a polite way to begin.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “A smile and a short 'After you' when you hold a door open will make a very good impression”. Vì vậy đáp án “a smile and 'After you' when you hold a door open” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Đoạn 3: A smile and a short “After you” when you hold a door open will make a very good impression.\"",
+  "reason": "literal-only-key"
+ }
+}

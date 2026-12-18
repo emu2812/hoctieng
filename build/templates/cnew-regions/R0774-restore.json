@@ -1,0 +1,482 @@
+{
+ "[0,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “I have one sister”. Vì vậy đáp án “One” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Trong bài, bạn nhỏ có một chị gái tên Mai. Vì vậy đáp án đúng là một\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Her name is Mai”. Vì vậy đáp án “Mai” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Trong bài, chị gái của bạn nhỏ tên là Mai. Vì vậy đáp án đúng là Mai\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “She is ten years old”. Vì vậy đáp án “Ten” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Trong bài, Mai mười tuổi. Vì vậy đáp án đúng là mười\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “My father is a teacher”. Vì vậy đáp án “A teacher” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Trong bài, bố của bạn nhỏ là giáo viên. Vì vậy đáp án đúng là giáo viên\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “We play together every day”. Vì vậy đáp án “Every day” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Trong bài, hai chị em chơi cùng nhau mỗi ngày. Vì vậy đáp án đúng là mỗi ngày\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “His name is Tom”. Vì vậy đáp án “Tom” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Trong bài, con mèo tên là Tom. Vì vậy đáp án đúng là Tom\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “He is white and small”. Vì vậy đáp án “White” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Trong bài, Tom có màu trắng. Vì vậy đáp án đúng là trắng\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Tom likes fish”. Vì vậy đáp án “Fish” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Trong bài, Tom thích ăn cá. Vì vậy đáp án đúng là cá\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “He drinks milk every morning”. Vì vậy đáp án “Milk” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Trong bài, Tom uống sữa mỗi buổi sáng. Vì vậy đáp án đúng là sữa\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “He sleeps on my bed”. Vì vậy đáp án “On my bed” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Trong bài, Tom ngủ trên giường của bạn nhỏ. Vì vậy đáp án đúng là trên giường\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “I open my lunch box”. Vì vậy đáp án “At lunch time” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Trong bài, bạn nhỏ mở hộp cơm vào giờ ăn trưa. Vì vậy đáp án đúng là giờ ăn trưa\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “I have rice, one egg and one apple”. Vì vậy đáp án “Rice, one egg and one apple” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Trong bài, hộp cơm của bạn nhỏ có cơm, một quả trứng và một quả táo. Vì vậy đáp án đúng là cơm, trứng và táo\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “My friend Minh has bread and milk”. Vì vậy đáp án “Bread and milk” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Trong bài, Minh có bánh mì và sữa. Vì vậy đáp án đúng là bánh mì và sữa\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The apple is red and sweet”. Vì vậy đáp án “Red” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Trong bài, quả táo màu đỏ. Vì vậy đáp án đúng là đỏ\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “We eat together at school”. Vì vậy đáp án “At school” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Trong bài, hai bạn ăn cùng nhau ở trường. Vì vậy đáp án đúng là ở trường\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “It is big and clean”. Vì vậy đáp án “Big and clean” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Trong bài, ngôi nhà được tả là to và sạch. Vì vậy đáp án đúng là to và sạch\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “There are three rooms”. Vì vậy đáp án “Three” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Trong bài, ngôi nhà có ba phòng. Vì vậy đáp án đúng là ba\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “My bed is blue”. Vì vậy đáp án “Blue” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Trong bài, chiếc giường màu xanh dương. Vì vậy đáp án đúng là xanh dương\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “My desk is near the window”. Vì vậy đáp án “Near the window” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Trong bài, chiếc bàn học ở gần cửa sổ. Vì vậy đáp án đúng là gần cửa sổ\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “I read books in my room every day”. Vì vậy đáp án “Reads books” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Trong bài, bạn nhỏ đọc sách trong phòng mỗi ngày. Vì vậy đáp án đúng là đọc sách\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “It is Sunday”. Vì vậy đáp án “Sunday” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Trong bài, hôm đó là Chủ nhật. Vì vậy đáp án đúng là Chủ nhật\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “I go to the park with my mother”. Vì vậy đáp án “My mother” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Trong bài, bạn nhỏ đi công viên cùng mẹ. Vì vậy đáp án đúng là mẹ\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The flowers are yellow and pink”. Vì vậy đáp án “Yellow and pink” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Trong bài, hoa có màu vàng và hồng. Vì vậy đáp án đúng là vàng và hồng\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “We sit on a bench”. Vì vậy đáp án “On a bench” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Trong bài, hai mẹ con ngồi trên ghế dài. Vì vậy đáp án đúng là trên ghế dài\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “I play with a ball”. Vì vậy đáp án “A ball” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Trong bài, bạn nhỏ chơi với một quả bóng. Vì vậy đáp án đúng là bóng\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “His name is An”. Vì vậy đáp án “An” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Trong bài, người bạn thân tên là An. Vì vậy đáp án đúng là An\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “He is nine years old”. Vì vậy đáp án “Nine” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Trong bài, An chín tuổi. Vì vậy đáp án đúng là chín\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “An likes football”. Vì vậy đáp án “Football” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Trong bài, An thích bóng đá. Vì vậy đáp án đúng là bóng đá\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “He plays football after school”. Vì vậy đáp án “After school” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Trong bài, An chơi bóng đá sau giờ học. Vì vậy đáp án đúng là sau giờ học\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “We go home together”. Vì vậy đáp án “Together” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Trong bài, hai bạn cùng về nhà với nhau. Vì vậy đáp án đúng là cùng nhau\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Today is sunny”. Vì vậy đáp án “Sunny” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Trong bài, hôm nay trời nắng. Vì vậy đáp án đúng là nắng\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The sky is blue”. Vì vậy đáp án “Blue” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Trong bài, bầu trời màu xanh dương. Vì vậy đáp án đúng là xanh dương\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “I wear a hat”. Vì vậy đáp án “A hat” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Trong bài, bạn nhỏ đội một chiếc mũ. Vì vậy đáp án đúng là mũ\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “I go to school on foot”. Vì vậy đáp án “On foot” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Trong bài, bạn nhỏ đi bộ tới trường. Vì vậy đáp án đúng là đi bộ\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The birds sing”. Vì vậy đáp án “Sing” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Trong bài, những con chim hót. Vì vậy đáp án đúng là hót\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “It is near my house”. Vì vậy đáp án “Near my house” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Trong bài, trường học ở gần nhà của bạn nhỏ. Vì vậy đáp án đúng là gần nhà\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “My teacher is Miss Lan”. Vì vậy đáp án “Miss Lan” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Trong bài, cô giáo tên là Lan. Vì vậy đáp án đúng là cô Lan\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “We learn English and maths”. Vì vậy đáp án “English and maths” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Trong bài, các bạn học tiếng Anh và toán. Vì vậy đáp án đúng là tiếng Anh và toán\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “I have many friends at school”. Vì vậy đáp án “Many” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Trong bài, bạn nhỏ có nhiều bạn ở trường. Vì vậy đáp án đúng là nhiều\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “We sing and play every day”. Vì vậy đáp án “Sing and play” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Trong bài, các bạn hát và chơi mỗi ngày ở trường. Vì vậy đáp án đúng là hát và chơi\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

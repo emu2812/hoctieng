@@ -1,0 +1,626 @@
+{
+ "[0,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Just 30 minutes of walking a day can improve memory and help people learn new things”. Vì vậy đáp án “Yes” đúng. Cách làm: đối chiếu từng ý trong câu hỏi với đoạn câu trong bài. Bài nói đúng như vậy thì câu này đúng.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'Just 30 minutes of walking a day can improve memory' - đi bộ 30 phút mỗi ngày có thể cải thiện trí nhớ → Yes.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Walking outdoors, especially in green spaces, reduces stress more than walking indoors”. Vì vậy đáp án “No” đúng. Cách làm: đối chiếu từng ý trong câu hỏi với đoạn câu trong bài. Bài nói ngược lại thì câu này sai.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Tác giả nói ngược lại: đi bộ ngoài trời, nhất là ở không gian xanh, giảm căng thẳng nhiều hơn đi bộ trong nhà → No.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Some schools now ask students to take short walks between lessons, and some offices encourage workers to hold walking meetings”. Vì vậy đáp án “No” đúng. Cách làm: đối chiếu từng ý trong câu hỏi với đoạn câu trong bài. Bài nói ngược lại thì câu này sai.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài chỉ nói một số trường cho học sinh đi bộ ngắn giữa các tiết, nên khẳng định mọi trường đều làm vậy là sai → No.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “A famous study at Stanford University found that walking can boost creative thinking by up to 60%”. Vì vậy đáp án “Yes” đúng. Cách làm: đối chiếu từng ý trong câu hỏi với đoạn câu trong bài. Bài nói đúng như vậy thì câu này đúng.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'walking can boost creative thinking by up to 60%' - đi bộ có thể thúc đẩy tư duy sáng tạo tới 60% → Yes.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The city cleans its wastewater and turns it into clean drinking water, called NEWater”. Vì vậy đáp án “A” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"A là Singapore, thành phố tái chế nước thải thành nước uống (NEWater).\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “To avoid it, the city asked every person to use only 50 litres of water a day”. Vì vậy đáp án “B” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"B là Cape Town, thành phố yêu cầu mỗi người chỉ dùng 50 lít nước mỗi ngày.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The city gives money to homes that put rainwater tanks in their gardens”. Vì vậy đáp án “C” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"C là Melbourne, thành phố hỗ trợ tiền cho các hộ lắp bể chứa nước mưa.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Cape Town in South Africa almost ran out of water in 2018”. Vì vậy đáp án “B” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"B là Cape Town, thành phố suýt hết nước vào năm 2018 (Day Zero).\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The school day is short, only about five hours, and there is very little homework”. Vì vậy đáp án “A” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"A là trường ở Phần Lan, nơi ngày học ngắn nhất, chỉ khoảng 5 giờ.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “In Japan, students clean their own classrooms every day”. Vì vậy đáp án “B” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"B là trường ở Nhật Bản, nơi học sinh tự dọn lớp học của mình.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “One school gives every child a free lunch, cooked with vegetables from the school garden”. Vì vậy đáp án “C” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"C là trường ở Kenya, nơi mọi trẻ em được ăn trưa miễn phí.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “One school gives every child a free lunch, cooked with vegetables from the school garden”. Vì vậy đáp án “C” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"C là trường ở Kenya, nơi học sinh trồng rau trong vườn trường.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “This is called pollination, and without it, many fruit trees would make no fruit at all”. Vì vậy đáp án “A” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"A là ong, loài giúp cây ăn quả ra quả nhờ thụ phấn.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The ducks swim between the rice plants and eat insects and small weeds”. Vì vậy đáp án “B” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"B là vịt, loài ăn côn trùng trong ruộng lúa.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Owls hunt at night, when mice and rats come out to eat grain”. Vì vậy đáp án “C” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"C là cú, loài săn mồi vào ban đêm.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “In Vietnam, many farmers keep ducks in their rice fields”. Vì vậy đáp án “B” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"B là vịt, loài được nuôi trong ruộng lúa ở Việt Nam.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “It is a science museum where almost everything can be touched”. Vì vậy đáp án “B” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"B là Exploratorium, nơi du khách được chạm và thử trực tiếp các hiện vật.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “It is free of charge for all visitors, and it has objects from all over the world: Egyptian statues, Greek vases, and masks from Africa”. Vì vậy đáp án “A” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"A là British Museum, nơi mọi du khách vào cửa miễn phí.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The War Remnants Museum in Ho Chi Minh City tells the story of a war”. Vì vậy đáp án “C” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"C là Bảo tàng Chứng tích Chiến tranh, nơi kể câu chuyện về chiến tranh.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The British Museum in London is one of the oldest museums in the world”. Vì vậy đáp án “A” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"A là British Museum, nơi trưng bày hiện vật từ khắp nơi trên thế giới.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “When you push the pedals with your feet, a chain connects the pedals to the back wheel, and the chain makes the wheel turn”. Vì vậy đáp án “chain” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'a chain connects the pedals to the back wheel' - xích nối bàn đạp với bánh sau.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “When you push the pedals with your feet, a chain connects the pedals to the back wheel, and the chain makes the wheel turn”. Vì vậy đáp án “pedals” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'you push the pedals with your feet' - bạn đẩy bàn đạp bằng chân.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The brakes stop the wheels when you squeeze the handles on the handlebars”. Vì vậy đáp án “brakes” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'the brakes stop the wheels when you squeeze the handles' - phanh dừng bánh xe khi bạn bóp tay lái.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The tyres are made of rubber and need air”. Vì vậy đáp án “tyres” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'the tyres are made of rubber and need air' - lốp xe làm bằng cao su và cần bơm hơi.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The water passes through layers of sand, which catch small pieces of dirt”. Vì vậy đáp án “sand” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'the water passes through layers of sand' - nước chảy qua các lớp cát.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Then it passes through a layer of charcoal, which removes bad smells and tastes”. Vì vậy đáp án “charcoal” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'a layer of charcoal, which removes bad smells and tastes' - lớp than hoạt tính khử mùi và vị lạ.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Below the charcoal, gravel sits at the bottom of the filter and stops the sand from washing away”. Vì vậy đáp án “gravel” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'gravel sits at the bottom of the filter' - sỏi nằm ở đáy bộ lọc.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Finally, clean water comes out of a tap at the bottom of the filter”. Vì vậy đáp án “tap” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'clean water comes out of a tap at the bottom' - nước sạch chảy ra từ vòi ở đáy.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The glass roof lets sunlight in, and the glass traps warm air inside, so the temperature stays higher than outside”. Vì vậy đáp án “glass” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'the glass roof lets sunlight in' - mái kính cho ánh sáng mặt trời đi vào.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Then vents in the roof open to let hot air out, and fresh air comes in”. Vì vậy đáp án “vents” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'vents in the roof open to let hot air out' - cửa thông gió trên mái mở ra để khí nóng thoát ra.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “A heater keeps the plants warm in winter, and the glass roof stops the warm air from escaping”. Vì vậy đáp án “heater” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'a heater keeps the plants warm in winter' - máy sưởi giữ ấm cho cây vào mùa đông.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Farmers also use shade cloth to protect the plants from strong sun”. Vì vậy đáp án “shade” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'Farmers also use shade cloth to protect the plants from strong sun' - tấm che nắng bảo vệ cây khỏi nắng gắt.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The wind pushes the blades and makes them turn”. Vì vậy đáp án “blades” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'the wind pushes the blades and makes them turn' - gió đẩy cánh quạt và làm chúng quay.\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The tower lifts the blades high above the ground, where the wind is stronger and steadier”. Vì vậy đáp án “tower” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'the tower lifts the blades high above the ground' - tháp nâng cánh quạt lên cao khỏi mặt đất.\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “A gearbox connects the shaft to the generator, and the generator turns the movement into electricity”. Vì vậy đáp án “generator” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'the generator turns the movement into electricity' - máy phát điện biến chuyển động thành điện.\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “A gearbox connects the shaft to the generator, and the generator turns the movement into electricity”. Vì vậy đáp án “gearbox” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[8,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'a gearbox connects the shaft to the generator' - hộp số nối trục quay với máy phát điện.\"",
+  "reason": "literal-only-key"
+ },
+ "[8,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The library opens at 9 o'clock in the morning and closes at 8 o'clock in the evening”. Vì vậy đáp án “9 o'clock” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'the library opens at 9 o'clock in the morning' - thư viện mở cửa lúc 9 giờ sáng.\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Members can borrow three books at a time, and they can keep each book for two weeks”. Vì vậy đáp án “three” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'members can borrow three books at a time' - thành viên được mượn ba quyển sách mỗi lần.\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Story time for children is on Saturday morning, and many families come to listen”. Vì vậy đáp án “Saturday” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'story time for children is on Saturday morning' - giờ kể chuyện cho trẻ em vào sáng thứ Bảy.\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Members can borrow three books at a time, and they can keep each book for two weeks”. Vì vậy đáp án “two” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[9,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'they can keep each book for two weeks' - thành viên được giữ mỗi quyển sách trong hai tuần.\"",
+  "reason": "literal-only-key"
+ },
+ "[9,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The market opens at 6 o'clock in the morning, when the first farmers arrive with baskets of fresh vegetables”. Vì vậy đáp án “6 o'clock” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'the market opens at 6 o'clock in the morning' - chợ mở cửa lúc 6 giờ sáng.\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “About 200 sellers come to the market every Sunday, and most of them are farmers from nearby villages”. Vì vậy đáp án “200” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'about 200 sellers come to the market every Sunday' - khoảng 200 người bán đến chợ mỗi Chủ nhật.\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Most farmers sell fresh vegetables, and some sell fruit, eggs and flowers”. Vì vậy đáp án “vegetables” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'most farmers sell fresh vegetables' - hầu hết nông dân bán rau tươi.\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “By 11 o'clock, most sellers have sold their goods, and the market closes”. Vì vậy đáp án “11 o'clock” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[10,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'By 11 o'clock, most sellers have sold their goods, and the market closes' - chợ đóng cửa lúc 11 giờ.\"",
+  "reason": "literal-only-key"
+ },
+ "[10,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The first railway in Vietnam was built in 1881, when Vietnam was under French rule”. Vì vậy đáp án “1881” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'the first railway in Vietnam was built in 1881' - tuyến đường sắt đầu tiên ở Việt Nam được xây năm 1881.\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The line was only 70 kilometres long, and it ran from Saigon to My Tho, a town in the Mekong Delta”. Vì vậy đáp án “70 kilometres” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'the line was only 70 kilometres long' - tuyến đường chỉ dài 70 km.\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The line was only 70 kilometres long, and it ran from Saigon to My Tho, a town in the Mekong Delta”. Vì vậy đáp án “Saigon and My Tho” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'it ran from Saigon to My Tho' - tuyến chạy từ Sài Gòn tới Mỹ Tho.\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The most important line was the North-South railway, which was finished in 1936”. Vì vậy đáp án “1936” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[11,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'The most important line was the North-South railway, which was finished in 1936' - tuyến đường sắt Bắc-Nam hoàn thành năm 1936.\"",
+  "reason": "literal-only-key"
+ },
+ "[11,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Dreaming sleep makes up about 20% of an adult's sleep, but babies spend much more time dreaming, about 50% of their sleep”. Vì vậy đáp án “20%” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'dreaming sleep makes up about 20% of an adult's sleep' - giấc ngủ mơ chiếm khoảng 20% giấc ngủ của người trưởng thành.\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The prefrontal cortex, the part of the brain that controls logic, is less active during dreams, so dreams often feel strange and impossible”. Vì vậy đáp án “the prefrontal cortex” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'The prefrontal cortex, the part of the brain that controls logic, is less active during dreams' - vỏ não trước trán hoạt động ít hơn trong giấc mơ.\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “One idea is that dreams help the brain process memories”. Vì vậy đáp án “process memories” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'dreams help the brain process memories' - giấc mơ giúp não xử lý ký ức.\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The average dream lasts about ten minutes, but most people forget their dreams within minutes of waking up”. Vì vậy đáp án “ten” đúng. Cách làm: tìm đoạn văn trong bài nói tới ý này rồi điền đúng từ trong bài, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[12,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài viết: 'the average dream lasts about ten minutes' - giấc mơ trung bình kéo dài khoảng mười phút.\"",
+  "reason": "literal-only-key"
+ },
+ "[12,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

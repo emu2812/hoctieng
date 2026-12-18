@@ -1,0 +1,122 @@
+{
+ "[0,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “If you look at your map, number one is the building on your left as you come in”. Vì vậy đáp án “E — Student Services” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'Number one is the building on your left as you come in. That is the Student Services office.'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Number two is the big building in the centre of the campus, with the glass roof”. Vì vậy đáp án “C — Main Library” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'Number two is the big building in the centre of the campus, with the glass roof. That is our Main Library.'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Follow the path past the library and you will find a modern building with a large swimming pool inside”. Vì vậy đáp án “A — Sports Centre” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'Follow the path past the library and you will find a modern building with a large swimming pool inside. That is the Sports Centre.'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “It is open from eight in the morning until ten at night, and it has study rooms on every floor”. Vì vậy đáp án “At 10 p.m.” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'It is open from eight in the morning until ten at night.'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Follow the path past the library and you will find a modern building with a large swimming pool inside”. Vì vậy đáp án “swimming pool” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'a modern building with a large swimming pool inside.'\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Number one is the room on the ground floor, just past the main entrance on your left”. Vì vậy đáp án “D — Dinosaur Hall” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'Number one is the room on the ground floor, just past the main entrance on your left. That is the Dinosaur Hall.'\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Number two is on the first floor, at the far end of the corridor”. Vì vậy đáp án “C — Ancient Egypt Gallery” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'Number two is on the first floor, at the far end of the corridor. That is the Ancient Egypt Gallery.'\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Number three is the large room on the ground floor, next to the main stairs”. Vì vậy đáp án “G — Special Exhibition Room” đúng. Cách làm: nghe kỹ mô tả vị trí rồi đối chiếu với khóa bản đồ trong đề để chọn đúng chữ cái.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'Number three is the large room on the ground floor, next to the main stairs. That is the Special Exhibition Room.'\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “That is the Dinosaur Hall — our most popular gallery, with the skeleton of a Tyrannosaurus rex in the centre”. Vì vậy đáp án “The skeleton of a Tyrannosaurus rex” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'with the skeleton of a Tyrannosaurus rex in the centre.'\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “This month it holds an exhibition of photographs from the Arctic”. Vì vậy đáp án “photographs” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Bài nghe: 'This month it holds an exhibition of photographs from the Arctic.'\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

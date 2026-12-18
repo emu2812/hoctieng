@@ -1,0 +1,50 @@
+{
+ "[\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “It is celebrated on the fourth Thursday of November”. Vì vậy đáp án “on the fourth Thursday of November” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Đoạn 1: It is celebrated on the fourth Thursday of November.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “The traditional meal is roast turkey with stuffing, cranberry sauce, and pumpkin pie”. Vì vậy đáp án “roast turkey with stuffing, cranberry sauce, and pumpkin pie” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Đoạn 1: The traditional meal is roast turkey with stuffing, cranberry sauce, and pumpkin pie.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “Today, Thanksgiving is less about history and more about family and gratitude”. Vì vậy đáp án “family and gratitude” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Đoạn 2: Today, Thanksgiving is less about history and more about family and gratitude.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong bài có câu “If you are invited to a Thanksgiving dinner, it is polite to bring a small gift, such as flowers or a bottle of wine”. Vì vậy đáp án “bring a small gift and arrive on time” đúng. Cách làm: đọc kỹ câu hỏi rồi tìm đoạn câu trong bài nói giống đáp án. Đáp án nghe quen nhưng bài không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Đoạn 3: it is polite to bring a small gift. Arrive on time, thank your host, and enjoy the meal.\"",
+  "reason": "literal-only-key"
+ }
+}

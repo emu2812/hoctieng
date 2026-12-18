@@ -1,0 +1,482 @@
+{
+ "[0,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “B: The 7:30 show, please. How many seats are still free?”. Vì vậy đáp án “The 7:30 show on Saturday” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Khách chọn suất chiếu 7 giờ 30 tối thứ Bảy vì anh ấy nói rõ muốn xem suất này khi nhân viên đưa ra hai lựa chọn.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “That is 400000 dong in total”. Vì vậy đáp án “400000 dong” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Bốn vé có giá tổng cộng 400000 đồng vì vé người lớn là 120000 đồng và vé trẻ em là 80000 đồng, hai người lớn và hai trẻ em là 400000 đồng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: It is on Screen 3, on the second floor”. Vì vậy đáp án “Screen 3” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Phim chiếu ở phòng số 3 vì nhân viên nói phim chiếu ở phòng số 3 trên tầng hai.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Your booking number is 4826”. Vì vậy đáp án “4826” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Mã đặt vé là 4826 vì nhân viên đọc mã này khi dặn khách đến lấy vé.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Please arrive 30 minutes before the film starts and bring your booking number”. Vì vậy đáp án “Arrive 30 minutes before the film starts and bring the booking number” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên dặn khách đến trước giờ chiếu phim 30 phút và mang theo mã đặt vé. Vì vậy đáp án Arrive 30 minutes before the film starts and bring the booking number đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: Yes, the Tuesday and Saturday classes are for beginners”. Vì vậy đáp án “Tuesday and Saturday” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Lớp thứ Ba và thứ Bảy dành cho người mới bắt đầu vì nhân viên nói rõ hai lớp này dành cho người mới, còn lớp thứ Năm dành cho người đã tập hơn một năm.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “If you only come twice a week, the fee is 450000 dong”. Vì vậy đáp án “450000 dong” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Học phí một tháng cho hai buổi một tuần là 450000 đồng vì nhân viên báo mức phí này cho người chỉ đến hai buổi, còn đến cả ba buổi là 600000 đồng.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Please arrive 15 minutes early and speak to Miss Lan at the front desk”. Vì vậy đáp án “Miss Lan” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Khách nên gặp cô Lan ở quầy lễ tân vì nhân viên dặn khách đến sớm và gặp cô Lan.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Please arrive 15 minutes early and speak to Miss Lan at the front desk”. Vì vậy đáp án “15” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Khách nên đến sớm 15 phút trong buổi học đầu tiên vì nhân viên dặn khách đến sớm 15 phút và gặp cô Lan.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: Please bring comfortable clothes, a bottle of water and a yoga mat”. Vì vậy đáp án “a yoga mat” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên nói nếu khách không có thảm thì có thể mượn một tấm thảm tập yoga của trung tâm với giá 30000 đồng một buổi. Vì vậy đáp án “a yoga mat” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The next tour leaves on Friday the 15th of August at 6:30 in the morning, and returns on Sunday the 17th at 8 o'clock in the evening”. Vì vậy đáp án “Sunday the 17th at 8 o'clock in the evening” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Tour trở về vào tối Chủ nhật ngày 17 lúc 8 giờ tối vì nhân viên nói rõ ngày và giờ trở về khi giới thiệu lịch trình.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The price includes the bus, a four-star hotel near the beach and breakfast every morning”. Vì vậy đáp án “The bus, the hotel and breakfast” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Giá tour đã bao gồm xe buýt, khách sạn bốn sao gần bãi biển và bữa sáng mỗi buổi sáng vì nhân viên liệt kê ba thứ này, còn bữa trưa và bữa tối không bao gồm.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: Each group has a maximum of 20 people, and at the moment there are still six places left for the 15th of August”. Vì vậy đáp án “Six places” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Vẫn còn sáu chỗ trống cho ngày 15 tháng 8 vì nhân viên nói mỗi đoàn tối đa 20 người và hiện còn sáu chỗ.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: You need to pay a deposit of 1000000 dong per person, and you can pay the rest one week before the tour starts”. Vì vậy đáp án “1000000” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Tiền đặt cọc là 1000000 đồng một người vì nhân viên nói khách cần đặt cọc số tiền này khi đặt chỗ.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: Please bring your identity card, comfortable clothes and sunscreen”. Vì vậy đáp án “Identity card, comfortable clothes and sunscreen” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên dặn khách mang theo chứng minh nhân dân, quần áo thoải mái và kem chống nắng, còn khăn tắm và ô che nắng thì khách sạn đã có sẵn. Vì vậy đáp án “Identity card, comfortable clothes and sunscreen” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “B: There will be 14 guests, including four children”. Vì vậy đáp án “14 guests” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Bữa tiệc sẽ có 14 khách, trong đó có bốn trẻ em, vì khách nói rõ số khách khi nhân viên hỏi.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “B: I think Menu B is best for us”. Vì vậy đáp án “Menu B with seven dishes” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Khách chọn thực đơn B có bảy món vì anh ấy nói thực đơn B phù hợp nhất, còn thực đơn A có năm món và thực đơn C có chín món.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “It costs 500000 dong to book the room, and the food is 350000 dong per adult and 180000 dong per child”. Vì vậy đáp án “500000 dong” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Tiền thuê phòng riêng là 500000 đồng vì nhân viên báo giá thuê phòng riêng cho tối đa 16 người.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: The room is free from 6 o'clock in the evening, and the party should finish by 10 o'clock”. Vì vậy đáp án “10” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bữa tiệc nên kết thúc trước 10 giờ tối vì nhân viên nói phòng trống từ 6 giờ tối và tiệc nên kết thúc trước 10 giờ.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: Please pay a deposit of 1000000 dong today, and you can pay the rest on the day of the party”. Vì vậy đáp án “1000000 dong” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[3,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên nói khách cần đặt cọc 1000000 đồng hôm nay và trả phần còn lại vào ngày diễn ra bữa tiệc. Vì vậy đáp án “1000000 dong” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[3,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: When did you lose the card? B: I think I lost it yesterday evening, after I paid for dinner at a restaurant in the Old Quarter”. Vì vậy đáp án “Yesterday evening after dinner” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Anh Hùng nói anh nghĩ mình làm mất thẻ tối hôm qua, sau khi trả tiền bữa tối ở nhà hàng trong khu phố cổ.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The last transaction was dinner yesterday, 850000 dong at 7:40 in the evening”. Vì vậy đáp án “850000 dong for dinner at 7:40 in the evening” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Giao dịch gần nhất là bữa tối hôm qua, 850000 đồng lúc 7 giờ 40 tối, vì anh Hùng nói đã kiểm tra tài khoản sáng nay và không thấy giao dịch lạ nào sau đó.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: For a new card, there are two choices: a standard card is free and takes seven working days, or an express card costs 150000 dong and is ready in two working days”. Vì vậy đáp án “150000 dong” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Thẻ làm nhanh tốn 150000 đồng vì nhân viên nói thẻ thường miễn phí và mất bảy ngày làm việc, còn thẻ làm nhanh tốn 150000 đồng và có sau hai ngày làm việc.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Please activate it at an ATM within 30 days”. Vì vậy đáp án “30” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Thẻ mới phải được kích hoạt tại cây ATM trong vòng 30 ngày vì nhân viên dặn anh Hùng điều này khi nói về việc nhận thẻ.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “You can collect the new card at your branch, or we can send it to your home by post for an extra 30000 dong”. Vì vậy đáp án “It will be sent to his home by post for an extra 30000 dong” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[4,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe anh Hùng nhờ ngân hàng gửi thẻ mới đến nhà mình qua đường bưu điện với thêm 30000 đồng, thay vì đến nhận tại chi nhánh. Vì vậy đáp án It will be sent to his home by post for an extra 30000 dong đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[4,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The rent is 11500000 dong a month, including the management fee, but not including electricity, water and the internet”. Vì vậy đáp án “11500000 dong” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Tiền thuê căn hộ là 11500000 đồng một tháng vì nhân viên báo giá này, còn 12000000 đồng là ngân sách của khách và 800000 đồng là tiền điện nước.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “The rent is 11500000 dong a month, including the management fee, but not including electricity, water and the internet”. Vì vậy đáp án “Electricity, water and the internet” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Tiền thuê chưa bao gồm tiền điện, tiền nước và tiền internet vì nhân viên nói tiền thuê đã bao gồm phí quản lý nhưng chưa bao gồm ba khoản này.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: The deposit is two months' rent, and the minimum contract is one year”. Vì vậy đáp án “Two months' rent” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Tiền đặt cọc là hai tháng tiền thuê vì nhân viên nói rõ mức đặt cọc và hợp đồng tối thiểu là một năm.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: The flat is 75 square metres, with two bedrooms, one bathroom and a small balcony”. Vì vậy đáp án “75” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Căn hộ rộng 75 mét vuông vì nhân viên nói rõ diện tích cùng với hai phòng ngủ, một phòng tắm và một ban công nhỏ.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: You can visit the flat tomorrow at 10 o'clock in the morning or at 3 o'clock in the afternoon”. Vì vậy đáp án “at 10 o'clock in the morning” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[5,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe khách nói ngày mai lúc 10 giờ sáng tiện cho mình, sau khi nhân viên nói khách có thể đến xem căn hộ lúc 10 giờ sáng hoặc 3 giờ chiều. Vì vậy đáp án “at 10 o'clock in the morning” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[5,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: The scholarship covers full tuition fees and provides 1200 pounds a month for living costs, for up to two years”. Vì vậy đáp án “Tuition fees, a monthly allowance, flights, visa fees and health insurance” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Học bổng bao trả toàn bộ học phí, cấp 1200 bảng mỗi tháng cho chi phí sinh hoạt, một vé khứ hồi mỗi năm, lệ phí thị thực và bảo hiểm y tế vì nhân viên liệt kê đầy đủ các khoản này.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: Applicants must have a bachelor's degree with a GPA of at least 3.5 out of 4.0, an IELTS score of at least 7.0 overall with no band below 6.5, and at least two years of full-time work experience”. Vì vậy đáp án “A master's degree already completed” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Yêu cầu có bằng thạc sĩ trước đó không được nhắc đến vì nhân viên chỉ yêu cầu bằng cử nhân, điểm trung bình, điểm IELTS và hai năm kinh nghiệm làm việc.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: The deadline is the 31st of March”. Vì vậy đáp án “The 31st of March” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Hạn nộp đơn là ngày 31 tháng 3 vì nhân viên nói rõ hạn chót này, còn tháng 5 là thời gian phỏng vấn và đầu tháng 7 là lúc công bố kết quả.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: You need to submit your degree certificate, your academic transcript, your IELTS certificate, two letters of recommendation and a personal statement of about 800 words”. Vì vậy đáp án “800” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Bài luận cá nhân nên dài khoảng 800 từ vì nhân viên nói rõ độ dài này khi liệt kê các giấy tờ cần nộp.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: Yes, you can list up to three universities”. Vì vậy đáp án “Up to three universities” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[6,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên nói ứng viên có thể liệt kê tối đa ba trường đại học, nhưng nếu nhận học bổng thì phải học tại trường mà hội đồng chọn. Vì vậy đáp án “Up to three universities” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[6,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “It has stopped working three times in the past two weeks”. Vì vậy đáp án “Three times” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",0,\"whyOrig\"]": {
+  "raw": "\"Internet đã ngừng hoạt động ba lần trong hai tuần qua vì bà Hà nói rõ con số này khi gọi điện phàn nàn, dù hệ thống của công ty chỉ ghi nhận hai lần.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",0,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “B: I pay 350000 dong a month for the 200 Mbps package, but the speed has been below 50 Mbps for most of this month”. Vì vậy đáp án “Below 50 Mbps” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",1,\"whyOrig\"]": {
+  "raw": "\"Tốc độ internet của bà Hà đã dưới 50 Mbps trong phần lớn tháng này vì bà nói gói cước của mình là 200 Mbps nhưng tốc độ thực tế thấp hơn nhiều.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",1,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: As compensation, I can offer you a 50 percent discount on next month's bill, and we will send a technician to check your connection free of charge this Friday between 9 and 12 o'clock”. Vì vậy đáp án “This Friday between 9 and 12 o'clock” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",2,\"whyOrig\"]": {
+  "raw": "\"Kỹ thuật viên sẽ đến kiểm tra vào thứ Sáu này, từ 9 đến 12 giờ, vì nhân viên nói rõ lịch hẹn này khi đề xuất bồi thường.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",2,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “B: My account number is 782945”. Vì vậy đáp án “782945” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",3,\"whyOrig\"]": {
+  "raw": "\"Số tài khoản của bà Hà là 782945 vì bà đọc số này khi nhân viên hỏi để kiểm tra thông tin.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",3,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: As compensation, I can offer you a 50 percent discount on next month's bill, and we will send a technician to check your connection free of charge this Friday between 9 and 12 o'clock”. Vì vậy đáp án “a 50 percent discount on next month's bill” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[7,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhân viên đề xuất giảm 50 phần trăm hóa đơn tháng tới cho bà Hà, kèm theo việc cử kỹ thuật viên đến kiểm tra miễn phí. Vì vậy đáp án “a 50 percent discount on next month's bill” đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[7,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}

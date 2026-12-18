@@ -1,0 +1,110 @@
+{
+ "[\"reading\",40,\"questions\",2,\"why\"]": {
+  "raw": "\"Bài viết: 'he can run very fast, and he can catch a ball' - Milo chạy nhanh và bắt được bóng.\"",
+  "reason": "value-diff"
+ },
+ "[\"reading\",43,\"questions\",1,\"why\"]": {
+  "raw": "\"Bài viết: 'My cousin... is going to teach me' - anh họ sẽ dạy Tom.\"",
+  "reason": "value-diff"
+ },
+ "[\"reading\",43,\"questions\",4,\"why\"]": {
+  "raw": "\"Bài viết: 'stay... for three days' - ở lại ba ngày.\"",
+  "reason": "value-diff"
+ },
+ "[\"listeningPlus\",0,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Her school is next to the market and has 12 classrooms”. Vì vậy đáp án “Next to the market” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"listeningPlus\",0,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu Trường của Mai nằm ngay cạnh chợ và có 12 phòng học. Vì vậy đáp án “Next to the market” đúng. Cách làm: nghe kỹ rồi đối chiếu từng ý trong đoạn nghe với đáp án.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",0,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",1,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: Doctor Lan is free at 9:30 on Friday and the consultation fee is 200000 dong”. Vì vậy đáp án “200000 dong” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[\"listeningPlus\",1,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe lễ tân nói phí khám là 200000 đồng. Vì vậy đáp án “200000 dong” đúng. Cách làm: nghe kỹ con số trong đoạn nghe rồi ghi lại đúng như vậy.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",1,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",2,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Visitors will watch a 20 minute film and then join a hands-on workshop in Room 3”. Vì vậy đáp án “Watch a 20 minute film” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"listeningPlus\",2,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu Du khách sẽ xem một bộ phim 20 phút rồi mới tham gia buổi thực hành. Vì vậy đáp án “Watch a 20 minute film” đúng. Các đáp án khác nói việc khác trong bài, không phải việc làm trước buổi thực hành.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",2,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",3,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Volunteers will read stories to groups of 6 to 8 children every Tuesday and Thursday evening”. Vì vậy đáp án “Tuesday and Thursday evenings” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"listeningPlus\",3,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu Tình nguyện viên đọc truyện cho nhóm trẻ vào tối thứ Ba và tối thứ Năm. Vì vậy đáp án Tuesday and Thursday evenings đúng. Đáp án Monday and Wednesday evenings sai ngày.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",3,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",4,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “A: We used an online questionnaire with 18 questions and then interviewed 12 students in depth”. Vì vậy đáp án “18” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[\"listeningPlus\",4,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe nhóm nói họ dùng bảng hỏi trực tuyến gồm 18 câu hỏi, rồi phỏng vấn sâu 12 sinh viên. Vì vậy đáp án “18” đúng, không phải 20.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",4,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",5,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “B: Did you keep the sample of 35 residents who were interviewed last semester?”. Vì vậy đáp án “35 residents” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"listeningPlus\",5,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu Mẫu gồm 35 cư dân được phỏng vấn vào học kỳ trước. Vì vậy đáp án “35 residents” đúng. Số 180 là số người dùng công viên trả lời khảo sát thêm, không phải số cư dân được phỏng vấn.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",5,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",6,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Wetlands also trap sediment and filter pollutants, which improves water quality for nearby neighbourhoods”. Vì vậy đáp án “They improve it” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.\"",
+  "reason": "value-diff"
+ },
+ "[\"listeningPlus\",6,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu Vùng đất ngập nước giữ trầm tích và lọc chất ô nhiễm, nhờ đó nước sạch hơn cho các khu dân cư gần đó. Vì vậy đáp án They improve it đúng.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",6,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",7,\"questions\",4,\"why\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu “Effective policy therefore requires producers to finance collection, while consumers need clear information about repair options and product lifespan”. Vì vậy đáp án “producers” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.\"",
+  "reason": "value-diff"
+ },
+ "[\"listeningPlus\",7,\"questions\",4,\"whyOrig\"]": {
+  "raw": "\"Ví dụ: trong đoạn nghe có câu Chính sách hiệu quả đòi hỏi nhà sản xuất chi tiền cho việc thu gom. Vì vậy đáp án “producers” đúng. Cách làm: nghe kỹ xem ai phải làm việc đó trong đoạn nghe.\"",
+  "reason": "literal-only-key"
+ },
+ "[\"listeningPlus\",7,\"questions\",4,\"whyU7\"]": {
+  "raw": "true",
+  "reason": "literal-only-key"
+ }
+}
