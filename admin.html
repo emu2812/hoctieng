@@ -148,8 +148,6 @@ footer{margin-top:30px;border-top:1px solid var(--border);padding-top:12px;font-
 footer label{display:inline;font-weight:400}
 .hidden{display:none!important}
 .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
-.qr-secret{background:#f1ead9;border:1px dashed var(--border);border-radius:8px;
-  padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;font-size:14px}
 </style>
 </head>
 <body>
@@ -163,7 +161,7 @@ footer label{display:inline;font-weight:400}
 <!-- ============ ĐĂNG NHẬP ============ -->
 <section id="loginView" class="card">
   <h2 style="margin-top:0">Đăng nhập</h2>
-  <p class="hint">Chỉ tài khoản của Linh (quyền quản trị) mới vào được. Đăng nhập gồm email + mật khẩu + mã xác thực 6 số (MFA).</p>
+  <p class="hint">Chỉ tài khoản của Linh (quyền quản trị) mới vào được. Nhập email + mật khẩu, trang gửi link đăng nhập về Gmail — mở Gmail, bấm vào link là vào. Không cần app xác thực, không cần nhớ mã.</p>
   <form id="loginForm">
     <div class="field"><label for="loginEmail">Email</label>
       <input type="email" id="loginEmail" autocomplete="username" required></div>
@@ -173,28 +171,12 @@ footer label{display:inline;font-weight:400}
   </form>
   <div id="loginMsg" class="msg err" role="alert"></div>
 
-  <div id="mfaBox" class="hidden">
-    <h3>Nhập mã xác thực (MFA)</h3>
-    <p class="hint">Mở ứng dụng xác thực trên điện thoại và nhập mã 6 số đang hiện.</p>
-    <div class="field"><label for="mfaCode">Mã 6 số</label>
-      <input type="text" id="mfaCode" inputmode="numeric" autocomplete="one-time-code"
-        maxlength="6" pattern="[0-9]{6}" placeholder="123456"></div>
-    <button class="btn" id="mfaVerifyBtn" type="button">Xác nhận mã</button>
-    <div id="mfaMsg" class="msg err" role="alert"></div>
-  </div>
-
-  <div id="mfaEnrollBox" class="hidden">
-    <h3>Bật xác thực 2 lớp (chỉ làm 1 lần)</h3>
-    <p class="hint">Tài khoản này chưa bật MFA. Quét mã hoặc nhập khóa bí mật dưới đây vào
-      ứng dụng xác thực (Google Authenticator / Microsoft Authenticator), rồi nhập mã 6 số để hoàn tất.
-      Hãy cất mã khôi phục in ra giấy sau khi bật xong.</p>
-    <p>Mã bí mật:</p>
-    <p class="qr-secret" id="mfaSecret"></p>
-    <p class="hint mono" id="mfaUri"></p>
-    <div class="field"><label for="mfaEnrollCode">Mã 6 số từ ứng dụng xác thực</label>
-      <input type="text" id="mfaEnrollCode" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="123456"></div>
-    <button class="btn" id="mfaEnrollVerifyBtn" type="button">Hoàn tất bật MFA</button>
-    <div id="mfaEnrollMsg" class="msg err" role="alert"></div>
+  <div id="linkBox" class="hidden">
+    <h3>Đã gửi link về Gmail</h3>
+    <p class="hint">Link đăng nhập vừa gửi tới <b id="linkEmailEcho"></b>. Mở Gmail (cả mục Spam), bấm vào link "Đăng nhập trang Quản lý" là vào được — không cần gõ gì thêm. Link có hiệu lực 1 giờ, chỉ dùng được 1 lần. Thư có thể đến chậm vài phút.</p>
+    <p class="hint">Trang đang chờ — bấm link xong trang sẽ tự vào, không cần tải lại.</p>
+    <button class="btn secondary" id="linkResendBtn" type="button">Gửi lại link</button>
+    <div id="linkMsg" class="msg err" role="alert"></div>
   </div>
 </section>
 
@@ -986,7 +968,7 @@ root.AdminCore = AdminCore;
 var C = window.AdminCore;
 var $ = function (id) { return document.getElementById(id); };
 var sb = null;          /* Supabase client */
-var sessionUser = null; /* user da dang nhap + MFA + role admin */
+var sessionUser = null; /* user da dang nhap (mat khau + link Gmail) + role admin */
 var mockMode = false;
 var cache = {};         /* file JSON da tai: duong dan -> noi dung */
 var dataBaseWorking = null;
@@ -1016,7 +998,27 @@ function initSupabase() {
   } catch (e) { return null; }
 }
 
-/* ---------- Dang nhap + MFA + quyen admin ----------
+/* ---------- Dang nhap: mat khau + link Gmail + quyen admin ----------
+   DOI 18/12/2026, Linh quyet: bo MFA TOTP (app xac thuc + ma bi mat
+   tren giay). Dang nhap 2 buoc:
+     1. Email + mat khau (signInWithPassword).
+     2. Trang gui LINK dang nhap ve Gmail (signInWithOtp); Linh mo Gmail,
+        bam vao link la vao — khong go ma so.
+   Vi SAO LINK CHU KHONG PHAI MA SO: goi Free cua Supabase KHOA sua mau
+   email (PATCH config/auth tra 400 entitlement_required) nen email mac
+   dinh chi co link, khong co ma so de go. Muon go ma so thi can nang cap
+   goi Pro (tra phi) hoac tu cai SMTP rieng — Linh quyet sau.
+   Thu co the den cham vai phut (may chu mail dung chung cua Supabase);
+   link co hieu luc 1 gio (mailer_otp_exp = 3600), chi dung duoc 1 lan.
+   Moi gio chi gui duoc toi da 2 thu cho 1 email (rate_limit_email_sent
+   = 2) nen trang ghi ro de Linh khong bam gui lai nhieu lan.
+   shouldCreateUser: false — email la thi bao loi, khong tu tao tai
+   khoan moi. HE QUA (Linh da chap nhan): ai vao duoc Gmail cua Linh
+   thi dang nhap + Dang duoc.
+   May chu (Edge Function) bat buoc buoc link: phien dang nhap phai co
+   amr chua 'otp' (hoac aal2) thi nut Dang moi chay — xem
+   sessionPassedEmailCheck o ca client va server. Phien chi co mat khau
+   (amr=[password]) bi tu choi dang.
    FIX6 loi 1: quyen admin that nam trong bang admin_users (W1), KHONG nam
    trong app_metadata/user_metadata.role — Linh khong co role do nen cach
    kiem cu khoa Linh o ngoai. Kiem bang PostgREST voi JWT cua chinh user:
@@ -1032,8 +1034,42 @@ async function isAdmin(user) {
     return !!(r.data && r.data.user_id);
   } catch (e) { return false; }
 }
-var mfaFactorId = null, mfaChallengeId = null, enrollFactorId = null;
+var linkEmail = '';
+var enteredApp = false;
+function decodeJwtPayload(token) {
+  try {
+    var p = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(decodeURIComponent(escape(atob(p))));
+  } catch (e) { return {}; }
+}
+/* Cung luat voi may chu: phien da qua buoc link Gmail khi aal2 hoac
+   amr co method 'otp' (phien link co amr=[{method:'otp'}], da kiem
+   chung bang token that ngay 18/12/2026). */
+function sessionPassedEmailCheck(sess) {
+  if (!sess || !sess.access_token) return false;
+  var pl = decodeJwtPayload(sess.access_token);
+  if (String(pl.aal || '') === 'aal2') return true;
+  var amr = pl.amr;
+  if (Array.isArray(amr)) {
+    for (var i = 0; i < amr.length; i++) {
+      var m = amr[i];
+      var method = (typeof m === 'string') ? m : (m && m.method);
+      if (method === 'otp') return true;
+    }
+  }
+  return false;
+}
+async function sendLoginLink(email) {
+  var r = await sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+  if (r.error) {
+    showMsg($('loginMsg'), 'Không gửi được link: ' + r.error.message + '. Kiểm tra lại email rồi thử lại.', 'err');
+    return false;
+  }
+  return true;
+}
 async function enterApp() {
+  if (enteredApp) return;
+  enteredApp = true;
   $('loginView').classList.add('hidden');
   $('appView').classList.remove('hidden');
   $('whoBox').classList.remove('hidden');
@@ -1053,36 +1089,30 @@ async function enterApp() {
 function denyAccess(msg) {
   showMsg($('loginMsg'), msg || 'Tài khoản này không có quyền quản trị. Chỉ tài khoản của Linh mới vào được trang này.', 'err');
 }
-async function afterPasswordLogin() {
-  /* Sau mat khau: bat buoc MFA. Kiem tra factor TOTP da xac minh chua. */
-  var lf = await sb.auth.mfa.listFactors();
-  var totp = (lf.data && lf.data.totp) || [];
-  var verified = totp.filter(function (f) { return f.status === 'verified'; });
-  if (verified.length) {
-    mfaFactorId = verified[0].id;
-    var ch = await sb.auth.mfa.challenge({ factorId: mfaFactorId });
-    if (ch.error || !ch.data) { showMsg($('loginMsg'), 'Không tạo được thử thách MFA: ' + (ch.error && ch.error.message), 'err'); return; }
-    mfaChallengeId = ch.data.id;
-    $('loginForm').classList.add('hidden');
-    $('mfaBox').classList.remove('hidden');
-    $('mfaCode').focus();
-  } else {
-    /* Chua co MFA: bat buoc dang ky (enroll) truoc khi vao. */
-    $('loginForm').classList.add('hidden');
-    $('mfaEnrollBox').classList.remove('hidden');
-    var en = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Dien thoai cua Linh' });
-    if (en.error || !en.data || !en.data.totp) {
-      showMsg($('loginMsg'), 'Không bật được MFA: ' + (en.error && en.error.message), 'err'); return;
-    }
-    enrollFactorId = en.data.id;
-    $('mfaSecret').textContent = en.data.totp.secret;
-    $('mfaUri').textContent = en.data.totp.uri;
-  }
-}
 async function checkRoleAndEnter() {
   var u = await sb.auth.getUser();
   sessionUser = u.data && u.data.user;
   if (!sessionUser) { denyAccess('Không lấy được thông tin tài khoản.'); return; }
+  if (!(await isAdmin(sessionUser))) {
+    await sb.auth.signOut();
+    sessionUser = null;
+    denyAccess();
+    return;
+  }
+  enterApp();
+}
+/* Vao app khi co phien da qua buoc link; phien chi co mat khau thi
+   dang xuat roi bat dang nhap lai tu dau (de lay link moi). */
+async function enterIfEmailChecked(sess) {
+  if (!sess) return;
+  if (!sessionPassedEmailCheck(sess)) {
+    await sb.auth.signOut();
+    showMsg($('loginMsg'), 'Phiên đăng nhập cũ chưa qua bước xác thực Gmail. Nhập lại email + mật khẩu để nhận link mới.', 'err');
+    return;
+  }
+  var u = await sb.auth.getUser();
+  sessionUser = u.data && u.data.user;
+  if (!sessionUser) return;
   if (!(await isAdmin(sessionUser))) {
     await sb.auth.signOut();
     sessionUser = null;
@@ -1096,27 +1126,20 @@ $('loginForm').addEventListener('submit', async function (e) {
   e.preventDefault();
   if (!sb) { showMsg($('loginMsg'), 'Chưa tải được thư viện Supabase. Kiểm tra mạng rồi tải lại trang.', 'err'); return; }
   showMsg($('loginMsg'), '', 'info');
-  var r = await sb.auth.signInWithPassword({
-    email: $('loginEmail').value.trim(), password: $('loginPass').value
-  });
+  var email = $('loginEmail').value.trim();
+  var r = await sb.auth.signInWithPassword({ email: email, password: $('loginPass').value });
   if (r.error) { showMsg($('loginMsg'), 'Đăng nhập thất bại: ' + r.error.message, 'err'); return; }
-  afterPasswordLogin();
+  linkEmail = email;
+  var ok = await sendLoginLink(email);
+  if (!ok) return;
+  $('loginForm').classList.add('hidden');
+  $('linkEmailEcho').textContent = email;
+  $('linkBox').classList.remove('hidden');
 });
-$('mfaVerifyBtn').addEventListener('click', async function () {
-  var code = $('mfaCode').value.trim();
-  if (!/^[0-9]{6}$/.test(code)) { showMsg($('mfaMsg'), 'Nhập mã 6 số.', 'err'); return; }
-  var v = await sb.auth.mfa.verify({ factorId: mfaFactorId, challengeId: mfaChallengeId, code: code });
-  if (v.error) { showMsg($('mfaMsg'), 'Mã sai hoặc hết hạn: ' + v.error.message, 'err'); return; }
-  checkRoleAndEnter();
-});
-$('mfaEnrollVerifyBtn').addEventListener('click', async function () {
-  var code = $('mfaEnrollCode').value.trim();
-  if (!/^[0-9]{6}$/.test(code)) { showMsg($('mfaEnrollMsg'), 'Nhập mã 6 số.', 'err'); return; }
-  var v = await sb.auth.mfa.verify({ factorId: enrollFactorId, challengeId: null, code: code });
-  if (v.error) { showMsg($('mfaEnrollMsg'), 'Mã sai: ' + v.error.message + '. Thử lại mã mới trong ứng dụng.', 'err'); return; }
-  showMsg($('mfaEnrollMsg'), 'Đã bật MFA. Hãy cất mã khôi phục in ra giấy.', 'ok');
-  $('mfaEnrollBox').classList.add('hidden');
-  checkRoleAndEnter();
+$('linkResendBtn').addEventListener('click', async function () {
+  if (!linkEmail) return;
+  var ok = await sendLoginLink(linkEmail);
+  if (ok) showMsg($('linkMsg'), 'Đã gửi lại link mới về Gmail.', 'ok');
 });
 $('logoutBtn').addEventListener('click', async function () {
   if (sb) await sb.auth.signOut();
@@ -2035,16 +2058,13 @@ $('mockToggle').addEventListener('change', function () {
     $('loginBtn').disabled = true;
     return;
   }
+  sb.auth.onAuthStateChange(function (event, sess) {
+    if (event === 'SIGNED_IN' && sess) enterIfEmailChecked(sess);
+  });
   sb.auth.getSession().then(async function (r) {
     var sess = r.data && r.data.session;
     if (!sess) return;
-    sessionUser = sess.user;
-    if (!(await isAdmin(sessionUser))) { await sb.auth.signOut(); sessionUser = null; denyAccess(); return; }
-    var aal = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
-    var lvl = aal.data && aal.data.currentLevel;
-    if (lvl === 'aal2') { enterApp(); return; }
-    /* Da dang nhap nhung chua qua MFA: mo lai buoc MFA. */
-    afterPasswordLogin();
+    enterIfEmailChecked(sess);
   });
 })();
 })();
