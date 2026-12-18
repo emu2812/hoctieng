@@ -5867,7 +5867,7 @@ function specTodayItems(nextCard) {
     else if (ns.kind === "entry") items.push({ kind: "entry", key: "entry", title: "Làm kiểm tra trình độ đầu vào", detail: "Kiểm tra ngắn — web xếp đúng chặng cho bạn, không học lan man từ đầu.", action: "entry" });
     else items.push({ kind: "step", key: "step:en:" + ns.id, title: "Học tiếp: " + ns.title, detail: ns.type + " · bước tiếp theo trong chương 1.", action: "step:" + ns.id });
   }
-  else if (!((state.chapterTestDone || {})["Band 0"]) && gateOpen() && !hideTest) items.push({ kind: "test", key: "test", title: "Bài kiểm tra cuối chương 1", detail: "Đã đủ 80% bước chương 1 — kiểm tra mở rồi.", action: "test" });
+  else if (!((state.chapterTestDone || {})["Band 0"]) && gateOpen() && !hideTest) items.push({ kind: "test", key: "test", title: "Bài kiểm tra cuối chương 1", detail: "Đã đủ 80% bước chương 1 (chuẩn nội bộ của web) — kiểm tra mở rồi.", action: "test" }); /* v306 (b): ghi nhan 80% la chuan noi bo */
   else { var pt = null; try { pt = placedTarget(); } catch (e) {} if (pt && pt.lesson) { hideLesson = !!(nextCard && nextCard.kind === "lesson" && nextCard.title === pt.title); if (!hideLesson) items.push({ kind: "lesson", key: "lesson", title: "Học tiếp: " + pt.title, detail: pt.type || "Lộ trình đã xếp lớp.", action: "lesson" }); } }
   specUnfinishedVocab().forEach(function (u) {
     items.push({ kind: "vocab", key: "vocab:en:" + u.setIdx, title: "Học dở bộ từ: " + u.topic, detail: "Đã học " + u.pos + "/" + u.total + " thẻ — vào tiếp đúng chỗ đang dở.", action: "vocab:" + u.setIdx });
@@ -9304,7 +9304,7 @@ function milestonesHTML() {
     var reached = lv.level >= i;
     return "<li>" + (reached ? "✅" : "🔒") + " Cấp " + i + (i === 0 ? " (bắt đầu)" : " — cần tổng " + th) + (reached ? " — đã đạt" : "") + "</li>";
   }).join("");
-  return '<section class="card" id="milestoneCard"><h3>🏆 Mốc thưởng</h3><p><b>Theo ngày liên tiếp (thưởng điểm):</b></p><ul>' + sMil + '</ul><p><b>Theo cấp (tổng điểm cần có):</b></p><ul>' + lMil + '</ul></section>'; /* v300 N6: "XP" chi 2 lan o 2 tieu de muc thay vi lap lai moi dong — moc la cho duy nhat ghi muc XP/cap */
+  return '<section class="card" id="milestoneCard"><h3>🏆 Mốc thưởng</h3><p><b>Theo ngày liên tiếp (thưởng điểm):</b></p><ul>' + sMil + '</ul><p class="mut">Mốc 7/30/100 ngày là quy ước của web.</p><p><b>Theo cấp (tổng điểm cần có):</b></p><ul>' + lMil + '</ul></section>'; /* v300 N6: "XP" chi 2 lan o 2 tieu de muc thay vi lap lai moi dong — moc la cho duy nhat ghi muc XP/cap */ /* v306 (b): ghi nhan moc chuoi 7/30/100 la quy uoc cua web */
 }
 /* v84: homeProgressTileHTML đã gỡ — heatmap/tổng kết/mốc dời sang Hồ sơ của tôi
    (viewMine, nhóm Tiến trình của tôi); trang chủ chỉ giữ dòng tiến trình. */
@@ -10080,7 +10080,7 @@ function rbChBody(ch, ci, opts) {
           var famN = chSteps.filter(function (s) { return s.familiar; }).length;
           var revN = chSteps.filter(function (s) { return s.review; }).length;
           var extraTxt = (famN || revN) ? ' (+ ' + (famN ? famN + ' bước làm quen' : '') + ((famN && revN) ? ' và ' : '') + (revN ? revN + ' bước ôn xen kẽ' : '') + ' không tính vào cổng)' : '';
-          return '<p><button class="btn" data-chtest="' + esc(ch.band) + '">Kiểm tra cuối chương</button> <span class="mut">Nên học thêm — đã xong ' + dc + '/' + gateSteps.length + ' bước học, cần ' + need + ' bước (= 80%)' + extraTxt + '.</span></p>';
+          return '<p><button class="btn" data-chtest="' + esc(ch.band) + '">Kiểm tra cuối chương</button> <span class="mut">Nên học thêm — đã xong ' + dc + '/' + gateSteps.length + ' bước học, cần ' + need + ' bước (= 80%, chuẩn nội bộ của web)' + extraTxt + '.</span></p>'; /* v306 (b): ghi nhan 80% la chuan noi bo */
         })()
         /* DOT v56: nhiem vu giao tiep that — buoc cuoi cua chuong, sau kiem tra
            diem so; khong doi cong 80% hay tien trinh. */
@@ -10168,7 +10168,7 @@ function viewRoadmap(app) {
   var ch1TotalAll = total + ch1WSteps.length, ch1DoneAll = done + ch1WDone;
   var placedPastCh1 = rbCurChapterBand() !== "Band 0";
   RB_MORE_MENU_ON = placedPastCh1; /* v304 MERGE: Chuong 1 la phan da qua -> gap thanh 1 hang + doi nut phu vao menu Them */
-  var html = trackSwitchHTML() + '<h2>Thế giới cấp độ</h2><p class="mut">Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó để kết quả phản ánh đúng trình độ.</p>' + trailHeadHTML("Đi dọc đường mòn, thu nhặt từng bài học — mỗi trạm là một bước học, đi hết đường mòn là hết lộ trình.");
+  var html = trackSwitchHTML() + '<h2>Thế giới cấp độ</h2><p class="mut">Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó (80% là chuẩn nội bộ của web) để kết quả phản ánh đúng trình độ.</p>' + trailHeadHTML("Đi dọc đường mòn, thu nhặt từng bài học — mỗi trạm là một bước học, đi hết đường mòn là hết lộ trình."); /* v306 (b): ghi nhan 80% la chuan noi bo */
   html += '<div class="row" id="myPathLink"><button class="btn btn-primary" id="mapNextGo">Học tiếp →</button>' + (placedPastCh1 ? '' : '<button class="btn" id="mapEntryBtn">🎯 Kiểm tra trình độ đầu vào</button>') + '</div>'; /* v304 S1: Lo trinh ca nhan gop vao day — nut phu mo kiem tra dau vao (thay link sang tab rieng); v304 MERGE: nguoi da xep lop thi nut kiem tra doi vao menu Them nap luoi */
   html += myPathMergeHTML(); /* v304 S1: the Lo trinh ca nhan nap luoi */
   if (placedPastCh1) html += '<details class="card" id="mapMoreMenu"><summary><b>⋯ Thêm</b></summary><div id="mapMoreBody"></div></details>'; /* v304 MERGE: menu Them nap luoi — chi tao nut khi mo menu */
@@ -11180,7 +11180,7 @@ function viewPractice(app) {
     + '<div class="row"><button class="btn" data-mocktest="4.5">Thi thử chặng 4,5</button><button class="btn" data-mocktest="5.5">Chặng 5,5</button><button class="btn" data-mocktest="6.5">Chặng 6,5</button><button class="btn" data-mocktest="7.5">Chặng 7,5+</button></div>'
     + '<h3>Thi thử IELTS General Training</h3>'
     + '<div class="row"><button class="btn" data-mocktest="GT-4.5">Thi thử GT 4,5</button><button class="btn" data-mocktest="GT-5.5">GT 5,5</button><button class="btn" data-mocktest="GT-6.5">GT 6,5</button><button class="btn" data-mocktest="GT-7.5">GT 7,5+</button></div>'
-    + '<p class="mut">Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó để kết quả phản ánh đúng trình độ. Mở ở tab Thế giới cấp độ.</p></details>';
+    + '<p class="mut">Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó (80% là chuẩn nội bộ của web) để kết quả phản ánh đúng trình độ. Mở ở tab Thế giới cấp độ.</p></details>'; /* v306 (b): ghi nhan 80% la chuan noi bo — ban sao cau cong o tab Luyen tap */
   /* --- Bo tro chuong 1 --- */
   html += '<details class="card" id="practiceGrpSupport"><summary><b>Bổ trợ — chương 1</b></summary>'
     + '<button class="step-row" data-practice="classroom"><span>Từ vựng chào hỏi và giới thiệu (20 từ)</span><span class="st">→</span></button>'
@@ -11940,6 +11940,7 @@ function clCalHTML() {
      (1→A1 … 6→C2; so sánh cấp độ, hai bài thi không đo y hệt nhau). */
 var IELTS_BAND_CEFR = {
   "0": { code: null, label: "Dưới A1" },
+  "1,0": { code: null, label: "Dưới A1" }, "1,5": { code: null, label: "Dưới A1" }, /* v306 (a): hang Band 1,5 moi — duoi A1 nhu Band 1,0 */
   "2,0": { code: "A1", label: "A1 (ước lượng, theo IDP)" }, "2,5": { code: "A1", label: "A1 (ước lượng, theo IDP)" },
   "3,0": { code: "A2", label: "A2 (ước lượng, theo IDP)" }, "3,5": { code: "A2", label: "A2 (ước lượng, theo IDP)" },
   "4,0": { code: "B1", label: "B1" }, "4,5": { code: "B1", label: "B1" },
@@ -13179,7 +13180,7 @@ function viewMine(app) {
     + '</section>'
     + '</details>';
   html += '<details class="card" id="mineGrpHistory"><summary><b>Lịch sử &amp; mốc</b></summary>';
-  html += heatmapHTML() + summaryCardHTML() + milestonesHTML() + U12_progressHTML() + '<section class="card" id="mineStats"><h3>Điểm thưởng</h3><p>Còn ' + (lv.next - (state.xp || 0)) + ' điểm nữa lên cấp ' + (lv.level + 1) + '</p><p class="mut">Học bài, điểm danh và ôn đúng hạn đều cộng điểm — xem mốc thưởng ở trên.</p></section>' /* v300 N6: "Bang XP va cap" da bo (trung "Moc thuong"); chi giu 1 dong giai thich cach nhan XP o day */
+  html += heatmapHTML() + summaryCardHTML() + DaySum_mineHTML() /* v306 (d): khoi phuc muc Tom tat cuoi ngay vao Ho so → Tien trinh (v267 A-A1) — F5.2/F5.3 */ + milestonesHTML() + U12_progressHTML() + '<section class="card" id="mineStats"><h3>Điểm thưởng</h3><p>Còn ' + (lv.next - (state.xp || 0)) + ' điểm nữa lên cấp ' + (lv.level + 1) + '</p><p class="mut">Học bài, điểm danh và ôn đúng hạn đều cộng điểm — xem mốc thưởng ở trên.</p></section>' /* v300 N6: "Bang XP va cap" da bo (trung "Moc thuong"); chi giu 1 dong giai thich cach nhan XP o day */
     + freezeStatusHTML()
     + gd23MasteryHTML()
     + microTreeHTML()
