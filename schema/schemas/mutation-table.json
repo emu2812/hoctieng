@@ -1,0 +1,916 @@
+{
+  "$defs": {
+    "bandIdxGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "band": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "idx": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "idx",
+        "band"
+      ],
+      "type": "object"
+    },
+    "cardFields": {
+      "additionalProperties": false,
+      "properties": {
+        "col": {
+          "type": "string"
+        },
+        "err": {
+          "type": "string"
+        },
+        "ex": {
+          "type": "string"
+        },
+        "exv": {
+          "type": "string"
+        },
+        "ipa": {
+          "type": "string"
+        },
+        "use": {
+          "type": "string"
+        },
+        "vi": {
+          "type": "string"
+        },
+        "w": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "w",
+        "ipa",
+        "vi",
+        "col",
+        "ex",
+        "exv"
+      ],
+      "type": "object"
+    },
+    "fixIpaEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "nw": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "old": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "w": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "w",
+        "old",
+        "nw"
+      ],
+      "type": "object"
+    },
+    "flagMap": {
+      "additionalProperties": {
+        "const": 1
+      },
+      "type": "object"
+    },
+    "lpSectionEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "band": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "topic": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "band",
+        "topic"
+      ],
+      "type": "object"
+    },
+    "partialCardFields": {
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "col": {
+          "type": "string"
+        },
+        "err": {
+          "type": "string"
+        },
+        "ex": {
+          "type": "string"
+        },
+        "exv": {
+          "type": "string"
+        },
+        "ipa": {
+          "type": "string"
+        },
+        "use": {
+          "type": "string"
+        },
+        "vi": {
+          "type": "string"
+        },
+        "w": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "patchEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "pattern": "^#[0-9]+$",
+          "type": "string"
+        },
+        "card": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "col": {
+          "type": "string"
+        },
+        "err": {
+          "type": "string"
+        },
+        "set": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "target": {
+          "enum": [
+            "vocab",
+            "zhVocab",
+            "TC_VOCAB",
+            "TP_VOCAB"
+          ]
+        },
+        "use": {
+          "type": "string"
+        },
+        "word": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "block",
+        "target",
+        "set",
+        "card"
+      ],
+      "type": "object"
+    },
+    "pronFixEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "examples": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "explain": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "quiz": {
+          "items": {
+            "$ref": "#/$defs/quizItem"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "explain",
+        "examples",
+        "quiz"
+      ],
+      "type": "object"
+    },
+    "quizItem": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "o": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "type": "array"
+        },
+        "q": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "why": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "q",
+        "o",
+        "a",
+        "why"
+      ],
+      "type": "object"
+    },
+    "rep20Entry": {
+      "additionalProperties": false,
+      "properties": {
+        "card": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fields": {
+          "$ref": "#/$defs/cardFields"
+        },
+        "set": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "set",
+        "card",
+        "fields"
+      ],
+      "type": "object"
+    },
+    "repReadEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "oldQ": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "pass": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tfng": {
+          "additionalProperties": false,
+          "properties": {
+            "a": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "options": {
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "q": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": {
+              "const": "TFNG"
+            },
+            "why": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "q",
+            "options",
+            "a",
+            "why"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "pass",
+        "oldQ",
+        "tfng"
+      ],
+      "type": "object"
+    },
+    "repVocabEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "enum": [
+            "#26",
+            "#27"
+          ]
+        },
+        "card": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "nw": {
+          "$ref": "#/$defs/cardFields"
+        },
+        "oldW": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "pushOldTo": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "set": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "set",
+        "card",
+        "oldW",
+        "nw",
+        "pushOldTo",
+        "block"
+      ],
+      "type": "object"
+    },
+    "storyViEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "idx": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "translation": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "idx",
+        "translation"
+      ],
+      "type": "object"
+    },
+    "stringMap": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "zhGrammarS4Entry": {
+      "additionalProperties": false,
+      "properties": {
+        "examples": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "hook": {
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "quiz": {
+          "items": {
+            "$ref": "#/$defs/quizItem"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "rule": {
+          "type": "string"
+        },
+        "speak": {
+          "type": "string"
+        },
+        "tip": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "hook",
+        "rule",
+        "tip",
+        "examples",
+        "quiz"
+      ],
+      "type": "object"
+    },
+    "zhRoleTopicEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "topic": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "topic"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "mutation-table.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "repVocab"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/repVocabEntry"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "entries"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "rep20"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/rep20Entry"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "entries"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "patch"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "$ref": "#/$defs/patchEntry"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "entries"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "greetCards"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "topic",
+          "theme",
+          "cards",
+          "suppFix"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "tcMockLPre"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "questions"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "maps21"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "letterWt",
+          "letterTy",
+          "gramReview",
+          "vocabTopic",
+          "typingChBand",
+          "writingBand",
+          "vocabBand",
+          "drillsBand"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "maps22"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "canRoadmap",
+          "pronFix",
+          "typingChBandRoadmap",
+          "readFormGuideInf",
+          "grammarLevel",
+          "vocabBand",
+          "writingBand"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "zhGrammarS4"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "entries"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "repRead"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "entries"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "lpSection"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "entries"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "storyVi53"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "entries"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "storyVi55"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "entries"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "fixIpa58"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "entries"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "zhRoleTopics"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "entries"
+        ]
+      }
+    }
+  ],
+  "description": "W-F 18/12/2026 + W-H 18/12/2026 (v2.1): cac literal bien doi trong content-new.js goc duoc tach thanh du lieu JSON de trang Quan ly sua dung thu hoc vien thay. Build v2 ap cac bang nay luc build va phat ra du lieu cuoi; code bien doi goc rut khoi file sinh ra. Moi file co phong bi chung (format/file/kind/count/schema) + payload theo kind (5 kind W-F: repVocab/rep20/patch/greetCards/tcMockLPre; 9 kind W-H v2.1: maps21/maps22/zhGrammarS4/repRead/lpSection/storyVi53/storyVi55/fixIpa58/zhRoleTopics). Kiem sau hon (so muc, pham vi set/card, guard oldW/word, doi chieu du lieu tho) o schema/validate_mutations.py.",
+  "properties": {
+    "canRoadmap": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "type": "object"
+    },
+    "cards": {
+      "items": {
+        "$ref": "#/$defs/cardFields"
+      },
+      "type": "array"
+    },
+    "count": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "drillsBand": {
+      "items": {
+        "$ref": "#/$defs/bandIdxGroup"
+      },
+      "type": "array"
+    },
+    "entries": {
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/repVocabEntry"
+          },
+          {
+            "$ref": "#/$defs/rep20Entry"
+          },
+          {
+            "$ref": "#/$defs/patchEntry"
+          },
+          {
+            "$ref": "#/$defs/zhGrammarS4Entry"
+          },
+          {
+            "$ref": "#/$defs/repReadEntry"
+          },
+          {
+            "$ref": "#/$defs/lpSectionEntry"
+          },
+          {
+            "$ref": "#/$defs/storyViEntry"
+          },
+          {
+            "$ref": "#/$defs/fixIpaEntry"
+          },
+          {
+            "$ref": "#/$defs/zhRoleTopicEntry"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "file": {
+      "pattern": "^mutations/[a-z0-9-]+\\.json$",
+      "type": "string"
+    },
+    "format": {
+      "const": "hoctieng-mutation-table/1"
+    },
+    "gramReview": {
+      "$ref": "#/$defs/stringMap"
+    },
+    "grammarLevel": {
+      "$ref": "#/$defs/stringMap"
+    },
+    "kind": {
+      "enum": [
+        "repVocab",
+        "rep20",
+        "patch",
+        "greetCards",
+        "tcMockLPre",
+        "maps21",
+        "maps22",
+        "zhGrammarS4",
+        "repRead",
+        "lpSection",
+        "storyVi53",
+        "storyVi55",
+        "fixIpa58",
+        "zhRoleTopics"
+      ]
+    },
+    "letterTy": {
+      "$ref": "#/$defs/flagMap"
+    },
+    "letterWt": {
+      "$ref": "#/$defs/flagMap"
+    },
+    "pronFix": {
+      "additionalProperties": {
+        "$ref": "#/$defs/pronFixEntry"
+      },
+      "type": "object"
+    },
+    "questions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "a": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "o": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "type": "array"
+          },
+          "q": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "script": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "why": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "script",
+          "q",
+          "o",
+          "a",
+          "why"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "readFormGuideInf": {
+      "additionalProperties": false,
+      "properties": {
+        "ex": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "how": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "t": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "trap": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "t",
+        "how",
+        "ex",
+        "trap"
+      ],
+      "type": "object"
+    },
+    "schema": {
+      "const": "schemas/mutation-table.json"
+    },
+    "suppFix": {
+      "additionalProperties": {
+        "$ref": "#/$defs/partialCardFields"
+      },
+      "type": "object"
+    },
+    "theme": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "topic": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "typingChBand": {
+      "$ref": "#/$defs/stringMap"
+    },
+    "typingChBandRoadmap": {
+      "$ref": "#/$defs/stringMap"
+    },
+    "vocabBand": {
+      "items": {
+        "$ref": "#/$defs/bandIdxGroup"
+      },
+      "type": "array"
+    },
+    "vocabTopic": {
+      "$ref": "#/$defs/stringMap"
+    },
+    "writingBand": {
+      "items": {
+        "$ref": "#/$defs/bandIdxGroup"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "format",
+    "file",
+    "kind",
+    "count",
+    "schema"
+  ],
+  "title": "Bang bien doi (mutation table) — literal tach tu code goc",
+  "type": "object"
+}

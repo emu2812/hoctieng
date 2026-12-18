@@ -1,0 +1,2982 @@
+{
+  "format": "hoctieng-json-split-layout/1",
+  "date": "2026-12-18",
+  "source": "Kiem ke W-A: CENSUS.md + manifest.json (17/12/2026). So lieu dung la so kiem ke, KHONG dung so trong ban thiet ke cu.",
+  "measurementBasis": "compactBytes = JSON.stringify(...).length tren trang thai runtime (don vi UTF-16 cua JS, nhu census da do); bytes tung file = byte that UTF-8 tren dia (os.path.getsize). prettyEstMB = compact x 1,25 (format dep lon hon ~15-25% theo kiem ke §7). Quy tac < 2 MB ap cho ban JSON gon; file nao prettyEstMB >= 2 MB thi W-C phai giu dinh dang gon hoac chia nho them.",
+  "hardRules": [
+    "Thu tu mang trong JSON = thu tu runtime (chi so 0-based) cua bo sưu tap do, TRU 3 file zhVocab gom theo HSK (sap lai theo _idx luc build).",
+    "Moi ban ghi top-level trong file CONTENT deu co _idx (so nguyen, chi so runtime 0-based trong bo cua no). _idx la metadata cua build: build xoa truoc khi sinh file JS, form quan ly CAM doi _idx.",
+    "Field id (chi roleplay co) chi doc, cam doi qua form; doi id = doi dinh danh, phai lam bang thao tac co kiem soat o W-D.",
+    "JSON chi chua DU LIEU THO (pre-mutation): why = why goc (runtime whyOrig), khong co whyOrig/whyU7; dap an o thu tu tho (chua xoay); set 24 = 20 tu meta goc; the chua co use/err do patch them thi khong co field do. Cac buoc bien doi o mutations.json duoc build phat lai de kiem chung trang thai runtime.",
+    "Khong luu tru 1 ban ghi o 2 noi. Ban ghi nao da nam trong file CONTENT thi file global KHONG chua ban sao: global hop nhat toan bo vao CONTENT duoc luu dang PROJECTION (xem provenance).",
+    "Khong viet chuoi cam vao schema/JSON/bao cao (xem SCHEMA_LAYOUT.md).",
+    "Video ID chi duoc kiem tra bang pattern tren field da biet la video (vid/id/ban ghi registry/map video). CAM dung regex 11 ky tu quet thoan tren toan bo cay (duong tinh gia: tu tieng Anh 11 chu, id bai hoc).",
+    "1 video ID duoc phep xuat hien nhieu lan (cung video dung cho nhieu chu/am, cat doan khac nhau). CAM dedupe video ID.",
+    "Cac bang bien doi (data/mutations/) la DU LIEU co the sua qua form: build ap chung luc build va phat ra DU LIEU CUOI trong file JS sinh ra; khong sua truc tiep file JS sinh ra. Moi muc phai vuot guard goc (oldW/word) luc ap — xem schema/validate_mutations.py."
+  ],
+  "contentFiles": [
+    {
+      "file": "content/typing.json",
+      "collection": "typing",
+      "records": 131,
+      "indexRange": [
+        0,
+        130
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/typing-set.json",
+      "compactBytes": 97081,
+      "source": "CONTENT.typing (runtime)",
+      "compactMB": 0.1,
+      "prettyEstMB": 0.12,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 99031
+    },
+    {
+      "file": "content/vocab-a.json",
+      "collection": "vocab",
+      "records": 212,
+      "indexRange": [
+        0,
+        211
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/vocab-set.json",
+      "compactBytes": 1208774,
+      "source": "CONTENT.vocab set 0-211 (runtime)",
+      "compactMB": 1.21,
+      "prettyEstMB": 1.51,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 1317491
+    },
+    {
+      "file": "content/vocab-b1.json",
+      "collection": "vocab",
+      "records": 142,
+      "indexRange": [
+        212,
+        353
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/vocab-set.json",
+      "compactBytes": 881327,
+      "source": "CONTENT.vocab set 212-353 (runtime)",
+      "compactMB": 0.88,
+      "prettyEstMB": 1.1,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 1026875,
+      "note": "W-D 18/12/2026: tach tu content/vocab-b.json (2,045,132 byte) tai diem can bang byte, giu nguyen thu tu; moi file < 2.000.000 byte."
+    },
+    {
+      "file": "content/vocab-b2.json",
+      "collection": "vocab",
+      "records": 69,
+      "indexRange": [
+        354,
+        422
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/vocab-set.json",
+      "compactBytes": 848674,
+      "source": "CONTENT.vocab set 354-422 (runtime)",
+      "compactMB": 0.85,
+      "prettyEstMB": 1.06,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 1018447,
+      "note": "W-D 18/12/2026: tach tu content/vocab-b.json (2,045,132 byte) tai diem can bang byte, giu nguyen thu tu; moi file < 2.000.000 byte."
+    },
+    {
+      "file": "content/grammar.json",
+      "collection": "grammar",
+      "records": 161,
+      "indexRange": [
+        0,
+        160
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/grammar-set.json",
+      "compactBytes": 395071,
+      "source": "CONTENT.grammar (runtime)",
+      "compactMB": 0.4,
+      "prettyEstMB": 0.49,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 447107
+    },
+    {
+      "file": "content/reading.json",
+      "collection": "reading",
+      "records": 194,
+      "indexRange": [
+        0,
+        193
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/reading-set.json",
+      "compactBytes": 1029366,
+      "source": "CONTENT.reading (runtime)",
+      "compactMB": 1.03,
+      "prettyEstMB": 1.29,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 775962
+    },
+    {
+      "file": "content/listening.json",
+      "collection": "listening",
+      "records": 256,
+      "indexRange": [
+        0,
+        255
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/listening-set.json",
+      "compactBytes": 70157,
+      "source": "CONTENT.listening (runtime)",
+      "compactMB": 0.07,
+      "prettyEstMB": 0.09,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 75315
+    },
+    {
+      "file": "content/speaking.json",
+      "collection": "speaking",
+      "records": 168,
+      "indexRange": [
+        0,
+        167
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/speaking-set.json",
+      "compactBytes": 473320,
+      "source": "CONTENT.speaking (runtime)",
+      "compactMB": 0.47,
+      "prettyEstMB": 0.59,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 547007
+    },
+    {
+      "file": "content/writing.json",
+      "collection": "writing",
+      "records": 159,
+      "indexRange": [
+        0,
+        158
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/writing-set.json",
+      "compactBytes": 366600,
+      "source": "CONTENT.writing (runtime)",
+      "compactMB": 0.37,
+      "prettyEstMB": 0.46,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 410495
+    },
+    {
+      "file": "content/trial.json",
+      "collection": "trial",
+      "records": 16,
+      "indexRange": [
+        0,
+        15
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/trial-question.json",
+      "compactBytes": 6294,
+      "source": "CONTENT.trial (runtime)",
+      "compactMB": 0.01,
+      "prettyEstMB": 0.01,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 7529
+    },
+    {
+      "file": "content/roleplay.json",
+      "collection": "roleplay",
+      "records": 91,
+      "indexRange": [
+        0,
+        90
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/roleplay-set.json",
+      "compactBytes": 243065,
+      "source": "CONTENT.roleplay (runtime)",
+      "compactMB": 0.24,
+      "prettyEstMB": 0.3,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 277283
+    },
+    {
+      "file": "content/listening-plus.json",
+      "collection": "listeningPlus",
+      "records": 164,
+      "indexRange": [
+        0,
+        163
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/listening-plus-set.json",
+      "compactBytes": 634925,
+      "source": "CONTENT.listeningPlus (runtime)",
+      "compactMB": 0.63,
+      "prettyEstMB": 0.79,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 426916
+    },
+    {
+      "file": "content/writing-drills.json",
+      "collection": "writingDrills",
+      "records": 94,
+      "indexRange": [
+        0,
+        93
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/writing-drills-set.json",
+      "compactBytes": 35876,
+      "source": "CONTENT.writingDrills (runtime)",
+      "compactMB": 0.04,
+      "prettyEstMB": 0.04,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 41862
+    },
+    {
+      "file": "content/zero-test.json",
+      "collection": "zeroTest",
+      "records": 6,
+      "indexRange": [
+        0,
+        5
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/zero-test-question.json",
+      "compactBytes": 1242,
+      "source": "CONTENT.zeroTest (runtime)",
+      "compactMB": 0.0,
+      "prettyEstMB": 0.0,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 1714
+    },
+    {
+      "file": "content/zh-vocab-hsk123.json",
+      "collection": "zhVocab",
+      "records": 122,
+      "indexRange": null,
+      "orderKey": "sortByIdx",
+      "hsk": [
+        "HSK1",
+        "HSK2",
+        "HSK3"
+      ],
+      "schema": "schemas/zh-vocab-set.json",
+      "compactBytes": 1021092,
+      "source": "CONTENT.zhVocab HSK1+2+3 (runtime; gom theo HSK, KHONG theo thu tu runtime — build sap lai theo _idx)",
+      "compactMB": 1.02,
+      "prettyEstMB": 1.28,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 1368270
+    },
+    {
+      "file": "content/zh-vocab-hsk4.json",
+      "collection": "zhVocab",
+      "records": 79,
+      "indexRange": null,
+      "orderKey": "sortByIdx",
+      "hsk": [
+        "HSK4"
+      ],
+      "schema": "schemas/zh-vocab-set.json",
+      "compactBytes": 601368,
+      "source": "CONTENT.zhVocab HSK4 (runtime; gom theo HSK — build sap lai theo _idx)",
+      "compactMB": 0.6,
+      "prettyEstMB": 0.75,
+      "under2MB": true,
+      "prettyWarning": false,
+      "note": "W-C sua: W-B ghi 108 la so set HSK5; HSK4 that = 79 set (split_sizes.json zhByHsk).",
+      "bytes": 847037
+    },
+    {
+      "file": "content/zh-vocab-hsk56-a.json",
+      "collection": "zhVocab",
+      "records": 175,
+      "indexRange": null,
+      "orderKey": "sortByIdx",
+      "hsk": [
+        "HSK5",
+        "HSK6"
+      ],
+      "schema": "schemas/zh-vocab-set.json",
+      "compactBytes": 760410,
+      "source": "CONTENT.zhVocab HSK5+6 (runtime; gom theo HSK — build sap lai theo _idx)",
+      "compactMB": 0.76,
+      "prettyEstMB": 0.95,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 1082336,
+      "note": "W-D 18/12/2026: tach tu content/zh-vocab-hsk56.json (2,159,150 byte) tai diem can bang byte, giu nguyen thu tu; moi file < 2.000.000 byte."
+    },
+    {
+      "file": "content/zh-vocab-hsk56-b.json",
+      "collection": "zhVocab",
+      "records": 65,
+      "indexRange": null,
+      "orderKey": "sortByIdx",
+      "hsk": [
+        "HSK5",
+        "HSK6"
+      ],
+      "schema": "schemas/zh-vocab-set.json",
+      "compactBytes": 740772,
+      "source": "CONTENT.zhVocab HSK5+6 (runtime; gom theo HSK — build sap lai theo _idx)",
+      "compactMB": 0.74,
+      "prettyEstMB": 0.93,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 1077016,
+      "note": "W-D 18/12/2026: tach tu content/zh-vocab-hsk56.json (2,159,150 byte) tai diem can bang byte, giu nguyen thu tu; moi file < 2.000.000 byte."
+    },
+    {
+      "file": "content/reading-mock.json",
+      "collection": "readingMock",
+      "records": 21,
+      "indexRange": [
+        0,
+        20
+      ],
+      "orderKey": "concat",
+      "schema": "schemas/reading-mock-set.json",
+      "compactBytes": 229533,
+      "source": "CONTENT.readingMock (runtime)",
+      "compactMB": 0.23,
+      "prettyEstMB": 0.29,
+      "under2MB": true,
+      "prettyWarning": false,
+      "bytes": 249088
+    }
+  ],
+  "globalFiles": [
+    {
+      "file": "globals/globals-tc-vocab.json",
+      "group": "STANDALONE",
+      "globals": [
+        {
+          "name": "TC_VOCAB",
+          "kind": "array",
+          "items": 381,
+          "bytes": 1753023
+        }
+      ],
+      "bytes": 1973904,
+      "note": "1 global rieng theo yeu cau (W-B). Rieng IELTS_VOCAB_EXPAND_C2: file nay chua PROJECTION tu CONTENT.vocab (xem provenance), khong phai ban sao du lieu — pham vi TBD o W-C.",
+      "compactMB": 1.97,
+      "prettyEstMB": 2.47,
+      "under2MB": true,
+      "prettyWarning": true,
+      "byteWarning": "W-C: sat gioi han 2 MB (byte that)."
+    },
+    {
+      "file": "globals/globals-ielts-vocab-c2.json",
+      "group": "STANDALONE",
+      "globals": [
+        {
+          "name": "IELTS_VOCAB_EXPAND_C2",
+          "kind": "array",
+          "items": 92,
+          "bytes": 1144323
+        }
+      ],
+      "bytes": 204,
+      "note": "1 global rieng theo yeu cau (W-B). File nay chua PROJECTION tu CONTENT.vocab (xem provenance), khong phai ban sao du lieu — 92 set = vocab[329..420].",
+      "compactMB": 0.0,
+      "prettyEstMB": 0.0,
+      "under2MB": true,
+      "prettyWarning": false,
+      "provenance": {
+        "projectedFrom": {
+          "collection": "vocab",
+          "indexRange": [
+            329,
+            420
+          ]
+        },
+        "matched": "92/92 canonical deep-equal tren topic+cards (W-C, do truc tiep); vocab[329..420] lien tuc",
+        "method": "extract.js: so sanh canonical (JSON sort keys) tung set C2 voi vocab[i]"
+      }
+    },
+    {
+      "file": "globals/globals-misc.json",
+      "group": "MISC",
+      "globals": [
+        {
+          "name": "BK_FORMAT",
+          "kind": "array",
+          "items": 6,
+          "bytes": 2155
+        },
+        {
+          "name": "BK_LIFE",
+          "kind": "array",
+          "items": 8,
+          "bytes": 6452
+        },
+        {
+          "name": "BK_TONE",
+          "kind": "array",
+          "items": 6,
+          "bytes": 4050
+        },
+        {
+          "name": "BK_VIET_ERRORS",
+          "kind": "array",
+          "items": 12,
+          "bytes": 4703
+        },
+        {
+          "name": "CEFR_LEVELS",
+          "kind": "array",
+          "items": 6,
+          "bytes": 733
+        },
+        {
+          "name": "CL_GUIDEBOOKS",
+          "kind": "object",
+          "items": 13,
+          "bytes": 5996
+        },
+        {
+          "name": "EAR_DISC",
+          "kind": "object",
+          "items": 4,
+          "bytes": 7714
+        },
+        {
+          "name": "GT_LETTERS_NEW",
+          "kind": "array",
+          "items": 4,
+          "bytes": 11783
+        },
+        {
+          "name": "LP_EXPAND18_A",
+          "kind": "array",
+          "items": 18,
+          "bytes": 54912
+        },
+        {
+          "name": "LP_EXPAND18_B",
+          "kind": "array",
+          "items": 20,
+          "bytes": 72514
+        },
+        {
+          "name": "LP_EXPAND18_C",
+          "kind": "array",
+          "items": 18,
+          "bytes": 85140
+        },
+        {
+          "name": "LS_EXPAND18",
+          "kind": "array",
+          "items": 3,
+          "bytes": 559
+        },
+        {
+          "name": "MILESTONES",
+          "kind": "object",
+          "items": 4,
+          "bytes": 25777
+        },
+        {
+          "name": "T5_CHECK",
+          "kind": "array",
+          "items": 3,
+          "bytes": 278
+        },
+        {
+          "name": "T5_CHECK_W3",
+          "kind": "array",
+          "items": 1,
+          "bytes": 107
+        },
+        {
+          "name": "T5_EX",
+          "kind": "array",
+          "items": 16,
+          "bytes": 31460
+        },
+        {
+          "name": "T5_EX_W3",
+          "kind": "array",
+          "items": 6,
+          "bytes": 13944
+        },
+        {
+          "name": "T5_GRAMMAR",
+          "kind": "array",
+          "items": 8,
+          "bytes": 8470
+        },
+        {
+          "name": "T5_GRAMMAR_W3",
+          "kind": "array",
+          "items": 1,
+          "bytes": 3804
+        },
+        {
+          "name": "T5_STAGES",
+          "kind": "array",
+          "items": 3,
+          "bytes": 551
+        },
+        {
+          "name": "T5_STAGES_W3",
+          "kind": "array",
+          "items": 1,
+          "bytes": 169
+        },
+        {
+          "name": "T5_VOCAB",
+          "kind": "array",
+          "items": 9,
+          "bytes": 11294
+        },
+        {
+          "name": "T5_VOCAB_W3",
+          "kind": "array",
+          "items": 1,
+          "bytes": 2265
+        },
+        {
+          "name": "_g",
+          "kind": "object",
+          "items": 11,
+          "bytes": 1848
+        },
+        {
+          "name": "_l",
+          "kind": "object",
+          "items": 7,
+          "bytes": 1470
+        },
+        {
+          "name": "_r",
+          "kind": "object",
+          "items": 10,
+          "bytes": 2192
+        },
+        {
+          "name": "_ro",
+          "kind": "object",
+          "items": 11,
+          "bytes": 1490,
+          "note": "Tho co 11 khoa (la 1 muc ZH_ROLE); runtime co 12 do #67 them topic (xem mutations.json M17/#67)."
+        },
+        {
+          "name": "_wf",
+          "kind": "object",
+          "items": 9,
+          "bytes": 824
+        },
+        {
+          "name": "u7nANSWER_LABELS",
+          "kind": "object",
+          "items": 5,
+          "bytes": 49
+        },
+        {
+          "name": "u7nHAND_EVIDENCE_RT",
+          "kind": "array",
+          "items": 22,
+          "bytes": 2658
+        },
+        {
+          "name": "u7nHAND_WHYORIG_FIX",
+          "kind": "array",
+          "items": 8,
+          "bytes": 1364
+        },
+        {
+          "name": "u7nMORPH_SUFFIX",
+          "kind": "array",
+          "items": 16,
+          "bytes": 100
+        },
+        {
+          "name": "u7nNUM_WORDS",
+          "kind": "object",
+          "items": 28,
+          "bytes": 380
+        },
+        {
+          "name": "u7nSTOP",
+          "kind": "object",
+          "items": 101,
+          "bytes": 871
+        },
+        {
+          "name": "PH_WORDS_EN",
+          "kind": "object",
+          "items": 44,
+          "bytes": 23812
+        },
+        {
+          "name": "PH_WORDS_TC",
+          "kind": "object",
+          "items": 43,
+          "bytes": 23455
+        },
+        {
+          "name": "PH_WORDS_TP",
+          "kind": "object",
+          "items": 51,
+          "bytes": 42143
+        },
+        {
+          "name": "PH_WORDS_ZH",
+          "kind": "object",
+          "items": 62,
+          "bytes": 50943
+        },
+        {
+          "name": "READING_EXPAND19",
+          "kind": "array",
+          "items": 8,
+          "bytes": 21678
+        },
+        {
+          "name": "ROLEPLAY_GENERIC_Q",
+          "kind": "object",
+          "items": 4,
+          "bytes": 2553
+        },
+        {
+          "name": "ROLEPLAY_SCEN",
+          "kind": "object",
+          "items": 4,
+          "bytes": 29187
+        },
+        {
+          "name": "S_EXPAND18",
+          "kind": "array",
+          "items": 21,
+          "bytes": 34262
+        },
+        {
+          "name": "SPEAKING_EXPAND19",
+          "kind": "array",
+          "items": 5,
+          "bytes": 15621
+        },
+        {
+          "name": "VOA_LISTEN_EN",
+          "kind": "array",
+          "items": 3,
+          "bytes": 14773
+        },
+        {
+          "name": "W_EXPAND18_A",
+          "kind": "array",
+          "items": 17,
+          "bytes": 26326
+        },
+        {
+          "name": "W_EXPAND18_B",
+          "kind": "array",
+          "items": 10,
+          "bytes": 17437
+        },
+        {
+          "name": "W_EXPAND18_C",
+          "kind": "array",
+          "items": 15,
+          "bytes": 30599
+        },
+        {
+          "name": "RB_SCHEDULE_TEXT",
+          "kind": "string",
+          "items": 1,
+          "bytes": 18
+        },
+        {
+          "name": "RB_BAND_NOTE",
+          "kind": "string",
+          "items": 1,
+          "bytes": 35
+        },
+        {
+          "name": "RB_SPEAK_CRITERIA_TXT",
+          "kind": "string",
+          "items": 1,
+          "bytes": 68
+        },
+        {
+          "name": "RB_WRITE_CRITERIA_TXT",
+          "kind": "string",
+          "items": 1,
+          "bytes": 75
+        },
+        {
+          "name": "RB_TYPING_THEORY",
+          "kind": "string",
+          "items": 1,
+          "bytes": 204
+        },
+        {
+          "name": "ZH_S5_NOTE",
+          "kind": "string",
+          "items": 1,
+          "bytes": 115
+        },
+        {
+          "name": "ZH_S6_NOTE",
+          "kind": "string",
+          "items": 1,
+          "bytes": 115
+        },
+        {
+          "name": "ZH_S6_NOTE_SPEAK",
+          "kind": "string",
+          "items": 1,
+          "bytes": 288
+        },
+        {
+          "name": "ZH_S6_NOTE_ROLE",
+          "kind": "string",
+          "items": 1,
+          "bytes": 103
+        },
+        {
+          "name": "ZH_S6_NOTE_FREE",
+          "kind": "string",
+          "items": 1,
+          "bytes": 116
+        },
+        {
+          "name": "RB_XP_LEVEL_STEP",
+          "kind": "number",
+          "items": 1,
+          "bytes": 3
+        },
+        {
+          "name": "RB_CH1_GATE_NEED",
+          "kind": "number",
+          "items": 1,
+          "bytes": 1
+        }
+      ],
+      "bytes": 691752,
+      "note": "W-C cap nhat: them 12 global scalar (10 chuoi + 2 so) ma W-B bo sot (gen_layout chi lay array/object); xoa __BUILTIN (phantom, khong ton tai o runtime).",
+      "compactMB": 0.69,
+      "prettyEstMB": 0.86,
+      "under2MB": true,
+      "prettyWarning": false
+    },
+    {
+      "file": "globals/globals-tc-a.json",
+      "group": "TC",
+      "globals": [
+        {
+          "name": "TC_CHECK",
+          "kind": "array",
+          "items": 4,
+          "bytes": 6836
+        },
+        {
+          "name": "TC_CHECK_ALL",
+          "kind": "array",
+          "items": 4,
+          "bytes": 20080
+        },
+        {
+          "name": "TC_CHECK_EXTRA",
+          "kind": "array",
+          "items": 4,
+          "bytes": 13253
+        },
+        {
+          "name": "TC_GRAMMAR",
+          "kind": "array",
+          "items": 40,
+          "bytes": 98327
+        },
+        {
+          "name": "TC_GRAMMAR_EXPAND",
+          "kind": "array",
+          "items": 6,
+          "bytes": 14247
+        },
+        {
+          "name": "TC_GRAMMAR_EXPAND17",
+          "kind": "array",
+          "items": 10,
+          "bytes": 23906
+        },
+        {
+          "name": "TC_GRAMMAR_EXPAND18",
+          "kind": "array",
+          "items": 10,
+          "bytes": 24528
+        },
+        {
+          "name": "TC_GRAMMAR_EXPAND19",
+          "kind": "array",
+          "items": 2,
+          "bytes": 5265
+        },
+        {
+          "name": "TC_GRAMMAR_EXPAND_V262",
+          "kind": "array",
+          "items": 5,
+          "bytes": 13987
+        },
+        {
+          "name": "TC_LISTEN",
+          "kind": "array",
+          "items": 160,
+          "bytes": 117479
+        },
+        {
+          "name": "TC_LISTEN_EXPAND",
+          "kind": "array",
+          "items": 10,
+          "bytes": 6267
+        },
+        {
+          "name": "TC_LISTEN_EXPAND15",
+          "kind": "array",
+          "items": 20,
+          "bytes": 15050
+        },
+        {
+          "name": "TC_LISTEN_EXPAND_C1",
+          "kind": "array",
+          "items": 56,
+          "bytes": 38696
+        },
+        {
+          "name": "TC_LISTEN_EXPAND_C2",
+          "kind": "array",
+          "items": 60,
+          "bytes": 48260
+        },
+        {
+          "name": "TC_LISTEN_EXPAND_D14",
+          "kind": "array",
+          "items": 4,
+          "bytes": 4485
+        },
+        {
+          "name": "TC_MOCK3_L",
+          "kind": "array",
+          "items": 53,
+          "bytes": 22626
+        },
+        {
+          "name": "TC_MOCK3_R",
+          "kind": "array",
+          "items": 69,
+          "bytes": 52799
+        },
+        {
+          "name": "TC_MOCK450_L",
+          "kind": "array",
+          "items": 60,
+          "bytes": 23033
+        },
+        {
+          "name": "TC_MOCK450_R",
+          "kind": "array",
+          "items": 60,
+          "bytes": 28342
+        },
+        {
+          "name": "TC_MOCK600_L",
+          "kind": "array",
+          "items": 60,
+          "bytes": 26731
+        },
+        {
+          "name": "TC_MOCK600_R",
+          "kind": "array",
+          "items": 60,
+          "bytes": 29699
+        },
+        {
+          "name": "TC_MOCK750_L",
+          "kind": "array",
+          "items": 60,
+          "bytes": 30221
+        },
+        {
+          "name": "TC_MOCK750_R",
+          "kind": "array",
+          "items": 60,
+          "bytes": 30837
+        },
+        {
+          "name": "TC_MOCK_L_EXPAND",
+          "kind": "array",
+          "items": 7,
+          "bytes": 2112
+        },
+        {
+          "name": "TC_MOCK_L_EXPAND2",
+          "kind": "array",
+          "items": 30,
+          "bytes": 9745
+        },
+        {
+          "name": "TC_MOCK_R",
+          "kind": "array",
+          "items": 100,
+          "bytes": 58946
+        },
+        {
+          "name": "TC_MOCK_R_EXPAND",
+          "kind": "array",
+          "items": 6,
+          "bytes": 835
+        },
+        {
+          "name": "TC_MOCK_R_EXPAND2",
+          "kind": "array",
+          "items": 19,
+          "bytes": 4392
+        },
+        {
+          "name": "TC_PH_ALL_EXAMPLES",
+          "kind": "object",
+          "items": 43,
+          "bytes": 543
+        },
+        {
+          "name": "TC_PH_PAIRS",
+          "kind": "object",
+          "items": 43,
+          "bytes": 2656
+        },
+        {
+          "name": "TC_PH_PHRASES",
+          "kind": "object",
+          "items": 43,
+          "bytes": 2304
+        },
+        {
+          "name": "TC_PRON",
+          "kind": "array",
+          "items": 13,
+          "bytes": 1031
+        },
+        {
+          "name": "TC_READ",
+          "kind": "array",
+          "items": 130,
+          "bytes": 188729
+        },
+        {
+          "name": "TC_READ_EXPAND",
+          "kind": "array",
+          "items": 12,
+          "bytes": 11781
+        },
+        {
+          "name": "TC_READ_EXPAND15",
+          "kind": "array",
+          "items": 10,
+          "bytes": 19695
+        },
+        {
+          "name": "TC_READ_EXPAND_C1",
+          "kind": "array",
+          "items": 40,
+          "bytes": 66713
+        },
+        {
+          "name": "TC_READ_EXPAND_C2",
+          "kind": "array",
+          "items": 37,
+          "bytes": 51242
+        },
+        {
+          "name": "TC_READ_EXPAND_D14",
+          "kind": "array",
+          "items": 9,
+          "bytes": 2131
+        },
+        {
+          "name": "TC_READ_EXPAND_V264",
+          "kind": "array",
+          "items": 6,
+          "bytes": 17651
+        },
+        {
+          "name": "TC_ROLE",
+          "kind": "array",
+          "items": 36,
+          "bytes": 55022
+        },
+        {
+          "name": "TC_SPEAK",
+          "kind": "array",
+          "items": 12,
+          "bytes": 16157
+        },
+        {
+          "name": "TC_SPEAK_MOCK",
+          "kind": "array",
+          "items": 11,
+          "bytes": 7779
+        },
+        {
+          "name": "TC_STAGES",
+          "kind": "array",
+          "items": 4,
+          "bytes": 5537
+        },
+        {
+          "name": "TC_VOCAB_EXPAND",
+          "kind": "array",
+          "items": 4,
+          "bytes": 23035
+        },
+        {
+          "name": "TC_VOCAB_EXPAND10",
+          "kind": "array",
+          "items": 30,
+          "bytes": 89181
+        },
+        {
+          "name": "TC_VOCAB_EXPAND11",
+          "kind": "array",
+          "items": 30,
+          "bytes": 99328
+        }
+      ],
+      "bytes": 1590986,
+      "note": "",
+      "compactMB": 1.59,
+      "prettyEstMB": 1.99,
+      "under2MB": true,
+      "prettyWarning": false
+    },
+    {
+      "file": "globals/globals-tc-b.json",
+      "group": "TC",
+      "globals": [
+        {
+          "name": "TC_VOCAB_EXPAND12",
+          "kind": "array",
+          "items": 30,
+          "bytes": 107205
+        },
+        {
+          "name": "TC_VOCAB_EXPAND13",
+          "kind": "array",
+          "items": 30,
+          "bytes": 85945
+        },
+        {
+          "name": "TC_VOCAB_EXPAND14",
+          "kind": "array",
+          "items": 28,
+          "bytes": 76379
+        },
+        {
+          "name": "TC_VOCAB_EXPAND2",
+          "kind": "array",
+          "items": 4,
+          "bytes": 23795
+        },
+        {
+          "name": "TC_VOCAB_EXPAND3",
+          "kind": "array",
+          "items": 3,
+          "bytes": 15289
+        },
+        {
+          "name": "TC_VOCAB_EXPAND4",
+          "kind": "array",
+          "items": 6,
+          "bytes": 31727
+        },
+        {
+          "name": "TC_VOCAB_EXPAND5",
+          "kind": "array",
+          "items": 6,
+          "bytes": 33200
+        },
+        {
+          "name": "TC_VOCAB_EXPAND6",
+          "kind": "array",
+          "items": 18,
+          "bytes": 83393
+        },
+        {
+          "name": "TC_VOCAB_EXPAND7",
+          "kind": "array",
+          "items": 30,
+          "bytes": 144293
+        },
+        {
+          "name": "TC_VOCAB_EXPAND8",
+          "kind": "array",
+          "items": 30,
+          "bytes": 150476
+        },
+        {
+          "name": "TC_VOCAB_EXPAND9",
+          "kind": "array",
+          "items": 30,
+          "bytes": 84403
+        },
+        {
+          "name": "TC_VOCAB_EXPAND_D14",
+          "kind": "array",
+          "items": 3,
+          "bytes": 9716
+        },
+        {
+          "name": "TC_VOCAB_EXPAND_V226",
+          "kind": "array",
+          "items": 29,
+          "bytes": 179838
+        },
+        {
+          "name": "TC_VOCAB_EXPAND_V235",
+          "kind": "array",
+          "items": 14,
+          "bytes": 116721
+        },
+        {
+          "name": "TC_VOCAB_EXPAND_V236",
+          "kind": "array",
+          "items": 45,
+          "bytes": 336910
+        },
+        {
+          "name": "TC_VOCAB_EXPAND_V280",
+          "kind": "array",
+          "items": 3,
+          "bytes": 19856
+        },
+        {
+          "name": "TC_WRITE",
+          "kind": "array",
+          "items": 28,
+          "bytes": 41890
+        }
+      ],
+      "bytes": 1771539,
+      "note": "",
+      "compactMB": 1.77,
+      "prettyEstMB": 2.21,
+      "under2MB": true,
+      "prettyWarning": true
+    },
+    {
+      "file": "globals/globals-zh-a1.json",
+      "group": "ZH",
+      "globals": [
+        {
+          "name": "ZH_DUOYIN_V227",
+          "kind": "array",
+          "items": 6,
+          "bytes": 15276
+        },
+        {
+          "name": "ZH_ENTRY_QS",
+          "kind": "array",
+          "items": 16,
+          "bytes": 2235
+        },
+        {
+          "name": "ZH_GRAMMAR",
+          "kind": "array",
+          "items": 428,
+          "bytes": 924918
+        }
+      ],
+      "bytes": 1402399,
+      "note": "W-D 18/12/2026: tach tu globals/globals-zh-a.json (2,030,892 byte) tai diem can bang byte, giu nguyen thu tu; moi file < 2.000.000 byte.",
+      "compactMB": 1.4,
+      "prettyEstMB": 1.75,
+      "under2MB": true,
+      "prettyWarning": false
+    },
+    {
+      "file": "globals/globals-zh-a2.json",
+      "group": "ZH",
+      "globals": [
+        {
+          "name": "ZH_GRAMMAR_EXPAND",
+          "kind": "array",
+          "items": 10,
+          "bytes": 17087
+        },
+        {
+          "name": "ZH_GRAMMAR_EXPAND17",
+          "kind": "array",
+          "items": 8,
+          "bytes": 13932
+        },
+        {
+          "name": "ZH_GRAMMAR_EXPAND192A",
+          "kind": "array",
+          "items": 15,
+          "bytes": 29861
+        },
+        {
+          "name": "ZH_GRAMMAR_EXPAND192B",
+          "kind": "array",
+          "items": 14,
+          "bytes": 28101
+        },
+        {
+          "name": "ZH_GRAMMAR_EXPAND192C",
+          "kind": "array",
+          "items": 11,
+          "bytes": 21163
+        },
+        {
+          "name": "ZH_GRAMMAR_EXPAND192D",
+          "kind": "array",
+          "items": 15,
+          "bytes": 28469
+        },
+        {
+          "name": "ZH_GRAMMAR_EXPAND192E",
+          "kind": "array",
+          "items": 19,
+          "bytes": 38681
+        },
+        {
+          "name": "ZH_GRAMMAR_EXPAND194A",
+          "kind": "array",
+          "items": 5,
+          "bytes": 9083
+        },
+        {
+          "name": "ZH_GRAMMAR_EXPAND194B",
+          "kind": "array",
+          "items": 6,
+          "bytes": 10560
+        },
+        {
+          "name": "ZH_GRAMMAR_EXPAND194C",
+          "kind": "array",
+          "items": 3,
+          "bytes": 5425
+        },
+        {
+          "name": "ZH_GRAMMAR_EXPAND194D",
+          "kind": "array",
+          "items": 4,
+          "bytes": 8787
+        },
+        {
+          "name": "ZH_GRAMMAR_EXPAND_E2",
+          "kind": "array",
+          "items": 4,
+          "bytes": 8113
+        },
+        {
+          "name": "ZH_HSKK_ADV",
+          "kind": "array",
+          "items": 10,
+          "bytes": 1830
+        },
+        {
+          "name": "ZH_HSKK_ADV_PASSAGE18",
+          "kind": "array",
+          "items": 3,
+          "bytes": 1488
+        },
+        {
+          "name": "ZH_HSKK_ADV_Q18",
+          "kind": "array",
+          "items": 2,
+          "bytes": 568
+        },
+        {
+          "name": "ZH_HSKK_ADV_READ18",
+          "kind": "array",
+          "items": 1,
+          "bytes": 531
+        },
+        {
+          "name": "ZH_HSKK_ELEM_ANSWER18",
+          "kind": "array",
+          "items": 10,
+          "bytes": 1870
+        },
+        {
+          "name": "ZH_HSKK_ELEM_Q18",
+          "kind": "array",
+          "items": 2,
+          "bytes": 478
+        },
+        {
+          "name": "ZH_HSKK_ELEM_REPEAT18",
+          "kind": "array",
+          "items": 5,
+          "bytes": 431
+        },
+        {
+          "name": "ZH_HSKK_INTER",
+          "kind": "array",
+          "items": 10,
+          "bytes": 1468
+        },
+        {
+          "name": "ZH_HSKK_INTER_DESCRIBE18",
+          "kind": "array",
+          "items": 2,
+          "bytes": 466
+        },
+        {
+          "name": "ZH_HSKK_INTER_Q18",
+          "kind": "array",
+          "items": 2,
+          "bytes": 417
+        },
+        {
+          "name": "ZH_HSKK_SENTENCES",
+          "kind": "array",
+          "items": 10,
+          "bytes": 720
+        },
+        {
+          "name": "ZH_LISTENING",
+          "kind": "array",
+          "items": 127,
+          "bytes": 168315
+        },
+        {
+          "name": "ZH_LISTEN_EXPAND",
+          "kind": "array",
+          "items": 10,
+          "bytes": 11629
+        },
+        {
+          "name": "ZH_LISTEN_EXPAND17",
+          "kind": "array",
+          "items": 8,
+          "bytes": 11484
+        },
+        {
+          "name": "ZH_LISTEN_EXPAND18",
+          "kind": "array",
+          "items": 1,
+          "bytes": 1367
+        },
+        {
+          "name": "ZH_LISTEN_EXPAND3",
+          "kind": "array",
+          "items": 5,
+          "bytes": 7923
+        },
+        {
+          "name": "ZH_LISTEN_EXPAND_V214D",
+          "kind": "array",
+          "items": 4,
+          "bytes": 9656
+        }
+      ],
+      "bytes": 628592,
+      "note": "W-D 18/12/2026: tach tu globals/globals-zh-a.json (2,030,892 byte) tai diem can bang byte, giu nguyen thu tu; moi file < 2.000.000 byte.",
+      "compactMB": 0.63,
+      "prettyEstMB": 0.79,
+      "under2MB": true,
+      "prettyWarning": false
+    },
+    {
+      "file": "globals/globals-zh-b.json",
+      "group": "ZH",
+      "globals": [
+        {
+          "name": "ZH_MOCK_LISTEN",
+          "kind": "array",
+          "items": 187,
+          "bytes": 243842
+        },
+        {
+          "name": "ZH_MOCK_READ",
+          "kind": "array",
+          "items": 42,
+          "bytes": 93910
+        },
+        {
+          "name": "ZH_MOCK_WRITE",
+          "kind": "array",
+          "items": 36,
+          "bytes": 22258
+        },
+        {
+          "name": "ZH_PH_STEPS",
+          "kind": "array",
+          "items": 7,
+          "bytes": 13047
+        },
+        {
+          "name": "ZH_READING",
+          "kind": "array",
+          "items": 97,
+          "bytes": 183239
+        },
+        {
+          "name": "ZH_READING_EXPAND",
+          "kind": "array",
+          "items": 10,
+          "bytes": 15462
+        },
+        {
+          "name": "ZH_READING_EXPAND17",
+          "kind": "array",
+          "items": 9,
+          "bytes": 16379
+        },
+        {
+          "name": "ZH_READ_EXPAND15_THIN",
+          "kind": "array",
+          "items": 6,
+          "bytes": 12638
+        },
+        {
+          "name": "ZH_READ_EXPAND3",
+          "kind": "array",
+          "items": 3,
+          "bytes": 5641
+        },
+        {
+          "name": "ZH_ROLE",
+          "kind": "array",
+          "items": 39,
+          "bytes": 61032
+        },
+        {
+          "name": "ZH_SANDHI_LESSONS",
+          "kind": "object",
+          "items": 3,
+          "bytes": 4366
+        },
+        {
+          "name": "ZH_SPEAK",
+          "kind": "array",
+          "items": 68,
+          "bytes": 67744
+        },
+        {
+          "name": "ZH_SPEAK_EXPAND15_THIN",
+          "kind": "array",
+          "items": 9,
+          "bytes": 7492
+        },
+        {
+          "name": "ZH_SPEAK_EXPAND17",
+          "kind": "array",
+          "items": 9,
+          "bytes": 7954
+        },
+        {
+          "name": "ZH_STAGES",
+          "kind": "array",
+          "items": 6,
+          "bytes": 1481
+        },
+        {
+          "name": "ZH_STAGE_GOALS",
+          "kind": "array",
+          "items": 6,
+          "bytes": 2062
+        },
+        {
+          "name": "ZH_STARTER",
+          "kind": "object",
+          "items": 4,
+          "bytes": 2326
+        },
+        {
+          "name": "ZH_STROKES",
+          "kind": "array",
+          "items": 2115,
+          "bytes": 785018
+        },
+        {
+          "name": "ZH_VIDEO_WORDS",
+          "kind": "object",
+          "items": 9,
+          "bytes": 2250
+        }
+      ],
+      "bytes": 1989551,
+      "note": "",
+      "compactMB": 1.99,
+      "prettyEstMB": 2.49,
+      "under2MB": true,
+      "prettyWarning": true,
+      "byteWarning": "W-C: sat gioi han 2 MB (byte that)."
+    },
+    {
+      "file": "globals/globals-zh-c.json",
+      "group": "ZH",
+      "globals": [
+        {
+          "name": "ZH_VOCAB_EXPAND",
+          "kind": "array",
+          "items": 8,
+          "bytes": 48238
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND10",
+          "kind": "array",
+          "items": 13,
+          "bytes": 44660
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND11",
+          "kind": "array",
+          "items": 12,
+          "bytes": 53619
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND12",
+          "kind": "array",
+          "items": 16,
+          "bytes": 56629
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND13",
+          "kind": "array",
+          "items": 32,
+          "bytes": 119342
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND2",
+          "kind": "array",
+          "items": 3,
+          "bytes": 20127
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND3",
+          "kind": "array",
+          "items": 8,
+          "bytes": 62001
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND4",
+          "kind": "array",
+          "items": 4,
+          "bytes": 25295
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND5",
+          "kind": "array",
+          "items": 16,
+          "bytes": 107545
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND6",
+          "kind": "array",
+          "items": 16,
+          "bytes": 90269
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND7",
+          "kind": "array",
+          "items": 13,
+          "bytes": 52224
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND8",
+          "kind": "array",
+          "items": 15,
+          "bytes": 54406
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND9",
+          "kind": "array",
+          "items": 13,
+          "bytes": 50050
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND_E1",
+          "kind": "array",
+          "items": 9,
+          "bytes": 34965
+        },
+        {
+          "name": "ZH_VOCAB_EXPAND_E2",
+          "kind": "array",
+          "items": 34,
+          "bytes": 138289
+        },
+        {
+          "name": "ZH_VOCAB_HSK6_D",
+          "kind": "array",
+          "items": 18,
+          "bytes": 68490
+        },
+        {
+          "name": "ZH_WRITE",
+          "kind": "array",
+          "items": 77,
+          "bytes": 50785
+        },
+        {
+          "name": "ZH_WRITE_EXPAND",
+          "kind": "array",
+          "items": 1,
+          "bytes": 790
+        },
+        {
+          "name": "ZH_WRITE_EXPAND15_THIN",
+          "kind": "array",
+          "items": 9,
+          "bytes": 5166
+        },
+        {
+          "name": "ZH_WRITE_EXPAND17",
+          "kind": "array",
+          "items": 15,
+          "bytes": 4452
+        },
+        {
+          "name": "ZH_WRITE_EXPAND3",
+          "kind": "array",
+          "items": 2,
+          "bytes": 815
+        },
+        {
+          "name": "ZH_WRITE_EXPAND_E2",
+          "kind": "array",
+          "items": 4,
+          "bytes": 4187
+        },
+        {
+          "name": "ZH_WRITE_EXPAND_V214D",
+          "kind": "array",
+          "items": 5,
+          "bytes": 3504
+        }
+      ],
+      "bytes": 1542906,
+      "note": "",
+      "compactMB": 1.54,
+      "prettyEstMB": 1.93,
+      "under2MB": true,
+      "prettyWarning": false
+    },
+    {
+      "file": "globals/globals-tp-a1.json",
+      "group": "TP",
+      "globals": [
+        {
+          "name": "TP_CHECK",
+          "kind": "array",
+          "items": 8,
+          "bytes": 35503
+        },
+        {
+          "name": "TP_CHECK_EXPAND16_L3",
+          "kind": "object",
+          "items": 3,
+          "bytes": 4655
+        },
+        {
+          "name": "TP_CHECK_EXPAND16_L4",
+          "kind": "object",
+          "items": 3,
+          "bytes": 5472
+        },
+        {
+          "name": "TP_CHECK_EXPAND16_L5",
+          "kind": "object",
+          "items": 3,
+          "bytes": 5253
+        },
+        {
+          "name": "TP_CHECK_EXPAND16_L6",
+          "kind": "object",
+          "items": 3,
+          "bytes": 5618
+        },
+        {
+          "name": "TP_GRAMMAR",
+          "kind": "array",
+          "items": 305,
+          "bytes": 622112
+        },
+        {
+          "name": "TP_GRAMMAR_EXPAND",
+          "kind": "array",
+          "items": 6,
+          "bytes": 8617
+        },
+        {
+          "name": "TP_GRAMMAR_EXPAND16_L3",
+          "kind": "array",
+          "items": 4,
+          "bytes": 6246
+        },
+        {
+          "name": "TP_GRAMMAR_EXPAND16_L4",
+          "kind": "array",
+          "items": 4,
+          "bytes": 7196
+        },
+        {
+          "name": "TP_GRAMMAR_EXPAND16_L5",
+          "kind": "array",
+          "items": 4,
+          "bytes": 8405
+        },
+        {
+          "name": "TP_GRAMMAR_EXPAND16_L6",
+          "kind": "array",
+          "items": 4,
+          "bytes": 6541
+        },
+        {
+          "name": "TP_GRAMMAR_EXPAND_V190",
+          "kind": "array",
+          "items": 58,
+          "bytes": 95147
+        }
+      ],
+      "bytes": 1201813,
+      "note": "W-D 18/12/2026: tach tu globals/globals-tp-a.json (2,342,362 byte) tai diem can bang byte, giu nguyen thu tu; moi file < 2.000.000 byte.",
+      "compactMB": 1.2,
+      "prettyEstMB": 1.5,
+      "under2MB": true,
+      "prettyWarning": false
+    },
+    {
+      "file": "globals/globals-tp-a2.json",
+      "group": "TP",
+      "globals": [
+        {
+          "name": "TP_GRAMMAR_EXPAND_V195",
+          "kind": "array",
+          "items": 42,
+          "bytes": 92114
+        },
+        {
+          "name": "TP_GRAMMAR_EXPAND_V259",
+          "kind": "array",
+          "items": 73,
+          "bytes": 147356
+        },
+        {
+          "name": "TP_GRAMMAR_EXPAND_V263",
+          "kind": "array",
+          "items": 102,
+          "bytes": 237790
+        },
+        {
+          "name": "TP_HANGUL",
+          "kind": "array",
+          "items": 5,
+          "bytes": 8480
+        },
+        {
+          "name": "TP_LISTEN",
+          "kind": "array",
+          "items": 74,
+          "bytes": 77915
+        },
+        {
+          "name": "TP_LISTEN_EXPAND",
+          "kind": "array",
+          "items": 10,
+          "bytes": 3154
+        },
+        {
+          "name": "TP_LISTEN_EXPAND16_L3",
+          "kind": "array",
+          "items": 10,
+          "bytes": 11674
+        },
+        {
+          "name": "TP_LISTEN_EXPAND16_L4",
+          "kind": "array",
+          "items": 10,
+          "bytes": 12279
+        },
+        {
+          "name": "TP_LISTEN_EXPAND16_L5",
+          "kind": "array",
+          "items": 10,
+          "bytes": 13546
+        },
+        {
+          "name": "TP_LISTEN_EXPAND16_L6",
+          "kind": "array",
+          "items": 10,
+          "bytes": 15386
+        },
+        {
+          "name": "TP_LISTEN_EXPAND18",
+          "kind": "array",
+          "items": 10,
+          "bytes": 4888
+        },
+        {
+          "name": "TP_LISTEN_V266",
+          "kind": "array",
+          "items": 4,
+          "bytes": 10601
+        },
+        {
+          "name": "TP_MOCK2_L",
+          "kind": "array",
+          "items": 50,
+          "bytes": 28607
+        },
+        {
+          "name": "TP_MOCK2_R",
+          "kind": "array",
+          "items": 50,
+          "bytes": 25057
+        },
+        {
+          "name": "TP_MOCK2_W",
+          "kind": "array",
+          "items": 4,
+          "bytes": 4194
+        },
+        {
+          "name": "TP_MOCK3_L",
+          "kind": "array",
+          "items": 25,
+          "bytes": 15569
+        },
+        {
+          "name": "TP_MOCK3_R",
+          "kind": "array",
+          "items": 25,
+          "bytes": 15555
+        },
+        {
+          "name": "TP_MOCK3_W",
+          "kind": "array",
+          "items": 2,
+          "bytes": 1977
+        },
+        {
+          "name": "TP_MOCK_IBT1_L",
+          "kind": "array",
+          "items": 26,
+          "bytes": 10797
+        }
+      ],
+      "bytes": 1140648,
+      "note": "W-D 18/12/2026: tach tu globals/globals-tp-a.json (2,342,362 byte) tai diem can bang byte, giu nguyen thu tu; moi file < 2.000.000 byte.",
+      "compactMB": 1.14,
+      "prettyEstMB": 1.43,
+      "under2MB": true,
+      "prettyWarning": false
+    },
+    {
+      "file": "globals/globals-tp-b.json",
+      "group": "TP",
+      "globals": [
+        {
+          "name": "TP_MOCK_IBT1_R",
+          "kind": "array",
+          "items": 26,
+          "bytes": 10645
+        },
+        {
+          "name": "TP_MOCK_IBT2_L",
+          "kind": "array",
+          "items": 30,
+          "bytes": 17749
+        },
+        {
+          "name": "TP_MOCK_IBT2_R",
+          "kind": "array",
+          "items": 30,
+          "bytes": 14491
+        },
+        {
+          "name": "TP_MOCK_IBT2_W",
+          "kind": "array",
+          "items": 3,
+          "bytes": 5644
+        },
+        {
+          "name": "TP_MOCK_L",
+          "kind": "array",
+          "items": 30,
+          "bytes": 12353
+        },
+        {
+          "name": "TP_MOCK_L_EXPAND",
+          "kind": "array",
+          "items": 20,
+          "bytes": 9173
+        },
+        {
+          "name": "TP_MOCK_R",
+          "kind": "array",
+          "items": 40,
+          "bytes": 17321
+        },
+        {
+          "name": "TP_MOCK_R_EXPAND",
+          "kind": "array",
+          "items": 30,
+          "bytes": 14749
+        },
+        {
+          "name": "TP_READ",
+          "kind": "array",
+          "items": 84,
+          "bytes": 83605
+        },
+        {
+          "name": "TP_READ_EXPAND",
+          "kind": "array",
+          "items": 12,
+          "bytes": 7672
+        },
+        {
+          "name": "TP_READ_EXPAND16_L3",
+          "kind": "array",
+          "items": 10,
+          "bytes": 8946
+        },
+        {
+          "name": "TP_READ_EXPAND16_L4",
+          "kind": "array",
+          "items": 10,
+          "bytes": 9004
+        },
+        {
+          "name": "TP_READ_EXPAND16_L5",
+          "kind": "array",
+          "items": 10,
+          "bytes": 10016
+        },
+        {
+          "name": "TP_READ_EXPAND16_L6",
+          "kind": "array",
+          "items": 10,
+          "bytes": 10761
+        },
+        {
+          "name": "TP_READ_EXPAND18",
+          "kind": "array",
+          "items": 6,
+          "bytes": 3062
+        },
+        {
+          "name": "TP_READ_V266",
+          "kind": "array",
+          "items": 10,
+          "bytes": 23740
+        },
+        {
+          "name": "TP_ROLE",
+          "kind": "array",
+          "items": 36,
+          "bytes": 50563
+        },
+        {
+          "name": "TP_ROLE_V266",
+          "kind": "array",
+          "items": 36,
+          "bytes": 50563
+        },
+        {
+          "name": "TP_SANDHI",
+          "kind": "array",
+          "items": 7,
+          "bytes": 5713
+        },
+        {
+          "name": "TP_SPEAK",
+          "kind": "array",
+          "items": 20,
+          "bytes": 25922
+        },
+        {
+          "name": "TP_SPEAK_MOCK",
+          "kind": "array",
+          "items": 6,
+          "bytes": 5337
+        },
+        {
+          "name": "TP_STAGES",
+          "kind": "array",
+          "items": 8,
+          "bytes": 6208
+        },
+        {
+          "name": "TP_STAGE_EXPAND16_L3",
+          "kind": "object",
+          "items": 4,
+          "bytes": 732
+        },
+        {
+          "name": "TP_STAGE_EXPAND16_L4",
+          "kind": "object",
+          "items": 4,
+          "bytes": 814
+        },
+        {
+          "name": "TP_STAGE_EXPAND16_L5",
+          "kind": "object",
+          "items": 4,
+          "bytes": 1178
+        },
+        {
+          "name": "TP_STAGE_EXPAND16_L6",
+          "kind": "object",
+          "items": 4,
+          "bytes": 1109
+        },
+        {
+          "name": "TP_STROKES",
+          "kind": "array",
+          "items": 65,
+          "bytes": 21961
+        },
+        {
+          "name": "TP_VOCAB",
+          "kind": "array",
+          "items": 324,
+          "bytes": 759255
+        },
+        {
+          "name": "TP_VOCAB_EXPAND1",
+          "kind": "array",
+          "items": 10,
+          "bytes": 38362
+        },
+        {
+          "name": "TP_VOCAB_EXPAND16_L3",
+          "kind": "array",
+          "items": 20,
+          "bytes": 31615
+        },
+        {
+          "name": "TP_VOCAB_EXPAND16_L4",
+          "kind": "array",
+          "items": 20,
+          "bytes": 31278
+        },
+        {
+          "name": "TP_VOCAB_EXPAND16_L5",
+          "kind": "array",
+          "items": 20,
+          "bytes": 35783
+        },
+        {
+          "name": "TP_VOCAB_EXPAND16_L6",
+          "kind": "array",
+          "items": 20,
+          "bytes": 40689
+        },
+        {
+          "name": "TP_VOCAB_EXPAND2",
+          "kind": "array",
+          "items": 10,
+          "bytes": 32775
+        },
+        {
+          "name": "TP_VOCAB_EXPAND3",
+          "kind": "array",
+          "items": 15,
+          "bytes": 52028
+        },
+        {
+          "name": "TP_VOCAB_EXPAND4",
+          "kind": "array",
+          "items": 6,
+          "bytes": 21519
+        }
+      ],
+      "bytes": 1715144,
+      "note": "",
+      "compactMB": 1.72,
+      "prettyEstMB": 2.14,
+      "under2MB": true,
+      "prettyWarning": true
+    },
+    {
+      "file": "globals/globals-tp-c.json",
+      "group": "TP",
+      "globals": [
+        {
+          "name": "TP_VOCAB_EXPAND5",
+          "kind": "array",
+          "items": 37,
+          "bytes": 129468
+        },
+        {
+          "name": "TP_VOCAB_EXPAND6",
+          "kind": "array",
+          "items": 20,
+          "bytes": 50120
+        },
+        {
+          "name": "TP_VOCAB_EXPAND7",
+          "kind": "array",
+          "items": 14,
+          "bytes": 23947
+        },
+        {
+          "name": "TP_VOCAB_EXPAND_D14",
+          "kind": "array",
+          "items": 6,
+          "bytes": 9336
+        },
+        {
+          "name": "TP_VOCAB_EXPAND_D1_L5",
+          "kind": "array",
+          "items": 57,
+          "bytes": 108310
+        },
+        {
+          "name": "TP_VOCAB_EXPAND_D2A_L6",
+          "kind": "array",
+          "items": 30,
+          "bytes": 67910
+        },
+        {
+          "name": "TP_VOCAB_EXPAND_D2B_L6",
+          "kind": "array",
+          "items": 26,
+          "bytes": 52518
+        },
+        {
+          "name": "TP_VOCAB_V266",
+          "kind": "array",
+          "items": 5,
+          "bytes": 7567
+        },
+        {
+          "name": "TP_WRITE",
+          "kind": "object",
+          "items": 14,
+          "bytes": 35351
+        }
+      ],
+      "bytes": 555364,
+      "note": "",
+      "compactMB": 0.56,
+      "prettyEstMB": 0.69,
+      "under2MB": true,
+      "prettyWarning": false
+    },
+    {
+      "file": "globals/globals-ielts.json",
+      "group": "IELTS",
+      "globals": [
+        {
+          "name": "IELTS_DRILLS_EXPAND",
+          "kind": "array",
+          "items": 20,
+          "bytes": 6526
+        },
+        {
+          "name": "IELTS_GRAMMAR_EXPAND",
+          "kind": "array",
+          "items": 10,
+          "bytes": 15131
+        },
+        {
+          "name": "IELTS_GRAMMAR_EXPAND_C2",
+          "kind": "array",
+          "items": 12,
+          "bytes": 49476
+        },
+        {
+          "name": "IELTS_LISTEN_EXPAND",
+          "kind": "array",
+          "items": 10,
+          "bytes": 27679
+        },
+        {
+          "name": "IELTS_MOCKREAD_50",
+          "kind": "array",
+          "items": 3,
+          "bytes": 32488
+        },
+        {
+          "name": "IELTS_MOCKREAD_60",
+          "kind": "array",
+          "items": 3,
+          "bytes": 37547
+        },
+        {
+          "name": "IELTS_MOCKREAD_65",
+          "kind": "array",
+          "items": 3,
+          "bytes": 34858
+        },
+        {
+          "name": "IELTS_MOCKREAD_70",
+          "kind": "array",
+          "items": 3,
+          "bytes": 32874
+        },
+        {
+          "name": "IELTS_MOCKREAD_75",
+          "kind": "array",
+          "items": 3,
+          "bytes": 38599
+        },
+        {
+          "name": "IELTS_MOCKREAD_GT_50",
+          "kind": "array",
+          "items": 3,
+          "bytes": 24772
+        },
+        {
+          "name": "IELTS_MOCKREAD_GT_60",
+          "kind": "array",
+          "items": 3,
+          "bytes": 29730
+        },
+        {
+          "name": "IELTS_MOCKREAD_GT_65",
+          "kind": "array",
+          "items": 3,
+          "bytes": 28198
+        },
+        {
+          "name": "IELTS_MOCKREAD_GT_75",
+          "kind": "array",
+          "items": 3,
+          "bytes": 29560
+        },
+        {
+          "name": "IELTS_READING_EXPAND",
+          "kind": "array",
+          "items": 20,
+          "bytes": 76974
+        },
+        {
+          "name": "IELTS_READ_EXPAND15_THIN",
+          "kind": "array",
+          "items": 18,
+          "bytes": 65980
+        },
+        {
+          "name": "IELTS_SPEAK_EXPAND15_THIN",
+          "kind": "array",
+          "items": 8,
+          "bytes": 11868
+        },
+        {
+          "name": "IELTS_SPEAK_EXPAND_D14",
+          "kind": "array",
+          "items": 4,
+          "bytes": 8730
+        },
+        {
+          "name": "IELTS_VOCAB_BAND0_D",
+          "kind": "array",
+          "items": 6,
+          "bytes": 48313
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND10",
+          "kind": "array",
+          "items": 10,
+          "bytes": 46387
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND11",
+          "kind": "array",
+          "items": 10,
+          "bytes": 38215
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND12",
+          "kind": "array",
+          "items": 10,
+          "bytes": 52559
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND13",
+          "kind": "array",
+          "items": 43,
+          "bytes": 223544
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND2",
+          "kind": "array",
+          "items": 6,
+          "bytes": 27758
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND3",
+          "kind": "array",
+          "items": 3,
+          "bytes": 12773
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND4",
+          "kind": "array",
+          "items": 8,
+          "bytes": 33202
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND5",
+          "kind": "array",
+          "items": 10,
+          "bytes": 43582
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND6",
+          "kind": "array",
+          "items": 10,
+          "bytes": 38694
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND7",
+          "kind": "array",
+          "items": 10,
+          "bytes": 40807
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND8",
+          "kind": "array",
+          "items": 10,
+          "bytes": 38267
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND9",
+          "kind": "array",
+          "items": 10,
+          "bytes": 40879
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND_A",
+          "kind": "array",
+          "items": 10,
+          "bytes": 39675
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND_B",
+          "kind": "array",
+          "items": 10,
+          "bytes": 37241
+        },
+        {
+          "name": "IELTS_VOCAB_EXPAND_D14",
+          "kind": "array",
+          "items": 20,
+          "bytes": 88958
+        },
+        {
+          "name": "IELTS_VOCAB_V280",
+          "kind": "array",
+          "items": 1,
+          "bytes": 11185
+        }
+      ],
+      "bytes": 1493591,
+      "note": "",
+      "compactMB": 1.49,
+      "prettyEstMB": 1.87,
+      "under2MB": true,
+      "prettyWarning": false
+    },
+    {
+      "file": "globals/globals-sach86.json",
+      "group": "SACH86",
+      "globals": [
+        {
+          "name": "SACH86_B1",
+          "kind": "array",
+          "items": 60,
+          "bytes": 333158
+        },
+        {
+          "name": "SACH86_B2",
+          "kind": "array",
+          "items": 24,
+          "bytes": 114587
+        }
+      ],
+      "bytes": 507126,
+      "note": "",
+      "compactMB": 0.51,
+      "prettyEstMB": 0.63,
+      "under2MB": true,
+      "prettyWarning": false
+    },
+    {
+      "file": "globals/globals-rb.json",
+      "group": "RB",
+      "globals": [
+        {
+          "name": "RB_AI",
+          "kind": "object",
+          "items": 2,
+          "bytes": 321
+        },
+        {
+          "name": "RB_BAND_TABLE",
+          "kind": "object",
+          "items": 3,
+          "bytes": 413
+        },
+        {
+          "name": "RB_CH1_GUIDEBOOK",
+          "kind": "object",
+          "items": 4,
+          "bytes": 703
+        },
+        {
+          "name": "RB_CH1_LISTEN",
+          "kind": "object",
+          "items": 6,
+          "bytes": 1464
+        },
+        {
+          "name": "RB_CH1_READ",
+          "kind": "object",
+          "items": 6,
+          "bytes": 1137
+        },
+        {
+          "name": "RB_CH1_STEPS",
+          "kind": "array",
+          "items": 7,
+          "bytes": 896
+        },
+        {
+          "name": "RB_CHAPTER_MAP",
+          "kind": "array",
+          "items": 14,
+          "bytes": 5672
+        },
+        {
+          "name": "RB_CH_CLUSTERS",
+          "kind": "object",
+          "items": 0,
+          "bytes": 2
+        },
+        {
+          "name": "RB_CH_CLUSTER_RANGES",
+          "kind": "object",
+          "items": 0,
+          "bytes": 2
+        },
+        {
+          "name": "RB_CH_MID_INDEX",
+          "kind": "object",
+          "items": 0,
+          "bytes": 2
+        },
+        {
+          "name": "RB_CH_STEP_TYPES",
+          "kind": "array",
+          "items": 12,
+          "bytes": 119
+        },
+        {
+          "name": "RB_DRILL_KIND_GUIDE",
+          "kind": "object",
+          "items": 3,
+          "bytes": 938
+        },
+        {
+          "name": "RB_EXTRA_STEPS",
+          "kind": "array",
+          "items": 1,
+          "bytes": 145
+        },
+        {
+          "name": "RB_GD23_LISTEN_STEPS",
+          "kind": "array",
+          "items": 5,
+          "bytes": 410
+        },
+        {
+          "name": "RB_GD23_SPEECH_AREAS",
+          "kind": "array",
+          "items": 5,
+          "bytes": 54
+        },
+        {
+          "name": "RB_GLOSSARY",
+          "kind": "array",
+          "items": 8,
+          "bytes": 1175
+        },
+        {
+          "name": "RB_GRAMMAR_MISTAKES",
+          "kind": "array",
+          "items": 64,
+          "bytes": 6498
+        },
+        {
+          "name": "RB_INTERVALS",
+          "kind": "array",
+          "items": 5,
+          "bytes": 13
+        },
+        {
+          "name": "RB_LISTEN_LABELS",
+          "kind": "object",
+          "items": 3,
+          "bytes": 83
+        },
+        {
+          "name": "RB_LISTEN_SHORT_GUIDE",
+          "kind": "object",
+          "items": 3,
+          "bytes": 355
+        },
+        {
+          "name": "RB_LISTEN_TYPE_GUIDE",
+          "kind": "object",
+          "items": 5,
+          "bytes": 1641
+        },
+        {
+          "name": "RB_MIRROR_TARGETS",
+          "kind": "object",
+          "items": 44,
+          "bytes": 4470
+        },
+        {
+          "name": "RB_NEW_GRAMMAR",
+          "kind": "array",
+          "items": 3,
+          "bytes": 4992
+        },
+        {
+          "name": "RB_NEW_GRAMMAR_MISTAKES",
+          "kind": "array",
+          "items": 3,
+          "bytes": 266
+        },
+        {
+          "name": "RB_PH1",
+          "kind": "array",
+          "items": 23,
+          "bytes": 10407
+        },
+        {
+          "name": "RB_PH2",
+          "kind": "array",
+          "items": 21,
+          "bytes": 9718
+        },
+        {
+          "name": "RB_PH_ALL_EXAMPLES",
+          "kind": "object",
+          "items": 44,
+          "bytes": 482
+        },
+        {
+          "name": "RB_PH_DIFF_NOTES",
+          "kind": "object",
+          "items": 3,
+          "bytes": 954
+        },
+        {
+          "name": "RB_PH_GLIDE",
+          "kind": "object",
+          "items": 8,
+          "bytes": 73
+        },
+        {
+          "name": "RB_PH_JAW",
+          "kind": "object",
+          "items": 44,
+          "bytes": 334
+        },
+        {
+          "name": "RB_PH_PAIRS",
+          "kind": "object",
+          "items": 44,
+          "bytes": 2538
+        },
+        {
+          "name": "RB_PH_PAIR_REASONS",
+          "kind": "object",
+          "items": 44,
+          "bytes": 8180
+        },
+        {
+          "name": "RB_PH_PHRASES",
+          "kind": "object",
+          "items": 44,
+          "bytes": 1899
+        },
+        {
+          "name": "RB_PH_TYPE_GROUPS",
+          "kind": "array",
+          "items": 3,
+          "bytes": 466
+        },
+        {
+          "name": "RB_PH_WAVES",
+          "kind": "object",
+          "items": 3,
+          "bytes": 210
+        },
+        {
+          "name": "RB_PRON_TOPICS",
+          "kind": "array",
+          "items": 13,
+          "bytes": 17457
+        },
+        {
+          "name": "RB_PRON_TOPICS_BY_BAND",
+          "kind": "object",
+          "items": 13,
+          "bytes": 17601
+        },
+        {
+          "name": "RB_QUICKCHECK_QS",
+          "kind": "array",
+          "items": 4,
+          "bytes": 688
+        },
+        {
+          "name": "RB_READ_FORM_GUIDE",
+          "kind": "object",
+          "items": 11,
+          "bytes": 4855,
+          "note": "Tho co 11 khoa; runtime co 12 do #22 them INF (xem mutations.json M22/#22)."
+        },
+        {
+          "name": "RB_SKILL_RANK_L0910",
+          "kind": "object",
+          "items": 11,
+          "bytes": 138
+        },
+        {
+          "name": "RB_SPEAK_CRITERIA",
+          "kind": "array",
+          "items": 4,
+          "bytes": 1239
+        },
+        {
+          "name": "RB_SPEAK_FAMILIAR",
+          "kind": "object",
+          "items": 7,
+          "bytes": 50
+        },
+        {
+          "name": "RB_SPEAK_P1_LOW_BANDS",
+          "kind": "array",
+          "items": 3,
+          "bytes": 32
+        },
+        {
+          "name": "RB_SPEAK_PART_FRAME",
+          "kind": "object",
+          "items": 3,
+          "bytes": 763
+        },
+        {
+          "name": "RB_SPEAK_PART_FRAME_P1_LOW",
+          "kind": "object",
+          "items": 2,
+          "bytes": 207
+        },
+        {
+          "name": "RB_STAGE_INFO",
+          "kind": "object",
+          "items": 14,
+          "bytes": 10901
+        },
+        {
+          "name": "RB_STEP_KEY_STOP",
+          "kind": "object",
+          "items": 29,
+          "bytes": 252
+        },
+        {
+          "name": "RB_WRITE_CRITERIA",
+          "kind": "array",
+          "items": 4,
+          "bytes": 1208
+        },
+        {
+          "name": "RB_WRITE_STRUCT",
+          "kind": "object",
+          "items": 11,
+          "bytes": 1668
+        },
+        {
+          "name": "RB_XP_LEVELS",
+          "kind": "array",
+          "items": 10,
+          "bytes": 41
+        },
+        {
+          "name": "RB_XP_RULES",
+          "kind": "array",
+          "items": 10,
+          "bytes": 382
+        }
+      ],
+      "bytes": 148810,
+      "note": "",
+      "compactMB": 0.15,
+      "prettyEstMB": 0.19,
+      "under2MB": true,
+      "prettyWarning": false
+    },
+    {
+      "file": "globals/globals-video.json",
+      "group": "VIDEO",
+      "globals": [
+        {
+          "name": "GRAMMAR_VIDEOS",
+          "kind": "object",
+          "items": 185,
+          "bytes": 53069
+        },
+        {
+          "name": "VIDEO_LINES",
+          "kind": "object",
+          "items": 12,
+          "bytes": 13854
+        },
+        {
+          "name": "VIDEO_NEW",
+          "kind": "array",
+          "items": 92,
+          "bytes": 33849
+        },
+        {
+          "name": "VIDEO_SAMPLE",
+          "kind": "object",
+          "items": 3,
+          "bytes": 579
+        }
+      ],
+      "bytes": 120456,
+      "note": "",
+      "compactMB": 0.12,
+      "prettyEstMB": 0.15,
+      "under2MB": true,
+      "prettyWarning": false
+    },
+    {
+      "file": "globals/globals-write-videos.json",
+      "group": "WRITE_VIDEOS",
+      "globals": [
+        {
+          "name": "TP_WRITE_VIDEOS",
+          "kind": "object",
+          "items": 45,
+          "bytes": 1654
+        },
+        {
+          "name": "ZH_WRITE_VIDEOS",
+          "kind": "object",
+          "items": 2109,
+          "bytes": 37963
+        }
+      ],
+      "bytes": 44078,
+      "note": "",
+      "compactMB": 0.04,
+      "prettyEstMB": 0.06,
+      "under2MB": true,
+      "prettyWarning": false
+    }
+  ],
+  "mutationFiles": [
+    {
+      "file": "mutations/repvocab.json",
+      "kind": "repVocab",
+      "count": 79,
+      "bytes": 32902,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-F 18/12/2026: 79 lenh repVocab (#26: 20 + #27: 59) + 20 the cu pushOld sang set 14/31/39/48/49/56/79/85/114/115/120; tach tu literal trong content-new.js goc (xem mutations.json M20/#26, M21/#27). 3 muc nw co them use/err (vd (101,0)/(101,2) goi 2 lan)."
+    },
+    {
+      "file": "mutations/rep20.json",
+      "kind": "rep20",
+      "count": 277,
+      "bytes": 83364,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-F 18/12/2026: bang REP #20 — 277 the; 276 ap dung, 1 no-op co guard ([111,19] 'banquet': set 111 tho chi co 19 the nen guard that bai)."
+    },
+    {
+      "file": "mutations/patch.json",
+      "kind": "patch",
+      "count": 2382,
+      "bytes": 762853,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-F 18/12/2026: bang patch use/err/col — 2.382 muc, 19 block (#39-#55, #69, #71); target xoay vong vocab/zhVocab/TC_VOCAB/TP_VOCAB; ADD 5071 / NOOP 4 / OVERWRITE 0 (do lai theo W-C)."
+    },
+    {
+      "file": "mutations/greet-cards.json",
+      "kind": "greetCards",
+      "count": 20,
+      "bytes": 4924,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-F 18/12/2026: 20 the chao hoi thay set 24 + SUPP_FIX 7 khoa ap len the cu (thanh set 422); trich nguyen van khoi #1 content-new.js goc, doi chieu tables.json khop 100%."
+    },
+    {
+      "file": "mutations/tc-mock-l-pre.json",
+      "kind": "tcMockLPre",
+      "count": 10,
+      "bytes": 4510,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-F 18/12/2026: TC_MOCK_L goc pre-byPart — 10 cau; 100 cau post-byPart la DU LIEU SUY RA do build sinh (gop EXPAND + byPart roi moi xoay), KHONG luu trong globals-tc-a.json — ban sao 100 cau cu da xoa 18/12/2026 (fix dual-source, phuong an 3; xem build2/reference-tc-mock-l-removed.json)."
+    },
+    {
+      "file": "mutations/maps-21.json",
+      "kind": "maps21",
+      "count": 171,
+      "bytes": 10986,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-H 18/12/2026 (v2.1): map #21 — LETTER_WT (4) + LETTER_TY (8) nhan/track bai Viet, GRAM_REVIEW (43) ten tram ngu phap lap, VOCAB_TOPIC (85) ten bo tu theo chu de con, TYPING_CHBAND (13) + band viet/drills/vocab (2+2+2+6+6); tong 171 muc; tach tu literal trong content-new.js goc (xem build2/extract-mutations-v21.js)."
+    },
+    {
+      "file": "mutations/maps-22.json",
+      "kind": "maps22",
+      "count": 62,
+      "bytes": 21374,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-H 18/12/2026 (v2.1): map #22 — RB_CAN_ROADMAP (13 band), RB_PRON_FIX (11 band), TYPING_CHBAND_ROADMAP (30 muc 'none'), RB_READ_FORM_GUIDE.INF (1), grammarLevel (2), vocabBand65 (3), writingBand55 (2); tong 62 muc; tach tu literal trong content-new.js goc."
+    },
+    {
+      "file": "mutations/zh-grammar-s4.json",
+      "kind": "zhGrammarS4",
+      "count": 5,
+      "bytes": 29110,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-H 18/12/2026 (v2.1): NEW s4 (#24) — 5 bai ngu phap ZH s4-suiran/budan/ruguo/ba/bei (hook/rule/tip/speak/examples/quiz 6/6/6/7/6 cau); tach tu literal trong content-new.js goc."
+    },
+    {
+      "file": "mutations/rep-read.json",
+      "kind": "repRead",
+      "count": 34,
+      "bytes": 14316,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-H 18/12/2026 (v2.1): repRead (#25) — 34 cau TFNG thay the cau hoi cu trong CONTENT.reading (theo pass + cau hoi goc); tach tu literal trong content-new.js goc. Luu y: slice goc ghi chu '37 cau' la sai — dem truc tiep chi co 34 call."
+    },
+    {
+      "file": "mutations/listening-plus-section.json",
+      "kind": "lpSection",
+      "count": 9,
+      "bytes": 1120,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-H 18/12/2026 (v2.1): FIX #32 — 9 cap (band, topic) doi section thanh 'Section 3' khi section cu la Section 1/2; tach tu literal trong content-new.js goc."
+    },
+    {
+      "file": "mutations/story-vi-53.json",
+      "kind": "storyVi53",
+      "count": 96,
+      "bytes": 151383,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-H 18/12/2026 (v2.1): STORY_VI_53 (#37) — 96 ban dich tieng Viet gan vao CONTENT.reading[idx].translation; tach tu literal trong content-new.js goc."
+    },
+    {
+      "file": "mutations/story-vi-55.json",
+      "kind": "storyVi55",
+      "count": 23,
+      "bytes": 33402,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-H 18/12/2026 (v2.1): STORY_VI_55 (#38) — 23 ban dich tieng Viet (sua lai) ghi de 23 bai trung idx voi #37; chay SAU #37; tach tu literal trong content-new.js goc."
+    },
+    {
+      "file": "mutations/fix-ipa-58.json",
+      "kind": "fixIpa58",
+      "count": 13,
+      "bytes": 1738,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-H 18/12/2026 (v2.1): FIX IPA (#58) — 13 cap (w, ipa cu, ipa moi) sua IPA trong toan bo the vocab (guard w + ipa cu); tach tu literal trong content-new.js goc."
+    },
+    {
+      "file": "mutations/zh-role-topics.json",
+      "kind": "zhRoleTopics",
+      "count": 39,
+      "bytes": 2907,
+      "schema": "schemas/mutation-table.json",
+      "note": "W-H 18/12/2026 (v2.1): map topic #67 — 39 cap (id, topic) gan topic cho ZH_ROLE; tach tu literal trong content-new.js goc."
+    }
+  ],
+  "excludedFromJson": [
+    {
+      "name": "u7nVI_DIACR",
+      "kind": "RegExp",
+      "reason": "Hang regex dung lam cong cu (why-U7), khong phai du lieu noi dung; o lai trong code build."
+    },
+    {
+      "name": "u7nSTALE_TAIL",
+      "kind": "RegExp",
+      "reason": "Hang regex dung lam cong cu (why-U7), khong phai du lieu noi dung; o lai trong code build."
+    },
+    {
+      "name": "__TC_OPT4_LIST",
+      "kind": "derived",
+      "reason": "Duoc sinh luc nap boi TC_OPT4 (mutations.json M18); build tai tao, khong luu truoc."
+    },
+    {
+      "name": "__TC_OPT4_STATS",
+      "kind": "derived",
+      "reason": "Duoc sinh luc nap boi TC_OPT4 (mutations.json M18); build tai tao, khong luu truoc."
+    },
+    {
+      "name": "RB_CLASSROOM_SUPP_OLD_CARDS",
+      "kind": "derived",
+      "reason": "W-C DA XAC MINH la dan xuat: block #1 dat oldCards = CONTENT.vocab[24].cards.slice() + SUPP_FIX (7 tu, 12 field), roi #70 day thanh set 422; khong phai du lieu goc doc lap. Build tai tao tu set 24 + SUPP_FIX (xem mutations.json M01)."
+    },
+    {
+      "name": "RB_CLASSROOM_SUPP_SETIDX",
+      "kind": "derived",
+      "reason": "W-C DA XAC MINH la dan xuat: #70 dat suppIdx = CONTENT.vocab.length truoc push = 422; build tai tao (v5 tai tao dung gia tri nay, suppSetIdx=true). Khong luu truoc."
+    },
+    {
+      "name": "RB_CH_STEPS_CACHE",
+      "kind": "derived",
+      "reason": "W-C DA XAC MINH: var tai L723, gia tri null luc nap; cache luoi duoc rbBuildChSteps (L1260) nap khi can. Khong phai du lieu goc; build tai tao."
+    }
+  ],
+  "provenance": {
+    "rule": "Moi ban ghi CONTENT chi luu 1 lan, trong file CONTENT cua bo do, theo thu tu day (push order) = thu tu runtime. File global chi chua global KHONG hop nhat vao CONTENT, hoac chua PROJECTION doi voi global hop nhat toan bo.",
+    "projectedGlobals": [
+      {
+        "global": "IELTS_VOCAB_EXPAND_C2",
+        "projectedFrom": "CONTENT.vocab",
+        "indexRange": [
+          329,
+          420
+        ],
+        "status": "W-C da do: 92/92 set C2 khop vocab[329..420] lien tuc (canonical deep-equal tren topic+cards); xem provenance trong muc globals-ielts-vocab-c2.json."
+      }
+    ],
+    "segmentsTBD": "W-C phai lap bang provenance cho moi bo CONTENT: tung doan chi so [firstIdx,lastIdx] lay tu dau (content.js / ten global / so khoi IIFE literal / gap array). Bang nay la can cu de build sinh lai content-new.js (var nao, thu tu nao) va de kiem tra khong sot/khong trung ban ghi."
+  },
+  "totals": {
+    "contentFiles": 19,
+    "contentRecords": 2325,
+    "contentCompactMB": 9.64,
+    "globalFiles": 18,
+    "globalGlobals": 367,
+    "globalCompactMB": 18.52,
+    "mutationFiles": 14,
+    "mutationEntries": 3220,
+    "note": "W-C: tat ca byte trong layout nay la byte that UTF-8 tren dia (do tu file data/). W-B dung .length (don vi UTF-16) nen so cu nho hon that. Tong byte that: content 11096389, globals 18560726, tong cong 29657115. 4 file vuot 2.000.000 byte that: content/vocab-b.json, content/zh-vocab-hsk56.json, globals/globals-tp-a.json, globals/globals-zh-a.json (xem byteWarning tung file) — giu nguyen bo file theo layout, coordinator/W-D quyet dinh tach hay chap nhan. W-D 18/12/2026: 4 file vuot 2.000.000 byte that da tach thanh 8 file (vocab-b -> b1/b2, zh-vocab-hsk56 -> a/b, globals-zh-a -> a1/a2, globals-tp-a -> a1/a2); tat ca file moi < 2.000.000 byte that; tong byte that moi: content + globals = 29.657.705 (tang 590 byte do them 4 phong bi). W-F 18/12/2026: them 5 file bang bien doi (data/mutations/, 2.768 muc), tong byte that 888.553. Fix dual-source 18/12/2026: xoa TC_MOCK_L (100 cau post-byPart) khoi globals-tc-a.json — 100 cau nay la du lieu suy ra do build sinh tu tc-mock-l-pre.json (phuong an 3); globals con 367. W-H 18/12/2026 (v2.1): them 9 file bang bien doi (452 muc), tong 14 file mutation, 3.220 muc."
+  }
+}

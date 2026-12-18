@@ -1,0 +1,101 @@
+# xem-truoc.yml — build ban nhap cua PR roi day len repo xem truoc rieng.
+#
+# GitHub Pages khong co preview theo PR (thiet ke §1.13) nen dung repo rieng
+# emu2812/hoctieng-preview (Linh tao sau). Moi lan PR cap nhat: build output
+# cua PR + toan bo cay site o HEAD cua PR duoc day (force-push) len nhanh
+# main cua repo preview — day la GHI DE TOAN BO repo preview theo tung PR,
+# co chu dich (preview la guong soi, khong phai lich su).
+#
+# GHI BANG GITHUB APP TOKEN (secrets GH_APP_ID / GH_APP_PRIVATE_KEY /
+# GH_APP_INSTALLATION_ID) — KHONG dung GITHUB_TOKEN de ghi (ghi bang
+# GITHUB_TOKEN khong kich hoat workflow moi; va token mac dinh khong co
+# quyen tren repo preview). App phai duoc cai dat tren CA 2 repo
+# (hoctieng + hoctieng-preview) voi quyen Contents: write.
+# Neu App / repo preview chua co, job FAIL SOM voi thong bao ro (khong gia vo chay).
+name: Xem truoc (day len repo preview)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "data/**"
+      - "schema/**"
+      - "build/**"
+      - ".github/**"
+      - "admin.html"
+      - "index.html"
+      - "sw.js"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: xem-truoc-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  xem-truoc:
+    name: "Xem trước — đẩy lên hoctieng-preview"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kiem App secrets co san khong
+        run: |
+          missing=""
+          [ -z "${{ secrets.GH_APP_ID }}" ] && missing="$missing GH_APP_ID"
+          [ -z "${{ secrets.GH_APP_PRIVATE_KEY }}" ] && missing="$missing GH_APP_PRIVATE_KEY"
+          [ -z "${{ secrets.GH_APP_INSTALLATION_ID }}" ] && missing="$missing GH_APP_INSTALLATION_ID"
+          if [ -n "$missing" ]; then
+            echo "::error::Thieu secrets GitHub App:$missing — Linh can tao GitHub App + cai dat tren repo hoctieng va hoctieng-preview, roi luu 3 secrets nay (xem BRANCH_PROTECTION_SPEC.md muc 5). Xem truoc tam dung o day."
+            exit 1
+          fi
+      - name: Lay GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: emu2812
+          repositories: |
+            hoctieng
+            hoctieng-preview
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          token: ${{ steps.app-token.outputs.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build JSON -> content.js + content-new.js
+        run: bash .github/scripts/ci/run-build.sh "$GITHUB_WORKSPACE"
+      - name: Dua output build vao goc site
+        run: |
+          cp build/out/content.js ./content.js
+          cp build/out/content-new.js ./content-new.js
+          node --check content.js && node --check content-new.js
+      - name: Day toan bo site len repo preview (force-push, co chu dich)
+        env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          git config user.name "hoctieng-admin-bot"
+          git config user.email "admin-bot@users.noreply.github.com"
+          rm -rf /tmp/preview-repo
+          git clone --depth 1 "https://x-access-token:${APP_TOKEN}@github.com/emu2812/hoctieng-preview.git" /tmp/preview-repo
+          # Dong bo cay site (tru .git); file nao o preview ma khong con o PR thi xoa.
+          rsync -a --delete --exclude=.git --exclude=.github ./ /tmp/preview-repo/
+          cd /tmp/preview-repo
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Preview khong doi so voi lan truoc — khong commit moi."
+          else
+            git commit -m "preview PR #${{ github.event.pull_request.number }} @ ${{ github.event.pull_request.head.sha }} (tu dong, ghi de guong soi)"
+            git push --force origin main
+          fi
+      - name: Binh luan link xem truoc len PR
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          BODY="Xem trước bản nháp PR #$PR: https://emu2812.github.io/hoctieng-preview/ (build từ commit ${{ github.event.pull_request.head.sha }}; cập nhật tự động mỗi lần PR đổi)."
+          gh pr comment "$PR" --repo emu2812/hoctieng --body "$BODY" || \
+            echo "::warning::Khong binh luan duoc len PR (App can quyen Pull requests: write) — link xem truoc van dung: https://emu2812.github.io/hoctieng-preview/"

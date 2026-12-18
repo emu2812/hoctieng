@@ -1,0 +1,113 @@
+# dang.yml — chay khi merge vao main: bump cache + kiem MD5 live.
+#
+# Luong 2 pha trong 1 workflow (tranh vong lap vo han):
+#   Pha 1 (job bump-cache): neu HEAD khong phai commit bump-cache thi bump
+#   sw.js ielts-cache-vNNN -> v(NNN+1), commit + push BANG GITHUB APP TOKEN
+#   (ghi bang GITHUB_TOKEN se khong kich hoat workflow moi — bay §1.11).
+#   Commit bump co message "[cache-bump]" de pha sau nhan ra.
+#   Pha 2 (job kiem-md5-live): CHI chay khi HEAD DA LA commit bump-cache
+#   (tuc la day la lan chay thu 2, kich hoat boi push cua commit bump) —
+#   cho Pages deploy xong roi kiem MD5 live (index/content/content-new/sw +
+#   4 file pron vocab) khop repo HEAD. Neu pha 1 vua bump thi pha 2 bo qua
+#   (deploy cua commit bump chua xay ra; lan chay moi se kiem).
+#
+# Luu y: dang.yml KHONG merge PR (Edge Function admin-ghi cua W1 lam viec do
+# bang App token). Workflow nay chi xu ly viec sau merge.
+name: Dang (bump cache + kiem MD5 live)
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dang-main
+  cancel-in-progress: false
+
+jobs:
+  bump-cache:
+    name: "Đăng — Bump cache"
+    runs-on: ubuntu-latest
+    outputs:
+      bumped: ${{ steps.bump.outputs.bumped }}
+      old: ${{ steps.bump.outputs.old }}
+      new: ${{ steps.bump.outputs.new }}
+    steps:
+      - name: Kiem App secrets co san khong
+        id: secrets-check
+        run: |
+          if [ -z "${{ secrets.GH_APP_ID }}" ] || [ -z "${{ secrets.GH_APP_PRIVATE_KEY }}" ] || [ -z "${{ secrets.GH_APP_INSTALLATION_ID }}" ]; then
+            echo "::error::Thieu secrets GitHub App (GH_APP_ID / GH_APP_PRIVATE_KEY / GH_APP_INSTALLATION_ID) — Linh can tao GitHub App truoc (xem BRANCH_PROTECTION_SPEC.md muc 5)."
+            exit 1
+          fi
+      - name: Lay GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.GH_APP_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: emu2812
+          repositories: hoctieng
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          fetch-depth: 0
+      - name: Bump cache neu HEAD khong phai commit bump
+        id: bump
+        env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          if git log -1 --pretty=%B | grep -q "\[cache-bump\]"; then
+            echo "HEAD da la commit bump-cache — bo qua pha bump."
+            echo "bumped=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          OLD=$(grep -o 'ielts-cache-v[0-9]*' sw.js | head -1)
+          python3 .github/scripts/ci/bump-cache.py sw.js
+          NEW=$(grep -o 'ielts-cache-v[0-9]*' sw.js | head -1)
+          echo "bumped=true" >> "$GITHUB_OUTPUT"
+          echo "old=$OLD" >> "$GITHUB_OUTPUT"
+          echo "new=$NEW" >> "$GITHUB_OUTPUT"
+          git config user.name "hoctieng-admin-bot"
+          git config user.email "admin-bot@users.noreply.github.com"
+          git add sw.js
+          git commit -m "[cache-bump] $OLD -> $NEW (tu dong sau merge vao main)"
+          git push origin main
+          echo "Da day commit bump-cache $OLD -> $NEW (se kich hoat lai workflow nay de kiem MD5 live)."
+
+  kiem-md5-live:
+    name: "Đăng — Kiểm MD5 live"
+    needs: bump-cache
+    if: needs.bump-cache.outputs.bumped == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Kiem trang chu tai duoc (200)
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://emu2812.github.io/hoctieng/)
+          echo "trang chu live: HTTP $code"
+          [ "$code" = "200" ] || { echo "::error::Trang chu live khong tra 200 (duoc $code)"; exit 1; }
+      - name: Kiem MD5 live khop repo HEAD (cho Pages deploy toi da 15 phut)
+        run: |
+          python3 .github/scripts/ci/check-live-md5.py \
+            --base-url https://emu2812.github.io/hoctieng/ \
+            --files index.html content.js content-new.js sw.js \
+              pronunciada-vocab-en.js pronunciada-vocab-tc.js \
+              pronunciada-vocab-zh.js pronunciada-vocab-tp.js \
+            --repo . --wait-phut 15
+      - name: Bao ket qua
+        if: always()
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            echo "ĐÃ ĐĂNG: cache hien tai $(grep -o 'ielts-cache-v[0-9]*' sw.js | head -1), MD5 live khop repo HEAD."
+          else
+            echo "::error::MD5 live KHONG khop sau 15 phut — xem log tren; neu Pages chua deploy xong thi chay lai workflow bang tay, neu lech that thi dung Revert PR vua merge (xem BRANCH_PROTECTION_SPEC.md)."
+          fi

@@ -1,0 +1,47 @@
+// m25.js — code goc trich NGUYEN VAN tu content-new.js (cay nhap).
+// Nguon: L112321-112363. Muc dich: #25 repRead: thay 37 cau TFNG trong CONTENT.reading (thay OBJECT cau hoi, khong sua tai cho).
+// KHONG sua tay file nay: sua bang cach trich lai tu file goc (build2/extract-replay-code.js).
+// Logic bien doi giu lai trong script build (co version Git); file sinh ra (build2/out/) khong chua code nay.
+(function () {
+  function repRead(passIdx, oldQ, tfng) {
+    var p = CONTENT.reading && CONTENT.reading[passIdx];
+    if (!p || !p.questions) return;
+    for (var j = 0; j < p.questions.length; j++) {
+      if (p.questions[j].q === oldQ) { p.questions[j] = tfng; return; }
+    }
+  }
+  repRead(24, "How many people are there in Lan's family?", {"type":"TFNG","q":"There are five people in Lan's family.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “There are four people in my family.” — gia đình Lan có 4 người, không phải 5."});
+  repRead(24, "What do Lan and her family do in the evening?", {"type":"TFNG","q":"Lan's family has a dog.","options":["True","False","Not Given"],"a":2,"why":"Bài chỉ nói gia đình có 4 người: cha, mẹ, Lan và Minh — không nhắc tới chó."});
+  repRead(39, "How many students are there in Nam's school?", {"type":"TFNG","q":"There are 30 students in Nam's school.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “There are 200 students” — 30 là số bàn trong lớp học của Nam, không phải số học sinh toàn trường."});
+  repRead(39, "Why does Nam like maths?", {"type":"TFNG","q":"Nam likes maths because his teacher is kind.","options":["True","False","Not Given"],"a":2,"why":"Bài nói “because I love numbers” — không nhắc tới thầy cô có tốt bụng hay không."});
+  repRead(25, "What time does Nam get up?", {"type":"TFNG","q":"Nam gets up at seven o'clock every day.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “I get up at six o'clock every day.” — Nam dậy lúc 6 giờ, 7 giờ là giờ đi học."});
+  repRead(25, "What does Nam do in the evening?", {"type":"TFNG","q":"Nam does his homework in the evening.","options":["True","False","Not Given"],"a":0,"why":"Trong bài: “In the evening, I do my homework.” — buổi tối Nam làm bài tập."});
+  repRead(40, "What can Milo do?", {"type":"TFNG","q":"Milo can sing songs.","options":["True","False","Not Given"],"a":2,"why":"Bài chỉ nói Milo chạy nhanh, bắt bóng và bơi — không nhắc tới việc hát. (Người hát không hay là Lucy.)"});
+  repRead(40, "What can Lucy NOT do well?", {"type":"TFNG","q":"Lucy can sing very well.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “she cannot sing very well” — Lucy hát không hay."});
+  repRead(63, "What is the main idea of the whole text?", {"type":"TFNG","q":"Skimming means reading every word carefully.","options":["True","False","Not Given"],"a":1,"why":"Đoạn 1: “When you skim, you do not read every word.” — đọc lướt là đọc nhanh lấy ý chính, không phải đọc kỹ từng chữ."});
+  repRead(63, "What is the main idea of paragraph 4?", {"type":"TFNG","q":"Skimming saves time when you only need the main idea.","options":["True","False","Not Given"],"a":0,"why":"Đoạn 4: “skimming saves time and helps you understand a text quickly” khi chỉ cần ý chính."});
+  repRead(26, "What do we buy at the market?", {"type":"TFNG","q":"They buy meat and fish at the market.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “We buy vegetables and fruit.” — họ mua rau và trái cây, không mua thịt cá."});
+  repRead(26, "How much do the tomatoes cost?", {"type":"TFNG","q":"The tomatoes cost fifteen thousand dong.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: cà chua 10 nghìn, chuối mới 15 nghìn."});
+  repRead(41, "What was the weather like yesterday morning?", {"type":"TFNG","q":"Yesterday morning was sunny and hot.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “the sky was dark and the wind was strong” — trời tối và gió mạnh, không nắng nóng."});
+  repRead(41, "What was the little boy doing?", {"type":"TFNG","q":"The little boy was running to school.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “A little boy was jumping in the water and laughing.” — cậu bé đang nhảy trong nước, không phải chạy tới trường."});
+  repRead(65, "How much is a ticket for an adult?", {"type":"TFNG","q":"A ticket for an adult costs 10,000 dong.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: vé người lớn 20.000 đồng; 10.000 đồng là giá nước ép của sạp Mr Tuan."});
+  repRead(65, "Who sings at the music show at the end of the festival?", {"type":"TFNG","q":"Mai Anh sings at the music show at the end of the festival.","options":["True","False","Not Given"],"a":0,"why":"Trong bài: “The singer is Mai Anh” trong chương trình ca nhạc cuối lễ hội."});
+  repRead(42, "How long was the journey?", {"type":"TFNG","q":"The journey to the farm took three hours.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “The journey took two hours.”"});
+  repRead(42, "What did the students give to the goats?", {"type":"TFNG","q":"The students gave bread to the goats.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “gave grass to the goats” — cho dê ăn cỏ, không phải bánh mì."});
+  repRead(42, "How were the strawberries on the farm?", {"type":"TFNG","q":"The strawberries on the farm were redder and sweeter than the ones in the shops.","options":["True","False","Not Given"],"a":0,"why":"Trong bài: “redder and sweeter than the ones in the shops”."});
+  repRead(42, "When did they arrive home?", {"type":"TFNG","q":"The class arrived home at 9 o'clock in the evening.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “We arrived home at 6 o'clock in the evening.”"});
+  repRead(43, "Who is going to teach Tom?", {"type":"TFNG","q":"Tom's teacher is going to teach him to swim.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “My cousin is a good swimmer, and he is going to teach me” — người dạy là anh họ, không phải thầy giáo."});
+  repRead(43, "What are Tom and his grandfather going to plant?", {"type":"TFNG","q":"Tom and his grandfather are going to plant flowers and beans.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “plant tomatoes and beans” — trồng cà chua và đậu, không phải hoa."});
+  repRead(43, "What is Tom going to do in the evenings?", {"type":"TFNG","q":"Tom is going to read two English books in the evenings.","options":["True","False","Not Given"],"a":0,"why":"Trong bài: “In the evenings, Tom is going to read two English books and write about them”."});
+  repRead(43, "How long is the family going to stay near the beach?", {"type":"TFNG","q":"The family is going to stay near the beach for one week.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “stay in a small hotel near the beach for three days” — ở 3 ngày, không phải 1 tuần."});
+  repRead(27, "When will the picnic take place?", {"type":"TFNG","q":"The picnic will take place on Sunday morning.","options":["True","False","Not Given"],"a":1,"why":"Thư mời: picnic “this Saturday afternoon” — chiều thứ Bảy, không phải sáng Chủ nhật."});
+  repRead(28, "Why is Thanh Ha writing this email?", {"type":"TFNG","q":"Thanh Ha is writing to complain about a course.","options":["True","False","Not Given"],"a":1,"why":"Thư mở đầu: “I am writing to ask for information about your English course” — hỏi thông tin, không phải phàn nàn."});
+  repRead(94, "How much is the rent a month?", {"type":"TFNG","q":"The rent is one million dong a month.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “The rent is two million dong a month.”"});
+  repRead(95, "Why did some plants grow slowly at first?", {"type":"TFNG","q":"Some plants grew slowly at first because nobody watered them.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: cây chậm lớn “because the soil was dry” — nhóm tưới nước mỗi sáng, đất khô mới là lý do."});
+  repRead(96, "Which bus route did they take?", {"type":"TFNG","q":"They took bus route 12 across the city.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “We boarded route 32 at seven in the morning.”"});
+  repRead(29, "When does the library open on Saturdays?", {"type":"TFNG","q":"The library opens all day on Saturdays.","options":["True","False","Not Given"],"a":1,"why":"Thông báo: thứ Bảy thư viện chỉ mở buổi sáng “from 8 a.m. to 11 a.m.”"});
+  repRead(44, "How many stalls are there in the market?", {"type":"TFNG","q":"There are exactly one hundred stalls in the market.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “More than eighty stalls” — hơn 80 sạp, không nói đúng 100."});
+  repRead(98, "What goes in the blue bin?", {"type":"TFNG","q":"Paper and cardboard go in the blue bin.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: thùng xanh dương đựng “plastic and cans”; giấy và bìa đựng thùng xanh lá."});
+  repRead(99, "What does the team do once a month?", {"type":"TFNG","q":"Once a month, the team buys new uniforms.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: mỗi tháng một lần đội “collect money for poor children in the ward” — đội không có đồng phục."});
+  repRead(100, "When does Minh work?", {"type":"TFNG","q":"Minh works every evening, from six to ten.","options":["True","False","Not Given"],"a":1,"why":"Trong bài: “I work three evenings a week, from five to nine.”"});
+})();
