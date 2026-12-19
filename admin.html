@@ -161,7 +161,7 @@ footer label{display:inline;font-weight:400}
 <!-- ============ ĐĂNG NHẬP ============ -->
 <section id="loginView" class="card">
   <h2 style="margin-top:0">Đăng nhập</h2>
-  <p class="hint">Chỉ tài khoản của Linh (quyền quản trị) mới vào được. Nhập email + mật khẩu, trang gửi link đăng nhập về Gmail — mở Gmail, bấm vào link là vào. Không cần app xác thực, không cần nhớ mã.</p>
+  <p class="hint">Chỉ tài khoản của Linh (quyền quản trị) mới vào được. Nhập email + mật khẩu rồi bấm "Đăng nhập" là vào thẳng — không cần mở Gmail, không cần bấm link. Giữ kỹ mật khẩu: quên mật khẩu thì đặt lại vẫn cần thư, mà đường thư đang hỏng (xem sổ tay §m).</p>
   <form id="loginForm">
     <div class="field"><label for="loginEmail">Email</label>
       <input type="email" id="loginEmail" autocomplete="username" required></div>
@@ -170,14 +170,6 @@ footer label{display:inline;font-weight:400}
     <button class="btn" id="loginBtn" type="submit">Đăng nhập</button>
   </form>
   <div id="loginMsg" class="msg err" role="alert"></div>
-
-  <div id="linkBox" class="hidden">
-    <h3>Đã gửi link về Gmail</h3>
-    <p class="hint">Link đăng nhập vừa gửi tới <b id="linkEmailEcho"></b>. Mở Gmail (cả mục Spam), bấm vào link "Đăng nhập trang Quản lý" là vào được — không cần gõ gì thêm. Link có hiệu lực 1 giờ, chỉ dùng được 1 lần. Thư có thể đến chậm vài phút.</p>
-    <p class="hint">Trang đang chờ — bấm link xong trang sẽ tự vào, không cần tải lại.</p>
-    <button class="btn secondary" id="linkResendBtn" type="button">Gửi lại link</button>
-    <div id="linkMsg" class="msg err" role="alert"></div>
-  </div>
 </section>
 
 <!-- ============ APP ============ -->
@@ -968,7 +960,7 @@ root.AdminCore = AdminCore;
 var C = window.AdminCore;
 var $ = function (id) { return document.getElementById(id); };
 var sb = null;          /* Supabase client */
-var sessionUser = null; /* user da dang nhap (mat khau + link Gmail) + role admin */
+var sessionUser = null; /* user da dang nhap (chi mat khau) + role admin */
 var mockMode = false;
 var cache = {};         /* file JSON da tai: duong dan -> noi dung */
 var dataBaseWorking = null;
@@ -998,27 +990,21 @@ function initSupabase() {
   } catch (e) { return null; }
 }
 
-/* ---------- Dang nhap: mat khau + link Gmail + quyen admin ----------
-   DOI 18/12/2026, Linh quyet: bo MFA TOTP (app xac thuc + ma bi mat
-   tren giay). Dang nhap 2 buoc:
-     1. Email + mat khau (signInWithPassword).
-     2. Trang gui LINK dang nhap ve Gmail (signInWithOtp); Linh mo Gmail,
-        bam vao link la vao — khong go ma so.
-   Vi SAO LINK CHU KHONG PHAI MA SO: goi Free cua Supabase KHOA sua mau
-   email (PATCH config/auth tra 400 entitlement_required) nen email mac
-   dinh chi co link, khong co ma so de go. Muon go ma so thi can nang cap
-   goi Pro (tra phi) hoac tu cai SMTP rieng — Linh quyet sau.
-   Thu co the den cham vai phut (may chu mail dung chung cua Supabase);
-   link co hieu luc 1 gio (mailer_otp_exp = 3600), chi dung duoc 1 lan.
-   Moi gio chi gui duoc toi da 2 thu cho 1 email (rate_limit_email_sent
-   = 2) nen trang ghi ro de Linh khong bam gui lai nhieu lan.
-   shouldCreateUser: false — email la thi bao loi, khong tu tao tai
-   khoan moi. HE QUA (Linh da chap nhan): ai vao duoc Gmail cua Linh
-   thi dang nhap + Dang duoc.
-   May chu (Edge Function) bat buoc buoc link: phien dang nhap phai co
-   amr chua 'otp' (hoac aal2) thi nut Dang moi chay — xem
-   sessionPassedEmailCheck o ca client va server. Phien chi co mat khau
-   (amr=[password]) bi tu choi dang.
+/* ---------- Dang nhap: CHI MAT KHAU + quyen admin ----------
+   DOI 19/12/2026, Linh quyet (ghi de quyet 18/12 mat khau + link
+   Gmail): chi dung mat khau, bo han buoc gui link ve Gmail. Ly do:
+   duong thu Supabase khong toi duoc Gmail cua Linh (5/5 lan gui
+   18/12 deu khong toi, ca hop Spam) nen buoc link khong dung duoc.
+   Dang nhap 1 buoc: Email + mat khau (signInWithPassword) la vao
+   thang — khong goi signInWithOtp, khong gui thu nao.
+   HE QUA (Linh da chap nhan de don gian): ai biet mat khau trang
+   Quan ly thi dang nhap + Dang duoc. Giu ky mat khau, khong chia se.
+   Quen mat khau thi dat lai van can thu — ma duong thu dang hong
+   (xem SO_TAY_QUAN_LY.md §m) nen Linh phai giu ky mat khau.
+   May chu (Edge Function) doi phien co mat khau: phien dang nhap
+   phai co amr chua 'password' (hoac aal2) thi nut Dang moi chay —
+   xem sessionPassedPasswordCheck o ca client va server. Phien chi
+   co 'otp' (link cu, truoc 19/12) bi tu choi dang.
    FIX6 loi 1: quyen admin that nam trong bang admin_users (W1), KHONG nam
    trong app_metadata/user_metadata.role — Linh khong co role do nen cach
    kiem cu khoa Linh o ngoai. Kiem bang PostgREST voi JWT cua chinh user:
@@ -1034,7 +1020,6 @@ async function isAdmin(user) {
     return !!(r.data && r.data.user_id);
   } catch (e) { return false; }
 }
-var linkEmail = '';
 var enteredApp = false;
 function decodeJwtPayload(token) {
   try {
@@ -1042,10 +1027,11 @@ function decodeJwtPayload(token) {
     return JSON.parse(decodeURIComponent(escape(atob(p))));
   } catch (e) { return {}; }
 }
-/* Cung luat voi may chu: phien da qua buoc link Gmail khi aal2 hoac
-   amr co method 'otp' (phien link co amr=[{method:'otp'}], da kiem
-   chung bang token that ngay 18/12/2026). */
-function sessionPassedEmailCheck(sess) {
+/* Cung luat voi may chu: phien dang nhap bang mat khau khi aal2 hoac
+   amr co method 'password' (phien mat khau co amr=[{method:'password'}],
+   da kiem chung bang token that ngay 18/12/2026). Phien chi co 'otp'
+   (link cu) khong duoc chap nhan nua. */
+function sessionPassedPasswordCheck(sess) {
   if (!sess || !sess.access_token) return false;
   var pl = decodeJwtPayload(sess.access_token);
   if (String(pl.aal || '') === 'aal2') return true;
@@ -1054,18 +1040,10 @@ function sessionPassedEmailCheck(sess) {
     for (var i = 0; i < amr.length; i++) {
       var m = amr[i];
       var method = (typeof m === 'string') ? m : (m && m.method);
-      if (method === 'otp') return true;
+      if (method === 'password') return true;
     }
   }
   return false;
-}
-async function sendLoginLink(email) {
-  var r = await sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
-  if (r.error) {
-    showMsg($('loginMsg'), 'Không gửi được link: ' + r.error.message + '. Kiểm tra lại email rồi thử lại.', 'err');
-    return false;
-  }
-  return true;
 }
 async function enterApp() {
   if (enteredApp) return;
@@ -1101,13 +1079,14 @@ async function checkRoleAndEnter() {
   }
   enterApp();
 }
-/* Vao app khi co phien da qua buoc link; phien chi co mat khau thi
-   dang xuat roi bat dang nhap lai tu dau (de lay link moi). */
-async function enterIfEmailChecked(sess) {
+/* Vao app khi co phien dang nhap bang mat khau; phien cu khong co
+   mat khau (vd phien link OTP truoc 19/12) thi dang xuat roi bat
+   dang nhap lai bang mat khau. */
+async function enterIfPasswordChecked(sess) {
   if (!sess) return;
-  if (!sessionPassedEmailCheck(sess)) {
+  if (!sessionPassedPasswordCheck(sess)) {
     await sb.auth.signOut();
-    showMsg($('loginMsg'), 'Phiên đăng nhập cũ chưa qua bước xác thực Gmail. Nhập lại email + mật khẩu để nhận link mới.', 'err');
+    showMsg($('loginMsg'), 'Phiên đăng nhập cũ chưa dùng mật khẩu. Nhập lại email + mật khẩu để vào.', 'err');
     return;
   }
   var u = await sb.auth.getUser();
@@ -1129,17 +1108,7 @@ $('loginForm').addEventListener('submit', async function (e) {
   var email = $('loginEmail').value.trim();
   var r = await sb.auth.signInWithPassword({ email: email, password: $('loginPass').value });
   if (r.error) { showMsg($('loginMsg'), 'Đăng nhập thất bại: ' + r.error.message, 'err'); return; }
-  linkEmail = email;
-  var ok = await sendLoginLink(email);
-  if (!ok) return;
-  $('loginForm').classList.add('hidden');
-  $('linkEmailEcho').textContent = email;
-  $('linkBox').classList.remove('hidden');
-});
-$('linkResendBtn').addEventListener('click', async function () {
-  if (!linkEmail) return;
-  var ok = await sendLoginLink(linkEmail);
-  if (ok) showMsg($('linkMsg'), 'Đã gửi lại link mới về Gmail.', 'ok');
+  await checkRoleAndEnter();
 });
 $('logoutBtn').addEventListener('click', async function () {
   if (sb) await sb.auth.signOut();
@@ -2059,12 +2028,12 @@ $('mockToggle').addEventListener('change', function () {
     return;
   }
   sb.auth.onAuthStateChange(function (event, sess) {
-    if (event === 'SIGNED_IN' && sess) enterIfEmailChecked(sess);
+    if (event === 'SIGNED_IN' && sess) enterIfPasswordChecked(sess);
   });
   sb.auth.getSession().then(async function (r) {
     var sess = r.data && r.data.session;
     if (!sess) return;
-    enterIfEmailChecked(sess);
+    enterIfPasswordChecked(sess);
   });
 })();
 })();
