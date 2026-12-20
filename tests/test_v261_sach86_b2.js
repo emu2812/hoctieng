@@ -54,7 +54,7 @@ check("T0b SACH86_B2 ton tai", Array.isArray(B2));
 
 console.log("\n== T1: cache sw.js v261 ==");
 const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-check("T1a sw.js co ielts-cache-v313 dung 1 lan; SUA 11/12 v294: cache v293->v294", (sw.match(/ielts-cache-v313/g) || []).length === 1, (sw.match(/ielts-cache-v304/g) || []).length);
+check("T1a sw.js co ielts-cache-v314 dung 1 lan; SUA 11/12 v294: cache v293->v294", (sw.match(/ielts-cache-v314/g) || []).length === 1, (sw.match(/ielts-cache-v304/g) || []).length);
 check("T1b sw.js khong con ielts-cache-v260", (sw.match(/ielts-cache-v260/g) || []).length === 0, (sw.match(/ielts-cache-v260/g) || []).length);
 
 console.log("\n== T2: du 24 unit dung thu tu/ten/ky nang ==");

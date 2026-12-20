@@ -98,7 +98,7 @@ const NEWNAMES = [
 
 (async () => {
   console.log("\n== A: cache + chuoi cam ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v313 (SUA v205: bump cache v204 -> v205); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v313"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v314 (SUA v205: bump cache v204 -> v205); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v314"') >= 0);
   check("A2 khong con ielts-cache-v202 trong sw.js", swSrc.indexOf("ielts-cache-v202") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuoi cam Wav2Vec2 = 0 trong ca 4 file", noW2v);
@@ -112,7 +112,7 @@ const NEWNAMES = [
   check("B2 tong quiz EN = 1386 (SUA v213: +6 cau muc moi; SUA 20/11 v225: +120 cau 12 muc EN C2 moi)", enQuiz === 1386, "got " + enQuiz);
   check("B3 TP_GRAMMAR = 305 (SUA 27/11 v263: +102 muc TP moi; SUA v259: +73 muc TP moi)", w.__TPG.length === 305, "got " + w.__TPG.length);
   check("B4 ZH_GRAMMAR = 428 (SUA v218: +242 muc ZH moi GF0025-2021; SUA 23/11 v244: +5 muc moi)", w.__ZHG.length === 428, "got " + w.__ZHG.length);
-  check("B5 TC_GRAMMAR = 52 (SUA 19/12 v308: 40->52 do Đợt A +12 muc ngu phap TC A1 (idx 40..51); SUA v213: +1 muc TC moi; SUA 27/11 v262: +5 muc TC-33..TC-37)", w.__TCG.length === 52, "got " + w.__TCG.length);
+  check("B5 TC_GRAMMAR = 58 (SUA 20/12 v310 F3: 52->58, +6 muc g52-g57; SUA 19/12 v308: 40->52 do Đợt A +12 muc ngu phap TC A1 (idx 40..51); SUA v213: +1 muc TC moi; SUA 27/11 v262: +5 muc TC-33..TC-37)", w.__TCG.length === 58, "got " + w.__TCG.length);
   const wb = loadWindow(path.join(DIR, "content.js"), path.join(BASE, "backup-v203-pre", "content-new.js"));
   check("B6 backup eval khong loi", !wb.__evalErr, wb.__evalErr);
   const ENb = wb.__EN;

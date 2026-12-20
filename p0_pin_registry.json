@@ -110,12 +110,12 @@
   },
   "stages_len.tc": {
    "current": [
-    145,
+    148,
     306,
     173,
     192,
     143,
-    145
+    148
    ],
    "label": "So buoc tung chang TC",
    "old_arrays": [
@@ -123,7 +123,17 @@
     "[304, 172, 189, 143]"
    ],
    "source": "vm",
-   "anchor": "TC_?STAGES"
+   "anchor": "TC_?STAGES",
+   "old": [
+    [
+     145,
+     306,
+     173,
+     192,
+     143,
+     145
+    ]
+   ]
   },
   "stages_len.tp": {
    "current": [
@@ -156,10 +166,11 @@
    "anchor": "zhStageSeq|ZH_?STAGES"
   },
   "stages_total.tc": {
-   "current": 1104,
+   "current": 1110,
    "label": "Tong buoc lo trinh TC (TC_STAGES)",
    "old": [
-    808
+    808,
+    1104
    ],
    "source": "vm",
    "anchor": "TC_?STAGES"
@@ -273,19 +284,21 @@
    "anchor": "TC_?ENTRY_?QS|entryQs"
   },
   "tc_grammar": {
-   "current": 52,
+   "current": 58,
    "label": "So muc ngu phap TC (TC_GRAMMAR)",
    "old": [
-    40
+    40,
+    52
    ],
    "source": "vm",
    "anchor": "TC_?GRAMMAR"
   },
   "tc_grammar_quiz": {
-   "current": 312,
+   "current": 348,
    "label": "So cau quiz ngu phap TC",
    "old": [
-    240
+    240,
+    312
    ],
    "source": "vm",
    "anchor": "TC_?GRAMMAR"

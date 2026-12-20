@@ -88,7 +88,7 @@ const EXPECTED_LEVELS = ["450", "600", "600", "600", "600", "600", "750", "600",
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v313; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v313"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v314; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v314"') >= 0);
   check("A2 không còn ielts-cache-v190 trong sw.js", swSrc.indexOf("ielts-cache-v190") < 0);
   const noW2v = ["index.html", "sw.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 3 file", noW2v);
@@ -97,11 +97,11 @@ const EXPECTED_LEVELS = ["450", "600", "600", "600", "600", "600", "750", "600",
   const w = loadWindow();
   check("B0 eval không lỗi", !w.__evalErr, w.__evalErr);
   const G = w.__TCG;
-  check("B1 TC_GRAMMAR.length = 52 (SUA 19/12 v308: 40->52, +12 muc g40-g51 Dot A v308; 32 cu + 2 moi v193 + 1 moi v213 + 5 moi v262)", G.length === 52, "got " + G.length);
+  check("B1 TC_GRAMMAR.length = 58 (SUA 20/12 v310 F3: 52->58, +6 muc g52-g57; SUA 19/12 v308: 40->52, +12 muc g40-g51 Dot A v308; 32 cu + 2 moi v193 + 1 moi v213 + 5 moi v262)", G.length === 58, "got " + G.length);
   const quizTotal = G.reduce((n, g) => n + (g.quiz || []).length, 0);
-  check("B2 tổng quiz = 312 (SUA 19/12 v308: 240->312, +72 = 12 muc moi x 6 cau; 192 cu + 12 moi v193 + 6 moi v213 + 30 moi v262)", quizTotal === 312, "got " + quizTotal);
+  check("B2 tổng quiz = 348 (SUA 21/12 v310: 312->348, +36 = 6 tram F3 g52-g57 x 6 cau; SUA 19/12 v308: 240->312, +72 = 12 muc moi x 6 cau; 192 cu + 12 moi v193 + 6 moi v213 + 30 moi v262)", quizTotal === 348, "got " + quizTotal);
   const exTotal = G.reduce((n, g) => n + (g.examples || []).length, 0);
-  check("B3 tổng ví dụ = 144 (SUA 19/12 v308: 120->144, +24 VD o 12 muc moi g40-g51; 69 cu + 6 moi v257: idx 1/3/8 moi muc +2 vi du + 45 moi v262: 17 VD 5 muc moi + 28 VD them o 13 muc day)", exTotal === 144, "got " + exTotal);
+  check("B3 tổng ví dụ = 156 (SUA 21/12 v310: 144->156, +12 VD o 6 tram F3 g52-g57; SUA 19/12 v308: 120->144, +24 VD o 12 muc moi g40-g51; 69 cu + 6 moi v257: idx 1/3/8 moi muc +2 vi du + 45 moi v262: 17 VD 5 muc moi + 28 VD them o 13 muc day)", exTotal === 156, "got " + exTotal);
   const wB = loadWindow(null, path.join(BASE, "backup-v191-pre", "content-new.js"));
   check("B4 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const GB = wB.__TCG;

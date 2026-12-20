@@ -89,9 +89,9 @@ check("TC khong doi: cefrOfToeic(600).code === 'B1'", w.eval("cefrOfToeic(600).c
 
 /* ============ Cache v258 (assert am: v257===0 && v258===1) ============ */
 const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-check("Cache: sw.js ielts-cache-v313 (v268===0 && v269===1); SUA 11/12 v294: cache v293->v294",
-  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v313/g) || []).length === 1,
-  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v313/g) || []).length);
+check("Cache: sw.js ielts-cache-v314 (v268===0 && v269===1); SUA 11/12 v294: cache v293->v294",
+  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v314/g) || []).length === 1,
+  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v314/g) || []).length);
 
 console.log("\nTOTAL:", total, "FAIL:", fails);
 process.exit(fails ? 1 : 0);

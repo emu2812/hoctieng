@@ -5,7 +5,7 @@
 // IPA en-GB khong dau cham ngat am tiet; 13 ghi chu (12 tren the + 1 ghi chu You o bang dai tu s4).
 // KHONG dong CONTENT.vocab: EN giu 422 bo / 8.532 the. TP runtime 4.865 (lech +11 so voi stats.json v286,
 // ARCH_MAP §2.3 da ghi — pin theo so do that tren dia, khong theo stats.json).
-// Cache v294: sw.js ielts-cache-v313 (bump cache v293->v294, chuan bi day live).
+// Cache v294: sw.js ielts-cache-v314 (bump cache v293->v294, chuan bi day live).
 // Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v289_track5_vocab.js
 //   tai ~/workspace/ielts-rebuild/.
 "use strict";
@@ -139,8 +139,8 @@ check("F5 tieu de trang t5 = 'Lớp IELTS 0–3' (nhanh R10)",
   ev("state.track='t5'; state.trackChosen=true; render(); document.title") === "Lớp IELTS 0–3 — Bản mới");
 
 /* ---------- G. Cache: DA bump v305 ---------- */
-check("G1 sw.js CACHE_VERSION ielts-cache-v313 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228)",
-  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v313"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+check("G1 sw.js CACHE_VERSION ielts-cache-v314 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228)",
+  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v314"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 check("G2 CACHE_ASSETS co track5-pic.js + 3 anh track5",
   swSrc.indexOf('"track5-pic.js"') >= 0 && swSrc.indexOf('"assets/track5/t5-room.png"') >= 0 &&
   swSrc.indexOf('"assets/track5/t5-prepositions.png"') >= 0 && swSrc.indexOf('"assets/track5/t5-clothes.png"') >= 0);

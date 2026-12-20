@@ -28,7 +28,7 @@ const OLD14 = { a: ["大", "dà"], o: ["哦", "ō"] /* v169 (N28): 歌 gē la va
 const NEW_HAN = { ia: ["家", "jiā"], ie: ["姐", "jiě"], iao: ["交", "jiāo"], iu: ["九", "jiǔ"], ian: ["剪", "jiǎn"] /* v169 (N28): cap toi thieu that 剪 jiǎn / 紧 jǐn */, in: ["紧", "jǐn"] /* v169 (N28): cap toi thieu that 紧 jǐn / 剪 jiǎn */, iang: ["两", "liǎng"], ing: ["星", "xīng"] /* v169 (N28): cap toi thieu that 星 xīng / 心 xīn */, iong: ["穷", "qióng"] /* v168 (N10): yong gio tra dung 'iong' (y/w khong phai thanh mau) — vi du 穷 qióng van dung; 用 yòng cung la iong; v169 (N28): cap toi thieu that 穷 qióng / 强 qiáng */, ua: ["瓜", "guā"] /* v169 (N28): cap toi thieu that 瓜 guā / 锅 guō */, uo: ["锅", "guō"] /* v169 (N28): cap toi thieu that 锅 guō / 瓜 guā */, uai: ["快", "kuài"], ui: ["会", "huì"], uan: ["短", "duǎn"], un: ["温", "wēn"] /* v169 (N28): cap toi thieu that 温 wēn / 弯 wān */, uang: ["黄", "huáng"] /* v169 (N28): cap toi thieu that 黄 huáng / 还 huán */, ueng: ["翁", "wēng"], er: ["二", "èr"], ong: ["东", "dōng"] };
 
 // ---------- A. Tinh: code sua + cache ----------
-check("A1-cache sw.js 'ielts-cache-v313'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v313"') >= 0);
+check("A1-cache sw.js 'ielts-cache-v314'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v314"') >= 0);
 check("A2-khong con 'ielts-cache-v134' o 3 file", cnt(idx, "ielts-cache-v134") === 0 && cnt(cn, "ielts-cache-v134") === 0 && cnt(sw, "ielts-cache-v134") === 0);
 check("A3-khong chuoi cam 'Wav2Vec2' o index.html", cnt(idx, "Wav2Vec2") === 0);
 check("A4-M2 da sua (SUA v138): '4–5 tiêu chí' = 0, dung 'AI chấm 4 tiêu chí'", cnt(idx, "4–5 tiêu chí") === 0 && cnt(idx, "AI chấm 4 tiêu chí") >= 1);

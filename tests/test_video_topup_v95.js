@@ -102,7 +102,7 @@ const noSub = entNew.filter(function (v) { return (v.lang || "").indexOf("chưa 
 check("T14 khong con video giai tri nao ghi chua co phu de Viet (tp-e9 da co Vietsub that, lang da sua) — neu co thi phai ghi ro chi xem cho vui trong note",
   noSub.length === 0,
   "tim thay: " + noSub.map(function (v) { return v.key; }).join(",") + " (can 0)");
-check("T15 sw.js da bump cache ielts-cache-v313; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v313"') >= 0);
+check("T15 sw.js da bump cache ielts-cache-v314; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v314"') >= 0);
 
 console.log("==== KET QUA: PASS " + pass + " / FAIL " + fail + " ====");
 if (failures.length) console.log("FAILURES: " + failures.join(" | "));

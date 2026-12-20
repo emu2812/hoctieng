@@ -265,7 +265,7 @@ async function quizEngineNext(w) { const nx = q(w, "#quizNext"); if (nx) { nx.cl
 
 (async function () {
   /* ---------- C0. Cache + cam chuoi cam ---------- */
-  check("c0-cache-v172; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v313") >= 0, "sw.js co v172");
+  check("c0-cache-v172; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v314") >= 0, "sw.js co v172");
   check("c0-cache-v170-absent", swSrc.indexOf("ielts-cache-v170") < 0, "sw.js khong con v170");
   check("c0-no-wav2vec2", htmlSrc.indexOf("Wav2Vec"+"2") < 0 && contentNewSrc.indexOf("Wav2Vec"+"2") < 0, "khong co chuoi cam trong index/content-new");
 

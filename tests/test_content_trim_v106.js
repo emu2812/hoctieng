@@ -73,7 +73,7 @@ function scanLiterals(src) {
 }
 async function main() {
   console.log("\n== 0: tinh + cache (theo sw.js hien tai v105d; day v106 thi bump) ==");
-  check("sw.js CACHE_VERSION dang la ielts-cache-v313; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v313"'));
+  check("sw.js CACHE_VERSION dang la ielts-cache-v314; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v314"'));
 
   console.log("\n== 1: quet chuoi — cum nguon/hedge cu khong con trong gia tri hien thi ==");
   const lits = scanLiterals(contentNewSrc);
@@ -105,7 +105,7 @@ async function main() {
   check("duoi thuat ngu ngoai khung van con", contentNewSrc.includes("Thuật ngữ chuyên ngành (供应链, 经销商) coi là ngoài khung."));
 
   console.log("\n== 4: Batch 1 — 4 hang rut gon ==");
-  check("RB_BAND_NOTE (SUA v306 (c): them chu thich 40 cau + ngoai suy + 0 cau)", contentNewSrc.includes('var RB_BAND_NOTE = "Band ước lượng, chỉ để tham khảo. Bảng đúng cho bài đủ 40 câu (bài ngắn được quy về 40 câu). Dưới Band 4,0 IDP không công bố mốc — web ngoại suy; 0 câu đúng tính Band 1,0 vì Band 0 nghĩa là không làm bài.";'));
+  check("RB_BAND_NOTE (SUA v310 BAND-1: IDP Reading Ai Cap co cong bo duoi 4,0; SUA v306 (c) cu: them chu thich 40 cau + ngoai suy + 0 cau)", contentNewSrc.includes('var RB_BAND_NOTE = "Band ước lượng, chỉ để tham khảo. Bảng đúng cho bài đủ 40 câu (bài ngắn được quy về 40 câu). Dưới Band 4,0: Đọc Học thuật khớp bảng IDP tới Band 2,5 và Đọc Tổng quát (GT) tới Band 3,0; Nghe dưới Band 4,0 cùng các hàng thấp hơn mốc IDP đã công bố là web ngoại suy. 0 câu đúng tính Band 1,0 vì Band 0 nghĩa là không làm bài.";'));
   check("RB_SCHEDULE_TEXT (SUA v306 (b): them '(lịch riêng của web)')", contentNewSrc.includes('var RB_SCHEDULE_TEXT = "1-3-7-14-30 ngày (lịch riêng của web)";'));
   check("RB_WRITE_CRITERIA_TXT khong con 'Task 2 nang gap doi'", !contentNewSrc.includes("Task 2 nặng gấp đôi Task 1"));
   check("ghi chu On gian cach khong con '(chuan noi bo cua web)'", !contentNewSrc.includes("1-3-7-14-30 ngày (chuẩn nội bộ của web)"));

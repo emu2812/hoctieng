@@ -78,7 +78,7 @@ const draftSrc = {
   check("A0b backup window khong loi eval", !wb.__evalErr, wb.__evalErr);
 
   console.log("\n== A: cache + chuoi cam ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v313 (SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", /CACHE_VERSION = "ielts-cache-v313"/.test(draftSrc.sw));
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v314 (SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", /CACHE_VERSION = "ielts-cache-v314"/.test(draftSrc.sw));
   check("A2 0 chuoi Wav2Vec2 trong index/content-new/content.js", [draftSrc.index, draftSrc.cn, draftSrc.cjs].every(s => s.indexOf("Wav2Vec2") < 0));
 
   console.log("\n== B: V204-1 — 12 the ZH sai thanh dieu ==");
@@ -367,7 +367,7 @@ const draftSrc = {
   const [gzS, gzQ] = gramCount(ev(w, "ZH_GRAMMAR"));
   const [gtcS, gtcQ] = gramCount(ev(w, "TC_GRAMMAR"));
   const [gtpS, gtpQ] = gramCount(ev(w, "TP_GRAMMAR"));
-  check("O2 grammar: EN 161/1386, ZH 428/2696, TC 52/312, TP 305/1830 (SUA 19/12 v308: TC 40/240 -> 52/312 do Đợt A; SUA 20/11 v225: EN +12 muc/+120 cau C2 moi; SUA v218: ZH +242/+1452; SUA 23/11 v244: ZH +5/+138; SUA 25/11 v255: ZH +19 cau appendQuiz L4; SUA 27/11 v262: TC +5 muc/+30 cau; SUA 27/11 v263: TP +102 muc/+612 cau)", geS === 161 && geQ === 1386 && gzS === 428 && gzQ === 2696 && gtcS === 52 && gtcQ === 312 && gtpS === 305 && gtpQ === 1830, [geS, geQ, gzS, gzQ, gtcS, gtcQ, gtpS, gtpQ].join("/"));
+  check("O2 grammar: EN 161/1386, ZH 428/2696, TC 58/348, TP 305/1830 (SUA 20/12 v310 F3: TC 52/312 -> 58/348, +6 muc g52-g57; SUA 19/12 v308: TC 40/240 -> 52/312 do Đợt A; SUA 20/11 v225: EN +12 muc/+120 cau C2 moi; SUA v218: ZH +242/+1452; SUA 23/11 v244: ZH +5/+138; SUA 25/11 v255: ZH +19 cau appendQuiz L4; SUA 27/11 v262: TC +5 muc/+30 cau; SUA 27/11 v263: TP +102 muc/+612 cau)", geS === 161 && geQ === 1386 && gzS === 428 && gzQ === 2696 && gtcS === 58 && gtcQ === 348 && gtpS === 305 && gtpQ === 1830, [geS, geQ, gzS, gzQ, gtcS, gtcQ, gtpS, gtpQ].join("/"));
   check("O3 ZH_PH_STEPS 7 buoc x 6 cau quiz", ev(w, "ZH_PH_STEPS").length === 7 && ev(w, "ZH_PH_STEPS").every(s => (s.quiz || []).length === 6));
 
   console.log("\n== P: 0-diff vs backup-v204-pre (dap an dung + tap lua chon + why) ==");
@@ -430,7 +430,9 @@ const draftSrc = {
        TP-2 [79].q3 + [79].meta (doi ten/RULE thanh -아/어 보고); TP-7 [124].q1 + [124].meta (vi du EX0 sat nghia + Q1 theo vi du moi). */
     "ENg[64].q4", "ENg[64].q5", "ENg[64].q6", "ENg[64].meta", "ZHg[59].meta", "ZHg[149].meta", "ZHg[126].meta", "ZHg[94].q4", "TCg[0].q3",
     "TPg[54].q0", "TPg[54].q1", "TPg[54].q2", "TPg[54].q3", "TPg[54].q4", "TPg[54].q5", "TPg[54].meta", "TPg[27].meta",
-    "TPg[79].q3", "TPg[79].meta", "TPg[124].q1", "TPg[124].meta"]);
+    "TPg[79].q3", "TPg[79].meta", "TPg[124].q1", "TPg[124].meta",
+    /* SUA 20/12 v310: +1 diff da duyet — TPg[0].q0 sua lua chon sai "저는 선생님예요." -> "저는 선생님이에요." + why (NIKL 제26항: 선생님 ket thuc ㅁ nen 이에요, khong phai 예요); dap an dung [1] giu nguyen. */
+    "TPg[0].q0"]);
   keys.forEach(k => {
     if (isExcl(k)) return;
     // SUA v213: muc moi chi co o nhap (ENg[148], ZHg[157..180], TCg[34], TPg[128..129])

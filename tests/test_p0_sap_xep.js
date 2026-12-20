@@ -101,6 +101,31 @@ async function main() {
      tang — thu tu tang (don -> quy trinh -> ban do -> hon hop) van giu. */
   check("P0-5 Task 1 7,0: 10 buoc Viet dau theo tang dan don -> quy trinh -> ban do (SUA 16/12 v303 P0-5 (A): parent chot khoi phuc dung thu tu v302 — sap on dinh buoc Viet theo chi so goc trong tung nua o rbClusterChSteps0910, gom cum ky nang khac giu nguyen, doneKey khong doi; SUA 15/12 v303 L-09/L-10: 3 ban do len dau do trung chu de chum 1 — DA SUA; SUA 28/11 v266 E15: pie 2->6, map 4->8)", JSON.stringify(w70.slice(0, 10)) === JSON.stringify(["Biểu đồ đường", "Bảng số liệu", "Biểu đồ cột", "Biểu đồ tròn", "Quy trình", "Quy trình", "Quy trình", "Bản đồ", "Bản đồ", "Bản đồ"]));
 
+  /* ---- P0-5b: B7-LONG-1 (SUA 20/12 v310, quyet Linh 22:22 20/12): 1-2 bai Nghe dai ve nua dau Band 7,0.
+     Pin 1: tong 280; dung 2 bai Nghe dai o nua dau (mid_index = RB_CH_MID_INDEX['Band 7,0'] = 140) la {144,145};
+     14 bai con lai o nua hai. Pin 2: thu tu 14 bai nua hai theo RUNTIME THAT (vm, khong mo phong).
+     LUY Y: runtime that: listenLong:145 o vi tri 10, listenLong:144 o vi tri 77 — 145 TRUOC 144
+     (mo phong GĐ1 cluster_b70.py du doan nguoc 144->9, 145->66 va thu tu nua hai khac
+     [155,6,58,59,123,124,5,57,121,122,70,137,160,163] — mo phong SAI so voi may gom chum that;
+     pin 1b so theo TAP (sap xep truoc khi so), pin 2 theo thu tu runtime that; khong ghim vi tri tuyet doi.) */
+  {
+    const steps70 = w.eval("rbChSteps('Band 7,0')");
+    const mid70 = w.eval("RB_CH_MID_INDEX['Band 7,0']");
+    const longs70 = steps70.map((s, i) => ({ s, i })).filter((x) => x.s.type === "Nghe dài");
+    const first70 = longs70.filter((x) => x.i < mid70).map((x) => x.s.doneKey).sort();
+    const second70 = longs70.filter((x) => x.i >= mid70).map((x) => x.s.doneKey);
+    check("P0-5b B7-LONG-1 pin 1a (SUA 20/12 v310): chuong Band 7,0 van 280 buoc, mid_index 140",
+      steps70.length === 280 && mid70 === 140, "total=" + steps70.length + " mid=" + mid70);
+    check("P0-5b B7-LONG-1 pin 1b (SUA 20/12 v310): dung 2 bai Nghe dai o nua dau, ca 2 la Section 1 (144, 145)",
+      first70.length === 2 && JSON.stringify(first70) === JSON.stringify(["listenLong:144", "listenLong:145"]),
+      "firstHalf=" + JSON.stringify(first70));
+    check("P0-5b B7-LONG-1 pin 1c (SUA 20/12 v310): 14 bai Nghe dai con lai van o nua 2",
+      longs70.filter((x) => x.i >= mid70).length === 14, "secondHalfN=" + longs70.filter((x) => x.i >= mid70).length);
+    check("P0-5b B7-LONG-1 pin 2 (SUA 20/12 v310): 14 bai dai con lai giu dung thu tu cuoi theo runtime that (155 dich vi tri so baseline)",
+      JSON.stringify(second70) === JSON.stringify(["listenLong:5", "listenLong:6", "listenLong:58", "listenLong:123", "listenLong:160", "listenLong:155", "listenLong:57", "listenLong:121", "listenLong:122", "listenLong:59", "listenLong:70", "listenLong:124", "listenLong:137", "listenLong:163"]),
+      "secondHalf=" + JSON.stringify(second70));
+  }
+
   /* ---- P0-6: ten bo tu + san tai 5,0 ---- */
   const bandCnt = (b) => C.vocab.filter((s) => s.band === b).length;
   /* SUA 29/10 (spec 4): san tai 4,5=10->12, 5,0=16->21, 5,5=16->21 (+12 bo moi). */

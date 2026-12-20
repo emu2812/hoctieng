@@ -89,7 +89,7 @@ function clickNext(w) {
 }
 
 console.log("\n== 0: cache (theo sw.js hien tai v106c; day v106d thi bump) ==");
-check("sw.js CACHE_VERSION dang la ielts-cache-v313; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v313"'));
+check("sw.js CACHE_VERSION dang la ielts-cache-v314; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v314"'));
 
 console.log("\n== 1: Loi 1 — chip dem dung ngay sau moi cau dung (bai Noi 3 cau) ==");
 {
@@ -208,7 +208,7 @@ check("lessonframe khong con position:sticky", !/\.lessonframe\{[^}]*position:st
 check("cot phai fallback top 78px (66+12)", />\.bento-side\{display:block;position:sticky;top:78px\}/.test(htmlSrc));
 check("chip Link luyen nghe van co margin-left:8px (v106b giu nguyen)", htmlSrc.includes("#myListenLinkBox h3 .chip{margin-left:8px}"));
 check("dong cong Ban do giu nguyen tung chu (SUA 07/12 v286: cau cong cu -> cau moi 'mo luon'; SUA v306 (b): them '(80% là chuẩn nội bộ của web)')", htmlSrc.includes("Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó (80% là chuẩn nội bộ của web) để kết quả phản ánh đúng trình độ."));
-check("RB_BAND_NOTE (SUA v306 (c))", contentNewSrc.includes('var RB_BAND_NOTE = "Band ước lượng, chỉ để tham khảo. Bảng đúng cho bài đủ 40 câu (bài ngắn được quy về 40 câu). Dưới Band 4,0 IDP không công bố mốc — web ngoại suy; 0 câu đúng tính Band 1,0 vì Band 0 nghĩa là không làm bài.";'));
+check("RB_BAND_NOTE (SUA v310 BAND-1: IDP Reading Ai Cap co cong bo duoi 4,0 — Hoc thuat toi 2,5, GT toi 3,0; phan con lai web ngoai suy; SUA v306 (c) cu)", contentNewSrc.includes('var RB_BAND_NOTE = "Band ước lượng, chỉ để tham khảo. Bảng đúng cho bài đủ 40 câu (bài ngắn được quy về 40 câu). Dưới Band 4,0: Đọc Học thuật khớp bảng IDP tới Band 2,5 và Đọc Tổng quát (GT) tới Band 3,0; Nghe dưới Band 4,0 cùng các hàng thấp hơn mốc IDP đã công bố là web ngoại suy. 0 câu đúng tính Band 1,0 vì Band 0 nghĩa là không làm bài.";'));
 check("footer van dung 3 dong", htmlSrc.includes("Học ngoại ngữ từ đầu") && htmlSrc.includes("Miễn phí · Không quảng cáo giữa bài.") && htmlSrc.includes("Học từ đầu, tới giao tiếp thật."));
 {
   const fm = htmlSrc.match(/<footer id="appFooter">[\s\S]*?<\/footer>/);

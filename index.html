@@ -7385,19 +7385,39 @@ function u8DailyKey() {
       + ((l.step && l.step.id) || "") + "|" + (l.part || "") + "|" + (l.title || "");
   } catch (e) { return "err"; }
 }
+var u8DailyFirstCallDone = false;
+var u8DailyLessonStartShown = 0; /* V310-B2X-1: lessonStart cua luot hien the gan nhat (xem guard ben duoi) */
 function u8DailyHTML() {
   normU8();
-  /* v304 FIX-B2X-DAILY (quyet Linh 08:47 17/12): the chi hien o man ket qua cua
+  /* v304 FIX-B2X-DAILY (quyet Linh 08:47 17/12) + V310-B2X-1: the chi hien o man ket qua cua
      bai hoc DAU TIEN trong ngay, 1 lan/ngay — cung 1 cau ca ngay, hien nhieu
      lan la trung vo ich. Cot bang ngay trong state.u8.lastDailyShown (luu qua
      saveState -> localStorage nen qua duoc tai lai trang; dang nhap thi dong bo
      theo tai khoan). Render lai CUNG man ket qua (vd bam "Luu vao So tu/cum"
-     xong render lai) thi the van hien nho lastDailyKey — tranh the bien mat
-     ngay sau khi bam Luu. Bai KHAC cung ngay: an (tra ""). */
+     xong render lai) thi the van hien; "Lam lai" roi xong lan nua cung ngay thi
+     the AN. Phan biet 2 truong hop bang lessonStart (xem guard V310-B2X-1 ben duoi).
+     Bai KHAC cung ngay: an (tra ""). */
   var t = todayStr(), dkey = u8DailyKey();
+  /* V310-B2X-1: the chi hien 1 lan/ngay o man ket qua bai hoc DAU TIEN. Khoa bai (dkey)
+     khong phan biet "ve lai cung man" voi "lam lai roi xong lan nua" — phan biet bang
+     lessonStart (moi luot hoc): openLesson() va nut "Lam lai" (btnRedo) deu gan
+     lessonStart = Date.now() moi, con bam "Luu vao So tu/cum" chi render() lai nen
+     lessonStart giu nguyen. Ghi lai lessonStart cua luot hien the gan nhat vao bien
+     module u8DailyLessonStartShown (khong doi schema state): cung ngay + cung bai thi
+     chi hien lai khi lessonStart khop (ve lai cung man) hoac la lan goi dau tien trong
+     phien trang (tai lai trang ngay tren man ket qua — hanh vi cu). Bai KHAC cung ngay:
+     an. Luot lam lai (lessonStart moi) cung ngay: an. (Ghi chu sua 21/12: ban truoc
+     dung "the co trong DOM khong" de phan biet — SAI: renderSkillSpeak() gan
+     app.innerHTML moi TRUOC khi goi renderQuizEngine() nen the cu da mat truoc khi
+     u8DailyHTML() chay, ca khi ve lai cung man sau bam Luu; pin B2x cu FAIL theVanHien.) */
+  var firstCall = !u8DailyFirstCallDone;
+  u8DailyFirstCallDone = true;
+  var lsNow = (typeof lessonStart !== "undefined" && lessonStart) ? lessonStart : 0;
+  if (state.u8.lastDailyShown === t && state.u8.lastDailyKey === dkey && !firstCall && lsNow !== u8DailyLessonStartShown) return "";
   if (state.u8.lastDailyShown === t && state.u8.lastDailyKey !== dkey) return "";
   state.u8.lastDailyShown = t;
   state.u8.lastDailyKey = dkey;
+  u8DailyLessonStartShown = lsNow;
   try { saveState(); } catch (e) {}
   var ph = u8DayPhrase(), key = "phrase:" + ph.en;
   var saved = !!(state.u8.savedPhrases && state.u8.savedPhrases[key]);
@@ -7434,7 +7454,7 @@ function u8SavedPhrasesHTML() {
     var p = state.u8.savedPhrases[k];
     if (p && !p.done && (!p.due || p.due <= t)) list.push({ key: k, p: p });
   });
-  if (!list.length) return '<section class="card" id="u8SavedPhrases"><h3>Cụm đã lưu đến hạn ôn</h3><p class="mut">Chưa có cụm nào đến hạn. Câu biểu đạt mỗi ngày lưu ở màn chính sẽ hiện ở đây khi đến hạn ôn.</p></section>';
+  if (!list.length) return '<section class="card" id="u8SavedPhrases"><h3>Cụm đã lưu đến hạn ôn</h3><p class="mut">Chưa có cụm nào đến hạn. Câu biểu đạt mỗi ngày lưu ở cuối bài học đầu tiên trong ngày sẽ hiện ở đây khi đến hạn ôn.</p></section>';
   var rows = list.map(function (it) {
     return '<div class="sumcard"><b>' + esc(it.p.en) + '</b><br><span class="mut">' + esc(it.p.vi) + '</span>'
       + '<div class="row"><button class="btn" data-u8phrasespeak="' + esc(it.p.en) + '">🔊 Nghe</button>'
@@ -7459,7 +7479,7 @@ function u8CoachData() {
   if (!hasData) {
     sug.push({ t: "Học bước đầu tiên: " + (ns ? ns.title : "chương 1"), why: "Bạn chưa có dữ liệu học — đây là gợi ý bắt đầu chung, chưa phải từ tiến trình của bạn." });
     sug.push({ t: "Điểm danh hôm nay (+5 điểm)", why: "Giữ chuỗi ngày học đều — chuỗi là thói quen, không phải điểm thi." });
-    sug.push({ t: "Lưu câu biểu đạt mỗi ngày ở màn chính", why: "Một cụm dùng được thật mỗi ngày, ôn lại theo lịch giãn cách." });
+    sug.push({ t: "Lưu câu biểu đạt mỗi ngày ở cuối bài học đầu tiên trong ngày", why: "Một cụm dùng được thật mỗi ngày, ôn lại theo lịch giãn cách." });
   } else {
     if (due.length > 0) sug.push({ t: "Ôn mục đến hạn trong Sổ lỗi sai", why: "Ôn đúng lúc sắp quên là nhớ lâu nhất; các mục này đã đến hạn hôm nay." });
     else if (weak) sug.push({ t: "Luyện lại phần yếu nhất: " + weak.name + " (" + weak.pct + "%)", why: "Đây là phần bạn đúng ít nhất trong kiểm tra cuối chương gần nhất." });

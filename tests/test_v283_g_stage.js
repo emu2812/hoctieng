@@ -36,7 +36,7 @@ const G = get("TC_GRAMMAR");
 const GX = get("TC_GRAMMAR_EXPAND_V262");
 
 // ---------- 1. Hinh dang kho ngu phap ----------
-check("TC_GRAMMAR = 52 muc (35 goc + 5 v262 + 12 Dot A) (SUA 19/12 v308: 40->52 do Đợt A +12 muc A1/C1 (idx 40..51: 6 muc level 200 + 6 muc level 960)", Array.isArray(G) && G.length === 52, "got " + (G && G.length));
+check("TC_GRAMMAR = 58 muc (35 goc + 5 v262 + 12 Dot A + 6 F3 v310) (SUA 20/12 v310 F3: 52->58, +6 muc g52-g57; SUA 19/12 v308: 40->52 do Đợt A +12 muc A1/C1 (idx 40..51: 6 muc level 200 + 6 muc level 960)", Array.isArray(G) && G.length === 58, "got " + (G && G.length));
 check("TC_GRAMMAR_EXPAND_V262 = 5 muc", Array.isArray(GX) && GX.length === 5, "got " + (GX && GX.length));
 check("TC_STAGES = 6 chang (200/450/600/750/900/960) (SUA 19/12 v308: 4->6 do Đợt A them chang 200 va 960)",
   Array.isArray(ST) && ST.length === 6 && ST.map(s => s.score).join(",") === "200,450,600,750,900,960",
@@ -76,8 +76,8 @@ check("g39 Thi hoan thanh tiep dien = 600", G[39].name.includes("hoàn thành ti
 // ---------- 5. Phan bo level (neo mem — doi phan bo la phai xem lai chu y, khong phai loi) ----------
 const dist = {};
 G.forEach(m => { dist[String(m.level)] = (dist[String(m.level)] || 0) + 1; });
-check("Phan bo level 200:6 / 450:8 / 600:19 / 750:10 / 900:3 / 960:6 (SUA 19/12 v308: them 200:6 + 960:6 do Đợt A +12 muc)",
-  dist["200"] === 6 && dist["450"] === 8 && dist["600"] === 19 && dist["750"] === 10 && dist["900"] === 3 && dist["960"] === 6, JSON.stringify(dist));
+check("Phan bo level 200:9 / 450:8 / 600:19 / 750:10 / 900:3 / 960:9 (SUA 21/12 v310: them 200:3 + 960:3 do F3 +6 tram; SUA 19/12 v308: them 200:6 + 960:6 do Đợt A +12 muc)",
+  dist["200"] === 9 && dist["450"] === 8 && dist["600"] === 19 && dist["750"] === 10 && dist["900"] === 3 && dist["960"] === 9, JSON.stringify(dist));
 
 console.log("\nTOTAL: " + total + " checks, FAIL: " + fails);
 process.exit(fails ? 1 : 0);
