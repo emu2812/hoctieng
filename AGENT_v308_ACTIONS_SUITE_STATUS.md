@@ -169,8 +169,28 @@ chạy y hệt, càng nhanh/càng nhẹ RAM.)
       https://github.com/emu2812/hoctieng/actions/runs/50562006700
       (in_progress; watcher nền poll 3 phút/lần, tối đa 70 phút).
       Lưu ý phụ: run1 "Kiem tra PR (4 cua)" success, "Xem truoc" success.
-- [ ] 3.5h Chờ run2 xong → tải log + so parity run1-vs-run2 (file đã đúng
-      ở run1 phải y hệt) → ghi kết quả §5.
+- [x] 3.5h Run2 xong 01:11 20/12 (~16 phút) → tải log + so parity
+      run1-vs-run2 → **499/600 khớp**; 82 file crash run1→PASS run2,
+      11 crash→FAIL thật, 0 file PASS→LOI. Còn 66 crash (đều đã crash ở
+      run1) + 2 lỗi ctx canvas ở shard 3/5 + 11 ENOENT (xem §5).
+- [x] 3.5i Sửa harness đợt 2 (20/12): packager theo require-chain (2 lớp,
+      __dirname riêng từng helper — bắt content-new.js.pre-v230 của
+      batch230.js) + loader-template (loadJSON/loadH4/loadV272 — bắt
+      dump_tp1_live.json, mockread_*.checked.json) + path.join ở mọi chỗ
+      (bắt backup-v189..v199-pre, scratch-v222..v232 content-new.js.pre-*)
+      + bare-const + const path.join + __dirname→__DIRNAME__; 3b chỉ copy
+      file runtime (backup-v114-pre 414→11 file); run-shard.sh copy *.md,
+      content-new.js.pre-*, sach86-work/, assets/ vào stage + symlink
+      /tmp/ielts-rebuild; workflow cài jsdom+canvas trên MỌI shard (bỏ
+      điều kiện shard 8, bỏ CANVAS_FILES). Package 1.009 file / 650 MB
+      (tăng do snapshot content-new.js các bản cũ mà test đối chiếu thật).
+      REPORT chỉ còn 3 ghi chú parity thật.
+- [x] 3.5j Push chunk 3 XONG 20/12: commit `8d91c4d2` (61 file, ~1,7 phút).
+      PR #7 chạy lại tự động — **run3 Suite: 50564142779**
+      https://github.com/emu2812/hoctieng/actions/runs/50564142779
+      (in_progress; watcher nền poll 3 phút/lần, tối đa 70 phút).
+- [ ] 3.5k Chờ run3 xong → tải log + so parity run2-vs-run3 → ghi kết
+      quả §5 → báo cáo cuối.
 - [ ] 3.6 Báo cáo cuối cho parent (link run/PR, kết quả, còn thiếu gì).
 
 ## 5. Kết quả chạy thử (ghi khi có)
@@ -197,7 +217,25 @@ chạy y hệt, càng nhanh/càng nhẹ RAM.)
   - 64 file FAIL local→PASS Actions là **đúng** (nội dung đóng gói mới hơn
     run2: fix nhãn "50 Viết" + pin triage; run2 chỉ là baseline cũ).
   - Dispatch qua PAT: **403** (thiếu quyền Actions trên PAT — xem §3.5).
-- (Kết quả run2 chưa có — chờ push chunk 2 + PR chạy lại.)
+- **Run2** Suite đầy đủ: https://github.com/emu2812/hoctieng/actions/runs/50562006700
+  — completed failure, ~16 phút, 600 file, **FAIL=126, crash(thật)=66**,
+  cổng provenance **ĐẠT**, exit 0: 472 (run1: 383), exit 1: 123, exit 2: 5
+  (cùng 5 file cả 2 run — test tự `process.exit(2)` khi HARNESS ERROR).
+  Parity run1→run2: **499/600 khớp**; 82 crash→PASS (jsdom shard 8 đã hết:
+  0 lỗi `Cannot find module 'jsdom'`, 0 lỗi canvas module), 11 crash→FAIL
+  thật (vd test_dan_xen 1 FAIL, test_ui_v110 3 FAILs), 12 cùng exit khác
+  fails đều theo hướng sửa đúng (vd test_v204 (1,0)→(1,4), test_v293_vocab
+  (1,1)→(1,4)); **0 file PASS→LOI**. Còn lại sau run2:
+  - 66 file vẫn crash (exit != 0, fails = 0) — **cả 66 đều đã crash ở run1**,
+    không có crash mới; phần lớn do thiếu file dữ liệu (24× ENOENT
+    scratch-v230/content-new.js.pre-v230 — helper batch230.js đọc, packager
+    không theo require-chain; v202_pre_tp.json, standards_registry.json,
+    dump_tp1_live.json, pre-fill, snippet-1-listen.js, sach86-work/toc,
+    BANG_KIEM_DU_DUNG.md, /tmp/ielts-rebuild) — đã sửa ở §3.5i.
+  - 2 file ctx canvas (`strokeText/arcTo is not a function`:
+    test_v113_s11_keyboard shard 3, test_games_polish_v105 shard 5) —
+    canvas chỉ cài ở shard 8; đã sửa (cài mọi shard).
+  - (Kết quả run3 chưa có — chờ push chunk 3 + PR chạy lại.)
 
 ## 4. CẤM
 - Đẩy lên main; sửa ruleset; thêm check bắt buộc; đụng 4 cửa kiểm hiện có;

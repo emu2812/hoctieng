@@ -77,9 +77,19 @@ jobs:
           cd tests && npm install jsdom@30.1.3 canvas@3.2.3 --no-save --no-audit --no-fund --no-progress
           # npm 11 chặn install script mặc định (allowScripts): duyệt +
           # chạy lại script của canvas để có binding native (prebuild).
-          # Nếu lỗi thì test cần canvas sẽ FAIL riêng lẻ, không chặn shard.
-          npm install-scripts approve canvas || true
-          npm rebuild canvas || true
+          # RUN3 PHÁT HIỆN: `npm install-scripts approve` + `npm rebuild`
+          # đều CHẾT ÂM THẦM vì tests/ KHÔNG CÓ package.json
+          # (ENOENT .../tests/package.json) — `|| true` nuốt lỗi, canvas
+          # có mặt nhưng binding native không dựng → jsdom không có
+          # canvas thật → 2 file crash ctx.strokeText/arcTo (run3).
+          # SỬA (run4): tạo package.json tối thiểu TRƯỚC khi duyệt, bỏ
+          # `|| true` để lỗi duyệt/dựng làm job chết ngay, và KIỂM CHỨNG
+          # canvas thật bằng node trước khi chạy shard — không để lỗi
+          # setup lặng lẽ biến thành crash test 20 phút sau.
+          npm init -y >/dev/null 2>&1
+          npm install-scripts approve canvas
+          npm rebuild canvas
+          node -e "const c=require('canvas');const cv=c.createCanvas(20,20);const x=cv.getContext('2d');if(typeof x.strokeText!=='function'||typeof x.arcTo!=='function')throw new Error('canvas 2d thieu phuong thuc');console.log('canvas OK: strokeText+arcTo co that')"
       - name: "Chạy shard"
         run: bash .github/scripts/ci/run-shard.sh "${{ matrix.shard }}" "$GITHUB_WORKSPACE"
       - name: "Tải log shard lên artifact"

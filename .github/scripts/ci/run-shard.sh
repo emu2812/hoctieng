@@ -50,6 +50,7 @@ cp "$REPO"/*.json "$STAGE"/ 2>/dev/null || true
 cp "$REPO"/*.js "$STAGE"/ 2>/dev/null || true
 cp "$REPO"/*.txt "$STAGE"/ 2>/dev/null || true
 cp "$REPO"/*.md "$STAGE"/ 2>/dev/null || true
+cp "$REPO"/*.ts "$STAGE"/ 2>/dev/null || true  # run4: test_gd3 doc chat-report-function.ts
 cp "$REPO"/content-new.js.pre-* "$STAGE"/ 2>/dev/null || true
 for d in "$REPO"/scratch-*/; do [ -d "$d" ] && cp -a "$d" "$STAGE"/; done
 # Thu muc du lieu o goc cay ma test doc (vd sach86-work/toc/*.txt,
