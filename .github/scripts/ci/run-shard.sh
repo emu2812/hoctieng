@@ -14,7 +14,7 @@
 #   __dirname, DIR, BASE deu dung.
 # - Symlink /home/hatch/workspace/ielts-rebuild -> STAGE (591/601 file
 #   hardcode duong dan nay) + symlink cac sibling backup-*/v214-work/v215-work
-#   -> checkout (test doc qua BASE).
+#   + ielts-push-check + rong-lua-art -> checkout (test doc qua BASE).
 # - Env PROBE_BASE/TP_DIR/... -> STAGE (giong run-full-suite.sh GĐ1);
 #   KHONG BAO GIO export PROBE_ORIG, V196_REGEN_EXPECTED, V201_DUMP_DIFFS,
 #   V201_DUMP_E (se kich hoat tai sinh snapshot / dump diff).
@@ -51,6 +51,7 @@ cp "$REPO"/*.js "$STAGE"/ 2>/dev/null || true
 cp "$REPO"/*.txt "$STAGE"/ 2>/dev/null || true
 cp "$REPO"/*.md "$STAGE"/ 2>/dev/null || true
 cp "$REPO"/*.ts "$STAGE"/ 2>/dev/null || true  # run4: test_gd3 doc chat-report-function.ts
+cp "$REPO"/*.sql "$STAGE"/ 2>/dev/null || true  # run5: test_gd3 doc chat_reports.sql (BASE + "/ielts-rebuild/chat_reports.sql")
 cp "$REPO"/content-new.js.pre-* "$STAGE"/ 2>/dev/null || true
 for d in "$REPO"/scratch-*/; do [ -d "$d" ] && cp -a "$d" "$STAGE"/; done
 # Thu muc du lieu o goc cay ma test doc (vd sach86-work/toc/*.txt,
@@ -65,14 +66,17 @@ sudo ln -sfn "$STAGE" /home/hatch/workspace/ielts-rebuild
 # test_v270_guest_ai.js: path.join(DIR, "..", "ielts-rebuild")) —
 # tren Actions DIR=/tmp/hoctieng-stage nen anh em la /tmp/ielts-rebuild.
 ln -sfn "$STAGE" /tmp/ielts-rebuild
-# Backup/v214/v215 phai thay o CA 3 cho (run1 thieu ca 3 dang):
+# Backup/v214/v215 + ielts-push-check/rong-lua-art phai thay o CA 3 cho
+# (run1 thieu ca 3 dang; run5 them 2 thu muc — 11 file doc
+# /home/hatch/workspace/ielts-push-check/* + test_rong_lua_art van ENOENT
+# o run4 vi vong nay chua co chung, du packager da gom du file trong nhanh):
 #  - /home/hatch/workspace/<dir>: test doc duong dan tuyet doi
 #    (vd BACKUP = "/home/hatch/workspace/backup-v204-pre")
 #  - $STAGE/<dir>: test doc DIR + "/<dir>" (vd test_expand18:
 #    BACKUP = DIR + "/backup-expand18-pre-20261031")
 #  - /tmp/<dir>: test tinh duong dan anh em cua cay (vd
 #    scratch-v230/batch230.js: __dirname/../../backup-v274-pre)
-for d in "$REPO"/backup-*/ "$REPO"/v214-work "$REPO"/v215-work; do
+for d in "$REPO"/backup-*/ "$REPO"/v214-work "$REPO"/v215-work "$REPO"/ielts-push-check "$REPO"/rong-lua-art; do
   [ -e "$d" ] || continue
   b=$(basename "$d")
   sudo ln -sfn "$d" "/home/hatch/workspace/$b"

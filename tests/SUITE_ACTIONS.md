@@ -175,10 +175,108 @@ lên GitHub (repo công khai → chạy miễn phí; máy Actions có RAM riêng
   chạy lại là chính kết quả Actions sau khi sửa harness: file nào đã chạy
   đúng ở run1 phải cho kết quả Y HỆT ở run2.
 
-### 9.2 Run2 — đang chờ (sau khi sửa §9.1)
-- Đẩy lại nhánh thử (chỉ file đổi + backup mới), PR #7 chạy lại tự động.
-- Kỳ vọng: hết crash jsdom/ENOENT; FAIL còn lại là FAIL thật của nội dung
-  v308 (Đợt B xử lý); các file đã đúng ở run1 không đổi kết quả.
+### 9.2 Run2 — xong 01:11 20/12 (FAIL=126, crash=66) → sửa đợt 2 → Run3
+- Parity run1→run2: **499/600 khớp**; 82 crash→PASS, 11 crash→FAIL thật,
+  **0 file PASS→LOI**. jsdom shard 8 đã hết (0 lỗi module).
+- Còn 66 crash + 2 lỗi ctx canvas → sửa đợt 2: packager theo require-chain,
+  loader-template, path.join mọi chỗ, bare-const, `__dirname`→`__DIRNAME__`;
+  run-shard copy `*.md`, `content-new.js.pre-*`, `sach86-work/`, `assets/`;
+  workflow cài jsdom+canvas mọi shard. Đẩy chunk 3 (commit `8d91c4d2`).
+
+### 9.3 Run3 — xong 01:37 20/12 (FAIL=104, crash=19, cổng provenance ĐẠT)
+- Run: https://github.com/emu2812/hoctieng/actions/runs/50564142779 —
+  completed failure (~18 phút), 600 file, exit 0: 535, exit 1: 64, exit 2: 1
+  (chỉ test_gd3.js). Log + artifact: `run-logs/50564142779/`.
+- Parity run2→run3: **527/600 khớp**; 41 crash→PASS, 22 FAIL→PASS,
+  7 crash→FAIL thật, 3 cùng exit khác fails; **0 file PASS→LOI**.
+  jsdom 0 lỗi, canvas module 0 lỗi.
+- 19 crash còn lại — nguyên nhân đã xác định hết, đều là thiếu file dữ
+  liệu hoặc canvas chưa thật (không phải lỗi thiết kế shard):
+  ielts-push-check (11 file), chat-report-function.ts (gd3),
+  backup-v87-pre/index.html (đường dẫn `..` không normpath),
+  backup-v215-pre/content-new.js (PROBE_ORIG không được thay khi quét),
+  strip_v268.js (require-chain thiếu chính helper),
+  rong-lua-art/*.png (path.join(dir, biến)), 2 lỗi ctx canvas
+  (nguyên nhân gốc: `npm install-scripts approve` + `npm rebuild` chết
+  âm thầm vì tests/ không có package.json, `|| true` nuốt lỗi → canvas
+  không có binding native), test_phase2_counts (mockRun null — nghi do
+  canvas thiếu), và 2 crash parity thật với local (gd2_gd3_rest,
+  listen_v108 — để Đợt B).
+- Sửa đợt 3 → đẩy chunk 4 (commit `f34276d1`, delta 99 file) → **run4
+  đang chạy**: https://github.com/emu2812/hoctieng/actions/runs/50566668399
+  Kỳ vọng: crash còn ~2 (parity thật), 2 lỗi ctx hết, FAIL còn lại là
+  FAIL thật của nội dung v308 để Đợt B xử lý.
+
+### 9.4 Run4 — xong 02:03 20/12 (FAIL=105, crash=16, cổng provenance ĐẠT) → sửa đợt 4
+- Run: https://github.com/emu2812/hoctieng/actions/runs/50566668399 —
+  completed failure (~17 phút, 01:46–02:03 UTC), head `f34276d1`
+  (chunk 4, đã kiểm head_sha), 600 file, exit 0: 537, exit 1: 62,
+  exit 2: 1 (test_gd3.js). Log + artifact:
+  `run-logs/50566668399/` (job-*.log, artifact-*.zip,
+  extracted/combined-suite.log + s1–s8; đủ 9 artifact).
+  Đếm bằng awk toàn bộ log: 600 dòng `[n]`, FAIL=105, crash=16.
+  Shard DONE khớp tổng gộp (600 file / 105 FAIL / 16 crash).
+- Parity run3→run4: **597/600 khớp**; 2 crash→PASS
+  (test_listen_link_v87, test_v215_b_strokes_shi_ne), 1 crash→FAIL
+  thật (test_v201_hsk1_chars (1,0)→(1,1) — strip chain thiếu strip
+  cho nội dung Đợt A); **0 file PASS→LOI**. jsdom 0 lỗi, canvas
+  module 0 lỗi; bước kiểm chứng canvas đạt ("canvas OK:
+  strokeText+arcTo co that"). 2 file ctx (v113_s11_keyboard,
+  games_polish_v105) PASS (0,0) cả run3 lẫn run4 — ghi chú "2 file
+  ctx vẫn còn" ở §9.3 là sai, chúng đã hết crash từ run3.
+- 16 crash còn lại — nguyên nhân đã xác định hết:
+  1. **12 file đường tuyệt đối (lỗi harness đợt 4):** 11 file đọc
+     `ielts-push-check/*` (expand16 L3–L6, title_sync_d, video_apply
+     C2/D2/D3/D3bC3/E2/E3) + test_rong_lua_art
+     (`rong-lua-art/nen-rung-1920x1080.png`) — vẫn `ENOENT
+     /home/hatch/workspace/...` trên runner. Sửa đợt 3 chỉ làm nửa
+     việc: packager đã gồm các file trong nhánh (manifest-delta-run4
+     có đủ) nhưng run-shard.sh không đưa chúng ra runner (stage chỉ
+     copy `*.js/*.txt/*.md/*.ts` ở gốc + scratch-*/sach86-work/
+     assets/; vòng symlink chỉ gồm backup-*/v214-work/v215-work).
+     **Sửa đợt 4:** thêm `ielts-push-check` + `rong-lua-art` vào
+     vòng symlink 3 chỗ của run-shard.sh (như backup-*).
+  2. **test_gd3 (exit 2):** R1–R6 PASS (chat-report-function.ts đã
+     vào stage); R7 crash `ENOENT .../ielts-rebuild/
+     chat_reports.sql` — scanner không bắt được `BASE +
+     "/ielts-rebuild/chat_reports.sql"` (BASE là const, test_gd3.js
+     :6,280) nên file không có trong package; run-shard.sh cũng
+     không copy `*.sql`. **Sửa đợt 4:** packager bắt thêm
+     chat_reports.sql + run-shard.sh copy `*.sql` ở gốc vào stage.
+  3. **test_phase2_counts (test cũ, không phải canvas):**
+     `mockRun` null ở dòng 73. Chạy lại test này trên máy này cho
+     kết quả Y HỆT (exit=1, 7 PASS, 0 FAIL, cùng TypeError).
+     Cơ chế: từ v304 màn đầu là màn chào duy nhất onbOneHTML —
+     #landGuest/#landEn không có ở màn đầu, go('practice') vẽ lại
+     màn chào (landingNeeded() true với state mới), nút
+     [data-mocktest] không bao giờ xuất hiện. Giả thuyết canvas ở
+     §9.3 đã bị bác (canvas thật ở run4 mà crash y hệt; repro local
+     không canvas cũng crash y hệt). Ghi chú "khác local (1,1)" là
+     đọc sai: local 19/12 là 1 FAIL ở phần probe (pin 204/1024
+     trong khi nội dung trước Đợt A mới 194/974) + cùng crash ở
+     phần flow. **Sửa ở Đợt B:** cập nhật setup của test cho xong
+     onboarding trước khi go('practice').
+  4. **2 crash parity thật (để Đợt B):** test_gd2_gd3_rest
+     (`không thấy [data-skillread]`), test_listen_v108 (`không thấy
+     [data-lhub='shadowSteps']`).
+- FAIL thật: **47 file, 105 FAIL** (danh sách + dòng FAIL đầu mỗi
+  file trong log gộp). Nặng nhất: p0_rule_sweep 11 (ㅎ RR, 63 lỗi),
+  v202_rr_fix 8, v213_data 7, v273_tc_write 6, p0_canonical 5,
+  v204 4, v293_vocab 4, numbers_v96 4, v242_barrons56 3,
+  v267_practice 3, v264_tc_mock_ets 3 (P6 thiếu câu chèn — LỖI
+  THẬT), v214_f_writing 3, v294_integration_c 3, v266_cross 3.
+  Nhóm pin cũ theo nhãn "50 Viết" sai (sửa pin theo văn bản đúng):
+  v170_ui_fix 2, v213_ui 1, v267_practice 3, v113_g1_groups 1,
+  numbers_v96 4, home_clean_v84 1. test_v307_video_replace 1:
+  oEmbed 403 video tc-w11 qVp_YiFzxTA (đã thành riêng tư — cần
+  Linh quyết video thay). test_p0_new_content_gate 2: 7 điểm bắt
+  buộc thiếu chữ viết. test_v285_lint_ipa_us 2: IPA Mỹ trong thẻ
+  EN mới. v284_tc_fix 1 + v262_tc_grammar_full 1: explain
+  ngắn/thiếu rule ở mục mới.
+- **Kết luận run4:** harness đúng với 597/600 file; 16 crash còn
+  lại gồm 13 lỗi harness đợt 4, 1 test cũ, 2 parity thật. FAIL=105
+  toàn là FAIL thật của nội dung v308 + pin cũ để Đợt B xử lý.
+  PR #7 vẫn chưa merge, chưa đụng main/ruleset.
 
 ## 10. Tương thích với khung test JSON (Linh 06:51 20/12)
 - Shard runner chỉ chạy `node <file>` — test đọc JSON trực tiếp chạy y hệt,

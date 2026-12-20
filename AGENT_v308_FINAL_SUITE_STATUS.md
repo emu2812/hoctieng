@@ -69,6 +69,26 @@ config.js `043c857e…`. Tổng file test: **601**.
       vẫn < 2.000 MB). Vòng chu kỳ bị SIGTERM chết cùng redeploy (chỉ kịp 2
       lần kiểm) — khởi động lại vòng chu kỳ mới (giữ nguyên log ram_cycle.log,
       không ghi đè).
+    - 07:14 — **1.010 MB** (vòng chu kỳ khởi động lại, kiểm 1).
+    - 07:44 — **599 MB** (kiểm 2). 08:14 — **339 MB** (kiểm 3).
+      08:44 — **280 MB** (kiểm 4). 09:14 — **197 MB** (kiểm 5).
+      RAM GIẢM DẦN trong buổi sáng (1.010 → 197 MB).
+    - 09:15 — **1.291 MB** (sau redeploy lần 5, uptime 1 phút lúc 02:15 UTC;
+      vẫn < 2.000 MB). Vòng chu kỳ bị SIGTERM chết cùng redeploy.
+- [ ] 2.10 KẾT LUẬN 09:15 20/12 — BÁO PARENT (theo lệnh §2.8 mục 4):
+  - Sau **8+ giờ chờ** (01:07–09:15), RAM KHÔNG lần nào ≥ 2.000 MB sau lần
+    chạy đầu 00:41; 15 lần kiểm: cao nhất 1.291 MB, phần lớn < 1 GB, lúc thấp
+    nhất 197 MB. Redeploy 5 lần (18:06, ~20:11, ~22:02, 00:14, 02:14 UTC) —
+    mỗi lần chỉ hồi RAM lên ~1.100–1.300 MB rồi tụt dần.
+  - **SUITE GỘP CUỐI BỊ CHẶN BỞI RAM MÁY CHỦ, KHÔNG PHẢI DO LỖI NỘI DUNG.**
+    Không có cách chạy trong RAM hiện tại (node mỗi file cần 0,8–2,3 GB RSS).
+    Không tắt guard, không chạy cố.
+  - Đề nghị: thử lại đêm nay ~03:00+07 khi RAM thường rảnh (cơ chế chu kỳ đã
+    có sẵn trong `scratch-v308/ram_cycle.log` + runner đã sửa; chạy lại vòng
+    chu kỳ là xong). Hoặc parent quyết chạy vào cửa sổ khác.
+  - Trạng thái lúc báo: cây nháp index `632d843e…` (đã sửa nhãn), content-new
+    `66501561…`, cache v312; thư mục suite_v308/ trống (log cũ đã archive);
+    không có tiến trình suite nào đang chạy.
 - [ ] 2.4 SỰ CỐ 01:07 20/12 — SUITE DỪNG + VÒNG CHỜ CHẾT (đã ghi, đang xử lý):
   - Lần chạy 1 chết không rõ nguyên nhân trước 17:54 UTC (nhiều khả năng OOM-kill
     khi RAM chỉ còn ~1 GB; test_account.js đã dùng 2,3 GB RSS) → vòng chờ khởi
