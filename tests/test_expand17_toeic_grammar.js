@@ -57,7 +57,7 @@ w.eval(fs.readFileSync(DIR + "/config.js", "utf8") + "\n" +
   fs.readFileSync(DIR + "/content-new.js", "utf8") + "\n" + inlines +
   "\n;window.__TCG = TC_GRAMMAR; window.__TCL = TC_LISTEN; window.__TCR = TC_READ; window.__TCV = TC_VOCAB; window.__TCK = TC_CHECK_ALL; window.__TCML = TC_MOCK_L; window.__TCMR = TC_MOCK_R;");
 const G = w.eval("__TCG");
-check("TOEIC dot 17B: tong tram TC_GRAMMAR = 52 (SUA 19/12 v308: 40->52, +12 tram g40-g51 Dot A v308) (22 cu + 10 moi v191 + 2 moi v193 + 1 moi v213 dot C P2-11 phan tu lam tinh tu, chi o hub; SUA 27/11 v262: +5 muc TC-33..TC-37)", G.length === 52, "got " + G.length);
+check("TOEIC dot 17B: tong tram TC_GRAMMAR = 58 (SUA 20/12 v310 F3: 52->58, +6 tram g52-g57; SUA 19/12 v308: 40->52, +12 tram g40-g51 Dot A v308) (22 cu + 10 moi v191 + 2 moi v193 + 1 moi v213 dot C P2-11 phan tu lam tinh tu, chi o hub; SUA 27/11 v262: +5 muc TC-33..TC-37)", G.length === 58, "got " + G.length);
 check("TOEIC dot 17B: 12 tram cu giu nguyen ten, dung thu tu (SUA 31/10 dot 18: level sua theo noi dung — g3 450, g4/g5/g9 600, g7 750, g10 750; g8 giu 750; ten + quiz khong doi)",
   JSON.stringify(G.slice(0, 12).map(g => [g.name, g.level])) === JSON.stringify(OLD12),
   JSON.stringify(G.slice(0, 12).map(g => [g.name, g.level])));

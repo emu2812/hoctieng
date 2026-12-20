@@ -120,7 +120,7 @@ console.log("\n== D: lo trinh chang 450 + tong buoc ==");
   const S = w.__TCS;
   const lens = S.map(st => st.steps.length);
   const totSteps = lens.reduce((a, b) => a + b, 0);
-  check("D1 chang TC = 145/306/173/192/143/145 buoc (tong 1104 (SUA 19/12 v308: [304,172,189,143]=808->[145,306,173,192,143,145]=1104); SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808; SUA 02/12 v273: +14 bai Viet w14-w27, 790->804; SUA 29/11 v268 V2+V3: +18 tram g22-g39 +6 bai doc r120-r125 vao lo trinh, 766->790; SUA 29/11 v266 W6: +4 phat am p8-p11 +12 van hoa, 750->766; chang 450: 237 -> 282; SUA 22/11 v236: 237->278, 669->710; SUA 23/11 v242: 278->282, 710->714; SUA 29/11 v266 W4: +8 nhap vai + 4 phat am, 714->750); SUA 04/12 v280: buoc TC 301->304 (804->807)", JSON.stringify(lens) === "[145,306,173,192,143,145]" && totSteps === 1104, lens.join("/") + " tong " + totSteps);
+  check("D1 chang TC = 148/306/173/192/143/148 buoc (tong 1110 (SUA 21/12 v310 GĐ3: 1104->1110 do F3 +6 tram TC; SUA 19/12 v308: [304,172,189,143]=808->[145,306,173,192,143,145]=1104); SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808; SUA 02/12 v273: +14 bai Viet w14-w27, 790->804; SUA 29/11 v268 V2+V3: +18 tram g22-g39 +6 bai doc r120-r125 vao lo trinh, 766->790; SUA 29/11 v266 W6: +4 phat am p8-p11 +12 van hoa, 750->766; chang 450: 237 -> 282; SUA 22/11 v236: 237->278, 669->710; SUA 23/11 v242: 278->282, 710->714; SUA 29/11 v266 W4: +8 nhap vai + 4 phat am, 714->750); SUA 04/12 v280: buoc TC 301->304 (804->807)", JSON.stringify(lens) === "[148,306,173,192,143,148]" && totSteps === 1110, lens.join("/") + " tong " + totSteps);
   const st0 = S[1].steps; /* SUA 19/12 v308: chang 450 la S[1] (chang 200 chen dau) */
   const news = []; for (let i = 319; i <= 332; i++) news.push("v" + i);
   check("D2 14/14 buoc v319-v332 deu nam trong chang 450", news.every(v => st0.indexOf(v) >= 0), news.filter(v => st0.indexOf(v) < 0).join(","));
@@ -137,9 +137,9 @@ console.log("\n== E: cache v235 + sach se chuoi cu ==");
 {
   const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
   const cnSrc = fs.readFileSync(DIR + "/content-new.js", "utf8");
-  const nV268 = (swSrc.match(/ielts-cache-v313/g) || []).length;
+  const nV268 = (swSrc.match(/ielts-cache-v314/g) || []).length;
   const nV267 = (swSrc.match(/ielts-cache-v304/g) || []).length;
-  check("E1 sw.js CACHE_VERSION = ielts-cache-v313 (phu dinh an toan: v280 === 0 && v281 === 1) (SUA 23/11 v245: am phu dinh v244->v245 theo bai hoc v228; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294", swSrc.includes('"ielts-cache-v313"') && nV267 === 0 && nV268 === 1, "v280=" + nV267 + " v281=" + nV268);
+  check("E1 sw.js CACHE_VERSION = ielts-cache-v314 (phu dinh an toan: v280 === 0 && v281 === 1) (SUA 23/11 v245: am phu dinh v244->v245 theo bai hoc v228; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294", swSrc.includes('"ielts-cache-v314"') && nV267 === 0 && nV268 === 1, "v280=" + nV267 + " v281=" + nV268);
   check("E2 content-new.js + sw.js khong con chuoi 'Bổ sung tương đương'", !cnSrc.includes("Bổ sung tương đương") && !swSrc.includes("Bổ sung tương đương"));
   check("E3 content-new.js + sw.js khong con chuoi 'TSL'", !cnSrc.includes("TSL") && !swSrc.includes("TSL"));
   check("E4 sw.js ghi ro nguon ETS/IIBC trong comment v235", swSrc.includes("ETS/IIBC"));

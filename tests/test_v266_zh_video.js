@@ -44,7 +44,7 @@ const norm = s => String(s || "").replace(/\s+/g, " ").trim();
 const mmss = s => Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
 
 // ---------- 0. Cache v267 + không chuỗi cấm ----------
-check("C0 sw.js CACHE_VERSION = ielts-cache-v313, 0 lần v268; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v313"') && (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v313/g) || []).length === 1);
+check("C0 sw.js CACHE_VERSION = ielts-cache-v314, 0 lần v268; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v314"') && (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v314/g) || []).length === 1);
 check("C0b không chuỗi cấm Wav2Vec2", htmlSrc.indexOf("Wav2Vec2") < 0 && contentNewSrc.indexOf("Wav2Vec2") < 0);
 
 // ---------- Z1: dữ liệu 62 âm ----------

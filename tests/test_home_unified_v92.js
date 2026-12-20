@@ -98,7 +98,7 @@ function frameOK(w, label) {
 }
 
 /* ---- A. sw.js ---- */
-check("A1 sw.js CACHE_VERSION đã lên ielts-cache-v313 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v313") >= 0);
+check("A1 sw.js CACHE_VERSION đã lên ielts-cache-v314 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v314") >= 0);
 
 /* ---- B. EN returning (khách, 19 mục đến hạn như ảnh Bùi) — khung v84 giữ nguyên ---- */
 {
@@ -190,6 +190,35 @@ state.hard = h; saveState(); go('home');`);
   check("B2x (SUA v304 FIX-B2X-DAILY) Câu biểu đạt mỗi ngày 1 lần/ngày: bài đầu '" + ph.en + "' hiện đúng 1 lần sau .summarybox, bấm Lưu ghi state + thẻ vẫn hiện, bài thứ hai cùng ngày ẩn, sang ngày mới hiện lại, không trùng ở tab nào",
     card1 === 1 && afterSum && flagToday && savedOk && cardStays && savedLabel && prim1 === 1 && card2 === 0 && prim2 === 1 && card3 === 1 && prim3 === 1 && foundTab === "",
     "bai1=" + card1 + " sauSummary=" + afterSum + " coNgay=" + flagToday + " luu=" + savedOk + " theVanHien=" + cardStays + " daLuu=" + savedLabel + " nutChinh1=" + prim1 + " bai2=" + card2 + " nutChinh2=" + prim2 + " ngayMoi=" + card3 + " nutChinh3=" + prim3 + " tabTrung=" + (foundTab || "khong"));
+}
+
+/* ---- B2x-2. SUA v310 B2X-1: bấm "Làm lại" rồi học lại xong CÙNG bài CÙNG ngày -> thẻ KHÔNG hiện lại.
+   (Guard mới trong u8DailyHTML(): thẻ chỉ hiện ở lần gọi đầu tiên trong phiên trang, hoặc khi
+   thẻ đang nằm trong DOM lúc vẽ lại CÙNG màn kết quả (vd sau bấm Lưu); "Làm lại" thay màn kết quả
+   bằng màn làm bài nên thẻ không còn trong DOM -> lần xong thứ hai cùng ngày trả "".
+   Xem fixspec_logic.md §B2X + index.html u8DailyHTML().) */
+{
+  const w = loadWindow();
+  w.eval("state.entrySkipped = true; saveState(); go('home')");
+  const ph = w.eval("u8DayPhrase()");
+  w.eval("state.trackChosen=true;state.authSkipped=true;state.entryPlaced={band:'Band 4,0'};state.entrySkipped=true;state.zhEntrySkipped=true;state.tcEntryPlaced=true;state.tcEntrySkipped=true;state.tpEntryPlaced=true;state.tpEntrySkipped=true;state.t5EntryPlaced=true;state.t5EntrySkipped=true;if(typeof landingBypass!=='undefined')landingBypass=true;");
+  const toResult = (type, idx) => {
+    w.eval("(function(){try{openLesson({type:'" + type + "',idx:" + idx + ",theoryDone:true,quiz:true,qi:0,streak:0,wrongs:0,revealed:false,hint:'',answered:false});return 1;}catch(e){return 'ERR '+e.message}})()");
+    w.eval("(function(){try{curLesson.qi=9999;render();return 1;}catch(e){return 'ERR '+e.message}})()");
+  };
+  const cardN = () => qa(w, "#app #u8DailyPhrase").length;
+  /* Bài đầu tiên trong ngày: thẻ hiện đúng 1 lần */
+  toResult("skillSpeak", 0);
+  const card1 = cardN();
+  const dayKey1 = w.eval("state.u8 && state.u8.lastDailyShown") + "/" + w.eval("state.u8 && state.u8.lastDailyKey");
+  /* Bấm "Làm lại" ở màn kết quả -> học lại xong cùng bài cùng ngày: thẻ KHÔNG hiện lại */
+  const redo = q(w, "#btnRedo");
+  let redoClicked = false, card2 = -1;
+  if (redo) { redo.click(); redoClicked = true; toResult("skillSpeak", 0); card2 = cardN(); }
+  const dayKey2 = w.eval("state.u8 && state.u8.lastDailyShown") + "/" + w.eval("state.u8 && state.u8.lastDailyKey");
+  check("B2x-2 (SUA v310 B2X-1) Làm lại rồi học lại xong cùng bài cùng ngày: thẻ KHÔNG hiện lại, ngày/khóa vẫn nguyên",
+    card1 === 1 && redoClicked && card2 === 0 && dayKey1 === dayKey2 && dayKey2.split("/")[0] === w.eval("todayStr()"),
+    "bai1=" + card1 + " redo=" + redoClicked + " bai1-lan2=" + card2 + " ngayKhoa1=" + dayKey1 + " ngayKhoa2=" + dayKey2);
 }
 
 /* ---- C. EN fresh — chào mừng + FAQ trong details đóng ---- */

@@ -54,7 +54,7 @@ function txt(w, sel) { const el = w.document.querySelector(sel); return el ? (el
 
 (async function main() {
   // ---------- S0. Cache v166 ----------
-  check("S0 cache v166 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v313"') >= 0, "");
+  check("S0 cache v166 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v314"') >= 0, "");
 
   // ---------- A. F0 — dữ liệu ----------
   {

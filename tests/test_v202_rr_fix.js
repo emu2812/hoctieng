@@ -158,6 +158,13 @@ const V301_FIX_V202 = JSON.parse(fs.readFileSync(path.join(DIR, "v301_fix_v202.j
 function isV301WriterDiff(label, i, j, k, v) {
   return (k === "use" || k === "err") && V301_FIX_V202[label + ":" + i + ":" + j + ":" + k] === (v === undefined ? null : v);
 }
+/* SUA 21/12 v310 GĐ3: the EN resume trong bo "Việc làm thêm của sinh viên" (the [18], Band 4,5) duoc GĐ2 them truong use "Người Anh hay gọi là “CV”; giọng Mỹ đọc /ˈɹezəmeɪ/." (CV/IPA) — pre (v202_pre_en.json) khong co use. Chi chap nhan dung 1 the nay, dung gia tri nay (so sau khi chuan hoa ɹ->r nhu valDiff). */
+const V310_RESUME_USE = "Người Anh hay gọi là “CV”; giọng Mỹ đọc /ˈɹezəmeɪ/.";
+function isV310ResumeUse(label, topic, j, k, liveV, preV) {
+  if (label !== "EN" || topic !== "Việc làm thêm của sinh viên" || j !== 18 || k !== "use") return false;
+  if (preV !== undefined && preV !== "") return false;
+  return normRho(liveV) === normRho(V310_RESUME_USE);
+}
 /* SUA 20/12 v308 vong 3 (integrator): G6 I1b doi r->ɹ trong van xuoi IPA o truong
    use/err (do that bang probe jsdom: breach /briːtʃ/->/bɹiːtʃ/, resume /rɪˈzuːm/->/ɹɪˈzuːm/
    + /ˈrezəmeɪ/->/ˈɹezəmeɪ/, fragile /ˈfrædʒaɪl/->/ˈfɹædʒaɪl/, umbrella /ʌmˈbrelə/->/ʌmˈbɹelə/,
@@ -224,6 +231,7 @@ function diffVsPre(live, prePath, allowField, label) {
         if (k === allowField) return;
         if (k === "use" && (isL14UseAppend(c, cb[j]) || isFdEndupUseNote(c, cb[j]))) return; // SUA 08/12 v287 L14: ghi chu "Phân biệt: " append vao use; SUA 08/12 v287 F-D ENDUP: ghi chu "Ôn lại: ..." duoc chap nhan
         if (isV301WriterDiff(label, i, j, k, c[k])) return; // SUA 14/12 v301 WR-*: use/err dung gia tri writer jsonl
+        if (isV310ResumeUse(label, s.topic, j, k, c[k], cb[j][k])) return; // SUA 21/12 v310 GĐ3: the EN resume them truong use
         if (l2old && cb[j].w === l2old && (k === "w" || k === "vi" || k === "ex" || k === "exv" || k === "col")) return;
         if (valDiff(k, c[k], cb[j][k])) { d++; if (ex.length < 3) ex.push(label + "[" + (s.topic || i) + "][" + j + "]." + k); }
       });
@@ -238,7 +246,7 @@ function diffVsPre(live, prePath, allowField, label) {
   }
   /* SUA 15/12 v303 L-08: cho phep EN thieu DUNG 1 bo cu — "Từ vựng lớp học đầu tiên|Band 0" doi ten thanh "Chào hỏi và giới thiệu|Band 0" + bo cu doi thanh bo phu khong band ("Từ vựng lớp học đầu tiên (bổ trợ)|") nen khoa cu khong con khop. */
   const missingOk = label === "EN" && missingSets === 1 && missingKeys.length === 1 && missingKeys[0] === "Từ vựng lớp học đầu tiên|Band 0";
-  check(label + " 0 diff ngoài trường " + allowField + (extraSets ? " (SUA v213: +" + extraSets + " bo moi, so theo topic|band)" : "") + "; SUA 14/12 v301 WR-*: use/err dung gia tri writer jsonl (V301_FIX_V202)", d === 0 && (missingSets === 0 || missingOk), ex.join("; ") || (d + " diff") + (missingSets ? " thieu " + missingSets + " bo cu: " + missingKeys.join(", ") : ""));
+  check(label + " 0 diff ngoài trường " + allowField + (extraSets ? " (SUA v213: +" + extraSets + " bo moi, so theo topic|band)" : "") + "; SUA 14/12 v301 WR-*: use/err dung gia tri writer jsonl (V301_FIX_V202) (SUA 21/12 v310 GĐ3: +1 ngoai le use the EN resume — isV310ResumeUse)", d === 0 && (missingSets === 0 || missingOk), ex.join("; ") || (d + " diff") + (missingSets ? " thieu " + missingSets + " bo cu: " + missingKeys.join(", ") : ""));
   return changed;
 }
 const tpChangedSets = diffVsPre(w.__TP, path.join(DIR, "v202_pre_tp.json"), "r", "TP");
@@ -314,7 +322,7 @@ check("TC 6.226 thẻ (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 b�
 check("SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; TP 8.896 thẻ (SUA 19/12 v308 Dot A: 4865->8807 do +3942 the TP moi; SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: 4854->4848 do L14 drop 6 the TP trung khoang trang; SUA 05/12 v284: 4843->4854 do +11 the so thu tu TP moi)", countCards(w.__TP) === 8896, "đếm được " + countCards(w.__TP));
 
 /* ---- (g) cache v202 ---- */
-check("sw.js CACHE_VERSION = ielts-cache-v313 (SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v313"'));
+check("sw.js CACHE_VERSION = ielts-cache-v314 (SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v314"'));
 
 /* ---- (h) chuỗi cấm = 0 ---- */
 check("Wav2Vec2 = 0 (index)", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0);

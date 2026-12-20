@@ -187,7 +187,7 @@ function main() {
       const o = os[bi];
       if (!o) { /* chang moi TC (200/960): khong co backup — chi kiem dan xen + so buoc */
         const types0 = kindsOf(st.steps, lmap);
-        check(label + " chang " + i + " (moi v308) 145 buoc", st.steps.length === 145, "got " + st.steps.length);
+        check(label + " chang " + i + " (moi v308) 148 buoc (SUA 21/12 v310 GĐ3: 145->148 do F3 +6 tram TC — ca 2 chang moi 200/960 deu +3)", st.steps.length === 148, "got " + st.steps.length);
         check(label + " chang " + i + " (moi v308) maxRun <= 10", maxrun(types0) <= 10, "maxRun=" + maxrun(types0));
         check(label + " chang " + i + " (moi v308) cua 10 buoc co >= 2 loai", win10ok(types0));
         return;

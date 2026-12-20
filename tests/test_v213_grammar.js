@@ -75,8 +75,8 @@ check("B3 EN co muc narrative tenses (ke chuyen bang thi qua khu), explain <=150
   })());
 
 /* ---- C. TC: 34 -> 35, quiz 204 -> 210 ---- */
-check("C1 TC_GRAMMAR = 52 (SUA 19/12 v308: 40 -> 52 do Đợt A them 12 muc ngu phap TC; SUA 27/11 v262: 35 -> 40)", G("TC_GRAMMAR.length") === 52, "n=" + G("TC_GRAMMAR.length"));
-check("C2 TC quiz tong = 312 (SUA 19/12 v308: 240 -> 312 do Đợt A; SUA 27/11 v262: 210 -> 240)", G("TC_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)") === 312,
+check("C1 TC_GRAMMAR = 58 (SUA 21/12 v310 GĐ3: 52 -> 58 do F3 them 6 tram TC A1/C1; SUA 19/12 v308: 40 -> 52 do Đợt A them 12 muc ngu phap TC; SUA 27/11 v262: 35 -> 40)", G("TC_GRAMMAR.length") === 58, "n=" + G("TC_GRAMMAR.length"));
+check("C2 TC quiz tong = 348 (SUA 21/12 v310 GĐ3: 312 -> 348 do F3 them 6 tram x 6 quiz; SUA 19/12 v308: 240 -> 312 do Đợt A; SUA 27/11 v262: 210 -> 240)", G("TC_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)") === 348,
   "n=" + G("TC_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)"));
 check("C3 TC co muc phan tu interested/interesting, 6 quiz",
   (function () {

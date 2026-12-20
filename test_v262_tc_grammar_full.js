@@ -26,8 +26,8 @@ function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL
 
 const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
 check("sw.js CACHE_VERSION v269 (am phu dinh v268===0 && v269===1) (SUA 27/11 v263)",
-  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v313/g) || []).length === 1,
-  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v313/g) || []).length);
+  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v314/g) || []).length === 1,
+  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v314/g) || []).length);
 
 const cnSrc = fs.readFileSync(path.join(DIR, "content-new.js"), "utf8");
 check("khong co chuoi cam Wav2Vec2", !cnSrc.includes("Wav2Vec2"));
@@ -46,9 +46,9 @@ w.eval(fs.readFileSync(path.join(BASE, "ielts-rebuild", "config.js"), "utf8")
   + "\n;window.__C=CONTENT;");
 const G = w.eval("TC_GRAMMAR");
 
-check("TC_GRAMMAR 52 muc (SUA 19/12 v308: 40->52, +12 muc g40-g51 Dot A v308)", G.length === 52, G.length);
-check("TC_GRAMMAR quiz 312 cau (SUA 19/12 v308: 240->312)", G.reduce((n, g) => n + g.quiz.length, 0) === 312);
-check("TC_GRAMMAR vi du 144 (SUA 19/12 v308: 120->144)", G.reduce((n, g) => n + g.examples.length, 0) === 144);
+check("TC_GRAMMAR 58 muc (SUA 20/12 v310 F3: 52->58, +6 muc g52-g57; SUA 19/12 v308: 40->52, +12 muc g40-g51 Dot A v308)", G.length === 58, G.length);
+check("TC_GRAMMAR quiz 348 cau (SUA 21/12 v310: 312->348, +6 tram F3 x 6 cau; SUA 19/12 v308: 240->312)", G.reduce((n, g) => n + g.quiz.length, 0) === 348);
+check("TC_GRAMMAR vi du 156 (SUA 21/12 v310: 144->156, +12 VD o 6 tram F3; SUA 19/12 v308: 120->144)", G.reduce((n, g) => n + g.examples.length, 0) === 156);
 check("moi muc 6 quiz x 3 lua chon, a hop le",
   G.every(g => g.quiz.length === 6 && g.quiz.every(q => q.o.length === 3 && q.a >= 0 && q.a < 3)));
 
@@ -73,7 +73,7 @@ G.forEach((g, i) => {
   (g.examples || []).forEach(e => { if (!g.explain.includes(e.s)) faithBad.push(i + ":ex"); });
   if (!g.explain.includes(g.rule)) faithBad.push(i + ":rule");
 });
-check("faithfulness 52/52 muc (vi du + rule trong explain) (SUA 19/12 v308: 40/40->52/52; FAIL con lai la LOI THAT: 12 muc moi g40-g51 thieu rule trong explain, can bo sung rule)", faithBad.length === 0, faithBad);
+check("faithfulness 58/58 muc (vi du + rule trong explain) (SUA 21/12 v310: 52/52->58/58, rule F3 viet lai thanh chuoi lien tuc trong explain; SUA 19/12 v308: 40/40->52/52; FAIL con lai la LOI THAT: 12 muc moi g40-g51 thieu rule trong explain, can bo sung rule)", faithBad.length === 0, faithBad);
 
 // --- 5 muc moi idx 35-39: ten + do sau + dap an dung theo NOI DUNG ---
 const ni = JSON.parse(fs.readFileSync(path.join(DIR, "scratch-v262", "new_items.json"), "utf8"));

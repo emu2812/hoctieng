@@ -11,7 +11,7 @@
 // zh-mock-w6-01: SUA 06/12 v285 ZH-NEW-07 — dung lai thanh 缩写 (tom tat): doan van
 // truyen ke tu soan ~957 chu Han (~1.000 chu), bai mau tom tat ~404 chu Han (400字左右,
 // chi thuat lai, khong quan diem); minChars 400 giu nguyen (quy uoc noi bo).
-// cache sw.js = ielts-cache-v313 (v280 con 0 lan). SUA 04/12 v281: cache v280->v281.
+// cache sw.js = ielts-cache-v314 (v280 con 0 lan). SUA 04/12 v281: cache v280->v281.
 // Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v280_numbers_zh.js
 // tai ~/workspace/ielts-rebuild/
 const fs = require("fs");
@@ -79,8 +79,8 @@ const tcStages = get("TC_STAGES");
 check("TC_STAGES[1]: 306 buoc + co v378/v379/v380 (SUA 19/12 v308: chang 200 chen dau, bo so dem gio o chang 450 = chi so 1, 304->306 buoc)",
   tcStages[1].steps.length === 306 && ["v378", "v379", "v380"].every(v => tcStages[1].steps.includes(v)),
   "got " + tcStages[1].steps.length);
-check("TC_STAGES: tong buoc [145,306,173,192,143,145] = 1104 (SUA 19/12 v308: 6 chang, +290 buoc A4/A4-b; SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808)",
-  JSON.stringify(tcStages.map(s => s.steps.length)) === "[145,306,173,192,143,145]");
+check("TC_STAGES: tong buoc [148,306,173,192,143,148] = 1110 (SUA 21/12 v310 GĐ3: 1104->1110 do F3 +6 tram TC; SUA 19/12 v308: 6 chang, +290 buoc A4/A4-b; SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808)",
+  JSON.stringify(tcStages.map(s => s.steps.length)) === "[148,306,173,192,143,148]");
 
 // ---------- 4. EN: bo "So dem bo sung" cuoi kho ----------
 const enNew = EN.find(function (s) { return s.topic === "Số đếm bổ sung"; }); /* SUA 15/12 v303 L-08: bo cuoi kho gio la bo phu 422 ("Từ vựng lớp học đầu tiên (bổ trợ)"), bo so dem o idx 421 — tim theo topic thay vi lay bo cuoi */
@@ -143,7 +143,7 @@ check("zh-mock-w6-01: passage truyen ke ~1.000 chu Han (900-1050)", w6 && hanCou
 check("zh-mock-w6-01: model chi thuat lai (khong 我认为/首先/总之)", w6 && !/我认为|首先|总之/.test(w6.model));
 
 // ---------- 8. sw.js ----------
-check("sw.js: ielts-cache-v313 dung 1 lan (SUA 04/12 v281: cache v280->v281)", (swSrc.match(/ielts-cache-v313/g) || []).length === 1);
+check("sw.js: ielts-cache-v314 dung 1 lan (SUA 04/12 v281: cache v280->v281)", (swSrc.match(/ielts-cache-v314/g) || []).length === 1);
 check("sw.js: khong con ielts-cache-v304 (SUA 04/12 v281: cache v280->v281)", (swSrc.match(/ielts-cache-v304/g) || []).length === 0);
 
 console.log("TOTAL:", total, "FAIL:", fails);
