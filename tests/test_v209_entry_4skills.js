@@ -134,7 +134,7 @@ check("N8a man chon bai co nut 4 ky nang + 'Khuyên dùng' + 3 bai", (() => {
     return h.includes("4 kỹ năng") && h.includes("Khuyên dùng") && h.includes("Chọn 1 trong 3 bài") && h.includes('data-entrypart="four"');
   } catch (e) { return false; }
 })());
-check("N8b sw.js cache v210; SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v312"));
+check("N8b sw.js cache v210; SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v313"));
 
 /* N9: render smoke — intro + ket qua ghi dung state. */
 check("N9a intro 4 ky nang render duoc (nut Bat dau kiem tra)", (() => {

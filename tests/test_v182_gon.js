@@ -86,7 +86,7 @@ function navLabels(w) { return qa(w, "#appSidebarNav .home-navbtn").map(b => nor
 
 (async function () {
   /* ---------- C0. Cache + chuỗi cấm ---------- */
-  check("C0-cache-v182; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v312"') >= 0, "sw.js phải bump ielts-cache-v201");
+  check("C0-cache-v182; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v313"') >= 0, "sw.js phải bump ielts-cache-v201");
   check("C0-no-wav2vec2 (QT-09)", htmlSrc.indexOf("Wav" + "2Vec2") < 0 && cnSrc.indexOf("Wav" + "2Vec2") < 0, "không có chuỗi cấm trong index/content-new");
   check("C0-no-hoc-xong-data", cnSrc.indexOf("Học xong:") < 0, "content-new không còn tiền tố Học xong:");
 

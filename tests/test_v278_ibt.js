@@ -1,7 +1,7 @@
 // v278: probe thi thu TOPIK IBT (I + II) — chi do, khong sua noi dung.
 // IBT1_L/R 26/26, IBT2_L/R/W 30/30/3; 0 script/passage trung PBT mock;
 // tpEstIBT1/2 dung nguong; 1 dong ho 70'/125'; nut IBT hien trong man PBT;
-// cache sw.js = ielts-cache-v312. SUA 04/12 v281: cache v280->v281.
+// cache sw.js = ielts-cache-v313. SUA 04/12 v281: cache v280->v281.
 // Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v278_ibt.js
 // tai ~/workspace/ielts-rebuild/
 const fs = require("fs");
@@ -119,8 +119,8 @@ check("IBT2: khong co man nghi giua gio", !/Nghỉ giữa giờ/.test(doc.getEle
 check("IBT2: Viet hien du 3 ten nhiem vu 51/53/54", /Viết 51/.test(doc.getElementById("tpIBT2Body").innerHTML) && /Viết 53/.test(doc.getElementById("tpIBT2Body").innerHTML) && /Viết 54/.test(doc.getElementById("tpIBT2Body").innerHTML));
 
 // ---------- 9. Cache v278 ----------
-check("sw.js CACHE_VERSION = ielts-cache-v312; SUA 11/12 v294: cache v293->v294", (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0] === 'var CACHE_VERSION = "ielts-cache-v312"', "got: " + (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0]);
-check("sw.js khong con chuoi ielts-cache-v304; SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0, "con " + (swSrc.match(/ielts-cache-v312/g) || []).length + " lan");
+check("sw.js CACHE_VERSION = ielts-cache-v313; SUA 11/12 v294: cache v293->v294", (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0] === 'var CACHE_VERSION = "ielts-cache-v313"', "got: " + (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0]);
+check("sw.js khong con chuoi ielts-cache-v304; SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0, "con " + (swSrc.match(/ielts-cache-v313/g) || []).length + " lan");
 
 w.eval("if(tpMockTimer){clearInterval(tpMockTimer);tpMockTimer=null;}");
 console.log("TOTAL " + total + " FAIL " + fails);
