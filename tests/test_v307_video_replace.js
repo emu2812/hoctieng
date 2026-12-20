@@ -2,6 +2,8 @@
 // (1) ATFJO7WDYuI (oEmbed 403) -> O40jUwWcCiQ, cùng kênh Zhuzhu Chinese, HSK 1–2, tuyển tập 2 giờ.
 // (2) PDE5BwIKR1w (oEmbed 404, kênh Ms Hoa TOEIC Official đã bị YouTube chấm dứt)
 //     -> qVp_YiFzxTA: KHÔI PHỤC video gốc trước v286 (Ms Thắm TOEIC, Part 6, 2026).
+//     SUA 20/12/2026: qVp_YiFzxTA chết/private (oEmbed 403) -> thay bằng 0KlC00h5x98
+//     "Mẹo thi Part 6" (Tiếng Anh Mỗi Ngày) theo quyết Linh 20/12.
 // Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v307_video_replace.js
 // tại ~/workspace/ielts-rebuild/
 const fs = require("fs");
@@ -43,24 +45,24 @@ check("listenExtra6 title dung", le6 && le6.title === "2-Hour All-in-One Everyda
 check("listenExtra6 channel = Zhuzhu Chinese (cung kenh video cu)", le6 && le6.channel === "Zhuzhu Chinese", le6 && le6.channel);
 check("listenExtra6 note ghi 52 hoi thoai", le6 && String(le6.note).includes("52 hội thoại"), le6 && le6.note);
 
-// ---------- 3. tc-w11: bản ghi khôi phục ----------
+// ---------- 3. tc-w11: bản ghi thay thế 20/12 (video cũ qVp_YiFzxTA chết/private) ----------
 const w11 = get("(function(){ var hit=null; VIDEO_NEW.forEach(function(v){ if(v && v.key==='tc-w11') hit=v; }); return hit; })()");
 check("tc-w11 ton tai trong VIDEO_NEW", !!w11, JSON.stringify(w11));
-check("tc-w11 id = qVp_YiFzxTA", w11 && w11.id === "qVp_YiFzxTA", w11 && w11.id);
-check("tc-w11 title dung", w11 && w11.title === "MAX ĐIỂM TOEIC READING PART 6 | CẬP NHẬT ĐỀ TOEIC 2026 | MS THẮM TOEIC", w11 && w11.title);
-check("tc-w11 channel = Ms Thắm TOEIC", w11 && w11.channel === "Ms Thắm TOEIC", w11 && w11.channel);
+check("tc-w11 id = 0KlC00h5x98", w11 && w11.id === "0KlC00h5x98", w11 && w11.id);
+check("tc-w11 title dung", w11 && w11.title === "Mẹo thi Part 6", w11 && w11.title);
+check("tc-w11 channel = Tiếng Anh Mỗi Ngày", w11 && w11.channel === "Tiếng Anh Mỗi Ngày", w11 && w11.channel);
 check("tc-w11 lang/level/verify giu nguyen", w11 && w11.lang === "Dạy bằng tiếng Việt" && w11.level === "TOEIC · Đọc" && w11.verify === "B", w11 && (w11.lang + " / " + w11.level + " / " + w11.verify));
-check("tc-w11 note khoi phuc dung BAK", w11 && w11.note === "Cập nhật đề TOEIC Reading Part 6 (05/2026): chữa đề, phân tích đáp án; giáo viên lên hình.", w11 && w11.note);
+check("tc-w11 note meo Part 6 dung", w11 && w11.note === "Mẹo làm bài TOEIC Reading Part 6: nhận diện manh mối, chọn đáp án nhanh, tránh bẫy thường gặp; dạy bằng tiếng Việt.", w11 && w11.note);
 
 // ---------- 4. Render ----------
 const slotHtml = get("videoSlotLazyHTML('zhPractice:listenExtra6')");
 check("listenExtra6 render lazy: data-vid O40jUwWcCiQ", typeof slotHtml === "string" && slotHtml.includes('data-vid="O40jUwWcCiQ"'), String(slotHtml).slice(0, 200));
 check("listenExtra6 render lazy: anh dai dien ytimg O40", typeof slotHtml === "string" && slotHtml.includes("i.ytimg.com/vi/O40jUwWcCiQ/hqdefault.jpg"), String(slotHtml).slice(0, 200));
 check("listenExtra6 render lazy: khong co 'Sap co' / chua co video", typeof slotHtml === "string" && !slotHtml.includes("chưa có video cho trạm này"), String(slotHtml).slice(0, 200));
-const found = get("myLinkFindVideo('qVp_YiFzxTA')");
-check("myLinkFindVideo('qVp_YiFzxTA') tim duoc tc-w11", found && found.key === "tc-w11", JSON.stringify(found));
-const parse = get("parseListenUrl('https://www.youtube.com/watch?v=qVp_YiFzxTA')");
-check("parseListenUrl qVp -> youtube videoId qVp", parse && parse.kind === "youtube" && parse.videoId === "qVp_YiFzxTA", JSON.stringify(parse));
+const found = get("myLinkFindVideo('0KlC00h5x98')");
+check("myLinkFindVideo('0KlC00h5x98') tim duoc tc-w11", found && found.key === "tc-w11", JSON.stringify(found));
+const parse = get("parseListenUrl('https://www.youtube.com/watch?v=0KlC00h5x98')");
+check("parseListenUrl 0Kl -> youtube videoId 0Kl", parse && parse.kind === "youtube" && parse.videoId === "0KlC00h5x98", JSON.stringify(parse));
 const parse2 = get("parseListenUrl('https://www.youtube.com/watch?v=O40jUwWcCiQ')");
 check("parseListenUrl O40 -> youtube videoId O40", parse2 && parse2.kind === "youtube" && parse2.videoId === "O40jUwWcCiQ", JSON.stringify(parse2));
 
@@ -76,7 +78,7 @@ function oembed(id) {
     req.on("timeout", () => { req.destroy(); resolve({ id, http: 0, err: "timeout" }); });
   });
 }
-Promise.all([oembed("O40jUwWcCiQ"), oembed("qVp_YiFzxTA")]).then((rs) => {
+Promise.all([oembed("O40jUwWcCiQ"), oembed("0KlC00h5x98")]).then((rs) => {
   rs.forEach((r) => {
     check("oEmbed 200 " + r.id, r.http === 200, JSON.stringify(r));
   });

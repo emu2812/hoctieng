@@ -88,11 +88,11 @@ function clickTab(tab) { const b = d.querySelector('[data-tab="' + tab + '"]'); 
     ev("TC_STAGES[1].steps.indexOf('w1') < TC_STAGES[1].steps.indexOf('c0') && TC_STAGES[4].steps.indexOf('w7') < TC_STAGES[4].steps.indexOf('c3') && TC_STAGES[4].steps.indexOf('w13') < TC_STAGES[4].steps.indexOf('c3')"));
   check("Chang van ket check,mock (c,m)",
     ev("TC_STAGES.every(function(s){return s.steps.slice(-2).map(function(x){return x[0];}).join(',')==='c,m';})"));
-  check("Moi chang 7/8/8/6/6/7 bai Viet (SUA 19/12 v308: 8/8/6/6 -> 7/8/8/6/6/7, 6 chang; chang 450/600/750/900 gio la stages[1]/[2]/[3]/[4]; SUA 02/12 v273: +14 bai Viet w14-w27; SUA v214: w8-w10 chang 450, w11-w12 chang 600, w13 chang 900); bai Viet cu dung truoc bai Noi — TRU chang 450: w1 dung SAU s0 theo thu tu dan xen moi (' + SUA_S1B + ') — LUU Y 19/12 v308: sau dan xen lai chang 450, w1 hien TRUOC s0 (idx 271<290) nen phan ngoai le nay FAIL, la LOI THAT thuoc cum dan xen lai, KHONG sua dieu kien",
+  check("Moi chang 7/8/8/6/6/7 bai Viet (SUA 19/12 v308: 8/8/6/6 -> 7/8/8/6/6/7, 6 chang; chang 450/600/750/900 gio la stages[1]/[2]/[3]/[4]; SUA 02/12 v273: +14 bai Viet w14-w27; SUA v214: w8-w10 chang 450, w11-w12 chang 600, w13 chang 900); bai Viet cu dung truoc bai Noi — TRU chang 450: w1 dung SAU s0 theo thu tu dan xen moi (' + SUA_S1B + ') — SUA 20/12 v308 Dot B (integrator): sau dan xen lai (fix_01: guard 304->306 + ORDER += 'x'), w1 dung SAU s0 (idx 71>38) nen phan ngoai le nay PASS; truoc fix_01, w1 hien TRUOC s0 (idx 271<290) nen FAIL (loi that cum dan xen lai)",
     ev("JSON.stringify(TC_STAGES.map(function(s){return s.steps.filter(function(x){return x[0]==='w';}).length;}))==='[7,8,8,6,6,7]' && TC_STAGES[1].steps.indexOf('w1') > TC_STAGES[1].steps.indexOf('s0') && [2,3,4].every(function(i){return TC_STAGES[i].steps.indexOf('w'+((i-1)*2+1)) < TC_STAGES[i].steps.indexOf('s'+((i-1)*2));})"));
   const msW = ev("Object.keys(MILESTONES.tc).filter(function(k){return MILESTONES.tc[k].kind==='write';})");
-  check("Cot moc Viet TC van 1 (tc:750), khong doi",
-    msW && msW.length === 1 && msW[0] === "750" && Object.keys(ev("MILESTONES.tc")).length === 4, JSON.stringify(msW));
+  check("Cot moc Viet TC van 1 (tc:750), tong cot moc TC 4->6 (SUA 20/12 v308 Dot B G2-TC: +200 speak, +960 listen)",
+    msW && msW.length === 1 && msW[0] === "750" && Object.keys(ev("MILESTONES.tc")).length === 6, JSON.stringify(msW));
 
   // ---------- B. Duong nguoi dung: Ban do -> bam nut buoc Viet w0 ----------
   try { const lg = q("#landGuest"); if (lg) lg.click(); const le = q("#landEn"); if (le) le.click(); } catch (e) {}
@@ -202,8 +202,8 @@ function clickTab(tab) { const b = d.querySelector('[data-tab="' + tab + '"]'); 
   check("5 cham thanh thao TC: hang Viết co that, tong 42 (SUA 19/12 v308: 28->42 Dot A v308; SUA 02/12 v273: +14 bai Viet w14-w27; SUA v214: +6 bai w8-w13)",
     !!wRow && !wRow.none && wRow.total === 42, JSON.stringify(wRow));
   const sk = ev("trackSkillRows89('tc')");
-  check("Muc do tung ky nang TC: co hang Viết 1/42 (2%) — 244 buoc hoc dau chang 450 hien khong chua buoc Viet nao (dan xen lai day buoc Viet ve sau), chi w0 (xong o muc B) dem duoc (SUA 19/12 v308: 6/28 -> 1/42; giam 6->1 la HE QUA CUM DAN XEN LAI chang 450, xem bao cao; SUA 02/12 v273: do that trackSkillRows89 sau 240 buoc hoc dau; ' + SUA_S1C + '; SUA v214: +6 bai w8-w13)",
-    typeof sk === "string" && sk.indexOf("Viết: 1/42") >= 0, String(sk).slice(0, 400));
+  check("Muc do tung ky nang TC: co hang Viết 6/42 (14%) — 244 buoc hoc dau chang 450 chua 6 buoc Viet (w0,w1,w8,w9,w10,w14) sau dan xen lai (SUA 20/12 v308 Dot B G2-TC: 1/42->6/42 do dan xen lai chang 450 dung; SUA 19/12 v308: 6/28 -> 1/42 do dan xen lai hong; SUA 02/12 v273: do that trackSkillRows89 sau 240 buoc hoc dau; ' + SUA_S1C + '; SUA v214: +6 bai w8-w13)",
+    typeof sk === "string" && sk.indexOf("Viết: 6/42") >= 0, String(sk).slice(0, 400));
   const sc = ev("(function(){ var s=trackCurrentScope89(); return {tot: s.totalSteps, hasW0: (s.learnIds||[]).indexOf('w0')>=0}; })()");
   check("Pham vi chang hien tai TC: buoc Viet tinh vao buoc hoc",
     sc && sc.hasW0 === true && sc.tot > 0, JSON.stringify(sc));

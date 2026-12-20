@@ -13,7 +13,7 @@ const R = "ɹ";
 
 /* ---------- 1. File: số lượng ɹ + dispPhone identity + 1 replace duy nhất ---------- */
 const idxSrc = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
-check("index.html co 42 ky tu ɹ (kiem ke Agent A + SUA 13/12 v299 B: +9 token gop ɪɹ/ɛɹ/ʊɹ x 3 danh sach PH_TOK_ORDER/SYL_VOWELS/SYL_MOUTH_MAP; SUA 13/12 v299 C: +13 do sua goc tach am tiet sylOnsetLen — code +3 (t3[2]==='ɹ', ['l','r','ɹ','w','j'], SYL_MOUTH_MAP 'ɹ':'lưỡi') + comment SUA +10)", (idxSrc.match(/ɹ/g) || []).length === 42, "count=" + (idxSrc.match(/ɹ/g) || []).length);
+check("index.html co 44 ky tu ɹ (SUA 20/12 v308 vong 3 (integrator): 42->44 do that — G6 I1b doi r->ɹ trong 2 chuoi IPA o index.html (/ˈθɝroʊ/ dong 15854, /ɹɪˈpɔːrt/ dong 15868); kiem ke Agent A + SUA 13/12 v299 B: +9 token gop ɪɹ/ɛɹ/ʊɹ x 3 danh sach PH_TOK_ORDER/SYL_VOWELS/SYL_MOUTH_MAP; SUA 13/12 v299 C: +13 do sua goc tach am tiet sylOnsetLen — code +3 (t3[2]==='ɹ', ['l','r','ɹ','w','j'], SYL_MOUTH_MAP 'ɹ':'lưỡi') + comment SUA +10)", (idxSrc.match(/ɹ/g) || []).length === 44, "count=" + (idxSrc.match(/ɹ/g) || []).length);
 check("dispPhone dinh nghia dung 1 lan, la identity", (idxSrc.match(/function dispPhone\(s\)/g) || []).length === 1 && idxSrc.includes('function dispPhone(s) { return String(s == null ? "" : s); }'));
 check("chi con 1 replace(/ɹ/g,\"r\") — trong phoneKey (tra cuu, khong hien thi)", (idxSrc.match(/replace\(\/ɹ\/g, "r"\)/g) || []).length === 1 && idxSrc.includes("function phoneKey(s)"));
 check("PH_TOK_ORDER co ɹ truoc \"r\"", idxSrc.includes('"l", "ɹ", "r", "w", "j"'));
@@ -109,7 +109,7 @@ check("elsa verdict sym ɹ: hien /ɹ/ + 'loi o dung am /ɹ/'", evv.verdictText.i
 check("AI chips sound ɹ: dong sua hien /ɹ/, khong '/r/'", evv.chipsText.includes("/ɹ/") && !evv.chipsText.includes("/r/"), evv.chipsText.slice(0, 400));
 // Chuỗi tĩnh v298
 const dg = JSON.parse(ev(`JSON.stringify({rep:(function(){var s=(PRON_DIAG_SETS.tc||[]).filter(function(x){return x.w==="report";})[0];return s?{read:s.read,symVi:s.symVi,sym:s.sym}:null;})(),pair:PronScore.guidance.PAIR.en["l>r"],guess:(function(){var g=SYL_GUESS_EN.filter(function(x){return x.w==="r"&&x.h==="l";})[0];return g?g.msg:"";})()})`));
-check("diag TC 'report': read '/ɹɪˈpɔːrt/', symVi 'am /ɹ/', khoa sym GIU 'r'", dg.rep && dg.rep.read === "/ɹɪˈpɔːrt/" && dg.rep.symVi.indexOf("/ɹ/") === 3 && dg.rep.sym === "r", JSON.stringify(dg.rep));
+check("diag TC 'report': read '/ɹɪˈpɔːɹt/', symVi 'am /ɹ/', khoa sym GIU 'r'", dg.rep && dg.rep.read === "/ɹɪˈpɔːɹt/" && dg.rep.symVi.indexOf("/ɹ/") === 3 && dg.rep.sym === "r", JSON.stringify(dg.rep));
 check("pair 'l>r': 'Đang nghe như /ɹ/'", typeof dg.pair === "string" && dg.pair.includes("/ɹ/"), dg.pair);
 check("SYL_GUESS r>l: 'co the ban doc /ɹ/ thanh /l/'", dg.guess.includes("/ɹ/") && dg.guess.includes("/l/"), dg.guess);
 

@@ -33,6 +33,10 @@ function check(name, cond, detail) {
 function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 function norm(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
 
+/* SUA 20/12 v308 G5: stub du ham canvas game dung — thieu strokeText lam frame() chet o ve chu noi
+   (g71_rong_lua.js:2806), vong rAF dung (rAF dat cuoi frame :2847) nen quai TP khong tien len
+   (6 FAIL rl-tp run5, flaky run4->run5). clip/createRadialGradient chi chay khi anh nen load
+   (khong chay trong jsdom) nhung bo sung cho du; strokeRect dung o man net chu ZH/TP. */
 function makeStubCtx() {
   const calls = [];
   const ctx = {
@@ -44,7 +48,9 @@ function makeStubCtx() {
     closePath: function () {}, fill: function () {}, stroke: function () {}, save: function () {},
     restore: function () {}, translate: function () {}, rotate: function () {}, scale: function () {},
     clearRect: function () {}, drawImage: function () {}, fillText: function () {},
-    measureText: function (s) { return { width: String(s).length * 9 }; }, setLineDash: function () {}
+    measureText: function (s) { return { width: String(s).length * 9 }; }, setLineDash: function () {},
+    strokeText: function () {}, clip: function () {}, strokeRect: function () {},
+    createRadialGradient: function () { const g = { stops: [], addColorStop: function (o, c) { this.stops.push([o, c]); } }; return g; }
   };
   return ctx;
 }

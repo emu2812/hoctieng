@@ -75,7 +75,7 @@ check("cache sw.js = v225 (SUA 20/11 v225: pin cache stale tu v59, cap nhat theo
     out.flag = JSON.stringify(MILESTONES.zh) + JSON.stringify(MILESTONES.tp);
     return out;
   })()`);
-  check("MILESTONES du 32 (EN 14, ZH 6, TC 4, TP 8) (SUA 20/11 v225: +1 cot moc Band 8,5 moi)", d.en === 14 && d.zh === 6 && d.tc === 4 && d.tp === 8 && d.total === 32, JSON.stringify(d));
+  check("MILESTONES du 34 (EN 14, ZH 6, TC 6, TP 8) (SUA 20/12 v308 Dot B G2-TC: TC 4->6) (SUA 20/11 v225: +1 cot moc Band 8,5 moi)", d.en === 14 && d.zh === 6 && d.tc === 6 && d.tp === 8 && d.total === 34, JSON.stringify(d));
   check("ZH: 17 muc co pinyin, deu du t/py/vi", d.zhPy === 17 && d.zhPyOk, "zhPy=" + d.zhPy + " ok=" + d.zhPyOk);
   check("ZH: 18 don vi (17 co pinyin + 1 bai mau viet zh4)", d.zhUnits === 18, "zhUnits=" + d.zhUnits);
   check("TP: 25 don vi, deu du t/vi", d.tpUnits === 25 && d.tpOk, "tpUnits=" + d.tpUnits + " ok=" + d.tpOk);

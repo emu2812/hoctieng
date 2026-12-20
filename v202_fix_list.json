@@ -237,7 +237,7 @@
       "idx": 0,
       "word": "답답하다",
       "web": "dapdapada",
-      "correct": "dapdaphada",
+      "correct": "dapdapada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -248,7 +248,7 @@
       "idx": 3,
       "word": "섭섭하다",
       "web": "seopseopada",
-      "correct": "seopseophada",
+      "correct": "seopseopada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -259,7 +259,7 @@
       "idx": 4,
       "word": "애틋하다",
       "web": "aeteutada",
-      "correct": "aeteuthada",
+      "correct": "aeteutada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -424,7 +424,7 @@
       "idx": 3,
       "word": "갑갑하다",
       "web": "gapgapada",
-      "correct": "gapgaphada",
+      "correct": "gapgapada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -435,7 +435,7 @@
       "idx": 1,
       "word": "눅눅하다",
       "web": "nungnunghada",
-      "correct": "nungnukhada",
+      "correct": "nungnukada",
       "src": "3a",
       "cat": "doublejong",
       "note": ""
@@ -457,7 +457,7 @@
       "idx": 11,
       "word": "회복하다",
       "web": "hoebokada",
-      "correct": "hoebokhada",
+      "correct": "hoebokada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -490,7 +490,7 @@
       "idx": 6,
       "word": "계약하다",
       "web": "gyeyakada",
-      "correct": "gyeyakhada",
+      "correct": "gyeyakada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -501,7 +501,7 @@
       "idx": 12,
       "word": "사직하다",
       "web": "sajikada",
-      "correct": "sajikhada",
+      "correct": "sajikada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -512,7 +512,7 @@
       "idx": 13,
       "word": "이직하다",
       "web": "ijikada",
-      "correct": "ijikhada",
+      "correct": "ijikada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -523,7 +523,7 @@
       "idx": 4,
       "word": "졸업하다",
       "web": "joreopada",
-      "correct": "joreophada",
+      "correct": "joreopada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -534,7 +534,7 @@
       "idx": 8,
       "word": "예습하다",
       "web": "yeseupada",
-      "correct": "yeseuphada",
+      "correct": "yeseupada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -545,7 +545,7 @@
       "idx": 9,
       "word": "복습하다",
       "web": "bokseupada",
-      "correct": "bokseuphada",
+      "correct": "bokseupada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -556,7 +556,7 @@
       "idx": 10,
       "word": "합격하다",
       "web": "hapgyeokada",
-      "correct": "hapgyeokhada",
+      "correct": "hapgyeokada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -567,7 +567,7 @@
       "idx": 11,
       "word": "불합격하다",
       "web": "bulhapgyeokada",
-      "correct": "bulhapgyeokhada",
+      "correct": "bulhapgyeokada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -644,7 +644,7 @@
       "idx": 9,
       "word": "구독하다",
       "web": "gudokada",
-      "correct": "gudokhada",
+      "correct": "gudokada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -699,7 +699,7 @@
       "idx": 3,
       "word": "계획하다",
       "web": "gyehoekada",
-      "correct": "gyehoekhada",
+      "correct": "gyehoekada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -710,7 +710,7 @@
       "idx": 8,
       "word": "노력하다",
       "web": "noryeokada",
-      "correct": "noryeokhada",
+      "correct": "noryeokada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -919,7 +919,7 @@
       "idx": 1,
       "word": "울적하다",
       "web": "uljeokada",
-      "correct": "uljeokhada",
+      "correct": "uljeokada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -963,7 +963,7 @@
       "idx": 8,
       "word": "대답하다",
       "web": "daedapada",
-      "correct": "daedaphada",
+      "correct": "daedapada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -974,7 +974,7 @@
       "idx": 5,
       "word": "부족하다",
       "web": "bujokada",
-      "correct": "bujokhada",
+      "correct": "bujokada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -985,7 +985,7 @@
       "idx": 5,
       "word": "약속하다",
       "web": "yaksokada",
-      "correct": "yaksokhada",
+      "correct": "yaksokada",
       "src": "3a",
       "cat": "hada",
       "note": ""
@@ -1029,7 +1029,7 @@
       "idx": 14,
       "word": "접속하다",
       "web": "jeopsokada",
-      "correct": "jeopsokhada",
+      "correct": "jeopsokada",
       "src": "3a",
       "cat": "hada",
       "note": ""

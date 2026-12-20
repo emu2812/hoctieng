@@ -38,8 +38,8 @@ const census=JSON.parse(ev(`(function(){
  });
  return JSON.stringify(out);})()`));
 console.log("CENSUS "+JSON.stringify(census));
-check("targets 8393 key / alt meta 3035",census.total===8393&&census.meta===3035,JSON.stringify(census));
-check("spk EN1125 TC47 TP80 ZH358",census.spk.en===1125&&census.spk.tc===47&&census.spk.tp===80&&census.spk.zh===358,JSON.stringify(census.spk));
+check("targets 8475 key / alt meta 3035 (SUA 20/12 v308 G3b: 8393->8475 do +82 target spk moi sinh bang phones_for; 5 anchor sinh lai, meta giu 3035)",census.total===8475&&census.meta===3035,JSON.stringify(census));
+check("spk EN1183 TC71 TP80 ZH358 (SUA 20/12 v308 G3b: EN 1125->1183, TC 47->71 do sinh target cho bai Noi moi Dot A: EN 168-177 + TC 12-17)",census.spk.en===1183&&census.spk.tc===71&&census.spk.tp===80&&census.spk.zh===358,JSON.stringify(census.spk));
 check("anchor targets 600",census.anchor===600,census.anchor);
 check("supra machine targets 20",census.supra===20,census.supra);
 check("zh:tone removed 0",census.zhTone===0,census.zhTone);

@@ -145,8 +145,8 @@ check("A3 the thi thu HSK2/HSK3 dung text moi (source + render that) (SUA v214: 
   check("B10 homePathInfo EN moi tong 58 buoc (7 mo dau + 51 buoc hoc) (SUA v288 Đ1 S1-C2 (09/12/2026): mau so Chuong 1 = 18; SUA 19/12 v308: 18 -> 58 do mo rong Band 0 11 -> 51)", hp && hp.total === 58, "got " + JSON.stringify(hp));
   check("B11 homeProgressText EN = 0/58 (SUA v288 Đ1 S1-C2 (09/12/2026); SUA 19/12 v308: 0/18 -> 0/58)", w.eval("homeProgressText().prog") === "0/58");
   w.eval("go('roadmap')");
-  check("B12 banner chuong 1 EN '(7 mở đầu · 50 Viết + 1 Từ vựng Band 0)' (v267 WB T5 bo buoc Phat am; SUA 19/12 v308: 10 Viết -> 50 Viết do mo rong Band 0 11 -> 51)",
-    appTxt(w).indexOf("(7 mở đầu · 50 Viết + 1 Từ vựng Band 0)") >= 0);
+  check("SUA 20/12 v308 G5: nhan sua 06:22 20/12: 10 Viet + 40 ky nang + 1 Tu vung (khong con 50 Viet); B12 banner chuong 1 EN '(7 mở đầu · 10 Viết + 40 kỹ năng + 1 Từ vựng Band 0)' (v267 WB T5 bo buoc Phat am; SUA 19/12 v308: 10 Viết -> 50 Viết do mo rong Band 0 11 -> 51)",
+    appTxt(w).indexOf("(7 mở đầu · 10 Viết + 40 kỹ năng + 1 Từ vựng Band 0)") >= 0);
 }
 
 /* ---- C. Viec 3+4: trang chu + so den han ---- */

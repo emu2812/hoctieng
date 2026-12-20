@@ -33,7 +33,7 @@ const SWEEPS = [
   { id: "S1", name: "Tên nét ZH thuộc tập tên chuẩn GF", clause: "GF 0023-2020 《现代汉语通用字笔顺规范》 (8.105 chữ, hiệu lực 2021-03-01; bổ sung GF 3002-1999/《现代汉语通用字表》1988): tên nét theo văn bản chuẩn quốc gia. (GF 0025-2021 là tiêu chuẩn trình độ HSK 3.0 — KHÔNG phải chuẩn nét chữ, đã gỡ.)" },
   { id: "S2", name: "Họ 长: nét thứ 3/6/7 là 竖提, không phải 斜钩", clause: "GF 0023-2020 + 4 nguồn độc lập (hyddcp/zitie/yys.ac.cn/jindyey): 长 = 撇、横、竖提、捺; 怅/胀/账 cùng họ." },
   { id: "S3", name: "车 giữ 竖折 (chốt chống sửa ngược)", clause: "Bài '国家规定的汉字笔顺规则' (quy ước đặt tên theo hướng bắt đầu của nét): 车 = 横、竖折、横、竖." },
-  { id: "Q1", name: "Quiz ngữ pháp TP đủ 4 lựa chọn", clause: "NIIED TOPIK official guide (topik.go.kr): trắc nghiệm Nghe/Đọc TOPIK I/II đều 4 lựa chọn (①–④); chỉ phần Viết TOPIK II là tự luận. (Không có 'ETS Handbook' cho TOPIK — ETS không tổ chức TOPIK.)" },
+  { id: "Q1", name: "Item dạng đề thi TP đủ 4 lựa chọn", clause: "NIIED TOPIK official guide (topik.go.kr): trắc nghiệm Nghe/Đọc TOPIK I/II đều 4 lựa chọn (①–④); chỉ phần Viết TOPIK II là tự luận. AUDIT_TOPIK S2 (19/12): quiz ngữ pháp 1.866 câu 3 lựa chọn + quiz biến âm 14 câu 2 lựa chọn là thiết kế riêng đã ghi (v286), không thuộc chuẩn đề thi — Q1 chỉ áp item dạng đề thi (Nghe/Đọc/Kiểm tra/mock)." },
   { id: "L1", name: "Script Nghe Part 2 TOEIC không đọc đáp án", clause: "ETS TOEIC Listening Part 2: nghe 1 câu hỏi + 3 câu trả lời nói, chọn 1; script dạy không được chứa sẵn đáp án đúng." },
   { id: "L2", name: "Part 1 TOEIC: đủ 4 mô tả nói bằng tiếng Anh", clause: "ETS TOEIC Listening Part 1: 1 ảnh + 4 câu nói tiếng Anh, chọn 1 câu đúng; không hỏi/lựa chọn bằng tiếng Việt." },
   { id: "RAW", name: "Backstop text thô: không có bản sao chết của lỗi ㅎ", clause: "NG-3/NG-7: mọi chuỗi sai trong file phải xuất hiện trong runtime (đã merge); chuỗi sai chỉ có trong file mà runtime không thấy = dữ liệu chết." },
@@ -272,26 +272,35 @@ let unconfirmed = 0;
 strokeEntries.forEach(({ st }) => { (st || []).forEach(nm => { if (nm === "竖折" || nm === "撇折") unconfirmed++; }); });
 console.log("INFO S2-1: " + unconfirmed + " nét 竖折/撇折 chưa chốt đúng/sai (cần GF 0023-2020 gốc — không tính FAIL)");
 
-/* ---------- Q1: quiz ngữ pháp TP đủ 4 lựa chọn ---------- */
+/* ---------- Q1: item dạng đề thi TP đủ 4 lựa chọn ----------
+   SUA 20/12 v308 Đợt B: Q1 chỉ áp item dạng đề thi theo AUDIT_TOPIK S2;
+   quiz luyện 3 lựa chọn là thiết kế riêng, chuyển 4 lựa chọn là việc mới.
+   (AUDIT_TOPIK.md dòng 73 + 130; AGENT_AUDIT_STATUS.md: chỉ còn quiz ngữ
+   pháp 1.866 câu 3 lựa chọn thiết kế riêng + quiz biến âm 14 câu 2 lựa chọn;
+   0 câu 3 lựa chọn trong Nghe/Đọc/Kiểm tra/mock.) Vì vậy KHÔNG quét
+   TP_GRAMMAR/TP_SANDHI (quiz luyện) nữa — chỉ quét các kho dạng đề thi:
+   TP_LISTEN, TP_READ, TP_MOCK_L/R (+MOCK2/3, IBT1/2), TP_CHECK. */
+/* Quét đệ quy kho dạng đề thi: đếm mọi item có o/options/choices (kể cả
+   trong qs[]), tránh đếm trùng tham chiếu chung bằng seen-set. */
 let qTotal = 0, qBad = 0; const qSamples = [];
-function scanQuiz(obj, path) {
+function scanExamOpts(obj, path, seen) {
   if (!obj || typeof obj !== "object") return;
-  if (Array.isArray(obj)) { obj.forEach((e, i) => scanQuiz(e, path + "[" + i + "]")); return; }
-  if (Array.isArray(obj.quiz)) {
-    obj.quiz.forEach((item, i) => {
-      const o = item && (item.o || item.options || item.choices);
-      if (Array.isArray(o)) {
-        qTotal++;
-        if (quizOptionsBad(o.length)) { qBad++; if (qSamples.length < 5) qSamples.push(path + ".quiz[" + i + "] o=" + o.length); }
-      }
-    });
+  if (seen.has(obj)) return;
+  seen.add(obj);
+  if (Array.isArray(obj)) { obj.forEach((e, i) => scanExamOpts(e, path + "[" + i + "]", seen)); return; }
+  const o = obj.o || obj.options || obj.choices;
+  if (Array.isArray(o)) {
+    qTotal++;
+    if (quizOptionsBad(o.length)) { qBad++; if (qSamples.length < 5) qSamples.push(path + " o=" + o.length); }
   }
-  Object.keys(obj).forEach(k => { if (k !== "quiz") scanQuiz(obj[k], path + "." + k); });
+  Object.keys(obj).forEach(k => { if (k !== "o" && k !== "options" && k !== "choices") scanExamOpts(obj[k], path + "." + k, seen); });
 }
-try { scanQuiz(w.TP_GRAMMAR, "TP_GRAMMAR"); } catch (e) { console.log("Q1 SCAN ERR:", e.message); }
-try { scanQuiz(w.TP_SANDHI, "TP_SANDHI"); } catch (e) { console.log("Q1 SANDHI SCAN ERR:", e.message); }
-check("Q1: quiz ngữ pháp + biến âm TP đủ 4 lựa chọn (0 lỗi)", qBad === 0,
-  "quiz=" + qTotal + " bad=" + qBad + " | " + qSamples.join(" ; "));
+const qSeen = new Set();
+["TP_LISTEN", "TP_READ", "TP_MOCK_L", "TP_MOCK_R", "TP_MOCK2_L", "TP_MOCK2_R", "TP_MOCK3_L", "TP_MOCK3_R", "TP_MOCK_IBT1_L", "TP_MOCK_IBT1_R", "TP_MOCK_IBT2_L", "TP_MOCK_IBT2_R", "TP_CHECK"].forEach(g => {
+  try { scanExamOpts(w[g], g, qSeen); } catch (e) { console.log("Q1 SCAN ERR " + g + ":", e.message); }
+});
+check("Q1: item dạng đề thi TP đủ 4 lựa chọn (0 lỗi) — SUA 20/12 v308 Đợt B: Q1 chỉ áp item dạng đề thi theo AUDIT_TOPIK S2; quiz luyện 3 lựa chọn là thiết kế riêng, chuyển 4 lựa chọn là việc mới", qBad === 0,
+  "items=" + qTotal + " bad=" + qBad + " | " + qSamples.join(" ; "));
 
 /* ---------- L1/L2: TOEIC Listening ---------- */
 function collectListen(src, label) {

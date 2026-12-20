@@ -14627,7 +14627,7 @@ function elsaZhSyllableHTML(aiRes) {
 var SYL_RES = {}; /* khoa track:word -> aiRes gan nhat (man chi tiet lay verdict + "AI nghe duoc…") */
 var SYL_IPA_CACHE = {};
 /* Nguyen am IPA (theo PH_TOK_ORDER: 2 am doi dau + 22 nguyen am don/doi). */
-var SYL_VOWELS = ["i:", "u:", "i", "u", "ɑ:", "ɑ", "ɔ:", "ɔ", "eɪ", "aɪ", "ɔɪ", "əʊ", "oʊ", "aʊ", "ɪə", "ɪr", "ɪɹ", "eə", "ɛr", "ɛɹ", "ʊə", "ʊr", "ʊɹ", "ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ɜ:", "ɝ", "ə", "ɚ"]; /* v286 SYS-2: +8 âm Mỹ để tách âm tiết TC không mất hạt nhân */ /* v168 (N12): +i, +u — elsaSplitSyllables bo roi am tiet co hat nhan /i/, /u/ */
+var SYL_VOWELS = ["i:", "u:", "i", "u", "ɑ:", "ɑ", "ɔ:", "ɔ", "eɪ", "aɪ", "ɔɪ", "əʊ", "oʊ", "aʊ", "ɪə", "ɪr", "ɪɹ", "eə", "ɛr", "ɛɹ", "ɛ", "ʊə", "ʊr", "ʊɹ", "ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ɜ:", "ɝ:", "ɝ", "ə", "ɚ"]; /* v286 SYS-2: +8 âm Mỹ để tách âm tiết TC không mất hạt nhân */ /* v168 (N12): +i, +u — elsaSplitSyllables bo roi am tiet co hat nhan /i/, /u/ */ /* SUA 20/12 v308 G3a: +"ɛ", +"ɝ:" (C2/C3: tokenizer/tach am tiet lam roi ɛ tran + ɝː TC) */
 /* Tra cach doc cua mot tu trong kho tu vung cua track (EN/TC: IPA; TP: phien am
    Latinh). Tra ve "" neu khong co trong kho — man chi tiet ghi ro chu khong doan. */
 function sylFindRead(track, word) {
@@ -15862,7 +15862,7 @@ var PRON_DIAG_SETS = {
     { w: "cat", show: "cat", read: "/kæt/", vi: "con mèo", sym: "æ", symVi: "nguyên âm /æ/ — miệng mở rộng, âm trầm", target: { kind: "ph", sym: "æ" } }
   ],
   tc: [
-    { w: "thorough", show: "thorough", read: "/ˈθɝroʊ/", vi: "kỹ lưỡng, tỉ mỉ", sym: "θ", symVi: "âm /θ/ — đầu lưỡi đặt giữa hai hàm răng, thò ra một chút, thổi hơi qua", target: { kind: "ph", sym: "θ" } },
+    { w: "thorough", show: "thorough", read: "/ˈθɝɹoʊ/", vi: "kỹ lưỡng, tỉ mỉ", sym: "θ", symVi: "âm /θ/ — đầu lưỡi đặt giữa hai hàm răng, thò ra một chút, thổi hơi qua", target: { kind: "ph", sym: "θ" } },
     { w: "though", show: "though", read: "/ðoʊ/", vi: "mặc dù, tuy nhiên", sym: "ð", symVi: "âm /ð/ — đầu lưỡi chạm răng, rung dây thanh", target: { kind: "ph", sym: "ð" } },
     { w: "schedule", show: "schedule", read: "/ˈskedʒuːl/", vi: "lịch trình", sym: "dʒ", symVi: "âm /dʒ/ — như /tʃ/ nhưng rung dây thanh; chặn hơi rồi xát ra, không bật hơi", target: { kind: "ph", sym: "dʒ" } } /* SUA 10/12 v290 W2: sym ʃ->dʒ (IPA My /ˈskedʒuːl/ khong co /ʃ/ — Cambridge US /ˈskedʒ.uːl/, MW ske-jul, Oxford NAmE /ˈskɛdʒul/; sai tu nay truoc day dan nham sang on am /ʃ/) */,
     { w: "decision", show: "decision", read: "/dɪˈsɪʒn/", vi: "quyết định", sym: "ʒ", symVi: "âm /ʒ/ — như /ʃ/ nhưng rung dây thanh", target: { kind: "ph", sym: "ʒ" } },
@@ -15876,7 +15876,7 @@ var PRON_DIAG_SETS = {
     { w: "plan", show: "plan", read: "/plæn/", vi: "kế hoạch", sym: "æ", symVi: "nguyên âm /æ/ — miệng mở rộng, âm trầm", target: { kind: "ph", sym: "æ" } },
     { w: "channel", show: "channel", read: "/ˈtʃænəl/", vi: "kênh (truyền hình)", sym: "tʃ", symVi: "âm /tʃ/ — chặn hơi như /t/ rồi xát ra như /ʃ/; môi hơi chu", target: { kind: "ph", sym: "tʃ" } },
     { w: "available", show: "available", read: "/əˈveɪləbl/", vi: "có sẵn, rảnh", sym: "v", symVi: "âm /v/ — răng trên chạm môi dưới, rung dây thanh", target: { kind: "ph", sym: "v" } },
-    { w: "report", show: "report", read: "/ɹɪˈpɔːrt/", vi: "báo cáo, thông báo (một vấn đề, sự cố)", sym: "r", symVi: "âm /ɹ/ — đầu lưỡi cong lên, không chạm vòm, không rung lưỡi", target: { kind: "ph", sym: "r" } },
+    { w: "report", show: "report", read: "/ɹɪˈpɔːɹt/", vi: "báo cáo, thông báo (một vấn đề, sự cố)", sym: "r", symVi: "âm /ɹ/ — đầu lưỡi cong lên, không chạm vòm, không rung lưỡi", target: { kind: "ph", sym: "r" } },
     { w: "welcome", show: "welcome", read: "/ˈwelkəm/", vi: "được chào đón, được phép", sym: "w", symVi: "âm /w/ — môi tròn lại rồi mở ra nhanh, như “u” ngắn", target: { kind: "ph", sym: "w" } },
     { w: "service", show: "service", read: "/ˈsɝvɪs/", vi: "dịch vụ", sym: "ɜ:", symVi: "nguyên âm dài /ɜ:/ — miệng mở vừa, âm kéo dài", target: { kind: "ph", sym: "ɜ:" } },
     { w: "place", show: "place", read: "/pleɪs/", vi: "đặt (đơn hàng, cuộc gọi)", sym: "eɪ", symVi: "nguyên âm đôi /eɪ/ — trượt từ /e/ sang /ɪ/", target: { kind: "ph", sym: "eɪ" } },
@@ -21796,7 +21796,7 @@ function dispSymKey(sym) { return sym === "r" ? "ɹ" : sym; }
 /* v298: ban co track cua dispSymKey — track khac EN/TC/T5 (ZH/TP) giu nguyen. */
 function dispSymTrack(track, sym) { return (track === "en" || track === "tc" || track === "t5") ? dispSymKey(sym) : sym; }
 
-var PH_TOK_ORDER = ["tʃ", "dʒ", "i:", "u:", "i", "u", "ɑ:", "ɑ", "ɔ:", "ɔɪ", "ɔ", "eɪ", "aɪ", "əʊ", "oʊ", "aʊ", "ɪə", "ɪr", "ɪɹ", "eə", "ɛr", "ɛɹ", "ʊə", "ʊr", "ʊɹ", "ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ɜ:", "ɝ", "ə", "ɚ", "p", "b", "t", "d", "k", "ɡ", "f", "v", "θ", "ð", "s", "z", "ʃ", "ʒ", "h", "m", "n", "ŋ", "l", "ɹ", "r", "w", "j"]; /* v298: +ɹ (am r tieng Anh/My trong du lieu cham — tokenizer/tach am tiet giu ɹ, khong nuot mat; phTokIpa da day ɹ ra token rieng) */ /* v286 SYS-2: +oʊ/ɪr/ɛr/ʊr/ɑ/ɔ/ɚ/ɝ (IPA Mỹ TC); dạng dài trước dạng ngắn cùng đầu (ɑ: trước ɑ, ɪr trước ɪ) */ /* v168 (N12): +i, +u sau "u:" — "i:"/"u:" dung truoc nen tach dai van dung */
+var PH_TOK_ORDER = ["tʃ", "dʒ", "i:", "u:", "i", "u", "ɑ:", "ɑ", "ɔ:", "ɔɪ", "ɔ", "eɪ", "aɪ", "əʊ", "oʊ", "aʊ", "ɪə", "ɪr", "ɪɹ", "eə", "ɛr", "ɛɹ", "ɛ", "ʊə", "ʊr", "ʊɹ", "ɪ", "e", "æ", "ɒ", "ʊ", "ʌ", "ɜ:", "ɝ:", "ɝ", "ə", "ɚ", "p", "b", "t", "d", "k", "ɡ", "f", "v", "θ", "ð", "s", "z", "ʃ", "ʒ", "h", "m", "n", "ŋ", "l", "ɹ", "r", "w", "j"]; /* v298: +ɹ (am r tieng Anh/My trong du lieu cham — tokenizer/tach am tiet giu ɹ, khong nuot mat; phTokIpa da day ɹ ra token rieng) */ /* v286 SYS-2: +oʊ/ɪr/ɛr/ʊr/ɑ/ɔ/ɚ/ɝ (IPA Mỹ TC); dạng dài trước dạng ngắn cùng đầu (ɑ: trước ɑ, ɪr trước ɪ) */ /* v168 (N12): +i, +u sau "u:" — "i:"/"u:" dung truoc nen tach dai van dung */ /* SUA 20/12 v308 G3a: +"ɛ", +"ɝ:" (C2/C3: tokenizer/tach am tiet lam roi ɛ tran + ɝː TC) */
 function phTokIpa(ipa) {
   var raw = String(ipa || "").replace(/[/.]/g, "").replace(/ː/g, ":");
   var toks = [], stressed = {};
@@ -25481,11 +25481,25 @@ function videoFormatStatusHTML(v) {
 }
 var videoNewEntHTML = {};
 var videoNewTulieuHTML = {}; /* v287 F-D B18: video tu lieu (zh-e1) tach khoi giai tri */
+function videoGuideHTML(g) {
+  /* v308 G4: bai viet bat buoc cho video P0 — an gon mac dinh (details dong). */
+  var h = '<details class="rule-more"><summary><b>Bài viết — đọc trước khi xem video</b></summary>';
+  if (g.lead) h += '<p>' + esc(g.lead) + '</p>';
+  (g.parts || []).forEach(function (p) {
+    h += '<p><b>' + esc(p.h) + '</b></p><p>' + esc(p.t) + '</p>';
+  });
+  if (g.check && g.check.length) {
+    h += '<p><b>Tự kiểm:</b></p><ul>';
+    g.check.forEach(function (c) { h += '<li>' + esc(c) + '</li>'; });
+    h += '</ul>';
+  }
+  return h + '</details>';
+}
 function videoNewDetailHTML(v) {
   var noteTxt = videoNoteDisplay(v.note);
   return '<details class="vrow"><summary><b>' + esc(v.title) + ' (' + esc(v.channel) + ' · ' + (v.kind === "day" ? "Dạy" : v.kind === "tulieu" ? "Tư liệu" : "Giải trí") + ' · ' + esc(v.lang) + ' · ' + esc(v.level) + ')</b></summary>'
     + vidLazyHTML(v)
-    + (noteTxt ? '<p>' + esc(noteTxt) + '</p>' : '') + videoFormatStatusHTML(v) + '</details>';
+    + (noteTxt ? '<p>' + esc(noteTxt) + '</p>' : '') + (typeof VIDEO_GUIDE !== "undefined" && VIDEO_GUIDE[v.key] ? videoGuideHTML(VIDEO_GUIDE[v.key]) : '') + videoFormatStatusHTML(v) + '</details>';
 }
 function videoNewBlockHTML(track) {
   var list = videoNewList(track);
@@ -31895,6 +31909,7 @@ function gd23BuildMixedQuiz(n) {
     (r.questions || []).forEach(function (q) {
       var opts = q.o || q.options;
       if (opts && typeof q.a === "number" && q.type !== "TFNG" && q.type !== "YNNG") mc.push({ q: q.q, o: opts, a: q.a, why: q.why || "", kind: "mc" });
+      else if (q.type === "TFNG" && opts && typeof q.a === "number" && (opts[q.a] === "True" || opts[q.a] === "False")) tf.push({ q: q.q, o: ["Đúng", "Sai"], a: (opts[q.a] === "True" ? 0 : 1), why: q.why || "", kind: "tf" }); /* SUA 20/12 v308 Dot B (R5b): TFNG dap an True/False -> dung/sai; a=2 (Not Given) loai vi khong doi duoc sang 2 lua chon; khong lay YNNG */
       else if (typeof q.answer === "string" && q.answer) fill.push({ q: q.q, answer: q.answer, why: q.why || "", kind: "fill" });
     });
   });

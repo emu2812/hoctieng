@@ -278,6 +278,51 @@ lên GitHub (repo công khai → chạy miễn phí; máy Actions có RAM riêng
   toàn là FAIL thật của nội dung v308 + pin cũ để Đợt B xử lý.
   PR #7 vẫn chưa merge, chưa đụng main/ruleset.
 
+### 9.5 Run5 — xong 02:46 20/12 (FAIL=111, crash=3, cổng provenance ĐẠT) → harness xong, sang Đợt B
+- Run: https://github.com/emu2812/hoctieng/actions/runs/50570514239 —
+  completed failure (~17 phút, 02:28–02:46 UTC), head `c19d0a47`
+  (chunk 5, đã kiểm head_sha), 600 file, exit 0: 549, exit 1: 51,
+  exit 2: 0. Log + artifact: `run-logs/50570514239/` (job-*.log,
+  artifact-*.zip, extracted/combined-suite.log + s1–s8; đủ 9 artifact).
+  Đếm bằng awk toàn bộ log: 600 dòng `[n]`, FAIL=111, crash=3.
+  Shard DONE khớp tổng gộp (600 file / 111 FAIL / 3 crash).
+  Bundle PROVENANCE-BASE y hệt run4 (chunk 5 chỉ sửa run-shard.sh).
+- Parity run4→run5: **586/600 khớp**; **13 crash→PASS** (sửa harness
+  đợt 4 có hiệu lực 100%: 11 file ielts-push-check + rong_lua_art +
+  test_gd3 (2,0)→(0,0)); **1 PASS→FAIL**: test_v113_s11_keyboard
+  (0,0)→(1,6) — flaky, xem dưới; **0 FAIL→PASS**, 0 cùng exit khác
+  fails. jsdom 0 lỗi, canvas module 0 lỗi; bước kiểm chứng canvas đạt
+  cả 8 shard. games_polish_v105* PASS (0,0) cả 6 file.
+- **test_v113_s11_keyboard (1,6) — FLAKY (test stub thiếu strokeText):**
+  log có 3× `TypeError: ctx.strokeText is not a function` trong
+  callback requestAnimationFrame của game Rồng Lửa — test tự stub ctx
+  bằng `makeStubCtx()` (có `fillText`, không có `strokeText`); frame
+  rAF ném lỗi, từ mục tiêu TP không được gán (tu trống) → 6 FAIL phụ
+  thuộc. Bằng chứng flaky: log run3 và run4 CŨNG có đúng 3× TypeError
+  y hệt nhưng tu TP được gán (run4: tu=온난화, 140/0). Bundle y hệt
+  run4, chunk 5 không đụng canvas/test → không phải hồi quy harness.
+  **Sửa ở Đợt B (test):** thêm `strokeText` vào `makeStubCtx()`.
+- 3 crash còn lại toàn là crash thật đã biết (y hệt run4):
+  test_gd2_gd3_rest, test_listen_v108, test_phase2_counts (test cũ,
+  mockRun null — sửa setup ở Đợt B). **Harness đã sạch crash.**
+- FAIL thật: **48 file, 111 FAIL**
+  (`run-logs/50570514239/FAIL_LIST_DOT_B.md`). So với run4: 47 file cũ
+  y nguyên số FAIL từng file + chỉ thêm v113_s11_keyboard 6 FAIL.
+  Nặng nhất: p0_rule_sweep 11 (ㅎ RR, 63 lỗi), v202_rr_fix 8,
+  v213_data 7, v273_tc_write 6, p0_canonical 5, v204 4, v293_vocab 4,
+  numbers_v96 4, v242_barrons56 3, v267_practice 3, v264_tc_mock_ets 3
+  (P6 thiếu câu chèn), v214_f_writing 3, v294_integration_c 3,
+  v266_cross 3. Nhóm pin nhãn "50 Viết" sai: v170_ui_fix 2, v213_ui 1,
+  v267_practice 3, v113_g1_groups 1, numbers_v96 4, home_clean_v84 1.
+  **Lưu ý:** run5 chạy TRƯỚC khi thay video tc-w11 (Linh chọn
+  0KlC00h5x98 lúc 10:47 20/12, thay trong bản nháp 10:54, chạy lại
+  local đều 0 FAIL) — 1 FAIL của test_v307_video_replace trong run5
+  (oEmbed 403) ĐÃ HẾT ở cây nháp hiện tại, Đợt B không cần xử lý lại.
+- **Kết luận run5:** harness xong — 13/13 crash harness hết, 0 crash
+  mới, provenance ĐẠT, canvas đạt 8/8 shard. Không cần run6 cho
+  harness. FAIL=111 toàn là FAIL thật + pin cũ + 1 file flaky để Đợt B
+  xử lý. PR #7 vẫn chưa merge, chưa đụng main/ruleset.
+
 ## 10. Tương thích với khung test JSON (Linh 06:51 20/12)
 - Shard runner chỉ chạy `node <file>` — test đọc JSON trực tiếp chạy y hệt,
   càng nhanh/càng nhẹ RAM. Không cần sửa workflow/runner khi đổi khung.

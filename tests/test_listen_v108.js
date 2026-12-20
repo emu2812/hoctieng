@@ -30,7 +30,10 @@ function loadWindow() {
   const w = dom.window;
   w.speechSynthesis = { cancel() {}, speak() {}, getVoices() { return []; } };
   w.eval(configSrc + "\n" + contentSrc + "\n" + contentNewSrc + "\n" + inlines.join("\n"));
-  try { var __lg = w.document.querySelector("#landGuest"); if (__lg) __lg.click(); var __le = w.document.querySelector("#landEn"); if (__le) __le.click(); } catch (e) {}
+  /* SUA 20/12 v308 G5: nhu test_gd2_gd3_rest.js — #landGuest/#landEn da bo tu v304 (man dau
+     onbOneHTML), click cu chet, go('practice') ve man chao nen khong co [data-lhub='shadowSteps']
+     (crash run5). Vao bang state (v304 S1). */
+  w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = true; saveState();");
   return { dom, w };
 }
 function q(w, sel) { return w.document.querySelector(sel); }
@@ -46,14 +49,22 @@ function check(name, cond, extra) {
 function openLong(w, idx) { w.eval("lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({type:'skillListenLong', idx:" + idx + "})"); }
 function openShort(w, idx) { w.eval("lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({type:'skillListen', idx:" + idx + "})"); }
 function openDict(w, idx) { w.eval("lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({type:'dictation', idx:" + idx + "})"); }
+/* SUA 20/12 v308 crash-fix: mo cum Luyen tap truoc khi bam nut trong cum —
+   tu v300 N4 cac cum G1..G6 bi lazy-park ra khoi DOM (practiceLazyParkClusters),
+   chi vao lai DOM khi mo cum (practiceLazyRestoreCluster, nhu practiceMockTopGo
+   tu lam). Set .open=true kieu JS khong ban event toggle trong jsdom nen phai
+   goi restore truc tiep. */
+function openPracticeClusters(w) { w.eval("(function(){['G1','G2','G3','G4','G5'].forEach(function(g){var c=document.querySelector('#app details.g1-cluster[data-g6=\"'+g+'\"]'); if(c){practiceLazyRestoreCluster(c); c.open=true;}});})()"); }
 function openShadowLong(w) {
   /* S9: vao Shadowing 10 buoc (Nghe dai) qua hub K3 — khong con nut tren bai. */
   w.eval("go('practice')");
+  openPracticeClusters(w);
   click(w, "[data-lhub='shadowSteps']");
 }
 function openShadowViewLong(w) {
   /* S9: vao Shadowing Xem/Luyen (Nghe dai) qua hub K3. */
   w.eval("go('practice')");
+  openPracticeClusters(w);
   click(w, "[data-lhub='shadowView']");
 }
 function openShadowShortSteps(w, idx) {
@@ -194,7 +205,8 @@ console.log("\n== Suite H: khoi phuong phap (S9: gom ve hub K3) ==");
   openLong(w, 0);
   check("H1 (S9) ly thuyet Nghe dai KHONG con nut Nghe chep/Shadowing (gom ve hub K3)", !q(w, "[data-lmeth='dict']") && !q(w, "[data-lmeth='shadow']") && !q(w, "#listenMethods108"));
   w.eval("go('practice')");
-  check("H2a (SUA v267 WB T4) hub EN khong con hang dict — EN co the Nghe chep rieng trong G3", !q(w, "[data-lhub='dict']") && !!q(w, "#practiceGrpDict"));
+  openPracticeClusters(w);
+  check("H2a (SUA v267 WB T4) hub EN khong con hang dict — EN co the Nghe chep rieng trong G3 (SUA 20/12 v308 crash-fix: the Nghe chep #practiceGrpDict da gop vao muc 'Bai nghe dai' qua s2MergeEnListen (v304 S2) nen khong con id rieng — kiem nut [data-dictation] thay cho id the)", !q(w, "[data-lhub='dict']") && !!q(w, "[data-dictation='0']"));
   w.eval("(function(){var g=document.querySelector('[data-g6=\"G3\"]');if(g)g.open=true;var d=document.getElementById('practiceGrpDict');if(d)d.open=true;})()");
   click(w, "[data-dictation='0']");
   check("H2 (S9+SUA v267 T4) tu the Nghe chep G3 bam bai mo dung bai nghe chep", txt(w, "#app").indexOf("Nghe chép") >= 0);

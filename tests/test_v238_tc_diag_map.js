@@ -199,7 +199,7 @@ async function runDiag(transcripts) {
   check("Nut #phEntryBtn co tren ban do TC", !!q("#phEntryBtn"));
   q("#phEntryBtn").click(); await sleep(50);
   check("Bam Lam chan doan tu ban do TC mo dung bo tc", ev("curLesson && curLesson.type") === "pronEntry" && ev("curLesson && curLesson.track") === "tc", "type=" + ev("curLesson && curLesson.type") + " track=" + ev("curLesson && curLesson.track"));
-  check("Man chan doan TC: Mau 1/20 la thorough /ˈθɝroʊ/ (SUA 07/12 v286)", appText().indexOf("Mẫu 1/20") >= 0 && appText().indexOf("thorough") >= 0 && appText().indexOf("/ˈθɝroʊ/") >= 0, appText().slice(0, 300));
+  check("Man chan doan TC: Mau 1/20 la thorough /ˈθɝɹoʊ/ (SUA 07/12 v286)", appText().indexOf("Mẫu 1/20") >= 0 && appText().indexOf("thorough") >= 0 && appText().indexOf("/ˈθɝɹoʊ/") >= 0, appText().slice(0, 300));
 
   // ---------- C. Lam tron 20 mau TC: sai thorough (θ) + terms (z) (SUA 29/11 v266 W4 TC#16: them 8 mau dung) ----------
   const tcTx = ["toro", "though", "schedule", "decision", "leave", "ticket", "minutes", "tums", "booking", "message", "fulfill", "plan", "channel", "available", "report", "welcome", "service", "place", "focus", "client"];

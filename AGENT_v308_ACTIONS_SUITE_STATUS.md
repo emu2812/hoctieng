@@ -238,13 +238,53 @@ chạy y hệt, càng nhanh/càng nhẹ RAM.)
       run-shard.sh không copy `*.sql` vào stage → chỉ sửa run-shard.sh,
       KHÔNG thêm rule packager (tránh code thừa; kiểm chứng lại bằng
       manifest gói mới phải chứa chat_reports.sql).
+- [x] 3.5o Sửa harness đợt 4 (20/12, bắt đầu ~09:30+07) — run-shard.sh:
+      (1) thêm `ielts-push-check` + `rong-lua-art` vào vòng symlink 3 chỗ
+      (như backup-*); (2) copy `*.sql` ở gốc checkout vào stage.
+      Validate: `bash -n` OK; diff với bản nhánh đúng 4 chỗ sửa.
+      **Đính chính chẩn đoán run4 về chat_reports.sql:** packager KHÔNG
+      thiếu file này — chạy `scan_test(test_gd3.js)` trực tiếp tìm được
+      (rule 1, `fs.readFileSync(BASE + "/ielts-rebuild/chat_reports.sql")`),
+      chunk 1 đã đẩy nó (blobs chunk-1.json có `chat_reports.sql`),
+      nhánh f34276d1 có file (API contents 200). Crash R7 ở run4 chỉ vì
+      run-shard.sh không copy `*.sql` vào stage → chỉ sửa run-shard.sh,
+      KHÔNG thêm rule packager (tránh code thừa; kiểm chứng lại bằng
+      manifest gói mới phải chứa chat_reports.sql).
+      Đóng gói lại 09:3x 20/12: **1.105 file / 739,2 MB**, manifest chứa
+      đủ chat_reports.sql + 11 file ielts-push-check + 9 file rong-lua-art
+      + run-shard.sh mới; chỉ còn 3 ghi chú parity đã biết trong REPORT.
+      Delta run5 (make-delta-manifest.py, so blob SHA với f34276d1):
+      **đúng 4 file** (run-shard.sh, AGENT_v308_ACTIONS_SUITE_STATUS.md,
+      AGENT_v308_FINAL_SUITE_STATUS.md, tests/SUITE_ACTIONS.md).
+      **Push chunk 5 XONG: commit `c19d0a47`** (4 file, 4 blob, base
+      f34276d1). PR #7 chạy lại tự động — **run5 Suite** đang chờ xuất
+      hiện; watcher `watch-run5.py` (log `watch_run5.log` trong
+      scratch-v308/actions-suite/, KHÔNG /tmp) poll 3 phút/lần, tối đa
+      70 phút.
+      **Run5 XONG 02:46 UTC 20/12 (09:46+07): 600 file, FAIL=111, crash=3** —
+      13 crash harness đợt 4 HẾT (12 đường tuyệt đối + test_gd3 exit 2→0);
+      chỉ còn 3 crash thật (gd2_gd3_rest, listen_v108, phase2_counts).
+      1 PASS→FAIL mới: test_v113_s11_keyboard (1,6) — flaky, stub ctx
+      thiếu strokeText (xem §5 Run5). Parity run4→run5: 586/600.
+- [x] 3.5p Phân tích run5 (20/12 ~10:00+07): tải log 50570514239, đếm
+      đầy đủ bằng awk toàn bộ log, so parity run4→run5 từng file,
+      cập nhật FAIL_LIST_DOT_B.md (48 file, 111 FAIL) + §5 Run5 +
+      SUITE_ACTIONS.md §9.5. Xem §5 (Run5).
+- [ ] 3.5q Chạy run6 xác nhận toàn bộ sau Đợt B (20/12, bắt đầu ~15:00+07):
+      md5 5 file cuối Đợt B đã khớp (index 36fb07be, content-new 0f0ee5c3)
+      → đóng gói lại → delta so c19d0a47 → push chunk 6 → watcher run6
+      (log trong workspace, không /tmp) → tải log + đếm đủ bằng awk +
+      parity run5→run6 → ghi §5 Run6 + SUITE_ACTIONS.md §9.6.
 - [x] 3.6 Báo cáo cuối cho parent (link run/PR, kết quả, còn thiếu gì).
-      Run4: 600 file, FAIL=105, crash=16, provenance ĐẠT; parity
-      597/600, 0 PASS→LOI. Còn: sửa harness đợt 4 (12 đường tuyệt
-      đối + chat_reports.sql) → run5; Đợt B xử lý 105 FAIL + 3 crash
-      thật (gd2_gd3_rest, listen_v108, phase2_counts-test cũ) +
-      video tc-w11 chờ Linh quyết. Danh sách FAIL đầy đủ:
-      run-logs/50566668399/FAIL_LIST_DOT_B.md (47 file).
+      Run5: 600 file, FAIL=111, crash=3, provenance ĐẠT; parity
+      run4→run5 586/600 (13 crash→PASS, 1 PASS→FAIL flaky v113).
+      Harness xong — không còn sửa harness nữa. Đợt B xử lý 111 FAIL
+      (48 file) + 3 crash thật (gd2_gd3_rest, listen_v108,
+      phase2_counts-test cũ) + v113 flaky (stub ctx thiếu strokeText).
+      Lưu ý: 1 FAIL tc-w11 trong run5 ĐÃ HẾT ở cây nháp hiện tại
+      (Linh chọn 0KlC00h5x98 lúc 10:47 20/12, thay xong 10:54,
+      chạy lại local 23/23) — Đợt B không cần xử lý lại. Danh sách
+      FAIL đầy đủ: run-logs/50570514239/FAIL_LIST_DOT_B.md (48 file).
 
 ## 5. Kết quả chạy thử (ghi khi có)
 - Nhánh thử: https://github.com/emu2812/hoctieng/tree/trial/suite-actions
@@ -431,6 +471,76 @@ chạy y hệt, càng nhanh/càng nhẹ RAM.)
     chat_reports.sql), 1 test cũ (phase2_counts), 2 parity thật.
     FAIL=105 toàn là FAIL thật của nội dung v308 + pin cũ để
     Đợt B xử lý. PR #7 vẫn chưa merge, chưa đụng main/ruleset.
+
+- **Run5** Suite đầy đủ: https://github.com/emu2812/hoctieng/actions/runs/50570514239
+  — completed failure, ~17 phút (02:28–02:46 UTC 20/12), head
+  `c19d0a47` (chunk 5, đã kiểm head_sha `c19d0a4782f2ef2349ace041154451bc1efef900`
+  trong jobs.json), 600 file, **FAIL=111, crash=3**, cổng provenance **ĐẠT**
+  (chỉ ngoại lệ pronounce_v5 đã ghi nhận — aggregate log: PASS hết các
+  cổng provenance, FAIL duy nhất "mọi test đều có dòng PROVENANCE thiếu:
+  test_pronounce_v5.js"), exit 0: 549 (run4: 537), exit 1: 51, exit 2: 0
+  (test_gd3 đã hết exit 2). Shard DONE khớp tổng gộp: 71+73+75+75+74+74+75+83
+  = 600; FAIL 10+4+24+8+12+13+31+9 = 111; crash 0+0+2+0+0+0+0+1 = 3
+  (s3: gd2_gd3_rest + phase2_counts; s8: listen_v108). Log + artifact đã
+  tải về `scratch-v308/actions-suite/run-logs/50570514239/` (job-*.log,
+  artifact-*.zip, extracted/combined-suite.log + s1–s8, jobs.json,
+  artifacts.json — đủ 9 artifact). Đếm bằng awk toàn bộ log (không đọc
+  mẫu): 600 dòng `[n]`, FAIL=111, crash=3. Bundle PROVENANCE-BASE
+  `57ef1297...` Y HỆT run4 (chunk 5 chỉ sửa run-shard.sh, không đụng
+  nội dung) nên parity run4→run5 là so sánh harness thuần.
+  Parity run4→run5: **586/600 khớp**; **13 crash→PASS** (sửa harness đợt 4
+  có hiệu lực 100%: 11 file ielts-push-check — expand16 L3–L6,
+  title_sync_d, video_apply C2/D2/D3/D3bC3/E2/E3 — + test_rong_lua_art +
+  test_gd3 (2,0)→(0,0), chat_reports.sql đã vào stage); **1 PASS→FAIL**:
+  test_v113_s11_keyboard (0,0)→(1,6) — xem dưới; **0 FAIL→PASS**,
+  0 cùng exit khác fails. jsdom 0 lỗi, canvas module 0 lỗi; bước kiểm
+  chứng canvas đạt cả 8 shard ("canvas OK: strokeText+arcTo co that" ×8).
+  games_polish_v105* PASS (0,0) cả 6 file.
+  - **test_v113_s11_keyboard (1,6) — FLAKY, không phải hồi quy nội dung:**
+    log run5 có 3× `TypeError: ctx.strokeText is not a function` trong
+    callback requestAnimationFrame của game Rồng Lửa (g71_rong_lua.js
+    gọi ctx.strokeText 1 chỗ) — test tự stub ctx bằng `makeStubCtx()`
+    (test_v113_s11_keyboard.js:36) có `fillText` nhưng KHÔNG có
+    `strokeText`; frame rAF ném lỗi, từ mục tiêu TP (rl-tp) không được
+    gán ("co tu muc tieu >=2 ky tu | tu=" trống) → 6 FAIL phụ thuộc
+    (gõ chữ đầu, gõ sai, gõ hết từ, xóa ô nhập, phím vật lý).
+    Bằng chứng flaky: log run3 VÀ run4 CŨNG có đúng 3× TypeError y hệt
+    nhưng tu TP được gán (run4: "tu=온난화", S11_SUMMARY 140/0) —
+    cùng lỗi, khác thời điểm rAF chen vào so với các `sleep()` của test.
+    Bundle y hệt run4, chunk 5 không đụng canvas/NODE_PATH/test nên
+    không phải hồi quy harness. **Sửa ở Đợt B (test, không phải nội
+    dung):** thêm `strokeText: function () {}` (và các phương thức
+    canvas còn thiếu nếu có) vào `makeStubCtx()` của test này; nếu game
+    cần vẽ thật thì cân nhắc dùng canvas thật thay vì stub.
+  - Còn 3 crash (exit != 0, fails = 0) — toàn là crash thật đã biết,
+    y hệt run4: test_gd2_gd3_rest (1,0, `không thấy [data-skillread]`),
+    test_listen_v108 (1,0, `không thấy [data-lhub='shadowSteps']`),
+    test_phase2_counts (1,0, test cũ — mockRun null, sửa setup ở Đợt B).
+    **Harness đã sạch crash: không còn crash do harness.**
+  - FAIL thật: **48 file, 111 FAIL** (danh sách + dòng FAIL đầu mỗi file:
+    `run-logs/50570514239/FAIL_LIST_DOT_B.md`). So với run4 (47 file,
+    105 FAIL): 47 file cũ Y NGUYÊN số FAIL từng file (không có file nào
+    đổi số FAIL) + chỉ thêm test_v113_s11_keyboard 6 FAIL (flaky, trên).
+    Nặng nhất vẫn: test_p0_rule_sweep 11 (ㅎ RR: 63 lỗi), test_v202_rr_fix
+    8, test_v213_data 7, test_v273_tc_write 6, test_p0_canonical 5,
+    test_v204 4, test_v293_vocab 4, test_numbers_v96 4, test_v242_barrons56
+    3, test_v267_practice 3, test_v264_tc_mock_ets 3, test_v214_f_writing
+    3, test_v294_integration_c 3, test_v266_cross 3. Nhóm pin cũ theo
+    nhãn "50 Viết" sai (sửa pin theo văn bản đúng "10 Viết + 40 kỹ
+    năng + 1 Từ vựng Band 0"): v170_ui_fix 2, v213_ui 1, v267_practice
+    3, v113_g1_groups 1, numbers_v96 4, home_clean_v84 1.
+    **Lưu ý run5 chạy TRƯỚC khi thay video tc-w11:** head c19d0a47 là
+    trước 10:47 20/12 (Linh chọn 0KlC00h5x98) và 10:54 (thay trong bản
+    nháp + pin 5 file test, chạy lại local đều 0 FAIL). 1 FAIL của
+    test_v307_video_replace trong run5 (oEmbed 403 qVp_YiFzxTA) ĐÃ HẾT
+    ở cây nháp hiện tại — Đợt B không cần xử lý lại; lần chạy suite sau
+    sẽ tự hết. 4 file test pin tc-w11 còn lại (p0_banned_ids, v266_tc,
+    video6, video_topup_v95) đều (0,0) cả run4 lẫn run5.
+  - **Kết luận run5:** harness đã xong — 13/13 crash harness hết, 0
+    crash mới, provenance ĐẠT, canvas đạt 8/8 shard. FAIL=111 toàn là
+    FAIL thật của nội dung v308 + pin cũ + 1 file flaky (v113) để Đợt B
+    xử lý. Không cần run6 cho harness. PR #7 vẫn chưa merge, chưa đụng
+    main/ruleset.
 
 ## 4. CẤM
 - Đẩy lên main; sửa ruleset; thêm check bắt buộc; đụng 4 cửa kiểm hiện có;

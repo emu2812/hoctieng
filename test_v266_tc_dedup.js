@@ -82,8 +82,8 @@ const keyOf = c => [c.w, c.vi, c.ex, c.col].join("||");
 check("D1a 19 dòng TC_VOCAB.push.apply (EXPAND..14 + D14 + V226/V235/V236 + V280 so dem; SUA 04/12 v280: +1 push TC_VOCAB_EXPAND_V280)",
   (cnSrc.match(/TC_VOCAB\.push\.apply\(TC_VOCAB, TC_VOCAB_EXPAND/g) || []).length === 19,
   "got " + (cnSrc.match(/TC_VOCAB\.push\.apply\(TC_VOCAB, TC_VOCAB_EXPAND/g) || []).length);
-check("D1b TC_VOCAB runtime 469 bộ / 6.497 thẻ (= 8+373+88 bộ, 120+5.299+62+1.016 thẻ) (SUA 19/12 v308 Dot A: 381->469 bo, 5473->6497 the do +88 bo/+1016 the 6 mang ADD) (SUA 05/12 v284: 5.702->5.706); SUA 04/12 v280: TC 378/5645->381/5696 (+3 bo so dem v280); SUA 04/12 v281: TC 5696->5702 (+6 the so thu tu v281 vao bo 380); SUA 06/12 v285: 5706->5708 do +2 the v285: stack dong tu + dozen headword; SUA 07/12 v286: 5708->5473 theo runtime nhap (EXPAND..14 4185->3953, D14 45->42)",
-  get("TC_VOCAB.length") === 469 && get("TC_VOCAB.reduce(function(a,t){return a+(t.cards||[]).length;},0)") === 6497,
+check("D1b TC_VOCAB runtime 469 bộ / 6.154 thẻ (= 8+373+88 bộ, 120+5.299+62+673 thẻ) (SUA 20/12 v308 Dot B (integrator): 1016->673 do xoa 343 the trung o 88 bo ADD (bo 381+), do lai runtime; SUA 19/12 v308 Dot A: 381->469 bo, 5473->6497 the do +88 bo/+1016 the 6 mang ADD) (SUA 05/12 v284: 5.702->5.706); SUA 04/12 v280: TC 378/5645->381/5696 (+3 bo so dem v280); SUA 04/12 v281: TC 5696->5702 (+6 the so thu tu v281 vao bo 380); SUA 06/12 v285: 5706->5708 do +2 the v285: stack dong tu + dozen headword; SUA 07/12 v286: 5708->5473 theo runtime nhap (EXPAND..14 4185->3953, D14 45->42)",
+  get("TC_VOCAB.length") === 469 && get("TC_VOCAB.reduce(function(a,t){return a+(t.cards||[]).length;},0)") === 6154,
   get("TC_VOCAB.length") + "/" + get("TC_VOCAB.reduce(function(a,t){return a+(t.cards||[]).length;},0)"));
 check("D1c TC_GRAMMAR runtime 52 (= 6 gốc + 33 EXPAND + 1 push đơn dòng 150123 + 6 ADD_A1 + 6 ADD_C1 Dot A) (SUA 19/12 v308 Dot A: 40->52)",
   get("TC_GRAMMAR.length") === 52, String(get("TC_GRAMMAR.length")));

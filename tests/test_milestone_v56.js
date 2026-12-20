@@ -1,7 +1,7 @@
 /* Test dot v56 04/11/2026: Nhiem vu giao tiep that — cot moc cuoi moi chang.
    Assert: (1) so lieu cu khong doi (tu vung 377 bo / 7562 the — SUA 17/11 v213: +6 bo/120 the Band 0, nghe ngan 256,
    nghe dai 130, truyen 169, 14 chuong, chuong 1: 8 buoc / cong 6);
-   (2) MILESTONES du 32 muc (EN 14, ZH 6, TC 4, TP 8), dung dang theo loai, khoa
+   (2) MILESTONES du 34 muc (EN 14, ZH 6, TC 6, TP 8) (SUA 20/12 v308 Dot B G2-TC: TC 4->6), dung dang theo loai, khoa
    chang khop chang that, dap an nghe trong khoang;
    (3) cong 80% khong doi sau khi ve hang cot moc (rbGateSteps giu nguyen);
    (4) probe render that: Ban do 4 track deu co nut cot moc; 1 nhiem vu moi loai
@@ -73,8 +73,8 @@ const SEED = { entrySkipped: true, track: "en", trackChosen: true, xp: 0, progre
     out.tpOk = TP_STAGES.every((s, i) => !!MILESTONES.tp[i]);
     return out;
   })()`);
-  check("MILESTONES du 32 muc (EN 14, ZH 6, TC 4, TP 8)", d.total === 32 && d.en === 14 && d.zh === 6 && d.tc === 4 && d.tp === 8, JSON.stringify(d));
-  check("MILESTONES co ca 3 loai (noi/nghe/viet)", d.kinds.speak === 16 && d.kinds.listen === 9 && d.kinds.write === 7 /* SUA 20/11 v225: +1 cot moc Noi Band 8,5 moi */, JSON.stringify(d.kinds));
+  check("MILESTONES du 34 muc (EN 14, ZH 6, TC 6, TP 8) (SUA 20/12 v308 Dot B G2-TC: TC 4->6 do +200 speak, +960 listen)", d.total === 34 && d.en === 14 && d.zh === 6 && d.tc === 6 && d.tp === 8, JSON.stringify(d));
+  check("MILESTONES co ca 3 loai (noi/nghe/viet) (SUA 20/12 v308 Dot B G2-TC: speak 16->17, listen 9->10 do +200 speak, +960 listen)", d.kinds.speak === 17 && d.kinds.listen === 10 && d.kinds.write === 7 /* SUA 20/11 v225: +1 cot moc Noi Band 8,5 moi */, JSON.stringify(d.kinds));
   check("MILESTONES dung dang, dap an trong khoang", d.bad.length === 0, d.bad.join(" | "));
   check("khoa chang khop chang that ca 4 track", d.enBandsOk && d.zhOk && d.tcOk && d.tpOk, JSON.stringify({ en: d.enBandsOk, zh: d.zhOk, tc: d.tcOk, tp: d.tpOk }));
 }
@@ -188,7 +188,7 @@ function openAllLazy(w, tr) {
   check("Ban do ZH co 6 nut cot moc", qa(w, "[data-ms]").length === 6, qa(w, "[data-ms]").length);
   w.eval("state.track='tc'; go('roadmap')");
   openAllLazy(w, "tc");
-  check("Ban do TC co 4 nut cot moc", qa(w, "[data-ms]").length === 4, qa(w, "[data-ms]").length);
+  check("Ban do TC co 6 nut cot moc (SUA 20/12 v308 Dot B G2-TC: 4->6 do +200, +960)", qa(w, "[data-ms]").length === 6, qa(w, "[data-ms]").length);
   w.eval("state.track='tp'; go('roadmap')");
   openAllLazy(w, "tp");
   check("Ban do TP co 8 nut cot moc", qa(w, "[data-ms]").length === 8, qa(w, "[data-ms]").length);

@@ -60,11 +60,17 @@ check("P2a moi cau mock deu co q/why/dap an hop le", P.badQs.length === 0, P.bad
     const w2 = dom2.window;
     w2.speechSynthesis = { cancel() {}, speak() {}, getVoices() { return []; } };
     w2.eval(configSrc + "\n" + contentSrc + "\n" + contentNewSrc + "\n" + inlines.join("\n"));
-    try { const g = w2.document.querySelector("#landGuest"); if (g) g.click(); const e2 = w2.document.querySelector("#landEn"); if (e2) e2.click(); } catch (e) {}
+    /* SUA 20/12 v308 G5: #landGuest/#landEn da bo tu v304 (man dau onbOneHTML) — click cu chet,
+       go('practice') ve man chao nen [data-mocktest] khong bao gio xuat hien, mockRun null
+       -> 'Cannot set properties of null (setting stage)' (crash run5). Xong onboarding
+       bang state truoc khi go('practice') (v304 S1). */
+    w2.eval("state.track='en'; state.trackChosen=true; state.onboardingDone=true; saveState();");
     return w2;
   })();
   const qa2 = (sel) => [...w2.document.querySelectorAll(sel)];
   w2.eval("go('practice')");
+  /* SUA 20/12 v308 crash-fix: nhu tren — [data-mocktest] nam trong cum G4 da park. */
+  w2.eval("(function(){['G1','G2','G3','G4','G5'].forEach(function(g){var c=document.querySelector('#app details.g1-cluster[data-g6=\"'+g+'\"]'); if(c){practiceLazyRestoreCluster(c); c.open=true;}});})()");
   const mb = w2.document.querySelector('[data-mocktest="4.5"]');
   if (mb) mb.click();
   const st = w2.document.querySelector("#mkStart");
@@ -90,7 +96,8 @@ check("P2a moi cau mock deu co q/why/dap an hop le", P.badQs.length === 0, P.bad
     const w3 = dom3.window;
     w3.speechSynthesis = { cancel() {}, speak() {}, getVoices() { return []; } };
     w3.eval(configSrc + "\n" + contentSrc + "\n" + contentNewSrc + "\n" + inlines.join("\n"));
-    try { const g = w3.document.querySelector("#landGuest"); if (g) g.click(); const e2 = w3.document.querySelector("#landEn"); if (e2) e2.click(); } catch (e) {}
+    /* SUA 20/12 v308 G5: nhu w2 — #landGuest/#landEn da bo tu v304, vao bang state. */
+    w3.eval("state.track='zh'; state.trackChosen=true; state.onboardingDone=true; saveState();");
     return w3;
   })();
   const txt3 = (sel) => { const el = w3.document.querySelector(sel); return el ? el.textContent : ""; };
@@ -102,6 +109,8 @@ check("P2a moi cau mock deu co q/why/dap an hop le", P.badQs.length === 0, P.bad
   // Chay that kiem tra cuoi chang 4: danh dau xong 80% buoc chang 4 roi tra loi dung het.
   w3.eval("state.track='zh'; var seq=zhStageSeq(4); seq.forEach(function(s){ if(s.target.lesson.type==='zhVocab'){ state.zhPos[s.target.lesson.setKey]=999; } else { var k=s.target.lesson.type; var arr={zhGram:ZH_GRAMMAR,zhRead:ZH_READING,zhListen:ZH_LISTENING,zhSpeak:ZH_SPEAK,zhRole:ZH_ROLE,zhWrite:ZH_WRITE}[k]; if(arr) state.zhDone[k+':'+arr[s.target.lesson.idx].id]=true; } }); saveState();");
   w3.eval("lessonStart=Date.now(); openLesson({type:'zhChapterTest', stage:4})");
+  /* SUA 20/12 v308 crash-fix: tu v300 N12 bai kiem tra co man mo dau — phai bam #zhCtStart moi thay cau hoi (khong bam thi [data-zhq] rong, vong tra loi dung ngay cau 0, done4=false). */
+  { const cs = w3.document.querySelector("#zhCtStart"); if (cs) cs.click(); }
   /* SUA 28/10 (dot trung T-V1): kiem tra chang xao dap an luc render — bam theo TEXT. */
   /* SUA 30/10 dot expand2: kiem tra cuoi chang len 30 cau nen vong tra loi 25 -> 30. */
   for (let i = 0; i < 30; i++) {

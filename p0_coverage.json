@@ -1,8 +1,8 @@
 {
  "version": 2,
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "source": "AUDIT_VIDEO_GAME.md §4.2 (doi chieu 65/65 video day, 19/12/2026) + §5.2 (12 nhom bat buoc chi co trong video)",
- "note": "mandatory=true: diem day bat buoc — chi tinh DU khi written=true (quyet Linh 12:51/13:03 19/12). mandatory=false: video giai tri/tu lieu — chi co trong video thi duoc, khong tinh la thieu. written='partial': co mot phan chu viet, chua du — cổng tính là FAIL cho điểm mandatory. v308 (19/12): 8 điểm flip written=true (tc-w2, tc-w3, tc-w5, tp-w8, tp-w9, tp-w10b, tp-w10c, tp-w17b — đo bằng nội dung thật trong cây, xem v308_evidence từng điểm); thêm tp-w12/tp-w18 (video mới A5, không có trong baseline v307). Còn 6 điểm false (en-w3, en-w5, en-w9, en-w15, tp-w1, tp-w14) + 1 partial (zh-w7) — phạm vi Đợt B.",
+ "note": "mandatory=true: diem day bat buoc — chi tinh DU khi written=true (quyet Linh 12:51/13:03 19/12). mandatory=false: video giai tri/tu lieu — chi co trong video thi duoc, khong tinh la thieu. written='partial': co mot phan chu viet, chua du — cổng tính là FAIL cho điểm mandatory. v308 (19/12): 8 điểm flip written=true (tc-w2, tc-w3, tc-w5, tp-w8, tp-w9, tp-w10b, tp-w10c, tp-w17b — đo bằng nội dung thật trong cây, xem v308_evidence từng điểm); thêm tp-w12/tp-w18 (video mới A5, không có trong baseline v307). Đợt B (20/12): 7 điểm còn lại flip written=true (en-w3, en-w5, en-w9, en-w15, tp-w1, tp-w14, zh-w7 — chữ viết trong VIDEO_GUIDE, nhóm G4, hiện ẩn gọn ở chi tiết video).",
  "points": {
   "en-e2": {
    "written": false,
@@ -59,7 +59,7 @@
    "topic": "XỬ GỌN Dạng bài True/ False/ Not Given (2 yếu tố để KHÔNG BAO GIỜ SAI)"
   },
   "en-w15": {
-   "written": false,
+   "written": true,
    "video": true,
    "mandatory": true,
    "topic": "Chia se kinh nghiem thi Speaking 7.5 (dang ke chuyen)"
@@ -77,7 +77,7 @@
    "topic": "IELTS Writing online - Unit 1: Tổng quan IELTS Writing"
   },
   "en-w3": {
-   "written": false,
+   "written": true,
    "video": true,
    "mandatory": true,
    "topic": "Bai cham Writing mau (de kho cu the + cham bai hoc vien)"
@@ -89,7 +89,7 @@
    "topic": "Xử lí full 2 task Writing cùng Huy Forum 9.0 IELTS"
   },
   "en-w5": {
-   "written": false,
+   "written": true,
    "video": true,
    "mandatory": true,
    "topic": "Lo trinh on Writing cap toc dat 6.5"
@@ -113,7 +113,7 @@
    "topic": "Tự học IELTS từ 0 lên 7.5: lộ trình và tài liệu miễn phí"
   },
   "en-w9": {
-   "written": false,
+   "written": true,
    "video": true,
    "mandatory": true,
    "topic": "De Task 2 'Ideal Society' (vi du minh hoa)"
@@ -308,7 +308,7 @@
    "topic": "[Vietsub + Lyrics + Hangul] NewJeans (뉴진스) 'Hype Boy' MV"
   },
   "tp-w1": {
-   "written": false,
+   "written": true,
    "video": true,
    "mandatory": true,
    "topic": "Phuong phap 'hoc ngoai ngu bat dau tu doi tai' (nghe truoc)"
@@ -346,7 +346,7 @@
    "topic": "#huongiu Chữa nhanh TRẮC NGHIỆM NGỮ PHÁP THI TOPIK II | Phần 2"
   },
   "tp-w14": {
-   "written": false,
+   "written": true,
    "video": true,
    "mandatory": true,
    "topic": "Du doan de sseugi K109"
@@ -547,7 +547,7 @@
    "topic": "HSK1 phát âm chuẩn: 21 thanh mẫu"
   },
   "zh-w7": {
-   "written": "partial",
+   "written": true,
    "video": true,
    "mandatory": true,
    "topic": "Khung 'theo Giao trinh Han ngu 1' — chi thieu khung giao trinh, khong thieu ky nang"

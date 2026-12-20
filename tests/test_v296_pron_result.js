@@ -56,9 +56,10 @@ if (loadErr) { console.log("LOADERR " + loadErr.stack); process.exit(2); }
       if (!(i + 1 < word.length && VOWELS.has(word[i + 1]))) codaBad.push(t.text + ":" + word.join("-")); } }); };
   for (const [k, v] of Object.entries(T)) if (k.startsWith("en:")) scan(v, false);
   for (const v of Object.values(VE)) scan(v, true);
-  check("A census ɹ EN targets=2012 vocab=3618 tong=5630",
-    rhoticT === 2012 && rhoticV === 3618 && rhoticT + rhoticV === 5630,
+  check("A census ɹ EN targets=2246 vocab=3618 tong=5864",
+    rhoticT === 2246 && rhoticV === 3618 && rhoticT + rhoticV === 5864,
     "targets=" + rhoticT + " vocab=" + rhoticV);
+  /* SUA 20/12 v308 vong 3 (integrator): targets 2012->2246, tong 5630->5864 do that — G3b sinh lai targets (+82: spk EN +58 cau, TC +24; targets 8393->8475, enKeys 2333->2391); +234 ɹ deu tu 58 cau spk EN moi (moi cau nhieu tu chua ɹ dau am tiet; chung minh bang census tren sandbox pre-G3b: rhoticT=2012, totalT=8393); vocab giu 3618, codaBad=0. */
   /* SUA 17/12 v305: vocab 3616->3618 (+2 ɹ onset tu the W3 v8 Daily Routine: "get ready" (ready ɹ-ɛ-d-i) + "chat with friends" (friends f-ɹ-ɛ-n-d-z); pronunciada-vocab-en.js them 6 key W3, 0 xoa/doi, targets 2012 khong doi) */
   check("A moi ɹ EN la onset (truoc nguyen am), 0 coda", codaBad.length === 0, codaBad.slice(0, 5).join(" | "));
   /* alt meta EN: phoneIdx tro dung targetIpa/altIpa ca hai phia, 0 rong */

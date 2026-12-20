@@ -62,9 +62,19 @@ check("04c cong chat van ton tai (chatGateHTML duoc goi khi mo chat)",
   typeof w.chatGateHTML === "function" || htmlSrc.includes("chatGateHTML(l.chatMode"));
 
 // ================= v284-04d: "ngắn hơn chuẩn" =================
-check("04d 'ngắn hơn chuẩn' = 0 ca 2 file",
-  count(cnSrc, "ngắn hơn chuẩn") === 0 && count(contentSrc, "ngắn hơn chuẩn") === 0,
-  "cn=" + count(cnSrc, "ngắn hơn chuẩn") + " content=" + count(contentSrc, "ngắn hơn chuẩn"));
+/* SUA 20/12 v308 Dot B vong 2: MIEN TRU VIDEO_GUIDE khoi 04d — khoi nay la HUONG DAN CHAM BAI (khong phai noi dung bai hoc); mau 129 tu phai ngan moi day duoc cach cham bai thieu tu. Ca duy nhat nam trong VIDEO_GUIDE (en-w3) da ghi ro co y; guard duoi dam bao chi dung 1 ca do. */
+const _vgBegin = cnSrc.indexOf("/* v308 G4: VIDEO_GUIDE BEGIN");
+const _vgEnd = cnSrc.indexOf("/* v308 G4: VIDEO_GUIDE END */");
+const cnNoGuide = (_vgBegin >= 0 && _vgEnd > _vgBegin)
+  ? cnSrc.slice(0, _vgBegin) + cnSrc.slice(_vgEnd + "/* v308 G4: VIDEO_GUIDE END */".length)
+  : cnSrc;
+check("04d 'ngắn hơn chuẩn' = 0 ca ngoai VIDEO_GUIDE, 2 file (SUA 20/12 v308 Dot B vong 2: mien tru VIDEO_GUIDE — huong dan cham, mau phai ngan moi day duoc cach cham bai thieu tu)",
+  count(cnNoGuide, "ngắn hơn chuẩn") === 0 && count(contentSrc, "ngắn hơn chuẩn") === 0,
+  "cn=" + count(cnNoGuide, "ngắn hơn chuẩn") + " content=" + count(contentSrc, "ngắn hơn chuẩn"));
+check("04d trong VIDEO_GUIDE chi dung 1 ca 'ngắn hơn chuẩn' co y (en-w3, mau 129 tu)",
+  count(cnSrc, "ngắn hơn chuẩn") - count(cnNoGuide, "ngắn hơn chuẩn") === 1
+  && cnSrc.includes("Bài mẫu này ngắn hơn chuẩn thi thật (250 từ) — cố ý để học cách chấm khi thiếu từ."),
+  "trong VIDEO_GUIDE=" + (count(cnSrc, "ngắn hơn chuẩn") - count(cnNoGuide, "ngắn hơn chuẩn")));
 check("04d nhan moi 'CÓ CHỦ Ý' du 71 lan (60 CN + 11 content.js)",
   count(cnSrc, "CÓ CHỦ Ý") === 60 && count(contentSrc, "CÓ CHỦ Ý") === 11,
   "cn=" + count(cnSrc, "CÓ CHỦ Ý") + " content=" + count(contentSrc, "CÓ CHỦ Ý"));
@@ -213,12 +223,12 @@ const L14 = {
   tc: dupCount(w.TC_VOCAB, (c) => c.w, (c) => c.vi),
   tp: dupCount(w.TP_VOCAB, (c) => c.w, (c) => c.vi),
 };
-check("SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; 01 so bo/the khong doi (SUA 19/12 v308: EN 423/8552 -> 574/13783, ZH 9649 -> 9650, TC 381/5473 -> 469/6497, TP 324/4865 -> 427/8807 do Đợt A; SUA 20/12 V-BB-3: 427/8807->428/8896; SUA 05/12 v284 tich hop: EN +11 the so dem/shambles v284-08/09, TC +4 the v284-24, TP +11 the so thu tu v284-25; ZH khong doi); SUA 06/12 v285: v285: EN 8590->8592, ZH 9646->9647, TC 5706->5708 (pin dem nhom (a)); SUA 07/12 v286: EN 8592->8532, TC 5708->5473 theo runtime nhap; SUA 08/12 v287 F-D B16: TP 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: TP 4854->4848 (L14 drop 6 the TP trung khoang trang); SUA 14/12 v301 DU-C-13: ZH 9647->9649 (+2 thẻ 一千 HSK1 / 一万 HSK2)",
+check("SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; 01 so bo/the khong doi (SUA 19/12 v308: EN 423/8552 -> 574/13783, ZH 9649 -> 9650, TC 381/5473 -> 469/6497 -> 469/6154 (SUA 20/12 v308 Dot B G2-TC: xoa 343 the trung), TP 324/4865 -> 427/8807 do Đợt A; SUA 20/12 V-BB-3: 427/8807->428/8896; SUA 05/12 v284 tich hop: EN +11 the so dem/shambles v284-08/09, TC +4 the v284-24, TP +11 the so thu tu v284-25; ZH khong doi); SUA 06/12 v285: v285: EN 8590->8592, ZH 9646->9647, TC 5706->5708 (pin dem nhom (a)); SUA 07/12 v286: EN 8592->8532, TC 5708->5473 theo runtime nhap; SUA 08/12 v287 F-D B16: TP 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: TP 4854->4848 (L14 drop 6 the TP trung khoang trang); SUA 14/12 v301 DU-C-13: ZH 9647->9649 (+2 thẻ 一千 HSK1 / 一万 HSK2)",
   L14.en.sets === 574 && L14.en.cards === 13783 && L14.zh.sets === 441 && L14.zh.cards === 9650 && /* SUA 15/12 v303 L-08: EN 422/8532->423/8552 do bo 24 doi thanh bo chao hoi + bo cu doi thanh bo phu 422 */
-  L14.tc.sets === 469 && L14.tc.cards === 6497 && L14.tp.sets === 428 && L14.tp.cards === 8896,
+  L14.tc.sets === 469 && L14.tc.cards === 6154 && L14.tp.sets === 428 && L14.tp.cards === 8896,
   JSON.stringify(L14));
-check("01 nhom trung tho giam: EN 442, ZH 193, TC 269, TP 377 (SUA 20/12 V-BB-3: 376->377 do nhom moi vi 'đi làm' {출근하다, 일하다}; SUA 19/12 v308: EN 161->442, TC 229->269, TP 160->376 do Dot A them the moi tao nhom dong nghia moi; ZH giu 193; SUA 08/12 v287 F-D B16: TP 158->160 do +2 nhom dong nghia that (종종~가끔 'thỉnh thoảng', 색깔~색상 'màu sắc'); SUA 05/12 v284: 163 sau X +3 nhom tu 11 the so thu tu TP v284-25: thu nhat/hai/ba = 첫째/첫 번째...; SUA 07/12 v286: rawGroups do lai runtime nhap sau L14 4b — EN 191->161, ZH 188->193, TC 268->229, TP 166->164; SUA 08/12 v287: TP 164->158 do L14 drop 6 the TP (6 nhom A tan bien)) ",
-  L14.en.rawGroups === 442 && L14.zh.rawGroups === 193 && L14.tc.rawGroups === 269 && L14.tp.rawGroups === 377, /* SUA 15/12 v303 L-08: EN 161->162 do nhom moi vi "bạn" {friend, you} — bo chao hoi them tu "you" (vi "bạn"), ghep voi "friend" (vi "bạn", bo 26) thanh nhom dong nghia moi */
+check("01 nhom trung tho giam: EN 442, ZH 193, TC 261, TP 375 (SUA 20/12 v308 Dot B vong 2: TP 377->375 do G1 sua 3 vi SAI SU THAT (Incheon 'dao Jeju'->'Incheon', 잊다 'thang (don vi dem)'->'quen'): 2 nhom dong nghia GIA mat — chung minh bang hoan lai 3 vi tren ban sao -> 377; SUA 20/12 v308 Dot B G2-TC: TC 269->261 do xoa 343 the trung; SUA 20/12 V-BB-3: 376->377 do nhom moi vi 'đi làm' {출근하다, 일하다}; SUA 19/12 v308: EN 161->442, TC 229->269, TP 160->376 do Dot A them the moi tao nhom dong nghia moi; ZH giu 193; SUA 08/12 v287 F-D B16: TP 158->160 do +2 nhom dong nghia that (종종~가끔 'thỉnh thoảng', 색깔~색상 'màu sắc'); SUA 05/12 v284: 163 sau X +3 nhom tu 11 the so thu tu TP v284-25: thu nhat/hai/ba = 첫째/첫 번째...; SUA 07/12 v286: rawGroups do lai runtime nhap sau L14 4b — EN 191->161, ZH 188->193, TC 268->229, TP 166->164; SUA 08/12 v287: TP 164->158 do L14 drop 6 the TP (6 nhom A tan bien)) ",
+  L14.en.rawGroups === 442 && L14.zh.rawGroups === 193 && L14.tc.rawGroups === 261 && L14.tp.rawGroups === 375, /* SUA 15/12 v303 L-08: EN 161->162 do nhom moi vi "bạn" {friend, you} — bo chao hoi them tu "you" (vi "bạn"), ghep voi "friend" (vi "bạn", bo 26) thanh nhom dong nghia moi */
   JSON.stringify({ en: L14.en.rawGroups, zh: L14.zh.rawGroups, tc: L14.tc.rawGroups, tp: L14.tp.rawGroups }));
 check("01 TC 'a contract' -> 'một hợp đồng', dang tran 'contract' giu 'hợp đồng'",
   findCards(w.TC_VOCAB, (c) => c.w, "a contract").length >= 1 &&
@@ -255,7 +265,7 @@ check("01 ZH_STARTER dong bo: 姓 -> 'họ; họ (tên họ)' ca o bo khoi dong"
   findCards(C.zhVocab, (c) => c.han, "姓").every((c) => c.vi === "họ; họ (tên họ)") &&
   (w.ZH_STARTER && w.ZH_STARTER.cards || []).filter((c) => c.han === "姓").every((c) => c.vi === "họ; họ (tên họ)"));
 check("01 dong nghia that van giu (ZH/TP con nhom trung, khong xoa bua) (SUA 19/12 v308: TP rawGroups 160 -> 376 do Đợt A them nhom dong nghia; SUA 20/12 V-BB-3: 376->377 do nhom moi vi 'đi làm' {출근하다, 일하다}; SUA 07/12 v286: ZH 188->193, TP 166->164 theo runtime nhap sau L14 4b; SUA 08/12 v287 F-D B16: TP 158->160 do +2 nhom dong nghia that; SUA 08/12 v287: TP 164->158 do L14 drop 6 the TP)",
-  L14.zh.rawGroups === 193 && L14.zh.rawGroups > 0 && L14.tp.rawGroups === 377 && L14.tp.rawGroups > 0); // SUA 05/12 v284: TP 163->166 do the so thu tu moi
+  L14.zh.rawGroups === 193 && L14.zh.rawGroups > 0 && L14.tp.rawGroups === 375 && L14.tp.rawGroups > 0); // SUA 20/12 v308 Dot B vong 2: TP 377->375 (2 nhom GIA do vi sai, xem check 01); SUA 05/12 v284: TP 163->166 do the so thu tu moi
 // guard game that: 3000 vong/track, 0 mo ho
 {
   const poolOf = {

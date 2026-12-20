@@ -46,7 +46,7 @@ const cnt = a => a.reduce((n, s) => n + s.cards.length, 0);
 const hanCount = s => (s.match(/[\u4e00-\u9fff]/g) || []).length;
 
 // ---------- 1. Tong kho ----------
-check("TC: 469 bo / 6.497 the (SUA 19/12 v308: 381/5.473->469/6.497;  (SUA 05/12 v284: 5.702->5.706 do bo 380 +4 the zero/twice/pair/single; SUA 04/12 v281: 5.696->5.702 do +6 the so thu tu 14-19 vao bo 380); SUA 06/12 v285: 5706->5708 do +2 the v285: stack dong tu + dozen headword; SUA 07/12 v286: 5708->5473 theo runtime nhap", TC.length === 469 && cnt(TC) === 6497, "got " + TC.length + "/" + cnt(TC));
+check("TC: 469 bo / 6.154 the (SUA 20/12 v308 Dot B (integrator): 6497->6154 do xoa 343 the trung headword (G2 fix_06), do lai runtime; SUA 19/12 v308: 381/5.473->469/6.497;  (SUA 05/12 v284: 5.702->5.706 do bo 380 +4 the zero/twice/pair/single; SUA 04/12 v281: 5.696->5.702 do +6 the so thu tu 14-19 vao bo 380); SUA 06/12 v285: 5706->5708 do +2 the v285: stack dong tu + dozen headword; SUA 07/12 v286: 5708->5473 theo runtime nhap", TC.length === 469 && cnt(TC) === 6154, "got " + TC.length + "/" + cnt(TC));
 check("EN: 574 bo / 13.783 the (SUA 19/12 v308: 423/8.552->574/13.783;  (SUA 15/12 v303 L-08: 422/8532->423/8552 do bo 24 doi thanh bo chao hoi + bo cu doi thanh bo phu 422; SUA 05/12 v284: 8.579->8.590 do set 371 +1 shambles, set 421 +10); SUA 06/12 v285: 8590->8592 do +2 the billion/one million bo 421 v285; SUA 07/12 v286: 8592->8532 theo runtime nhap", EN.length === 574 && cnt(EN) === 13783, "got " + EN.length + "/" + cnt(EN));
 check("ZH: 441 bo / 9.650 the (SUA 19/12 v308: 9.649->9.650;  (SUA 14/12 v301 DU-C-13: +2 thẻ 一千 HSK1 / 一万 HSK2, 9647->9649)", ZH.length === 441 && cnt(ZH) === 9650, "got " + ZH.length + "/" + cnt(ZH)); /* SUA 06/12 v285: 9646->9647 do +1 the 第一 (v285-044) */
 
@@ -72,7 +72,7 @@ check("TC bo moi: moi the du 8 truong + col chua w",
     && c.col.toLowerCase().includes(c.w.toLowerCase()))));
 const tcSeen = {}; let tcDup = [];
 TC.forEach((s, si) => s.cards.forEach(c => { const k = c.w.toLowerCase(); if (tcSeen[k] !== undefined) tcDup.push(k); else tcSeen[k] = si; /* SUA 19/12 v308: sua loi probe — tcSeen[k]=0 (bo 0) la falsy nen 6 tu dau bo 0 khong duoc dem */ }));
-check("TC: 344 lan trung (lowercase) = 340 tu x 2 bo + 4 tu x 3 bo (deadline, overtime, warehouse, delivery); SUA 19/12 v308 D12: 1->340 do 88 bo A4/A4-b (theo cap do A1/C1) day lai tu co ban da co trong kho cu (vd one/five/chair/call) — chi 1 tu trung trong kho cu (stack, co chu y v285-008); day la cau hoi thiet ke cho coordinator (co cho phep 1 tu o nhieu bo theo cap do khong), khong phai loi du lieu; SUA 06/12 v285: trung 1 co chu y: stack danh/dong (v285-008)", tcDup.length === 344 && tcDup.indexOf("stack") >= 0, "dup: " + tcDup.length + " tu, vd " + tcDup.slice(0, 8).join(","));
+check("TC: 1 lan trung (lowercase) = chi stack danh/dong (v285-008); SUA 20/12 v308 Dot B (integrator): 344->1 do G2-TC fix_06 xoa 343 the trung (dedup), chi con stack co chu y; SUA 19/12 v308 D12: 1->340 do 88 bo A4/A4-b (theo cap do A1/C1) day lai tu co ban da co trong kho cu (vd one/five/chair/call) — chi 1 tu trung trong kho cu (stack, co chu y v285-008); day la cau hoi thiet ke cho coordinator (co cho phep 1 tu o nhieu bo theo cap do khong), khong phai loi du lieu; SUA 06/12 v285: trung 1 co chu y: stack danh/dong (v285-008)", tcDup.length === 1 && tcDup.indexOf("stack") >= 0, "dup: " + tcDup.length + " tu, vd " + tcDup.slice(0, 8).join(","));
 
 // ---------- 3. TC_STAGES: buoc v378/v379/v380 ----------
 const tcStages = get("TC_STAGES");

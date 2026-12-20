@@ -112,14 +112,14 @@ while (w.document.querySelector("#app [data-lazy-body]") && g7++ < 20) { var s7 
 var det7 = w.document.querySelector('[data-ch-steps="Band 0"]');
 var sec7 = det7 ? det7.closest("section") : null;
 var main7 = sec7 ? sec7.querySelectorAll(".path-v")[0] : null;
-check("B7 (v267 WB-T5/S6/S7; SUA v304 S1: 51 nấc Band 0 nạp lười — phải mở details trước khi đếm; SUA 19/12 v308: 11 -> 51 nấc do Đợt A mở rộng Band 0: +10 Nghe ngắn + 10 Nghe dài + 10 Đọc + 10 Nói; banner 0/18 -> 0/58) đường đi còn đủ ở Bản đồ: chương 1 có 7 nấc mở đầu (đầu tiên là phát âm 44 âm) + 51 nấc Band 0 (10 Viết + 1 Từ vựng + 10 Nghe ngắn + 10 Nghe dài + 10 Đọc + 10 Nói; phát âm đã bỏ khỏi Band 0) + biểu ngữ Chương 1 '0/58 bước'; khối Viết Band 0 gập sẵn, #mapCh1 đã bỏ",
+check("SUA 20/12 v308 G5: nhan sua 06:22 20/12: 10 Viet + 40 ky nang + 1 Tu vung (khong con 50 Viet); B7 (v267 WB-T5/S6/S7; SUA v304 S1: 51 nấc Band 0 nạp lười — phải mở details trước khi đếm; SUA 19/12 v308: 11 -> 51 nấc do Đợt A mở rộng Band 0: +10 Nghe ngắn + 10 Nghe dài + 10 Đọc + 10 Nói; banner 0/18 -> 0/58) đường đi còn đủ ở Bản đồ: chương 1 có 7 nấc mở đầu (đầu tiên là phát âm 44 âm) + 51 nấc Band 0 (10 Viết + 1 Từ vựng + 10 Nghe ngắn + 10 Nghe dài + 10 Đọc + 10 Nói; phát âm đã bỏ khỏi Band 0) + biểu ngữ Chương 1 '0/58 bước'; khối Viết Band 0 gập sẵn, #mapCh1 đã bỏ",
   (function () {
     if (!sec7 || !det7) return false;
     if ((main7 ? main7.querySelectorAll(".step-row").length : 0) !== 7) return false;
     if (!(main7 && (main7.querySelector(".step-row") || { textContent: "" }).textContent.indexOf("44 âm") >= 0)) return false;
     var ban = sec7.querySelector(".unit-banner");
     if (!ban || ban.textContent.indexOf("Chương 1") < 0) return false;
-    if (ban.textContent.indexOf("0/58 bước (7 mở đầu · 50 Viết + 1 Từ vựng Band 0)") < 0) return false;
+    if (ban.textContent.indexOf("0/58 bước (7 mở đầu · 10 Viết + 40 kỹ năng + 1 Từ vựng Band 0)") < 0) return false;
     if (det7.tagName !== "DETAILS" || det7.open !== false) return false;
     if (q(w, "#mapCh1")) return false;
     det7.open = true; det7.dispatchEvent(new w.Event("toggle"));

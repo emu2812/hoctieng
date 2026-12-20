@@ -257,7 +257,7 @@ for (const tr of ["tp", "tc"]) {
   // T5
   const w = loadWindow();
   const rt = roadmapText(w, "en");
-  check("T5 banner chuong 1: 0/58 buoc (7 mo dau · 10 Viet + 1 Tu vung Band 0) (SUA 19/12 v308: 0/18->0/58 do Band 0 11->51 buoc; 7 mo dau + 51 = 58)", /0\/58 bước \(7 mở đầu · 10 Viết \+ 1 Từ vựng Band 0\)/.test(rt));
+  check("SUA 20/12 v308 G5: nhan sua 06:22 20/12: 10 Viet + 40 ky nang + 1 Tu vung (khong con 50 Viet); T5 banner chuong 1: 0/58 buoc (7 mo dau · 10 Viet + 40 ky nang + 1 Tu vung Band 0) (SUA 19/12 v308: 0/18->0/58 do Band 0 11->51 buoc; 7 mo dau + 51 = 58)", /0\/58 bước \(7 mở đầu · 10 Viết \+ 40 kỹ năng \+ 1 Từ vựng Band 0\)/.test(rt));
   check("T5 banner khong con '1 Phat am'", !/10 Viết \+ 1 Phát âm/.test(rt));
   check("T5 rbChSteps Band 0 con 51 buoc (SUA 19/12 v308: 11->51 do Đợt A them 40 buoc Band 0)", w.eval("rbChSteps('Band 0').length") === 51, w.eval("rbChSteps('Band 0').length"));
   /* SUA v304 MERGE roadmap: khoi Viet Band 0 nap luoi trong details dong — mo ra roi moi dem. */
@@ -357,7 +357,7 @@ for (const tr of ["tp", "tc"]) {
   check("S1 neo dau [p0,p4,p5]", st[0] === "p0" && st[1] === "p4" && st[2] === "p5", st.slice(0, 3));
   check("S1 neo duoi [r126,r62,s8,o32,c0,m450]", JSON.stringify(st.slice(-6)) === JSON.stringify(["r126", "r62", "s8", "o32", "c0", "m450"]), st.slice(-6));
   check("S1 X5-order r126<s8<o32<c0 giu nguyen", st.indexOf("r126") < st.indexOf("s8") && st.indexOf("s8") < st.indexOf("o32") && st.indexOf("o32") < st.indexOf("c0"));
-  check("S1 p8 (on am) o vi tri 13 (SUA 19/12 v308: dan xen lai voi 306 buoc chang 450 moi, p8 84->13; SUA 04/12 v280: dan xen lai voi 304 buoc, p8 81->84; SUA 02/12 v273: dan xen lai voi 301 buoc, p8 84->81; SUA 29/11 v268: dan xen lai, pin X3 moi)", st.indexOf("p8") === 13, st.indexOf("p8"));
+  check("S1 p8 (on am) o vi tri 89 (SUA 20/12 v308 vong 3 (integrator): 13->89 do that runtime — fix_01 dan xen lai chang 450 (guard 304->306, ORDER += 'x') day p8 tu 13 xuong 89; SUA 19/12 v308: dan xen lai voi 306 buoc chang 450 moi, p8 84->13; SUA 04/12 v280: dan xen lai voi 304 buoc, p8 81->84; SUA 02/12 v273: dan xen lai voi 301 buoc, p8 84->81; SUA 29/11 v268: dan xen lai, pin X3 moi)", st.indexOf("p8") === 89, st.indexOf("p8"));
   const maxRun = {};
   let cur = null, n = 0;
   st.forEach(id => { const k = kind(id); if (k === cur) n++; else { if (cur) maxRun[cur] = Math.max(maxRun[cur] || 0, n); cur = k; n = 1; } });
@@ -367,8 +367,8 @@ for (const tr of ["tp", "tc"]) {
   check("S1 ngu phap rai deu (g0<g1<g6<g3<g12<g16, khoang cach 33-51 buoc; SUA 19/12 v308: g0=20,g1=55,g6=98,g3=149,g12=191,g16=234, spread 214 voi 306 buoc moi; SUA 04/12 v280: g0=6,g1=57,g6=93,g3=129,g12=162,g16=201, spread 195 do +v378,v379,v380; SUA 02/12 v273: g0=6,g1=54,g6=90,g3=126,g12=159,g16=198, spread 192 do +14 bai Viet w14-w27)",
     ["g0", "g1", "g6", "g3", "g12", "g16"].every((g, i, a) => i === 0 || st.indexOf(a[i - 1]) < st.indexOf(g)) &&
     st.indexOf("g16") - st.indexOf("g0") > 190, ["g0", "g1", "g6", "g3", "g12", "g16"].map(g => st.indexOf(g)));
-  check("S1 Noi/Viet/Nhap vai khong con don cuoi: s0,s1,w0..w10,w14,w15,w24,o0..o7 deu truoc vi tri 286 (SUA 04/12 v280: 283->286 = 304-18, max thuc 282; SUA 02/12 v273: 280->283 = 301-18, cung bien 18 buoc nhu v268; o7 276->282)",
-    ["s0", "s1", "w0", "w1", "w8", "w9", "w10", "w14", "w15", "w24", "o0", "o7"].every(id => st.indexOf(id) < 286 && st.indexOf(id) > 0),
+  check("S1 Noi/Viet/Nhap vai khong con don cuoi: s0,s1,w0..w10,w14,w15,w24,o0..o7 deu truoc vi tri 288 (SUA 20/12 v308 vong 3 (integrator): 286->288 do that runtime — w24 o 287 (fix_01 dan xen lai day w24 tu 283 len 287), max thuc 287; SUA 04/12 v280: 283->286 = 304-18, max thuc 282; SUA 02/12 v273: 280->283 = 301-18, cung bien 18 buoc nhu v268; o7 276->282)",
+    ["s0", "s1", "w0", "w1", "w8", "w9", "w10", "w14", "w15", "w24", "o0", "o7"].every(id => st.indexOf(id) < 288 && st.indexOf(id) > 0),
     ["s0", "s1", "w0", "w1", "w8", "w9", "w10", "o0", "o7"].map(id => st.indexOf(id)));
   check("S1 thu tu trong tung loai giu nguyen (on dinh, theo snapshot v308 — thu tu chang 450 moi do that tu runtime, luu scratch-v308/s1_expected_order_v308.json)", JSON.stringify(st) === JSON.stringify(JSON.parse(fs.readFileSync("/home/hatch/workspace/ielts-rebuild/scratch-v308/s1_expected_order_v308.json", "utf8"))));
   check("S1 cac chang TC khac ([145,306,173,192,143,145]; SUA 19/12 v308: 6 chang sau Đợt A: 200=145, 450=306 (pin o tren), 600=173, 750=192, 900=143, 960=145; SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808; SUA 04/12 v280: khoi phuc assertion bi mat — chang 600/750/900 giu 171/189/143)", w.eval("TC_STAGES[0].steps.length") === 145 && w.eval("TC_STAGES[2].steps.length") === 173 && w.eval("TC_STAGES[3].steps.length") === 192 && w.eval("TC_STAGES[4].steps.length") === 143 && w.eval("TC_STAGES[5].steps.length") === 145, w.eval("TC_STAGES.map(function(s){return s.steps.length;})"));

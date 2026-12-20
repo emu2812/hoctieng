@@ -51,23 +51,47 @@ TC.forEach(function (t) { qCount[t.q] = (qCount[t.q] || 0) + 1; });
 check("F1-02 du dang thi that 5+2+1: q 1-5 x21, 6-7 x13, 8 x8 (SUA 19/12 v308: 15/8/5 -> 21/13/8 do Đợt A them 6 cau 1-5 + 5 cau 6-7 + 3 cau 8; SUA 02/12 v273: Q8 1->5 do +4 de w24-w27; Q1-5 5->15 do +10 cau w14-w23, 2/cau)", qCount["1-5"] === 21 && qCount["6-7"] === 13 && qCount["8"] === 8, JSON.stringify(qCount));
 check("F1-03 moi bai co du truong title/prompt/hints/model/modelNote/q/checklist",
   TC.every(function (t) { return nonEmpty(t.title) && nonEmpty(t.prompt) && Array.isArray(t.hints) && t.hints.length >= 3 && nonEmpty(t.model) && nonEmpty(t.modelNote) && nonEmpty(t.q) && Array.isArray(t.checklist) && t.checklist.length >= 4 && t.checklist.every(nonEmpty); }));
-check("F1-04 tieu de mang nhan dang: 21 bai 'Câu 1/2/3/4/5 ·', 13 bai 'Câu 6–7 ·', 8 bai 'Câu 8 ·' (SUA 19/12 v308: 15/8/5 -> 21/13/8 do Đợt A; SUA 02/12 v273: 'Câu 8 ·' 1->5 do +4 de w24-w27; 'Câu 1/2/3/4/5 ·' 5->15 do +10 cau w14-w23)",
-  TC.filter(function (t) { return /^Câu [1-5] ·/.test(t.title); }).length === 21
+check("F1-04 tieu de mang nhan dang: 15 bai 'Câu 1-5 ·' + 6 bai 'Câu 1–5 ·', 13 bai 'Câu 6–7 ·', 8 bai 'Câu 8 ·' (SUA 20/12 v308 Dot B: 21 bai q=1-5 gom 15 bai 'Câu N ·' + 6 bai 'Câu 1–5 ·' Dot A — ca 6 deu la bai 1 cau, khong phai dang 5 cau nhu G4-03 da viet nham; SUA 19/12 v308: 15/8/5 -> 21/13/8 do Đợt A)",
+  TC.filter(function (t) { return /^Câu [1-5] ·/.test(t.title); }).length === 15
+  && TC.filter(function (t) { return t.title.indexOf("Câu 1–5 ·") === 0; }).length === 6
   && TC.filter(function (t) { return t.title.indexOf("Câu 6–7 ·") === 0; }).length === 13
   && TC.filter(function (t) { return t.title.indexOf("Câu 8 ·") === 0; }).length === 8);
-const sentWords = [["deliver", "package"], ["discuss", "chart"], ["wait", "platform"], ["tast", "soup"], ["repair", "machine"], ["sign", "contract"], ["explain", "schedule"], ["carry", "box"], ["serv", "coffee"], ["install", "software"], ["print", "report"], ["book", "ticket"], ["clean", "desk"], ["order", "menu"], ["check", "email"]]; /* "tast": taste -> tasting (bo 'e' khi them -ing) nen kiem goc tu, khong kiem nguyen dang; "serv" tuong tu: serving; SUA 02/12 v273: them 10 cap tu w14-w23 */
-const sent = TC.filter(function (t) { return t.q === "1-5"; });
-check("F1-05 15 bai cau 1-5: model CHI 1 cau (khong co dau cham giua cau) (SUA 02/12 v273: 5->15 do +10 cau w14-w23)",
+const sentWords = [["deliver", "package"], ["discuss", "chart"], ["wait", "platform"], ["tast", "soup"], ["repair", "machine"], ["sign", "contract"], ["explain", "schedule"], ["carry", "box"], ["serv", "coffee"], ["install", "software"], ["print", "report"], ["book", "ticket"], ["clean", "desk"], ["order", "menu"], ["check", "email"], ["typ", "computer"], ["complain", "phone"], ["greet", "guest"], ["present", "result"]]; /* "tast": taste -> tasting (bo 'e' khi them -ing) nen kiem goc tu, khong kiem nguyen dang; "serv" tuong tu: serving; SUA 02/12 v273: them 10 cap tu w14-w23 */
+/* SUA 20/12 v308 Dot B (coordinator — SUA LAI G4): 21 bai q=1-5 DEU LA BAI 1 CAU.
+   15 bai cu (prompt 'Tranh:' + 2 tu cho san) va 6 bai Dot A (idx 28/29/31/34/35/38,
+   prompt 'Viet MOT cau (1 cau duy nhat)' + 2 tu cho san) — ca 6 deu co model 1 cau,
+   W3b (v273) da chot 1 cau cho ca 21 bai. G4-03 da viet nham rang 6 bai la dang 5 cau
+   (dua vao checklist 'Viet dung 5 cau...' — do la checklist SAO CHEP NHAM tu mau 5 cau,
+   khong phai thiet ke); checklist cua 6 bai da sua ve 1 cau, dung thi cua model.
+   Khong ton tai subtype 'sent5'; F1-05b/06b cu da xoa, thay bang F1-05c/06c.
+   'sent' = 19 bai prompt 'Tranh:' (15 cu + 4 bai Dot A); 2 bai Dot A khong dang Tranh
+   (gioi thieu dong nghiep / ban than) do F1-06c + W3b bao.
+   13 email q=6-7 gom 12 email chuan (50-100 tu) + 1 email dai C1 (prompt
+   '150-200 tu', model 177 tu, 'Yours sincerely' dung voi 'Dear Ms. Tran').
+   F1-08/09 giu nguyen cho 12 email chuan; them F1-08b/09b cho email dai. */
+const sent = TC.filter(function (t) { return t.q === "1-5" && t.prompt.indexOf("Tranh:") === 0; });
+function countSentences(m) { var t = m.trim().replace(/[.!?]$/, "").replace(/[.!?]["']$/, ""); t = t.replace(/a\.m\.(?=\s+[a-z0-9])/g, "am").replace(/p\.m\.(?=\s+[a-z0-9])/g, "pm"); return t.split(/[.!?]["']?\s+/).length; }
+const emails = TC.filter(function (t) { return t.q === "6-7" && t.prompt.indexOf("150–200 từ") < 0; });
+const emailsLong = TC.filter(function (t) { return t.q === "6-7" && t.prompt.indexOf("150–200 từ") >= 0; });
+check("F1-05 19 bai cau 1-5 dang Tranh: model CHI 1 cau (khong co dau cham giua cau) (SUA 20/12 v308 Dot B: 15->19 do +4 bai Tranh Dot A; SUA 02/12 v273: 5->15 do +10 cau w14-w23)",
   sent.every(function (t) { const m = t.model.trim().replace(/[.!?]$/, ""); return m.indexOf(". ") < 0 && m.indexOf("!") < 0 && m.indexOf("?") < 0; }), sent.map(function (t) { return t.model; }).join(" // "));
-check("F1-06 15 bai cau 1-5: model dung ca 2 tu cho san (ke ca dang bien doi) (SUA 02/12 v273: 5->15, them 10 cap tu w14-w23)",
+check("F1-05c 6 bai 'Câu 1–5 ·' Dot A: model CHI 1 cau, prompt neu '1 cau duy nhat' (SUA 20/12 v308 Dot B: ca 6 deu la bai 1 cau — prompt + model + W3b deu chot 1 cau; F1-05b cu (dang 5 cau) la SAI, da xoa)",
+  TC.filter(function (t) { return t.title.indexOf("Câu 1–5 ·") === 0; }).length === 6
+  && TC.filter(function (t) { return t.title.indexOf("Câu 1–5 ·") === 0; }).every(function (t) { return countSentences(t.model) === 1 && t.prompt.indexOf("1 câu duy nhất") >= 0; }));
+check("F1-06 19 bai cau 1-5 dang Tranh: model dung ca 2 tu cho san (ke ca dang bien doi) (SUA 20/12 v308 Dot B: 15->19, them 4 cap tu Dot A: typ/computer, complain/phone, greet/guest, present/result; SUA 02/12 v273: 5->15, them 10 cap tu w14-w23)",
   sent.every(function (t, i) { const m = t.model.toLowerCase(); return sentWords[i].every(function (wd) { return m.indexOf(wd) >= 0; }); }));
-check("F1-07 15 bai cau 1-5: prompt mo ta tranh + neu 2 tu cho san (SUA 02/12 v273: 5->15 do +10 cau w14-w23)",
+check("F1-06c 2 bai q=1-5 khong dang Tranh: model dung ca 2 tu cho san (SUA 20/12 v308 Dot B: 2 bai Dot A gioi thieu — join/team, work/office; khong thuoc 'sent' nen F1-06 khong bao; W3b da bao ca 21 bai)",
+  TC.filter(function (t) { return t.q === "1-5" && t.prompt.indexOf("Tranh:") !== 0; }).every(function (t) { const m = t.prompt.match(/cho sẵn: (\w+) \/ (\w+)/); if (!m) return false; const ml = t.model.toLowerCase(); return [m[1], m[2]].every(function (wd) { return ml.indexOf(wd) >= 0 || ml.indexOf(wd + "ing") >= 0 || ml.indexOf(wd + "s") >= 0 || ml.indexOf(wd.slice(0, -1) + "ing") >= 0; }); }));
+check("F1-07 19 bai cau 1-5 dang Tranh: prompt mo ta tranh + neu 2 tu cho san (SUA 20/12 v308 Dot B: 15->19 do +4 bai Tranh Dot A; SUA 02/12 v273: 5->15 do +10 cau w14-w23)",
   sent.every(function (t) { return t.prompt.indexOf("Tranh:") === 0 && /hai từ cho sẵn:/.test(t.prompt); }));
-const emails = TC.filter(function (t) { return t.q === "6-7"; });
-check("F1-08 8 bai email: model 50-100 tu (chuan thi that)",
+check("F1-08 12 bai email chuan: model 50-100 tu (chuan thi that) (SUA 20/12 v308 Dot B: 8->12 do +4 email Dot A; email dai C1 chuyen sang F1-08b)",
   emails.every(function (t) { const n = enWords(t.model); return n >= 50 && n <= 100; }), emails.map(function (t) { return enWords(t.model); }).join(","));
-check("F1-09 8 bai email: model du khung email (Dear + Best regards)",
+check("F1-08b 1 email dai C1: model 150-200 tu (SUA 20/12 v308 Dot B)",
+  emailsLong.length === 1 && emailsLong.every(function (t) { const n = enWords(t.model); return n >= 150 && n <= 200; }), emailsLong.map(function (t) { return enWords(t.model); }).join(","));
+check("F1-09 12 bai email chuan: model du khung email (Dear + Best regards) (SUA 20/12 v308 Dot B: 8->12; email dai C1 chuyen sang F1-09b)",
   emails.every(function (t) { return t.model.indexOf("Dear") >= 0 && t.model.indexOf("Best regards") >= 0; }));
+check("F1-09b 1 email dai C1: model du khung email (Dear + Best regards hoac Yours sincerely) (SUA 20/12 v308 Dot B)",
+  emailsLong.every(function (t) { return t.model.indexOf("Dear") >= 0 && (t.model.indexOf("Best regards") >= 0 || t.model.indexOf("Yours sincerely") >= 0); }));
 check("F1-10 bai 7 cu (bao cao su co) nay la email: co Subject + Dear + Best regards",
   TC[7].model.indexOf("Subject:") === 0 && TC[7].title.indexOf("Câu 6–7 ·") === 0, TC[7].title);
 const essay = TC.filter(function (t) { return t.q === "8"; })[0];

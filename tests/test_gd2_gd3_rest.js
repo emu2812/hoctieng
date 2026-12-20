@@ -91,9 +91,11 @@ function loadWindow(seed) {
   w.URL.revokeObjectURL = () => {};
   if (seed) w.localStorage.setItem("ielts_rebuild_v1", seed);
   w.eval(configSrc + "\n" + contentSrc + "\n" + contentNewSrc + "\n" + inlines.join("\n"));
-  // Qua man mo dau nhu nguoi dung that (26/10/2026): Bo qua (khach) -> chon Tieng Anh.
-  // Khong qua buoc nay, man auth chan nen khong co #nextBtn.
-  { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const e = w.document.querySelector("#landEn"); if (e) e.click(); }
+  /* SUA 20/12 v308 G5: #landGuest/#landEn da bo tu v304 — man dau duy nhat la onbOneHTML,
+     khong co 2 nut nay nen click cu khong lam gi, state.trackChosen van false -> go('practice')
+     ve lai man chao, khong co [data-skillread] (crash run5). Vao bang state nhu
+     test_numbers_v96.js (v304 S1). */
+  w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = true; saveState();");
   return { dom, w };
 }
 const tick = (ms) => new Promise((r) => setTimeout(r, ms || 40));
@@ -108,7 +110,13 @@ function txt(w, sel) { const el = w.document.querySelector(sel); return el ? el.
 function appTxt(w) { const a = w.document.querySelector("#app"); return a ? a.textContent || "" : ""; }
 function qblockTxt(w) { const q = w.document.querySelector(".qblock"); return q ? q.textContent || "" : ""; }
 function stateJSON(w, expr) { try { return JSON.parse(w.eval("JSON.stringify(" + expr + ")")); } catch (e) { return null; } }
-function goPractice(w) { click(w, '#appSidebarNav [data-tab="practice"]'); }
+/* SUA 20/12 v308 crash-fix: mo cum Luyen tap truoc khi bam nut trong cum —
+   tu v300 N4 cac cum G1..G6 bi lazy-park ra khoi DOM (practiceLazyParkClusters),
+   chi vao lai DOM khi mo cum (practiceLazyRestoreCluster, nhu practiceMockTopGo
+   tu lam). Set .open=true kieu JS khong ban event toggle trong jsdom nen phai
+   goi restore truc tiep. */
+function openPracticeClusters(w) { w.eval("(function(){['G1','G2','G3','G4','G5'].forEach(function(g){var c=document.querySelector('#app details.g1-cluster[data-g6=\"'+g+'\"]'); if(c){practiceLazyRestoreCluster(c); c.open=true;}});})()"); }
+function goPractice(w) { click(w, '#appSidebarNav [data-tab="practice"]'); openPracticeClusters(w); }
 function goReview(w) { click(w, '#appSidebarNav [data-tab="review"]'); }
 function goMine(w) { click(w, '#appSidebarNav [data-tab="mine"]'); }
 /* SUA v267: nut #mapGo tren trang chu da bo (song A don trang chu — chi con thanh ben) — vao Ban do qua thanh ben (dieu huong duy nhat). */
@@ -266,7 +274,7 @@ async function main() {
     check("R9a chưa tới nửa chương thì ghi rõ chưa mở", !!w.document.querySelector("#midReviewCard") && (txt(w, "#midReviewCard") || "").includes("Chưa mở"));
   }
   {
-    const { w } = loadWindow(seedBase({ progress: { "ch1:classroom": { done: true }, "ch1:gram0": { done: true }, "ch1:listen0": { done: true }, "ch1:gram1": { done: true } } })); // SUA 01/11 dot V7: nua chuong 7 buoc la 4 buoc
+    const { w } = loadWindow(seedBase({ progress: { "ch1:classroom": { done: true }, "ch1:gram0": { done: true }, "ch1:listen0": { done: true }, "ch1:gram1": { done: true } }, srsSet24Done: true })); // SUA 01/11 dot V7: nua chuong 7 buoc la 4 buoc; SUA 20/12 v308 crash-fix: migration v303 L-08 (migrateSrsSet24Greeting, index.html:5040) xoa progress ch1:classroom khi load neu thieu co srsSet24Done -> chi dem 3/7, R9b FAIL + crash #midReviewBtn (mau R1c cung file)
     goRoadmap(w);
     check("R9b học được nửa chương (4/7 bước, SUA 01/11 dot V7) thì mở buổi ôn giữa chương", !!w.document.querySelector("#midReviewBtn"), txt(w, "#midReviewCard"));
     click(w, "#midReviewBtn");
@@ -291,7 +299,7 @@ async function main() {
     goPractice(w);
     click(w, "[data-mixedquiz]");
     click(w, "#mixedTheoryNext");
-    check("R10c giao diện bài luyện ghi rõ mức nghiêm ngặt đang áp dụng", !!w.document.querySelector("#quizStrictChip") && (txt(w, "#quizStrictChip") || "").includes("khoan dung"));
+    check("R10c giao diện bài luyện ghi rõ mức nghiêm ngặt đang áp dụng (SUA 20/12 v308 Dot B: nhan nguoi dung la 'dễ — gõ sai 1–2 chữ vẫn tính đúng' — bo 'dễ/vừa/chặt' nhat quan, 'khoan dung' chi la ten noi bo (key 'khoan'); R10a/R10b da ghim hanh vi qua API)", !!w.document.querySelector("#quizStrictChip") && (txt(w, "#quizStrictChip") || "").includes("dễ") && (txt(w, "#quizStrictChip") || "").includes("1–2 chữ"));
     // Đi tới câu điền từ thứ 3 (thứ tự trộn: mc, tf, fill).
     const a0 = w.eval("curLesson.qs[0].a"); click(w, '.q-opt[data-i="' + a0 + '"]'); click(w, "#quizNext");
     const a1 = w.eval("curLesson.qs[1].a"); click(w, '.q-opt[data-i="' + a1 + '"]'); click(w, "#quizNext");
@@ -308,7 +316,8 @@ async function main() {
     for (let i = 0; i < 24; i++) sd["read:" + i] = true;
     const cards = {};
     for (let i = 0; i < 4; i++) cards["s24:" + i] = { box: 1, due: "2027-01-01" };
-    const { w } = loadWindow(seedBase({ skillDone: sd, cards }));
+    // SUA 20/12 v308 Dot B (R11c): them srsSet24Done de migration v303 L-08 khong doi 4 the s24 sang bo phu 422 — test ve hien thi thanh thao cua bo 24 mau hien tai (chao hoi), khong phai ve migration; cung mau R9b + SUA 15/12 v303.
+    const { w } = loadWindow(seedBase({ skillDone: sd, cards, srsSet24Done: true }));
     goMine(w);
     const rows = w.document.querySelectorAll("[data-mastery-skill]");
     check("R11a Của tôi có 5 hàng kỹ năng, mỗi hàng đúng 5 chấm", rows.length === 5 && Array.from(rows).every((r) => {

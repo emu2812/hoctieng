@@ -1,6 +1,6 @@
 // test_p0_banned_ids.js — pin P0-1: danh sach cam ID video dang may + pin ID video.
 // Nguon luat: QUY_TAC_DUNG.md [QD-0612-20(10)] + [QD-0612-24(2)] (07/12/2026);
-// quyet ghi de: Linh 13:28 19/12/2026 (chi 3 video tc-w11, tp-w3, tp-w14).
+// quyet ghi de: Linh 13:28 19/12/2026 (chi 3 video tc-w11, tp-w3, tp-w14); tc-w11 HET hieu luc 20/12/2026 (video qVp_YiFzxTA chet/private, thay bang 0KlC00h5x98 — video meo, khong can ghi de; chi con tp-w3, tp-w14).
 // Danh sach cam: p0_banned_video_ids.json (cung thu muc).
 // Pin kiem:
 //  (a) khong ID nao status "banned" xuat hien trong VIDEO_NEW runtime (content-new.js:204207)
@@ -34,7 +34,6 @@ const EXPECTED_BANNED = [
   { id: "HhQD5JjYeDw", key: "tp-w17b", replacement_id: "hcrK1crGz8E" },
 ];
 const EXPECTED_OVERRIDDEN = [
-  { id: "qVp_YiFzxTA", key: "tc-w11" },
   { id: "mk4yKgIVBds", key: "tp-w3" },
   { id: "RXvrbicfSPM", key: "tp-w14" },
 ];
@@ -46,9 +45,9 @@ try { banDoc = JSON.parse(fs.readFileSync(jsonPath, "utf8")); } catch (e) { banD
 check("JSON doc duoc (" + jsonPath + ")", !!banDoc, banDoc ? "" : "khong doc/parse duoc JSON");
 if (!banDoc) { console.log("TONG " + total + " PASS " + (total - fails) + " FAIL " + fails); process.exit(1); }
 check("JSON version = 1", banDoc.version === 1, "version=" + banDoc.version);
-check("JSON updated = 2026-12-19", banDoc.updated === "2026-12-19", "updated=" + banDoc.updated);
+check("JSON updated = 2026-12-20", banDoc.updated === "2026-12-20", "updated=" + banDoc.updated);
 const decisions = Array.isArray(banDoc.decisions) ? banDoc.decisions : [];
-check("JSON co 9 muc (6 banned + 3 overridden)", decisions.length === 9, "decisions.length=" + decisions.length);
+check("JSON co 8 muc (6 banned + 2 overridden)", decisions.length === 8, "decisions.length=" + decisions.length);
 const byId = {};
 let dup = false;
 decisions.forEach((d) => { if (d && d.id) { if (byId[d.id]) dup = true; byId[d.id] = d; } });
@@ -56,7 +55,7 @@ check("JSON khong trung id", !dup);
 const bannedInJson = decisions.filter((d) => d.status === "banned");
 const overriddenInJson = decisions.filter((d) => d.status === "overridden");
 check("JSON co 6 muc banned", bannedInJson.length === 6, "banned=" + bannedInJson.length);
-check("JSON co 3 muc overridden", overriddenInJson.length === 3, "overridden=" + overriddenInJson.length);
+check("JSON co 2 muc overridden", overriddenInJson.length === 2, "overridden=" + overriddenInJson.length);
 
 // ---------- (d) moi muc banned co decision_ref + date + replacement_id ----------
 EXPECTED_BANNED.forEach((exp) => {

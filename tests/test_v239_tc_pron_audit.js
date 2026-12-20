@@ -249,7 +249,7 @@ function noTierWords(t) { return String(t || "").indexOf("tầng 1") < 0 && Stri
   check("I6 bản đồ TC: có nút #phEntryBtn", !!q("#phEntryBtn"));
   if (q("#phEntryBtn")) { q("#phEntryBtn").click(); await sleep(50); }
   check("I7 bấm 'Làm chẩn đoán' từ bản đồ TC mở đúng bộ tc", ev("curLesson && curLesson.type") === "pronEntry" && ev("curLesson && curLesson.track") === "tc", "type=" + ev("curLesson && curLesson.type") + " track=" + ev("curLesson && curLesson.track"));
-  check("I8 màn chẩn đoán TC: Mẫu 1/20 là thorough /ˈθɝroʊ/ (SUA 29/11 v266 W4 TC#16; SUA 07/12 v286: /ˈθʌrə/ -> /ˈθɝroʊ/ do My hoa IPA TC)", appTxt().indexOf("Mẫu 1/20") >= 0 && appTxt().indexOf("thorough") >= 0 && appTxt().indexOf("/ˈθɝroʊ/") >= 0, appTxt().slice(0, 300));
+  check("I8 màn chẩn đoán TC: Mẫu 1/20 là thorough /ˈθɝɹoʊ/ (SUA 29/11 v266 W4 TC#16; SUA 07/12 v286: /ˈθʌrə/ -> /ˈθɝroʊ/ do My hoa IPA TC)", appTxt().indexOf("Mẫu 1/20") >= 0 && appTxt().indexOf("thorough") >= 0 && appTxt().indexOf("/ˈθɝɹoʊ/") >= 0, appTxt().slice(0, 300));
   // Ghi kết quả TC rồi quay lại bản đồ: thẻ phải hiện kết quả TC, không phải EN
   ev("state.pronDiag.tc={weak:[{sym:'θ',symVi:'âm /θ/',target:{kind:'ph',sym:'θ'}}],date:'2026-11-21',scores:[]}; saveState(); openLesson({type:'pron', step: stepById('pron1'), tcStep:'p0'});");
   await sleep(50);

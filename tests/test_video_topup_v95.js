@@ -77,11 +77,11 @@ const oldStoreIds = new Set();
   const m2 = htmlSrc.match(/youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]{11})/g) || [];
   m2.forEach(function (x) { oldStoreIds.add(x.split("/embed/")[1]); });
 })();
-/* SUA 19/12 v308 Dot A A1a: tc-w11 (qVp_YiFzxTA) trong `added` duoc tai dung lam GRAMMAR_VIDEOS tcStrategy:2 — trung ID co chu y, khong tinh la trung kho cu; T10b ghim dung ID nay. */
-const T10_REUSED = new Set(["qVp_YiFzxTA"]);
-check("T10 video moi khong trung ID kho cu (SUA 19/12 v308 Dot A A1a: tru ID qVp_YiFzxTA tai dung lam tcStrategy:2)", !added.some(function (v) { return oldStoreIds.has(v.id) && !T10_REUSED.has(v.id); }),
+/* SUA 19/12 v308 Dot A A1a: tc-w11 (qVp_YiFzxTA) trong `added` duoc tai dung lam GRAMMAR_VIDEOS tcStrategy:2 — trung ID co chu y, khong tinh la trung kho cu; T10b ghim dung ID nay. SUA 20/12: tc-w11 doi sang 0KlC00h5x98 (video cu chet/private, Linh chon video meo Tieng Anh Moi Ngay thay). */
+const T10_REUSED = new Set(["0KlC00h5x98"]);
+check("T10 video moi khong trung ID kho cu (SUA 19/12 v308 Dot A A1a: tru ID 0KlC00h5x98 tai dung lam tcStrategy:2)", !added.some(function (v) { return oldStoreIds.has(v.id) && !T10_REUSED.has(v.id); }),
   "trung: " + added.filter(function (v) { return oldStoreIds.has(v.id) && !T10_REUSED.has(v.id); }).map(function (v) { return v.id; }).join(","));
-check("T10b ID tai dung qVp_YiFzxTA dung la tc-w11 = tcStrategy:2 (SUA 19/12 v308 Dot A A1a)", (function () { var e = VN.filter(function (v) { return v.key === "tc-w11"; })[0]; var g = w0.eval("GRAMMAR_VIDEOS")["tcStrategy:2"]; return e && g && e.id === "qVp_YiFzxTA" && g.id === "qVp_YiFzxTA"; })());
+check("T10b ID tai dung 0KlC00h5x98 dung la tc-w11 = tcStrategy:2 (SUA 19/12 v308 Dot A A1a)", (function () { var e = VN.filter(function (v) { return v.key === "tc-w11"; })[0]; var g = w0.eval("GRAMMAR_VIDEOS")["tcStrategy:2"]; return e && g && e.id === "0KlC00h5x98" && g.id === "0KlC00h5x98"; })());
 const dayNew = added.filter(function (v) { return v.kind === "day"; });
 /* Nhãn tiếng Việt có 3 dạng trong registry: "Dạy bằng tiếng Việt", "Song ngữ Việt–Trung", "Dịch Hàn–Việt" — đều chứa "Việt". */
 const langOk = dayNew.every(function (v) { return (v.lang || "").indexOf("Việt") >= 0; });

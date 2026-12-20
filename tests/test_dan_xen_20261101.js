@@ -463,7 +463,7 @@ const DOTV284_ADD = { 3: ["zhListen:125"], 4: ["zhListen:126"] };
   // HSK
   wn.eval("state.track='zh'; go('roadmap');");
   openAllLazy(wn, "zh");
-  const ATTR2KIND = { zhset: "zhVocab", zhgram: "zhGram", zhread: "zhRead", zhlisten: "zhListen", zhspeak: "zhSpeak", zhrole: "zhRole", zhwrite: "zhWrite", zhchaptertest: "zhChapterTest", zhphGateway: "zhPh" }; /* SUA 01/12 v269: +zhphGateway (nut gateway Pinyin dau chang 1 dung data-zhph-gateway; 7 nut Chang 0 dung data-zhph nen khong duoc dem) */ /* SUA 29/11 v266 W6: +zhchaptertest (nut kiem tra cuoi chang, S3 them vao zhStageSeq; app luon emit data-zhchaptertest ke ca khi khoa) */
+  const ATTR2KIND = { zhset: "zhVocab", zhgram: "zhGram", zhread: "zhRead", zhlisten: "zhListen", zhspeak: "zhSpeak", zhrole: "zhRole", zhwrite: "zhWrite", zhchaptertest: "zhChapterTest", zhphGateway: "zhPh", zhrad: "zhRad" }; /* SUA 20/12/2026 v308 Dot B: Dot A A1d them 2 buoc zhRad:0/zhRad:1 vao chang 1; ATTR2KIND thieu zhrad nen DOM scan bo qua 2 nut (dom=1285 exp=1287) */ /* SUA 01/12 v269: +zhphGateway (nut gateway Pinyin dau chang 1 dung data-zhph-gateway; 7 nut Chang 0 dung data-zhph nen khong duoc dem) */ /* SUA 29/11 v266 W6: +zhchaptertest (nut kiem tra cuoi chang, S3 them vao zhStageSeq; app luon emit data-zhchaptertest ke ca khi khoa) */
   const domKeys = [];
   /* SUA 13/12 v300 N5: nut phan xa nam trong details data-zhlazy="far:N" NGOAI .path-v — dem het nut chuoi hoc trong DOM (van dung ATTR2KIND de loai nut khac nhu cup/thi thu). Do that bang probe_roadmap3.js: 1285 nut, khop thu tu gan roi xa moi chang. */
   app.querySelectorAll("button").forEach((el) => {

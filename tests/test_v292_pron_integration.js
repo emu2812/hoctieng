@@ -156,7 +156,7 @@ async function clickRec(key) {
   const mTgt = tgtSrc.match(/window\.PRON_TARGETS = (\{[\s\S]*\});\s*window\.PRON_ALT_META = (\{[\s\S]*\});?\s*$/);
   let realKeys = {}, altMeta = null;
   try { realKeys = JSON.parse(mTgt[1]); altMeta = JSON.parse(mTgt[2]); } catch (e) { realKeys = null; altMeta = null; }
-  check("A9 file target that doc duoc (8393 khoa, v294 C)", !!realKeys && Object.keys(realKeys).length === 8393, realKeys ? Object.keys(realKeys).length : "parse-loi");
+  check("A9 file target that doc duoc (8475 khoa, v294 C) (SUA 20/12 v308 G3b: 8393->8475 do +82 target spk moi)", !!realKeys && Object.keys(realKeys).length === 8475, realKeys ? Object.keys(realKeys).length : "parse-loi");
   check("A9b PRON_ALT_META doc duoc (3035 alt, v294 C)", !!altMeta && Object.keys(altMeta).length === 3035, altMeta ? Object.keys(altMeta).length : "parse-loi");
   ["en:word:m", "en:phr:m", "en:sen:m", "en:exw:m:0", "tc:word:i", "zh:word:b", "tp:word:ㄱ", "en:diag:0", "zh:diag:10", "tp:diag:23", "zh:sandhi:33:0", "zh:sandhi:yi:3", "zh:sandhi:bu:3"].forEach(function (k) {
     check("A10 key that co trong file: " + k, !!realKeys && !!realKeys[k]);
