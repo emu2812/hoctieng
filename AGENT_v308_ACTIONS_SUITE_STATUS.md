@@ -294,6 +294,71 @@ chạy y hệt, càng nhanh/càng nhẹ RAM.)
       **ĐÍNH CHÍNH:** v196 không phải "3 dòng lệch" — tổng lệch từng
       dòng là 16.803/76.541 (291 hunk Myers / 681 dòng); 3 dòng 29/617/639
       chỉ là 3 dòng đầu tiên trong extra của test.
+- [x] 3.5r Chạy run7 xác nhận toàn bộ sau Đợt C + sandhi (20/12, bắt đầu ~17:35+07):
+      md5 5 file cuối Đợt C + sandhi đã khớp (index f6f6f70a, content-new 57a6ac5d)
+      → đóng gói lại → delta so 88a075c8 → push chunk 7 → watcher run7
+      (log trong workspace, không /tmp) → tải log + đếm đủ bằng awk +
+      parity run6→run7 → ghi §5 Run7 + SUITE_ACTIONS.md §9.7.
+      Đóng gói 17:35 20/12: package 1.108 file / 743,0 MB, delta run7
+      (so 88a075c8): **65 file** (index.html, content-new.js — sandhi 26 dòng
+      quiz đổi tại chỗ, pronunciada-vocab-en/tc, p0 jsons, test Đợt C +
+      verifier, v196_expected_cur_v274.txt, scratch-v291/t5_pre.md5).
+      **Push chunk 7 XONG: commit `4ef7a028`** (65 file, 65 blob, base
+      88a075c8). PR #7 chạy lại tự động — run7 Suite đang chờ xuất hiện;
+      watcher `watch-run7.py` (log `watch_run7.log` trong
+      scratch-v308/actions-suite/, KHÔNG /tmp) poll 3 phút/lần, tối đa
+      70 phút. **Run7 đã xuất hiện: 50614184201** (in_progress, poll 2).
+      **Run7 XONG 10:53:01 UTC 20/12 (17:53:01+07), ~17 phút: 600 file,
+      FAIL=2, crash=0** — toàn bộ 15 FAIL run6 đã hết, 0 PASS→FAIL;
+      2 FAIL mới: v196 snapshot drift 13 dòng sandhi + p0_change_workflow
+      bảng đo cũ (chạy lại --measure). Parity run6→run7: 590/600.
+      Xem §5 (Run7) + FAIL_LIST_RUN7.md.
+- [x] 3.5s Vòng sửa nhỏ sau run7 — 2 FAIL còn lại (20/12, ~18:00+07):
+      md5 5 file khớp baseline run7 trước khi làm (index f6f6f70a,
+      content-new 57a6ac5d). (1) v196: kiểm diff thật bằng probe
+      /tmp/probe_v196_b.js (strip chain của test, vm) — diff stripped
+      cur vs snapshot đúng 26 dòng = 13 cặp quiz sandhi Q1 (o 2→4,
+      2 lựa chọn đầu giữ nguyên, a/why/speak giữ nguyên, 0 dòng lạ,
+      không có 축하); đối chiếu diff that backup sandhi cũng đúng
+      13 dòng đổi tại chỗ — đủ điều kiện regen. Regen bằng
+      V196_REGEN_EXPECTED=1: snapshot mới sha256 81b1e116…
+      (cũ b838e0c0…), 76.541 dòng, byte-identical với stripped cur đã
+      kiểm; ghi SUA vào test_v196_sidebar_labels.js theo tiền lệ;
+      chạy lại bình thường 36/0. (2) p0: chạy lại --measure trên
+      cây hiện tại (vocab_cards.tc đo thật 6226); audit FAIL 1
+      (registry 6154 vs đo thật 6226 — do C2 thêm 72 thẻ); cập nhật
+      p0_pin_registry.json vocab_cards.tc 6154→6226 (old [5473,
+      6497, 6154], updated 2026-12-20) theo tiền lệ verifier D;
+      chạy lại --measure + audit: TONG 7 PASS 7 FAIL 0,
+      drifted-positions=0, current-pin-hits 103. Log:
+      scratch-v308/run8fix/rerun/. Nội dung web không đổi (md5 5
+      file giữ nguyên). Còn mở (đã kiểm bằng đếm thật từ dữ liệu:
+      TC 469 bộ / 6226 thẻ / 6225 từ riêng): canonical
+      expected_counts_v308.json còn ghi tc_distinct_words 6153
+      trong khi đo thật 6225 — p0 coi đây là chỉ tiêu mềm
+      ("object": true) nên không FAIL; cần làm tươi trước khi dùng
+      làm chuẩn (để parent quyết). Xong vòng sửa — chờ parent cho
+      chạy run8.
+- [x] 3.5t Sửa file chuẩn stale tc_distinct_words + chạy run8 (20/12, ~18:05+07):
+      (1) Đếm lại bằng vm trên cây hiện tại (scratch-v308/run8fix/count_tc.js):
+      TC 469 bộ / 6226 thẻ / 6225 từ riêng / dup 1 từ + 1 lượt thừa (chỉ "stack"
+      danh/dong, n=2) — khớp assert sống test_v266_tc (dup===1) và test_v254_tc
+      (6226/6225). Kiểm 8 file test còn chữ "6153": toàn bộ nằm trong chuỗi SUA
+      lịch sử, assert sống đều là 6225/6226 — không còn test nào pin 6153, đủ
+      điều kiện làm tiếp (không dừng). Cập nhật expected_counts_v308.json:
+      tc_distinct_words 6153→6225, vocab_cards.tc 6497→6226,
+      tc_dup_distinct_words 340→1, tc_dup_occurrences 344→1 (+ ghi chú _c2_note);
+      p0_pin_registry.json: tc_distinct_words.current 6153→6225 (old [6153]),
+      tc_dup_distinct 340→1 (old [340]), tc_dup_occurrences 344→1 (old [344])
+      theo tiền lệ verifier D (vocab_cards.tc đã 6226 từ vòng trước). Các khóa
+      TC khác đối chiếu bảng đo --measure 11:03:58Z đều khớp số hiện tại, không
+      stale. Chạy lại --measure: bảng đo nay ghi distinct 6225 / dup 1/1 /
+      cards.tc 6226. Chạy lại 1 file/lần, heap 2048: test_p0_change_workflow.js
+      TONG 7 PASS 7 FAIL 0 (pin-audit 600 file, 18.416 check-block,
+      current-pin-hits=103, drifted-positions=0); test_v266_tc.js 49/0;
+      test_v266_tc_dedup.js 34/0. Đếm đủ awk toàn bộ log rerun: 0 dòng FAIL.
+      Nội dung web không đổi (md5 5 file giữ nguyên baseline run7). Log:
+      scratch-v308/run8fix/rerun/ + count_tc_now.json. (2) run8: xem §5 Run8.
 - [x] 3.6 Báo cáo cuối cho parent (link run/PR, kết quả, còn thiếu gì).
       Run5: 600 file, FAIL=111, crash=3, provenance ĐẠT; parity
       run4→run5 586/600 (13 crash→PASS, 1 PASS→FAIL flaky v113).
@@ -633,6 +698,49 @@ chạy y hệt, càng nhanh/càng nhẹ RAM.)
     đổi có chủ ý) + 1 hồi quy thật duy nhất (v254_tp). Chưa đủ điều kiện
     đẩy — cần verifier độc lập kiểm các mục trên rồi Đợt C xử lý. PR #7
     vẫn chưa merge, chưa đụng main/ruleset.
+- **Run7** Suite đầy đủ: https://github.com/emu2812/hoctieng/actions/runs/50614184201
+  — completed failure, ~17 phút (10:36:04–10:53:01 UTC 20/12, tức
+  17:36:04–17:53:01+07), head `4ef7a028` (chunk 7, base 88a075c8, đã kiểm
+  trong jobs.json + API run), 600 file, **FAIL=2, crash=0**,
+  cổng provenance **ĐẠT** (test_p0_provenance_gate.js 5 PASS / 0 FAIL),
+  exit 0: 598, exit 1: 2, exit 2: 0. Shard DONE khớp tổng gộp:
+  71+73+75+75+74+74+75+83 = 600; FAIL 2+0+0+0+0+0+0+0 = 2; crash 0
+  cả 8 shard. Log + artifact đã tải về
+  `scratch-v308/actions-suite/run-logs/50614184201/` (job-*.log,
+  artifact-*.zip, extracted/combined-suite.log + shard-*.log +
+  test_*.js.log, jobs.json, artifacts.json — đủ 9 artifact). Đếm bằng awk
+  toàn bộ log (không đọc mẫu): 600 dòng `[n]`, FAIL=2, crash=0.
+  Bundle PROVENANCE-BASE `c6ef6f71…` với index f6f6f70a + content-new
+  57a6ac5d (cây Đợt C + sandhi đã xác nhận). Canvas: 1× ctx.arcTo lỗi
+  trong test_games_polish_v105.js (32 PASS / 0 FAIL) — đã có từ run6
+  (shard 5: 1×), stub ctx thiếu arcTo, lỗi nuốt không assert, 0 FAIL.
+  PR #7: Kiem tra PR (4 cua) run 50614184279 completed success; Xem truoc
+  run 50614184203 completed success.
+  Parity run6→run7: **590/600 khớp**; **10 file FAIL run6 → PASS**
+  (toàn bộ 15 FAIL run6 đã hết); **0 PASS→FAIL**.
+  - **Phân loại 2 FAIL** (danh sách + dòng FAIL đầy đủ:
+    `run-logs/50614184201/FAIL_LIST_RUN7.md`):
+    - test_v196_sidebar_labels ×1 — snapshot drift **13 dòng** (stripped
+      53432–53487, 7 hunk), toàn bộ là 13 mục quiz sandhi Q1 (o 2→4 lựa
+      chọn, a/why/speak giữ nguyên), 0 dòng lạ — đã kiểm chứng bằng chạy
+      thật local (probe `/tmp/probe_v196_b.js`, đúng strip chain của test
+      v196 chạy bằng vm do RAM local chỉ 285 MB; diff đúng 26 dòng =
+      13+13; đối chiếu chéo diff backup sandhi cũng 13 dòng đổi tại chỗ).
+      Vòng sau: kiểm diff rồi regen snapshot bằng V196_REGEN_EXPECTED=1.
+      Nhóm sandhi đã cảnh báo trước rủi ro này cho test_v201 — v201 đã
+      PASS ở run7, chỉ v196 lệch.
+    - test_p0_change_workflow ×1 — cổng quy trình, bảng đo measured-counts
+      cũ (content-new.js + index.html đổi sau lần đo của verifier) —
+      chạy lại --measure, không phải lỗi nội dung.
+  - Đợt C + sandhi đã PASS trên Actions: test_p0_rule_sweep 24/0,
+    test_v201 0 FAIL, test_gd2_gd3_rest 0 FAIL, test_v293_vocab 43/0,
+    test_numbers_v96 60/0.
+  - **Kết luận run7:** Đợt C + sandhi đã sửa hết 15 FAIL run6, không sinh
+    hồi quy nào mới (0 PASS→FAIL, 0 crash). Chỉ còn 2 FAIL nhỏ (1 snapshot
+    drift đã kiểm xong diff + 1 cổng quy trình chạy lại --measure) — sửa
+    ở vòng nhỏ tiếp theo rồi nên chạy run8 xác nhận cây cuối trước khi
+    đẩy v308 qua PR (cache lên v313). PR #7 vẫn chưa merge, chưa đụng
+    main/ruleset.
 
 ## 4. CẤM
 - Đẩy lên main; sửa ruleset; thêm check bắt buộc; đụng 4 cửa kiểm hiện có;

@@ -55,9 +55,9 @@
  "t5_vocab_sets": 9,
  "tc_check": 6,
  "tc_check_extra": 6,
- "tc_distinct_words": 6153,
- "tc_dup_distinct_words": 340,
- "tc_dup_occurrences": 344,
+ "tc_distinct_words": 6225,
+ "tc_dup_distinct_words": 1,
+ "tc_dup_occurrences": 1,
  "tc_entry_qs": 16,
  "tc_grammar": 52,
  "tc_grammar_quiz": 312,
@@ -74,7 +74,7 @@
  "video_new_points": 94,
  "vocab_cards": {
   "en": 13783,
-  "tc": 6497,
+  "tc": 6226,
   "tp": 8896,
   "zh": 9650
  },
@@ -91,5 +91,6 @@
  "tp_use": 4965,
  "tp_err": 4639,
  "tp_col": 3639,
- "_vbb3_note": "20/12/2026: +V-BB-3 (89 the, bo moi chi so 427): sets 427->428, cards 8807->8896, distinct 8343->8432, use 4957->4965 (8 the moi co use); err/col khong doi."
+ "_vbb3_note": "20/12/2026: +V-BB-3 (89 the, bo moi chi so 427): sets 427->428, cards 8807->8896, distinct 8343->8432, use 4957->4965 (8 the moi co use); err/col khong doi.",
+ "_c2_note": "20/12/2026: +C2 (72 the, 9 bo mong len 10 the/bo): vocab_cards.tc 6497->6226, tc_distinct_words 6153->6225, tc_dup_distinct_words 340->1, tc_dup_occurrences 344->1 (chi con stack danh/dong trung); do that bang vm tren cay hien tai (scratch-v308/run8fix/count_tc.js)."
 }

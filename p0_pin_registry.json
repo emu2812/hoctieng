@@ -234,26 +234,32 @@
    "anchor": "TC_?CHECK_EXTRA"
   },
   "tc_distinct_words": {
-   "current": 6153,
+   "current": 6225,
    "label": "So tu rieng kho TC (DOI TUONG kiem — khong pin cung)",
    "object": true,
-   "old": [],
+   "old": [
+    6153
+   ],
    "source": "canonical",
    "anchor": "distinct"
   },
   "tc_dup_distinct": {
-   "current": 340,
+   "current": 1,
    "label": "So tu trung rieng kho TC (DOI TUONG kiem D12 — khong pin cung)",
    "object": true,
-   "old": [],
+   "old": [
+    340
+   ],
    "source": "canonical",
    "anchor": "dup"
   },
   "tc_dup_occurrences": {
-   "current": 344,
+   "current": 1,
    "label": "So luot trung kho TC (DOI TUONG kiem D12 — khong pin cung)",
    "object": true,
-   "old": [],
+   "old": [
+    344
+   ],
    "source": "canonical",
    "anchor": "dup"
   },
@@ -371,11 +377,12 @@
    "anchor": "CONTENT\\.vocab|__C\\.vocab|\\bvocab\\b|vocabCards"
   },
   "vocab_cards.tc": {
-   "current": 6154,
+   "current": 6226,
    "label": "So the tu vung TC",
    "old": [
     5473,
-    6497
+    6497,
+    6154
    ],
    "source": "vm",
    "anchor": "TC_?VOCAB|tcCards|__TCV"

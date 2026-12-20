@@ -53429,8 +53429,8 @@ var TP_SANDHI = [
     { w: "한국어", read: "한구거", rr: "hangugeo", vi: "tiếng Hàn", why: "국 + 어: ㄱ trượt sang 어, đọc 한구거 chứ không đọc “한국-어”." },
     { w: "책을", read: "채글", rr: "chaegeul", vi: "quyển sách (tân ngữ)", why: "Batchim ㄱ của 책 trượt sang 을, đọc 채글 chứ không đọc “책-을”." } ],
   quiz: [
-    { q: "“국어” đọc thành gì?", o: ["국어 (guk-eo, đọc tách từng âm tiết)", "구거 (gugeo, đọc liền)"], a: 1, why: "Batchim ㄱ của 국 trượt sang 어 nên đọc 구거.", speak: "국어" },
-    { q: "“한국어” đọc thành gì?", o: ["한국어 (hanguk-eo)", "한구거 (hangugeo)"], a: 1, why: "국 + 어: ㄱ trượt sang 어, đọc 한구거.", speak: "한국어" } ] },
+    { q: "“국어” đọc thành gì?", o: ["국어 (guk-eo, đọc tách từng âm tiết)", "구거 (gugeo, đọc liền)", "궁어 (gung-eo, đọc liền)", "구어 (gu-eo, đọc liền)"], a: 1, why: "Batchim ㄱ của 국 trượt sang 어 nên đọc 구거.", speak: "국어" },
+    { q: "“한국어” đọc thành gì?", o: ["한국어 (hanguk-eo)", "한구거 (hangugeo)", "한궁어 (hangung-eo)", "한구어 (hangu-eo, đọc liền)"], a: 1, why: "국 + 어: ㄱ trượt sang 어, đọc 한구거.", speak: "한국어" } ] },
 { title: "Mũi hóa (비음화) — patchim tắc thành âm mũi",
   rule: "Patchim tắc ㄱ, ㄷ, ㅂ đứng trước phụ âm mũi ㄴ hoặc ㅁ thì đồng hóa thành âm mũi cùng vị trí: ㄱ thành ㅇ, ㄷ thành ㄴ, ㅂ thành ㅁ.",
   examples: [
@@ -53438,8 +53438,8 @@ var TP_SANDHI = [
     { w: "한국말", read: "한궁말", rr: "hangungmal", vi: "tiếng Hàn — lời nói", why: "ㄱ trước ㅁ thành ㅇ: 국말 → 궁말, đọc 한궁말." },
     { w: "국민", read: "궁민", rr: "gungmin", vi: "người dân", why: "ㄱ trước ㅁ thành ㅇ: 국민 đọc 궁민." } ],
   quiz: [
-    { q: "“업무” đọc thành gì?", o: ["업무 (eopmu)", "엄무 (eommu)"], a: 1, why: "Batchim ㅂ gặp ㅁ thì đồng hóa thành âm mũi ㅁ, nên đọc 엄무.", speak: "업무" },
-    { q: "“한국말” đọc thành gì?", o: ["한국말 (hangukmal)", "한궁말 (hangungmal)"], a: 1, why: "ㄱ trước ㅁ thành ㅇ, đọc 한궁말.", speak: "한국말" } ] },
+    { q: "“업무” đọc thành gì?", o: ["업무 (eopmu)", "엄무 (eommu)", "엄부 (eombu)", "엄뿌 (eomppu)"], a: 1, why: "Batchim ㅂ gặp ㅁ thì đồng hóa thành âm mũi ㅁ, nên đọc 엄무.", speak: "업무" },
+    { q: "“한국말” đọc thành gì?", o: ["한국말 (hangukmal)", "한궁말 (hangungmal)", "한굼말 (hangummal)", "한궁빨 (hangungppal)"], a: 1, why: "ㄱ trước ㅁ thành ㅇ, đọc 한궁말.", speak: "한국말" } ] },
 { title: "Căng hóa (경음화) — phụ âm sau patchim đọc căng",
   rule: "Sau patchim ㄱ, ㄷ, ㅂ, phụ âm đầu ㄱ, ㄷ, ㅂ, ㅅ, ㅈ của âm tiết sau thường đọc căng thành ㄲ, ㄸ, ㅃ, ㅆ, ㅉ.",
   examples: [
@@ -53447,8 +53447,8 @@ var TP_SANDHI = [
     { w: "국밥", read: "국빱", rr: "gukbap", vi: "cơm chan canh", why: "Sau batchim ㄱ, ㅂ của 밥 đọc căng thành ㅃ, nên đọc 국빱." },
     { w: "작다", read: "작따", rr: "jakda", vi: "nhỏ", why: "Sau batchim ㄱ, ㄷ của 다 đọc căng thành ㄸ, nên đọc 작따." } ],
   quiz: [
-    { q: "“학교” đọc thành gì?", o: ["학교 (hakgyo, đọc thường)", "학꾜 (hakkyo, đọc căng)"], a: 1, why: "Sau batchim ㄱ, ㄱ của 교 đọc căng thành ㄲ nên đọc 학꾜. Phiên âm Latin chuẩn vẫn viết “hakgyo” — [학꾜] chỉ là cách đọc.", speak: "학교" },
-    { q: "“국밥” đọc thành gì?", o: ["국밥 (gukbap)", "국빱 (gukppap)"], a: 1, why: "Sau batchim ㄱ, ㅂ của 밥 đọc căng thành ㅃ, nên đọc 국빱.", speak: "국밥" } ] },
+    { q: "“학교” đọc thành gì?", o: ["학교 (hakgyo, đọc thường)", "학꾜 (hakkyo, đọc căng)", "항꾜 (hangkyo)", "학뾰 (hakppyo)"], a: 1, why: "Sau batchim ㄱ, ㄱ của 교 đọc căng thành ㄲ nên đọc 학꾜. Phiên âm Latin chuẩn vẫn viết “hakgyo” — [학꾜] chỉ là cách đọc.", speak: "학교" },
+    { q: "“국밥” đọc thành gì?", o: ["국밥 (gukbap)", "국빱 (gukppap)", "궁밥 (gungbap)", "국딱 (gukttak)"], a: 1, why: "Sau batchim ㄱ, ㅂ của 밥 đọc căng thành ㅃ, nên đọc 국빱.", speak: "국밥" } ] },
 { title: "Âm ㄹ (유음화) — ㄴ gặp ㄹ thì cả hai thành ㄹ",
   rule: "Khi ㄴ và ㄹ đứng cạnh nhau, cả hai thường đọc thành ㄹ (âm l): ㄴ trước ㄹ thành ㄹ, mà ㄹ trước ㄴ cũng thành ㄹ.",
   examples: [
@@ -53456,8 +53456,8 @@ var TP_SANDHI = [
     { w: "한라산", read: "할라산", rr: "Hallasan", vi: "núi Hallasan", why: "ㄴ trước ㄹ thành ㄹ: 한라산 đọc 할라산." },
     { w: "달님", read: "달림", rr: "Dallim", vi: "mặt trăng", why: "ㄹ trước ㄴ thành ㄹ: 달님 đọc 달림." } ],
   quiz: [
-    { q: "“신라” đọc thành gì?", o: ["신라 (sinla)", "실라 (silla)"], a: 1, why: "ㄴ trước ㄹ thành ㄹ: 신라 đọc 실라.", speak: "신라" },
-    { q: "“달님” đọc thành gì?", o: ["달님 (dalnim)", "달림 (dallim)"], a: 1, why: "ㄹ trước ㄴ thành ㄹ: 달님 đọc 달림.", speak: "달님" } ] },
+    { q: "“신라” đọc thành gì?", o: ["신라 (sinla)", "실라 (silla)", "실나 (silna)", "신나 (sinna)"], a: 1, why: "ㄴ trước ㄹ thành ㄹ: 신라 đọc 실라.", speak: "신라" },
+    { q: "“달님” đọc thành gì?", o: ["달님 (dalnim)", "달림 (dallim)", "단님 (dannim)", "단림 (danrim)"], a: 1, why: "ㄹ trước ㄴ thành ㄹ: 달님 đọc 달림.", speak: "달님" } ] },
 { title: "Bật hơi ㅎ (격음화) — ㅎ gặp phụ âm tắc thành âm bật hơi",
   rule: "ㅎ gặp ㄱ, ㄷ, ㅂ, ㅈ thì hai âm hợp thành một âm bật hơi: ㅎ+ㄱ thành ㅋ, ㅎ+ㄷ thành ㅌ, ㅎ+ㅂ thành ㅍ, ㅎ+ㅈ thành ㅊ.",
   examples: [
@@ -53465,7 +53465,7 @@ var TP_SANDHI = [
     { w: "축하", read: "추카", rr: "chuka", vi: "chúc mừng", why: "ㅎ + ㄱ hợp thành ㅋ: 축하 đọc 추카." },
     { w: "좋고", read: "조코", rr: "joko", vi: "tốt và…", why: "ㅎ + ㄱ hợp thành ㅋ: 좋고 đọc 조코." } ],
   quiz: [
-    { q: "“좋다” đọc thành gì?", o: ["좋다 (joda)", "조타 (jota)"], a: 1, why: "ㅎ + ㄷ hợp thành ㅌ: 좋다 đọc 조타.", speak: "좋다" },
+    { q: "“좋다” đọc thành gì?", o: ["좋다 (joda)", "조타 (jota)", "조다 (joda)", "조카 (joka)"], a: 1, why: "ㅎ + ㄷ hợp thành ㅌ: 좋다 đọc 조타.", speak: "좋다" },
     { q: "“축하” đọc thành gì?", o: ["축하 (chukha)", "추카 (chuka)"], a: 1, why: "ㅎ + ㄱ hợp thành ㅋ: 축하 đọc 추카.", speak: "축하" } ] },
 { title: "Vòm hóa (구개음화) — ㄷ, ㅌ gặp 이 thành ㅈ, ㅊ",
   rule: "Patchim ㄷ hoặc ㅌ gặp âm tiết bắt đầu bằng 이 (ㅣ) thì đổi thành ㅈ hoặc ㅊ (âm vòm). Quy tắc này chỉ xảy ra khi 이 là hậu tố/ngữ pháp đi sau, không xảy ra trong cùng một hình vị.",
@@ -53474,8 +53474,8 @@ var TP_SANDHI = [
     { w: "굳이", read: "구지", rr: "guji", vi: "cố tình; nhất định", why: "ㄷ + 이 thành ㅈ: 굳이 đọc 구지." },
     { w: "붙이다", read: "부치다", rr: "buchida", vi: "dán; gắn vào", why: "ㅌ + 이 thành ㅊ: 붙이다 đọc 부치다 chứ không đọc “부티다”."} ],
   quiz: [
-    { q: "“같이” đọc thành gì?", o: ["같이 (gati)", "가치 (gachi)"], a: 1, why: "ㄷ + 이 thành ㅈ: 같이 đọc 가치.", speak: "같이" },
-    { q: "“굳이” đọc thành gì?", o: ["굳이 (gudi)", "구지 (guji)"], a: 1, why: "ㄷ + 이 thành ㅈ: 굳이 đọc 구지.", speak: "굳이" } ] },
+    { q: "“같이” đọc thành gì?", o: ["같이 (gati)", "가치 (gachi)", "가티 (gati)", "가찌 (gajji)"], a: 1, why: "ㄷ + 이 thành ㅈ: 같이 đọc 가치.", speak: "같이" },
+    { q: "“굳이” đọc thành gì?", o: ["굳이 (gudi)", "구지 (guji)", "구티 (guti)", "구찌 (gujji)"], a: 1, why: "ㄷ + 이 thành ㅈ: 굳이 đọc 구지.", speak: "굳이" } ] },
 { title: "ㅎ lược bỏ (ㅎ 탈락) — ㅎ trước nguyên âm thì câm",
   rule: "Patchim ㅎ đứng trước nguyên âm (âm tiết sau bắt đầu bằng ㅇ) thì thường lược bỏ, không đọc thành tiếng.",
   examples: [
@@ -53483,8 +53483,8 @@ var TP_SANDHI = [
     { w: "좋은", read: "조은", rr: "joeun", vi: "tốt (dạng tính từ)", why: "ㅎ trước ㅇ thì câm: 좋은 đọc 조은." },
     { w: "괜찮아요", read: "괜차나요", rr: "gwaenchanayo", vi: "không sao; ổn", why: "ㅎ câm nên ㄶ chỉ còn ㄴ nối sang: 괜찮아요 đọc 괜차나요." } ],
   quiz: [
-    { q: "“좋아요” đọc thành gì?", o: ["좋아요 (johayo)", "조아요 (joayo)"], a: 1, why: "ㅎ trước ㅇ thì câm: 좋아요 đọc 조아요.", speak: "좋아요" },
-    { q: "“좋은” đọc thành gì?", o: ["좋은 (joheun)", "조은 (joeun)"], a: 1, why: "ㅎ trước ㅇ thì câm: 좋은 đọc 조은.", speak: "좋은" } ] }
+    { q: "“좋아요” đọc thành gì?", o: ["좋아요 (johayo)", "조아요 (joayo)", "조타요 (jotayo)", "조하요 (johayo, đọc liền)"], a: 1, why: "ㅎ trước ㅇ thì câm: 좋아요 đọc 조아요.", speak: "좋아요" },
+    { q: "“좋은” đọc thành gì?", o: ["좋은 (joheun)", "조은 (joeun)", "조튼 (joteun)", "조흔 (joheun, đọc liền)"], a: 1, why: "ㅎ trước ㅇ thì câm: 좋은 đọc 조은.", speak: "좋은" } ] }
 ];
 // TOEIC mở rộng đợt 30/10 — từ vựng mới, tự soạn, dạy bằng tiếng Việt.
 // IPA do người soạn viết theo cách phát âm thông dụng, chưa đối chiếu độc lập với từ điển.

@@ -373,6 +373,40 @@ lên GitHub (repo công khai → chạy miễn phí; máy Actions có RAM riêng
   sửa Đợt B + 1 hồi quy thật (v254_tp). Chưa đủ điều kiện đẩy — cần
   verifier độc lập kiểm các mục trên rồi Đợt C xử lý. PR #7 vẫn chưa
   merge, chưa đụng main/ruleset.
+### 9.7 Run7 — xong 10:53:01 UTC 20/12 (FAIL=2, crash=0, provenance ĐẠT) → Đợt C + sandhi sửa hết run6, chỉ còn 2 FAIL nhỏ
+- Run: https://github.com/emu2812/hoctieng/actions/runs/50614184201 —
+  completed failure, ~17 phút (10:36:04–10:53:01 UTC), head `4ef7a028`
+  (chunk 7, base 88a075c8, đã kiểm trong jobs.json + API run), 600 file,
+  exit 0: 598, exit 1: 2, exit 2: 0. Log + artifact:
+  `run-logs/50614184201/` (job-*.log, artifact-*.zip,
+  extracted/combined-suite.log + shard-*.log + test_*.js.log, jobs.json,
+  artifacts.json — đủ 9 artifact). Đếm bằng awk toàn bộ log: 600 dòng
+  `[n]`, FAIL=2, crash=0. Shard DONE khớp tổng gộp (600 file / 2 FAIL /
+  0 crash). Bundle PROVENANCE-BASE `c6ef6f71…` với index f6f6f70a +
+  content-new 57a6ac5d (cây Đợt C + sandhi đã xác nhận). Canvas: 1×
+  ctx.arcTo lỗi trong test_games_polish_v105.js (32/0) — đã có từ run6,
+  stub thiếu arcTo, lỗi nuốt, 0 FAIL. PR #7: Kiem tra PR (4 cua) success;
+  Xem truoc success.
+- Parity run6→run7: **590/600 khớp**; **10 file FAIL run6 → PASS**
+  (toàn bộ 15 FAIL run6 đã hết); **0 PASS→FAIL**.
+- **Phân loại 2 FAIL** (chi tiết + dòng FAIL đầy đủ:
+  `run-logs/50614184201/FAIL_LIST_RUN7.md`):
+  - test_v196_sidebar_labels ×1 — snapshot drift 13 dòng (stripped
+    53432–53487, 7 hunk), toàn bộ là 13 mục quiz sandhi Q1 (o 2→4 lựa
+    chọn, a/why/speak giữ nguyên), 0 dòng lạ — kiểm chứng bằng chạy thật
+    local với đúng strip chain của test (probe `/tmp/probe_v196_b.js`,
+    vm thay jsdom do RAM local chỉ 285 MB); đối chiếu chéo diff backup
+    sandhi cũng 13 dòng đổi tại chỗ. Vòng sau: kiểm diff rồi regen
+    snapshot bằng V196_REGEN_EXPECTED=1.
+  - test_p0_change_workflow ×1 — cổng quy trình, bảng đo measured-counts
+    cũ (content-new.js + index.html đổi sau lần đo) — chạy lại --measure,
+    không phải lỗi nội dung.
+- Đợt C + sandhi đã PASS trên Actions: p0_rule_sweep 24/0, v201 0 FAIL,
+  gd2 0 FAIL, v293 43/0, numbers 60/0.
+- **Kết luận run7:** không còn hồi quy nào mới. Chỉ còn 2 FAIL nhỏ (1
+  snapshot drift đã kiểm xong diff + 1 cổng quy trình) — sửa ở vòng nhỏ
+  tiếp theo, rồi nên chạy run8 xác nhận cây cuối trước khi đẩy v308 qua
+  PR (cache lên v313). PR #7 vẫn chưa merge, chưa đụng main/ruleset.
 
 ## 10. Tương thích với khung test JSON (Linh 06:51 20/12)
 - Shard runner chỉ chạy `node <file>` — test đọc JSON trực tiếp chạy y hệt,
