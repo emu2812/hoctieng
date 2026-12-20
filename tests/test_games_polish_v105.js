@@ -42,7 +42,7 @@ let evalOk = true, evalErr = "";
 try { w.eval(configSrc + "\n" + contentSrc + "\n" + contentNewSrc + "\n" + inlines.join("\n") + "\n" + g71Src.join("\n")); }
 catch (e) { evalOk = false; evalErr = e.message; }
 check("app + 6 file g71 nạp được (eval sạch)", evalOk, evalErr);
-check("sw.js bump v105 + nạp đủ 6 file g71; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v312")
+check("sw.js bump v105 + nạp đủ 6 file g71; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v313")
   && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js", "g71_rong_lua.js", "g71_giai_do.js"].every(function (f) { return swSrc.includes(f); }));
 check("G71 có helper mới v105", ["isSingleLetter", "stripDiacritics", "displayWord"].every(function (f) { return typeof w.G71[f] === "function"; }));
 

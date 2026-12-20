@@ -208,7 +208,7 @@ async function runDiag(track, txs) {
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
   await sleep(50);
 
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v312; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v312"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v313; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v313"') >= 0);
   check("C1 so mau chan doan theo thiet ke tung track (EN/ZH 12, TC 20 — SUA 29/11 v266 W4 TC#16, TP 25 — v176 S2)", ev("PRON_DIAG_SETS.en.length") === 12 && ev("PRON_DIAG_SETS.zh.length") === 12 && ev("PRON_DIAG_SETS.tc.length") === 20 && ev("PRON_DIAG_SETS.tp.length") === 25);
   check("C2 pronDiagScore: EN dung/sai + ZH/TP so khop chuoi", ev("pronDiagScore('I saw a man','man','en')") === 100 && ev("pronDiagScore('hello','man','en')") === 0 && ev("pronDiagScore('你好','你好','zh')") === 100 && ev("pronDiagScore('你','你好','zh')") === 0 && ev("pronDiagScore('밥','밥','tp')") === 100 && ev("pronDiagScore('밥','책','tp')") === 0);
 

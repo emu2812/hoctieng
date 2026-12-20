@@ -358,7 +358,18 @@ chạy y hệt, càng nhanh/càng nhẹ RAM.)
       current-pin-hits=103, drifted-positions=0); test_v266_tc.js 49/0;
       test_v266_tc_dedup.js 34/0. Đếm đủ awk toàn bộ log rerun: 0 dòng FAIL.
       Nội dung web không đổi (md5 5 file giữ nguyên baseline run7). Log:
-      scratch-v308/run8fix/rerun/ + count_tc_now.json. (2) run8: xem §5 Run8.
+      scratch-v308/run8fix/rerun/ + count_tc_now.json. (2) run8: đóng gói lại
+      18:0x 20/12 — package 1.108 file / 743,1 MB, 601 test (giống run7);
+      delta so 4ef7a028: **7 file** (đúng các file đổi từ vòng sửa: p0 jsons,
+      expected_counts, v196 snapshot + test, SUITE_ACTIONS §9.7, status file);
+      **push chunk 8 XONG: commit `68ec1d01`** (7 file, 7 blob, base 4ef7a028;
+      ref nhánh trial/suite-actions đã kiểm = 68ec1d01). Watcher `watch-run8.py`
+      (log `watch_run8.log` trong scratch-v308/actions-suite/, KHÔNG /tmp)
+      poll 3 phút/lần, tối đa ~70 phút; poll 1 (11:10:18 UTC): run chưa xuất
+      hiện. **Run8 đã xuất hiện: 50617470431** (in_progress, poll 2).
+      **Run8 XONG 11:25:25 UTC 20/12 (18:25:25+07), ~15 phút: 600 file,
+      FAIL=0, crash=0** — toàn bộ 2 FAIL run7 đã hết, 0 PASS→FAIL, 0 hồi quy
+      mới; parity run7→run8: 598/600. Xem §5 (Run8) + FAIL_LIST_RUN8.md.
 - [x] 3.6 Báo cáo cuối cho parent (link run/PR, kết quả, còn thiếu gì).
       Run5: 600 file, FAIL=111, crash=3, provenance ĐẠT; parity
       run4→run5 586/600 (13 crash→PASS, 1 PASS→FAIL flaky v113).
@@ -741,6 +752,38 @@ chạy y hệt, càng nhanh/càng nhẹ RAM.)
     ở vòng nhỏ tiếp theo rồi nên chạy run8 xác nhận cây cuối trước khi
     đẩy v308 qua PR (cache lên v313). PR #7 vẫn chưa merge, chưa đụng
     main/ruleset.
+- **Run8** Suite đầy đủ: https://github.com/emu2812/hoctieng/actions/runs/50617470431
+  — completed **success**, ~15 phút (11:10:18–11:25:25 UTC 20/12, tức
+  18:10:18–18:25:25+07), head `68ec1d01` (chunk 8, base 4ef7a028, đã kiểm
+  trong jobs.json + API run), 600 file, **FAIL=0, crash=0**,
+  cổng provenance **ĐẠT** (test_p0_provenance_gate.js 5 PASS / 0 FAIL),
+  exit 0: 600, exit 1: 0, exit 2: 0. Shard DONE khớp tổng gộp:
+  71+73+75+75+74+74+75+83 = 600; FAIL 0 cả 8 shard; crash 0.
+  Log + artifact đã tải về
+  `scratch-v308/actions-suite/run-logs/50617470431/` (job-*.log,
+  artifact-*.zip, extracted/combined-suite.log + shard-*.log +
+  test_*.js.log, jobs.json, artifacts.json — đủ 9 artifact). Đếm bằng awk
+  toàn bộ log (không đọc mẫu): 600 dòng `[n]`, 600× exit=0, 600× fails=0,
+  0 dòng FAIL. Bundle PROVENANCE-BASE `c6ef6f71…` — giống hệt run7
+  (index f6f6f70a + content-new 57a6ac5d không đổi từ Đợt C + sandhi).
+  Canvas: 1× ctx.arcTo lỗi trong test_games_polish_v105.js.log (32 PASS /
+  0 FAIL) — đã có từ run6/run7, stub ctx thiếu arcTo, lỗi nuốt không assert.
+  PR #7 trên head 68ec1d01: Kiem tra PR (4 cua) run 50617470411 completed
+  success; Xem truoc run 50617470424 completed success.
+  Parity run7→run8: **598/600 khớp**; chỉ 2 file khác nhau, đúng 2 file đã
+  sửa ở vòng nhỏ sau run7 — cả hai (1,1)→(0,0) (test_v196_sidebar_labels,
+  test_p0_change_workflow); **0 PASS→FAIL, 0 hồi quy mới**.
+  Vòng sửa file chuẩn trước run8 cũng đã vào cây này (chunk 8, delta 7 file):
+  expected_counts_v308.json tc_distinct_words 6153→6225, vocab_cards.tc
+  6497→6226, tc_dup 340/344→1/1; p0 audit local TONG 7/7/0,
+  drifted-positions=0.
+  - **Kết luận run8: v308 đủ điều kiện đẩy qua PR #7 (cache lên v313).**
+    Toàn bộ suite 600 file 0 FAIL, 0 crash trên cây cuối; parity sạch;
+    provenance ĐẠT; 2 cửa kiểm PR đều success. Không còn gì từ phía kiểm
+    tra chặn đẩy. Mục mở đã biết (không chặn đẩy): `data/` JSON cũ từ v305
+    (tách lại trước lần Đăng quản lý đầu tiên), Q1 bulk grammar hoãn sang
+    v309, 12 item L2 chờ Linh quyết (parent: không chặn v308, sửa chữ thì
+    vào v309). PR #7 vẫn chưa merge — chờ parent quyết đẩy.
 
 ## 4. CẤM
 - Đẩy lên main; sửa ruleset; thêm check bắt buộc; đụng 4 cửa kiểm hiện có;

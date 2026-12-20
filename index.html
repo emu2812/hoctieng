@@ -38388,7 +38388,7 @@ function tcOpenStep(id, backTab) {
   }
   if (m.kind === "listen") {
     var l = TC_LISTEN[m.ref];
-    var html3 = tcBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOEIC · NGHE PART ' + l.part + '</p><h2>' + esc(l.title) + '</h2><p class="mut">Bấm Nghe để nghe script bằng giọng máy (giọng đọc trình duyệt, không phải giọng thi thật), nghe bao nhiêu lần cũng được. Nội dung tự soạn, không phải đề thi thật.</p><div class="row"><button class="btn" id="tcListenBtn">🔊 Nghe</button></div>' + tcQuizBlockHTML(l.qs, "l") + '<div class="row"><button class="btn btn-primary" id="tcFinishBtn">Xong bài này (+10 XP)</button></div></section>';
+    var html3 = tcBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOEIC · NGHE PART ' + l.part + '</p><h2>' + esc(l.title) + '</h2>' + (l.img ? '<p><img src="' + esc(l.img) + '" alt="Tranh minh họa: ' + esc(l.title) + '" style="width:100%;height:auto;display:block;border-radius:12px"></p>' : '') + '<p class="mut">Bấm Nghe để nghe script bằng giọng máy (giọng đọc trình duyệt, không phải giọng thi thật), nghe bao nhiêu lần cũng được. Nội dung tự soạn, không phải đề thi thật.</p><div class="row"><button class="btn" id="tcListenBtn">🔊 Nghe</button></div>' + tcQuizBlockHTML(l.qs, "l") + '<div class="row"><button class="btn btn-primary" id="tcFinishBtn">Xong bài này (+10 XP)</button></div></section>';
     app.innerHTML = html3; app._tcQs = l.qs;
     tcWireQuiz(app, id, "tcFinishBtn");
     /* DOT SOI-C4 02/11: dap an chi mo sau khi bam Nghe it nhat 1 lan — truoc do bai
