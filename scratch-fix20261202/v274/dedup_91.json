@@ -1,0 +1,5119 @@
+{
+ "rule": "keep = richest (use+err) first, tie-break highest band, then lowest setIdx; drop the rest",
+ "totalDupWords": 91,
+ "extraCards": 96,
+ "cardsAfterDedup": 7656,
+ "setsUnchanged": 377,
+ "words": [
+  {
+   "word": "busy",
+   "occurrences": 3,
+   "sameBand": false,
+   "bands": [
+    "Band 4,5",
+    "Band 3,5",
+    "Band 4,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 39,
+     "cardIdx": 8,
+     "band": "Band 4,5",
+     "topic": "Xã hội và văn hóa — giao tiếp xã giao",
+     "theme": "Social Small Talk - Trò chuyện xã giao",
+     "w": "busy",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 64,
+     "cardIdx": 10,
+     "band": "Band 3,5",
+     "topic": "Bản thân và gia đình — kế hoạch và dự định",
+     "theme": "Kế hoạch và tương lai gần - Plans and the Near Future",
+     "w": "busy",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 65,
+     "cardIdx": 17,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "w": "busy",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 39,
+    "cardIdx": 8,
+    "band": "Band 4,5",
+    "topic": "Xã hội và văn hóa — giao tiếp xã giao",
+    "theme": "Social Small Talk - Trò chuyện xã giao",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 65,
+     "cardIdx": 17,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "hasUse": false,
+     "hasErr": false
+    },
+    {
+     "setIdx": 64,
+     "cardIdx": 10,
+     "band": "Band 3,5",
+     "topic": "Bản thân và gia đình — kế hoạch và dự định",
+     "theme": "Kế hoạch và tương lai gần - Plans and the Near Future",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "cough",
+   "occurrences": 3,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 4,0",
+    "Band 2,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 32,
+     "cardIdx": 2,
+     "band": "Band 5,0",
+     "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+     "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+     "w": "cough",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 66,
+     "cardIdx": 10,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "w": "cough",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 106,
+     "cardIdx": 4,
+     "band": "Band 2,5",
+     "topic": "Khi bị ốm nhẹ",
+     "theme": "Khi bị ốm nhẹ - When You Are a Little Ill",
+     "w": "cough",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 106,
+    "cardIdx": 4,
+    "band": "Band 2,5",
+    "topic": "Khi bị ốm nhẹ",
+    "theme": "Khi bị ốm nhẹ - When You Are a Little Ill",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 32,
+     "cardIdx": 2,
+     "band": "Band 5,0",
+     "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+     "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+     "hasUse": false,
+     "hasErr": false
+    },
+    {
+     "setIdx": 66,
+     "cardIdx": 10,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "doctor",
+   "occurrences": 3,
+   "sameBand": false,
+   "bands": [
+    "Band 2,0",
+    "Band 4,0",
+    "Band 2,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 26,
+     "cardIdx": 17,
+     "band": "Band 2,0",
+     "topic": "Bản thân và gia đình — người thân và mọi người",
+     "theme": "Gia đình và con người - Family and People",
+     "w": "doctor",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 66,
+     "cardIdx": 4,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "w": "doctor",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 106,
+     "cardIdx": 8,
+     "band": "Band 2,5",
+     "topic": "Khi bị ốm nhẹ",
+     "theme": "Khi bị ốm nhẹ - When You Are a Little Ill",
+     "w": "doctor",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 106,
+    "cardIdx": 8,
+    "band": "Band 2,5",
+    "topic": "Khi bị ốm nhẹ",
+    "theme": "Khi bị ốm nhẹ - When You Are a Little Ill",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 26,
+     "cardIdx": 17,
+     "band": "Band 2,0",
+     "topic": "Bản thân và gia đình — người thân và mọi người",
+     "theme": "Gia đình và con người - Family and People",
+     "hasUse": true,
+     "hasErr": true
+    },
+    {
+     "setIdx": 66,
+     "cardIdx": 4,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "headache",
+   "occurrences": 3,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 4,0",
+    "Band 2,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 32,
+     "cardIdx": 4,
+     "band": "Band 5,0",
+     "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+     "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+     "w": "headache",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 66,
+     "cardIdx": 0,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "w": "headache",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 106,
+     "cardIdx": 0,
+     "band": "Band 2,5",
+     "topic": "Khi bị ốm nhẹ",
+     "theme": "Khi bị ốm nhẹ - When You Are a Little Ill",
+     "w": "headache",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 106,
+    "cardIdx": 0,
+    "band": "Band 2,5",
+    "topic": "Khi bị ốm nhẹ",
+    "theme": "Khi bị ốm nhẹ - When You Are a Little Ill",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 32,
+     "cardIdx": 4,
+     "band": "Band 5,0",
+     "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+     "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+     "hasUse": false,
+     "hasErr": false
+    },
+    {
+     "setIdx": 66,
+     "cardIdx": 0,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "platform",
+   "occurrences": 3,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 3,5",
+    "Band 6,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 31,
+     "cardIdx": 15,
+     "band": "Band 5,5",
+     "topic": "Du lịch và giao thông — đi lại và phương tiện",
+     "theme": "Airports and Getting Around - Sân bay và di chuyển",
+     "w": "platform",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 63,
+     "cardIdx": 2,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "w": "platform",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 70,
+     "cardIdx": 18,
+     "band": "Band 6,5",
+     "topic": "Công nghệ và truyền thông — công nghệ mới và an ninh mạng",
+     "theme": "Technology and Society - Công nghệ và xã hội",
+     "w": "platform",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 70,
+    "cardIdx": 18,
+    "band": "Band 6,5",
+    "topic": "Công nghệ và truyền thông — công nghệ mới và an ninh mạng",
+    "theme": "Technology and Society - Công nghệ và xã hội",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 31,
+     "cardIdx": 15,
+     "band": "Band 5,5",
+     "topic": "Du lịch và giao thông — đi lại và phương tiện",
+     "theme": "Airports and Getting Around - Sân bay và di chuyển",
+     "hasUse": false,
+     "hasErr": false
+    },
+    {
+     "setIdx": 63,
+     "cardIdx": 2,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "allergy",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 5,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 12,
+     "cardIdx": 18,
+     "band": "Band 6,0",
+     "topic": "Thức ăn và sức khỏe — dinh dưỡng và ẩm thực",
+     "theme": "Food & Nutrition - Thực phẩm và dinh dưỡng",
+     "w": "allergy",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 79,
+     "cardIdx": 8,
+     "band": "Band 5,0",
+     "topic": "Y tế và chăm sóc sức khỏe — khám bệnh và triệu chứng",
+     "theme": "Từ vựng y tế 1 - Khám bệnh và triệu chứng",
+     "w": "allergy",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 12,
+    "cardIdx": 18,
+    "band": "Band 6,0",
+    "topic": "Thức ăn và sức khỏe — dinh dưỡng và ẩm thực",
+    "theme": "Food & Nutrition - Thực phẩm và dinh dưỡng",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 79,
+     "cardIdx": 8,
+     "band": "Band 5,0",
+     "topic": "Y tế và chăm sóc sức khỏe — khám bệnh và triệu chứng",
+     "theme": "Từ vựng y tế 1 - Khám bệnh và triệu chứng",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "antibiotic",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 6,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 32,
+     "cardIdx": 17,
+     "band": "Band 5,0",
+     "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+     "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+     "w": "antibiotic",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 80,
+     "cardIdx": 4,
+     "band": "Band 6,5",
+     "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+     "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+     "w": "antibiotic",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 80,
+    "cardIdx": 4,
+    "band": "Band 6,5",
+    "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+    "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 32,
+     "cardIdx": 17,
+     "band": "Band 5,0",
+     "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+     "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "atmosphere",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 7,5+",
+    "Band 7,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 7,
+     "cardIdx": 10,
+     "band": "Band 7,5+",
+     "topic": "Khoa học — nghiên cứu và phát hiện",
+     "theme": "Science - Khoa học",
+     "w": "atmosphere",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 73,
+     "cardIdx": 13,
+     "band": "Band 7,0",
+     "topic": "Môi trường và thiên nhiên — bảo tồn và bền vững",
+     "theme": "Environment and Climate - Môi trường và khí hậu",
+     "w": "atmosphere",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 7,
+    "cardIdx": 10,
+    "band": "Band 7,5+",
+    "topic": "Khoa học — nghiên cứu và phát hiện",
+    "theme": "Science - Khoa học",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 73,
+     "cardIdx": 13,
+     "band": "Band 7,0",
+     "topic": "Môi trường và thiên nhiên — bảo tồn và bền vững",
+     "theme": "Environment and Climate - Môi trường và khí hậu",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "audience",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 6,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 8,
+     "cardIdx": 18,
+     "band": "Band 6,0",
+     "topic": "Xã hội và văn hóa — nghệ thuật và di sản",
+     "theme": "Culture & Arts - Văn hóa và nghệ thuật",
+     "w": "audience",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 72,
+     "cardIdx": 13,
+     "band": "Band 6,5",
+     "topic": "Công nghệ và truyền thông — truyền thông và dư luận",
+     "theme": "Media and Social Change - Truyền thông và biến đổi xã hội",
+     "w": "audience",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 72,
+    "cardIdx": 13,
+    "band": "Band 6,5",
+    "topic": "Công nghệ và truyền thông — truyền thông và dư luận",
+    "theme": "Media and Social Change - Truyền thông và biến đổi xã hội",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 8,
+     "cardIdx": 18,
+     "band": "Band 6,0",
+     "topic": "Xã hội và văn hóa — nghệ thuật và di sản",
+     "theme": "Culture & Arts - Văn hóa và nghệ thuật",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "bored",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 38,
+     "cardIdx": 9,
+     "band": "Band 5,5",
+     "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+     "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+     "w": "bored",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 68,
+     "cardIdx": 3,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "w": "bored",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 38,
+    "cardIdx": 9,
+    "band": "Band 5,5",
+    "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+    "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 68,
+     "cardIdx": 3,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "branch",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 35,
+     "cardIdx": 14,
+     "band": "Band 5,5",
+     "topic": "Mua sắm và tiền bạc — ngân hàng",
+     "theme": "Banking and Money - Ngân hàng và tiền bạc",
+     "w": "branch",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 67,
+     "cardIdx": 9,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "w": "branch",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 35,
+    "cardIdx": 14,
+    "band": "Band 5,5",
+    "topic": "Mua sắm và tiền bạc — ngân hàng",
+    "theme": "Banking and Money - Ngân hàng và tiền bạc",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 67,
+     "cardIdx": 9,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "brush",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,0",
+    "Band 2,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 96,
+     "cardIdx": 2,
+     "band": "Band 2,0",
+     "topic": "Buổi sáng ở nhà",
+     "theme": "Buổi sáng ở nhà - Morning at Home",
+     "w": "brush",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 101,
+     "cardIdx": 6,
+     "band": "Band 2,5",
+     "topic": "Giúp mẹ việc nhà",
+     "theme": "Giúp mẹ việc nhà - Housework",
+     "w": "brush",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 101,
+    "cardIdx": 6,
+    "band": "Band 2,5",
+    "topic": "Giúp mẹ việc nhà",
+    "theme": "Giúp mẹ việc nhà - Housework",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 96,
+     "cardIdx": 2,
+     "band": "Band 2,0",
+     "topic": "Buổi sáng ở nhà",
+     "theme": "Buổi sáng ở nhà - Morning at Home",
+     "hasUse": true,
+     "hasErr": true
+    }
+   ]
+  },
+  {
+   "word": "bus",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,5",
+    "Band 2,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 27,
+     "cardIdx": 17,
+     "band": "Band 2,5",
+     "topic": "Đời sống hằng ngày — từ cơ bản",
+     "theme": "Sinh hoạt hằng ngày - Daily Life",
+     "w": "bus",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 96,
+     "cardIdx": 16,
+     "band": "Band 2,0",
+     "topic": "Buổi sáng ở nhà",
+     "theme": "Buổi sáng ở nhà - Morning at Home",
+     "w": "bus",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 27,
+    "cardIdx": 17,
+    "band": "Band 2,5",
+    "topic": "Đời sống hằng ngày — từ cơ bản",
+    "theme": "Sinh hoạt hằng ngày - Daily Life",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 96,
+     "cardIdx": 16,
+     "band": "Band 2,0",
+     "topic": "Buổi sáng ở nhà",
+     "theme": "Buổi sáng ở nhà - Morning at Home",
+     "hasUse": true,
+     "hasErr": true
+    }
+   ]
+  },
+  {
+   "word": "chat",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,0",
+    "Band 3,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 97,
+     "cardIdx": 18,
+     "band": "Band 2,0",
+     "topic": "Bạn bè và thầy cô",
+     "theme": "Bạn bè và thầy cô - Friends and Teachers",
+     "w": "chat",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 113,
+     "cardIdx": 17,
+     "band": "Band 3,5",
+     "topic": "Người hàng xóm thân thiện",
+     "theme": "Người hàng xóm thân thiện - Friendly Neighbours",
+     "w": "chat",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 97,
+    "cardIdx": 18,
+    "band": "Band 2,0",
+    "topic": "Bạn bè và thầy cô",
+    "theme": "Bạn bè và thầy cô - Friends and Teachers",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 113,
+     "cardIdx": 17,
+     "band": "Band 3,5",
+     "topic": "Người hàng xóm thân thiện",
+     "theme": "Người hàng xóm thân thiện - Friendly Neighbours",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "classmate",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 2,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 53,
+     "cardIdx": 0,
+     "band": "Band 5,0",
+     "topic": "Học tập và giáo dục — đời sống học đường",
+     "theme": "School Friends and Teachers - Bạn bè và thầy cô ở trường",
+     "w": "classmate",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 97,
+     "cardIdx": 2,
+     "band": "Band 2,0",
+     "topic": "Bạn bè và thầy cô",
+     "theme": "Bạn bè và thầy cô - Friends and Teachers",
+     "w": "classmate",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 97,
+    "cardIdx": 2,
+    "band": "Band 2,0",
+    "topic": "Bạn bè và thầy cô",
+    "theme": "Bạn bè và thầy cô - Friends and Teachers",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 53,
+     "cardIdx": 0,
+     "band": "Band 5,0",
+     "topic": "Học tập và giáo dục — đời sống học đường",
+     "theme": "School Friends and Teachers - Bạn bè và thầy cô ở trường",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "clean",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,5",
+    "Band 3,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 60,
+     "cardIdx": 1,
+     "band": "Band 2,5",
+     "topic": "Đời sống hằng ngày — động từ cơ bản",
+     "theme": "Việc nhà và khả năng - Housework and Abilities",
+     "w": "clean",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 62,
+     "cardIdx": 17,
+     "band": "Band 3,0",
+     "topic": "Bản thân và gia đình — miêu tả người",
+     "theme": "Miêu tả người và đồ vật - Describing People and Things",
+     "w": "clean",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 62,
+    "cardIdx": 17,
+    "band": "Band 3,0",
+    "topic": "Bản thân và gia đình — miêu tả người",
+    "theme": "Miêu tả người và đồ vật - Describing People and Things",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 60,
+     "cardIdx": 1,
+     "band": "Band 2,5",
+     "topic": "Đời sống hằng ngày — động từ cơ bản",
+     "theme": "Việc nhà và khả năng - Housework and Abilities",
+     "hasUse": true,
+     "hasErr": true
+    }
+   ]
+  },
+  {
+   "word": "cloudy",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 3,5",
+    "Band 2,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 64,
+     "cardIdx": 13,
+     "band": "Band 3,5",
+     "topic": "Bản thân và gia đình — kế hoạch và dự định",
+     "theme": "Kế hoạch và tương lai gần - Plans and the Near Future",
+     "w": "cloudy",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 102,
+     "cardIdx": 2,
+     "band": "Band 2,5",
+     "topic": "Thời tiết và mùa ở Việt Nam",
+     "theme": "Thời tiết và mùa ở Việt Nam - Weather and Seasons",
+     "w": "cloudy",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 102,
+    "cardIdx": 2,
+    "band": "Band 2,5",
+    "topic": "Thời tiết và mùa ở Việt Nam",
+    "theme": "Thời tiết và mùa ở Việt Nam - Weather and Seasons",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 64,
+     "cardIdx": 13,
+     "band": "Band 3,5",
+     "topic": "Bản thân và gia đình — kế hoạch và dự định",
+     "theme": "Kế hoạch và tương lai gần - Plans and the Near Future",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "consumer",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,5",
+    "Band 7,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 5,
+     "cardIdx": 15,
+     "band": "Band 6,5",
+     "topic": "Xã hội và văn hóa — xã hội và đời sống",
+     "theme": "Society - Xã hội",
+     "w": "consumer",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 75,
+     "cardIdx": 17,
+     "band": "Band 7,0",
+     "topic": "Mua sắm và tiền bạc — kinh tế",
+     "theme": "Economics and Business - Kinh tế và kinh doanh",
+     "w": "consumer",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 75,
+    "cardIdx": 17,
+    "band": "Band 7,0",
+    "topic": "Mua sắm và tiền bạc — kinh tế",
+    "theme": "Economics and Business - Kinh tế và kinh doanh",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 5,
+     "cardIdx": 15,
+     "band": "Band 6,5",
+     "topic": "Xã hội và văn hóa — xã hội và đời sống",
+     "theme": "Society - Xã hội",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "cook",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,0",
+    "Band 2,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 26,
+     "cardIdx": 18,
+     "band": "Band 2,0",
+     "topic": "Bản thân và gia đình — người thân và mọi người",
+     "theme": "Gia đình và con người - Family and People",
+     "w": "cook",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 60,
+     "cardIdx": 0,
+     "band": "Band 2,5",
+     "topic": "Đời sống hằng ngày — động từ cơ bản",
+     "theme": "Việc nhà và khả năng - Housework and Abilities",
+     "w": "cook",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 60,
+    "cardIdx": 0,
+    "band": "Band 2,5",
+    "topic": "Đời sống hằng ngày — động từ cơ bản",
+    "theme": "Việc nhà và khả năng - Housework and Abilities",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 26,
+     "cardIdx": 18,
+     "band": "Band 2,0",
+     "topic": "Bản thân và gia đình — người thân và mọi người",
+     "theme": "Gia đình và con người - Family and People",
+     "hasUse": true,
+     "hasErr": true
+    }
+   ]
+  },
+  {
+   "word": "data",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,5",
+    "Band 7,5+"
+   ],
+   "positions": [
+    {
+     "setIdx": 3,
+     "cardIdx": 6,
+     "band": "Band 6,5",
+     "topic": "Công nghệ và truyền thông — công nghệ số đời sống",
+     "theme": "Technology - Công nghệ",
+     "w": "data",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 77,
+     "cardIdx": 17,
+     "band": "Band 7,5+",
+     "topic": "Khoa học — phương pháp nghiên cứu",
+     "theme": "Science and Research - Khoa học và nghiên cứu",
+     "w": "data",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 77,
+    "cardIdx": 17,
+    "band": "Band 7,5+",
+    "topic": "Khoa học — phương pháp nghiên cứu",
+    "theme": "Science and Research - Khoa học và nghiên cứu",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 3,
+     "cardIdx": 6,
+     "band": "Band 6,5",
+     "topic": "Công nghệ và truyền thông — công nghệ số đời sống",
+     "theme": "Technology - Công nghệ",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "degree",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,5",
+    "Band 4,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 0,
+     "cardIdx": 7,
+     "band": "Band 6,5",
+     "topic": "Học tập và giáo dục — hệ thống giáo dục",
+     "theme": "Education - Giáo dục",
+     "w": "degree",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 65,
+     "cardIdx": 14,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "w": "degree",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 0,
+    "cardIdx": 7,
+    "band": "Band 6,5",
+    "topic": "Học tập và giáo dục — hệ thống giáo dục",
+    "theme": "Education - Giáo dục",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 65,
+     "cardIdx": 14,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "demand",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 7,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 17,
+     "cardIdx": 11,
+     "band": "Band 6,0",
+     "topic": "Môi trường và thiên nhiên — năng lượng",
+     "theme": "Energy - Năng lượng",
+     "w": "demand",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 75,
+     "cardIdx": 11,
+     "band": "Band 7,0",
+     "topic": "Mua sắm và tiền bạc — kinh tế",
+     "theme": "Economics and Business - Kinh tế và kinh doanh",
+     "w": "demand",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 75,
+    "cardIdx": 11,
+    "band": "Band 7,0",
+    "topic": "Mua sắm và tiền bạc — kinh tế",
+    "theme": "Economics and Business - Kinh tế và kinh doanh",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 17,
+     "cardIdx": 11,
+     "band": "Band 6,0",
+     "topic": "Môi trường và thiên nhiên — năng lượng",
+     "theme": "Energy - Năng lượng",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "diagnosis",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 6,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 2,
+     "cardIdx": 17,
+     "band": "Band 6,0",
+     "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+     "theme": "Health - Sức khỏe",
+     "w": "diagnosis",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 80,
+     "cardIdx": 0,
+     "band": "Band 6,5",
+     "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+     "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+     "w": "diagnosis",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 80,
+    "cardIdx": 0,
+    "band": "Band 6,5",
+    "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+    "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 2,
+     "cardIdx": 17,
+     "band": "Band 6,0",
+     "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+     "theme": "Health - Sức khỏe",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "disappointed",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 38,
+     "cardIdx": 6,
+     "band": "Band 5,5",
+     "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+     "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+     "w": "disappointed",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 68,
+     "cardIdx": 9,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "w": "disappointed",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 38,
+    "cardIdx": 6,
+    "band": "Band 5,5",
+    "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+    "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 68,
+     "cardIdx": 9,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "diversity",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,5",
+    "Band 7,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 5,
+     "cardIdx": 8,
+     "band": "Band 6,5",
+     "topic": "Xã hội và văn hóa — xã hội và đời sống",
+     "theme": "Society - Xã hội",
+     "w": "diversity",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 74,
+     "cardIdx": 5,
+     "band": "Band 7,0",
+     "topic": "Xã hội và văn hóa — toàn cầu hóa",
+     "theme": "Globalisation and Culture - Toàn cầu hóa và văn hóa",
+     "w": "diversity",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 74,
+    "cardIdx": 5,
+    "band": "Band 7,0",
+    "topic": "Xã hội và văn hóa — toàn cầu hóa",
+    "theme": "Globalisation and Culture - Toàn cầu hóa và văn hóa",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 5,
+     "cardIdx": 8,
+     "band": "Band 6,5",
+     "topic": "Xã hội và văn hóa — xã hội và đời sống",
+     "theme": "Society - Xã hội",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "dose",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 6,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 32,
+     "cardIdx": 10,
+     "band": "Band 5,0",
+     "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+     "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+     "w": "dose",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 80,
+     "cardIdx": 6,
+     "band": "Band 6,5",
+     "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+     "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+     "w": "dose",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 80,
+    "cardIdx": 6,
+    "band": "Band 6,5",
+    "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+    "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 32,
+     "cardIdx": 10,
+     "band": "Band 5,0",
+     "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+     "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "driver",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,0",
+    "Band 3,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 26,
+     "cardIdx": 19,
+     "band": "Band 2,0",
+     "topic": "Bản thân và gia đình — người thân và mọi người",
+     "theme": "Gia đình và con người - Family and People",
+     "w": "driver",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 63,
+     "cardIdx": 4,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "w": "driver",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 26,
+    "cardIdx": 19,
+    "band": "Band 2,0",
+    "topic": "Bản thân và gia đình — người thân và mọi người",
+    "theme": "Gia đình và con người - Family and People",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 63,
+     "cardIdx": 4,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "entrepreneur",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 7,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 4,
+     "cardIdx": 18,
+     "band": "Band 5,0",
+     "topic": "Công việc và nghề nghiệp — nghề nghiệp và việc làm",
+     "theme": "Work & Careers - Công việc và sự nghiệp",
+     "w": "entrepreneur",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 75,
+     "cardIdx": 3,
+     "band": "Band 7,0",
+     "topic": "Mua sắm và tiền bạc — kinh tế",
+     "theme": "Economics and Business - Kinh tế và kinh doanh",
+     "w": "entrepreneur",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 75,
+    "cardIdx": 3,
+    "band": "Band 7,0",
+    "topic": "Mua sắm và tiền bạc — kinh tế",
+    "theme": "Economics and Business - Kinh tế và kinh doanh",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 4,
+     "cardIdx": 18,
+     "band": "Band 5,0",
+     "topic": "Công việc và nghề nghiệp — nghề nghiệp và việc làm",
+     "theme": "Work & Careers - Công việc và sự nghiệp",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "erosion",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 7,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 16,
+     "cardIdx": 11,
+     "band": "Band 6,0",
+     "topic": "Môi trường và thiên nhiên — nông nghiệp",
+     "theme": "Agriculture - Nông nghiệp",
+     "w": "erosion",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 73,
+     "cardIdx": 9,
+     "band": "Band 7,0",
+     "topic": "Môi trường và thiên nhiên — bảo tồn và bền vững",
+     "theme": "Environment and Climate - Môi trường và khí hậu",
+     "w": "erosion",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 73,
+    "cardIdx": 9,
+    "band": "Band 7,0",
+    "topic": "Môi trường và thiên nhiên — bảo tồn và bền vững",
+    "theme": "Environment and Climate - Môi trường và khí hậu",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 16,
+     "cardIdx": 11,
+     "band": "Band 6,0",
+     "topic": "Môi trường và thiên nhiên — nông nghiệp",
+     "theme": "Agriculture - Nông nghiệp",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "evening",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,0",
+    "Band 3,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 25,
+     "cardIdx": 11,
+     "band": "Band 2,0",
+     "topic": "Số và thời gian — số đếm và thời gian",
+     "theme": "Số đếm và thời gian - Numbers and Time",
+     "w": "evening",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 61,
+     "cardIdx": 10,
+     "band": "Band 3,0",
+     "topic": "Bản thân và gia đình — thời gian và mốc thời gian",
+     "theme": "Thời gian và quá khứ - Time and the Past",
+     "w": "evening",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 61,
+    "cardIdx": 10,
+    "band": "Band 3,0",
+    "topic": "Bản thân và gia đình — thời gian và mốc thời gian",
+    "theme": "Thời gian và quá khứ - Time and the Past",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 25,
+     "cardIdx": 11,
+     "band": "Band 2,0",
+     "topic": "Số và thời gian — số đếm và thời gian",
+     "theme": "Số đếm và thời gian - Numbers and Time",
+     "hasUse": true,
+     "hasErr": true
+    }
+   ]
+  },
+  {
+   "word": "evidence",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 7,5+"
+   ],
+   "positions": [
+    {
+     "setIdx": 6,
+     "cardIdx": 14,
+     "band": "Band 5,0",
+     "topic": "Xã hội và văn hóa — pháp luật và tội phạm",
+     "theme": "Crime & Law - Tội phạm và luật pháp",
+     "w": "evidence",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 77,
+     "cardIdx": 4,
+     "band": "Band 7,5+",
+     "topic": "Khoa học — phương pháp nghiên cứu",
+     "theme": "Science and Research - Khoa học và nghiên cứu",
+     "w": "evidence",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 77,
+    "cardIdx": 4,
+    "band": "Band 7,5+",
+    "topic": "Khoa học — phương pháp nghiên cứu",
+    "theme": "Science and Research - Khoa học và nghiên cứu",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 6,
+     "cardIdx": 14,
+     "band": "Band 5,0",
+     "topic": "Xã hội và văn hóa — pháp luật và tội phạm",
+     "theme": "Crime & Law - Tội phạm và luật pháp",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "excited",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 38,
+     "cardIdx": 0,
+     "band": "Band 5,5",
+     "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+     "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+     "w": "excited",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 68,
+     "cardIdx": 4,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "w": "excited",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 38,
+    "cardIdx": 0,
+    "band": "Band 5,5",
+    "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+    "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 68,
+     "cardIdx": 4,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "experience",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 4,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 4,
+     "cardIdx": 7,
+     "band": "Band 5,0",
+     "topic": "Công việc và nghề nghiệp — nghề nghiệp và việc làm",
+     "theme": "Work & Careers - Công việc và sự nghiệp",
+     "w": "experience",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 65,
+     "cardIdx": 11,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "w": "experience",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 4,
+    "cardIdx": 7,
+    "band": "Band 5,0",
+    "topic": "Công việc và nghề nghiệp — nghề nghiệp và việc làm",
+    "theme": "Work & Careers - Công việc và sự nghiệp",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 65,
+     "cardIdx": 11,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "flood",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 7,0",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 1,
+     "cardIdx": 16,
+     "band": "Band 7,0",
+     "topic": "Môi trường và thiên nhiên — ô nhiễm và biến đổi khí hậu",
+     "theme": "Environment - Môi trường",
+     "w": "flood",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 67,
+     "cardIdx": 15,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "w": "flood",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 1,
+    "cardIdx": 16,
+    "band": "Band 7,0",
+    "topic": "Môi trường và thiên nhiên — ô nhiễm và biến đổi khí hậu",
+    "theme": "Environment - Môi trường",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 67,
+     "cardIdx": 15,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "glacier",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 7,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 14,
+     "cardIdx": 7,
+     "band": "Band 5,5",
+     "topic": "Môi trường và thiên nhiên — địa lý tự nhiên",
+     "theme": "Geography - Địa lý",
+     "w": "glacier",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 73,
+     "cardIdx": 11,
+     "band": "Band 7,0",
+     "topic": "Môi trường và thiên nhiên — bảo tồn và bền vững",
+     "theme": "Environment and Climate - Môi trường và khí hậu",
+     "w": "glacier",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 73,
+    "cardIdx": 11,
+    "band": "Band 7,0",
+    "topic": "Môi trường và thiên nhiên — bảo tồn và bền vững",
+    "theme": "Environment and Climate - Môi trường và khí hậu",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 14,
+     "cardIdx": 7,
+     "band": "Band 5,5",
+     "topic": "Môi trường và thiên nhiên — địa lý tự nhiên",
+     "theme": "Geography - Địa lý",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "goal",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 4,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 29,
+     "cardIdx": 14,
+     "band": "Band 6,0",
+     "topic": "Công việc và nghề nghiệp — tìm việc và tuyển dụng",
+     "theme": "Job Interviews and Careers - Phỏng vấn xin việc và nghề nghiệp",
+     "w": "goal",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 65,
+     "cardIdx": 6,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "w": "goal",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 29,
+    "cardIdx": 14,
+    "band": "Band 6,0",
+    "topic": "Công việc và nghề nghiệp — tìm việc và tuyển dụng",
+    "theme": "Job Interviews and Careers - Phỏng vấn xin việc và nghề nghiệp",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 65,
+     "cardIdx": 6,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "heritage",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 7,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 8,
+     "cardIdx": 0,
+     "band": "Band 6,0",
+     "topic": "Xã hội và văn hóa — nghệ thuật và di sản",
+     "theme": "Culture & Arts - Văn hóa và nghệ thuật",
+     "w": "heritage",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 74,
+     "cardIdx": 6,
+     "band": "Band 7,0",
+     "topic": "Xã hội và văn hóa — toàn cầu hóa",
+     "theme": "Globalisation and Culture - Toàn cầu hóa và văn hóa",
+     "w": "heritage",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 74,
+    "cardIdx": 6,
+    "band": "Band 7,0",
+    "topic": "Xã hội và văn hóa — toàn cầu hóa",
+    "theme": "Globalisation and Culture - Toàn cầu hóa và văn hóa",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 8,
+     "cardIdx": 0,
+     "band": "Band 6,0",
+     "topic": "Xã hội và văn hóa — nghệ thuật và di sản",
+     "theme": "Culture & Arts - Văn hóa và nghệ thuật",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "homework",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 4,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 53,
+     "cardIdx": 4,
+     "band": "Band 5,0",
+     "topic": "Học tập và giáo dục — đời sống học đường",
+     "theme": "School Friends and Teachers - Bạn bè và thầy cô ở trường",
+     "w": "homework",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 65,
+     "cardIdx": 1,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "w": "homework",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 53,
+    "cardIdx": 4,
+    "band": "Band 5,0",
+    "topic": "Học tập và giáo dục — đời sống học đường",
+    "theme": "School Friends and Teachers - Bạn bè và thầy cô ở trường",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 65,
+     "cardIdx": 1,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "hypothesis",
+   "occurrences": 2,
+   "sameBand": true,
+   "bands": [
+    "Band 7,5+"
+   ],
+   "positions": [
+    {
+     "setIdx": 7,
+     "cardIdx": 12,
+     "band": "Band 7,5+",
+     "topic": "Khoa học — nghiên cứu và phát hiện",
+     "theme": "Science - Khoa học",
+     "w": "hypothesis",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 76,
+     "cardIdx": 1,
+     "band": "Band 7,5+",
+     "topic": "Học tập và giáo dục — khái niệm học thuật",
+     "theme": "Abstract Academic Concepts - Khái niệm học thuật trừu tượng",
+     "w": "hypothesis",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 7,
+    "cardIdx": 12,
+    "band": "Band 7,5+",
+    "topic": "Khoa học — nghiên cứu và phát hiện",
+    "theme": "Science - Khoa học",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 76,
+     "cardIdx": 1,
+     "band": "Band 7,5+",
+     "topic": "Học tập và giáo dục — khái niệm học thuật",
+     "theme": "Abstract Academic Concepts - Khái niệm học thuật trừu tượng",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "infection",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 5,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 2,
+     "cardIdx": 2,
+     "band": "Band 6,0",
+     "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+     "theme": "Health - Sức khỏe",
+     "w": "infection",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 79,
+     "cardIdx": 9,
+     "band": "Band 5,0",
+     "topic": "Y tế và chăm sóc sức khỏe — khám bệnh và triệu chứng",
+     "theme": "Từ vựng y tế 1 - Khám bệnh và triệu chứng",
+     "w": "infection",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 2,
+    "cardIdx": 2,
+    "band": "Band 6,0",
+    "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+    "theme": "Health - Sức khỏe",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 79,
+     "cardIdx": 9,
+     "band": "Band 5,0",
+     "topic": "Y tế và chăm sóc sức khỏe — khám bệnh và triệu chứng",
+     "theme": "Từ vựng y tế 1 - Khám bệnh và triệu chứng",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "integration",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,5",
+    "Band 7,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 5,
+     "cardIdx": 10,
+     "band": "Band 6,5",
+     "topic": "Xã hội và văn hóa — xã hội và đời sống",
+     "theme": "Society - Xã hội",
+     "w": "integration",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 74,
+     "cardIdx": 11,
+     "band": "Band 7,0",
+     "topic": "Xã hội và văn hóa — toàn cầu hóa",
+     "theme": "Globalisation and Culture - Toàn cầu hóa và văn hóa",
+     "w": "integration",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 74,
+    "cardIdx": 11,
+    "band": "Band 7,0",
+    "topic": "Xã hội và văn hóa — toàn cầu hóa",
+    "theme": "Globalisation and Culture - Toàn cầu hóa và văn hóa",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 5,
+     "cardIdx": 10,
+     "band": "Band 6,5",
+     "topic": "Xã hội và văn hóa — xã hội và đời sống",
+     "theme": "Society - Xã hội",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "island",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 14,
+     "cardIdx": 10,
+     "band": "Band 5,5",
+     "topic": "Môi trường và thiên nhiên — địa lý tự nhiên",
+     "theme": "Geography - Địa lý",
+     "w": "island",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 67,
+     "cardIdx": 3,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "w": "island",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 14,
+    "cardIdx": 10,
+    "band": "Band 5,5",
+    "topic": "Môi trường và thiên nhiên — địa lý tự nhiên",
+    "theme": "Geography - Địa lý",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 67,
+     "cardIdx": 3,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "journey",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 3,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 15,
+     "cardIdx": 15,
+     "band": "Band 6,0",
+     "topic": "Du lịch và giao thông — du lịch và kỳ nghỉ",
+     "theme": "Tourism - Du lịch",
+     "w": "journey",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 63,
+     "cardIdx": 0,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "w": "journey",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 15,
+    "cardIdx": 15,
+    "band": "Band 6,0",
+    "topic": "Du lịch và giao thông — du lịch và kỳ nghỉ",
+    "theme": "Tourism - Du lịch",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 63,
+     "cardIdx": 0,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "late",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,0",
+    "Band 3,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 25,
+     "cardIdx": 19,
+     "band": "Band 2,0",
+     "topic": "Số và thời gian — số đếm và thời gian",
+     "theme": "Số đếm và thời gian - Numbers and Time",
+     "w": "late",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 61,
+     "cardIdx": 15,
+     "band": "Band 3,0",
+     "topic": "Bản thân và gia đình — thời gian và mốc thời gian",
+     "theme": "Thời gian và quá khứ - Time and the Past",
+     "w": "late",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 61,
+    "cardIdx": 15,
+    "band": "Band 3,0",
+    "topic": "Bản thân và gia đình — thời gian và mốc thời gian",
+    "theme": "Thời gian và quá khứ - Time and the Past",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 25,
+     "cardIdx": 19,
+     "band": "Band 2,0",
+     "topic": "Số và thời gian — số đếm và thời gian",
+     "theme": "Số đếm và thời gian - Numbers and Time",
+     "hasUse": true,
+     "hasErr": true
+    }
+   ]
+  },
+  {
+   "word": "map",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 3,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 31,
+     "cardIdx": 18,
+     "band": "Band 5,5",
+     "topic": "Du lịch và giao thông — đi lại và phương tiện",
+     "theme": "Airports and Getting Around - Sân bay và di chuyển",
+     "w": "map",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 63,
+     "cardIdx": 5,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "w": "map",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 31,
+    "cardIdx": 18,
+    "band": "Band 5,5",
+    "topic": "Du lịch và giao thông — đi lại và phương tiện",
+    "theme": "Airports and Getting Around - Sân bay và di chuyển",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 63,
+     "cardIdx": 5,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "medicine",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 4,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 32,
+     "cardIdx": 8,
+     "band": "Band 5,0",
+     "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+     "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+     "w": "medicine",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 66,
+     "cardIdx": 3,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "w": "medicine",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 32,
+    "cardIdx": 8,
+    "band": "Band 5,0",
+    "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+    "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 66,
+     "cardIdx": 3,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "migration",
+   "occurrences": 2,
+   "sameBand": true,
+   "bands": [
+    "Band 7,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 20,
+     "cardIdx": 11,
+     "band": "Band 7,0",
+     "topic": "Môi trường và thiên nhiên — động vật hoang dã",
+     "theme": "Animals & Wildlife - Động vật hoang dã",
+     "w": "migration",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 74,
+     "cardIdx": 3,
+     "band": "Band 7,0",
+     "topic": "Xã hội và văn hóa — toàn cầu hóa",
+     "theme": "Globalisation and Culture - Toàn cầu hóa và văn hóa",
+     "w": "migration",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 20,
+    "cardIdx": 11,
+    "band": "Band 7,0",
+    "topic": "Môi trường và thiên nhiên — động vật hoang dã",
+    "theme": "Animals & Wildlife - Động vật hoang dã",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 74,
+     "cardIdx": 3,
+     "band": "Band 7,0",
+     "topic": "Xã hội và văn hóa — toàn cầu hóa",
+     "theme": "Globalisation and Culture - Toàn cầu hóa và văn hóa",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "morning",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,0",
+    "Band 3,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 25,
+     "cardIdx": 10,
+     "band": "Band 2,0",
+     "topic": "Số và thời gian — số đếm và thời gian",
+     "theme": "Số đếm và thời gian - Numbers and Time",
+     "w": "morning",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 61,
+     "cardIdx": 8,
+     "band": "Band 3,0",
+     "topic": "Bản thân và gia đình — thời gian và mốc thời gian",
+     "theme": "Thời gian và quá khứ - Time and the Past",
+     "w": "morning",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 61,
+    "cardIdx": 8,
+    "band": "Band 3,0",
+    "topic": "Bản thân và gia đình — thời gian và mốc thời gian",
+    "theme": "Thời gian và quá khứ - Time and the Past",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 25,
+     "cardIdx": 10,
+     "band": "Band 2,0",
+     "topic": "Số và thời gian — số đếm và thời gian",
+     "theme": "Số đếm và thời gian - Numbers and Time",
+     "hasUse": true,
+     "hasErr": true
+    }
+   ]
+  },
+  {
+   "word": "mountain",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 3,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 14,
+     "cardIdx": 18,
+     "band": "Band 5,5",
+     "topic": "Môi trường và thiên nhiên — địa lý tự nhiên",
+     "theme": "Geography - Địa lý",
+     "w": "mountain",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 63,
+     "cardIdx": 9,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "w": "mountain",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 14,
+    "cardIdx": 18,
+    "band": "Band 5,5",
+    "topic": "Môi trường và thiên nhiên — địa lý tự nhiên",
+    "theme": "Geography - Địa lý",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 63,
+     "cardIdx": 9,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "nervous",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 38,
+     "cardIdx": 1,
+     "band": "Band 5,5",
+     "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+     "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+     "w": "nervous",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 68,
+     "cardIdx": 5,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "w": "nervous",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 38,
+    "cardIdx": 1,
+    "band": "Band 5,5",
+    "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+    "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 68,
+     "cardIdx": 5,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "noisy",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 3,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 30,
+     "cardIdx": 18,
+     "band": "Band 5,0",
+     "topic": "Du lịch và giao thông — khách sạn",
+     "theme": "Travel and Hotels - Du lịch và khách sạn",
+     "w": "noisy",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 62,
+     "cardIdx": 9,
+     "band": "Band 3,0",
+     "topic": "Bản thân và gia đình — miêu tả người",
+     "theme": "Miêu tả người và đồ vật - Describing People and Things",
+     "w": "noisy",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 62,
+    "cardIdx": 9,
+    "band": "Band 3,0",
+    "topic": "Bản thân và gia đình — miêu tả người",
+    "theme": "Miêu tả người và đồ vật - Describing People and Things",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 30,
+     "cardIdx": 18,
+     "band": "Band 5,0",
+     "topic": "Du lịch và giao thông — khách sạn",
+     "theme": "Travel and Hotels - Du lịch và khách sạn",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "nurse",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 4,0",
+    "Band 2,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 66,
+     "cardIdx": 5,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "w": "nurse",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 106,
+     "cardIdx": 9,
+     "band": "Band 2,5",
+     "topic": "Khi bị ốm nhẹ",
+     "theme": "Khi bị ốm nhẹ - When You Are a Little Ill",
+     "w": "nurse",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 106,
+    "cardIdx": 9,
+    "band": "Band 2,5",
+    "topic": "Khi bị ốm nhẹ",
+    "theme": "Khi bị ốm nhẹ - When You Are a Little Ill",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 66,
+     "cardIdx": 5,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "pain",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 4,0",
+    "Band 5,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 66,
+     "cardIdx": 9,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "w": "pain",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 79,
+     "cardIdx": 7,
+     "band": "Band 5,0",
+     "topic": "Y tế và chăm sóc sức khỏe — khám bệnh và triệu chứng",
+     "theme": "Từ vựng y tế 1 - Khám bệnh và triệu chứng",
+     "w": "pain",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 79,
+    "cardIdx": 7,
+    "band": "Band 5,0",
+    "topic": "Y tế và chăm sóc sức khỏe — khám bệnh và triệu chứng",
+    "theme": "Từ vựng y tế 1 - Khám bệnh và triệu chứng",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 66,
+     "cardIdx": 9,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "passenger",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 3,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 10,
+     "cardIdx": 8,
+     "band": "Band 6,0",
+     "topic": "Du lịch và giao thông — giao thông và hạ tầng",
+     "theme": "Transport - Giao thông vận tải",
+     "w": "passenger",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 63,
+     "cardIdx": 3,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "w": "passenger",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 10,
+    "cardIdx": 8,
+    "band": "Band 6,0",
+    "topic": "Du lịch và giao thông — giao thông và hạ tầng",
+    "theme": "Transport - Giao thông vận tải",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 63,
+     "cardIdx": 3,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "phenomenon",
+   "occurrences": 2,
+   "sameBand": true,
+   "bands": [
+    "Band 7,5+"
+   ],
+   "positions": [
+    {
+     "setIdx": 7,
+     "cardIdx": 14,
+     "band": "Band 7,5+",
+     "topic": "Khoa học — nghiên cứu và phát hiện",
+     "theme": "Science - Khoa học",
+     "w": "phenomenon",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 76,
+     "cardIdx": 0,
+     "band": "Band 7,5+",
+     "topic": "Học tập và giáo dục — khái niệm học thuật",
+     "theme": "Abstract Academic Concepts - Khái niệm học thuật trừu tượng",
+     "w": "phenomenon",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 7,
+    "cardIdx": 14,
+    "band": "Band 7,5+",
+    "topic": "Khoa học — nghiên cứu và phát hiện",
+    "theme": "Science - Khoa học",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 76,
+     "cardIdx": 0,
+     "band": "Band 7,5+",
+     "topic": "Học tập và giáo dục — khái niệm học thuật",
+     "theme": "Abstract Academic Concepts - Khái niệm học thuật trừu tượng",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "picnic",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 3,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 48,
+     "cardIdx": 2,
+     "band": "Band 5,0",
+     "topic": "Sở thích và giải trí",
+     "theme": "Weekend Activities - Hoạt động cuối tuần",
+     "w": "picnic",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 64,
+     "cardIdx": 16,
+     "band": "Band 3,5",
+     "topic": "Bản thân và gia đình — kế hoạch và dự định",
+     "theme": "Kế hoạch và tương lai gần - Plans and the Near Future",
+     "w": "picnic",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 48,
+    "cardIdx": 2,
+    "band": "Band 5,0",
+    "topic": "Sở thích và giải trí",
+    "theme": "Weekend Activities - Hoạt động cuối tuần",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 64,
+     "cardIdx": 16,
+     "band": "Band 3,5",
+     "topic": "Bản thân và gia đình — kế hoạch và dự định",
+     "theme": "Kế hoạch và tương lai gần - Plans and the Near Future",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "pollution",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 7,0",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 1,
+     "cardIdx": 0,
+     "band": "Band 7,0",
+     "topic": "Môi trường và thiên nhiên — ô nhiễm và biến đổi khí hậu",
+     "theme": "Environment - Môi trường",
+     "w": "pollution",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 67,
+     "cardIdx": 17,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "w": "pollution",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 1,
+    "cardIdx": 0,
+    "band": "Band 7,0",
+    "topic": "Môi trường và thiên nhiên — ô nhiễm và biến đổi khí hậu",
+    "theme": "Environment - Môi trường",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 67,
+     "cardIdx": 17,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "practice",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 0",
+    "Band 4,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 24,
+     "cardIdx": 16,
+     "band": "Band 0",
+     "topic": "Từ vựng lớp học đầu tiên",
+     "theme": "Từ vựng lớp học đầu tiên - First Classroom Words",
+     "w": "practice",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 65,
+     "cardIdx": 5,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "w": "practice",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 24,
+    "cardIdx": 16,
+    "band": "Band 0",
+    "topic": "Từ vựng lớp học đầu tiên",
+    "theme": "Từ vựng lớp học đầu tiên - First Classroom Words",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 65,
+     "cardIdx": 5,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "prescription",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 5,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 2,
+     "cardIdx": 16,
+     "band": "Band 6,0",
+     "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+     "theme": "Health - Sức khỏe",
+     "w": "prescription",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 79,
+     "cardIdx": 6,
+     "band": "Band 5,0",
+     "topic": "Y tế và chăm sóc sức khỏe — khám bệnh và triệu chứng",
+     "theme": "Từ vựng y tế 1 - Khám bệnh và triệu chứng",
+     "w": "prescription",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 2,
+    "cardIdx": 16,
+    "band": "Band 6,0",
+    "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+    "theme": "Health - Sức khỏe",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 79,
+     "cardIdx": 6,
+     "band": "Band 5,0",
+     "topic": "Y tế và chăm sóc sức khỏe — khám bệnh và triệu chứng",
+     "theme": "Từ vựng y tế 1 - Khám bệnh và triệu chứng",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "prevention",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 6,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 2,
+     "cardIdx": 5,
+     "band": "Band 6,0",
+     "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+     "theme": "Health - Sức khỏe",
+     "w": "prevention",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 80,
+     "cardIdx": 18,
+     "band": "Band 6,5",
+     "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+     "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+     "w": "prevention",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 80,
+    "cardIdx": 18,
+    "band": "Band 6,5",
+    "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+    "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 2,
+     "cardIdx": 5,
+     "band": "Band 6,0",
+     "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+     "theme": "Health - Sức khỏe",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "proud",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 38,
+     "cardIdx": 2,
+     "band": "Band 5,5",
+     "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+     "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+     "w": "proud",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 68,
+     "cardIdx": 0,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "w": "proud",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 38,
+    "cardIdx": 2,
+    "band": "Band 5,5",
+    "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+    "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 68,
+     "cardIdx": 0,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "recycle",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 7,0",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 1,
+     "cardIdx": 9,
+     "band": "Band 7,0",
+     "topic": "Môi trường và thiên nhiên — ô nhiễm và biến đổi khí hậu",
+     "theme": "Environment - Môi trường",
+     "w": "recycle",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 67,
+     "cardIdx": 18,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "w": "recycle",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 1,
+    "cardIdx": 9,
+    "band": "Band 7,0",
+    "topic": "Môi trường và thiên nhiên — ô nhiễm và biến đổi khí hậu",
+    "theme": "Environment - Môi trường",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 67,
+     "cardIdx": 18,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "rest",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 4,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 32,
+     "cardIdx": 18,
+     "band": "Band 5,0",
+     "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+     "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+     "w": "rest",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 66,
+     "cardIdx": 11,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "w": "rest",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 32,
+    "cardIdx": 18,
+    "band": "Band 5,0",
+    "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+    "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 66,
+     "cardIdx": 11,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "ride",
+   "occurrences": 2,
+   "sameBand": true,
+   "bands": [
+    "Band 2,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 60,
+     "cardIdx": 12,
+     "band": "Band 2,5",
+     "topic": "Đời sống hằng ngày — động từ cơ bản",
+     "theme": "Việc nhà và khả năng - Housework and Abilities",
+     "w": "ride",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 103,
+     "cardIdx": 19,
+     "band": "Band 2,5",
+     "topic": "Phương tiện đi lại trong phố",
+     "theme": "Phương tiện đi lại trong phố - Transport in the City",
+     "w": "ride",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 60,
+    "cardIdx": 12,
+    "band": "Band 2,5",
+    "topic": "Đời sống hằng ngày — động từ cơ bản",
+    "theme": "Việc nhà và khả năng - Housework and Abilities",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 103,
+     "cardIdx": 19,
+     "band": "Band 2,5",
+     "topic": "Phương tiện đi lại trong phố",
+     "theme": "Phương tiện đi lại trong phố - Transport in the City",
+     "hasUse": true,
+     "hasErr": true
+    }
+   ]
+  },
+  {
+   "word": "salary",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 4,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 4,
+     "cardIdx": 1,
+     "band": "Band 5,0",
+     "topic": "Công việc và nghề nghiệp — nghề nghiệp và việc làm",
+     "theme": "Work & Careers - Công việc và sự nghiệp",
+     "w": "salary",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 65,
+     "cardIdx": 10,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "w": "salary",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 4,
+    "cardIdx": 1,
+    "band": "Band 5,0",
+    "topic": "Công việc và nghề nghiệp — nghề nghiệp và việc làm",
+    "theme": "Work & Careers - Công việc và sự nghiệp",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 65,
+     "cardIdx": 10,
+     "band": "Band 4,0",
+     "topic": "Học tập và giáo dục — học tập và công việc",
+     "theme": "Học tập và công việc - Study and Work B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "sleep",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,5",
+    "Band 4,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 27,
+     "cardIdx": 2,
+     "band": "Band 2,5",
+     "topic": "Đời sống hằng ngày — từ cơ bản",
+     "theme": "Sinh hoạt hằng ngày - Daily Life",
+     "w": "sleep",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 66,
+     "cardIdx": 12,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "w": "sleep",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 27,
+    "cardIdx": 2,
+    "band": "Band 2,5",
+    "topic": "Đời sống hằng ngày — từ cơ bản",
+    "theme": "Sinh hoạt hằng ngày - Daily Life",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 66,
+     "cardIdx": 12,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "soil",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 16,
+     "cardIdx": 12,
+     "band": "Band 6,0",
+     "topic": "Môi trường và thiên nhiên — nông nghiệp",
+     "theme": "Agriculture - Nông nghiệp",
+     "w": "soil",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 67,
+     "cardIdx": 6,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "w": "soil",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 16,
+    "cardIdx": 12,
+    "band": "Band 6,0",
+    "topic": "Môi trường và thiên nhiên — nông nghiệp",
+    "theme": "Agriculture - Nông nghiệp",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 67,
+     "cardIdx": 6,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "storm",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 4,5",
+    "Band 2,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 67,
+     "cardIdx": 14,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "w": "storm",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 102,
+     "cardIdx": 7,
+     "band": "Band 2,5",
+     "topic": "Thời tiết và mùa ở Việt Nam",
+     "theme": "Thời tiết và mùa ở Việt Nam - Weather and Seasons",
+     "w": "storm",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 102,
+    "cardIdx": 7,
+    "band": "Band 2,5",
+    "topic": "Thời tiết và mùa ở Việt Nam",
+    "theme": "Thời tiết và mùa ở Việt Nam - Weather and Seasons",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 67,
+     "cardIdx": 14,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "suitcase",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 3,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 30,
+     "cardIdx": 5,
+     "band": "Band 5,0",
+     "topic": "Du lịch và giao thông — khách sạn",
+     "theme": "Travel and Hotels - Du lịch và khách sạn",
+     "w": "suitcase",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 63,
+     "cardIdx": 6,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "w": "suitcase",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 30,
+    "cardIdx": 5,
+    "band": "Band 5,0",
+    "topic": "Du lịch và giao thông — khách sạn",
+    "theme": "Travel and Hotels - Du lịch và khách sạn",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 63,
+     "cardIdx": 6,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "sunny",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 4,5",
+    "Band 3,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 39,
+     "cardIdx": 4,
+     "band": "Band 4,5",
+     "topic": "Xã hội và văn hóa — giao tiếp xã giao",
+     "theme": "Social Small Talk - Trò chuyện xã giao",
+     "w": "sunny",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 64,
+     "cardIdx": 15,
+     "band": "Band 3,5",
+     "topic": "Bản thân và gia đình — kế hoạch và dự định",
+     "theme": "Kế hoạch và tương lai gần - Plans and the Near Future",
+     "w": "sunny",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 39,
+    "cardIdx": 4,
+    "band": "Band 4,5",
+    "topic": "Xã hội và văn hóa — giao tiếp xã giao",
+    "theme": "Social Small Talk - Trò chuyện xã giao",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 64,
+     "cardIdx": 15,
+     "band": "Band 3,5",
+     "topic": "Bản thân và gia đình — kế hoạch và dự định",
+     "theme": "Kế hoạch và tương lai gần - Plans and the Near Future",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "surgery",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 6,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 2,
+     "cardIdx": 13,
+     "band": "Band 6,0",
+     "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+     "theme": "Health - Sức khỏe",
+     "w": "surgery",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 80,
+     "cardIdx": 1,
+     "band": "Band 6,5",
+     "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+     "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+     "w": "surgery",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 80,
+    "cardIdx": 1,
+    "band": "Band 6,5",
+    "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+    "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 2,
+     "cardIdx": 13,
+     "band": "Band 6,0",
+     "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+     "theme": "Health - Sức khỏe",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "surprised",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 38,
+     "cardIdx": 10,
+     "band": "Band 5,5",
+     "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+     "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+     "w": "surprised",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 68,
+     "cardIdx": 2,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "w": "surprised",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 38,
+    "cardIdx": 10,
+    "band": "Band 5,5",
+    "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+    "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 68,
+     "cardIdx": 2,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "symptom",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 5,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 2,
+     "cardIdx": 3,
+     "band": "Band 6,0",
+     "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+     "theme": "Health - Sức khỏe",
+     "w": "symptom",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 79,
+     "cardIdx": 0,
+     "band": "Band 5,0",
+     "topic": "Y tế và chăm sóc sức khỏe — khám bệnh và triệu chứng",
+     "theme": "Từ vựng y tế 1 - Khám bệnh và triệu chứng",
+     "w": "symptom",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 2,
+    "cardIdx": 3,
+    "band": "Band 6,0",
+    "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+    "theme": "Health - Sức khỏe",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 79,
+     "cardIdx": 0,
+     "band": "Band 5,0",
+     "topic": "Y tế và chăm sóc sức khỏe — khám bệnh và triệu chứng",
+     "theme": "Từ vựng y tế 1 - Khám bệnh và triệu chứng",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "temperature",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 4,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 32,
+     "cardIdx": 14,
+     "band": "Band 5,0",
+     "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+     "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+     "w": "temperature",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 66,
+     "cardIdx": 2,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "w": "temperature",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 32,
+    "cardIdx": 14,
+    "band": "Band 5,0",
+    "topic": "Thức ăn và sức khỏe — khám bệnh và thuốc",
+    "theme": "At the Clinic and Pharmacy - Khám bệnh và hiệu thuốc",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 66,
+     "cardIdx": 2,
+     "band": "Band 4,0",
+     "topic": "Thức ăn và sức khỏe — cơ thể và sức khỏe cơ bản",
+     "theme": "Cơ thể và sức khỏe - Body and Health B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "therapy",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 6,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 13,
+     "cardIdx": 6,
+     "band": "Band 5,0",
+     "topic": "Xã hội và văn hóa — tâm lý và cảm xúc",
+     "theme": "Psychology - Tâm lý học",
+     "w": "therapy",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 80,
+     "cardIdx": 10,
+     "band": "Band 6,5",
+     "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+     "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+     "w": "therapy",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 80,
+    "cardIdx": 10,
+    "band": "Band 6,5",
+    "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+    "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 13,
+     "cardIdx": 6,
+     "band": "Band 5,0",
+     "topic": "Xã hội và văn hóa — tâm lý và cảm xúc",
+     "theme": "Psychology - Tâm lý học",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "tomorrow",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,0",
+    "Band 3,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 25,
+     "cardIdx": 8,
+     "band": "Band 2,0",
+     "topic": "Số và thời gian — số đếm và thời gian",
+     "theme": "Số đếm và thời gian - Numbers and Time",
+     "w": "tomorrow",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 64,
+     "cardIdx": 1,
+     "band": "Band 3,5",
+     "topic": "Bản thân và gia đình — kế hoạch và dự định",
+     "theme": "Kế hoạch và tương lai gần - Plans and the Near Future",
+     "w": "tomorrow",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 25,
+    "cardIdx": 8,
+    "band": "Band 2,0",
+    "topic": "Số và thời gian — số đếm và thời gian",
+    "theme": "Số đếm và thời gian - Numbers and Time",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 64,
+     "cardIdx": 1,
+     "band": "Band 3,5",
+     "topic": "Bản thân và gia đình — kế hoạch và dự định",
+     "theme": "Kế hoạch và tương lai gần - Plans and the Near Future",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "towel",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,0",
+    "Band 2,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 30,
+     "cardIdx": 6,
+     "band": "Band 5,0",
+     "topic": "Du lịch và giao thông — khách sạn",
+     "theme": "Travel and Hotels - Du lịch và khách sạn",
+     "w": "towel",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 95,
+     "cardIdx": 15,
+     "band": "Band 2,0",
+     "topic": "Đồ dùng trong bếp",
+     "theme": "Đồ dùng trong bếp - Kitchen Things",
+     "w": "towel",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 95,
+    "cardIdx": 15,
+    "band": "Band 2,0",
+    "topic": "Đồ dùng trong bếp",
+    "theme": "Đồ dùng trong bếp - Kitchen Things",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 30,
+     "cardIdx": 6,
+     "band": "Band 5,0",
+     "topic": "Du lịch và giao thông — khách sạn",
+     "theme": "Travel and Hotels - Du lịch và khách sạn",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "traffic",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 4,5",
+    "Band 3,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 39,
+     "cardIdx": 7,
+     "band": "Band 4,5",
+     "topic": "Xã hội và văn hóa — giao tiếp xã giao",
+     "theme": "Social Small Talk - Trò chuyện xã giao",
+     "w": "traffic",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 63,
+     "cardIdx": 12,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "w": "traffic",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 39,
+    "cardIdx": 7,
+    "band": "Band 4,5",
+    "topic": "Xã hội và văn hóa — giao tiếp xã giao",
+    "theme": "Social Small Talk - Trò chuyện xã giao",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 63,
+     "cardIdx": 12,
+     "band": "Band 3,5",
+     "topic": "Du lịch và giao thông — du lịch cơ bản",
+     "theme": "Du lịch và phương tiện - Travel and Transport",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "tray",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,0",
+    "Band 3,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 95,
+     "cardIdx": 16,
+     "band": "Band 2,0",
+     "topic": "Đồ dùng trong bếp",
+     "theme": "Đồ dùng trong bếp - Kitchen Things",
+     "w": "tray",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 114,
+     "cardIdx": 7,
+     "band": "Band 3,5",
+     "topic": "Căn bếp nhà mình",
+     "theme": "Căn bếp nhà mình - Our Kitchen",
+     "w": "tray",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 95,
+    "cardIdx": 16,
+    "band": "Band 2,0",
+    "topic": "Đồ dùng trong bếp",
+    "theme": "Đồ dùng trong bếp - Kitchen Things",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 114,
+     "cardIdx": 7,
+     "band": "Band 3,5",
+     "topic": "Căn bếp nhà mình",
+     "theme": "Căn bếp nhà mình - Our Kitchen",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "treatment",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 5,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 2,
+     "cardIdx": 4,
+     "band": "Band 6,0",
+     "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+     "theme": "Health - Sức khỏe",
+     "w": "treatment",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 79,
+     "cardIdx": 10,
+     "band": "Band 5,0",
+     "topic": "Y tế và chăm sóc sức khỏe — khám bệnh và triệu chứng",
+     "theme": "Từ vựng y tế 1 - Khám bệnh và triệu chứng",
+     "w": "treatment",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 2,
+    "cardIdx": 4,
+    "band": "Band 6,0",
+    "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+    "theme": "Health - Sức khỏe",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 79,
+     "cardIdx": 10,
+     "band": "Band 5,0",
+     "topic": "Y tế và chăm sóc sức khỏe — khám bệnh và triệu chứng",
+     "theme": "Từ vựng y tế 1 - Khám bệnh và triệu chứng",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "trend",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,5",
+    "Band 7,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 5,
+     "cardIdx": 16,
+     "band": "Band 6,5",
+     "topic": "Xã hội và văn hóa — xã hội và đời sống",
+     "theme": "Society - Xã hội",
+     "w": "trend",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 74,
+     "cardIdx": 17,
+     "band": "Band 7,0",
+     "topic": "Xã hội và văn hóa — toàn cầu hóa",
+     "theme": "Globalisation and Culture - Toàn cầu hóa và văn hóa",
+     "w": "trend",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 74,
+    "cardIdx": 17,
+    "band": "Band 7,0",
+    "topic": "Xã hội và văn hóa — toàn cầu hóa",
+    "theme": "Globalisation and Culture - Toàn cầu hóa và văn hóa",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 5,
+     "cardIdx": 16,
+     "band": "Band 6,5",
+     "topic": "Xã hội và văn hóa — xã hội và đời sống",
+     "theme": "Society - Xã hội",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "urbanisation",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,5",
+    "Band 7,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 5,
+     "cardIdx": 2,
+     "band": "Band 6,5",
+     "topic": "Xã hội và văn hóa — xã hội và đời sống",
+     "theme": "Society - Xã hội",
+     "w": "urbanisation",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 74,
+     "cardIdx": 19,
+     "band": "Band 7,0",
+     "topic": "Xã hội và văn hóa — toàn cầu hóa",
+     "theme": "Globalisation and Culture - Toàn cầu hóa và văn hóa",
+     "w": "urbanisation",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 74,
+    "cardIdx": 19,
+    "band": "Band 7,0",
+    "topic": "Xã hội và văn hóa — toàn cầu hóa",
+    "theme": "Globalisation and Culture - Toàn cầu hóa và văn hóa",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 5,
+     "cardIdx": 2,
+     "band": "Band 6,5",
+     "topic": "Xã hội và văn hóa — xã hội và đời sống",
+     "theme": "Society - Xã hội",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "vaccination",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 6,0",
+    "Band 6,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 2,
+     "cardIdx": 6,
+     "band": "Band 6,0",
+     "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+     "theme": "Health - Sức khỏe",
+     "w": "vaccination",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 80,
+     "cardIdx": 2,
+     "band": "Band 6,5",
+     "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+     "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+     "w": "vaccination",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 80,
+    "cardIdx": 2,
+    "band": "Band 6,5",
+    "topic": "Y tế và chăm sóc sức khỏe — điều trị và chăm sóc",
+    "theme": "Từ vựng y tế 2 - Bệnh viện và điều trị",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 2,
+     "cardIdx": 6,
+     "band": "Band 6,0",
+     "topic": "Thức ăn và sức khỏe — sức khỏe và bệnh tật",
+     "theme": "Health - Sức khỏe",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "valley",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 14,
+     "cardIdx": 5,
+     "band": "Band 5,5",
+     "topic": "Môi trường và thiên nhiên — địa lý tự nhiên",
+     "theme": "Geography - Địa lý",
+     "w": "valley",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 67,
+     "cardIdx": 4,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "w": "valley",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 14,
+    "cardIdx": 5,
+    "band": "Band 5,5",
+    "topic": "Môi trường và thiên nhiên — địa lý tự nhiên",
+    "theme": "Geography - Địa lý",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 67,
+     "cardIdx": 4,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "warm",
+   "occurrences": 2,
+   "sameBand": true,
+   "bands": [
+    "Band 2,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 102,
+     "cardIdx": 0,
+     "band": "Band 2,5",
+     "topic": "Thời tiết và mùa ở Việt Nam",
+     "theme": "Thời tiết và mùa ở Việt Nam - Weather and Seasons",
+     "w": "warm",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 106,
+     "cardIdx": 18,
+     "band": "Band 2,5",
+     "topic": "Khi bị ốm nhẹ",
+     "theme": "Khi bị ốm nhẹ - When You Are a Little Ill",
+     "w": "warm",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 102,
+    "cardIdx": 0,
+    "band": "Band 2,5",
+    "topic": "Thời tiết và mùa ở Việt Nam",
+    "theme": "Thời tiết và mùa ở Việt Nam - Weather and Seasons",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 106,
+     "cardIdx": 18,
+     "band": "Band 2,5",
+     "topic": "Khi bị ốm nhẹ",
+     "theme": "Khi bị ốm nhẹ - When You Are a Little Ill",
+     "hasUse": true,
+     "hasErr": true
+    }
+   ]
+  },
+  {
+   "word": "wash",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,5",
+    "Band 2,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 60,
+     "cardIdx": 2,
+     "band": "Band 2,5",
+     "topic": "Đời sống hằng ngày — động từ cơ bản",
+     "theme": "Việc nhà và khả năng - Housework and Abilities",
+     "w": "wash",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 96,
+     "cardIdx": 1,
+     "band": "Band 2,0",
+     "topic": "Buổi sáng ở nhà",
+     "theme": "Buổi sáng ở nhà - Morning at Home",
+     "w": "wash",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 60,
+    "cardIdx": 2,
+    "band": "Band 2,5",
+    "topic": "Đời sống hằng ngày — động từ cơ bản",
+    "theme": "Việc nhà và khả năng - Housework and Abilities",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 96,
+     "cardIdx": 1,
+     "band": "Band 2,0",
+     "topic": "Buổi sáng ở nhà",
+     "theme": "Buổi sáng ở nhà - Morning at Home",
+     "hasUse": true,
+     "hasErr": true
+    }
+   ]
+  },
+  {
+   "word": "weather",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 4,5",
+    "Band 3,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 39,
+     "cardIdx": 3,
+     "band": "Band 4,5",
+     "topic": "Xã hội và văn hóa — giao tiếp xã giao",
+     "theme": "Social Small Talk - Trò chuyện xã giao",
+     "w": "weather",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 64,
+     "cardIdx": 12,
+     "band": "Band 3,5",
+     "topic": "Bản thân và gia đình — kế hoạch và dự định",
+     "theme": "Kế hoạch và tương lai gần - Plans and the Near Future",
+     "w": "weather",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 39,
+    "cardIdx": 3,
+    "band": "Band 4,5",
+    "topic": "Xã hội và văn hóa — giao tiếp xã giao",
+    "theme": "Social Small Talk - Trò chuyện xã giao",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 64,
+     "cardIdx": 12,
+     "band": "Band 3,5",
+     "topic": "Bản thân và gia đình — kế hoạch và dự định",
+     "theme": "Kế hoạch và tương lai gần - Plans and the Near Future",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "weekend",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 4,5",
+    "Band 3,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 39,
+     "cardIdx": 2,
+     "band": "Band 4,5",
+     "topic": "Xã hội và văn hóa — giao tiếp xã giao",
+     "theme": "Social Small Talk - Trò chuyện xã giao",
+     "w": "weekend",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 61,
+     "cardIdx": 12,
+     "band": "Band 3,0",
+     "topic": "Bản thân và gia đình — thời gian và mốc thời gian",
+     "theme": "Thời gian và quá khứ - Time and the Past",
+     "w": "weekend",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 61,
+    "cardIdx": 12,
+    "band": "Band 3,0",
+    "topic": "Bản thân và gia đình — thời gian và mốc thời gian",
+    "theme": "Thời gian và quá khứ - Time and the Past",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 39,
+     "cardIdx": 2,
+     "band": "Band 4,5",
+     "topic": "Xã hội và văn hóa — giao tiếp xã giao",
+     "theme": "Social Small Talk - Trò chuyện xã giao",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "wind",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 4,5",
+    "Band 2,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 67,
+     "cardIdx": 13,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "w": "wind",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 102,
+     "cardIdx": 19,
+     "band": "Band 2,5",
+     "topic": "Thời tiết và mùa ở Việt Nam",
+     "theme": "Thời tiết và mùa ở Việt Nam - Weather and Seasons",
+     "w": "wind",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 102,
+    "cardIdx": 19,
+    "band": "Band 2,5",
+    "topic": "Thời tiết và mùa ở Việt Nam",
+    "theme": "Thời tiết và mùa ở Việt Nam - Weather and Seasons",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 67,
+     "cardIdx": 13,
+     "band": "Band 4,5",
+     "topic": "Môi trường và thiên nhiên — thiên nhiên cơ bản",
+     "theme": "Thiên nhiên và môi trường - Nature and Environment B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "worried",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 5,5",
+    "Band 4,5"
+   ],
+   "positions": [
+    {
+     "setIdx": 38,
+     "cardIdx": 11,
+     "band": "Band 5,5",
+     "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+     "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+     "w": "worried",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 68,
+     "cardIdx": 1,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "w": "worried",
+     "hasUse": false,
+     "hasErr": false,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 38,
+    "cardIdx": 11,
+    "band": "Band 5,5",
+    "topic": "Bản thân và gia đình — cảm xúc nâng cao",
+    "theme": "Feelings and Emotions - Cảm xúc và tâm trạng",
+    "hasUse": false,
+    "hasErr": false
+   },
+   "drop": [
+    {
+     "setIdx": 68,
+     "cardIdx": 1,
+     "band": "Band 4,5",
+     "topic": "Bản thân và gia đình — cảm xúc và ý kiến",
+     "theme": "Cảm xúc và ý kiến - Feelings and Opinions B1",
+     "hasUse": false,
+     "hasErr": false
+    }
+   ]
+  },
+  {
+   "word": "yesterday",
+   "occurrences": 2,
+   "sameBand": false,
+   "bands": [
+    "Band 2,0",
+    "Band 3,0"
+   ],
+   "positions": [
+    {
+     "setIdx": 25,
+     "cardIdx": 9,
+     "band": "Band 2,0",
+     "topic": "Số và thời gian — số đếm và thời gian",
+     "theme": "Số đếm và thời gian - Numbers and Time",
+     "w": "yesterday",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    },
+    {
+     "setIdx": 61,
+     "cardIdx": 0,
+     "band": "Band 3,0",
+     "topic": "Bản thân và gia đình — thời gian và mốc thời gian",
+     "theme": "Thời gian và quá khứ - Time and the Past",
+     "w": "yesterday",
+     "hasUse": true,
+     "hasErr": true,
+     "hasIpa": true,
+     "hasEx": true
+    }
+   ],
+   "keep": {
+    "setIdx": 61,
+    "cardIdx": 0,
+    "band": "Band 3,0",
+    "topic": "Bản thân và gia đình — thời gian và mốc thời gian",
+    "theme": "Thời gian và quá khứ - Time and the Past",
+    "hasUse": true,
+    "hasErr": true
+   },
+   "drop": [
+    {
+     "setIdx": 25,
+     "cardIdx": 9,
+     "band": "Band 2,0",
+     "topic": "Số và thời gian — số đếm và thời gian",
+     "theme": "Số đếm và thời gian - Numbers and Time",
+     "hasUse": true,
+     "hasErr": true
+    }
+   ]
+  }
+ ]
+}

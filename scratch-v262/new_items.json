@@ -1,0 +1,420 @@
+[
+ {
+  "name": "Cấu trúc song song (parallel structure) trong mô tả công việc",
+  "level": "750",
+  "explain": "Nghe ví dụ trước: 'She is responsible for training new staff, writing reports, and answering client emails.' (Cô ấy phụ trách đào tạo nhân viên mới, viết báo cáo, trả lời email khách hàng.) 'The new manager is organized, friendly, and hardworking.' (Quản lý mới ngăn nắp, thân thiện, chăm chỉ.) 'We plan to cut costs, to improve service, and to train our staff.' (Chúng tôi định cắt chi phí, cải thiện dịch vụ, đào tạo nhân viên.) Quy tắc: các phần nối bằng and/or/but/not only...but also phải cùng dạng: V-ing với V-ing (training, writing, answering), to-V với to-V (to cut, to improve, to train), danh từ với danh từ, tính từ với tính từ (organized, friendly, hardworking); câu 'She likes reading, to swim and jogging' sai vì to swim lạc dạng — sửa thành 'She likes reading, swimming and jogging'.",
+  "examples": [
+   {
+    "t": "'She is responsible for training new staff, writing reports, and answering client emails.' (Cô ấy phụ trách đào tạo nhân viên mới, viết báo cáo, trả lời email khách hàng.)",
+    "s": "She is responsible for training new staff, writing reports, and answering client emails."
+   },
+   {
+    "t": "'The new manager is organized, friendly, and hardworking.' (Quản lý mới ngăn nắp, thân thiện, chăm chỉ.)",
+    "s": "The new manager is organized, friendly, and hardworking."
+   },
+   {
+    "t": "'We plan to cut costs, to improve service, and to train our staff.' (Chúng tôi định cắt chi phí, cải thiện dịch vụ, đào tạo nhân viên.)",
+    "s": "We plan to cut costs, to improve service, and to train our staff."
+   }
+  ],
+  "rule": "các phần nối bằng and/or/but/not only...but also phải cùng dạng: V-ing với V-ing (training, writing, answering), to-V với to-V (to cut, to improve, to train), danh từ với danh từ, tính từ với tính từ (organized, friendly, hardworking); câu 'She likes reading, to swim and jogging' sai vì to swim lạc dạng — sửa thành 'She likes reading, swimming and jogging'.",
+  "quiz": [
+   {
+    "q": "She is responsible for training new staff, writing reports, and ___ client emails.",
+    "o": [
+     "answer",
+     "to answer",
+     "answering"
+    ],
+    "a": 2,
+    "why": "Cùng dạng V-ing: training, writing, answering."
+   },
+   {
+    "q": "The new manager is organized, friendly, and ___.",
+    "o": [
+     "hardworking",
+     "work hard",
+     "hardly works"
+    ],
+    "a": 0,
+    "why": "Cùng dạng tính từ: organized, friendly, hardworking."
+   },
+   {
+    "q": "She likes reading, swimming, and ___.",
+    "o": [
+     "to jog",
+     "jogging",
+     "jog"
+    ],
+    "a": 1,
+    "why": "Cùng dạng V-ing: reading, swimming, jogging."
+   },
+   {
+    "q": "We plan to cut costs, to improve service, and ___ our staff.",
+    "o": [
+     "training",
+     "to train",
+     "train"
+    ],
+    "a": 1,
+    "why": "Cùng dạng to-V: to cut, to improve, to train."
+   },
+   {
+    "q": "Not only does he speak English, but he also ___ French.",
+    "o": [
+     "speak",
+     "speaks",
+     "speaking"
+    ],
+    "a": 1,
+    "why": "Chủ ngữ he + động từ chia theo thì: speaks French."
+   },
+   {
+    "q": "The job requires patience, attention to detail, and ___.",
+    "o": [
+     "to be flexible",
+     "flexibility",
+     "flexible"
+    ],
+    "a": 1,
+    "why": "Cùng dạng danh từ: patience, attention, flexibility."
+   }
+  ]
+ },
+ {
+  "name": "Mệnh đề thời gian tương lai trong kế hoạch công sở",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'When the meeting ends, we will send the minutes to everyone.' (Khi cuộc họp kết thúc, chúng tôi sẽ gửi biên bản cho mọi người.) 'Please call me as soon as the client arrives.' (Hãy gọi cho tôi ngay khi khách hàng đến.) 'Do not leave until the manager approves the report.' (Đừng rời đi cho đến khi quản lý phê duyệt báo cáo.) Quy tắc: sau when/after/before/as soon as/until dùng thì hiện tại đơn (ends, arrives, approves) để chỉ tương lai, KHÔNG dùng will trong mệnh đề thời gian; mệnh đề chính mới dùng will (we will send); khác với mệnh đề điều kiện if — if nói điều kiện có thể xảy ra (If it rains, we will stay inside), còn when nói thời điểm chắc chắn sẽ đến.",
+  "examples": [
+   {
+    "t": "'When the meeting ends, we will send the minutes to everyone.' (Khi cuộc họp kết thúc, chúng tôi sẽ gửi biên bản cho mọi người.)",
+    "s": "When the meeting ends, we will send the minutes to everyone."
+   },
+   {
+    "t": "'Please call me as soon as the client arrives.' (Hãy gọi cho tôi ngay khi khách hàng đến.)",
+    "s": "Please call me as soon as the client arrives."
+   },
+   {
+    "t": "'Do not leave until the manager approves the report.' (Đừng rời đi cho đến khi quản lý phê duyệt báo cáo.)",
+    "s": "Do not leave until the manager approves the report."
+   }
+  ],
+  "rule": "sau when/after/before/as soon as/until dùng thì hiện tại đơn (ends, arrives, approves) để chỉ tương lai, KHÔNG dùng will trong mệnh đề thời gian; mệnh đề chính mới dùng will (we will send); khác với mệnh đề điều kiện if — if nói điều kiện có thể xảy ra (If it rains, we will stay inside), còn when nói thời điểm chắc chắn sẽ đến.",
+  "quiz": [
+   {
+    "q": "When the meeting ___, we will send the minutes.",
+    "o": [
+     "will end",
+     "ends",
+     "ended"
+    ],
+    "a": 1,
+    "why": "Mệnh đề thời gian dùng hiện tại đơn: When the meeting ends."
+   },
+   {
+    "q": "Please call me as soon as the client ___.",
+    "o": [
+     "arrives",
+     "will arrive",
+     "arrived"
+    ],
+    "a": 0,
+    "why": "As soon as + hiện tại đơn: as soon as the client arrives."
+   },
+   {
+    "q": "We will start the training after the new staff ___.",
+    "o": [
+     "will arrive",
+     "arrive",
+     "arrived"
+    ],
+    "a": 1,
+    "why": "After + hiện tại đơn: after the new staff arrive."
+   },
+   {
+    "q": "Do not leave until the manager ___ the report.",
+    "o": [
+     "approves",
+     "will approve",
+     "approved"
+    ],
+    "a": 0,
+    "why": "Until + hiện tại đơn: until the manager approves."
+   },
+   {
+    "q": "If it rains tomorrow, we ___ the meeting indoors.",
+    "o": [
+     "hold",
+     "will hold",
+     "held"
+    ],
+    "a": 1,
+    "why": "Mệnh đề chính của câu điều kiện loại 1 dùng will: we will hold."
+   },
+   {
+    "q": "I will email you before I ___ the office.",
+    "o": [
+     "will leave",
+     "leave",
+     "left"
+    ],
+    "a": 1,
+    "why": "Before + hiện tại đơn: before I leave the office."
+   }
+  ]
+ },
+ {
+  "name": "Mệnh đề trạng ngữ trong văn bản công sở",
+  "level": "750",
+  "explain": "Nghe ví dụ trước: 'While I was checking the report, the manager called.' (Khi tôi đang kiểm tra báo cáo, quản lý gọi điện.) 'We stayed late because the client needed the files.' (Chúng tôi ở lại muộn vì khách cần tài liệu gấp.) 'Although the budget was small, we finished on time.' (Dù ngân sách ít, chúng tôi vẫn xong đúng hạn.) 'We held a training session so that new staff could learn the system.' (Chúng tôi mở buổi đào tạo cho nhân viên mới học hệ thống.) 'The instructions were so clear that everyone understood them.' (Hướng dẫn rõ nên ai cũng hiểu.) Quy tắc: mệnh đề thời gian dùng when/while/as soon as; lý do dùng because/since/as; nhượng bộ dùng although/though/even though; mục đích dùng so that/in order to + động từ nguyên thể; kết quả dùng so...that/such...that và too/enough + to-V.",
+  "examples": [
+   {
+    "t": "'While I was checking the report, the manager called.' (Khi tôi đang kiểm tra báo cáo, quản lý gọi điện.)",
+    "s": "While I was checking the report, the manager called."
+   },
+   {
+    "t": "'We stayed late because the client needed the files.' (Chúng tôi ở lại muộn vì khách cần tài liệu gấp.)",
+    "s": "We stayed late because the client needed the files."
+   },
+   {
+    "t": "'Although the budget was small, we finished on time.' (Dù ngân sách ít, chúng tôi vẫn xong đúng hạn.)",
+    "s": "Although the budget was small, we finished on time."
+   },
+   {
+    "t": "'We held a training session so that new staff could learn the system.' (Chúng tôi mở buổi đào tạo cho nhân viên mới học hệ thống.)",
+    "s": "We held a training session so that new staff could learn the system."
+   },
+   {
+    "t": "'The instructions were so clear that everyone understood them.' (Hướng dẫn rõ nên ai cũng hiểu.)",
+    "s": "The instructions were so clear that everyone understood them."
+   }
+  ],
+  "rule": "mệnh đề thời gian dùng when/while/as soon as; lý do dùng because/since/as; nhượng bộ dùng although/though/even though; mục đích dùng so that/in order to + động từ nguyên thể; kết quả dùng so...that/such...that và too/enough + to-V.",
+  "quiz": [
+   {
+    "q": "___ the budget was small, we finished on time.",
+    "o": [
+     "Because",
+     "Although",
+     "So that"
+    ],
+    "a": 1,
+    "why": "Nhượng bộ: Although the budget was small."
+   },
+   {
+    "q": "We stayed late ___ the client needed the files.",
+    "o": [
+     "although",
+     "because",
+     "so that"
+    ],
+    "a": 1,
+    "why": "Lý do: because the client needed the files."
+   },
+   {
+    "q": "We held a training session ___ new staff could learn the system.",
+    "o": [
+     "so that",
+     "because",
+     "although"
+    ],
+    "a": 0,
+    "why": "Mục đích: so that new staff could learn the system."
+   },
+   {
+    "q": "The instructions were so clear ___ everyone understood them.",
+    "o": [
+     "that",
+     "because",
+     "so"
+    ],
+    "a": 0,
+    "why": "Kết quả: so clear that everyone understood them."
+   },
+   {
+    "q": "While I was checking the report, the manager ___.",
+    "o": [
+     "called",
+     "calls",
+     "will call"
+    ],
+    "a": 0,
+    "why": "Hành động xen vào trong quá khứ: the manager called."
+   },
+   {
+    "q": "This task is too difficult for a new employee ___ alone.",
+    "o": [
+     "to finish",
+     "finishing",
+     "finish"
+    ],
+    "a": 0,
+    "why": "Kết quả với too: too difficult + to-V."
+   }
+  ]
+ },
+ {
+  "name": "Các loại câu hỏi trong giao tiếp công sở",
+  "level": "450",
+  "explain": "Nghe ví dụ trước: 'Did you send the report to the client?' (Bạn đã gửi báo cáo cho khách hàng chưa?) 'When does the meeting start?' (Cuộc họp bắt đầu lúc nào?) 'You finished the report, didn't you?' (Bạn đã xong báo cáo rồi, phải không?) Quy tắc: câu hỏi yes/no đảo trợ động từ lên trước chủ ngữ (Did you send...?); câu hỏi wh- dùng what/when/where/who/why/how + trợ động từ đảo trước chủ ngữ (When does the meeting start?); câu hỏi đuôi: mệnh đề khẳng định thì đuôi phủ định và ngược lại (You finished the report, didn't you?), đuôi theo đúng chủ ngữ + trợ động từ của mệnh đề chính.",
+  "examples": [
+   {
+    "t": "'Did you send the report to the client?' (Bạn đã gửi báo cáo cho khách hàng chưa?)",
+    "s": "Did you send the report to the client?"
+   },
+   {
+    "t": "'When does the meeting start?' (Cuộc họp bắt đầu lúc nào?)",
+    "s": "When does the meeting start?"
+   },
+   {
+    "t": "'You finished the report, didn't you?' (Bạn đã xong báo cáo rồi, phải không?)",
+    "s": "You finished the report, didn't you?"
+   }
+  ],
+  "rule": "câu hỏi yes/no đảo trợ động từ lên trước chủ ngữ (Did you send...?); câu hỏi wh- dùng what/when/where/who/why/how + trợ động từ đảo trước chủ ngữ (When does the meeting start?); câu hỏi đuôi: mệnh đề khẳng định thì đuôi phủ định và ngược lại (You finished the report, didn't you?), đuôi theo đúng chủ ngữ + trợ động từ của mệnh đề chính.",
+  "quiz": [
+   {
+    "q": "___ you send the report to the client yesterday?",
+    "o": [
+     "Did",
+     "Do",
+     "Does"
+    ],
+    "a": 0,
+    "why": "Hỏi về quá khứ: Did you send... yesterday?"
+   },
+   {
+    "q": "___ does the meeting start?",
+    "o": [
+     "What",
+     "When",
+     "Who"
+    ],
+    "a": 1,
+    "why": "Hỏi thời gian: When does the meeting start?"
+   },
+   {
+    "q": "You finished the report, ___?",
+    "o": [
+     "didn't you",
+     "did you",
+     "don't you"
+    ],
+    "a": 0,
+    "why": "Mệnh đề khẳng định thì đuôi phủ định: didn't you."
+   },
+   {
+    "q": "She works in the sales department, ___?",
+    "o": [
+     "doesn't she",
+     "isn't she",
+     "does she"
+    ],
+    "a": 0,
+    "why": "Works → trợ động từ does; khẳng định → đuôi phủ định: doesn't she."
+   },
+   {
+    "q": "Where ___ the new office?",
+    "o": [
+     "is",
+     "does",
+     "are"
+    ],
+    "a": 0,
+    "why": "Hỏi địa điểm với be: Where is the new office?"
+   },
+   {
+    "q": "Why ___ you leave the meeting early yesterday?",
+    "o": [
+     "did",
+     "do",
+     "does"
+    ],
+    "a": 0,
+    "why": "Hỏi lý do về quá khứ: Why did you leave... yesterday?"
+   }
+  ]
+ },
+ {
+  "name": "Thì hoàn thành tiếp diễn trong báo cáo công việc",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'We have been working on this project since January.' (Chúng tôi đã làm dự án này từ tháng Một.) 'She had been waiting for an hour before the client arrived.' (Cô ấy đã đợi một tiếng trước khi khách hàng đến.) 'By next month, we will have been working here for five years.' (Đến tháng sau, chúng tôi sẽ làm việc ở đây được năm năm.) Quy tắc: hiện tại hoàn thành tiếp diễn = have/has been + V-ing (have been working), việc bắt đầu trong quá khứ và còn tiếp diễn tới nay, nhấn mạnh quá trình, hay đi với since/for; quá khứ hoàn thành tiếp diễn = had been + V-ing; tương lai hoàn thành tiếp diễn = will have been + V-ing; khác thì hoàn thành (have worked — nhấn mạnh kết quả) và thì tiếp diễn (are working — không nối với since/for dài).",
+  "examples": [
+   {
+    "t": "'We have been working on this project since January.' (Chúng tôi đã làm dự án này từ tháng Một.)",
+    "s": "We have been working on this project since January."
+   },
+   {
+    "t": "'She had been waiting for an hour before the client arrived.' (Cô ấy đã đợi một tiếng trước khi khách hàng đến.)",
+    "s": "She had been waiting for an hour before the client arrived."
+   },
+   {
+    "t": "'By next month, we will have been working here for five years.' (Đến tháng sau, chúng tôi sẽ làm việc ở đây được năm năm.)",
+    "s": "By next month, we will have been working here for five years."
+   }
+  ],
+  "rule": "hiện tại hoàn thành tiếp diễn = have/has been + V-ing (have been working), việc bắt đầu trong quá khứ và còn tiếp diễn tới nay, nhấn mạnh quá trình, hay đi với since/for; quá khứ hoàn thành tiếp diễn = had been + V-ing; tương lai hoàn thành tiếp diễn = will have been + V-ing; khác thì hoàn thành (have worked — nhấn mạnh kết quả) và thì tiếp diễn (are working — không nối với since/for dài).",
+  "quiz": [
+   {
+    "q": "We ___ on this project since January.",
+    "o": [
+     "have been working",
+     "are working",
+     "worked"
+    ],
+    "a": 0,
+    "why": "Since January + còn tiếp diễn: have been working."
+   },
+   {
+    "q": "She ___ for an hour before the client arrived.",
+    "o": [
+     "has been waiting",
+     "had been waiting",
+     "is waiting"
+    ],
+    "a": 1,
+    "why": "Trước một mốc quá khứ: had been waiting."
+   },
+   {
+    "q": "By next month, we ___ here for five years.",
+    "o": [
+     "will have been working",
+     "have been working",
+     "will be working"
+    ],
+    "a": 0,
+    "why": "By next month + for five years: will have been working."
+   },
+   {
+    "q": "He has been learning English ___ 2020.",
+    "o": [
+     "since",
+     "for",
+     "from"
+    ],
+    "a": 0,
+    "why": "Mốc bắt đầu 2020: since 2020."
+   },
+   {
+    "q": "They ___ the new system for three weeks now.",
+    "o": [
+     "have been testing",
+     "test",
+     "are testing"
+    ],
+    "a": 0,
+    "why": "For three weeks now + còn tiếp diễn: have been testing."
+   },
+   {
+    "q": "I have ___ the report, so you can send it now.",
+    "o": [
+     "been writing",
+     "finished",
+     "been finishing"
+    ],
+    "a": 1,
+    "why": "Nhấn mạnh kết quả đã xong: have finished."
+   }
+  ]
+ }
+]

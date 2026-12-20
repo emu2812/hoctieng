@@ -1,0 +1,4489 @@
+[
+ {
+  "set": 0,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng đọc 供 thành gòng: trong 供应链 đọc gōngyìngliàn; gòng chỉ dùng trong từ khác như 供品 (đồ cúng).",
+  "han": "供应链"
+ },
+ {
+  "set": 0,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 供应商 (bên cung cấp hàng) với 经销商 (nhà phân phối, bán lại hàng); nhà cung cấp bán cho nhà phân phối.",
+  "han": "供应商"
+ },
+ {
+  "set": 0,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng đọc 仓 thành cāng sai thanh: 仓 là cāng (thanh 1), không phải cáng; kho hàng đọc cāngkù, đừng viết nhầm thành 苍库.",
+  "han": "仓库"
+ },
+ {
+  "set": 0,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 库存 (hàng tồn trong kho) với 储存 (hành động cất giữ, bảo quản); kiểm kê thì dùng 检查库存, không dùng 检查储存.",
+  "han": "库存"
+ },
+ {
+  "set": 0,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 订单 (đơn hàng, danh từ) với 订货 (hành động đặt hàng, mua hàng); nói 'đặt một đơn hàng' là 下一个订单, không phải 下订货.",
+  "han": "订单"
+ },
+ {
+  "set": 0,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 订货 (đặt hàng để mua) với 订购 (đặt mua, thường dùng cho sách báo, vé); đặt hàng lấy hàng về bán thì dùng 订货.",
+  "han": "订货"
+ },
+ {
+  "set": 0,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 发货 (bên bán gửi hàng đi) với 送货 (giao hàng tới tận tay khách); hàng rời kho là 发货, hàng tới nhà khách mới là 送货.",
+  "han": "发货"
+ },
+ {
+  "set": 0,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 到货 (hàng đến) với 送货 (giao hàng): 到货 nói về hàng đã tới kho hoặc tới tay, còn 送货 là hành động đi giao.",
+  "han": "到货"
+ },
+ {
+  "set": 0,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng đọc 缺 thành quē sai thanh: 缺 là quē (thanh 1); đừng nhầm với 却 què (nhưng, lại) — hai chữ khác nghĩa hẳn.",
+  "han": "缺货"
+ },
+ {
+  "set": 0,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 补货 (bổ sung hàng đã hết) với 进货 (nhập hàng mới về); kệ trống thì 补货, kho cần hàng mới thì 进货.",
+  "han": "补货"
+ },
+ {
+  "set": 0,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 运输 (vận chuyển hàng hóa, quy mô lớn) với 送 (mang, đưa một món đồ); chở hàng bằng xe tải, tàu thì dùng 运输.",
+  "han": "运输"
+ },
+ {
+  "set": 0,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng đọc 供 thành gòng ở đây: 供应 đọc gōngyìng; chữ 供 còn đọc gòng trong 供品 (đồ cúng), đừng lẫn hai cách đọc.",
+  "han": "供应"
+ },
+ {
+  "set": 0,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 零售 (bán lẻ, bán ít cho người dùng) với 批发 (bán sỉ, bán nhiều cho cửa hàng); giá bán lẻ thường cao hơn giá bán sỉ.",
+  "han": "零售"
+ },
+ {
+  "set": 0,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 批发 (bán sỉ) với 零售 (bán lẻ); cửa hàng nhỏ đi lấy hàng ở chợ bán sỉ là 去批发市场进货, không phải 去零售市场.",
+  "han": "批发"
+ },
+ {
+  "set": 0,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 经销商 (bán lại hàng cho khách) với 供应商 (cung cấp hàng cho nhà phân phối); nhà phân phối mua hàng từ nhà cung cấp rồi bán ra.",
+  "han": "经销商"
+ },
+ {
+  "set": 0,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 储存 (cất giữ hàng trong kho) với 库存 (số hàng còn trong kho, danh từ); nói 'chi phí cất giữ' là 储存费用, không phải 库存费用.",
+  "han": "储存"
+ },
+ {
+  "set": 1,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 包装 (đóng gói, bao bì) với 包裹 (bưu kiện đã đóng gói xong); đóng sách vào thùng là 包装, còn kiện hàng gửi đi là 包裹.",
+  "han": "包装"
+ },
+ {
+  "set": 1,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng đọc 卸 thành xiè sai thanh: 卸 là xiè (thanh 4); 装卸 là một từ gồm cả bốc lên (装) và dỡ xuống (卸), đừng chỉ hiểu một nửa.",
+  "han": "装卸"
+ },
+ {
+  "set": 1,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 托盘 (tấm kê hàng trong kho) với 盘子 (cái đĩa ăn cơm);托盘 dùng trong kho bãi, không phải đồ dùng ăn uống.",
+  "han": "托盘"
+ },
+ {
+  "set": 1,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 货架 (kệ để hàng) với 货柜 (tủ, quầy đựng hàng); kệ mở nhiều tầng là 货架, tủ có cánh đóng là 货柜.",
+  "han": "货架"
+ },
+ {
+  "set": 1,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng đọc 签 thành qiān sai thanh: 标签 đọc biāoqiān, 签 là qiān (thanh 1); đừng nhầm 标签 (nhãn hàng) với 标志 (biểu tượng, dấu hiệu).",
+  "han": "标签"
+ },
+ {
+  "set": 1,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 条形码 (mã vạch, vạch đen trắng) với 二维码 (mã QR, hình vuông); quét giá ở siêu thị thường dùng 条形码.",
+  "han": "条形码"
+ },
+ {
+  "set": 1,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 纸箱 (thùng các-tông) với 木箱 (thùng gỗ); thùng giấy nhẹ dùng đóng sách, thùng gỗ chắc dùng chở trái cây nặng.",
+  "han": "纸箱"
+ },
+ {
+  "set": 1,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 木箱 (thùng gỗ) với 纸箱 (thùng các-tông); 木 là gỗ (mù), đừng đọc thành mù sai thanh — 木 đọc mù (thanh 4).",
+  "han": "木箱"
+ },
+ {
+  "set": 1,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng đọc 易 thành yì sai thanh: 易 là yì (thanh 4); đừng nhầm 易碎 (dễ vỡ) với 脆弱 (yếu ớt, mong manh) — 易碎 nói về đồ vật, 脆弱 nói về người hoặc vật dễ tổn thương.",
+  "han": "易碎"
+ },
+ {
+  "set": 1,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 堆放 (xếp chồng lên nhau) với 摆放 (bày, đặt ngay ngắn); xếp hộp nặng chồng cao là 堆放, bày hàng lên kệ cho đẹp là 摆放.",
+  "han": "堆放"
+ },
+ {
+  "set": 1,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 入库 (nhập kho, hàng vào kho) với 出库 (xuất kho, hàng ra khỏi kho); hàng mới đến thì 办理入库, hàng gửi đi thì 开出库单.",
+  "han": "入库"
+ },
+ {
+  "set": 1,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 出库 (xuất kho) với 入库 (nhập kho); 出 là ra, 入 là vào — xuất kho phải mở phiếu 出库单 trước.",
+  "han": "出库"
+ },
+ {
+  "set": 1,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 盘点 (kiểm kê, đếm lại hàng trong kho) với 检查 (kiểm tra nói chung); kiểm kê kho định kỳ dùng 盘点, không dùng 检查库存 thay thế hoàn toàn.",
+  "han": "盘点"
+ },
+ {
+  "set": 1,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 保管 (giữ gìn, bảo quản đồ) với 储存 (cất giữ hàng trong kho); hàng quý phải 妥善保管, còn hàng thường chỉ cần 储存.",
+  "han": "保管"
+ },
+ {
+  "set": 1,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 货位 (vị trí để hàng trong kho) với 位置 (vị trí nói chung); trong kho, tìm hàng theo 货位 mới nhanh.",
+  "han": "货位"
+ },
+ {
+  "set": 1,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng đọc 叉 thành chā sai thanh: 叉 là chā (thanh 1); đừng nhầm 叉车 (xe nâng) với 卡车 (xe tải) — xe nâng chạy trong kho, xe tải chạy ngoài đường.",
+  "han": "叉车"
+ },
+ {
+  "set": 1,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 搬运 (bốc vác, di chuyển đồ nặng) với 运输 (vận chuyển đường dài); bốc hộp trong kho là 搬运, chở hàng đi xa là 运输.",
+  "han": "搬运"
+ },
+ {
+  "set": 1,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 称重 (cân hàng, cân xem nặng bao nhiêu) với 称呼 (cách gọi, xưng hô); mỗi bưu kiện đều phải qua 称重处.",
+  "han": "称重"
+ },
+ {
+  "set": 2,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng đọc 调 thành tiáo ở đây: 调度 đọc diàodù (调 là diào khi nói về điều phối); 调 còn đọc tiáo trong 调整 (điều chỉnh), đừng lẫn.",
+  "han": "调度"
+ },
+ {
+  "set": 2,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 车队 (đội xe, nhiều xe) với 车 (một chiếc xe); lượng từ của 车队 là 支 (一支车队), không phải 个.",
+  "han": "车队"
+ },
+ {
+  "set": 2,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 承运人 (bên nhận chở hàng) với 托运人 (bên gửi hàng, chủ hàng); hàng gấp thì tìm 承运人 đáng tin để chở.",
+  "han": "承运人"
+ },
+ {
+  "set": 2,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 托运 (ký gửi hàng để chở) với 托盘 (tấm kê hàng); 托运 là hành động gửi hàng, 托盘 là đồ vật trong kho.",
+  "han": "托运"
+ },
+ {
+  "set": 2,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng đọc 转 thành zhuǎn ở đây: 中转 đọc zhōngzhuǎn, 转 là zhuǎn (thanh 3); đừng nhầm 中转 (trung chuyển) với 转运 (chuyển vận, cũng là trung chuyển nhưng ít dùng cho trạm).",
+  "han": "中转"
+ },
+ {
+  "set": 2,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 港口 (cảng biển lớn) với 码头 (bến tàu, bến cảng cụ thể); cảng là cả khu vực, 码头 là chỗ tàu đậu.",
+  "han": "港口"
+ },
+ {
+  "set": 2,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 航空 (hàng không, máy bay) với 航海 (hàng hải, tàu biển); gửi hàng bằng máy bay là 航空运输, bằng tàu biển là 海运.",
+  "han": "航空"
+ },
+ {
+  "set": 2,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 陆运 (đường bộ) với 海运 (đường biển) và 空运 (đường hàng không); 陆 là đất liền, 海 là biển, 空 là bầu trời.",
+  "han": "陆运"
+ },
+ {
+  "set": 2,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 海运 (đường biển) với 陆运 (đường bộ); hàng số lượng lớn, không gấp thì 走海运 rẻ hơn.",
+  "han": "海运"
+ },
+ {
+  "set": 2,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 签收 (ký nhận hàng) với 签字 (ký tên nói chung); nhận bưu kiện thì 请签收, còn ký vào giấy tờ là 签字.",
+  "han": "签收"
+ },
+ {
+  "set": 3,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 采购 (thu mua cho công ty, số lượng lớn) với 买东西 (mua đồ nói chung); bộ phận 采购 mua nguyên liệu, còn người thường 买东西.",
+  "han": "采购"
+ },
+ {
+  "set": 3,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 外包 (thuê ngoài) với 外卖 (đồ ăn giao tận nơi); 外包 là thuê công ty khác làm việc, 外卖 là món ăn đặt mang về.",
+  "han": "外包"
+ },
+ {
+  "set": 3,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng hiểu 最后一公里 theo nghĩa đen là 'một cây số cuối cùng': đây là thuật ngữ logistics chỉ chặng giao cuối, chi phí cao nhất.",
+  "han": "最后一公里"
+ },
+ {
+  "set": 3,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 准时制 (mô hình sản xuất đúng lúc, thuật ngữ) với 准时 (đúng giờ nói chung); 准时制 là cả một cách tổ chức sản xuất, không chỉ là đến đúng giờ.",
+  "han": "准时制"
+ },
+ {
+  "set": 3,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 逆向物流 (dòng hàng đi ngược, trả lại) với 物流 (dòng hàng đi xuôi, giao đi); cửa hàng nhận hàng trả lại phải 处理逆向物流.",
+  "han": "逆向物流"
+ },
+ {
+  "set": 3,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 交货期 (thời gian giao hàng, khoảng thời gian) với 交货时间 (thời điểm giao hàng cụ thể); rút ngắn 交货期 giúp cửa hàng lên kế hoạch tốt hơn.",
+  "han": "交货期"
+ },
+ {
+  "set": 3,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng hiểu 瓶颈 theo nghĩa đen là 'cổ chai': đây là ẩn dụ chỉ điểm nghẽn; cảng tắc thì cả chuỗi cung ứng chậm lại.",
+  "han": "瓶颈"
+ },
+ {
+  "set": 3,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 优化 (tối ưu hóa, làm cho tốt hơn) với 改善 (cải thiện nói chung); 优化路线 là tính toán lại tuyến cho tiết kiệm, còn 改善 chỉ chung chung.",
+  "han": "优化"
+ },
+ {
+  "set": 3,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 流程 (quy trình, trình tự các bước) với 过程 (quá trình, diễn biến sự việc); đơn giản hóa các bước làm việc là 简化流程.",
+  "han": "流程"
+ },
+ {
+  "set": 3,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 整合 (tích hợp thành hệ thống thống nhất) với 结合 (kết hợp hai thứ lại); tích hợp dữ liệu bán hàng và kho là 数据整合.",
+  "han": "整合"
+ },
+ {
+  "set": 3,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 实时 (thời gian thực, ngay lập tức) với 及时 (kịp thời, đúng lúc); 实时追踪 là thấy vị trí xe ngay lúc đó, còn 及时发货 là gửi hàng kịp thời.",
+  "han": "实时"
+ },
+ {
+  "set": 3,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 自动化 (tự động hóa, máy làm thay người) với 自动 (tự động, tính từ chung); kho dùng robot phân loại là 仓库自动化.",
+  "han": "自动化"
+ },
+ {
+  "set": 3,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 可持续 (bền vững) với 持续 (tiếp tục, kéo dài); 可持续发展 là phát triển mà không làm hại môi trường cho thế hệ sau.",
+  "han": "可持续"
+ },
+ {
+  "set": 3,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 效率 (hiệu suất làm việc, nhanh và tốt) với 效果 (hiệu quả, kết quả đạt được); hệ thống mới 提高效率, còn thuốc tốt thì 效果好.",
+  "han": "效率"
+ },
+ {
+  "set": 4,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 科室 (khoa, phòng trong bệnh viện) với 部门 (bộ phận trong công ty); bệnh viện chia thành 各科室, công ty chia thành 各部门.",
+  "han": "科室"
+ },
+ {
+  "set": 4,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 内科 (khoa nội, chữa bằng thuốc) với 外科 (khoa ngoại, chữa bằng mổ); cảm cúm, sốt thì khám 内科.",
+  "han": "内科"
+ },
+ {
+  "set": 4,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 外科 (khoa ngoại, phải mổ) với 内科 (khoa nội, chữa bằng thuốc); gãy xương cần mổ thì đi 外科.",
+  "han": "外科"
+ },
+ {
+  "set": 4,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng đọc 儿 thành ér sai cách: 儿科 đọc érkē; đừng nhầm 儿科 (khoa nhi) với 儿童 (trẻ em nói chung) — 儿科 là khoa khám bệnh cho trẻ.",
+  "han": "儿科"
+ },
+ {
+  "set": 4,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 心脏科 (khoa tim mạch) với 内科 (khoa nội nói chung); bệnh tim thì khám 心脏科, còn cảm cúm thì khám 内科.",
+  "han": "心脏科"
+ },
+ {
+  "set": 4,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 皮肤科 (khoa da) với 外科 (khoa ngoại); bệnh ngoài da thì khám 皮肤科, không phải cứ 'ngoài' là 外科.",
+  "han": "皮肤科"
+ },
+ {
+  "set": 4,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 眼科 (khoa mắt) với 耳鼻喉科 (khoa tai mũi họng); đo thị lực, khám mắt thì đi 眼科.",
+  "han": "眼科"
+ },
+ {
+  "set": 4,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 牙科 (khoa răng) với 口腔科 (khoa răng miệng, tên gọi rộng hơn); đau răng thì nói 看牙科 là đủ.",
+  "han": "牙科"
+ },
+ {
+  "set": 4,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 护士 (điều dưỡng) với 医生 (bác sĩ); 护士 không kê đơn thuốc, chỉ chăm sóc và thực hiện y lệnh của bác sĩ.",
+  "han": "护士"
+ },
+ {
+  "set": 4,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 药剂师 (dược sĩ, người bán và tư vấn thuốc) với 医生 (bác sĩ kê đơn); uống thuốc thế nào thì 问药剂师, bệnh gì thì hỏi 医生.",
+  "han": "药剂师"
+ },
+ {
+  "set": 4,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 理疗师 (vật lý trị liệu, tập phục hồi) với 按摩师 (thợ mát-xa); chấn thương chân cần tập phục hồi thì 找理疗师.",
+  "han": "理疗师"
+ },
+ {
+  "set": 4,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 放射科 (khoa chẩn đoán hình ảnh) với 放射治疗 (xạ trị, điều trị ung thư bằng tia); 放射科 chủ yếu đọc phim và viết báo cáo.",
+  "han": "放射科"
+ },
+ {
+  "set": 4,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 麻醉师 (bác sĩ gây mê) với 外科医生 (bác sĩ mổ); 麻醉师 làm bệnh nhân ngủ trong lúc mổ, 外科医生 là người mổ.",
+  "han": "麻醉师"
+ },
+ {
+  "set": 4,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 助产士 (nữ hộ sinh, đỡ đẻ) với 妇产科医生 (bác sĩ sản khoa); 助产士 giúp sinh thường an toàn, ca khó thì cần 妇产科医生.",
+  "han": "助产士"
+ },
+ {
+  "set": 4,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 急救员 (nhân viên cấp cứu, tới hiện trường) với 急诊医生 (bác sĩ cấp cứu trong bệnh viện); tai nạn ngoài đường thì 叫急救员.",
+  "han": "急救员"
+ },
+ {
+  "set": 4,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 专家 (chuyên gia) với 医生 (bác sĩ nói chung); bệnh khó mới 请专家会诊, bệnh thường chỉ cần 医生.",
+  "han": "专家"
+ },
+ {
+  "set": 4,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 住院 (nằm viện điều trị) với 门诊 (khám ngoại trú rồi về); bệnh nặng mới cần 办理住院.",
+  "han": "住院"
+ },
+ {
+  "set": 5,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 化验 (xét nghiệm mẫu máu, nước tiểu trong phòng thí nghiệm) với 检查 (kiểm tra nói chung); bác sĩ kê 化验单 để xét nghiệm.",
+  "han": "化验"
+ },
+ {
+  "set": 5,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 血检 (xét nghiệm máu) với 尿检 (xét nghiệm nước tiểu); 血 là máu, 尿 là nước tiểu — hai mẫu khác nhau.",
+  "han": "血检"
+ },
+ {
+  "set": 5,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 尿检 (xét nghiệm nước tiểu) với 血检 (xét nghiệm máu); 尿检 có thể phát hiện bệnh thận.",
+  "han": "尿检"
+ },
+ {
+  "set": 5,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 样本 (mẫu bệnh phẩm, mẫu vật) với 样品 (mẫu hàng hóa, sản phẩm mẫu); mẫu máu đem xét nghiệm là 样本.",
+  "han": "样本"
+ },
+ {
+  "set": 5,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 实验室 (phòng thí nghiệm, nơi xét nghiệm mẫu) với 试验室 (phòng thử nghiệm nói chung); mẫu bệnh phẩm phải 送实验室检查.",
+  "han": "实验室"
+ },
+ {
+  "set": 5,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 显微镜 (kính hiển vi, soi mẫu nhỏ) với 望远镜 (kính viễn vọng, nhìn xa); nhìn mẫu bệnh phẩm thì dùng 显微镜.",
+  "han": "显微镜"
+ },
+ {
+  "set": 5,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 试管 (ống nghiệm đựng mẫu xét nghiệm) với 针管 (ống tiêm); máu xét nghiệm đựng trong 试管, không phải 针管.",
+  "han": "试管"
+ },
+ {
+  "set": 5,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 针头 (đầu kim tiêm) với 针 (cây kim nói chung); mỗi lần tiêm phải dùng 一次性针头 mới, không dùng lại.",
+  "han": "针头"
+ },
+ {
+  "set": 5,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng đọc 胆 thành dǎn sai thanh: 胆 là dǎn (thanh 3); đừng nhầm 胆固醇 (cholesterol) với 血糖 (đường huyết) — hai chỉ số xét nghiệm khác nhau.",
+  "han": "胆固醇"
+ },
+ {
+  "set": 5,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 抗体 (kháng thể, do cơ thể tạo ra) với 疫苗 (vắc xin, tiêm vào để tạo kháng thể); khỏi bệnh rồi cơ thể mới 产生抗体.",
+  "han": "抗体"
+ },
+ {
+  "set": 5,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng chỉ nhớ một nghĩa: 培养 vừa là nuôi cấy (细菌培养) vừa là đào tạo (培养学生); xem tân ngữ đi kèm để biết nghĩa nào.",
+  "han": "培养"
+ },
+ {
+  "set": 5,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 活检 (sinh thiết, lấy mô xét nghiệm) với 化验 (xét nghiệm mẫu máu, nước tiểu); 活检 lấy mô, 化验 xét nghiệm mẫu dịch.",
+  "han": "活检"
+ },
+ {
+  "set": 5,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng đọc X theo tiếng Việt: X光 đọc 'X guāng', chữ X giữ nguyên âm X; nghi gãy xương thì 拍X光.",
+  "han": "X光"
+ },
+ {
+  "set": 5,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 核磁共振 (chụp cộng hưởng từ, xem mô mềm rõ) với X光 (chụp X-quang, xem xương); 核磁共振 không dùng tia X.",
+  "han": "核磁共振"
+ },
+ {
+  "set": 5,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 扫描 (quét, chụp quét) với 检查 (kiểm tra nói chung); chụp CT là 做扫描, còn khám tổng quát là 做检查.",
+  "han": "扫描"
+ },
+ {
+  "set": 5,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 超声 (siêu âm, dùng sóng âm) với X光 (dùng tia X); siêu âm thường dùng kiểm tra thai và bụng, không có tia phóng xạ.",
+  "han": "超声"
+ },
+ {
+  "set": 5,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 筛查 (sàng lọc tìm bệnh sớm ở người chưa có triệu chứng) với 检查 (khám bệnh khi đã có triệu chứng); 筛查 là phòng bệnh từ sớm.",
+  "han": "筛查"
+ },
+ {
+  "set": 5,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 结果 (kết quả) với 报告 (bản báo cáo, tờ kết quả); chờ kết quả xét nghiệm là 等结果, còn tờ giấy cầm tay là 检查报告.",
+  "han": "结果"
+ },
+ {
+  "set": 6,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 公共卫生 (y tế công cộng, cả cộng đồng) với 卫生 (vệ sinh nói chung); 公共 là công cộng, 卫生 là vệ sinh.",
+  "han": "公共卫生"
+ },
+ {
+  "set": 6,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 流行病 (dịch bệnh lưu hành) với 大流行 (đại dịch toàn cầu); 流行病 là bệnh lan trong một vùng, 大流行 lan khắp thế giới.",
+  "han": "流行病"
+ },
+ {
+  "set": 6,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 大流行 (đại dịch, quy mô toàn cầu) với 流行病 (dịch bệnh lưu hành, quy mô nhỏ hơn); 大 nhấn mạnh mức độ lớn, lan nhiều nước.",
+  "han": "大流行"
+ },
+ {
+  "set": 6,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng đọc 爆 thành bào sai thanh: 爆 là bào (thanh 4); đừng nhầm 爆发 (bùng phát, đột ngột) với 发生 (xảy ra nói chung) — 爆发 nhấn mạnh bùng lên mạnh.",
+  "han": "爆发"
+ },
+ {
+  "set": 6,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 传染 (lây nhiễm, người bị lây) với 传播 (lan truyền, bệnh lan đi); thủy đậu 很容易传染, còn khẩu trang giúp 阻止传播.",
+  "han": "传染"
+ },
+ {
+  "set": 6,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 免疫力 (khả năng miễn dịch) với 免疫 (miễn dịch nói chung, tính từ/động từ); vận động và ngủ đủ giúp 提高免疫力.",
+  "han": "免疫力"
+ },
+ {
+  "set": 6,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 发病率 (tỷ lệ mắc bệnh) với 死亡率 (tỷ lệ tử vong); 发病率 cho biết có bao nhiêu người bị bệnh.",
+  "han": "发病率"
+ },
+ {
+  "set": 6,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 医疗体系 (hệ thống y tế) với 医院 (bệnh viện, một cơ sở); hệ thống gồm nhiều bệnh viện, chính sách và nhân sự.",
+  "han": "医疗体系"
+ },
+ {
+  "set": 7,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 临床试验 (thử nghiệm trên người bệnh) với 实验室试验 (thử nghiệm trong phòng thí nghiệm); thuốc mới phải qua 临床试验 mới được phê duyệt.",
+  "han": "临床试验"
+ },
+ {
+  "set": 7,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 安慰剂 (giả dược, không có tác dụng chữa bệnh) với 真药 (thuốc thật); nhóm 安慰剂组 uống viên không có dược chất để so sánh.",
+  "han": "安慰剂"
+ },
+ {
+  "set": 7,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 知情同意 (đồng ý sau khi hiểu rõ rủi ro) với 同意 (đồng ý nói chung); thử nghiệm bắt đầu phải 签署知情同意 trước.",
+  "han": "知情同意"
+ },
+ {
+  "set": 7,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 循证医学 (y học dựa trên bằng chứng nghiên cứu) với 传统医学 (y học cổ truyền); 循证 quyết định theo nghiên cứu tốt nhất.",
+  "han": "循证"
+ },
+ {
+  "set": 7,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 对照组 (nhóm đối chứng, không nhận thuốc mới) với 试验组 (nhóm thử nghiệm, nhận thuốc mới); so sánh hai nhóm mới biết thuốc có hiệu quả không.",
+  "han": "对照组"
+ },
+ {
+  "set": 7,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 双盲 (mù đôi, cả hai bên đều không biết) với 单盲 (mù đơn, chỉ bệnh nhân không biết); 双盲 tránh thiên vị tốt hơn.",
+  "han": "双盲"
+ },
+ {
+  "set": 7,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 疗效 (hiệu quả điều trị) với 效果 (hiệu quả nói chung); thuốc phải 证明疗效 mới được phê duyệt.",
+  "han": "疗效"
+ },
+ {
+  "set": 7,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 不良反应 (phản ứng xấu của thuốc) với 副作用 (tác dụng phụ nói chung); có 不良反应 phải báo ngay cho bác sĩ.",
+  "han": "不良反应"
+ },
+ {
+  "set": 7,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 保密 (giữ bí mật, không tiết lộ) với 秘密 (bí mật, danh từ); thông tin bệnh nhân phải 保密, không được công khai tên.",
+  "han": "保密"
+ },
+ {
+  "set": 7,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 方案 (phương án, kế hoạch chi tiết) với 方法 (phương pháp); mỗi thử nghiệm đều phải thực hiện nghiêm ngặt theo 研究方案 đã duyệt.",
+  "han": "方案"
+ },
+ {
+  "set": 7,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 参与者 (người tham gia thử nghiệm) với 研究者 (người nghiên cứu); người tham gia có thể rút khỏi thử nghiệm bất cứ lúc nào.",
+  "han": "参与者"
+ },
+ {
+  "set": 7,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 统计 (thống kê, tính toán số liệu) với 计算 (tính toán số học nói chung); 统计结果 cho biết khác biệt có phải ngẫu nhiên không.",
+  "han": "统计"
+ },
+ {
+  "set": 7,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 可重复性 (nghiên cứu lặp lại được) với 重复 (lặp lại nói chung); nghiên cứu tốt phải có 可重复性.",
+  "han": "可重复性"
+ },
+ {
+  "set": 7,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 突破 (đột phá, vượt qua khó khăn lớn) với 进步 (tiến bộ dần dần); thuốc mới là 重大突破 trong điều trị.",
+  "han": "突破"
+ },
+ {
+  "set": 7,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 基因治疗 (chữa bệnh bằng gen) với 基因检测 (xét nghiệm gen để tìm bệnh); liệu pháp gen vẫn còn ở giai đoạn sớm.",
+  "han": "基因治疗"
+ },
+ {
+  "set": 8,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 孩子 (con, trẻ con nói chung) với 儿子 (con trai) và 女儿 (con gái); 孩子 không phân biệt trai hay gái.",
+  "han": "孩子"
+ },
+ {
+  "set": 8,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 家人 (người nhà) với 家庭 (gia đình, tập thể chung); 一家人 là cả nhà cùng nhau, 家人 là từng người trong nhà.",
+  "han": "家人"
+ },
+ {
+  "set": 8,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 妻子 (vợ, nói về vợ người khác một cách trang trọng) với 老婆 (vợ, cách gọi thân mật trong nhà); giới thiệu vợ người khác dùng 妻子.",
+  "han": "妻子"
+ },
+ {
+  "set": 8,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 丈夫 (chồng, nói trang trọng) với 老公 (chồng, cách gọi thân mật); giới thiệu chồng người khác dùng 丈夫.",
+  "han": "丈夫"
+ },
+ {
+  "set": 8,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 儿子 (con trai) với 女儿 (con gái); nói 'con trai tôi' là 我儿子, đừng dùng 孩子 khi muốn nói rõ là trai.",
+  "han": "儿子"
+ },
+ {
+  "set": 8,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 女儿 (con gái) với 儿子 (con trai); 女儿 đọc nǚ'ér, có dấu ngắt âm (') giữa nǚ và ér — đừng đọc liền thành nǚér.",
+  "han": "女儿"
+ },
+ {
+  "set": 8,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 奶奶 (bà nội, bên bố) với 外婆 (bà ngoại, bên mẹ); 奶奶 là mẹ của bố, 外婆 là mẹ của mẹ.",
+  "han": "奶奶"
+ },
+ {
+  "set": 8,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 爷爷 (ông nội, bên bố) với 外公 (ông ngoại, bên mẹ); 爷爷 là bố của bố, 外公 là bố của mẹ.",
+  "han": "爷爷"
+ },
+ {
+  "set": 8,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 外公 (ông ngoại, bên mẹ) với 爷爷 (ông nội, bên bố); chữ 外 chỉ bên ngoại (nhà mẹ).",
+  "han": "外公"
+ },
+ {
+  "set": 8,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 外婆 (bà ngoại, bên mẹ) với 奶奶 (bà nội, bên bố); chữ 外 chỉ bên ngoại (nhà mẹ).",
+  "han": "外婆"
+ },
+ {
+  "set": 8,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng chỉ dịch 叔叔 là 'chú': người Trung Quốc còn dùng 叔叔 để gọi đàn ông lớn tuổi quen biết, không nhất thiết là em trai của bố.",
+  "han": "叔叔"
+ },
+ {
+  "set": 8,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng chỉ dịch 阿姨 là 'cô': người Trung Quốc còn dùng 阿姨 để gọi phụ nữ lớn tuổi quen biết, kể cả người giúp việc trong nhà.",
+  "han": "阿姨"
+ },
+ {
+  "set": 8,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 邻居 (hàng xóm, người ở gần nhà) với 朋友 (bạn bè); hàng xóm mới là 新邻居, chưa chắc đã là 朋友.",
+  "han": "邻居"
+ },
+ {
+  "set": 8,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 家庭 (gia đình, tập thể) với 家人 (từng người trong nhà); 幸福的家庭 nói về cả nhà, còn 家人 nói về từng thành viên.",
+  "han": "家庭"
+ },
+ {
+  "set": 9,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng đọc 明 thành míng sai thanh: 明 là míng (thanh 2); đừng nhầm 明天 (ngày mai) với 后天 (ngày kia) — 明天 là ngày tiếp theo.",
+  "han": "明天"
+ },
+ {
+  "set": 9,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 昨天 (hôm qua) với 前天 (hôm kia); 昨天 là ngày ngay trước hôm nay, 前天 là ngày trước hôm qua.",
+  "han": "昨天"
+ },
+ {
+  "set": 9,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 前天 (hôm kia) với 昨天 (hôm qua); 前 nghĩa là trước, nên 前天 là ngày trước 昨天.",
+  "han": "前天"
+ },
+ {
+  "set": 9,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 后天 (ngày kia) với 明天 (ngày mai); 后 nghĩa là sau, nên 后天 là ngày sau 明天.",
+  "han": "后天"
+ },
+ {
+  "set": 9,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 中午 (buổi trưa, khoảng 11–13 giờ) với 午饭 (bữa trưa, bữa ăn); 中午休息 là nghỉ vào buổi trưa.",
+  "han": "中午"
+ },
+ {
+  "set": 9,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 晚上 (buổi tối) với 夜里 (nửa đêm, đêm khuya); 今天晚上 ăn cơm là tối nay, còn 夜里 là lúc nửa đêm.",
+  "han": "晚上"
+ },
+ {
+  "set": 9,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 现在 (bây giờ) với 目前 (hiện nay, dùng trong văn viết trang trọng); nói chuyện hằng ngày dùng 现在.",
+  "han": "现在"
+ },
+ {
+  "set": 9,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 以前 (trước đây) với 过去 (quá khứ, đã qua nói chung); 我以前住在河内 là trước đây tôi sống ở Hà Nội.",
+  "han": "以前"
+ },
+ {
+  "set": 9,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 以后 (sau này) với 然后 (sau đó, tiếp theo trong trình tự); 以后再说 là để sau hãy nói, 然后 là rồi sau đó làm gì.",
+  "han": "以后"
+ },
+ {
+  "set": 9,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng đọc 候 thành hòu nặng: 时候 đọc shíhou, 候 ở đây đọc nhẹ (không dấu); đừng viết nhầm 时候 thành 时间 — 时候 chỉ thời điểm, 时间 chỉ khoảng thời gian.",
+  "han": "时候"
+ },
+ {
+  "set": 9,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 今年 (năm nay) với 明年 (năm sau) và 去年 (năm ngoái); 今 là nay, 明 là sau, 去 là qua.",
+  "han": "今年"
+ },
+ {
+  "set": 9,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 去年 (năm ngoái) với 今年 (năm nay); 去 nghĩa là đã qua, nên 去年 là năm đã qua.",
+  "han": "去年"
+ },
+ {
+  "set": 9,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 明年 (năm sau) với 今年 (năm nay); 明 nghĩa là tiếp theo, nên 明年 là năm tiếp theo.",
+  "han": "明年"
+ },
+ {
+  "set": 9,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 每周 (mỗi tuần) với 每天 (mỗi ngày); 每 là mỗi, 周 là tuần, 天 là ngày — 每周见一次 là gặp nhau mỗi tuần một lần.",
+  "han": "每周"
+ },
+ {
+  "set": 9,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 每天 (mỗi ngày) với 每周 (mỗi tuần); 他每天早上跑步 là ngày nào cũng chạy buổi sáng.",
+  "han": "每天"
+ },
+ {
+  "set": 9,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 每年 (mỗi năm) với 每月 (mỗi tháng); 每年春节都回家 là Tết năm nào cũng về nhà.",
+  "han": "每年"
+ },
+ {
+  "set": 9,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 半天 (nửa ngày) với 半夜 (nửa đêm); 花了半天时间 là việc đó mất nửa ngày.",
+  "han": "半天"
+ },
+ {
+  "set": 9,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 小时 (giờ, đơn vị đo thời gian) với 点 (giờ, thời điểm trên đồng hồ); đi hai tiếng là 两个小时, còn 'hai giờ chiều' là 两点.",
+  "han": "小时"
+ },
+ {
+  "set": 10,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 吃饭 (ăn cơm, động từ ly hợp) với 米饭 (cơm, danh từ); 吃饭 có thể tách ra chèn từ khác vào giữa: 吃了饭, không viết thành 吃饭了 sai vị trí.",
+  "han": "吃饭"
+ },
+ {
+  "set": 10,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 喝水 (uống nước) với 喝茶 (uống trà); trời nóng thì 多喝水, còn mời khách thì 喝茶.",
+  "han": "喝水"
+ },
+ {
+  "set": 10,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 米饭 (cơm đã nấu chín) với 大米 (gạo, chưa nấu); một bát cơm ăn là 一碗米饭, còn gạo trong bao là 大米.",
+  "han": "米饭"
+ },
+ {
+  "set": 10,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 面包 (bánh mì) với 面条 (mì sợi); sáng đi 买面包 là mua bánh mì, còn ăn mì là 吃面条.",
+  "han": "面包"
+ },
+ {
+  "set": 10,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 水果 (trái cây nói chung) với 苹果 (quả táo, chỉ một loại trái cây); ăn trái cây mỗi ngày tốt cho sức khỏe.",
+  "han": "水果"
+ },
+ {
+  "set": 10,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng đọc 苹 thành píng sai thanh: 苹 là píng (thanh 2); đừng nhầm 苹果 (quả táo) với 水果 (trái cây nói chung).",
+  "han": "苹果"
+ },
+ {
+  "set": 10,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm lượng từ: chuối đếm bằng 根 (一根香蕉), không phải 个; 香蕉 là xiāngjiāo, đừng đọc 蕉 thành jiào.",
+  "han": "香蕉"
+ },
+ {
+  "set": 10,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 鸡蛋 (trứng gà) với 鸭蛋 (trứng vịt); sáng ăn 一个煮鸡蛋 là ăn một quả trứng gà luộc.",
+  "han": "鸡蛋"
+ },
+ {
+  "set": 10,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 牛奶 (sữa bò) với 奶 (sữa nói chung) và 酸奶 (sữa chua); sáng uống 一杯牛奶 là uống một cốc sữa bò.",
+  "han": "牛奶"
+ },
+ {
+  "set": 10,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng đọc 咖 thành kā sai thanh: 咖啡 đọc kāfēi, 咖 là kā (thanh 1); đừng nhầm 咖啡 (cà phê) với 茶 (trà).",
+  "han": "咖啡"
+ },
+ {
+  "set": 10,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 茶 (trà) với 咖啡 (cà phê); sáng uống 一杯茶很舒服 là uống một chén trà buổi sáng.",
+  "han": "茶"
+ },
+ {
+  "set": 10,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng chỉ nhớ một nghĩa: 菜 vừa là món ăn (做一个菜) vừa là rau (蔬菜); xem ngữ cảnh để biết nghĩa nào.",
+  "han": "菜"
+ },
+ {
+  "set": 10,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 肉 (thịt nói chung) với 菜 (rau, món ăn); 他不吃肉，只吃蔬菜 là anh ấy không ăn thịt, chỉ ăn rau.",
+  "han": "肉"
+ },
+ {
+  "set": 10,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 鱼 yú (cá) với 雨 yǔ (mưa) — cùng âm y nhưng khác thanh: 鱼 thanh 2, 雨 thanh 3; cá đếm bằng 条 (一条鱼).",
+  "han": "鱼"
+ },
+ {
+  "set": 10,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 盐 yán (muối) với 眼 yǎn (mắt) — gần âm nhưng khác thanh và khác chữ: 盐 thanh 2, 眼 thanh 3; nấu ăn thì 少放盐.",
+  "han": "盐"
+ },
+ {
+  "set": 10,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 饭馆 (quán ăn) với 饭店 (nhà hàng, khách sạn có ăn uống); quán nhỏ bên trường là 一家饭馆.",
+  "han": "饭馆"
+ },
+ {
+  "set": 10,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 服务员 (nhân viên phục vụ) với 老板 (chủ quán); cần gọi món thì 叫服务员, còn thanh toán thì找老板 cũng được nhưng thường gọi 服务员.",
+  "han": "服务员"
+ },
+ {
+  "set": 10,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 买单 (thanh toán sau bữa ăn) với 付款 (trả tiền nói chung); ăn xong thì nói 买单吧, mua hàng thì nói 付款吧.",
+  "han": "买单"
+ },
+ {
+  "set": 11,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 船 (thuyền, tàu thủy) với 车 (xe) và 飞机 (máy bay); đi ra đảo thì 坐船.",
+  "han": "船"
+ },
+ {
+  "set": 11,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 超市 (siêu thị) với 市场 (chợ) và 商场 (trung tâm thương mại); cuối tuần 去超市买东西 là đi siêu thị mua đồ.",
+  "han": "超市"
+ },
+ {
+  "set": 11,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 钱 (tiền nói chung) với 人民币 (đồng nhân dân tệ, tên đơn vị tiền Trung Quốc); ra ngoài phải 带钱.",
+  "han": "钱"
+ },
+ {
+  "set": 11,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 付款 (trả tiền) với 买单 (tính tiền sau bữa ăn); mua hàng xong thì 付款吧, ăn xong thì 买单吧.",
+  "han": "付款"
+ },
+ {
+  "set": 11,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 试穿 (mặc thử quần áo) với 试用 (dùng thử sản phẩm); quần áo thì 试穿, đồ điện tử thì 试用.",
+  "han": "试穿"
+ },
+ {
+  "set": 12,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 学习 (học tập, động từ) với 学校 (trường học, danh từ) và 学生 (học sinh); muốn giỏi tiếng Trung phải 努力学习汉语.",
+  "han": "学习"
+ },
+ {
+  "set": 12,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 教材 (giáo trình) với 课程 (khóa học); học bằng 新教材 là học theo giáo trình mới.",
+  "han": "教材"
+ },
+ {
+  "set": 12,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 工作 (công việc) với 作业 (bài tập về nhà); 找工作 là tìm việc làm, còn 做作业 là làm bài tập.",
+  "han": "工作"
+ },
+ {
+  "set": 12,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 公司 (công ty) với 工厂 (nhà máy); công ty này có hai trăm người, 工厂 thì sản xuất hàng hóa.",
+  "han": "公司"
+ },
+ {
+  "set": 12,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 老板 (sếp, ông chủ) với 经理 (quản lý, giám đốc); 老板 là người chủ, 经理 là người quản lý công việc.",
+  "han": "老板"
+ },
+ {
+  "set": 12,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 会议 (cuộc họp) với 会面 (gặp mặt); chiều ba giờ 开一个会议 là mở một cuộc họp.",
+  "han": "会议"
+ },
+ {
+  "set": 13,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 旅游 (du lịch tham quan) với 旅行 (chuyến đi nói chung); Bắc Kinh có nhiều 旅游景点 là nhiều điểm tham quan.",
+  "han": "旅游"
+ },
+ {
+  "set": 13,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 照片 (bức ảnh) với 相机 (máy ảnh); chụp ảnh ở Vạn Lý Trường Thành là 拍照片, còn đồ dùng để chụp là 相机.",
+  "han": "照片"
+ },
+ {
+  "set": 13,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 相机 (máy ảnh) với 照片 (bức ảnh); đi du lịch mang theo máy ảnh để chụp ảnh.",
+  "han": "相机"
+ },
+ {
+  "set": 13,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 机票 (vé máy bay) với 车票 (vé xe) và 船票 (vé tàu); bay thì 买机票.",
+  "han": "机票"
+ },
+ {
+  "set": 13,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 假期 (kỳ nghỉ) với 周末 (cuối tuần); kỳ nghỉ dài thì 假期旅行, còn cuối tuần ngắn thì 周末出去玩.",
+  "han": "假期"
+ },
+ {
+  "set": 13,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 出发 (khởi hành, bắt đầu đi) với 到达 (đến nơi); sáng mai 出发, chiều mới 到达.",
+  "han": "出发"
+ },
+ {
+  "set": 14,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 身体 (cơ thể) với 健康 (sức khỏe, tính từ); chúc 身体健康 là chúc cơ thể khỏe mạnh.",
+  "han": "身体"
+ },
+ {
+  "set": 14,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 吃药 (uống thuốc, động từ ly hợp) với 药 (thuốc, danh từ); nhớ 按时吃药 là uống thuốc đúng giờ.",
+  "han": "吃药"
+ },
+ {
+  "set": 14,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 看病 (đi khám bệnh) với 看医生 (gặp bác sĩ — cùng nghĩa, cách nói khác); không khỏe thì 去看病吧.",
+  "han": "看病"
+ },
+ {
+  "set": 14,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 大夫 (bác sĩ, cách gọi thân mật) với 医生 (bác sĩ, cách gọi chuẩn); 看大夫 là cách nói dân dã, 看医生 trang trọng hơn.",
+  "han": "大夫"
+ },
+ {
+  "set": 14,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 睡眠 (giấc ngủ, danh từ) với 睡觉 (ngủ, động từ); 睡眠不足会头疼 là thiếu ngủ sẽ đau đầu.",
+  "han": "睡眠"
+ },
+ {
+  "set": 14,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng đọc 累 thành lěi ở đây: nói mệt đọc lèi (thanh 4); đừng nhầm 累 (mệt) với 困 (buồn ngủ) — 累 là mệt vì làm việc, 困 là buồn ngủ.",
+  "han": "累"
+ },
+ {
+  "set": 14,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 康复 (hồi phục sau bệnh) với 健康 (khỏe mạnh nói chung); chúc người bệnh 早日康复 là chúc sớm khỏi bệnh.",
+  "han": "康复"
+ },
+ {
+  "set": 15,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 交流 (trao đổi, giao lưu) với 沟通 (giao tiếp, truyền đạt); trao đổi kinh nghiệm học tập là 交流学习经验.",
+  "han": "交流"
+ },
+ {
+  "set": 15,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 组织 (tổ chức, sắp xếp hoạt động) với 参加 (tham gia); hội sinh viên 组织活动, còn sinh viên thì 参加活动.",
+  "han": "组织"
+ },
+ {
+  "set": 15,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 传统 (truyền thống) với 习惯 (thói quen); Tết là 中国传统节日, còn dậy sớm là 好习惯.",
+  "han": "传统"
+ },
+ {
+  "set": 15,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 礼貌 (lễ phép) với 客气 (khách sáo); đứa trẻ 很有礼貌 là rất lễ phép, còn 客气 là khách sáo, giữ ý.",
+  "han": "礼貌"
+ },
+ {
+  "set": 16,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 会议室 (phòng họp) với 办公室 (văn phòng làm việc); họp thì vào 会议室, làm việc hằng ngày thì ở 办公室.",
+  "han": "会议室"
+ },
+ {
+  "set": 16,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 打印 (in từ máy tính) với 复印 (photocopy); in báo cáo rồi đưa cho giám đốc là in trước rồi mới nộp.",
+  "han": "打印"
+ },
+ {
+  "set": 16,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 文件 (tài liệu, văn kiện) với 文本 (văn bản, đoạn chữ); trước khi tan làm phải 整理好文件.",
+  "han": "文件"
+ },
+ {
+  "set": 16,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 总结 (tổng kết) với 计划 (kế hoạch); cuối tuần 写一份总结 là viết bản tổng kết tuần.",
+  "han": "总结"
+ },
+ {
+  "set": 16,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng đọc 量 thành liàng ở đây: 商量 đọc shāngliang, 量 đọc nhẹ (không dấu); đừng nhầm 商量 (bàn bạc) với 谈判 (đàm phán chính thức).",
+  "han": "商量"
+ },
+ {
+  "set": 16,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 负责 (phụ trách, chịu trách nhiệm) với 管理 (quản lý); Tiểu Vương 负责这个任务 là phụ trách nhiệm vụ này.",
+  "han": "负责"
+ },
+ {
+  "set": 16,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 截止日期 (hạn chót) với 开始日期 (ngày bắt đầu); nhớ 报告的截止日期 là nhớ hạn nộp báo cáo.",
+  "han": "截止日期"
+ },
+ {
+  "set": 16,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 汇报 (báo cáo trình bày với cấp trên) với 报告 (báo cáo, bản báo cáo); thứ Sáu 向经理汇报工作 là báo cáo công việc với giám đốc.",
+  "han": "汇报"
+ },
+ {
+  "set": 16,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 预算 (ngân sách dự kiến) với 费用 (chi phí thực tế); trước khi bắt đầu hoạt động phải lập ngân sách trước.",
+  "han": "预算"
+ },
+ {
+  "set": 16,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 部门 (phòng ban trong công ty) với 科室 (khoa phòng trong bệnh viện); phòng chúng tôi có mười người là 我们部门有十个人.",
+  "han": "部门"
+ },
+ {
+  "set": 16,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 经理 (quản lý, giám đốc) với 老板 (ông chủ); có vấn đề thì 请问经理, còn chủ công ty là 老板.",
+  "han": "经理"
+ },
+ {
+  "set": 16,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 秘书 (thư ký) với 经理 (quản lý); thư ký giúp giám đốc sắp xếp các cuộc họp.",
+  "han": "秘书"
+ },
+ {
+  "set": 16,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 协议 (thỏa thuận đã ký) với 合同 (hợp đồng); hai công ty 签了协议 là đã ký thỏa thuận.",
+  "han": "协议"
+ },
+ {
+  "set": 16,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 安排 (sắp xếp) với 计划 (kế hoạch); thư ký帮我安排时间见客户 là sắp xếp thời gian gặp khách.",
+  "han": "安排"
+ },
+ {
+  "set": 17,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 诊断 (chẩn đoán) với 治疗 (điều trị); bác sĩ先诊断 rồi mới 治疗.",
+  "han": "诊断"
+ },
+ {
+  "set": 17,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 手术 (phẫu thuật) với 治疗 (điều trị nói chung); mai anh ấy phải 做手术 là phải mổ.",
+  "han": "手术"
+ },
+ {
+  "set": 17,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 病房 (phòng bệnh, nơi bệnh nhân nằm) với 病人 (bệnh nhân, người bệnh); phòng bệnh yên tĩnh thì thích hợp nghỉ ngơi.",
+  "han": "病房"
+ },
+ {
+  "set": 17,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 伤口 (vết thương) với 伤心 (đau lòng, buồn); vết thương đau thì phải cẩn thận, còn 伤心 là buồn trong lòng.",
+  "han": "伤口"
+ },
+ {
+  "set": 17,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 发炎 (bị viêm) với 发烧 (bị sốt); vết thương 发炎 rồi thì phải đi khám bác sĩ.",
+  "han": "发炎"
+ },
+ {
+  "set": 17,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 护理 (chăm sóc bệnh nhân, công việc y tá) với 照顾 (chăm sóc nói chung); y tá chăm sóc bệnh nhân một cách tận tâm.",
+  "han": "护理"
+ },
+ {
+  "set": 17,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 复查 (tái khám sau điều trị) với 检查 (kiểm tra lần đầu); bác sĩ hẹn 下周来复查.",
+  "han": "复查"
+ },
+ {
+  "set": 38,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 每 (mỗi) với 都 (đều); 每 phải đi với danh từ (每天), còn 都 đứng trước động từ (我们都喜欢).",
+  "han": "每"
+ },
+ {
+  "set": 38,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 两 (hai, trước lượng từ) với 二 (hai, số đếm); hai người là 两个人, không phải 二个人; số 2 đứng một mình thì dùng 二.",
+  "han": "两"
+ },
+ {
+  "set": 38,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 有 (có) với 是 (là); hỏi có thời gian không thì 你有时间吗, còn hỏi là ai thì 他是谁.",
+  "han": "有"
+ },
+ {
+  "set": 38,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 口 (lượng từ đếm người trong nhà) với 个 (lượng từ chung); nhà tôi có ba người là 我家有三口人.",
+  "han": "口"
+ },
+ {
+  "set": 38,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 和 (và) với 跟 (cùng với); 我和你一起去 là tôi và bạn cùng đi.",
+  "han": "和"
+ },
+ {
+  "set": 38,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 医生 (bác sĩ) với 护士 (điều dưỡng); ốm thì要去看医生, còn y tá là người chăm sóc.",
+  "han": "医生"
+ },
+ {
+  "set": 38,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 幸福 (hạnh phúc) với 快乐 (vui vẻ); 我们一家很幸福 là cả nhà rất hạnh phúc.",
+  "han": "幸福"
+ },
+ {
+  "set": 38,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 床 (giường) với 房间 (phòng); mười giờ tối 上床睡觉 là lên giường đi ngủ.",
+  "han": "床"
+ },
+ {
+  "set": 38,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 以后 (sau này) với 然后 (sau đó, tiếp theo); 吃饭以后我做作业 là ăn cơm xong tôi làm bài tập.",
+  "han": "以后"
+ },
+ {
+  "set": 38,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 刷牙 (đánh răng) với 洗脸 (rửa mặt); sáng dậy先刷牙 là đánh răng trước.",
+  "han": "刷牙"
+ },
+ {
+  "set": 38,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 洗脸 (rửa mặt) với 刷牙 (đánh răng); mỗi sáng 洗脸刷牙 là rửa mặt rồi đánh răng.",
+  "han": "洗脸"
+ },
+ {
+  "set": 38,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 然后 (sau đó, trong trình tự) với 以后 (sau này); 先吃饭，然后看电视 là ăn trước rồi mới xem ti vi.",
+  "han": "然后"
+ },
+ {
+  "set": 38,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 做作业 (làm bài tập) với 做工作 (làm việc); làm bài tập phải认真.",
+  "han": "做作业"
+ },
+ {
+  "set": 38,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 看电视 (xem ti vi) với 看电影 (xem phim); tối bố看电视新闻 là xem tin tức.",
+  "han": "看电视"
+ },
+ {
+  "set": 39,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 市场 (chợ, thị trường) với 超市 (siêu thị); thứ Bảy去市场 là đi chợ, còn 去超市 là đi siêu thị.",
+  "han": "市场"
+ },
+ {
+  "set": 39,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 买 mǎi (mua) với 卖 mài (bán) — chỉ khác thanh điệu: 买 thanh 3, 卖 thanh 4; mẹ đi chợ 买东西 là mua đồ.",
+  "han": "买"
+ },
+ {
+  "set": 39,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 块 (đồng, lượng từ tiền) với 元 (đồng, đơn vị chính thức); một chai nước 两块钱 là hai đồng, nói khẩu ngữ dùng 块.",
+  "han": "块"
+ },
+ {
+  "set": 39,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 斤 (cân, 0,5 kg) với 公斤 (ki-lô-gam, 1 kg); mua 一斤苹果 là mua nửa ki-lô táo.",
+  "han": "斤"
+ },
+ {
+  "set": 39,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 卖 mài (bán) với 买 mǎi (mua) — chỉ khác thanh điệu: 卖 thanh 4, 买 thanh 3; anh ấy ở chợ 卖菜 là bán rau.",
+  "han": "卖"
+ },
+ {
+  "set": 39,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 瓶 (chai, lọ) với 杯 (cốc, ly); một chai nước là 一瓶水, một cốc cà phê là 一杯咖啡.",
+  "han": "瓶"
+ },
+ {
+  "set": 39,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 多少钱 (hỏi giá) với 多少 (hỏi số lượng nói chung); hỏi táo bao nhiêu một cân thì 苹果多少钱一斤.",
+  "han": "多少钱"
+ },
+ {
+  "set": 39,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 哪 (nào, đâu) với 那 (kia, đó); trường ở đâu thì 学校在哪儿, còn 'kia' là 那.",
+  "han": "哪"
+ },
+ {
+  "set": 39,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 往 (hướng về phía) với 向 (hướng về, về phía); 往前走，第二个路口左转 là đi thẳng, đến ngã tư thứ hai thì rẽ trái.",
+  "han": "往"
+ },
+ {
+  "set": 39,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 第 (thứ, số thứ tự) với 二 (số hai); ngã tư thứ hai là 第二个路口, còn số hai đứng một mình là 二.",
+  "han": "第"
+ },
+ {
+  "set": 39,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng đọc 转 thành zhuàn ở đây: 左转 đọc zhuǎn (thanh 3); 转 còn đọc zhuàn trong 转动 (quay, xoay tròn), đừng lẫn.",
+  "han": "转"
+ },
+ {
+  "set": 39,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 不客气 (không có gì — đáp lại lời cảm ơn) với 客气 (khách sáo); cảm ơn thì đáp 不客气.",
+  "han": "客气"
+ },
+ {
+  "set": 39,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng viết nhầm 越南 thành 月南: 越 đọc Yuè (thanh 4); tôi sống ở 越南河内 là ở Hà Nội, Việt Nam.",
+  "han": "越南"
+ },
+ {
+  "set": 39,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 河内 (Hà Nội) với 河南 (Hà Nam, một tỉnh Trung Quốc); 河内是越南的首都 là Hà Nội là thủ đô Việt Nam.",
+  "han": "河内"
+ },
+ {
+  "set": 40,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 历史 (lịch sử) với 故事 (câu chuyện nói chung); câu chuyện lịch sử này rất thú vị.",
+  "han": "历史"
+ },
+ {
+  "set": 40,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 经济 (kinh tế) với 政治 (chính trị); 经济发展很快 là kinh tế phát triển rất nhanh.",
+  "han": "经济"
+ },
+ {
+  "set": 40,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 政治 (chính trị) với 经济 (kinh tế); anh ấy không thích xem 政治新闻.",
+  "han": "政治"
+ },
+ {
+  "set": 40,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 发展 (phát triển) với 发现 (phát hiện); thành phố này发展很快 là phát triển rất nhanh.",
+  "han": "发展"
+ },
+ {
+  "set": 40,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 影响 (ảnh hưởng) với 作用 (tác dụng); việc này影响很大 là ảnh hưởng rất lớn.",
+  "han": "影响"
+ },
+ {
+  "set": 40,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 解决 (giải quyết) với 决定 (quyết định); cùng nhau解决问题 là cùng giải quyết vấn đề.",
+  "han": "解决"
+ },
+ {
+  "set": 40,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 发现 (phát hiện) với 发展 (phát triển); anh ấy 发现了一个问题 là phát hiện một vấn đề.",
+  "han": "发现"
+ },
+ {
+  "set": 40,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 提高 (nâng cao) với 降低 (hạ thấp, giảm); học tập可以提高水平, còn cửa hàng 降低价格 là giảm giá.",
+  "han": "提高"
+ },
+ {
+  "set": 40,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 降低 (giảm xuống) với 提高 (nâng cao); cửa hàng降低了价格 là đã giảm giá.",
+  "han": "降低"
+ },
+ {
+  "set": 40,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 准备 (chuẩn bị) với 预习 (chuẩn bị bài trước); 我在准备考试 là tôi đang chuẩn bị cho kỳ thi.",
+  "han": "准备"
+ },
+ {
+  "set": 40,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 完成 (hoàn thành) với 完 (xong, hết); 他完成了任务 là anh ấy đã hoàn thành nhiệm vụ.",
+  "han": "完成"
+ },
+ {
+  "set": 40,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 其实 (thật ra) với 事实上 (trên thực tế, trang trọng hơn); 其实这个问题很简单 là thật ra vấn đề này rất đơn giản.",
+  "han": "其实"
+ },
+ {
+  "set": 40,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 重要 (quan trọng) với 主要 (chủ yếu); 健康很重要 là sức khỏe rất quan trọng.",
+  "han": "重要"
+ },
+ {
+  "set": 41,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 原因 (nguyên nhân) với 结果 (kết quả); tìm 原因 là tìm vì sao xảy ra, còn 结果 là điều đã xảy ra.",
+  "han": "原因"
+ },
+ {
+  "set": 41,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 情况 (tình hình) với 事情 (sự việc); làm gì cũng phải先了解情况 rồi mới quyết định.",
+  "han": "情况"
+ },
+ {
+  "set": 41,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 计划 (kế hoạch) với 目标 (mục tiêu); 计划 là các bước làm, 目标 là điều muốn đạt được.",
+  "han": "计划"
+ },
+ {
+  "set": 41,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 目标 (mục tiêu) với 计划 (kế hoạch); cố gắng mới 实现目标, còn 计划 là cách làm để tới mục tiêu.",
+  "han": "目标"
+ },
+ {
+  "set": 42,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 方便 (thuận tiện) với 容易 (dễ dàng); ở đây mua đồ很方便 là mua đồ rất tiện.",
+  "han": "方便"
+ },
+ {
+  "set": 42,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 免费 (miễn phí) với 便宜 (rẻ); bảo tàng可以免费参观 là tham quan không mất tiền.",
+  "han": "免费"
+ },
+ {
+  "set": 42,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 负责 (phụ trách, chịu trách nhiệm) với 管理 (quản lý); 他负责这项工作 là anh ấy phụ trách công việc này.",
+  "han": "负责"
+ },
+ {
+  "set": 42,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 行为 (hành vi) với 表现 (biểu hiện); ở nơi công cộng phải chú ý hành vi của mình.",
+  "han": "行为"
+ },
+ {
+  "set": 42,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 表现 (biểu hiện, thể hiện) với 行为 (hành vi); trong kỳ thi表现很好 là thể hiện rất tốt.",
+  "han": "表现"
+ },
+ {
+  "set": 42,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 感情 (tình cảm) với 感觉 (cảm giác); họ 感情很好 là tình cảm rất tốt.",
+  "han": "感情"
+ },
+ {
+  "set": 42,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 友谊 (tình bạn) với 朋友 (bạn bè, người bạn); chúng ta phải trân trọng tình bạn.",
+  "han": "友谊"
+ },
+ {
+  "set": 42,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 竞争 (cạnh tranh) với 比赛 (thi đấu, cuộc thi); ngành này竞争激烈 là cạnh tranh rất gay gắt.",
+  "han": "竞争"
+ },
+ {
+  "set": 42,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 胜利 (thắng lợi) với 成功 (thành công); đội chúng ta取得了胜利 là đã giành chiến thắng.",
+  "han": "胜利"
+ },
+ {
+  "set": 42,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 营养 (dinh dưỡng) với 健康 (sức khỏe); món ăn này营养丰富 là giàu dinh dưỡng.",
+  "han": "营养"
+ },
+ {
+  "set": 43,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 支持 (ủng hộ) với 反对 (phản đối); 我支持朋友的决定 là tôi ủng hộ quyết định của bạn.",
+  "han": "支持"
+ },
+ {
+  "set": 43,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 理解 (hiểu, thông cảm) với 了解 (biết rõ, tìm hiểu); bạn bè要互相理解 là phải hiểu và thông cảm cho nhau.",
+  "han": "理解"
+ },
+ {
+  "set": 43,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 表达 (bày tỏ) với 表示 (biểu thị, bày tỏ trang trọng); 请大胆表达意见 là hãy mạnh dạn bày tỏ ý kiến.",
+  "han": "表达"
+ },
+ {
+  "set": 43,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 沟通 (giao tiếp để hiểu nhau) với 交流 (trao đổi, giao lưu); chúng ta cần tăng cường giao tiếp với nhau.",
+  "han": "沟通"
+ },
+ {
+  "set": 43,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 反映 (phản ánh, báo cáo lên) với 反应 (phản ứng); anh ấy向领导反映情况 là báo cáo tình hình lên lãnh đạo.",
+  "han": "反映"
+ },
+ {
+  "set": 43,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 适应 (thích nghi) với 习惯 (thói quen); anh ấy很快适应了新环境 là nhanh chóng thích nghi với môi trường mới.",
+  "han": "适应"
+ },
+ {
+  "set": 43,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 答应 (nhận lời, hứa làm) với 同意 (đồng ý); 我答应他明天去 là tôi đã nhận lời ngày mai đi.",
+  "han": "答应"
+ },
+ {
+  "set": 43,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 希望 (hy vọng) với 想 (muốn, nghĩ); 我希望你成功 là tôi mong bạn thành công.",
+  "han": "希望"
+ },
+ {
+  "set": 43,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 担心 (lo lắng) với 焦虑 (lo âu, căng thẳng); 不用担心，一切都会好的 là đừng lo, mọi việc sẽ ổn.",
+  "han": "担心"
+ },
+ {
+  "set": 43,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 满意 (hài lòng) với 满足 (thỏa mãn, đủ); 我对这个结果非常满意 là tôi rất hài lòng với kết quả này.",
+  "han": "满意"
+ },
+ {
+  "set": 44,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 资源 (tài nguyên) với 资料 (tài liệu, tư liệu); phải保护自然资源 là bảo vệ tài nguyên thiên nhiên.",
+  "han": "资源"
+ },
+ {
+  "set": 44,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 气候 (khí hậu, lâu dài) với 天气 (thời tiết, hằng ngày); 气候变化很大 là khí hậu thay đổi nhiều.",
+  "han": "气候"
+ },
+ {
+  "set": 44,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 季节 (mùa) với 季节性 (theo mùa, tính từ); Trung Quốc một năm có bốn mùa.",
+  "han": "季节"
+ },
+ {
+  "set": 44,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 温度 (nhiệt độ) với 天气 (thời tiết); hôm nay温度很高，要多喝水 là nhiệt độ cao, phải uống nhiều nước.",
+  "han": "温度"
+ },
+ {
+  "set": 44,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 动物 (động vật) với 植物 (thực vật); chúng ta phải bảo vệ động vật.",
+  "han": "动物"
+ },
+ {
+  "set": 44,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 地区 (khu vực) với 地方 (nơi, chỗ); 这个地区很安静 là khu vực này rất yên tĩnh.",
+  "han": "地区"
+ },
+ {
+  "set": 44,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 距离 (khoảng cách) với 远 (xa, tính từ); trường cách nhà距离很远.",
+  "han": "距离"
+ },
+ {
+  "set": 44,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 中心 (trung tâm) với 中间 (ở giữa); 市中心很热闹 là trung tâm thành phố rất nhộn nhịp.",
+  "han": "中心"
+ },
+ {
+  "set": 44,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 周围 (xung quanh) với 附近 (gần đây, lân cận); 周围环境很好 là môi trường xung quanh rất tốt.",
+  "han": "周围"
+ },
+ {
+  "set": 45,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 分析 (phân tích) với 讨论 (thảo luận); phải认真分析问题 là phân tích vấn đề một cách nghiêm túc.",
+  "han": "分析"
+ },
+ {
+  "set": 45,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 判断 (phán đoán) với 决定 (quyết định); anh ấy很快做出了判断 là nhanh chóng đưa ra phán đoán.",
+  "han": "判断"
+ },
+ {
+  "set": 45,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 解释 (giải thích) với 说明 (nói rõ, thuyết minh); 请把原因解释清楚 là hãy giải thích rõ nguyên nhân.",
+  "han": "解释"
+ },
+ {
+  "set": 45,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 说明 (nói rõ, thuyết minh) với 解释 (giải thích); anh ấy向大家说明情况 là nói rõ tình hình với mọi người.",
+  "han": "说明"
+ },
+ {
+  "set": 45,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 强调 (nhấn mạnh) với 说明 (nói rõ); thầy强调安全最重要 là nhấn mạnh an toàn là quan trọng nhất.",
+  "han": "强调"
+ },
+ {
+  "set": 45,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 指出 (chỉ ra) với 发现 (phát hiện); 他指出了问题 là anh ấy đã chỉ ra vấn đề.",
+  "han": "指出"
+ },
+ {
+  "set": 45,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 认为 (cho rằng) với 觉得 (cảm thấy, thấy rằng); 我认为这个方法很好 là tôi cho rằng phương pháp này rất tốt.",
+  "han": "认为"
+ },
+ {
+  "set": 45,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 实际上 (trên thực tế) với 其实 (thật ra); 实际上这个问题很简单 là trên thực tế vấn đề này rất đơn giản.",
+  "han": "实际上"
+ },
+ {
+  "set": 45,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 根本 (căn bản, hoàn toàn không) với 完全 (hoàn toàn, khẳng định); 他根本不懂这个问题 là anh ấy hoàn toàn không hiểu vấn đề này.",
+  "han": "根本"
+ },
+ {
+  "set": 45,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 完全 (hoàn toàn) với 根本 (căn bản, thường dùng với phủ định); đáp án của bạn完全正确 là hoàn toàn đúng.",
+  "han": "完全"
+ },
+ {
+  "set": 45,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 尤其 (đặc biệt là) với 特别 (đặc biệt, rất); 健康尤其重要 là sức khỏe đặc biệt quan trọng.",
+  "han": "尤其"
+ },
+ {
+  "set": 45,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 甚至 (thậm chí) với 尤其 (đặc biệt là); bận đến mức甚至忘了吃饭 là thậm chí quên ăn cơm.",
+  "han": "甚至"
+ },
+ {
+  "set": 45,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 尽管 (mặc dù) với 但是 (nhưng); 尽管很累，他还是坚持学习 là dù mệt anh ấy vẫn kiên trì học.",
+  "han": "尽管"
+ },
+ {
+  "set": 45,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 否则 (nếu không thì) với 如果 (nếu); 快走，否则会迟到 là đi nhanh lên, nếu không sẽ muộn.",
+  "han": "否则"
+ },
+ {
+  "set": 45,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 假如 (nếu như, giả sử) với 如果 (nếu); 假如有时间，我就去看你 là nếu có thời gian tôi sẽ đến thăm bạn.",
+  "han": "假如"
+ },
+ {
+  "set": 45,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 因此 (do đó) với 所以 (vì vậy, cho nên); anh ấy không chuẩn bị nên đã thất bại.",
+  "han": "因此"
+ },
+ {
+  "set": 46,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 消费 (tiêu dùng) với 花钱 (tiêu tiền, khẩu ngữ); 消费水平提高了 là mức tiêu dùng tăng lên.",
+  "han": "消费"
+ },
+ {
+  "set": 46,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 生产 (sản xuất) với 制造 (chế tạo); nhà máy sản xuất rất nhiều sản phẩm.",
+  "han": "生产"
+ },
+ {
+  "set": 46,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 销售 (bán hàng, tiêu thụ) với 卖 (bán, động từ thường); sản phẩm này销售很好 là bán rất chạy.",
+  "han": "销售"
+ },
+ {
+  "set": 46,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 利润 (lợi nhuận) với 收入 (thu nhập); công ty获得了利润 là thu được lợi nhuận.",
+  "han": "利润"
+ },
+ {
+  "set": 46,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 投资 (đầu tư) với 花钱 (tiêu tiền); 他投资了一个项目 là anh ấy đầu tư một dự án.",
+  "han": "投资"
+ },
+ {
+  "set": 46,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 广告 (quảng cáo) với 宣传 (tuyên truyền); công ty在电视上做广告 là quảng cáo trên ti vi.",
+  "han": "广告"
+ },
+ {
+  "set": 46,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 风险 (rủi ro) với 危险 (nguy hiểm); đầu tư有风险 là đầu tư có rủi ro.",
+  "han": "风险"
+ },
+ {
+  "set": 46,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 效益 (hiệu quả kinh tế) với 效果 (hiệu quả nói chung); công ty phải nâng cao hiệu quả kinh tế.",
+  "han": "效益"
+ },
+ {
+  "set": 46,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 管理 (quản lý) với 负责 (phụ trách); 他管理一家公司 là anh ấy quản lý một công ty.",
+  "han": "管理"
+ },
+ {
+  "set": 46,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 经营 (kinh doanh, điều hành) với 管理 (quản lý); 他经营一家商店 là anh ấy kinh doanh một cửa hàng.",
+  "han": "经营"
+ },
+ {
+  "set": 46,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 增长 (tăng trưởng) với 增加 (tăng thêm); 经济增长很快 là kinh tế tăng trưởng rất nhanh.",
+  "han": "增长"
+ },
+ {
+  "set": 46,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 收入 (thu nhập) với 利润 (lợi nhuận); 他想增加收入 là anh ấy muốn tăng thu nhập.",
+  "han": "收入"
+ },
+ {
+  "set": 47,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 科学 (khoa học) với 技术 (kỹ thuật, công nghệ); anh ấy làm nghiên cứu khoa học.",
+  "han": "科学"
+ },
+ {
+  "set": 47,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 技术 (kỹ thuật, công nghệ) với 科学 (khoa học); 新技术发展很快 là công nghệ mới phát triển rất nhanh.",
+  "han": "技术"
+ },
+ {
+  "set": 47,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 研究 (nghiên cứu) với 学习 (học tập); 他在研究这个问题 là anh ấy đang nghiên cứu vấn đề này.",
+  "han": "研究"
+ },
+ {
+  "set": 47,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 实验 (thí nghiệm) với 试验 (thử nghiệm); học sinh làm thí nghiệm trong phòng thí nghiệm.",
+  "han": "实验"
+ },
+ {
+  "set": 47,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 数据 (số liệu, dữ liệu) với 数字 (con số); chúng ta phải phân tích số liệu.",
+  "han": "数据"
+ },
+ {
+  "set": 47,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 系统 (hệ thống) với 体系 (hệ thống, thể chế); công ty dùng một新系统.",
+  "han": "系统"
+ },
+ {
+  "set": 47,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 设备 (thiết bị) với 机器 (máy móc); nhà máy mua新设备.",
+  "han": "设备"
+ },
+ {
+  "set": 47,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 操作 (thao tác máy) với 工作 (làm việc nói chung); máy này操作简单.",
+  "han": "操作"
+ },
+ {
+  "set": 47,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 控制 (kiểm soát) với 管理 (quản lý); công ty要控制成本 là kiểm soát chi phí.",
+  "han": "控制"
+ },
+ {
+  "set": 47,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 发明 (phát minh) với 发现 (phát hiện); 他发明了一种新产品 là phát minh một sản phẩm mới.",
+  "han": "发明"
+ },
+ {
+  "set": 47,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 创新 (đổi mới sáng tạo) với 发明 (phát minh); công ty phải không ngừng đổi mới.",
+  "han": "创新"
+ },
+ {
+  "set": 47,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 设计 (thiết kế) với 计划 (kế hoạch); 他负责设计产品 là phụ trách thiết kế sản phẩm.",
+  "han": "设计"
+ },
+ {
+  "set": 47,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 功能 (chức năng) với 作用 (tác dụng); điện thoại này功能很多.",
+  "han": "功能"
+ },
+ {
+  "set": 47,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 效果 (hiệu quả) với 效率 (hiệu suất); thuốc này效果很好 là hiệu quả rất tốt.",
+  "han": "效果"
+ },
+ {
+  "set": 47,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 规律 (quy luật) với 规则 (quy tắc, quy định); chúng ta phải tìm ra quy luật.",
+  "han": "规律"
+ },
+ {
+  "set": 47,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 现象 (hiện tượng) với 情况 (tình hình); đây là một hiện tượng tự nhiên.",
+  "han": "现象"
+ },
+ {
+  "set": 47,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 理论 (lý thuyết) với 实践 (thực tiễn); anh ấy理论知识很丰富 là kiến thức lý thuyết rất phong phú.",
+  "han": "理论"
+ },
+ {
+  "set": 47,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 网络 (mạng internet) với 网 (lưới, mạng nói chung); anh ấy ngày nào cũng dùng mạng để học.",
+  "han": "网络"
+ },
+ {
+  "set": 47,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 软件 (phần mềm) với 硬件 (phần cứng); công ty đã phát triển một phần mềm mới.",
+  "han": "软件"
+ },
+ {
+  "set": 47,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 程序 (chương trình máy tính) với 过程 (quá trình); anh ấy đang viết chương trình.",
+  "han": "程序"
+ },
+ {
+  "set": 48,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 习俗 (phong tục, tập quán) với 习惯 (thói quen); bạn phải tìm hiểu phong tục địa phương.",
+  "han": "习俗"
+ },
+ {
+  "set": 48,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 艺术 (nghệ thuật) với 文学 (văn học); đây là một tác phẩm nghệ thuật.",
+  "han": "艺术"
+ },
+ {
+  "set": 48,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 文学 (văn học) với 艺术 (nghệ thuật); anh ấy thích đọc tác phẩm văn học.",
+  "han": "文学"
+ },
+ {
+  "set": 48,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 哲学 (triết học) với 思想 (tư tưởng nói chung); 哲学思想很有意思 là tư tưởng triết học rất thú vị.",
+  "han": "哲学"
+ },
+ {
+  "set": 48,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 课程 (khóa học, môn học) với 教材 (giáo trình); 我选修了一门课程 là tôi chọn một môn học tự chọn.",
+  "han": "课程"
+ },
+ {
+  "set": 48,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 教材 (giáo trình) với 课程 (khóa học); trường用了新教材 là dùng giáo trình mới.",
+  "han": "教材"
+ },
+ {
+  "set": 48,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 学位 (học vị) với 学历 (trình độ học vấn); 他获得了学位 là anh ấy đã nhận học vị.",
+  "han": "学位"
+ },
+ {
+  "set": 48,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 教授 (giáo sư) với 老师 (thầy cô nói chung); 我去请教教授 là tôi đi hỏi giáo sư.",
+  "han": "教授"
+ },
+ {
+  "set": 48,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 校园 (khuôn viên trường) với 学校 (trường học, cơ sở); 校园生活很丰富 là đời sống trong trường rất phong phú.",
+  "han": "校园"
+ },
+ {
+  "set": 48,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 讲座 (buổi giảng chuyên đề) với 课 (tiết học thường); 我去听讲座 là tôi đi nghe buổi giảng.",
+  "han": "讲座"
+ },
+ {
+  "set": 48,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 论文 (luận văn) với 文章 (bài văn nói chung); 他在写论文 là anh ấy đang viết luận văn.",
+  "han": "论文"
+ },
+ {
+  "set": 48,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 观点 (quan điểm) với 意见 (ý kiến); 请提出你的观点 là hãy đưa ra quan điểm của bạn.",
+  "han": "观点"
+ },
+ {
+  "set": 48,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 思想 (tư tưởng) với 想法 (ý nghĩ, suy nghĩ); 他的思想很进步 là tư tưởng của anh ấy rất tiến bộ.",
+  "han": "思想"
+ },
+ {
+  "set": 49,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 焦虑 (lo âu, căng thẳng) với 担心 (lo lắng thông thường); trước kỳ thi anh ấy cảm thấy lo âu.",
+  "han": "焦虑"
+ },
+ {
+  "set": 49,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 情绪 (cảm xúc) với 感情 (tình cảm); 你要学会控制情绪 là bạn phải học cách kiểm soát cảm xúc.",
+  "han": "情绪"
+ },
+ {
+  "set": 49,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 性格 (tính cách) với 情绪 (cảm xúc); 他性格开朗 là tính cách anh ấy cởi mở.",
+  "han": "性格"
+ },
+ {
+  "set": 49,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 饮食 (ăn uống nói chung) với 食物 (thức ăn); khi ốm phải chú ý ăn uống.",
+  "han": "饮食"
+ },
+ {
+  "set": 49,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 疾病 (bệnh tật) với 病 (bệnh, nói chung); chúng ta phải phòng bệnh.",
+  "han": "疾病"
+ },
+ {
+  "set": 49,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 急救 (sơ cứu, cấp cứu) với 治疗 (điều trị); mọi người nên học kiến thức sơ cứu.",
+  "han": "急救"
+ },
+ {
+  "set": 49,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 健身 (tập thể hình) với 运动 (vận động, thể thao nói chung); anh ấy ngày nào cũng đến phòng tập thể hình.",
+  "han": "健身"
+ },
+ {
+  "set": 49,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 戒烟 (cai thuốc lá) với 不抽烟 (không hút thuốc); 他决定戒烟 là anh ấy quyết định cai thuốc.",
+  "han": "戒烟"
+ },
+ {
+  "set": 49,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 长寿 (sống lâu) với 寿命 (tuổi thọ); chúc ông健康长寿 là chúc ông khỏe mạnh sống lâu.",
+  "han": "长寿"
+ },
+ {
+  "set": 49,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 寿命 (tuổi thọ) với 长寿 (sống lâu); sống khỏe mạnh có thể kéo dài tuổi thọ.",
+  "han": "寿命"
+ },
+ {
+  "set": 50,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 夜班 (ca đêm) với 白班 (ca ngày); 他今天上夜班 là hôm nay anh ấy làm ca đêm.",
+  "han": "夜班"
+ },
+ {
+  "set": 50,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 休假 (nghỉ phép) với 假期 (kỳ nghỉ); 我休假一天 là tôi nghỉ phép một ngày.",
+  "han": "休假"
+ },
+ {
+  "set": 50,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 搭档 (cộng sự) với 同事 (đồng nghiệp nói chung); 他是我的好搭档 là anh ấy là cộng sự tốt của tôi.",
+  "han": "搭档"
+ },
+ {
+  "set": 50,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 主管 (quản đốc phòng ban) với 经理 (quản lý, giám đốc); 部门主管很忙 là quản đốc phòng ban rất bận.",
+  "han": "主管"
+ },
+ {
+  "set": 50,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 用户 (người dùng) với 客户 (khách hàng); 用户需求很重要 là nhu cầu người dùng rất quan trọng.",
+  "han": "用户"
+ },
+ {
+  "set": 50,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 协作 (phối hợp) với 合作 (hợp tác); 我们协作完成了任务 là chúng tôi phối hợp hoàn thành nhiệm vụ.",
+  "han": "协作"
+ },
+ {
+  "set": 50,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 课题 (đề tài nghiên cứu) với 题目 (đề bài, câu hỏi); 这是一个研究课题 là một đề tài nghiên cứu.",
+  "han": "课题"
+ },
+ {
+  "set": 50,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 契约 (khế ước, văn viết trang trọng) với 合同 (hợp đồng thông dụng); hai bên签订了契约 là đã ký khế ước.",
+  "han": "契约"
+ },
+ {
+  "set": 50,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 阅历 (từng trải, kinh nghiệm sống) với 经验 (kinh nghiệm làm việc); 他阅历丰富 là anh ấy rất từng trải.",
+  "han": "阅历"
+ },
+ {
+  "set": 50,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 才干 (tài năng) với 才能 (tài năng, khả năng); 她很有才干 là cô ấy rất có tài năng.",
+  "han": "才干"
+ },
+ {
+  "set": 50,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 勤奋 (chăm chỉ) với 努力 (cố gắng); 他勤奋学习汉语 là anh ấy chăm chỉ học tiếng Trung.",
+  "han": "勤奋"
+ },
+ {
+  "set": 50,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 成就 (thành tựu) với 成功 (thành công); 他取得了很大的成就 là anh ấy đạt thành tựu lớn.",
+  "han": "成就"
+ },
+ {
+  "set": 50,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 挫折 (trắc trở) với 失败 (thất bại); 遇到挫折不要放弃 là gặp trắc trở đừng bỏ cuộc.",
+  "han": "挫折"
+ },
+ {
+  "set": 50,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 制度 (chế độ, quy chế) với 政策 (chính sách); 工作制度很合理 là chế độ làm việc rất hợp lý.",
+  "han": "制度"
+ },
+ {
+  "set": 50,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 奖惩 (thưởng phạt) với 奖励 (khen thưởng); công ty có奖惩制度.",
+  "han": "奖惩"
+ },
+ {
+  "set": 50,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 宗旨 (tôn chỉ) với 目标 (mục tiêu); 服务宗旨是第一位的 là tôn chỉ phục vụ là hàng đầu.",
+  "han": "宗旨"
+ },
+ {
+  "set": 50,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 观念 (quan niệm) với 观点 (quan điểm); 我们要改变观念 là chúng ta phải thay đổi quan niệm.",
+  "han": "观念"
+ },
+ {
+  "set": 51,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 启蒙 (khai sáng, vỡ lòng) với 教育 (giáo dục nói chung); 启蒙教育很重要 là giáo dục vỡ lòng rất quan trọng.",
+  "han": "启蒙"
+ },
+ {
+  "set": 51,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 科目 (môn thi) với 课程 (khóa học, môn học); 考试科目有三门 là có ba môn thi.",
+  "han": "科目"
+ },
+ {
+  "set": 51,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 分数 (điểm số) với 成绩 (thành tích, điểm số); 他的考试分数很高 là điểm thi của anh ấy rất cao.",
+  "han": "分数"
+ },
+ {
+  "set": 51,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 结业 (hoàn thành khóa học, lấy chứng chỉ) với 毕业 (tốt nghiệp, lấy bằng); 他拿到了结业证书 là đã nhận chứng chỉ hoàn thành khóa học.",
+  "han": "结业"
+ },
+ {
+  "set": 51,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 文凭 (bằng cấp) với 学位 (học vị); 他拿到了文凭 là anh ấy đã nhận bằng cấp.",
+  "han": "文凭"
+ },
+ {
+  "set": 51,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 文明 (văn minh) với 文化 (văn hóa); 我们要文明礼貌 là phải văn minh lịch sự.",
+  "han": "文明"
+ },
+ {
+  "set": 51,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 惯例 (thông lệ) với 习惯 (thói quen); 按照惯例办事 là làm việc theo thông lệ.",
+  "han": "惯例"
+ },
+ {
+  "set": 51,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 写作 (viết lách) với 写字 (viết chữ); 写作能力需要练习 là năng lực viết cần luyện tập.",
+  "han": "写作"
+ },
+ {
+  "set": 51,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 商讨 (bàn bạc) với 商量 (bàn bạc, thương lượng); 我们商讨了一个问题 là chúng tôi đã bàn bạc một vấn đề.",
+  "han": "商讨"
+ },
+ {
+  "set": 51,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 专著 (chuyên khảo) với 书 (sách nói chung); 他出版了一本专著 là đã xuất bản một cuốn chuyên khảo.",
+  "han": "专著"
+ },
+ {
+  "set": 51,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 讲堂 (giảng đường) với 教室 (phòng học); 讲堂里坐满了人 là giảng đường ngồi đầy người.",
+  "han": "讲堂"
+ },
+ {
+  "set": 51,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 课本 (sách giáo khoa) với 教材 (giáo trình); 这是新课本 là đây là sách giáo khoa mới.",
+  "han": "课本"
+ },
+ {
+  "set": 51,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 学历 (trình độ học vấn) với 学位 (học vị); 他有高学历 là anh ấy có trình độ học vấn cao.",
+  "han": "学历"
+ },
+ {
+  "set": 51,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 校舍 (tòa nhà trường) với 学校 (trường học); trường đã xây tòa nhà mới.",
+  "han": "校舍"
+ },
+ {
+  "set": 51,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 研讨会 (hội thảo) với 会议 (cuộc họp nói chung); 我参加了研讨会 là tôi đã tham gia hội thảo.",
+  "han": "研讨会"
+ },
+ {
+  "set": 52,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 行情 (giá thị trường) với 价格 (giá cả của một món hàng); 市场行情很好 là thị trường rất tốt.",
+  "han": "行情"
+ },
+ {
+  "set": 52,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 诉求 (yêu cầu, nguyện vọng) với 要求 (yêu cầu nói chung); 群众诉求要重视 là phải coi trọng yêu cầu của quần chúng.",
+  "han": "诉求"
+ },
+ {
+  "set": 52,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 上升 (tăng lên) với 提高 (nâng cao); 价格不断上升 là giá không ngừng tăng.",
+  "han": "上升"
+ },
+ {
+  "set": 52,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 价格 (giá cả) với 价值 (giá trị); 价格上涨了 là giá đã tăng lên.",
+  "han": "价格"
+ },
+ {
+  "set": 52,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 亏损 (thua lỗ) với 利润 (lợi nhuận) — hai nghĩa đối nhau; công ty đã xuất hiện thua lỗ.",
+  "han": "亏损"
+ },
+ {
+  "set": 52,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 民间 (dân gian) với 人民 (nhân dân); 民间艺术很丰富 là nghệ thuật dân gian rất phong phú.",
+  "han": "民间"
+ },
+ {
+  "set": 52,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 公共 (công cộng) với 公开 (công khai); 公共服务很重要 là dịch vụ công cộng rất quan trọng.",
+  "han": "公共"
+ },
+ {
+  "set": 52,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 附近 (gần đó) với 周围 (xung quanh); 附近环境很好 là môi trường gần đó rất tốt.",
+  "han": "附近"
+ },
+ {
+  "set": 52,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 维护 (duy trì, bảo vệ) với 保护 (bảo vệ); chúng ta phải duy trì trật tự.",
+  "han": "维护"
+ },
+ {
+  "set": 53,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 气温 (nhiệt độ không khí) với 温度 (nhiệt độ nói chung); 气温下降了 là nhiệt độ không khí đã giảm.",
+  "han": "气温"
+ },
+ {
+  "set": 53,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 水源 (nguồn nước) với 水 (nước nói chung); 保护水源很重要 là bảo vệ nguồn nước rất quan trọng.",
+  "han": "水源"
+ },
+ {
+  "set": 53,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 再生 (tái sinh) với 重生 (sống lại, tái sinh theo nghĩa tôn giáo); 再生资源很重要 là tài nguyên tái sinh rất quan trọng.",
+  "han": "再生"
+ },
+ {
+  "set": 53,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 废品 (phế phẩm) với 废物 (rác thải, đồ bỏ đi); 废品可以回收 là phế phẩm có thể tái chế.",
+  "han": "废品"
+ },
+ {
+  "set": 53,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 强壮 (khỏe mạnh, cường tráng) với 健康 (khỏe mạnh nói chung); 他身体强壮 là cơ thể anh ấy khỏe mạnh.",
+  "han": "强壮"
+ },
+ {
+  "set": 53,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 痊愈 (khỏi bệnh hoàn toàn) với 康复 (hồi phục); 他完全痊愈了 là anh ấy đã khỏi bệnh hoàn toàn.",
+  "han": "痊愈"
+ },
+ {
+  "set": 53,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 医治 (chữa trị) với 治疗 (điều trị); bác sĩ đang chữa trị bệnh nhân.",
+  "han": "医治"
+ },
+ {
+  "set": 53,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 滋补 (bồi bổ) với 补充 (bổ sung); món ăn này có thể bồi bổ cơ thể.",
+  "han": "滋补"
+ },
+ {
+  "set": 53,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 运动 (vận động, thể thao) với 活动 (hoạt động nói chung); 他每天参加运动 là ngày nào anh ấy cũng vận động.",
+  "han": "运动"
+ },
+ {
+  "set": 53,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 心态 (tâm thái) với 心情 (tâm trạng); 要保持好心态 là phải giữ tâm thái tốt.",
+  "han": "心态"
+ },
+ {
+  "set": 53,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 紧张 (căng thẳng) với 焦虑 (lo âu); trước kỳ thi tôi cảm thấy căng thẳng.",
+  "han": "紧张"
+ },
+ {
+  "set": 53,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 乐观 (lạc quan) với 积极 (tích cực); 他很乐观 là anh ấy rất lạc quan.",
+  "han": "乐观"
+ },
+ {
+  "set": 54,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 概念 (khái niệm) với 观念 (quan niệm); 这个概念很重要 là khái niệm này rất quan trọng.",
+  "han": "概念"
+ },
+ {
+  "set": 54,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 抽象 (trừu tượng) với 具体 (cụ thể) — hai nghĩa đối nhau; 这个词很抽象 là từ này rất trừu tượng.",
+  "han": "抽象"
+ },
+ {
+  "set": 54,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 具体 (cụ thể) với 抽象 (trừu tượng) — hai nghĩa đối nhau; 请说得具体一点 là hãy nói cụ thể hơn.",
+  "han": "具体"
+ },
+ {
+  "set": 54,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 原则 (nguyên tắc) với 规则 (quy tắc, quy định); 我们要坚持原则 là chúng ta phải kiên trì nguyên tắc.",
+  "han": "原则"
+ },
+ {
+  "set": 54,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 因素 (yếu tố) với 原因 (nguyên nhân); 这是重要的因素 là đây là yếu tố quan trọng.",
+  "han": "因素"
+ },
+ {
+  "set": 54,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 关系 (quan hệ) với 联系 (liên hệ); 人际关系很重要 là quan hệ giữa người với người rất quan trọng.",
+  "han": "关系"
+ },
+ {
+  "set": 54,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 统一 (thống nhất) với 同意 (đồng ý); 大家要统一思想 là mọi người phải thống nhất tư tưởng.",
+  "han": "统一"
+ },
+ {
+  "set": 54,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 价值 (giá trị) với 价格 (giá cả); 这本书很有价值 là cuốn sách này rất có giá trị.",
+  "han": "价值"
+ },
+ {
+  "set": 54,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 意义 (ý nghĩa) với 意思 (nghĩa, ý); 这件事有重要意义 là việc này có ý nghĩa quan trọng.",
+  "han": "意义"
+ },
+ {
+  "set": 54,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 作用 (tác dụng) với 效果 (hiệu quả); 药起了作用 là thuốc đã có tác dụng.",
+  "han": "作用"
+ },
+ {
+  "set": 55,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 组织 (tổ chức) với 参加 (tham gia); 组织工作很辛苦 là công tác tổ chức rất vất vả.",
+  "han": "组织"
+ },
+ {
+  "set": 55,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 服务 (dịch vụ, phục vụ) với 服务员 (nhân viên phục vụ); 服务态度很好 là thái độ phục vụ rất tốt.",
+  "han": "服务"
+ },
+ {
+  "set": 55,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 行业 (ngành nghề) với 职业 (nghề nghiệp của một người); 行业发展很快 là ngành phát triển rất nhanh.",
+  "han": "行业"
+ },
+ {
+  "set": 56,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 感觉 (cảm giác) với 感情 (tình cảm); 我的感觉很好 là cảm giác của tôi rất tốt.",
+  "han": "感觉"
+ },
+ {
+  "set": 56,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 信心 (tự tin) với 信任 (tin tưởng người khác); 我对自己有信心 là tôi tự tin vào bản thân.",
+  "han": "信心"
+ },
+ {
+  "set": 56,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 勇气 (dũng khí) với 勇敢 (dũng cảm, tính từ); 他鼓起勇气说话 là anh ấy lấy dũng khí để nói.",
+  "han": "勇气"
+ },
+ {
+  "set": 56,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 兴奋 (hưng phấn) với 高兴 (vui vẻ); nghe tin anh ấy很兴奋.",
+  "han": "兴奋"
+ },
+ {
+  "set": 56,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 失望 (thất vọng) với 绝望 (tuyệt vọng); kết quả khiến anh ấy rất thất vọng.",
+  "han": "失望"
+ },
+ {
+  "set": 56,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 害羞 (ngại ngùng) với 害怕 (sợ hãi); cô ấy有点害羞 là hơi ngại ngùng.",
+  "han": "害羞"
+ },
+ {
+  "set": 56,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 友谊 (tình bạn) với 朋友 (bạn bè, người bạn); tình bạn của họ很深厚.",
+  "han": "友谊"
+ },
+ {
+  "set": 56,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 原谅 (tha thứ) với 宽容 (khoan dung); 请原谅我的错误 là xin tha thứ cho lỗi của tôi.",
+  "han": "原谅"
+ },
+ {
+  "set": 56,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 安慰 (an ủi) với 鼓励 (khuyến khích); 我安慰了朋友 là tôi đã an ủi bạn.",
+  "han": "安慰"
+ },
+ {
+  "set": 57,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 雕塑 (điêu khắc) với 绘画 (hội họa); đây là một tác phẩm điêu khắc.",
+  "han": "雕塑"
+ },
+ {
+  "set": 57,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 建筑 (kiến trúc) với 房子 (ngôi nhà); đây là một công trình kiến trúc cổ.",
+  "han": "建筑"
+ },
+ {
+  "set": 57,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 表演 (biểu diễn) với 表现 (biểu hiện); 表演很精彩 là màn biểu diễn rất đặc sắc.",
+  "han": "表演"
+ },
+ {
+  "set": 58,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 科技 (khoa học công nghệ) với 科学 (khoa học) và 技术 (kỹ thuật); 科技发展很快 là khoa học công nghệ phát triển rất nhanh.",
+  "han": "科技"
+ },
+ {
+  "set": 59,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 实践 (thực tiễn) với 理论 (lý thuyết); 实践经验很重要 là kinh nghiệm thực tiễn rất quan trọng.",
+  "han": "实践"
+ },
+ {
+  "set": 59,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 综合 (tổng hợp) với 分析 (phân tích); 要做综合分析 là phải làm phân tích tổng hợp.",
+  "han": "综合"
+ },
+ {
+  "set": 59,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng chỉ nhớ một nghĩa: 比较 vừa là so sánh (比较一下) vừa là khá, tương đối (比较贵); xem ngữ cảnh để biết nghĩa nào.",
+  "han": "比较"
+ },
+ {
+  "set": 59,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 归纳 (quy nạp, từ ví dụ rút ra quy luật) với 演绎 (diễn dịch, từ quy luật suy ra ví dụ); 要归纳总结 là phải quy nạp tổng kết.",
+  "han": "归纳"
+ },
+ {
+  "set": 59,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 演绎 (diễn dịch) với 归纳 (quy nạp); 这是演绎推理 là đây là suy luận diễn dịch.",
+  "han": "演绎"
+ },
+ {
+  "set": 59,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 学者 (học giả) với 教授 (giáo sư); 他是一位著名学者 là anh ấy là một học giả nổi tiếng.",
+  "han": "学者"
+ },
+ {
+  "set": 60,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 经济 (kinh tế) với 政治 (chính trị); 经济形势很好 là tình hình kinh tế rất tốt.",
+  "han": "经济"
+ },
+ {
+  "set": 61,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 精神 (tinh thần) với 身体 (cơ thể); 精神生活很重要 là đời sống tinh thần rất quan trọng.",
+  "han": "精神"
+ },
+ {
+  "set": 61,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 理性 (lý tính) với 感性 (cảm tính) — hai nghĩa đối nhau; phải suy nghĩ bằng lý trí.",
+  "han": "理性"
+ },
+ {
+  "set": 61,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 感性 (cảm tính) với 理性 (lý tính) — hai nghĩa đối nhau; đây là nhận thức cảm tính.",
+  "han": "感性"
+ },
+ {
+  "set": 61,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 人生 (cuộc đời) với 生活 (cuộc sống hằng ngày); mục tiêu cuộc đời rất quan trọng.",
+  "han": "人生"
+ },
+ {
+  "set": 61,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 痛苦 (đau khổ) với 疼痛 (đau đớn về thể xác); thất bại khiến anh ấy cảm thấy đau khổ.",
+  "han": "痛苦"
+ },
+ {
+  "set": 61,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 灵魂 (linh hồn) với 精神 (tinh thần); tận sâu trong linh hồn có sức mạnh.",
+  "han": "灵魂"
+ },
+ {
+  "set": 63,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 随笔 (tùy bút) với 日记 (nhật ký); anh ấy thích viết tùy bút.",
+  "han": "随笔"
+ },
+ {
+  "set": 63,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 神话 (thần thoại) với 传说 (truyền thuyết); thần thoại cổ đại rất thú vị.",
+  "han": "神话"
+ },
+ {
+  "set": 63,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 修辞 (tu từ) với 风格 (phong cách); đây là biện pháp tu từ.",
+  "han": "修辞"
+ },
+ {
+  "set": 63,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 抒情 (trữ tình) với 叙述 (tự sự, kể chuyện); đây là một bài tản văn trữ tình.",
+  "han": "抒情"
+ },
+ {
+  "set": 64,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 起床 (thức dậy) với 睡觉 (ngủ); tôi ngày nào cũng thức dậy đúng giờ.",
+  "han": "起床"
+ },
+ {
+  "set": 64,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 洗脸 (rửa mặt) với 刷牙 (đánh răng); sáng tôi rửa mặt trước.",
+  "han": "洗脸"
+ },
+ {
+  "set": 64,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 吃早饭 (ăn sáng) với 吃饭 (ăn cơm nói chung); bạn ăn sáng chưa.",
+  "han": "吃早饭"
+ },
+ {
+  "set": 64,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 上班 (đi làm) với 下班 (tan làm) — hai nghĩa đối nhau; anh ấy ngày nào cũng đi làm đúng giờ.",
+  "han": "上班"
+ },
+ {
+  "set": 64,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 下班 (tan làm) với 上班 (đi làm) — hai nghĩa đối nhau; tan làm xong tôi về nhà.",
+  "han": "下班"
+ },
+ {
+  "set": 64,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 洗衣服 (giặt quần áo) với 洗脸 (rửa mặt); cuối tuần tôi giặt quần áo.",
+  "han": "洗衣服"
+ },
+ {
+  "set": 64,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 打扫 (quét dọn) với 整理 (sắp xếp); tôi dọn phòng.",
+  "han": "打扫"
+ },
+ {
+  "set": 64,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 买菜 (mua rau, đi chợ) với 买东西 (mua đồ nói chung); mẹ đi mua rau rồi.",
+  "han": "买菜"
+ },
+ {
+  "set": 64,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 散步 (đi dạo) với 跑步 (chạy bộ); sau bữa ăn chúng tôi đi dạo.",
+  "han": "散步"
+ },
+ {
+  "set": 64,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 午睡 (ngủ trưa) với 睡觉 (ngủ nói chung); trưa tôi ngủ trưa.",
+  "han": "午睡"
+ },
+ {
+  "set": 64,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 看电视 (xem ti vi) với 看电影 (xem phim); tối tôi xem ti vi.",
+  "han": "看电视"
+ },
+ {
+  "set": 64,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 听音乐 (nghe nhạc) với 唱歌 (hát); tôi thích nghe nhạc.",
+  "han": "听音乐"
+ },
+ {
+  "set": 64,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 玩手机 (chơi điện thoại) với 打电话 (gọi điện thoại); trong giờ học đừng chơi điện thoại.",
+  "han": "玩手机"
+ },
+ {
+  "set": 64,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 发短信 (gửi tin nhắn) với 打电话 (gọi điện thoại); tôi đã gửi tin nhắn cho anh ấy.",
+  "han": "发短信"
+ },
+ {
+  "set": 64,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 打电话 (gọi điện thoại) với 发短信 (gửi tin nhắn); tôi đã gọi điện cho anh ấy.",
+  "han": "打电话"
+ },
+ {
+  "set": 64,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 见面 (gặp mặt) với 看见 (nhìn thấy); ngày mai chúng ta gặp mặt.",
+  "han": "见面"
+ },
+ {
+  "set": 65,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 老师 (thầy cô) với 教授 (giáo sư); không hiểu thì hỏi thầy cô.",
+  "han": "老师"
+ },
+ {
+  "set": 65,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 同学 (bạn học) với 朋友 (bạn bè nói chung); anh ấy là bạn học tốt của tôi.",
+  "han": "同学"
+ },
+ {
+  "set": 65,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 课文 (bài khóa) với 课本 (sách giáo khoa); chúng tôi cùng đọc bài khóa.",
+  "han": "课文"
+ },
+ {
+  "set": 65,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 背诵 (học thuộc lòng) với 读 (đọc); chúng tôi học thuộc bài khóa.",
+  "han": "背诵"
+ },
+ {
+  "set": 65,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 解释 (giải thích) với 说明 (nói rõ); thầy đã giải thích một chút.",
+  "han": "解释"
+ },
+ {
+  "set": 65,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 小组 (nhóm nhỏ) với 班级 (lớp học); chúng tôi là nhóm học tập.",
+  "han": "小组"
+ },
+ {
+  "set": 65,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 讲座 (buổi giảng chuyên đề) với 课 (tiết học thường); chúng tôi đi nghe tọa đàm học thuật.",
+  "han": "讲座"
+ },
+ {
+  "set": 66,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 火车站 (ga tàu) với 地铁站 (ga tàu điện ngầm); trước ga tàu rất nhộn nhịp.",
+  "han": "火车站"
+ },
+ {
+  "set": 66,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 地铁 (tàu điện ngầm) với 火车 (tàu hỏa); ga tàu điện ngầm rất gần.",
+  "han": "地铁"
+ },
+ {
+  "set": 66,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 公共汽车 (xe buýt) với 出租车 (taxi); tôi đã mua vé xe buýt.",
+  "han": "公共汽车"
+ },
+ {
+  "set": 66,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 出租车 (taxi) với 公共汽车 (xe buýt); tài xế taxi rất nhiệt tình.",
+  "han": "出租车"
+ },
+ {
+  "set": 66,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 购物 (mua sắm) với 买东西 (mua đồ, khẩu ngữ); cuối tuần chúng tôi đi mua sắm.",
+  "han": "购物"
+ },
+ {
+  "set": 66,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 品尝 (nếm thử) với 吃 (ăn nói chung); chúng tôi đã nếm thử món ngon.",
+  "han": "品尝"
+ },
+ {
+  "set": 67,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 简历 (CV) với 履历 (lý lịch, hồ sơ); nội dung CV phải đúng sự thật.",
+  "han": "简历"
+ },
+ {
+  "set": 67,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 假期 (kỳ nghỉ) với 休假 (nghỉ phép, động từ); tôi muốn xin nghỉ phép.",
+  "han": "假期"
+ },
+ {
+  "set": 67,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 沟通 (giao tiếp để hiểu nhau) với 交流 (trao đổi, giao lưu); đồng nghiệp nên giao tiếp nhiều hơn.",
+  "han": "沟通"
+ },
+ {
+  "set": 67,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 经验 (kinh nghiệm) với 经历 (trải nghiệm, quá trình đã qua); chúng tôi đã trao đổi kinh nghiệm.",
+  "han": "经验"
+ },
+ {
+  "set": 67,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 挑战 (thử thách) với 困难 (khó khăn); chúng ta phải đối mặt thử thách.",
+  "han": "挑战"
+ },
+ {
+  "set": 67,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 表现 (biểu hiện, thể hiện) với 行为 (hành vi); 他表现很突出 là anh ấy thể hiện rất nổi bật.",
+  "han": "表现"
+ },
+ {
+  "set": 67,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 能力 (năng lực) với 本事 (bản lĩnh, tài năng); làm việc có thể nâng cao năng lực.",
+  "han": "能力"
+ },
+ {
+  "set": 68,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 维生素 (vitamin) với 营养 (dinh dưỡng); phải bổ sung vitamin.",
+  "han": "维生素"
+ },
+ {
+  "set": 68,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 失眠 (mất ngủ) với 睡眠不足 (thiếu ngủ); anh ấy thường xuyên mất ngủ.",
+  "han": "失眠"
+ },
+ {
+  "set": 68,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 医院 (bệnh viện) với 诊所 (phòng khám nhỏ); cửa bệnh viện có nhiều người.",
+  "han": "医院"
+ },
+ {
+  "set": 69,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 交朋友 (kết bạn) với 认识 (quen biết); tôi thích kết bạn.",
+  "han": "交朋友"
+ },
+ {
+  "set": 69,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 认识 (quen biết) với 知道 (biết); chúng ta làm quen một chút nhé.",
+  "han": "认识"
+ },
+ {
+  "set": 69,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 聚会 (tụ họp) với 会议 (cuộc họp); cuối tuần bạn bè tụ họp.",
+  "han": "聚会"
+ },
+ {
+  "set": 69,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 庆祝 (ăn mừng, kỷ niệm) với 祝贺 (chúc mừng); chúng tôi chúc mừng sinh nhật anh ấy.",
+  "han": "庆祝"
+ },
+ {
+  "set": 69,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 支持 (ủng hộ) với 反对 (phản đối); mọi người ủng hộ công việc của tôi.",
+  "han": "支持"
+ },
+ {
+  "set": 69,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 批评 (phê bình) với 表扬 (khen ngợi); thầy đã phê bình lỗi sai.",
+  "han": "批评"
+ },
+ {
+  "set": 69,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 争论 (tranh luận) với 讨论 (thảo luận); họ đã xảy ra tranh luận.",
+  "han": "争论"
+ },
+ {
+  "set": 69,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 误会 (hiểu lầm) với 误解 (hiểu sai, gần nghĩa); chúng tôi đã xóa bỏ hiểu lầm.",
+  "han": "误会"
+ },
+ {
+  "set": 69,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 感情 (tình cảm) với 感觉 (cảm giác); tình cảm của họ rất sâu đậm.",
+  "han": "感情"
+ },
+ {
+  "set": 70,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 操场 (sân trường) với 运动场 (sân thể thao); chúng tôi chạy bộ trên sân trường.",
+  "han": "操场"
+ },
+ {
+  "set": 70,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 图书馆 (thư viện) với 阅览室 (phòng đọc); tôi đọc sách ở thư viện.",
+  "han": "图书馆"
+ },
+ {
+  "set": 70,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 食堂 (nhà ăn) với 饭馆 (quán ăn); chúng tôi ăn cơm ở nhà ăn trường.",
+  "han": "食堂"
+ },
+ {
+  "set": 70,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 宿舍 (ký túc xá) với 房间 (phòng); tôi ở trong ký túc xá.",
+  "han": "宿舍"
+ },
+ {
+  "set": 70,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 校长 (hiệu trưởng) với 老师 (thầy cô); hiệu trưởng đến rồi.",
+  "han": "校长"
+ },
+ {
+  "set": 70,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 钢笔 (bút mực) với 铅笔 (bút chì); tôi có một cây bút mực.",
+  "han": "钢笔"
+ },
+ {
+  "set": 70,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 课本 (sách giáo khoa) với 教材 (giáo trình); đây là sách giáo khoa của tôi.",
+  "han": "课本"
+ },
+ {
+  "set": 70,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 作业本 (vở bài tập) với 课本 (sách giáo khoa); vở bài tập ở trên bàn.",
+  "han": "作业本"
+ },
+ {
+  "set": 70,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 橡皮 (cục tẩy) với 橡皮筋 (dây thun); tôi cần một cục tẩy.",
+  "han": "橡皮"
+ },
+ {
+  "set": 70,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 尺子 (thước kẻ) với 尺 (thước, đơn vị đo cổ); thước kẻ ở trong cặp sách.",
+  "han": "尺子"
+ },
+ {
+  "set": 70,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 课桌 (bàn học) với 桌子 (cái bàn nói chung); bàn học rất sạch.",
+  "han": "课桌"
+ },
+ {
+  "set": 70,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 粉笔 (phấn viết bảng) với 笔 (bút nói chung); phấn bị gãy rồi.",
+  "han": "粉笔"
+ },
+ {
+  "set": 70,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 书包 (cặp sách) với 包 (túi, cặp nói chung); cặp sách của tôi rất nặng.",
+  "han": "书包"
+ },
+ {
+  "set": 70,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 文具盒 (hộp bút) với 文具 (đồ dùng học tập nói chung); trong hộp bút có bút.",
+  "han": "文具盒"
+ },
+ {
+  "set": 70,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 同桌 (bạn cùng bàn) với 同学 (bạn học); bạn cùng bàn của tôi rất tốt.",
+  "han": "同桌"
+ },
+ {
+  "set": 70,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 班长 (lớp trưởng) với 老师 (thầy cô); lớp trưởng giúp thầy cô.",
+  "han": "班长"
+ },
+ {
+  "set": 70,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 考试 (thi cử) với 测验 (kiểm tra nhỏ); ngày mai chúng tôi thi.",
+  "han": "考试"
+ },
+ {
+  "set": 71,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 阳台 (ban công) với 窗户 (cửa sổ); trên ban công có hoa.",
+  "han": "阳台"
+ },
+ {
+  "set": 71,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 冰箱 (tủ lạnh) với 冰柜 (tủ đông); trong tủ lạnh có trái cây.",
+  "han": "冰箱"
+ },
+ {
+  "set": 71,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 洗衣机 (máy giặt) với 冰箱 (tủ lạnh); máy giặt bị hỏng rồi.",
+  "han": "洗衣机"
+ },
+ {
+  "set": 71,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 扫地 (quét nhà) với 拖地 (lau nhà); tôi quét nhà mỗi ngày.",
+  "han": "扫地"
+ },
+ {
+  "set": 71,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 拖地 (lau nhà) với 扫地 (quét nhà); chị đang lau nhà.",
+  "han": "拖地"
+ },
+ {
+  "set": 71,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 洗碗 (rửa bát) với 洗衣服 (giặt quần áo); ăn cơm xong tôi rửa bát.",
+  "han": "洗碗"
+ },
+ {
+  "set": 71,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 晚饭 (cơm tối) với 午饭 (cơm trưa); chúng ta cùng ăn cơm tối.",
+  "han": "晚饭"
+ },
+ {
+  "set": 71,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 亲戚 (họ hàng) với 朋友 (bạn bè); tôi có nhiều họ hàng.",
+  "han": "亲戚"
+ },
+ {
+  "set": 71,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 搬家 (chuyển nhà) với 搬运 (bốc vác); chúng tôi chuẩn bị chuyển nhà.",
+  "han": "搬家"
+ },
+ {
+  "set": 71,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 房租 (tiền thuê nhà) với 房价 (giá nhà); mỗi tháng nộp tiền thuê nhà.",
+  "han": "房租"
+ },
+ {
+  "set": 71,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 家具 (đồ nội thất) với 家电 (đồ điện gia dụng); nhà mới có nhiều đồ nội thất.",
+  "han": "家具"
+ },
+ {
+  "set": 71,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 沙发 (ghế sô-pha) với 椅子 (ghế ngồi nói chung); ghế sô-pha rất thoải mái.",
+  "han": "沙发"
+ },
+ {
+  "set": 71,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 窗帘 (rèm cửa) với 窗户 (cửa sổ); rèm cửa rất đẹp.",
+  "han": "窗帘"
+ },
+ {
+  "set": 71,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 灯 (đèn) với 灯光 (ánh đèn); hãy bật đèn lên.",
+  "han": "灯"
+ },
+ {
+  "set": 71,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 钥匙 (chìa khóa) với 锁 (ổ khóa); chìa khóa ở đâu.",
+  "han": "钥匙"
+ },
+ {
+  "set": 72,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 课后作业 (bài tập sau giờ học) với 作业 (bài tập nói chung); tôi đã hoàn thành bài tập sau giờ học.",
+  "han": "课后作业"
+ },
+ {
+  "set": 72,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 阅览室 (phòng đọc) với 图书馆 (thư viện); cuối tuần tôi đi phòng đọc.",
+  "han": "阅览室"
+ },
+ {
+  "set": 72,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 借书 (mượn sách) với 还书 (trả sách) — hai chiều đối nhau; tôi đi thư viện mượn sách.",
+  "han": "借书"
+ },
+ {
+  "set": 72,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 还书 (trả sách) với 借书 (mượn sách) — hai chiều đối nhau; hãy trả sách đúng hạn.",
+  "han": "还书"
+ },
+ {
+  "set": 72,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 开学 (khai giảng) với 放假 (nghỉ lễ, nghỉ học) — hai nghĩa đối nhau; tháng chín khai giảng.",
+  "han": "开学"
+ },
+ {
+  "set": 72,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 放假 (nghỉ lễ) với 开学 (khai giảng) — hai nghĩa đối nhau; nghỉ hè một tháng.",
+  "han": "放假"
+ },
+ {
+  "set": 72,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 寒假 (nghỉ đông) với 暑假 (nghỉ hè); nghỉ đông tôi về nhà.",
+  "han": "寒假"
+ },
+ {
+  "set": 72,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 暑假 (nghỉ hè) với 寒假 (nghỉ đông); nghỉ hè tôi muốn đi du lịch.",
+  "han": "暑假"
+ },
+ {
+  "set": 72,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 校服 (đồng phục học sinh) với 衣服 (quần áo nói chung); học sinh mặc đồng phục.",
+  "han": "校服"
+ },
+ {
+  "set": 72,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 学生食堂 (nhà ăn sinh viên) với 饭馆 (quán ăn); trưa ăn cơm ở nhà ăn sinh viên.",
+  "han": "学生食堂"
+ },
+ {
+  "set": 72,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 运动场 (sân thể thao) với 操场 (sân tập, sân trường); chiều chạy bộ ở sân thể thao.",
+  "han": "运动场"
+ },
+ {
+  "set": 73,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 退房 (trả phòng khách sạn) với 退货 (trả hàng); trả phòng lúc 12 giờ trưa là 中午十二点退房.",
+  "han": "退房"
+ },
+ {
+  "set": 73,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 航班 (chuyến bay) với 飞机 (máy bay); chuyến bay bị chậm là 航班晚点了.",
+  "han": "航班"
+ },
+ {
+  "set": 73,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 登机 (lên máy bay) với 下飞机 (xuống máy bay); bắt đầu 登机 là lúc lên máy bay.",
+  "han": "登机"
+ },
+ {
+  "set": 73,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 行程 (lịch trình chuyến đi) với 旅行 (chuyến đi); 行程安排好了 là lịch trình đã sắp xếp xong.",
+  "han": "行程"
+ },
+ {
+  "set": 73,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 问路 (hỏi đường) với 迷路 (lạc đường); lạc đường thì 向人问路.",
+  "han": "问路"
+ },
+ {
+  "set": 74,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 打招呼 (chào hỏi khi gặp mặt) với 问好 (chào hỏi, hỏi thăm); gặp nhau先打招呼 là chào hỏi trước.",
+  "han": "打招呼"
+ },
+ {
+  "set": 74,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 祝贺 (chúc mừng thành công) với 祝福 (chúc phúc, chúc tốt lành); mọi người表示祝贺 là bày tỏ chúc mừng.",
+  "han": "祝贺"
+ },
+ {
+  "set": 74,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 同意 (đồng ý) với 答应 (nhận lời, hứa); 我表示同意 là tôi bày tỏ đồng ý.",
+  "han": "同意"
+ },
+ {
+  "set": 74,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 安慰 (an ủi) với 鼓励 (khuyến khích); bạn buồn thì安慰朋友, còn bạn nản thì鼓励朋友.",
+  "han": "安慰"
+ },
+ {
+  "set": 74,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 开玩笑 (đùa) với 认真 (nghiêm túc); 别开玩笑 là đừng đùa nữa.",
+  "han": "开玩笑"
+ },
+ {
+  "set": 74,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 认真 (nghiêm túc) với 马虎 (cẩu thả); 他认真学习 là anh ấy học rất nghiêm túc.",
+  "han": "认真"
+ },
+ {
+  "set": 74,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 马虎 (cẩu thả) với 认真 (nghiêm túc); làm việc不要马虎 là đừng làm cẩu thả.",
+  "han": "马虎"
+ },
+ {
+  "set": 76,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 早睡 (ngủ sớm) với 熬夜 (thức khuya); 坚持早睡早起 là kiên trì ngủ sớm dậy sớm.",
+  "han": "早睡"
+ },
+ {
+  "set": 76,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 熬夜 (thức khuya) với 早睡 (ngủ sớm); 不要熬夜 là đừng thức khuya.",
+  "han": "熬夜"
+ },
+ {
+  "set": 76,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 看病 (đi khám bệnh) với 看医生 (gặp bác sĩ — cùng nghĩa, cách nói khác); 我去医院看病 là tôi đi bệnh viện khám bệnh.",
+  "han": "看病"
+ },
+ {
+  "set": 76,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 吃药 (uống thuốc, động từ ly hợp) với 药 (thuốc, danh từ); 请按时吃药 là hãy uống thuốc đúng giờ.",
+  "han": "吃药"
+ },
+ {
+  "set": 76,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 放松 (thư giãn) với 休息 (nghỉ ngơi); cuối tuần放松一下 là thư giãn một chút.",
+  "han": "放松"
+ },
+ {
+  "set": 76,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 心情 (tâm trạng) với 情绪 (cảm xúc); 今天心情很好 là hôm nay tâm trạng rất tốt.",
+  "han": "心情"
+ },
+ {
+  "set": 77,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 高峰 (giờ cao điểm) với 高 (cao, tính từ); giờ cao điểm buổi sáng rất tắc.",
+  "han": "高峰"
+ },
+ {
+  "set": 77,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 换乘 (chuyển tuyến) với 换车 (đổi xe); ở đây chuyển sang tàu điện ngầm.",
+  "han": "换乘"
+ },
+ {
+  "set": 77,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 末班车 (chuyến cuối) với 首班车 (chuyến đầu); nhanh lên để kịp chuyến cuối.",
+  "han": "末班车"
+ },
+ {
+  "set": 77,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 打车 (bắt taxi) với 打电话 (gọi điện thoại); bắt taxi ở ven đường.",
+  "han": "打车"
+ },
+ {
+  "set": 77,
+  "card": 6,
+  "field": "err",
+  "got": "Đừng nhầm 网约车 (xe đặt qua mạng) với 出租车 (taxi truyền thống); tôi đã gọi một xe đặt qua mạng.",
+  "han": "网约车"
+ },
+ {
+  "set": 77,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 共享单车 (xe đạp chia sẻ) với 自行车 (xe đạp nói chung); tôi đi xe đạp chia sẻ.",
+  "han": "共享单车"
+ },
+ {
+  "set": 77,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 斑马线 (vạch qua đường) với 人行道 (vỉa hè); hãy đi qua vạch qua đường.",
+  "han": "斑马线"
+ },
+ {
+  "set": 77,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 超速 (chạy quá tốc độ) với 加速 (tăng tốc); lái xe đừng chạy quá tốc độ.",
+  "han": "超速"
+ },
+ {
+  "set": 77,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 导航 (chỉ đường) với 地图 (bản đồ); tôi dùng chỉ đường để lái xe.",
+  "han": "导航"
+ },
+ {
+  "set": 77,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 近路 (đường tắt) với 远路 (đường vòng, đường xa); đi đường tắt nhanh hơn.",
+  "han": "近路"
+ },
+ {
+  "set": 77,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 顺路 (tiện đường) với 近路 (đường tắt); tôi vừa hay tiện đường.",
+  "han": "顺路"
+ },
+ {
+  "set": 78,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 专卖店 (cửa hàng chuyên bán) với 商店 (cửa hàng nói chung); đây là cửa hàng chuyên bán của thương hiệu.",
+  "han": "专卖店"
+ },
+ {
+  "set": 78,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 促销 (khuyến mãi) với 打折 (giảm giá); hoạt động khuyến mãi đã bắt đầu.",
+  "han": "促销"
+ },
+ {
+  "set": 78,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 退换 (đổi trả) với 退货 (trả hàng); bảy ngày có thể đổi trả.",
+  "han": "退换"
+ },
+ {
+  "set": 78,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 包裹 (bưu kiện) với 快递 (chuyển phát nhanh, dịch vụ); bưu kiện đã đến.",
+  "han": "包裹"
+ },
+ {
+  "set": 78,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 优惠券 (phiếu ưu đãi) với 优惠 (ưu đãi nói chung); tôi có một phiếu ưu đãi.",
+  "han": "优惠券"
+ },
+ {
+  "set": 78,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 会员 (hội viên) với 顾客 (khách hàng); trở thành hội viên có ưu đãi.",
+  "han": "会员"
+ },
+ {
+  "set": 78,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 积分 (điểm tích lũy) với 分数 (điểm số); điểm tích lũy có thể đổi đồ.",
+  "han": "积分"
+ },
+ {
+  "set": 79,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 思维 (tư duy) với 思想 (tư tưởng); tư duy sáng tạo rất quan trọng.",
+  "han": "思维"
+ },
+ {
+  "set": 79,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 逻辑 (logic) với 道理 (lẽ phải); logic của anh ấy rất rõ ràng.",
+  "han": "逻辑"
+ },
+ {
+  "set": 79,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 推理 (suy luận) với 猜测 (đoán); đây là suy luận hợp lý.",
+  "han": "推理"
+ },
+ {
+  "set": 79,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 立场 (lập trường) với 观点 (quan điểm); anh ấy đã bày tỏ lập trường.",
+  "han": "立场"
+ },
+ {
+  "set": 79,
+  "card": 8,
+  "field": "err",
+  "got": "Đừng nhầm 偏见 (thành kiến) với 意见 (ý kiến); phải xóa bỏ thành kiến.",
+  "han": "偏见"
+ },
+ {
+  "set": 79,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 客观 (khách quan) với 主观 (chủ quan) — hai nghĩa đối nhau; hãy đánh giá khách quan.",
+  "han": "客观"
+ },
+ {
+  "set": 79,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 主观 (chủ quan) với 客观 (khách quan) — hai nghĩa đối nhau; đây là suy nghĩ chủ quan.",
+  "han": "主观"
+ },
+ {
+  "set": 79,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 忽略 (bỏ qua, xem nhẹ) với 忘记 (quên); đừng bỏ qua chi tiết.",
+  "han": "忽略"
+ },
+ {
+  "set": 79,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 反思 (suy ngẫm lại) với 思考 (suy nghĩ); phải suy ngẫm nghiêm túc.",
+  "han": "反思"
+ },
+ {
+  "set": 79,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 启发 (gợi mở, truyền cảm hứng) với 启蒙 (khai sáng, vỡ lòng); tôi đã nhận được gợi mở.",
+  "han": "启发"
+ },
+ {
+  "set": 80,
+  "card": 1,
+  "field": "err",
+  "got": "Đừng nhầm 老龄化 (già hóa dân số) với 老人 (người già); già hóa dân số nghiêm trọng.",
+  "han": "老龄化"
+ },
+ {
+  "set": 80,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 贫富差距 (khoảng cách giàu nghèo) với 贫穷 (nghèo khó); phải thu hẹp khoảng cách giàu nghèo.",
+  "han": "贫富差距"
+ },
+ {
+  "set": 80,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 保障 (bảo đảm) với 保护 (bảo vệ); bảo đảm xã hội rất quan trọng.",
+  "han": "保障"
+ },
+ {
+  "set": 80,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 挑战 (thử thách) với 困难 (khó khăn); phải dũng cảm đối mặt thử thách.",
+  "han": "挑战"
+ },
+ {
+  "set": 80,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 改革 (cải cách) với 改变 (thay đổi nói chung); cải cách đang đi vào chiều sâu.",
+  "han": "改革"
+ },
+ {
+  "set": 81,
+  "card": 0,
+  "field": "err",
+  "got": "Đừng nhầm 物价 (giá cả hàng hóa) với 价格 (giá cả của một món hàng); giá cả đã tăng lên.",
+  "han": "物价"
+ },
+ {
+  "set": 81,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 赤字 (thâm hụt) với 盈利 (có lãi) — hai nghĩa đối nhau; thâm hụt ngân sách rất lớn.",
+  "han": "赤字"
+ },
+ {
+  "set": 81,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 出口 (xuất khẩu) với 进口 (nhập khẩu) — hai chiều đối nhau; phải tăng xuất khẩu.",
+  "han": "出口"
+ },
+ {
+  "set": 81,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 进口 (nhập khẩu) với 出口 (xuất khẩu) — hai chiều đối nhau; nhập khẩu đã giảm.",
+  "han": "进口"
+ },
+ {
+  "set": 82,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 书法 (thư pháp) với 写字 (viết chữ nói chung); tôi luyện thư pháp.",
+  "han": "书法"
+ },
+ {
+  "set": 82,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 民歌 (dân ca) với 歌曲 (bài hát nói chung); bà hát dân ca.",
+  "han": "民歌"
+ },
+ {
+  "set": 82,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 交流 (trao đổi, giao lưu) với 沟通 (giao tiếp để hiểu nhau); giao lưu văn hóa rất quan trọng.",
+  "han": "交流"
+ },
+ {
+  "set": 83,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 人工智能 (trí tuệ nhân tạo) với 机器人 (người máy); công nghệ trí tuệ nhân tạo phát triển rất nhanh.",
+  "han": "人工智能"
+ },
+ {
+  "set": 83,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 宇宙 (vũ trụ) với 世界 (thế giới); con người khám phá vũ trụ.",
+  "han": "宇宙"
+ },
+ {
+  "set": 83,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 火山 (núi lửa) với 地震 (động đất); núi lửa đã phun trào.",
+  "han": "火山"
+ },
+ {
+  "set": 84,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 植树 (trồng cây) với 种花 (trồng hoa); mùa xuân trồng cây gây rừng.",
+  "han": "植树"
+ },
+ {
+  "set": 84,
+  "card": 7,
+  "field": "err",
+  "got": "Đừng nhầm 沙漠 (sa mạc) với 沙滩 (bãi cát, bãi biển); vùng sa mạc rất khô.",
+  "han": "沙漠"
+ },
+ {
+  "set": 84,
+  "card": 9,
+  "field": "err",
+  "got": "Đừng nhầm 河流 (sông) với 湖 (hồ); ô nhiễm sông nghiêm trọng.",
+  "han": "河流"
+ },
+ {
+  "set": 84,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 雾霾 (sương mù ô nhiễm) với 雾 (sương mù nói chung); hôm nay sương mù ô nhiễm nghiêm trọng.",
+  "han": "雾霾"
+ },
+ {
+  "set": 84,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 低碳 (ít carbon) với 环保 (bảo vệ môi trường nói chung); nên sống ít carbon.",
+  "han": "低碳"
+ },
+ {
+  "set": 84,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 可持续 (bền vững) với 持续 (tiếp tục, kéo dài); phải phát triển bền vững.",
+  "han": "可持续"
+ },
+ {
+  "set": 84,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 意识 (ý thức) với 意思 (nghĩa, ý); phải nâng cao ý thức bảo vệ môi trường.",
+  "han": "意识"
+ },
+ {
+  "set": 84,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 行动 (hành động) với 活动 (hoạt động); chúng ta hãy hành động ngay.",
+  "han": "行动"
+ },
+ {
+  "set": 85,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 修养 (tu dưỡng) với 文化 (văn hóa); phải nâng cao tu dưỡng.",
+  "han": "修养"
+ },
+ {
+  "set": 85,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 超脱 (siêu thoát) với 摆脱 (thoát khỏi); anh ấy muốn siêu thoát khỏi trần tục.",
+  "han": "超脱"
+ },
+ {
+  "set": 85,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 淡泊 (đạm bạc) với 冷淡 (lạnh nhạt); anh ấy đạm bạc danh lợi.",
+  "han": "淡泊"
+ },
+ {
+  "set": 85,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng chỉ nhớ một nghĩa: 执着 vừa là kiên trì (tích cực) vừa là chấp nhất (tiêu cực); với quá khứ thì不要执着.",
+  "han": "执着"
+ },
+ {
+  "set": 85,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 顿悟 (ngộ ra đột ngột) với 明白 (hiểu ra); anh ấy bỗng nhiên ngộ ra.",
+  "han": "顿悟"
+ },
+ {
+  "set": 95,
+  "card": 5,
+  "field": "err",
+  "got": "Đừng nhầm 信息 (thông tin) với 消息 (tin tức); mạng truyền thông tin rất nhanh.",
+  "han": "信息"
+ },
+ {
+  "set": 95,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 病毒 (virus) với 细菌 (vi khuẩn); máy tính bị nhiễm virus.",
+  "han": "病毒"
+ },
+ {
+  "set": 95,
+  "card": 12,
+  "field": "err",
+  "got": "Đừng nhầm 屏幕 (màn hình) với 电视 (ti vi); hãy nhìn màn hình.",
+  "han": "屏幕"
+ },
+ {
+  "set": 95,
+  "card": 13,
+  "field": "err",
+  "got": "Đừng nhầm 键盘 (bàn phím) với 鼠标 (chuột máy tính); anh ấy dùng bàn phím thành thạo.",
+  "han": "键盘"
+ },
+ {
+  "set": 95,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 鼠标 (chuột máy tính) với 老鼠 (con chuột); hãy nhấn chuột.",
+  "han": "鼠标"
+ },
+ {
+  "set": 95,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 打印机 (máy in) với 打印 (in, động từ); tôi biết dùng máy in.",
+  "han": "打印机"
+ },
+ {
+  "set": 95,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 充电 (sạc điện) với 充电器 (cục sạc); hãy sạc điện thoại.",
+  "han": "充电"
+ },
+ {
+  "set": 95,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 信号 (tín hiệu) với 标志 (dấu hiệu, biển báo); ở đây tín hiệu kém.",
+  "han": "信号"
+ },
+ {
+  "set": 135,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 账单 (hóa đơn thanh toán) với 发票 (hóa đơn đỏ); hãy xem hóa đơn.",
+  "han": "账单"
+ },
+ {
+  "set": 135,
+  "card": 19,
+  "field": "err",
+  "got": "Đừng nhầm 售后 (hậu mãi) với 售前 (trước bán hàng); dịch vụ hậu mãi rất tốt.",
+  "han": "售后"
+ },
+ {
+  "set": 137,
+  "card": 2,
+  "field": "err",
+  "got": "Đừng nhầm 急诊 (cấp cứu) với 门诊 (khám ngoại trú); bệnh nhân được đưa vào phòng cấp cứu.",
+  "han": "急诊"
+ },
+ {
+  "set": 137,
+  "card": 3,
+  "field": "err",
+  "got": "Đừng nhầm 化验 (xét nghiệm mẫu) với 检查 (kiểm tra nói chung); 化验结果出来了 là kết quả xét nghiệm đã có.",
+  "han": "化验"
+ },
+ {
+  "set": 137,
+  "card": 4,
+  "field": "err",
+  "got": "Đừng nhầm 拍片 (chụp phim) với 拍照 (chụp ảnh); bác sĩ bảo chụp phim kiểm tra.",
+  "han": "拍片"
+ },
+ {
+  "set": 137,
+  "card": 10,
+  "field": "err",
+  "got": "Đừng nhầm 牙疼 (đau răng) với 牙科 (khoa răng); anh ấy đau răng khó chịu.",
+  "han": "牙疼"
+ },
+ {
+  "set": 137,
+  "card": 11,
+  "field": "err",
+  "got": "Đừng nhầm 胃疼 (đau dạ dày) với 肚子疼 (đau bụng nói chung); cơn đau dạ dày của anh ấy tái phát.",
+  "han": "胃疼"
+ },
+ {
+  "set": 137,
+  "card": 14,
+  "field": "err",
+  "got": "Đừng nhầm 体温 (thân nhiệt) với 温度 (nhiệt độ nói chung); phải đo thân nhiệt trước.",
+  "han": "体温"
+ },
+ {
+  "set": 137,
+  "card": 15,
+  "field": "err",
+  "got": "Đừng nhầm 病历 (bệnh án) với 病房 (phòng bệnh); bác sĩ đã xem bệnh án.",
+  "han": "病历"
+ },
+ {
+  "set": 137,
+  "card": 18,
+  "field": "err",
+  "got": "Đừng nhầm 康复 (hồi phục sau bệnh) với 恢复 (hồi phục, khôi phục nói chung); anh ấy đang tập hồi phục.",
+  "han": "康复"
+ },
+ {
+  "set": 162,
+  "card": 16,
+  "field": "err",
+  "got": "Đừng nhầm 下载 (tải xuống) với 上传 (tải lên) — hai chiều đối nhau; tải tập tin xuống phải cẩn thận.",
+  "han": "下载"
+ },
+ {
+  "set": 162,
+  "card": 17,
+  "field": "err",
+  "got": "Đừng nhầm 上传 (tải lên) với 下载 (tải xuống) — hai chiều đối nhau; tải ảnh lên rất dễ.",
+  "han": "上传"
+ }
+]

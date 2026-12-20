@@ -1,0 +1,2352 @@
+{
+ "items": [
+  {
+   "key": "pool-0-0",
+   "q": "What time does Mrs Hoa's shop open?",
+   "o": [
+    "At 8 o'clock in the morning",
+    "At 5 o'clock in the morning",
+    "At 6 o'clock in the morning",
+    "At 7 o'clock in the morning"
+   ],
+   "oldQ": "Mấy giờ cửa hàng của bà Hoa mở cửa?",
+   "a": 2
+  },
+  {
+   "key": "pool-0-1",
+   "q": "According to the passage, what surprises visitors most about Mrs Hoa is",
+   "o": [
+    "that she sells things very cheaply",
+    "that she sells very many kinds of goods",
+    "that she remembers what her regular customers usually buy",
+    "that she is open all day on Sundays"
+   ],
+   "oldQ": "Theo bài, điều khiến khách thăm ngạc nhiên nhất về bà Hoa là",
+   "a": 2
+  },
+  {
+   "key": "pool-0-2",
+   "q": "The shop uses a computer to take payments.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Cửa hàng dùng máy tính để tính tiền.",
+   "a": 1
+  },
+  {
+   "key": "pool-0-3",
+   "q": "In the morning, who comes to the shop?",
+   "o": [
+    "Only farmers",
+    "Only factory workers",
+    "Only schoolchildren",
+    "Workers buying bread and coffee, and children buying pens and notebooks"
+   ],
+   "oldQ": "Buổi sáng, ai ghé cửa hàng?",
+   "a": 3
+  },
+  {
+   "key": "pool-0-4",
+   "q": "Complete the summary. The shop opens at ______ and at midday Mrs Hoa ______.",
+   "o": [
+    "eight o'clock in the morning; meets farmers",
+    "six o'clock in the morning; cleans the shelves and writes new price notes",
+    "seven o'clock in the morning; goes to the market to buy goods",
+    "six o'clock in the morning; closes for a midday rest"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Cửa hàng mở cửa lúc ______ và buổi trưa bà Hoa ______.",
+   "a": 1
+  },
+  {
+   "key": "pool-0-5",
+   "q": "Mrs Hoa buys fresh eggs from farms near the town.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Bà Hoa mua trứng tươi từ các trang trại gần thị trấn.",
+   "a": 0
+  },
+  {
+   "key": "pool-0-6",
+   "q": "Why do farmers come to the shop in the afternoon?",
+   "o": [
+    "Only to drink tea",
+    "To buy salt and sugar and to sell eggs and vegetables",
+    "To borrow Mrs Hoa's exercise book",
+    "To have their bicycles repaired"
+   ],
+   "oldQ": "Vì sao nông dân tới cửa hàng vào buổi chiều?",
+   "a": 1
+  },
+  {
+   "key": "pool-0-7",
+   "q": "According to the writer, small shops like Mrs Hoa's will soon disappear.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, các cửa hàng nhỏ như của bà Hoa sẽ sớm biến mất.",
+   "a": 2
+  },
+  {
+   "key": "pool-0-8",
+   "q": "According to the passage, besides shopping, people also come to the shop to",
+   "o": [
+    "buy clothes and shoes",
+    "sign up for evening classes",
+    "learn how to count money by hand",
+    "meet and exchange news"
+   ],
+   "oldQ": "Theo bài, ngoài mua hàng, người ta tới cửa hàng còn để",
+   "a": 3
+  },
+  {
+   "key": "pool-0-9",
+   "q": "\"Take goods today, pay on Friday\" means",
+   "o": [
+    "Customers have to pay extra interest",
+    "Mrs Hoa lets families she knows well take goods on credit and pay when they receive their wages",
+    "Mrs Hoa gives a discount on Fridays",
+    "The shop is only open until Friday"
+   ],
+   "oldQ": "“Lấy hàng hôm nay, trả tiền thứ Sáu” có nghĩa là gì?",
+   "a": 1
+  },
+  {
+   "key": "pool-0-10",
+   "q": "In the morning, children come to the shop to buy bread.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Buổi sáng, trẻ em tới cửa hàng mua bánh mì.",
+   "a": 1
+  },
+  {
+   "key": "pool-0-11",
+   "q": "Complete the summary. Mrs Hoa writes prices on ______ and keeps her notes in ______.",
+   "o": [
+    "small pieces of paper; a phone",
+    "plastic cards; a bank book",
+    "small pieces of paper; an old exercise book",
+    "a large board; a computer"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Bà Hoa viết giá lên ______ và ghi chép vào ______.",
+   "a": 2
+  },
+  {
+   "key": "pool-0-12",
+   "q": "Which group buys pencils and notebooks before school?",
+   "o": [
+    "Farmers",
+    "Young mothers",
+    "Workers",
+    "Children"
+   ],
+   "oldQ": "Nhóm nào mua bút chì và vở trước giờ học?",
+   "a": 3
+  },
+  {
+   "key": "pool-1-0",
+   "q": "Why does Minh want to learn to ride a bicycle?",
+   "o": [
+    "Because his friends laughed at him",
+    "To save money, stay healthier and enjoy the morning",
+    "To travel far away",
+    "Because his company made him do it"
+   ],
+   "oldQ": "Vì sao Minh muốn học đi xe đạp?",
+   "a": 1
+  },
+  {
+   "key": "pool-1-1",
+   "q": "According to the passage, as a child Minh did not learn to ride a bicycle because",
+   "o": [
+    "his family did not have a bicycle",
+    "he preferred travelling by bus",
+    "he was afraid of falling",
+    "he lived in a tall building with no safe place to practise"
+   ],
+   "oldQ": "Theo bài, khi còn nhỏ Minh không học đi xe đạp vì",
+   "a": 3
+  },
+  {
+   "key": "pool-1-2",
+   "q": "In his first lesson, Minh kept his balance for more than a minute.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Buổi học đầu tiên, Minh giữ thăng bằng được hơn một phút.",
+   "a": 1
+  },
+  {
+   "key": "pool-1-3",
+   "q": "What is the most important rule Tuan taught Minh?",
+   "o": [
+    "Pedal really fast",
+    "Look ahead, not down at the wheels",
+    "Always squeeze the brakes",
+    "Ride in the evening"
+   ],
+   "oldQ": "Quy tắc quan trọng nhất Tuan dạy Minh là gì?",
+   "a": 1
+  },
+  {
+   "key": "pool-1-4",
+   "q": "Complete the summary. In the second lesson, Minh pedalled slowly while Tuan ______.",
+   "o": [
+    "held the back of the seat",
+    "ran alongside him",
+    "filmed a video",
+    "rode a bicycle in front of him"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Buổi học thứ hai, Minh đạp chậm trong khi Tuan ______.",
+   "a": 0
+  },
+  {
+   "key": "pool-1-5",
+   "q": "Between lessons, Minh practised on busy streets at rush hour.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Giữa các buổi học, Minh tập trên đường phố đông xe vào giờ cao điểm.",
+   "a": 1
+  },
+  {
+   "key": "pool-1-6",
+   "q": "After one month, what could Minh do?",
+   "o": [
+    "Ride without a helmet",
+    "Ride to the park near his office in about 15 minutes",
+    "Ride on busy roads",
+    "Teach other people to ride"
+   ],
+   "oldQ": "Sau một tháng, Minh có thể làm gì?",
+   "a": 1
+  },
+  {
+   "key": "pool-1-7",
+   "q": "According to the writer, adults learn to ride a bicycle faster than children.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, người lớn học đi xe đạp nhanh hơn trẻ em.",
+   "a": 1
+  },
+  {
+   "key": "pool-1-8",
+   "q": "According to the passage, the best change for Minh was",
+   "o": [
+    "he slept less",
+    "he saved a lot of money",
+    "his legs became stronger",
+    "his mornings: instead of waiting for a crowded bus, he rides slowly past trees and lakes"
+   ],
+   "oldQ": "Theo bài, thay đổi tốt nhất với Minh là",
+   "a": 3
+  },
+  {
+   "key": "pool-1-9",
+   "q": "What is Minh's practical advice for adults who want to learn late?",
+   "o": [
+    "Learn only from videos",
+    "Buy the most expensive bicycle",
+    "Find an empty place, ask a patient friend to help, wear a helmet, and practise a little every day",
+    "Practise once for a very long time and then stop"
+   ],
+   "oldQ": "Lời khuyên thực tế của Minh cho người lớn muốn học muộn là gì?",
+   "a": 2
+  },
+  {
+   "key": "pool-1-10",
+   "q": "Minh always wears a helmet when he rides.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Minh luôn đội mũ bảo hiểm khi đi xe.",
+   "a": 0
+  },
+  {
+   "key": "pool-1-11",
+   "q": "Complete the summary. In the third lesson, Tuan let go and Minh rode alone for almost ______.",
+   "o": [
+    "twenty minutes",
+    "twenty metres",
+    "two hundred metres",
+    "two kilometres"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Buổi học thứ ba, Tuan buông tay và Minh tự đi được gần ______.",
+   "a": 1
+  },
+  {
+   "key": "pool-1-12",
+   "q": "Who taught Minh to ride a bicycle?",
+   "o": [
+    "His friend, Tuan",
+    "A professional coach",
+    "A colleague from his office",
+    "A school teacher"
+   ],
+   "oldQ": "Ai dạy Minh đi xe đạp?",
+   "a": 0
+  },
+  {
+   "key": "pool-2-0",
+   "q": "Approximately how large is the school garden plot?",
+   "o": [
+    "20 square metres",
+    "50 square metres",
+    "100 square metres",
+    "10 square metres"
+   ],
+   "oldQ": "Mảnh đất vườn trường rộng khoảng bao nhiêu?",
+   "a": 0
+  },
+  {
+   "key": "pool-2-1",
+   "q": "According to the passage, what did the students only do in the first two weeks?",
+   "o": [
+    "sow seeds",
+    "clean the land, remove stones and mix the soil with compost",
+    "water the plants every morning",
+    "sell vegetables at the school fair"
+   ],
+   "oldQ": "Theo bài, hai tuần đầu học sinh chỉ làm gì?",
+   "a": 1
+  },
+  {
+   "key": "pool-2-2",
+   "q": "Class 6B used chemicals to kill the insects that ate the lettuce.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Lớp 6B dùng thuốc hóa học để diệt sâu ăn rau diếp.",
+   "a": 1
+  },
+  {
+   "key": "pool-2-3",
+   "q": "Why did the students plant garlic near the vegetables?",
+   "o": [
+    "Because garlic is the easiest to grow",
+    "Because Mrs Lan asked them to grow many kinds",
+    "Because garlic sells for a high price",
+    "Because the strong smell of garlic keeps many insects away"
+   ],
+   "oldQ": "Vì sao học sinh trồng tỏi gần rau?",
+   "a": 3
+  },
+  {
+   "key": "pool-2-4",
+   "q": "Complete the summary. The students watered the plants every ______ and wrote down the height of the plants on ______.",
+   "o": [
+    "evening; every day",
+    "morning before lessons; Friday",
+    "afternoon after lessons; Monday",
+    "midday; the end of the month"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Học sinh tưới cây mỗi ______ và ghi chiều cao cây vào ______.",
+   "a": 1
+  },
+  {
+   "key": "pool-2-5",
+   "q": "The first harvest in May consisted of two kilograms of lettuce and one kilogram of tomatoes.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Vụ thu hoạch đầu tiên vào tháng Năm gồm hai ki-lô-gam rau diếp và một ki-lô-gam cà chua.",
+   "a": 0
+  },
+  {
+   "key": "pool-2-6",
+   "q": "According to Mrs Lan, what was the best lesson from the garden?",
+   "o": [
+    "How to make compost",
+    "The students learned to work together, share tools and wait patiently for results",
+    "The students liked eating vegetables more",
+    "How to grow tomatoes"
+   ],
+   "oldQ": "Theo cô Lan, bài học hay nhất từ vườn là gì?",
+   "a": 1
+  },
+  {
+   "key": "pool-2-7",
+   "q": "According to the writer, all the students in the school now like eating vegetables.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, mọi học sinh trong trường hiện đều thích ăn rau.",
+   "a": 2
+  },
+  {
+   "key": "pool-2-8",
+   "q": "According to the passage, how did the garden change the way the school deals with waste?",
+   "o": [
+    "The school hired a company to clear the rubbish",
+    "The students took the rubbish home",
+    "The school burned all the waste",
+    "The students separated vegetable waste into a compost box, and the compost went back to the garden"
+   ],
+   "oldQ": "Theo bài, vườn đã thay đổi cách trường xử lý rác như thế nào?",
+   "a": 3
+  },
+  {
+   "key": "pool-2-9",
+   "q": "What does class 6B plan to do this year?",
+   "o": [
+    "Grow more beans, cucumbers and sunflowers and teach class 6A how to start a garden",
+    "Sell the whole garden",
+    "Move the garden to the front of the school",
+    "Grow only lettuce"
+   ],
+   "oldQ": "Năm nay lớp 6B dự định làm gì thêm?",
+   "a": 0
+  },
+  {
+   "key": "pool-2-10",
+   "q": "Class 6B wants to sell some herbs at the school fair to buy new watering cans.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Lớp 6B muốn bán một số thảo mộc ở hội chợ trường để mua bình tưới mới.",
+   "a": 0
+  },
+  {
+   "key": "pool-2-11",
+   "q": "Complete the summary. Before the project, lunch leftovers were put into ______; now vegetable waste is separated into ______.",
+   "o": [
+    "many small bins; the garden",
+    "a compost box; a big bin",
+    "the garden; a big bin",
+    "one big bin; a compost box"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Trước dự án, rác thừa bữa trưa được bỏ vào ______; nay rác rau được tách vào ______.",
+   "a": 3
+  },
+  {
+   "key": "pool-2-12",
+   "q": "Which group looked after one vegetable bed?",
+   "o": [
+    "The whole class looked after one bed together",
+    "Only Mrs Lan looked after it",
+    "Each student looked after one bed",
+    "Each group of five students looked after one bed"
+   ],
+   "oldQ": "Nhóm nào chăm sóc một luống rau?",
+   "a": 3
+  },
+  {
+   "key": "pool-2-13",
+   "q": "Why does Mrs Lan believe the garden will continue after class 6B moves up?",
+   "o": [
+    "Because Mrs Lan will keep teaching class 6B",
+    "Because the school will hire a gardener",
+    "Because younger students have already asked when they can have their own beds",
+    "Because the garden has made a lot of money"
+   ],
+   "oldQ": "Vì sao cô Lan tin vườn sẽ tiếp tục sau khi lớp 6B lên lớp?",
+   "a": 2
+  },
+  {
+   "key": "pool-3-0",
+   "q": "According to transport researchers, what could many short car trips be replaced by?",
+   "o": [
+    "Walking for 20–30 minutes",
+    "Mountain biking",
+    "Working from home all week",
+    "Taking a long-distance bus"
+   ],
+   "oldQ": "Theo các nhà nghiên cứu giao thông, nhiều chuyến đi xe ngắn có thể thay bằng gì?",
+   "a": 0
+  },
+  {
+   "key": "pool-3-1",
+   "q": "According to the passage, walking to work is also a practical answer to which city problems?",
+   "o": [
+    "Traffic jams, air pollution and the rising cost of road building",
+    "A shortage of schools",
+    "Rising house prices",
+    "A shortage of cycle parking"
+   ],
+   "oldQ": "Theo bài, đi bộ đi làm còn là đáp án thực tế cho vấn đề nào của thành phố?",
+   "a": 0
+  },
+  {
+   "key": "pool-3-2",
+   "q": "Walking briskly for at least 30 minutes a day helps the heart become stronger and improves sleep.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Đi bộ nhanh ít nhất 30 phút mỗi ngày giúp tim khỏe hơn và ngủ tốt hơn.",
+   "a": 0
+  },
+  {
+   "key": "pool-3-3",
+   "q": "Why is walking more suitable as daily exercise than going to the gym?",
+   "o": [
+    "Because walking is faster",
+    "Because walking costs nothing and fits naturally into the journey to work",
+    "Because gyms are always crowded",
+    "Because doctors require it"
+   ],
+   "oldQ": "Vì sao đi bộ phù hợp làm bài tập hằng ngày hơn tới phòng gym?",
+   "a": 1
+  },
+  {
+   "key": "pool-3-4",
+   "q": "Complete the summary. One bus carries as many people as ______ cars, and a pedestrian needs ______ road space than any vehicle.",
+   "o": [
+    "forty; far less",
+    "ten; more",
+    "forty; more",
+    "ten; far less"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Một xe buýt chở số người bằng ______ xe hơi, và người đi bộ cần ______ diện tích đường hơn bất kỳ phương tiện nào.",
+   "a": 0
+  },
+  {
+   "key": "pool-3-5",
+   "q": "Pedestrians visit local shops more often than drivers.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Người đi bộ ghé cửa hàng địa phương thường xuyên hơn tài xế.",
+   "a": 0
+  },
+  {
+   "key": "pool-3-6",
+   "q": "What makes walking to work difficult in hot climates?",
+   "o": [
+    "The roads are too long",
+    "People arrive sweaty and need somewhere to change into dry clothes",
+    "There are no trees",
+    "Buses are too cheap"
+   ],
+   "oldQ": "Điều gì khiến đi bộ đi làm khó khăn ở xứ nóng?",
+   "a": 1
+  },
+  {
+   "key": "pool-3-7",
+   "q": "According to the writer, all cities already have safe pavements for pedestrians.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, mọi thành phố đều đã có vỉa hè an toàn cho người đi bộ.",
+   "a": 1
+  },
+  {
+   "key": "pool-3-8",
+   "q": "According to the passage, what did the successful cities do for pedestrians?",
+   "o": [
+    "Widened pavements, planted trees for shade, built safe crossings, and provided showers and lockers",
+    "Banned cars completely",
+    "Built more motorways",
+    "Only advised people to walk more"
+   ],
+   "oldQ": "Theo bài, các thành phố thành công đã làm gì cho người đi bộ?",
+   "a": 0
+  },
+  {
+   "key": "pool-3-9",
+   "q": "What is the general lesson from the successful cities?",
+   "o": [
+    "When walking is safe, pleasant and practical, many people choose it on their own",
+    "Cars must be banned before people will walk",
+    "Walking does not help to reduce traffic jams",
+    "Walking only works in small cities"
+   ],
+   "oldQ": "Bài học chung rút ra từ các thành phố thành công là gì?",
+   "a": 0
+  },
+  {
+   "key": "pool-3-10",
+   "q": "Walkers are less likely to gain weight over time because they move on every working day.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Người đi bộ ít có khả năng tăng cân theo thời gian vì họ vận động mỗi ngày làm việc.",
+   "a": 0
+  },
+  {
+   "key": "pool-3-11",
+   "q": "Complete the summary. When more people walk, streets become ______ and ______ for children and older people.",
+   "o": [
+    "quieter; safer",
+    "more crowded; more dangerous",
+    "wider; more expensive",
+    "darker; emptier"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Khi nhiều người đi bộ hơn, đường phố trở nên ______ và ______ hơn cho trẻ em và người lớn tuổi.",
+   "a": 0
+  },
+  {
+   "key": "pool-3-12",
+   "q": "Which group tends to buy everything in one large trip to a supermarket outside the centre?",
+   "o": [
+    "Bus passengers",
+    "Children",
+    "Pedestrians",
+    "Drivers"
+   ],
+   "oldQ": "Nhóm nào có xu hướng mua mọi thứ trong một chuyến lớn tới siêu thị ngoài trung tâm?",
+   "a": 3
+  },
+  {
+   "key": "pool-4-0",
+   "q": "According to the passage, why do people still order takeaway several times a week even though they enjoy home-cooked meals more?",
+   "o": [
+    "Because of time, energy and habit more than taste",
+    "Because cooking at home is more expensive",
+    "Because nobody knows how to cook",
+    "Because food from restaurants is much tastier"
+   ],
+   "oldQ": "Theo bài, vì sao người ta vẫn đặt đồ ăn ngoài nhiều lần mỗi tuần dù thích cơm nhà hơn?",
+   "a": 0
+  },
+  {
+   "key": "pool-4-1",
+   "q": "According to the passage, the strongest argument for cooking at home is that",
+   "o": [
+    "the cook controls exactly how much salt, oil and sugar goes into a dish and can use fresh vegetables",
+    "cooking at home requires no shopping",
+    "home-cooked food is always tastier than restaurant food",
+    "cooking at home is faster"
+   ],
+   "oldQ": "Theo bài, lập luận mạnh nhất cho nấu ăn ở nhà là",
+   "a": 0
+  },
+  {
+   "key": "pool-4-2",
+   "q": "People who cook at home at least five times a week tend to eat more vegetables and less fried food.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Người nấu ở nhà ít nhất năm lần mỗi tuần có xu hướng ăn nhiều rau hơn và ít đồ chiên hơn.",
+   "a": 0
+  },
+  {
+   "key": "pool-4-3",
+   "q": "What real advantage does eating out have?",
+   "o": [
+    "It helps you lose weight",
+    "It is cheaper than cooking at home",
+    "It saves the time spent shopping, preparing and washing up, and turns an ordinary evening into a social occasion with friends",
+    "It is healthier"
+   ],
+   "oldQ": "Ăn ngoài có lợi thế thật nào?",
+   "a": 2
+  },
+  {
+   "key": "pool-4-4",
+   "q": "Complete the summary. The ingredients for four servings at home usually cost less than ______ restaurant meals.",
+   "o": [
+    "four",
+    "six",
+    "ten",
+    "two"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Nguyên liệu nấu bốn phần ăn ở nhà thường rẻ hơn ______ bữa ăn nhà hàng.",
+   "a": 3
+  },
+  {
+   "key": "pool-4-5",
+   "q": "According to nutritionists, the problem is eating out in general rather than how often it happens.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Theo các chuyên gia dinh dưỡng, vấn đề là ăn ngoài nói chung chứ không phải tần suất ăn ngoài.",
+   "a": 1
+  },
+  {
+   "key": "pool-4-6",
+   "q": "Why are restaurant portions a problem?",
+   "o": [
+    "Because restaurants only serve fried food",
+    "Because the portions are too small",
+    "Because a restaurant serving of pasta can contain twice the energy of a home serving",
+    "Because restaurants do not use vegetables"
+   ],
+   "oldQ": "Vì sao khẩu phần nhà hàng gây vấn đề?",
+   "a": 2
+  },
+  {
+   "key": "pool-4-7",
+   "q": "According to the author, people should stop eating out completely.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, mọi người nên ngừng ăn ngoài hoàn toàn.",
+   "a": 1
+  },
+  {
+   "key": "pool-4-8",
+   "q": "According to the passage, what helps people cook more often than willpower is",
+   "o": [
+    "eating out less",
+    "buying expensive food",
+    "planning: deciding the week's meals on Sunday and keeping basic ingredients at home",
+    "watching many cooking videos"
+   ],
+   "oldQ": "Theo bài, điều giúp người ta nấu ăn thường xuyên hơn ý chí là",
+   "a": 2
+  },
+  {
+   "key": "pool-4-9",
+   "q": "How long does a simple meal of rice, vegetables and fish take, according to the passage?",
+   "o": [
+    "45 minutes",
+    "60 minutes",
+    "10 minutes",
+    "20 minutes"
+   ],
+   "oldQ": "Bữa ăn đơn giản gồm cơm, rau và cá mất bao lâu theo bài?",
+   "a": 3
+  },
+  {
+   "key": "pool-4-10",
+   "q": "Restaurant food usually contains more salt, sugar and oil than a home version of the same dish.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Đồ ăn nhà hàng thường có nhiều muối, đường và dầu hơn phiên bản nấu ở nhà của cùng món.",
+   "a": 0
+  },
+  {
+   "key": "pool-4-11",
+   "q": "Complete the summary. Eating out as a daily habit makes weight and ______ tend to rise.",
+   "o": [
+    "blood pressure",
+    "height",
+    "memory",
+    "eyesight"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Ăn ngoài thành thói quen hằng ngày khiến cân nặng và ______ có xu hướng tăng.",
+   "a": 0
+  },
+  {
+   "key": "pool-4-12",
+   "q": "Which is an example of a dish that is hard to cook yourself and that eating out offers?",
+   "o": [
+    "Boiled eggs",
+    "Bread",
+    "Rice and vegetables",
+    "Sushi and wood-fired pizza"
+   ],
+   "oldQ": "Ví dụ nào cho món người ta khó tự nấu được mà ăn ngoài mang lại?",
+   "a": 3
+  },
+  {
+   "key": "pool-5-0",
+   "q": "Why did the city council want to close the library on Maple Street?",
+   "o": [
+    "To save money",
+    "Because few people visited it",
+    "Because the central library is bigger",
+    "Because the library was too old"
+   ],
+   "oldQ": "Vì sao hội đồng thành phố muốn đóng cửa thư viện phố Maple?",
+   "a": 0
+  },
+  {
+   "key": "pool-5-1",
+   "q": "According to the passage, how big is the Maple Street library?",
+   "o": [
+    "Only one newspaper reading room",
+    "Only for children",
+    "Very large, with hundreds of thousands of books",
+    "Only two rooms and about eight thousand books"
+   ],
+   "oldQ": "Theo bài, thư viện phố Maple có quy mô như thế nào?",
+   "a": 3
+  },
+  {
+   "key": "pool-5-2",
+   "q": "The campaign to save the library succeeded and the library stayed open.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Chiến dịch giữ thư viện đã thành công và thư viện vẫn mở cửa.",
+   "a": 0
+  },
+  {
+   "key": "pool-5-3",
+   "q": "How is a neighbourhood library different from a large central library?",
+   "o": [
+    "A neighbourhood library is part of people's daily routine",
+    "The central library is free while the neighbourhood library charges a fee",
+    "The neighbourhood library only opens at weekends",
+    "The neighbourhood library has more books"
+   ],
+   "oldQ": "Điểm khác biệt của thư viện khu phố so với thư viện trung tâm lớn là gì?",
+   "a": 0
+  },
+  {
+   "key": "pool-5-4",
+   "q": "Complete the summary. Librarians know their readers by ______ and can suggest a book that fits a child's exact ______.",
+   "o": [
+    "address; school",
+    "occupation; language",
+    "name; reading level",
+    "age; interests"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Thủ thư biết độc giả theo ______ và có thể gợi ý sách phù hợp với ______ đọc chính xác của trẻ.",
+   "a": 2
+  },
+  {
+   "key": "pool-5-5",
+   "q": "Small libraries reduce inequality because every family can buy books and fast internet.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Thư viện nhỏ giúp giảm bất bình đẳng vì mọi gia đình đều có thể mua sách và internet nhanh.",
+   "a": 1
+  },
+  {
+   "key": "pool-5-6",
+   "q": "What did research in several countries find about children who live near a library?",
+   "o": [
+    "They read more, and read better, than children in similar areas without a library",
+    "They only read comics",
+    "They do not need to go to school",
+    "They read less"
+   ],
+   "oldQ": "Nghiên cứu ở vài nước thấy gì về trẻ sống gần thư viện?",
+   "a": 0
+  },
+  {
+   "key": "pool-5-7",
+   "q": "According to the critics, libraries are no longer necessary because all information can be found online.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo các nhà phê bình, thư viện không còn cần thiết vì mọi thông tin đều có trên mạng.",
+   "a": 0
+  },
+  {
+   "key": "pool-5-8",
+   "q": "According to the passage, librarians reply to the critics that the internet gives information but does not always give",
+   "o": [
+    "understanding: knowing which result to trust and how to judge sources",
+    "computers",
+    "a quiet place to sit",
+    "free books"
+   ],
+   "oldQ": "Theo bài, thủ thư trả lời phê bình rằng internet cho thông tin nhưng không luôn cho",
+   "a": 0
+  },
+  {
+   "key": "pool-5-9",
+   "q": "How many days a week does the Maple Street library now open?",
+   "o": [
+    "6 days",
+    "7 days",
+    "3 days",
+    "5 days"
+   ],
+   "oldQ": "Hiện thư viện phố Maple mở cửa mấy ngày mỗi tuần?",
+   "a": 0
+  },
+  {
+   "key": "pool-5-10",
+   "q": "Volunteers do most of the work at the Maple Street library.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Tình nguyện viên làm phần lớn công việc ở thư viện phố Maple.",
+   "a": 0
+  },
+  {
+   "key": "pool-5-11",
+   "q": "Complete the summary. The library runs homework help, language practice and ______ for teenagers.",
+   "o": [
+    "a café",
+    "a small book club",
+    "swimming lessons",
+    "a gym"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Thư viện chạy các hoạt động giúp làm bài tập, luyện ngôn ngữ và ______ cho thanh thiếu niên.",
+   "a": 1
+  },
+  {
+   "key": "pool-5-12",
+   "q": "Who runs reading clubs for children at the neighbourhood library?",
+   "o": [
+    "Retired teachers",
+    "The city council",
+    "Parents who have just moved in",
+    "Pupils"
+   ],
+   "oldQ": "Ai tổ chức câu lạc bộ đọc cho trẻ em ở thư viện khu phố?",
+   "a": 0
+  },
+  {
+   "key": "pool-5-13",
+   "q": "What wider point can be drawn from the story of the Maple Street library?",
+   "o": [
+    "A neighbourhood needs a free, quiet place where anyone can learn, and where learning is treated as something shared, not bought",
+    "A library needs a large budget to survive",
+    "Only children need libraries",
+    "A neighbourhood only needs roads and shops"
+   ],
+   "oldQ": "Điểm rộng hơn rút ra từ câu chuyện thư viện phố Maple là gì?",
+   "a": 0
+  },
+  {
+   "key": "pool-6-0",
+   "q": "According to the passage, what is bees' more important contribution than honey?",
+   "o": [
+    "Making beautiful nests",
+    "Making a buzzing sound",
+    "Making beeswax",
+    "Pollination: carrying pollen from one flower to another"
+   ],
+   "oldQ": "Theo bài, đóng góp quan trọng hơn mật ong của ong là gì?",
+   "a": 3
+  },
+  {
+   "key": "pool-6-1",
+   "q": "According to the passage, without bees' pollination work, many kinds of fruit, vegetables and nuts would",
+   "o": [
+    "grow faster",
+    "become cheaper",
+    "become rare and expensive, and some would disappear from everyday diets",
+    "taste better"
+   ],
+   "oldQ": "Theo bài, nếu không có công việc thụ phấn của ong, nhiều loại trái cây, rau và hạt sẽ",
+   "a": 2
+  },
+  {
+   "key": "pool-6-2",
+   "q": "A single honeybee colony can contain fifty thousand bees.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Một đàn ong mật có thể chứa năm mươi nghìn con ong.",
+   "a": 0
+  },
+  {
+   "key": "pool-6-3",
+   "q": "Why do farmers rent hives during blossom season?",
+   "o": [
+    "To sell the honey",
+    "To place colonies beside the trees for a few crucial weeks for pollination",
+    "To drive birds away",
+    "For tourism"
+   ],
+   "oldQ": "Vì sao nông dân thuê tổ ong trong mùa hoa nở?",
+   "a": 1
+  },
+  {
+   "key": "pool-6-4",
+   "q": "Complete the summary. Almonds, apples, blueberries, cucumbers and pumpkins all depend heavily on ______, and bees do most of that work.",
+   "o": [
+    "rain",
+    "fertiliser",
+    "machinery",
+    "insect pollinators"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Hạnh nhân, táo, việt quất, dưa chuột và bí ngô đều phụ thuộc nhiều vào ______, và ong làm phần lớn công việc đó.",
+   "a": 3
+  },
+  {
+   "key": "pool-6-5",
+   "q": "Bee numbers are falling for one single cause only: pesticides.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Số lượng ong giảm chỉ do một nguyên nhân duy nhất là thuốc trừ sâu.",
+   "a": 1
+  },
+  {
+   "key": "pool-6-6",
+   "q": "How do pesticides harm bees, according to the passage?",
+   "o": [
+    "They make bees hibernate for longer",
+    "They make flowers bloom earlier",
+    "They kill bees immediately",
+    "They weaken bees' navigation so that foragers cannot find their way home"
+   ],
+   "oldQ": "Thuốc trừ sâu gây hại cho ong như thế nào theo bài?",
+   "a": 3
+  },
+  {
+   "key": "pool-6-7",
+   "q": "According to the writer, climate change can make flowers bloom earlier while bees are still inactive.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, biến đổi khí hậu có thể khiến hoa nở sớm hơn trong khi ong vẫn chưa hoạt động.",
+   "a": 0
+  },
+  {
+   "key": "pool-6-8",
+   "q": "According to the passage, scientists describe the decline in bees as",
+   "o": [
+    "a problem only in cities",
+    "a problem only for farmers",
+    "a chain reaction: remove the pollinator link, and several other links weaken",
+    "a temporary phenomenon"
+   ],
+   "oldQ": "Theo bài, các nhà khoa học mô tả sự suy giảm ong như",
+   "a": 2
+  },
+  {
+   "key": "pool-6-9",
+   "q": "How can gardeners help bees?",
+   "o": [
+    "By planting lavender and herbs, and avoiding spraying pesticides during blossom time",
+    "By keeping bees indoors",
+    "By watering every day",
+    "By cutting down all the weeds"
+   ],
+   "oldQ": "Người làm vườn có thể giúp ong bằng cách nào?",
+   "a": 0
+  },
+  {
+   "key": "pool-6-10",
+   "q": "Protecting bees is only about saving one insect species, and has nothing to do with the whole food web.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Bảo vệ ong chỉ là cứu một loài côn trùng, không liên quan tới toàn bộ lưới thức ăn.",
+   "a": 1
+  },
+  {
+   "key": "pool-6-11",
+   "q": "Complete the summary. Farmers can leave strips of wildflowers at ______, and cities can plant pollinator-friendly flowers in ______.",
+   "o": [
+    "river banks; airports",
+    "field edges; parks",
+    "the middle of fields; motorways",
+    "house gardens; car parks"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Nông dân có thể để lại dải hoa dại ở ______, thành phố có thể trồng hoa thân thiện với loài thụ phấn ở ______.",
+   "a": 1
+  },
+  {
+   "key": "pool-6-12",
+   "q": "Which group pays beekeepers to place hives beside the trees?",
+   "o": [
+    "Balcony gardeners",
+    "Farmers with orchards",
+    "Honey sellers",
+    "Scientists"
+   ],
+   "oldQ": "Nhóm nào trả tiền cho người nuôi ong để đặt tổ cạnh cây?",
+   "a": 1
+  },
+  {
+   "key": "pool-7-0",
+   "q": "According to the passage, where is the real price of a cheap T-shirt paid?",
+   "o": [
+    "In advertising costs",
+    "In shops",
+    "In rivers polluted with dye, in low-paid garment workers, and in wardrobes full of clothes that are rarely worn",
+    "In import taxes"
+   ],
+   "oldQ": "Theo bài, giá thật của áo phông rẻ được trả ở đâu?",
+   "a": 2
+  },
+  {
+   "key": "pool-7-1",
+   "q": "According to the passage, compared with twenty years ago, people now buy clothes",
+   "o": [
+    "in smaller quantities, but of better quality",
+    "half as many",
+    "twice as many, and keep each item for only half as long",
+    "in the same quantities, but at higher prices"
+   ],
+   "oldQ": "Theo bài, so với hai mươi năm trước, người ta nay mua quần áo",
+   "a": 2
+  },
+  {
+   "key": "pool-7-2",
+   "q": "Producing one cotton shirt can use as much water as one person drinks in two and a half years.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Sản xuất một áo sơ mi cotton có thể dùng lượng nước bằng một người uống trong hai năm rưỡi.",
+   "a": 0
+  },
+  {
+   "key": "pool-7-3",
+   "q": "What is the problem with synthetic fibres such as polyester?",
+   "o": [
+    "They are too expensive",
+    "They need a great deal of water",
+    "They are made from oil, and every wash releases tiny plastic fibres into rivers and seas",
+    "They cannot be dyed"
+   ],
+   "oldQ": "Sợi tổng hợp như polyester có vấn đề gì?",
+   "a": 2
+  },
+  {
+   "key": "pool-7-4",
+   "q": "Complete the summary. Dyeing adds a further burden because factories in some countries release coloured wastewater into rivers, harming ______ and ______ who depend on that water.",
+   "o": [
+    "plants; customers",
+    "fish; farmers",
+    "birds; tailors",
+    "fish; brand owners"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Nhuộm vải gây thêm gánh nặng vì nhà máy ở một số nước xả nước thải có màu ra sông, gây hại cho ______ và ______ phụ thuộc vào nguồn nước đó.",
+   "a": 1
+  },
+  {
+   "key": "pool-7-5",
+   "q": "Fast-fashion garment workers often work 12 hours a day in hot buildings for pay that barely covers food and rent.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Công nhân may thời trang nhanh thường làm việc 12 giờ mỗi ngày trong tòa nhà nóng với lương vừa đủ ăn và thuê nhà.",
+   "a": 0
+  },
+  {
+   "key": "pool-7-6",
+   "q": "When a brand demands a new design in three weeks instead of three months, what happens?",
+   "o": [
+    "The fabric quality improves",
+    "The selling price rises",
+    "Workers' wages rise",
+    "Factories rush, overtime increases, and safety checks are skipped"
+   ],
+   "oldQ": "Khi thương hiệu đòi mẫu mới trong ba tuần thay vì ba tháng, điều gì xảy ra?",
+   "a": 3
+  },
+  {
+   "key": "pool-7-7",
+   "q": "According to campaigners, shoppers alone are to blame for the fast-fashion system.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo các nhà vận động, chỉ người mua sắm mới đáng trách cho hệ thống thời trang nhanh.",
+   "a": 1
+  },
+  {
+   "key": "pool-7-8",
+   "q": "According to the passage, why are old clothes rarely recycled into new clothes?",
+   "o": [
+    "Because mixed fibres are hard to separate",
+    "Because recycling is banned",
+    "Because old clothes are too dirty",
+    "Because nobody wants to wear old clothes"
+   ],
+   "oldQ": "Theo bài, vì sao quần áo cũ hiếm khi được tái chế thành quần áo mới?",
+   "a": 0
+  },
+  {
+   "key": "pool-7-9",
+   "q": "What is the single most effective step for change, according to the passage?",
+   "o": [
+    "Only buying expensive clothes",
+    "Washing clothes every day",
+    "Stopping buying clothes altogether",
+    "Buying fewer, better-made clothes and wearing them for longer"
+   ],
+   "oldQ": "Bước hiệu quả nhất để thay đổi theo bài là gì?",
+   "a": 3
+  },
+  {
+   "key": "pool-7-10",
+   "q": "Washing clothes less often and at lower temperatures helps.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Giặt quần áo ít lần hơn và ở nhiệt độ thấp hơn giúp ích.",
+   "a": 0
+  },
+  {
+   "key": "pool-7-11",
+   "q": "Complete the summary. Old clothes are usually burned, buried, or shipped abroad, where they pile up in markets that ______ sell them.",
+   "o": [
+    "only",
+    "always",
+    "cannot",
+    "can easily"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Quần áo cũ thường bị đốt, chôn hoặc vận chuyển ra nước ngoài, nơi chúng chất đống ở các chợ ______ bán được chúng.",
+   "a": 2
+  },
+  {
+   "key": "pool-7-12",
+   "q": "Who publishes factory lists and repair services, according to the passage?",
+   "o": [
+    "Workers",
+    "Shoppers",
+    "Some brands",
+    "The government"
+   ],
+   "oldQ": "Ai công bố danh sách nhà máy và dịch vụ sửa chữa theo bài?",
+   "a": 2
+  },
+  {
+   "key": "pool-8-0",
+   "q": "What is the urban heat island effect, according to the passage?",
+   "o": [
+    "The centre of a city is up to 5 degrees hotter than the surrounding countryside on a hot summer night",
+    "Air conditioners make the city cooler",
+    "Trees make the city hotter",
+    "The city is colder than the countryside"
+   ],
+   "oldQ": "Hiệu ứng đảo nhiệt đô thị là gì theo bài?",
+   "a": 0
+  },
+  {
+   "key": "pool-8-1",
+   "q": "According to the passage, the costly vicious cycle of air conditioning is",
+   "o": [
+    "the hotter the city, the more air conditioners run, and the more air conditioners run, the hotter the streets become",
+    "the more air conditioners run, the cooler the city becomes",
+    "the more trees there are, the fewer air conditioners there are",
+    "the longer the night, the hotter the city becomes"
+   ],
+   "oldQ": "Theo bài, vòng luẩn quẩn tốn kém của điều hòa là",
+   "a": 0
+  },
+  {
+   "key": "pool-8-2",
+   "q": "A single large tree can cool the air around it as effectively as several small air conditioners.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Một cây lớn có thể làm mát không khí xung quanh hiệu quả như vài máy điều hòa nhỏ.",
+   "a": 0
+  },
+  {
+   "key": "pool-8-3",
+   "q": "How do trees cool the air?",
+   "o": [
+    "By absorbing rainwater",
+    "By blocking the wind",
+    "Only by shade",
+    "By shade and by evaporation from their leaves"
+   ],
+   "oldQ": "Cây làm mát bằng cách nào?",
+   "a": 3
+  },
+  {
+   "key": "pool-8-4",
+   "q": "Complete the summary. Tree-lined streets have been measured several degrees cooler than ______ streets nearby.",
+   "o": [
+    "crowded",
+    "wide",
+    "newly built",
+    "bare"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Đường phố có cây được đo mát hơn vài độ so với đường phố ______ gần đó.",
+   "a": 3
+  },
+  {
+   "key": "pool-8-5",
+   "q": "Fountains, ponds and narrow canals raise the temperature of the surrounding air.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Đài phun nước, ao hồ và kênh hẹp làm tăng nhiệt độ không khí xung quanh.",
+   "a": 1
+  },
+  {
+   "key": "pool-8-6",
+   "q": "Why do white roofs and pale pavements help to cool cities?",
+   "o": [
+    "Because they hold rainwater",
+    "Because they absorb sunlight",
+    "Because they reflect sunlight instead of absorbing it",
+    "Because they are cheaper"
+   ],
+   "oldQ": "Vì sao mái trắng và vỉa hè màu nhạt giúp làm mát?",
+   "a": 2
+  },
+  {
+   "key": "pool-8-7",
+   "q": "According to the writer, all cities now require reflective roofs on new public buildings.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, mọi thành phố nay đều bắt buộc mái phản xạ trên tòa nhà công mới.",
+   "a": 2
+  },
+  {
+   "key": "pool-8-8",
+   "q": "According to the passage, traditional houses in hot regions usually have",
+   "o": [
+    "glass walls",
+    "thin walls and large windows facing the sun",
+    "thick walls, small windows facing the sun, and courtyards that catch evening breezes",
+    "glass roofs and air conditioners"
+   ],
+   "oldQ": "Theo bài, nhà truyền thống ở vùng nóng thường có",
+   "a": 2
+  },
+  {
+   "key": "pool-8-9",
+   "q": "What can a well-designed district do?",
+   "o": [
+    "Increase electricity bills",
+    "Make the streets hotter",
+    "Remove air conditioning completely",
+    "Stay comfortable with far less mechanical cooling than a district of glass towers standing in full sun"
+   ],
+   "oldQ": "Khu phố thiết kế tốt có thể làm gì?",
+   "a": 3
+  },
+  {
+   "key": "pool-8-10",
+   "q": "A tree needs years to grow large, and redesigning a district takes decades.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Một cái cây cần nhiều năm để lớn, và thiết kế lại một khu phố mất nhiều thập kỷ.",
+   "a": 0
+  },
+  {
+   "key": "pool-8-11",
+   "q": "Complete the summary. Cities that combine shade, water, reflective surfaces and wind-aware design reduce both ______ and electricity ______.",
+   "o": [
+    "rain; wind",
+    "trees; water",
+    "temperatures; bills",
+    "population; taxes"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Thành phố kết hợp bóng râm, nước, bề mặt phản xạ và thiết kế đón gió sẽ giảm cả ______ và ______ điện.",
+   "a": 2
+  },
+  {
+   "key": "pool-8-12",
+   "q": "Who is most vulnerable during a heatwave, according to the passage?",
+   "o": [
+    "Healthy young people",
+    "Older people and young children",
+    "Tourists",
+    "Office workers"
+   ],
+   "oldQ": "Nhóm nào dễ bị tổn thương nhất trong đợt nắng nóng theo bài?",
+   "a": 1
+  },
+  {
+   "key": "pool-8-13",
+   "q": "Why is using more air conditioners 'a bargain that grows worse every summer'?",
+   "o": [
+    "Because air conditioners are noisy",
+    "Because air conditioners need repairs",
+    "Because air conditioners use electricity",
+    "Because air conditioners cool one room while warming the city around it"
+   ],
+   "oldQ": "Vì sao dùng nhiều điều hòa hơn là “món hời ngày càng tệ”?",
+   "a": 3
+  },
+  {
+   "key": "pool-9-0",
+   "q": "According to a common estimate in the passage, how often does a language disappear?",
+   "o": [
+    "One language every year",
+    "One language every two weeks",
+    "One language every month",
+    "One language every decade"
+   ],
+   "oldQ": "Theo một ước tính chung trong bài, tần suất một ngôn ngữ biến mất là bao nhiêu?",
+   "a": 1
+  },
+  {
+   "key": "pool-9-1",
+   "q": "According to the passage, the disappearance of a language usually begins quietly when",
+   "o": [
+    "the government bans the language",
+    "parents stop speaking their mother tongue to their children because they believe a bigger language will give them better jobs and schools",
+    "the last speaker dies",
+    "schools close"
+   ],
+   "oldQ": "Theo bài, sự biến mất của ngôn ngữ thường bắt đầu lặng lẽ khi",
+   "a": 1
+  },
+  {
+   "key": "pool-9-2",
+   "q": "Linguists warn that half of the roughly seven thousand languages spoken today could disappear by the end of this century.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Các nhà ngôn ngữ học cảnh báo một nửa trong khoảng bảy nghìn ngôn ngữ hiện nay có thể biến mất vào cuối thế kỷ này.",
+   "a": 0
+  },
+  {
+   "key": "pool-9-3",
+   "q": "Besides words, what else does a language carry, according to the passage?",
+   "o": [
+    "Only grammar",
+    "A community's knowledge of its environment, jokes, proverbs and stories about how people should live together",
+    "Only songs",
+    "Money and land"
+   ],
+   "oldQ": "Ngoài từ ngữ, một ngôn ngữ còn mang theo gì theo bài?",
+   "a": 1
+  },
+  {
+   "key": "pool-9-4",
+   "q": "Complete the summary. When children grow up without that language, they may still learn the facts in another tongue, but they lose the particular ______ their grandparents used to frame those facts.",
+   "o": [
+    "alphabet",
+    "money",
+    "way",
+    "grammar"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Khi trẻ lớn lên không có ngôn ngữ đó, các em có thể vẫn học sự kiện bằng ngôn ngữ khác nhưng mất ______ mà ông bà đã dùng để đóng khung các sự kiện đó.",
+   "a": 2
+  },
+  {
+   "key": "pool-9-5",
+   "q": "In Wales, decades of bilingual schooling and Welsh-language television have turned a language once predicted to die into one spoken daily by hundreds of thousands of people.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Ở Wales, trường song ngữ và truyền hình tiếng Wales đã biến ngôn ngữ từng được dự đoán sẽ chết thành ngôn ngữ được hàng trăm nghìn người nói hằng ngày.",
+   "a": 0
+  },
+  {
+   "key": "pool-9-6",
+   "q": "What do immersion schools in Hawaii do?",
+   "o": [
+    "Teach children entirely in Hawaiian",
+    "Teach children only in English",
+    "Close Hawaiian-language schools",
+    "Only record the last speakers"
+   ],
+   "oldQ": "Trường immersion ở Hawaii làm gì?",
+   "a": 0
+  },
+  {
+   "key": "pool-9-7",
+   "q": "According to the writer, a revived language is identical to the old language.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, ngôn ngữ được hồi sinh giống hệt ngôn ngữ cũ.",
+   "a": 1
+  },
+  {
+   "key": "pool-9-8",
+   "q": "According to the passage, supporters of language revival answer critics by saying that a language is",
+   "o": [
+    "only important to linguists",
+    "a way of making money",
+    "a luxury",
+    "part of what makes a community itself: people need to recognise themselves in the words they speak"
+   ],
+   "oldQ": "Theo bài, người ủng hộ hồi sinh ngôn ngữ trả lời phê bình rằng ngôn ngữ là",
+   "a": 3
+  },
+  {
+   "key": "pool-9-9",
+   "q": "Why is linguistic diversity a resource for everyone, according to the passage?",
+   "o": [
+    "Because all languages have the same vocabulary",
+    "Because small languages help tourism",
+    "Because small languages are easy to learn",
+    "Because a language that seems small today may hold a way of thinking that larger languages have never developed"
+   ],
+   "oldQ": "Vì sao đa dạng ngôn ngữ là tài nguyên cho mọi người theo bài?",
+   "a": 3
+  },
+  {
+   "key": "pool-9-10",
+   "q": "A recording is a photograph, not a living speaker.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Một bản ghi âm là một bức ảnh, không phải người nói sống.",
+   "a": 0
+  },
+  {
+   "key": "pool-9-11",
+   "q": "The most effective protection is not a museum or a dictionary alone, but ______: children hearing the language at home, songs and stories in it, and a reason to speak it outside school.",
+   "o": [
+    "daily use",
+    "recording",
+    "teaching grammar",
+    "translation"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Cách bảo vệ hiệu quả nhất không chỉ là bảo tàng hay từ điển mà là ______: trẻ nghe ngôn ngữ ở nhà, bài hát và câu chuyện bằng nó, và lý do nói nó ngoài trường học.",
+   "a": 0
+  },
+  {
+   "key": "pool-9-12",
+   "q": "Which is an example of the environmental knowledge that a language carries?",
+   "o": [
+    "The history of wars",
+    "Names for dozens of kinds of snow, wind or medicinal plants that no other language distinguishes",
+    "The names of large cities",
+    "International recipes"
+   ],
+   "oldQ": "Ví dụ nào cho tri thức môi trường mà ngôn ngữ mang theo?",
+   "a": 1
+  },
+  {
+   "key": "pool-10-0",
+   "q": "According to the psychologists in the passage, what is boredom?",
+   "o": [
+    "A signal: it shows that what we are doing no longer engages us and pushes us towards something more meaningful",
+    "An illness that needs treatment",
+    "A sign of laziness",
+    "A failure of character"
+   ],
+   "oldQ": "Theo các nhà tâm lý học trong bài, buồn chán là gì?",
+   "a": 0
+  },
+  {
+   "key": "pool-10-1",
+   "q": "According to the passage, a life with no boredom at all may also be a life with no",
+   "o": [
+    "quiet space in which new ideas can form",
+    "friends",
+    "money",
+    "work"
+   ],
+   "oldQ": "Theo bài, cuộc sống hoàn toàn không có buồn chán có thể cũng là cuộc sống không có",
+   "a": 0
+  },
+  {
+   "key": "pool-10-2",
+   "q": "In the well-known study, the group that was bored beforehand produced more creative uses for a paper cup than the group that went straight to the creative task.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Trong nghiên cứu nổi tiếng, nhóm buồn chán trước đó đưa ra nhiều cách dùng sáng tạo cho cốc giấy hơn nhóm làm trực tiếp nhiệm vụ sáng tạo.",
+   "a": 0
+  },
+  {
+   "key": "pool-10-3",
+   "q": "What did the researchers conclude about the bored group?",
+   "o": [
+    "They were tired, so they were less creative",
+    "They did not understand the task",
+    "Their minds had switched off",
+    "Their minds were already searching for stimulation, and that search carried over into the next activity"
+   ],
+   "oldQ": "Các nhà nghiên cứu kết luận gì về nhóm buồn chán?",
+   "a": 3
+  },
+  {
+   "key": "pool-10-4",
+   "q": "Complete the summary. Boredom does not switch the mind off; it switches it to a different kind of ______.",
+   "o": [
+    "game",
+    "looking",
+    "sleep",
+    "work"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Buồn chán không tắt trí óc; nó chuyển trí óc sang ______ khác.",
+   "a": 1
+  },
+  {
+   "key": "pool-10-5",
+   "q": "Many writers and scientists describe their best ideas arriving while they were working in a focused way at their desks.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Nhiều nhà văn và nhà khoa học mô tả ý tưởng hay nhất tới khi đang ngồi làm việc tập trung tại bàn.",
+   "a": 1
+  },
+  {
+   "key": "pool-10-6",
+   "q": "What does the example of the chemist in the passage illustrate?",
+   "o": [
+    "Reading a book while waiting for a train",
+    "Listening to music while working",
+    "A daydream about a snake biting its own tail suggesting the ring structure of benzene",
+    "Sleeping in the laboratory"
+   ],
+   "oldQ": "Ví dụ về nhà hóa học trong bài minh họa điều gì?",
+   "a": 2
+  },
+  {
+   "key": "pool-10-7",
+   "q": "According to the writer, chronic boredom always promotes creativity.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, buồn chán mạn tính luôn thúc đẩy sáng tạo.",
+   "a": 1
+  },
+  {
+   "key": "pool-10-8",
+   "q": "According to the passage, the crucial difference between good and bad boredom lies in",
+   "o": [
+    "occupation",
+    "age",
+    "control: boredom that we can escape by choosing a new activity tends to spark creativity, while boredom imposed with no way out tends to drain energy",
+    "the weather"
+   ],
+   "oldQ": "Theo bài, khác biệt quyết định giữa buồn chán tốt và xấu nằm ở",
+   "a": 2
+  },
+  {
+   "key": "pool-10-9",
+   "q": "What is the practical lesson to be drawn?",
+   "o": [
+    "Children should never be bored",
+    "We should seek boredom as much as possible",
+    "We should not seek boredom, but stop fearing short periods of it",
+    "We should fill every empty moment with entertainment"
+   ],
+   "oldQ": "Bài học thực tế rút ra là gì?",
+   "a": 2
+  },
+  {
+   "key": "pool-10-10",
+   "q": "Leaving a phone in another room during a walk can be surprisingly productive.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Để điện thoại ở phòng khác trong lúc đi bộ có thể mang lại hiệu quả bất ngờ.",
+   "a": 0
+  },
+  {
+   "key": "pool-10-11",
+   "q": "Complete the summary. The process by which the brain connects ideas that focused work keeps apart is called ______.",
+   "o": [
+    "concentration",
+    "mind-wandering",
+    "sleep",
+    "memory"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Quá trình não kết nối các ý tưởng mà công việc tập trung giữ tách biệt được gọi là ______.",
+   "a": 1
+  },
+  {
+   "key": "pool-10-12",
+   "q": "Which is an example of boredom that can be escaped?",
+   "o": [
+    "A person trapped in work with no progress",
+    "A worker forbidden to change a monotonous task for a year",
+    "A child told to sit still with nothing to do for an hour who may invent a game",
+    "A person working with no choice for many months"
+   ],
+   "oldQ": "Ví dụ nào cho buồn chán có thể thoát được?",
+   "a": 2
+  },
+  {
+   "key": "pool-11-0",
+   "q": "According to the passage, why do students remember the story of the young queen more easily than a list of dates?",
+   "o": [
+    "Because the queen was famous",
+    "Because dates are hard to read",
+    "Because the story is shorter",
+    "Because the human brain evolved to remember what happened, to whom, and why it mattered — in other words, to remember stories"
+   ],
+   "oldQ": "Theo bài, vì sao học sinh nhớ câu chuyện về nữ hoàng trẻ dễ hơn danh sách ngày tháng?",
+   "a": 3
+  },
+  {
+   "key": "pool-11-1",
+   "q": "According to the passage, a single fact such as a date is easily forgotten because",
+   "o": [
+    "it is not in the book",
+    "it is too difficult",
+    "it has few links to other things",
+    "it is too long"
+   ],
+   "oldQ": "Theo bài, một sự kiện đơn lẻ như ngày tháng dễ bị quên vì",
+   "a": 2
+  },
+  {
+   "key": "pool-11-2",
+   "q": "A story is a web: characters have motives, events have causes, and each scene gives a clue to the next.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Câu chuyện là một mạng lưới: nhân vật có động cơ, sự kiện có nguyên nhân, mỗi cảnh gợi ý cho cảnh tiếp theo.",
+   "a": 0
+  },
+  {
+   "key": "pool-11-3",
+   "q": "What does elaborative encoding mean, according to the passage?",
+   "o": [
+    "The more links an item has to what we already know, the more routes there are back to it",
+    "Rewriting something many times",
+    "Listening to a lecture many times",
+    "Learning by heart"
+   ],
+   "oldQ": "Elaborative encoding có nghĩa là gì theo bài?",
+   "a": 0
+  },
+  {
+   "key": "pool-11-4",
+   "q": "Complete the summary. When we try to recall one part of a story, the ______ of the web pulls it back.",
+   "o": [
+    "character",
+    "emotion",
+    "date",
+    "rest"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Khi cố nhớ một phần của câu chuyện, ______ còn lại của mạng lưới kéo nó trở lại.",
+   "a": 3
+  },
+  {
+   "key": "pool-11-5",
+   "q": "Emotion weakens memory because the brain treats emotional events as unimportant.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Cảm xúc làm suy yếu trí nhớ vì não coi sự kiện cảm xúc là không quan trọng.",
+   "a": 1
+  },
+  {
+   "key": "pool-11-6",
+   "q": "Why is history told through heroes and villains rather than through tables of figures?",
+   "o": [
+    "Because tables of figures are too long",
+    "Because figures are hard to print",
+    "Because a number rarely makes anyone feel anything; a character facing a difficult choice does, and feeling is a powerful glue for memory",
+    "Because heroes are easier to draw"
+   ],
+   "oldQ": "Vì sao lịch sử được kể qua anh hùng và nhân vật phản diện thay vì bảng số liệu?",
+   "a": 2
+  },
+  {
+   "key": "pool-11-7",
+   "q": "According to the writer, a student who only memorised dates can reason about similar choices in new situations.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, học sinh chỉ ghi nhớ ngày tháng có thể suy luận về lựa chọn tương tự trong tình huống mới.",
+   "a": 1
+  },
+  {
+   "key": "pool-11-8",
+   "q": "According to the passage, teachers who turn lessons into stories do more than entertain; they also",
+   "o": [
+    "give students a structure for thinking",
+    "reduce the number of tests",
+    "make lessons shorter",
+    "help students sleep well"
+   ],
+   "oldQ": "Theo bài, giáo viên biến bài học thành câu chuyện không chỉ giải trí mà còn",
+   "a": 0
+  },
+  {
+   "key": "pool-11-9",
+   "q": "What is the best combination for learning, according to the research?",
+   "o": [
+    "Stories only",
+    "Accurate facts only",
+    "Stories to carry meaning and to make facts memorable, and precise facts to anchor stories in truth",
+    "Dates only"
+   ],
+   "oldQ": "Sự kết hợp học tập tốt nhất theo nghiên cứu là gì?",
+   "a": 2
+  },
+  {
+   "key": "pool-11-10",
+   "q": "A story without accurate facts is a myth, and a student who remembers only the drama may repeat errors with confidence.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Câu chuyện không có sự kiện chính xác là huyền thoại, và học sinh chỉ nhớ kịch tính có thể lặp lại sai lầm một cách tự tin.",
+   "a": 0
+  },
+  {
+   "key": "pool-11-11",
+   "q": "Complete the summary. When a date is tied to a betrayal, an escape and a speech, it stops being a number to forget and becomes a ______ in a story worth remembering.",
+   "o": [
+    "dream",
+    "moment",
+    "table of figures",
+    "myth"
+   ],
+   "oldQ": "Hoàn thành tóm tắt. Khi ngày tháng gắn với sự phản bội, cuộc trốn thoát và bài diễn văn, nó không còn là con số để quên mà trở thành ______ trong câu chuyện đáng nhớ.",
+   "a": 1
+  },
+  {
+   "key": "pool-11-12",
+   "q": "Which is an example of 'understanding' rather than merely 'remembering' in the passage?",
+   "o": [
+    "Remembering the queen's name",
+    "Counting the number of battles",
+    "Remembering a list of dates",
+    "A story about a soldier's decision telling us why the war happened and what it cost"
+   ],
+   "oldQ": "Ví dụ nào cho “hiểu” chứ không chỉ “nhớ” trong bài?",
+   "a": 3
+  },
+  {
+   "key": "pool-11-13",
+   "q": "According to the passage, what is emotion for memory?",
+   "o": [
+    "Irrelevant",
+    "Only harmful",
+    "A source of interference",
+    "A powerful glue for memory"
+   ],
+   "oldQ": "Theo bài, cảm xúc là gì đối với trí nhớ?",
+   "a": 3
+  },
+  {
+   "key": "70-0-0",
+   "q": "What was the initial prediction about remote work?",
+   "o": [
+    "No change at all.",
+    "Big city centres would empty and office rents would collapse.",
+    "People would quit their jobs.",
+    "House prices would double."
+   ],
+   "oldQ": "Dự đoán ban đầu về làm việc từ xa là gì?",
+   "a": 1
+  },
+  {
+   "key": "70-0-1",
+   "q": "Five years later, what is the real picture like?",
+   "o": [
+    "Every centre is empty.",
+    "No centre has changed.",
+    "Every office has closed.",
+    "It is more complicated: some centres have lost shops and lunch restaurants, but others have adapted, turning empty offices into flats, training centres and small studios."
+   ],
+   "oldQ": "Năm năm sau, bức tranh thực tế thế nào?",
+   "a": 3
+  },
+  {
+   "key": "70-0-2",
+   "q": "The question now is no longer whether remote work will survive, but",
+   "o": [
+    "how cities and companies will share its costs and benefits.",
+    "who will work remotely.",
+    "when people will return to the office.",
+    "how much the rent will be."
+   ],
+   "oldQ": "Câu hỏi hiện nay không còn là làm việc từ xa có tồn tại hay không, mà là",
+   "a": 0
+  },
+  {
+   "key": "70-0-3",
+   "q": "What is the clearest benefit for companies?",
+   "o": [
+    "Reducing all costs.",
+    "No need for management.",
+    "No need for software.",
+    "Access to a wider pool of workers: hiring a designer in Lisbon or an engineer in Hanoi without asking them to move."
+   ],
+   "oldQ": "Lợi ích rõ nhất cho công ty là gì?",
+   "a": 3
+  },
+  {
+   "key": "70-0-4",
+   "q": "What new costs must companies invest in?",
+   "o": [
+    "No new costs.",
+    "Secure software, training managers to lead teams they rarely meet, and rules about working hours across time zones.",
+    "Only office rent.",
+    "Only salaries."
+   ],
+   "oldQ": "Công ty phải đầu tư vào những chi phí mới nào?",
+   "a": 1
+  },
+  {
+   "key": "70-0-5",
+   "q": "Some empty offices have been turned into flats, training centres and small studios.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Một số văn phòng trống đã được chuyển thành căn hộ, trung tâm đào tạo và studio nhỏ.",
+   "a": 0
+  },
+  {
+   "key": "70-0-6",
+   "q": "What do remote workers save, and what do they say about concentration?",
+   "o": [
+    "They save nothing.",
+    "They concentrate worse.",
+    "They have no opinion.",
+    "They save commuting time and money; many say they can concentrate better at home."
+   ],
+   "oldQ": "Người lao động từ xa tiết kiệm được gì và nói gì về tập trung?",
+   "a": 3
+  },
+  {
+   "key": "70-0-7",
+   "q": "What are the two hidden costs that surveys repeatedly find?",
+   "o": [
+    "Low pay and lack of work.",
+    "Lack of computers and internet.",
+    "There are no hidden costs.",
+    "Loneliness and the blurring of work and home life."
+   ],
+   "oldQ": "Hai chi phí ẩn mà khảo sát repeatedly tìm thấy là gì?",
+   "a": 3
+  },
+  {
+   "key": "70-0-8",
+   "q": "What do young workers say they miss?",
+   "o": [
+    "High salaries.",
+    "Large offices.",
+    "Long working hours.",
+    "The informal learning that happens when they watch experienced colleagues at work."
+   ],
+   "oldQ": "Người lao động trẻ nói họ nhớ điều gì?",
+   "a": 3
+  },
+  {
+   "key": "70-0-9",
+   "q": "What do cities gain and lose when fewer people commute?",
+   "o": [
+    "Only gains, no losses.",
+    "Only losses, no gains.",
+    "No change.",
+    "Gains: less traffic and cleaner air. Losses: tax income from shops and restaurants, while still having to pay for roads, buses and public spaces."
+   ],
+   "oldQ": "Thành phố được lợi gì và mất gì khi ít người đi lại?",
+   "a": 3
+  },
+  {
+   "key": "70-0-10",
+   "q": "Some cities have responded by turning office districts into mixed neighbourhoods, with homes, cafes and evening activities, so that the area is busy",
+   "o": [
+    "at more hours of the day, not just from nine to five.",
+    "only during the day.",
+    "only at weekends.",
+    "only in the morning."
+   ],
+   "oldQ": "Một số thành phố đã phản ứng bằng cách biến khu văn phòng thành khu dân cư hỗn hợp, với nhà ở, quán cà phê và hoạt động buổi tối, để khu vực bận rộn",
+   "a": 0
+  },
+  {
+   "key": "70-0-11",
+   "q": "What is the most successful model so far?",
+   "o": [
+    "Quitting work.",
+    "A hybrid: working in the office two or three days a week and at home for the rest.",
+    "Working entirely remotely.",
+    "Working entirely in the office."
+   ],
+   "oldQ": "Mô hình thành công nhất cho đến nay là gì?",
+   "a": 1
+  },
+  {
+   "key": "70-0-12",
+   "q": "What harder design problem has the debate moved on to, from the simple choice between office and home?",
+   "o": [
+    "How to close cities down.",
+    "How to build work patterns, and cities, that fit both.",
+    "How to ban remote work.",
+    "How to raise rents."
+   ],
+   "oldQ": "Cuộc tranh luận đã chuyển từ lựa chọn đơn giản giữa văn phòng và nhà sang vấn đề thiết kế khó hơn nào?",
+   "a": 1
+  },
+  {
+   "key": "70-1-0",
+   "q": "According to the passage, what happens every two weeks somewhere in the world?",
+   "o": [
+    "A dictionary is published.",
+    "A school opens.",
+    "A language dies with its last speaker.",
+    "A new language is born."
+   ],
+   "oldQ": "Theo bài, cứ mỗi hai tuần lại xảy ra điều gì ở đâu đó trên thế giới?",
+   "a": 2
+  },
+  {
+   "key": "70-1-1",
+   "q": "How many languages do linguists estimate may disappear by the end of this century?",
+   "o": [
+    "About half of the roughly 7,000 languages spoken today.",
+    "All 7,000 languages.",
+    "Only 100 languages.",
+    "About a quarter."
+   ],
+   "oldQ": "Các nhà ngôn ngữ học ước tính bao nhiêu ngôn ngữ có thể biến mất vào cuối thế kỷ này?",
+   "a": 0
+  },
+  {
+   "key": "70-1-2",
+   "q": "How does a language usually fade?",
+   "o": [
+    "Because the government bans it immediately.",
+    "Its speakers stop passing it on to their children, often for good economic reasons, and the children grow up speaking a larger, more useful language instead.",
+    "Because of sudden war.",
+    "Because of natural disaster."
+   ],
+   "oldQ": "Ngôn ngữ thường mờ dần như thế nào?",
+   "a": 1
+  },
+  {
+   "key": "70-1-3",
+   "q": "A language died last year when its last speaker passed away.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Một ngôn ngữ đã biến mất vào năm ngoái khi người nói cuối cùng của nó qua đời.",
+   "a": 2
+  },
+  {
+   "key": "70-1-4",
+   "q": "What does a language carry, according to paragraph B?",
+   "o": [
+    "A particular way of seeing the world: names for local plants and animals, stories about the land, jokes that only make sense in that language, and ways of showing respect that have no exact translation.",
+    "Only grammar.",
+    "Only the alphabet.",
+    "Only numbers."
+   ],
+   "oldQ": "Ngôn ngữ mang theo những gì, theo đoạn B?",
+   "a": 0
+  },
+  {
+   "key": "70-1-5",
+   "q": "What detailed knowledge about nature do some languages contain?",
+   "o": [
+    "Only the names of birds.",
+    "Only the weather.",
+    "Only the terrain.",
+    "Which plants can be used as medicine — knowledge that may not be written down anywhere else."
+   ],
+   "oldQ": "Một số ngôn ngữ chứa tri thức chi tiết nào về thiên nhiên?",
+   "a": 3
+  },
+  {
+   "key": "70-1-6",
+   "q": "According to the passage, it would be wrong to blame parents who choose a larger language for their children, because for many families, the larger language means",
+   "o": [
+    "losing their culture.",
+    "forgetting their ancestors.",
+    "becoming rich immediately.",
+    "better jobs, better schools, and access to health care and government services."
+   ],
+   "oldQ": "Theo bài, sẽ là sai khi đổ lỗi cho cha mẹ chọn ngôn ngữ lớn hơn cho con, vì với nhiều gia đình, ngôn ngữ lớn hơn có nghĩa là",
+   "a": 3
+  },
+  {
+   "key": "70-1-7",
+   "q": "According to paragraph C, what is language loss usually?",
+   "o": [
+    "A lack of love for one's culture.",
+    "Laziness.",
+    "The result of government force alone.",
+    "A rational choice made under unfair conditions, not a lack of love for one's own culture."
+   ],
+   "oldQ": "Theo đoạn C, mất ngôn ngữ thường là gì?",
+   "a": 3
+  },
+  {
+   "key": "70-1-8",
+   "q": "According to paragraph D, how do recording, writing a dictionary and filming stories preserve a language?",
+   "o": [
+    "Like a radio broadcast.",
+    "They are of no value.",
+    "Like a museum preserves an object: safe, but no longer alive.",
+    "Like a school teaches it to live."
+   ],
+   "oldQ": "Ghi âm, viết từ điển, quay phim câu chuyện bảo tồn ngôn ngữ như thế nào, theo đoạn D?",
+   "a": 2
+  },
+  {
+   "key": "70-1-9",
+   "q": "When does a language survive?",
+   "o": [
+    "When there is a dictionary.",
+    "When it is recorded.",
+    "When there is a museum.",
+    "When people actually use it every day."
+   ],
+   "oldQ": "Ngôn ngữ chỉ tồn tại khi nào?",
+   "a": 3
+  },
+  {
+   "key": "70-1-10",
+   "q": "The most successful projects only record a language and do not need any real use of it.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Các dự án thành công nhất chỉ ghi âm ngôn ngữ mà không cần dùng thực tế.",
+   "a": 1
+  },
+  {
+   "key": "70-1-11",
+   "q": "What do the most successful projects combine recording with?",
+   "o": [
+    "Only dictionaries.",
+    "Only museums.",
+    "Only festivals.",
+    "Bilingual schools, radio programmes in the local language, and official documents available in that language."
+   ],
+   "oldQ": "Các dự án thành công nhất kết hợp ghi âm với những gì?",
+   "a": 3
+  },
+  {
+   "key": "70-1-12",
+   "q": "According to paragraph E, what is protecting a language ultimately not about, and what is it about?",
+   "o": [
+    "Not about giving people a choice, but about forcing them.",
+    "Not about providing resources, but about banning larger languages.",
+    "Not about keeping a language, but about forgetting it.",
+    "Not about freezing a culture in the past, but about giving communities the choice, and the resources, to keep their language alive if they wish to do so."
+   ],
+   "oldQ": "Theo đoạn E, bảo vệ ngôn ngữ cuối cùng không phải là gì, mà là gì?",
+   "a": 3
+  },
+  {
+   "key": "70-2-0",
+   "q": "Why is urban flooding becoming more and more expensive?",
+   "o": [
+    "Heavy rain that once soaked into the soil now runs off roofs, roads and car parks, and drains designed fifty years ago cannot carry the water away fast enough.",
+    "Because the population is falling.",
+    "Because it does not rain.",
+    "Because the drains are too large."
+   ],
+   "oldQ": "Vì sao lũ lụt đô thị ngày càng tốn kém?",
+   "a": 0
+  },
+  {
+   "key": "70-2-1",
+   "q": "What is a familiar result of flooding?",
+   "o": [
+    "Only slight traffic jams.",
+    "Streets turn into rivers, basements fill with water, and transport stops for hours or days.",
+    "There are no consequences.",
+    "Only power cuts."
+   ],
+   "oldQ": "Hậu quả quen thuộc của lũ là gì?",
+   "a": 1
+  },
+  {
+   "key": "70-2-2",
+   "q": "What is the traditional answer to flooding?",
+   "o": [
+    "Build higher walls and bigger drains: keep the water out, or move it away as fast as possible.",
+    "Create parks that can flood.",
+    "Do nothing.",
+    "Move the city away."
+   ],
+   "oldQ": "Cách chống lũ truyền thống là gì?",
+   "a": 0
+  },
+  {
+   "key": "70-2-3",
+   "q": "The traditional approach always works for every flood, however large it is.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Cách truyền thống luôn hiệu quả với mọi trận lũ, dù lớn đến đâu.",
+   "a": 1
+  },
+  {
+   "key": "70-2-4",
+   "q": "Why can the damage be worse when there is a wall but the flood is larger than the system was designed for?",
+   "o": [
+    "Because there are no drains.",
+    "Because people behind the wall believed they were safe and built more homes and businesses there.",
+    "Because the wall makes the water higher.",
+    "Because the wall collapses immediately."
+   ],
+   "oldQ": "Vì sao thiệt hại có thể nặng hơn khi có tường mà lũ vượt thiết kế?",
+   "a": 1
+  },
+  {
+   "key": "70-2-5",
+   "q": "The newer approach of 'living with water' accepts that some flooding will happen and tries to",
+   "o": [
+    "build higher walls.",
+    "reduce its damage.",
+    "prevent every flood.",
+    "move the water away as fast as possible."
+   ],
+   "oldQ": "Cách tiếp cận mới 'sống chung với nước' chấp nhận rằng một số trận lũ sẽ xảy ra và cố gắng",
+   "a": 1
+  },
+  {
+   "key": "70-2-6",
+   "q": "What places do cities create where water can safely go?",
+   "o": [
+    "Only dams.",
+    "Parks that can flood without harm, underground tanks that store rainwater, and streets with surfaces that let water soak through.",
+    "Only high walls.",
+    "Only big drains."
+   ],
+   "oldQ": "Thành phố tạo ra những nơi nào để nước có thể đến an toàn?",
+   "a": 1
+  },
+  {
+   "key": "70-2-7",
+   "q": "When heavy rain comes, what do these spaces do?",
+   "o": [
+    "Move the water out to sea immediately.",
+    "Do nothing.",
+    "Fill up first, giving drains more time to cope.",
+    "Block the water completely."
+   ],
+   "oldQ": "Khi mưa lớn đến, các không gian này làm gì?",
+   "a": 2
+  },
+  {
+   "key": "70-2-8",
+   "q": "How does the newer approach change how cities use land?",
+   "o": [
+    "It only builds walls.",
+    "It does not change anything.",
+    "New buildings must be raised above the expected flood level, ground floors are used for parking rather than for homes, and old concrete riverbanks have been replaced with wider, natural banks where plants slow the water down.",
+    "It bans new buildings."
+   ],
+   "oldQ": "Cách tiếp cận mới thay đổi sử dụng đất như thế nào?",
+   "a": 2
+  },
+  {
+   "key": "70-2-9",
+   "q": "A city in Europe spent more than 50 million dollars building underground rainwater storage tanks.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Một thành phố ở châu Âu đã chi hơn 50 triệu đô la để xây bể chứa nước mưa ngầm.",
+   "a": 2
+  },
+  {
+   "key": "70-2-10",
+   "q": "Why will no single solution work everywhere?",
+   "o": [
+    "Because all cities are the same.",
+    "Because every city has different rain, soil, rivers and budgets.",
+    "Because there is no money.",
+    "Because there is no technology."
+   ],
+   "oldQ": "Vì sao không có giải pháp duy nhất nào hiệu quả ở mọi nơi?",
+   "a": 1
+  },
+  {
+   "key": "70-2-11",
+   "q": "What three habits do the cities that manage floods best share?",
+   "o": [
+    "They only build walls.",
+    "They only talk to residents.",
+    "They only make plans.",
+    "They plan for floods larger than the ones they have seen before, combine hard structures like walls with soft spaces like parks, and tell residents honestly about the risks, so that people can prepare rather than be surprised."
+   ],
+   "oldQ": "Các thành phố quản lý lũ tốt nhất có ba thói quen chung nào?",
+   "a": 3
+  },
+  {
+   "key": "70-2-12",
+   "q": "In the end, flood management is less about defeating water than about",
+   "o": [
+    "banning rain.",
+    "moving every city away.",
+    "learning to share space with water.",
+    "building the highest walls."
+   ],
+   "oldQ": "Cuối cùng, quản lý lũ ít là về đánh bại nước, mà là về",
+   "a": 2
+  },
+  {
+   "key": "70-2-13",
+   "q": "What is the main message of the passage?",
+   "o": [
+    "Cities should leave floods alone.",
+    "Combining hard structures with soft spaces, planning for larger floods and being honest about the risks is the most effective way to manage floods.",
+    "Only high walls are needed.",
+    "Floods cannot be managed."
+   ],
+   "oldQ": "Thông điệp chính của bài là gì?",
+   "a": 1
+  }
+ ],
+ "note": "SUA 01/12 v269: ban dich tieng Anh cua 160 cau cu pool 0-11 + 40 cau mock 70 (18-20), theo thu tu THO trong extract_v269.json (thu tu file, chua xoay IIFE); o giu dung thu tu tho do, a la chi so dap an dung trong thu tu tho do. Dung cho test_v206 R2/R2b/R2c (nhanh pool/70), theo mau data_h1b.json — KHAC H1B o diem nay: o cua H1B theo thu tu LOAD nen test dung o.a cu; o o day theo thu tu THO nen test phai dung hb.a."
+}

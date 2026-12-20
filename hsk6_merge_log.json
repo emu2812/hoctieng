@@ -1,0 +1,10017 @@
+[
+ {
+  "han": "履约",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 3,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 131,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "thực hiện đơn hàng",
+   "thực hiện hợp đồng"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 3,
+   "card": 6,
+   "exLen": 12
+  },
+  "exLengths": [
+   12,
+   7
+  ]
+ },
+ {
+  "han": "成本",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 3,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 211,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "chi phí"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 211,
+   "card": 9,
+   "exLen": 12
+  },
+  "exLengths": [
+   10,
+   12
+  ]
+ },
+ {
+  "han": "合同",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 3,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 60,
+    "card": 11
+   },
+   {
+    "set": 157,
+    "card": 2
+   },
+   {
+    "set": 205,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "hợp đồng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 3,
+   "card": 16,
+   "exLen": 11
+  },
+  "exLengths": [
+   11,
+   8,
+   8,
+   10
+  ]
+ },
+ {
+  "han": "谈判",
+  "occurrences": 6,
+  "keptFrom": {
+   "set": 3,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 62,
+    "card": 13
+   },
+   {
+    "set": 99,
+    "card": 6
+   },
+   {
+    "set": 116,
+    "card": 1
+   },
+   {
+    "set": 176,
+    "card": 1
+   },
+   {
+    "set": 200,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "đàm phán"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 3,
+   "card": 17,
+   "exLen": 14
+  },
+  "exLengths": [
+   14,
+   7,
+   11,
+   10,
+   13,
+   10
+  ]
+ },
+ {
+  "han": "评估",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 3,
+   "card": 18
+  },
+  "droppedFrom": [
+   {
+    "set": 225,
+    "card": 19
+   }
+  ],
+  "viValues": [
+   "đánh giá"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 225,
+   "card": 19,
+   "exLen": 11
+  },
+  "exLengths": [
+   10,
+   11
+  ]
+ },
+ {
+  "han": "隔离",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 6,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 203,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "cách ly"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 6,
+   "card": 4,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   9
+  ]
+ },
+ {
+  "han": "传播",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 6,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 206,
+    "card": 17
+   }
+  ],
+  "viValues": [
+   "lây truyền",
+   "lan truyền"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 6,
+   "card": 5,
+   "exLen": 12
+  },
+  "exLengths": [
+   12,
+   11
+  ]
+ },
+ {
+  "han": "卫生",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 6,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 203,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "vệ sinh"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 203,
+   "card": 9,
+   "exLen": 13
+  },
+  "exLengths": [
+   11,
+   13
+  ]
+ },
+ {
+  "han": "消毒",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 6,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 203,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "khử trùng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 203,
+   "card": 8,
+   "exLen": 11
+  },
+  "exLengths": [
+   10,
+   11
+  ]
+ },
+ {
+  "han": "口罩",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 6,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 203,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "khẩu trang"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 6,
+   "card": 10,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   8
+  ]
+ },
+ {
+  "han": "疫苗",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 6,
+   "card": 11
+  },
+  "droppedFrom": [
+   {
+    "set": 203,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "vắc xin"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 6,
+   "card": 11,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   10
+  ]
+ },
+ {
+  "han": "变异",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 6,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 117,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "biến thể, đột biến",
+   "biến dị"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 6,
+   "card": 12,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   9
+  ]
+ },
+ {
+  "han": "监测",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 6,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 209,
+    "card": 15
+   }
+  ],
+  "viValues": [
+   "giám sát",
+   "theo dõi, giám sát"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 209,
+   "card": 15,
+   "exLen": 13
+  },
+  "exLengths": [
+   11,
+   13
+  ]
+ },
+ {
+  "han": "死亡率",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 6,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 174,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "tỷ lệ tử vong",
+   "tỉ lệ tử vong"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 6,
+   "card": 14,
+   "exLen": 12
+  },
+  "exLengths": [
+   12,
+   11
+  ]
+ },
+ {
+  "han": "宣传",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 6,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 203,
+    "card": 19
+   }
+  ],
+  "viValues": [
+   "tuyên truyền"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 6,
+   "card": 16,
+   "exLen": 12
+  },
+  "exLengths": [
+   12,
+   11
+  ]
+ },
+ {
+  "han": "政策",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 6,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 62,
+    "card": 2
+   },
+   {
+    "set": 99,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "chính sách"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 6,
+   "card": 17,
+   "exLen": 12
+  },
+  "exLengths": [
+   12,
+   8,
+   9
+  ]
+ },
+ {
+  "han": "健康",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 6,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 203,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "sức khỏe"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 6,
+   "card": 19,
+   "exLen": 12
+  },
+  "exLengths": [
+   12,
+   10
+  ]
+ },
+ {
+  "han": "伦理",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 7,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 61,
+    "card": 5
+   },
+   {
+    "set": 179,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "đạo đức, luân lý",
+   "luân lý",
+   "đạo đức"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 179,
+   "card": 11,
+   "exLen": 14
+  },
+  "exLengths": [
+   13,
+   9,
+   14
+  ]
+ },
+ {
+  "han": "假设",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 7,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 59,
+    "card": 6
+   },
+   {
+    "set": 129,
+    "card": 11
+   },
+   {
+    "set": 217,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "giả thuyết",
+   "giả thiết"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 217,
+   "card": 6,
+   "exLen": 14
+  },
+  "exLengths": [
+   11,
+   9,
+   9,
+   14
+  ]
+ },
+ {
+  "han": "方法",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 7,
+   "card": 7
+  },
+  "droppedFrom": [
+   {
+    "set": 160,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "phương pháp"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 7,
+   "card": 7,
+   "exLen": 12
+  },
+  "exLengths": [
+   12,
+   8
+  ]
+ },
+ {
+  "han": "发表",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 7,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 204,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "công bố"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 7,
+   "card": 15,
+   "exLen": 15
+  },
+  "exLengths": [
+   15,
+   10
+  ]
+ },
+ {
+  "han": "财政",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 52,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 198,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "tài chính công"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 198,
+   "card": 9,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   11
+  ]
+ },
+ {
+  "han": "出口",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 52,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 60,
+    "card": 9
+   },
+   {
+    "set": 156,
+    "card": 11
+   },
+   {
+    "set": 200,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "xuất khẩu"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 52,
+   "card": 8,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   7,
+   7,
+   10
+  ]
+ },
+ {
+  "han": "进口",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 52,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 60,
+    "card": 10
+   },
+   {
+    "set": 156,
+    "card": 12
+   },
+   {
+    "set": 200,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "nhập khẩu"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 156,
+   "card": 12,
+   "exLen": 12
+  },
+  "exLengths": [
+   10,
+   7,
+   12,
+   12
+  ]
+ },
+ {
+  "han": "贸易",
+  "occurrences": 5,
+  "keptFrom": {
+   "set": 52,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 60,
+    "card": 8
+   },
+   {
+    "set": 113,
+    "card": 7
+   },
+   {
+    "set": 156,
+    "card": 10
+   },
+   {
+    "set": 200,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "thương mại"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 156,
+   "card": 10,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   9,
+   8,
+   13,
+   9
+  ]
+ },
+ {
+  "han": "金融",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 52,
+   "card": 11
+  },
+  "droppedFrom": [
+   {
+    "set": 60,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "tài chính"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 52,
+   "card": 11,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   8
+  ]
+ },
+ {
+  "han": "银行",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 52,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 60,
+    "card": 4
+   },
+   {
+    "set": 199,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "ngân hàng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 199,
+   "card": 0,
+   "exLen": 9
+  },
+  "exLengths": [
+   6,
+   7,
+   9
+  ]
+ },
+ {
+  "han": "利率",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 52,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 156,
+    "card": 2
+   },
+   {
+    "set": 198,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "lãi suất"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 198,
+   "card": 7,
+   "exLen": 9
+  },
+  "exLengths": [
+   7,
+   6,
+   9
+  ]
+ },
+ {
+  "han": "税收",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 52,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 60,
+    "card": 7
+   },
+   {
+    "set": 198,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "thuế"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 52,
+   "card": 17,
+   "exLen": 11
+  },
+  "exLengths": [
+   11,
+   7,
+   11
+  ]
+ },
+ {
+  "han": "废气",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 52,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 202,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "khí thải"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 202,
+   "card": 5,
+   "exLen": 10
+  },
+  "exLengths": [
+   7,
+   10
+  ]
+ },
+ {
+  "han": "地震",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 53,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 158,
+    "card": 18
+   }
+  ],
+  "viValues": [
+   "động đất"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 53,
+   "card": 1,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8
+  ]
+ },
+ {
+  "han": "洪水",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 53,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 146,
+    "card": 6
+   },
+   {
+    "set": 158,
+    "card": 19
+   },
+   {
+    "set": 215,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "lũ lụt"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 215,
+   "card": 5,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   8,
+   8,
+   12
+  ]
+ },
+ {
+  "han": "干旱",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 53,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 178,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "hạn hán"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 178,
+   "card": 2,
+   "exLen": 12
+  },
+  "exLengths": [
+   7,
+   12
+  ]
+ },
+ {
+  "han": "森林",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 53,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 158,
+    "card": 12
+   }
+  ],
+  "viValues": [
+   "rừng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 53,
+   "card": 4,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8
+  ]
+ },
+ {
+  "han": "海洋",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 53,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 146,
+    "card": 5
+   },
+   {
+    "set": 158,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "đại dương"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 53,
+   "card": 5,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8,
+   8
+  ]
+ },
+ {
+  "han": "贷款",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 53,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 60,
+    "card": 5
+   },
+   {
+    "set": 199,
+    "card": 1
+   },
+   {
+    "set": 226,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "khoản vay",
+   "vay tiền",
+   "vay vốn"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 226,
+   "card": 3,
+   "exLen": 11
+  },
+  "exLengths": [
+   7,
+   7,
+   10,
+   11
+  ]
+ },
+ {
+  "han": "学术",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 59,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 147,
+    "card": 10
+   },
+   {
+    "set": 204,
+    "card": 12
+   }
+  ],
+  "viValues": [
+   "học thuật"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 204,
+   "card": 12,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   8,
+   10
+  ]
+ },
+ {
+  "han": "理论",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 59,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 155,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "lý thuyết"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 59,
+   "card": 1,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8
+  ]
+ },
+ {
+  "han": "观点",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 59,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 97,
+    "card": 19
+   },
+   {
+    "set": 129,
+    "card": 13
+   },
+   {
+    "set": 155,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "quan điểm"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 59,
+   "card": 3,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   8,
+   10,
+   7
+  ]
+ },
+ {
+  "han": "论证",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 59,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 97,
+    "card": 17
+   },
+   {
+    "set": 129,
+    "card": 12
+   },
+   {
+    "set": 217,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "luận chứng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 97,
+   "card": 17,
+   "exLen": 12
+  },
+  "exLengths": [
+   9,
+   12,
+   8,
+   11
+  ]
+ },
+ {
+  "han": "结论",
+  "occurrences": 5,
+  "keptFrom": {
+   "set": 59,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 133,
+    "card": 5
+   },
+   {
+    "set": 147,
+    "card": 6
+   },
+   {
+    "set": 155,
+    "card": 6
+   },
+   {
+    "set": 217,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "kết luận"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 217,
+   "card": 5,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   8,
+   8,
+   6,
+   9
+  ]
+ },
+ {
+  "han": "证据",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 59,
+   "card": 7
+  },
+  "droppedFrom": [
+   {
+    "set": 147,
+    "card": 7
+   },
+   {
+    "set": 155,
+    "card": 5
+   },
+   {
+    "set": 205,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "bằng chứng",
+   "chứng cứ"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 155,
+   "card": 5,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   10,
+   11,
+   9
+  ]
+ },
+ {
+  "han": "分析",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 59,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 155,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "phân tích"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 59,
+   "card": 8,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   8
+  ]
+ },
+ {
+  "han": "逻辑",
+  "occurrences": 5,
+  "keptFrom": {
+   "set": 59,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 97,
+    "card": 15
+   },
+   {
+    "set": 129,
+    "card": 9
+   },
+   {
+    "set": 155,
+    "card": 1
+   },
+   {
+    "set": 217,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "logic",
+   "lô-gíc"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 217,
+   "card": 1,
+   "exLen": 15
+  },
+  "exLengths": [
+   8,
+   9,
+   8,
+   13,
+   15
+  ]
+ },
+ {
+  "han": "批判",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 59,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 97,
+    "card": 18
+   },
+   {
+    "set": 129,
+    "card": 15
+   },
+   {
+    "set": 217,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "phê phán"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 217,
+   "card": 8,
+   "exLen": 11
+  },
+  "exLengths": [
+   7,
+   8,
+   8,
+   11
+  ]
+ },
+ {
+  "han": "创新",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 59,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 133,
+    "card": 9
+   },
+   {
+    "set": 145,
+    "card": 18
+   },
+   {
+    "set": 204,
+    "card": 13
+   }
+  ],
+  "viValues": [
+   "sáng tạo",
+   "đổi mới",
+   "đổi mới sáng tạo",
+   "sáng tạo, đổi mới"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 133,
+   "card": 9,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9,
+   8,
+   7
+  ]
+ },
+ {
+  "han": "教授",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 59,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 147,
+    "card": 0
+   },
+   {
+    "set": 204,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "giáo sư"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 204,
+   "card": 1,
+   "exLen": 10
+  },
+  "exLengths": [
+   7,
+   8,
+   10
+  ]
+ },
+ {
+  "han": "博士",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 59,
+   "card": 18
+  },
+  "droppedFrom": [
+   {
+    "set": 147,
+    "card": 13
+   }
+  ],
+  "viValues": [
+   "tiến sĩ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 59,
+   "card": 18,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   8
+  ]
+ },
+ {
+  "han": "学位",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 59,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 147,
+    "card": 11
+   },
+   {
+    "set": 204,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "học vị"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 59,
+   "card": 19,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   8,
+   9
+  ]
+ },
+ {
+  "han": "投资",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 60,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 156,
+    "card": 4
+   },
+   {
+    "set": 198,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "đầu tư"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 198,
+   "card": 5,
+   "exLen": 11
+  },
+  "exLengths": [
+   9,
+   7,
+   11
+  ]
+ },
+ {
+  "han": "股票",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 60,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 199,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "cổ phiếu"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 199,
+   "card": 11,
+   "exLen": 10
+  },
+  "exLengths": [
+   6,
+   10
+  ]
+ },
+ {
+  "han": "利息",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 60,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 199,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "lãi suất",
+   "tiền lãi"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 199,
+   "card": 3,
+   "exLen": 11
+  },
+  "exLengths": [
+   6,
+   11
+  ]
+ },
+ {
+  "han": "法律",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 60,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 157,
+    "card": 0
+   },
+   {
+    "set": 205,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "pháp luật"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 157,
+   "card": 0,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   13,
+   10
+  ]
+ },
+ {
+  "han": "法院",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 60,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 205,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "tòa án"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 205,
+   "card": 6,
+   "exLen": 9
+  },
+  "exLengths": [
+   6,
+   9
+  ]
+ },
+ {
+  "han": "律师",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 60,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 157,
+    "card": 5
+   },
+   {
+    "set": 205,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "luật sư"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 205,
+   "card": 7,
+   "exLen": 11
+  },
+  "exLengths": [
+   6,
+   6,
+   11
+  ]
+ },
+ {
+  "han": "诉讼",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 60,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 86,
+    "card": 14
+   },
+   {
+    "set": 157,
+    "card": 3
+   },
+   {
+    "set": 205,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "kiện tụng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 205,
+   "card": 5,
+   "exLen": 8
+  },
+  "exLengths": [
+   7,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "han": "判决",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 60,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 86,
+    "card": 15
+   },
+   {
+    "set": 157,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "phán quyết"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 60,
+   "card": 16,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   6,
+   8
+  ]
+ },
+ {
+  "han": "赔偿",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 60,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 157,
+    "card": 13
+   },
+   {
+    "set": 205,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "bồi thường"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 205,
+   "card": 4,
+   "exLen": 10
+  },
+  "exLengths": [
+   6,
+   8,
+   10
+  ]
+ },
+ {
+  "han": "违法",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 60,
+   "card": 18
+  },
+  "droppedFrom": [
+   {
+    "set": 157,
+    "card": 10
+   },
+   {
+    "set": 205,
+    "card": 19
+   }
+  ],
+  "viValues": [
+   "vi phạm pháp luật"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 205,
+   "card": 19,
+   "exLen": 10
+  },
+  "exLengths": [
+   7,
+   8,
+   10
+  ]
+ },
+ {
+  "han": "权利",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 60,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 157,
+    "card": 7
+   },
+   {
+    "set": 205,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "quyền lợi",
+   "quyền"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 205,
+   "card": 9,
+   "exLen": 13
+  },
+  "exLengths": [
+   9,
+   8,
+   13
+  ]
+ },
+ {
+  "han": "哲学",
+  "occurrences": 7,
+  "keptFrom": {
+   "set": 61,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 85,
+    "card": 0
+   },
+   {
+    "set": 97,
+    "card": 0
+   },
+   {
+    "set": 114,
+    "card": 0
+   },
+   {
+    "set": 129,
+    "card": 0
+   },
+   {
+    "set": 155,
+    "card": 0
+   },
+   {
+    "set": 217,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "triết học"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 217,
+   "card": 0,
+   "exLen": 13
+  },
+  "exLengths": [
+   6,
+   6,
+   9,
+   8,
+   9,
+   9,
+   13
+  ]
+ },
+ {
+  "han": "思想",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 61,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 85,
+    "card": 1
+   },
+   {
+    "set": 97,
+    "card": 1
+   },
+   {
+    "set": 129,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "tư tưởng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 97,
+   "card": 1,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   7,
+   9,
+   8
+  ]
+ },
+ {
+  "han": "意识",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 61,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 129,
+    "card": 3
+   },
+   {
+    "set": 175,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "ý thức"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 175,
+   "card": 4,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   8,
+   10
+  ]
+ },
+ {
+  "han": "道德",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 61,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 85,
+    "card": 5
+   },
+   {
+    "set": 97,
+    "card": 8
+   },
+   {
+    "set": 217,
+    "card": 15
+   }
+  ],
+  "viValues": [
+   "đạo đức"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 217,
+   "card": 15,
+   "exLen": 12
+  },
+  "exLengths": [
+   7,
+   9,
+   10,
+   12
+  ]
+ },
+ {
+  "han": "信仰",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 61,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 85,
+    "card": 4
+   },
+   {
+    "set": 97,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "tín ngưỡng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 97,
+   "card": 7,
+   "exLen": 13
+  },
+  "exLengths": [
+   7,
+   7,
+   13
+  ]
+ },
+ {
+  "han": "自由",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 61,
+   "card": 7
+  },
+  "droppedFrom": [
+   {
+    "set": 85,
+    "card": 9
+   },
+   {
+    "set": 217,
+    "card": 12
+   }
+  ],
+  "viValues": [
+   "tự do"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 217,
+   "card": 12,
+   "exLen": 14
+  },
+  "exLengths": [
+   9,
+   7,
+   14
+  ]
+ },
+ {
+  "han": "平等",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 61,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 85,
+    "card": 10
+   },
+   {
+    "set": 217,
+    "card": 13
+   }
+  ],
+  "viValues": [
+   "bình đẳng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 217,
+   "card": 13,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   5,
+   13
+  ]
+ },
+ {
+  "han": "正义",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 61,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 217,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "chính nghĩa"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 217,
+   "card": 14,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9
+  ]
+ },
+ {
+  "han": "真理",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 61,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 85,
+    "card": 12
+   },
+   {
+    "set": 97,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "chân lý"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 61,
+   "card": 10,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   6,
+   8
+  ]
+ },
+ {
+  "han": "智慧",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 61,
+   "card": 11
+  },
+  "droppedFrom": [
+   {
+    "set": 85,
+    "card": 13
+   },
+   {
+    "set": 97,
+    "card": 4
+   },
+   {
+    "set": 129,
+    "card": 19
+   }
+  ],
+  "viValues": [
+   "trí tuệ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 97,
+   "card": 4,
+   "exLen": 9
+  },
+  "exLengths": [
+   6,
+   7,
+   9,
+   7
+  ]
+ },
+ {
+  "han": "命运",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 61,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 85,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "vận mệnh"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 61,
+   "card": 14,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   7
+  ]
+ },
+ {
+  "han": "宇宙",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 61,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 100,
+    "card": 2
+   },
+   {
+    "set": 216,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "vũ trụ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 216,
+   "card": 0,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   8,
+   13
+  ]
+ },
+ {
+  "han": "政治",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 62,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 86,
+    "card": 0
+   },
+   {
+    "set": 99,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "chính trị"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 62,
+   "card": 0,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   7,
+   7
+  ]
+ },
+ {
+  "han": "政府",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 62,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 99,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "chính phủ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 62,
+   "card": 1,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   8
+  ]
+ },
+ {
+  "han": "民主",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 62,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 86,
+    "card": 1
+   },
+   {
+    "set": 99,
+    "card": 19
+   },
+   {
+    "set": 118,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "dân chủ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 118,
+   "card": 10,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   8,
+   8,
+   9
+  ]
+ },
+ {
+  "han": "选举",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 62,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 86,
+    "card": 5
+   },
+   {
+    "set": 99,
+    "card": 18
+   }
+  ],
+  "viValues": [
+   "bầu cử"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 62,
+   "card": 4,
+   "exLen": 7
+  },
+  "exLengths": [
+   7,
+   7,
+   7
+  ]
+ },
+ {
+  "han": "议会",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 62,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 86,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "nghị viện"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 62,
+   "card": 5,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   7
+  ]
+ },
+ {
+  "han": "外交",
+  "occurrences": 5,
+  "keptFrom": {
+   "set": 62,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 86,
+    "card": 7
+   },
+   {
+    "set": 99,
+    "card": 3
+   },
+   {
+    "set": 116,
+    "card": 0
+   },
+   {
+    "set": 176,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "ngoại giao"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 99,
+   "card": 3,
+   "exLen": 11
+  },
+  "exLengths": [
+   7,
+   9,
+   11,
+   10,
+   11
+  ]
+ },
+ {
+  "han": "国际",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 62,
+   "card": 7
+  },
+  "droppedFrom": [
+   {
+    "set": 99,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "quốc tế"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 99,
+   "card": 4,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9
+  ]
+ },
+ {
+  "han": "全球",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 62,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 146,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "toàn cầu"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 146,
+   "card": 1,
+   "exLen": 8
+  },
+  "exLengths": [
+   7,
+   8
+  ]
+ },
+ {
+  "han": "和平",
+  "occurrences": 5,
+  "keptFrom": {
+   "set": 62,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 87,
+    "card": 19
+   },
+   {
+    "set": 99,
+    "card": 9
+   },
+   {
+    "set": 116,
+    "card": 6
+   },
+   {
+    "set": 220,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "hòa bình"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 220,
+   "card": 7,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   8,
+   8,
+   8,
+   10
+  ]
+ },
+ {
+  "han": "战争",
+  "occurrences": 5,
+  "keptFrom": {
+   "set": 62,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 87,
+    "card": 18
+   },
+   {
+    "set": 99,
+    "card": 10
+   },
+   {
+    "set": 116,
+    "card": 5
+   },
+   {
+    "set": 220,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "chiến tranh"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 220,
+   "card": 6,
+   "exLen": 12
+  },
+  "exLengths": [
+   7,
+   7,
+   7,
+   8,
+   12
+  ]
+ },
+ {
+  "han": "联盟",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 62,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 116,
+    "card": 16
+   }
+  ],
+  "viValues": [
+   "liên minh"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 116,
+   "card": 16,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   10
+  ]
+ },
+ {
+  "han": "协议",
+  "occurrences": 6,
+  "keptFrom": {
+   "set": 62,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 99,
+    "card": 7
+   },
+   {
+    "set": 116,
+    "card": 2
+   },
+   {
+    "set": 157,
+    "card": 14
+   },
+   {
+    "set": 176,
+    "card": 2
+   },
+   {
+    "set": 205,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "thỏa thuận",
+   "hiệp định"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 176,
+   "card": 2,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   8,
+   8,
+   7,
+   10,
+   9
+  ]
+ },
+ {
+  "han": "条约",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 62,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 86,
+    "card": 10
+   },
+   {
+    "set": 116,
+    "card": 3
+   },
+   {
+    "set": 176,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "hiệp ước",
+   "điều ước"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 176,
+   "card": 3,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   7,
+   9,
+   10
+  ]
+ },
+ {
+  "han": "领土",
+  "occurrences": 5,
+  "keptFrom": {
+   "set": 62,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 86,
+    "card": 9
+   },
+   {
+    "set": 99,
+    "card": 12
+   },
+   {
+    "set": 116,
+    "card": 11
+   },
+   {
+    "set": 131,
+    "card": 15
+   }
+  ],
+  "viValues": [
+   "lãnh thổ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 99,
+   "card": 12,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   10,
+   11,
+   10,
+   9
+  ]
+ },
+ {
+  "han": "主权",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 62,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 86,
+    "card": 8
+   },
+   {
+    "set": 116,
+    "card": 12
+   },
+   {
+    "set": 131,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "chủ quyền"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 116,
+   "card": 12,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   7,
+   9,
+   8
+  ]
+ },
+ {
+  "han": "民族",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 62,
+   "card": 18
+  },
+  "droppedFrom": [
+   {
+    "set": 102,
+    "card": 13
+   }
+  ],
+  "viValues": [
+   "dân tộc"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 102,
+   "card": 13,
+   "exLen": 8
+  },
+  "exLengths": [
+   7,
+   8
+  ]
+ },
+ {
+  "han": "移民",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 62,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 99,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "di dân"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 62,
+   "card": 19,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   7
+  ]
+ },
+ {
+  "han": "散文",
+  "occurrences": 5,
+  "keptFrom": {
+   "set": 63,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 89,
+    "card": 13
+   },
+   {
+    "set": 98,
+    "card": 3
+   },
+   {
+    "set": 132,
+    "card": 2
+   },
+   {
+    "set": 150,
+    "card": 13
+   }
+  ],
+  "viValues": [
+   "tản văn"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 98,
+   "card": 3,
+   "exLen": 8
+  },
+  "exLengths": [
+   7,
+   6,
+   8,
+   8,
+   8
+  ]
+ },
+ {
+  "han": "传记",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 63,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 89,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "tiểu sử"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 63,
+   "card": 2,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   7
+  ]
+ },
+ {
+  "han": "寓言",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 63,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 150,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "ngụ ngôn"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 63,
+   "card": 4,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8
+  ]
+ },
+ {
+  "han": "成语",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 63,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 150,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "thành ngữ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 63,
+   "card": 5,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8
+  ]
+ },
+ {
+  "han": "谚语",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 63,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 150,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "tục ngữ",
+   "ngạn ngữ"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 150,
+   "card": 9,
+   "exLen": 8
+  },
+  "exLengths": [
+   7,
+   8
+  ]
+ },
+ {
+  "han": "风格",
+  "occurrences": 6,
+  "keptFrom": {
+   "set": 63,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 89,
+    "card": 2
+   },
+   {
+    "set": 98,
+    "card": 8
+   },
+   {
+    "set": 115,
+    "card": 15
+   },
+   {
+    "set": 177,
+    "card": 10
+   },
+   {
+    "set": 207,
+    "card": 12
+   }
+  ],
+  "viValues": [
+   "phong cách"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 177,
+   "card": 10,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   8,
+   9,
+   8,
+   11,
+   9
+  ]
+ },
+ {
+  "han": "象征",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 63,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 89,
+    "card": 6
+   },
+   {
+    "set": 177,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "tượng trưng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 177,
+   "card": 5,
+   "exLen": 14
+  },
+  "exLengths": [
+   7,
+   7,
+   14
+  ]
+ },
+ {
+  "han": "隐喻",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 63,
+   "card": 11
+  },
+  "droppedFrom": [
+   {
+    "set": 177,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "ẩn dụ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 177,
+   "card": 6,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   11
+  ]
+ },
+ {
+  "han": "讽刺",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 63,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 89,
+    "card": 9
+   },
+   {
+    "set": 177,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "châm biếm"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 177,
+   "card": 7,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   7,
+   12
+  ]
+ },
+ {
+  "han": "读者",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 63,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 98,
+    "card": 5
+   },
+   {
+    "set": 177,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "độc giả"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 177,
+   "card": 14,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   9,
+   13
+  ]
+ },
+ {
+  "han": "作者",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 63,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 89,
+    "card": 0
+   },
+   {
+    "set": 98,
+    "card": 4
+   },
+   {
+    "set": 207,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "tác giả"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 207,
+   "card": 14,
+   "exLen": 11
+  },
+  "exLengths": [
+   9,
+   8,
+   9,
+   11
+  ]
+ },
+ {
+  "han": "出版",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 63,
+   "card": 18
+  },
+  "droppedFrom": [
+   {
+    "set": 147,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "xuất bản"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 63,
+   "card": 18,
+   "exLen": 7
+  },
+  "exLengths": [
+   7,
+   7
+  ]
+ },
+ {
+  "han": "翻译",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 63,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 150,
+    "card": 0
+   },
+   {
+    "set": 219,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "dịch",
+   "dịch thuật"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 219,
+   "card": 10,
+   "exLen": 13
+  },
+  "exLengths": [
+   9,
+   10,
+   13
+  ]
+ },
+ {
+  "han": "潜意识",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 85,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 175,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "tiềm thức"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 175,
+   "card": 5,
+   "exLen": 13
+  },
+  "exLengths": [
+   7,
+   13
+  ]
+ },
+ {
+  "han": "观念",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 85,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 97,
+    "card": 2
+   },
+   {
+    "set": 129,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "quan niệm"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 97,
+   "card": 2,
+   "exLen": 9
+  },
+  "exLengths": [
+   6,
+   9,
+   9
+  ]
+ },
+ {
+  "han": "价值",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 85,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 97,
+    "card": 9
+   },
+   {
+    "set": 155,
+    "card": 16
+   },
+   {
+    "set": 217,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "giá trị"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 217,
+   "card": 11,
+   "exLen": 13
+  },
+  "exLengths": [
+   6,
+   8,
+   8,
+   13
+  ]
+ },
+ {
+  "han": "意义",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 85,
+   "card": 7
+  },
+  "droppedFrom": [
+   {
+    "set": 97,
+    "card": 10
+   },
+   {
+    "set": 155,
+    "card": 17
+   }
+  ],
+  "viValues": [
+   "ý nghĩa"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 85,
+   "card": 7,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   9,
+   8
+  ]
+ },
+ {
+  "han": "公正",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 85,
+   "card": 11
+  },
+  "droppedFrom": [
+   {
+    "set": 157,
+    "card": 18
+   },
+   {
+    "set": 173,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "công bằng",
+   "công bằng, chính trực"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 173,
+   "card": 6,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   7,
+   12
+  ]
+ },
+ {
+  "han": "境界",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 85,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 114,
+    "card": 19
+   },
+   {
+    "set": 129,
+    "card": 18
+   }
+  ],
+  "viValues": [
+   "cảnh giới"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 114,
+   "card": 19,
+   "exLen": 9
+  },
+  "exLengths": [
+   7,
+   9,
+   9
+  ]
+ },
+ {
+  "han": "宪法",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 86,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 118,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "hiến pháp"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 118,
+   "card": 9,
+   "exLen": 8
+  },
+  "exLengths": [
+   6,
+   8
+  ]
+ },
+ {
+  "han": "制裁",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 86,
+   "card": 11
+  },
+  "droppedFrom": [
+   {
+    "set": 116,
+    "card": 8
+   },
+   {
+    "set": 131,
+    "card": 12
+   },
+   {
+    "set": 176,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "trừng phạt, cấm vận",
+   "trừng phạt"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 131,
+   "card": 12,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   10,
+   11,
+   10
+  ]
+ },
+ {
+  "han": "腐败",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 86,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 173,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "tham nhũng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 173,
+   "card": 3,
+   "exLen": 11
+  },
+  "exLengths": [
+   6,
+   11
+  ]
+ },
+ {
+  "han": "廉洁",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 86,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 173,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "liêm khiết"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 173,
+   "card": 2,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   11
+  ]
+ },
+ {
+  "han": "朝代",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 87,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 102,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "triều đại"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 102,
+   "card": 10,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   10
+  ]
+ },
+ {
+  "han": "皇帝",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 87,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 102,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "hoàng đế"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 102,
+   "card": 9,
+   "exLen": 9
+  },
+  "exLengths": [
+   7,
+   9
+  ]
+ },
+ {
+  "han": "遗址",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 87,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 220,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "di tích"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 220,
+   "card": 5,
+   "exLen": 11
+  },
+  "exLengths": [
+   7,
+   11
+  ]
+ },
+ {
+  "han": "文明",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 87,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 102,
+    "card": 5
+   },
+   {
+    "set": 210,
+    "card": 17
+   }
+  ],
+  "viValues": [
+   "văn minh"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 102,
+   "card": 5,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9,
+   9
+  ]
+ },
+ {
+  "han": "统一",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 87,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 118,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "thống nhất"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 87,
+   "card": 16,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8
+  ]
+ },
+ {
+  "han": "验证",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 88,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 133,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "kiểm chứng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 133,
+   "card": 6,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   10
+  ]
+ },
+ {
+  "han": "推论",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 88,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 100,
+    "card": 15
+   }
+  ],
+  "viValues": [
+   "suy luận",
+   "suy luận ra"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 100,
+   "card": 15,
+   "exLen": 8
+  },
+  "exLengths": [
+   7,
+   8
+  ]
+ },
+ {
+  "han": "基因",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 88,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 100,
+    "card": 9
+   },
+   {
+    "set": 117,
+    "card": 2
+   },
+   {
+    "set": 133,
+    "card": 17
+   }
+  ],
+  "viValues": [
+   "gen"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 117,
+   "card": 2,
+   "exLen": 10
+  },
+  "exLengths": [
+   9,
+   9,
+   10,
+   9
+  ]
+ },
+ {
+  "han": "细胞",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 88,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 100,
+    "card": 10
+   },
+   {
+    "set": 117,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "tế bào"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 117,
+   "card": 3,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   6,
+   11
+  ]
+ },
+ {
+  "han": "进化",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 88,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 100,
+    "card": 17
+   },
+   {
+    "set": 117,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "tiến hóa"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 117,
+   "card": 4,
+   "exLen": 11
+  },
+  "exLengths": [
+   7,
+   9,
+   11
+  ]
+ },
+ {
+  "han": "引力",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 88,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 216,
+    "card": 15
+   }
+  ],
+  "viValues": [
+   "lực hấp dẫn"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 216,
+   "card": 15,
+   "exLen": 15
+  },
+  "exLengths": [
+   7,
+   15
+  ]
+ },
+ {
+  "han": "量子",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 88,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 133,
+    "card": 16
+   }
+  ],
+  "viValues": [
+   "lượng tử"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 88,
+   "card": 17,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   9
+  ]
+ },
+ {
+  "han": "纳米",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 88,
+   "card": 18
+  },
+  "droppedFrom": [
+   {
+    "set": 133,
+    "card": 19
+   }
+  ],
+  "viValues": [
+   "nano"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 133,
+   "card": 19,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9
+  ]
+ },
+ {
+  "han": "克隆",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 88,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 117,
+    "card": 7
+   },
+   {
+    "set": 133,
+    "card": 18
+   }
+  ],
+  "viValues": [
+   "nhân bản"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 117,
+   "card": 7,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   10,
+   9
+  ]
+ },
+ {
+  "han": "作品",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 89,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 207,
+    "card": 13
+   }
+  ],
+  "viValues": [
+   "tác phẩm"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 89,
+   "card": 1,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   9
+  ]
+ },
+ {
+  "han": "情节",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 89,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 98,
+    "card": 6
+   },
+   {
+    "set": 177,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "cốt truyện"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 177,
+   "card": 3,
+   "exLen": 14
+  },
+  "exLengths": [
+   8,
+   7,
+   14
+  ]
+ },
+ {
+  "han": "人物",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 89,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 98,
+    "card": 7
+   },
+   {
+    "set": 177,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "nhân vật"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 177,
+   "card": 2,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   11,
+   12
+  ]
+ },
+ {
+  "han": "悲剧",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 89,
+   "card": 11
+  },
+  "droppedFrom": [
+   {
+    "set": 177,
+    "card": 17
+   }
+  ],
+  "viValues": [
+   "bi kịch"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 177,
+   "card": 17,
+   "exLen": 11
+  },
+  "exLengths": [
+   7,
+   11
+  ]
+ },
+ {
+  "han": "喜剧",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 89,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 177,
+    "card": 18
+   }
+  ],
+  "viValues": [
+   "hài kịch"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 177,
+   "card": 18,
+   "exLen": 11
+  },
+  "exLengths": [
+   7,
+   11
+  ]
+ },
+ {
+  "han": "评论",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 89,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 177,
+    "card": 15
+   },
+   {
+    "set": 206,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "bình luận"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 177,
+   "card": 15,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   13,
+   10
+  ]
+ },
+ {
+  "han": "灵感",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 89,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 115,
+    "card": 14
+   },
+   {
+    "set": 175,
+    "card": 18
+   }
+  ],
+  "viValues": [
+   "cảm hứng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 175,
+   "card": 18,
+   "exLen": 10
+  },
+  "exLengths": [
+   7,
+   8,
+   10
+  ]
+ },
+ {
+  "han": "创作",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 89,
+   "card": 18
+  },
+  "droppedFrom": [
+   {
+    "set": 98,
+    "card": 9
+   },
+   {
+    "set": 115,
+    "card": 13
+   },
+   {
+    "set": 159,
+    "card": 19
+   }
+  ],
+  "viValues": [
+   "sáng tác"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 98,
+   "card": 9,
+   "exLen": 9
+  },
+  "exLengths": [
+   7,
+   9,
+   9,
+   8
+  ]
+ },
+ {
+  "han": "心理",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 90,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 160,
+    "card": 0
+   },
+   {
+    "set": 218,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "tâm lý"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 218,
+   "card": 0,
+   "exLen": 14
+  },
+  "exLengths": [
+   8,
+   13,
+   14
+  ]
+ },
+ {
+  "han": "情绪",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 90,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 101,
+    "card": 0
+   },
+   {
+    "set": 160,
+    "card": 1
+   },
+   {
+    "set": 175,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "cảm xúc"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 175,
+   "card": 6,
+   "exLen": 13
+  },
+  "exLengths": [
+   6,
+   8,
+   7,
+   13
+  ]
+ },
+ {
+  "han": "焦虑",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 90,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 101,
+    "card": 9
+   },
+   {
+    "set": 160,
+    "card": 3
+   },
+   {
+    "set": 175,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "lo âu"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 175,
+   "card": 7,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   9,
+   8,
+   11
+  ]
+ },
+ {
+  "han": "抑郁",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 90,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 175,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "trầm cảm"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 175,
+   "card": 8,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   13
+  ]
+ },
+ {
+  "han": "孤独",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 90,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 101,
+    "card": 10
+   },
+   {
+    "set": 218,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "cô đơn"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 218,
+   "card": 8,
+   "exLen": 13
+  },
+  "exLengths": [
+   10,
+   12,
+   13
+  ]
+ },
+ {
+  "han": "自信",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 90,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 101,
+    "card": 6
+   },
+   {
+    "set": 160,
+    "card": 4
+   },
+   {
+    "set": 218,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "tự tin"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 218,
+   "card": 6,
+   "exLen": 12
+  },
+  "exLengths": [
+   6,
+   7,
+   11,
+   12
+  ]
+ },
+ {
+  "han": "自尊",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 90,
+   "card": 7
+  },
+  "droppedFrom": [
+   {
+    "set": 218,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "tự trọng",
+   "lòng tự trọng"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 218,
+   "card": 7,
+   "exLen": 14
+  },
+  "exLengths": [
+   6,
+   14
+  ]
+ },
+ {
+  "han": "同情",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 90,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 218,
+    "card": 12
+   }
+  ],
+  "viValues": [
+   "đồng cảm",
+   "thông cảm"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 218,
+   "card": 12,
+   "exLen": 12
+  },
+  "exLengths": [
+   7,
+   12
+  ]
+ },
+ {
+  "han": "怀疑",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 97,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 217,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "nghi ngờ",
+   "hoài nghi"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 97,
+   "card": 6,
+   "exLen": 11
+  },
+  "exLengths": [
+   11,
+   11
+  ]
+ },
+ {
+  "han": "本质",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 97,
+   "card": 11
+  },
+  "droppedFrom": [
+   {
+    "set": 129,
+    "card": 6
+   },
+   {
+    "set": 155,
+    "card": 10
+   },
+   {
+    "set": 217,
+    "card": 17
+   }
+  ],
+  "viValues": [
+   "bản chất"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 217,
+   "card": 17,
+   "exLen": 15
+  },
+  "exLengths": [
+   9,
+   9,
+   7,
+   15
+  ]
+ },
+ {
+  "han": "现象",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 97,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 129,
+    "card": 7
+   },
+   {
+    "set": 155,
+    "card": 11
+   },
+   {
+    "set": 217,
+    "card": 18
+   }
+  ],
+  "viValues": [
+   "hiện tượng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 217,
+   "card": 18,
+   "exLen": 11
+  },
+  "exLengths": [
+   9,
+   8,
+   8,
+   11
+  ]
+ },
+ {
+  "han": "推理",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 97,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 129,
+    "card": 10
+   },
+   {
+    "set": 217,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "suy luận"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 217,
+   "card": 2,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   9,
+   11
+  ]
+ },
+ {
+  "han": "文学",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 98,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 132,
+    "card": 0
+   },
+   {
+    "set": 159,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "văn học"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 132,
+   "card": 0,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9,
+   7
+  ]
+ },
+ {
+  "han": "小说",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 98,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 132,
+    "card": 1
+   },
+   {
+    "set": 150,
+    "card": 14
+   },
+   {
+    "set": 159,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "tiểu thuyết"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 132,
+   "card": 1,
+   "exLen": 10
+  },
+  "exLengths": [
+   9,
+   10,
+   8,
+   8
+  ]
+ },
+ {
+  "han": "诗歌",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 98,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 132,
+    "card": 3
+   },
+   {
+    "set": 150,
+    "card": 12
+   },
+   {
+    "set": 159,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "thơ ca"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 132,
+   "card": 3,
+   "exLen": 10
+  },
+  "exLengths": [
+   6,
+   10,
+   10,
+   8
+  ]
+ },
+ {
+  "han": "画家",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 98,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 132,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "họa sĩ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 98,
+   "card": 10,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   8
+  ]
+ },
+ {
+  "han": "舞蹈",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 98,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 159,
+    "card": 11
+   },
+   {
+    "set": 207,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "múa",
+   "khiêu vũ, múa"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 207,
+   "card": 4,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   8,
+   9
+  ]
+ },
+ {
+  "han": "戏剧",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 98,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 132,
+    "card": 4
+   },
+   {
+    "set": 150,
+    "card": 15
+   },
+   {
+    "set": 159,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "kịch"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 159,
+   "card": 9,
+   "exLen": 13
+  },
+  "exLengths": [
+   7,
+   8,
+   10,
+   13
+  ]
+ },
+ {
+  "han": "电影",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 98,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 132,
+    "card": 9
+   },
+   {
+    "set": 222,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "phim",
+   "điện ảnh",
+   "phim điện ảnh"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 222,
+   "card": 0,
+   "exLen": 11
+  },
+  "exLengths": [
+   9,
+   8,
+   11
+  ]
+ },
+ {
+  "han": "导演",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 98,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 222,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "đạo diễn"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 222,
+   "card": 1,
+   "exLen": 14
+  },
+  "exLengths": [
+   10,
+   14
+  ]
+ },
+ {
+  "han": "演员",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 98,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 222,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "diễn viên"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 98,
+   "card": 17,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   9
+  ]
+ },
+ {
+  "han": "观众",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 98,
+   "card": 18
+  },
+  "droppedFrom": [
+   {
+    "set": 159,
+    "card": 17
+   },
+   {
+    "set": 207,
+    "card": 15
+   },
+   {
+    "set": 221,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "khán giả"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 207,
+   "card": 15,
+   "exLen": 9
+  },
+  "exLengths": [
+   7,
+   6,
+   9,
+   9
+  ]
+ },
+ {
+  "han": "展览",
+  "occurrences": 6,
+  "keptFrom": {
+   "set": 98,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 115,
+    "card": 9
+   },
+   {
+    "set": 132,
+    "card": 16
+   },
+   {
+    "set": 159,
+    "card": 16
+   },
+   {
+    "set": 207,
+    "card": 2
+   },
+   {
+    "set": 220,
+    "card": 16
+   }
+  ],
+  "viValues": [
+   "triển lãm"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 220,
+   "card": 16,
+   "exLen": 15
+  },
+  "exLengths": [
+   9,
+   8,
+   8,
+   9,
+   10,
+   15
+  ]
+ },
+ {
+  "han": "合作",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 99,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 176,
+    "card": 6
+   },
+   {
+    "set": 200,
+    "card": 17
+   }
+  ],
+  "viValues": [
+   "hợp tác"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 176,
+   "card": 6,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   12,
+   11
+  ]
+ },
+ {
+  "han": "冲突",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 99,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 116,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "xung đột"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 116,
+   "card": 4,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   10
+  ]
+ },
+ {
+  "han": "边界",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 99,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 131,
+    "card": 16
+   }
+  ],
+  "viValues": [
+   "biên giới"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 131,
+   "card": 16,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   10
+  ]
+ },
+ {
+  "han": "难民",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 99,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 116,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "người tị nạn"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 99,
+   "card": 15,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   9
+  ]
+ },
+ {
+  "han": "生物",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 100,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 117,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "sinh vật"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 117,
+   "card": 1,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   10
+  ]
+ },
+ {
+  "han": "实验室",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 100,
+   "card": 11
+  },
+  "droppedFrom": [
+   {
+    "set": 204,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "phòng thí nghiệm"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 204,
+   "card": 11,
+   "exLen": 9
+  },
+  "exLengths": [
+   7,
+   9
+  ]
+ },
+ {
+  "han": "样本",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 100,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 133,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "mẫu"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 133,
+   "card": 3,
+   "exLen": 10
+  },
+  "exLengths": [
+   6,
+   10
+  ]
+ },
+ {
+  "han": "探测",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 100,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 149,
+    "card": 7
+   },
+   {
+    "set": 216,
+    "card": 12
+   }
+  ],
+  "viValues": [
+   "thăm dò",
+   "thám hiểm"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 149,
+   "card": 7,
+   "exLen": 10
+  },
+  "exLengths": [
+   9,
+   10,
+   10
+  ]
+ },
+ {
+  "han": "态度",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 101,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 155,
+    "card": 15
+   }
+  ],
+  "viValues": [
+   "thái độ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 101,
+   "card": 2,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   7
+  ]
+ },
+ {
+  "han": "行为",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 101,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 218,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "hành vi"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 218,
+   "card": 1,
+   "exLen": 15
+  },
+  "exLengths": [
+   9,
+   15
+  ]
+ },
+ {
+  "han": "习惯",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 101,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 175,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "thói quen"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 175,
+   "card": 14,
+   "exLen": 10
+  },
+  "exLengths": [
+   7,
+   10
+  ]
+ },
+ {
+  "han": "性格",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 101,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 218,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "tính cách"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 218,
+   "card": 5,
+   "exLen": 12
+  },
+  "exLengths": [
+   6,
+   12
+  ]
+ },
+ {
+  "han": "恐惧",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 101,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 218,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "sợ hãi"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 218,
+   "card": 9,
+   "exLen": 12
+  },
+  "exLengths": [
+   6,
+   12
+  ]
+ },
+ {
+  "han": "理解",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 101,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 160,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "thấu hiểu",
+   "hiểu"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 101,
+   "card": 14,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8
+  ]
+ },
+ {
+  "han": "历史",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 102,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 220,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "lịch sử"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 220,
+   "card": 0,
+   "exLen": 15
+  },
+  "exLengths": [
+   8,
+   15
+  ]
+ },
+ {
+  "han": "现代",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 102,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 207,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "hiện đại"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 102,
+   "card": 2,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   9
+  ]
+ },
+ {
+  "han": "传统",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 102,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 159,
+    "card": 1
+   },
+   {
+    "set": 207,
+    "card": 10
+   },
+   {
+    "set": 220,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "truyền thống"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 220,
+   "card": 11,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   8,
+   9,
+   12
+  ]
+ },
+ {
+  "han": "文化",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 102,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 159,
+    "card": 0
+   },
+   {
+    "set": 207,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "văn hóa"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 102,
+   "card": 4,
+   "exLen": 11
+  },
+  "exLengths": [
+   11,
+   8,
+   10
+  ]
+ },
+ {
+  "han": "遗产",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 102,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 159,
+    "card": 4
+   },
+   {
+    "set": 220,
+    "card": 12
+   }
+  ],
+  "viValues": [
+   "di sản"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 220,
+   "card": 12,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   7,
+   10
+  ]
+ },
+ {
+  "han": "博物馆",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 102,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 159,
+    "card": 15
+   },
+   {
+    "set": 220,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "bảo tàng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 220,
+   "card": 2,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   9,
+   13
+  ]
+ },
+ {
+  "han": "革命",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 102,
+   "card": 11
+  },
+  "droppedFrom": [
+   {
+    "set": 118,
+    "card": 0
+   },
+   {
+    "set": 220,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "cách mạng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 220,
+   "card": 9,
+   "exLen": 14
+  },
+  "exLengths": [
+   10,
+   10,
+   14
+  ]
+ },
+ {
+  "han": "独立",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 102,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 118,
+    "card": 2
+   },
+   {
+    "set": 220,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "độc lập"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 220,
+   "card": 8,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   9,
+   13
+  ]
+ },
+ {
+  "han": "习俗",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 102,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 159,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "phong tục"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 102,
+   "card": 15,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8
+  ]
+ },
+ {
+  "han": "纪念",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 102,
+   "card": 18
+  },
+  "droppedFrom": [
+   {
+    "set": 220,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "tưởng niệm",
+   "kỷ niệm"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 102,
+   "card": 18,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   9
+  ]
+ },
+ {
+  "han": "宏观",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 113,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 130,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "vĩ mô"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 113,
+   "card": 0,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   9
+  ]
+ },
+ {
+  "han": "微观",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 113,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 130,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "vi mô"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 113,
+   "card": 1,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   9
+  ]
+ },
+ {
+  "han": "供需",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 113,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 130,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "cung cầu"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 113,
+   "card": 2,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   8
+  ]
+ },
+ {
+  "han": "垄断",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 113,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 130,
+    "card": 13
+   },
+   {
+    "set": 156,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "độc quyền"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 113,
+   "card": 3,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8,
+   7
+  ]
+ },
+ {
+  "han": "竞争",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 113,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 156,
+    "card": 8
+   },
+   {
+    "set": 200,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "cạnh tranh"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 200,
+   "card": 7,
+   "exLen": 10
+  },
+  "exLengths": [
+   9,
+   7,
+   10
+  ]
+ },
+ {
+  "han": "补贴",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 113,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 130,
+    "card": 12
+   }
+  ],
+  "viValues": [
+   "trợ cấp"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 113,
+   "card": 5,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8
+  ]
+ },
+ {
+  "han": "关税",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 113,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 130,
+    "card": 11
+   },
+   {
+    "set": 156,
+    "card": 13
+   },
+   {
+    "set": 200,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "thuế quan"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 200,
+   "card": 2,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ {
+  "han": "顺差",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 113,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 130,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "xuất siêu",
+   "thặng dư"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 113,
+   "card": 8,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8
+  ]
+ },
+ {
+  "han": "逆差",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 113,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 130,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "nhập siêu",
+   "thâm hụt"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 113,
+   "card": 9,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8
+  ]
+ },
+ {
+  "han": "赤字",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 113,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 156,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "thâm hụt"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 156,
+   "card": 14,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   12
+  ]
+ },
+ {
+  "han": "泡沫",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 113,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 130,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "bong bóng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 113,
+   "card": 12,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   8
+  ]
+ },
+ {
+  "han": "衰退",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 113,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 130,
+    "card": 7
+   },
+   {
+    "set": 198,
+    "card": 13
+   }
+  ],
+  "viValues": [
+   "suy thoái"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 198,
+   "card": 13,
+   "exLen": 12
+  },
+  "exLengths": [
+   10,
+   9,
+   12
+  ]
+ },
+ {
+  "han": "复苏",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 113,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 130,
+    "card": 8
+   },
+   {
+    "set": 198,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "phục hồi"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 198,
+   "card": 14,
+   "exLen": 11
+  },
+  "exLengths": [
+   9,
+   7,
+   11
+  ]
+ },
+ {
+  "han": "滞胀",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 113,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 130,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "đình trệ lạm phát"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 113,
+   "card": 16,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8
+  ]
+ },
+ {
+  "han": "辩证",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 114,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 129,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "biện chứng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 114,
+   "card": 16,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   8
+  ]
+ },
+ {
+  "han": "摄影",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 115,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 132,
+    "card": 8
+   },
+   {
+    "set": 207,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "nhiếp ảnh"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 132,
+   "card": 8,
+   "exLen": 11
+  },
+  "exLengths": [
+   10,
+   11,
+   11
+  ]
+ },
+ {
+  "han": "雕塑",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 115,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 132,
+    "card": 7
+   },
+   {
+    "set": 159,
+    "card": 13
+   },
+   {
+    "set": 207,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "điêu khắc"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 115,
+   "card": 5,
+   "exLen": 11
+  },
+  "exLengths": [
+   11,
+   9,
+   8,
+   10
+  ]
+ },
+ {
+  "han": "书法",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 115,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 132,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "thư pháp"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 115,
+   "card": 8,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   9
+  ]
+ },
+ {
+  "han": "流派",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 115,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 177,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "trường phái"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 177,
+   "card": 11,
+   "exLen": 15
+  },
+  "exLengths": [
+   7,
+   15
+  ]
+ },
+ {
+  "han": "使馆",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 116,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 176,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "đại sứ quán"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 176,
+   "card": 10,
+   "exLen": 11
+  },
+  "exLengths": [
+   10,
+   11
+  ]
+ },
+ {
+  "han": "大使",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 116,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 213,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "đại sứ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 213,
+   "card": 4,
+   "exLen": 13
+  },
+  "exLengths": [
+   10,
+   13
+  ]
+ },
+ {
+  "han": "峰会",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 116,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 176,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "hội nghị thượng đỉnh"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 176,
+   "card": 4,
+   "exLen": 13
+  },
+  "exLengths": [
+   12,
+   13
+  ]
+ },
+ {
+  "han": "斡旋",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 116,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 176,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "trung gian hòa giải"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 116,
+   "card": 17,
+   "exLen": 11
+  },
+  "exLengths": [
+   11,
+   10
+  ]
+ },
+ {
+  "han": "生态",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 117,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 158,
+    "card": 2
+   },
+   {
+    "set": 202,
+    "card": 12
+   }
+  ],
+  "viValues": [
+   "sinh thái"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 202,
+   "card": 12,
+   "exLen": 14
+  },
+  "exLengths": [
+   10,
+   8,
+   14
+  ]
+ },
+ {
+  "han": "污染",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 117,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 158,
+    "card": 1
+   },
+   {
+    "set": 202,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "ô nhiễm"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 202,
+   "card": 1,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   7,
+   11
+  ]
+ },
+ {
+  "han": "排放",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 117,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 158,
+    "card": 9
+   },
+   {
+    "set": 202,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "thải ra"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 202,
+   "card": 3,
+   "exLen": 12
+  },
+  "exLengths": [
+   10,
+   8,
+   12
+  ]
+ },
+ {
+  "han": "臭氧",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 117,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 158,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "ozone",
+   "ô-zôn"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 117,
+   "card": 12,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   7
+  ]
+ },
+ {
+  "han": "循环",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 117,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 202,
+    "card": 16
+   }
+  ],
+  "viValues": [
+   "tuần hoàn"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 202,
+   "card": 16,
+   "exLen": 14
+  },
+  "exLengths": [
+   8,
+   14
+  ]
+ },
+ {
+  "han": "改革",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 118,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 220,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "cải cách"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 220,
+   "card": 10,
+   "exLen": 13
+  },
+  "exLengths": [
+   10,
+   13
+  ]
+ },
+ {
+  "han": "协定",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 118,
+   "card": 7
+  },
+  "droppedFrom": [
+   {
+    "set": 200,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "hiệp định"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 200,
+   "card": 4,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   12
+  ]
+ },
+ {
+  "han": "矛盾",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 129,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 155,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "mâu thuẫn"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 129,
+   "card": 5,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   7
+  ]
+ },
+ {
+  "han": "规律",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 129,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 155,
+    "card": 12
+   }
+  ],
+  "viValues": [
+   "quy luật"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 129,
+   "card": 8,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   8
+  ]
+ },
+ {
+  "han": "立场",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 129,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 176,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "lập trường"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 176,
+   "card": 14,
+   "exLen": 12
+  },
+  "exLengths": [
+   9,
+   12
+  ]
+ },
+ {
+  "han": "反思",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 129,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 217,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "suy ngẫm",
+   "suy ngẫm lại"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 217,
+   "card": 9,
+   "exLen": 10
+  },
+  "exLengths": [
+   9,
+   10
+  ]
+ },
+ {
+  "han": "建交",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 131,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 213,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "thiết lập quan hệ ngoại giao"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 213,
+   "card": 1,
+   "exLen": 12
+  },
+  "exLengths": [
+   7,
+   12
+  ]
+ },
+ {
+  "han": "断交",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 131,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 213,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "cắt đứt quan hệ",
+   "cắt đứt quan hệ ngoại giao"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 213,
+   "card": 2,
+   "exLen": 13
+  },
+  "exLengths": [
+   7,
+   13
+  ]
+ },
+ {
+  "han": "互访",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 131,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 176,
+    "card": 19
+   }
+  ],
+  "viValues": [
+   "thăm lẫn nhau",
+   "thăm viếng lẫn nhau"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 176,
+   "card": 19,
+   "exLen": 12
+  },
+  "exLengths": [
+   9,
+   12
+  ]
+ },
+ {
+  "han": "磋商",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 131,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 213,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "tham vấn",
+   "tham vấn, thương lượng"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 213,
+   "card": 10,
+   "exLen": 13
+  },
+  "exLengths": [
+   10,
+   13
+  ]
+ },
+ {
+  "han": "签署",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 131,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 176,
+    "card": 12
+   }
+  ],
+  "viValues": [
+   "ký kết"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 176,
+   "card": 12,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   12
+  ]
+ },
+ {
+  "han": "争端",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 131,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 176,
+    "card": 15
+   }
+  ],
+  "viValues": [
+   "tranh chấp"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 176,
+   "card": 15,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   11
+  ]
+ },
+ {
+  "han": "仲裁",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 131,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 205,
+    "card": 16
+   }
+  ],
+  "viValues": [
+   "trọng tài"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 205,
+   "card": 16,
+   "exLen": 10
+  },
+  "exLengths": [
+   9,
+   10
+  ]
+ },
+ {
+  "han": "调解",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 131,
+   "card": 11
+  },
+  "droppedFrom": [
+   {
+    "set": 176,
+    "card": 16
+   },
+   {
+    "set": 205,
+    "card": 15
+   }
+  ],
+  "viValues": [
+   "hòa giải"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 205,
+   "card": 15,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   9,
+   11
+  ]
+ },
+ {
+  "han": "领事",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 131,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 176,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "lãnh sự"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 176,
+   "card": 11,
+   "exLen": 14
+  },
+  "exLengths": [
+   9,
+   14
+  ]
+ },
+ {
+  "han": "配角",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 132,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 222,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "vai phụ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 222,
+   "card": 14,
+   "exLen": 15
+  },
+  "exLengths": [
+   9,
+   15
+  ]
+ },
+ {
+  "han": "剧情",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 132,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 222,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "cốt truyện"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 222,
+   "card": 11,
+   "exLen": 16
+  },
+  "exLengths": [
+   9,
+   16
+  ]
+ },
+ {
+  "han": "票房",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 132,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 222,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "doanh thu phòng vé"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 132,
+   "card": 14,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   9
+  ]
+ },
+ {
+  "han": "影评",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 132,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 222,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "bình luận phim"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 222,
+   "card": 10,
+   "exLen": 14
+  },
+  "exLengths": [
+   9,
+   14
+  ]
+ },
+ {
+  "han": "实验",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 133,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 147,
+    "card": 4
+   },
+   {
+    "set": 204,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "thí nghiệm"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 133,
+   "card": 1,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   8,
+   9
+  ]
+ },
+ {
+  "han": "数据",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 133,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 145,
+    "card": 1
+   },
+   {
+    "set": 179,
+    "card": 1
+   },
+   {
+    "set": 201,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "dữ liệu"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 179,
+   "card": 1,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   8,
+   12,
+   9
+  ]
+ },
+ {
+  "han": "专利",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 133,
+   "card": 7
+  },
+  "droppedFrom": [
+   {
+    "set": 211,
+    "card": 17
+   }
+  ],
+  "viValues": [
+   "bằng sáng chế"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 211,
+   "card": 17,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9
+  ]
+ },
+ {
+  "han": "智能",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 133,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 145,
+    "card": 11
+   },
+   {
+    "set": 179,
+    "card": 12
+   },
+   {
+    "set": 201,
+    "card": 18
+   }
+  ],
+  "viValues": [
+   "thông minh"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 179,
+   "card": 12,
+   "exLen": 12
+  },
+  "exLengths": [
+   9,
+   9,
+   12,
+   11
+  ]
+ },
+ {
+  "han": "算法",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 133,
+   "card": 11
+  },
+  "droppedFrom": [
+   {
+    "set": 145,
+    "card": 13
+   },
+   {
+    "set": 179,
+    "card": 0
+   },
+   {
+    "set": 201,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "thuật toán"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 179,
+   "card": 0,
+   "exLen": 14
+  },
+  "exLengths": [
+   9,
+   8,
+   14,
+   10
+  ]
+ },
+ {
+  "han": "芯片",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 133,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 149,
+    "card": 10
+   },
+   {
+    "set": 201,
+    "card": 16
+   }
+  ],
+  "viValues": [
+   "chip"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 201,
+   "card": 16,
+   "exLen": 11
+  },
+  "exLengths": [
+   7,
+   7,
+   11
+  ]
+ },
+ {
+  "han": "半导体",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 133,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 149,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "bán dẫn",
+   "chất bán dẫn"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 133,
+   "card": 13,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   9
+  ]
+ },
+ {
+  "han": "机器人",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 133,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 149,
+    "card": 12
+   },
+   {
+    "set": 179,
+    "card": 13
+   },
+   {
+    "set": 201,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "robot",
+   "người máy"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 179,
+   "card": 13,
+   "exLen": 13
+  },
+  "exLengths": [
+   10,
+   9,
+   13,
+   11
+  ]
+ },
+ {
+  "han": "无人机",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 133,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 149,
+    "card": 13
+   },
+   {
+    "set": 209,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "máy bay không người lái"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 209,
+   "card": 14,
+   "exLen": 10
+  },
+  "exLengths": [
+   9,
+   9,
+   10
+  ]
+ },
+ {
+  "han": "就业",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 134,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 198,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "việc làm"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 198,
+   "card": 11,
+   "exLen": 13
+  },
+  "exLengths": [
+   7,
+   13
+  ]
+ },
+ {
+  "han": "失业",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 134,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 156,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "thất nghiệp"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 156,
+   "card": 1,
+   "exLen": 13
+  },
+  "exLengths": [
+   10,
+   13
+  ]
+ },
+ {
+  "han": "养老",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 134,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 174,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "dưỡng lão"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 174,
+   "card": 1,
+   "exLen": 12
+  },
+  "exLengths": [
+   9,
+   12
+  ]
+ },
+ {
+  "han": "慈善",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 134,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 173,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "từ thiện"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 173,
+   "card": 9,
+   "exLen": 10
+  },
+  "exLengths": [
+   9,
+   10
+  ]
+ },
+ {
+  "han": "捐赠",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 134,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 173,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "quyên tặng",
+   "quyên góp"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 173,
+   "card": 10,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   12
+  ]
+ },
+ {
+  "han": "社区",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 134,
+   "card": 11
+  },
+  "droppedFrom": [
+   {
+    "set": 208,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "cộng đồng",
+   "cộng đồng dân cư"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 208,
+   "card": 10,
+   "exLen": 10
+  },
+  "exLengths": [
+   7,
+   10
+  ]
+ },
+ {
+  "han": "老龄化",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 134,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 174,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "già hóa"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 174,
+   "card": 0,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   10
+  ]
+ },
+ {
+  "han": "平台",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 145,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 206,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "nền tảng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 206,
+   "card": 4,
+   "exLen": 12
+  },
+  "exLengths": [
+   7,
+   12
+  ]
+ },
+ {
+  "han": "直播",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 145,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 206,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "phát trực tiếp"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 206,
+   "card": 10,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9
+  ]
+ },
+ {
+  "han": "共享",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 145,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 208,
+    "card": 19
+   }
+  ],
+  "viValues": [
+   "chia sẻ",
+   "dùng chung"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 208,
+   "card": 19,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   12
+  ]
+ },
+ {
+  "han": "人工智能",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 145,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 201,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "trí tuệ nhân tạo"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 201,
+   "card": 0,
+   "exLen": 13
+  },
+  "exLengths": [
+   10,
+   13
+  ]
+ },
+ {
+  "han": "隐私",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 145,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 179,
+    "card": 2
+   },
+   {
+    "set": 201,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "riêng tư"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 179,
+   "card": 2,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   13,
+   9
+  ]
+ },
+ {
+  "han": "泄露",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 145,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 179,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "rò rỉ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 179,
+   "card": 7,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   12
+  ]
+ },
+ {
+  "han": "诈骗",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 145,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 214,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "lừa đảo"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 214,
+   "card": 4,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   12
+  ]
+ },
+ {
+  "han": "监管",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 145,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 179,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "giám sát quản lý",
+   "quản lý, giám sát"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 179,
+   "card": 10,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9
+  ]
+ },
+ {
+  "han": "创业",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 145,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 211,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "khởi nghiệp"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 145,
+   "card": 19,
+   "exLen": 9
+  },
+  "exLengths": [
+   9,
+   9
+  ]
+ },
+ {
+  "han": "气候",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 146,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 158,
+    "card": 3
+   },
+   {
+    "set": 215,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "khí hậu"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 215,
+   "card": 0,
+   "exLen": 14
+  },
+  "exLengths": [
+   10,
+   12,
+   14
+  ]
+ },
+ {
+  "han": "温室",
+  "occurrences": 4,
+  "keptFrom": {
+   "set": 146,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 158,
+    "card": 10
+   },
+   {
+    "set": 209,
+    "card": 13
+   },
+   {
+    "set": 215,
+    "card": 12
+   }
+  ],
+  "viValues": [
+   "nhà kính",
+   "nhà kính; hiệu ứng nhà kính"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 215,
+   "card": 12,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   8,
+   11,
+   12
+  ]
+ },
+ {
+  "han": "冰川",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 146,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 215,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "sông băng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 215,
+   "card": 3,
+   "exLen": 11
+  },
+  "exLengths": [
+   7,
+   11
+  ]
+ },
+ {
+  "han": "预警",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 146,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 215,
+    "card": 15
+   }
+  ],
+  "viValues": [
+   "cảnh báo trước",
+   "cảnh báo sớm"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 215,
+   "card": 15,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   13
+  ]
+ },
+ {
+  "han": "减排",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 146,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 215,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "giảm thải",
+   "giảm phát thải"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 215,
+   "card": 10,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   11
+  ]
+ },
+ {
+  "han": "适应",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 146,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 215,
+    "card": 13
+   }
+  ],
+  "viValues": [
+   "thích ứng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 215,
+   "card": 13,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   13
+  ]
+ },
+ {
+  "han": "脆弱",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 146,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 215,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "dễ tổn thương"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 215,
+   "card": 14,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   11
+  ]
+ },
+ {
+  "han": "灾害",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 146,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 158,
+    "card": 17
+   }
+  ],
+  "viValues": [
+   "thiên tai"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 146,
+   "card": 15,
+   "exLen": 8
+  },
+  "exLengths": [
+   8,
+   7
+  ]
+ },
+ {
+  "han": "讲座",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 147,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 204,
+    "card": 19
+   }
+  ],
+  "viValues": [
+   "bài giảng",
+   "buổi giảng, bài giảng chuyên đề"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 204,
+   "card": 19,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9
+  ]
+ },
+ {
+  "han": "论文",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 147,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 204,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "luận văn"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 204,
+   "card": 3,
+   "exLen": 12
+  },
+  "exLengths": [
+   10,
+   12
+  ]
+ },
+ {
+  "han": "研究",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 147,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 204,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "nghiên cứu"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 204,
+   "card": 2,
+   "exLen": 9
+  },
+  "exLengths": [
+   7,
+   9
+  ]
+ },
+ {
+  "han": "奖学金",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 147,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 204,
+    "card": 16
+   }
+  ],
+  "viValues": [
+   "học bổng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 147,
+   "card": 14,
+   "exLen": 12
+  },
+  "exLengths": [
+   12,
+   10
+  ]
+ },
+ {
+  "han": "课程",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 147,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 204,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "khóa học",
+   "môn học"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 204,
+   "card": 5,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9
+  ]
+ },
+ {
+  "han": "毕业",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 147,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 204,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "tốt nghiệp"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 204,
+   "card": 8,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   12
+  ]
+ },
+ {
+  "han": "校园",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 147,
+   "card": 18
+  },
+  "droppedFrom": [
+   {
+    "set": 204,
+    "card": 17
+   }
+  ],
+  "viValues": [
+   "khuôn viên trường"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 147,
+   "card": 18,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   8
+  ]
+ },
+ {
+  "han": "图书馆",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 147,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 204,
+    "card": 18
+   }
+  ],
+  "viValues": [
+   "thư viện"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 204,
+   "card": 18,
+   "exLen": 11
+  },
+  "exLengths": [
+   9,
+   11
+  ]
+ },
+ {
+  "han": "治疗",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 148,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 203,
+    "card": 17
+   }
+  ],
+  "viValues": [
+   "điều trị"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 148,
+   "card": 13,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   8
+  ]
+ },
+ {
+  "han": "康复",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 148,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 203,
+    "card": 18
+   },
+   {
+    "set": 221,
+    "card": 15
+   }
+  ],
+  "viValues": [
+   "phục hồi",
+   "phục hồi sức khỏe"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 221,
+   "card": 15,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   11,
+   12
+  ]
+ },
+ {
+  "han": "护理",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 148,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 174,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "chăm sóc"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 174,
+   "card": 7,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   10
+  ]
+ },
+ {
+  "han": "卫星",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 149,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 216,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "vệ tinh"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 216,
+   "card": 4,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   11
+  ]
+ },
+ {
+  "han": "火箭",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 149,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 216,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "tên lửa"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 216,
+   "card": 5,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   13
+  ]
+ },
+ {
+  "han": "宇航员",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 149,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 216,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "phi hành gia"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 216,
+   "card": 8,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   10
+  ]
+ },
+ {
+  "han": "太空",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 149,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 216,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "không gian"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 216,
+   "card": 9,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   12
+  ]
+ },
+ {
+  "han": "轨道",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 149,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 216,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "quỹ đạo"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 216,
+   "card": 7,
+   "exLen": 9
+  },
+  "exLengths": [
+   7,
+   9
+  ]
+ },
+ {
+  "han": "发射",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 149,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 216,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "phóng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 216,
+   "card": 6,
+   "exLen": 14
+  },
+  "exLengths": [
+   6,
+   14
+  ]
+ },
+ {
+  "han": "登月",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 149,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 216,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "lên Mặt Trăng",
+   "đổ bộ lên mặt trăng"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 216,
+   "card": 11,
+   "exLen": 13
+  },
+  "exLengths": [
+   7,
+   13
+  ]
+ },
+ {
+  "han": "望远镜",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 149,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 216,
+    "card": 13
+   }
+  ],
+  "viValues": [
+   "kính viễn vọng",
+   "kính thiên văn"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 216,
+   "card": 13,
+   "exLen": 14
+  },
+  "exLengths": [
+   8,
+   14
+  ]
+ },
+ {
+  "han": "虚拟",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 149,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 179,
+    "card": 18
+   }
+  ],
+  "viValues": [
+   "ảo"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 179,
+   "card": 18,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   10
+  ]
+ },
+ {
+  "han": "现实",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 149,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 177,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "thực tế",
+   "hiện thực"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 177,
+   "card": 0,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   12
+  ]
+ },
+ {
+  "han": "模拟",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 149,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 179,
+    "card": 17
+   }
+  ],
+  "viValues": [
+   "mô phỏng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 179,
+   "card": 17,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   11
+  ]
+ },
+ {
+  "han": "口译",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 150,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 219,
+    "card": 11
+   }
+  ],
+  "viValues": [
+   "phiên dịch",
+   "phiên dịch nói"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 219,
+   "card": 11,
+   "exLen": 14
+  },
+  "exLengths": [
+   7,
+   14
+  ]
+ },
+ {
+  "han": "笔译",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 150,
+   "card": 2
+  },
+  "droppedFrom": [
+   {
+    "set": 219,
+    "card": 12
+   }
+  ],
+  "viValues": [
+   "dịch viết"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 219,
+   "card": 12,
+   "exLen": 11
+  },
+  "exLengths": [
+   8,
+   11
+  ]
+ },
+ {
+  "han": "词汇",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 150,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 219,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "từ vựng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 219,
+   "card": 4,
+   "exLen": 10
+  },
+  "exLengths": [
+   7,
+   10
+  ]
+ },
+ {
+  "han": "语法",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 150,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 219,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "ngữ pháp"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 219,
+   "card": 3,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9
+  ]
+ },
+ {
+  "han": "发音",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 150,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 219,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "phát âm"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 219,
+   "card": 5,
+   "exLen": 14
+  },
+  "exLengths": [
+   8,
+   14
+  ]
+ },
+ {
+  "han": "方言",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 150,
+   "card": 7
+  },
+  "droppedFrom": [
+   {
+    "set": 219,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "phương ngữ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 219,
+   "card": 1,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9
+  ]
+ },
+ {
+  "han": "影响",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 155,
+   "card": 18
+  },
+  "droppedFrom": [
+   {
+    "set": 206,
+    "card": 18
+   }
+  ],
+  "viValues": [
+   "ảnh hưởng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 206,
+   "card": 18,
+   "exLen": 11
+  },
+  "exLengths": [
+   7,
+   11
+  ]
+ },
+ {
+  "han": "思维",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 155,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 175,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "tư duy"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 175,
+   "card": 3,
+   "exLen": 13
+  },
+  "exLengths": [
+   8,
+   13
+  ]
+ },
+ {
+  "han": "通货膨胀",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 156,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 198,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "lạm phát"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 198,
+   "card": 0,
+   "exLen": 12
+  },
+  "exLengths": [
+   8,
+   12
+  ]
+ },
+ {
+  "han": "汇率",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 156,
+   "card": 3
+  },
+  "droppedFrom": [
+   {
+    "set": 199,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "tỉ giá hối đoái",
+   "tỉ giá"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 156,
+   "card": 3,
+   "exLen": 12
+  },
+  "exLengths": [
+   12,
+   10
+  ]
+ },
+ {
+  "han": "消费",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 156,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 198,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "tiêu dùng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 156,
+   "card": 5,
+   "exLen": 13
+  },
+  "exLengths": [
+   13,
+   11
+  ]
+ },
+ {
+  "han": "需求",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 156,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 178,
+    "card": 15
+   },
+   {
+    "set": 198,
+    "card": 15
+   }
+  ],
+  "viValues": [
+   "nhu cầu"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 156,
+   "card": 6,
+   "exLen": 12
+  },
+  "exLengths": [
+   12,
+   9,
+   11
+  ]
+ },
+ {
+  "han": "供给",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 156,
+   "card": 7
+  },
+  "droppedFrom": [
+   {
+    "set": 178,
+    "card": 14
+   },
+   {
+    "set": 198,
+    "card": 16
+   }
+  ],
+  "viValues": [
+   "cung ứng",
+   "cung cấp"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 178,
+   "card": 14,
+   "exLen": 11
+  },
+  "exLengths": [
+   10,
+   11,
+   11
+  ]
+ },
+ {
+  "han": "市场",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 156,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 200,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "thị trường"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 156,
+   "card": 17,
+   "exLen": 12
+  },
+  "exLengths": [
+   12,
+   11
+  ]
+ },
+ {
+  "han": "企业",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 156,
+   "card": 18
+  },
+  "droppedFrom": [
+   {
+    "set": 211,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "doanh nghiệp"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 211,
+   "card": 1,
+   "exLen": 11
+  },
+  "exLengths": [
+   7,
+   11
+  ]
+ },
+ {
+  "han": "利润",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 156,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 211,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "lợi nhuận"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 211,
+   "card": 8,
+   "exLen": 10
+  },
+  "exLengths": [
+   6,
+   10
+  ]
+ },
+ {
+  "han": "法规",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 157,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 205,
+    "card": 17
+   }
+  ],
+  "viValues": [
+   "quy định pháp luật"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 205,
+   "card": 17,
+   "exLen": 10
+  },
+  "exLengths": [
+   7,
+   10
+  ]
+ },
+ {
+  "han": "义务",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 157,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 205,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "nghĩa vụ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 205,
+   "card": 10,
+   "exLen": 9
+  },
+  "exLengths": [
+   8,
+   9
+  ]
+ },
+ {
+  "han": "责任",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 157,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 173,
+    "card": 12
+   },
+   {
+    "set": 205,
+    "card": 13
+   }
+  ],
+  "viValues": [
+   "trách nhiệm"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 173,
+   "card": 12,
+   "exLen": 13
+  },
+  "exLengths": [
+   11,
+   13,
+   9
+  ]
+ },
+ {
+  "han": "条款",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 157,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 205,
+    "card": 2
+   },
+   {
+    "set": 225,
+    "card": 18
+   }
+  ],
+  "viValues": [
+   "điều khoản"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 225,
+   "card": 18,
+   "exLen": 11
+  },
+  "exLengths": [
+   7,
+   10,
+   11
+  ]
+ },
+ {
+  "han": "环境",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 158,
+   "card": 0
+  },
+  "droppedFrom": [
+   {
+    "set": 202,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "môi trường"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 158,
+   "card": 0,
+   "exLen": 13
+  },
+  "exLengths": [
+   13,
+   12
+  ]
+ },
+ {
+  "han": "资源",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 158,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 202,
+    "card": 14
+   }
+  ],
+  "viValues": [
+   "tài nguyên"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 202,
+   "card": 14,
+   "exLen": 9
+  },
+  "exLengths": [
+   7,
+   9
+  ]
+ },
+ {
+  "han": "节约",
+  "occurrences": 3,
+  "keptFrom": {
+   "set": 158,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 178,
+    "card": 18
+   },
+   {
+    "set": 202,
+    "card": 15
+   }
+  ],
+  "viValues": [
+   "tiết kiệm"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 178,
+   "card": 18,
+   "exLen": 14
+  },
+  "exLengths": [
+   10,
+   14,
+   9
+  ]
+ },
+ {
+  "han": "浪费",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 158,
+   "card": 7
+  },
+  "droppedFrom": [
+   {
+    "set": 178,
+    "card": 19
+   }
+  ],
+  "viValues": [
+   "lãng phí"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 178,
+   "card": 19,
+   "exLen": 9
+  },
+  "exLengths": [
+   7,
+   9
+  ]
+ },
+ {
+  "han": "回收",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 158,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 202,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "thu hồi, tái chế"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 202,
+   "card": 7,
+   "exLen": 14
+  },
+  "exLengths": [
+   7,
+   14
+  ]
+ },
+ {
+  "han": "土壤",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 158,
+   "card": 16
+  },
+  "droppedFrom": [
+   {
+    "set": 209,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "đất"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 158,
+   "card": 16,
+   "exLen": 7
+  },
+  "exLengths": [
+   7,
+   7
+  ]
+ },
+ {
+  "han": "艺术",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 159,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 207,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "nghệ thuật"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 207,
+   "card": 1,
+   "exLen": 10
+  },
+  "exLengths": [
+   7,
+   10
+  ]
+ },
+ {
+  "han": "音乐",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 159,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 207,
+    "card": 3
+   }
+  ],
+  "viValues": [
+   "âm nhạc"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 207,
+   "card": 3,
+   "exLen": 9
+  },
+  "exLengths": [
+   7,
+   9
+  ]
+ },
+ {
+  "han": "绘画",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 159,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 207,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "hội họa"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 207,
+   "card": 5,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   10
+  ]
+ },
+ {
+  "han": "建筑",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 159,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 223,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "kiến trúc"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 223,
+   "card": 0,
+   "exLen": 10
+  },
+  "exLengths": [
+   8,
+   10
+  ]
+ },
+ {
+  "han": "动机",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 160,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 218,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "động cơ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 218,
+   "card": 2,
+   "exLen": 13
+  },
+  "exLengths": [
+   7,
+   13
+  ]
+ },
+ {
+  "han": "记忆",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 160,
+   "card": 6
+  },
+  "droppedFrom": [
+   {
+    "set": 175,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "trí nhớ"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 175,
+   "card": 1,
+   "exLen": 11
+  },
+  "exLengths": [
+   7,
+   11
+  ]
+ },
+ {
+  "han": "灌溉",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 178,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 209,
+    "card": 9
+   }
+  ],
+  "viValues": [
+   "tưới tiêu"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 178,
+   "card": 1,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   10
+  ]
+ },
+ {
+  "han": "化肥",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 178,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 209,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "phân hóa học"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 178,
+   "card": 9,
+   "exLen": 12
+  },
+  "exLengths": [
+   12,
+   8
+  ]
+ },
+ {
+  "han": "农药",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 178,
+   "card": 10
+  },
+  "droppedFrom": [
+   {
+    "set": 209,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "thuốc trừ sâu"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 178,
+   "card": 10,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   10
+  ]
+ },
+ {
+  "han": "产量",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 178,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 209,
+    "card": 5
+   }
+  ],
+  "viValues": [
+   "sản lượng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 178,
+   "card": 13,
+   "exLen": 11
+  },
+  "exLengths": [
+   11,
+   9
+  ]
+ },
+ {
+  "han": "营养",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 178,
+   "card": 17
+  },
+  "droppedFrom": [
+   {
+    "set": 203,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "dinh dưỡng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 203,
+   "card": 10,
+   "exLen": 11
+  },
+  "exLengths": [
+   10,
+   11
+  ]
+ },
+ {
+  "han": "风险",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 179,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 199,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "rủi ro"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 179,
+   "card": 9,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   10
+  ]
+ },
+ {
+  "han": "自动",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 179,
+   "card": 14
+  },
+  "droppedFrom": [
+   {
+    "set": 201,
+    "card": 7
+   }
+  ],
+  "viValues": [
+   "tự động"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 179,
+   "card": 14,
+   "exLen": 11
+  },
+  "exLengths": [
+   11,
+   11
+  ]
+ },
+ {
+  "han": "识别",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 179,
+   "card": 15
+  },
+  "droppedFrom": [
+   {
+    "set": 201,
+    "card": 8
+   }
+  ],
+  "viValues": [
+   "nhận dạng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 179,
+   "card": 15,
+   "exLen": 10
+  },
+  "exLengths": [
+   10,
+   10
+  ]
+ },
+ {
+  "han": "港口",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 200,
+   "card": 12
+  },
+  "droppedFrom": [
+   {
+    "set": 224,
+    "card": 4
+   }
+  ],
+  "viValues": [
+   "cảng",
+   "cảng biển"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 200,
+   "card": 12,
+   "exLen": 11
+  },
+  "exLengths": [
+   11,
+   10
+  ]
+ },
+ {
+  "han": "货运",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 200,
+   "card": 13
+  },
+  "droppedFrom": [
+   {
+    "set": 224,
+    "card": 0
+   }
+  ],
+  "viValues": [
+   "vận chuyển hàng hóa",
+   "vận tải hàng hóa"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 224,
+   "card": 0,
+   "exLen": 14
+  },
+  "exLengths": [
+   11,
+   14
+  ]
+ },
+ {
+  "han": "训练",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 201,
+   "card": 4
+  },
+  "droppedFrom": [
+   {
+    "set": 221,
+    "card": 2
+   }
+  ],
+  "viValues": [
+   "huấn luyện"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 221,
+   "card": 2,
+   "exLen": 15
+  },
+  "exLengths": [
+   11,
+   15
+  ]
+ },
+ {
+  "han": "节能",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 202,
+   "card": 9
+  },
+  "droppedFrom": [
+   {
+    "set": 227,
+    "card": 15
+   }
+  ],
+  "viValues": [
+   "tiết kiệm năng lượng"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 227,
+   "card": 15,
+   "exLen": 14
+  },
+  "exLengths": [
+   11,
+   14
+  ]
+ },
+ {
+  "han": "电池",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 202,
+   "card": 18
+  },
+  "droppedFrom": [
+   {
+    "set": 227,
+    "card": 18
+   }
+  ],
+  "viValues": [
+   "pin"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 227,
+   "card": 18,
+   "exLen": 12
+  },
+  "exLengths": [
+   9,
+   12
+  ]
+ },
+ {
+  "han": "充电",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 202,
+   "card": 19
+  },
+  "droppedFrom": [
+   {
+    "set": 227,
+    "card": 19
+   }
+  ],
+  "viValues": [
+   "sạc điện"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 227,
+   "card": 19,
+   "exLen": 12
+  },
+  "exLengths": [
+   9,
+   12
+  ]
+ },
+ {
+  "han": "疾病",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 203,
+   "card": 1
+  },
+  "droppedFrom": [
+   {
+    "set": 225,
+    "card": 10
+   }
+  ],
+  "viValues": [
+   "bệnh tật"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 225,
+   "card": 10,
+   "exLen": 14
+  },
+  "exLengths": [
+   11,
+   14
+  ]
+ },
+ {
+  "han": "账号",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 206,
+   "card": 5
+  },
+  "droppedFrom": [
+   {
+    "set": 214,
+    "card": 6
+   }
+  ],
+  "viValues": [
+   "tài khoản mạng",
+   "tài khoản"
+  ],
+  "viMerged": true,
+  "exSource": {
+   "set": 214,
+   "card": 6,
+   "exLen": 13
+  },
+  "exLengths": [
+   10,
+   13
+  ]
+ },
+ {
+  "han": "设计",
+  "occurrences": 2,
+  "keptFrom": {
+   "set": 207,
+   "card": 8
+  },
+  "droppedFrom": [
+   {
+    "set": 223,
+    "card": 1
+   }
+  ],
+  "viValues": [
+   "thiết kế"
+  ],
+  "viMerged": false,
+  "exSource": {
+   "set": 223,
+   "card": 1,
+   "exLen": 13
+  },
+  "exLengths": [
+   10,
+   13
+  ]
+ }
+]

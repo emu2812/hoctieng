@@ -1,0 +1,86 @@
+// VONG 2 - probe R2-C (V7): 2 buoc Nghe/Doc moi, thu tu dan xen, cong 6/7.
+const fs = require("fs");
+const path = require("path");
+const { JSDOM, VirtualConsole } = require("jsdom");
+const DIR = "/home/hatch/workspace/ielts-rebuild";
+const vc = new VirtualConsole();
+vc.on("jsdomError", e => console.log("JSDOM_ERROR: " + (e.message || e)));
+function fresh(stateObj) {
+  const html = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
+  const dom = new JSDOM(html, { url: "https://example.org/", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: vc });
+  const w = dom.window;
+  w.localStorage.setItem("ielts_rebuild_v1", JSON.stringify(stateObj || { xp: 0, hard: {}, state: {}, lessons: {} }));
+  w.matchMedia = () => ({ matches: false, addListener: () => {}, removeListener: () => {} });
+  w.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ reply: "hi" }) });
+  const inlines = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n");
+  w.eval(fs.readFileSync(path.join(DIR, "config.js"), "utf8") + "\n" + fs.readFileSync(path.join(DIR, "content.js"), "utf8") + "\n" + fs.readFileSync(path.join(DIR, "content-new.js"), "utf8") + "\n" + inlines + "\n;globalThis.__CONTENT = (typeof CONTENT !== 'undefined' ? CONTENT : null);");
+  w.eval("render();");
+  return w;
+}
+function txt(el) { return (el.textContent || "").replace(/\s+/g, " ").trim(); }
+console.log("=== Thu tu + cong ===");
+var w = fresh();
+console.log("learningSteps = " + w.eval('learningSteps().map(function(s){return s.id;}).join(",")'));
+console.log("GATE_NEED = " + w.eval('RB_CH1_GATE_NEED') + " | gateOpen luc moi = " + w.eval('gateOpen()'));
+console.log("U8 lop-chuong-1 = " + w.eval('JSON.stringify(U8_CLASSES.filter(function(c){return c.id==="lop-chuong-1";})[0])'));
+console.log("Band 0 tong = " + w.eval('learningSteps().length + (__CONTENT.writing||[]).filter(function(x){return x.band==="Band 0";}).length') + " (mong 17)");
+console.log("guidebook goal co Nghe/Doc = " + (w.eval('RB_CH1_GUIDEBOOK.goal').indexOf("nghe hiểu đoạn chào hỏi") >= 0 && w.eval('RB_CH1_GUIDEBOOK.goal').indexOf("đọc hiểu đoạn giới thiệu") >= 0));
+console.log("=== The chuong 1: 0/7 + ghi chu 7 buoc mo dau ===");
+w = fresh();
+w.eval('chooseLandingTrack("en"); go("roadmap");');
+var mapTxt = txt(w.document.querySelector("#app"));
+console.log("the chuong 1 '0/7 bước' = " + (mapTxt.indexOf("0/7 bước") >= 0));
+console.log("so nut buoc chuong 1 = " + w.document.querySelectorAll('#roadmapBox button.step-row[data-step]').length + " (mong 7)");
+console.log("ghi chu 7 buoc mo dau = " + (mapTxt.indexOf("7 bước mở đầu (từ vựng, ngữ pháp, nghe, đọc, phát âm)") >= 0));
+console.log("=== Bai Nghe listen0 (nhay coc qua hop thoai) ===");
+w = fresh();
+w.eval('chooseLandingTrack("en"); go("roadmap");');
+var lb = w.document.querySelector('button.step-row[data-step="listen0"]');
+if (lb) lb.click();
+console.log("hop nhay coc hien = " + (w.document.getElementById("nudgeModal") && w.document.getElementById("nudgeModal").style.display === "flex"));
+var go2 = w.document.getElementById("nudgeGo");
+if (go2) go2.click();
+var lesTxt = txt(w.document.querySelector("#app"));
+console.log("chip Buoc 3/7 = " + (lesTxt.indexOf("Chương 1 · Bước 3/7") >= 0));
+console.log("nut Nghe co = " + !!w.document.getElementById("ch1ListenBtn") + " | nut Hien loi thoai co = " + !!w.document.getElementById("ch1ScriptBtn"));
+var sb = w.document.getElementById("ch1ScriptBtn");
+if (sb) { sb.click(); console.log("bam Hien loi thoai -> box hien = " + (w.document.getElementById("ch1ScriptBox").style.display === "block") + " | loi thoai co 'I am Anna' = " + (txt(w.document.getElementById("ch1ScriptBox")).indexOf("I am Anna") >= 0)); }
+function answerQ(w, qi, oi) {
+  var b = w.document.querySelector('.ch1opt[data-qi="' + qi + '"][data-oi="' + oi + '"]');
+  if (b) b.click();
+}
+answerQ(w, 0, 0);
+console.log("cau 1 dung -> why '✓ Đúng' = " + (txt(w.document.querySelector("#app")).indexOf("✓ Đúng.") >= 0));
+answerQ(w, 1, 1);
+console.log("cau 2 sai -> why 'Chưa đúng' = " + (txt(w.document.querySelector("#app")).indexOf("✗ Chưa đúng.") >= 0) + " | hard quiz:listen0:1 co = " + w.eval('!!state.hard["quiz:listen0:1"]'));
+var fb = w.document.getElementById("ch1FinishBtn");
+if (fb) fb.click();
+console.log("sau Xong: listen0 done = " + w.eval('stepDone("listen0")') + " | skipped gom classroom,gram0 = " + w.eval('JSON.stringify(state.skipped)') + " | tom tat 1/3 + 2/3 = " + (txt(w.document.querySelector("#app")).indexOf("1/3 câu đúng ngay lần đầu (2/3 câu đã trả lời)") >= 0));
+console.log("=== Bai Doc read0 (la buoc tiep theo sau khi xong 4 buoc truoc) ===");
+w = fresh();
+w.eval('chooseLandingTrack("en"); ["classroom","gram0","listen0","gram1"].forEach(function(id){ finishStep(id); }); go("roadmap");');
+console.log("nextLearnStep = " + w.eval('nextLearnStep().id') + " (mong read0)");
+var rb = w.document.querySelector('button.step-row[data-step="read0"]');
+if (rb) rb.click();
+var lesTxt2 = txt(w.document.querySelector("#app"));
+console.log("chip Buoc 5/7 = " + (lesTxt2.indexOf("Chương 1 · Bước 5/7") >= 0) + " | doan van co 'This is Lan' = " + (lesTxt2.indexOf("This is Lan") >= 0) + " | ban dich co = " + (lesTxt2.indexOf("Đây là Lan") >= 0));
+answerQ(w, 0, 0);
+answerQ(w, 2, 0);
+console.log("cau 1 dung + cau 3 sai -> hard quiz:read0:2 co = " + w.eval('!!state.hard["quiz:read0:2"]'));
+var fb2 = w.document.getElementById("ch1FinishBtn");
+if (fb2) fb2.click();
+console.log("sau Xong: read0 done = " + w.eval('stepDone("read0")') + " | tom tat 1/3 = " + (txt(w.document.querySelector("#app")).indexOf("1/3 câu đúng ngay lần đầu") >= 0));
+console.log("=== Cong 6/7: chua mo o 5/7, mo o 6/7 ===");
+w = fresh();
+w.eval('chooseLandingTrack("en");');
+w.eval('openStep(stepById("test"));');
+console.log("0/7: mo test -> curLesson null (bi chan) = " + w.eval('curLesson === null') + " | toast co 6/7 = " + (txt(w.document.body).indexOf("6/7 bước") >= 0));
+w.eval('["classroom","gram0","listen0","gram1","read0"].forEach(function(id){ finishStep(id); });');
+console.log("5/7: gateOpen = " + w.eval('gateOpen()'));
+w.eval('openStep(stepById("test"));');
+console.log("5/7: mo test -> curLesson null = " + w.eval('curLesson === null'));
+w.eval('finishStep("gram2");');
+console.log("6/7: gateOpen = " + w.eval('gateOpen()'));
+w.eval('openStep(stepById("test"));');
+console.log("6/7: mo test -> curLesson.type = " + w.eval('curLesson && curLesson.type'));
+console.log("DONE");

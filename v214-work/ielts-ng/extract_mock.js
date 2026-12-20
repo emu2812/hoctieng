@@ -1,0 +1,45 @@
+/* Extract the 9 IELTS_MOCKREAD passage texts + TFNG questions with file line numbers (v213 copy). */
+const fs = require("fs"); const path = require("path");
+const { JSDOM } = require("jsdom");
+const DIR = "/home/hatch/workspace/v214-work/ielts-ng";
+const BASE = "/home/hatch/workspace";
+function makeFakeIDB(){const s={};function req(r){const x={result:r,onsuccess:null,onerror:null};setTimeout(()=>x.onsuccess&&x.onsuccess({target:x}),0);return x;}return{open:()=>{const r=req({objectStoreNames:[],transaction:()=>({objectStore:(n)=>({getAll:()=>req(s[n]||[]),put:(v)=>{s[n]=s[n]||[];s[n].push(v);return req(undefined);},delete:(k)=>{s[n]=(s[n]||[]).filter(y=>y.id!==k);return req(undefined);}})})});setTimeout(()=>r.onupgradeneeded&&r.onupgradeneeded({target:r}),0);setTimeout(()=>r.onsuccess&&r.onsuccess({target:r}),0);return r;}};}
+const htmlSrc = fs.readFileSync(path.join(DIR,"index.html"),"utf8");
+const dom = new JSDOM(htmlSrc,{url:"https://example.org/",runScripts:"outside-only",pretendToBeVisual:true});
+const w = dom.window;
+w.localStorage.setItem("ielts_rebuild_v1",JSON.stringify({xp:0,hard:{},state:{},lessons:{}}));
+w.indexedDB = makeFakeIDB();
+w.URL.createObjectURL=()=>"blob:fake"; w.URL.revokeObjectURL=()=>{};
+w.matchMedia=()=>({matches:false,addListener:()=>{},removeListener:()=>{}});
+w.SpeechSynthesisUtterance=class{constructor(t){this.text=t;}};
+w.speechSynthesis={speak:()=>{},cancel:()=>{},getVoices:()=>[]};
+w.fetch=()=>Promise.resolve({ok:true,status:200,json:()=>Promise.resolve({})});
+const inlines=[...htmlSrc.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join("\n");
+const g71=["g71_common.js"].map(f=>fs.readFileSync(path.join(DIR,f),"utf8")).join("\n");
+w.eval(fs.readFileSync(path.join(BASE,"english-web-standalone","config.js"),"utf8")+"\n"+fs.readFileSync(path.join(DIR,"content.js"),"utf8")+"\n"+fs.readFileSync(path.join(DIR,"content-new.js"),"utf8")+"\n"+inlines+"\n"+g71+"\n;window.__C=CONTENT;");
+const cnLines = fs.readFileSync(path.join(DIR,"content-new.js"),"utf8").split("\n");
+function lineOf(q){ // find line containing a distinctive fragment of q
+  const frag = q.slice(0,25);
+  for(let i=0;i<cnLines.length;i++) if(cnLines[i].indexOf(frag)>=0) return i+1;
+  return -1;
+}
+let out=[];
+["IELTS_MOCKREAD_50","IELTS_MOCKREAD_60","IELTS_MOCKREAD_70"].forEach((setName,si)=>{
+  const s=w.eval(setName);
+  s.forEach((r,pi)=>{
+    out.push("=".repeat(80));
+    out.push("SET "+setName+" passage["+pi+"] title="+r.title+" level="+r.level+" nQ="+(r.questions||[]).length);
+    out.push("TEXT:\n"+r.text);
+    out.push("--- TFNG questions in this passage ---");
+    (r.questions||[]).forEach((q,j)=>{
+      if(q.type==="TFNG"){
+        out.push("  qIdx="+j+" LINE="+lineOf(q.q)+" a="+q.a+" ("+["True","False","Not Given"][q.a]+")");
+        out.push("  q="+q.q);
+        out.push("  why="+q.why);
+        out.push("  o="+JSON.stringify(q.o));
+      }
+    });
+  });
+});
+fs.writeFileSync(path.join(DIR,"mock_passages_v213.txt"), out.join("\n")+"\n");
+console.log("wrote mock_passages_v213.txt, lines:", out.length);

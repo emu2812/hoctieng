@@ -528,7 +528,7 @@
     var n = regionPool(regionId).filter(function (c) { return G71.isTypeable(c); }).length;
     if (n >= 42) return "";
     var trackName = { en: "IELTS", zh: "HSK", tc: "TOEIC", tp: "TOPIK" }[tk] || tk;
-    return "Kho từ " + trackName + " theo chủ đề này còn ít (" + n + " từ gõ được) — vùng này ưu tiên từ theo chủ đề, thiếu thì lấy thêm từ kho chung của track, vẫn là từ thật trong sách.";
+    return "Chủ đề của vùng này còn ít từ (chỉ có " + n + " từ để chơi). Web cho chơi từ đúng chủ đề trước; nếu không đủ thì lấy thêm từ khác trong sách của bạn — vẫn là từ bạn đang học, chỉ không đúng chủ đề của vùng này thôi.";
   }
 
   /* ---- Tiến trình 5 vùng, lưu trong state.rongLua (sống qua lần chơi) ----
@@ -2088,6 +2088,8 @@
     }
     html += '<h3 style="margin:8px 0 4px;color:' + accent + ';">' + reg.icon + ' ' + reg.name + ' — Vùng ' + reg.id + ' · chủ đề ' + reg.theme + '</h3>'
       + '<p class="mut" style="margin:4px 0 12px;">' + reg.desc + '</p>';
+    var __poolNote = regionPoolNote(curRegion);
+    if (__poolNote) html += '<p class="mut" style="margin:4px 0 12px;">' + esc(__poolNote) + '</p>';
     /* v113 S10: banner rung cho MOI vung (truoc chi vung 1) + nen DOM rung
        cho ca ban do: mo ban do la thay rung ngay, khong cho vao tran.
        Banner 340px; dai theo ai tiep theo cua chinh vung do; qua het

@@ -1,0 +1,302 @@
+[
+ {
+  "a": 0,
+  "o": [
+   "Bây giờ là 3 giờ.",
+   "Hôm nay là thứ Hai.",
+   "Tôi là học sinh.",
+   "Vâng, thích ạ."
+  ],
+  "q": "Nghe: '지금 몇 시예요?' Câu trả lời nào phù hợp nhất?",
+  "script": "지금 몇 시예요?",
+  "why": "Hỏi giờ thì trả lời giờ: '지금은 세 시예요' (Bây giờ là 3 giờ). Các lựa chọn còn lại không trả lời câu hỏi về giờ."
+ },
+ {
+  "a": 2,
+  "o": [
+   "Đây là sách.",
+   "Tôi đi chợ.",
+   "3.000 won.",
+   "Hôm nay trời đẹp."
+  ],
+  "q": "Nghe: '이것은 얼마예요?' Câu trả lời nào phù hợp nhất?",
+  "script": "이것은 얼마예요?",
+  "why": "Hỏi giá thì trả lời giá: '3,000원이에요' (3.000 won). Các lựa chọn còn lại không trả lời câu hỏi về giá."
+ },
+ {
+  "a": 2,
+  "o": [
+   "Tôi đi học.",
+   "Tôi đi chợ.",
+   "Tôi đi thư viện.",
+   "Tôi ở nhà."
+  ],
+  "q": "Nghe: '어디에 가요?' Câu trả lời nào phù hợp nhất?",
+  "script": "어디에 가요?",
+  "why": "Hỏi đi đâu thì trả lời nơi đến: '도서관에 가요' (Tôi đi thư viện). Các lựa chọn còn lại không phải câu trả lời cho '어디에 가요?'."
+ },
+ {
+  "a": 1,
+  "o": [
+   "Tôi ăn cơm.",
+   "Tôi uống cà phê.",
+   "Tôi đi ngủ.",
+   "Tôi đọc sách."
+  ],
+  "q": "Nghe: '뭐 마실까요?' Câu trả lời nào phù hợp nhất?",
+  "script": "뭐 마실까요?",
+  "why": "Hỏi uống gì thì trả lời đồ uống: '커피를 마셔요' (Tôi uống cà phê). Các lựa chọn còn lại không phải đồ uống."
+ },
+ {
+  "a": 0,
+  "o": [
+   "Gặp anh rất vui.",
+   "Tôi đi chợ đây.",
+   "Hôm nay trời mưa.",
+   "Tôi là giáo viên."
+  ],
+  "q": "Nghe: '여자: 안녕하세요? 저는 수진이에요. 남자: 안녕하세요? 저는 민호예요.' Câu nói tiếp theo phù hợp nhất là gì?",
+  "script": "여자: 안녕하세요? 저는 수진이에요. 남자: 안녕하세요? 저는 민호예요.",
+  "why": "Sau khi hai người chào hỏi và giới thiệu tên thì câu tiếp theo tự nhiên là '만나서 반가워요' (Gặp anh/chị rất vui)."
+ },
+ {
+  "a": 3,
+  "o": [
+   "Tôi đi ngủ đây.",
+   "Hôm nay là thứ Sáu.",
+   "Tôi thích cà phê.",
+   "Anh sẽ xem phim gì?"
+  ],
+  "q": "Nghe: '남자: 내일 뭐 할 거예요? 여자: 친구하고 영화를 볼 거예요.' Câu nói tiếp theo phù hợp nhất là gì?",
+  "script": "남자: 내일 뭐 할 거예요? 여자: 친구하고 영화를 볼 거예요.",
+  "why": "Người phụ nữ nói mai đi xem phim với bạn thì câu tiếp theo tự nhiên là hỏi xem phim gì: '무슨 영화를 볼 거예요?' (Anh/chị sẽ xem phim gì?)."
+ },
+ {
+  "a": 2,
+  "o": [
+   "Bệnh viện",
+   "Trường học",
+   "Hiệu thuốc",
+   "Nhà hàng"
+  ],
+  "q": "Nghe: '여자: 어서 오세요. 남자: 이 약을 주세요. 여자: 하루에 세 번 드세요.' Cuộc hội thoại này diễn ra ở đâu?",
+  "script": "여자: 어서 오세요. 남자: 이 약을 주세요. 여자: 하루에 세 번 드세요.",
+  "why": "'이 약을 주세요' (Cho tôi thuốc này) và '하루에 세 번 드세요' (Uống 3 lần một ngày) — cuộc hội thoại diễn ra ở hiệu thuốc."
+ },
+ {
+  "a": 0,
+  "o": [
+   "Ga tàu",
+   "Thư viện",
+   "Chợ",
+   "Công viên"
+  ],
+  "q": "Nghe: '남자: 표 한 장 주세요. 여자: 어디로 가세요? 남자: 서울로 가요.' Cuộc hội thoại này diễn ra ở đâu?",
+  "script": "남자: 표 한 장 주세요. 여자: 어디로 가세요? 남자: 서울로 가요.",
+  "why": "'표 한 장 주세요' (Cho tôi một vé) và hỏi đi đâu — cuộc hội thoại diễn ra ở ga tàu (quầy bán vé)."
+ },
+ {
+  "a": 1,
+  "o": [
+   "Bệnh viện",
+   "Cửa hàng quần áo",
+   "Bưu điện",
+   "Ngân hàng"
+  ],
+  "q": "Nghe: '여자: 이 옷은 얼마예요? 남자: 10,000원이에요. 여자: 좀 비싸네요. 남자: 그럼 8,000원에 드릴게요.' Cuộc hội thoại này diễn ra ở đâu?",
+  "script": "여자: 이 옷은 얼마예요? 남자: 10,000원이에요. 여자: 좀 비싸네요. 남자: 그럼 8,000원에 드릴게요.",
+  "why": "Hỏi giá áo, trả giá ('좀 비싸네요' — hơi đắt, '8,000원에 드릴게요' — để tôi bán 8.000 won) — cuộc hội thoại diễn ra ở cửa hàng quần áo."
+ },
+ {
+  "a": 0,
+  "o": [
+   "Nhà hàng",
+   "Thư viện",
+   "Trường học",
+   "Bệnh viện"
+  ],
+  "q": "Nghe: '남자: 메뉴판을 주세요. 여자: 네, 여기 있습니다. 남자: 저는 김치찌개를 먹을게요.' Cuộc hội thoại này diễn ra ở đâu?",
+  "script": "남자: 메뉴판을 주세요. 여자: 네, 여기 있습니다. 남자: 저는 김치찌개를 먹을게요.",
+  "why": "'메뉴판을 주세요' (Cho tôi xem thực đơn) và gọi món 김치찌개 — cuộc hội thoại diễn ra ở nhà hàng."
+ },
+ {
+  "a": 0,
+  "o": [
+   "Quốc tịch và quê quán",
+   "Thời tiết",
+   "Món ăn",
+   "Du lịch"
+  ],
+  "q": "Nghe: '남자: 안녕하세요? 저는 미국 사람입니다. 여자: 아, 그렇군요. 저는 한국 사람입니다. 서울에서 왔어요. 남자: 서울은 한국의 수도지요? 여자: 네, 맞아요.' Đoạn hội thoại này nói về chủ đề gì?",
+  "script": "남자: 안녕하세요? 저는 미국 사람입니다. 여자: 아, 그렇군요. 저는 한국 사람입니다. 서울에서 왔어요. 남자: 서울은 한국의 수도지요? 여자: 네, 맞아요.",
+  "why": "Người đàn ông nói '저는 미국 사람입니다', người phụ nữ nói '저는 한국 사람입니다. 서울에서 왔어요' — chủ đề là quốc tịch và quê quán."
+ },
+ {
+  "a": 1,
+  "o": [
+   "Mua sắm",
+   "Giờ giấc và về nhà",
+   "Thời tiết",
+   "Học tập"
+  ],
+  "q": "Nghe: '여자: 지금 몇 시예요? 남자: 지금은 오후 5시예요. 여자: 아, 벌써 5시예요? 그럼 저는 지금 집에 가야 해요. 남자: 네, 오늘은 일찍 들어가세요.' Đoạn hội thoại này nói về chủ đề gì?",
+  "script": "여자: 지금 몇 시예요? 남자: 지금은 오후 5시예요. 여자: 아, 벌써 5시예요? 그럼 저는 지금 집에 가야 해요. 남자: 네, 오늘은 일찍 들어가세요.",
+  "why": "Hội thoại xoay quanh '지금은 오후 5시예요' (bây giờ là 5 giờ chiều) và '집에 가야 해요' (phải về nhà) — chủ đề là giờ giấc và về nhà."
+ },
+ {
+  "a": 2,
+  "o": [
+   "Thời tiết",
+   "Món ăn",
+   "Kế hoạch cuối tuần",
+   "Công việc"
+  ],
+  "q": "Nghe: '남자: 내일은 무슨 요일이에요? 여자: 내일은 일요일이에요. 남자: 아, 일요일에는 뭐 할 거예요? 여자: 저는 집에서 쉬고 책을 읽을 거예요.' Đoạn hội thoại này nói về chủ đề gì?",
+  "script": "남자: 내일은 무슨 요일이에요? 여자: 내일은 일요일이에요. 남자: 아, 일요일에는 뭐 할 거예요? 여자: 저는 집에서 쉬고 책을 읽을 거예요.",
+  "why": "Hội thoại hỏi '일요일에는 뭐 할 거예요?' (Chủ nhật sẽ làm gì?) và trả lời '집에서 쉬고 책을 읽을 거예요' (sẽ nghỉ ở nhà và đọc sách) — chủ đề là kế hoạch cuối tuần."
+ },
+ {
+  "a": 1,
+  "o": [
+   "Du lịch",
+   "Thời tiết lạnh và mặc ấm",
+   "Mua sắm",
+   "Học tập"
+  ],
+  "q": "Nghe: '여자: 오늘 날씨가 어때요? 남자: 오늘은 날씨가 추워요. 바람도 많이 불어요. 여자: 그럼 두꺼운 옷을 입어야 해요. 남자: 네, 따뜻하게 입으세요.' Đoạn hội thoại này nói về chủ đề gì?",
+  "script": "여자: 오늘 날씨가 어때요? 남자: 오늘은 날씨가 추워요. 바람도 많이 불어요. 여자: 그럼 두꺼운 옷을 입어야 해요. 남자: 네, 따뜻하게 입으세요.",
+  "why": "Hội thoại nói '오늘은 날씨가 추워요' (hôm nay trời lạnh) và '두꺼운 옷을 입어야 해요' (phải mặc áo dày) — chủ đề là thời tiết lạnh và mặc ấm."
+ },
+ {
+  "a": 0,
+  "o": [
+   "Người phụ nữ đang mượn sách tiếng Hàn ở thư viện.",
+   "Người phụ nữ đang mua quần áo ở chợ.",
+   "Người phụ nữ đang nấu ăn ở nhà.",
+   "Người phụ nữ đang xem phim ở rạp."
+  ],
+  "q": "Nghe: '남자: 어디에 가요? 여자: 도서관에 가요. 책을 빌리러 가요. 남자: 무슨 책을 빌릴 거예요? 여자: 한국어 책을 빌릴 거예요.' Bức tranh nào đúng với nội dung? (Đề thật dùng tranh thật; ở đây mô tả tranh bằng lời.)",
+  "script": "남자: 어디에 가요? 여자: 도서관에 가요. 책을 빌리러 가요. 남자: 무슨 책을 빌릴 거예요? 여자: 한국어 책을 빌릴 거예요.",
+  "why": "Người phụ nữ nói '도서관에 가요. 책을 빌리러 가요' và '한국어 책을 빌릴 거예요' — bức tranh đúng là người phụ nữ đang mượn sách tiếng Hàn ở thư viện."
+ },
+ {
+  "a": 1,
+  "o": [
+   "Người phụ nữ đang uống cà phê.",
+   "Người phụ nữ đang ăn trưa với kimbap.",
+   "Người phụ nữ đang đi học.",
+   "Người phụ nữ đang ngủ."
+  ],
+  "q": "Nghe: '남자: 점심을 먹었어요? 여자: 네, 먹었어요. 남자: 뭐를 먹었어요? 여자: 김밥을 먹었어요. 집에서 싸 온 김밥이에요.' Bức tranh nào đúng với nội dung? (Đề thật dùng tranh thật; ở đây mô tả tranh bằng lời.)",
+  "script": "남자: 점심을 먹었어요? 여자: 네, 먹었어요. 남자: 뭐를 먹었어요? 여자: 김밥을 먹었어요. 집에서 싸 온 김밥이에요.",
+  "why": "Người phụ nữ nói '김밥을 먹었어요' (đã ăn kimbap) — bức tranh đúng là người phụ nữ đang ăn trưa với kimbap."
+ },
+ {
+  "a": 1,
+  "o": [
+   "Cô ấy muốn đi du lịch.",
+   "Cô ấy muốn nghỉ ngơi ở nhà vì mệt.",
+   "Cô ấy muốn đi xem phim.",
+   "Cô ấy muốn đi làm thêm."
+  ],
+  "q": "Nghe: '남자: 주말에 뭐 할 거예요? 여자: 저는 집에서 쉬고 싶어요. 요즘 너무 피곤해요. 남자: 그래요? 그럼 푹 쉬세요.' Người phụ nữ muốn nói điều gì?",
+  "script": "남자: 주말에 뭐 할 거예요? 여자: 저는 집에서 쉬고 싶어요. 요즘 너무 피곤해요. 남자: 그래요? 그럼 푹 쉬세요.",
+  "why": "Người phụ nữ nói '저는 집에서 쉬고 싶어요. 요즘 너무 피곤해요' (Tôi muốn nghỉ ở nhà. Dạo này tôi mệt quá) — cô ấy muốn nghỉ ngơi ở nhà vì mệt."
+ },
+ {
+  "a": 3,
+  "o": [
+   "Cô ấy muốn đi du lịch Hàn Quốc.",
+   "Cô ấy không thích tiếng Hàn.",
+   "Cô ấy muốn làm giáo viên ở Việt Nam.",
+   "Cô ấy muốn làm việc ở Hàn Quốc nên chăm học tiếng Hàn."
+  ],
+  "q": "Nghe: '여자: 저는 한국어를 열심히 공부하고 있어요. 남자: 왜 공부해요? 여자: 한국에서 일하고 싶어요. 그래서 매일 공부해요.' Ý chính của người phụ nữ là gì?",
+  "script": "여자: 저는 한국어를 열심히 공부하고 있어요. 남자: 왜 공부해요? 여자: 한국에서 일하고 싶어요. 그래서 매일 공부해요.",
+  "why": "Người phụ nữ nói '한국에서 일하고 싶어요. 그래서 매일 공부해요' (Tôi muốn làm việc ở Hàn Quốc. Vì vậy tôi học mỗi ngày) — ý chính là cô ấy muốn làm việc ở Hàn Quốc nên chăm học tiếng Hàn."
+ },
+ {
+  "a": 2,
+  "o": [
+   "Cô ấy không thích vận động.",
+   "Cô ấy ghét buổi sáng.",
+   "Tập thể dục buổi sáng làm cô ấy vui vẻ.",
+   "Cô ấy muốn ngủ thêm."
+  ],
+  "q": "Nghe: '남자: 운동을 좋아해요? 여자: 네, 저는 매일 아침에 운동을 해요. 운동을 하면 기분이 좋아져요. 남자: 저도 운동을 시작해야겠어요.' Người phụ nữ muốn nói điều gì?",
+  "script": "남자: 운동을 좋아해요? 여자: 네, 저는 매일 아침에 운동을 해요. 운동을 하면 기분이 좋아져요. 남자: 저도 운동을 시작해야겠어요.",
+  "why": "Người phụ nữ nói '운동을 하면 기분이 좋아져요' (Tập thể dục thì tâm trạng trở nên tốt hơn) — tập thể dục buổi sáng làm cô ấy vui vẻ."
+ },
+ {
+  "a": 0,
+  "o": [
+   "Đi du lịch cùng bạn.",
+   "Đi làm việc.",
+   "Đi học.",
+   "Đi thăm người thân."
+  ],
+  "q": "Nghe: '여자: 다음 달에 제주도에 갈 거예요. 남자: 정말요? 누구하고 가요? 여자: 친구하고 가요. 제주도에는 바다가 아름답고 맛있는 음식도 많아요. 남자: 저도 제주도에 가 보고 싶어요. 여자: 제주도에서 한라산에도 가 보고 싶어요. 남자: 한라산은 높지만 경치가 아주 좋대요. 그럼 같이 가요. 다음 달 10일에 출발할 거예요.' Người phụ nữ đi Jeju để làm gì?",
+  "script": "여자: 다음 달에 제주도에 갈 거예요. 남자: 정말요? 누구하고 가요? 여자: 친구하고 가요. 제주도에는 바다가 아름답고 맛있는 음식도 많아요. 남자: 저도 제주도에 가 보고 싶어요. 여자: 제주도에서 한라산에도 가 보고 싶어요. 남자: 한라산은 높지만 경치가 아주 좋대요. 그럼 같이 가요. 다음 달 10일에 출발할 거예요.",
+  "why": "Người phụ nữ nói '친구하고 가요' (đi cùng bạn) và kể Jeju có biển đẹp, món ngon — cô ấy đi du lịch cùng bạn."
+ },
+ {
+  "a": 2,
+  "o": [
+   "Ngày 1 tháng sau.",
+   "Cuối tuần này.",
+   "Ngày 10 tháng sau.",
+   "Ngày mai."
+  ],
+  "q": "Nghe: '여자: 다음 달에 제주도에 갈 거예요. 남자: 정말요? 누구하고 가요? 여자: 친구하고 가요. 제주도에는 바다가 아름답고 맛있는 음식도 많아요. 남자: 저도 제주도에 가 보고 싶어요. 여자: 제주도에서 한라산에도 가 보고 싶어요. 남자: 한라산은 높지만 경치가 아주 좋대요. 그럼 같이 가요. 다음 달 10일에 출발할 거예요.' Họ khởi hành ngày nào?",
+  "script": "여자: 다음 달에 제주도에 갈 거예요. 남자: 정말요? 누구하고 가요? 여자: 친구하고 가요. 제주도에는 바다가 아름답고 맛있는 음식도 많아요. 남자: 저도 제주도에 가 보고 싶어요. 여자: 제주도에서 한라산에도 가 보고 싶어요. 남자: 한라산은 높지만 경치가 아주 좋대요. 그럼 같이 가요. 다음 달 10일에 출발할 거예요.",
+  "why": "Người phụ nữ nói '다음 달 10일에 출발할 거예요' (sẽ khởi hành vào ngày 10 tháng sau)."
+ },
+ {
+  "a": 3,
+  "o": [
+   "Cô ấy muốn nghỉ việc.",
+   "Cô ấy ghét đồng nghiệp.",
+   "Cô ấy thấy công việc nhàm chán.",
+   "Cô ấy thích công việc vì được giúp người khác."
+  ],
+  "q": "Nghe: '남자: 요즘 일이 어때요? 여자: 일이 많아서 조금 힘들어요. 그렇지만 동료들이 좋아서 다행이에요. 남자: 그래요? 저는 일이 재미없어요. 여자: 저는 이 일을 좋아해요. 여자: 월급은 많지 않지만 보람이 있어서 계속 일하고 싶어요. 사람들을 돕는 것이 보람 있어요.' Người phụ nữ nghĩ gì về công việc của mình?",
+  "script": "남자: 요즘 일이 어때요? 여자: 일이 많아서 조금 힘들어요. 그렇지만 동료들이 좋아서 다행이에요. 남자: 그래요? 저는 일이 재미없어요. 여자: 저는 이 일을 좋아해요. 여자: 월급은 많지 않지만 보람이 있어서 계속 일하고 싶어요. 사람들을 돕는 것이 보람 있어요.",
+  "why": "Người phụ nữ nói '저는 이 일을 좋아해요. 사람들을 돕는 것이 보람 있어요' (Tôi thích công việc này. Được giúp người khác thật đáng làm) — cô ấy thích công việc vì được giúp người khác."
+ },
+ {
+  "a": 1,
+  "o": [
+   "Vì lương cao.",
+   "Vì đồng nghiệp tốt.",
+   "Vì gần nhà.",
+   "Vì ít việc."
+  ],
+  "q": "Nghe: '남자: 요즘 일이 어때요? 여자: 일이 많아서 조금 힘들어요. 그렇지만 동료들이 좋아서 다행이에요. 남자: 그래요? 저는 일이 재미없어요. 여자: 저는 이 일을 좋아해요. 여자: 월급은 많지 않지만 보람이 있어서 계속 일하고 싶어요. 사람들을 돕는 것이 보람 있어요.' Tại sao người phụ nữ thấy may mắn?",
+  "script": "남자: 요즘 일이 어때요? 여자: 일이 많아서 조금 힘들어요. 그렇지만 동료들이 좋아서 다행이에요. 남자: 그래요? 저는 일이 재미없어요. 여자: 저는 이 일을 좋아해요. 여자: 월급은 많지 않지만 보람이 있어서 계속 일하고 싶어요. 사람들을 돕는 것이 보람 있어요.",
+  "why": "Người phụ nữ nói '동료들이 좋아서 다행이에요' (Đồng nghiệp tốt nên thật may mắn) — vì đồng nghiệp tốt."
+ },
+ {
+  "a": 0,
+  "o": [
+   "Tuần sau.",
+   "Tháng sau.",
+   "Hôm qua.",
+   "Năm sau."
+  ],
+  "q": "Nghe: '여자: 다음 주부터 한국어 수업이 시작됩니다. 남자: 수업이 언제 있어요? 여자: 매주 화요일과 목요일 저녁 7시에 있습니다. 남자: 수업료는 얼마예요? 여자: 한 달에 100,000원입니다. 여자: 수업 시간에는 말하기 연습을 많이 합니다. 교재는 학원에서 드립니다.' Lớp học bắt đầu khi nào?",
+  "script": "여자: 다음 주부터 한국어 수업이 시작됩니다. 남자: 수업이 언제 있어요? 여자: 매주 화요일과 목요일 저녁 7시에 있습니다. 남자: 수업료는 얼마예요? 여자: 한 달에 100,000원입니다. 여자: 수업 시간에는 말하기 연습을 많이 합니다. 교재는 학원에서 드립니다.",
+  "why": "Người phụ nữ nói '다음 주부터 한국어 수업이 시작됩니다' (Lớp tiếng Hàn bắt đầu từ tuần sau)."
+ },
+ {
+  "a": 2,
+  "o": [
+   "50.000 won.",
+   "200.000 won.",
+   "100.000 won.",
+   "Miễn phí."
+  ],
+  "q": "Nghe: '여자: 다음 주부터 한국어 수업이 시작됩니다. 남자: 수업이 언제 있어요? 여자: 매주 화요일과 목요일 저녁 7시에 있습니다. 남자: 수업료는 얼마예요? 여자: 한 달에 100,000원입니다. 여자: 수업 시간에는 말하기 연습을 많이 합니다. 교재는 학원에서 드립니다.' Học phí một tháng là bao nhiêu?",
+  "script": "여자: 다음 주부터 한국어 수업이 시작됩니다. 남자: 수업이 언제 있어요? 여자: 매주 화요일과 목요일 저녁 7시에 있습니다. 남자: 수업료는 얼마예요? 여자: 한 달에 100,000원입니다. 여자: 수업 시간에는 말하기 연습을 많이 합니다. 교재는 학원에서 드립니다.",
+  "why": "Người phụ nữ nói '한 달에 100,000원입니다' (Một tháng là 100.000 won)."
+ }
+]

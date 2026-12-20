@@ -1,0 +1,2002 @@
+[
+ {
+  "w": "badge",
+  "ipa": "/bædʒ/",
+  "vi": "thẻ đeo, huy hiệu (thẻ nhân viên)",
+  "col": "identification badge, employee badge",
+  "ex": "Please wear your badge at all times while you are in the office.",
+  "exv": "Xin vui lòng đeo thẻ nhân viên mọi lúc khi bạn ở trong văn phòng.",
+  "use": "Danh từ đếm được; chỉ thẻ đeo có tên, ảnh hoặc chức danh để nhận diện người, thường dùng trong công sở, hội nghị, nhà máy. Đi với động từ wear, show, scan.",
+  "err": "Người Việt hay phát âm thành /bætʃ/ (như batch) vì nhầm âm cuối; badge kết thúc bằng /dʒ/ rung, như âm 'g' trong từ 'giờ' nói nhanh."
+ },
+ {
+  "w": "business hours",
+  "ipa": "/ˈbɪznəs ˌaʊəz/",
+  "vi": "giờ làm việc, giờ mở cửa",
+  "col": "during business hours, regular business hours",
+  "ex": "Our shop is open during business hours, from nine in the morning to six in the evening.",
+  "exv": "Cửa hàng của chúng tôi mở cửa trong giờ làm việc, từ chín giờ sáng đến sáu giờ chiều.",
+  "use": "Cụm danh từ số nhiều; chỉ khoảng thời gian một công ty, cửa hàng hay văn phòng làm việc trong ngày. Thường đi với during, extend, outside.",
+  "err": "Hay nhầm với 'working hours' (giờ làm việc của cá nhân); business hours chỉ giờ mở cửa, làm việc của tổ chức, cửa hàng."
+ },
+ {
+  "w": "inform",
+  "ipa": "/ɪnˈfɔːm/",
+  "vi": "thông báo, báo cho biết",
+  "col": "inform somebody of something, inform the manager",
+  "ex": "Please inform the manager of any change to your travel plans.",
+  "exv": "Xin vui lòng thông báo cho quản lý về bất kỳ thay đổi nào trong kế hoạch đi lại của bạn.",
+  "use": "Động từ; cấu trúc phổ biến là inform somebody of/about something (báo cho ai về việc gì). Dùng trong văn bản công sở, email trang trọng hơn 'tell'.",
+  "err": "Hay dùng sai giới từ: nói 'inform to the manager' là sai; đúng là inform the manager (không có 'to') hoặc inform the manager of the problem."
+ },
+ {
+  "w": "outline",
+  "ipa": "/ˈaʊtlaɪn/",
+  "vi": "nêu vắn tắt, phác thảo, trình bày dàn ý",
+  "col": "outline a plan, outline the main points",
+  "ex": "In her email, Ms Park outlined a plan to cut delivery times by twenty percent.",
+  "exv": "Trong email của mình, cô Park đã nêu vắn tắt kế hoạch rút ngắn thời gian giao hàng hai mươi phần trăm.",
+  "use": "Động từ; nghĩa là trình bày những ý chính một cách ngắn gọn, chưa đi vào chi tiết. Thường đi với plan, proposal, steps, main points.",
+  "err": "Hay nhầm với 'outlook' (triển vọng) hoặc 'line' (đường kẻ); outline nhấn mạnh việc tóm tắt ý chính, không phải vẽ đường viền."
+ },
+ {
+  "w": "hand out",
+  "ipa": "/hænd ˈaʊt/",
+  "vi": "phát, phân phát (tài liệu, tờ rơi)",
+  "col": "hand out leaflets, hand out the report",
+  "ex": "At the start of the meeting, the assistant will hand out copies of the report.",
+  "exv": "Lúc bắt đầu cuộc họp, trợ lý sẽ phát các bản sao của báo cáo.",
+  "use": "Cụm động từ (phrasal verb) tách được: hand out something hoặc hand something out. Dùng khi phát tài liệu, tờ rơi cho nhiều người cùng lúc.",
+  "err": "Hay nhầm với 'give out' ở nghĩa chung chung; hand out thường chỉ phát vật cụ thể như tài liệu, tờ rơi. Nhớ tân ngữ có thể đứng giữa: hand the forms out."
+ },
+ {
+  "w": "look over",
+  "ipa": "/lʊk ˈəʊvə/",
+  "vi": "xem qua, xem xét nhanh",
+  "col": "look over a document, look over the contract",
+  "ex": "Could you look over this contract before I sign it tomorrow?",
+  "exv": "Bạn có thể xem qua hợp đồng này trước khi tôi ký vào ngày mai không?",
+  "use": "Cụm động từ tách được: look over something hoặc look something over. Nghĩa là xem xét nhanh để kiểm tra, khác với đọc kỹ từng chữ.",
+  "err": "Hay nhầm với 'look at' (nhìn) hoặc 'look for' (tìm kiếm); look over mang nghĩa xem xét, kiểm tra nội dung, không chỉ nhìn lướt qua."
+ },
+ {
+  "w": "formal",
+  "ipa": "/ˈfɔːməl/",
+  "vi": "trang trọng, chính thức",
+  "col": "formal dress, a formal letter",
+  "ex": "All staff must wear formal dress to the meeting with the new client.",
+  "exv": "Tất cả nhân viên phải mặc trang phục trang trọng khi dự cuộc họp với khách hàng mới.",
+  "use": "Tính từ; dùng cho trang phục, thư từ, buổi lễ, ngôn ngữ mang tính trang trọng, theo quy tắc. Trái nghĩa: informal (không trang trọng).",
+  "err": "Hay phát âm 'for-mal' theo cách đọc tiếng Việt; âm đầu là /fɔː/ dài, trọng âm rơi vào âm tiết đầu: FOR-mal."
+ },
+ {
+  "w": "officially",
+  "ipa": "/əˈfɪʃəli/",
+  "vi": "một cách chính thức",
+  "col": "officially announced",
+  "ex": "The company officially announced the opening of its new branch this morning.",
+  "exv": "Công ty đã chính thức thông báo việc mở chi nhánh mới vào sáng nay.",
+  "use": "Dùng khi nói việc gì đã được công bố hay công nhận một cách chính thức (officially announced, officially open).",
+  "err": "Hay viết 'officialy' thiếu một chữ 'l'; trạng từ đúng là 'officially', từ tính từ 'official' thêm đuôi '-ly'."
+ },
+ {
+  "w": "in-house",
+  "ipa": "/ˌɪnˈhaʊs/",
+  "vi": "nội bộ (do chính công ty thực hiện)",
+  "col": "in-house training, in-house team",
+  "ex": "The company prefers in-house training because it costs less than hiring outside experts.",
+  "exv": "Công ty thích đào tạo nội bộ vì tốn ít chi phí hơn thuê chuyên gia bên ngoài.",
+  "use": "Tính từ (có dấu gạch nối) hoặc trạng từ; chỉ việc gì đó do chính nhân viên, bộ phận trong công ty làm, không thuê ngoài. Trái nghĩa: outsourced.",
+  "err": "Hay viết tách thành 'in house' khi dùng làm tính từ trước danh từ; dạng tính từ phải có gạch nối: in-house training."
+ },
+ {
+  "w": "in accordance with",
+  "ipa": "/ɪn əˈkɔːdəns wɪð/",
+  "vi": "theo đúng, phù hợp với (quy định, chính sách)",
+  "col": "in accordance with company policy, in accordance with the law",
+  "ex": "All refunds are processed in accordance with company policy.",
+  "exv": "Mọi khoản hoàn tiền đều được xử lý theo đúng chính sách của công ty.",
+  "use": "Cụm giới từ trang trọng, dùng trong văn bản hành chính, hợp đồng; sau nó là danh từ chỉ quy định, luật, chính sách. Tương đương 'according to' nhưng trang trọng hơn.",
+  "err": "Hay nhầm giới từ thành 'in accordance to'; cụm đúng luôn là in accordance WITH. Cũng đừng viết 'in accord with' khi muốn nói theo đúng quy định."
+ },
+ {
+  "w": "in writing",
+  "ipa": "/ɪn ˈraɪtɪŋ/",
+  "vi": "bằng văn bản",
+  "col": "put it in writing, confirm in writing",
+  "ex": "Please confirm your resignation in writing so we can keep it on file.",
+  "exv": "Xin vui lòng xác nhận việc xin nghỉ của bạn bằng văn bản để chúng tôi lưu hồ sơ.",
+  "use": "Cụm giới từ; chỉ hình thức trình bày bằng chữ viết thay vì nói miệng, thường dùng khi yêu cầu xác nhận chính thức, có giá trị làm bằng chứng.",
+  "err": "Hay dịch máy móc thành 'in written form'; cụm cố định trong tiếng Anh là in writing, không dùng 'written' ở đây."
+ },
+ {
+  "w": "on behalf of",
+  "ipa": "/ɒn bɪˈhɑːf əv/",
+  "vi": "thay mặt cho",
+  "col": "on behalf of the company, speak on behalf of",
+  "ex": "On behalf of the whole team, I would like to thank you for your hard work.",
+  "exv": "Thay mặt toàn đội, tôi xin cảm ơn bạn vì sự làm việc chăm chỉ của bạn.",
+  "use": "Cụm giới từ trang trọng; dùng khi một người nói hoặc hành động nhân danh người khác hay tổ chức. Thường mở đầu thư, bài phát biểu cảm ơn.",
+  "err": "Hay nhầm 'behalf' thành 'behave' (cư xử); behalf /bɪˈhɑːf/ là danh từ chỉ sự đại diện, chỉ dùng trong cụm on behalf of."
+ },
+ {
+  "w": "unless otherwise indicated",
+  "ipa": "/ənˈles ˈʌðəwaɪz ˈɪndɪkeɪtɪd/",
+  "vi": "trừ khi có ghi chú khác",
+  "col": "unless otherwise indicated, prices are in dollars",
+  "ex": "Unless otherwise indicated, all meetings will start at nine o'clock sharp.",
+  "exv": "Trừ khi có ghi chú khác, mọi cuộc họp sẽ bắt đầu đúng chín giờ.",
+  "use": "Cụm cố định, thường đứng đầu câu trong thông báo, quy định; nghĩa là điều vừa nói áp dụng chung, ngoại trừ trường hợp được ghi rõ khác đi.",
+  "err": "Hay dịch từng chữ thành 'trừ khi khác được chỉ ra' nghe rất gượng; hãy nhớ nghĩa chung là 'trừ khi có ghi chú khác'. Đừng nhầm 'otherwise' với 'other ways'."
+ },
+ {
+  "w": "preliminary",
+  "ipa": "/prɪˈlɪmɪnəri/",
+  "vi": "sơ bộ, ban đầu",
+  "col": "a preliminary report",
+  "ex": "The preliminary report shows that sales rose slightly in the first quarter.",
+  "exv": "Báo cáo sơ bộ cho thấy doanh số tăng nhẹ trong quý đầu tiên.",
+  "use": "Dùng khi nói về bản nháp hay kết quả ban đầu, trước bản chính thức (a preliminary report, preliminary results).",
+  "err": "Hay nhầm 'preliminary' với 'primary': 'preliminary' nghĩa là sơ bộ, ban đầu, còn 'primary' nghĩa là chính, quan trọng nhất."
+ },
+ {
+  "w": "detailed",
+  "ipa": "/ˈdiːteɪld/",
+  "vi": "chi tiết, tỉ mỉ",
+  "col": "detailed report, detailed instructions",
+  "ex": "The manager asked for a detailed report on last month's sales figures.",
+  "exv": "Quản lý yêu cầu một báo cáo chi tiết về số liệu bán hàng tháng trước.",
+  "use": "Tính từ; mô tả thứ gì đó có nhiều chi tiết cụ thể, đầy đủ. Thường đi với report, plan, description, instructions.",
+  "err": "Hay nhầm với 'detail' (danh từ: chi tiết); detailed là tính từ, dùng trước danh từ. Phát âm đuôi -ed là /d/, không đọc thành /ɪd/."
+ },
+ {
+  "w": "admission",
+  "ipa": "/ədˈmɪʃən/",
+  "vi": "sự cho phép vào, sự nhận vào; vé vào cửa",
+  "col": "admission fee, gain admission to",
+  "ex": "The admission fee for the trade fair is twenty dollars per person.",
+  "exv": "Phí vào cửa của hội chợ thương mại là hai mươi đô la một người.",
+  "use": "Danh từ không đếm được (khi chỉ việc cho phép vào) hoặc đếm được (khi chỉ vé vào cửa); dùng cho sự kiện, trường học, bệnh viện. Đi với fee, free admission.",
+  "err": "Hay nhầm với 'permission' (sự cho phép chung chung); admission chỉ cụ thể việc được phép vào một nơi, một tổ chức hay một sự kiện."
+ },
+ {
+  "w": "assistant",
+  "ipa": "/əˈsɪstənt/",
+  "vi": "trợ lý, người phụ tá",
+  "col": "personal assistant, sales assistant",
+  "ex": "The new assistant will help organise the director's schedule and answer phone calls.",
+  "exv": "Trợ lý mới sẽ giúp sắp xếp lịch làm việc của giám đốc và trả lời điện thoại.",
+  "use": "Danh từ đếm được; chỉ người giúp đỡ một người có vị trí cao hơn trong công việc. Thường đi với personal, administrative, sales, research.",
+  "err": "Hay phát âm 'a-sis-tăng' với âm /s/ đơn; âm giữa là /sɪs/, trọng âm ở âm tiết thứ hai: as-SIS-tant."
+ },
+ {
+  "w": "career",
+  "ipa": "/kəˈrɪə/",
+  "vi": "sự nghiệp, nghề nghiệp lâu dài",
+  "col": "a successful career, change careers",
+  "ex": "She decided to change careers and become a teacher after ten years in banking.",
+  "exv": "Cô ấy quyết định đổi nghề và trở thành giáo viên sau mười năm làm ngân hàng.",
+  "use": "Danh từ đếm được; chỉ nghề nghiệp theo đuổi lâu dài, cả quá trình làm việc, khác với 'job' (một công việc cụ thể, ngắn hạn).",
+  "err": "Hay nhầm career với job; job là một vị trí việc làm cụ thể, career là cả sự nghiệp. 'Change careers' (số nhiều) mới đúng khi đổi hẳn ngành nghề."
+ },
+ {
+  "w": "CEO",
+  "ipa": "/ˌsiː iː ˈəʊ/",
+  "vi": "giám đốc điều hành (Chief Executive Officer)",
+  "col": "the new CEO, CEO of the company",
+  "ex": "The CEO of the company announced plans to open ten new stores next year.",
+  "exv": "Giám đốc điều hành của công ty đã công bố kế hoạch mở mười cửa hàng mới vào năm tới.",
+  "use": "Danh từ, viết tắt của Chief Executive Officer; chỉ người đứng đầu, điều hành cao nhất của một công ty. Đọc từng chữ cái: C-E-O.",
+  "err": "Hay đọc thành một từ 'xeo'; CEO phải đọc từng chữ cái: /siː iː əʊ/. Cũng đừng nhầm CEO với president (chủ tịch) dù hai chức có thể do một người giữ."
+ },
+ {
+  "w": "compensation",
+  "ipa": "/ˌkɒmpenˈseɪʃən/",
+  "vi": "tiền lương, thù lao; tiền bồi thường",
+  "col": "fair compensation, receive compensation",
+  "ex": "The company offers fair compensation, including a good salary and health insurance.",
+  "exv": "Công ty đưa ra mức thù lao thỏa đáng, bao gồm lương tốt và bảo hiểm y tế.",
+  "use": "Danh từ không đếm được; trong nhân sự chỉ tổng thu nhập (lương, thưởng, phúc lợi); trong pháp lý chỉ tiền bồi thường thiệt hại.",
+  "err": "Hay chỉ nhớ nghĩa 'bồi thường' mà quên nghĩa 'thù lao, lương' rất hay gặp trong TOEIC. Đừng nhầm với 'competition' (sự cạnh tranh)."
+ },
+ {
+  "w": "division",
+  "ipa": "/dɪˈvɪʒən/",
+  "vi": "bộ phận, phòng ban (lớn) trong công ty",
+  "col": "marketing division, head of the division",
+  "ex": "She was promoted to head of the marketing division after five years with the firm.",
+  "exv": "Cô ấy được thăng chức lên trưởng bộ phận marketing sau năm năm làm việc tại công ty.",
+  "use": "Danh từ đếm được; chỉ một bộ phận lớn, độc lập tương đối trong công ty hay tổ chức, lớn hơn 'department' (phòng ban nhỏ hơn).",
+  "err": "Hay nhầm division với department; division là khối lớn gồm nhiều phòng ban, còn department là một phòng cụ thể. Âm /ʒ/ giữa từ dễ đọc nhầm thành /ʃ/."
+ },
+ {
+  "w": "intern",
+  "ipa": "/ˈɪntɜːn/",
+  "vi": "thực tập sinh",
+  "col": "summer intern, intern programme",
+  "ex": "Our office hires two summer interns every year to help with market research.",
+  "exv": "Văn phòng chúng tôi tuyển hai thực tập sinh mùa hè mỗi năm để hỗ trợ nghiên cứu thị trường.",
+  "use": "Danh từ đếm được; chỉ sinh viên hoặc người mới ra trường làm việc tạm thời để học nghề, có thể có lương hoặc không. Động từ cùng dạng: to intern (đi thực tập).",
+  "err": "Hay nhầm intern với 'internal' (nội bộ) vì cùng gốc; intern là người thực tập, internal là tính từ chỉ bên trong. Trọng âm ở âm tiết đầu: IN-tern."
+ },
+ {
+  "w": "nomination",
+  "ipa": "/ˌnɒmɪˈneɪʃn/",
+  "vi": "sự đề cử",
+  "col": "a nomination for the award",
+  "ex": "Her nomination for the award surprised everyone in the office.",
+  "exv": "Việc cô ấy được đề cử nhận giải thưởng khiến mọi người trong văn phòng bất ngờ.",
+  "use": "Chỉ việc chính thức đề cử ai đó cho một vị trí, giải thưởng hoặc chức vụ.",
+  "err": "Nomination là danh từ; động từ là nominate, đừng dùng nomination làm động từ."
+ },
+ {
+  "w": "president",
+  "ipa": "/ˈprezɪdənt/",
+  "vi": "chủ tịch, tổng giám đốc",
+  "col": "company president, vice president",
+  "ex": "The president of the bank will meet the new investors on Monday morning.",
+  "exv": "Chủ tịch ngân hàng sẽ gặp các nhà đầu tư mới vào sáng thứ Hai.",
+  "use": "Danh từ đếm được; trong công ty chỉ người đứng đầu (chủ tịch/tổng giám đốc), trong tổ chức hay quốc gia chỉ người đứng đầu được bầu. Đi với company, vice.",
+  "err": "Hay phát âm 'pre-si-đent' theo mặt chữ; âm /s/ ở đây đọc là /z/: PRE-zi-dent. Đừng nhầm president với CEO — president thường là chủ tịch, CEO là giám đốc điều hành."
+ },
+ {
+  "w": "payroll",
+  "ipa": "/ˈpeɪrəʊl/",
+  "vi": "bảng lương; tiền lương",
+  "col": "on the payroll",
+  "ex": "There are over two hundred people on the company payroll.",
+  "exv": "Công ty có hơn hai trăm người trong bảng lương.",
+  "use": "Chỉ danh sách nhân viên được trả lương, hoặc tổng tiền lương công ty phải trả.",
+  "err": "Payroll không đồng nghĩa với salary: salary là lương của một người, payroll là toàn bộ hệ thống và danh sách trả lương."
+ },
+ {
+  "w": "collaborate",
+  "ipa": "/kəˈlæbəreɪt/",
+  "vi": "hợp tác, cộng tác",
+  "col": "collaborate with a team, collaborate on a project",
+  "ex": "Our design team will collaborate with engineers in Tokyo on the new product.",
+  "exv": "Đội thiết kế của chúng tôi sẽ hợp tác với các kỹ sư ở Tokyo trong dự án sản phẩm mới.",
+  "use": "Động từ; cấu trúc collaborate with somebody (hợp tác với ai) và collaborate on something (hợp tác trong việc gì). Dùng trong công việc nhóm, dự án chung.",
+  "err": "Hay dùng sai giới từ 'collaborate to' hoặc 'collaborate together' (thừa, vì collaborate đã mang nghĩa cùng nhau); đúng là collaborate with/on."
+ },
+ {
+  "w": "encourage",
+  "ipa": "/ɪnˈkʌrɪdʒ/",
+  "vi": "khuyến khích, động viên",
+  "col": "encourage staff to, strongly encourage",
+  "ex": "The manager encouraged her staff to share their ideas at the weekly meeting.",
+  "exv": "Quản lý đã khuyến khích nhân viên của mình chia sẻ ý tưởng trong cuộc họp hằng tuần.",
+  "use": "Động từ; cấu trúc encourage somebody to do something (khuyến khích ai làm gì). Thường đi với strongly, actively.",
+  "err": "Hay quên 'to' sau tân ngữ: nói 'encourage staff share' là sai; đúng là encourage staff TO share. Âm /kʌ/ đừng đọc thành 'en-cô' theo tiếng Việt."
+ },
+ {
+  "w": "retain",
+  "ipa": "/rɪˈteɪn/",
+  "vi": "giữ lại, duy trì",
+  "col": "retain staff, retain control",
+  "ex": "Good pay and flexible hours help the firm retain its best staff.",
+  "exv": "Mức lương tốt và giờ làm linh hoạt giúp công ty giữ chân những nhân viên giỏi nhất của mình.",
+  "use": "Động từ trang trọng; nghĩa là tiếp tục giữ cái gì đó, không để mất đi (nhân viên, khách hàng, quyền kiểm soát). Thường đi với staff, customers, control.",
+  "err": "Hay nhầm với 'remain' (còn lại, ở lại) hoặc 'return' (trở lại); retain là ngoại động từ, luôn có tân ngữ: retain staff, retain control."
+ },
+ {
+  "w": "hands-on",
+  "ipa": "/ˌhændzˈɒn/",
+  "vi": "thực hành, trực tiếp làm bằng tay",
+  "col": "hands-on training, hands-on experience",
+  "ex": "New workers learn fastest through hands-on training on the factory floor.",
+  "exv": "Công nhân mới học nhanh nhất qua đào tạo thực hành ngay tại xưởng sản xuất.",
+  "use": "Tính từ (có gạch nối); chỉ cách học hay làm việc bằng thực hành trực tiếp, tự tay làm, thay vì chỉ nghe lý thuyết. Thường đi với training, experience, approach.",
+  "err": "Hay viết tách thành 'hands on' khi dùng làm tính từ trước danh từ; dạng tính từ phải có gạch nối: hands-on training. Đừng nhầm với 'handy' (tiện lợi)."
+ },
+ {
+  "w": "establishment",
+  "ipa": "/ɪˈstæblɪʃmənt/",
+  "vi": "cơ sở kinh doanh, cơ sở (nhà hàng, cửa hàng)",
+  "col": "a local establishment, food establishment",
+  "ex": "This small establishment serves fresh bread and coffee to workers every morning.",
+  "exv": "Cơ sở kinh doanh nhỏ này phục vụ bánh mì tươi và cà phê cho công nhân mỗi buổi sáng.",
+  "use": "Danh từ đếm được, trang trọng; chỉ một cửa hàng, nhà hàng hay doanh nghiệp, thường dùng trong văn bản hành chính, báo chí thay vì 'shop' hay 'store'.",
+  "err": "Hay chỉ nhớ nghĩa 'sự thành lập' mà quên nghĩa 'cơ sở kinh doanh' rất hay gặp trong TOEIC; trong bài thi, establishment thường chỉ một nhà hàng, khách sạn hay cửa hàng."
+ },
+ {
+  "w": "analysis",
+  "ipa": "/əˈnæləsɪs/",
+  "vi": "sự phân tích",
+  "col": "market analysis, data analysis",
+  "ex": "A careful analysis of the sales data showed that online orders had grown by thirty percent.",
+  "exv": "Việc phân tích cẩn thận dữ liệu bán hàng cho thấy đơn đặt hàng trực tuyến đã tăng ba mươi phần trăm.",
+  "use": "Danh từ; số nhiều là analyses /əˈnæləsiːz/. Chỉ quá trình xem xét kỹ dữ liệu, tình hình để hiểu rõ và đưa ra kết luận. Thường đi với market, data, financial.",
+  "err": "Hay viết số nhiều thành 'analysises'; số nhiều đúng là analyses (đổi -sis thành -ses). Đừng nhầm với 'analyse/analyze' (động từ: phân tích)."
+ },
+ {
+  "w": "economy",
+  "ipa": "/ɪˈkɒnəmi/",
+  "vi": "nền kinh tế",
+  "col": "the national economy, a growing economy",
+  "ex": "The national economy grew faster this year thanks to strong exports.",
+  "exv": "Nền kinh tế quốc gia tăng trưởng nhanh hơn trong năm nay nhờ xuất khẩu mạnh.",
+  "use": "Danh từ đếm được; chỉ hệ thống sản xuất, trao đổi hàng hóa và dịch vụ của một quốc gia hay khu vực. Cũng có nghĩa 'sự tiết kiệm' trong cụm như economy class.",
+  "err": "Hay nhầm economy (nền kinh tế) với economic (thuộc kinh tế, tính từ) và economical (tiết kiệm). Ba từ khác từ loại và nghĩa, không dùng thay nhau được."
+ },
+ {
+  "w": "entrepreneur",
+  "ipa": "/ˌɒntrəprəˈnɜː/",
+  "vi": "doanh nhân khởi nghiệp, người sáng lập doanh nghiệp",
+  "col": "a young entrepreneur, successful entrepreneur",
+  "ex": "The young entrepreneur started her first online shop with only a small loan.",
+  "exv": "Nữ doanh nhân trẻ đã mở cửa hàng trực tuyến đầu tiên của mình chỉ với một khoản vay nhỏ.",
+  "use": "Danh từ đếm được; chỉ người tự lập doanh nghiệp, chấp nhận rủi ro để kinh doanh. Gốc từ tiếng Pháp nên cách đọc khác mặt chữ.",
+  "err": "Hay phát âm theo mặt chữ 'en-tre-pre-neur'; cách đọc đúng là /ˌɒntrəprəˈnɜː/, trọng âm ở âm tiết cuối: -NEUR. Đừng nhầm với 'enterprise' (doanh nghiệp)."
+ },
+ {
+  "w": "expansion",
+  "ipa": "/ɪkˈspænʃən/",
+  "vi": "sự mở rộng",
+  "col": "business expansion, market expansion",
+  "ex": "The company plans a big expansion into Asian markets over the next three years.",
+  "exv": "Công ty dự định mở rộng mạnh sang thị trường châu Á trong ba năm tới.",
+  "use": "Danh từ không đếm được; chỉ việc làm cho cái gì đó lớn hơn, rộng hơn (kinh doanh, thị trường, nhà máy). Động từ gốc: expand.",
+  "err": "Hay nhầm expansion với 'extension' (sự gia hạn, phần mở rộng thêm của tòa nhà); expansion chỉ sự mở rộng quy mô kinh doanh, thị trường."
+ },
+ {
+  "w": "grant",
+  "ipa": "/ɡrɑːnt/",
+  "vi": "khoản tài trợ, khoản trợ cấp",
+  "col": "receive a grant, apply for a grant",
+  "ex": "The small factory received a grant from the city to buy new machines.",
+  "exv": "Nhà máy nhỏ đã nhận được một khoản tài trợ từ thành phố để mua máy móc mới.",
+  "use": "Danh từ đếm được (theo pos trong file); chỉ khoản tiền được cấp, thường bởi chính phủ hay tổ chức, không phải hoàn trả. Động từ cùng dạng: to grant (cấp, cho).",
+  "err": "Hay nhầm grant với 'loan' (khoản vay, phải trả lại); grant là tiền tài trợ, không phải hoàn trả. Trong TOEIC, grant thường đi với receive, apply for."
+ },
+ {
+  "w": "industry",
+  "ipa": "/ˈɪndəstri/",
+  "vi": "ngành công nghiệp, ngành nghề",
+  "col": "the tourism industry, food industry",
+  "ex": "The tourism industry brings millions of visitors to the city every year.",
+  "exv": "Ngành du lịch mang hàng triệu du khách đến thành phố mỗi năm.",
+  "use": "Danh từ đếm được; chỉ một lĩnh vực sản xuất hay dịch vụ (du lịch, ô tô, thực phẩm) hoặc toàn bộ hoạt động công nghiệp của một nước.",
+  "err": "Hay phát âm 'in-đút-tri' thiếu âm /ə/; đọc là IN-də-stri, ba âm tiết. Đừng nhầm industry (ngành) với industrial (thuộc công nghiệp, tính từ)."
+ },
+ {
+  "w": "agriculture",
+  "ipa": "/ˈæɡrɪkʌltʃə/",
+  "vi": "nông nghiệp",
+  "col": "modern agriculture, agriculture sector",
+  "ex": "Modern agriculture uses machines and new methods to grow more food with less land.",
+  "exv": "Nông nghiệp hiện đại dùng máy móc và phương pháp mới để trồng nhiều lương thực hơn trên ít đất hơn.",
+  "use": "Danh từ không đếm được; chỉ ngành trồng trọt và chăn nuôi. Thường đi với modern, local, sector, products.",
+  "err": "Hay viết sai thành 'argiculture' do đảo vị trí chữ 'r' và 'g'; chính tả đúng là a-g-r-i-c-u-l-t-u-r-e. Trọng âm ở âm tiết đầu: AG-ri-cul-ture."
+ },
+ {
+  "w": "calculate",
+  "ipa": "/ˈkælkjuleɪt/",
+  "vi": "tính toán",
+  "col": "calculate the cost, calculate the total",
+  "ex": "Please calculate the total cost of the order before you send the invoice.",
+  "exv": "Xin vui lòng tính tổng chi phí của đơn hàng trước khi bạn gửi hóa đơn.",
+  "use": "Động từ; chỉ việc dùng số liệu để tìm ra kết quả bằng phép tính. Thường đi với cost, total, budget, tax. Danh từ: calculation.",
+  "err": "Hay nhầm calculate với 'estimate' (ước tính); calculate là tính ra con số chính xác, estimate chỉ ước lượng gần đúng. Phát âm /kælkjʊleɪt/, đừng đọc 'cal-cu-lát'."
+ },
+ {
+  "w": "double",
+  "ipa": "/ˈdʌbəl/",
+  "vi": "tăng gấp đôi",
+  "col": "double sales, more than double",
+  "ex": "Online sales have more than doubled since the shop launched its new website.",
+  "exv": "Doanh số trực tuyến đã tăng hơn gấp đôi kể từ khi cửa hàng ra mắt trang web mới.",
+  "use": "Động từ (theo pos trong file); nghĩa là tăng lên gấp đôi hoặc làm cho gấp đôi. Cũng dùng làm tính từ (double room: phòng đôi) và danh từ.",
+  "err": "Hay nhầm thì: 'sales have doubled' dùng hiện tại hoàn thành vì sự tăng trưởng còn liên quan đến hiện tại; đừng dùng 'doubled' đơn độc khi thiếu trợ động từ trong câu hoàn thành."
+ },
+ {
+  "w": "exceed",
+  "ipa": "/ɪkˈsiːd/",
+  "vi": "vượt quá, vượt mức",
+  "col": "exceed the limit, exceed expectations",
+  "ex": "Please do not exceed the word limit of five hundred words in your report.",
+  "exv": "Xin vui lòng không vượt quá giới hạn năm trăm từ trong báo cáo của bạn.",
+  "use": "Động từ; nghĩa là lớn hơn, nhiều hơn một mức, giới hạn hay kỳ vọng cho phép. Thường đi với limit, budget, expectations, target.",
+  "err": "Hay dùng 'exceed than' theo thói quen tiếng Việt ('vượt quá... hơn'); exceed là ngoại động từ, đi thẳng tân ngữ: exceed the limit, không có 'than'."
+ },
+ {
+  "w": "reduce",
+  "ipa": "/rɪˈdjuːs/",
+  "vi": "giảm, cắt giảm",
+  "col": "reduce costs, reduce waste",
+  "ex": "The hotel plans to reduce costs by using less water and electricity.",
+  "exv": "Khách sạn dự định cắt giảm chi phí bằng cách dùng ít nước và điện hơn.",
+  "use": "Động từ; nghĩa là làm cho cái gì đó ít đi, nhỏ đi (chi phí, giá, số lượng). Trái nghĩa: increase. Thường đi với costs, prices, waste, spending.",
+  "err": "Hay nhầm reduce với 'decrease' dùng thay nhau mọi lúc; reduce thường có chủ ngữ là người/tổ chức chủ động cắt giảm, decrease chỉ số liệu tự giảm xuống."
+ },
+ {
+  "w": "commercial",
+  "ipa": "/kəˈmɜːʃəl/",
+  "vi": "thuộc thương mại; (quảng cáo) thương mại",
+  "col": "commercial property, commercial airline",
+  "ex": "The firm rents a small commercial building near the station for its new office.",
+  "exv": "Công ty thuê một tòa nhà thương mại nhỏ gần ga tàu làm văn phòng mới.",
+  "use": "Tính từ; chỉ thứ gì đó liên quan đến mua bán, kinh doanh (tòa nhà, hãng hàng không, hoạt động thương mại). Danh từ: quảng cáo trên truyền hình.",
+  "err": "Hay chỉ nhớ nghĩa 'quảng cáo' (danh từ) mà quên nghĩa tính từ 'thuộc thương mại' rất hay gặp trong TOEIC; trong bài thi, commercial airline/building là cụm quen thuộc."
+ },
+ {
+  "w": "in cash",
+  "ipa": "/ɪn ˈkæʃ/",
+  "vi": "bằng tiền mặt",
+  "col": "pay in cash, payment in cash",
+  "ex": "The market stall accepts payment in cash only, so please bring banknotes.",
+  "exv": "Quầy hàng ở chợ chỉ nhận thanh toán bằng tiền mặt, vì vậy xin vui lòng mang theo tiền giấy.",
+  "use": "Cụm giới từ; chỉ cách thanh toán bằng tiền mặt, đối lập với by card (bằng thẻ) hay by bank transfer (chuyển khoản). Thường đi với pay, payment.",
+  "err": "Hay nói 'by cash' theo thói quen; cụm cố định là pay IN cash, còn pay BY card/by cheque mới dùng 'by'."
+ },
+ {
+  "w": "fund-raising",
+  "ipa": "/ˈfʌnd ˌreɪzɪŋ/",
+  "vi": "gây quỹ",
+  "col": "fund-raising event, fund-raising campaign",
+  "ex": "The school will hold a fund-raising event to buy new computers for the library.",
+  "exv": "Trường sẽ tổ chức một sự kiện gây quỹ để mua máy tính mới cho thư viện.",
+  "use": "Tính từ (có gạch nối, theo pos trong file); bổ nghĩa cho event, campaign, dinner — hoạt động nhằm quyên góp tiền cho mục đích từ thiện hay cộng đồng.",
+  "err": "Hay viết tách thành 'fund raising' khi dùng làm tính từ trước danh từ; dạng tính từ phải có gạch nối: fund-raising event. Đừng nhầm với 'funding' (nguồn tài trợ chung)."
+ },
+ {
+  "w": "spending",
+  "ipa": "/ˈspendɪŋ/",
+  "vi": "sự chi tiêu, khoản chi tiêu",
+  "col": "cut spending, government spending",
+  "ex": "The company plans to cut spending on travel and hold more meetings online.",
+  "exv": "Công ty dự định cắt giảm chi tiêu cho đi lại và tổ chức nhiều cuộc họp trực tuyến hơn.",
+  "use": "Danh từ không đếm được; chỉ tổng số tiền đã chi hoặc hành động chi tiêu. Thường đi với cut, reduce, increase, government, consumer.",
+  "err": "Hay nhầm spending với 'expense' (một khoản chi cụ thể); spending là danh từ chung chỉ hoạt động/tổng chi tiêu, expense là từng khoản chi riêng lẻ."
+ },
+ {
+  "w": "getaway",
+  "ipa": "/ˈɡetəweɪ/",
+  "vi": "chuyến đi nghỉ ngắn ngày",
+  "col": "a weekend getaway; a romantic getaway",
+  "ex": "They booked a quiet weekend getaway in the mountains to relax after a busy month.",
+  "exv": "Họ đã đặt một chuyến nghỉ cuối tuần yên tĩnh trên núi để thư giãn sau một tháng bận rộn.",
+  "use": "Danh từ, chỉ chuyến đi chơi ngắn ngày (thường vào cuối tuần) để nghỉ ngơi; hay đi với weekend, romantic, beach.",
+  "err": "Người Việt hay dịch sát thành 'sự trốn thoát' vì nghĩ get away = trốn đi; trong TOEIC getaway chỉ kỳ nghỉ ngắn, không mang nghĩa chạy trốn."
+ },
+ {
+  "w": "ocean",
+  "ipa": "/ˈəʊʃən/",
+  "vi": "đại dương",
+  "col": "ocean view; across the ocean",
+  "ex": "Our hotel room has a large window with a clear view of the ocean.",
+  "exv": "Phòng khách sạn của chúng tôi có cửa sổ lớn nhìn thẳng ra đại dương.",
+  "use": "Danh từ, chỉ đại dương; dùng trong quảng cáo khách sạn, du lịch (ocean view, oceanfront).",
+  "err": "Phát âm nhầm với âm /s/; đúng là /ˈəʊ.ʃən/, âm giữa đọc như 'sh'. Nhầm ocean với sea: ocean chỉ đại dương lớn, sea chỉ vùng biển nhỏ hơn."
+ },
+ {
+  "w": "parking",
+  "ipa": "/ˈpɑːkɪŋ/",
+  "vi": "bãi đỗ xe; việc đỗ xe",
+  "col": "free parking; parking space",
+  "ex": "The shopping centre offers free parking for customers for up to three hours.",
+  "exv": "Trung tâm mua sắm có bãi đỗ xe miễn phí cho khách hàng trong tối đa ba giờ.",
+  "use": "Danh từ không đếm được, chỉ chỗ đỗ xe hoặc hành động đỗ xe; hay đi với free, available, underground.",
+  "err": "Nhầm parking (bãi đỗ xe) với park (công viên; đỗ xe – động từ). Nói 'parking lot' mới là bãi đỗ xe ngoài trời, còn parking đứng một mình thường chỉ chung việc hoặc chỗ đỗ xe."
+ },
+ {
+  "w": "roadway",
+  "ipa": "/ˈrəʊdweɪ/",
+  "vi": "mặt đường, lòng đường (phần đường xe chạy)",
+  "col": "a busy roadway; along the roadway",
+  "ex": "Workers closed one lane of the roadway to repair the surface after the storm.",
+  "exv": "Công nhân đã đóng một làn của mặt đường để sửa chữa bề mặt sau cơn bão.",
+  "use": "Danh từ, chỉ phần đường dành cho xe chạy (khác vỉa hè); thường dùng trong thông báo giao thông, tin tức.",
+  "err": "Nhầm roadway với road nói chung: road là con đường nói chung, roadway nhấn mạnh phần mặt đường xe cộ lưu thông."
+ },
+ {
+  "w": "stay",
+  "ipa": "/steɪ/",
+  "vi": "kỳ lưu trú, thời gian ở lại",
+  "col": "enjoy your stay; a pleasant stay",
+  "ex": "We hope you enjoy your stay at our hotel and feel free to ask the front desk for help.",
+  "exv": "Chúng tôi hy vọng quý khách hài lòng với kỳ lưu trú tại khách sạn và cứ hỏi quầy lễ tân nếu cần giúp đỡ.",
+  "use": "Danh từ (trong ngữ cảnh này), chỉ thời gian khách ở lại khách sạn; hay dùng trong lời chào khách (enjoy your stay). Dạng động từ stay cũng rất hay gặp: ở lại, lưu lại.",
+  "err": "Chỉ nhớ stay là động từ 'ở lại' nên không nhận ra dạng danh từ trong 'enjoy your stay'; trong TOEIC dạng danh từ này rất hay gặp ở khách sạn."
+ },
+ {
+  "w": "accommodate",
+  "ipa": "/əˈkɒmədeɪt/",
+  "vi": "chứa được; đáp ứng (nhu cầu)",
+  "col": "accommodate 200 guests; accommodate special requests",
+  "ex": "The new conference room can accommodate up to 200 guests for large company events.",
+  "exv": "Phòng hội nghị mới có thể chứa tới 200 khách cho các sự kiện lớn của công ty.",
+  "use": "Động từ, dùng khi nói sức chứa của phòng, khách sạn, nhà hàng; hoặc đáp ứng yêu cầu đặc biệt của khách.",
+  "err": "Viết sai chính tả thành 'accomodate' (thiếu một chữ m); đúng là ac-com-mo-date, hai chữ m. Nhầm với 'provide': accommodate nhấn mạnh chứa được hoặc đáp ứng được, không phải cung cấp chung chung."
+ },
+ {
+  "w": "seat",
+  "ipa": "/siːt/",
+  "vi": "xếp chỗ ngồi (cho khách)",
+  "col": "be seated; seat guests",
+  "ex": "The waiter will seat you at a table near the window as soon as one is free.",
+  "exv": "Nhân viên phục vụ sẽ xếp cho quý khách một bàn gần cửa sổ ngay khi có bàn trống.",
+  "use": "Động từ (trong ngữ cảnh này), chỉ việc xếp chỗ ngồi cho khách trong nhà hàng, rạp hát; dạng bị động be seated rất hay gặp.",
+  "err": "Chỉ nhớ seat là danh từ 'ghế ngồi' nên không hiểu 'to be seated' (được xếp chỗ ngồi). Đừng nhầm với sit: seat là người khác xếp chỗ cho mình, sit là tự ngồi xuống."
+ },
+ {
+  "w": "speed",
+  "ipa": "/spiːd/",
+  "vi": "đẩy nhanh, làm nhanh hơn",
+  "col": "speed up work; speed the process",
+  "ex": "The new software will speed the process of checking in guests at the front desk.",
+  "exv": "Phần mềm mới sẽ đẩy nhanh quy trình làm thủ tục nhận phòng cho khách tại quầy lễ tân.",
+  "use": "Động từ (trong ngữ cảnh này), nghĩa là làm cho việc gì nhanh hơn; thường đi với up (speed up). Dạng danh từ speed nghĩa là tốc độ.",
+  "err": "Chỉ nhớ speed là danh từ 'tốc độ' nên không nhận ra dạng động từ; trong TOEIC 'speed up' (đẩy nhanh) rất hay gặp. Nhầm speed the process với 'quá trình nhanh' — speed ở đây là động từ, cần tân ngữ theo sau."
+ },
+ {
+  "w": "aboard",
+  "ipa": "/əˈbɔːd/",
+  "vi": "trên tàu/máy bay",
+  "col": "welcome aboard; aboard the ship",
+  "ex": "Passengers are asked to keep their tickets ready while they are aboard the train.",
+  "exv": "Hành khách được yêu cầu giữ sẵn vé trong khi đang ở trên tàu.",
+  "use": "Trạng từ (cũng dùng như giới từ), chỉ đang ở trên tàu, máy bay, thuyền; hay gặp trong thông báo du lịch, hàng không ('Welcome aboard').",
+  "err": "Phát âm nhầm với trọng âm ở âm đầu; đúng là /əˈbɔːd/, trọng âm ở âm thứ hai. Nhầm aboard với abroad (ở nước ngoài): aboard = trên phương tiện, abroad = ở nước ngoài."
+ },
+ {
+  "w": "overseas",
+  "ipa": "/ˌəʊvəˈsiːz/",
+  "vi": "ở nước ngoài; ra nước ngoài",
+  "col": "work overseas; overseas travel",
+  "ex": "She will move overseas next year to manage the company's new office in Singapore.",
+  "exv": "Cô ấy sẽ chuyển ra nước ngoài vào năm sau để quản lý văn phòng mới của công ty tại Singapore.",
+  "use": "Trạng từ (cũng dùng như tính từ), chỉ ở nước ngoài hoặc sang nước ngoài; hay gặp khi nói công tác, chuyển việc, du học.",
+  "err": "Nhầm overseas với abroad: overseas nhấn mạnh qua biển sang nước khác, thường dùng trong công việc, kinh doanh; abroad dùng chung hơn. Phát âm sai trọng âm: đúng là /ˌəʊ.vəˈsiːz/, trọng âm chính ở 'seas'."
+ },
+ {
+  "w": "scenic",
+  "ipa": "/ˈsiːnɪk/",
+  "vi": "có phong cảnh đẹp",
+  "col": "a scenic view; a scenic route",
+  "ex": "The scenic route along the coast takes longer but offers beautiful views of the sea.",
+  "exv": "Con đường ven biển có phong cảnh đẹp tuy đi lâu hơn nhưng có tầm nhìn tuyệt đẹp ra biển.",
+  "use": "Tính từ, miêu tả nơi có cảnh đẹp tự nhiên; hay đi với view, route, drive, spot trong du lịch.",
+  "err": "Nhầm scenic với 'scene' (cảnh, phân cảnh): scenic là tính từ 'đẹp như tranh', scene là danh từ. Phát âm đúng /ˈsiː.nɪk/, đừng đọc âm đầu thành /e/."
+ },
+ {
+  "w": "on one's way to",
+  "ipa": "/ɒn wʌnz ˈweɪ tuː/",
+  "vi": "đang trên đường tới (nơi nào)",
+  "col": "on my way to work; on her way to the airport",
+  "ex": "I am on my way to the office now, so I will call you back in about twenty minutes.",
+  "exv": "Tôi đang trên đường tới văn phòng, nên tôi sẽ gọi lại cho bạn trong khoảng hai mươi phút nữa.",
+  "use": "Cụm giới từ, nói ai đang di chuyển tới một nơi; one's thay bằng my, his, her, their tùy chủ ngữ.",
+  "err": "Dịch sát 'on one's way' thành 'trên con đường của ai đó' rồi hiểu sai; đây là cụm cố định nghĩa là 'đang trên đường tới'. Quên đổi one's thành sở hữu cách phù hợp (my, her...): không bao giờ nói 'on one's way' trong câu thật."
+ },
+ {
+  "w": "out of town",
+  "ipa": "/ˌaʊt əv ˈtaʊn/",
+  "vi": "đi vắng, ra khỏi thành phố",
+  "col": "be out of town; go out of town",
+  "ex": "Mr. Lee will be out of town all next week, so please send any urgent questions by email.",
+  "exv": "Ông Lee sẽ đi vắng cả tuần sau, vì vậy xin gửi mọi câu hỏi gấp qua email.",
+  "use": "Cụm tính từ/trạng từ, chỉ ai đó đang đi khỏi thành phố, đi vắng; hay gặp trong email, thông báo vắng mặt.",
+  "err": "Hiểu sai 'out of town' là 'ngoài thị trấn' theo nghĩa địa lý; trong TOEIC nó thường nghĩa là đi vắng, không có mặt ở văn phòng. Đừng thêm 'the' trước town trong cụm này."
+ },
+ {
+  "w": "far",
+  "ipa": "/fɑː/",
+  "vi": "xa",
+  "col": "too far away; far from here",
+  "ex": "The new office is too far from the station, so most staff take the bus to work.",
+  "exv": "Văn phòng mới quá xa ga tàu nên hầu hết nhân viên đi xe buýt tới chỗ làm.",
+  "use": "Tính từ/trạng từ, chỉ khoảng cách xa; hay gặp với too far, far from, how far trong hỏi đường, mô tả địa điểm.",
+  "err": "Nhầm far với further/farther trong so sánh: farther chỉ xa hơn về khoảng cách vật lý, further chỉ thêm về ý tưởng hoặc thời gian."
+ },
+ {
+  "w": "electronics",
+  "ipa": "/ɪˌlekˈtrɒnɪks/",
+  "vi": "đồ điện tử",
+  "col": "consumer electronics; recycle electronics",
+  "ex": "The store will take back your old electronics and recycle them free of charge.",
+  "exv": "Cửa hàng sẽ nhận lại đồ điện tử cũ của bạn và tái chế miễn phí.",
+  "use": "Danh từ số nhiều, chỉ các thiết bị điện tử (điện thoại, máy tính, tivi...); hay gặp trong mua sắm, tái chế, bảo hành.",
+  "err": "Dùng electronics như danh từ số ít ('an electronics'): đây là danh từ số nhiều, nói một món đồ thì dùng 'an electronic device'. Phát âm sai trọng âm: đúng là /ɪˌlekˈtrɒn.ɪks/, trọng âm chính ở 'tron'."
+ },
+ {
+  "w": "filter",
+  "ipa": "/ˈfɪltə/",
+  "vi": "bộ lọc",
+  "col": "water filter; air filter",
+  "ex": "Please replace the air filter in the meeting room every three months to keep the air clean.",
+  "exv": "Hãy thay bộ lọc không khí trong phòng họp ba tháng một lần để giữ không khí sạch.",
+  "use": "Danh từ (trong ngữ cảnh này), chỉ thiết bị lọc nước, lọc không khí; dạng động từ filter cũng hay gặp: lọc.",
+  "err": "Phát âm 'filter' với âm /t/ bật mạnh; trong tiếng Anh-Anh, âm /t/ giữa từ đọc nhẹ, gần như /ˈfɪl.tə/. Nhầm filter với 'screen': filter lọc chất (nước, không khí), screen là tấm chắn hoặc lưới lọc thô."
+ },
+ {
+  "w": "manual",
+  "ipa": "/ˈmænjʊəl/",
+  "vi": "sách hướng dẫn",
+  "col": "an instruction manual",
+  "ex": "Please read the instruction manual before you use the machine.",
+  "exv": "Vui lòng đọc sách hướng dẫn trước khi dùng máy.",
+  "use": "Dùng khi nói cuốn sách hướng dẫn cách dùng máy móc, thiết bị. Ví dụ: an instruction manual — sách hướng dẫn sử dụng.",
+  "err": "'Manual' (danh từ) là sách hướng dẫn; đừng nhầm với 'manuscript' (bản thảo viết tay) hay 'handbook' (sách cẩm nang chung)."
+ },
+ {
+  "w": "plastic",
+  "ipa": "/ˈplæstɪk/",
+  "vi": "nhựa; bằng nhựa",
+  "col": "plastic bags; plastic bottles",
+  "ex": "The shop no longer gives out plastic bags, so please bring your own reusable bag.",
+  "exv": "Cửa hàng không còn phát túi nhựa nữa, vì vậy xin hãy mang theo túi tái sử dụng của riêng bạn.",
+  "use": "Danh từ (cũng dùng như tính từ), chỉ chất liệu nhựa; hay gặp trong mua sắm, môi trường, đóng gói.",
+  "err": "Phát âm sai thành 'plát-tic' với âm /æ/ đọc như /a/; đúng là /ˈplæs.tɪk/ với âm /æ/ mở. Nhầm plastic (nhựa) với 'elastic' (co giãn) do nghe giống nhau."
+ },
+ {
+  "w": "programming",
+  "ipa": "/ˈprəʊɡræmɪŋ/",
+  "vi": "lập trình",
+  "col": "computer programming; programming skills",
+  "ex": "She took several courses in computer programming before applying for a job at the software company.",
+  "exv": "Cô ấy đã học vài khóa lập trình máy tính trước khi ứng tuyển vào công ty phần mềm.",
+  "use": "Danh từ, chỉ việc viết chương trình máy tính; hay gặp khi nói khóa học, kỹ năng, nghề nghiệp công nghệ.",
+  "err": "Nhầm programming với program (chương trình): programming là hoạt động lập trình, program là chương trình cụ thể. Viết sai thành 'programing' (một chữ m): dạng đúng là programming, nhân đôi chữ m."
+ },
+ {
+  "w": "version",
+  "ipa": "/ˈvɜːʃən/",
+  "vi": "phiên bản",
+  "col": "a recent version; the latest version",
+  "ex": "Please download the latest version of the app before you try to log in again.",
+  "exv": "Hãy tải phiên bản mới nhất của ứng dụng trước khi bạn thử đăng nhập lại.",
+  "use": "Danh từ, chỉ phiên bản của phần mềm, sản phẩm, tài liệu; hay đi với latest, recent, new, updated.",
+  "err": "Phát âm sai 'version' với âm /s/; đúng là /ˈvɜː.ʃən/, âm giữa đọc như 'sh'. Nhầm version với 'edition' (ấn bản sách): version dùng cho phần mềm, sản phẩm; edition dùng cho sách, báo."
+ },
+ {
+  "w": "block",
+  "ipa": "/blɒk/",
+  "vi": "chặn, cản trở (lối đi)",
+  "col": "block the entrance; block access",
+  "ex": "A delivery truck is blocking the entrance to the car park, so please use the side gate.",
+  "exv": "Một xe tải giao hàng đang chặn lối vào bãi đỗ xe, vì vậy xin hãy dùng cổng bên.",
+  "use": "Động từ (trong ngữ cảnh này), nghĩa là chặn lối đi, cản trở; dạng danh từ block nghĩa là khối, tòa nhà.",
+  "err": "Chỉ nhớ block là danh từ 'khối, tòa nhà' nên không nhận ra dạng động từ 'chặn'. Nhầm 'block the way' với 'stop the way': block nhấn mạnh vật gì chắn ngang lối đi."
+ },
+ {
+  "w": "customize",
+  "ipa": "/ˈkʌstəmaɪz/",
+  "vi": "tùy chỉnh theo ý khách",
+  "col": "customize your order; customize the settings",
+  "ex": "You can customize the settings on your new phone to show only the apps you use every day.",
+  "exv": "Bạn có thể tùy chỉnh cài đặt trên điện thoại mới để chỉ hiển thị những ứng dụng bạn dùng hằng ngày.",
+  "use": "Động từ, nghĩa là điều chỉnh sản phẩm, dịch vụ theo yêu cầu riêng của khách; hay gặp trong mua sắm, phần mềm, du lịch.",
+  "err": "Nhầm customize với 'change': customize là chỉnh theo ý riêng từng người, change chỉ đổi chung chung. Nhầm customize (động từ) với custom (tính từ: đặt làm riêng, như custom-made)."
+ },
+ {
+  "w": "load",
+  "ipa": "/ləʊd/",
+  "vi": "chất (hàng) lên xe",
+  "col": "load the van; load boxes onto the truck",
+  "ex": "Two workers helped me load the boxes onto the truck before the shop opened.",
+  "exv": "Hai công nhân đã giúp tôi chất các thùng hàng lên xe tải trước khi cửa hàng mở cửa.",
+  "use": "Động từ (trong ngữ cảnh này), nghĩa là xếp hàng lên xe, tàu; dạng danh từ load nghĩa là tải trọng, khối lượng hàng.",
+  "err": "Chỉ nhớ load là 'tải (file, trang web)' trong công nghệ nên không nhận ra nghĩa 'chất hàng' trong kho vận. Nhầm load với unload: load là chất lên, unload là dỡ xuống — ngược nghĩa nhau."
+ },
+ {
+  "w": "turn on",
+  "ipa": "/tɜːn ˈɒn/",
+  "vi": "bật (thiết bị)",
+  "col": "turn on the lights; turn on the computer",
+  "ex": "Please turn on the air conditioner in the meeting room before the guests arrive.",
+  "exv": "Hãy bật điều hòa trong phòng họp trước khi khách tới.",
+  "use": "Cụm động từ, nghĩa là bật thiết bị điện; trái nghĩa là turn off (tắt). Tân ngữ có thể đứng giữa turn và on (turn it on).",
+  "err": "Nhầm turn on với 'open': turn on dùng cho thiết bị điện, open dùng cho cửa, sách, tài khoản. Đặt tân ngữ sai vị trí với đại từ: nói 'turn it on', không nói 'turn on it'."
+ },
+ {
+  "w": "interactive",
+  "ipa": "/ˌɪntərˈæktɪv/",
+  "vi": "tương tác",
+  "col": "interactive display; interactive learning",
+  "ex": "The new museum has an interactive display where visitors can touch the screen to learn about local history.",
+  "exv": "Bảo tàng mới có màn hình tương tác, nơi khách tham quan có thể chạm vào màn hình để tìm hiểu lịch sử địa phương.",
+  "use": "Tính từ, miêu tả thứ gì cho phép người dùng tương tác, tham gia trực tiếp; hay gặp trong công nghệ, giáo dục, triển lãm.",
+  "err": "Phát âm sai trọng âm: đúng là /ˌɪn.tərˈæk.tɪv/, trọng âm chính ở 'act'. Nhầm interactive với 'active' (năng động, đang hoạt động): interactive nhấn mạnh có sự tương tác hai chiều."
+ },
+ {
+  "w": "state-of-the-art",
+  "ipa": "/ˌsteɪt əv ðiː ˈɑːt/",
+  "vi": "hiện đại nhất, tiên tiến nhất",
+  "col": "state-of-the-art equipment; state-of-the-art technology",
+  "ex": "The hospital has just opened a new wing with state-of-the-art equipment for heart surgery.",
+  "exv": "Bệnh viện vừa mở khu nhà mới với trang thiết bị hiện đại nhất phục vụ phẫu thuật tim.",
+  "use": "Tính từ ghép, khen công nghệ, thiết bị ở trình độ tiên tiến nhất hiện nay; luôn có dấu gạch nối khi đứng trước danh từ.",
+  "err": "Viết thiếu dấu gạch nối ('state of the art' đứng trước danh từ): khi làm tính từ phải viết state-of-the-art; chỉ khi đứng sau động từ mới bỏ gạch nối ('The equipment is state of the art'). Nhầm với 'modern': state-of-the-art nhấn mạnh nhất, mới nhất, không chỉ hiện đại chung chung."
+ },
+ {
+  "w": "slot",
+  "ipa": "/slɒt/",
+  "vi": "khe (cắm); khung giờ trống",
+  "col": "time slot; a free slot",
+  "ex": "There is still a free slot in the training course on Friday morning if you would like to join.",
+  "exv": "Vẫn còn một chỗ trống trong khóa đào tạo sáng thứ Sáu nếu bạn muốn tham gia.",
+  "use": "Danh từ, nghĩa là khe cắm (thẻ, tiền) hoặc khung giờ hay chỗ trống trong lịch; nghĩa nào dùng tùy ngữ cảnh.",
+  "err": "Chỉ nhớ slot là 'khe cắm' nên không hiểu nghĩa 'khung giờ trống' hay gặp trong lịch làm việc, đặt hẹn. Phát âm sai thành 'sờ-lót' kéo dài; đúng là /slɒt/, âm /ɒ/ ngắn."
+ },
+ {
+  "w": "clinic",
+  "ipa": "/ˈklɪnɪk/",
+  "vi": "phòng khám",
+  "col": "dental clinic; health clinic",
+  "ex": "The dental clinic next to the office opens at eight in the morning and closes at six.",
+  "exv": "Phòng khám nha khoa bên cạnh văn phòng mở cửa lúc tám giờ sáng và đóng cửa lúc sáu giờ.",
+  "use": "Danh từ, chỉ cơ sở khám chữa bệnh nhỏ (nha khoa, da liễu...), không phải bệnh viện lớn (hospital).",
+  "err": "Nhầm clinic với hospital: clinic là phòng khám nhỏ, thường chỉ khám ngoại trú; hospital là bệnh viện lớn có giường bệnh nội trú. Phát âm sai với trọng âm ở âm cuối; đúng là /ˈklɪn.ɪk/, trọng âm ở âm đầu."
+ },
+ {
+  "w": "relief",
+  "ipa": "/rɪˈliːf/",
+  "vi": "sự nhẹ nhõm, sự giảm bớt (đau, lo lắng)",
+  "col": "a sense of relief; pain relief",
+  "ex": "It was a great relief to hear that the flight was only delayed by one hour, not cancelled.",
+  "exv": "Thật nhẹ nhõm khi nghe tin chuyến bay chỉ hoãn một giờ chứ không bị hủy.",
+  "use": "Danh từ, chỉ cảm giác nhẹ nhõm khi lo lắng, đau đớn giảm đi; hay đi với a sense of relief, with relief.",
+  "err": "Nhầm relief với 'release' (thả ra, phát hành): relief là sự nhẹ nhõm hoặc giảm bớt, release là thả, công bố. Viết sai thành 'releif' (đảo i và e): đúng là re-lief, 'ie' sau l."
+ },
+ {
+  "w": "stress",
+  "ipa": "/stres/",
+  "vi": "nhấn mạnh",
+  "col": "stress the importance of; stress that...",
+  "ex": "The manager stressed the importance of replying to customer emails within one working day.",
+  "exv": "Quản lý nhấn mạnh tầm quan trọng của việc trả lời email khách hàng trong vòng một ngày làm việc.",
+  "use": "Động từ (trong ngữ cảnh này), nghĩa là nhấn mạnh điều gì; dạng danh từ stress nghĩa là căng thẳng, áp lực.",
+  "err": "Chỉ nhớ stress là danh từ 'căng thẳng' nên không nhận ra dạng động từ 'nhấn mạnh' trong TOEIC. Nhầm stress that... với 'say that...': stress mang sắc thái nhấn mạnh, nghiêm túc hơn."
+ },
+ {
+  "w": "pharmaceutical",
+  "ipa": "/ˌfɑːməˈsjuːtɪkəl/",
+  "vi": "thuộc dược phẩm",
+  "col": "a pharmaceutical company",
+  "ex": "She works for a pharmaceutical company that makes cold medicine.",
+  "exv": "Cô ấy làm việc cho một công ty dược phẩm sản xuất thuốc cảm.",
+  "use": "Dùng để mô tả thứ liên quan tới ngành thuốc, công ty thuốc. Ví dụ: a pharmaceutical company (một công ty dược phẩm).",
+  "err": "Pharmaceutical là tính từ, đừng dùng làm danh từ chỉ thuốc: muốn nói 'thuốc' thì dùng medicine hoặc medication."
+ },
+ {
+  "w": "cookware",
+  "ipa": "/ˈkʊkweə/",
+  "vi": "đồ nấu ăn (nồi, chảo...)",
+  "col": "non-stick cookware; a set of cookware",
+  "ex": "The new cookware set includes three pans and two pots with lids that are easy to clean.",
+  "exv": "Bộ đồ nấu ăn mới gồm ba chiếc chảo và hai chiếc nồi có nắp, rất dễ vệ sinh.",
+  "use": "Danh từ không đếm được, chỉ chung các dụng cụ nấu ăn (nồi, chảo); hay gặp trong mua sắm, quảng cáo đồ gia dụng.",
+  "err": "Nhầm cookware với 'kitchenware': cookware chỉ riêng đồ dùng để nấu (nồi, chảo), kitchenware chỉ chung mọi đồ dùng nhà bếp. Đọc sai âm đầu thành /uː/ dài; đúng là /ˈkʊk.weə/, âm /ʊ/ ngắn như trong 'book'."
+ },
+ {
+  "w": "cuisine",
+  "ipa": "/kwɪˈziːn/",
+  "vi": "ẩm thực (của một vùng, nước)",
+  "col": "local cuisine; Italian cuisine",
+  "ex": "Visitors to the city love trying the local cuisine, especially the fresh seafood dishes.",
+  "exv": "Du khách tới thành phố rất thích thử ẩm thực địa phương, nhất là các món hải sản tươi.",
+  "use": "Danh từ, chỉ phong cách nấu ăn, ẩm thực của một vùng hay quốc gia; hay đi với local, traditional, French, Chinese.",
+  "err": "Phát âm sai thành 'cúi-sin' theo cách đọc tiếng Pháp; trong tiếng Anh đọc là /kwɪˈziːn/, âm đầu 'kw'. Nhầm cuisine với 'dish': cuisine là nền ẩm thực chung, dish là một món ăn cụ thể."
+ },
+ {
+  "w": "diner",
+  "ipa": "/ˈdaɪnə/",
+  "vi": "thực khách",
+  "col": "fellow diners; hungry diners",
+  "ex": "The restaurant was full of happy diners enjoying their meals by the window.",
+  "exv": "Nhà hàng chật kín thực khách vui vẻ đang thưởng thức bữa ăn bên cửa sổ.",
+  "use": "Danh từ, chỉ người đang ăn tại nhà hàng; hay gặp trong mô tả nhà hàng, đánh giá dịch vụ.",
+  "err": "Nhầm diner với 'dinner' (bữa tối): diner là người ăn, dinner là bữa ăn. Cũng đừng nhầm với 'diner' kiểu Mỹ chỉ quán ăn bình dân — trong TOEIC nghĩa thường gặp là thực khách."
+ },
+ {
+  "w": "luncheon",
+  "ipa": "/ˈlʌntʃən/",
+  "vi": "bữa trưa (trang trọng)",
+  "col": "a business luncheon",
+  "ex": "The company held a business luncheon for its new clients.",
+  "exv": "Công ty đã tổ chức một bữa trưa công việc cho các khách hàng mới.",
+  "use": "Dùng khi nói bữa trưa trang trọng, thường trong công việc hay sự kiện. Ví dụ: a business luncheon — bữa trưa công việc.",
+  "err": "'Luncheon' trang trọng hơn 'lunch' nhiều; bữa trưa thường ngày, ăn nhanh ở căng tin thì chỉ nói 'lunch', không nói 'luncheon'."
+ },
+ {
+  "w": "refreshment",
+  "ipa": "/rɪˈfreʃmənt/",
+  "vi": "đồ ăn nhẹ, đồ giải khát",
+  "col": "light refreshments",
+  "ex": "Light refreshments will be served after the meeting.",
+  "exv": "Đồ ăn nhẹ sẽ được phục vụ sau cuộc họp.",
+  "use": "Dùng khi nói đồ ăn, thức uống nhẹ phục vụ trong cuộc họp hay sự kiện. Ví dụ: light refreshments — đồ ăn nhẹ.",
+  "err": "Khi nói đồ ăn thức uống phục vụ chung, người ta thường dùng dạng số nhiều 'refreshments'; dạng số ít 'a refreshment' ít dùng trong ngữ cảnh này."
+ },
+ {
+  "w": "active",
+  "ipa": "/ˈæktɪv/",
+  "vi": "năng động; đang hoạt động",
+  "col": "an active lifestyle; active on social media",
+  "ex": "He leads a very active life and goes swimming or cycling almost every morning.",
+  "exv": "Anh ấy có lối sống rất năng động và đi bơi hoặc đạp xe gần như mỗi buổi sáng.",
+  "use": "Tính từ, miêu tả người năng động hay thứ đang hoạt động; hay đi với lifestyle, member, role, on social media.",
+  "err": "Phát âm sai thành 'áp-típ' với âm /ɪ/ đọc như /i/ dài; đúng là /ˈæk.tɪv/. Nhầm active với 'positive' (tích cực): active nhấn mạnh vận động, hoạt động, không phải thái độ tích cực."
+ },
+ {
+  "w": "cosmetics",
+  "ipa": "/kɒzˈmetɪks/",
+  "vi": "mỹ phẩm",
+  "col": "cosmetics store; buy cosmetics online",
+  "ex": "The new cosmetics shop on the second floor sells skin care products from several well-known brands.",
+  "exv": "Cửa hàng mỹ phẩm mới ở tầng hai bán các sản phẩm chăm sóc da của nhiều thương hiệu nổi tiếng.",
+  "use": "Danh từ số nhiều, chỉ chung mỹ phẩm (kem, son, phấn...); hay gặp trong mua sắm, quảng cáo.",
+  "err": "Dùng cosmetics như danh từ số ít ('a cosmetics'): đây là danh từ số nhiều, một món mỹ phẩm nói là 'a cosmetic product'. Phát âm sai trọng âm: đúng là /kɒzˈmet.ɪks/, trọng âm ở 'met'."
+ },
+ {
+  "w": "fabric",
+  "ipa": "/ˈfæbrɪk/",
+  "vi": "vải",
+  "col": "soft fabric; cotton fabric",
+  "ex": "We test every fabric carefully to make sure it will not shrink after washing.",
+  "exv": "Chúng tôi kiểm tra kỹ từng loại vải để đảm bảo vải không bị co sau khi giặt.",
+  "use": "Danh từ, chỉ chất liệu vải; hay đi với cotton, silk, soft, durable trong mua sắm, may mặc.",
+  "err": "Phát âm sai thành 'pha-bric' với âm /æ/ đọc như /a/; đúng là /ˈfæb.rɪk/ với âm /æ/ mở. Nhầm fabric với 'fashion' (thời trang): fabric là chất liệu vải, fashion là mốt, ngành thời trang."
+ },
+ {
+  "w": "seller",
+  "ipa": "/ˈselə/",
+  "vi": "người bán; mặt hàng bán chạy",
+  "col": "best seller; top seller",
+  "ex": "This coffee maker is our best seller this year, with more than five thousand sold so far.",
+  "exv": "Máy pha cà phê này là mặt hàng bán chạy nhất của chúng tôi trong năm nay, với hơn năm nghìn chiếc đã bán ra.",
+  "use": "Danh từ, chỉ người bán hàng; trong cụm best seller / top seller thì chỉ mặt hàng bán chạy nhất.",
+  "err": "Chỉ nhớ seller là 'người bán' nên không hiểu 'best seller' (sản phẩm bán chạy nhất) trong quảng cáo. Nhầm seller với 'buyer': seller là người bán, buyer là người mua — ngược nghĩa nhau."
+ },
+ {
+  "w": "tag",
+  "ipa": "/tæɡ/",
+  "vi": "nhãn, thẻ (giá)",
+  "col": "price tag; name tag",
+  "ex": "Please check the price tag on the jacket before you take it to the checkout counter.",
+  "exv": "Hãy kiểm tra thẻ giá trên chiếc áo khoác trước khi bạn mang ra quầy thanh toán.",
+  "use": "Danh từ (trong ngữ cảnh này), chỉ thẻ, nhãn gắn trên hàng hóa (ghi giá, tên, cỡ); dạng động từ tag nghĩa là gắn nhãn.",
+  "err": "Chỉ nhớ tag là động từ 'gắn thẻ' trên mạng xã hội nên không nhận ra dạng danh từ 'thẻ giá' trong mua sắm. Nhầm price tag với 'receipt' (hóa đơn): price tag là thẻ giá gắn trên hàng, receipt là biên lai sau khi mua."
+ },
+ {
+  "w": "textile",
+  "ipa": "/ˈtekstaɪl/",
+  "vi": "vải dệt; ngành dệt may",
+  "col": "textile industry; textile factory",
+  "ex": "The company makes textiles for curtains and sofas and sells them to shops across the country.",
+  "exv": "Công ty sản xuất vải dệt làm rèm cửa và ghế sofa rồi bán cho các cửa hàng trên cả nước.",
+  "use": "Danh từ, chỉ vải dệt nói chung hoặc ngành dệt may; hay đi với industry, factory, production.",
+  "err": "Nhầm textile với fabric: fabric là tấm vải cụ thể, textile là từ chung hơn cho mọi sản phẩm dệt và cả ngành dệt may. Phát âm sai thành 'tếch-tin'; đúng là /ˈteks.taɪl/, âm cuối đọc như 'tail'."
+ },
+ {
+  "w": "purchase",
+  "ipa": "/ˈpɜːtʃəs/",
+  "vi": "mua",
+  "col": "purchase online; make a purchase",
+  "ex": "Customers who purchase two shirts this weekend will receive a free bag at the checkout.",
+  "exv": "Khách hàng mua hai chiếc áo trong cuối tuần này sẽ được tặng một chiếc túi tại quầy thanh toán.",
+  "use": "Động từ trang trọng, nghĩa là mua; hay gặp trong thông báo cửa hàng, hợp đồng. Dạng danh từ purchase nghĩa là món hàng đã mua, việc mua.",
+  "err": "Nhầm purchase với 'buy': purchase trang trọng hơn, dùng trong văn bản, quảng cáo; buy dùng trong nói hằng ngày. Phát âm sai thành 'pơ-chây'; đúng là /ˈpɜː.tʃəs/, âm /ɜː/ dài."
+ },
+ {
+  "w": "casual",
+  "ipa": "/ˈkæʒuəl/",
+  "vi": "thường ngày, giản dị (quần áo)",
+  "col": "casual clothes; casual wear",
+  "ex": "The shop sells casual clothes such as T-shirts and jeans for everyday wear.",
+  "exv": "Cửa hàng bán quần áo thường ngày như áo phông và quần jeans để mặc hằng ngày.",
+  "use": "Tính từ, miêu tả quần áo giản dị mặc hằng ngày, hoặc thái độ thoải mái, không trang trọng; hay đi với clothes, wear, style, meeting.",
+  "err": "Phát âm sai với âm /s/; đúng là /ˈkæʒ.u.əl/, âm giữa là /ʒ/ như trong 'vision'. Nhầm casual với 'causal' (gây ra, nhân quả): hai từ viết gần giống nhau nhưng nghĩa hoàn toàn khác."
+ },
+ {
+  "w": "best-selling",
+  "ipa": "/ˌbest ˈselɪŋ/",
+  "vi": "bán chạy nhất",
+  "col": "best-selling book; best-selling product",
+  "ex": "Her best-selling cookbook has sold more than one million copies around the world.",
+  "exv": "Cuốn sách dạy nấu ăn bán chạy nhất của cô ấy đã bán được hơn một triệu bản trên khắp thế giới.",
+  "use": "Tính từ ghép, miêu tả sách, sản phẩm bán chạy nhất; luôn có dấu gạch nối khi đứng trước danh từ.",
+  "err": "Viết thiếu dấu gạch nối ('best selling' đứng trước danh từ): khi làm tính từ phải viết best-selling. Nhầm best-selling với 'most popular': best-selling nhấn mạnh số lượng bán ra, most popular chỉ được yêu thích chung chung."
+ },
+ {
+  "w": "decoration",
+  "ipa": "/ˌdekəˈreɪʃən/",
+  "vi": "đồ trang trí; sự trang trí",
+  "col": "Christmas decorations; room decoration",
+  "ex": "She will put up some bright decorations in the shop window before the holiday season starts.",
+  "exv": "Cô ấy sẽ treo một số đồ trang trí rực rỡ ở cửa sổ cửa hàng trước khi mùa lễ bắt đầu.",
+  "use": "Danh từ, chỉ đồ vật dùng để trang trí (thường số nhiều decorations) hoặc việc trang trí; hay đi với Christmas, room, home.",
+  "err": "Nhầm decoration với 'decor' (phong cách trang trí nội thất): decoration là đồ trang trí cụ thể, decor là tổng thể cách bài trí. Phát âm sai trọng âm: đúng là /ˌdek.əˈreɪ.ʃən/, trọng âm chính ở 'ra'."
+ },
+ {
+  "w": "furnishing",
+  "ipa": "/ˈfɜːnɪʃɪŋ/",
+  "vi": "đồ nội thất",
+  "col": "home furnishings; quality furnishings",
+  "ex": "The shop sells home furnishings such as curtains, lamps and rugs for every room in the house.",
+  "exv": "Cửa hàng bán đồ nội thất gia đình như rèm cửa, đèn và thảm cho mọi phòng trong nhà.",
+  "use": "Danh từ (thường số nhiều furnishings), chỉ đồ nội thất, đồ đạc trong nhà hoặc văn phòng (rèm, thảm, đèn...); hay gặp trong quảng cáo, mua sắm.",
+  "err": "Nhầm furnishing với 'furniture': furniture chỉ đồ gỗ lớn (bàn, ghế, giường), furnishings chỉ các đồ trang trí, phụ kiện mềm (rèm, thảm, đèn). Dùng furnishing ở dạng số ít khi nói chung: thường dùng số nhiều furnishings."
+ },
+ {
+  "w": "architect",
+  "ipa": "/ˈɑːkɪtekt/",
+  "vi": "kiến trúc sư",
+  "col": "chief architect; landscape architect",
+  "ex": "The architect showed us the drawings for the new library before building work began.",
+  "exv": "Kiến trúc sư cho chúng tôi xem bản vẽ của thư viện mới trước khi công việc xây dựng bắt đầu.",
+  "use": "Danh từ, chỉ người thiết kế nhà cửa và công trình. Thường đi với chief, landscape, hoặc tên dự án; dùng trong ngữ cảnh xây dựng và quy hoạch.",
+  "err": "Người Việt hay phát âm nhầm thành /aːtʃɪtekt/ vì thấy chữ ch; thực ra ch ở đây đọc là /k/."
+ },
+ {
+  "w": "brick",
+  "ipa": "/brɪk/",
+  "vi": "gạch (xây dựng)",
+  "col": "brick wall; red brick",
+  "ex": "The workers built a strong brick wall around the garden of the new house.",
+  "exv": "Các công nhân đã xây một bức tường gạch chắc chắn quanh khu vườn của ngôi nhà mới.",
+  "use": "Danh từ, chỉ viên gạch dùng để xây tường, nhà. Thường đi với wall, house, building; có thể đếm được khi chỉ từng viên gạch.",
+  "err": "Người Việt hay dùng brick để chỉ mọi loại gạch lát, kể cả gạch men; brick chủ yếu là gạch xây tường, còn gạch lát sàn thường là tile."
+ },
+ {
+  "w": "construction",
+  "ipa": "/kənˈstrʌkʃn/",
+  "vi": "việc xây dựng; công trình xây dựng",
+  "col": "under construction; construction site",
+  "ex": "The new office building is still under construction, so visitors must use the side entrance.",
+  "exv": "Tòa nhà văn phòng mới vẫn đang trong quá trình xây dựng, vì vậy khách phải dùng lối vào bên hông.",
+  "use": "Danh từ, chỉ quá trình xây dựng hoặc ngành xây dựng. Cụm under construction nghĩa là đang được xây; construction site là công trường.",
+  "err": "Người Việt hay nhầm construction với instruction vì vần giống nhau; construction liên quan đến xây dựng, còn instruction là hướng dẫn."
+ },
+ {
+  "w": "doorway",
+  "ipa": "/ˈdɔːweɪ/",
+  "vi": "lối ra vào; khung cửa",
+  "col": "stand in the doorway; block the doorway",
+  "ex": "Please do not leave your bags in the doorway because other guests need to pass through.",
+  "exv": "Xin đừng để túi của bạn ở lối ra vào vì các khách khác cần đi qua.",
+  "use": "Danh từ, chỉ khoảng trống có khung cửa để đi ra vào một phòng hoặc tòa nhà. Thường đi với in, through, stand in.",
+  "err": "Người Việt hay nhầm doorway với door; door là cánh cửa, còn doorway là lối đi có khung cửa, có thể không có cánh cửa."
+ },
+ {
+  "w": "ladder",
+  "ipa": "/ˈlædə/",
+  "vi": "thang (thang leo)",
+  "col": "climb a ladder",
+  "ex": "He climbed a ladder to change the light bulb.",
+  "exv": "Anh ấy leo thang để thay bóng đèn.",
+  "use": "Dùng khi nói chiếc thang di động để leo lên cao. Ví dụ: climb a ladder — leo thang.",
+  "err": "'Ladder' là thang di động, dựng nghiêng để leo; cầu thang cố định trong nhà gọi là 'stairs', không gọi là 'ladder'."
+ },
+ {
+  "w": "lawn",
+  "ipa": "/lɔːn/",
+  "vi": "bãi cỏ",
+  "col": "mow the lawn",
+  "ex": "The gardener mows the lawn every Friday.",
+  "exv": "Người làm vườn cắt cỏ trên bãi cỏ mỗi thứ Sáu.",
+  "use": "Dùng khi nói bãi cỏ trước nhà hay trong vườn. Ví dụ: mow the lawn — cắt cỏ.",
+  "err": "'Lawn' là cả bãi cỏ (khu vực trồng cỏ trước nhà hay trong vườn), còn 'grass' là cây cỏ nói chung; 'lawn' không dùng để chỉ một ngọn cỏ riêng lẻ."
+ },
+ {
+  "w": "mechanic",
+  "ipa": "/mɪˈkænɪk/",
+  "vi": "thợ máy, thợ sửa xe",
+  "col": "a car mechanic",
+  "ex": "The car mechanic checked the engine and changed the oil.",
+  "exv": "Thợ sửa xe đã kiểm tra động cơ và thay dầu.",
+  "use": "Dùng khi nói người sửa chữa máy móc, xe cộ. Ví dụ: a car mechanic — thợ sửa xe ô tô.",
+  "err": "'Mechanic' là người thợ sửa máy; 'machine' mới là cái máy, và 'mechanical' là tính từ chỉ thuộc về máy móc."
+ },
+ {
+  "w": "railing",
+  "ipa": "/ˈreɪlɪŋ/",
+  "vi": "lan can; tay vịn",
+  "col": "hold onto the railing; metal railing",
+  "ex": "Visitors should hold onto the railing when they walk down the wet stairs after the rain.",
+  "exv": "Du khách nên vịn vào lan can khi đi xuống cầu thang ướt sau cơn mưa.",
+  "use": "Danh từ, chỉ lan can hoặc tay vịn dọc cầu thang, ban công, hành lang. Thường đi với hold onto, lean on, metal, wooden.",
+  "err": "Người Việt hay phát âm railing thành /ˈraɪlɪŋ/; âm đầu là /reɪ/, giống từ rain."
+ },
+ {
+  "w": "resident",
+  "ipa": "/ˈrezɪdənt/",
+  "vi": "cư dân; người sinh sống (ở một nơi)",
+  "col": "local resident; resident of the city",
+  "ex": "Every resident of the apartment building received a letter about the lift repair next week.",
+  "exv": "Mọi cư dân của tòa nhà chung cư đều nhận được thư thông báo về việc sửa thang máy vào tuần tới.",
+  "use": "Danh từ, chỉ người sống lâu dài ở một nơi, một khu vực hoặc một tòa nhà. Thường đi với local, of, in; dùng trong thông báo và văn bản hành chính.",
+  "err": "Người Việt hay nhầm resident với president vì âm đầu giống nhau; resident là cư dân, còn president là chủ tịch, tổng thống."
+ },
+ {
+  "w": "restoration",
+  "ipa": "/ˌrestəˈreɪʃn/",
+  "vi": "sự phục hồi, trùng tu (công trình, tác phẩm)",
+  "col": "building restoration; under restoration",
+  "ex": "The restoration of the old town hall took two years and cost much more than first planned.",
+  "exv": "Việc trùng tu tòa thị chính cũ mất hai năm và tốn kém hơn nhiều so với dự tính ban đầu.",
+  "use": "Danh từ, chỉ việc sửa chữa, phục hồi một tòa nhà, tác phẩm nghệ thuật hoặc đồ vật về trạng thái ban đầu. Thường đi với of, under, complete.",
+  "err": "Người Việt hay nhầm restoration với renovation; restoration là phục hồi về dạng gốc, còn renovation là cải tạo, làm mới theo ý hiện đại."
+ },
+ {
+  "w": "utility",
+  "ipa": "/juːˈtɪləti/",
+  "vi": "dịch vụ tiện ích (điện, nước, ga)",
+  "col": "utility bill; public utility",
+  "ex": "The monthly utility bill for the small flat includes water and electricity, but not internet.",
+  "exv": "Hóa đơn tiện ích hằng tháng của căn hộ nhỏ gồm tiền nước và tiền điện, nhưng không gồm tiền mạng.",
+  "use": "Danh từ, thường ở dạng số nhiều utilities, chỉ các dịch vụ thiết yếu như điện, nước, ga. Cụm utility bill là hóa đơn tiện ích.",
+  "err": "Người Việt hay dịch utility là tiện ích chung chung rồi dùng sai ngữ cảnh; trong TOEIC, utility thường chỉ điện, nước, ga trong nhà ở và thuê nhà."
+ },
+ {
+  "w": "walkway",
+  "ipa": "/ˈwɔːkweɪ/",
+  "vi": "lối đi bộ",
+  "col": "covered walkway; pedestrian walkway",
+  "ex": "A covered walkway connects the car park to the main entrance of the shopping centre.",
+  "exv": "Một lối đi bộ có mái che nối bãi đỗ xe với lối vào chính của trung tâm mua sắm.",
+  "use": "Danh từ, chỉ lối đi dành cho người đi bộ, thường giữa các tòa nhà hoặc trong công viên, trung tâm mua sắm. Thường đi với covered, pedestrian.",
+  "err": "Người Việt hay nhầm walkway với sidewalk; walkway là lối đi bộ nói chung, còn sidewalk là vỉa hè dọc theo đường phố."
+ },
+ {
+  "w": "sweep",
+  "ipa": "/swiːp/",
+  "vi": "quét (sàn, sân)",
+  "col": "sweep the floor; sweep up the leaves",
+  "ex": "Before the shop opens, the assistant will sweep the floor and wipe the tables.",
+  "exv": "Trước khi cửa hàng mở cửa, nhân viên sẽ quét sàn và lau bàn.",
+  "use": "Động từ, chỉ hành động quét dọn bằng chổi. Thường đi với the floor, the deck, up; dạng quá khứ là swept.",
+  "err": "Người Việt hay viết dạng quá khứ thành sweeped; dạng đúng là swept, và phát âm là /swept/."
+ },
+ {
+  "w": "upstairs",
+  "ipa": "/ʌpˈsteəz/",
+  "vi": "ở tầng trên; thuộc tầng trên",
+  "col": "upstairs office; upstairs bedroom",
+  "ex": "The meeting will be held in the upstairs boardroom because the ground-floor room is being painted.",
+  "exv": "Cuộc họp sẽ diễn ra ở phòng họp tầng trên vì phòng tầng trệt đang được sơn.",
+  "use": "Tính từ (cũng dùng như trạng từ), chỉ vị trí ở tầng trên của một tòa nhà. Khi làm tính từ, đứng trước danh từ như upstairs office, upstairs room.",
+  "err": "Người Việt hay viết upstairs thành upstair; từ đúng luôn có s ở cuối, và không dùng upstair làm tính từ."
+ },
+ {
+  "w": "author",
+  "ipa": "/ˈɔːθə/",
+  "vi": "tác giả (sách, bài viết)",
+  "col": "the author of; best-selling author",
+  "ex": "The author of the new guidebook will answer questions from readers at the bookshop on Saturday.",
+  "exv": "Tác giả của cuốn sách hướng dẫn mới sẽ trả lời câu hỏi của độc giả tại hiệu sách vào thứ Bảy.",
+  "use": "Danh từ, chỉ người viết sách, bài báo hoặc tài liệu. Thường đi với of + tên tác phẩm; dùng trong giới thiệu sách và sự kiện văn hóa.",
+  "err": "Người Việt hay phát âm th trong author thành /t/; âm đúng là /θ/, đầu lưỡi chạm răng trên."
+ },
+ {
+  "w": "biography",
+  "ipa": "/baɪˈɒɡrəfi/",
+  "vi": "tiểu sử (của một người)",
+  "col": "write a biography; short biography",
+  "ex": "The museum website includes a short biography of each artist whose work is on display this month.",
+  "exv": "Trang web của bảo tàng có tiểu sử ngắn của từng nghệ sĩ có tác phẩm trưng bày trong tháng này.",
+  "use": "Danh từ, chỉ câu chuyện về cuộc đời một người, thường do người khác viết. Thường đi với of, write, read; dạng số nhiều là biographies.",
+  "err": "Người Việt hay nhầm biography với autobiography; biography do người khác viết về một người, còn autobiography do chính người đó viết về mình."
+ },
+ {
+  "w": "celebrity",
+  "ipa": "/səˈlebrəti/",
+  "vi": "người nổi tiếng",
+  "col": "famous celebrity; celebrity guest",
+  "ex": "A well-known celebrity will open the charity concert and welcome the audience at seven o'clock.",
+  "exv": "Một người nổi tiếng sẽ khai mạc buổi hòa nhạc từ thiện và chào đón khán giả lúc bảy giờ.",
+  "use": "Danh từ, chỉ người nổi tiếng trong lĩnh vực giải trí, thể thao hoặc truyền thông. Thường đi với famous, well-known, local.",
+  "err": "Người Việt hay phát âm celebrity thành /səˈlebriti/ với trọng âm sai; trọng âm chính rơi vào âm thứ hai, /səˈlebrəti/."
+ },
+ {
+  "w": "creation",
+  "ipa": "/kriˈeɪʃn/",
+  "vi": "tác phẩm sáng tạo; sự sáng tạo",
+  "col": "original creation; artistic creation",
+  "ex": "The artist's latest creation, a large wooden sculpture, is now on show in the city gallery.",
+  "exv": "Tác phẩm sáng tạo mới nhất của nghệ sĩ, một bức tượng gỗ lớn, hiện đang được trưng bày tại phòng tranh thành phố.",
+  "use": "Danh từ, chỉ thứ được tạo ra bằng trí tưởng tượng và kỹ năng, như tác phẩm nghệ thuật, món ăn, thiết kế. Thường đi với original, latest, new.",
+  "err": "Người Việt hay nhầm creation với creativity; creation là tác phẩm hoặc thứ được tạo ra, còn creativity là khả năng sáng tạo."
+ },
+ {
+  "w": "gym",
+  "ipa": "/dʒɪm/",
+  "vi": "phòng tập thể dục",
+  "col": "go to the gym; gym membership",
+  "ex": "Many office workers go to the gym near their workplace during the lunch break.",
+  "exv": "Nhiều nhân viên văn phòng đến phòng tập thể dục gần nơi làm việc trong giờ nghỉ trưa.",
+  "use": "Danh từ, viết tắt của gymnasium, chỉ nơi tập thể dục, thể hình. Thường đi với go to, join, membership; dùng trong đời sống hằng ngày và quảng cáo dịch vụ.",
+  "err": "Người Việt hay phát âm gym thành /ɡɪm/ với âm g cứng; âm đầu đúng là /dʒ/, giống chữ j trong jam."
+ },
+ {
+  "w": "historian",
+  "ipa": "/hɪˈstɔːriən/",
+  "vi": "nhà sử học",
+  "col": "local historian; art historian",
+  "ex": "A local historian will give a talk about the history of the old port at the library next month.",
+  "exv": "Một nhà sử học địa phương sẽ có buổi nói chuyện về lịch sử của cảng cũ tại thư viện vào tháng tới.",
+  "use": "Danh từ, chỉ người nghiên cứu và viết về lịch sử. Thường đi với local, art, military; dùng trong ngữ cảnh văn hóa, giáo dục và bảo tàng.",
+  "err": "Người Việt hay nhầm historian với history; historian là người (nhà sử học), còn history là môn học hoặc quá khứ."
+ },
+ {
+  "w": "prize",
+  "ipa": "/praɪz/",
+  "vi": "giải thưởng; phần thưởng",
+  "col": "win a prize; first prize",
+  "ex": "The winner of the cooking contest will receive a cash prize and a free cooking course.",
+  "exv": "Người thắng cuộc thi nấu ăn sẽ nhận được tiền thưởng và một khóa học nấu ăn miễn phí.",
+  "use": "Danh từ, chỉ phần thưởng trao cho người thắng cuộc thi hoặc người có thành tích. Thường đi với win, receive, award; first prize là giải nhất.",
+  "err": "Người Việt hay nhầm prize với price vì phát âm gần giống; prize là giải thưởng, còn price là giá tiền."
+ },
+ {
+  "w": "tournament",
+  "ipa": "/ˈtɔːnəmənt/",
+  "vi": "giải đấu (thể thao, trò chơi)",
+  "col": "tennis tournament; win the tournament",
+  "ex": "The annual tennis tournament will take place at the sports centre from Friday to Sunday.",
+  "exv": "Giải đấu quần vợt thường niên sẽ diễn ra tại trung tâm thể thao từ thứ Sáu đến Chủ nhật.",
+  "use": "Danh từ, chỉ một chuỗi trận đấu để tìm ra người hoặc đội thắng cuộc. Thường đi với tên môn thể thao, annual, enter, win.",
+  "err": "Người Việt hay viết tournament thành tournement vì nhớ âm /ə/; cách viết đúng là tour-na-ment, không có e sau n."
+ },
+ {
+  "w": "entertaining",
+  "ipa": "/ˌentəˈteɪnɪŋ/",
+  "vi": "thú vị, giải trí (hấp dẫn người xem/nghe)",
+  "col": "entertaining show; entertaining talk",
+  "ex": "The guide gave an entertaining talk about the city, and the visitors laughed and asked many questions.",
+  "exv": "Hướng dẫn viên đã có bài nói chuyện thú vị về thành phố, và du khách cười vang, đặt nhiều câu hỏi.",
+  "use": "Tính từ, mô tả chương trình, buổi nói chuyện hoặc hoạt động khiến người khác vui và thích thú. Thường đi với show, talk, evening, performance.",
+  "err": "Người Việt hay nhầm entertaining với entertained; entertaining mô tả thứ gây vui vẻ, còn entertained mô tả người cảm thấy vui vẻ."
+ },
+ {
+  "w": "outdoor",
+  "ipa": "/ˈaʊtdɔː/",
+  "vi": "ngoài trời",
+  "col": "outdoor activities",
+  "ex": "The hotel offers outdoor seating for guests who enjoy eating in fresh air.",
+  "exv": "Khách sạn có chỗ ngồi ngoài trời cho khách thích ăn uống trong không khí trong lành.",
+  "use": "Dùng khi nói về hoạt động hay đồ vật ở ngoài trời (outdoor activities, outdoor furniture).",
+  "err": "Hay viết tách 'out door' thành hai từ; 'outdoor' là một tính từ viết liền, còn 'outdoors' mới là trạng từ chỉ ở ngoài trời."
+ },
+ {
+  "w": "spectacular",
+  "ipa": "/spekˈtækjələ/",
+  "vi": "ngoạn mục, ấn tượng",
+  "col": "spectacular view; spectacular performance",
+  "ex": "From the top of the hill, visitors can enjoy a spectacular view of the river and the old town.",
+  "exv": "Từ đỉnh đồi, du khách có thể ngắm cảnh sông và phố cổ vô cùng ngoạn mục.",
+  "use": "Tính từ, mô tả cảnh vật, màn trình diễn hoặc sự kiện rất đẹp và gây ấn tượng mạnh. Thường đi với view, performance, show, sunset.",
+  "err": "Người Việt hay nhầm spectacular với special; spectacular nhấn mạnh vẻ đẹp ấn tượng, gây choáng ngợp, còn special chỉ có nghĩa đặc biệt."
+ },
+ {
+  "w": "institute",
+  "ipa": "/ˈɪnstɪtjuːt/",
+  "vi": "học viện; viện nghiên cứu",
+  "col": "research institute; language institute",
+  "ex": "She plans to take an evening cooking class at the local culinary institute next term.",
+  "exv": "Cô ấy dự định tham gia lớp nấu ăn buổi tối tại học viện ẩm thực địa phương vào học kỳ tới.",
+  "use": "Danh từ, chỉ tổ chức giáo dục hoặc nghiên cứu, như học viện, viện nghiên cứu. Thường đi với research, language, culinary, of + lĩnh vực.",
+  "err": "Người Việt hay nhầm institute với institution; institute thường là tên một tổ chức cụ thể, còn institution là khái niệm chung về thể chế, tổ chức."
+ },
+ {
+  "w": "librarian",
+  "ipa": "/laɪˈbreəriən/",
+  "vi": "thủ thư",
+  "col": "ask the librarian",
+  "ex": "If you cannot find the book, please ask the librarian at the front desk.",
+  "exv": "Nếu bạn không tìm thấy cuốn sách, vui lòng hỏi thủ thư ở quầy lễ tân.",
+  "use": "Dùng khi nói về người làm việc trong thư viện (ask the librarian); 'librarian' là người, còn 'library' là nơi.",
+  "err": "Hay nhầm 'librarian' với 'library': 'librarian' là thủ thư (người), còn 'library' là thư viện (nơi)."
+ },
+ {
+  "w": "exceptional",
+  "ipa": "/ɪkˈsepʃənl/",
+  "vi": "xuất sắc, đặc biệt tốt",
+  "col": "exceptional work; exceptional service",
+  "ex": "The hotel manager thanked the staff for their exceptional service during the busy festival week.",
+  "exv": "Quản lý khách sạn đã cảm ơn nhân viên vì dịch vụ xuất sắc của họ trong tuần lễ hội bận rộn.",
+  "use": "Tính từ, mô tả người, công việc hoặc dịch vụ tốt hơn hẳn mức bình thường. Thường đi với work, service, talent, performance.",
+  "err": "Người Việt hay dùng exceptional để khen mọi thứ tốt; từ này mang nghĩa vượt trội hẳn, không phải chỉ tốt bình thường như good."
+ },
+ {
+  "w": "chat",
+  "ipa": "/tʃæt/",
+  "vi": "cuộc trò chuyện (thân mật, không trang trọng)",
+  "col": "video chat; have a chat",
+  "ex": "If you have any questions about the course, you can have a quick chat with the teacher after class.",
+  "exv": "Nếu bạn có thắc mắc về khóa học, bạn có thể trò chuyện nhanh với giáo viên sau giờ học.",
+  "use": "Danh từ, chỉ cuộc trò chuyện ngắn, thân mật, không trang trọng. Cụm have a chat nghĩa là trò chuyện; video chat là trò chuyện qua video.",
+  "err": "Người Việt hay dùng chat như động từ trong mọi ngữ cảnh; khi làm danh từ, chat cần mạo từ hoặc động từ đi kèm như have a chat, không đứng một mình."
+ },
+ {
+  "w": "forum",
+  "ipa": "/ˈfɔːrəm/",
+  "vi": "diễn đàn (trực tuyến hoặc thảo luận)",
+  "col": "online forum; discussion forum",
+  "ex": "Students can post their questions on the online forum and get answers from classmates and teachers.",
+  "exv": "Học viên có thể đăng câu hỏi lên diễn đàn trực tuyến và nhận câu trả lời từ bạn học và giáo viên.",
+  "use": "Danh từ, chỉ nơi thảo luận, thường là diễn đàn trực tuyến hoặc buổi thảo luận công khai. Thường đi với online, discussion, join, post on.",
+  "err": "Người Việt hay phát âm forum thành /ˈfoʊrʌm/; âm đúng trong tiếng Anh Anh là /ˈfɔːrəm/, với âm /ɔː/ dài."
+ },
+ {
+  "w": "journal",
+  "ipa": "/ˈdʒɜːnl/",
+  "vi": "tạp chí chuyên ngành; nhật ký",
+  "col": "academic journal; keep a journal",
+  "ex": "The research results were first published in a well-known academic journal last year.",
+  "exv": "Kết quả nghiên cứu lần đầu được công bố trên một tạp chí học thuật nổi tiếng vào năm ngoái.",
+  "use": "Danh từ, chỉ tạp chí chuyên ngành hoặc cuốn nhật ký cá nhân. Trong TOEIC, journal thường là tạp chí học thuật; keep a journal là viết nhật ký.",
+  "err": "Người Việt hay nhầm journal với magazine; journal thường là tạp chí chuyên ngành, học thuật, còn magazine là tạp chí phổ thông, giải trí."
+ },
+ {
+  "w": "later",
+  "ipa": "/ˈleɪtə/",
+  "vi": "sau này; muộn hơn (thời gian)",
+  "col": "at a later date; later this week",
+  "ex": "The final exam results will be announced at a later date, after all papers have been marked.",
+  "exv": "Kết quả kỳ thi cuối cùng sẽ được công bố vào một ngày sau đó, sau khi mọi bài thi đã được chấm.",
+  "use": "Tính từ (cũng dùng như trạng từ), chỉ thời điểm muộn hơn so với hiện tại hoặc so với một mốc khác. Cụm at a later date nghĩa là vào một ngày sau đó.",
+  "err": "Người Việt hay nhầm later với latter; later chỉ thời gian muộn hơn, còn latter chỉ thứ hai trong hai thứ vừa nhắc đến."
+ },
+ {
+  "w": "local",
+  "ipa": "/ˈləʊkl/",
+  "vi": "địa phương; ở gần đây",
+  "col": "local shop; local community",
+  "ex": "The hotel can recommend a local restaurant where you can try food made from fresh farm ingredients.",
+  "exv": "Khách sạn có thể giới thiệu một nhà hàng địa phương, nơi bạn có thể thử món ăn làm từ nguyên liệu tươi của nông trại.",
+  "use": "Tính từ, mô tả người, nơi hoặc sản phẩm thuộc về một khu vực gần đó. Thường đi với shop, restaurant, community, resident, news.",
+  "err": "Người Việt hay dùng local để chỉ mọi thứ trong nước; local nhấn mạnh tính địa phương, gần nơi đang nói, không phải cả nước (đó là national)."
+ },
+ {
+  "w": "previous",
+  "ipa": "/ˈpriːviəs/",
+  "vi": "trước đó; trước đây",
+  "col": "previous experience; previous job",
+  "ex": "Applicants for this post should describe their previous work experience in the application form.",
+  "exv": "Ứng viên cho vị trí này nên mô tả kinh nghiệm làm việc trước đây trong đơn ứng tuyển.",
+  "use": "Tính từ, chỉ thứ xảy ra hoặc tồn tại trước thời điểm đang nói. Thường đi với experience, job, year, month; đứng trước danh từ.",
+  "err": "Người Việt hay nhầm previous với precious; previous là trước đó, còn precious là quý giá."
+ },
+ {
+  "w": "public",
+  "ipa": "/ˈpʌblɪk/",
+  "vi": "công cộng; dành cho mọi người",
+  "col": "public transport; public speaking",
+  "ex": "The new library offers free public talks every month for anyone who wants to learn about local history.",
+  "exv": "Thư viện mới tổ chức các buổi nói chuyện công cộng miễn phí mỗi tháng cho bất cứ ai muốn tìm hiểu lịch sử địa phương.",
+  "use": "Tính từ, mô tả thứ thuộc về cộng đồng hoặc mở cho mọi người dùng. Thường đi với transport, library, speaking, service, park.",
+  "err": "Người Việt hay nhầm public với publish; public là tính từ chỉ công cộng, còn publish là động từ chỉ xuất bản."
+ },
+ {
+  "w": "surrounding",
+  "ipa": "/səˈraʊndɪŋ/",
+  "vi": "xung quanh; lân cận",
+  "col": "surrounding area; surrounding villages",
+  "ex": "The hotel is in a quiet valley, and guests can walk to the surrounding villages in less than an hour.",
+  "exv": "Khách sạn nằm trong một thung lũng yên tĩnh, và khách có thể đi bộ đến các làng xung quanh trong chưa đầy một giờ.",
+  "use": "Tính từ, mô tả nơi chốn hoặc vật ở xung quanh một địa điểm. Thường đi với area, villages, forests, streets; đứng trước danh từ.",
+  "err": "Người Việt hay dùng surrounding như danh từ; trong thẻ này surrounding là tính từ, đứng trước danh từ, không đứng một mình làm chủ ngữ."
+ },
+ {
+  "w": "at the moment",
+  "ipa": "/ət ðə ˈməʊmənt/",
+  "vi": "lúc này; hiện tại",
+  "col": "busy at the moment; not available at the moment",
+  "ex": "I am afraid our manager is busy at the moment, but she can call you back this afternoon.",
+  "exv": "Tôi e là quản lý của chúng tôi đang bận lúc này, nhưng cô ấy có thể gọi lại cho bạn vào chiều nay.",
+  "use": "Cụm trạng từ chỉ thời gian, nghĩa là ngay lúc này, hiện tại. Thường dùng trong câu xin lỗi, thông báo bận hoặc không có sẵn; hay đi với be busy, be unavailable.",
+  "err": "Người Việt hay dịch sát thành at this moment rồi dùng sai thì; cụm cố định trong TOEIC là at the moment, thường đi với thì hiện tại tiếp diễn."
+ },
+ {
+  "w": "down the street",
+  "ipa": "/daʊn ðə ˈstriːt/",
+  "vi": "xuống phố; cách đây một đoạn trên cùng con phố",
+  "col": "just down the street; a shop down the street",
+  "ex": "There is a small bakery just down the street from our office, so we often buy lunch there.",
+  "exv": "Có một tiệm bánh nhỏ ngay phía dưới phố, cách văn phòng chúng tôi một đoạn, nên chúng tôi thường mua bữa trưa ở đó.",
+  "use": "Cụm giới từ chỉ vị trí, nghĩa là cách một đoạn ngắn trên cùng con phố, theo hướng đi xuống. Thường đi với just, from, a shop / café + down the street.",
+  "err": "Người Việt hay dịch down the street là dưới đường; down ở đây chỉ hướng dọc theo phố, không phải vị trí thấp hơn mặt đường."
+ },
+ {
+  "w": "for the duration of",
+  "ipa": "/fə ðə djʊˈreɪʃn əv/",
+  "vi": "trong suốt thời gian (của...)",
+  "col": "for the duration of the course; for the duration of the trip",
+  "ex": "For the duration of the training course, all new staff will work with an experienced team leader.",
+  "exv": "Trong suốt thời gian của khóa đào tạo, mọi nhân viên mới sẽ làm việc cùng một trưởng nhóm giàu kinh nghiệm.",
+  "use": "Cụm giới từ trang trọng, nghĩa là trong toàn bộ khoảng thời gian của một sự kiện hoặc giai đoạn. Thường đi với course, trip, project, leave.",
+  "err": "Người Việt hay thay for the duration of bằng during mà không đổi cấu trúc; during + danh từ ngắn gọn hơn, còn for the duration of nhấn mạnh toàn bộ khoảng thời gian."
+ },
+ {
+  "w": "to date",
+  "ipa": "/tə ˈdeɪt/",
+  "vi": "cho đến nay; tính đến thời điểm này",
+  "col": "to date, we have received; the best to date",
+  "ex": "To date, the company has received more than two hundred applications for the new sales post.",
+  "exv": "Cho đến nay, công ty đã nhận được hơn hai trăm đơn ứng tuyển cho vị trí bán hàng mới.",
+  "use": "Cụm trạng từ, nghĩa là tính đến thời điểm hiện tại. Thường đứng đầu câu, đi với thì hiện tại hoàn thành; dùng trong báo cáo và thư công việc.",
+  "err": "Người Việt hay nhầm to date với up to date; to date nghĩa là cho đến nay, còn up to date nghĩa là cập nhật, theo kịp thời đại."
+ },
+ {
+  "w": "annual",
+  "ipa": "/ˈænjuəl/",
+  "vi": "hằng năm; diễn ra mỗi năm một lần",
+  "col": "annual meeting; annual report",
+  "ex": "The company's annual meeting will be held in June, and all staff are invited to attend.",
+  "exv": "Cuộc họp thường niên của công ty sẽ diễn ra vào tháng Sáu, và mọi nhân viên đều được mời tham dự.",
+  "use": "Tính từ, mô tả sự kiện hoặc hoạt động xảy ra mỗi năm một lần. Thường đi với meeting, report, fair, event, income.",
+  "err": "Người Việt hay nhầm annual với anniversary; annual là tính từ chỉ hằng năm, còn anniversary là danh từ chỉ ngày kỷ niệm."
+ },
+ {
+  "w": "feature",
+  "ipa": "/ˈfiːtʃə/",
+  "vi": "có (đặc điểm, nội dung); giới thiệu nổi bật",
+  "col": "feature an artist; feature in a magazine",
+  "ex": "The summer exhibition will feature paintings by young artists from five different countries.",
+  "exv": "Triển lãm mùa hè sẽ giới thiệu nổi bật các bức tranh của những nghệ sĩ trẻ đến từ năm quốc gia khác nhau.",
+  "use": "Động từ, nghĩa là có một nội dung, nhân vật hoặc đặc điểm nổi bật trong chương trình, triển lãm hoặc bài viết. Thường đi với tên tác phẩm, nghệ sĩ, chủ đề.",
+  "err": "Người Việt hay dùng feature như danh từ trong câu cần động từ; ở đây feature là động từ, sau nó là tân ngữ trực tiếp, không cần giới từ."
+ },
+ {
+  "w": "current",
+  "ipa": "/ˈkʌrənt/",
+  "vi": "hiện tại; đang diễn ra",
+  "col": "current job; current situation",
+  "ex": "Please tell us your current address and phone number so we can send you the new membership card.",
+  "exv": "Vui lòng cho chúng tôi biết địa chỉ và số điện thoại hiện tại của bạn để chúng tôi gửi thẻ thành viên mới.",
+  "use": "Tính từ, mô tả thứ đang tồn tại hoặc đang diễn ra ở thời điểm hiện tại. Thường đi với job, address, situation, price, workload; đứng trước danh từ.",
+  "err": "Người Việt hay nhầm current với currency; current là tính từ chỉ hiện tại, còn currency là danh từ chỉ tiền tệ."
+ },
+ {
+  "w": "transition",
+  "ipa": "/trænˈzɪʃən/",
+  "vi": "sự chuyển đổi, quá trình chuyển đổi",
+  "col": "smooth transition; transition to a new system",
+  "ex": "The transition to the new booking system will take about two weeks.",
+  "exv": "Quá trình chuyển đổi sang hệ thống đặt chỗ mới sẽ mất khoảng hai tuần.",
+  "use": "Danh từ. Dùng khi nói về sự thay đổi từ trạng thái này sang trạng thái khác, thường đi với giới từ to hoặc from. Sắc thái trung tính, dùng nhiều trong văn bản công việc.",
+  "err": "Người Việt hay nhầm với translation (sự dịch thuật) vì hai từ gần giống nhau; transition là chuyển đổi, không phải dịch."
+ },
+ {
+  "w": "trouble",
+  "ipa": "/ˈtrʌbəl/",
+  "vi": "rắc rối, khó khăn; sự cố",
+  "col": "have trouble with; cause trouble",
+  "ex": "If you have any trouble with the new printer, please call the IT desk.",
+  "exv": "Nếu bạn gặp bất kỳ rắc rối nào với máy in mới, hãy gọi cho bộ phận IT.",
+  "use": "Danh từ không đếm được. Dùng khi nói về vấn đề, khó khăn hoặc sự cố; thường đi với have trouble (doing something). Cũng dùng trong cụm get into trouble (gặp rắc rối).",
+  "err": "Hay thêm s thành troubles khi nói chung chung; trouble thường không đếm được nên không dùng a trouble hay troubles trong nghĩa rắc rối nói chung."
+ },
+ {
+  "w": "deserve",
+  "ipa": "/dɪˈzɜːv/",
+  "vi": "xứng đáng (được hưởng, được nhận)",
+  "col": "deserve a promotion; deserve better",
+  "ex": "After ten years of hard work, she deserves a promotion.",
+  "exv": "Sau mười năm làm việc chăm chỉ, cô ấy xứng đáng được thăng chức.",
+  "use": "Động từ. Dùng để nói ai đó xứng đáng nhận được điều gì (tốt hoặc xấu); sau deserve thường là danh từ hoặc to + động từ. Sắc thái mang tính đánh giá, khen hoặc chê.",
+  "err": "Hay nhầm deserve với serve (phục vụ) vì phát âm gần giống; deserve có âm /dɪˈzɜːv/ với âm z, còn serve là /sɜːv/."
+ },
+ {
+  "w": "misplace",
+  "ipa": "/ˌmɪsˈpleɪs/",
+  "vi": "để lạc mất",
+  "col": "misplace your keys",
+  "ex": "I misplaced my office keys this morning and had to ask security for help.",
+  "exv": "Sáng nay tôi để lạc mất chìa khóa văn phòng và phải nhờ bảo vệ giúp đỡ.",
+  "use": "Dùng khi nói để quên đồ ở đâu đó và tạm thời không tìm thấy (misplace your keys); khác với 'lose' là mất hẳn.",
+  "err": "Hay nhầm 'misplace' với 'lose': 'misplace' là để lạc chỗ và thường tìm lại được, còn 'lose' là mất hẳn, có thể không tìm lại được."
+ },
+ {
+  "w": "preserve",
+  "ipa": "/prɪˈzɜːv/",
+  "vi": "bảo quản, giữ gìn; bảo tồn",
+  "col": "preserve the flavour; preserve historic buildings",
+  "ex": "The museum works hard to preserve old photographs and letters.",
+  "exv": "Bảo tàng nỗ lực gìn giữ những bức ảnh và thư từ cũ.",
+  "use": "Động từ. Dùng khi nói về việc giữ cho thứ gì không bị hỏng, mất hoặc thay đổi, từ thực phẩm đến di sản, tài liệu. Sau preserve thường là danh từ chỉ vật được giữ gìn.",
+  "err": "Hay nhầm preserve với reserve (đặt trước, dành riêng); preserve là giữ gìn cho khỏi hỏng, reserve là đặt chỗ hoặc giữ lại cho ai đó."
+ },
+ {
+  "w": "recall",
+  "ipa": "/rɪˈkɔːl/",
+  "vi": "nhớ lại; triệu hồi (sản phẩm lỗi)",
+  "col": "recall a conversation; recall a product",
+  "ex": "As you may recall, we agreed to move the meeting to Friday.",
+  "exv": "Như bạn có thể còn nhớ, chúng ta đã thống nhất dời cuộc họp sang thứ Sáu.",
+  "use": "Động từ. Nghĩa chính trong TOEIC là nhớ lại điều đã xảy ra; nghĩa khác là thu hồi sản phẩm lỗi. Sau recall thường là danh từ hoặc mệnh đề that. Dạng danh từ cũng là recall (sự nhớ lại, lệnh thu hồi).",
+  "err": "Hay nhầm recall với remind (nhắc nhở); recall là tự mình nhớ lại, còn remind là ai đó nhắc cho mình nhớ. Đừng dùng recall someone to do something."
+ },
+ {
+  "w": "remove",
+  "ipa": "/rɪˈmuːv/",
+  "vi": "loại bỏ, dỡ bỏ, di chuyển đi",
+  "col": "remove a stain; remove from the list",
+  "ex": "Please remove your name from the list if you cannot attend the workshop.",
+  "exv": "Vui lòng gạch tên bạn khỏi danh sách nếu bạn không thể tham dự buổi tập huấn.",
+  "use": "Động từ. Dùng khi lấy thứ gì ra khỏi vị trí hoặc khỏi một nhóm, danh sách; thường đi với from. Nghĩa trang trọng hơn take away, dùng nhiều trong văn bản hướng dẫn và thông báo.",
+  "err": "Hay phát âm nhầm thành /rɪˈmʊv/; âm u trong remove là âm dài /uː/. Cũng đừng nhầm remove với move (di chuyển) — remove luôn có ý lấy đi, bỏ đi."
+ },
+ {
+  "w": "shorten",
+  "ipa": "/ˈʃɔːtən/",
+  "vi": "rút ngắn, làm ngắn lại",
+  "col": "shorten a meeting; shorten the deadline",
+  "ex": "We need to shorten the training course from five days to three.",
+  "exv": "Chúng ta cần rút ngắn khóa đào tạo từ năm ngày xuống còn ba ngày.",
+  "use": "Động từ. Dùng khi làm cho thời gian, độ dài hoặc văn bản ngắn lại; thường đi với danh từ chỉ thời gian, bài viết, chuyến đi. Trái nghĩa với lengthen (kéo dài).",
+  "err": "Hay viết nhầm thành shortten vì nghĩ từ gốc short + en; dạng đúng là shorten, chỉ một chữ t. Đừng nhầm với short (tính từ ngắn) — shorten là động từ."
+ },
+ {
+  "w": "keep up",
+  "ipa": "/kiːp ˈʌp/",
+  "vi": "theo kịp, duy trì (nhịp độ, tiến độ)",
+  "col": "keep up with the news; keep up the good work",
+  "ex": "It is hard to keep up with all the changes in tax rules.",
+  "exv": "Thật khó để theo kịp mọi thay đổi trong quy định thuế.",
+  "use": "Cụm động từ. Dùng khi nói về việc theo kịp tốc độ, tiến độ hoặc thông tin mới; thường đi với with. Cũng dùng để nói duy trì một việc tốt đang làm (keep up the good work).",
+  "err": "Hay quên giới từ with và nói keep up the changes; dạng đúng là keep up with something. Đừng nhầm với keep on (tiếp tục làm) — keep up nhấn mạnh theo kịp, không bị tụt lại."
+ },
+ {
+  "w": "afterward",
+  "ipa": "/ˈɑːftəwədz/",
+  "vi": "sau đó, về sau",
+  "col": "shortly afterward; afterward, we went home",
+  "ex": "We had lunch together, and afterward we visited the new factory.",
+  "exv": "Chúng tôi ăn trưa cùng nhau, và sau đó chúng tôi đến thăm nhà máy mới.",
+  "use": "Trạng từ. Dùng để nói một việc xảy ra sau một việc khác đã nhắc tới; thường đứng đầu câu hoặc cuối câu. Trong tiếng Anh-Anh, afterward và afterwards đều đúng, afterward phổ biến hơn trong bài thi TOEIC.",
+  "err": "Hay nhầm afterward với after (giới từ, cần danh từ theo sau); afterward là trạng từ đứng độc lập, không đi với danh từ. Đừng viết after ward tách ra."
+ },
+ {
+  "w": "eager",
+  "ipa": "/ˈiːɡə/",
+  "vi": "háo hức, mong muốn (làm gì)",
+  "col": "eager to learn; eager for a chance",
+  "ex": "Many young graduates are eager to work for international companies.",
+  "exv": "Nhiều sinh viên mới ra trường rất háo hức được làm việc cho các công ty quốc tế.",
+  "use": "Tính từ. Dùng để nói ai đó rất muốn làm điều gì hoặc rất mong điều gì xảy ra; thường đi với to + động từ hoặc for + danh từ. Sắc thái tích cực, mạnh hơn interested.",
+  "err": "Hay nhầm eager với anxious (lo lắng, bồn chồn); eager mang cảm xúc tích cực là háo hức, anxious là lo âu. Đừng dùng eager + doing, dạng đúng là eager to do."
+ },
+ {
+  "w": "eventually",
+  "ipa": "/ɪˈventʃuəli/",
+  "vi": "cuối cùng, rốt cuộc",
+  "col": "eventually agreed; eventually became",
+  "ex": "She applied for many jobs and eventually found one she really liked.",
+  "exv": "Cô ấy nộp đơn vào nhiều công việc và cuối cùng đã tìm được một công việc mình thực sự thích.",
+  "use": "Trạng từ. Dùng để nói điều gì xảy ra sau một thời gian chờ đợi hoặc sau nhiều cố gắng; thường đứng giữa câu hoặc đầu câu. Nhấn mạnh kết quả đến muộn nhưng cuối cùng cũng đến.",
+  "err": "Hay nhầm eventually với possibly (có thể) hoặc finally (cuối cùng trong trình tự); eventually nhấn mạnh thời gian trôi qua rồi mới xảy ra, không phải khả năng. Đừng dịch là 'có thể'."
+ },
+ {
+  "w": "hopefully",
+  "ipa": "/ˈhəʊpfəli/",
+  "vi": "hy vọng rằng, mong rằng",
+  "col": "hopefully, we can; hopefully it will rain",
+  "ex": "Hopefully, the new road will open before the holiday season.",
+  "exv": "Hy vọng rằng con đường mới sẽ mở trước mùa lễ.",
+  "use": "Trạng từ. Dùng ở đầu câu để bày tỏ mong muốn điều gì xảy ra; trong văn phong trang trọng, có thể dùng I hope thay thế. Nghĩa gốc là 'một cách đầy hy vọng', nhưng trong TOEIC thường gặp nghĩa 'hy vọng rằng'.",
+  "err": "Người Việt hay dịch hopefully là 'một cách hy vọng' rồi dùng sai vị trí; trong câu Hopefully, we can... nó đứng đầu câu và nghĩa là 'hy vọng rằng'. Đừng dùng hopefully thay cho hopefully với nghĩa chắc chắn."
+ },
+ {
+  "w": "willing",
+  "ipa": "/ˈwɪlɪŋ/",
+  "vi": "sẵn sàng, sẵn lòng (làm gì)",
+  "col": "willing to help; willing to relocate",
+  "ex": "Are you willing to travel abroad for work twice a month?",
+  "exv": "Bạn có sẵn sàng đi công tác nước ngoài hai lần một tháng không?",
+  "use": "Tính từ. Dùng để nói ai đó sẵn sàng làm điều gì, thường đi với to + động từ. Rất hay gặp trong quảng cáo tuyển dụng và thư xin việc. Cụm be willing to là cách nói lịch sự khi đề nghị hoặc hỏi ý.",
+  "err": "Hay nhầm willing với want (muốn); willing chỉ là sẵn sàng, chưa chắc đã muốn. Sau willing luôn là to + động từ, không dùng willing doing."
+ },
+ {
+  "w": "no longer",
+  "ipa": "/nəʊ ˈlɒŋɡə/",
+  "vi": "không còn nữa",
+  "col": "no longer available; no longer works here",
+  "ex": "The old ticket office is no longer open on Sundays.",
+  "exv": "Phòng bán vé cũ không còn mở cửa vào Chủ nhật nữa.",
+  "use": "Cụm trạng từ. Dùng để nói điều gì từng đúng nhưng bây giờ không còn đúng; thường đứng trước động từ chính hoặc sau be. Trái nghĩa với still (vẫn còn).",
+  "err": "Hay đặt sai vị trí, viết no longer ở cuối câu; dạng đúng là đặt trước động từ chính (no longer works) hoặc sau be (is no longer open). Đừng nhầm với not longer — không có dạng này."
+ },
+ {
+  "w": "on time",
+  "ipa": "/ɒn ˈtaɪm/",
+  "vi": "đúng giờ",
+  "col": "arrive on time; be on time for",
+  "ex": "Please arrive on time for the interview, at 9 o'clock sharp.",
+  "exv": "Vui lòng đến đúng giờ để phỏng vấn, đúng 9 giờ.",
+  "use": "Cụm giới từ. Dùng để nói việc gì xảy ra đúng thời gian đã hẹn, không sớm không muộn; thường đi với arrive, be, start. Trái nghĩa với late (muộn).",
+  "err": "Hay nhầm on time với in time (kịp lúc, trước khi quá muộn); on time là đúng giờ hẹn, in time là kịp thời trước một hạn chót. Đừng viết in time khi muốn nói đúng giờ."
+ },
+ {
+  "w": "tend",
+  "ipa": "/tend/",
+  "vi": "có xu hướng, thường (làm gì)",
+  "col": "tend to be; tend to do",
+  "ex": "Prices in this area tend to rise during the tourist season.",
+  "exv": "Giá cả ở khu vực này thường tăng vào mùa du lịch.",
+  "use": "Động từ. Dùng để nói điều gì thường xảy ra hoặc ai đó thường có thói quen nào; sau tend luôn là to + động từ. Cách nói nhẹ nhàng, tránh khẳng định tuyệt đối.",
+  "err": "Hay quên to và nói tend be; dạng đúng luôn là tend to + động từ. Đừng nhầm tend với intend (dự định) — tend là xu hướng tự nhiên, intend là ý định chủ động."
+ },
+ {
+  "w": "fit",
+  "ipa": "/fɪt/",
+  "vi": "sự phù hợp (vừa vặn, thích hợp)",
+  "col": "a good fit; the right fit for",
+  "ex": "The new office was a perfect fit for our growing team.",
+  "exv": "Văn phòng mới hoàn toàn phù hợp với đội ngũ đang phát triển của chúng tôi.",
+  "use": "Danh từ. Dùng để nói thứ gì đó phù hợp với người, công việc hoặc hoàn cảnh; thường đi với good, perfect, right. Nghĩa khác của fit là vừa vặn (quần áo) hoặc cơn (cơn ho, cơn giận).",
+  "err": "Người Việt hay chỉ nhớ fit là động từ (vừa, lắp đặt) mà quên nghĩa danh từ 'sự phù hợp'; trong TOEIC, a good fit thường nghĩa là phù hợp với công việc hoặc môi trường. Đừng nhầm với suitable — fit nhấn mạnh sự vừa khớp."
+ },
+ {
+  "w": "maximum",
+  "ipa": "/ˈmæksɪməm/",
+  "vi": "mức tối đa, giới hạn cao nhất",
+  "col": "a maximum of; reach the maximum",
+  "ex": "The hall has a maximum of two hundred seats for the conference.",
+  "exv": "Hội trường có tối đa hai trăm chỗ ngồi cho hội nghị.",
+  "use": "Danh từ (cũng là tính từ). Dùng khi nói về số lượng, mức độ cao nhất cho phép; thường đi với of + số lượng. Trong thông báo, quy định, maximum là từ rất hay gặp.",
+  "err": "Hay nhầm maximum với minimum (mức tối thiểu) vì hai từ đối nghĩa mà hình thức gần nhau; maximum bắt đầu bằng max- (cao nhất), minimum bắt đầu bằng min- (thấp nhất). Đừng viết maximun thiếu chữ m."
+ },
+ {
+  "w": "minimum",
+  "ipa": "/ˈmɪnɪməm/",
+  "vi": "mức tối thiểu, giới hạn thấp nhất",
+  "col": "a minimum of; minimum wage",
+  "ex": "You need a minimum of three years of experience to apply for this job.",
+  "exv": "Bạn cần tối thiểu ba năm kinh nghiệm để ứng tuyển công việc này.",
+  "use": "Danh từ (cũng là tính từ). Dùng khi nói về số lượng, mức độ thấp nhất yêu cầu hoặc cho phép; thường đi với of + số lượng. Hay gặp trong yêu cầu tuyển dụng, quy định và giá cả.",
+  "err": "Hay nhầm minimum với maximum (mức tối đa) vì hai từ đối nghĩa mà hình thức gần nhau; minimum bắt đầu bằng min- (thấp nhất). Đừng viết minimun thiếu chữ m."
+ },
+ {
+  "w": "option",
+  "ipa": "/ˈɒpʃən/",
+  "vi": "lựa chọn, phương án",
+  "col": "have the option of; the best option",
+  "ex": "Employees have the option of working from home two days a week.",
+  "exv": "Nhân viên có lựa chọn làm việc tại nhà hai ngày một tuần.",
+  "use": "Danh từ. Dùng khi nói về một trong các khả năng có thể chọn; thường đi với have the option of + danh từ hoặc động từ -ing, hoặc the option to + động từ. Trang trọng hơn choice trong văn bản công việc.",
+  "err": "Hay nhầm option với opinion (ý kiến) vì phát âm gần giống; option là lựa chọn, opinion là quan điểm. Sau the option of dùng danh từ hoặc V-ing, không dùng to + động từ."
+ },
+ {
+  "w": "possibility",
+  "ipa": "/ˌpɒsəˈbɪləti/",
+  "vi": "khả năng (có thể xảy ra), triển vọng",
+  "col": "the possibility of; a real possibility",
+  "ex": "We are looking into the possibility of opening a new branch next year.",
+  "exv": "Chúng tôi đang xem xét khả năng mở một chi nhánh mới vào năm tới.",
+  "use": "Danh từ. Dùng khi nói về điều có thể xảy ra hoặc có thể làm; thường đi với of + danh từ hoặc V-ing. Dạng tính từ là possible, trạng từ là possibly.",
+  "err": "Hay viết nhầm thành possiblity (thiếu chữ i); dạng đúng là possibility, từ possible + -ity. Đừng nhầm với probability (xác suất) — possibility chỉ nói có thể xảy ra, không nói mức độ chắc chắn."
+ },
+ {
+  "w": "premise",
+  "ipa": "/ˈpremɪs/",
+  "vi": "tiền đề, giả thuyết (cần đối chiếu giáo trình)",
+  "col": "the basic premise; the premise of the plan",
+  "ex": "The basic premise of the new plan is that staff work best with flexible hours.",
+  "exv": "Tiền đề cơ bản của kế hoạch mới là nhân viên làm việc tốt nhất với giờ giấc linh hoạt.",
+  "use": "Danh từ. Nghĩa tiền đề là ý tưởng hoặc giả thuyết làm nền tảng cho một lập luận, kế hoạch. Trong TOEIC, từ này thường gặp ở dạng số nhiều premises với nghĩa cơ sở, khuôn viên (nơi làm việc, kinh doanh) — ví dụ business premises.",
+  "err": "Hay nhầm hai nghĩa: premise số ít là tiền đề, còn premises (số nhiều) trong TOEIC thường nghĩa là cơ sở, khuôn viên. Đừng dịch premises là 'tiền đề' khi ngữ cảnh là địa điểm, nhà xưởng."
+ },
+ {
+  "w": "able",
+  "ipa": "/ˈeɪbəl/",
+  "vi": "có thể, có khả năng (làm gì)",
+  "col": "be able to; able to help",
+  "ex": "Would you be able to send me the report by Thursday?",
+  "exv": "Bạn có thể gửi cho tôi bản báo cáo trước thứ Năm không?",
+  "use": "Tính từ. Dùng trong cụm be able to + động từ để nói ai đó có khả năng làm gì; cách nói lịch sự, trang trọng hơn can, hay gặp trong email và yêu cầu công việc.",
+  "err": "Hay quên to và nói be able do something; dạng đúng luôn là be able to + động từ. Đừng nhầm able với capable — capable đi với of + V-ing (capable of doing), able đi với to."
+ },
+ {
+  "w": "confusing",
+  "ipa": "/kənˈfjuːzɪŋ/",
+  "vi": "gây khó hiểu, gây bối rối",
+  "col": "a confusing process; confusing instructions",
+  "ex": "The new parking rules are confusing, so many drivers park in the wrong place.",
+  "exv": "Quy định đỗ xe mới gây khó hiểu nên nhiều tài xế đỗ nhầm chỗ.",
+  "use": "Tính từ. Dùng để mô tả thứ gì khiến người ta khó hiểu hoặc bối rối; đi trước danh từ hoặc sau be. Dạng gốc là động từ confuse (làm bối rối), dạng -ed là confused (cảm thấy bối rối).",
+  "err": "Hay nhầm confusing với confused: confusing mô tả vật gây khó hiểu (the instructions are confusing), confused mô tả người cảm thấy bối rối (I am confused). Đừng dùng I am confusing khi muốn nói mình bối rối."
+ },
+ {
+  "w": "minor",
+  "ipa": "/ˈmaɪnə/",
+  "vi": "nhỏ, không quan trọng",
+  "col": "a minor problem; minor changes",
+  "ex": "Only minor changes were made to the schedule, so most meetings stayed the same.",
+  "exv": "Chỉ có những thay đổi nhỏ trong lịch trình nên hầu hết các cuộc họp vẫn giữ nguyên.",
+  "use": "Tính từ. Dùng để nói vấn đề, thay đổi hoặc lỗi nhỏ, không nghiêm trọng; thường đi trước danh từ. Trái nghĩa với major (lớn, quan trọng).",
+  "err": "Hay phát âm nhầm minor thành /ˈmɪn.ər/; âm đầu là /maɪ/ như từ my. Đừng nhầm minor với miner (thợ mỏ) — hai từ đồng âm khác nghĩa, khác chính tả."
+ },
+ {
+  "w": "numerous",
+  "ipa": "/ˈnjuːmərəs/",
+  "vi": "nhiều, vô số",
+  "col": "numerous times; numerous benefits",
+  "ex": "The hotel has received numerous complaints about the noise from the street.",
+  "exv": "Khách sạn đã nhận được rất nhiều lời phàn nàn về tiếng ồn từ đường phố.",
+  "use": "Tính từ. Dùng để nói số lượng lớn, thường đi trước danh từ số nhiều; trang trọng hơn many, hay gặp trong văn bản và báo cáo.",
+  "err": "Hay viết nhầm thành numberous vì nghĩ từ gốc là number; dạng đúng là numerous, từ gốc Latin numerus. Đừng dùng numerous với danh từ không đếm được — dùng với danh từ số nhiều."
+ },
+ {
+  "w": "related",
+  "ipa": "/rɪˈleɪtɪd/",
+  "vi": "có liên quan, liên quan đến",
+  "col": "related to; related news",
+  "ex": "All documents related to the project are stored in the shared folder.",
+  "exv": "Mọi tài liệu liên quan đến dự án đều được lưu trong thư mục dùng chung.",
+  "use": "Tính từ. Dùng để nói thứ gì có mối liên hệ với thứ khác; thường đi với to. Cũng dùng để nói hai người có họ hàng với nhau (related by blood). Dạng gốc là động từ relate.",
+  "err": "Hay quên giới từ to và nói related with; dạng đúng là related to. Đừng nhầm related với relative (họ hàng, danh từ; hoặc tính từ 'tương đối') — related là tính từ chỉ sự liên quan."
+ },
+ {
+  "w": "remaining",
+  "ipa": "/rɪˈmeɪnɪŋ/",
+  "vi": "còn lại, còn sót lại",
+  "col": "the remaining seats; remaining time",
+  "ex": "The remaining seats for the concert will go on sale tomorrow morning.",
+  "exv": "Những ghế còn lại cho buổi hòa nhạc sẽ được bán vào sáng mai.",
+  "use": "Tính từ. Dùng để nói phần còn lại sau khi đã lấy đi hoặc dùng một phần; thường đi trước danh từ. Dạng gốc là động từ remain (còn lại, vẫn còn).",
+  "err": "Hay nhầm remaining với reminding (nhắc nhở) vì hình thức gần giống; remaining là còn lại, reminding là đang nhắc nhở. Đừng dùng remainings — remaining không có dạng số nhiều."
+ },
+ {
+  "w": "top",
+  "ipa": "/tɒp/",
+  "vi": "hàng đầu, tốt nhất, cao nhất",
+  "col": "top five; top priority",
+  "ex": "She is one of the top salespeople in the whole region.",
+  "exv": "Cô ấy là một trong những nhân viên bán hàng hàng đầu trong toàn khu vực.",
+  "use": "Tính từ. Dùng để nói người, vật đứng đầu về chất lượng, doanh số hoặc mức độ quan trọng; thường đi với danh từ số nhiều hoặc số thứ tự (top five, top three). Cũng là danh từ (đỉnh, phần trên) và động từ (đứng đầu).",
+  "err": "Người Việt hay chỉ nhớ top là danh từ (phần trên, đỉnh) mà quên nghĩa tính từ 'hàng đầu'; trong TOEIC, top five hay top priority đều dùng nghĩa tính từ. Đừng dịch top salesperson là 'nhân viên bán hàng trên đỉnh'."
+ },
+ {
+  "w": "visible",
+  "ipa": "/ˈvɪzəbəl/",
+  "vi": "có thể nhìn thấy, rõ ràng",
+  "col": "clearly visible; visible from the road",
+  "ex": "Please make sure your parking permit is visible through the windshield.",
+  "exv": "Vui lòng đảm bảo giấy phép đỗ xe của bạn có thể nhìn thấy qua kính chắn gió.",
+  "use": "Tính từ. Dùng để nói thứ gì có thể nhìn thấy được hoặc dễ nhận thấy; thường đi với be hoặc clearly, easily. Trái nghĩa với invisible (không nhìn thấy được).",
+  "err": "Hay nhầm visible với visual (thuộc về thị giác, hình ảnh); visible là có thể nhìn thấy, visual là liên quan đến thị giác. Đừng viết visable — dạng đúng là visible với i."
+ },
+ {
+  "w": "substantial",
+  "ipa": "/səbˈstænʃəl/",
+  "vi": "đáng kể, lớn, nhiều",
+  "col": "a substantial discount; substantial savings",
+  "ex": "The shop is offering a substantial discount on all winter coats this week.",
+  "exv": "Cửa hàng đang giảm giá đáng kể cho tất cả áo khoác mùa đông trong tuần này.",
+  "use": "Tính từ. Dùng để nói số lượng, mức độ lớn và đáng kể; thường đi trước danh từ như discount, increase, amount. Trang trọng hơn big hoặc large, hay gặp trong quảng cáo và báo cáo.",
+  "err": "Hay phát âm nhầm thành /sʌbˈstæn.tʃəl/; âm đầu là /səb/ nhẹ, trọng âm rơi vào âm thứ hai /stæn/. Đừng nhầm substantial với substance (chất, vật chất) — substantial là tính từ chỉ mức độ lớn."
+ },
+ {
+  "w": "affect",
+  "ipa": "/əˈfekt/",
+  "vi": "ảnh hưởng đến",
+  "col": "affect sales; adversely affect",
+  "ex": "The new tax rules will affect small businesses across the country.",
+  "exv": "Các quy định thuế mới sẽ ảnh hưởng đến các doanh nghiệp nhỏ trên khắp cả nước.",
+  "use": "Động từ; dùng khi một điều gì đó tác động, làm thay đổi người hoặc vật khác; sau affect là tân ngữ trực tiếp, không dùng giới từ.",
+  "err": "Nhầm với effect (danh từ, nghĩa là \"tác động\"); affect không đi với giới từ \"on\" — nói \"affect sales\", không nói \"affect on sales\"."
+ },
+ {
+  "w": "anticipate",
+  "ipa": "/ænˈtɪsɪpeɪt/",
+  "vi": "dự đoán trước, lường trước",
+  "col": "anticipate problems; anticipate a delay",
+  "ex": "We anticipate a large number of guests during the holiday weekend.",
+  "exv": "Chúng tôi dự đoán sẽ có lượng khách lớn trong kỳ nghỉ cuối tuần.",
+  "use": "Động từ; dùng khi dự đoán điều gì sẽ xảy ra và chuẩn bị trước cho nó; sau anticipate là danh từ hoặc V-ing.",
+  "err": "Nhầm với expect: expect nhấn mạnh mong chờ điều chắc sẽ xảy ra, còn anticipate nhấn mạnh việc chuẩn bị trước cho điều mình dự đoán; âm \"ci\" phát âm là /s/, không phải /k/."
+ },
+ {
+  "w": "assure",
+  "ipa": "/əˈʃʊə/",
+  "vi": "đảm bảo, cam đoan",
+  "col": "assure customers; assure someone that...",
+  "ex": "The manager can assure you that the repairs will be finished by Friday.",
+  "exv": "Quản lý có thể cam đoan với bạn rằng việc sửa chữa sẽ xong trước thứ Sáu.",
+  "use": "Động từ; dùng khi cam đoan, trấn an ai đó rằng điều gì là đúng hoặc sẽ xảy ra; cấu trúc assure + người + that...",
+  "err": "Nhầm với ensure: ensure là làm cho điều gì chắc chắn xảy ra, còn assure là cam đoan với người nghe; không nói \"assure to someone\"."
+ },
+ {
+  "w": "contain",
+  "ipa": "/kənˈteɪn/",
+  "vi": "chứa đựng",
+  "col": "contain information; contain chemicals",
+  "ex": "Each box must contain a user manual and a warranty card.",
+  "exv": "Mỗi hộp phải chứa một sách hướng dẫn sử dụng và một thẻ bảo hành.",
+  "use": "Động từ; dùng khi nói vật gì chứa cái gì bên trong; sau contain là tân ngữ trực tiếp, không dùng giới từ \"in\".",
+  "err": "Nhầm với include: include là bao gồm như một phần, còn contain là chứa đựng bên trong; không nói \"contain in\"."
+ },
+ {
+  "w": "focus",
+  "ipa": "/ˈfəʊkəs/",
+  "vi": "tập trung vào",
+  "col": "focus on quality; focus attention on",
+  "ex": "This year the company will focus on improving customer service.",
+  "exv": "Năm nay công ty sẽ tập trung vào việc cải thiện dịch vụ khách hàng.",
+  "use": "Động từ; dùng khi dồn sự chú ý và nỗ lực vào một việc; cấu trúc focus on + danh từ hoặc V-ing.",
+  "err": "Quên giới từ \"on\" sau focus — nói \"focus on the problem\", không nói \"focus the problem\"; focus cũng là danh từ (trọng tâm), nhưng trong TOEIC hay gặp dạng động từ này."
+ },
+ {
+  "w": "permit",
+  "ipa": "/pəˈmɪt/",
+  "vi": "cho phép",
+  "col": "permit employees to; permit smoking",
+  "ex": "The new rules permit employees to work from home twice a week.",
+  "exv": "Quy định mới cho phép nhân viên làm việc tại nhà hai lần một tuần.",
+  "use": "Động từ trang trọng, dùng trong văn bản và quy định; cấu trúc permit + người/vật + to V hoặc permit + V-ing; dạng danh từ \"permit\" nghĩa là giấy phép.",
+  "err": "Nhầm trọng âm: động từ permit nhấn âm 2 /pəˈmɪt/, còn danh từ \"permit\" (giấy phép) nhấn âm 1 /ˈpɜːmɪt/; permit trang trọng hơn allow, hay dùng trong văn bản chính thức."
+ },
+ {
+  "w": "possess",
+  "ipa": "/pəˈzes/",
+  "vi": "có, sở hữu",
+  "col": "possess experience; possess a licence",
+  "ex": "Candidates must possess at least two years of experience in sales.",
+  "exv": "Ứng viên phải có ít nhất hai năm kinh nghiệm bán hàng.",
+  "use": "Động từ trang trọng, dùng trong tin tuyển dụng và văn bản; sau possess là danh từ chỉ kỹ năng, bằng cấp hoặc tài sản.",
+  "err": "Nhầm với have: possess trang trọng hơn, dùng trong văn bản chính thức; âm \"ss\" phát âm là /z/, không phải /s/."
+ },
+ {
+  "w": "vary",
+  "ipa": "/ˈveəri/",
+  "vi": "khác nhau, thay đổi",
+  "col": "vary by season; vary from... to...",
+  "ex": "Ticket prices vary depending on the time of day.",
+  "exv": "Giá vé khác nhau tùy theo thời gian trong ngày.",
+  "use": "Động từ; dùng khi nói giá cả, thời gian hay điều kiện không giống nhau mà thay đổi theo hoàn cảnh; cấu trúc vary by... hoặc vary from... to...",
+  "err": "Nhầm với various (tính từ, nghĩa là \"nhiều loại khác nhau\") — vary là động từ; không nói \"prices are vary\"."
+ },
+ {
+  "w": "commonly",
+  "ipa": "/ˈkɒmənli/",
+  "vi": "thường, phổ biến",
+  "col": "commonly used; commonly known as",
+  "ex": "This form is commonly used by companies when hiring new staff.",
+  "exv": "Mẫu đơn này thường được các công ty dùng khi tuyển nhân viên mới.",
+  "use": "Trạng từ; dùng để nói điều gì xảy ra phổ biến, thường xuyên; đứng trước tính từ, động từ phân từ hoặc cuối câu.",
+  "err": "Nhầm với usually: commonly nhấn mạnh tính phổ biến, không chỉ tần suất; đừng viết thừa thành \"commonlyly\"."
+ },
+ {
+  "w": "directly",
+  "ipa": "/daɪˈrektli/",
+  "vi": "trực tiếp; ngay lập tức",
+  "col": "directly from the supplier; directly affected",
+  "ex": "Please contact the supplier directly if the delivery is late.",
+  "exv": "Vui lòng liên hệ trực tiếp với nhà cung cấp nếu hàng giao muộn.",
+  "use": "Trạng từ; nghĩa 1: không qua trung gian; nghĩa 2: ngay, không chậm trễ; vị trí thường sau động từ hoặc trước tính từ.",
+  "err": "Nhầm với direct (tính từ): sau động từ cần trạng từ directly, ví dụ \"speak directly\", không nói \"speak direct\"."
+ },
+ {
+  "w": "largely",
+  "ipa": "/ˈlɑːdʒli/",
+  "vi": "phần lớn, chủ yếu",
+  "col": "largely due to; largely responsible for",
+  "ex": "The success of the event was largely due to the volunteers' hard work.",
+  "exv": "Sự thành công của sự kiện phần lớn là nhờ sự chăm chỉ của các tình nguyện viên.",
+  "use": "Trạng từ; dùng để nói phần lớn, chủ yếu là do một nguyên nhân; thường đi với \"due to\" hoặc đứng trước tính từ.",
+  "err": "Nhầm với mostly: largely trang trọng hơn, hay dùng trong văn bản; chữ \"g\" phát âm là /dʒ/, không phải /g/."
+ },
+ {
+  "w": "properly",
+  "ipa": "/ˈprɒpəli/",
+  "vi": "đúng cách, đàng hoàng",
+  "col": "properly trained; not working properly",
+  "ex": "All new staff must be properly trained before they start work.",
+  "exv": "Mọi nhân viên mới đều phải được đào tạo đúng cách trước khi bắt đầu làm việc.",
+  "use": "Trạng từ; dùng khi nói việc gì được làm đúng quy trình, đúng cách; đứng sau động từ hoặc trước động từ phân từ.",
+  "err": "Nhầm với proper (tính từ): sau động từ cần trạng từ properly, ví dụ \"dress properly\", không nói \"dress proper\"."
+ },
+ {
+  "w": "respectively",
+  "ipa": "/rɪˈspektɪvli/",
+  "vi": "tương ứng, lần lượt",
+  "col": "10 and 20 percent, respectively; two and three years, respectively",
+  "ex": "The morning and afternoon sessions start at 9 a.m. and 2 p.m., respectively.",
+  "exv": "Buổi sáng và buổi chiều bắt đầu lần lượt lúc 9 giờ sáng và 2 giờ chiều.",
+  "use": "Trạng từ; dùng cuối câu hoặc cuối mệnh đề khi liệt kê hai (hoặc nhiều) thứ tương ứng theo thứ tự đã nêu; rất hay gặp trong bài đọc TOEIC.",
+  "err": "Nhầm với separately (riêng biệt): respectively chỉ sự tương ứng theo thứ tự, không phải \"riêng rẽ\"; thường đặt ở cuối câu, có dấu phẩy trước nó."
+ },
+ {
+  "w": "slightly",
+  "ipa": "/ˈslaɪtli/",
+  "vi": "hơi, một chút",
+  "col": "slightly higher; slightly different",
+  "ex": "The price of the new model is slightly higher than last year's.",
+  "exv": "Giá của mẫu mới cao hơn một chút so với năm ngoái.",
+  "use": "Trạng từ; dùng trước tính từ so sánh hoặc động từ để giảm nhẹ mức độ; hay gặp khi so sánh giá cả, số liệu trong TOEIC.",
+  "err": "Nhầm với slight (tính từ): trước tính từ cần trạng từ slightly, ví dụ \"slightly bigger\", không nói \"slight bigger\"."
+ },
+ {
+  "w": "alongside",
+  "ipa": "/əˌlɒŋˈsaɪd/",
+  "vi": "bên cạnh; cùng với",
+  "col": "work alongside colleagues; alongside the river",
+  "ex": "The new trainee will work alongside experienced staff for the first month.",
+  "exv": "Thực tập sinh mới sẽ làm việc cùng với các nhân viên giàu kinh nghiệm trong tháng đầu tiên.",
+  "use": "Giới từ; nghĩa 1: ở bên cạnh (vị trí); nghĩa 2: cùng với ai đó trong công việc; sau alongside là danh từ.",
+  "err": "Nhầm với beside: alongside nhấn mạnh làm việc hoặc hành động cùng nhau, không chỉ vị trí; đừng viết tách thành \"along side\"."
+ },
+ {
+  "w": "none",
+  "ipa": "/nʌn/",
+  "vi": "không ai, không cái nào",
+  "col": "none of the applicants; none of us",
+  "ex": "None of the applicants had experience with the new software.",
+  "exv": "Không ứng viên nào có kinh nghiệm với phần mềm mới.",
+  "use": "Đại từ; dùng trong cụm none of + danh từ số nhiều để nói không một ai hay cái nào trong nhóm; động từ sau none có thể chia số ít hoặc số nhiều.",
+  "err": "Nhầm với no one: no one chỉ người, còn none dùng được cả cho người và vật; đừng nói \"not any of them\" trong văn phong trang trọng khi có thể dùng \"none of them\"."
+ },
+ {
+  "w": "unless",
+  "ipa": "/ənˈles/",
+  "vi": "trừ khi, nếu không",
+  "col": "unless otherwise stated; unless you...",
+  "ex": "The meeting will start on time unless the director asks us to wait.",
+  "exv": "Cuộc họp sẽ bắt đầu đúng giờ trừ khi giám đốc yêu cầu chúng ta chờ.",
+  "use": "Liên từ điều kiện; dùng để nói điều gì sẽ xảy ra nếu điều kiện kia không xảy ra; sau unless là mệnh đề khẳng định (không dùng \"not\").",
+  "err": "Dùng thêm \"not\" sau unless — nói \"unless you pay\", không nói \"unless you don't pay\"; unless mang nghĩa điều kiện phủ định mạnh hơn \"if not\"."
+ },
+ {
+  "w": "a couple of",
+  "ipa": "/ə ˈkʌpl əv/",
+  "vi": "một vài, hai ba",
+  "col": "a couple of days; a couple of questions",
+  "ex": "We need a couple of days to check the figures before we send the report.",
+  "exv": "Chúng tôi cần vài ngày để kiểm tra số liệu trước khi gửi báo cáo.",
+  "use": "Cụm từ chỉ số lượng nhỏ, không xác định (thường là 2–3); sau cụm là danh từ số nhiều đếm được.",
+  "err": "Nhầm nghĩa là đúng \"hai\": a couple of thường chỉ \"vài\", không nhất thiết đúng hai; sau cụm là danh từ số nhiều, không nói \"a couple of day\"."
+ },
+ {
+  "w": "after all",
+  "ipa": "/ˈɑːftə ɔːl/",
+  "vi": "rốt cuộc, dù sao đi nữa",
+  "col": "after all this time; it was worth it after all",
+  "ex": "The flight was delayed, but we arrived in time for the conference after all.",
+  "exv": "Chuyến bay bị hoãn, nhưng rốt cuộc chúng tôi vẫn đến kịp hội nghị.",
+  "use": "Cụm trạng từ; nghĩa 1: rốt cuộc, cuối cùng (kết quả khác với dự đoán); nghĩa 2: dù sao thì (đưa ra lý do); thường đứng cuối câu.",
+  "err": "Nhầm với at last: after all nhấn mạnh kết quả bất ngờ, trái với dự đoán, còn at last chỉ sự chờ đợi lâu; đừng dịch cụm theo từng từ thành \"sau tất cả\"."
+ },
+ {
+  "w": "apart from",
+  "ipa": "/əˈpɑːt frɒm/",
+  "vi": "ngoại trừ; ngoài ra",
+  "col": "apart from the cost; apart from that",
+  "ex": "Apart from the manager, everyone in the office is on holiday this week.",
+  "exv": "Ngoại trừ quản lý, mọi người trong văn phòng đều nghỉ lễ tuần này.",
+  "use": "Cụm giới từ; nghĩa 1: ngoại trừ (loại ra); nghĩa 2: ngoài ra, thêm vào đó; sau apart from là danh từ hoặc V-ing.",
+  "err": "Nhầm với except for: hai cụm gần nghĩa, nhưng apart from còn có nghĩa \"ngoài ra, thêm vào\", còn except for chỉ có nghĩa loại trừ; đừng viết tách thành \"a part from\"."
+ },
+ {
+  "w": "as long as",
+  "ipa": "/əz ˈlɒŋ əz/",
+  "vi": "miễn là; chỉ cần",
+  "col": "as long as you...; as long as possible",
+  "ex": "You can use the meeting room as long as you book it in advance.",
+  "exv": "Bạn có thể dùng phòng họp miễn là đặt trước.",
+  "use": "Cụm liên từ điều kiện; dùng để đặt điều kiện duy nhất cần thỏa mãn; sau cụm là mệnh đề.",
+  "err": "Nhầm với so long as: hai cụm đồng nghĩa, nhưng as long as phổ biến hơn trong TOEIC; đừng dịch theo từng từ thành \"dài như\"."
+ },
+ {
+  "w": "at least",
+  "ipa": "/ət ˈliːst/",
+  "vi": "ít nhất",
+  "col": "at least two weeks; at least once a week",
+  "ex": "Please give us at least two weeks' notice before you cancel the contract.",
+  "exv": "Vui lòng báo trước cho chúng tôi ít nhất hai tuần trước khi hủy hợp đồng.",
+  "use": "Cụm từ chỉ số lượng hoặc thời gian tối thiểu; đứng trước số lượng hoặc cuối mệnh đề; hay gặp trong thông báo và hợp đồng TOEIC.",
+  "err": "Nhầm với at last (cuối cùng): at least là \"ít nhất\", không phải \"cuối cùng\"; đừng viết dính thành \"atleast\"."
+ },
+ {
+  "w": "except for",
+  "ipa": "/ɪkˈsept fɔː/",
+  "vi": "ngoại trừ",
+  "col": "except for Monday; everyone except for",
+  "ex": "The shop is open every day except for public holidays.",
+  "exv": "Cửa hàng mở cửa mọi ngày trừ các ngày lễ.",
+  "use": "Cụm giới từ; dùng để loại trừ một người hoặc vật khỏi điều vừa nói; sau except for là danh từ.",
+  "err": "Nhầm với except đứng một mình: except for dùng trước danh từ, còn except dùng trước mệnh đề hoặc trong cấu trúc khác; đừng dùng \"except of\"."
+ },
+ {
+  "w": "in detail",
+  "ipa": "/ɪn ˈdiːteɪl/",
+  "vi": "chi tiết, tỉ mỉ",
+  "col": "explain in detail; discuss in detail",
+  "ex": "The report describes the new safety rules in detail.",
+  "exv": "Báo cáo mô tả chi tiết các quy định an toàn mới.",
+  "use": "Cụm trạng từ; dùng khi nói việc gì được trình bày đầy đủ, tỉ mỉ từng phần; thường đi với describe, explain, discuss.",
+  "err": "Nhầm thành \"in details\": cụm đúng là \"in detail\" (detail không có \"s\"), không nói \"in details\"."
+ },
+ {
+  "w": "in particular",
+  "ipa": "/ɪn pəˈtɪkjələ/",
+  "vi": "đặc biệt là, nhất là",
+  "col": "in particular, ...; nothing in particular",
+  "ex": "The new software is useful for small companies, in particular those with few staff.",
+  "exv": "Phần mềm mới hữu ích cho các công ty nhỏ, đặc biệt là những công ty ít nhân viên.",
+  "use": "Cụm trạng từ; dùng để nhấn mạnh một trường hợp cụ thể trong một nhóm; thường đứng đầu hoặc cuối mệnh đề, có dấu phẩy tách ra.",
+  "err": "Nhầm với especially: in particular nhấn mạnh một trường hợp cụ thể đã nêu, còn especially nhấn mạnh mức độ; phát âm \"particular\" là /pəˈtɪkjələ/, đừng đọc theo từng chữ cái."
+ },
+ {
+  "w": "in spite of",
+  "ipa": "/ɪn ˈspaɪt əv/",
+  "vi": "mặc dù, bất chấp",
+  "col": "in spite of the rain; in spite of difficulties",
+  "ex": "In spite of the heavy rain, the outdoor event went ahead as planned.",
+  "exv": "Mặc dù mưa to, sự kiện ngoài trời vẫn diễn ra như kế hoạch.",
+  "use": "Cụm giới từ; dùng để nói điều gì xảy ra trái với điều kiện bất lợi; sau in spite of là danh từ hoặc V-ing, không phải mệnh đề.",
+  "err": "Dùng mệnh đề sau in spite of — nói \"in spite of the rain\", không nói \"in spite of it rained\"; muốn dùng mệnh đề thì dùng \"although\" hoặc \"even though\"."
+ },
+ {
+  "w": "quite a few",
+  "ipa": "/kwaɪt ə ˈfjuː/",
+  "vi": "khá nhiều",
+  "col": "quite a few people; quite a few times",
+  "ex": "Quite a few customers asked about the new discount this morning.",
+  "exv": "Khá nhiều khách hàng đã hỏi về chương trình giảm giá mới sáng nay.",
+  "use": "Cụm từ chỉ số lượng khá nhiều (nhiều hơn \"a few\"); sau cụm là danh từ số nhiều đếm được; động từ chia số nhiều.",
+  "err": "Nhầm với \"quite a little\": quite a few chỉ số lượng nhiều, còn \"a few\" chỉ ít; \"quite a few\" nghĩa là nhiều, không phải ít như nhiều người Việt tưởng."
+ },
+ {
+  "w": "side by side",
+  "ipa": "/ˌsaɪd baɪ ˈsaɪd/",
+  "vi": "kề nhau, song song",
+  "col": "stand side by side; work side by side",
+  "ex": "The two desks are placed side by side near the window.",
+  "exv": "Hai chiếc bàn được đặt kề nhau gần cửa sổ.",
+  "use": "Cụm trạng từ; dùng khi hai người hoặc vật ở cạnh nhau, cùng hướng hoặc cùng làm việc; thường đứng sau động từ.",
+  "err": "Viết sai dạng cụm: đúng là ba từ riêng \"side by side\", không viết liền thành một từ; đừng dùng \"beside\" thay thế khi muốn nhấn mạnh hai thứ song song cùng nhau."
+ },
+ {
+  "w": "improvement",
+  "ipa": "/ɪmˈpruːvmənt/",
+  "vi": "sự cải thiện",
+  "col": "room for improvement; a big improvement",
+  "ex": "The new training programme has led to a clear improvement in sales figures.",
+  "exv": "Chương trình đào tạo mới đã mang lại sự cải thiện rõ rệt trong số liệu bán hàng.",
+  "use": "Danh từ; dùng khi nói điều gì trở nên tốt hơn; cấu trúc \"room for improvement\" (còn chỗ để cải thiện) và \"an improvement in/on something\".",
+  "err": "Nhầm với động từ improve: improvement là danh từ, đứng sau \"an/the\" hoặc tính từ sở hữu; đừng viết sai chính tả thành \"improvment\" (thiếu chữ \"e\")."
+ },
+ {
+  "w": "quantity",
+  "ipa": "/ˈkwɒntəti/",
+  "vi": "số lượng",
+  "col": "a large quantity of; in limited quantities",
+  "ex": "Please order only the quantity of paper we actually need this month.",
+  "exv": "Vui lòng chỉ đặt đúng số lượng giấy chúng ta thực sự cần trong tháng này.",
+  "use": "Danh từ; dùng khi nói số lượng của một thứ, thường với \"of + danh từ\"; số nhiều \"quantities\" dùng khi nói nhiều loại số lượng.",
+  "err": "Nhầm với quality (chất lượng): quantity là số lượng, quality là chất lượng; âm \"qu\" phát âm là /kw/, đừng đọc thành /k/."
+ },
+ {
+  "w": "saving",
+  "ipa": "/ˈseɪvɪŋ/",
+  "vi": "sự tiết kiệm (tiền)",
+  "col": "a saving of $200; make savings",
+  "ex": "Buying tickets online gave us a saving of twenty dollars.",
+  "exv": "Mua vé trực tuyến giúp chúng tôi tiết kiệm được hai mươi đô la.",
+  "use": "Danh từ; dùng khi nói số tiền tiết kiệm được; cấu trúc \"a saving of + số tiền\"; dạng số nhiều \"savings\" chỉ tiền tiết kiệm nói chung.",
+  "err": "Nhầm với dạng V-ing của save: trong TOEIC, \"saving\" còn là danh từ chỉ khoản tiền tiết kiệm được; đừng nhầm \"a saving of $20\" (danh từ) với \"saving $20\" (động từ)."
+ },
+ {
+  "w": "moreover",
+  "ipa": "/mɔːˈrəʊvə/",
+  "vi": "hơn nữa, ngoài ra",
+  "col": "moreover, ...; and moreover",
+  "ex": "The new office is close to the station. Moreover, the rent is lower than our old office.",
+  "exv": "Văn phòng mới gần ga. Hơn nữa, tiền thuê còn rẻ hơn văn phòng cũ.",
+  "use": "Trạng từ nối; dùng đầu câu để thêm một ý ủng hộ ý trước, trang trọng hơn \"also\"; sau moreover có dấu phẩy.",
+  "err": "Nhầm với furthermore: hai từ đồng nghĩa, nhưng moreover hay dùng trong văn viết trang trọng vừa phải; đừng đặt moreover giữa câu mà không có dấu phẩy tách ra."
+ },
+ {
+  "w": "nevertheless",
+  "ipa": "/ˌnevəðəˈles/",
+  "vi": "tuy nhiên, thế nhưng",
+  "col": "nevertheless, ...; but nevertheless",
+  "ex": "The costs were high. Nevertheless, the company decided to continue with the project.",
+  "exv": "Chi phí rất cao. Thế nhưng, công ty vẫn quyết định tiếp tục dự án.",
+  "use": "Trạng từ nối; dùng đầu câu để nêu ý trái ngược với ý trước, trang trọng; sau nevertheless có dấu phẩy.",
+  "err": "Nhầm với however: hai từ gần nghĩa, nhưng nevertheless mang sắc thái \"dù vậy\" mạnh hơn và trang trọng hơn; đừng viết tách thành \"never the less\"."
+ }
+]

@@ -1,0 +1,125 @@
+# Suite đầy đủ — chia shard (v308, Linh quyết 06:48 20/12).
+# Chạy bộ kiểm tra 601 file trên GitHub Actions vì máy local hết RAM.
+# CHỈ THAM KHẢO, KHÔNG PHẢI CHECK BẮT BUỘC: không thêm vào ruleset,
+# không sửa 4 cửa kiểm hiện có (kiem-tra.yml, xem-truoc.yml, dang.yml).
+# Chạy khi: PR chạm tới test/runtime/scratch/backup, hoặc dispatch tay.
+# Xem cách đọc kết quả + giới hạn: tests/SUITE_ACTIONS.md
+name: "Suite đầy đủ (chia shard)"
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "tests/**"
+      - ".github/workflows/suite-day-du.yml"
+      - ".github/scripts/ci/run-shard.sh"
+      - ".github/scripts/ci/aggregate-suite.sh"
+      - "index.html"
+      - "content.js"
+      - "content-new.js"
+      - "sw.js"
+      - "config.js"
+      - "g71_*.js"
+      - "pronunciada-vocab-*.js"
+      - "scratch-*/**"
+      - "backup-*/**"
+      - "v214-work/**"
+      - "v215-work/**"
+      - "*.json"
+  workflow_dispatch:
+    inputs:
+      shard:
+        description: "Shard chạy: 1-8, trial, trial-parity, hoặc all"
+        required: false
+        default: "all"
+permissions:
+  contents: read
+concurrency:
+  group: suite-day-du-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.set.outputs.shards }}
+    steps:
+      - id: set
+        run: |
+          input="${{ github.event.inputs.shard }}"
+          if [ -z "$input" ] || [ "$input" = "all" ]; then
+            echo 'shards=["1","2","3","4","5","6","7","8"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "shards=[\"$input\"]" >> "$GITHUB_OUTPUT"
+          fi
+  shard:
+    needs: setup
+    name: "Shard ${{ matrix.shard }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.setup.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: "Cài jsdom + canvas 3.2.3 (mọi shard)"
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev build-essential
+          mkdir -p tests/node_modules
+          # MỘT lệnh cài cả hai gói trên MỌI shard: npm 11 gỡ sạch gói của
+          # lần cài trước khi chạy `npm install <gói-khác>` riêng (run1:
+          # cài canvas đã gỡ 36 gói jsdom → cả shard 8 crash). Run2 cho
+          # thấy test ở shard 3/5 cũng cần canvas thật (ctx.strokeText
+          # is not a function) nên không giới hạn canvas ở shard 8 nữa.
+          cd tests && npm install jsdom@30.1.3 canvas@3.2.3 --no-save --no-audit --no-fund --no-progress
+          # npm 11 chặn install script mặc định (allowScripts): duyệt +
+          # chạy lại script của canvas để có binding native (prebuild).
+          # RUN3 PHÁT HIỆN: `npm install-scripts approve` + `npm rebuild`
+          # đều CHẾT ÂM THẦM vì tests/ KHÔNG CÓ package.json
+          # (ENOENT .../tests/package.json) — `|| true` nuốt lỗi, canvas
+          # có mặt nhưng binding native không dựng → jsdom không có
+          # canvas thật → 2 file crash ctx.strokeText/arcTo (run3).
+          # SỬA (run4): tạo package.json tối thiểu TRƯỚC khi duyệt, bỏ
+          # `|| true` để lỗi duyệt/dựng làm job chết ngay, và KIỂM CHỨNG
+          # canvas thật bằng node trước khi chạy shard — không để lỗi
+          # setup lặng lẽ biến thành crash test 20 phút sau.
+          npm init -y >/dev/null 2>&1
+          npm install-scripts approve canvas
+          npm rebuild canvas
+          node -e "const c=require('canvas');const cv=c.createCanvas(20,20);const x=cv.getContext('2d');if(typeof x.strokeText!=='function'||typeof x.arcTo!=='function')throw new Error('canvas 2d thieu phuong thuc');console.log('canvas OK: strokeText+arcTo co that')"
+      - name: "Chạy shard"
+        run: bash .github/scripts/ci/run-shard.sh "${{ matrix.shard }}" "$GITHUB_WORKSPACE"
+      - name: "Tải log shard lên artifact"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}-logs
+          path: /tmp/hoctieng-logs
+          retention-days: 14
+  aggregate:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: "Tải tất cả log shard"
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*-logs
+          path: /tmp/hoctieng-all-logs
+          merge-multiple: true
+      - name: "Gộp log + cổng provenance + tóm tắt"
+        run: bash .github/scripts/ci/aggregate-suite.sh "$GITHUB_WORKSPACE"
+      - name: "Tải log gộp lên artifact"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: suite-combined-log
+          path: /tmp/hoctieng-logs/combined-suite.log
+          retention-days: 14

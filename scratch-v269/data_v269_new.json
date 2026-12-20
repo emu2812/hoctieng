@@ -1,0 +1,269 @@
+{
+ "items": [
+  {
+   "key": "new-0-13",
+   "q": "Mrs Hoa worked in a different shop before opening this one.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Bà Hoa từng làm việc ở một cửa hàng khác trước khi mở cửa hàng này.",
+   "a": 2
+  },
+  {
+   "key": "new-0-14",
+   "q": "Mrs Hoa's shop is the only shop in the town of An Binh.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Cửa hàng của bà Hoa là cửa hàng duy nhất ở thị trấn An Bình.",
+   "a": 2
+  },
+  {
+   "key": "new-1-13",
+   "q": "Tuan has taught more than ten other adults to ride a bicycle.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Tuan đã dạy hơn mười người lớn khác học đi xe đạp.",
+   "a": 2
+  },
+  {
+   "key": "new-1-14",
+   "q": "According to the writer, learning to ride a bicycle as an adult is harder than learning to swim as an adult.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, học đi xe đạp khi đã lớn khó hơn học bơi khi đã lớn.",
+   "a": 2
+  },
+  {
+   "key": "new-2-14",
+   "q": "Class 6B won a city-level prize for the school garden project.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Lớp 6B đã giành giải thưởng cấp thành phố cho dự án vườn trường.",
+   "a": 2
+  },
+  {
+   "key": "new-2-15",
+   "q": "According to the writer, the school garden has changed the way the school deals with waste.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, vườn trường đã thay đổi cách nhà trường xử lý rác.",
+   "a": 0
+  },
+  {
+   "key": "new-3-13",
+   "q": "The government has banned cars from the city centre in all large cities.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Chính phủ đã cấm ô tô vào trung tâm thành phố ở tất cả các thành phố lớn.",
+   "a": 2
+  },
+  {
+   "key": "new-3-14",
+   "q": "Walking briskly for 30 minutes a day helps reduce the risk of diabetes.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Đi bộ nhanh 30 phút mỗi ngày giúp giảm nguy cơ mắc bệnh tiểu đường.",
+   "a": 2
+  },
+  {
+   "key": "new-3-15",
+   "q": "According to the writer, walking to work is not only good for personal health but also helps to solve some of the most expensive problems cities face.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, đi bộ đi làm không chỉ tốt cho sức khỏe cá nhân mà còn giúp giải quyết những vấn đề tốn kém của thành phố.",
+   "a": 0
+  },
+  {
+   "key": "new-4-13",
+   "q": "Most restaurants nowadays clearly show the calorie content on their menus.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Hầu hết các nhà hàng hiện nay đều ghi rõ lượng calo trên thực đơn.",
+   "a": 2
+  },
+  {
+   "key": "new-4-14",
+   "q": "According to the author, children should learn to cook from a young age.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, trẻ em nên học nấu ăn từ khi còn nhỏ.",
+   "a": 2
+  },
+  {
+   "key": "new-5-14",
+   "q": "The Maple Street library is the smallest library in the city.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Thư viện phố Maple là thư viện nhỏ nhất trong thành phố.",
+   "a": 2
+  },
+  {
+   "key": "new-6-13",
+   "q": "Honey is the largest food export of many countries.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Mật ong là loại thực phẩm xuất khẩu lớn nhất của nhiều nước.",
+   "a": 2
+  },
+  {
+   "key": "new-6-14",
+   "q": "Honeybees can fly as far as ten kilometres to find flowers.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Ong mật có thể bay xa tới mười ki-lô-mét để tìm hoa.",
+   "a": 2
+  },
+  {
+   "key": "new-7-13",
+   "q": "The government has banned the export of old clothes to other countries.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Chính phủ đã cấm xuất khẩu quần áo cũ sang nước khác.",
+   "a": 2
+  },
+  {
+   "key": "new-7-14",
+   "q": "According to the writer, fast fashion will disappear within the next ten years.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, thời trang nhanh sẽ biến mất trong mười năm tới.",
+   "a": 2
+  },
+  {
+   "key": "new-8-14",
+   "q": "The first city in the world to use reflective roofs was a city in Europe.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Thành phố đầu tiên trên thế giới áp dụng mái phản xạ là một thành phố ở châu Âu.",
+   "a": 2
+  },
+  {
+   "key": "new-8-15",
+   "q": "According to the writer, cities that combine shade, water, reflective surfaces and wind-aware design reduce both temperatures and electricity bills.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, thành phố kết hợp bóng râm, nước, bề mặt phản xạ và thiết kế đón gió sẽ giảm cả nhiệt độ và hóa đơn điện.",
+   "a": 0
+  },
+  {
+   "key": "new-9-13",
+   "q": "Welsh is now taught in every school across England.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Tiếng Wales hiện được dạy ở mọi trường học trên khắp nước Anh.",
+   "a": 2
+  },
+  {
+   "key": "new-9-14",
+   "q": "Hawaiian now has more speakers than Welsh.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Ngôn ngữ Hawaii hiện có nhiều người nói hơn tiếng Wales.",
+   "a": 2
+  },
+  {
+   "key": "new-10-13",
+   "q": "The study of boredom and the paper cup was carried out at a university in the United States.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Nghiên cứu về sự buồn chán và cốc giấy được thực hiện tại một trường đại học ở Mỹ.",
+   "a": 2
+  },
+  {
+   "key": "new-10-14",
+   "q": "According to the writer, children today are bored more often than children twenty years ago.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, trẻ em ngày nay buồn chán nhiều hơn trẻ em hai mươi năm trước.",
+   "a": 2
+  },
+  {
+   "key": "new-11-14",
+   "q": "Students remember stories better when they hear them told in their mother tongue.",
+   "o": [
+    "True",
+    "False",
+    "Not Given"
+   ],
+   "oldQ": "Học sinh ghi nhớ câu chuyện tốt hơn khi nghe kể bằng tiếng mẹ đẻ của mình.",
+   "a": 2
+  },
+  {
+   "key": "new-11-15",
+   "q": "According to the writer, teachers who turn lessons into stories do more than entertain; they give students a structure for thinking.",
+   "o": [
+    "Yes",
+    "No",
+    "Not Given"
+   ],
+   "oldQ": "Theo tác giả, giáo viên biến bài học thành câu chuyện không chỉ giải trí mà còn cho học sinh một cấu trúc để tư duy.",
+   "a": 0
+  }
+ ],
+ "note": "SUA 01/12 v269: ban dich tieng Anh cua 24 cau MOI do v207/v208 them o cuoi bai pool 0-11 (TFNG/YNNG; o la tap chuan da tieng Anh, chi dich q); a la chi so dap an dung trong thu tu tho. Dung cho test_v206 R2e."
+}

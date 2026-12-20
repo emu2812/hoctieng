@@ -1,0 +1,64 @@
+/* AUDIT2 — LỖI THẬT §1: quy tắc SRS chi tiết + điều kiện tốt nghiệp bị
+   rò ra ngoài Ghi chú, tại thẻ "Vì sao học kiểu này nhớ lâu" ở trang chủ.
+   Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_audit2_set_notes_leak.js
+   Bằng chứng: index.html viewHome(), thẻ #u7WhyCard (chỉ hiện với bạn mới):
+     "câu nào sai sẽ vào Sổ lỗi sai và hiện lại theo lịch 1-3-7-14-30 ngày,
+      đúng 2 lần liên tiếp ở các lần ôn cách quãng mới xong hẳn."
+   — tức là cả lịch SRS chi tiết VÀ điều kiện tốt nghiệp, mà KHÔNG có câu
+   nào trỏ về "Cài đặt → Ghi chú" (khác mọi chỗ khác đã được dọn ở đợt 3b,
+   ví dụ màn Ôn tập, thẻ từ, quiz shadowing đều có câu trỏ về).
+   Hành vi đúng: tại chỗ chỉ giữ câu ngắn (ví dụ "ôn lại đúng ngày") và
+   trỏ về Cài đặt → Ghi chú; bản chi tiết chỉ nằm trong #mineGrpNotes.
+   Test này phải FAIL trên code hiện tại. */
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+const BASE = "/home/hatch/workspace";
+const htmlSrc = fs.readFileSync(BASE + "/ielts-rebuild/index.html", "utf8");
+const configSrc = fs.readFileSync(BASE + "/english-web-standalone/config.js", "utf8");
+const contentSrc = fs.readFileSync(BASE + "/english-web-standalone/content.js", "utf8");
+const contentNewSrc = fs.readFileSync(BASE + "/ielts-rebuild/content-new.js", "utf8");
+const inlines = [];
+const re = /<script>([\s\S]*?)<\/script>/g;
+let mm;
+while ((mm = re.exec(htmlSrc))) inlines.push(mm[1]);
+function makeFakeIDB() {
+  const dbs = {};
+  function mkReq() { const r = { result: undefined, error: undefined, onsuccess: null, onerror: null, onupgradeneeded: null }; r._ok = (v) => { r.result = v; setTimeout(() => { if (r.onsuccess) r.onsuccess({ target: r }); }, 0); }; return r; }
+  function mkStore(st) { return { getAll() { const r = mkReq(); r._ok(st.records.slice()); return r; }, add(v) { const r = mkReq(); const c = Object.assign({}, v); if (st.autoIncrement && c[st.keyPath] == null) c[st.keyPath] = st.nextId++; st.records.push(c); r._ok(c[st.keyPath]); return r; }, delete(id) { const r = mkReq(); st.records = st.records.filter((x) => x[st.keyPath] !== id); r._ok(undefined); return r; }, clear() { const r = mkReq(); st.records = []; r._ok(undefined); return r; }, openCursor() { const r = mkReq(); let i = 0; const fire = () => { if (i < st.records.length) { const cur = { value: st.records[i], continue: () => { i++; setTimeout(fire, 0); } }; r.result = cur; if (r.onsuccess) r.onsuccess({ target: r }); } else { r.result = null; if (r.onsuccess) r.onsuccess({ target: r }); } }; setTimeout(fire, 0); return r; } }; }
+  function mkDB(rec) { return { objectStoreNames: { contains: (n) => !!rec.stores[n] }, createObjectStore(n, opts) { const st = { name: n, keyPath: opts && opts.keyPath, autoIncrement: !!(opts && opts.autoIncrement), records: [], nextId: 1 }; rec.stores[n] = st; return st; }, transaction() { return { objectStore: (n) => mkStore(rec.stores[n]) }; }, close() {} }; }
+  return { open(name, version) { const r = mkReq(); setTimeout(() => { let rec = dbs[name]; const isNew = !rec; if (isNew) { rec = { version: version || 1, stores: {} }; dbs[name] = rec; } const db = mkDB(rec); r.result = db; if (isNew && r.onupgradeneeded) r.onupgradeneeded({ target: r }); if (r.onsuccess) r.onsuccess({ target: r }); }, 0); return r; } };
+}
+function loadWindow() {
+  const dom = new JSDOM(htmlSrc, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
+  const w = dom.window;
+  w.speechSynthesis = { cancel() {}, speak() {}, getVoices() { return []; } };
+  w.indexedDB = makeFakeIDB();
+  try { Object.defineProperty(w.navigator, "mediaDevices", { value: { getUserMedia: () => Promise.resolve({ getTracks: () => [{ stop() {} }] }) }, configurable: true }); } catch (e) {}
+  w.FaceMesh = class { setOptions() {} onResults() {} send() {} };
+  w.eval(configSrc + "\n" + contentSrc + "\n" + contentNewSrc + "\n" + inlines.join("\n"));
+  try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const t = w.document.querySelector("#landEn"); if (t) t.click(); } catch (e) {}
+  return w;
+}
+let pass = 0, fail = 0;
+function check(name, cond, extra) {
+  if (cond) { pass++; console.log("PASS " + name); }
+  else { fail++; console.log("FAIL " + name + (extra ? " :: " + String(extra).slice(0, 300) : "")); }
+}
+const w = loadWindow();
+w.eval("go('home')");
+const whyEl = w.document.querySelector("#u7WhyCard");
+const whyTxt = whyEl ? whyEl.textContent.replace(/\s+/g, " ").trim() : "";
+console.log("WHYCARD: " + whyTxt.slice(0, 260));
+check("CO-the: trang chủ bạn mới có #u7WhyCard", !!whyEl);
+const hasDetailPair = whyTxt.includes("1-3-7-14-30") && whyTxt.includes("2 lần liên tiếp");
+const hasPointer = whyTxt.includes("Cài đặt → Ghi chú") || whyTxt.includes("Ghi chú");
+check("KHONG-ro-chi-tiet: thẻ Vì sao không nêu cả lịch SRS + điều kiện tốt nghiệp mà không trỏ về Ghi chú",
+  !(hasDetailPair && !hasPointer), "detailPair=" + hasDetailPair + " pointer=" + hasPointer);
+// Đối chứng: bản chi tiết ĐÚNG là phải nằm trong Hướng dẫn (v113: Ghi chú đã dời sang tab Hướng dẫn → Ôn tập & Sổ lỗi sai).
+w.eval("go('guide')");
+const notesEl = w.document.querySelector("#guideReview");
+const notesTxt = notesEl ? notesEl.textContent.replace(/\s+/g, " ").trim() : "";
+check("DOICHUNG v113: Hướng dẫn → Ôn tập vẫn giữ đủ lịch SRS + tốt nghiệp",
+  notesTxt.includes("1-3-7-14-30") && notesTxt.includes("2 lần liên tiếp"));
+console.log("\nTỔNG NOTES-LEAK: " + pass + " PASS, " + fail + " FAIL");
+process.exit(fail ? 1 : 0);
