@@ -1,0 +1,809 @@
+{
+ "L": [
+  {
+   "q": "Nghe: '안녕하세요.' Người nói đang làm gì?",
+   "script": "안녕하세요.",
+   "o": [
+    "Chào hỏi",
+    "Tạm biệt",
+    "Cảm ơn",
+    "Xin lỗi"
+   ],
+   "a": 0,
+   "why": "안녕하세요 là câu chào hỏi."
+  },
+  {
+   "q": "Nghe: '저는 선생님입니다.' Người nói là ai?",
+   "script": "저는 선생님입니다.",
+   "o": [
+    "Giáo viên",
+    "Học sinh",
+    "Bác sĩ",
+    "Nhân viên"
+   ],
+   "a": 0,
+   "why": "선생님 là giáo viên."
+  },
+  {
+   "q": "Nghe: '이것은 얼마예요?' '3,000원이에요.' Giá là bao nhiêu?",
+   "script": "이것은 얼마예요? 3,000원이에요.",
+   "o": [
+    "3.000 won",
+    "5.000 won",
+    "30.000 won",
+    "300 won"
+   ],
+   "a": 0,
+   "why": "3,000원 là 3.000 won."
+  },
+  {
+   "q": "Nghe: '오늘은 비가 와요.' Hôm nay thời tiết thế nào?",
+   "script": "오늘은 비가 와요.",
+   "o": [
+    "Mưa",
+    "Nắng",
+    "Tuyết rơi",
+    "Có gió"
+   ],
+   "a": 0,
+   "why": "비가 와요 là trời mưa."
+  },
+  {
+   "q": "Nghe: '주말에 뭐 할 거예요?' '집에서 쉴 거예요.' Cuối tuần người nói sẽ làm gì?",
+   "script": "주말에 뭐 할 거예요? 집에서 쉴 거예요.",
+   "o": [
+    "Nghỉ ở nhà",
+    "Đi xem phim",
+    "Đi chợ",
+    "Học bài"
+   ],
+   "a": 0,
+   "why": "집에서 쉴 거예요: sẽ nghỉ ở nhà."
+  },
+  {
+   "q": "Nghe: '저는 매일 운동을 해요.' Người nói làm gì mỗi ngày?",
+   "script": "저는 매일 운동을 해요.",
+   "o": [
+    "Tập thể thao",
+    "Đọc sách",
+    "Nấu ăn",
+    "Đi chợ"
+   ],
+   "a": 0,
+   "why": "운동을 해요 là tập thể thao."
+  },
+  {
+   "q": "Nghe: '어디에 가요?' '시장에 가요.' Người nói đi đâu?",
+   "script": "어디에 가요? 시장에 가요.",
+   "o": [
+    "Chợ",
+    "Trường học",
+    "Bệnh viện",
+    "Công ty"
+   ],
+   "a": 0,
+   "why": "시장에 가요 là đi chợ."
+  },
+  {
+   "q": "Nghe: '버스는 10분 후에 옵니다.' Xe buýt đến khi nào?",
+   "script": "버스는 10분 후에 옵니다.",
+   "o": [
+    "Sau 10 phút",
+    "Sau 10 giờ",
+    "Ngay bây giờ",
+    "Ngày mai"
+   ],
+   "a": 0,
+   "why": "10분 후에: sau 10 phút."
+  },
+  {
+   "q": "Nghe: '저는 한국어를 공부하고 싶어요.' Người nói muốn làm gì?",
+   "script": "저는 한국어를 공부하고 싶어요.",
+   "o": [
+    "Học tiếng Hàn",
+    "Đi Hàn Quốc",
+    "Dạy tiếng Hàn",
+    "Mua sách"
+   ],
+   "a": 0,
+   "why": "공부하고 싶어요 là muốn học."
+  },
+  {
+   "q": "Nghe: '뭐 마실까요?' '커피를 마셔요.' Hai người sẽ uống gì?",
+   "script": "뭐 마실까요? 커피를 마셔요.",
+   "o": [
+    "Cà phê",
+    "Nước",
+    "Trà",
+    "Sữa"
+   ],
+   "a": 0,
+   "why": "커피를 마셔요 là uống cà phê."
+  },
+  {
+   "q": "Nghe: '이것은 연필입니다.' Đây là cái gì?",
+   "script": "이것은 연필입니다.",
+   "o": [
+    "Bút chì",
+    "Bút mực",
+    "Sách",
+    "Vở"
+   ],
+   "a": 0,
+   "why": "연필 là bút chì."
+  },
+  {
+   "q": "Nghe: '저는 한국 사람입니다.' Người nói là người nước nào?",
+   "script": "저는 한국 사람입니다.",
+   "o": [
+    "Hàn Quốc",
+    "Việt Nam",
+    "Nhật Bản",
+    "Trung Quốc"
+   ],
+   "a": 0,
+   "why": "한국 사람 là người Hàn Quốc."
+  },
+  {
+   "q": "Nghe: '지금은 오후 5시예요.' Bây giờ là mấy giờ?",
+   "script": "지금은 오후 5시예요.",
+   "o": [
+    "5 giờ chiều",
+    "5 giờ sáng",
+    "3 giờ chiều",
+    "6 giờ chiều"
+   ],
+   "a": 0,
+   "why": "오후 5시 là 5 giờ chiều."
+  },
+  {
+   "q": "Nghe: '내일은 일요일이에요.' Ngày mai là thứ mấy?",
+   "script": "내일은 일요일이에요.",
+   "o": [
+    "Chủ nhật",
+    "Thứ Bảy",
+    "Thứ Hai",
+    "Thứ Sáu"
+   ],
+   "a": 0,
+   "why": "일요일 là chủ nhật."
+  },
+  {
+   "q": "Nghe: '이 책은 얼마예요?' '5,000원이에요.' Cuốn sách giá bao nhiêu?",
+   "script": "이 책은 얼마예요? 5,000원이에요.",
+   "o": [
+    "5.000 won",
+    "50.000 won",
+    "500 won",
+    "15.000 won"
+   ],
+   "a": 0,
+   "why": "5,000원 là 5.000 won."
+  },
+  {
+   "q": "Nghe: '날씨가 추워요.' Thời tiết thế nào?",
+   "script": "날씨가 추워요.",
+   "o": [
+    "Lạnh",
+    "Nóng",
+    "Mát",
+    "Ẩm"
+   ],
+   "a": 0,
+   "why": "추워요 là lạnh."
+  },
+  {
+   "q": "Nghe: '저는 매일 운동을 해요.' Người nói làm gì mỗi ngày?",
+   "script": "저는 매일 운동을 해요.",
+   "o": [
+    "Tập thể dục",
+    "Đọc sách",
+    "Nấu ăn",
+    "Ngủ"
+   ],
+   "a": 0,
+   "why": "운동을 해요 là tập thể dục."
+  },
+  {
+   "q": "Nghe: '남자: 어디에 가요? 여자: 도서관에 가요.' Người phụ nữ đi đâu?",
+   "script": "남자: 어디에 가요? 여자: 도서관에 가요.",
+   "o": [
+    "Thư viện",
+    "Trường học",
+    "Công viên",
+    "Chợ"
+   ],
+   "a": 0,
+   "why": "도서관에 가요 là đi thư viện."
+  },
+  {
+   "q": "Nghe: '남자: 점심을 먹었어요? 여자: 네, 먹었어요.' Người phụ nữ đã ăn trưa chưa?",
+   "script": "남자: 점심을 먹었어요? 여자: 네, 먹었어요.",
+   "o": [
+    "Rồi",
+    "Chưa",
+    "Không ăn",
+    "Đang ăn"
+   ],
+   "a": 0,
+   "why": "네, 먹었어요 là đã ăn rồi."
+  },
+  {
+   "q": "Nghe: '이 가방은 무거워요.' Chiếc túi thế nào?",
+   "script": "이 가방은 무거워요.",
+   "o": [
+    "Nặng",
+    "Nhẹ",
+    "To",
+    "Nhỏ"
+   ],
+   "a": 0,
+   "why": "무거워요 là nặng."
+  },
+  {
+   "q": "Nghe: '저는 커피를 좋아하지 않아요.' Người nói thích hay không thích cà phê?",
+   "script": "저는 커피를 좋아하지 않아요.",
+   "o": [
+    "Không thích",
+    "Thích",
+    "Rất thích",
+    "Ghét"
+   ],
+   "a": 0,
+   "why": "좋아하지 않아요 là không thích."
+  },
+  {
+   "q": "Nghe: '오늘은 월요일이에요.' Hôm nay là thứ mấy?",
+   "script": "오늘은 월요일이에요.",
+   "o": [
+    "Thứ Hai",
+    "Thứ Ba",
+    "Thứ Tư",
+    "Chủ nhật"
+   ],
+   "a": 0,
+   "why": "월요일 là thứ Hai."
+  },
+  {
+   "q": "Nghe: '남자: 몇 명이 왔어요? 여자: 다섯 명이 왔어요.' Có mấy người đã đến?",
+   "script": "남자: 몇 명이 왔어요? 여자: 다섯 명이 왔어요.",
+   "o": [
+    "5 người",
+    "4 người",
+    "6 người",
+    "3 người"
+   ],
+   "a": 0,
+   "why": "다섯 명 là 5 người."
+  },
+  {
+   "q": "Nghe: '저는 서울에 살아요.' Người nói sống ở đâu?",
+   "script": "저는 서울에 살아요.",
+   "o": [
+    "Seoul",
+    "Busan",
+    "Incheon",
+    "Daegu"
+   ],
+   "a": 0,
+   "why": "서울에 살아요 là sống ở Seoul."
+  },
+  {
+   "q": "Nghe: '이 영화는 재미있어요.' Bộ phim thế nào?",
+   "script": "이 영화는 재미있어요.",
+   "o": [
+    "Thú vị",
+    "Buồn chán",
+    "Buồn",
+    "Đáng sợ"
+   ],
+   "a": 0,
+   "why": "재미있어요 là thú vị."
+  },
+  {
+   "q": "Nghe: '남자: 버스는 어디에서 타요? 여자: 저기 정류장에서 타요.' Đi xe buýt ở đâu?",
+   "script": "남자: 버스는 어디에서 타요? 여자: 저기 정류장에서 타요.",
+   "o": [
+    "Trạm xe buýt đằng kia",
+    "Trước cửa",
+    "Ở ga",
+    "Ở chợ"
+   ],
+   "a": 0,
+   "why": "저기 정류장에서 là ở trạm xe buýt đằng kia."
+  },
+  {
+   "q": "Nghe: '저는 20살이에요.' Người nói bao nhiêu tuổi?",
+   "script": "저는 20살이에요.",
+   "o": [
+    "20 tuổi",
+    "12 tuổi",
+    "30 tuổi",
+    "25 tuổi"
+   ],
+   "a": 0,
+   "why": "20살 là 20 tuổi."
+  },
+  {
+   "q": "Nghe: '어제는 비가 왔어요.' Hôm qua thời tiết thế nào?",
+   "script": "어제는 비가 왔어요.",
+   "o": [
+    "Mưa",
+    "Nắng",
+    "Tuyết rơi",
+    "Có gió"
+   ],
+   "a": 0,
+   "why": "비가 왔어요 là trời đã mưa."
+  },
+  {
+   "q": "Nghe: '남자: 내일 뭐 할 거예요? 여자: 친구를 만날 거예요.' Ngày mai người phụ nữ sẽ làm gì?",
+   "script": "남자: 내일 뭐 할 거예요? 여자: 친구를 만날 거예요.",
+   "o": [
+    "Gặp bạn",
+    "Đi học",
+    "Làm việc",
+    "Nghỉ ngơi ở nhà"
+   ],
+   "a": 0,
+   "why": "친구를 만날 거예요 là sẽ gặp bạn."
+  },
+  {
+   "q": "Nghe: '이 옷은 싸요.' Quần áo này thế nào?",
+   "script": "이 옷은 싸요.",
+   "o": [
+    "Rẻ",
+    "Đắt",
+    "Đẹp",
+    "Xấu"
+   ],
+   "a": 0,
+   "why": "싸요 là rẻ."
+  },
+  {
+   "q": "Nghe: '저는 아침에 빵을 먹어요.' Buổi sáng người nói ăn gì?",
+   "script": "저는 아침에 빵을 먹어요.",
+   "o": [
+    "Bánh mì",
+    "Cơm",
+    "Mì",
+    "Trứng"
+   ],
+   "a": 0,
+   "why": "빵을 먹어요 là ăn bánh mì."
+  },
+  {
+   "q": "Nghe: '남자: 몇 시에 자요? 여자: 11시에 자요.' Người phụ nữ đi ngủ lúc nào?",
+   "script": "남자: 몇 시에 자요? 여자: 11시에 자요.",
+   "o": [
+    "11 giờ",
+    "10 giờ",
+    "12 giờ",
+    "9 giờ"
+   ],
+   "a": 0,
+   "why": "11시에 자요 là ngủ lúc 11 giờ."
+  },
+  {
+   "q": "Nghe: '이것은 제 동생이에요.' Người này là ai của người nói?",
+   "script": "이것은 제 동생이에요.",
+   "o": [
+    "Em",
+    "Anh/chị",
+    "Bạn",
+    "Bố"
+   ],
+   "a": 0,
+   "why": "동생 là em."
+  },
+  {
+   "q": "Nghe: '남자: 한국어를 잘해요? 여자: 조금 해요.' Người phụ nữ nói tiếng Hàn thế nào?",
+   "script": "남자: 한국어를 잘해요? 여자: 조금 해요.",
+   "o": [
+    "Một chút",
+    "Rất giỏi",
+    "Không biết",
+    "Khá giỏi"
+   ],
+   "a": 0,
+   "why": "조금 해요 là biết một chút."
+  },
+  {
+   "q": "Nghe: '오늘은 덥지 않아요.' Hôm nay thời tiết thế nào?",
+   "script": "오늘은 덥지 않아요.",
+   "o": [
+    "Không nóng",
+    "Nóng",
+    "Lạnh",
+    "Mát"
+   ],
+   "a": 0,
+   "why": "덥지 않아요 là không nóng."
+  }
+ ],
+ "R": [
+  {
+   "q": "Điền đúng: '저는 학교___ 가요.'",
+   "o": [
+    "에",
+    "에서",
+    "를",
+    "가"
+   ],
+   "a": 0,
+   "why": "Nơi đến dùng 에."
+  },
+  {
+   "q": "'친구' nghĩa là gì?",
+   "o": [
+    "Bạn",
+    "Gia đình",
+    "Thầy cô",
+    "Đồng nghiệp"
+   ],
+   "a": 0,
+   "why": "친구 là bạn."
+  },
+  {
+   "q": "Điền đúng: '어제 책을 ___.' (đọc, quá khứ)",
+   "o": [
+    "읽어요",
+    "읽었어요",
+    "읽을 거예요",
+    "읽고 싶어요"
+   ],
+   "a": 1,
+   "why": "어제 là quá khứ: 읽었어요."
+  },
+  {
+   "q": "Đọc: '미나 씨는 매일 아침에 커피를 마셔요.' Mina mỗi sáng làm gì?",
+   "o": [
+    "Uống cà phê",
+    "Ăn cơm",
+    "Đi học",
+    "Tập thể thao"
+   ],
+   "a": 0,
+   "why": "매일 아침에 커피를 마셔요: mỗi sáng uống cà phê."
+  },
+  {
+   "q": "Câu trái nghĩa với '이 옷은 비싸요.' là:",
+   "o": [
+    "이 옷은 싸요.",
+    "이 옷은 예뻐요.",
+    "이 옷은 커요.",
+    "이 옷은 작아요."
+   ],
+   "a": 0,
+   "why": "싸요 (rẻ) trái nghĩa với 비싸요 (đắt)."
+  },
+  {
+   "q": "Đọc: '도서관은 조용합니다. 도서관에서 책을 읽어요.' Ở thư viện làm gì?",
+   "o": [
+    "Đọc sách",
+    "Ăn cơm",
+    "Ngủ",
+    "Chơi"
+   ],
+   "a": 0,
+   "why": "도서관에서 책을 읽어요: ở thư viện đọc sách."
+  },
+  {
+   "q": "Điền đúng: '내일 영화를 ___ 거예요.' (xem, tương lai)",
+   "o": [
+    "봐",
+    "봤",
+    "볼",
+    "보고"
+   ],
+   "a": 2,
+   "why": "보다 tương lai là 볼 거예요."
+  },
+  {
+   "q": "'한국' đọc là gì?",
+   "o": [
+    "hanguk",
+    "hakgyo",
+    "gajok",
+    "hanja"
+   ],
+   "a": 0,
+   "why": "한국 đọc là hanguk."
+  },
+  {
+   "q": "Đọc: '지민은 의사입니다. 병원에서 일해요.' Jimin làm việc ở đâu?",
+   "o": [
+    "Bệnh viện",
+    "Trường học",
+    "Công ty",
+    "Thư viện"
+   ],
+   "a": 0,
+   "why": "병원에서 일해요: làm việc ở bệnh viện."
+  },
+  {
+   "q": "Đọc: '저는 한국에 가고 싶어요.' Người nói muốn gì?",
+   "o": [
+    "Đi Hàn Quốc",
+    "Học tiếng Hàn",
+    "Mua vé",
+    "Gặp bạn"
+   ],
+   "a": 0,
+   "why": "한국에 가고 싶어요: muốn đi Hàn Quốc."
+  },
+  {
+   "q": "Đọc: '이것은 책입니다.' Đây là cái gì?",
+   "o": [
+    "Sách",
+    "Vở",
+    "Bút",
+    "Bàn"
+   ],
+   "a": 0,
+   "why": "책 là sách: 이것은 책입니다 = Đây là sách."
+  },
+  {
+   "q": "'사과' nghĩa là gì?",
+   "o": [
+    "Quả táo",
+    "Quả chuối",
+    "Quả nho",
+    "Quả cam"
+   ],
+   "a": 0,
+   "why": "사과 là quả táo."
+  },
+  {
+   "q": "'학교' nghĩa là gì?",
+   "o": [
+    "Trường học",
+    "Bệnh viện",
+    "Công ty",
+    "Nhà"
+   ],
+   "a": 0,
+   "why": "학교 là trường học."
+  },
+  {
+   "q": "Điền đúng: '어제 영화를 ___.' (xem, quá khứ)",
+   "o": [
+    "봐요",
+    "봤어요",
+    "볼 거예요",
+    "보고 싶어요"
+   ],
+   "a": 1,
+   "why": "어제 là quá khứ: 봤어요."
+  },
+  {
+   "q": "Điền đúng: '저는 내일 친구를 ___.' (gặp, tương lai)",
+   "o": [
+    "만나요",
+    "만났어요",
+    "만날 거예요",
+    "만나고 싶어요"
+   ],
+   "a": 2,
+   "why": "내일 là tương lai: 만날 거예요."
+  },
+  {
+   "q": "Từ trái nghĩa với '크다' (to) là gì?",
+   "o": [
+    "작다",
+    "길다",
+    "높다",
+    "빠르다"
+   ],
+   "a": 0,
+   "why": "작다 là nhỏ, trái nghĩa với 크다."
+  },
+  {
+   "q": "Từ trái nghĩa với '빠르다' (nhanh) là gì?",
+   "o": [
+    "느리다",
+    "크다",
+    "좋다",
+    "쉽다"
+   ],
+   "a": 0,
+   "why": "느리다 là chậm, trái nghĩa với 빠르다."
+  },
+  {
+   "q": "Đọc: '지민 씨는 의사예요. 병원에서 일해요.' Jimin làm việc ở đâu?",
+   "o": [
+    "Bệnh viện",
+    "Trường học",
+    "Công ty",
+    "Ngân hàng"
+   ],
+   "a": 0,
+   "why": "병원에서 일해요: làm việc ở bệnh viện."
+  },
+  {
+   "q": "Đọc: '지민 씨는 의사예요.' Jimin làm nghề gì?",
+   "o": [
+    "Bác sĩ",
+    "Giáo viên",
+    "Y tá",
+    "Kỹ sư"
+   ],
+   "a": 0,
+   "why": "의사예요 là bác sĩ."
+  },
+  {
+   "q": "Đọc: '오늘은 금요일이에요. 내일은 토요일이에요.' Ngày mai là thứ mấy?",
+   "o": [
+    "Thứ Bảy",
+    "Chủ nhật",
+    "Thứ Sáu",
+    "Thứ Hai"
+   ],
+   "a": 0,
+   "why": "내일은 토요일이에요: ngày mai là thứ Bảy."
+  },
+  {
+   "q": "Câu nào đúng ngữ pháp?",
+   "o": [
+    "저는 물을 마셔요.",
+    "저는 물이 마셔요.",
+    "저는 물에 마셔요."
+   ],
+   "a": 0,
+   "why": "Tân ngữ 'nước' dùng 을: 물을 마셔요."
+  },
+  {
+   "q": "Câu nào đúng ngữ pháp?",
+   "o": [
+    "저는 학교에 가요.",
+    "저는 학교에서 가요.",
+    "저는 학교를 가요."
+   ],
+   "a": 0,
+   "why": "Đi đến trường: 학교에 가요."
+  },
+  {
+   "q": "'저녁' nghĩa là gì?",
+   "o": [
+    "Buổi tối",
+    "Buổi sáng",
+    "Buổi trưa",
+    "Buổi chiều"
+   ],
+   "a": 0,
+   "why": "저녁 là buổi tối."
+  },
+  {
+   "q": "'아침' nghĩa là gì?",
+   "o": [
+    "Buổi sáng",
+    "Buổi tối",
+    "Buổi trưa",
+    "Đêm"
+   ],
+   "a": 0,
+   "why": "아침 là buổi sáng."
+  },
+  {
+   "q": "Điền đúng: '저는 밥을 먹고 ___ 산책했어요.' (sau đó)",
+   "o": [
+    "나서",
+    "기 때문에",
+    "지만",
+    "거나"
+   ],
+   "a": 0,
+   "why": "먹고 나서 = sau khi ăn xong."
+  },
+  {
+   "q": "Điền đúng: '비가 와___ 우산을 가져왔어요.' (vì)",
+   "o": [
+    "서",
+    "지만",
+    "거나",
+    "고"
+   ],
+   "a": 0,
+   "why": "와서 = vì mưa (lý do)."
+  },
+  {
+   "q": "Đọc: '수미 씨는 매일 아침 6시에 일어나요. 그리고 운동을 해요.' Sumi thức dậy lúc nào?",
+   "o": [
+    "6 giờ sáng",
+    "7 giờ sáng",
+    "5 giờ sáng",
+    "8 giờ sáng"
+   ],
+   "a": 0,
+   "why": "매일 아침 6시에 일어나요."
+  },
+  {
+   "q": "Đọc: '수미 씨는 매일 아침 6시에 일어나요. 그리고 운동을 해요.' Sau khi thức dậy, Sumi làm gì?",
+   "o": [
+    "Tập thể dục",
+    "Ăn sáng",
+    "Đi học",
+    "Đi làm"
+   ],
+   "a": 0,
+   "why": "그리고 운동을 해요: và tập thể dục."
+  },
+  {
+   "q": "'도서관' nghĩa là gì?",
+   "o": [
+    "Thư viện",
+    "Bảo tàng",
+    "Rạp phim",
+    "Công viên"
+   ],
+   "a": 0,
+   "why": "도서관 là thư viện."
+  },
+  {
+   "q": "'병원' nghĩa là gì?",
+   "o": [
+    "Bệnh viện",
+    "Trường học",
+    "Ngân hàng",
+    "Bưu điện"
+   ],
+   "a": 0,
+   "why": "병원 là bệnh viện."
+  },
+  {
+   "q": "Điền đúng: '이것은 제 ___예요.' (sách)",
+   "o": [
+    "책",
+    "책을",
+    "책이",
+    "책에"
+   ],
+   "a": 0,
+   "why": "이것은 제 책예요: Đây là sách của tôi."
+  },
+  {
+   "q": "Điền đúng: '저는 한국어를 ___ 공부해요.' (chăm chỉ)",
+   "o": [
+    "열심히",
+    "열심한",
+    "열심",
+    "열심히를"
+   ],
+   "a": 0,
+   "why": "Trạng từ 열심히 bổ nghĩa cho 공부해요."
+  },
+  {
+   "q": "Đọc: '민수 씨는 축구를 좋아해요. 주말마다 축구를 해요.' Minsu chơi bóng đá khi nào?",
+   "o": [
+    "Mỗi cuối tuần",
+    "Mỗi ngày",
+    "Mỗi tháng",
+    "Mỗi năm"
+   ],
+   "a": 0,
+   "why": "주말마다 축구를 해요: mỗi cuối tuần chơi bóng đá."
+  },
+  {
+   "q": "'친절하다' nghĩa là gì?",
+   "o": [
+    "Thân thiện",
+    "Thông minh",
+    "Chăm chỉ",
+    "Vui vẻ"
+   ],
+   "a": 0,
+   "why": "친절하다 là thân thiện."
+  },
+  {
+   "q": "'어렵다' nghĩa là gì?",
+   "o": [
+    "Khó",
+    "Dễ",
+    "Nhanh",
+    "Chậm"
+   ],
+   "a": 0,
+   "why": "어렵다 là khó."
+  }
+ ]
+}

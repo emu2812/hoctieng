@@ -30,7 +30,6 @@ set -uo pipefail
 SHARD="${1:-}"; REPO="${2:-}"
 STAGE=/tmp/hoctieng-stage
 LOGDIR=/tmp/hoctieng-logs
-CANVAS_FILES="test_chang10_bark.js test_chang10_games_fix.js test_games_polish_v105c.js test_games_polish_v105e.js test_games_polish_v105f.js test_ui_v110.js test_v112b_bark.js test_sync_f_games.js test_v117_giai_do.js test_v117b_giai_do_syn.js"
 
 if [ -z "$SHARD" ] || [ -z "$REPO" ]; then
   echo "Dung: bash run-shard.sh <shard-id|stage-only> <repo-root>"; exit 1
@@ -44,15 +43,27 @@ cp "$REPO"/pronunciada-vocab-*.js "$STAGE"/ 2>/dev/null
 cp "$REPO"/run_suite_v308.sh "$STAGE"/ 2>/dev/null
 cp "$REPO"/tests/test_*.js "$STAGE"/
 cp "$REPO"/*.json "$STAGE"/ 2>/dev/null || true
-# Giong het goc cay nhap: moi file .js/.txt o goc (track5-pic.js,
-# coop_room.js, hsk6_unique_words.txt, ...) — run1 thieu 2 file nay
-# (ENOENT) vi chi copy 5 file runtime + g71 + pronunciada-vocab.
+# Giong het goc cay nhap: moi file .js/.txt/.md o goc (track5-pic.js,
+# coop_room.js, hsk6_unique_words.txt, BANG_KIEM_DU_DUNG.md, ...) —
+# run1 thieu track5-pic.js + hsk6_unique_words.txt (ENOENT); run2 thieu
+# BANG_KIEM_DU_DUNG.md + content-new.js.pre-restore (chi copy *.js).
 cp "$REPO"/*.js "$STAGE"/ 2>/dev/null || true
 cp "$REPO"/*.txt "$STAGE"/ 2>/dev/null || true
+cp "$REPO"/*.md "$STAGE"/ 2>/dev/null || true
+cp "$REPO"/content-new.js.pre-* "$STAGE"/ 2>/dev/null || true
 for d in "$REPO"/scratch-*/; do [ -d "$d" ] && cp -a "$d" "$STAGE"/; done
+# Thu muc du lieu o goc cay ma test doc (vd sach86-work/toc/*.txt,
+# assets/audio/nhac-rung.mp3 — run2 ENOENT vi stage chi copy scratch-*/).
+for d in "$REPO"/sach86-work "$REPO"/assets; do
+  [ -d "$d" ] && cp -a "$d" "$STAGE"/
+done
 # Symlink cay goc de duong dan hardcode /home/hatch/... chay duoc.
 sudo mkdir -p /home/hatch/workspace
 sudo ln -sfn "$STAGE" /home/hatch/workspace/ielts-rebuild
+# /tmp/ielts-rebuild: test tinh duong dan anh em cua cay (vd
+# test_v270_guest_ai.js: path.join(DIR, "..", "ielts-rebuild")) —
+# tren Actions DIR=/tmp/hoctieng-stage nen anh em la /tmp/ielts-rebuild.
+ln -sfn "$STAGE" /tmp/ielts-rebuild
 # Backup/v214/v215 phai thay o CA 3 cho (run1 thieu ca 3 dang):
 #  - /home/hatch/workspace/<dir>: test doc duong dan tuyet doi
 #    (vd BACKUP = "/home/hatch/workspace/backup-v204-pre")
@@ -85,8 +96,9 @@ export TC_DIR="$STAGE" V258_DIR="$STAGE" DRAFT_DIR="$STAGE" TPW_DIR="$STAGE"
 export V273_DIR="$STAGE" V284_DIR="$STAGE" PROBE_LIVE="$STAGE"
 export PROBE_CONTENT_NEW="$STAGE/content-new.js" CN_PATH="$STAGE/content-new.js"
 export PROBE_CN="$STAGE/content-new.js" CN_FILE=content-new.js
-export NODE_PATH_JSDOM="$REPO/tests/node_modules"
-export NODE_PATH_CANVAS="$REPO/tests/node_modules"
+# Mot NODE_PATH duy nhat: workflow cai ca jsdom + canvas vao cung
+# tests/node_modules tren MOI shard (run2: test shard 3/5 can canvas
+# that nhung chi shard 8 co canvas → ctx.strokeText is not a function).
 export NODE_PATH="$REPO/tests/node_modules"
 
 ram_guard() {
@@ -111,7 +123,6 @@ n=0; total_fails=0; crashes=0
 while IFS= read -r f; do
   [ -z "$f" ] && continue
   n=$((n+1))
-  case " $CANVAS_FILES " in *" $f "*) export NODE_PATH="$NODE_PATH_CANVAS";; *) export NODE_PATH="$NODE_PATH_JSDOM";; esac
   echo "HEARTBEAT $(date -u +%Y-%m-%dT%H:%M:%SZ) [$n] $f" >> "$SHARD_LOG"
   ram_guard
   if [ "$f" = "test_v267_practice.js" ]; then

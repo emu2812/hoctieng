@@ -1,0 +1,604 @@
+[
+  {
+    "topic": "Trí tuệ nhân tạo và việc làm",
+    "level": "Band 7,5+",
+    "title": "The Automation Paradox: Artificial Intelligence and the Future of Work",
+    "text": "A. For most of the twentieth century, anxiety about machines replacing human labour followed a predictable rhythm. Each wave of automation — the mechanical loom, the assembly line, the computer — provoked warnings that work itself was disappearing, and each time the warnings proved exaggerated. New occupations emerged, often in forms that contemporaries could scarcely have imagined, and employment recovered. Yet the current wave, driven by artificial intelligence, differs from its predecessors in a respect that economists have been slow to acknowledge: earlier machines chiefly replaced muscle, whereas intelligent systems encroach upon cognition itself — pattern recognition, language, judgement — the very capacities in which human workers once held an unassailable advantage.\n\nB. The optimistic case begins with productivity. When a technology allows the same output to be produced with fewer workers, the cost of goods and services falls, real incomes rise, and consumers spend the surplus on new things, creating demand for new kinds of work. This mechanism, the optimists argue, has operated reliably for two centuries, and there is no compelling reason to believe it has suddenly stopped. They point to the occupations that barely existed a generation ago — data analyst, user-experience designer, drone operator — as evidence that the economy's capacity to invent new tasks is limited only by human ingenuity. From this perspective, artificial intelligence is simply the latest instrument of a familiar process, and the appropriate response is to let markets adjust while helping workers move into the jobs that appear.\n\nC. The sceptics reply that this reassurance confuses the eventual outcome with the journey. Even if new jobs eventually appear, they argue, the transition may be long, painful and unevenly shared. A weaver displaced by the power loom in 1810 could not simply become a railway engineer; the skills, the geography and the decades involved made the adjustment a generational ordeal rather than a smooth reallocation. Moreover, the new jobs created by artificial intelligence may demand cognitive skills that displaced workers do not possess and cannot readily acquire late in life. The historical record, on this reading, is less comforting than it first appears: aggregate employment recovered, but the individuals caught in the transition often did not.\n\nD. A second line of argument, associated with the task-based view of the labour market, suggests that the crucial question is not whether occupations vanish but whether particular tasks within them are automated. Few jobs consist of a single activity; a radiologist, for instance, interprets images, consults colleagues, reassures patients and weighs ambiguous evidence. If machines absorb only the first of these tasks, the radiologist's role is transformed rather than eliminated — but it may also be devalued, since the scarce skill that once commanded a premium becomes a commodity. This hollowing out of occupations from the inside is harder to measure than outright job loss, yet it may be the more pervasive effect. Wages, in this account, are determined less by whether a worker still has a job than by how much of that job remains distinctively human.\n\nE. The distributional consequences deepen the concern. The gains from artificial intelligence are likely to accrue disproportionately to those who own the systems and to the small number of workers whose skills complement them — the engineers who build the models, the managers who deploy them, the professionals whose judgement becomes more valuable when routine analysis is cheap. Meanwhile, workers whose tasks are most readily codified — clerks, paralegals, junior analysts, translators — face downward pressure on their earnings even if they remain employed. The result may be an economy that is richer in aggregate yet more unequal, in which the central political question is not scarcity but distribution: who captures the surplus that intelligent machines create?\n\nF. Faced with these tensions, policymakers have proposed a familiar menu of remedies: retraining programmes, stronger safety nets, shorter working weeks, and, most radically, a universal basic income funded by taxing the owners of automated capital. Each proposal has its advocates, yet each also rests on assumptions that remain untested at scale. Retraining assumes that displaced workers can acquire new skills quickly enough and that suitable jobs will be waiting; the evidence from earlier programmes is mixed at best, with many participants ending up in work no better paid than the jobs they lost. A universal basic income, meanwhile, has been trialled only in small, short-lived experiments, and its effects on work incentives and public finances over decades remain a matter of speculation rather than knowledge.\n\nG. Perhaps the most honest conclusion is that the future of work under artificial intelligence is neither the utopia of the optimists nor the catastrophe of the pessimists, but something more ambiguous and more dependent on human choices than either side admits. Technology sets the range of what is possible; institutions — labour law, education, taxation, the norms governing how firms treat their workers — determine where within that range societies actually land. The automation paradox is that the same technology can produce shared prosperity or concentrated windfalls, depending on decisions that have not yet been taken. What is certain is that those decisions cannot be postponed indefinitely: every year in which intelligent systems grow more capable without a corresponding adaptation of institutions, the adjustment, when it finally comes, is likely to be more disruptive.",
+    "questions": [
+      {
+        "type": "TFNG",
+        "q": "Artificial intelligence has already destroyed more jobs in total than it has created.",
+        "o": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "a": 2,
+        "why": "Bài đọc chỉ nói mỗi làn sóng tự động hóa đều gây lo ngại rằng việc làm sẽ biến mất, rồi việc làm mới lại xuất hiện và việc làm phục hồi; bài không đưa ra con số tổng nào về số việc AI đã phá bỏ so với số việc AI đã tạo ra, nên không thể khẳng định hay phủ định — Not Given."
+      },
+      {
+        "answer": "falls|fall",
+        "q": "The diagram shows the optimists' argument about automation. Label 1 marks what happens to the cost of goods and services when the same output is produced with fewer workers. The cost ___.",
+        "type": "DLC",
+        "why": "Đoạn B: \"the cost of goods and services falls, real incomes rise, and consumers spend the surplus on new things\" — chi phí hàng hóa giảm khi cùng sản lượng làm ra với ít lao động hơn."
+      },
+      {
+        "type": "MC",
+        "q": "What point do the sceptics make about the transition to new jobs?",
+        "o": [
+          "Historical evidence shows that displaced workers always find better work quickly.",
+          "The transition is only difficult for workers in developing countries.",
+          "Even if new jobs eventually appear, the adjustment can be long and painful for the individuals displaced.",
+          "New jobs never appear after a wave of automation."
+        ],
+        "options": [
+          "Historical evidence shows that displaced workers always find better work quickly.",
+          "The transition is only difficult for workers in developing countries.",
+          "Even if new jobs eventually appear, the adjustment can be long and painful for the individuals displaced.",
+          "New jobs never appear after a wave of automation."
+        ],
+        "a": 2,
+        "why": "Đoạn C: người hoài nghi cho rằng dù việc làm mới cuối cùng xuất hiện, quá trình chuyển đổi có thể dài, đau đớn và không chia đều — ví dụ thợ dệt năm 1810 không thể đơn giản trở thành kỹ sư đường sắt."
+      },
+      {
+        "answer": "interpreting images|interpreting image|image interpretation",
+        "q": "In paragraph D, which task of the radiologist is given as the example of a scarce skill that machines might absorb?",
+        "type": "SAQ",
+        "why": "Đoạn D: bác sĩ X-quang \"interprets images, consults colleagues, reassures patients\" — nhiệm vụ đọc ảnh là kỹ năng khan hiếm mà máy có thể hấp thụ, khiến vai trò bị mất giá."
+      },
+      {
+        "answer": "rise",
+        "q": "The diagram shows the optimists' argument about automation. Label 1 marks what happens to real incomes when the same output is produced with fewer workers. When a technology allows the same output to be produced with fewer workers, the cost of goods and services falls, real incomes ___, and consumers spend the surplus on new things.",
+        "type": "DLC",
+        "why": "Đoạn B: \"the cost of goods and services falls, real incomes rise, and consumers spend the surplus on new things\" — chi phí hàng hóa giảm, thu nhập thực tăng, người tiêu dùng chi phần dôi ra cho thứ mới."
+      },
+      {
+        "type": "TFNG",
+        "q": "The task-based view holds that wages depend on how much of a job remains distinctively human, not merely on whether the worker is still employed.",
+        "o": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "a": 0,
+        "why": "Đoạn D nêu rõ: tiền lương được quyết định ít bởi việc người lao động còn việc hay không, mà bởi bao nhiêu phần công việc còn mang tính riêng của con người — True."
+      },
+      {
+        "type": "TFNG",
+        "q": "Universal basic income has been tested in large-scale, long-term trials that prove it works.",
+        "o": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "a": 1,
+        "why": "Đoạn F: thu nhập cơ bản phổ quát mới chỉ được thử nghiệm trong các thí nghiệm nhỏ, ngắn hạn; tác động dài hạn vẫn là suy đoán chứ không phải kiến thức đã biết — nên khẳng định 'đã được chứng minh qua thử nghiệm lớn, dài hạn' là False."
+      },
+      {
+        "type": "MINFO",
+        "q": "Which paragraph says that the new jobs created by artificial intelligence may demand cognitive skills that displaced workers do not possess?",
+        "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "a": 2,
+        "why": "Đoạn C: \"the new jobs created by artificial intelligence may demand cognitive skills that displaced workers do not possess and cannot readily acquire late in life\" — thông tin này nằm ở đoạn C."
+      },
+      {
+        "type": "YNNG",
+        "q": "The writer believes that the gains from AI will be shared equally across all groups of workers.",
+        "o": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "options": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "a": 1,
+        "why": "Đoạn E: tác giả cho rằng lợi ích từ AI có thể tập trung vào người sở hữu hệ thống và số ít lao động có kỹ năng bổ trợ, trong khi lao động có nhiệm vụ dễ mã hóa chịu áp lực giảm lương — tức không chia đều — No."
+      },
+      {
+        "type": "MF",
+        "q": "Match each wave of automation to what it replaced. A The mechanical loom · B The assembly line · C The computer · D Artificial intelligence. Which one encroaches upon cognition itself — pattern recognition, language, judgement?",
+        "o": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "a": 3,
+        "why": "Đoạn A: \"intelligent systems encroach upon cognition itself — pattern recognition, language, judgement\" — hệ thống thông minh lấn sang nhận thức, khác với máy móc trước đây chủ yếu thay thế sức cơ bắp (D)."
+      },
+      {
+        "type": "MSEND",
+        "q": "Unlike the loom or the assembly line, modern AI systems threaten",
+        "o": [
+          "the price of consumer goods.",
+          "the supply of raw materials.",
+          "the cognitive capacities in which human workers once held an unassailable advantage.",
+          "only the jobs of unskilled manual labourers."
+        ],
+        "options": [
+          "the price of consumer goods.",
+          "the supply of raw materials.",
+          "the cognitive capacities in which human workers once held an unassailable advantage.",
+          "only the jobs of unskilled manual labourers."
+        ],
+        "a": 2,
+        "why": "Đoạn A: máy móc trước đây thay sức cơ bắp, còn hệ thống thông minh lấn sang nhận thức — nhận diện mẫu, ngôn ngữ, phán đoán."
+      },
+      {
+        "type": "MATCH",
+        "q": "Who argues that the appropriate response to AI is to let markets adjust while helping workers move into new jobs?",
+        "o": [
+          "The sceptics",
+          "The task-based economists",
+          "The policymakers proposing universal basic income",
+          "The optimists"
+        ],
+        "options": [
+          "The sceptics",
+          "The task-based economists",
+          "The policymakers proposing universal basic income",
+          "The optimists"
+        ],
+        "a": 3,
+        "why": "Đoạn B: phe lạc quan cho rằng AI chỉ là công cụ mới nhất của một quá trình quen thuộc, và phản ứng phù hợp là để thị trường điều chỉnh trong khi giúp người lao động chuyển sang việc làm mới."
+      },
+      {
+        "type": "SC",
+        "q": "Complete the sentence. Earlier machines chiefly replaced ______, whereas intelligent systems encroach upon cognition itself.",
+        "answer": "muscle",
+        "why": "Đoạn A viết nguyên văn: 'earlier machines chiefly replaced muscle, whereas intelligent systems encroach upon cognition itself' — đáp án đúng là 'muscle'."
+      }
+    ]
+  },
+  {
+    "topic": "Kinh tế hành vi và lựa chọn",
+    "level": "Band 7,5+",
+    "title": "Why We Choose Poorly: Behavioural Economics and the Architecture of Choice",
+    "text": "A. Classical economics rests on an elegant fiction: the rational actor. This hypothetical person weighs every option, calculates probabilities without error, resists temptation, and always chooses whatever best serves their long-term interests. The model has been extraordinarily productive, yet anyone who has eaten a second slice of cake while on a diet, or left a pension form uncompleted for months, knows that real human beings depart from it routinely. Behavioural economics begins from this gap between the model and the person, and asks a question that classical theory largely ignored: if people are predictably irrational, what follows?\n\nB. The departures from rationality are not random errors that cancel each other out; they follow systematic patterns. People feel losses roughly twice as keenly as equivalent gains, a tendency known as loss aversion, which explains why investors cling to falling shares and why homeowners resist selling at a price below what they once paid. People also discount the future steeply — a phenomenon called present bias — so that a reward tomorrow is worth far less than the same reward today, even when the delay is trivial. And when faced with complex choices, people rely on mental shortcuts that mislead them when the stakes are high and the information is unfamiliar. These are not signs of stupidity. They are the predictable output of a mind that evolved to make quick decisions under uncertainty, not to solve optimisation problems.\n\nC. The most influential practical insight to emerge from these findings is the power of defaults. When employees are automatically enrolled in a pension scheme, with the option to opt out, participation rates rise dramatically compared with schemes that require workers to opt in — even though the financial cost of ticking a box is negligible. The same logic applies to organ donation: countries in which citizens are presumed to be donors unless they explicitly object record far higher consent rates than countries that require an active decision to donate. In both cases, nothing has been forbidden and no incentive has changed; what has changed is the path of least resistance. Behavioural economists call this deliberate design of the decision environment choice architecture, and its gentlest instrument the nudge — a small change that steers people towards better choices while preserving their freedom to choose otherwise.\n\nD. Enthusiasts argue that nudges offer policymakers something close to a free lunch: better outcomes without coercion, mandates or large public spending. A cafeteria that places fruit at eye level and sugary drinks at the back sells more fruit. Because nudges work with human psychology rather than against it, their defenders claim, they are more humane than the blunt instruments of tax and prohibition. Yet this very effectiveness is what troubles the critics. If a choice architect can predictably steer behaviour without people noticing, the line between helping and manipulating becomes difficult to draw, and the question of who decides what counts as a better choice becomes unavoidable.\n\nE. That question is sharper than it first appears. A nudge towards saving for retirement seems uncontroversial, but the same technique could steer citizens towards political opinions, commercial products or medical decisions that serve the nudger rather than the nudged. The behavioural economist has no neutral vantage point from which to answer what counts as a good choice. Critics therefore insist that nudges should be transparent — people should be able to recognise that they are being nudged and why — and that the most consequential decisions should remain subject to democratic debate rather than quietly engineered by experts. Transparency, however, may weaken the nudge itself: a default that is announced as a deliberate attempt to influence behaviour invites precisely the resistance that the unannounced default avoids.\n\nF. There is a further difficulty, less discussed but arguably more important: nudges address the symptoms of poor decision-making while leaving its deeper causes untouched. Automatically enrolling workers in a pension improves their retirement income, but it does little to help them understand compound interest, evaluate investment risk or resist the marketing of unsuitable financial products. Some researchers therefore argue that the field has overinvested in clever tweaks to the environment and underinvested in building people's actual competence — financial literacy and statistical reasoning. A population that can only choose well when the choice is arranged for it remains dependent on the arranger, and the arranger may not always be benevolent.\n\nG. None of this diminishes the achievement of behavioural economics, which has permanently altered how economists think about human nature. The rational actor has not been discarded — it remains a useful benchmark, a way of describing how people would behave if they had unlimited time, information and self-control. But it is now understood as a benchmark, not a description, and policy designed on the assumption that citizens resemble it is recognised as policy designed for people who do not exist. The enduring lesson is subtler than either the enthusiasts or the critics allow: human beings are neither the flawless calculators of the textbooks nor the helpless victims of their biases, but creatures whose choices depend profoundly on the context in which those choices are made — and context, unlike human nature, can be deliberately and responsibly designed.",
+    "questions": [
+      {
+        "a": 0,
+        "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "q": "Which paragraph introduces behavioural economics as the study of the gap between the rational-actor model and real human behaviour?",
+        "type": "MH",
+        "why": "Đoạn A mở đầu: kinh tế hành vi bắt đầu từ khoảng cách giữa mô hình người duy lý và con người thật — người ăn thêm bánh khi đang ăn kiêng, để đơn lương hưu chưa điền hàng tháng."
+      },
+      {
+        "type": "MC",
+        "q": "Why, according to paragraph B, do investors hold on to falling shares?",
+        "o": [
+          "Because they do not understand what shares are.",
+          "Because selling shares is legally forbidden in most countries.",
+          "Because falling shares always recover their value eventually.",
+          "Because losses are felt roughly twice as keenly as equivalent gains."
+        ],
+        "options": [
+          "Because they do not understand what shares are.",
+          "Because selling shares is legally forbidden in most countries.",
+          "Because falling shares always recover their value eventually.",
+          "Because losses are felt roughly twice as keenly as equivalent gains."
+        ],
+        "a": 3,
+        "why": "Đoạn B: do ác cảm mất mát (loss aversion) — người ta cảm nhận mất mát mạnh gấp đôi lợi ích tương đương, nên nhà đầu tư bám giữ cổ phiếu đang rớt giá."
+      },
+      {
+        "a": 2,
+        "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "q": "Which paragraph gives the pension and organ-donation examples to show the power of defaults?",
+        "type": "MINFO",
+        "why": "Đoạn C đưa hai ví dụ đăng ký tự động vào quỹ hưu trí và mặc định hiến tạng để cho thấy sức mạnh của lựa chọn mặc định (defaults)."
+      },
+      {
+        "answer": "compound interest",
+        "q": "Complete the sentence. Automatically enrolling workers in a pension improves their retirement income, but it does little to help them understand ___.",
+        "type": "COMP",
+        "why": "Đoạn F: 'it does little to help them understand compound interest, evaluate investment risk or resist the marketing of unsuitable financial products' — ghi danh tự động giúp thu nhập hưu trí nhưng ít giúp người ta hiểu lãi kép."
+      },
+      {
+        "answer": "benchmark",
+        "q": "According to paragraph G, what does the rational actor remain: a useful ___?",
+        "type": "SAQ",
+        "why": "Đoạn G: \"The rational actor has not been discarded — it remains a useful benchmark\" — mô hình người duy lý vẫn là một chuẩn mực hữu ích, không phải một mô tả về con người thật."
+      },
+      {
+        "type": "TFNG",
+        "q": "Countries with presumed-consent organ donation record far higher consent rates than countries requiring an active decision to donate.",
+        "o": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "a": 0,
+        "why": "Đoạn C nêu rõ: các nước mặc định công dân là người hiến tạng trừ khi từ chối có tỉ lệ đồng ý cao hơn nhiều so với các nước yêu cầu quyết định chủ động hiến — True."
+      },
+      {
+        "answer": "dramatically",
+        "q": "Complete the sentence. When employees are automatically enrolled in a pension scheme, with the option to opt out, participation rates rise ___ compared with schemes that require workers to opt in.",
+        "type": "COMP",
+        "why": "Đoạn C: \"participation rates rise dramatically compared with schemes that require workers to opt in\" — tỉ lệ tham gia tăng mạnh khi đăng ký tự động so với khi phải tự đăng ký."
+      },
+      {
+        "type": "YNNG",
+        "q": "The writer believes that nudges address only the symptoms of poor decision-making, not its deeper causes.",
+        "o": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "options": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "a": 0,
+        "why": "Đoạn F: tác giả viết thẳng rằng nudge chỉ xử lý triệu chứng của việc quyết định kém — \"nudges address the symptoms of poor decision-making while leaving its deeper causes untouched\" — nên đáp án là Yes."
+      },
+      {
+        "type": "YNNG",
+        "q": "The writer believes that experts have a neutral standpoint from which to decide what counts as a good choice for citizens.",
+        "o": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "options": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "a": 1,
+        "why": "Đoạn E: tác giả nói rõ nhà kinh tế hành vi không có điểm nhìn trung lập để trả lời thế nào là lựa chọn tốt — nên quan điểm này là No."
+      },
+      {
+        "type": "MSEND",
+        "q": "Behavioural economists argue that departures from rationality are systematic, because",
+        "o": [
+          "people are too stupid to make any good decisions.",
+          "classical economics has proved that human beings are flawless calculators.",
+          "governments deliberately design every choice environment.",
+          "they follow predictable patterns such as loss aversion and present bias, rather than being random errors."
+        ],
+        "options": [
+          "people are too stupid to make any good decisions.",
+          "classical economics has proved that human beings are flawless calculators.",
+          "governments deliberately design every choice environment.",
+          "they follow predictable patterns such as loss aversion and present bias, rather than being random errors."
+        ],
+        "a": 3,
+        "why": "Đoạn B: các lệch lạc khỏi tính duy lý không phải lỗi ngẫu nhiên triệt tiêu lẫn nhau; chúng tuân theo quy luật có hệ thống như ác cảm mất mát và thiên kiến hiện tại."
+      },
+      {
+        "type": "MATCH",
+        "q": "Who would most likely support placing fruit at eye level in a cafeteria while leaving sugary drinks available?",
+        "o": [
+          "A classical economist who trusts only taxes",
+          "A researcher focused on financial literacy",
+          "An enthusiast for nudges",
+          "A critic worried about manipulation"
+        ],
+        "options": [
+          "A classical economist who trusts only taxes",
+          "A researcher focused on financial literacy",
+          "An enthusiast for nudges",
+          "A critic worried about manipulation"
+        ],
+        "a": 2,
+        "why": "Đoạn D: người ủng hộ nudge cho rằng sắp đặt căng-tin để trái cây ngang tầm mắt và đồ uống ngọt ở phía sau là cách cải thiện kết quả mà không ép buộc, không cấm đoán."
+      },
+      {
+        "type": "MATCH",
+        "q": "Who argues that a population which can only choose well when choices are arranged for it remains dependent on the arranger?",
+        "o": [
+          "Enthusiasts who see nudges as a free lunch",
+          "Classical economists defending the rational actor",
+          "Policymakers who prefer taxation to nudging",
+          "Researchers who favour building people's competence over clever environmental tweaks"
+        ],
+        "options": [
+          "Enthusiasts who see nudges as a free lunch",
+          "Classical economists defending the rational actor",
+          "Policymakers who prefer taxation to nudging",
+          "Researchers who favour building people's competence over clever environmental tweaks"
+        ],
+        "a": 3,
+        "why": "Đoạn F: một số nhà nghiên cứu cho rằng lĩnh vực này đầu tư quá nhiều vào mẹo sắp đặt môi trường và quá ít vào việc xây dựng năng lực thật; dân chúng chỉ chọn tốt khi lựa chọn được sắp đặt sẵn thì vẫn phụ thuộc vào người sắp đặt."
+      },
+      {
+        "type": "SC",
+        "q": "Complete the sentence. People feel losses roughly twice as keenly as equivalent gains, a tendency known as ______.",
+        "answer": "loss aversion",
+        "why": "Đoạn B viết nguyên văn: 'People feel losses roughly twice as keenly as equivalent gains, a tendency known as loss aversion' — đáp án đúng là 'loss aversion'."
+      }
+    ]
+  },
+  {
+    "topic": "Chỉnh sửa gen và y sinh",
+    "level": "Band 7,5+",
+    "title": "Rewriting the Code of Life: The Promise and Peril of Gene Editing",
+    "text": "A. For most of medical history, physicians could treat the consequences of a faulty gene but not the fault itself. A child born with sickle-cell disease could receive transfusions, pain relief and careful monitoring, yet the single-letter error in their DNA that distorted their red blood cells remained untouched. That boundary began to dissolve in 2012, when researchers demonstrated that a bacterial defence system called CRISPR could be repurposed into a precise editing tool for the genomes of other organisms. Within a decade, the technology had moved from laboratory curiosity to approved therapy: patients with sickle-cell disease began receiving treatments in which their own stem cells were edited outside the body and returned, freeing many of them from transfusions.\n\nB. The scientific appeal of CRISPR is deceptively simple. A short guide molecule directs a cutting enzyme to a chosen sequence of DNA, the cell's own repair machinery is invoked, and the targeted section is disabled, corrected or replaced. The analogy most often offered is that of a word processor's find-and-replace function applied to the book of life. Yet the analogy is misleading in an important respect: a word processor can undo a mistake, whereas an edit to a living genome is difficult to reverse and impossible to confine with certainty to its intended target. The cutting enzyme sometimes acts at sites resembling the target, producing off-target changes whose consequences may not appear for years, and a proportion of cells may be edited differently from their neighbours, creating a mosaic whose long-term behaviour is hard to predict.\n\nC. These technical uncertainties divide the applications of gene editing into two categories that could hardly be more different in their ethical weight. Somatic editing alters the cells of a single patient — blood stem cells, for instance — and its effects die with that patient. Germline editing, by contrast, alters embryos, eggs or sperm, so that the change is inherited by every cell of the resulting person and passed on to their descendants. The first category is now broadly accepted as a legitimate extension of medicine, governed by the same principles as any experimental treatment. The second remains, in most jurisdictions, either prohibited or subject to a moratorium, not because scientists doubt its eventual feasibility, but because a single intervention would rewrite the genetic inheritance of people who cannot consent to it.\n\nD. The distinction was tested dramatically in 2018, when a Chinese biophysicist announced that he had created the world's first gene-edited babies, twin girls whose embryos he had altered in an attempt to confer resistance to HIV. The reaction was swift and almost universally condemnatory: the experiment had been conducted in secrecy, without credible ethical approval, for a condition that existing medicine could already prevent, and with a genetic change whose effects on the children's health were unknown. The scientist was imprisoned, and the episode is now widely cited as a cautionary tale. Yet some observers draw a subtler lesson from it. The scandal, they argue, was not that the technology failed — the children appear healthy — but that it worked well enough to be attempted before society had agreed on the circumstances, if any, in which it should be used.\n\nE. Supporters of germline editing contend that a categorical ban would itself be ethically questionable. There are genetic conditions so severe that preventing them at the embryonic stage may one day be the most humane option available. They note, moreover, that parents already shape their children's genetic inheritance through embryo selection in fertility clinics, choosing among embryos on the basis of genetic tests; editing, on this view, differs in degree rather than in kind. Critics reply that the comparison is false comfort: selection chooses among the genetic combinations that nature and the parents have already produced, whereas editing creates combinations that have never existed, with consequences that no trial can fully anticipate before the first edited child is born.\n\nF. Beyond the ethics of individual cases lies a question of distribution. The first approved gene-editing therapies cost millions of dollars per patient, placing them beyond the reach of all but the wealthiest health systems — and sickle-cell disease, the condition they treat most dramatically, is concentrated precisely in sub-Saharan Africa and other regions where health budgets are thinnest. A technology that cures a disease of the poor at a price only the rich can pay risks becoming a symbol of medical inequality rather than a triumph over it. Some propose collective price negotiation, or that the patents behind such therapies should be licensed in exchange for public funding; others argue that prices will fall as manufacturing improves, as they have for earlier breakthroughs. The history of expensive medicines gives both sides reason for confidence and for doubt.\n\nG. What gene editing ultimately reveals is that the hardest questions raised by a new technology are rarely technical. The science of cutting DNA is advancing faster than the collective capacity to decide what should be cut, by whom, and for whose benefit. That gap will not be closed by scientists alone, nor by ethicists, lawyers or theologians working in isolation; it requires a public conversation of a kind that democratic societies have rarely managed well. The code of life can now be rewritten. Whether it should be, and in whose handwriting, remains the question that will define medicine in the century ahead.",
+    "questions": [
+      {
+        "type": "MC",
+        "q": "What does the writer present as the historic significance of CRISPR?",
+        "o": [
+          "It allowed physicians, for the first time, to correct the genetic fault itself rather than merely treat its consequences.",
+          "It made all genetic diseases curable within a decade.",
+          "It replaced the need for blood transfusions in every patient with sickle-cell disease.",
+          "It proved that bacterial defence systems cannot be used in human medicine."
+        ],
+        "options": [
+          "It allowed physicians, for the first time, to correct the genetic fault itself rather than merely treat its consequences.",
+          "It made all genetic diseases curable within a decade.",
+          "It replaced the need for blood transfusions in every patient with sickle-cell disease.",
+          "It proved that bacterial defence systems cannot be used in human medicine."
+        ],
+        "a": 0,
+        "why": "Đoạn A: trước đây bác sĩ chỉ chữa hậu quả của gen lỗi; CRISPR cho phép sửa chính lỗi đó — bệnh nhân hồng cầu hình liềm được chỉnh sửa tế bào gốc rồi truyền lại, nhiều người thoát khỏi truyền máu."
+      },
+      {
+        "a": 2,
+        "o": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "q": "Match each comparison to what it describes. A A word processor's find-and-replace function · B A single-letter error in DNA · C An edit to a living genome · D A bacterial defence system. Which one is described as hard to reverse and impossible to confine with certainty to its intended target?",
+        "type": "MF",
+        "why": "Đoạn B: chỉnh sửa hệ gen sống \"is difficult to reverse and impossible to confine with certainty to its intended target\" — khác với trình xử lý văn bản có thể hoàn tác lỗi (C)."
+      },
+      {
+        "type": "MC",
+        "q": "What is the crucial difference between somatic and germline editing, according to paragraph C?",
+        "o": [
+          "Somatic editing is cheaper than germline editing.",
+          "Somatic editing alters embryos, while germline editing alters blood cells.",
+          "Somatic edits affect only one patient and die with them, while germline edits are inherited by descendants who cannot consent.",
+          "Somatic editing is illegal everywhere, while germline editing is legal."
+        ],
+        "options": [
+          "Somatic editing is cheaper than germline editing.",
+          "Somatic editing alters embryos, while germline editing alters blood cells.",
+          "Somatic edits affect only one patient and die with them, while germline edits are inherited by descendants who cannot consent.",
+          "Somatic editing is illegal everywhere, while germline editing is legal."
+        ],
+        "a": 2,
+        "why": "Đoạn C: chỉnh sửa soma chỉ đổi tế bào của một bệnh nhân và mất đi cùng người đó; chỉnh sửa dòng mầm đổi phôi/trứng/tinh trùng nên thay đổi được di truyền cho mọi tế bào của người đó và con cháu họ."
+      },
+      {
+        "answer": "millions",
+        "q": "Complete the table about the first gene-editing therapies. Cost per patient: ___ of dollars. Disease treated most dramatically: sickle-cell disease.",
+        "type": "TCOMP",
+        "why": "Đoạn F: \"The first approved gene-editing therapies cost millions of dollars per patient\" — liệu pháp đầu tiên tốn hàng triệu đô la mỗi bệnh nhân. (Lưu ý: bài không nói hơn mười triệu — xem câu TFNG về con số này.)"
+      },
+      {
+        "type": "MH",
+        "q": "Which paragraph describes the 2018 experiment in which a Chinese biophysicist announced the world's first gene-edited babies?",
+        "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        "a": 3,
+        "why": "Đoạn D kể vụ việc năm 2018: một nhà vật lý sinh học Trung Quốc tuyên bố tạo ra hai bé gái chỉnh sửa gen đầu tiên, thí nghiệm tiến hành bí mật, không có phê duyệt đạo đức đáng tin."
+      },
+      {
+        "type": "TFNG",
+        "q": "Supporters of germline editing argue that embryo selection in fertility clinics is fundamentally different in kind from gene editing.",
+        "o": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "a": 1,
+        "why": "Đoạn E: người ủng hộ cho rằng chọn phôi và chỉnh sửa chỉ khác nhau về mức độ chứ không khác về bản chất (differs in degree rather than in kind); quan điểm 'khác hẳn về bản chất' là của phe phê phán — nên câu này là False."
+      },
+      {
+        "type": "TFNG",
+        "q": "The first approved gene-editing therapies cost more than ten million dollars per patient.",
+        "o": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "a": 2,
+        "why": "Đoạn F chỉ nói các liệu pháp chỉnh sửa gen đầu tiên được phê duyệt \"cost millions of dollars per patient\" mà không đưa con số cụ thể nào — bài không nói giá hơn mười triệu đô la, nên đáp án là Not Given."
+      },
+      {
+        "type": "YNNG",
+        "q": "The writer believes that deciding whether and how to use gene editing requires open public discussion.",
+        "o": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "options": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "a": 0,
+        "why": "Đoạn G: tác giả viết thẳng rằng khoảng trống này \"requires a public conversation of a kind that democratic societies have rarely managed well\" — việc quyết định cần đối thoại công khai, nên đáp án là Yes."
+      },
+      {
+        "type": "YNNG",
+        "q": "The writer believes that the hardest questions raised by gene editing are technical rather than moral or social.",
+        "o": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "options": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "a": 1,
+        "why": "Đoạn G: tác giả nói rõ những câu hỏi khó nhất mà công nghệ mới đặt ra hiếm khi mang tính kỹ thuật — khoa học cắt DNA tiến nhanh hơn năng lực chung quyết định nên cắt gì, ai cắt, vì lợi ích của ai — No."
+      },
+      {
+        "answer": "prevent",
+        "q": "Complete the table about the 2018 gene-editing case. The experiment: carried out in secrecy, without credible ethical approval. The condition: HIV, which existing medicine could already ___.",
+        "type": "TCOMP",
+        "why": "Đoạn D: thí nghiệm được tiến hành \"for a condition that existing medicine could already prevent\" — cho một bệnh trạng mà y học hiện có đã phòng ngừa được."
+      },
+      {
+        "type": "MSEND",
+        "q": "Critics of germline editing reply that editing differs from embryo selection, because editing",
+        "o": [
+          "is cheaper and simpler than selecting among embryos.",
+          "has been practised safely for centuries.",
+          "only affects the patient being treated.",
+          "creates genetic combinations that have never existed, with consequences no trial can fully anticipate."
+        ],
+        "options": [
+          "is cheaper and simpler than selecting among embryos.",
+          "has been practised safely for centuries.",
+          "only affects the patient being treated.",
+          "creates genetic combinations that have never existed, with consequences no trial can fully anticipate."
+        ],
+        "a": 3,
+        "why": "Đoạn E: phe phê phán nói chọn phôi chỉ chọn trong các tổ hợp gen mà tự nhiên và cha mẹ đã tạo ra, còn chỉnh sửa tạo ra tổ hợp chưa từng tồn tại, với hậu quả mà không thử nghiệm nào lường trước đầy đủ được."
+      },
+      {
+        "type": "MATCH",
+        "q": "Who argues that the scandal of 2018 was not that the technology failed, but that it worked well enough to be attempted before society had agreed on when it should be used?",
+        "o": [
+          "The governments negotiating drug prices",
+          "Some observers who draw a subtler lesson from the episode",
+          "The scientist who conducted the experiment",
+          "The critics of embryo selection"
+        ],
+        "options": [
+          "The governments negotiating drug prices",
+          "Some observers who draw a subtler lesson from the episode",
+          "The scientist who conducted the experiment",
+          "The critics of embryo selection"
+        ],
+        "a": 1,
+        "why": "Đoạn D: một số người quan sát rút ra bài học tinh tế hơn — vụ bê bối không phải vì công nghệ thất bại (các bé dường như khỏe mạnh) mà vì nó đủ hiệu quả để bị thử trước khi xã hội thống nhất về hoàn cảnh sử dụng."
+      },
+      {
+        "type": "SC",
+        "q": "Complete the sentence. A child born with sickle-cell disease could receive transfusions, yet the single-letter error in their DNA that distorted their ______ remained untouched.",
+        "answer": "red blood cells",
+        "why": "Đoạn A viết nguyên văn: 'the single-letter error in their DNA that distorted their red blood cells remained untouched' — đáp án đúng là 'red blood cells'."
+      },
+      {
+        "type": "SC",
+        "q": "Complete the sentence. Germline editing alters embryos, eggs or sperm, so that the change is inherited by every cell of the resulting person and passed on to their ______.",
+        "answer": "descendants",
+        "why": "Đoạn C viết nguyên văn: 'so that the change is inherited by every cell of the resulting person and passed on to their descendants' — đáp án đúng là 'descendants'."
+      }
+    ]
+  }
+]

@@ -1,0 +1,10058 @@
+{
+ "乙": {
+  "seq": "5",
+  "page": 9,
+  "countLabel": 1,
+  "ok": true
+ },
+ "丁": {
+  "seq": "12",
+  "page": 9,
+  "countLabel": 2,
+  "ok": true
+ },
+ "厂": {
+  "seq": "13",
+  "page": 9,
+  "countLabel": 2,
+  "ok": true
+ },
+ "入": {
+  "seq": "34",
+  "page": 9,
+  "countLabel": 2,
+  "ok": true
+ },
+ "力": {
+  "seq": "53",
+  "page": 9,
+  "countLabel": 2,
+  "ok": true
+ },
+ "刀": {
+  "seq": "53",
+  "page": 9,
+  "countLabel": 2,
+  "ok": true
+ },
+ "又": {
+  "seq": "54",
+  "page": 9,
+  "countLabel": 2,
+  "ok": true
+ },
+ "于": {
+  "seq": "112",
+  "page": 10,
+  "countLabel": 3,
+  "ok": true
+ },
+ "亏": {
+  "seq": "115",
+  "page": 10,
+  "countLabel": 3,
+  "ok": true
+ },
+ "士": {
+  "seq": "121",
+  "page": 10,
+  "countLabel": 3,
+  "ok": true
+ },
+ "才": {
+  "seq": "123",
+  "page": 10,
+  "countLabel": 3,
+  "ok": true
+ },
+ "寸": {
+  "seq": "124",
+  "page": 10,
+  "countLabel": 3,
+  "ok": true
+ },
+ "与": {
+  "seq": "151",
+  "page": 10,
+  "countLabel": 3,
+  "ok": true
+ },
+ "万": {
+  "seq": "153",
+  "page": 10,
+  "countLabel": 3,
+  "ok": true
+ },
+ "亿": {
+  "seq": "325",
+  "page": 10,
+  "countLabel": 3,
+  "ok": true
+ },
+ "夕": {
+  "seq": "354",
+  "page": 11,
+  "countLabel": 3,
+  "ok": true
+ },
+ "久": {
+  "seq": "354",
+  "page": 11,
+  "countLabel": 3,
+  "ok": true
+ },
+ "勺": {
+  "seq": "354",
+  "page": 11,
+  "countLabel": 3,
+  "ok": true
+ },
+ "凡": {
+  "seq": "354",
+  "page": 11,
+  "countLabel": 3,
+  "ok": true
+ },
+ "及": {
+  "seq": "354",
+  "page": 11,
+  "countLabel": 3,
+  "ok": true
+ },
+ "广": {
+  "seq": "413",
+  "page": 11,
+  "countLabel": 3,
+  "ok": true
+ },
+ "亡": {
+  "seq": "415",
+  "page": 11,
+  "countLabel": 3,
+  "ok": true
+ },
+ "义": {
+  "seq": "434",
+  "page": 11,
+  "countLabel": 3,
+  "ok": true
+ },
+ "之": {
+  "seq": "454",
+  "page": 11,
+  "countLabel": 3,
+  "ok": true
+ },
+ "己": {
+  "seq": "515",
+  "page": 11,
+  "countLabel": 3,
+  "ok": true
+ },
+ "已": {
+  "seq": "515",
+  "page": 11,
+  "countLabel": 3,
+  "ok": true
+ },
+ "弓": {
+  "seq": "515",
+  "page": 11,
+  "countLabel": 3,
+  "ok": true
+ },
+ "卫": {
+  "seq": "521",
+  "page": 11,
+  "countLabel": 3,
+  "ok": true
+ },
+ "叉": {
+  "seq": "544",
+  "page": 12,
+  "countLabel": 3,
+  "ok": true
+ },
+ "乡": {
+  "seq": "553",
+  "page": 12,
+  "countLabel": 3,
+  "ok": true
+ },
+ "丰": {
+  "seq": "1112",
+  "page": 12,
+  "countLabel": 4,
+  "ok": true
+ },
+ "井": {
+  "seq": "1132",
+  "page": 12,
+  "countLabel": 4,
+  "ok": true
+ },
+ "云": {
+  "seq": "1154",
+  "page": 12,
+  "countLabel": 4,
+  "ok": true
+ },
+ "无": {
+  "seq": "1135",
+  "page": 12,
+  "countLabel": 4,
+  "ok": true
+ },
+ "专": {
+  "seq": "1154",
+  "page": 12,
+  "countLabel": 4,
+  "ok": true
+ },
+ "扎": {
+  "seq": "1215",
+  "page": 12,
+  "countLabel": 4,
+  "ok": true
+ },
+ "艺": {
+  "seq": "1225",
+  "page": 12,
+  "countLabel": 4,
+  "ok": true
+ },
+ "支": {
+  "seq": "1254",
+  "page": 12,
+  "countLabel": 4,
+  "ok": true
+ },
+ "厅": {
+  "seq": "1312",
+  "page": 12,
+  "countLabel": 4,
+  "ok": true
+ },
+ "区": {
+  "seq": "1345",
+  "page": 13,
+  "countLabel": 4,
+  "ok": true
+ },
+ "历": {
+  "seq": "1353",
+  "page": 13,
+  "countLabel": 4,
+  "ok": true
+ },
+ "尤": {
+  "seq": "1354",
+  "page": 13,
+  "countLabel": 4,
+  "ok": true
+ },
+ "匹": {
+  "seq": "1355",
+  "page": 13,
+  "countLabel": 4,
+  "ok": true
+ },
+ "巨": {
+  "seq": "1515",
+  "page": 13,
+  "countLabel": 4,
+  "ok": true
+ },
+ "切": {
+  "seq": "1553",
+  "page": 13,
+  "countLabel": 4,
+  "ok": true
+ },
+ "互": {
+  "seq": "1551",
+  "page": 13,
+  "countLabel": 4,
+  "ok": true
+ },
+ "止": {
+  "seq": "2121",
+  "page": 13,
+  "countLabel": 4,
+  "ok": true
+ },
+ "贝": {
+  "seq": "2534",
+  "page": 14,
+  "countLabel": 4,
+  "ok": true
+ },
+ "升": {
+  "seq": "3132",
+  "page": 14,
+  "countLabel": 4,
+  "ok": true
+ },
+ "仁": {
+  "seq": "3211",
+  "page": 14,
+  "countLabel": 4,
+  "ok": true
+ },
+ "片": {
+  "seq": "3215",
+  "page": 14,
+  "countLabel": 4,
+  "ok": true
+ },
+ "化": {
+  "seq": "3235",
+  "page": 14,
+  "countLabel": 4,
+  "ok": true
+ },
+ "仍": {
+  "seq": "3253",
+  "page": 14,
+  "countLabel": 4,
+  "ok": true
+ },
+ "币": {
+  "seq": "3252",
+  "page": 14,
+  "countLabel": 4,
+  "ok": true
+ },
+ "仅": {
+  "seq": "3254",
+  "page": 14,
+  "countLabel": 4,
+  "ok": true
+ },
+ "反": {
+  "seq": "3354",
+  "page": 15,
+  "countLabel": 4,
+  "ok": true
+ },
+ "介": {
+  "seq": "3432",
+  "page": 15,
+  "countLabel": 4,
+  "ok": true
+ },
+ "父": {
+  "seq": "3434",
+  "page": 15,
+  "countLabel": 4,
+  "ok": true
+ },
+ "凶": {
+  "seq": "3452",
+  "page": 15,
+  "countLabel": 4,
+  "ok": true
+ },
+ "仓": {
+  "seq": "3455",
+  "page": 15,
+  "countLabel": 4,
+  "ok": true
+ },
+ "乏": {
+  "seq": "3454",
+  "page": 15,
+  "countLabel": 4,
+  "ok": true
+ },
+ "欠": {
+  "seq": "3534",
+  "page": 15,
+  "countLabel": 4,
+  "ok": true
+ },
+ "风": {
+  "seq": "3534",
+  "page": 15,
+  "countLabel": 4,
+  "ok": true
+ },
+ "乌": {
+  "seq": "3551",
+  "page": 15,
+  "countLabel": 4,
+  "ok": true
+ },
+ "为": {
+  "seq": "4354",
+  "page": 16,
+  "countLabel": 4,
+  "ok": true
+ },
+ "斗": {
+  "seq": "4412",
+  "page": 16,
+  "countLabel": 4,
+  "ok": true
+ },
+ "忆": {
+  "seq": "4425",
+  "page": 16,
+  "countLabel": 4,
+  "ok": true
+ },
+ "计": {
+  "seq": "4512",
+  "page": 16,
+  "countLabel": 4,
+  "ok": true
+ },
+ "户": {
+  "seq": "4513",
+  "page": 16,
+  "countLabel": 4,
+  "ok": true
+ },
+ "订": {
+  "seq": "4512",
+  "page": 16,
+  "countLabel": 4,
+  "ok": true
+ },
+ "引": {
+  "seq": "5152",
+  "page": 16,
+  "countLabel": 4,
+  "ok": true
+ },
+ "丑": {
+  "seq": "5211",
+  "page": 16,
+  "countLabel": 4,
+  "ok": true
+ },
+ "巴": {
+  "seq": "5215",
+  "page": 17,
+  "countLabel": 4,
+  "ok": true
+ },
+ "队": {
+  "seq": "5234",
+  "page": 17,
+  "countLabel": 4,
+  "ok": true
+ },
+ "办": {
+  "seq": "5344",
+  "page": 17,
+  "countLabel": 4,
+  "ok": true
+ },
+ "允": {
+  "seq": "5435",
+  "page": 17,
+  "countLabel": 4,
+  "ok": true
+ },
+ "予": {
+  "seq": "5452",
+  "page": 17,
+  "countLabel": 4,
+  "ok": true
+ },
+ "劝": {
+  "seq": "5453",
+  "page": 17,
+  "countLabel": 4,
+  "ok": true
+ },
+ "双": {
+  "seq": "5454",
+  "page": 17,
+  "countLabel": 4,
+  "ok": true
+ },
+ "幻": {
+  "seq": "5545",
+  "page": 17,
+  "countLabel": 4,
+  "ok": true
+ },
+ "玉": {
+  "seq": "11214",
+  "page": 17,
+  "countLabel": 5,
+  "ok": true
+ },
+ "刊": {
+  "seq": "11222",
+  "page": 17,
+  "countLabel": 5,
+  "ok": true
+ },
+ "未": {
+  "seq": "11234",
+  "page": 17,
+  "countLabel": 5,
+  "ok": true
+ },
+ "示": {
+  "seq": "11234",
+  "page": 17,
+  "countLabel": 5,
+  "ok": true
+ },
+ "末": {
+  "seq": "11234",
+  "page": 17,
+  "countLabel": 5,
+  "ok": true
+ },
+ "击": {
+  "seq": "11252",
+  "page": 17,
+  "countLabel": 5,
+  "ok": true
+ },
+ "巧": {
+  "seq": "12115",
+  "page": 18,
+  "countLabel": 5,
+  "ok": true
+ },
+ "扑": {
+  "seq": "12124",
+  "page": 18,
+  "countLabel": 5,
+  "ok": true
+ },
+ "功": {
+  "seq": "12153",
+  "page": 18,
+  "countLabel": 5,
+  "ok": true
+ },
+ "扔": {
+  "seq": "12153",
+  "page": 18,
+  "countLabel": 5,
+  "ok": true
+ },
+ "世": {
+  "seq": "12215",
+  "page": 18,
+  "countLabel": 5,
+  "ok": true
+ },
+ "艾": {
+  "seq": "12234",
+  "page": 18,
+  "countLabel": 5,
+  "ok": true
+ },
+ "节": {
+  "seq": "12252",
+  "page": 18,
+  "countLabel": 5,
+  "ok": true
+ },
+ "古": {
+  "seq": "12251",
+  "page": 18,
+  "countLabel": 5,
+  "ok": true
+ },
+ "术": {
+  "seq": "12344",
+  "page": 18,
+  "countLabel": 5,
+  "ok": true
+ },
+ "可": {
+  "seq": "12512",
+  "page": 18,
+  "countLabel": 5,
+  "ok": true
+ },
+ "厉": {
+  "seq": "13153",
+  "page": 18,
+  "countLabel": 5,
+  "ok": true
+ },
+ "布": {
+  "seq": "13252",
+  "page": 19,
+  "countLabel": 5,
+  "ok": true
+ },
+ "龙": {
+  "seq": "13534",
+  "page": 19,
+  "countLabel": 5,
+  "ok": true
+ },
+ "平": {
+  "seq": "14312",
+  "page": 19,
+  "countLabel": 5,
+  "ok": true
+ },
+ "灭": {
+  "seq": "14334",
+  "page": 19,
+  "countLabel": 5,
+  "ok": true
+ },
+ "卡": {
+  "seq": "21124",
+  "page": 19,
+  "countLabel": 5,
+  "ok": true
+ },
+ "占": {
+  "seq": "21251",
+  "page": 19,
+  "countLabel": 5,
+  "ok": true
+ },
+ "帅": {
+  "seq": "23252",
+  "page": 19,
+  "countLabel": 5,
+  "ok": true
+ },
+ "归": {
+  "seq": "23511",
+  "page": 19,
+  "countLabel": 5,
+  "ok": true
+ },
+ "旦": {
+  "seq": "25111",
+  "page": 19,
+  "countLabel": 5,
+  "ok": true
+ },
+ "且": {
+  "seq": "25111",
+  "page": 19,
+  "countLabel": 5,
+  "ok": true
+ },
+ "叶": {
+  "seq": "25112",
+  "page": 19,
+  "countLabel": 5,
+  "ok": true
+ },
+ "甲": {
+  "seq": "25112",
+  "page": 19,
+  "countLabel": 5,
+  "ok": true
+ },
+ "申": {
+  "seq": "25112",
+  "page": 20,
+  "countLabel": 5,
+  "ok": true
+ },
+ "由": {
+  "seq": "25121",
+  "page": 20,
+  "countLabel": 5,
+  "ok": true
+ },
+ "只": {
+  "seq": "25134",
+  "page": 20,
+  "countLabel": 5,
+  "ok": true
+ },
+ "史": {
+  "seq": "25134",
+  "page": 20,
+  "countLabel": 5,
+  "ok": true
+ },
+ "央": {
+  "seq": "25134",
+  "page": 20,
+  "countLabel": 5,
+  "ok": true
+ },
+ "兄": {
+  "seq": "25135",
+  "page": 20,
+  "countLabel": 5,
+  "ok": true
+ },
+ "另": {
+  "seq": "25153",
+  "page": 20,
+  "countLabel": 5,
+  "ok": true
+ },
+ "叹": {
+  "seq": "25154",
+  "page": 20,
+  "countLabel": 5,
+  "ok": true
+ },
+ "失": {
+  "seq": "31134",
+  "page": 21,
+  "countLabel": 5,
+  "ok": true
+ },
+ "仗": {
+  "seq": "32134",
+  "page": 21,
+  "countLabel": 5,
+  "ok": true
+ },
+ "代": {
+  "seq": "32154",
+  "page": 21,
+  "countLabel": 5,
+  "ok": true
+ },
+ "仪": {
+  "seq": "32434",
+  "page": 21,
+  "countLabel": 5,
+  "ok": true
+ },
+ "仔": {
+  "seq": "32521",
+  "page": 21,
+  "countLabel": 5,
+  "ok": true
+ },
+ "瓜": {
+  "seq": "33544",
+  "page": 21,
+  "countLabel": 5,
+  "ok": true
+ },
+ "乎": {
+  "seq": "34312",
+  "page": 22,
+  "countLabel": 5,
+  "ok": true
+ },
+ "令": {
+  "seq": "34454",
+  "page": 22,
+  "countLabel": 5,
+  "ok": true
+ },
+ "印": {
+  "seq": "35152",
+  "page": 22,
+  "countLabel": 5,
+  "ok": true
+ },
+ "尔": {
+  "seq": "35234",
+  "page": 22,
+  "countLabel": 5,
+  "ok": true
+ },
+ "乐": {
+  "seq": "35234",
+  "page": 22,
+  "countLabel": 5,
+  "ok": true
+ },
+ "句": {
+  "seq": "35251",
+  "page": 22,
+  "countLabel": 5,
+  "ok": true
+ },
+ "犯": {
+  "seq": "35355",
+  "page": 22,
+  "countLabel": 5,
+  "ok": true
+ },
+ "册": {
+  "seq": "35351",
+  "page": 22,
+  "countLabel": 5,
+  "ok": true
+ },
+ "处": {
+  "seq": "35424",
+  "page": 22,
+  "countLabel": 5,
+  "ok": true
+ },
+ "冬": {
+  "seq": "35444",
+  "page": 22,
+  "countLabel": 5,
+  "ok": true
+ },
+ "务": {
+  "seq": "35453",
+  "page": 22,
+  "countLabel": 5,
+  "ok": true
+ },
+ "饥": {
+  "seq": "35535",
+  "page": 22,
+  "countLabel": 5,
+  "ok": true
+ },
+ "主": {
+  "seq": "41121",
+  "page": 22,
+  "countLabel": 5,
+  "ok": true
+ },
+ "立": {
+  "seq": "41431",
+  "page": 23,
+  "countLabel": 5,
+  "ok": true
+ },
+ "闪": {
+  "seq": "42534",
+  "page": 23,
+  "countLabel": 5,
+  "ok": true
+ },
+ "汁": {
+  "seq": "44112",
+  "page": 23,
+  "countLabel": 5,
+  "ok": true
+ },
+ "汇": {
+  "seq": "44115",
+  "page": 23,
+  "countLabel": 5,
+  "ok": true
+ },
+ "穴": {
+  "seq": "44534",
+  "page": 23,
+  "countLabel": 5,
+  "ok": true
+ },
+ "宁": {
+  "seq": "44512",
+  "page": 23,
+  "countLabel": 5,
+  "ok": true
+ },
+ "它": {
+  "seq": "44535",
+  "page": 23,
+  "countLabel": 5,
+  "ok": true
+ },
+ "讨": {
+  "seq": "45124",
+  "page": 23,
+  "countLabel": 5,
+  "ok": true
+ },
+ "让": {
+  "seq": "45211",
+  "page": 24,
+  "countLabel": 5,
+  "ok": true
+ },
+ "礼": {
+  "seq": "45245",
+  "page": 24,
+  "countLabel": 5,
+  "ok": true
+ },
+ "训": {
+  "seq": "45322",
+  "page": 24,
+  "countLabel": 5,
+  "ok": true
+ },
+ "议": {
+  "seq": "45434",
+  "page": 24,
+  "countLabel": 5,
+  "ok": true
+ },
+ "必": {
+  "seq": "45434",
+  "page": 24,
+  "countLabel": 5,
+  "ok": true
+ },
+ "讯": {
+  "seq": "45512",
+  "page": 24,
+  "countLabel": 5,
+  "ok": true
+ },
+ "永": {
+  "seq": "45534",
+  "page": 24,
+  "countLabel": 5,
+  "ok": true
+ },
+ "司": {
+  "seq": "51251",
+  "page": 24,
+  "countLabel": 5,
+  "ok": true
+ },
+ "民": {
+  "seq": "51515",
+  "page": 24,
+  "countLabel": 5,
+  "ok": true
+ },
+ "弘": {
+  "seq": "51554",
+  "page": 24,
+  "countLabel": 5,
+  "ok": true
+ },
+ "召": {
+  "seq": "53251",
+  "page": 24,
+  "countLabel": 5,
+  "ok": true
+ },
+ "加": {
+  "seq": "53251",
+  "page": 24,
+  "countLabel": 5,
+  "ok": true
+ },
+ "圣": {
+  "seq": "54121",
+  "page": 25,
+  "countLabel": 5,
+  "ok": true
+ },
+ "台": {
+  "seq": "54251",
+  "page": 25,
+  "countLabel": 5,
+  "ok": true
+ },
+ "矛": {
+  "seq": "54523",
+  "page": 25,
+  "countLabel": 5,
+  "ok": true
+ },
+ "纠": {
+  "seq": "55152",
+  "page": 25,
+  "countLabel": 5,
+  "ok": true
+ },
+ "母": {
+  "seq": "55414",
+  "page": 25,
+  "countLabel": 5,
+  "ok": true
+ },
+ "幼": {
+  "seq": "55453",
+  "page": 25,
+  "countLabel": 5,
+  "ok": true
+ },
+ "丝": {
+  "seq": "55551",
+  "page": 25,
+  "countLabel": 5,
+  "ok": true
+ },
+ "邦": {
+  "seq": "111352",
+  "page": 25,
+  "countLabel": 6,
+  "ok": true
+ },
+ "式": {
+  "seq": "112154",
+  "page": 25,
+  "countLabel": 6,
+  "ok": true
+ },
+ "刑": {
+  "seq": "113222",
+  "page": 25,
+  "countLabel": 6,
+  "ok": true
+ },
+ "寺": {
+  "seq": "121124",
+  "page": 26,
+  "countLabel": 6,
+  "ok": true
+ },
+ "吉": {
+  "seq": "121251",
+  "page": 26,
+  "countLabel": 6,
+  "ok": true
+ },
+ "扣": {
+  "seq": "121251",
+  "page": 26,
+  "countLabel": 6,
+  "ok": true
+ },
+ "托": {
+  "seq": "121315",
+  "page": 26,
+  "countLabel": 6,
+  "ok": true
+ },
+ "巩": {
+  "seq": "121354",
+  "page": 26,
+  "countLabel": 6,
+  "ok": true
+ },
+ "圾": {
+  "seq": "121354",
+  "page": 26,
+  "countLabel": 6,
+  "ok": true
+ },
+ "执": {
+  "seq": "121354",
+  "page": 26,
+  "countLabel": 6,
+  "ok": true
+ },
+ "扩": {
+  "seq": "121413",
+  "page": 26,
+  "countLabel": 6,
+  "ok": true
+ },
+ "扫": {
+  "seq": "121511",
+  "page": 26,
+  "countLabel": 6,
+  "ok": true
+ },
+ "扬": {
+  "seq": "121533",
+  "page": 27,
+  "countLabel": 6,
+  "ok": true
+ },
+ "亚": {
+  "seq": "122431",
+  "page": 27,
+  "countLabel": 6,
+  "ok": true
+ },
+ "权": {
+  "seq": "123454",
+  "page": 27,
+  "countLabel": 6,
+  "ok": true
+ },
+ "协": {
+  "seq": "125344",
+  "page": 28,
+  "countLabel": 6,
+  "ok": true
+ },
+ "压": {
+  "seq": "131214",
+  "page": 28,
+  "countLabel": 6,
+  "ok": true
+ },
+ "厌": {
+  "seq": "131344",
+  "page": 28,
+  "countLabel": 6,
+  "ok": true
+ },
+ "存": {
+  "seq": "132521",
+  "page": 28,
+  "countLabel": 6,
+  "ok": true
+ },
+ "而": {
+  "seq": "132522",
+  "page": 28,
+  "countLabel": 6,
+  "ok": true
+ },
+ "匠": {
+  "seq": "133125",
+  "page": 28,
+  "countLabel": 6,
+  "ok": true
+ },
+ "夸": {
+  "seq": "134115",
+  "page": 28,
+  "countLabel": 6,
+  "ok": true
+ },
+ "夺": {
+  "seq": "134124",
+  "page": 28,
+  "countLabel": 6,
+  "ok": true
+ },
+ "达": {
+  "seq": "134454",
+  "page": 28,
+  "countLabel": 6,
+  "ok": true
+ },
+ "灰": {
+  "seq": "134334",
+  "page": 28,
+  "countLabel": 6,
+  "ok": true
+ },
+ "死": {
+  "seq": "135435",
+  "page": 28,
+  "countLabel": 6,
+  "ok": true
+ },
+ "列": {
+  "seq": "135422",
+  "page": 28,
+  "countLabel": 6,
+  "ok": true
+ },
+ "轨": {
+  "seq": "152135",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "划": {
+  "seq": "153422",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "毕": {
+  "seq": "153512",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "至": {
+  "seq": "154121",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "此": {
+  "seq": "212135",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "尖": {
+  "seq": "234134",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "劣": {
+  "seq": "234353",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "尘": {
+  "seq": "234121",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "光": {
+  "seq": "243135",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "当": {
+  "seq": "243511",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "吁": {
+  "seq": "251112",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "吐": {
+  "seq": "251121",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "吓": {
+  "seq": "251124",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "虫": {
+  "seq": "251214",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "曲": {
+  "seq": "251221",
+  "page": 29,
+  "countLabel": 6,
+  "ok": true
+ },
+ "团": {
+  "seq": "251231",
+  "page": 30,
+  "countLabel": 6,
+  "ok": true
+ },
+ "吊": {
+  "seq": "251252",
+  "page": 30,
+  "countLabel": 6,
+  "ok": true
+ },
+ "因": {
+  "seq": "251341",
+  "page": 30,
+  "countLabel": 6,
+  "ok": true
+ },
+ "吸": {
+  "seq": "251354",
+  "page": 30,
+  "countLabel": 6,
+  "ok": true
+ },
+ "刚": {
+  "seq": "253422",
+  "page": 30,
+  "countLabel": 6,
+  "ok": true
+ },
+ "则": {
+  "seq": "253422",
+  "page": 30,
+  "countLabel": 6,
+  "ok": true
+ },
+ "丢": {
+  "seq": "312154",
+  "page": 31,
+  "countLabel": 6,
+  "ok": true
+ },
+ "迁": {
+  "seq": "312454",
+  "page": 31,
+  "countLabel": 6,
+  "ok": true
+ },
+ "舌": {
+  "seq": "312251",
+  "page": 31,
+  "countLabel": 6,
+  "ok": true
+ },
+ "传": {
+  "seq": "321154",
+  "page": 31,
+  "countLabel": 6,
+  "ok": true
+ },
+ "伟": {
+  "seq": "321152",
+  "page": 31,
+  "countLabel": 6,
+  "ok": true
+ },
+ "乒": {
+  "seq": "321213",
+  "page": 31,
+  "countLabel": 6,
+  "ok": true
+ },
+ "乓": {
+  "seq": "321214",
+  "page": 31,
+  "countLabel": 6,
+  "ok": true
+ },
+ "伍": {
+  "seq": "321251",
+  "page": 31,
+  "countLabel": 6,
+  "ok": true
+ },
+ "休": {
+  "seq": "321234",
+  "page": 31,
+  "countLabel": 6,
+  "ok": true
+ },
+ "伏": {
+  "seq": "321344",
+  "page": 31,
+  "countLabel": 6,
+  "ok": true
+ },
+ "优": {
+  "seq": "321354",
+  "page": 32,
+  "countLabel": 6,
+  "ok": true
+ },
+ "延": {
+  "seq": "321554",
+  "page": 32,
+  "countLabel": 6,
+  "ok": true
+ },
+ "仲": {
+  "seq": "322512",
+  "page": 32,
+  "countLabel": 6,
+  "ok": true
+ },
+ "任": {
+  "seq": "323121",
+  "page": 32,
+  "countLabel": 6,
+  "ok": true
+ },
+ "价": {
+  "seq": "323432",
+  "page": 32,
+  "countLabel": 6,
+  "ok": true
+ },
+ "伤": {
+  "seq": "323153",
+  "page": 32,
+  "countLabel": 6,
+  "ok": true
+ },
+ "伦": {
+  "seq": "323435",
+  "page": 32,
+  "countLabel": 6,
+  "ok": true
+ },
+ "份": {
+  "seq": "323453",
+  "page": 32,
+  "countLabel": 6,
+  "ok": true
+ },
+ "华": {
+  "seq": "323512",
+  "page": 32,
+  "countLabel": 6,
+  "ok": true
+ },
+ "仰": {
+  "seq": "323552",
+  "page": 32,
+  "countLabel": 6,
+  "ok": true
+ },
+ "伙": {
+  "seq": "324334",
+  "page": 32,
+  "countLabel": 6,
+  "ok": true
+ },
+ "伪": {
+  "seq": "324354",
+  "page": 32,
+  "countLabel": 6,
+  "ok": true
+ },
+ "仿": {
+  "seq": "324153",
+  "page": 32,
+  "countLabel": 6,
+  "ok": true
+ },
+ "血": {
+  "seq": "325221",
+  "page": 33,
+  "countLabel": 6,
+  "ok": true
+ },
+ "向": {
+  "seq": "325251",
+  "page": 33,
+  "countLabel": 6,
+  "ok": true
+ },
+ "似": {
+  "seq": "325434",
+  "page": 33,
+  "countLabel": 6,
+  "ok": true
+ },
+ "舟": {
+  "seq": "335414",
+  "page": 33,
+  "countLabel": 6,
+  "ok": true
+ },
+ "全": {
+  "seq": "341121",
+  "page": 33,
+  "countLabel": 6,
+  "ok": true
+ },
+ "杀": {
+  "seq": "341234",
+  "page": 33,
+  "countLabel": 6,
+  "ok": true
+ },
+ "合": {
+  "seq": "341251",
+  "page": 33,
+  "countLabel": 6,
+  "ok": true
+ },
+ "企": {
+  "seq": "342121",
+  "page": 33,
+  "countLabel": 6,
+  "ok": true
+ },
+ "众": {
+  "seq": "343434",
+  "page": 33,
+  "countLabel": 6,
+  "ok": true
+ },
+ "创": {
+  "seq": "345522",
+  "page": 33,
+  "countLabel": 6,
+  "ok": true
+ },
+ "肌": {
+  "seq": "351135",
+  "page": 33,
+  "countLabel": 6,
+  "ok": true
+ },
+ "杂": {
+  "seq": "351234",
+  "page": 34,
+  "countLabel": 6,
+  "ok": true
+ },
+ "危": {
+  "seq": "351355",
+  "page": 34,
+  "countLabel": 6,
+  "ok": true
+ },
+ "旨": {
+  "seq": "352511",
+  "page": 34,
+  "countLabel": 6,
+  "ok": true
+ },
+ "负": {
+  "seq": "352534",
+  "page": 34,
+  "countLabel": 6,
+  "ok": true
+ },
+ "各": {
+  "seq": "354251",
+  "page": 34,
+  "countLabel": 6,
+  "ok": true
+ },
+ "争": {
+  "seq": "355112",
+  "page": 34,
+  "countLabel": 6,
+  "ok": true
+ },
+ "壮": {
+  "seq": "412121",
+  "page": 34,
+  "countLabel": 6,
+  "ok": true
+ },
+ "冲": {
+  "seq": "412512",
+  "page": 35,
+  "countLabel": 6,
+  "ok": true
+ },
+ "冰": {
+  "seq": "412534",
+  "page": 35,
+  "countLabel": 6,
+  "ok": true
+ },
+ "庄": {
+  "seq": "413121",
+  "page": 35,
+  "countLabel": 6,
+  "ok": true
+ },
+ "庆": {
+  "seq": "413134",
+  "page": 35,
+  "countLabel": 6,
+  "ok": true
+ },
+ "齐": {
+  "seq": "413432",
+  "page": 35,
+  "countLabel": 6,
+  "ok": true
+ },
+ "交": {
+  "seq": "413434",
+  "page": 35,
+  "countLabel": 6,
+  "ok": true
+ },
+ "产": {
+  "seq": "414313",
+  "page": 35,
+  "countLabel": 6,
+  "ok": true
+ },
+ "决": {
+  "seq": "415134",
+  "page": 35,
+  "countLabel": 6,
+  "ok": true
+ },
+ "充": {
+  "seq": "415435",
+  "page": 35,
+  "countLabel": 6,
+  "ok": true
+ },
+ "闭": {
+  "seq": "425123",
+  "page": 35,
+  "countLabel": 6,
+  "ok": true
+ },
+ "闯": {
+  "seq": "425551",
+  "page": 35,
+  "countLabel": 6,
+  "ok": true
+ },
+ "羊": {
+  "seq": "431112",
+  "page": 35,
+  "countLabel": 6,
+  "ok": true
+ },
+ "并": {
+  "seq": "431132",
+  "page": 35,
+  "countLabel": 6,
+  "ok": true
+ },
+ "汗": {
+  "seq": "441112",
+  "page": 36,
+  "countLabel": 6,
+  "ok": true
+ },
+ "污": {
+  "seq": "441115",
+  "page": 36,
+  "countLabel": 6,
+  "ok": true
+ },
+ "江": {
+  "seq": "441121",
+  "page": 36,
+  "countLabel": 6,
+  "ok": true
+ },
+ "汐": {
+  "seq": "441354",
+  "page": 36,
+  "countLabel": 6,
+  "ok": true
+ },
+ "汲": {
+  "seq": "441354",
+  "page": 36,
+  "countLabel": 6,
+  "ok": true
+ },
+ "汛": {
+  "seq": "441512",
+  "page": 36,
+  "countLabel": 6,
+  "ok": true
+ },
+ "池": {
+  "seq": "441525",
+  "page": 36,
+  "countLabel": 6,
+  "ok": true
+ },
+ "汤": {
+  "seq": "441533",
+  "page": 36,
+  "countLabel": 6,
+  "ok": true
+ },
+ "宇": {
+  "seq": "445112",
+  "page": 36,
+  "countLabel": 6,
+  "ok": true
+ },
+ "守": {
+  "seq": "445124",
+  "page": 36,
+  "countLabel": 6,
+  "ok": true
+ },
+ "安": {
+  "seq": "445531",
+  "page": 36,
+  "countLabel": 6,
+  "ok": true
+ },
+ "宅": {
+  "seq": "445315",
+  "page": 36,
+  "countLabel": 6,
+  "ok": true
+ },
+ "讲": {
+  "seq": "451132",
+  "page": 36,
+  "countLabel": 6,
+  "ok": true
+ },
+ "军": {
+  "seq": "451512",
+  "page": 37,
+  "countLabel": 6,
+  "ok": true
+ },
+ "讶": {
+  "seq": "451523",
+  "page": 37,
+  "countLabel": 6,
+  "ok": true
+ },
+ "许": {
+  "seq": "453112",
+  "page": 37,
+  "countLabel": 6,
+  "ok": true
+ },
+ "论": {
+  "seq": "453435",
+  "page": 37,
+  "countLabel": 6,
+  "ok": true
+ },
+ "讼": {
+  "seq": "453454",
+  "page": 37,
+  "countLabel": 6,
+  "ok": true
+ },
+ "讽": {
+  "seq": "453534",
+  "page": 37,
+  "countLabel": 6,
+  "ok": true
+ },
+ "设": {
+  "seq": "453554",
+  "page": 37,
+  "countLabel": 6,
+  "ok": true
+ },
+ "农": {
+  "seq": "453534",
+  "page": 37,
+  "countLabel": 6,
+  "ok": true
+ },
+ "访": {
+  "seq": "454153",
+  "page": 37,
+  "countLabel": 6,
+  "ok": true
+ },
+ "寻": {
+  "seq": "511124",
+  "page": 37,
+  "countLabel": 6,
+  "ok": true
+ },
+ "迅": {
+  "seq": "512454",
+  "page": 37,
+  "countLabel": 6,
+  "ok": true
+ },
+ "尽": {
+  "seq": "513444",
+  "page": 37,
+  "countLabel": 6,
+  "ok": true
+ },
+ "导": {
+  "seq": "515124",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "异": {
+  "seq": "515132",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "孙": {
+  "seq": "521234",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "阵": {
+  "seq": "521512",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "阳": {
+  "seq": "522511",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "收": {
+  "seq": "523134",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "阶": {
+  "seq": "523432",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "阴": {
+  "seq": "523511",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "防": {
+  "seq": "524153",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "如": {
+  "seq": "531251",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "妇": {
+  "seq": "531511",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "戏": {
+  "seq": "541534",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "羽": {
+  "seq": "541541",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "观": {
+  "seq": "542535",
+  "page": 38,
+  "countLabel": 6,
+  "ok": true
+ },
+ "约": {
+  "seq": "551354",
+  "page": 39,
+  "countLabel": 6,
+  "ok": true
+ },
+ "纪": {
+  "seq": "551515",
+  "page": 39,
+  "countLabel": 6,
+  "ok": true
+ },
+ "级": {
+  "seq": "551354",
+  "page": 39,
+  "countLabel": 6,
+  "ok": true
+ },
+ "寿": {
+  "seq": "1113124",
+  "page": 39,
+  "countLabel": 7,
+  "ok": true
+ },
+ "麦": {
+  "seq": "1121354",
+  "page": 39,
+  "countLabel": 7,
+  "ok": true
+ },
+ "弄": {
+  "seq": "1121132",
+  "page": 39,
+  "countLabel": 7,
+  "ok": true
+ },
+ "形": {
+  "seq": "1132333",
+  "page": 40,
+  "countLabel": 7,
+  "ok": true
+ },
+ "吞": {
+  "seq": "1134251",
+  "page": 40,
+  "countLabel": 7,
+  "ok": true
+ },
+ "违": {
+  "seq": "1152454",
+  "page": 40,
+  "countLabel": 7,
+  "ok": true
+ },
+ "韧": {
+  "seq": "1152534",
+  "page": 40,
+  "countLabel": 7,
+  "ok": true
+ },
+ "运": {
+  "seq": "1154454",
+  "page": 40,
+  "countLabel": 7,
+  "ok": true
+ },
+ "抚": {
+  "seq": "1211135",
+  "page": 40,
+  "countLabel": 7,
+  "ok": true
+ },
+ "坛": {
+  "seq": "1211154",
+  "page": 40,
+  "countLabel": 7,
+  "ok": true
+ },
+ "扶": {
+  "seq": "1211134",
+  "page": 40,
+  "countLabel": 7,
+  "ok": true
+ },
+ "技": {
+  "seq": "1211254",
+  "page": 40,
+  "countLabel": 7,
+  "ok": true
+ },
+ "扰": {
+  "seq": "1211354",
+  "page": 40,
+  "countLabel": 7,
+  "ok": true
+ },
+ "拒": {
+  "seq": "1211515",
+  "page": 40,
+  "countLabel": 7,
+  "ok": true
+ },
+ "批": {
+  "seq": "1211535",
+  "page": 41,
+  "countLabel": 7,
+  "ok": true
+ },
+ "址": {
+  "seq": "1212121",
+  "page": 41,
+  "countLabel": 7,
+  "ok": true
+ },
+ "抄": {
+  "seq": "1212343",
+  "page": 41,
+  "countLabel": 7,
+  "ok": true
+ },
+ "贡": {
+  "seq": "1212534",
+  "page": 41,
+  "countLabel": 7,
+  "ok": true
+ },
+ "坝": {
+  "seq": "1212534",
+  "page": 41,
+  "countLabel": 7,
+  "ok": true
+ },
+ "攻": {
+  "seq": "1213134",
+  "page": 41,
+  "countLabel": 7,
+  "ok": true
+ },
+ "赤": {
+  "seq": "1213234",
+  "page": 41,
+  "countLabel": 7,
+  "ok": true
+ },
+ "折": {
+  "seq": "1213312",
+  "page": 41,
+  "countLabel": 7,
+  "ok": true
+ },
+ "抓": {
+  "seq": "1213324",
+  "page": 41,
+  "countLabel": 7,
+  "ok": true
+ },
+ "扮": {
+  "seq": "1213453",
+  "page": 41,
+  "countLabel": 7,
+  "ok": true
+ },
+ "孝": {
+  "seq": "1213521",
+  "page": 41,
+  "countLabel": 7,
+  "ok": true
+ },
+ "抢": {
+  "seq": "1213455",
+  "page": 41,
+  "countLabel": 7,
+  "ok": true
+ },
+ "均": {
+  "seq": "1213541",
+  "page": 42,
+  "countLabel": 7,
+  "ok": true
+ },
+ "抑": {
+  "seq": "1213552",
+  "page": 42,
+  "countLabel": 7,
+  "ok": true
+ },
+ "投": {
+  "seq": "1213554",
+  "page": 42,
+  "countLabel": 7,
+  "ok": true
+ },
+ "抗": {
+  "seq": "1214135",
+  "page": 42,
+  "countLabel": 7,
+  "ok": true
+ },
+ "志": {
+  "seq": "1214544",
+  "page": 42,
+  "countLabel": 7,
+  "ok": true
+ },
+ "护": {
+  "seq": "1214513",
+  "page": 42,
+  "countLabel": 7,
+  "ok": true
+ },
+ "声": {
+  "seq": "1215213",
+  "page": 42,
+  "countLabel": 7,
+  "ok": true
+ },
+ "扭": {
+  "seq": "1215211",
+  "page": 42,
+  "countLabel": 7,
+  "ok": true
+ },
+ "把": {
+  "seq": "1215215",
+  "page": 42,
+  "countLabel": 7,
+  "ok": true
+ },
+ "报": {
+  "seq": "1215254",
+  "page": 42,
+  "countLabel": 7,
+  "ok": true
+ },
+ "却": {
+  "seq": "1215452",
+  "page": 42,
+  "countLabel": 7,
+  "ok": true
+ },
+ "抒": {
+  "seq": "1215452",
+  "page": 42,
+  "countLabel": 7,
+  "ok": true
+ },
+ "拟": {
+  "seq": "1215434",
+  "page": 42,
+  "countLabel": 7,
+  "ok": true
+ },
+ "邯": {
+  "seq": "1221152",
+  "page": 43,
+  "countLabel": 7,
+  "ok": true
+ },
+ "花": {
+  "seq": "1223235",
+  "page": 43,
+  "countLabel": 7,
+  "ok": true
+ },
+ "严": {
+  "seq": "1224313",
+  "page": 44,
+  "countLabel": 7,
+  "ok": true
+ },
+ "芯": {
+  "seq": "1224544",
+  "page": 44,
+  "countLabel": 7,
+  "ok": true
+ },
+ "劳": {
+  "seq": "1224553",
+  "page": 44,
+  "countLabel": 7,
+  "ok": true
+ },
+ "苏": {
+  "seq": "1225344",
+  "page": 44,
+  "countLabel": 7,
+  "ok": true
+ },
+ "杆": {
+  "seq": "1234112",
+  "page": 44,
+  "countLabel": 7,
+  "ok": true
+ },
+ "材": {
+  "seq": "1234123",
+  "page": 44,
+  "countLabel": 7,
+  "ok": true
+ },
+ "杠": {
+  "seq": "1234121",
+  "page": 44,
+  "countLabel": 7,
+  "ok": true
+ },
+ "村": {
+  "seq": "1234124",
+  "page": 44,
+  "countLabel": 7,
+  "ok": true
+ },
+ "极": {
+  "seq": "1234354",
+  "page": 45,
+  "countLabel": 7,
+  "ok": true
+ },
+ "杞": {
+  "seq": "1234515",
+  "page": 45,
+  "countLabel": 7,
+  "ok": true
+ },
+ "李": {
+  "seq": "1234521",
+  "page": 45,
+  "countLabel": 7,
+  "ok": true
+ },
+ "求": {
+  "seq": "1241344",
+  "page": 45,
+  "countLabel": 7,
+  "ok": true
+ },
+ "忑": {
+  "seq": "1244544",
+  "page": 45,
+  "countLabel": 7,
+  "ok": true
+ },
+ "更": {
+  "seq": "1251134",
+  "page": 45,
+  "countLabel": 7,
+  "ok": true
+ },
+ "豆": {
+  "seq": "1251431",
+  "page": 45,
+  "countLabel": 7,
+  "ok": true
+ },
+ "束": {
+  "seq": "1251234",
+  "page": 45,
+  "countLabel": 7,
+  "ok": true
+ },
+ "丽": {
+  "seq": "1254254",
+  "page": 46,
+  "countLabel": 7,
+  "ok": true
+ },
+ "励": {
+  "seq": "1315353",
+  "page": 46,
+  "countLabel": 7,
+  "ok": true
+ },
+ "否": {
+  "seq": "1324251",
+  "page": 46,
+  "countLabel": 7,
+  "ok": true
+ },
+ "连": {
+  "seq": "1512454",
+  "page": 46,
+  "countLabel": 7,
+  "ok": true
+ },
+ "忐": {
+  "seq": "2114544",
+  "page": 47,
+  "countLabel": 7,
+  "ok": true
+ },
+ "步": {
+  "seq": "2121233",
+  "page": 47,
+  "countLabel": 7,
+  "ok": true
+ },
+ "坚": {
+  "seq": "2254121",
+  "page": 47,
+  "countLabel": 7,
+  "ok": true
+ },
+ "旱": {
+  "seq": "2511112",
+  "page": 47,
+  "countLabel": 7,
+  "ok": true
+ },
+ "县": {
+  "seq": "2511154",
+  "page": 47,
+  "countLabel": 7,
+  "ok": true
+ },
+ "助": {
+  "seq": "2511153",
+  "page": 47,
+  "countLabel": 7,
+  "ok": true
+ },
+ "呆": {
+  "seq": "2511234",
+  "page": 47,
+  "countLabel": 7,
+  "ok": true
+ },
+ "呀": {
+  "seq": "2511523",
+  "page": 48,
+  "countLabel": 7,
+  "ok": true
+ },
+ "吨": {
+  "seq": "2511525",
+  "page": 48,
+  "countLabel": 7,
+  "ok": true
+ },
+ "邮": {
+  "seq": "2512152",
+  "page": 48,
+  "countLabel": 7,
+  "ok": true
+ },
+ "困": {
+  "seq": "2512341",
+  "page": 48,
+  "countLabel": 7,
+  "ok": true
+ },
+ "吵": {
+  "seq": "2512343",
+  "page": 48,
+  "countLabel": 7,
+  "ok": true
+ },
+ "串": {
+  "seq": "2512512",
+  "page": 48,
+  "countLabel": 7,
+  "ok": true
+ },
+ "员": {
+  "seq": "2512534",
+  "page": 48,
+  "countLabel": 7,
+  "ok": true
+ },
+ "吹": {
+  "seq": "2513534",
+  "page": 49,
+  "countLabel": 7,
+  "ok": true
+ },
+ "岗": {
+  "seq": "2522534",
+  "page": 49,
+  "countLabel": 7,
+  "ok": true
+ },
+ "财": {
+  "seq": "2534123",
+  "page": 50,
+  "countLabel": 7,
+  "ok": true
+ },
+ "针": {
+  "seq": "3111512",
+  "page": 50,
+  "countLabel": 7,
+  "ok": true
+ },
+ "乱": {
+  "seq": "3122515",
+  "page": 50,
+  "countLabel": 7,
+  "ok": true
+ },
+ "秀": {
+  "seq": "3123453",
+  "page": 50,
+  "countLabel": 7,
+  "ok": true
+ },
+ "利": {
+  "seq": "3123422",
+  "page": 50,
+  "countLabel": 7,
+  "ok": true
+ },
+ "私": {
+  "seq": "3123454",
+  "page": 50,
+  "countLabel": 7,
+  "ok": true
+ },
+ "兵": {
+  "seq": "3212134",
+  "page": 51,
+  "countLabel": 7,
+  "ok": true
+ },
+ "估": {
+  "seq": "3212251",
+  "page": 51,
+  "countLabel": 7,
+  "ok": true
+ },
+ "体": {
+  "seq": "3212341",
+  "page": 51,
+  "countLabel": 7,
+  "ok": true
+ },
+ "何": {
+  "seq": "3212512",
+  "page": 51,
+  "countLabel": 7,
+  "ok": true
+ },
+ "佐": {
+  "seq": "3213121",
+  "page": 51,
+  "countLabel": 7,
+  "ok": true
+ },
+ "但": {
+  "seq": "3225111",
+  "page": 51,
+  "countLabel": 7,
+  "ok": true
+ },
+ "伸": {
+  "seq": "3225112",
+  "page": 51,
+  "countLabel": 7,
+  "ok": true
+ },
+ "伯": {
+  "seq": "3232511",
+  "page": 51,
+  "countLabel": 7,
+  "ok": true
+ },
+ "低": {
+  "seq": "3235154",
+  "page": 51,
+  "countLabel": 7,
+  "ok": true
+ },
+ "位": {
+  "seq": "3241431",
+  "page": 52,
+  "countLabel": 7,
+  "ok": true
+ },
+ "伴": {
+  "seq": "3243112",
+  "page": 52,
+  "countLabel": 7,
+  "ok": true
+ },
+ "佛": {
+  "seq": "3251532",
+  "page": 52,
+  "countLabel": 7,
+  "ok": true
+ },
+ "伽": {
+  "seq": "3253251",
+  "page": 52,
+  "countLabel": 7,
+  "ok": true
+ },
+ "彻": {
+  "seq": "3321553",
+  "page": 52,
+  "countLabel": 7,
+  "ok": true
+ },
+ "役": {
+  "seq": "3323554",
+  "page": 52,
+  "countLabel": 7,
+  "ok": true
+ },
+ "彷": {
+  "seq": "3324153",
+  "page": 52,
+  "countLabel": 7,
+  "ok": true
+ },
+ "返": {
+  "seq": "3354454",
+  "page": 52,
+  "countLabel": 7,
+  "ok": true
+ },
+ "余": {
+  "seq": "3411234",
+  "page": 52,
+  "countLabel": 7,
+  "ok": true
+ },
+ "希": {
+  "seq": "3413252",
+  "page": 52,
+  "countLabel": 7,
+  "ok": true
+ },
+ "谷": {
+  "seq": "3434251",
+  "page": 52,
+  "countLabel": 7,
+  "ok": true
+ },
+ "妥": {
+  "seq": "3443531",
+  "page": 52,
+  "countLabel": 7,
+  "ok": true
+ },
+ "含": {
+  "seq": "3445251",
+  "page": 53,
+  "countLabel": 7,
+  "ok": true
+ },
+ "邻": {
+  "seq": "3445452",
+  "page": 53,
+  "countLabel": 7,
+  "ok": true
+ },
+ "肝": {
+  "seq": "3511112",
+  "page": 53,
+  "countLabel": 7,
+  "ok": true
+ },
+ "肠": {
+  "seq": "3511533",
+  "page": 53,
+  "countLabel": 7,
+  "ok": true
+ },
+ "免": {
+  "seq": "3525135",
+  "page": 53,
+  "countLabel": 7,
+  "ok": true
+ },
+ "狂": {
+  "seq": "3531121",
+  "page": 53,
+  "countLabel": 7,
+  "ok": true
+ },
+ "犹": {
+  "seq": "3531354",
+  "page": 53,
+  "countLabel": 7,
+  "ok": true
+ },
+ "角": {
+  "seq": "3535112",
+  "page": 53,
+  "countLabel": 7,
+  "ok": true
+ },
+ "灸": {
+  "seq": "3544334",
+  "page": 54,
+  "countLabel": 7,
+  "ok": true
+ },
+ "岛": {
+  "seq": "3545252",
+  "page": 54,
+  "countLabel": 7,
+  "ok": true
+ },
+ "迎": {
+  "seq": "3552454",
+  "page": 54,
+  "countLabel": 7,
+  "ok": true
+ },
+ "饮": {
+  "seq": "3553534",
+  "page": 54,
+  "countLabel": 7,
+  "ok": true
+ },
+ "言": {
+  "seq": "4111251",
+  "page": 54,
+  "countLabel": 7,
+  "ok": true
+ },
+ "状": {
+  "seq": "4121344",
+  "page": 54,
+  "countLabel": 7,
+  "ok": true
+ },
+ "冻": {
+  "seq": "4115234",
+  "page": 54,
+  "countLabel": 7,
+  "ok": true
+ },
+ "况": {
+  "seq": "4125135",
+  "page": 54,
+  "countLabel": 7,
+  "ok": true
+ },
+ "库": {
+  "seq": "4131512",
+  "page": 55,
+  "countLabel": 7,
+  "ok": true
+ },
+ "疗": {
+  "seq": "4134152",
+  "page": 55,
+  "countLabel": 7,
+  "ok": true
+ },
+ "应": {
+  "seq": "4134431",
+  "page": 55,
+  "countLabel": 7,
+  "ok": true
+ },
+ "庐": {
+  "seq": "4134513",
+  "page": 55,
+  "countLabel": 7,
+  "ok": true
+ },
+ "序": {
+  "seq": "4135452",
+  "page": 55,
+  "countLabel": 7,
+  "ok": true
+ },
+ "辛": {
+  "seq": "4143112",
+  "page": 55,
+  "countLabel": 7,
+  "ok": true
+ },
+ "弃": {
+  "seq": "4154132",
+  "page": 55,
+  "countLabel": 7,
+  "ok": true
+ },
+ "闲": {
+  "seq": "4251234",
+  "page": 55,
+  "countLabel": 7,
+  "ok": true
+ },
+ "闷": {
+  "seq": "4254544",
+  "page": 55,
+  "countLabel": 7,
+  "ok": true
+ },
+ "判": {
+  "seq": "4311322",
+  "page": 55,
+  "countLabel": 7,
+  "ok": true
+ },
+ "兑": {
+  "seq": "4325135",
+  "page": 56,
+  "countLabel": 7,
+  "ok": true
+ },
+ "汰": {
+  "seq": "4411344",
+  "page": 56,
+  "countLabel": 7,
+  "ok": true
+ },
+ "泛": {
+  "seq": "4413454",
+  "page": 57,
+  "countLabel": 7,
+  "ok": true
+ },
+ "沟": {
+  "seq": "4413554",
+  "page": 57,
+  "countLabel": 7,
+  "ok": true
+ },
+ "沉": {
+  "seq": "4414535",
+  "page": 57,
+  "countLabel": 7,
+  "ok": true
+ },
+ "怀": {
+  "seq": "4421324",
+  "page": 58,
+  "countLabel": 7,
+  "ok": true
+ },
+ "忧": {
+  "seq": "4421354",
+  "page": 58,
+  "countLabel": 7,
+  "ok": true
+ },
+ "怅": {
+  "seq": "4423154",
+  "page": 58,
+  "countLabel": 7,
+  "ok": true
+ },
+ "完": {
+  "seq": "4451135",
+  "page": 58,
+  "countLabel": 7,
+  "ok": true
+ },
+ "宏": {
+  "seq": "4451354",
+  "page": 58,
+  "countLabel": 7,
+  "ok": true
+ },
+ "牢": {
+  "seq": "4453112",
+  "page": 58,
+  "countLabel": 7,
+  "ok": true
+ },
+ "究": {
+  "seq": "4453435",
+  "page": 58,
+  "countLabel": 7,
+  "ok": true
+ },
+ "灾": {
+  "seq": "4454334",
+  "page": 58,
+  "countLabel": 7,
+  "ok": true
+ },
+ "良": {
+  "seq": "4511534",
+  "page": 58,
+  "countLabel": 7,
+  "ok": true
+ },
+ "穷": {
+  "seq": "4453453",
+  "page": 58,
+  "countLabel": 7,
+  "ok": true
+ },
+ "证": {
+  "seq": "4512121",
+  "page": 59,
+  "countLabel": 7,
+  "ok": true
+ },
+ "启": {
+  "seq": "4513251",
+  "page": 59,
+  "countLabel": 7,
+  "ok": true
+ },
+ "评": {
+  "seq": "4514312",
+  "page": 59,
+  "countLabel": 7,
+  "ok": true
+ },
+ "补": {
+  "seq": "4523424",
+  "page": 59,
+  "countLabel": 7,
+  "ok": true
+ },
+ "初": {
+  "seq": "4523453",
+  "page": 59,
+  "countLabel": 7,
+  "ok": true
+ },
+ "社": {
+  "seq": "4524121",
+  "page": 59,
+  "countLabel": 7,
+  "ok": true
+ },
+ "诈": {
+  "seq": "4531211",
+  "page": 59,
+  "countLabel": 7,
+  "ok": true
+ },
+ "诊": {
+  "seq": "4534333",
+  "page": 59,
+  "countLabel": 7,
+  "ok": true
+ },
+ "词": {
+  "seq": "4551251",
+  "page": 59,
+  "countLabel": 7,
+  "ok": true
+ },
+ "译": {
+  "seq": "4554112",
+  "page": 59,
+  "countLabel": 7,
+  "ok": true
+ },
+ "灵": {
+  "seq": "5114334",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "即": {
+  "seq": "5115452",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "层": {
+  "seq": "5131154",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "尿": {
+  "seq": "5132534",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "尾": {
+  "seq": "5133115",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "迟": {
+  "seq": "5134454",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "局": {
+  "seq": "5135251",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "改": {
+  "seq": "5153134",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "张": {
+  "seq": "5153154",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "际": {
+  "seq": "5211234",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "陆": {
+  "seq": "5211252",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "忌": {
+  "seq": "5154544",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "阿": {
+  "seq": "5212512",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "阻": {
+  "seq": "5225111",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "附": {
+  "seq": "5232124",
+  "page": 60,
+  "countLabel": 7,
+  "ok": true
+ },
+ "妙": {
+  "seq": "5312343",
+  "page": 61,
+  "countLabel": 7,
+  "ok": true
+ },
+ "努": {
+  "seq": "5315453",
+  "page": 61,
+  "countLabel": 7,
+  "ok": true
+ },
+ "忍": {
+  "seq": "5344544",
+  "page": 61,
+  "countLabel": 7,
+  "ok": true
+ },
+ "劲": {
+  "seq": "5412153",
+  "page": 62,
+  "countLabel": 7,
+  "ok": true
+ },
+ "纲": {
+  "seq": "5512534",
+  "page": 62,
+  "countLabel": 7,
+  "ok": true
+ },
+ "纳": {
+  "seq": "5512534",
+  "page": 62,
+  "countLabel": 7,
+  "ok": true
+ },
+ "纵": {
+  "seq": "5513434",
+  "page": 62,
+  "countLabel": 7,
+  "ok": true
+ },
+ "驱": {
+  "seq": "5511345",
+  "page": 62,
+  "countLabel": 7,
+  "ok": true
+ },
+ "纯": {
+  "seq": "5511525",
+  "page": 62,
+  "countLabel": 7,
+  "ok": true
+ },
+ "驳": {
+  "seq": "5513434",
+  "page": 62,
+  "countLabel": 7,
+  "ok": true
+ },
+ "纷": {
+  "seq": "5513453",
+  "page": 62,
+  "countLabel": 7,
+  "ok": true
+ },
+ "纹": {
+  "seq": "5514134",
+  "page": 62,
+  "countLabel": 7,
+  "ok": true
+ },
+ "纸": {
+  "seq": "5513515",
+  "page": 62,
+  "countLabel": 7,
+  "ok": true
+ },
+ "环": {
+  "seq": "11211324",
+  "page": 63,
+  "countLabel": 8,
+  "ok": true
+ },
+ "驴": {
+  "seq": "5514513",
+  "page": 63,
+  "countLabel": 7,
+  "ok": true
+ },
+ "奉": {
+  "seq": "11134112",
+  "page": 63,
+  "countLabel": 8,
+  "ok": true
+ },
+ "武": {
+  "seq": "11212154",
+  "page": 63,
+  "countLabel": 8,
+  "ok": true
+ },
+ "青": {
+  "seq": "11212511",
+  "page": 63,
+  "countLabel": 8,
+  "ok": true
+ },
+ "责": {
+  "seq": "11212534",
+  "page": 64,
+  "countLabel": 8,
+  "ok": true
+ },
+ "表": {
+  "seq": "11213534",
+  "page": 64,
+  "countLabel": 8,
+  "ok": true
+ },
+ "规": {
+  "seq": "11342535",
+  "page": 64,
+  "countLabel": 8,
+  "ok": true
+ },
+ "拔": {
+  "seq": "12113544",
+  "page": 65,
+  "countLabel": 8,
+  "ok": true
+ },
+ "坯": {
+  "seq": "12113241",
+  "page": 65,
+  "countLabel": 8,
+  "ok": true
+ },
+ "拣": {
+  "seq": "12115534",
+  "page": 65,
+  "countLabel": 8,
+  "ok": true
+ },
+ "押": {
+  "seq": "12125112",
+  "page": 66,
+  "countLabel": 8,
+  "ok": true
+ },
+ "抽": {
+  "seq": "12125121",
+  "page": 66,
+  "countLabel": 8,
+  "ok": true
+ },
+ "拐": {
+  "seq": "12125153",
+  "page": 66,
+  "countLabel": 8,
+  "ok": true
+ },
+ "担": {
+  "seq": "12125111",
+  "page": 66,
+  "countLabel": 8,
+  "ok": true
+ },
+ "坦": {
+  "seq": "12125111",
+  "page": 66,
+  "countLabel": 8,
+  "ok": true
+ },
+ "拆": {
+  "seq": "12133124",
+  "page": 67,
+  "countLabel": 8,
+  "ok": true
+ },
+ "拥": {
+  "seq": "12135112",
+  "page": 67,
+  "countLabel": 8,
+  "ok": true
+ },
+ "顶": {
+  "seq": "12132534",
+  "page": 67,
+  "countLabel": 8,
+  "ok": true
+ },
+ "拍": {
+  "seq": "12132511",
+  "page": 67,
+  "countLabel": 8,
+  "ok": true
+ },
+ "者": {
+  "seq": "12132511",
+  "page": 67,
+  "countLabel": 8,
+  "ok": true
+ },
+ "抵": {
+  "seq": "12135154",
+  "page": 67,
+  "countLabel": 8,
+  "ok": true
+ },
+ "拘": {
+  "seq": "12135251",
+  "page": 67,
+  "countLabel": 8,
+  "ok": true
+ },
+ "势": {
+  "seq": "12135453",
+  "page": 68,
+  "countLabel": 8,
+  "ok": true
+ },
+ "抱": {
+  "seq": "12135515",
+  "page": 68,
+  "countLabel": 8,
+  "ok": true
+ },
+ "拉": {
+  "seq": "12141431",
+  "page": 68,
+  "countLabel": 8,
+  "ok": true
+ },
+ "垃": {
+  "seq": "12141431",
+  "page": 68,
+  "countLabel": 8,
+  "ok": true
+ },
+ "招": {
+  "seq": "12153251",
+  "page": 69,
+  "countLabel": 8,
+  "ok": true
+ },
+ "抬": {
+  "seq": "12154251",
+  "page": 69,
+  "countLabel": 8,
+  "ok": true
+ },
+ "择": {
+  "seq": "12154112",
+  "page": 69,
+  "countLabel": 8,
+  "ok": true
+ },
+ "拨": {
+  "seq": "12153544",
+  "page": 69,
+  "countLabel": 8,
+  "ok": true
+ },
+ "披": {
+  "seq": "12153254",
+  "page": 69,
+  "countLabel": 8,
+  "ok": true
+ },
+ "坡": {
+  "seq": "12153254",
+  "page": 69,
+  "countLabel": 8,
+  "ok": true
+ },
+ "其": {
+  "seq": "12211134",
+  "page": 69,
+  "countLabel": 8,
+  "ok": true
+ },
+ "取": {
+  "seq": "12211154",
+  "page": 70,
+  "countLabel": 8,
+  "ok": true
+ },
+ "若": {
+  "seq": "12213251",
+  "page": 70,
+  "countLabel": 8,
+  "ok": true
+ },
+ "苦": {
+  "seq": "12212251",
+  "page": 70,
+  "countLabel": 8,
+  "ok": true
+ },
+ "苗": {
+  "seq": "12225121",
+  "page": 71,
+  "countLabel": 8,
+  "ok": true
+ },
+ "直": {
+  "seq": "12251111",
+  "page": 72,
+  "countLabel": 8,
+  "ok": true
+ },
+ "范": {
+  "seq": "12244155",
+  "page": 72,
+  "countLabel": 8,
+  "ok": true
+ },
+ "茄": {
+  "seq": "12253251",
+  "page": 73,
+  "countLabel": 8,
+  "ok": true
+ },
+ "枝": {
+  "seq": "12341254",
+  "page": 73,
+  "countLabel": 8,
+  "ok": true
+ },
+ "柜": {
+  "seq": "12341515",
+  "page": 73,
+  "countLabel": 8,
+  "ok": true
+ },
+ "茅": {
+  "seq": "12254523",
+  "page": 73,
+  "countLabel": 8,
+  "ok": true
+ },
+ "析": {
+  "seq": "12343312",
+  "page": 74,
+  "countLabel": 8,
+  "ok": true
+ },
+ "松": {
+  "seq": "12343454",
+  "page": 74,
+  "countLabel": 8,
+  "ok": true
+ },
+ "枪": {
+  "seq": "12343455",
+  "page": 74,
+  "countLabel": 8,
+  "ok": true
+ },
+ "构": {
+  "seq": "12343554",
+  "page": 75,
+  "countLabel": 8,
+  "ok": true
+ },
+ "丧": {
+  "seq": "12431534",
+  "page": 75,
+  "countLabel": 8,
+  "ok": true
+ },
+ "或": {
+  "seq": "12511534",
+  "page": 75,
+  "countLabel": 8,
+  "ok": true
+ },
+ "画": {
+  "seq": "12512152",
+  "page": 75,
+  "countLabel": 8,
+  "ok": true
+ },
+ "述": {
+  "seq": "12344454",
+  "page": 75,
+  "countLabel": 8,
+  "ok": true
+ },
+ "杰": {
+  "seq": "12344444",
+  "page": 75,
+  "countLabel": 8,
+  "ok": true
+ },
+ "卧": {
+  "seq": "12512524",
+  "page": 75,
+  "countLabel": 8,
+  "ok": true
+ },
+ "刺": {
+  "seq": "12523422",
+  "page": 76,
+  "countLabel": 8,
+  "ok": true
+ },
+ "矿": {
+  "seq": "13251413",
+  "page": 76,
+  "countLabel": 8,
+  "ok": true
+ },
+ "码": {
+  "seq": "13251551",
+  "page": 76,
+  "countLabel": 8,
+  "ok": true
+ },
+ "郁": {
+  "seq": "13251152",
+  "page": 76,
+  "countLabel": 8,
+  "ok": true
+ },
+ "厕": {
+  "seq": "13253422",
+  "page": 76,
+  "countLabel": 8,
+  "ok": true
+ },
+ "奈": {
+  "seq": "13411234",
+  "page": 76,
+  "countLabel": 8,
+  "ok": true
+ },
+ "奔": {
+  "seq": "13412132",
+  "page": 77,
+  "countLabel": 8,
+  "ok": true
+ },
+ "殴": {
+  "seq": "13453554",
+  "page": 77,
+  "countLabel": 8,
+  "ok": true
+ },
+ "垄": {
+  "seq": "13534121",
+  "page": 77,
+  "countLabel": 8,
+  "ok": true
+ },
+ "态": {
+  "seq": "13444544",
+  "page": 77,
+  "countLabel": 8,
+  "ok": true
+ },
+ "奋": {
+  "seq": "13425121",
+  "page": 77,
+  "countLabel": 8,
+  "ok": true
+ },
+ "奇": {
+  "seq": "13412512",
+  "page": 77,
+  "countLabel": 8,
+  "ok": true
+ },
+ "软": {
+  "seq": "15213534",
+  "page": 78,
+  "countLabel": 8,
+  "ok": true
+ },
+ "轮": {
+  "seq": "15213435",
+  "page": 78,
+  "countLabel": 8,
+  "ok": true
+ },
+ "叔": {
+  "seq": "21123454",
+  "page": 78,
+  "countLabel": 8,
+  "ok": true
+ },
+ "歧": {
+  "seq": "21211254",
+  "page": 78,
+  "countLabel": 8,
+  "ok": true
+ },
+ "肯": {
+  "seq": "21212511",
+  "page": 79,
+  "countLabel": 8,
+  "ok": true
+ },
+ "尚": {
+  "seq": "24325251",
+  "page": 79,
+  "countLabel": 8,
+  "ok": true
+ },
+ "旺": {
+  "seq": "25111121",
+  "page": 79,
+  "countLabel": 8,
+  "ok": true
+ },
+ "虎": {
+  "seq": "21531535",
+  "page": 79,
+  "countLabel": 8,
+  "ok": true
+ },
+ "昌": {
+  "seq": "25112511",
+  "page": 80,
+  "countLabel": 8,
+  "ok": true
+ },
+ "畅": {
+  "seq": "25112533",
+  "page": 80,
+  "countLabel": 8,
+  "ok": true
+ },
+ "味": {
+  "seq": "25111234",
+  "page": 80,
+  "countLabel": 8,
+  "ok": true
+ },
+ "易": {
+  "seq": "25113533",
+  "page": 81,
+  "countLabel": 8,
+  "ok": true
+ },
+ "忠": {
+  "seq": "25124544",
+  "page": 82,
+  "countLabel": 8,
+  "ok": true
+ },
+ "咀": {
+  "seq": "25125111",
+  "page": 82,
+  "countLabel": 8,
+  "ok": true
+ },
+ "固": {
+  "seq": "25122511",
+  "page": 82,
+  "countLabel": 8,
+  "ok": true
+ },
+ "典": {
+  "seq": "25122134",
+  "page": 82,
+  "countLabel": 8,
+  "ok": true
+ },
+ "咋": {
+  "seq": "25131211",
+  "page": 83,
+  "countLabel": 8,
+  "ok": true
+ },
+ "鸣": {
+  "seq": "25135451",
+  "page": 83,
+  "countLabel": 8,
+  "ok": true
+ },
+ "呼": {
+  "seq": "25134312",
+  "page": 83,
+  "countLabel": 8,
+  "ok": true
+ },
+ "岸": {
+  "seq": "25213112",
+  "page": 84,
+  "countLabel": 8,
+  "ok": true
+ },
+ "账": {
+  "seq": "25343154",
+  "page": 86,
+  "countLabel": 8,
+  "ok": true
+ },
+ "购": {
+  "seq": "25343554",
+  "page": 86,
+  "countLabel": 8,
+  "ok": true
+ },
+ "败": {
+  "seq": "25343134",
+  "page": 86,
+  "countLabel": 8,
+  "ok": true
+ },
+ "钓": {
+  "seq": "31115354",
+  "page": 87,
+  "countLabel": 8,
+  "ok": true
+ },
+ "制": {
+  "seq": "31125222",
+  "page": 87,
+  "countLabel": 8,
+  "ok": true
+ },
+ "物": {
+  "seq": "31213533",
+  "page": 88,
+  "countLabel": 8,
+  "ok": true
+ },
+ "刮": {
+  "seq": "31225122",
+  "page": 88,
+  "countLabel": 8,
+  "ok": true
+ },
+ "牧": {
+  "seq": "31213134",
+  "page": 88,
+  "countLabel": 8,
+  "ok": true
+ },
+ "氛": {
+  "seq": "31153453",
+  "page": 88,
+  "countLabel": 8,
+  "ok": true
+ },
+ "季": {
+  "seq": "31234521",
+  "page": 88,
+  "countLabel": 8,
+  "ok": true
+ },
+ "委": {
+  "seq": "31234531",
+  "page": 89,
+  "countLabel": 8,
+  "ok": true
+ },
+ "供": {
+  "seq": "32122134",
+  "page": 89,
+  "countLabel": 8,
+  "ok": true
+ },
+ "使": {
+  "seq": "32125134",
+  "page": 89,
+  "countLabel": 8,
+  "ok": true
+ },
+ "佳": {
+  "seq": "32121121",
+  "page": 89,
+  "countLabel": 8,
+  "ok": true
+ },
+ "秉": {
+  "seq": "31511234",
+  "page": 89,
+  "countLabel": 8,
+  "ok": true
+ },
+ "例": {
+  "seq": "32135422",
+  "page": 90,
+  "countLabel": 8,
+  "ok": true
+ },
+ "侦": {
+  "seq": "32212534",
+  "page": 90,
+  "countLabel": 8,
+  "ok": true
+ },
+ "版": {
+  "seq": "32153354",
+  "page": 90,
+  "countLabel": 8,
+  "ok": true
+ },
+ "侠": {
+  "seq": "32143134",
+  "page": 90,
+  "countLabel": 8,
+  "ok": true
+ },
+ "侧": {
+  "seq": "32253422",
+  "page": 90,
+  "countLabel": 8,
+  "ok": true
+ },
+ "佩": {
+  "seq": "32351252",
+  "page": 91,
+  "countLabel": 8,
+  "ok": true
+ },
+ "货": {
+  "seq": "32352534",
+  "page": 91,
+  "countLabel": 8,
+  "ok": true
+ },
+ "凭": {
+  "seq": "32312135",
+  "page": 91,
+  "countLabel": 8,
+  "ok": true
+ },
+ "卑": {
+  "seq": "32511312",
+  "page": 92,
+  "countLabel": 8,
+  "ok": true
+ },
+ "依": {
+  "seq": "32413534",
+  "page": 92,
+  "countLabel": 8,
+  "ok": true
+ },
+ "迫": {
+  "seq": "32511454",
+  "page": 92,
+  "countLabel": 8,
+  "ok": true
+ },
+ "质": {
+  "seq": "33122534",
+  "page": 93,
+  "countLabel": 8,
+  "ok": true
+ },
+ "爬": {
+  "seq": "33245215",
+  "page": 93,
+  "countLabel": 8,
+  "ok": true
+ },
+ "彼": {
+  "seq": "33253254",
+  "page": 93,
+  "countLabel": 8,
+  "ok": true
+ },
+ "径": {
+  "seq": "33254121",
+  "page": 93,
+  "countLabel": 8,
+  "ok": true
+ },
+ "所": {
+  "seq": "33513312",
+  "page": 93,
+  "countLabel": 8,
+  "ok": true
+ },
+ "征": {
+  "seq": "33212121",
+  "page": 93,
+  "countLabel": 8,
+  "ok": true
+ },
+ "欣": {
+  "seq": "33123534",
+  "page": 93,
+  "countLabel": 8,
+  "ok": true
+ },
+ "金": {
+  "seq": "34112431",
+  "page": 93,
+  "countLabel": 8,
+  "ok": true
+ },
+ "采": {
+  "seq": "34431234",
+  "page": 94,
+  "countLabel": 8,
+  "ok": true
+ },
+ "命": {
+  "seq": "34125152",
+  "page": 94,
+  "countLabel": 8,
+  "ok": true
+ },
+ "受": {
+  "seq": "34434554",
+  "page": 94,
+  "countLabel": 8,
+  "ok": true
+ },
+ "乳": {
+  "seq": "34435215",
+  "page": 95,
+  "countLabel": 8,
+  "ok": true
+ },
+ "肺": {
+  "seq": "35111252",
+  "page": 95,
+  "countLabel": 8,
+  "ok": true
+ },
+ "贫": {
+  "seq": "34532534",
+  "page": 95,
+  "countLabel": 8,
+  "ok": true
+ },
+ "念": {
+  "seq": "34454544",
+  "page": 95,
+  "countLabel": 8,
+  "ok": true
+ },
+ "股": {
+  "seq": "35113554",
+  "page": 96,
+  "countLabel": 8,
+  "ok": true
+ },
+ "肪": {
+  "seq": "35114153",
+  "page": 96,
+  "countLabel": 8,
+  "ok": true
+ },
+ "胀": {
+  "seq": "35113154",
+  "page": 96,
+  "countLabel": 8,
+  "ok": true
+ },
+ "肿": {
+  "seq": "35112512",
+  "page": 96,
+  "countLabel": 8,
+  "ok": true
+ },
+ "胁": {
+  "seq": "35115344",
+  "page": 96,
+  "countLabel": 8,
+  "ok": true
+ },
+ "周": {
+  "seq": "35121251",
+  "page": 97,
+  "countLabel": 8,
+  "ok": true
+ },
+ "狐": {
+  "seq": "35333544",
+  "page": 97,
+  "countLabel": 8,
+  "ok": true
+ },
+ "忽": {
+  "seq": "35334544",
+  "page": 97,
+  "countLabel": 8,
+  "ok": true
+ },
+ "昏": {
+  "seq": "35152511",
+  "page": 97,
+  "countLabel": 8,
+  "ok": true
+ },
+ "饰": {
+  "seq": "35531252",
+  "page": 98,
+  "countLabel": 8,
+  "ok": true
+ },
+ "备": {
+  "seq": "35425121",
+  "page": 98,
+  "countLabel": 8,
+  "ok": true
+ },
+ "变": {
+  "seq": "41223454",
+  "page": 99,
+  "countLabel": 8,
+  "ok": true
+ },
+ "府": {
+  "seq": "41332124",
+  "page": 99,
+  "countLabel": 8,
+  "ok": true
+ },
+ "底": {
+  "seq": "41335154",
+  "page": 99,
+  "countLabel": 8,
+  "ok": true
+ },
+ "夜": {
+  "seq": "41323544",
+  "page": 99,
+  "countLabel": 8,
+  "ok": true
+ },
+ "享": {
+  "seq": "41251521",
+  "page": 99,
+  "countLabel": 8,
+  "ok": true
+ },
+ "疚": {
+  "seq": "41341354",
+  "page": 100,
+  "countLabel": 8,
+  "ok": true
+ },
+ "废": {
+  "seq": "41353544",
+  "page": 100,
+  "countLabel": 8,
+  "ok": true
+ },
+ "郊": {
+  "seq": "41343452",
+  "page": 100,
+  "countLabel": 8,
+  "ok": true
+ },
+ "剂": {
+  "seq": "41343222",
+  "page": 100,
+  "countLabel": 8,
+  "ok": true
+ },
+ "盲": {
+  "seq": "41525111",
+  "page": 100,
+  "countLabel": 8,
+  "ok": true
+ },
+ "刻": {
+  "seq": "41533422",
+  "page": 101,
+  "countLabel": 8,
+  "ok": true
+ },
+ "郑": {
+  "seq": "43113452",
+  "page": 101,
+  "countLabel": 8,
+  "ok": true
+ },
+ "券": {
+  "seq": "43113453",
+  "page": 101,
+  "countLabel": 8,
+  "ok": true
+ },
+ "卷": {
+  "seq": "43113455",
+  "page": 101,
+  "countLabel": 8,
+  "ok": true
+ },
+ "单": {
+  "seq": "43251112",
+  "page": 101,
+  "countLabel": 8,
+  "ok": true
+ },
+ "闹": {
+  "seq": "42541252",
+  "page": 101,
+  "countLabel": 8,
+  "ok": true
+ },
+ "闸": {
+  "seq": "42525112",
+  "page": 101,
+  "countLabel": 8,
+  "ok": true
+ },
+ "育": {
+  "seq": "41542511",
+  "page": 101,
+  "countLabel": 8,
+  "ok": true
+ },
+ "炒": {
+  "seq": "43342343",
+  "page": 102,
+  "countLabel": 8,
+  "ok": true
+ },
+ "炎": {
+  "seq": "43344334",
+  "page": 102,
+  "countLabel": 8,
+  "ok": true
+ },
+ "炉": {
+  "seq": "43344513",
+  "page": 102,
+  "countLabel": 8,
+  "ok": true
+ },
+ "沫": {
+  "seq": "44111234",
+  "page": 102,
+  "countLabel": 8,
+  "ok": true
+ },
+ "浅": {
+  "seq": "44111534",
+  "page": 102,
+  "countLabel": 8,
+  "ok": true
+ },
+ "法": {
+  "seq": "44112154",
+  "page": 102,
+  "countLabel": 8,
+  "ok": true
+ },
+ "泄": {
+  "seq": "44112215",
+  "page": 103,
+  "countLabel": 8,
+  "ok": true
+ },
+ "泪": {
+  "seq": "44125111",
+  "page": 103,
+  "countLabel": 8,
+  "ok": true
+ },
+ "沮": {
+  "seq": "44125111",
+  "page": 103,
+  "countLabel": 8,
+  "ok": true
+ },
+ "油": {
+  "seq": "44125121",
+  "page": 103,
+  "countLabel": 8,
+  "ok": true
+ },
+ "沿": {
+  "seq": "44135251",
+  "page": 104,
+  "countLabel": 8,
+  "ok": true
+ },
+ "泡": {
+  "seq": "44135515",
+  "page": 104,
+  "countLabel": 8,
+  "ok": true
+ },
+ "注": {
+  "seq": "44141121",
+  "page": 104,
+  "countLabel": 8,
+  "ok": true
+ },
+ "泊": {
+  "seq": "44132511",
+  "page": 104,
+  "countLabel": 8,
+  "ok": true
+ },
+ "泥": {
+  "seq": "44151335",
+  "page": 105,
+  "countLabel": 8,
+  "ok": true
+ },
+ "泻": {
+  "seq": "44145151",
+  "page": 105,
+  "countLabel": 8,
+  "ok": true
+ },
+ "波": {
+  "seq": "44153254",
+  "page": 105,
+  "countLabel": 8,
+  "ok": true
+ },
+ "泼": {
+  "seq": "44153544",
+  "page": 105,
+  "countLabel": 8,
+  "ok": true
+ },
+ "性": {
+  "seq": "44231121",
+  "page": 106,
+  "countLabel": 8,
+  "ok": true
+ },
+ "治": {
+  "seq": "44154251",
+  "page": 106,
+  "countLabel": 8,
+  "ok": true
+ },
+ "怕": {
+  "seq": "44232511",
+  "page": 106,
+  "countLabel": 8,
+  "ok": true
+ },
+ "怜": {
+  "seq": "44234454",
+  "page": 107,
+  "countLabel": 8,
+  "ok": true
+ },
+ "宝": {
+  "seq": "44511214",
+  "page": 107,
+  "countLabel": 8,
+  "ok": true
+ },
+ "宗": {
+  "seq": "44511234",
+  "page": 107,
+  "countLabel": 8,
+  "ok": true
+ },
+ "怪": {
+  "seq": "44254121",
+  "page": 107,
+  "countLabel": 8,
+  "ok": true
+ },
+ "定": {
+  "seq": "44512134",
+  "page": 107,
+  "countLabel": 8,
+  "ok": true
+ },
+ "宠": {
+  "seq": "44513534",
+  "page": 108,
+  "countLabel": 8,
+  "ok": true
+ },
+ "宜": {
+  "seq": "44525111",
+  "page": 108,
+  "countLabel": 8,
+  "ok": true
+ },
+ "实": {
+  "seq": "44544134",
+  "page": 108,
+  "countLabel": 8,
+  "ok": true
+ },
+ "帘": {
+  "seq": "44534252",
+  "page": 108,
+  "countLabel": 8,
+  "ok": true
+ },
+ "空": {
+  "seq": "44534121",
+  "page": 108,
+  "countLabel": 8,
+  "ok": true
+ },
+ "官": {
+  "seq": "44525151",
+  "page": 108,
+  "countLabel": 8,
+  "ok": true
+ },
+ "宙": {
+  "seq": "44525121",
+  "page": 108,
+  "countLabel": 8,
+  "ok": true
+ },
+ "审": {
+  "seq": "44525112",
+  "page": 108,
+  "countLabel": 8,
+  "ok": true
+ },
+ "郎": {
+  "seq": "45115452",
+  "page": 109,
+  "countLabel": 8,
+  "ok": true
+ },
+ "房": {
+  "seq": "45134153",
+  "page": 109,
+  "countLabel": 8,
+  "ok": true
+ },
+ "诚": {
+  "seq": "45135534",
+  "page": 109,
+  "countLabel": 8,
+  "ok": true
+ },
+ "诗": {
+  "seq": "45121124",
+  "page": 109,
+  "countLabel": 8,
+  "ok": true
+ },
+ "诞": {
+  "seq": "45321554",
+  "page": 110,
+  "countLabel": 8,
+  "ok": true
+ },
+ "详": {
+  "seq": "45431112",
+  "page": 111,
+  "countLabel": 8,
+  "ok": true
+ },
+ "该": {
+  "seq": "45415334",
+  "page": 111,
+  "countLabel": 8,
+  "ok": true
+ },
+ "询": {
+  "seq": "45352511",
+  "page": 111,
+  "countLabel": 8,
+  "ok": true
+ },
+ "建": {
+  "seq": "51111254",
+  "page": 111,
+  "countLabel": 8,
+  "ok": true
+ },
+ "肃": {
+  "seq": "51123234",
+  "page": 112,
+  "countLabel": 8,
+  "ok": true
+ },
+ "录": {
+  "seq": "51124134",
+  "page": 112,
+  "countLabel": 8,
+  "ok": true
+ },
+ "届": {
+  "seq": "51325121",
+  "page": 112,
+  "countLabel": 8,
+  "ok": true
+ },
+ "居": {
+  "seq": "51312251",
+  "page": 112,
+  "countLabel": 8,
+  "ok": true
+ },
+ "承": {
+  "seq": "52111534",
+  "page": 113,
+  "countLabel": 8,
+  "ok": true
+ },
+ "孤": {
+  "seq": "52133544",
+  "page": 113,
+  "countLabel": 8,
+  "ok": true
+ },
+ "降": {
+  "seq": "52354152",
+  "page": 113,
+  "countLabel": 8,
+  "ok": true
+ },
+ "姑": {
+  "seq": "53112251",
+  "page": 114,
+  "countLabel": 8,
+  "ok": true
+ },
+ "限": {
+  "seq": "52511534",
+  "page": 114,
+  "countLabel": 8,
+  "ok": true
+ },
+ "始": {
+  "seq": "53154251",
+  "page": 115,
+  "countLabel": 8,
+  "ok": true
+ },
+ "驾": {
+  "seq": "53251551",
+  "page": 115,
+  "countLabel": 8,
+  "ok": true
+ },
+ "参": {
+  "seq": "54134333",
+  "page": 116,
+  "countLabel": 8,
+  "ok": true
+ },
+ "练": {
+  "seq": "55115534",
+  "page": 116,
+  "countLabel": 8,
+  "ok": true
+ },
+ "线": {
+  "seq": "55111534",
+  "page": 116,
+  "countLabel": 8,
+  "ok": true
+ },
+ "艰": {
+  "seq": "54511534",
+  "page": 116,
+  "countLabel": 8,
+  "ok": true
+ },
+ "组": {
+  "seq": "55125111",
+  "page": 116,
+  "countLabel": 8,
+  "ok": true
+ },
+ "细": {
+  "seq": "55125121",
+  "page": 117,
+  "countLabel": 8,
+  "ok": true
+ },
+ "驶": {
+  "seq": "55125134",
+  "page": 117,
+  "countLabel": 8,
+  "ok": true
+ },
+ "终": {
+  "seq": "55135444",
+  "page": 117,
+  "countLabel": 8,
+  "ok": true
+ },
+ "驻": {
+  "seq": "55141121",
+  "page": 117,
+  "countLabel": 8,
+  "ok": true
+ },
+ "织": {
+  "seq": "55125134",
+  "page": 117,
+  "countLabel": 8,
+  "ok": true
+ },
+ "经": {
+  "seq": "55154121",
+  "page": 118,
+  "countLabel": 8,
+  "ok": true
+ },
+ "贯": {
+  "seq": "55212534",
+  "page": 118,
+  "countLabel": 8,
+  "ok": true
+ },
+ "绎": {
+  "seq": "55154112",
+  "page": 118,
+  "countLabel": 8,
+  "ok": true
+ },
+ "绍": {
+  "seq": "55153251",
+  "page": 118,
+  "countLabel": 8,
+  "ok": true
+ },
+ "契": {
+  "seq": "111253134",
+  "page": 118,
+  "countLabel": 9,
+  "ok": true
+ },
+ "奏": {
+  "seq": "111341134",
+  "page": 119,
+  "countLabel": 9,
+  "ok": true
+ },
+ "春": {
+  "seq": "111342511",
+  "page": 119,
+  "countLabel": 9,
+  "ok": true
+ },
+ "珍": {
+  "seq": "112134333",
+  "page": 120,
+  "countLabel": 9,
+  "ok": true
+ },
+ "玻": {
+  "seq": "112153254",
+  "page": 120,
+  "countLabel": 9,
+  "ok": true
+ },
+ "毒": {
+  "seq": "112155414",
+  "page": 120,
+  "countLabel": 9,
+  "ok": true
+ },
+ "型": {
+  "seq": "113222121",
+  "page": 121,
+  "countLabel": 9,
+  "ok": true
+ },
+ "挂": {
+  "seq": "121121121",
+  "page": 121,
+  "countLabel": 9,
+  "ok": true
+ },
+ "封": {
+  "seq": "121121124",
+  "page": 121,
+  "countLabel": 9,
+  "ok": true
+ },
+ "持": {
+  "seq": "121121124",
+  "page": 121,
+  "countLabel": 9,
+  "ok": true
+ },
+ "城": {
+  "seq": "121135534",
+  "page": 122,
+  "countLabel": 9,
+  "ok": true
+ },
+ "政": {
+  "seq": "121213134",
+  "page": 122,
+  "countLabel": 9,
+  "ok": true
+ },
+ "挡": {
+  "seq": "121243511",
+  "page": 123,
+  "countLabel": 9,
+  "ok": true
+ },
+ "括": {
+  "seq": "121312251",
+  "page": 123,
+  "countLabel": 9,
+  "ok": true
+ },
+ "拾": {
+  "seq": "121341251",
+  "page": 124,
+  "countLabel": 9,
+  "ok": true
+ },
+ "挑": {
+  "seq": "121341534",
+  "page": 124,
+  "countLabel": 9,
+  "ok": true
+ },
+ "挣": {
+  "seq": "121355112",
+  "page": 124,
+  "countLabel": 9,
+  "ok": true
+ },
+ "挤": {
+  "seq": "121413432",
+  "page": 124,
+  "countLabel": 9,
+  "ok": true
+ },
+ "拼": {
+  "seq": "121431132",
+  "page": 124,
+  "countLabel": 9,
+  "ok": true
+ },
+ "挖": {
+  "seq": "121445345",
+  "page": 125,
+  "countLabel": 9,
+  "ok": true
+ },
+ "按": {
+  "seq": "121445531",
+  "page": 125,
+  "countLabel": 9,
+  "ok": true
+ },
+ "挥": {
+  "seq": "121451512",
+  "page": 125,
+  "countLabel": 9,
+  "ok": true
+ },
+ "某": {
+  "seq": "122111234",
+  "page": 125,
+  "countLabel": 9,
+  "ok": true
+ },
+ "甚": {
+  "seq": "122111345",
+  "page": 125,
+  "countLabel": 9,
+  "ok": true
+ },
+ "革": {
+  "seq": "122125112",
+  "page": 126,
+  "countLabel": 9,
+  "ok": true
+ },
+ "荐": {
+  "seq": "122132521",
+  "page": 126,
+  "countLabel": 9,
+  "ok": true
+ },
+ "草": {
+  "seq": "122251112",
+  "page": 127,
+  "countLabel": 9,
+  "ok": true
+ },
+ "荒": {
+  "seq": "122415325",
+  "page": 128,
+  "countLabel": 9,
+  "ok": true
+ },
+ "荣": {
+  "seq": "122451234",
+  "page": 129,
+  "countLabel": 9,
+  "ok": true
+ },
+ "故": {
+  "seq": "122513134",
+  "page": 129,
+  "countLabel": 9,
+  "ok": true
+ },
+ "胡": {
+  "seq": "122513511",
+  "page": 130,
+  "countLabel": 9,
+  "ok": true
+ },
+ "药": {
+  "seq": "122551354",
+  "page": 130,
+  "countLabel": 9,
+  "ok": true
+ },
+ "标": {
+  "seq": "123411234",
+  "page": 130,
+  "countLabel": 9,
+  "ok": true
+ },
+ "栈": {
+  "seq": "123411534",
+  "page": 131,
+  "countLabel": 9,
+  "ok": true
+ },
+ "相": {
+  "seq": "123425111",
+  "page": 131,
+  "countLabel": 9,
+  "ok": true
+ },
+ "查": {
+  "seq": "123425111",
+  "page": 132,
+  "countLabel": 9,
+  "ok": true
+ },
+ "柱": {
+  "seq": "123441121",
+  "page": 133,
+  "countLabel": 9,
+  "ok": true
+ },
+ "柿": {
+  "seq": "123441252",
+  "page": 133,
+  "countLabel": 9,
+  "ok": true
+ },
+ "栏": {
+  "seq": "123443111",
+  "page": 133,
+  "countLabel": 9,
+  "ok": true
+ },
+ "树": {
+  "seq": "123454124",
+  "page": 134,
+  "countLabel": 9,
+  "ok": true
+ },
+ "勃": {
+  "seq": "124552153",
+  "page": 134,
+  "countLabel": 9,
+  "ok": true
+ },
+ "威": {
+  "seq": "131531534",
+  "page": 134,
+  "countLabel": 9,
+  "ok": true
+ },
+ "研": {
+  "seq": "132511132",
+  "page": 135,
+  "countLabel": 9,
+  "ok": true
+ },
+ "厘": {
+  "seq": "132511211",
+  "page": 135,
+  "countLabel": 9,
+  "ok": true
+ },
+ "厚": {
+  "seq": "132511521",
+  "page": 135,
+  "countLabel": 9,
+  "ok": true
+ },
+ "砍": {
+  "seq": "132513534",
+  "page": 136,
+  "countLabel": 9,
+  "ok": true
+ },
+ "耐": {
+  "seq": "132522124",
+  "page": 136,
+  "countLabel": 9,
+  "ok": true
+ },
+ "牵": {
+  "seq": "134453112",
+  "page": 136,
+  "countLabel": 9,
+  "ok": true
+ },
+ "残": {
+  "seq": "135411534",
+  "page": 137,
+  "countLabel": 9,
+  "ok": true
+ },
+ "轻": {
+  "seq": "152154121",
+  "page": 138,
+  "countLabel": 9,
+  "ok": true
+ },
+ "皆": {
+  "seq": "153532511",
+  "page": 138,
+  "countLabel": 9,
+  "ok": true
+ },
+ "战": {
+  "seq": "212511534",
+  "page": 138,
+  "countLabel": 9,
+  "ok": true
+ },
+ "临": {
+  "seq": "223142521",
+  "page": 139,
+  "countLabel": 9,
+  "ok": true
+ },
+ "览": {
+  "seq": "223142535",
+  "page": 139,
+  "countLabel": 9,
+  "ok": true
+ },
+ "省": {
+  "seq": "234325111",
+  "page": 139,
+  "countLabel": 9,
+  "ok": true
+ },
+ "尝": {
+  "seq": "243451154",
+  "page": 139,
+  "countLabel": 9,
+  "ok": true
+ },
+ "盼": {
+  "seq": "251113453",
+  "page": 140,
+  "countLabel": 9,
+  "ok": true
+ },
+ "哇": {
+  "seq": "251121121",
+  "page": 140,
+  "countLabel": 9,
+  "ok": true
+ },
+ "显": {
+  "seq": "251122431",
+  "page": 141,
+  "countLabel": 9,
+  "ok": true
+ },
+ "冒": {
+  "seq": "251125111",
+  "page": 141,
+  "countLabel": 9,
+  "ok": true
+ },
+ "映": {
+  "seq": "251125134",
+  "page": 141,
+  "countLabel": 9,
+  "ok": true
+ },
+ "胃": {
+  "seq": "251212511",
+  "page": 143,
+  "countLabel": 9,
+  "ok": true
+ },
+ "界": {
+  "seq": "251213432",
+  "page": 143,
+  "countLabel": 9,
+  "ok": true
+ },
+ "虹": {
+  "seq": "251214121",
+  "page": 143,
+  "countLabel": 9,
+  "ok": true
+ },
+ "思": {
+  "seq": "251214544",
+  "page": 144,
+  "countLabel": 9,
+  "ok": true
+ },
+ "虽": {
+  "seq": "251251214",
+  "page": 144,
+  "countLabel": 9,
+  "ok": true
+ },
+ "品": {
+  "seq": "251251251",
+  "page": 144,
+  "countLabel": 9,
+  "ok": true
+ },
+ "骂": {
+  "seq": "251251551",
+  "page": 144,
+  "countLabel": 9,
+  "ok": true
+ },
+ "咱": {
+  "seq": "251325111",
+  "page": 145,
+  "countLabel": 9,
+  "ok": true
+ },
+ "响": {
+  "seq": "251325251",
+  "page": 145,
+  "countLabel": 9,
+  "ok": true
+ },
+ "哈": {
+  "seq": "251341251",
+  "page": 145,
+  "countLabel": 9,
+  "ok": true
+ },
+ "咬": {
+  "seq": "251413434",
+  "page": 146,
+  "countLabel": 9,
+  "ok": true
+ },
+ "咳": {
+  "seq": "251415334",
+  "page": 146,
+  "countLabel": 9,
+  "ok": true
+ },
+ "炭": {
+  "seq": "252134334",
+  "page": 147,
+  "countLabel": 9,
+  "ok": true
+ },
+ "罚": {
+  "seq": "252214522",
+  "page": 147,
+  "countLabel": 9,
+  "ok": true
+ },
+ "贴": {
+  "seq": "253421251",
+  "page": 148,
+  "countLabel": 9,
+  "ok": true
+ },
+ "幽": {
+  "seq": "255455452",
+  "page": 148,
+  "countLabel": 9,
+  "ok": true
+ },
+ "钥": {
+  "seq": "311153511",
+  "page": 149,
+  "countLabel": 9,
+  "ok": true
+ },
+ "钦": {
+  "seq": "311153534",
+  "page": 149,
+  "countLabel": 9,
+  "ok": true
+ },
+ "钩": {
+  "seq": "311153554",
+  "page": 150,
+  "countLabel": 9,
+  "ok": true
+ },
+ "卸": {
+  "seq": "311212152",
+  "page": 150,
+  "countLabel": 9,
+  "ok": true
+ },
+ "拜": {
+  "seq": "311311112",
+  "page": 150,
+  "countLabel": 9,
+  "ok": true
+ },
+ "牲": {
+  "seq": "312131121",
+  "page": 151,
+  "countLabel": 9,
+  "ok": true
+ },
+ "选": {
+  "seq": "312135454",
+  "page": 151,
+  "countLabel": 9,
+  "ok": true
+ },
+ "适": {
+  "seq": "312251454",
+  "page": 151,
+  "countLabel": 9,
+  "ok": true
+ },
+ "秒": {
+  "seq": "312342343",
+  "page": 151,
+  "countLabel": 9,
+  "ok": true
+ },
+ "种": {
+  "seq": "312342512",
+  "page": 151,
+  "countLabel": 9,
+  "ok": true
+ },
+ "秋": {
+  "seq": "312344334",
+  "page": 152,
+  "countLabel": 9,
+  "ok": true
+ },
+ "科": {
+  "seq": "312344412",
+  "page": 152,
+  "countLabel": 9,
+  "ok": true
+ },
+ "复": {
+  "seq": "312511354",
+  "page": 152,
+  "countLabel": 9,
+  "ok": true
+ },
+ "竽": {
+  "seq": "314314112",
+  "page": 152,
+  "countLabel": 9,
+  "ok": true
+ },
+ "段": {
+  "seq": "321113554",
+  "page": 152,
+  "countLabel": 9,
+  "ok": true
+ },
+ "便": {
+  "seq": "321251134",
+  "page": 152,
+  "countLabel": 9,
+  "ok": true
+ },
+ "俩": {
+  "seq": "321253434",
+  "page": 153,
+  "countLabel": 9,
+  "ok": true
+ },
+ "贷": {
+  "seq": "321542534",
+  "page": 153,
+  "countLabel": 9,
+  "ok": true
+ },
+ "顺": {
+  "seq": "322132534",
+  "page": 153,
+  "countLabel": 9,
+  "ok": true
+ },
+ "修": {
+  "seq": "322354333",
+  "page": 153,
+  "countLabel": 9,
+  "ok": true
+ },
+ "俚": {
+  "seq": "322511211",
+  "page": 153,
+  "countLabel": 9,
+  "ok": true
+ },
+ "保": {
+  "seq": "322511234",
+  "page": 153,
+  "countLabel": 9,
+  "ok": true
+ },
+ "促": {
+  "seq": "322512134",
+  "page": 154,
+  "countLabel": 9,
+  "ok": true
+ },
+ "俄": {
+  "seq": "323121534",
+  "page": 154,
+  "countLabel": 9,
+  "ok": true
+ },
+ "俗": {
+  "seq": "323434251",
+  "page": 154,
+  "countLabel": 9,
+  "ok": true
+ },
+ "信": {
+  "seq": "324111251",
+  "page": 154,
+  "countLabel": 9,
+  "ok": true
+ },
+ "皇": {
+  "seq": "325111121",
+  "page": 154,
+  "countLabel": 9,
+  "ok": true
+ },
+ "泉": {
+  "seq": "325112534",
+  "page": 154,
+  "countLabel": 9,
+  "ok": true
+ },
+ "鬼": {
+  "seq": "325113554",
+  "page": 155,
+  "countLabel": 9,
+  "ok": true
+ },
+ "侵": {
+  "seq": "325114554",
+  "page": 155,
+  "countLabel": 9,
+  "ok": true
+ },
+ "追": {
+  "seq": "325151454",
+  "page": 155,
+  "countLabel": 9,
+  "ok": true
+ },
+ "盾": {
+  "seq": "331225111",
+  "page": 155,
+  "countLabel": 9,
+  "ok": true
+ },
+ "待": {
+  "seq": "332121124",
+  "page": 155,
+  "countLabel": 9,
+  "ok": true
+ },
+ "律": {
+  "seq": "332511112",
+  "page": 156,
+  "countLabel": 9,
+  "ok": true
+ },
+ "须": {
+  "seq": "333132534",
+  "page": 156,
+  "countLabel": 9,
+  "ok": true
+ },
+ "叙": {
+  "seq": "341123454",
+  "page": 156,
+  "countLabel": 9,
+  "ok": true
+ },
+ "剑": {
+  "seq": "341443122",
+  "page": 156,
+  "countLabel": 9,
+  "ok": true
+ },
+ "逃": {
+  "seq": "341534454",
+  "page": 157,
+  "countLabel": 9,
+  "ok": true
+ },
+ "盆": {
+  "seq": "345325221",
+  "page": 157,
+  "countLabel": 9,
+  "ok": true
+ },
+ "胆": {
+  "seq": "351125111",
+  "page": 158,
+  "countLabel": 9,
+  "ok": true
+ },
+ "胜": {
+  "seq": "351131121",
+  "page": 158,
+  "countLabel": 9,
+  "ok": true
+ },
+ "胞": {
+  "seq": "351135515",
+  "page": 159,
+  "countLabel": 9,
+  "ok": true
+ },
+ "胖": {
+  "seq": "351143112",
+  "page": 159,
+  "countLabel": 9,
+  "ok": true
+ },
+ "脉": {
+  "seq": "351145534",
+  "page": 159,
+  "countLabel": 9,
+  "ok": true
+ },
+ "独": {
+  "seq": "353251214",
+  "page": 159,
+  "countLabel": 9,
+  "ok": true
+ },
+ "狱": {
+  "seq": "353451344",
+  "page": 160,
+  "countLabel": 9,
+  "ok": true
+ },
+ "狠": {
+  "seq": "353511534",
+  "page": 160,
+  "countLabel": 9,
+  "ok": true
+ },
+ "贸": {
+  "seq": "354532534",
+  "page": 160,
+  "countLabel": 9,
+  "ok": true
+ },
+ "怨": {
+  "seq": "354554544",
+  "page": 160,
+  "countLabel": 9,
+  "ok": true
+ },
+ "急": {
+  "seq": "355114544",
+  "page": 161,
+  "countLabel": 9,
+  "ok": true
+ },
+ "饼": {
+  "seq": "355431132",
+  "page": 161,
+  "countLabel": 9,
+  "ok": true
+ },
+ "弯": {
+  "seq": "412234515",
+  "page": 161,
+  "countLabel": 9,
+  "ok": true
+ },
+ "将": {
+  "seq": "412354124",
+  "page": 162,
+  "countLabel": 9,
+  "ok": true
+ },
+ "奖": {
+  "seq": "412354134",
+  "page": 162,
+  "countLabel": 9,
+  "ok": true
+ },
+ "度": {
+  "seq": "413122154",
+  "page": 162,
+  "countLabel": 9,
+  "ok": true
+ },
+ "迹": {
+  "seq": "413234454",
+  "page": 162,
+  "countLabel": 9,
+  "ok": true
+ },
+ "庭": {
+  "seq": "413312154",
+  "page": 162,
+  "countLabel": 9,
+  "ok": true
+ },
+ "疯": {
+  "seq": "413413534",
+  "page": 163,
+  "countLabel": 9,
+  "ok": true
+ },
+ "疫": {
+  "seq": "413413554",
+  "page": 163,
+  "countLabel": 9,
+  "ok": true
+ },
+ "咨": {
+  "seq": "413534251",
+  "page": 163,
+  "countLabel": 9,
+  "ok": true
+ },
+ "亲": {
+  "seq": "414311234",
+  "page": 163,
+  "countLabel": 9,
+  "ok": true
+ },
+ "音": {
+  "seq": "414312511",
+  "page": 163,
+  "countLabel": 9,
+  "ok": true
+ },
+ "帝": {
+  "seq": "414345252",
+  "page": 164,
+  "countLabel": 9,
+  "ok": true
+ },
+ "施": {
+  "seq": "415331525",
+  "page": 164,
+  "countLabel": 9,
+  "ok": true
+ },
+ "闻": {
+  "seq": "425122111",
+  "page": 164,
+  "countLabel": 9,
+  "ok": true
+ },
+ "阂": {
+  "seq": "425415334",
+  "page": 164,
+  "countLabel": 9,
+  "ok": true
+ },
+ "养": {
+  "seq": "431113432",
+  "page": 165,
+  "countLabel": 9,
+  "ok": true
+ },
+ "美": {
+  "seq": "431121134",
+  "page": 165,
+  "countLabel": 9,
+  "ok": true
+ },
+ "类": {
+  "seq": "431234134",
+  "page": 165,
+  "countLabel": 9,
+  "ok": true
+ },
+ "迷": {
+  "seq": "431234454",
+  "page": 165,
+  "countLabel": 9,
+  "ok": true
+ },
+ "首": {
+  "seq": "431325111",
+  "page": 166,
+  "countLabel": 9,
+  "ok": true
+ },
+ "逆": {
+  "seq": "431523454",
+  "page": 166,
+  "countLabel": 9,
+  "ok": true
+ },
+ "总": {
+  "seq": "432514544",
+  "page": 166,
+  "countLabel": 9,
+  "ok": true
+ },
+ "炼": {
+  "seq": "433415534",
+  "page": 166,
+  "countLabel": 9,
+  "ok": true
+ },
+ "炸": {
+  "seq": "433431211",
+  "page": 166,
+  "countLabel": 9,
+  "ok": true
+ },
+ "炮": {
+  "seq": "433435515",
+  "page": 167,
+  "countLabel": 9,
+  "ok": true
+ },
+ "烂": {
+  "seq": "433443111",
+  "page": 167,
+  "countLabel": 9,
+  "ok": true
+ },
+ "洁": {
+  "seq": "441121251",
+  "page": 167,
+  "countLabel": 9,
+  "ok": true
+ },
+ "洪": {
+  "seq": "441122134",
+  "page": 167,
+  "countLabel": 9,
+  "ok": true
+ },
+ "洒": {
+  "seq": "441125351",
+  "page": 168,
+  "countLabel": 9,
+  "ok": true
+ },
+ "洞": {
+  "seq": "441251251",
+  "page": 169,
+  "countLabel": 9,
+  "ok": true
+ },
+ "测": {
+  "seq": "441253422",
+  "page": 169,
+  "countLabel": 9,
+  "ok": true
+ },
+ "活": {
+  "seq": "441312251",
+  "page": 169,
+  "countLabel": 9,
+  "ok": true
+ },
+ "派": {
+  "seq": "441333534",
+  "page": 169,
+  "countLabel": 9,
+  "ok": true
+ },
+ "染": {
+  "seq": "441351234",
+  "page": 170,
+  "countLabel": 9,
+  "ok": true
+ },
+ "浏": {
+  "seq": "441413422",
+  "page": 170,
+  "countLabel": 9,
+  "ok": true
+ },
+ "济": {
+  "seq": "441413432",
+  "page": 170,
+  "countLabel": 9,
+  "ok": true
+ },
+ "浓": {
+  "seq": "441453534",
+  "page": 171,
+  "countLabel": 9,
+  "ok": true
+ },
+ "津": {
+  "seq": "441511112",
+  "page": 171,
+  "countLabel": 9,
+  "ok": true
+ },
+ "恒": {
+  "seq": "442125111",
+  "page": 171,
+  "countLabel": 9,
+  "ok": true
+ },
+ "恢": {
+  "seq": "442134334",
+  "page": 172,
+  "countLabel": 9,
+  "ok": true
+ },
+ "恰": {
+  "seq": "442341251",
+  "page": 172,
+  "countLabel": 9,
+  "ok": true
+ },
+ "恨": {
+  "seq": "442511534",
+  "page": 173,
+  "countLabel": 9,
+  "ok": true
+ },
+ "举": {
+  "seq": "443134112",
+  "page": 173,
+  "countLabel": 9,
+  "ok": true
+ },
+ "宣": {
+  "seq": "445125111",
+  "page": 173,
+  "countLabel": 9,
+  "ok": true
+ },
+ "宫": {
+  "seq": "445251251",
+  "page": 173,
+  "countLabel": 9,
+  "ok": true
+ },
+ "宪": {
+  "seq": "445312135",
+  "page": 173,
+  "countLabel": 9,
+  "ok": true
+ },
+ "突": {
+  "seq": "445341344",
+  "page": 173,
+  "countLabel": 9,
+  "ok": true
+ },
+ "冠": {
+  "seq": "451135124",
+  "page": 174,
+  "countLabel": 9,
+  "ok": true
+ },
+ "扁": {
+  "seq": "451325122",
+  "page": 174,
+  "countLabel": 9,
+  "ok": true
+ },
+ "祖": {
+  "seq": "452425111",
+  "page": 175,
+  "countLabel": 9,
+  "ok": true
+ },
+ "神": {
+  "seq": "452425112",
+  "page": 175,
+  "countLabel": 9,
+  "ok": true
+ },
+ "祝": {
+  "seq": "452425135",
+  "page": 175,
+  "countLabel": 9,
+  "ok": true
+ },
+ "误": {
+  "seq": "452511134",
+  "page": 176,
+  "countLabel": 9,
+  "ok": true
+ },
+ "诵": {
+  "seq": "455425112",
+  "page": 176,
+  "countLabel": 9,
+  "ok": true
+ },
+ "退": {
+  "seq": "511534454",
+  "page": 176,
+  "countLabel": 9,
+  "ok": true
+ },
+ "既": {
+  "seq": "511541535",
+  "page": 176,
+  "countLabel": 9,
+  "ok": true
+ },
+ "屋": {
+  "seq": "513154121",
+  "page": 177,
+  "countLabel": 9,
+  "ok": true
+ },
+ "屏": {
+  "seq": "513431132",
+  "page": 177,
+  "countLabel": 9,
+  "ok": true
+ },
+ "费": {
+  "seq": "515322534",
+  "page": 177,
+  "countLabel": 9,
+  "ok": true
+ },
+ "除": {
+  "seq": "523411234",
+  "page": 178,
+  "countLabel": 9,
+  "ok": true
+ },
+ "险": {
+  "seq": "523414431",
+  "page": 178,
+  "countLabel": 9,
+  "ok": true
+ },
+ "娃": {
+  "seq": "531121121",
+  "page": 178,
+  "countLabel": 9,
+  "ok": true
+ },
+ "姨": {
+  "seq": "531151534",
+  "page": 179,
+  "countLabel": 9,
+  "ok": true
+ },
+ "怒": {
+  "seq": "531544544",
+  "page": 179,
+  "countLabel": 9,
+  "ok": true
+ },
+ "架": {
+  "seq": "532511234",
+  "page": 180,
+  "countLabel": 9,
+  "ok": true
+ },
+ "贺": {
+  "seq": "532512534",
+  "page": 180,
+  "countLabel": 9,
+  "ok": true
+ },
+ "盈": {
+  "seq": "535425221",
+  "page": 180,
+  "countLabel": 9,
+  "ok": true
+ },
+ "勇": {
+  "seq": "542511253",
+  "page": 180,
+  "countLabel": 9,
+  "ok": true
+ },
+ "柔": {
+  "seq": "545231234",
+  "page": 180,
+  "countLabel": 9,
+  "ok": true
+ },
+ "垒": {
+  "seq": "545454121",
+  "page": 180,
+  "countLabel": 9,
+  "ok": true
+ },
+ "绒": {
+  "seq": "551113534",
+  "page": 181,
+  "countLabel": 9,
+  "ok": true
+ },
+ "结": {
+  "seq": "551121251",
+  "page": 181,
+  "countLabel": 9,
+  "ok": true
+ },
+ "绕": {
+  "seq": "551153135",
+  "page": 181,
+  "countLabel": 9,
+  "ok": true
+ },
+ "骄": {
+  "seq": "551313432",
+  "page": 181,
+  "countLabel": 9,
+  "ok": true
+ },
+ "绘": {
+  "seq": "551341154",
+  "page": 182,
+  "countLabel": 9,
+  "ok": true
+ },
+ "络": {
+  "seq": "551354251",
+  "page": 182,
+  "countLabel": 9,
+  "ok": true
+ },
+ "绝": {
+  "seq": "551355215",
+  "page": 182,
+  "countLabel": 9,
+  "ok": true
+ },
+ "统": {
+  "seq": "551415435",
+  "page": 182,
+  "countLabel": 9,
+  "ok": true
+ },
+ "耕": {
+  "seq": "1112341132",
+  "page": 183,
+  "countLabel": 10,
+  "ok": true
+ },
+ "耗": {
+  "seq": "1112343115",
+  "page": 183,
+  "countLabel": 10,
+  "ok": true
+ },
+ "艳": {
+  "seq": "1112355215",
+  "page": 183,
+  "countLabel": 10,
+  "ok": true
+ },
+ "珠": {
+  "seq": "1121311234",
+  "page": 184,
+  "countLabel": 10,
+  "ok": true
+ },
+ "匿": {
+  "seq": "1122132515",
+  "page": 185,
+  "countLabel": 10,
+  "ok": true
+ },
+ "素": {
+  "seq": "1121554234",
+  "page": 185,
+  "countLabel": 10,
+  "ok": true
+ },
+ "顽": {
+  "seq": "1135132534",
+  "page": 185,
+  "countLabel": 10,
+  "ok": true
+ },
+ "捕": {
+  "seq": "1211251124",
+  "page": 186,
+  "countLabel": 10,
+  "ok": true
+ },
+ "载": {
+  "seq": "1211521534",
+  "page": 186,
+  "countLabel": 10,
+  "ok": true
+ },
+ "振": {
+  "seq": "1211311534",
+  "page": 186,
+  "countLabel": 10,
+  "ok": true
+ },
+ "赶": {
+  "seq": "1212134112",
+  "page": 186,
+  "countLabel": 10,
+  "ok": true
+ },
+ "盐": {
+  "seq": "1212425221",
+  "page": 187,
+  "countLabel": 10,
+  "ok": true
+ },
+ "埋": {
+  "seq": "1212511211",
+  "page": 187,
+  "countLabel": 10,
+  "ok": true
+ },
+ "捉": {
+  "seq": "1212512134",
+  "page": 187,
+  "countLabel": 10,
+  "ok": true
+ },
+ "捐": {
+  "seq": "1212512511",
+  "page": 187,
+  "countLabel": 10,
+  "ok": true
+ },
+ "损": {
+  "seq": "1212512534",
+  "page": 188,
+  "countLabel": 10,
+  "ok": true
+ },
+ "哲": {
+  "seq": "1213312251",
+  "page": 188,
+  "countLabel": 10,
+  "ok": true
+ },
+ "捡": {
+  "seq": "1213414431",
+  "page": 188,
+  "countLabel": 10,
+  "ok": true
+ },
+ "挫": {
+  "seq": "1213434121",
+  "page": 188,
+  "countLabel": 10,
+  "ok": true
+ },
+ "换": {
+  "seq": "1213525134",
+  "page": 189,
+  "countLabel": 10,
+  "ok": true
+ },
+ "恐": {
+  "seq": "1213544544",
+  "page": 189,
+  "countLabel": 10,
+  "ok": true
+ },
+ "壶": {
+  "seq": "1214522431",
+  "page": 189,
+  "countLabel": 10,
+  "ok": true
+ },
+ "挨": {
+  "seq": "1215431134",
+  "page": 190,
+  "countLabel": 10,
+  "ok": true
+ },
+ "耻": {
+  "seq": "1221112121",
+  "page": 190,
+  "countLabel": 10,
+  "ok": true
+ },
+ "莫": {
+  "seq": "1222511134",
+  "page": 191,
+  "countLabel": 10,
+  "ok": true
+ },
+ "获": {
+  "seq": "1223531344",
+  "page": 192,
+  "countLabel": 10,
+  "ok": true
+ },
+ "晋": {
+  "seq": "1224312511",
+  "page": 192,
+  "countLabel": 10,
+  "ok": true
+ },
+ "恶": {
+  "seq": "1224314544",
+  "page": 192,
+  "countLabel": 10,
+  "ok": true
+ },
+ "档": {
+  "seq": "1234243511",
+  "page": 194,
+  "countLabel": 10,
+  "ok": true
+ },
+ "株": {
+  "seq": "1234311234",
+  "page": 194,
+  "countLabel": 10,
+  "ok": true
+ },
+ "桃": {
+  "seq": "1234341534",
+  "page": 195,
+  "countLabel": 10,
+  "ok": true
+ },
+ "格": {
+  "seq": "1234354251",
+  "page": 195,
+  "countLabel": 10,
+  "ok": true
+ },
+ "核": {
+  "seq": "1234415334",
+  "page": 196,
+  "countLabel": 10,
+  "ok": true
+ },
+ "根": {
+  "seq": "1234511534",
+  "page": 196,
+  "countLabel": 10,
+  "ok": true
+ },
+ "索": {
+  "seq": "1245554234",
+  "page": 196,
+  "countLabel": 10,
+  "ok": true
+ },
+ "速": {
+  "seq": "1251234454",
+  "page": 196,
+  "countLabel": 10,
+  "ok": true
+ },
+ "配": {
+  "seq": "1253511515",
+  "page": 197,
+  "countLabel": 10,
+  "ok": true
+ },
+ "唇": {
+  "seq": "1311534251",
+  "page": 198,
+  "countLabel": 10,
+  "ok": true
+ },
+ "夏": {
+  "seq": "1325111354",
+  "page": 198,
+  "countLabel": 10,
+  "ok": true
+ },
+ "础": {
+  "seq": "1325152252",
+  "page": 199,
+  "countLabel": 10,
+  "ok": true
+ },
+ "破": {
+  "seq": "1325153254",
+  "page": 199,
+  "countLabel": 10,
+  "ok": true
+ },
+ "原": {
+  "seq": "1332511234",
+  "page": 199,
+  "countLabel": 10,
+  "ok": true
+ },
+ "逐": {
+  "seq": "1353334454",
+  "page": 199,
+  "countLabel": 10,
+  "ok": true
+ },
+ "烈": {
+  "seq": "1354224444",
+  "page": 200,
+  "countLabel": 10,
+  "ok": true
+ },
+ "殊": {
+  "seq": "1354311234",
+  "page": 200,
+  "countLabel": 10,
+  "ok": true
+ },
+ "顾": {
+  "seq": "1355132534",
+  "page": 200,
+  "countLabel": 10,
+  "ok": true
+ },
+ "较": {
+  "seq": "1521413434",
+  "page": 201,
+  "countLabel": 10,
+  "ok": true
+ },
+ "顿": {
+  "seq": "1525132534",
+  "page": 201,
+  "countLabel": 10,
+  "ok": true
+ },
+ "致": {
+  "seq": "1541213134",
+  "page": 201,
+  "countLabel": 10,
+  "ok": true
+ },
+ "柴": {
+  "seq": "2121351234",
+  "page": 201,
+  "countLabel": 10,
+  "ok": true
+ },
+ "虑": {
+  "seq": "2153154544",
+  "page": 202,
+  "countLabel": 10,
+  "ok": true
+ },
+ "监": {
+  "seq": "2231425221",
+  "page": 202,
+  "countLabel": 10,
+  "ok": true
+ },
+ "紧": {
+  "seq": "2254554234",
+  "page": 202,
+  "countLabel": 10,
+  "ok": true
+ },
+ "党": {
+  "seq": "2434525135",
+  "page": 202,
+  "countLabel": 10,
+  "ok": true
+ },
+ "晒": {
+  "seq": "2511125351",
+  "page": 202,
+  "countLabel": 10,
+  "ok": true
+ },
+ "眠": {
+  "seq": "2511151515",
+  "page": 202,
+  "countLabel": 10,
+  "ok": true
+ },
+ "晓": {
+  "seq": "2511153135",
+  "page": 203,
+  "countLabel": 10,
+  "ok": true
+ },
+ "晕": {
+  "seq": "2511451512",
+  "page": 204,
+  "countLabel": 10,
+  "ok": true
+ },
+ "蚌": {
+  "seq": "2512141112",
+  "page": 205,
+  "countLabel": 10,
+  "ok": true
+ },
+ "哭": {
+  "seq": "2512511344",
+  "page": 206,
+  "countLabel": 10,
+  "ok": true
+ },
+ "恩": {
+  "seq": "2513414544",
+  "page": 206,
+  "countLabel": 10,
+  "ok": true
+ },
+ "唤": {
+  "seq": "2513525134",
+  "page": 207,
+  "countLabel": 10,
+  "ok": true
+ },
+ "啊": {
+  "seq": "2515212512",
+  "page": 207,
+  "countLabel": 10,
+  "ok": true
+ },
+ "罢": {
+  "seq": "2522112154",
+  "page": 208,
+  "countLabel": 10,
+  "ok": true
+ },
+ "峰": {
+  "seq": "2523541112",
+  "page": 208,
+  "countLabel": 10,
+  "ok": true
+ },
+ "钻": {
+  "seq": "3111521251",
+  "page": 210,
+  "countLabel": 10,
+  "ok": true
+ },
+ "铃": {
+  "seq": "3111534454",
+  "page": 210,
+  "countLabel": 10,
+  "ok": true
+ },
+ "铅": {
+  "seq": "3111535251",
+  "page": 210,
+  "countLabel": 10,
+  "ok": true
+ },
+ "缺": {
+  "seq": "3112525134",
+  "page": 211,
+  "countLabel": 10,
+  "ok": true
+ },
+ "氧": {
+  "seq": "3115431112",
+  "page": 212,
+  "countLabel": 10,
+  "ok": true
+ },
+ "牺": {
+  "seq": "3121125351",
+  "page": 212,
+  "countLabel": 10,
+  "ok": true
+ },
+ "造": {
+  "seq": "3121251454",
+  "page": 212,
+  "countLabel": 10,
+  "ok": true
+ },
+ "乘": {
+  "seq": "3122113534",
+  "page": 212,
+  "countLabel": 10,
+  "ok": true
+ },
+ "敌": {
+  "seq": "3122513134",
+  "page": 212,
+  "countLabel": 10,
+  "ok": true
+ },
+ "积": {
+  "seq": "3123425134",
+  "page": 213,
+  "countLabel": 10,
+  "ok": true
+ },
+ "秩": {
+  "seq": "3123431134",
+  "page": 213,
+  "countLabel": 10,
+  "ok": true
+ },
+ "称": {
+  "seq": "3123435234",
+  "page": 213,
+  "countLabel": 10,
+  "ok": true
+ },
+ "秘": {
+  "seq": "3123445434",
+  "page": 213,
+  "countLabel": 10,
+  "ok": true
+ },
+ "透": {
+  "seq": "3123453454",
+  "page": 213,
+  "countLabel": 10,
+  "ok": true
+ },
+ "债": {
+  "seq": "3211212534",
+  "page": 214,
+  "countLabel": 10,
+  "ok": true
+ },
+ "借": {
+  "seq": "3212212511",
+  "page": 214,
+  "countLabel": 10,
+  "ok": true
+ },
+ "值": {
+  "seq": "3212251111",
+  "page": 214,
+  "countLabel": 10,
+  "ok": true
+ },
+ "倾": {
+  "seq": "3215132534",
+  "page": 215,
+  "countLabel": 10,
+  "ok": true
+ },
+ "倒": {
+  "seq": "3215412122",
+  "page": 215,
+  "countLabel": 10,
+  "ok": true
+ },
+ "俱": {
+  "seq": "3225111134",
+  "page": 215,
+  "countLabel": 10,
+  "ok": true
+ },
+ "倡": {
+  "seq": "3225112511",
+  "page": 215,
+  "countLabel": 10,
+  "ok": true
+ },
+ "倍": {
+  "seq": "3241431251",
+  "page": 216,
+  "countLabel": 10,
+  "ok": true
+ },
+ "健": {
+  "seq": "3251111254",
+  "page": 217,
+  "countLabel": 10,
+  "ok": true
+ },
+ "臭": {
+  "seq": "3251111344",
+  "page": 217,
+  "countLabel": 10,
+  "ok": true
+ },
+ "射": {
+  "seq": "3251113124",
+  "page": 217,
+  "countLabel": 10,
+  "ok": true
+ },
+ "躬": {
+  "seq": "3251113515",
+  "page": 217,
+  "countLabel": 10,
+  "ok": true
+ },
+ "息": {
+  "seq": "3251114544",
+  "page": 217,
+  "countLabel": 10,
+  "ok": true
+ },
+ "徒": {
+  "seq": "3321212134",
+  "page": 218,
+  "countLabel": 10,
+  "ok": true
+ },
+ "舰": {
+  "seq": "3354142535",
+  "page": 218,
+  "countLabel": 10,
+  "ok": true
+ },
+ "般": {
+  "seq": "3354143554",
+  "page": 218,
+  "countLabel": 10,
+  "ok": true
+ },
+ "航": {
+  "seq": "3354144135",
+  "page": 218,
+  "countLabel": 10,
+  "ok": true
+ },
+ "舱": {
+  "seq": "3354143455",
+  "page": 218,
+  "countLabel": 10,
+  "ok": true
+ },
+ "途": {
+  "seq": "3411234454",
+  "page": 219,
+  "countLabel": 10,
+  "ok": true
+ },
+ "釜": {
+  "seq": "3434112431",
+  "page": 219,
+  "countLabel": 10,
+  "ok": true
+ },
+ "颁": {
+  "seq": "3453132534",
+  "page": 220,
+  "countLabel": 10,
+  "ok": true
+ },
+ "脆": {
+  "seq": "3511351355",
+  "page": 220,
+  "countLabel": 10,
+  "ok": true
+ },
+ "脂": {
+  "seq": "3511352511",
+  "page": 220,
+  "countLabel": 10,
+  "ok": true
+ },
+ "胶": {
+  "seq": "3511413434",
+  "page": 221,
+  "countLabel": 10,
+  "ok": true
+ },
+ "脑": {
+  "seq": "3511413452",
+  "page": 221,
+  "countLabel": 10,
+  "ok": true
+ },
+ "逛": {
+  "seq": "3531121454",
+  "page": 222,
+  "countLabel": 10,
+  "ok": true
+ },
+ "逢": {
+  "seq": "3541112454",
+  "page": 223,
+  "countLabel": 10,
+  "ok": true
+ },
+ "留": {
+  "seq": "3545325121",
+  "page": 223,
+  "countLabel": 10,
+  "ok": true
+ },
+ "恋": {
+  "seq": "4122344544",
+  "page": 224,
+  "countLabel": 10,
+  "ok": true
+ },
+ "衰": {
+  "seq": "4125113534",
+  "page": 224,
+  "countLabel": 10,
+  "ok": true
+ },
+ "席": {
+  "seq": "4131221252",
+  "page": 225,
+  "countLabel": 10,
+  "ok": true
+ },
+ "准": {
+  "seq": "4132411121",
+  "page": 225,
+  "countLabel": 10,
+  "ok": true
+ },
+ "座": {
+  "seq": "4133434121",
+  "page": 225,
+  "countLabel": 10,
+  "ok": true
+ },
+ "症": {
+  "seq": "4134112121",
+  "page": 225,
+  "countLabel": 10,
+  "ok": true
+ },
+ "疾": {
+  "seq": "4134131134",
+  "page": 225,
+  "countLabel": 10,
+  "ok": true
+ },
+ "疼": {
+  "seq": "4134135444",
+  "page": 226,
+  "countLabel": 10,
+  "ok": true
+ },
+ "疲": {
+  "seq": "4134153254",
+  "page": 226,
+  "countLabel": 10,
+  "ok": true
+ },
+ "效": {
+  "seq": "4134343134",
+  "page": 226,
+  "countLabel": 10,
+  "ok": true
+ },
+ "离": {
+  "seq": "4134522554",
+  "page": 226,
+  "countLabel": 10,
+  "ok": true
+ },
+ "瓷": {
+  "seq": "4135341554",
+  "page": 227,
+  "countLabel": 10,
+  "ok": true
+ },
+ "资": {
+  "seq": "4135342534",
+  "page": 227,
+  "countLabel": 10,
+  "ok": true
+ },
+ "凉": {
+  "seq": "4141251234",
+  "page": 227,
+  "countLabel": 10,
+  "ok": true
+ },
+ "剖": {
+  "seq": "4143125122",
+  "page": 227,
+  "countLabel": 10,
+  "ok": true
+ },
+ "竞": {
+  "seq": "4143125135",
+  "page": 227,
+  "countLabel": 10,
+  "ok": true
+ },
+ "部": {
+  "seq": "4143125152",
+  "page": 227,
+  "countLabel": 10,
+  "ok": true
+ },
+ "旅": {
+  "seq": "4153313534",
+  "page": 227,
+  "countLabel": 10,
+  "ok": true
+ },
+ "阅": {
+  "seq": "4254325135",
+  "page": 228,
+  "countLabel": 10,
+  "ok": true
+ },
+ "羞": {
+  "seq": "4311135211",
+  "page": 228,
+  "countLabel": 10,
+  "ok": true
+ },
+ "料": {
+  "seq": "4312344412",
+  "page": 229,
+  "countLabel": 10,
+  "ok": true
+ },
+ "益": {
+  "seq": "4313425221",
+  "page": 229,
+  "countLabel": 10,
+  "ok": true
+ },
+ "兼": {
+  "seq": "4315112234",
+  "page": 229,
+  "countLabel": 10,
+  "ok": true
+ },
+ "郸": {
+  "seq": "4325111252",
+  "page": 229,
+  "countLabel": 10,
+  "ok": true
+ },
+ "烤": {
+  "seq": "4334121315",
+  "page": 229,
+  "countLabel": 10,
+  "ok": true
+ },
+ "烦": {
+  "seq": "4334132534",
+  "page": 229,
+  "countLabel": 10,
+  "ok": true
+ },
+ "烧": {
+  "seq": "4334153135",
+  "page": 230,
+  "countLabel": 10,
+  "ok": true
+ },
+ "烟": {
+  "seq": "4334251341",
+  "page": 230,
+  "countLabel": 10,
+  "ok": true
+ },
+ "递": {
+  "seq": "4351523454",
+  "page": 231,
+  "countLabel": 10,
+  "ok": true
+ },
+ "涝": {
+  "seq": "4411224553",
+  "page": 231,
+  "countLabel": 10,
+  "ok": true
+ },
+ "酒": {
+  "seq": "4411253511",
+  "page": 231,
+  "countLabel": 10,
+  "ok": true
+ },
+ "涉": {
+  "seq": "4412121233",
+  "page": 231,
+  "countLabel": 10,
+  "ok": true
+ },
+ "消": {
+  "seq": "4412432511",
+  "page": 232,
+  "countLabel": 10,
+  "ok": true
+ },
+ "浮": {
+  "seq": "4413443521",
+  "page": 233,
+  "countLabel": 10,
+  "ok": true
+ },
+ "流": {
+  "seq": "4414154325",
+  "page": 233,
+  "countLabel": 10,
+  "ok": true
+ },
+ "润": {
+  "seq": "4414251121",
+  "page": 234,
+  "countLabel": 10,
+  "ok": true
+ },
+ "浪": {
+  "seq": "4414511534",
+  "page": 234,
+  "countLabel": 10,
+  "ok": true
+ },
+ "涨": {
+  "seq": "4415153154",
+  "page": 234,
+  "countLabel": 10,
+  "ok": true
+ },
+ "悟": {
+  "seq": "4421251251",
+  "page": 235,
+  "countLabel": 10,
+  "ok": true
+ },
+ "悄": {
+  "seq": "4422432511",
+  "page": 235,
+  "countLabel": 10,
+  "ok": true
+ },
+ "悔": {
+  "seq": "4423155414",
+  "page": 235,
+  "countLabel": 10,
+  "ok": true
+ },
+ "害": {
+  "seq": "4451112251",
+  "page": 236,
+  "countLabel": 10,
+  "ok": true
+ },
+ "宽": {
+  "seq": "4451222535",
+  "page": 236,
+  "countLabel": 10,
+  "ok": true
+ },
+ "宵": {
+  "seq": "4452432511",
+  "page": 236,
+  "countLabel": 10,
+  "ok": true
+ },
+ "宴": {
+  "seq": "4452511531",
+  "page": 236,
+  "countLabel": 10,
+  "ok": true
+ },
+ "宾": {
+  "seq": "4453212134",
+  "page": 236,
+  "countLabel": 10,
+  "ok": true
+ },
+ "容": {
+  "seq": "4453434251",
+  "page": 236,
+  "countLabel": 10,
+  "ok": true
+ },
+ "案": {
+  "seq": "4455311234",
+  "page": 237,
+  "countLabel": 10,
+  "ok": true
+ },
+ "朗": {
+  "seq": "4511543511",
+  "page": 237,
+  "countLabel": 10,
+  "ok": true
+ },
+ "诸": {
+  "seq": "4512132511",
+  "page": 237,
+  "countLabel": 10,
+  "ok": true
+ },
+ "诺": {
+  "seq": "4512213251",
+  "page": 237,
+  "countLabel": 10,
+  "ok": true
+ },
+ "扇": {
+  "seq": "4513541541",
+  "page": 238,
+  "countLabel": 10,
+  "ok": true
+ },
+ "袖": {
+  "seq": "4523425121",
+  "page": 238,
+  "countLabel": 10,
+  "ok": true
+ },
+ "被": {
+  "seq": "4523453254",
+  "page": 238,
+  "countLabel": 10,
+  "ok": true
+ },
+ "祥": {
+  "seq": "4524431112",
+  "page": 239,
+  "countLabel": 10,
+  "ok": true
+ },
+ "冥": {
+  "seq": "4525114134",
+  "page": 239,
+  "countLabel": 10,
+  "ok": true
+ },
+ "调": {
+  "seq": "4535121251",
+  "page": 239,
+  "countLabel": 10,
+  "ok": true
+ },
+ "谅": {
+  "seq": "4541251234",
+  "page": 239,
+  "countLabel": 10,
+  "ok": true
+ },
+ "谈": {
+  "seq": "4543344334",
+  "page": 240,
+  "countLabel": 10,
+  "ok": true
+ },
+ "谊": {
+  "seq": "4544525111",
+  "page": 240,
+  "countLabel": 10,
+  "ok": true
+ },
+ "展": {
+  "seq": "5131221534",
+  "page": 240,
+  "countLabel": 10,
+  "ok": true
+ },
+ "剧": {
+  "seq": "5131225122",
+  "page": 240,
+  "countLabel": 10,
+  "ok": true
+ },
+ "弱": {
+  "seq": "5154151541",
+  "page": 240,
+  "countLabel": 10,
+  "ok": true
+ },
+ "陶": {
+  "seq": "5235311252",
+  "page": 241,
+  "countLabel": 10,
+  "ok": true
+ },
+ "陷": {
+  "seq": "5235321511",
+  "page": 241,
+  "countLabel": 10,
+  "ok": true
+ },
+ "陪": {
+  "seq": "5241431251",
+  "page": 241,
+  "countLabel": 10,
+  "ok": true
+ },
+ "娱": {
+  "seq": "5312511134",
+  "page": 242,
+  "countLabel": 10,
+  "ok": true
+ },
+ "娘": {
+  "seq": "5314511534",
+  "page": 242,
+  "countLabel": 10,
+  "ok": true
+ },
+ "通": {
+  "seq": "5425112454",
+  "page": 243,
+  "countLabel": 10,
+  "ok": true
+ },
+ "预": {
+  "seq": "5452132534",
+  "page": 243,
+  "countLabel": 10,
+  "ok": true
+ },
+ "绣": {
+  "seq": "5513123453",
+  "page": 244,
+  "countLabel": 10,
+  "ok": true
+ },
+ "验": {
+  "seq": "5513414431",
+  "page": 244,
+  "countLabel": 10,
+  "ok": true
+ },
+ "继": {
+  "seq": "5514312345",
+  "page": 244,
+  "countLabel": 10,
+  "ok": true
+ },
+ "理": {
+  "seq": "11212511211",
+  "page": 246,
+  "countLabel": 11,
+  "ok": true
+ },
+ "堵": {
+  "seq": "12112132511",
+  "page": 246,
+  "countLabel": 11,
+  "ok": true
+ },
+ "措": {
+  "seq": "12112212511",
+  "page": 247,
+  "countLabel": 11,
+  "ok": true
+ },
+ "描": {
+  "seq": "12112225121",
+  "page": 247,
+  "countLabel": 11,
+  "ok": true
+ },
+ "域": {
+  "seq": "12112511534",
+  "page": 247,
+  "countLabel": 11,
+  "ok": true
+ },
+ "掩": {
+  "seq": "12113425115",
+  "page": 247,
+  "countLabel": 11,
+  "ok": true
+ },
+ "排": {
+  "seq": "12121112111",
+  "page": 247,
+  "countLabel": 11,
+  "ok": true
+ },
+ "掉": {
+  "seq": "12121251112",
+  "page": 248,
+  "countLabel": 11,
+  "ok": true
+ },
+ "堆": {
+  "seq": "12132411121",
+  "page": 248,
+  "countLabel": 11,
+  "ok": true
+ },
+ "推": {
+  "seq": "12132411121",
+  "page": 248,
+  "countLabel": 11,
+  "ok": true
+ },
+ "授": {
+  "seq": "12134434554",
+  "page": 249,
+  "countLabel": 11,
+  "ok": true
+ },
+ "掏": {
+  "seq": "12135311252",
+  "page": 249,
+  "countLabel": 11,
+  "ok": true
+ },
+ "培": {
+  "seq": "12141431251",
+  "page": 250,
+  "countLabel": 11,
+  "ok": true
+ },
+ "接": {
+  "seq": "12141431531",
+  "page": 250,
+  "countLabel": 11,
+  "ok": true
+ },
+ "控": {
+  "seq": "12144534121",
+  "page": 251,
+  "countLabel": 11,
+  "ok": true
+ },
+ "探": {
+  "seq": "12145341234",
+  "page": 251,
+  "countLabel": 11,
+  "ok": true
+ },
+ "据": {
+  "seq": "12151312251",
+  "page": 251,
+  "countLabel": 11,
+  "ok": true
+ },
+ "掘": {
+  "seq": "12151352252",
+  "page": 251,
+  "countLabel": 11,
+  "ok": true
+ },
+ "职": {
+  "seq": "12211125134",
+  "page": 252,
+  "countLabel": 11,
+  "ok": true
+ },
+ "基": {
+  "seq": "12211134121",
+  "page": 252,
+  "countLabel": 11,
+  "ok": true
+ },
+ "聊": {
+  "seq": "12211135352",
+  "page": 252,
+  "countLabel": 11,
+  "ok": true
+ },
+ "著": {
+  "seq": "12212132511",
+  "page": 252,
+  "countLabel": 11,
+  "ok": true
+ },
+ "菌": {
+  "seq": "12225312341",
+  "page": 254,
+  "countLabel": 11,
+  "ok": true
+ },
+ "萄": {
+  "seq": "12235311252",
+  "page": 255,
+  "countLabel": 11,
+  "ok": true
+ },
+ "营": {
+  "seq": "12245251251",
+  "page": 256,
+  "countLabel": 11,
+  "ok": true
+ },
+ "械": {
+  "seq": "12341132534",
+  "page": 256,
+  "countLabel": 11,
+  "ok": true
+ },
+ "梦": {
+  "seq": "12341234354",
+  "page": 257,
+  "countLabel": 11,
+  "ok": true
+ },
+ "梅": {
+  "seq": "12343155414",
+  "page": 258,
+  "countLabel": 11,
+  "ok": true
+ },
+ "检": {
+  "seq": "12343414431",
+  "page": 258,
+  "countLabel": 11,
+  "ok": true
+ },
+ "梯": {
+  "seq": "12344351523",
+  "page": 258,
+  "countLabel": 11,
+  "ok": true
+ },
+ "救": {
+  "seq": "12413443134",
+  "page": 259,
+  "countLabel": 11,
+  "ok": true
+ },
+ "副": {
+  "seq": "12512512122",
+  "page": 259,
+  "countLabel": 11,
+  "ok": true
+ },
+ "戚": {
+  "seq": "13211234534",
+  "page": 260,
+  "countLabel": 11,
+  "ok": true
+ },
+ "硕": {
+  "seq": "13251132534",
+  "page": 260,
+  "countLabel": 11,
+  "ok": true
+ },
+ "爽": {
+  "seq": "13434343434",
+  "page": 262,
+  "countLabel": 11,
+  "ok": true
+ },
+ "袭": {
+  "seq": "13534413534",
+  "page": 262,
+  "countLabel": 11,
+  "ok": true
+ },
+ "盛": {
+  "seq": "13553425221",
+  "page": 262,
+  "countLabel": 11,
+  "ok": true
+ },
+ "辅": {
+  "seq": "15211251124",
+  "page": 263,
+  "countLabel": 11,
+  "ok": true
+ },
+ "辆": {
+  "seq": "15211253434",
+  "page": 263,
+  "countLabel": 11,
+  "ok": true
+ },
+ "虚": {
+  "seq": "21531522431",
+  "page": 263,
+  "countLabel": 11,
+  "ok": true
+ },
+ "匙": {
+  "seq": "25111213435",
+  "page": 264,
+  "countLabel": 11,
+  "ok": true
+ },
+ "晤": {
+  "seq": "25111251251",
+  "page": 264,
+  "countLabel": 11,
+  "ok": true
+ },
+ "晨": {
+  "seq": "25111311534",
+  "page": 264,
+  "countLabel": 11,
+  "ok": true
+ },
+ "悬": {
+  "seq": "25111544544",
+  "page": 264,
+  "countLabel": 11,
+  "ok": true
+ },
+ "野": {
+  "seq": "25112115452",
+  "page": 265,
+  "countLabel": 11,
+  "ok": true
+ },
+ "啦": {
+  "seq": "25112141431",
+  "page": 265,
+  "countLabel": 11,
+  "ok": true
+ },
+ "距": {
+  "seq": "25121211515",
+  "page": 267,
+  "countLabel": 11,
+  "ok": true
+ },
+ "跃": {
+  "seq": "25121213134",
+  "page": 267,
+  "countLabel": 11,
+  "ok": true
+ },
+ "略": {
+  "seq": "25121354251",
+  "page": 267,
+  "countLabel": 11,
+  "ok": true
+ },
+ "蛇": {
+  "seq": "25121444535",
+  "page": 268,
+  "countLabel": 11,
+  "ok": true
+ },
+ "累": {
+  "seq": "25121554234",
+  "page": 268,
+  "countLabel": 11,
+  "ok": true
+ },
+ "患": {
+  "seq": "25125124544",
+  "page": 269,
+  "countLabel": 11,
+  "ok": true
+ },
+ "唯": {
+  "seq": "25132411121",
+  "page": 269,
+  "countLabel": 11,
+  "ok": true
+ },
+ "啤": {
+  "seq": "25132511312",
+  "page": 269,
+  "countLabel": 11,
+  "ok": true
+ },
+ "逻": {
+  "seq": "25221354454",
+  "page": 271,
+  "countLabel": 11,
+  "ok": true
+ },
+ "崇": {
+  "seq": "25244511234",
+  "page": 271,
+  "countLabel": 11,
+  "ok": true
+ },
+ "圈": {
+  "seq": "25431134551",
+  "page": 272,
+  "countLabel": 11,
+  "ok": true
+ },
+ "铜": {
+  "seq": "31115251251",
+  "page": 273,
+  "countLabel": 11,
+  "ok": true
+ },
+ "铭": {
+  "seq": "31115354251",
+  "page": 274,
+  "countLabel": 11,
+  "ok": true
+ },
+ "银": {
+  "seq": "31115511534",
+  "page": 275,
+  "countLabel": 11,
+  "ok": true
+ },
+ "梨": {
+  "seq": "31234221234",
+  "page": 276,
+  "countLabel": 11,
+  "ok": true
+ },
+ "移": {
+  "seq": "31234354354",
+  "page": 276,
+  "countLabel": 11,
+  "ok": true
+ },
+ "笨": {
+  "seq": "31431412341",
+  "page": 276,
+  "countLabel": 11,
+  "ok": true
+ },
+ "符": {
+  "seq": "31431432124",
+  "page": 277,
+  "countLabel": 11,
+  "ok": true
+ },
+ "敏": {
+  "seq": "31554143134",
+  "page": 277,
+  "countLabel": 11,
+  "ok": true
+ },
+ "袋": {
+  "seq": "32154413534",
+  "page": 278,
+  "countLabel": 11,
+  "ok": true
+ },
+ "悠": {
+  "seq": "32231344544",
+  "page": 278,
+  "countLabel": 11,
+  "ok": true
+ },
+ "偶": {
+  "seq": "32251125214",
+  "page": 278,
+  "countLabel": 11,
+  "ok": true
+ },
+ "偿": {
+  "seq": "32243451154",
+  "page": 278,
+  "countLabel": 11,
+  "ok": true
+ },
+ "偷": {
+  "seq": "32341251122",
+  "page": 279,
+  "countLabel": 11,
+  "ok": true
+ },
+ "售": {
+  "seq": "32411121251",
+  "page": 279,
+  "countLabel": 11,
+  "ok": true
+ },
+ "停": {
+  "seq": "32412514512",
+  "page": 279,
+  "countLabel": 11,
+  "ok": true
+ },
+ "偏": {
+  "seq": "32451325122",
+  "page": 279,
+  "countLabel": 11,
+  "ok": true
+ },
+ "假": {
+  "seq": "32512115154",
+  "page": 280,
+  "countLabel": 11,
+  "ok": true
+ },
+ "盘": {
+  "seq": "33541425221",
+  "page": 281,
+  "countLabel": 11,
+  "ok": true
+ },
+ "船": {
+  "seq": "33541435251",
+  "page": 281,
+  "countLabel": 11,
+  "ok": true
+ },
+ "斜": {
+  "seq": "34112344412",
+  "page": 281,
+  "countLabel": 11,
+  "ok": true
+ },
+ "悉": {
+  "seq": "34312344544",
+  "page": 282,
+  "countLabel": 11,
+  "ok": true
+ },
+ "欲": {
+  "seq": "34342513534",
+  "page": 282,
+  "countLabel": 11,
+  "ok": true
+ },
+ "彩": {
+  "seq": "34431234333",
+  "page": 282,
+  "countLabel": 11,
+  "ok": true
+ },
+ "领": {
+  "seq": "34454132534",
+  "page": 282,
+  "countLabel": 11,
+  "ok": true
+ },
+ "脱": {
+  "seq": "35114325135",
+  "page": 283,
+  "countLabel": 11,
+  "ok": true
+ },
+ "象": {
+  "seq": "35251353334",
+  "page": 283,
+  "countLabel": 11,
+  "ok": true
+ },
+ "够": {
+  "seq": "35251354354",
+  "page": 283,
+  "countLabel": 11,
+  "ok": true
+ },
+ "逸": {
+  "seq": "35251354454",
+  "page": 283,
+  "countLabel": 11,
+  "ok": true
+ },
+ "猜": {
+  "seq": "35311212511",
+  "page": 284,
+  "countLabel": 11,
+  "ok": true
+ },
+ "猪": {
+  "seq": "35312132511",
+  "page": 284,
+  "countLabel": 11,
+  "ok": true
+ },
+ "猛": {
+  "seq": "35352125221",
+  "page": 285,
+  "countLabel": 11,
+  "ok": true
+ },
+ "减": {
+  "seq": "41131251534",
+  "page": 285,
+  "countLabel": 11,
+  "ok": true
+ },
+ "毫": {
+  "seq": "41251453115",
+  "page": 285,
+  "countLabel": 11,
+  "ok": true
+ },
+ "麻": {
+  "seq": "41312341234",
+  "page": 286,
+  "countLabel": 11,
+  "ok": true
+ },
+ "痊": {
+  "seq": "41341341121",
+  "page": 287,
+  "countLabel": 11,
+  "ok": true
+ },
+ "廊": {
+  "seq": "41345115452",
+  "page": 287,
+  "countLabel": 11,
+  "ok": true
+ },
+ "康": {
+  "seq": "41351124134",
+  "page": 287,
+  "countLabel": 11,
+  "ok": true
+ },
+ "庸": {
+  "seq": "41351125112",
+  "page": 287,
+  "countLabel": 11,
+  "ok": true
+ },
+ "盗": {
+  "seq": "41353425221",
+  "page": 287,
+  "countLabel": 11,
+  "ok": true
+ },
+ "章": {
+  "seq": "41431251112",
+  "page": 287,
+  "countLabel": 11,
+  "ok": true
+ },
+ "竟": {
+  "seq": "41431251135",
+  "page": 287,
+  "countLabel": 11,
+  "ok": true
+ },
+ "族": {
+  "seq": "41533131134",
+  "page": 288,
+  "countLabel": 11,
+  "ok": true
+ },
+ "旋": {
+  "seq": "41533152134",
+  "page": 288,
+  "countLabel": 11,
+  "ok": true
+ },
+ "望": {
+  "seq": "41535111121",
+  "page": 288,
+  "countLabel": 11,
+  "ok": true
+ },
+ "率": {
+  "seq": "41554413412",
+  "page": 288,
+  "countLabel": 11,
+  "ok": true
+ },
+ "阐": {
+  "seq": "42543251112",
+  "page": 289,
+  "countLabel": 11,
+  "ok": true
+ },
+ "粗": {
+  "seq": "43123425111",
+  "page": 289,
+  "countLabel": 11,
+  "ok": true
+ },
+ "断": {
+  "seq": "43123453312",
+  "page": 290,
+  "countLabel": 11,
+  "ok": true
+ },
+ "剪": {
+  "seq": "43125112253",
+  "page": 290,
+  "countLabel": 11,
+  "ok": true
+ },
+ "清": {
+  "seq": "44111212511",
+  "page": 291,
+  "countLabel": 11,
+  "ok": true
+ },
+ "添": {
+  "seq": "44111342444",
+  "page": 291,
+  "countLabel": 11,
+  "ok": true
+ },
+ "淹": {
+  "seq": "44113425115",
+  "page": 292,
+  "countLabel": 11,
+  "ok": true
+ },
+ "渠": {
+  "seq": "44115151234",
+  "page": 292,
+  "countLabel": 11,
+  "ok": true
+ },
+ "渐": {
+  "seq": "44115213312",
+  "page": 292,
+  "countLabel": 11,
+  "ok": true
+ },
+ "混": {
+  "seq": "44125111535",
+  "page": 292,
+  "countLabel": 11,
+  "ok": true
+ },
+ "渔": {
+  "seq": "44135251211",
+  "page": 293,
+  "countLabel": 11,
+  "ok": true
+ },
+ "淘": {
+  "seq": "44135311252",
+  "page": 293,
+  "countLabel": 11,
+  "ok": true
+ },
+ "液": {
+  "seq": "44141323544",
+  "page": 293,
+  "countLabel": 11,
+  "ok": true
+ },
+ "淡": {
+  "seq": "44143344334",
+  "page": 294,
+  "countLabel": 11,
+  "ok": true
+ },
+ "深": {
+  "seq": "44145341234",
+  "page": 294,
+  "countLabel": 11,
+  "ok": true
+ },
+ "梁": {
+  "seq": "44153441234",
+  "page": 295,
+  "countLabel": 11,
+  "ok": true
+ },
+ "情": {
+  "seq": "44211212511",
+  "page": 295,
+  "countLabel": 11,
+  "ok": true
+ },
+ "惜": {
+  "seq": "44212212511",
+  "page": 295,
+  "countLabel": 11,
+  "ok": true
+ },
+ "惧": {
+  "seq": "44225111134",
+  "page": 296,
+  "countLabel": 11,
+  "ok": true
+ },
+ "惆": {
+  "seq": "44235121251",
+  "page": 296,
+  "countLabel": 11,
+  "ok": true
+ },
+ "惊": {
+  "seq": "44241251234",
+  "page": 296,
+  "countLabel": 11,
+  "ok": true
+ },
+ "惦": {
+  "seq": "44241321251",
+  "page": 296,
+  "countLabel": 11,
+  "ok": true
+ },
+ "惨": {
+  "seq": "44254134333",
+  "page": 297,
+  "countLabel": 11,
+  "ok": true
+ },
+ "惯": {
+  "seq": "44255212534",
+  "page": 297,
+  "countLabel": 11,
+  "ok": true
+ },
+ "寄": {
+  "seq": "44513412512",
+  "page": 297,
+  "countLabel": 11,
+  "ok": true
+ },
+ "寂": {
+  "seq": "44521123454",
+  "page": 297,
+  "countLabel": 11,
+  "ok": true
+ },
+ "密": {
+  "seq": "44545434252",
+  "page": 298,
+  "countLabel": 11,
+  "ok": true
+ },
+ "谋": {
+  "seq": "45122111234",
+  "page": 298,
+  "countLabel": 11,
+  "ok": true
+ },
+ "谐": {
+  "seq": "45153532511",
+  "page": 298,
+  "countLabel": 11,
+  "ok": true
+ },
+ "谓": {
+  "seq": "45251212511",
+  "page": 299,
+  "countLabel": 11,
+  "ok": true
+ },
+ "谚": {
+  "seq": "45414313333",
+  "page": 300,
+  "countLabel": 11,
+  "ok": true
+ },
+ "敢": {
+  "seq": "51221113134",
+  "page": 300,
+  "countLabel": 11,
+  "ok": true
+ },
+ "弹": {
+  "seq": "51543251112",
+  "page": 301,
+  "countLabel": 11,
+  "ok": true
+ },
+ "随": {
+  "seq": "52132511454",
+  "page": 301,
+  "countLabel": 11,
+  "ok": true
+ },
+ "隆": {
+  "seq": "52354131121",
+  "page": 302,
+  "countLabel": 11,
+  "ok": true
+ },
+ "隐": {
+  "seq": "52355114544",
+  "page": 302,
+  "countLabel": 11,
+  "ok": true
+ },
+ "婚": {
+  "seq": "53135152511",
+  "page": 303,
+  "countLabel": 11,
+  "ok": true
+ },
+ "颈": {
+  "seq": "54121132534",
+  "page": 303,
+  "countLabel": 11,
+  "ok": true
+ },
+ "绪": {
+  "seq": "55112132511",
+  "page": 304,
+  "countLabel": 11,
+  "ok": true
+ },
+ "续": {
+  "seq": "55112544134",
+  "page": 304,
+  "countLabel": 11,
+  "ok": true
+ },
+ "骑": {
+  "seq": "55113412512",
+  "page": 304,
+  "countLabel": 11,
+  "ok": true
+ },
+ "维": {
+  "seq": "55132411121",
+  "page": 305,
+  "countLabel": 11,
+  "ok": true
+ },
+ "绸": {
+  "seq": "55135121251",
+  "page": 305,
+  "countLabel": 11,
+  "ok": true
+ },
+ "综": {
+  "seq": "55144511234",
+  "page": 306,
+  "countLabel": 11,
+  "ok": true
+ },
+ "巢": {
+  "seq": "55525111234",
+  "page": 306,
+  "countLabel": 11,
+  "ok": true
+ },
+ "琴": {
+  "seq": "112111213445",
+  "page": 307,
+  "countLabel": 12,
+  "ok": true
+ },
+ "琢": {
+  "seq": "112113533434",
+  "page": 307,
+  "countLabel": 12,
+  "ok": true
+ },
+ "斑": {
+  "seq": "112141341121",
+  "page": 308,
+  "countLabel": 12,
+  "ok": true
+ },
+ "替": {
+  "seq": "113411342511",
+  "page": 308,
+  "countLabel": 12,
+  "ok": true
+ },
+ "款": {
+  "seq": "121112343534",
+  "page": 309,
+  "countLabel": 12,
+  "ok": true
+ },
+ "搭": {
+  "seq": "121122341251",
+  "page": 309,
+  "countLabel": 12,
+  "ok": true
+ },
+ "塔": {
+  "seq": "121122341251",
+  "page": 309,
+  "countLabel": 12,
+  "ok": true
+ },
+ "趋": {
+  "seq": "121213435511",
+  "page": 310,
+  "countLabel": 12,
+  "ok": true
+ },
+ "超": {
+  "seq": "121213453251",
+  "page": 310,
+  "countLabel": 12,
+  "ok": true
+ },
+ "堤": {
+  "seq": "121251112134",
+  "page": 310,
+  "countLabel": 12,
+  "ok": true
+ },
+ "提": {
+  "seq": "121251112134",
+  "page": 310,
+  "countLabel": 12,
+  "ok": true
+ },
+ "博": {
+  "seq": "121251124124",
+  "page": 311,
+  "countLabel": 12,
+  "ok": true
+ },
+ "揭": {
+  "seq": "121251135345",
+  "page": 311,
+  "countLabel": 12,
+  "ok": true
+ },
+ "插": {
+  "seq": "121312321511",
+  "page": 311,
+  "countLabel": 12,
+  "ok": true
+ },
+ "搜": {
+  "seq": "121321511254",
+  "page": 311,
+  "countLabel": 12,
+  "ok": true
+ },
+ "煮": {
+  "seq": "121325114444",
+  "page": 312,
+  "countLabel": 12,
+  "ok": true
+ },
+ "援": {
+  "seq": "121344311354",
+  "page": 312,
+  "countLabel": 12,
+  "ok": true
+ },
+ "裁": {
+  "seq": "121413534534",
+  "page": 312,
+  "countLabel": 12,
+  "ok": true
+ },
+ "握": {
+  "seq": "121513154121",
+  "page": 313,
+  "countLabel": 12,
+  "ok": true
+ },
+ "欺": {
+  "seq": "122111343534",
+  "page": 314,
+  "countLabel": 12,
+  "ok": true
+ },
+ "联": {
+  "seq": "122111431134",
+  "page": 314,
+  "countLabel": 12,
+  "ok": true
+ },
+ "散": {
+  "seq": "122125113134",
+  "page": 314,
+  "countLabel": 12,
+  "ok": true
+ },
+ "葬": {
+  "seq": "122135435132",
+  "page": 315,
+  "countLabel": 12,
+  "ok": true
+ },
+ "葡": {
+  "seq": "122351251124",
+  "page": 316,
+  "countLabel": 12,
+  "ok": true
+ },
+ "敬": {
+  "seq": "122352513134",
+  "page": 316,
+  "countLabel": 12,
+  "ok": true
+ },
+ "落": {
+  "seq": "122441354251",
+  "page": 317,
+  "countLabel": 12,
+  "ok": true
+ },
+ "朝": {
+  "seq": "122511123511",
+  "page": 317,
+  "countLabel": 12,
+  "ok": true
+ },
+ "棒": {
+  "seq": "123411134112",
+  "page": 317,
+  "countLabel": 12,
+  "ok": true
+ },
+ "棋": {
+  "seq": "123412211134",
+  "page": 318,
+  "countLabel": 12,
+  "ok": true
+ },
+ "植": {
+  "seq": "123412251111",
+  "page": 318,
+  "countLabel": 12,
+  "ok": true
+ },
+ "森": {
+  "seq": "123412341234",
+  "page": 318,
+  "countLabel": 12,
+  "ok": true
+ },
+ "椟": {
+  "seq": "123412544134",
+  "page": 318,
+  "countLabel": 12,
+  "ok": true
+ },
+ "棵": {
+  "seq": "123425111234",
+  "page": 319,
+  "countLabel": 12,
+  "ok": true
+ },
+ "棉": {
+  "seq": "123432511252",
+  "page": 319,
+  "countLabel": 12,
+  "ok": true
+ },
+ "棚": {
+  "seq": "123435113511",
+  "page": 319,
+  "countLabel": 12,
+  "ok": true
+ },
+ "惠": {
+  "seq": "125112144544",
+  "page": 320,
+  "countLabel": 12,
+  "ok": true
+ },
+ "惑": {
+  "seq": "125115344544",
+  "page": 321,
+  "countLabel": 12,
+  "ok": true
+ },
+ "逼": {
+  "seq": "125125121454",
+  "page": 321,
+  "countLabel": 12,
+  "ok": true
+ },
+ "厨": {
+  "seq": "131251431124",
+  "page": 322,
+  "countLabel": 12,
+  "ok": true
+ },
+ "硬": {
+  "seq": "132511251134",
+  "page": 322,
+  "countLabel": 12,
+  "ok": true
+ },
+ "确": {
+  "seq": "132513535112",
+  "page": 322,
+  "countLabel": 12,
+  "ok": true
+ },
+ "殖": {
+  "seq": "135412251111",
+  "page": 323,
+  "countLabel": 12,
+  "ok": true
+ },
+ "裂": {
+  "seq": "135422413534",
+  "page": 323,
+  "countLabel": 12,
+  "ok": true
+ },
+ "雄": {
+  "seq": "135432411121",
+  "page": 323,
+  "countLabel": 12,
+  "ok": true
+ },
+ "暂": {
+  "seq": "152133122511",
+  "page": 323,
+  "countLabel": 12,
+  "ok": true
+ },
+ "辈": {
+  "seq": "211121111512",
+  "page": 324,
+  "countLabel": 12,
+  "ok": true
+ },
+ "悲": {
+  "seq": "211121114544",
+  "page": 324,
+  "countLabel": 12,
+  "ok": true
+ },
+ "紫": {
+  "seq": "212135554234",
+  "page": 324,
+  "countLabel": 12,
+  "ok": true
+ },
+ "辉": {
+  "seq": "243135451512",
+  "page": 325,
+  "countLabel": 12,
+  "ok": true
+ },
+ "赏": {
+  "seq": "243452512534",
+  "page": 325,
+  "countLabel": 12,
+  "ok": true
+ },
+ "掌": {
+  "seq": "243452513112",
+  "page": 325,
+  "countLabel": 12,
+  "ok": true
+ },
+ "晴": {
+  "seq": "251111212511",
+  "page": 325,
+  "countLabel": 12,
+  "ok": true
+ },
+ "暑": {
+  "seq": "251112132511",
+  "page": 325,
+  "countLabel": 12,
+  "ok": true
+ },
+ "量": {
+  "seq": "251112511211",
+  "page": 325,
+  "countLabel": 12,
+  "ok": true
+ },
+ "喷": {
+  "seq": "251121222534",
+  "page": 326,
+  "countLabel": 12,
+  "ok": true
+ },
+ "遇": {
+  "seq": "251125214454",
+  "page": 327,
+  "countLabel": 12,
+  "ok": true
+ },
+ "喊": {
+  "seq": "251131251534",
+  "page": 327,
+  "countLabel": 12,
+  "ok": true
+ },
+ "晾": {
+  "seq": "251141251234",
+  "page": 327,
+  "countLabel": 12,
+  "ok": true
+ },
+ "景": {
+  "seq": "251141251234",
+  "page": 327,
+  "countLabel": 12,
+  "ok": true
+ },
+ "践": {
+  "seq": "251212111534",
+  "page": 327,
+  "countLabel": 12,
+  "ok": true
+ },
+ "跌": {
+  "seq": "251212131134",
+  "page": 328,
+  "countLabel": 12,
+  "ok": true
+ },
+ "蛙": {
+  "seq": "251214121121",
+  "page": 328,
+  "countLabel": 12,
+  "ok": true
+ },
+ "遗": {
+  "seq": "251212534454",
+  "page": 328,
+  "countLabel": 12,
+  "ok": true
+ },
+ "喂": {
+  "seq": "251251211534",
+  "page": 330,
+  "countLabel": 12,
+  "ok": true
+ },
+ "喻": {
+  "seq": "251341251122",
+  "page": 330,
+  "countLabel": 12,
+  "ok": true
+ },
+ "幅": {
+  "seq": "252125125121",
+  "page": 331,
+  "countLabel": 12,
+  "ok": true
+ },
+ "帽": {
+  "seq": "252251125111",
+  "page": 332,
+  "countLabel": 12,
+  "ok": true
+ },
+ "赌": {
+  "seq": "253412132511",
+  "page": 333,
+  "countLabel": 12,
+  "ok": true
+ },
+ "赔": {
+  "seq": "253441431251",
+  "page": 334,
+  "countLabel": 12,
+  "ok": true
+ },
+ "铺": {
+  "seq": "311151251124",
+  "page": 334,
+  "countLabel": 12,
+  "ok": true
+ },
+ "销": {
+  "seq": "311152432511",
+  "page": 335,
+  "countLabel": 12,
+  "ok": true
+ },
+ "锁": {
+  "seq": "311152432534",
+  "page": 335,
+  "countLabel": 12,
+  "ok": true
+ },
+ "锅": {
+  "seq": "311152512534",
+  "page": 335,
+  "countLabel": 12,
+  "ok": true
+ },
+ "锋": {
+  "seq": "311153541112",
+  "page": 335,
+  "countLabel": 12,
+  "ok": true
+ },
+ "智": {
+  "seq": "311342512511",
+  "page": 337,
+  "countLabel": 12,
+  "ok": true
+ },
+ "毽": {
+  "seq": "311551111254",
+  "page": 337,
+  "countLabel": 12,
+  "ok": true
+ },
+ "剩": {
+  "seq": "312211353422",
+  "page": 338,
+  "countLabel": 12,
+  "ok": true
+ },
+ "稍": {
+  "seq": "312342432511",
+  "page": 338,
+  "countLabel": 12,
+  "ok": true
+ },
+ "程": {
+  "seq": "312342511121",
+  "page": 338,
+  "countLabel": 12,
+  "ok": true
+ },
+ "税": {
+  "seq": "312344325135",
+  "page": 338,
+  "countLabel": 12,
+  "ok": true
+ },
+ "筑": {
+  "seq": "314314121354",
+  "page": 339,
+  "countLabel": 12,
+  "ok": true
+ },
+ "策": {
+  "seq": "314314125234",
+  "page": 339,
+  "countLabel": 12,
+  "ok": true
+ },
+ "筛": {
+  "seq": "314314231252",
+  "page": 339,
+  "countLabel": 12,
+  "ok": true
+ },
+ "筋": {
+  "seq": "314314351153",
+  "page": 340,
+  "countLabel": 12,
+  "ok": true
+ },
+ "筝": {
+  "seq": "314314355112",
+  "page": 340,
+  "countLabel": 12,
+  "ok": true
+ },
+ "傲": {
+  "seq": "321121533134",
+  "page": 340,
+  "countLabel": 12,
+  "ok": true
+ },
+ "傅": {
+  "seq": "321251124124",
+  "page": 340,
+  "countLabel": 12,
+  "ok": true
+ },
+ "牌": {
+  "seq": "321532511312",
+  "page": 340,
+  "countLabel": 12,
+  "ok": true
+ },
+ "集": {
+  "seq": "324111211234",
+  "page": 341,
+  "countLabel": 12,
+  "ok": true
+ },
+ "焦": {
+  "seq": "324111214444",
+  "page": 341,
+  "countLabel": 12,
+  "ok": true
+ },
+ "傍": {
+  "seq": "324143454153",
+  "page": 341,
+  "countLabel": 12,
+  "ok": true
+ },
+ "储": {
+  "seq": "324512132511",
+  "page": 341,
+  "countLabel": 12,
+  "ok": true
+ },
+ "粤": {
+  "seq": "325431234115",
+  "page": 341,
+  "countLabel": 12,
+  "ok": true
+ },
+ "惩": {
+  "seq": "332121214544",
+  "page": 342,
+  "countLabel": 12,
+  "ok": true
+ },
+ "御": {
+  "seq": "332311212152",
+  "page": 342,
+  "countLabel": 12,
+  "ok": true
+ },
+ "徨": {
+  "seq": "332325111121",
+  "page": 342,
+  "countLabel": 12,
+  "ok": true
+ },
+ "循": {
+  "seq": "332331225111",
+  "page": 342,
+  "countLabel": 12,
+  "ok": true
+ },
+ "舒": {
+  "seq": "341122515452",
+  "page": 342,
+  "countLabel": 12,
+  "ok": true
+ },
+ "逾": {
+  "seq": "341251122454",
+  "page": 342,
+  "countLabel": 12,
+  "ok": true
+ },
+ "番": {
+  "seq": "343123425121",
+  "page": 343,
+  "countLabel": 12,
+  "ok": true
+ },
+ "释": {
+  "seq": "343123454112",
+  "page": 343,
+  "countLabel": 12,
+  "ok": true
+ },
+ "腆": {
+  "seq": "351125122134",
+  "page": 344,
+  "countLabel": 12,
+  "ok": true
+ },
+ "脾": {
+  "seq": "351132511312",
+  "page": 344,
+  "countLabel": 12,
+  "ok": true
+ },
+ "鲁": {
+  "seq": "352512112511",
+  "page": 345,
+  "countLabel": 12,
+  "ok": true
+ },
+ "猴": {
+  "seq": "353325131134",
+  "page": 346,
+  "countLabel": 12,
+  "ok": true
+ },
+ "飓": {
+  "seq": "353425111134",
+  "page": 346,
+  "countLabel": 12,
+  "ok": true
+ },
+ "惫": {
+  "seq": "354251214544",
+  "page": 346,
+  "countLabel": 12,
+  "ok": true
+ },
+ "馈": {
+  "seq": "355251212534",
+  "page": 346,
+  "countLabel": 12,
+  "ok": true
+ },
+ "装": {
+  "seq": "412121413534",
+  "page": 347,
+  "countLabel": 12,
+  "ok": true
+ },
+ "痛": {
+  "seq": "413415425112",
+  "page": 348,
+  "countLabel": 12,
+  "ok": true
+ },
+ "痧": {
+  "seq": "413414412343",
+  "page": 348,
+  "countLabel": 12,
+  "ok": true
+ },
+ "童": {
+  "seq": "414312511211",
+  "page": 349,
+  "countLabel": 12,
+  "ok": true
+ },
+ "阔": {
+  "seq": "425441312251",
+  "page": 349,
+  "countLabel": 12,
+  "ok": true
+ },
+ "善": {
+  "seq": "431112431251",
+  "page": 350,
+  "countLabel": 12,
+  "ok": true
+ },
+ "羡": {
+  "seq": "431121413534",
+  "page": 350,
+  "countLabel": 12,
+  "ok": true
+ },
+ "普": {
+  "seq": "431224312511",
+  "page": 350,
+  "countLabel": 12,
+  "ok": true
+ },
+ "尊": {
+  "seq": "431253511124",
+  "page": 350,
+  "countLabel": 12,
+  "ok": true
+ },
+ "曾": {
+  "seq": "432524312511",
+  "page": 350,
+  "countLabel": 12,
+  "ok": true
+ },
+ "港": {
+  "seq": "441122134515",
+  "page": 351,
+  "countLabel": 12,
+  "ok": true
+ },
+ "滞": {
+  "seq": "441122245252",
+  "page": 351,
+  "countLabel": 12,
+  "ok": true
+ },
+ "湖": {
+  "seq": "441122513511",
+  "page": 352,
+  "countLabel": 12,
+  "ok": true
+ },
+ "湿": {
+  "seq": "441251122431",
+  "page": 352,
+  "countLabel": 12,
+  "ok": true
+ },
+ "温": {
+  "seq": "441251125221",
+  "page": 352,
+  "countLabel": 12,
+  "ok": true
+ },
+ "滑": {
+  "seq": "441255452511",
+  "page": 353,
+  "countLabel": 12,
+  "ok": true
+ },
+ "湾": {
+  "seq": "441412234515",
+  "page": 354,
+  "countLabel": 12,
+  "ok": true
+ },
+ "渡": {
+  "seq": "441413122154",
+  "page": 354,
+  "countLabel": 12,
+  "ok": true
+ },
+ "滋": {
+  "seq": "441431554554",
+  "page": 354,
+  "countLabel": 12,
+  "ok": true
+ },
+ "溉": {
+  "seq": "441511541535",
+  "page": 354,
+  "countLabel": 12,
+  "ok": true
+ },
+ "愤": {
+  "seq": "442121222534",
+  "page": 355,
+  "countLabel": 12,
+  "ok": true
+ },
+ "慌": {
+  "seq": "442122415325",
+  "page": 355,
+  "countLabel": 12,
+  "ok": true
+ },
+ "惰": {
+  "seq": "442131212511",
+  "page": 355,
+  "countLabel": 12,
+  "ok": true
+ },
+ "愧": {
+  "seq": "442325113554",
+  "page": 356,
+  "countLabel": 12,
+  "ok": true
+ },
+ "愉": {
+  "seq": "442341251122",
+  "page": 356,
+  "countLabel": 12,
+  "ok": true
+ },
+ "慨": {
+  "seq": "442511541535",
+  "page": 356,
+  "countLabel": 12,
+  "ok": true
+ },
+ "割": {
+  "seq": "445111225122",
+  "page": 356,
+  "countLabel": 12,
+  "ok": true
+ },
+ "寒": {
+  "seq": "445112213444",
+  "page": 356,
+  "countLabel": 12,
+  "ok": true
+ },
+ "富": {
+  "seq": "445125125121",
+  "page": 356,
+  "countLabel": 12,
+  "ok": true
+ },
+ "寓": {
+  "seq": "445251125214",
+  "page": 357,
+  "countLabel": 12,
+  "ok": true
+ },
+ "窗": {
+  "seq": "445343253541",
+  "page": 357,
+  "countLabel": 12,
+  "ok": true
+ },
+ "雇": {
+  "seq": "451332411121",
+  "page": 357,
+  "countLabel": 12,
+  "ok": true
+ },
+ "遍": {
+  "seq": "451325122454",
+  "page": 357,
+  "countLabel": 12,
+  "ok": true
+ },
+ "裕": {
+  "seq": "452343434251",
+  "page": 358,
+  "countLabel": 12,
+  "ok": true
+ },
+ "禅": {
+  "seq": "452443251112",
+  "page": 358,
+  "countLabel": 12,
+  "ok": true
+ },
+ "谣": {
+  "seq": "453443311252",
+  "page": 359,
+  "countLabel": 12,
+  "ok": true
+ },
+ "谦": {
+  "seq": "454315112234",
+  "page": 359,
+  "countLabel": 12,
+  "ok": true
+ },
+ "属": {
+  "seq": "513325125214",
+  "page": 359,
+  "countLabel": 12,
+  "ok": true
+ },
+ "强": {
+  "seq": "515251251214",
+  "page": 359,
+  "countLabel": 12,
+  "ok": true
+ },
+ "粥": {
+  "seq": "515431234515",
+  "page": 360,
+  "countLabel": 12,
+  "ok": true
+ },
+ "疏": {
+  "seq": "521214154325",
+  "page": 360,
+  "countLabel": 12,
+  "ok": true
+ },
+ "隔": {
+  "seq": "521251254312",
+  "page": 360,
+  "countLabel": 12,
+  "ok": true
+ },
+ "媒": {
+  "seq": "531122111234",
+  "page": 360,
+  "countLabel": 12,
+  "ok": true
+ },
+ "登": {
+  "seq": "543341251431",
+  "page": 361,
+  "countLabel": 12,
+  "ok": true
+ },
+ "缓": {
+  "seq": "551344311354",
+  "page": 363,
+  "countLabel": 12,
+  "ok": true
+ },
+ "缔": {
+  "seq": "551414345252",
+  "page": 363,
+  "countLabel": 12,
+  "ok": true
+ },
+ "骗": {
+  "seq": "551451325122",
+  "page": 363,
+  "countLabel": 12,
+  "ok": true
+ },
+ "编": {
+  "seq": "551451325122",
+  "page": 363,
+  "countLabel": 12,
+  "ok": true
+ },
+ "缘": {
+  "seq": "551551353334",
+  "page": 363,
+  "countLabel": 12,
+  "ok": true
+ },
+ "瑜": {
+  "seq": "1121341251122",
+  "page": 365,
+  "countLabel": 13,
+  "ok": true
+ },
+ "魂": {
+  "seq": "1154325113554",
+  "page": 366,
+  "countLabel": 13,
+  "ok": true
+ },
+ "摄": {
+  "seq": "1211221115454",
+  "page": 366,
+  "countLabel": 13,
+  "ok": true
+ },
+ "摸": {
+  "seq": "1211222511134",
+  "page": 366,
+  "countLabel": 13,
+  "ok": true
+ },
+ "填": {
+  "seq": "1211225111134",
+  "page": 366,
+  "countLabel": 13,
+  "ok": true
+ },
+ "鼓": {
+  "seq": "1212514311254",
+  "page": 367,
+  "countLabel": 13,
+  "ok": true
+ },
+ "摆": {
+  "seq": "1212522112154",
+  "page": 367,
+  "countLabel": 13,
+  "ok": true
+ },
+ "搬": {
+  "seq": "1213354143554",
+  "page": 367,
+  "countLabel": 13,
+  "ok": true
+ },
+ "摇": {
+  "seq": "1213443311252",
+  "page": 367,
+  "countLabel": 13,
+  "ok": true
+ },
+ "搞": {
+  "seq": "1214125125251",
+  "page": 368,
+  "countLabel": 13,
+  "ok": true
+ },
+ "摊": {
+  "seq": "1215432411121",
+  "page": 369,
+  "countLabel": 13,
+  "ok": true
+ },
+ "聘": {
+  "seq": "1221112512115",
+  "page": 369,
+  "countLabel": 13,
+  "ok": true
+ },
+ "勤": {
+  "seq": "1221251112153",
+  "page": 369,
+  "countLabel": 13,
+  "ok": true
+ },
+ "墓": {
+  "seq": "1222511134121",
+  "page": 370,
+  "countLabel": 13,
+  "ok": true
+ },
+ "幕": {
+  "seq": "1222511134252",
+  "page": 370,
+  "countLabel": 13,
+  "ok": true
+ },
+ "蓬": {
+  "seq": "1223541112454",
+  "page": 371,
+  "countLabel": 13,
+  "ok": true
+ },
+ "蓄": {
+  "seq": "1224155425121",
+  "page": 371,
+  "countLabel": 13,
+  "ok": true
+ },
+ "蒙": {
+  "seq": "1224511353334",
+  "page": 372,
+  "countLabel": 13,
+  "ok": true
+ },
+ "献": {
+  "seq": "1225431121344",
+  "page": 372,
+  "countLabel": 13,
+  "ok": true
+ },
+ "禁": {
+  "seq": "1234123411234",
+  "page": 373,
+  "countLabel": 13,
+  "ok": true
+ },
+ "楚": {
+  "seq": "1234123452134",
+  "page": 373,
+  "countLabel": 13,
+  "ok": true
+ },
+ "概": {
+  "seq": "1234511541535",
+  "page": 375,
+  "countLabel": 13,
+  "ok": true
+ },
+ "赖": {
+  "seq": "1251234352534",
+  "page": 375,
+  "countLabel": 13,
+  "ok": true
+ },
+ "感": {
+  "seq": "1312515344544",
+  "page": 376,
+  "countLabel": 13,
+  "ok": true
+ },
+ "碍": {
+  "seq": "1325125111124",
+  "page": 376,
+  "countLabel": 13,
+  "ok": true
+ },
+ "碑": {
+  "seq": "1325132511312",
+  "page": 376,
+  "countLabel": 13,
+  "ok": true
+ },
+ "碎": {
+  "seq": "1325141343412",
+  "page": 377,
+  "countLabel": 13,
+  "ok": true
+ },
+ "碰": {
+  "seq": "1325143122431",
+  "page": 377,
+  "countLabel": 13,
+  "ok": true
+ },
+ "碗": {
+  "seq": "1325144535455",
+  "page": 377,
+  "countLabel": 13,
+  "ok": true
+ },
+ "雷": {
+  "seq": "1452444425121",
+  "page": 378,
+  "countLabel": 13,
+  "ok": true
+ },
+ "雾": {
+  "seq": "1452444435453",
+  "page": 378,
+  "countLabel": 13,
+  "ok": true
+ },
+ "雹": {
+  "seq": "1452444435515",
+  "page": 378,
+  "countLabel": 13,
+  "ok": true
+ },
+ "辐": {
+  "seq": "1521125125121",
+  "page": 378,
+  "countLabel": 13,
+  "ok": true
+ },
+ "辑": {
+  "seq": "1521251122111",
+  "page": 378,
+  "countLabel": 13,
+  "ok": true
+ },
+ "输": {
+  "seq": "1521341251122",
+  "page": 378,
+  "countLabel": 13,
+  "ok": true
+ },
+ "督": {
+  "seq": "2112345425111",
+  "page": 378,
+  "countLabel": 13,
+  "ok": true
+ },
+ "频": {
+  "seq": "2121233132534",
+  "page": 378,
+  "countLabel": 13,
+  "ok": true
+ },
+ "龄": {
+  "seq": "2121345234454",
+  "page": 379,
+  "countLabel": 13,
+  "ok": true
+ },
+ "鉴": {
+  "seq": "2231434112431",
+  "page": 379,
+  "countLabel": 13,
+  "ok": true
+ },
+ "愚": {
+  "seq": "2511252144544",
+  "page": 381,
+  "countLabel": 13,
+  "ok": true
+ },
+ "暖": {
+  "seq": "2511344311354",
+  "page": 381,
+  "countLabel": 13,
+  "ok": true
+ },
+ "盟": {
+  "seq": "2511351125221",
+  "page": 382,
+  "countLabel": 13,
+  "ok": true
+ },
+ "歇": {
+  "seq": "2511353453534",
+  "page": 382,
+  "countLabel": 13,
+  "ok": true
+ },
+ "暗": {
+  "seq": "2511414312511",
+  "page": 382,
+  "countLabel": 13,
+  "ok": true
+ },
+ "照": {
+  "seq": "2511532514444",
+  "page": 382,
+  "countLabel": 13,
+  "ok": true
+ },
+ "跨": {
+  "seq": "2512121134115",
+  "page": 382,
+  "countLabel": 13,
+  "ok": true
+ },
+ "跳": {
+  "seq": "2512121341534",
+  "page": 383,
+  "countLabel": 13,
+  "ok": true
+ },
+ "跪": {
+  "seq": "2512121351355",
+  "page": 383,
+  "countLabel": 13,
+  "ok": true
+ },
+ "署": {
+  "seq": "2522112132511",
+  "page": 386,
+  "countLabel": 13,
+  "ok": true
+ },
+ "置": {
+  "seq": "2522112251111",
+  "page": 386,
+  "countLabel": 13,
+  "ok": true
+ },
+ "罪": {
+  "seq": "2522121112111",
+  "page": 386,
+  "countLabel": 13,
+  "ok": true
+ },
+ "罩": {
+  "seq": "2522121251112",
+  "page": 386,
+  "countLabel": 13,
+  "ok": true
+ },
+ "锦": {
+  "seq": "3111532511252",
+  "page": 388,
+  "countLabel": 13,
+  "ok": true
+ },
+ "键": {
+  "seq": "3111551111254",
+  "page": 388,
+  "countLabel": 13,
+  "ok": true
+ },
+ "辞": {
+  "seq": "3122514143112",
+  "page": 389,
+  "countLabel": 13,
+  "ok": true
+ },
+ "愁": {
+  "seq": "3123443344544",
+  "page": 390,
+  "countLabel": 13,
+  "ok": true
+ },
+ "筹": {
+  "seq": "3143141113124",
+  "page": 390,
+  "countLabel": 13,
+  "ok": true
+ },
+ "签": {
+  "seq": "3143143414431",
+  "page": 391,
+  "countLabel": 13,
+  "ok": true
+ },
+ "简": {
+  "seq": "3143144252511",
+  "page": 391,
+  "countLabel": 13,
+  "ok": true
+ },
+ "筷": {
+  "seq": "3143144425134",
+  "page": 391,
+  "countLabel": 13,
+  "ok": true
+ },
+ "毁": {
+  "seq": "3215111213554",
+  "page": 391,
+  "countLabel": 13,
+  "ok": true
+ },
+ "鼠": {
+  "seq": "3215115445445",
+  "page": 391,
+  "countLabel": 13,
+  "ok": true
+ },
+ "傻": {
+  "seq": "3232534134354",
+  "page": 391,
+  "countLabel": 13,
+  "ok": true
+ },
+ "像": {
+  "seq": "3235251353334",
+  "page": 391,
+  "countLabel": 13,
+  "ok": true
+ },
+ "躲": {
+  "seq": "3251113351234",
+  "page": 392,
+  "countLabel": 13,
+  "ok": true
+ },
+ "微": {
+  "seq": "3322521353134",
+  "page": 392,
+  "countLabel": 13,
+  "ok": true
+ },
+ "愈": {
+  "seq": "3412511224544",
+  "page": 393,
+  "countLabel": 13,
+  "ok": true
+ },
+ "腻": {
+  "seq": "3511111253454",
+  "page": 393,
+  "countLabel": 13,
+  "ok": true
+ },
+ "腰": {
+  "seq": "3511125221531",
+  "page": 393,
+  "countLabel": 13,
+  "ok": true
+ },
+ "腼": {
+  "seq": "3511132522111",
+  "page": 393,
+  "countLabel": 13,
+  "ok": true
+ },
+ "触": {
+  "seq": "3535112251214",
+  "page": 396,
+  "countLabel": 13,
+  "ok": true
+ },
+ "解": {
+  "seq": "3535112533112",
+  "page": 397,
+  "countLabel": 13,
+  "ok": true
+ },
+ "酱": {
+  "seq": "4123541253511",
+  "page": 397,
+  "countLabel": 13,
+  "ok": true
+ },
+ "痴": {
+  "seq": "4134131134251",
+  "page": 398,
+  "countLabel": 13,
+  "ok": true
+ },
+ "廉": {
+  "seq": "4134315112234",
+  "page": 398,
+  "countLabel": 13,
+  "ok": true
+ },
+ "意": {
+  "seq": "4143125114544",
+  "page": 399,
+  "countLabel": 13,
+  "ok": true
+ },
+ "韵": {
+  "seq": "4143125113541",
+  "page": 399,
+  "countLabel": 13,
+  "ok": true
+ },
+ "粮": {
+  "seq": "4312344511534",
+  "page": 400,
+  "countLabel": 13,
+  "ok": true
+ },
+ "数": {
+  "seq": "4312345313134",
+  "page": 400,
+  "countLabel": 13,
+  "ok": true
+ },
+ "塑": {
+  "seq": "4315233511121",
+  "page": 400,
+  "countLabel": 13,
+  "ok": true
+ },
+ "慈": {
+  "seq": "4315545544544",
+  "page": 401,
+  "countLabel": 13,
+  "ok": true
+ },
+ "煤": {
+  "seq": "4334122111234",
+  "page": 401,
+  "countLabel": 13,
+  "ok": true
+ },
+ "满": {
+  "seq": "4411221253434",
+  "page": 402,
+  "countLabel": 13,
+  "ok": true
+ },
+ "漠": {
+  "seq": "4411222511134",
+  "page": 402,
+  "countLabel": 13,
+  "ok": true
+ },
+ "源": {
+  "seq": "4411332511234",
+  "page": 403,
+  "countLabel": 13,
+  "ok": true
+ },
+ "滥": {
+  "seq": "4412231425221",
+  "page": 403,
+  "countLabel": 13,
+  "ok": true
+ },
+ "滚": {
+  "seq": "4414134543534",
+  "page": 404,
+  "countLabel": 13,
+  "ok": true
+ },
+ "誉": {
+  "seq": "4431344111251",
+  "page": 406,
+  "countLabel": 13,
+  "ok": true
+ },
+ "塞": {
+  "seq": "4451122134121",
+  "page": 406,
+  "countLabel": 13,
+  "ok": true
+ },
+ "寞": {
+  "seq": "4451222511134",
+  "page": 406,
+  "countLabel": 13,
+  "ok": true
+ },
+ "谨": {
+  "seq": "4512212511121",
+  "page": 407,
+  "countLabel": 13,
+  "ok": true
+ },
+ "谬": {
+  "seq": "4554154134333",
+  "page": 408,
+  "countLabel": 13,
+  "ok": true
+ },
+ "殿": {
+  "seq": "5131221343554",
+  "page": 408,
+  "countLabel": 13,
+  "ok": true
+ },
+ "辟": {
+  "seq": "5132514143112",
+  "page": 408,
+  "countLabel": 13,
+  "ok": true
+ },
+ "群": {
+  "seq": "5113251431112",
+  "page": 408,
+  "countLabel": 13,
+  "ok": true
+ },
+ "障": {
+  "seq": "5241431251112",
+  "page": 409,
+  "countLabel": 13,
+  "ok": true
+ },
+ "嫌": {
+  "seq": "5314315112234",
+  "page": 409,
+  "countLabel": 13,
+  "ok": true
+ },
+ "叠": {
+  "seq": "5454544525111",
+  "page": 410,
+  "countLabel": 13,
+  "ok": true
+ },
+ "静": {
+  "seq": "11212511355112",
+  "page": 412,
+  "countLabel": 14,
+  "ok": true
+ },
+ "璃": {
+  "seq": "11214134522554",
+  "page": 412,
+  "countLabel": 14,
+  "ok": true
+ },
+ "熬": {
+  "seq": "11215331344444",
+  "page": 412,
+  "countLabel": 14,
+  "ok": true
+ },
+ "墙": {
+  "seq": "12112431252511",
+  "page": 413,
+  "countLabel": 14,
+  "ok": true
+ },
+ "嘉": {
+  "seq": "12125143153251",
+  "page": 414,
+  "countLabel": 14,
+  "ok": true
+ },
+ "截": {
+  "seq": "12132411121534",
+  "page": 414,
+  "countLabel": 14,
+  "ok": true
+ },
+ "境": {
+  "seq": "12141431251135",
+  "page": 414,
+  "countLabel": 14,
+  "ok": true
+ },
+ "摘": {
+  "seq": "12141432512251",
+  "page": 415,
+  "countLabel": 14,
+  "ok": true
+ },
+ "摔": {
+  "seq": "12141554413412",
+  "page": 415,
+  "countLabel": 14,
+  "ok": true
+ },
+ "聚": {
+  "seq": "12211154323334",
+  "page": 415,
+  "countLabel": 14,
+  "ok": true
+ },
+ "慕": {
+  "seq": "12225111342444",
+  "page": 416,
+  "countLabel": 14,
+  "ok": true
+ },
+ "斡": {
+  "seq": "12251112344412",
+  "page": 417,
+  "countLabel": 14,
+  "ok": true
+ },
+ "模": {
+  "seq": "12341222511134",
+  "page": 418,
+  "countLabel": 14,
+  "ok": true
+ },
+ "榜": {
+  "seq": "12344143454153",
+  "page": 419,
+  "countLabel": 14,
+  "ok": true
+ },
+ "遭": {
+  "seq": "12512212511454",
+  "page": 420,
+  "countLabel": 14,
+  "ok": true
+ },
+ "酷": {
+  "seq": "12535113121251",
+  "page": 420,
+  "countLabel": 14,
+  "ok": true
+ },
+ "碳": {
+  "seq": "13251252134334",
+  "page": 421,
+  "countLabel": 14,
+  "ok": true
+ },
+ "磋": {
+  "seq": "13251431113121",
+  "page": 422,
+  "countLabel": 14,
+  "ok": true
+ },
+ "磁": {
+  "seq": "13251431554554",
+  "page": 422,
+  "countLabel": 14,
+  "ok": true
+ },
+ "愿": {
+  "seq": "13325112344544",
+  "page": 422,
+  "countLabel": 14,
+  "ok": true
+ },
+ "殡": {
+  "seq": "13544453212134",
+  "page": 422,
+  "countLabel": 14,
+  "ok": true
+ },
+ "需": {
+  "seq": "14524444132522",
+  "page": 422,
+  "countLabel": 14,
+  "ok": true
+ },
+ "颗": {
+  "seq": "25111234132534",
+  "page": 423,
+  "countLabel": 14,
+  "ok": true
+ },
+ "瞅": {
+  "seq": "25111312344334",
+  "page": 424,
+  "countLabel": 14,
+  "ok": true
+ },
+ "嗽": {
+  "seq": "25112512343534",
+  "page": 424,
+  "countLabel": 14,
+  "ok": true
+ },
+ "蝉": {
+  "seq": "25121443251112",
+  "page": 426,
+  "countLabel": 14,
+  "ok": true
+ },
+ "螂": {
+  "seq": "25121445115452",
+  "page": 426,
+  "countLabel": 14,
+  "ok": true
+ },
+ "嘛": {
+  "seq": "25141312341234",
+  "page": 427,
+  "countLabel": 14,
+  "ok": true
+ },
+ "赚": {
+  "seq": "25344315112234",
+  "page": 428,
+  "countLabel": 14,
+  "ok": true
+ },
+ "锻": {
+  "seq": "31115321113554",
+  "page": 428,
+  "countLabel": 14,
+  "ok": true
+ },
+ "舞": {
+  "seq": "31122221354152",
+  "page": 429,
+  "countLabel": 14,
+  "ok": true
+ },
+ "稳": {
+  "seq": "31234355114544",
+  "page": 430,
+  "countLabel": 14,
+  "ok": true
+ },
+ "算": {
+  "seq": "31431425111132",
+  "page": 430,
+  "countLabel": 14,
+  "ok": true
+ },
+ "管": {
+  "seq": "31431444525151",
+  "page": 431,
+  "countLabel": 14,
+  "ok": true
+ },
+ "舆": {
+  "seq": "32111512511134",
+  "page": 431,
+  "countLabel": 14,
+  "ok": true
+ },
+ "僚": {
+  "seq": "32134432511234",
+  "page": 432,
+  "countLabel": 14,
+  "ok": true
+ },
+ "貌": {
+  "seq": "34435333251135",
+  "page": 433,
+  "countLabel": 14,
+  "ok": true
+ },
+ "膜": {
+  "seq": "35111222511134",
+  "page": 433,
+  "countLabel": 14,
+  "ok": true
+ },
+ "鲜": {
+  "seq": "35251211431112",
+  "page": 434,
+  "countLabel": 14,
+  "ok": true
+ },
+ "疑": {
+  "seq": "35311345452134",
+  "page": 435,
+  "countLabel": 14,
+  "ok": true
+ },
+ "孵": {
+  "seq": "35435243443521",
+  "page": 435,
+  "countLabel": 14,
+  "ok": true
+ },
+ "馒": {
+  "seq": "35525112522154",
+  "page": 435,
+  "countLabel": 14,
+  "ok": true
+ },
+ "裹": {
+  "seq": "41251112343534",
+  "page": 436,
+  "countLabel": 14,
+  "ok": true
+ },
+ "敲": {
+  "seq": "41251252512154",
+  "page": 436,
+  "countLabel": 14,
+  "ok": true
+ },
+ "豪": {
+  "seq": "41251451353334",
+  "page": 436,
+  "countLabel": 14,
+  "ok": true
+ },
+ "腐": {
+  "seq": "41332124253434",
+  "page": 436,
+  "countLabel": 14,
+  "ok": true
+ },
+ "瘦": {
+  "seq": "41341321511254",
+  "page": 437,
+  "countLabel": 14,
+  "ok": true
+ },
+ "辣": {
+  "seq": "41431131251234",
+  "page": 437,
+  "countLabel": 14,
+  "ok": true
+ },
+ "端": {
+  "seq": "41431252132522",
+  "page": 437,
+  "countLabel": 14,
+  "ok": true
+ },
+ "旗": {
+  "seq": "41533112211134",
+  "page": 437,
+  "countLabel": 14,
+  "ok": true
+ },
+ "精": {
+  "seq": "43123411212511",
+  "page": 438,
+  "countLabel": 14,
+  "ok": true
+ },
+ "歉": {
+  "seq": "43151122343534",
+  "page": 438,
+  "countLabel": 14,
+  "ok": true
+ },
+ "弊": {
+  "seq": "43252343134132",
+  "page": 439,
+  "countLabel": 14,
+  "ok": true
+ },
+ "漫": {
+  "seq": "44125112522154",
+  "page": 440,
+  "countLabel": 14,
+  "ok": true
+ },
+ "滴": {
+  "seq": "44141432512251",
+  "page": 441,
+  "countLabel": 14,
+  "ok": true
+ },
+ "演": {
+  "seq": "44144512512134",
+  "page": 441,
+  "countLabel": 14,
+  "ok": true
+ },
+ "漏": {
+  "seq": "44151312524444",
+  "page": 441,
+  "countLabel": 14,
+  "ok": true
+ },
+ "赛": {
+  "seq": "44511221342534",
+  "page": 442,
+  "countLabel": 14,
+  "ok": true
+ },
+ "察": {
+  "seq": "44535445411234",
+  "page": 442,
+  "countLabel": 14,
+  "ok": true
+ },
+ "谱": {
+  "seq": "45431224312511",
+  "page": 444,
+  "countLabel": 14,
+  "ok": true
+ },
+ "隧": {
+  "seq": "52431353334454",
+  "page": 444,
+  "countLabel": 14,
+  "ok": true
+ },
+ "缩": {
+  "seq": "55144532132511",
+  "page": 446,
+  "countLabel": 14,
+  "ok": true
+ },
+ "慧": {
+  "seq": "111211125114544",
+  "page": 447,
+  "countLabel": 15,
+  "ok": true
+ },
+ "趟": {
+  "seq": "121213424325251",
+  "page": 449,
+  "countLabel": 15,
+  "ok": true
+ },
+ "撑": {
+  "seq": "121243452513112",
+  "page": 449,
+  "countLabel": 15,
+  "ok": true
+ },
+ "趣": {
+  "seq": "121213412211154",
+  "page": 449,
+  "countLabel": 15,
+  "ok": true
+ },
+ "播": {
+  "seq": "121343123425121",
+  "page": 450,
+  "countLabel": 15,
+  "ok": true
+ },
+ "撞": {
+  "seq": "121414312511211",
+  "page": 450,
+  "countLabel": 15,
+  "ok": true
+ },
+ "撤": {
+  "seq": "121415425113134",
+  "page": 450,
+  "countLabel": 15,
+  "ok": true
+ },
+ "聪": {
+  "seq": "122111432514544",
+  "page": 451,
+  "countLabel": 15,
+  "ok": true
+ },
+ "增": {
+  "seq": "121432524312511",
+  "page": 451,
+  "countLabel": 15,
+  "ok": true
+ },
+ "蔬": {
+  "seq": "122521214154325",
+  "page": 453,
+  "countLabel": 15,
+  "ok": true
+ },
+ "横": {
+  "seq": "123412212512134",
+  "page": 454,
+  "countLabel": 15,
+  "ok": true
+ },
+ "槽": {
+  "seq": "123412512212511",
+  "page": 454,
+  "countLabel": 15,
+  "ok": true
+ },
+ "醋": {
+  "seq": "125351112212511",
+  "page": 455,
+  "countLabel": 15,
+  "ok": true
+ },
+ "醉": {
+  "seq": "125351141343412",
+  "page": 456,
+  "countLabel": 15,
+  "ok": true
+ },
+ "醇": {
+  "seq": "125351141251521",
+  "page": 456,
+  "countLabel": 15,
+  "ok": true
+ },
+ "震": {
+  "seq": "145244441311534",
+  "page": 457,
+  "countLabel": 15,
+  "ok": true
+ },
+ "题": {
+  "seq": "251112134132534",
+  "page": 458,
+  "countLabel": 15,
+  "ok": true
+ },
+ "暴": {
+  "seq": "251112213424134",
+  "page": 459,
+  "countLabel": 15,
+  "ok": true
+ },
+ "踢": {
+  "seq": "251212125113533",
+  "page": 461,
+  "countLabel": 15,
+  "ok": true
+ },
+ "踩": {
+  "seq": "251212134431234",
+  "page": 461,
+  "countLabel": 15,
+  "ok": true
+ },
+ "踏": {
+  "seq": "251212125342511",
+  "page": 461,
+  "countLabel": 15,
+  "ok": true
+ },
+ "踪": {
+  "seq": "251212144511234",
+  "page": 461,
+  "countLabel": 15,
+  "ok": true
+ },
+ "墨": {
+  "seq": "254312114444121",
+  "page": 466,
+  "countLabel": 15,
+  "ok": true
+ },
+ "骼": {
+  "seq": "255452511354251",
+  "page": 467,
+  "countLabel": 15,
+  "ok": true
+ },
+ "镇": {
+  "seq": "311151225111134",
+  "page": 467,
+  "countLabel": 15,
+  "ok": true
+ },
+ "靠": {
+  "seq": "312125121112111",
+  "page": 468,
+  "countLabel": 15,
+  "ok": true
+ },
+ "稿": {
+  "seq": "312344125125251",
+  "page": 469,
+  "countLabel": 15,
+  "ok": true
+ },
+ "稼": {
+  "seq": "312344451353334",
+  "page": 469,
+  "countLabel": 15,
+  "ok": true
+ },
+ "箱": {
+  "seq": "314314123425111",
+  "page": 469,
+  "countLabel": 15,
+  "ok": true
+ },
+ "箭": {
+  "seq": "314314431251122",
+  "page": 470,
+  "countLabel": 15,
+  "ok": true
+ },
+ "篇": {
+  "seq": "314314451325122",
+  "page": 470,
+  "countLabel": 15,
+  "ok": true
+ },
+ "躺": {
+  "seq": "325111324325251",
+  "page": 471,
+  "countLabel": 15,
+  "ok": true
+ },
+ "德": {
+  "seq": "332122522114544",
+  "page": 471,
+  "countLabel": 15,
+  "ok": true
+ },
+ "熟": {
+  "seq": "412515213544444",
+  "page": 474,
+  "countLabel": 15,
+  "ok": true
+ },
+ "摩": {
+  "seq": "413123412343112",
+  "page": 475,
+  "countLabel": 15,
+  "ok": true
+ },
+ "糊": {
+  "seq": "431234122513511",
+  "page": 476,
+  "countLabel": 15,
+  "ok": true
+ },
+ "遵": {
+  "seq": "431253511124454",
+  "page": 477,
+  "countLabel": 15,
+  "ok": true
+ },
+ "潜": {
+  "seq": "441113411342511",
+  "page": 478,
+  "countLabel": 15,
+  "ok": true
+ },
+ "潮": {
+  "seq": "441122511123511",
+  "page": 479,
+  "countLabel": 15,
+  "ok": true
+ },
+ "懂": {
+  "seq": "442122312511211",
+  "page": 481,
+  "countLabel": 15,
+  "ok": true
+ },
+ "额": {
+  "seq": "445354251132534",
+  "page": 482,
+  "countLabel": 15,
+  "ok": true
+ },
+ "慰": {
+  "seq": "513112341244544",
+  "page": 484,
+  "countLabel": 15,
+  "ok": true
+ },
+ "履": {
+  "seq": "513332312511354",
+  "page": 484,
+  "countLabel": 15,
+  "ok": true
+ },
+ "豫": {
+  "seq": "545235251353334",
+  "page": 485,
+  "countLabel": 15,
+  "ok": true
+ },
+ "薯": {
+  "seq": "1222522112132511",
+  "page": 489,
+  "countLabel": 16,
+  "ok": true
+ },
+ "薪": {
+  "seq": "1224143112343312",
+  "page": 490,
+  "countLabel": 16,
+  "ok": true
+ },
+ "薄": {
+  "seq": "1224411251124124",
+  "page": 491,
+  "countLabel": 16,
+  "ok": true
+ },
+ "整": {
+  "seq": "1251234313412121",
+  "page": 493,
+  "countLabel": 16,
+  "ok": true
+ },
+ "融": {
+  "seq": "1251254312251214",
+  "page": 493,
+  "countLabel": 16,
+  "ok": true
+ },
+ "醒": {
+  "seq": "1253511251131121",
+  "page": 494,
+  "countLabel": 16,
+  "ok": true
+ },
+ "赝": {
+  "seq": "1332324111212534",
+  "page": 494,
+  "countLabel": 16,
+  "ok": true
+ },
+ "餐": {
+  "seq": "2135454344511534",
+  "page": 496,
+  "countLabel": 16,
+  "ok": true
+ },
+ "器": {
+  "seq": "2512511344251251",
+  "page": 500,
+  "countLabel": 16,
+  "ok": true
+ },
+ "噪": {
+  "seq": "2512512512511234",
+  "page": 500,
+  "countLabel": 16,
+  "ok": true
+ },
+ "赠": {
+  "seq": "2534432524312511",
+  "page": 501,
+  "countLabel": 16,
+  "ok": true
+ },
+ "默": {
+  "seq": "2543121144441344",
+  "page": 502,
+  "countLabel": 16,
+  "ok": true
+ },
+ "黔": {
+  "seq": "2543121144443445",
+  "page": 502,
+  "countLabel": 16,
+  "ok": true
+ },
+ "镜": {
+  "seq": "3111541431251135",
+  "page": 503,
+  "countLabel": 16,
+  "ok": true
+ },
+ "赞": {
+  "seq": "3121353121352534",
+  "page": 503,
+  "countLabel": 16,
+  "ok": true
+ },
+ "篮": {
+  "seq": "3143142231425221",
+  "page": 504,
+  "countLabel": 16,
+  "ok": true
+ },
+ "儒": {
+  "seq": "3214524444132522",
+  "page": 505,
+  "countLabel": 16,
+  "ok": true
+ },
+ "邀": {
+  "seq": "3251141533134454",
+  "page": 506,
+  "countLabel": 16,
+  "ok": true
+ },
+ "衡": {
+  "seq": "3323525121134112",
+  "page": 506,
+  "countLabel": 16,
+  "ok": true
+ },
+ "膨": {
+  "seq": "3511121251431333",
+  "page": 506,
+  "countLabel": 16,
+  "ok": true
+ },
+ "膳": {
+  "seq": "3511431112431251",
+  "page": 506,
+  "countLabel": 16,
+  "ok": true
+ },
+ "雕": {
+  "seq": "3512125132411121",
+  "page": 507,
+  "countLabel": 16,
+  "ok": true
+ },
+ "磨": {
+  "seq": "4131234123413251",
+  "page": 509,
+  "countLabel": 16,
+  "ok": true
+ },
+ "瘾": {
+  "seq": "4134152355114544",
+  "page": 510,
+  "countLabel": 16,
+  "ok": true
+ },
+ "辩": {
+  "seq": "4143113454143112",
+  "page": 511,
+  "countLabel": 16,
+  "ok": true
+ },
+ "糖": {
+  "seq": "4312344135112251",
+  "page": 512,
+  "countLabel": 16,
+  "ok": true
+ },
+ "糕": {
+  "seq": "4312344311214444",
+  "page": 512,
+  "countLabel": 16,
+  "ok": true
+ },
+ "燃": {
+  "seq": "4334354413444444",
+  "page": 513,
+  "countLabel": 16,
+  "ok": true
+ },
+ "濒": {
+  "seq": "4412121233132534",
+  "page": 514,
+  "countLabel": 16,
+  "ok": true
+ },
+ "激": {
+  "seq": "4413251141533134",
+  "page": 514,
+  "countLabel": 16,
+  "ok": true
+ },
+ "澡": {
+  "seq": "4412512512511234",
+  "page": 514,
+  "countLabel": 16,
+  "ok": true
+ },
+ "憾": {
+  "seq": "4421312515344544",
+  "page": 515,
+  "countLabel": 16,
+  "ok": true
+ },
+ "懒": {
+  "seq": "4421251234352534",
+  "page": 515,
+  "countLabel": 16,
+  "ok": true
+ },
+ "壁": {
+  "seq": "5132514143112121",
+  "page": 516,
+  "countLabel": 16,
+  "ok": true
+ },
+ "避": {
+  "seq": "5132514143112454",
+  "page": 517,
+  "countLabel": 16,
+  "ok": true
+ },
+ "缴": {
+  "seq": "5513251141533134",
+  "page": 518,
+  "countLabel": 16,
+  "ok": true
+ },
+ "戴": {
+  "seq": "12125121122134534",
+  "page": 519,
+  "countLabel": 17,
+  "ok": true
+ },
+ "擦": {
+  "seq": "12144535445411234",
+  "page": 519,
+  "countLabel": 17,
+  "ok": true
+ },
+ "鞠": {
+  "seq": "12212511235431234",
+  "page": 520,
+  "countLabel": 17,
+  "ok": true
+ },
+ "藏": {
+  "seq": "12213513125125534",
+  "page": 520,
+  "countLabel": 17,
+  "ok": true
+ },
+ "霜": {
+  "seq": "14524444123425111",
+  "page": 523,
+  "countLabel": 17,
+  "ok": true
+ },
+ "霞": {
+  "seq": "14524444512115154",
+  "page": 523,
+  "countLabel": 17,
+  "ok": true
+ },
+ "瞧": {
+  "seq": "25111324111214444",
+  "page": 524,
+  "countLabel": 17,
+  "ok": true
+ },
+ "蹈": {
+  "seq": "25121213443321511",
+  "page": 525,
+  "countLabel": 17,
+  "ok": true
+ },
+ "螳": {
+  "seq": "25121424345251121",
+  "page": 526,
+  "countLabel": 17,
+  "ok": true
+ },
+ "赡": {
+  "seq": "25343513344111251",
+  "page": 527,
+  "countLabel": 17,
+  "ok": true
+ },
+ "繁": {
+  "seq": "31554143134554234",
+  "page": 531,
+  "countLabel": 17,
+  "ok": true
+ },
+ "赢": {
+  "seq": "41525135112534354",
+  "page": 537,
+  "countLabel": 17,
+  "ok": true
+ },
+ "糟": {
+  "seq": "43123412512212511",
+  "page": 537,
+  "countLabel": 17,
+  "ok": true
+ },
+ "燥": {
+  "seq": "43342512512511234",
+  "page": 537,
+  "countLabel": 17,
+  "ok": true
+ },
+ "豁": {
+  "seq": "44511122513434251",
+  "page": 538,
+  "countLabel": 17,
+  "ok": true
+ },
+ "鹬": {
+  "seq": "54523253425135451",
+  "page": 540,
+  "countLabel": 17,
+  "ok": true
+ },
+ "翻": {
+  "seq": "343123425121541541",
+  "page": 549,
+  "countLabel": 18,
+  "ok": true
+ },
+ "警": {
+  "seq": "1223525131344111251",
+  "page": 554,
+  "countLabel": 19,
+  "ok": true
+ },
+ "蹲": {
+  "seq": "2512121431253511124",
+  "page": 556,
+  "countLabel": 19,
+  "ok": true
+ },
+ "巅": {
+  "seq": "2521225111134132534",
+  "page": 557,
+  "countLabel": 19,
+  "ok": true
+ },
+ "爆": {
+  "seq": "4334251112213424134",
+  "page": 561,
+  "countLabel": 19,
+  "ok": true
+ },
+ "壤": {
+  "seq": "12141251251112213534",
+  "page": 563,
+  "countLabel": 20,
+  "ok": true
+ },
+ "耀": {
+  "seq": "24313554154132411121",
+  "page": 564,
+  "countLabel": 20,
+  "ok": true
+ },
+ "嚼": {
+  "seq": "25134432522151154124",
+  "page": 565,
+  "countLabel": 20,
+  "ok": true
+ },
+ "籍": {
+  "seq": "31431411123412212511",
+  "page": 566,
+  "countLabel": 20,
+  "ok": true
+ },
+ "纂": {
+  "seq": "31431425111134554234",
+  "page": 566,
+  "countLabel": 20,
+  "ok": true
+ },
+ "灌": {
+  "seq": "44112225125132411121",
+  "page": 568,
+  "countLabel": 20,
+  "ok": true
+ },
+ "蠢": {
+  "seq": "111342511251214251214",
+  "page": 569,
+  "countLabel": 21,
+  "ok": true
+ },
+ "露": {
+  "seq": "145244442512121354251",
+  "page": 570,
+  "countLabel": 21,
+  "ok": true
+ },
+ "颦": {
+  "seq": "212123313253432511312",
+  "page": 570,
+  "countLabel": 21,
+  "ok": true
+ },
+ "霾": {
+  "seq": "1452444434435332511211",
+  "page": 574,
+  "countLabel": 22,
+  "ok": true
+ },
+ "罐": {
+  "seq": "31125212225125132411121",
+  "page": 577,
+  "countLabel": 23,
+  "ok": true
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "cardDiff": 0,
+ "bakCards": 4074,
+ "curCards": 4075,
+ "miss": [
+  "{\"han\":\"分\",\"pinyin\":\"\",\"vi\":\"\",\"col\":\"五分\",\"ex\":\"现在是两点零五分.\",\"exv\":\"Bây giờ là hai giờ năm phút.\"}"
+ ],
+ "extra": [
+  "{\"han\":\"中午\",\"pinyin\":\"\",\"vi\":\"\",\"col\":\"中午一起吃饭\",\"ex\":\"我们中午一起吃饭.\",\"exv\":\"Buổi trưa chúng ta cùng ăn cơm.\"}",
+  "{\"han\":\"今天\",\"pinyin\":\"\",\"vi\":\"\",\"col\":\"今天天气很好\",\"ex\":\"今天天气很好.\",\"exv\":\"Hôm nay thời tiết rất đẹp.\"}"
+ ],
+ "restDiff": 0,
+ "bakRest": 55596,
+ "curRest": 59587,
+ "restExtra": 3991,
+ "restFirst200": []
+}

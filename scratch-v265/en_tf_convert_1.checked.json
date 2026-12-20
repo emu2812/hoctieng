@@ -1,0 +1,549 @@
+{
+ "totalTF": 58,
+ "converted": [
+  {
+   "setIdx": 0,
+   "qIdx": 4,
+   "oldQ": "Mai's school is next to the market.",
+   "newType": "MC",
+   "q": "Where is Mai's school?",
+   "o": [
+    "Next to the park",
+    "Next to the library",
+    "Next to her house",
+    "Next to the market"
+   ],
+   "a": 3,
+   "why": "Ví dụ: trong đoạn nghe có câu “Trường của Mai nằm ngay cạnh chợ và có 12 phòng học”. Vì vậy đáp án “Next to the market” đúng. Cách làm: nghe kỹ rồi đối chiếu từng ý trong đoạn nghe với đáp án.",
+   "whyOrig": "Ví dụ: trong đoạn nghe có câu “Trường của Mai nằm ngay cạnh chợ và có 12 phòng học”. Vì vậy đáp án “Next to the market” đúng. Cách làm: nghe kỹ rồi đối chiếu từng ý trong đoạn nghe với đáp án."
+  },
+  {
+   "setIdx": 1,
+   "qIdx": 4,
+   "oldQ": "The consultation fee is 200000 dong.",
+   "newType": "SA",
+   "q": "How much is the consultation fee?",
+   "answer": "200000 dong",
+   "why": "Ví dụ: trong đoạn nghe lễ tân nói phí khám là 200000 đồng. Vì vậy đáp án “200000 dong” đúng. Cách làm: nghe kỹ con số trong đoạn nghe rồi ghi lại đúng như vậy.",
+   "whyOrig": "Ví dụ: trong đoạn nghe lễ tân nói phí khám là 200000 đồng. Vì vậy đáp án “200000 dong” đúng. Cách làm: nghe kỹ con số trong đoạn nghe rồi ghi lại đúng như vậy."
+  },
+  {
+   "setIdx": 2,
+   "qIdx": 4,
+   "oldQ": "Visitors will watch a film before joining the workshop.",
+   "newType": "MC",
+   "q": "What will visitors do before joining the workshop?",
+   "o": [
+    "Visit Room 3 first",
+    "Watch a 20 minute film",
+    "Buy tickets at the front desk",
+    "Wear comfortable shoes"
+   ],
+   "a": 1,
+   "why": "Ví dụ: trong đoạn nghe có câu “Du khách sẽ xem một bộ phim 20 phút rồi mới tham gia buổi thực hành”. Vì vậy đáp án “Watch a 20 minute film” đúng. Các đáp án khác nói việc khác trong bài, không phải việc làm trước buổi thực hành.",
+   "whyOrig": "Ví dụ: trong đoạn nghe có câu “Du khách sẽ xem một bộ phim 20 phút rồi mới tham gia buổi thực hành”. Vì vậy đáp án “Watch a 20 minute film” đúng. Các đáp án khác nói việc khác trong bài, không phải việc làm trước buổi thực hành."
+  },
+  {
+   "setIdx": 3,
+   "qIdx": 4,
+   "oldQ": "Volunteers will read stories on Monday and Wednesday evenings.",
+   "newType": "MC",
+   "q": "On which evenings do volunteers read stories to children?",
+   "o": [
+    "Monday and Wednesday evenings",
+    "Tuesday and Friday evenings",
+    "Monday and Thursday evenings",
+    "Tuesday and Thursday evenings"
+   ],
+   "a": 3,
+   "why": "Ví dụ: trong đoạn nghe có câu “Tình nguyện viên đọc truyện cho nhóm trẻ vào tối thứ Ba và tối thứ Năm”. Vì vậy đáp án “Tuesday and Thursday evenings” đúng. Đáp án “Monday and Wednesday evenings” sai ngày.",
+   "whyOrig": "Ví dụ: trong đoạn nghe có câu “Tình nguyện viên đọc truyện cho nhóm trẻ vào tối thứ Ba và tối thứ Năm”. Vì vậy đáp án “Tuesday and Thursday evenings” đúng. Đáp án “Monday and Wednesday evenings” sai ngày."
+  },
+  {
+   "setIdx": 4,
+   "qIdx": 4,
+   "oldQ": "The online questionnaire had 20 questions.",
+   "newType": "COMP",
+   "q": "The online questionnaire had ___ questions.",
+   "answer": "18",
+   "why": "Ví dụ: trong đoạn nghe nhóm nói họ dùng bảng hỏi trực tuyến gồm 18 câu hỏi, rồi phỏng vấn sâu 12 sinh viên. Vì vậy đáp án “18” đúng, không phải 20.",
+   "whyOrig": "Ví dụ: trong đoạn nghe nhóm nói họ dùng bảng hỏi trực tuyến gồm 18 câu hỏi, rồi phỏng vấn sâu 12 sinh viên. Vì vậy đáp án “18” đúng, không phải 20."
+  },
+  {
+   "setIdx": 5,
+   "qIdx": 4,
+   "oldQ": "The sample of interviewed residents included 50 people.",
+   "newType": "MC",
+   "q": "How many residents were interviewed last semester?",
+   "o": [
+    "50 residents",
+    "35 residents",
+    "180 residents",
+    "120 residents"
+   ],
+   "a": 1,
+   "why": "Ví dụ: trong đoạn nghe có câu “Mẫu gồm 35 cư dân được phỏng vấn vào học kỳ trước”. Vì vậy đáp án “35 residents” đúng. Số 180 là số người dùng công viên trả lời khảo sát thêm, không phải số cư dân được phỏng vấn.",
+   "whyOrig": "Ví dụ: trong đoạn nghe có câu “Mẫu gồm 35 cư dân được phỏng vấn vào học kỳ trước”. Vì vậy đáp án “35 residents” đúng. Số 180 là số người dùng công viên trả lời khảo sát thêm, không phải số cư dân được phỏng vấn."
+  },
+  {
+   "setIdx": 6,
+   "qIdx": 4,
+   "oldQ": "Wetlands make water quality worse for nearby neighbourhoods.",
+   "newType": "MC",
+   "q": "What do wetlands do to water quality for nearby neighbourhoods?",
+   "o": [
+    "They improve it",
+    "They make it worse",
+    "They do not change it",
+    "They make it salty"
+   ],
+   "a": 0,
+   "why": "Ví dụ: trong đoạn nghe có câu “Vùng đất ngập nước giữ trầm tích và lọc chất ô nhiễm, nhờ đó nước sạch hơn cho các khu dân cư gần đó”. Vì vậy đáp án “They improve it” đúng.",
+   "whyOrig": "Ví dụ: trong đoạn nghe có câu “Vùng đất ngập nước giữ trầm tích và lọc chất ô nhiễm, nhờ đó nước sạch hơn cho các khu dân cư gần đó”. Vì vậy đáp án “They improve it” đúng."
+  },
+  {
+   "setIdx": 7,
+   "qIdx": 4,
+   "oldQ": "Effective policy requires producers to finance collection.",
+   "newType": "SA",
+   "q": "Who must finance collection under effective policy?",
+   "answer": "producers",
+   "why": "Ví dụ: trong đoạn nghe có câu “Chính sách hiệu quả đòi hỏi nhà sản xuất chi tiền cho việc thu gom”. Vì vậy đáp án “producers” đúng. Cách làm: nghe kỹ xem ai phải làm việc đó trong đoạn nghe.",
+   "whyOrig": "Ví dụ: trong đoạn nghe có câu “Chính sách hiệu quả đòi hỏi nhà sản xuất chi tiền cho việc thu gom”. Vì vậy đáp án “producers” đúng. Cách làm: nghe kỹ xem ai phải làm việc đó trong đoạn nghe."
+  },
+  {
+   "setIdx": 14,
+   "qIdx": 3,
+   "oldQ": "Thu Ha must bring her book and a notebook to Room 5.",
+   "newType": "MATCH",
+   "q": "What must Thu Ha bring to Room 5 on Monday evening?",
+   "o": [
+    "Her book and a notebook",
+    "Her book and her phone",
+    "Her notebook and her phone"
+   ],
+   "a": 0,
+   "why": "Ví dụ: trong đoạn nghe nhân viên dặn Thu Ha đến phòng 5 vào tối thứ Hai và mang theo sách cùng vở ghi. Vì vậy đáp án “Her book and a notebook” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.",
+   "whyOrig": "Ví dụ: trong đoạn nghe nhân viên dặn Thu Ha đến phòng 5 vào tối thứ Hai và mang theo sách cùng vở ghi. Vì vậy đáp án “Her book and a notebook” đúng."
+  },
+  {
+   "setIdx": 15,
+   "qIdx": 4,
+   "oldQ": "The visitor must turn right at the traffic lights.",
+   "newType": "MC",
+   "q": "At the traffic lights, which way must the visitor turn?",
+   "o": [
+    "Turn right",
+    "Go straight",
+    "Turn left",
+    "Turn back"
+   ],
+   "a": 2,
+   "why": "Ví dụ: trong đoạn nghe người chỉ đường dặn rẽ trái ở đèn giao thông, rồi đi qua bưu điện. Vì vậy đáp án “Turn left” đúng, không phải rẽ phải. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+   "whyOrig": "Ví dụ: trong đoạn nghe người chỉ đường dặn rẽ trái ở đèn giao thông, rồi đi qua bưu điện. Vì vậy đáp án “Turn left” đúng, không phải rẽ phải."
+  },
+  {
+   "setIdx": 16,
+   "qIdx": 4,
+   "oldQ": "The customers must bring their tickets and identity cards.",
+   "newType": "MC",
+   "q": "What must the customers bring for the journey?",
+   "o": [
+    "Their tickets and passports",
+    "Their identity cards and money",
+    "Their tickets and suitcases",
+    "Their tickets and identity cards"
+   ],
+   "a": 3,
+   "why": "Ví dụ: trong đoạn nghe nhân viên dặn khách mang theo vé và giấy tờ tùy thân cho chuyến đi. Vì vậy đáp án “Their tickets and identity cards” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+   "whyOrig": "Ví dụ: trong đoạn nghe nhân viên dặn khách mang theo vé và giấy tờ tùy thân cho chuyến đi. Vì vậy đáp án “Their tickets and identity cards” đúng."
+  },
+  {
+   "setIdx": 17,
+   "qIdx": 4,
+   "oldQ": "The post office is open on Sunday.",
+   "newType": "MC",
+   "q": "Is the post office open on Sunday?",
+   "o": [
+    "Yes, it opens at 8 o'clock",
+    "No, it is closed on Sunday",
+    "Yes, it opens at 7:30",
+    "Yes, it opens at 9 o'clock"
+   ],
+   "a": 1,
+   "why": "Ví dụ: trong đoạn nghe nhân viên nói “Tôi e là bưu điện đóng cửa vào Chủ nhật”. Vì vậy đáp án “No, it is closed on Sunday” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+   "whyOrig": "Ví dụ: trong đoạn nghe nhân viên nói “Tôi e là bưu điện đóng cửa vào Chủ nhật”. Vì vậy đáp án “No, it is closed on Sunday” đúng."
+  },
+  {
+   "setIdx": 18,
+   "qIdx": 4,
+   "oldQ": "Parents can come and watch the competitions from 9 o'clock.",
+   "newType": "COMP",
+   "q": "Parents are welcome to come and watch the competitions from ___ o'clock.",
+   "answer": "9",
+   "why": "Ví dụ: trong đoạn nghe thông báo mời phụ huynh đến xem các cuộc thi từ 9 giờ. Vì vậy đáp án “9” đúng. Cách làm: nghe kỹ con số trong đoạn nghe rồi ghi lại đúng như vậy.",
+   "whyOrig": "Ví dụ: trong đoạn nghe thông báo mời phụ huynh đến xem các cuộc thi từ 9 giờ. Vì vậy đáp án “9” đúng. Cách làm: nghe kỹ con số trong đoạn nghe rồi ghi lại đúng như vậy."
+  },
+  {
+   "setIdx": 19,
+   "qIdx": 4,
+   "oldQ": "Visitors can pick the flowers in the garden.",
+   "newType": "MC",
+   "q": "What must visitors NOT do in the garden?",
+   "o": [
+    "Stay on the paths",
+    "Pick the flowers",
+    "Take photos at the lake",
+    "Rest under the trees"
+   ],
+   "a": 1,
+   "why": "Ví dụ: trong đoạn nghe hướng dẫn viên dặn du khách đi trên lối đi và không được hái hoa. Vì vậy đáp án “Pick the flowers” đúng vì đây là việc bị cấm. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+   "whyOrig": "Ví dụ: trong đoạn nghe hướng dẫn viên dặn du khách đi trên lối đi và không được hái hoa. Vì vậy đáp án “Pick the flowers” đúng vì đây là việc bị cấm."
+  },
+  {
+   "setIdx": 20,
+   "qIdx": 4,
+   "oldQ": "Volunteers will have a free lunch in the park at 12 o'clock.",
+   "newType": "SA",
+   "q": "What time is the free lunch in the park for volunteers?",
+   "answer": "12 o'clock",
+   "why": "Ví dụ: trong đoạn nghe bản tin nói sau khi dọn dẹp sẽ có bữa trưa miễn phí trong công viên cho mọi tình nguyện viên lúc 12 giờ. Vì vậy đáp án “12 o'clock” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.",
+   "whyOrig": "Ví dụ: trong đoạn nghe bản tin nói sau khi dọn dẹp sẽ có bữa trưa miễn phí trong công viên cho mọi tình nguyện viên lúc 12 giờ. Vì vậy đáp án “12 o'clock” đúng."
+  },
+  {
+   "setIdx": 21,
+   "qIdx": 4,
+   "oldQ": "The club organises a tournament twice a year.",
+   "newType": "COMP",
+   "q": "The club organises a small tournament ___ a year.",
+   "answer": "twice",
+   "why": "Ví dụ: trong đoạn nghe phần giới thiệu nói câu lạc bộ tổ chức một giải đấu nhỏ hai lần một năm. Vì vậy đáp án “twice” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.",
+   "whyOrig": "Ví dụ: trong đoạn nghe phần giới thiệu nói câu lạc bộ tổ chức một giải đấu nhỏ hai lần một năm. Vì vậy đáp án “twice” đúng."
+  },
+  {
+   "setIdx": 22,
+   "qIdx": 4,
+   "oldQ": "The candidate will work about 12 hours a week.",
+   "newType": "MC",
+   "q": "How many hours a week will the candidate work?",
+   "o": [
+    "About 20 hours",
+    "About 7 hours",
+    "About 12 hours",
+    "About 35 hours"
+   ],
+   "a": 2,
+   "why": "Ví dụ: trong đoạn nghe người phỏng vấn nói ứng viên sẽ làm việc khoảng 12 giờ mỗi tuần. Vì vậy đáp án “About 12 hours” đúng. Số 35000 là tiền lương một giờ, không phải số giờ làm. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+   "whyOrig": "Ví dụ: trong đoạn nghe người phỏng vấn nói ứng viên sẽ làm việc khoảng 12 giờ mỗi tuần. Vì vậy đáp án “About 12 hours” đúng. Số 35000 là tiền lương một giờ, không phải số giờ làm."
+  },
+  {
+   "setIdx": 23,
+   "qIdx": 4,
+   "oldQ": "A healthy diet means you must stop eating your favourite foods completely.",
+   "newType": "MC",
+   "q": "According to the talk, what does a healthy diet mean?",
+   "o": [
+    "You should eat more vegetables, fruit and whole grains",
+    "You must stop eating your favourite foods completely",
+    "You must skip breakfast every day",
+    "You should drink only sweet drinks"
+   ],
+   "a": 0,
+   "why": "Ví dụ: trong đoạn nghe bài tư vấn nói chế độ ăn lành mạnh không có nghĩa là phải ngừng hẳn các món yêu thích, mà là ăn nhiều rau, quả và ngũ cốc nguyên hạt hơn. Vì vậy đáp án “You should eat more vegetables, fruit and whole grains” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+   "whyOrig": "Ví dụ: trong đoạn nghe bài tư vấn nói chế độ ăn lành mạnh không có nghĩa là phải ngừng hẳn các món yêu thích, mà là ăn nhiều rau, quả và ngũ cốc nguyên hạt hơn. Vì vậy đáp án “You should eat more vegetables, fruit and whole grains” đúng."
+  },
+  {
+   "setIdx": 24,
+   "qIdx": 4,
+   "oldQ": "The deadline for the project is Friday next week.",
+   "newType": "SA",
+   "q": "When is the deadline for the group project?",
+   "answer": "Friday next week",
+   "why": "Ví dụ: trong đoạn nghe nhóm nói hạn chót là thứ Sáu tuần tới, và họ sẽ gặp lại nhau vào chiều thứ Tư ở thư viện. Vì vậy đáp án “Friday next week” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.",
+   "whyOrig": "Ví dụ: trong đoạn nghe nhóm nói hạn chót là thứ Sáu tuần tới, và họ sẽ gặp lại nhau vào chiều thứ Tư ở thư viện. Vì vậy đáp án “Friday next week” đúng."
+  },
+  {
+   "setIdx": 25,
+   "qIdx": 4,
+   "oldQ": "Nam will bring his rewritten paragraph to the next meeting on Thursday.",
+   "newType": "COMP",
+   "q": "Nam will bring his rewritten ___ to the next meeting on Thursday.",
+   "answer": "paragraph",
+   "why": "Ví dụ: trong đoạn nghe Nam nói sẽ viết lại đoạn thứ hai tối nay và mang đến buổi gặp tiếp theo vào thứ Năm. Vì vậy đáp án “paragraph” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.",
+   "whyOrig": "Ví dụ: trong đoạn nghe Nam nói sẽ viết lại đoạn thứ hai tối nay và mang đến buổi gặp tiếp theo vào thứ Năm. Vì vậy đáp án “paragraph” đúng."
+  },
+  {
+   "setIdx": 26,
+   "qIdx": 4,
+   "oldQ": "The last bus back is at 5:00 in the afternoon.",
+   "newType": "MC",
+   "q": "What time is the last bus back?",
+   "o": [
+    "At 7:30 in the morning",
+    "At 5:00 in the afternoon",
+    "At 9:00 in the morning",
+    "At 10:15 in the morning"
+   ],
+   "a": 1,
+   "why": "Ví dụ: trong đoạn nghe nhân viên nói chuyến xe cuối về lúc 5 giờ chiều. Vì vậy đáp án “At 5:00 in the afternoon” đúng. Các giờ khác là giờ xe đi, không phải xe về. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+   "whyOrig": "Ví dụ: trong đoạn nghe nhân viên nói chuyến xe cuối về lúc 5 giờ chiều. Vì vậy đáp án “At 5:00 in the afternoon” đúng. Các giờ khác là giờ xe đi, không phải xe về."
+  },
+  {
+   "setIdx": 27,
+   "qIdx": 4,
+   "oldQ": "Children's books are near the front door.",
+   "newType": "COMP",
+   "q": "Children's books are near the ___.",
+   "answer": "front door",
+   "why": "Ví dụ: trong đoạn nghe nhân viên nói sách thiếu nhi ở gần cửa trước, có nhiều truyện vui. Vì vậy đáp án “front door” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.",
+   "whyOrig": "Ví dụ: trong đoạn nghe nhân viên nói sách thiếu nhi ở gần cửa trước, có nhiều truyện vui. Vì vậy đáp án “front door” đúng."
+  },
+  {
+   "setIdx": 28,
+   "qIdx": 4,
+   "oldQ": "Students must pay for the drawing class.",
+   "newType": "MC",
+   "q": "How much must students pay for the drawing class?",
+   "o": [
+    "150000 dong",
+    "20000 dong",
+    "It is free",
+    "100000 dong"
+   ],
+   "a": 2,
+   "why": "Ví dụ: trong đoạn nghe thông báo nói lớp học miễn phí cho mọi học sinh trong trường. Vì vậy đáp án “It is free” đúng. Học sinh chỉ cần mang bút chì và giấy. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+   "whyOrig": "Ví dụ: trong đoạn nghe thông báo nói lớp học miễn phí cho mọi học sinh trong trường. Vì vậy đáp án “It is free” đúng. Học sinh chỉ cần mang bút chì và giấy."
+  },
+  {
+   "setIdx": 29,
+   "qIdx": 4,
+   "oldQ": "The cake is for the customer's son.",
+   "newType": "MC",
+   "q": "Who is the birthday cake for?",
+   "o": [
+    "The customer's daughter",
+    "The customer's son",
+    "The customer's husband",
+    "Mrs Lan herself"
+   ],
+   "a": 0,
+   "why": "Ví dụ: trong đoạn nghe khách nói bánh dành cho con gái của mình, bé mười tuổi và rất thích sô-cô-la. Vì vậy đáp án “The customer's daughter” đúng, không phải con trai. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+   "whyOrig": "Ví dụ: trong đoạn nghe khách nói bánh dành cho con gái của mình, bé mười tuổi và rất thích sô-cô-la. Vì vậy đáp án “The customer's daughter” đúng, không phải con trai."
+  },
+  {
+   "setIdx": 30,
+   "qIdx": 4,
+   "oldQ": "The library is open on Sunday from 8 o'clock to 5 o'clock.",
+   "newType": "SA",
+   "q": "What time does the library close on Sunday?",
+   "answer": "5 o'clock",
+   "why": "Ví dụ: trong đoạn nghe nhân viên nói thư viện mở cửa Chủ nhật từ 8 giờ đến 5 giờ. Vì vậy đáp án “5 o'clock” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.",
+   "whyOrig": "Ví dụ: trong đoạn nghe nhân viên nói thư viện mở cửa Chủ nhật từ 8 giờ đến 5 giờ. Vì vậy đáp án “5 o'clock” đúng."
+  },
+  {
+   "setIdx": 31,
+   "qIdx": 4,
+   "oldQ": "Students should go out in heavy rain.",
+   "newType": "MC",
+   "q": "What should students NOT do in heavy rain and strong wind?",
+   "o": [
+    "Go out in heavy rain",
+    "Stay at home",
+    "Finish their homework",
+    "Listen to the school announcement"
+   ],
+   "a": 0,
+   "why": "Ví dụ: trong đoạn nghe thông báo dặn học sinh ở nhà, không ra ngoài khi mưa to và gió mạnh. Vì vậy đáp án “Go out in heavy rain” đúng vì đây là việc bị cấm. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+   "whyOrig": "Ví dụ: trong đoạn nghe thông báo dặn học sinh ở nhà, không ra ngoài khi mưa to và gió mạnh. Vì vậy đáp án “Go out in heavy rain” đúng vì đây là việc bị cấm."
+  },
+  {
+   "setIdx": 32,
+   "qIdx": 4,
+   "oldQ": "Parents cannot come to the book fair.",
+   "newType": "MC",
+   "q": "Can parents come to the book fair?",
+   "o": [
+    "Yes, they are welcome to come with their children",
+    "No, only students can come",
+    "No, parents must stay at home",
+    "Yes, but only on Sunday"
+   ],
+   "a": 0,
+   "why": "Ví dụ: trong đoạn nghe thông báo nói phụ huynh được chào đón tới cùng con. Vì vậy đáp án “Yes, they are welcome to come with their children” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+   "whyOrig": "Ví dụ: trong đoạn nghe thông báo nói phụ huynh được chào đón tới cùng con. Vì vậy đáp án “Yes, they are welcome to come with their children” đúng."
+  },
+  {
+   "setIdx": 33,
+   "qIdx": 4,
+   "oldQ": "New members must bring books.",
+   "newType": "COMP",
+   "q": "New members only need to ___ books.",
+   "answer": "love",
+   "why": "Ví dụ: trong đoạn nghe Mai nói thành viên mới không cần mang gì, chỉ cần yêu sách. Vì vậy đáp án “love” đúng. Cách làm: tìm chỗ trong đoạn nghe nói tới ý này rồi điền đúng từ trong đoạn nghe, đừng điền từ mình đoán.",
+   "whyOrig": "Ví dụ: trong đoạn nghe Mai nói thành viên mới không cần mang gì, chỉ cần yêu sách. Vì vậy đáp án “love” đúng."
+  },
+  {
+   "setIdx": 34,
+   "qIdx": 4,
+   "oldQ": "Visitors can use the flash when they take photos.",
+   "newType": "MC",
+   "q": "Can visitors use the flash when they take photos?",
+   "o": [
+    "Yes, they can use it everywhere",
+    "Yes, but only in the history room",
+    "No, they must not use the flash",
+    "No, they cannot take photos at all"
+   ],
+   "a": 2,
+   "why": "Ví dụ: trong đoạn nghe hướng dẫn viên nói du khách được chụp ảnh nhưng không được dùng đèn flash. Vì vậy đáp án “No, they must not use the flash” đúng. Cách làm: nghe kỹ câu hỏi rồi tìm chỗ trong đoạn nghe nói giống đáp án. Đáp án nghe quen nhưng đoạn nghe không nói thì không chọn.",
+   "whyOrig": "Ví dụ: trong đoạn nghe hướng dẫn viên nói du khách được chụp ảnh nhưng không được dùng đèn flash. Vì vậy đáp án “No, they must not use the flash” đúng."
+  }
+ ],
+ "remainingTF": [
+  {
+   "setIdx": 35,
+   "qIdx": 3,
+   "q": "Mrs Lan invites the new family for tea this evening."
+  },
+  {
+   "setIdx": 36,
+   "qIdx": 3,
+   "q": "Prizes are given at four o'clock near the main gate."
+  },
+  {
+   "setIdx": 37,
+   "qIdx": 3,
+   "q": "Things nobody takes after two weeks go to poor children."
+  },
+  {
+   "setIdx": 38,
+   "qIdx": 3,
+   "q": "The student needs experience for the job."
+  },
+  {
+   "setIdx": 39,
+   "qIdx": 3,
+   "q": "A shower of five minutes uses more water than a shower of fifteen minutes."
+  },
+  {
+   "setIdx": 40,
+   "qIdx": 3,
+   "q": "The money goes to poor children."
+  },
+  {
+   "setIdx": 41,
+   "qIdx": 3,
+   "q": "Twenty students feel sleepy in the first lesson."
+  },
+  {
+   "setIdx": 42,
+   "qIdx": 3,
+   "q": "Children under fourteen must ride with an adult."
+  },
+  {
+   "setIdx": 43,
+   "qIdx": 3,
+   "q": "The candidate can work on Saturdays and Sundays."
+  },
+  {
+   "setIdx": 44,
+   "qIdx": 4,
+   "q": "Lan Anh must pay 50000 dong for her card."
+  },
+  {
+   "setIdx": 45,
+   "qIdx": 4,
+   "q": "The daughter must bring a towel and a bottle of water."
+  },
+  {
+   "setIdx": 46,
+   "qIdx": 4,
+   "q": "There is a free health check for old people every month."
+  },
+  {
+   "setIdx": 47,
+   "qIdx": 4,
+   "q": "Thu Trang's phone number is 0987654321."
+  },
+  {
+   "setIdx": 48,
+   "qIdx": 4,
+   "q": "Visitors can bring food into the pool area."
+  },
+  {
+   "setIdx": 49,
+   "qIdx": 4,
+   "q": "You need experience to join the club."
+  },
+  {
+   "setIdx": 50,
+   "qIdx": 4,
+   "q": "Students should wear comfortable shoes for the walk."
+  },
+  {
+   "setIdx": 51,
+   "qIdx": 4,
+   "q": "Successful applicants receive a certificate at the end."
+  },
+  {
+   "setIdx": 52,
+   "qIdx": 4,
+   "q": "Students guessed their phone checks correctly."
+  },
+  {
+   "setIdx": 53,
+   "qIdx": 4,
+   "q": "These steps solve the food waste problem completely."
+  },
+  {
+   "setIdx": 54,
+   "qIdx": 4,
+   "q": "The manager may install the shower heads in all 200 rooms if results are positive."
+  },
+  {
+   "setIdx": 55,
+   "qIdx": 4,
+   "q": "The lecturer concludes that AI should make final hiring decisions alone."
+  },
+  {
+   "setIdx": 56,
+   "qIdx": 4,
+   "q": "The company will pay the full fee for all staff."
+  },
+  {
+   "setIdx": 57,
+   "qIdx": 4,
+   "q": "Overall, 78 percent of students are satisfied or very satisfied."
+  },
+  {
+   "setIdx": 58,
+   "qIdx": 4,
+   "q": "The lecturer calls the sharing economy a revolution."
+  },
+  {
+   "setIdx": 59,
+   "qIdx": 4,
+   "q": "The key question is whether climate migration will happen."
+  },
+  {
+   "setIdx": 60,
+   "qIdx": 4,
+   "q": "There is a global agreement on heritable gene editing."
+  },
+  {
+   "setIdx": 61,
+   "qIdx": 4,
+   "q": "The night-time economy has only benefits and no tensions."
+  },
+  {
+   "setIdx": 62,
+   "qIdx": 4,
+   "q": "The researchers agree that hiding limitations makes a survey more credible."
+  },
+  {
+   "setIdx": 73,
+   "qIdx": 3,
+   "q": "Mai likes apples."
+  }
+ ]
+}

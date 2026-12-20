@@ -64,21 +64,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - name: "Cài jsdom 30.1.3"
-        if: matrix.shard != '8'
-        run: |
-          mkdir -p tests/node_modules
-          cd tests && npm install jsdom@30.1.3 --no-save --no-audit --no-fund --no-progress
-      - name: "Cài jsdom + canvas 3.2.3 (chỉ shard 8)"
-        if: matrix.shard == '8'
+      - name: "Cài jsdom + canvas 3.2.3 (mọi shard)"
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev build-essential
           mkdir -p tests/node_modules
-          # MỘT lệnh cài cả hai gói: npm 11 gỡ sạch gói của lần cài trước
-          # khi chạy `npm install <gói-khác>` riêng (run1 50559410897:
-          # cài canvas đã gỡ 36 gói jsdom → cả shard 8 crash
-          # "Cannot find module 'jsdom'").
+          # MỘT lệnh cài cả hai gói trên MỌI shard: npm 11 gỡ sạch gói của
+          # lần cài trước khi chạy `npm install <gói-khác>` riêng (run1:
+          # cài canvas đã gỡ 36 gói jsdom → cả shard 8 crash). Run2 cho
+          # thấy test ở shard 3/5 cũng cần canvas thật (ctx.strokeText
+          # is not a function) nên không giới hạn canvas ở shard 8 nữa.
           cd tests && npm install jsdom@30.1.3 canvas@3.2.3 --no-save --no-audit --no-fund --no-progress
           # npm 11 chặn install script mặc định (allowScripts): duyệt +
           # chạy lại script của canvas để có binding native (prebuild).

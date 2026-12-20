@@ -1,0 +1,622 @@
+[
+  {
+    "topic": "Học tập suốt đời",
+    "level": "Band 6,5",
+    "title": "Learning After School: Why Adults Go Back to Class",
+    "text": "A. For most of the twentieth century, education had a clear finishing line. People went to school, perhaps to university, found a job, and then stopped studying. Learning belonged to the young. Today that picture has changed. In many countries, adults in their thirties, forties and fifties are returning to classrooms, both real and virtual, in growing numbers. They take evening courses, weekend workshops and short online programmes, often while working full time and raising a family. This movement has a name: lifelong learning. But why are so many adults going back to study, and what do they hope to gain?\n\nB. The most obvious reason is work. The skills that employers want today are not the same as the skills they wanted twenty years ago. Jobs that once required only paper forms and a telephone now demand data analysis, digital communication and the ability to learn new software quickly. A factory worker may need to operate a computer-controlled machine; a shop assistant may need to manage an online store as well as a physical one. Workers who do not update their skills risk being left behind, while those who keep learning can move into better-paid roles or change careers entirely. For many adults, therefore, education is not a luxury but a form of protection.\n\nC. Yet work is only part of the story. Researchers who interview adult learners often hear a different reason: curiosity, or the wish to finish something that was left undone. A woman who left school at sixteen to help her family may return at forty to study literature. A retired engineer may sign up for a course in photography simply because he has always wanted to understand how a camera works. These learners are not chasing a promotion. They study because learning itself gives them pleasure and a sense of progress. Some describe it as a way of staying young in mind, even as the body ages.\n\nD. Governments have noticed this change, and many now encourage it. Several European countries offer adults a personal learning account, a sum of money that can be spent on approved courses. In Singapore, the SkillsFuture programme gives every citizen over the age of twenty-five a credit to use for training, with extra support for older workers. Supporters of such schemes argue that a country whose workers keep learning will adapt faster to new technology and will need less help when industries decline. Critics, however, point out that the people who use these schemes most are often those who already have a good education, while the workers who need training most, those in low-paid, insecure jobs, are the least likely to take part.\n\nE. This raises a difficult question: who is lifelong learning really for? Studies show that adults with a university degree are far more likely to enrol in further training than adults who left school early. Part of the problem is confidence. A person who struggled at school may believe that classrooms are not for them, and may avoid returning. Another problem is time. An adult who works long hours and cares for children or elderly parents may simply have no free evening for a course, however cheap it is. For this reason, some experts argue that the best courses for disadvantaged adults are short, practical and close to home, or available online, to be studied in small pieces at any hour.\n\nF. Despite these problems, the trend seems likely to continue. Online learning has made study cheaper and more flexible than ever before, and employers increasingly expect workers to keep updating their skills. The old idea that education ends at twenty-one now looks out of date. The question is no longer whether adults should keep learning, but how society can make that learning available to everyone, not only to those who already have the time, money and confidence to pursue it.\n\n\n\nG. Online learning has added a new option: short courses that take only a few weeks and teach one skill at a time. A worker can learn to use a new computer programme in the evenings, without leaving a job or paying for a full course. Employers increasingly accept these short certificates, because they show exactly what a person can do. For adults with little free time, this small-step approach is often the only realistic way to keep learning. A short course also lets an adult try a new field before committing to a longer programme, so a wrong choice costs weeks rather than years.\n\nH. Some experts therefore propose free evening classes in workplaces and community centres, close to where low-paid workers live, with lessons built around real tasks from their jobs. Such classes would follow the advice in paragraph E — short, practical and close to home — but experts warn that a few good examples do not yet mean the problem is solved. The question remains the same: how can learning reach everyone, not only those who already have the time, money and confidence to pursue it? Until then, the promise of lifelong learning — learning for everyone, at every age — remains a promise, not yet a reality.",
+    "questions": [
+      {
+        "answer": "twenty-one|21",
+        "q": "The diagram shows the old pattern of education and the new pattern. Label 1 marks the age at which education used to end. In the old pattern, education ended at ___.",
+        "type": "DLC",
+        "why": "Đoạn F: \"The old idea that education ends at twenty-one now looks out of date\" — theo mô hình cũ, học vấn kết thúc ở tuổi hai mươi mốt."
+      },
+      {
+        "answer": "being left behind",
+        "q": "According to paragraph B, what do workers who do not update their skills risk?",
+        "type": "SAQ",
+        "why": "Đoạn B: \"Workers who do not update their skills risk being left behind\" — người lao động không cập nhật kỹ năng có nguy cơ bị bỏ lại phía sau."
+      },
+      {
+        "answer": "family",
+        "q": "Complete the table about lifelong learning. Adults returning to classrooms: in growing numbers. They take evening courses, weekend workshops and short online programmes, often while working full time and raising a ___.",
+        "type": "TCOMP",
+        "why": "Đoạn A: \"They take evening courses, weekend workshops and short online programmes, often while working full time and raising a family\" — người lớn đi học lại thường vừa làm toàn thời gian vừa nuôi gia đình."
+      },
+      {
+        "type": "YNNG",
+        "q": "The writer believes that learning after school is a luxury for most adults.",
+        "o": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "options": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "a": 1,
+        "why": "Đoạn B viết rõ: \"For many adults, therefore, education is not a luxury but a form of protection\" — học không phải xa xỉ mà là hình thức bảo vệ, nên đáp án là No."
+      },
+      {
+        "type": "MC",
+        "q": "What does paragraph C say about adults who study literature or photography?",
+        "o": [
+          "They study because their employers force them to.",
+          "They study only after they retire from work.",
+          "They study mainly because they enjoy learning and feel a sense of progress.",
+          "They study mainly to get a better job."
+        ],
+        "options": [
+          "They study because their employers force them to.",
+          "They study only after they retire from work.",
+          "They study mainly because they enjoy learning and feel a sense of progress.",
+          "They study mainly to get a better job."
+        ],
+        "a": 2,
+        "why": "Đoạn C: những người học này \"are not chasing a promotion\" — họ học vì bản thân việc học mang lại niềm vui và cảm giác tiến bộ."
+      },
+      {
+        "type": "MATCH",
+        "q": "Who is most likely to use government learning schemes, according to the critics in paragraph D?",
+        "o": [
+          "Workers in low-paid, insecure jobs.",
+          "People who have never been to school.",
+          "People who already have a good education.",
+          "Workers who have recently lost their jobs."
+        ],
+        "options": [
+          "Workers in low-paid, insecure jobs.",
+          "People who have never been to school.",
+          "People who already have a good education.",
+          "Workers who have recently lost their jobs."
+        ],
+        "a": 2,
+        "why": "Đoạn D: các nhà phê bình cho rằng những người dùng các chương trình này nhiều nhất thường là người đã có học vấn tốt, trong khi người lao động lương thấp, việc làm bấp bênh — nhóm cần đào tạo nhất — lại ít tham gia nhất."
+      },
+      {
+        "type": "MSEND",
+        "q": "For many adults, education is not a luxury but",
+        "o": [
+          "a way to retire early.",
+          "a hobby for the rich.",
+          "a form of protection.",
+          "a replacement for work."
+        ],
+        "options": [
+          "a way to retire early.",
+          "a hobby for the rich.",
+          "a form of protection.",
+          "a replacement for work."
+        ],
+        "a": 2,
+        "why": "Đoạn B: \"For many adults, therefore, education is not a luxury but a form of protection\" — học là hình thức bảo vệ việc làm."
+      },
+      {
+        "type": "MC",
+        "q": "What does Singapore's SkillsFuture programme give citizens over the age of twenty-five?",
+        "o": [
+          "A monthly payment for life.",
+          "A job in the government.",
+          "A free university degree.",
+          "A credit to spend on training."
+        ],
+        "options": [
+          "A monthly payment for life.",
+          "A job in the government.",
+          "A free university degree.",
+          "A credit to spend on training."
+        ],
+        "a": 3,
+        "why": "Đoạn D: chương trình SkillsFuture cho mọi công dân trên 25 tuổi một khoản tín dụng (credit) để dùng cho đào tạo, kèm hỗ trợ thêm cho lao động lớn tuổi."
+      },
+      {
+        "type": "TFNG",
+        "q": "In Singapore, the SkillsFuture credit can only be spent on approved courses.",
+        "o": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "a": 2,
+        "why": "Đoạn D: các nước châu Âu mới là nơi có tài khoản học tập dùng cho \"approved courses\"; với Singapore, bài chỉ nói mọi công dân trên 25 tuổi nhận một khoản tín dụng \"to use for training\" mà không nói khoản đó chỉ được dùng cho khóa học đã phê duyệt — không có thông tin để kết luận, nên đáp án là Not Given."
+      },
+      {
+        "type": "YNNG",
+        "q": "The writer thinks government learning schemes already reach the workers who need training most.",
+        "o": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "options": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "a": 1,
+        "why": "Đoạn D nêu ý kiến phê bình: người dùng các chương trình nhiều nhất là người đã có học vấn tốt, còn nhóm cần đào tạo nhất lại ít tham gia nhất — nên tác giả không cho rằng các chương trình đã tới đúng nhóm cần nhất. Đáp án No."
+      },
+      {
+        "answer": "confidence|a lack of confidence|lack of confidence",
+        "q": "According to paragraph E, what is one reason, besides lack of time, why an adult might avoid returning to the classroom?",
+        "type": "SAQ",
+        "why": "Đoạn E: \"Part of the problem is confidence. A person who struggled at school may believe that classrooms are not for them\" — một lý do là sự tự tin."
+      },
+      {
+        "type": "SC",
+        "q": "Some experts argue that the best courses for disadvantaged adults are short, practical and ___.",
+        "answer": "close to home",
+        "why": "Đoạn E: \"the best courses for disadvantaged adults are short, practical and close to home\" — ngắn, thực tế và gần nhà (hoặc học trực tuyến theo từng phần nhỏ)."
+      },
+      {
+        "type": "MC",
+        "q": "What is the writer's main point in the final paragraph?",
+        "o": [
+          "Online learning will replace all classroom courses.",
+          "Governments should spend less on adult education.",
+          "Adults should stop studying after the age of fifty.",
+          "Society must make lifelong learning available to everyone, not only to those who can already afford it."
+        ],
+        "options": [
+          "Online learning will replace all classroom courses.",
+          "Governments should spend less on adult education.",
+          "Adults should stop studying after the age of fifty.",
+          "Society must make lifelong learning available to everyone, not only to those who can already afford it."
+        ],
+        "a": 3,
+        "why": "Đoạn H: câu hỏi không còn là người lớn có nên tiếp tục học không, mà là làm sao để việc học đến được với mọi người, không chỉ những ai đã có thời gian, tiền bạc và sự tự tin."
+      }
+    ]
+  },
+  {
+    "topic": "Chiến dịch sức khỏe cộng đồng",
+    "level": "Band 6,5",
+    "title": "Why Some Health Campaigns Change Behaviour — and Others Fail",
+    "text": "A. Every year, governments spend large sums of money on campaigns to improve public health. Posters in bus stations warn about the dangers of smoking; television advertisements encourage people to eat less salt; social media messages remind parents to vaccinate their children. Some of these campaigns are remarkably successful. In many countries, the share of adults who smoke has fallen by half in a single generation. Other campaigns, however, seem to change nothing at all. The question is why.\n\nB. One reason for success is simplicity. The most effective health messages usually ask people to do one clear thing. \"Wear a seat belt.\" \"Wash your hands.\" \"Get your child vaccinated.\" Each message is easy to understand, easy to remember and easy to act on. By contrast, campaigns that ask for a general change, such as \"live a healthier life\" or \"eat better\", often fail, because people do not know exactly what they are supposed to do differently on Monday morning. Researchers have found that a message works best when it tells people not only what to do, but also when and how to do it.\n\nC. A second factor is trust. People are far more likely to follow health advice if they trust the person or organisation giving it. During the COVID-19 pandemic, countries in which citizens trusted their governments and their doctors generally saw higher vaccination rates than countries where trust was low. Trust, however, is fragile. A single scandal, a drug that turns out to be unsafe, or an official caught breaking the very rules they promoted, can damage public confidence for years. Health officials therefore need to be honest about what they do not know, as well as what they do. Admitting uncertainty, studies suggest, often increases trust rather than reducing it.\n\nD. A third factor is social pressure. Human beings are deeply influenced by what they believe other people are doing. A campaign that says \"nine out of ten people in your neighbourhood have already been vaccinated\" is often more persuasive than one that lists the medical benefits of the vaccine. The same principle applies to smoking: when smoking was common in offices and restaurants, quitting was hard; once smoking bans made it unusual, quitting became easier, because the smoker no longer felt part of a group. Clever campaigns therefore do not only give facts; they change what seems normal.\n\nE. Yet even a well-designed campaign can fail if it ignores the real lives of its audience. A campaign that tells poor families to buy fresh vegetables will achieve little if fresh vegetables are expensive or hard to find in their neighbourhood. A message urging people to exercise more may be useless to someone who works twelve hours a day and lives far from any park. In such cases, the problem is not ignorance, as people often know perfectly well what is healthy, but circumstance. Health experts increasingly argue that information alone is not enough, and that campaigns must be combined with practical changes, such as cheaper healthy food, safer streets for walking, or paid time off to visit a doctor.\n\nF. There is also the question of fear. For decades, many campaigns relied on frightening images: blackened lungs on cigarette packets, or photographs of car crashes. Fear can attract attention, but research suggests it often fails to change behaviour. People who feel frightened may simply look away, or convince themselves that the danger applies to others, not to them. Messages that offer hope and a clear next step, such as \"quit smoking and your lungs begin to recover within weeks\", tend to work better than messages that only warn of disaster. The most successful campaigns, researchers conclude, respect their audience: they explain the risk honestly, show that change is possible, and make the first step easy.\n\n\n\nG. Seat belts offer a clear example of a campaign that worked. At first, many drivers refused to wear them, saying they were uncomfortable and unnecessary. Then the law changed, cars were fitted with alarms that warned drivers to buckle up, and advertisements showed families, not crashes. Within a few years, wearing a seat belt became normal, and road deaths fell sharply. The campaign succeeded because it combined a clear message with a change in the environment — the alarm — and with a new social norm. The alarm did not force anyone to wear a seat belt; it simply made forgetting harder.\n\nH. By contrast, campaigns against sugary drinks have had mixed results. Posters and taxes have made some people think twice, but sweet drinks remain cheap, widely advertised and easy to buy, especially near schools. Health experts say the lesson is the same as with vegetables and exercise: a message alone rarely changes behaviour when the world around people stays the same. Lasting change usually needs both — honest information and practical changes that make the healthy choice the easy choice. The same logic applies to smoking: taxes, bans in public places and support for quitting have together done more than fear alone ever did. Campaigns work best, in short, when the message, the environment and the social norm all point in the same direction.",
+    "questions": [
+      {
+        "type": "MH",
+        "q": "Which paragraph gives the example of seat belts to show how a campaign can work?",
+        "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "a": 6,
+        "why": "Đoạn G lấy ví dụ dây an toàn: luật thay đổi, xe có chuông nhắc thắt dây, quảng cáo chiếu hình gia đình, và trong vài năm thắt dây an toàn trở thành bình thường, số người chết vì tai nạn giảm mạnh."
+      },
+      {
+        "a": 1,
+        "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "q": "Which paragraph explains why simple health messages work well?",
+        "type": "MH",
+        "why": "Đoạn B giải thích thông điệp đơn giản hiệu quả vì yêu cầu một việc rõ ràng, dễ hiểu, dễ nhớ và dễ thực hiện, còn thông điệp chung chung thường thất bại."
+      },
+      {
+        "type": "MSEND",
+        "q": "A health message works best when it tells people not only what to do, but also",
+        "o": [
+          "why doctors are always right.",
+          "how much it will cost.",
+          "when and how to do it.",
+          "who paid for the campaign."
+        ],
+        "options": [
+          "why doctors are always right.",
+          "how much it will cost.",
+          "when and how to do it.",
+          "who paid for the campaign."
+        ],
+        "a": 2,
+        "why": "Đoạn B: \"a message works best when it tells people not only what to do, but also when and how to do it\" — không chỉ làm gì mà còn khi nào và làm như thế nào."
+      },
+      {
+        "type": "TFNG",
+        "q": "During the COVID-19 pandemic, countries where citizens trusted their governments generally had higher vaccination rates.",
+        "o": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "a": 0,
+        "why": "Đoạn C: các nước mà người dân tin tưởng chính phủ và bác sĩ \"generally saw higher vaccination rates\" — tỉ lệ tiêm chủng cao hơn, nên câu này Đúng."
+      },
+      {
+        "type": "YNNG",
+        "q": "The writer believes that admitting uncertainty reduces public trust.",
+        "o": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "options": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "a": 1,
+        "why": "Đoạn C: \"Admitting uncertainty, studies suggest, often increases trust rather than reducing it\" — thừa nhận điều chưa biết thường làm TĂNG niềm tin, nên đáp án là No."
+      },
+      {
+        "type": "MATCH",
+        "q": "Which message is given as an example of using social pressure?",
+        "o": [
+          "\"Live a healthier life.\"",
+          "\"Nine out of ten people in your neighbourhood have already been vaccinated.\"",
+          "\"Smoking damages your lungs.\"",
+          "\"Wash your hands.\""
+        ],
+        "options": [
+          "\"Live a healthier life.\"",
+          "\"Nine out of ten people in your neighbourhood have already been vaccinated.\"",
+          "\"Smoking damages your lungs.\"",
+          "\"Wash your hands.\""
+        ],
+        "a": 1,
+        "why": "Đoạn D: thông điệp \"nine out of ten people in your neighbourhood have already been vaccinated\" là ví dụ về áp lực xã hội — con người chịu ảnh hưởng mạnh bởi điều họ tin rằng người khác đang làm."
+      },
+      {
+        "type": "MC",
+        "q": "According to paragraph D, how did smoking bans help people quit?",
+        "o": [
+          "They closed all cigarette factories.",
+          "They gave smokers free medicine.",
+          "They made cigarettes more expensive.",
+          "They made smoking unusual, so smokers no longer felt part of a group."
+        ],
+        "options": [
+          "They closed all cigarette factories.",
+          "They gave smokers free medicine.",
+          "They made cigarettes more expensive.",
+          "They made smoking unusual, so smokers no longer felt part of a group."
+        ],
+        "a": 3,
+        "why": "Đoạn D: khi lệnh cấm khiến hút thuốc trở nên bất thường, bỏ thuốc trở nên dễ hơn vì người hút không còn cảm thấy mình thuộc về một nhóm."
+      },
+      {
+        "a": 4,
+        "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "q": "Which paragraph says that a campaign about fresh vegetables will achieve little if fresh vegetables are expensive or hard to find?",
+        "type": "MINFO",
+        "why": "Đoạn E: \"A campaign that tells poor families to buy fresh vegetables will achieve little if fresh vegetables are expensive or hard to find in their neighbourhood\" — thông tin này nằm ở đoạn E."
+      },
+      {
+        "type": "MINFO",
+        "q": "Which paragraph says that a message urging people to exercise more may be useless to someone who works twelve hours a day and lives far from any park?",
+        "o": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        "a": 4,
+        "why": "Đoạn E: \"A message urging people to exercise more may be useless to someone who works twelve hours a day and lives far from any park\" — thông tin này nằm ở đoạn E."
+      },
+      {
+        "type": "MSEND",
+        "q": "Health experts increasingly argue that information alone",
+        "o": [
+          "is not enough.",
+          "is dangerous.",
+          "is too expensive.",
+          "is unnecessary."
+        ],
+        "options": [
+          "is not enough.",
+          "is dangerous.",
+          "is too expensive.",
+          "is unnecessary."
+        ],
+        "a": 0,
+        "why": "Đoạn E: \"information alone is not enough\" — chỉ thông tin thôi là chưa đủ; chiến dịch phải đi kèm thay đổi thực tế như thực phẩm lành mạnh rẻ hơn, đường phố an toàn hơn."
+      },
+      {
+        "answer": "weeks",
+        "q": "Complete the sentence. Messages that offer hope and a clear next step, such as \"quit smoking and your lungs begin to recover within ___\", tend to work better than messages that only warn of disaster.",
+        "type": "COMP",
+        "why": "Đoạn F: \"Messages that offer hope and a clear next step, such as 'quit smoking and your lungs begin to recover within weeks', tend to work better than messages that only warn of disaster\" — thông điệp mang hy vọng và bước tiếp theo rõ ràng hiệu quả hơn."
+      },
+      {
+        "answer": "next step|step",
+        "q": "Complete the table about health campaigns. Fear-based messages: often fail to change behaviour. Messages that work better: offer hope and a clear ___.",
+        "type": "TCOMP",
+        "why": "Đoạn F: 'Messages that offer hope and a clear next step, such as quit smoking and your lungs begin to recover within weeks, tend to work better than messages that only warn of disaster' — thông điệp hiệu quả mang hy vọng và bước tiếp theo rõ ràng."
+      },
+      {
+        "type": "SC",
+        "q": "People who feel frightened may simply look away, or convince themselves that the danger applies to ___.",
+        "answer": "others",
+        "why": "Đoạn F: người sợ hãi có thể chỉ đơn giản quay đi, hoặc tự thuyết phục rằng nguy hiểm áp dụng cho người khác (\"others, not to them\"), chứ không phải cho mình."
+      }
+    ]
+  },
+  {
+    "topic": "Năng lượng mặt trời",
+    "level": "Band 6,5",
+    "title": "Solar Panels on Every Roof?",
+    "text": "A. Thirty years ago, a solar panel was an unusual sight. It appeared mainly on calculators, on remote weather stations, or on the roofs of a few enthusiasts. Today, solar panels cover the roofs of houses, schools and factories in countries across the world, and vast fields of panels stretch across deserts in China, India and the United States. In 2023, for the first time, more new electricity capacity came from solar power than from any other single source. Solar energy, once a curiosity, has become a central part of how the world produces electricity. How did this happen, and what limits its growth?\n\nB. The main reason is cost. In the 1970s, generating electricity from sunlight was roughly a hundred times more expensive than generating it from coal. Since then, the price of solar panels has fallen dramatically, by more than 90 percent in the last fifteen years alone. This fall was driven by mass production in China, by improvements in manufacturing, and by government support in many countries. In sunny regions, electricity from a new solar farm is now often cheaper than electricity from a new coal or gas plant, even without subsidies. For homeowners, a rooftop system can pay for itself within seven to ten years through lower electricity bills.\n\nC. A second reason is speed. A large coal or nuclear power station can take a decade or more to plan and build. A solar farm, by contrast, can be designed and connected to the grid within a year or two, and a rooftop system can be installed in a single day. This speed matters when demand for electricity is rising fast, as it is in many developing countries, and when governments need to reduce carbon emissions quickly. Solar power also suits small-scale use: a single panel can charge a phone or light a rural clinic that has no connection to the national grid at all.\n\nD. Yet solar power has a weakness that no amount of cheap panels can remove: the sun does not shine at night, and it shines weakly in winter and on cloudy days. A country that depends heavily on solar power must therefore find a way to store electricity or to produce it from other sources when the sun is absent. Batteries are the most discussed solution. Their price has also fallen sharply, but storing enough electricity for a whole city through a long, dark winter remains extremely expensive. Other solutions include building connections to distant regions, where it may be sunny when it is cloudy at home, and using hydroelectric power, which can be switched on and off quickly, to fill the gaps.\n\nE. There are also questions about land and materials. A solar farm needs far more land than a gas plant producing the same amount of electricity, and in crowded countries that land may be needed for farming or housing. Some developers now place panels above crops, on lakes, or on the roofs of warehouses, so that the land can serve two purposes at once. Panels also require materials such as silicon, silver and aluminium, and most of the world's panels are made in a small number of countries, which worries governments concerned about supply. Recycling old panels is another growing challenge: the first large wave of panels installed in the early 2000s is now reaching the end of its life, and the industry must find ways to recover their valuable materials rather than sending them to landfill.\n\nF. Despite these challenges, most experts expect solar power to keep growing. The International Energy Agency predicts that solar will become the largest source of electricity in the world by the early 2030s, ahead of coal. Whether that prediction comes true will depend not only on the price of panels, but on how well countries solve the problems of storage, land and supply. Solar power has already shown that clean energy can be cheap and fast to build. The next test is whether it can also be reliable, available whenever people need it, in sunshine and in darkness alike.\n\n\n\nG. In Viet Nam, solar power has grown quickly in recent years, helped by strong sunshine, especially in the south. Many homes, schools and factories have added panels to their roofs, and some farmers place panels above their crops, so the same land produces both food and electricity. For families in remote areas, a single panel can light a home that has no connection to the national grid, much as paragraph C describes.\n\nH. Recycling and jobs are the next challenges. The first large wave of panels, installed in the early 2000s, is now reaching the end of its life, and the industry must learn to recover silicon, silver and aluminium from old panels instead of sending them to landfill. At the same time, installing and maintaining panels has created new work for electricians and engineers. Whether solar power becomes the world's largest source of electricity will depend, as paragraph F says, not only on price, but on solving storage, land and supply together.",
+    "questions": [
+      {
+        "answer": "solar",
+        "q": "The diagram shows new electricity capacity in 2023. Label 1 marks the source that supplied more new capacity than any other single source. In 2023, for the first time, more new electricity capacity came from ___ power than from any other single source.",
+        "type": "DLC",
+        "why": "Đoạn A: \"In 2023, for the first time, more new electricity capacity came from solar power than from any other single source\" — năm 2023, lần đầu tiên, công suất điện mới từ năng lượng mặt trời vượt mọi nguồn đơn lẻ khác."
+      },
+      {
+        "type": "MC",
+        "q": "According to paragraph B, what caused the price of solar panels to fall?",
+        "o": [
+          "A shortage of sunlight.",
+          "The closure of solar farms.",
+          "A fall in the price of coal.",
+          "Mass production in China, better manufacturing and government support."
+        ],
+        "options": [
+          "A shortage of sunlight.",
+          "The closure of solar farms.",
+          "A fall in the price of coal.",
+          "Mass production in China, better manufacturing and government support."
+        ],
+        "a": 3,
+        "why": "Đoạn B: giá tấm pin giảm nhờ sản xuất hàng loạt ở Trung Quốc, cải tiến sản xuất và hỗ trợ của chính phủ ở nhiều nước; riêng 15 năm qua đã giảm hơn 90%."
+      },
+      {
+        "type": "TFNG",
+        "q": "In the 1970s, generating electricity from sunlight was roughly a hundred times more expensive than generating it from coal.",
+        "o": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "a": 0,
+        "why": "Đoạn B: \"In the 1970s, generating electricity from sunlight was roughly a hundred times more expensive than generating it from coal\" — câu này Đúng."
+      },
+      {
+        "type": "MF",
+        "q": "Match each energy source to its building time. A A large coal power station · B A nuclear power station · C A solar farm · D A rooftop system. Which one can be installed in a single day?",
+        "o": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "a": 3,
+        "why": "Đoạn C: \"a rooftop system can be installed in a single day\" — hệ thống trên mái nhà lắp đặt được trong một ngày, trong khi nhà máy than hay hạt nhân mất cả thập kỷ (D)."
+      },
+      {
+        "a": 2,
+        "o": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "q": "Match each energy source to its building time. A A large coal power station · B A nuclear power station · C A solar farm · D A rooftop system. Which one can be designed and connected to the grid within a year or two?",
+        "type": "MF",
+        "why": "Đoạn C: \"A solar farm, by contrast, can be designed and connected to the grid within a year or two\" — trang trại mặt trời (C) xây và nối lưới trong một-hai năm, trong khi nhà máy than/hạt nhân mất cả thập kỷ."
+      },
+      {
+        "type": "MATCH",
+        "q": "Which example shows that solar power suits small-scale use?",
+        "o": [
+          "A single panel can charge a phone or light a rural clinic.",
+          "A solar farm can power a whole country.",
+          "Panels are built in deserts.",
+          "Solar farms take a year to connect to the grid."
+        ],
+        "options": [
+          "A single panel can charge a phone or light a rural clinic.",
+          "A solar farm can power a whole country.",
+          "Panels are built in deserts.",
+          "Solar farms take a year to connect to the grid."
+        ],
+        "a": 0,
+        "why": "Đoạn C: năng lượng mặt trời phù hợp dùng quy mô nhỏ — một tấm pin có thể sạc điện thoại hoặc thắp sáng phòng khám nông thôn không nối lưới điện quốc gia."
+      },
+      {
+        "type": "MSEND",
+        "q": "A country that depends heavily on solar power must therefore find a way to",
+        "o": [
+          "build more coal plants.",
+          "stop using electricity at night.",
+          "store electricity or produce it from other sources when the sun is absent.",
+          "move its population to sunny regions."
+        ],
+        "options": [
+          "build more coal plants.",
+          "stop using electricity at night.",
+          "store electricity or produce it from other sources when the sun is absent.",
+          "move its population to sunny regions."
+        ],
+        "a": 2,
+        "why": "Đoạn D: nước phụ thuộc nhiều vào mặt trời phải tìm cách \"store electricity or to produce it from other sources when the sun is absent\" — trữ điện hoặc sản xuất từ nguồn khác khi không có nắng."
+      },
+      {
+        "type": "MC",
+        "q": "According to paragraph D, what is the main weakness of solar power?",
+        "o": [
+          "Solar panels are too heavy to install.",
+          "Solar power cannot be used in cities.",
+          "Batteries are too cheap.",
+          "The sun does not shine at night and shines weakly in winter and on cloudy days."
+        ],
+        "options": [
+          "Solar panels are too heavy to install.",
+          "Solar power cannot be used in cities.",
+          "Batteries are too cheap.",
+          "The sun does not shine at night and shines weakly in winter and on cloudy days."
+        ],
+        "a": 3,
+        "why": "Đoạn D: điểm yếu là mặt trời không chiếu sáng ban đêm, yếu vào mùa đông và ngày nhiều mây — điểm yếu mà không lượng pin rẻ nào loại bỏ được."
+      },
+      {
+        "type": "TFNG",
+        "q": "The price of batteries for storing electricity has fallen by more than 90 percent in the last fifteen years.",
+        "o": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "a": 2,
+        "why": "Đoạn B cho con số giảm hơn 90% trong 15 năm là của tấm pin mặt trời, còn đoạn D chỉ nói giá pin lưu trữ \"has also fallen sharply\" mà không đưa con số nào — bài không nói pin đã giảm hơn 90%, nên đáp án là Not Given."
+      },
+      {
+        "type": "YNNG",
+        "q": "The writer believes that building connections to distant regions could help deal with solar power's weakness.",
+        "o": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "options": [
+          "Yes",
+          "No",
+          "Not Given"
+        ],
+        "a": 0,
+        "why": "Đoạn D nêu giải pháp: xây đường truyền tới vùng xa — nơi có thể nắng khi ở nhà nhiều mây — cùng với thủy điện để lấp khoảng trống. Đáp án Yes."
+      },
+      {
+        "answer": "land",
+        "q": "Complete the sentence. A solar farm needs far more ___ than a gas plant producing the same amount of electricity.",
+        "type": "COMP",
+        "why": "Đoạn E: \"A solar farm needs far more land than a gas plant producing the same amount of electricity\" — trang trại mặt trời cần nhiều đất hơn hẳn nhà máy khí cùng sản lượng."
+      },
+      {
+        "type": "MATCH",
+        "q": "Which problem about solar panel materials is mentioned in paragraph E?",
+        "o": [
+          "Panels are made only from wood.",
+          "Most panels are made in a small number of countries.",
+          "Silver is no longer used in panels.",
+          "Panels contain no valuable materials."
+        ],
+        "options": [
+          "Panels are made only from wood.",
+          "Most panels are made in a small number of countries.",
+          "Silver is no longer used in panels.",
+          "Panels contain no valuable materials."
+        ],
+        "a": 1,
+        "why": "Đoạn E: hầu hết tấm pin thế giới được sản xuất ở một số ít quốc gia, khiến các chính phủ lo ngại về nguồn cung; tái chế pin cũ cũng là thách thức đang lớn dần."
+      },
+      {
+        "type": "SC",
+        "q": "The International Energy Agency predicts that solar will become the largest source of electricity in the world by ___.",
+        "answer": "the early 2030s",
+        "why": "Đoạn F: Cơ quan Năng lượng Quốc tế dự báo năng lượng mặt trời sẽ thành nguồn điện lớn nhất thế giới vào đầu thập niên 2030 (\"by the early 2030s\"), vượt than."
+      },
+      {
+        "type": "MC",
+        "q": "What is the writer's main conclusion?",
+        "o": [
+          "Countries should stop building solar farms.",
+          "Coal will remain the largest source of electricity.",
+          "Solar power will never become a major energy source.",
+          "Solar power is cheap and fast to build, but its next test is whether it can be reliable at all times."
+        ],
+        "options": [
+          "Countries should stop building solar farms.",
+          "Coal will remain the largest source of electricity.",
+          "Solar power will never become a major energy source.",
+          "Solar power is cheap and fast to build, but its next test is whether it can be reliable at all times."
+        ],
+        "a": 3,
+        "why": "Đoạn F: năng lượng mặt trời đã chứng tỏ năng lượng sạch có thể rẻ và xây nhanh; bài kiểm tra tiếp theo là liệu nó có đáng tin cậy — có sẵn bất cứ khi nào người ta cần, cả khi nắng lẫn khi tối."
+      }
+    ]
+  }
+]

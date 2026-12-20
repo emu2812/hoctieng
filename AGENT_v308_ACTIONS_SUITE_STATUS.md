@@ -152,18 +152,52 @@ chạy y hệt, càng nhanh/càng nhẹ RAM.)
       thử; xem-truoc sẽ deploy preview của nhánh thử sang repo preview).
       Kỳ vọng: shard đỏ vì suite v308 còn ~735 FAIL thật (run2 local) —
       chứng minh bằng **parity** từng file với log local run2.
-- [ ] 3.5e Chờ run 50559410897 xong (~20–25 phút/shard) → tải log +
-      artifact từng job → so parity với run2 local → ghi kết quả §5.
+- [x] 3.5e Run1 xong 00:44 20/12 (~15 phút) → tải log + artifact đủ
+      (fetch-run-logs.py mới, lưu `run-logs/50559410897/`) → so parity
+      với run2 local → **PHÁT HIỆN 3 LỖI HARNESS** (xem §5).
+- [x] 3.5f Sửa harness (20/12): workflow shard 8 (một lệnh cài jsdom+canvas
+      + approve/rebuild canvas), run-shard.sh (copy hết *.js/*.txt gốc vào
+      stage; symlink backup/v214/v215 vào cả 3 chỗ /home/hatch + stage +
+      /tmp), aggregate + run-shard định nghĩa crash (exit != 0 & fails = 0),
+      packager nhận mọi const đường dẫn tuyệt đối (thêm backup-v204-pre +
+      10 thư mục backup gốc workspace; package 903 file/241 MB →
+      1.361 file/379 MB). Validate: bash -n OK, actionlint OK.
+      Đẩy delta 464 file (chunk 2, state-dir cũ — chunk 1 đã "done" nên
+      push-chunk bỏ qua, phải làm manifest-delta-run2.txt so blob SHA).
+- [x] 3.5g Push chunk 2 XONG 20/12: commit `0f0de5ac` (464 file, ~1,7 phút).
+      PR #7 chạy lại tự động — **run2 Suite: 50562006700**
+      https://github.com/emu2812/hoctieng/actions/runs/50562006700
+      (in_progress; watcher nền poll 3 phút/lần, tối đa 70 phút).
+      Lưu ý phụ: run1 "Kiem tra PR (4 cua)" success, "Xem truoc" success.
+- [ ] 3.5h Chờ run2 xong → tải log + so parity run1-vs-run2 (file đã đúng
+      ở run1 phải y hệt) → ghi kết quả §5.
 - [ ] 3.6 Báo cáo cuối cho parent (link run/PR, kết quả, còn thiếu gì).
 
 ## 5. Kết quả chạy thử (ghi khi có)
 - Nhánh thử: https://github.com/emu2812/hoctieng/tree/trial/suite-actions
-  (commit full `369f698c`).
+  (commit full `369f698c`; commit run2 sẽ ghi sau khi push chunk 2 xong).
 - PR thử #7: https://github.com/emu2812/hoctieng/pull/7
-- Run Suite đầy đủ: https://github.com/emu2812/hoctieng/actions/runs/50559410897
-  — setup success, 8/8 shard in_progress (kiểm 07:31 20/12).
-- Dispatch qua PAT: **403** (thiếu quyền Actions trên PAT — xem §3.5).
-- (Kết quả shard + parity chưa có — chờ run xong.)
+- **Run1** Suite đầy đủ: https://github.com/emu2812/hoctieng/actions/runs/50559410897
+  — completed failure, ~15 phút, 600 file, **FAIL=109, crash(thật)~108**,
+  cổng provenance **ĐẠT** (chỉ thiếu PROVENANCE test_pronounce_v5.js —
+  ngoại lệ đã ghi nhận), setup success, artifact đủ 9.
+  Log + artifact đã tải về `scratch-v308/actions-suite/run-logs/50559410897/`
+  (job-*.log, artifact-*.zip, combined-suite.log).
+- Parity run1 vs local run2 (457 file, baseline cũ 19/12): **239/456 khớp
+  (exit,fails)** — 76 PASS local→NONZERO Actions, 64 FAIL local→PASS Actions,
+  76 cùng exit khác fails. Nguyên nhân đã xác định (không phải do nội dung):
+  1. **Shard 8 mất jsdom** (79/83 file crash): `npm install canvas` riêng
+     gỡ 36 gói jsdom ("added 37 packages, and removed 36 packages").
+  2. **Stage thiếu file**: track5-pic.js (7 ENOENT), hsk6_unique_words.txt (2).
+  3. **Backup không thấy ở 3 dạng đường dẫn**: /tmp/backup-v274-pre (22,
+     `__dirname/../../backup-v274-pre` từ scratch-v230/batch230.js),
+     backup-expand18 trong stage (2), backup-v204-pre (3, const BACKUP
+     tuyệt đối packager không nhận).
+  4. **Định nghĩa crash sai**: đếm file thiếu dòng TONG (373) gồm cả file PASS.
+  - 64 file FAIL local→PASS Actions là **đúng** (nội dung đóng gói mới hơn
+    run2: fix nhãn "50 Viết" + pin triage; run2 chỉ là baseline cũ).
+  - Dispatch qua PAT: **403** (thiếu quyền Actions trên PAT — xem §3.5).
+- (Kết quả run2 chưa có — chờ push chunk 2 + PR chạy lại.)
 
 ## 4. CẤM
 - Đẩy lên main; sửa ruleset; thêm check bắt buộc; đụng 4 cửa kiểm hiện có;
