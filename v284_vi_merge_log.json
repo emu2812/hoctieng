@@ -1,0 +1,4314 @@
+[
+  {
+    "set": 0,
+    "card": 2,
+    "han": "仓库",
+    "oldVi": "nhà kho",
+    "newVi": "nhà kho; kho hàng"
+  },
+  {
+    "set": 0,
+    "card": 4,
+    "han": "订单",
+    "oldVi": "đơn đặt hàng",
+    "newVi": "đơn đặt hàng; đơn hàng"
+  },
+  {
+    "set": 0,
+    "card": 6,
+    "han": "发货",
+    "oldVi": "gửi hàng đi",
+    "newVi": "gửi hàng đi; gửi hàng"
+  },
+  {
+    "set": 0,
+    "card": 13,
+    "han": "顾客",
+    "oldVi": "khách hàng",
+    "newVi": "khách hàng; khách hàng (mua sắm)"
+  },
+  {
+    "set": 0,
+    "card": 15,
+    "han": "供应",
+    "oldVi": "cung cấp",
+    "newVi": "cung cấp; cung ứng"
+  },
+  {
+    "set": 0,
+    "card": 19,
+    "han": "储存",
+    "oldVi": "lưu trữ, cất giữ",
+    "newVi": "lưu trữ, cất giữ; bảo quản"
+  },
+  {
+    "set": 1,
+    "card": 3,
+    "han": "集装箱",
+    "oldVi": "container",
+    "newVi": "container; công-ten-nơ"
+  },
+  {
+    "set": 2,
+    "card": 2,
+    "han": "追踪",
+    "oldVi": "theo dõi hành trình; theo dõi tin",
+    "newVi": "theo dõi hành trình; theo dõi tin; truy vết"
+  },
+  {
+    "set": 2,
+    "card": 3,
+    "han": "配送",
+    "oldVi": "phân phối, giao hàng; giao hàng",
+    "newVi": "phân phối, giao hàng; giao hàng (phân phối)"
+  },
+  {
+    "set": 2,
+    "card": 8,
+    "han": "托运",
+    "oldVi": "ký gửi vận chuyển",
+    "newVi": "ký gửi vận chuyển; ký gửi hành lý"
+  },
+  {
+    "set": 2,
+    "card": 10,
+    "han": "港口",
+    "oldVi": "cảng",
+    "newVi": "cảng; cảng biển"
+  },
+  {
+    "set": 2,
+    "card": 18,
+    "han": "签收",
+    "oldVi": "ký nhận",
+    "newVi": "ký nhận; ký nhận (hàng)"
+  },
+  {
+    "set": 3,
+    "card": 0,
+    "han": "采购",
+    "oldVi": "thu mua",
+    "newVi": "thu mua; việc thu mua"
+  },
+  {
+    "set": 3,
+    "card": 15,
+    "han": "效率",
+    "oldVi": "hiệu suất",
+    "newVi": "hiệu suất; hiệu quả (làm việc)"
+  },
+  {
+    "set": 4,
+    "card": 18,
+    "han": "住院",
+    "oldVi": "nằm viện",
+    "newVi": "nằm viện; nhập viện"
+  },
+  {
+    "set": 5,
+    "card": 3,
+    "han": "样本",
+    "oldVi": "mẫu bệnh phẩm",
+    "newVi": "mẫu bệnh phẩm; mẫu"
+  },
+  {
+    "set": 5,
+    "card": 11,
+    "han": "培养",
+    "oldVi": "nuôi cấy",
+    "newVi": "nuôi cấy; bồi dưỡng; đào tạo; nuôi dưỡng"
+  },
+  {
+    "set": 5,
+    "card": 18,
+    "han": "报告",
+    "oldVi": "báo cáo, kết quả; báo cáo",
+    "newVi": "báo cáo, kết quả"
+  },
+  {
+    "set": 6,
+    "card": 11,
+    "han": "疫苗",
+    "oldVi": "vắc xin",
+    "newVi": "vắc xin; vắc-xin"
+  },
+  {
+    "set": 6,
+    "card": 16,
+    "han": "宣传",
+    "oldVi": "tuyên truyền",
+    "newVi": "tuyên truyền; quảng bá"
+  },
+  {
+    "set": 6,
+    "card": 19,
+    "han": "健康",
+    "oldVi": "sức khỏe",
+    "newVi": "sức khỏe, khỏe mạnh"
+  },
+  {
+    "set": 7,
+    "card": 7,
+    "han": "方法",
+    "oldVi": "phương pháp",
+    "newVi": "phương pháp; cách làm"
+  },
+  {
+    "set": 7,
+    "card": 12,
+    "han": "保密",
+    "oldVi": "bảo mật",
+    "newVi": "bảo mật; giữ bí mật"
+  },
+  {
+    "set": 7,
+    "card": 15,
+    "han": "发表",
+    "oldVi": "công bố",
+    "newVi": "công bố; phát biểu"
+  },
+  {
+    "set": 8,
+    "card": 6,
+    "han": "孩子",
+    "oldVi": "con; trẻ con",
+    "newVi": "con; trẻ con; con cái"
+  },
+  {
+    "set": 8,
+    "card": 16,
+    "han": "叔叔",
+    "oldVi": "chú; bác trai",
+    "newVi": "chú; bác trai; bác trai (em trai của bố)"
+  },
+  {
+    "set": 8,
+    "card": 17,
+    "han": "阿姨",
+    "oldVi": "cô; dì",
+    "newVi": "cô; dì; dì (cách gọi người phụ nữ trung niên)"
+  },
+  {
+    "set": 9,
+    "card": 9,
+    "han": "以后",
+    "oldVi": "sau này; sau đó",
+    "newVi": "sau này, sau đó"
+  },
+  {
+    "set": 9,
+    "card": 10,
+    "han": "时候",
+    "oldVi": "lúc; khi",
+    "newVi": "lúc, khi"
+  },
+  {
+    "set": 9,
+    "card": 19,
+    "han": "小时",
+    "oldVi": "giờ (tiếng đồng hồ)",
+    "newVi": "giờ (tiếng đồng hồ); giờ (đơn vị)"
+  },
+  {
+    "set": 10,
+    "card": 2,
+    "han": "米饭",
+    "oldVi": "cơm",
+    "newVi": "cơm; cơm (gạo nấu); cơm (đã nấu)"
+  },
+  {
+    "set": 10,
+    "card": 5,
+    "han": "水果",
+    "oldVi": "hoa quả",
+    "newVi": "hoa quả; trái cây"
+  },
+  {
+    "set": 10,
+    "card": 6,
+    "han": "苹果",
+    "oldVi": "quả táo",
+    "newVi": "quả táo; táo"
+  },
+  {
+    "set": 10,
+    "card": 7,
+    "han": "香蕉",
+    "oldVi": "quả chuối",
+    "newVi": "quả chuối; chuối"
+  },
+  {
+    "set": 10,
+    "card": 9,
+    "han": "牛奶",
+    "oldVi": "sữa bò",
+    "newVi": "sữa bò; sữa"
+  },
+  {
+    "set": 10,
+    "card": 12,
+    "han": "菜",
+    "oldVi": "món ăn",
+    "newVi": "món ăn; rau"
+  },
+  {
+    "set": 11,
+    "card": 0,
+    "han": "出租车",
+    "oldVi": "taxi",
+    "newVi": "taxi; xe taxi"
+  },
+  {
+    "set": 11,
+    "card": 5,
+    "han": "船",
+    "oldVi": "thuyền",
+    "newVi": "thuyền, tàu thủy"
+  },
+  {
+    "set": 11,
+    "card": 16,
+    "han": "付款",
+    "oldVi": "trả tiền",
+    "newVi": "trả tiền; thanh toán"
+  },
+  {
+    "set": 12,
+    "card": 1,
+    "han": "课堂",
+    "oldVi": "lớp học; giờ học; lớp học; lớp học (giờ học)",
+    "newVi": "lớp học (giờ học); lớp học, giờ học"
+  },
+  {
+    "set": 12,
+    "card": 3,
+    "han": "考试",
+    "oldVi": "kỳ thi",
+    "newVi": "kỳ thi; thi cử"
+  },
+  {
+    "set": 12,
+    "card": 4,
+    "han": "成绩",
+    "oldVi": "thành tích; điểm số; điểm số",
+    "newVi": "thành tích, điểm số; thành tích học tập"
+  },
+  {
+    "set": 12,
+    "card": 5,
+    "han": "课程",
+    "oldVi": "khóa học; môn học; khóa học, môn học",
+    "newVi": "khóa học, môn học"
+  },
+  {
+    "set": 12,
+    "card": 8,
+    "han": "笔记",
+    "oldVi": "ghi chép",
+    "newVi": "ghi chép, vở ghi"
+  },
+  {
+    "set": 12,
+    "card": 18,
+    "han": "加班",
+    "oldVi": "làm thêm giờ",
+    "newVi": "làm thêm giờ; tăng ca"
+  },
+  {
+    "set": 13,
+    "card": 0,
+    "han": "旅行",
+    "oldVi": "du lịch (chuyến đi); du lịch",
+    "newVi": "du lịch (chuyến đi); đi du lịch, chuyến đi; du lịch, đi chơi; du lịch (đi xa); đi du lịch (chuyến đi xa)"
+  },
+  {
+    "set": 13,
+    "card": 1,
+    "han": "旅游",
+    "oldVi": "du lịch (tham quan)",
+    "newVi": "du lịch (tham quan); du lịch; đi du lịch (tham quan, ngắm cảnh)"
+  },
+  {
+    "set": 13,
+    "card": 4,
+    "han": "照片",
+    "oldVi": "ảnh",
+    "newVi": "ảnh; bức ảnh; tấm ảnh"
+  },
+  {
+    "set": 13,
+    "card": 8,
+    "han": "签证",
+    "oldVi": "thị thực; visa",
+    "newVi": "thị thực; visa; thị thực (visa)"
+  },
+  {
+    "set": 13,
+    "card": 13,
+    "han": "导游",
+    "oldVi": "hướng dẫn viên",
+    "newVi": "hướng dẫn viên; hướng dẫn viên du lịch"
+  },
+  {
+    "set": 13,
+    "card": 15,
+    "han": "方向",
+    "oldVi": "phương hướng",
+    "newVi": "hướng, phương hướng"
+  },
+  {
+    "set": 13,
+    "card": 19,
+    "han": "出发",
+    "oldVi": "xuất phát",
+    "newVi": "xuất phát, khởi hành; lên đường"
+  },
+  {
+    "set": 14,
+    "card": 7,
+    "han": "药",
+    "oldVi": "thuốc",
+    "newVi": "thuốc; thuốc (chữa bệnh)"
+  },
+  {
+    "set": 14,
+    "card": 9,
+    "han": "看病",
+    "oldVi": "đi khám bệnh",
+    "newVi": "đi khám bệnh; khám bệnh"
+  },
+  {
+    "set": 14,
+    "card": 13,
+    "han": "锻炼",
+    "oldVi": "rèn luyện; tập thể dục; rèn luyện",
+    "newVi": "rèn luyện; tập thể dục"
+  },
+  {
+    "set": 14,
+    "card": 17,
+    "han": "舒服",
+    "oldVi": "thoải mái; dễ chịu; thoải mái",
+    "newVi": "thoải mái; dễ chịu"
+  },
+  {
+    "set": 14,
+    "card": 18,
+    "han": "疼",
+    "oldVi": "đau",
+    "newVi": "đau; đau (cảm giác đau)"
+  },
+  {
+    "set": 14,
+    "card": 19,
+    "han": "康复",
+    "oldVi": "hồi phục",
+    "newVi": "hồi phục; phục hồi; phục hồi sức khỏe"
+  },
+  {
+    "set": 15,
+    "card": 18,
+    "han": "礼貌",
+    "oldVi": "lễ phép",
+    "newVi": "lễ phép; lịch sự"
+  },
+  {
+    "set": 16,
+    "card": 6,
+    "han": "商量",
+    "oldVi": "bàn bạc",
+    "newVi": "thương lượng, bàn bạc"
+  },
+  {
+    "set": 16,
+    "card": 7,
+    "han": "批准",
+    "oldVi": "phê duyệt",
+    "newVi": "phê duyệt; phê chuẩn, chấp thuận"
+  },
+  {
+    "set": 16,
+    "card": 8,
+    "han": "负责",
+    "oldVi": "phụ trách",
+    "newVi": "phụ trách; chịu trách nhiệm"
+  },
+  {
+    "set": 16,
+    "card": 12,
+    "han": "汇报",
+    "oldVi": "báo cáo (trình bày)",
+    "newVi": "báo cáo (trình bày); báo cáo (lên cấp trên)"
+  },
+  {
+    "set": 16,
+    "card": 14,
+    "han": "预算",
+    "oldVi": "ngân sách dự kiến",
+    "newVi": "ngân sách dự kiến; ngân sách; ngân sách dự trù"
+  },
+  {
+    "set": 16,
+    "card": 18,
+    "han": "协议",
+    "oldVi": "thỏa thuận",
+    "newVi": "thỏa thuận; hiệp định"
+  },
+  {
+    "set": 17,
+    "card": 8,
+    "han": "体检",
+    "oldVi": "khám sức khỏe tổng quát; khám sức khỏe",
+    "newVi": "khám sức khỏe tổng quát; khám sức khỏe; kiểm tra sức khỏe"
+  },
+  {
+    "set": 17,
+    "card": 15,
+    "han": "护理",
+    "oldVi": "chăm sóc (bệnh nhân)",
+    "newVi": "chăm sóc (bệnh nhân); chăm sóc"
+  },
+  {
+    "set": 18,
+    "card": 18,
+    "han": "孩子",
+    "oldVi": "trẻ con",
+    "newVi": "con; trẻ con; con cái"
+  },
+  {
+    "set": 18,
+    "card": 19,
+    "han": "家",
+    "oldVi": "nhà, gia đình; nhà; gia đình",
+    "newVi": "nhà, gia đình; (hậu tố) nhà; chuyên gia (chỉ người làm nghề)"
+  },
+  {
+    "set": 19,
+    "card": 12,
+    "han": "千",
+    "oldVi": "nghìn",
+    "newVi": "nghìn; một nghìn"
+  },
+  {
+    "set": 19,
+    "card": 15,
+    "han": "分",
+    "oldVi": "phút",
+    "newVi": "phút; chia ra; phân chia"
+  },
+  {
+    "set": 20,
+    "card": 4,
+    "han": "米饭",
+    "oldVi": "cơm (gạo nấu); cơm",
+    "newVi": "cơm; cơm (gạo nấu); cơm (đã nấu)"
+  },
+  {
+    "set": 20,
+    "card": 6,
+    "han": "饺子",
+    "oldVi": "bánh chẻo",
+    "newVi": "bánh chẻo; sủi cảo"
+  },
+  {
+    "set": 20,
+    "card": 14,
+    "han": "水果",
+    "oldVi": "trái cây",
+    "newVi": "hoa quả; trái cây"
+  },
+  {
+    "set": 21,
+    "card": 1,
+    "han": "老师",
+    "oldVi": "thầy cô giáo",
+    "newVi": "thầy cô giáo; thầy cô; giáo viên"
+  },
+  {
+    "set": 21,
+    "card": 7,
+    "han": "笔",
+    "oldVi": "bút",
+    "newVi": "bút; cái bút"
+  },
+  {
+    "set": 22,
+    "card": 7,
+    "han": "出租车",
+    "oldVi": "xe taxi",
+    "newVi": "taxi; xe taxi"
+  },
+  {
+    "set": 22,
+    "card": 14,
+    "han": "回",
+    "oldVi": "về, trở lại",
+    "newVi": "về, trở lại; (lượng từ) lần; lượt"
+  },
+  {
+    "set": 22,
+    "card": 17,
+    "han": "左",
+    "oldVi": "trái",
+    "newVi": "trái, bên trái"
+  },
+  {
+    "set": 22,
+    "card": 18,
+    "han": "右",
+    "oldVi": "phải",
+    "newVi": "phải, bên phải"
+  },
+  {
+    "set": 23,
+    "card": 2,
+    "han": "阴天",
+    "oldVi": "ngày nhiều mây; ngày âm u",
+    "newVi": "ngày nhiều mây; ngày âm u; ngày râm"
+  },
+  {
+    "set": 24,
+    "card": 9,
+    "han": "沙发",
+    "oldVi": "ghế sô-pha",
+    "newVi": "ghế sô-pha; ghế sofa"
+  },
+  {
+    "set": 24,
+    "card": 17,
+    "han": "镜子",
+    "oldVi": "gương",
+    "newVi": "gương; gương (soi)"
+  },
+  {
+    "set": 25,
+    "card": 0,
+    "han": "兴趣",
+    "oldVi": "sở thích, hứng thú; hứng thú",
+    "newVi": "sở thích, hứng thú"
+  },
+  {
+    "set": 25,
+    "card": 3,
+    "han": "歌曲",
+    "oldVi": "bài hát",
+    "newVi": "bài hát; ca khúc"
+  },
+  {
+    "set": 25,
+    "card": 4,
+    "han": "电影",
+    "oldVi": "phim",
+    "newVi": "phim; điện ảnh; phim điện ảnh"
+  },
+  {
+    "set": 25,
+    "card": 7,
+    "han": "唱歌",
+    "oldVi": "hát",
+    "newVi": "hát, ca hát"
+  },
+  {
+    "set": 25,
+    "card": 9,
+    "han": "钓鱼",
+    "oldVi": "câu cá",
+    "newVi": "câu cá; lừa đảo qua mạng (phishing)"
+  },
+  {
+    "set": 25,
+    "card": 10,
+    "han": "游泳",
+    "oldVi": "bơi lội",
+    "newVi": "bơi lội; bơi"
+  },
+  {
+    "set": 25,
+    "card": 17,
+    "han": "收集",
+    "oldVi": "sưu tầm",
+    "newVi": "sưu tầm; thu thập"
+  },
+  {
+    "set": 26,
+    "card": 7,
+    "han": "回收",
+    "oldVi": "tái chế",
+    "newVi": "tái chế, thu hồi; thu hồi, tái chế"
+  },
+  {
+    "set": 26,
+    "card": 10,
+    "han": "植物",
+    "oldVi": "thực vật, cây cối; thực vật",
+    "newVi": "thực vật, cây cối"
+  },
+  {
+    "set": 26,
+    "card": 12,
+    "han": "花",
+    "oldVi": "hoa",
+    "newVi": "hoa; tiêu (tiền, thời gian); sặc sỡ; nhiều màu"
+  },
+  {
+    "set": 26,
+    "card": 14,
+    "han": "河",
+    "oldVi": "sông",
+    "newVi": "sông; con sông"
+  },
+  {
+    "set": 26,
+    "card": 15,
+    "han": "湖",
+    "oldVi": "hồ",
+    "newVi": "hồ; cái hồ"
+  },
+  {
+    "set": 27,
+    "card": 15,
+    "han": "小时",
+    "oldVi": "giờ (đơn vị)",
+    "newVi": "giờ (tiếng đồng hồ); giờ (đơn vị)"
+  },
+  {
+    "set": 28,
+    "card": 2,
+    "han": "绿色",
+    "oldVi": "màu xanh lá",
+    "newVi": "màu xanh lá; xanh (môi trường); xanh (thân thiện môi trường)"
+  },
+  {
+    "set": 28,
+    "card": 7,
+    "han": "小",
+    "oldVi": "nhỏ",
+    "newVi": "nhỏ; (tiền tố) gọi thân mật người trẻ hơn"
+  },
+  {
+    "set": 28,
+    "card": 9,
+    "han": "矮",
+    "oldVi": "thấp",
+    "newVi": "thấp; thấp (người, cây, nhà)"
+  },
+  {
+    "set": 28,
+    "card": 12,
+    "han": "圆",
+    "oldVi": "tròn",
+    "newVi": "tròn; hình tròn"
+  },
+  {
+    "set": 28,
+    "card": 13,
+    "han": "方",
+    "oldVi": "vuông",
+    "newVi": "vuông; phương (hướng); cách thức"
+  },
+  {
+    "set": 29,
+    "card": 12,
+    "han": "菜",
+    "oldVi": "rau; món ăn",
+    "newVi": "món ăn; rau"
+  },
+  {
+    "set": 29,
+    "card": 16,
+    "han": "饱",
+    "oldVi": "no",
+    "newVi": "no; no (ăn no)"
+  },
+  {
+    "set": 30,
+    "card": 18,
+    "han": "姓",
+    "oldVi": "họ",
+    "newVi": "họ; họ (tên họ)"
+  },
+  {
+    "set": 30,
+    "card": 19,
+    "han": "叫",
+    "oldVi": "gọi là, tên là",
+    "newVi": "gọi là, tên là; bị (đánh dấu câu bị động)"
+  },
+  {
+    "set": 31,
+    "card": 0,
+    "han": "市场",
+    "oldVi": "chợ",
+    "newVi": "chợ; thị trường"
+  },
+  {
+    "set": 31,
+    "card": 16,
+    "han": "新鲜",
+    "oldVi": "tươi",
+    "newVi": "tươi; tươi (mới); mới mẻ"
+  },
+  {
+    "set": 33,
+    "card": 7,
+    "han": "车站",
+    "oldVi": "bến xe, trạm xe",
+    "newVi": "bến xe, trạm xe; bến xe, nhà ga"
+  },
+  {
+    "set": 33,
+    "card": 14,
+    "han": "堵车",
+    "oldVi": "tắc đường",
+    "newVi": "tắc đường; kẹt xe"
+  },
+  {
+    "set": 34,
+    "card": 2,
+    "han": "护士",
+    "oldVi": "y tá",
+    "newVi": "điều dưỡng, y tá"
+  },
+  {
+    "set": 34,
+    "card": 12,
+    "han": "检查",
+    "oldVi": "kiểm tra",
+    "newVi": "kiểm tra; kiểm tra (sức khỏe)"
+  },
+  {
+    "set": 34,
+    "card": 13,
+    "han": "健康",
+    "oldVi": "khỏe mạnh; sức khỏe; sức khỏe, khỏe mạnh",
+    "newVi": "sức khỏe, khỏe mạnh"
+  },
+  {
+    "set": 35,
+    "card": 4,
+    "han": "报告",
+    "oldVi": "báo cáo",
+    "newVi": "báo cáo, kết quả"
+  },
+  {
+    "set": 35,
+    "card": 8,
+    "han": "工资",
+    "oldVi": "lương",
+    "newVi": "lương; tiền lương"
+  },
+  {
+    "set": 35,
+    "card": 13,
+    "han": "简历",
+    "oldVi": "sơ yếu lý lịch",
+    "newVi": "sơ yếu lý lịch, CV"
+  },
+  {
+    "set": 35,
+    "card": 19,
+    "han": "努力",
+    "oldVi": "nỗ lực",
+    "newVi": "nỗ lực; chăm chỉ"
+  },
+  {
+    "set": 36,
+    "card": 3,
+    "han": "回收",
+    "oldVi": "tái chế, thu hồi",
+    "newVi": "tái chế, thu hồi; thu hồi, tái chế"
+  },
+  {
+    "set": 37,
+    "card": 6,
+    "han": "会",
+    "oldVi": "biết (kỹ năng)",
+    "newVi": "biết (kỹ năng); cuộc họp; hội nghị"
+  },
+  {
+    "set": 37,
+    "card": 11,
+    "han": "多",
+    "oldVi": "nhiều, bao nhiêu",
+    "newVi": "nhiều, bao nhiêu; hơn; nhiều hơn (trước động từ, tính từ)"
+  },
+  {
+    "set": 37,
+    "card": 12,
+    "han": "要",
+    "oldVi": "muốn, cần",
+    "newVi": "muốn, cần; hoặc (dùng trong 要么……要么……)"
+  },
+  {
+    "set": 38,
+    "card": 2,
+    "han": "两",
+    "oldVi": "hai",
+    "newVi": "hai; (trước lượng từ) hai"
+  },
+  {
+    "set": 38,
+    "card": 14,
+    "han": "看电视",
+    "oldVi": "xem ti vi",
+    "newVi": "xem ti vi; xem TV"
+  },
+  {
+    "set": 39,
+    "card": 1,
+    "han": "市场",
+    "oldVi": "chợ",
+    "newVi": "chợ; thị trường"
+  },
+  {
+    "set": 39,
+    "card": 6,
+    "han": "瓶",
+    "oldVi": "chai",
+    "newVi": "chai; cái chai; lọ"
+  },
+  {
+    "set": 39,
+    "card": 9,
+    "han": "往",
+    "oldVi": "hướng về",
+    "newVi": "hướng về; đi về phía"
+  },
+  {
+    "set": 39,
+    "card": 12,
+    "han": "客气",
+    "oldVi": "khách sáo",
+    "newVi": "khách sáo; lịch sự"
+  },
+  {
+    "set": 40,
+    "card": 11,
+    "han": "发现",
+    "oldVi": "phát hiện",
+    "newVi": "phát hiện; nhận ra"
+  },
+  {
+    "set": 40,
+    "card": 12,
+    "han": "提高",
+    "oldVi": "nâng cao",
+    "newVi": "nâng cao; cải thiện"
+  },
+  {
+    "set": 40,
+    "card": 13,
+    "han": "降低",
+    "oldVi": "hạ thấp, giảm",
+    "newVi": "hạ thấp, giảm; giảm xuống"
+  },
+  {
+    "set": 41,
+    "card": 12,
+    "han": "方法",
+    "oldVi": "phương pháp",
+    "newVi": "phương pháp; cách làm"
+  },
+  {
+    "set": 42,
+    "card": 2,
+    "han": "方便",
+    "oldVi": "thuận tiện",
+    "newVi": "thuận tiện; tiện lợi"
+  },
+  {
+    "set": 42,
+    "card": 5,
+    "han": "负责",
+    "oldVi": "chịu trách nhiệm",
+    "newVi": "phụ trách; chịu trách nhiệm"
+  },
+  {
+    "set": 42,
+    "card": 8,
+    "han": "表现",
+    "oldVi": "biểu hiện",
+    "newVi": "biểu hiện; thể hiện"
+  },
+  {
+    "set": 42,
+    "card": 15,
+    "han": "胜利",
+    "oldVi": "thắng lợi",
+    "newVi": "thắng lợi; chiến thắng"
+  },
+  {
+    "set": 43,
+    "card": 5,
+    "han": "理解",
+    "oldVi": "hiểu, thông cảm",
+    "newVi": "hiểu, thông cảm; thấu hiểu"
+  },
+  {
+    "set": 43,
+    "card": 8,
+    "han": "反映",
+    "oldVi": "phản ánh",
+    "newVi": "phản ánh; phản hồi"
+  },
+  {
+    "set": 43,
+    "card": 9,
+    "han": "适应",
+    "oldVi": "thích nghi",
+    "newVi": "thích nghi; thích ứng"
+  },
+  {
+    "set": 43,
+    "card": 12,
+    "han": "商量",
+    "oldVi": "thương lượng, bàn bạc; bàn bạc",
+    "newVi": "thương lượng, bàn bạc"
+  },
+  {
+    "set": 43,
+    "card": 16,
+    "han": "答应",
+    "oldVi": "đồng ý, hứa",
+    "newVi": "đồng ý, hứa; nhận lời"
+  },
+  {
+    "set": 43,
+    "card": 18,
+    "han": "担心",
+    "oldVi": "lo lắng",
+    "newVi": "lo lắng; lo âu"
+  },
+  {
+    "set": 45,
+    "card": 1,
+    "han": "判断",
+    "oldVi": "phán đoán",
+    "newVi": "phán đoán; nhận định"
+  },
+  {
+    "set": 45,
+    "card": 5,
+    "han": "说明",
+    "oldVi": "nói rõ, thuyết minh",
+    "newVi": "nói rõ, thuyết minh; giải thích"
+  },
+  {
+    "set": 45,
+    "card": 8,
+    "han": "认为",
+    "oldVi": "cho rằng",
+    "newVi": "cho rằng; nghĩ rằng"
+  },
+  {
+    "set": 45,
+    "card": 14,
+    "han": "尤其",
+    "oldVi": "đặc biệt là",
+    "newVi": "đặc biệt là; nhất là"
+  },
+  {
+    "set": 45,
+    "card": 16,
+    "han": "尽管",
+    "oldVi": "mặc dù",
+    "newVi": "mặc dù; dù"
+  },
+  {
+    "set": 47,
+    "card": 4,
+    "han": "数据",
+    "oldVi": "số liệu",
+    "newVi": "số liệu; dữ liệu"
+  },
+  {
+    "set": 47,
+    "card": 10,
+    "han": "创新",
+    "oldVi": "đổi mới, sáng tạo",
+    "newVi": "đổi mới, sáng tạo; đổi mới sáng tạo"
+  },
+  {
+    "set": 47,
+    "card": 14,
+    "han": "规律",
+    "oldVi": "quy luật",
+    "newVi": "quy luật; đều đặn, có quy luật"
+  },
+  {
+    "set": 47,
+    "card": 16,
+    "han": "理论",
+    "oldVi": "lý luận",
+    "newVi": "lý luận; lý thuyết"
+  },
+  {
+    "set": 47,
+    "card": 17,
+    "han": "网络",
+    "oldVi": "mạng",
+    "newVi": "mạng; mạng lưới, internet"
+  },
+  {
+    "set": 48,
+    "card": 1,
+    "han": "习俗",
+    "oldVi": "phong tục",
+    "newVi": "phong tục, tập quán"
+  },
+  {
+    "set": 48,
+    "card": 7,
+    "han": "课堂",
+    "oldVi": "lớp học, giờ học; lớp học",
+    "newVi": "lớp học (giờ học); lớp học, giờ học"
+  },
+  {
+    "set": 48,
+    "card": 8,
+    "han": "作业",
+    "oldVi": "bài tập; bài tập về nhà",
+    "newVi": "bài tập về nhà; bài tập"
+  },
+  {
+    "set": 48,
+    "card": 10,
+    "han": "成绩",
+    "oldVi": "thành tích, điểm số; thành tích",
+    "newVi": "thành tích, điểm số; thành tích học tập"
+  },
+  {
+    "set": 48,
+    "card": 16,
+    "han": "讲座",
+    "oldVi": "buổi giảng, bài giảng",
+    "newVi": "buổi giảng, bài giảng; buổi giảng, tọa đàm; buổi giảng, bài giảng chuyên đề"
+  },
+  {
+    "set": 48,
+    "card": 18,
+    "han": "观点",
+    "oldVi": "quan điểm",
+    "newVi": "quan điểm; ý kiến"
+  },
+  {
+    "set": 49,
+    "card": 1,
+    "han": "焦虑",
+    "oldVi": "lo âu",
+    "newVi": "lo âu; lo lắng"
+  },
+  {
+    "set": 49,
+    "card": 6,
+    "han": "饮食",
+    "oldVi": "ăn uống",
+    "newVi": "ăn uống; ẩm thực"
+  },
+  {
+    "set": 49,
+    "card": 10,
+    "han": "恢复",
+    "oldVi": "hồi phục",
+    "newVi": "hồi phục; khôi phục"
+  },
+  {
+    "set": 49,
+    "card": 18,
+    "han": "长寿",
+    "oldVi": "sống lâu",
+    "newVi": "sống lâu; trường thọ"
+  },
+  {
+    "set": 50,
+    "card": 3,
+    "han": "搭档",
+    "oldVi": "cộng sự",
+    "newVi": "cộng sự; hợp tác làm việc cùng nhau"
+  },
+  {
+    "set": 50,
+    "card": 16,
+    "han": "制度",
+    "oldVi": "chế độ",
+    "newVi": "chế độ, quy chế"
+  },
+  {
+    "set": 51,
+    "card": 3,
+    "han": "分数",
+    "oldVi": "điểm số",
+    "newVi": "điểm số; điểm số (con số cụ thể)"
+  },
+  {
+    "set": 51,
+    "card": 8,
+    "han": "风俗",
+    "oldVi": "phong tục",
+    "newVi": "phong tục; tập quán"
+  },
+  {
+    "set": 51,
+    "card": 10,
+    "han": "阅读",
+    "oldVi": "đọc",
+    "newVi": "đọc; đọc hiểu; đọc (sách, báo)"
+  },
+  {
+    "set": 51,
+    "card": 11,
+    "han": "写作",
+    "oldVi": "viết",
+    "newVi": "viết; viết lách"
+  },
+  {
+    "set": 52,
+    "card": 8,
+    "han": "出口",
+    "oldVi": "xuất khẩu",
+    "newVi": "xuất khẩu; lối ra; cửa ra"
+  },
+  {
+    "set": 52,
+    "card": 10,
+    "han": "贸易",
+    "oldVi": "thương mại",
+    "newVi": "thương mại; mậu dịch"
+  },
+  {
+    "set": 52,
+    "card": 15,
+    "han": "附近",
+    "oldVi": "gần đó",
+    "newVi": "gần đó; gần đây; vùng lân cận"
+  },
+  {
+    "set": 52,
+    "card": 18,
+    "han": "维护",
+    "oldVi": "duy trì, bảo vệ",
+    "newVi": "duy trì, bảo vệ; bảo trì"
+  },
+  {
+    "set": 53,
+    "card": 0,
+    "han": "气温",
+    "oldVi": "nhiệt độ",
+    "newVi": "nhiệt độ (không khí); nhiệt độ"
+  },
+  {
+    "set": 53,
+    "card": 2,
+    "han": "洪水",
+    "oldVi": "lũ lụt",
+    "newVi": "lũ lụt; lũ"
+  },
+  {
+    "set": 53,
+    "card": 16,
+    "han": "运动",
+    "oldVi": "vận động, thể thao",
+    "newVi": "vận động, thể thao; thể thao, vận động"
+  },
+  {
+    "set": 54,
+    "card": 11,
+    "han": "统一",
+    "oldVi": "thống nhất",
+    "newVi": "thống nhất; đồng nhất"
+  },
+  {
+    "set": 54,
+    "card": 14,
+    "han": "趋势",
+    "oldVi": "xu hướng",
+    "newVi": "xu hướng; chiều hướng"
+  },
+  {
+    "set": 55,
+    "card": 7,
+    "han": "效率",
+    "oldVi": "hiệu suất",
+    "newVi": "hiệu suất; hiệu quả (làm việc)"
+  },
+  {
+    "set": 55,
+    "card": 9,
+    "han": "服务",
+    "oldVi": "dịch vụ",
+    "newVi": "dịch vụ; phục vụ"
+  },
+  {
+    "set": 55,
+    "card": 11,
+    "han": "市场",
+    "oldVi": "thị trường",
+    "newVi": "chợ; thị trường"
+  },
+  {
+    "set": 55,
+    "card": 12,
+    "han": "销售",
+    "oldVi": "bán hàng",
+    "newVi": "bán hàng, tiêu thụ"
+  },
+  {
+    "set": 55,
+    "card": 16,
+    "han": "行业",
+    "oldVi": "ngành nghề",
+    "newVi": "ngành nghề; lĩnh vực"
+  },
+  {
+    "set": 56,
+    "card": 2,
+    "han": "感觉",
+    "oldVi": "cảm giác",
+    "newVi": "cảm giác; cảm thấy"
+  },
+  {
+    "set": 56,
+    "card": 4,
+    "han": "信心",
+    "oldVi": "tự tin",
+    "newVi": "tự tin; sự tự tin; lòng tin"
+  },
+  {
+    "set": 56,
+    "card": 5,
+    "han": "勇气",
+    "oldVi": "dũng khí",
+    "newVi": "dũng khí; lòng dũng cảm"
+  },
+  {
+    "set": 56,
+    "card": 7,
+    "han": "焦虑",
+    "oldVi": "lo lắng; lo âu",
+    "newVi": "lo âu; lo lắng"
+  },
+  {
+    "set": 56,
+    "card": 8,
+    "han": "兴奋",
+    "oldVi": "hưng phấn",
+    "newVi": "hưng phấn, phấn khích"
+  },
+  {
+    "set": 56,
+    "card": 11,
+    "han": "骄傲",
+    "oldVi": "tự hào",
+    "newVi": "tự hào; kiêu ngạo"
+  },
+  {
+    "set": 56,
+    "card": 17,
+    "han": "理解",
+    "oldVi": "thấu hiểu",
+    "newVi": "hiểu, thông cảm; thấu hiểu"
+  },
+  {
+    "set": 57,
+    "card": 2,
+    "han": "习俗",
+    "oldVi": "phong tục",
+    "newVi": "phong tục, tập quán"
+  },
+  {
+    "set": 57,
+    "card": 6,
+    "han": "舞蹈",
+    "oldVi": "múa; khiêu vũ",
+    "newVi": "điệu múa; khiêu vũ, múa"
+  },
+  {
+    "set": 57,
+    "card": 7,
+    "han": "绘画",
+    "oldVi": "hội họa",
+    "newVi": "hội họa; vẽ tranh"
+  },
+  {
+    "set": 57,
+    "card": 13,
+    "han": "戏剧",
+    "oldVi": "kịch",
+    "newVi": "kịch; sân khấu kịch"
+  },
+  {
+    "set": 57,
+    "card": 14,
+    "han": "电影",
+    "oldVi": "phim",
+    "newVi": "phim; điện ảnh; phim điện ảnh"
+  },
+  {
+    "set": 57,
+    "card": 19,
+    "han": "文物",
+    "oldVi": "di vật văn hóa; văn vật",
+    "newVi": "di vật văn hóa; văn vật; cổ vật"
+  },
+  {
+    "set": 58,
+    "card": 2,
+    "han": "技术",
+    "oldVi": "kỹ thuật",
+    "newVi": "kỹ thuật, công nghệ"
+  },
+  {
+    "set": 58,
+    "card": 4,
+    "han": "发现",
+    "oldVi": "phát hiện",
+    "newVi": "phát hiện; nhận ra"
+  },
+  {
+    "set": 59,
+    "card": 1,
+    "han": "理论",
+    "oldVi": "lý thuyết",
+    "newVi": "lý luận; lý thuyết"
+  },
+  {
+    "set": 59,
+    "card": 3,
+    "han": "观点",
+    "oldVi": "quan điểm",
+    "newVi": "quan điểm; ý kiến"
+  },
+  {
+    "set": 59,
+    "card": 10,
+    "han": "比较",
+    "oldVi": "so sánh",
+    "newVi": "so sánh; khá, tương đối"
+  },
+  {
+    "set": 59,
+    "card": 15,
+    "han": "创新",
+    "oldVi": "sáng tạo; đổi mới; đổi mới sáng tạo; sáng tạo, đổi mới",
+    "newVi": "đổi mới, sáng tạo; đổi mới sáng tạo"
+  },
+  {
+    "set": 59,
+    "card": 18,
+    "han": "博士",
+    "oldVi": "tiến sĩ",
+    "newVi": "tiến sĩ; tiến sĩ (học vị cao nhất)"
+  },
+  {
+    "set": 61,
+    "card": 6,
+    "han": "信仰",
+    "oldVi": "tín ngưỡng",
+    "newVi": "tín ngưỡng; tin tưởng"
+  },
+  {
+    "set": 62,
+    "card": 19,
+    "han": "移民",
+    "oldVi": "di dân",
+    "newVi": "nhập cư; di cư; di dân"
+  },
+  {
+    "set": 63,
+    "card": 5,
+    "han": "成语",
+    "oldVi": "thành ngữ",
+    "newVi": "thành ngữ; thành ngữ (cụm bốn chữ cố định)"
+  },
+  {
+    "set": 63,
+    "card": 14,
+    "han": "描写",
+    "oldVi": "miêu tả",
+    "newVi": "miêu tả; mô tả"
+  },
+  {
+    "set": 63,
+    "card": 16,
+    "han": "读者",
+    "oldVi": "độc giả",
+    "newVi": "độc giả; bạn đọc"
+  },
+  {
+    "set": 64,
+    "card": 6,
+    "han": "做饭",
+    "oldVi": "nấu cơm",
+    "newVi": "nấu cơm; nấu ăn"
+  },
+  {
+    "set": 64,
+    "card": 8,
+    "han": "打扫",
+    "oldVi": "quét dọn",
+    "newVi": "quét dọn; dọn dẹp"
+  },
+  {
+    "set": 64,
+    "card": 13,
+    "han": "看电视",
+    "oldVi": "xem TV",
+    "newVi": "xem ti vi; xem TV"
+  },
+  {
+    "set": 65,
+    "card": 4,
+    "han": "老师",
+    "oldVi": "thầy cô",
+    "newVi": "thầy cô giáo; thầy cô; giáo viên"
+  },
+  {
+    "set": 65,
+    "card": 17,
+    "han": "讲座",
+    "oldVi": "buổi giảng",
+    "newVi": "buổi giảng, bài giảng; buổi giảng, tọa đàm; buổi giảng, bài giảng chuyên đề"
+  },
+  {
+    "set": 66,
+    "card": 4,
+    "han": "出租车",
+    "oldVi": "taxi",
+    "newVi": "taxi; xe taxi"
+  },
+  {
+    "set": 67,
+    "card": 1,
+    "han": "简历",
+    "oldVi": "sơ yếu lý lịch",
+    "newVi": "sơ yếu lý lịch, CV"
+  },
+  {
+    "set": 67,
+    "card": 3,
+    "han": "辞职",
+    "oldVi": "từ chức; nghỉ việc",
+    "newVi": "từ chức, nghỉ việc"
+  },
+  {
+    "set": 67,
+    "card": 9,
+    "han": "报告",
+    "oldVi": "báo cáo",
+    "newVi": "báo cáo, kết quả"
+  },
+  {
+    "set": 67,
+    "card": 12,
+    "han": "截止",
+    "oldVi": "hạn chót",
+    "newVi": "hạn chót; hết hạn; đến hạn chót"
+  },
+  {
+    "set": 67,
+    "card": 14,
+    "han": "沟通",
+    "oldVi": "giao tiếp",
+    "newVi": "giao tiếp, trao đổi"
+  },
+  {
+    "set": 67,
+    "card": 17,
+    "han": "表现",
+    "oldVi": "thể hiện",
+    "newVi": "biểu hiện; thể hiện"
+  },
+  {
+    "set": 68,
+    "card": 0,
+    "han": "健康",
+    "oldVi": "sức khỏe; khỏe mạnh",
+    "newVi": "sức khỏe, khỏe mạnh"
+  },
+  {
+    "set": 68,
+    "card": 1,
+    "han": "运动",
+    "oldVi": "vận động",
+    "newVi": "vận động, thể thao; thể thao, vận động"
+  },
+  {
+    "set": 68,
+    "card": 5,
+    "han": "锻炼",
+    "oldVi": "rèn luyện",
+    "newVi": "rèn luyện; tập thể dục"
+  },
+  {
+    "set": 68,
+    "card": 12,
+    "han": "感冒",
+    "oldVi": "cảm lạnh",
+    "newVi": "cảm; cảm lạnh"
+  },
+  {
+    "set": 68,
+    "card": 15,
+    "han": "药",
+    "oldVi": "thuốc",
+    "newVi": "thuốc; thuốc (chữa bệnh)"
+  },
+  {
+    "set": 69,
+    "card": 6,
+    "han": "庆祝",
+    "oldVi": "chúc mừng",
+    "newVi": "chúc mừng; kỷ niệm, ăn mừng"
+  },
+  {
+    "set": 69,
+    "card": 8,
+    "han": "感谢",
+    "oldVi": "cảm ơn",
+    "newVi": "cảm ơn (trang trọng); cảm ơn"
+  },
+  {
+    "set": 69,
+    "card": 9,
+    "han": "道歉",
+    "oldVi": "xin lỗi",
+    "newVi": "xin lỗi (trang trọng); xin lỗi"
+  },
+  {
+    "set": 69,
+    "card": 13,
+    "han": "鼓励",
+    "oldVi": "khích lệ",
+    "newVi": "khuyến khích; khích lệ"
+  },
+  {
+    "set": 69,
+    "card": 18,
+    "han": "礼貌",
+    "oldVi": "lịch sự",
+    "newVi": "lễ phép; lịch sự"
+  },
+  {
+    "set": 70,
+    "card": 0,
+    "han": "操场",
+    "oldVi": "sân vận động",
+    "newVi": "sân vận động; sân tập; sân trường"
+  },
+  {
+    "set": 70,
+    "card": 2,
+    "han": "食堂",
+    "oldVi": "nhà ăn",
+    "newVi": "nhà ăn; nhà ăn (tập thể)"
+  },
+  {
+    "set": 70,
+    "card": 12,
+    "han": "粉笔",
+    "oldVi": "phấn viết bảng",
+    "newVi": "phấn viết bảng; phấn"
+  },
+  {
+    "set": 70,
+    "card": 17,
+    "han": "考试",
+    "oldVi": "kỳ thi",
+    "newVi": "kỳ thi; thi cử"
+  },
+  {
+    "set": 70,
+    "card": 18,
+    "han": "成绩",
+    "oldVi": "thành tích, điểm số",
+    "newVi": "thành tích, điểm số; thành tích học tập"
+  },
+  {
+    "set": 70,
+    "card": 19,
+    "han": "作业",
+    "oldVi": "bài tập về nhà",
+    "newVi": "bài tập về nhà; bài tập"
+  },
+  {
+    "set": 71,
+    "card": 16,
+    "han": "沙发",
+    "oldVi": "ghế sofa",
+    "newVi": "ghế sô-pha; ghế sofa"
+  },
+  {
+    "set": 71,
+    "card": 18,
+    "han": "灯",
+    "oldVi": "đèn",
+    "newVi": "cái đèn; đèn"
+  },
+  {
+    "set": 72,
+    "card": 13,
+    "han": "开学",
+    "oldVi": "khai giảng",
+    "newVi": "khai giảng; bắt đầu năm học"
+  },
+  {
+    "set": 72,
+    "card": 15,
+    "han": "寒假",
+    "oldVi": "nghỉ đông",
+    "newVi": "nghỉ đông; kỳ nghỉ đông"
+  },
+  {
+    "set": 72,
+    "card": 16,
+    "han": "暑假",
+    "oldVi": "nghỉ hè",
+    "newVi": "nghỉ hè; kỳ nghỉ hè"
+  },
+  {
+    "set": 75,
+    "card": 8,
+    "han": "工资",
+    "oldVi": "lương",
+    "newVi": "lương; tiền lương"
+  },
+  {
+    "set": 76,
+    "card": 13,
+    "han": "看病",
+    "oldVi": "khám bệnh",
+    "newVi": "đi khám bệnh; khám bệnh"
+  },
+  {
+    "set": 77,
+    "card": 0,
+    "han": "堵车",
+    "oldVi": "tắc đường",
+    "newVi": "tắc đường; kẹt xe"
+  },
+  {
+    "set": 77,
+    "card": 1,
+    "han": "高峰",
+    "oldVi": "giờ cao điểm",
+    "newVi": "giờ cao điểm; cao điểm; đỉnh cao"
+  },
+  {
+    "set": 77,
+    "card": 9,
+    "han": "斑马线",
+    "oldVi": "vạch qua đường",
+    "newVi": "vạch qua đường; vạch sang đường (vạch ngựa vằn)"
+  },
+  {
+    "set": 77,
+    "card": 10,
+    "han": "超速",
+    "oldVi": "chạy quá tốc độ",
+    "newVi": "chạy quá tốc độ; vượt tốc độ"
+  },
+  {
+    "set": 77,
+    "card": 14,
+    "han": "导航",
+    "oldVi": "chỉ đường",
+    "newVi": "chỉ đường; dẫn đường"
+  },
+  {
+    "set": 77,
+    "card": 19,
+    "han": "出发",
+    "oldVi": "xuất phát",
+    "newVi": "xuất phát, khởi hành; lên đường"
+  },
+  {
+    "set": 78,
+    "card": 8,
+    "han": "网购",
+    "oldVi": "mua sắm trực tuyến; mua hàng trực tuyến",
+    "newVi": "mua sắm trực tuyến; mua hàng trực tuyến; mua hàng online"
+  },
+  {
+    "set": 78,
+    "card": 12,
+    "han": "签收",
+    "oldVi": "ký nhận",
+    "newVi": "ký nhận; ký nhận (hàng)"
+  },
+  {
+    "set": 79,
+    "card": 1,
+    "han": "逻辑",
+    "oldVi": "logic",
+    "newVi": "logic; lô-gíc"
+  },
+  {
+    "set": 79,
+    "card": 3,
+    "han": "假设",
+    "oldVi": "giả thiết; giả thuyết",
+    "newVi": "giả thuyết; giả thiết"
+  },
+  {
+    "set": 79,
+    "card": 6,
+    "han": "观点",
+    "oldVi": "quan điểm",
+    "newVi": "quan điểm; ý kiến"
+  },
+  {
+    "set": 79,
+    "card": 16,
+    "han": "忽略",
+    "oldVi": "bỏ qua, xem nhẹ",
+    "newVi": "bỏ qua, xem nhẹ; lờ đi"
+  },
+  {
+    "set": 79,
+    "card": 18,
+    "han": "反思",
+    "oldVi": "suy ngẫm lại",
+    "newVi": "suy ngẫm lại; suy ngẫm"
+  },
+  {
+    "set": 80,
+    "card": 1,
+    "han": "老龄化",
+    "oldVi": "già hóa dân số",
+    "newVi": "già hóa dân số; già hóa"
+  },
+  {
+    "set": 80,
+    "card": 5,
+    "han": "失业",
+    "oldVi": "thất nghiệp",
+    "newVi": "thất nghiệp; mất việc"
+  },
+  {
+    "set": 80,
+    "card": 9,
+    "han": "医疗",
+    "oldVi": "y tế",
+    "newVi": "y tế; chữa bệnh"
+  },
+  {
+    "set": 80,
+    "card": 12,
+    "han": "机遇",
+    "oldVi": "cơ hội",
+    "newVi": "cơ hội; cơ hội (tốt, hiếm có)"
+  },
+  {
+    "set": 80,
+    "card": 15,
+    "han": "创新",
+    "oldVi": "đổi mới; đổi mới, sáng tạo",
+    "newVi": "đổi mới, sáng tạo; đổi mới sáng tạo"
+  },
+  {
+    "set": 81,
+    "card": 3,
+    "han": "贷款",
+    "oldVi": "vay vốn; vay tiền",
+    "newVi": "khoản vay; vay tiền; vay vốn"
+  },
+  {
+    "set": 81,
+    "card": 5,
+    "han": "汇率",
+    "oldVi": "tỉ giá",
+    "newVi": "tỉ giá; tỉ giá (hối đoái); tỉ giá hối đoái"
+  },
+  {
+    "set": 81,
+    "card": 7,
+    "han": "基金",
+    "oldVi": "quỹ",
+    "newVi": "quỹ; quỹ đầu tư"
+  },
+  {
+    "set": 81,
+    "card": 8,
+    "han": "理财",
+    "oldVi": "quản lý tài chính",
+    "newVi": "quản lý tài chính; quản lý tài chính cá nhân"
+  },
+  {
+    "set": 81,
+    "card": 9,
+    "han": "预算",
+    "oldVi": "ngân sách; ngân sách dự trù",
+    "newVi": "ngân sách dự kiến; ngân sách; ngân sách dự trù"
+  },
+  {
+    "set": 81,
+    "card": 17,
+    "han": "供应",
+    "oldVi": "cung ứng; cung cấp",
+    "newVi": "cung cấp; cung ứng"
+  },
+  {
+    "set": 81,
+    "card": 18,
+    "han": "出口",
+    "oldVi": "xuất khẩu",
+    "newVi": "xuất khẩu; lối ra; cửa ra"
+  },
+  {
+    "set": 82,
+    "card": 3,
+    "han": "庆祝",
+    "oldVi": "kỷ niệm, ăn mừng; chúc mừng",
+    "newVi": "chúc mừng; kỷ niệm, ăn mừng"
+  },
+  {
+    "set": 82,
+    "card": 4,
+    "han": "遗产",
+    "oldVi": "di sản",
+    "newVi": "di sản; di sản (văn hóa, tài sản)"
+  },
+  {
+    "set": 82,
+    "card": 19,
+    "han": "交流",
+    "oldVi": "giao lưu",
+    "newVi": "giao lưu; trao đổi"
+  },
+  {
+    "set": 84,
+    "card": 2,
+    "han": "回收",
+    "oldVi": "thu hồi, tái chế; tái chế, thu hồi",
+    "newVi": "tái chế, thu hồi; thu hồi, tái chế"
+  },
+  {
+    "set": 84,
+    "card": 14,
+    "han": "绿色",
+    "oldVi": "xanh (môi trường)",
+    "newVi": "màu xanh lá; xanh (môi trường); xanh (thân thiện môi trường)"
+  },
+  {
+    "set": 85,
+    "card": 11,
+    "han": "公正",
+    "oldVi": "công bằng; công bằng, chính trực",
+    "newVi": "công bằng, chính trực"
+  },
+  {
+    "set": 85,
+    "card": 14,
+    "han": "修养",
+    "oldVi": "tu dưỡng",
+    "newVi": "tu dưỡng; phẩm chất (được rèn luyện)"
+  },
+  {
+    "set": 86,
+    "card": 17,
+    "han": "辩护",
+    "oldVi": "biện hộ",
+    "newVi": "biện hộ; bào chữa"
+  },
+  {
+    "set": 87,
+    "card": 6,
+    "han": "遗址",
+    "oldVi": "di tích",
+    "newVi": "di tích; di chỉ"
+  },
+  {
+    "set": 87,
+    "card": 14,
+    "han": "繁荣",
+    "oldVi": "phồn vinh",
+    "newVi": "phồn vinh; thịnh vượng"
+  },
+  {
+    "set": 87,
+    "card": 16,
+    "han": "统一",
+    "oldVi": "thống nhất",
+    "newVi": "thống nhất; đồng nhất"
+  },
+  {
+    "set": 88,
+    "card": 2,
+    "han": "推论",
+    "oldVi": "suy luận; suy luận ra",
+    "newVi": "suy luận (kết quả suy ra); suy luận; suy luận ra"
+  },
+  {
+    "set": 89,
+    "card": 3,
+    "han": "情节",
+    "oldVi": "cốt truyện",
+    "newVi": "cốt truyện; tình tiết"
+  },
+  {
+    "set": 90,
+    "card": 2,
+    "han": "焦虑",
+    "oldVi": "lo âu",
+    "newVi": "lo âu; lo lắng"
+  },
+  {
+    "set": 90,
+    "card": 12,
+    "han": "激动",
+    "oldVi": "kích động",
+    "newVi": "kích động; xúc động"
+  },
+  {
+    "set": 90,
+    "card": 18,
+    "han": "宣泄",
+    "oldVi": "giải tỏa",
+    "newVi": "giải tỏa; xả ra"
+  },
+  {
+    "set": 91,
+    "card": 8,
+    "han": "利息",
+    "oldVi": "tiền lãi",
+    "newVi": "lãi suất; tiền lãi"
+  },
+  {
+    "set": 91,
+    "card": 11,
+    "han": "账单",
+    "oldVi": "hóa đơn",
+    "newVi": "hóa đơn thanh toán; hóa đơn"
+  },
+  {
+    "set": 91,
+    "card": 13,
+    "han": "折扣",
+    "oldVi": "chiết khấu; chiết khấu, giảm giá",
+    "newVi": "chiết khấu, giảm giá"
+  },
+  {
+    "set": 92,
+    "card": 6,
+    "han": "证明",
+    "oldVi": "chứng minh",
+    "newVi": "chứng minh; giấy chứng nhận"
+  },
+  {
+    "set": 92,
+    "card": 9,
+    "han": "方法",
+    "oldVi": "phương pháp",
+    "newVi": "phương pháp; cách làm"
+  },
+  {
+    "set": 92,
+    "card": 10,
+    "han": "理论",
+    "oldVi": "lý thuyết",
+    "newVi": "lý luận; lý thuyết"
+  },
+  {
+    "set": 92,
+    "card": 12,
+    "han": "课程",
+    "oldVi": "khóa học, môn học; khóa học",
+    "newVi": "khóa học, môn học"
+  },
+  {
+    "set": 92,
+    "card": 14,
+    "han": "讲座",
+    "oldVi": "buổi giảng; buổi giảng, tọa đàm",
+    "newVi": "buổi giảng, bài giảng; buổi giảng, tọa đàm; buổi giảng, bài giảng chuyên đề"
+  },
+  {
+    "set": 92,
+    "card": 19,
+    "han": "课堂",
+    "oldVi": "lớp học",
+    "newVi": "lớp học (giờ học); lớp học, giờ học"
+  },
+  {
+    "set": 93,
+    "card": 11,
+    "han": "洪水",
+    "oldVi": "lũ lụt",
+    "newVi": "lũ lụt; lũ"
+  },
+  {
+    "set": 94,
+    "card": 3,
+    "han": "权利",
+    "oldVi": "quyền lợi",
+    "newVi": "quyền lợi; quyền"
+  },
+  {
+    "set": 95,
+    "card": 11,
+    "han": "病毒",
+    "oldVi": "virus",
+    "newVi": "virus; vi-rút máy tính"
+  },
+  {
+    "set": 95,
+    "card": 16,
+    "han": "充电",
+    "oldVi": "sạc điện",
+    "newVi": "sạc điện; nạp điện"
+  },
+  {
+    "set": 96,
+    "card": 0,
+    "han": "健康",
+    "oldVi": "sức khỏe; khỏe mạnh",
+    "newVi": "sức khỏe, khỏe mạnh"
+  },
+  {
+    "set": 96,
+    "card": 1,
+    "han": "身体",
+    "oldVi": "cơ thể",
+    "newVi": "cơ thể; sức khỏe"
+  },
+  {
+    "set": 96,
+    "card": 4,
+    "han": "药物",
+    "oldVi": "thuốc",
+    "newVi": "thuốc; dược phẩm"
+  },
+  {
+    "set": 96,
+    "card": 8,
+    "han": "检查",
+    "oldVi": "kiểm tra",
+    "newVi": "kiểm tra; kiểm tra (sức khỏe)"
+  },
+  {
+    "set": 96,
+    "card": 10,
+    "han": "护士",
+    "oldVi": "y tá",
+    "newVi": "điều dưỡng, y tá"
+  },
+  {
+    "set": 96,
+    "card": 15,
+    "han": "运动",
+    "oldVi": "vận động; thể thao, vận động; vận động, thể thao",
+    "newVi": "vận động, thể thao; thể thao, vận động"
+  },
+  {
+    "set": 96,
+    "card": 18,
+    "han": "康复",
+    "oldVi": "phục hồi; hồi phục",
+    "newVi": "hồi phục; phục hồi; phục hồi sức khỏe"
+  },
+  {
+    "set": 97,
+    "card": 3,
+    "han": "道理",
+    "oldVi": "đạo lý",
+    "newVi": "đạo lý; lẽ phải"
+  },
+  {
+    "set": 98,
+    "card": 13,
+    "han": "舞蹈",
+    "oldVi": "múa; khiêu vũ, múa",
+    "newVi": "điệu múa; khiêu vũ, múa"
+  },
+  {
+    "set": 98,
+    "card": 14,
+    "han": "戏剧",
+    "oldVi": "kịch",
+    "newVi": "kịch; sân khấu kịch"
+  },
+  {
+    "set": 99,
+    "card": 8,
+    "han": "冲突",
+    "oldVi": "xung đột",
+    "newVi": "xung đột; mâu thuẫn"
+  },
+  {
+    "set": 100,
+    "card": 0,
+    "han": "发现",
+    "oldVi": "phát hiện",
+    "newVi": "phát hiện; nhận ra"
+  },
+  {
+    "set": 100,
+    "card": 5,
+    "han": "测量",
+    "oldVi": "đo lường",
+    "newVi": "đo lường; đo đạc"
+  },
+  {
+    "set": 100,
+    "card": 13,
+    "han": "考察",
+    "oldVi": "khảo sát thực địa",
+    "newVi": "khảo sát thực địa; tìm hiểu thực tế"
+  },
+  {
+    "set": 100,
+    "card": 14,
+    "han": "样本",
+    "oldVi": "mẫu",
+    "newVi": "mẫu bệnh phẩm; mẫu"
+  },
+  {
+    "set": 101,
+    "card": 1,
+    "han": "感觉",
+    "oldVi": "cảm giác",
+    "newVi": "cảm giác; cảm thấy"
+  },
+  {
+    "set": 101,
+    "card": 7,
+    "han": "勇气",
+    "oldVi": "dũng khí",
+    "newVi": "dũng khí; lòng dũng cảm"
+  },
+  {
+    "set": 101,
+    "card": 14,
+    "han": "理解",
+    "oldVi": "thấu hiểu; hiểu",
+    "newVi": "hiểu, thông cảm; thấu hiểu"
+  },
+  {
+    "set": 101,
+    "card": 17,
+    "han": "鼓励",
+    "oldVi": "khuyến khích",
+    "newVi": "khuyến khích; khích lệ"
+  },
+  {
+    "set": 102,
+    "card": 2,
+    "han": "现代",
+    "oldVi": "hiện đại",
+    "newVi": "hiện đại; thời hiện đại"
+  },
+  {
+    "set": 102,
+    "card": 6,
+    "han": "遗产",
+    "oldVi": "di sản",
+    "newVi": "di sản; di sản (văn hóa, tài sản)"
+  },
+  {
+    "set": 102,
+    "card": 12,
+    "han": "独立",
+    "oldVi": "độc lập",
+    "newVi": "độc lập; tự lập"
+  },
+  {
+    "set": 102,
+    "card": 15,
+    "han": "习俗",
+    "oldVi": "phong tục",
+    "newVi": "phong tục, tập quán"
+  },
+  {
+    "set": 102,
+    "card": 17,
+    "han": "庆祝",
+    "oldVi": "kỷ niệm, ăn mừng",
+    "newVi": "chúc mừng; kỷ niệm, ăn mừng"
+  },
+  {
+    "set": 102,
+    "card": 18,
+    "han": "纪念",
+    "oldVi": "tưởng niệm; kỷ niệm",
+    "newVi": "kỷ niệm; tưởng niệm"
+  },
+  {
+    "set": 103,
+    "card": 0,
+    "han": "旅行",
+    "oldVi": "du lịch, đi chơi",
+    "newVi": "du lịch (chuyến đi); đi du lịch, chuyến đi; du lịch, đi chơi; du lịch (đi xa); đi du lịch (chuyến đi xa)"
+  },
+  {
+    "set": 103,
+    "card": 1,
+    "han": "旅游",
+    "oldVi": "du lịch",
+    "newVi": "du lịch (tham quan); du lịch; đi du lịch (tham quan, ngắm cảnh)"
+  },
+  {
+    "set": 103,
+    "card": 3,
+    "han": "导游",
+    "oldVi": "hướng dẫn viên",
+    "newVi": "hướng dẫn viên; hướng dẫn viên du lịch"
+  },
+  {
+    "set": 103,
+    "card": 10,
+    "han": "签证",
+    "oldVi": "thị thực",
+    "newVi": "thị thực; visa; thị thực (visa)"
+  },
+  {
+    "set": 103,
+    "card": 14,
+    "han": "出租车",
+    "oldVi": "xe taxi",
+    "newVi": "taxi; xe taxi"
+  },
+  {
+    "set": 103,
+    "card": 16,
+    "han": "照片",
+    "oldVi": "ảnh",
+    "newVi": "ảnh; bức ảnh; tấm ảnh"
+  },
+  {
+    "set": 103,
+    "card": 17,
+    "han": "纪念品",
+    "oldVi": "quà lưu niệm",
+    "newVi": "đồ lưu niệm; quà lưu niệm"
+  },
+  {
+    "set": 104,
+    "card": 6,
+    "han": "决赛",
+    "oldVi": "chung kết",
+    "newVi": "chung kết; trận chung kết"
+  },
+  {
+    "set": 104,
+    "card": 16,
+    "han": "网球",
+    "oldVi": "quần vợt",
+    "newVi": "quần vợt; tennis"
+  },
+  {
+    "set": 104,
+    "card": 19,
+    "han": "演唱会",
+    "oldVi": "buổi hòa nhạc ca hát",
+    "newVi": "buổi hòa nhạc ca hát; buổi hòa nhạc (ca nhạc)"
+  },
+  {
+    "set": 105,
+    "card": 13,
+    "han": "社区",
+    "oldVi": "cộng đồng dân cư",
+    "newVi": "cộng đồng dân cư; cộng đồng"
+  },
+  {
+    "set": 106,
+    "card": 19,
+    "han": "包装",
+    "oldVi": "bao bì",
+    "newVi": "đóng gói, bao bì"
+  },
+  {
+    "set": 107,
+    "card": 6,
+    "han": "存款",
+    "oldVi": "tiền gửi; tiền gửi tiết kiệm",
+    "newVi": "tiền gửi; tiền gửi tiết kiệm; tiền gửi ngân hàng"
+  },
+  {
+    "set": 107,
+    "card": 19,
+    "han": "外汇",
+    "oldVi": "ngoại hối",
+    "newVi": "ngoại hối; ngoại hối (ngoại tệ)"
+  },
+  {
+    "set": 108,
+    "card": 3,
+    "han": "住院",
+    "oldVi": "nhập viện",
+    "newVi": "nằm viện; nhập viện"
+  },
+  {
+    "set": 108,
+    "card": 4,
+    "han": "出院",
+    "oldVi": "xuất viện",
+    "newVi": "xuất viện; ra viện"
+  },
+  {
+    "set": 108,
+    "card": 8,
+    "han": "疫苗",
+    "oldVi": "vắc-xin; vắc xin",
+    "newVi": "vắc xin; vắc-xin"
+  },
+  {
+    "set": 108,
+    "card": 13,
+    "han": "门诊",
+    "oldVi": "khám ngoại trú",
+    "newVi": "khám ngoại trú; phòng khám"
+  },
+  {
+    "set": 108,
+    "card": 14,
+    "han": "体检",
+    "oldVi": "kiểm tra sức khỏe; khám sức khỏe",
+    "newVi": "khám sức khỏe tổng quát; khám sức khỏe; kiểm tra sức khỏe"
+  },
+  {
+    "set": 108,
+    "card": 19,
+    "han": "护理",
+    "oldVi": "chăm sóc",
+    "newVi": "chăm sóc (bệnh nhân); chăm sóc"
+  },
+  {
+    "set": 110,
+    "card": 1,
+    "han": "培训",
+    "oldVi": "đào tạo",
+    "newVi": "đào tạo, tập huấn"
+  },
+  {
+    "set": 110,
+    "card": 8,
+    "han": "简历",
+    "oldVi": "sơ yếu lý lịch; sơ yếu lý lịch, CV",
+    "newVi": "sơ yếu lý lịch, CV"
+  },
+  {
+    "set": 110,
+    "card": 17,
+    "han": "辞职",
+    "oldVi": "từ chức; nghỉ việc",
+    "newVi": "từ chức, nghỉ việc"
+  },
+  {
+    "set": 111,
+    "card": 2,
+    "han": "仓库",
+    "oldVi": "kho hàng",
+    "newVi": "nhà kho; kho hàng"
+  },
+  {
+    "set": 111,
+    "card": 8,
+    "han": "航线",
+    "oldVi": "tuyến bay",
+    "newVi": "tuyến bay; tuyến đường bay / đường biển"
+  },
+  {
+    "set": 111,
+    "card": 18,
+    "han": "货运",
+    "oldVi": "vận tải hàng hóa",
+    "newVi": "vận tải hàng hóa; vận chuyển hàng hóa"
+  },
+  {
+    "set": 112,
+    "card": 2,
+    "han": "采访",
+    "oldVi": "phỏng vấn",
+    "newVi": "phỏng vấn; phỏng vấn (báo chí)"
+  },
+  {
+    "set": 112,
+    "card": 6,
+    "han": "传播",
+    "oldVi": "lan truyền",
+    "newVi": "lây truyền; lan truyền"
+  },
+  {
+    "set": 112,
+    "card": 10,
+    "han": "粉丝",
+    "oldVi": "người hâm mộ",
+    "newVi": "người hâm mộ, người theo dõi"
+  },
+  {
+    "set": 113,
+    "card": 5,
+    "han": "补贴",
+    "oldVi": "trợ cấp",
+    "newVi": "trợ cấp; khoản trợ cấp"
+  },
+  {
+    "set": 114,
+    "card": 10,
+    "han": "礼仪",
+    "oldVi": "lễ nghi",
+    "newVi": "lễ nghi, lễ tiết"
+  },
+  {
+    "set": 115,
+    "card": 0,
+    "han": "当代",
+    "oldVi": "đương đại",
+    "newVi": "đương đại; thời nay"
+  },
+  {
+    "set": 115,
+    "card": 2,
+    "han": "装置",
+    "oldVi": "sắp đặt",
+    "newVi": "lắp đặt; thiết bị; sắp đặt"
+  },
+  {
+    "set": 115,
+    "card": 4,
+    "han": "摄影",
+    "oldVi": "nhiếp ảnh",
+    "newVi": "nhiếp ảnh; chụp ảnh"
+  },
+  {
+    "set": 115,
+    "card": 12,
+    "han": "收藏",
+    "oldVi": "sưu tầm",
+    "newVi": "lưu lại; sưu tầm"
+  },
+  {
+    "set": 119,
+    "card": 0,
+    "han": "餐馆",
+    "oldVi": "nhà hàng",
+    "newVi": "nhà hàng; quán ăn"
+  },
+  {
+    "set": 119,
+    "card": 12,
+    "han": "外卖",
+    "oldVi": "đồ ăn mang về",
+    "newVi": "đồ ăn mang về; đồ ăn giao tận nơi; giao đồ ăn"
+  },
+  {
+    "set": 119,
+    "card": 13,
+    "han": "打包",
+    "oldVi": "gói mang về",
+    "newVi": "gói mang về; đóng gói"
+  },
+  {
+    "set": 120,
+    "card": 1,
+    "han": "气温",
+    "oldVi": "nhiệt độ",
+    "newVi": "nhiệt độ (không khí); nhiệt độ"
+  },
+  {
+    "set": 120,
+    "card": 5,
+    "han": "台风",
+    "oldVi": "bão",
+    "newVi": "bão (nhiệt đới); bão"
+  },
+  {
+    "set": 120,
+    "card": 9,
+    "han": "洪水",
+    "oldVi": "lũ",
+    "newVi": "lũ lụt; lũ"
+  },
+  {
+    "set": 120,
+    "card": 19,
+    "han": "晴朗",
+    "oldVi": "quang đãng",
+    "newVi": "quang đãng; trong sáng (trời)"
+  },
+  {
+    "set": 121,
+    "card": 5,
+    "han": "孩子",
+    "oldVi": "con cái",
+    "newVi": "con; trẻ con; con cái"
+  },
+  {
+    "set": 121,
+    "card": 16,
+    "han": "陪伴",
+    "oldVi": "ở bên",
+    "newVi": "ở bên; gần gũi, bầu bạn"
+  },
+  {
+    "set": 122,
+    "card": 0,
+    "han": "工作",
+    "oldVi": "công việc",
+    "newVi": "công việc; làm việc"
+  },
+  {
+    "set": 122,
+    "card": 12,
+    "han": "老板",
+    "oldVi": "sếp",
+    "newVi": "sếp; ông chủ"
+  },
+  {
+    "set": 122,
+    "card": 17,
+    "han": "离职",
+    "oldVi": "nghỉ việc",
+    "newVi": "nghỉ việc, thôi việc"
+  },
+  {
+    "set": 123,
+    "card": 12,
+    "han": "辩护",
+    "oldVi": "bào chữa",
+    "newVi": "biện hộ; bào chữa"
+  },
+  {
+    "set": 125,
+    "card": 6,
+    "han": "自尊",
+    "oldVi": "tự trọng",
+    "newVi": "tự trọng; lòng tự trọng"
+  },
+  {
+    "set": 125,
+    "card": 10,
+    "han": "愤怒",
+    "oldVi": "tức giận",
+    "newVi": "tức giận; giận dữ"
+  },
+  {
+    "set": 125,
+    "card": 19,
+    "han": "同情",
+    "oldVi": "đồng cảm",
+    "newVi": "đồng cảm; thông cảm"
+  },
+  {
+    "set": 126,
+    "card": 3,
+    "han": "高峰",
+    "oldVi": "giờ cao điểm; cao điểm",
+    "newVi": "giờ cao điểm; cao điểm; đỉnh cao"
+  },
+  {
+    "set": 126,
+    "card": 4,
+    "han": "堵车",
+    "oldVi": "kẹt xe; tắc đường",
+    "newVi": "tắc đường; kẹt xe"
+  },
+  {
+    "set": 126,
+    "card": 5,
+    "han": "出租车",
+    "oldVi": "taxi",
+    "newVi": "taxi; xe taxi"
+  },
+  {
+    "set": 126,
+    "card": 6,
+    "han": "导航",
+    "oldVi": "dẫn đường; chỉ đường",
+    "newVi": "chỉ đường; dẫn đường"
+  },
+  {
+    "set": 126,
+    "card": 16,
+    "han": "超速",
+    "oldVi": "vượt tốc độ",
+    "newVi": "chạy quá tốc độ; vượt tốc độ"
+  },
+  {
+    "set": 127,
+    "card": 4,
+    "han": "犯规",
+    "oldVi": "phạm quy",
+    "newVi": "phạm quy; phạm luật (thể thao)"
+  },
+  {
+    "set": 127,
+    "card": 6,
+    "han": "决赛",
+    "oldVi": "chung kết",
+    "newVi": "chung kết; trận chung kết"
+  },
+  {
+    "set": 127,
+    "card": 7,
+    "han": "半决赛",
+    "oldVi": "bán kết",
+    "newVi": "bán kết; trận bán kết"
+  },
+  {
+    "set": 128,
+    "card": 0,
+    "han": "录取",
+    "oldVi": "trúng tuyển",
+    "newVi": "trúng tuyển; nhận vào học/làm"
+  },
+  {
+    "set": 128,
+    "card": 8,
+    "han": "学分",
+    "oldVi": "tín chỉ",
+    "newVi": "tín chỉ; tín chỉ (học phần)"
+  },
+  {
+    "set": 129,
+    "card": 8,
+    "han": "规律",
+    "oldVi": "quy luật",
+    "newVi": "quy luật; đều đặn, có quy luật"
+  },
+  {
+    "set": 129,
+    "card": 16,
+    "han": "反思",
+    "oldVi": "suy ngẫm; suy ngẫm lại",
+    "newVi": "suy ngẫm lại; suy ngẫm"
+  },
+  {
+    "set": 131,
+    "card": 18,
+    "han": "签证",
+    "oldVi": "thị thực",
+    "newVi": "thị thực; visa; thị thực (visa)"
+  },
+  {
+    "set": 133,
+    "card": 2,
+    "han": "数据",
+    "oldVi": "dữ liệu",
+    "newVi": "số liệu; dữ liệu"
+  },
+  {
+    "set": 133,
+    "card": 10,
+    "han": "智能",
+    "oldVi": "thông minh",
+    "newVi": "trí tuệ (nhân tạo); trí năng; thông minh"
+  },
+  {
+    "set": 133,
+    "card": 14,
+    "han": "机器人",
+    "oldVi": "robot; người máy",
+    "newVi": "người máy; robot"
+  },
+  {
+    "set": 134,
+    "card": 1,
+    "han": "就业",
+    "oldVi": "việc làm",
+    "newVi": "việc làm; có việc làm"
+  },
+  {
+    "set": 134,
+    "card": 2,
+    "han": "失业",
+    "oldVi": "thất nghiệp",
+    "newVi": "thất nghiệp; mất việc"
+  },
+  {
+    "set": 134,
+    "card": 7,
+    "han": "救济",
+    "oldVi": "cứu trợ",
+    "newVi": "cứu trợ; cứu tế"
+  },
+  {
+    "set": 134,
+    "card": 11,
+    "han": "社区",
+    "oldVi": "cộng đồng; cộng đồng dân cư",
+    "newVi": "cộng đồng dân cư; cộng đồng"
+  },
+  {
+    "set": 134,
+    "card": 15,
+    "han": "老龄化",
+    "oldVi": "già hóa",
+    "newVi": "già hóa dân số; già hóa"
+  },
+  {
+    "set": 135,
+    "card": 17,
+    "han": "付款",
+    "oldVi": "thanh toán",
+    "newVi": "trả tiền; thanh toán"
+  },
+  {
+    "set": 135,
+    "card": 18,
+    "han": "账单",
+    "oldVi": "hóa đơn thanh toán",
+    "newVi": "hóa đơn thanh toán; hóa đơn"
+  },
+  {
+    "set": 137,
+    "card": 18,
+    "han": "康复",
+    "oldVi": "hồi phục",
+    "newVi": "hồi phục; phục hồi; phục hồi sức khỏe"
+  },
+  {
+    "set": 138,
+    "card": 8,
+    "han": "转正",
+    "oldVi": "chính thức",
+    "newVi": "chính thức; chuyển chính thức"
+  },
+  {
+    "set": 138,
+    "card": 12,
+    "han": "报销",
+    "oldVi": "thanh toán chi phí",
+    "newVi": "thanh toán chi phí; thanh toán lại chi phí"
+  },
+  {
+    "set": 138,
+    "card": 15,
+    "han": "方案",
+    "oldVi": "phương án",
+    "newVi": "phương án, phác đồ"
+  },
+  {
+    "set": 138,
+    "card": 18,
+    "han": "档案",
+    "oldVi": "hồ sơ",
+    "newVi": "hồ sơ; hồ sơ lưu trữ"
+  },
+  {
+    "set": 139,
+    "card": 14,
+    "han": "报销",
+    "oldVi": "thanh toán lại chi phí",
+    "newVi": "thanh toán chi phí; thanh toán lại chi phí"
+  },
+  {
+    "set": 140,
+    "card": 1,
+    "han": "投保",
+    "oldVi": "mua bảo hiểm",
+    "newVi": "mua bảo hiểm; tham gia bảo hiểm"
+  },
+  {
+    "set": 140,
+    "card": 2,
+    "han": "理赔",
+    "oldVi": "bồi thường bảo hiểm",
+    "newVi": "bồi thường bảo hiểm; giải quyết bồi thường"
+  },
+  {
+    "set": 140,
+    "card": 12,
+    "han": "救济",
+    "oldVi": "cứu tế",
+    "newVi": "cứu trợ; cứu tế"
+  },
+  {
+    "set": 140,
+    "card": 14,
+    "han": "残疾",
+    "oldVi": "khuyết tật",
+    "newVi": "khuyết tật; tàn tật"
+  },
+  {
+    "set": 141,
+    "card": 5,
+    "han": "收获",
+    "oldVi": "thu hoạch",
+    "newVi": "thu hoạch; gặt hái được"
+  },
+  {
+    "set": 141,
+    "card": 6,
+    "han": "粮食",
+    "oldVi": "lương thực",
+    "newVi": "lương thực; lương thực (gạo, lúa mì...)"
+  },
+  {
+    "set": 141,
+    "card": 16,
+    "han": "储存",
+    "oldVi": "bảo quản",
+    "newVi": "lưu trữ, cất giữ; bảo quản"
+  },
+  {
+    "set": 142,
+    "card": 11,
+    "han": "治理",
+    "oldVi": "xử lý, quản lý",
+    "newVi": "quản lý, xử lý (vấn đề); xử lý, quản lý; xử lý, quản lý khắc phục"
+  },
+  {
+    "set": 143,
+    "card": 0,
+    "han": "锻炼",
+    "oldVi": "rèn luyện",
+    "newVi": "rèn luyện; tập thể dục"
+  },
+  {
+    "set": 143,
+    "card": 5,
+    "han": "健身",
+    "oldVi": "tập thể hình",
+    "newVi": "tập thể hình, rèn luyện sức khỏe"
+  },
+  {
+    "set": 144,
+    "card": 1,
+    "han": "导游",
+    "oldVi": "hướng dẫn viên du lịch; hướng dẫn viên",
+    "newVi": "hướng dẫn viên; hướng dẫn viên du lịch"
+  },
+  {
+    "set": 144,
+    "card": 4,
+    "han": "旅行",
+    "oldVi": "du lịch",
+    "newVi": "du lịch (chuyến đi); đi du lịch, chuyến đi; du lịch, đi chơi; du lịch (đi xa); đi du lịch (chuyến đi xa)"
+  },
+  {
+    "set": 144,
+    "card": 5,
+    "han": "旅游",
+    "oldVi": "du lịch",
+    "newVi": "du lịch (tham quan); du lịch; đi du lịch (tham quan, ngắm cảnh)"
+  },
+  {
+    "set": 144,
+    "card": 10,
+    "han": "延期",
+    "oldVi": "hoãn lại",
+    "newVi": "hoãn lại; gia hạn"
+  },
+  {
+    "set": 144,
+    "card": 17,
+    "han": "纪念",
+    "oldVi": "kỷ niệm",
+    "newVi": "kỷ niệm; tưởng niệm"
+  },
+  {
+    "set": 145,
+    "card": 0,
+    "han": "数字",
+    "oldVi": "kỹ thuật số",
+    "newVi": "kỹ thuật số; con số"
+  },
+  {
+    "set": 145,
+    "card": 2,
+    "han": "网络",
+    "oldVi": "mạng",
+    "newVi": "mạng; mạng lưới, internet"
+  },
+  {
+    "set": 145,
+    "card": 9,
+    "han": "外卖",
+    "oldVi": "đồ ăn giao tận nơi",
+    "newVi": "đồ ăn mang về; đồ ăn giao tận nơi; giao đồ ăn"
+  },
+  {
+    "set": 146,
+    "card": 3,
+    "han": "温室",
+    "oldVi": "nhà kính; nhà kính; hiệu ứng nhà kính",
+    "newVi": "nhà kính; hiệu ứng nhà kính"
+  },
+  {
+    "set": 146,
+    "card": 13,
+    "han": "适应",
+    "oldVi": "thích ứng",
+    "newVi": "thích nghi; thích ứng"
+  },
+  {
+    "set": 146,
+    "card": 15,
+    "han": "灾害",
+    "oldVi": "thiên tai",
+    "newVi": "thiên tai; tai họa"
+  },
+  {
+    "set": 146,
+    "card": 16,
+    "han": "损失",
+    "oldVi": "tổn thất",
+    "newVi": "tổn thất; thiệt hại"
+  },
+  {
+    "set": 146,
+    "card": 19,
+    "han": "持续",
+    "oldVi": "bền vững, liên tục",
+    "newVi": "bền vững, liên tục; kéo dài liên tục"
+  },
+  {
+    "set": 147,
+    "card": 1,
+    "han": "讲座",
+    "oldVi": "bài giảng; buổi giảng, bài giảng chuyên đề",
+    "newVi": "buổi giảng, bài giảng; buổi giảng, tọa đàm; buổi giảng, bài giảng chuyên đề"
+  },
+  {
+    "set": 147,
+    "card": 5,
+    "han": "调查",
+    "oldVi": "điều tra",
+    "newVi": "điều tra, khảo sát"
+  },
+  {
+    "set": 147,
+    "card": 15,
+    "han": "课程",
+    "oldVi": "khóa học; môn học",
+    "newVi": "khóa học, môn học"
+  },
+  {
+    "set": 148,
+    "card": 0,
+    "han": "中医",
+    "oldVi": "Đông y",
+    "newVi": "Đông y; y học cổ truyền Trung Quốc"
+  },
+  {
+    "set": 148,
+    "card": 9,
+    "han": "西医",
+    "oldVi": "Tây y",
+    "newVi": "Tây y; y học phương Tây"
+  },
+  {
+    "set": 148,
+    "card": 14,
+    "han": "康复",
+    "oldVi": "phục hồi; phục hồi sức khỏe",
+    "newVi": "hồi phục; phục hồi; phục hồi sức khỏe"
+  },
+  {
+    "set": 148,
+    "card": 15,
+    "han": "护理",
+    "oldVi": "chăm sóc",
+    "newVi": "chăm sóc (bệnh nhân); chăm sóc"
+  },
+  {
+    "set": 148,
+    "card": 19,
+    "han": "药房",
+    "oldVi": "hiệu thuốc",
+    "newVi": "hiệu thuốc; nhà thuốc"
+  },
+  {
+    "set": 149,
+    "card": 3,
+    "han": "太空",
+    "oldVi": "không gian",
+    "newVi": "không gian; vũ trụ"
+  },
+  {
+    "set": 149,
+    "card": 5,
+    "han": "发射",
+    "oldVi": "phóng",
+    "newVi": "phóng (tên lửa, vệ tinh); phát (sóng); phóng"
+  },
+  {
+    "set": 150,
+    "card": 16,
+    "han": "朗读",
+    "oldVi": "đọc to",
+    "newVi": "đọc to; đọc to (thành tiếng)"
+  },
+  {
+    "set": 150,
+    "card": 18,
+    "han": "写作",
+    "oldVi": "viết lách",
+    "newVi": "viết; viết lách"
+  },
+  {
+    "set": 150,
+    "card": 19,
+    "han": "阅读",
+    "oldVi": "đọc hiểu",
+    "newVi": "đọc; đọc hiểu; đọc (sách, báo)"
+  },
+  {
+    "set": 151,
+    "card": 4,
+    "han": "汇款",
+    "oldVi": "chuyển tiền",
+    "newVi": "chuyển tiền (qua ngân hàng, bưu điện); chuyển tiền"
+  },
+  {
+    "set": 152,
+    "card": 2,
+    "han": "阴天",
+    "oldVi": "ngày nhiều mây; ngày râm",
+    "newVi": "ngày nhiều mây; ngày âm u; ngày râm"
+  },
+  {
+    "set": 153,
+    "card": 2,
+    "han": "选手",
+    "oldVi": "vận động viên thi đấu",
+    "newVi": "vận động viên; vận động viên thi đấu"
+  },
+  {
+    "set": 154,
+    "card": 12,
+    "han": "折扣",
+    "oldVi": "chiết khấu",
+    "newVi": "chiết khấu, giảm giá"
+  },
+  {
+    "set": 154,
+    "card": 16,
+    "han": "收藏",
+    "oldVi": "lưu lại",
+    "newVi": "lưu lại; sưu tầm"
+  },
+  {
+    "set": 154,
+    "card": 19,
+    "han": "比较",
+    "oldVi": "so sánh",
+    "newVi": "so sánh; khá, tương đối"
+  },
+  {
+    "set": 155,
+    "card": 9,
+    "han": "趋势",
+    "oldVi": "xu hướng",
+    "newVi": "xu hướng; chiều hướng"
+  },
+  {
+    "set": 156,
+    "card": 3,
+    "han": "汇率",
+    "oldVi": "tỉ giá hối đoái; tỉ giá",
+    "newVi": "tỉ giá; tỉ giá (hối đoái); tỉ giá hối đoái"
+  },
+  {
+    "set": 156,
+    "card": 17,
+    "han": "市场",
+    "oldVi": "thị trường",
+    "newVi": "chợ; thị trường"
+  },
+  {
+    "set": 158,
+    "card": 8,
+    "han": "回收",
+    "oldVi": "thu hồi, tái chế",
+    "newVi": "tái chế, thu hồi; thu hồi, tái chế"
+  },
+  {
+    "set": 159,
+    "card": 12,
+    "han": "绘画",
+    "oldVi": "hội họa",
+    "newVi": "hội họa; vẽ tranh"
+  },
+  {
+    "set": 160,
+    "card": 5,
+    "han": "动机",
+    "oldVi": "động cơ",
+    "newVi": "động cơ; động cơ (lý do thúc đẩy hành động)"
+  },
+  {
+    "set": 160,
+    "card": 6,
+    "han": "记忆",
+    "oldVi": "trí nhớ",
+    "newVi": "trí nhớ; ghi nhớ"
+  },
+  {
+    "set": 160,
+    "card": 7,
+    "han": "思考",
+    "oldVi": "suy nghĩ",
+    "newVi": "suy nghĩ; suy ngẫm"
+  },
+  {
+    "set": 160,
+    "card": 9,
+    "han": "判断",
+    "oldVi": "phán đoán",
+    "newVi": "phán đoán; nhận định"
+  },
+  {
+    "set": 160,
+    "card": 17,
+    "han": "知识",
+    "oldVi": "kiến thức",
+    "newVi": "tri thức; kiến thức"
+  },
+  {
+    "set": 160,
+    "card": 19,
+    "han": "培养",
+    "oldVi": "bồi dưỡng",
+    "newVi": "nuôi cấy; bồi dưỡng; đào tạo; nuôi dưỡng"
+  },
+  {
+    "set": 161,
+    "card": 16,
+    "han": "饮食",
+    "oldVi": "ăn uống",
+    "newVi": "ăn uống; ẩm thực"
+  },
+  {
+    "set": 162,
+    "card": 19,
+    "han": "智能",
+    "oldVi": "thông minh",
+    "newVi": "trí tuệ (nhân tạo); trí năng; thông minh"
+  },
+  {
+    "set": 164,
+    "card": 1,
+    "han": "工作",
+    "oldVi": "công việc",
+    "newVi": "công việc; làm việc"
+  },
+  {
+    "set": 164,
+    "card": 8,
+    "han": "加班",
+    "oldVi": "làm thêm giờ",
+    "newVi": "làm thêm giờ; tăng ca"
+  },
+  {
+    "set": 164,
+    "card": 16,
+    "han": "老板",
+    "oldVi": "ông chủ",
+    "newVi": "sếp; ông chủ"
+  },
+  {
+    "set": 165,
+    "card": 2,
+    "han": "孩子",
+    "oldVi": "trẻ con",
+    "newVi": "con; trẻ con; con cái"
+  },
+  {
+    "set": 165,
+    "card": 7,
+    "han": "社区",
+    "oldVi": "cộng đồng dân cư",
+    "newVi": "cộng đồng dân cư; cộng đồng"
+  },
+  {
+    "set": 165,
+    "card": 10,
+    "han": "参与",
+    "oldVi": "tham gia",
+    "newVi": "tham gia; tham gia (vào hoạt động)"
+  },
+  {
+    "set": 165,
+    "card": 13,
+    "han": "捐款",
+    "oldVi": "quyên góp tiền",
+    "newVi": "tiền quyên góp; quyên góp tiền"
+  },
+  {
+    "set": 166,
+    "card": 6,
+    "han": "规则",
+    "oldVi": "quy tắc",
+    "newVi": "quy tắc; quy định"
+  },
+  {
+    "set": 166,
+    "card": 7,
+    "han": "胜利",
+    "oldVi": "chiến thắng",
+    "newVi": "thắng lợi; chiến thắng"
+  },
+  {
+    "set": 166,
+    "card": 15,
+    "han": "歌曲",
+    "oldVi": "ca khúc",
+    "newVi": "bài hát; ca khúc"
+  },
+  {
+    "set": 166,
+    "card": 17,
+    "han": "演出",
+    "oldVi": "buổi diễn",
+    "newVi": "biểu diễn; buổi diễn"
+  },
+  {
+    "set": 167,
+    "card": 11,
+    "han": "寒冷",
+    "oldVi": "lạnh giá",
+    "newVi": "lạnh giá, rét buốt"
+  },
+  {
+    "set": 168,
+    "card": 3,
+    "han": "米饭",
+    "oldVi": "cơm",
+    "newVi": "cơm; cơm (gạo nấu); cơm (đã nấu)"
+  },
+  {
+    "set": 168,
+    "card": 5,
+    "han": "饺子",
+    "oldVi": "sủi cảo",
+    "newVi": "bánh chẻo; sủi cảo"
+  },
+  {
+    "set": 168,
+    "card": 7,
+    "han": "馒头",
+    "oldVi": "màn thầu",
+    "newVi": "màn thầu; bánh màn thầu"
+  },
+  {
+    "set": 168,
+    "card": 12,
+    "han": "牛奶",
+    "oldVi": "sữa bò",
+    "newVi": "sữa bò; sữa"
+  },
+  {
+    "set": 169,
+    "card": 1,
+    "han": "老师",
+    "oldVi": "giáo viên",
+    "newVi": "thầy cô giáo; thầy cô; giáo viên"
+  },
+  {
+    "set": 169,
+    "card": 2,
+    "han": "学生",
+    "oldVi": "học sinh",
+    "newVi": "học sinh, sinh viên"
+  },
+  {
+    "set": 169,
+    "card": 11,
+    "han": "粉笔",
+    "oldVi": "phấn",
+    "newVi": "phấn viết bảng; phấn"
+  },
+  {
+    "set": 169,
+    "card": 13,
+    "han": "字典",
+    "oldVi": "từ điển",
+    "newVi": "từ điển; từ điển (tra chữ Hán)"
+  },
+  {
+    "set": 169,
+    "card": 16,
+    "han": "预习",
+    "oldVi": "chuẩn bị bài trước",
+    "newVi": "chuẩn bị bài trước; học trước bài"
+  },
+  {
+    "set": 171,
+    "card": 6,
+    "han": "有效",
+    "oldVi": "còn hiệu lực",
+    "newVi": "còn hiệu lực; có hiệu quả"
+  },
+  {
+    "set": 171,
+    "card": 8,
+    "han": "延期",
+    "oldVi": "gia hạn",
+    "newVi": "hoãn lại; gia hạn"
+  },
+  {
+    "set": 171,
+    "card": 15,
+    "han": "窗口",
+    "oldVi": "cửa sổ dịch vụ",
+    "newVi": "cửa sổ dịch vụ; quầy giao dịch"
+  },
+  {
+    "set": 171,
+    "card": 19,
+    "han": "办理",
+    "oldVi": "giải quyết, làm",
+    "newVi": "giải quyết, làm; giải quyết, làm (thủ tục)"
+  },
+  {
+    "set": 172,
+    "card": 16,
+    "han": "方便",
+    "oldVi": "tiện lợi",
+    "newVi": "thuận tiện; tiện lợi"
+  },
+  {
+    "set": 173,
+    "card": 0,
+    "han": "诚信",
+    "oldVi": "chữ tín, trung thực",
+    "newVi": "chữ tín, trung thực; giữ chữ tín; trung thực, đáng tin"
+  },
+  {
+    "set": 173,
+    "card": 16,
+    "han": "诚实",
+    "oldVi": "trung thực",
+    "newVi": "trung thực; thật thà"
+  },
+  {
+    "set": 174,
+    "card": 19,
+    "han": "陪伴",
+    "oldVi": "gần gũi, bầu bạn",
+    "newVi": "ở bên; gần gũi, bầu bạn"
+  },
+  {
+    "set": 175,
+    "card": 10,
+    "han": "大脑",
+    "oldVi": "não bộ",
+    "newVi": "não bộ; đầu óc"
+  },
+  {
+    "set": 175,
+    "card": 12,
+    "han": "刺激",
+    "oldVi": "kích thích",
+    "newVi": "kích thích; gây kích động"
+  },
+  {
+    "set": 175,
+    "card": 16,
+    "han": "回忆",
+    "oldVi": "hồi tưởng",
+    "newVi": "hồi tưởng; nhớ lại"
+  },
+  {
+    "set": 177,
+    "card": 4,
+    "han": "背景",
+    "oldVi": "bối cảnh",
+    "newVi": "bối cảnh; hoàn cảnh (xuất thân)"
+  },
+  {
+    "set": 177,
+    "card": 12,
+    "han": "经典",
+    "oldVi": "kinh điển",
+    "newVi": "kinh điển; mẫu mực"
+  },
+  {
+    "set": 178,
+    "card": 4,
+    "han": "粮食",
+    "oldVi": "lương thực",
+    "newVi": "lương thực; lương thực (gạo, lúa mì...)"
+  },
+  {
+    "set": 180,
+    "card": 0,
+    "han": "网购",
+    "oldVi": "mua sắm trực tuyến; mua hàng online",
+    "newVi": "mua sắm trực tuyến; mua hàng trực tuyến; mua hàng online"
+  },
+  {
+    "set": 180,
+    "card": 3,
+    "han": "订单",
+    "oldVi": "đơn hàng",
+    "newVi": "đơn đặt hàng; đơn hàng"
+  },
+  {
+    "set": 181,
+    "card": 4,
+    "han": "作业",
+    "oldVi": "bài tập; bài tập về nhà",
+    "newVi": "bài tập về nhà; bài tập"
+  },
+  {
+    "set": 181,
+    "card": 6,
+    "han": "成绩",
+    "oldVi": "thành tích, điểm số",
+    "newVi": "thành tích, điểm số; thành tích học tập"
+  },
+  {
+    "set": 182,
+    "card": 9,
+    "han": "呼吸",
+    "oldVi": "hô hấp",
+    "newVi": "hô hấp; thở"
+  },
+  {
+    "set": 182,
+    "card": 19,
+    "han": "宣泄",
+    "oldVi": "xả ra",
+    "newVi": "giải tỏa; xả ra"
+  },
+  {
+    "set": 183,
+    "card": 3,
+    "han": "种植",
+    "oldVi": "trồng trọt",
+    "newVi": "trồng trọt; gieo trồng"
+  },
+  {
+    "set": 183,
+    "card": 15,
+    "han": "温室",
+    "oldVi": "nhà kính",
+    "newVi": "nhà kính; hiệu ứng nhà kính"
+  },
+  {
+    "set": 183,
+    "card": 18,
+    "han": "乡村",
+    "oldVi": "nông thôn",
+    "newVi": "nông thôn; làng quê"
+  },
+  {
+    "set": 184,
+    "card": 6,
+    "han": "线路",
+    "oldVi": "tuyến đường",
+    "newVi": "tuyến đường; đường dây"
+  },
+  {
+    "set": 184,
+    "card": 14,
+    "han": "晚点",
+    "oldVi": "trễ giờ",
+    "newVi": "trễ giờ; đến muộn (tàu, máy bay)"
+  },
+  {
+    "set": 185,
+    "card": 1,
+    "han": "遗址",
+    "oldVi": "di chỉ",
+    "newVi": "di tích; di chỉ"
+  },
+  {
+    "set": 185,
+    "card": 6,
+    "han": "收藏",
+    "oldVi": "sưu tầm",
+    "newVi": "lưu lại; sưu tầm"
+  },
+  {
+    "set": 186,
+    "card": 14,
+    "han": "转正",
+    "oldVi": "chuyển chính thức",
+    "newVi": "chính thức; chuyển chính thức"
+  },
+  {
+    "set": 188,
+    "card": 17,
+    "han": "待遇",
+    "oldVi": "đãi ngộ",
+    "newVi": "đãi ngộ; đãi ngộ (lương, phúc lợi)"
+  },
+  {
+    "set": 189,
+    "card": 6,
+    "han": "老师",
+    "oldVi": "thầy cô giáo",
+    "newVi": "thầy cô giáo; thầy cô; giáo viên"
+  },
+  {
+    "set": 191,
+    "card": 4,
+    "han": "共享",
+    "oldVi": "dùng chung",
+    "newVi": "chia sẻ; dùng chung"
+  },
+  {
+    "set": 191,
+    "card": 8,
+    "han": "方便",
+    "oldVi": "tiện lợi",
+    "newVi": "thuận tiện; tiện lợi"
+  },
+  {
+    "set": 191,
+    "card": 15,
+    "han": "出行",
+    "oldVi": "đi lại",
+    "newVi": "đi lại; ra ngoài (di chuyển)"
+  },
+  {
+    "set": 191,
+    "card": 17,
+    "han": "车站",
+    "oldVi": "bến xe, nhà ga",
+    "newVi": "bến xe, trạm xe; bến xe, nhà ga"
+  },
+  {
+    "set": 191,
+    "card": 19,
+    "han": "司机",
+    "oldVi": "tài xế",
+    "newVi": "tài xế; lái xe"
+  },
+  {
+    "set": 192,
+    "card": 10,
+    "han": "信用",
+    "oldVi": "uy tín",
+    "newVi": "uy tín; tín dụng, uy tín vay"
+  },
+  {
+    "set": 192,
+    "card": 13,
+    "han": "投诉",
+    "oldVi": "khiếu nại",
+    "newVi": "khiếu nại; phàn nàn (chính thức)"
+  },
+  {
+    "set": 192,
+    "card": 16,
+    "han": "付款",
+    "oldVi": "trả tiền",
+    "newVi": "trả tiền; thanh toán"
+  },
+  {
+    "set": 194,
+    "card": 10,
+    "han": "读者",
+    "oldVi": "bạn đọc",
+    "newVi": "độc giả; bạn đọc"
+  },
+  {
+    "set": 195,
+    "card": 10,
+    "han": "选手",
+    "oldVi": "vận động viên",
+    "newVi": "vận động viên; vận động viên thi đấu"
+  },
+  {
+    "set": 195,
+    "card": 12,
+    "han": "场地",
+    "oldVi": "sân bãi",
+    "newVi": "sân bãi; địa điểm"
+  },
+  {
+    "set": 196,
+    "card": 15,
+    "han": "纪念品",
+    "oldVi": "quà lưu niệm",
+    "newVi": "đồ lưu niệm; quà lưu niệm"
+  },
+  {
+    "set": 197,
+    "card": 8,
+    "han": "新鲜",
+    "oldVi": "tươi",
+    "newVi": "tươi; tươi (mới); mới mẻ"
+  },
+  {
+    "set": 198,
+    "card": 19,
+    "han": "预算",
+    "oldVi": "ngân sách dự kiến",
+    "newVi": "ngân sách dự kiến; ngân sách; ngân sách dự trù"
+  },
+  {
+    "set": 199,
+    "card": 2,
+    "han": "存款",
+    "oldVi": "tiền gửi",
+    "newVi": "tiền gửi; tiền gửi tiết kiệm; tiền gửi ngân hàng"
+  },
+  {
+    "set": 199,
+    "card": 4,
+    "han": "信用",
+    "oldVi": "tín dụng, uy tín vay",
+    "newVi": "uy tín; tín dụng, uy tín vay"
+  },
+  {
+    "set": 199,
+    "card": 9,
+    "han": "理财",
+    "oldVi": "quản lý tài chính cá nhân",
+    "newVi": "quản lý tài chính; quản lý tài chính cá nhân"
+  },
+  {
+    "set": 199,
+    "card": 10,
+    "han": "基金",
+    "oldVi": "quỹ đầu tư",
+    "newVi": "quỹ; quỹ đầu tư"
+  },
+  {
+    "set": 199,
+    "card": 15,
+    "han": "外汇",
+    "oldVi": "ngoại hối",
+    "newVi": "ngoại hối; ngoại hối (ngoại tệ)"
+  },
+  {
+    "set": 200,
+    "card": 13,
+    "han": "货运",
+    "oldVi": "vận chuyển hàng hóa; vận tải hàng hóa",
+    "newVi": "vận tải hàng hóa; vận chuyển hàng hóa"
+  },
+  {
+    "set": 200,
+    "card": 15,
+    "han": "签约",
+    "oldVi": "ký kết",
+    "newVi": "ký kết; ký kết (hợp đồng)"
+  },
+  {
+    "set": 200,
+    "card": 18,
+    "han": "伙伴",
+    "oldVi": "đối tác",
+    "newVi": "đối tác; bạn đồng hành; cộng sự"
+  },
+  {
+    "set": 200,
+    "card": 19,
+    "han": "供应",
+    "oldVi": "cung cấp",
+    "newVi": "cung cấp; cung ứng"
+  },
+  {
+    "set": 201,
+    "card": 9,
+    "han": "语音",
+    "oldVi": "giọng nói",
+    "newVi": "giọng nói; ngữ âm"
+  },
+  {
+    "set": 202,
+    "card": 2,
+    "han": "治理",
+    "oldVi": "xử lý, quản lý khắc phục",
+    "newVi": "quản lý, xử lý (vấn đề); xử lý, quản lý; xử lý, quản lý khắc phục"
+  },
+  {
+    "set": 202,
+    "card": 11,
+    "han": "绿色",
+    "oldVi": "xanh (thân thiện môi trường)",
+    "newVi": "màu xanh lá; xanh (môi trường); xanh (thân thiện môi trường)"
+  },
+  {
+    "set": 202,
+    "card": 18,
+    "han": "电池",
+    "oldVi": "pin",
+    "newVi": "pin; ắc quy"
+  },
+  {
+    "set": 202,
+    "card": 19,
+    "han": "充电",
+    "oldVi": "sạc điện",
+    "newVi": "sạc điện; nạp điện"
+  },
+  {
+    "set": 203,
+    "card": 11,
+    "han": "锻炼",
+    "oldVi": "rèn luyện",
+    "newVi": "rèn luyện; tập thể dục"
+  },
+  {
+    "set": 203,
+    "card": 13,
+    "han": "体检",
+    "oldVi": "khám sức khỏe",
+    "newVi": "khám sức khỏe tổng quát; khám sức khỏe; kiểm tra sức khỏe"
+  },
+  {
+    "set": 205,
+    "card": 12,
+    "han": "签字",
+    "oldVi": "ký tên",
+    "newVi": "ký tên; ký tên (vào văn bản)"
+  },
+  {
+    "set": 206,
+    "card": 16,
+    "han": "发布",
+    "oldVi": "đăng tải, công bố",
+    "newVi": "phát hành; đăng tải, công bố"
+  },
+  {
+    "set": 207,
+    "card": 16,
+    "han": "演出",
+    "oldVi": "biểu diễn",
+    "newVi": "biểu diễn; buổi diễn"
+  },
+  {
+    "set": 208,
+    "card": 3,
+    "han": "堵车",
+    "oldVi": "kẹt xe",
+    "newVi": "tắc đường; kẹt xe"
+  },
+  {
+    "set": 208,
+    "card": 5,
+    "han": "道路",
+    "oldVi": "đường",
+    "newVi": "đường; con đường"
+  },
+  {
+    "set": 208,
+    "card": 7,
+    "han": "规划",
+    "oldVi": "quy hoạch",
+    "newVi": "quy hoạch; lên kế hoạch"
+  },
+  {
+    "set": 209,
+    "card": 2,
+    "han": "种植",
+    "oldVi": "trồng trọt",
+    "newVi": "trồng trọt; gieo trồng"
+  },
+  {
+    "set": 209,
+    "card": 4,
+    "han": "收获",
+    "oldVi": "thu hoạch",
+    "newVi": "thu hoạch; gặt hái được"
+  },
+  {
+    "set": 209,
+    "card": 18,
+    "han": "销售",
+    "oldVi": "bán hàng",
+    "newVi": "bán hàng, tiêu thụ"
+  },
+  {
+    "set": 210,
+    "card": 0,
+    "han": "旅游",
+    "oldVi": "du lịch",
+    "newVi": "du lịch (tham quan); du lịch; đi du lịch (tham quan, ngắm cảnh)"
+  },
+  {
+    "set": 210,
+    "card": 4,
+    "han": "导游",
+    "oldVi": "hướng dẫn viên",
+    "newVi": "hướng dẫn viên; hướng dẫn viên du lịch"
+  },
+  {
+    "set": 210,
+    "card": 9,
+    "han": "纪念品",
+    "oldVi": "quà lưu niệm",
+    "newVi": "đồ lưu niệm; quà lưu niệm"
+  },
+  {
+    "set": 210,
+    "card": 15,
+    "han": "乡村",
+    "oldVi": "làng quê",
+    "newVi": "nông thôn; làng quê"
+  },
+  {
+    "set": 211,
+    "card": 3,
+    "han": "团队",
+    "oldVi": "đội nhóm",
+    "newVi": "đội nhóm; đội ngũ"
+  },
+  {
+    "set": 211,
+    "card": 5,
+    "han": "资金",
+    "oldVi": "vốn",
+    "newVi": "vốn; tiền vốn"
+  },
+  {
+    "set": 211,
+    "card": 15,
+    "han": "服务",
+    "oldVi": "dịch vụ",
+    "newVi": "dịch vụ; phục vụ"
+  },
+  {
+    "set": 211,
+    "card": 16,
+    "han": "商标",
+    "oldVi": "nhãn hiệu",
+    "newVi": "nhãn hiệu; thương hiệu (đã đăng ký)"
+  },
+  {
+    "set": 212,
+    "card": 3,
+    "han": "培训",
+    "oldVi": "đào tạo",
+    "newVi": "đào tạo, tập huấn"
+  },
+  {
+    "set": 212,
+    "card": 4,
+    "han": "考核",
+    "oldVi": "đánh giá",
+    "newVi": "đánh giá; kiểm tra (năng lực, công việc)"
+  },
+  {
+    "set": 212,
+    "card": 5,
+    "han": "工资",
+    "oldVi": "lương",
+    "newVi": "lương; tiền lương"
+  },
+  {
+    "set": 212,
+    "card": 9,
+    "han": "加班",
+    "oldVi": "làm thêm giờ",
+    "newVi": "làm thêm giờ; tăng ca"
+  },
+  {
+    "set": 212,
+    "card": 10,
+    "han": "离职",
+    "oldVi": "nghỉ việc",
+    "newVi": "nghỉ việc, thôi việc"
+  },
+  {
+    "set": 212,
+    "card": 11,
+    "han": "岗位",
+    "oldVi": "vị trí công việc",
+    "newVi": "vị trí công tác; vị trí công việc"
+  },
+  {
+    "set": 213,
+    "card": 18,
+    "han": "倡导",
+    "oldVi": "đề xướng",
+    "newVi": "đề xướng; cổ vũ (một việc tốt)"
+  },
+  {
+    "set": 214,
+    "card": 1,
+    "han": "病毒",
+    "oldVi": "vi-rút máy tính",
+    "newVi": "virus; vi-rút máy tính"
+  },
+  {
+    "set": 214,
+    "card": 3,
+    "han": "钓鱼",
+    "oldVi": "lừa đảo qua mạng (phishing)",
+    "newVi": "câu cá; lừa đảo qua mạng (phishing)"
+  },
+  {
+    "set": 214,
+    "card": 11,
+    "han": "漏洞",
+    "oldVi": "lỗ hổng",
+    "newVi": "lỗ hổng; kẽ hở"
+  },
+  {
+    "set": 214,
+    "card": 15,
+    "han": "恢复",
+    "oldVi": "khôi phục",
+    "newVi": "hồi phục; khôi phục"
+  },
+  {
+    "set": 214,
+    "card": 19,
+    "han": "追踪",
+    "oldVi": "truy vết",
+    "newVi": "theo dõi hành trình; theo dõi tin; truy vết"
+  },
+  {
+    "set": 215,
+    "card": 6,
+    "han": "台风",
+    "oldVi": "bão",
+    "newVi": "bão (nhiệt đới); bão"
+  },
+  {
+    "set": 217,
+    "card": 4,
+    "han": "前提",
+    "oldVi": "tiền đề",
+    "newVi": "tiền đề; điều kiện tiên quyết"
+  },
+  {
+    "set": 217,
+    "card": 10,
+    "han": "眼光",
+    "oldVi": "tầm nhìn",
+    "newVi": "tầm nhìn; con mắt (nhìn nhận)"
+  },
+  {
+    "set": 218,
+    "card": 10,
+    "han": "愤怒",
+    "oldVi": "giận dữ",
+    "newVi": "tức giận; giận dữ"
+  },
+  {
+    "set": 219,
+    "card": 19,
+    "han": "交流",
+    "oldVi": "giao lưu",
+    "newVi": "giao lưu; trao đổi"
+  },
+  {
+    "set": 220,
+    "card": 3,
+    "han": "档案",
+    "oldVi": "hồ sơ lưu trữ",
+    "newVi": "hồ sơ; hồ sơ lưu trữ"
+  },
+  {
+    "set": 220,
+    "card": 4,
+    "han": "文物",
+    "oldVi": "văn vật",
+    "newVi": "di vật văn hóa; văn vật; cổ vật"
+  },
+  {
+    "set": 221,
+    "card": 4,
+    "han": "技巧",
+    "oldVi": "kỹ thuật",
+    "newVi": "kỹ thuật; kỹ năng; mẹo, kỹ xảo"
+  },
+  {
+    "set": 221,
+    "card": 11,
+    "han": "决赛",
+    "oldVi": "trận chung kết",
+    "newVi": "chung kết; trận chung kết"
+  },
+  {
+    "set": 221,
+    "card": 12,
+    "han": "半决赛",
+    "oldVi": "trận bán kết",
+    "newVi": "bán kết; trận bán kết"
+  },
+  {
+    "set": 222,
+    "card": 12,
+    "han": "角色",
+    "oldVi": "vai diễn",
+    "newVi": "vai diễn; vai trò"
+  },
+  {
+    "set": 222,
+    "card": 16,
+    "han": "获奖",
+    "oldVi": "đoạt giải",
+    "newVi": "đoạt giải; được giải"
+  },
+  {
+    "set": 223,
+    "card": 2,
+    "han": "结构",
+    "oldVi": "kết cấu",
+    "newVi": "kết cấu; cấu trúc"
+  },
+  {
+    "set": 223,
+    "card": 12,
+    "han": "楼梯",
+    "oldVi": "cầu thang",
+    "newVi": "cầu thang; cầu thang (bộ)"
+  },
+  {
+    "set": 223,
+    "card": 14,
+    "han": "装修",
+    "oldVi": "trang trí nội thất",
+    "newVi": "trang trí nội thất; sửa chữa, trang trí (nhà cửa)"
+  },
+  {
+    "set": 223,
+    "card": 16,
+    "han": "材料",
+    "oldVi": "vật liệu",
+    "newVi": "vật liệu; nguyên liệu"
+  },
+  {
+    "set": 224,
+    "card": 2,
+    "han": "集装箱",
+    "oldVi": "công-ten-nơ",
+    "newVi": "container; công-ten-nơ"
+  },
+  {
+    "set": 224,
+    "card": 3,
+    "han": "码头",
+    "oldVi": "bến cảng",
+    "newVi": "bến tàu; bến cảng"
+  },
+  {
+    "set": 224,
+    "card": 5,
+    "han": "航线",
+    "oldVi": "tuyến đường bay / đường biển",
+    "newVi": "tuyến bay; tuyến đường bay / đường biển"
+  },
+  {
+    "set": 224,
+    "card": 8,
+    "han": "公路",
+    "oldVi": "đường bộ",
+    "newVi": "đường bộ; quốc lộ"
+  },
+  {
+    "set": 224,
+    "card": 9,
+    "han": "配送",
+    "oldVi": "giao hàng",
+    "newVi": "phân phối, giao hàng; giao hàng (phân phối)"
+  },
+  {
+    "set": 224,
+    "card": 11,
+    "han": "包装",
+    "oldVi": "đóng gói",
+    "newVi": "đóng gói, bao bì"
+  },
+  {
+    "set": 224,
+    "card": 15,
+    "han": "签收",
+    "oldVi": "ký nhận",
+    "newVi": "ký nhận; ký nhận (hàng)"
+  },
+  {
+    "set": 225,
+    "card": 3,
+    "han": "投保",
+    "oldVi": "tham gia bảo hiểm",
+    "newVi": "mua bảo hiểm; tham gia bảo hiểm"
+  },
+  {
+    "set": 225,
+    "card": 4,
+    "han": "理赔",
+    "oldVi": "giải quyết bồi thường",
+    "newVi": "bồi thường bảo hiểm; giải quyết bồi thường"
+  },
+  {
+    "set": 225,
+    "card": 9,
+    "han": "意外",
+    "oldVi": "tai nạn bất ngờ",
+    "newVi": "tai nạn bất ngờ; bất ngờ, ngoài ý muốn"
+  },
+  {
+    "set": 226,
+    "card": 14,
+    "han": "物业",
+    "oldVi": "quản lý tòa nhà",
+    "newVi": "quản lý tòa nhà; ban quản lý (khu dân cư)"
+  },
+  {
+    "set": 228,
+    "card": 1,
+    "han": "眼睛",
+    "oldVi": "mắt",
+    "newVi": "mắt; đôi mắt"
+  },
+  {
+    "set": 228,
+    "card": 3,
+    "han": "嘴",
+    "oldVi": "miệng",
+    "newVi": "miệng; cái miệng"
+  },
+  {
+    "set": 228,
+    "card": 7,
+    "han": "头发",
+    "oldVi": "tóc",
+    "newVi": "tóc; mái tóc"
+  },
+  {
+    "set": 228,
+    "card": 8,
+    "han": "脸",
+    "oldVi": "mặt",
+    "newVi": "mặt; khuôn mặt"
+  },
+  {
+    "set": 229,
+    "card": 4,
+    "han": "袜子",
+    "oldVi": "tất",
+    "newVi": "tất; vớ"
+  },
+  {
+    "set": 229,
+    "card": 17,
+    "han": "毛巾",
+    "oldVi": "khăn mặt",
+    "newVi": "khăn mặt; khăn lau"
+  },
+  {
+    "set": 230,
+    "card": 0,
+    "han": "猫",
+    "oldVi": "mèo",
+    "newVi": "mèo; con mèo"
+  },
+  {
+    "set": 230,
+    "card": 1,
+    "han": "狗",
+    "oldVi": "chó",
+    "newVi": "chó; con chó"
+  },
+  {
+    "set": 230,
+    "card": 2,
+    "han": "鸟",
+    "oldVi": "chim",
+    "newVi": "chim; con chim"
+  },
+  {
+    "set": 232,
+    "card": 2,
+    "han": "车票",
+    "oldVi": "vé xe",
+    "newVi": "vé xe, vé tàu"
+  },
+  {
+    "set": 232,
+    "card": 19,
+    "han": "观光",
+    "oldVi": "tham quan",
+    "newVi": "tham quan; du lịch ngắm cảnh"
+  },
+  {
+    "set": 233,
+    "card": 4,
+    "han": "特价",
+    "oldVi": "giá đặc biệt",
+    "newVi": "giá đặc biệt; giá khuyến mãi"
+  },
+  {
+    "set": 233,
+    "card": 5,
+    "han": "大小",
+    "oldVi": "kích cỡ",
+    "newVi": "kích cỡ; to nhỏ"
+  },
+  {
+    "set": 234,
+    "card": 0,
+    "han": "气象",
+    "oldVi": "khí tượng",
+    "newVi": "khí tượng; thời tiết"
+  },
+  {
+    "set": 234,
+    "card": 10,
+    "han": "温和",
+    "oldVi": "ôn hòa",
+    "newVi": "ôn hòa; dịu dàng"
+  },
+  {
+    "set": 234,
+    "card": 19,
+    "han": "推迟",
+    "oldVi": "hoãn lại",
+    "newVi": "hoãn lại; lùi lại"
+  },
+  {
+    "set": 235,
+    "card": 2,
+    "han": "及格",
+    "oldVi": "đạt",
+    "newVi": "đạt (điểm chuẩn); thi đỗ; đạt"
+  },
+  {
+    "set": 235,
+    "card": 11,
+    "han": "展示",
+    "oldVi": "trình bày",
+    "newVi": "trình bày; trưng bày; thể hiện"
+  },
+  {
+    "set": 235,
+    "card": 19,
+    "han": "演讲",
+    "oldVi": "diễn thuyết",
+    "newVi": "diễn thuyết; thuyết trình"
+  },
+  {
+    "set": 236,
+    "card": 3,
+    "han": "善良",
+    "oldVi": "lương thiện",
+    "newVi": "lương thiện; tốt bụng"
+  },
+  {
+    "set": 236,
+    "card": 12,
+    "han": "粗心",
+    "oldVi": "cẩu thả",
+    "newVi": "cẩu thả; bất cẩn"
+  },
+  {
+    "set": 236,
+    "card": 17,
+    "han": "大方",
+    "oldVi": "hào phóng",
+    "newVi": "hào phóng; rộng rãi"
+  },
+  {
+    "set": 238,
+    "card": 1,
+    "han": "发言人",
+    "oldVi": "người phát biểu",
+    "newVi": "người phát ngôn; người phát biểu"
+  },
+  {
+    "set": 240,
+    "card": 6,
+    "han": "取款机",
+    "oldVi": "máy rút tiền",
+    "newVi": "máy rút tiền (ATM); máy rút tiền"
+  },
+  {
+    "set": 228,
+    "card": 0,
+    "han": "头",
+    "oldVi": "đầu",
+    "newVi": "đầu; đầu tiên, hàng đầu"
+  }
+]

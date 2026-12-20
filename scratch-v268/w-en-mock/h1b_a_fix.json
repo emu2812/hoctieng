@@ -1,0 +1,11 @@
+{
+  "note": "SUA 29/11 v268 H1b-A: 39/56 cau MC mock 50/60 co dap an dung SAI sau khi dich — worker H1b viet lai thu tu cac lua chon (dua dap an dung khoi vi tri 0) nhung giu nguyen a=0 (tat ca cau cu deu co a=0). Ban dich dung cua dap an cu nam o vi tri 'a' ghi o day (doc tung cau: dap an cu tieng Viet vs 4 lua chon tieng Anh). 17 cau con lai giu a=0 (dap an dung van o vi tri 0). TFNG (12 cau) khong doi a. Kiem chung: /tmp/v206_h1b_audit.js + /tmp/v206_h1b_fix_table.js — doi chieu tung cau cu (backup-v206-pre) vs ban dich (runtime).",
+  "fix": {
+    "50-0-1": 3, "50-0-3": 3, "50-0-5": 3, "50-0-7": 2, "50-0-8": 1,
+    "50-1-3": 3, "50-1-5": 3, "50-1-6": 2, "50-1-9": 1, "50-1-11": 3,
+    "50-2-0": 3, "50-2-1": 2, "50-2-5": 1, "50-2-6": 3, "50-2-8": 3, "50-2-9": 1, "50-2-11": 3, "50-2-12": 2,
+    "60-0-0": 2, "60-0-1": 3, "60-0-4": 3, "60-0-6": 1, "60-0-7": 3, "60-0-8": 2, "60-0-9": 3, "60-0-12": 2,
+    "60-1-0": 1, "60-1-2": 1, "60-1-10": 2, "60-1-11": 2, "60-1-12": 3,
+    "60-2-1": 1, "60-2-2": 3, "60-2-3": 1, "60-2-6": 2, "60-2-8": 3, "60-2-9": 1, "60-2-12": 3, "60-2-13": 3
+  }
+}

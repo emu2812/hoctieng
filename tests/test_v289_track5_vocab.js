@@ -1,0 +1,155 @@
+// test_v289_track5_vocab.js — pin du lieu track 5 (Lop IELTS 0-3, Daily Vocabulary WEEK 1 & 2).
+// Can cu: scratch-v288/track5/track5-data.json + ARCH_MAP.md §2/§8.3 + C1/C2 (AGENT_v288_STATUS.md).
+// So dem chot v305 (dryrun): T5_VOCAB 9 bo / 157 the (28/24/20/10/15/11/15/14/20); T5_STAGES 3 chang / 37 buoc;
+// T5_GRAMMAR 8 muc; T5_EX 16 bai / 146 dap an; pool kiem tra c0=57, c1=41, c2=45 (s8e1 + bai doc x11/x12/x13 loai khoi pool; SUA 19/12 v308 A4: pool Doc W3 vao pool c2 21->45).
+// IPA en-GB khong dau cham ngat am tiet; 13 ghi chu (12 tren the + 1 ghi chu You o bang dai tu s4).
+// KHONG dong CONTENT.vocab: EN giu 422 bo / 8.532 the. TP runtime 4.865 (lech +11 so voi stats.json v286,
+// ARCH_MAP §2.3 da ghi — pin theo so do that tren dia, khong theo stats.json).
+// Cache v294: sw.js ielts-cache-v312 (bump cache v293->v294, chuan bi day live).
+// Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v289_track5_vocab.js
+//   tai ~/workspace/ielts-rebuild/.
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const { JSDOM } = require("jsdom");
+const DIR = "/home/hatch/workspace/ielts-rebuild";
+const BASE = "/home/hatch/workspace";
+let fails = 0, total = 0;
+function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra === undefined ? "" : String(extra).slice(0, 300)); } else { console.log("PASS:", name); } }
+const htmlSrc = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
+const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
+const configSrc = fs.readFileSync(path.join(BASE, "ielts-rebuild", "config.js"), "utf8");
+const contentSrc = fs.readFileSync(path.join(DIR, "content.js"), "utf8");
+const cnSrc = fs.readFileSync(path.join(DIR, "content-new.js"), "utf8");
+const inlines = [...htmlSrc.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n");
+const g71Src = fs.readdirSync(DIR).filter(f => /^g71_.*\.js$/.test(f)).sort()
+  .map(f => fs.readFileSync(path.join(DIR, f), "utf8")).join("\n");
+const dom = new JSDOM(htmlSrc, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
+const w = dom.window;
+w.localStorage.setItem("ielts_rebuild_v1", JSON.stringify({ xp: 0, hard: {}, state: {}, lessons: {} }));
+w.speechSynthesis = { cancel() {}, speak() {}, getVoices() { return []; } };
+try {
+  w.eval(configSrc + "\n" + contentSrc + "\n" + cnSrc + "\n" + inlines + "\n" + g71Src + "\n;window.__C = CONTENT;");
+  console.log("LOAD OK");
+} catch (e) { console.log("LOAD FAIL:", e.message); process.exit(1); }
+const get = (n) => { try { return w.eval(n); } catch (e) { return "ERR:" + String(e && e.message).slice(0, 120); } };
+const ev = (s) => get(s);
+
+/* ---------- A. T5_VOCAB: so dem + shape ---------- */
+check("A1 T5_VOCAB 9 bo / 157 the (v305 W3 +20)", ev("T5_VOCAB.length") === 9 &&
+  ev("T5_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 157,
+  "bo=" + ev("T5_VOCAB.length") + " the=" + ev("T5_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)"));
+check("A2 T5_VOCAB tung bo 28/24/20/10/15/11/15/14/20",
+  JSON.stringify(ev("T5_VOCAB.map(function(s){return (s.cards||[]).length;})")) === "[28,24,20,10,15,11,15,14,20]",
+  JSON.stringify(ev("T5_VOCAB.map(function(s){return (s.cards||[]).length;})")));
+check("A3 T5_VOCAB du 9 section s1/s3/s5/s6/s7/s8/s9/s10/s11 (s2 gio + s4 dai tu la ly thuyet, khong phai the)",
+  JSON.stringify(ev("T5_VOCAB.map(function(s){return s.section;})")) === '["s1","s3","s5","s6","s7","s8","s9","s10","s11"]',
+  JSON.stringify(ev("T5_VOCAB.map(function(s){return s.section;})")));
+check("A4 moi the T5 deu co w + ipa + vi khong rong",
+  ev("T5_VOCAB.every(function(s){return (s.cards||[]).every(function(c){return c.w && c.ipa && c.vi;});})") === true);
+check("A5 IPA 0 dau cham trong toan bo 157 the T5 (en-GB, khong ngat am tiet)",
+  ev("T5_VOCAB.reduce(function(n,s){return n+(s.cards||[]).filter(function(c){return (c.ipa||'').indexOf('.')>=0;}).length;},0)") === 0,
+  "the co dau cham=" + ev("T5_VOCAB.reduce(function(n,s){return n+(s.cards||[]).filter(function(c){return (c.ipa||'').indexOf('.')>=0;}).length;},0)"));
+check("A6 moi IPA T5 nam trong /.../",
+  ev("T5_VOCAB.every(function(s){return (s.cards||[]).every(function(c){return c.ipa.indexOf('/')===0 && c.ipa.lastIndexOf('/')===c.ipa.length-1;});})") === true);
+check("A7 157 the co ex (31 the cu s8/s11 + 126 the moi A4-T5), 126 the co exv (SUA 19/12 v308: A4-T5 gop 126 vi du ex+exv, 31 the cu van chua co exv)",
+  ev("T5_VOCAB.reduce(function(n,s){return n+(s.cards||[]).filter(function(c){return !!c.ex;}).length;},0)") === 157 &&
+  ev("T5_VOCAB.reduce(function(n,s){return n+(s.cards||[]).filter(function(c){return !!c.exv;}).length;},0)") === 126);
+
+/* ---------- B. 13 ghi chu ---------- */
+check("B1 12 ghi chu note tren the T5",
+  ev("T5_VOCAB.reduce(function(n,s){return n+(s.cards||[]).filter(function(c){return !!c.note;}).length;},0)") === 12,
+  "note tren the=" + ev("T5_VOCAB.reduce(function(n,s){return n+(s.cards||[]).filter(function(c){return !!c.note;}).length;},0)"));
+check("B2 ghi chu autumn: fall chi la bien the My",
+  ev("T5_VOCAB[1].cards.filter(function(c){return c.w==='autumn';})[0].note") === "fall chỉ là biến thể Mỹ của autumn.");
+check("B3 ghi chu so nhieu: glasses/sunglasses/headphones/shoes/trousers/shorts/socks",
+  ["glasses", "sunglasses", "headphones", "shoes", "trousers", "shorts", "socks"].every(function (wd) {
+    return ev("T5_VOCAB.reduce(function(a,s){return a.concat(s.cards||[]);},[]).filter(function(c){return c.w==='" + wd + "';})[0].note") &&
+      String(ev("T5_VOCAB.reduce(function(a,s){return a.concat(s.cards||[]);},[]).filter(function(c){return c.w==='" + wd + "';})[0].note")).indexOf("số nhiều") >= 0;
+  }));
+check("B4 ghi chu Parents/Grandparents/Child (so it/so nhieu)",
+  String(ev("T5_VOCAB[2].cards.filter(function(c){return c.w==='Parents';})[0].note")).indexOf("parents") >= 0 &&
+  String(ev("T5_VOCAB[2].cards.filter(function(c){return c.w==='Child';})[0].note")).indexOf("Children") >= 0);
+check("B5 ghi chu thu 13: You o bang dai tu s4 (T5_GRAMMAR[3].notes.You) — khong phai the tu",
+  ev("(T5_GRAMMAR[3].notes||{}).You") === "You có thể dùng dạng số ít hoặc số nhiều");
+check("B6 2 ghi chu nguon IPA charger/water bottle KHONG dua len the nguoi hoc",
+  ev("T5_VOCAB.reduce(function(a,s){return a.concat(s.cards||[]);},[]).filter(function(c){return c.w==='charger'||c.w==='water bottle';}).every(function(c){return !c.note;})") === true);
+
+/* ---------- C. 4 track cu: so dem runtime khong doi ---------- */
+check("C1 EN van 574 bo / 13.783 the (SUA 19/12 v308: A2 +151 bo EN, 423/8.552->574/13.783; cam dong CONTENT.vocab)",
+  ev("__C.vocab.length") === 574 &&
+  ev("__C.vocab.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 13783,
+  "bo=" + ev("__C.vocab.length") + " the=" + ev("__C.vocab.reduce(function(n,s){return n+(s.cards||[]).length;},0)"));
+check("C2 ZH 441 bo / 9.650 the (SUA 19/12 v308: A1e +1 the 凳子, 9649->9650; SUA 14/12 v301 DU-C-13: +2 thẻ 一千 HSK1 / 一万 HSK2, 9647->9649)", ev("__C.zhVocab.length") === 441 &&
+  ev("__C.zhVocab.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 9650);
+check("C3 TC 469 bo / 6.497 the (SUA 19/12 v308: A4/A4-b +88 bo, 381/5.473->469/6.497)", ev("TC_VOCAB.length") === 469 &&
+  ev("TC_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 6497);
+check("SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; C4 TP 428 bo / 8.896 the (SUA 19/12 v308: A1e +3 bo, A2 +100 bo, 324/4.865->427/8.807; runtime; stats.json v286 ghi 4.854 da lech +11 tu v287 — pin theo so do that)",
+  ev("TP_VOCAB.length") === 428 &&
+  ev("TP_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 8896,
+  "the=" + ev("TP_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)"));
+
+/* ---------- D. Stages / grammar / bai tap / check ---------- */
+check("D1 T5_STAGES 3 chang / 37 buoc (14+14+9)",
+  ev("T5_STAGES.length") === 3 &&
+  ev("T5_STAGES.reduce(function(n,s){return n+s.steps.length;},0)") === 37 &&
+  JSON.stringify(ev("T5_STAGES.map(function(s){return s.steps.length;})")) === "[14,14,9]");
+check("D2 T5_STAGES buoc dau WEEK 1 la p0, buoc cuoi la c0; WEEK 2 bat dau g4, ket c1; WEEK 3 bat dau g7, ket c2",
+  ev("T5_STAGES[0].steps[0]") === "p0" && ev("T5_STAGES[0].steps[13]") === "c0" &&
+  ev("T5_STAGES[1].steps[0]") === "g4" && ev("T5_STAGES[1].steps[13]") === "c1" &&
+  ev("T5_STAGES[2].steps[0]") === "g7" && ev("T5_STAGES[2].steps[8]") === "c2");
+check("D3 T5_GRAMMAR 8 muc ly thuyet (s1/s2/s3/s4/s6 + gioi tu + ... + hien tai don g7)",
+  ev("T5_GRAMMAR.length") === 8);
+check("D4 T5_EX 16 bai / 146 dap an", ev("T5_EX.length") === 16 &&
+  ev("T5_EX.reduce(function(n,e){return n+(e.items||[]).length;},0)") === 146);
+check("D5 T5_EX tung bai 20/20/7/5/5/7/15/3/5/14/6/8/6/10/10/5",
+  JSON.stringify(ev("T5_EX.map(function(e){return (e.items||[]).length;})")) === "[20,20,7,5,5,7,15,3,5,14,6,8,6,10,10,5]");
+check("D6 T5_CHECK 3 bai, pool goc rong (Sap mo — pool lap luc runtime)",
+  ev("T5_CHECK.length") === 3 && ev("T5_CHECK.every(function(c){return (c.qs||[]).length===0;})") === true);
+
+/* ---------- E. Pool kiem tra cuoi tuan ---------- */
+check("E1 pool c0 = 57 cau, c1 = 41 cau, c2 = 45 cau (SUA 19/12 v308 A4: c2 21->45 do pool Doc W3 vao pool)",
+  ev("t5CheckQuestions(0).length") === 57 && ev("t5CheckQuestions(1).length") === 41 && ev("t5CheckQuestions(2).length") === 45,
+  "c0=" + ev("t5CheckQuestions(0).length") + " c1=" + ev("t5CheckQuestions(1).length") + " c2=" + ev("t5CheckQuestions(2).length"));
+check("E2 c0 toan SA (57 SA, 0 MC)", ev("t5CheckQuestions(0).filter(function(q){return q.type==='MC';}).length") === 0);
+check("E3 c1 = 12 SA + 29 MC (15 tranh phong + 14 tranh quan ao)",
+  ev("t5CheckQuestions(1).filter(function(q){return q.type==='MC';}).length") === 29 &&
+  ev("t5CheckQuestions(1).filter(function(q){return q.type==='SA';}).length") === 12);
+check("E4 s8e1 (3 cau viet) KHONG nam trong pool: khong cau pool nao co q cua s8e1",
+  ev("T5_EX[7].items.every(function(it){return t5CheckQuestions(0).concat(t5CheckQuestions(1)).every(function(q){return q.q!==it.q;});})") === true);
+check("E5 pool key duy nhat moi cau (c0+c1+c2 = 143 key khac nhau) (SUA 19/12 v308 A4: 119->143)",
+  ev("(function(){var k={};t5CheckQuestions(0).concat(t5CheckQuestions(1)).concat(t5CheckQuestions(2)).forEach(function(q){k[q.key]=1;});return Object.keys(k).length;})()") === 143);
+check("E6 c2 = 20 MC + 25 SA (SUA 19/12 v308 A4: 6 MC+15 SA -> 20 MC+25 SA do pool Doc W3 vao pool)",
+  ev("t5CheckQuestions(2).filter(function(q){return q.type==='MC';}).length") === 20 &&
+  ev("t5CheckQuestions(2).filter(function(q){return q.type==='SA';}).length") === 25);
+
+/* ---------- F. Switch / landing / intro / norm ---------- */
+check("F1 nut chuyen track t5 'Lớp IELTS 0–3' nam o sidebar #sbTrackSwitch (5 nut); trackSwitchHTML() tra '' (SUA 13/12 v300 B/N13: #trackSwitch bo khoi #app, chuyen sang sidebar thanh #sbTrackSwitch — trackSwitchHTML tra '' o moi tab)",
+  ev("trackSwitchHTML()") === "" &&
+  ev("(document.querySelectorAll('#sbTrackSwitch [data-track-switch]').length)") === 5 &&
+  ev("document.querySelector('#sbTrackSwitch [data-track-switch=\"t5\"]') && document.querySelector('#sbTrackSwitch [data-track-switch=\"t5\"]').textContent.indexOf('Lớp IELTS 0–3')") >= 0);
+check("F2 landingHTML co nut landT5 'Lớp IELTS 0–3'",
+  ev("landingHTML().indexOf('landT5')") >= 0 && ev("landingHTML().indexOf('Lớp IELTS 0–3')") >= 0);
+check("F3 introContentHTML: '5 con đường học' + doan mo ta T5",
+  ev("introContentHTML().indexOf('5 con đường học')") >= 0 &&
+  ev("introContentHTML().indexOf('Lớp IELTS 0–3')") >= 0);
+check("F4 normZh() khong reset track t5 ve en (whitelist R1)",
+  ev("state.track='t5'; normZh(); state.track") === "t5");
+check("F5 tieu de trang t5 = 'Lớp IELTS 0–3' (nhanh R10)",
+  ev("state.track='t5'; state.trackChosen=true; render(); document.title") === "Lớp IELTS 0–3 — Bản mới");
+
+/* ---------- G. Cache: DA bump v305 ---------- */
+check("G1 sw.js CACHE_VERSION ielts-cache-v312 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228)",
+  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v312"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+check("G2 CACHE_ASSETS co track5-pic.js + 3 anh track5",
+  swSrc.indexOf('"track5-pic.js"') >= 0 && swSrc.indexOf('"assets/track5/t5-room.png"') >= 0 &&
+  swSrc.indexOf('"assets/track5/t5-prepositions.png"') >= 0 && swSrc.indexOf('"assets/track5/t5-clothes.png"') >= 0);
+check("G3 index.html nap <script src=\"track5-pic.js\">",
+  htmlSrc.indexOf('<script src="track5-pic.js"></script>') >= 0);
+check("G4 3 file anh track5 ton tai tren dia",
+  ["t5-room.png", "t5-prepositions.png", "t5-clothes.png"].every(function (f) {
+    return fs.existsSync(path.join(DIR, "assets", "track5", f));
+  }));
+
+console.log("TONG " + total + " FAIL " + fails);
+process.exit(fails ? 1 : 0);

@@ -1,0 +1,932 @@
+[
+ {
+  "sym": "b",
+  "group": "init",
+  "vid": "HniPp5Al3Ys",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"b p m f\" | PHÁT ÂM TIẾNG TRUNG CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 366,
+  "seg": [
+   46,
+   67
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "p",
+  "group": "init",
+  "vid": "HniPp5Al3Ys",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"b p m f\" | PHÁT ÂM TIẾNG TRUNG CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 366,
+  "seg": [
+   67,
+   119
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "m",
+  "group": "init",
+  "vid": "HniPp5Al3Ys",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"b p m f\" | PHÁT ÂM TIẾNG TRUNG CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 366,
+  "seg": [
+   119,
+   131
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "f",
+  "group": "init",
+  "vid": "HniPp5Al3Ys",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"b p m f\" | PHÁT ÂM TIẾNG TRUNG CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 366,
+  "seg": [
+   131,
+   186
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "d",
+  "group": "init",
+  "vid": "vOWBeYhpPT0",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"d t n l\" | PHÁT ÂM TIẾNG TRUNG CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 397,
+  "seg": [
+   37,
+   63
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "t",
+  "group": "init",
+  "vid": "vOWBeYhpPT0",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"d t n l\" | PHÁT ÂM TIẾNG TRUNG CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 397,
+  "seg": [
+   63,
+   104
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "n",
+  "group": "init",
+  "vid": "vOWBeYhpPT0",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"d t n l\" | PHÁT ÂM TIẾNG TRUNG CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 397,
+  "seg": [
+   104,
+   132
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "l",
+  "group": "init",
+  "vid": "vOWBeYhpPT0",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"d t n l\" | PHÁT ÂM TIẾNG TRUNG CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 397,
+  "seg": [
+   132,
+   155
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "g",
+  "group": "init",
+  "vid": "-N6Q1Rb5m2Q",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"g k h\" | PHÁT ÂM TIẾNG TRUNG | CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 379,
+  "seg": [
+   35,
+   57
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "k",
+  "group": "init",
+  "vid": "-N6Q1Rb5m2Q",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"g k h\" | PHÁT ÂM TIẾNG TRUNG | CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 379,
+  "seg": [
+   57,
+   87
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "h",
+  "group": "init",
+  "vid": "-N6Q1Rb5m2Q",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"g k h\" | PHÁT ÂM TIẾNG TRUNG | CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 379,
+  "seg": [
+   87,
+   165
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "j",
+  "group": "init",
+  "vid": "m4i2XSvdWyw",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"j q x\" | PHÁT ÂM TIẾNG TRUNG | CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 527,
+  "seg": [
+   33,
+   103
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "q",
+  "group": "init",
+  "vid": "m4i2XSvdWyw",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"j q x\" | PHÁT ÂM TIẾNG TRUNG | CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 527,
+  "seg": [
+   103,
+   206
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "x",
+  "group": "init",
+  "vid": "m4i2XSvdWyw",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"j q x\" | PHÁT ÂM TIẾNG TRUNG | CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 527,
+  "seg": [
+   206,
+   231
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "zh",
+  "group": "init",
+  "vid": "nbAAZBcUS-w",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"zh ch sh r\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 416,
+  "seg": [
+   32,
+   76
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ch",
+  "group": "init",
+  "vid": "nbAAZBcUS-w",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"zh ch sh r\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 416,
+  "seg": [
+   76,
+   98
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "sh",
+  "group": "init",
+  "vid": "nbAAZBcUS-w",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"zh ch sh r\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 416,
+  "seg": [
+   98,
+   118
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "r",
+  "group": "init",
+  "vid": "nbAAZBcUS-w",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"zh ch sh r\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 416,
+  "seg": [
+   118,
+   150
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "z",
+  "group": "init",
+  "vid": "8IxbS_WhP5U",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"z c s\" | PHÁT ÂM TIẾNG TRUNG | CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 470,
+  "seg": [
+   33,
+   113
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "c",
+  "group": "init",
+  "vid": "8IxbS_WhP5U",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"z c s\" | PHÁT ÂM TIẾNG TRUNG | CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 470,
+  "seg": [
+   113,
+   207
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "s",
+  "group": "init",
+  "vid": "8IxbS_WhP5U",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH MẪU \"z c s\" | PHÁT ÂM TIẾNG TRUNG | CHINESE PRONUNCIATION | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 470,
+  "seg": [
+   207,
+   236
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "a",
+  "group": "fin",
+  "vid": "a_Jp8WX_rG0",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"a e er o i u ü\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 653,
+  "seg": [
+   224,
+   248
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "o",
+  "group": "fin",
+  "vid": "a_Jp8WX_rG0",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"a e er o i u ü\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 653,
+  "seg": [
+   288,
+   353
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "e",
+  "group": "fin",
+  "vid": "a_Jp8WX_rG0",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"a e er o i u ü\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 653,
+  "seg": [
+   248,
+   277
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "i",
+  "group": "fin",
+  "vid": "a_Jp8WX_rG0",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"a e er o i u ü\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 653,
+  "seg": [
+   353,
+   398
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "u",
+  "group": "fin",
+  "vid": "a_Jp8WX_rG0",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"a e er o i u ü\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 653,
+  "seg": [
+   398,
+   437
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ü",
+  "group": "fin",
+  "vid": "a_Jp8WX_rG0",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"a e er o i u ü\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 653,
+  "seg": [
+   437,
+   572
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ai",
+  "group": "fin",
+  "vid": "oOEyuoWyQX8",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ai ao an ang ei en eng ou ong\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 453,
+  "seg": [
+   41,
+   66
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ei",
+  "group": "fin",
+  "vid": "oOEyuoWyQX8",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ai ao an ang ei en eng ou ong\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 453,
+  "seg": [
+   156,
+   165
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ao",
+  "group": "fin",
+  "vid": "oOEyuoWyQX8",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ai ao an ang ei en eng ou ong\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 453,
+  "seg": [
+   66,
+   90
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ou",
+  "group": "fin",
+  "vid": "oOEyuoWyQX8",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ai ao an ang ei en eng ou ong\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 453,
+  "seg": [
+   202,
+   217
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "an",
+  "group": "fin",
+  "vid": "oOEyuoWyQX8",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ai ao an ang ei en eng ou ong\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 453,
+  "seg": [
+   90,
+   120
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "en",
+  "group": "fin",
+  "vid": "oOEyuoWyQX8",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ai ao an ang ei en eng ou ong\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 453,
+  "seg": [
+   165,
+   184
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ang",
+  "group": "fin",
+  "vid": "oOEyuoWyQX8",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ai ao an ang ei en eng ou ong\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 453,
+  "seg": [
+   120,
+   156
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "eng",
+  "group": "fin",
+  "vid": "oOEyuoWyQX8",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ai ao an ang ei en eng ou ong\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 453,
+  "seg": [
+   184,
+   202
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ia",
+  "group": "fin",
+  "vid": "TOu1ASGWah4",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ia iao ian iang ie iou in ing iong\" PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 797,
+  "seg": [
+   60,
+   100
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ie",
+  "group": "fin",
+  "vid": "TOu1ASGWah4",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ia iao ian iang ie iou in ing iong\" PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 797,
+  "seg": [
+   245,
+   273
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "üe",
+  "group": "fin",
+  "vid": "eKZYrYPMftc",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"üan üe ün\" | PHÁT ÂM TIẾNG TRUNG | CHINESE PRONUNCIATION| TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 415,
+  "seg": [
+   75,
+   102
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "iao",
+  "group": "fin",
+  "vid": "TOu1ASGWah4",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ia iao ian iang ie iou in ing iong\" PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 797,
+  "seg": [
+   100,
+   131
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "iu",
+  "group": "fin",
+  "vid": "TOu1ASGWah4",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ia iao ian iang ie iou in ing iong\" PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 797,
+  "seg": [
+   273,
+   347
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ian",
+  "group": "fin",
+  "vid": "TOu1ASGWah4",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ia iao ian iang ie iou in ing iong\" PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 797,
+  "seg": [
+   131,
+   174
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "in",
+  "group": "fin",
+  "vid": "TOu1ASGWah4",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ia iao ian iang ie iou in ing iong\" PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 797,
+  "seg": [
+   347,
+   389
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "iang",
+  "group": "fin",
+  "vid": "TOu1ASGWah4",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ia iao ian iang ie iou in ing iong\" PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 797,
+  "seg": [
+   174,
+   212
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ing",
+  "group": "fin",
+  "vid": "TOu1ASGWah4",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ia iao ian iang ie iou in ing iong\" PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 797,
+  "seg": [
+   389,
+   428
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "iong",
+  "group": "fin",
+  "vid": "TOu1ASGWah4",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ia iao ian iang ie iou in ing iong\" PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 797,
+  "seg": [
+   428,
+   460
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ua",
+  "group": "fin",
+  "vid": "eew8ti0VY2M",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ua uai uan uang uei uen ueng uo\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 518,
+  "seg": [
+   33,
+   65
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "uo",
+  "group": "fin",
+  "vid": "eew8ti0VY2M",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ua uai uan uang uei uen ueng uo\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 518,
+  "seg": [
+   295,
+   316
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "uai",
+  "group": "fin",
+  "vid": "eew8ti0VY2M",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ua uai uan uang uei uen ueng uo\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 518,
+  "seg": [
+   65,
+   91
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ui",
+  "group": "fin",
+  "vid": "eew8ti0VY2M",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ua uai uan uang uei uen ueng uo\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 518,
+  "seg": [
+   182,
+   223
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "uan",
+  "group": "fin",
+  "vid": "eew8ti0VY2M",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ua uai uan uang uei uen ueng uo\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 518,
+  "seg": [
+   91,
+   114
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "üan",
+  "group": "fin",
+  "vid": "eKZYrYPMftc",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"üan üe ün\" | PHÁT ÂM TIẾNG TRUNG | CHINESE PRONUNCIATION| TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 415,
+  "seg": [
+   41,
+   75
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "un",
+  "group": "fin",
+  "vid": "eew8ti0VY2M",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ua uai uan uang uei uen ueng uo\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 518,
+  "seg": [
+   223,
+   268
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ün",
+  "group": "fin",
+  "vid": "eKZYrYPMftc",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"üan üe ün\" | PHÁT ÂM TIẾNG TRUNG | CHINESE PRONUNCIATION| TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 415,
+  "seg": [
+   102,
+   136
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "uang",
+  "group": "fin",
+  "vid": "eew8ti0VY2M",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ua uai uan uang uei uen ueng uo\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 518,
+  "seg": [
+   114,
+   139
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ueng",
+  "group": "fin",
+  "vid": "eew8ti0VY2M",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ua uai uan uang uei uen ueng uo\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 518,
+  "seg": [
+   268,
+   295
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "er",
+  "group": "fin",
+  "vid": "a_Jp8WX_rG0",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"a e er o i u ü\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 653,
+  "seg": [
+   277,
+   288
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "ong",
+  "group": "fin",
+  "vid": "oOEyuoWyQX8",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "VẬN MẪU \"ai ao an ang ei en eng ou ong\" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 453,
+  "seg": [
+   217,
+   242
+  ],
+  "kind": "per-sound",
+  "groupLabel": "vận mẫu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "thanh 1",
+  "group": "tone",
+  "vid": "q_d3WrOdpI8",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "4 THANH ĐIỆU CƠ BẢN \" ˉ ˊ ˇ ˋ \" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 651,
+  "seg": [
+   76,
+   141
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh điệu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "thanh 2",
+  "group": "tone",
+  "vid": "q_d3WrOdpI8",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "4 THANH ĐIỆU CƠ BẢN \" ˉ ˊ ˇ ˋ \" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 651,
+  "seg": [
+   141,
+   196
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh điệu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "thanh 3",
+  "group": "tone",
+  "vid": "q_d3WrOdpI8",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "4 THANH ĐIỆU CƠ BẢN \" ˉ ˊ ˇ ˋ \" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 651,
+  "seg": [
+   196,
+   329
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh điệu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "thanh 4",
+  "group": "tone",
+  "vid": "q_d3WrOdpI8",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "4 THANH ĐIỆU CƠ BẢN \" ˉ ˊ ˇ ˋ \" | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 651,
+  "seg": [
+   329,
+   379
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh điệu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ },
+ {
+  "sym": "thanh nhẹ",
+  "group": "tone",
+  "vid": "Xc8lCjh0WDQ",
+  "vch": "Weiwei Chinese 炜炜中文",
+  "title": "THANH NHẸ & CÁC QUY TẮC BIẾN ĐIỆU | PHÁT ÂM TIẾNG TRUNG | TIẾNG TRUNG CHO NGƯỜI MỚI BẮT ĐẦU",
+  "dur": 753,
+  "seg": [
+   54,
+   296
+  ],
+  "kind": "per-sound",
+  "groupLabel": "thanh điệu",
+  "note": "Đoạn riêng từng âm: chapters do chính tác giả ghi (yt-dlp --dump-json, client android, 28/11/2026: title/channel/duration/chapters). Video dạy bằng tiếng Việt (tiêu đề + nội dung tiếng Việt), dạng slide + sơ đồ khẩu hình/đường thanh điệu, KHÔNG có giáo viên hiện hình (đã kiểm bằng mắt qua frame trích bằng ffmpeg ở video b p m f, a e er o i u ü và 4 thanh điệu) nên caption không ghi 'thấy rõ miệng'."
+ }
+]

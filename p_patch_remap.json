@@ -1,0 +1,5370 @@
+[
+ {
+  "block": 0,
+  "han": "一",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "一百",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "七",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "丈夫",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "三",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "三十",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "下午",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "中午",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 19,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 19,
+   "card": 19,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 1,
+  "han": "中午",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 6,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 19,
+   "card": 19,
+   "block": 0
+  },
+  "exSource": {
+   "set": 19,
+   "card": 19,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 0,
+  "han": "九",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "也",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "书",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "了",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "二",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "二十",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "五",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "人",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "什么",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "今天",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 19,
+   "card": 13,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 1,
+  "han": "今天",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 9,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 19,
+   "card": 13,
+   "block": 0
+  },
+  "exSource": {
+   "set": 19,
+   "card": 13,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 0,
+  "han": "他",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "他们",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "会",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "你",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "你们",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "儿子",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "八",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "公共汽车",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "公园",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "六",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "再见",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "写",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "冷",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "出租车",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "分",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "分钟",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "前面",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 19,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "包子",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "十",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "十一",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "十二",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "千",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "去",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "叫",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "右",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "吃",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "同学",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "名字",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "听",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "咖啡",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 13,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 29,
+   "card": 7,
+   "block": 2
+  },
+  "exSource": {
+   "set": 29,
+   "card": 7,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 2,
+  "han": "咖啡",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 29,
+   "card": 7,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 2,
+  "han": "咸",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 29,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "哥哥",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "商店",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "喜欢",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "喝",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "四",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "回",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "回答",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "圆",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "地铁",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "外公",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "外婆",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "多",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "大",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "太",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "女",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "女儿",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "奶奶",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "她",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "好吃",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 17,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 29,
+   "card": 13,
+   "block": 2
+  },
+  "exSource": {
+   "set": 29,
+   "card": 13,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "好吃",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 29,
+   "card": 13,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 0,
+  "han": "妈妈",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "妹妹",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "妻子",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "姐姐",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "姓",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "学习",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "学校",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "学生",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "孩子",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "家",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 19,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 18,
+   "card": 19,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 2,
+  "han": "家",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 8,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 18,
+   "card": 19,
+   "block": 0
+  },
+  "exSource": {
+   "set": 18,
+   "card": 19,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 2,
+  "han": "家人",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "对不起",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "小",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "小时",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "左",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "干净",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "年",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "弟弟",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "慢",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "我",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "我们",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "教室",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "新",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "方",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "旧",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "早",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "早上",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 19,
+   "card": 17,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 1,
+  "han": "早上",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 5,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 19,
+   "card": 17,
+   "block": 0
+  },
+  "exSource": {
+   "set": 19,
+   "card": 17,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 1,
+  "han": "时候",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "明天",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "星期",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "昨天",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "晚上",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 19,
+   "card": 18,
+   "exLen": 6
+  }
+ },
+ {
+  "block": 1,
+  "han": "晚上",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 8,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 19,
+   "card": 18,
+   "block": 0
+  },
+  "exSource": {
+   "set": 19,
+   "card": 18,
+   "exLen": 6
+  }
+ },
+ {
+  "block": 1,
+  "han": "月",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 27,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "朋友",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "本子",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "来",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "桌子",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "桥",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "椅子",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "比",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "水",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 20,
+   "card": 3,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 2,
+  "han": "水",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 5,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 20,
+   "card": 3,
+   "block": 0
+  },
+  "exSource": {
+   "set": 20,
+   "card": 3,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 0,
+  "han": "水果",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 20,
+   "card": 14,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 2,
+  "han": "水果",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 8,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 20,
+   "card": 14,
+   "block": 0
+  },
+  "exSource": {
+   "set": 20,
+   "card": 14,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 0,
+  "han": "汉语",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 19,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "没关系",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "渴",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 19,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 20,
+   "card": 19,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "渴",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 15,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 20,
+   "card": 19,
+   "block": 0
+  },
+  "exSource": {
+   "set": 20,
+   "card": 19,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "漂亮",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 16,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "火车",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "点",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "热",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "爷爷",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "爸爸",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "牛奶",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 20,
+   "card": 11,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "牛奶",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 1,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 20,
+   "card": 11,
+   "block": 0
+  },
+  "exSource": {
+   "set": 20,
+   "card": 11,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 0,
+  "han": "现在",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 16,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 27,
+   "card": 17,
+   "block": 1
+  },
+  "exSource": {
+   "set": 27,
+   "card": 17,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 1,
+  "han": "现在",
+  "level": "HSK1",
+  "oldSet": 27,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 16,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 27,
+   "card": 17,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 2,
+  "han": "甜",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 29,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "男",
+  "level": "HSK1",
+  "oldSet": 18,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 18,
+  "newCard": 16,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "白色",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "百",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "短",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "矮",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "笔",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "米饭",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 20,
+   "card": 4,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 2,
+  "han": "米饭",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 3,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 20,
+   "card": 4,
+   "block": 0
+  },
+  "exSource": {
+   "set": 20,
+   "card": 4,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 2,
+  "han": "红色",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "给",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "绿色",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "老师",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "肉",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 15,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 29,
+   "card": 11,
+   "block": 2
+  },
+  "exSource": {
+   "set": 29,
+   "card": 11,
+   "exLen": 6
+  }
+ },
+ {
+  "block": 2,
+  "han": "肉",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 29,
+   "card": 11,
+   "exLen": 6
+  }
+ },
+ {
+  "block": 2,
+  "han": "脏",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "自行车",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "苹果",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 20,
+   "card": 8,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "苹果",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 9,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 20,
+   "card": 8,
+   "block": 0
+  },
+  "exSource": {
+   "set": 20,
+   "card": 8,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 0,
+  "han": "茶",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 20,
+   "card": 12,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "茶",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 6,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 20,
+   "card": 12,
+   "block": 0
+  },
+  "exSource": {
+   "set": 20,
+   "card": 12,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "菜",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 29,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "蓝色",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "街",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "要",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "认识",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "说",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "请",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "请问",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "读",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "课",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "谢谢",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "贵姓",
+  "level": "HSK1",
+  "oldSet": 30,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 30,
+  "newCard": 16,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "走",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "路",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "近",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "这",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "远",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 16,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "酸",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 29,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "长",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "问",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 16,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "零",
+  "level": "HSK1",
+  "oldSet": 19,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 19,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "面包",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 29,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "面条",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 5,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 29,
+   "card": 4,
+   "block": 2
+  },
+  "exSource": {
+   "set": 29,
+   "card": 4,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 2,
+  "han": "面条",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 29,
+   "card": 4,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 2,
+  "han": "颜色",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 19,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "飞机",
+  "level": "HSK1",
+  "oldSet": 22,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 22,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "饭",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "饱",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 29,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "饺子",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "饿",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 20,
+   "card": 18,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "饿",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 14,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 20,
+   "card": 18,
+   "block": 0
+  },
+  "exSource": {
+   "set": 20,
+   "card": 18,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 0,
+  "han": "香蕉",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 20,
+   "card": 9,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "香蕉",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 10,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 20,
+   "card": 9,
+   "block": 0
+  },
+  "exSource": {
+   "set": 20,
+   "card": 9,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "高",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "高兴",
+  "level": "HSK1",
+  "oldSet": 37,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 37,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "鱼",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 16,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "鸡蛋",
+  "level": "HSK1",
+  "oldSet": 20,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 20,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 20,
+   "card": 10,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 2,
+  "han": "鸡蛋",
+  "level": "HSK1",
+  "oldSet": 29,
+  "oldCard": 2,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 20,
+   "card": 10,
+   "block": 0
+  },
+  "exSource": {
+   "set": 20,
+   "card": 10,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 2,
+  "han": "黄色",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 0,
+  "han": "黑板",
+  "level": "HSK1",
+  "oldSet": 21,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 21,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 70,
+   "card": 11,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 2,
+  "han": "黑色",
+  "level": "HSK1",
+  "oldSet": 28,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 28,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "下雨",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 3,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 32,
+   "card": 4,
+   "block": 2
+  },
+  "exSource": {
+   "set": 32,
+   "card": 4,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "下雨",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 32,
+   "card": 4,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 1,
+  "han": "下雪",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 23,
+   "card": 4,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 2,
+  "han": "下雪",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 5,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 23,
+   "card": 4,
+   "block": 1
+  },
+  "exSource": {
+   "set": 23,
+   "card": 4,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 2,
+  "han": "中号",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "云",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "付钱",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "便宜",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 11,
+   "card": 13,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "信用卡",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "公共汽车",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 11,
+   "card": 1,
+   "exLen": 12
+  }
+ },
+ {
+  "block": 2,
+  "han": "公斤",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "冬天",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 23,
+   "card": 14,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 2,
+  "han": "冬天",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 3,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 23,
+   "card": 14,
+   "block": 1
+  },
+  "exSource": {
+   "set": 23,
+   "card": 14,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 1,
+  "han": "冷",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 7,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 32,
+   "card": 10,
+   "block": 2
+  },
+  "exSource": {
+   "set": 32,
+   "card": 10,
+   "exLen": 6
+  }
+ },
+ {
+  "block": 2,
+  "han": "冷",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 32,
+   "card": 10,
+   "exLen": 6
+  }
+ },
+ {
+  "block": 1,
+  "han": "凉快",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 9,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 32,
+   "card": 11,
+   "block": 2
+  },
+  "exSource": {
+   "set": 32,
+   "card": 11,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 2,
+  "han": "凉快",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 32,
+   "card": 11,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 3,
+  "han": "出租车",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 33,
+   "card": 2,
+   "exLen": 10
+  }
+ },
+ {
+  "block": 2,
+  "han": "刮风",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 32,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "十字路口",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 33,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "卧室",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "厕所",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "厨房",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "合适",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "商店",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 11,
+   "card": 11,
+   "exLen": 10
+  }
+ },
+ {
+  "block": 3,
+  "han": "地图",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 33,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "地铁",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 33,
+   "card": 1,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 3,
+  "han": "堵车",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 33,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "夏天",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 23,
+   "card": 12,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "夏天",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 1,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 23,
+   "card": 12,
+   "block": 1
+  },
+  "exSource": {
+   "set": 23,
+   "card": 12,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 2,
+  "han": "大号",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "天气",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "天气预报",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 32,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "太阳",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "季节",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 15,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 32,
+   "card": 18,
+   "block": 2
+  },
+  "exSource": {
+   "set": 32,
+   "card": 18,
+   "exLen": 11
+  }
+ },
+ {
+  "block": 2,
+  "han": "季节",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 32,
+   "card": 18,
+   "exLen": 11
+  }
+ },
+ {
+  "block": 1,
+  "han": "客厅",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "小号",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "市场",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "帽子",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "干燥",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 32,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "床",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "度",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 16,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 32,
+   "card": 17,
+   "block": 2
+  },
+  "exSource": {
+   "set": 32,
+   "card": 17,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 2,
+  "han": "度",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 16,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 32,
+   "card": 17,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 3,
+  "han": "开车",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 33,
+   "card": 15,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 1,
+  "han": "房子",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "房间",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "打折",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 19,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 11,
+   "card": 19,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 2,
+  "han": "找钱",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 31,
+   "card": 5,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 3,
+  "han": "摩托车",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 33,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "斤",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "新鲜",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "方向",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 33,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "春天",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 11,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 32,
+   "card": 0,
+   "block": 2
+  },
+  "exSource": {
+   "set": 32,
+   "card": 0,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 2,
+  "han": "春天",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 32,
+   "card": 0,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 1,
+  "han": "晴天",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 23,
+   "card": 1,
+   "exLen": 13
+  }
+ },
+ {
+  "block": 2,
+  "han": "晴天",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 7,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 23,
+   "card": 1,
+   "block": 1
+  },
+  "exSource": {
+   "set": 23,
+   "card": 1,
+   "exLen": 13
+  }
+ },
+ {
+  "block": 1,
+  "han": "暖和",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 23,
+   "card": 10,
+   "exLen": 6
+  }
+ },
+ {
+  "block": 2,
+  "han": "暖和",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 12,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 23,
+   "card": 10,
+   "block": 1
+  },
+  "exSource": {
+   "set": 23,
+   "card": 10,
+   "exLen": 6
+  }
+ },
+ {
+  "block": 1,
+  "han": "月亮",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 19,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "机场",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 33,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "楼",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "气候",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 32,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "沙发",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "温度",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 23,
+   "card": 17,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 2,
+  "han": "温度",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 16,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 23,
+   "card": 17,
+   "block": 1
+  },
+  "exSource": {
+   "set": 23,
+   "card": 17,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 2,
+  "han": "潮湿",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 32,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "火车",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 11,
+   "card": 3,
+   "exLen": 12
+  }
+ },
+ {
+  "block": 3,
+  "han": "火车站",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 33,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "热",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 8,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 32,
+   "card": 9,
+   "block": 2
+  },
+  "exSource": {
+   "set": 32,
+   "card": 9,
+   "exLen": 6
+  }
+ },
+ {
+  "block": 2,
+  "han": "热",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 32,
+   "card": 9,
+   "exLen": 6
+  }
+ },
+ {
+  "block": 1,
+  "han": "电梯",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 19,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "电脑",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "电视",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "电话",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "秋天",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 23,
+   "card": 13,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 2,
+  "han": "秋天",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 2,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 23,
+   "card": 13,
+   "block": 1
+  },
+  "exSource": {
+   "set": 23,
+   "card": 13,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 1,
+  "han": "窗户",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "红绿灯",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 11,
+   "card": 10,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 3,
+  "han": "自行车",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 11,
+   "card": 6,
+   "exLen": 10
+  }
+ },
+ {
+  "block": 3,
+  "han": "街",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 33,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "衣服",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "袋子",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "讲价",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "试",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "质量",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "贵",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 11,
+   "card": 14,
+   "exLen": 12
+  }
+ },
+ {
+  "block": 3,
+  "han": "走路",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 11,
+   "card": 8,
+   "exLen": 11
+  }
+ },
+ {
+  "block": 3,
+  "han": "路",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 33,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "车站",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 33,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "过马路",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 33,
+   "card": 17,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 1,
+  "han": "钥匙",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 16,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 2,
+  "han": "钱包",
+  "level": "HSK2",
+  "oldSet": 31,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 31,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "镜子",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "门",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "阴天",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 23,
+   "card": 2,
+   "exLen": 11
+  }
+ },
+ {
+  "block": 2,
+  "han": "阴天",
+  "level": "HSK2",
+  "oldSet": 32,
+  "oldCard": 8,
+  "action": "SUPERSEDED",
+  "newSet": null,
+  "newCard": null,
+  "winnerFrom": {
+   "set": 23,
+   "card": 2,
+   "block": 1
+  },
+  "exSource": {
+   "set": 23,
+   "card": 2,
+   "exLen": 11
+  }
+ },
+ {
+  "block": 1,
+  "han": "鞋",
+  "level": "HSK2",
+  "oldSet": 24,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 24,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "风",
+  "level": "HSK2",
+  "oldSet": 23,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 23,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "飞机",
+  "level": "HSK2",
+  "oldSet": 33,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 11,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 11,
+   "card": 4,
+   "exLen": 13
+  }
+ },
+ {
+  "block": 3,
+  "han": "严重",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 34,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 40,
+   "card": 19,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 1,
+  "han": "交通",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 44,
+   "card": 2,
+   "exLen": 13
+  }
+ },
+ {
+  "block": 1,
+  "han": "人口",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 19,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "任务",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "休息",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 14,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 14,
+   "card": 12,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 1,
+  "han": "保护",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 26,
+   "card": 9,
+   "exLen": 10
+  }
+ },
+ {
+  "block": 3,
+  "han": "健康",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 34,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 34,
+   "card": 13,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 1,
+  "han": "兴趣",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 41,
+   "card": 19,
+   "exLen": 10
+  }
+ },
+ {
+  "block": 1,
+  "han": "农村",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 26,
+   "card": 17,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 3,
+  "han": "办公室",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 12,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 12,
+   "card": 17,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 3,
+  "han": "加班",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 12,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 12,
+   "card": 18,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 3,
+  "han": "努力",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 41,
+   "card": 0,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 3,
+  "han": "医生",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 34,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "医院",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 14,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 14,
+   "card": 10,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 3,
+  "han": "发烧",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 14,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 14,
+   "card": 3,
+   "exLen": 11
+  }
+ },
+ {
+  "block": 3,
+  "han": "合作",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 35,
+   "card": 16,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 3,
+  "han": "同事",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 12,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 12,
+   "card": 15,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 1,
+  "han": "吵",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "咳嗽",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 14,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 14,
+   "card": 4,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 1,
+  "han": "唱歌",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "回收",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "垃圾",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "城市",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 16,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 44,
+   "card": 0,
+   "exLen": 13
+  }
+ },
+ {
+  "block": 3,
+  "han": "失败",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 41,
+   "card": 2,
+   "exLen": 14
+  }
+ },
+ {
+  "block": 3,
+  "han": "头疼",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 14,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 14,
+   "card": 5,
+   "exLen": 13
+  }
+ },
+ {
+  "block": 3,
+  "han": "奖金",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "安静",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "小说",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "工资",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "干净",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "开会",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "感冒",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 14,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 14,
+   "card": 2,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 3,
+  "han": "成功",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 41,
+   "card": 1,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 3,
+  "han": "护士",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 34,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "报告",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "招聘",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "收集",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "树",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "检查",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 34,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "棋",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "植物",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 26,
+   "card": 10,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 1,
+  "han": "歌曲",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "污染",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 26,
+   "card": 1,
+   "exLen": 10
+  }
+ },
+ {
+  "block": 1,
+  "han": "河",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "治疗",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 34,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "游戏",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "游泳",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "湖",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "照相",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 16,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "爱好",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 42,
+   "card": 16,
+   "exLen": 10
+  }
+ },
+ {
+  "block": 1,
+  "han": "环境",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 40,
+   "card": 6,
+   "exLen": 12
+  }
+ },
+ {
+  "block": 3,
+  "han": "生病",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 14,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 14,
+   "card": 1,
+   "exLen": 12
+  }
+ },
+ {
+  "block": 1,
+  "han": "电影",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "电视剧",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "疼",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 14,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 34,
+   "card": 16,
+   "exLen": 7
+  }
+ },
+ {
+  "block": 3,
+  "han": "病人",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 34,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "空气",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "简历",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "篮球",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "经理",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "经验",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 41,
+   "card": 3,
+   "exLen": 11
+  }
+ },
+ {
+  "block": 3,
+  "han": "肚子疼",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 14,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 14,
+   "card": 6,
+   "exLen": 11
+  }
+ },
+ {
+  "block": 3,
+  "han": "能力",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 35,
+   "card": 15,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 3,
+  "han": "舒服",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 14,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 14,
+   "card": 17,
+   "exLen": 10
+  }
+ },
+ {
+  "block": 1,
+  "han": "节约",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 44,
+   "card": 5,
+   "exLen": 10
+  }
+ },
+ {
+  "block": 1,
+  "han": "花",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "草",
+  "level": "HSK3",
+  "oldSet": 26,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 26,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "药",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 14,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 14,
+   "card": 7,
+   "exLen": 9
+  }
+ },
+ {
+  "block": 3,
+  "han": "药店",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 34,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "表演",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "观众",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 19,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "请假",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 12,
+  "newCard": 19,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 12,
+   "card": 19,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 1,
+  "han": "足球",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "跑步",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "跳舞",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "辞职",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "钓鱼",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "锻炼",
+  "level": "HSK3",
+  "oldSet": 34,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 14,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 14,
+   "card": 13,
+   "exLen": 13
+  }
+ },
+ {
+  "block": 3,
+  "han": "面试",
+  "level": "HSK3",
+  "oldSet": 35,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 35,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 1,
+  "han": "音乐",
+  "level": "HSK3",
+  "oldSet": 25,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 25,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "习惯",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 9,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 9,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "交通",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 15,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 15,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 36,
+   "card": 15,
+   "exLen": 8
+  }
+ },
+ {
+  "block": 3,
+  "han": "人口",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 12,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 12,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "传统",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 8,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 8,
+  "winnerFrom": null,
+  "exSource": {
+   "set": 36,
+   "card": 8,
+   "exLen": 10
+  }
+ },
+ {
+  "block": 3,
+  "han": "公民",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 19,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 19,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "农村",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 14,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 14,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "回收",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 3,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 3,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "垃圾",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 2,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 2,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "城市",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 13,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 13,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "安全",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 16,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 16,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "政府",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 18,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 18,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "教育",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 10,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 10,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "文化",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 7,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 7,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "污染",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 1,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 1,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "法律",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 17,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 17,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "浪费",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 5,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 5,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "环境",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 0,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 0,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "社会",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 6,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 6,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "经济",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 11,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 11,
+  "winnerFrom": null,
+  "exSource": null
+ },
+ {
+  "block": 3,
+  "han": "节约",
+  "level": "HSK4",
+  "oldSet": 36,
+  "oldCard": 4,
+  "action": "WINNER",
+  "newSet": 36,
+  "newCard": 4,
+  "winnerFrom": null,
+  "exSource": null
+ }
+]

@@ -1,0 +1,2772 @@
+[
+ {
+  "name": "Thì hiện tại và quá khứ trong email công sở",
+  "level": "450",
+  "explain": "Ví dụ trước: 'I write to confirm the meeting.' (Tôi viết để xác nhận cuộc họp.) 'I wrote to you yesterday.' (Tôi đã viết cho bạn hôm qua.) Quy tắc: hiện tại đơn dùng cho thói quen, việc lặp lại và câu mở đầu email trang trọng (I write to…); hiện tại tiếp diễn dùng cho việc đang diễn ra quanh lúc viết (I am writing to…); quá khứ đơn dùng cho việc đã xong hẳn và có mốc thời gian cụ thể. Trong email TOEIC, cứ thấy 'yesterday / last week / ago' thì chia quá khứ, không dùng hiện tại.",
+  "examples": [
+   {
+    "t": "'I write to confirm the meeting.' (Tôi viết để xác nhận cuộc họp.)",
+    "s": "I write to confirm the meeting."
+   },
+   {
+    "t": "'I wrote to you yesterday.' (Tôi đã viết cho bạn hôm qua.)",
+    "s": "I wrote to you yesterday."
+   }
+  ],
+  "rule": "hiện tại đơn dùng cho thói quen, việc lặp lại và câu mở đầu email trang trọng (I write to…); hiện tại tiếp diễn dùng cho việc đang diễn ra quanh lúc viết (I am writing to…); quá khứ đơn dùng cho việc đã xong hẳn và có mốc thời gian cụ thể. Trong email TOEIC, cứ thấy 'yesterday / last week / ago' thì chia quá khứ, không dùng hiện tại.",
+  "tenseTable": [
+   [
+    "Hiện tại đơn",
+    "Thói quen, việc lặp lại; mở đầu email trang trọng",
+    "usually, every week, always",
+    "I write to confirm the meeting. / We send the report every Friday."
+   ],
+   [
+    "Hiện tại tiếp diễn",
+    "Việc đang diễn ra quanh lúc viết",
+    "now, at the moment, currently",
+    "I am writing to ask about the contract. / We are preparing the report now."
+   ],
+   [
+    "Quá khứ đơn",
+    "Việc đã xong hẳn, có mốc thời gian cụ thể",
+    "yesterday, last week, ago",
+    "I wrote to you yesterday. / We met last Monday."
+   ]
+  ],
+  "quiz": [
+   {
+    "q": "I ___ to confirm the meeting.",
+    "o": [
+     "writing",
+     "write",
+     "wrote"
+    ],
+    "a": 1,
+    "why": "Viết để xác nhận ngay bây giờ: hiện tại write."
+   },
+   {
+    "q": "She ___ me yesterday about the order.",
+    "o": [
+     "calls",
+     "called",
+     "call"
+    ],
+    "a": 1,
+    "why": "Có 'yesterday' nên dùng quá khứ called."
+   },
+   {
+    "q": "We ___ the report last week.",
+    "o": [
+     "finishes",
+     "finished",
+     "finish"
+    ],
+    "a": 1,
+    "why": "'Last week' là dấu hiệu quá khứ: finished."
+   },
+   {
+    "q": "He ___ in this office now.",
+    "o": [
+     "works",
+     "is working",
+     "worked"
+    ],
+    "a": 1,
+    "why": "'Now' = đang diễn ra lúc nói nên dùng hiện tại tiếp diễn: is working."
+   },
+   {
+    "q": "They ___ the new branch in 2024.",
+    "o": [
+     "open",
+     "opened",
+     "opens"
+    ],
+    "a": 1,
+    "why": "Năm 2024 đã qua: opened."
+   },
+   {
+    "q": "I ___ you an email every Monday.",
+    "o": [
+     "send",
+     "sent",
+     "sending"
+    ],
+    "a": 0,
+    "why": "'Every Monday' là thói quen: send."
+   }
+  ]
+ },
+ {
+  "name": "Câu bị động trong thông báo",
+  "level": "450",
+  "explain": "Nghe ví dụ trước: 'The meeting was postponed.' (Cuộc họp đã bị hoãn.) 'The office will be closed on Monday.' (Văn phòng sẽ đóng cửa vào thứ Hai.) 'The report was sent to all departments.' (Báo cáo đã được gửi tới mọi phòng ban.) 'All visitors are requested to sign in at reception.' (Mọi khách tới đều được yêu cầu ký tên tại quầy lễ tân.) Quy tắc: bị động = be + phân từ 2 (was postponed, will be closed, was sent, are requested). Chia be theo thì và chủ ngữ (is/are/was/were/will be); phân từ 2 không đổi theo chủ ngữ. Khi không cần nói ai làm, thông báo công sở hay dùng bị động.",
+  "examples": [
+   {
+    "t": "'The meeting was postponed.' (Cuộc họp đã bị hoãn.)",
+    "s": "The meeting was postponed."
+   },
+   {
+    "t": "'The office will be closed on Monday.' (Văn phòng sẽ đóng cửa vào thứ Hai.)",
+    "s": "The office will be closed on Monday."
+   },
+   {
+    "t": "'The report was sent to all departments.' (Báo cáo đã được gửi tới mọi phòng ban.)",
+    "s": "The report was sent to all departments."
+   },
+   {
+    "t": "'All visitors are requested to sign in at reception.' (Mọi khách tới đều được yêu cầu ký tên tại quầy lễ tân.)",
+    "s": "All visitors are requested to sign in at reception."
+   }
+  ],
+  "rule": "bị động = be + phân từ 2 (was postponed, will be closed, was sent, are requested). Chia be theo thì và chủ ngữ (is/are/was/were/will be); phân từ 2 không đổi theo chủ ngữ. Khi không cần nói ai làm, thông báo công sở hay dùng bị động.",
+  "quiz": [
+   {
+    "q": "The meeting ___ postponed.",
+    "o": [
+     "was postpone",
+     "was",
+     "is postpone"
+    ],
+    "a": 1,
+    "why": "Bị động quá khứ: was + postponed; đề đã cho 'postponed' nên chỉ cần điền 'was'."
+   },
+   {
+    "q": "The new policy ___ announced tomorrow.",
+    "o": [
+     "is be",
+     "will be",
+     "will"
+    ],
+    "a": 1,
+    "why": "Bị động tương lai: will be announced."
+   },
+   {
+    "q": "All emails ___ answered within one day.",
+    "o": [
+     "are",
+     "is",
+     "be"
+    ],
+    "a": 0,
+    "why": "Chủ ngữ số nhiều 'emails' đi với are."
+   },
+   {
+    "q": "The report ___ by Lan yesterday.",
+    "o": [
+     "wrote",
+     "was written",
+     "is write"
+    ],
+    "a": 1,
+    "why": "Bị động quá khứ: was written by Lan."
+   },
+   {
+    "q": "The office ___ cleaned every evening.",
+    "o": [
+     "be",
+     "is",
+     "are"
+    ],
+    "a": 1,
+    "why": "'The office' số ít: is cleaned."
+   },
+   {
+    "q": "The goods ___ shipped this morning.",
+    "o": [
+     "were",
+     "was",
+     "is"
+    ],
+    "a": 0,
+    "why": "'Goods' số nhiều: were shipped."
+   }
+  ]
+ },
+ {
+  "name": "Mệnh đề quan hệ trong mô tả",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'This is the manager who hired me.' (Đây là quản lý đã tuyển tôi.) 'This is the office which we rented last year.' (Đây là văn phòng mà chúng tôi đã thuê năm ngoái.) Quy tắc: who cho người, which cho vật, that dùng được cho cả hai. Mệnh đề quan hệ đứng ngay sau danh từ nó mô tả.",
+  "examples": [
+   {
+    "t": "'This is the manager who hired me.' (Đây là quản lý đã tuyển tôi.)",
+    "s": "This is the manager who hired me."
+   },
+   {
+    "t": "'This is the office which we rented last year.' (Đây là văn phòng mà chúng tôi đã thuê năm ngoái.)",
+    "s": "This is the office which we rented last year."
+   }
+  ],
+  "rule": "who cho người, which cho vật, that dùng được cho cả hai. Mệnh đề quan hệ đứng ngay sau danh từ nó mô tả.",
+  "quiz": [
+   {
+    "q": "This is the woman ___ helped me.",
+    "o": [
+     "which",
+     "whose",
+     "who"
+    ],
+    "a": 2,
+    "why": "Người phụ nữ: who."
+   },
+   {
+    "q": "This is the report ___ you asked for.",
+    "o": [
+     "who",
+     "that",
+     "whose"
+    ],
+    "a": 1,
+    "why": "Báo cáo là vật, that dùng được."
+   },
+   {
+    "q": "The company ___ we work for is in Hanoi.",
+    "o": [
+     "whom",
+     "which",
+     "who"
+    ],
+    "a": 1,
+    "why": "Công ty là vật: which (that cũng đúng, nhưng trong các lựa chọn này which là đáp án)."
+   },
+   {
+    "q": "He is the engineer ___ designed this bridge.",
+    "o": [
+     "what",
+     "who",
+     "which"
+    ],
+    "a": 1,
+    "why": "Kỹ sư là người: who."
+   },
+   {
+    "q": "The hotel ___ we stayed at was clean.",
+    "o": [
+     "whose",
+     "who",
+     "which"
+    ],
+    "a": 2,
+    "why": "Khách sạn là vật: which."
+   },
+   {
+    "q": "Do you know the man ___ is waiting outside?",
+    "o": [
+     "whose",
+     "who",
+     "which"
+    ],
+    "a": 1,
+    "why": "Người đàn ông: who."
+   }
+  ]
+ },
+ {
+  "name": "Giới từ chỉ thời gian và địa điểm",
+  "level": "450",
+  "explain": "Nghe ví dụ trước: 'The meeting is on Monday at 9 a.m. in Room 3.' (Cuộc họp diễn ra vào thứ Hai lúc 9 giờ sáng tại Phòng 3.) 'The workshop is in June at the Hanoi office.' (Hội thảo diễn ra vào tháng Sáu tại văn phòng Hà Nội.) 'Please submit the form on Friday before 5 p.m.' (Hãy nộp mẫu đơn vào thứ Sáu trước 5 giờ chiều.) Quy tắc: on + ngày (on Monday, on Friday), at + giờ (at 9 a.m., at 5 p.m.), in + tháng/năm/thành phố (in June, in Hanoi). Địa điểm cụ thể trong tòa nhà dùng in (in Room 3, in the office). Thêm: at + đêm/lễ (at night, at Christmas); in + buổi trong ngày (in the morning, in the afternoon).",
+  "examples": [
+   {
+    "t": "'The meeting is on Monday at 9 a.m. in Room 3.' (Cuộc họp diễn ra vào thứ Hai lúc 9 giờ sáng tại Phòng 3.)",
+    "s": "The meeting is on Monday at 9 a.m. in Room 3."
+   },
+   {
+    "t": "'The workshop is in June at the Hanoi office.' (Hội thảo diễn ra vào tháng Sáu tại văn phòng Hà Nội.)",
+    "s": "The workshop is in June at the Hanoi office."
+   },
+   {
+    "t": "'Please submit the form on Friday before 5 p.m.' (Hãy nộp mẫu đơn vào thứ Sáu trước 5 giờ chiều.)",
+    "s": "Please submit the form on Friday before 5 p.m."
+   }
+  ],
+  "rule": "on + ngày (on Monday, on Friday), at + giờ (at 9 a.m., at 5 p.m.), in + tháng/năm/thành phố (in June, in Hanoi). Địa điểm cụ thể trong tòa nhà dùng in (in Room 3, in the office). Thêm: at + đêm/lễ (at night, at Christmas); in + buổi trong ngày (in the morning, in the afternoon).",
+  "quiz": [
+   {
+    "q": "The meeting is ___ Monday.",
+    "o": [
+     "in",
+     "on",
+     "at"
+    ],
+    "a": 1,
+    "why": "Ngày trong tuần dùng on."
+   },
+   {
+    "q": "We start ___ 9 a.m.",
+    "o": [
+     "at",
+     "in",
+     "on"
+    ],
+    "a": 0,
+    "why": "Giờ cụ thể dùng at."
+   },
+   {
+    "q": "She was born ___ June.",
+    "o": [
+     "in",
+     "on",
+     "at"
+    ],
+    "a": 0,
+    "why": "Tháng dùng in."
+   },
+   {
+    "q": "The training is ___ Room 5.",
+    "o": [
+     "on",
+     "at",
+     "in"
+    ],
+    "a": 2,
+    "why": "Trong phòng dùng in."
+   },
+   {
+    "q": "He works ___ Hanoi.",
+    "o": [
+     "at",
+     "in",
+     "on"
+    ],
+    "a": 1,
+    "why": "Thành phố dùng in."
+   },
+   {
+    "q": "The deadline is ___ Friday.",
+    "o": [
+     "on",
+     "at",
+     "in"
+    ],
+    "a": 0,
+    "why": "Ngày dùng on."
+   }
+  ]
+ },
+ {
+  "name": "Từ loại: danh từ, tính từ, trạng từ",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'She is a careful worker.' (careful = tính từ, đứng trước danh từ worker.) 'She works carefully.' (carefully = trạng từ, đứng sau động từ works.) Quy tắc: tính từ bổ nghĩa cho danh từ; trạng từ (thường tận cùng -ly) bổ nghĩa cho động từ. Sau 'very' là tính từ hoặc trạng từ, không phải danh từ.",
+  "examples": [
+   {
+    "t": "'She is a careful worker.' (careful = tính từ, đứng trước danh từ worker.)",
+    "s": "She is a careful worker."
+   },
+   {
+    "t": "'She works carefully.' (carefully = trạng từ, đứng sau động từ works.)",
+    "s": "She works carefully."
+   }
+  ],
+  "rule": "tính từ bổ nghĩa cho danh từ; trạng từ (thường tận cùng -ly) bổ nghĩa cho động từ. Sau 'very' là tính từ hoặc trạng từ, không phải danh từ.",
+  "quiz": [
+   {
+    "q": "She is a ___ worker.",
+    "o": [
+     "care",
+     "careful",
+     "carefully"
+    ],
+    "a": 1,
+    "why": "Trước danh từ worker cần tính từ careful."
+   },
+   {
+    "q": "She works ___.",
+    "o": [
+     "care",
+     "careful",
+     "carefully"
+    ],
+    "a": 2,
+    "why": "Sau động từ works cần trạng từ carefully."
+   },
+   {
+    "q": "This is a ___ decision.",
+    "o": [
+     "quickness",
+     "quick",
+     "quickly"
+    ],
+    "a": 1,
+    "why": "Trước danh từ decision cần tính từ quick."
+   },
+   {
+    "q": "Please speak ___.",
+    "o": [
+     "slowness",
+     "slow",
+     "slowly"
+    ],
+    "a": 2,
+    "why": "Sau động từ speak cần trạng từ slowly."
+   },
+   {
+    "q": "He gave a ___ presentation.",
+    "o": [
+     "clearly",
+     "clarity",
+     "clear"
+    ],
+    "a": 2,
+    "why": "Trước danh từ presentation cần tính từ clear."
+   },
+   {
+    "q": "The team finished the work ___.",
+    "o": [
+     "efficiently",
+     "efficiency",
+     "efficient"
+    ],
+    "a": 0,
+    "why": "Sau động từ finished cần trạng từ efficiently."
+   }
+  ]
+ },
+ {
+  "name": "Liên từ và câu điều kiện trong hợp đồng",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'If you sign today, you will get a discount.' (Nếu bạn ký hôm nay, bạn sẽ được giảm giá.) Quy tắc điều kiện loại 1: If + hiện tại, will + động từ. Liên từ because chỉ lý do (because it rained), so chỉ kết quả (so we stayed), although chỉ nhượng bộ (although it rained, we went).",
+  "examples": [
+   {
+    "t": "'If you sign today, you will get a discount.' (Nếu bạn ký hôm nay, bạn sẽ được giảm giá.)",
+    "s": "If you sign today, you will get a discount."
+   }
+  ],
+  "rule": "điều kiện loại 1: If + hiện tại, will + động từ. Liên từ because chỉ lý do (because it rained), so chỉ kết quả (so we stayed), although chỉ nhượng bộ (although it rained, we went).",
+  "quiz": [
+   {
+    "q": "If you sign today, you ___ a discount.",
+    "o": [
+     "will get",
+     "got",
+     "get"
+    ],
+    "a": 0,
+    "why": "Điều kiện loại 1: If + hiện tại, will + động từ."
+   },
+   {
+    "q": "We stayed home ___ it rained.",
+    "o": [
+     "so",
+     "although",
+     "because"
+    ],
+    "a": 2,
+    "why": "Because chỉ lý do: vì trời mưa."
+   },
+   {
+    "q": "___ it rained, we went to work.",
+    "o": [
+     "Although",
+     "Because",
+     "So"
+    ],
+    "a": 0,
+    "why": "Although mở đầu mệnh đề nhượng bộ: mặc dù trời mưa, chúng tôi vẫn đi làm."
+   },
+   {
+    "q": "If it rains tomorrow, we ___ the meeting indoors.",
+    "o": [
+     "hold",
+     "will hold",
+     "held"
+    ],
+    "a": 1,
+    "why": "Điều kiện loại 1: will hold."
+   },
+   {
+    "q": "She was late ___ the traffic was heavy.",
+    "o": [
+     "but",
+     "because",
+     "although"
+    ],
+    "a": 1,
+    "why": "Because chỉ lý do tắc đường."
+   },
+   {
+    "q": "He studied hard, ___ he passed the test.",
+    "o": [
+     "so",
+     "although",
+     "because"
+    ],
+    "a": 0,
+    "why": "So chỉ kết quả: nên anh ấy đã đỗ."
+   }
+  ]
+ },
+ {
+  "name": "So sánh hơn và so sánh nhất trong mô tả sản phẩm",
+  "level": "450",
+  "explain": "Nghe ví dụ trước: 'This phone is cheaper than that one.' (Điện thoại này rẻ hơn cái kia.) 'This is the cheapest phone in our shop.' (Đây là điện thoại rẻ nhất trong cửa hàng chúng tôi.) Quy tắc: so sánh hơn = tính từ + -er + than (cheaper than); so sánh nhất = the + tính từ + -est (the cheapest). Tính từ dài dùng more/most: more expensive, the most expensive.",
+  "examples": [
+   {
+    "t": "'This phone is cheaper than that one.' (Điện thoại này rẻ hơn cái kia.)",
+    "s": "This phone is cheaper than that one."
+   },
+   {
+    "t": "'This is the cheapest phone in our shop.' (Đây là điện thoại rẻ nhất trong cửa hàng chúng tôi.)",
+    "s": "This is the cheapest phone in our shop."
+   }
+  ],
+  "rule": "so sánh hơn = tính từ + -er + than (cheaper than); so sánh nhất = the + tính từ + -est (the cheapest). Tính từ dài dùng more/most: more expensive, the most expensive.",
+  "quiz": [
+   {
+    "q": "This phone is ___ than that one.",
+    "o": [
+     "cheapest",
+     "cheap",
+     "cheaper"
+    ],
+    "a": 2,
+    "why": "Có than nên dùng so sánh hơn: cheaper than."
+   },
+   {
+    "q": "This is the ___ phone in our shop.",
+    "o": [
+     "cheap",
+     "cheaper",
+     "cheapest"
+    ],
+    "a": 2,
+    "why": "Có the và phạm vi 'in our shop' nên dùng so sánh nhất: the cheapest."
+   },
+   {
+    "q": "This hotel is ___ expensive than that one.",
+    "o": [
+     "much",
+     "more",
+     "most"
+    ],
+    "a": 1,
+    "why": "Tính từ dài expensive dùng more cho so sánh hơn."
+   },
+   {
+    "q": "She is the ___ worker in our team.",
+    "o": [
+     "harder",
+     "hardest",
+     "hard"
+    ],
+    "a": 1,
+    "why": "So sánh nhất: the hardest."
+   },
+   {
+    "q": "My new laptop is faster ___ my old one.",
+    "o": [
+     "than",
+     "that",
+     "then"
+    ],
+    "a": 0,
+    "why": "So sánh hơn dùng than, không phải then (lúc đó)."
+   },
+   {
+    "q": "This is ___ most popular product we sell.",
+    "o": [
+     "the",
+     "an",
+     "a"
+    ],
+    "a": 0,
+    "why": "So sánh nhất luôn có the: the most popular."
+   }
+  ]
+ },
+ {
+  "name": "Mệnh đề quan hệ rút gọn trong mô tả công việc",
+  "level": "750",
+  "explain": "Nghe ví dụ trước: 'The man working in Room 3 is our manager.' (Người đàn ông đang làm việc ở Phòng 3 là quản lý của chúng tôi.) Quy tắc: who is working → working (bỏ who is, giữ V-ing) khi mệnh đề ở thể chủ động và đang diễn ra; who was chosen → chosen (bỏ who was, giữ phân từ 2) khi ở thể bị động.",
+  "examples": [
+   {
+    "t": "'The man working in Room 3 is our manager.' (Người đàn ông đang làm việc ở Phòng 3 là quản lý của chúng tôi.)",
+    "s": "The man working in Room 3 is our manager."
+   }
+  ],
+  "rule": "who is working → working (bỏ who is, giữ V-ing) khi mệnh đề ở thể chủ động và đang diễn ra; who was chosen → chosen (bỏ who was, giữ phân từ 2) khi ở thể bị động.",
+  "quiz": [
+   {
+    "q": "The man ___ in Room 3 is our manager.",
+    "o": [
+     "work",
+     "working",
+     "worked"
+    ],
+    "a": 1,
+    "why": "Rút gọn who is working thành working."
+   },
+   {
+    "q": "The report ___ yesterday is on my desk.",
+    "o": [
+     "writing",
+     "written",
+     "write"
+    ],
+    "a": 1,
+    "why": "Bị động rút gọn: written (được viết)."
+   },
+   {
+    "q": "Students ___ in this course must attend every class.",
+    "o": [
+     "enroll",
+     "enrolling",
+     "enrolled"
+    ],
+    "a": 2,
+    "why": "Học viên 'được ghi danh' — bị động: enrolled."
+   },
+   {
+    "q": "The woman ___ to the client is Ms. Lan.",
+    "o": [
+     "talked",
+     "talk",
+     "talking"
+    ],
+    "a": 2,
+    "why": "Đang nói chuyện — chủ động: talking."
+   },
+   {
+    "q": "Packages ___ this morning will arrive tomorrow.",
+    "o": [
+     "sent",
+     "send",
+     "sending"
+    ],
+    "a": 0,
+    "why": "Gói hàng 'được gửi' — bị động: sent."
+   },
+   {
+    "q": "Anyone ___ help, please call me.",
+    "o": [
+     "needed",
+     "need",
+     "needing"
+    ],
+    "a": 2,
+    "why": "Ai 'cần' giúp — chủ động: needing."
+   }
+  ]
+ },
+ {
+  "name": "Câu gián tiếp trong báo cáo công việc",
+  "level": "750",
+  "explain": "Nghe ví dụ trước: Lan nói: 'I will finish the report tomorrow.' → Lan said she would finish the report the next day. (Lan nói cô ấy sẽ hoàn thành báo cáo vào ngày hôm sau.) Lan nói: 'I am working now.' → She said she was working then. (Cô ấy nói cô ấy đang làm việc lúc đó.) Lan nói: 'I will call you tomorrow.' → He said he would call me the next day. (Anh ấy nói anh ấy sẽ gọi cho tôi vào ngày hôm sau.) Quy tắc: lùi thì (will → would, present → past, present continuous → past continuous: am working → was working), đổi tomorrow → the next day, yesterday → the day before, today → that day, now → then; said + mệnh đề, không dùng dấu ngoặc kép; said that có thể bỏ that, told + tân ngữ (told me that...).",
+  "examples": [
+   {
+    "t": "Lan nói: 'I will finish the report tomorrow.' → Lan said she would finish the report the next day. (Lan nói cô ấy sẽ hoàn thành báo cáo vào ngày hôm sau.)",
+    "s": "I will finish the report tomorrow. Lan said she would finish the report the next day."
+   },
+   {
+    "t": "Lan nói: 'I am working now.' → She said she was working then. (Cô ấy nói cô ấy đang làm việc lúc đó.)",
+    "s": "I am working now. She said she was working then."
+   },
+   {
+    "t": "Lan nói: 'I will call you tomorrow.' → He said he would call me the next day. (Anh ấy nói anh ấy sẽ gọi cho tôi vào ngày hôm sau.)",
+    "s": "I will call you tomorrow. He said he would call me the next day."
+   }
+  ],
+  "rule": "lùi thì (will → would, present → past, present continuous → past continuous: am working → was working), đổi tomorrow → the next day, yesterday → the day before, today → that day, now → then; said + mệnh đề, không dùng dấu ngoặc kép; said that có thể bỏ that, told + tân ngữ (told me that...).",
+  "quiz": [
+   {
+    "q": "Lan said she ___ finish the report the next day.",
+    "o": [
+     "will",
+     "would",
+     "is"
+    ],
+    "a": 1,
+    "why": "Lùi thì: will → would."
+   },
+   {
+    "q": "He said he ___ busy that day.",
+    "o": [
+     "is",
+     "was",
+     "will be"
+    ],
+    "a": 1,
+    "why": "Lùi thì: is → was."
+   },
+   {
+    "q": "She told me she ___ the client the day before.",
+    "o": [
+     "meets",
+     "had met",
+     "will meet"
+    ],
+    "a": 1,
+    "why": "Lùi thì + đổi mốc thời gian: yesterday → the day before, met → had met."
+   },
+   {
+    "q": "They said they ___ to Hanoi the following week.",
+    "o": [
+     "would go",
+     "goes",
+     "go"
+    ],
+    "a": 0,
+    "why": "Lùi thì: will go → would go; next week → the following week."
+   },
+   {
+    "q": "Direct: 'I am tired.' → Indirect: He said he ___ tired.",
+    "o": [
+     "is",
+     "was",
+     "were"
+    ],
+    "a": 1,
+    "why": "Lùi thì: am → was."
+   },
+   {
+    "q": "Direct: 'We finished yesterday.' → Indirect: They said they ___ the day before.",
+    "o": [
+     "have finished",
+     "finish",
+     "had finished"
+    ],
+    "a": 2,
+    "why": "Lùi thì quá khứ → quá khứ hoàn thành: had finished; yesterday → the day before."
+   }
+  ]
+ },
+ {
+  "name": "Động từ khuyết thiếu trong quy định công ty",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'You must wear a helmet on site.' (Bạn phải đội mũ bảo hộ ở công trường.) 'You should arrive on time.' (Bạn nên đến đúng giờ.) Quy tắc: must = bắt buộc (quy định, luật); should = khuyên nên làm; have to = phải làm (do hoàn cảnh); must not = cấm; don't have to = không bắt buộc.",
+  "examples": [
+   {
+    "t": "'You must wear a helmet on site.' (Bạn phải đội mũ bảo hộ ở công trường.)",
+    "s": "You must wear a helmet on site."
+   },
+   {
+    "t": "'You should arrive on time.' (Bạn nên đến đúng giờ.)",
+    "s": "You should arrive on time."
+   }
+  ],
+  "rule": "must = bắt buộc (quy định, luật); should = khuyên nên làm; have to = phải làm (do hoàn cảnh); must not = cấm; don't have to = không bắt buộc.",
+  "quiz": [
+   {
+    "q": "You ___ wear a helmet on site. It is a rule.",
+    "o": [
+     "may",
+     "should",
+     "must"
+    ],
+    "a": 2,
+    "why": "Quy định bắt buộc: must."
+   },
+   {
+    "q": "You ___ arrive on time. It is good advice.",
+    "o": [
+     "must not",
+     "must",
+     "should"
+    ],
+    "a": 2,
+    "why": "Lời khuyên: should."
+   },
+   {
+    "q": "You ___ smoke in this building. It is forbidden.",
+    "o": [
+     "must not",
+     "don't have to",
+     "should"
+    ],
+    "a": 0,
+    "why": "Cấm: must not."
+   },
+   {
+    "q": "You ___ work on Sunday. It is optional.",
+    "o": [
+     "must",
+     "don't have to",
+     "must not"
+    ],
+    "a": 1,
+    "why": "Không bắt buộc: don't have to."
+   },
+   {
+    "q": "Employees ___ to submit the form by Friday.",
+    "o": [
+     "has",
+     "have",
+     "having"
+    ],
+    "a": 1,
+    "why": "Have to + động từ nguyên mẫu: have to submit."
+   },
+   {
+    "q": "You ___ be late for the meeting with the client.",
+    "o": [
+     "should not",
+     "don't have to",
+     "must"
+    ],
+    "a": 0,
+    "why": "Không nên: should not."
+   }
+  ]
+ },
+ {
+  "name": "Câu điều kiện loại 2 trong đề xuất",
+  "level": "750",
+  "explain": "Nghe ví dụ trước: 'If we had more money, we would open a new office.' (Nếu chúng tôi có nhiều tiền hơn, chúng tôi sẽ mở một văn phòng mới — nhưng thực tế không có.) Quy tắc loại 2: If + quá khứ đơn, would + động từ nguyên mẫu; nói về tình huống không thật ở hiện tại, dùng để đề xuất lịch sự.",
+  "examples": [
+   {
+    "t": "'If we had more money, we would open a new office.' (Nếu chúng tôi có nhiều tiền hơn, chúng tôi sẽ mở một văn phòng mới — nhưng thực tế không có.)",
+    "s": "If we had more money, we would open a new office."
+   }
+  ],
+  "rule": "loại 2: If + quá khứ đơn, would + động từ nguyên mẫu; nói về tình huống không thật ở hiện tại, dùng để đề xuất lịch sự.",
+  "quiz": [
+   {
+    "q": "If we had more money, we ___ a new office.",
+    "o": [
+     "open",
+     "will open",
+     "would open"
+    ],
+    "a": 2,
+    "why": "Điều kiện loại 2: would + động từ."
+   },
+   {
+    "q": "If I ___ the manager, I would change the schedule.",
+    "o": [
+     "am",
+     "were",
+     "was be"
+    ],
+    "a": 1,
+    "why": "Loại 2 với be dùng were cho mọi ngôi (If I were...)."
+   },
+   {
+    "q": "If it ___ tomorrow, we would stay home.",
+    "o": [
+     "rains",
+     "rained",
+     "will rain"
+    ],
+    "a": 1,
+    "why": "Mệnh đề If ở loại 2 dùng quá khứ: rained."
+   },
+   {
+    "q": "She would travel more if she ___ more free time.",
+    "o": [
+     "will have",
+     "has",
+     "had"
+    ],
+    "a": 2,
+    "why": "If + quá khứ: had."
+   },
+   {
+    "q": "If you studied harder, you ___ the test.",
+    "o": [
+     "pass",
+     "would pass",
+     "will pass"
+    ],
+    "a": 1,
+    "why": "Mệnh đề chính loại 2: would pass."
+   },
+   {
+    "q": "We would hire more staff if sales ___.",
+    "o": [
+     "increased",
+     "will increase",
+     "increase"
+    ],
+    "a": 0,
+    "why": "If + quá khứ: increased."
+   }
+  ]
+ },
+ {
+  "name": "Mệnh đề danh từ trong email công sở",
+  "level": "900",
+  "explain": "Nghe ví dụ trước: 'I don't know whether the meeting is on Friday.' (Tôi không biết cuộc họp có phải vào thứ Sáu không.) Quy tắc: mệnh đề danh từ làm tân ngữ sau know/wonder/ask: whether/if cho câu hỏi Yes/No; what/when/where cho câu hỏi có từ hỏi; trong mệnh đề danh từ, thứ tự là chủ ngữ + động từ (không đảo như câu hỏi).",
+  "examples": [
+   {
+    "t": "'I don't know whether the meeting is on Friday.' (Tôi không biết cuộc họp có phải vào thứ Sáu không.)",
+    "s": "I don't know whether the meeting is on Friday."
+   }
+  ],
+  "rule": "mệnh đề danh từ làm tân ngữ sau know/wonder/ask: whether/if cho câu hỏi Yes/No; what/when/where cho câu hỏi có từ hỏi; trong mệnh đề danh từ, thứ tự là chủ ngữ + động từ (không đảo như câu hỏi).",
+  "quiz": [
+   {
+    "q": "I don't know ___ the meeting is on Friday.",
+    "o": [
+     "whether",
+     "what",
+     "when"
+    ],
+    "a": 0,
+    "why": "Câu hỏi Yes/No trong mệnh đề danh từ dùng whether."
+   },
+   {
+    "q": "Can you tell me ___ the new manager is?",
+    "o": [
+     "who",
+     "whether",
+     "if"
+    ],
+    "a": 0,
+    "why": "Hỏi 'ai' dùng who, thứ tự: who the new manager is."
+   },
+   {
+    "q": "I wonder ___ Lan will come tomorrow.",
+    "o": [
+     "if",
+     "what",
+     "where"
+    ],
+    "a": 0,
+    "why": "Câu hỏi Yes/No dùng if (hoặc whether)."
+   },
+   {
+    "q": "Do you know ___ the report is?",
+    "o": [
+     "that",
+     "where",
+     "whether"
+    ],
+    "a": 1,
+    "why": "Hỏi 'ở đâu' dùng where."
+   },
+   {
+    "q": "Please tell me ___ time the shop opens.",
+    "o": [
+     "whether",
+     "if",
+     "what"
+    ],
+    "a": 2,
+    "why": "Hỏi 'mấy giờ' dùng what time."
+   },
+   {
+    "q": "She asked me ___ I could help her.",
+    "o": [
+     "whether",
+     "what",
+     "that"
+    ],
+    "a": 0,
+    "why": "Câu hỏi Yes/No gián tiếp dùng whether/if."
+   }
+  ]
+ },
+ {
+  "name": "Mạo từ a/an/the trong văn bản công sở",
+  "level": "450",
+  "explain": "Nghe ví dụ trước: 'She is an engineer.' (Cô ấy là một kỹ sư.) 'Please send the report we discussed yesterday.' (Làm ơn gửi bản báo cáo mà hôm qua chúng ta đã bàn.) Quy tắc: a/an = một, dùng khi nhắc lần đầu hoặc một trong nhiều cái (an đứng trước âm nguyên âm: an engineer, an hour — chữ h trong hour không đọc); the = cái đó, dùng khi cả hai bên đều biết đang nói cái nào (the report we discussed, the manager of this office); cụm cố định như at home, go to work thì không dùng mạo từ.",
+  "examples": [
+   {
+    "t": "'She is an engineer.' (Cô ấy là một kỹ sư.)",
+    "s": "She is an engineer."
+   },
+   {
+    "t": "'Please send the report we discussed yesterday.' (Làm ơn gửi bản báo cáo mà hôm qua chúng ta đã bàn.)",
+    "s": "Please send the report we discussed yesterday."
+   }
+  ],
+  "rule": "a/an = một, dùng khi nhắc lần đầu hoặc một trong nhiều cái (an đứng trước âm nguyên âm: an engineer, an hour — chữ h trong hour không đọc); the = cái đó, dùng khi cả hai bên đều biết đang nói cái nào (the report we discussed, the manager of this office); cụm cố định như at home, go to work thì không dùng mạo từ.",
+  "quiz": [
+   {
+    "q": "She is ___ engineer.",
+    "o": [
+     "a",
+     "an",
+     "the"
+    ],
+    "a": 1,
+    "why": "Engineer bắt đầu bằng âm nguyên âm e nên dùng an."
+   },
+   {
+    "q": "I need ___ pen.",
+    "o": [
+     "an",
+     "the",
+     "a"
+    ],
+    "a": 2,
+    "why": "Một cây bút bất kỳ, chưa xác định: a."
+   },
+   {
+    "q": "Please send ___ report we discussed yesterday.",
+    "o": [
+     "the",
+     "a",
+     "an"
+    ],
+    "a": 0,
+    "why": "Bản báo cáo đã bàn hôm qua, cả hai bên đều biết: the."
+   },
+   {
+    "q": "He was ___ hour late.",
+    "o": [
+     "the",
+     "a",
+     "an"
+    ],
+    "a": 2,
+    "why": "Hour có chữ h câm, âm đầu là nguyên âm nên dùng an."
+   },
+   {
+    "q": "___ manager of this office is Ms. Lan.",
+    "o": [
+     "A",
+     "An",
+     "The"
+    ],
+    "a": 2,
+    "why": "Quản lý của văn phòng này đã xác định: The."
+   },
+   {
+    "q": "They are at ___ home now.",
+    "o": [
+     "không dùng mạo từ",
+     "a",
+     "the"
+    ],
+    "a": 0,
+    "why": "At home là cụm cố định, không dùng mạo từ."
+   }
+  ]
+ },
+ {
+  "name": "Sự hòa hợp chủ-vị trong báo cáo công việc",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'The manager is busy.' (Quản lý thì bận.) 'The managers are busy.' (Các quản lý thì bận.) 'Each employee has a key card.' (Mỗi nhân viên đều có một thẻ ra vào.) Quy tắc: động từ phải khớp số với chủ ngữ, không khớp với cụm chen giữa (The reports on the desk are ready — reports số nhiều nên are, dù on the desk ở giữa); each/every + danh từ số ít + động từ số ít (has, wears); The number of + danh từ số nhiều nhưng động từ vẫn số ít (is).",
+  "examples": [
+   {
+    "t": "'The manager is busy.' (Quản lý thì bận.)",
+    "s": "The manager is busy."
+   },
+   {
+    "t": "'The managers are busy.' (Các quản lý thì bận.)",
+    "s": "The managers are busy."
+   },
+   {
+    "t": "'Each employee has a key card.' (Mỗi nhân viên đều có một thẻ ra vào.)",
+    "s": "Each employee has a key card."
+   }
+  ],
+  "rule": "động từ phải khớp số với chủ ngữ, không khớp với cụm chen giữa (The reports on the desk are ready — reports số nhiều nên are, dù on the desk ở giữa); each/every + danh từ số ít + động từ số ít (has, wears); The number of + danh từ số nhiều nhưng động từ vẫn số ít (is).",
+  "quiz": [
+   {
+    "q": "The manager ___ busy today.",
+    "o": [
+     "is",
+     "are",
+     "be"
+    ],
+    "a": 0,
+    "why": "Chủ ngữ manager số ít nên dùng is."
+   },
+   {
+    "q": "The managers ___ busy today.",
+    "o": [
+     "be",
+     "is",
+     "are"
+    ],
+    "a": 2,
+    "why": "Chủ ngữ managers số nhiều nên dùng are."
+   },
+   {
+    "q": "Each employee ___ a key card.",
+    "o": [
+     "having",
+     "have",
+     "has"
+    ],
+    "a": 2,
+    "why": "Each + danh từ số ít nên động từ số ít: has."
+   },
+   {
+    "q": "The number of complaints ___ rising.",
+    "o": [
+     "be",
+     "is",
+     "are"
+    ],
+    "a": 1,
+    "why": "The number of + danh từ số nhiều nhưng động từ vẫn số ít: is."
+   },
+   {
+    "q": "The reports on the desk ___ ready.",
+    "o": [
+     "be",
+     "is",
+     "are"
+    ],
+    "a": 2,
+    "why": "Chủ ngữ là reports (số nhiều); cụm on the desk chen giữa không đổi số."
+   },
+   {
+    "q": "Every worker ___ a helmet on site.",
+    "o": [
+     "wears",
+     "wearing",
+     "wear"
+    ],
+    "a": 0,
+    "why": "Every + danh từ số ít nên động từ số ít: wears."
+   }
+  ]
+ },
+ {
+  "name": "Danh-động từ: V-ing và to-V trong công việc",
+  "level": "750",
+  "explain": "Nghe ví dụ trước: 'She enjoys working with clients.' (Cô ấy thích làm việc với khách hàng.) 'She decided to work late.' (Cô ấy quyết định làm thêm giờ.) Quy tắc: sau enjoy, avoid, finish, suggest, consider thì động từ thêm -ing (working, making); sau decide, plan, promise, agree, want, need thì động từ có to (to work, to send). Nhớ theo từng động từ, đừng dịch từng chữ.",
+  "examples": [
+   {
+    "t": "'She enjoys working with clients.' (Cô ấy thích làm việc với khách hàng.)",
+    "s": "She enjoys working with clients."
+   },
+   {
+    "t": "'She decided to work late.' (Cô ấy quyết định làm thêm giờ.)",
+    "s": "She decided to work late."
+   }
+  ],
+  "rule": "sau enjoy, avoid, finish, suggest, consider thì động từ thêm -ing (working, making); sau decide, plan, promise, agree, want, need thì động từ có to (to work, to send). Nhớ theo từng động từ, đừng dịch từng chữ.",
+  "quiz": [
+   {
+    "q": "She enjoys ___ with clients.",
+    "o": [
+     "work",
+     "working",
+     "to work"
+    ],
+    "a": 1,
+    "why": "Enjoy + V-ing: enjoys working."
+   },
+   {
+    "q": "He decided ___ late tonight.",
+    "o": [
+     "working",
+     "to work",
+     "work"
+    ],
+    "a": 1,
+    "why": "Decide + to-V: decided to work."
+   },
+   {
+    "q": "Please avoid ___ personal calls during the meeting.",
+    "o": [
+     "make",
+     "making",
+     "to make"
+    ],
+    "a": 1,
+    "why": "Avoid + V-ing: avoid making."
+   },
+   {
+    "q": "We plan ___ a new branch next year.",
+    "o": [
+     "open",
+     "opening",
+     "to open"
+    ],
+    "a": 2,
+    "why": "Plan + to-V: plan to open."
+   },
+   {
+    "q": "They finished ___ the report at 5 p.m.",
+    "o": [
+     "to write",
+     "write",
+     "writing"
+    ],
+    "a": 2,
+    "why": "Finish + V-ing: finished writing."
+   },
+   {
+    "q": "She promised ___ the email by Friday.",
+    "o": [
+     "send",
+     "sending",
+     "to send"
+    ],
+    "a": 2,
+    "why": "Promise + to-V: promised to send."
+   }
+  ]
+ },
+ {
+  "name": "Thì hoàn thành trong báo cáo công việc",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'I have finished the report.' (Tôi đã làm xong báo cáo rồi — xong rồi nên bây giờ có thể gửi.) 'She has worked here since 2020.' (Cô ấy làm ở đây từ năm 2020 đến nay.) 'Before the meeting started, we had sent the invitations.' (Trước khi cuộc họp bắt đầu, chúng tôi đã gửi thiệp mời rồi.) Quy tắc: hiện tại hoàn thành = have/has + phân từ 2, nói việc quá khứ còn liên quan đến hiện tại (just, already, since + mốc, for + khoảng thời gian); quá khứ hoàn thành = had + phân từ 2, nói việc xảy ra trước một việc khác trong quá khứ.",
+  "examples": [
+   {
+    "t": "'I have finished the report.' (Tôi đã làm xong báo cáo rồi — xong rồi nên bây giờ có thể gửi.)",
+    "s": "I have finished the report."
+   },
+   {
+    "t": "'She has worked here since 2020.' (Cô ấy làm ở đây từ năm 2020 đến nay.)",
+    "s": "She has worked here since 2020."
+   },
+   {
+    "t": "'Before the meeting started, we had sent the invitations.' (Trước khi cuộc họp bắt đầu, chúng tôi đã gửi thiệp mời rồi.)",
+    "s": "Before the meeting started, we had sent the invitations."
+   }
+  ],
+  "rule": "hiện tại hoàn thành = have/has + phân từ 2, nói việc quá khứ còn liên quan đến hiện tại (just, already, since + mốc, for + khoảng thời gian); quá khứ hoàn thành = had + phân từ 2, nói việc xảy ra trước một việc khác trong quá khứ.",
+  "quiz": [
+   {
+    "q": "I ___ finished the report.",
+    "o": [
+     "had",
+     "has",
+     "have"
+    ],
+    "a": 2,
+    "why": "Chủ ngữ I đi với have: have finished."
+   },
+   {
+    "q": "She ___ worked here since 2020.",
+    "o": [
+     "has",
+     "had",
+     "have"
+    ],
+    "a": 0,
+    "why": "Chủ ngữ She đi với has: has worked since 2020."
+   },
+   {
+    "q": "Before the meeting started, we ___ sent the invitations.",
+    "o": [
+     "has",
+     "had",
+     "have"
+    ],
+    "a": 1,
+    "why": "Việc gửi thiệp xảy ra trước cuộc họp trong quá khứ: had sent."
+   },
+   {
+    "q": "They ___ just received the order.",
+    "o": [
+     "has",
+     "had",
+     "have"
+    ],
+    "a": 2,
+    "why": "Chủ ngữ They đi với have: have just received."
+   },
+   {
+    "q": "He ___ already left the office.",
+    "o": [
+     "has",
+     "had",
+     "have"
+    ],
+    "a": 0,
+    "why": "Chủ ngữ He đi với has: has already left."
+   },
+   {
+    "q": "She has worked here ___ three years.",
+    "o": [
+     "ago",
+     "since",
+     "for"
+    ],
+    "a": 2,
+    "why": "For + khoảng thời gian (three years); since đi với mốc (2020)."
+   }
+  ]
+ },
+ {
+  "name": "Thì tương lai trong kế hoạch công sở",
+  "level": "450",
+  "explain": "Nghe ví dụ trước: 'I promise I will call you tomorrow.' (Tôi hứa ngày mai tôi sẽ gọi cho bạn.) 'We are going to launch the product next month.' (Chúng tôi sắp ra mắt sản phẩm vào tháng tới — đã quyết định rồi.) 'We are meeting the client at 9 a.m. tomorrow.' (Ngày mai 9 giờ sáng chúng tôi gặp khách hàng — lịch đã hẹn sẵn.) Quy tắc: will = quyết định ngay lúc nói, lời hứa, dự đoán; be going to = đã dự định từ trước; hiện tại tiếp diễn (are meeting) = lịch hẹn đã xếp sẵn.",
+  "examples": [
+   {
+    "t": "'I promise I will call you tomorrow.' (Tôi hứa ngày mai tôi sẽ gọi cho bạn.)",
+    "s": "I promise I will call you tomorrow."
+   },
+   {
+    "t": "'We are going to launch the product next month.' (Chúng tôi sắp ra mắt sản phẩm vào tháng tới — đã quyết định rồi.)",
+    "s": "We are going to launch the product next month."
+   },
+   {
+    "t": "'We are meeting the client at 9 a.m. tomorrow.' (Ngày mai 9 giờ sáng chúng tôi gặp khách hàng — lịch đã hẹn sẵn.)",
+    "s": "We are meeting the client at 9 a.m. tomorrow."
+   }
+  ],
+  "rule": "will = quyết định ngay lúc nói, lời hứa, dự đoán; be going to = đã dự định từ trước; hiện tại tiếp diễn (are meeting) = lịch hẹn đã xếp sẵn.",
+  "quiz": [
+   {
+    "q": "We have already planned it. We ___ launch the product next month.",
+    "o": [
+     "would",
+     "will",
+     "are going to"
+    ],
+    "a": 2,
+    "why": "Đã dự định từ trước: be going to."
+   },
+   {
+    "q": "I promise I ___ call you tomorrow.",
+    "o": [
+     "would",
+     "will",
+     "did"
+    ],
+    "a": 1,
+    "why": "Lời hứa: will."
+   },
+   {
+    "q": "We ___ the client at 9 a.m. tomorrow. The appointment is already in the calendar.",
+    "o": [
+     "met",
+     "meet",
+     "are meeting"
+    ],
+    "a": 2,
+    "why": "Lịch hẹn đã xếp sẵn: hiện tại tiếp diễn are meeting."
+   },
+   {
+    "q": "I think sales ___ increase next year.",
+    "o": [
+     "will",
+     "would",
+     "did"
+    ],
+    "a": 0,
+    "why": "Dự đoán về tương lai: will."
+   },
+   {
+    "q": "She bought the ticket yesterday. She is ___ to Hanoi next week.",
+    "o": [
+     "going",
+     "went",
+     "go"
+    ],
+    "a": 0,
+    "why": "Đã mua vé từ trước, kế hoạch chắc chắn: is going."
+   },
+   {
+    "q": "Do not worry, we ___ finish the report on time.",
+    "o": [
+     "would",
+     "did",
+     "will"
+    ],
+    "a": 2,
+    "why": "Lời hứa chắc chắn: will."
+   }
+  ]
+ },
+ {
+  "name": "Câu điều kiện loại 3 trong báo cáo sự cố",
+  "level": "900",
+  "explain": "Nghe ví dụ trước: 'If we had checked the order, we would not have made the mistake.' (Nếu chúng tôi đã kiểm tra đơn hàng thì đã không mắc lỗi — nhưng thực tế đã không kiểm tra và đã mắc lỗi.) Quy tắc loại 3: If + had + phân từ 2, would have + phân từ 2; nói về việc đã qua không thể đổi, dùng để rút bài học hoặc tiếc nuối trong báo cáo sự cố.",
+  "examples": [
+   {
+    "t": "'If we had checked the order, we would not have made the mistake.' (Nếu chúng tôi đã kiểm tra đơn hàng thì đã không mắc lỗi — nhưng thực tế đã không kiểm tra và đã mắc lỗi.)",
+    "s": "If we had checked the order, we would not have made the mistake."
+   }
+  ],
+  "rule": "loại 3: If + had + phân từ 2, would have + phân từ 2; nói về việc đã qua không thể đổi, dùng để rút bài học hoặc tiếc nuối trong báo cáo sự cố.",
+  "quiz": [
+   {
+    "q": "If we had checked the order, we ___ made the mistake.",
+    "o": [
+     "would not have",
+     "will not have",
+     "would not"
+    ],
+    "a": 0,
+    "why": "Mệnh đề chính loại 3: would have + phân từ 2."
+   },
+   {
+    "q": "If she had arrived earlier, she ___ the meeting.",
+    "o": [
+     "would not have missed",
+     "will not miss",
+     "would not miss"
+    ],
+    "a": 0,
+    "why": "Mệnh đề chính loại 3: would not have missed."
+   },
+   {
+    "q": "If it ___ yesterday, we would have cancelled the trip.",
+    "o": [
+     "had rained",
+     "rained",
+     "rains"
+    ],
+    "a": 0,
+    "why": "Mệnh đề If loại 3: had + phân từ 2 (had rained)."
+   },
+   {
+    "q": "We would have finished on time if we ___ more staff.",
+    "o": [
+     "had",
+     "had had",
+     "have"
+    ],
+    "a": 1,
+    "why": "Had had: had + phân từ 2 của have là had."
+   },
+   {
+    "q": "If you had told me, I ___ helped you.",
+    "o": [
+     "would",
+     "would have",
+     "will have"
+    ],
+    "a": 1,
+    "why": "Mệnh đề chính loại 3: would have helped."
+   },
+   {
+    "q": "The company would not have lost the client if the manager ___ faster.",
+    "o": [
+     "acts",
+     "had acted",
+     "has acted"
+    ],
+    "a": 1,
+    "why": "Mệnh đề If loại 3: had acted."
+   }
+  ]
+ },
+ {
+  "name": "So sánh bằng và kém trong mô tả sản phẩm",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'This laptop is as fast as that one.' (Laptop này nhanh bằng cái kia.) 'This phone is not as cheap as that one.' (Điện thoại này không rẻ bằng cái kia.) 'This model is less expensive than the old one.' (Mẫu này ít đắt hơn — rẻ hơn — mẫu cũ.) Quy tắc: as + tính từ + as = bằng; not as + tính từ + as = không bằng; less + tính từ + than = kém hơn (thường dùng với tính từ dài như expensive, complicated).",
+  "examples": [
+   {
+    "t": "'This laptop is as fast as that one.' (Laptop này nhanh bằng cái kia.)",
+    "s": "This laptop is as fast as that one."
+   },
+   {
+    "t": "'This phone is not as cheap as that one.' (Điện thoại này không rẻ bằng cái kia.)",
+    "s": "This phone is not as cheap as that one."
+   },
+   {
+    "t": "'This model is less expensive than the old one.' (Mẫu này ít đắt hơn — rẻ hơn — mẫu cũ.)",
+    "s": "This model is less expensive than the old one."
+   }
+  ],
+  "rule": "as + tính từ + as = bằng; not as + tính từ + as = không bằng; less + tính từ + than = kém hơn (thường dùng với tính từ dài như expensive, complicated).",
+  "quiz": [
+   {
+    "q": "This laptop is ___ fast as that one.",
+    "o": [
+     "than",
+     "so",
+     "as"
+    ],
+    "a": 2,
+    "why": "So sánh bằng: as fast as."
+   },
+   {
+    "q": "This phone is not ___ cheap as that one.",
+    "o": [
+     "than",
+     "more",
+     "as"
+    ],
+    "a": 2,
+    "why": "So sánh không bằng: not as cheap as."
+   },
+   {
+    "q": "This model is less expensive ___ the old one.",
+    "o": [
+     "then",
+     "as",
+     "than"
+    ],
+    "a": 2,
+    "why": "Less + tính từ + than: less expensive than."
+   },
+   {
+    "q": "Our new printer is as reliable ___ the old one.",
+    "o": [
+     "as",
+     "than",
+     "then"
+    ],
+    "a": 0,
+    "why": "So sánh bằng: as reliable as."
+   },
+   {
+    "q": "The new system is less complicated ___ the old one.",
+    "o": [
+     "then",
+     "as",
+     "than"
+    ],
+    "a": 2,
+    "why": "Less + tính từ + than: less complicated than."
+   },
+   {
+    "q": "This hotel is not as expensive ___ that one, so it is cheaper.",
+    "o": [
+     "then",
+     "as",
+     "than"
+    ],
+    "a": 1,
+    "why": "So sánh không bằng: not as expensive as."
+   }
+  ]
+ },
+ {
+  "name": "Giới từ đi kèm trong công sở",
+  "level": "750",
+  "explain": "Nghe ví dụ trước: 'She is responsible for the budget.' (Cô ấy chịu trách nhiệm về ngân sách.) 'We depend on this supplier.' (Chúng tôi phụ thuộc vào nhà cung cấp này.) Quy tắc: một số động từ/tính từ luôn đi với một giới từ cố định: responsible for, depend on, apply for, interested in, familiar with, focus on. Nhớ theo cặp, đừng dịch từng chữ sang tiếng Việt rồi đoán giới từ.",
+  "examples": [
+   {
+    "t": "'She is responsible for the budget.' (Cô ấy chịu trách nhiệm về ngân sách.)",
+    "s": "She is responsible for the budget."
+   },
+   {
+    "t": "'We depend on this supplier.' (Chúng tôi phụ thuộc vào nhà cung cấp này.)",
+    "s": "We depend on this supplier."
+   }
+  ],
+  "rule": "một số động từ/tính từ luôn đi với một giới từ cố định: responsible for, depend on, apply for, interested in, familiar with, focus on. Nhớ theo cặp, đừng dịch từng chữ sang tiếng Việt rồi đoán giới từ.",
+  "quiz": [
+   {
+    "q": "She is responsible ___ the budget.",
+    "o": [
+     "of",
+     "for",
+     "on"
+    ],
+    "a": 1,
+    "why": "Cặp cố định: responsible for."
+   },
+   {
+    "q": "We depend ___ this supplier.",
+    "o": [
+     "in",
+     "on",
+     "for"
+    ],
+    "a": 1,
+    "why": "Cặp cố định: depend on."
+   },
+   {
+    "q": "He applied ___ the job last week.",
+    "o": [
+     "for",
+     "to",
+     "on"
+    ],
+    "a": 0,
+    "why": "Cặp cố định: apply for (nộp đơn xin việc)."
+   },
+   {
+    "q": "I am interested ___ the new project.",
+    "o": [
+     "in",
+     "on",
+     "at"
+    ],
+    "a": 0,
+    "why": "Cặp cố định: interested in."
+   },
+   {
+    "q": "The manager is familiar ___ the new rules.",
+    "o": [
+     "with",
+     "for",
+     "on"
+    ],
+    "a": 0,
+    "why": "Cặp cố định: familiar with."
+   },
+   {
+    "q": "Please focus ___ the main problem.",
+    "o": [
+     "on",
+     "for",
+     "in"
+    ],
+    "a": 0,
+    "why": "Cặp cố định: focus on."
+   }
+  ]
+ },
+ {
+  "name": "Liên từ tương quan và từ nối trong báo cáo",
+  "level": "750",
+  "explain": "Nghe ví dụ trước: 'He is both careful and fast.' (Anh ấy vừa cẩn thận vừa nhanh.) 'The new office is not only bigger but also cheaper.' (Văn phòng mới không những rộng hơn mà còn rẻ hơn.) 'Sales rose. Therefore, we hired more staff.' (Doanh số tăng. Vì vậy, chúng tôi tuyển thêm nhân viên.) Quy tắc: both...and = cả hai; either...or = hoặc cái này hoặc cái kia; neither...nor = cả hai đều không; not only...but also = không những...mà còn; therefore = vì vậy (nói kết quả); however = tuy nhiên (nói trái ngược).",
+  "examples": [
+   {
+    "t": "'He is both careful and fast.' (Anh ấy vừa cẩn thận vừa nhanh.)",
+    "s": "He is both careful and fast."
+   },
+   {
+    "t": "'The new office is not only bigger but also cheaper.' (Văn phòng mới không những rộng hơn mà còn rẻ hơn.)",
+    "s": "The new office is not only bigger but also cheaper."
+   },
+   {
+    "t": "'Sales rose. Therefore, we hired more staff.' (Doanh số tăng. Vì vậy, chúng tôi tuyển thêm nhân viên.)",
+    "s": "Sales rose. Therefore, we hired more staff."
+   }
+  ],
+  "rule": "both...and = cả hai; either...or = hoặc cái này hoặc cái kia; neither...nor = cả hai đều không; not only...but also = không những...mà còn; therefore = vì vậy (nói kết quả); however = tuy nhiên (nói trái ngược).",
+  "quiz": [
+   {
+    "q": "He is ___ careful and fast.",
+    "o": [
+     "either",
+     "neither",
+     "both"
+    ],
+    "a": 2,
+    "why": "Cả hai phẩm chất: both...and."
+   },
+   {
+    "q": "___ Lan or Minh will present the report.",
+    "o": [
+     "Neither",
+     "Both",
+     "Either"
+    ],
+    "a": 2,
+    "why": "Hoặc người này hoặc người kia: Either...or."
+   },
+   {
+    "q": "___ Lan nor Minh is free today.",
+    "o": [
+     "Neither",
+     "Both",
+     "Either"
+    ],
+    "a": 0,
+    "why": "Cả hai đều không: Neither...nor; động từ theo chủ ngữ gần nhất (Minh số ít nên is)."
+   },
+   {
+    "q": "The new office is not only bigger ___ also cheaper.",
+    "o": [
+     "and",
+     "but",
+     "or"
+    ],
+    "a": 1,
+    "why": "Cặp cố định: not only...but also."
+   },
+   {
+    "q": "Sales rose. ___, we hired more staff.",
+    "o": [
+     "Although",
+     "However",
+     "Therefore"
+    ],
+    "a": 2,
+    "why": "Tuyển thêm người là kết quả của doanh số tăng: Therefore (vì vậy)."
+   },
+   {
+    "q": "The product is good. ___, it is expensive.",
+    "o": [
+     "Because",
+     "Therefore",
+     "However"
+    ],
+    "a": 2,
+    "why": "Đắt là mặt trái ngược với tốt: However (tuy nhiên)."
+   }
+  ]
+ },
+ {
+  "name": "Động từ khuyết thiếu chỉ khả năng, xin phép và phỏng đoán",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'Could you send me the file, please?' (Bạn có thể gửi giúp tôi tập tin không? — nhờ lịch sự.) 'May I leave early today?' (Hôm nay tôi có thể về sớm không? — xin phép.) 'The delivery might be late because of traffic.' (Đơn giao có thể đến muộn vì tắc đường.) Quy tắc: could = nhờ lịch sự hoặc khả năng có thể xảy ra; may = xin phép hoặc có thể; might = có thể nhưng chưa chắc; can = có khả năng làm được; must trong phỏng đoán = chắc là (She must be in the office already — chắc cô ấy đã ở văn phòng rồi).",
+  "examples": [
+   {
+    "t": "'Could you send me the file, please?' (Bạn có thể gửi giúp tôi tập tin không? — nhờ lịch sự.)",
+    "s": "Could you send me the file, please?"
+   },
+   {
+    "t": "'May I leave early today?' (Hôm nay tôi có thể về sớm không? — xin phép.)",
+    "s": "May I leave early today?"
+   },
+   {
+    "t": "'The delivery might be late because of traffic.' (Đơn giao có thể đến muộn vì tắc đường.)",
+    "s": "The delivery might be late because of traffic."
+   }
+  ],
+  "rule": "could = nhờ lịch sự hoặc khả năng có thể xảy ra; may = xin phép hoặc có thể; might = có thể nhưng chưa chắc; can = có khả năng làm được; must trong phỏng đoán = chắc là (She must be in the office already — chắc cô ấy đã ở văn phòng rồi).",
+  "quiz": [
+   {
+    "q": "___ you send me the file, please?",
+    "o": [
+     "Should",
+     "Could",
+     "Must"
+    ],
+    "a": 1,
+    "why": "Nhờ lịch sự: Could you...?"
+   },
+   {
+    "q": "___ I leave early today?",
+    "o": [
+     "Should",
+     "May",
+     "Must"
+    ],
+    "a": 1,
+    "why": "Xin phép: May I...?"
+   },
+   {
+    "q": "The delivery ___ be late because of traffic.",
+    "o": [
+     "might",
+     "should",
+     "must"
+    ],
+    "a": 0,
+    "why": "Có thể xảy ra nhưng chưa chắc: might."
+   },
+   {
+    "q": "She ___ speak three languages.",
+    "o": [
+     "must",
+     "can",
+     "may"
+    ],
+    "a": 1,
+    "why": "Có khả năng làm được: can."
+   },
+   {
+    "q": "It is 8 a.m. and her light is on. She ___ be in the office already.",
+    "o": [
+     "might",
+     "must",
+     "could"
+    ],
+    "a": 1,
+    "why": "Phỏng đoán chắc chắn từ bằng chứng (đèn sáng): must."
+   },
+   {
+    "q": "The meeting ___ start later than planned.",
+    "o": [
+     "could",
+     "must",
+     "should"
+    ],
+    "a": 0,
+    "why": "Khả năng có thể xảy ra: could."
+   }
+  ]
+ },
+ {
+  "name": "Danh từ đếm được/không đếm được và lượng từ trong email công sở",
+  "level": "450",
+  "explain": "Nghe ví dụ trước: 'We need more information about the order.' (Chúng tôi cần thêm thông tin về đơn hàng.) 'There are many employees in this office.' (Có nhiều nhân viên trong văn phòng này.) Quy tắc: danh từ đếm được (employees, reports, boxes) dùng many/few/a few/số đếm được (three reports); danh từ không đếm được (information, money, advice, equipment, furniture) không có số nhiều và dùng much/little/a little (much information, little time). Không bao giờ nói 'many informations' hay 'a few advices'.",
+  "examples": [
+   {
+    "t": "'We need more information about the order.' (Chúng tôi cần thêm thông tin về đơn hàng.)",
+    "s": "We need more information about the order."
+   },
+   {
+    "t": "'There are many employees in this office.' (Có nhiều nhân viên trong văn phòng này.)",
+    "s": "There are many employees in this office."
+   }
+  ],
+  "rule": "danh từ đếm được (employees, reports, boxes) dùng many/few/a few/số đếm được (three reports); danh từ không đếm được (information, money, advice, equipment, furniture) không có số nhiều và dùng much/little/a little (much information, little time). Không bao giờ nói 'many informations' hay 'a few advices'.",
+  "quiz": [
+   {
+    "q": "We need ___ information about the new policy.",
+    "o": [
+     "much",
+     "many",
+     "a few"
+    ],
+    "a": 0,
+    "why": "Information không đếm được nên dùng much (many/a few chỉ dùng cho danh từ đếm được)."
+   },
+   {
+    "q": "There are ___ employees in the sales team.",
+    "o": [
+     "little",
+     "much",
+     "many"
+    ],
+    "a": 2,
+    "why": "Employees đếm được số nhiều nên dùng many."
+   },
+   {
+    "q": "She gave me ___ useful advice.",
+    "o": [
+     "many",
+     "a few",
+     "some"
+    ],
+    "a": 2,
+    "why": "Advice không đếm được: dùng some, không dùng many hay a few."
+   },
+   {
+    "q": "We have ___ time left before the meeting.",
+    "o": [
+     "a few",
+     "little",
+     "few"
+    ],
+    "a": 1,
+    "why": "Time không đếm được: little time (few/a few chỉ dùng cho danh từ đếm được)."
+   },
+   {
+    "q": "He bought three ___ for the office.",
+    "o": [
+     "furniture",
+     "pieces of furniture",
+     "furnitures"
+    ],
+    "a": 1,
+    "why": "Furniture không đếm được, không có dạng số nhiều 'furnitures'; muốn đếm thì dùng three pieces of furniture."
+   },
+   {
+    "q": "___ reports are on your desk.",
+    "o": [
+     "A few",
+     "A little",
+     "Much"
+    ],
+    "a": 0,
+    "why": "Reports đếm được số nhiều: a few reports."
+   }
+  ]
+ },
+ {
+  "name": "Đại từ và định từ trong văn bản công sở",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'Each employee should submit his or her report.' (Mỗi nhân viên nên nộp báo cáo của mình.) 'The manager himself approved the plan.' (Chính quản lý đã duyệt kế hoạch.) Quy tắc: đại từ sở hữu (his, her, their, its) đứng trước danh từ (their report); đại từ phản thân (himself, herself, themselves) nhấn mạnh chính người đó làm; each/every + danh từ số ít + động từ số ít; this/that + danh từ số ít, these/those + danh từ số nhiều.",
+  "examples": [
+   {
+    "t": "'Each employee should submit his or her report.' (Mỗi nhân viên nên nộp báo cáo của mình.)",
+    "s": "Each employee should submit his or her report."
+   },
+   {
+    "t": "'The manager himself approved the plan.' (Chính quản lý đã duyệt kế hoạch.)",
+    "s": "The manager himself approved the plan."
+   }
+  ],
+  "rule": "đại từ sở hữu (his, her, their, its) đứng trước danh từ (their report); đại từ phản thân (himself, herself, themselves) nhấn mạnh chính người đó làm; each/every + danh từ số ít + động từ số ít; this/that + danh từ số ít, these/those + danh từ số nhiều.",
+  "quiz": [
+   {
+    "q": "Each employee should submit ___ report by Friday.",
+    "o": [
+     "his or her",
+     "they",
+     "them"
+    ],
+    "a": 0,
+    "why": "Each + danh từ số ít: dùng his or her (they/them không đứng trước danh từ)."
+   },
+   {
+    "q": "The manager ___ approved the budget.",
+    "o": [
+     "his",
+     "himself",
+     "him"
+    ],
+    "a": 1,
+    "why": "Nhấn mạnh chính quản lý làm: himself."
+   },
+   {
+    "q": "___ reports on the desk are yours.",
+    "o": [
+     "That",
+     "This",
+     "These"
+    ],
+    "a": 2,
+    "why": "Reports số nhiều + ở gần: these."
+   },
+   {
+    "q": "Please send the file to ___ as soon as possible.",
+    "o": [
+     "us",
+     "our",
+     "we"
+    ],
+    "a": 0,
+    "why": "Sau giới từ to cần đại từ tân ngữ us."
+   },
+   {
+    "q": "We asked everyone, but ___ knew the answer.",
+    "o": [
+     "nobody",
+     "somebody",
+     "anybody"
+    ],
+    "a": 0,
+    "why": "Cần ý phủ định sau 'but': nobody knew the answer (không ai biết đáp án). 'Somebody knew' không hợp nghĩa tương phản ở đây. 'Anybody knew' sai trong ngữ cảnh này: anybody trong câu khẳng định mang nghĩa 'bất cứ ai' (vd: Anybody can join the meeting), không dùng để nói 'có người biết'."
+   },
+   {
+    "q": "This is ___ office, not theirs.",
+    "o": [
+     "us",
+     "our",
+     "ours"
+    ],
+    "a": 1,
+    "why": "Trước danh từ office cần tính từ sở hữu our (ours đứng một mình, không kèm danh từ)."
+   }
+  ]
+ },
+ {
+  "name": "Câu hỏi gián tiếp trong email và cuộc gọi",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'Could you tell me where the meeting is?' (Bạn có thể cho tôi biết cuộc họp ở đâu không?) 'Do you know when the report is due?' (Bạn có biết khi nào phải nộp báo cáo không?) Quy tắc: câu hỏi gián tiếp dùng trật tự câu khẳng định (where the meeting is, không đảo thành where is the meeting) và lùi thì khi cần; mở đầu bằng Could you tell me / Do you know / I wonder + if/whether + mệnh đề.",
+  "examples": [
+   {
+    "t": "'Could you tell me where the meeting is?' (Bạn có thể cho tôi biết cuộc họp ở đâu không?)",
+    "s": "Could you tell me where the meeting is?"
+   },
+   {
+    "t": "'Do you know when the report is due?' (Bạn có biết khi nào phải nộp báo cáo không?)",
+    "s": "Do you know when the report is due?"
+   }
+  ],
+  "rule": "câu hỏi gián tiếp dùng trật tự câu khẳng định (where the meeting is, không đảo thành where is the meeting) và lùi thì khi cần; mở đầu bằng Could you tell me / Do you know / I wonder + if/whether + mệnh đề.",
+  "quiz": [
+   {
+    "q": "Could you tell me where ___?",
+    "o": [
+     "the meeting is",
+     "does the meeting",
+     "is the meeting"
+    ],
+    "a": 0,
+    "why": "Câu hỏi gián tiếp giữ trật tự khẳng định: where the meeting is."
+   },
+   {
+    "q": "Do you know when ___?",
+    "o": [
+     "is the report due",
+     "does the report due",
+     "the report is due"
+    ],
+    "a": 2,
+    "why": "Trật tự khẳng định: when the report is due."
+   },
+   {
+    "q": "I wonder ___ the manager is in today.",
+    "o": [
+     "what",
+     "if",
+     "that"
+    ],
+    "a": 1,
+    "why": "Câu hỏi yes/no gián tiếp dùng if (hoặc whether)."
+   },
+   {
+    "q": "Could you tell me ___ to contact about the order?",
+    "o": [
+     "what",
+     "which",
+     "who"
+    ],
+    "a": 2,
+    "why": "Hỏi về người liên hệ: who to contact."
+   },
+   {
+    "q": "She asked me ___ I had finished the report.",
+    "o": [
+     "that",
+     "when",
+     "if"
+    ],
+    "a": 2,
+    "why": "Câu hỏi gián tiếp yes/no: asked if I had finished (lùi thì had finished)."
+   },
+   {
+    "q": "Please let me know ___ the delivery will arrive.",
+    "o": [
+     "which",
+     "what",
+     "when"
+    ],
+    "a": 2,
+    "why": "Hỏi thời gian: let me know when the delivery will arrive."
+   }
+  ]
+ },
+ {
+  "name": "Cụm động từ (phrasal verbs) trong công sở",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'The manager will take over the project next month.' (Quản lý sẽ tiếp quản dự án vào tháng sau.) 'Please put off the meeting until Friday.' (Xin hãy hoãn cuộc họp đến thứ Sáu.) Quy tắc: cụm động từ = động từ + giới từ/trạng từ (take over = tiếp quản, put off = hoãn, call off = hủy, look into = điều tra, set up = thành lập, carry out = thực hiện); nghĩa của cả cụm thường khác nghĩa từng từ nên phải học thuộc cả cụm. Vị trí tân ngữ đại từ: cụm TÁCH ĐƯỢC (put off, take over, call off, set up, carry out) thì đại từ đứng giữa (put it off, không nói put off it); cụm KHÔNG TÁCH ĐƯỢC (look into, look after) thì tân ngữ luôn đứng sau cả cụm (look into it, không nói look it into).",
+  "examples": [
+   {
+    "t": "'The manager will take over the project next month.' (Quản lý sẽ tiếp quản dự án vào tháng sau.)",
+    "s": "The manager will take over the project next month."
+   },
+   {
+    "t": "'Please put off the meeting until Friday.' (Xin hãy hoãn cuộc họp đến thứ Sáu.)",
+    "s": "Please put off the meeting until Friday."
+   }
+  ],
+  "rule": "cụm động từ = động từ + giới từ/trạng từ (take over = tiếp quản, put off = hoãn, call off = hủy, look into = điều tra, set up = thành lập, carry out = thực hiện); nghĩa của cả cụm thường khác nghĩa từng từ nên phải học thuộc cả cụm. Vị trí tân ngữ đại từ: cụm TÁCH ĐƯỢC (put off, take over, call off, set up, carry out) thì đại từ đứng giữa (put it off, không nói put off it); cụm KHÔNG TÁCH ĐƯỢC (look into, look after) thì tân ngữ luôn đứng sau cả cụm (look into it, không nói look it into).",
+  "quiz": [
+   {
+    "q": "The new director will ___ the project next month.",
+    "o": [
+     "take up",
+     "take over",
+     "take off"
+    ],
+    "a": 1,
+    "why": "Take over = tiếp quản dự án (take off = cất cánh, take up = bắt đầu một việc mới)."
+   },
+   {
+    "q": "We have to ___ the meeting until Friday.",
+    "o": [
+     "put up",
+     "put off",
+     "put on"
+    ],
+    "a": 1,
+    "why": "Put off = hoãn lại."
+   },
+   {
+    "q": "The company decided to ___ the event because of the storm.",
+    "o": [
+     "call off",
+     "call on",
+     "call up"
+    ],
+    "a": 0,
+    "why": "Call off = hủy bỏ."
+   },
+   {
+    "q": "Please ___ the problem and report back to me.",
+    "o": [
+     "look into",
+     "look after",
+     "look up"
+    ],
+    "a": 0,
+    "why": "Look into = điều tra, xem xét vấn đề."
+   },
+   {
+    "q": "They plan to ___ a new branch in Da Nang.",
+    "o": [
+     "set off",
+     "set out",
+     "set up"
+    ],
+    "a": 2,
+    "why": "Set up = thành lập, mở (chi nhánh)."
+   },
+   {
+    "q": "Please put ___ until tomorrow; I need more time.",
+    "o": [
+     "off it",
+     "it on",
+     "it off"
+    ],
+    "a": 2,
+    "why": "Tân ngữ đại từ đứng giữa: put it off (không nói put off it)."
+   }
+  ]
+ },
+ {
+  "name": "Trật tự từ trong câu mô tả",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'She is a highly experienced manager.' (Cô ấy là một quản lý rất giàu kinh nghiệm.) 'She bought a beautiful red leather bag.' (Cô ấy đã mua một chiếc túi da đỏ đẹp.) Quy tắc: thứ tự tính từ trước danh từ là ý kiến → kích cỡ → tuổi → hình dạng → màu sắc → nguồn gốc → chất liệu → mục đích (a beautiful new red leather bag); trạng từ chỉ cách thức đứng sau động từ hoặc cuối câu (works carefully); trạng từ chỉ tần suất (always, usually, often, never) đứng trước động từ thường, sau be (is always).",
+  "examples": [
+   {
+    "t": "'She is a highly experienced manager.' (Cô ấy là một quản lý rất giàu kinh nghiệm.)",
+    "s": "She is a highly experienced manager."
+   },
+   {
+    "t": "'She bought a beautiful red leather bag.' (Cô ấy đã mua một chiếc túi da đỏ đẹp.)",
+    "s": "She bought a beautiful red leather bag."
+   }
+  ],
+  "rule": "thứ tự tính từ trước danh từ là ý kiến → kích cỡ → tuổi → hình dạng → màu sắc → nguồn gốc → chất liệu → mục đích (a beautiful new red leather bag); trạng từ chỉ cách thức đứng sau động từ hoặc cuối câu (works carefully); trạng từ chỉ tần suất (always, usually, often, never) đứng trước động từ thường, sau be (is always).",
+  "quiz": [
+   {
+    "q": "She bought a ___ bag.",
+    "o": [
+     "red beautiful leather",
+     "leather red beautiful",
+     "beautiful red leather"
+    ],
+    "a": 2,
+    "why": "Thứ tự tính từ: ý kiến (beautiful) → màu (red) → chất liệu (leather)."
+   },
+   {
+    "q": "She is ___ on time.",
+    "o": [
+     "use",
+     "usually",
+     "usual"
+    ],
+    "a": 1,
+    "why": "Sau be dùng trạng từ usually (usual là tính từ)."
+   },
+   {
+    "q": "They work ___.",
+    "o": [
+     "care",
+     "careful",
+     "carefully"
+    ],
+    "a": 2,
+    "why": "Sau động từ work cần trạng từ carefully."
+   },
+   {
+    "q": "She ___ late for work.",
+    "o": [
+     "is not never",
+     "is never",
+     "never is"
+    ],
+    "a": 1,
+    "why": "Trạng từ tần suất đứng sau be: is never late."
+   },
+   {
+    "q": "This is an ___ report.",
+    "o": [
+     "importantly very",
+     "important very",
+     "very important"
+    ],
+    "a": 2,
+    "why": "Very + tính từ đứng trước danh từ: a very important report."
+   },
+   {
+    "q": "He speaks English ___.",
+    "o": [
+     "fluent",
+     "fluency",
+     "fluently"
+    ],
+    "a": 2,
+    "why": "Sau động từ speaks cần trạng từ fluently."
+   }
+  ]
+ },
+ {
+  "name": "Cấu trúc câu: câu đơn, câu ghép, câu phức",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'The meeting ended, and everyone left.' (Cuộc họp kết thúc, và mọi người ra về.) 'Because the report was late, we missed the deadline.' (Vì báo cáo nộp muộn nên chúng tôi lỡ hạn chót.) Quy tắc: câu đơn có 1 mệnh đề; câu ghép nối 2 mệnh đề độc lập bằng and/but/so + dấu phẩy; câu phức có 1 mệnh đề chính + 1 mệnh đề phụ (because, although, when, if). Câu thiếu chủ ngữ hoặc động từ là fragment (lỗi); nối 2 câu độc lập chỉ bằng dấu phẩy là run-on (lỗi).",
+  "examples": [
+   {
+    "t": "'The meeting ended, and everyone left.' (Cuộc họp kết thúc, và mọi người ra về.)",
+    "s": "The meeting ended, and everyone left."
+   },
+   {
+    "t": "'Because the report was late, we missed the deadline.' (Vì báo cáo nộp muộn nên chúng tôi lỡ hạn chót.)",
+    "s": "Because the report was late, we missed the deadline."
+   }
+  ],
+  "rule": "câu đơn có 1 mệnh đề; câu ghép nối 2 mệnh đề độc lập bằng and/but/so + dấu phẩy; câu phức có 1 mệnh đề chính + 1 mệnh đề phụ (because, although, when, if). Câu thiếu chủ ngữ hoặc động từ là fragment (lỗi); nối 2 câu độc lập chỉ bằng dấu phẩy là run-on (lỗi).",
+  "quiz": [
+   {
+    "q": "The meeting ended, ___ everyone left.",
+    "o": [
+     "although",
+     "and",
+     "because"
+    ],
+    "a": 1,
+    "why": "Nối 2 mệnh đề độc lập: and (because/although mở mệnh đề phụ, không đứng đây)."
+   },
+   {
+    "q": "___ the report was late, we missed the deadline.",
+    "o": [
+     "And",
+     "But",
+     "Because"
+    ],
+    "a": 2,
+    "why": "Mệnh đề phụ chỉ lý do: Because the report was late..."
+   },
+   {
+    "q": "She finished the report ___ she went home.",
+    "o": [
+     "although",
+     "and",
+     "because"
+    ],
+    "a": 1,
+    "why": "Hai hành động nối tiếp: and."
+   },
+   {
+    "q": "Although it rained, ___.",
+    "o": [
+     "we went to work",
+     "went to work",
+     "working"
+    ],
+    "a": 0,
+    "why": "Mệnh đề chính phải đủ chủ ngữ + động từ: we went to work (went to work thiếu chủ ngữ là fragment)."
+   },
+   {
+    "q": "The new policy, ___ was announced yesterday, affects all staff.",
+    "o": [
+     "and",
+     "because",
+     "which"
+    ],
+    "a": 2,
+    "why": "Mệnh đề quan hệ xen giữa: which was announced yesterday."
+   },
+   {
+    "q": "He was tired, ___ he stayed to finish the report.",
+    "o": [
+     "but",
+     "and",
+     "so"
+    ],
+    "a": 0,
+    "why": "Mệt nhưng vẫn ở lại: tương phản nên dùng but (so chỉ kết quả, không hợp nghĩa)."
+   }
+  ]
+ },
+ {
+  "name": "Thì tương lai hoàn thành và tương lai tiếp diễn",
+  "level": "750",
+  "explain": "Nghe ví dụ trước: 'By 5 PM, we will have finished the report.' (Trước 5 giờ chiều, chúng tôi sẽ hoàn thành xong báo cáo.) 'This time tomorrow, we will be meeting the client.' (Giờ này ngày mai, chúng tôi sẽ đang gặp khách hàng.) Quy tắc: tương lai hoàn thành = will have + phân từ 2 (will have finished), dùng với mốc 'by + thời gian' để nói việc sẽ xong trước mốc đó; tương lai tiếp diễn = will be + V-ing (will be meeting), dùng để nói việc sẽ đang diễn ra tại một thời điểm tương lai cụ thể.",
+  "examples": [
+   {
+    "t": "'By 5 PM, we will have finished the report.' (Trước 5 giờ chiều, chúng tôi sẽ hoàn thành xong báo cáo.)",
+    "s": "By 5 PM, we will have finished the report."
+   },
+   {
+    "t": "'This time tomorrow, we will be meeting the client.' (Giờ này ngày mai, chúng tôi sẽ đang gặp khách hàng.)",
+    "s": "This time tomorrow, we will be meeting the client."
+   }
+  ],
+  "rule": "tương lai hoàn thành = will have + phân từ 2 (will have finished), dùng với mốc 'by + thời gian' để nói việc sẽ xong trước mốc đó; tương lai tiếp diễn = will be + V-ing (will be meeting), dùng để nói việc sẽ đang diễn ra tại một thời điểm tương lai cụ thể.",
+  "quiz": [
+   {
+    "q": "By 5 PM, we ___ the report.",
+    "o": [
+     "will finish",
+     "have finished",
+     "will have finished"
+    ],
+    "a": 2,
+    "why": "'By 5 PM' = xong trước mốc đó: will have finished."
+   },
+   {
+    "q": "This time tomorrow, we ___ the client.",
+    "o": [
+     "meet",
+     "will be meeting",
+     "will meet"
+    ],
+    "a": 1,
+    "why": "Việc đang diễn ra tại thời điểm tương lai: will be meeting."
+   },
+   {
+    "q": "By next year, she ___ here for ten years.",
+    "o": [
+     "works",
+     "will have worked",
+     "will work"
+    ],
+    "a": 1,
+    "why": "By next year + khoảng thời gian: will have worked."
+   },
+   {
+    "q": "At 9 tomorrow, he ___ a presentation.",
+    "o": [
+     "gives",
+     "will be giving",
+     "will give"
+    ],
+    "a": 1,
+    "why": "At 9 tomorrow = thời điểm cụ thể trong tương lai, việc đang diễn ra: will be giving."
+   },
+   {
+    "q": "By the time you arrive tomorrow, I ___ the report.",
+    "o": [
+     "will finish",
+     "finish",
+     "will have finished"
+    ],
+    "a": 2,
+    "why": "'By the time you arrive' = việc phải xong trước lúc bạn đến: will have finished."
+   },
+   {
+    "q": "Do not call at 8 tonight. I ___ dinner with my family.",
+    "o": [
+     "will have",
+     "have",
+     "will be having"
+    ],
+    "a": 2,
+    "why": "Đang ăn tối lúc 8 giờ tối nay: will be having."
+   }
+  ]
+ },
+ {
+  "name": "Câu bị động với động từ khuyết thiếu",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'The report should be finished by Friday.' (Báo cáo nên được hoàn thành trước thứ Sáu.) 'All visitors must be registered at the desk.' (Mọi khách thăm phải được đăng ký tại quầy.) Quy tắc: bị động với động từ khuyết thiếu = modal (should/must/can/may/might) + be + phân từ 2 (should be finished, must be registered); không dùng 'should finished' hay 'must registering'.",
+  "examples": [
+   {
+    "t": "'The report should be finished by Friday.' (Báo cáo nên được hoàn thành trước thứ Sáu.)",
+    "s": "The report should be finished by Friday."
+   },
+   {
+    "t": "'All visitors must be registered at the desk.' (Mọi khách thăm phải được đăng ký tại quầy.)",
+    "s": "All visitors must be registered at the desk."
+   }
+  ],
+  "rule": "bị động với động từ khuyết thiếu = modal (should/must/can/may/might) + be + phân từ 2 (should be finished, must be registered); không dùng 'should finished' hay 'must registering'.",
+  "quiz": [
+   {
+    "q": "The report should ___ by Friday.",
+    "o": [
+     "be finish",
+     "be finished",
+     "finished"
+    ],
+    "a": 1,
+    "why": "Should + be + phân từ 2: should be finished."
+   },
+   {
+    "q": "All visitors must ___ at the desk.",
+    "o": [
+     "be registered",
+     "register",
+     "be register"
+    ],
+    "a": 0,
+    "why": "Must + be + phân từ 2: must be registered."
+   },
+   {
+    "q": "The goods can ___ by air.",
+    "o": [
+     "ship",
+     "be ship",
+     "be shipped"
+    ],
+    "a": 2,
+    "why": "Can + be + phân từ 2: can be shipped."
+   },
+   {
+    "q": "This form ___ filled in before the interview.",
+    "o": [
+     "must be",
+     "must",
+     "must is"
+    ],
+    "a": 0,
+    "why": "Must be + phân từ 2: must be filled in."
+   },
+   {
+    "q": "The meeting might ___ to next week.",
+    "o": [
+     "be postponed",
+     "postpone",
+     "be postpone"
+    ],
+    "a": 0,
+    "why": "Might + be + phân từ 2: might be postponed."
+   },
+   {
+    "q": "Smoking ___ in this building.",
+    "o": [
+     "is not allow",
+     "not allowed",
+     "is not allowed"
+    ],
+    "a": 2,
+    "why": "Bị động hiện tại: is not allowed (allow là động từ thường, cần be + allowed)."
+   }
+  ]
+ },
+ {
+  "name": "Causative: have/get something done, make/let",
+  "level": "750",
+  "explain": "Nghe ví dụ trước: 'We had the office cleaned last weekend.' (Chúng tôi đã thuê người dọn văn phòng cuối tuần trước.) 'The manager made us finish the report on time.' (Quản lý bắt chúng tôi hoàn thành báo cáo đúng hạn.) Quy tắc: have/get + tân ngữ + phân từ 2 (had the office cleaned) nghĩa là thuê/nhờ ai làm gì cho mình; make + tân ngữ + động từ nguyên thể (made us finish) nghĩa là bắt buộc; let + tân ngữ + động từ nguyên thể (let us leave) nghĩa là cho phép.",
+  "examples": [
+   {
+    "t": "'We had the office cleaned last weekend.' (Chúng tôi đã thuê người dọn văn phòng cuối tuần trước.)",
+    "s": "We had the office cleaned last weekend."
+   },
+   {
+    "t": "'The manager made us finish the report on time.' (Quản lý bắt chúng tôi hoàn thành báo cáo đúng hạn.)",
+    "s": "The manager made us finish the report on time."
+   }
+  ],
+  "rule": "have/get + tân ngữ + phân từ 2 (had the office cleaned) nghĩa là thuê/nhờ ai làm gì cho mình; make + tân ngữ + động từ nguyên thể (made us finish) nghĩa là bắt buộc; let + tân ngữ + động từ nguyên thể (let us leave) nghĩa là cho phép.",
+  "quiz": [
+   {
+    "q": "We had the office ___ last weekend.",
+    "o": [
+     "cleaned",
+     "clean",
+     "cleaning"
+    ],
+    "a": 0,
+    "why": "Have + tân ngữ + phân từ 2: had the office cleaned."
+   },
+   {
+    "q": "The manager made us ___ the report on time.",
+    "o": [
+     "finished",
+     "to finish",
+     "finish"
+    ],
+    "a": 2,
+    "why": "Make + tân ngữ + động từ nguyên thể (không to): made us finish."
+   },
+   {
+    "q": "Please get the printer ___ as soon as possible.",
+    "o": [
+     "fixed",
+     "fix",
+     "fixing"
+    ],
+    "a": 0,
+    "why": "Get + tân ngữ + phân từ 2: get the printer fixed."
+   },
+   {
+    "q": "She let her team ___ early on Friday.",
+    "o": [
+     "left",
+     "to leave",
+     "leave"
+    ],
+    "a": 2,
+    "why": "Let + tân ngữ + động từ nguyên thể: let her team leave."
+   },
+   {
+    "q": "I had my hair ___ yesterday.",
+    "o": [
+     "cut",
+     "cutting",
+     "to cut"
+    ],
+    "a": 0,
+    "why": "Have + tân ngữ + phân từ 2: had my hair cut."
+   },
+   {
+    "q": "The new rules made employees ___ their badges at all times.",
+    "o": [
+     "wearing",
+     "wear",
+     "wore"
+    ],
+    "a": 1,
+    "why": "Make + tân ngữ + động từ nguyên thể: made employees wear."
+   }
+  ]
+ },
+ {
+  "name": "Câu giả định (subjunctive) trong yêu cầu và đề xuất",
+  "level": "900",
+  "explain": "Nghe ví dụ trước: 'We suggest that he attend the meeting.' (Chúng tôi đề nghị anh ấy dự cuộc họp.) 'It is essential that the report be submitted on time.' (Việc nộp báo cáo đúng hạn là rất quan trọng.) Quy tắc: sau các động từ demand, suggest, recommend, request, insist + that + chủ ngữ + động từ nguyên thể (không chia, không to, không -s): suggest that he attend; sau It is essential/important/necessary + that + chủ ngữ + động từ nguyên thể: It is essential that the report be submitted.",
+  "examples": [
+   {
+    "t": "'We suggest that he attend the meeting.' (Chúng tôi đề nghị anh ấy dự cuộc họp.)",
+    "s": "We suggest that he attend the meeting."
+   },
+   {
+    "t": "'It is essential that the report be submitted on time.' (Việc nộp báo cáo đúng hạn là rất quan trọng.)",
+    "s": "It is essential that the report be submitted on time."
+   }
+  ],
+  "rule": "sau các động từ demand, suggest, recommend, request, insist + that + chủ ngữ + động từ nguyên thể (không chia, không to, không -s): suggest that he attend; sau It is essential/important/necessary + that + chủ ngữ + động từ nguyên thể: It is essential that the report be submitted.",
+  "quiz": [
+   {
+    "q": "We suggest that he ___ the meeting.",
+    "o": [
+     "attends",
+     "to attend",
+     "attend"
+    ],
+    "a": 2,
+    "why": "Subjunctive sau suggest that: động từ nguyên thể attend (không -s, không to)."
+   },
+   {
+    "q": "It is essential that the report ___ on time.",
+    "o": [
+     "submitted",
+     "be submitted",
+     "is submitted"
+    ],
+    "a": 1,
+    "why": "It is essential that + nguyên thể bị động: be submitted."
+   },
+   {
+    "q": "The manager demanded that the team ___ the deadline.",
+    "o": [
+     "to meet",
+     "meet",
+     "meets"
+    ],
+    "a": 1,
+    "why": "Sau demand that: meet (nguyên thể)."
+   },
+   {
+    "q": "It is important that she ___ the contract before signing.",
+    "o": [
+     "read",
+     "reads",
+     "reading"
+    ],
+    "a": 0,
+    "why": "It is important that + nguyên thể: read."
+   },
+   {
+    "q": "We recommend that the company ___ more staff.",
+    "o": [
+     "to hire",
+     "hire",
+     "hires"
+    ],
+    "a": 1,
+    "why": "Sau recommend that: hire (nguyên thể)."
+   },
+   {
+    "q": "The committee insisted that the proposal ___ again.",
+    "o": [
+     "be reviewed",
+     "is reviewed",
+     "reviewed"
+    ],
+    "a": 0,
+    "why": "Sau insist that + bị động nguyên thể: be reviewed."
+   }
+  ]
+ },
+ {
+  "name": "Thì quá khứ tiếp diễn trong email và báo cáo công sở",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'While I was writing the report, the manager called me.' (Trong lúc tôi đang viết báo cáo, quản lý gọi cho tôi.) 'At 9 a.m. yesterday, we were discussing the new project.' (Lúc 9 giờ sáng hôm qua, chúng tôi đang thảo luận dự án mới.) Quy tắc: quá khứ tiếp diễn = was/were + V-ing; dùng cho việc ĐANG DIỄN RA tại một thời điểm trong quá khứ, hoặc việc đang diễn ra thì bị một việc khác (quá khứ đơn) cắt ngang: While I was writing…, the manager called. Trong email và báo cáo TOEIC, quá khứ tiếp diễn hay dùng để mô tả việc đang làm dở khi có việc khác xảy ra, khác quá khứ đơn là việc đã xong hẳn và có mốc thời gian.",
+  "examples": [
+   {
+    "t": "'While I was writing the report, the manager called me.' (Trong lúc tôi đang viết báo cáo, quản lý gọi cho tôi.)",
+    "s": "While I was writing the report, the manager called me."
+   },
+   {
+    "t": "'At 9 a.m. yesterday, we were discussing the new project.' (Lúc 9 giờ sáng hôm qua, chúng tôi đang thảo luận dự án mới.)",
+    "s": "At 9 a.m. yesterday, we were discussing the new project."
+   }
+  ],
+  "rule": "quá khứ tiếp diễn = was/were + V-ing; dùng cho việc ĐANG DIỄN RA tại một thời điểm trong quá khứ, hoặc việc đang diễn ra thì bị một việc khác (quá khứ đơn) cắt ngang: While I was writing…, the manager called. Trong email và báo cáo TOEIC, quá khứ tiếp diễn hay dùng để mô tả việc đang làm dở khi có việc khác xảy ra, khác quá khứ đơn là việc đã xong hẳn và có mốc thời gian.",
+  "quiz": [
+   {
+    "q": "While I ___ the report, the manager called me.",
+    "o": [
+     "write",
+     "was writing",
+     "wrote"
+    ],
+    "a": 1,
+    "why": "Việc đang diễn ra thì bị cắt ngang: was writing."
+   },
+   {
+    "q": "At 9 a.m. yesterday, we ___ the new project.",
+    "o": [
+     "discuss",
+     "were discussing",
+     "discussed"
+    ],
+    "a": 1,
+    "why": "Đang diễn ra lúc 9 giờ sáng hôm qua: were discussing."
+   },
+   {
+    "q": "She ___ to a client when the phone rang.",
+    "o": [
+     "was talking",
+     "talked",
+     "talks"
+    ],
+    "a": 0,
+    "why": "Was talking: đang nói chuyện thì điện thoại reo."
+   },
+   {
+    "q": "While they ___ in the meeting room, the fire alarm went off.",
+    "o": [
+     "were working",
+     "are working",
+     "will work"
+    ],
+    "a": 0,
+    "why": "While + quá khứ tiếp diễn: việc đang diễn ra (were working) thì bị một việc khác ở quá khứ đơn (went off) cắt ngang."
+   },
+   {
+    "q": "What ___ at this time yesterday?",
+    "o": [
+     "did you do",
+     "you were doing",
+     "were you doing"
+    ],
+    "a": 2,
+    "why": "Hỏi việc đang diễn ra tại mốc quá khứ: were you doing."
+   },
+   {
+    "q": "I was reading the contract ___ the lawyer arrived.",
+    "o": [
+     "while",
+     "because",
+     "when"
+    ],
+    "a": 2,
+    "why": "When + quá khứ đơn cắt ngang quá khứ tiếp diễn."
+   }
+  ]
+ },
+ {
+  "name": "Trạng từ tần suất và vị trí trạng từ trong câu",
+  "level": "600",
+  "explain": "Nghe ví dụ trước: 'She always arrives on time.' (Cô ấy lúc nào cũng tới đúng giờ.) 'He is usually busy on Mondays.' (Anh ấy thường bận vào thứ Hai.) Quy tắc: trạng từ tần suất nói việc xảy ra thường xuyên tới mức nào: always (lúc nào cũng), usually (thường xuyên), often (thường), sometimes (thỉnh thoảng), rarely (hiếm khi), never (không bao giờ). Vị trí: đứng TRƯỚC động từ thường (She always arrives); đứng SAU động từ be (He is usually busy); đứng GIỮA trợ động từ và động từ chính (I have never been late). Chú ý: never đi với động từ khẳng định, không dùng don't never; sometimes và often có thể đứng cuối câu (We practice together sometimes. / I go there often.); usually, often, sometimes và occasionally có thể đứng đầu câu để nhấn mạnh; always và never không đứng cuối câu.",
+  "examples": [
+   {
+    "t": "'She always arrives on time.' (Cô ấy lúc nào cũng tới đúng giờ.)",
+    "s": "She always arrives on time."
+   },
+   {
+    "t": "'He is usually busy on Mondays.' (Anh ấy thường bận vào thứ Hai.)",
+    "s": "He is usually busy on Mondays."
+   }
+  ],
+  "rule": "trạng từ tần suất nói việc xảy ra thường xuyên tới mức nào: always (lúc nào cũng), usually (thường xuyên), often (thường), sometimes (thỉnh thoảng), rarely (hiếm khi), never (không bao giờ). Vị trí: đứng TRƯỚC động từ thường (She always arrives); đứng SAU động từ be (He is usually busy); đứng GIỮA trợ động từ và động từ chính (I have never been late). Chú ý: never đi với động từ khẳng định, không dùng don't never; sometimes và often có thể đứng cuối câu (We practice together sometimes. / I go there often.); usually, often, sometimes và occasionally có thể đứng đầu câu để nhấn mạnh; always và never không đứng cuối câu.",
+  "quiz": [
+   {
+    "q": "She ___ arrives on time.",
+    "o": [
+     "always",
+     "always to",
+     "alway"
+    ],
+    "a": 0,
+    "why": "Trạng từ tần suất đứng trước động từ thường."
+   },
+   {
+    "q": "He is ___ busy on Mondays.",
+    "o": [
+     "usually to",
+     "usually",
+     "usual"
+    ],
+    "a": 1,
+    "why": "Sau be: is usually busy."
+   },
+   {
+    "q": "I have ___ been late for work.",
+    "o": [
+     "ever",
+     "never not",
+     "never"
+    ],
+    "a": 2,
+    "why": "Never đứng giữa have và been."
+   },
+   {
+    "q": "They ___ work on Sundays.",
+    "o": [
+     "rarely to",
+     "rarely",
+     "rare"
+    ],
+    "a": 1,
+    "why": "Rarely: hiếm khi làm việc vào chủ nhật."
+   },
+   {
+    "q": "Choose the correct sentence.",
+    "o": [
+     "I never to eat fast food.",
+     "I never eat fast food.",
+     "I don't never eat fast food."
+    ],
+    "a": 1,
+    "why": "Never đi với động từ khẳng định."
+   },
+   {
+    "q": "We ___ meet our clients online.",
+    "o": [
+     "some times",
+     "sometimes",
+     "sometime"
+    ],
+    "a": 1,
+    "why": "Sometimes: thỉnh thoảng."
+   }
+  ]
+ },
+ {
+  "name": "Phân từ làm tính từ — interested/interesting",
+  "level": "600",
+  "explain": "Ví dụ trước: 'I am interested in the job.' (Tôi quan tâm đến công việc.) 'The job is interesting.' (Công việc thì thú vị.) Quy tắc: -ed tả cảm xúc của người (interested, bored, excited); -ing tả tính chất của vật/việc gây ra cảm xúc đó (interesting, boring, exciting). Người thì -ed, vật thì -ing — đừng đổi chỗ.",
+  "examples": [
+   {
+    "t": "'I am interested in the job.' (Tôi quan tâm đến công việc.)",
+    "s": "I am interested in the job."
+   },
+   {
+    "t": "'The job is interesting.' (Công việc thì thú vị.)",
+    "s": "The job is interesting."
+   }
+  ],
+  "rule": "-ed tả cảm xúc của người (interested, bored, excited); -ing tả tính chất của vật/việc gây ra cảm xúc đó (interesting, boring, exciting). Người thì -ed, vật thì -ing — đừng đổi chỗ.",
+  "quiz": [
+   {
+    "q": "I am ___ in this project.",
+    "o": [
+     "interesting",
+     "interested",
+     "interest"
+    ],
+    "a": 1,
+    "why": "Người có cảm xúc dùng -ed: interested."
+   },
+   {
+    "q": "The movie was very ___.",
+    "o": [
+     "bore",
+     "bored",
+     "boring"
+    ],
+    "a": 2,
+    "why": "Bộ phim gây ra cảm giác nên dùng -ing: boring."
+   },
+   {
+    "q": "She felt ___ after the long meeting.",
+    "o": [
+     "bore",
+     "boring",
+     "bored"
+    ],
+    "a": 2,
+    "why": "Cô ấy có cảm xúc nên dùng -ed: bored."
+   },
+   {
+    "q": "This is an ___ book.",
+    "o": [
+     "excite",
+     "excited",
+     "exciting"
+    ],
+    "a": 2,
+    "why": "Quyển sách gây ra cảm giác nên dùng -ing: exciting."
+   },
+   {
+    "q": "The workers were ___ about the news.",
+    "o": [
+     "excite",
+     "exciting",
+     "excited"
+    ],
+    "a": 2,
+    "why": "Người lao động có cảm xúc nên dùng -ed: excited."
+   },
+   {
+    "q": "The lesson was ___.",
+    "o": [
+     "confusing",
+     "confuse",
+     "confused"
+    ],
+    "a": 0,
+    "why": "Bài học gây ra cảm giác nên dùng -ing: confusing."
+   }
+  ]
+ }
+]

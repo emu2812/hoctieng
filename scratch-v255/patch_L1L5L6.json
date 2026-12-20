@@ -1,0 +1,94 @@
+{
+  "ops": [
+    {
+      "itemId": "v218-l1-07",
+      "ops": [
+        {
+          "op": "setRule",
+          "value": "从 là giới từ, đứng trước danh từ chỉ nơi chốn hoặc thời gian, tạo thành cụm “从 + nơi chốn/thời gian + động từ” để nói điểm bắt đầu: 从学校来 (từ trường đến), 从八点开始 (bắt đầu từ tám giờ). 从 thường đi cặp với 到 (从…到…: từ… đến…). 从 đứng TRƯỚC động từ 来/去 (从学校来, 从北京来), không đứng sau động từ."
+        }
+      ]
+    },
+    {
+      "itemId": "v218-l1-17",
+      "ops": [
+        {
+          "op": "setQuizWhy",
+          "value": "他是我的好朋友: anh ấy là bạn tốt của tôi — câu kể dùng 是 nói thân phận, không phải mẫu 是……的.",
+          "quizIndex": 5
+        }
+      ]
+    },
+    {
+      "itemId": "v218-l6-13",
+      "ops": [
+        {
+          "op": "setTip",
+          "value": "一米八高 là dạng chuẩn của mẫu số từ + tính từ + lượng từ ở cấp này, nên nắm vững dạng này trước. 高一米八 cũng gặp trong khẩu ngữ (他高一米八), không phải câu sai — chỉ là không phải dạng của mẫu đang học. Trong mẫu này không thêm 的 sau tính từ: nói 一米八高, không nói 一米八的高。"
+        }
+      ]
+    },
+    {
+      "itemId": "v218-l6-21",
+      "ops": [
+        {
+          "op": "setRule",
+          "value": "Bổ ngữ xu hướng ngoài nghĩa hướng thật (đi lên, đi xuống, đi ra) còn có nghĩa bóng: 起来 = bắt đầu/nổi lên (笑起来, 忙起来); 下去 = tiếp tục (说下去, 做下去); 出来 = từ không thành có, kết quả hiện ra (想出来, 写出来); 上来 = tới gần/đuổi kịp (赶上来); 下来 = trạng thái dần dần ổn định lại (安静下来 — dần yên lặng lại); 过来 = từ trạng thái này chuyển sang trạng thái khác, tỉnh lại (醒过来 — tỉnh lại). Bổ ngữ đứng ngay sau động từ, trước tân ngữ thì dùng câu chữ 把 hoặc đưa tân ngữ ra sau bổ ngữ。"
+        }
+      ]
+    },
+    {
+      "itemId": "v218-l6-31",
+      "ops": [
+        {
+          "op": "setHook",
+          "value": "“我们不见不散” — chúng ta không gặp không về: hai chữ 不 nối nhau thành lời hẹn chắc nịch — vế trước là điều kiện, vế sau là kết quả chỉ xảy ra khi có vế trước."
+        }
+      ]
+    },
+    {
+      "itemId": "zh18g-conger-jia-shang-yidan",
+      "ops": [
+        {
+          "op": "setSpeak",
+          "value": "这样做，从而提高了效率。加上天气不好，我们不去了。一旦下雨，比赛就取消。他努力学习，从而考上了大学。他说完了，就走了。写完了作业，他就去玩了。"
+        }
+      ]
+    },
+    {
+      "itemId": "s5-chufei",
+      "ops": [
+        {
+          "op": "setSpeak",
+          "value": "除非你告诉我，否则我不知道。除非努力学习，否则很难通过考试。除非下雨，否则我们明天去爬山。除非你早点来，否则就没有座位了。除非你去，不然我不去。除非明天晴天，不然我们不去爬山。"
+        }
+      ]
+    },
+    {
+      "itemId": "v218-l5-18",
+      "ops": [
+        {
+          "op": "setRule",
+          "value": "Câu bị động ý niệm không dùng 被: chủ ngữ là vật hoặc việc chịu tác động, động từ thường mang bổ ngữ kết quả (做好、洗干净、解决) hoặc 了, và người gây ra hành động không được nhắc tới. Dạng này rất thường gặp trong đời sống: 饭做好了、衣服洗干净了. Khác với câu 被 (衣服被妈妈洗干净了) nêu rõ ai làm, câu ý niệm chỉ quan tâm kết quả."
+        }
+      ]
+    }
+  ],
+  "rejected": [],
+  "counts": {
+    "items": 8,
+    "ops": 8,
+    "byOp": {
+      "setRule": 3,
+      "setQuizWhy": 1,
+      "setTip": 1,
+      "setHook": 1,
+      "setSpeak": 2
+    },
+    "byLevel": {
+      "L1": 2,
+      "L5": 3,
+      "L6": 3
+    }
+  }
+}

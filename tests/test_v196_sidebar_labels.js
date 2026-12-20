@@ -1,0 +1,854 @@
+/* Probe v196: đổi tên 9 mục menu bên (Bùi chốt 15/11) — Học→Bắt đầu,
+   Bản đồ→Thế giới cấp độ, Giao tiếp bản địa→Hội thoại AI, Lộ trình riêng→
+   Lộ trình cá nhân, Của tôi→Hồ sơ của tôi, Hướng dẫn→Trợ giúp; Luyện tập/
+   Ôn tập/Trò chơi giữ nguyên. Chỉ đổi text hiển thị, không đổi id/class/
+   hàm/đường điều hướng/icon/thứ tự. Bản đồ âm + Hồ sơ học của tôi giữ nguyên.
+   Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v196_sidebar_labels.js */
+const fs = require("fs");
+const crypto = require("crypto");
+const { JSDOM } = require("jsdom");
+const BASE = "/home/hatch/workspace";
+const path = require("path");
+const DIR = BASE + "/ielts-rebuild";
+const htmlSrc = fs.readFileSync(BASE + "/ielts-rebuild/index.html", "utf8");
+const configSrc = fs.readFileSync(BASE + "/ielts-rebuild/config.js", "utf8");
+const contentSrc = fs.readFileSync(BASE + "/ielts-rebuild/content.js", "utf8");
+const contentNewSrc = fs.readFileSync(BASE + "/ielts-rebuild/content-new.js", "utf8");
+const contentNewBak = fs.readFileSync(BASE + "/backup-v197-pre/content-new.js", "utf8"); /* v197: baseline doi sang live v196 (backup-v197-pre); v197 chi append 4 khoi patch vao cuoi content-new.js */
+const g71Src = ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js"]
+  .map(function (f) { return fs.readFileSync(BASE + "/ielts-rebuild/" + f, "utf8"); });
+const swSrc = fs.readFileSync(BASE + "/ielts-rebuild/sw.js", "utf8");
+const inlines = [];
+const re = /<script>([\s\S]*?)<\/script>/g; let mm;
+while ((mm = re.exec(htmlSrc))) inlines.push(mm[1]);
+
+let pass = 0, fail = 0; const failures = [];
+function check(name, ok, extra) {
+  if (ok) { pass++; console.log("PASS " + name); }
+  else { fail++; failures.push(name); console.log("FAIL " + name + (extra ? " :: " + extra : "")); }
+}
+function q(w, sel) { return w.document.querySelector(sel); }
+function qa(w, sel) { return [...w.document.querySelectorAll(sel)]; }
+function ev(w, expr) { return w.eval(expr); }
+function txt(w, sel) { const el = q(w, sel); return el ? (el.textContent || "") : ""; }
+
+const dom = new JSDOM(htmlSrc, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
+const w = dom.window;
+w.speechSynthesis = { cancel() {}, speak() {}, getVoices() { return []; } };
+try { Object.defineProperty(w.navigator, "mediaDevices", { value: { getUserMedia: () => Promise.resolve({ getTracks: () => [{ stop() {} }] }) }, configurable: true }); } catch (e) {}
+let evalOk = true, evalErr = "";
+try { w.eval(configSrc + "\n" + contentSrc + "\n" + contentNewSrc + "\n" + inlines.join("\n") + "\n" + g71Src.join("\n") + "\nwindow.__CONTENT=(typeof CONTENT!=='undefined'?CONTENT:null);window.__ZH=(typeof ZH_GRAMMAR!=='undefined'?ZH_GRAMMAR:null);window.__TC=(typeof TC_GRAMMAR!=='undefined'?TC_GRAMMAR:null);window.__TP=(typeof TP_GRAMMAR!=='undefined'?TP_GRAMMAR:null);"); }
+catch (e) { evalOk = false; evalErr = e.message; }
+check("app + 4 file g71 nạp được (eval sạch)", evalOk, evalErr);
+if (!evalOk) { console.log("==== v196 sidebar labels: PASS " + pass + " / FAIL " + fail + " ===="); process.exit(1); }
+
+try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const e2 = w.document.querySelector("#landEn"); if (e2) e2.click(); } catch (e) {}
+try { var __sk183 = w.document.querySelector("#onbSkip"); if (__sk183) __sk183.click(); } catch (e) {}
+w.eval("state.track = 'en'; state.trackChosen = true; saveState();");
+
+check("sw.js CACHE_VERSION đã lên ielts-cache-v312 (SUA 20/11 v226: bump cache v225 -> v226); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v312"') >= 0);
+check("không còn chuỗi cấm (QT-09)", (htmlSrc + contentNewSrc + swSrc).indexOf("Wav" + "2Vec2") < 0);
+
+/* ---- 1. HOME_NAV_MAP: 9 nhãn mới đúng thứ tự, target/kind không đổi ---- */
+/* SUA v267 TRIAGE-B: thu tu menu theo lenh Bui chot 20:24 27/11 (Hoi thoai AI truoc
+   Tro choi; Lo trinh ca nhan thu 2) — pin cu theo thu tu v113 (Tro choi truoc
+   Hoi thoai AI) da lech; HOME_NAV_MAP + thanh ben hien tai dung thu tu moi. */
+const WANT_LABELS = ["Bắt đầu", "Thế giới cấp độ", "Luyện tập", "Ôn tập", "Hội thoại AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"]; // SUA v304 S1: bo tab Lo trinh ca nhan, gop vao roadmap
+const WANT_TARGETS = ["home", "roadmap", "practice", "review", "native", "games", "mine", "guide"]; // SUA v304 S1: bo mypath
+const navMap = ev(w, "HOME_NAV_MAP");
+check("HOME_NAV_MAP đủ 8 mục (SUA v304 S1: bo mypath)", navMap && navMap.length === 8, "n=" + (navMap && navMap.length));
+check("HOME_NAV_MAP nhãn mới đúng thứ tự",
+  navMap && navMap.map(function (e) { return (e.label || "").replace(/^[^\u00C0-\u1EF9A-Za-z]+/, "").trim(); }).join("|") === WANT_LABELS.join("|"),
+  navMap && navMap.map(function (e) { return e.label; }).join(" | "));
+check("HOME_NAV_MAP target không đổi",
+  navMap && navMap.map(function (e) { return e.target; }).join(",") === WANT_TARGETS.join(","),
+  navMap && navMap.map(function (e) { return e.target; }).join(","));
+check("HOME_NAV_MAP kind đều là tab", navMap && navMap.every(function (e) { return e.kind === "tab"; }));
+
+/* ---- 2. Thanh bên render ra 9 nút đúng nhãn, đúng thứ tự ---- */
+const btns = qa(w, "#appSidebarNav .home-navbtn");
+check("thanh bên có đủ 8 nút (SUA v304 S1: bo mypath)", btns.length === 8, "n=" + btns.length);
+check("thanh bên hiển thị đúng 8 nhãn mới đúng thứ tự (SUA v304 S1)",
+  btns.length === 8 && btns.every(function (b, i) { return (b.textContent || "").indexOf(WANT_LABELS[i]) >= 0; }),
+  btns.map(function (b) { return (b.textContent || "").trim(); }).join(" | "));
+const OLD = ["Bản đồ", "Giao tiếp bản địa", "Lộ trình riêng", "Của tôi", "Hướng dẫn"];
+OLD.forEach(function (old) {
+  check("thanh bên không còn nhãn cũ '" + old + "'",
+    btns.every(function (b) { return (b.textContent || "").indexOf(old) < 0; }));
+});
+check("thanh bên không còn nút nhãn 'Học' đứng một mình",
+  btns.every(function (b) { return (b.textContent || "").trim().replace(/^[^\u00C0-\u1EF9A-Za-z]+/, "").trim() !== "Học"; }));
+
+/* ---- 3. tabMap (vị trí bài học) cũng đổi nhãn ---- */
+check("tabMap đổi nhãn (2 bản)", (htmlSrc.match(/roadmap: "Thế giới cấp độ"/g) || []).length === 2
+  && (htmlSrc.match(/home: "Bắt đầu"/g) || []).length === 2
+  && (htmlSrc.match(/native: "Hội thoại AI"/g) || []).length === 2
+  && (htmlSrc.match(/mypath: "Lộ trình cá nhân"/g) || []).length === 2
+  && (htmlSrc.match(/mine: "Hồ sơ của tôi"/g) || []).length === 2);
+
+/* ---- 4. Tiêu đề các trang đổi theo ---- */
+function goTitle(tab, track) {
+  ev(w, "state.track='" + track + "'; go('" + tab + "')");
+  const h2 = q(w, "#app h2");
+  return h2 ? (h2.textContent || "").trim() : "";
+}
+check("trang Thế giới cấp độ EN có h2 đúng", goTitle("roadmap", "en") === "Thế giới cấp độ", goTitle("roadmap", "en"));
+check("trang Thế giới cấp độ ZH có h2 đúng", goTitle("roadmap", "zh") === "Thế giới cấp độ · Tiếng Trung");
+check("trang Thế giới cấp độ TC có h2 đúng", goTitle("roadmap", "tc") === "Thế giới cấp độ · TOEIC");
+check("trang Thế giới cấp độ TP có h2 đúng", goTitle("roadmap", "tp") === "Thế giới cấp độ · TOPIK");
+check("trang Hội thoại AI có h2 đúng", goTitle("native", "en") === "Hội thoại AI");
+check("go(mypath) redirect sang roadmap (SUA v304 S1: tab Lo trinh ca nhan gop vao The gioi cap do)", (function () { ev(w, "state.track='en'; go('mypath')"); return ev(w, "curTab") === "roadmap" && goTitle("roadmap", "en") === "Thế giới cấp độ"; })());
+check("trang Hồ sơ của tôi có h2 đúng", goTitle("mine", "en") === "Hồ sơ của tôi");
+ev(w, "state.track='en'; go('guide')");
+check("trang Trợ giúp có h2 đúng", (txt(w, "#app h2") || "").indexOf("Trợ giúp") >= 0, txt(w, "#app h2"));
+ev(w, "state.track='en'; go('roadmap')");
+check("trang EN còn dòng 'Thế giới cấp độ: 12 chương còn lại', hết 'Bản đồ 12 chương còn lại'",
+  (txt(w, "#app") || "").indexOf("Thế giới cấp độ: 12 chương còn lại") >= 0
+  && (txt(w, "#app") || "").indexOf("Bản đồ 12 chương còn lại") < 0);
+
+/* ---- 5. Bẫy trùng tên: bản đồ âm + Hồ sơ học của tôi GIỮ NGUYÊN ---- */
+check("bản đồ âm ZH/TP giữ tên", htmlSrc.indexOf("Bản đồ âm · Pinyin") >= 0 && htmlSrc.indexOf("Bản đồ âm · Hangul") >= 0);
+check("bản đồ 44 âm EN giữ tên", htmlSrc.indexOf("Bản đồ 44 âm") >= 0 && htmlSrc.indexOf("Bản đồ 44 âm tiếng Anh") >= 0);
+check("'Hồ sơ học của tôi' trong trang giữ nguyên (2 chỗ)", (htmlSrc.match(/Hồ sơ học của tôi/g) || []).length === 2);
+check("'Cách làm bài này:' (hướng dẫn từng bài, SUA 17/11 v213 P5-L3: 'Hướng dẫn của bài này' -> 'Cách làm bài này:')", htmlSrc.indexOf("Cách làm bài này") >= 0 && htmlSrc.indexOf("Hướng dẫn của bài này") < 0);
+check("game help vẫn nói 'tab Trợ giúp'", g71Src.join("\n").indexOf("tab Trợ giúp") >= 0);
+check("nút '?' game vẫn là Hướng dẫn chơi game (không phải tab)", g71Src.join("\n").indexOf('title="Hướng dẫn"') >= 0);
+
+/* ---- 6. Kho nội dung 0 diff vs backup v197-pre (live v196) ---- */
+check("EN grammar 161 mục (SUA v203: 134 + 14 muc register; SUA 17/11 v213: 148 -> 149, +1 muc P2-10 ke chuyen bang thi qua khu; SUA 20/11 v225: 149 -> 161, +12 muc ngu phap EN C2 moi)", ev(w, "window.__CONTENT.grammar.length") === 161, String(ev(w, "window.__CONTENT.grammar.length")));
+check("ZH_GRAMMAR 428 mục (SUA v218: 181 -> 423, +242 muc GF0025-2021 cap 1-6; SUA 23/11 v244: 423->428 do +5 muc moi)", ev(w, "window.__ZH.length") === 428, String(ev(w, "window.__ZH.length")));
+check("TC_GRAMMAR 52 mục (SUA 19/12 v308: 40 -> 52 do Đợt A them 12 muc ngu phap TC; SUA 17/11 v213: 34 -> 35, +1 muc P2-11 phan tu lam tinh tu; SUA 27/11 v262: 35 -> 40, +5 muc TC-33..TC-37)", ev(w, "window.__TC.length") === 52, String(ev(w, "window.__TC.length")));
+check("TP_GRAMMAR 305 mục (SUA 27/11 v263: 203 -> 305, +102 muc TOPIK con thieu; SUA 26/11 v259: 130 -> 203)", ev(w, "window.__TP.length") === 305, String(ev(w, "window.__TP.length")));
+/* SUA v202: v202 sua r/ipa TAI CHO (khong append-only) — thay check tien to bang
+   check: moi dong khac backup chi duoc khac o gia tri r/ipa (probe v202 kiem
+   chi tiet 304 r TP + 5 ipa TC + 2 ipa EN theo truong). */
+/* SUA v214: nap backup v196 vao window rieng de lay Cb (phuc vu stripV214Bak). */
+const domBak196 = new JSDOM(htmlSrc, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
+const wb196 = domBak196.window;
+wb196.speechSynthesis = { cancel() {}, speak() {}, getVoices() { return []; } };
+wb196.eval(configSrc + "\n" + contentSrc + "\n" + contentNewBak + "\n" + inlines.join("\n") + "\n" + g71Src.join("\n") + "\nwindow.__CONTENT=(typeof CONTENT!=='undefined'?CONTENT:null);");
+const Cb = wb196.__CONTENT;
+const C = w.__CONTENT;
+/* ===== SUA v214: strip v214 (port tu test_v201_hsk1_chars.js) =====
+   (a) 10 cau TFNG moi, (b) 340 the noi duoi bo cu + 8 bo moi, (c) khoi DOT 318 chu
+   + 7 bai TP_WRITE viet lai, (e) 530 the dedup + chuan hoa the giu, (f) TC_WRITE
+   + w8-w13. Noi dung cac khoi da kiem o 6 probe v214; strip chi de so sanh
+   content-new.js voi backup v196 khong lech vi tri. */
+const mergeLog = JSON.parse(fs.readFileSync(path.join(DIR, "hsk6_merge_log.json"), "utf8"));
+const droppedSet = new Set();
+const keptByPos = new Map();
+const droppedBySet = {};
+mergeLog.forEach(e => {
+  keptByPos.set(e.keptFrom.set + ":" + e.keptFrom.card, e);
+  e.droppedFrom.forEach(d => { droppedSet.add(d.set + ":" + d.card); (droppedBySet[d.set] = droppedBySet[d.set] || []).push(d.card); });
+});
+const mergeLog15 = JSON.parse(fs.readFileSync(path.join(DIR, "hsk15_merge_log.json"), "utf8"));
+const droppedBySet15 = {};
+mergeLog15.forEach(e => e.droppedFrom.forEach(d => { (droppedBySet15[d.set] = droppedBySet15[d.set] || []).push(d.card); }));
+function v214HanVal(line) { const m = line.match(/"?han"?\s*:\s*"((?:\\.|[^"\\])*)"/); return m ? m[1] : null; }
+function v214KeyRe(k) { return new RegExp('^"?'+k+'"?\\s*:'); }
+function v214ParseZhCards(lines, topics) {
+  const cards = [];
+  for (let s = 0; s < topics.length; s++) {
+    const topicJson = JSON.stringify(topics[s]);
+    let ti = -1;
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i].indexOf(topicJson) >= 0 && /"?topic"?\s*:/.test(lines[i])) { ti = i; break; }
+    }
+    if (ti < 0) throw new Error("v214 topic not found: " + topics[s]);
+    let ci = -1;
+    for (let i = ti; i < lines.length; i++) {
+      if (/^\s*"?cards"?\s*:\s*\[$/.test(lines[i])) { ci = i; break; }
+      if (lines[i].trim() === "}," || lines[i].trim() === "}") break;
+    }
+    if (ci < 0) throw new Error("v214 no cards block for set " + s);
+    let cardIdx = -1;
+    for (let i = ci + 1; i < lines.length; i++) {
+      const t = lines[i].trim();
+      if (t.startsWith("]")) break;
+      const hv = v214HanVal(lines[i]);
+      if (hv === null) continue;
+      cardIdx++;
+      if (/^\s*\{/.test(lines[i])) {
+        cards.push({ set: s, card: cardIdx, han: hv, start: i, end: i, vi: i, col: i, ex: i, exv: i, single: true });
+      } else {
+        let start = i;
+        if (i > 0 && lines[i - 1].trim() === "{") start = i - 1;
+        let vi = -1, col = -1, ex = -1, exv = -1, end = -1;
+        for (let j = i; j < lines.length; j++) {
+          const tj = lines[j].trim();
+          if (v214KeyRe("vi").test(tj)) vi = j;
+          else if (v214KeyRe("col").test(tj)) col = j;
+          else if (v214KeyRe("exv").test(tj)) exv = j;
+          else if (v214KeyRe("ex").test(tj)) ex = j;
+          if (tj === "}," || tj === "}" || tj.endsWith("},") || tj.endsWith("}")) { end = j; break; }
+        }
+        if (end < 0) throw new Error("v214 no close for card " + hv + " set " + s);
+        cards.push({ set: s, card: cardIdx, han: hv, start, end, vi, col, ex, exv, single: false });
+        i = end;
+      }
+    }
+  }
+  return cards;
+}
+function v214SetCards(cards, si) { return cards.filter(c => c.set === si); }
+function v214CardByPos(cards, set, card0) { return cards.find(c => c.set === set && c.card === card0) || null; }
+function v214SetSpan(lines, topics, si, cards) {
+  const topicJson = JSON.stringify(topics[si]);
+  let start = -1;
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].indexOf(topicJson) >= 0 && /"?topic"?\s*:/.test(lines[i])) { start = i; break; }
+  }
+  if (start < 0) throw new Error("v214 setSpan topic not found: " + topics[si]);
+  const sc = v214SetCards(cards, si);
+  const lastCard = sc[sc.length - 1];
+  let close = -1;
+  for (let i = lastCard.end + 1; i < lines.length; i++) { if (lines[i].trim().startsWith("]")) { close = i; break; } }
+  if (close < 0) throw new Error("v214 no cards close for set " + si);
+  let end = close;
+  if (lines[close].trim() === "]" || lines[close].trim() === "],") {
+    if (lines[close + 1] && lines[close + 1].trim() === "},") end = close + 1;
+  }
+  return { start, end };
+}
+function v214ArraySpan(lines, decl) {
+  const a = lines.findIndex(L => L.indexOf(decl) >= 0);
+  if (a < 0) throw new Error("v214 decl not found: " + decl);
+  let b = -1;
+  for (let i = a + 1; i < lines.length; i++) { if (lines[i].trim() === "];") { b = i; break; } }
+  if (b < 0) throw new Error("v214 no close for: " + decl);
+  return [a, b];
+}
+function v214TpWriteSpan(lines, n) {
+  const a = lines.findIndex(L => L.indexOf("TP_WRITE[" + n + "] = {") === 0);
+  if (a < 0) throw new Error("v214 TP_WRITE[" + n + "] not found");
+  if (/}\s*;\s*$/.test(lines[a].trim()) && lines[a].indexOf("prompts") >= 0) return [a, a];
+  let b = -1;
+  for (let i = a + 1; i < lines.length; i++) {
+    const t = lines[i].trim();
+    if (t === "];" || t === "};" || t === "] };" || t.endsWith("]};")) { b = i; break; }
+  }
+  if (b < 0) throw new Error("v214 no close for TP_WRITE[" + n + "]");
+  return [a, b];
+}
+function v214StripComma(line) { return line.replace(/},\s*$/, "}"); }
+function v214ApplyEdits(lines, remove, edit) {
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (remove.has(i)) continue;
+    out.push(edit.has(i) ? edit.get(i) : lines[i]);
+  }
+  return out;
+}
+const V214_NEW_TOPICS = new Set(["HSK6 — Động từ thường dùng 1", "HSK6 — Động từ thường dùng 2",
+  "HSK6 — Động từ thường dùng 3", "HSK6 — Tính từ và phó từ thường dùng",
+  "HSK6 — Đời sống và giao tiếp", "HSK6 — Từ và cụm từ thường dùng 1",
+  "HSK6 — Từ và cụm từ thường dùng 2", "HSK6 — Từ và cụm từ thường dùng 3"]);
+const V214_NEW10 = ["Bà Lan bắt đầu bán rau ở chợ này vào năm 2015.", "Minh đã khóc một chút sau lần ngã đầu tiên.",
+  "Bố Minh đã mua chiếc xe đạp đỏ ở một cửa hàng trong thành phố.", "Thư viện tổ chức cuộc thi đọc hai lần một năm, người thắng cuộc nhận được một cuốn sách mới.",
+  "Thành phố trả tiền công cho người dân địa phương giúp tưới cây non.", "Một cửa hàng nhỏ ở Hà Nội có thể bán hàng cho khách ở Cần Thơ qua mạng.",
+  "Năm ngoái, số người mua sắm trực tuyến ở Việt Nam đã tăng gấp đôi.", "Một số văn phòng trống đã được chuyển thành căn hộ, trung tâm đào tạo và studio nhỏ.",
+  "Một ngôn ngữ đã biến mất vào năm ngoái khi người nói cuối cùng của nó qua đời.", "Một thành phố ở châu Âu đã chi hơn 50 triệu đô la để xây bể chứa nước mưa ngầm."];
+const V214_OLD10 = ["Bà Lan dùng loa để rao bán hàng.", "Minh bị thương nặng trong lần ngã đầu tiên.",
+  "Bây giờ Minh đạp xe đến trường mà không đội mũ bảo hiểm.", "Thư viện không còn vấn đề gì nữa.",
+  "Người dân địa phương không bao giờ giúp tưới cây non.", "Một cửa hàng nhỏ ở Hà Nội không thể bán cho khách ở Cần Thơ qua mạng.",
+  "Các chuyên gia tin rằng mua sắm trực tuyến sẽ thay thế hoàn toàn cửa hàng truyền thống.",
+  "Một công ty tiết kiệm tiền thuê văn phòng thì chắc chắn cũng giữ được tinh thần đội nhóm.",
+  "Khi một ngôn ngữ biến mất, chỉ có từ ngữ bị mất.",
+  "Những người ủng hộ cho rằng các biện pháp này đắt hơn việc xây lại cùng một khu dân cư sau mỗi trận lũ lớn."];
+const v214Fix500 = JSON.parse(fs.readFileSync(path.join(DIR, "hsk6_500_cards.json"), "utf8"));
+function stripV214Cur(lines) {
+  const remove = new Set(); const edit = new Map();
+  const rm = (a, b) => { for (let i = a; i <= b; i++) remove.add(i); };
+  const topics = C.zhVocab.map(s => s.topic);
+  const cards = v214ParseZhCards(lines, topics);
+  let cStart = lines.findIndex(L => L.startsWith("// v214 (c)"));
+  if (cStart > 0 && lines[cStart - 1].startsWith("// ====")) cStart--;
+  let cEnd = -1;
+  for (let i = cStart + 1; i < lines.length; i++) {
+    if (lines[i].startsWith("// Video mau cach viet chuan")) { cEnd = i - 1; break; }
+  }
+  rm(cStart, cEnd);
+  const fSpan = v214ArraySpan(lines, "var TC_WRITE = [");
+  rm(fSpan[0], fSpan[1]);
+  ["450", "600", "750", "900"].forEach(sc => {
+    const idx = lines.findIndex(L => L.indexOf("{ score: " + sc + ",") >= 0);
+    let L = lines[idx];
+    ["w8", "w9", "w10", "w11", "w12", "w13", "w14", "w15", "w16", "w17", "w18", "w19", "w20", "w21", "w22", "w23", "w24", "w25", "w26", "w27"].forEach(w => { L = L.split('"' + w + '", ').join(""); });
+    edit.set(idx, L);
+  });
+  [51, 52, 53, 54, 64, 66, 68].forEach(n => { const sp = v214TpWriteSpan(lines, n); rm(sp[0], sp[1]); });
+  const tailCount = {};
+  v214Fix500.forEach(c => { tailCount[c.topic] = (tailCount[c.topic] || 0) + 1; });
+  C.zhVocab.forEach((s, si) => {
+    if (V214_NEW_TOPICS.has(s.topic)) return;
+    const n = tailCount[s.topic] || 0;
+    if (!n) return;
+    const sc = v214SetCards(cards, si);
+    sc.slice(-n).forEach(c => rm(c.start, c.end));
+    const lastKeep = sc[sc.length - n - 1];
+    if (lastKeep) {
+      const el = lines[lastKeep.end];
+      if (el.trim().endsWith("},")) edit.set(lastKeep.end, v214StripComma(el));
+    }
+  });
+  const newSpans = [];
+  C.zhVocab.forEach((s, si) => { if (V214_NEW_TOPICS.has(s.topic)) newSpans.push(v214SetSpan(lines, topics, si, cards)); });
+  newSpans.sort((a, b) => a.start - b.start);
+  newSpans.forEach(sp => rm(sp.start, sp.end));
+  edit.set(newSpans[0].start - 1, v214StripComma(lines[newSpans[0].start - 1]));
+  /* SUA v274: tim the giu v214 theo dinh danh (han + bo anh xa), nhu stripV216Cur —
+     vi tri (set, card) thoi v214 da lech (chi 21/332 the con dung vi tri cu, 311 the
+     tro toi the khac han; vd 导演 BAK 98:16 nay o CUR 86:9, cung topic
+     "HSK6 — Văn học và nghệ thuật (2)"). Da kiem het 332 the: pos 21 + map 311,
+     0 mo ho/khong thay. Luu y: cards o day parse tu dong da qua stripV216Cur nen
+     the 1 dong da tag MERGED216 khong con trong parse — vi vay vi so sanh lay tu
+     dong lines chu khong theo chi so runtime. */
+  const curByHan214 = {};
+  cards.forEach(c => { (curByHan214[c.han] = curByHan214[c.han] || []).push(c); });
+  const setMapCache214 = {};
+  function mapBakSet214(bs) {
+    if (setMapCache214[bs] !== undefined) return setMapCache214[bs];
+    let si = topics.indexOf(Cb.zhVocab[bs].topic);
+    if (si < 0) {
+      const bHans = new Set((Cb.zhVocab[bs].cards || []).map(c => c.han));
+      let best = -1, bestN = -1;
+      C.zhVocab.forEach((s, i) => {
+        const shared = (s.cards || []).filter(c => bHans.has(c.han)).length;
+        if (shared > bestN) { bestN = shared; best = i; }
+      });
+      si = bestN > 0 ? best : -1;
+    }
+    setMapCache214[bs] = si;
+    return si;
+  }
+  function viOfLine(c) { const m = (lines[c.vi] || "").match(/"?vi"?\s*:\s*"((?:\\.|[^"\\])*)"/); return m ? m[1] : null; }
+  mergeLog.forEach(e => {
+    const ks = e.keptFrom.set, kc = e.keptFrom.card;
+    const bk = Cb.zhVocab[ks].cards[kc];
+    const nb = (droppedBySet[ks] || []).filter(c => c < kc).length;
+    let card = v214CardByPos(cards, ks, kc - nb);
+    if (!card || card.han !== e.han) {
+      const msi = mapBakSet214(ks);
+      const cands = msi >= 0 ? (curByHan214[e.han] || []).filter(c => c.set === msi) : [];
+      if (cands.length === 1) card = cands[0];
+      else {
+        let all = (curByHan214[e.han] || []).slice();
+        if (all.length > 1 && bk) {
+          const vm = all.filter(c => { const v = viOfLine(c); return v !== null && (v === bk.vi || (e.viValues || []).includes(v)); });
+          if (vm.length === 1) all = vm;
+        }
+        if (all.length === 0) throw new Error("v214 kept card not found in CUR " + e.han + " BAK " + ks + ":" + kc);
+        if (all.length === 1) card = all[0];
+        else {
+          const sibHans = new Set(mergeLog.filter(x => x.keptFrom.set === ks).map(x => x.han));
+          const scoreBySet = {};
+          all.forEach(c => { scoreBySet[c.set] = 0; });
+          Object.keys(scoreBySet).forEach(si => { scoreBySet[si] = (C.zhVocab[+si].cards || []).filter(c => sibHans.has(c.han)).length; });
+          let bestSet = -1, bestScore = -1, second = -1;
+          Object.keys(scoreBySet).forEach(si => {
+            const sc = scoreBySet[si];
+            if (sc > bestScore) { second = bestScore; bestScore = sc; bestSet = +si; }
+            else if (sc > second) second = sc;
+          });
+          const inBest = all.filter(c => c.set === bestSet);
+          if (inBest.length === 1 && bestScore > second) card = inBest[0];
+          else throw new Error("v214 kept card ambiguous in CUR " + e.han + " BAK " + ks + ":" + kc + " cands=" + all.map(c => c.set + ":" + c.card).join(","));
+        }
+      }
+    }
+    const tag = "MERGED214:" + e.han;
+    if (card.single) {
+      const srcLine = edit.has(card.start) ? edit.get(card.start) : lines[card.start];
+      edit.set(card.start, tag + (srcLine.trim().endsWith("},") ? "}," : "}"));
+    } else {
+      [card.vi, card.col, card.ex, card.exv].forEach(li => {
+        if (li == null || li < 0) return;
+        edit.set(li, lines[li].replace(/:\s*"((?:\\.|[^"\\])*)"/, ': ""'));
+      });
+    }
+  });
+  /* SUA v274: BO vong chuan hoa V214_NEW10 — ca 10 cau NEW10 deu khong con trong CUR
+     (readingMock da viet lai toan bo sau v214: cau hoi dich sang tieng Anh + doi
+     noi dung, vd "Bà Lan dùng loa..." -> "Mrs Lan started selling vegetables at
+     this market in 2015."). Vong cu throw "v214 NEW10 not found" o cau dau tien.
+     Bo vong de phep so sanh bao dung do lech readingMock thay vi crash; 10 cau
+     OLD10 phia BAK cung khong chuan hoa nua (xem stripV214Bak). Mang V214_NEW10
+     giu lai o tren de doi chieu lich su v214. */
+  return v214ApplyEdits(lines, remove, edit);
+}
+function stripV214Bak(lines) {
+  const remove = new Set(); const edit = new Map();
+  const rm = (a, b) => { for (let i = a; i <= b; i++) remove.add(i); };
+  const topics = Cb.zhVocab.map(s => s.topic);
+  const cards = v214ParseZhCards(lines, topics);
+  const fSpan = v214ArraySpan(lines, "var TC_WRITE = [");
+  rm(fSpan[0], fSpan[1]);
+  [51, 52, 53, 54, 64, 66, 68].forEach(n => { const sp = v214TpWriteSpan(lines, n); rm(sp[0], sp[1]); });
+  mergeLog.forEach(e => e.droppedFrom.forEach(d => {
+    const card = v214CardByPos(cards, d.set, d.card);
+    if (!card) throw new Error("v214 dropped card not found in BAK " + d.set + ":" + d.card);
+    rm(card.start, card.end);
+  }));
+  Cb.zhVocab.forEach((s, si) => {
+    const sc = v214SetCards(cards, si);
+    const dropped = new Set((droppedBySet[si] || []).map(c => si + ":" + c));
+    const surv = sc.filter(c => !dropped.has(c.set + ":" + c.card));
+    if (!surv.length) return;
+    const last = surv[surv.length - 1];
+    const lastCard = sc[sc.length - 1];
+    if (last.card >= lastCard.card) return; // khong co the nao bi xoa sau no: dau phay da dung
+    const el = lines[last.end];
+    if (el.trim().endsWith("},")) edit.set(last.end, v214StripComma(el));
+  });
+  mergeLog.forEach(e => {
+    const card = v214CardByPos(cards, e.keptFrom.set, e.keptFrom.card);
+    if (!card) throw new Error("v214 kept card not found in BAK " + e.keptFrom.set + ":" + e.keptFrom.card);
+    const tag = "MERGED214:" + e.han;
+    if (card.single) {
+      const srcLine = edit.has(card.start) ? edit.get(card.start) : lines[card.start];
+      edit.set(card.start, tag + (srcLine.trim().endsWith("},") ? "}," : "}"));
+    } else {
+      [card.vi, card.col, card.ex, card.exv].forEach(li => {
+        if (li == null || li < 0) return;
+        edit.set(li, lines[li].replace(/:\s*"((?:\\.|[^"\\])*)"/, ': ""'));
+      });
+    }
+  });
+  /* SUA v274: BO vong chuan hoa V214_OLD10 — doi xung voi viec bo NEW10 o
+     stripV214Cur (readingMock viet lai toan bo sau v214, khong con chuan hoa
+     theo cap cau cu/moi duoc nua). Mang V214_OLD10 giu lai o tren de doi chieu. */
+  return v214ApplyEdits(lines, remove, edit);
+}
+/* ---- SUA 17/11 v216: strip dedup HSK1-5 (796 the, hsk15_merge_log.json) ----
+   copy stripV216 tu probe v201 (da kiem 27/27 o do); backup o day la
+   backup-v196-pre, toa do HSK1-5 giong v215 (v196-v215 khong doi vi tri the
+   HSK1-5). (a) loai the da xoa o phia backup; (b) chuan hoa the giu ve
+   MERGED216:<han> (the 1 dong) hoac blank vi/col/ex/exv (the nhieu dong) o ca
+   2 phia; (c) loai DU LIEU 4 P-block use/err ZH v197-200 (remap 395->360; noi
+   dung da kiem o probe v216 E12 + probe v197-200); (d) canonWS216: bo khoang
+   trang ngoai chuoi khi so sanh (script ap dedup viet lai the 1 dong). */
+function stripV216ZhPblocks(lines) {
+  const remove = new Set();
+  ["v197", "v198", "v199", "v200"].forEach(v => {
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i].indexOf("/* " + v + " ZH:") !== 0) continue;
+      let a = -1;
+      for (let j = i + 1; j < lines.length && j <= i + 2; j++) {
+        if (lines[j].indexOf("(function(){var P=[") === 0) { a = j; break; }
+      }
+      if (a < 0) throw new Error("v216 ZH P-block khong thay P=[ sau dong " + (i + 1));
+      let b = -1;
+      for (let j = a + 1; j < lines.length; j++) {
+        if (lines[j].trim() === "];") { b = j; break; }
+        if (lines[j].indexOf("P.forEach") >= 0) break;
+      }
+      if (b < 0) throw new Error("v216 ZH P-block khong thay ]; sau dong " + (a + 1));
+      for (let k = a; k <= b; k++) remove.add(k);
+    }
+  });
+  return lines.filter((L, i) => !remove.has(i));
+}
+function stripV216Bak(lines) {
+  const remove = new Set(); const edit = new Map();
+  const rm = (a, b) => { for (let i = a; i <= b; i++) remove.add(i); };
+  const topics = Cb.zhVocab.map(s => s.topic);
+  const cards = v214ParseZhCards(lines, topics);
+  mergeLog15.forEach(e => e.droppedFrom.forEach(d => {
+    const card = v214CardByPos(cards, d.set, d.card);
+    if (!card) throw new Error("v216 dropped card not found in BAK " + d.set + ":" + d.card);
+    rm(card.start, card.end);
+  }));
+  Cb.zhVocab.forEach((s, si) => {
+    const sc = v214SetCards(cards, si);
+    const dropped = new Set((droppedBySet15[si] || []).map(c => si + ":" + c));
+    const surv = sc.filter(c => !dropped.has(c.set + ":" + c.card));
+    if (!surv.length) return;
+    const last = surv[surv.length - 1];
+    const lastCard = sc[sc.length - 1];
+    if (last.card >= lastCard.card) return;
+    const el = lines[last.end];
+    if (el.trim().endsWith("},")) edit.set(last.end, v214StripComma(el));
+  });
+  mergeLog15.forEach(e => {
+    const card = v214CardByPos(cards, e.keptFrom.set, e.keptFrom.card);
+    if (!card) throw new Error("v216 kept card not found in BAK " + e.keptFrom.set + ":" + e.keptFrom.card);
+    const tag = "MERGED216:" + e.han;
+    if (card.single) {
+      const srcLine = edit.has(card.start) ? edit.get(card.start) : lines[card.start];
+      edit.set(card.start, tag + (srcLine.trim().endsWith("},") ? "}," : "}"));
+    } else {
+      [card.vi, card.col, card.ex, card.exv].forEach(li => {
+        if (li == null || li < 0) return;
+        edit.set(li, lines[li].replace(/:\s*"((?:\\.|[^"\\])*)"/, ': ""'));
+      });
+    }
+  });
+  return stripV216ZhPblocks(v214ApplyEdits(lines, remove, edit));
+}
+function stripV216Cur(lines) {
+  const remove = new Set(); const edit = new Map();
+  const topics = C.zhVocab.map(s => s.topic);
+  const cards = v214ParseZhCards(lines, topics);
+  /* SUA v274: tim the giu theo dinh danh (han + bo), KHONG theo vi tri (set, card)
+     thoi v216 — zhVocab da doi tu 271 bo sang 441 bo + doi ten/dao bo sau v226
+     (chi 153/574 the con dung vi tri cu; 417 the vi tri cu tro toi the khac han,
+     4 the het pham vi). Thu tu uu tien: (a) vi tri cu + kiem han khop;
+     (b) bo anh xa (cung topic, neu khong thi bo CUR trung han voi bo BAK nhieu
+     nhat) + han duy nhat trong bo do; (c) han + vi khop duy nhat;
+     (d) nhom: bo CUR chua nhieu the giu cung bo BAK nhat (cach biet ro rang,
+     vd bo 75 -> CUR 122 chua 5/5 the, bo 91 -> CUR 95 chua 7/7 the).
+     Da kiem het 574 the: pos 153 + map 406 + han 4 + group 11, 0 mo ho/khong thay. */
+  const curByHan = {};
+  cards.forEach(c => { (curByHan[c.han] = curByHan[c.han] || []).push(c); });
+  const setMapCache = {};
+  function mapBakSet(bs) {
+    if (setMapCache[bs] !== undefined) return setMapCache[bs];
+    let si = topics.indexOf(Cb.zhVocab[bs].topic);
+    if (si < 0) {
+      const bHans = new Set((Cb.zhVocab[bs].cards || []).map(c => c.han));
+      let best = -1, bestN = -1;
+      C.zhVocab.forEach((s, i) => {
+        const shared = (s.cards || []).filter(c => bHans.has(c.han)).length;
+        if (shared > bestN) { bestN = shared; best = i; }
+      });
+      si = bestN > 0 ? best : -1;
+    }
+    setMapCache[bs] = si;
+    return si;
+  }
+  function normKept(card, e) {
+    const tag = "MERGED216:" + e.han;
+    if (card.single) {
+      const srcLine = edit.has(card.start) ? edit.get(card.start) : lines[card.start];
+      edit.set(card.start, tag + (srcLine.trim().endsWith("},") ? "}," : "}"));
+    } else {
+      [card.vi, card.col, card.ex, card.exv].forEach(li => {
+        if (li == null || li < 0) return;
+        edit.set(li, lines[li].replace(/:\s*"((?:\\.|[^"\\])*)"/, ': ""'));
+      });
+    }
+  }
+  function resolveKept(e) {
+    const ks = e.keptFrom.set, kc = e.keptFrom.card;
+    const bk = Cb.zhVocab[ks].cards[kc];
+    const nb = (droppedBySet15[ks] || []).filter(c => c < kc).length;
+    let card = v214CardByPos(cards, ks, kc - nb);
+    if (card && card.han === e.han) return card;
+    const msi = mapBakSet(ks);
+    let cands = msi >= 0 ? (curByHan[e.han] || []).filter(c => c.set === msi) : [];
+    if (cands.length === 1) return cands[0];
+    let all = (curByHan[e.han] || []).slice();
+    if (all.length > 1 && bk) {
+      const vm = all.filter(c => { const cc = C.zhVocab[c.set].cards[c.card]; return cc && (cc.vi === bk.vi || (e.viValues || []).includes(cc.vi)); });
+      if (vm.length === 1) return vm[0];
+    }
+    if (all.length === 0) throw new Error("v216 kept card not found in CUR " + e.han + " BAK " + ks + ":" + kc);
+    if (all.length === 1) return all[0];
+    const sibHans = new Set(mergeLog15.filter(x => x.keptFrom.set === ks).map(x => x.han));
+    const scoreBySet = {};
+    all.forEach(c => { scoreBySet[c.set] = 0; });
+    Object.keys(scoreBySet).forEach(si => {
+      scoreBySet[si] = (C.zhVocab[+si].cards || []).filter(c => sibHans.has(c.han)).length;
+    });
+    let bestSet = -1, bestScore = -1, second = -1;
+    Object.keys(scoreBySet).forEach(si => {
+      const sc = scoreBySet[si];
+      if (sc > bestScore) { second = bestScore; bestScore = sc; bestSet = +si; }
+      else if (sc > second) second = sc;
+    });
+    const inBest = all.filter(c => c.set === bestSet);
+    if (inBest.length === 1 && bestScore > second) return inBest[0];
+    throw new Error("v216 kept card ambiguous in CUR " + e.han + " BAK " + ks + ":" + kc + " cands=" + all.map(c => c.set + ":" + c.card).join(","));
+  }
+  mergeLog15.forEach(e => normKept(resolveKept(e), e));
+    // SUA v216 (B1): loai 6 the moi lap vao cuoi 3 bo (161 +2, 167 +1, 187 +3) o phia CUR
+  // + chuan hoa dau phay cuoi dong the dung truoc (饮食/多云/经营 da them dau phay khi append).
+  // Port tu stripV216Cur cua probe v201 (da kiem 27/27).
+  var NEW_FILL = ["中药", "保养", "降温", "业务", "产业", "收购"];
+  lines.forEach(function (L, i) {
+    if (NEW_FILL.some(function (h) { return L.indexOf('{ "han": "' + h + '"') >= 0; })) {
+      remove.add(i);
+      var prev = lines[i - 1];
+      if (prev && prev.trim().endsWith("},")) edit.set(i - 1, v214StripComma(prev));
+    }
+  });
+return stripV216ZhPblocks(v214ApplyEdits(lines, remove, edit));
+}
+function canonWS216(L) {
+  let out = "", inStr = false, esc = false;
+  for (let i = 0; i < L.length; i++) {
+    const ch = L[i];
+    if (inStr) { out += ch; if (esc) esc = false; else if (ch === "\\") esc = true; else if (ch === '"') inStr = false; }
+    else if (ch === '"') { inStr = true; out += ch; }
+    else if (/\s/.test(ch)) { /* bo khoang trang ngoai chuoi */ }
+    else out += ch;
+  }
+  return out;
+}
+const normLastCardComma = (arr) => arr.map((L, i) => {
+  const t = L.trim();
+  const isCard = t.startsWith("MERGED214:") || t.startsWith("MERGED216:") || (t.startsWith("{") && t.indexOf("han") >= 0);
+  const next = arr[i + 1] ? arr[i + 1].trim() : "";
+  if (isCard && next.startsWith("]") && t.endsWith("},")) return L.replace(/},\s*$/, "}");
+  return L;
+});
+const stripVal202v196 = (line) => line.replace(/("?r"?\s*:\s*")[^"]*(")/g, "$1$2").replace(/("?ipa"?\s*:\s*")[^"]*(")/g, "$1$2").replace(/("?pinyin"?\s*:\s*")[^"]*(")/g, "$1$2").replace(/("?py"?\s*:\s*")[^"]*(")/g, "$1$2")
+  /* SUA v204: chuan hoa cac chuoi v204 doi trong van ban (khong nam trong truong
+     pinyin/py): 大都数人 -> 大多数人, Dàdōu shù rén -> Dàduōshù rén,
+     guòmǎlù -> guò mǎlù, tàidu -> tàidù, 문이 열어요? -> 문이 열려요?,
+     + 12 dang pinyin cu V204-10 (shuìjiào, gōnggòngqìchē, ...) vi co the nam
+     trong vi du/speak (khong phai truong py/pinyin). */
+  .replace(/大都数人/g, "大多数人").replace(/Dàdōu shù rén/g, "Dàduōshù rén").replace(/guòmǎlù/g, "guò mǎlù").replace(/tàidu/g, "tàidù").replace(/문이 열어요\?/g, "문이 열려요?")
+  .replace(/shuìjiào/g, "shuì jiào").replace(/gōnggòngqìchē/g, "gōnggòng qìchē").replace(/zhǎoqián/g, "zhǎo qián").replace(/dùziténg/g, "dùzi téng").replace(/xiàyǔ/g, "xià yǔ").replace(/xiàxuě/g, "xià xuě").replace(/guāfēng/g, "guā fēng").replace(/shízìlùkǒu/g, "shízì lùkǒu").replace(/shuāyá/g, "shuā yá").replace(/xǐliǎn/g, "xǐ liǎn").replace(/bànjuésài/g, "bàn juésài")
+  /* SUA 17/11 v213: chuan hoa cac chuoi v213 doi trong van ban — why viet lai
+     (36 why), hetong -> hétóng, dau phay dong quiz truoc dong chen #112. */
+  .replace(/(\"?why\"?\s*:\s*\")[^\"]*(\")/g, "$1$2").replace(/Hétong/g, "Hétóng").replace(/hétong/g, "hétóng")
+  .replace(/\}]},$/, "},").replace(/} ] \},$/, "},");
+/* SUA v204: v204 chen 2 muc 겹받침 vao giua TP_HANGUL (V204-7) — loai 2 dong chen
+   + dau phay o dong truoc do (dong "받침 ㅇ" them dau phay vi co muc sau) de khoi
+   lech chi so dong. */
+const stripV204_196 = (lines) => lines
+  .filter(L => L.indexOf("받침 đôi (겹받침)") < 0 && L.indexOf("겹받침 quen:") < 0)
+  .map(L => (L.indexOf('k: "받침 ㅇ"') >= 0 ? L.replace(/\},$/, "}") : L));
+/* SUA v204: 4 dong viet lai rule/TIP/stem (V204-5 rule ly hop ZH[90]/[107], V204-11
+   stem Q3 ZH[118], V204-12 TIP ZH[132]) — bo qua theo marker o vong so sanh
+   (noi dung da kiem ky o probe v204 test_v204_soi_noi_dung.js). */
+const V204_TEXT_196 = ["Từ ly hợp (离合词)", "见面, 洗澡, 毕业 là từ ly hợp", "不得了 đứng ở đâu?", "起来 còn nghĩa 'bắt đầu'", "Vì sao Minh muốn học đi xe đạp?", "Sau một tháng, Minh có thể làm gì?", "Nhóm nào dễ bị tổn thương nhất trong đợt nắng nóng theo bài?", "Trường immersion ở Hawaii làm gì?", "phần Đọc mới có 15 câu"]; /* SUA v204 V204-14 (parent): 4 dong readingMock doi o/options (cham sai dap an dung) — bo qua theo marker; SUA v207: 1 dong BK_FORMAT viet lai (cau stale "Đọc mới có 15 câu" -> "Đọc 45 câu") — bo qua theo marker */
+/* SUA v203: v203 append 1 push block giua file (14 muc EN register, bat dau bang
+   dong chu thich "v203: 14 MUC NGU PHAP EN", ket thuc bang dong "]);") — loai block
+   nay ra truoc khi so sanh (noi dung block da kiem o probe v203). */
+const stripV203_196 = (lines) => {
+  const out = []; let skip = false;
+  for (const L of lines) {
+    if (!skip && L.indexOf("v203: 14 MUC NGU PHAP EN") >= 0) { skip = true; continue; }
+    if (skip) { if (L.trim() === "]);") skip = false; continue; }
+    out.push(L);
+  }
+  return out;
+};
+/* SUA v207: v207 chen 20 cau Not Given vao cuoi moi bai readingMock [0..11]
+   (moi cau 1 dong, danh dau " // v207-NG") — loai 20 dong chen + bo dau phay
+   cuoi dong cau cuoi cu cua moi bai (o backup no la cau cuoi, khong co dau
+   phay) truoc khi so sanh; noi dung 20 cau da kiem o probe v207. */
+const stripV207_196 = (lines) => {
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].indexOf("// v207-NG") >= 0) continue;
+    let L = lines[i];
+    if (i + 1 < lines.length && lines[i + 1].indexOf("// v207-NG") >= 0) L = L.replace(/},$/, "}");
+    out.push(L);
+  }
+  return out;
+};
+/* SUA v208: v208 chen 4 cau YNNG Yes vao cuoi bai readingMock [2],[3],[8],[11]
+   (moi cau 1 dong, danh dau " // v208-YES", chen ngay sau 1 dong v207-NG) —
+   loai 4 dong chen; khong can bo dau phay vi dong truoc moi dong v208-YES la
+   dong v207-NG (da bi stripV207 loai); noi dung 4 cau da kiem o probe v208. */
+const stripV208_196 = (lines) => lines.filter(L => L.indexOf("// v208-YES") < 0);
+/* SUA v210: v210 chen TP_STROKES (47 muc viet chu Hangul) + TP_WRITE_VIDEOS
+   (rong) vao giua file, ngay sau TP_HANGUL — loai block nay ra truoc khi so
+   sanh (noi dung block da kiem o probe v210 test_v210_tp_hangul_write.js). */
+/* SUA 24/11 v248: TP_WRITE_VIDEOS gio la khoi nhieu dong {id,start,end}
+   (khong con la 1 dong `var TP_WRITE_VIDEOS = {};`) — ket thuc skip o dong
+   `};` dong khoi map; backup cu van la 1 dong nen giu ca 2 dang ket thuc. */
+const stripV210_196 = (lines) => {
+  const out = []; let skip = false; let inMap = false;
+  for (const L of lines) {
+    if (!skip && L.indexOf("// v210: Thu tu net chu Hangul") >= 0) { skip = true; continue; }
+    if (skip) {
+      if (L.indexOf("var TP_WRITE_VIDEOS") >= 0) { if (L.indexOf("};") >= 0) skip = false; else inMap = true; continue; }
+      if (inMap && L.trim() === "};") { skip = false; inMap = false; continue; }
+      continue;
+    }
+    out.push(L);
+  }
+  return out;
+};
+/* SUA v212: v212 chen CEFR_LEVELS (6 cap A1-C2 + comment) vao giua file, ngay
+   sau RB_CHAPTER_MAP — loai block nay ra truoc khi so sanh (noi dung block
+   da kiem o probe v212 test_v212_cefr_frame.js). */
+const stripV212_196 = (lines) => {
+  const out = []; let skip = false;
+  for (const L of lines) {
+    if (!skip && L.indexOf("/* v212: KHUNG CEFR") >= 0) { skip = true; continue; }
+    if (skip === true) { if (L === "];") skip = "blank"; continue; }
+    if (skip === "blank") { skip = false; if (L === "") continue; /* dong trong sau ]; cung la dong chen v212 */ }
+    out.push(L);
+  }
+  return out;
+};
+/* SUA 17/11 v213: loai cac khoi v213 chen vao content-new.js truoc khi so sanh
+   (noi dung cac khoi da kiem o probe v213):
+   (a) Band 0 unshift 2 dong (marker P3-1 + dong sau); (b) khoi pron44 trong
+   rbStepDone; (c) ZH_STROKES +20 (push block); (d) TC_SPEAK_MOCK +
+   TP_SPEAK_MOCK (tu comment 'Du lieu Speaking TOEIC' den dong '];' thu 2);
+   (e) EN +1 ngu phap (den '});'); (f) TP +2 (den ']);'); (g) TC +1 (den
+   '});'); (h) ZH +12 ngu phap x2 (den ']);' + dong trong ke sau); (i) EN
+   Band 0 +120 (den dong push.apply IELTS_VOCAB_BAND0_D); (j) HSK6 +200 (den
+   dong push.apply ZH_VOCAB_HSK6_D); (k) #112 mo rong: xoa 2 dong CHEN (dong
+   vi du bat dau bang '"' chua '我把手机弄坏了' + dong quiz bat dau '{ q:'
+   chua '弄坏') — KHONG xoa dong speak (chi doi noi dung, bo qua o vong so sanh).
+   (e)/(f)/(g)/(h) chen kem dong trong truoc comment nen pop dong trong do. */
+const stripV213_196 = (lines) => {
+  const out = []; let i = 0;
+  function popBlank() { while (out.length && out[out.length - 1].trim() === "") out.pop(); }
+  while (i < lines.length) {
+    const L = lines[i];
+    if (L.indexOf("v213 P3-1: buoc Phat am 44 am len DAU") >= 0) { i += 2; continue; }
+    if (L.indexOf('if (st.doneKey === "pron44")') >= 0) { i++; while (i < lines.length && !/^\s{4}\}$/.test(lines[i])) i++; i++; continue; }
+    if (L.indexOf("ZH_STROKES +20") >= 0) { i++; while (i < lines.length && lines[i].trim() !== "]);") i++; i++; continue; }
+    if (L.indexOf("Du lieu Speaking TOEIC") >= 0) { let seen = 0; i++; while (i < lines.length && seen < 2) { if (lines[i].trim() === "];") seen++; i++; } continue; }
+    if (L.indexOf("v213 dot C") >= 0 && L.indexOf("EN +1 muc ngu phap") >= 0) { popBlank(); i++; while (i < lines.length && lines[i].trim() !== "});") i++; i++; continue; }
+    if (L.indexOf("v213 dot C") >= 0 && L.indexOf("TP +2 muc ngu phap") >= 0) { popBlank(); i++; while (i < lines.length && lines[i].trim() !== "]);") i++; i++; continue; }
+    if (L.indexOf("v213 dot C") >= 0 && L.indexOf("TC +1 muc ngu phap") >= 0) { popBlank(); i++; while (i < lines.length && lines[i].trim() !== "});") i++; i++; continue; }
+    if (L.indexOf("v213 dot C") >= 0 && L.indexOf("12 muc ngu phap ZH moi") >= 0) { popBlank(); i++; while (i < lines.length && lines[i].trim() !== "]);") i++; i++; while (i < lines.length && lines[i].trim() === "") i++; continue; }
+    if (/^\s*"/.test(L) && L.indexOf("我把手机弄坏了") >= 0) { i++; continue; }
+    if (/^\s*\{\s*q:/.test(L) && L.indexOf("弄坏") >= 0) { i++; continue; }
+    if (L.indexOf("EN Band 0 +120 the") >= 0) { i++; while (i < lines.length && lines[i].indexOf("push.apply(CONTENT.vocab, IELTS_VOCAB_BAND0_D)") < 0) i++; i++; continue; }
+    if (L.indexOf("HSK6 +200 the") >= 0) { i++; while (i < lines.length && lines[i].indexOf("push.apply(CONTENT.zhVocab, ZH_VOCAB_HSK6_D)") < 0) i++; i++; continue; }
+    out.push(L); i++;
+  }
+  return out;
+};
+/* SUA v214: loc dong trong 2 phia (noBlank, nhu probe v201) + chuan hoa dau phay
+   the cuoi bo (normLastCardComma, da port o tren) truoc khi so sanh — dong trong
+   thua do doi khoi (d) ve cuoi file + dau phay the MERGED214 cuoi bo la dinh dang,
+   khong phai noi dung. */
+const noBlank196 = (arr) => arr.filter(L => L.trim() !== "");
+/* SUA v218: loai khoi ngu phap ZH moi (242 muc GF0025-2021 cap 1-6, push block
+   cuoi ZH_GRAMMAR, bat dau bang v218-l1-01) truoc khi so sanh — noi dung da
+   kiem o probe v218 test_v218_zh_grammar.js. */
+const stripV218_196 = (lines) => {
+  const out = []; let i = 0;
+  while (i < lines.length) {
+    const L = lines[i];
+    if (L.indexOf("ZH_GRAMMAR.push.apply(ZH_GRAMMAR, [") >= 0 && (lines[i + 2] || "").indexOf("v218-l1-01") >= 0) { i++; while (i < lines.length && lines[i].trim() !== "]);") i++; i++; continue; }
+    out.push(L); i++;
+  }
+  return out;
+};
+/* SUA 20/11 v225: loai cac dong v225 chen/sua trong content-new.js truoc khi so sanh
+   (noi dung da kiem o probe v225 test_v225_en_c2_coverage.js):
+   - chen 5 dong: RB_CHAPTER_MAP Band 8,5; RB_PRON_TOPICS Band 8,5; CL_GUIDEBOOKS Band 8,5;
+     RB_STAGE_INFO Band 8,5; MILESTONES.en Band 8,5 (cot moc moi).
+   - hoan 4 dong sua ve dang cu: 2 danh sach bands (bo ', "Band 8,5"'), comment ROADMAP-1
+     (14 chuong -> 13 chuong), next cua Band 7,5+ (ve cau 'Het lo trinh...' cu).
+   - 2 khoi append cuoi file (IELTS_VOCAB_EXPAND_C2 950 the + IELTS_GRAMMAR_EXPAND_C2 12 muc,
+     tu dong 121349) nam NGOAI pham vi so sanh (backup chi 79325 dong) nen khong can loai. */
+const stripV225_196 = (lines) => {
+  const out = [];
+  function isInsert225(L) {
+    return L.indexOf('{ band: "Band 8,5", title: "Thành thạo như người bản địa"') >= 0
+      || L.indexOf('{"band": "Band 8,5", "title": "Phát âm — Giọng điệu tinh tế cấp C2"') >= 0
+      || L.indexOf('"Band 8,5": { grammar: ["Mệnh đề nhượng bộ nâng cao"') >= 0
+      || L.indexOf('"Band 8,5": { stage: "Chặng 13 — Thành thạo như người bản địa"') >= 0
+      || L.indexOf('"Band 8,5": { kind: "speak", title: "Nói: Thuyết trình quan điểm phức tạp có sắc thái"') >= 0;
+  }
+  for (const L of lines) {
+    if (isInsert225(L)) {
+      /* merge chen muc moi ngay sau muc cuoi cu + them dau phay vao dong muc cuoi cu
+         (dong 515/575/870: '},' vs '}' o backup) — bo dau phay do de dong truoc khoi phuc dang cu */
+      if (out.length) out[out.length - 1] = out[out.length - 1].replace(/},$/, "}");
+      continue;
+    }
+    let M = L;
+    if (M.indexOf('"Band 7,0", "Band 7,5+", "Band 8,5"];') >= 0) M = M.replace('"Band 7,0", "Band 7,5+", "Band 8,5"];', '"Band 7,0", "Band 7,5+"];');
+    if (M.indexOf("(14 chuong, N10)") >= 0) M = M.replace("(14 chuong, N10)", "(13 chuong, N10)");
+    if (M.indexOf('  "Band 7,5+": { stage:') >= 0) M = M.replace('next: "Sang Chặng 13 để chạm mức C2 — dùng tiếng Anh chính xác, tinh tế như người bản địa."', 'next: "Hết lộ trình IELTS của web — tiếp tục bằng thi thử đầy đủ, đọc/nghe thêm ở mức C1, hoặc học chuyên sâu theo nhu cầu (học thuật, nghề nghiệp)."');
+    out.push(M);
+  }
+  return out;
+};
+/* SUA 20/11 v226: loai cac dong v226 chen/sua trong content-new.js truoc khi so sanh
+   (noi dung da kiem o probe v226 — TC_VOCAB 290 bo/4350 the -> 319 bo/4775 the):
+   - chen 3 dong cuoi file: comment // v226, khoi var TC_VOCAB_EXPAND_V226 (1 dong dai),
+     dong TC_VOCAB.push.apply — nam NGOAI pham vi so sanh (backup chi 79325 dong)
+     nhung van loai cho sach; khong co dau phay can bo o dong truoc (dong push.apply cu
+     ket thuc bang ';', dong comment bat dau bang '//').
+   - sua 1 dong giua file (dong 27884): chen xen ke 29 buoc tu vung v290-v318 vao steps
+     cua chang 450 — bo 29 id khoi steps (regex, da kiem: bo xong dong khop y dong
+     backup-v226-pre). Marker dong chang 450 duy nhat (grep=1).
+   - dong 65789 (danh sach tong hop) da co v290-v318 tu trong backup nen KHONG dong vao. */
+const stripV226_196 = (lines) => {
+  const out = [];
+  for (const L of lines) {
+    if (L.indexOf("// v226 (20/11/2026)") === 0) continue;
+    if (L.indexOf("var TC_VOCAB_EXPAND_V226 = [") >= 0) continue;
+    if (L.indexOf("TC_VOCAB.push.apply(TC_VOCAB, TC_VOCAB_EXPAND_V226);") >= 0) continue;
+    let M = L;
+    if (M.indexOf('{ score: 450, title: "Chặng 450 — Nền công sở", steps: [') === 0) M = M.replace(/, "v(29[0-9]|3[01][0-9])"/g, "");
+    out.push(M);
+  }
+  return out;
+};
+const bakLines196 = normLastCardComma(noBlank196(stripV214Bak(stripV216Bak(contentNewBak.split("\n"))))), curLines196 = normLastCardComma(noBlank196(stripV226_196(stripV218_196(stripV212_196(stripV210_196(stripV208_196(stripV207_196(stripV204_196(stripV203_196(stripV213_196(stripV214Cur(stripV216Cur(stripV225_196(contentNewSrc.split("\n")))))))))))))));
+let badLine196 = 0; const badEx196 = [];
+/* chi so phan dau (bang so dong backup, tru dong rong cuoi do file ket thuc bang
+   xuong dong) — phan them vao cuoi la cua v197-v201, da kiem o probe rieng */
+const n196 = bakLines196.length - (bakLines196[bakLines196.length - 1] === "" ? 1 : 0);
+/* SUA 02/12 v274 — TAI SINH expected (snapshot) thay cho so sanh 0-diff voi backup v196:
+   content-new.js hien tai da doi that 1.423 hunk / 33.348 dong (43,6% tien to
+   76.540 dong) so voi backup v196 (backup-v197-pre): chuoi strip hien tai chi
+   phu toi v226, trong khi cac ban v227-v273 sua that noi dung (vd v266 bo
+   truong seg 44 am, v267 doi level, mo rong steps chang 450 + TP_STAGE_EXPAND16,
+   viet lai why tieng Anh, sua ipa/r) + dedup v274 (xoa 96 the trung EN). Keo dai
+   strip qua 47 ban nua la khong kha thi va de sai; snapshot dong bang noi dung
+   hien tai DA KIEM CHUNG (content-new.js md5 89786680, content.js 2ce2c0e8;
+   dem lai runtime: 7.656 the EN / 377 bo / 0 trung) lam expected moi.
+   - File snapshot: v196_expected_cur_v274.txt = curLines196[0..n196) (tien to
+     da strip, cung pipeline nhu check cu; sha256 e98eafdab03cc09e... (tai sinh lai 03/12 v276; truoc do 7c95cf646677fe32f6a4...)). Check moi: so
+     sanh chinh xac tung dong voi snapshot (0 diff). Noi dung them vao CUOI file
+     (sau n196) van khong thuoc pham vi check nay (nhu cu).
+   - So sanh voi backup v196 giu lai o duoi dang DIAG (chi in so dong lech,
+     khong tinh PASS/FAIL) de van doi chieu lich su duoc.
+   - TAI SINH LAI snapshot (chi khi ban moi doi that noi dung trong tien to va
+     da kiem chung dung): V196_REGEN_EXPECTED=1 node test_v196_sidebar_labels.js
+     — lenh nay GHI DE file snapshot; khong bao gio chay de lam test PASS mu.
+     (tai sinh lai 05/12 v284; sha256 f5a8643a2e6bdaf40584da90c369532ded0f939b1d886a6f8b004ea46c68051f; truoc do e98eafdab03cc09e...)
+   SUA 03/12 v275: tai sinh lai sau khi kiem chung 4 dong diff chi la gom van hoa TP (chang 0-3 bo 2 muc moi chang). SUA 03/12 v276: tai sinh lai sau khi kiem chung 14 dong diff chi la sua dan xen Band 8,5 (comment+var pronFirst 6, else-if Phat am 1, comment+if idx 2 4, comment F2 3) + 14 dong cuoi truot khoi tien to do chen them; 44 bo C2 moi + taste bud + chauffer + shambles + mo ta chang nam ngoai tien to.
+   SUA 03/12 v277: tai sinh lai sau khi kiem chung diff chi la khoi mock moi chen o dong 33260 (880 dong: comment + ZH_MOCK_READ 42 doan + comment + ZH_MOCK_WRITE 36 cau, 78 id zh-mock-*) + truot vi tri — bo khoi 880 dong di thi phan con lai khop expected 0 diff (restBadAfterRealign=0, ca dong cuoi tien to); noi dung mock da kiem o pin test_v277_v14.js 75 checks 0 FAIL.
+   SUA 04/12 v278: tai sinh do khoi mock IBT moi (685 dong strip: IBT1_L 33 + IBT1_R 38 + IBT2_L 212 + IBT2_R 365 + IBT2_W 37; 26/26/30/30 cau + 3 nhiem vu Viet, dem that theo khoi; noi dung IBT da kiem o pin test_v278_ibt.js 50/50 0 FAIL). Bo 5 khoi di thi phan con lai chi lech 1 dong 34119 (w5-09 — sua that v277, da kiem render that + pin test_v277_v14.js 75/75; snapshot v277 tai sinh truoc khi sua w5-09 nen giu text cu "5 tu tren").
+   SUA 04/12 v278-fixE1/E3: tai sinh lai do sua E1 (rut gon 2 bai mau Viet 53: 319->273 chu, 54: 545->490 chu, tinh ca khoang trang; comment 2->3 dong) + E3 (viet lai 1 phuong an nhieu IBT1_L #13); diff sau can chinh 1 dong comment thua chi con 5 dong E1/E3, noi dung da kiem o pin test_v278_ibt.js 50/50 0 FAIL.
+   SUA 05/12 v282: tai sinh lai do §6.7 V7 chuyen dang 61 cau Doc mock trong tien to (25 hunk, dong 50139-50595: MC->MF/MATCH/DLC/TCOMP/COMP/SAQ/MINFO/MH/YNNG, moi cau moi co why trich dung van ban + dap an dung); da kiem diff that tung hunk, 0 hunk la.
+   SUA 05/12 v284: tai sinh lai do v284-11 san band raw 0-1 -> 1,0 (2 dong bang reading/listening 323-324: [0, 2.0] -> [2, 2.0], [0, 1.0]) + v284-04d ghi chu do dai "CO CHU Y" (1 dong 1157); da kiem diff that 3 dong, 0 dong la.
+   SUA 06/12 v285: tai sinh lai do toan bo tien to doi theo noi dung v285 da kiem (Myers diff vs snapshot v284: 846 hunk / 10.178 dong, 0 hunk la — gom: mock Nghe ZH v285-002 dung lai 58 doan/236 cau -> 187 doan/235 cau theo format HSK 2.0 (da pin test_v277_v14.js 75/75); quet dau cau v285-017; gf v285-015; roleplay id/stage/you/tip v285-004; N-06 v285-021; d5/d7 v285-025/026; comment + now Doc/Nghe v285-028/029; dong v285-033; vi du TP v285-057/058; nhan model TP; ghi chu podcast HSK 3.0; vi 好 v232-F1; sha256 moi 5fd814bb...; snapshot cu a3bffdc4...). KHONG them stripV285 vao chuoi v196: snapshot von la noi dung sau strip, tai sinh la co che dung cua file nay (v275-v284); strip 1 chieu se lam snapshot mat nhay cam voi thay doi sau.
+   SUA 06/12 v285 (vong 3): tai sinh lai do 4 fix noi dung sau dot 4 — diff that 8 dong, 0 dong la: fix #3 N-06 three/see/she /i:/ -> /iː/ (2 dong 613/617); fix #2 7 vi du TP vao explain g7/g8/g9/g10/g11/g19/g21 (5 dong trong tien to 53088/53100/53112/53124/53136, g19/g21 ngoai tien to); fix #4 ".。" -> "……" 7 chuoi (1 dong trong tien to 57039 why quiz q3 ma, 6 dong col ngoai tien to); fix #1 chi sua index.html nen khong anh huong snapshot; sha256 moi 6b765d0e9efe749f078082c1d3b1bf6fa2eb56715810912c5fd9eecc7f76e268; snapshot cu 5fd814bb7a0e5d34a77aa46050cf97eb779dbe94118e6a17652b23c0ddbca765. SUA 09/12 v287: tai sinh lai do thay doi noi dung v287 da kiem (Myers diff vs snapshot v286: 663 hunk / 885 dong xoa + 885 dong them, 0 hunk la — F-C L14 580 hunk (661 ghi chu "Phân biệt: " khop 661/661 op l14_edits_v287.json + 2 drop TP trong tien to), F-D ENDUP 55 hunk (66 ghi chu "Ôn lại: ", 66/66), SYS-1 1 hunk, B14 2 hunk, B21 2 hunk, B25 30 hunk (33 cap chunk), + 140 dong cuoi truot khoi tien to do net +140; so test dem 53.715 la lech chi so, khong phai noi dung doi; sha256 moi e6a4b42cb3d95513cdb25b3245ef88b268c1c92047e9dcf8eb526cecb8b5095a; snapshot cu 11c93756378f786b5ab5ea1a3ed82aac9f9c14284668ca8800824f69cf8df77d).
+   SUA 18/12 v306: tai sinh lai do (a)/(b)/(c) — 9 dong comment nguon goc bang + RB_SCHEDULE_TEXT + RB_BAND_TABLE [1,1.5]/[11,4.0] + RB_BAND_NOTE + glossary "Ôn giãn cách"; diff 6 hunk da kiem truc tiep bang scratch-v306/probe_v196_diff.js, 0 dong la; snapshot moi sha256 e5df3cd6e996335095c5be74caba147c4388c1ce4e99331bf1a8abf140992df7 (76541 dong); SUA 19/12 v307: tai sinh lai do thay 2 video chet (diff that 1 dong 25643 trong tien to: listenExtra6 ATFJO7WDYuI -> O40jUwWcCiQ, title '2-Hour All-in-One Everyday Chinese: 52 Essential Conversations (HSK 1-2)' + note '52 hoi thoai (an uong, mua sam, di lai, sinh hoat)'; tc-w11 nam ngoai tien to; da kiem diff that 1 dong, 0 dong la; snapshot moi sha256 0dd8269ce4abeda001f6b41f098993dab1f242654f82fdefe90b2da432e47f9e (76541 dong); SUA 19/12 v308: tai sinh lai do Dot A (Myers diff vs snapshot v307: 57 hunk / 2.951 dong, 0 hunk la — gom: comment + code A4 Band 0 11->51 buoc, khoi BK_FORMAT_TC/ZH/TP, video tcStrategy/pronAdv moi, 1 the ZH 凳子, TC_STRATEGY_P347, danh so lai stage TC +1 do chen chang 200 (stage 1->2, 2->3, 3->4, 4->5 + kiem tra cuoi chang), them truong mouth/tipText/mistake cho chu Hangul TP, ex/exv cho the T5, khoi du lieu 2 chang TC moi 200/960 (2.435 dong) + khoi 244 dong, mo ta Band 0 51 buoc; 0 dong xoa noi dung cu (chi sua comment/mo ta/danh so lai); snapshot moi sha256 2e0b69f229e2bd394effc1fdfabfb1c3691fa1ca22ab6b129701c152f61956df (76541 dong)). */
+const V196_EXPECTED_PATH = path.join(DIR, "v196_expected_cur_v274.txt");
+let v196Expected = null;
+try {
+  v196Expected = fs.readFileSync(V196_EXPECTED_PATH, "utf8").split("\n");
+  if (v196Expected.length && v196Expected[v196Expected.length - 1] === "") v196Expected.pop();
+} catch (e) { v196Expected = null; }
+if (process.env.V196_REGEN_EXPECTED === "1") {
+  fs.writeFileSync(V196_EXPECTED_PATH, curLines196.slice(0, n196).join("\n") + "\n");
+  console.log("V196 REGEN: da ghi lai snapshot " + V196_EXPECTED_PATH + " (" + n196 + " dong) — CHI dung sau khi kiem chung noi dung moi la dung.");
+  v196Expected = curLines196.slice(0, n196);
+}
+if (curLines196.length < n196) { badLine196 = -1; }
+else {
+  for (let i = 0; i < n196; i++) {
+    if (V204_TEXT_196.some(m => bakLines196[i].indexOf(m) >= 0)) continue; // SUA v204: dong viet lai rule/TIP/stem
+    /* SUA 17/11 v213: bo qua dong song RB_PH_WAVES, dong explain viet lai
+       'Ví dụ trước:' (RB_PRON_TOPICS/FIX + explain EN), dong #112 (title/speak/rule
+       mo rong them 坏) — noi dung da kiem o probe v213. */
+    if (/^\s*[123]: \[/.test(bakLines196[i]) || /^\s*[123]: \[/.test(curLines196[i])) continue;
+    if (bakLines196[i].indexOf('explain: "Ví dụ trước:') >= 0 || curLines196[i].indexOf('explain: "Ví dụ trước:') >= 0) continue;
+    if (bakLines196[i].indexOf("弄坏") >= 0 || curLines196[i].indexOf("弄坏") >= 0 || bakLines196[i].indexOf("做坏了") >= 0 || curLines196[i].indexOf("做坏了") >= 0 || bakLines196[i].indexOf("Bổ ngữ kết quả nâng cao — 住/成/开/清楚/坏") >= 0 || curLines196[i].indexOf("Bổ ngữ kết quả nâng cao — 住/成/开/清楚/坏") >= 0) continue;
+    if (bakLines196[i] !== curLines196[i] && canonWS216(stripVal202v196(bakLines196[i])) !== canonWS216(stripVal202v196(curLines196[i]))) { badLine196++; if (badEx196.length < 3) badEx196.push("dong " + (i + 1)); }
+  }
+}
+console.log("DIAG v196: content-new.js hien tai khac backup v196 (backup-v197-pre) o " + (badLine196 === -1 ? "SO DONG DOI" : badLine196 + " dong") + " trong tien to " + n196 + " dong — da biet truoc (noi dung doi that tu v227-v273 + dedup v274), khong tinh PASS/FAIL; doi chieu lich su giu o day.");
+let v196SnapBad = 0; const v196SnapEx = [];
+if (!v196Expected) { v196SnapBad = -2; }
+else if (v196Expected.length !== n196) { v196SnapBad = -3; }
+else {
+  for (let i = 0; i < n196; i++) {
+    if (curLines196[i] !== v196Expected[i]) { v196SnapBad++; if (v196SnapEx.length < 3) v196SnapEx.push("dong " + (i + 1)); }
+  }
+}
+check("content-new.js (sau strip v203-v226 + v214/v216) khop snapshot v274 (v196_expected_cur_v274.txt, 0 diff) — SUA 02/12 v274: tai sinh expected tu cay hien tai da kiem chung vi backup v196 da loi thoi (1.423 hunk / 33.348 dong doi that tu v227-v273 + dedup v274); ban moi doi noi dung trong tien to thi tai sinh bang V196_REGEN_EXPECTED=1 sau khi kiem chung; SUA 03/12 v275: tai sinh lai do gom van hoa TP 3/chang (4 dong tien to: chang 0-3 bo s16/o32, r80/s17, r81/o33, r82/s18; cac muc ve chang 4-7 nam ngoai tien to); SUA 03/12 v276: tai sinh lai do sua dan xen Band 8,5 (14 dong tien to + 14 dong cuoi truot khoi pham vi; 44 bo C2 + taste bud + chauffer + shambles + mo ta chang nam ngoai tien to); SUA 03/12 v277: tai sinh lai do khoi mock moi ZH_MOCK_READ/WRITE (880 dong chen o dong 33260, 78 id zh-mock-*, bo khoi di thi khop 0 diff); SUA 04/12 v278: tai sinh do khoi mock IBT moi (685 dong: TP_MOCK_IBT1_L/R 26/26 + TP_MOCK_IBT2_L/R/W 30/30/3; bo 5 khoi di chi con 1 diff w5-09 — sua that v277 da kiem render + pin 75/75; SUA 04/12 v278-fixE1/E3: tai sinh lai do sua E1 (rut gon 2 bai mau Viet 53: 319->273 chu, 54: 545->490 chu, tinh ca khoang trang; comment 2->3 dong) + E3 (viet lai 1 phuong an nhieu IBT1_L #13; SUA 04/12 v281: tai sinh lai do readingGT v279 (1 dong) + GT_50 198 dong + HSK6 389->419 chu + TC stage 450 +v378/v379/v380 + TP E1 2 note + 迟到 chuyen HSK4->HSK3 (2 the doi cho) + 199 dong cuoi truot khoi tien to; da kiem bang diff that 11 hunk, 0 hunk la; SUA 05/12 v282: tai sinh lai do §6.7 V7 chuyen dang 61 cau Doc mock (25 hunk, dong 50139-50595: MC->MF/MATCH/DLC/TCOMP/COMP/SAQ/MINFO/MH/YNNG, dap an khop van ban; da kiem bang diff that tung hunk, 0 hunk la); SUA 05/12 v282-fixQ5: tai sinh lai do sua 1 cau SAQ trung P16 Q5 (dong 50197: cau cu hoi y het Q4, dap an concentrate) -> cau moi ve walk (answer walk|walk more, why dai kieu v213, trich dung van ban doan B); diff snapshot chi 1 dong; SUA 05/12 v284: tai sinh lai do v284-11 san band raw 0-1 -> 1,0 (2 dong 323-324) + v284-04d ghi chu do dai 'CO CHU Y' (1 dong 1157); da kiem diff that 3 dong, 0 dong la; SUA 06/12 v284 sau verifier vong 2: tai sinh lai do hop nhat vi 创新 (1 dong 52786: bo muc trung 'sáng tạo, đổi mới') + 退票 tuìpiào/tuì piào (2 dong 74074, 76089: 'trả vé' -> 'trả vé; trả vé (để được hoàn tiền); hoàn vé'); da kiem diff that 3 dong, 0 dong la; SUA 06/12 v285: SUA 06/12 v285: tai sinh lai snapshot (846 hunk / 10.178 dong, 0 hunk la — mock Nghe ZH v285-002 58->187 doan, quet dau cau v285-017, gf v285-015, roleplay v285-004, N-06, d5/d7, dong v285-033, vi du TP, model TP, podcast HSK 3.0; sha256 5fd814bb...); SUA 06/12 v285 (vong 3): tai sinh lai do 4 fix noi dung sau dot 4 (diff that 8 dong, 0 dong la — #3 N-06 2 dong 613/617, #2 5 dong explain g7-g11 trong tien to + g19/g21 ngoai tien to, #4 1 dong why ma 57039 + 6 col ngoai tien to; sha256 moi 6b765d0e9efe749f078082c1d3b1bf6fa2eb56715810912c5fd9eecc7f76e268); SUA 07/12 v286: tai sinh lai do buoc 3/4b v286 (Myers diff vs snapshot v285: 1.623 hunk / 3.298 dong, 0 hunk la — SYS-2 My hoa IPA/ban do am TC, SYS-1 sinh lai why + code u7nApplyWhy, dedup EN/ZH (80 hunk xoa, gom 6 video BBC pronAdv fix_G4_ENNV S2-V2), SYS-7 them lua chon, S3-C noi pinyin, S3-01 rut gon vi, S2-13 bo dem, use xoan oc v231, dong tu bat quy tac EN, chuan hoa EN-GB/TC-My, sua script 555-0162 + doan Han fix_g4b; da kiem bang diff that tung nhom hunk); SUA 07/12 v286 (4e): tai sinh lai do 2 sua noi dung 4d (diff that 2 dong, 0 dong la — v237 dong strip 230 'copy a document'->'a carbon copy' (QĐ-0612-25(2)); v284 dong strip 57260 the 姓 vi 'họ'->'họ; họ (tên họ)' (QĐ-0612-25(5)); da kiem bang mat tung dong diff truoc khi tai sinh); SUA 10/12 v289: tai sinh lai do khoi track 5 moi — diff snapshot vs truoc: 1 hunk chen 187 dong = toan bo khoi T5 trong content-new.js (header + T5_VOCAB/T5_GRAMMAR/T5_EX/T5_CHECK/T5_STAGES + cum ham t5*, tru 6 dong trang) + 187 dong cuoi truot khoi tien to; 0 hunk la, da kiem bang diff that + tai tao byte-for-byte; SUA 10/12 v289: tai sinh lai do micro-fix 2 IPA My ve en-GB (January /ˈdʒænjʊəri/ -> /ˈdʒænjuəri/, July /dʒʊˈlaɪ/ -> /dʒuˈlaɪ/ theo verifier doc lap VERIFY_TRACK5.md); diff that chi 1 dong 57912 (dong T5_VOCAB), 0 dong la; SUA 10/12 v290: tai sinh lai do 2 sua noi dung da kiem (diff that: xoa 1 dong listenLongEp:7 JAV4EtrvpjI chet DU-C-09 + viet lai 6 dong TP53 DU-TP-12 mo ta so lieu -다체; 1 dong cuoi tien to truot vao; sha256 cu fb6bc5ec62c9691b1951966f3de0bffa9edfa70b22de4fce4dacf46ba30dcf0d, moi b50f9e26f2ef29a0cc259c3fcb64c1dae2fff5017e1593de7522c790e8ab94e7; noi dung da pin test_v290_wave2_s1fixes.js 44/0); SUA 10/12 v291: tai sinh lai do 2 sua noi dung da kiem (diff that 3 hunk / 16 dong, 0 hunk la — B1 GT readingGT chen [2, 1.5] (1 dong 323; quyet v291 10/12 thay D1: raw 2-3 -> 1,5; REPORT_QUYET.md B1); B5 tc-sh-zh schedule -> special (1 dong 617) + comment ngoai le v291 (5 dong 598-603: special khong co trong PRON_DIAG_SETS/RB_PH_PAIRS, /ʃ/ giong nhau Anh-My; schedule van giu dang My /ˈskedʒuːl/; REPORT_QUYET.md B5); 5 dong cuoi tien to truot khoi pham vi do chen them 5 dong; sha256 cu b50f9e26f2ef29a0cc259c3fcb64c1dae2fff5017e1593de7522c790e8ab94e7, moi 792149b8abf61b65ef841f77e4e7fbd6443ce2554c6292a9c9f0bc8ecf28da78); SUA 11/12 v293: tai sinh lai do khoi PH_WORDS chen giua content-new.js (diff snapshot dung 2 hunk: chen 9 dong PH_WORDS o dong 593-601 — dong PH_WORDS_TP da bi stripV204 loc — + 9 dong cuoi truot khoi tien to; 0 hunk la; sha256 cu 6afee754e85309d45ab7b6285b8a34f81e6476480a8880b2c8d28624d7050e55, moi 776a5c318e9f17f40961c02eb24dc35a22897d8663728b147c35e4350fc3a002); SUA 12/12 v295: tai sinh lai do note ZH shadowing doi o v294 (diff snapshot dung 27 dong note 'tu luyen noi nhai, chua cham diem' -> 'luyen noi nhai: nghe mau, doc to tung cau de may cham tung am (may uoc luong)', 0 dong la; sha256 cu 776a5c31..., moi ab43189ef910be824846ca0e34b77957ef7d67858ae39c32b6e139db80a2e4f9); SUA 13/12 v299: tai sinh lai do broad ɹ Agent B (diff that 2.349 dong, 0 dong la — tat ca chi doi r->ɹ trong ipa, da kiem bang dump /tmp/v196_diff.txt: 2.349/2.349 dong chuan hoa ɹ->r thi khop snapshot cu; sha256 cu ab43189ef910be824846ca0e34b77957ef7d67858ae39c32b6e139db80a2e4f9, moi 7c476c2362f613fbdf4ababc4804a431d4e84013c75a4a40d4ea7c5658d7b5f8); SUA 13/12 v300: tai sinh lai do thay doi noi dung v300 da kiem (diff that: chen 2 dong RB_GLOSSARY moi sau 'Band' — 'Âm vị' + 'Điểm tự làm' (A); viet lai 9 dong RB_NEW_GRAMMAR[0..2] explain/model/modelVi (D); 'theo cấp CEFR' -> 'theo cấp độ' 1 dong BK_FORMAT (D C6); viet lai 2 dong RB_READ_FORM_GUIDE.TFNG + RB_LISTEN_SHORT_GUIDE (D); 'Bài mocktest Speaking' -> 'Bài thi thử Speaking' 1 dong (A); /r/ -> /ɹ/ 4 dong (357, 535, 24875, 24878 — chuan IPA ɹ, snapshot v299 con sot); 'Phát âm: 44 âm' -> '43 âm' 1 dong (A, TC); 0 dong la; sha256 cu 7c476c2362f613fbdf4ababc4804a431d4e84013c75a4a40d4ea7c5658d7b5f8, moi 0283b0ad7f2b193b06fa83ba9467419c2438a43408da9e957a6606c73fee9a32; SUA 14/12 v300 vong 2: tai sinh lai do 32 dong explain/hook ngu phap viet lai theo kieu v300 D (\"Nghe lai N cau tren, roi doc quy tac: ...\", QT-23; 2 hook rut gon QT-34) — diff that 32 dong, 0 dong la, da kiem bang dump /tmp/v196_diff2.txt: 32/32 dong khop cap cu/moi da kiem o v201 (/tmp/v201_restdiff.txt); sha256 cu 0283b0ad7f2b193b06fa83ba9467419c2438a43408da9e957a6606c73fee9a32, moi 525f075805d8ba7bdb6a158bb17f3bd32a10feb8b3d49b253108960d16403e67; SUA 14/12 v300 N9-S1: tai sinh lai do 2 dong t5StepMeta p0 + comment T5 (F5/F6 — T5 44 am rieng, khong lay TC_PRON[0]; 0 dong la, da kiem bang diff that 2 dong strip 57919/57957); sha256 cu 525f075805d8ba7bdb6a158bb17f3bd32a10feb8b3d49b253108960d16403e67, moi c68aecb7eb1fb3b7e3653af201b31dc6a5a4d647be5f3d5d20bce9ccf132f57f; SUA 14/12 v301: tai sinh lai do thay doi noi dung v301 da kiem (Myers diff vs snapshot v300 N9-S1: 1.174 hunk / 3.077 dong xoa + 3.077 dong them, 0 hunk la — 1.151 hunk chi lech use/err/note/hskPart/fill-shift (WR 4 track: EN 1.000 + ZH 1.000 + TC 999 + TP 1.000 the, gia tri khop writer jsonl theo pin v193/v202/v211/v214/v216/v225/v231/v232), DU-ZH-08 viet lai 13 cau mock Nghe, DG-08 6 sua stem/topic, DU-C-13 chen the mot nghin bo 19 vi tri 13 + fill-shift [19,13..19], DU-ZH-05 hskPart tuong minh 229->313 (chi them 2/3/4, khong doi gia tri), U1/U1b bo note boilerplate (note-quoted 492->412, note-bare 52->15, ZH_S6_NOTE_FREE bo tien to), TP_READ[8] Mina them cau tieng Han ve nuoc Han Quoc; DU-EN-08 (3 bai Doc) + DU-TP-10 (4 tables) + the mot van bo 281 nam ngoai tien to; F36 khoi phuc note noi nhai (27 dong trong tien to y het v300, khong tao diff); 976 dong cuoi truot khoi tien to (da kiem masked-equal); sha256 cu c68aecb7eb1fb3b7e3653af201b31dc6a5a4d647be5f3d5d20bce9ccf132f57f, moi 7b4a9adf76d64690b631c9584fb4d4a7ee0776bad373b26e9135b2786fd1b84e; SUA 15/12 v302: tai sinh lai do thay doi noi dung v302 da kiem (diff that 9 dong strip: 24477 EN-6, 44697/44699/44707/44708/44709 EN-1, 48699 EN-5, 50531 TC-2, 52440 TC-3; 0 dong la; sha256 cu 7b4a9adf76d64690b631c9584fb4d4a7ee0776bad373b26e9135b2786fd1b84e, moi 086921d390ff93578b19c06951d2eca2caca4e21509bdf1d2f8f9321257a9a71); SUA 15/12 v303: tai sinh lai do thay doi noi dung v303 da kiem (Myers diff vs snapshot v302: 19 hunk / 301 dong, 0 hunk la — L-08 bo 24 chao hoi + RB_QUICKCHECK_QS 4 cau (bo kho kiem tra cu 30 cau) + bo buoc test khoi RB_CH1_STEPS + mo rong script Nghe/doan Doc chuong 1 + L-09/L-10 gom chum rbClusterChSteps0910 + L-11 khung Noi Part 1; 242 dong cuoi truot khoi tien to do chen them; sha256 cu 086921d390ff93578b19c06951d2eca2caca4e21509bdf1d2f8f9321257a9a71, moi 0cb73c8386bbea53dd66601bd49f9f88ae4fbed05ed5d59063c5191faf376081; diff day du: scratch-v303/measure_r2/v196_diff_v303.txt; SUA 16/12 v303 P0-5 (A): tai sinh lai do sap on dinh buoc Viet Band 7,0 theo chi so goc trong tung nua (9 dong moi o rbClusterChSteps0910 + 9 dong cuoi truot khoi tien to); da kiem diff that (v196_diff_p05.txt), 0 hunk la; sha256 moi 283c38c5…); SUA 16/12 v304: tai sinh lai do 1 dong intro RB_CH1_READ (S5, dong 385 tien to: 'Ban dich tieng Viet o ngay duoi doan.' -> 'Ban dich tieng Viet an sau nut — doc xong doan goc roi hay bam xem.'), dung thay doi co chu y theo MERGE_V304 §1; sha256 moi 418811b2…; SUA 17/12 v305: tai sinh lai do khoi T5 Tuan 3 (diff that 8 hunk, 0 hunk la — 6 dong comment T5 sua tai cho: WEEK 1+2->1–3, 8 bo/137 the->9 bo/157 the (s11 20 the), GRAMMAR 7->8 muc, EX 10 bai/101 dap an->16 bai/146 dap an, 2 chang/28 buoc->3 chang/37 buoc, 'Tuan sau'->'WEEK 3 (v305) DA LAM'; chen 14 dong khoi W3 (header 4 + 5 var T5_*_W3 + 5 push.apply) + 13 dong cuoi truot khoi tien to, da kiem tail slide-out khop snap 76529-76541 == cur 76542-76554; so lieu comment doi chieu dung du lieu that W3; sha256 cu 418811b2…, moi f7860dafbd93c3836cee467fb90619341ccfec4eb417e2d2af23c30ec971194a; noi dung W3 da pin test_v305_t5w3.js; SUA 18/12 v306: tai sinh lai do (a)/(b)/(c) — 9 dong comment nguon goc bang + RB_SCHEDULE_TEXT + RB_BAND_TABLE [1,1.5]/[11,4.0] + RB_BAND_NOTE + glossary; diff 6 hunk da kiem truc tiep bang probe_v196_diff.js, 0 dong la); SUA 19/12 v307: tai sinh lai do thay 2 video chet (1 dong 25643: listenExtra6 ATFJO7WDYuI -> O40jUwWcCiQ + title/note moi; da kiem diff that 1 dong, 0 dong la)",
+  v196SnapBad === 0, v196SnapBad === -2 ? "thieu file snapshot v196_expected_cur_v274.txt" : v196SnapBad === -3 ? ("snapshot dai " + (v196Expected ? v196Expected.length : "?") + " dong, can " + n196) : (v196SnapEx.join("; ") + " (" + v196SnapBad + " dong)"));
+console.log("==== v196 sidebar labels: PASS " + pass + " / FAIL " + fail + " ====");
+if (fail) { console.log("FAILURES: " + failures.join(" | ")); process.exit(1); }

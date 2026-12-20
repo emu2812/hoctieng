@@ -1,0 +1,5002 @@
+[
+ {
+  "set": 205,
+  "topic": "HSK6 — Pháp luật dân sự và hợp đồng",
+  "han": "打官司",
+  "pinyin": "dǎguānsi",
+  "vi": "kiện tụng; đưa nhau ra tòa",
+  "col": "打官司告他",
+  "ex": "两家公司打官司打了两年。",
+  "exv": "Hai công ty kiện nhau suốt hai năm."
+ },
+ {
+  "set": 205,
+  "topic": "HSK6 — Pháp luật dân sự và hợp đồng",
+  "han": "官司",
+  "pinyin": "guānsi",
+  "vi": "vụ kiện",
+  "col": "打官司",
+  "ex": "这场官司终于结束了。",
+  "exv": "Vụ kiện này cuối cùng cũng kết thúc."
+ },
+ {
+  "set": 205,
+  "topic": "HSK6 — Pháp luật dân sự và hợp đồng",
+  "han": "盗版",
+  "pinyin": "dàobǎn",
+  "vi": "hàng lậu; vi phạm bản quyền",
+  "col": "盗版书",
+  "ex": "别买盗版书，质量很差。",
+  "exv": "Đừng mua sách lậu, chất lượng rất kém."
+ },
+ {
+  "set": 205,
+  "topic": "HSK6 — Pháp luật dân sự và hợp đồng",
+  "han": "合约",
+  "pinyin": "héyuē",
+  "vi": "hợp đồng",
+  "col": "签合约",
+  "ex": "双方签了三年的合约。",
+  "exv": "Hai bên đã ký hợp đồng ba năm."
+ },
+ {
+  "set": 205,
+  "topic": "HSK6 — Pháp luật dân sự và hợp đồng",
+  "han": "侵犯",
+  "pinyin": "qīnfàn",
+  "vi": "xâm phạm",
+  "col": "侵犯权利",
+  "ex": "这种行为侵犯了他的权利。",
+  "exv": "Hành vi này đã xâm phạm quyền của anh ấy."
+ },
+ {
+  "set": 205,
+  "topic": "HSK6 — Pháp luật dân sự và hợp đồng",
+  "han": "罪",
+  "pinyin": "zuì",
+  "vi": "tội; tội lỗi",
+  "col": "有罪",
+  "ex": "他为自己的罪后悔了。",
+  "exv": "Anh ấy hối hận về tội lỗi của mình."
+ },
+ {
+  "set": 205,
+  "topic": "HSK6 — Pháp luật dân sự và hợp đồng",
+  "han": "罪恶",
+  "pinyin": "zuì'è",
+  "vi": "tội ác",
+  "col": "罪恶行为",
+  "ex": "战争带来了很多罪恶。",
+  "exv": "Chiến tranh mang đến nhiều tội ác."
+ },
+ {
+  "set": 205,
+  "topic": "HSK6 — Pháp luật dân sự và hợp đồng",
+  "han": "犯",
+  "pinyin": "fàn",
+  "vi": "phạm (lỗi, tội); vi phạm",
+  "col": "犯错误",
+  "ex": "他犯了一个大错误。",
+  "exv": "Anh ấy đã phạm một lỗi lớn."
+ },
+ {
+  "set": 205,
+  "topic": "HSK6 — Pháp luật dân sự và hợp đồng",
+  "han": "权",
+  "pinyin": "quán",
+  "vi": "quyền; quyền lực",
+  "col": "有权",
+  "ex": "你有权知道真相。",
+  "exv": "Bạn có quyền biết sự thật."
+ },
+ {
+  "set": 205,
+  "topic": "HSK6 — Pháp luật dân sự và hợp đồng",
+  "han": "权力",
+  "pinyin": "quánlì",
+  "vi": "quyền lực",
+  "col": "滥用权力",
+  "ex": "不能滥用手中的权力。",
+  "exv": "Không được lạm dụng quyền lực trong tay."
+ },
+ {
+  "set": 205,
+  "topic": "HSK6 — Pháp luật dân sự và hợp đồng",
+  "han": "债",
+  "pinyin": "zhài",
+  "vi": "nợ; khoản nợ",
+  "col": "还债",
+  "ex": "他花了三年才还清债。",
+  "exv": "Anh ấy mất ba năm mới trả hết nợ."
+ },
+ {
+  "set": 205,
+  "topic": "HSK6 — Pháp luật dân sự và hợp đồng",
+  "han": "到期",
+  "pinyin": "dàoqī",
+  "vi": "đến hạn; hết hạn",
+  "col": "合同到期",
+  "ex": "合同下个月到期了。",
+  "exv": "Hợp đồng tháng sau đến hạn."
+ },
+ {
+  "set": 157,
+  "topic": "HSK6 — Pháp luật và xã hội",
+  "han": "公安",
+  "pinyin": "gōng'ān",
+  "vi": "công an",
+  "col": "公安局",
+  "ex": "公安很快就到了现场。",
+  "exv": "Công an đến hiện trường rất nhanh."
+ },
+ {
+  "set": 157,
+  "topic": "HSK6 — Pháp luật và xã hội",
+  "han": "牢",
+  "pinyin": "láo",
+  "vi": "nhà tù; nhà giam",
+  "col": "坐牢",
+  "ex": "他因为偷东西坐牢了。",
+  "exv": "Anh ấy phải ngồi tù vì ăn trộm."
+ },
+ {
+  "set": 157,
+  "topic": "HSK6 — Pháp luật và xã hội",
+  "han": "吸毒",
+  "pinyin": "xīdú",
+  "vi": "hút chích ma túy",
+  "col": "吸毒有害",
+  "ex": "吸毒会毁掉一个家庭。",
+  "exv": "Hút chích ma túy sẽ hủy hoại một gia đình."
+ },
+ {
+  "set": 157,
+  "topic": "HSK6 — Pháp luật và xã hội",
+  "han": "赌博",
+  "pinyin": "dǔbó",
+  "vi": "cờ bạc; đánh bạc",
+  "col": "赌博输钱",
+  "ex": "他赌博输了很多钱。",
+  "exv": "Anh ấy đánh bạc thua rất nhiều tiền."
+ },
+ {
+  "set": 157,
+  "topic": "HSK6 — Pháp luật và xã hội",
+  "han": "走私",
+  "pinyin": "zǒusī",
+  "vi": "buôn lậu",
+  "col": "走私货物",
+  "ex": "海关查到了走私货物。",
+  "exv": "Hải quan đã phát hiện hàng buôn lậu."
+ },
+ {
+  "set": 157,
+  "topic": "HSK6 — Pháp luật và xã hội",
+  "han": "暴力",
+  "pinyin": "bàolì",
+  "vi": "bạo lực",
+  "col": "暴力行为",
+  "ex": "我们反对一切暴力行为。",
+  "exv": "Chúng ta phản đối mọi hành vi bạo lực."
+ },
+ {
+  "set": 157,
+  "topic": "HSK6 — Pháp luật và xã hội",
+  "han": "威胁",
+  "pinyin": "wēixié",
+  "vi": "đe dọa; uy hiếp",
+  "col": "受到威胁",
+  "ex": "他受到了坏人的威胁。",
+  "exv": "Anh ấy bị kẻ xấu đe dọa."
+ },
+ {
+  "set": 157,
+  "topic": "HSK6 — Pháp luật và xã hội",
+  "han": "欺负",
+  "pinyin": "qīfu",
+  "vi": "bắt nạt",
+  "col": "欺负弱小",
+  "ex": "别欺负比你弱的同学。",
+  "exv": "Đừng bắt nạt bạn yếu hơn mình."
+ },
+ {
+  "set": 157,
+  "topic": "HSK6 — Pháp luật và xã hội",
+  "han": "压迫",
+  "pinyin": "yāpò",
+  "vi": "áp bức",
+  "col": "反对压迫",
+  "ex": "人们起来反对压迫。",
+  "exv": "Mọi người đứng lên chống áp bức."
+ },
+ {
+  "set": 60,
+  "topic": "HSK6 — Kinh tế và pháp luật",
+  "han": "税",
+  "pinyin": "shuì",
+  "vi": "thuế",
+  "col": "交税",
+  "ex": "每个人都要依法交税。",
+  "exv": "Ai cũng phải nộp thuế theo luật."
+ },
+ {
+  "set": 60,
+  "topic": "HSK6 — Kinh tế và pháp luật",
+  "han": "股",
+  "pinyin": "gǔ",
+  "vi": "cổ phần; cổ phiếu",
+  "col": "公司股",
+  "ex": "这家公司的股一直在涨。",
+  "exv": "Cổ phiếu công ty này cứ tăng mãi."
+ },
+ {
+  "set": 60,
+  "topic": "HSK6 — Kinh tế và pháp luật",
+  "han": "定价",
+  "pinyin": "dìngjià",
+  "vi": "định giá",
+  "col": "定价太高",
+  "ex": "这件衣服定价太高了。",
+  "exv": "Cái áo này định giá cao quá."
+ },
+ {
+  "set": 60,
+  "topic": "HSK6 — Kinh tế và pháp luật",
+  "han": "涨",
+  "pinyin": "zhǎng",
+  "vi": "tăng (giá); dâng lên",
+  "col": "涨价",
+  "ex": "最近菜价又涨了。",
+  "exv": "Dạo này giá rau lại tăng."
+ },
+ {
+  "set": 60,
+  "topic": "HSK6 — Kinh tế và pháp luật",
+  "han": "审查",
+  "pinyin": "shěnchá",
+  "vi": "kiểm tra; thẩm tra; xét duyệt",
+  "col": "严格审查",
+  "ex": "这份报告要经过严格审查。",
+  "exv": "Bản báo cáo này phải qua kiểm tra nghiêm ngặt."
+ },
+ {
+  "set": 60,
+  "topic": "HSK6 — Kinh tế và pháp luật",
+  "han": "罢工",
+  "pinyin": "bàgōng",
+  "vi": "đình công",
+  "col": "工人罢工",
+  "ex": "工人罢工三天了。",
+  "exv": "Công nhân đình công ba ngày rồi."
+ },
+ {
+  "set": 86,
+  "topic": "HSK6 — Chính trị và pháp luật",
+  "han": "政党",
+  "pinyin": "zhèngdǎng",
+  "vi": "đảng phái chính trị",
+  "col": "多个政党",
+  "ex": "这个国家有多个政党。",
+  "exv": "Nước này có nhiều đảng phái chính trị."
+ },
+ {
+  "set": 86,
+  "topic": "HSK6 — Chính trị và pháp luật",
+  "han": "政权",
+  "pinyin": "zhèngquán",
+  "vi": "chính quyền",
+  "col": "掌握政权",
+  "ex": "新政府掌握了政权。",
+  "exv": "Chính phủ mới đã nắm chính quyền."
+ },
+ {
+  "set": 86,
+  "topic": "HSK6 — Chính trị và pháp luật",
+  "han": "人权",
+  "pinyin": "rénquán",
+  "vi": "nhân quyền",
+  "col": "保护人权",
+  "ex": "保护人权是大家的责任。",
+  "exv": "Bảo vệ nhân quyền là trách nhiệm của mọi người."
+ },
+ {
+  "set": 86,
+  "topic": "HSK6 — Chính trị và pháp luật",
+  "han": "国会",
+  "pinyin": "guóhuì",
+  "vi": "quốc hội; nghị viện",
+  "col": "国会大厦",
+  "ex": "国会通过了这项法律。",
+  "exv": "Quốc hội đã thông qua luật này."
+ },
+ {
+  "set": 86,
+  "topic": "HSK6 — Chính trị và pháp luật",
+  "han": "选拔",
+  "pinyin": "xuǎnbá",
+  "vi": "tuyển chọn",
+  "col": "选拔人才",
+  "ex": "公司要选拔一批新人才。",
+  "exv": "Công ty cần tuyển chọn một đợt nhân tài mới."
+ },
+ {
+  "set": 86,
+  "topic": "HSK6 — Chính trị và pháp luật",
+  "han": "党",
+  "pinyin": "dǎng",
+  "vi": "đảng",
+  "col": "入党",
+  "ex": "他去年加入了党。",
+  "exv": "Anh ấy năm ngoái đã vào Đảng."
+ },
+ {
+  "set": 86,
+  "topic": "HSK6 — Chính trị và pháp luật",
+  "han": "领袖",
+  "pinyin": "lǐngxiù",
+  "vi": "lãnh tụ; thủ lĩnh",
+  "col": "伟大领袖",
+  "ex": "他是一位受人尊敬的领袖。",
+  "exv": "Ông là một lãnh tụ được mọi người kính trọng."
+ },
+ {
+  "set": 199,
+  "topic": "HSK6 — Tài chính ngân hàng và tín dụng",
+  "han": "金额",
+  "pinyin": "jīn'é",
+  "vi": "số tiền",
+  "col": "金额很大",
+  "ex": "这笔钱的金额很大。",
+  "exv": "Số tiền này rất lớn."
+ },
+ {
+  "set": 199,
+  "topic": "HSK6 — Tài chính ngân hàng và tín dụng",
+  "han": "金钱",
+  "pinyin": "jīnqián",
+  "vi": "tiền bạc",
+  "col": "金钱不是一切",
+  "ex": "金钱不是生活的一切。",
+  "exv": "Tiền bạc không phải là tất cả của cuộc sống."
+ },
+ {
+  "set": 199,
+  "topic": "HSK6 — Tài chính ngân hàng và tín dụng",
+  "han": "生活费",
+  "pinyin": "shēnghuófèi",
+  "vi": "phí sinh hoạt; tiền sinh hoạt",
+  "col": "生活费不够",
+  "ex": "他的生活费不够用了。",
+  "exv": "Tiền sinh hoạt của anh ấy không đủ dùng."
+ },
+ {
+  "set": 199,
+  "topic": "HSK6 — Tài chính ngân hàng và tín dụng",
+  "han": "上市",
+  "pinyin": "shàngshì",
+  "vi": "lên sàn (chứng khoán); tung ra thị trường",
+  "col": "公司上市",
+  "ex": "这家公司下个月就要上市了。",
+  "exv": "Công ty này tháng sau sẽ lên sàn."
+ },
+ {
+  "set": 225,
+  "topic": "HSK6 — Bảo hiểm và quản lý rủi ro cá nhân",
+  "han": "救助",
+  "pinyin": "jiùzhù",
+  "vi": "cứu trợ; cứu giúp",
+  "col": "救助伤员",
+  "ex": "大家一起救助受伤的人。",
+  "exv": "Mọi người cùng cứu giúp người bị thương."
+ },
+ {
+  "set": 225,
+  "topic": "HSK6 — Bảo hiểm và quản lý rủi ro cá nhân",
+  "han": "救命",
+  "pinyin": "jiùmìng",
+  "vi": "cứu mạng",
+  "col": "救命啊",
+  "ex": "他大声喊着救命啊。",
+  "exv": "Anh ấy hét lớn: \"Cứu mạng với!\""
+ },
+ {
+  "set": 60,
+  "topic": "HSK6 — Kinh tế và pháp luật",
+  "han": "变更",
+  "pinyin": "biàngēng",
+  "vi": "thay đổi; sửa đổi",
+  "col": "变更计划",
+  "ex": "计划变更了，我们明天再出发。",
+  "exv": "Kế hoạch thay đổi rồi, mai chúng ta hãy xuất phát."
+ },
+ {
+  "set": 60,
+  "topic": "HSK6 — Kinh tế và pháp luật",
+  "han": "波动",
+  "pinyin": "bōdòng",
+  "vi": "dao động; biến động",
+  "col": "价格波动",
+  "ex": "最近物价波动很大。",
+  "exv": "Dạo này giá cả biến động rất lớn."
+ },
+ {
+  "set": 86,
+  "topic": "HSK6 — Chính trị và pháp luật",
+  "han": "反抗",
+  "pinyin": "fǎnkàng",
+  "vi": "phản kháng; chống lại",
+  "col": "反抗压迫",
+  "ex": "他勇敢地反抗不公平的对待。",
+  "exv": "Anh ấy dũng cảm phản kháng sự đối xử bất công."
+ },
+ {
+  "set": 86,
+  "topic": "HSK6 — Chính trị và pháp luật",
+  "han": "游行",
+  "pinyin": "yóuxíng",
+  "vi": "diễu hành; biểu tình",
+  "col": "游行示威",
+  "ex": "很多市民参加了游行。",
+  "exv": "Nhiều người dân đã tham gia diễu hành."
+ },
+ {
+  "set": 86,
+  "topic": "HSK6 — Chính trị và pháp luật",
+  "han": "抗议",
+  "pinyin": "kàngyì",
+  "vi": "phản đối; biểu tình phản đối",
+  "col": "抗议活动",
+  "ex": "工人们举行了抗议活动。",
+  "exv": "Công nhân đã tổ chức hoạt động phản đối."
+ },
+ {
+  "set": 157,
+  "topic": "HSK6 — Pháp luật và xã hội",
+  "han": "毒品",
+  "pinyin": "dúpǐn",
+  "vi": "ma túy",
+  "col": "贩卖毒品",
+  "ex": "警察抓到了贩卖毒品的人。",
+  "exv": "Cảnh sát đã bắt người buôn bán ma túy."
+ },
+ {
+  "set": 199,
+  "topic": "HSK6 — Tài chính ngân hàng và tín dụng",
+  "han": "券",
+  "pinyin": "quàn",
+  "vi": "phiếu; vé; trái phiếu",
+  "col": "购物券",
+  "ex": "商店送了我一张购物券。",
+  "exv": "Cửa hàng tặng tôi một phiếu mua hàng."
+ },
+ {
+  "set": 225,
+  "topic": "HSK6 — Bảo hiểm và quản lý rủi ro cá nhân",
+  "han": "化解",
+  "pinyin": "huàjiě",
+  "vi": "hóa giải; xoa dịu",
+  "col": "化解矛盾",
+  "ex": "他们坐下来化解了矛盾。",
+  "exv": "Họ ngồi lại với nhau để hóa giải mâu thuẫn."
+ },
+ {
+  "set": 199,
+  "topic": "HSK6 — Tài chính ngân hàng và tín dụng",
+  "han": "跌",
+  "pinyin": "diē",
+  "vi": "giảm (giá); rớt xuống",
+  "col": "跌价",
+  "ex": "这个月房价跌了一点。",
+  "exv": "Tháng này giá nhà giảm một chút."
+ },
+ {
+  "set": 130,
+  "topic": "HSK6 — Kinh tế vĩ mô",
+  "han": "过渡",
+  "pinyin": "guòdù",
+  "vi": "quá độ; chuyển tiếp",
+  "col": "过渡时期",
+  "ex": "经济正在过渡时期。",
+  "exv": "Kinh tế đang trong thời kỳ quá độ."
+ },
+ {
+  "set": 130,
+  "topic": "HSK6 — Kinh tế vĩ mô",
+  "han": "巩固",
+  "pinyin": "gǒnggù",
+  "vi": "củng cố",
+  "col": "巩固成果",
+  "ex": "我们要巩固改革的成果。",
+  "exv": "Chúng ta cần củng cố thành quả cải cách."
+ },
+ {
+  "set": 130,
+  "topic": "HSK6 — Kinh tế vĩ mô",
+  "han": "昌盛",
+  "pinyin": "chāngshèng",
+  "vi": "thịnh vượng; phồn thịnh",
+  "col": "国家昌盛",
+  "ex": "大家都希望国家昌盛。",
+  "exv": "Ai cũng mong đất nước thịnh vượng."
+ },
+ {
+  "set": 130,
+  "topic": "HSK6 — Kinh tế vĩ mô",
+  "han": "兴旺",
+  "pinyin": "xīngwàng",
+  "vi": "thịnh vượng; phát đạt",
+  "col": "生意兴旺",
+  "ex": "这家小店的生意很兴旺。",
+  "exv": "Việc buôn bán của tiệm nhỏ này rất phát đạt."
+ },
+ {
+  "set": 130,
+  "topic": "HSK6 — Kinh tế vĩ mô",
+  "han": "危机",
+  "pinyin": "wēijī",
+  "vi": "khủng hoảng",
+  "col": "经济危机",
+  "ex": "经济危机让很多人失业。",
+  "exv": "Khủng hoảng kinh tế khiến nhiều người mất việc."
+ },
+ {
+  "set": 130,
+  "topic": "HSK6 — Kinh tế vĩ mô",
+  "han": "潜力",
+  "pinyin": "qiánlì",
+  "vi": "tiềm năng",
+  "col": "发展潜力",
+  "ex": "这个城市的发展潜力很大。",
+  "exv": "Tiềm năng phát triển của thành phố này rất lớn."
+ },
+ {
+  "set": 130,
+  "topic": "HSK6 — Kinh tế vĩ mô",
+  "han": "贡献",
+  "pinyin": "gòngxiàn",
+  "vi": "đóng góp; cống hiến",
+  "col": "作出贡献",
+  "ex": "他为公司作出了很大贡献。",
+  "exv": "Anh ấy đã đóng góp rất nhiều cho công ty."
+ },
+ {
+  "set": 130,
+  "topic": "HSK6 — Kinh tế vĩ mô",
+  "han": "富有",
+  "pinyin": "fùyǒu",
+  "vi": "giàu có",
+  "col": "富有经验",
+  "ex": "他是一位富有经验的老师。",
+  "exv": "Ông là một thầy giáo giàu kinh nghiệm."
+ },
+ {
+  "set": 130,
+  "topic": "HSK6 — Kinh tế vĩ mô",
+  "han": "富人",
+  "pinyin": "fùrén",
+  "vi": "người giàu",
+  "col": "富人和穷人",
+  "ex": "富人和穷人都要交税。",
+  "exv": "Người giàu và người nghèo đều phải nộp thuế."
+ },
+ {
+  "set": 130,
+  "topic": "HSK6 — Kinh tế vĩ mô",
+  "han": "差异",
+  "pinyin": "chāyì",
+  "vi": "khác biệt; chênh lệch",
+  "col": "收入差异",
+  "ex": "城乡收入差异还很大。",
+  "exv": "Chênh lệch thu nhập thành thị - nông thôn vẫn còn lớn."
+ },
+ {
+  "set": 130,
+  "topic": "HSK6 — Kinh tế vĩ mô",
+  "han": "总量",
+  "pinyin": "zǒngliàng",
+  "vi": "tổng lượng; tổng số",
+  "col": "经济总量",
+  "ex": "我国的经济总量很大。",
+  "exv": "Tổng lượng kinh tế nước ta rất lớn."
+ },
+ {
+  "set": 130,
+  "topic": "HSK6 — Kinh tế vĩ mô",
+  "han": "全力",
+  "pinyin": "quánlì",
+  "vi": "dốc toàn lực; hết sức",
+  "col": "全力发展",
+  "ex": "大家全力发展经济。",
+  "exv": "Mọi người dốc toàn lực phát triển kinh tế."
+ },
+ {
+  "set": 156,
+  "topic": "HSK6 — Kinh tế vĩ mô (2)",
+  "han": "增进",
+  "pinyin": "zēngjìn",
+  "vi": "tăng cường; thúc đẩy",
+  "col": "增进了解",
+  "ex": "交流可以增进互相了解。",
+  "exv": "Giao lưu giúp tăng cường hiểu biết lẫn nhau."
+ },
+ {
+  "set": 156,
+  "topic": "HSK6 — Kinh tế vĩ mô (2)",
+  "han": "升级",
+  "pinyin": "shēngjí",
+  "vi": "nâng cấp",
+  "col": "产业升级",
+  "ex": "很多工厂正在升级设备。",
+  "exv": "Nhiều nhà máy đang nâng cấp thiết bị."
+ },
+ {
+  "set": 156,
+  "topic": "HSK6 — Kinh tế vĩ mô (2)",
+  "han": "深化",
+  "pinyin": "shēnhuà",
+  "vi": "làm sâu sắc thêm",
+  "col": "深化改革",
+  "ex": "我们要继续深化改革。",
+  "exv": "Chúng ta cần tiếp tục làm sâu sắc cải cách."
+ },
+ {
+  "set": 156,
+  "topic": "HSK6 — Kinh tế vĩ mô (2)",
+  "han": "盛行",
+  "pinyin": "shèngxíng",
+  "vi": "thịnh hành; phổ biến",
+  "col": "盛行一时",
+  "ex": "这种风气盛行一时。",
+  "exv": "Trào lưu này đã thịnh hành một thời."
+ },
+ {
+  "set": 156,
+  "topic": "HSK6 — Kinh tế vĩ mô (2)",
+  "han": "提升",
+  "pinyin": "tíshēng",
+  "vi": "nâng cao; đề bạt",
+  "col": "提升水平",
+  "ex": "学习可以提升自己的水平。",
+  "exv": "Học tập giúp nâng cao trình độ của mình."
+ },
+ {
+  "set": 198,
+  "topic": "HSK6 — Kinh tế vĩ mô và lạm phát",
+  "han": "升值",
+  "pinyin": "shēngzhí",
+  "vi": "tăng giá (tiền tệ)",
+  "col": "人民币升值",
+  "ex": "人民币升值了，进口更便宜。",
+  "exv": "Đồng nhân dân tệ tăng giá, hàng nhập khẩu rẻ hơn."
+ },
+ {
+  "set": 198,
+  "topic": "HSK6 — Kinh tế vĩ mô và lạm phát",
+  "han": "增值",
+  "pinyin": "zēngzhí",
+  "vi": "tăng giá trị",
+  "col": "资产增值",
+  "ex": "他的房子增值了很多。",
+  "exv": "Căn nhà của anh ấy đã tăng giá trị rất nhiều."
+ },
+ {
+  "set": 200,
+  "topic": "HSK6 — Thương mại quốc tế và chuỗi cung ứng",
+  "han": "国产",
+  "pinyin": "guóchǎn",
+  "vi": "hàng nội địa; sản xuất trong nước",
+  "col": "国产手机",
+  "ex": "很多人喜欢用国产手机。",
+  "exv": "Nhiều người thích dùng điện thoại nội địa."
+ },
+ {
+  "set": 200,
+  "topic": "HSK6 — Thương mại quốc tế và chuỗi cung ứng",
+  "han": "大批",
+  "pinyin": "dàpī",
+  "vi": "số lượng lớn",
+  "col": "大批货物",
+  "ex": "港口来了一大批货物。",
+  "exv": "Cảng vừa đón một lô hàng lớn."
+ },
+ {
+  "set": 200,
+  "topic": "HSK6 — Thương mại quốc tế và chuỗi cung ứng",
+  "han": "厂商",
+  "pinyin": "chǎngshāng",
+  "vi": "nhà sản xuất; hãng",
+  "col": "厂商直销",
+  "ex": "这家厂商直销产品。",
+  "exv": "Hãng này bán sản phẩm trực tiếp."
+ },
+ {
+  "set": 200,
+  "topic": "HSK6 — Thương mại quốc tế và chuỗi cung ứng",
+  "han": "成品",
+  "pinyin": "chéngpǐn",
+  "vi": "thành phẩm",
+  "col": "成品仓库",
+  "ex": "成品都放在仓库里。",
+  "exv": "Thành phẩm đều để trong kho."
+ },
+ {
+  "set": 200,
+  "topic": "HSK6 — Thương mại quốc tế và chuỗi cung ứng",
+  "han": "船只",
+  "pinyin": "chuánzhī",
+  "vi": "tàu thuyền",
+  "col": "过往船只",
+  "ex": "河上有许多过往船只。",
+  "exv": "Trên sông có nhiều tàu thuyền qua lại."
+ },
+ {
+  "set": 145,
+  "topic": "HSK6 — Kinh tế số và thương mại điện tử",
+  "han": "多媒体",
+  "pinyin": "duōméitǐ",
+  "vi": "đa phương tiện",
+  "col": "多媒体教室",
+  "ex": "学校有多媒体教室。",
+  "exv": "Trường học có phòng học đa phương tiện."
+ },
+ {
+  "set": 145,
+  "topic": "HSK6 — Kinh tế số và thương mại điện tử",
+  "han": "网页",
+  "pinyin": "wǎngyè",
+  "vi": "trang web",
+  "col": "打开网页",
+  "ex": "请打开这个网页看看。",
+  "exv": "Xin hãy mở trang web này xem."
+ },
+ {
+  "set": 145,
+  "topic": "HSK6 — Kinh tế số và thương mại điện tử",
+  "han": "传输",
+  "pinyin": "chuánshū",
+  "vi": "truyền tải",
+  "col": "传输数据",
+  "ex": "这条线可以传输数据。",
+  "exv": "Đường dây này có thể truyền tải dữ liệu."
+ },
+ {
+  "set": 113,
+  "topic": "HSK6 — Kinh tế học và chính sách",
+  "han": "决策",
+  "pinyin": "juécè",
+  "vi": "quyết sách; quyết định chiến lược",
+  "col": "作出决策",
+  "ex": "领导很快作出了决策。",
+  "exv": "Lãnh đạo đã nhanh chóng đưa ra quyết sách."
+ },
+ {
+  "set": 211,
+  "topic": "HSK6 — Khởi nghiệp và đổi mới sáng tạo",
+  "han": "创办",
+  "pinyin": "chuàngbàn",
+  "vi": "sáng lập; thành lập",
+  "col": "创办公司",
+  "ex": "他创办了一家小公司。",
+  "exv": "Anh ấy đã sáng lập một công ty nhỏ."
+ },
+ {
+  "set": 211,
+  "topic": "HSK6 — Khởi nghiệp và đổi mới sáng tạo",
+  "han": "创建",
+  "pinyin": "chuàngjiàn",
+  "vi": "tạo dựng; thành lập",
+  "col": "创建品牌",
+  "ex": "他们要创建一个新品牌。",
+  "exv": "Họ muốn tạo dựng một thương hiệu mới."
+ },
+ {
+  "set": 211,
+  "topic": "HSK6 — Khởi nghiệp và đổi mới sáng tạo",
+  "han": "革新",
+  "pinyin": "géxīn",
+  "vi": "đổi mới; cải cách",
+  "col": "技术革新",
+  "ex": "技术革新让生产更快。",
+  "exv": "Đổi mới kỹ thuật giúp sản xuất nhanh hơn."
+ },
+ {
+  "set": 211,
+  "topic": "HSK6 — Khởi nghiệp và đổi mới sáng tạo",
+  "han": "开创",
+  "pinyin": "kāichuàng",
+  "vi": "mở ra; khai sáng",
+  "col": "开创新局面",
+  "ex": "大家一起开创新局面。",
+  "exv": "Mọi người cùng mở ra cục diện mới."
+ },
+ {
+  "set": 211,
+  "topic": "HSK6 — Khởi nghiệp và đổi mới sáng tạo",
+  "han": "运作",
+  "pinyin": "yùnzuò",
+  "vi": "vận hành; hoạt động",
+  "col": "公司运作",
+  "ex": "这家公司运作得很好。",
+  "exv": "Công ty này vận hành rất tốt."
+ },
+ {
+  "set": 208,
+  "topic": "HSK6 — Giao thông đô thị và quy hoạch",
+  "han": "城乡",
+  "pinyin": "chéngxiāng",
+  "vi": "thành thị và nông thôn",
+  "col": "城乡差别",
+  "ex": "城乡差别正在缩小。",
+  "exv": "Chênh lệch thành thị - nông thôn đang thu hẹp."
+ },
+ {
+  "set": 208,
+  "topic": "HSK6 — Giao thông đô thị và quy hoạch",
+  "han": "城区",
+  "pinyin": "chéngqū",
+  "vi": "khu vực nội thành",
+  "col": "老城区",
+  "ex": "老城区有很多旧房子。",
+  "exv": "Khu phố cổ có nhiều nhà cũ."
+ },
+ {
+  "set": 227,
+  "topic": "HSK6 — Năng lượng tái tạo và lưới điện",
+  "han": "清洗",
+  "pinyin": "qīngxǐ",
+  "vi": "rửa sạch; tẩy rửa",
+  "col": "清洗太阳能板",
+  "ex": "工人定期清洗太阳能板。",
+  "exv": "Công nhân định kỳ rửa sạch tấm pin mặt trời."
+ },
+ {
+  "set": 214,
+  "topic": "HSK6 — An ninh mạng và bảo mật dữ liệu",
+  "han": "网吧",
+  "pinyin": "wǎngbā",
+  "vi": "quán net; quán cà phê internet",
+  "col": "去网吧",
+  "ex": "他放学后去网吧打游戏。",
+  "exv": "Tan học anh ấy đến quán net chơi game."
+ },
+ {
+  "set": 206,
+  "topic": "HSK6 — Truyền thông số và mạng xã hội",
+  "han": "报刊",
+  "pinyin": "bàokān",
+  "vi": "báo chí",
+  "col": "看报刊",
+  "ex": "爷爷每天都看报刊。",
+  "exv": "Ông nội ngày nào cũng đọc báo."
+ },
+ {
+  "set": 206,
+  "topic": "HSK6 — Truyền thông số và mạng xã hội",
+  "han": "传媒",
+  "pinyin": "chuánméi",
+  "vi": "truyền thông",
+  "col": "新闻传媒",
+  "ex": "传媒要报道真实的事。",
+  "exv": "Truyền thông cần đưa tin việc thật."
+ },
+ {
+  "set": 206,
+  "topic": "HSK6 — Truyền thông số và mạng xã hội",
+  "han": "排行榜",
+  "pinyin": "páihángbǎng",
+  "vi": "bảng xếp hạng",
+  "col": "歌曲排行榜",
+  "ex": "这首歌上了排行榜第一。",
+  "exv": "Bài hát này đứng đầu bảng xếp hạng."
+ },
+ {
+  "set": 206,
+  "topic": "HSK6 — Truyền thông số và mạng xã hội",
+  "han": "传言",
+  "pinyin": "chuányán",
+  "vi": "tin đồn",
+  "col": "不要相信传言",
+  "ex": "不要轻易相信传言。",
+  "exv": "Đừng vội tin tin đồn."
+ },
+ {
+  "set": 206,
+  "topic": "HSK6 — Truyền thông số và mạng xã hội",
+  "han": "透露",
+  "pinyin": "tòulù",
+  "vi": "tiết lộ; hé lộ",
+  "col": "透露消息",
+  "ex": "他不小心透露了消息。",
+  "exv": "Anh ấy vô tình tiết lộ tin tức."
+ },
+ {
+  "set": 224,
+  "topic": "HSK6 — Logistics và vận tải hàng hóa",
+  "han": "船员",
+  "pinyin": "chuányuán",
+  "vi": "thuyền viên; thủy thủ",
+  "col": "船员休息",
+  "ex": "船员在船上休息。",
+  "exv": "Thuyền viên nghỉ ngơi trên tàu."
+ },
+ {
+  "set": 224,
+  "topic": "HSK6 — Logistics và vận tải hàng hóa",
+  "han": "船长",
+  "pinyin": "chuánzhǎng",
+  "vi": "thuyền trưởng",
+  "col": "老船长",
+  "ex": "老船长很有经验。",
+  "exv": "Thuyền trưởng già rất giàu kinh nghiệm."
+ },
+ {
+  "set": 226,
+  "topic": "HSK6 — Bất động sản và thị trường nhà ở",
+  "han": "住宅",
+  "pinyin": "zhùzhái",
+  "vi": "nhà ở; chỗ ở",
+  "col": "新建住宅",
+  "ex": "这里新建了很多住宅。",
+  "exv": "Ở đây mới xây nhiều nhà ở."
+ },
+ {
+  "set": 205,
+  "topic": "HSK6 — Pháp luật dân sự và hợp đồng",
+  "han": "没收",
+  "pinyin": "mòshōu",
+  "vi": "tịch thu",
+  "col": "没收财产",
+  "ex": "警察没收了他的财产。",
+  "exv": "Cảnh sát đã tịch thu tài sản của anh ấy."
+ },
+ {
+  "set": 116,
+  "topic": "HSK6 — Ngoại giao và xung đột",
+  "han": "冲击",
+  "pinyin": "chōngjī",
+  "vi": "tấn công; tác động mạnh",
+  "col": "受到冲击",
+  "ex": "这个行业受到了很大冲击。",
+  "exv": "Ngành này chịu tác động rất lớn."
+ },
+ {
+  "set": 116,
+  "topic": "HSK6 — Ngoại giao và xung đột",
+  "han": "对抗",
+  "pinyin": "duìkàng",
+  "vi": "đối kháng; chống lại",
+  "col": "对抗敌人",
+  "ex": "战士们勇敢地对抗敌人。",
+  "exv": "Các chiến sĩ dũng cảm đối kháng kẻ địch."
+ },
+ {
+  "set": 116,
+  "topic": "HSK6 — Ngoại giao và xung đột",
+  "han": "斗争",
+  "pinyin": "dòuzhēng",
+  "vi": "đấu tranh",
+  "col": "斗争到底",
+  "ex": "大家要斗争到底。",
+  "exv": "Mọi người phải đấu tranh đến cùng."
+ },
+ {
+  "set": 116,
+  "topic": "HSK6 — Ngoại giao và xung đột",
+  "han": "军事",
+  "pinyin": "jūnshì",
+  "vi": "quân sự",
+  "col": "军事行动",
+  "ex": "这次军事行动很成功。",
+  "exv": "Hành động quân sự lần này rất thành công."
+ },
+ {
+  "set": 62,
+  "topic": "HSK6 — Chính trị và quốc tế",
+  "han": "对外",
+  "pinyin": "duìwài",
+  "vi": "đối ngoại",
+  "col": "对外贸易",
+  "ex": "中国的对外贸易很大。",
+  "exv": "Ngoại thương của Trung Quốc rất lớn."
+ },
+ {
+  "set": 99,
+  "topic": "HSK6 — Chính trị và quốc tế (2)",
+  "han": "抵抗",
+  "pinyin": "dǐkàng",
+  "vi": "kháng cự; chống lại",
+  "col": "抵抗敌人",
+  "ex": "军民一起抵抗敌人。",
+  "exv": "Quân dân cùng kháng cự kẻ địch."
+ },
+ {
+  "set": 99,
+  "topic": "HSK6 — Chính trị và quốc tế (2)",
+  "han": "将军",
+  "pinyin": "jiāngjūn",
+  "vi": "tướng quân",
+  "col": "老将军",
+  "ex": "老将军很有威望。",
+  "exv": "Vị tướng già rất có uy tín."
+ },
+ {
+  "set": 99,
+  "topic": "HSK6 — Chính trị và quốc tế (2)",
+  "han": "军舰",
+  "pinyin": "jūnjiàn",
+  "vi": "tàu chiến",
+  "col": "一艘军舰",
+  "ex": "一艘军舰停在港口。",
+  "exv": "Một tàu chiến đang đậu ở cảng."
+ },
+ {
+  "set": 99,
+  "topic": "HSK6 — Chính trị và quốc tế (2)",
+  "han": "海外",
+  "pinyin": "hǎiwài",
+  "vi": "hải ngoại; nước ngoài",
+  "col": "海外华人",
+  "ex": "很多海外华人在做生意。",
+  "exv": "Nhiều người Hoa ở hải ngoại đang buôn bán."
+ },
+ {
+  "set": 131,
+  "topic": "HSK6 — Ngoại giao và quốc tế",
+  "han": "会见",
+  "pinyin": "huìjiàn",
+  "vi": "gặp gỡ (chính thức)",
+  "col": "会见外宾",
+  "ex": "主席会见了外宾。",
+  "exv": "Chủ tịch đã gặp gỡ khách nước ngoài."
+ },
+ {
+  "set": 131,
+  "topic": "HSK6 — Ngoại giao và quốc tế",
+  "han": "出访",
+  "pinyin": "chūfǎng",
+  "vi": "thăm chính thức (nước ngoài)",
+  "col": "出访欧洲",
+  "ex": "他出访了欧洲三国。",
+  "exv": "Ông đã thăm chính thức ba nước châu Âu."
+ },
+ {
+  "set": 131,
+  "topic": "HSK6 — Ngoại giao và quốc tế",
+  "han": "迎来",
+  "pinyin": "yínglái",
+  "vi": "đón chào; đón",
+  "col": "迎来新年",
+  "ex": "大家迎来新的一年。",
+  "exv": "Mọi người đón chào năm mới."
+ },
+ {
+  "set": 131,
+  "topic": "HSK6 — Ngoại giao và quốc tế",
+  "han": "送行",
+  "pinyin": "sòngxíng",
+  "vi": "tiễn đưa",
+  "col": "为他送行",
+  "ex": "朋友们为他送行。",
+  "exv": "Các bạn tiễn đưa anh ấy."
+ },
+ {
+  "set": 131,
+  "topic": "HSK6 — Ngoại giao và quốc tế",
+  "han": "抱歉",
+  "pinyin": "bàoqiàn",
+  "vi": "xin lỗi",
+  "col": "说声抱歉",
+  "ex": "我迟到了，真抱歉。",
+  "exv": "Tôi đến muộn, thật xin lỗi."
+ },
+ {
+  "set": 59,
+  "topic": "HSK6 — Học thuật và nghiên cứu",
+  "han": "调研",
+  "pinyin": "diàoyán",
+  "vi": "điều tra nghiên cứu",
+  "col": "调研报告",
+  "ex": "他写了一份调研报告。",
+  "exv": "Anh ấy viết một bản báo cáo điều tra nghiên cứu."
+ },
+ {
+  "set": 61,
+  "topic": "HSK6 — Triết học và tư tưởng",
+  "han": "大师",
+  "pinyin": "dàshī",
+  "vi": "bậc thầy; đại sư",
+  "col": "绘画大师",
+  "ex": "他是一位绘画大师。",
+  "exv": "Ông là một bậc thầy hội họa."
+ },
+ {
+  "set": 87,
+  "topic": "HSK6 — Lịch sử và văn minh",
+  "han": "鉴定",
+  "pinyin": "jiàndìng",
+  "vi": "giám định; thẩm định",
+  "col": "鉴定真假",
+  "ex": "专家鉴定了这件古董的真假。",
+  "exv": "Chuyên gia giám định thật giả của món đồ cổ này."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "城镇",
+  "pinyin": "chéngzhèn",
+  "vi": "thành thị; thị trấn",
+  "col": "大小城镇",
+  "ex": "大小城镇都在发展。",
+  "exv": "Các thành thị lớn nhỏ đều đang phát triển."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "渡",
+  "pinyin": "dù",
+  "vi": "qua sông; đưa đò",
+  "col": "渡河",
+  "ex": "他划船渡河。",
+  "exv": "Anh ấy chèo thuyền qua sông."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "搭",
+  "pinyin": "dā",
+  "vi": "đi nhờ; bắt (xe); dựng",
+  "col": "搭车",
+  "ex": "我搭车去学校。",
+  "exv": "Tôi đi nhờ xe đến trường."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "打断",
+  "pinyin": "dǎduàn",
+  "vi": "ngắt lời; cắt ngang",
+  "col": "打断别人",
+  "ex": "请不要打断别人说话。",
+  "exv": "Xin đừng ngắt lời người khác đang nói."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "打发",
+  "pinyin": "dǎfa",
+  "vi": "đuổi đi; giết thời gian",
+  "col": "打发时间",
+  "ex": "他看书打发时间。",
+  "exv": "Anh ấy đọc sách để giết thời gian."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "打动",
+  "pinyin": "dǎdòng",
+  "vi": "làm cảm động",
+  "col": "打动人心",
+  "ex": "他的话打动了大家。",
+  "exv": "Lời nói của anh ấy làm mọi người cảm động."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "诞生",
+  "pinyin": "dànshēng",
+  "vi": "ra đời; sinh ra",
+  "col": "新中国诞生",
+  "ex": "新中国诞生于1949年。",
+  "exv": "Nước Trung Quốc mới ra đời năm 1949."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "担忧",
+  "pinyin": "dānyōu",
+  "vi": "lo lắng",
+  "col": "令人担忧",
+  "ex": "他的身体令人担忧。",
+  "exv": "Sức khỏe của anh ấy khiến người ta lo lắng."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "搭配",
+  "pinyin": "dāpèi",
+  "vi": "phối hợp; phối đồ",
+  "col": "搭配衣服",
+  "ex": "她很会搭配衣服。",
+  "exv": "Cô ấy rất biết phối đồ."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "打造",
+  "pinyin": "dǎzào",
+  "vi": "tạo nên; rèn đúc",
+  "col": "打造品牌",
+  "ex": "他们要打造一个新品牌。",
+  "exv": "Họ muốn tạo nên một thương hiệu mới."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "抵达",
+  "pinyin": "dǐdá",
+  "vi": "đến nơi",
+  "col": "抵达北京",
+  "ex": "我们明天抵达北京。",
+  "exv": "Ngày mai chúng tôi đến Bắc Kinh."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "夺取",
+  "pinyin": "duóqǔ",
+  "vi": "giành lấy; đoạt lấy",
+  "col": "夺取胜利",
+  "ex": "他们夺取了最后的胜利。",
+  "exv": "Họ đã giành thắng lợi cuối cùng."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "发起",
+  "pinyin": "fāqǐ",
+  "vi": "phát động; khởi xướng",
+  "col": "发起活动",
+  "ex": "学校发起了一次活动。",
+  "exv": "Trường học phát động một hoạt động."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "奉献",
+  "pinyin": "fèngxiàn",
+  "vi": "cống hiến; hiến dâng",
+  "col": "奉献爱心",
+  "ex": "他一生都在奉献爱心。",
+  "exv": "Cả đời ông đều cống hiến tình yêu thương."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "构建",
+  "pinyin": "gòujiàn",
+  "vi": "xây dựng; kiến tạo",
+  "col": "构建和谐社会",
+  "ex": "大家一起构建和谐社会。",
+  "exv": "Mọi người cùng xây dựng xã hội hài hòa."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "衡量",
+  "pinyin": "héngliáng",
+  "vi": "cân nhắc; đo lường",
+  "col": "衡量利弊",
+  "ex": "做决定前要衡量利弊。",
+  "exv": "Trước khi quyết định cần cân nhắc lợi hại."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "幻想",
+  "pinyin": "huànxiǎng",
+  "vi": "ảo tưởng; mơ tưởng",
+  "col": "美好的幻想",
+  "ex": "他有一个美好的幻想。",
+  "exv": "Anh ấy có một ảo tưởng đẹp."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "混合",
+  "pinyin": "hùnhé",
+  "vi": "trộn lẫn; hỗn hợp",
+  "col": "混合使用",
+  "ex": "这两种药不能混合使用。",
+  "exv": "Hai loại thuốc này không được trộn lẫn để dùng."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "揭",
+  "pinyin": "jiē",
+  "vi": "vén; mở ra",
+  "col": "揭开盖子",
+  "ex": "他揭开盖子一看。",
+  "exv": "Anh ấy mở nắp ra xem."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "接收",
+  "pinyin": "jiēshōu",
+  "vi": "tiếp nhận",
+  "col": "接收信息",
+  "ex": "手机接收到了信息。",
+  "exv": "Điện thoại đã nhận được tin nhắn."
+ },
+ {
+  "set": 281,
+  "topic": "HSK6 — Động từ thường dùng 1",
+  "han": "解说",
+  "pinyin": "jiěshuō",
+  "vi": "thuyết minh; giải thích",
+  "col": "解说员",
+  "ex": "解说员讲得很清楚。",
+  "exv": "Người thuyết minh nói rất rõ ràng."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "采纳",
+  "pinyin": "cǎinà",
+  "vi": "tiếp thu; chấp nhận (ý kiến)",
+  "col": "采纳建议",
+  "ex": "领导采纳了他的建议。",
+  "exv": "Lãnh đạo đã tiếp thu đề nghị của anh ấy."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "操纵",
+  "pinyin": "cāozòng",
+  "vi": "thao túng; điều khiển",
+  "col": "操纵市场",
+  "ex": "有人想操纵市场价格。",
+  "exv": "Có người muốn thao túng giá thị trường."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "策划",
+  "pinyin": "cèhuà",
+  "vi": "lên kế hoạch;策划",
+  "col": "策划活动",
+  "ex": "她在策划一个活动。",
+  "exv": "Cô ấy đang lên kế hoạch một hoạt động."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "拆迁",
+  "pinyin": "chāiqiān",
+  "vi": "giải tỏa; phá dỡ",
+  "col": "拆迁旧房",
+  "ex": "这里的旧房要拆迁了。",
+  "exv": "Nhà cũ ở đây sắp bị phá dỡ."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "查看",
+  "pinyin": "chákàn",
+  "vi": "kiểm tra; xem xét",
+  "col": "查看文件",
+  "ex": "请查看一下文件。",
+  "exv": "Xin hãy kiểm tra lại tài liệu."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "撤离",
+  "pinyin": "chèlí",
+  "vi": "rút lui; sơ tán",
+  "col": "撤离现场",
+  "ex": "大家很快撤离了现场。",
+  "exv": "Mọi người nhanh chóng rút khỏi hiện trường."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "撤销",
+  "pinyin": "chèxiāo",
+  "vi": "hủy bỏ; thu hồi",
+  "col": "撤销决定",
+  "ex": "公司撤销了这个决定。",
+  "exv": "Công ty đã hủy bỏ quyết định này."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "崇拜",
+  "pinyin": "chóngbài",
+  "vi": "sùng bái; ngưỡng mộ",
+  "col": "崇拜英雄",
+  "ex": "孩子们崇拜英雄。",
+  "exv": "Trẻ em sùng bái anh hùng."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "出场",
+  "pinyin": "chūchǎng",
+  "vi": "ra sân; xuất hiện",
+  "col": "运动员出场",
+  "ex": "运动员出场了，全场欢呼。",
+  "exv": "Vận động viên ra sân, cả sân reo hò."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "出动",
+  "pinyin": "chūdòng",
+  "vi": "xuất động; điều động",
+  "col": "出动警力",
+  "ex": "警察出动了很多人。",
+  "exv": "Cảnh sát đã điều động rất nhiều người."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "出面",
+  "pinyin": "chūmiàn",
+  "vi": "ra mặt; đứng ra",
+  "col": "出面解决",
+  "ex": "他出面解决了这个问题。",
+  "exv": "Anh ấy đã đứng ra giải quyết vấn đề này."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "出名",
+  "pinyin": "chūmíng",
+  "vi": "nổi tiếng",
+  "col": "一举出名",
+  "ex": "他因为一首歌出名了。",
+  "exv": "Anh ấy nổi tiếng nhờ một bài hát."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "出事",
+  "pinyin": "chūshì",
+  "vi": "xảy ra chuyện; gặp nạn",
+  "col": "车出事了",
+  "ex": "听说那辆车出事了。",
+  "exv": "Nghe nói chiếc xe đó đã gặp nạn."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "出台",
+  "pinyin": "chūtái",
+  "vi": "ban hành; đưa ra",
+  "col": "出台政策",
+  "ex": "政府出台了新政策。",
+  "exv": "Chính phủ đã ban hành chính sách mới."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "错过",
+  "pinyin": "cuòguò",
+  "vi": "bỏ lỡ",
+  "col": "错过机会",
+  "ex": "别错过这个好机会。",
+  "exv": "Đừng bỏ lỡ cơ hội tốt này."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "吊",
+  "pinyin": "diào",
+  "vi": "treo; móc",
+  "col": "吊灯",
+  "ex": "屋顶上吊着一盏灯。",
+  "exv": "Trên trần treo một chiếc đèn."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "拨打",
+  "pinyin": "bōdǎ",
+  "vi": "gọi điện",
+  "col": "拨打电话",
+  "ex": "请拨打这个电话。",
+  "exv": "Xin hãy gọi số điện thoại này."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "捕",
+  "pinyin": "bǔ",
+  "vi": "bắt; tóm",
+  "col": "捕鱼",
+  "ex": "渔民在河里捕鱼。",
+  "exv": "Ngư dân bắt cá trên sông."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "踩",
+  "pinyin": "cǎi",
+  "vi": "giẫm; đạp",
+  "col": "踩到水",
+  "ex": "他不小心踩到水了。",
+  "exv": "Anh ấy vô tình giẫm phải nước."
+ },
+ {
+  "set": 282,
+  "topic": "HSK6 — Động từ thường dùng 2",
+  "han": "藏",
+  "pinyin": "cáng",
+  "vi": "giấu; cất",
+  "col": "藏起来",
+  "ex": "孩子把玩具藏起来了。",
+  "exv": "Đứa trẻ giấu đồ chơi đi rồi."
+ },
+ {
+  "set": 89,
+  "topic": "HSK6 — Văn học và nghệ thuật",
+  "han": "歌唱",
+  "pinyin": "gēchàng",
+  "vi": "ca hát",
+  "col": "歌唱祖国",
+  "ex": "大家一起歌唱祖国。",
+  "exv": "Mọi người cùng hát ca ngợi Tổ quốc."
+ },
+ {
+  "set": 89,
+  "topic": "HSK6 — Văn học và nghệ thuật",
+  "han": "歌词",
+  "pinyin": "gēcí",
+  "vi": "lời bài hát",
+  "col": "记住歌词",
+  "ex": "他记住了这首歌的歌词。",
+  "exv": "Anh ấy nhớ lời bài hát này."
+ },
+ {
+  "set": 89,
+  "topic": "HSK6 — Văn học và nghệ thuật",
+  "han": "歌星",
+  "pinyin": "gēxīng",
+  "vi": "ca sĩ nổi tiếng",
+  "col": "有名歌星",
+  "ex": "她是一位有名的歌星。",
+  "exv": "Cô ấy là một ca sĩ nổi tiếng."
+ },
+ {
+  "set": 89,
+  "topic": "HSK6 — Văn học và nghệ thuật",
+  "han": "动画",
+  "pinyin": "dònghuà",
+  "vi": "hoạt hình",
+  "col": "看动画",
+  "ex": "孩子们喜欢看动画。",
+  "exv": "Trẻ em thích xem hoạt hình."
+ },
+ {
+  "set": 89,
+  "topic": "HSK6 — Văn học và nghệ thuật",
+  "han": "短片",
+  "pinyin": "duǎnpiàn",
+  "vi": "phim ngắn",
+  "col": "拍短片",
+  "ex": "他拍了一个短片。",
+  "exv": "Anh ấy quay một phim ngắn."
+ },
+ {
+  "set": 89,
+  "topic": "HSK6 — Văn học và nghệ thuật",
+  "han": "剧",
+  "pinyin": "jù",
+  "vi": "kịch; vở kịch",
+  "col": "看剧",
+  "ex": "今晚我们去看剧。",
+  "exv": "Tối nay chúng ta đi xem kịch."
+ },
+ {
+  "set": 98,
+  "topic": "HSK6 — Văn học và nghệ thuật (2)",
+  "han": "古典",
+  "pinyin": "gǔdiǎn",
+  "vi": "cổ điển",
+  "col": "古典音乐",
+  "ex": "他喜欢听古典音乐。",
+  "exv": "Anh ấy thích nghe nhạc cổ điển."
+ },
+ {
+  "set": 98,
+  "topic": "HSK6 — Văn học và nghệ thuật (2)",
+  "han": "节奏",
+  "pinyin": "jiézòu",
+  "vi": "nhịp điệu",
+  "col": "音乐节奏",
+  "ex": "这首歌的节奏很快。",
+  "exv": "Nhịp điệu bài hát này rất nhanh."
+ },
+ {
+  "set": 98,
+  "topic": "HSK6 — Văn học và nghệ thuật (2)",
+  "han": "精美",
+  "pinyin": "jīngměi",
+  "vi": "tinh xảo; đẹp đẽ",
+  "col": "精美的礼物",
+  "ex": "这是一件精美的礼物。",
+  "exv": "Đây là một món quà tinh xảo."
+ },
+ {
+  "set": 98,
+  "topic": "HSK6 — Văn học và nghệ thuật (2)",
+  "han": "花瓶",
+  "pinyin": "huāpíng",
+  "vi": "lọ hoa",
+  "col": "一个花瓶",
+  "ex": "桌上放着一个花瓶。",
+  "exv": "Trên bàn đặt một lọ hoa."
+ },
+ {
+  "set": 98,
+  "topic": "HSK6 — Văn học và nghệ thuật (2)",
+  "han": "梅花",
+  "pinyin": "méihuā",
+  "vi": "hoa mai",
+  "col": "梅花开了",
+  "ex": "冬天梅花开了。",
+  "exv": "Mùa đông hoa mai nở."
+ },
+ {
+  "set": 98,
+  "topic": "HSK6 — Văn học và nghệ thuật (2)",
+  "han": "脚印",
+  "pinyin": "jiǎoyìn",
+  "vi": "dấu chân",
+  "col": "留下脚印",
+  "ex": "雪地上留下了脚印。",
+  "exv": "Trên tuyết còn lại dấu chân."
+ },
+ {
+  "set": 98,
+  "topic": "HSK6 — Văn học và nghệ thuật (2)",
+  "han": "墨水",
+  "pinyin": "mòshuǐ",
+  "vi": "mực",
+  "col": "一瓶墨水",
+  "ex": "他买了一瓶墨水。",
+  "exv": "Anh ấy mua một lọ mực."
+ },
+ {
+  "set": 132,
+  "topic": "HSK6 — Văn học và nghệ thuật (3)",
+  "han": "暴露",
+  "pinyin": "bàolù",
+  "vi": "phơi bày; lộ ra",
+  "col": "暴露问题",
+  "ex": "这件事暴露了很多问题。",
+  "exv": "Việc này phơi bày nhiều vấn đề."
+ },
+ {
+  "set": 132,
+  "topic": "HSK6 — Văn học và nghệ thuật (3)",
+  "han": "炒作",
+  "pinyin": "chǎozuò",
+  "vi": "thổi phồng; tạo sóng",
+  "col": "炒作新闻",
+  "ex": "有人炒作这条新闻。",
+  "exv": "Có người thổi phồng tin này."
+ },
+ {
+  "set": 132,
+  "topic": "HSK6 — Văn học và nghệ thuật (3)",
+  "han": "传出",
+  "pinyin": "chuánchū",
+  "vi": "truyền ra; lan ra",
+  "col": "传出消息",
+  "ex": "传出消息说他要走了。",
+  "exv": "Tin truyền ra nói anh ấy sắp đi."
+ },
+ {
+  "set": 132,
+  "topic": "HSK6 — Văn học và nghệ thuật (3)",
+  "han": "当作",
+  "pinyin": "dàngzuò",
+  "vi": "coi như; xem như",
+  "col": "当作朋友",
+  "ex": "我把他当作朋友。",
+  "exv": "Tôi coi anh ấy như bạn."
+ },
+ {
+  "set": 132,
+  "topic": "HSK6 — Văn học và nghệ thuật (3)",
+  "han": "看作",
+  "pinyin": "kànzuò",
+  "vi": "xem như; coi là",
+  "col": "看作大事",
+  "ex": "大家把这件事看作大事。",
+  "exv": "Mọi người xem việc này là chuyện lớn."
+ },
+ {
+  "set": 132,
+  "topic": "HSK6 — Văn học và nghệ thuật (3)",
+  "han": "参展",
+  "pinyin": "cānzhǎn",
+  "vi": "tham gia triển lãm",
+  "col": "参展作品",
+  "ex": "他的作品参展了。",
+  "exv": "Tác phẩm của anh ấy được tham gia triển lãm."
+ },
+ {
+  "set": 132,
+  "topic": "HSK6 — Văn học và nghệ thuật (3)",
+  "han": "车展",
+  "pinyin": "chēzhǎn",
+  "vi": "triển lãm ô tô",
+  "col": "看车展",
+  "ex": "周末我们去看车展。",
+  "exv": "Cuối tuần chúng ta đi xem triển lãm ô tô."
+ },
+ {
+  "set": 132,
+  "topic": "HSK6 — Văn học và nghệ thuật (3)",
+  "han": "讲课",
+  "pinyin": "jiǎngkè",
+  "vi": "giảng bài",
+  "col": "老师讲课",
+  "ex": "老师讲课讲得很清楚。",
+  "exv": "Thầy giảng bài rất rõ ràng."
+ },
+ {
+  "set": 132,
+  "topic": "HSK6 — Văn học và nghệ thuật (3)",
+  "han": "节假日",
+  "pinyin": "jiéjiàrì",
+  "vi": "ngày lễ",
+  "col": "节假日放假",
+  "ex": "节假日大家都放假。",
+  "exv": "Ngày lễ mọi người đều nghỉ."
+ },
+ {
+  "set": 132,
+  "topic": "HSK6 — Văn học và nghệ thuật (3)",
+  "han": "录音机",
+  "pinyin": "lùyīnjī",
+  "vi": "máy ghi âm",
+  "col": "一台录音机",
+  "ex": "他有一台录音机。",
+  "exv": "Anh ấy có một máy ghi âm."
+ },
+ {
+  "set": 132,
+  "topic": "HSK6 — Văn học và nghệ thuật (3)",
+  "han": "铅笔",
+  "pinyin": "qiānbǐ",
+  "vi": "bút chì",
+  "col": "一支铅笔",
+  "ex": "孩子用铅笔写字。",
+  "exv": "Trẻ em dùng bút chì viết chữ."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "国歌",
+  "pinyin": "guógē",
+  "vi": "quốc ca",
+  "col": "唱国歌",
+  "ex": "大家一起唱国歌。",
+  "exv": "Mọi người cùng hát quốc ca."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "光辉",
+  "pinyin": "guānghuī",
+  "vi": "vinh quang; rực rỡ",
+  "col": "光辉历史",
+  "ex": "这是一段光辉历史。",
+  "exv": "Đây là một đoạn lịch sử vinh quang."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "端午节",
+  "pinyin": "Duānwǔjié",
+  "vi": "Tết Đoan Ngọ",
+  "col": "过端午节",
+  "ex": "我们过端午节吃粽子。",
+  "exv": "Tết Đoan Ngọ chúng ta ăn bánh chưng."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "清明节",
+  "pinyin": "Qīngmíngjié",
+  "vi": "Tết Thanh minh",
+  "col": "过清明节",
+  "ex": "清明节人们去扫墓。",
+  "exv": "Tết Thanh minh mọi người đi tảo mộ."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "圣诞节",
+  "pinyin": "Shèngdànjié",
+  "vi": "Giáng sinh",
+  "col": "过圣诞节",
+  "ex": "圣诞节孩子们收到礼物。",
+  "exv": "Giáng sinh trẻ em nhận được quà."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "上帝",
+  "pinyin": "Shàngdì",
+  "vi": "Thượng đế",
+  "col": "感谢上帝",
+  "ex": "感谢上帝，我们平安。",
+  "exv": "Cảm ơn Thượng đế, chúng ta bình an."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "道教",
+  "pinyin": "Dàojiào",
+  "vi": "Đạo giáo",
+  "col": "道教文化",
+  "ex": "道教文化历史很久。",
+  "exv": "Văn hóa Đạo giáo có lịch sử lâu đời."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "佛教",
+  "pinyin": "Fójiào",
+  "vi": "Phật giáo",
+  "col": "佛教寺庙",
+  "ex": "这里有一座佛教寺庙。",
+  "exv": "Ở đây có một ngôi chùa Phật giáo."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "基督教",
+  "pinyin": "Jīdūjiào",
+  "vi": "Cơ đốc giáo",
+  "col": "基督教教堂",
+  "ex": "城里有一座基督教教堂。",
+  "exv": "Trong thành có một nhà thờ Cơ đốc giáo."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "法语",
+  "pinyin": "Fǎyǔ",
+  "vi": "tiếng Pháp",
+  "col": "学法语",
+  "ex": "她在学法语。",
+  "exv": "Cô ấy đang học tiếng Pháp."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "日语",
+  "pinyin": "Rìyǔ",
+  "vi": "tiếng Nhật",
+  "col": "学日语",
+  "ex": "我哥哥在学日语。",
+  "exv": "Anh trai tôi đang học tiếng Nhật."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "西班牙语",
+  "pinyin": "Xībānyáyǔ",
+  "vi": "tiếng Tây Ban Nha",
+  "col": "学西班牙语",
+  "ex": "很多人学西班牙语。",
+  "exv": "Nhiều người học tiếng Tây Ban Nha."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "酒水",
+  "pinyin": "jiǔshuǐ",
+  "vi": "đồ uống có cồn; rượu",
+  "col": "买酒水",
+  "ex": "饭店里可以买酒水。",
+  "exv": "Trong nhà hàng có thể mua đồ uống."
+ },
+ {
+  "set": 159,
+  "topic": "HSK6 — Văn hóa và nghệ thuật",
+  "han": "节",
+  "pinyin": "jié",
+  "vi": "lễ; tiết",
+  "col": "过节",
+  "ex": "过节的时候很热闹。",
+  "exv": "Dịp lễ rất náo nhiệt."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "家电",
+  "pinyin": "jiādiàn",
+  "vi": "đồ điện gia dụng",
+  "col": "买家电",
+  "ex": "新家要买很多家电。",
+  "exv": "Nhà mới cần mua nhiều đồ điện gia dụng."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "电器",
+  "pinyin": "diànqì",
+  "vi": "đồ điện",
+  "col": "修电器",
+  "ex": "他会修电器。",
+  "exv": "Anh ấy biết sửa đồ điện."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "电车",
+  "pinyin": "diànchē",
+  "vi": "xe điện; tàu điện",
+  "col": "坐电车",
+  "ex": "我们坐电车去市中心。",
+  "exv": "Chúng ta đi tàu điện vào trung tâm thành phố."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "电动",
+  "pinyin": "diàndòng",
+  "vi": "chạy bằng điện",
+  "col": "电动汽车",
+  "ex": "电动汽车越来越多了。",
+  "exv": "Xe điện ngày càng nhiều."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "录像",
+  "pinyin": "lùxiàng",
+  "vi": "quay video; băng hình",
+  "col": "录像机",
+  "ex": "他用录像机拍下了婚礼。",
+  "exv": "Anh ấy dùng máy quay ghi lại đám cưới."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "海报",
+  "pinyin": "hǎibào",
+  "vi": "áp phích",
+  "col": "贴海报",
+  "ex": "墙上贴着一张海报。",
+  "exv": "Trên tường dán một áp phích."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "民工",
+  "pinyin": "míngōng",
+  "vi": "công nhân nông thôn (lao động nhập cư)",
+  "col": "农民工",
+  "ex": "很多民工在城里工作。",
+  "exv": "Nhiều công nhân nông thôn làm việc trong thành phố."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "民意",
+  "pinyin": "mínyì",
+  "vi": "ý dân; dư luận",
+  "col": "了解民意",
+  "ex": "政府要了解民意。",
+  "exv": "Chính phủ cần nắm ý dân."
+ },
+ {
+  "set": 100,
+  "topic": "HSK6 — Khoa học và khám phá",
+  "han": "测定",
+  "pinyin": "cèdìng",
+  "vi": "đo đạc; xác định",
+  "col": "测定温度",
+  "ex": "我们测定了水的温度。",
+  "exv": "Chúng tôi đã đo nhiệt độ của nước."
+ },
+ {
+  "set": 100,
+  "topic": "HSK6 — Khoa học và khám phá",
+  "han": "成分",
+  "pinyin": "chéngfèn",
+  "vi": "thành phần",
+  "col": "主要成分",
+  "ex": "这种药的主要成分是草药。",
+  "exv": "Thành phần chính của thuốc này là thảo dược."
+ },
+ {
+  "set": 100,
+  "topic": "HSK6 — Khoa học và khám phá",
+  "han": "波浪",
+  "pinyin": "bōlàng",
+  "vi": "sóng",
+  "col": "海上的波浪",
+  "ex": "海上的波浪很大。",
+  "exv": "Sóng trên biển rất lớn."
+ },
+ {
+  "set": 100,
+  "topic": "HSK6 — Khoa học và khám phá",
+  "han": "百分点",
+  "pinyin": "bǎifēndiǎn",
+  "vi": "điểm phần trăm",
+  "col": "上升两个百分点",
+  "ex": "利率上升了两个百分点。",
+  "exv": "Lãi suất tăng hai điểm phần trăm."
+ },
+ {
+  "set": 100,
+  "topic": "HSK6 — Khoa học và khám phá",
+  "han": "次数",
+  "pinyin": "cìshù",
+  "vi": "số lần",
+  "col": "次数很多",
+  "ex": "他来的次数很多。",
+  "exv": "Anh ấy đến rất nhiều lần."
+ },
+ {
+  "set": 133,
+  "topic": "HSK6 — Khoa học và công nghệ",
+  "han": "高科技",
+  "pinyin": "gāokējì",
+  "vi": "công nghệ cao",
+  "col": "高科技产品",
+  "ex": "这是高科技产品。",
+  "exv": "Đây là sản phẩm công nghệ cao."
+ },
+ {
+  "set": 133,
+  "topic": "HSK6 — Khoa học và công nghệ",
+  "han": "机动车",
+  "pinyin": "jīdòngchē",
+  "vi": "xe cơ giới",
+  "col": "机动车道",
+  "ex": "机动车道上车很多。",
+  "exv": "Trên làn xe cơ giới có nhiều xe."
+ },
+ {
+  "set": 133,
+  "topic": "HSK6 — Khoa học và công nghệ",
+  "han": "故障",
+  "pinyin": "gùzhàng",
+  "vi": "hỏng hóc; sự cố",
+  "col": "机器故障",
+  "ex": "机器出了故障。",
+  "exv": "Máy móc bị hỏng."
+ },
+ {
+  "set": 133,
+  "topic": "HSK6 — Khoa học và công nghệ",
+  "han": "微波炉",
+  "pinyin": "wēibōlú",
+  "vi": "lò vi sóng",
+  "col": "用微波炉",
+  "ex": "用微波炉热饭很快。",
+  "exv": "Dùng lò vi sóng hâm cơm rất nhanh."
+ },
+ {
+  "set": 133,
+  "topic": "HSK6 — Khoa học và công nghệ",
+  "han": "热水器",
+  "pinyin": "rèshuǐqì",
+  "vi": "bình nước nóng",
+  "col": "装热水器",
+  "ex": "家里装了热水器。",
+  "exv": "Trong nhà đã lắp bình nước nóng."
+ },
+ {
+  "set": 133,
+  "topic": "HSK6 — Khoa học và công nghệ",
+  "han": "热线",
+  "pinyin": "rèxiàn",
+  "vi": "đường dây nóng",
+  "col": "服务热线",
+  "ex": "你可以打服务热线。",
+  "exv": "Bạn có thể gọi đường dây nóng dịch vụ."
+ },
+ {
+  "set": 133,
+  "topic": "HSK6 — Khoa học và công nghệ",
+  "han": "强化",
+  "pinyin": "qiánghuà",
+  "vi": "tăng cường; củng cố",
+  "col": "强化学习",
+  "ex": "我们要强化学习。",
+  "exv": "Chúng ta cần tăng cường học tập."
+ },
+ {
+  "set": 133,
+  "topic": "HSK6 — Khoa học và công nghệ",
+  "han": "区分",
+  "pinyin": "qūfēn",
+  "vi": "phân biệt",
+  "col": "区分真假",
+  "ex": "要学会区分真假。",
+  "exv": "Cần học cách phân biệt thật giả."
+ },
+ {
+  "set": 149,
+  "topic": "HSK6 — Vũ trụ và công nghệ cao",
+  "han": "飞船",
+  "pinyin": "fēichuán",
+  "vi": "tàu vũ trụ",
+  "col": "载人飞船",
+  "ex": "载人飞船飞上了太空。",
+  "exv": "Tàu vũ trụ có người lái bay lên không gian."
+ },
+ {
+  "set": 149,
+  "topic": "HSK6 — Vũ trụ và công nghệ cao",
+  "han": "飞行员",
+  "pinyin": "fēixíngyuán",
+  "vi": "phi công",
+  "col": "优秀飞行员",
+  "ex": "他是一名优秀飞行员。",
+  "exv": "Anh ấy là một phi công giỏi."
+ },
+ {
+  "set": 149,
+  "topic": "HSK6 — Vũ trụ và công nghệ cao",
+  "han": "热点",
+  "pinyin": "rèdiǎn",
+  "vi": "điểm nóng; chủ đề nóng",
+  "col": "社会热点",
+  "ex": "这是社会热点问题。",
+  "exv": "Đây là vấn đề nóng của xã hội."
+ },
+ {
+  "set": 149,
+  "topic": "HSK6 — Vũ trụ và công nghệ cao",
+  "han": "试点",
+  "pinyin": "shìdiǎn",
+  "vi": "thí điểm",
+  "col": "试点城市",
+  "ex": "这座城市是试点城市。",
+  "exv": "Thành phố này là thành phố thí điểm."
+ },
+ {
+  "set": 149,
+  "topic": "HSK6 — Vũ trụ và công nghệ cao",
+  "han": "切实",
+  "pinyin": "qièshí",
+  "vi": "thiết thực; thực tế",
+  "col": "切实可行",
+  "ex": "这个办法切实可行。",
+  "exv": "Cách này thiết thực và khả thi."
+ },
+ {
+  "set": 216,
+  "topic": "HSK6 — Khoa học vũ trụ và khám phá",
+  "han": "绝大多数",
+  "pinyin": "juédàduōshù",
+  "vi": "đại đa số",
+  "col": "绝大多数人",
+  "ex": "绝大多数人都同意。",
+  "exv": "Đại đa số mọi người đều đồng ý."
+ },
+ {
+  "set": 216,
+  "topic": "HSK6 — Khoa học vũ trụ và khám phá",
+  "han": "蓝天",
+  "pinyin": "lántiān",
+  "vi": "bầu trời xanh",
+  "col": "一片蓝天",
+  "ex": "天空是一片蓝天。",
+  "exv": "Bầu trời là một màu xanh."
+ },
+ {
+  "set": 216,
+  "topic": "HSK6 — Khoa học vũ trụ và khám phá",
+  "han": "天堂",
+  "pinyin": "tiāntáng",
+  "vi": "thiên đường",
+  "col": "人间天堂",
+  "ex": "这里是人间天堂。",
+  "exv": "Nơi đây là thiên đường trần gian."
+ },
+ {
+  "set": 216,
+  "topic": "HSK6 — Khoa học vũ trụ và khám phá",
+  "han": "天下",
+  "pinyin": "tiānxià",
+  "vi": "thiên hạ; thế gian",
+  "col": "天下太平",
+  "ex": "人人都希望天下太平。",
+  "exv": "Ai cũng mong thiên hạ thái bình."
+ },
+ {
+  "set": 216,
+  "topic": "HSK6 — Khoa học vũ trụ và khám phá",
+  "han": "天然",
+  "pinyin": "tiānrán",
+  "vi": "tự nhiên",
+  "col": "天然食品",
+  "ex": "天然食品更健康。",
+  "exv": "Thực phẩm tự nhiên tốt cho sức khỏe hơn."
+ },
+ {
+  "set": 216,
+  "topic": "HSK6 — Khoa học vũ trụ và khám phá",
+  "han": "黑夜",
+  "pinyin": "hēiyè",
+  "vi": "đêm tối",
+  "col": "漆黑的黑夜",
+  "ex": "漆黑的黑夜里没有星星。",
+  "exv": "Đêm tối đen như mực, không có sao."
+ },
+ {
+  "set": 216,
+  "topic": "HSK6 — Khoa học vũ trụ và khám phá",
+  "han": "乌云",
+  "pinyin": "wūyún",
+  "vi": "mây đen",
+  "col": "天上乌云",
+  "ex": "天上布满了乌云。",
+  "exv": "Trên trời đầy mây đen."
+ },
+ {
+  "set": 203,
+  "topic": "HSK6 — Y tế công cộng và phòng dịch",
+  "han": "氧气",
+  "pinyin": "yǎngqì",
+  "vi": "oxy",
+  "col": "吸氧气",
+  "ex": "病人需要吸氧气。",
+  "exv": "Bệnh nhân cần thở oxy."
+ },
+ {
+  "set": 203,
+  "topic": "HSK6 — Y tế công cộng và phòng dịch",
+  "han": "细菌",
+  "pinyin": "xìjūn",
+  "vi": "vi khuẩn",
+  "col": "杀死细菌",
+  "ex": "开水可以杀死细菌。",
+  "exv": "Nước sôi có thể diệt vi khuẩn."
+ },
+ {
+  "set": 203,
+  "topic": "HSK6 — Y tế công cộng và phòng dịch",
+  "han": "流感",
+  "pinyin": "liúgǎn",
+  "vi": "cúm",
+  "col": "得了流感",
+  "ex": "他得了流感，要休息。",
+  "exv": "Anh ấy bị cúm, cần nghỉ ngơi."
+ },
+ {
+  "set": 203,
+  "topic": "HSK6 — Y tế công cộng và phòng dịch",
+  "han": "心脏病",
+  "pinyin": "xīnzàngbìng",
+  "vi": "bệnh tim",
+  "col": "得了心脏病",
+  "ex": "爷爷得了心脏病。",
+  "exv": "Ông nội bị bệnh tim."
+ },
+ {
+  "set": 203,
+  "topic": "HSK6 — Y tế công cộng và phòng dịch",
+  "han": "伤亡",
+  "pinyin": "shāngwáng",
+  "vi": "thương vong",
+  "col": "人员伤亡",
+  "ex": "事故造成了人员伤亡。",
+  "exv": "Tai nạn gây ra thương vong về người."
+ },
+ {
+  "set": 203,
+  "topic": "HSK6 — Y tế công cộng và phòng dịch",
+  "han": "伤员",
+  "pinyin": "shāngyuán",
+  "vi": "thương binh; người bị thương",
+  "col": "抢救伤员",
+  "ex": "医生在抢救伤员。",
+  "exv": "Bác sĩ đang cấp cứu người bị thương."
+ },
+ {
+  "set": 203,
+  "topic": "HSK6 — Y tế công cộng và phòng dịch",
+  "han": "死亡",
+  "pinyin": "sǐwáng",
+  "vi": "chết; tử vong",
+  "col": "死亡人数",
+  "ex": "死亡人数在下降。",
+  "exv": "Số người tử vong đang giảm."
+ },
+ {
+  "set": 203,
+  "topic": "HSK6 — Y tế công cộng và phòng dịch",
+  "han": "疼痛",
+  "pinyin": "téngtòng",
+  "vi": "đau đớn",
+  "col": "感到疼痛",
+  "ex": "他感到一阵疼痛。",
+  "exv": "Anh ấy cảm thấy một cơn đau."
+ },
+ {
+  "set": 203,
+  "topic": "HSK6 — Y tế công cộng và phòng dịch",
+  "han": "发病",
+  "pinyin": "fābìng",
+  "vi": "phát bệnh",
+  "col": "发病很快",
+  "ex": "这种病发病很快。",
+  "exv": "Bệnh này phát bệnh rất nhanh."
+ },
+ {
+  "set": 203,
+  "topic": "HSK6 — Y tế công cộng và phòng dịch",
+  "han": "病情",
+  "pinyin": "bìngqíng",
+  "vi": "tình trạng bệnh",
+  "col": "病情好转",
+  "ex": "他的病情好转了。",
+  "exv": "Tình trạng bệnh của anh ấy đã tốt hơn."
+ },
+ {
+  "set": 116,
+  "topic": "HSK6 — Ngoại giao và xung đột",
+  "han": "海军",
+  "pinyin": "hǎijūn",
+  "vi": "hải quân",
+  "col": "海军舰队",
+  "ex": "海军舰队出海了。",
+  "exv": "Hạm đội hải quân đã ra khơi."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "消耗",
+  "pinyin": "xiāohào",
+  "vi": "tiêu hao",
+  "col": "消耗体力",
+  "ex": "跑步消耗很多体力。",
+  "exv": "Chạy bộ tiêu hao nhiều thể lực."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "消灭",
+  "pinyin": "xiāomiè",
+  "vi": "tiêu diệt",
+  "col": "消灭敌人",
+  "ex": "战士们消灭了敌人。",
+  "exv": "Các chiến sĩ đã tiêu diệt kẻ địch."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "发放",
+  "pinyin": "fāfàng",
+  "vi": "phát; cấp phát",
+  "col": "发放工资",
+  "ex": "公司按时发放工资。",
+  "exv": "Công ty phát lương đúng hạn."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "防守",
+  "pinyin": "fángshǒu",
+  "vi": "phòng thủ",
+  "col": "加强防守",
+  "ex": "球队加强了防守。",
+  "exv": "Đội bóng đã tăng cường phòng thủ."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "发怒",
+  "pinyin": "fānù",
+  "vi": "nổi giận",
+  "col": "他发怒了",
+  "ex": "他一听就发怒了。",
+  "exv": "Vừa nghe anh ấy đã nổi giận."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "护",
+  "pinyin": "hù",
+  "vi": "bảo vệ; che chở",
+  "col": "护着孩子",
+  "ex": "妈妈护着孩子。",
+  "exv": "Mẹ che chở cho con."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "灭",
+  "pinyin": "miè",
+  "vi": "dập tắt; tiêu diệt",
+  "col": "灭火",
+  "ex": "消防员把火灭了。",
+  "exv": "Lính cứu hỏa đã dập tắt lửa."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "叹气",
+  "pinyin": "tànqì",
+  "vi": "thở dài",
+  "col": "叹气摇头",
+  "ex": "他叹气摇头走了。",
+  "exv": "Anh ấy thở dài lắc đầu rồi bỏ đi."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "跳水",
+  "pinyin": "tiàoshuǐ",
+  "vi": "nhảy cầu (nhảy xuống nước)",
+  "col": "跳水比赛",
+  "ex": "跳水比赛很精彩。",
+  "exv": "Cuộc thi nhảy cầu rất hay."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "挨",
+  "pinyin": "ái",
+  "vi": "chịu; bị",
+  "col": "挨骂",
+  "ex": "他挨了一顿骂。",
+  "exv": "Anh ấy bị mắng một trận."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "挨打",
+  "pinyin": "áidǎ",
+  "vi": "bị đánh",
+  "col": "挨打受气",
+  "ex": "他从小挨打受气。",
+  "exv": "Từ nhỏ anh ấy đã bị đánh đập."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "挨着",
+  "pinyin": "āizhe",
+  "vi": "dựa vào; sát bên",
+  "col": "挨着墙",
+  "ex": "他挨着墙坐下了。",
+  "exv": "Anh ấy ngồi xuống sát tường."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "奔跑",
+  "pinyin": "bēnpǎo",
+  "vi": "chạy",
+  "col": "奔跑起来",
+  "ex": "孩子们奔跑起来。",
+  "exv": "Trẻ em chạy lên."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "闭",
+  "pinyin": "bì",
+  "vi": "đóng; nhắm",
+  "col": "闭上眼睛",
+  "ex": "他闭上眼睛休息。",
+  "exv": "Anh ấy nhắm mắt nghỉ ngơi."
+ },
+ {
+  "set": 101,
+  "topic": "HSK6 — Tâm lý và hành vi",
+  "han": "感人",
+  "pinyin": "gǎnrén",
+  "vi": "cảm động",
+  "col": "感人的故事",
+  "ex": "这是一个感人的故事。",
+  "exv": "Đây là một câu chuyện cảm động."
+ },
+ {
+  "set": 101,
+  "topic": "HSK6 — Tâm lý và hành vi",
+  "han": "激情",
+  "pinyin": "jīqíng",
+  "vi": "đam mê; nhiệt huyết",
+  "col": "充满激情",
+  "ex": "他对工作充满激情。",
+  "exv": "Anh ấy đầy nhiệt huyết với công việc."
+ },
+ {
+  "set": 101,
+  "topic": "HSK6 — Tâm lý và hành vi",
+  "han": "觉悟",
+  "pinyin": "juéwù",
+  "vi": "giác ngộ; nhận thức",
+  "col": "提高觉悟",
+  "ex": "学习可以提高觉悟。",
+  "exv": "Học tập giúp nâng cao nhận thức."
+ },
+ {
+  "set": 101,
+  "topic": "HSK6 — Tâm lý và hành vi",
+  "han": "心灵",
+  "pinyin": "xīnlíng",
+  "vi": "tâm hồn",
+  "col": "美丽的心灵",
+  "ex": "她有一颗美丽的心灵。",
+  "exv": "Cô ấy có một tâm hồn đẹp."
+ },
+ {
+  "set": 160,
+  "topic": "HSK6 — Tâm lý và giáo dục",
+  "han": "心愿",
+  "pinyin": "xīnyuàn",
+  "vi": "nguyện vọng",
+  "col": "实现心愿",
+  "ex": "他终于实现了心愿。",
+  "exv": "Cuối cùng anh ấy đã thực hiện được nguyện vọng."
+ },
+ {
+  "set": 160,
+  "topic": "HSK6 — Tâm lý và giáo dục",
+  "han": "孤儿",
+  "pinyin": "gū'ér",
+  "vi": "trẻ mồ côi",
+  "col": "帮助孤儿",
+  "ex": "大家帮助孤儿上学。",
+  "exv": "Mọi người giúp trẻ mồ côi đi học."
+ },
+ {
+  "set": 160,
+  "topic": "HSK6 — Tâm lý và giáo dục",
+  "han": "难忘",
+  "pinyin": "nánwàng",
+  "vi": "khó quên",
+  "col": "难忘的经历",
+  "ex": "这是一次难忘的经历。",
+  "exv": "Đây là một trải nghiệm khó quên."
+ },
+ {
+  "set": 160,
+  "topic": "HSK6 — Tâm lý và giáo dục",
+  "han": "好学",
+  "pinyin": "hàoxué",
+  "vi": "ham học",
+  "col": "好学的孩子",
+  "ex": "他是一个好学的孩子。",
+  "exv": "Anh ấy là một đứa trẻ ham học."
+ },
+ {
+  "set": 160,
+  "topic": "HSK6 — Tâm lý và giáo dục",
+  "han": "报考",
+  "pinyin": "bàokǎo",
+  "vi": "đăng ký thi",
+  "col": "报考大学",
+  "ex": "他报考了北京大学。",
+  "exv": "Anh ấy đăng ký thi Đại học Bắc Kinh."
+ },
+ {
+  "set": 160,
+  "topic": "HSK6 — Tâm lý và giáo dục",
+  "han": "补课",
+  "pinyin": "bǔkè",
+  "vi": "học bù; học thêm",
+  "col": "周末补课",
+  "ex": "周末他要去补课。",
+  "exv": "Cuối tuần anh ấy phải đi học bù."
+ },
+ {
+  "set": 218,
+  "topic": "HSK6 — Tâm lý học và hành vi",
+  "han": "纠正",
+  "pinyin": "jiūzhèng",
+  "vi": "sửa chữa; uốn nắn",
+  "col": "纠正错误",
+  "ex": "老师纠正了我的错误。",
+  "exv": "Thầy đã sửa lỗi của tôi."
+ },
+ {
+  "set": 218,
+  "topic": "HSK6 — Tâm lý học và hành vi",
+  "han": "认同",
+  "pinyin": "rèntóng",
+  "vi": "đồng tình; tán thành",
+  "col": "认同他的观点",
+  "ex": "我认同他的观点。",
+  "exv": "Tôi đồng tình với quan điểm của anh ấy."
+ },
+ {
+  "set": 218,
+  "topic": "HSK6 — Tâm lý học và hành vi",
+  "han": "涉及",
+  "pinyin": "shèjí",
+  "vi": "liên quan đến",
+  "col": "涉及很多方面",
+  "ex": "这个问题涉及很多方面。",
+  "exv": "Vấn đề này liên quan đến nhiều mặt."
+ },
+ {
+  "set": 218,
+  "topic": "HSK6 — Tâm lý học và hành vi",
+  "han": "倾向",
+  "pinyin": "qīngxiàng",
+  "vi": "xu hướng; thiên về",
+  "col": "他的倾向很明显",
+  "ex": "他的倾向很明显。",
+  "exv": "Xu hướng của anh ấy rất rõ."
+ },
+ {
+  "set": 218,
+  "topic": "HSK6 — Tâm lý học và hành vi",
+  "han": "亲眼",
+  "pinyin": "qīnyǎn",
+  "vi": "tận mắt",
+  "col": "亲眼看到",
+  "ex": "我亲眼看到了那件事。",
+  "exv": "Tôi tận mắt thấy việc đó."
+ },
+ {
+  "set": 218,
+  "topic": "HSK6 — Tâm lý học và hành vi",
+  "han": "亲属",
+  "pinyin": "qīnshǔ",
+  "vi": "người thân; họ hàng",
+  "col": "亲属关系",
+  "ex": "他们是亲属关系。",
+  "exv": "Họ có quan hệ họ hàng."
+ },
+ {
+  "set": 218,
+  "topic": "HSK6 — Tâm lý học và hành vi",
+  "han": "企图",
+  "pinyin": "qǐtú",
+  "vi": "ý đồ; mưu đồ",
+  "col": "他的企图很明显",
+  "ex": "他的企图很明显。",
+  "exv": "Ý đồ của anh ấy rất rõ."
+ },
+ {
+  "set": 218,
+  "topic": "HSK6 — Tâm lý học và hành vi",
+  "han": "协商",
+  "pinyin": "xiéshāng",
+  "vi": "thương lượng; bàn bạc",
+  "col": "双方协商",
+  "ex": "双方协商后达成了协议。",
+  "exv": "Hai bên thương lượng xong đã đạt thỏa thuận."
+ },
+ {
+  "set": 218,
+  "topic": "HSK6 — Tâm lý học và hành vi",
+  "han": "协助",
+  "pinyin": "xiézhù",
+  "vi": "hỗ trợ; giúp đỡ",
+  "col": "协助工作",
+  "ex": "大家协助他完成工作。",
+  "exv": "Mọi người hỗ trợ anh ấy hoàn thành công việc."
+ },
+ {
+  "set": 85,
+  "topic": "HSK6 — Triết lý và tư tưởng",
+  "han": "理",
+  "pinyin": "lǐ",
+  "vi": "lẽ phải; lý lẽ",
+  "col": "讲道理",
+  "ex": "跟他讲道理没用。",
+  "exv": "Nói lý lẽ với anh ấy vô ích."
+ },
+ {
+  "set": 85,
+  "topic": "HSK6 — Triết lý và tư tưởng",
+  "han": "利",
+  "pinyin": "lì",
+  "vi": "sắc bén; có lợi",
+  "col": "对我有利",
+  "ex": "这件事对我有利。",
+  "exv": "Việc này có lợi cho tôi."
+ },
+ {
+  "set": 85,
+  "topic": "HSK6 — Triết lý và tư tưởng",
+  "han": "局",
+  "pinyin": "jú",
+  "vi": "cục diện; ván cờ",
+  "col": "棋局",
+  "ex": "这盘棋局很难。",
+  "exv": "Ván cờ này rất khó."
+ },
+ {
+  "set": 85,
+  "topic": "HSK6 — Triết lý và tư tưởng",
+  "han": "便",
+  "pinyin": "biàn",
+  "vi": "tiện lợi",
+  "col": "很方便",
+  "ex": "这里交通很方便。",
+  "exv": "Giao thông ở đây rất tiện lợi."
+ },
+ {
+  "set": 85,
+  "topic": "HSK6 — Triết lý và tư tưởng",
+  "han": "若",
+  "pinyin": "ruò",
+  "vi": "nếu; dường như",
+  "col": "若是这样",
+  "ex": "若是这样，我们就走吧。",
+  "exv": "Nếu như vậy, chúng ta đi thôi."
+ },
+ {
+  "set": 85,
+  "topic": "HSK6 — Triết lý và tư tưởng",
+  "han": "如",
+  "pinyin": "rú",
+  "vi": "như; giống như",
+  "col": "如你所说",
+  "ex": "如你所说，他来了。",
+  "exv": "Như bạn nói, anh ấy đã đến."
+ },
+ {
+  "set": 85,
+  "topic": "HSK6 — Triết lý và tư tưởng",
+  "han": "同",
+  "pinyin": "tóng",
+  "vi": "cùng; giống",
+  "col": "同学",
+  "ex": "他是我的同学。",
+  "exv": "Anh ấy là bạn học của tôi."
+ },
+ {
+  "set": 85,
+  "topic": "HSK6 — Triết lý và tư tưởng",
+  "han": "凡是",
+  "pinyin": "fánshì",
+  "vi": "phàm là; bất cứ... nào",
+  "col": "凡是人",
+  "ex": "凡是人都会犯错。",
+  "exv": "Phàm là người đều mắc lỗi."
+ },
+ {
+  "set": 85,
+  "topic": "HSK6 — Triết lý và tư tưởng",
+  "han": "仿佛",
+  "pinyin": "fǎngfú",
+  "vi": "dường như; như thể",
+  "col": "仿佛在做梦",
+  "ex": "我仿佛在做梦一样。",
+  "exv": "Tôi như đang mơ vậy."
+ },
+ {
+  "set": 97,
+  "topic": "HSK6 — Triết học và tư tưởng (2)",
+  "han": "便是",
+  "pinyin": "biànshì",
+  "vi": "chính là",
+  "col": "便是如此",
+  "ex": "事实便是如此。",
+  "exv": "Sự thật chính là như vậy."
+ },
+ {
+  "set": 97,
+  "topic": "HSK6 — Triết học và tư tưởng (2)",
+  "han": "不仅仅",
+  "pinyin": "bùjǐnjǐn",
+  "vi": "không chỉ",
+  "col": "不仅仅是钱",
+  "ex": "这不仅仅是钱的问题。",
+  "exv": "Đây không chỉ là vấn đề tiền."
+ },
+ {
+  "set": 97,
+  "topic": "HSK6 — Triết học và tư tưởng (2)",
+  "han": "从不",
+  "pinyin": "cóngbù",
+  "vi": "chưa bao giờ",
+  "col": "从不迟到",
+  "ex": "他从不迟到。",
+  "exv": "Anh ấy chưa bao giờ đến muộn."
+ },
+ {
+  "set": 97,
+  "topic": "HSK6 — Triết học và tư tưởng (2)",
+  "han": "从没",
+  "pinyin": "cóngméi",
+  "vi": "chưa từng",
+  "col": "从没见过",
+  "ex": "我从没见过他。",
+  "exv": "Tôi chưa từng gặp anh ấy."
+ },
+ {
+  "set": 97,
+  "topic": "HSK6 — Triết học và tư tưởng (2)",
+  "han": "就是说",
+  "pinyin": "jiùshìshuō",
+  "vi": "nghĩa là",
+  "col": "就是说要努力",
+  "ex": "就是说要努力学习。",
+  "exv": "Nghĩa là phải cố gắng học."
+ },
+ {
+  "set": 97,
+  "topic": "HSK6 — Triết học và tư tưởng (2)",
+  "han": "说实话",
+  "pinyin": "shuōshíhuà",
+  "vi": "nói thật",
+  "col": "说实话我不知道",
+  "ex": "说实话，我不知道。",
+  "exv": "Nói thật, tôi không biết."
+ },
+ {
+  "set": 97,
+  "topic": "HSK6 — Triết học và tư tưởng (2)",
+  "han": "好不容易",
+  "pinyin": "hǎobùróngyì",
+  "vi": "khó khăn lắm mới",
+  "col": "好不容易才来",
+  "ex": "他好不容易才来了。",
+  "exv": "Anh ấy khó khăn lắm mới đến được."
+ },
+ {
+  "set": 97,
+  "topic": "HSK6 — Triết học và tư tưởng (2)",
+  "han": "好容易",
+  "pinyin": "hǎoróngyì",
+  "vi": "khó khăn lắm mới",
+  "col": "好容易才找到",
+  "ex": "我好容易才找到他。",
+  "exv": "Tôi khó khăn lắm mới tìm được anh ấy."
+ },
+ {
+  "set": 97,
+  "topic": "HSK6 — Triết học và tư tưởng (2)",
+  "han": "好似",
+  "pinyin": "hǎosì",
+  "vi": "dường như",
+  "col": "好似一幅画",
+  "ex": "这里好似一幅画。",
+  "exv": "Nơi đây dường như một bức tranh."
+ },
+ {
+  "set": 97,
+  "topic": "HSK6 — Triết học và tư tưởng (2)",
+  "han": "想不到",
+  "pinyin": "xiǎngbùdào",
+  "vi": "không ngờ",
+  "col": "真想不到",
+  "ex": "真想不到他会来。",
+  "exv": "Thật không ngờ anh ấy lại đến."
+ },
+ {
+  "set": 97,
+  "topic": "HSK6 — Triết học và tư tưởng (2)",
+  "han": "很难说",
+  "pinyin": "hěnnánshuō",
+  "vi": "khó nói",
+  "col": "很难说清楚",
+  "ex": "这件事很难说清楚。",
+  "exv": "Việc này khó nói cho rõ."
+ },
+ {
+  "set": 97,
+  "topic": "HSK6 — Triết học và tư tưởng (2)",
+  "han": "不怎么",
+  "pinyin": "bùzěnme",
+  "vi": "không mấy",
+  "col": "不怎么喜欢",
+  "ex": "我不怎么喜欢他。",
+  "exv": "Tôi không mấy thích anh ấy."
+ },
+ {
+  "set": 97,
+  "topic": "HSK6 — Triết học và tư tưởng (2)",
+  "han": "不怎么样",
+  "pinyin": "bùzěnmeyàng",
+  "vi": "không ra sao; chẳng ra gì",
+  "col": "他的身体不怎么样",
+  "ex": "他的身体不怎么样。",
+  "exv": "Sức khỏe của anh ấy chẳng ra sao."
+ },
+ {
+  "set": 114,
+  "topic": "HSK6 — Triết học phương Đông",
+  "han": "寺",
+  "pinyin": "sì",
+  "vi": "chùa",
+  "col": "一座寺",
+  "ex": "山上有一座寺。",
+  "exv": "Trên núi có một ngôi chùa."
+ },
+ {
+  "set": 114,
+  "topic": "HSK6 — Triết học phương Đông",
+  "han": "教堂",
+  "pinyin": "jiàotáng",
+  "vi": "nhà thờ",
+  "col": "去教堂",
+  "ex": "星期天他们去教堂。",
+  "exv": "Chủ nhật họ đi nhà thờ."
+ },
+ {
+  "set": 129,
+  "topic": "HSK6 — Triết học và tư tưởng (3)",
+  "han": "表面上",
+  "pinyin": "biǎomiànshang",
+  "vi": "bề ngoài; trên bề mặt",
+  "col": "表面上看",
+  "ex": "表面上看他很开心。",
+  "exv": "Bề ngoài anh ấy trông rất vui."
+ },
+ {
+  "set": 129,
+  "topic": "HSK6 — Triết học và tư tưởng (3)",
+  "han": "要么",
+  "pinyin": "yàome",
+  "vi": "hoặc là",
+  "col": "要么去要么留",
+  "ex": "要么去，要么留，你选吧。",
+  "exv": "Hoặc đi, hoặc ở lại, bạn chọn đi."
+ },
+ {
+  "set": 129,
+  "topic": "HSK6 — Triết học và tư tưởng (3)",
+  "han": "虽",
+  "pinyin": "suī",
+  "vi": "tuy; mặc dù",
+  "col": "虽然",
+  "ex": "虽然很累，他还是来了。",
+  "exv": "Tuy rất mệt, anh ấy vẫn đến."
+ },
+ {
+  "set": 129,
+  "topic": "HSK6 — Triết học và tư tưởng (3)",
+  "han": "此处",
+  "pinyin": "cǐchù",
+  "vi": "nơi này; ở đây",
+  "col": "此处风景",
+  "ex": "此处风景很好。",
+  "exv": "Phong cảnh nơi này rất đẹp."
+ },
+ {
+  "set": 129,
+  "topic": "HSK6 — Triết học và tư tưởng (3)",
+  "han": "此次",
+  "pinyin": "cǐcì",
+  "vi": "lần này",
+  "col": "此次会议",
+  "ex": "此次会议很重要。",
+  "exv": "Hội nghị lần này rất quan trọng."
+ },
+ {
+  "set": 129,
+  "topic": "HSK6 — Triết học và tư tưởng (3)",
+  "han": "此前",
+  "pinyin": "cǐqián",
+  "vi": "trước đây; trước đó",
+  "col": "此前没有",
+  "ex": "此前没有这样的事。",
+  "exv": "Trước đây chưa có việc như vậy."
+ },
+ {
+  "set": 129,
+  "topic": "HSK6 — Triết học và tư tưởng (3)",
+  "han": "此事",
+  "pinyin": "cǐshì",
+  "vi": "việc này",
+  "col": "此事已了",
+  "ex": "此事已经了结了。",
+  "exv": "Việc này đã kết thúc rồi."
+ },
+ {
+  "set": 117,
+  "topic": "HSK6 — Sinh học và môi trường",
+  "han": "宠物",
+  "pinyin": "chǒngwù",
+  "vi": "thú cưng",
+  "col": "养宠物",
+  "ex": "很多人在家养宠物。",
+  "exv": "Nhiều người nuôi thú cưng ở nhà."
+ },
+ {
+  "set": 117,
+  "topic": "HSK6 — Sinh học và môi trường",
+  "han": "保健",
+  "pinyin": "bǎojiàn",
+  "vi": "chăm sóc sức khỏe",
+  "col": "保健品",
+  "ex": "老人吃保健品。",
+  "exv": "Người già dùng thực phẩm chăm sóc sức khỏe."
+ },
+ {
+  "set": 117,
+  "topic": "HSK6 — Sinh học và môi trường",
+  "han": "暴风雨",
+  "pinyin": "bàofēngyǔ",
+  "vi": "bão; mưa bão",
+  "col": "一场暴风雨",
+  "ex": "一场暴风雨来了。",
+  "exv": "Một trận mưa bão đến."
+ },
+ {
+  "set": 117,
+  "topic": "HSK6 — Sinh học và môi trường",
+  "han": "风暴",
+  "pinyin": "fēngbào",
+  "vi": "bão; cơn bão",
+  "col": "风暴来了",
+  "ex": "风暴来了，大家快回家。",
+  "exv": "Bão đến rồi, mọi người mau về nhà."
+ },
+ {
+  "set": 117,
+  "topic": "HSK6 — Sinh học và môi trường",
+  "han": "海底",
+  "pinyin": "hǎidǐ",
+  "vi": "đáy biển",
+  "col": "海底世界",
+  "ex": "海底世界很美。",
+  "exv": "Thế giới đáy biển rất đẹp."
+ },
+ {
+  "set": 117,
+  "topic": "HSK6 — Sinh học và môi trường",
+  "han": "海浪",
+  "pinyin": "hǎilàng",
+  "vi": "sóng biển",
+  "col": "海浪很大",
+  "ex": "今天海浪很大。",
+  "exv": "Hôm nay sóng biển rất lớn."
+ },
+ {
+  "set": 158,
+  "topic": "HSK6 — Môi trường và tài nguyên",
+  "han": "矿",
+  "pinyin": "kuàng",
+  "vi": "mỏ; khoáng",
+  "col": "煤矿",
+  "ex": "这里有一座煤矿。",
+  "exv": "Ở đây có một mỏ than."
+ },
+ {
+  "set": 158,
+  "topic": "HSK6 — Môi trường và tài nguyên",
+  "han": "本地",
+  "pinyin": "běndì",
+  "vi": "địa phương; bản địa",
+  "col": "本地人",
+  "ex": "他是本地人。",
+  "exv": "Anh ấy là người địa phương."
+ },
+ {
+  "set": 158,
+  "topic": "HSK6 — Môi trường và tài nguyên",
+  "han": "本土",
+  "pinyin": "běntǔ",
+  "vi": "bản địa; trong nước",
+  "col": "本土文化",
+  "ex": "我们要保护本土文化。",
+  "exv": "Chúng ta cần bảo vệ văn hóa bản địa."
+ },
+ {
+  "set": 158,
+  "topic": "HSK6 — Môi trường và tài nguyên",
+  "han": "地名",
+  "pinyin": "dìmíng",
+  "vi": "tên địa danh",
+  "col": "一个地名",
+  "ex": "这是一个古老的地名。",
+  "exv": "Đây là một tên địa danh cổ."
+ },
+ {
+  "set": 158,
+  "topic": "HSK6 — Môi trường và tài nguyên",
+  "han": "海湾",
+  "pinyin": "hǎiwān",
+  "vi": "vịnh biển",
+  "col": "美丽的海湾",
+  "ex": "这里有一个美丽的海湾。",
+  "exv": "Ở đây có một vịnh biển đẹp."
+ },
+ {
+  "set": 158,
+  "topic": "HSK6 — Môi trường và tài nguyên",
+  "han": "遍地",
+  "pinyin": "biàndì",
+  "vi": "khắp nơi; đầy đất",
+  "col": "遍地都是",
+  "ex": "秋天遍地都是落叶。",
+  "exv": "Mùa thu khắp nơi đều là lá rụng."
+ },
+ {
+  "set": 158,
+  "topic": "HSK6 — Môi trường và tài nguyên",
+  "han": "内地",
+  "pinyin": "nèidì",
+  "vi": "nội địa",
+  "col": "内地城市",
+  "ex": "内地城市也在发展。",
+  "exv": "Các thành phố nội địa cũng đang phát triển."
+ },
+ {
+  "set": 178,
+  "topic": "HSK6 — Tài nguyên nước và an ninh lương thực",
+  "han": "酱油",
+  "pinyin": "jiàngyóu",
+  "vi": "nước tương",
+  "col": "一瓶酱油",
+  "ex": "妈妈买了一瓶酱油。",
+  "exv": "Mẹ mua một chai nước tương."
+ },
+ {
+  "set": 178,
+  "topic": "HSK6 — Tài nguyên nước và an ninh lương thực",
+  "han": "三明治",
+  "pinyin": "sānmíngzhì",
+  "vi": "sandwich",
+  "col": "吃三明治",
+  "ex": "早上我吃三明治。",
+  "exv": "Buổi sáng tôi ăn sandwich."
+ },
+ {
+  "set": 178,
+  "topic": "HSK6 — Tài nguyên nước và an ninh lương thực",
+  "han": "乳制品",
+  "pinyin": "rǔzhìpǐn",
+  "vi": "sản phẩm từ sữa",
+  "col": "买乳制品",
+  "ex": "超市里可以买乳制品。",
+  "exv": "Trong siêu thị có thể mua sản phẩm từ sữa."
+ },
+ {
+  "set": 178,
+  "topic": "HSK6 — Tài nguyên nước và an ninh lương thực",
+  "han": "大米",
+  "pinyin": "dàmǐ",
+  "vi": "gạo",
+  "col": "一袋大米",
+  "ex": "家里还有一袋大米。",
+  "exv": "Trong nhà còn một bao gạo."
+ },
+ {
+  "set": 178,
+  "topic": "HSK6 — Tài nguyên nước và an ninh lương thực",
+  "han": "醋",
+  "pinyin": "cù",
+  "vi": "giấm",
+  "col": "加一点醋",
+  "ex": "菜里加一点醋。",
+  "exv": "Món ăn cho thêm chút giấm."
+ },
+ {
+  "set": 209,
+  "topic": "HSK6 — Nông nghiệp công nghệ cao",
+  "han": "果树",
+  "pinyin": "guǒshù",
+  "vi": "cây ăn quả",
+  "col": "种果树",
+  "ex": "农民种了很多果树。",
+  "exv": "Nông dân trồng nhiều cây ăn quả."
+ },
+ {
+  "set": 209,
+  "topic": "HSK6 — Nông nghiệp công nghệ cao",
+  "han": "花生",
+  "pinyin": "huāshēng",
+  "vi": "đậu phộng; lạc",
+  "col": "吃花生",
+  "ex": "孩子们喜欢吃花生。",
+  "exv": "Trẻ em thích ăn đậu phộng."
+ },
+ {
+  "set": 209,
+  "topic": "HSK6 — Nông nghiệp công nghệ cao",
+  "han": "茄子",
+  "pinyin": "qiézi",
+  "vi": "cà tím",
+  "col": "炒茄子",
+  "ex": "妈妈炒了一盘茄子。",
+  "exv": "Mẹ xào một đĩa cà tím."
+ },
+ {
+  "set": 209,
+  "topic": "HSK6 — Nông nghiệp công nghệ cao",
+  "han": "番茄",
+  "pinyin": "fānqié",
+  "vi": "cà chua",
+  "col": "番茄鸡蛋",
+  "ex": "番茄鸡蛋很好吃。",
+  "exv": "Trứng cà chua rất ngon."
+ },
+ {
+  "set": 209,
+  "topic": "HSK6 — Nông nghiệp công nghệ cao",
+  "han": "小麦",
+  "pinyin": "xiǎomài",
+  "vi": "lúa mì",
+  "col": "种小麦",
+  "ex": "这里种了很多小麦。",
+  "exv": "Ở đây trồng nhiều lúa mì."
+ },
+ {
+  "set": 209,
+  "topic": "HSK6 — Nông nghiệp công nghệ cao",
+  "han": "棉",
+  "pinyin": "mián",
+  "vi": "bông",
+  "col": "棉花",
+  "ex": "棉花可以做衣服。",
+  "exv": "Bông có thể làm quần áo."
+ },
+ {
+  "set": 209,
+  "topic": "HSK6 — Nông nghiệp công nghệ cao",
+  "han": "繁殖",
+  "pinyin": "fánzhí",
+  "vi": "sinh sôi; nhân giống",
+  "col": "繁殖后代",
+  "ex": "动物靠繁殖后代。",
+  "exv": "Động vật sinh sôi bằng cách sinh con."
+ },
+ {
+  "set": 209,
+  "topic": "HSK6 — Nông nghiệp công nghệ cao",
+  "han": "酱",
+  "pinyin": "jiàng",
+  "vi": "tương; sốt",
+  "col": "番茄酱",
+  "ex": "孩子喜欢吃番茄酱。",
+  "exv": "Trẻ em thích ăn sốt cà chua."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "觉",
+  "pinyin": "jiào",
+  "vi": "ngủ",
+  "col": "睡觉",
+  "ex": "他很早就睡觉了。",
+  "exv": "Anh ấy đi ngủ rất sớm."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "逼",
+  "pinyin": "bī",
+  "vi": "ép buộc; dồn ép",
+  "col": "逼他说",
+  "ex": "别逼他说实话。",
+  "exv": "Đừng ép anh ấy nói thật."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "赶上",
+  "pinyin": "gǎnshàng",
+  "vi": "đuổi kịp; bắt kịp",
+  "col": "赶上他",
+  "ex": "快跑，赶上他！",
+  "exv": "Chạy nhanh lên, đuổi kịp anh ấy!"
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "赶忙",
+  "pinyin": "gǎnmáng",
+  "vi": "vội vàng",
+  "col": "赶忙回家",
+  "ex": "他赶忙回家了。",
+  "exv": "Anh ấy vội vàng về nhà."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "悲惨",
+  "pinyin": "bēicǎn",
+  "vi": "bi thảm",
+  "col": "悲惨的生活",
+  "ex": "他过着悲惨的生活。",
+  "exv": "Anh ấy sống cuộc đời bi thảm."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "残酷",
+  "pinyin": "cánkù",
+  "vi": "tàn khốc",
+  "col": "残酷的现实",
+  "ex": "现实很残酷。",
+  "exv": "Hiện thực rất tàn khốc."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "宏大",
+  "pinyin": "hóngdà",
+  "vi": "hùng vĩ; to lớn",
+  "col": "宏大的场面",
+  "ex": "这是一场宏大的演出。",
+  "exv": "Đây là một buổi biểu diễn hùng vĩ."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "广阔",
+  "pinyin": "guǎngkuò",
+  "vi": "rộng lớn",
+  "col": "广阔的天地",
+  "ex": "祖国大地广阔。",
+  "exv": "Đất nước rộng lớn."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "宽阔",
+  "pinyin": "kuānkuò",
+  "vi": "rộng rãi",
+  "col": "宽阔的马路",
+  "ex": "这条马路很宽阔。",
+  "exv": "Con đường này rất rộng rãi."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "阔",
+  "pinyin": "kuò",
+  "vi": "rộng",
+  "col": "辽阔",
+  "ex": "草原十分辽阔。",
+  "exv": "Thảo nguyên vô cùng rộng lớn."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "活跃",
+  "pinyin": "huóyuè",
+  "vi": "sôi nổi; năng động",
+  "col": "课堂活跃",
+  "ex": "课堂气氛很活跃。",
+  "exv": "Không khí lớp học rất sôi nổi."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "灵活",
+  "pinyin": "línghuó",
+  "vi": "linh hoạt",
+  "col": "灵活运用",
+  "ex": "要灵活运用知识。",
+  "exv": "Cần vận dụng kiến thức linh hoạt."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "平凡",
+  "pinyin": "píngfán",
+  "vi": "bình thường; tầm thường",
+  "col": "平凡的生活",
+  "ex": "他过着平凡的生活。",
+  "exv": "Anh ấy sống cuộc đời bình thường."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "恰当",
+  "pinyin": "qiàdàng",
+  "vi": "thích hợp; đúng lúc",
+  "col": "恰当的时候",
+  "ex": "在恰当的时候说。",
+  "exv": "Nói vào lúc thích hợp."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "恰好",
+  "pinyin": "qiàhǎo",
+  "vi": "vừa đúng; đúng lúc",
+  "col": "恰好赶上",
+  "ex": "他恰好赶上了火车。",
+  "exv": "Anh ấy vừa đúng bắt kịp tàu."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "巧妙",
+  "pinyin": "qiǎomiào",
+  "vi": "khéo léo",
+  "col": "巧妙的办法",
+  "ex": "他想出了一个巧妙的办法。",
+  "exv": "Anh ấy nghĩ ra một cách khéo léo."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "奇妙",
+  "pinyin": "qímiào",
+  "vi": "kỳ diệu",
+  "col": "奇妙的世界",
+  "ex": "这是一个奇妙的世界。",
+  "exv": "Đây là một thế giới kỳ diệu."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "妙",
+  "pinyin": "miào",
+  "vi": "hay; tuyệt diệu",
+  "col": "真妙",
+  "ex": "这个主意真妙。",
+  "exv": "Ý này thật hay."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "清",
+  "pinyin": "qīng",
+  "vi": "trong; rõ",
+  "col": "清水",
+  "ex": "河里的水很清。",
+  "exv": "Nước sông rất trong."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "恰恰",
+  "pinyin": "qiàqià",
+  "vi": "đúng; vừa đúng",
+  "col": "恰恰相反",
+  "ex": "事实恰恰相反。",
+  "exv": "Sự thật đúng là ngược lại."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "适当",
+  "pinyin": "shìdàng",
+  "vi": "thích hợp",
+  "col": "适当休息",
+  "ex": "工作后要适当休息。",
+  "exv": "Sau khi làm việc cần nghỉ ngơi thích hợp."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "深深",
+  "pinyin": "shēnshēn",
+  "vi": "sâu sắc",
+  "col": "深深地爱",
+  "ex": "他深深地爱着家乡。",
+  "exv": "Anh ấy yêu quê hương sâu sắc."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "爽",
+  "pinyin": "shuǎng",
+  "vi": "sảng khoái; thẳng thắn",
+  "col": "很爽快",
+  "ex": "他说话很爽快。",
+  "exv": "Anh ấy nói chuyện rất thẳng thắn."
+ },
+ {
+  "set": 284,
+  "topic": "HSK6 — Tính từ và phó từ thường dùng",
+  "han": "顺",
+  "pinyin": "shùn",
+  "vi": "thuận; suôn sẻ",
+  "col": "很顺利",
+  "ex": "一切都很顺利。",
+  "exv": "Mọi việc đều suôn sẻ."
+ },
+ {
+  "set": 102,
+  "topic": "HSK6 — Lịch sử và văn hóa",
+  "han": "老乡",
+  "pinyin": "lǎoxiāng",
+  "vi": "đồng hương",
+  "col": "遇见老乡",
+  "ex": "在外地遇见老乡真高兴。",
+  "exv": "Gặp đồng hương ở nơi xa thật vui."
+ },
+ {
+  "set": 102,
+  "topic": "HSK6 — Lịch sử và văn hóa",
+  "han": "家园",
+  "pinyin": "jiāyuán",
+  "vi": "quê hương; nhà",
+  "col": "美丽家园",
+  "ex": "我们要建设美丽家园。",
+  "exv": "Chúng ta cần xây dựng quê hương đẹp."
+ },
+ {
+  "set": 102,
+  "topic": "HSK6 — Lịch sử và văn hóa",
+  "han": "街头",
+  "pinyin": "jiētóu",
+  "vi": "đầu phố; trên phố",
+  "col": "街头小吃",
+  "ex": "街头小吃很好吃。",
+  "exv": "Đồ ăn vặt trên phố rất ngon."
+ },
+ {
+  "set": 102,
+  "topic": "HSK6 — Lịch sử và văn hóa",
+  "han": "大街",
+  "pinyin": "dàjiē",
+  "vi": "đường lớn",
+  "col": "繁华大街",
+  "ex": "这条大街很繁华。",
+  "exv": "Con đường lớn này rất sầm uất."
+ },
+ {
+  "set": 87,
+  "topic": "HSK6 — Lịch sử và văn minh",
+  "han": "墓",
+  "pinyin": "mù",
+  "vi": "mộ",
+  "col": "一座墓",
+  "ex": "山上有一座古墓。",
+  "exv": "Trên núi có một ngôi mộ cổ."
+ },
+ {
+  "set": 62,
+  "topic": "HSK6 — Chính trị và quốc tế",
+  "han": "公",
+  "pinyin": "gōng",
+  "vi": "công; chung",
+  "col": "公共汽车",
+  "ex": "他坐公共汽车上班。",
+  "exv": "Anh ấy đi xe buýt đi làm."
+ },
+ {
+  "set": 213,
+  "topic": "HSK6 — Quan hệ quốc tế và ngoại giao",
+  "han": "秘书长",
+  "pinyin": "mìshūzhǎng",
+  "vi": "tổng thư ký",
+  "col": "联合国秘书长",
+  "ex": "联合国秘书长发表了讲话。",
+  "exv": "Tổng thư ký Liên Hợp Quốc đã phát biểu."
+ },
+ {
+  "set": 213,
+  "topic": "HSK6 — Quan hệ quốc tế và ngoại giao",
+  "han": "司长",
+  "pinyin": "sīzhǎng",
+  "vi": "vụ trưởng",
+  "col": "一位司长",
+  "ex": "一位司长来视察了。",
+  "exv": "Một vụ trưởng đến thị sát."
+ },
+ {
+  "set": 213,
+  "topic": "HSK6 — Quan hệ quốc tế và ngoại giao",
+  "han": "处长",
+  "pinyin": "chùzhǎng",
+  "vi": "trưởng phòng",
+  "col": "处长开会",
+  "ex": "处长在开会。",
+  "exv": "Trưởng phòng đang họp."
+ },
+ {
+  "set": 213,
+  "topic": "HSK6 — Quan hệ quốc tế và ngoại giao",
+  "han": "会长",
+  "pinyin": "huìzhǎng",
+  "vi": "hội trưởng; chủ tịch hội",
+  "col": "当会长",
+  "ex": "他当了商会会长。",
+  "exv": "Anh ấy làm hội trưởng hiệp hội thương mại."
+ },
+ {
+  "set": 174,
+  "topic": "HSK6 — Dân số và già hóa",
+  "han": "岁数",
+  "pinyin": "suìshu",
+  "vi": "tuổi",
+  "col": "岁数大了",
+  "ex": "爷爷岁数大了。",
+  "exv": "Ông nội tuổi đã cao."
+ },
+ {
+  "set": 174,
+  "topic": "HSK6 — Dân số và già hóa",
+  "han": "母",
+  "pinyin": "mǔ",
+  "vi": "mẹ",
+  "col": "母亲",
+  "ex": "母亲很爱孩子。",
+  "exv": "Mẹ rất yêu con."
+ },
+ {
+  "set": 174,
+  "topic": "HSK6 — Dân số và già hóa",
+  "han": "母女",
+  "pinyin": "mǔnǚ",
+  "vi": "mẹ và con gái",
+  "col": "一对母女",
+  "ex": "一对母女走过来。",
+  "exv": "Một cặp mẹ con gái đi tới."
+ },
+ {
+  "set": 174,
+  "topic": "HSK6 — Dân số và già hóa",
+  "han": "母子",
+  "pinyin": "mǔzǐ",
+  "vi": "mẹ và con trai",
+  "col": "一对母子",
+  "ex": "一对母子在散步。",
+  "exv": "Một cặp mẹ con trai đang đi dạo."
+ },
+ {
+  "set": 221,
+  "topic": "HSK6 — Thể thao chuyên nghiệp và huấn luyện",
+  "han": "参赛",
+  "pinyin": "cānsài",
+  "vi": "tham gia thi đấu",
+  "col": "参赛选手",
+  "ex": "参赛选手很多。",
+  "exv": "Có nhiều thí sinh tham gia thi đấu."
+ },
+ {
+  "set": 221,
+  "topic": "HSK6 — Thể thao chuyên nghiệp và huấn luyện",
+  "han": "大赛",
+  "pinyin": "dàsài",
+  "vi": "giải đấu lớn",
+  "col": "一场大赛",
+  "ex": "明天有一场大赛。",
+  "exv": "Ngày mai có một giải đấu lớn."
+ },
+ {
+  "set": 221,
+  "topic": "HSK6 — Thể thao chuyên nghiệp và huấn luyện",
+  "han": "联赛",
+  "pinyin": "liánsài",
+  "vi": "giải đấu (league)",
+  "col": "足球联赛",
+  "ex": "足球联赛开始了。",
+  "exv": "Giải bóng đá đã bắt đầu."
+ },
+ {
+  "set": 210,
+  "topic": "HSK6 — Du lịch bền vững",
+  "han": "旅店",
+  "pinyin": "lǚdiàn",
+  "vi": "nhà nghỉ; quán trọ",
+  "col": "住旅店",
+  "ex": "我们在小镇住旅店。",
+  "exv": "Chúng tôi ở nhà nghỉ trong thị trấn nhỏ."
+ },
+ {
+  "set": 223,
+  "topic": "HSK6 — Kiến trúc và không gian sống",
+  "han": "地板",
+  "pinyin": "dìbǎn",
+  "vi": "sàn nhà",
+  "col": "木地板",
+  "ex": "家里铺了木地板。",
+  "exv": "Trong nhà lát sàn gỗ."
+ },
+ {
+  "set": 223,
+  "topic": "HSK6 — Kiến trúc và không gian sống",
+  "han": "地下室",
+  "pinyin": "dìxiàshì",
+  "vi": "tầng hầm",
+  "col": "地下室里",
+  "ex": "地下室里放了很多东西。",
+  "exv": "Trong tầng hầm để nhiều đồ."
+ },
+ {
+  "set": 115,
+  "topic": "HSK6 — Nghệ thuật đương đại",
+  "han": "设计师",
+  "pinyin": "shèjìshī",
+  "vi": "nhà thiết kế",
+  "col": "有名设计师",
+  "ex": "她是一位有名设计师。",
+  "exv": "Cô ấy là một nhà thiết kế nổi tiếng."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "赶不上",
+  "pinyin": "gǎnbushàng",
+  "vi": "không đuổi kịp",
+  "col": "赶不上车",
+  "ex": "他起晚了，赶不上车。",
+  "exv": "Anh ấy dậy muộn, không kịp xe."
+ },
+ {
+  "set": 283,
+  "topic": "HSK6 — Động từ thường dùng 3",
+  "han": "爆",
+  "pinyin": "bào",
+  "vi": "nổ; bùng",
+  "col": "爆炸声",
+  "ex": "外面传来一声爆响。",
+  "exv": "Bên ngoài vang lên một tiếng nổ."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "本期",
+  "pinyin": "běnqī",
+  "vi": "kỳ này",
+  "col": "本期节目",
+  "ex": "本期节目很有意思。",
+  "exv": "Chương trình kỳ này rất hay."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "本身",
+  "pinyin": "běnshēn",
+  "vi": "bản thân",
+  "col": "问题本身",
+  "ex": "问题本身不难。",
+  "exv": "Bản thân vấn đề không khó."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "傍晚",
+  "pinyin": "bàngwǎn",
+  "vi": "chiều tối; hoàng hôn",
+  "col": "傍晚时分",
+  "ex": "傍晚时分，天空很美。",
+  "exv": "Lúc chiều tối, bầu trời rất đẹp."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "办事处",
+  "pinyin": "bànshìchù",
+  "vi": "văn phòng đại diện",
+  "col": "设立办事处",
+  "ex": "公司在北京设立了办事处。",
+  "exv": "Công ty lập văn phòng đại diện ở Bắc Kinh."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "办学",
+  "pinyin": "bànxué",
+  "vi": "mở trường; điều hành trường",
+  "col": "办学条件",
+  "ex": "这所学校办学条件很好。",
+  "exv": "Điều kiện mở trường của trường này rất tốt."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "大道",
+  "pinyin": "dàdào",
+  "vi": "đại lộ",
+  "col": "一条大道",
+  "ex": "前面有一条大道。",
+  "exv": "Phía trước có một đại lộ."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "大力",
+  "pinyin": "dàlì",
+  "vi": "mạnh mẽ; hết sức",
+  "col": "大力支持",
+  "ex": "政府大力支持教育。",
+  "exv": "Chính phủ hết sức ủng hộ giáo dục."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "当",
+  "pinyin": "dāng",
+  "vi": "làm; đảm nhiệm",
+  "col": "当老师",
+  "ex": "他想当老师。",
+  "exv": "Anh ấy muốn làm thầy giáo."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "当成",
+  "pinyin": "dàngchéng",
+  "vi": "coi như",
+  "col": "当成朋友",
+  "ex": "我把他当成朋友。",
+  "exv": "Tôi coi anh ấy như bạn."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "当天",
+  "pinyin": "dàngtiān",
+  "vi": "hôm đó",
+  "col": "当天回来",
+  "ex": "他当天就回来了。",
+  "exv": "Anh ấy hôm đó đã về rồi."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "岛",
+  "pinyin": "dǎo",
+  "vi": "đảo",
+  "col": "一个小岛",
+  "ex": "海上有一个小岛。",
+  "exv": "Trên biển có một hòn đảo nhỏ."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "滴",
+  "pinyin": "dī",
+  "vi": "giọt",
+  "col": "一滴水",
+  "ex": "一滴水掉下来了。",
+  "exv": "Một giọt nước rơi xuống."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "定时",
+  "pinyin": "dìngshí",
+  "vi": "đúng giờ; hẹn giờ",
+  "col": "定时起床",
+  "ex": "他每天定时起床。",
+  "exv": "Anh ấy mỗi ngày dậy đúng giờ."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "定位",
+  "pinyin": "dìngwèi",
+  "vi": "định vị",
+  "col": "手机定位",
+  "ex": "手机定位很准确。",
+  "exv": "Định vị điện thoại rất chính xác."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "低头",
+  "pinyin": "dītóu",
+  "vi": "cúi đầu",
+  "col": "低头看书",
+  "ex": "他低头看书。",
+  "exv": "Anh ấy cúi đầu đọc sách."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "低温",
+  "pinyin": "dīwēn",
+  "vi": "nhiệt độ thấp",
+  "col": "低温天气",
+  "ex": "低温天气要注意保暖。",
+  "exv": "Thời tiết lạnh cần chú ý giữ ấm."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "赌",
+  "pinyin": "dǔ",
+  "vi": "đánh bạc",
+  "col": "赌钱",
+  "ex": "赌钱是坏习惯。",
+  "exv": "Đánh bạc là thói xấu."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "队伍",
+  "pinyin": "duìwu",
+  "vi": "đội ngũ; hàng",
+  "col": "排队伍",
+  "ex": "大家排队伍买票。",
+  "exv": "Mọi người xếp hàng mua vé."
+ },
+ {
+  "set": 285,
+  "topic": "HSK6 — Đời sống và giao tiếp",
+  "han": "蹲",
+  "pinyin": "dūn",
+  "vi": "ngồi xổm",
+  "col": "蹲下来",
+  "ex": "他蹲下来系鞋带。",
+  "exv": "Anh ấy ngồi xổm buộc dây giày."
+ },
+ {
+  "set": 200,
+  "topic": "HSK6 — Thương mại quốc tế và chuỗi cung ứng",
+  "han": "车号",
+  "pinyin": "chēhào",
+  "vi": "số xe",
+  "col": "记住车号",
+  "ex": "请记住这辆车的车号。",
+  "exv": "Xin hãy nhớ số xe này."
+ },
+ {
+  "set": 200,
+  "topic": "HSK6 — Thương mại quốc tế và chuỗi cung ứng",
+  "han": "车牌",
+  "pinyin": "chēpái",
+  "vi": "biển số xe",
+  "col": "车牌号码",
+  "ex": "车牌号码是多少？",
+  "exv": "Biển số xe là bao nhiêu?"
+ },
+ {
+  "set": 200,
+  "topic": "HSK6 — Thương mại quốc tế và chuỗi cung ứng",
+  "han": "客车",
+  "pinyin": "kèchē",
+  "vi": "xe khách",
+  "col": "坐客车",
+  "ex": "我们坐客车去乡下。",
+  "exv": "Chúng tôi đi xe khách về quê."
+ },
+ {
+  "set": 200,
+  "topic": "HSK6 — Thương mại quốc tế và chuỗi cung ứng",
+  "han": "快车",
+  "pinyin": "kuàichē",
+  "vi": "tàu nhanh; xe nhanh",
+  "col": "坐快车",
+  "ex": "坐快车只要两小时。",
+  "exv": "Đi tàu nhanh chỉ mất hai giờ."
+ },
+ {
+  "set": 116,
+  "topic": "HSK6 — Ngoại giao và xung đột",
+  "han": "夺",
+  "pinyin": "duó",
+  "vi": "đoạt; giành",
+  "col": "夺冠",
+  "ex": "他夺冠了，全场欢呼。",
+  "exv": "Anh ấy đoạt chức vô địch, cả sân reo hò."
+ },
+ {
+  "set": 129,
+  "topic": "HSK6 — Triết học và tư tưởng (3)",
+  "han": "多方面",
+  "pinyin": "duōfāngmiàn",
+  "vi": "nhiều mặt",
+  "col": "多方面考虑",
+  "ex": "做决定要多方面考虑。",
+  "exv": "Quyết định cần cân nhắc nhiều mặt."
+ },
+ {
+  "set": 129,
+  "topic": "HSK6 — Triết học và tư tưởng (3)",
+  "han": "多半",
+  "pinyin": "duōbàn",
+  "vi": "phần lớn; quá nửa",
+  "col": "多半是他",
+  "ex": "这件事多半是他做的。",
+  "exv": "Việc này phần lớn là anh ấy làm."
+ },
+ {
+  "set": 129,
+  "topic": "HSK6 — Triết học và tư tưởng (3)",
+  "han": "恩人",
+  "pinyin": "ēnrén",
+  "vi": "ân nhân",
+  "col": "感谢恩人",
+  "ex": "他感谢自己的恩人。",
+  "exv": "Anh ấy cảm ơn ân nhân của mình."
+ },
+ {
+  "set": 217,
+  "topic": "HSK6 — Triết học hiện đại và tư duy phản biện",
+  "han": "核心",
+  "pinyin": "héxīn",
+  "vi": "cốt lõi; trung tâm",
+  "col": "核心问题",
+  "ex": "这是核心问题。",
+  "exv": "Đây là vấn đề cốt lõi."
+ },
+ {
+  "set": 217,
+  "topic": "HSK6 — Triết học hiện đại và tư duy phản biện",
+  "han": "层面",
+  "pinyin": "céngmiàn",
+  "vi": "tầng; mặt",
+  "col": "多个层面",
+  "ex": "这个问题有多个层面。",
+  "exv": "Vấn đề này có nhiều mặt."
+ },
+ {
+  "set": 204,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu (2)",
+  "han": "笔试",
+  "pinyin": "bǐshì",
+  "vi": "thi viết",
+  "col": "参加笔试",
+  "ex": "明天他要参加笔试。",
+  "exv": "Ngày mai anh ấy thi viết."
+ },
+ {
+  "set": 204,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu (2)",
+  "han": "口试",
+  "pinyin": "kǒushì",
+  "vi": "thi nói; vấn đáp",
+  "col": "参加口试",
+  "ex": "口试的时候不要紧张。",
+  "exv": "Khi thi nói đừng căng thẳng."
+ },
+ {
+  "set": 204,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu (2)",
+  "han": "考题",
+  "pinyin": "kǎotí",
+  "vi": "đề thi",
+  "col": "一道考题",
+  "ex": "这道考题很难。",
+  "exv": "Đề thi này rất khó."
+ },
+ {
+  "set": 204,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu (2)",
+  "han": "高考",
+  "pinyin": "gāokǎo",
+  "vi": "kỳ thi đại học",
+  "col": "参加高考",
+  "ex": "明年他参加高考。",
+  "exv": "Năm sau anh ấy thi đại học."
+ },
+ {
+  "set": 204,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu (2)",
+  "han": "升学",
+  "pinyin": "shēngxué",
+  "vi": "lên lớp; vào trường cao hơn",
+  "col": "升学考试",
+  "ex": "升学考试快到了。",
+  "exv": "Kỳ thi lên lớp sắp đến."
+ },
+ {
+  "set": 204,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu (2)",
+  "han": "补习",
+  "pinyin": "bǔxí",
+  "vi": "học thêm; bổ túc",
+  "col": "去补习",
+  "ex": "周末他去补习英语。",
+  "exv": "Cuối tuần anh ấy đi học thêm tiếng Anh."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "民警",
+  "pinyin": "mínjǐng",
+  "vi": "cảnh sát nhân dân",
+  "col": "一位民警",
+  "ex": "一位民警帮我找到了包。",
+  "exv": "Một cảnh sát nhân dân giúp tôi tìm được túi."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "冷水",
+  "pinyin": "lěngshuǐ",
+  "vi": "nước lạnh",
+  "col": "喝冷水",
+  "ex": "冬天不要喝冷水。",
+  "exv": "Mùa đông đừng uống nước lạnh."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "热水",
+  "pinyin": "rèshuǐ",
+  "vi": "nước nóng",
+  "col": "喝热水",
+  "ex": "感冒了要多喝热水。",
+  "exv": "Bị cảm cần uống nhiều nước nóng."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "冷气",
+  "pinyin": "lěngqì",
+  "vi": "khí lạnh; điều hòa",
+  "col": "开冷气",
+  "ex": "夏天开冷气很舒服。",
+  "exv": "Mùa hè bật điều hòa rất dễ chịu."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "无边",
+  "pinyin": "wúbiān",
+  "vi": "vô biên; không giới hạn",
+  "col": "无边无际",
+  "ex": "大海无边无际。",
+  "exv": "Biển cả vô biên vô tận."
+ },
+ {
+  "set": 99,
+  "topic": "HSK6 — Chính trị và quốc tế (2)",
+  "han": "首相",
+  "pinyin": "shǒuxiàng",
+  "vi": "thủ tướng",
+  "col": "日本首相",
+  "ex": "日本首相来访了。",
+  "exv": "Thủ tướng Nhật Bản đã đến thăm."
+ },
+ {
+  "set": 99,
+  "topic": "HSK6 — Chính trị và quốc tế (2)",
+  "han": "首席",
+  "pinyin": "shǒuxí",
+  "vi": "trưởng; đứng đầu",
+  "col": "首席执行官",
+  "ex": "他是公司的首席执行官。",
+  "exv": "Anh ấy là giám đốc điều hành của công ty."
+ },
+ {
+  "set": 99,
+  "topic": "HSK6 — Chính trị và quốc tế (2)",
+  "han": "国王",
+  "pinyin": "guówáng",
+  "vi": "quốc vương; vua",
+  "col": "一位国王",
+  "ex": "从前有一位国王。",
+  "exv": "Ngày xưa có một vị vua."
+ },
+ {
+  "set": 99,
+  "topic": "HSK6 — Chính trị và quốc tế (2)",
+  "han": "王后",
+  "pinyin": "wánghòu",
+  "vi": "hoàng hậu",
+  "col": "美丽的王后",
+  "ex": "王后很美丽。",
+  "exv": "Hoàng hậu rất đẹp."
+ },
+ {
+  "set": 99,
+  "topic": "HSK6 — Chính trị và quốc tế (2)",
+  "han": "王子",
+  "pinyin": "wángzǐ",
+  "vi": "hoàng tử",
+  "col": "小王子",
+  "ex": "小王子住在城堡里。",
+  "exv": "Hoàng tử nhỏ sống trong lâu đài."
+ },
+ {
+  "set": 99,
+  "topic": "HSK6 — Chính trị và quốc tế (2)",
+  "han": "国旗",
+  "pinyin": "guóqí",
+  "vi": "quốc kỳ",
+  "col": "升国旗",
+  "ex": "每天早上学校升国旗。",
+  "exv": "Mỗi sáng trường học kéo quốc kỳ."
+ },
+ {
+  "set": 99,
+  "topic": "HSK6 — Chính trị và quốc tế (2)",
+  "han": "宫",
+  "pinyin": "gōng",
+  "vi": "cung điện",
+  "col": "故宫",
+  "ex": "故宫在北京。",
+  "exv": "Cố Cung ở Bắc Kinh."
+ },
+ {
+  "set": 99,
+  "topic": "HSK6 — Chính trị và quốc tế (2)",
+  "han": "公主",
+  "pinyin": "gōngzhǔ",
+  "vi": "công chúa",
+  "col": "小公主",
+  "ex": "小公主穿着漂亮的裙子。",
+  "exv": "Công chúa nhỏ mặc váy đẹp."
+ },
+ {
+  "set": 99,
+  "topic": "HSK6 — Chính trị và quốc tế (2)",
+  "han": "工商",
+  "pinyin": "gōngshāng",
+  "vi": "công thương",
+  "col": "工商管理",
+  "ex": "他学的是工商管理。",
+  "exv": "Anh ấy học quản trị kinh doanh."
+ },
+ {
+  "set": 116,
+  "topic": "HSK6 — Ngoại giao và xung đột",
+  "han": "陆军",
+  "pinyin": "lùjūn",
+  "vi": "lục quân",
+  "col": "陆军部队",
+  "ex": "陆军部队在训练。",
+  "exv": "Bộ đội lục quân đang huấn luyện."
+ },
+ {
+  "set": 116,
+  "topic": "HSK6 — Ngoại giao và xung đột",
+  "han": "空军",
+  "pinyin": "kōngjūn",
+  "vi": "không quân",
+  "col": "空军飞行员",
+  "ex": "空军飞行员很勇敢。",
+  "exv": "Phi công không quân rất dũng cảm."
+ },
+ {
+  "set": 116,
+  "topic": "HSK6 — Ngoại giao và xung đột",
+  "han": "部队",
+  "pinyin": "bùduì",
+  "vi": "bộ đội; quân đội",
+  "col": "一支部队",
+  "ex": "一支部队开过去了。",
+  "exv": "Một đội quân đi qua."
+ },
+ {
+  "set": 116,
+  "topic": "HSK6 — Ngoại giao và xung đột",
+  "han": "进攻",
+  "pinyin": "jìngōng",
+  "vi": "tấn công",
+  "col": "发起进攻",
+  "ex": "军队发起了进攻。",
+  "exv": "Quân đội phát động tấn công."
+ },
+ {
+  "set": 116,
+  "topic": "HSK6 — Ngoại giao và xung đột",
+  "han": "冲",
+  "pinyin": "chōng",
+  "vi": "xông; lao",
+  "col": "冲上去",
+  "ex": "战士们冲上去了。",
+  "exv": "Các chiến sĩ xông lên."
+ },
+ {
+  "set": 147,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu",
+  "han": "教育部",
+  "pinyin": "jiàoyùbù",
+  "vi": "Bộ Giáo dục",
+  "col": "教育部规定",
+  "ex": "教育部规定了新的课程。",
+  "exv": "Bộ Giáo dục quy định chương trình mới."
+ },
+ {
+  "set": 147,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu",
+  "han": "机关",
+  "pinyin": "jīguān",
+  "vi": "cơ quan",
+  "col": "政府机关",
+  "ex": "他在政府机关工作。",
+  "exv": "Anh ấy làm việc ở cơ quan chính phủ."
+ },
+ {
+  "set": 147,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu",
+  "han": "协会",
+  "pinyin": "xiéhuì",
+  "vi": "hiệp hội",
+  "col": "加入协会",
+  "ex": "他加入了一个协会。",
+  "exv": "Anh ấy tham gia một hiệp hội."
+ },
+ {
+  "set": 147,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu",
+  "han": "简介",
+  "pinyin": "jiǎnjiè",
+  "vi": "giới thiệu ngắn",
+  "col": "一份简介",
+  "ex": "请看这份简介。",
+  "exv": "Xin xem bản giới thiệu ngắn này."
+ },
+ {
+  "set": 147,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu",
+  "han": "师生",
+  "pinyin": "shīshēng",
+  "vi": "thầy và trò",
+  "col": "师生关系",
+  "ex": "师生关系很好。",
+  "exv": "Quan hệ thầy trò rất tốt."
+ },
+ {
+  "set": 147,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu",
+  "han": "师父",
+  "pinyin": "shīfu",
+  "vi": "sư phụ; thầy",
+  "col": "拜师父",
+  "ex": "他拜了一位师父。",
+  "exv": "Anh ấy bái một vị sư phụ."
+ },
+ {
+  "set": 147,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu",
+  "han": "徒弟",
+  "pinyin": "túdì",
+  "vi": "đồ đệ; học trò",
+  "col": "收徒弟",
+  "ex": "师父收了一个徒弟。",
+  "exv": "Sư phụ nhận một đồ đệ."
+ },
+ {
+  "set": 147,
+  "topic": "HSK6 — Giáo dục đại học và nghiên cứu",
+  "han": "嘉宾",
+  "pinyin": "jiābīn",
+  "vi": "khách mời",
+  "col": "特邀嘉宾",
+  "ex": "他是今晚的特邀嘉宾。",
+  "exv": "Anh ấy là khách mời đặc biệt tối nay."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "白领",
+  "pinyin": "báilǐng",
+  "vi": "nhân viên văn phòng (cổ trắng)",
+  "col": "白领工作",
+  "ex": "他是一名白领。",
+  "exv": "Anh ấy là nhân viên văn phòng."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "罢了",
+  "pinyin": "bàle",
+  "vi": "thế thôi; chỉ vậy",
+  "col": "不过罢了",
+  "ex": "这不过是小事罢了。",
+  "exv": "Đây chỉ là chuyện nhỏ thôi."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "办公",
+  "pinyin": "bàngōng",
+  "vi": "làm việc (văn phòng)",
+  "col": "办公大楼",
+  "ex": "办公大楼里很安静。",
+  "exv": "Trong tòa nhà văn phòng rất yên tĩnh."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "爆炸",
+  "pinyin": "bàozhà",
+  "vi": "nổ tung",
+  "col": "发生爆炸",
+  "ex": "工厂发生了爆炸。",
+  "exv": "Nhà máy xảy ra vụ nổ."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "背心",
+  "pinyin": "bèixīn",
+  "vi": "áo ba lỗ; áo gi-lê",
+  "col": "穿背心",
+  "ex": "夏天他穿背心。",
+  "exv": "Mùa hè anh ấy mặc áo ba lỗ."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "背着",
+  "pinyin": "bèizhe",
+  "vi": "cõng; đeo trên lưng",
+  "col": "背着书包",
+  "ex": "孩子背着书包上学。",
+  "exv": "Trẻ em đeo cặp đi học."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "扁",
+  "pinyin": "biǎn",
+  "vi": "dẹt; bẹt",
+  "col": "扁扁的",
+  "ex": "他的鼻子扁扁的。",
+  "exv": "Mũi anh ấy bẹt bẹt."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "变换",
+  "pinyin": "biànhuàn",
+  "vi": "thay đổi; biến đổi",
+  "col": "变换花样",
+  "ex": "天气不断变换。",
+  "exv": "Thời tiết thay đổi liên tục."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "变形",
+  "pinyin": "biànxíng",
+  "vi": "biến dạng",
+  "col": "变形了",
+  "ex": "这件衣服变形了。",
+  "exv": "Chiếc áo này bị biến dạng."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "边缘",
+  "pinyin": "biānyuán",
+  "vi": "rìa; mép",
+  "col": "城市边缘",
+  "ex": "他住在城市边缘。",
+  "exv": "Anh ấy sống ở rìa thành phố."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "编制",
+  "pinyin": "biānzhì",
+  "vi": "biên chế; biên soạn",
+  "col": "编制计划",
+  "ex": "我们在编制新计划。",
+  "exv": "Chúng tôi đang biên soạn kế hoạch mới."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "必将",
+  "pinyin": "bìjiāng",
+  "vi": "nhất định sẽ",
+  "col": "必将成功",
+  "ex": "努力必将成功。",
+  "exv": "Cố gắng nhất định sẽ thành công."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "不便",
+  "pinyin": "bùbiàn",
+  "vi": "bất tiện",
+  "col": "多有不便",
+  "ex": "给您带来不便，请原谅。",
+  "exv": "Gây bất tiện cho bạn, xin thứ lỗi."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "不成",
+  "pinyin": "bùchéng",
+  "vi": "không được; không thành",
+  "col": "不成问题",
+  "ex": "这不成问题。",
+  "exv": "Việc này không thành vấn đề."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "不见",
+  "pinyin": "bùjiàn",
+  "vi": "không thấy; biến mất",
+  "col": "不见了",
+  "ex": "我的钥匙不见了。",
+  "exv": "Chìa khóa của tôi biến mất rồi."
+ },
+ {
+  "set": 219,
+  "topic": "HSK6 — Ngôn ngữ học và đa ngữ",
+  "han": "识字",
+  "pinyin": "shízì",
+  "vi": "biết chữ; học chữ",
+  "col": "识字课",
+  "ex": "孩子在上识字课。",
+  "exv": "Trẻ em đang học lớp biết chữ."
+ },
+ {
+  "set": 219,
+  "topic": "HSK6 — Ngôn ngữ học và đa ngữ",
+  "han": "识",
+  "pinyin": "shí",
+  "vi": "biết; nhận biết",
+  "col": "认识",
+  "ex": "我认识他。",
+  "exv": "Tôi biết anh ấy."
+ },
+ {
+  "set": 115,
+  "topic": "HSK6 — Nghệ thuật đương đại",
+  "han": "时装",
+  "pinyin": "shízhuāng",
+  "vi": "thời trang",
+  "col": "时装表演",
+  "ex": "时装表演很精彩。",
+  "exv": "Buổi trình diễn thời trang rất hay."
+ },
+ {
+  "set": 158,
+  "topic": "HSK6 — Môi trường và tài nguyên",
+  "han": "土",
+  "pinyin": "tǔ",
+  "vi": "đất",
+  "col": "一把土",
+  "ex": "他抓了一把土。",
+  "exv": "Anh ấy bốc một nắm đất."
+ },
+ {
+  "set": 158,
+  "topic": "HSK6 — Môi trường và tài nguyên",
+  "han": "泥",
+  "pinyin": "ní",
+  "vi": "bùn",
+  "col": "一身泥",
+  "ex": "孩子玩了一身泥。",
+  "exv": "Đứa trẻ chơi dính đầy bùn."
+ },
+ {
+  "set": 207,
+  "topic": "HSK6 — Văn hóa nghệ thuật đương đại",
+  "han": "无关",
+  "pinyin": "wúguān",
+  "vi": "không liên quan",
+  "col": "与我无关",
+  "ex": "这件事与我无关。",
+  "exv": "Việc này không liên quan đến tôi."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "不料",
+  "pinyin": "bùliào",
+  "vi": "không ngờ",
+  "col": "真不料",
+  "ex": "真不料他会来。",
+  "exv": "Thật không ngờ anh ấy lại đến."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "布满",
+  "pinyin": "bùmǎn",
+  "vi": "phủ đầy",
+  "col": "布满灰尘",
+  "ex": "桌上布满灰尘。",
+  "exv": "Trên bàn phủ đầy bụi."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "不通",
+  "pinyin": "bùtōng",
+  "vi": "không thông; tắc",
+  "col": "道路不通",
+  "ex": "这条路不通了。",
+  "exv": "Con đường này tắc rồi."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "不再",
+  "pinyin": "bùzài",
+  "vi": "không còn nữa",
+  "col": "不再回来",
+  "ex": "他不再回来了。",
+  "exv": "Anh ấy không trở về nữa."
+ },
+ {
+  "set": 286,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 1",
+  "han": "不值",
+  "pinyin": "bùzhí",
+  "vi": "không đáng",
+  "col": "不值得",
+  "ex": "这不值得生气。",
+  "exv": "Việc này không đáng tức giận."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "不至于",
+  "pinyin": "bùzhìyú",
+  "vi": "không đến nỗi",
+  "col": "不至于这样",
+  "ex": "事情不至于这样。",
+  "exv": "Sự việc không đến nỗi như vậy."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "餐",
+  "pinyin": "cān",
+  "vi": "bữa ăn",
+  "col": "一顿餐",
+  "ex": "这是一顿丰盛的餐。",
+  "exv": "Đây là một bữa ăn thịnh soạn."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "惨",
+  "pinyin": "cǎn",
+  "vi": "thê thảm",
+  "col": "很惨",
+  "ex": "他摔得很惨。",
+  "exv": "Anh ấy ngã rất thê thảm."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "残疾人",
+  "pinyin": "cánjírén",
+  "vi": "người khuyết tật",
+  "col": "帮助残疾人",
+  "ex": "我们要帮助残疾人。",
+  "exv": "Chúng ta cần giúp người khuyết tật."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "侧",
+  "pinyin": "cè",
+  "vi": "bên; phía",
+  "col": "左侧",
+  "ex": "他站在左侧。",
+  "exv": "Anh ấy đứng bên trái."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "策略",
+  "pinyin": "cèlüè",
+  "vi": "chiến lược",
+  "col": "好策略",
+  "ex": "这是一个好策略。",
+  "exv": "Đây là một chiến lược hay."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "查出",
+  "pinyin": "cháchū",
+  "vi": "tra ra; phát hiện",
+  "col": "查出问题",
+  "ex": "检查查出了问题。",
+  "exv": "Kiểm tra đã phát hiện vấn đề."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "长短",
+  "pinyin": "chángduǎn",
+  "vi": "dài ngắn",
+  "col": "比长短",
+  "ex": "别比长短了。",
+  "exv": "Đừng so dài ngắn nữa."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "场馆",
+  "pinyin": "chǎngguǎn",
+  "vi": "nhà thi đấu; địa điểm",
+  "col": "体育场馆",
+  "ex": "体育场馆很大。",
+  "exv": "Nhà thi đấu thể thao rất lớn."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "常规",
+  "pinyin": "chángguī",
+  "vi": "thường lệ; thông thường",
+  "col": "常规检查",
+  "ex": "每年做一次常规检查。",
+  "exv": "Mỗi năm làm một lần kiểm tra thường lệ."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "长假",
+  "pinyin": "chángjià",
+  "vi": "kỳ nghỉ dài",
+  "col": "放长假",
+  "ex": "国庆放长假。",
+  "exv": "Quốc khánh nghỉ dài."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "场景",
+  "pinyin": "chǎngjǐng",
+  "vi": "cảnh; khung cảnh",
+  "col": "一个场景",
+  "ex": "这是一个感人的场景。",
+  "exv": "Đây là một cảnh cảm động."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "长久",
+  "pinyin": "chángjiǔ",
+  "vi": "lâu dài",
+  "col": "长久以来",
+  "ex": "长久以来，他都在努力。",
+  "exv": "Từ lâu, anh ấy vẫn luôn cố gắng."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "常年",
+  "pinyin": "chángnián",
+  "vi": "quanh năm",
+  "col": "常年如此",
+  "ex": "这里常年如此。",
+  "exv": "Ở đây quanh năm như vậy."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "长跑",
+  "pinyin": "chángpǎo",
+  "vi": "chạy đường dài",
+  "col": "参加长跑",
+  "ex": "他参加了长跑比赛。",
+  "exv": "Anh ấy tham gia thi chạy đường dài."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "畅通",
+  "pinyin": "chàngtōng",
+  "vi": "thông suốt",
+  "col": "道路畅通",
+  "ex": "道路畅通无阻。",
+  "exv": "Đường sá thông suốt."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "长远",
+  "pinyin": "chángyuǎn",
+  "vi": "lâu dài",
+  "col": "长远打算",
+  "ex": "要有长远打算。",
+  "exv": "Cần có tính toán lâu dài."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "超",
+  "pinyin": "chāo",
+  "vi": "vượt quá",
+  "col": "超过",
+  "ex": "他超过了我。",
+  "exv": "Anh ấy vượt qua tôi."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "炒",
+  "pinyin": "chǎo",
+  "vi": "xào; rang",
+  "col": "炒菜",
+  "ex": "妈妈在炒菜。",
+  "exv": "Mẹ đang xào rau."
+ },
+ {
+  "set": 287,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 2",
+  "han": "超出",
+  "pinyin": "chāochū",
+  "vi": "vượt quá",
+  "col": "超出范围",
+  "ex": "这超出了我的范围。",
+  "exv": "Việc này vượt quá phạm vi của tôi."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "炒股",
+  "pinyin": "chǎogǔ",
+  "vi": "chơi chứng khoán",
+  "col": "炒股赚钱",
+  "ex": "他炒股赚了钱。",
+  "exv": "Anh ấy chơi chứng khoán kiếm được tiền."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "撑",
+  "pinyin": "chēng",
+  "vi": "chống; đỡ",
+  "col": "撑伞",
+  "ex": "下雨了，快撑伞。",
+  "exv": "Trời mưa rồi, mau che ô."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "成",
+  "pinyin": "chéng",
+  "vi": "thành; trở thành",
+  "col": "成为",
+  "ex": "他成为了一名医生。",
+  "exv": "Anh ấy trở thành bác sĩ."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "承诺",
+  "pinyin": "chéngnuò",
+  "vi": "hứa hẹn; cam kết",
+  "col": "做出承诺",
+  "ex": "他做出了承诺。",
+  "exv": "Anh ấy đã đưa ra cam kết."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "持有",
+  "pinyin": "chíyǒu",
+  "vi": "nắm giữ; sở hữu",
+  "col": "持有股票",
+  "ex": "他持有这家公司的股票。",
+  "exv": "Anh ấy nắm giữ cổ phiếu công ty này."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "重组",
+  "pinyin": "chóngzǔ",
+  "vi": "tái cơ cấu",
+  "col": "公司重组",
+  "ex": "公司正在重组。",
+  "exv": "Công ty đang tái cơ cấu."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "除",
+  "pinyin": "chú",
+  "vi": "trừ; ngoại trừ",
+  "col": "除了我",
+  "ex": "除了我，大家都去了。",
+  "exv": "Ngoại trừ tôi, mọi người đều đi."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "串",
+  "pinyin": "chuàn",
+  "vi": "xâu; chuỗi",
+  "col": "一串葡萄",
+  "ex": "他吃了一串葡萄。",
+  "exv": "Anh ấy ăn một chùm nho."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "处处",
+  "pinyin": "chùchù",
+  "vi": "khắp nơi",
+  "col": "处处都有",
+  "ex": "这里处处都有花。",
+  "exv": "Ở đây khắp nơi đều có hoa."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "初等",
+  "pinyin": "chūděng",
+  "vi": "sơ cấp",
+  "col": "初等教育",
+  "ex": "初等教育很重要。",
+  "exv": "Giáo dục sơ cấp rất quan trọng."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "出路",
+  "pinyin": "chūlù",
+  "vi": "lối ra; đường ra",
+  "col": "找出路",
+  "ex": "大家在找出路。",
+  "exv": "Mọi người đang tìm lối ra."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "出入",
+  "pinyin": "chūrù",
+  "vi": "ra vào",
+  "col": "自由出入",
+  "ex": "他可以自由出入。",
+  "exv": "Anh ấy có thể ra vào tự do."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "此致",
+  "pinyin": "cǐzhì",
+  "vi": "kính thư (cuối thư)",
+  "col": "此致敬礼",
+  "ex": "信的最后写着“此致敬礼”。",
+  "exv": "Cuối thư viết \"kính thư\"."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "村庄",
+  "pinyin": "cūnzhuāng",
+  "vi": "làng; thôn",
+  "col": "一个村庄",
+  "ex": "山里有一个小村庄。",
+  "exv": "Trong núi có một làng nhỏ."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "待会儿",
+  "pinyin": "dāihuìr",
+  "vi": "lát nữa; chốc nữa",
+  "col": "待会儿见",
+  "ex": "待会儿见！",
+  "exv": "Lát nữa gặp nhé!"
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "单打",
+  "pinyin": "dāndǎ",
+  "vi": "đánh đơn",
+  "col": "单打比赛",
+  "ex": "单打比赛很激烈。",
+  "exv": "Thi đấu đánh đơn rất gay cấn."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "打牌",
+  "pinyin": "dǎpái",
+  "vi": "chơi bài",
+  "col": "打牌消遣",
+  "ex": "爷爷喜欢打牌消遣。",
+  "exv": "Ông nội thích chơi bài giải trí."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "都市",
+  "pinyin": "dūshì",
+  "vi": "đô thị; thành phố",
+  "col": "大都市",
+  "ex": "他生活在大都市。",
+  "exv": "Anh ấy sống ở đô thị lớn."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "番",
+  "pinyin": "fān",
+  "vi": "lần; lượt",
+  "col": "一番话",
+  "ex": "他说了一番话。",
+  "exv": "Anh ấy nói một hồi."
+ },
+ {
+  "set": 288,
+  "topic": "HSK6 — Từ và cụm từ thường dùng 3",
+  "han": "反问",
+  "pinyin": "fǎnwèn",
+  "vi": "hỏi vặn; hỏi ngược",
+  "col": "反问一句",
+  "ex": "他反问了一句。",
+  "exv": "Anh ấy hỏi vặn một câu."
+ }
+]

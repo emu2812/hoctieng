@@ -1,0 +1,1272 @@
+[
+ {
+  "topic": "ETS/IIBC: Công sở & văn phòng hằng ngày",
+  "words": [
+   {
+    "word": "badge",
+    "pos": "noun",
+    "line": 464,
+    "book_example": "You will need to get an identification badge to enter this building."
+   },
+   {
+    "word": "business hours",
+    "pos": "noun",
+    "line": 5000,
+    "book_example": "The clinic has extended its business hours."
+   },
+   {
+    "word": "inform",
+    "pos": "verb",
+    "line": 6324,
+    "book_example": "Who do I need to inform about the clients arriving on Friday?"
+   },
+   {
+    "word": "outline",
+    "pos": "verb",
+    "line": 6650,
+    "book_example": "I have outlined our specific phone needs."
+   },
+   {
+    "word": "hand out",
+    "pos": "verb",
+    "line": 7608,
+    "book_example": "I just handed out a graph summarizing our shoe store's annual sales data."
+   },
+   {
+    "word": "look over",
+    "pos": "verb",
+    "line": 7636,
+    "book_example": "Has everyone had a chance to look over the ad?"
+   },
+   {
+    "word": "formal",
+    "pos": "adjective",
+    "line": 8588,
+    "book_example": "Mentoring can be informal or formal."
+   },
+   {
+    "word": "officially",
+    "pos": "adverb",
+    "line": 9154,
+    "book_example": "You are officially invited to a second interview."
+   },
+   {
+    "word": "in-house",
+    "pos": "adjective",
+    "line": 10278,
+    "book_example": "We have 25 new laptop computers available for in-house use only."
+   },
+   {
+    "word": "in accordance with",
+    "pos": "phrase",
+    "line": 10708,
+    "book_example": "Cancellations must be made in accordance with the policy."
+   },
+   {
+    "word": "in writing",
+    "pos": "phrase",
+    "line": 10902,
+    "book_example": "The client wants all communication in writing."
+   },
+   {
+    "word": "on behalf of",
+    "pos": "phrase",
+    "line": 10974,
+    "book_example": "On behalf of our cast and crew, we hope that you enjoy tonight's production."
+   },
+   {
+    "word": "unless otherwise indicated",
+    "pos": "phrase",
+    "line": 11250,
+    "book_example": "Unless otherwise indicated, the jobs are open to students in their final year."
+   },
+   {
+    "word": "preliminary",
+    "pos": "adjective",
+    "line": 9392,
+    "book_example": "I have had a preliminary phone interview with Mr. Verma."
+   },
+   {
+    "word": "detailed",
+    "pos": "adjective",
+    "line": 8264,
+    "book_example": "For detailed directions to the new location, see the enclosed map."
+   }
+  ]
+ },
+ {
+  "topic": "ETS/IIBC: Nhân sự, tuyển dụng & quản lý",
+  "words": [
+   {
+    "word": "admission",
+    "pos": "noun",
+    "line": 196,
+    "book_example": "Admission to the event is limited to 100 participants."
+   },
+   {
+    "word": "assistant",
+    "pos": "noun",
+    "line": 382,
+    "book_example": "Her assistant drives her to the airport."
+   },
+   {
+    "word": "career",
+    "pos": "noun",
+    "line": 710,
+    "book_example": "He wants to change careers."
+   },
+   {
+    "word": "CEO",
+    "pos": "noun",
+    "line": 790,
+    "book_example": "A new CEO will be announced in November."
+   },
+   {
+    "word": "compensation",
+    "pos": "noun",
+    "line": 986,
+    "book_example": "My publisher is prepared to offer generous compensation."
+   },
+   {
+    "word": "division",
+    "pos": "noun",
+    "line": 1500,
+    "book_example": "We are looking for a programmer to join our new video-game division."
+   },
+   {
+    "word": "intern",
+    "pos": "noun",
+    "line": 2406,
+    "book_example": "Most interns find the work challenging but very rewarding."
+   },
+   {
+    "word": "nomination",
+    "pos": "noun",
+    "line": 2964,
+    "book_example": "The nominations were announced on Tuesday."
+   },
+   {
+    "word": "president",
+    "pos": "noun",
+    "line": 3484,
+    "book_example": "I might be able to make an exception if our president approves it."
+   },
+   {
+    "word": "payroll",
+    "pos": "noun",
+    "line": 3208,
+    "book_example": "We'll be moving over to a new payroll system."
+   },
+   {
+    "word": "collaborate",
+    "pos": "verb",
+    "line": 5576,
+    "book_example": "They have been collaborating On â research project."
+   },
+   {
+    "word": "encourage",
+    "pos": "verb",
+    "line": 5944,
+    "book_example": "We Strongly encourage you to continue your Work."
+   },
+   {
+    "word": "retain",
+    "pos": "verb",
+    "line": 7144,
+    "book_example": "We wanted to retain primary control of the product."
+   },
+   {
+    "word": "hands-on",
+    "pos": "adjective",
+    "line": 10270,
+    "book_example": "Hands-on training will help you improve your knife skills."
+   },
+   {
+    "word": "establishment",
+    "pos": "noun",
+    "line": 1726,
+    "book_example": "This local establishment presents its guests with an especially relaxing dining experience."
+   }
+  ]
+ },
+ {
+  "topic": "ETS/IIBC: Tài chính, kinh doanh & hiệu quả",
+  "words": [
+   {
+    "word": "analysis",
+    "pos": "noun",
+    "line": 290,
+    "book_example": "I know you did most of the market analysis."
+   },
+   {
+    "word": "economy",
+    "pos": "noun",
+    "line": 1596,
+    "book_example": "The nation's economy is growing at its fastest pace in five years."
+   },
+   {
+    "word": "entrepreneur",
+    "pos": "noun",
+    "line": 1686,
+    "book_example": "He wants to support entrepreneurs in his hometown."
+   },
+   {
+    "word": "expansion",
+    "pos": "noun",
+    "line": 1788,
+    "book_example": "The city of Cordova will soon start a road expansion."
+   },
+   {
+    "word": "grant",
+    "pos": "noun",
+    "line": 2132,
+    "book_example": "She has been selected to receive a grant."
+   },
+   {
+    "word": "industry",
+    "pos": "noun",
+    "line": 2298,
+    "book_example": "I've been in this industry a long time."
+   },
+   {
+    "word": "agriculture",
+    "pos": "noun",
+    "line": 248,
+    "book_example": "Most residents of Vilica rely on agriculture for their livelihood."
+   },
+   {
+    "word": "calculate",
+    "pos": "verb",
+    "line": 5524,
+    "book_example": "The budget Was incorrectly Calculated."
+   },
+   {
+    "word": "double",
+    "pos": "verb",
+    "line": 5896,
+    "book_example": "Since you began aş Executive Chef in December. Our Sales have more than doubled."
+   },
+   {
+    "word": "exceed",
+    "pos": "verb",
+    "line": 6004,
+    "book_example": "Article Submissions Should not exceed 3,000 Words."
+   },
+   {
+    "word": "reduce",
+    "pos": "verb",
+    "line": 6946,
+    "book_example": "Upgrading to energy-efficient appliances in the workplace eventually reduces utility costs."
+   },
+   {
+    "word": "commercial",
+    "pos": "adjective",
+    "line": 8048,
+    "book_example": "The Korea-based commercial airline will begin offering additional international flights."
+   },
+   {
+    "word": "in cash",
+    "pos": "phrase",
+    "line": 10750,
+    "book_example": "The deposit was paid in cash."
+   },
+   {
+    "word": "fund-raising",
+    "pos": "adjective",
+    "line": 10258,
+    "book_example": "She has attended this fund-raising event for several years."
+   },
+   {
+    "word": "spending",
+    "pos": "noun",
+    "line": 4344,
+    "book_example": "She reduced corporate Spending."
+   }
+  ]
+ },
+ {
+  "topic": "ETS/IIBC: Du lịch, khách sạn & đi lại",
+  "words": [
+   {
+    "word": "getaway",
+    "pos": "noun",
+    "line": 2104,
+    "book_example": "The package tour will attract people who just want a short getaway."
+   },
+   {
+    "word": "ocean",
+    "pos": "noun",
+    "line": 3004,
+    "book_example": "The hotel offers spectacular views of the ocean."
+   },
+   {
+    "word": "parking",
+    "pos": "noun",
+    "line": 3120,
+    "book_example": "Is there parking available for my car?"
+   },
+   {
+    "word": "roadway",
+    "pos": "noun",
+    "line": 4108,
+    "book_example": "The roadway is full of vehicles."
+   },
+   {
+    "word": "stay",
+    "pos": "noun",
+    "line": 4400,
+    "book_example": "I hope you enjoy your stay in the Gity."
+   },
+   {
+    "word": "accommodate",
+    "pos": "verb",
+    "line": 5150,
+    "book_example": "The new banquet hall Can accommodate 300 guests."
+   },
+   {
+    "word": "seat",
+    "pos": "verb",
+    "line": 7192,
+    "book_example": "Customers are waiting to be seated."
+   },
+   {
+    "word": "speed",
+    "pos": "verb",
+    "line": 7278,
+    "book_example": "Multifunction printers speed work flow because they are easy to operate."
+   },
+   {
+    "word": "aboard",
+    "pos": "adverb",
+    "line": 7760,
+    "book_example": "We are looking for food servers to work aboard our many vessels."
+   },
+   {
+    "word": "overseas",
+    "pos": "adverb",
+    "line": 9260,
+    "book_example": "I'm being transferred overseas in about a year."
+   },
+   {
+    "word": "scenic",
+    "pos": "adjective",
+    "line": 9710,
+    "book_example": "We have several scenic bike paths nearby."
+   },
+   {
+    "word": "on one's way to",
+    "pos": "phrase",
+    "line": 11008,
+    "book_example": "I'm on my way to a conference for managers."
+   },
+   {
+    "word": "out of town",
+    "pos": "phrase",
+    "line": 11102,
+    "book_example": "She's been out of town, but she'll be back this morning."
+   },
+   {
+    "word": "far",
+    "pos": "adjective",
+    "line": 8536,
+    "book_example": "The venue is too far away."
+   }
+  ]
+ },
+ {
+  "topic": "ETS/IIBC: Thiết bị, máy móc & công nghệ",
+  "words": [
+   {
+    "word": "electronics",
+    "pos": "noun",
+    "line": 1634,
+    "book_example": "We'll take your used electronics and recycle them for you."
+   },
+   {
+    "word": "filter",
+    "pos": "noun",
+    "line": 1902,
+    "book_example": "This water filter improves the taste and quality of drinking water."
+   },
+   {
+    "word": "manual",
+    "pos": "noun",
+    "line": 2750,
+    "book_example": "Please read this manual before tomorrow's training session."
+   },
+   {
+    "word": "plastic",
+    "pos": "noun",
+    "line": 3274,
+    "book_example": "The man is wrapping boxes in plastic."
+   },
+   {
+    "word": "programming",
+    "pos": "noun",
+    "line": 3586,
+    "book_example": "took Some courses ín computer programming."
+   },
+   {
+    "word": "version",
+    "pos": "noun",
+    "line": 4816,
+    "book_example": "We have â more recent version."
+   },
+   {
+    "word": "block",
+    "pos": "verb",
+    "line": 5474,
+    "book_example": "The car is blocking access to the kitchen entrance."
+   },
+   {
+    "word": "customize",
+    "pos": "verb",
+    "line": 5766,
+    "book_example": "We can customize tours for specia! groups by tour length and type of attractions."
+   },
+   {
+    "word": "load",
+    "pos": "verb",
+    "line": 6464,
+    "book_example": "Could you help me load the food into the delivery van?"
+   },
+   {
+    "word": "turn on",
+    "pos": "verb",
+    "line": 7716,
+    "book_example": "Can you turn on the projector?"
+   },
+   {
+    "word": "interactive",
+    "pos": "adjective",
+    "line": 8812,
+    "book_example": "His interactive teaching style made the experience a lot of fun."
+   },
+   {
+    "word": "state-of-the-art",
+    "pos": "adjective",
+    "line": 10334,
+    "book_example": "Our storage facility has state-of-the-art security systems."
+   },
+   {
+    "word": "slot",
+    "pos": "noun",
+    "line": 4294,
+    "book_example": "Write your name in the time slots that you'l! be available t0 Work."
+   }
+  ]
+ },
+ {
+  "topic": "ETS/IIBC: Ăn uống & sức khỏe",
+  "words": [
+   {
+    "word": "clinic",
+    "pos": "noun",
+    "line": 916,
+    "book_example": "I've been to your dental clinic before."
+   },
+   {
+    "word": "relief",
+    "pos": "noun",
+    "line": 3890,
+    "book_example": "It Was ä relief to find a Carry-on that offers adequate protection."
+   },
+   {
+    "word": "stress",
+    "pos": "verb",
+    "line": 7324,
+    "book_example": "She stressed that the items absolutely must be ready on time."
+   },
+   {
+    "word": "pharmaceutical",
+    "pos": "adjective",
+    "line": 9334,
+    "book_example": "We're running low on many of your pharmaceutical products."
+   },
+   {
+    "word": "cookware",
+    "pos": "noun",
+    "line": 1136,
+    "book_example": "Some cookware has been left on a stove."
+   },
+   {
+    "word": "cuisine",
+    "pos": "noun",
+    "line": 1258,
+    "book_example": "He is interested in Chinese cuisine."
+   },
+   {
+    "word": "diner",
+    "pos": "noun",
+    "line": 1444,
+    "book_example": "The restaurant is full of diners."
+   },
+   {
+    "word": "luncheon",
+    "pos": "noun",
+    "line": 2698,
+    "book_example": "We'd like to hold the luncheon during the last week of August."
+   },
+   {
+    "word": "refreshment",
+    "pos": "noun",
+    "line": 3808,
+    "book_example": "Refreshments are available for purchase during the intermission."
+   },
+   {
+    "word": "active",
+    "pos": "adjective",
+    "line": 7818,
+    "book_example": "He is active on social media."
+   }
+  ]
+ },
+ {
+  "topic": "ETS/IIBC: Mua sắm & cửa hàng",
+  "words": [
+   {
+    "word": "cosmetics",
+    "pos": "noun",
+    "line": 1172,
+    "book_example": "All Farica cosmetics can now be purchased from our online store."
+   },
+   {
+    "word": "fabric",
+    "pos": "noun",
+    "line": 1848,
+    "book_example": "We test every fabric to be sure it is stain resistant."
+   },
+   {
+    "word": "seller",
+    "pos": "noun",
+    "line": 4228,
+    "book_example": "With export exceeding 40 percent annually. the product is Our biggest seller Overseas."
+   },
+   {
+    "word": "tag",
+    "pos": "noun",
+    "line": 4482,
+    "book_example": "These Sandals look great, but can't find ä price tag."
+   },
+   {
+    "word": "textile",
+    "pos": "noun",
+    "line": 4542,
+    "book_example": "Loma Industries Ltd. is an India-based company engaged ín the production of textiles."
+   },
+   {
+    "word": "purchase",
+    "pos": "verb",
+    "line": 6848,
+    "book_example": ""
+   },
+   {
+    "word": "casual",
+    "pos": "adjective",
+    "line": 7996,
+    "book_example": "Both serious and casual runners are invited to take part in our races."
+   },
+   {
+    "word": "best-selling",
+    "pos": "adjective",
+    "line": 10234,
+    "book_example": "He is a best-selling author."
+   },
+   {
+    "word": "decoration",
+    "pos": "noun",
+    "line": 1334,
+    "book_example": "She will add some decorations to the room."
+   },
+   {
+    "word": "furnishing",
+    "pos": "noun",
+    "line": 2058,
+    "book_example": "You can count on our fine quality furnishings to set your offices apart."
+   }
+  ]
+ },
+ {
+  "topic": "ETS/IIBC: Nhà ở, xây dựng & sửa chữa",
+  "words": [
+   {
+    "word": "architect",
+    "pos": "noun",
+    "line": 320,
+    "book_example": "I'm pleased to introduce the chief architect for the project, Mr. Anthony Choi."
+   },
+   {
+    "word": "brick",
+    "pos": "noun",
+    "line": 608,
+    "book_example": "People are putting bricks in a pile."
+   },
+   {
+    "word": "construction",
+    "pos": "noun",
+    "line": 1068,
+    "book_example": "Main Street is closed for construction."
+   },
+   {
+    "word": "doorway",
+    "pos": "noun",
+    "line": 1542,
+    "book_example": "A framed picture is hanging above the doorway."
+   },
+   {
+    "word": "ladder",
+    "pos": "noun",
+    "line": 2528,
+    "book_example": "The man is putting away the ladder."
+   },
+   {
+    "word": "lawn",
+    "pos": "noun",
+    "line": 2562,
+    "book_example": "A truck is parked on a lawn."
+   },
+   {
+    "word": "mechanic",
+    "pos": "noun",
+    "line": 2836,
+    "book_example": "I'm not sure what was wrong with the car, but the mechanics were able to fix it."
+   },
+   {
+    "word": "railing",
+    "pos": "noun",
+    "line": 3732,
+    "book_example": "He is holding onto a railing."
+   },
+   {
+    "word": "resident",
+    "pos": "noun",
+    "line": 3980,
+    "book_example": "She is ä resident oí Vancouver."
+   },
+   {
+    "word": "restoration",
+    "pos": "noun",
+    "line": 4050,
+    "book_example": "Mr. Goodman is Supervising the building restoration."
+   },
+   {
+    "word": "utility",
+    "pos": "noun",
+    "line": 4744,
+    "book_example": "The monthly rent includes äl! utilities, With the exception of telephone and cable charges."
+   },
+   {
+    "word": "walkway",
+    "pos": "noun",
+    "line": 4864,
+    "book_example": "They're taking ä Stroll along ä Walkway."
+   },
+   {
+    "word": "sweep",
+    "pos": "verb",
+    "line": 7406,
+    "book_example": "She's sweeping the deck."
+   },
+   {
+    "word": "upstairs",
+    "pos": "adjective",
+    "line": 10050,
+    "book_example": "Let me try out the audiovisual equipment in the upstairs boardroom."
+   }
+  ]
+ },
+ {
+  "topic": "ETS/IIBC: Giải trí, văn hóa & thể thao",
+  "words": [
+   {
+    "word": "author",
+    "pos": "noun",
+    "line": 428,
+    "book_example": "She is the author of several dessert cookbooks."
+   },
+   {
+    "word": "biography",
+    "pos": "noun",
+    "line": 550,
+    "book_example": "You can find a full biography for each one of our doctors on our Web site."
+   },
+   {
+    "word": "celebrity",
+    "pos": "noun",
+    "line": 782,
+    "book_example": "A celebrity will give a speech."
+   },
+   {
+    "word": "creation",
+    "pos": "noun",
+    "line": 1218,
+    "book_example": "All pieces in this exhibition are Mr. Goodman's original creations."
+   },
+   {
+    "word": "gym",
+    "pos": "noun",
+    "line": 2174,
+    "book_example": "Isn't the gym open 24 hours?"
+   },
+   {
+    "word": "historian",
+    "pos": "noun",
+    "line": 2228,
+    "book_example": "Only historians will understand the talk."
+   },
+   {
+    "word": "prize",
+    "pos": "noun",
+    "line": 3514,
+    "book_example": "She received a prize upon Winning."
+   },
+   {
+    "word": "tournament",
+    "pos": "noun",
+    "line": 4598,
+    "book_example": "Registration for this year's tournament is Open from March to April."
+   },
+   {
+    "word": "entertaining",
+    "pos": "adjective",
+    "line": 8402,
+    "book_example": "We hope you will find the topics both entertaining and beneficial."
+   },
+   {
+    "word": "outdoor",
+    "pos": "adjective",
+    "line": 9212,
+    "book_example": "Diners are sitting in an outdoor café."
+   },
+   {
+    "word": "spectacular",
+    "pos": "adjective",
+    "line": 9810,
+    "book_example": "The spectacular view from the bridge is one of my favorites in the area."
+   },
+   {
+    "word": "institute",
+    "pos": "noun",
+    "line": 2364,
+    "book_example": "I'm going to start taking classes at the Shimizu Culinary Institute."
+   },
+   {
+    "word": "librarian",
+    "pos": "noun",
+    "line": 2624,
+    "book_example": "The librarian will respond to requests soon."
+   },
+   {
+    "word": "exceptional",
+    "pos": "adjective",
+    "line": 8484,
+    "book_example": "Thanks again for your exceptional work."
+   }
+  ]
+ },
+ {
+  "topic": "ETS/IIBC: Thành phố, thời gian & truyền thông",
+  "words": [
+   {
+    "word": "chat",
+    "pos": "noun",
+    "line": 858,
+    "book_example": "I would be happy to speak to you online by video chat instead."
+   },
+   {
+    "word": "forum",
+    "pos": "noun",
+    "line": 1992,
+    "book_example": "She is a forum moderator."
+   },
+   {
+    "word": "journal",
+    "pos": "noun",
+    "line": 2488,
+    "book_example": "The journal has been available for two years."
+   },
+   {
+    "word": "later",
+    "pos": "adjective",
+    "line": 8888,
+    "book_example": "Other sessions will be held at a later date."
+   },
+   {
+    "word": "local",
+    "pos": "adjective",
+    "line": 8944,
+    "book_example": "They offer items made from local farm ingredients."
+   },
+   {
+    "word": "previous",
+    "pos": "adjective",
+    "line": 9430,
+    "book_example": "Applicants should have previous work experience."
+   },
+   {
+    "word": "public",
+    "pos": "adjective",
+    "line": 9508,
+    "book_example": "The book is useful for people with varying abilities in public speaking."
+   },
+   {
+    "word": "surrounding",
+    "pos": "adjective",
+    "line": 9910,
+    "book_example": "The lodge offers easy access to the surrounding forests and rivers."
+   },
+   {
+    "word": "at the moment",
+    "pos": "phrase",
+    "line": 10564,
+    "book_example": "All of our receptionists are assisting other patients at the moment."
+   },
+   {
+    "word": "down the street",
+    "pos": "phrase",
+    "line": 10598,
+    "book_example": "A competing grocery store chain just opened a location down the street."
+   },
+   {
+    "word": "for the duration of",
+    "pos": "phrase",
+    "line": 10670,
+    "book_example": "For the duration of Ms. Dernal's leave, her corporate account will be overseen by Jian Wu."
+   },
+   {
+    "word": "to date",
+    "pos": "phrase",
+    "line": 11214,
+    "book_example": "To date, we have received your résumé and application form."
+   },
+   {
+    "word": "annual",
+    "pos": "adjective",
+    "line": 7904,
+    "book_example": "Our company's annual health fair will be taking place next week."
+   },
+   {
+    "word": "feature",
+    "pos": "verb",
+    "line": 6110,
+    "book_example": "The exhibitions feature works by artists from the Caribbean."
+   },
+   {
+    "word": "current",
+    "pos": "adjective",
+    "line": 8204,
+    "book_example": "I'll assign the week's writer based on people's availability and current workload."
+   }
+  ]
+ },
+ {
+  "topic": "ETS/IIBC: Đời sống hằng ngày & thay đổi",
+  "words": [
+   {
+    "word": "transition",
+    "pos": "noun",
+    "line": 4644,
+    "book_example": "The transition is expected to take place Over the next two years."
+   },
+   {
+    "word": "trouble",
+    "pos": "noun",
+    "line": 4706,
+    "book_example": "She had trouble Wvith her car."
+   },
+   {
+    "word": "deserve",
+    "pos": "verb",
+    "line": 5828,
+    "book_example": "He thinks he deserves â promotion."
+   },
+   {
+    "word": "misplace",
+    "pos": "verb",
+    "line": 6558,
+    "book_example": "He has misplaced some important files."
+   },
+   {
+    "word": "preserve",
+    "pos": "verb",
+    "line": 6774,
+    "book_example": "Our new line of fruit juices preserves the natural taste of the fruit they are based on."
+   },
+   {
+    "word": "recall",
+    "pos": "verb",
+    "line": 6894,
+    "book_example": "As you may recall, your sales representative spoke to me at length about our needs."
+   },
+   {
+    "word": "remove",
+    "pos": "verb",
+    "line": 7004,
+    "book_example": "You'll need to remove this tree so it doesn't damage the fence as it grows."
+   },
+   {
+    "word": "shorten",
+    "pos": "verb",
+    "line": 7236,
+    "book_example": "He will shorten a business trip."
+   },
+   {
+    "word": "keep up",
+    "pos": "verb",
+    "line": 7618,
+    "book_example": "I've been working hard to keep up with all the different deadlines."
+   },
+   {
+    "word": "afterward",
+    "pos": "adverb",
+    "line": 7864,
+    "book_example": "Afterward, we'll meet back on the boat and we'll depart for Bayside Port."
+   },
+   {
+    "word": "eager",
+    "pos": "adjective",
+    "line": 8334,
+    "book_example": "He is eager to fly new routes."
+   },
+   {
+    "word": "eventually",
+    "pos": "adverb",
+    "line": 8464,
+    "book_example": "He eventually agreed to have his niece set up shop in his warehouse."
+   },
+   {
+    "word": "hopefully",
+    "pos": "adverb",
+    "line": 8720,
+    "book_example": "Hopefully, we can get lower rates."
+   },
+   {
+    "word": "willing",
+    "pos": "adjective",
+    "line": 10180,
+    "book_example": "Applicants must live in or be willing to relocate to Ottawa."
+   },
+   {
+    "word": "no longer",
+    "pos": "phrase",
+    "line": 10938,
+    "book_example": "She no longer works there."
+   },
+   {
+    "word": "on time",
+    "pos": "phrase",
+    "line": 11048,
+    "book_example": "He expects to arrive on time."
+   },
+   {
+    "word": "tend",
+    "pos": "verb",
+    "line": 7434,
+    "book_example": "Many of the dishes at the bistro tend to be of varying quality."
+   }
+  ]
+ },
+ {
+  "topic": "ETS/IIBC: Từ mô tả: tính từ & danh từ",
+  "words": [
+   {
+    "word": "fit",
+    "pos": "noun",
+    "line": 1938,
+    "book_example": "The convention hall wasn't the right fit for this event."
+   },
+   {
+    "word": "maximum",
+    "pos": "noun",
+    "line": 2788,
+    "book_example": "I understand there is a maximum of 10 people allowed for the session."
+   },
+   {
+    "word": "minimum",
+    "pos": "noun",
+    "line": 2908,
+    "book_example": "The club will officially meet after a minimum of seven members have joined."
+   },
+   {
+    "word": "option",
+    "pos": "noun",
+    "line": 3042,
+    "book_example": "Employees have the option of attending a training class or completing an online tutorial."
+   },
+   {
+    "word": "possibility",
+    "pos": "noun",
+    "line": 3396,
+    "book_example": "I'm very excited about the possibility of working with you."
+   },
+   {
+    "word": "premise",
+    "pos": "noun",
+    "line": 3434,
+    "book_example": "An inspector from the fire department Wil! be checking the premises tomorrow."
+   },
+   {
+    "word": "able",
+    "pos": "adjective",
+    "line": 7752,
+    "book_example": "Would you be able to come in next week?"
+   },
+   {
+    "word": "confusing",
+    "pos": "adjective",
+    "line": 8110,
+    "book_example": "The reservation process was confusing."
+   },
+   {
+    "word": "minor",
+    "pos": "adjective",
+    "line": 9006,
+    "book_example": "Minor problems with the machine will be fixed soon."
+   },
+   {
+    "word": "numerous",
+    "pos": "adjective",
+    "line": 9136,
+    "book_example": "Volunteers will plant numerous seedlings along the road in the coming year."
+   },
+   {
+    "word": "related",
+    "pos": "adjective",
+    "line": 9594,
+    "book_example": "Your web site appears to be a very comprehensive resource for travel articles and related news about India."
+   },
+   {
+    "word": "remaining",
+    "pos": "adjective",
+    "line": 9640,
+    "book_example": "All remaining performances this season are sold out."
+   },
+   {
+    "word": "top",
+    "pos": "adjective",
+    "line": 9982,
+    "book_example": "The Yunof brand of teas is among the top five best-selling brands."
+   },
+   {
+    "word": "visible",
+    "pos": "adjective",
+    "line": 10118,
+    "book_example": "Make sure the slip is visible through your windshield."
+   },
+   {
+    "word": "substantial",
+    "pos": "adjective",
+    "line": 9870,
+    "book_example": "Books will be available for purchase at a substantial discount."
+   }
+  ]
+ },
+ {
+  "topic": "ETS/IIBC: Từ mô tả: động từ, trạng từ & từ nối",
+  "words": [
+   {
+    "word": "affect",
+    "pos": "verb",
+    "line": 5222,
+    "book_example": "Rain haş affected driving conditions."
+   },
+   {
+    "word": "anticipate",
+    "pos": "verb",
+    "line": 5272,
+    "book_example": "You should anticipate an approva! process taking approximately eight Weeks."
+   },
+   {
+    "word": "assure",
+    "pos": "verb",
+    "line": 5364,
+    "book_example": "Mr. Danforth has assured ūş that he can complete the project by himself."
+   },
+   {
+    "word": "contain",
+    "pos": "verb",
+    "line": 5684,
+    "book_example": "Gift receipts do not contain prices."
+   },
+   {
+    "word": "focus",
+    "pos": "verb",
+    "line": 6162,
+    "book_example": "The Mumbai center will focus on running quality-control checks."
+   },
+   {
+    "word": "permit",
+    "pos": "verb",
+    "line": 6684,
+    "book_example": "This maintenance period will permit us to do a full backup of the system."
+   },
+   {
+    "word": "possess",
+    "pos": "verb",
+    "line": 6724,
+    "book_example": "Applicants should possess knowledge of current trends in technology."
+   },
+   {
+    "word": "vary",
+    "pos": "verb",
+    "line": 7516,
+    "book_example": "Tour times vary by season."
+   },
+   {
+    "word": "commonly",
+    "pos": "adverb",
+    "line": 8058,
+    "book_example": "We are looking for recipes characterized by commonly available ingredients."
+   },
+   {
+    "word": "directly",
+    "pos": "adverb",
+    "line": 8284,
+    "book_example": "This information is coming directly from the client."
+   },
+   {
+    "word": "largely",
+    "pos": "adverb",
+    "line": 8866,
+    "book_example": "My decision was largely due to my desire to work in Newcastle."
+   },
+   {
+    "word": "properly",
+    "pos": "adverb",
+    "line": 9482,
+    "book_example": "His phone is not working properly."
+   },
+   {
+    "word": "respectively",
+    "pos": "adverb",
+    "line": 9680,
+    "book_example": "Options B and D were chosen by only 10 and 7 respondents, respectively."
+   },
+   {
+    "word": "slightly",
+    "pos": "adverb",
+    "line": 9768,
+    "book_example": "This bike has a slightly different feel from last year's machine."
+   },
+   {
+    "word": "alongside",
+    "pos": "other",
+    "line": 7874,
+    "book_example": "A row of trees has been planted alongside the fence."
+   },
+   {
+    "word": "none",
+    "pos": "other",
+    "line": 9114,
+    "book_example": "None of the brands are artificially flavored."
+   },
+   {
+    "word": "unless",
+    "pos": "other",
+    "line": 10022,
+    "book_example": "Tickets are nonrefundable and nonexchangeable unless a performance is canceled."
+   }
+  ]
+ },
+ {
+  "topic": "ETS/IIBC: Cụm diễn đạt thông dụng",
+  "words": [
+   {
+    "word": "a couple of",
+    "pos": "phrase",
+    "line": 10376,
+    "book_example": "I have a couple of hours free in the afternoon."
+   },
+   {
+    "word": "after all",
+    "pos": "phrase",
+    "line": 10414,
+    "book_example": "It looks like we can't have the yoga courses after all."
+   },
+   {
+    "word": "apart from",
+    "pos": "phrase",
+    "line": 10450,
+    "book_example": "Apart from some noise, the second floor should not be affected by construction."
+   },
+   {
+    "word": "as long as",
+    "pos": "phrase",
+    "line": 10490,
+    "book_example": "There's a 30-day refund policy, as long as the item hasn't been worn."
+   },
+   {
+    "word": "at least",
+    "pos": "phrase",
+    "line": 10528,
+    "book_example": "You should arrive at least an hour before your presentation."
+   },
+   {
+    "word": "except for",
+    "pos": "phrase",
+    "line": 10634,
+    "book_example": "You can expect delays on most local roads except for Highway 165."
+   },
+   {
+    "word": "in detail",
+    "pos": "phrase",
+    "line": 10788,
+    "book_example": "Now I am going to describe all of the problems in detail."
+   },
+   {
+    "word": "in particular",
+    "pos": "phrase",
+    "line": 10834,
+    "book_example": "I'll tell you about two sculptures in particular."
+   },
+   {
+    "word": "in spite of",
+    "pos": "phrase",
+    "line": 10868,
+    "book_example": "In spite of its lack of a large conference center, Stone City is a good choice for the meeting."
+   },
+   {
+    "word": "quite a few",
+    "pos": "phrase",
+    "line": 11142,
+    "book_example": "There are quite a few extra vegetables that aren't on our usual order list."
+   },
+   {
+    "word": "side by side",
+    "pos": "phrase",
+    "line": 11176,
+    "book_example": "They're walking side by side."
+   },
+   {
+    "word": "improvement",
+    "pos": "noun",
+    "line": 2258,
+    "book_example": "There's always room for improvement."
+   },
+   {
+    "word": "quantity",
+    "pos": "noun",
+    "line": 3686,
+    "book_example": "The back issues are available in Iimited quantities."
+   },
+   {
+    "word": "saving",
+    "pos": "noun",
+    "line": 4192,
+    "book_example": "We Should expect to $ee â 15 percent annua! Savings On office Supplies."
+   },
+   {
+    "word": "moreover",
+    "pos": "adverb",
+    "line": 9026,
+    "book_example": "Moreover, we will be hiring a consultant to help us develop ideas."
+   },
+   {
+    "word": "nevertheless",
+    "pos": "adverb",
+    "line": 9094,
+    "book_example": "Nevertheless, the mayor remains content with the decision."
+   }
+  ]
+ }
+]

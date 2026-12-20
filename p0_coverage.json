@@ -1,0 +1,582 @@
+{
+ "version": 2,
+ "updated": "2026-12-19",
+ "source": "AUDIT_VIDEO_GAME.md §4.2 (doi chieu 65/65 video day, 19/12/2026) + §5.2 (12 nhom bat buoc chi co trong video)",
+ "note": "mandatory=true: diem day bat buoc — chi tinh DU khi written=true (quyet Linh 12:51/13:03 19/12). mandatory=false: video giai tri/tu lieu — chi co trong video thi duoc, khong tinh la thieu. written='partial': co mot phan chu viet, chua du — cổng tính là FAIL cho điểm mandatory. v308 (19/12): 8 điểm flip written=true (tc-w2, tc-w3, tc-w5, tp-w8, tp-w9, tp-w10b, tp-w10c, tp-w17b — đo bằng nội dung thật trong cây, xem v308_evidence từng điểm); thêm tp-w12/tp-w18 (video mới A5, không có trong baseline v307). Còn 6 điểm false (en-w3, en-w5, en-w9, en-w15, tp-w1, tp-w14) + 1 partial (zh-w7) — phạm vi Đợt B.",
+ "points": {
+  "en-e2": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Học tiếng Anh qua phim Friends: Ross suýt tỏ tình với Rachel trong đêm mất điện | S1 phần 8"
+  },
+  "en-e3": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Học tiếng Anh qua phim Friends: Ross dạy Rachel giặt đồ lần đầu | S1 phần 6"
+  },
+  "en-e4": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "TẬP 4 - P1 Học tiếng anh qua phim Friends. Câu điều kiện, giao tiếp hàng ngày"
+  },
+  "en-w1": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "IELTS Listening: Multiple Choice (Single answer)"
+  },
+  "en-w10": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Tổng ôn Task 2 Writing 2 dạng chính cho các bạn sắp thi IELTS"
+  },
+  "en-w11": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Khóa học IELTS Speaking online Unit 2: Tổng quan và chiến thuật Speaking Part 1"
+  },
+  "en-w12": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "IELTS Reading: True False Notgiven hoặc Yes/No/Notgiven"
+  },
+  "en-w13": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "IELTS SPEAKING: HOW TO INTRODUCE YOURSELF"
+  },
+  "en-w14": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "XỬ GỌN Dạng bài True/ False/ Not Given (2 yếu tố để KHÔNG BAO GIỜ SAI)"
+  },
+  "en-w15": {
+   "written": false,
+   "video": true,
+   "mandatory": true,
+   "topic": "Chia se kinh nghiem thi Speaking 7.5 (dang ke chuyen)"
+  },
+  "en-w16": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Tự học IELTS Writing online unit 4: Writing Task 1 - Bar Chart (60 phút)"
+  },
+  "en-w2": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "IELTS Writing online - Unit 1: Tổng quan IELTS Writing"
+  },
+  "en-w3": {
+   "written": false,
+   "video": true,
+   "mandatory": true,
+   "topic": "Bai cham Writing mau (de kho cu the + cham bai hoc vien)"
+  },
+  "en-w4": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Xử lí full 2 task Writing cùng Huy Forum 9.0 IELTS"
+  },
+  "en-w5": {
+   "written": false,
+   "video": true,
+   "mandatory": true,
+   "topic": "Lo trinh on Writing cap toc dat 6.5"
+  },
+  "en-w6": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Hướng dẫn làm các dạng bài IELTS Writing Task 2"
+  },
+  "en-w7": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "IELTS Writing Task 2 đơn giản hóa: Paraphrasing - Mở bài - Example - Kết bài"
+  },
+  "en-w8": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Tự học IELTS từ 0 lên 7.5: lộ trình và tài liệu miễn phí"
+  },
+  "en-w9": {
+   "written": false,
+   "video": true,
+   "mandatory": true,
+   "topic": "De Task 2 'Ideal Society' (vi du minh hoa)"
+  },
+  "tc-e1": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "[Vietsub - Kara] Let It Go - Idina Menzel [From \"Frozen\"]"
+  },
+  "tc-e2": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Frozen - Let It Go (Cover by Feng Timo - Phùng Đề Mạc - 冯提莫) [Vietsub]"
+  },
+  "tc-e3": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Friends 48: Học Tiếng Anh giao tiếp (Level A2+) - Make it on my own"
+  },
+  "tc-e4": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Tập 4 - p2 Cách HỌC TIẾNG ANH nhớ lâu TỪ VỰNG cùng phim Friends. Lần đầu nhận lương của Rachel"
+  },
+  "tc-e5": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Học tiếng Anh qua phim Friends: Rachel đi ăn trưa lại với vị hôn phu cũ Barry | S1 phần 30 (A2–B1)"
+  },
+  "tc-w1": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "600 từ vựng TOEIC thường gặp nhất, phần 1"
+  },
+  "tc-w10": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "600 Từ vựng TOEIC - Lesson 6: Computers"
+  },
+  "tc-w11": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "MAX ĐIỂM TOEIC READING PART 6 | CẬP NHẬT ĐỀ TOEIC 2026 | MS THẮM TOEIC"
+  },
+  "tc-w12": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "600 Từ vựng TOEIC - Lesson 9: Electronics"
+  },
+  "tc-w13": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "600 Từ vựng TOEIC - Lesson 10: Correspondence"
+  },
+  "tc-w14": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "600 Từ vựng TOEIC - Lesson 4: Business Planning"
+  },
+  "tc-w15": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "600 Từ vựng TOEIC - Lesson 3: Warranties"
+  },
+  "tc-w16": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "GIẢI ĐỀ TOEIC - CHỮA BÀI TẬP TỪ LOẠI TỔNG HỢP (Part 2)"
+  },
+  "tc-w2": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Chien thuat Nghe Part 1 — CHUA XAC MINH DU",
+   "v308_evidence": "TC_STRATEGY[0] 'Chiến thuật Nghe Part 1 — Mô tả tranh' (A1a v308): explain 882 ký tự + quiz 6 câu, bước x0 trong chặng 450."
+  },
+  "tc-w3": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Chien thuat Nghe Part 2 — CHUA XAC MINH DU",
+   "v308_evidence": "TC_STRATEGY[1] 'Chiến thuật Nghe Part 2 — Hỏi và đáp' (A1a v308): explain 1023 ký tự + quiz 6 câu, bước x1 trong chặng 450."
+  },
+  "tc-w4": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Bài 1 — Mẹo làm Part 5 TOEIC nhanh nhất"
+  },
+  "tc-w5": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Quy tac phan biet tinh tu -ING/-ED",
+   "v308_evidence": "TC_GRAMMAR g34 'Phân từ làm tính từ — interested/interesting' (có từ v213, trước file phủ này): explain Ví dụ trước + Quy tắc -ed/-ing + examples + rule + mistakes + quiz 6. File phủ ghi false là sai — nội dung viết đã có."
+  },
+  "tc-w6": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Bài 5 — Mẹo chia động từ dựa vào chủ ngữ luôn đúng"
+  },
+  "tc-w7": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Bài 9 — Trạng từ cực hay gặp và dễ gây nhầm lẫn trong TOEIC"
+  },
+  "tc-w8": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "600 Từ vựng TOEIC - Lesson 1: Contracts"
+  },
+  "tc-w9": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "600 Từ vựng TOEIC - Lesson 5: Conferences"
+  },
+  "tp-e1": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "BTS “IDOL” Official MV [VIETSUB + ENGSUB]"
+  },
+  "tp-e10": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Gọi điện rủ đi ăn thịt nướng — Hội thoại tiếng Hàn (akapinn 한국어)"
+  },
+  "tp-e2": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "BTS “No More Dream” MV [VIETSUB + KARA]"
+  },
+  "tp-e3": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "BTS's TRIP EP.1 [VIETSUB]"
+  },
+  "tp-e4": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "[Vietsub] INVU – TAEYEON"
+  },
+  "tp-e5": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Flower – Punchnello ft. Jay Park [Vietsub]"
+  },
+  "tp-e6": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Song ngữ Hàn Việt - Xin chào Ja Doo Tập 1 | Tên mình là Choi Ja Doo - 안녕 자두야"
+  },
+  "tp-e7": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "[WELCOME TO VIETNAM] BLACKPINK - 'Pink Venom' Dance Cover"
+  },
+  "tp-e8": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "[Vietsub][도깨비 OST Part 1] 찬열, 펀치 (CHANYEOL, PUNCH) - Stay With Me MV"
+  },
+  "tp-e9": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "[Vietsub + Lyrics + Hangul] NewJeans (뉴진스) 'Hype Boy' MV"
+  },
+  "tp-w1": {
+   "written": false,
+   "video": true,
+   "mandatory": true,
+   "topic": "Phuong phap 'hoc ngoai ngu bat dau tu doi tai' (nghe truoc)"
+  },
+  "tp-w10a": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Nghe TOPIK II Câu 4-8 (Dạng 2): Bí Quyết Chọn Câu Nối Tiếp Chuẩn Xác"
+  },
+  "tp-w10b": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Chien thuat Nghe cau 21-22",
+   "v308_evidence": "TP_STRAT[16] 'Chiến thuật Nghe câu 21–22' (A1b v308): explain 576 ký tự."
+  },
+  "tp-w10c": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Chien thuat Nghe cau 49-50",
+   "v308_evidence": "TP_STRAT[17] 'Chiến thuật Nghe câu 49–50' (A1b v308): explain 530 ký tự."
+  },
+  "tp-w11": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "TOPIK 2급: 300 từ và 600 ví dụ, nghe–nói"
+  },
+  "tp-w13": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "#huongiu Chữa nhanh TRẮC NGHIỆM NGỮ PHÁP THI TOPIK II | Phần 2"
+  },
+  "tp-w14": {
+   "written": false,
+   "video": true,
+   "mandatory": true,
+   "topic": "Du doan de sseugi K109"
+  },
+  "tp-w15": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "TOPIK II 쓰기 54번| Đề số 5: Ưu và nhược điểm của lớp học trực tuyến (실시간 온라인 수업의 장단점) |Tiếng Hàn Dahee"
+  },
+  "tp-w16": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Bài 21: Chiến lược Nghe TOPIK I câu 1–30 — cách làm từng nhóm câu, 10 câu có chữa"
+  },
+  "tp-w17a": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Nghe TOPIK II dạng 3 (câu 9–12): bí quyết chọn hành động tiếp theo"
+  },
+  "tp-w17b": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Luyen dang 3 theo giao trinh Yonsei",
+   "v308_evidence": "TP_STRAT[4] 'Nghe dạng 4 — Câu 9–12: Người nữ sẽ làm gì tiếp theo' (A1b v308): explain 311 ký tự. Video gọi 'dạng 3' theo cách đánh số của giáo trình Yonsei; cùng khoảng câu 9–12 + kỹ năng chọn hành động tiếp theo."
+  },
+  "tp-w2": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Korean TOPIK Level 1: 1.280 từ, 2.560 ví dụ, 34 phần"
+  },
+  "tp-w3": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Luyện nghe tiếng Hàn sơ cấp cùng bé Annie và cô Trang (TOPIK I thực tế P1)"
+  },
+  "tp-w4": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Tiếng Hàn Tổng Hợp Sơ Cấp 1, từ vựng bài 1: 소개 Giới thiệu"
+  },
+  "tp-w5": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Ngữ pháp tiếng Hàn sơ cấp 1 (Bài 1): đuôi câu ㅂ/습니다, ㅂ/습니까?"
+  },
+  "tp-w6": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Tiếng Hàn Sơ Cấp 1: Bài 02 - Trường học (학교)"
+  },
+  "tp-w7": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "[Phần 1] 1000 động từ thường gặp trong tiếng Hàn"
+  },
+  "tp-w8": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Chien thuat Doc TOPIK II dang 9-12",
+   "v308_evidence": "TP_STRAT[18] 'Chiến thuật Đọc TOPIK II dạng 9–12' (A1b v308): explain 554 ký tự."
+  },
+  "tp-w9": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Tong quan 15 dang cau Nghe TOPIK II + chien thuat tung dang",
+   "v308_evidence": "TP_STRAT[0] 'Tổng quan 15 dạng câu Nghe TOPIK II' (A1b v308): explain 288 ký tự + 15 bài dạng 1–15."
+  },
+  "zh-e1": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Bé học đếm số tiếng Trung 1–5"
+  },
+  "zh-e10": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Video Call with a friend — Hội thoại tiếng Trung (Better in Chinese)"
+  },
+  "zh-e2": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Tiểu hòa thượng 一禅小和尚 phần 7"
+  },
+  "zh-e3": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Tiểu Vũ và Nhiên Nhiên tập Căn Cứ Bí Mật"
+  },
+  "zh-e4": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Luyện nghe tiếng Trung 每日中文课"
+  },
+  "zh-e5": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Ký Ức Tuổi Thơ Của Cẩu Đản"
+  },
+  "zh-e6": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Tập 1-20 | Cặp Song Sinh Long Phượng Từ Trên Trời Rơi Xuống | Dương Vietsub"
+  },
+  "zh-e8": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Bố Đầu Nhỏ Con Đầu To - DƯA HẤU - Phim Hoạt Hình Vui Nhộn Hay Nhất 2023"
+  },
+  "zh-e9": {
+   "written": false,
+   "video": true,
+   "mandatory": false,
+   "topic": "Bố Đầu Nhỏ Con Đầu To Tập 311 - Cuộc Chiến Bảo Vệ Vịt Trời - Phim Hoạt Hình Vui Nhộn Dành Cho Bé"
+  },
+  "zh-w1": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "60 từ vựng HSK 1 (3.0) P2: số đếm, thời gian, học tập"
+  },
+  "zh-w10": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Tiếng Trung sơ cấp - Từ vựng và các câu giao tiếp HSK2 - Tập 5"
+  },
+  "zh-w11": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "online tiếng Trung siêu tốc tại Hoa ngữ những người bạn, bài 23 tiết 1, hsk2, 2026"
+  },
+  "zh-w12": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Hội thoại tiếng Trung cơ bản cho người mới bắt đầu Phần 1"
+  },
+  "zh-w13": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "NEW HSK3 BÀI 3: 这个小区挺好的 – PODCAST SONG NGỮ VIỆT – TRUNG"
+  },
+  "zh-w14": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Podcast song ngữ HSK 2 Bài 1 – Bài 5"
+  },
+  "zh-w2": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "HSK1 học phát âm chuẩn, buổi 1"
+  },
+  "zh-w3": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Quy tắc biến điệu hai thanh 3 và chữ bù"
+  },
+  "zh-w4": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Học từ vựng và luyện viết HSK 1 phần 3, viết từng nét theo thứ tự"
+  },
+  "zh-w5": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Podcast song ngữ Việt–Trung HSK3 bài 1–2: đón bạn ở sân bay và gọi món tại nhà hàng"
+  },
+  "zh-w6": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "HSK1 phát âm chuẩn: 21 thanh mẫu"
+  },
+  "zh-w7": {
+   "written": "partial",
+   "video": true,
+   "mandatory": true,
+   "topic": "Khung 'theo Giao trinh Han ngu 1' — chi thieu khung giao trinh, khong thieu ky nang"
+  },
+  "zh-w8": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Tự học tiếng Trung online: chiết tự + âm Hán Việt, Giáo trình Hán ngữ bài 1 P2"
+  },
+  "zh-w9": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Bài 11–15 - Podcast Song ngữ Luyện Nghe & Phản Xạ"
+  },
+  "tp-w12": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Luyen nghe TOPIK II dang 10 (cau 29-30) — doan nghe nguoi noi qua loi ke",
+   "v308_evidence": "Video mới A5 v308 (UmTDH5XXTXE, thay video chữa đề thật). Chữ viết: TP_STRAT[10] 'Nghe dạng 10 — Câu 29: Người nam là ai' + TP_STRAT[8] (dạng 8, gồm câu 30 — cặp câu đúng với nội dung nghe)."
+  },
+  "tp-w18": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "Luyen nghe TOPIK II dang 5 (cau 17-20) — y chinh cua nguoi nam",
+   "v308_evidence": "Video mới A5 v308 (CBpO0JSrq34, thay video sách Yonsei 8 đề thật). Chữ viết: TP_STRAT[6] 'Nghe dạng 6 — Câu 17–20: Ý chính của người nam'."
+  }
+ }
+}

@@ -1,0 +1,681 @@
+{
+ "items": [
+  {
+   "key": "50-0-0",
+   "o": [
+    "On Saturday morning, near Hoan Kiem Lake.",
+    "On Sunday morning, near Hoan Kiem Lake.",
+    "All week, at Dong Xuan Market.",
+    "On Saturday morning, in the suburbs of Hanoi."
+   ],
+   "oldQ": "Chợ mở cửa vào khi nào, ở đâu?",
+   "q": "When does the market open, and where is it?"
+  },
+  {
+   "key": "50-0-1",
+   "o": [
+    "Only clothes and shoes.",
+    "Only electronic goods.",
+    "Only flowers and plants.",
+    "Vegetables, fruit, flowers, eggs, home-made cakes, honey and dried fish."
+   ],
+   "oldQ": "Chợ bán những gì?",
+   "q": "What does the market sell?"
+  },
+  {
+   "key": "50-0-2",
+   "o": [
+    "At midday.",
+    "In the evening.",
+    "Late in the afternoon.",
+    "At 10 o'clock in the morning."
+   ],
+   "oldQ": "Chợ đóng cửa lúc nào?",
+   "q": "When does the market close?"
+  },
+  {
+   "key": "50-0-3",
+   "o": [
+    "At 5 a.m., she goes to the wholesale market to buy vegetables.",
+    "At 6 a.m., she opens her stall.",
+    "At 3 a.m., she cooks cakes.",
+    "At 4 a.m., she picks vegetables in the garden and then drives into the city with her husband."
+   ],
+   "oldQ": "Bà Lan dậy lúc nào và làm gì?",
+   "q": "When does Mrs Lan get up, and what does she do?"
+  },
+  {
+   "key": "50-0-4",
+   "oldQ": "Bà Lan bắt đầu bán rau ở chợ này vào năm 2015.",
+   "q": "Mrs Lan started selling vegetables at this market in 2015."
+  },
+  {
+   "key": "50-0-5",
+   "o": [
+    "An egg.",
+    "A cake.",
+    "A bunch of flowers.",
+    "A small bunch of free herbs."
+   ],
+   "oldQ": "Bà Lan thường tặng khách quen cái gì?",
+   "q": "What does Mrs Lan usually give her regular customers?"
+  },
+  {
+   "key": "50-0-7",
+   "o": [
+    "a way to earn money.",
+    "a cooking lesson.",
+    "a habit, not just shopping.",
+    "something they have to do."
+   ],
+   "oldQ": "Với nhiều gia đình, đi chợ thứ Bảy là",
+   "q": "For many families, going to the market on Saturday is"
+  },
+  {
+   "key": "50-0-8",
+   "o": [
+    "You cannot bargain.",
+    "They are lower, but buyers still like to bargain.",
+    "They are much higher.",
+    "They are the same."
+   ],
+   "oldQ": "Giá ở chợ so với siêu thị thế nào?",
+   "q": "How do prices at the market compare with prices in supermarkets?"
+  },
+  {
+   "key": "50-0-10",
+   "o": [
+    "Give a little extra goods for free.",
+    "Tell the customer to leave.",
+    "Raise the price.",
+    "Close the stall."
+   ],
+   "oldQ": "Khi không giảm giá, người bán có thể làm gì thay thế?",
+   "q": "If the seller does not lower the price, what might she do instead?"
+  },
+  {
+   "key": "50-0-11",
+   "oldQ": "Mọi người đều tức giận sau khi mặc cả.",
+   "q": "Everyone is angry after bargaining."
+  },
+  {
+   "key": "50-0-12",
+   "o": [
+    "Some sellers accept payment by phone and sell home-made soap and cloth bags; the core has not changed: fresh food, friendly sellers, and a slow Saturday morning.",
+    "The market has become a supermarket.",
+    "The market no longer sells fresh food.",
+    "The market only sells handmade goods."
+   ],
+   "oldQ": "Những năm gần đây chợ đã thay đổi thế nào, và cái gì không đổi?",
+   "q": "How has the market changed in recent years, and what has stayed the same?"
+  },
+  {
+   "key": "50-1-0",
+   "o": [
+    "When he was 7, a small red bicycle.",
+    "When he was 9, a blue bicycle.",
+    "When he was 6, a yellow bicycle.",
+    "When he was 8, a big red bicycle."
+   ],
+   "oldQ": "Minh được mua xe đạp khi nào, màu gì?",
+   "q": "When did Minh get his bicycle, and what colour was it?"
+  },
+  {
+   "key": "50-1-2",
+   "o": [
+    "'Don't worry, everyone falls at first; I'll hold the bike, you just pedal.'",
+    "'Stop riding.'",
+    "'Ride faster.'",
+    "'Let me ride for you.'"
+   ],
+   "oldQ": "Bố Minh đã nói gì để trấn an?",
+   "q": "What did Minh's father say to comfort him?"
+  },
+  {
+   "key": "50-1-3",
+   "o": [
+    "In the park; he rode around the lake.",
+    "At school; he rode all morning.",
+    "In the house; he could not ride at all.",
+    "In the garden behind the house; he rode a few metres alone and then fell onto the soft grass, without hurting himself."
+   ],
+   "oldQ": "Ngày đầu tiên Minh tập ở đâu, kết quả thế nào?",
+   "q": "Where did Minh practise on his first day, and how did it go?"
+  },
+  {
+   "key": "50-1-4",
+   "oldQ": "Minh đã khóc một chút sau lần ngã đầu tiên.",
+   "q": "Minh cried a little after his first fall."
+  },
+  {
+   "key": "50-1-5",
+   "o": [
+    "One week; he only learned to stop.",
+    "One month; he only learned to turn.",
+    "Three days; he learned to ride fast.",
+    "Two weeks, every afternoon after school; he learned to start, stop, turn, look ahead and relax his hands."
+   ],
+   "oldQ": "Minh tập trong bao lâu, học được những gì?",
+   "q": "How long did Minh practise, and what did he learn?"
+  },
+  {
+   "key": "50-1-6",
+   "o": [
+    "rode out onto the main road.",
+    "gave up.",
+    "rode to the end of the garden without any help and shouted with joy.",
+    "fell into the lake."
+   ],
+   "oldQ": "Một buổi chiều, Minh đã",
+   "q": "One afternoon, Minh"
+  },
+  {
+   "key": "50-1-8",
+   "o": [
+    "He rode around the small lake and rang his bell to warn people walking.",
+    "He rode out onto the main road.",
+    "He raced with his friends.",
+    "He rode home alone."
+   ],
+   "oldQ": "Ở công viên, Minh làm gì sau vài ngày?",
+   "q": "What did Minh do in the park after a few days?"
+  },
+  {
+   "key": "50-1-9",
+   "o": [
+    "She went shopping.",
+    "She sat on a bench, watching and taking photos of Minh's proud smile.",
+    "She ran behind him holding the bike.",
+    "She taught Minh to ride."
+   ],
+   "oldQ": "Mẹ Minh làm gì trong lúc Minh tập ở công viên?",
+   "q": "What did Minh's mother do while Minh practised in the park?"
+  },
+  {
+   "key": "50-1-10",
+   "oldQ": "Bố Minh đã mua chiếc xe đạp đỏ ở một cửa hàng trong thành phố.",
+   "q": "Minh's father bought the red bicycle in a shop in the city."
+  },
+  {
+   "key": "50-1-11",
+   "o": [
+    "The tyres.",
+    "The bell.",
+    "The light.",
+    "The brakes."
+   ],
+   "oldQ": "Trước khi khởi hành, Minh kiểm tra gì?",
+   "q": "Before setting off, what does Minh check?"
+  },
+  {
+   "key": "50-1-12",
+   "o": [
+    "'Don't be afraid of falling; falling is part of learning.'",
+    "'Never ride a bicycle.'",
+    "'Ride as fast as you can.'",
+    "'Practise alone.'"
+   ],
+   "oldQ": "Minh khuyên các em nhỏ điều gì?",
+   "q": "What advice does Minh give to younger children?"
+  },
+  {
+   "key": "50-2-0",
+   "o": [
+    "Three rooms and 20,000 books; open all week.",
+    "One room and 200 books; open on Sundays.",
+    "Two rooms and 5,000 books; open in the mornings.",
+    "One room, about 2,000 books, a few old tables and 10 chairs; open three afternoons a week: Tuesday, Thursday and Saturday."
+   ],
+   "oldQ": "Thư viện trong làng có gì, mở cửa khi nào?",
+   "q": "What does the village library have, and when is it open?"
+  },
+  {
+   "key": "50-2-1",
+   "o": [
+    "A book company.",
+    "The teachers at the school.",
+    "Mrs Hoa, a retired teacher, and three young volunteers from the village.",
+    "The village committee."
+   ],
+   "oldQ": "Ai điều hành thư viện?",
+   "q": "Who runs the library?"
+  },
+  {
+   "key": "50-2-3",
+   "o": [
+    "She asked people in the city to give old books; she collected stories, comics, science books and picture books for small children.",
+    "She bought new books with her own money.",
+    "She asked the government for books.",
+    "She borrowed books from the school."
+   ],
+   "oldQ": "Bà Hoa đã làm gì để có sách?",
+   "q": "What did Mrs Hoa do to get books?"
+  },
+  {
+   "key": "50-2-4",
+   "oldQ": "Ngay từ đầu, rất nhiều trẻ em đã đến thư viện.",
+   "q": "From the start, very many children came to the library."
+  },
+  {
+   "key": "50-2-5",
+   "o": [
+    "Every evening; parents tell stories.",
+    "Every Saturday afternoon; Mrs Hoa reads a story aloud and the children act out the characters.",
+    "Every Sunday morning; children read by themselves.",
+    "Every Tuesday afternoon; they watch films."
+   ],
+   "oldQ": "Giờ kể chuyện diễn ra khi nào, làm gì?",
+   "q": "When does story hour take place, and what happens there?"
+  },
+  {
+   "key": "50-2-6",
+   "o": [
+    "stop coming to the library.",
+    "only read in the library.",
+    "sell books.",
+    "borrow books to read at home."
+   ],
+   "oldQ": "Sau giờ kể chuyện, trẻ em bắt đầu",
+   "q": "After story hour, the children began to"
+  },
+  {
+   "key": "50-2-8",
+   "o": [
+    "Children no longer go to school.",
+    "People have completely stopped watching television.",
+    "The village has become a city.",
+    "Children talk about books at school and their language has improved; some families read together in the evening instead of watching television all night."
+   ],
+   "oldQ": "Thư viện đã thay đổi làng như thế nào?",
+   "q": "How has the library changed the village?"
+  },
+  {
+   "key": "50-2-9",
+   "o": [
+    "Every month; the winner gets notebooks.",
+    "Twice a year; the winner gets a new book.",
+    "Once a year; the winner gets money.",
+    "Four times a year; the winner gets a bicycle."
+   ],
+   "oldQ": "Cuộc thi đọc diễn ra mấy lần một năm, giải thưởng là gì?",
+   "q": "How often is the reading competition held, and what is the prize?"
+  },
+  {
+   "key": "50-2-10",
+   "oldQ": "Thư viện tổ chức cuộc thi đọc hai lần một năm, người thắng cuộc nhận được một cuốn sách mới.",
+   "q": "The library holds a reading competition twice a year, and the winner gets a new book."
+  },
+  {
+   "key": "50-2-11",
+   "o": [
+    "Small children; the roof falls down.",
+    "Old people; the roof is fine.",
+    "Teachers; the roof was recently repaired.",
+    "Teenagers; the roof leaks when it rains heavily."
+   ],
+   "oldQ": "Thư viện cần thêm sách cho đối tượng nào, và mái nhà bị sao khi mưa to?",
+   "q": "Which group needs more books, and what happens to the roof when it rains heavily?"
+  },
+  {
+   "key": "50-2-12",
+   "o": [
+    "a place where children do their homework.",
+    "a place for village meetings.",
+    "a place where a village learns to dream.",
+    "a place that sells books."
+   ],
+   "oldQ": "Theo bà Hoa, thư viện không chỉ là một căn phòng có sách, mà là",
+   "q": "According to Mrs Hoa, the library is not just a room with books; it is"
+  },
+  {
+   "key": "50-2-13",
+   "o": [
+    "How a small library changed the reading habits of a village.",
+    "How to build a big library.",
+    "The history of a village.",
+    "How to teach children to read in a city."
+   ],
+   "oldQ": "Bài đọc này chủ yếu nói về điều gì?",
+   "q": "What is this passage mainly about?"
+  },
+  {
+   "key": "60-0-0",
+   "oldQ": "Ngày nay người ta xem cây xanh trong thành phố như thế nào?",
+   "q": "How do people see trees in cities today?",
+   "o": [
+    "As a luxury.",
+    "As a problem.",
+    "As part of the city's basic system, like roads and water pipes, not just decoration.",
+    "Only as decoration."
+   ]
+  },
+  {
+   "key": "60-0-1",
+   "oldQ": "Một cây lớn có thể làm gì?",
+   "q": "What can a large tree do?",
+   "o": [
+    "Only give shade.",
+    "Only make the street beautiful.",
+    "Take in all the city's rainwater.",
+    "Cool the air around it, hold rainwater, and give shade to people walking."
+   ]
+  },
+  {
+   "key": "60-0-3",
+   "oldQ": "Tác dụng làm mát của cây chỉ là thứ xa xỉ, không thực tế.",
+   "q": "The cooling effect of trees is only a luxury, not something practical."
+  },
+  {
+   "key": "60-0-4",
+   "oldQ": "Nghiên cứu ở một số nước cho thấy người sống gần công viên và đường có cây thì sao?",
+   "q": "What do studies in several countries show about people who live near parks and tree-lined streets?",
+   "o": [
+    "They visit the doctor more often.",
+    "They walk less.",
+    "There is no difference.",
+    "They walk more, feel less stressed, and visit the doctor less often for breathing problems."
+   ]
+  },
+  {
+   "key": "60-0-6",
+   "oldQ": "Cây xanh là một trong những cách rẻ nhất để",
+   "q": "Trees are one of the cheapest ways to",
+   "o": [
+    "raise house prices.",
+    "make a neighbourhood healthier.",
+    "build roads.",
+    "reduce crime."
+   ]
+  },
+  {
+   "key": "60-0-7",
+   "oldQ": "Trồng cây trong thành phố gặp khó khăn gì?",
+   "q": "What problems come with planting trees in cities?",
+   "o": [
+    "Trees never die.",
+    "Trees need no care.",
+    "There are no problems.",
+    "Tree roots can break pavements and water pipes if the wrong kind is planted in a narrow street; some trees drop many leaves or fruit; young trees in dry areas need regular watering."
+   ]
+  },
+  {
+   "key": "60-0-8",
+   "oldQ": "Các nhà quy hoạch thành phố hiện chọn cây theo tiêu chí nào?",
+   "q": "How do city planners choose trees now?",
+   "o": [
+    "They choose the most expensive trees.",
+    "They choose the trees with the most beautiful flowers.",
+    "They choose trees that suit the local soil and weather, do not grow too tall under power lines, and need little water once they are grown.",
+    "They choose the tallest trees possible."
+   ]
+  },
+  {
+   "key": "60-0-9",
+   "oldQ": "Cây được trồng ưu tiên ở đâu?",
+   "q": "Where are trees planted first?",
+   "o": [
+    "Only in rich areas.",
+    "Only in large parks.",
+    "Everywhere in the same way.",
+    "Near schools, hospitals and bus stops, where shade helps the most people."
+   ]
+  },
+  {
+   "key": "60-0-10",
+   "oldQ": "Thành phố trả tiền công cho người dân địa phương giúp tưới cây non.",
+   "q": "The city pays local people to help water young trees."
+  },
+  {
+   "key": "60-0-11",
+   "oldQ": "So sánh hai cách trồng cây trong đoạn E, cách nào tốt hơn?",
+   "q": "Comparing the two ways of planting trees in paragraph E, which is better?",
+   "o": [
+    "Planting fewer trees but caring for them for 10 years is better than planting 10,000 trees in one year and then leaving them alone.",
+    "Planting as many trees as possible in one year.",
+    "Planting trees only in a one-off campaign.",
+    "Planting no trees at all."
+   ]
+  },
+  {
+   "key": "60-0-12",
+   "oldQ": "Theo bài, cây là một khoản đầu tư chậm: năm đầu cho rất ít, nhưng có thể",
+   "q": "According to the passage, a tree is a slow investment: in the first year it gives very little, but it can",
+   "o": [
+    "only look beautiful for one season.",
+    "give no shade.",
+    "serve a whole neighbourhood for 50 years or more.",
+    "die after one year."
+   ]
+  },
+  {
+   "key": "60-1-0",
+   "oldQ": "Mười năm trước và ngày nay, người Việt mua sắm khác nhau thế nào?",
+   "q": "How is shopping in Vietnam different today from ten years ago?",
+   "o": [
+    "People only shop in supermarkets.",
+    "In the past people shopped in markets and shops; today millions of people order on their phones and wait for goods to be delivered to their door.",
+    "Nothing has changed.",
+    "In the past people shopped online; today they shop in markets."
+   ]
+  },
+  {
+   "key": "60-1-1",
+   "oldQ": "Mua sắm trực tuyến phát triển nhanh vì sao?",
+   "q": "Why has online shopping grown so quickly?",
+   "o": [
+    "Cheap phones, fast internet and a delivery network that reaches even small towns; it saves time for busy people.",
+    "Only because prices are low.",
+    "Only because of advertising.",
+    "Because the markets have closed."
+   ]
+  },
+  {
+   "key": "60-1-2",
+   "oldQ": "Người bán trực tuyến có lợi thế gì?",
+   "q": "What advantage do online sellers have?",
+   "o": [
+    "They cannot advertise.",
+    "They can sell to distant customers without opening a second shop; show hundreds of products with photos and videos; change prices in a few minutes; a short video on social media can bring thousands of orders in one day.",
+    "They can only sell in Hanoi.",
+    "They cannot change prices."
+   ]
+  },
+  {
+   "key": "60-1-3",
+   "oldQ": "Một cửa hàng nhỏ ở Hà Nội có thể bán hàng cho khách ở Cần Thơ qua mạng.",
+   "q": "A small shop in Hanoi can sell goods to customers in Can Tho through the internet."
+  },
+  {
+   "key": "60-1-5",
+   "oldQ": "Để giảm nỗi sợ thanh toán trực tuyến, nhiều nền tảng làm gì?",
+   "q": "To reduce the fear of paying online, what do many platforms do?",
+   "o": [
+    "They let buyers pay when the goods arrive.",
+    "They make buyers pay 100% in advance.",
+    "They do not accept payment.",
+    "They only accept cash."
+   ]
+  },
+  {
+   "key": "60-1-6",
+   "oldQ": "Người mua có kinh nghiệm thường",
+   "q": "Experienced buyers usually",
+   "o": [
+    "read reviews, check the seller's rating, compare prices across several shops, and watch real videos from other customers before ordering.",
+    "order at once without checking anything.",
+    "only buy from the cheapest shop.",
+    "never return goods."
+   ]
+  },
+  {
+   "key": "60-1-7",
+   "oldQ": "Người mua giữ lại hộp và biên lai để làm gì?",
+   "q": "Why do buyers keep the box and the receipt?",
+   "o": [
+    "To return the product if it is wrong.",
+    "To sell them again.",
+    "To keep as a souvenir.",
+    "To exchange them for a gift."
+   ]
+  },
+  {
+   "key": "60-1-9",
+   "oldQ": "Năm ngoái, số người mua sắm trực tuyến ở Việt Nam đã tăng gấp đôi.",
+   "q": "Last year, the number of people shopping online in Vietnam doubled."
+  },
+  {
+   "key": "60-1-10",
+   "oldQ": "Người ta vẫn muốn làm gì trước khi mua thứ đắt tiền?",
+   "q": "What do people still want to do before buying something expensive?",
+   "o": [
+    "Only read reviews.",
+    "They do not need to see anything.",
+    "Touch clothes, taste food, and talk to the seller.",
+    "Only look at photos."
+   ]
+  },
+  {
+   "key": "60-1-11",
+   "oldQ": "Tương lai có thể là gì?",
+   "q": "What might the future be?",
+   "o": [
+    "Only traditional markets will remain.",
+    "There will be no more shopping.",
+    "A mix: small shops will also sell online, markets will offer delivery, and buyers will choose the best option for each product.",
+    "Only online shopping will remain."
+   ]
+  },
+  {
+   "key": "60-1-12",
+   "oldQ": "Trong tương lai, người chiến thắng sẽ không phải là shop rẻ nhất, mà là",
+   "q": "In the future, the winner will not be the cheapest shop, but",
+   "o": [
+    "the biggest shop.",
+    "the shop with the most advertising.",
+    "the shop that has been open the longest.",
+    "the shop that buyers trust most."
+   ]
+  },
+  {
+   "key": "60-2-0",
+   "oldQ": "Nhiều học sinh tin rằng cách tốt nhất để ôn thi là gì?",
+   "q": "What do many students believe is the best way to revise for exams?",
+   "o": [
+    "Stay up late, drink coffee, turn on the light and try to remember as much as possible.",
+    "Go to bed early.",
+    "Revise nothing.",
+    "Only skim through the notes."
+   ]
+  },
+  {
+   "key": "60-2-1",
+   "oldQ": "Nghiên cứu ngày càng nhiều cho thấy thói quen học khuya có thể làm gì?",
+   "q": "What does more and more research show about the habit of studying late at night?",
+   "o": [
+    "It only harms health, not learning.",
+    "It really harms learning, because sleep is an active part of how the brain stores what has been learned.",
+    "It helps students remember more.",
+    "It has no effect."
+   ]
+  },
+  {
+   "key": "60-2-2",
+   "oldQ": "Trong giấc ngủ sâu, não làm gì với ký ức?",
+   "q": "During deep sleep, what does the brain do with memories?",
+   "o": [
+    "It erases memories.",
+    "It does nothing.",
+    "It only rests.",
+    "It replays and strengthens memories, moving them into long-term storage."
+   ]
+  },
+  {
+   "key": "60-2-3",
+   "oldQ": "Trong một nghiên cứu, học sinh ngủ 8 giờ sau khi học từ mới nhớ hơn bao nhiêu so với học sinh thức?",
+   "q": "In one study, how many more new words did students who slept for eight hours after learning remember than students who stayed awake?",
+   "o": [
+    "20% fewer words.",
+    "About 20% more words.",
+    "About 50% more words.",
+    "The same number."
+   ]
+  },
+  {
+   "key": "60-2-4",
+   "oldQ": "Học sinh học nhiều giờ hơn nhưng không ngủ luôn nhớ nhiều hơn học sinh ngủ đủ.",
+   "q": "Students who study for more hours but do not sleep always remember more than students who sleep enough."
+  },
+  {
+   "key": "60-2-6",
+   "oldQ": "Một học sinh mệt mỏi có thể",
+   "q": "A tired student may",
+   "o": [
+    "learn faster.",
+    "need no sleep.",
+    "read the same page three times and still not understand it.",
+    "remember everything at first reading."
+   ]
+  },
+  {
+   "key": "60-2-7",
+   "oldQ": "Giáo viên thường nhận thấy học sinh ngủ quá ít có xu hướng gì?",
+   "q": "What do teachers often notice about students who sleep too little?",
+   "o": [
+    "They arrive late, forget their homework, and argue with friends.",
+    "They arrive early and finish all their homework.",
+    "They learn better.",
+    "There is no difference."
+   ]
+  },
+  {
+   "key": "60-2-8",
+   "oldQ": "Cơ thể thanh thiếu niên tự nhiên muốn ngủ và thức khi nào?",
+   "q": "When do teenagers' bodies naturally want to sleep and wake up?",
+   "o": [
+    "They want to sleep early and wake up early.",
+    "They want to sleep late and wake up early.",
+    "They have no natural pattern.",
+    "They want to sleep later at night and wake up later in the morning."
+   ]
+  },
+  {
+   "key": "60-2-9",
+   "oldQ": "Khi trường bắt đầu rất sớm, điều gì xảy ra với thanh thiếu niên?",
+   "q": "When school starts very early, what happens to teenagers?",
+   "o": [
+    "It has no effect.",
+    "Many of them are forced to get up before their brains are ready, so the first lessons are less effective.",
+    "They learn better.",
+    "They get enough sleep."
+   ]
+  },
+  {
+   "key": "60-2-10",
+   "oldQ": "Một số trường thử bắt đầu muộn hơn và kết quả ban đầu cho thấy chuyên cần tốt hơn và điểm thi cao hơn một chút.",
+   "q": "Some schools tried starting later, and early results showed better attendance and slightly higher test scores."
+  },
+  {
+   "key": "60-2-12",
+   "oldQ": "Theo bài, giấc ngủ nên là",
+   "q": "According to the passage, sleep should be",
+   "o": [
+    "something that can be skipped.",
+    "only for rest.",
+    "something that is only needed at the weekend.",
+    "part of the study plan, not something to give up the night before an exam."
+   ]
+  },
+  {
+   "key": "60-2-13",
+   "oldQ": "Thông điệp chính của bài là gì?",
+   "q": "What is the main message of the passage?",
+   "o": [
+    "Studying later and later is best.",
+    "Sleep has nothing to do with learning.",
+    "Students should stop studying and sleep instead.",
+    "Enough sleep helps the brain strengthen memories and learn better; make sleep part of the study plan."
+   ]
+  }
+ ],
+ "note": "H1b — dich 68 cau hoi mock 50/60 con lai (tru 12 cau V7 thay bang cau tieng Anh moi). Chi doi q/o/options; giu nguyen a, why tieng Viet. TFNG chi dich q (o True/False/Not Given da tieng Anh). Kiem tra sau patch: cau tieng Viet o 50/60 = 0, tong so cau khong doi."
+}

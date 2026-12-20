@@ -1,0 +1,3273 @@
+{
+"1": [
+{
+"w": "abide by",
+"exact": null,
+"fam": []
+},
+{
+"w": "agreement",
+"exact": "agreement",
+"fam": []
+},
+{
+"w": "assurance",
+"exact": "assurance",
+"fam": []
+},
+{
+"w": "cancellation",
+"exact": null,
+"fam": [
+"cancel"
+]
+},
+{
+"w": "determine",
+"exact": null,
+"fam": []
+},
+{
+"w": "engage",
+"exact": null,
+"fam": []
+},
+{
+"w": "establish",
+"exact": null,
+"fam": []
+},
+{
+"w": "obligate",
+"exact": null,
+"fam": [
+"obligation"
+]
+},
+{
+"w": "party",
+"exact": "a party",
+"fam": []
+},
+{
+"w": "provision",
+"exact": null,
+"fam": []
+},
+{
+"w": "resolve",
+"exact": "resolve",
+"fam": []
+},
+{
+"w": "specific",
+"exact": null,
+"fam": [
+"specification"
+]
+}
+],
+"2": [
+{
+"w": "attract",
+"exact": null,
+"fam": []
+},
+{
+"w": "compare",
+"exact": null,
+"fam": []
+},
+{
+"w": "competition",
+"exact": null,
+"fam": [
+"a competitor",
+"competitor"
+]
+},
+{
+"w": "consume",
+"exact": null,
+"fam": [
+"consumer"
+]
+},
+{
+"w": "convince",
+"exact": null,
+"fam": []
+},
+{
+"w": "currently",
+"exact": null,
+"fam": []
+},
+{
+"w": "fad",
+"exact": null,
+"fam": []
+},
+{
+"w": "inspiration",
+"exact": null,
+"fam": []
+},
+{
+"w": "market",
+"exact": null,
+"fam": []
+},
+{
+"w": "persuasion",
+"exact": null,
+"fam": []
+},
+{
+"w": "productive",
+"exact": null,
+"fam": []
+},
+{
+"w": "satisfaction",
+"exact": "satisfaction",
+"fam": []
+}
+],
+"3": [
+{
+"w": "characteristic",
+"exact": null,
+"fam": []
+},
+{
+"w": "consequence",
+"exact": null,
+"fam": []
+},
+{
+"w": "consider",
+"exact": null,
+"fam": []
+},
+{
+"w": "cover",
+"exact": null,
+"fam": []
+},
+{
+"w": "expire",
+"exact": "expire",
+"fam": []
+},
+{
+"w": "frequently",
+"exact": null,
+"fam": []
+},
+{
+"w": "imply",
+"exact": null,
+"fam": []
+},
+{
+"w": "promise",
+"exact": null,
+"fam": []
+},
+{
+"w": "protect",
+"exact": null,
+"fam": [
+"protective"
+]
+},
+{
+"w": "reputation",
+"exact": null,
+"fam": []
+},
+{
+"w": "require",
+"exact": null,
+"fam": []
+},
+{
+"w": "variety",
+"exact": null,
+"fam": []
+}
+],
+"4": [
+{
+"w": "address",
+"exact": null,
+"fam": []
+},
+{
+"w": "avoid",
+"exact": null,
+"fam": []
+},
+{
+"w": "demonstrate",
+"exact": null,
+"fam": []
+},
+{
+"w": "develop",
+"exact": null,
+"fam": []
+},
+{
+"w": "evaluate",
+"exact": null,
+"fam": [
+"evaluation"
+]
+},
+{
+"w": "gather",
+"exact": null,
+"fam": []
+},
+{
+"w": "offer",
+"exact": null,
+"fam": []
+},
+{
+"w": "primarily",
+"exact": null,
+"fam": []
+},
+{
+"w": "risk",
+"exact": "risk",
+"fam": []
+},
+{
+"w": "strategy",
+"exact": null,
+"fam": []
+},
+{
+"w": "strengthen",
+"exact": null,
+"fam": [
+"strength",
+"strengths"
+]
+},
+{
+"w": "substitution",
+"exact": null,
+"fam": []
+}
+],
+"5": [
+{
+"w": "accommodate",
+"exact": null,
+"fam": [
+"accommodation"
+]
+},
+{
+"w": "arrangement",
+"exact": null,
+"fam": []
+},
+{
+"w": "association",
+"exact": null,
+"fam": []
+},
+{
+"w": "attend",
+"exact": "attend",
+"fam": []
+},
+{
+"w": "get in touch",
+"exact": null,
+"fam": []
+},
+{
+"w": "hold",
+"exact": "hold",
+"fam": []
+},
+{
+"w": "location",
+"exact": null,
+"fam": []
+},
+{
+"w": "overcrowded",
+"exact": null,
+"fam": []
+},
+{
+"w": "register",
+"exact": null,
+"fam": [
+"registration"
+]
+},
+{
+"w": "select",
+"exact": null,
+"fam": []
+},
+{
+"w": "session",
+"exact": null,
+"fam": []
+},
+{
+"w": "take part in",
+"exact": null,
+"fam": []
+}
+],
+"6": [
+{
+"w": "access",
+"exact": null,
+"fam": []
+},
+{
+"w": "allocate",
+"exact": null,
+"fam": []
+},
+{
+"w": "compatible",
+"exact": null,
+"fam": []
+},
+{
+"w": "delete",
+"exact": null,
+"fam": []
+},
+{
+"w": "display",
+"exact": null,
+"fam": []
+},
+{
+"w": "duplicate",
+"exact": null,
+"fam": []
+},
+{
+"w": "failure",
+"exact": null,
+"fam": []
+},
+{
+"w": "figure out",
+"exact": null,
+"fam": []
+},
+{
+"w": "ignore",
+"exact": null,
+"fam": []
+},
+{
+"w": "search",
+"exact": null,
+"fam": []
+},
+{
+"w": "shut down",
+"exact": null,
+"fam": [
+"to shut down faulty equipment"
+]
+},
+{
+"w": "warning",
+"exact": null,
+"fam": []
+}
+],
+"7": [
+{
+"w": "affordable",
+"exact": null,
+"fam": [
+"afford"
+]
+},
+{
+"w": "as needed",
+"exact": null,
+"fam": []
+},
+{
+"w": "capacity",
+"exact": null,
+"fam": []
+},
+{
+"w": "durable",
+"exact": null,
+"fam": []
+},
+{
+"w": "in charge",
+"exact": null,
+"fam": [
+"charge"
+]
+},
+{
+"w": "initiative",
+"exact": null,
+"fam": [
+"initial"
+]
+},
+{
+"w": "physically",
+"exact": null,
+"fam": []
+},
+{
+"w": "provider",
+"exact": null,
+"fam": []
+},
+{
+"w": "recur",
+"exact": null,
+"fam": []
+},
+{
+"w": "reduction",
+"exact": null,
+"fam": []
+},
+{
+"w": "stay on top of",
+"exact": null,
+"fam": []
+},
+{
+"w": "stock",
+"exact": "stock",
+"fam": []
+}
+],
+"8": [
+{
+"w": "appreciation",
+"exact": null,
+"fam": []
+},
+{
+"w": "bring in",
+"exact": null,
+"fam": []
+},
+{
+"w": "casually",
+"exact": null,
+"fam": []
+},
+{
+"w": "code",
+"exact": null,
+"fam": []
+},
+{
+"w": "expose",
+"exact": null,
+"fam": []
+},
+{
+"w": "glimpse",
+"exact": null,
+"fam": []
+},
+{
+"w": "made of",
+"exact": null,
+"fam": []
+},
+{
+"w": "out of",
+"exact": null,
+"fam": [
+"out of office",
+"out of order",
+"out of stock",
+"to drop out of a call",
+"to go out of stock",
+"to opt out of emails",
+"to run out of",
+"to run out of stock",
+"to settle out of court",
+"to settle out of tribunal"
+]
+},
+{
+"w": "outdated",
+"exact": null,
+"fam": []
+},
+{
+"w": "practice",
+"exact": null,
+"fam": []
+},
+{
+"w": "reinforce",
+"exact": null,
+"fam": []
+},
+{
+"w": "verbally",
+"exact": null,
+"fam": []
+}
+],
+"9": [
+{
+"w": "device",
+"exact": null,
+"fam": []
+},
+{
+"w": "facilitate",
+"exact": null,
+"fam": []
+},
+{
+"w": "network",
+"exact": "network",
+"fam": []
+},
+{
+"w": "popularity",
+"exact": null,
+"fam": []
+},
+{
+"w": "process",
+"exact": null,
+"fam": []
+},
+{
+"w": "replace",
+"exact": "replace",
+"fam": []
+},
+{
+"w": "revolution",
+"exact": null,
+"fam": []
+},
+{
+"w": "sharp",
+"exact": null,
+"fam": []
+},
+{
+"w": "skill",
+"exact": "skill",
+"fam": []
+},
+{
+"w": "software",
+"exact": "software",
+"fam": []
+},
+{
+"w": "store",
+"exact": null,
+"fam": []
+},
+{
+"w": "technically",
+"exact": null,
+"fam": []
+}
+],
+"10": [
+{
+"w": "assemble",
+"exact": null,
+"fam": []
+},
+{
+"w": "beforehand",
+"exact": null,
+"fam": []
+},
+{
+"w": "complication",
+"exact": null,
+"fam": [
+"compliance"
+]
+},
+{
+"w": "courier",
+"exact": "courier",
+"fam": []
+},
+{
+"w": "distribute",
+"exact": null,
+"fam": [
+"a distributor",
+"distributor"
+]
+},
+{
+"w": "express",
+"exact": "express",
+"fam": []
+},
+{
+"w": "fold",
+"exact": null,
+"fam": [
+"a folder",
+"folder"
+]
+},
+{
+"w": "layout",
+"exact": null,
+"fam": []
+},
+{
+"w": "mention",
+"exact": null,
+"fam": [
+"a mentor",
+"mentor",
+"mentoring"
+]
+},
+{
+"w": "petition",
+"exact": null,
+"fam": []
+},
+{
+"w": "proof",
+"exact": null,
+"fam": []
+},
+{
+"w": "revise",
+"exact": null,
+"fam": []
+}
+],
+"11": [
+{
+"w": "abundant",
+"exact": null,
+"fam": []
+},
+{
+"w": "accomplishment",
+"exact": null,
+"fam": []
+},
+{
+"w": "bring together",
+"exact": null,
+"fam": []
+},
+{
+"w": "candidate",
+"exact": "candidate",
+"fam": []
+},
+{
+"w": "come up with",
+"exact": null,
+"fam": []
+},
+{
+"w": "commensurate",
+"exact": null,
+"fam": []
+},
+{
+"w": "match",
+"exact": null,
+"fam": []
+},
+{
+"w": "profile",
+"exact": null,
+"fam": []
+},
+{
+"w": "qualifications",
+"exact": null,
+"fam": [
+"qualification"
+]
+},
+{
+"w": "recruit",
+"exact": "recruit",
+"fam": []
+},
+{
+"w": "submit",
+"exact": "submit",
+"fam": []
+},
+{
+"w": "time-consuming",
+"exact": null,
+"fam": []
+}
+],
+"12": [
+{
+"w": "ability",
+"exact": null,
+"fam": []
+},
+{
+"w": "apply",
+"exact": null,
+"fam": []
+},
+{
+"w": "background",
+"exact": null,
+"fam": []
+},
+{
+"w": "be ready for",
+"exact": null,
+"fam": []
+},
+{
+"w": "call in",
+"exact": null,
+"fam": [
+"call",
+"to place a caller in a queue",
+"to share a screen in a call",
+"to summarise a call in writing"
+]
+},
+{
+"w": "confidence",
+"exact": null,
+"fam": []
+},
+{
+"w": "constantly",
+"exact": null,
+"fam": []
+},
+{
+"w": "expert",
+"exact": null,
+"fam": []
+},
+{
+"w": "follow up",
+"exact": "follow up",
+"fam": []
+},
+{
+"w": "hesitate",
+"exact": null,
+"fam": []
+},
+{
+"w": "present",
+"exact": null,
+"fam": [
+"a presenter"
+]
+},
+{
+"w": "weakness",
+"exact": "weakness",
+"fam": []
+}
+],
+"13": [
+{
+"w": "conduct",
+"exact": null,
+"fam": []
+},
+{
+"w": "generate",
+"exact": null,
+"fam": []
+},
+{
+"w": "hire",
+"exact": "hire",
+"fam": []
+},
+{
+"w": "keep up with",
+"exact": null,
+"fam": []
+},
+{
+"w": "look up to",
+"exact": null,
+"fam": []
+},
+{
+"w": "mentor",
+"exact": "mentor",
+"fam": []
+},
+{
+"w": "on track",
+"exact": null,
+"fam": [
+"to get back on track",
+"track"
+]
+},
+{
+"w": "reject",
+"exact": null,
+"fam": []
+},
+{
+"w": "set up",
+"exact": null,
+"fam": [
+"to set up a client account",
+"to set up a workstation",
+"to set up the screen"
+]
+},
+{
+"w": "success",
+"exact": null,
+"fam": []
+},
+{
+"w": "training",
+"exact": null,
+"fam": [
+"a trainer",
+"trainer"
+]
+},
+{
+"w": "update",
+"exact": "update",
+"fam": []
+}
+],
+"14": [
+{
+"w": "aware",
+"exact": null,
+"fam": []
+},
+{
+"w": "basis",
+"exact": null,
+"fam": []
+},
+{
+"w": "benefit",
+"exact": "benefit",
+"fam": []
+},
+{
+"w": "compensate",
+"exact": "compensate",
+"fam": []
+},
+{
+"w": "delicately",
+"exact": null,
+"fam": []
+},
+{
+"w": "eligible",
+"exact": null,
+"fam": []
+},
+{
+"w": "flexibly",
+"exact": null,
+"fam": []
+},
+{
+"w": "negotiate",
+"exact": "negotiate",
+"fam": []
+},
+{
+"w": "raise",
+"exact": "raise",
+"fam": []
+},
+{
+"w": "retire",
+"exact": null,
+"fam": []
+},
+{
+"w": "vested",
+"exact": null,
+"fam": []
+},
+{
+"w": "wage",
+"exact": "a wage",
+"fam": []
+}
+],
+"15": [
+{
+"w": "achievement",
+"exact": null,
+"fam": []
+},
+{
+"w": "contribute",
+"exact": null,
+"fam": []
+},
+{
+"w": "dedication",
+"exact": null,
+"fam": []
+},
+{
+"w": "look forward to",
+"exact": null,
+"fam": [
+"forward"
+]
+},
+{
+"w": "look to",
+"exact": null,
+"fam": []
+},
+{
+"w": "loyal",
+"exact": null,
+"fam": []
+},
+{
+"w": "merit",
+"exact": null,
+"fam": []
+},
+{
+"w": "obviously",
+"exact": null,
+"fam": []
+},
+{
+"w": "productive",
+"exact": null,
+"fam": []
+},
+{
+"w": "promote",
+"exact": "promote",
+"fam": []
+},
+{
+"w": "recognition",
+"exact": null,
+"fam": []
+},
+{
+"w": "value",
+"exact": null,
+"fam": []
+}
+],
+"16": [
+{
+"w": "bargain",
+"exact": null,
+"fam": []
+},
+{
+"w": "bear",
+"exact": null,
+"fam": []
+},
+{
+"w": "behavior",
+"exact": null,
+"fam": []
+},
+{
+"w": "checkout",
+"exact": "checkout",
+"fam": []
+},
+{
+"w": "comfort",
+"exact": null,
+"fam": []
+},
+{
+"w": "expand",
+"exact": null,
+"fam": []
+},
+{
+"w": "explore",
+"exact": null,
+"fam": []
+},
+{
+"w": "item",
+"exact": null,
+"fam": []
+},
+{
+"w": "mandatory",
+"exact": null,
+"fam": []
+},
+{
+"w": "merchandise",
+"exact": null,
+"fam": []
+},
+{
+"w": "strictly",
+"exact": null,
+"fam": []
+},
+{
+"w": "trend",
+"exact": null,
+"fam": []
+}
+],
+"17": [
+{
+"w": "consistent",
+"exact": null,
+"fam": []
+},
+{
+"w": "diversify",
+"exact": null,
+"fam": []
+},
+{
+"w": "enterprise",
+"exact": null,
+"fam": []
+},
+{
+"w": "essentially",
+"exact": null,
+"fam": []
+},
+{
+"w": "function",
+"exact": null,
+"fam": []
+},
+{
+"w": "maintain",
+"exact": null,
+"fam": []
+},
+{
+"w": "obtain",
+"exact": null,
+"fam": []
+},
+{
+"w": "prerequisite",
+"exact": null,
+"fam": []
+},
+{
+"w": "quality",
+"exact": null,
+"fam": []
+},
+{
+"w": "smooth",
+"exact": null,
+"fam": []
+},
+{
+"w": "source",
+"exact": null,
+"fam": [
+"sourcing"
+]
+},
+{
+"w": "stationery",
+"exact": null,
+"fam": []
+}
+],
+"18": [
+{
+"w": "accurately",
+"exact": null,
+"fam": []
+},
+{
+"w": "carrier",
+"exact": null,
+"fam": []
+},
+{
+"w": "catalog",
+"exact": null,
+"fam": []
+},
+{
+"w": "fulfill",
+"exact": null,
+"fam": []
+},
+{
+"w": "integral",
+"exact": null,
+"fam": [
+"integration"
+]
+},
+{
+"w": "inventory",
+"exact": "inventory",
+"fam": []
+},
+{
+"w": "minimize",
+"exact": null,
+"fam": []
+},
+{
+"w": "on hand",
+"exact": null,
+"fam": [
+"to shake hands on a deal",
+"to shake hands on a deal in person"
+]
+},
+{
+"w": "receive",
+"exact": null,
+"fam": [
+"a recession"
+]
+},
+{
+"w": "ship",
+"exact": null,
+"fam": [
+"shipment"
+]
+},
+{
+"w": "sufficiently",
+"exact": null,
+"fam": []
+},
+{
+"w": "supply",
+"exact": null,
+"fam": []
+}
+],
+"19": [
+{
+"w": "charge",
+"exact": "charge",
+"fam": []
+},
+{
+"w": "compile",
+"exact": null,
+"fam": []
+},
+{
+"w": "customer",
+"exact": "a customer",
+"fam": []
+},
+{
+"w": "discount",
+"exact": "discount",
+"fam": []
+},
+{
+"w": "dispute",
+"exact": "a dispute",
+"fam": []
+},
+{
+"w": "efficient",
+"exact": null,
+"fam": []
+},
+{
+"w": "estimate",
+"exact": null,
+"fam": []
+},
+{
+"w": "impose",
+"exact": null,
+"fam": []
+},
+{
+"w": "mistake",
+"exact": null,
+"fam": []
+},
+{
+"w": "promptly",
+"exact": null,
+"fam": []
+},
+{
+"w": "rectify",
+"exact": null,
+"fam": []
+},
+{
+"w": "terms",
+"exact": "terms",
+"fam": []
+}
+],
+"20": [
+{
+"w": "adjustment",
+"exact": null,
+"fam": []
+},
+{
+"w": "automatically",
+"exact": null,
+"fam": []
+},
+{
+"w": "crucial",
+"exact": null,
+"fam": []
+},
+{
+"w": "discrepancy",
+"exact": "discrepancy",
+"fam": []
+},
+{
+"w": "disturb",
+"exact": null,
+"fam": []
+},
+{
+"w": "install",
+"exact": "install",
+"fam": []
+},
+{
+"w": "reflect",
+"exact": null,
+"fam": []
+},
+{
+"w": "run",
+"exact": null,
+"fam": []
+},
+{
+"w": "scan",
+"exact": null,
+"fam": [
+"a scanner"
+]
+},
+{
+"w": "subtract",
+"exact": null,
+"fam": []
+},
+{
+"w": "tedious",
+"exact": null,
+"fam": []
+},
+{
+"w": "verify",
+"exact": "verify",
+"fam": []
+}
+],
+"21": [
+{
+"w": "accept",
+"exact": null,
+"fam": []
+},
+{
+"w": "balance",
+"exact": "balance",
+"fam": []
+},
+{
+"w": "borrow",
+"exact": null,
+"fam": []
+},
+{
+"w": "cautiously",
+"exact": null,
+"fam": []
+},
+{
+"w": "deduct",
+"exact": null,
+"fam": [
+"deduction"
+]
+},
+{
+"w": "dividend",
+"exact": "dividend",
+"fam": []
+},
+{
+"w": "down payment",
+"exact": null,
+"fam": [
+"payment"
+]
+},
+{
+"w": "mortgage",
+"exact": "mortgage",
+"fam": []
+},
+{
+"w": "restricted",
+"exact": null,
+"fam": []
+},
+{
+"w": "signature",
+"exact": "signature",
+"fam": []
+},
+{
+"w": "take out",
+"exact": null,
+"fam": []
+},
+{
+"w": "transaction",
+"exact": "transaction",
+"fam": []
+}
+],
+"22": [
+{
+"w": "accounting",
+"exact": null,
+"fam": [
+"account",
+"an accountant"
+]
+},
+{
+"w": "accumulate",
+"exact": null,
+"fam": []
+},
+{
+"w": "asset",
+"exact": null,
+"fam": []
+},
+{
+"w": "audit",
+"exact": "audit",
+"fam": []
+},
+{
+"w": "budget",
+"exact": "budget",
+"fam": []
+},
+{
+"w": "build up",
+"exact": null,
+"fam": []
+},
+{
+"w": "client",
+"exact": null,
+"fam": []
+},
+{
+"w": "debt",
+"exact": "a debt",
+"fam": []
+},
+{
+"w": "outstanding",
+"exact": null,
+"fam": []
+},
+{
+"w": "profitably",
+"exact": null,
+"fam": [
+"profit"
+]
+},
+{
+"w": "reconcile",
+"exact": "reconcile",
+"fam": []
+},
+{
+"w": "turnover",
+"exact": "a turnover",
+"fam": []
+}
+],
+"23": [
+{
+"w": "aggressively",
+"exact": null,
+"fam": []
+},
+{
+"w": "attitude",
+"exact": null,
+"fam": []
+},
+{
+"w": "commit",
+"exact": null,
+"fam": []
+},
+{
+"w": "conservative",
+"exact": null,
+"fam": []
+},
+{
+"w": "fund",
+"exact": null,
+"fam": []
+},
+{
+"w": "invest",
+"exact": null,
+"fam": [
+"an investor"
+]
+},
+{
+"w": "long-term",
+"exact": null,
+"fam": []
+},
+{
+"w": "portfolio",
+"exact": "portfolio",
+"fam": []
+},
+{
+"w": "pull out",
+"exact": null,
+"fam": []
+},
+{
+"w": "resource",
+"exact": "resource",
+"fam": []
+},
+{
+"w": "return",
+"exact": "return",
+"fam": []
+},
+{
+"w": "wisely",
+"exact": null,
+"fam": []
+}
+],
+"24": [
+{
+"w": "calculation",
+"exact": null,
+"fam": [
+"calculator"
+]
+},
+{
+"w": "deadline",
+"exact": "deadline",
+"fam": []
+},
+{
+"w": "file",
+"exact": "file",
+"fam": []
+},
+{
+"w": "fill out",
+"exact": null,
+"fam": [
+"file",
+"filing"
+]
+},
+{
+"w": "give up",
+"exact": null,
+"fam": []
+},
+{
+"w": "joint",
+"exact": null,
+"fam": []
+},
+{
+"w": "owe",
+"exact": null,
+"fam": []
+},
+{
+"w": "penalty",
+"exact": "penalty",
+"fam": []
+},
+{
+"w": "preparation",
+"exact": null,
+"fam": [
+"prepare"
+]
+},
+{
+"w": "refund",
+"exact": "refund",
+"fam": []
+},
+{
+"w": "spouse",
+"exact": null,
+"fam": []
+},
+{
+"w": "withhold",
+"exact": null,
+"fam": []
+}
+],
+"25": [
+{
+"w": "desire",
+"exact": null,
+"fam": []
+},
+{
+"w": "detail",
+"exact": null,
+"fam": []
+},
+{
+"w": "forecast",
+"exact": "forecast",
+"fam": []
+},
+{
+"w": "level",
+"exact": null,
+"fam": []
+},
+{
+"w": "overall",
+"exact": null,
+"fam": []
+},
+{
+"w": "perspective",
+"exact": null,
+"fam": []
+},
+{
+"w": "project",
+"exact": null,
+"fam": [
+"a projector",
+"projector"
+]
+},
+{
+"w": "realistic",
+"exact": null,
+"fam": []
+},
+{
+"w": "target",
+"exact": "target",
+"fam": []
+},
+{
+"w": "translation",
+"exact": null,
+"fam": []
+},
+{
+"w": "typically",
+"exact": null,
+"fam": []
+},
+{
+"w": "yield",
+"exact": null,
+"fam": []
+}
+],
+"26": [
+{
+"w": "adjacent",
+"exact": null,
+"fam": []
+},
+{
+"w": "collaboration",
+"exact": null,
+"fam": []
+},
+{
+"w": "concentrate",
+"exact": null,
+"fam": []
+},
+{
+"w": "conducive",
+"exact": null,
+"fam": []
+},
+{
+"w": "disruption",
+"exact": "disruption",
+"fam": []
+},
+{
+"w": "hamper",
+"exact": null,
+"fam": []
+},
+{
+"w": "inconsiderately",
+"exact": null,
+"fam": []
+},
+{
+"w": "lobby",
+"exact": "lobby",
+"fam": []
+},
+{
+"w": "move up",
+"exact": null,
+"fam": []
+},
+{
+"w": "open to",
+"exact": null,
+"fam": [
+"openness",
+"to open a branch",
+"to open a branch office",
+"to open negotiations",
+"to open your mailbox"
+]
+},
+{
+"w": "opt",
+"exact": null,
+"fam": []
+},
+{
+"w": "scrutiny",
+"exact": null,
+"fam": []
+}
+],
+"27": [
+{
+"w": "adhere to",
+"exact": null,
+"fam": [
+"to adhere to rules"
+]
+},
+{
+"w": "agenda",
+"exact": "an agenda",
+"fam": []
+},
+{
+"w": "bring up",
+"exact": null,
+"fam": []
+},
+{
+"w": "conclude",
+"exact": null,
+"fam": []
+},
+{
+"w": "go ahead",
+"exact": null,
+"fam": []
+},
+{
+"w": "goal",
+"exact": "a goal",
+"fam": []
+},
+{
+"w": "lengthy",
+"exact": null,
+"fam": []
+},
+{
+"w": "matter",
+"exact": null,
+"fam": []
+},
+{
+"w": "periodically",
+"exact": null,
+"fam": []
+},
+{
+"w": "priority",
+"exact": "priority",
+"fam": []
+},
+{
+"w": "progress",
+"exact": "progress",
+"fam": []
+},
+{
+"w": "waste",
+"exact": null,
+"fam": []
+}
+],
+"28": [
+{
+"w": "brand",
+"exact": "brand",
+"fam": []
+},
+{
+"w": "conform",
+"exact": null,
+"fam": []
+},
+{
+"w": "defect",
+"exact": "defect",
+"fam": []
+},
+{
+"w": "enhance",
+"exact": null,
+"fam": []
+},
+{
+"w": "garment",
+"exact": null,
+"fam": []
+},
+{
+"w": "inspect",
+"exact": null,
+"fam": [
+"inspection"
+]
+},
+{
+"w": "perceptive",
+"exact": null,
+"fam": []
+},
+{
+"w": "repel",
+"exact": null,
+"fam": []
+},
+{
+"w": "take back",
+"exact": null,
+"fam": []
+},
+{
+"w": "throw out",
+"exact": null,
+"fam": []
+},
+{
+"w": "uniformly",
+"exact": null,
+"fam": [
+"uniform"
+]
+},
+{
+"w": "wrinkle",
+"exact": null,
+"fam": []
+}
+],
+"29": [
+{
+"w": "anxious",
+"exact": null,
+"fam": []
+},
+{
+"w": "ascertain",
+"exact": null,
+"fam": []
+},
+{
+"w": "assume",
+"exact": null,
+"fam": []
+},
+{
+"w": "decade",
+"exact": null,
+"fam": []
+},
+{
+"w": "examine",
+"exact": null,
+"fam": []
+},
+{
+"w": "experiment",
+"exact": null,
+"fam": [
+"experience"
+]
+},
+{
+"w": "logical",
+"exact": null,
+"fam": []
+},
+{
+"w": "research",
+"exact": null,
+"fam": []
+},
+{
+"w": "responsibility",
+"exact": null,
+"fam": []
+},
+{
+"w": "solve",
+"exact": null,
+"fam": []
+},
+{
+"w": "supervisor",
+"exact": null,
+"fam": []
+},
+{
+"w": "systematically",
+"exact": null,
+"fam": []
+}
+],
+"30": [
+{
+"w": "apprehensive",
+"exact": null,
+"fam": []
+},
+{
+"w": "circumstance",
+"exact": null,
+"fam": []
+},
+{
+"w": "condition",
+"exact": null,
+"fam": []
+},
+{
+"w": "due to",
+"exact": null,
+"fam": [
+"to conduct due diligence"
+]
+},
+{
+"w": "fluctuate",
+"exact": null,
+"fam": []
+},
+{
+"w": "get out of",
+"exact": null,
+"fam": []
+},
+{
+"w": "indicator",
+"exact": null,
+"fam": []
+},
+{
+"w": "lease",
+"exact": "lease",
+"fam": []
+},
+{
+"w": "lock into",
+"exact": null,
+"fam": []
+},
+{
+"w": "occupy",
+"exact": null,
+"fam": []
+},
+{
+"w": "subject",
+"exact": "subject",
+"fam": []
+},
+{
+"w": "tenant",
+"exact": "tenant",
+"fam": []
+}
+],
+"31": [
+{
+"w": "appeal",
+"exact": null,
+"fam": []
+},
+{
+"w": "compromise",
+"exact": "compromise",
+"fam": []
+},
+{
+"w": "daringly",
+"exact": null,
+"fam": []
+},
+{
+"w": "delicious",
+"exact": null,
+"fam": []
+},
+{
+"w": "familiar",
+"exact": null,
+"fam": []
+},
+{
+"w": "guide",
+"exact": null,
+"fam": []
+},
+{
+"w": "majority",
+"exact": null,
+"fam": []
+},
+{
+"w": "mix",
+"exact": null,
+"fam": []
+},
+{
+"w": "rely",
+"exact": null,
+"fam": []
+},
+{
+"w": "secure",
+"exact": null,
+"fam": []
+},
+{
+"w": "subjective",
+"exact": null,
+"fam": [
+"subject"
+]
+},
+{
+"w": "suggestion",
+"exact": null,
+"fam": []
+}
+],
+"32": [
+{
+"w": "appetite",
+"exact": null,
+"fam": [
+"appetizer"
+]
+},
+{
+"w": "complete",
+"exact": null,
+"fam": []
+},
+{
+"w": "excite",
+"exact": null,
+"fam": []
+},
+{
+"w": "flavor",
+"exact": null,
+"fam": []
+},
+{
+"w": "foreign",
+"exact": null,
+"fam": []
+},
+{
+"w": "ingredient",
+"exact": "ingredient",
+"fam": []
+},
+{
+"w": "judge",
+"exact": null,
+"fam": []
+},
+{
+"w": "mix-up",
+"exact": null,
+"fam": []
+},
+{
+"w": "patron",
+"exact": null,
+"fam": []
+},
+{
+"w": "predict",
+"exact": null,
+"fam": []
+},
+{
+"w": "randomly",
+"exact": null,
+"fam": []
+},
+{
+"w": "remind",
+"exact": "remind",
+"fam": []
+}
+],
+"33": [
+{
+"w": "burdensome",
+"exact": null,
+"fam": []
+},
+{
+"w": "common",
+"exact": null,
+"fam": []
+},
+{
+"w": "delivery",
+"exact": "delivery",
+"fam": []
+},
+{
+"w": "elegant",
+"exact": null,
+"fam": []
+},
+{
+"w": "fall to",
+"exact": null,
+"fam": []
+},
+{
+"w": "impress",
+"exact": null,
+"fam": []
+},
+{
+"w": "individual",
+"exact": null,
+"fam": []
+},
+{
+"w": "list",
+"exact": null,
+"fam": []
+},
+{
+"w": "multiple",
+"exact": null,
+"fam": []
+},
+{
+"w": "narrow",
+"exact": null,
+"fam": []
+},
+{
+"w": "pick up",
+"exact": null,
+"fam": [
+"to pick up the phone"
+]
+},
+{
+"w": "settle",
+"exact": null,
+"fam": []
+}
+],
+"34": [
+{
+"w": "accustom",
+"exact": null,
+"fam": []
+},
+{
+"w": "apprentice",
+"exact": null,
+"fam": []
+},
+{
+"w": "culinary",
+"exact": null,
+"fam": []
+},
+{
+"w": "demand",
+"exact": null,
+"fam": []
+},
+{
+"w": "draw",
+"exact": null,
+"fam": []
+},
+{
+"w": "incorporate",
+"exact": null,
+"fam": []
+},
+{
+"w": "influx",
+"exact": null,
+"fam": []
+},
+{
+"w": "method",
+"exact": null,
+"fam": []
+},
+{
+"w": "outlet",
+"exact": "outlet",
+"fam": []
+},
+{
+"w": "profession",
+"exact": null,
+"fam": []
+},
+{
+"w": "relinquish",
+"exact": null,
+"fam": []
+},
+{
+"w": "theme",
+"exact": null,
+"fam": []
+}
+],
+"35": [
+{
+"w": "assist",
+"exact": null,
+"fam": [
+"assistance"
+]
+},
+{
+"w": "coordinate",
+"exact": null,
+"fam": [
+"coordination"
+]
+},
+{
+"w": "dimension",
+"exact": null,
+"fam": []
+},
+{
+"w": "exact",
+"exact": null,
+"fam": []
+},
+{
+"w": "general",
+"exact": null,
+"fam": []
+},
+{
+"w": "ideal",
+"exact": null,
+"fam": []
+},
+{
+"w": "lead time",
+"exact": "lead time",
+"fam": []
+},
+{
+"w": "plan",
+"exact": null,
+"fam": []
+},
+{
+"w": "proximity",
+"exact": null,
+"fam": []
+},
+{
+"w": "regulation",
+"exact": null,
+"fam": []
+},
+{
+"w": "site",
+"exact": null,
+"fam": []
+},
+{
+"w": "stage",
+"exact": null,
+"fam": []
+}
+],
+"36": [
+{
+"w": "agent",
+"exact": "agent",
+"fam": []
+},
+{
+"w": "announcement",
+"exact": null,
+"fam": []
+},
+{
+"w": "beverage",
+"exact": "beverage",
+"fam": []
+},
+{
+"w": "board",
+"exact": "board",
+"fam": []
+},
+{
+"w": "claim",
+"exact": "a claim",
+"fam": []
+},
+{
+"w": "delay",
+"exact": "delay",
+"fam": []
+},
+{
+"w": "depart",
+"exact": null,
+"fam": [
+"department"
+]
+},
+{
+"w": "embarkation",
+"exact": null,
+"fam": []
+},
+{
+"w": "itinerary",
+"exact": "itinerary",
+"fam": []
+},
+{
+"w": "luggage",
+"exact": "luggage",
+"fam": []
+},
+{
+"w": "prohibit",
+"exact": null,
+"fam": []
+},
+{
+"w": "valid",
+"exact": null,
+"fam": []
+}
+],
+"37": [
+{
+"w": "deal with",
+"exact": null,
+"fam": []
+},
+{
+"w": "destination",
+"exact": null,
+"fam": []
+},
+{
+"w": "distinguish",
+"exact": null,
+"fam": []
+},
+{
+"w": "economize",
+"exact": null,
+"fam": []
+},
+{
+"w": "equivalent",
+"exact": null,
+"fam": []
+},
+{
+"w": "excursion",
+"exact": null,
+"fam": []
+},
+{
+"w": "expense",
+"exact": "expense",
+"fam": []
+},
+{
+"w": "extend",
+"exact": null,
+"fam": []
+},
+{
+"w": "prospective",
+"exact": null,
+"fam": [
+"prospect"
+]
+},
+{
+"w": "situation",
+"exact": null,
+"fam": []
+},
+{
+"w": "substantially",
+"exact": null,
+"fam": []
+},
+{
+"w": "system",
+"exact": null,
+"fam": []
+}
+],
+"38": [
+{
+"w": "comprehensive",
+"exact": null,
+"fam": []
+},
+{
+"w": "deluxe",
+"exact": null,
+"fam": []
+},
+{
+"w": "directory",
+"exact": null,
+"fam": []
+},
+{
+"w": "duration",
+"exact": null,
+"fam": []
+},
+{
+"w": "entitle",
+"exact": null,
+"fam": []
+},
+{
+"w": "fare",
+"exact": "fare",
+"fam": []
+},
+{
+"w": "offset",
+"exact": null,
+"fam": []
+},
+{
+"w": "operate",
+"exact": null,
+"fam": []
+},
+{
+"w": "punctually",
+"exact": null,
+"fam": [
+"punctual"
+]
+},
+{
+"w": "relatively",
+"exact": null,
+"fam": []
+},
+{
+"w": "remainder",
+"exact": null,
+"fam": []
+},
+{
+"w": "remote",
+"exact": null,
+"fam": []
+}
+],
+"39": [
+{
+"w": "advanced",
+"exact": null,
+"fam": []
+},
+{
+"w": "chain",
+"exact": null,
+"fam": []
+},
+{
+"w": "check in",
+"exact": "check in",
+"fam": []
+},
+{
+"w": "confirm",
+"exact": "confirm",
+"fam": []
+},
+{
+"w": "expect",
+"exact": null,
+"fam": []
+},
+{
+"w": "housekeeper",
+"exact": null,
+"fam": [
+"housekeeping"
+]
+},
+{
+"w": "notify",
+"exact": "notify",
+"fam": []
+},
+{
+"w": "preclude",
+"exact": null,
+"fam": []
+},
+{
+"w": "quote",
+"exact": null,
+"fam": [
+"a quotation",
+"quotation"
+]
+},
+{
+"w": "rate",
+"exact": null,
+"fam": []
+},
+{
+"w": "reservation",
+"exact": "reservation",
+"fam": []
+},
+{
+"w": "service",
+"exact": null,
+"fam": []
+}
+],
+"40": [
+{
+"w": "coincide",
+"exact": null,
+"fam": []
+},
+{
+"w": "confusion",
+"exact": null,
+"fam": []
+},
+{
+"w": "contact",
+"exact": null,
+"fam": []
+},
+{
+"w": "disappoint",
+"exact": null,
+"fam": []
+},
+{
+"w": "guarantee",
+"exact": "guarantee",
+"fam": []
+},
+{
+"w": "intend",
+"exact": null,
+"fam": []
+},
+{
+"w": "license",
+"exact": null,
+"fam": []
+},
+{
+"w": "nervously",
+"exact": null,
+"fam": []
+},
+{
+"w": "request",
+"exact": null,
+"fam": []
+},
+{
+"w": "tempt",
+"exact": null,
+"fam": []
+},
+{
+"w": "thrill",
+"exact": null,
+"fam": []
+},
+{
+"w": "tier",
+"exact": null,
+"fam": []
+}
+],
+"41": [
+{
+"w": "attainment",
+"exact": null,
+"fam": []
+},
+{
+"w": "combine",
+"exact": null,
+"fam": []
+},
+{
+"w": "continue",
+"exact": null,
+"fam": []
+},
+{
+"w": "description",
+"exact": null,
+"fam": []
+},
+{
+"w": "disperse",
+"exact": null,
+"fam": []
+},
+{
+"w": "entertainment",
+"exact": null,
+"fam": []
+},
+{
+"w": "influence",
+"exact": null,
+"fam": []
+},
+{
+"w": "range",
+"exact": null,
+"fam": []
+},
+{
+"w": "release",
+"exact": null,
+"fam": []
+},
+{
+"w": "representation",
+"exact": null,
+"fam": []
+},
+{
+"w": "separately",
+"exact": null,
+"fam": []
+},
+{
+"w": "successive",
+"exact": null,
+"fam": []
+}
+],
+"42": [
+{
+"w": "action",
+"exact": null,
+"fam": []
+},
+{
+"w": "approach",
+"exact": null,
+"fam": []
+},
+{
+"w": "audience",
+"exact": "an audience",
+"fam": []
+},
+{
+"w": "creative",
+"exact": null,
+"fam": []
+},
+{
+"w": "dialogue",
+"exact": null,
+"fam": []
+},
+{
+"w": "element",
+"exact": null,
+"fam": []
+},
+{
+"w": "experience",
+"exact": "experience",
+"fam": []
+},
+{
+"w": "occur",
+"exact": null,
+"fam": []
+},
+{
+"w": "perform",
+"exact": null,
+"fam": [
+"performance"
+]
+},
+{
+"w": "rehearse",
+"exact": null,
+"fam": []
+},
+{
+"w": "review",
+"exact": "review",
+"fam": []
+},
+{
+"w": "sell out",
+"exact": null,
+"fam": []
+}
+],
+"43": [
+{
+"w": "available",
+"exact": "available",
+"fam": []
+},
+{
+"w": "broaden",
+"exact": null,
+"fam": []
+},
+{
+"w": "category",
+"exact": null,
+"fam": []
+},
+{
+"w": "disparate",
+"exact": null,
+"fam": []
+},
+{
+"w": "divide",
+"exact": null,
+"fam": []
+},
+{
+"w": "favor",
+"exact": null,
+"fam": []
+},
+{
+"w": "instinct",
+"exact": null,
+"fam": []
+},
+{
+"w": "lively",
+"exact": null,
+"fam": []
+},
+{
+"w": "reason",
+"exact": null,
+"fam": []
+},
+{
+"w": "relaxation",
+"exact": null,
+"fam": []
+},
+{
+"w": "taste",
+"exact": "taste",
+"fam": []
+},
+{
+"w": "urge",
+"exact": null,
+"fam": [
+"urgent"
+]
+}
+],
+"44": [
+{
+"w": "acquire",
+"exact": null,
+"fam": []
+},
+{
+"w": "admire",
+"exact": null,
+"fam": []
+},
+{
+"w": "collection",
+"exact": null,
+"fam": []
+},
+{
+"w": "criticism",
+"exact": null,
+"fam": []
+},
+{
+"w": "express",
+"exact": "express",
+"fam": []
+},
+{
+"w": "fashion",
+"exact": null,
+"fam": []
+},
+{
+"w": "leisure",
+"exact": null,
+"fam": []
+},
+{
+"w": "respond",
+"exact": "respond",
+"fam": []
+},
+{
+"w": "schedule",
+"exact": "schedule",
+"fam": []
+},
+{
+"w": "significant",
+"exact": null,
+"fam": []
+},
+{
+"w": "specialize",
+"exact": null,
+"fam": []
+},
+{
+"w": "spectrum",
+"exact": null,
+"fam": []
+}
+],
+"45": [
+{
+"w": "assignment",
+"exact": null,
+"fam": [
+"assign"
+]
+},
+{
+"w": "constantly",
+"exact": null,
+"fam": []
+},
+{
+"w": "constitute",
+"exact": null,
+"fam": []
+},
+{
+"w": "decision",
+"exact": "decision",
+"fam": []
+},
+{
+"w": "disseminate",
+"exact": null,
+"fam": []
+},
+{
+"w": "impact",
+"exact": null,
+"fam": []
+},
+{
+"w": "in-depth",
+"exact": null,
+"fam": []
+},
+{
+"w": "investigate",
+"exact": null,
+"fam": [
+"an investor"
+]
+},
+{
+"w": "link",
+"exact": null,
+"fam": []
+},
+{
+"w": "politician",
+"exact": null,
+"fam": []
+},
+{
+"w": "subscribe",
+"exact": null,
+"fam": [
+"a subscriber"
+]
+},
+{
+"w": "thorough",
+"exact": null,
+"fam": []
+}
+],
+"46": [
+{
+"w": "annually",
+"exact": null,
+"fam": []
+},
+{
+"w": "appointment",
+"exact": "appointment",
+"fam": []
+},
+{
+"w": "assess",
+"exact": null,
+"fam": [
+"assessment"
+]
+},
+{
+"w": "diagnose",
+"exact": null,
+"fam": []
+},
+{
+"w": "effective",
+"exact": "effective",
+"fam": []
+},
+{
+"w": "instrument",
+"exact": null,
+"fam": []
+},
+{
+"w": "manage",
+"exact": null,
+"fam": []
+},
+{
+"w": "prevent",
+"exact": null,
+"fam": []
+},
+{
+"w": "recommendation",
+"exact": null,
+"fam": []
+},
+{
+"w": "record",
+"exact": null,
+"fam": [
+"recording"
+]
+},
+{
+"w": "refer",
+"exact": null,
+"fam": [
+"a reference",
+"reference"
+]
+},
+{
+"w": "serious",
+"exact": null,
+"fam": []
+}
+],
+"47": [
+{
+"w": "aware",
+"exact": null,
+"fam": []
+},
+{
+"w": "catch up",
+"exact": null,
+"fam": []
+},
+{
+"w": "distraction",
+"exact": null,
+"fam": []
+},
+{
+"w": "encouragement",
+"exact": null,
+"fam": []
+},
+{
+"w": "evident",
+"exact": null,
+"fam": []
+},
+{
+"w": "habit",
+"exact": null,
+"fam": []
+},
+{
+"w": "illuminate",
+"exact": null,
+"fam": []
+},
+{
+"w": "irritate",
+"exact": null,
+"fam": []
+},
+{
+"w": "overview",
+"exact": null,
+"fam": []
+},
+{
+"w": "position",
+"exact": "position",
+"fam": []
+},
+{
+"w": "regularly",
+"exact": null,
+"fam": []
+},
+{
+"w": "restore",
+"exact": null,
+"fam": []
+}
+],
+"48": [
+{
+"w": "alternative",
+"exact": null,
+"fam": []
+},
+{
+"w": "aspect",
+"exact": null,
+"fam": []
+},
+{
+"w": "concern",
+"exact": null,
+"fam": []
+},
+{
+"w": "emphasize",
+"exact": null,
+"fam": []
+},
+{
+"w": "incur",
+"exact": null,
+"fam": []
+},
+{
+"w": "personnel",
+"exact": null,
+"fam": []
+},
+{
+"w": "policy",
+"exact": "policy",
+"fam": []
+},
+{
+"w": "portion",
+"exact": null,
+"fam": []
+},
+{
+"w": "regardless",
+"exact": null,
+"fam": [
+"regarding",
+"regards"
+]
+},
+{
+"w": "reimburse",
+"exact": null,
+"fam": [
+"reimbursement"
+]
+},
+{
+"w": "suit",
+"exact": null,
+"fam": [
+"suite"
+]
+},
+{
+"w": "treatment",
+"exact": null,
+"fam": []
+}
+],
+"49": [
+{
+"w": "accompany",
+"exact": null,
+"fam": []
+},
+{
+"w": "admit",
+"exact": null,
+"fam": []
+},
+{
+"w": "authorize",
+"exact": null,
+"fam": []
+},
+{
+"w": "designate",
+"exact": null,
+"fam": []
+},
+{
+"w": "escort",
+"exact": "escort",
+"fam": []
+},
+{
+"w": "identify",
+"exact": null,
+"fam": []
+},
+{
+"w": "mission",
+"exact": null,
+"fam": []
+},
+{
+"w": "pertinent",
+"exact": null,
+"fam": []
+},
+{
+"w": "procedure",
+"exact": "procedure",
+"fam": []
+},
+{
+"w": "result",
+"exact": null,
+"fam": []
+},
+{
+"w": "statement",
+"exact": "statement",
+"fam": []
+},
+{
+"w": "surgery",
+"exact": null,
+"fam": []
+}
+],
+"50": [
+{
+"w": "consult",
+"exact": null,
+"fam": []
+},
+{
+"w": "control",
+"exact": null,
+"fam": []
+},
+{
+"w": "convenient",
+"exact": null,
+"fam": []
+},
+{
+"w": "detect",
+"exact": null,
+"fam": []
+},
+{
+"w": "factor",
+"exact": null,
+"fam": []
+},
+{
+"w": "interaction",
+"exact": null,
+"fam": []
+},
+{
+"w": "limit",
+"exact": null,
+"fam": []
+},
+{
+"w": "monitor",
+"exact": "monitor",
+"fam": []
+},
+{
+"w": "potential",
+"exact": null,
+"fam": []
+},
+{
+"w": "sample",
+"exact": null,
+"fam": [
+"sampling"
+]
+},
+{
+"w": "sense",
+"exact": null,
+"fam": []
+},
+{
+"w": "volunteer",
+"exact": null,
+"fam": []
+}
+]
+}

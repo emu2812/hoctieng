@@ -1,0 +1,380 @@
+{
+ "quizA": [
+  {
+   "itemId": "v218-l3-01",
+   "quizIndex": 0,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: Câu nào dùng 帮忙 đúng? | why: 帮忙 tách ra được: 帮你的忙 mới đúng, không nói 帮忙你. | đáp án đúng mới: 我帮你的忙 (cũ sai: 我帮了忙你)"
+  },
+  {
+   "itemId": "v218-l3-01",
+   "quizIndex": 1,
+   "oldA": 1,
+   "newA": 3,
+   "evidence": "Q: “见面” tách ra thế nào là đúng? | why: 见面 là 动宾式, chen 个 vào giữa: 见个面. | đáp án đúng mới: 我们见个面吧 (cũ sai: 我们个见面吧)"
+  },
+  {
+   "itemId": "v218-l3-01",
+   "quizIndex": 4,
+   "oldA": 1,
+   "newA": 3,
+   "evidence": "Q: “结婚” nghĩa là gì? | why: 结婚 là động từ ly hợp, nghĩa là kết hôn. | đáp án đúng mới: Kết hôn (cũ sai: Đi khám bệnh)"
+  },
+  {
+   "itemId": "v218-l3-01",
+   "quizIndex": 5,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: Câu nào đúng về 睡觉? | why: Khoảng thời gian chen vào giữa 睡 và 觉: 睡了八个小时觉. | đáp án đúng mới: 我睡了八个小时觉 (cũ sai: 我睡觉了八个小时)"
+  },
+  {
+   "itemId": "v218-l3-02",
+   "quizIndex": 3,
+   "oldA": 0,
+   "newA": 2,
+   "evidence": "Q: Trong “他看了我一眼”, 眼 là loại lượng từ gì? | why: 眼 đếm số lần nhìn, là động lượng từ. | đáp án đúng mới: Động lượng từ (cũ sai: Động từ)"
+  },
+  {
+   "itemId": "v218-l3-02",
+   "quizIndex": 5,
+   "oldA": 1,
+   "newA": 3,
+   "evidence": "Q: “吃一顿饭” — 顿 ở đây chỉ gì? | why: 顿 làm động lượng từ chỉ một bữa: 吃一顿饭 là ăn một bữa cơm. | đáp án đúng mới: Một bữa ăn (cũ sai: Một ngụm)"
+  },
+  {
+   "itemId": "v218-l3-03",
+   "quizIndex": 0,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: “一个一个来” nghĩa là gì? | why: 一个一个 nghĩa là từng cái một, lần lượt. | đáp án đúng mới: Từng người một, lần lượt (cũ sai: Một người đến một lần)"
+  },
+  {
+   "itemId": "v218-l3-03",
+   "quizIndex": 1,
+   "oldA": 0,
+   "newA": 2,
+   "evidence": "Q: Điền vào chỗ trống: 请___回答问题。 | why: 一个一个 làm trạng ngữ: trả lời từng người một. | đáp án đúng mới: 一个一个 (cũ sai: 一共一个)"
+  },
+  {
+   "itemId": "v218-l3-03",
+   "quizIndex": 5,
+   "oldA": 0,
+   "newA": 2,
+   "evidence": "Q: “一件一件试试” — 试试 ở đây là gì? | why: 试试 là động từ lặp, nghĩa là thử xem; 一件一件 nói thử từng cái một. | đáp án đúng mới: Động từ lặp lại, nghĩa là thử xem (cũ sai: Tính từ)"
+  },
+  {
+   "itemId": "v218-l3-04",
+   "quizIndex": 0,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: “仅有十个学生” nghĩa là gì? | why: 仅 nghĩa là “chỉ”: lớp chỉ có mười học sinh. | đáp án đúng mới: Chỉ có mười học sinh (cũ sai: Có ít nhất mười học sinh)"
+  },
+  {
+   "itemId": "v218-l3-04",
+   "quizIndex": 2,
+   "oldA": 1,
+   "newA": 3,
+   "evidence": "Q: Câu nào dùng 光/仅 SAI? | why: 光有十块钱就够了 nghe không tự nhiên: muốn nói “chỉ có mười đồng mà đủ” thì nói 只有十块钱就够了. | đáp án đúng mới: 我光有十块钱就够了 (cũ sai: 这个班仅有十个学生)"
+  },
+  {
+   "itemId": "v218-l3-04",
+   "quizIndex": 3,
+   "oldA": 0,
+   "newA": 2,
+   "evidence": "Q: “他仅仅学了三个月就会说中文了” — 仅仅 nhấn mạnh điều gì? | why: 仅仅 nhấn mạnh thời gian rất ngắn: mới ba tháng mà đã biết nói. | đáp án đúng mới: Mới học có ba tháng mà đã biết nói (cũ sai: Học rất lâu)"
+  },
+  {
+   "itemId": "v218-l3-04",
+   "quizIndex": 4,
+   "oldA": 3,
+   "newA": 1,
+   "evidence": "Q: Từ nào trang trọng hơn 光? | why: 仅 trang trọng hơn 光, hay dùng trong văn viết. | đáp án đúng mới: 仅 (cũ sai: 都)"
+  },
+  {
+   "itemId": "v218-l3-04",
+   "quizIndex": 5,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: “至少七个小时” — 至少 nói về mức nào? | why: 至少 nghĩa là ít nhất, đặt ra mức tối thiểu. | đáp án đúng mới: Mức tối thiểu (cũ sai: Mức nhiều nhất)"
+  },
+  {
+   "itemId": "v218-l3-05",
+   "quizIndex": 0,
+   "oldA": 0,
+   "newA": 2,
+   "evidence": "Q: “赶紧回家” nghĩa là gì? | why: 赶紧 giục làm nhanh: mau về nhà đi. | đáp án đúng mới: Mau về nhà đi (cũ sai: Về nhà lần nữa)"
+  },
+  {
+   "itemId": "v218-l3-05",
+   "quizIndex": 2,
+   "oldA": 0,
+   "newA": 2,
+   "evidence": "Q: Câu nào dùng phó từ thời gian SAI? | why: 始终 đứng trước động từ, không chen 昨天 vào giữa: 她始终不相信这个故事. | đáp án đúng mới: 她始终昨天不相信这个故事 (cũ sai: 他三十岁才结婚)"
+  },
+  {
+   "itemId": "v218-l3-05",
+   "quizIndex": 3,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: “早已看完了” khác “已经看完了” ở điểm nào? | why: 早已 nhấn mạnh việc đã hoàn thành từ lâu rồi, mạnh hơn 已经. | đáp án đúng mới: 早已 nhấn mạnh đã xong từ lâu rồi (cũ sai: 早已 nói việc sắp xong)"
+  },
+  {
+   "itemId": "v218-l3-05",
+   "quizIndex": 5,
+   "oldA": 3,
+   "newA": 1,
+   "evidence": "Q: “她始终不相信” — 始终 nghĩa là gì? | why: 始终 nghĩa là từ đầu đến cuối vẫn như vậy. | đáp án đúng mới: Từ đầu đến cuối vẫn thế (cũ sai: Chỉ tin một lúc)"
+  },
+  {
+   "itemId": "v218-l3-06",
+   "quizIndex": 0,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: “你再说一遍” nghĩa là gì? | why: 再 nói lặp lại: nói lại một lần nữa. | đáp án đúng mới: Bạn nói lại một lần nữa (cũ sai: Bạn nói lần đầu)"
+  },
+  {
+   "itemId": "v218-l3-06",
+   "quizIndex": 3,
+   "oldA": 3,
+   "newA": 1,
+   "evidence": "Q: 再 khác 又 ở điểm nào? | why: 再 dùng cho việc chưa xảy ra, 又 dùng cho việc đã lặp trong quá khứ. | đáp án đúng mới: 再 nói tương lai, 又 nói quá khứ đã lặp (cũ sai: Hai từ giống hệt nhau)"
+  },
+  {
+   "itemId": "v218-l3-06",
+   "quizIndex": 4,
+   "oldA": 1,
+   "newA": 3,
+   "evidence": "Q: “再做一遍就会了” — 再 ở đây nghĩa là gì? | why: 再做一遍 là làm thêm một lần nữa. | đáp án đúng mới: Làm thêm một lần nữa (cũ sai: Làm rất nhanh)"
+  },
+  {
+   "itemId": "v218-l3-07",
+   "quizIndex": 0,
+   "oldA": 0,
+   "newA": 2,
+   "evidence": "Q: “果然他来了” — 果然 nghĩa là gì? | why: 果然 nghĩa là quả nhiên, đúng như điều đã đoán trước. | đáp án đúng mới: Quả nhiên, đúng như đã đoán (cũ sai: Anh ấy chắc sẽ không đến)"
+  },
+  {
+   "itemId": "v218-l3-07",
+   "quizIndex": 2,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: Câu nào dùng phó từ ngữ khí SAI? | why: 果然 nói điều đoán trước đã thành thật; chưa biết thì không dùng 果然, phải nói 他现在还不知道. | đáp án đúng mới: 他果然不知道，明天他就知道了 (cũ sai: 你到底想说什么)"
+  },
+  {
+   "itemId": "v218-l3-07",
+   "quizIndex": 4,
+   "oldA": 3,
+   "newA": 1,
+   "evidence": "Q: “难道你不知道吗？” là loại câu gì? | why: 难道 dùng trong câu hỏi tu từ: chẳng lẽ bạn không biết sao? | đáp án đúng mới: Câu hỏi tu từ, người hỏi đã có ý kiến sẵn (cũ sai: Câu cảm thán)"
+  },
+  {
+   "itemId": "v218-l3-08",
+   "quizIndex": 0,
+   "oldA": 0,
+   "newA": 2,
+   "evidence": "Q: “我为了学中文，每天早起” — 为了 nêu điều gì? | why: 为了 nêu mục đích: để học tiếng Trung. | đáp án đúng mới: Mục đích hướng tới (cũ sai: Địa điểm học)"
+  },
+  {
+   "itemId": "v218-l3-08",
+   "quizIndex": 1,
+   "oldA": 1,
+   "newA": 3,
+   "evidence": "Q: Điền vào chỗ trống: 妈妈___我们做了很多好吃的。 | why: 为我们做饭: 为 + người, nêu đối tượng được hưởng lợi. | đáp án đúng mới: 为 (cũ sai: 为了)"
+  },
+  {
+   "itemId": "v218-l3-08",
+   "quizIndex": 5,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: Chọn câu đúng: | why: 为了学中文 nêu mục đích; 因为生病 mới nêu nguyên nhân. | đáp án đúng mới: 我为了学中文，每天早起 (cũ sai: 为了他生病，他没来)"
+  },
+  {
+   "itemId": "v218-l3-09",
+   "quizIndex": 0,
+   "oldA": 3,
+   "newA": 1,
+   "evidence": "Q: “因为下雨，所以我们不去了” — 下雨 là gì? | why: 因为 nêu nguyên nhân: vì trời mưa. | đáp án đúng mới: Nguyên nhân (cũ sai: Thời gian)"
+  },
+  {
+   "itemId": "v218-l3-09",
+   "quizIndex": 2,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: Câu nào dùng 因为 SAI? | why: 因为了 là sai: 因为 không đi với 了. | đáp án đúng mới: 因为了下雨，所以我们不去了 (cũ sai: 他没来，因为他生病了)"
+  },
+  {
+   "itemId": "v218-l3-10",
+   "quizIndex": 0,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: “请按照说明书安装” — 按照 ở đây nghĩa là gì? | why: 按照说明书安装: lắp theo hướng dẫn sử dụng. | đáp án đúng mới: Làm theo (cũ sai: Đọc to)"
+  },
+  {
+   "itemId": "v218-l3-10",
+   "quizIndex": 1,
+   "oldA": 1,
+   "newA": 3,
+   "evidence": "Q: Điền vào chỗ trống: 请___顺序排队。 | why: 按顺序: xếp hàng theo thứ tự. | đáp án đúng mới: 按 (cũ sai: 在)"
+  },
+  {
+   "itemId": "v218-l3-10",
+   "quizIndex": 4,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: “老师按照学生的水平分了班” — 老师 chia lớp căn cứ vào cái gì? | why: 按照学生的水平: chia lớp theo trình độ của học sinh. | đáp án đúng mới: Trình độ của học sinh (cũ sai: Tên của học sinh)"
+  },
+  {
+   "itemId": "v218-l3-10",
+   "quizIndex": 5,
+   "oldA": 0,
+   "newA": 2,
+   "evidence": "Q: Chọn câu đúng: | why: 按照 + danh từ đứng trước động từ: 按照说明书安装. | đáp án đúng mới: 请按照说明书安装这台电脑 (cũ sai: 请按照安装说明书这台电脑)"
+  },
+  {
+   "itemId": "v218-l3-11",
+   "quizIndex": 0,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: “他会唱歌，并且会跳舞” — 并且 có tác dụng gì? | why: 并且 nối hai vế cùng chiều, vế sau bổ sung thêm. | đáp án đúng mới: Nối thêm một việc cùng chiều (cũ sai: Nêu giả định)"
+  },
+  {
+   "itemId": "v218-l3-11",
+   "quizIndex": 4,
+   "oldA": 3,
+   "newA": 1,
+   "evidence": "Q: “只有努力，才能成功” — 只有 đi cặp với từ nào? | why: 只有…才… là cặp cố định nêu điều kiện duy nhất. | đáp án đúng mới: 才 (cũ sai: 还)"
+  },
+  {
+   "itemId": "v218-l3-11",
+   "quizIndex": 5,
+   "oldA": 1,
+   "newA": 3,
+   "evidence": "Q: “另外，我们明天还要去一趟市场” — 另外 nghĩa là gì? | why: 另外 nghĩa là ngoài ra, thêm một việc khác nữa. | đáp án đúng mới: Ngoài ra, thêm một việc khác (cũ sai: Nếu như)"
+  },
+  {
+   "itemId": "v218-l3-12",
+   "quizIndex": 1,
+   "oldA": 3,
+   "newA": 1,
+   "evidence": "Q: Điền vào chỗ trống: 听到这个笑话，大家都___大笑起来。 | why: 哈哈大笑 là cụm cố định: cười ha hả. | đáp án đúng mới: 哈哈 (cũ sai: 呵呵)"
+  },
+  {
+   "itemId": "v218-l3-12",
+   "quizIndex": 3,
+   "oldA": 0,
+   "newA": 2,
+   "evidence": "Q: 哈哈 khác 呵呵 ở điểm nào? | why: 哈哈 cười to vui vẻ; 呵呵 cười khẽ, thường là cười gượng. | đáp án đúng mới: 哈哈 là cười to vui vẻ, 呵呵 là cười khẽ hoặc cười gượng (cũ sai: 哈哈 là cười gượng, 呵呵 là cười to)"
+  },
+  {
+   "itemId": "v218-l3-12",
+   "quizIndex": 4,
+   "oldA": 3,
+   "newA": 1,
+   "evidence": "Q: 哈哈 thường dùng ở đâu? | why: 哈哈 là thán từ khẩu ngữ, dùng khi nói chuyện và nhắn tin. | đáp án đúng mới: Khẩu ngữ và tin nhắn (cũ sai: Hợp đồng)"
+  },
+  {
+   "itemId": "v218-l3-14",
+   "quizIndex": 0,
+   "oldA": 1,
+   "newA": 3,
+   "evidence": "Q: “一本一本地看书” nghĩa là gì? | why: 一本一本 nghĩa là từng quyển một, lần lượt. | đáp án đúng mới: Đọc sách từng quyển một (cũ sai: Đọc sách rất nhanh)"
+  },
+  {
+   "itemId": "v218-l3-14",
+   "quizIndex": 1,
+   "oldA": 0,
+   "newA": 2,
+   "evidence": "Q: Điền vào chỗ trống: 学生们___走进教室。 | why: 一个一个地 làm trạng ngữ, thêm 地 trước động từ 走进. | đáp án đúng mới: 一个一个地 (cũ sai: 一共一个)"
+  },
+  {
+   "itemId": "v218-l3-14",
+   "quizIndex": 3,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: “一朵一朵地摘花” — 地 ở đây có tác dụng gì? | why: 地 nối trạng ngữ 一朵一朵 với động từ 摘. | đáp án đúng mới: Nối trạng ngữ với động từ (cũ sai: Nối bổ ngữ với động từ)"
+  },
+  {
+   "itemId": "v218-l3-15",
+   "quizIndex": 0,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: “不慌不忙” nghĩa là gì? | why: 不慌不忙: không hoảng không vội, thong thả. | đáp án đúng mới: Thong thả, không vội vàng (cũ sai: Không biết làm gì)"
+  },
+  {
+   "itemId": "v218-l3-15",
+   "quizIndex": 1,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: Điền vào chỗ trống: 她___地回了一句，就走了。 | why: 不冷不热 nói thái độ lạnh nhạt khi trả lời. | đáp án đúng mới: 不冷不热 (cũ sai: 不慌不忙)"
+  },
+  {
+   "itemId": "v218-l3-15",
+   "quizIndex": 3,
+   "oldA": 0,
+   "newA": 2,
+   "evidence": "Q: “不三不四” dùng để nói về điều gì? | why: 不三不四 là thành ngữ chỉ lời nói hoặc việc làm lung tung, không ra gì. | đáp án đúng mới: Nói năng lung tung, không ra gì (cũ sai: Làm việc rất cẩn thận)"
+  },
+  {
+   "itemId": "v218-l3-15",
+   "quizIndex": 4,
+   "oldA": 1,
+   "newA": 3,
+   "evidence": "Q: “别不声不响的” — 不声不响 nghĩa là gì? | why: 不声不响: không tiếng động, im lặng. | đáp án đúng mới: Im lặng, không nói gì (cũ sai: Cười rất to)"
+  },
+  {
+   "itemId": "v218-l3-16",
+   "quizIndex": 0,
+   "oldA": 1,
+   "newA": 3,
+   "evidence": "Q: “他看起来很累” nghĩa là gì? | why: 看起来 nói ấn tượng bề ngoài: trông có vẻ mệt. | đáp án đúng mới: Trông anh ấy có vẻ rất mệt (cũ sai: Anh ấy nghe nói rất mệt)"
+  },
+  {
+   "itemId": "v218-l3-16",
+   "quizIndex": 1,
+   "oldA": 0,
+   "newA": 2,
+   "evidence": "Q: Điền vào chỗ trống: 今天___要下雨，你带把伞吧。 | why: Trời sắp mưa là điều “trông thấy”: dùng 看起来. | đáp án đúng mới: 看起来 (cũ sai: 听起来)"
+  },
+  {
+   "itemId": "v218-l3-16",
+   "quizIndex": 5,
+   "oldA": 2,
+   "newA": 0,
+   "evidence": "Q: “她看起来比实际年龄年轻多了” — 比 ở đây dùng để làm gì? | why: 看起来比…年轻: so sánh vẻ ngoài với tuổi thật. | đáp án đúng mới: So sánh tuổi trông thấy với tuổi thật (cũ sai: Nói cô ấy rất trẻ con)"
+  }
+ ],
+ "ruleQuiz": [
+  {
+   "kind": "edit",
+   "itemId": "v218-l3-37",
+   "field": "rule+quiz",
+   "newValue": {
+    "rule": "由于 nêu nguyên nhân ở vế đầu, 所以/因此 nêu kết quả ở vế sau. 由于 trang trọng hơn 因为, hay dùng trong văn viết; trong khẩu ngữ thường lược 由于, chỉ nói vế nguyên nhân rồi 所以…. Lưu ý: 因为…，所以… cũng đúng và rất thường dùng, không phải lỗi lặp.",
+    "quiz": [
+     {
+      "index": 1,
+      "why": "由于…，所以… là cặp đúng; 因为…，所以… cũng đúng nhưng câu này hỏi mẫu có 由于 nên chọn câu dùng 由于."
+     },
+     {
+      "index": 3,
+      "o": [
+       "因为他生病了，所以没有来上课",
+       "他生病了，因此没有来上课",
+       "由于工作太忙，所以他很少回家吃饭",
+       "由于他生病了，因为没有来上课"
+      ],
+      "a": 3,
+      "why": "由于 và 因为 không dùng chung một câu: đã có 由于 thì vế sau dùng 所以/因此, không dùng 因为."
+     }
+    ]
+   }
+  }
+ ],
+ "rejected": [],
+ "counts": {
+  "proposed": 55,
+  "confirmed": 49,
+  "rejected": 0
+ }
+}
