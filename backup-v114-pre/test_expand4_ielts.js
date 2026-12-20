@@ -1,0 +1,57 @@
+// Test dot bo sung 4 IELTS 30/10/2026.
+// Assert: (1) tong that sau dot 4: 180 bo/3632 the; band 7,0: 29 bo/580 the (SUA 30/10 dot expand5: tong moi 190/3832, band 7,0: 79/1580);
+// (2) tu moi dot 4 slice(172,180): 8 bo/160 the, du 6 truong, col chua dung cum goc,
+// deu gan band "Band 7,0", 0 trung kho cu, 0 trung trong dot moi;
+// (3) ID video cam = 0 ca 2 file.
+// Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_expand4_ielts.js
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+const DIR = "/home/hatch/workspace/ielts-rebuild";
+const BASE = "/home/hatch/workspace";
+let pass = 0, fail = 0;
+function check(name, ok, extra) {
+  if (ok) { pass++; console.log("PASS: " + name); }
+  else { fail++; console.log("FAIL: " + name + (extra !== undefined ? " :: " + extra : "")); }
+}
+function loadWindow(lsState) {
+  const html = fs.readFileSync(DIR + "/index.html", "utf8");
+  const dom = new JSDOM(html, { url: "https://example.org/", runScripts: "outside-only", pretendToBeVisual: true });
+  const w = dom.window;
+  w.localStorage.setItem("ielts_rebuild_v1", JSON.stringify(lsState));
+  w.matchMedia = () => ({ matches: false, addListener: () => {}, removeListener: () => {} });
+  w.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ reply: "hi" }) });
+  w.speechSynthesis = { cancel() {}, speak() {}, getVoices() { return []; } };
+  const inlines = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n");
+  w.eval(fs.readFileSync(BASE + "/english-web-standalone/config.js", "utf8") + "\n" +
+    fs.readFileSync(BASE + "/english-web-standalone/content.js", "utf8") + "\n" +
+    fs.readFileSync(DIR + "/content-new.js", "utf8") + "\n" + inlines + "\n;window.__TEST_CONTENT = CONTENT;");
+  return w;
+}
+const BANNED = ["VJsg658r_rw", "lOQZo57VCtg", "UKAd3wGYY1Q", "ju7JtM8Kugc", "quIMChzYwWY", "UGs850ewUdk", "fw3GO01-YMA"];
+const w = loadWindow({ entrySkipped: true, track: "en", trackChosen: true, xp: 0, progress: {}, cards: {}, hard: {}, pos: {}, mockTests: [] });
+{
+  const tot = w.eval("({v: __TEST_CONTENT.vocab.length, vc: __TEST_CONTENT.vocab.reduce((a,s)=>a+s.cards.length,0)})");
+  check("IELTS dot 4: tong sau dot 4 + dot 5 = 323 bo / 6492 the", tot.v === 323 && tot.vc === 6492, JSON.stringify(tot));
+  const b70 = w.eval("(function(){var a=__TEST_CONTENT.vocab.filter(function(s){return s.band==='Band 7,0';}); return {sets: a.length, cards: a.reduce(function(t,s){return t+s.cards.length;},0)};})()");
+  check("IELTS dot 4: band 7,0 = 146 bo / 2920 the (SUA 02/11 dot label70: 6 bo xuong 6,0/6,5) (SUA 31/10 dot expand12: 99 + 10 bo)", b70.sets === 146 && b70.cards === 2920, JSON.stringify(b70));
+}
+{
+  const nv = w.eval("__TEST_CONTENT.vocab.slice(172,180)");
+  check("IELTS moi dot 4: 8 bo / 160 the", nv.length === 8 && nv.reduce((a, s) => a + s.cards.length, 0) === 160, nv.length + "/" + nv.reduce((a, s) => a + s.cards.length, 0));
+  check("IELTS moi dot 4: the du 6 truong", nv.every((s) => s.cards.every((c) => c.w && c.ipa && c.vi && c.col && c.ex && c.exv)));
+  check("IELTS moi dot 4: col chua dung cum goc", nv.every((s) => s.cards.every((c) => c.col.includes(c.w))));
+  check("IELTS moi dot 4: nhan moi sau label70 (SUA 02/11 dot label70: bo thu 6 trong dot (177)->6,0; cac bo khac giu 7,0)", JSON.stringify(nv.map(s => s.band)) === JSON.stringify(["Band 7,0", "Band 7,0", "Band 7,0", "Band 7,0", "Band 7,0", "Band 6,0", "Band 7,0", "Band 7,0"]), JSON.stringify(nv.map(s => s.band)));
+  const oldWords = new Set(w.eval("__TEST_CONTENT.vocab.slice(0,172)").flatMap((s) => s.cards.map((c) => c.w.toLowerCase())));
+  const overlap = nv.flatMap((s) => s.cards.map((c) => c.w)).filter((x) => oldWords.has(x.toLowerCase()));
+  check("IELTS moi dot 4: 0 trung tu kho cu (so TRUC TIEP moi-vs-cu)", overlap.length === 0, overlap.join(","));
+  const allNew = nv.flatMap((s) => s.cards.map((c) => c.w.toLowerCase()));
+  check("IELTS moi dot 4: 0 trung trong dot moi", new Set(allNew).size === allNew.length);
+}
+{
+  const idx = fs.readFileSync(DIR + "/index.html", "utf8");
+  const cnt = fs.readFileSync(DIR + "/content-new.js", "utf8");
+  check("IELTS dot 4: ID video cam = 0 ca 2 file (gom 2 ID khong dung lai)",
+    BANNED.every(id => !idx.includes(id) && !cnt.includes(id)));
+}
+console.log("TONG: " + pass + " PASS, " + fail + " FAIL");
+if (fail) process.exitCode = 1;

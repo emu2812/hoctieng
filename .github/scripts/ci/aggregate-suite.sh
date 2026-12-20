@@ -34,8 +34,13 @@ echo "COMBINED: $(grep -c . "$COMBINED") dong tu $(ls "$ALL_LOGS"/shard-*.log 2>
 # --- Tom tat gop (giong §2.2 QUY_TRINH_THEM_SUA.md) ---
 files=$(grep -cE "^\[[0-9]+\] test_.*\.js exit=" "$COMBINED" || true)
 fails_total=$(awk '/^\[[0-9]+\] test_.*\.js exit=/ {match($0, /fails=([0-9]+)/, a); s+=a[1]} END {print s+0}' "$COMBINED")
-crash_files=$(grep -E "^\[[0-9]+\] test_.*\.js exit=" "$COMBINED" | grep -vE "TONG|TỔNG" | wc -l)
-echo "== TONG GOP: $files file, FAIL=$fails_total, crash=$crash_files"
+# Crash that = thoat != 0 ma fails=0 (exception/ENOENT/thieu module/
+# timeout). Dinh nghia cu (thieu dong TONG/TỔNG) dem ca test PASS
+# khong in tom tat thanh crash — sai (run1: 373 "crash" trong khi
+# nhieu file exit=0). So khong dong TONG chi in them de tham khao.
+crash_files=$(grep -E "^\[[0-9]+\] test_.*\.js exit=" "$COMBINED" | awk '{match($0, /exit=([0-9]+)/, e); match($0, /fails=([0-9]+)/, f); if (e[1]+0 != 0 && f[1]+0 == 0) c++} END {print c+0}')
+no_summary=$(grep -E "^\[[0-9]+\] test_.*\.js exit=" "$COMBINED" | grep -vcE "TONG|TỔNG" || true)
+echo "== TONG GOP: $files file, FAIL=$fails_total, crash=$crash_files (khong dong TONG: $no_summary)"
 grep -E "^\[[0-9]+\] test_.*\.js exit=" "$COMBINED" | awk '{match($0, /fails=([0-9]+)/, a); if (a[1]+0>0) print}' | head -30
 
 # --- Cong provenance ---

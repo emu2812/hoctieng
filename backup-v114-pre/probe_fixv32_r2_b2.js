@@ -1,0 +1,171 @@
+// VONG 2 - probe R2-B2: cac diem nhe (man chinh, ban do, on tap, intro, ZH,
+// kiem tra TC/TP phan trang + lam lai + sua the nay, mock sheet, dong ho).
+const fs = require("fs");
+const path = require("path");
+const { JSDOM, VirtualConsole } = require("jsdom");
+const DIR = "/home/hatch/workspace/ielts-rebuild";
+const SRC = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
+const vc = new VirtualConsole();
+vc.on("jsdomError", e => console.log("JSDOM_ERROR: " + (e.message || e)));
+function fresh(stateObj) {
+  const html = SRC;
+  const dom = new JSDOM(html, { url: "https://example.org/", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: vc });
+  const w = dom.window;
+  w.localStorage.setItem("ielts_rebuild_v1", JSON.stringify(stateObj || { xp: 0, hard: {}, state: {}, lessons: {} }));
+  w.matchMedia = () => ({ matches: false, addListener: () => {}, removeListener: () => {} });
+  w.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ reply: "hi" }) });
+  const inlines = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n");
+  w.eval(fs.readFileSync(path.join(DIR, "config.js"), "utf8") + "\n" + fs.readFileSync(path.join(DIR, "content.js"), "utf8") + "\n" + fs.readFileSync(path.join(DIR, "content-new.js"), "utf8") + "\n" + inlines);
+  w.eval("render();");
+  return w;
+}
+function txt(el) { return (el.textContent || "").replace(/\s+/g, " ").trim(); }
+function checkSteps(w, openFn, stagesVar) {
+  return w.eval('(function(){var out=[];' + stagesVar + '.forEach(function(st){(st.steps||[]).forEach(function(id){var m=' + openFn.replace("OpenStep", "StepMeta") + '(id);if(m&&m.kind==="check")out.push(id);});});return out;})()');
+}
+console.log("=== 1. Home moi that (xp=0) vs co XP nhung chua vao ===");
+var w = fresh();
+w.eval('chooseLandingTrack("en"); go("home");');
+console.log("xp=0: entryWelcome co = " + !!w.document.getElementById("entryWelcome") + " | CHAO BAN MOI = " + (txt(w.document.querySelector("#app")).indexOf("CHÀO BẠN MỚI") >= 0));
+w = fresh({ xp: 120, hard: {}, cards: {}, progress: {} });
+w.eval('chooseLandingTrack("en"); go("home");');
+var homeTxt = txt(w.document.querySelector("#app"));
+console.log("xp=120: entryWelcome co = " + !!w.document.getElementById("entryWelcome") + " | nextCard co = " + !!w.document.getElementById("nextCard") + " | loi chao tiep tuc = " + (homeTxt.indexOf("Chào bạn! Hôm nay mình cùng 2812 học tiếp nhé.") >= 0));
+console.log("=== 2. specToday bo muc trung (non-fresh, buoc tiep theo = classroom) ===");
+w = fresh({ xp: 0, entrySkipped: true, hard: {}, cards: {}, progress: {} });
+w.eval('chooseLandingTrack("en"); go("home");');
+console.log("specToday vang mat (chi con the Tiep theo) = " + !w.document.getElementById("specToday"));
+console.log("unit: khong truyen nextCard thi co muc step = " + (w.eval('specTodayItems(null).items.map(function(i){return i.kind;}).join(",")').indexOf("step") >= 0));
+console.log("unit: truyen dung nextCard thi het muc step = " + (w.eval('specTodayItems({step: nextLearnStep(), kind: "step"}).items.map(function(i){return i.kind;}).join(",")').indexOf("step") < 0));
+console.log("=== 3. Muc tieu + vi tri home ===");
+w = fresh({ xp: 0, entrySkipped: true, hard: {}, cards: {}, progress: {} });
+w.eval('chooseLandingTrack("en"); go("home");');
+console.log("strip goi y = " + (txt(w.document.querySelector("#app")).indexOf("Mục tiêu gợi ý: 30 phút/ngày") >= 0));
+console.log("goalStripText 45 = " + w.eval('state.goal = 45; goalStripText()'));
+console.log("goalStripText 30 + flag = " + w.eval('state.goal = 30; state.goalSet = true; goalStripText()'));
+console.log("goalStripText 30 mac dinh = " + w.eval('delete state.goalSet; goalStripText()'));
+console.log("vi tri home = " + w.eval('u7PositionText()'));
+console.log("=== 4. Bai tu EN: het dong 'Bo 2' ===");
+w = fresh({ xp: 0, entrySkipped: true, hard: {}, cards: {}, progress: {} });
+w.eval('chooseLandingTrack("en"); go("roadmap");');
+var clBtn = w.document.querySelector('button.step-row[data-step="classroom"]');
+if (clBtn) clBtn.click();
+var lesTxt = txt(w.document.querySelector("#app"));
+console.log("khong con 'Bộ 2 trong chương 1' = " + (lesTxt.indexOf("Bộ 2 trong chương 1") < 0) + " | chip Buoc 1/5 co = " + (lesTxt.indexOf("Chương 1 · Bước 1/5") >= 0));
+console.log("=== 5. Ban do EN: cong 80% 1 lan o dau + muc them phan cach ===");
+w = fresh({ xp: 0, entrySkipped: true, hard: {}, cards: {}, progress: {} });
+w.eval('chooseLandingTrack("en"); go("roadmap");');
+var mapTxt = txt(w.document.querySelector("#app"));
+console.log("ghi chu cong o dau co = " + (mapTxt.indexOf("Cổng 80%: bài kiểm tra cuối chương mở khi bạn học xong 80% số bước tính cổng của chương đó — đây là chuẩn nội bộ của web, không phải chuẩn IELTS.") >= 0));
+var gateRow = w.document.getElementById("gateRow");
+console.log("gateRow het 'chuan noi bo' = " + (gateRow ? txt(gateRow).indexOf("chuẩn nội bộ") < 0 : "KHONG THAY gateRow") + " | gateRow = " + (gateRow ? txt(gateRow).slice(0, 80) : "?"));
+console.log("lo trinh rieng ghi ro = " + (mapTxt.indexOf("Lộ trình AI tạo riêng cho bạn, khác Bản đồ chung.") >= 0));
+console.log("phan cach muc them co = " + (mapTxt.indexOf("Dưới đây là mục thêm ngoài Bản đồ — không phải bước học, bấm khi cần.") >= 0));
+console.log("source: het '(chuan noi bo)' o cong chuong = " + (SRC.indexOf("bước tính cổng của chính chương đó (chuẩn nội bộ)") < 0 && SRC.indexOf("ở trên (chuẩn nội bộ)") < 0));
+console.log("=== 6. On tap: doi ten, chu thich Nac, khoi Danh gia qua trinh ===");
+w = fresh({ xp: 0, entrySkipped: true, hard: {}, cards: {}, progress: {} });
+w.eval('state.hard = {"h1": {q: "Câu sai mẫu?", o: ["A", "B"], a: 0, why: "Vì A đúng.", due: todayStr(), fails: 1}}; state.cards = {"s24:0": {due: todayStr(), box: 2}}; render(); go("review");');
+var revTxt = txt(w.document.querySelector("#app"));
+console.log("ten moi = " + (revTxt.indexOf("Sổ lỗi sai — điểm yếu của bạn") >= 0));
+console.log("chu thich Nac = " + (revTxt.indexOf("Nấc là mức nhớ, 5 nấc là thuộc hẳn.") >= 0));
+console.log("khoi Danh gia qua trinh = " + (revTxt.indexOf("Đánh giá quá trình") >= 0) + " | tieu chi Noi = " + (revTxt.indexOf("nói trôi chảy và mạch lạc; từ vựng; ngữ pháp và câu; phát âm") >= 0) + " | tieu chi Viet = " + (revTxt.indexOf("trả lời đúng yêu cầu đề; mạch lạc và liên kết; từ vựng; ngữ pháp và câu") >= 0));
+var rpb = w.document.getElementById("reviewToPracticeBk");
+if (rpb) { rpb.click(); console.log("bam nut -> curTab = " + w.eval('curTab')); }
+console.log("=== 7. Buoi on tron: cau bao moi ===");
+w = fresh();
+w.eval('lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({type: "reviewSession"});');
+console.log("cau moi = " + (txt(w.document.querySelector("#app")).indexOf("Chưa đủ mục để trộn thành phiên") >= 0));
+console.log("=== 8. Kiem tra TC: phan trang + lam lai + sua the nay ===");
+w = fresh();
+w.eval('chooseLandingTrack("tc");');
+var tcChecks = checkSteps(w, "tcOpenStep", "TC_STAGES");
+console.log("check TC tim duoc = " + JSON.stringify(tcChecks));
+if (tcChecks.length) {
+  var cid = tcChecks[0];
+  w.eval('tcOpenStep("' + cid + '", "practice");');
+  var blocks = w.document.querySelectorAll(".tcq");
+  var chip = w.document.getElementById("tcPageChip");
+  var fin = w.document.getElementById("tcFinishBtn");
+  console.log("so cau = " + blocks.length + " | chip = " + (chip ? txt(chip) : "?") + " | chi cau 1 hien = " + (blocks.length > 1 && blocks[0].style.display !== "none" && blocks[1].style.display === "none") + " | Xong khoa luc dau = " + (fin ? fin.disabled : "?") + " | nut Lam lai co = " + !!w.document.getElementById("tcRedoBtn"));
+  var qa = w.eval('app._tcQs[0].a');
+  var wrongOi = qa === 0 ? 1 : 0;
+  blocks[0].querySelectorAll(".tcopt")[wrongOi].click();
+  console.log("tra loi sai cau 1 -> why co 'Sua the nay' = " + (txt(blocks[0].querySelector(".tcwhy")).indexOf("Sửa thế này:") >= 0) + " | tcHard = " + w.eval('state.tcHard.length'));
+  w.document.getElementById("tcRedoBtn").click();
+  blocks = w.document.querySelectorAll(".tcq");
+  chip = w.document.getElementById("tcPageChip");
+  fin = w.document.getElementById("tcFinishBtn");
+  console.log("sau Lam lai: chip = " + (chip ? txt(chip) : "?") + " | Xong khoa lai = " + (fin ? fin.disabled : "?") + " | tcHard giu = " + w.eval('state.tcHard.length'));
+  for (var i = 0; i < blocks.length; i++) {
+    w.document.querySelectorAll(".tcq")[i].querySelector(".tcopt").click();
+    if (i < blocks.length - 1) w.document.getElementById("tcPageNext").click();
+  }
+  fin = w.document.getElementById("tcFinishBtn");
+  console.log("tra loi het: Xong mo = " + (fin ? !fin.disabled : "?") + " | chip cuoi = " + txt(w.document.getElementById("tcPageChip")));
+}
+console.log("=== 9. Kiem tra TP: phan trang + lam lai + sua the nay ===");
+w = fresh();
+w.eval('chooseLandingTrack("tp");');
+["h0", "h1", "h2", "h3", "h4"].forEach(function (id) { w.eval('tpMarkDone("' + id + '");'); });
+var tpChecks = checkSteps(w, "tpOpenStep", "TP_STAGES");
+console.log("check TP tim duoc = " + JSON.stringify(tpChecks));
+if (tpChecks.length) {
+  var cid2 = tpChecks[0];
+  w.eval('tpOpenStep("' + cid2 + '", "practice");');
+  var blocks2 = w.document.querySelectorAll(".tpq");
+  var chip2 = w.document.getElementById("tpPageChip");
+  var fin2 = w.document.getElementById("tpFinishBtn");
+  console.log("so cau = " + blocks2.length + " | chip = " + (chip2 ? txt(chip2) : "?") + " | chi cau 1 hien = " + (blocks2.length > 1 && blocks2[0].style.display !== "none" && blocks2[1].style.display === "none") + " | Xong khoa luc dau = " + (fin2 ? fin2.disabled : "?") + " | nut Lam lai co = " + !!w.document.getElementById("tpRedoBtn"));
+  var qa2 = w.eval('app._tpQs[0].a');
+  var wrongOi2 = qa2 === 0 ? 1 : 0;
+  blocks2[0].querySelectorAll(".tpopt")[wrongOi2].click();
+  console.log("tra loi sai cau 1 -> why co 'Sua the nay' = " + (txt(blocks2[0].querySelector(".tpwhy")).indexOf("Sửa thế này:") >= 0) + " | tpHard = " + w.eval('state.tpHard.length'));
+  w.document.getElementById("tpRedoBtn").click();
+  console.log("sau Lam lai: chip = " + txt(w.document.getElementById("tpPageChip")) + " | Xong khoa lai = " + w.document.getElementById("tpFinishBtn").disabled);
+}
+console.log("=== 10. Intro + dong ho + ZH he E + viet TOPIK ===");
+w = fresh();
+console.log("intro Band 0 = " + (w.eval('introContentHTML()').indexOf("Band 0 = mới bắt đầu hoàn toàn") >= 0));
+console.log("intro HSK = " + (w.eval('introContentHTML()').indexOf("6 cấp HSK = từ mới bắt đầu (cấp 1) tới thành thạo (cấp 6)") >= 0));
+console.log("intro TOPIK = " + (w.eval('introContentHTML()').indexOf("TOPIK I = cấp 1–2 cơ bản, TOPIK II = cấp 3–6 nâng cao") >= 0));
+console.log("intro SVG = " + (w.eval('introContentHTML()').indexOf("<svg") >= 0 && w.eval('introContentHTML()').indexOf("1. Ví dụ") >= 0));
+console.log("examClockBlock = " + (w.eval('examClockBlock(30, "")').indexOf("Đồng hồ thi (tham khảo)") >= 0));
+console.log("hub source: 30/60/14 tham khao = " + (SRC.indexOf("(đồng hồ 30 phút, tham khảo)") >= 0 && SRC.indexOf("(đồng hồ 60 phút, tham khảo)") >= 0 && SRC.indexOf("(đồng hồ 14 phút, tham khảo)") >= 0));
+w = fresh();
+w.eval('chooseLandingTrack("zh"); go("roadmap");');
+console.log("ZH he E = " + (txt(w.document.querySelector("#app")).indexOf("Hệ E = khung HSK 3.0 mới (áp dụng từ 13/12/2026)") >= 0));
+w = fresh();
+w.eval('chooseLandingTrack("tp");');
+["h0", "h1", "h2", "h3", "h4"].forEach(function (id) { w.eval('tpMarkDone("' + id + '");'); });
+var tpWrites = w.eval('(function(){var out=[];TP_STAGES.forEach(function(st){(st.steps||[]).forEach(function(id){var m=tpStepMeta(id);if(m&&m.kind==="write"&&m.ref>=2)out.push(id);});});return out;})()');
+console.log("write TOPIK I tim duoc = " + JSON.stringify(tpWrites));
+if (tpWrites.length) {
+  w.eval('tpOpenStep("' + tpWrites[0] + '", "practice");');
+  console.log("ghi chu dien cau = " + (txt(w.document.querySelector("#app")).indexOf("Dạng điền câu này chỉ luyện điền, chưa cần viết lại bản sửa") >= 0));
+}
+console.log("=== 11. Khoi video ve tab Luyen tap (muc Thi), khoi bang diem ===");
+w = fresh();
+w.eval('chooseLandingTrack("en"); go("practice");');
+var px = w.document.getElementById("ppExamBody");
+var pxTxt = px ? txt(px) : "";
+var pxIframes = px ? px.querySelectorAll('iframe[src*="youtube-nocookie"]').length : 0;
+console.log("ppExamBody co khoi xem them = " + (pxTxt.indexOf("Xem thêm sau thi thử") >= 0) + " | so iframe nocookie = " + pxIframes);
+console.log("source: 'Xem them sau thi thu' chi con 1 cho = " + (SRC.split("Xem thêm sau thi thử").length - 1));
+console.log("=== 12. Thi thu TC: ket qua co dong 'Sua the nay' ===");
+w = fresh();
+w.eval('chooseLandingTrack("tc"); tcOpenStep("m0", "practice");');
+var startBtn = w.document.getElementById("tcMockStart");
+if (startBtn) startBtn.click();
+var mockQs = w.document.querySelectorAll(".tcopt").length;
+console.log("so nut dap an mock = " + mockQs);
+var byQ = {};
+w.document.querySelectorAll(".tcopt").forEach(function (b) { (byQ[b.dataset.qi] = byQ[b.dataset.qi] || []).push(b); });
+Object.keys(byQ).forEach(function (k) { byQ[k][0].click(); });
+var sub = w.document.getElementById("tcMockSubmit");
+if (sub) sub.click();
+var resEl = w.document.getElementById("tcMockResult");
+var resTxt = resEl ? txt(resEl) : "";
+console.log("ket qua co 'Xem lai tung cau' = " + (resTxt.indexOf("Xem lại từng câu") >= 0) + " | co 'Sua the nay' = " + (resTxt.indexOf("Sửa thế này:") >= 0));
+w.eval('if (typeof tcMockTimer !== "undefined" && tcMockTimer) { clearInterval(tcMockTimer); tcMockTimer = null; }');
+w.window.close();
+console.log("DONE");

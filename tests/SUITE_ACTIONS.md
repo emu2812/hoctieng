@@ -133,7 +133,7 @@ lên GitHub (repo công khai → chạy miễn phí; máy Actions có RAM riêng
   nhiều lần (và phải sửa ruleset — việc này KHÔNG làm trong đợt này).
 
 ## 9. Bằng chứng chạy thử (QT-40)
-- Nhánh thử: `trial/suite-actions` (không phải main).
+- Nhánh thử: `trial/suite-actions` (không phải main). PR thử #7 (KHÔNG MERGE).
 - Shard `trial`: test_2b_mo_rong.js, test_5_tru.js, test_v216_stroke_labels.js
   (đều 0 FAIL ở run2; file thứ 3 đọc backup-v216-pre/content-new.js —
   chứng minh luôn phần đóng gói backup). Kỳ vọng: exit 0, 0 FAIL.
@@ -141,6 +141,44 @@ lên GitHub (repo công khai → chạy miễn phí; máy Actions có RAM riêng
   file này FAIL 9 ở local run2 → kỳ vọng Actions FAIL đúng 9, tức parity;
   mọi FAIL khác = lỗi harness).
 - (Kết quả thử ghi ở `AGENT_v308_ACTIONS_SUITE_STATUS.md` §5 + link run.)
+
+### 9.1 Run1 — PR #7, run 50559410897 (20/12, ~15 phút, 8/8 shard chạy xong)
+- Kết quả: 600 file, FAIL=109, crash(thật)=~108, cổng provenance ĐẠT
+  (chỉ thiếu PROVENANCE của test_pronounce_v5.js — ngoại lệ đã ghi nhận).
+  Setup success, artifact đủ 9 (8 shard + log gộp).
+- Parity với log local run2 (457 file): chỉ 239/456 khớp (exit,fails).
+  **3 lỗi harness** (đã sửa, xem §9.2):
+  1. **Shard 8 mất jsdom** — 79/83 file crash `Cannot find module 'jsdom'`:
+     npm 11 gỡ 36 gói jsdom khi chạy riêng `npm install canvas`
+     ("added 37 packages, and removed 36 packages"). Sửa: một lệnh cài cả
+     hai gói trên shard 8 + duyệt/chạy lại script canvas
+     (`npm install-scripts approve canvas && npm rebuild canvas`) để có
+     binding native (npm 11 chặn install script mặc định).
+  2. **Stage thiếu file** — ENOENT: track5-pic.js (7 file), hsk6_unique_words.txt
+     (2 file) — run-shard.sh chỉ copy 5 file runtime + g71 + pronunciada-vocab.
+     Sửa: copy hết `*.js`/`*.txt` ở gốc checkout vào stage.
+  3. **Backup không thấy ở 3 dạng đường dẫn** — test đọc backup theo 3 cách:
+     tuyệt đối `/home/hatch/...`, `DIR + "/backup-..."`, và anh em của cây
+     (`__dirname/../../backup-v274-pre` — 22 file). Sửa: symlink backup-*/
+     v214-work/v215-work vào cả 3 chỗ (`/home/hatch/workspace/`, stage,
+     `/tmp/`). Packager cũng bỏ sót `const BACKUP = "/home/hatch/..."` (chỉ
+     nhận tên DIR/BASE/...) → đã nhận mọi const đường dẫn tuyệt đối (thêm
+     backup-v204-pre và 10 thư mục backup ở gốc workspace, +138 MB — các
+     test đọc thật các file này, vd test_v206/v129).
+  4. **Định nghĩa "crash" sai** — đếm file thiếu dòng TONG/TỔNG (run1: 373)
+     trong khi nhiều file PASS không in tóm tắt. Sửa: crash = exit != 0
+     và fails = 0 (cả run-shard.sh lẫn aggregate-suite.sh).
+- **Không phải lỗi harness** (giải thích, không sửa): 64 file FAIL ở run2
+  nhưng PASS trên Actions — nội dung đóng gói mới hơn run2 (fix nhãn
+  "50 Viết" 06:22 20/12 + các pin đã sửa trong đợt triage 19–20/12); run2
+  là baseline cũ (chỉ 457/601 file, chạy 19/12). Baseline đúng cho lần
+  chạy lại là chính kết quả Actions sau khi sửa harness: file nào đã chạy
+  đúng ở run1 phải cho kết quả Y HỆT ở run2.
+
+### 9.2 Run2 — đang chờ (sau khi sửa §9.1)
+- Đẩy lại nhánh thử (chỉ file đổi + backup mới), PR #7 chạy lại tự động.
+- Kỳ vọng: hết crash jsdom/ENOENT; FAIL còn lại là FAIL thật của nội dung
+  v308 (Đợt B xử lý); các file đã đúng ở run1 không đổi kết quả.
 
 ## 10. Tương thích với khung test JSON (Linh 06:51 20/12)
 - Shard runner chỉ chạy `node <file>` — test đọc JSON trực tiếp chạy y hệt,

@@ -1,0 +1,355 @@
+{
+  "en": {
+    "vocabSets": 131,
+    "vocabCards": 2626,
+    "vocabByBand": {
+      "Band 6.5": 8,
+      "Band 7.0": 12,
+      "Band 6.0": 19,
+      "Band 5.0": 20,
+      "Band 7.5+": 8,
+      "Band 5.5": 14,
+      "Band 0": 2,
+      "Band 2.0": 8,
+      "Band 2.5": 8,
+      "Band 3.0": 8,
+      "Band 3.5": 8,
+      "Band 4.0": 8,
+      "Band 4.5": 8
+    },
+    "typingSets": 131,
+    "typingQs": 1310,
+    "grammar": 94,
+    "grammarQs": 854,
+    "reading": 120,
+    "readingQs": 603,
+    "readingMock": 12,
+    "readingMockQs": 160,
+    "listening": 245,
+    "listeningQs": 0,
+    "listeningPlus": 63,
+    "listeningPlusQs": 315,
+    "speaking": 121,
+    "speakingByPart": {
+      "Part 1": 45,
+      "Part 2": 33,
+      "Part 3": 31,
+      "Roleplay": 12
+    },
+    "roleplay": 75,
+    "writing": 94,
+    "writingDrills": 66,
+    "trial": 16,
+    "zeroTest": 6,
+    "readingTypes": {
+      "?": 120
+    },
+    "readingByLevel": {
+      "Band 6.0": 13,
+      "Band 6.5": 18,
+      "Band 5.5": 14,
+      "Band 7.0": 14,
+      "Band 7.5+": 11,
+      "Band 5.0": 6,
+      "Band 2.0": 7,
+      "Band 2.5": 8,
+      "Band 3.0": 8,
+      "Band 4.0": 6,
+      "Band 4.5": 6,
+      "Band 3.5": 7,
+      "Band 0": 2
+    },
+    "chapterTestQs": {
+      "Band 2,0": "ERR:chapterTestQuestions is not defined",
+      "Band 2,5": "ERR:chapterTestQuestions is not defined",
+      "Band 3,0": "ERR:chapterTestQuestions is not defined",
+      "Band 3,5": "ERR:chapterTestQuestions is not defined",
+      "Band 4,0": "ERR:chapterTestQuestions is not defined",
+      "Band 4,5": "ERR:chapterTestQuestions is not defined",
+      "Band 5,0": "ERR:chapterTestQuestions is not defined",
+      "Band 5,5": "ERR:chapterTestQuestions is not defined",
+      "Band 6,0": "ERR:chapterTestQuestions is not defined",
+      "Band 6,5": "ERR:chapterTestQuestions is not defined",
+      "Band 7,0": "ERR:chapterTestQuestions is not defined",
+      "Band 7,5+": "ERR:chapterTestQuestions is not defined"
+    }
+  },
+  "chapters": {
+    "Band 2,0": {
+      "total": 70,
+      "byType": {
+        "Từ vựng": 8,
+        "Ngữ pháp": 7,
+        "Đọc": 7,
+        "Nghe ngắn": 14,
+        "Nghe dài": 5,
+        "Nói": 7,
+        "Nhập vai": 6,
+        "Viết": 5,
+        "Luyện viết": 5,
+        "Gõ câu": 6
+      },
+      "missing": []
+    },
+    "Band 2,5": {
+      "total": 76,
+      "byType": {
+        "Từ vựng": 8,
+        "Ngữ pháp": 7,
+        "Đọc": 8,
+        "Nghe ngắn": 19,
+        "Nghe dài": 5,
+        "Nói": 6,
+        "Nhập vai": 5,
+        "Viết": 5,
+        "Luyện viết": 5,
+        "Gõ câu": 8
+      },
+      "missing": []
+    },
+    "Band 3,0": {
+      "total": 83,
+      "byType": {
+        "Từ vựng": 8,
+        "Ngữ pháp": 7,
+        "Đọc": 8,
+        "Nghe ngắn": 25,
+        "Nghe dài": 5,
+        "Nói": 6,
+        "Nhập vai": 6,
+        "Viết": 5,
+        "Luyện viết": 5,
+        "Gõ câu": 8
+      },
+      "missing": []
+    },
+    "Band 3,5": {
+      "total": 64,
+      "byType": {
+        "Từ vựng": 8,
+        "Ngữ pháp": 7,
+        "Đọc": 7,
+        "Nghe ngắn": 9,
+        "Nghe dài": 5,
+        "Nói": 6,
+        "Nhập vai": 5,
+        "Viết": 5,
+        "Luyện viết": 5,
+        "Gõ câu": 7
+      },
+      "missing": []
+    },
+    "Band 4,0": {
+      "total": 69,
+      "byType": {
+        "Từ vựng": 8,
+        "Ngữ pháp": 8,
+        "Đọc": 6,
+        "Nghe ngắn": 15,
+        "Nghe dài": 5,
+        "Nói": 6,
+        "Nhập vai": 5,
+        "Viết": 5,
+        "Luyện viết": 5,
+        "Gõ câu": 6
+      },
+      "missing": []
+    },
+    "Band 4,5": {
+      "total": 72,
+      "byType": {
+        "Từ vựng": 8,
+        "Ngữ pháp": 9,
+        "Đọc": 6,
+        "Nghe ngắn": 12,
+        "Nghe dài": 5,
+        "Nói": 10,
+        "Nhập vai": 6,
+        "Viết": 5,
+        "Luyện viết": 5,
+        "Gõ câu": 6
+      },
+      "missing": []
+    },
+    "Band 5,0": {
+      "total": 101,
+      "byType": {
+        "Từ vựng": 20,
+        "Ngữ pháp": 6,
+        "Đọc": 6,
+        "Nghe ngắn": 24,
+        "Nghe dài": 6,
+        "Nói": 10,
+        "Nhập vai": 10,
+        "Viết": 5,
+        "Luyện viết": 6,
+        "Gõ câu": 8
+      },
+      "missing": []
+    },
+    "Band 5,5": {
+      "total": 123,
+      "byType": {
+        "Từ vựng": 14,
+        "Ngữ pháp": 8,
+        "Đọc": 14,
+        "Nghe ngắn": 27,
+        "Nghe dài": 5,
+        "Nói": 15,
+        "Nhập vai": 7,
+        "Viết": 8,
+        "Luyện viết": 6,
+        "Gõ câu": 19
+      },
+      "missing": []
+    },
+    "Band 6,0": {
+      "total": 128,
+      "byType": {
+        "Từ vựng": 19,
+        "Ngữ pháp": 10,
+        "Đọc": 13,
+        "Nghe ngắn": 26,
+        "Nghe dài": 6,
+        "Nói": 14,
+        "Nhập vai": 8,
+        "Viết": 8,
+        "Luyện viết": 6,
+        "Gõ câu": 18
+      },
+      "missing": []
+    },
+    "Band 6,5": {
+      "total": 130,
+      "byType": {
+        "Từ vựng": 8,
+        "Ngữ pháp": 9,
+        "Đọc": 18,
+        "Nghe ngắn": 32,
+        "Nghe dài": 5,
+        "Nói": 14,
+        "Nhập vai": 5,
+        "Viết": 17,
+        "Luyện viết": 6,
+        "Gõ câu": 16
+      },
+      "missing": []
+    },
+    "Band 7,0": {
+      "total": 120,
+      "byType": {
+        "Từ vựng": 12,
+        "Ngữ pháp": 8,
+        "Đọc": 14,
+        "Nghe ngắn": 20,
+        "Nghe dài": 5,
+        "Nói": 17,
+        "Nhập vai": 5,
+        "Viết": 19,
+        "Luyện viết": 6,
+        "Gõ câu": 14
+      },
+      "missing": []
+    },
+    "Band 7,5+": {
+      "total": 86,
+      "byType": {
+        "Từ vựng": 8,
+        "Ngữ pháp": 8,
+        "Đọc": 11,
+        "Nghe ngắn": 14,
+        "Nghe dài": 5,
+        "Nói": 8,
+        "Nhập vai": 5,
+        "Viết": 7,
+        "Luyện viết": 6,
+        "Gõ câu": 14
+      },
+      "missing": []
+    }
+  },
+  "chaptersTotal": 1122,
+  "zh": {
+    "zhVocabSets": 27,
+    "zhVocabCards": 540,
+    "zhVocabByHsk": {
+      "HSK4": 4,
+      "HSK5": 3,
+      "HSK6": 3,
+      "HSK2": 6,
+      "HSK3": 6,
+      "HSK1": 5
+    },
+    "grammar": 41,
+    "reading": 31,
+    "listening": 36,
+    "speak": 41,
+    "role": 31,
+    "write": 32,
+    "byStage": {
+      "1": {
+        "G": 0,
+        "R": 0,
+        "L": 0,
+        "S": 0,
+        "RO": 0,
+        "W": 0,
+        "chapterTestQs": "ERR",
+        "mockTotal": "ERR"
+      },
+      "2": {
+        "G": 8,
+        "R": 6,
+        "L": 7,
+        "S": 8,
+        "RO": 6,
+        "W": 7,
+        "chapterTestQs": "ERR",
+        "mockTotal": "ERR"
+      },
+      "3": {
+        "G": 9,
+        "R": 7,
+        "L": 8,
+        "S": 9,
+        "RO": 7,
+        "W": 7,
+        "chapterTestQs": "ERR",
+        "mockTotal": "ERR"
+      },
+      "4": {
+        "G": 8,
+        "R": 6,
+        "L": 7,
+        "S": 8,
+        "RO": 6,
+        "W": 6,
+        "chapterTestQs": "ERR",
+        "mockTotal": "ERR"
+      },
+      "5": {
+        "G": 8,
+        "R": 6,
+        "L": 7,
+        "S": 8,
+        "RO": 6,
+        "W": 6,
+        "chapterTestQs": "ERR",
+        "mockTotal": "ERR"
+      },
+      "6": {
+        "G": 8,
+        "R": 6,
+        "L": 7,
+        "S": 8,
+        "RO": 6,
+        "W": 6,
+        "chapterTestQs": "ERR",
+        "mockTotal": "ERR"
+      }
+    },
+    "pinyinSteps": 4,
+    "hskk": 10,
+    "zhVocabByStage": "{\"1\":0,\"2\":0,\"3\":0,\"4\":0,\"5\":0,\"6\":0}"
+  }
+}

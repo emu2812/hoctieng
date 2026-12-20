@@ -107,21 +107,63 @@ chạy y hệt, càng nhanh/càng nhẹ RAM.)
       SUITE_ACTIONS.md: test_pronounce_v5.js vẫn đóng gói trong tests/ (cổng
       cần allowlist) nhưng shard không chạy nó; backup đã xóa khỏi đĩa thì
       FAIL y hệt local (parity, không bịa file).
-- [ ] 3.5 Đẩy nhánh thử `trial/suite-actions` — ĐANG LÀM 20/12:
-      nhánh đã tạo từ main `7f293990` (PAT, `create-branch` OK);
-      push-chunk 37 file / 56,0 MB đang chạy (state-dir mới
-      `actions-suite/push-state-trial`, chunk 0 — tránh bẫy state-dir cũ
-      của migration 20/12). Tiếp theo: dispatch shard=trial (3 file 0 FAIL
-      ở run2: test_2b_mo_rong.js, test_5_tru.js, test_v216_stroke_labels.js
-      — file thứ 3 đọc backup-v216-pre/content-new.js, chứng minh luôn phần
-      đóng gói backup; kỳ vọng exit 0, 0 FAIL) → dispatch shard=trial-parity
-      với test_v273_tc_write.js (__dirname — chứng minh staging; file này
-      FAIL 9 ở local run2 → kỳ vọng Actions FAIL đúng 9, tức parity;
-      mọi FAIL khác = lỗi harness) → xem run/jobs/log thật trên GitHub.
-- [ ] 3.6 Báo cáo cuối cho parent (link run, kết quả, còn thiếu gì).
+- [x] 3.5 Nhánh thử `trial/suite-actions` — tạo từ main `7f293990` (PAT OK);
+      push thử chunk 0: 37 file / 56,0 MB, commit `dd652689` — XONG 20/12.
+      **Dispatch qua PAT BỊ 403** (`Resource not accessible by personal
+      access token` — PAT `muse-hoctieng-migration` có Contents/Workflows/PR
+      nhưng THIẾU quyền **Actions**; thêm quyền này chỉ Linh làm được trên
+      trang token, hoặc parent dispatch bằng browser). Vì workflow_dispatch
+      bị chặn nên đổi cách thử: **đẩy FULL package + mở PR** (PR trigger là
+      đường chạy chính của bản thật, chứng minh được nhiều hơn dispatch).
+- [x] 3.5b Đóng gói FULL — XONG 20/12 (sau 3 vòng sửa, đều ghi trong
+      `package-suite-branch.py`):
+      - Vòng 1: copytree nguyên thư mục → package phồng **14 GB**
+        (scratch-v308 riêng log suite đã 10 GB) — VM restart giữa chừng;
+        đã xóa, sửa thành **không bao giờ copy nguyên thư mục**.
+      - Vòng 2: thiếu file do (a) literal "/backup-..." trong check-name
+        bị hiểu nhầm thành đường dẫn (đã lọc literal có khoảng trắng/chữ
+        có dấu + thử cả 2 gốc DIR/WS, chỉ giữ đường dẫn có thật);
+        (b) backup nằm TRONG cây nháp (đã kiểm sai chỗ ở vòng 1, tưởng đã
+        xóa — backup-expand18/dan-xen/expand19 đều còn, trong
+        `ielts-rebuild/backup-*/`); (c) `readdirSync(dir)+filter` đọc file
+        theo listing lúc chạy (scratch-v243/cards243_*.json — 25 file) —
+        đã thêm quét readdirSync+filter; (d) `loadWindow(BAK)` đọc qua biến
+        dir (không quét tĩnh được) — đã thêm copy file runtime của thư mục
+        backup/v214/v215 mà test đặt tên const; (e) `process.env.PROBE_BASE`
+        trong biểu thức đường dẫn — đã thay bằng `__DRAFT__`.
+      - Package FULL cuối: **903 file, 241,1 MB** (601 test + 121 file
+        patch/status cho cổng change-workflow + runtime + backup/scratch/
+        v214/v215/JSON). Chỉ còn **3 ghi chú parity thật** trong REPORT.txt:
+        g71_dau_bai.js + test_card_battle_v85.js (cố tình gỡ — test_v116
+        kiểm chúng KHÔNG tồn tại) và đường dẫn kép
+        `ielts-rebuild/ielts-rebuild/content.js` (test_v270 tự guard bằng
+        existsSync). Còn lại chỉ là note "thư mục chỉ liệt kê, không copy".
+- [x] 3.5c Đẩy FULL package lên `trial/suite-actions` — XONG 20/12:
+      commit `369f698c` (903 blob, 241 MB, ~3,7 phút; cây nhánh 4.437 entry /
+      4.360 blob — đã kiểm bằng `tree-count`).
+- [x] 3.5d Mở PR thử **#7** — XONG 20/12:
+      https://github.com/emu2812/hoctieng/pull/7
+      (`[TRIAL — KHÔNG MERGE] Suite Actions v308...`, head `369f698c`).
+      PR kích hoạt cả 3 workflow: **Suite đầy đủ (chia shard)**
+      run **50559410897** — https://github.com/emu2812/hoctieng/actions/runs/50559410897
+      (đang chạy; setup ĐÃ success, cả 8 shard đang in_progress),
+      Kiem tra PR (4 cua) run 50559410725, Xem truoc run 50559410791
+      (2 run này là tác dụng phụ bình thường của PR — không phải mục tiêu
+      thử; xem-truoc sẽ deploy preview của nhánh thử sang repo preview).
+      Kỳ vọng: shard đỏ vì suite v308 còn ~735 FAIL thật (run2 local) —
+      chứng minh bằng **parity** từng file với log local run2.
+- [ ] 3.5e Chờ run 50559410897 xong (~20–25 phút/shard) → tải log +
+      artifact từng job → so parity với run2 local → ghi kết quả §5.
+- [ ] 3.6 Báo cáo cuối cho parent (link run/PR, kết quả, còn thiếu gì).
 
 ## 5. Kết quả chạy thử (ghi khi có)
-- (Chưa có — chờ push nhánh thử xong rồi dispatch.)
+- Nhánh thử: https://github.com/emu2812/hoctieng/tree/trial/suite-actions
+  (commit full `369f698c`).
+- PR thử #7: https://github.com/emu2812/hoctieng/pull/7
+- Run Suite đầy đủ: https://github.com/emu2812/hoctieng/actions/runs/50559410897
+  — setup success, 8/8 shard in_progress (kiểm 07:31 20/12).
+- Dispatch qua PAT: **403** (thiếu quyền Actions trên PAT — xem §3.5).
+- (Kết quả shard + parity chưa có — chờ run xong.)
 
 ## 4. CẤM
 - Đẩy lên main; sửa ruleset; thêm check bắt buộc; đụng 4 cửa kiểm hiện có;

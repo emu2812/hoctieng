@@ -1,0 +1,158 @@
+// Test jsdom dot NOI DUNG MOI THEO NGHIEN CUU SACH - 25/10/2026
+// Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_content_books.js
+const fs = require("fs");
+const path = require("path");
+const { JSDOM } = require("jsdom");
+const DIR = "/home/hatch/workspace/ielts-rebuild";
+
+let fails = 0, total = 0;
+function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra || ""); } else { console.log("PASS:", name); } }
+function txt(w, sel) { const el = w.document.querySelector(sel); return (el && el.textContent || "").replace(/\s+/g, " "); }
+function appTxt(w) { return txt(w, "#app"); }
+
+function loadWindow(seed) {
+  const html = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
+  const dom = new JSDOM(html, { url: "https://example.org/", runScripts: "outside-only", pretendToBeVisual: true });
+  const w = dom.window;
+  w.localStorage.setItem("ielts_rebuild_v1", seed || JSON.stringify({ xp: 0, hard: {}, progress: {}, cards: {}, checkin: {}, studyLog: {}, savedWords: {}, goal: 30, pos: {}, skipped: [], phDone: {}, testDone: false, xpClaimed: {}, migrated: false }));
+  class FakeSR { constructor() { this.started = false; } start() { this.started = true; } stop() {} }
+  w.SpeechRecognition = FakeSR; w.webkitSpeechRecognition = FakeSR;
+  class FakeUtterance { constructor(text) { this.text = text; } }
+  w.SpeechSynthesisUtterance = FakeUtterance;
+  w.speechSynthesis = { speak: () => {}, cancel: () => {}, getVoices: () => [] };
+  w.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ reply: "Hi" }) });
+  const inlines = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n");
+  const contentJs = fs.readFileSync(path.join(DIR, "..", "english-web-standalone", "content.js"), "utf8");
+  const contentNew = fs.readFileSync(path.join(DIR, "content-new.js"), "utf8");
+  const configJs = fs.readFileSync(path.join(DIR, "..", "english-web-standalone", "config.js"), "utf8");
+  w.eval(configJs + "\n" + contentJs + "\n" + contentNew + "\n" + inlines);
+  w.__supabaseReady = Promise.resolve(null);
+  /* (dot trang mo dau 26/10) nguoi moi qua man mo dau truoc: Bo qua auth + chon Tieng Anh.
+     Chi tac dung khi cua so dang o man mo dau; cua so da co tien trinh thi khong co 2 nut nay. */
+  try { var __lg = w.document.querySelector("#landGuest"); if (__lg) __lg.click(); var __le = w.document.querySelector("#landEn"); if (__le) __le.click(); } catch (e) {}
+  return w;
+}
+function click(w, sel) { const el = w.document.querySelector(sel); if (!el) throw new Error("không thấy " + sel); el.click(); return el; }
+function saved(w) { return JSON.parse(w.localStorage.getItem("ielts_rebuild_v1") || "{}"); }
+function quizOpt(w, i) { const opts = w.document.querySelectorAll("#quizBox .q-opt"); if (!opts[i]) throw new Error("không thấy đáp án " + i); opts[i].click(); }
+function countOcc(w, sel, needle) { const el = w.document.querySelector(sel); if (!el) return 0; return (el.textContent.match(new RegExp(needle, "g")) || []).length; }
+
+// ---- Suite A: du lieu du 4 nhom, gan dung chang ----
+console.log("\n== A: du lieu 4 nhom ==");
+{
+  const w = loadWindow();
+  const bands = w.eval("RB_CHAPTER_MAP.map(function(c){return c.band;})");
+  const errs = w.eval("BK_VIET_ERRORS"), life = w.eval("BK_LIFE"), tone = w.eval("BK_TONE"), fmt = w.eval("BK_FORMAT");
+  check("A1 du 12 loi nguoi Viet", errs.length === 12, "found " + errs.length);
+  check("A2 moi loi co wrong khac right, co rule, co dist", errs.every(function (e) { return e.wrong && e.right && e.wrong !== e.right && e.rule && e.rule.length > 20 && e.dist; }));
+  check("A3 moi loi gan dung chang trong ban do 13 chang", errs.every(function (e) { return bands.indexOf(e.band) >= 0; }), errs.map(function (e) { return e.band; }).join(","));
+  check("A4 loi chi tu Band 0 toi Band 6,5 (khong co 7,0/7,5+)", errs.every(function (e) { return ["Band 0", "Band 2,0", "Band 2,5", "Band 3,0", "Band 3,5", "Band 4,0", "Band 4,5", "Band 5,0", "Band 6,0", "Band 6,5"].indexOf(e.band) >= 0; }));
+  check("A5 du 8 bai doi song, du 4 boi canh", life.length === 8 && ["Chợ", "Trường học", "Bệnh viện", "Gia đình"].every(function (s) { return life.some(function (it) { return it.scene === s; }); }));
+  check("A6 moi bai doi song gan dung chang, du 4 ky nang", life.every(function (it) { return bands.indexOf(it.band) >= 0; }) && ["Đọc", "Nghe", "Nói", "Viết"].every(function (sk) { return life.some(function (it) { return it.skill === sk; }); }));
+  check("A7 du 6 muc sac thai, khong muc nao mang nhan chang thap", tone.length === 6 && tone.every(function (t) { return !t.band || t.band === "Band 7,5+"; }));
+  check("A8 du 6 dong doi chieu format, moi dong co old + now", fmt.length === 6 && fmt.every(function (f) { return f.old && f.now; }));
+}
+
+// ---- Suite B: tab Luyen tap co du nut + the format ----
+console.log("\n== B: tab Luyen tap ==");
+{
+  const w = loadWindow();
+  click(w, '.tab[data-tab="practice"]');
+  /* v113 T9: hop Sach tach theo ky nang vao cum K — ruot sach con nguyen, chi
+     doi nha: Loi Viet -> K2, Vi du doi song -> K3/K4/K5/K6 theo ky nang,
+     Sac thai -> K6, Format -> K7. */
+  check("B1 loi Viet (12 nut) o cum K2 Ngu phap", w.document.querySelectorAll("#practiceK2 [data-bkerr]").length === 12, "found " + w.document.querySelectorAll("#practiceK2 [data-bkerr]").length);
+  check("B2 du 12 nut loi", w.document.querySelectorAll("[data-bkerr]").length === 12, "found " + w.document.querySelectorAll("[data-bkerr]").length);
+  check("B3 du 8 nut doi song", w.document.querySelectorAll("[data-bklife]").length === 8, "found " + w.document.querySelectorAll("[data-bklife]").length);
+  check("B4 du 6 nut sac thai", w.document.querySelectorAll("[data-bktone]").length === 6, "found " + w.document.querySelectorAll("[data-bktone]").length);
+  check("B5 tat ca nut sac thai nam trong cum K6 Viet", [...w.document.querySelectorAll("[data-bktone]")].every(function (b) { return b.closest("#practiceK6"); }));
+  check("B6 cum K6 ghi ro sac thai chi chang 7,5+", txt(w, "#practiceK6").includes("chỉ chặng 7,5+"));
+  check("B7 K2 giu nhan chang theo sach (Band 0 · … loi)", txt(w, "#practiceK2").includes("Band 0") && txt(w, "#practiceK2").includes("lỗi"));
+  check("B8 du 6 dong format hien tai o cum K7", countOcc(w, "#practiceK7", "Format hiện tại") === 6, "found " + countOcc(w, "#practiceK7", "Format hiện tại"));
+  check("B10 the format co so lieu that 40 cau / 60 phut / 250 tu / 11-14 phut", txt(w, "#practiceK7").includes("40 câu") && txt(w, "#practiceK7").includes("60 phút") && txt(w, "#practiceK7").includes("250 từ") && txt(w, "#practiceK7").includes("11-14 phút"));
+}
+{
+  /* B9 (sua 27/10, tien le G4e): ghi chu nguon nghien cuu chuan 23/10 da dời
+     khoi the luyen tap ve muc "Nguon noi dung" trong Cai dat theo luat Bui
+     11:17 26/10 (gom moi ghi chu nguon ve mot muc rieng) — noi dung con
+     nguyen, chi doi cho; kiem tra o cho moi tren cua so rieng de khong pha
+     luong tab cua suite B. */
+  const w2 = loadWindow();
+  click(w2, '.tab[data-tab="mine"]');
+  check("B9 the format ghi ro nguon nghien cuu chuan 23/10 (o muc Nguon noi dung, Cai dat)", txt(w2, "#mineGrpSources").includes("nghiên cứu chuẩn IELTS chính thống 23/10"));
+}
+
+// ---- Suite C: bai loi - xem cap truoc, quiz sau, xong ghi skillDone ----
+console.log("\n== C: bai loi ==");
+{
+  const w = loadWindow();
+  click(w, '.tab[data-tab="practice"]');
+  click(w, '[data-bkerr="2"]');
+  check("C1 man loi hien ca cau sai lan cau dung", appTxt(w).includes("He go to school every day.") && appTxt(w).includes("He goes to school every day."));
+  check("C2 man loi hien quy tac sau vi du", appTxt(w).includes("ngôi thứ ba số ít") || appTxt(w).includes("thêm -s"));
+  click(w, "#bkErrStart");
+  check("C3 quiz loi hoi chon cau dung", appTxt(w).includes("Chọn câu đúng:"));
+  quizOpt(w, 0);
+  check("C4 chon dung hien 'Dung roi!'", txt(w, "#quizWhy").includes("Đúng rồi!"));
+  click(w, "#quizNext");
+  check("C5 xong bai loi hien tong ket", appTxt(w).includes("Hoàn thành bài luyện!"));
+  check("C6 skillDone bkErr:2 da ghi", !!(saved(w).skillDone && saved(w).skillDone["bkErr:2"]));
+}
+
+// ---- Suite D: bai doi song Doc - doan + quiz 2 cau ----
+console.log("\n== D: bai doi song Doc ==");
+{
+  const w = loadWindow();
+  click(w, '.tab[data-tab="practice"]');
+  click(w, '[data-bklife="0"]');
+  check("D1 man doi song hien doan + nghia Viet", appTxt(w).includes("How much are these oranges?") && appTxt(w).includes("30.000 đồng"));
+  click(w, "#bkLifeStart");
+  quizOpt(w, 1);
+  check("D2 cau 1 doi song chon dung", txt(w, "#quizWhy").includes("Đúng rồi!"));
+  click(w, "#quizNext");
+  quizOpt(w, 1);
+  click(w, "#quizNext");
+  check("D3 xong bai doi song ghi skillDone", !!(saved(w).skillDone && saved(w).skillDone["bkLife:0"]));
+}
+
+// ---- Suite E: bai doi song Noi - de + dan y + bai mau + nut ghi nhan ----
+console.log("\n== E: bai doi song Noi ==");
+{
+  const w = loadWindow();
+  click(w, '.tab[data-tab="practice"]');
+  click(w, '[data-bklife="5"]');
+  check("E1 man noi hien de + dan y", appTxt(w).includes("cuối tuần") && appTxt(w).includes("Dàn ý gợi ý"));
+  check("E2 man noi ghi ro tu luyen, khong cham diem", appTxt(w).includes("không chấm điểm"));
+  check("E3 man noi co nut Da luyen xong", !!w.document.querySelector("#bkLifeDone"));
+  click(w, "#bkLifeDone");
+  check("E4 bam xong ghi nhan skillDone, khong tinh band", appTxt(w).includes("Đã ghi nhận") && !!(saved(w).skillDone && saved(w).skillDone["bkLife:5"]));
+}
+
+// ---- Suite F: bai sac thai - chi 7,5+, doi chieu truoc quiz sau ----
+console.log("\n== F: bai sac thai ==");
+{
+  const w = loadWindow();
+  click(w, '.tab[data-tab="practice"]');
+  click(w, '[data-bktone="0"]');
+  check("F1 man sac thai ghi ro chi chang 7,5+", appTxt(w).includes("Band 7,5+"));
+  check("F2 man sac thai hien ca cau than mat lan hoc thuat", appTxt(w).includes("Researchers got the data") && appTxt(w).includes("Researchers obtained the data"));
+  click(w, "#bkToneStart");
+  quizOpt(w, 1);
+  check("F3 quiz sac thai chon dung", txt(w, "#quizWhy").includes("Đúng rồi!"));
+  click(w, "#quizNext");
+  check("F4 xong bai sac thai ghi skillDone", !!(saved(w).skillDone && saved(w).skillDone["bkTone:0"]));
+}
+
+// ---- Suite G: Ban do co luong vao Luyen tap ----
+console.log("\n== G: Ban do -> Luyen tap ==");
+{
+  const w = loadWindow();
+  click(w, '.tab[data-tab="roadmap"]');
+  check("G1 Ban do co the noi dung moi", !!w.document.querySelector("#bkRoadmapCard"));
+  check("G2 the Ban do noi ro sac thai chi o 7,5+", txt(w, "#bkRoadmapCard").includes("chỉ ở chặng 7,5+"));
+  click(w, "#bkRoadmapGo");
+  check("G3 bam nut mo sang tab Luyen tap (ruot sach o cum K2)", !!w.document.querySelector("#practiceK2 [data-bkerr]"));
+}
+
+console.log("\nTOTAL " + total + " FAIL " + fails);
+process.exit(fails ? 1 : 0);

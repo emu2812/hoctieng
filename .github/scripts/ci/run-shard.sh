@@ -44,12 +44,28 @@ cp "$REPO"/pronunciada-vocab-*.js "$STAGE"/ 2>/dev/null
 cp "$REPO"/run_suite_v308.sh "$STAGE"/ 2>/dev/null
 cp "$REPO"/tests/test_*.js "$STAGE"/
 cp "$REPO"/*.json "$STAGE"/ 2>/dev/null || true
+# Giong het goc cay nhap: moi file .js/.txt o goc (track5-pic.js,
+# coop_room.js, hsk6_unique_words.txt, ...) — run1 thieu 2 file nay
+# (ENOENT) vi chi copy 5 file runtime + g71 + pronunciada-vocab.
+cp "$REPO"/*.js "$STAGE"/ 2>/dev/null || true
+cp "$REPO"/*.txt "$STAGE"/ 2>/dev/null || true
 for d in "$REPO"/scratch-*/; do [ -d "$d" ] && cp -a "$d" "$STAGE"/; done
 # Symlink cay goc de duong dan hardcode /home/hatch/... chay duoc.
 sudo mkdir -p /home/hatch/workspace
 sudo ln -sfn "$STAGE" /home/hatch/workspace/ielts-rebuild
+# Backup/v214/v215 phai thay o CA 3 cho (run1 thieu ca 3 dang):
+#  - /home/hatch/workspace/<dir>: test doc duong dan tuyet doi
+#    (vd BACKUP = "/home/hatch/workspace/backup-v204-pre")
+#  - $STAGE/<dir>: test doc DIR + "/<dir>" (vd test_expand18:
+#    BACKUP = DIR + "/backup-expand18-pre-20261031")
+#  - /tmp/<dir>: test tinh duong dan anh em cua cay (vd
+#    scratch-v230/batch230.js: __dirname/../../backup-v274-pre)
 for d in "$REPO"/backup-*/ "$REPO"/v214-work "$REPO"/v215-work; do
-  [ -e "$d" ] && sudo ln -sfn "$d" "/home/hatch/workspace/$(basename "$d")"
+  [ -e "$d" ] || continue
+  b=$(basename "$d")
+  sudo ln -sfn "$d" "/home/hatch/workspace/$b"
+  ln -sfn "$d" "$STAGE/$b"
+  ln -sfn "$d" "/tmp/$b"
 done
 echo "STAGE OK: $(ls "$STAGE" | wc -l) muc, test: $(ls "$STAGE"/test_*.js | wc -l) file"
 
@@ -108,7 +124,11 @@ while IFS= read -r f; do
   tong=$(grep -hE "^TONG|^TỔNG" "$LOGDIR/$f.log" | tail -1)
   fails=$(grep -cE "^FAIL |^FAIL:" "$LOGDIR/$f.log" || true)
   total_fails=$((total_fails + fails))
-  if [ -z "$tong" ]; then crashes=$((crashes+1)); fi
+  # Crash that = thoat != 0 ma khong in FAIL nao (exception/ENOENT/
+  # thieu module/timeout). Dinh nghia cu (thieu dong TONG) dem ca test
+  # PASS khong in tom tat thanh crash — sai (run1: 373 "crash" trong
+  # khi nhieu file exit=0).
+  if [ "$code" -ne 0 ] && [ "$fails" -eq 0 ]; then crashes=$((crashes+1)); fi
   echo "[$n] $f exit=$code fails=$fails ${tong}" >> "$SHARD_LOG"
   echo "PROVENANCE $f PROBE_BASE=$STAGE bundle=$BUNDLE" >> "$SHARD_LOG"
   echo "[$n] $f exit=$code fails=$fails"
