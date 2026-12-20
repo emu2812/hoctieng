@@ -73,7 +73,7 @@ const OFFICE_WORDS = ["meeting", "office", "report", "client", "email", "project
 
 (async function () {
   /* ---------- C0. Cache + chuoi cam ---------- */
-  check("c0-cache-v174; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v312"') >= 0, "sw.js co v174");
+  check("c0-cache-v174; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v313"') >= 0, "sw.js co v174");
   check("c0-cache-v173-absent", swSrc.indexOf("ielts-cache-v173") < 0, "sw.js khong con v173");
   check("c0-no-wav2vec2", htmlSrc.indexOf("Wav2Vec"+"2") < 0 && contentNewSrc.indexOf("Wav2Vec"+"2") < 0, "khong co chuoi cam");
 

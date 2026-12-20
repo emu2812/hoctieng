@@ -408,6 +408,33 @@ lên GitHub (repo công khai → chạy miễn phí; máy Actions có RAM riêng
   tiếp theo, rồi nên chạy run8 xác nhận cây cuối trước khi đẩy v308 qua
   PR (cache lên v313). PR #7 vẫn chưa merge, chưa đụng main/ruleset.
 
+### 9.8 Run8 — xong 11:25:25 UTC 20/12 (FAIL=0, crash=0, provenance ĐẠT) → v308 đủ điều kiện đẩy
+- Run: https://github.com/emu2812/hoctieng/actions/runs/50617470431 —
+  completed success, ~15 phút (11:10:18–11:25:25 UTC, tức 18:10:18–18:25:25+07),
+  head `68ec1d01` (chunk 8, base 4ef7a028, đã kiểm trong jobs.json + API run),
+  600 file, exit 0: 600, exit 1: 0, exit 2: 0. Log + artifact:
+  `run-logs/50617470431/` (job-*.log, artifact-*.zip,
+  extracted/combined-suite.log + shard-*.log + test_*.js.log, jobs.json,
+  artifacts.json — đủ 9 artifact). Đếm bằng awk toàn bộ log: 600 dòng
+  `[n]`, 600× exit=0, 600× fails=0, 0 dòng FAIL. Shard DONE khớp tổng gộp
+  (600 file / 0 FAIL / 0 crash). Bundle PROVENANCE-BASE `c6ef6f71…` với
+  index f6f6f70a + content-new 57a6ac5d (giống hệt run7 — nội dung web
+  không đổi từ Đợt C + sandhi). Canvas: 1× ctx.arcTo lỗi trong
+  test_games_polish_v105.js (32/0) — đã có từ run6, stub thiếu arcTo, lỗi
+  nuốt, 0 FAIL. PR #7 trên head mới: Kiem tra PR (4 cua) run 50617470411
+  completed success; Xem truoc run 50617470424 completed success.
+- Parity run7→run8: **598/600 khớp**; chỉ 2 file khác nhau, đúng 2 file đã
+  sửa ở vòng nhỏ sau run7 — cả hai (1,1)→(0,0) (test_v196_sidebar_labels,
+  test_p0_change_workflow); **0 PASS→FAIL, 0 hồi quy mới**.
+- Vòng sửa file chuẩn trước run8 đã vào cây này (chunk 8, delta 7 file):
+  expected_counts_v308.json tc_distinct_words 6153→6225, vocab_cards.tc
+  6497→6226, tc_dup 340/344→1/1 (chỉ còn "stack" danh/động trùng); p0 audit
+  local TONG 7/7/0, drifted-positions=0.
+- **Kết luận run8: v308 đủ điều kiện đẩy qua PR #7 (cache lên v313).**
+  Mục mở đã biết (không chặn đẩy): `data/` JSON cũ từ v305 (tách lại trước
+  lần Đăng quản lý đầu tiên), Q1 bulk grammar hoãn sang v309, 12 item L2
+  chờ Linh quyết (không chặn v308).
+
 ## 10. Tương thích với khung test JSON (Linh 06:51 20/12)
 - Shard runner chỉ chạy `node <file>` — test đọc JSON trực tiếp chạy y hệt,
   càng nhanh/càng nhẹ RAM. Không cần sửa workflow/runner khi đổi khung.

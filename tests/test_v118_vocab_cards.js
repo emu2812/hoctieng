@@ -110,7 +110,7 @@ async function passChoiceStep(t) {
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
   await sleep(50);
 
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v312; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v312"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v313; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v313"') >= 0);
 
   for (const t of ["en", "zh", "tc", "tp"]) {
     const opened = await openVocabCard(t);
