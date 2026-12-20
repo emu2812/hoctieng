@@ -1,0 +1,109 @@
+# Suite đầy đủ — chia shard (v308, Linh quyết 06:48 20/12).
+# Chạy bộ kiểm tra 601 file trên GitHub Actions vì máy local hết RAM.
+# CHỈ THAM KHẢO, KHÔNG PHẢI CHECK BẮT BUỘC: không thêm vào ruleset,
+# không sửa 4 cửa kiểm hiện có (kiem-tra.yml, xem-truoc.yml, dang.yml).
+# Chạy khi: PR chạm tới test/runtime/scratch/backup, hoặc dispatch tay.
+# Xem cách đọc kết quả + giới hạn: tests/SUITE_ACTIONS.md
+name: "Suite đầy đủ (chia shard)"
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "tests/**"
+      - ".github/workflows/suite-day-du.yml"
+      - ".github/scripts/ci/run-shard.sh"
+      - ".github/scripts/ci/aggregate-suite.sh"
+      - "index.html"
+      - "content.js"
+      - "content-new.js"
+      - "sw.js"
+      - "config.js"
+      - "g71_*.js"
+      - "pronunciada-vocab-*.js"
+      - "scratch-*/**"
+      - "backup-*/**"
+      - "v214-work/**"
+      - "v215-work/**"
+      - "*.json"
+  workflow_dispatch:
+    inputs:
+      shard:
+        description: "Shard chạy: 1-8, trial, trial-parity, hoặc all"
+        required: false
+        default: "all"
+permissions:
+  contents: read
+concurrency:
+  group: suite-day-du-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.set.outputs.shards }}
+    steps:
+      - id: set
+        run: |
+          input="${{ github.event.inputs.shard }}"
+          if [ -z "$input" ] || [ "$input" = "all" ]; then
+            echo 'shards=["1","2","3","4","5","6","7","8"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "shards=[\"$input\"]" >> "$GITHUB_OUTPUT"
+          fi
+  shard:
+    needs: setup
+    name: "Shard ${{ matrix.shard }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.setup.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: "Cài jsdom 30.1.3"
+        run: |
+          mkdir -p tests/node_modules
+          cd tests && npm install jsdom@30.1.3 --no-save --no-audit --no-fund --no-progress
+      - name: "Cài canvas 3.2.3 (chỉ shard 8)"
+        if: matrix.shard == '8'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev build-essential
+          cd tests && npm install canvas@3.2.3 --no-save --no-audit --no-fund --no-progress
+      - name: "Chạy shard"
+        run: bash .github/scripts/ci/run-shard.sh "${{ matrix.shard }}" "$GITHUB_WORKSPACE"
+      - name: "Tải log shard lên artifact"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}-logs
+          path: /tmp/hoctieng-logs
+          retention-days: 14
+  aggregate:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: "Tải tất cả log shard"
+        uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*-logs
+          path: /tmp/hoctieng-all-logs
+          merge-multiple: true
+      - name: "Gộp log + cổng provenance + tóm tắt"
+        run: bash .github/scripts/ci/aggregate-suite.sh "$GITHUB_WORKSPACE"
+      - name: "Tải log gộp lên artifact"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: suite-combined-log
+          path: /tmp/hoctieng-logs/combined-suite.log
+          retention-days: 14

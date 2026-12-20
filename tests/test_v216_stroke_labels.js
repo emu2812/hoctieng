@@ -1,0 +1,149 @@
+/* Probe v216 (2) — kiem chung ZH_STROKES SAU KHI sua 15 nhan net
+   (6 -> 竖弯钩, 9 -> 竖提) tren ban SAO content-new.js.
+   Chay:
+     PROBE_CONTENT_NEW=<ban sao da sua> PROBE_ORIG=<ban sao pre-v216> \
+     NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v216_stroke_labels.js
+   Mac dinh: CONTENT_NEW = content-new.js trong thu muc nay (ban sao da sua),
+   ORIG = content-new.js.pre-v216 trong thu muc nay (md5 goc cfbebfa3...).
+   Harness: config.js + content.js tu ~/workspace/english-web-standalone (live),
+   content-new.js + inline scripts trong index.html + g71_*.js tu ~/workspace/ielts-rebuild.
+   Chi doc nhap that; khong day live. */
+const fs = require("fs");
+const path = require("path");
+const { JSDOM } = require("jsdom");
+const BASE = process.env.PROBE_BASE || "/home/hatch/workspace/ielts-rebuild";
+const LIVE = process.env.PROBE_LIVE || "/home/hatch/workspace/ielts-rebuild";
+const CONTENT_NEW = process.env.PROBE_CONTENT_NEW || path.join(__dirname, "content-new.js");
+const ORIG = process.env.PROBE_ORIG || "/home/hatch/workspace/backup-v216-pre/content-new.js"; // SUA coordinator v216: goc mac dinh = backup-v216-pre (nhu test_v215_b)
+const htmlSrc = fs.readFileSync(path.join(BASE, "index.html"), "utf8");
+const configSrc = fs.readFileSync(path.join(LIVE, "config.js"), "utf8");
+const contentSrc = fs.readFileSync(path.join(LIVE, "content.js"), "utf8");
+const contentNewSrc = guardP(fs.readFileSync(CONTENT_NEW, "utf8"));
+const origNewSrc = guardP(fs.readFileSync(ORIG, "utf8"));
+const inlines = [...htmlSrc.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n");
+const g71 = fs.readdirSync(BASE).filter(f => /^g71_.*\.js$/.test(f)).sort()
+  .map(f => fs.readFileSync(path.join(BASE, f), "utf8")).join("\n;\n");
+
+let pass = 0, fail = 0; const failures = [];
+function check(name, ok, extra) {
+  if (ok) { pass++; console.log("PASS " + name); }
+  else { fail++; failures.push(name); console.log("FAIL " + name + (extra ? " :: " + extra : "")); }
+}
+
+/* SUA v274: don 91 tu trung xoa 96 the EN (content.js 1786->1704) — file content-new.js CU (backup) ap P use/err vao 7 the da xoa ([25,22-25],[26,18-19],[60,19]) se throw "Cannot set properties of undefined (setting 'use')"; guard chi bo qua muc P tro vao the khong ton tai, cac muc khac ap y nhu cu (voi ban hien tai khong co muc nao thieu nen khong doi hanh vi). */
+function guardP(src) {
+  return src.split("P.forEach(function(r){var c=CONTENT.vocab[r[0]].cards[r[1]];c.use=r[2];c.err=r[3];});").join("P.forEach(function(r){var s=CONTENT.vocab[r[0]],c=s&&s.cards&&s.cards[r[1]];if(c){c.use=r[2];c.err=r[3];}});")
+    .split("P.forEach(function(r){var c=CONTENT.zhVocab[r[0]].cards[r[1]];c.use=r[2];c.err=r[3];});").join("P.forEach(function(r){var s=CONTENT.zhVocab[r[0]],c=s&&s.cards&&s.cards[r[1]];if(c){c.use=r[2];c.err=r[3];}});")
+    .split("P.forEach(function(r){var c=TC_VOCAB[r[0]].cards[r[1]];c.use=r[2];c.err=r[3];});").join("P.forEach(function(r){var s=TC_VOCAB[r[0]],c=s&&s.cards&&s.cards[r[1]];if(c){c.use=r[2];c.err=r[3];}});")
+    .split("P.forEach(function(r){var c=TP_VOCAB[r[0]].cards[r[1]];c.col=r[2];c.use=r[3];c.err=r[4];});").join("P.forEach(function(r){var s=TP_VOCAB[r[0]],c=s&&s.cards&&s.cards[r[1]];if(c){c.col=r[2];c.use=r[3];c.err=r[4];}});");
+}
+
+function loadStrokes(src) {
+  const dom = new JSDOM(htmlSrc, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
+  const w = dom.window;
+  w.speechSynthesis = { cancel() {}, speak() {}, getVoices() { return []; } };
+  w.eval(configSrc + "\n" + contentSrc + "\n" + src + "\n" + inlines + "\n;\n" + g71 +
+    "\n;window.__ZH_STROKES = (typeof ZH_STROKES!=='undefined'?ZH_STROKES:null);");
+  return w.__ZH_STROKES;
+}
+
+const S = loadStrokes(contentNewSrc);
+const O = loadStrokes(origNewSrc);
+const byHan = (arr) => { const m = {}; arr.forEach(e => { m[e.han] = e; }); return m; };
+const Sm = byHan(S), Om = byHan(O);
+const stAt = (e, i) => (e && e.st ? e.st[i - 1] : undefined);
+
+/* ---- A. Tong so + thu tu khong doi ---- */
+check("ZH_STROKES.length = 2115 (SUA 18/11 v219: 370 -> 439, +69 chu HSK1; SUA 21/11 v229: 439 -> 2115, +1676 chu HSK2-6)", S && S.length === 2115, "got " + (S && S.length));
+check("ban goc pre-v216 van 370 muc (doi chieu)", O && O.length === 370, "got " + (O && O.length));
+check("370 muc giu nguyen thu tu han", O && S && O.every((e, i) => S[i].han === e.han),
+  "first diff at " + (O && S ? O.findIndex((e, i) => S[i].han !== e.han) : "?"));
+check("khong trung chu", new Set(S.map(e => e.han)).size === S.length);
+check("st.length == d.length o moi muc", S.every(e => (e.st || []).length === (e.d || []).length));
+
+/* ---- B. 15 net sua dung vi tri + dung ten moi ---- */
+const FIXED = [
+  ["背", 5, "竖弯钩"], ["视", 8, "竖弯钩"], ["觉", 9, "竖弯钩"], ["说", 9, "竖弯钩"],
+  ["远", 4, "竖弯钩"], ["饱", 8, "竖弯钩"],
+  ["饱", 3, "竖提"], ["钟", 5, "竖提"], ["钢", 5, "竖提"], ["钱", 5, "竖提"],
+  ["铁", 5, "竖提"], ["饭", 3, "竖提"], ["饺", 3, "竖提"], ["饿", 3, "竖提"], ["馆", 3, "竖提"],
+];
+FIXED.forEach(([ch, idx, name]) => {
+  check(`${ch} #${idx} = ${name} (truoc: 竖折折钩)`,
+    stAt(Sm[ch], idx) === name && stAt(Om[ch], idx) === "竖折折钩",
+    `got ${stAt(Sm[ch], idx)} (goc ${stAt(Om[ch], idx)})`);
+});
+// Cac net khac trong 14 muc sua giu nguyen + duong d giu nguyen.
+const FIXED_CHARS = [...new Set(FIXED.map(f => f[0]))];
+check("14 muc sua: cac net khac giu nguyen ten (SUA 22/11 v232: 说 #2 横折钩->横折提 theo chuan bo 讠)",
+  FIXED_CHARS.every(ch => {
+    const fixedIdx = new Set(FIXED.filter(f => f[0] === ch).map(f => f[1]));
+    return Sm[ch].st.every((n, i) => fixedIdx.has(i + 1) || n === Om[ch].st[i] || (ch === "说" && i === 1 && n === "横折提"));
+  }), "bad: " + FIXED_CHARS.filter(ch => {
+    const fixedIdx = new Set(FIXED.filter(f => f[0] === ch).map(f => f[1]));
+    return !Sm[ch].st.every((n, i) => fixedIdx.has(i + 1) || n === Om[ch].st[i] || (ch === "说" && i === 1 && n === "横折提"));
+  }).join(","));
+check("14 muc sua: duong d (d) giu nguyen",
+  FIXED_CHARS.every(ch => JSON.stringify(Sm[ch].d) === JSON.stringify(Om[ch].d)));
+
+/* ---- C. Dem chuoi trong file text doi dung so luong ---- */
+const count = (src, s) => src.split(s).length - 1;
+check("chuoi 竖折折钩: 23 -> 137 (SUA 21/11 v229: 8 -> 137, +129 net tu 1676 chu moi)", count(contentNewSrc, "竖折折钩") === 137 && count(origNewSrc, "竖折折钩") === 23,
+  `got ${count(origNewSrc, "竖折折钩")} -> ${count(contentNewSrc, "竖折折钩")}`);
+check("chuoi 竖弯钩: 37 -> 171 (SUA 18/11 v219: 43 -> 54, +11 net tu 69 chu moi; SUA 21/11 v229: 54 -> 171, +117 net tu 1676 chu moi)", count(contentNewSrc, "竖弯钩") === 171 && count(origNewSrc, "竖弯钩") === 37,
+  `got ${count(origNewSrc, "竖弯钩")} -> ${count(contentNewSrc, "竖弯钩")}`);
+check("chuoi 竖提: 5 -> 50 (SUA 18/11 v219: 14 -> 17, +3 net tu 69 chu moi; SUA 21/11 v229: 17 -> 50, +33 net tu 1676 chu moi)", count(contentNewSrc, "竖提") === 50 && count(origNewSrc, "竖提") === 5,
+  `got ${count(origNewSrc, "竖提")} -> ${count(contentNewSrc, "竖提")}`);
+
+/* ---- D. Giu nguyen: 5 net 竖折折钩 that + 3 net goc (Ma) + 9 muc v215 ---- */
+[["第", 9], ["考", 6], ["鸟", 4], ["鸡", 6], ["鸭", 9]].forEach(([ch, idx]) => {
+  check(`that giu nguyen: ${ch} #${idx} = 竖折折钩`,
+    stAt(Sm[ch], idx) === "竖折折钩" && stAt(Om[ch], idx) === "竖折折钩",
+    `got ${stAt(Sm[ch], idx)}`);
+});
+[["马", 2], ["吗", 5], ["妈", 5]].forEach(([ch, idx]) => {
+  check(`goc giu nguyen: ${ch} #${idx} = 竖折折钩 (net cua 马)`,
+    stAt(Sm[ch], idx) === "竖折折钩" && stAt(Om[ch], idx) === "竖折折钩",
+    `got ${stAt(Sm[ch], idx)}`);
+});
+[["她", 6], ["拖", 8], ["爸", 8], ["现", 8], ["笔", 10], ["电", 5], ["皂", 7], ["园", 6], ["嘴", 9]]
+  .forEach(([ch, idx]) => {
+    check(`v215 giu nguyen: ${ch} #${idx} = 竖弯钩`,
+      stAt(Sm[ch], idx) === "竖弯钩" && stAt(Om[ch], idx) === "竖弯钩",
+      `got ${stAt(Sm[ch], idx)}`);
+  });
+
+/* ---- E. Khong muc nao khac doi st ---- */
+/* v228 (21/11): 日 sua so net 5 -> 4 theo chuan GF 0023-2020 (hanzi-writer-data: 4 medians) — doi co y, khong phai pin-lag. */
+const V228_FIXED_STROKES = ["日"];
+/* v232 (22/11): 6 chu sua st theo GF 0023-2020 (午/再/车/市/打/足) + 57 chu bo 讠 #2 横折钩->横折提 — doi co y theo chuan, khong phai pin-lag. */
+const V232_FIXED_STROKES = ["午", "再", "车", "市", "打", "足", "认", "识", "试", "话", "语", "说", "请", "读", "课", "谁", "谢", "记", "诉", "计", "订", "讨", "让", "训", "议", "讯", "讲", "讶", "许", "论", "讼", "讽", "设", "访", "证", "评", "诈", "诊", "词", "译", "诗", "诚", "诞", "询", "该", "详", "误", "诵", "诸", "诺", "调", "谅", "谈", "谊", "谋", "谐", "谓", "谚", "谣", "谦", "谨", "谬", "谱"];
+const V232_ST = { "午": ["撇", "横", "横", "竖"], "再": ["横", "竖", "横折钩", "竖", "横", "横"], "车": ["横", "竖折", "横", "竖"], "市": ["点", "横", "竖", "横折", "竖"], "打": ["横", "竖钩", "提", "横", "竖钩"], "足": ["竖", "横折", "横", "竖", "横", "撇", "捺"] };
+check("v232: 6 chu st dung GF + 57 chu 讠 #2 = 横折提",
+  Object.entries(V232_ST).every(([h, st]) => JSON.stringify(Sm[h].st) === JSON.stringify(st)) &&
+  V232_FIXED_STROKES.filter(h => !V232_ST[h]).every(h => Sm[h].st[1] === "横折提"),
+  "sai: " + V232_FIXED_STROKES.filter(h => V232_ST[h] ? JSON.stringify(Sm[h].st) !== JSON.stringify(V232_ST[h]) : Sm[h].st[1] !== "横折提").join(","));
+check("v228: 日 = 4 net (truoc 5 net, sai theo GF 0023-2020)",
+  Sm["日"] && Sm["日"].st.length === 4 && Om["日"] && Om["日"].st.length === 5,
+  `got ${Sm["日"] && Sm["日"].st.length} (goc ${Om["日"] && Om["日"].st.length})`);
+check("356 muc cu con lai: st giu nguyen 100% (SUA 18/11 v219: bo qua 69 chu moi khong co trong ban goc pre-v216; SUA 21/11 v228: bo qua 日 — sua 5->4 net theo GF 0023-2020; SUA 22/11 v232: bo qua 63 chu sua st — 6 chu GF + 57 chu 讠)",
+  S.every(e => {
+    if (FIXED_CHARS.includes(e.han)) return true;
+    if (V228_FIXED_STROKES.includes(e.han)) return true;
+    if (V232_FIXED_STROKES.includes(e.han)) return true;
+    if (!Om[e.han]) return true; // chu moi v219, khong co ban goc de doi chieu
+    return JSON.stringify(e.st) === JSON.stringify(Om[e.han].st);
+  }), "bad: " + S.filter(e => !FIXED_CHARS.includes(e.han) && !V228_FIXED_STROKES.includes(e.han) && !V232_FIXED_STROKES.includes(e.han) && Om[e.han] &&
+    JSON.stringify(e.st) !== JSON.stringify(Om[e.han].st)).map(e => e.han).join(","));
+
+/* ---- F. Ten net van thuoc tap cho phep ---- */
+const ALLOWED = new Set(["横", "竖", "撇", "捺", "点", "提", "横折", "竖折", "横撇", "撇折", "撇点", "横钩", "竖钩", "竖提", "横折钩", "竖折折钩", "横折弯钩", "竖折弯钩", "横折折撇", "横折提", "斜钩", "卧钩", "弯钩", "竖弯钩"]);
+check("ten net thuoc tap cho phep", (() => {
+  const bad = [];
+  S.forEach(e => e.st.forEach(n => { if (!ALLOWED.has(n)) bad.push(e.han + ":" + n); }));
+  if (bad.length) console.log("  bad: " + bad.slice(0, 10).join(", "));
+  return bad.length === 0;
+})());
+
+console.log(`\n== ${pass} PASS, ${fail} FAIL ==`);
+if (fail) { console.log("failures: " + failures.join("; ")); process.exit(1); }
