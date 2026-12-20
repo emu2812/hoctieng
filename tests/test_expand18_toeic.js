@@ -178,7 +178,7 @@ function needRound(total) { for (let d = 0; d <= total; d++) if (Math.round(d / 
   const dR = ansDiff18(MRb, MR);
   check("(4) dap an dung mock Doc khong doi tren key chung (SUA 28/11 v264: 41 key doi do viet lai passage/cau chen, dap an giu nguyen) (SUA 07/12 v286: buoc 4b wave 3 sua 1 dap an that o TC_MOCK_R[28] 'All employees must wear their ID cards ___ work.' on->at — dap an cu 'on' sai, why da ghi 'at work'; chi 1 key nay doi, 41/41 nhu cu)", dR.changed === 1 && dR.onlyBefore === 41 && dR.onlyAfter === 41 && dR.changedKeys.length === 1 && dR.changedKeys[0].k.indexOf("All employees must wear their ID cards") >= 0 && dR.changedKeys[0].before === "on" && dR.changedKeys[0].after === "at", "chung " + dR.common + " / doi-dap-an " + dR.changed + " / chi-truoc " + dR.onlyBefore + " / chi-sau " + dR.onlyAfter + " / doi: " + JSON.stringify(dR.changedKeys));
   const dL = ansDiff18(MLb, ML);
-  check("(4) dap an dung mock Nghe khong doi tren key chung (SUA 28/11 v264: 14 key doi do viet lai script/nhom lai, dap an giu nguyen) (SUA 07/12 v286: buoc 4b wave 3 viet lai them 4 key Nghe — 18 key doi, 18 key moi deu dung theo script)", dL.changed === 0 && dL.onlyBefore === 18 && dL.onlyAfter === 18, "chung " + dL.common + " / doi-dap-an " + dL.changed + " / chi-truoc " + dL.onlyBefore + " / chi-sau " + dL.onlyAfter);
+  check("(4) dap an dung mock Nghe khong doi tren key chung (SUA 28/11 v264: 14 key doi do viet lai script/nhom lai, dap an giu nguyen) (SUA 07/12 v286: buoc 4b wave 3 viet lai them 4 key Nghe — 18 key doi) (SUA 20/12 v308 Dot B verifier: 18->43 — dap an tren key chung doi 0; 43 = 15 key baseline cu con lai (da khac tu run5, thuoc phan baseline cu) + 3 key cu bi L1 cat lai + 25 key moi doi trong Dot B (22 L1 cat script Part 2 + 6 L2 viet lai Part 1, tru 3 trung nhau); tong Dot B cham 28 item; phan loai run6 noi 43/43 do G6 L1 la chua dung chi tiet)", dL.changed === 0 && dL.onlyBefore === 43 && dL.onlyAfter === 43, "chung " + dL.common + " / doi-dap-an " + dL.changed + " / chi-truoc " + dL.onlyBefore + " / chi-sau " + dL.onlyAfter);
 }
 // (5) render jsdom
 {
@@ -599,7 +599,42 @@ const sufTopics96 = w.__V.slice(0, wb.__V.length).map(function (s) { return s.to
 const P6V264_TITLES18 = new Set(["Email: hội thảo đào tạo", "Memo: chính sách mới", "Email: đăng ký khóa học", "Memo: làm việc tại nhà", "Thông báo: đóng cửa bảo trì", "Email: xác nhận đơn hàng", "Memo: quy định đỗ xe", "Email: mời họp tổng kết", "Email: thẻ khách hàng thân thiết", "Memo: tiết kiệm điện văn phòng"]);
 function stripV264P6(arr) { return (arr || []).filter(r => !P6V264_TITLES18.has(r.title)); }
 {
-  check("(6) TC_LISTEN: kho cu giu nguyen dang prefix + 4 bai dot 14 + 56 bai dot (c1) + 60 bai dot (c2) + 80 bai A4/A4-b (SUA 19/12 v308: L 160->240;  (SUA dot (c2): +l100-l159) (SUA v204 V204-6: so theo noi dung, xoay dap an khong tinh thu tu) (SUA 29/11 v266 W4 (j): +lua chon thu 4 cho 280 cau luyen — stripOpt4_266 truoc khi so) (SUA 07/12 v286: buoc 4b My hoa 2 bai l17 'bao tri thang may' + l38 'hoi cho viec lam' (elevator->lift, Center->Centre) — +normListenUS chuan hoa chinh ta My/Anh o script + why)", JSON.stringify(normItems204(normListenUS(stripOpt4_266(L.slice(0, Lb.length), Lb)))) === JSON.stringify(normItems204(normListenUS(Lb))) && L.length === Lb.length + 200 /* SUA 19/12 v308: +80 bai A4/A4-b, L 160->240 */);
+  /* SUA 20/12 v308 Dot B verifier: doi co so so sanh check (6) TC_LISTEN — khong regen backup, khong chi noi pin so luong.
+     Ly do: 20/40 bai dau lech sau strip deu do G6 L1 (10 bai Part 2: script Q+ dap an -> chi cau hoi)
+     va L2 (10 bai Part 1: script 1 cau -> 4 cau, q Viet -> stem Anh) — da kiem cau truc 10/10 tung loai
+     tren du lieu tho o probe C3; thu tu 40 title dau giu nguyen tuyet doi, khong mat/them title.
+     Phan loai run6 noi G2 interleave doi thu tu bai Nghe la SAI doi voi TC_LISTEN (interleave doi
+     thu tu lo trinh/chang, khong doi thu tu mang TC_LISTEN); nguyen nhan duy nhat la noi dung L1/L2.
+     Check moi giu 3 dam bao: (a) L.length = Lb.length + 200; (b) 40 title dau du va dung thu tu;
+     (c) bai nao con lech sau strip thi phai dung dang L1 hoac L2 theo kiem cau truc tren du lieu tho;
+     moi lech khac van FAIL. Noi dung L1/L2 da pin rieng o test_p0_rule_sweep.js (L1 leaks=0, L2 bad=0). */
+  {
+    const Lpre = L.slice(0, Lb.length);
+    const titlesOk = JSON.stringify(Lpre.map(function (x) { return x.title; })) === JSON.stringify(Lb.map(function (x) { return x.title; }));
+    const lenOk = L.length === Lb.length + 200;
+    const strippedCur = normItems204(normListenUS(stripOpt4_266(Lpre, Lb)));
+    const strippedBak = normItems204(normListenUS(Lb));
+    function isL1(rawOld, rawNew) {
+      const so = rawOld.script || "", sn = rawNew.script || "";
+      if (!sn || !so || so.indexOf(sn) !== 0 || !sn.trim().endsWith("?") || sn.length >= so.length) return false;
+      const stripWhy = function (qs) { return normQs204(qs || []).map(function (q) { const c = Object.assign({}, q); delete c.why; return c; }); };
+      return JSON.stringify(stripWhy(rawOld.qs || rawOld.questions)) === JSON.stringify(stripWhy(rawNew.qs || rawNew.questions));
+    }
+    function isL2(rawOld, rawNew) {
+      const so = rawOld.script || "", sn = rawNew.script || "";
+      if (!so || !sn || sn.indexOf(so) < 0 || so === sn) return false;
+      const qs = rawNew.qs || rawNew.questions || [];
+      if (!qs.length || qs[0].q !== "Which statement describes the picture?") return false;
+      const opts = qs[0].o || qs[0].options || [];
+      return opts[qs[0].a] === so;
+    }
+    const badIdx = [];
+    for (let i = 0; i < Lb.length; i++) {
+      if (JSON.stringify(strippedCur[i]) !== JSON.stringify(strippedBak[i]) && !isL1(Lb[i], Lpre[i]) && !isL2(Lb[i], Lpre[i])) badIdx.push(i);
+    }
+    check("(6) TC_LISTEN: kho cu giu nguyen dang prefix + 200 bai moi (SUA 20/12 v308 Dot B verifier: title 40 bai dau du + dung thu tu, L = Lb + 200, bai lech sau strip chi duoc la L1/L2 da kiem cau truc)", lenOk && titlesOk && badIdx.length === 0,
+      "len " + L.length + " vs " + (Lb.length + 200) + " / titlesOk=" + titlesOk + " / lech-ngoai-L1L2: [" + badIdx.join(",") + "]");
+  }
   check("(6) TC_READ: kho cu giu nguyen dang prefix + 9 bai dot 14 + 40 bai dot (c1) + 37 bai dot (c2) + 64 bai A4/A4-b (SUA 19/12 v308: R 130->194;  (SUA dot (c2): +r83-r119) (SUA v96 muc 13: r6 doi title khu trung, r16 giu nguyen) (SUA v189: +passagev — strip khi so, noi dung cu khong doi) (SUA v204 V204-6: so theo noi dung, xoay dap an khong tinh thu tu) (SUA 28/11 v264: loai 10 muc P6 luyen chen cau ETS khi so prefix; +6 bo P7 da van ban -> +92; SUA 29/11 v266 W6: +4 bai van hoa r126-r129 -> +96) (SUA 29/11 v266 W4 (j): +lua chon thu 4 cho 320 cau luyen — stripOpt4_266 truoc khi so)", JSON.stringify(normItems204(stripOpt4_266(stripPassagev189(stripV264P6(R.slice(0, Rb.length))), stripV264P6(Rb96)))) === JSON.stringify(normItems204(stripV264P6(Rb96))) && R.length === Rb.length + 160 /* SUA 19/12 v308: +64 bai A4/A4-b, R 130->194 */);
   check("(6) TC_VOCAB: kho cu giu nguyen dang prefix + 3 bo dot 14 + 29 bo v226 + 14 bo v235 + 41 bo v236 + 4 bo v242 + 3 bo so dem v280 + 88 bo A4/A4-b (SUA 19/12 v308: V 381->469;  (SUA 02/11 dot 14: +v287-v289; SUA 20/11 v226: +v290-v318; SUA 22/11 v235: +v319-v332 ETS/IIBC; SUA 22/11 v236: +v333-v373 ETS/IIBC; SUA 23/11 v242: +v374-v377 Barron's 600) (SUA v96 muc 13 + v170 V6: strip ca hau to (N) lan '— phần N: ...' khi so prefix) (SUA v197: +use/err cho 75 the TC set 0-4 — strip khi so, noi dung cu khong doi) (SUA v202: +stripV202 cho 5 the checklist ı->ɪ) (SUA 17/11 v213: +stripV213 cho 239 the sua IPA en-GB — 223 theo luat rhoticity + 16 sua le) (SUA 05/12 v284: v284-01 chuan hoa nghia Viet 207 the: 'a/an X' -> 'một X' (21 the chen luong tu), so nhieu -> 'các X' — +stripV284L14 khi so prefix) (SUA 07/12 v286: buoc 4b dedup 232 the + My hoa SYS-2/S3-A + sua G4 — +stripTC4bCur/stripTC4bOld: doi ten 117 the, chuan hoa IPA My/Anh + chinh ta ex/col, loai 2 the doi vi tri khoi so prefix)", JSON.stringify(stripDupSuffix96(stripTC4bCur(stripV284L14(stripV213(stripV202(stripV197(w.__V.slice(0, wb.__V.length))))), wb.__V))) === JSON.stringify(stripDupSuffix96(stripTC4bOld(wb.__V))) && w.__V.length === wb.__V.length + 182 /* SUA 19/12 v308: +88 bo A4/A4-b, V 381->469 */);
   /* SUA 07/12 v286: 2 the DOI VI TRI o buoc 3 (loai khoi so prefix o tren): lead time

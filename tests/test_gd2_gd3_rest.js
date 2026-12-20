@@ -332,6 +332,34 @@ async function main() {
       readRow && readRow.textContent.includes("0/5 chấm") && vocabRow && vocabRow.textContent.includes("1/5 chấm") && writeRow && writeRow.textContent.includes("0/5 chấm"),
       (readRow ? readRow.textContent : "") + " | " + (vocabRow ? vocabRow.textContent : ""));
   }
+  {
+    // SUA 20/12 v308 Dot C C4 R11c: nguoi hoc cu (4 the cu s422 box 1, da migrate)
+    // thay hang Tu vung 0/20 (bo 24 mau moi) NHUNG co dong rieng bo phu 422 + nut mo bo.
+    const cards = {};
+    for (let i = 0; i < 4; i++) cards["s422:" + i] = { box: 1, due: "2027-01-01" };
+    const { w } = loadWindow(seedBase({ cards, srsSet24Done: true }));
+    goMine(w);
+    const rows = w.document.querySelectorAll("[data-mastery-skill]");
+    const vocabRow = Array.from(rows).find((r) => r.dataset.masterySkill === "Từ vựng");
+    check("R11d nguoi cu: Tu vung van 0/20 (bo 24 mau moi) nhung co dong rieng bo phu 422: 4/20 the da thuoc + nut Mo bo nay",
+      rows.length === 5 && vocabRow && vocabRow.textContent.includes("0/5 chấm") && vocabRow.textContent.includes("0/20") && !!w.document.querySelector("#masterySuppOpen") && appTxt(w).includes("4/20 thẻ đã thuộc") && appTxt(w).includes("Từ vựng lớp học đầu tiên (bổ trợ)"),
+      (vocabRow ? vocabRow.textContent : "") + " | " + appTxt(w).slice(0, 300));
+    click(w, "#masterySuppOpen");
+    await tick(60);
+    check("R11d2 nut Mo bo nay mo dung bo phu 422 (the alphabet, The 1/20)",
+      appTxt(w).includes("alphabet") && appTxt(w).includes("Thẻ 1/20"),
+      appTxt(w).slice(0, 200));
+  }
+  {
+    // SUA 20/12 v308 Dot C C4 R11c: nguoi moi (chi the s24) KHONG thay dong bo phu, khong co nut.
+    const cards = {};
+    for (let i = 0; i < 4; i++) cards["s24:" + i] = { box: 1, due: "2027-01-01" };
+    const { w } = loadWindow(seedBase({ cards, srsSet24Done: true }));
+    goMine(w);
+    check("R11e nguoi moi: khong co dong bo phu 422, khong co nut Mo bo nay",
+      !w.document.querySelector("#masterySuppOpen") && !appTxt(w).includes("Từ vựng lớp học đầu tiên (bổ trợ)"),
+      appTxt(w).slice(0, 300));
+  }
 
   console.log("\n== R12: GĐ3 Speech Analyzer 5 mảng ==");
   {

@@ -13275,6 +13275,8 @@ function viewMine(app) {
   if (mal) mal.onclick = function () { go("mypath"); };
   var mwl = document.getElementById("mineWeakLink"); /* v267 A-A5 */
   if (mwl) mwl.onclick = function () { pronWeakGo((state && state.track) || "en"); };
+  var msb = document.getElementById("masterySuppOpen"); /* v308 Dot C C4 R11c: mo bo tu lop hoc cu (bo phu 422) tu panel thanh thao — nut chi hien khi nguoi hoc co the cu da thuoc */
+  if (msb) msb.onclick = function () { openStep(stepById("classroom-supp")); };
   var qcBtn = $("#quickCheckBtn"); if (qcBtn) qcBtn.onclick = function () { openLesson({ type: "quickcheck" }); }; /* v267 FIX-QUICKCHECK: khoi phuc wiring (D-14 xoa nham) */
   var mhBtn = $("#mineHardBtn"); if (mhBtn) mhBtn.onclick = function () { go("review"); };
   /* v303 GAP: DA XOA wiring #levelWeakBtn — nut nay thuoc muc "Danh gia muc do" cu (doc state.lastTest), da bo cung muc do. */
@@ -32292,10 +32294,29 @@ function gd23SkillMastery() {
     return { name: r.name, done: r.done, total: r.total, pct: pct, dots: dots, dotStr: dotStr };
   });
 }
+/* v308 Dot C C4 R11c: tien trinh bo tu lop hoc cu (bo phu RB_CLASSROOM_SUPP_SETIDX,
+   hien la 422) — chi hien khi nguoi hoc co the cu da thuoc (box>=1). Hang chinh
+   "Tu vung" van chi tinh bo 24 mau hien tai (chao hoi); dong nay tach rieng,
+   KHONG cong vao tong, KHONG doi mau dem. Tra null = khong hien (nguoi moi,
+   chua co the cu, bo phu khong ton tai, hoac track khac EN). */
+function gd23SuppVocabProgress() {
+  if ((typeof state === "undefined") || !state || state.track !== "en") return null;
+  var idx = (typeof RB_CLASSROOM_SUPP_SETIDX === "number") ? RB_CLASSROOM_SUPP_SETIDX : null;
+  if (idx == null || idx === 24) return null;
+  var set = (typeof CONTENT !== "undefined" && CONTENT.vocab) ? CONTENT.vocab[idx] : null;
+  if (!set || !set.cards || !set.cards.length) return null;
+  var done = 0;
+  var cards = state.cards || {};
+  set.cards.forEach(function (c, ci) { var st = cards["s" + idx + ":" + ci]; if (st && st.box >= 1) done++; });
+  if (done <= 0) return null;
+  return { setIdx: idx, title: set.topic || ("Bộ " + idx), done: done, total: set.cards.length };
+}
 function gd23MasteryHTML() {
   var rows = gd23SkillMastery();
   var totD = 0, totT = 0; rows.forEach(function (r) { if (!r.none) { totD += r.done; totT += r.total; } });
   var t89 = (typeof state !== "undefined" && state.track) || "en";
+  var supp89 = (t89 === "en") ? gd23SuppVocabProgress() : null;
+  var suppLine89 = supp89 ? '<p class="mut">' + esc(supp89.title) + ': ' + supp89.done + '/' + supp89.total + ' thẻ đã thuộc · <button class="dimlink" id="masterySuppOpen">Mở bộ này →</button></p>' : "";
   var note89 = t89 === "en" ? ' — Từ vựng chỉ tính bộ 24 mẫu, các kỹ năng khác tính toàn bộ bài trong kho.'
     : t89 === "zh" ? ' — Từ vựng tính theo bộ; các kỹ năng khác tính toàn bộ bài trong kho.'
     : t89 === "tc" ? ' — Viết là bài luyện email công sở (TOEIC thi thật chỉ thi Nghe–Đọc, không có phần Viết); Từ vựng tính theo bộ.' /* v127: TC da co hang Noi; v152 S15: TC da co hang Viet */
@@ -32306,7 +32327,7 @@ function gd23MasteryHTML() {
     + rows.map(function (r) {
       if (r.none) return '<p data-mastery-skill="' + esc(r.name) + '"><b>' + esc(r.name) + ':</b> chưa có trong track này — ' + esc(r.noneNote || "") + '</p>';
       return '<p data-mastery-skill="' + esc(r.name) + '"><b>' + esc(r.name) + ':</b> <span class="mastery-dots">' + r.dotStr + '</span> ' + r.dots + '/5 chấm · ' + r.done + '/' + r.total + ' bài (' + r.pct + '%)</p>';
-    }).join("") + '<p><b>Tổng: ' + totD + '/' + totT + ' bài</b> <span class="mut">(' + rows.filter(function (r) { return !r.none; }).map(function (r) { return r.name + ' ' + r.total; }).join(' + ') + note89 + ')</span></p></section>';
+    }).join("") + suppLine89 + '<p><b>Tổng: ' + totD + '/' + totT + ' bài</b> <span class="mut">(' + rows.filter(function (r) { return !r.none; }).map(function (r) { return r.name + ' ' + r.total; }).join(' + ') + note89 + ')</span></p></section>';
 }
 
 /* ----- GĐ3: Speech Analyzer 5 mảng ----- */

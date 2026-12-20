@@ -270,11 +270,30 @@ chạy y hệt, càng nhanh/càng nhẹ RAM.)
       đầy đủ bằng awk toàn bộ log, so parity run4→run5 từng file,
       cập nhật FAIL_LIST_DOT_B.md (48 file, 111 FAIL) + §5 Run5 +
       SUITE_ACTIONS.md §9.5. Xem §5 (Run5).
-- [ ] 3.5q Chạy run6 xác nhận toàn bộ sau Đợt B (20/12, bắt đầu ~15:00+07):
+- [x] 3.5q Chạy run6 xác nhận toàn bộ sau Đợt B (20/12, bắt đầu ~15:00+07):
       md5 5 file cuối Đợt B đã khớp (index 36fb07be, content-new 0f0ee5c3)
       → đóng gói lại → delta so c19d0a47 → push chunk 6 → watcher run6
       (log trong workspace, không /tmp) → tải log + đếm đủ bằng awk +
       parity run5→run6 → ghi §5 Run6 + SUITE_ACTIONS.md §9.6.
+      Đóng gói 15:01 20/12: package 1.106 file / 741,4 MB, delta run6
+      (so c19d0a47): **91 file** (index.html, content-new.js, test Đợt B,
+      pronunciada-targets/vocab, p0 jsons, s1_expected_order).
+      **Push chunk 6 XONG: commit `88a075c8`** (91 file, 91 blob, base
+      c19d0a47). PR #7 chạy lại tự động — run6 Suite đang chờ xuất hiện;
+      watcher `watch-run6.py` (log `watch_run6.log` trong
+      scratch-v308/actions-suite/, KHÔNG /tmp) poll 3 phút/lần, tối đa
+      70 phút. **Run6 đã xuất hiện: 50599467984** (queued, poll 1).
+      **Run6 XONG 08:18:56 UTC 20/12 (15:18:56+07), ~17 phút: 600 file,
+      FAIL=15, crash=0** — toàn bộ 111 FAIL + 3 crash run5 đã hết;
+      15 FAIL mới trên 12 file (11 file PASS→FAIL + v291 đổi assert),
+      chỉ 1 hồi quy thật (v254_tp: G1/D1 xóa gạch nối RR 7 thẻ TP —
+      khôi phục); còn lại là pin/snapshot lệch do thay đổi Đợt B
+      (dedup 12→11, nét 长, Myers v196 291 hunk, expand18/15, v290/v291)
+      + 1 cổng quy trình cũ (p0_change_workflow — chạy lại --measure).
+      Parity run5→run6: 539/600. Xem §5 (Run6) + FAIL_LIST_RUN6.md.
+      **ĐÍNH CHÍNH:** v196 không phải "3 dòng lệch" — tổng lệch từng
+      dòng là 16.803/76.541 (291 hunk Myers / 681 dòng); 3 dòng 29/617/639
+      chỉ là 3 dòng đầu tiên trong extra của test.
 - [x] 3.6 Báo cáo cuối cho parent (link run/PR, kết quả, còn thiếu gì).
       Run5: 600 file, FAIL=111, crash=3, provenance ĐẠT; parity
       run4→run5 586/600 (13 crash→PASS, 1 PASS→FAIL flaky v113).
@@ -285,6 +304,14 @@ chạy y hệt, càng nhanh/càng nhẹ RAM.)
       (Linh chọn 0KlC00h5x98 lúc 10:47 20/12, thay xong 10:54,
       chạy lại local 23/23) — Đợt B không cần xử lý lại. Danh sách
       FAIL đầy đủ: run-logs/50570514239/FAIL_LIST_DOT_B.md (48 file).
+      **Run6 (báo cáo 20/12 ~16:00+07): 600 file, FAIL=15, crash=0,
+      provenance ĐẠT; parity run5→run6 539/600.** Toàn bộ 111 FAIL +
+      3 crash run5 đã hết; 15 FAIL mới trên 12 file (11 PASS→FAIL +
+      v291 đổi assert), chỉ 1 hồi quy thật (v254_tp — G1/D1 xóa gạch
+      nối RR 7 thẻ TP, khôi phục); còn lại pin/snapshot lệch do thay
+      đổi Đợt B + 1 cổng quy trình cũ (--measure). Danh sách đầy đủ:
+      run-logs/50599467984/FAIL_LIST_RUN6.md. Chưa đủ điều kiện đẩy —
+      cần verifier độc lập → Đợt C.
 
 ## 5. Kết quả chạy thử (ghi khi có)
 - Nhánh thử: https://github.com/emu2812/hoctieng/tree/trial/suite-actions
@@ -541,6 +568,71 @@ chạy y hệt, càng nhanh/càng nhẹ RAM.)
     FAIL thật của nội dung v308 + pin cũ + 1 file flaky (v113) để Đợt B
     xử lý. Không cần run6 cho harness. PR #7 vẫn chưa merge, chưa đụng
     main/ruleset.
+- **Run6** Suite đầy đủ: https://github.com/emu2812/hoctieng/actions/runs/50599467984
+  — completed failure, ~17 phút (08:01:52–08:18:56 UTC 20/12, tức
+  15:01:52–15:18:56+07), head `88a075c8` (chunk 6, base c19d0a47, đã kiểm
+  trong jobs.json — 10 lần xuất hiện), 600 file, **FAIL=15, crash=0**,
+  cổng provenance **ĐẠT** (chỉ ngoại lệ pronounce_v5 đã ghi nhận),
+  exit 0: 588, exit 1: 12, exit 2: 0. Shard DONE khớp tổng gộp:
+  71+73+75+75+74+74+75+83 = 600; FAIL 2+2+1+1+0+3+3+3 = 15; crash 0
+  cả 8 shard. Log + artifact đã tải về
+  `scratch-v308/actions-suite/run-logs/50599467984/` (job-*.log,
+  artifact-*.zip, extracted/combined-suite.log + s1–s8, jobs.json,
+  artifacts.json — đủ 9 artifact). Đếm bằng awk toàn bộ log (không đọc
+  mẫu): 600 dòng `[n]`, FAIL=15, crash=0. Đối chiếu dòng FAIL từng file:
+  8× `FAIL ` + 7× `FAIL:` = 15. Bundle PROVENANCE-BASE `795a2f84…` với
+  index 36fb07be + content-new 0f0ee5c3 (cây Đợt B đã xác nhận).
+  Canvas OK cả 8 shard.
+  Parity run5→run6: **539/600 khớp**; **47 file FAIL run5 → PASS**
+  (toàn bộ 111 FAIL run5 đã hết, gồm cả 1 FAIL tc-w11 vốn đã hết ở nháp
+  trước run6); **3 crash run5 → PASS**; test_v113_s11_keyboard flaky đã
+  hết (0,0). test_v291_wave3_quyet (1,1)→(1,1) cùng số FAIL nhưng KHÁC
+  assert (run5: B5 schedule pin — Đợt B đã sửa; run6: B6 T5_VOCAB md5 —
+  mới). **11 file PASS→FAIL mới (14 FAIL) + FAIL mới của v291 = 12 file,
+  15 FAIL, toàn bộ là MỚI trong run6** (không còn FAIL nào của run5).
+  Đợt B chạy lại local 0 FAIL trên 48 file không bắt được các FAIL này vì
+  chúng nằm ở file ngoài 48 file đó (trừ v291).
+  - **Phân loại 15 FAIL** (danh sách + dòng FAIL đầy đủ:
+    `run-logs/50599467984/FAIL_LIST_RUN6.md`):
+    - **A — pin theo dedup đúng (3):** test_v118_vocab_cards,
+      test_vocab_unified_v103, test_vocab_v108d — bộ TC đầu tiên v381
+      12→11 thẻ do G2 dedup xóa 1 thẻ trùng headword (từ riêng 6153
+      trước/sau dedup bằng nhau → không mất từ). Cập nhật pin 12→11.
+    - **B — pin theo sửa nét ZH có chủ ý (3):** test_v216_stroke_labels ×2
+      (竖提 50→54, bad: 长), test_v232_zh_accuracy ×1 (ZH_STROKES 96 vs
+      pin 92, thừa 长/怅/胀/账) — G6 đổi 4 chữ họ 长 斜钩→竖提 theo
+      GF 0023-2020. Cập nhật pin nếu verifier xác nhận đúng GF, ngược
+      lại revert 4 chữ.
+    - **C — pin/snapshot lệch do thay đổi Đợt B + 1 hồi quy thật (8):**
+      test_v196_sidebar_labels ×1 — snapshot drift: **16.803/76.541 dòng
+      lệch từng dòng = 291 hunk Myers / 681 dòng** (bằng chứng
+      `scratch-v308/actions-suite/v196_myers.diff`; 3 dòng 29/617/639 chỉ
+      là 3 dòng đầu tiên trong extra — ĐÍNH CHÍNH số đếm cũ); các hunk
+      mẫu đều khớp thay đổi Đợt B (I1b r→ɹ, H1 ㅎ, L1 cắt script, video
+      tc-w11, nhãn CEFR lộ trình) — verifier kiểm 291 hunk rồi mới regen.
+      test_expand18_toeic ×2 — (4) pin key Nghe 18→43 (đáp án không đổi,
+      0 đổi-đáp-án; 43/43 do G6 L1 cắt 82 script đổi key); (6) pin thành
+      phần TC_LISTEN vỡ do G2 interleave đổi thứ tự + G6 L1/L2 đổi nội
+      dung. test_expand15_toeic ×2 — 6 câu tranh dùng chung câu hỏi gốc
+      "Which statement describes the picture?" (G6 L2) — cần quyết
+      stem-exemption hay viết lại câu hỏi. test_v254_tp ×1 — **HỒI QUY
+      THẬT duy nhất**: G1/D1 xóa gạch nối RR của 7 thẻ TP ràng buộc
+      (-간/-자/-질/-째, 당분간, 대-, 신-), chỉ còn 1/8 ngoại lệ — khôi
+      phục gạch nối sau khi verifier đối chiếu NIKL. test_v290_wave2_s1fixes
+      ×1 — 19/20 mẫu TC: sym "r" cũ vs read "/ɹɪˈpɔːɹt/" đã đúng ɹ —
+      cập nhật sym "r"→"ɹ". test_v291_wave3_quyet ×1 — T5_VOCAB md5 đổi
+      (4 khối T5 còn lại giữ nguyên; khối T5_VOCAB có 29 ký tự ɹ — khớp
+      giả thuyết I1b) — cập nhật pin sau khi verifier xác nhận diff chỉ
+      là r→ɹ.
+    - **D — cổng quy trình cũ (1):** test_p0_change_workflow — bảng đo
+      measured-counts cũ (content-new.js + index.html đổi sau lần đo) —
+      chạy lại --measure, không phải lỗi nội dung.
+  - **Kết luận run6:** Đợt B đã sửa hết 111 FAIL + 3 crash run5 (xác nhận
+    trên toàn bộ suite, không còn FAIL nào của run5). 15 FAIL mới toàn là
+    tác dụng phụ của chính các sửa Đợt B (pin/snapshot chưa theo kịp thay
+    đổi có chủ ý) + 1 hồi quy thật duy nhất (v254_tp). Chưa đủ điều kiện
+    đẩy — cần verifier độc lập kiểm các mục trên rồi Đợt C xử lý. PR #7
+    vẫn chưa merge, chưa đụng main/ruleset.
 
 ## 4. CẤM
 - Đẩy lên main; sửa ruleset; thêm check bắt buộc; đụng 4 cửa kiểm hiện có;

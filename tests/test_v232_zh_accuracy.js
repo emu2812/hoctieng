@@ -114,11 +114,11 @@ check("E4 zhStrokeNameVi('横折提') = 'ngang gập hất'", w.eval("zhStrokeNa
 const wPre = makeWindow(path.join(DIR, "scratch-v232", "content-new.js.pre-v232"));
 const preZS = wPre.eval("__ZS"), preZv = wPre.eval("__C.zhVocab");
 const preMap = {}; preZS.forEach(e => { preMap[e.han] = e; });
-const EXPECTED = new Set("午车打市再足认识试话语说请读课谁谢记诉丁临乎仔匙士姑巴征慕故李津痧相糕舆航蓬计订讨让训议讯讲讶许论讼讽设访证评诈诊词译诗诚诞询该详误诵诸诺调谅谈谊谋谐谓谚谣谦谨谬谱辑逻际额般对起好杀姓".split("")); /* SUA v268 V12: +般; SUA 01/12 v270: +对/起 — src 对不起 duìbuqǐ -> duìbùqǐ; SUA 07/12 v286: +杀 — GIU 杀, duoc day (the rieng [373][0] + 病毒查杀/剧本杀/杀毒/自杀), doi duy nhat la sua S1 dung chā->chá trong src (read_B4b S1-1 + fix_ZHTP.md:24), QĐ-0612-23(5); SUA 07/12 v286 (4e): +姓 — v284 (QĐ-0612-25(5)) doi vi 'họ'->'họ; họ (tên họ)', st/src/note giong het */
+const EXPECTED = new Set("午车打市再足认识试话语说请读课谁谢记诉丁临乎仔匙士姑巴征慕故李津痧相糕舆航蓬计订讨让训议讯讲讶许论讼讽设访证评诈诊词译诗诚诞询该详误诵诸诺调谅谈谊谋谐谓谚谣谦谨谬谱辑逻际额般对起好杀姓长怅胀账".split("")); /* SUA v268 V12: +般; SUA 01/12 v270: +对/起 — src 对不起 duìbuqǐ -> duìbùqǐ; SUA 07/12 v286: +杀 — GIU 杀, duoc day (the rieng [373][0] + 病毒查杀/剧本杀/杀毒/自杀), doi duy nhat la sua S1 dung chā->chá trong src (read_B4b S1-1 + fix_ZHTP.md:24), QĐ-0612-23(5); SUA 07/12 v286 (4e): +姓 — v284 (QĐ-0612-25(5)) doi vi 'họ'->'họ; họ (tên họ)', st/src/note giong het */
 const changed = ZS.filter(e => JSON.stringify(preMap[e.han]) !== JSON.stringify(e)).map(e => e.han);
 const unexpected = changed.filter(h => !EXPECTED.has(h));
 const missing = [...EXPECTED].filter(h => !changed.includes(h));
-check("F1 ZH_STROKES doi dung 92 muc (khong thua/khong thieu) (SUA v268 V12: +般 — src nhac 一般 yìbān; SUA 01/12 v270: +对/起 — src 对不起 duìbuqǐ -> duìbùqǐ, note 起 đọc nhẹ); SUA 06/12 v285: 89->90 do v285 them 好 vao ZH_STROKES (+ ZH_STARTER); SUA 07/12 v286: 90->91 do GIU 杀 (duoc day, sua S1 chā->chá); SUA 07/12 v286 (4e): 91->92 do v284 +姓 (QĐ-0612-25(5))", changed.length === 92 && unexpected.length === 0 && missing.length === 0,
+check("F1 ZH_STROKES doi dung 96 muc (khong thua/khong thieu) (SUA v268 V12: +般; SUA 01/12 v270: +对/起; SUA 06/12 v285: 89->90 do them 好; SUA 07/12 v286: 90->91 do GIU 杀; SUA 07/12 v286 (4e): 91->92 do +姓; SUA 20/12 v308 Dot B verifier: 92->96 do 4 chu ho 长 斜钩->竖提 theo GF 0023-2020)", changed.length === 96 && unexpected.length === 0 && missing.length === 0,
   "doi " + changed.length + " | thua: " + unexpected.join(",") + " | thieu: " + missing.join(","));
 /* SUA 23/11 v243: the v243 chen cuoi file lam the N append-luc-load dich vi tri — loai lat the
    v243 khoi mang runtime truoc khi so theo vi tri (lat the v243 = [fileCount, fileCount+v243n),

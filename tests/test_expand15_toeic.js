@@ -63,8 +63,12 @@ const newL = L.slice(20, 40), newR = R.slice(24, 34), nw = newL.concat(newR);
   /* SUA 28/11 v264: cau chen ETS "Câu nào sau đây phù hợp nhất để điền vào chỗ
      trống [n]?" la stem CHUNG cua dang bai (dung o ca kho cu idx 8,9,18,19,20
      va dot moi idx 24-28) — khong phai trung noi dung; loai stem nay khoi
-     phep so trung cau hoi o ca 2 check duoi. */
-  const isStem = q => /^câu nào sau đây phù hợp nhất để điền vào chỗ trống \[\d+\]\?$/.test(norm(q));
+     phep so trung cau hoi o ca 2 check duoi.
+     SUA 20/12 v308 Dot B verifier: them stem "Which statement describes the picture?"
+     — G6 L2 chuan hoa Part 1 theo format TOEIC that, stem chung cua dang bai tranh
+     (6 cau Part 1 dot 15 dung chung stem nay, nhung script/title/lua chon deu khac nhau:
+     script rieng 6/6, title rieng 6/6, lua chon rieng 24/24); cung logic tien le stem cloze. */
+  const isStem = q => /^câu nào sau đây phù hợp nhất để điền vào chỗ trống \[\d+\]\?$/.test(norm(q)) || norm(q) === "which statement describes the picture?";
   const oldTexts = new Set(), oldTitles = new Set(), oldQs = new Set();
   L.slice(0, 20).concat(R.slice(0, 24)).forEach(x => {
     oldTexts.add(norm(x.script || x.passage)); oldTitles.add(norm(x.title));

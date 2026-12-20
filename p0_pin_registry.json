@@ -371,10 +371,11 @@
    "anchor": "CONTENT\\.vocab|__C\\.vocab|\\bvocab\\b|vocabCards"
   },
   "vocab_cards.tc": {
-   "current": 6497,
+   "current": 6154,
    "label": "So the tu vung TC",
    "old": [
-    5473
+    5473,
+    6497
    ],
    "source": "vm",
    "anchor": "TC_?VOCAB|tcCards|__TCV"
@@ -456,6 +457,6 @@
   }
  },
  "note": "Dang ky pin dem duy nhat cho test_p0_change_workflow.js (QT-40). Moi khoa: gia tri hien tai do tu runtime tren cay nhap (nguon vm) hoac tu file chuan duy nhat (nguon canonical); gia tri cu la cac pin literal cu — gap gia tri cu trong test la pin LECH (FAIL). So nho (<1000) chi tinh khi cung dong co tu khoa dem. So lon rieng biet (>=1000) tinh theo token so. Cac khoa danh dau object: so dem la DOI TUONG kiem, khong phai pin de di tru — chi ghi thong tin, khong FAIL.",
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "version": 1
 }

@@ -323,6 +323,57 @@ lên GitHub (repo công khai → chạy miễn phí; máy Actions có RAM riêng
   harness. FAIL=111 toàn là FAIL thật + pin cũ + 1 file flaky để Đợt B
   xử lý. PR #7 vẫn chưa merge, chưa đụng main/ruleset.
 
+### 9.6 Run6 — xong 08:18:56 UTC 20/12 (FAIL=15, crash=0, provenance ĐẠT) → Đợt B sửa hết run5, 15 FAIL mới toàn là tác dụng phụ + 1 hồi quy thật
+- Run: https://github.com/emu2812/hoctieng/actions/runs/50599467984 —
+  completed failure (~17 phút, 08:01:52–08:18:56 UTC), head `88a075c8`
+  (chunk 6, base c19d0a47, đã kiểm trong jobs.json), 600 file, exit 0: 588,
+  exit 1: 12, exit 2: 0. Log + artifact: `run-logs/50599467984/` (job-*.log,
+  artifact-*.zip, extracted/combined-suite.log + s1–s8; đủ 9 artifact).
+  Đếm bằng awk toàn bộ log: 600 dòng `[n]`, FAIL=15, crash=0.
+  Shard DONE khớp tổng gộp (600 file / 15 FAIL / 0 crash).
+  Bundle PROVENANCE-BASE `795a2f84…` với index 36fb07be + content-new
+  0f0ee5c3 (cây Đợt B đã xác nhận). Canvas OK cả 8 shard.
+- Parity run5→run6: **539/600 khớp**; **47 file FAIL run5 → PASS**
+  (toàn bộ 111 FAIL run5 đã hết); **3 crash → PASS**; v113 flaky hết.
+  test_v291_wave3_quyet (1,1)→(1,1) cùng số FAIL nhưng KHÁC assert
+  (run5: B5 schedule pin — Đợt B đã sửa; run6: B6 T5_VOCAB md5 — mới).
+  **11 file PASS→FAIL mới (14 FAIL) + FAIL mới của v291 = 12 file,
+  15 FAIL, toàn bộ là MỚI trong run6.** Đợt B chạy lại local 0 FAIL trên
+  48 file không bắt được vì các FAIL này nằm ở file ngoài 48 file đó
+  (trừ v291) — bài học: chạy lại local theo file FAIL cũ không thay thế
+  được suite đầy đủ.
+- **Phân loại 15 FAIL** (chi tiết + dòng FAIL đầy đủ:
+  `run-logs/50599467984/FAIL_LIST_RUN6.md`):
+  - **A — pin theo dedup đúng (3):** v118, vocab_unified_v103,
+    vocab_v108d — bộ TC v381 12→11 thẻ (G2 dedup xóa 1 thẻ trùng
+    headword; từ riêng 6153 trước/sau bằng nhau). Cập nhật pin 12→11.
+  - **B — pin theo sửa nét ZH có chủ ý (3):** v216 ×2 (竖提 50→54,
+    bad: 长), v232 ×1 (ZH_STROKES 96 vs pin 92, thừa 长/怅/胀/账) —
+    G6 đổi 4 chữ họ 长 theo GF 0023-2020. Cập nhật pin nếu verifier
+    xác nhận đúng GF, ngược lại revert.
+  - **C — pin/snapshot lệch + 1 hồi quy thật (8):** v196 ×1 — snapshot
+    drift **16.803/76.541 dòng lệch từng dòng = 291 hunk Myers / 681
+    dòng** (`scratch-v308/actions-suite/v196_myers.diff`; 3 dòng
+    29/617/639 chỉ là 3 dòng đầu tiên — ĐÍNH CHÍNH số đếm cũ);
+    verifier kiểm 291 hunk rồi mới regen. expand18 ×2 — (4) pin key
+    Nghe 18→43 (đáp án không đổi; 43/43 do G6 L1 cắt 82 script đổi
+    key); (6) pin TC_LISTEN vỡ do G2 interleave đổi thứ tự + G6 L1/L2.
+    expand15 ×2 — 6 câu tranh dùng chung câu hỏi gốc (G6 L2) — cần
+    quyết stem-exemption hay viết lại câu hỏi. **v254_tp ×1 — HỒI QUY
+    THẬT duy nhất: G1/D1 xóa gạch nối RR của 7 thẻ TP ràng buộc,
+    chỉ còn 1/8 ngoại lệ — khôi phục gạch nối sau khi verifier đối
+    chiếu NIKL.** v290 ×1 — sym "r" cũ vs read "/ɹɪˈpɔːɹt/" đã đúng ɹ
+    (cập nhật sym "r"→"ɹ"). v291 ×1 — T5_VOCAB md5 đổi (khối có 29 ký
+    tự ɹ — khớp giả thuyết I1b; cập nhật pin sau khi verifier xác nhận
+    diff chỉ là r→ɹ).
+  - **D — cổng quy trình cũ (1):** p0_change_workflow — bảng đo
+    measured-counts cũ, chạy lại --measure.
+- **Kết luận run6:** Đợt B đã sửa hết 111 FAIL + 3 crash run5 (xác nhận
+  trên toàn bộ suite). 15 FAIL mới toàn là tác dụng phụ của chính các
+  sửa Đợt B + 1 hồi quy thật (v254_tp). Chưa đủ điều kiện đẩy — cần
+  verifier độc lập kiểm các mục trên rồi Đợt C xử lý. PR #7 vẫn chưa
+  merge, chưa đụng main/ruleset.
+
 ## 10. Tương thích với khung test JSON (Linh 06:51 20/12)
 - Shard runner chỉ chạy `node <file>` — test đọc JSON trực tiếp chạy y hệt,
   càng nhanh/càng nhẹ RAM. Không cần sửa workflow/runner khi đổi khung.

@@ -169,7 +169,7 @@ function goReview(w, tr) { w.eval("state.track='" + tr + "'; state.trackChosen=t
     const w = makeDom().w;
     const tcV = w.eval("tcFlatOrder().filter(function(id){var m=tcStepMeta(id);return m&&m.kind==='vocab';})[0]");
     w.eval("state.track='tc'; tcOpenStep('" + tcV + "', 'practice');");
-    check("D1 (v120) TC mo bai 5 buoc: co nut Nghe, tien do o thanh tren .vk-progress + bo dem 'Thẻ 1/12 · Bước 1/5' (v170 N4) (SUA 19/12 v308 Dot A: bo TC dau tien gio la v381 bo A1 moi 'Chào hỏi và giới thiệu' 12 the, thay bo cu 15 the), khong con tcmark", !!q(w, "#ttHeardNext") && txt(w, "#app").indexOf("Thẻ 1/12 · Bước 1/5") >= 0 && !!q(w, ".vk-progress") && !q(w, ".tcmark"));
+    check("D1 (v120) TC mo bai 5 buoc: co nut Nghe, tien do o thanh tren .vk-progress + bo dem 'Thẻ 1/11 · Bước 1/5' (v170 N4) (SUA 19/12 v308 Dot A: bo TC dau tien gio la v381 bo A1 moi 'Chào hỏi và giới thiệu' 11 the (SUA 20/12 v308 Dot B verifier: G2 dedup xoa welcome trung, 12->11), thay bo cu 15 the), khong con tcmark", !!q(w, "#ttHeardNext") && txt(w, "#app").indexOf("Thẻ 1/11 · Bước 1/5") >= 0 && !!q(w, ".vk-progress") && !q(w, ".tcmark"));
     check("D1b (v120) TC 5 buoc: KHONG con 'Nấc nhớ: 0/5' (chan the da bo)", txt(w, "#app").indexOf("Nấc nhớ:") < 0);
     clickEl(w, q(w, "#ttHeardNext"));
     check("D2 TC buoc 1: nghe xong sang buoc chon nghia (4 nut)", qa(w, "[data-ttchoice]").length === 4, "n=" + qa(w, "[data-ttchoice]").length);

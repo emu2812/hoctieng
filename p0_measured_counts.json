@@ -1,11 +1,11 @@
 {
  "version": 1,
- "measured_at": "2026-12-20T00:27:47.860Z",
+ "measured_at": "2026-12-20T09:15:36.513Z",
  "md5": {
   "config.js": "043c857ebfff78620ec8103239846b98",
   "content.js": "d9bfd86720dbcd645633fdb0a05fb12b",
-  "content-new.js": "66501561218f2b7ab6a2f6fede15e535",
-  "index.html": "632d843ec60489aacb2e6c05af2c5764"
+  "content-new.js": "034ccb76c14a82dc50ba94edd200c558",
+  "index.html": "d8f08c1644f57f283ffd142909a88f14"
  },
  "counts": {
   "vocab_sets.en": 574,
@@ -13,7 +13,7 @@
   "vocab_sets.tp": 428,
   "vocab_sets.zh": 441,
   "vocab_cards.en": 13783,
-  "vocab_cards.tc": 6497,
+  "vocab_cards.tc": 6154,
   "vocab_cards.tp": 8896,
   "vocab_cards.zh": 9650,
   "stages_len.tc": [

@@ -209,7 +209,7 @@ check("v284-24 dozen is headword (SUA 06/12 v285: v285-022 — dozen len headwor
   vocab.some(s => (s.cards || []).some(c => c.w === "dozen" && c.ipa && c.vi && c.col && c.ex && c.exv && c.use && c.err))
   && vocab.some(s => (s.cards || []).some(c => c.w === "a dozen")));
 const totalCards = vocab.reduce((a, s) => a + (s.cards || []).length, 0);
-check("v284-24 vocab sets=469, cards=6154 (SUA 20/12 v308 Dot B G2-TC: 6497->6154 do xoa 343 the trung; SUA 19/12 v308: 381/5473->469/6497 Dot A v308); SUA 06/12 v285: TC +2 the stack/dozen; SUA 07/12 v286: 5708->5473 theo runtime nhap", vocab.length === 469 && totalCards === 6154, { sets: vocab.length, cards: totalCards });
+check("v284-24 vocab sets=469, cards=6226 (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B G2-TC: 6497->6154 do xoa 343 the trung; SUA 19/12 v308: 381/5473->469/6497 Dot A v308); SUA 06/12 v285: TC +2 the stack/dozen; SUA 07/12 v286: 5708->5473 theo runtime nhap", vocab.length === 469 && totalCards === 6226, { sets: vocab.length, cards: totalCards });
 checkMutation("v284-24 pin is mutation-sensitive (drop 'zero')", lastW,
   (w) => w.includes("zero"),
   () => lastW.filter(x => x !== "zero"));

@@ -256,8 +256,8 @@ async function main() {
   {
     const { w } = loadWindow();
     openTc(w);
-    check("D2c (v120) TC: tien do o thanh tren .vk-progress + bo dem 'Thẻ 1/12 · Bước 1/5' (v170 N4) (SUA 19/12 v308 Dot A: bo TC dau tien gio la v381 bo A1 moi 12 the)",
-      ((txt(w, "#app") || "").includes("Thẻ 1/12 · Bước 1/5")) && !!q(w, ".vk-progress") && parseInt(((q(w, ".vk-progress") || {}).getAttribute("aria-valuenow") || "0"), 10) > 0);
+    check("D2c (v120) TC: tien do o thanh tren .vk-progress + bo dem 'Thẻ 1/11 · Bước 1/5' (v170 N4) (SUA 19/12 v308 Dot A: bo TC dau tien gio la v381 bo A1 moi 11 the; SUA 20/12 v308 Dot B verifier: G2 dedup xoa welcome trung, 12->11)",
+      ((txt(w, "#app") || "").includes("Thẻ 1/11 · Bước 1/5")) && !!q(w, ".vk-progress") && parseInt(((q(w, ".vk-progress") || {}).getAttribute("aria-valuenow") || "0"), 10) > 0);
   }
   {
     const { w } = loadWindow();
