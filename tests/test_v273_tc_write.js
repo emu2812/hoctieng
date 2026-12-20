@@ -83,7 +83,7 @@ check("W3c cặp từ Q1-5 mới không trùng cặp cũ (SUA 19/12 v308: chong 
 // ---------- 4. Lộ trình: w14-w27 vào đúng chặng ----------
 const stages = get("TC_STAGES");
 const lens = stages.map(s => (s.steps || []).length);
-check("W4 TC_STAGES [145,306,173,192,143,145] = 1104 bước (SUA 19/12 v308: [304,172,189,143]=808 -> [145,306,173,192,143,145]=1104, 6 chang; SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808; SUA 04/12 v280: buoc TC 301->304 (804->807))", JSON.stringify(lens) === "[145,306,173,192,143,145]" && lens.reduce((a, b) => a + b, 0) === 1104, lens.join("/"));
+check("W4 TC_STAGES [148,306,173,192,143,148] = 1110 bước (SUA 21/12 v310 GĐ3: 1104->1110 do F3 +6 tram TC; SUA 19/12 v308: [304,172,189,143]=808 -> [145,306,173,192,143,145]=1104, 6 chang; SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808; SUA 04/12 v280: buoc TC 301->304 (804->807))", JSON.stringify(lens) === "[148,306,173,192,143,148]" && lens.reduce((a, b) => a + b, 0) === 1110, lens.join("/"));
 const wPerStage = stages.map(s => s.steps.filter(x => x[0] === "w").length);
 check("W4b Viết mỗi chặng [7,8,8,6,6,7] (SUA 19/12 v308: [8,8,6,6]->[7,8,8,6,6,7])", JSON.stringify(wPerStage) === "[7,8,8,6,6,7]", JSON.stringify(wPerStage));
 check("W4c tcStepMeta w0..w41 đều kind write đúng ref (SUA 19/12 v308: w0..w27 -> w0..w41)",

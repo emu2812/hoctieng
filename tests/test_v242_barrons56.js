@@ -143,7 +143,7 @@ console.log("\n== D: lo trinh chang 450 + tong buoc ==");
   const S = w.__TCS;
   const lens = S.map(st => st.steps.length);
   const totSteps = lens.reduce((a, b) => a + b, 0);
-  check("D1 chang TC = 145/306/173/192/143/145 buoc (tong 1104 (SUA 19/12 v308: [304,172,189,143]=808->[145,306,173,192,143,145]=1104); SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808; SUA 02/12 v273: +14 bai Viet w14-w27, 790->804; SUA 29/11 v268 (TRIAGE w-t2-en-b): V2/V3, 766->790; SUA 29/11 v266 W6: +4 phat am p8-p11 +12 van hoa, 750->766; chang 450: 278 -> 282; SUA 29/11 v266 W4: +8 nhap vai + 4 phat am, 714->750); SUA 04/12 v280: buoc TC 301->304 (804->807)", JSON.stringify(lens) === "[145,306,173,192,143,145]" && totSteps === 1104, lens.join("/") + " tong " + totSteps);
+  check("D1 chang TC = 148/306/173/192/143/148 buoc (tong 1110 (SUA 21/12 v310 GĐ3: 1104->1110 do F3 +6 tram TC; SUA 19/12 v308: [304,172,189,143]=808->[145,306,173,192,143,145]=1104); SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808; SUA 02/12 v273: +14 bai Viet w14-w27, 790->804; SUA 29/11 v268 (TRIAGE w-t2-en-b): V2/V3, 766->790; SUA 29/11 v266 W6: +4 phat am p8-p11 +12 van hoa, 750->766; chang 450: 278 -> 282; SUA 29/11 v266 W4: +8 nhap vai + 4 phat am, 714->750); SUA 04/12 v280: buoc TC 301->304 (804->807)", JSON.stringify(lens) === "[148,306,173,192,143,148]" && totSteps === 1110, lens.join("/") + " tong " + totSteps);
   const st0 = S[1].steps; /* SUA 19/12 v308: chang 450 la S[1] (chang 200 chen dau) */
   const news = ["v374", "v375", "v376", "v377"];
   check("D2 4/4 buoc v374-v377 deu nam trong chang 450", news.every(v => st0.indexOf(v) >= 0), news.filter(v => st0.indexOf(v) < 0).join(","));

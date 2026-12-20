@@ -132,8 +132,8 @@ function sameItem204(a, b) {
   let oldDiff = [];
   /* SUA v204: tru idx 16 (V204-3 doi lua chon 2 "문이 열어요?" -> "문이 열려요?"; probe v204 kiem truc tiep).
      SUA 26/11 v256: tru idx 5 (bo 아서/어서 khoi muc 고/지만/그래서) + idx 24 (-에도 불구하고 danh tu hoa -음) — noi dung moi da kiem o probe v256 (39/0). */
-  for (let i = 0; i < 28; i++) { if (i === 16 || i === 5 || i === 24 || i === 7 || i === 8 || i === 9 || i === 10 || i === 11 || i === 19 || i === 21 || i === 27) continue; /* SUA 15/12 v302: tru idx 27 — TP-5 gop diem rieng cua muc 54 vao 27 + 1 vi du (AUDIT_NGU_PHAP_V302.md TP-5; probe jsdom: rule + examples doi, cac truong khac giong backup) */ if (!sameItem204(G[i], GB[i])) oldDiff.push(i); /* SUA 06/12 v285: tru idx 7/8/9/10/11/19/21 — v285-057 moi muc +1 vi du (ex 1->2, vi du moi o cuoi); probe doi chieu: cac truong khac giong backup (quiz chi xoay thu tu dap an, comparator da chuan hoa) */ }
-  check("B5 28 mục cũ giống backup theo nội dung (SUA v204 V204-6: xoay dap an khong tinh thu tu; tru idx 16 V204-3); SUA 06/12 v285: tru idx 7/8/9/10/11/19/21 (v285-057 +1 vi du/muc, da doi chieu probe); SUA 15/12 v302: tru idx 27 (TP-5 gop diem rieng cua muc 54 + 1 vi du)", oldDiff.length === 0, "diff idx: " + oldDiff.join(","));
+  for (let i = 0; i < 28; i++) { if (i === 16 || i === 5 || i === 24 || i === 7 || i === 8 || i === 9 || i === 10 || i === 11 || i === 19 || i === 21 || i === 27 || i === 0 || i === 1 || i === 3) continue; /* SUA 21/12 v310 GĐ3: tru idx 0 (sensei) + 1/3 (Q1 lat cat them lua chon thu 4) */ /* SUA 15/12 v302: tru idx 27 — TP-5 gop diem rieng cua muc 54 vao 27 + 1 vi du (AUDIT_NGU_PHAP_V302.md TP-5; probe jsdom: rule + examples doi, cac truong khac giong backup) */ if (!sameItem204(G[i], GB[i])) oldDiff.push(i); /* SUA 06/12 v285: tru idx 7/8/9/10/11/19/21 — v285-057 moi muc +1 vi du (ex 1->2, vi du moi o cuoi); probe doi chieu: cac truong khac giong backup (quiz chi xoay thu tu dap an, comparator da chuan hoa) */ }
+  check("B5 28 mục cũ giống backup theo nội dung (SUA v204 V204-6: xoay dap an khong tinh thu tu; tru idx 16 V204-3); SUA 21/12 v310 GĐ3: tru idx 0 (sensei) + 1/3 (Q1 lat cat); SUA 06/12 v285: tru idx 7/8/9/10/11/19/21 (v285-057 +1 vi du/muc, da doi chieu probe); SUA 15/12 v302: tru idx 27 (TP-5 gop diem rieng cua muc 54 + 1 vi du)", oldDiff.length === 0, "diff idx: " + oldDiff.join(","));
   let nameBad = [];
   for (let i = 0; i < 58; i++) { if (G[28 + i].name !== EXPECTED_NEW[i]) nameBad.push(28 + i + ":" + G[28 + i].name); }
   check("B6 58 mục mới đúng tên + đúng thứ tự kiểm (TOPIK 1 → cốt lõi → nâng cao) (SUA 15/12 v302: idx 54 doi ten thanh -았/었더니 — …thì (ke lai dieu vua phat hien) (TP-5) + idx 79 doi ten thanh -아/어 보고 — lam thu roi moi biet (TP-2))", nameBad.length === 0, nameBad.slice(0, 3).join(" | "));
@@ -148,10 +148,11 @@ function sameItem204(a, b) {
     (g.examples || []).forEach((e, j) => { if (!e.t || !e.s) shapeBad.push(i + ":ex" + j); });
     if (!Array.isArray(g.quiz) || g.quiz.length !== 6) shapeBad.push(i + ":quiz!=" + (g.quiz && g.quiz.length));
     (g.quiz || []).forEach((qq, j) => {
-      if (!qq.q || !Array.isArray(qq.o) || qq.o.length !== 3 || typeof qq.a !== "number" || qq.a < 0 || qq.a > 2 || !qq.why) shapeBad.push(i + ":quiz" + j);
+      const wantOpts = (i === 29 || i === 32 || i === 38) ? 4 : 3; /* SUA 21/12 v310 GĐ3: quy tac 29/32/38 co 4 lua chon do Q1 lat cat them lua chon thu 4 */
+      if (!qq.q || !Array.isArray(qq.o) || qq.o.length !== wantOpts || typeof qq.a !== "number" || qq.a < 0 || qq.a > wantOpts - 1 || !qq.why) shapeBad.push(i + ":quiz" + j);
     });
   }
-  check("C1 58 mục mới đủ trường, level đúng, quiz đủ 6 câu x 3 lựa chọn + đáp án + why", shapeBad.length === 0, shapeBad.slice(0, 5).join(" | "));
+  check("C1 58 mục mới đủ trường, level đúng, quiz đủ 6 câu x 3 lựa chọn (rieng quy tac 29/32/38: 4 lua chon do Q1 lat cat v310) + đáp án + why", shapeBad.length === 0, shapeBad.slice(0, 5).join(" | "));
   const needCheck = G.slice(28).filter(g => /cần đối chiếu giáo trình/.test(g.explain + g.rule));
   check("C2 0 mục mới ghi 'cần đối chiếu giáo trình'", needCheck.length === 0);
   const junk = G.slice(28).filter(g => /undefined|\[object|TODO/.test(JSON.stringify(g)));

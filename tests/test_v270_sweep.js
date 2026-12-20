@@ -48,7 +48,7 @@ check("D1 runtime RB_CH1_STEPS=7 (buoc test DA BO), GATE_NEED cu={need:6,total:7
   const gram = steps.filter(s => /^g\d+$/.test(s));
   check("V2 g0-g39 du trong TC_STAGES", Array.from({ length: 40 }, (_, i) => "g" + i).every(id => gram.includes(id)),
     "thieu: " + Array.from({ length: 40 }, (_, i) => "g" + i).filter(id => !gram.includes(id)).join(","));
-  check("V2 tong buoc TC_STAGES=1104 (SUA 19/12 v308: 808 -> 1104 do Đợt A: 4 chặng [304,172,189,143] -> 6 chặng [145,306,173,192,143,145]; SUA 02/12 v273: +14 bai Viet w14-w27); SUA 04/12 v280: buoc TC 301->304 (804->807); SUA 09/12 v287 F-D B21: +p12 topic 6 (chang 600), 807->808", steps.length === 1104, "n=" + steps.length);
+  check("V2 tong buoc TC_STAGES=1110 (SUA 21/12 v310 GĐ3: 1104->1110 do F3 +6 tram TC; SUA 19/12 v308: 808 -> 1104 do Đợt A: 4 chặng [304,172,189,143] -> 6 chặng [145,306,173,192,143,145]; SUA 02/12 v273: +14 bai Viet w14-w27); SUA 04/12 v280: buoc TC 301->304 (804->807); SUA 09/12 v287 F-D B21: +p12 topic 6 (chang 600), 807->808", steps.length === 1110, "n=" + steps.length);
   check("V3 r120-r125 trong TC_STAGES", ["r120","r121","r122","r123","r124","r125"].every(r => steps.includes(r)));
 }
 

@@ -79,8 +79,8 @@ const tcStages = get("TC_STAGES");
 check("TC_STAGES[1]: 306 buoc + co v378/v379/v380 (SUA 19/12 v308: chang 200 chen dau, bo so dem gio o chang 450 = chi so 1, 304->306 buoc)",
   tcStages[1].steps.length === 306 && ["v378", "v379", "v380"].every(v => tcStages[1].steps.includes(v)),
   "got " + tcStages[1].steps.length);
-check("TC_STAGES: tong buoc [145,306,173,192,143,145] = 1104 (SUA 19/12 v308: 6 chang, +290 buoc A4/A4-b; SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808)",
-  JSON.stringify(tcStages.map(s => s.steps.length)) === "[145,306,173,192,143,145]");
+check("TC_STAGES: tong buoc [148,306,173,192,143,148] = 1110 (SUA 21/12 v310 GĐ3: 1104->1110 do F3 +6 tram TC; SUA 19/12 v308: 6 chang, +290 buoc A4/A4-b; SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808)",
+  JSON.stringify(tcStages.map(s => s.steps.length)) === "[148,306,173,192,143,148]");
 
 // ---------- 4. EN: bo "So dem bo sung" cuoi kho ----------
 const enNew = EN.find(function (s) { return s.topic === "Số đếm bổ sung"; }); /* SUA 15/12 v303 L-08: bo cuoi kho gio la bo phu 422 ("Từ vựng lớp học đầu tiên (bổ trợ)"), bo so dem o idx 421 — tim theo topic thay vi lay bo cuoi */
