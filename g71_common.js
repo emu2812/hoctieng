@@ -516,7 +516,22 @@
           } catch (e) { snap = null; }
           cv.width = w; cv.height = h;
           if (snap && ctx) {
-            try { ctx.drawImage(snap, 0, 0, sw, sh, 0, 0, w, h); } catch (e) {}
+            try {
+              /* v311 GĐ3 vòng 3 (21/12): vẽ lại khung đông bằng lấy mẫu
+                 điểm gần nhất thay vì nội suy song tuyến — điểm trên mép
+                 sắc động (rồng/thẻ từ) bị nội suy lệch 248–255, vừa quá
+                 ngưỡng kiểm B2 (200) theo phase animation lúc thua
+                 (run14/run15 FAIL, run13 PASS cùng code). Tắt smoothing
+                 chỉ lúc vẽ lại snapshot rồi khôi phục. Tác dụng phụ: khung
+                 đông sau resize hơi răng cưa thay vì mượt — chỉ hiện khi
+                 vòng frame đã dừng (màn thua/thắng), nằm sau hộp thoại mờ;
+                 trong trận vòng frame vẽ lại ngay nên không ảnh hưởng. */
+              var sm = true;
+              try { sm = ctx.imageSmoothingEnabled; } catch (e2) {}
+              try { ctx.imageSmoothingEnabled = false; } catch (e2) {}
+              ctx.drawImage(snap, 0, 0, sw, sh, 0, 0, w, h);
+              try { ctx.imageSmoothingEnabled = sm; } catch (e2) {}
+            } catch (e) {}
           }
         }
       } catch (e) {}
