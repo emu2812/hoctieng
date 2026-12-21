@@ -66,8 +66,9 @@ ev(w, "go('home')");
 /* 2. Tìm kiếm lọc dữ liệu thật */
 {
   const inp = q(w, "#tbSearchInp");
-  check("có thanh tìm kiếm ở thanh trên (V75: một ô duy nhất)", !!inp);
+  check("có thanh tìm kiếm ở thanh trên (V75: một ô duy nhất trong DOM; v312: + nút Ôn từ #tbFlashBtn + icon 🔍 #tbSearchBtn)", !!inp && qa(w, "#tbSearchInp").length === 1 && !!q(w, "#tbFlashBtn") && !!q(w, "#tbSearchBtn"));
   if (inp) {
+    if (ev(w, "topbarMode()") === "phone" && !ev(w, "topbarSearchOpen()")) { const _sb = q(w, "#tbSearchBtn"); if (_sb) _sb.click(); } /* v312 GĐ2-1: điện thoại mở ô bằng 🔍 trước khi gõ */
     inp.value = "nghe";
     inp.dispatchEvent(new w.Event("input", { bubbles: true }));
     const res = qa(w, "#homeSearchResults [data-searchres]");

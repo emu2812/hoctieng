@@ -193,7 +193,7 @@ function cntSrc(s) { return (htmlSrc.match(new RegExp(s.replace(/[.*+?^${}()|[\]
     const primBtns = qa("#app .btn-primary").length;
     const todayCard = q("#homeTodayMore");
     info("I-home-" + t, "search=" + !!searchInp + " details=" + details.length + " open=" + openDetails + " primaryBtns=" + primBtns + " viecHomNay=" + !!todayCard + " len=" + ht.length);
-    check("I-home-" + t + "-search", !!searchInp, "co o tim kiem");
+    check("I-home-" + t + "-search", !!searchInp && !!q("#tbSearchBtn") && !!q("#tbFlashBtn"), "co o tim kiem trong DOM (v312: + icon 🔍 + nut On tu; selector placeholder 'Tìm' giữ nguyên vì placeholder không đổi)");
     check("I-home-" + t + "-collapsed", openDetails === 0, "0 details mo san (mo=" + openDetails + "/" + details.length + ")");
     check("I-home-" + t + "-one-primary", primBtns <= 2, "nut chinh tren trang chu=" + primBtns + " (ky vong <=2)");
     // Viec hom nay: mo details roi doc

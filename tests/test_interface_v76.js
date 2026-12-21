@@ -44,7 +44,7 @@ if (!evalOk) { console.log("TONG V76: " + pass + " PASS, " + fail + " FAIL"); pr
 
 try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const e2 = w.document.querySelector("#landEn"); if (e2) e2.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = true; saveState();"); /* SUA v304 S1: bo qua onboarding bang state */
-check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v315") >= 0);
+check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v316") >= 0);
 
 /* ---- A. Điều hướng mobile: MỘT điều hướng, nhãn nhất quán ---- */
 {
@@ -181,6 +181,11 @@ check("D2 nút Gia sư AI còn đủ: icon 🤖 + chữ trong span + aria-label 
   && (q(w, "#tutorFloatBtn").textContent || "").indexOf("🤖") >= 0);
 check("D3 ô tìm kiếm thanh trên vẫn flex:1 (tự giãn khi spacer ẩn)",
   htmlSrc.indexOf(".app-topbar input{flex:1;min-width:0;max-width:420px}") >= 0 && !!q(w, "#tbSearchInp"));
+check("D3b v312 ô tìm kiếm khi mở vẫn giãn đủ rộng + thu gọn đúng luật (literal CSS mới đo thật sau sửa)",
+  htmlSrc.indexOf("body.tb-phone #tbSearchInp.tb-search-open{display:block;position:absolute;top:calc(100% + 8px);left:14px;right:14px;width:auto;max-width:none;min-height:44px") >= 0
+  && htmlSrc.indexOf("body.tb-phone #tbSearchInp.tb-search-collapsed{display:none}") >= 0
+  && htmlSrc.indexOf("body.tb-desktop #tbSearchInp{display:block}") >= 0
+  && !!q(w, "#tbFlashBtn") && !!q(w, "#tbSearchBtn") && !!q(w, "#tbSearchInp"));
 
 /* ---- E. Các track khác không bị vạ lây (gộp chỉ ở trang Luyện tập EN) ---- */
 w.eval("state.track='zh'; curTab='practice'; render();");

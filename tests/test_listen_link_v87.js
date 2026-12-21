@@ -51,7 +51,7 @@ const PEPPA_URL = "https://youtu.be/OAyact0jkUU";
 const WEB_URL = "https://example.com/bai-hoc-nghe";
 
 // ---------- 0. Cache + state mặc định ----------
-check("sw.js cache v88 (SUA 06/11 v88: bump cache v87 -> v88); SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v315"));
+check("sw.js cache v88 (SUA 06/11 v88: bump cache v87 -> v88); SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v316"));
 check("index.html không còn cache v86", !fs.readFileSync(path.join(DIR, "index.html"), "utf8").includes("ielts-cache-v86"));
 
 // ---------- 1. Ô gắn link trong khu Luyện nghe chung (EN, khách) ----------

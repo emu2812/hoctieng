@@ -11,7 +11,7 @@
 // zh-mock-w6-01: SUA 06/12 v285 ZH-NEW-07 — dung lai thanh 缩写 (tom tat): doan van
 // truyen ke tu soan ~957 chu Han (~1.000 chu), bai mau tom tat ~404 chu Han (400字左右,
 // chi thuat lai, khong quan diem); minChars 400 giu nguyen (quy uoc noi bo).
-// cache sw.js = ielts-cache-v315 (v280 con 0 lan). SUA 04/12 v281: cache v280->v281.
+// cache sw.js = ielts-cache-v316 (v280 con 0 lan). SUA 04/12 v281: cache v280->v281.
 // Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v280_numbers_zh.js
 // tai ~/workspace/ielts-rebuild/
 const fs = require("fs");
@@ -143,7 +143,7 @@ check("zh-mock-w6-01: passage truyen ke ~1.000 chu Han (900-1050)", w6 && hanCou
 check("zh-mock-w6-01: model chi thuat lai (khong 我认为/首先/总之)", w6 && !/我认为|首先|总之/.test(w6.model));
 
 // ---------- 8. sw.js ----------
-check("sw.js: ielts-cache-v315 dung 1 lan (SUA 04/12 v281: cache v280->v281)", (swSrc.match(/ielts-cache-v315/g) || []).length === 1);
+check("sw.js: ielts-cache-v316 dung 1 lan (SUA 04/12 v281: cache v280->v281)", (swSrc.match(/ielts-cache-v316/g) || []).length === 1);
 check("sw.js: khong con ielts-cache-v304 (SUA 04/12 v281: cache v280->v281)", (swSrc.match(/ielts-cache-v304/g) || []).length === 0);
 
 console.log("TOTAL:", total, "FAIL:", fails);
