@@ -2,7 +2,7 @@
 // 4 bo Doc GT 40 cau/bo, tong tu 2150-2375/bo; readingGT dung cac moc;
 // buildMockRun("GT-5.5") tra gt + Doc GT_60 + T1 thu GT mau >=150 tu + Nghe/Noi/T2 nhu Academic;
 // mock Academic khong doi; hub co 8 nut data-mocktest (4 Academic + 4 GT);
-// cache sw.js = ielts-cache-v314.
+// cache sw.js = ielts-cache-v315.
 // Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v279_gt.js
 // tai ~/workspace/ielts-rebuild/
 const fs = require("fs");
@@ -129,8 +129,8 @@ check("Man hub 5.5 Academic: khong co dong ghi chu GT",
   !/Nghe\/Nói giống Academic; Đọc\/Viết Task 1 theo format General Training/.test(doc.getElementById("app").innerHTML));
 
 // ---------- 9. Cache v279 ----------
-check("sw.js CACHE_VERSION = ielts-cache-v314; SUA 11/12 v294: cache v293->v294", (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0] === 'var CACHE_VERSION = "ielts-cache-v314"', "got: " + (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0]);
-check("sw.js khong con chuoi ielts-cache-v304; SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0, "con " + (swSrc.match(/ielts-cache-v314/g) || []).length + " lan");
+check("sw.js CACHE_VERSION = ielts-cache-v315; SUA 11/12 v294: cache v293->v294", (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0] === 'var CACHE_VERSION = "ielts-cache-v315"', "got: " + (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0]);
+check("sw.js khong con chuoi ielts-cache-v304; SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0, "con " + (swSrc.match(/ielts-cache-v315/g) || []).length + " lan");
 
 console.log("TOTAL " + total + " FAIL " + fails);
 process.exit(fails ? 1 : 0);

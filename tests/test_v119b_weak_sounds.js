@@ -259,7 +259,7 @@ async function retryGrade90(t, w0) {
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
   await sleep(50);
 
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v314; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v314"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v315; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v315"') >= 0);
   check("C1 ham v119b co mat (pronWeakData/pronWeakHTML/pronWeakWire/pronWeakGo/pronWeakStripHTML; v182: dong tom tat tren trang chu gop vao strip)", ev("typeof pronWeakData") === "function" && ev("typeof pronWeakHTML") === "function" && ev("typeof pronWeakWire") === "function" && ev("typeof pronWeakGo") === "function" && ev("typeof pronWeakStripHTML") === "function");
   check("C2 state.wordPron co san trong freshState (khong crash khi doc)", ev("!!(state.wordPron && typeof state.wordPron === 'object')"));
 

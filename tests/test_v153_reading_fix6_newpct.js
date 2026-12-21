@@ -71,7 +71,7 @@ function clickNext() { const n = q("#quizNext"); if (!n) return false; n.click()
 (async function () {
   check("app + 4 file g71 nap duoc (eval sach)", evalOk, evalErr);
   if (!evalOk) { console.log("TONG V153 READING FIX6 NEWPCT: " + pass + " PASS, " + fail + " FAIL / " + (pass + fail)); process.exit(1); }
-  check("cache v155 trong sw.js, het v154 (SUA v155 S18); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v314"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+  check("cache v155 trong sw.js, het v154 (SUA v155 S18); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v315"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
   check("code co dinh danh fixStep (S16 goc: fixSteps/fixStep = 0)", htmlSrc.indexOf("fixStep") >= 0 && htmlSrc.indexOf("fixSteps") >= 0);
   check("code co chuoi '% từ mới' (S16 goc: % tu moi = 0)", htmlSrc.indexOf("% từ mới") >= 0);
 

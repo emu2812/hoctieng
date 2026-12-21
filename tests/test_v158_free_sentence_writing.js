@@ -62,7 +62,7 @@ function switchTrack(w, t) { const b = w.document.querySelector('[data-track-swi
 
 (async function () {
   const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("cache v158 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v314"') >= 0);
+  check("cache v158 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v315"') >= 0);
 
   const w = loadWindow(); await land(w);
 

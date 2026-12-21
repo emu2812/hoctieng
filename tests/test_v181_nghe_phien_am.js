@@ -103,7 +103,7 @@ async function clickNext(w) {
 
 (async function () {
   /* ---------- C0. Cache + chuỗi cấm ---------- */
-  check("C0-cache-v181; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v314"') >= 0, "sw.js phải bump ielts-cache-v201");
+  check("C0-cache-v181; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v315"') >= 0, "sw.js phải bump ielts-cache-v201");
   check("C0-no-wav2vec2", htmlSrc.indexOf("Wav2Vec2") < 0 && cnSrc.indexOf("Wav2Vec2") < 0, "không có chuỗi cấm trong index/content-new");
 
   /* ---------- A. Cấu trúc dữ liệu ---------- */
