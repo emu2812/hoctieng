@@ -38,9 +38,9 @@ let fails = 0, total = 0;
 function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra || ""); } else { console.log("PASS:", name); } }
 
 /* (A) Cache + chuoi cam. */
-check("A1 sw.js CACHE_VERSION = ielts-cache-v314 (SUA 28/11 v266: v265->v266; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v314"/.test(swSrc));
-check("A2 sw.js v268===0 && v269===1 (am phu dinh dang an toan; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v314/g) || []).length === 1,
-  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v314/g) || []).length);
+check("A1 sw.js CACHE_VERSION = ielts-cache-v315 (SUA 28/11 v266: v265->v266; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v315"/.test(swSrc));
+check("A2 sw.js v268===0 && v269===1 (am phu dinh dang an toan; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v315/g) || []).length === 1,
+  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v315/g) || []).length);
 check("A3 khong co chuoi cam Wav2Vec2", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0 && (contentNewSrc.match(/Wav2Vec2/g) || []).length === 0);
 
 const dom = new JSDOM(htmlSrc, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
@@ -168,7 +168,7 @@ w.eval('listenHubGo("zh","passive")');
 })();
 
 /* (F) Tong so khong doi. */
-check("F1 ZH_LISTENING 127 / TC_LISTEN 240 / listeningPlus 174 (SUA 19/12 v308 Dot A: TC_LISTEN 160->240 do +80 muc 4 mang ADD, LP 164->174 do +10 muc Nghe dai; SUA 05/12 v284: ZH_LISTENING 125->127 do +2 doan Nghe moi v284-hsk3-l-p3-01 + v284-hsk4-l-p1-03, LP 156->164 do +8 bo Nghe EN S4; SUA 05/12 v283: ZH_LISTENING 69->125 do +56 doan Nghe V13; SUA 29/11 v268 (TRIAGE w-t2-en-b): V5 +2 bo Nghe EN, 144->146; SUA 28/11 v266: listeningPlus 136->144 do that tu runtime; SUA 28/11 v266 Z3: +2 doc thoai chang 4; SUA 28/11 v265: +6 bo labelling; do truoc videoLinesEnsure; SUA 05/12 v282: LP 146->156 do V5+L4 +2 bo diagram + L1 +8 bo S1)", w.eval("ZH_LISTENING.length") === 127 && w.eval("TC_LISTEN.length") === 240 && lpLen0 === 174,
+check("F1 ZH_LISTENING 131 / TC_LISTEN 240 / listeningPlus 174 (SUA 21/12 v311 run13-fix: ZH 127->131 do +4 doan Nghe L-08 chang 1, GĐ2) (SUA 19/12 v308 Dot A: TC_LISTEN 160->240 do +80 muc 4 mang ADD, LP 164->174 do +10 muc Nghe dai; SUA 05/12 v284: ZH_LISTENING 125->127 do +2 doan Nghe moi v284-hsk3-l-p3-01 + v284-hsk4-l-p1-03, LP 156->164 do +8 bo Nghe EN S4; SUA 05/12 v283: ZH_LISTENING 69->125 do +56 doan Nghe V13; SUA 29/11 v268 (TRIAGE w-t2-en-b): V5 +2 bo Nghe EN, 144->146; SUA 28/11 v266: listeningPlus 136->144 do that tu runtime; SUA 28/11 v266 Z3: +2 doc thoai chang 4; SUA 28/11 v265: +6 bo labelling; do truoc videoLinesEnsure; SUA 05/12 v282: LP 146->156 do V5+L4 +2 bo diagram + L1 +8 bo S1)", w.eval("ZH_LISTENING.length") === 131 && w.eval("TC_LISTEN.length") === 240 && lpLen0 === 174,
   "zh=" + w.eval("ZH_LISTENING.length") + " tc=" + w.eval("TC_LISTEN.length") + " lp0=" + lpLen0);
 check("F2 VIDEO_NEW en 19 / zh 23 / tc 21 / tp 31 (SUA 19/12 v308 Dot A: tp 29->31 do khoi phuc tp-w12/tp-w18; SUA 28/11 v266: zh 24->23 do song 2 go zh-e7 private, VIDEO_NEW 93->92; SUA 01/12 v271: tp 28->29, tp-w10/tp-w12/tp-w17/tp-w18 thay bang tp-w10a/b/c + tp-w17a/b; SUA 07/12 v286: en 20->19 do en-e1 dead, T2 P7)", w.eval('videoNewList("en").length') === 19 && w.eval('videoNewList("zh").length') === 23 && w.eval('videoNewList("tc").length') === 21 && w.eval('videoNewList("tp").length') === 31,
   "en=" + w.eval('videoNewList("en").length') + " zh=" + w.eval('videoNewList("zh").length') + " tc=" + w.eval('videoNewList("tc").length') + " tp=" + w.eval('videoNewList("tp").length'));

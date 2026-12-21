@@ -91,25 +91,25 @@ const chips = JSON.parse(ev(`(function(){
 check("A chips AI: khong (ɹ), dong sua co /t/ + meo", !/ɹ/.test(chips.text) && /\/t\/:/.test(chips.text), chips.text);
 
 /* ============ B. Ghi chú rút gọn — ca right/test ============ */
-check("B right: dung 3 dong (2 tong ket + 1 sua)", right.notes.length === 3, right.notes.join(" || "));
-check("B right y1: ✗ chi /t/ cuoi (co vi tri)", right.notes[0] === "✗ Chưa đạt: /t/ cuối.", right.notes[0]);
-check("B right y2: ✓ liet ke du am xanh bang chu + vi tri (v298: /ɹ/ thay /r/)", /\/ɹ\/ đầu/.test(right.notes[1]) && /\/aɪ\/ giữa/.test(right.notes[1]), right.notes[1]);
+check("B right: dung 1 dong sua (V311-SCORE-1: bo 2 dong tong ket)", right.notes.length === 1, right.notes.join(" || "));
+check("B right y1: dong sua chi /t/ cuoi (co vi tri), khong dong liet ke", right.notes[0].startsWith("/t/ cuối trong “right”:") && !/Đã đạt:|Chưa đạt:/.test(right.notes[0]), right.notes[0]);
+check("B right y2: am xanh /ɹ/ /aɪ/ khong bi liet ke trong ghi chu (V311-SCORE-1)", !/\/ɹ\/|\/aɪ\//.test(right.notes.join(" ")), right.notes.join(" || "));
 check("B right y3: 1 dong sua /t/ — do dau (may nghe thanh righ) + sua the nao (meo luoi/hoi)",
-  /máy nghe thành “righ”/.test(right.notes[2]) && /Đầu lưỡi/.test(right.notes[2]) && /đừng nuốt/.test(right.notes[2]), right.notes[2]);
-check("B right: moi am do toi da 2 dong sua (thuc te 1)", right.notes.slice(2).length <= 2, right.notes.slice(2).join(" | "));
+  /máy nghe thành “righ”/.test(right.notes[0]) && /Đầu lưỡi/.test(right.notes[0]) && /đừng nuốt/.test(right.notes[0]), right.notes[0]);
+check("B right: moi am do toi da 2 dong sua (thuc te 1)", right.notes.length === 1, right.notes.join(" | "));
 check("B right: khong dong lap/đệm", !right.notes.some(n => /cách sửa ở|Nghe gần giống|chú ý âm/.test(n)), right.notes.join(" || "));
 bannedIn(right.notes, "right");
 
 const testA = render("en", R(.7, [W("test", .5, [P("t", .3, .9), P("ɛ", .9, 1.8), P("s", .9, 1.8), P("t", .95, 1.8)])]), TGT("test", ["t", "ɛ", "s", "t"]));
 const testB = render("en", R(.7, [W("test", .5, [P("t", .95, 1.8), P("ɛ", .9, 1.8), P("s", .9, 1.8), P("t", .3, .9)])]), TGT("test", ["t", "ɛ", "s", "t"]));
-check("B test dau-do: ✗ chi /t/ dau, ✓ chi /t/ cuoi (phan biet 2 chieu)", testA.notes[0] === "✗ Chưa đạt: /t/ đầu." && /\/t\/ cuối/.test(testA.notes[1]), testA.notes.join(" || "));
-check("B test cuoi-do: ✗ chi /t/ cuoi, ✓ chi /t/ dau", testB.notes[0] === "✗ Chưa đạt: /t/ cuối." && /\/t\/ đầu/.test(testB.notes[1]), testB.notes.join(" || "));
+check("B test dau-do: chi 1 dong sua /t/ dau, khong liet ke /t/ cuoi da dat (V311-SCORE-1)", testA.notes.length === 1 && testA.notes[0].startsWith("/t/ đầu trong “test”:") && !/\/t\/ cuối/.test(testA.notes[0]) && !/Đã đạt:|Chưa đạt:/.test(testA.notes[0]), testA.notes.join(" || "));
+check("B test cuoi-do: chi 1 dong sua /t/ cuoi, khong liet ke /t/ dau da dat (V311-SCORE-1)", testB.notes.length === 1 && testB.notes[0].startsWith("/t/ cuối trong “test”:") && !/\/t\/ đầu/.test(testB.notes[0]) && !/Đã đạt:|Chưa đạt:/.test(testB.notes[0]), testB.notes.join(" || "));
 check("B test: dong sua ghi ro vi tri am trong tu", testA.notes.some(n => n.startsWith("/t/ đầu trong “test”")) && testB.notes.some(n => n.startsWith("/t/ cuối trong “test”")), testA.notes.join(" || ") + " // " + testB.notes.join(" || "));
 bannedIn(testA.notes.concat(testB.notes), "test 2 chieu");
 
 const writeNotes = render("en", R(.63, [W("write", .26, [P("ɹ", .95, 1.8), P("aɪ", .30, 1.8), P("t", .45, .9)])]),
   { words: [{ text: "write", syllables: [{ phones: [{ ipa: "ɹ" }, { ipa: "aɪ" }, { ipa: "t" }], stress: 1 }] }] });
-check("B write: 2 am do → 2 dong sua (moi am 1 dong), dung 4 dong", writeNotes.notes.length === 4 && writeNotes.notes.slice(2).some(n => n.includes("/aɪ/")) && writeNotes.notes.slice(2).some(n => n.includes("/t/")), writeNotes.notes.join(" || "));
+check("B write: 2 am do → 2 dong sua (moi am 1 dong) (V311-SCORE-1: bo 2 dong tong ket)", writeNotes.notes.length === 2 && writeNotes.notes.some(n => n.includes("/aɪ/")) && writeNotes.notes.some(n => n.includes("/t/")), writeNotes.notes.join(" || "));
 
 /* kho tip: 194 muc, moi muc ≤30 tu, 0 thuat ngu kho */
 const tips = JSON.parse(ev(`(function(){

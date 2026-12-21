@@ -124,7 +124,7 @@ function toStep4Tc(w) {
   click(w, "#ttChoiceNext");
   return tcV;
 }
-function openTp(w) { const id = w.eval("tpFlatOrder().filter(function(id){var m=tpStepMeta(id);return m&&m.kind==='vocab';})[0]"); w.eval("state.track='tp'; tpOpenStep('" + id + "', 'practice');"); return id; }
+function openTp(w) { const id = w.eval("tpFlatOrder().indexOf('v0') >= 0 ? 'v0' : tpFlatOrder().filter(function(id){var m=tpStepMeta(id);return m&&m.kind==='vocab';})[0]"); w.eval("state.track='tp'; tpOpenStep('" + id + "', 'practice');"); return id; } /* SUA 21/12 v311 run13-fix: pin ve bo v0 (the '가족') — bo tu vung dau tien gio la v428 bo "Chao hoi va gioi thieu" (L-08) nen mo mac dinh se doi the kiem; giu nguyen the kiem cu de kiem dung luong buoc 1-5 (theo mau openTc pin v0 tu v235) */
 function toStep4Tp(w) {
   const tpV = openTp(w);
   click(w, "#ttHeardNext");

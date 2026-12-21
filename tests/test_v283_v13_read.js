@@ -35,11 +35,11 @@ const ZR = get("ZH_READING");
 const PARTS = get("ZH_HSK_PARTS");
 
 // ---------- 1. Số mục + id duy nhất ----------
-check("ZH_READING 89 -> 97 muc (SUA 05/12 v283-tich-hop: 89+7 V13 +1 van hoa S4 s4-duanwujie)", ZR.length === 97, "got " + ZR.length);
+check("ZH_READING 89 -> 103 muc (SUA 21/12 v311: 97->103 do +6 bai Doc L-08; SUA 05/12 v283-tich-hop: 89+7 V13 +1 van hoa S4 s4-duanwujie)", ZR.length === 103, "got " + ZR.length);
 const ids = ZR.map(x => x.id);
 check("id khong trung", new Set(ids).size === ids.length);
 const NEW = [
-  { id: "v283-hsk1-r-p3-01", stage: 1, part: 3, nq: 5, ans: ["好的，你要什么样的笔？", "我要一支红笔。", "红笔三块钱，黑笔两块钱。", "给你。谢谢！", "再见！"] },
+  { id: "v283-hsk1-r-p3-01", stage: 1, part: 3, nq: 5, ans: ["好的，你要什么样的笔？", "我要红笔。", "红笔三块钱，黑笔两块钱。", "给你。谢谢！", "再见！"] }, /* SUA 21/12 v311: Q2 ans bo 一支 theo quyet parent 06:47 21/12 (g2_zh_report.md §2.3: 支 THAY -> bo 一支; why moi khop dap an moi) */
   { id: "v283-hsk2-r-p3-01", stage: 2, part: 3, nq: 5, ans: ["去，我明天七点去学校。", "我坐公共汽车去。", "七点十分来。", "我六点半起床。", "好啊！明天早上七点，我们在学校门口见。"] },
   { id: "v283-hsk3-r-p2-01", stage: 3, part: 2, nq: 5, ans: ["做", "惊喜", "鸡蛋", "碗", "好吃"] },
   { id: "v283-hsk4-r-p1-01", stage: 4, part: 1, nq: 5, ans: ["跑步", "累", "终点", "全程", "坚持"] },

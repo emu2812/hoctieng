@@ -227,7 +227,7 @@ console.log("\n== P6: HSK chang 2-3 ==");
   // trạng là chặng 2–3 đã có bộ từ riêng (phần còn chờ chỉ là mở rộng sau).
   const { w } = loadWindow();
   w.eval("state.track = 'zh'; go('roadmap');");
-  check("P6e ban do khong con khoi cau noi cu cho chang 2-3", !(txt(w, "#app") || "").includes("chưa có bộ từ riêng") && (txt(w, "#app") || "").includes("Gia đình"));
+  check("P6e ban do khong con khoi cau noi cu cho chang 2-3 (SUA 21/12 v311 run14-fix huong (b) — parent quyet 12:56 21/12: cua so ban do luc mo chi con 1 nut bo tu (starter 'Chào hỏi và làm quen') vi cac bo tu vung nay trai deu — zhvocab:18 'Gia đình' o vi tri 7 trong seq chang 1, ngoai cua so render luc mo (truoc day HeadVocab don 3 bo ve vi tri 3-5 nen thay 3 nut); 'Gia đình' van duoc kiem o P6c/P6d (mo het lazy); do that probe probe-p6e-shift2.log vs probe-p6e-real.log)", !(txt(w, "#app") || "").includes("chưa có bộ từ riêng") && (txt(w, "#app") || "").includes("Chào hỏi và làm quen"));
 }
 
 /* ============ P7: Lộ trình + màn chính ============ */

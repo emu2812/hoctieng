@@ -1058,7 +1058,22 @@ function rbBuildChSteps() {
 var RB_CH_CLUSTERS = {};
 var RB_CH_MID_INDEX = {};
 var RB_CH_CLUSTER_RANGES = {};
+// v311 L-09/L-10 TC — gom chùm chủ đề + xen kỹ năng (TC-native).
+// Theo đúng 5 pass của rbClusterHalf0910 EN (content-new.js:1114-1258): SAO CHÉP
+// cấu trúc, KHÔNG gọi hàm EN vì bước TC là id chuỗi phẳng ("v319", "l50"...).
+// Không dùng tcStepMeta (nằm ở index.html, chưa chắc có lúc content-new.js chạy);
+// suy kind từ ký tự đầu id và đọc thẳng các mảng TC_* (định nghĩa trong file này).
+// QT-05 ngoại lệ: hạng trong chùm TC — Nhập vai đi ngay sau Nói (vì Nhập vai TC
+// là kỹ năng nói), khác EN (Nhập vai sau Đọc).
+var TC_CH_CLUSTERS = {};
+var TC_CH_CLUSTER_RANGES = {};
+var TC_SKILL_RANK_0910 = { gram: 0, listen: 1, speak: 2, role: 3, read: 4, write: 5, strategy: 6, strat: 6 };
+var TP_CH_CLUSTERS = {};
+var TP_CH_CLUSTER_RANGES = {};
 var RB_SKILL_RANK_L0910 = { "Ngữ pháp": 0, "Nghe ngắn": 1, "Nghe dài": 2, "Nghe giọng thật": 3, "Nói": 4, "Nhập vai": 5, "Đọc": 6, "Viết": 7, "Luyện viết": 8, "Gõ câu": 9, "Phát âm": 10 };
+// v311 L-09 (ZH): hang seed trong chum theo thu tu pha cua ZH (ngu phap -> nghe -> doc -> noi -> nhap vai -> viet),
+// KHAC bang EN (EN dat Noi truoc Doc). Key theo nhan tieng Viet cua adapter zhClusterStageSeq.
+var RB_SKILL_RANK_ZH0910 = { "Ngữ pháp": 0, "Nghe": 1, "Đọc": 2, "Nói": 3, "Nhập vai": 4, "Viết": 5 };
 var RB_STEP_KEY_STOP = { "the": 1, "and": 1, "for": 1, "with": 1, "that": 1, "this": 1, "from": 1, "about": 1, "your": 1, "you": 1, "are": 1, "was": 1, "were": 1, "have": 1, "has": 1, "will": 1, "can": 1, "cua": 1, "va": 1, "cac": 1, "mot": 1, "nhung": 1, "trong": 1, "bai": 1, "chuong": 1, "hoc": 1, "tieng": 1, "anh": 1, "band": 1 };
 function rbStepKeys0910(st) {
   var txt = (st.title || "") + " ";
@@ -1074,13 +1089,49 @@ function rbStepKeys0910(st) {
     else if (L.type === "skillRoleplay") { var rp = CONTENT.roleplay[L.idx]; if (rp) txt += (rp.title || "") + " " + (rp.setting || ""); }
     else if (L.type === "skillWrite") { var w = CONTENT.writing[L.idx]; if (w) txt += (w.title || ""); }
     else if (L.type === "skillDrill") { var d = CONTENT.writingDrills[L.idx]; if (d) txt += (d.title || ""); }
+    else if (L.type === "zhVocab") { var zs = (typeof zhSetByKey === "function" ? zhSetByKey(L.setKey) : null); var zset = zs ? zs.set : null; if (zset) { txt += (zset.topic || "") + " "; (zset.cards || []).forEach(function (c) { txt += (c.han || c.w || "") + " "; }); } }
+    else if (L.type === "zhGram") { var zg = (ZH_GRAMMAR || [])[L.idx]; if (zg) txt += (zg.title || "") + " " + ((zg.examples || []).join(" ")); }
+    else if (L.type === "zhListen") { var zl = (ZH_LISTENING || [])[L.idx]; if (zl) txt += (zl.topic || "") + " " + (zl.title || "") + " " + ((zl.lines || []).map(function (x) { return x.han || ""; }).join(" ")); }
+    else if (L.type === "zhRead") { var zr = (ZH_READING || [])[L.idx]; if (zr) txt += (zr.topic || "") + " " + (zr.title || "") + " " + (zr.text || zr.passage || ""); }
+    else if (L.type === "zhSpeak") { var zsp = (ZH_SPEAK || [])[L.idx]; if (zsp) txt += (zsp.topic || "") + " " + (zsp.title || "") + " " + ((zsp.lines || []).map(function (x) { return x.han || ""; }).join(" ")); }
+    else if (L.type === "zhRole") { var zro = (ZH_ROLE || [])[L.idx]; if (zro) txt += (zro.topic || "") + " " + (zro.title || "") + " " + (zro.setting || ""); }
+    else if (L.type === "zhWrite") { var zw = (ZH_WRITE || [])[L.idx]; if (zw) txt += (zw.title || ""); }
   } catch (e) {}
   var out = {};
   var m = String(txt).toLowerCase().match(/[a-zà-ỹ]+/g) || [];
   m.forEach(function (wd) { if (wd.length >= 3 && !RB_STEP_KEY_STOP[wd]) out[wd] = 1; });
+  // ZH: them key theo TU Han (2+ chu) — tach tham lam theo danh sach tu cua ca 4 track
+  // (tu 1 chu nhu 的/是/我 qua nhieu, khong phan biet chu de). Chi ap khi txt co chu Han.
+  if (/[\u4e00-\u9fff]/.test(txt) && typeof zhStepHanKeys === "function") {
+    Object.keys(zhStepHanKeys(txt)).forEach(function (k) { out[k] = 1; });
+  }
   return out;
 }
-function rbClusterHalf0910(list, K) {
+// v311 L-09 (ZH): tach tu Han trong txt thanh key gom chum — greedy theo tu dai nhat
+// trong danh sach tu cua kho ZH (CONTENT.vocab + ZH_STARTER). Tu 1 chu khong lay.
+var ZH_STEP_HAN_WORDS = null;
+function zhStepHanKeys(txt) {
+  if (!ZH_STEP_HAN_WORDS) {
+    ZH_STEP_HAN_WORDS = {};
+    (typeof CONTENT !== "undefined" && CONTENT.vocab || []).forEach(function (s) {
+      (s.cards || []).forEach(function (c) { var h = String(c.han || c.w || ""); if (h.length >= 2) ZH_STEP_HAN_WORDS[h] = 1; });
+    });
+    if (typeof ZH_STARTER !== "undefined") (ZH_STARTER.cards || []).forEach(function (c) { var h = String(c.han || c.w || ""); if (h.length >= 2) ZH_STEP_HAN_WORDS[h] = 1; });
+  }
+  var out = {};
+  var segs = String(txt || "").split(/[^\u4e00-\u9fff]+/).filter(Boolean);
+  segs.forEach(function (seg) {
+    var i = 0;
+    while (i < seg.length) {
+      var m = null;
+      for (var L = 4; L >= 2; L--) { var cand = seg.slice(i, i + L); if (cand.length === L && ZH_STEP_HAN_WORDS[cand]) { m = cand; break; } }
+      if (!m) i++;
+      else { out[m] = 1; i += m.length; }
+    }
+  });
+  return out;
+}
+function rbClusterHalf0910(list, K, rankMap) {
   var vocab = [], skills = [];
   list.forEach(function (s, i) { s.__oi0910 = i; if (s.type === "Từ vựng") vocab.push(s); else skills.push(s); });
   if (!vocab.length || !skills.length) return { ordered: list.slice(), clusters: [] };
@@ -1175,9 +1226,10 @@ function rbClusterHalf0910(list, K) {
   groups.forEach(function (g, k) {
     var byType = {};
     assigned[k].forEach(function (s) { (byType[s.type] = byType[s.type] || []).push(s); });
+    var rankOf = rankMap || RB_SKILL_RANK_L0910;
     var skillKinds = Object.keys(byType).sort(function (a, b) {
-      var ra = (RB_SKILL_RANK_L0910[a] == null ? 99 : RB_SKILL_RANK_L0910[a]);
-      var rb = (RB_SKILL_RANK_L0910[b] == null ? 99 : RB_SKILL_RANK_L0910[b]);
+      var ra = (rankOf[a] == null ? 99 : rankOf[a]);
+      var rb = (rankOf[b] == null ? 99 : rankOf[b]);
       return ra - rb;
     }).map(function (t) {
       byType[t].sort(function (a, b) { return a.__oi0910 - b.__oi0910; });
@@ -1266,6 +1318,460 @@ function rbClusterChSteps0910(band, steps) {
     for (var i = 0; i < out.length; i++) if (out[i].mid) { RB_CH_MID_INDEX[band] = i; break; }
   }
   return out.concat(tails);
+}
+// v311 TP L-09/L-10 — adapter gom chum chu de cho track TP (theo thuat toan
+// 5 buoc cua rbClusterHalf0910, chi thay nguon tu khoa + ten type).
+// LUU Y THU TU NAP: tpStepMeta dinh nghia trong inline script cua index.html,
+// nap SAU content-new.js (index.html:508-518) nen hook cuoi file nay KHONG
+// goi duoc tpStepMeta; tpStepInfo0910 tu materialize tu cac mang TP_* trong
+// chinh file nay, anh xa y het tpStepMeta (kind/title/ref). Probe doi chieu
+// type/title voi tpStepMeta o runtime.
+var TP_SKILL_RANK_L0910 = { "Ngữ pháp": 0, "Nghe ngắn": 1, "Nghe dài": 2, "Nói": 3, "Đọc": 4, "Viết": 5, "Nhập vai": 6, "Hangul": 7, "Biến âm": 8, "Ôn": 9, "Thi thử": 10 };
+var TP_STEP_KEY_STOP = { "the": 1, "and": 1, "for": 1, "with": 1, "that": 1, "this": 1, "from": 1, "about": 1, "your": 1, "you": 1, "are": 1, "was": 1, "were": 1, "have": 1, "has": 1, "will": 1, "can": 1, "cua": 1, "va": 1, "cac": 1, "mot": 1, "nhung": 1, "trong": 1, "bai": 1, "chuong": 1, "hoc": 1, "tieng": 1, "anh": 1, "band": 1, "han": 1, "quoc": 1, "topik": 1, "cap": 1, "luyen": 1, "viet": 1, "nghe": 1, "doc": 1, "noi": 1, "nhap": 1, "vai": 1, "kiem": 1, "tra": 1, "thi": 1, "thu": 1, "bien": 1, "am": 1, "ngu": 1, "phap": 1, "tu": 1, "vung": 1, "cau": 1, "ngan": 1, "dai": 1, "don": 1, "gian": 1, "la": 1, "de": 1, "voi": 1, "ve": 1, "neu": 1, "nhu": 1, "o": 1, "vao": 1, "ra": 1, "len": 1, "tren": 1, "duoi": 1, "nay": 1, "kia": 1, "do": 1, "ay": 1, "nao": 1, "gi": 1, "sao": 1, "khi": 1, "ma": 1 };
+var TP_KO_STOP = { "저는": 1, "저": 1, "나": 1, "너": 1, "우리": 1, "이것은": 1, "이것": 1, "저것은": 1, "그것은": 1, "것은": 1, "것": 1 };
+function tpStepInfo0910(id) {
+  var k = String(id || "")[0], n = parseInt(String(id || "").slice(1), 10);
+  var txt = "", type = "?", title = "";
+  try {
+    if (k === "h") { var h = (typeof TP_HANGUL !== "undefined") ? TP_HANGUL[n] : null; if (h) { title = "Hangul: " + h.title; txt = title + " "; (h.items || []).forEach(function (it) { txt += (it.k || "") + " " + (it.ex || "") + " "; }); type = "Hangul"; } }
+    else if (k === "v") { var s = (typeof TP_VOCAB !== "undefined") ? TP_VOCAB[n] : null; if (s) { title = "Từ vựng: " + s.topic; txt = title + " "; (s.cards || []).forEach(function (c) { txt += (c.w || "") + " " + (c.col || "") + " "; }); type = "Từ vựng"; } }
+    else if (k === "g") { var g = (typeof TP_GRAMMAR !== "undefined") ? TP_GRAMMAR[n] : null; if (g) { title = (g.cat === "honorific" ? "Kính ngữ: " : g.cat === "idiom" ? "Thành ngữ: " : "Ngữ pháp: ") + g.name; txt = title + " " + (g.rule || "") + " "; (g.examples || []).forEach(function (e) { txt += (e.s || "") + " "; }); type = "Ngữ pháp"; } }
+    else if (k === "l") { var l = (typeof TP_LISTEN !== "undefined") ? TP_LISTEN[n] : null; if (l) { title = "Nghe: " + String(l.title || "").replace(/^Nghe: /, ""); txt = title + " " + (l.script || "") + " "; type = (l.part >= 3) ? "Nghe dài" : "Nghe ngắn"; } }
+    else if (k === "r") { var r = (typeof TP_READ !== "undefined") ? TP_READ[n] : null; if (r) { title = "Đọc: " + r.title; txt = title + " " + (r.passage || "") + " "; type = "Đọc"; } }
+    else if (k === "s") { var sp = (typeof TP_SPEAK !== "undefined") ? TP_SPEAK[n] : null; if (sp) { title = "Nói: " + sp.title; txt = title + " " + (sp.sample || "") + " "; (sp.chunks || []).forEach(function (c) { txt += c + " "; }); (sp.lines || []).forEach(function (ln) { txt += (ln.ko || "") + " "; }); type = "Nói"; } }
+    else if (k === "w") { var wTitle = (n === 0 ? "Viết TOPIK II: nhiệm vụ 51–52 (điền câu)" : n === 1 ? "Viết TOPIK II: nhiệm vụ 53–54 (luận)" : n === 2 ? "Luyện viết Cấp 1: điền câu đơn giản" : n === 3 ? "Luyện viết Cấp 2: điền câu ghép + đoạn ngắn" : n === 4 ? "Luyện viết Cấp 3: điền câu 51–52" : n === 5 ? "Luyện viết Cấp 3: luận ngắn 53" : n === 6 ? "Luyện viết Cấp 4: điền câu 51–52" : n === 7 ? "Luyện viết Cấp 4: luận ngắn 53 nâng cao" : n === 8 ? "Luyện viết Cấp 5: điền câu 51–52 học thuật" : n === 9 ? "Luyện viết Cấp 5: luận 53 + làm quen 54" : n === 10 ? "Luyện viết Cấp 6: điền câu 52 khó" : "Luyện viết Cấp 6: luận dài 54"); title = wTitle; txt = title + " "; var wKeys = { 0: [51, 52], 1: [53, 54], 2: [61], 3: [62], 4: [63], 5: [64], 6: [65], 7: [66], 8: [67], 9: [68], 10: [69], 11: [70] }; (wKeys[n] || []).forEach(function (wk) { var we = (typeof TP_WRITE !== "undefined") ? TP_WRITE[wk] : null; if (we) txt += (we.name || "") + " "; }); type = "Viết"; }
+    else if (k === "b") { var sd = (typeof TP_SANDHI !== "undefined") ? TP_SANDHI[n] : null; if (sd) { title = "Biến âm: " + sd.title; txt = title + " "; (sd.examples || []).forEach(function (e) { txt += (e.w || "") + " "; }); type = "Biến âm"; } }
+    else if (k === "o") { var ro = (typeof TP_ROLE !== "undefined") ? TP_ROLE[n] : null; if (ro) { title = "Nhập vai: " + ro.title; txt = title + " " + (ro.setting || "") + " " + (ro.goal || "") + " "; (ro.turns || []).forEach(function (t) { txt += (t.text || "") + " "; }); type = "Nhập vai"; } }
+    else if (k === "k") { var ck = (typeof TP_CHECK !== "undefined") ? TP_CHECK[n] : null; if (ck) { title = ck.title; txt = title + " "; type = "Ôn"; } }
+    else if (id === "m0") { title = "Thi thử TOPIK I (70 câu · 100 phút)"; txt = title; type = "Thi thử"; }
+    else if (id === "m1") { title = "Thi thử TOPIK II — Cấp 3 (đủ 104 nhiệm vụ)"; txt = title; type = "Thi thử"; }
+    else if (id === "m2") { title = "Thi thử TOPIK II — Cấp 4 (đủ 104 nhiệm vụ)"; txt = title; type = "Thi thử"; }
+    else if (id === "m3") { title = "Thi thử TOPIK II — Cấp 5 (đủ 104 nhiệm vụ)"; txt = title; type = "Thi thử"; }
+    else if (id === "m4") { title = "Thi thử TOPIK II — Cấp 6 (đủ 104 nhiệm vụ)"; txt = title; type = "Thi thử"; }
+  } catch (e) {}
+  return { id: id, type: type, title: title, txt: txt };
+}
+function tpStepKeys0910(id) {
+  var info = tpStepInfo0910(id), out = {};
+  var parts = String(info.txt || "").match(/[가-힣]+/g) || [];
+  parts.forEach(function (tok) {
+    if (TP_KO_STOP[tok]) return;
+    var stem = tok;
+    ["에서", "에게", "한테", "으로", "은", "는", "이", "가", "을", "를", "에", "과", "와", "도", "만"].forEach(function (p) { if (stem.length > p.length + 1 && stem.slice(-p.length) === p) stem = stem.slice(0, -p.length); });
+    if (stem.length >= 2 && !TP_KO_STOP[stem]) out[stem] = 1;
+    if (tok.length >= 2 && tok !== stem && !TP_KO_STOP[tok]) out[tok] = 1;
+  });
+  var lat = String(info.txt || "").toLowerCase().match(/[a-zà-ỹ]+/g) || [];
+  lat.forEach(function (wd) { if (wd.length >= 3 && !TP_STEP_KEY_STOP[wd]) out[wd] = 1; });
+  return out;
+}
+function tpClusterHalf0910(ids, K) {
+  var list = ids.map(function (id, i) { var inf = tpStepInfo0910(id); return { id: id, type: inf.type, title: inf.title, __oi0910: i }; });
+  var vocab = [], skills = [];
+  list.forEach(function (s, i) { s.__oi0910 = i; if (s.type === "Từ vựng") vocab.push(s); else skills.push(s); });
+  if (!vocab.length || !skills.length) return { ordered: ids.slice(), clusters: [] };
+  // 1) Gom bo tu vung thanh K nhom lien nhau (tam thoi chia deu), gan ky nang
+  // theo tu khoa trung lap (uu tien chum it buoc khi hoa diem).
+  var groups = [], gi, per = Math.floor(vocab.length / K), rem = vocab.length % K, vi = 0;
+  for (gi = 0; gi < K; gi++) { var take = per + (gi < rem ? 1 : 0); groups.push(vocab.slice(vi, vi + take)); vi += take; }
+  var gKeys = groups.map(function (g) { var k = {}; g.forEach(function (s) { var ks = tpStepKeys0910(s.id); Object.keys(ks).forEach(function (x) { k[x] = 1; }); }); return k; });
+  var assigned = groups.map(function () { return []; });
+  var target = groups.map(function (g) { return Math.max(1, Math.round(skills.length * g.length / vocab.length)); });
+  skills.forEach(function (s) {
+    var ks = tpStepKeys0910(s.id), best = -1, bestScore = 0;
+    gKeys.forEach(function (gk, k) { var sc = 0; Object.keys(ks).forEach(function (x) { if (gk[x]) sc++; }); if (sc > bestScore) { bestScore = sc; best = k; } });
+    if (best < 0) best = Math.min(K - 1, Math.floor(s.__oi0910 / Math.max(1, list.length) * K));
+    else {
+      var ratio = 1e9;
+      for (var k2 = 0; k2 < K; k2++) { var sc2 = 0; Object.keys(ks).forEach(function (x) { if (gKeys[k2][x]) sc2++; }); if (sc2 === bestScore) { var r2 = assigned[k2].length / target[k2]; if (r2 < ratio) { ratio = r2; best = k2; } } }
+    }
+    assigned[best].push(s);
+  });
+  // 2) Dam bao moi chum co du Nghe/Doc/Noi/Viet khi kho chuong cho phep
+  // (so buoc cua nhom >= so chum): chuyen 1 buoc tu chum thua (>=2) sang chum
+  // thieu, uu tien buoc trung tu khoa voi chum dich nhat.
+  function grpOf(t) { if (t === "Nghe ngắn" || t === "Nghe dài") return "Nghe"; return t; }
+  ["Nghe", "Đọc", "Nói", "Viết"].forEach(function (need) {
+    groups.forEach(function (g, k) {
+      var has = assigned[k].some(function (s) { return grpOf(s.type) === need; });
+      if (has) return;
+      var bestD = -1, bestS = null, bestScore = -1;
+      assigned.forEach(function (lst, d) {
+        if (d === k) return;
+        var cnt = lst.filter(function (s) { return grpOf(s.type) === need; }).length;
+        if (cnt < 2) return;
+        lst.forEach(function (s) {
+          if (grpOf(s.type) !== need) return;
+          var ks = tpStepKeys0910(s.id), sc = 0;
+          Object.keys(ks).forEach(function (x) { if (gKeys[k][x]) sc++; });
+          if (sc > bestScore) { bestScore = sc; bestD = d; bestS = s; }
+        });
+      });
+      if (bestS) { assigned[bestD].splice(assigned[bestD].indexOf(bestS), 1); assigned[k].push(bestS); }
+    });
+  });
+  // 2b) Moi chum can >= 1 buoc trong {Noi, Viet, Nhap vai} (TP: vai chum khong co
+  // buoc Noi/Viet rieng vi tong so buoc nay it; Nhap vai cung tinh). Khac EN:
+  // EN chi bao phu rieng Nghe/Doc/Noi/Viet; TP them nhu cau SWR gop.
+  assigned.forEach(function (lst, k) {
+    var hasSWR = lst.some(function (s) { var g2 = grpOf(s.type); return g2 === "Nói" || g2 === "Viết" || g2 === "Nhập vai"; });
+    if (hasSWR) return;
+    var bestD = -1, bestS = null, bestScore = -1;
+    assigned.forEach(function (lst2, d) {
+      if (d === k) return;
+      var cnt = lst2.filter(function (s) { var g2 = grpOf(s.type); return g2 === "Nói" || g2 === "Viết" || g2 === "Nhập vai"; }).length;
+      if (cnt < 2) return;
+      lst2.forEach(function (s) {
+        var g2 = grpOf(s.type);
+        if (g2 !== "Nói" && g2 !== "Viết" && g2 !== "Nhập vai") return;
+        var ks = tpStepKeys0910(s.id), sc = 0;
+        Object.keys(ks).forEach(function (x) { if (gKeys[k][x]) sc++; });
+        if (sc > bestScore) { bestScore = sc; bestD = d; bestS = s; }
+      });
+    });
+    if (bestS) { assigned[bestD].splice(assigned[bestD].indexOf(bestS), 1); assigned[k].push(bestS); }
+  });
+  // 3) Can bang SO LUONG ky nang giua cac chum (chenh <= 1 khi co the).
+  var balanced = false;
+  while (!balanced) {
+    balanced = true;
+    var mx = 0, mn = 1e9, kMx = -1, kMn = -1;
+    assigned.forEach(function (lst, k) { if (lst.length > mx) { mx = lst.length; kMx = k; } if (lst.length < mn) { mn = lst.length; kMn = k; } });
+    if (mx - mn <= 1) break;
+    var cand = null, candScore = -1;
+    assigned[kMx].forEach(function (s) {
+      var g2 = grpOf(s.type);
+      if (["Nghe", "Đọc", "Nói", "Viết"].indexOf(g2) >= 0 && assigned[kMx].filter(function (x) { return grpOf(x.type) === g2; }).length < 2) return;
+      if ((g2 === "Nói" || g2 === "Viết" || g2 === "Nhập vai") && assigned[kMx].filter(function (x) { var gg = grpOf(x.type); return gg === "Nói" || gg === "Viết" || gg === "Nhập vai"; }).length < 2) return;
+      var ks = tpStepKeys0910(s.id), sc = 0;
+      Object.keys(ks).forEach(function (x) { if (gKeys[kMn][x]) sc++; });
+      if (sc > candScore) { candScore = sc; cand = s; }
+    });
+    if (!cand) break;
+    assigned[kMx].splice(assigned[kMx].indexOf(cand), 1);
+    assigned[kMn].push(cand);
+    balanced = false;
+  }
+  // 4) Chia lai bo tu vung TY LE voi so ky nang moi chum (V_k ~ (S_k+1)).
+  var gaps = assigned.map(function (lst) { return lst.length + 1; });
+  var totGaps = gaps.reduce(function (a, b) { return a + b; }, 0);
+  var newGroups = [], vpos = 0;
+  assigned.forEach(function (lst, k) {
+    var share = (k === assigned.length - 1) ? (vocab.length - vpos) : Math.round(vocab.length * gaps[k] / totGaps);
+    if (share < 0) share = 0;
+    if (share > vocab.length - vpos) share = vocab.length - vpos;
+    newGroups.push(vocab.slice(vpos, vpos + share));
+    vpos += share;
+  });
+  groups = newGroups;
+  gKeys = groups.map(function (g) { var k = {}; g.forEach(function (s) { var ks = tpStepKeys0910(s.id); Object.keys(ks).forEach(function (x) { k[x] = 1; }); }); return k; });
+  // 5) Thu tu trong chum: seed 1 buoc moi loai theo hang
+  // (Ngu phap -> Nghe -> Noi -> Doc -> Viet/Nhap vai), roi tron tham hut;
+  // tu vung chia deu vao cac khoang giua cac ky nang, khoang dau/cuoi <= 2.
+  var clusters = [], ordered = [];
+  groups.forEach(function (g, k) {
+    var byType = {};
+    assigned[k].forEach(function (s) { (byType[s.type] = byType[s.type] || []).push(s); });
+    var skillKinds = Object.keys(byType).sort(function (a, b) {
+      var ra = (TP_SKILL_RANK_L0910[a] == null ? 99 : TP_SKILL_RANK_L0910[a]);
+      var rb = (TP_SKILL_RANK_L0910[b] == null ? 99 : TP_SKILL_RANK_L0910[b]);
+      return ra - rb;
+    }).map(function (t) {
+      byType[t].sort(function (a, b) { return a.__oi0910 - b.__oi0910; });
+      return { key: t, items: byType[t].slice(), total: byType[t].length };
+    });
+    var totalSkills = assigned[k].length;
+    var sk = [];
+    skillKinds.forEach(function (kd) { if (kd.items.length) sk.push(kd.items.shift()); });
+    var placed = {};
+    skillKinds.forEach(function (kd) { placed[kd.key] = 1; });
+    var remTotal = totalSkills - sk.length;
+    for (var qi = 0; qi < remTotal; qi++) {
+      var bestK = null, bestDef = -1e9;
+      skillKinds.forEach(function (kd) {
+        if (!kd.items.length) return;
+        var def = (qi + sk.length) * kd.total / totalSkills - placed[kd.key];
+        if (def > bestDef + 1e-9) { bestDef = def; bestK = kd; }
+      });
+      if (!bestK) break;
+      sk.push(bestK.items.shift());
+      placed[bestK.key]++;
+    }
+    var types = {}, overlap = 0;
+    assigned[k].forEach(function (s) { types[s.type] = (types[s.type] || 0) + 1; var ks = tpStepKeys0910(s.id), hit = false; Object.keys(ks).forEach(function (x) { if (gKeys[k][x]) hit = true; }); if (hit) overlap++; });
+    var label = (g[0] ? String(g[0].title || "").replace(/^Từ vựng: /, "").split(" — ")[0].split(" (")[0] : "Chung");
+    clusters.push({ label: label, vocab: g.map(function (s) { return s.title; }), nVocab: g.length, nSkills: assigned[k].length, types: types, overlapSkills: overlap });
+    var V = g.length, S = sk.length, vq = g.slice(), seq = [];
+    if (S === 0) { seq = vq.slice(); }
+    else {
+      var firstGap = Math.min(2, V), lastGap = Math.min(2, V - firstGap);
+      var R = V - firstGap - lastGap, midGaps = S - 1;
+      var gapsArr = [firstGap];
+      if (midGaps > 0) {
+        // KHAC EN: EN don phan du vao cac khoang dau (mBase + mg < mRem). Tu vung
+        // TP thua (vd chang 3: 13 tu / 37 ky nang) nen don dau de lai doan dai
+        // ky nang lien tiep khong co tu vung chen giua (do toi 15 buoc). Trai
+        // deu phan du theo Bresenham de khong doan nao dai qua muc.
+        for (var mg = 0; mg < midGaps; mg++) gapsArr.push(Math.floor((R * (mg + 1)) / midGaps) - Math.floor((R * mg) / midGaps));
+      }
+      gapsArr.push(lastGap);
+      for (var si2 = 0; si2 <= S; si2++) {
+        for (var tj2 = 0; tj2 < gapsArr[si2] && vq.length; tj2++) seq.push(vq.shift());
+        if (si2 < S) seq.push(sk[si2]);
+      }
+      while (vq.length) seq.push(vq.shift());
+    }
+    seq.forEach(function (s) { ordered.push(s.id); });
+  });
+  return { ordered: ordered, clusters: clusters };
+}
+function tpClusterStage0910(si, steps) {
+  var KMAP = { 1: 4, 2: 3, 3: 2, 4: 3, 5: 4, 6: 4, 7: 4 };
+  if (si === 0) { TP_CH_CLUSTERS[0] = []; TP_CH_CLUSTER_RANGES[0] = []; return steps; }
+  var tail = [], bSteps = [], rest = [];
+  var n = steps.length, ti = n;
+  while (ti > 0) { var c0 = String(steps[ti - 1] || "")[0]; if (c0 === "k" || c0 === "m") ti--; else break; }
+  tail = steps.slice(ti);
+  steps.slice(0, ti).forEach(function (id) { if (String(id)[0] === "b") bSteps.push(id); else rest.push(id); });
+  var h = tpClusterHalf0910(rest, KMAP[si] || 3);
+  var out = h.ordered.slice();
+  if (bSteps.length) { Array.prototype.splice.apply(out, [Math.min(2, out.length), 0].concat(bSteps)); }
+  out = out.concat(tail);
+  TP_CH_CLUSTERS[si] = h.clusters;
+  var ranges = [], pos = 0;
+  h.clusters.forEach(function (cl) { var len = cl.nVocab + cl.nSkills; ranges.push({ start: pos, end: pos + len - 1 }); pos += len; });
+  if (bSteps.length) { ranges.forEach(function (r) { if (r.start >= 2) { r.start += bSteps.length; r.end += bSteps.length; } else if (r.end >= 2) { r.end += bSteps.length; } }); }
+  TP_CH_CLUSTER_RANGES[si] = ranges;
+  return out;
+}
+// v311 L-09/L-10 TC: 3 hàm gom chùm (khai báo TC_CH_CLUSTERS cạnh RB_CH_CLUSTERS).
+function tcStepKind0910(id) {
+  var c = String(id || "").charAt(0);
+  if (c === "v") return "vocab";
+  if (c === "g") return "gram";
+  if (c === "l") return "listen";
+  if (c === "r") return "read";
+  if (c === "s") return "speak";
+  if (c === "o") return "role";
+  if (c === "w") return "write";
+  if (c === "x") return "strategy";
+  if (c === "t") return "strat";
+  if (c === "p") return "pron";
+  if (c === "c") return "check";
+  if (c === "m") return "mock";
+  return "other";
+}
+function tcStepKeys0910(id) {
+  var kind = tcStepKind0910(id);
+  var n = parseInt(String(id || "").slice(1), 10);
+  var txt = "";
+  try {
+    if (kind === "vocab") { var s = TC_VOCAB[n]; if (s) { txt += (s.topic || "") + " "; (s.cards || []).forEach(function (c) { txt += (c.w || "") + " " + (c.col || "") + " "; }); } }
+    else if (kind === "gram") { var g = TC_GRAMMAR[n]; if (g) { txt += (g.name || "") + " "; ((g.examples || []).forEach(function (e) { txt += (e.s || e.t || "") + " "; })); } }
+    else if (kind === "listen") { var l = TC_LISTEN[n]; if (l) txt += (l.title || "") + " " + (l.script || ""); }
+    else if (kind === "read") { var r = TC_READ[n]; if (r) txt += (r.title || "") + " " + (r.passage || ""); }
+    else if (kind === "speak") { var sp = TC_SPEAK[n]; if (sp) { txt += (sp.title || "") + " " + (sp.setting || "") + " "; (sp.lines || []).forEach(function (x) { txt += (x.en || "") + " "; }); } }
+    else if (kind === "role") { var ro = TC_ROLE[n]; if (ro) { txt += (ro.title || "") + " " + (ro.setting || "") + " "; (ro.turns || []).forEach(function (t) { txt += (t.text || "") + " "; }); } }
+    else if (kind === "write") { var w = TC_WRITE[n]; if (w) txt += (w.title || "") + " " + (w.prompt || ""); }
+    else if (kind === "strategy") { var st = TC_STRATEGY[n]; if (st) txt += (st.name || ""); }
+    else if (kind === "strat") { var st2 = TC_STRATEGY_P347[n]; if (st2) txt += (st2.name || ""); }
+  } catch (e) {}
+  var out = {};
+  var m = String(txt).toLowerCase().match(/[a-zà-ỹ]+/g) || [];
+  m.forEach(function (wd) { if (wd.length >= 3 && !RB_STEP_KEY_STOP[wd]) out[wd] = 1; });
+  return out;
+}
+function tcClusterHalf0910(ids, K) {
+  // ids: mảng id chuỗi phẳng (đã tách head/tail/pron). Trả {ordered, clusters}.
+  var items = ids.map(function (id, i) { return { id: id, oi: i, kind: tcStepKind0910(id) }; });
+  var vocab = [], skills = [];
+  items.forEach(function (it) { if (it.kind === "vocab") vocab.push(it); else skills.push(it); });
+  if (!vocab.length || !skills.length) return { ordered: ids.slice(), clusters: [] };
+  // 1) Chia bộ từ K nhóm liên tiếp + gán kỹ năng theo overlap từ khóa.
+  var groups = [], gi, per = Math.floor(vocab.length / K), rem = vocab.length % K, vi = 0;
+  for (gi = 0; gi < K; gi++) { var take = per + (gi < rem ? 1 : 0); groups.push(vocab.slice(vi, vi + take)); vi += take; }
+  var gKeys = groups.map(function (g) { var k = {}; g.forEach(function (it) { var ks = tcStepKeys0910(it.id); Object.keys(ks).forEach(function (x) { k[x] = 1; }); }); return k; });
+  var assigned = groups.map(function () { return []; });
+  var target = groups.map(function (g) { return Math.max(1, Math.round(skills.length * g.length / vocab.length)); });
+  skills.forEach(function (it) {
+    var ks = tcStepKeys0910(it.id), best = -1, bestScore = 0;
+    gKeys.forEach(function (gk, k) { var sc = 0; Object.keys(ks).forEach(function (x) { if (gk[x]) sc++; }); if (sc > bestScore) { bestScore = sc; best = k; } });
+    if (best < 0) best = Math.min(K - 1, Math.floor(it.oi / Math.max(1, ids.length) * K));
+    else {
+      var ratio = 1e9;
+      for (var k2 = 0; k2 < K; k2++) { var sc2 = 0; Object.keys(ks).forEach(function (x) { if (gKeys[k2][x]) sc2++; }); if (sc2 === bestScore) { var r2 = assigned[k2].length / target[k2]; if (r2 < ratio) { ratio = r2; best = k2; } } }
+    }
+    assigned[best].push(it);
+  });
+  // 2) Coverage: mỗi chùm BẮT BUỘC có Nghe + Đọc; Viết/Nhập vai có ở mọi chùm
+  // khi K=3 và ≥3/4 chùm khi K=4; Nói có ở càng nhiều chùm càng tốt (best-effort,
+  // không phạt chùm thiếu Nói — chỉ 3 bài/chặng, chặng 450 chỉ 2 bài trong thân).
+  ["listen", "read", "write", "role", "speak"].forEach(function (need) {
+    groups.forEach(function (g, k) {
+      var has = assigned[k].some(function (it) { return it.kind === need; });
+      if (has) return;
+      var bestD = -1, bestS = null, bestScore = -1;
+      assigned.forEach(function (lst, d) {
+        if (d === k) return;
+        var cnt = lst.filter(function (it) { return it.kind === need; }).length;
+        if (cnt < 2) return;
+        lst.forEach(function (it) {
+          if (it.kind !== need) return;
+          var ks = tcStepKeys0910(it.id), sc = 0;
+          Object.keys(ks).forEach(function (x) { if (gKeys[k][x]) sc++; });
+          if (sc > bestScore) { bestScore = sc; bestD = d; bestS = it; }
+        });
+      });
+      if (bestS) { assigned[bestD].splice(assigned[bestD].indexOf(bestS), 1); assigned[k].push(bestS); }
+    });
+  });
+  // 3) Cân bằng số kỹ năng giữa chùm (chênh ≤1 khi có thể); không lấy bước
+  // duy nhất của nhóm Nghe/Đọc/Nói/Viết/Nhập vai trong chùm đông.
+  var balanced = false;
+  while (!balanced) {
+    balanced = true;
+    var mx = 0, mn = 1e9, kMx = -1, kMn = -1;
+    assigned.forEach(function (lst, k) { if (lst.length > mx) { mx = lst.length; kMx = k; } if (lst.length < mn) { mn = lst.length; kMn = k; } });
+    if (mx - mn <= 1) break;
+    var cand = null, candScore = -1;
+    assigned[kMx].forEach(function (it) {
+      var g2 = it.kind;
+      if (["listen", "read", "speak", "write", "role"].indexOf(g2) >= 0 && assigned[kMx].filter(function (x) { return x.kind === g2; }).length < 2) return;
+      var ks = tcStepKeys0910(it.id), sc = 0;
+      Object.keys(ks).forEach(function (x) { if (gKeys[kMn][x]) sc++; });
+      if (sc > candScore) { candScore = sc; cand = it; }
+    });
+    if (!cand) break;
+    assigned[kMx].splice(assigned[kMx].indexOf(cand), 1);
+    assigned[kMn].push(cand);
+    balanced = false;
+  }
+  // 4) Chia lại bộ từ tỉ lệ với (S_k+1).
+  var gaps = assigned.map(function (lst) { return lst.length + 1; });
+  var totGaps = gaps.reduce(function (a, b) { return a + b; }, 0);
+  var newGroups = [], vpos = 0;
+  assigned.forEach(function (lst, k) {
+    var share = (k === assigned.length - 1) ? (vocab.length - vpos) : Math.round(vocab.length * gaps[k] / totGaps);
+    if (share < 0) share = 0;
+    if (share > vocab.length - vpos) share = vocab.length - vpos;
+    newGroups.push(vocab.slice(vpos, vpos + share));
+    vpos += share;
+  });
+  groups = newGroups;
+  gKeys = groups.map(function (g) { var k = {}; g.forEach(function (it) { var ks = tcStepKeys0910(it.id); Object.keys(ks).forEach(function (x) { k[x] = 1; }); }); return k; });
+  // 5) Thứ tự trong chùm: seed 1 bước mỗi loại theo hạng TC (gram→listen→
+  // speak→role→read→write→strategy/strat), rồi trộn thâm hụt phần còn lại;
+  // từ vựng chia đều các khoảng; khoảng đầu ≤2, khoảng cuối ≤2 ở chùm cuối
+  // và ≤1 ở các chùm giữa (để chỗ nối 2 chùm không thành chuỗi từ vựng >3 —
+  // pin chặng 450 "max v-run = 3" trong test_v235/v236/v242).
+  var clusters = [], ordered = [];
+  groups.forEach(function (g, k) {
+    var byKind = {};
+    assigned[k].forEach(function (it) { (byKind[it.kind] = byKind[it.kind] || []).push(it); });
+    var skillKinds = Object.keys(byKind).sort(function (a, b) {
+      var ra = (TC_SKILL_RANK_0910[a] == null ? 99 : TC_SKILL_RANK_0910[a]);
+      var rb = (TC_SKILL_RANK_0910[b] == null ? 99 : TC_SKILL_RANK_0910[b]);
+      return ra - rb;
+    }).map(function (t) {
+      byKind[t].sort(function (a, b) { return a.oi - b.oi; });
+      return { key: t, items: byKind[t].slice(), total: byKind[t].length };
+    });
+    var totalSkills = assigned[k].length;
+    var sk = [];
+    // Seed Nghe: lấy bài Nghe dài (Part 3/4) sớm nhất trong chùm làm seed, thay
+    // vì bài Nghe đầu theo thứ tự gốc — để Nghe dài xuất hiện ngay từ chùm 1
+    // (mục tiêu L-10: Nghe dài đầu ≤30 ở chặng 200/960; dry-run lần 1 chặng 200
+    // cho 35 vì seed Nghe rơi vào bài Part 1). Các bài Nghe còn lại giữ thứ tự
+    // gốc trong trộn thâm hụt; hạng seed các loại không đổi.
+    skillKinds.forEach(function (kd) {
+      if (!kd.items.length) return;
+      if (kd.key === "listen") {
+        var li = -1;
+        for (var k3 = 0; k3 < kd.items.length; k3++) {
+          var ln = parseInt(String(kd.items[k3].id).slice(1), 10);
+          var lo = TC_LISTEN[ln];
+          if (lo && (lo.part === 3 || lo.part === 4)) { li = k3; break; }
+        }
+        if (li >= 0) sk.push(kd.items.splice(li, 1)[0]);
+        else sk.push(kd.items.shift());
+      } else sk.push(kd.items.shift());
+    });
+    var placed = {};
+    skillKinds.forEach(function (kd) { placed[kd.key] = 1; });
+    var remTotal = totalSkills - sk.length;
+    for (var qi = 0; qi < remTotal; qi++) {
+      var bestK = null, bestDef = -1e9;
+      skillKinds.forEach(function (kd) {
+        if (!kd.items.length) return;
+        var def = (qi + sk.length) * kd.total / totalSkills - placed[kd.key];
+        if (def > bestDef + 1e-9) { bestDef = def; bestK = kd; }
+      });
+      if (!bestK) break;
+      sk.push(bestK.items.shift());
+      placed[bestK.key]++;
+    }
+    var types = {}, overlap = 0;
+    assigned[k].forEach(function (it) { types[it.kind] = (types[it.kind] || 0) + 1; var ks = tcStepKeys0910(it.id), hit = false; Object.keys(ks).forEach(function (x) { if (gKeys[k][x]) hit = true; }); if (hit) overlap++; });
+    var label = "Chung";
+    if (g[0]) { var s0 = TC_VOCAB[parseInt(String(g[0].id).slice(1), 10)]; if (s0) label = String(s0.topic || "").split(" — ")[0].split(" (")[0]; }
+    clusters.push({ label: label, vocab: g.map(function (it) { return it.id; }), nVocab: g.length, nSkills: assigned[k].length, types: types, overlapSkills: overlap });
+    var V = g.length, S = sk.length, vq = g.slice(), seq = [];
+    if (S === 0) { seq = vq.slice(); }
+    else {
+      var firstGap = Math.min(2, V), lastGap = Math.min(k === groups.length - 1 ? 2 : 1, V - firstGap);
+      var R = V - firstGap - lastGap, midGaps = S - 1;
+      var gapsArr = [firstGap];
+      if (midGaps > 0) {
+        var mBase = Math.floor(R / midGaps), mRem = R % midGaps;
+        for (var mg = 0; mg < midGaps; mg++) gapsArr.push(mBase + (mg < mRem ? 1 : 0));
+      }
+      gapsArr.push(lastGap);
+      for (var si2 = 0; si2 <= S; si2++) {
+        for (var tj2 = 0; tj2 < gapsArr[si2] && vq.length; tj2++) seq.push(vq.shift());
+        if (si2 < S) seq.push(sk[si2]);
+      }
+      while (vq.length) seq.push(vq.shift());
+    }
+    seq.forEach(function (it) { ordered.push(it.id); });
+  });
+  return { ordered: ordered, clusters: clusters };
+}
+function tcClusterStage0910(stageIdx) {
+  var st = TC_STAGES[stageIdx]; if (!st || !st.steps) return;
+  var KMAP = { 200: 3, 450: 4, 600: 4, 750: 4, 900: 3, 960: 3 };
+  var K = KMAP[st.score] || 3;
+  var steps = st.steps.slice();
+  var head, tail, body;
+  if (st.score === 450) {
+    head = ["p0", "p4", "p5"]; tail = ["r126", "r62", "s8", "o32", "c0", "m450"];
+    if (steps.slice(0, 3).join(",") !== head.join(",")) return;
+    if (steps.slice(-6).join(",") !== tail.join(",")) return;
+    body = steps.slice(3, steps.length - 6);
+  } else {
+    var hi = 0; while (hi < steps.length && steps[hi][0] === "p") hi++;
+    var ti = steps.length; while (ti > 0 && (steps[ti - 1][0] === "c" || steps[ti - 1][0] === "m")) ti--;
+    head = steps.slice(0, hi); tail = steps.slice(ti); body = steps.slice(hi, ti);
+  }
+  // Tách bước phát âm nằm trong thân (vd p8 ở chặng 450, idx thân 86) rồi chèn
+  // lại đúng vị trí thân cũ sau khi gom (chỉ tách chuỗi từ vựng, không tạo
+  // chuỗi kỹ năng mới).
+  var pronInBody = [];
+  body = body.filter(function (id, i) { if (tcStepKind0910(id) === "pron") { pronInBody.push({ id: id, at: i }); return false; } return true; });
+  var h = tcClusterHalf0910(body, K);
+  var ordered = h.ordered.slice();
+  var insertAt = [];
+  pronInBody.forEach(function (p) { var pos = Math.min(p.at, ordered.length); ordered.splice(pos, 0, p.id); insertAt.push(pos); });
+  st.steps = head.concat(ordered).concat(tail);
+  TC_CH_CLUSTERS[st.score] = h.clusters;
+  // Ranges = vị trí tuyệt đối trong st.steps (đã hiệu chỉnh chèn pron).
+  var ranges = [], pos = head.length;
+  h.clusters.forEach(function (c) {
+    var len = c.nVocab + c.nSkills, start = pos, end = pos + len - 1;
+    insertAt.forEach(function (ip) { if (ip < start) { start += 1; end += 1; } else if (ip <= end) { end += 1; } });
+    ranges.push({ start: start, end: end });
+    pos += len;
+  });
+  TC_CH_CLUSTER_RANGES[st.score] = ranges;
 }
 function rbChSteps(band) {
   if (!RB_CH_STEPS_CACHE) RB_CH_STEPS_CACHE = rbBuildChSteps();
@@ -24769,6 +25275,9 @@ var RB_SPEAK_CRITERIA_TXT = "trôi chảy và mạch lạc; từ vựng; ngữ p
 // shadowing, TC/TP dùng renderer thi Nói riêng — không có khung Part 1 tương
 // ứng nên không đổi (đã đo: không có RB_SPEAK_PART_FRAME ở các track đó).
 var RB_SPEAK_PART_FRAME_P1_LOW = { frame: "Trả lời trực tiếp, rồi thêm 1 lý do và 1 ví dụ ngắn. Ví dụ: 'Yes, I like reading. I read every night. For example, my favourite book is...'", phrases: ["I like...", "I think...", "For example, ..."] };
+var TP_SPEAK_FRAME_LOW = { frame: "Trả lời trực tiếp bằng câu ngắn, rồi thêm 1 ý nữa. Ví dụ: '저는 학생입니다. 저는 하노이에서 공부해요.'", phrases: ["저는 …입니다.", "저는 …에서 왔어요.", "저는 …을/를 좋아해요."] };
+var TP_SPEAK_FRAME_STD = { frame: "Mở đầu (nói về cái gì), rồi kể 2–3 ý theo gợi ý, kết bằng cảm nghĩ. Ví dụ: '추석에 고향에 갔어요. 송편을 먹었어요. 가족과 함께 달을 봤어요. 정말 좋았어요!'", phrases: ["…에 갔어요.", "…을/를 먹었어요.", "…과/와 함께 …했어요.", "정말 좋았어요!"] };
+function tpSpeakFrame(stageIdx) { return stageIdx <= 2 ? TP_SPEAK_FRAME_LOW : TP_SPEAK_FRAME_STD; }
 var RB_SPEAK_P1_LOW_BANDS = ["Band 0", "Band 2,0", "Band 2,5"];
 function rbSpeakPartFrame(partNum, band) {
   if (partNum === 1 && band) {
@@ -24777,11 +25286,28 @@ function rbSpeakPartFrame(partNum, band) {
   }
   return RB_SPEAK_PART_FRAME[partNum] || RB_SPEAK_PART_FRAME[1];
 }
+// v311 L-11 TC: khung Nói công sở chia 2 nấc theo chặng — THIẾT KẾ MỚI CỦA WEB
+// (QT-26), KHÔNG phải chuẩn TOEIC: TOEIC L&R không có phần thi Nói; phần Nói
+// của track TC là bài luyện giao tiếp công sở do web tự soạn. Mọi cụm trong
+// khung đều lấy nguyên văn từ chunks/lines/sample của chính các bài thuộc nấc đó.
+var TC_SPEAK_FRAME_LOW = { frame: "Trả lời trực tiếp bằng 1–2 câu ngắn, rồi thêm 1 chi tiết (ở đâu / lúc nào / với ai). Ví dụ: 'I am from Hanoi. I work in the sales team. Nice to meet you.'", phrases: ["Hello, my name is...", "I work in...", "I am from...", "Thank you very much."], guide: "Chỉ cần 2–3 câu ngắn: chào + tên / việc mình cần + cảm ơn. Nói chậm, rõ từng từ. Đừng trả lời quá dài." };
+var TC_SPEAK_FRAME_STD = { frame: "Nêu ý chính ngay câu đầu, rồi thêm 1 lý do và 1 ví dụ hoặc 1 con số cụ thể, kết bằng đề nghị hoặc câu hỏi. Ví dụ: 'The biggest problem is the customer data. Some phone numbers are missing, so it will take two more days. I need one more person to help me check the list.'", phrases: ["The biggest problem is...", "I would like to suggest...", "May I add something?", "What do you think?"], guide: "Nói theo đúng thứ tự: ý chính — lý do — ví dụ/số liệu — đề nghị. Nói số liệu cụ thể (mấy ngày, mấy người, bao nhiêu tiền) thì người nghe tin được." };
+var TC_SPEAK_FRAME_LOW_SCORES = [200, 450];
+function tcSpeakFrame(score) {
+  return TC_SPEAK_FRAME_LOW_SCORES.indexOf(score) >= 0 ? TC_SPEAK_FRAME_LOW : TC_SPEAK_FRAME_STD;
+}
 var RB_SPEAK_PART_FRAME = {
   1: { frame: "Trả lời trực tiếp, rồi thêm 1 lý do và 1 ví dụ ngắn. Ví dụ: 'Yes, I love reading. I read every night because it helps me relax. My favourite book is...'", phrases: ["To be honest, ...", "I usually...", "For example, ...", "That is because..."] },
   2: { frame: "Mở đầu (nói về cái gì), rồi kể 2-3 ý theo gợi ý trên thẻ, kết bằng cảm nghĩ. Ví dụ: 'I would like to talk about... First,... Also,... So, ...'", phrases: ["I would like to talk about...", "One reason is...", "Another thing is...", "Overall, ..."] },
   3: { frame: "Nêu quan điểm, rồi lý do + ví dụ, có thể thêm ý trái chiều. Ví dụ: 'I think... because... For example,... On the other hand,...'", phrases: ["In my opinion, ...", "The main reason is...", "For instance, ...", "On the other hand, ..."] }
 };
+// v311 L-11 (ZH): khung Noi rieng cho track Trung — THIET KE MOI CUA WEB (QT-26), KHONG phai chuan HSK.
+// HSK khong cong bo khung tra loi mau cho Noi. Khung theo nấc chặng (khong theo Part thi nhu EN):
+// chặng 1-2 (HSK 1-2) = khung thấp (1-2 câu ngắn); chặng 3-6 (HSK 3-6) = khung chuẩn (ý chính + lý do + ví dụ).
+// Ví dụ đã kiểm: khung thấp chỉ dùng chữ trong bộ từ chặng 1-2; khung chuẩn chỉ dùng chữ trong bộ từ chặng 1-3.
+var ZH_SPEAK_FRAME_LOW = { frame: "Trả lời trực tiếp bằng 1–2 câu ngắn. Câu đầu trả lời thẳng câu hỏi; câu sau nói thêm về mình (thích gì, là ai). Chưa cần nói lý do dài. Ví dụ (lấy từ bài chặng 1): Hỏi: “你喜欢什么颜色？” — Đáp: “我喜欢红色。红色很漂亮。”", phrases: ["我喜欢……", "我是……", "我叫……", "我也……", "谢谢！", "再见！"], guideVi: "Trả lời thẳng câu hỏi bằng 1 câu ngắn, rồi nói thêm 1 câu về mình — nói 2–3 ý bằng lời của mình." };
+var ZH_SPEAK_FRAME_STD = { frame: "Nêu ý chính trước, rồi thêm 1 lý do và 1 ví dụ. Ví dụ: Hỏi: “你觉得网上学习好吗？” — Đáp: “我觉得网上学习很好，因为很方便。比如，我在家学习中文，很高兴。”", phrases: ["我觉得……", "因为……", "比如……", "我认为……", "首先……，然后……", "总的来说……"], guideVi: "Nêu ý chính trước, rồi thêm 1 lý do và 1 ví dụ — nói 2–3 ý bằng lời của mình." };
+function zhSpeakFrame(stage) { return (stage || 1) <= 2 ? ZH_SPEAK_FRAME_LOW : ZH_SPEAK_FRAME_STD; }
 var RB_WRITE_CRITERIA_TXT = "đáp ứng đúng đề; mạch lạc và liên kết; từ vựng; ngữ pháp đúng và đa dạng.";
 var RB_WRITE_STRUCT = {
   "Task 1": { struct: "Mở bài (1-2 câu: nói lại biểu đồ nói về gì, không chép nguyên đề) — Thân bài (2 đoạn: điểm nổi bật nhất + so sánh số liệu) — Không cần kết luận dài. Mỗi đoạn 3-4 câu." },
@@ -54548,7 +55074,7 @@ var TP_LISTEN_EXPAND = [
   ] }
 ];
 var TP_READ_EXPAND = [
-{ part: 1, title: "Đọc: giới thiệu bản thân", passage: "안녕하세요. 저는 미나예요. 저는 베트남 사람이에요. 저는 한국어를 공부해요. 한국어를 배우는 것은 재미있어요.", passagev: "Xin chào. Tôi là Mina. Tôi là người Việt Nam. Tôi đang học tiếng Hàn. Học tiếng Hàn rất thú vị.",
+{ part: 1, title: "Đọc: giới thiệu bản thân", passage: "안녕하세요. 만나서 반갑습니다. 저는 미나예요. 저는 베트남 사람이에요. 저는 한국어를 공부해요. 한국어를 배우는 것은 재미있어요.", passagev: "Xin chào. Rất vui được gặp bạn. Tôi là Mina. Tôi là người Việt Nam. Tôi đang học tiếng Hàn. Học tiếng Hàn rất thú vị.",
   qs: [
   { q: "Mina là người nước nào?", o: ["Việt Nam", "Hàn Quốc", "Nhật Bản", "Trung Quốc"], a: 0, why: "Đoạn: 저는 베트남 사람이에요." },
   { q: "Mina đang học gì?", o: ["Tiếng Hàn", "Tiếng Anh", "Tiếng Trung", "Tiếng Nhật"], a: 0, why: "Đoạn: 한국어를 공부해요." }
@@ -59555,35 +60081,35 @@ var TC_LISTEN_ADD_A1 = [
 { part: 2, title: "Hỏi–đáp: phòng họp ở đâu", script: "Where is the meeting room?", qs: [ { q: "Phòng họp ở đâu?", o: ["Ở tầng hai.", "Ở tầng một.", "Ở nhà hàng."], a: 0, why: "Đáp án đúng: On the second floor." } ] },
 { part: 2, title: "Hỏi–đáp: ai sẽ đón khách", script: "Who will meet the guests?", qs: [ { q: "Ai sẽ đón khách?", o: ["Anh Nam.", "Cô Hoa.", "Quản lý."], a: 1, why: "Đáp án đúng: Ms. Hoa will." } ] },
 { part: 2, title: "Hỏi–đáp: giá vé tàu 150.000 đồng", script: "How much is the train ticket?", qs: [ { q: "Vé tàu giá bao nhiêu?", o: ["150.000 đồng.", "100.000 đồng.", "200.000 đồng."], a: 0, why: "Đáp án đúng: 150,000 dong." } ] },
-{ part: 3, title: "Hội thoại: dời lịch họp sang sáng thứ Năm", script: "Woman: Can we move Friday's meeting to Thursday? Man: Thursday morning is fine. Let us meet at 10 a.m. in Room 2. Woman: Perfect. I will send the new agenda today.", qs: [
+{ part: 3, title: "Hội thoại: dời lịch họp sang sáng thứ Năm", script: "Woman: Can we move Friday's meeting to Thursday? Man: Thursday morning is fine. Let us meet at 10 a.m. in Room 2. Woman: Perfect. I will send the new agenda today. Man: Thank you. I agree. Woman: Great. Please decide the time today. Man: We will meet at 10 a.m. Please do not be late. The schedule is on the wall. Woman: Thank you.", qs: [
 { q: "Cuộc họp được dời sang khi nào?", o: ["Sáng thứ Hai.", "Sáng thứ Ba.", "Sáng thứ Năm.", "Chiều thứ Sáu."], a: 2, why: "Người đàn ông nói: Thursday morning is fine." },
 { q: "Họ sẽ họp ở đâu?", o: ["Phòng 6.", "Phòng 2.", "Phòng 3.", "Phòng họp lớn."], a: 1, why: "Đoạn nói: at 10 a.m. in Room 2." },
 { q: "Người phụ nữ sẽ làm gì hôm nay?", o: ["Gửi chương trình họp mới.", "Đặt phòng họp.", "Gọi điện cho khách.", "Viết báo cáo."], a: 0, why: "Cô ấy nói: I will send the new agenda today." } ] },
-{ part: 3, title: "Hội thoại: đặt phòng khách sạn cho khách", script: "Man: I need a hotel room for our guest, Mr. Lee. Woman: When will he arrive? Man: On Monday evening. He will stay two nights. Woman: I will book a single room with breakfast.", qs: [
+{ part: 3, title: "Hội thoại: đặt phòng khách sạn cho khách", script: "Man: I need a hotel room for our guest, Mr. Lee. Woman: When will he arrive? Man: On Monday evening. He will stay two nights. Woman: I will book a single room with breakfast. Man: Thank you. Mr. Lee will come from Korea. Woman: I see. Please ask him to bring his passport. Man: Certainly. I will call him by telephone today. Woman: Good. A single room is cheap and clean. Man: Thank you very much.", qs: [
 { q: "Khách sẽ tới khi nào?", o: ["Tối thứ Hai.", "Sáng thứ Hai.", "Tối thứ Sáu.", "Sáng Chủ nhật."], a: 0, why: "Người đàn ông nói: On Monday evening." },
 { q: "Khách sẽ ở lại bao lâu?", o: ["Một đêm.", "Hai đêm.", "Ba đêm.", "Một tuần."], a: 1, why: "Đoạn nói: He will stay two nights." },
 { q: "Người phụ nữ sẽ đặt phòng loại nào?", o: ["Phòng đôi, không ăn sáng.", "Phòng đơn, có ăn sáng.", "Phòng đôi, có ăn sáng.", "Phòng đơn, không ăn sáng."], a: 1, why: "Cô ấy nói: I will book a single room with breakfast." } ] },
-{ part: 3, title: "Hội thoại: xin nghỉ phép một ngày", script: "Woman: I would like to take Friday off. I have a doctor's appointment. Man: No problem. Please send me an email. Woman: Thank you. I will send it today.", qs: [
+{ part: 3, title: "Hội thoại: xin nghỉ phép một ngày", script: "Woman: I would like to take Friday off. I have a doctor's appointment. Man: No problem. Please send me an email. Woman: Thank you. I will send it today. Man: What is the date of your appointment? Woman: It is on Friday morning. I will take a vacation next month, but on Friday I only need one day off. Man: I see. Please do not wait until the last minute. Woman: I will send it today. Thank you.", qs: [
 { q: "Người phụ nữ muốn nghỉ khi nào?", o: ["Thứ Năm.", "Thứ Sáu.", "Thứ Hai.", "Thứ Bảy."], a: 1, why: "Cô ấy nói: take Friday off." },
 { q: "Vì sao cô ấy xin nghỉ?", o: ["Đi khám bác sĩ.", "Đi du lịch.", "Đi họp.", "Đi học."], a: 0, why: "Cô ấy nói: I have a doctor's appointment." },
 { q: "Người đàn ông yêu cầu cô ấy làm gì?", o: ["Gửi email.", "Gọi điện.", "Viết báo cáo.", "Đặt phòng."], a: 0, why: "Anh ấy nói: Please send me an email." } ] },
-{ part: 3, title: "Hội thoại: gọi món ăn trưa", script: "Man: What would you like for lunch? Woman: I would like a sandwich and a cup of tea. Man: Good. The restaurant is near the office. Woman: Let's go at 12 o'clock.", qs: [
+{ part: 3, title: "Hội thoại: gọi món ăn trưa", script: "Man: What would you like for lunch? Woman: I would like a sandwich and a cup of tea. Man: Good. The restaurant is near the office. The restaurant has soup, rice, fruit, and juice on the menu. Woman: That sounds good. They also give you chopsticks and a spoon. Man: Yes. I like this restaurant. Woman: Let's go at 12 o'clock.", qs: [
 { q: "Người phụ nữ muốn ăn gì?", o: ["Cơm và cà phê.", "Bánh mì và một tách trà.", "Phở và nước cam.", "Mì và cà phê."], a: 1, why: "Cô ấy nói: a sandwich and a cup of tea." },
 { q: "Nhà hàng ở đâu?", o: ["Gần văn phòng.", "Xa văn phòng.", "Ở tầng hai.", "Ở sân bay."], a: 0, why: "Người đàn ông nói: The restaurant is near the office." },
 { q: "Họ sẽ đi ăn lúc nào?", o: ["11 giờ.", "12 giờ.", "1 giờ.", "2 giờ."], a: 1, why: "Cô ấy nói: Let's go at 12 o'clock." } ] },
-{ part: 4, title: "Thông báo: giờ mở cửa văn phòng", script: "Good morning. The office will open at 8 a.m. from Monday to Friday. On Saturday, the office will open at 9 a.m. The office is closed on Sunday. Thank you.", qs: [
+{ part: 4, title: "Thông báo: giờ mở cửa văn phòng", script: "Good morning. The office will open at 8 a.m. from Monday to Friday. On Saturday, the office will open at 9 a.m. The office is closed on Sunday. Please lock the door with your key when you leave. There is a window near the front desk, and the new screen shows the office hours. Please bring a pen to write your name in the book. The timer on the door will ring at 8 a.m. Thank you.", qs: [
 { q: "Văn phòng mở cửa lúc mấy giờ từ thứ Hai tới thứ Sáu?", o: ["7 giờ sáng.", "8 giờ sáng.", "9 giờ sáng.", "10 giờ sáng."], a: 1, why: "Thông báo nói: open at 8 a.m. from Monday to Friday." },
 { q: "Thứ Bảy văn phòng mở cửa lúc mấy giờ?", o: ["8 giờ sáng.", "9 giờ sáng.", "10 giờ sáng.", "Không mở cửa."], a: 1, why: "Thông báo nói: On Saturday, the office will open at 9 a.m." },
 { q: "Văn phòng đóng cửa ngày nào?", o: ["Thứ Bảy.", "Chủ nhật.", "Thứ Hai.", "Thứ Sáu."], a: 1, why: "Thông báo nói: The office is closed on Sunday." } ] },
-{ part: 4, title: "Thông báo: lịch xe buýt ra sân bay", script: "Attention, please. The bus to the airport will leave every 30 minutes from 6 a.m. The ticket costs 50,000 dong. Please buy your ticket at the front desk. Thank you.", qs: [
+{ part: 4, title: "Thông báo: lịch xe buýt ra sân bay", script: "Attention, please. The bus to the airport will leave every 30 minutes from 6 a.m. The ticket costs 50,000 dong. Please buy your ticket at the front desk. The bus stops at the airport gate, and you can see a plane. Please check the map to find the bus stop. At the airport, please go through security early. The bus ticket is not expensive, and it is much cheaper than a taxi. Thank you.", qs: [
 { q: "Xe buýt ra sân bay chạy mấy phút một chuyến?", o: ["15 phút.", "30 phút.", "45 phút.", "60 phút."], a: 1, why: "Thông báo nói: every 30 minutes." },
 { q: "Xe bắt đầu chạy từ lúc nào?", o: ["5 giờ sáng.", "6 giờ sáng.", "7 giờ sáng.", "8 giờ sáng."], a: 1, why: "Thông báo nói: from 6 a.m." },
 { q: "Vé xe giá bao nhiêu?", o: ["30.000 đồng.", "50.000 đồng.", "100.000 đồng.", "150.000 đồng."], a: 1, why: "Thông báo nói: The ticket costs 50,000 dong." } ] },
-{ part: 4, title: "Tin nhắn thoại: dời cuộc hẹn", script: "Hi, Anna. This is Mr. Lee. I am sorry, but I cannot meet you at 10 a.m. tomorrow. Can we meet at 2 p.m. instead? Please call me back. Thank you.", qs: [
+{ part: 4, title: "Tin nhắn thoại: dời cuộc hẹn", script: "Hi, Anna. This is Mr. Lee. I am sorry, but I cannot meet you at 10 a.m. tomorrow. Can we meet at 2 p.m. instead? Please call me back. I am free at 2 p.m., and I will listen to your plan then. Please call me right now if you have a question. I will wait for your call. Thank you.", qs: [
 { q: "Ai để lại tin nhắn?", o: ["Anna.", "Ông Lee.", "Cô Hoa.", "Anh Nam."], a: 1, why: "Tin nhắn nói: This is Mr. Lee." },
 { q: "Ông Lee không gặp được Anna lúc nào?", o: ["10 giờ sáng mai.", "2 giờ chiều mai.", "10 giờ sáng nay.", "2 giờ chiều nay."], a: 0, why: "Ông ấy nói: I cannot meet you at 10 a.m. tomorrow." },
 { q: "Ông Lee muốn gặp lại lúc nào?", o: ["10 giờ sáng.", "11 giờ sáng.", "2 giờ chiều.", "3 giờ chiều."], a: 2, why: "Ông ấy nói: Can we meet at 2 p.m. instead?" } ] },
-{ part: 4, title: "Quảng cáo: khóa học tiếng Anh buổi tối", script: "Do you want to speak English at work? Join our evening English course. Classes are on Monday and Wednesday from 6 p.m. to 8 p.m. The course costs 2 million dong for 10 weeks. Call us today.", qs: [
+{ part: 4, title: "Quảng cáo: khóa học tiếng Anh buổi tối", script: "Do you want to speak English at work? Join our evening English course. Classes are on Monday and Wednesday from 6 p.m. to 8 p.m. The course costs 2 million dong for 10 weeks. Call us today. Do not be nervous when you speak English. Every mistake helps you learn. You can make new friends in the class. You may come later this week to see the class. Our teacher is nice and kind.", qs: [
 { q: "Khóa học dạy môn gì?", o: ["Tiếng Anh.", "Tiếng Trung.", "Tin học.", "Kế toán."], a: 0, why: "Quảng cáo nói: evening English course." },
 { q: "Lớp học vào những ngày nào?", o: ["Thứ Hai và thứ Tư.", "Thứ Ba và thứ Năm.", "Thứ Bảy và Chủ nhật.", "Thứ Hai và thứ Sáu."], a: 0, why: "Quảng cáo nói: on Monday and Wednesday." },
 { q: "Khóa học kéo dài bao lâu?", o: ["5 tuần.", "8 tuần.", "10 tuần.", "12 tuần."], a: 2, why: "Quảng cáo nói: 2 million dong for 10 weeks." } ] }
@@ -59636,42 +60162,42 @@ var TC_READ_ADD_A1 = [
 { part: 5, title: "Hoàn thành câu: giới từ", passage: "", qs: [ { q: "The new office is ___ the second floor.", o: ["in", "on", "at", "of"], a: 1, why: "Tầng → “on the second floor”." } ] },
 { part: 5, title: "Hoàn thành câu: so sánh", passage: "", qs: [ { q: "This report is ___ than the old one.", o: ["good", "better", "best", "well"], a: 1, why: "So sánh hơn với “than” → “better”." } ] },
 { part: 5, title: "Hoàn thành câu: quá khứ", passage: "", qs: [ { q: "The package ___ yesterday afternoon.", o: ["was delivered", "delivered", "is delivering", "delivers"], a: 0, why: "“Yesterday” + bưu kiện được giao → bị động quá khứ: was delivered." } ] },
-{ part: 6, title: "Email: mời họp nhóm", passage: "Dear team, We will have a team meeting [1] Friday, June 14, at 10 a.m. in Room 2. Please [2] the report before the meeting. [4] If you cannot come, please [3] Anna by Thursday. Thank you for your time. Best regards, Mr. Lee.", passagev: "Kính gửi cả nhóm, Chúng ta sẽ họp nhóm [1] thứ Sáu, ngày 14 tháng 6, lúc 10 giờ sáng ở Phòng 2. Vui lòng [2] bản báo cáo trước cuộc họp. [4] Nếu bạn không tới được, vui lòng [3] Anna trước thứ Năm. Cảm ơn bạn đã dành thời gian. Trân trọng, ông Lee.", qs: [
+{ part: 6, title: "Email: mời họp nhóm", passage: "Dear team, We will have a team meeting [1] Friday, June 14, at 10 a.m. in Room 2. Please [2] the report before the meeting. [4] If you cannot come, please [3] Anna by Thursday. Please check the list of topics before the meeting. The report is almost done. Please follow each step in the report. The meeting will start on time. Please bring your notebook to the meeting. Thank you for your time. Best regards, Mr. Lee.", passagev: "Kính gửi cả nhóm, Chúng ta sẽ họp nhóm [1] thứ Sáu, ngày 14 tháng 6, lúc 10 giờ sáng ở Phòng 2. Vui lòng [2] bản báo cáo trước cuộc họp. [4] Nếu bạn không tới được, vui lòng [3] Anna trước thứ Năm. Cảm ơn bạn đã dành thời gian. Trân trọng, ông Lee.", qs: [
 { q: "Chỗ trống [1]:", o: ["in", "on", "at", "of"], a: 1, why: "Thứ trong tuần → “on Friday”." },
 { q: "Chỗ trống [2]:", o: ["reading", "read", "reads", "to read"], a: 1, why: "Sau “please” cần động từ nguyên mẫu: read." },
 { q: "Chỗ trống [3]:", o: ["tells", "tell", "telling", "told"], a: 1, why: "Sau “please” cần động từ nguyên mẫu: tell." },
 { q: "Câu nào sau đây phù hợp nhất để điền vào chỗ trống [4]?", o: ["The office will be closed on Friday.", "We will discuss the new sales plan.", "Please do not bring your report.", "The meeting was cancelled last week."], a: 1, why: "Câu này nối ý: họp nhóm để bàn kế hoạch bán hàng mới — hợp với yêu cầu đọc báo cáo trước cuộc họp. Các câu còn lại mâu thuẫn với thư mời họp (văn phòng đóng cửa, đừng mang báo cáo, họp đã hủy)." } ] },
-{ part: 6, title: "Thông báo: đóng cửa bảo trì ngày thứ Bảy", passage: "All staff: The office will be closed [1] Saturday for maintenance. Please save your work [2] leaving on Friday. The office will open [3] on Monday at 8 a.m. [4] If you have questions, please call the office manager. Thank you for your understanding.", passagev: "Gửi toàn thể nhân viên: Văn phòng sẽ đóng cửa [1] thứ Bảy để bảo trì. Vui lòng lưu công việc của bạn [2] rời đi vào thứ Sáu. Văn phòng sẽ mở cửa [3] vào thứ Hai lúc 8 giờ sáng. [4] Nếu có thắc mắc, vui lòng gọi quản lý văn phòng. Cảm ơn sự thông cảm của bạn.", qs: [
+{ part: 6, title: "Thông báo: đóng cửa bảo trì ngày thứ Bảy", passage: "All staff: The office will be closed [1] Saturday for maintenance. Please save your work [2] leaving on Friday. The office will open [3] on Monday at 8 a.m. [4] If you have questions, please call the office manager. The office is dirty after the week. Please wash your hands with soap and water. Please use a towel to dry the desk. Please keep your desk tidy. There is a lot of dust, so please clean the desks on Friday. Thank you for your understanding.", passagev: "Gửi toàn thể nhân viên: Văn phòng sẽ đóng cửa [1] thứ Bảy để bảo trì. Vui lòng lưu công việc của bạn [2] rời đi vào thứ Sáu. Văn phòng sẽ mở cửa [3] vào thứ Hai lúc 8 giờ sáng. [4] Nếu có thắc mắc, vui lòng gọi quản lý văn phòng. Cảm ơn sự thông cảm của bạn.", qs: [
 { q: "Chỗ trống [1]:", o: ["in", "on", "at", "of"], a: 1, why: "Thứ trong tuần → “on Saturday”." },
 { q: "Chỗ trống [2]:", o: ["before", "after", "during", "between"], a: 0, why: "Lưu việc trước khi rời đi → “before leaving”." },
 { q: "Chỗ trống [3]:", o: ["again", "ago", "already", "yet"], a: 0, why: "Mở cửa trở lại → “open again on Monday”." },
 { q: "Câu nào sau đây phù hợp nhất để điền vào chỗ trống [4]?", o: ["The office will stay open all weekend.", "Please come to the office on Saturday.", "Please take your personal things home on Friday.", "The office will never open again."], a: 2, why: "Câu này hợp mạch: văn phòng đóng cửa thứ Bảy để bảo trì nên phải mang đồ cá nhân về trước — nối ý lưu việc rồi rời đi với mở cửa lại thứ Hai. Các câu còn lại mâu thuẫn với thông báo đóng cửa." } ] },
-{ part: 6, title: "Email: đặt văn phòng phẩm", passage: "Dear Ms. Hoa, We would like to order 10 pens, 5 notebooks, and 2 boxes [1] paper. Please send the goods [2] our office by Friday. The total price is 500,000 dong. [4] We will pay [3] bank transfer. Please confirm the order by email. Thank you, Anna.", passagev: "Kính gửi cô Hoa, Chúng tôi muốn đặt 10 cây bút, 5 quyển vở và 2 hộp [1] giấy. Vui lòng gửi hàng [2] văn phòng chúng tôi trước thứ Sáu. Tổng giá là 500.000 đồng. [4] Chúng tôi sẽ trả [3] chuyển khoản ngân hàng. Vui lòng xác nhận đơn hàng qua email. Cảm ơn, Anna.", qs: [
+{ part: 6, title: "Email: đặt văn phòng phẩm", passage: "Dear Ms. Hoa, We would like to order 10 pens, 5 notebooks, and 2 boxes [1] paper. Please send the goods [2] our office by Friday. The total price is 500,000 dong. [4] We will pay [3] bank transfer. Please confirm the order by email. Please also send a new plug and a cable for the printer. We will use the shredder for old papers next month. Please put the new paper in the tray. The pens are for the whole team. Thank you, Anna.", passagev: "Kính gửi cô Hoa, Chúng tôi muốn đặt 10 cây bút, 5 quyển vở và 2 hộp [1] giấy. Vui lòng gửi hàng [2] văn phòng chúng tôi trước thứ Sáu. Tổng giá là 500.000 đồng. [4] Chúng tôi sẽ trả [3] chuyển khoản ngân hàng. Vui lòng xác nhận đơn hàng qua email. Cảm ơn, Anna.", qs: [
 { q: "Chỗ trống [1]:", o: ["with", "for", "of", "by"], a: 2, why: "“Boxes of paper” — hộp giấy." },
 { q: "Chỗ trống [2]:", o: ["at", "to", "in", "on"], a: 1, why: "Gửi hàng tới nơi → “to our office”." },
 { q: "Chỗ trống [3]:", o: ["by", "with", "for", "in"], a: 0, why: "Trả bằng phương thức → “by bank transfer”." },
 { q: "Câu nào sau đây phù hợp nhất để điền vào chỗ trống [4]?", o: ["Please send the invoice with the goods.", "We do not need any pens.", "Please cancel our order.", "We will not pay for the goods."], a: 0, why: "Câu này hợp mạch thư đặt hàng: sau giá tiền, nhắc gửi hóa đơn cùng hàng — nối ý giá tiền với thanh toán. Các câu còn lại mâu thuẫn với đơn đặt hàng." } ] },
-{ part: 6, title: "Memo: lịch làm việc tuần sau", passage: "Team, Next week, we will work [1] the new project. Anna will write the report, and Nam will check the numbers. Please send your part [2] Anna by Wednesday. [4] We will meet [3] Thursday at 2 p.m. to talk about the report. Thank you all for your hard work.", passagev: "Cả nhóm, Tuần sau, chúng ta sẽ làm việc [1] dự án mới. Anna sẽ viết báo cáo, Nam sẽ kiểm tra số liệu. Vui lòng gửi phần của bạn [2] Anna trước thứ Tư. [4] Chúng ta sẽ họp [3] thứ Năm lúc 2 giờ chiều để bàn về báo cáo. Cảm ơn tất cả các bạn đã làm việc chăm chỉ.", qs: [
+{ part: 6, title: "Memo: lịch làm việc tuần sau", passage: "Team, Next week, we will work [1] the new project. Anna will write the report, and Nam will check the numbers. Please send your part [2] Anna by Wednesday. [4] We will meet [3] Thursday at 2 p.m. to talk about the report. Anna is senior, and Nam is a junior helper. Our new partner will join us next week. Please help the newcomer with the report. The project is important for our team. Thank you all for your hard work.", passagev: "Cả nhóm, Tuần sau, chúng ta sẽ làm việc [1] dự án mới. Anna sẽ viết báo cáo, Nam sẽ kiểm tra số liệu. Vui lòng gửi phần của bạn [2] Anna trước thứ Tư. [4] Chúng ta sẽ họp [3] thứ Năm lúc 2 giờ chiều để bàn về báo cáo. Cảm ơn tất cả các bạn đã làm việc chăm chỉ.", qs: [
 { q: "Chỗ trống [1]:", o: ["in", "on", "at", "of"], a: 1, why: "Làm việc về dự án → “work on the new project”." },
 { q: "Chỗ trống [2]:", o: ["at", "to", "in", "on"], a: 1, why: "Gửi cho ai → “send your part to Anna”." },
 { q: "Chỗ trống [3]:", o: ["in", "on", "at", "of"], a: 1, why: "Thứ trong tuần → “on Thursday”." },
 { q: "Câu nào sau đây phù hợp nhất để điền vào chỗ trống [4]?", o: ["There will be no meeting next week.", "Please do not send your part to Anna.", "The project was cancelled last month.", "The report must be ready before the meeting."], a: 3, why: "Câu này nối ý: gửi phần của mình trước thứ Tư vì báo cáo phải xong trước buổi họp thứ Năm. Các câu còn lại mâu thuẫn với lịch làm việc tuần sau." } ] },
-{ part: 7, title: "Email: nhắc lịch họp", passage: "Dear team, This is a reminder about our meeting on Friday, June 14, at 10 a.m. in Room 2. Please bring your report. The meeting will finish at 11 a.m. If you cannot come, please tell Anna. Thank you, Mr. Lee.", passagev: "Kính gửi cả nhóm, Đây là lời nhắc về cuộc họp thứ Sáu, ngày 14 tháng 6, lúc 10 giờ sáng ở Phòng 2. Vui lòng mang theo báo cáo. Cuộc họp sẽ kết thúc lúc 11 giờ sáng. Nếu bạn không tới được, vui lòng báo Anna. Cảm ơn, ông Lee.", qs: [
+{ part: 7, title: "Email: nhắc lịch họp", passage: "Dear team, This is a reminder about our meeting on Friday, June 14, at 10 a.m. in Room 2. Please bring your report. The meeting will finish at 11 a.m. If you cannot come, please tell Anna. The meeting is due to start at 10 a.m. Please smile when you meet the team. If you have not sent your report yet, please send it today. Please come on time. The meeting is important for the whole team. Thank you, Mr. Lee.", passagev: "Kính gửi cả nhóm, Đây là lời nhắc về cuộc họp thứ Sáu, ngày 14 tháng 6, lúc 10 giờ sáng ở Phòng 2. Vui lòng mang theo báo cáo. Cuộc họp sẽ kết thúc lúc 11 giờ sáng. Nếu bạn không tới được, vui lòng báo Anna. Cảm ơn, ông Lee.", qs: [
 { q: "Cuộc họp diễn ra khi nào?", o: ["Thứ Sáu, 14/6, 10 giờ sáng.", "Thứ Năm, 14/6, 10 giờ sáng.", "Thứ Sáu, 14/6, 2 giờ chiều.", "Thứ Hai, 14/6, 10 giờ sáng."], a: 0, why: "Email ghi rõ: Friday, June 14, at 10 a.m." },
 { q: "Cuộc họp ở đâu?", o: ["Phòng 2.", "Phòng 3.", "Phòng họp lớn.", "Văn phòng cô Hoa."], a: 0, why: "Email ghi rõ: in Room 2." },
 { q: "Người tham dự cần mang theo gì?", o: ["Báo cáo.", "Máy tính.", "Bút.", "Hóa đơn."], a: 0, why: "Email ghi rõ: Please bring your report." },
 { q: "Nếu không tới được thì phải làm gì?", o: ["Báo Anna.", "Gọi cho ông Lee.", "Gửi email cho cả nhóm.", "Không cần làm gì."], a: 0, why: "Email ghi rõ: please tell Anna." } ] },
-{ part: 7, title: "Thông báo: giờ mở cửa thư viện công ty", passage: "LIBRARY NOTICE: From June 1, the library will open from 8 a.m. to 6 p.m. every day. Staff can borrow up to 3 books for 14 days. Please return books on time. Thank you, Company Library.", passagev: "THÔNG BÁO THƯ VIỆN: Từ 1/6, thư viện mở cửa từ 8 giờ sáng tới 6 giờ tối hằng ngày. Nhân viên được mượn tối đa 3 cuốn trong 14 ngày. Vui lòng trả sách đúng hạn. Cảm ơn, Thư viện Công ty.", qs: [
+{ part: 7, title: "Thông báo: giờ mở cửa thư viện công ty", passage: "LIBRARY NOTICE: From June 1, the library will open from 8 a.m. to 6 p.m. every day. Staff can borrow up to 3 books for 14 days. Please return books on time. The library has many old books. Please check the size of the book before you borrow it. Please sign the book when you borrow it. The library has good light and is quiet. Please be quiet in the library. Thank you, Company Library.", passagev: "THÔNG BÁO THƯ VIỆN: Từ 1/6, thư viện mở cửa từ 8 giờ sáng tới 6 giờ tối hằng ngày. Nhân viên được mượn tối đa 3 cuốn trong 14 ngày. Vui lòng trả sách đúng hạn. Cảm ơn, Thư viện Công ty.", qs: [
 { q: "Thư viện mở cửa từ mấy giờ tới mấy giờ?", o: ["8 giờ sáng tới 6 giờ tối.", "9 giờ sáng tới 5 giờ chiều.", "8 giờ sáng tới 9 giờ tối.", "7 giờ sáng tới 6 giờ tối."], a: 0, why: "Thông báo ghi rõ: from 8 a.m. to 6 p.m." },
 { q: "Nhân viên được mượn tối đa mấy cuốn?", o: ["2 cuốn.", "3 cuốn.", "5 cuốn.", "10 cuốn."], a: 1, why: "Thông báo ghi rõ: up to 3 books." },
 { q: "Nhân viên được mượn sách trong bao lâu?", o: ["7 ngày.", "14 ngày.", "30 ngày.", "3 ngày."], a: 1, why: "Thông báo ghi rõ: for 14 days." },
 { q: "Thông báo này của ai?", o: ["Thư viện Công ty.", "Phòng nhân sự.", "Quản lý.", "Nhà sách."], a: 0, why: "Cuối thông báo ghi: Company Library." } ] },
-{ part: 7, title: "Văn hóa công sở: chào hỏi buổi sáng ở Mỹ", passage: "In the US, people say “Good morning” and “How are you?” every day at work. This is just a friendly greeting. You do not need to tell your real health. A short answer is enough: “I am fine, thanks. And you?” Do not talk about money or politics in small talk. Talk about the weather, the weekend, or sports.", passagev: "Ở Mỹ, mọi người nói “Good morning” và “How are you?” mỗi ngày ở chỗ làm. Đây chỉ là câu chào thân thiện. Bạn không cần kể sức khỏe thật của mình. Đáp ngắn là đủ: “I am fine, thanks. And you?” Đừng nói về tiền bạc hay chính trị trong câu chuyện xã giao. Hãy nói về thời tiết, cuối tuần hay thể thao.", qs: [
+{ part: 7, title: "Văn hóa công sở: chào hỏi buổi sáng ở Mỹ", passage: "In the US, people say “Good morning” and “How are you?” every day at work. This is just a friendly greeting. You do not need to tell your real health. A short answer is enough: “I am fine, thanks. And you?” Do not talk about money or politics in small talk. Talk about the weather, the weekend, or sports. A good hobby is good for small talk. You can talk about a movie or football. Never talk about money or politics. Do not talk about your salary.", passagev: "Ở Mỹ, mọi người nói “Good morning” và “How are you?” mỗi ngày ở chỗ làm. Đây chỉ là câu chào thân thiện. Bạn không cần kể sức khỏe thật của mình. Đáp ngắn là đủ: “I am fine, thanks. And you?” Đừng nói về tiền bạc hay chính trị trong câu chuyện xã giao. Hãy nói về thời tiết, cuối tuần hay thể thao.", qs: [
 { q: "Ở Mỹ, người ta chào nhau thế nào mỗi ngày ở chỗ làm?", o: ["“Good morning” và “How are you?”", "“Goodbye” và “See you.”", "“Thank you” và “Sorry.”", "“Hello” và “Good night.”"], a: 0, why: "Bài ghi rõ: people say “Good morning” and “How are you?” every day at work." },
 { q: "Khi được hỏi “How are you?”, bạn nên trả lời thế nào?", o: ["Đáp ngắn: “I am fine, thanks.”", "Kể hết bệnh của mình.", "Hỏi lại về lương.", "Không trả lời."], a: 0, why: "Bài ghi rõ: A short answer is enough." },
 { q: "Không nên nói về chủ đề nào trong small talk?", o: ["Tiền bạc và chính trị.", "Thời tiết.", "Cuối tuần.", "Thể thao."], a: 0, why: "Bài ghi rõ: Do not talk about money or politics in small talk." },
 { q: "Nên nói về chủ đề nào trong small talk?", o: ["Thời tiết, cuối tuần, thể thao.", "Lương và tiền thưởng.", "Chính trị.", "Bệnh tật."], a: 0, why: "Bài ghi rõ: Talk about the weather, the weekend, or sports." } ] },
-{ part: 7, title: "Thông báo + email: đổi lịch giao hàng", passage: "Text 1 - Notice from the shop:\nNOTICE: The shop will be closed on Sunday, June 16, for maintenance. We will open again on Monday, June 17, at 9 a.m. Thank you for your understanding.\n\nText 2 - Email to Mr. Nam:\nDear Mr. Nam, Your goods will arrive on Monday, June 17, not Sunday, June 16. We are sorry for the delay. Thank you, City Shop.", passagev: "Văn bản 1 — Thông báo của cửa hàng: Cửa hàng sẽ đóng cửa Chủ nhật, 16/6, để bảo trì. Chúng tôi sẽ mở lại thứ Hai, 17/6, lúc 9 giờ sáng. Cảm ơn sự thông cảm của bạn.\n\nVăn bản 2 — Email gửi ông Nam: Hàng của ông sẽ tới thứ Hai, 17/6, không phải Chủ nhật, 16/6. Chúng tôi xin lỗi vì chậm trễ. Cảm ơn, Cửa hàng City.", qs: [
+{ part: 7, title: "Thông báo + email: đổi lịch giao hàng", passage: "Text 1 - Notice from the shop:\nNOTICE: The shop will be closed on Sunday, June 16, for maintenance. We will open again on Monday, June 17, at 9 a.m. Thank you for your understanding.\n\nText 2 - Email to Mr. Nam:\nDear Mr. Nam, Your goods will arrive on Monday, June 17, not Sunday, June 16. We are sorry for the delay. Please unpack the goods when they arrive. We will not cancel your order. We will unload the heavy carton on Monday. Please tell us if the goods are damaged. Thank you, City Shop.", passagev: "Văn bản 1 — Thông báo của cửa hàng: Cửa hàng sẽ đóng cửa Chủ nhật, 16/6, để bảo trì. Chúng tôi sẽ mở lại thứ Hai, 17/6, lúc 9 giờ sáng. Cảm ơn sự thông cảm của bạn.\n\nVăn bản 2 — Email gửi ông Nam: Hàng của ông sẽ tới thứ Hai, 17/6, không phải Chủ nhật, 16/6. Chúng tôi xin lỗi vì chậm trễ. Cảm ơn, Cửa hàng City.", qs: [
 { q: "Cửa hàng đóng cửa ngày nào?", o: ["Chủ nhật, 16/6.", "Thứ Hai, 17/6.", "Thứ Bảy, 15/6.", "Thứ Sáu, 14/6."], a: 0, why: "Văn bản 1 ghi rõ: closed on Sunday, June 16." },
 { q: "Cửa hàng mở lại lúc nào?", o: ["Thứ Hai, 17/6, 9 giờ sáng.", "Chủ nhật, 16/6, 9 giờ sáng.", "Thứ Hai, 17/6, 8 giờ sáng.", "Thứ Ba, 18/6, 9 giờ sáng."], a: 0, why: "Văn bản 1 ghi rõ: open again on Monday, June 17, at 9 a.m." },
 { q: "Hàng của ông Nam sẽ tới khi nào?", o: ["Thứ Hai, 17/6.", "Chủ nhật, 16/6.", "Thứ Bảy, 15/6.", "Thứ Ba, 18/6."], a: 0, why: "Văn bản 2 ghi rõ: Your goods will arrive on Monday, June 17." },
@@ -60681,51 +61207,51 @@ var TC_LISTEN_ADD_B_A1 = [
 { part: 2, title: "Hỏi–đáp: đồng phục", script: "What color is our new uniform?", qs: [ { q: "Đồng phục mới của công ty có màu gì?", o: ["Xanh và trắng.", "Đỏ và trắng.", "Đen và trắng."], a: 0, why: "Đáp án đúng: It is blue and white. — uniform = đồng phục; blue and white = màu xanh và màu trắng." } ] },
 { part: 2, title: "Hỏi–đáp: máy in hỏng", script: "Is the printer broken again?", qs: [ { q: "Máy in bị làm sao?", o: ["Máy in hết giấy.", "Máy in lại bị hỏng.", "Máy in hết mực."], a: 1, why: "Đáp án đúng: Yes, it is. — broken = bị hỏng; again = lại (đã hỏng nhiều lần). Người hỏi nói: Is the printer broken again?" } ] },
 { part: 2, title: "Hỏi–đáp: cuộc gọi nhỡ", script: "Did Mr. Nam call this morning?", qs: [ { q: "Ông Nam đã gọi điện lúc nào sáng nay?", o: ["Lúc 9 giờ.", "Lúc 8 giờ.", "Lúc 10 giờ."], a: 0, why: "Đáp án đúng: Yes, he called at 9 o'clock. — called = đã gọi điện; at 9 o'clock = lúc 9 giờ." } ] },
-{ part: 3, title: "Hội thoại: đặt hàng văn phòng phẩm", script: "Woman: I need to order some pens and notebooks for our office. Man: How many do you need? Woman: Ten pens and five notebooks, please. Man: I will order them today.", qs: [
+{ part: 3, title: "Hội thoại: đặt hàng văn phòng phẩm", script: "Woman: I need to order some pens and notebooks for our office. We are out of pens, and we have no notebooks in stock. Man: How many do you need? Woman: Ten pens and five notebooks, please. Man: I will order them today. Woman: Thank you. Our photocopier needs new ink, but today I only need pens and notebooks. Man: I will print the order form now.", qs: [
 { q: "Người phụ nữ muốn đặt mua gì?", o: ["Bút và vở.", "Máy tính và điện thoại.", "Bàn và ghế.", "Giấy và mực in."], a: 0, why: "Cô ấy nói: I need to order some pens and notebooks. — pens = bút; notebooks = vở." },
 { q: "Cô ấy cần bao nhiêu cây bút?", o: ["5 cây.", "10 cây.", "15 cây.", "20 cây."], a: 1, why: "Cô ấy nói: Ten pens and five notebooks. — ten = 10; five = 5, nên 5 là số vở, không phải số bút." },
 { q: "Người đàn ông sẽ làm gì hôm nay?", o: ["Đặt hàng.", "Đi mua sách.", "Viết báo cáo.", "Gọi điện cho khách."], a: 0, why: "Anh ấy nói: I will order them today. — will order = sẽ đặt hàng; them = bút và vở vừa nói." } ] },
-{ part: 3, title: "Hội thoại: hỏi về lương tháng", script: "Man: Excuse me, when will I get my salary this month? Woman: You will get it on Friday, the 5th. Man: Thank you. Can I get it in cash? Woman: No, we pay by bank transfer.", qs: [
+{ part: 3, title: "Hội thoại: hỏi về lương tháng", script: "Man: Excuse me, when will I get my salary this month? Woman: You will get it on Friday, the 5th. Payday is always on the 5th. Man: Thank you. Can I get it in cash? Woman: No, we pay by bank transfer. The money goes to your bank account. Man: I see. Do you know if I will get a raise this year? Woman: I do not know. You earn a good salary, and you are always paid on time.", qs: [
 { q: "Người đàn ông sẽ nhận lương vào ngày nào?", o: ["Thứ Năm, ngày 4.", "Thứ Sáu, ngày 5.", "Thứ Bảy, ngày 6.", "Thứ Hai, ngày 7."], a: 1, why: "Cô ấy nói: You will get it on Friday, the 5th. — get it = nhận lương; on Friday, the 5th = vào thứ Sáu, ngày 5." },
 { q: "Anh ấy muốn nhận lương bằng cách nào?", o: ["Tiền mặt.", "Chuyển khoản.", "Séc.", "Thẻ quà tặng."], a: 0, why: "Anh ấy hỏi: Can I get it in cash? — in cash = bằng tiền mặt. Câu này cho thấy anh ấy muốn nhận tiền mặt." },
 { q: "Công ty trả lương bằng cách nào?", o: ["Tiền mặt.", "Chuyển khoản ngân hàng.", "Séc.", "Thẻ quà tặng."], a: 1, why: "Cô ấy nói: No, we pay by bank transfer. — pay by bank transfer = trả bằng chuyển khoản ngân hàng." } ] },
-{ part: 3, title: "Hội thoại: xin nghỉ ốm", script: "Woman: Good morning, Mr. Brown. I am sick today, so I cannot come to work. Man: I am sorry to hear that. Please rest at home today. Woman: Thank you. I will call you again tomorrow morning.", qs: [
+{ part: 3, title: "Hội thoại: xin nghỉ ốm", script: "Woman: Good morning, Mr. Brown. I am sick today, so I cannot come to work. I have a headache and a cough, and I feel very tired. Man: I am sorry to hear that. Please rest at home today. Woman: Thank you. I will take some medicine and sleep all day. I will call you again tomorrow morning. Man: Take care. I hope you feel better soon.", qs: [
 { q: "Vì sao người phụ nữ không đi làm hôm nay?", o: ["Vì cô ấy bị ốm.", "Vì cô ấy đi du lịch.", "Vì cô ấy đi họp.", "Vì xe cô ấy bị hỏng."], a: 0, why: "Cô ấy nói: I am sick today, so I cannot come to work. — sick = bị ốm; cannot come to work = không thể đi làm." },
 { q: "Ông Brown bảo cô ấy làm gì?", o: ["Đi khám bác sĩ ngay.", "Nghỉ ngơi ở nhà hôm nay.", "Gửi email xin nghỉ.", "Đi làm buổi chiều."], a: 1, why: "Ông ấy nói: Please rest at home today. — rest at home = nghỉ ngơi ở nhà." },
 { q: "Cô ấy sẽ làm gì vào sáng mai?", o: ["Đi làm lại.", "Gọi lại cho ông Brown.", "Gửi email.", "Đi khám bác sĩ."], a: 1, why: "Cô ấy nói: I will call you again tomorrow morning. — will call you again = sẽ gọi lại cho ông." } ] },
-{ part: 3, title: "Hội thoại: mượn sách thư viện", script: "Man: Excuse me, can I borrow this book about computers? Woman: Yes, of course. You can keep it for two weeks. Man: Thank you. When must I return it? Woman: On June 20th, please.", qs: [
+{ part: 3, title: "Hội thoại: mượn sách thư viện", script: "Man: Excuse me, can I borrow this book about computers? Woman: Yes, of course. You can keep it for two weeks. Man: Thank you. When must I return it? Woman: On June 20th, please. Man: Thank you. I will send a letter to the library by mail. Woman: That is very polite of you. Please show your library card when you return the book. Man: I will reply to your letter next week.", qs: [
 { q: "Người đàn ông muốn mượn sách về chủ đề gì?", o: ["Về máy tính.", "Về nấu ăn.", "Về du lịch.", "Về lịch sử."], a: 0, why: "Anh ấy hỏi: can I borrow this book about computers? — borrow = mượn; about computers = về máy tính." },
 { q: "Anh ấy được giữ sách trong bao lâu?", o: ["Một tuần.", "Hai tuần.", "Ba tuần.", "Một tháng."], a: 1, why: "Cô ấy nói: You can keep it for two weeks. — keep it for two weeks = giữ sách trong hai tuần." },
 { q: "Anh ấy phải trả sách vào ngày nào?", o: ["Ngày 10 tháng 6.", "Ngày 15 tháng 6.", "Ngày 20 tháng 6.", "Ngày 25 tháng 6."], a: 2, why: "Cô ấy nói: On June 20th, please. — return it on June 20th = trả sách vào ngày 20 tháng 6." } ] },
-{ part: 3, title: "Hội thoại: đặt vé tàu đi công tác", script: "Woman: I would like two train tickets to Da Nang, please. Man: When do you want to go? Woman: On Friday morning, at 7 a.m. Man: The tickets cost 400,000 dong. Woman: Here you are.", qs: [
+{ part: 3, title: "Hội thoại: đặt vé tàu đi công tác", script: "Woman: I would like two train tickets to Da Nang, please. Man: When do you want to go? Woman: On Friday morning, at 7 a.m. Man: The tickets cost 400,000 dong. Woman: Here you are. Here is a 500,000 dong banknote. Man: Thank you. Here is your change: 100,000 dong. Woman: Thank you. I will keep the money in my wallet. Man: The train leaves from the station at 7 a.m. Woman: Good. I will not spend one cent more than the ticket price.", qs: [
 { q: "Người phụ nữ muốn mua vé tàu đi đâu?", o: ["Đi Hà Nội.", "Đi Đà Nẵng.", "Đi Huế.", "Đi Sài Gòn."], a: 1, why: "Cô ấy nói: two train tickets to Da Nang. — train tickets = vé tàu; to Da Nang = đi Đà Nẵng." },
 { q: "Cô ấy muốn đi lúc nào?", o: ["Sáng thứ Sáu, 7 giờ.", "Chiều thứ Sáu, 7 giờ.", "Sáng thứ Bảy, 7 giờ.", "Sáng thứ Năm, 7 giờ."], a: 0, why: "Cô ấy nói: On Friday morning, at 7 a.m. — Friday morning = sáng thứ Sáu; at 7 a.m. = lúc 7 giờ sáng." },
 { q: "Vé tàu giá bao nhiêu?", o: ["200.000 đồng.", "300.000 đồng.", "400.000 đồng.", "500.000 đồng."], a: 2, why: "Người đàn ông nói: The tickets cost 400,000 dong. — cost = có giá; 400,000 dong = 400.000 đồng (cho 2 vé)." } ] },
-{ part: 3, title: "Hội thoại: hỏi đường tới chi nhánh mới", script: "Man: Excuse me, how can I get to the new branch office? Woman: Go straight, then turn left at the bank. The office is next to the post office. Man: Thank you very much. Woman: You are welcome.", qs: [
+{ part: 3, title: "Hội thoại: hỏi đường tới chi nhánh mới", script: "Man: Excuse me, how can I get to the new branch office? Woman: Go straight, then turn left at the bank. The office is next to the post office. Man: Thank you very much. Woman: You are welcome. The office is on the ground floor, and there is a park in front. Man: Is there a lift in the building? Woman: Yes. The lift is near the entrance. There is a lot of space for cars.", qs: [
 { q: "Người đàn ông muốn đi đâu?", o: ["Tới chi nhánh mới.", "Tới ngân hàng.", "Tới bưu điện.", "Tới nhà ga."], a: 0, why: "Anh ấy hỏi: how can I get to the new branch office? — branch office = chi nhánh; get to = đi tới." },
 { q: "Anh ấy phải rẽ ở đâu?", o: ["Rẽ phải ở ngân hàng.", "Rẽ trái ở ngân hàng.", "Rẽ trái ở bưu điện.", "Đi thẳng qua bưu điện."], a: 1, why: "Cô ấy nói: Go straight, then turn left at the bank. — go straight = đi thẳng; turn left = rẽ trái; at the bank = ở ngân hàng." },
 { q: "Chi nhánh mới ở cạnh đâu?", o: ["Cạnh ngân hàng.", "Cạnh bưu điện.", "Cạnh nhà ga.", "Cạnh trường học."], a: 1, why: "Cô ấy nói: The office is next to the post office. — next to = ở cạnh; post office = bưu điện." } ] },
-{ part: 4, title: "Thông báo: lịch nghỉ lễ", script: "Good afternoon. Our office will be closed for the New Year holiday from December 31st to January 2nd. We will open again on January 3rd. Happy New Year to everyone. Thank you.", qs: [
+{ part: 4, title: "Thông báo: lịch nghỉ lễ", script: "Good afternoon. Our office will be closed for the New Year holiday from December 31st to January 2nd. We will open again on January 3rd. Happy New Year to everyone. The holiday is at the end of the year, and it is a long holiday for every family. Many people visit a friend during the holiday. The New Year is a big festival in our country, and we wish you a happy new year. Thank you.", qs: [
 { q: "Văn phòng nghỉ lễ từ ngày nào tới ngày nào?", o: ["Từ 30/12 tới 01/01.", "Từ 31/12 tới 02/01.", "Từ 01/01 tới 03/01.", "Từ 25/12 tới 31/12."], a: 1, why: "Thông báo nói: closed for the New Year holiday from December 31st to January 2nd. — from... to... = từ... tới...; New Year holiday = kỳ nghỉ Tết Dương lịch." },
 { q: "Văn phòng mở cửa lại vào ngày nào?", o: ["Ngày 1 tháng 1.", "Ngày 2 tháng 1.", "Ngày 3 tháng 1.", "Ngày 4 tháng 1."], a: 2, why: "Thông báo nói: We will open again on January 3rd. — open again = mở cửa lại." },
 { q: "Đây là kỳ nghỉ lễ nào?", o: ["Lễ Giáng sinh.", "Tết Dương lịch.", "Lễ Quốc khánh.", "Tết Âm lịch."], a: 1, why: "Thông báo nói: the New Year holiday — New Year = năm mới; kỳ nghỉ từ 31/12 tới 02/01 là dịp Tết Dương lịch." } ] },
-{ part: 4, title: "Thông báo: quy định mới về giờ làm", script: "Attention, please. From next Monday, our working hours will change. We will start work at 8 a.m. and finish at 5 p.m. Lunch break is from 12 p.m. to 1 p.m. Thank you.", qs: [
+{ part: 4, title: "Thông báo: quy định mới về giờ làm", script: "Attention, please. From next Monday, our working hours will change. We will start work at 8 a.m. and finish at 5 p.m. Lunch break is from 12 p.m. to 1 p.m. Please check the new roster on the wall. We will take turns to work on Saturday, and the manager will control the new hours. Many people work from home, so please use the remote control for the meeting room screen. Thank you.", qs: [
 { q: "Từ khi nào giờ làm việc thay đổi?", o: ["Từ thứ Hai tuần này.", "Từ thứ Hai tuần sau.", "Từ thứ Sáu tuần này.", "Từ tháng sau."], a: 1, why: "Thông báo nói: From next Monday, our working hours will change. — next Monday = thứ Hai tuần sau; working hours = giờ làm việc." },
 { q: "Mọi người bắt đầu làm việc lúc mấy giờ?", o: ["8 giờ sáng.", "7 giờ sáng.", "9 giờ sáng.", "10 giờ sáng."], a: 0, why: "Thông báo nói: We will start work at 8 a.m. — start work = bắt đầu làm việc; at 8 a.m. = lúc 8 giờ sáng." },
 { q: "Giờ nghỉ trưa là từ mấy giờ tới mấy giờ?", o: ["Từ 11 giờ tới 12 giờ.", "Từ 12 giờ tới 1 giờ.", "Từ 1 giờ tới 2 giờ.", "Từ 12 giờ tới 2 giờ."], a: 1, why: "Thông báo nói: Lunch break is from 12 p.m. to 1 p.m. — lunch break = giờ nghỉ trưa; 12 p.m. = 12 giờ trưa." } ] },
-{ part: 4, title: "Tin nhắn thoại: đơn hàng đã sẵn sàng", script: "Hello, Ms. Lan. This is Anna from ABC Office Store. Your order of 20 pens is ready. You can pick it up at our store tomorrow morning. Please call us if you have any questions. Thank you.", qs: [
+{ part: 4, title: "Tin nhắn thoại: đơn hàng đã sẵn sàng", script: "Hello, Ms. Lan. This is Anna from ABC Office Store. Your order of 20 pens is ready. You can pick it up at our store tomorrow morning. Please call us if you have any questions. I will leave a message on your phone if you do not answer. Please speak slowly, because the phone line is not clear. Thank you for calling our store. If you hear the phone ring, please answer it. Thank you.", qs: [
 { q: "Ai để lại tin nhắn này?", o: ["Cô Lan.", "Anna ở cửa hàng ABC.", "Ông Nam.", "Cô Hoa."], a: 1, why: "Cô ấy nói: This is Anna from ABC Office Store. — from ABC Office Store = ở cửa hàng văn phòng phẩm ABC." },
 { q: "Đơn hàng của cô Lan gồm những gì?", o: ["20 cây bút.", "20 quyển vở.", "10 cây bút.", "20 cái bàn."], a: 0, why: "Tin nhắn nói: Your order of 20 pens is ready. — order of 20 pens = đơn hàng 20 cây bút; is ready = đã sẵn sàng." },
 { q: "Cô Lan có thể tới lấy hàng khi nào?", o: ["Chiều nay.", "Sáng mai.", "Chiều mai.", "Tuần sau."], a: 1, why: "Tin nhắn nói: You can pick it up at our store tomorrow morning. — pick it up = tới lấy hàng; tomorrow morning = sáng mai." } ] },
-{ part: 4, title: "Quảng cáo: khóa học máy tính", script: "Do you want to learn computers? Join our computer course for beginners. Classes are on Tuesday and Thursday evenings from 7 p.m. to 9 p.m. The course costs 1 million 500 thousand dong for 8 weeks. Call us today.", qs: [
+{ part: 4, title: "Quảng cáo: khóa học máy tính", script: "Do you want to learn computers? Join our computer course for beginners. Classes are on Tuesday and Thursday evenings from 7 p.m. to 9 p.m. The course costs 1 million 500 thousand dong for 8 weeks. You will learn to use a mouse and a scanner. The class has internet, and you can visit our website to see the lessons. Please click on the desktop to open the course. Call us today.", qs: [
 { q: "Khóa học này dạy cho ai?", o: ["Cho người mới bắt đầu.", "Cho người đã giỏi máy tính.", "Cho trẻ em.", "Cho giáo viên."], a: 0, why: "Quảng cáo nói: our computer course for beginners. — for beginners = cho người mới bắt đầu; computer course = khóa học máy tính." },
 { q: "Lớp học vào những buổi tối nào?", o: ["Thứ Hai và thứ Tư.", "Thứ Ba và thứ Năm.", "Thứ Sáu và thứ Bảy.", "Thứ Bảy và Chủ nhật."], a: 1, why: "Quảng cáo nói: Classes are on Tuesday and Thursday evenings. — Tuesday and Thursday = thứ Ba và thứ Năm." },
 { q: "Khóa học kéo dài bao lâu?", o: ["6 tuần.", "8 tuần.", "10 tuần.", "12 tuần."], a: 1, why: "Quảng cáo nói: for 8 weeks. — 8 weeks = 8 tuần." } ] },
-{ part: 4, title: "Thông báo: họp toàn công ty", script: "Good morning, everyone. There will be a company meeting on Friday at 3 p.m. in the big meeting room. All staff must attend. Please bring your notebooks. Thank you.", qs: [
+{ part: 4, title: "Thông báo: họp toàn công ty", script: "Good morning, everyone. There will be a company meeting on Friday at 3 p.m. in the big meeting room. All staff must attend. Please bring your notebooks. Our director will speak first, and the secretary will write the notes. Every coworker in the group must come. Each member of the team should bring one idea. Our team leader will ask questions at the end. Thank you.", qs: [
 { q: "Cuộc họp toàn công ty diễn ra khi nào?", o: ["Thứ Năm lúc 3 giờ chiều.", "Thứ Sáu lúc 3 giờ chiều.", "Thứ Sáu lúc 10 giờ sáng.", "Thứ Hai lúc 3 giờ chiều."], a: 1, why: "Thông báo nói: There will be a company meeting on Friday at 3 p.m. — company meeting = cuộc họp toàn công ty; at 3 p.m. = lúc 3 giờ chiều." },
 { q: "Cuộc họp diễn ra ở đâu?", o: ["Ở phòng họp lớn.", "Ở phòng họp nhỏ.", "Ở văn phòng sếp.", "Ở căn-tin."], a: 0, why: "Thông báo nói: in the big meeting room. — big meeting room = phòng họp lớn." },
 { q: "Mọi người phải mang theo gì?", o: ["Máy tính.", "Vở ghi chép.", "Điện thoại.", "Thẻ nhân viên."], a: 1, why: "Thông báo nói: Please bring your notebooks. — bring your notebooks = mang theo vở ghi chép; all staff must attend = mọi nhân viên đều phải dự." } ] },
-{ part: 4, title: "Hướng dẫn: an toàn khi có cháy", script: "Attention, please. In case of fire, please stay calm. Do not use the elevator. Use the stairs and go to the front of the building. Thank you.", qs: [
+{ part: 4, title: "Hướng dẫn: an toàn khi có cháy", script: "Attention, please. In case of fire, please stay calm. Do not use the elevator. Use the stairs and go to the front of the building. Fire is dangerous, so please be careful. When you hear the alarm, walk to the stairs at once. Do not run, because a fall can cause an accident. Stay safe, and wait outside the building. Thank you.", qs: [
 { q: "Khi có cháy, mọi người phải làm gì trước tiên?", o: ["Chạy thật nhanh.", "Giữ bình tĩnh.", "Gọi điện cho sếp.", "Lấy đồ đạc."], a: 1, why: "Hướng dẫn nói: In case of fire, please stay calm. — in case of fire = khi có cháy; stay calm = giữ bình tĩnh." },
 { q: "Khi có cháy, mọi người KHÔNG được dùng gì?", o: ["Cầu thang.", "Thang máy.", "Cửa chính.", "Điện thoại."], a: 1, why: "Hướng dẫn nói: Do not use the elevator. — do not use = không được dùng; elevator = thang máy." },
 { q: "Mọi người phải đi đâu khi có cháy?", o: ["Đi tới phía trước tòa nhà.", "Đi tới bãi đỗ xe.", "Đi tới phòng họp.", "Ở lại trong văn phòng."], a: 0, why: "Hướng dẫn nói: Use the stairs and go to the front of the building. — use the stairs = dùng cầu thang; go to the front of the building = đi tới phía trước tòa nhà." } ] }
@@ -60798,47 +61324,47 @@ var TC_READ_ADD_A1B = [
 { part: 5, title: "Hoàn thành câu: mạo từ a/an/the", passage: "", qs: [ { q: "It is raining. Please take ___ umbrella.", o: ["a", "an", "the", "—"], a: 1, why: "“Umbrella” bắt đầu bằng nguyên âm /ʌ/ và chưa xác định là cái nào → dùng “an”. “A” chỉ dùng trước phụ âm." } ] },
 { part: 5, title: "Hoàn thành câu: danh từ đếm được/không đếm được", passage: "", qs: [ { q: "There is not ___ milk in the fridge. Please buy some.", o: ["much", "many", "a few", "few"], a: 0, why: "“Milk” là danh từ không đếm được → dùng “much” (trong câu phủ định). “Many” và “few” chỉ dùng với danh từ đếm được." } ] },
 { part: 5, title: "Hoàn thành câu: câu mệnh lệnh lịch sự", passage: "", qs: [ { q: "Please ___ the door when you leave the room.", o: ["closing", "closes", "close", "closed"], a: 2, why: "Câu mệnh lệnh lịch sự bắt đầu bằng “Please” + động từ nguyên mẫu: close. Không thêm -s, -ing hay -ed." } ] },
-{ part: 6, title: "Email: đặt bàn ghế phòng họp", passage: "Dear Mr. Nam, We would like to order 4 chairs and 1 table [1] our new meeting room. Please send the goods [2] our office by Monday, June 24. The total price is 6,000,000 dong. [4] We will pay [3] bank transfer. Please confirm the order by email. Thank you, Anna.", passagev: "Kính gửi ông Nam, Chúng tôi muốn đặt 4 cái ghế và 1 cái bàn [1] phòng họp mới của chúng tôi. Vui lòng gửi hàng [2] văn phòng chúng tôi trước thứ Hai, ngày 24 tháng 6. Tổng giá là 6.000.000 đồng. [4] Chúng tôi sẽ trả [3] chuyển khoản ngân hàng. Vui lòng xác nhận đơn hàng qua email. Cảm ơn, Anna.", qs: [
+{ part: 6, title: "Email: đặt bàn ghế phòng họp", passage: "Dear Mr. Nam, We would like to order 4 chairs and 1 table [1] our new meeting room. Please send the goods [2] our office by Monday, June 24. The total price is 6,000,000 dong. [4] We will pay [3] bank transfer. Please confirm the order by email. Our meeting room also needs a new lamp and a fan, but we will order them later. The new speaker is already in the room. Please bring a cable for the speaker. Thank you, Anna.", passagev: "Kính gửi ông Nam, Chúng tôi muốn đặt 4 cái ghế và 1 cái bàn [1] phòng họp mới của chúng tôi. Vui lòng gửi hàng [2] văn phòng chúng tôi trước thứ Hai, ngày 24 tháng 6. Tổng giá là 6.000.000 đồng. [4] Chúng tôi sẽ trả [3] chuyển khoản ngân hàng. Vui lòng xác nhận đơn hàng qua email. Cảm ơn, Anna.", qs: [
 { q: "Chỗ trống [1]:", o: ["for", "of", "with", "by"], a: 0, why: "Đặt bàn ghế cho phòng họp mới → “for our new meeting room”." },
 { q: "Chỗ trống [2]:", o: ["at", "to", "in", "on"], a: 1, why: "Gửi hàng tới văn phòng → “to our office”." },
 { q: "Chỗ trống [3]:", o: ["by", "with", "for", "in"], a: 0, why: "Trả bằng phương thức chuyển khoản → “by bank transfer”." },
 { q: "Câu nào sau đây phù hợp nhất để điền vào chỗ trống [4]?", o: ["We do not need any chairs.", "We need the furniture before June 30.", "Please cancel our order.", "We will not pay for the furniture."], a: 1, why: "Câu này hợp mạch đặt hàng: cần bàn ghế trước 30/6 nên phải gửi hàng trước thứ Hai — nối ý giá tiền với thanh toán. Các câu còn lại mâu thuẫn với đơn đặt hàng." } ] },
-{ part: 6, title: "Email: xin nghỉ ốm", passage: "Dear Mr. Lee, I am sorry, but I cannot come to work [1] today. I have a bad cold and a fever. I will go [2] the doctor this morning. I will be back [3] Wednesday. [4] Please tell the team about my report. Thank you for your understanding. Anna.", passagev: "Kính gửi ông Lee, Tôi xin lỗi, nhưng hôm nay tôi không thể tới làm việc [1]. Tôi bị cảm nặng và sốt. Tôi sẽ đi [2] khám bác sĩ sáng nay. Tôi sẽ trở lại làm việc [3] thứ Tư. [4] Vui lòng báo nhóm về bản báo cáo của tôi. Cảm ơn sự thông cảm của ông. Anna.", qs: [
+{ part: 6, title: "Email: xin nghỉ ốm", passage: "Dear Mr. Lee, I am sorry, but I cannot come to work [1] today. I have a bad cold and a fever. I will go [2] the doctor this morning. I will be back [3] Wednesday. [4] Please tell the team about my report. I have the flu. I will go to the hospital this morning. The doctor says I need to rest at home. I hope to feel healthy again soon. Do not worry about my report. Thank you for your understanding. Anna.", passagev: "Kính gửi ông Lee, Tôi xin lỗi, nhưng hôm nay tôi không thể tới làm việc [1]. Tôi bị cảm nặng và sốt. Tôi sẽ đi [2] khám bác sĩ sáng nay. Tôi sẽ trở lại làm việc [3] thứ Tư. [4] Vui lòng báo nhóm về bản báo cáo của tôi. Cảm ơn sự thông cảm của ông. Anna.", qs: [
 { q: "Chỗ trống [1]:", o: ["in", "on", "at", "—"], a: 3, why: "“Today” không cần giới từ: “I cannot come to work today.”" },
 { q: "Chỗ trống [2]:", o: ["at", "to", "in", "on"], a: 1, why: "Đi tới chỗ bác sĩ → “go to the doctor”." },
 { q: "Chỗ trống [3]:", o: ["in", "on", "at", "of"], a: 1, why: "Ngày trong tuần → “on Wednesday”." },
 { q: "Câu nào sau đây phù hợp nhất để điền vào chỗ trống [4]?", o: ["I will come to work today.", "I feel very well today.", "I will send you my doctor's note tomorrow.", "I do not need to see a doctor."], a: 2, why: "Câu này hợp mạch thư xin nghỉ ốm: đi khám bác sĩ sáng nay nên sẽ gửi giấy khám ngày mai — nối ý trở lại thứ Tư với nhờ báo nhóm. Các câu còn lại mâu thuẫn với thư xin nghỉ ốm." } ] },
-{ part: 6, title: "Memo: lịch họp tuần thay đổi", passage: "Team, Our weekly meetings will change [1] next week. We will meet on Tuesday and Thursday [2] 3 p.m. in Room 5. Anna will bring the sales numbers, and Nam will bring the new plan. [4] Please read the plan [3] the meeting. Please send your questions to Anna before Tuesday. Mr. Lee.", passagev: "Cả nhóm, Lịch họp hằng tuần của chúng ta sẽ thay đổi [1] tuần sau. Chúng ta sẽ họp thứ Ba và thứ Năm [2] 3 giờ chiều ở Phòng 5. Anna sẽ mang số liệu bán hàng, Nam sẽ mang kế hoạch mới. [4] Vui lòng đọc kế hoạch [3] cuộc họp. Vui lòng gửi câu hỏi của bạn cho Anna trước thứ Ba. Ông Lee.", qs: [
+{ part: 6, title: "Memo: lịch họp tuần thay đổi", passage: "Team, Our weekly meetings will change [1] next week. We will meet on Tuesday and Thursday [2] 3 p.m. in Room 5. Anna will bring the sales numbers, and Nam will bring the new plan. [4] Please read the plan [3] the meeting. Please send your questions to Anna before Tuesday. Anna will introduce the new plan at the meeting. If you have a question, please ask Anna. The meetings will be short and useful. Please come on time. Mr. Lee.", passagev: "Cả nhóm, Lịch họp hằng tuần của chúng ta sẽ thay đổi [1] tuần sau. Chúng ta sẽ họp thứ Ba và thứ Năm [2] 3 giờ chiều ở Phòng 5. Anna sẽ mang số liệu bán hàng, Nam sẽ mang kế hoạch mới. [4] Vui lòng đọc kế hoạch [3] cuộc họp. Vui lòng gửi câu hỏi của bạn cho Anna trước thứ Ba. Ông Lee.", qs: [
 { q: "Chỗ trống [1]:", o: ["from", "in", "on", "at"], a: 0, why: "Thay đổi bắt đầu từ tuần sau → “from next week”." },
 { q: "Chỗ trống [2]:", o: ["in", "on", "at", "of"], a: 2, why: "Giờ cụ thể → “at 3 p.m.”." },
 { q: "Chỗ trống [3]:", o: ["before", "after", "during", "between"], a: 0, why: "Đọc kế hoạch trước cuộc họp → “before the meeting”." },
 { q: "Câu nào sau đây phù hợp nhất để điền vào chỗ trống [4]?", o: ["The meetings will last about one hour.", "The meetings will never change.", "Please do not read the plan.", "Anna will not bring the sales numbers."], a: 0, why: "Câu này hợp mạch: đổi lịch họp thứ Ba và thứ Năm lúc 3 giờ — họp khoảng một tiếng — nối ý mang số liệu/kế hoạch với đọc kế hoạch trước họp. Các câu còn lại mâu thuẫn với lịch họp mới." } ] },
-{ part: 6, title: "Thông báo: quy định mới của công ty", passage: "All staff: From July 1, please wear your ID card [1] the office. Visitors must wait [2] the front desk. [4] Please do not smoke [3] the building. If you lose your card, please call the office between 8 a.m. and 5 p.m. Thank you, HR Team.", passagev: "Gửi toàn thể nhân viên: Từ 1/7, vui lòng đeo thẻ nhân viên [1] văn phòng. Khách phải chờ [2] quầy lễ tân. [4] Vui lòng không hút thuốc [3] tòa nhà. Nếu mất thẻ, vui lòng gọi văn phòng từ 8 giờ sáng đến 5 giờ chiều. Cảm ơn, Nhóm Nhân sự.", qs: [
+{ part: 6, title: "Thông báo: quy định mới của công ty", passage: "All staff: From July 1, please wear your ID card [1] the office. Visitors must wait [2] the front desk. [4] Please do not smoke [3] the building. If you lose your card, please call the office between 8 a.m. and 5 p.m. If a visitor comes to the office, please tell the front desk. Please do not leave your bag on the desk. If you lose your card, please tell the manager at once. Please wear your ID card every day. Thank you, HR Team.", passagev: "Gửi toàn thể nhân viên: Từ 1/7, vui lòng đeo thẻ nhân viên [1] văn phòng. Khách phải chờ [2] quầy lễ tân. [4] Vui lòng không hút thuốc [3] tòa nhà. Nếu mất thẻ, vui lòng gọi văn phòng từ 8 giờ sáng đến 5 giờ chiều. Cảm ơn, Nhóm Nhân sự.", qs: [
 { q: "Chỗ trống [1]:", o: ["in", "on", "at", "of"], a: 0, why: "Đeo thẻ ở trong văn phòng → “in the office”." },
 { q: "Chỗ trống [2]:", o: ["in", "on", "at", "of"], a: 2, why: "Chờ ở quầy lễ tân (một điểm cụ thể) → “at the front desk”." },
 { q: "Chỗ trống [3]:", o: ["in", "on", "at", "of"], a: 0, why: "Ở trong tòa nhà → “in the building”." },
 { q: "Câu nào sau đây phù hợp nhất để điền vào chỗ trống [4]?", o: ["You do not need to wear your ID card.", "Visitors may wait in the office.", "Please smoke in the building.", "Please show your ID card at the front desk."], a: 3, why: "Câu này hợp mạch quy định công ty: đeo thẻ trong văn phòng, khách chờ ở quầy lễ tân — xuất trình thẻ ở quầy — nối ý chờ ở lễ tân với cấm hút thuốc trong tòa nhà. Các câu còn lại mâu thuẫn với quy định." } ] },
-{ part: 6, title: "Email: cảm ơn sau phỏng vấn", passage: "Dear Ms. Hoa, Thank you [1] the interview yesterday. I enjoyed talking [2] the sales job with you. [4] I am very interested [3] this job. Please let me know if you need more information from me. Best regards, Nam.", passagev: "Kính gửi cô Hoa, Cảm ơn cô [1] buổi phỏng vấn hôm qua. Tôi rất thích nói chuyện [2] công việc bán hàng với cô. [4] Tôi rất quan tâm [3] công việc này. Vui lòng cho tôi biết nếu cô cần thêm thông tin từ tôi. Trân trọng, Nam.", qs: [
+{ part: 6, title: "Email: cảm ơn sau phỏng vấn", passage: "Dear Ms. Hoa, Thank you [1] the interview yesterday. I enjoyed talking [2] the sales job with you. [4] I am very interested [3] this job. Please let me know if you need more information from me. I sent my application last week. I have a degree in business and a good education. My resume shows my strengths. The interviewer was very kind. I am confident and honest. I hope to work with you. Thank you again for your time. Best regards, Nam.", passagev: "Kính gửi cô Hoa, Cảm ơn cô [1] buổi phỏng vấn hôm qua. Tôi rất thích nói chuyện [2] công việc bán hàng với cô. [4] Tôi rất quan tâm [3] công việc này. Vui lòng cho tôi biết nếu cô cần thêm thông tin từ tôi. Trân trọng, Nam.", qs: [
 { q: "Chỗ trống [1]:", o: ["for", "of", "with", "about"], a: 0, why: "Cảm ơn về việc gì → “Thank you for the interview”." },
 { q: "Chỗ trống [2]:", o: ["about", "for", "with", "of"], a: 0, why: "Nói chuyện về công việc → “talking about the sales job”." },
 { q: "Chỗ trống [3]:", o: ["in", "on", "at", "of"], a: 0, why: "Quan tâm tới việc gì → “interested in this job”." },
 { q: "Câu nào sau đây phù hợp nhất để điền vào chỗ trống [4]?", o: ["I do not want this job.", "I have five years of experience in sales.", "I have no experience in sales.", "Please do not contact me again."], a: 1, why: "Câu này hợp mạch thư cảm ơn sau phỏng vấn: thích nói chuyện về công việc bán hàng, có 5 năm kinh nghiệm — nối ý trò chuyện với quan tâm tới công việc. Các câu còn lại mâu thuẫn với thư cảm ơn." } ] },
-{ part: 6, title: "Memo: nhắc nộp báo cáo tháng", passage: "Team, Please send your monthly report [1] Mr. Lee by Friday, June 28. The report must be [2] English. [4] Please write your name [3] the first page. If you have a problem, please ask Anna for help. Thank you, Mr. Lee.", passagev: "Cả nhóm, Vui lòng gửi báo cáo tháng của bạn [1] ông Lee trước thứ Sáu, ngày 28 tháng 6. Báo cáo phải viết [2] tiếng Anh. [4] Vui lòng viết tên của bạn [3] trang đầu tiên. Nếu có vấn đề, vui lòng hỏi Anna để nhờ giúp đỡ. Cảm ơn, ông Lee.", qs: [
+{ part: 6, title: "Memo: nhắc nộp báo cáo tháng", passage: "Team, Please send your monthly report [1] Mr. Lee by Friday, June 28. The report must be [2] English. [4] Please write your name [3] the first page. If you have a problem, please ask Anna for help. Please write your name in black on the first page. Use white paper and a big font. Please write your name in bold. Please use a paperclip to keep the pages together. Please send the report on time. Thank you, Mr. Lee.", passagev: "Cả nhóm, Vui lòng gửi báo cáo tháng của bạn [1] ông Lee trước thứ Sáu, ngày 28 tháng 6. Báo cáo phải viết [2] tiếng Anh. [4] Vui lòng viết tên của bạn [3] trang đầu tiên. Nếu có vấn đề, vui lòng hỏi Anna để nhờ giúp đỡ. Cảm ơn, ông Lee.", qs: [
 { q: "Chỗ trống [1]:", o: ["at", "to", "in", "on"], a: 1, why: "Gửi báo cáo cho ai → “send your monthly report to Mr. Lee”." },
 { q: "Chỗ trống [2]:", o: ["in", "on", "at", "of"], a: 0, why: "Viết bằng ngôn ngữ nào → “in English”." },
 { q: "Chỗ trống [3]:", o: ["in", "on", "at", "of"], a: 1, why: "Viết tên trên trang đầu → “on the first page”." },
 { q: "Câu nào sau đây phù hợp nhất để điền vào chỗ trống [4]?", o: ["Please do not send your report.", "The report must be in Vietnamese.", "The report should be about two pages long.", "Please write your name on the last page."], a: 2, why: "Câu này hợp mạch: báo cáo phải viết bằng tiếng Anh, dài khoảng hai trang — nối ý ngôn ngữ với viết tên ở trang đầu. Các câu còn lại mâu thuẫn với yêu cầu nộp báo cáo." } ] },
-{ part: 7, title: "Email: mời dự tiệc công ty", passage: "Dear all, You are invited to our company party on Friday, December 20, at 6 p.m. in the big hall on the first floor. We will have food, music, and games. Please wear a red shirt. Please tell Anna if you can come by Monday, December 16. We hope to see you there! HR Team.", passagev: "Kính gửi mọi người, Bạn được mời tới bữa tiệc công ty vào thứ Sáu, ngày 20 tháng 12, lúc 6 giờ tối ở hội trường lớn tầng 1. Chúng ta sẽ có đồ ăn, nhạc và trò chơi. Vui lòng mặc áo đỏ. Vui lòng báo Anna nếu bạn tới được, trước thứ Hai, ngày 16 tháng 12. Chúng tôi mong gặp bạn ở đó! Nhóm Nhân sự.", qs: [
+{ part: 7, title: "Email: mời dự tiệc công ty", passage: "Dear all, You are invited to our company party on Friday, December 20, at 6 p.m. in the big hall on the first floor. We will have food, music, and games. Please wear a red shirt. Please tell Anna if you can come by Monday, December 16. We hope to see you there! The party is formal. Please wear formal clothes and a red shirt. Please do not wear casual clothes or sports shoes. A red dress is also fine. HR Team.", passagev: "Kính gửi mọi người, Bạn được mời tới bữa tiệc công ty vào thứ Sáu, ngày 20 tháng 12, lúc 6 giờ tối ở hội trường lớn tầng 1. Chúng ta sẽ có đồ ăn, nhạc và trò chơi. Vui lòng mặc áo đỏ. Vui lòng báo Anna nếu bạn tới được, trước thứ Hai, ngày 16 tháng 12. Chúng tôi mong gặp bạn ở đó! Nhóm Nhân sự.", qs: [
 { q: "Bữa tiệc công ty diễn ra khi nào?", o: ["Thứ Sáu, 20/12, 6 giờ tối.", "Thứ Hai, 16/12, 6 giờ tối.", "Thứ Sáu, 20/12, 6 giờ sáng.", "Thứ Bảy, 21/12, 6 giờ tối."], a: 0, why: "Email ghi rõ: on Friday, December 20, at 6 p.m." },
 { q: "Bữa tiệc ở đâu?", o: ["Hội trường lớn, tầng 1.", "Phòng 5.", "Nhà hàng.", "Văn phòng ông Lee."], a: 0, why: "Email ghi rõ: in the big hall on the first floor." },
 { q: "Người tham dự nên mặc gì?", o: ["Áo đỏ.", "Áo xanh.", "Áo trắng.", "Áo đen."], a: 0, why: "Email ghi rõ: Please wear a red shirt." },
 { q: "Hạn cuối báo cho Anna là khi nào?", o: ["Thứ Hai, 16/12.", "Thứ Sáu, 20/12.", "Thứ Ba, 17/12.", "Chủ nhật, 15/12."], a: 0, why: "Email ghi rõ: tell Anna if you can come by Monday, December 16." } ] },
-{ part: 7, title: "Thông báo: giờ làm mùa hè", passage: "SUMMER HOURS NOTICE: From July 1 to August 31, the office will open at 8 a.m. and close at 4 p.m., from Monday to Friday. Staff can leave at 4 p.m. on Friday. Lunch is from 12 p.m. to 1 p.m. Please ask Mr. Lee if you have questions.", passagev: "THÔNG BÁO GIỜ LÀM MÙA HÈ: Từ 1/7 tới 31/8, văn phòng sẽ mở cửa lúc 8 giờ sáng và đóng cửa lúc 4 giờ chiều, từ thứ Hai tới thứ Sáu. Nhân viên được về lúc 4 giờ chiều thứ Sáu. Giờ ăn trưa từ 12 giờ trưa tới 1 giờ chiều. Vui lòng hỏi ông Lee nếu có thắc mắc.", qs: [
+{ part: 7, title: "Thông báo: giờ làm mùa hè", passage: "SUMMER HOURS NOTICE: From July 1 to August 31, the office will open at 8 a.m. and close at 4 p.m., from Monday to Friday. Staff can leave at 4 p.m. on Friday. Lunch is from 12 p.m. to 1 p.m. Please ask Mr. Lee if you have questions. Summer is sunny and hot. The sky is rarely cloudy, and it is not rainy in July. Please come early, because the office is hot in the afternoon. Please drink water in the summer.", passagev: "THÔNG BÁO GIỜ LÀM MÙA HÈ: Từ 1/7 tới 31/8, văn phòng sẽ mở cửa lúc 8 giờ sáng và đóng cửa lúc 4 giờ chiều, từ thứ Hai tới thứ Sáu. Nhân viên được về lúc 4 giờ chiều thứ Sáu. Giờ ăn trưa từ 12 giờ trưa tới 1 giờ chiều. Vui lòng hỏi ông Lee nếu có thắc mắc.", qs: [
 { q: "Giờ làm mùa hè bắt đầu từ ngày nào?", o: ["1/7.", "1/6.", "1/8.", "31/8."], a: 0, why: "Thông báo ghi rõ: From July 1 to August 31." },
 { q: "Văn phòng đóng cửa lúc mấy giờ?", o: ["4 giờ chiều.", "5 giờ chiều.", "6 giờ chiều.", "8 giờ sáng."], a: 0, why: "Thông báo ghi rõ: close at 4 p.m." },
 { q: "Giờ ăn trưa là khi nào?", o: ["12 giờ trưa tới 1 giờ chiều.", "11 giờ trưa tới 12 giờ trưa.", "1 giờ chiều tới 2 giờ chiều.", "12 giờ trưa tới 2 giờ chiều."], a: 0, why: "Thông báo ghi rõ: Lunch is from 12 p.m. to 1 p.m." },
 { q: "Ai trả lời thắc mắc về giờ làm mùa hè?", o: ["Ông Lee.", "Cô Hoa.", "Anna.", "Nhóm Nhân sự."], a: 0, why: "Thông báo ghi rõ: Please ask Mr. Lee if you have questions." } ] },
-{ part: 7, title: "Memo: phân công trực nhật", passage: "MEMO: Cleaning duty this week. On Monday and Tuesday, Anna will clean the meeting room. On Wednesday and Thursday, Nam will clean the kitchen. On Friday, Mr. Lee will clean the office. Please put the rubbish in the big bin. Thank you for your help.", passagev: "MEMO: Trực nhật dọn dẹp tuần này. Thứ Hai và thứ Ba, Anna sẽ dọn phòng họp. Thứ Tư và thứ Năm, Nam sẽ dọn nhà bếp. Thứ Sáu, ông Lee sẽ dọn văn phòng. Vui lòng bỏ rác vào thùng rác lớn. Cảm ơn sự giúp đỡ của bạn.", qs: [
+{ part: 7, title: "Memo: phân công trực nhật", passage: "MEMO: Cleaning duty this week. On Monday and Tuesday, Anna will clean the meeting room. On Wednesday and Thursday, Nam will clean the kitchen. On Friday, Mr. Lee will clean the office. Please put the rubbish in the big bin. Please put a tag on the cleaning box. Mr. Lee will clean the office and the toilet on Friday. He will cook lunch for the team. We will have a picnic on Sunday. Please clean half of the kitchen every day. Thank you for your help.", passagev: "MEMO: Trực nhật dọn dẹp tuần này. Thứ Hai và thứ Ba, Anna sẽ dọn phòng họp. Thứ Tư và thứ Năm, Nam sẽ dọn nhà bếp. Thứ Sáu, ông Lee sẽ dọn văn phòng. Vui lòng bỏ rác vào thùng rác lớn. Cảm ơn sự giúp đỡ của bạn.", qs: [
 { q: "Anna trực nhật dọn phòng nào?", o: ["Văn phòng.", "Nhà bếp.", "Phòng họp.", "Nhà vệ sinh."], a: 2, why: "Memo ghi rõ: Anna will clean the meeting room." },
 { q: "Nam dọn nhà bếp vào những ngày nào?", o: ["Thứ Tư và thứ Năm.", "Thứ Hai và thứ Ba.", "Thứ Sáu.", "Thứ Bảy và Chủ nhật."], a: 0, why: "Memo ghi rõ: On Wednesday and Thursday, Nam will clean the kitchen." },
 { q: "Ai dọn văn phòng vào thứ Sáu?", o: ["Ông Lee.", "Anna.", "Nam.", "Cô Hoa."], a: 0, why: "Memo ghi rõ: On Friday, Mr. Lee will clean the office." },
@@ -76013,529 +76539,3 @@ MERGED216:购物车},
         "pinyin": "fùkuǎn",
         "vi": "",
         "col": "",
-        "ex": "",
-        "exv": "",
-        "use": "付款 là động từ chỉ trả tiền, thanh toán; thường gặp trong 付款码 (mã thanh toán), 付款方式 (phương thức thanh toán).",
-        "err": "Đừng nhầm 付款 (trả tiền) với 买单 (tính tiền sau bữa ăn); có nhiều cách thanh toán."
-      },
-      {
-        "han": "账单",
-        "pinyin": "zhàngdān",
-        "vi": "hóa đơn thanh toán; hóa đơn",
-        "col": "查看账单",
-        "ex": "请查看账单。",
-        "exv": "Hãy xem hóa đơn thanh toán.",
-        "use": "账单 là danh từ chỉ hóa đơn thanh toán; thường gặp trong 查看账单 (xem hóa đơn).",
-        "err": "Đừng nhầm 账单 (hóa đơn thanh toán) với 发票 (hóa đơn đỏ); hãy xem hóa đơn."
-      },
-      {
-        "han": "售后",
-        "pinyin": "shòuhòu",
-        "vi": "hậu mãi",
-        "col": "售后服务",
-        "ex": "售后服务很好。",
-        "exv": "Dịch vụ hậu mãi rất tốt.",
-        "use": "售后 là danh từ chỉ hậu mãi, dịch vụ sau bán hàng; thường gặp trong 售后服务 (dịch vụ hậu mãi).",
-        "err": "Đừng nhầm 售后 (hậu mãi) với 售前 (trước bán hàng); dịch vụ hậu mãi rất tốt."
-      },
-  {"han":"特价","pinyin":"tèjià","vi":"giá đặc biệt; giá khuyến mãi","col":"特价商品","ex":"这家商店有很多特价商品，今天买很划算。","exv":"Cửa hàng này có nhiều hàng giá đặc biệt, hôm nay mua rất hời.","use":"特价 là danh từ chỉ giá bán đặc biệt rẻ hơn bình thường; thường gặp trong 特价商品、特价机票 (vé máy bay giá rẻ).","err":"Đừng nhầm 特价 (giá đặc biệt) với 原价 (giá gốc) trong 原价一百元 (giá gốc một trăm đồng); 特价 là giá đã giảm, 原价 là giá ban đầu chưa giảm.","gfl":4}
-    ] },
-  { "topic": "HSK5 — Tư duy trừu tượng",
-    "hsk": "HSK5",
-    "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
-    "cards": [
-      { "han": "思维", "pinyin": "sīwéi", "vi": "tư duy", "col": "创新思维", "ex": "创新思维很重要。", "exv": "Tư duy đổi mới rất quan trọng.","use":"思维 là danh từ chỉ tư duy; thường gặp trong 创新思维 (tư duy sáng tạo).","err":"Đừng nhầm 思维 (tư duy) với 思想 (tư tưởng); tư duy sáng tạo rất quan trọng." },
-      { "han": "逻辑", "pinyin": "luójí", "vi": "logic; lô-gíc", "col": "逻辑清楚", "ex": "他的逻辑很清楚。", "exv": "Logic của anh ấy rất rõ ràng.","use":"逻辑 là danh từ chỉ logic; thường gặp trong 逻辑清楚 (logic rõ ràng).","err":"Đừng nhầm 逻辑 (logic) với 道理 (lẽ phải); logic của anh ấy rất rõ ràng." },
-      { "han": "推理", "pinyin": "tuīlǐ", "vi": "suy luận", "col": "合理推理", "ex": "这是合理推理。", "exv": "Đây là suy luận hợp lý.","use":"推理 là động từ chỉ suy luận; thường gặp trong 合理推理 (suy luận hợp lý).","err":"Đừng nhầm 推理 (suy luận) với 猜测 (đoán); đây là suy luận hợp lý." },
-MERGED216:假设},
-MERGED216:结论},
-MERGED216:证据},
-      { "han": "观点", "pinyin": "guāndiǎn", "vi": "quan điểm; ý kiến", "col": "不同观点", "ex": "我们有不同观点。", "exv": "Chúng ta có quan điểm khác nhau.", "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Văn hóa và giáo dục” — ôn lại, không phải từ mới." },
-      { "han": "立场", "pinyin": "lìchǎng", "vi": "lập trường", "col": "表明立场", "ex": "他表明了立场。", "exv": "Anh ấy đã bày tỏ lập trường.","use":"立场 là danh từ chỉ lập trường; thường gặp trong 表明立场 (bày tỏ lập trường).","err":"Đừng nhầm 立场 (lập trường) với 观点 (quan điểm); anh ấy đã bày tỏ lập trường." },
-      { "han": "偏见", "pinyin": "piānjiàn", "vi": "thành kiến", "col": "消除偏见", "ex": "要消除偏见。", "exv": "Phải xóa bỏ thành kiến.","use":"偏见 là danh từ chỉ thành kiến; thường gặp trong 消除偏见 (xóa bỏ thành kiến).","err":"Đừng nhầm 偏见 (thành kiến) với 意见 (ý kiến); phải xóa bỏ thành kiến." },
-      { "han": "客观", "pinyin": "kèguān", "vi": "khách quan", "col": "客观评价", "ex": "请客观评价。", "exv": "Hãy đánh giá khách quan.","use":"客观 là tính từ chỉ khách quan; thường gặp trong 客观评价 (đánh giá khách quan).","err":"Đừng nhầm 客观 (khách quan) với 主观 (chủ quan) — hai nghĩa đối nhau; hãy đánh giá khách quan." },
-      { "han": "主观", "pinyin": "zhǔguān", "vi": "chủ quan", "col": "主观想法", "ex": "这是主观想法。", "exv": "Đây là suy nghĩ chủ quan.","use":"主观 là tính từ chỉ chủ quan; thường gặp trong 主观想法 (suy nghĩ chủ quan).","err":"Đừng nhầm 主观 (chủ quan) với 客观 (khách quan) — hai nghĩa đối nhau; đây là suy nghĩ chủ quan." },
-MERGED216:平衡},
-      { "han": "忽略", "pinyin": "hūlüè", "vi": "bỏ qua, xem nhẹ; lờ đi", "col": "不要忽略", "ex": "不要忽略细节。", "exv": "Đừng bỏ qua chi tiết.","use":"忽略 là động từ chỉ bỏ qua, xem nhẹ; thường gặp trong 不要忽略 (đừng bỏ qua).","err":"Đừng nhầm 忽略 (bỏ qua, xem nhẹ) với 忘记 (quên); đừng bỏ qua chi tiết." },
-      { "han": "强调", "pinyin": "qiángdiào", "vi": "nhấn mạnh", "col": "特别强调", "ex": "老师特别强调了这一点。", "exv": "Thầy cô đặc biệt nhấn mạnh điểm này.", "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Tư duy và đánh giá” — ôn lại, không phải từ mới." },
-      { "han": "反思", "pinyin": "fǎnsī", "vi": "suy ngẫm lại; suy ngẫm", "col": "认真反思", "ex": "要认真反思。", "exv": "Phải suy ngẫm lại nghiêm túc.","use":"反思 là động từ chỉ suy ngẫm lại; thường gặp trong 认真反思 (suy ngẫm nghiêm túc).","err":"Đừng nhầm 反思 (suy ngẫm lại) với 思考 (suy nghĩ); phải suy ngẫm nghiêm túc." },
-      { "han": "启发", "pinyin": "qǐfā", "vi": "gợi mở, truyền cảm hứng", "col": "受到启发", "ex": "我受到了启发。", "exv": "Tôi đã được gợi mở.","use":"启发 là động từ chỉ gợi mở, truyền cảm hứng; thường gặp trong 受到启发 (nhận được gợi mở).","err":"Đừng nhầm 启发 (gợi mở, truyền cảm hứng) với 启蒙 (khai sáng, vỡ lòng); tôi đã nhận được gợi mở." },
-  {"han":"概念","pinyin":"gàiniàn","vi":"khái niệm","col":"基本概念","ex":"这个概念很重要，要先弄清楚。","exv":"Khái niệm này rất quan trọng, phải hiểu rõ trước đã.","use":"概念 chỉ nhận thức trừu tượng về bản chất sự vật, thường dùng trong học thuật và thảo luận; thường nói '弄清楚概念' (hiểu rõ khái niệm). Ôn xoắn ốc: đã học ở bộ “HSK5 — Khái niệm trừu tượng” — ôn lại, không phải từ mới.","err":"Đừng nhầm 概念 với '想法': 想法 là ý nghĩ nhất thời, 概念 là nhận thức tương đối ổn định.","gfl":3},
-  {"han":"判断","pinyin":"pànduàn","vi":"phán đoán; nhận định","col":"做出判断","ex":"没有证据，不能随便做出判断。","exv":"Không có bằng chứng thì không thể tùy tiện đưa ra phán đoán.","use":"Vừa làm động từ (判断对错 — phán đoán đúng sai) vừa làm danh từ (我的判断是…… — nhận định của tôi là...); thường dùng trong trường hợp trang trọng. Ôn xoắn ốc: đã học ở bộ “HSK4 — Tư duy và đánh giá” — ôn lại, không phải từ mới.","err":"判断 nhấn mạnh suy luận dựa trên sự thật; '猜测' (đoán mò) không có căn cứ, đừng nhầm.","gfl":3},
-  {"han":"推论","pinyin":"tuīlùn","vi":"suy luận (kết quả suy ra); suy luận ra","col":"得出推论","ex":"从这些数据可以得出一个推论。","exv":"Từ những số liệu này có thể rút ra một suy luận.","use":"推论 là kết luận rút ra từ suy luận, dùng nhiều trong viết học thuật; thường nói '得出推论' (đưa ra kết luận suy luận).","err":"推论 là kết luận, 推理 là quá trình: đừng nói '我的推论过程', phải nói '我的推理过程' (quá trình suy luận của tôi).","gfl":0},
-  {"han":"思考","pinyin":"sīkǎo","vi":"suy nghĩ; suy ngẫm","col":"认真思考","ex":"做决定之前，请认真思考。","exv":"Trước khi quyết định, hãy suy nghĩ kỹ.","use":"思考 trang trọng và sâu sắc hơn '想' (nghĩ), thường dùng trong học tập và công việc.","err":"思考 là động từ, không nói '一个思考'; muốn dùng như danh từ thì nói '思考方式' (cách suy nghĩ).","gfl":4},
-  {"han":"前提","pinyin":"qiántí","vi":"tiền đề; điều kiện tiên quyết","col":"在……的前提下，以……为前提","ex":"在互相尊重的前提下，双方才能进行有效的沟通。","exv":"Với tiền đề tôn trọng lẫn nhau, hai bên mới có thể giao tiếp hiệu quả.","use":"前提 chỉ điều kiện phải có trước thì việc khác mới xảy ra; mẫu thường dùng là 在……的前提下 hoặc 以……为前提.","err":"前提 phải đi với mẫu câu đầy đủ: nói 在健康的前提下工作, không nói 健康是前提工作 — 前提 thường làm thành phần trong mẫu 在……的前提下.","gfl":5},
-  {"han":"象征","pinyin":"xiàngzhēng","vi":"tượng trưng","col":"象征和平，象征意义，象征着……","ex":"鸽子象征着和平，橄榄枝也是和平的象征。","exv":"Bồ câu tượng trưng cho hòa bình, cành ô liu cũng là biểu tượng của hòa bình.","use":"象征 vừa là động từ (tượng trưng cho), vừa là danh từ (biểu tượng); mẫu thường dùng là 象征着…… hoặc ……的象征.","err":"Người Việt hay dùng 象征 thay cho 表示 (biểu thị, thể hiện): 象征和平 là 'tượng trưng cho hòa bình', còn 表示感谢 là 'bày tỏ lòng cảm ơn' — hai từ không thay nhau được.","gfl":5},
-  {"han":"眼光","pinyin":"yǎnguāng","vi":"tầm nhìn; con mắt (nhìn nhận)","col":"眼光长远，眼光独到，有眼光","ex":"他眼光很好，十年前就看准了这个行业的发展前景。","exv":"Anh ấy có tầm nhìn tốt, mười năm trước đã nhìn ra triển vọng phát triển của ngành này.","use":"眼光 vừa chỉ khả năng nhìn nhận, đánh giá, vừa chỉ thị lực theo nghĩa bóng; thường đi với 好、长远、独到.","err":"眼光 (tầm nhìn, khả năng đánh giá) khác với 眼睛 (mắt): 眼光好 là 'có tầm nhìn tốt', 眼睛好 là 'mắt tốt, nhìn rõ' — đừng dùng lẫn khi muốn khen ai có tầm nhìn.","gfl":5},
-  {"han":"真理","pinyin":"zhēnlǐ","vi":"chân lý","col":"坚持真理，追求真理，真理标准","ex":"科学的发展就是不断追求真理的过程，永远没有终点。","exv":"Sự phát triển của khoa học chính là quá trình không ngừng theo đuổi chân lý, không bao giờ có điểm dừng.","use":"真理 chỉ đạo lý đúng đắn, được thực tiễn chứng minh; thường đi với 坚持、追求、检验.","err":"真理 (chân lý, đạo lý đúng đắn) khác với 事实 (sự thật): 真理 là nguyên lý đúng đắn mang tính phổ quát, 事实 là sự việc đã xảy ra — 坚持真理 là kiên trì chân lý, 尊重事实 là tôn trọng sự thật.","gfl":5}
-    ] },
-  { "topic": "HSK5 — Xã hội hiện đại",
-    "hsk": "HSK5",
-    "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
-    "cards": [
-      { "han": "人口", "pinyin": "rénkǒu", "vi": "dân số", "col": "人口增长", "ex": "这里人口众多。", "exv": "Ở đây dân số đông.", "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Môi trường và thành phố” — ôn lại, không phải từ mới." },
-      { "han": "老龄化", "pinyin": "lǎolínghuà", "vi": "già hóa dân số; già hóa", "col": "人口老龄化", "ex": "人口老龄化严重。", "exv": "Già hóa dân số nghiêm trọng.","use":"老龄化 là danh từ chỉ già hóa dân số; thường gặp trong 人口老龄化 (già hóa dân số).","err":"Đừng nhầm 老龄化 (già hóa dân số) với 老人 (người già); già hóa dân số nghiêm trọng." },
-      { "han": "城镇化", "pinyin": "chéngzhènhuà", "vi": "đô thị hóa", "col": "快速城镇化", "ex": "城镇化很快。", "exv": "Đô thị hóa rất nhanh.", "use": "Phân biệt: 城镇化 ('快速城镇化'); 城镇化 (Ôn xoắn ốc: đã học ở bộ “HSK5 — Xã hội hiện đại” — ôn lại,…); 城市化 ('城市化进程')." },
-      { "han": "贫富差距", "pinyin": "pínfùchājù", "vi": "khoảng cách giàu nghèo", "col": "缩小贫富差距", "ex": "要缩小贫富差距。", "exv": "Phải thu hẹp khoảng cách giàu nghèo.","use":"贫富差距 là danh từ chỉ khoảng cách giàu nghèo; thường gặp trong 缩小贫富差距 (thu hẹp khoảng cách giàu nghèo).","err":"Đừng nhầm 贫富差距 (khoảng cách giàu nghèo) với 贫穷 (nghèo khó); phải thu hẹp khoảng cách giàu nghèo." },
-MERGED216:就业},
-MERGED216:失业},
-      { "han": "保障", "pinyin": "bǎozhàng", "vi": "bảo đảm", "col": "社会保障", "ex": "社会保障很重要。", "exv": "Bảo đảm xã hội rất quan trọng.","use":"保障 là động từ chỉ bảo đảm; thường gặp trong 社会保障 (bảo đảm xã hội).","err":"Đừng nhầm 保障 (bảo đảm) với 保护 (bảo vệ); bảo đảm xã hội rất quan trọng." },
-MERGED216:养老},
-MERGED216:医疗},
-MERGED216:教育},
-      { "han": "机遇", "pinyin": "jīyù", "vi": "cơ hội", "col": "抓住机遇", "ex": "要抓住机遇。", "exv": "Phải nắm bắt cơ hội.", "use": "Phân biệt: 机遇 ('抓住机遇'); 机遇 (机遇 là danh từ chỉ cơ hội tốt,…); 机会 ('好机会'); 机会 (Ôn xoắn ốc: đã học ở bộ “Học tập…); 机会 (Ôn xoắn ốc: đã học ở bộ “Học tập…); 机会 (机会 chỉ cơ hội;)." },
-      { "han": "挑战", "pinyin": "tiǎozhàn", "vi": "thử thách", "col": "迎接挑战", "ex": "要勇敢面对挑战。", "exv": "Phải dũng cảm đối mặt thử thách.","use":"挑战 là động từ/danh từ chỉ thử thách; thường gặp trong 迎接挑战 (đón nhận thử thách).","err":"Đừng nhầm 挑战 (thử thách) với 困难 (khó khăn); phải dũng cảm đối mặt thử thách." },
-      { "han": "改革", "pinyin": "gǎigé", "vi": "cải cách", "col": "深化改革", "ex": "改革在深化。", "exv": "Cải cách đang sâu sắc hơn.","use":"改革 là động từ chỉ cải cách; thường gặp trong 深化改革 (cải cách sâu rộng).","err":"Đừng nhầm 改革 (cải cách) với 改变 (thay đổi nói chung); cải cách đang đi vào chiều sâu." },
-MERGED216:创新},
-MERGED216:创业},
-MERGED216:风险},
-MERGED216:义务},
-  {"han":"福利","pinyin":"fúlì","vi":"phúc lợi","col":"社会福利","ex":"政府提高了老年人的社会福利。","exv":"Chính phủ đã nâng cao phúc lợi xã hội cho người cao tuổi.","use":"福利 thường chỉ chế độ bảo đảm và đãi ngộ do nhà nước hay đơn vị cấp, như 医疗福利 (phúc lợi y tế), 住房福利 (phúc lợi nhà ở).","err":"福利 không phải lương: 工资 (lương) là thù lao lao động, 福利 là chế độ bảo đảm và đãi ngộ thêm.","gfl":5},
-  {"han":"贫困","pinyin":"pínkùn","vi":"nghèo khó","col":"摆脱贫困","ex":"很多家庭通过努力摆脱了贫困。","exv":"Nhiều gia đình đã thoát nghèo nhờ nỗ lực.","use":"贫困 là tính từ, cũng làm danh từ, thường dùng trong chủ đề chính sách và xã hội.","err":"贫困 trang trọng hơn '穷' (nghèo); khẩu ngữ nói '很穷' (rất nghèo), văn viết nói '贫困'.","gfl":6},
-  {"han":"退休","pinyin":"tuìxiū","vi":"nghỉ hưu","col":"退休生活","ex":"爷爷退休以后，每天早上都去公园散步。","exv":"Ông nội sau khi nghỉ hưu, mỗi sáng đều ra công viên đi dạo.","use":"退休 là động từ ly hợp, có thể nói '退了休' (đã nghỉ hưu), '退过休' (đã từng nghỉ hưu), giữa hai chữ có thể chèn thành phần khác. Ôn xoắn ốc: đã học ở bộ “HSK5 — Công việc và xã hội” — ôn lại, không phải từ mới.","err":"Đừng nói '退休了工作'; sau khi nghỉ hưu thì không làm việc nữa, nói '他已经退休了' (ông ấy đã nghỉ hưu rồi).","gfl":3},
-  {"han":"当代","pinyin":"dāngdài","vi":"đương đại; thời nay","col":"当代社会，当代文学，当代青年","ex":"当代年轻人更喜欢通过手机了解世界。","exv":"Người trẻ đương đại thích tìm hiểu thế giới qua điện thoại hơn.","use":"当代 chỉ thời đại hiện nay, thường làm định ngữ trước danh từ (当代社会、当代文学); không chỉ một thời điểm cụ thể trong ngày.","err":"当代 (thời đại hiện nay) khác với 现在 (bây giờ): 当代 chỉ cả một thời kỳ, còn 现在 chỉ thời điểm hiện tại — không nói 当代我很忙.","gfl":5}
-    ] },
-  { "topic": "HSK5 — Kinh tế đời sống",
-    "hsk": "HSK5",
-    "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
-    "cards": [
-      { "han": "物价", "pinyin": "wùjià", "vi": "giá cả hàng hóa", "col": "物价上涨", "ex": "物价上涨了。", "exv": "Giá cả hàng hóa đã tăng.","use":"物价 là danh từ chỉ giá cả hàng hóa; thường gặp trong 物价上涨 (giá cả tăng).","err":"Đừng nhầm 物价 (giá cả hàng hóa) với 价格 (giá cả của một món hàng); giá cả đã tăng lên." },
-MERGED216:通货膨胀},
-MERGED216:储蓄},
-MERGED216:贷款},
-MERGED216:利率},
-MERGED216:汇率},
-MERGED216:股票},
-MERGED216:基金},
-MERGED216:理财},
-MERGED216:预算},
-      { "han": "赤字", "pinyin": "chìzì", "vi": "thâm hụt", "col": "财政赤字", "ex": "财政赤字很大。", "exv": "Thâm hụt tài chính rất lớn.","use":"赤字 là danh từ chỉ thâm hụt (ngân sách); thường gặp trong 财政赤字 (thâm hụt ngân sách).","err":"Đừng nhầm 赤字 (thâm hụt) với 盈利 (có lãi) — hai nghĩa đối nhau; thâm hụt ngân sách rất lớn." },
-MERGED216:盈利},
-MERGED216:亏损},
-MERGED216:成本},
-MERGED216:利润},
-MERGED216:消费},
-MERGED216:需求},
-MERGED216:供应},
-      { "han": "出口", "pinyin": "chūkǒu", "vi": "xuất khẩu; lối ra; cửa ra", "col": "增加出口", "ex": "要增加出口。", "exv": "Phải tăng xuất khẩu.","use":"出口 là động từ chỉ xuất khẩu; thường gặp trong 增加出口 (tăng xuất khẩu).","err":"Đừng nhầm 出口 (xuất khẩu) với 进口 (nhập khẩu) — hai chiều đối nhau; phải tăng xuất khẩu." },
-      { "han": "进口", "pinyin": "jìnkǒu", "vi": "nhập khẩu", "col": "减少进口", "ex": "进口减少了。", "exv": "Nhập khẩu đã giảm.","use":"进口 là động từ chỉ nhập khẩu; thường gặp trong 减少进口 (giảm nhập khẩu).","err":"Đừng nhầm 进口 (nhập khẩu) với 出口 (xuất khẩu) — hai chiều đối nhau; nhập khẩu đã giảm." },
-  {"han":"押金","pinyin":"yājīn","vi":"tiền đặt cọc","col":"交押金，退押金，押金条","ex":"租房子的时候要先交一个月房租做押金，退房的时候会退回来。","exv":"Khi thuê nhà phải nộp trước một tháng tiền thuê làm tiền cọc, khi trả nhà sẽ được hoàn lại.","use":"押金 chỉ khoản tiền đặt cọc để đảm bảo, sẽ được trả lại; thường đi với 交、退、付.","err":"押金 (tiền cọc, được hoàn lại) khác với 房租 (tiền thuê nhà): 押金 là khoản đảm bảo,退房时退回; 房租 là tiền thuê, không được hoàn lại — đừng lẫn hai khoản tiền này.","gfl":5}
-    ] },
-  { "topic": "HSK5 — Giao lưu văn hóa",
-    "hsk": "HSK5",
-    "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
-    "cards": [
-MERGED216:庆祝},
-MERGED216:遗产},
-      { "han": "书法", "pinyin": "shūfǎ", "vi": "thư pháp", "col": "练习书法", "ex": "我练习书法。", "exv": "Tôi luyện thư pháp.","use":"书法 là danh từ chỉ thư pháp; thường gặp trong 练习书法 (luyện thư pháp).","err":"Đừng nhầm 书法 (thư pháp) với 写字 (viết chữ nói chung); tôi luyện thư pháp." },
-      { "han": "民歌", "pinyin": "míngē", "vi": "dân ca", "col": "唱民歌", "ex": "奶奶唱民歌。", "exv": "Bà hát dân ca.","use":"民歌 là danh từ chỉ dân ca; thường gặp trong 唱民歌 (hát dân ca).","err":"Đừng nhầm 民歌 (dân ca) với 歌曲 (bài hát nói chung); bà hát dân ca." },
-      { "han": "交流", "pinyin": "jiāoliú", "vi": "giao lưu; trao đổi", "col": "文化交流", "ex": "文化交流很重要。", "exv": "Giao lưu văn hóa rất quan trọng.","use":"交流 là động từ chỉ giao lưu, trao đổi; thường gặp trong 文化交流 (giao lưu văn hóa).","err":"Đừng nhầm 交流 (trao đổi, giao lưu) với 沟通 (giao tiếp để hiểu nhau); giao lưu văn hóa rất quan trọng." },
-  {"han":"传统","pinyin":"chuántǒng","vi":"truyền thống","col":"传统文化","ex":"春节是中国最重要的传统节日。","exv":"Tết Nguyên đán là lễ truyền thống quan trọng nhất của Trung Quốc.","use":"传统 vừa làm danh từ vừa làm tính từ, thường nói '传统文化' (văn hóa truyền thống), '传统习俗' (phong tục truyền thống).","err":"传统 chỉ thứ được lưu truyền lâu đời; '习惯' (thói quen) là của cá nhân, phạm vi nhỏ hơn nhiều.","gfl":4},
-  {"han":"习俗","pinyin":"xísú","vi":"phong tục, tập quán","col":"当地习俗","ex":"每个地方都有自己的习俗。","exv":"Mỗi địa phương đều có phong tục riêng.","use":"习俗 chỉ phong tục tập quán hình thành lâu đời ở một vùng hay một dân tộc, dùng nhiều trong chủ đề văn hóa.","err":"习俗 và 风俗 nghĩa gần nhau, 习俗 nhấn mạnh hơn vào cách làm đã thành tập quán.","gfl":0},
-  {"han":"节日","pinyin":"jiérì","vi":"ngày lễ","col":"传统节日","ex":"中秋节是中国人团圆的节日。","exv":"Tết Trung thu là ngày lễ đoàn viên của người Trung Quốc.","use":"节日 chỉ ngày lễ kỷ niệm, như 春节 (Tết Nguyên đán), 中秋节 (Tết Trung thu); thường nói '过节' (đón lễ). Ôn xoắn ốc: đã học ở bộ “HSK5 — Văn hóa và nghệ thuật” — ôn lại, không phải từ mới. Phân biệt: 节日 (节日 chỉ ngày lễ kỷ niệm, như 春节…); 节日 (Ôn xoắn ốc: đã học ở bộ “HSK5 —…); 节日 (节日 chỉ ngày lễ;); 节假日 ('节假日放假'); 节日 ('节日习俗').","err":"节日 là bản thân ngày lễ; '庆祝' (chúc mừng, kỷ niệm) là hoạt động, đừng nói '过庆祝'.","gfl":2},
-  {"han":"风俗","pinyin":"fēngsú","vi":"phong tục; tập quán","col":"风俗习惯","ex":"了解一个地方的风俗习惯很有意思。","exv":"Tìm hiểu phong tục tập quán của một nơi rất thú vị.","use":"风俗 thường chỉ phong tục, tập quán xã hội, hay đi kèm với '习惯'. Ôn xoắn ốc: đã học ở bộ “HSK5 — Giáo dục và văn hóa” — ôn lại, không phải từ mới.","err":"风俗 và 习俗 có thể thay nhau, nhưng 风俗 hay dùng trong cụm cố định '风俗习惯' (phong tục tập quán).","gfl":4},
-  {"han":"礼仪","pinyin":"lǐyí","vi":"lễ nghi, lễ tiết","col":"礼仪文化","ex":"学习礼仪可以帮助我们更好地与人交往。","exv":"Học lễ nghi giúp chúng ta giao tiếp với người khác tốt hơn.","use":"礼仪 chỉ quy tắc ứng xử trong trường hợp trang trọng, như 见面礼仪 (lễ nghi gặp mặt), 餐桌礼仪 (lễ nghi trên bàn ăn).","err":"礼仪 là quy tắc, quy củ; '礼貌' (lễ phép) là thái độ của cá nhân, đừng nhầm.","gfl":0},
-  {"han":"宗教","pinyin":"zōngjiào","vi":"tôn giáo","col":"宗教信仰","ex":"不同的宗教有不同的节日。","exv":"Các tôn giáo khác nhau có những ngày lễ khác nhau.","use":"宗教 chỉ hệ thống tín ngưỡng như 佛教 (Phật giáo), 基督教 (Cơ đốc giáo); khi nói về tôn giáo cần giữ thái độ tôn trọng và khách quan.","err":"宗教 là hệ thống và tổ chức; '信仰' (tín ngưỡng) là niềm tin trong lòng mỗi người, đừng nhầm.","gfl":6},
-  {"han":"信仰","pinyin":"xìnyǎng","vi":"tín ngưỡng; tin tưởng","col":"宗教信仰","ex":"每个人都有自己的信仰。","exv":"Mỗi người đều có tín ngưỡng của riêng mình.","use":"信仰 vừa làm danh từ (一种信仰 — một tín ngưỡng) vừa làm động từ (信仰佛教 — tin theo Phật giáo).","err":"Đối tượng của 信仰 thường là tôn giáo hay lý tưởng; '相信' (tin) có đối tượng rộng hơn, như tin bạn bè.","gfl":6},
-  {"han":"艺术","pinyin":"yìshù","vi":"nghệ thuật","col":"艺术作品","ex":"这件艺术作品非常有创意。","exv":"Tác phẩm nghệ thuật này rất sáng tạo.","use":"艺术 chỉ hội họa, âm nhạc, khiêu vũ...; thường nói '艺术家' (nghệ sĩ), '艺术作品' (tác phẩm nghệ thuật). Ôn xoắn ốc: đã học ở bộ “HSK4 — Văn hóa và giáo dục” — ôn lại, không phải từ mới.","err":"艺术 là tên gọi chung; khi nói cụ thể một loại hình thì dùng '绘画艺术' (nghệ thuật hội họa), '音乐艺术' (nghệ thuật âm nhạc).","gfl":3},
-  {"han":"舞蹈","pinyin":"wǔdǎo","vi":"điệu múa; khiêu vũ, múa","col":"民间舞蹈","ex":"她从小就喜欢跳舞，梦想成为舞蹈演员。","exv":"Cô ấy từ nhỏ đã thích múa, mơ trở thành diễn viên múa.","use":"舞蹈 là danh từ, động từ thì nói '跳舞' (nhảy múa); thường nói '舞蹈表演' (biểu diễn múa), '舞蹈演员' (diễn viên múa).","err":"Đừng nói '跳舞蹈'; nói '跳舞' hoặc '表演舞蹈' (biểu diễn múa).","gfl":6},
-  {"han":"戏剧","pinyin":"xìjù","vi":"kịch; sân khấu kịch","col":"传统戏剧","ex":"京剧是中国最有名的传统戏剧之一。","exv":"Kinh kịch là một trong những loại kịch truyền thống nổi tiếng nhất của Trung Quốc.","use":"戏剧 chỉ nghệ thuật sân khấu như 话剧 (kịch nói), 京剧 (Kinh kịch); thường nói '看戏剧' (xem kịch), '戏剧表演' (biểu diễn kịch).","err":"戏剧 là biểu diễn sân khấu; '电影' (phim) là tác phẩm màn ảnh, đừng nhầm.","gfl":5},
-  {"han":"文学","pinyin":"wénxué","vi":"văn học","col":"中国文学","ex":"中国文学有着悠久的历史。","exv":"Văn học Trung Quốc có lịch sử lâu đời.","use":"文学 chỉ tên gọi chung các tác phẩm như tiểu thuyết, thơ ca; thường nói '文学作品' (tác phẩm văn học), '文学家' (nhà văn). Ôn xoắn ốc: đã học ở bộ “HSK4 — Văn hóa và giáo dục” — ôn lại, không phải từ mới.","err":"文学 là một loại hình nghệ thuật; '文字' (chữ viết) chỉ là ký hiệu viết, đừng nhầm.","gfl":3},
-  {"han":"诗歌","pinyin":"shīgē","vi":"thơ ca","col":"朗诵诗歌","ex":"他喜欢朗诵诗歌，尤其是唐诗。","exv":"Anh ấy thích ngâm thơ ca, nhất là thơ Đường.","use":"诗歌 chỉ thơ ca nói chung; thường nói '写诗歌' (làm thơ), '朗诵诗歌' (ngâm thơ).","err":"诗 là một bài thơ, 诗歌 là tên gọi chung; nói '一首诗' (một bài thơ), không nói '一个诗歌'.","gfl":5},
-  {"han":"绘画","pinyin":"huìhuà","vi":"hội họa; vẽ tranh","col":"学习绘画","ex":"她从小学习绘画，画得很好。","exv":"Cô ấy học vẽ từ nhỏ, vẽ rất giỏi.","use":"绘画 vừa làm danh từ vừa làm động từ; thường nói '绘画作品' (tác phẩm hội họa), '学习绘画' (học vẽ).","err":"绘画 nhấn mạnh tính nghệ thuật của bức vẽ; vẽ chơi chơi thì khẩu ngữ nói '画画' (vẽ tranh).","gfl":6},
-  {"han":"服饰","pinyin":"fúshì","vi":"trang phục","col":"传统服饰","ex":"旗袍是中国传统的服饰。","exv":"Sườn xám là trang phục truyền thống của Trung Quốc.","use":"服饰 là từ văn viết, chỉ quần áo và đồ trang sức, thường dùng trong chủ đề văn hóa và thời trang. Phân biệt: 服饰 (服饰 là từ văn viết, chỉ quần áo và đồ trang sức, thường dùng…); 服装 (服装 chỉ quần áo nói chung, thường dùng trong văn viết hoặc…); 服装 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Đời sống hằng ngày mở rộng” —…).","err":"Khẩu ngữ hay nói '衣服' (quần áo); 服饰 trang trọng hơn, thường dùng khi giới thiệu văn hóa truyền thống.","gfl":0},
-  {"han":"饮食","pinyin":"yǐnshí","vi":"ăn uống; ẩm thực","col":"饮食文化","ex":"中国的饮食文化非常丰富。","exv":"Ẩm thực Trung Quốc vô cùng phong phú.","use":"饮食 là từ văn viết, chỉ thói quen và văn hóa ăn uống; thường nói '饮食习惯' (thói quen ăn uống), '饮食文化' (văn hóa ẩm thực).","err":"饮食 là tên gọi chung; khi nói cụ thể 'ăn cơm, uống nước' thì không dùng 饮食.","gfl":5}
-    ] },
-  { "topic": "HSK5 — Khoa học và công nghệ",
-    "hsk": "HSK5",
-    "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
-    "cards": [
-      { "han": "人工智能", "pinyin": "réngōngzhìnéng", "vi": "trí tuệ nhân tạo", "col": "人工智能技术", "ex": "人工智能技术发展很快。", "exv": "Công nghệ trí tuệ nhân tạo phát triển rất nhanh.","use":"人工智能 là danh từ chỉ trí tuệ nhân tạo; thường gặp trong 人工智能技术 (công nghệ trí tuệ nhân tạo).","err":"Đừng nhầm 人工智能 (trí tuệ nhân tạo) với 机器人 (người máy); công nghệ trí tuệ nhân tạo phát triển rất nhanh." },
-MERGED216:机器人},
-MERGED216:卫星},
-      { "han": "宇宙", "pinyin": "yǔzhòu", "vi": "vũ trụ", "col": "宇宙飞船", "ex": "人类探索宇宙。", "exv": "Con người khám phá vũ trụ.","use":"宇宙 là danh từ chỉ vũ trụ; thường gặp trong 宇宙飞船 (tàu vũ trụ).","err":"Đừng nhầm 宇宙 (vũ trụ) với 世界 (thế giới); con người khám phá vũ trụ." },
-MERGED216:环保},
-MERGED216:地震},
-      { "han": "火山", "pinyin": "huǒshān", "vi": "núi lửa", "col": "火山爆发", "ex": "火山爆发了。", "exv": "Núi lửa đã phun trào.","use":"火山 là danh từ chỉ núi lửa; thường gặp trong 火山爆发 (núi lửa phun trào).","err":"Đừng nhầm 火山 (núi lửa) với 地震 (động đất); núi lửa đã phun trào." },
-MERGED216:系统},
-      { "han": "搜索", "pinyin": "sōusuǒ", "vi": "tìm kiếm", "col": "搜索信息", "ex": "搜索信息很快。", "exv": "Tìm kiếm thông tin rất nhanh.", "use": "Phân biệt: 搜索 ('搜索信息'); 搜索 (Ôn xoắn ốc: đã học ở bộ “HSK5 — Khoa học và công nghệ” — ôn…); 寻找 (Động từ)." },
-      { "han": "下载", "pinyin": "xiàzài", "vi": "tải xuống", "col": "下载文件", "ex": "下载文件要小心。", "exv": "Tải xuống tập tin phải cẩn thận.","use":"下载 là động từ chỉ tải xuống; thường gặp trong 下载文件 (tải tập tin xuống).","err":"Đừng nhầm 下载 (tải xuống) với 上传 (tải lên) — hai chiều đối nhau; tải tập tin xuống phải cẩn thận." },
-      { "han": "上传", "pinyin": "shàngchuán", "vi": "tải lên", "col": "上传照片", "ex": "上传照片很容易。", "exv": "Tải lên ảnh rất dễ.","use":"上传 là động từ chỉ tải lên; thường gặp trong 上传照片 (tải ảnh lên).","err":"Đừng nhầm 上传 (tải lên) với 下载 (tải xuống) — hai chiều đối nhau; tải ảnh lên rất dễ." },
-MERGED216:在线},
-MERGED216:智能},
-      { "han": "信息", "pinyin": "xìnxī", "vi": "thông tin", "col": "传播信息", "ex": "网络传播信息很快。", "exv": "Mạng truyền thông tin rất nhanh.","use":"信息 là danh từ chỉ thông tin; thường gặp trong 传播信息 (truyền thông tin).","err":"Đừng nhầm 信息 (thông tin) với 消息 (tin tức); mạng truyền thông tin rất nhanh." },
-MERGED216:程序},
-MERGED216:密码},
-      { "han": "病毒", "pinyin": "bìngdú", "vi": "virus; vi-rút máy tính", "col": "电脑病毒", "ex": "电脑中了病毒。", "exv": "Máy tính đã nhiễm virus.","use":"病毒 là danh từ chỉ virus (máy tính hoặc sinh học); thường gặp trong 电脑病毒 (virus máy tính).","err":"Đừng nhầm 病毒 (virus) với 细菌 (vi khuẩn); máy tính bị nhiễm virus." },
-      { "han": "屏幕", "pinyin": "píngmù", "vi": "màn hình", "col": "看屏幕", "ex": "请看屏幕。", "exv": "Hãy nhìn màn hình.","use":"屏幕 là danh từ chỉ màn hình; thường gặp trong 看屏幕 (nhìn màn hình).","err":"Đừng nhầm 屏幕 (màn hình) với 电视 (ti vi); hãy nhìn màn hình." },
-      { "han": "键盘", "pinyin": "jiànpán", "vi": "bàn phím", "col": "使用键盘", "ex": "他熟练地使用键盘。", "exv": "Anh ấy dùng bàn phím thành thạo.","use":"键盘 là danh từ chỉ bàn phím; thường gặp trong 使用键盘 (dùng bàn phím).","err":"Đừng nhầm 键盘 (bàn phím) với 鼠标 (chuột máy tính); anh ấy dùng bàn phím thành thạo." },
-      { "han": "鼠标", "pinyin": "shǔbiāo", "vi": "chuột máy tính", "col": "点击鼠标", "ex": "请点击鼠标。", "exv": "Hãy bấm chuột máy tính.","use":"鼠标 là danh từ chỉ chuột máy tính; thường gặp trong 点击鼠标 (nhấn chuột).","err":"Đừng nhầm 鼠标 (chuột máy tính) với 老鼠 (con chuột); hãy nhấn chuột." },
-      { "han": "打印机", "pinyin": "dǎyìnjī", "vi": "máy in", "col": "使用打印机", "ex": "我会使用打印机。", "exv": "Tôi biết dùng máy in.","use":"打印机 là danh từ chỉ máy in; thường gặp trong 使用打印机 (dùng máy in).","err":"Đừng nhầm 打印机 (máy in) với 打印 (in, động từ); tôi biết dùng máy in." },
-      { "han": "充电", "pinyin": "chōngdiàn", "vi": "sạc điện; nạp điện", "col": "给手机充电", "ex": "请给手机充电。", "exv": "Hãy sạc điện cho điện thoại.","use":"充电 là động từ chỉ sạc điện, nạp điện; thường gặp trong 给手机充电 (sạc điện thoại).","err":"Đừng nhầm 充电 (sạc điện) với 充电器 (cục sạc); hãy sạc điện thoại." },
-      { "han": "信号", "pinyin": "xìnhào", "vi": "tín hiệu", "col": "信号不好", "ex": "这里信号不好。", "exv": "Ở đây tín hiệu kém.","use":"信号 là danh từ chỉ tín hiệu; thường gặp trong 信号不好 (tín hiệu kém).","err":"Đừng nhầm 信号 (tín hiệu) với 标志 (dấu hiệu, biển báo); ở đây tín hiệu kém." },
-  {"han":"发射","pinyin":"fāshè","vi":"phóng (tên lửa, vệ tinh); phát (sóng)","col":"发射卫星，发射火箭","ex":"中国成功发射了一颗新的通信卫星。","exv":"Trung Quốc đã phóng thành công một vệ tinh thông tin liên lạc mới.","use":"发射 chỉ hành động phóng tên lửa, vệ tinh hoặc phát tín hiệu; chủ ngữ thường là quốc gia, cơ quan vũ trụ.","err":"发射 (phóng) khác với 发送 (gửi đi): 发射卫星 là phóng vệ tinh lên trời, còn 发送邮件 là gửi thư điện tử — đừng dùng lẫn.","gfl":5},
-  {"han":"进化","pinyin":"jìnhuà","vi":"tiến hóa","col":"生物进化，进化过程，不断进化","ex":"人类经过几百万年的进化，才慢慢变成今天的样子。","exv":"Loài người trải qua hàng triệu năm tiến hóa, mới dần trở thành hình dạng ngày nay.","use":"进化 chỉ sự thay đổi dần dần của sinh vật qua thời gian dài; chủ ngữ thường là sinh vật, loài người.","err":"进化 (tiến hóa, thay đổi dần theo tự nhiên) khác với 进步 (tiến bộ): 进化 dùng cho sinh vật qua thời gian rất dài, 进步 dùng cho con người, xã hội trong thời gian ngắn.","gfl":5},
-  {"han":"太空","pinyin":"tàikōng","vi":"không gian; vũ trụ","col":"太空站，太空旅行，探索太空","ex":"宇航员在太空站里生活了半年，做了很多科学实验。","exv":"Phi hành gia đã sống nửa năm trên trạm vũ trụ, làm rất nhiều thí nghiệm khoa học.","use":"太空 chỉ không gian ngoài Trái Đất; thường đi với 站、船、旅行、探索.","err":"太空 (không gian vũ trụ) khác với 天空 (bầu trời): 天空 là bầu trời nhìn thấy từ mặt đất, 太空 là không gian ngoài khí quyển — 飞机飞在天空, 飞船飞向太空.","gfl":5},
-  {"han":"月球","pinyin":"yuèqiú","vi":"mặt trăng","col":"月球表面，登上月球，月球探测","ex":"宇航员登上月球以后，在月球表面插上了国旗。","exv":"Sau khi phi hành gia lên mặt trăng, họ đã cắm quốc kỳ trên bề mặt mặt trăng.","use":"月球 là tên khoa học của mặt trăng; thường dùng trong văn viết và khoa học, khác với 月亮 trong khẩu ngữ. Phân biệt: 月球 (月球 là tên khoa học của mặt trăng;); 月球 (Ôn xoắn ốc: đã học ở bộ “HSK5 — Khoa học và công nghệ” — ôn…); 月亮 (Dùng khi nói về mặt trăng (今天月亮很圆)).","err":"月球 (mặt trăng, cách nói khoa học) khác với 月亮 (mặt trăng, cách nói thông thường): 月球表面 là bề mặt mặt trăng (văn khoa học), 月亮很圆 là trăng rất tròn (khẩu ngữ).","gfl":5},
-  {"han":"专利","pinyin":"zhuānlì","vi":"bằng sáng chế","col":"申请专利，专利技术，获得专利","ex":"这家公司每年都要申请几十项专利，保护自己的技术成果。","exv":"Mỗi năm công ty này đều đăng ký hàng chục bằng sáng chế để bảo vệ thành quả kỹ thuật của mình.","use":"专利 chỉ quyền sáng chế được pháp luật bảo hộ; thường đi với 申请、获得、侵犯.","err":"专利 (bằng sáng chế) khác với 版权 (bản quyền): 专利 bảo hộ phát minh, kỹ thuật; 版权 bảo hộ tác phẩm văn học, nghệ thuật — 申请专利 chứ không nói 申请版权 khi muốn bảo hộ phát minh.","gfl":5}
-    ] },
-  { "topic": "HSK5 — Bảo vệ môi trường",
-    "hsk": "HSK5",
-    "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
-    "cards": [
-MERGED216:垃圾},
-MERGED216:回收},
-MERGED216:浪费},
-      { "han": "植树", "pinyin": "zhíshù", "vi": "trồng cây", "col": "植树造林", "ex": "春天植树造林。", "exv": "Mùa xuân trồng cây gây rừng.","use":"植树 là động từ chỉ trồng cây; thường gặp trong 植树造林 (trồng cây gây rừng).","err":"Đừng nhầm 植树 (trồng cây) với 种花 (trồng hoa); mùa xuân trồng cây gây rừng." },
-MERGED216:森林},
-      { "han": "沙漠", "pinyin": "shāmò", "vi": "sa mạc", "col": "沙漠地区", "ex": "沙漠地区很干。", "exv": "Vùng sa mạc rất khô.","use":"沙漠 là danh từ chỉ sa mạc; thường gặp trong 沙漠地区 (vùng sa mạc).","err":"Đừng nhầm 沙漠 (sa mạc) với 沙滩 (bãi cát, bãi biển); vùng sa mạc rất khô." },
-      { "han": "海洋", "pinyin": "hǎiyáng", "vi": "đại dương", "col": "保护海洋", "ex": "要保护海洋。", "exv": "Phải bảo vệ đại dương.", "use": "Ôn xoắn ốc: đã học ở bộ “HSK6 — Khoa học và môi trường” — ôn lại, không phải từ mới. Phân biệt: 海洋 (Ôn xoắn ốc: đã học ở bộ “HSK6 — Khoa học và môi trường” — ôn…); 大洋 ('宽广的大洋'); 海洋 ('海洋生物')." },
-      { "han": "河流", "pinyin": "héliú", "vi": "sông", "col": "河流污染", "ex": "河流污染严重。", "exv": "Ô nhiễm sông nghiêm trọng.","use":"河流 là danh từ chỉ sông; thường gặp trong 河流污染 (ô nhiễm sông).","err":"Đừng nhầm 河流 (sông) với 湖 (hồ); ô nhiễm sông nghiêm trọng." },
-MERGED216:空气},
-      { "han": "雾霾", "pinyin": "wùmái", "vi": "sương mù ô nhiễm", "col": "严重雾霾", "ex": "今天雾霾严重。", "exv": "Hôm nay sương mù ô nhiễm nghiêm trọng.","use":"雾霾 là danh từ chỉ sương mù ô nhiễm; thường gặp trong 严重雾霾 (sương mù ô nhiễm nghiêm trọng).","err":"Đừng nhầm 雾霾 (sương mù ô nhiễm) với 雾 (sương mù nói chung); hôm nay sương mù ô nhiễm nghiêm trọng." },
-MERGED216:排放},
-      { "han": "低碳", "pinyin": "dītàn", "vi": "ít carbon", "col": "低碳生活", "ex": "提倡低碳生活。", "exv": "Đề xướng lối sống ít carbon.","use":"低碳 là tính từ chỉ ít carbon; thường gặp trong 低碳生活 (sống ít carbon).","err":"Đừng nhầm 低碳 (ít carbon) với 环保 (bảo vệ môi trường nói chung); nên sống ít carbon." },
-      { "han": "绿色", "pinyin": "lǜsè", "vi": "màu xanh lá; xanh (môi trường)", "col": "绿色出行", "ex": "提倡绿色出行。", "exv": "Đề xướng đi lại xanh.", "use": "Ôn xoắn ốc: đã học ở bộ “HSK1 — Màu sắc và hình dáng” — ôn lại, không phải từ mới." },
-MERGED216:生态},
-      { "han": "可持续", "pinyin": "kěchíxù", "vi": "bền vững", "col": "可持续利用", "ex": "要可持续发展。", "exv": "Phải phát triển bền vững.","use":"可持续 là tính từ chỉ bền vững; thường gặp trong 可持续利用 (sử dụng bền vững), 可持续发展 (phát triển bền vững).","err":"Đừng nhầm 可持续 (bền vững) với 持续 (tiếp tục, kéo dài); phải phát triển bền vững." },
-      { "han": "意识", "pinyin": "yìshí", "vi": "ý thức", "col": "环保意识", "ex": "要提高环保意识。", "exv": "Phải nâng cao ý thức bảo vệ môi trường.","use":"意识 là danh từ chỉ ý thức; thường gặp trong 环保意识 (ý thức bảo vệ môi trường).","err":"Đừng nhầm 意识 (ý thức) với 意思 (nghĩa, ý); phải nâng cao ý thức bảo vệ môi trường." },
-      { "han": "行动", "pinyin": "xíngdòng", "vi": "hành động", "col": "立即行动", "ex": "让我们立即行动。", "exv": "Chúng ta hãy hành động ngay.","use":"行动 là danh từ/động từ chỉ hành động; thường gặp trong 立即行动 (hành động ngay).","err":"Đừng nhầm 行动 (hành động) với 活动 (hoạt động); chúng ta hãy hành động ngay." },
-  {"han":"污染","pinyin":"wūrǎn","vi":"ô nhiễm","col":"环境污染","ex":"工厂排出的废水污染了这条河。","exv":"Nước thải nhà máy xả ra đã làm ô nhiễm dòng sông này.","use":"污染 vừa làm động từ vừa làm danh từ; thường nói '污染环境' (làm ô nhiễm môi trường), '空气污染' (ô nhiễm không khí).","err":"污染 nhấn mạnh 'làm bẩn, phá hoại'; '脏' (bẩn) chỉ là không sạch, mức độ nhẹ hơn nhiều.","gfl":5},
-  {"han":"节能","pinyin":"jiénéng","vi":"tiết kiệm năng lượng","col":"节能环保","ex":"使用节能灯可以节约用电。","exv":"Dùng đèn tiết kiệm điện có thể tiết kiệm điện.","use":"节能 thường dùng cho sản phẩm và lối sống, như 节能灯 (đèn tiết kiệm điện), 节能汽车 (xe tiết kiệm nhiên liệu).","err":"节能 chỉ riêng việc tiết kiệm năng lượng; tiết kiệm nước thì nói '节水', không nói '节能水'.","gfl":6},
-  {"han":"治理","pinyin":"zhìlǐ","vi":"quản lý, xử lý (vấn đề); quản lý khắc phục","col":"环境治理","ex":"政府正在努力治理环境污染。","exv":"Chính phủ đang nỗ lực xử lý ô nhiễm môi trường.","use":"治理 dùng nhiều cho các vấn đề công cộng như môi trường, giao thông, nhấn mạnh giải quyết vấn đề hơn '管理' (quản lý).","err":"Đối tượng của 治理 là vấn đề; khi quản lý con người thì nói '管理', không nói '治理人'.","gfl":5},
-  {"han":"灾害","pinyin":"zāihài","vi":"thiên tai; tai họa","col":"自然灾害，防治灾害，灾害损失","ex":"这场地震造成了严重的灾害，很多房屋倒塌，人员伤亡惨重。","exv":"Trận động đất này gây thiên tai nghiêm trọng, nhiều nhà cửa đổ sập, thương vong nặng nề.","use":"灾害 chỉ tai họa lớn do thiên nhiên hoặc con người gây ra; thường đi với 自然、发生、防治.","err":"灾害 (tai họa lớn) khác với 灾难 (thảm họa): 灾害 nhấn mạnh thiệt hại do thiên tai gây ra, 灾难 nhấn mạnh tính thảm khốc của sự việc — 自然灾害 chứ không nói 自然灾难 trong văn bản chính thức.","gfl":5}
-    ] },
-  { "topic": "HSK6 — Triết lý và tư tưởng",
-    "hsk": "HSK6",
-    "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
-    "cards": [
-MERGED214:潜意识},
-MERGED214:观念},
-MERGED214:价值},
-MERGED214:意义},
-MERGED214:公正},
-      { "han": "修养", "pinyin": "xiūyǎng", "vi": "tu dưỡng; phẩm chất (được rèn luyện)", "col": "提高修养", "ex": "要提高修养。", "exv": "Phải nâng cao tu dưỡng.","use":"修养 là danh từ chỉ tu dưỡng, phẩm chất được rèn luyện; thường gặp trong 提高修养 (nâng cao tu dưỡng).","err":"Đừng nhầm 修养 (tu dưỡng) với 文化 (văn hóa); phải nâng cao tu dưỡng." },
-MERGED214:境界},
-      { "han": "超脱", "pinyin": "chāotuō", "vi": "siêu thoát", "col": "超脱世俗", "ex": "他想超脱世俗。", "exv": "Anh ấy muốn siêu thoát khỏi thế tục.","use":"超脱 là động từ chỉ siêu thoát; thường gặp trong 超脱世俗 (siêu thoát khỏi trần tục).","err":"Đừng nhầm 超脱 (siêu thoát) với 摆脱 (thoát khỏi); anh ấy muốn siêu thoát khỏi trần tục." },
-      { "han": "淡泊", "pinyin": "dànbó", "vi": "đạm bạc", "col": "淡泊名利", "ex": "他淡泊名利。", "exv": "Anh ấy đạm bạc danh lợi.","use":"淡泊 là tính từ chỉ đạm bạc, không màng danh lợi; thường gặp trong 淡泊名利 (đạm bạc danh lợi).","err":"Đừng nhầm 淡泊 (đạm bạc) với 冷淡 (lạnh nhạt); anh ấy đạm bạc danh lợi." },
-      { "han": "执着", "pinyin": "zhízhuó", "vi": "chấp nhất, kiên trì", "col": "不要执着", "ex": "对过去不要执着。", "exv": "Đừng chấp nhất quá khứ.","use":"执着 là tính từ chỉ chấp nhất, kiên trì; thường gặp trong 不要执着 (đừng chấp nhất).","err":"Đừng chỉ nhớ một nghĩa: 执着 vừa là kiên trì (tích cực) vừa là chấp nhất (tiêu cực); với quá khứ thì不要执着." },
-      { "han": "顿悟", "pinyin": "dùnwù", "vi": "ngộ ra đột ngột", "col": "忽然顿悟", "ex": "他忽然顿悟了。", "exv": "Anh ấy bỗng ngộ ra.","use":"顿悟 là động từ chỉ ngộ ra đột ngột; thường gặp trong 忽然顿悟 (bỗng nhiên ngộ ra).","err":"Đừng nhầm 顿悟 (ngộ ra đột ngột) với 明白 (hiểu ra); anh ấy bỗng nhiên ngộ ra." }
-    ] },
-  { "topic": "HSK6 — Chính trị và pháp luật",
-    "hsk": "HSK6",
-    "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
-    "cards": [
-MERGED214:宪法},
-      { "han": "立法", "pinyin": "lìfǎ", "vi": "lập pháp", "col": "立法机关", "ex": "立法机关很重要。", "exv": "Cơ quan lập pháp rất quan trọng." },
-      { "han": "司法", "pinyin": "sīfǎ", "vi": "tư pháp", "col": "司法公正", "ex": "司法要公正。", "exv": "Tư pháp phải công bằng." },
-MERGED214:制裁},
-MERGED214:腐败},
-MERGED214:廉洁},
-      { "han": "上诉", "pinyin": "shàngsù", "vi": "kháng cáo", "col": "提出上诉", "ex": "他提出上诉。", "exv": "Anh ấy kháng cáo." },
-      { "han": "辩护", "pinyin": "biànhù", "vi": "biện hộ; bào chữa", "col": "律师辩护", "ex": "律师为他辩护。", "exv": "Luật sư biện hộ cho anh ấy." },
-      { "han": "罪行", "pinyin": "zuìxíng", "vi": "tội ác", "col": "严重罪行", "ex": "这是严重罪行。", "exv": "Đây là tội ác nghiêm trọng.", "use": "Phân biệt: 罪行 ('严重罪行'); 罪恶 ('罪恶行为')." },
-      { "han": "刑罚", "pinyin": "xíngfá", "vi": "hình phạt", "col": "受到刑罚", "ex": "罪犯受到刑罚。", "exv": "Tội phạm chịu hình phạt." }
-    ] },
-  { "topic": "HSK6 — Lịch sử và văn minh",
-    "hsk": "HSK6",
-    "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
-    "cards": [
-MERGED214:朝代},
-MERGED214:皇帝},
-      { "han": "宫殿", "pinyin": "gōngdiàn", "vi": "cung điện", "col": "宏伟宫殿", "ex": "宫殿很宏伟。", "exv": "Cung điện rất hùng vĩ.", "use": "Phân biệt: 宫殿 ('宏伟宫殿'); 宫 ('故宫')." },
-      { "han": "长城", "pinyin": "Chángchéng", "vi": "Vạn Lý Trường Thành", "col": "万里长城", "ex": "长城很长。", "exv": "Vạn Lý Trường Thành rất dài." },
-      { "han": "丝绸之路", "pinyin": "Sīchóuzhīlù", "vi": "Con đường Tơ lụa", "col": "古代丝绸之路", "ex": "丝绸之路很有名。", "exv": "Con đường Tơ lụa rất nổi tiếng." },
-      { "han": "考古", "pinyin": "kǎogǔ", "vi": "khảo cổ", "col": "考古发现", "ex": "考古发现很重要。", "exv": "Phát hiện khảo cổ rất quan trọng." },
-MERGED214:遗址},
-      { "han": "青铜", "pinyin": "qīngtóng", "vi": "đồng thanh", "col": "青铜器", "ex": "青铜器很珍贵。", "exv": "Đồ đồng thanh rất quý." },
-      { "han": "陶瓷", "pinyin": "táocí", "vi": "gốm sứ", "col": "中国陶瓷", "ex": "中国陶瓷很有名。", "exv": "Gốm sứ Trung Quốc rất nổi tiếng." },
-      { "han": "造纸", "pinyin": "zàozhǐ", "vi": "làm giấy", "col": "造纸技术", "ex": "造纸技术很古老。", "exv": "Kỹ thuật làm giấy rất cổ xưa." },
-      { "han": "印刷", "pinyin": "yìnshuā", "vi": "in ấn", "col": "印刷技术", "ex": "印刷技术改变了世界。", "exv": "Kỹ thuật in ấn đã thay đổi thế giới." },
-      { "han": "指南针", "pinyin": "zhǐnánzhēn", "vi": "la bàn", "col": "发明指南针", "ex": "中国发明了指南针。", "exv": "Trung Quốc đã phát minh la bàn." },
-      { "han": "火药", "pinyin": "huǒyào", "vi": "thuốc súng", "col": "发明火药", "ex": "火药是中国发明的。", "exv": "Thuốc súng do Trung Quốc phát minh." },
-MERGED214:文明},
-      { "han": "繁荣", "pinyin": "fánróng", "vi": "phồn vinh; thịnh vượng", "col": "国家繁荣", "ex": "国家繁荣富强。", "exv": "Đất nước phồn vinh giàu mạnh." },
-      { "han": "衰落", "pinyin": "shuāiluò", "vi": "suy tàn", "col": "逐渐衰落", "ex": "王朝逐渐衰落。", "exv": "Triều đại dần suy tàn." },
-MERGED214:统一},
-      { "han": "分裂", "pinyin": "fēnliè", "vi": "chia rẽ", "col": "国家分裂", "ex": "国家分裂不好。", "exv": "Đất nước chia rẽ không tốt." }
-    ] },
-  { "topic": "HSK6 — Khám phá khoa học",
-    "hsk": "HSK6",
-    "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
-    "cards": [
-      { "han": "科学假说", "pinyin": "kēxuéjiǎshuō", "vi": "giả thuyết khoa học", "col": "一个科学假说", "ex": "这是一个科学假说。", "exv": "Đây là một giả thuyết khoa học." },
-MERGED214:验证},
-MERGED214:推论},
-      { "han": "定理", "pinyin": "dìnglǐ", "vi": "định lý", "col": "数学定理", "ex": "这是一个数学定理。", "exv": "Đây là một định lý toán học." },
-      { "han": "公式", "pinyin": "gōngshì", "vi": "công thức", "col": "物理公式", "ex": "这个物理公式很重要。", "exv": "Công thức vật lý này rất quan trọng." },
-      { "han": "元素", "pinyin": "yuánsù", "vi": "nguyên tố", "col": "化学元素", "ex": "氧是一种化学元素。", "exv": "Oxy là một nguyên tố hóa học." },
-      { "han": "分子", "pinyin": "fēnzǐ", "vi": "phân tử", "col": "水分子", "ex": "水由水分子组成。", "exv": "Nước được tạo thành từ phân tử nước." },
-      { "han": "原子", "pinyin": "yuánzǐ", "vi": "nguyên tử", "col": "原子结构", "ex": "原子结构很复杂。", "exv": "Cấu trúc nguyên tử rất phức tạp." },
-MERGED214:基因},
-MERGED214:细胞},
-MERGED214:进化},
-      { "han": "物种", "pinyin": "wùzhǒng", "vi": "loài", "col": "保护物种", "ex": "要保护物种。", "exv": "Phải bảo vệ các loài." },
-      { "han": "生态系统", "pinyin": "shēngtàixìtǒng", "vi": "hệ sinh thái", "col": "生态系统平衡", "ex": "生态系统要平衡。", "exv": "Hệ sinh thái phải cân bằng." },
-      { "han": "光合作用", "pinyin": "guānghézuòyòng", "vi": "quang hợp", "col": "植物光合作用", "ex": "植物进行光合作用。", "exv": "Thực vật tiến hành quang hợp." },
-MERGED214:引力},
-      { "han": "磁场", "pinyin": "cíchǎng", "vi": "từ trường", "col": "地球磁场", "ex": "地球有磁场。", "exv": "Trái Đất có từ trường." },
-      { "han": "辐射", "pinyin": "fúshè", "vi": "bức xạ", "col": "太阳辐射", "ex": "太阳辐射很强。", "exv": "Bức xạ mặt trời rất mạnh." },
-MERGED214:量子},
-MERGED214:纳米},
-MERGED214:克隆}
-    ] },
-  { "topic": "HSK6 — Văn học và nghệ thuật",
-    "hsk": "HSK6",
-    "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
-    "cards": [
-MERGED214:作品},
-MERGED214:情节},
-MERGED214:人物},
-      { "han": "形象", "pinyin": "xíngxiàng", "vi": "hình tượng", "col": "生动形象", "ex": "形象很生动。", "exv": "Hình tượng rất sinh động." },
-      { "han": "比喻", "pinyin": "bǐyù", "vi": "so sánh, ẩn dụ", "col": "巧妙比喻", "ex": "这个比喻很巧妙。", "exv": "Ẩn dụ này rất khéo." },
-      { "han": "夸张", "pinyin": "kuāzhāng", "vi": "phóng đại", "col": "有点夸张", "ex": "这个说法有点夸张。", "exv": "Cách nói này hơi phóng đại." },
-      { "han": "幽默", "pinyin": "yōumò", "vi": "hài hước", "col": "幽默感", "ex": "他很有幽默感。", "exv": "Anh ấy rất có khiếu hài hước." },
-MERGED214:悲剧},
-MERGED214:喜剧},
-MERGED214:评论},
-      { "han": "鉴赏", "pinyin": "jiànshǎng", "vi": "thưởng thức, giám định", "col": "艺术鉴赏", "ex": "艺术鉴赏需要修养。", "exv": "Thưởng thức nghệ thuật cần tu dưỡng." },
-MERGED214:灵感},
-MERGED214:创作},
-      { "han": "杰作", "pinyin": "jiézuò", "vi": "kiệt tác", "col": "一部杰作", "ex": "这是一部杰作。", "exv": "Đây là một kiệt tác." }
-    ] },
-  { "topic": "HSK6 — Tâm lý và cảm xúc",
-    "hsk": "HSK6",
-    "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
-    "cards": [
-MERGED214:心理},
-MERGED214:情绪},
-MERGED214:焦虑},
-MERGED214:抑郁},
-MERGED214:孤独},
-      { "han": "自卑", "pinyin": "zìbēi", "vi": "tự ti", "col": "不要自卑", "ex": "不要自卑。", "exv": "Đừng tự ti." },
-MERGED214:自信},
-MERGED214:自尊},
-      { "han": "宽容", "pinyin": "kuānróng", "vi": "khoan dung", "col": "学会宽容", "ex": "要学会宽容。", "exv": "Phải học khoan dung." },
-      { "han": "耐心", "pinyin": "nàixīn", "vi": "kiên nhẫn", "col": "要有耐心", "ex": "对孩子要有耐心。", "exv": "Với trẻ con phải kiên nhẫn." },
-      { "han": "冲动", "pinyin": "chōngdòng", "vi": "bốc đồng", "col": "不要冲动", "ex": "做决定不要冲动。", "exv": "Ra quyết định đừng bốc đồng." },
-      { "han": "冷静", "pinyin": "lěngjìng", "vi": "bình tĩnh", "col": "保持冷静", "ex": "要保持冷静。", "exv": "Phải giữ bình tĩnh." },
-      { "han": "激动", "pinyin": "jīdòng", "vi": "kích động; xúc động", "col": "非常激动", "ex": "他非常激动。", "exv": "Anh ấy rất kích động." },
-      { "han": "感动", "pinyin": "gǎndòng", "vi": "cảm động", "col": "深受感动", "ex": "我深受感动。", "exv": "Tôi rất cảm động.", "use": "Phân biệt: 感动 ('深受感动'); 感动 (感动 chỉ cảm xúc xúc động vì việc tốt, câu chuyện hay;); 感人 ('感人的故事')." },
-MERGED214:同情},
-      { "han": "共鸣", "pinyin": "gòngmíng", "vi": "đồng cảm sâu sắc", "col": "引起共鸣", "ex": "这首歌引起共鸣。", "exv": "Bài hát này gây đồng cảm sâu sắc." },
-      { "han": "抚慰", "pinyin": "fǔwèi", "vi": "vỗ về, an ủi", "col": "抚慰朋友", "ex": "我抚慰朋友。", "exv": "Tôi vỗ về an ủi bạn." },
-      { "han": "倾诉", "pinyin": "qīngsù", "vi": "tâm sự", "col": "向朋友倾诉", "ex": "我向朋友倾诉。", "exv": "Tôi tâm sự với bạn." },
-      { "han": "宣泄", "pinyin": "xuānxiè", "vi": "giải tỏa; xả ra", "col": "宣泄情绪", "ex": "运动可以宣泄情绪。", "exv": "Vận động có thể giải tỏa cảm xúc." },
-      { "han": "调节", "pinyin": "tiáojié", "vi": "điều chỉnh", "col": "调节情绪", "ex": "要学会调节情绪。", "exv": "Phải học điều chỉnh cảm xúc.", "use": "Phân biệt: 调节 ('调节情绪'); 调节 (Ôn xoắn ốc: đã học ở bộ “HSK6 —…); 调整 ('调整心态'); 调整 (调整 làm động từ, chỉ thay đổi một…); 调 (调 tiáo là động từ 'điều chỉnh',…)." }
-    ] }
-];
-var IELTS_VOCAB_EXPAND5 = [
-  { "topic": "Lập luận phản biện nâng cao",
-    "theme": "Học thuật",
-    "band": "Band 7,0",
-    "cards": [
-      { "w": "to challenge conventional wisdom", "ipa": "/tə ˈtʃælɪndʒ kənˈvenʃənl ˈwɪzdəm/", "vi": "thách thức quan điểm truyền thống", "col": "to challenge conventional wisdom", "ex": "Challenge conventional wisdom.", "exv": "Hãy thách thức quan điểm truyền thống." },
-      { "w": "to question a claim", "ipa": "/tə ˈkwestʃən ə kleɪm/", "vi": "đặt nghi vấn về một khẳng định", "col": "to question a claim", "ex": "Question every claim in the essay.", "exv": "Hãy đặt nghi vấn về mọi khẳng định trong bài luận." },
-      { "w": "a flawed argument", "ipa": "/ə flɔːd ˈɑːɡjumənt/", "vi": "lập luận có lỗ hổng", "col": "a flawed argument", "ex": "This is a flawed argument.", "exv": "Đây là lập luận có lỗ hổng." },
-      { "w": "to spot a flaw", "ipa": "/tə spɒt ə flɔː/", "vi": "phát hiện lỗ hổng", "col": "to spot a flaw", "ex": "Can you spot the flaw?", "exv": "Bạn có phát hiện lỗ hổng không?" },
-      { "w": "a counterargument", "ipa": "/ə ˈkaʊntəɹɑːɡjumənt/", "vi": "lập luận phản bác", "col": "a counterargument", "ex": "Consider the counterargument.", "exv": "Hãy xem xét lập luận phản bác." },
-      { "w": "to refute an idea", "ipa": "/tə ɹɪˈfjuːt ən aɪˈdɪə/", "vi": "bác bỏ một ý tưởng", "col": "to refute an idea", "ex": "The data refute this idea.", "exv": "Dữ liệu bác bỏ ý tưởng này." },
-      { "w": "to concede a point", "ipa": "/tə kənˈsiːd ə pɔɪnt/", "vi": "thừa nhận một điểm", "col": "to concede a point", "ex": "I concede that point.", "exv": "Tôi thừa nhận điểm đó." },
-      { "w": "a nuanced view", "ipa": "/ə ˈnjuːɑːnst vjuː/", "vi": "cái nhìn tinh tế", "col": "a nuanced view", "ex": "Take a nuanced view.", "exv": "Hãy có cái nhìn tinh tế." },
-      { "w": "to oversimplify", "ipa": "/tə ˌəʊvəˈsɪmplɪfaɪ/", "vi": "đơn giản hóa quá mức", "col": "to oversimplify", "ex": "Do not oversimplify the issue.", "exv": "Đừng đơn giản hóa vấn đề quá mức." ,"use":"Oversimplify là động từ (đơn giản hóa quá mức); danh từ là oversimplification."},
-      { "w": "an oversimplification", "ipa": "/ən ˌəʊvəˌsɪmplɪfɪˈkeɪʃn/", "vi": "sự đơn giản hóa quá mức", "col": "an oversimplification", "ex": "That is an oversimplification.", "exv": "Đó là sự đơn giản hóa quá mức." ,"use":"Oversimplification là danh từ (sự đơn giản hóa quá mức); động từ là oversimplify."},
-      { "w": "to beg the question", "ipa": "/tə beɡ ðə ˈkwestʃən/", "vi": "lập luận vòng vo (lấy kết luận làm tiền đề)", "col": "to beg the question", "ex": "This argument begs the question.", "exv": "Lập luận này lấy kết luận làm tiền đề." },
-      { "w": "circular reasoning", "ipa": "/ˈsɜːkjələ ˈɹiːzənɪŋ/", "vi": "lập luận vòng tròn", "col": "circular reasoning", "ex": "Avoid circular reasoning.", "exv": "Hãy tránh lập luận vòng tròn." },
-      { "w": "a false dichotomy", "ipa": "/ə fɔːls daɪˈkɒtəmi/", "vi": "phân đôi giả", "col": "a false dichotomy", "ex": "That is a false dichotomy.", "exv": "Đó là phân đôi giả." },
-      { "w": "to generalise from", "ipa": "/tə ˈdʒenɹəlaɪz fɹəm/", "vi": "khái quát hóa từ", "col": "to generalise from", "ex": "Do not generalise from one case.", "exv": "Đừng khái quát hóa từ một trường hợp." },
-      { "w": "anecdotal evidence", "ipa": "/ˌænɪkˈdəʊtl ˈevɪdəns/", "vi": "bằng chứng giai thoại", "col": "anecdotal evidence", "ex": "Anecdotal evidence is weak.", "exv": "Bằng chứng giai thoại yếu." },
-      { "w": "to lend credence to", "ipa": "/tə lend ˈkɹiːdəns tə/", "vi": "tăng độ tin cậy cho", "col": "to lend credence to", "ex": "Data lend credence to the theory.", "exv": "Dữ liệu tăng độ tin cậy cho lý thuyết." },
-      { "w": "to undermine a theory", "ipa": "/tə ˌʌndəˈmaɪn ə ˈθɪəɹi/", "vi": "làm suy yếu một lý thuyết", "col": "to undermine a theory", "ex": "New findings undermine the theory.", "exv": "Phát hiện mới làm suy yếu lý thuyết." },
-      { "w": "a working hypothesis", "ipa": "/ə ˈwɜːkɪŋ haɪˈpɒθəsɪs/", "vi": "giả thuyết làm việc", "col": "a working hypothesis", "ex": "Start with a working hypothesis.", "exv": "Hãy bắt đầu bằng giả thuyết làm việc." },
-      { "w": "to test a hypothesis", "ipa": "/tə test ə haɪˈpɒθəsɪs/", "vi": "kiểm chứng giả thuyết", "col": "to test a hypothesis", "ex": "Test the hypothesis carefully.", "exv": "Hãy kiểm chứng giả thuyết cẩn thận." },
-      { "w": "to draw a distinction between", "ipa": "/tə dɹɔː ə dɪˈstɪŋkʃn bɪˈtwiːn/", "vi": "phân biệt giữa", "col": "to draw a distinction between", "ex": "Draw a distinction between the two.", "exv": "Hãy phân biệt giữa hai thứ đó." }
-    ] },
-  { "topic": "Môi trường và biến đổi khí hậu",
-    "theme": "Học thuật",
-    "band": "Band 7,0",
-    "cards": [
-      { "w": "a household carbon footprint", "ipa": "/ə ˈhaʊshəʊld ˈkɑːbən ˈfʊtpɹɪnt/", "vi": "dấu chân carbon của hộ gia đình", "col": "a household carbon footprint", "ex": "Cut your household carbon footprint.", "exv": "Hãy giảm dấu chân carbon của hộ gia đình bạn." },
-      { "w": "to offset emissions", "ipa": "/tə ˈɒfset ɪˈmɪʃnz/", "vi": "bù đắp khí thải", "col": "to offset emissions", "ex": "Firms offset their emissions.", "exv": "Các công ty bù đắp khí thải của họ." },
-      { "w": "renewable power", "ipa": "/ɹɪˈnjuːəbl ˈpaʊə/", "vi": "điện tái tạo", "col": "renewable power", "ex": "Switch to renewable power.", "exv": "Hãy chuyển sang điện tái tạo." ,"use":"Renewable power là điện năng tái tạo (thứ dùng được); nguồn tạo ra nó gọi là a renewable source (mặt trời, gió)."},
-      { "w": "a renewable source", "ipa": "/ə ɹɪˈnjuːəbl sɔːs/", "vi": "nguồn tái tạo", "col": "a renewable source", "ex": "Solar is a renewable source.", "exv": "Năng lượng mặt trời là nguồn tái tạo." ,"use":"A renewable source là nguồn năng lượng tái tạo (mặt trời, gió); điện tạo ra từ đó gọi là renewable power."},
-      { "w": "to phase out fossil fuels", "ipa": "/tə feɪz aʊt ˈfɒsl fjuːəlz/", "vi": "loại bỏ dần nhiên liệu hóa thạch", "col": "to phase out fossil fuels", "ex": "We must phase out fossil fuels.", "exv": "Chúng ta phải loại bỏ dần nhiên liệu hóa thạch." },
-      { "w": "a tipping point", "ipa": "/ə ˈtɪpɪŋ pɔɪnt/", "vi": "điểm tới hạn", "col": "a tipping point", "ex": "We near a climate tipping point.", "exv": "Chúng ta gần điểm tới hạn khí hậu." },
-      { "w": "to mitigate climate change", "ipa": "/tə ˈmɪtɪɡeɪt ˈklaɪmət tʃeɪndʒ/", "vi": "giảm nhẹ biến đổi khí hậu", "col": "to mitigate climate change", "ex": "Policies mitigate climate change.", "exv": "Chính sách giảm nhẹ biến đổi khí hậu." },
-      { "w": "climate adaptation", "ipa": "/ˈklaɪmət ˌædæpˈteɪʃn/", "vi": "thích ứng khí hậu", "col": "climate adaptation", "ex": "Climate adaptation costs money.", "exv": "Thích ứng khí hậu tốn tiền." },
-      { "w": "rising ocean levels", "ipa": "/ˈɹaɪzɪŋ ˈəʊʃn ˈlevlz/", "vi": "mực nước đại dương dâng", "col": "rising ocean levels", "ex": "Rising ocean levels flood coasts.", "exv": "Mực nước đại dương dâng gây ngập bờ biển." },
-      { "w": "extreme weather events", "ipa": "/ɪkˈstɹiːm ˈweðə(ɹ) ɪˈvents/", "vi": "hiện tượng thời tiết cực đoan", "col": "extreme weather events", "ex": "Extreme weather events increase.", "exv": "Hiện tượng thời tiết cực đoan tăng lên." },
-      { "w": "biodiversity loss", "ipa": "/ˌbaɪəʊdaɪˈvɜːsəti lɒs/", "vi": "mất đa dạng sinh học", "col": "biodiversity loss", "ex": "Biodiversity loss alarms scientists.", "exv": "Mất đa dạng sinh học làm nhà khoa học lo ngại." },
-      { "w": "an endangered animal", "ipa": "/ən ɪnˈdeɪndʒəd ˈænɪml/", "vi": "động vật nguy cấp", "col": "an endangered animal", "ex": "Save every endangered animal.", "exv": "Hãy cứu mọi động vật nguy cấp." },
-      { "w": "habitat destruction", "ipa": "/ˈhæbɪtæt dɪˈstɹʌkʃn/", "vi": "phá hủy môi trường sống", "col": "habitat destruction", "ex": "Habitat destruction continues.", "exv": "Phá hủy môi trường sống vẫn tiếp diễn." },
-      { "w": "to cut water waste", "ipa": "/tə kʌt ˈwɔːtə weɪst/", "vi": "giảm lãng phí nước", "col": "to cut water waste", "ex": "Cut water waste at home.", "exv": "Hãy giảm lãng phí nước ở nhà." },
-      { "w": "single-use plastics", "ipa": "/ˈsɪŋɡl juːs ˈplæstɪks/", "vi": "các nhựa dùng một lần", "col": "single-use plastics", "ex": "Ban single-use plastics.", "exv": "Hãy cấm nhựa dùng một lần." },
-      { "w": "a landfill site", "ipa": "/ə ˈlændfɪl saɪt/", "vi": "bãi chôn lấp", "col": "a landfill site", "ex": "Waste goes to a landfill site.", "exv": "Rác được đưa đến bãi chôn lấp." },
-      { "w": "to sort waste", "ipa": "/tə sɔːt weɪst/", "vi": "phân loại rác", "col": "to sort waste", "ex": "Sort your waste daily.", "exv": "Hãy phân loại rác hằng ngày.", "use": "Phân biệt: to sort waste ('to sort waste'); sort rubbish (Sort rubbish là phân loại rác thải nói chung;)." },
-      { "w": "a circular economy", "ipa": "/ə ˈsɜːkjələ ɪˈkɒnəmi/", "vi": "kinh tế tuần hoàn", "col": "a circular economy", "ex": "Build a circular economy.", "exv": "Hãy xây dựng kinh tế tuần hoàn." },
-      { "w": "sustainable consumption", "ipa": "/səˈsteɪnəbl kənˈsʌmpʃn/", "vi": "tiêu dùng bền vững", "col": "sustainable consumption", "ex": "Choose sustainable consumption.", "exv": "Hãy chọn tiêu dùng bền vững." },
-      { "w": "an eco-friendly product", "ipa": "/ən ˈiːkəʊ ˈfɹendli ˈpɹɒdʌkt/", "vi": "sản phẩm thân thiện môi trường", "col": "an eco-friendly product", "ex": "Buy eco-friendly products.", "exv": "Hãy mua sản phẩm thân thiện môi trường." }
-    ] },
-  { "topic": "Công nghệ và xã hội số",
-    "theme": "Học thuật",
-    "band": "Band 7,0",
-    "cards": [
-      { "w": "to bridge the digital divide", "ipa": "/tə bɹɪdʒ ðə ˈdɪdʒɪtl dɪˈvaɪd/", "vi": "thu hẹp khoảng cách số", "col": "to bridge the digital divide", "ex": "Schools bridge the digital divide.", "exv": "Trường học thu hẹp khoảng cách số." },
-      { "w": "digital skills", "ipa": "/ˈdɪdʒɪtl skɪlz/", "vi": "kỹ năng số", "col": "digital skills", "ex": "Teach digital skills early.", "exv": "Hãy dạy kỹ năng số từ sớm." },
-      { "w": "internet privacy", "ipa": "/ˈɪntənet ˈpɹɪvəsi/", "vi": "riêng tư trên mạng", "col": "internet privacy", "ex": "Internet privacy matters.", "exv": "Riêng tư trên mạng quan trọng." },
-      { "w": "data security", "ipa": "/ˈdeɪtə sɪˈkjʊəɹəti/", "vi": "an ninh dữ liệu", "col": "data security", "ex": "Data security protects users.", "exv": "An ninh dữ liệu bảo vệ người dùng." },
-      { "w": "a security breach", "ipa": "/ə sɪˈkjʊəɹəti bɹiːtʃ/", "vi": "vụ xâm phạm an ninh", "col": "a security breach", "ex": "A security breach leaked passwords.", "exv": "Vụ xâm phạm an ninh làm lộ mật khẩu." },
-      { "w": "to encrypt data", "ipa": "/tə ɪnˈkɹɪpt ˈdeɪtə/", "vi": "mã hóa dữ liệu", "col": "to encrypt data", "ex": "Encrypt sensitive data.", "exv": "Hãy mã hóa dữ liệu nhạy cảm." },
-      { "w": "facial recognition", "ipa": "/ˈfeɪʃl ˌɹekəɡˈnɪʃn/", "vi": "nhận diện khuôn mặt", "col": "facial recognition", "ex": "Facial recognition raises concerns.", "exv": "Nhận diện khuôn mặt gây lo ngại.", "use": "Phân biệt: facial recognition ('facial recognition'); face recognition ('face recognition')." },
-      { "w": "algorithmic bias", "ipa": "/ˌælɡəˈɹɪðmɪk ˈbaɪəs/", "vi": "thiên lệch thuật toán", "col": "algorithmic bias", "ex": "Algorithmic bias harms fairness.", "exv": "Thiên lệch thuật toán hại công bằng." },
-      { "w": "to automate jobs", "ipa": "/tə ˈɔːtəmeɪt dʒɒbz/", "vi": "tự động hóa công việc", "col": "to automate jobs", "ex": "Robots automate routine jobs.", "exv": "Robot tự động hóa công việc lặp lại." },
-      { "w": "job displacement", "ipa": "/dʒɒb dɪsˈpleɪsmənt/", "vi": "mất việc do tự động hóa", "col": "job displacement", "ex": "Job displacement worries workers.", "exv": "Mất việc do tự động hóa làm người lao động lo." },
-      { "w": "to reskill workers", "ipa": "/tə ˌɹiːˈskɪl ˈwɜːkəz/", "vi": "đào tạo lại kỹ năng cho người lao động", "col": "to reskill workers", "ex": "Reskill workers for new roles.", "exv": "Hãy đào tạo lại kỹ năng cho người lao động." },
-      { "w": "remote work", "ipa": "/ɹɪˈməʊt wɜːk/", "vi": "làm việc từ xa", "col": "remote work", "ex": "Remote work grows fast.", "exv": "Làm việc từ xa tăng nhanh.", "use": "Phân biệt: remote work ('remote work'); remote working ('remote working from home'); work remotely ('work remotely')." },
-      { "w": "an online meeting", "ipa": "/ən ˈɒnlaɪn ˈmiːtɪŋ/", "vi": "cuộc họp trực tuyến", "col": "an online meeting", "ex": "Join the online meeting.", "exv": "Hãy tham gia cuộc họp trực tuyến.", "use": "Phân biệt: an online meeting ('an online meeting'); a virtual meeting ('a virtual meeting')." },
-      { "w": "daily screen time", "ipa": "/ˈdeɪli skɹiːn taɪm/", "vi": "thời gian dùng màn hình mỗi ngày", "col": "daily screen time", "ex": "Track daily screen time.", "exv": "Hãy theo dõi thời gian dùng màn hình mỗi ngày." },
-      { "w": "digital addiction", "ipa": "/ˈdɪdʒɪtl əˈdɪkʃn/", "vi": "nghiện số", "col": "digital addiction", "ex": "Digital addiction affects teens.", "exv": "Nghiện số ảnh hưởng thanh thiếu niên." },
-      { "w": "false information", "ipa": "/fɔːls ˌɪnfəˈmeɪʃn/", "vi": "thông tin sai sự thật", "col": "false information", "ex": "False information misleads voters.", "exv": "Thông tin sai sự thật đánh lừa cử tri." },
-      { "w": "to fact-check", "ipa": "/tə fækt tʃek/", "vi": "kiểm chứng sự thật", "col": "to fact-check", "ex": "Fact-check before sharing.", "exv": "Hãy kiểm chứng sự thật trước khi chia sẻ.", "use": "Phân biệt: to fact-check ('to fact-check'); check the facts ('check the facts before sharing')." },
-      { "w": "a reliable source", "ipa": "/ə ɹɪˈlaɪəbl sɔːs/", "vi": "nguồn đáng tin", "col": "a reliable source", "ex": "Use a reliable source.", "exv": "Hãy dùng nguồn đáng tin.", "use": "Phân biệt: a reliable source ('a reliable source'); a credible source ('a credible source')." },
-      { "w": "to spread virally", "ipa": "/tə spɹed ˈvaɪɹəli/", "vi": "lan truyền như virus", "col": "to spread virally", "ex": "Rumours spread virally.", "exv": "Tin đồn lan truyền như virus." },
-      { "w": "an echo chamber", "ipa": "/ən ˈekəʊ ˈtʃeɪmbə/", "vi": "một buồng vang (chỉ nghe ý giống mình)", "col": "an echo chamber", "ex": "Social media creates echo chambers.", "exv": "Mạng xã hội tạo ra buồng vang.", "use": "Ôn lại: từ này đã học ở bộ “Truyền thông và xã hội số” — ở đây luyện thêm với cụm/câu mới." }
-    ] },
-  { "topic": "Giáo dục đại học",
-    "theme": "Học thuật",
-    "band": "Band 7,0",
-    "cards": [
-      { "w": "university tuition fees", "ipa": "/ˌjuːnɪˈvɜːsəti tjuˈɪʃn fiːz/", "vi": "học phí đại học", "col": "university tuition fees", "ex": "University tuition fees rise yearly.", "exv": "Học phí đại học tăng hằng năm." },
-      { "w": "a student loan", "ipa": "/ə ˈstjuːdnt ləʊn/", "vi": "khoản vay sinh viên", "col": "a student loan", "ex": "She repaid her student loan.", "exv": "Cô ấy đã trả hết khoản vay sinh viên." },
-      { "w": "to graduate with honours", "ipa": "/tə ˈɡɹædʒueɪt wɪð ˈɒnəz/", "vi": "tốt nghiệp loại ưu", "col": "to graduate with honours", "ex": "He graduated with honours.", "exv": "Anh ấy tốt nghiệp loại ưu.", "use": "Ôn lại: từ này đã học ở bộ “Học tập và trường học” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "academic honesty", "ipa": "/ˌækəˈdemɪk ˈɒnɪsti/", "vi": "trung thực học thuật", "col": "academic honesty", "ex": "Academic honesty builds trust.", "exv": "Trung thực học thuật xây dựng lòng tin." },
-      { "w": "to plagiarise", "ipa": "/tə ˈpleɪdʒəɹaɪz/", "vi": "đạo văn (động từ)", "col": "to plagiarise", "ex": "Never plagiarise essays.", "exv": "Đừng bao giờ đạo văn bài luận." },
-      { "w": "to cite sources", "ipa": "/tə saɪt ˈsɔːsɪz/", "vi": "trích dẫn nguồn", "col": "to cite sources", "ex": "Cite your sources properly.", "exv": "Hãy trích dẫn nguồn đúng cách." },
-      { "w": "a peer-reviewed journal", "ipa": "/ə pɪə ɹɪˈvjuːd ˈdʒɜːnl/", "vi": "tạp chí bình duyệt", "col": "a peer-reviewed journal", "ex": "Publish in a peer-reviewed journal.", "exv": "Hãy công bố trên tạp chí bình duyệt." },
-      { "w": "a research grant", "ipa": "/ə ɹɪˈsɜːtʃ ɡɹɑːnt/", "vi": "tài trợ nghiên cứu", "col": "a research grant", "ex": "She won a research grant.", "exv": "Cô ấy đã giành tài trợ nghiên cứu.", "use": "Ôn lại: từ này đã học ở bộ “Giáo dục đại học và nghiên cứu” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "a thesis defence", "ipa": "/ə ˈθiːsɪs dɪˈfens/", "vi": "bảo vệ luận văn", "col": "a thesis defence", "ex": "His thesis defence went well.", "exv": "Buổi bảo vệ luận văn của anh ấy tốt.", "use": "Ôn lại: từ này đã học ở bộ “Giáo dục đại học và nghiên cứu” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "analytical reasoning", "ipa": "/ˌænəˈlɪtɪkl ˈɹiːzənɪŋ/", "vi": "lập luận phân tích", "col": "analytical reasoning", "ex": "Analytical reasoning beats memorising.", "exv": "Lập luận phân tích tốt hơn học thuộc." },
-      { "w": "independent learning", "ipa": "/ˌɪndɪˈpendənt ˈlɜːnɪŋ/", "vi": "tự học", "col": "independent learning", "ex": "Independent learning matters most.", "exv": "Tự học quan trọng nhất." },
-      { "w": "a lecture hall", "ipa": "/ə ˈlektʃə hɔːl/", "vi": "giảng đường", "col": "a lecture hall", "ex": "The lecture hall seats 300.", "exv": "Giảng đường chứa 300 chỗ." },
-      { "w": "a seminar", "ipa": "/ə ˈsemɪnɑː/", "vi": "hội thảo chuyên đề", "col": "a seminar", "ex": "Join Friday's seminar.", "exv": "Hãy tham gia hội thảo chuyên đề thứ Sáu.", "use": "Ôn lại: từ này đã học ở bộ “Học tập và giáo dục — hệ thống giáo dục” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "a dissertation", "ipa": "/ə ˌdɪsəˈteɪʃn/", "vi": "luận văn (dài)", "col": "a dissertation", "ex": "She wrote her dissertation.", "exv": "Cô ấy đã viết luận văn.", "use": "Ôn lại: từ này đã học ở bộ “Học tập và giáo dục — đại học và sau đại học” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "coursework", "ipa": "/ˈkɔːswɜːk/", "vi": "bài tập khóa học", "col": "coursework", "ex": "Coursework counts for 40 percent.", "exv": "Bài tập khóa học chiếm 40 phần trăm." },
-      { "w": "an exchange programme", "ipa": "/ən ɪksˈtʃeɪndʒ ˈpɹəʊɡɹæm/", "vi": "một chương trình trao đổi", "col": "an exchange programme", "ex": "Join an exchange programme.", "exv": "Hãy tham gia chương trình trao đổi.", "use": "Ôn lại: từ này đã học ở bộ “Giáo dục đại học và nghiên cứu” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "a scholarship holder", "ipa": "/ə ˈskɒləʃɪp ˈhəʊldə/", "vi": "người nhận học bổng", "col": "a scholarship holder", "ex": "She is a scholarship holder.", "exv": "Cô ấy là người nhận học bổng." },
-      { "w": "a dropout rate", "ipa": "/ə ˈdɹɒpaʊt ɹeɪt/", "vi": "tỉ lệ bỏ học", "col": "a dropout rate", "ex": "The dropout rate fell.", "exv": "Tỉ lệ bỏ học đã giảm." },
-      { "w": "ongoing learning", "ipa": "/ˈɒnɡəʊɪŋ ˈlɜːnɪŋ/", "vi": "học tập liên tục không ngừng", "col": "ongoing learning", "ex": "Ongoing learning keeps skills fresh.", "exv": "Học tập liên tục không ngừng giữ kỹ năng luôn mới." }
-    ] },
-  { "topic": "Y tế công cộng",
-    "theme": "Học thuật",
-    "band": "Band 7,0",
-    "cards": [
-      { "w": "community health", "ipa": "/kəˈmjuːnəti helθ/", "vi": "sức khỏe cộng đồng", "col": "community health", "ex": "Community health needs funding.", "exv": "Sức khỏe cộng đồng cần ngân sách." },
-      { "w": "a pandemic", "ipa": "/ə pænˈdemɪk/", "vi": "một đại dịch", "col": "a pandemic", "ex": "A pandemic tests systems.", "exv": "Đại dịch thử thách hệ thống.", "use": "Ôn lại: từ này đã học ở bộ “Y tế và chăm sóc sức khỏe — dịch bệnh và y tế công cộng” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "an outbreak", "ipa": "/ən ˈaʊtbɹeɪk/", "vi": "đợt bùng phát", "col": "an outbreak", "ex": "Contain the outbreak fast.", "exv": "Hãy khống chế đợt bùng phát nhanh.", "use": "Ôn lại: từ này đã học ở bộ “Y tế và chăm sóc sức khỏe — dịch bệnh và y tế công cộng” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "to contain a virus", "ipa": "/tə kənˈteɪn ə ˈvaɪəɹəs/", "vi": "khống chế virus", "col": "to contain a virus", "ex": "Masks help contain a virus.", "exv": "Khẩu trang giúp khống chế virus." },
-      { "w": "population immunity", "ipa": "/ˌpɒpjuˈleɪʃn ɪˈmjuːnəti/", "vi": "miễn dịch quần thể", "col": "population immunity", "ex": "Vaccines build population immunity.", "exv": "Vắc xin tạo miễn dịch quần thể." },
-      { "w": "a vaccination campaign", "ipa": "/ə ˌvæksɪˈneɪʃn kæmˈpeɪn/", "vi": "chiến dịch tiêm chủng", "col": "a vaccination campaign", "ex": "Run a vaccination campaign.", "exv": "Hãy triển khai chiến dịch tiêm chủng.", "use": "Phân biệt: a vaccination campaign ('a vaccination campaign'); an immunisation drive ('an immunisation drive')." },
-      { "w": "vaccine hesitancy", "ipa": "/ˈvæksiːn ˈhezɪtənsi/", "vi": "do dự tiêm vắc xin", "col": "vaccine hesitancy", "ex": "Vaccine hesitancy slows progress.", "exv": "Do dự tiêm vắc xin làm chậm tiến bộ." },
-      { "w": "antibiotic resistance", "ipa": "/ˌæntibaɪˈɒtɪk ɹɪˈzɪstəns/", "vi": "kháng kháng sinh", "col": "antibiotic resistance", "ex": "Antibiotic resistance grows.", "exv": "Kháng kháng sinh tăng lên." },
-      { "w": "to prescribe antibiotics", "ipa": "/tə pɹɪˈskɹaɪb ˌæntibaɪˈɒtɪks/", "vi": "kê kháng sinh", "col": "to prescribe antibiotics", "ex": "Doctors prescribe antibiotics carefully.", "exv": "Bác sĩ kê kháng sinh cẩn thận." },
-      { "w": "a low-activity lifestyle", "ipa": "/ə ləʊ ækˈtɪvəti ˈlaɪfstaɪl/", "vi": "lối sống vận động ít", "col": "a low-activity lifestyle", "ex": "A low-activity lifestyle harms health.", "exv": "Lối sống vận động ít hại sức khỏe." },
-      { "w": "obesity rates", "ipa": "/əʊˈbiːsəti ɹeɪts/", "vi": "tỉ lệ béo phì", "col": "obesity rates", "ex": "Obesity rates climb yearly.", "exv": "Tỉ lệ béo phì tăng hằng năm.", "use": "Phân biệt: obesity rates ('obesity rates'); an obesity rate ('an obesity rate')." },
-      { "w": "a healthy diet", "ipa": "/ə ˈhelθi ˈdaɪət/", "vi": "chế độ ăn lành mạnh", "col": "a healthy diet", "ex": "Eat a healthy diet.", "exv": "Hãy ăn chế độ lành mạnh.", "use": "Phân biệt: a healthy diet ('a healthy diet'); a wholesome diet ('a wholesome diet')." },
-      { "w": "psychological well-being", "ipa": "/ˌsaɪkəˈlɒdʒɪkl ˈwel biːɪŋ/", "vi": "sức khỏe tâm lý", "col": "psychological well-being", "ex": "Protect your psychological well-being.", "exv": "Hãy bảo vệ sức khỏe tâm lý của bạn." },
-      { "w": "to seek counselling", "ipa": "/tə siːk ˈkaʊnsəlɪŋ/", "vi": "tìm tư vấn tâm lý", "col": "to seek counselling", "ex": "Seek counselling when stressed.", "exv": "Hãy tìm tư vấn tâm lý khi căng thẳng." },
-      { "w": "a health screening", "ipa": "/ə helθ ˈskɹiːnɪŋ/", "vi": "sàng lọc sức khỏe", "col": "a health screening", "ex": "Get a yearly health screening.", "exv": "Hãy sàng lọc sức khỏe hằng năm." },
-      { "w": "early detection", "ipa": "/ˈɜːli dɪˈtekʃn/", "vi": "phát hiện sớm", "col": "early detection", "ex": "Early detection saves lives.", "exv": "Phát hiện sớm cứu sống con người." },
-      { "w": "a chronic illness", "ipa": "/ə ˈkɹɒnɪk ˈɪlnəs/", "vi": "bệnh mạn tính", "col": "a chronic illness", "ex": "Manage a chronic illness well.", "exv": "Hãy quản lý tốt bệnh mạn tính.", "use": "Phân biệt: a chronic illness ('a chronic illness'); a long-term condition ('a long-term condition'); a chronic disease ('a chronic disease')." },
-      { "w": "average life expectancy", "ipa": "/ˈævəɹɪdʒ laɪf ɪkˈspektənsi/", "vi": "tuổi thọ trung bình", "col": "average life expectancy", "ex": "Average life expectancy rises.", "exv": "Tuổi thọ trung bình tăng.", "use": "Phân biệt: average life expectancy ('average life expectancy'); life expectancy ('increase life expectancy')." },
-      { "w": "healthcare access", "ipa": "/ˈhelθkeə(ɹ) ˈækses/", "vi": "tiếp cận chăm sóc y tế", "col": "healthcare access", "ex": "Improve healthcare access.", "exv": "Hãy cải thiện tiếp cận chăm sóc y tế." },
-      { "w": "a health insurance scheme", "ipa": "/ə helθ ɪnˈʃʊəɹəns skiːm/", "vi": "chương trình bảo hiểm y tế", "col": "a health insurance scheme", "ex": "Join a health insurance scheme.", "exv": "Hãy tham gia chương trình bảo hiểm y tế." }
-    ] },
-  { "topic": "Kinh tế toàn cầu",
-    "theme": "Học thuật",
-    "band": "Band 7,0",
-    "cards": [
-      { "w": "economic globalisation", "ipa": "/ˌiːkəˈnɒmɪk ˌɡləʊbəlaɪˈzeɪʃn/", "vi": "toàn cầu hóa kinh tế", "col": "economic globalisation", "ex": "Economic globalisation links markets.", "exv": "Toàn cầu hóa kinh tế nối các thị trường." },
-      { "w": "a supply chain", "ipa": "/ə səˈplaɪ tʃeɪn/", "vi": "một chuỗi cung ứng", "col": "a supply chain", "ex": "Supply chains broke in 2020.", "exv": "Chuỗi cung ứng đứt gãy năm 2020.", "use": "Ôn lại: từ này đã học ở bộ “Xã hội và văn hóa — thương mại toàn cầu” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "to disrupt supply", "ipa": "/tə dɪsˈɹʌpt səˈplaɪ/", "vi": "làm gián đoạn nguồn cung", "col": "to disrupt supply", "ex": "War disrupts supply.", "exv": "Chiến tranh làm gián đoạn nguồn cung." },
-      { "w": "a trade war", "ipa": "/ə tɹeɪd wɔː/", "vi": "chiến tranh thương mại", "col": "a trade war", "ex": "A trade war hurts consumers.", "exv": "Chiến tranh thương mại hại người tiêu dùng." },
-      { "w": "tariffs", "ipa": "/ˈtæɹɪfs/", "vi": "các thuế quan", "col": "tariffs", "ex": "Tariffs raise prices.", "exv": "Thuế quan làm giá tăng." },
-      { "w": "to impose tariffs", "ipa": "/tə ɪmˈpəʊz ˈtæɹɪfs/", "vi": "áp thuế quan", "col": "to impose tariffs", "ex": "Governments impose tariffs.", "exv": "Chính phủ áp thuế quan." },
-      { "w": "a free trade agreement", "ipa": "/ə fɹiː tɹeɪd əˈɡɹiːmənt/", "vi": "hiệp định thương mại tự do", "col": "a free trade agreement", "ex": "Sign a free trade agreement.", "exv": "Hãy ký hiệp định thương mại tự do." },
-      { "w": "foreign investment", "ipa": "/ˈfɒɹən ɪnˈvestmənt/", "vi": "đầu tư nước ngoài", "col": "foreign investment", "ex": "Foreign investment creates jobs.", "exv": "Đầu tư nước ngoài tạo việc làm." },
-      { "w": "to attract investment", "ipa": "/tə əˈtɹækt ɪnˈvestmənt/", "vi": "thu hút đầu tư", "col": "to attract investment", "ex": "Stable laws attract investment.", "exv": "Luật ổn định thu hút đầu tư." },
-      { "w": "economic sanctions", "ipa": "/ˌiːkəˈnɒmɪk ˈsæŋkʃnz/", "vi": "trừng phạt kinh tế", "col": "economic sanctions", "ex": "Sanctions bite slowly.", "exv": "Trừng phạt kinh tế ngấm dần." },
-      { "w": "a developing economy", "ipa": "/ə dɪˈveləpɪŋ ɪˈkɒnəmi/", "vi": "nền kinh tế đang phát triển", "col": "a developing economy", "ex": "Vietnam is a developing economy.", "exv": "Việt Nam là nền kinh tế đang phát triển." },
-      { "w": "an emerging market", "ipa": "/ən ɪˈmɜːdʒɪŋ ˈmɑːkɪt/", "vi": "thị trường mới nổi", "col": "an emerging market", "ex": "Investors eye emerging markets.", "exv": "Nhà đầu tư để mắt thị trường mới nổi." },
-      { "w": "income inequality", "ipa": "/ˈɪnkʌm ˌɪnɪˈkwɒləti/", "vi": "bất bình đẳng thu nhập", "col": "income inequality", "ex": "Income inequality widens.", "exv": "Bất bình đẳng thu nhập nới rộng." },
-      { "w": "to narrow the gap", "ipa": "/tə ˈnæɹəʊ ðə ɡæp/", "vi": "thu hẹp khoảng cách", "col": "to narrow the gap", "ex": "Education narrows the gap.", "exv": "Giáo dục thu hẹp khoảng cách.", "use": "Phân biệt: to narrow the gap ('to narrow the gap'); bridge the gap ('bridge the gap between'); to bridge the gap ('to bridge the gap')." },
-      { "w": "a minimum wage", "ipa": "/ə ˈmɪnɪməm weɪdʒ/", "vi": "một mức lương tối thiểu", "col": "a minimum wage", "ex": "Raise the minimum wage.", "exv": "Hãy tăng lương tối thiểu.", "use": "Ôn lại: từ này đã học ở bộ “Kinh tế và việc làm” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "the gig economy", "ipa": "/ðə ɡɪɡ ɪˈkɒnəmi/", "vi": "kinh tế gig (việc tự do ngắn hạn)", "col": "the gig economy", "ex": "The gig economy grows.", "exv": "Kinh tế gig tăng trưởng.", "use": "Ôn lại: từ này đã học ở bộ “Kinh tế và việc làm” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "a freelance worker", "ipa": "/ə ˈfɹiːlɑːns ˈwɜːkə/", "vi": "người làm tự do", "col": "a freelance worker", "ex": "She is a freelance worker.", "exv": "Cô ấy là người làm tự do." },
-      { "w": "consumer confidence", "ipa": "/kənˈsjuːmə ˈkɒnfɪdəns/", "vi": "niềm tin người tiêu dùng", "col": "consumer confidence", "ex": "Consumer confidence fell.", "exv": "Niềm tin người tiêu dùng giảm." },
-      { "w": "a financial crisis", "ipa": "/ə faɪˈnænʃl ˈkɹaɪsɪs/", "vi": "khủng hoảng tài chính", "col": "a financial crisis", "ex": "A financial crisis hit Asia.", "exv": "Khủng hoảng tài chính ập đến châu Á." },
-      { "w": "to bail out a bank", "ipa": "/tə beɪl aʊt ə bæŋk/", "vi": "giải cứu ngân hàng", "col": "to bail out a bank", "ex": "States bailed out banks.", "exv": "Nhà nước đã giải cứu ngân hàng." }
-    ] },
-  { "topic": "Văn hóa và bản sắc",
-    "theme": "Học thuật",
-    "band": "Band 7,0",
-    "cards": [
-      { "w": "cultural identity", "ipa": "/ˈkʌltʃəɹəl aɪˈdentəti/", "vi": "bản sắc văn hóa", "col": "cultural identity", "ex": "Protect cultural identity.", "exv": "Hãy bảo vệ bản sắc văn hóa." },
-      { "w": "ethnic diversity", "ipa": "/ˈeθnɪk daɪˈvɜːsəti/", "vi": "đa dạng sắc tộc", "col": "ethnic diversity", "ex": "Cities celebrate ethnic diversity.", "exv": "Thành phố tôn vinh đa dạng sắc tộc." },
-      { "w": "cultural heritage", "ipa": "/ˈkʌltʃəɹəl ˈheɹɪtɪdʒ/", "vi": "di sản văn hóa", "col": "cultural heritage", "ex": "Preserve cultural heritage.", "exv": "Hãy gìn giữ di sản văn hóa.", "use": "Ôn lại: từ này đã học ở bộ “Văn hóa và xã hội: cụm từ nâng cao” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "cultural assimilation", "ipa": "/ˈkʌltʃəɹəl əˌsɪmɪˈleɪʃn/", "vi": "hòa nhập văn hóa", "col": "cultural assimilation", "ex": "Cultural assimilation takes time.", "exv": "Hòa nhập văn hóa cần thời gian." ,"use":"Cultural assimilation là danh từ (quá trình hòa nhập văn hóa); động từ là to assimilate."},
-      { "w": "multiculturalism", "ipa": "/ˌmʌltɪˈkʌltʃəɹəlɪzəm/", "vi": "chủ nghĩa đa văn hóa", "col": "multiculturalism", "ex": "Multiculturalism enriches cities.", "exv": "Đa văn hóa làm giàu thành phố." },
-      { "w": "a cultural melting pot", "ipa": "/ə ˈkʌltʃəɹəl ˈmeltɪŋ pɒt/", "vi": "nồi lẩu văn hóa", "col": "a cultural melting pot", "ex": "The city is a cultural melting pot.", "exv": "Thành phố là nồi lẩu văn hóa." },
-      { "w": "a cultural norm", "ipa": "/ə ˈkʌltʃəɹəl nɔːm/", "vi": "chuẩn mực văn hóa", "col": "a cultural norm", "ex": "Respect local cultural norms.", "exv": "Hãy tôn trọng chuẩn mực văn hóa địa phương." },
-      { "w": "a taboo", "ipa": "/ə təˈbuː/", "vi": "điều cấm kỵ", "col": "a taboo", "ex": "That topic is a taboo.", "exv": "Chủ đề đó là điều cấm kỵ." },
-      { "w": "a stereotype", "ipa": "/ə ˈsteɹiətaɪp/", "vi": "khuôn mẫu rập khuôn", "col": "a stereotype", "ex": "Break the stereotype.", "exv": "Hãy phá khuôn mẫu rập khuôn." ,"use":"A stereotype là danh từ (khuôn mẫu rập khuôn); động từ cùng dạng là to stereotype."},
-      { "w": "to stereotype", "ipa": "/tə ˈsteɹiətaɪp/", "vi": "rập khuôn", "col": "to stereotype", "ex": "Do not stereotype people.", "exv": "Đừng rập khuôn con người." ,"use":"To stereotype là động từ (rập khuôn ai đó); danh từ cùng dạng là a stereotype."},
-      { "w": "a prejudice", "ipa": "/ə ˈpɹedʒudɪs/", "vi": "định kiến", "col": "a prejudice", "ex": "Fight prejudice daily.", "exv": "Hãy chống định kiến hằng ngày.", "use": "Ôn lại: từ này đã học ở bộ “Xã hội và văn hóa — giá trị và triết lý sống” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "to keep traditions alive", "ipa": "/tə kiːp tɹəˈdɪʃnz əˈlaɪv/", "vi": "giữ truyền thống sống mãi", "col": "to keep traditions alive", "ex": "Festivals keep traditions alive.", "exv": "Lễ hội giữ truyền thống sống mãi." },
-      { "w": "to pass down traditions", "ipa": "/tə pɑːs daʊn tɹəˈdɪʃnz/", "vi": "truyền lại truyền thống", "col": "to pass down traditions", "ex": "Elders pass down traditions.", "exv": "Người lớn tuổi truyền lại truyền thống." },
-      { "w": "an oral tradition", "ipa": "/ən ˈɔːɹəl tɹəˈdɪʃn/", "vi": "truyền thống truyền miệng", "col": "an oral tradition", "ex": "Stories live in oral tradition.", "exv": "Câu chuyện sống trong truyền thống truyền miệng." },
-      { "w": "a ritual", "ipa": "/ə ˈɹɪtʃuəl/", "vi": "nghi lễ", "col": "a ritual", "ex": "Tea is a daily ritual.", "exv": "Uống trà là nghi lễ hằng ngày.", "use": "Ôn lại: từ này đã học ở bộ “Xã hội và văn hóa — nghệ thuật và di sản” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "a ceremony", "ipa": "/ə ˈseɹəməni/", "vi": "buổi lễ", "col": "a ceremony", "ex": "The ceremony lasted an hour.", "exv": "Buổi lễ kéo dài một tiếng.", "use": "Ôn lại: từ này đã học ở bộ “Xã hội và văn hóa — nghệ thuật và di sản” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "to commemorate", "ipa": "/tə kəˈmeməɹeɪt/", "vi": "tưởng niệm", "col": "to commemorate", "ex": "We commemorate heroes.", "exv": "Chúng ta tưởng niệm anh hùng." },
-      { "w": "a monument", "ipa": "/ə ˈmɒnjumənt/", "vi": "đài tưởng niệm", "col": "a monument", "ex": "Visit the monument.", "exv": "Hãy thăm đài tưởng niệm.", "use": "Phân biệt: a monument ('a monument'); a memorial ('a memorial')." }
-    ] },
-  { "topic": "Luật và công lý",
-    "theme": "Học thuật",
-    "band": "Band 7,0",
-    "cards": [
-      { "w": "the rule of law", "ipa": "/ðə ɹuːl əv lɔː/", "vi": "pháp quyền", "col": "the rule of law", "ex": "Uphold the rule of law.", "exv": "Hãy giữ pháp quyền.", "use": "Ôn lại: từ này đã học ở bộ “Luật pháp và công lý” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "to uphold the law", "ipa": "/tə ʌpˈhəʊld ðə lɔː/", "vi": "giữ gìn pháp luật", "col": "to uphold the law", "ex": "Courts uphold the law.", "exv": "Tòa án giữ gìn pháp luật." },
-      { "w": "to enforce a law", "ipa": "/tə ɪnˈfɔːs ə lɔː/", "vi": "thi hành luật", "col": "to enforce a law", "ex": "Police enforce the law.", "exv": "Cảnh sát thi hành luật." },
-      { "w": "law enforcement", "ipa": "/lɔː ɪnˈfɔːsmənt/", "vi": "thực thi pháp luật", "col": "law enforcement", "ex": "Law enforcement needs trust.", "exv": "Thực thi pháp luật cần lòng tin." },
-      { "w": "a defendant", "ipa": "/ə dɪˈfendənt/", "vi": "một bị cáo", "col": "a defendant", "ex": "The defendant denied guilt.", "exv": "Bị cáo phủ nhận tội.", "use": "Ôn lại: từ này đã học ở bộ “Luật pháp và công lý” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "a prosecutor", "ipa": "/ə ˈpɹɒsɪkjuːtə/", "vi": "công tố viên", "col": "a prosecutor", "ex": "The prosecutor presented proof.", "exv": "Công tố viên trình bằng chứng." },
-      { "w": "to prosecute", "ipa": "/tə ˈpɹɒsɪkjuːt/", "vi": "truy tố", "col": "to prosecute", "ex": "They prosecute corruption.", "exv": "Họ truy tố tham nhũng." },
-      { "w": "a verdict", "ipa": "/ə ˈvɜːdɪkt/", "vi": "phán quyết (của bồi thẩm)", "col": "a verdict", "ex": "The jury reached a verdict.", "exv": "Bồi thẩm đoàn đã ra phán quyết.", "use": "Ôn lại: từ này đã học ở bộ “Luật pháp và công lý” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "a sentence", "ipa": "/ə ˈsentəns/", "vi": "bản án", "col": "a sentence", "ex": "The judge passed sentence.", "exv": "Thẩm phán đã tuyên án.", "use": "Ôn lại: từ này đã học ở bộ “Xã hội và văn hóa — pháp luật và tội phạm” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "to appeal against a verdict", "ipa": "/tə əˈpiːl əˈɡenst ə ˈvɜːdɪkt/", "vi": "kháng cáo phán quyết", "col": "to appeal against a verdict", "ex": "He appealed against the verdict.", "exv": "Anh ấy đã kháng cáo phán quyết." },
-      { "w": "beyond reasonable doubt", "ipa": "/bɪˈjɒnd ˈɹiːznəbl daʊt/", "vi": "vượt ngoài nghi ngờ hợp lý", "col": "beyond reasonable doubt", "ex": "Guilt needs proof beyond reasonable doubt.", "exv": "Kết tội cần chứng cứ vượt ngoài nghi ngờ hợp lý." },
-      { "w": "the presumption of innocence", "ipa": "/ðə pɹɪˈzʌmpʃn əv ˈɪnəsns/", "vi": "suy đoán vô tội", "col": "the presumption of innocence", "ex": "Respect the presumption of innocence.", "exv": "Hãy tôn trọng suy đoán vô tội." },
-      { "w": "a civil lawsuit", "ipa": "/ə ˈsɪvl ˈlɔːsuːt/", "vi": "một vụ kiện dân sự", "col": "a civil lawsuit", "ex": "File a civil lawsuit.", "exv": "Hãy nộp đơn kiện dân sự.", "use": "Ôn lại: từ này đã học ở bộ “Luật pháp và công lý” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "to settle out of court", "ipa": "/tə ˈsetl aʊt əv kɔːt/", "vi": "hòa giải ngoài tòa", "col": "to settle out of court", "ex": "They settled out of court.", "exv": "Họ đã hòa giải ngoài tòa." },
-      { "w": "a restraining order", "ipa": "/ə ɹɪˈstɹeɪnɪŋ ˈɔːdə/", "vi": "lệnh cấm tiếp cận", "col": "a restraining order", "ex": "The court issued a restraining order.", "exv": "Tòa đã ra lệnh cấm tiếp cận." },
-      { "w": "juvenile crime", "ipa": "/ˈdʒuːvənaɪl kɹaɪm/", "vi": "tội phạm vị thành niên", "col": "juvenile crime", "ex": "Juvenile crime falls.", "exv": "Tội phạm vị thành niên giảm." },
-      { "w": "to deter crime", "ipa": "/tə dɪˈtɜː kɹaɪm/", "vi": "răn đe tội phạm", "col": "to deter crime", "ex": "Harsh sentences deter crime.", "exv": "Án nặng răn đe tội phạm." },
-      { "w": "offender rehabilitation", "ipa": "/əˈfendə ˌɹiːhəˌbɪlɪˈteɪʃn/", "vi": "cải tạo người phạm tội", "col": "offender rehabilitation", "ex": "Offender rehabilitation cuts reoffending.", "exv": "Cải tạo người phạm tội giảm tái phạm." },
-      { "w": "to reintegrate offenders", "ipa": "/tə ˌɹiːˈɪntɪɡɹeɪt əˈfendəz/", "vi": "tái hòa nhập người phạm tội", "col": "to reintegrate offenders", "ex": "Help reintegrate offenders.", "exv": "Hãy giúp tái hòa nhập người phạm tội." },
-      { "w": "capital punishment", "ipa": "/ˈkæpɪtl ˈpʌnɪʃmənt/", "vi": "án tử hình", "col": "capital punishment", "ex": "Debate capital punishment.", "exv": "Hãy tranh luận về án tử hình." }
-    ] },
-  { "topic": "Khoa học và đạo đức",
-    "theme": "Học thuật",
-    "band": "Band 7,0",
-    "cards": [
-      { "w": "scientific ethics", "ipa": "/ˌsaɪənˈtɪfɪk ˈeθɪks/", "vi": "đạo đức khoa học", "col": "scientific ethics", "ex": "Scientific ethics guide research.", "exv": "Đạo đức khoa học định hướng nghiên cứu." },
-      { "w": "patient consent", "ipa": "/ˈpeɪʃnt kənˈsent/", "vi": "sự đồng ý của bệnh nhân", "col": "patient consent", "ex": "Get patient consent first.", "exv": "Hãy có sự đồng ý của bệnh nhân trước." },
-      { "w": "a clinical trial", "ipa": "/ə ˈklɪnɪkl ˈtɹaɪəl/", "vi": "một thử nghiệm lâm sàng", "col": "a clinical trial", "ex": "Join a clinical trial.", "exv": "Hãy tham gia thử nghiệm lâm sàng.", "use": "Ôn lại: từ này đã học ở bộ “Y tế và chăm sóc sức khỏe — nghiên cứu y học” — ở đây luyện thêm với cụm/câu mới." },
-      { "w": "a placebo", "ipa": "/ə pləˈsiːbəʊ/", "vi": "một giả dược", "col": "a placebo", "ex": "Half got a placebo.", "exv": "Một nửa nhận giả dược." ,"use":"A placebo là viên giả dược; hiệu ứng nó gây ra gọi là the placebo effect."},
-      { "w": "a placebo effect", "ipa": "/ə pləˈsiːbəʊ ɪˈfekt/", "vi": "hiệu ứng giả dược", "col": "a placebo effect", "ex": "The placebo effect is real.", "exv": "Hiệu ứng giả dược là thật." ,"use":"The placebo effect là hiệu ứng giả dược (cảm thấy đỡ nhờ tin thuốc có tác dụng); viên thuốc giả gọi là a placebo."},
-      { "w": "genetic engineering", "ipa": "/dʒəˈnetɪk ˌendʒɪˈnɪəɹɪŋ/", "vi": "kỹ thuật di truyền", "col": "genetic engineering", "ex": "Genetic engineering divides opinion.", "exv": "Kỹ thuật di truyền gây chia rẽ ý kiến." },
-      { "w": "to genetically modify", "ipa": "/tə dʒəˈnetɪkli ˈmɒdɪfaɪ/", "vi": "biến đổi gen", "col": "to genetically modify", "ex": "Scientists genetically modify crops.", "exv": "Nhà khoa học biến đổi gen cây trồng." },
-      { "w": "a genetically modified crop", "ipa": "/ə dʒəˈnetɪkli ˈmɒdɪfaɪd kɹɒp/", "vi": "cây trồng biến đổi gen", "col": "a genetically modified crop", "ex": "Label genetically modified crops.", "exv": "Hãy ghi nhãn cây trồng biến đổi gen." },

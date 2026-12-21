@@ -82,7 +82,7 @@ function setInput(w, v) { const el = w.document.querySelector("#goalInp"); el.va
   check("A4-preset noi day setGoal qua $$(\".goalPreset\")",
     idxSrc.indexOf('$$(".goalPreset")') >= 0 && idxSrc.indexOf("setGoal(+b.dataset.goal)") >= 0);
   check("A5-cache v146 trong sw.js, het v145",
-    swSrc.indexOf("ielts-cache-v314") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0 && idxSrc.indexOf("ielts-cache-v304") < 0);
+    swSrc.indexOf("ielts-cache-v315") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0 && idxSrc.indexOf("ielts-cache-v304") < 0);
 
   /* B. Duong nguoi dung that — track EN. */
   const w = loadWindow();

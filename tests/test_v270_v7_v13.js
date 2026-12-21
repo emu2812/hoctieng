@@ -75,11 +75,11 @@ check("V7 thi thu that 4 moc: Doc 40 cau, NG-TF=2, NG-YN=0", mockBad.length === 
 
 /* ---------- V13 ---------- */
 const R = w.ZH_READING;
-check("V13 ZH_READING 89 -> 97, 470 cau (SUA 05/12 v283: +7 bai Doc V13 +1 bai Doc van hoa S4, +40 cau)", R.length === 97 && R.reduce((a, x) => a + (x.questions || []).length, 0) === 470,
+check("V13 ZH_READING 89 -> 103, 500 cau (SUA 21/12 v311 run13-fix: 97->103, 470->500 do +6 bai Doc L-08 chang 1, GĐ2, moi bai 5 cau) (SUA 05/12 v283: +7 bai Doc V13 +1 bai Doc van hoa S4, +40 cau)", R.length === 103 && R.reduce((a, x) => a + (x.questions || []).length, 0) === 500,
   R.length + "/" + R.reduce((a, x) => a + (x.questions || []).length, 0));
 check("V13 hskPart tuong minh 22 -> 85 (SUA 05/12 v283: +7 bai Doc V13 moi deu co hskPart); SUA 14/12 v301 DU-ZH-05: hskPart tuong minh 29->85", R.filter(x => x.hskPart).length === 85,
   "n=" + R.filter(x => x.hskPart).length);
-check("V13 theo chang: 1:16, 2:14, 5:19 (SUA 05/12 v283: chang 1 15->16, chang 2 13->14 do +1 bai Doc V13 moi chang)", R.filter(x => x.stage === 1).length === 16 &&
+check("V13 theo chang: 1:22, 2:14, 5:19 (SUA 21/12 v311 run13-fix: chang 1 16->22 do +6 bai Doc L-08, GĐ2) (SUA 05/12 v283: chang 1 15->16, chang 2 13->14 do +1 bai Doc V13 moi chang)", R.filter(x => x.stage === 1).length === 22 &&
   R.filter(x => x.stage === 2).length === 14 && R.filter(x => x.stage === 5).length === 19,
   [1, 2, 3, 4, 5, 6].map(s => R.filter(x => x.stage === s).length).join("/"));
 const perPart = {};
@@ -103,8 +103,8 @@ NEWIDS.forEach(id => {
   });
 });
 check("V13 5 bai moi du truong, 5 cau/bai, dap an dung co trong doan", newBad.length === 0, newBad.join(";"));
-check("V13 5 bai moi v270 o cuoi mang (92-96), sau V13 Doc v283 + van hoa (SUA 05/12 v283: V13 Doc chen idx 78-84 day 5 bai v270 tu 84-88 -> 92-96; s4-duanwujie o 91)",
-  JSON.stringify(R.slice(84).map(x => x.id)) === JSON.stringify(["v283-hsk6-r-p3-02", "s2-chunjie", "s3-zhongqiu", "s4-liyi", "s5-chizhuo", "s1-cha", "s6-changcheng", "s4-duanwujie", "v270-s5-read-tiankong-1", "v270-s5-read-tiankong-2", "v270-s1-read-pic-1", "v270-s1-read-pic-2", "v270-s2-read-pic-1"]),
+check("V13 5 bai moi v270 o cuoi mang (98-102), (SUA 21/12 v311 run13-fix: 92-96 -> 98-102 do +6 bai Doc L-08 chen truoc (idx 61-66), day duoi mang xuong 6; slice(84)->slice(90), danh sach duoi giong het) sau V13 Doc v283 + van hoa (SUA 05/12 v283: V13 Doc chen idx 78-84 day 5 bai v270 tu 84-88 -> 92-96; s4-duanwujie o 91)",
+  JSON.stringify(R.slice(90).map(x => x.id)) === JSON.stringify(["v283-hsk6-r-p3-02", "s2-chunjie", "s3-zhongqiu", "s4-liyi", "s5-chizhuo", "s1-cha", "s6-changcheng", "s4-duanwujie", "v270-s5-read-tiankong-1", "v270-s5-read-tiankong-2", "v270-s1-read-pic-1", "v270-s1-read-pic-2", "v270-s2-read-pic-1"]),
   R.slice(84).map(x => x.id).join(","));
 /* 3 bài tranh ghi rõ chuyển thể trong note + nhãn phần thi có "chuyển thể" */
 ["v270-s1-read-pic-1", "v270-s1-read-pic-2", "v270-s2-read-pic-1"].forEach(id => {

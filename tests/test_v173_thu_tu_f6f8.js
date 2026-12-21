@@ -77,7 +77,7 @@ function sentsOf(s) { return String(s || "").split(". ").map(function (x) { retu
 
 (async function () {
   /* ---------- C0. Cache + chuoi cam ---------- */
-  check("c0-cache-v173 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v314") >= 0, "sw.js co v263");
+  check("c0-cache-v173 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v315") >= 0, "sw.js co v263");
   check("c0-cache-v172-absent", swSrc.indexOf("ielts-cache-v172") < 0, "sw.js khong con v172");
   check("c0-no-wav2vec2", htmlSrc.indexOf("Wav2Vec2") < 0 && contentNewSrc.indexOf("Wav2Vec2") < 0, "khong co chuoi cam trong index/content-new");
 

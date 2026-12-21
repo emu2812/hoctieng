@@ -5,7 +5,7 @@
 // IPA en-GB khong dau cham ngat am tiet; 13 ghi chu (12 tren the + 1 ghi chu You o bang dai tu s4).
 // KHONG dong CONTENT.vocab: EN giu 422 bo / 8.532 the. TP runtime 4.865 (lech +11 so voi stats.json v286,
 // ARCH_MAP §2.3 da ghi — pin theo so do that tren dia, khong theo stats.json).
-// Cache v294: sw.js ielts-cache-v314 (bump cache v293->v294, chuan bi day live).
+// Cache v294: sw.js ielts-cache-v315 (bump cache v293->v294, chuan bi day live).
 // Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v289_track5_vocab.js
 //   tai ~/workspace/ielts-rebuild/.
 "use strict";
@@ -84,9 +84,9 @@ check("C2 ZH 441 bo / 9.650 the (SUA 19/12 v308: A1e +1 the 凳子, 9649->9650; 
   ev("__C.zhVocab.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 9650);
 check("C3 TC 469 bo / 6.226 the (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B (integrator): 6497->6154 do xoa 343 the trung headword (G2 fix_06), do lai runtime; SUA 19/12 v308: A4/A4-b +88 bo, 381/5.473->469/6.497)", ev("TC_VOCAB.length") === 469 &&
   ev("TC_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 6226);
-check("SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; C4 TP 428 bo / 8.896 the (SUA 19/12 v308: A1e +3 bo, A2 +100 bo, 324/4.865->427/8.807; runtime; stats.json v286 ghi 4.854 da lech +11 tu v287 — pin theo so do that)",
-  ev("TP_VOCAB.length") === 428 &&
-  ev("TP_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 8896,
+check("SUA 21/12 v311: 428->429 bo, 8896->8916 the do +v428 (20 the); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; C4 TP 429 bo / 8.916 the (SUA 19/12 v308: A1e +3 bo, A2 +100 bo, 324/4.865->427/8.807; runtime; stats.json v286 ghi 4.854 da lech +11 tu v287 — pin theo so do that)",
+  ev("TP_VOCAB.length") === 429 &&
+  ev("TP_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 8916,
   "the=" + ev("TP_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)"));
 
 /* ---------- D. Stages / grammar / bai tap / check ---------- */
@@ -139,8 +139,8 @@ check("F5 tieu de trang t5 = 'Lớp IELTS 0–3' (nhanh R10)",
   ev("state.track='t5'; state.trackChosen=true; render(); document.title") === "Lớp IELTS 0–3 — Bản mới");
 
 /* ---------- G. Cache: DA bump v305 ---------- */
-check("G1 sw.js CACHE_VERSION ielts-cache-v314 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228)",
-  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v314"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+check("G1 sw.js CACHE_VERSION ielts-cache-v315 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228)",
+  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v315"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 check("G2 CACHE_ASSETS co track5-pic.js + 3 anh track5",
   swSrc.indexOf('"track5-pic.js"') >= 0 && swSrc.indexOf('"assets/track5/t5-room.png"') >= 0 &&
   swSrc.indexOf('"assets/track5/t5-prepositions.png"') >= 0 && swSrc.indexOf('"assets/track5/t5-clothes.png"') >= 0);

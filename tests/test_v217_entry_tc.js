@@ -75,13 +75,22 @@ check("N1b Doc: TC_READ[11] part 7, 4 cau san + 1 cau tu soan = 5 cau hop le, co
   return qs.length === 5 && qs.every(validMC) && R.extra && R.extra.length === 1;
 })(), "ri=" + R.ri);
 check("N1c Noi: 3 cau EN + VI, moi cau >= 4 tu", Array.isArray(S) && S.length === 3 && S.every(s => s.en && s.vi && s.en.trim().split(/\s+/).length >= 4));
-check("N1d Viet: de + bai mau 30-50 tu + 4 tieu chi x 3 muc (tieu chi 4: Chinh ta & dau cau)", (() => {
+check("N1d Viet: de + bai mau 30-50 tu + 4 tieu chi x 5 muc (tieu chi 4: Chinh ta & dau cau)", (() => {
   if (!W.prompt || !W.model) return false;
   const n = wNew.eval("e4WordCount(TC4_WRITE.model)");
   if (n < 30 || n > 50) return false;
   return Array.isArray(W.criteria) && W.criteria.length === 4 && W.criteria[3].name === "Chính tả & dấu câu" &&
-    W.criteria.every(c => c.name && c.lv && c.lv[5] && c.lv[6] && c.lv[7]);
+    W.criteria.every(c => c.name && c.lv && c.lv[3] && c.lv[4] && c.lv[5] && c.lv[6] && c.lv[7]);
 })(), "model words=" + wNew.eval("e4WordCount(TC4_WRITE.model)"));
+check("N1e Viet phase 4 (WF-1): man tu cham render du 5 nut/tieu chi (muc 3-7), co nut :3/:4 moi (4 tieu chi x 2 muc)", (() => {
+  try {
+    wNew.eval("(function(){ var l={type:'tcEntryFour', e4t:{phase:4, write:{draft:TC4_WRITE.model, saved:true, self:{}, ai:null, aiBusy:false, aiErr:''}}}; curLesson=l; renderTcEntryFour(document.getElementById('app'), l); })()");
+    var all = wNew.document.querySelectorAll('[data-e4tcrit]').length;
+    var b3 = wNew.document.querySelectorAll('[data-e4tcrit$=":3"]').length;
+    var b4 = wNew.document.querySelectorAll('[data-e4tcrit$=":4"]').length;
+    return all === 20 && b3 === 4 && b4 === 4;
+  } catch (e) { return false; }
+})());
 
 /* N2: nhan muc theo ti le (qua dung ham xep chang cua bai mini). */
 check("N2 muc TC: 0->TOEIC ~450; 0,5->TOEIC ~600; 1->TOEIC ~900", (() => {

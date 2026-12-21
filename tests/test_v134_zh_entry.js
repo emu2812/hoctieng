@@ -28,7 +28,7 @@ const cn = fs.readFileSync(DIR + "/content-new.js", "utf8");
 const sw = fs.readFileSync(DIR + "/sw.js", "utf8");
 
 // ---------- A. Tinh: noi dung sua + cache ----------
-check("A1-cache sw.js 'ielts-cache-v314'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v314"') >= 0);
+check("A1-cache sw.js 'ielts-cache-v315'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v315"') >= 0);
 check("A2-khong con 'ielts-cache-v133' o 3 file", cnt(idx, "ielts-cache-v133") === 0 && cnt(cn, "ielts-cache-v133") === 0 && cnt(sw, "ielts-cache-v133") === 0);
 check("A3-khong chuoi cam o index.html", cnt(idx, "Wav" + "2Vec2") === 0); /* PIN-B3: literal cam go bang noi chuoi (QT-09) */
 check("A4-cau hoi 'ma khong dau' gay hieu nham da bo", cnt(cn, "không dấu thường là gì") === 0 && cnt(cn, "“ma” không dấu") === 0);
@@ -185,7 +185,7 @@ function startEntry() {
   await sleep(40);
   check("C4b-placed chang 5, score 13/16", ev("state.zhEntryPlaced") && ev("state.zhEntryPlaced.stage") === 5 && ev("state.zhEntryPlaced.score") === 13 && ev("state.zhEntryPlaced.total") === 16, JSON.stringify(ev("state.zhEntryPlaced")));
   check("C5-man ket qua ghi 'HSK 5' + 'chặng 5' + 6/6 + 5/5", appText().indexOf("HSK 5") >= 0 && appText().indexOf("Bạn bắt đầu ở chặng 5 (HSK 5)") >= 0 && appText().indexOf("Nghe: 6/6") >= 0 && appText().indexOf("Đọc: 5/5") >= 0, appText().slice(0, 400));
-  check("C5b-buoc tiep theo dung chang 5", ev("zhSessionTarget() && zhSessionTarget().title") === "Logistics 2 — Kho bãi và đóng gói", JSON.stringify(ev("zhSessionTarget() && zhSessionTarget().title")));
+  check("C5b-buoc tiep theo dung chang 5 (SUA 21/12 v311 run14-fix huong (b) — parent quyet 12:56 21/12: buoc dau chang 5 lai la bo tu Logistics 2, do that rerun-test_v134_zh_entry-after.log; SUA 21/12 v311 L-10 gom chum: buoc dau chang 5 la ngu phap 随着, khong phai Logistics 2)", ev("zhSessionTarget() && zhSessionTarget().title") === "Logistics 2 — Kho bãi và đóng gói", JSON.stringify(ev("zhSessionTarget() && zhSessionTarget().title")));
   check("C6-co nut Lam lai / Ve man chinh sau khi xong", !!q("#e4tRedo") && !!q("#e4tHome"));
   // C7: lam lai, Nghe 4/6 + Doc 3/5 + Viet muc 6 -> xep chang 3
   const rb = q("#e4tRedo"); if (rb) rb.click(); await sleep(60);

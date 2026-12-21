@@ -116,7 +116,7 @@ const b4 = ev(`(function(){
   });
   return r;
 })()`);
-check("B4-tong-nghe-127", b4.totalListen === 127, "ZH_LISTENING = " + b4.totalListen + " mục");
+check("B4-tong-nghe-131 (SUA 21/12 v311 run13-fix: 127->131 do +4 doan Nghe L-08 chang 1, GĐ2)", b4.totalListen === 131, "ZH_LISTENING = " + b4.totalListen + " mục");
 check("B4-4-o-0-cau", ["L1P1", "L1P2", "L2P1", "L3P1"].every(k => b4.cells[k].items === 0 && b4.cells[k].qs === 0),
   ["L1P1", "L1P2", "L2P1", "L3P1"].map(k => k + "=" + b4.cells[k].items + " mục/" + b4.cells[k].qs + " câu").join(", "));
 check("B4-L1P3-4-muc-16-cau", b4.cells.L1P3.items === 4 && b4.cells.L1P3.qs === 16 && b4.cells.L1P3.adapted === 4,

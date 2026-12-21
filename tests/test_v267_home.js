@@ -44,7 +44,7 @@ function countSub(s, sub) { return s.split(sub).length - 1; }
 
 // ---------- 0. Source: khong co chuoi cam, khong bump cache (song pin moi lam) ----------
 check("0.1 khong co chuoi cam (QT-09)", htmlSrc.indexOf("Wav" + "2Vec2") < 0);
-check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v314"'));
+check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v315"'));
 
 // ---------- C1 + S-13: thu tu menu Bui chot 20:24 27/11 ----------
 {
@@ -211,9 +211,9 @@ check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->
 {
   const w = loadWindow();
   enterApp(w);
-  // SUA v304 S1: onboarding chi con 1 man (#onbOneCard); khach moi chua co nut "Để sau" (chi hien khi state.trackChosen) — chi co nut chinh "Bắt đầu học →".
-  check("A10 onboarding 1 man: co #onbOneCard + nut chinh 'Bắt đầu học →', khong co nut 'Để sau' voi khach moi", !!q(w, "#onbOneCard") && !!q(w, "#onbOneGo") && txt(w, "#onbOneGo") === "Bắt đầu học →" && !q(w, "#onbOneSkip"));
-  check("A10 onboarding chi con 21 nut on dinh (SUA v304 S1: 1 man — 5 track + 10 nganh + 4 chu de + Go + Dang nhap/Dang ky)", qa(w, "#app button").length === 21, "got total " + qa(w, "#app button").length);
+  // SUA v311 ONB-1 (Linh 08:47 21/12): onboarding chi con 1 man (#onbOneCard); khach moi CO nut "Để sau" hien LUON (khong dieu kien trackChosen) + nut chinh "Bắt đầu học →".
+  check("A10 onboarding 1 man: co #onbOneCard + nut chinh 'Bắt đầu học →' + nut 'Để sau' voi khach moi", !!q(w, "#onbOneCard") && !!q(w, "#onbOneGo") && txt(w, "#onbOneGo") === "Bắt đầu học →" && !!q(w, "#onbOneSkip") && txt(w, "#onbOneSkip") === "Để sau");
+  check("A10 onboarding chi con 22 nut on dinh (SUA v304 S1: 1 man — 5 track + 6 nganh + 7 chu de + Go + Dang nhap/Dang ky; SUA v311 ONB-1: +1 nut De sau)", qa(w, "#app button").length === 22, "got total " + qa(w, "#app button").length);
   // chon du 3 muc bat buoc roi bam "Bắt đầu học" -> mo thang bai dau (khong con man #entryWelcome)
   const tr = q(w, '[data-onb1-track="en"]'); if (tr) tr.click();
   const ind = q(w, "[data-onb-ind]"); if (ind) ind.click();
