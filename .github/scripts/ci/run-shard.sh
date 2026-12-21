@@ -43,6 +43,7 @@ cp "$REPO"/pronunciada-vocab-*.js "$STAGE"/ 2>/dev/null
 cp "$REPO"/run_suite_v308.sh "$STAGE"/ 2>/dev/null
 cp "$REPO"/tests/test_*.js "$STAGE"/
 cp "$REPO"/*.json "$STAGE"/ 2>/dev/null || true
+cp "$REPO"/*.png "$STAGE"/ 2>/dev/null || true  # run19 v312: test_v311_pwa.js doc icon-192/512.png (PWA-1) — stage truoc day khong copy *.png nen ENOENT crash (11 PASS roi chet o pngSize)
 # Giong het goc cay nhap: moi file .js/.txt/.md o goc (track5-pic.js,
 # coop_room.js, hsk6_unique_words.txt, BANG_KIEM_DU_DUNG.md, ...) —
 # run1 thieu track5-pic.js + hsk6_unique_words.txt (ENOENT); run2 thieu

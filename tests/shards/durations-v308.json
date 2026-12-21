@@ -1,6 +1,6 @@
 {
- "note": "Thoi luong (giay) do tu khoang cach mtime giua cac log LIEN TIEP cua cac file chay that trong run2 v308 (bo file resume-skip vi log cu); khoang >300s hoac am la thoi gian chet nen uoc 10s. Dung cho generate-shards.py.",
- "measured": 448,
+ "note": "Thoi luong (giay) do tu khoang cach mtime giua cac log LIEN TIEP cua cac file chay that trong run2 v308 (bo file resume-skip vi log cu); khoang >300s hoac am la thoi gian chet nen uoc 10s. Dung cho generate-shards.py. Them 21/12 v312: 7 file moi (v311 x4 + v312 x3) do that bang time node cuc bo, 1 lan chay.",
+ "measured": 455,
  "files": {
   "test_5_tru.js": 11.8,
   "test_account.js": 79.0,
@@ -602,6 +602,13 @@
   "test_v130_comments.js": 10.0,
   "test_v131_syllable_detail.js": 10.0,
   "test_v132_srs_rule.js": 10.0,
-  "test_v133_zh_weak_learn.js": 10.0
+  "test_v133_zh_weak_learn.js": 10.0,
+  "test_v311_score1.js": 6.9,
+  "test_v311_pwa.js": 0.1,
+  "test_v311_onb1.js": 13.0,
+  "test_v311_phone1.js": 12.4,
+  "test_v312_topbar.js": 6.8,
+  "test_v312_flashcard.js": 8.4,
+  "test_v312_home_remind.js": 7.0
  }
 }

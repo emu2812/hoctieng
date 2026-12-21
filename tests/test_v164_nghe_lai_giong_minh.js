@@ -237,7 +237,7 @@ function boxHasWaves(w, sel) { const b = q(w, sel); return !!b && !!b.querySelec
 
 (async function () {
   const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("S0 cache v164 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v315"') >= 0);
+  check("S0 cache v164 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v316"') >= 0);
   const idxSrc = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
   check("S0 khong co chuoi cam Wav2Vec2", idxSrc.indexOf("Wav2Vec2") < 0);
   const w0 = loadWindow(); stubSr(w0); await land(w0);

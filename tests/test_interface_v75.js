@@ -40,14 +40,23 @@ if (!evalOk) { console.log("TONG V75: " + pass + " PASS, " + fail + " FAIL"); pr
 
 /* SUA v304 S1: man chao moi — khong con #landGuest/#landEn/#onbSkip o luong chinh; bo qua onboarding bang state (trackChosen + onboardingDone) de toi dung man nhu truoc (giu nguyen y do v183). */
 w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = true; saveState();");
-check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v315") >= 0);
+check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v316") >= 0);
 
 /* ---- 1. Một ô tìm kiếm duy nhất mỗi màn, ô thanh trên còn sống ---- */
 ev(w, "go('home')");
-check("mỗi màn chỉ có 1 ô tìm kiếm: còn #tbSearchInp, mất #sbSearchInp và #homeSearchInp",
-  !!q(w, "#tbSearchInp") && !q(w, "#sbSearchInp") && !q(w, "#homeSearchInp"));
+check("mỗi màn chỉ có đúng 1 ô tìm kiếm trong DOM: còn #tbSearchInp (đúng 1), mất #sbSearchInp và #homeSearchInp (v312: ô vẫn nằm trong DOM, chỉ thu gọn trên điện thoại — KHÔNG nới thành 0 hoặc 1)",
+  !!q(w, "#tbSearchInp") && qa(w, "#tbSearchInp").length === 1 && !q(w, "#sbSearchInp") && !q(w, "#homeSearchInp"));
+/* v312 GĐ2-1: điện thoại ô mặc định thu gọn, mở bằng icon 🔍 — đặt innerWidth 360 + syncTopbar rồi kiểm dấu hiệu JS-đọc-được (jsdom không đánh giá @media). */
+try { Object.defineProperty(w, "innerWidth", { value: 360, configurable: true }); } catch (e) {}
+ev(w, "syncTopbar()");
+check("v312 điện thoại: topbarMode()='phone', body.tb-phone, ô tìm kiếm thu gọn mặc định",
+  ev(w, "topbarMode()") === "phone" && w.document.body.classList.contains("tb-phone") && !!q(w, "#tbSearchInp") && q(w, "#tbSearchInp").classList.contains("tb-search-collapsed") && !ev(w, "topbarSearchOpen()"));
 {
+  const sb = q(w, "#tbSearchBtn");
+  check("v312 điện thoại: có icon 🔍 #tbSearchBtn + nút Ôn từ #tbFlashBtn", !!sb && !!q(w, "#tbFlashBtn"));
+  if (sb) sb.click();
   const inp = q(w, "#tbSearchInp");
+  check("v312 bấm 🔍 mở ô nhập thả xuống + focus", !!inp && ev(w, "topbarSearchOpen()") && inp.classList.contains("tb-search-open") && !inp.classList.contains("tb-search-collapsed") && w.document.activeElement === inp);
   inp.value = "nghe";
   inp.dispatchEvent(new w.Event("input", { bubbles: true }));
   const res = qa(w, "#homeSearchResults [data-searchres]");
@@ -55,8 +64,14 @@ check("mỗi màn chỉ có 1 ô tìm kiếm: còn #tbSearchInp, mất #sbSearch
   inp.value = "zzzqqqkhôngcó";
   inp.dispatchEvent(new w.Event("input", { bubbles: true }));
   check("tìm không khớp vẫn báo rõ không có kết quả", (q(w, "#homeSearchResults") || {}).textContent.indexOf("Không tìm thấy") >= 0);
+  if (sb) sb.click();
+  check("v312 bấm lại 🔍 đóng ô + xóa nội dung + xóa kết quả", !ev(w, "topbarSearchOpen()") && q(w, "#tbSearchInp").value === "" && (q(w, "#homeSearchResults") || {}).textContent.trim() === "");
   ev(w, "go('home')");
 }
+try { Object.defineProperty(w, "innerWidth", { value: 1024, configurable: true }); } catch (e) {}
+ev(w, "syncTopbar()");
+check("v312 máy tính: topbarMode()='desktop', body.tb-desktop, ô tìm kiếm hiện sẵn (không thu gọn)",
+  ev(w, "topbarMode()") === "desktop" && w.document.body.classList.contains("tb-desktop") && !!q(w, "#tbSearchInp") && !q(w, "#tbSearchInp").classList.contains("tb-search-collapsed"));
 
 /* ---- 2. Sidebar 9 mục, active khớp trang (v113: them tab Huong dan) ---- */
 {

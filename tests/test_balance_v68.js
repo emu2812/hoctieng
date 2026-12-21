@@ -150,9 +150,9 @@ function assertNoPartialBeforeWide(name, w) {
      sẵn; mô phỏng placement lưới không còn áp dụng cho EN. */
   const w1 = loadFullWindow();
   w1.eval("go('home')");
-  check("E1 (v304 S1) trang chủ EN fresh: không lưới bento, chi 1 hero (.home-hero) — Goi y / #homeSuggestMore da bo khoi home co chu y (SUA v267 A1/A2: bo adaptiveNext khoi trang chu)",
+  check("E1 (v304 S1) trang chủ EN fresh: không lưới bento, hero + khoi On nhanh flashcard (.home-hero + #homeFlashcardBlock) — Goi y / #homeSuggestMore da bo khoi home co chu y (SUA v267 A1/A2: bo adaptiveNext khoi trang chu; SUA v312 GĐ2-3 D5: them #homeFlashcardBlock tren trang chu theo track)",
     !q(w1, ".bento-hub") && !!q(w1, ".home-clean > .home-hero") && !q(w1, "#adaptiveNext-en") && !q(w1, "#homeSuggestMore") &&
-    (function (kids) { var ks = kids.filter(function (el) { return el.id !== "DaySumCard" && el.id !== "homeSideLinks"; /* v215 5b: tom tat cuoi ngay, chi hien sau 18:00; SUA 01/12 v269: +homeSideLinks (dong link Tom tat cuoi ngay / moi chan doan phat am, cung chi hien co dieu kien) */ }); return ks.length === 1 && ks[0].classList.contains("home-hero"); })([...(q(w1, ".home-clean") || { children: [] }).children]));
+    (function (kids) { var ks = kids.filter(function (el) { return el.id !== "DaySumCard" && el.id !== "homeSideLinks"; /* v215 5b: tom tat cuoi ngay, chi hien sau 18:00; SUA 01/12 v269: +homeSideLinks (dong link Tom tat cuoi ngay / moi chan doan phat am, cung chi hien co dieu kien) */ }); return ks.length === 2 && ks.some(function (el) { return el.classList.contains("home-hero"); }) && ks.some(function (el) { return el.id === "homeFlashcardBlock"; }); /* SUA v312 GĐ2-3 D5: hero + khoi flashcard */ })([...(q(w1, ".home-clean") || { children: [] }).children]));
   check("E2 (v304 S1) EN fresh có đủ hero chào mừng + nút chính ghi tên bài đầu thật + link kiểm tra đầu vào ở Thế giới cấp độ (v182: đường đi hiện tại đã bỏ, đường học ở Bản đồ; #homeSuggestMore/#u8DailyPhrase đã bỏ khỏi home — B2x chờ parent, xem test_home_unified_v92)",
     !!q(w1, "#entryWelcome") && ((q(w1, "#nextBtn") || { textContent: "" }).textContent || "") === "Học tiếp: đọc đúng 44 âm tiếng Anh →" && !!q(w1, "#entryToMyPath") && (q(w1, "#entryToMyPath") || { textContent: "" }).textContent.includes("Thế giới cấp độ") && !q(w1, "#homeSuggestMore"));
   const w2 = loadFullWindow();
@@ -167,9 +167,9 @@ function assertNoPartialBeforeWide(name, w) {
      (#mineLoginLink / nhóm Tài khoản), không còn tile riêng trên trang chủ. */
   const w3 = loadFullWindow();
   w3.eval("state.track = 'zh'; state.zhEntrySkipped = false; state.zhEntryPlaced = false; state.zhDone = {}; state.zhPos = {}; state.zhPhDone = {}; saveState(); go('home')");
-  check("E4 (v304 S1) trang chủ ZH fresh: không lưới bento, chi 1 hero (.home-hero) — Goi y / #homeSuggestMore da bo khoi home co chu y (SUA v267 A1/A2: bo adaptiveNext-zh khoi trang chu)",
+  check("E4 (v304 S1) trang chủ ZH fresh: không lưới bento, hero + khoi On nhanh flashcard (.home-hero + #homeFlashcardBlock) — Goi y / #homeSuggestMore da bo khoi home co chu y (SUA v267 A1/A2: bo adaptiveNext-zh khoi trang chu; SUA v312 GĐ2-3 D5: them #homeFlashcardBlock tren trang chu theo track)",
     !q(w3, ".bento-hub") && !!q(w3, ".home-clean > .home-hero") && !!q(w3, "#zhEntryWelcome") && !q(w3, "#adaptiveNext-zh") && !q(w3, "#homeSuggestMore") &&
-    (function (kids) { var ks = kids.filter(function (el) { return el.id !== "DaySumCard" && el.id !== "homeSideLinks"; /* v215 5b: tom tat cuoi ngay, chi hien sau 18:00; SUA 01/12 v269: +homeSideLinks (dong link Tom tat cuoi ngay / moi chan doan phat am, cung chi hien co dieu kien) */ }); return ks.length === 1 && ks[0].classList.contains("home-hero"); })([...(q(w3, ".home-clean") || { children: [] }).children]));
+    (function (kids) { var ks = kids.filter(function (el) { return el.id !== "DaySumCard" && el.id !== "homeSideLinks"; /* v215 5b: tom tat cuoi ngay, chi hien sau 18:00; SUA 01/12 v269: +homeSideLinks (dong link Tom tat cuoi ngay / moi chan doan phat am, cung chi hien co dieu kien) */ }); return ks.length === 2 && ks.some(function (el) { return el.classList.contains("home-hero"); }) && ks.some(function (el) { return el.id === "homeFlashcardBlock"; }); /* SUA v312 GĐ2-3 D5: hero + khoi flashcard */ })([...(q(w3, ".home-clean") || { children: [] }).children]));
   check("E5 ZH fresh: khong con tile dong bang/tai khoan rieng, khong con Xem them; dong bang doi vao Ho so → Tien do (#freezeCard), dang nhap qua Ho so (#mineLoginLink) (SUA v267 A8/D)",
     !q(w3, "#zhHomeFreeze") && !q(w3, "#zhHomeAccount") && !q(w3, "#homeMore") && !q(w3, "#zhLoginLink") &&
     (q(w3, "#app") || { textContent: "" }).textContent.indexOf("Đóng băng chuỗi") < 0 &&
@@ -185,10 +185,10 @@ function assertNoPartialBeforeWide(name, w) {
     !q(w4, "#zhHomeFreeze") && !q(w4, "#zhHomeAccount"));
   check("E9 ZH returning: khong con Xem them, khong co doan dong bang tren trang chu (dong bang o Ho so → Tien do) (SUA v267 A8/D)",
     !q(w4, "#homeMore") && (q(w4, "#app") || { textContent: "" }).textContent.indexOf("Đóng băng chuỗi") < 0);
-  check("E10 (v304 S1) ZH: trang chu chi co hero (S1 bo Goi y khoi home), doan dong bang o Ho so → Tien do (#freezeCard) ca 2 trang thai (SUA v267 A1/A2/A8/D)", (function () {
+  check("E10 (v304 S1) ZH: trang chu co hero + khoi On nhanh flashcard (S1 bo Goi y khoi home; SUA v312 GĐ2-3 D5: them #homeFlashcardBlock), doan dong bang o Ho so → Tien do (#freezeCard) ca 2 trang thai (SUA v267 A1/A2/A8/D)", (function () {
     function homeOk(w) {
       const kids = [...(q(w, ".home-clean") || { children: [] }).children].filter(function (el) { return el.id !== "DaySumCard" && el.id !== "homeSideLinks"; /* SUA 01/12 v269: +homeSideLinks, nhu E1/E4 */ });
-      return kids.length === 1 && kids[0].classList.contains("home-hero"); /* (v304 S1) chi 1 hero — #homeSuggestMore da bo khoi home */
+      return kids.length === 2 && kids.some(function (el) { return el.classList.contains("home-hero"); }) && kids.some(function (el) { return el.id === "homeFlashcardBlock"; }); /* (v304 S1) hero — #homeSuggestMore da bo khoi home; SUA v312 GĐ2-3 D5: + khoi flashcard */
     }
     function mineOk(w) {
       w.eval("go('mine')");

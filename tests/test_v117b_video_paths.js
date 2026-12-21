@@ -69,7 +69,9 @@ function workspaceInfo() {
   // ---- (A) Tim kiem: go "Break the News" vao o Tim bai hoc ----
   var inp = q("#tbSearchInp");
   check("search-input-co", !!inp, inp ? "co o tim kiem" : "thieu #tbSearchInp");
+  check("search-v312-co-nut-on-tu-va-icon-tim-kiem", !!q("#tbFlashBtn") && !!q("#tbSearchBtn"), "v312: topbar them #tbFlashBtn + #tbSearchBtn, o tim kiem van trong DOM");
   if (inp) {
+    if (!w.eval("topbarSearchOpen()")) { var _sbA = q("#tbSearchBtn"); if (_sbA) _sbA.click(); await sleep(60); } /* v312 GĐ2-1: mở ô bằng 🔍 trước khi gõ */
     inp.value = "Break the News";
     inp.dispatchEvent(new w.Event("input", { bubbles: true }));
     await sleep(60);
@@ -89,6 +91,7 @@ function workspaceInfo() {
   await go("go('home')");
   inp = q("#tbSearchInp");
   if (inp) {
+    if (!w.eval("topbarSearchOpen()")) { var _sbB = q("#tbSearchBtn"); if (_sbB) _sbB.click(); await sleep(60); } /* v312 GĐ2-1: mở ô bằng 🔍 trước khi gõ */
     inp.value = "Break";
     inp.dispatchEvent(new w.Event("input", { bubbles: true }));
     await sleep(60);

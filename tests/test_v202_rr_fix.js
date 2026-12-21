@@ -322,7 +322,7 @@ check("TC 6.226 thẻ (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 b�
 check("SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; TP 8.916 thẻ (SUA 19/12 v308 Dot A: 4865->8807 do +3942 the TP moi; SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: 4854->4848 do L14 drop 6 the TP trung khoang trang; SUA 05/12 v284: 4843->4854 do +11 the so thu tu TP moi)", countCards(w.__TP) === 8916, "đếm được " + countCards(w.__TP));
 
 /* ---- (g) cache v202 ---- */
-check("sw.js CACHE_VERSION = ielts-cache-v315 (SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v315"'));
+check("sw.js CACHE_VERSION = ielts-cache-v316 (SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v316"'));
 
 /* ---- (h) chuỗi cấm = 0 ---- */
 check("Wav2Vec2 = 0 (index)", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0);

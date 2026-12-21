@@ -119,6 +119,10 @@ async function openTab(tab) {
   if (b) b.click();
   await sleep(80);
 }
+async function openSearch() { /* v312 GĐ2-1: mở ô tìm kiếm thả xuống bằng icon 🔍 trước khi gõ (điện thoại ô mặc định thu gọn; máy tính bấm cũng không hại — ô vẫn hiện, dây oninput giữ nguyên) */
+  try { if (!ev("topbarSearchOpen()")) { const sb = q("#tbSearchBtn"); if (sb) sb.click(); } } catch (e) {}
+  await sleep(40);
+}
 async function openCluster(g) {
   const cl = app.querySelector('[data-g6="' + g + '"]');
   if (!cl) return null;
@@ -164,7 +168,7 @@ async function passChoiceStep() {
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
   await sleep(50);
 
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v315; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v315"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v316; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v316"') >= 0);
 
   // ---- VD1: thoi gian that (khong con 29903461 phut) ----
   check("V1a elapsedText tra '—' khi chua mo bai (lessonStart=0)", ev("lessonStart = 0; elapsedText()") === "—");
@@ -365,8 +369,9 @@ async function passChoiceStep() {
   // ---- Tim kiem phat am + xoa khi doi track ----
   await openTab("home"); await sleep(60);
   const si = q("#tbSearchInp");
-  check("K0 co o tim kiem tren thanh tren", !!si);
+  check("K0 co o tim kiem tren thanh tren (v312: o van trong DOM + co nut On tu + icon tim kiem)", !!si && !!q("#tbFlashBtn") && !!q("#tbSearchBtn"));
   if (si) {
+    await openSearch();
     si.value = "phát âm";
     si.dispatchEvent(new w.Event("input", { bubbles: true }));
     await sleep(80);
@@ -380,14 +385,16 @@ async function passChoiceStep() {
     await sleep(80);
     check("K2 bam ket qua mo dung man Chẩn đoán phát âm", clicked && ev("curLesson && curLesson.type") === "pronDiag", "type=" + ev("curLesson && curLesson.type"));
     ev("backFromLesson()"); await sleep(60);
+    await openSearch();
     si.value = "phát âm";
     si.dispatchEvent(new w.Event("input", { bubbles: true }));
     await sleep(80);
     const swZh = d.querySelector('[data-track-switch="zh"]');
     if (swZh) swZh.click();
     await sleep(80);
-    check("K3 doi track xoa sach o tim kiem + ket qua", q("#tbSearchInp").value === "" && (q("#homeSearchResults") ? q("#homeSearchResults").textContent.trim() === "" : true));
+    check("K3 doi track xoa sach o tim kiem + ket qua + DONG o tha xuong (v312 mo rong: wireTrackSwitch dong ca o mo)", q("#tbSearchInp").value === "" && (q("#homeSearchResults") ? q("#homeSearchResults").textContent.trim() === "" : true) && !ev("topbarSearchOpen()"));
     const siZh = q("#tbSearchInp");
+    await openSearch();
     siZh.value = "phát âm";
     siZh.dispatchEvent(new w.Event("input", { bubbles: true }));
     await sleep(80);
@@ -395,6 +402,7 @@ async function passChoiceStep() {
     check("K4 ZH: go 'phát âm' tra ra Chẩn đoán; 44 am chi xuat hien 1 lan (buoc lo trinh, khong co muc ban do EN)", resZh.includes("Chẩn đoán phát âm đầu vào") && resZh.split("Phát âm · 44 âm").length === 2, resZh.slice(0, 200));
     await switchTrack("tc");
     const siTc = q("#tbSearchInp");
+    await openSearch();
     siTc.value = "phát âm";
     siTc.dispatchEvent(new w.Event("input", { bubbles: true }));
     await sleep(80);
@@ -402,6 +410,7 @@ async function passChoiceStep() {
     check("K5 TC: go 'phát âm' tra ra Chẩn đoán + 44 am (cung he am EN, 2 lan xuat hien)", resTc.includes("Chẩn đoán phát âm đầu vào") && resTc.includes("Phát âm · 43 âm"), resTc.slice(0, 200));
     await switchTrack("tp");
     const siTp = q("#tbSearchInp");
+    await openSearch();
     siTp.value = "phát âm";
     siTp.dispatchEvent(new w.Event("input", { bubbles: true }));
     await sleep(80);

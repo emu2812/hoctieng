@@ -132,7 +132,7 @@ const BAD = "Wav" + "2Vec" + "2"; // chuoi cam QT-09, ghep de khong xuat hien li
 
 // ---------- (g) Cache v255 (assert DUONG) ----------
 const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-check("sw.js CACHE_VERSION = ielts-cache-v315; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v315"));
+check("sw.js CACHE_VERSION = ielts-cache-v316; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v316"));
 
 console.log("TONG: " + total + " checks, " + fails + " FAIL");
 process.exit(fails ? 1 : 0);
