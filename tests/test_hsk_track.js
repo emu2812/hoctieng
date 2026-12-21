@@ -274,10 +274,12 @@ console.log("\n== Suite F: kiểm tra đầu vào HSK ==");
   const barBtn = w.document.querySelector("#btnNextStep");
   check("F4 thanh dưới có nút Bài tiếp theo sau khi xong kiểm tra", !!barBtn && barBtn.textContent.includes("Bài tiếp theo"));
   if (barBtn) barBtn.click();
-  check("F5 (v120, v134; SUA 21/12 v311 L-09/L-10: buoc dau chang 6 nay la Ngu phap, khong con la bo tu — gom chum dat zhGram len dau moi chum, ca 6 chang; v310: bo tu dau tien Logistics 4) bấm Bài tiếp theo → tới bài đầu chặng 6: Ngữ pháp 尽管…还是 (zhGram idx 24)", w.eval("curLesson.type") === "zhGram"
-    && w.eval("curLesson.idx") === 24 && (w.document.body.textContent || "").includes("尽管…还是"));
-  check("F5b (SUA 21/12 v311: bo tu Logistics 4 (zhvocab:3, the dau 采购) nay la buoc thu 2 chang 6, ngay sau bai ngu phap dau — probe seq6[1])", w.eval("zhStageSeq(6)[1].target.lesson.type") === "zhVocab"
-    && w.eval("zhStageSeq(6)[1].target.lesson.setKey") === "zhvocab:3");
+  check("F5 (v120, v134; SUA 21/12 v311 run14-fix huong (b) — parent quyet 12:56 21/12: buoc dau chang 6 lai la bo tu Logistics 4 (zhVocab zhvocab:3, the dau 采购), do that probe probe-f5-shift2.log; SUA 21/12 v311 L-09/L-10: buoc dau chang 6 nay la Ngu phap, khong con la bo tu — gom chum dat zhGram len dau moi chum, ca 6 chang; v310: bo tu dau tien Logistics 4) bấm Bài tiếp theo → tới bài đầu chặng 6: Từ vựng Logistics 4 (zhVocab zhvocab:3)", w.eval("curLesson.type") === "zhVocab"
+    && w.eval("curLesson.setKey") === "zhvocab:3" && (w.document.body.textContent || "").includes("采购"));
+  check("F5b (SUA 21/12 v311 run14-fix huong (b) — parent quyet 12:56 21/12: bo tu Logistics 4 (zhvocab:3, the dau 采购) nay la buoc dau chang 6 (seq6[0]), bai ngu phap 尽管…还是 (zhGram:24) theo ngay sau o seq6[1] — do that probe dump-shift2.log + probe-f5-shift2.log; SUA 21/12 v311: bo tu Logistics 4 nay la buoc thu 2 chang 6, ngay sau bai ngu phap dau — probe seq6[1])", w.eval("zhStageSeq(6)[0].target.lesson.type") === "zhVocab"
+    && w.eval("zhStageSeq(6)[0].target.lesson.setKey") === "zhvocab:3"
+    && w.eval("zhStageSeq(6)[1].target.lesson.type") === "zhGram"
+    && w.eval("zhStageSeq(6)[1].target.lesson.idx") === 24);
 }
 
 /* ============ Suite G: HSKK + tách tiến trình 2 track ============ */

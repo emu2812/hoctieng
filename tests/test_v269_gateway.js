@@ -43,15 +43,15 @@ check("G2 buoc dau chang 1 la gateway Pinyin (zhPh idx 0, tieu de 'Phát âm · 
   seq1[0].target.lesson.type === "zhPh" && seq1[0].target.lesson.idx === 0
   && seq1[0].target.title === "Phát âm · Pinyin" && seq1[0].target.type === "Tiếng Trung · Phát âm chặng 1",
   JSON.stringify(seq1[0]));
-check("G2b chang 1: gateway Pinyin + 2 bai chu Han, starter la zhVocab dau tien o vi tri 6, buoc cuoi la kiem tra cuoi chang (SUA 21/12 v311 L-10 gom chum: starter doi seq1[3]->seq1[6] do gom chum, seq1[3] nay la zhGram:44; SUA 19/12 v308 A1d: starter doi seq1[1]->seq1[3] do +2 bai chu Han zhRad chen sau gateway)",
+check("G2b chang 1: gateway Pinyin + 2 bai chu Han, starter la zhVocab dau tien o vi tri 3, buoc cuoi la kiem tra cuoi chang (SUA 21/12 v311 run14-fix huong (b) — parent quyet 12:56 21/12: starter ve vi tri 3, seq1[6] nay la zhListen:36, do that probe dump-shift2.log; SUA 21/12 v311 L-10 gom chum: starter doi seq1[3]->seq1[6] do gom chum, seq1[3] nay la zhGram:44; SUA 19/12 v308 A1d: starter doi seq1[1]->seq1[3] do +2 bai chu Han zhRad chen sau gateway)",
   seq1[0].target.lesson.type === "zhPh"
   && seq1[1].target.lesson.type === "zhRad" && seq1[2].target.lesson.type === "zhRad"
-  && seq1[3].target.lesson.type === "zhGram" && seq1[3].target.lesson.idx === 44
-  && seq1[6].target.lesson.type === "zhVocab" && seq1[6].target.lesson.setKey === "starter"
-  && seq1.map(function (x) { return x.target.lesson.type; }).indexOf("zhVocab") === 6
+  && seq1[3].target.lesson.type === "zhVocab" && seq1[3].target.lesson.setKey === "starter"
+  && seq1[6].target.lesson.type === "zhListen" && seq1[6].target.lesson.idx === 36
+  && seq1.map(function (x) { return x.target.lesson.type; }).indexOf("zhVocab") === 3
   && seq1[seq1.length - 1].target.lesson.type === "zhChapterTest",
   seq1[6].target.lesson.type + ":" + (seq1[6].target.lesson.setKey || seq1[6].target.lesson.idx)
-  + " | seq1[3]=" + seq1[3].target.lesson.type + ":" + seq1[3].target.lesson.idx
+  + " | seq1[3]=" + seq1[3].target.lesson.type + ":" + seq1[3].target.lesson.setKey
   + " | last:" + seq1[seq1.length - 1].target.lesson.type);
 // G3: cong 80% chang 1
 const ct1 = ev("zhChapterTestCount(1)");
@@ -97,13 +97,13 @@ if (gwBtns.length === 1) {
   const allBtns = [...app.querySelectorAll("button")];
   const gi = allBtns.indexOf(gwBtns[0]);
   const n1 = allBtns[gi + 1], n2 = allBtns[gi + 2], n3 = allBtns[gi + 3];
-  // SUA 21/12 v311 L-10 gom chum: starter (zhVocab dau tien, vi tri 6 trong seq) KHONG co nut
-  // trong cua so render nay (map chi render cua so dau + nut mock/HSKK) — nut ke sau 2 nut chu Han
-  // la ngu phap dau chum 1 (zhGram:44). Do that probe /tmp/probe_g8b3.js: gateway idx 11,
-  // zhRad idx 12-13, zhGram:44 idx 14.
-  gatewayBeforeStarter = !!n1 && n1.dataset.zhrad === "0" && !!n2 && n2.dataset.zhrad === "1" && !!n3 && n3.dataset.zhgram === "44" && seq1[6].target.lesson.setKey === "starter";
+  // SUA 21/12 v311 run14-fix huong (b) — parent quyet 12:56 21/12: starter (zhVocab dau tien, vi tri 3 trong seq) CO nut
+  // trong cua so render nay, ngay sau 2 nut chu Han; nut ke sau starter la ngu phap
+  // dau chum 1 (zhGram:44). Do that probe probe-g8b2-shift2b.log: gateway idx 11,
+  // zhRad idx 12-13, starter idx 14, zhGram:44 idx 15.
+  gatewayBeforeStarter = !!n1 && n1.dataset.zhrad === "0" && !!n2 && n2.dataset.zhrad === "1" && !!n3 && n3.dataset.zhset === "starter" && seq1[3].target.lesson.setKey === "starter";
 }
-check("G8b nut gateway dung truoc 2 nut chu Han (zhRad:0, zhRad:1) roi toi nut ngu phap dau chum 1 (zhGram:44); starter o vi tri 6 trong seq (SUA 21/12 v311 L-10 gom chum: do that probe /tmp/probe_g8b3.js — gateway idx 11, zhRad idx 12-13, zhGram:44 idx 14, starter khong co nut trong cua so render; SUA 19/12 v308 A1d: gateway khong con dung ngay truoc starter do +2 bai chu Han zhRad chen giua)",
+check("G8b nut gateway dung truoc 2 nut chu Han (zhRad:0, zhRad:1) roi toi nut bo khoi dong (starter); starter o vi tri 3 trong seq (SUA 21/12 v311 run14-fix huong (b) — parent quyet 12:56 21/12: do that probe probe-g8b2-shift2b.log — gateway idx 11, zhRad idx 12-13, starter idx 14, zhGram:44 idx 15; SUA 21/12 v311 L-10 gom chum: gateway idx 11, zhRad idx 12-13, zhGram:44 idx 14, starter khong co nut trong cua so render; SUA 19/12 v308 A1d: gateway khong con dung ngay truoc starter do +2 bai chu Han zhRad chen giua)",
   gatewayBeforeStarter, "gateway idx in DOM buttons: " + (gwBtns.length === 1 ? [...app.querySelectorAll("button")].indexOf(gwBtns[0]) : -1));
 
 console.log("TONG: " + (total - fails) + " PASS, " + fails + " FAIL");
