@@ -83,7 +83,7 @@ const practiceIds = new Set(get("ZH_READING").map(x => x.id).concat(get("ZH_WRIT
 check("V14: 0 id mock trung kho luyen ZH_READING/ZH_WRITE", mockIds.every(id => !practiceIds.has(id)), mockIds.filter(id => practiceIds.has(id)).join(","));
 const listenIds = new Set(get("ZH_MOCK_LISTEN").map(x => x.id));
 check("V14: 0 id mock trung ZH_MOCK_LISTEN", mockIds.every(id => !listenIds.has(id)), mockIds.filter(id => listenIds.has(id)).join(","));
-check("V14: ZH_READING=97 / ZH_WRITE=77 khong doi (SUA 05/12 v283: R 89->97 do V13 + van hoa S4)", get("ZH_READING").length === 97 && get("ZH_WRITE").length === 77, "R=" + get("ZH_READING").length + " W=" + get("ZH_WRITE").length);
+check("V14: ZH_READING=103 / ZH_WRITE=77 khong doi (SUA 21/12 v311 run13-fix: R 97->103 do +6 bai Doc L-08 chang 1, GĐ2) (SUA 05/12 v283: R 89->97 do V13 + van hoa S4)", get("ZH_READING").length === 103 && get("ZH_WRITE").length === 77, "R=" + get("ZH_READING").length + " W=" + get("ZH_WRITE").length);
 check("V14: ZH_MOCK_LISTEN=187 (SUA 06/12 v285: 58->187 do phan phan dung format HSK 2.0)", get("ZH_MOCK_LISTEN").length === 187, "got " + get("ZH_MOCK_LISTEN").length);
 
 // ---------- 4. zhMockBuild: tong cau + nguon mock + co reused (state moi) ----------

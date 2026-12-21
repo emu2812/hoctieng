@@ -364,6 +364,23 @@ header h1{font-size:26px}
 .card{padding:12px 16px}
 #app>.card{margin:16px 0}
 }
+/* v311 PHONE-2 (Linh 12:04 21/12: "Trong nhieu qua lai chu to qua" — bop them
+   man chao mung tren dien thoai; do that phone2_measure.json TRUOC: the 1721px,
+   vien chon muc 1/2 da 14px — da cham san chu noi dung nen CHI bop padding /
+   khoang cach + thu tieu de/nhan, KHONG ha chu noi dung duoi 14px, KHONG ha
+   nut duoi 44px. Chi trong @media(max-width:699px), moi rule co tien to
+   #onbOneCard — khong dung man khac, khong dung desktop. */
+@media(max-width:699px){
+#onbOneCard{padding:10px 16px}
+#onbOneCard .dragon,#onbOneCard .snake{width:48px;height:48px}
+#onbOneCard .hero-pair{gap:4px}
+#onbOneCard .eyebrow{font-size:12px;margin:0 0 4px}
+#onbOneCard h2{font-size:17px;margin:2px 0 4px}
+#onbOneCard h3{font-size:15px;margin:8px 0 3px}
+#onbOneCard p.mut{line-height:1.4;margin:4px 0}
+#onbOneCard .row{gap:6px}
+#onbOneCard .btn{padding:6px 14px;margin:2px 2px 2px 0}
+}
 .stat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 16px;align-items:center} /* v267 D-C01: 3-5 muc tu dong chia deu, khong con muc le loi xuong hang rieng */
 @media(max-width:699px){.stat-strip{grid-template-columns:1fr 1fr}}
 .stat-strip>*{min-width:0;overflow-wrap:break-word} /* v267 A-B4: o dai khong tran tren 360px */
@@ -33157,6 +33174,52 @@ function zhClusterStageSeq(stage, seq) {
         res.ordered = fixed;
         ZH_CLUSTER_CAP_USED[stage] = caps;
       }
+      /* v311 run13-fix (loi that, 8 FAIL run13): khoi phuc quy tac mo dau
+         chang cua v205/v253 — vong 0 lay 3 bo tu vung dau. zhFixL10 trai deu
+         tu vung theo Bresenham nen day Ngu phap len dau chang (chang 2/3 mo
+         bang 了/把 thay vi bo HSK2/HSK3 "Gia dinh"/"Hoc tap va cong viec";
+         chang 1 bo khoi dong roi xuong vi tri 7, roi khoi cua so gan 8 buoc
+         cua Ban do) — vo E1/E2 (zh_sets_hsk23), I4/I5 (zh_modules_2),
+         P6b/P6b2/P6e (sua_7_diem), P3/P6 (zh_path). Chi doi thu tu TRONG
+         cum dau tien: dua 3 bo tu vung dau cua cum 1 (giu thu tu cu) ve
+         dau cum; tap buoc + so luong tung loai + nhan/overlap cua moi cum
+         giu nguyen (chi doi vi tri trong cum 1) nen L-09 khong doi; L-10
+         do lai bang probe (maxRun/win10bad) vi bo tu doi cho co the noi
+         2 chay ky nang lien nhau — chay ky nang goc da bi chan CAP nen
+         maxRun khong vuot CAP. */
+      (function zhFixL10HeadVocab() {
+        if (!res.clusters || !res.clusters.length) return;
+        var len0 = res.clusters[0].nVocab + res.clusters[0].nSkills;
+        var seg0 = res.ordered.slice(0, len0);
+        var head3 = [], rest0 = [];
+        seg0.forEach(function (s) {
+          if (s.type === "Từ vựng" && head3.length < 3) head3.push(s);
+          else rest0.push(s);
+        });
+        if (head3.length) res.ordered = head3.concat(rest0).concat(res.ordered.slice(len0));
+        /* Sua cua so 10 khong tu vung do viec dua 3 bo ve dau gay ra (probe
+           118/121: win10bad vo chang 1-3): quet toan bo mid, moi khi gap
+           10 muc lien tiep khong tu vung thi keo bo tu gan nhat phia sau
+           ve ngay cuoi cua so do. Chi doi vi tri tu vung; thu tu ky nang
+           va thu tu lan dau cua tung nhom ky nang khong doi. */
+        var lastV = -1, i = 0;
+        while (i < res.ordered.length) {
+          if (res.ordered[i].type === "Từ vựng") { lastV = i; i++; continue; }
+          if (i - lastV >= 10) {
+            var donor = -1;
+            for (var j = i; j < res.ordered.length; j++) {
+              if (res.ordered[j].type === "Từ vựng") { donor = j; break; }
+            }
+            if (donor < 0) break;
+            var vv = res.ordered.splice(donor, 1)[0];
+            res.ordered.splice(lastV + 10, 0, vv);
+            lastV = lastV + 10;
+            i = lastV + 1;
+            continue;
+          }
+          i++;
+        }
+      })();
     })();
     ZH_STAGE_CLUSTERS[stage] = res.clusters;
     ZH_STAGE_CLUSTER_ORDER[cacheKey] = res.ordered.map(function (s) { return zhSeqId(s.__zh); });

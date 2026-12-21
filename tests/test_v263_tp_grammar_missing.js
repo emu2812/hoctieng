@@ -118,26 +118,28 @@ check("T3i 17 diem ngoai pham vi duoc ghi ro loai tru (khong tinh thieu)", OUT_O
 
 console.log("\n== T4: lo trinh TP 540 -> 817 buoc ==");
 const perStage = S.map(s => s.steps.length);
-check("T4a so buoc tung chang 13/152/138/50/139/168/165/155; SUA 19/12 v308: ch1 +8, ch2 +6, ch4 +34, ch5 +52 (SUA 02/12 v275: gom lai van hoa 3/chang 4-7 (dao nguoc v268))", JSON.stringify(perStage) === "[13,152,138,50,139,168,165,155]", perStage);
-check("T4b tong buoc 980; SUA 19/12 v308: 880->980 (SUA 29/11 v266 W6: +12 van hoa)", perStage.reduce((a, b) => a + b, 0) === 980, perStage.reduce((a, b) => a + b, 0));
+check("SUA 21/12 v311 run13-fix: ch1 152->153 (bo v428 vao chang 1, L-08 GĐ2); T4a so buoc tung chang 13/153/138/50/139/168/165/155; SUA 19/12 v308: ch1 +8, ch2 +6, ch4 +34, ch5 +52 (SUA 02/12 v275: gom lai van hoa 3/chang 4-7 (dao nguoc v268))", JSON.stringify(perStage) === "[13,153,138,50,139,168,165,155]", perStage);
+check("SUA 21/12 v311 run13-fix: tong 980->981 (bo v428 vao chang 1, L-08 GĐ2); T4b tong buoc 981; SUA 19/12 v308: 880->980 (SUA 29/11 v266 W6: +12 van hoa)", perStage.reduce((a, b) => a + b, 0) === 981, perStage.reduce((a, b) => a + b, 0));
 const gAll = S.flatMap(s => s.steps.filter(x => x[0] === "g"));
 const gNums = gAll.map(x => +x.slice(1)).sort((a, b) => a - b);
 check("T4c du 305 g-step (g0..g304), moi muc 1 buoc, khong trung/thieu", gNums.length === 305 && gNums[0] === 0 && gNums[304] === 304 && new Set(gNums).size === 305, [gNums.length, gNums[0], gNums[gNums.length - 1]]);
-const oldGByStage = [[], ["g0", "g1", "g6", "g7"], ["g2", "g3", "g8", "g9"], ["g4", "g5", "g10", "g11"], ["g12", "g13", "g14", "g15"], ["g16", "g17", "g18", "g19"], ["g20", "g21", "g22", "g23"], ["g24", "g25", "g26", "g27"]];
+/* SUA 21/12 v311 run13-fix: thu tu g cu trong chang doi do gom chum tpClusterHalf0910 (GĐ2 L-08, co chu dich — trai tu vung Bresenham de maxRun=4; probe TP 151/0); g-step van dung chang, chi doi thu tu trong chang. Thu tu moi do that runtime 21/12, khop log run13. */
+const oldGByStage = [[], ["g1", "g6", "g7", "g0"], ["g2", "g3", "g9", "g8"], ["g11", "g4", "g5", "g10"], ["g12", "g13", "g14", "g15"], ["g18", "g16", "g17", "g19"], ["g20", "g21", "g22", "g23"], ["g27", "g24", "g25", "g26"]];
 const badOldG = [];
 S.forEach((s, i) => {
   const olds = s.steps.filter(x => x[0] === "g" && +x.slice(1) < 28);
   if (JSON.stringify(olds) !== JSON.stringify(oldGByStage[i])) badOldG.push([i, olds, oldGByStage[i]]);
 });
-check("T4d 28 g-step cu van dung chang + dung thu tu", badOldG.length === 0, badOldG);
-const firstSteps = ["h0", "v0", "v2", "v5", "v120", "v140", "v160", "v180"];
+check("T4d 28 g-step cu van dung chang + dung thu tu moi theo gom chum (SUA 21/12 v311 run13-fix: xem ghi chu o oldGByStage)", badOldG.length === 0, badOldG);
+/* SUA 21/12 v311 run13-fix: buoc dau chang 1 nay la v428 — hook P2c unshift bo "Chao hoi va gioi thieu" len dau chang 1 (chu dich L-08 GĐ2); cac chang khac giu nguyen. */
+const firstSteps = ["h0", "v428", "v2", "v5", "v120", "v140", "v160", "v180"];
 const lastSteps = ["k0", "k1", "k2", "m0", "m1", "m2", "m3", "m4"];
 const badEnds = [];
 S.forEach((s, i) => {
   if (s.steps[0] !== firstSteps[i]) badEnds.push([i, "first", s.steps[0]]);
   if (s.steps[s.steps.length - 1] !== lastSteps[i]) badEnds.push([i, "last", s.steps[s.steps.length - 1]]);
 });
-check("T4e buoc dau + buoc cuoi (kiem tra/mock) moi chang khong doi", badEnds.length === 0, badEnds);
+check("T4e buoc dau + buoc cuoi (kiem tra/mock) moi chang khong doi (SUA 21/12 v311 run13-fix: dau chang 1 v0->v428, xem ghi chu o firstSteps)", badEnds.length === 0, badEnds);
 function maxRun(ids) { let b = 0, r = 0, p = null; for (const x of ids) { const k = x[0]; r = k === p ? r + 1 : 1; p = k; b = Math.max(b, r); } return b; }
 const badRun = [];
 S.forEach((s, i) => { const m = maxRun(s.steps); if (m > 6) badRun.push([i, m]); });

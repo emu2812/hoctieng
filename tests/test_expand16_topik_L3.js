@@ -35,7 +35,7 @@ w.eval(fs.readFileSync(BASE + "/ielts-rebuild/config.js", "utf8") + "\n" +
 const VOCAB = w.eval("TP_VOCAB"), GRAM = w.eval("TP_GRAMMAR"), LIS = w.eval("TP_LISTEN"),
   READ = w.eval("TP_READ"), CHK = w.eval("TP_CHECK"), STG = w.eval("TP_STAGES");
 /* SUA dot 16 (noi khoi): tong o trang thai cuoi sau khi noi ca 4 cap 3-6 (khong phai trang thai chi noi cap 3). */
-check("SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; T1 TP_VOCAB = 428 bo; SUA 19/12 v308: 324->427 (A1e +3 bo, A2 +100 bo) (120 cu + 80 moi cap 3-6 + 6 moi dot 14 cap 4 + 57 moi dot (d1) cap 5)", VOCAB.length === 428, VOCAB.length);
+check("SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; T1 TP_VOCAB = 429 bo; SUA 19/12 v308: 324->427 (A1e +3 bo, A2 +100 bo) (120 cu + 80 moi cap 3-6 + 6 moi dot 14 cap 4 + 57 moi dot (d1) cap 5)", VOCAB.length === 429, VOCAB.length);
 const newSets = VOCAB.slice(120, 140);
 check("T2 20 bo moi, moi bo 15 the (tru bo [124] 14 the — SUA 09/12 v287 F-C L14: drop 카드결제, giu 카드 결제 [58][14])", newSets.length === 20 && newSets.every((v, i) => v.cards.length === (i === 4 ? 14 : 15)),
   newSets.length + " bo: " + newSets.map(v => v.cards.length).join(","));

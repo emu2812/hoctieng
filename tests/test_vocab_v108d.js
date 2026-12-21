@@ -262,8 +262,8 @@ async function main() {
   {
     const { w } = loadWindow();
     openTp(w);
-    check("D2d (v120) TP: tien do o thanh tren .vk-progress + bo dem 'Thẻ 1/15 · Bước 1/5' (v170 N4)",
-      ((txt(w, "#app") || "").includes("Thẻ 1/15 · Bước 1/5")) && !!q(w, ".vk-progress") && parseInt(((q(w, ".vk-progress") || {}).getAttribute("aria-valuenow") || "0"), 10) > 0);
+    check("D2d (v120) TP: tien do o thanh tren .vk-progress + bo dem 'Thẻ 1/20 · Bước 1/5' (v170 N4) (SUA 21/12 v311 run13-fix: bo TP dau tien gio la v428 bo 'Chao hoi va gioi thieu' 20 the (L-08), khong con v0 15 the)",
+      ((txt(w, "#app") || "").includes("Thẻ 1/20 · Bước 1/5")) && !!q(w, ".vk-progress") && parseInt(((q(w, ".vk-progress") || {}).getAttribute("aria-valuenow") || "0"), 10) > 0);
   }
   /* ============ D3: ZH buoc 5 — phan hoi dung/sai + nut Xong the ============ */
   console.log("\n== D3: ZH buoc 5 phan hoi ==");

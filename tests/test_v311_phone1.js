@@ -1,5 +1,5 @@
-/* V311-PHONE-1 GĐ2 — test hồi quy bố cục RIÊNG CHO ĐIỆN THOẠI.
-   Chạy trên CÂY THẬT đã áp phone1_apply.py (DIR dưới đây trỏ cây nháp).
+/* V311-PHONE-1 GĐ2 + V311-PHONE-2 GĐ2-8 — test hồi quy bố cục RIÊNG CHO ĐIỆN THOẠI.
+   Chạy trên CÂY THẬT đã áp phone1_apply.py + phone2_apply.py (DIR dưới đây trỏ cây nháp).
    Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v311_phone1.js
    Chạy 2 lần, 0 FAIL cả 2 lần (đếm đủ log).
    LƯU Ý: jsdom KHÔNG có layout engine thật (getBoundingClientRect ≈ 0,
@@ -7,7 +7,9 @@
    (a) CSSOM: document.styleSheets → các CSSMediaRule @media(max-width:699px)
        và declaration của từng rule; (b) hành vi JS: #topTrackBar hiện/ẩn theo
        tab qua syncAppFrame() + render(). Layout thật (px, tràn, chiều cao) do
-   probe Chrome phone1_probe.js chứng minh (probe/before + probe/after2). */
+   probe Chrome phone1_probe.js / phone2_probe.js chứng minh.
+   PHONE-2 (GĐ2-8, Linh 12:04 21/12 "Trống nhiều quá lại chữ to quá"): thẻ
+   chào mừng 1721→1401px (Chrome 360px thật); mục F pin 9 rule #onbOneCard. */
 const fs = require("fs");
 const path = require("path");
 const { JSDOM } = require("jsdom");
@@ -250,6 +252,47 @@ enterApp(w);
   } else {
     check("E0 nạp cửa sổ mới tinh không lỗi", false, w2.__evalErr);
   }
+}
+
+/* ---- F. PHONE-2 GĐ2-8: bóp thêm màn chào mừng (chỉ #onbOneCard) ---- */
+{
+  check("F1 (PHONE-2) có khối v311 PHONE-2 đúng 1 lần trong index.html",
+    (w.__htmlSrc.match(/v311 PHONE-2/g) || []).length === 1);
+  const onbH2 = findRule(pr, "#onbOneCard h2");
+  check("F2 (PHONE-2) h2 chào mừng phone 17px (19→17, thêm 1 nấc)",
+    onbH2.length >= 1 && decl(onbH2[0], "font-size") === "17px", onbH2.length ? ("fs=" + decl(onbH2[0], "font-size")) : "không thấy rule");
+  const onbH3 = findRule(pr, "#onbOneCard h3");
+  check("F3 (PHONE-2) h3 mục phone 15px (16→15) + margin 8px 0 3px",
+    onbH3.length >= 1 && decl(onbH3[0], "font-size") === "15px" && normVal(decl(onbH3[0], "margin")) === "8px 0 3px",
+    onbH3.length ? ("fs=" + decl(onbH3[0], "font-size") + " m=" + decl(onbH3[0], "margin")) : "không thấy rule");
+  const onbBtn = findRule(pr, "#onbOneCard .btn");
+  check("F4 (PHONE-2) nút chào mừng phone padding 6px 14px (10px 18px→6px 14px; nút 2 dòng 54→46px, Chrome đo thật)",
+    onbBtn.length >= 1 && normVal(decl(onbBtn[0], "padding")) === "6px 14px" && normVal(decl(onbBtn[0], "margin")) === "2px 2px 2px 0",
+    onbBtn.length ? ("pad=" + decl(onbBtn[0], "padding")) : "không thấy rule");
+  const onbRow = findRule(pr, "#onbOneCard .row");
+  check("F5 (PHONE-2) hàng nút chào mừng gap 6px (8→6)",
+    onbRow.length >= 1 && decl(onbRow[0], "gap") === "6px", onbRow.length ? ("gap=" + decl(onbRow[0], "gap")) : "không thấy rule");
+  const onbMut = findRule(pr, "#onbOneCard p.mut");
+  check("F6 (PHONE-2) đoạn .mut chào mừng line-height 1.4 (1.55→1.4) + margin 4px 0, KHÔNG hạ font-size (vẫn 14px)",
+    onbMut.length >= 1 && decl(onbMut[0], "line-height") === "1.4" && normVal(decl(onbMut[0], "margin")) === "4px 0" && !decl(onbMut[0], "font-size"),
+    onbMut.length ? ("lh=" + decl(onbMut[0], "line-height")) : "không thấy rule");
+  const onbMasc = pr.filter(r => r.sel.indexOf("#onbOneCard .dragon") >= 0 && r.sel.indexOf(".snake") >= 0);
+  check("F7 (PHONE-2) mascot chào mừng 48px (64→48, chỉ #onbOneCard)",
+    onbMasc.length >= 1 && decl(onbMasc[0], "width") === "48px",
+    onbMasc.length ? ("w=" + decl(onbMasc[0], "width") + " sel=" + onbMasc[0].sel) : "không thấy rule");
+  const onbEb = findRule(pr, "#onbOneCard .eyebrow");
+  check("F8 (PHONE-2) eyebrow chào mừng 12px — NHÃN trang trí, ngoại lệ duy nhất dưới sàn 14px (không phải chữ nội dung)",
+    onbEb.length >= 1 && decl(onbEb[0], "font-size") === "12px", onbEb.length ? ("fs=" + decl(onbEb[0], "font-size")) : "không thấy rule");
+  const sub14 = [];
+  for (const r of pr) {
+    const fs = parseFloat(decl(r, "font-size") || "99");
+    if (fs < 14 && r.sel.indexOf(".eyebrow") < 0) sub14.push(r.sel + "=" + decl(r, "font-size"));
+  }
+  check("F9 (PHONE-2) sàn chữ nội dung: KHÔNG rule phone nào <14px ngoài eyebrow (nhãn)",
+    sub14.length === 0, sub14.join(", "));
+  const dBtn2 = desktopRule(w, ".btn");
+  check("F10 (PHONE-2) sàn tap-height: desktop .btn vẫn min-height:44px (giữ nút 1 dòng ở 44px khi bóp padding; nút 2 dòng 46px do Chrome đo thật)",
+    !!dBtn2 && decl(dBtn2, "min-height") === "44px", dBtn2 ? ("minh=" + decl(dBtn2, "min-height")) : "không thấy rule");
 }
 
 console.log("TONG: " + pass + " PASS, " + fail + " FAIL");

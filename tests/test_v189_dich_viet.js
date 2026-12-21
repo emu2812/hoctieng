@@ -166,9 +166,11 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
   const TP33V268 = new Set([10, 11, 20, 21, 22, 23, 29, 30, 31, 32, 33, 34, 35, 37, 38, 40, 41, 43, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]);
   /* SUA 07/12 v286: 7 muc TP doi buoc 3 — SYS-7 chuan hoa 3->4 lua chon (fix_SYS7.md §1-§2 dong 60-65, fix_RECON_SYS.md dot 2: TP0 q0 them 한테, TP3 q0 them 저는 밥와 먹어요., TP5 q0 them 봅니다, TP25 q0 them 거나, TP45 q0 them 려고 + q1 them 까지; chi them nhieu, a/why khong doi); TP8 S1-04 them can cu "저는 서울에서 태어났어요." vao passage + why q1 moi (fix_G1_CN.md:137, V286_ERRORS.md:201); TP16 S3-03 백화점: dap an "Trung tâm thương mại" -> "Cửa hàng bách hóa" (fix_G5_E.md:17,32). Probe jsdom doi chieu tung muc: dung 7 muc nay, khong muc nao khac — KHONG phai why-strip nhu T1 §3.8 ghi. */
   const TP7V286 = new Set([0, 3, 5, 8, 16, 25, 45]);
+  /* SUA 21/12 v311 run13-fix: TP_READ[12] mo rong doan van (them cau "만나서 반갑습니다." sau "안녕하세요.") de du 20/20 tu bo moi L-08 "Chao hoi va gioi thieu" xuat hien trong van ban Nghe+Doc Cap 1 (tp_report.md §1.3, probe TP 151/0); part/title/qs khong doi — chi passage dai them 1 cau. */
+  const TP1V311 = new Set([12]);
   let fieldBad = 0;
   TC.slice(0, bTC.length).forEach((r, i) => { if (P6V264.has(i) || TC34V266.has(i)) return; if (r.part !== bTC[i].part || r.title !== bTC[i].title || r.passage !== bTC[i].passage || !sameQs204(r.qs, bTC[i].qs)) fieldBad++; });
-  TP.slice(0, bTP.length).forEach((r, i) => { if (TP33V268.has(i) || TP7V286.has(i)) return; if (r.part !== bTP[i].part || r.title !== bTP[i].title || r.passage !== bTP[i].passage || !sameQs204(r.qs, bTP[i].qs)) fieldBad++; });
+  TP.slice(0, bTP.length).forEach((r, i) => { if (TP33V268.has(i) || TP7V286.has(i) || TP1V311.has(i)) return; if (r.part !== bTP[i].part || r.title !== bTP[i].title || r.passage !== bTP[i].passage || !sameQs204(r.qs, bTP[i].qs)) fieldBad++; });
   check("E2 part/title/passage/qs của 150 mục cũ (80 TC + 70 TP; SUA 29/11 v268: loại 33 mục TP kéo dài đoạn V18/V19, đoạn cũ còn nguyên trong đoạn mới) giống backup theo nội dung (SUA v204 V204-6: xoay dap an khong tinh thu tu; SUA 28/11 v264: loai 40 muc P6 luyen chen cau ETS + 6 muc P7 moi o cuoi; SUA 29/11 v266: loai 80 muc TC doi 3->4 lua chon W4 theo ETS; SUA 07/12 v286: loai 7 muc TP buoc 3 — SYS-7 3->4 lua chon TP0/3/5/25/45, TP8 them can cu Seoul, TP16 백화점 -> Cửa hàng bách hóa)", fieldBad === 0, "lệch " + fieldBad + " mục");
   let newOnly = 0;
   TC.forEach((r, i) => { if (r.passagev && !(bTC[i] || {}).passagev) newOnly++; });

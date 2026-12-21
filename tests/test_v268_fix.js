@@ -158,7 +158,7 @@ check("0.4 aiMode skill x4 (V16)", (htmlSrc.split('aiMode:"skill"').length - 1) 
 
 // ---------- V13 + L6 + L8 + L10 (ZH) ----------
 {
-  check("V13 85 bai Doc co hskPart / 97 bai (SUA 05/12 v283: +7 bai Doc V13 moi deu co hskPart; SUA v270: +5 bai moi — 2 bai HSK5 P1 + 3 bai tranh chuyen the); SUA 14/12 v301 DU-ZH-05: hskPart tuong minh 29->85", w.ZH_READING.filter(x => !!x.hskPart).length === 85 && w.ZH_READING.length === 97,
+  check("V13 85 bai Doc co hskPart / 103 bai (SUA 21/12 v311 run13-fix: tong 97->103 do +6 bai Doc L-08 chang 1 (khong co hskPart — do that runtime: hskPart van 85), GĐ2) (SUA 05/12 v283: +7 bai Doc V13 moi deu co hskPart; SUA v270: +5 bai moi — 2 bai HSK5 P1 + 3 bai tranh chuyen the); SUA 14/12 v301 DU-ZH-05: hskPart tuong minh 29->85", w.ZH_READING.filter(x => !!x.hskPart).length === 85 && w.ZH_READING.length === 103,
     "hskPart=" + w.ZH_READING.filter(x => !!x.hskPart).length + " tong=" + w.ZH_READING.length);
   const v13ids = ["v268-s6-read-bingju", "v268-s4-read-paixu-1", "v268-s4-read-paixu-2", "v268-s3-read-tiankong-1", "v268-s3-read-tiankong-2", "v268-s5-read-duanwen-1", "v268-s5-read-duanwen-2"];
   check("V13 10 bai Doc moi co mat", v13ids.every(id => w.ZH_READING.some(x => x.id === id)) && w.ZH_READING.filter(x => String(x.id || "").indexOf("v268-") === 0).length === 10,

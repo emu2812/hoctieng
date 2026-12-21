@@ -268,7 +268,7 @@ const EXPECTED_NEW = [
   console.log("\n== F: lộ trình TP không đổi ==");
   {
     const st = ev(w, "TP_STAGES.reduce(function(n,s){return n+s.steps.length;},0)");
-    check("F1 TP_STAGES vẫn 980 bước; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 27/11 v263: 540->817; SUA 29/11 v266 W6: +12 van hoa)", st === 980, "got " + st);
+    check("SUA 21/12 v311 run13-fix: tong 980->981 (bo v428 vao chang 1, L-08 GĐ2); F1 TP_STAGES vẫn 981 bước; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 27/11 v263: 540->817; SUA 29/11 v266 W6: +12 van hoa)", st === 981, "got " + st);
     const hasNew = ev(w, "TP_STAGES.some(function(s){return s.steps.some(function(id){return /^g(8[6-9]|9[0-9]|1[01][0-9]|12[0-7])$/.test(id);});})");
     check("F2 lộ trình nay CO bước trỏ tới g86-g127 (SUA 27/11 v263: v263 đưa toàn bộ 305 mục ngữ pháp vào lộ trình, 28/203 -> 305/305 — g86-g127 Kinh ngữ/Thành ngữ nay cũng có bước)", hasNew);
   }

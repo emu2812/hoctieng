@@ -78,7 +78,7 @@ function noRhoSub(name, r, wantPhones) {
 const rightT = TGT("right", ["ɹ", "aɪ", "t"]);
 const rr = noRhoSub("EN right (anh Linh)", render("en", Rr(.56, [W("right", .26, [P("ɹ", .95, 1.8), P("aɪ", .9, 1.8), P("t", .45, .9)])], { _contrast: { passed: false, wordIdx: 0, phoneIdx: -1, altText: "righ", targetText: "right", targetIpa: "t", altIpa: "(mất âm cuối)", reason: "contrast" } }), rightT), ["ɹ", "aɪ", "t"]);
 check("EN right: ɹ + aɪ xanh, t do (dung anh Linh)", /is-good/.test(rr.phones[0].cls) && /is-good/.test(rr.phones[1].cls) && /is-bad/.test(rr.phones[2].cls), rr.phones.map(p => p.cls).join(" // "));
-check("EN right: ✓ liet ke /ɹ/ dau + /aɪ/ giua bang chu", /\/ɹ\/ đầu/.test(rr.notes[1]) && /\/aɪ\/ giữa/.test(rr.notes[1]), rr.notes[1]);
+check("EN right: KHONG con dong liet ke 'Đã đạt:' (SUA 21/12 v311 SCORE-1, Linh quyet 06:49 21/12: bo han dong liet ke 'Đã đạt:'/'Chưa đạt:' khoi ghi chu cham); chi con 1 dong sua ngan cho /t/ chua dat", rr.notes.length === 1 && !rr.notes.join("|").includes("Đã đạt:") && /\/t\//.test(rr.notes[0]), JSON.stringify(rr.notes));
 const ww = noRhoSub("EN write (ɹ do)", render("en", Rr(.63, [W("write", .26, [P("ɹ", .2, 1.8), P("aɪ", .95, 1.8), P("t", .95, 1.8)])]), { words: [{ text: "write", syllables: [{ phones: [{ ipa: "ɹ" }, { ipa: "aɪ" }, { ipa: "t" }], stress: 1 }] }] }), ["ɹ", "aɪ", "t"]);
 check("EN write: ɹ do, aɪ/t xanh + ✗ ghi /ɹ/ dau", /is-bad/.test(ww.phones[0].cls) && /\/ɹ\/ đầu/.test(ww.notes[0]), ww.notes.join(" || "));
 noRhoSub("TC three (/θɹi/)", render("tc", Rr(.8, [W("three", .8, [P("θ", .95, 1.8), P("ɹ", .95, 1.8), P("i", .95, 1.8)])]), TGT("three", ["θ", "ɹ", "i"])), ["θ", "ɹ", "i"]);

@@ -22,7 +22,7 @@ const map6 = w.eval("zhChapterTestMapHTML(6)");
 const map1 = w.eval("zhChapterTestMapHTML(1)");
 check("GATE map chang 5 co nut kiem tra, khong 'chua co'", map5.indexOf('data-zhchaptertest="5"') >= 0 && map5.indexOf("chưa có") < 0, map5);
 check("GATE map chang 6 co nut kiem tra, khong 'chua co'", map6.indexOf('data-zhchaptertest="6"') >= 0 && map6.indexOf("chưa có") < 0, map6);
-check("GATE map chang 1 (B8) co nut kiem tra, dang mo mem 'van bam duoc' (SUA v274: cong 80% khong khoa cung — nut hien so buoc hien xong + 'van bam duoc', khong con 'chua mo') (SUA 05/12 v283: 0/134->0/135 do +1 bai Doc V13 chang 1 (v283-hsk1-r-p3-01); SUA 19/12 v308: 0/135->0/137 (+2 buoc zhRad chang 1))", map1.indexOf('data-zhchaptertest="1"') >= 0 && map1.indexOf("vẫn bấm được") >= 0 && map1.indexOf("0/137") >= 0, map1);
+check("GATE map chang 1 (B8) (SUA 21/12 v311 run13-fix: 0/137->0/147 do +10 buoc L-08 chang 1: 6 Doc + 4 Nghe, GĐ2; do that runtime: map1 ghi '0/147 buoc hoc') co nut kiem tra, dang mo mem 'van bam duoc' (SUA v274: cong 80% khong khoa cung — nut hien so buoc hien xong + 'van bam duoc', khong con 'chua mo') (SUA 05/12 v283: 0/134->0/135 do +1 bai Doc V13 chang 1 (v283-hsk1-r-p3-01); SUA 19/12 v308: 0/135->0/137 (+2 buoc zhRad chang 1))", map1.indexOf('data-zhchaptertest="1"') >= 0 && map1.indexOf("vẫn bấm được") >= 0 && map1.indexOf("0/147") >= 0, map1);
 const ex = w.eval("zhPracticeExamHTML()");
 check("GATE exam hub liet ke kiem tra chang 5/6", ex.indexOf('data-zhchaptertest="5"') >= 0 && ex.indexOf('data-zhchaptertest="6"') >= 0, ex.slice(0, 300));
 check("GATE exam hub liet ke thi thu HSK5/HSK6", ex.indexOf('data-zhmock="5"') >= 0 && ex.indexOf('data-zhmock="6"') >= 0, ex.slice(0, 300));
