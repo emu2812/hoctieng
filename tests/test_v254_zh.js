@@ -104,8 +104,8 @@ check("ZH_WRITE 77 bai (SUA 28/11 v266 Z8: +7 bai luan chặng 6)", zw.length ==
 
 // ---------- 5. Doc / Nghe ----------
 const zr = ev("ZH_READING"), zl = ev("ZH_LISTENING");
-check("ZH_READING 97 bai / 470 cau (SUA 05/12 v283: +7 bai Doc V13 +1 bai Doc van hoa S4, +40 cau; SUA 01/12 v270 V13: +5 bai — 2 bai HSK5 P1 + 3 bai tranh chuyen the; SUA v268 V13+L11: +12 bai Doc moi; SUA 28/11 v266 Z3: +7 bai dien tu/chon cau sai; SUA 29/11 v266 W6: +4 bai Doc van hoa, +20 cau)", zr.length === 97 && zr.reduce((a, x) => a + (x.questions || []).length, 0) === 470, zr.length);
-check("ZH_LISTENING 127 doan / 359 cau (SUA 05/12 v284: 125/355->127/359 do +2 doan Nghe moi v284-hsk3-l-p3-01 chang 3, v284-hsk4-l-p1-03 chang 4; SUA 05/12 v283: +56 doan Nghe V13, +75 cau; SUA 28/11 v266 Z3: +2 doc thoai chang 4)", zl.length === 127 && zl.reduce((a, x) => a + (x.questions || []).length, 0) === 359, zl.length);
+check("ZH_READING 103 bai / 500 cau (SUA 21/12 v311: +6 bai Doc L-08, +30 cau; SUA 05/12 v283: +7 bai Doc V13 +1 bai Doc van hoa S4, +40 cau; SUA 01/12 v270 V13: +5 bai — 2 bai HSK5 P1 + 3 bai tranh chuyen the; SUA v268 V13+L11: +12 bai Doc moi; SUA 28/11 v266 Z3: +7 bai dien tu/chon cau sai; SUA 29/11 v266 W6: +4 bai Doc van hoa, +20 cau)", zr.length === 103 && zr.reduce((a, x) => a + (x.questions || []).length, 0) === 500, zr.length);
+check("ZH_LISTENING 131 doan / 375 cau (SUA 21/12 v311: +4 doan Nghe L-08, +16 cau; SUA 05/12 v284: 125/355->127/359 do +2 doan Nghe moi v284-hsk3-l-p3-01 chang 3, v284-hsk4-l-p1-03 chang 4; SUA 05/12 v283: +56 doan Nghe V13, +75 cau; SUA 28/11 v266 Z3: +2 doc thoai chang 4)", zl.length === 131 && zl.reduce((a, x) => a + (x.questions || []).length, 0) === 375, zl.length);
 
 // ---------- 6. Thi thu HSK ----------
 const mockWant = { 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101 };
@@ -122,10 +122,11 @@ check("HSKK AI sau v251 (callAiTutorHskkSpeak + VIP 403)", String(ev("typeof cal
 // ---------- 8. Vong pha v253 ----------
 function maxrun(types) { let best = 0, run = 0, prev = null; for (const t of types) { run = t === prev ? run + 1 : 1; prev = t; best = Math.max(best, run); } return best; }
 function tailRun(types, kind) { let n = 0; for (let i = types.length - 1; i >= 0 && types[i] === kind; i--) n++; return n; }
-const EXPECT_TOTAL = { 1: 138, 2: 174, 3: 203, 4: 227, 5: 261, 6: 284 }; /* SUA 19/12 v308: chang 1 136->138 (+2 buoc zhRad) */ /* SUA 05/12 v284: chang 3 202->203, chang 4 226->227 do +1 doan Nghe moi moi chang */ /* SUA 05/12 v283: chang 1 135->136, chang 2 173->174, chang 3 191->202, chang 4 214->226, chang 5 241->261, chang 6 263->284 do V13 + van hoa S4 */ /* SUA 01/12 v270 V13: chang 1 133->135, chang 2 172->173, chang 5 239->241 do +5 bai Doc */ /* SUA 01/12 v269: chang 1 132->133 do +1 buoc gateway Pinyin */ /* SUA v268 V13+L11 */ /* SUA 29/11 v266 W6: chang 2-5 moi +3 buoc van hoa */ /* SUA 28/11 v266: +1 buoc kiem tra cuoi chang/chang (X1) + bai Doc/Nghe/Viet moi (Z3/Z8) */
+const EXPECT_TOTAL = { 1: 148, 2: 174, 3: 203, 4: 227, 5: 261, 6: 284 }; /* SUA 21/12 v311: chang 1 138->148 do +10 bai Doc/Nghe L-08 */ /* SUA 19/12 v308: chang 1 136->138 (+2 buoc zhRad) */ /* SUA 05/12 v284: chang 3 202->203, chang 4 226->227 do +1 doan Nghe moi moi chang */ /* SUA 05/12 v283: chang 1 135->136, chang 2 173->174, chang 3 191->202, chang 4 214->226, chang 5 241->261, chang 6 263->284 do V13 + van hoa S4 */ /* SUA 01/12 v270 V13: chang 1 133->135, chang 2 172->173, chang 5 239->241 do +5 bai Doc */ /* SUA 01/12 v269: chang 1 132->133 do +1 buoc gateway Pinyin */ /* SUA v268 V13+L11 */ /* SUA 29/11 v266 W6: chang 2-5 moi +3 buoc van hoa */ /* SUA 28/11 v266: +1 buoc kiem tra cuoi chang/chang (X1) + bai Doc/Nghe/Viet moi (Z3/Z8) */
+const EXPECT_MAXRUN = { 1: 2, 2: 3, 3: 3, 4: 2, 5: 2, 6: 2 }; /* SUA 21/12 v311 L-10 gom chum: maxRun do that 2/3/3/2/2/2 (probe /tmp/probe_all_out.json) */
 for (let s = 1; s <= 6; s++) {
   const types = ev("zhStageSeq(" + s + ").map(function(it){return it.target.lesson.type;})");
-  check("chang " + s + ": " + EXPECT_TOTAL[s] + " buoc, maxRun 3, duoi G 0", types.length === EXPECT_TOTAL[s] && maxrun(types) === 3 && tailRun(types, "zhGram") === 0, { total: types.length, maxRun: maxrun(types), tailG: tailRun(types, "zhGram") });
+  check("chang " + s + ": " + EXPECT_TOTAL[s] + " buoc, maxRun " + EXPECT_MAXRUN[s] + ", duoi G 0", types.length === EXPECT_TOTAL[s] && maxrun(types) === EXPECT_MAXRUN[s] && tailRun(types, "zhGram") === 0, { total: types.length, maxRun: maxrun(types), tailG: tailRun(types, "zhGram") });
 }
 
 console.log("\n" + (total - fails) + "/" + total + " PASS, " + fails + " FAIL");

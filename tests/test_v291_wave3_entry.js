@@ -93,13 +93,13 @@ check("S0d TP_LISTEN[6]/[8] moi doan 3 cau MC; TP_READ[10] 4 cau + extra = 5 cau
   return a && (a.qs || []).length === 3 && a.qs.every(validMC) && b && (b.qs || []).length === 3 && b.qs.every(validMC) &&
     rd && (rd.qs || []).length === 4 && rd.qs.every(validMC) && Array.isArray(ex) && ex.length === 1 && validMC(ex[0]);
 })());
-check("S0e Noi: ZH/TC/TP moi track 3 cau, co nghia Viet; Viet: bai mau trong 30-50 don vi + 4 tieu chi x muc 5/6/7", (() => {
+check("S0e Noi: ZH/TC/TP moi track 3 cau, co nghia Viet; Viet: bai mau trong 30-50 don vi + 4 tieu chi x muc 3/4/5/6/7", (() => {
   const zhS = wZh.eval("ZH4_SPEAK"), tcS = wZh.eval("TC4_SPEAK"), tpS = wZh.eval("TP4_SPEAK");
   if (![zhS, tcS, tpS].every(s => Array.isArray(s) && s.length === 3 && s.every(x => x.vi))) return false;
   if (wZh.eval("e4ZhCharCount(ZH4_WRITE.model)") < 30 || wZh.eval("e4ZhCharCount(ZH4_WRITE.model)") > 50) return false;
   if (wZh.eval("e4WordCount(TC4_WRITE.model)") < 30 || wZh.eval("e4WordCount(TC4_WRITE.model)") > 50) return false;
   if (wZh.eval("e4WordCount(TP4_WRITE.model)") < 30 || wZh.eval("e4WordCount(TP4_WRITE.model)") > 50) return false;
-  return ["ZH4_WRITE", "TC4_WRITE", "TP4_WRITE"].every(k => { const c = wZh.eval(k + ".criteria"); return Array.isArray(c) && c.length === 4 && c.every(x => x.lv && x.lv[5] && x.lv[6] && x.lv[7]); });
+  return ["ZH4_WRITE", "TC4_WRITE", "TP4_WRITE"].every(k => { const c = wZh.eval(k + ".criteria"); return Array.isArray(c) && c.length === 4 && c.every(x => x.lv && x.lv[3] && x.lv[4] && x.lv[5] && x.lv[6] && x.lv[7]); });
 })(), "ZH model=" + wZh.eval("e4ZhCharCount(ZH4_WRITE.model)") + " chu; TC=" + wZh.eval("e4WordCount(TC4_WRITE.model)") + " tu; TP=" + wZh.eval("e4WordCount(TP4_WRITE.model)") + " tu");
 check("S0f e4SpeakMatch: doc dung tuyet doi -> 1,0 o ca 3 track; rong -> 0", (() => {
   const zh = wZh.eval("ZH4_SPEAK[0].han"), tc = wZh.eval("TC4_SPEAK[0].en"), tp = wZh.eval("TP4_SPEAK[0].ko");
@@ -124,23 +124,26 @@ check("S1f todayStartTask: ZH/TC/TP -> action *EntryFour + title '4 ky nang'; EN
   const t = wZh.eval("todayStartTask('zh')"), t2 = wZh.eval("todayStartTask('tc')"), t3 = wZh.eval("todayStartTask('tp')"), te = wZh.eval("todayStartTask('en')");
   return t.action === "zhEntryFour" && t2.action === "tcEntryFour" && t3.action === "tpEntryFour" && t.title.includes("4 kỹ năng") && te.action === "entry";
 })());
-/* The chao render that (nguoi moi, onboarding xong) — nut chinh mo dung entryFour. */
+/* The chao render that (nguoi moi, onboarding xong) — nut chinh mo dung entryFour.
+   SUA 21/12 v311 S6b: ham nay truoc day tra CHUOI LOI khi that bai — check() truthy-based nen
+   chuoi loi = PASS GIA (nhu v291 cu, 7 cho da sua errs.join->false nhung chua gom checkWelcome).
+   Nay tra false khi loi (log ly do ra console de chan doan), chi tra true khi that su dat. */
 function checkWelcome(w, track, viewFn, startBtn, quickBtn, entryType, miniType) {
   try {
     w.eval("state.track='" + track + "'; state.onboardingDone=true;");
     w.eval(viewFn + "(document.getElementById('app'));");
     const h = appHTML(w);
-    if (!h.includes(track + "EntryWelcome")) return "the chao khong hien (onboarding/plan che?)";
-    if (!h.includes("Kiểm tra đầu vào 4 kỹ năng") || !h.includes("Kiểm tra nhanh (chỉ trắc nghiệm)")) return "thieu nhan tren the chao";
+    if (!h.includes(track + "EntryWelcome")) { console.log("checkWelcome " + track + ": the chao khong hien (onboarding/plan che?)"); return false; }
+    if (!h.includes("Kiểm tra đầu vào 4 kỹ năng") || !h.includes("Kiểm tra nhanh (chỉ trắc nghiệm)")) { console.log("checkWelcome " + track + ": thieu nhan tren the chao"); return false; }
     clickId(w, startBtn);
-    if (w.eval("curLesson.type") !== entryType) return "nut chinh mo sai type: " + w.eval("curLesson.type");
-    if (phase(w) !== 0) return "khong vao phase 0";
+    if (w.eval("curLesson.type") !== entryType) { console.log("checkWelcome " + track + ": nut chinh mo sai type: " + w.eval("curLesson.type")); return false; }
+    if (phase(w) !== 0) { console.log("checkWelcome " + track + ": khong vao phase 0"); return false; }
     w.eval("state.track='" + track + "'; state.onboardingDone=true;");
     w.eval(viewFn + "(document.getElementById('app'));");
     clickId(w, quickBtn);
-    if (w.eval("curLesson.type") !== miniType) return "nut phu mo sai type: " + w.eval("curLesson.type");
+    if (w.eval("curLesson.type") !== miniType) { console.log("checkWelcome " + track + ": nut phu mo sai type: " + w.eval("curLesson.type")); return false; }
     return true;
-  } catch (e) { return "LOI: " + e.message; }
+  } catch (e) { console.log("checkWelcome " + track + " LOI: " + e.message); return false; }
 }
 const wZhW = loadWindow(path.join(DIR, "content.js"), path.join(DIR, "content-new.js"), path.join(DIR, "index.html"));
 check("S1g the chao ZH render that: nut chinh -> zhEntryFour phase 0; nut phu -> zhEntry (mini)", checkWelcome(wZhW, "zh", "viewHomeZh", "zhEntryStartBtn", "zhEntryQuickBtn", "zhEntryFour", "zhEntry"));
@@ -248,17 +251,17 @@ function runFullFlow(w, track, entryType, expStage, expStageLabel) {
 }
 check("S2 flow ZH (khach): Nghe 6/6 + Doc 4/5 + Noi bo qua + Viet muc 6 -> HSK 4, state + placedTarget dung", (() => {
   const errs = runFullFlow(wZh, "zh", "zhEntryFour", 4, "HSK 4");
-  return errs.length === 0 ? true : errs.join(" | ");
+  return errs.length === 0 ? true : false;
 })());
 const wTc = loadWindow(path.join(DIR, "content.js"), path.join(DIR, "content-new.js"), path.join(DIR, "index.html"));
-check("S3 flow TC (khach): Nghe 6/6 + Doc 4/5 + Noi bo qua + Viet muc 6 -> chang 2 (TOEIC ~750), state + placedTarget dung", (() => {
-  const errs = runFullFlow(wTc, "tc", "tcEntryFour", 2, "TOEIC ~750");
-  return errs.length === 0 ? true : errs.join(" | ");
+check("S3 flow TC (khach): Nghe 6/6 + Doc 4/5 + Noi bo qua + Viet muc 6 -> chang 3 (TOEIC ~750), state + placedTarget dung", (() => {
+  const errs = runFullFlow(wTc, "tc", "tcEntryFour", 3, "TOEIC ~750");
+  return errs.length === 0 ? true : false;
 })());
 const wTp = loadWindow(path.join(DIR, "content.js"), path.join(DIR, "content-new.js"), path.join(DIR, "index.html"));
 check("S4 flow TP (khach): Nghe 6/6 + Doc 4/5 + Noi bo qua + Viet muc 6 -> chang 6 (TOPIK II Cap 6? kiem theo stageLabel)", (() => {
   const errs = runFullFlow(wTp, "tp", "tpEntryFour", 6, wTp.eval("E4_TRACK_CFG.tp.stageLabel(6)"));
-  return errs.length === 0 ? true : errs.join(" | ");
+  return errs.length === 0 ? true : false;
 })());
 
 /* ============ S5: Noi DO DUOC (inject ban ghi giong that) + Viet qua ngan ============ */
@@ -278,7 +281,7 @@ function runSpeakMeasured(w, track, entryType) {
     /* Gia lap may nghe ra dung tuyet doi 3/3 cau (nhu SR tra ve transcript == cau mau). */
     w.eval("(function(){var l=curLesson, cfg=E4_TRACK_CFG." + track + "; l.e4t.speak.res = cfg.speak.map(function(s){var r=cfg.speakText(s); var m=e4SpeakMatch(r, r, cfg.track); return {transcript:r, hit:m.hit, total:m.total, ratio:m.ratio};}); render();})()");
     const h = appHTML(w);
-    if (!h.includes("Đã đọc xong 3/3 câu")) errs.push("sau khi co ban ghi Noi khong hien 'Da doc xong 3/3 cau'");
+    if (!h.includes("Bạn đã đọc xong 3/3 câu")) errs.push("sau khi co ban ghi Noi khong hien 'Da doc xong 3/3 cau'");
     if (!h.includes("Máy nghe được")) errs.push("thieu dong 'May nghe duoc' o man Noi");
     clickId(w, "e4tSpkToWrite");
     if (phase(w) !== 4) errs.push("sau Noi do duoc khong sang phase 4");
@@ -297,22 +300,22 @@ function runSpeakMeasured(w, track, entryType) {
     if (!st || !st.speak || st.speak.ratio !== 1) errs.push("speak do duoc phai luu ratio 1, duoc " + JSON.stringify(st && st.speak));
     if (!st || st.write !== null) errs.push("write qua ngan phai luu null, duoc " + JSON.stringify(st && st.write));
     /* Nghe 6/6 + Doc 5/5 + Noi 1,0 -> mean 1,0 -> chang cao nhat. */
-    const expTop = track === "tc" ? 3 : track === "zh" ? 6 : 7;
+    const expTop = track === "tc" ? 4 : track === "zh" ? 6 : 7;
     if (!st || st.stage !== expTop) errs.push("chang cao nhat can " + expTop + ", duoc " + JSON.stringify(st && st.stage));
   } catch (e) { errs.push("NGOAI LE: " + e.message); }
   return errs;
 }
 check("S5a ZH: Noi do duoc 3/3 (ratio 1) + Viet qua ngan -> Viet null, Noi co muc, chang 6", (() => {
   const errs = runSpeakMeasured(wZh, "zh", "zhEntryFour");
-  return errs.length === 0 ? true : errs.join(" | ");
+  return errs.length === 0 ? true : false;
 })());
-check("S5b TC: Noi do duoc 3/3 (ratio 1) + Viet qua ngan -> Viet null, Noi co muc, chang 3", (() => {
+check("S5b TC: Noi do duoc 3/3 (ratio 1) + Viet qua ngan -> Viet null, Noi co muc, chang 4", (() => {
   const errs = runSpeakMeasured(wTc, "tc", "tcEntryFour");
-  return errs.length === 0 ? true : errs.join(" | ");
+  return errs.length === 0 ? true : false;
 })());
 check("S5c TP: Noi do duoc 3/3 (ratio 1) + Viet qua ngan -> Viet null, Noi co muc, chang 7", (() => {
   const errs = runSpeakMeasured(wTp, "tp", "tpEntryFour");
-  return errs.length === 0 ? true : errs.join(" | ");
+  return errs.length === 0 ? true : false;
 })());
 
 /* ============ S6: doi chieu EN entryFour (cung cau truc phase) ============ */
@@ -330,38 +333,39 @@ check("S6a EN entryFour: du lieu ENTRY4_* du (Nghe 2 doan x 3, Doc 5 cau, Noi 3 
 check("S6b EN entryFour bam xuyen: Nghe 6/6 + Doc 4/5 + Noi bo qua + Viet tu cham -> ra band + entryPlaced part=four", (() => {
   try {
     wEn.eval("openLesson({type:'entryFour'})");
-    if (phase(wEn) !== 0 || !appHTML(wEn).includes("Bắt đầu kiểm tra")) return "phase 0 EN thieu";
+    if (phase(wEn) !== 0 || !appHTML(wEn).includes("Bắt đầu kiểm tra")) { console.log("S6b: phase 0 EN thieu"); return false; }
     clickId(wEn, "e4Start");
     for (let seg = 0; seg < 2; seg++) {
       clickId(wEn, "e4LisPlay"); clickId(wEn, "e4LisStart");
       const qs = wEn.eval("window.__C.listeningPlus[ENTRY4_LISTEN[" + seg + "].lp].questions.slice(0, ENTRY4_LISTEN[" + seg + "].take)");
       qs.forEach(q => ansQ(wEn, q.a));
     }
-    if (phase(wEn) !== 2) return "EN khong sang phase 2";
+    if (phase(wEn) !== 2) { console.log("S6b: EN khong sang phase 2"); return false; }
     clickId(wEn, "e4ReadStart");
     const rqs = wEn.eval("window.__C.reading[ENTRY4_READ.rd].questions");
-    rqs.forEach((q, i) => { if (i === 2) ansQ(wEn, (q.a + 1) % q.o.length); else ansQ(wEn, q.a); });
-    if (phase(wEn) !== 3) return "EN khong sang phase 3";
+    rqs.forEach((q, i) => { if (i === 2) ansQ(wEn, (q.a + 1) % (q.options || q.o).length); else ansQ(wEn, q.a); }); /* SUA 21/12 v311 S6b: cau Doc EN dung truong 'options', khong phai 'o' (q.o undefined -> throw 'reading length', PASS GIA do chuoi loi truthy) */
+    if (phase(wEn) !== 3) { console.log("S6b: EN khong sang phase 3"); return false; }
     clickId(wEn, "e4SpkSkip");
-    if (phase(wEn) !== 4) return "EN khong sang phase 4";
+    if (phase(wEn) !== 4) { console.log("S6b: EN khong sang phase 4"); return false; }
     const ta = wEn.document.getElementById("e4WriteArea");
     ta.value = wEn.eval("ENTRY4_WRITE.model");
     clickId(wEn, "e4WriteSave");
     wEn.eval("ENTRY4_WRITE.criteria").forEach(c => clickSel(wEn, '[data-e4crit="' + c.key + ':6"]'));
     clickId(wEn, "e4WriteDone");
-    if (phase(wEn) !== 5) return "EN khong sang phase 5";
+    if (phase(wEn) !== 5) { console.log("S6b: EN khong sang phase 5"); return false; }
     const st = wEn.eval("state.entryFour"), pl = wEn.eval("state.entryPlaced");
     const h = appHTML(wEn);
-    return st && st.band && pl && pl.part === "four" && h.includes("Kết quả") && h.includes("chưa đo được") ? true : "band/placed sai: " + JSON.stringify({ band: st && st.band, pl });
-  } catch (e) { return "NGOAI LE: " + e.message; }
+    if (!(st && st.band && pl && pl.part === "four" && h.includes("Kết quả") && h.includes("chưa đo được"))) { console.log("S6b: band/placed sai: " + JSON.stringify({ band: st && st.band, pl })); return false; }
+    return true;
+  } catch (e) { console.log("S6b NGOAI LE: " + e.message); return false; }
 })());
 
 /* ============ S7: da dang nhap (TC) + VIP (ZH man Viet) ============ */
 const wTcLogin = loadWindow(path.join(DIR, "content.js"), path.join(DIR, "content-new.js"), path.join(DIR, "index.html"));
 wTcLogin.eval("authState = {user:{email:'kiemthu@test.vn'}};");
 check("S7a TC da dang nhap: flow day du nhu khach, state luu dung", (() => {
-  const errs = runFullFlow(wTcLogin, "tc", "tcEntryFour", 2, "TOEIC ~750");
-  return errs.length === 0 ? true : errs.join(" | ");
+  const errs = runFullFlow(wTcLogin, "tc", "tcEntryFour", 3, "TOEIC ~750");
+  return errs.length === 0 ? true : false;
 })());
 const wZhVip = loadWindow(path.join(DIR, "content.js"), path.join(DIR, "content-new.js"), path.join(DIR, "index.html"));
 wZhVip.eval("authState = {user:{email:'vip@test.vn'}, vip:true};");
@@ -369,7 +373,7 @@ check("S7b ZH VIP: man Viet tu cham HIEN nut 'AI chấm 4 tiêu chí' (khach thi
   try {
     wZhVip.eval("(function(){curLesson={type:'zhEntryFour'}; renderZhEntryFour(document.getElementById('app'), curLesson); curLesson.e4t.phase=4; curLesson.e4t.write={draft:ZH4_WRITE.model, saved:true, self:{}, ai:null, aiBusy:false, aiErr:''}; render();})()");
     return !!wZhVip.document.getElementById("e4tWriteAi");
-  } catch (e) { return "NGOAI LE: " + e.message; }
+  } catch (e) { console.log("S7b NGOAI LE: " + e.message); return false; } /* SUA 21/12 v311 S6b: cung mau PASS GIA (chuoi loi truthy) nhu S6b — tra false thay vi chuoi */
 })());
 
 /* ============ S8: mini cu van nguyen + khong doi ten key dat chung (ghi nhan) ============ */

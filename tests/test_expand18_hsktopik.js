@@ -59,8 +59,8 @@ const M = w.__M, TS = w.__TS, TL = w.__TL, TR = w.__TR;
   check("Bai Nghe moi cap 1: 1 bai, 6 luot thoai, 4 cau hoi 4 lua chon",
     w.__ZN.length === 1 && w.__ZN[0].stage === 1 && w.__ZN[0].lines.length === 6 && w.__ZN[0].questions.length === 4 &&
     w.__ZN[0].questions.every(q => q.o.length === 4 && q.a >= 0 && q.a < 4 && q.why));
-  check("Nghe cap 1 sau dot: 13 bai (cu 10 + moi 1 dot 18 + moi 2 dot noi-dung-giai-tri cum 7), bai moi nam trong kho",
-    w.__ZL.filter(x => x.stage === 1).length === 13 && w.__ZL.some(x => x.id === "zh18-mock-l1"));
+  check("Nghe cap 1 sau dot: 17 bai (SUA 21/12 v311: 13->17 do +4 bai Nghe ZH moi chang 1; cu 10 + moi 1 dot 18 + moi 2 dot noi-dung-giai-tri cum 7), bai moi nam trong kho",
+    w.__ZL.filter(x => x.stage === 1).length === 17 && w.__ZL.some(x => x.id === "zh18-mock-l1"));
 }
 // (2) HSKK counts + probe Han + labels
 {
@@ -115,7 +115,7 @@ const M = w.__M, TS = w.__TS, TL = w.__TL, TR = w.__TR;
     " | Nen tang " + steps(3).length + " (L" + lc(3) + " R" + rc(3) + ")" +
     " | C3-6 " + [4, 5, 6, 7].map(i => steps(i).length).join("/"));
   check("TP_LISTEN 60->70->74, TP_READ 64->70->84 (SUA 29/11 v266 W5: +4 l-step, +10 r-step; SUA 29/11 v266 W6: +4 r-step van hoa)", TL.length === 74 && TR.length === 84);
-  check("Cap 1 80->82->83->136->144->152, Nghe 10, Doc 10; SUA 19/12 v308: 144->152 (A1e/A2) (SUA 01/11 dot noi-dung-giai-tri: +w2; SUA v136: +s2,s3 bai Noi; SUA v172 F4: +b0 buoc bien am; SUA 27/11 v263: +53 g-step TP, 83->136; SUA 29/11 v266 W5: +4 o-step, +5 v-step v319-v323, b0 ve chang 0, 136->144) (SUA 29/11 v268 L16: +r80 Doc, +s17 Noi van hoa, 144->146; SUA 03/12 v275: gom van hoa 3/chang, r80 + s17 ve chang 4, 146->144, Doc 11->10)", steps(1).length === 152 && lc(1) === 10 && rc(1) === 10);
+  check("Cap 1 80->82->83->136->144->152->153, Nghe 10, Doc 10; SUA 21/12 v311: 152->153 do +v428 bo 'Chào hỏi và giới thiệu' (P1a/P1b); SUA 19/12 v308: 144->152 (A1e/A2) (SUA 01/11 dot noi-dung-giai-tri: +w2; SUA v136: +s2,s3 bai Noi; SUA v172 F4: +b0 buoc bien am; SUA 27/11 v263: +53 g-step TP, 83->136; SUA 29/11 v266 W5: +4 o-step, +5 v-step v319-v323, b0 ve chang 0, 136->144) (SUA 29/11 v268 L16: +r80 Doc, +s17 Noi van hoa, 144->146; SUA 03/12 v275: gom van hoa 3/chang, r80 + s17 ve chang 4, 146->144, Doc 11->10)", steps(1).length === 153 && lc(1) === 10 && rc(1) === 10);
   check("Cap 2 79->81->82->128->132->138, Nghe 10, Doc 10; SUA 19/12 v308: 132->138 (A1e/A2) (SUA 01/11 dot noi-dung-giai-tri: +w3; SUA v136: +s4,s5 bai Noi; SUA v172 F4: +b1 buoc bien am; SUA 27/11 v263: +46 g-step TP, 82->128; SUA 29/11 v266 W5: +4 o-step, 128->132) (SUA 29/11 v268 L16: +r81 Doc, +o33 role van hoa, 132->134; SUA 03/12 v275: gom van hoa 3/chang, r81 + o33 ve chang 5, 134->132, Doc 11->10)", steps(2).length === 138 && lc(2) === 10 && rc(2) === 10);
   check("Nen tang II 41->43->44->46->50, Nghe 10, Doc 10 (SUA v136: +s6,s7 bai Noi; SUA v172 F4: +b2 buoc bien am; SUA 27/11 v263: +2 g-step TP, 44->46; SUA 29/11 v266 W5: +4 o-step, 46->50) (SUA 29/11 v268 L16: +r82 Doc, +s18 Noi van hoa, 50->52; SUA 03/12 v275: gom van hoa 3/chang, r82 + s18 ve chang 6, 52->50, Doc 11->10)", steps(3).length === 50 && lc(3) === 10 && rc(3) === 10);
   check("Cap 3-6: 139/168/165/155 buoc; SUA 19/12 v308: 105/116->139/168 (A2: ch4 +34, ch5 +52), Nghe 10/11/12/11, Doc 11/13/14/16 (SUA 01/11 dot noi-dung-giai-tri: +m1-m4 mock rieng; SUA 02/11 dot 14: cap 3 +w4/w5, cap 4 +6 bo tu +w6/w7, cap 5 +w8/w9, cap 6 +w10/w11; SUA 02/11 dot (d1): +57 bo tu vung Cap 5; SUA v136: +s8-s15 bai Noi; SUA v172 F4: +b3-b6 buoc bien am; SUA 27/11 v263: +47/+49/+45/+35 g-step TP, 51/57/108/107->98/106/153/142; SUA 29/11 v266 W5: +4 o-step, +2/+3/+5 r-step, +1/+2/+1 l-step, 98/106/153/142->102/113/162/152; SUA 29/11 v266 W6: +3 muc van hoa moi cap, 102/113/162/152->105/116/165/155) (SUA 29/11 v268 L16: phan bo lai van hoa 2,2,2,2,1,1,1,1; chang 4-7 chi con 1 muc van hoa moi chang, 105/116/165/155->103/114/163/153; SUA 03/12 v275: gom van hoa 3/chang, bo ba moi chang 4-7, 103/114/163/153->105/116/165/155; Doc chang 4 giu 11 (r83 ra, r80 vao), chang 5 12->13, chang 6 13->14, chang 7 15->16)",
@@ -136,10 +136,10 @@ const M = w.__M, TS = w.__TS, TL = w.__TL, TR = w.__TR;
   check("TOPIK moi 0 trung truc tiep voi cu (tieu de/script/doan van/cau hoi)",
     TL.slice(60).every(x => !tL.has(x.title) && !sL.has(x.script) && x.qs.every(q => !qL.has(q.q))) &&
     TR.slice(64).every(x => !tR.has(x.title) && !sR.has(x.passage) && x.qs.every(q => !qR.has(q.q))));
-  // Cong 80%: Cap 1 tong 152 (SUA 19/12 v308: 144->152; pct lam tron: 115 buoc -> 76 (115/152 = 75,7), 114 buoc -> 75 (114/152 = 75,0); SUA v136: 80->82 do +s2,s3 bai Noi; SUA v172 F4: 82->83 do +b0 bien am; SUA 27/11 v263: 83->136 do +53 g-step; SUA 29/11 v266 W5: 136->144 do +4 o-step, +5 v-step, b0 ve chang 0).
+  // Cong 80%: Cap 1 tong 153 (SUA 21/12 v311: 152->153 do +v428; pct lam tron: 115 buoc -> 75 (115/153 = 75,2), 114 buoc -> 75 (114/153 = 74,5); SUA 19/12 v308: 144->152; pct cu: 115 buoc -> 76 (115/152 = 75,7), 114 buoc -> 75 (114/152 = 75,0); SUA v136: 80->82 do +s2,s3 bai Noi; SUA v172 F4: 82->83 do +b0 bien am; SUA 27/11 v263: 83->136 do +53 g-step; SUA 29/11 v266 W5: 136->144 do +4 o-step, +5 v-step, b0 ve chang 0).
   w.eval("state.tpDone={}; TP_STAGES[1].steps.slice(0,115).forEach(function(s){state.tpDone[s]=true;});");
-  check("Cong Cap 1 tinh lai theo tong 152: 115 buoc xong -> pct 76 -> mo chang ke; SUA 19/12 v308: tong 144->152, pct 80->76 (SUA 27/11 v263: 66->109, tong 82->136; SUA 29/11 v266 W5: tong 136->144, 115/144 lam tron 80; SUA 29/11 v268 L16: tong 144->146, 115/146 lam tron 79; SUA 03/12 v275: tong 146->144, 115/144 lam tron 80)",
-    w.eval("tpStagePct(1)") === 76 && w.eval("tpStageOpen(2)") === true, "pct=" + w.eval("tpStagePct(1)"));
+  check("Cong Cap 1 tinh lai theo tong 153: 115 buoc xong -> pct 75 -> mo chang ke; SUA 21/12 v311: tong 152->153 do +v428, pct 76->75 (115/153 = 75,2); SUA 19/12 v308: tong 144->152, pct 80->76 (SUA 27/11 v263: 66->109, tong 82->136; SUA 29/11 v266 W5: tong 136->144, 115/144 lam tron 80; SUA 29/11 v268 L16: tong 144->146, 115/146 lam tron 79; SUA 03/12 v275: tong 146->144, 115/144 lam tron 80)",
+    w.eval("tpStagePct(1)") === 75 && w.eval("tpStageOpen(2)") === true, "pct=" + w.eval("tpStagePct(1)"));
   w.eval("state.tpDone={}; TP_STAGES[1].steps.slice(0,114).forEach(function(s){state.tpDone[s]=true;});");
   check("Cong Cap 1: 114 buoc xong -> pct 75, chang ke van mo; SUA 19/12 v308: pct 79->75 (tong 144->152) (SUA 02/11 A1: cong 80% chi dieu khien buoc kiem tra goi y, khong khoa chang; SUA 29/11 v266 W5: tong 136->144 nen 114/144 lam tron 79; SUA 29/11 v268 L16: tong 144->146 nen 114/146 lam tron 78; SUA 03/12 v275: tong 146->144 nen 114/144 lam tron 79)",
     w.eval("tpStagePct(1)") === 75 && w.eval("tpStageOpen(2)") === true, "pct=" + w.eval("tpStagePct(1)"));
@@ -209,9 +209,9 @@ const M = w.__M, TS = w.__TS, TL = w.__TL, TR = w.__TR;
     w.__HS[0].han === "你好！" && w.__HI[0].han === "我每天早上六点起床，然后去跑步。" && w.__HA[0].han === "随着经济的发展，人们的生活水平不断提高。");
   check("Nghe cap 1 cu: 4 bai dau giu nguyen thu tu tieu de",
     w.__ZL.filter(x => x.stage === 1).slice(0, 4).map(x => x.title).join("|") === "Ăn cơm ở nhà|Chào hỏi|Hỏi tuổi|Mua nước");
-  check("TOPIK cap 3-6: buoc Nghe/Doc cu giu nguyen (l20-l29/r24-r33, l30-l39/r34-r43, l40-l49/r44-r53, l50-l59/r54-r63) (SUA 29/11 v266 W5: chang 7 +r75-r79 Doc moi; SUA 29/11 v268 L16: r83 Doc van hoa chuyen sang chang 4; SUA 03/12 v275: r83 ve chang 7 cung bo ba van hoa chang 7, r-filter chang 7 them r83 sau r79; buoc cu van du, dung thu tu, buoc moi nam sau)",
-    TS[4].steps.filter(x => x[0] === "l").join(",") === "l20,l21,l22,l23,l24,l25,l26,l27,l28,l29" &&
-    TS[7].steps.filter(x => x[0] === "r").join(",") === "r54,r55,r56,r57,r58,r59,r60,r61,r62,r63,r75,r76,r77,r78,r79,r83");
+  check("TOPIK cap 3-6: buoc Nghe/Doc cu van du tap (SUA 21/12 v311: gom chum L-09/L-10 doi thu tu buoc trong chang co chu dich, chi kiem tap buoc — thu tu cu: l20-l29, r54-r63+r75-r79+r83; cu: l20-l29/r24-r33, l30-l39/r34-r43, l40-l49/r44-r53, l50-l59/r54-r63) (SUA 29/11 v266 W5: chang 7 +r75-r79 Doc moi; SUA 29/11 v268 L16: r83 Doc van hoa chuyen sang chang 4; SUA 03/12 v275: r83 ve chang 7 cung bo ba van hoa chang 7, r-filter chang 7 them r83 sau r79; buoc cu van du, dung thu tu, buoc moi nam sau)",
+    TS[4].steps.filter(x => x[0] === "l").slice().sort().join(",") === "l20,l21,l22,l23,l24,l25,l26,l27,l28,l29" &&
+    TS[7].steps.filter(x => x[0] === "r").slice().sort().join(",") === "r54,r55,r56,r57,r58,r59,r60,r61,r62,r63,r75,r76,r77,r78,r79,r83");
   const BANNED = ["VJsg658r_rw", "lOQZo57VCtg", "UKAd3wGYY1Q", "ju7JtM8Kugc", "quIMChzYwWY", "UGs850ewUdk", "fw3GO01-YMA"];
   const idx = fs.readFileSync(DIR + "/index.html", "utf8"), cnt = fs.readFileSync(DIR + "/content-new.js", "utf8");
   check("ID video cam = 0 ca 2 file", BANNED.every(id => !idx.includes(id) && !cnt.includes(id)));

@@ -217,7 +217,7 @@ async function pfSearch(w, skill) {
     check("D12 TP: tra bằng phiên âm Latinh 'gajok' cũng ra '가족'", q(w, "#tpDictResults") && q(w, "#tpDictResults").textContent.indexOf("가족") >= 0);
     check("D13 TP: thẻ Nhận mặt chữ Hangul nằm trong G1", !!g1 && !!g1.querySelector("#tpFaceCard"));
     const sel = q(w, "#tpFaceSet");
-    check("D14 TP: chọn bộ Nhận mặt chữ có đủ 424 bộ (SUA 19/12 v308: 324->424 do Đợt A +100 bo TP; tong kho TP 427 bo, chon bo do 424 — chenh 3 bo chua xac minh, xem CHILD_EN_STATUS)", sel && sel.options.length === 424, sel && sel.options.length);
+    check("D14 TP: chọn bộ Nhận mặt chữ có đủ 425 bộ (SUA 21/12 v311: 424->425 do bo moi v428 'Chào hỏi và giới thiệu' (20 the) nam trong picker; do that probe /tmp/probe_d14c.js: kho TP_VOCAB 429 bo, picker 425, thieu 4 bo v324/v325/v326/v427 — khoang cach 4 bo KHONG DOI so voi truoc v311 (truoc: kho 428, picker 424), ghi chu cu 'kho 427/chenh 3' da loi thoi tu truoc v311)", sel && sel.options.length === 425, sel && sel.options.length);
     await click(w, "#tpFaceStartBtn");
     check("D15 TP: bấm Bắt đầu mở bài tpFace", ev(w, "curLesson && curLesson.type") === "tpFace", ev(w, "curLesson && curLesson.type"));
     check("D16 TP: bài tpFace hiện 4 lựa chọn, chưa hiện phiên âm", qa(w, "[data-face]").length === 4 && appTxt(w).indexOf("chưa hiện phiên âm") >= 0, { n: qa(w, "[data-face]").length, txt: appTxt(w).slice(0, 200) });

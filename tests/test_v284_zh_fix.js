@@ -89,7 +89,7 @@ check("v284-14 五71 (v218-l5-43) day luoc bo", !!byG["v218-l5-43"] && (byG["v21
 check("v284-14 六63 (v218-l6-37) day 看/瞧把+宾语+×得", !!byG["v218-l6-37"] && (byG["v218-l6-37"].rule || "").includes("看/瞧把"));
 
 // ---------- (b) v284-15: +2 cau moi o ----------
-check("v284-15 ZH_LISTENING 125 -> 127", L.length === 127, L.length);
+check("v284-15 ZH_LISTENING 125 -> 131 (SUA 21/12 v311: 127->131 do +4 doan Nghe L-08)", L.length === 131, L.length);
 const p3 = byL["v284-hsk3-l-p3-01"];
 check("v284-15 HSK3-P3 moi co mat, hskPart 3", !!p3 && p3.hskPart === 3 && p3.stage === 3, p3 && { hskPart: p3.hskPart, stage: p3.stage });
 check("v284-15 HSK3-P3 moi co 2 cau hoi", !!p3 && (p3.questions || []).length === 2);
@@ -186,13 +186,13 @@ check("v284-20 chặng 6 co Đọc Trường Thành trong lộ trình", seq6.som
 check("v284-20 chặng 6 co Nói Kể Trường Thành trong lộ trình", seq6.some(t => t.includes("Kể về Vạn Lý Trường Thành")));
 check("v284-20 chặng 6 co Role Leo Trường Thành trong lộ trình", seq6.some(t => t.includes("Leo Vạn Lý Trường Thành")));
 const RD = w.eval("ZH_READING"), SP = w.eval("ZH_SPEAK");
-check("v284-20 ZH_READING[89] la s1-cha", RD[89] && RD[89].id === "s1-cha");
+check("v284-20 ZH_READING[95] la s1-cha (SUA 21/12 v311: [89]->[95] do 6 bai Doc L-08 chen idx 61-66)", RD[95] && RD[95].id === "s1-cha");
 check("v284-20 ZH_SPEAK[65] la s1-cha", SP[65] && SP[65].id === "s1-cha");
 check("v284-20 ZH_ROLE[36] la s1-qingcha", RO[36] && RO[36].id === "s1-qingcha");
-check("v284-20 ZH_READING[90] la s6-changcheng", RD[90] && RD[90].id === "s6-changcheng");
+check("v284-20 ZH_READING[96] la s6-changcheng (SUA 21/12 v311: [90]->[96] do 6 bai Doc L-08 chen idx 61-66)", RD[96] && RD[96].id === "s6-changcheng");
 check("v284-20 ZH_SPEAK[66] la s6-changcheng", SP[66] && SP[66].id === "s6-changcheng");
 check("v284-20 ZH_ROLE[37] la s6-pachangcheng", RO[37] && RO[37].id === "s6-pachangcheng");
-check("v284-20 khong them muc van hoa moi (ZH_READING van 97)", RD.length === 97, RD.length);
+check("v284-20 khong them muc van hoa moi (ZH_READING van 103) (SUA 21/12 v311: 97->103 do +6 bai Doc L-08)", RD.length === 103, RD.length);
 
 // ---------- (g) khong co chuoi cam trong 3 file ----------
 const BAD = "Wav" + "2Vec" + "2";

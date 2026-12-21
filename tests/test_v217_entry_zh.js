@@ -73,13 +73,22 @@ check("N1b Doc: ZH_READING[4] chang 3, 5 cau hop le, co pinyin + ban dich Viet",
   return Array.isArray(rd.questions) && rd.questions.length === 5 && rd.questions.every(validMC);
 })(), "ri=" + R.ri);
 check("N1c Noi: 3 cau Han + pinyin + VI, moi cau >= 8 chu Han", Array.isArray(S) && S.length === 3 && S.every(s => s.han && s.py && s.vi && wNew.eval("e4ZhCharCount(" + JSON.stringify(s.han) + ")") >= 8));
-check("N1d Viet: de + bai mau 30-50 chu Han + 4 tieu chi x 3 muc (tieu chi 4: Chu viet)", (() => {
+check("N1d Viet: de + bai mau 30-50 chu Han + 4 tieu chi x 5 muc (tieu chi 4: Chu viet)", (() => {
   if (!W.prompt || !W.model) return false;
   const n = wNew.eval("e4ZhCharCount(ZH4_WRITE.model)");
   if (n < 30 || n > 50) return false;
   return Array.isArray(W.criteria) && W.criteria.length === 4 && W.criteria[3].name === "Chữ viết" &&
-    W.criteria.every(c => c.name && c.lv && c.lv[5] && c.lv[6] && c.lv[7]);
+    W.criteria.every(c => c.name && c.lv && c.lv[3] && c.lv[4] && c.lv[5] && c.lv[6] && c.lv[7]);
 })(), "model chars=" + wNew.eval("e4ZhCharCount(ZH4_WRITE.model)"));
+check("N1e Viet phase 4 (WF-1): man tu cham render du 5 nut/tieu chi (muc 3-7), co nut :3/:4 moi (4 tieu chi x 2 muc)", (() => {
+  try {
+    wNew.eval("(function(){ var l={type:'zhEntryFour', e4t:{phase:4, write:{draft:ZH4_WRITE.model, saved:true, self:{}, ai:null, aiBusy:false, aiErr:''}}}; curLesson=l; renderZhEntryFour(document.getElementById('app'), l); })()");
+    var all = wNew.document.querySelectorAll('[data-e4tcrit]').length;
+    var b3 = wNew.document.querySelectorAll('[data-e4tcrit$=":3"]').length;
+    var b4 = wNew.document.querySelectorAll('[data-e4tcrit$=":4"]').length;
+    return all === 20 && b3 === 4 && b4 === 4;
+  } catch (e) { return false; }
+})());
 
 /* N2: nhan muc theo ti le (qua dung ham xep chang cua bai mini). */
 check("N2 muc ZH: 0->HSK 1; 0,5->HSK 3; 1->HSK 6", (() => {

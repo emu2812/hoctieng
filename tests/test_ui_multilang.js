@@ -128,7 +128,7 @@ const returning = {
 {
   const html = fs.readFileSync(DIR + "/index.html", "utf8");
   check("CSS thanh ngon ngu dang luoi 5 cot (SUA 10/12 v289: track 5 them nut t5, 4->5 cot; pin cu repeat(4) van ton tai o .bento-hub nen khoa dung rule .tracksw)", html.includes(".tracksw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))"));
-  check("CSS mobile: thanh ngon ngu 2 cot + nut cuoi span full-width (SUA 10/12 v289)", html.includes("@media(max-width:699px){.tracksw{grid-template-columns:1fr 1fr}.tracksw .btn:last-child{grid-column:1/-1}}"));
+  check("CSS mobile: thanh ngon ngu 1 hang ngang cuon duoc (v311 PHONE-1 muc 3b — thay 2 cot SUA 10/12 v289)", html.includes(".tracksw{display:flex;flex-direction:row;overflow-x:auto;"));
   check("CSS landing: o track cuoi span full-width tren desktop (SUA 10/12 v289)", html.includes("@media(min-width:700px){.land-grid{grid-template-columns:1fr 1fr}.land-grid .land-opt:last-child{grid-column:1/-1}}"));
   check("CSS nut sap toi co", html.includes(".lang-soon"));
   check("CSS tieu de hero lon hon tieu de muc", html.includes("#nextCard h2") && html.includes("font-size:28px"));

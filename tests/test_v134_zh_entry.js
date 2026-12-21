@@ -185,7 +185,7 @@ function startEntry() {
   await sleep(40);
   check("C4b-placed chang 5, score 13/16", ev("state.zhEntryPlaced") && ev("state.zhEntryPlaced.stage") === 5 && ev("state.zhEntryPlaced.score") === 13 && ev("state.zhEntryPlaced.total") === 16, JSON.stringify(ev("state.zhEntryPlaced")));
   check("C5-man ket qua ghi 'HSK 5' + 'chặng 5' + 6/6 + 5/5", appText().indexOf("HSK 5") >= 0 && appText().indexOf("Bạn bắt đầu ở chặng 5 (HSK 5)") >= 0 && appText().indexOf("Nghe: 6/6") >= 0 && appText().indexOf("Đọc: 5/5") >= 0, appText().slice(0, 400));
-  check("C5b-buoc tiep theo dung chang 5", ev("zhSessionTarget() && zhSessionTarget().title") === "Logistics 2 — Kho bãi và đóng gói", JSON.stringify(ev("zhSessionTarget() && zhSessionTarget().title")));
+  check("C5b-buoc tiep theo dung chang 5 (SUA 21/12 v311 L-10 gom chum: buoc dau chang 5 la ngu phap 随着, khong phai Logistics 2)", ev("zhSessionTarget() && zhSessionTarget().title") === "Ngữ pháp: 随着 — theo cùng với…", JSON.stringify(ev("zhSessionTarget() && zhSessionTarget().title")));
   check("C6-co nut Lam lai / Ve man chinh sau khi xong", !!q("#e4tRedo") && !!q("#e4tHome"));
   // C7: lam lai, Nghe 4/6 + Doc 3/5 + Viet muc 6 -> xep chang 3
   const rb = q("#e4tRedo"); if (rb) rb.click(); await sleep(60);

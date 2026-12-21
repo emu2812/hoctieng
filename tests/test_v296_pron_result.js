@@ -118,7 +118,7 @@ const write1 = render("en", R(.63,[W("write",.26,[P("ɹ",.95,1.8),P("aɪ",.30,1.
 check("write du 3 am ɹ/aɪ/t dung thu tu (v298: khoi phuc ɹ, dao v297)", write1.phones.map(p=>p.t).join("|")==="ɹ|aɪ|t", JSON.stringify(write1.phones));
 check("write ɹ xanh, aɪ+t do", /is-good/.test(write1.phones[0].cls)&&/is-bad/.test(write1.phones[1].cls)&&/is-bad/.test(write1.phones[2].cls),
   write1.phones.map(p=>p.cls).join(" // "));
-check("write ghi chu du 2 am do o dong cach sua (sau 2 dong tong ket)", write1.notes.length===4 && write1.notes.slice(2).length===2 && write1.notes.slice(2).some(n=>n.includes("/aɪ/")) && write1.notes.slice(2).some(n=>n.includes("/t/")) && !write1.notes.slice(2).some(n=>n.includes("/ɹ/")), write1.notes.join(" | "));
+check("write ghi chu du 2 dong sua cho 2 am do (V311-SCORE-1: bo han 2 dong tong ket)", write1.notes.length===2 && write1.notes.some(n=>n.includes("/aɪ/")) && write1.notes.some(n=>n.includes("/t/")) && !write1.notes.some(n=>n.includes("/ɹ/")) && !write1.notes.some(n=>/Đã đạt:|Chưa đạt:/.test(n)), write1.notes.join(" | "));
 check("write KHONG cap lap ca-tu/diem-tong", !write1.notes.some(n=>/Cả từ .* chưa đạt — sửa|Điểm tổng chưa đạt/.test(n)), write1.notes.join(" | "));
 check("write lop dau chi 1 % (verdict), khong nguong/can", (write1.firstText.match(/%/g)||[]).length===1 && !/cần ≥|nấc|chuỗi/.test(write1.firstText), write1.firstText);
 check("write so ky thuat nam trong details", /63%|cần ≥/.test(write1.detailText), write1.detailText);
@@ -127,7 +127,7 @@ console.log("SAMPLE write notes:", write1.notes.join(" || "));
 /* nguoc lai: ɹ truot, aɪ/t dat */
 const write2 = render("en", R(.8,[W("write",.8,[P("ɹ",.2,1.8),P("aɪ",.95,1.8),P("t",.95,1.8)])]));
 check("write nguoc: ɹ do, aɪ/t xanh", /is-bad/.test(write2.phones[0].cls)&&/is-good/.test(write2.phones[1].cls)&&/is-good/.test(write2.phones[2].cls));
-check("write nguoc ghi chu ɹ doi thuong", write2.notes.length===3 && /cong lên/.test(write2.notes[2]) && !/nướu/.test(write2.notes[2]), write2.notes.join("|"));
+check("write nguoc ghi chu ɹ doi thuong (V311-SCORE-1: chi 1 dong sua)", write2.notes.length===1 && /cong lên/.test(write2.notes[0]) && !/nướu/.test(write2.notes[0]), write2.notes.join("|"));
 
 /* am chua do: xam + legend ghi ro, khong gia xanh/do */
 const unk = render("en", R(.5,[W("cat",.1,[{ipa:"k"},{ipa:"æ",prob:.95,score:1.8},{ipa:"t",prob:.1,score:1.8}])]));
@@ -174,9 +174,9 @@ check("SRS truot am do: sua am do + mai on lai", /sửa âm đỏ/.test(srs.fail
 const wordOnly = render("en", R(.9,[W("think",.1,[P("θ",.95,1.8),P("ɪ",.95,1.8),P("ŋ",.95,1.8),P("k",.95,1.8)])]));
 const totalOnly = render("en", R(.6,[W("think",.95,[P("θ",.95,1.8),P("ɪ",.95,1.8),P("ŋ",.95,1.8),P("k",.95,1.8)])]));
 const bothScope = render("en", R(.6,[W("think",.1,[P("θ",.95,1.8),P("ɪ",.95,1.8)])]));
-check("word-only 1 dong pham vi de hieu (+2 dong tong ket) (v297: bo 'deu dat', dong pham vi noi thang)", wordOnly.notes.length===3 && /Đọc liền cả từ “think” chưa đạt/.test(wordOnly.notes[2]), wordOnly.notes.join("|"));
-check("total-only 1 dong pham vi de hieu (+2 dong tong ket) (v297: bo 'deu dat', dong pham vi noi thang)", totalOnly.notes.length===3 && /Đọc liền cả câu chưa đạt/.test(totalOnly.notes[2]), totalOnly.notes.join("|"));
-check("word+total cung truot chi 1 dong pham vi (+2 dong tong ket)", bothScope.notes.length===3, bothScope.notes.join("|"));
+check("word-only 1 dong pham vi de hieu (V311-SCORE-1: bo 2 dong tong ket)", wordOnly.notes.length===1 && /Đọc liền cả từ “think” chưa đạt/.test(wordOnly.notes[0]), wordOnly.notes.join("|"));
+check("total-only 1 dong pham vi de hieu (V311-SCORE-1: bo 2 dong tong ket)", totalOnly.notes.length===1 && /Đọc liền cả câu chưa đạt/.test(totalOnly.notes[0]), totalOnly.notes.join("|"));
+check("word+total cung truot chi 1 dong pham vi (V311-SCORE-1: bo 2 dong tong ket)", bothScope.notes.length===1, bothScope.notes.join("|"));
 
 /* 3. Kho meo: khong thuat ngu kho, do dai hop ly, mau tung track */
 const HARD = /nướu|vòm mềm|vòm cứng|batchim|âm tiết|dây thanh|cuống lưỡi|mặt lưỡi|lưng lưỡi|ma sát|tắc-xát/i;
@@ -220,8 +220,9 @@ for (const [k,v] of Object.entries(samples)) {
   check(k+" lop dau 1 %", (v.firstText.match(/%/g)||[]).length===1, v.firstText);
 }
 
-/* v296 Linh 14:55: ghi chu du 3 y — chua dat (du am do) + da dat (du am xanh
-   bang chu) + cach sua tung am do o cac dong sau, dung day mau tung track */
+/* v296 Linh 14:55 (DAO 21/12 V311-SCORE-1, Linh 06:49 21/12): ghi chu chi con
+   dong sua tung am do — BO HAN 2 y liet ke "chua dat"/"da dat" bang chu (mau
+   o da cho biet); am xanh khong bi liet ke trong ghi chu. Dung day mau tung track */
 const threeIdeas = {
   EN: { bad: ["/θ/"], good: ["/ɪ/", "/ŋ/", "/k/"] },
   TC: { bad: ["/k/"], good: ["/s/", "/e/"] },
@@ -232,27 +233,27 @@ const threeIdeas = {
 for (const [k, exp] of Object.entries(threeIdeas)) {
   const v = samples[k];
   console.log("SAMPLE 3Y " + k + ":", v.notes.join(" || "));
-  check(k + " y1 chua dat liet ke du am do", /^✗ Chưa đạt:/.test(v.notes[0]) && exp.bad.every(x => v.notes[0].includes(x)), v.notes[0]);
-  check(k + " y2 da dat liet ke du am xanh bang chu", /^✓ Đã đạt:/.test(v.notes[1]) && exp.good.every(x => v.notes[1].includes(x)), v.notes[1]);
-  check(k + " y3 cach sua tung am do o dong sau", v.notes.length > 2 && exp.bad.every(x => v.notes.slice(2).some(n => n.includes(x))), v.notes.slice(2).join(" | "));
+  check(k + " SCORE-1: khong dong liet ke 'Đã đạt:'/'Chưa đạt:'", v.notes.every(n => !/Đã đạt:|Chưa đạt:/.test(n)), v.notes.join(" | "));
+  check(k + " y1 am do co trong dong sua", exp.bad.every(x => v.notes.some(n => n.includes(x))), v.notes.join(" | "));
+  check(k + " y2 am xanh khong bi liet ke trong ghi chu", exp.good.filter(x => !(k === "ZH" && x === "thanh 3")).every(x => !v.notes.some(n => n.includes(x))), v.notes.join(" | "));
+  check(k + " y3 dung so dong sua = so am/chu do", v.notes.length === exp.bad.length, v.notes.join(" | "));
 }
-/* v296 Linh 15:33: moi am do co du 2 y — do dau (tu du kien cham that cua
-   chinh am do: prob thap / nghe thanh am khac / thanh lech) + sua the nao
-   (meo mieng/luoi/hoi). Kiem theo du kien tung mau: prob thap -> "may nghe
-   am nay chua ro"; thanh ZH -> "Dang nghe nhu thanh 2". */
+/* v296 Linh 15:33 (DAO 21/12 V311-SCORE-1): moi am do chi con 1 dong sua
+   ngan (meo mieng/luoi/hoi) — BO cau lap chung chung "may nghe am nay chua
+   ro (do chac chan thap)"; chi giu nguyen nhan CU THE: nghe thanh am khac
+   ("Nghe gan nhu /e/") hoac thanh lech ("Dang nghe nhu thanh 2"). */
 for (const [k, v] of Object.entries(samples)) {
-  const fixLines = v.notes.slice(2);
-  const bads = fixLines.filter(n => /máy nghe|máy chấm|Đang nghe/.test(n));
-  check(k + " moi am do co do dau tu du kien cham that", bads.length === fixLines.length && fixLines.length > 0,
-    fixLines.join(" | "));
+  check(k + " moi am do co dong sua ngan, khong cau lap chung chung",
+    v.notes.length > 0 && v.notes.every(n => !/máy nghe âm này chưa rõ \(độ chắc chắn thấp\)|máy chấm âm này chưa đạt/.test(n)),
+    v.notes.join(" | "));
 }
-check("EN do dau = prob thap, sua = tho dau luoi", /máy nghe âm này chưa rõ/.test(samples.EN.notes[2]) && /Thò đầu lưỡi giữa hai răng/.test(samples.EN.notes[2]), samples.EN.notes[2]);
-check("TC do dau = prob thap, sua = phan sau luoi", /máy nghe âm này chưa rõ/.test(samples.TC.notes[2]) && /Phần sau của lưỡi/.test(samples.TC.notes[2]), samples.TC.notes[2]);
-check("ZH am /i/ do dau = prob thap; thanh do dau = nghe nhu thanh 2",
-  /máy nghe âm này chưa rõ/.test(samples.ZH.notes[2]) && /Đang nghe như thanh 2/.test(samples.ZH.notes[3]) && /hạ giọng xuống thật thấp/.test(samples.ZH.notes[3]),
-  samples.ZH.notes.slice(2).join(" | "));
-check("TP do dau = prob thap, sua tung am cu the", samples.TP.notes.slice(2).every(n => /máy nghe âm này chưa rõ/.test(n)) && /chặn lại rồi dừng/.test(samples.TP.notes[2]) && /Mím môi rồi bật/.test(samples.TP.notes[3]), samples.TP.notes.slice(2).join(" | "));
-check("T5/write do dau = prob thap ca 2 am", /máy nghe âm này chưa rõ/.test(write1.notes[2]) && /máy nghe âm này chưa rõ/.test(write1.notes[3]), write1.notes.slice(2).join(" | "));
+check("EN sua = tho dau luoi, khong cau lap chung chung", /Thò đầu lưỡi giữa hai răng/.test(samples.EN.notes[0]) && !/máy nghe âm này chưa rõ/.test(samples.EN.notes[0]), samples.EN.notes[0]);
+check("TC sua = phan sau luoi, khong cau lap chung chung", /Phần sau của lưỡi/.test(samples.TC.notes[0]) && !/máy nghe âm này chưa rõ/.test(samples.TC.notes[0]), samples.TC.notes[0]);
+check("ZH am /i/ sua khong cau lap; thanh giu nguyen nhan cu the 'nghe nhu thanh 2'",
+  !/máy nghe âm này chưa rõ/.test(samples.ZH.notes[0]) && /Đang nghe như thanh 2/.test(samples.ZH.notes[1]) && /hạ giọng xuống thật thấp/.test(samples.ZH.notes[1]),
+  samples.ZH.notes.join(" | "));
+check("TP sua tung am cu the, khong cau lap chung chung", samples.TP.notes.every(n => !/máy nghe âm này chưa rõ/.test(n)) && /chặn lại rồi dừng/.test(samples.TP.notes[0]) && /Mím môi rồi bật/.test(samples.TP.notes[1]), samples.TP.notes.join(" | "));
+check("T5/write 2 dong sua, khong cau lap chung chung", write1.notes.length === 2 && write1.notes.every(n => !/máy nghe âm này chưa rõ/.test(n)), write1.notes.join(" | "));
 
 /* contrast that: am do nghe thanh am khac phai neu dung am do */
 const writeCon = render("en", R(.6,[W("write",.3,[P("ɹ",.95,1.8),P("aɪ",.3,1.8),P("t",.95,1.8)])],
@@ -263,10 +264,9 @@ check("contrast do dau = may nghe thanh /e/ (khong bia nguyen nhan khac)",
   writeCon.notes.some(n => /Nghe gần như \/e\//.test(n)), writeCon.notes.join(" | "));
 check("contrast van co sua the nao", writeCon.notes.some(n => /Há miệng/.test(n)), writeCon.notes.join(" | "));
 
-check("write y1/y2 dung day mau (chua dat aɪ+t, da dat ɹ) (v298: khoi phuc ɹ, dao v297)",
-  write1.notes[0].includes("/aɪ/") && write1.notes[0].includes("/t/") && !write1.notes[0].includes("/ɹ/") &&
-  write1.notes[1].includes("/ɹ/") && !write1.notes[1].includes("/aɪ/"),
-  write1.notes.slice(0, 2).join(" | "));
+check("write chi 2 dong sua (aɪ+t), ɹ dat khong bi liet ke (V311-SCORE-1, dao v297/v298)",
+  write1.notes.length === 2 && write1.notes[0].includes("/aɪ/") && write1.notes[1].includes("/t/") && !write1.notes.some(n => n.includes("/ɹ/")),
+  write1.notes.join(" | "));
 
 /* AI VIP be mat tu render */
 const ai = JSON.parse(ev(`(function(){
@@ -283,16 +283,16 @@ check("AI chips heading ngan + % giai thich trong details",
 check("AI chips ghi chu co meo cu the (v297: bo 'chu y am', meo /θ/ cu the)", /\/θ\//.test(ai.chips) && /giữa hai răng/.test(ai.chips), ai.chips);
 check("AI verdict cach sua doi thuong truoc details", /Cách sửa:/.test(ai.verdict.split("<details")[0]) && /chỗ lợi sau răng trên/.test(ai.verdict.split("<details")[0]), ai.verdict);
 check("AI ZH ghi chu thanh doi thuong", /máy nghe như thanh 3/.test(ai.zh), ai.zh);
-check("AI chips 3 y: chua dat think + da dat cat bang chu + cach sua (v297: bo 'chu y am')",
-  /✗ Chưa đạt: “think”/.test(ai.chips) && /✓ Đã đạt: “cat”/.test(ai.chips) && /\/θ\//.test(ai.chips), ai.chips);
-check("AI verdict 3 y: chua dat /t/ + cach sua",
-  /✗ Chưa đạt: âm \/t\/ trong “write”/.test(ai.verdict) && /Cách sửa:/.test(ai.verdict), ai.verdict);
+check("AI chips 3 y (V311-SCORE-1): khong dong liet ke, con dong sua think + /θ/ (v297: bo 'chu y am')",
+  !/Đã đạt:|Chưa đạt:/.test(ai.chips) && /\/θ\//.test(ai.chips), ai.chips);
+check("AI verdict 3 y (V311-SCORE-1): khong dong liet ke, con 'Cách sửa:'",
+  !/Đã đạt:|Chưa đạt:/.test(ai.verdict) && /Cách sửa:/.test(ai.verdict), ai.verdict);
 check("AI chips do dau = may nghe duoc sink, sua = meo /θ/ cu the (v297: bo 'chu y am')",
   /máy nghe được “sink”/.test(ai.chips) && /\/θ\//.test(ai.chips) && /giữa hai răng/.test(ai.chips), ai.chips);
 check("AI verdict do dau = AI nghe duoc wry, sua = cach sua co meo",
   /AI nghe được “wry”/.test(ai.verdict) && /Cách sửa:/.test(ai.verdict), ai.verdict);
-check("AI ZH 3 y: chua dat 妈 + da dat 好 bang chu + cach sua thanh",
-  /✗ Chưa đạt: “妈”/.test(ai.zh) && /✓ Đã đạt: “好”/.test(ai.zh) && /máy nghe như thanh 3/.test(ai.zh), ai.zh);
+check("AI ZH 3 y (V311-SCORE-1): khong dong liet ke, con dong sua thanh (máy nghe như thanh 3)",
+  !/Đã đạt:|Chưa đạt:/.test(ai.zh) && /máy nghe như thanh 3/.test(ai.zh), ai.zh);
 
 /* prompt AI de hieu */
 check("prompt AI co chi dan doi thuong", (html.match(/Nhận xét bằng tiếng Việt đời thường/g)||[]).length>=8,

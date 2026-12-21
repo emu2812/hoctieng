@@ -115,9 +115,8 @@ CASES.forEach(c => {
   c._out = out;
 });
 const byId = id => CASES.find(c => c.id === id)._out;
-check("EN-pass: chi 2 dong tong ket 3 y (chua dat 0 am do + da dat du am xanh), khong ghi chu loi (SUA 12/12 v296: Linh 14:55)",
-  byId("EN-pass").notes.length === 2 && byId("EN-pass").notes.every(n => n.kind === "sum-bad" || n.kind === "sum-good") &&
-  byId("EN-pass").notes.some(n => n.kind === "sum-good" && /\/θ\//.test(n.text) && /\/ɪ\//.test(n.text) && /\/k\//.test(n.text)));
+check("EN-pass: toan am dat → 0 dong ghi chu (V311-SCORE-1: bo han 2 dong tong ket; mau xanh da cho biet)",
+  byId("EN-pass").notes.length === 0);
 check("word-only: toàn xanh + gạch chân từ + ghi chú phạm vi",
   byId("word-only-fail").wordBad.join() === "think" && byId("word-only-fail").notes.some(n => n.kind === "word"));
 check("total-only: ghi chú tổng, không gạch từ",

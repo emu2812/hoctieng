@@ -143,8 +143,8 @@ console.log("\n== Suite B: chọn track ==");
   check("B5 màn chính Trung có cặp 2812 + dải trạng thái", !!w.document.querySelector("#zhEntryWelcome svg.dragon")
     && !!w.document.querySelector("#zhEntryWelcome svg.snake") && !!w.document.querySelector("#homeStatusStrip"));
   w.eval("go('roadmap')");
-  check("B6 (v182) bản đồ chặng 1 ở tab Bản đồ: ghi Chặng 1 + số bước học (SUA 13/12 v300: 0/135->0/136 — pin sot tu dot v283; SUA 19/12 v308: 0/136->0/138 (+2 buoc zhRad chang 1): AGENT_v283_PIN_STATUS.md ghi 'chặng 1 135 → 136' + '0/135 → 0/136' o cac file khac; do that zhStageSeq(1).length = 136, zhPositionProgress(1).total = 136; SUA 29/11 v266: 0/127->0/129; SUA 01/12 v270 V13: 0/132->0/135 do +2 bai tranh chuyen the chang 1; SUA 29/11 v268: 0/129->0/132 (+3 muc van hoa L11 chang 1); SUA 15/11 v192: 0/76->0/82 do +6 muc ngu phap chang 1; SUA 15/11 v194: 0/82->0/87 do +5 muc ngu phap chang 1; SUA v218: 0/87->0/112 do +25 muc ngu phap chang 1; SUA 18/11 v219: 0/112->0/126 do +14 bo tu vung HSK1 chang 1)", (txt(w, "#app") || "").includes("Chặng 1")
-    && (txt(w, "#app") || "").includes("0/138")); /* SUA 29/11 v266: chang 1 127->129 (+1 kiem tra cuoi chang W3 +1 Doc W1) */
+  check("SUA 21/12 v311: chang 1 138->148 (+10 muc L-08: 6 bai Doc + 4 bai Nghe); B6 (v182) bản đồ chặng 1 ở tab Bản đồ: ghi Chặng 1 + số bước học (SUA 13/12 v300: 0/135->0/136 — pin sot tu dot v283; SUA 19/12 v308: 0/136->0/148 (+2 buoc zhRad chang 1): AGENT_v283_PIN_STATUS.md ghi 'chặng 1 135 → 136' + '0/135 → 0/136' o cac file khac; do that zhStageSeq(1).length = 136, zhPositionProgress(1).total = 136; SUA 29/11 v266: 0/127->0/129; SUA 01/12 v270 V13: 0/132->0/135 do +2 bai tranh chuyen the chang 1; SUA 29/11 v268: 0/129->0/132 (+3 muc van hoa L11 chang 1); SUA 15/11 v192: 0/76->0/82 do +6 muc ngu phap chang 1; SUA 15/11 v194: 0/82->0/87 do +5 muc ngu phap chang 1; SUA v218: 0/87->0/112 do +25 muc ngu phap chang 1; SUA 18/11 v219: 0/112->0/126 do +14 bo tu vung HSK1 chang 1)", (txt(w, "#app") || "").includes("Chặng 1")
+    && (txt(w, "#app") || "").includes("0/148")); /* SUA 29/11 v266: chang 1 127->129 (+1 kiem tra cuoi chang W3 +1 Doc W1) */
   w.eval("go('roadmap')");
   /* (v304 S1) the HSKK + bang he E da roi khoi man chinh — nay o tab The gioi cap do (zhHskkHTML + zhSystemEHTML, S1 comment index.html:33127); man chinh khong con link gon #zhHomeHskkLink. */
   check("B7 thẻ HSKK đầy đủ + bảng hệ E hiện ở Thế giới cấp độ", !!w.document.querySelector("#zhHskkCard") && !!w.document.querySelector("#zhSystemE"));
@@ -192,6 +192,8 @@ console.log("\n== Suite D: thẻ từ Trung ==");
   const { w } = loadWindow();
   toZh(w);
   w.eval("go('roadmap')"); // SUA 01/11: bo chao hoi o man chinh da thu gon (khong con nut [data-zhset]) — mo bo tu Ban do, luong the/kho/on giu nguyen.
+  /* SUA 21/12 v311 L-09/L-10: bo 'starter' doi ve vi tri 6 chang 1 (sau zhPh/zhRad/zhRad/zhGram/zhGram/zhListen) nen roi khoi vung hien san cua Ban do, nam trong muc gap "Con (142) buoc" — mo het lazy truoc khi bam (mau openAllLazy v170 N3); probe so v310: Ban do chua mo lazy co 3 nut [starter,v18,v19], v311 co 0 nut, mo xong ca 2 deu 442 nut, starter dung dau. San pham khong mat nut, chi can mo muc gap nhu nguoi that. */
+  openAllLazy(w, "zh");
   click(w, '[data-zhset="starter"]');
   check("D1 mở bộ chào hỏi: thẻ đầu là 你 (nǐ — bạn)", txt(w, "#zhCardHan") === "你"
     && w.document.body.textContent.includes("nǐ"));
@@ -272,8 +274,10 @@ console.log("\n== Suite F: kiểm tra đầu vào HSK ==");
   const barBtn = w.document.querySelector("#btnNextStep");
   check("F4 thanh dưới có nút Bài tiếp theo sau khi xong kiểm tra", !!barBtn && barBtn.textContent.includes("Bài tiếp theo"));
   if (barBtn) barBtn.click();
-  check("F5 (v120, v134) bấm Bài tiếp theo → tới bộ từ đầu tiên của chặng 6 (Logistics 4): dung loai + dung bo (setKey) + the dau 采购 — ten bo khong con hien tren the (tieu de bai da bo)", w.eval("curLesson.type") === "zhVocab"
-    && w.eval("curLesson.setKey") === "zhvocab:3" && txt(w, "#zhCardHan") === "采购");
+  check("F5 (v120, v134; SUA 21/12 v311 L-09/L-10: buoc dau chang 6 nay la Ngu phap, khong con la bo tu — gom chum dat zhGram len dau moi chum, ca 6 chang; v310: bo tu dau tien Logistics 4) bấm Bài tiếp theo → tới bài đầu chặng 6: Ngữ pháp 尽管…还是 (zhGram idx 24)", w.eval("curLesson.type") === "zhGram"
+    && w.eval("curLesson.idx") === 24 && (w.document.body.textContent || "").includes("尽管…还是"));
+  check("F5b (SUA 21/12 v311: bo tu Logistics 4 (zhvocab:3, the dau 采购) nay la buoc thu 2 chang 6, ngay sau bai ngu phap dau — probe seq6[1])", w.eval("zhStageSeq(6)[1].target.lesson.type") === "zhVocab"
+    && w.eval("zhStageSeq(6)[1].target.lesson.setKey") === "zhvocab:3");
 }
 
 /* ============ Suite G: HSKK + tách tiến trình 2 track ============ */

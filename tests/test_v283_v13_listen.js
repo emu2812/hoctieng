@@ -36,7 +36,7 @@ const get = (n) => { try { return w.eval(n); } catch (e) { return undefined; } }
 const ZL = get("ZH_LISTENING");
 const PARTS = get("ZH_HSK_PARTS");
 
-check("ZH_LISTENING tong 127 muc (SUA 05/12 v284: 125->127 do +2 doan; 69 cu + 56 moi + 2 moi)", ZL.length === 127, "got " + ZL.length);
+check("ZH_LISTENING tong 131 muc (SUA 21/12 v311: 127->131 do +4 doan Nghe L-08; SUA 05/12 v284: 125->127 do +2 doan; 69 cu + 56 moi + 2 moi)", ZL.length === 131, "got " + ZL.length);
 const ids = ZL.map(x => x.id);
 check("id khong trung trong toan bo ZH_LISTENING", new Set(ids).size === ids.length,
   "dup: " + ids.filter((id, i) => ids.indexOf(id) !== i).join(","));

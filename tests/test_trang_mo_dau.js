@@ -64,7 +64,7 @@ console.log("\n== Suite A: man onboarding 1 man ==");
   check("A7 man onboarding co dung 1 nut chinh", qa(w, "#onbOneCard .btn-primary").length === 1);
   check("A8 tabBar an khi o man mo dau", w.document.body.classList.contains("landing-on"));
   check("A9 khong co chu 'Tôi không biết' tren man mo dau", txt(w, "#onbOneCard").indexOf("Tôi không biết") < 0);
-  check("A10 man mo dau (chua chon track) KHONG co link 'Để sau' — tranh vong lap bo qua", !w.document.querySelector("#onbOneSkip"));
+  check("A10 man mo dau (chua chon track) CO link 'Để sau' (SUA v311 ONB-1, Linh 08:47 21/12: hien LUON, khong dieu kien trackChosen — bo qua an toan qua onbFinish(true) dat onboardingDone=true nen khong vong lap)", !!w.document.querySelector("#onbOneSkip") && txt(w, "#onbOneSkip") === "Để sau" && (w.document.querySelector("#onbOneSkip").className || "").indexOf("dimlink") >= 0);
 }
 
 /* ============ Suite B: bao ro khi thieu + hoan thanh 1 man ============ */
@@ -102,7 +102,7 @@ console.log("\n== Suite B: bao ro khi thieu + hoan thanh ==");
 }
 {
   const { w } = loadWindow();
-  /* Bo qua chi co khi da chon track: gia lap phien cu (trackChosen) chua xong onboarding. */
+  /* SUA v311 ONB-1 (Linh 08:47 21/12): nut "De sau" hien LUON, ke ca chua chon track — gia lap phien cu (trackChosen) chua xong onboarding van thay link bo qua nhu may moi. */
   w.eval("state.trackChosen = true; state.track = 'en'; saveState(); render();");
   check("B11 nguoi da chon track nhung chua xong onboarding: man 1 man CO link 'Để sau'", !!w.document.querySelector("#onbOneCard") && !!w.document.querySelector("#onbOneSkip"));
   click(w, "#onbOneSkip");

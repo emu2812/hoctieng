@@ -137,26 +137,26 @@ check("Z2-tonebar EN trả null (không hiện)", G71.attachToneBar(toneParentEn
 ev("state.track='zh'");
 
 // ---------- Z3: phân dạng HSK ----------
-check("Z3 ZH_READING 97 bài / 470 câu (SUA 05/12 v283: +7 bai Doc V13 +1 bai Doc van hoa S4, +40 cau; SUA 01/12 v270 V13: +5 bai Doc — 2 bai HSK5 P1 + 3 bai tranh chuyen the; SUA v268 V13+L11: +12 bai Doc moi; W6 +4 văn hóa, +20 câu)", ev("ZH_READING.length") === 97 && ev("ZH_READING.reduce((a,x)=>a+x.questions.length,0)") === 470,
+check("Z3 ZH_READING 103 bài / 500 câu (SUA 21/12 v311: +6 bai Doc L-08, +30 cau; SUA 05/12 v283: +7 bai Doc V13 +1 bai Doc van hoa S4, +40 cau; SUA 01/12 v270 V13: +5 bai Doc — 2 bai HSK5 P1 + 3 bai tranh chuyen the; SUA v268 V13+L11: +12 bai Doc moi; W6 +4 văn hóa, +20 câu)", ev("ZH_READING.length") === 103 && ev("ZH_READING.reduce((a,x)=>a+x.questions.length,0)") === 500,
   ev("ZH_READING.length") + "/" + ev("ZH_READING.reduce((a,x)=>a+x.questions.length,0)"));
-check("Z3 ZH_LISTENING 127 đoạn / 359 câu (SUA 05/12 v284: 125/355->127/359 do +2 doan; SUA 05/12 v283: +56 doan Nghe V13, +75 cau)", ev("ZH_LISTENING.length") === 127 && ev("ZH_LISTENING.reduce((a,x)=>a+x.questions.length,0)") === 359,
+check("Z3 ZH_LISTENING 131 đoạn / 375 câu (SUA 21/12 v311: +4 doan Nghe L-08, +16 cau; SUA 05/12 v284: 125/355->127/359 do +2 doan; SUA 05/12 v283: +56 doan Nghe V13, +75 cau)", ev("ZH_LISTENING.length") === 131 && ev("ZH_LISTENING.reduce((a,x)=>a+x.questions.length,0)") === 375,
   ev("ZH_LISTENING.length") + "/" + ev("ZH_LISTENING.reduce((a,x)=>a+x.questions.length,0)"));
-check("Z3 6 bài Đọc điền từ (hskPart 4/2/2/1/1/2) + 1 bài chọn câu sai (P1)",
-  JSON.stringify(ev("ZH_READING.slice(61, 68).map(x=>x.hskPart)")) === JSON.stringify([4, 2, 2, 1, 1, 2, 1])
-  && ev("ZH_READING.slice(61,67).every(x=>x.questions.length===5)") && ev("ZH_READING[67].questions.length") === 1,
+check("Z3 6 bài Đọc điền từ (hskPart 4/2/2/1/1/2) + 1 bài chọn câu sai (P1) (SUA 21/12 v311: [61]->[67] do 6 bai Doc L-08 chen idx 61-66, hskPart null)",
+  JSON.stringify(ev("ZH_READING.slice(67, 74).map(x=>x.hskPart)")) === JSON.stringify([4, 2, 2, 1, 1, 2, 1])
+  && ev("ZH_READING.slice(67,73).every(x=>x.questions.length===5)") && ev("ZH_READING[73].questions.length") === 1,
   JSON.stringify(ev("ZH_READING.slice(61).map(x=>x.hskPart)")));
-check("Z3 bài chọn câu sai: đáp án là câu C (qua…使… mất chủ ngữ)", ev("ZH_READING[67].questions[0].a") === 2
-  && ev("ZH_READING[67].questions[0].o[2]").indexOf("通过这次活动，使我们") === 0);
-check("Z3 2 đoạn Nghe độc thoại chặng 4 (1 lượt nói, sp 独白, 4 câu Đúng/Sai) (SUA 05/12 v283: dich idx 67->123 do V13 Nghe chen truoc)",
-  ev("ZH_LISTENING.slice(123,125).every(x=>x.lines.length===1 && x.lines[0].sp==='独白' && x.questions.length===4 && x.hskPart===1)")
-  && ev("ZH_LISTENING.slice(123,125).every(x=>x.questions.every(q=>q.o.length===2))"));
+check("Z3 bài chọn câu sai: đáp án là câu C (qua…使… mất chủ ngữ) (SUA 21/12 v311: [67]->[73] do 6 bai Doc L-08 chen idx 61-66)", ev("ZH_READING[73].questions[0].a") === 2
+  && ev("ZH_READING[73].questions[0].o[2]").indexOf("通过这次活动，使我们") === 0);
+check("Z3 2 đoạn Nghe độc thoại chặng 4 (1 lượt nói, sp 独白, 4 câu Đúng/Sai) (SUA 21/12 v311: [123]->[127] do 4 bai Nghe L-08 chen idx 63-66; SUA 05/12 v283: dich idx 67->123 do V13 Nghe chen truoc)",
+  ev("ZH_LISTENING.slice(127,129).every(x=>x.lines.length===1 && x.lines[0].sp==='独白' && x.questions.length===4 && x.hskPart===1)")
+  && ev("ZH_LISTENING.slice(127,129).every(x=>x.questions.every(q=>q.o.length===2))"));
 check("Z3 nhãn phần: Đọc HSK3 P3 đủ tên + số câu đề thật", ev("zhHskPartLabel('read',3,3,false)") === "HSK3 · Đọc Phần 3 — Đọc đoạn văn ngắn, trả lời câu hỏi (đề thật: 10 câu)", ev("zhHskPartLabel('read',3,3,false)"));
 check("Z3 nhãn phần: Nghe HSK4 P1 độc thoại", ev("zhHskPartLabel('listen',4,1,false)") === "HSK4 · Nghe Phần 1 — Nghe độc thoại, chọn đúng/sai (đề thật: 10 câu)", ev("zhHskPartLabel('listen',4,1,false)"));
 check("Z3 nhãn phần cần tranh ghi dạng chuyển thể", ev("zhHskPartLabel('listen',1,3,true)").indexOf("dạng chuyển thể (đáp án chữ thay tranh)") >= 0, ev("zhHskPartLabel('listen',1,3,true)"));
 check("Z3 bài cũ suy động: Đọc chặng 2 -> P4, Nghe chặng 2 (6 lượt) -> P3",
   JSON.stringify(ev("zhHskPartFor('read',ZH_READING[0])")) === JSON.stringify({ stage: 2, part: 4, adapted: false })
   && JSON.stringify(ev("zhHskPartFor('listen',ZH_LISTENING[0])")) === JSON.stringify({ stage: 2, part: 3, adapted: false }));
-check("Z3 Đọc chặng 1 không có phần tương ứng -> null (luyện nền HSK2 P4)", ev("zhHskPartFor('read',ZH_READING[61])") !== null
+check("Z3 Đọc chặng 1 không có phần tương ứng -> null (luyện nền HSK2 P4) (SUA 21/12 v311: [61]->[67] do 6 bai Doc L-08 chen idx 61-66, hskPart null)", ev("zhHskPartFor('read',ZH_READING[67])") !== null
   && ev("zhHskPartFor('read',{stage:1})") === null);
 check("Z3 tổng số câu phần thi HSK khớp đề thật (Nghe 20/35/40/45/45/50, Đọc 20/25/30/40/45/50)",
   [1, 2, 3, 4, 5, 6].every(s => {
@@ -164,14 +164,14 @@ check("Z3 tổng số câu phần thi HSK khớp đề thật (Nghe 20/35/40/45/
     const R = ev("Object.values(ZH_HSK_PARTS.read[" + s + "]).reduce((a,e)=>a+e[1],0)");
     return L === [20, 35, 40, 45, 45, 50][s - 1] && R === [20, 25, 30, 40, 45, 50][s - 1];
   }));
-ev("renderZhRead(document.querySelector('#app'), {idx:61})");
+ev("renderZhRead(document.querySelector('#app'), {idx:67})");
 check("Z3 render bài Đọc mới hiện nhãn HSK1 Đọc P4", appTxt().indexOf("HSK1 · Đọc Phần 4 — Đọc câu có chỗ trống, điền từ đúng (đề thật: 5 câu)") >= 0, appTxt().slice(0, 300));
-ev("renderZhListen(document.querySelector('#app'), {idx:123})");
+ev("renderZhListen(document.querySelector('#app'), {idx:127})");
 check("Z3 render độc thoại hiện nhãn HSK4 Nghe P1 + câu 'Độc thoại (1 lượt nói dài)'", appTxt().indexOf("HSK4 · Nghe Phần 1 — Nghe độc thoại, chọn đúng/sai (đề thật: 10 câu)") >= 0 && appTxt().indexOf("Độc thoại (1 lượt nói dài), 4 câu hỏi.") >= 0, appTxt().slice(0, 400));
 ev("renderZhRead(document.querySelector('#app'), {idx:0})");
 check("Z3 render bài Đọc cũ hiện nhãn suy động HSK2 Đọc P4", appTxt().indexOf("HSK2 · Đọc Phần 4 — Đọc đoạn văn, trả lời câu hỏi (đề thật: 10 câu)") >= 0, appTxt().slice(0, 300));
-check("Z3 node bản đồ Đọc mới có nhãn ngắn HSK1 Đọc P4", ev("zhModNodeHTML('zhRead',61,ZH_READING[61],1)").indexOf("HSK1 · Đọc P4") >= 0);
-check("Z3 node bản đồ Nghe độc thoại có nhãn ngắn HSK4 Nghe P1", ev("zhModNodeHTML('zhListen',123,ZH_LISTENING[123],4)").indexOf("HSK4 · Nghe P1") >= 0);
+check("Z3 node bản đồ Đọc mới có nhãn ngắn HSK1 Đọc P4 (SUA 21/12 v311: idx 61->67 do 6 bai Doc L-08 chen truoc)", ev("zhModNodeHTML('zhRead',67,ZH_READING[67],1)").indexOf("HSK1 · Đọc P4") >= 0);
+check("Z3 node bản đồ Nghe độc thoại có nhãn ngắn HSK4 Nghe P1 (SUA 21/12 v311: idx 123->127 do 4 bai Nghe L-08 chen truoc)", ev("zhModNodeHTML('zhListen',127,ZH_LISTENING[127],4)").indexOf("HSK4 · Nghe P1") >= 0);
 check("Z3 mock HSK không đổi [40,60,80,100,100,101]", JSON.stringify([1, 2, 3, 4, 5, 6].map(s => ev("zhMockBuild(" + s + ").total"))) === JSON.stringify([40, 60, 80, 100, 100, 101]));
 
 // ---------- Z4: HSKK Cao cấp ----------
@@ -204,22 +204,22 @@ check("Z8 mock HSK6 vẫn lấy bài luận ĐẦU TIÊN (v214, minChars 400)", 
   ev("ZH_WRITE.filter(x=>x.kind==='essay')[0].id"));
 
 // ---------- X1: kiểm tra cuối chặng trong chuỗi học ----------
-check("X1 zhStageSeq [138,174,203,227,261,284] (SUA 19/12 v308 A1d: chang 1 136->138 do +2 bai chu Han zhRad; SUA 05/12 v284: chang 3 202->203, chang 4 226->227 do +1 Doc moi moi chang; SUA 05/12 v283: chang 1 +1, chang 2 +1, chang 3 +11, chang 4 +12, chang 5 +20, chang 6 +21 do V13 + van hoa S4; SUA 01/12 v270 V13: chang 1 +2, chang 2 +1, chang 5 +2 do +5 bai Doc) (SUA 01/12 v269: chang 1 132->133 do +1 buoc gateway Pinyin dau chang 1) (SUA v268 V13+L11; W6 +3/chặng 2-5)", JSON.stringify([1, 2, 3, 4, 5, 6].map(s => ev("zhStageSeq(" + s + ").length"))) === JSON.stringify([138, 174, 203, 227, 261, 284]),
+check("SUA 21/12 v311: chang 1 138->148 (+10 muc L-08: 6 bai Doc + 4 bai Nghe); X1 zhStageSeq [148,174,203,227,261,284] (SUA 19/12 v308 A1d: chang 1 136->138 do +2 bai chu Han zhRad; SUA 05/12 v284: chang 3 202->203, chang 4 226->227 do +1 Doc moi moi chang; SUA 05/12 v283: chang 1 +1, chang 2 +1, chang 3 +11, chang 4 +12, chang 5 +20, chang 6 +21 do V13 + van hoa S4; SUA 01/12 v270 V13: chang 1 +2, chang 2 +1, chang 5 +2 do +5 bai Doc) (SUA 01/12 v269: chang 1 132->133 do +1 buoc gateway Pinyin dau chang 1) (SUA v268 V13+L11; W6 +3/chặng 2-5)", JSON.stringify([1, 2, 3, 4, 5, 6].map(s => ev("zhStageSeq(" + s + ").length"))) === JSON.stringify([148, 174, 203, 227, 261, 284]),
   JSON.stringify([1, 2, 3, 4, 5, 6].map(s => ev("zhStageSeq(" + s + ").length"))));
-check("X1 zhFullSeq 1294 (7 Pinyin + 1287) (SUA 19/12 v308 A1d: 1292->1294 do +2 bai chu Han zhRad chang 1; SUA 05/12 v284: 1290->1292 do +2 buoc; SUA 05/12 v283: 1224->1290 do V13 + van hoa S4; SUA 01/12 v270 V13: 1219->1224 do +5 bai Doc) (SUA 01/12 v269: +1 gateway Pinyin chang 1) (SUA v268 V13+L11; W6)", ev("zhFullSeq().length") === 1294, String(ev("zhFullSeq().length")));
+check("X1 zhFullSeq 1304 (7 Pinyin + 1297) (SUA 21/12 v311: 1294->1304 do +10 bai Doc/Nghe L-08; SUA 19/12 v308 A1d: 1292->1294 do +2 bai chu Han zhRad chang 1; SUA 05/12 v284: 1290->1292 do +2 buoc; SUA 05/12 v283: 1224->1290 do V13 + van hoa S4; SUA 01/12 v270 V13: 1219->1224 do +5 bai Doc) (SUA 01/12 v269: +1 gateway Pinyin chang 1) (SUA v268 V13+L11; W6)", ev("zhFullSeq().length") === 1304, String(ev("zhFullSeq().length")));
 check("X1 bước cuối mỗi chặng là zhChapterTest:N", [1, 2, 3, 4, 5, 6].every(s => {
   const a = ev("zhStageSeq(" + s + ")");
   const last = a[a.length - 1].target.lesson;
   return last.type === "zhChapterTest" && last.idx === s;
 }));
-check("X1 cổng 80% trên bước HỌC: total [137,173,202,226,260,283], need [110,139,162,181,208,227] (SUA 19/12 v308 A1d: chang 1 total 135->137, need 108->110 do +2 bai chu Han zhRad; SUA 05/12 v284: total = seq-1 (136/174/203/227/261/284 - 1), need = ceil(80% total); SUA 05/12 v283: total = seq-1 (136/174/202/226/261/284 - 1), need = ceil(80% total) do V13 + van hoa S4; SUA 01/12 v270 V13: total [132,171,190,213,238,262]->[134,172,190,213,240,262] do +5 bai Doc; SUA 01/12 v269: chang 1 total 131->132, need 105->106 do +1 gateway Pinyin) (SUA v268 V13+L11; W6)",
+check("X1 cổng 80% trên bước HỌC: total [147,173,202,226,260,283], need [118,139,162,181,208,227] (SUA 21/12 v311: chang 1 total 137->147, need 110->118 do +10 bai L-08; SUA 19/12 v308 A1d: chang 1 total 135->137, need 108->110 do +2 bai chu Han zhRad; SUA 05/12 v284: total = seq-1 (136/174/203/227/261/284 - 1), need = ceil(80% total); SUA 05/12 v283: total = seq-1 (136/174/202/226/261/284 - 1), need = ceil(80% total) do V13 + van hoa S4; SUA 01/12 v270 V13: total [132,171,190,213,238,262]->[134,172,190,213,240,262] do +5 bai Doc; SUA 01/12 v269: chang 1 total 131->132, need 105->106 do +1 gateway Pinyin) (SUA v268 V13+L11; W6)",
   JSON.stringify([1, 2, 3, 4, 5, 6].map(s => ev("zhChapterTestCount(" + s + ")"))) === JSON.stringify([
-    { total: 137, done: 0, need: 110 }, { total: 173, done: 0, need: 139 }, { total: 202, done: 0, need: 162 },
+    { total: 147, done: 0, need: 118 }, { total: 173, done: 0, need: 139 }, { total: 202, done: 0, need: 162 },
     { total: 226, done: 0, need: 181 }, { total: 260, done: 0, need: 208 }, { total: 283, done: 0, need: 227 }]),
   JSON.stringify([1, 2, 3, 4, 5, 6].map(s => ev("zhChapterTestCount(" + s + ")"))));
 check("X1 cổng chưa mở khi chưa học (done 0 < need)", [1, 2, 3, 4, 5, 6].every(s => ev("zhChapterTestOpen(" + s + ")") === false));
-check("X1 node kiểm tra chưa đủ 80%: KHÔNG disabled + ghi 'Vẫn bấm được' (hiện 0/137) (SUA 19/12 v308 A1d: 0/135->0/137 do +2 bai chu Han zhRad; SUA 05/12 v283: 0/134->0/135 do +1 bai Doc V13 chang 1; SUA v274: cổng 80% chỉ còn là gợi ý; SUA 01/12 v270 V13: 0/132->0/134 do +2 bai Doc chang 1) (SUA 01/12 v269: 0/131->0/132 do +1 gateway Pinyin) (SUA v268 V13+L11)", ev("zhChapterTestNodeHTML(1)").indexOf("disabled") < 0
-  && ev("zhChapterTestNodeHTML(1)").indexOf("Chưa đủ 80% (hiện 0/137) · Vẫn bấm được") >= 0
+check("X1 node kiểm tra chưa đủ 80%: KHÔNG disabled + ghi 'Vẫn bấm được' (hiện 0/147) (SUA 21/12 v311: 0/137->0/147 do +10 bai L-08; SUA 19/12 v308 A1d: 0/135->0/137 do +2 bai chu Han zhRad; SUA 05/12 v283: 0/134->0/135 do +1 bai Doc V13 chang 1; SUA v274: cổng 80% chỉ còn là gợi ý; SUA 01/12 v270 V13: 0/132->0/134 do +2 bai Doc chang 1) (SUA 01/12 v269: 0/131->0/132 do +1 gateway Pinyin) (SUA v268 V13+L11)", ev("zhChapterTestNodeHTML(1)").indexOf("disabled") < 0
+  && ev("zhChapterTestNodeHTML(1)").indexOf("Chưa đủ 80% (hiện 0/147) · Vẫn bấm được") >= 0
   && ev("zhChapterTestNodeHTML(1)").indexOf("30 câu (Ngữ pháp 10 + Đọc 10 + Nghe 10)") >= 0, ev("zhChapterTestNodeHTML(1)").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 250));
 check("X1 kiểm tra cuối chặng vẫn đủ 30 câu/chặng (10+10+10)", [1, 2, 3, 4, 5, 6].every(s => JSON.stringify(ev("zhChapterTestQuestions(" + s + ").map(p=>p.qs.length)")) === JSON.stringify([10, 10, 10])));
 check("X1 bỏ nút riêng zhChapterTestMapHTML ở 2 stage body (chỉ còn định nghĩa hàm)", (htmlSrc.match(/zhChapterTestMapHTML\(/g) || []).length === 1, String((htmlSrc.match(/zhChapterTestMapHTML\(/g) || []).length));

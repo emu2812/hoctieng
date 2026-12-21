@@ -193,9 +193,9 @@ check("Chặng 450 (chặng 1 cũ) mở đầu bằng khối phát âm p0,p4,p5 
   && w.eval('tcStepMeta("p0")').kind === "pron" && w.eval('tcStepMeta("p0")').title === "Phát âm: 43 âm tiếng Anh", /* SUA 13/12 v300 A: 'Phát âm: 44 âm' -> 43 (TC) */
   JSON.stringify(stages[1].steps.slice(0, 5)));
 const firstOcc = {}; stages[1].steps.forEach((s, i) => { /* SUA 19/12 v308: chang 450 = stages[1] */ const p = String(s).replace(/[0-9]+$/, ""); if (!(p in firstOcc)) firstOcc[p] = i; });
-check("Thứ tự chặng 450 (chặng 1 cũ): phát âm → từ vựng → ngữ pháp → nghe → đọc → nhập vai → viết → nói → kiểm tra → thi thử (SUA 19/12 v308: chang 450 = stages[1]; LOI THAT neu FAIL: Dot A dan xen lai chang 450 — do that g0 idx 20 sau l0 idx 10, o0 idx 292 sau w0 idx 269 — can dan xen lai, khong bump pin; SUA 29/11 v267 (TRIAGE-A): S1 dan xen lai chang 450 TC (interleaveStage450) — ngu phap truoc nghe, nhap vai som hon noi; SUA 29/11 v266 W4 TC#9: them nhap vai o giua noi va kiem tra)",
-  firstOcc.p === 0 && firstOcc.v === 3 && firstOcc.g < firstOcc.l && firstOcc.l < firstOcc.r
-  && firstOcc.r < firstOcc.o && firstOcc.o < firstOcc.w && firstOcc.w < firstOcc.s && firstOcc.s < firstOcc.c && firstOcc.c < firstOcc.m,
+check("Thứ tự chặng 450 (chặng 1 cũ): phát âm → từ vựng → ngữ pháp → nghe → nói → nhập vai → đọc → viết → chiến thuật → kiểm tra → thi thử (SUA 21/12 v311 L-09/L-10: thu tu cu p→v→g→l→r→o→w→s→c→m thay bang thu tu seed chum theo hang TC (TC_SKILL_RANK_0910: gram→listen→speak→role→read→write); do that firstOcc p0/v3/g5/l8/s11/o14/r17/w20/x23/c304/m305; SUA 19/12 v308: chang 450 = stages[1]; SUA 29/11 v267 (TRIAGE-A): S1 dan xen lai chang 450 TC (interleaveStage450) — ngu phap truoc nghe, nhap vai som hon noi; SUA 29/11 v266 W4 TC#9: them nhap vai o giua noi va kiem tra)",
+  firstOcc.p === 0 && firstOcc.v === 3 && firstOcc.g < firstOcc.l && firstOcc.l < firstOcc.s
+  && firstOcc.s < firstOcc.o && firstOcc.o < firstOcc.r && firstOcc.r < firstOcc.w && firstOcc.w < firstOcc.x && firstOcc.x < firstOcc.c && firstOcc.c < firstOcc.m,
   JSON.stringify(firstOcc));
 
 console.log("\n" + (total - fails) + "/" + total + " PASS, " + fails + " FAIL");

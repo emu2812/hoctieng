@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#FFB800">
 <link rel="preload" as="image" href="assets/ronglua/rung-1.jpg">
 <link rel="preload" as="image" href="assets/ronglua/rung-2.jpg">
 <link rel="preload" as="image" href="assets/ronglua/rung-3.jpg">
@@ -184,11 +187,10 @@ body.has-bottombar #btnBack{display:none}
 .app-topbar input{width:100%;border:1.5px solid var(--line);border-radius:999px;padding:10px 14px;font-size:15px;background:#fff}
 .app-sidebar .home-navbtn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin:0 0 6px}
 .app-sidebar .home-navbtn.on{background:var(--amber);color:var(--ink);border-color:var(--amber);font-weight:700}
-#sbTrackSwitch{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
-#sbTrackSwitch .sb-track-label{font-size:11px;letter-spacing:.08em;opacity:.85;margin:0}
-#sbTrackSwitch .btn{width:100%;text-align:left}
+#sbTrackSwitch{margin:12px 0} /* v311 NAV-1 (Linh 06:53 21/12): bo doi track ra khoi thanh ben, nam ngang tren trang chinh — bo cuc 5 cot lo boi .tracksw (dong 332-337) */
+#sbTrackSwitch .sb-track-label{grid-column:1/-1;font-size:11px;letter-spacing:.08em;opacity:.85;margin:0}
 #sbTrackSwitch .btn.on{background:var(--amber);border-color:var(--amber);font-weight:700}
-body.sidebar-collapsed #sbTrackSwitch{display:none}
+body.landing-on #topTrackBar,body.lesson-vocab #topTrackBar{display:none} /* v311 NAV-1: man mo dau co bo chon rieng; man hoc the an thanh tren thi an luon thanh ngon ngu */
 .app-sidebar .home-navbtn.nav-sep{border-top:1.5px solid var(--line2);margin-top:8px;padding-top:14px} /* v267 A-C1: ke phan cach nhom Hoc / nhom Quan ly (muc 7 | 8) */
 .sb-bottom{border-top:1.5px solid var(--line2);padding-top:12px}
 .sb-profile{margin:12px 0 0}
@@ -334,7 +336,34 @@ details>summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .tracksw .btn.on{background:var(--amber2);border-color:var(--amber)}
 .tracksw .lang-soon{opacity:.62;border-style:dashed;cursor:default}
 .tracksw .lang-soon .soon-tag{display:block;font-size:12px;color:var(--mut);font-weight:400}
-@media(max-width:699px){.tracksw{grid-template-columns:1fr 1fr}.tracksw .btn:last-child{grid-column:1/-1}} /* SUA 10/12 v289: mobile giu 2 cot (5 cot o 360px chi ~60px/cot, nhan dai ~130px vo 3 dong) + nut cuoi span full-width, hang 2+2+1 chu khong nut le nua cot */
+/* v311 PHONE-1 (Linh 09:45 + 09:53 21/12, QT-29): bo cuc RIENG CHO DIEN THOAI —
+   chi trong @media(max-width:699px), KHONG dung CSS desktop. Luat .tracksw mobile
+   cu (2 cot, SUA 10/12 v289) da bo: 5 nut gio 1 hang ngang cuon duoc (muc 3b). */
+@media(max-width:699px){
+/* (1) hero 1 cot: mascot tren, chu full-width — ap cho MOI hero-pair (chao mung,
+   trang chinh, tom tat bai, review), khong chi #onbOneCard */
+.hero-pair{flex-direction:column;align-items:flex-start;gap:8px}
+.hero-pair .hero-text{flex:1 1 auto;width:100%}
+/* (2) Ho so: select ke hoach khong tran ngang (TRUOC: w=414, right=470) */
+#planBandSel{max-width:100%;min-width:0;box-sizing:border-box}
+/* (3b) trang chinh: 5 nut ngon ngu 1 hang ngang cuon duoc; an nhan de gon (~52px) */
+#sbTrackSwitch{margin:4px 0}
+#sbTrackSwitch .sb-track-label{display:none}
+.tracksw{display:flex;flex-direction:row;overflow-x:auto;gap:8px;margin:0;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.tracksw .btn{flex:0 0 auto;white-space:nowrap}
+/* (4) nut cham >=44px */
+#tbMenuBtn{min-width:44px;min-height:44px}
+.dimlink{display:inline-block;min-height:44px;padding:13px 4px;box-sizing:border-box}
+/* (5) typography + khoang cach rieng dien thoai: chi thu tieu de/nut 10-20%,
+   GIU chu noi dung >=14px (.mut 14px, p, li khong dung); .pron-main-btn giu 18px */
+h2{font-size:19px}
+h3{font-size:16px}
+header h1{font-size:26px}
+.btn:not(.pron-main-btn){font-size:14px;padding:10px 18px}
+.tracksw .btn{font-size:14px}
+.card{padding:12px 16px}
+#app>.card{margin:16px 0}
+}
 .stat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 16px;align-items:center} /* v267 D-C01: 3-5 muc tu dong chia deu, khong con muc le loi xuong hang rieng */
 @media(max-width:699px){.stat-strip{grid-template-columns:1fr 1fr}}
 .stat-strip>*{min-width:0;overflow-wrap:break-word} /* v267 A-B4: o dai khong tran tren 360px */
@@ -487,6 +516,7 @@ input[type=text]:focus,input[type=number]:focus,input[type=email]:focus,input[ty
 <div id="sbOverlay" aria-hidden="true"></div>
 <div class="app-col">
 <header class="app-topbar"><button class="btn" id="tbMenuBtn" aria-label="Mở hoặc đóng thanh bên">☰</button><input type="text" id="tbSearchInp" placeholder="🔍 Tìm bài học…" aria-label="Tìm bài học"><span class="tb-spacer"></span><button id="tutorFloatBtn" aria-label="Hỏi gia sư AI" title="Hỏi gia sư AI — hỏi bài, giải thích">🤖 <span>Hỏi gia sư AI</span></button><button class="btn" id="fmMusicBtn" aria-label="Tắt nhạc rừng" title="Nhạc rừng">🔊</button><button class="btn" id="tbAccountBtn">Tài khoản</button></header>
+<div id="topTrackBar"></div>
 <div id="previewBanner"></div>
 <main id="app"><div class="card"><p>Đang tải bài học…</p></div></main>
 <footer id="appFooter"><div><b>🐉 Học ngoại ngữ từ đầu</b><p class="mut">Miễn phí · Không quảng cáo giữa bài.</p></div><p class="mut">Học từ đầu, tới giao tiếp thật.</p><p class="mut">Web không liên kết với và không được chứng nhận bởi IELTS/TOEIC/HSK/TOPIK; đề thi thử do web tự soạn.</p></footer>
@@ -1510,7 +1540,10 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
              Khong du du kien thi ghi dung muc du kien co, khong bia nguyen
              nhan (vd "may nghe am nay chua ro"). Body da mo dau bang
              "Dang nghe nhu/Nghe gan nhu/Am cuoi dang bi nuot" thi giu nguyen
-             vi da co ca do dau + cach sua. */
+             vi da co ca do dau + cach sua.
+             V311-SCORE-1 (Linh 06:49 21/12): bo y (1) khi chi la cau chung
+             chung (prob thap / diem thap) — chi giu do dau doi chieu cu the
+             (nghe thanh am/tu khac); dong sua chi con meo sua ngan. */
           /* v297: "Am cuoi dang..." (cap doi chieu / mat am cuoi) da co
              nguyen nhan; "Am cuoi -k:" (meo TP_FINAL) chi la cach sua nen
              van them tien to do dau phia truoc. */
@@ -1520,9 +1553,10 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
             if (conActive && con.wordIdx === wi && con.phoneIdx === pi && heardIpa) cause = "máy nghe thành /" + dispPhone(heardIpa) + "/";
             else if (conActive && con.wordIdx === wi && con.phoneIdx === pi && heardText) cause = "máy nghe giống “" + heardText + "”";
             else if (conActive && con.wordIdx === wi && con.phoneIdx === -1 && heardText) cause = "máy nghe thành “" + heardText + "”";
-            else if (typeof dp.prob === "number" && !isNaN(dp.prob) && dp.prob < gates.PHONE_PROB) cause = "máy nghe âm này chưa rõ (độ chắc chắn thấp)";
-            else cause = "máy chấm âm này chưa đạt";
-            body = cause + " — " + body;
+            /* V311-SCORE-1: bo tien to chung chung khi khong co du kien doi
+               chieu cu the — meo sua (body) da du; chi giu do dau khi la
+               du kien doi chieu cu the (nghe thanh am/tu khac). */
+            if (cause) body = cause + " — " + body;
           }
           /* SUA 12/12 v297 (C2): KHOI PHUC dong noi them "; nghe giống "X"
              hơn "Y"" ma B (6a) da bo vi tuong trung dong contrast-word.
@@ -1626,42 +1660,10 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
       notes.push({ key: lang + ":feedback", refs: [{ wi: typeof con.wordIdx === "number" ? con.wordIdx : -1, pi: -1, kind: "feedback", ipa: "", word: con.targetText || "" }],
         lineFn: function () { return "Nghe gần giống “" + con.altText + "” — nghe mẫu rồi đọc lại (chưa tính trượt)."; } });
     }
-    /* v296 (Linh 14:55): nhan xet du 3 y ro tung y — (1) phan CHUA DAT
-       liet ke du am do, (2) phan DA DAT liet ke du am xanh BANG CHU (khong
-       chi to mau), (3) cach sua tung am do o cac dong ghi chu ngay duoi.
-       Am chua nghe ro co dong rieng san, khong xep vao dat/chua dat. */
-    var sumBad = [], sumGood = [], anyPhoneSum = false;
-    dispWords.forEach(function (dw) {
-      var bads = [], goods = [], seenBad = {}, seenGood = {};
-      dw.phones.forEach(function (dp, pi) {
-        anyPhoneSum = true;
-        var lbl = "/" + dispPhone(dp.ipa) + "/ " + pronPosLabel(pi, dw.phones.length, dw.flat[pi] || {}, lang);
-        if (dp.state === "bad" && !seenBad[lbl]) { seenBad[lbl] = 1; bads.push(lbl); }
-        else if (dp.state === "good" && !seenGood[lbl]) { seenGood[lbl] = 1; goods.push(lbl); }
-      });
-      if (lang === "zh" && dw.word.syllables) dw.word.syllables.forEach(function (sy) {
-        if (sy.tone_expected === null || sy.tone_expected === undefined) return;
-        var ts2 = toneState(lang, sy, opts);
-        var tName = "thanh " + (sy.tone_expected === 5 ? "nhẹ" : sy.tone_expected);
-        if (ts2 === "bad") bads.push(tName + " của “" + (sy.text || dw.word.text || "") + "”");
-        else if (sy.tone_heard === sy.tone_expected) goods.push(tName + " của “" + (sy.text || dw.word.text || "") + "”");
-      });
-      if (bads.length) sumBad.push(dispWords.length === 1 ? bads.join(" ") : "“" + (dw.word.text || "") + "”: " + bads.join(" "));
-      if (goods.length) sumGood.push(dispWords.length === 1 ? goods.join(" ") : "“" + (dw.word.text || "") + "”: " + goods.join(" "));
-    });
-    if (anyPhoneSum) {
-      var sumNotes = [
-        { key: lang + ":sum-bad", refs: [{ wi: -1, pi: -1, kind: "sum-bad", ipa: "", word: "" }],
-          lineFn: function () { return sumBad.length
-            ? "✗ Chưa đạt: " + sumBad.join("; ") + "."
-            : "✗ Chưa đạt: không có âm nào đỏ."; } },
-        { key: lang + ":sum-good", refs: [{ wi: -1, pi: -1, kind: "sum-good", ipa: "", word: "" }],
-          lineFn: function () { return sumGood.length
-            ? "✓ Đã đạt: " + sumGood.join("; ") + "."
-            : "✓ Đã đạt: chưa có âm nào đạt ở lượt này."; } }
-      ];
-      notes = sumNotes.concat(notes);
-    }
+    /* V311-SCORE-1 (Linh 06:49 21/12): BO HAN 2 dong tong ket "Chua dat"/
+       "Da dat" (quyet v296 cu yeu cau liet ke bang chu) — mau o (do/xanh/xam)
+       tren day am da cho biet am nao dat/chua dat; chi giu cac dong sua ngan
+       cho moi am do o tren (va dong pham vi khi can). */
     notes.forEach(function (n) { n.line = n.lineFn(n.refs); });
     return notes;
   }
@@ -1859,6 +1861,7 @@ function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, on
     renderPhonemeResult: renderPhonemeResult,
     verdictClass: verdictClass,
     phoneState: phoneState,
+    toneState: toneState, /* V311-SCORE-1: expose de nut ZH tim thanh chua dat dau tien bang dung predicate mau/to */
     guidance: { tipFor: pronTipFor, TIPS: { en: PRON_TIP_EN, tc: PRON_TIP_EN, t5: PRON_TIP_EN, zh: PRON_TIP_ZH, tp: PRON_TIP_TP, ko: PRON_TIP_TP }, ZH_TONE: PRON_TIP_ZH_TONE, TP_TENSE: PRON_TIP_TP_TENSE, TP_FINAL: PRON_TIP_TP_FINAL, PAIR: PRON_TIP_PAIR },
     loadTargets: loadTargets,
     targetFor: targetFor,
@@ -6262,7 +6265,7 @@ function onbOneHTML(track) {
     return '<button class="btn' + (sel ? ' btn-amber' : '') + '" data-onb1-start="' + it.k + '"><b>' + esc(it.label) + '</b><br><span class="mut">' + esc(it.sub) + '</span></button>';
   }).join("") + '</div>';
   h += '<p class="mut" id="onbOneHint">Chọn đủ 3 mục bắt buộc (ngôn ngữ, ngành, cách bắt đầu) rồi bấm “Bắt đầu học”.</p>';
-  h += '<div class="row"><button class="btn btn-primary" id="onbOneGo">Bắt đầu học →</button>' + (state.trackChosen ? '<button class="dimlink" id="onbOneSkip">Để sau</button>' : '') + '</div>';
+  h += '<div class="row"><button class="btn btn-primary" id="onbOneGo">Bắt đầu học →</button><button class="dimlink" id="onbOneSkip">Để sau</button></div>'; /* SUA 21/12 v311 ONB-1 (Linh 08:47, anh APK moi cai): nut "Để sau" hien LUON, khong dieu kien trackChosen — may moi cai trackChosen=false truoc day khong co duong bo qua */
   var loggedIn = false; try { loggedIn = !!(typeof authState !== "undefined" && authState.user); } catch (e) {}
   if (!loggedIn) h += '<p class="mut">Đã có tài khoản? <button class="dimlink" id="onbOneLogin">Đăng nhập</button> · <button class="dimlink" id="onbOneSignup">Đăng ký</button> — học ngay với tư cách khách thì tiến trình chỉ lưu trên máy này, đăng nhập sau được ở Hồ sơ của tôi.</p>';
   h += '</div></div></section>';
@@ -8774,9 +8777,10 @@ function syncAppFrame() {
       };
     });
   }
-  /* v300 N13: bo chon track 5 nut DOI VAO thanh ben (1 cho duy nhat, moi tab) —
-     thay trackSwitch dau tab (trackSwitchHTML tra ""). Nut dung lai
-     [data-track-switch] + wireTrackSwitch() nhu cu, khong doi co che doi track. */
+  /* v311 NAV-1 (Linh 06:53 21/12, QT-29): bo chon track 5 nut DOI RA TRANG CHINH,
+     nam ngang tren cung (#sbTrackSwitch trong #topTrackBar, lop .tracksw) —
+     khong con trong tam che phu thanh ben. Nut dung lai [data-track-switch] +
+     wireTrackSwitch() nhu cu, khong doi co che doi track. (v300 N13 cu: doi vao thanh ben.) */
   var __sbTs = document.getElementById("sbTrackSwitch");
   if (!__sbTs) {
     var __sbNav = document.getElementById("appSidebarNav");
@@ -8785,6 +8789,7 @@ function syncAppFrame() {
       __sbTs.id = "sbTrackSwitch";
       __sbTs.setAttribute("role", "group");
       __sbTs.setAttribute("aria-label", "Chọn ngôn ngữ học");
+      __sbTs.className = "tracksw"; /* v311 NAV-1: bo cuc ngang 5 cot (.tracksw, dong 332-337) */
       var __th = document.createElement("p");
       __th.className = "sb-track-label";
       __th.textContent = "NGÔN NGỮ ĐANG HỌC";
@@ -8796,12 +8801,28 @@ function syncAppFrame() {
         __b.textContent = t[1];
         __sbTs.appendChild(__b);
       });
-      __sbNav.parentNode.insertBefore(__sbTs, __sbNav);
+      var __sbHost = document.getElementById("topTrackBar");
+      if (__sbHost) __sbHost.appendChild(__sbTs); /* v311 NAV-1: nut ngon ngu ra trang chinh, ngang tren cung */
+      else __sbNav.parentNode.insertBefore(__sbTs, __sbNav); /* du phong: host khong co (HTML cu) thi giu cho cu trong thanh ben */
     }
   }
   $$("#sbTrackSwitch [data-track-switch]").forEach(function (b) {
     b.classList.toggle("on", b.dataset.trackSwitch === state.track);
   });
+  /* v311 PHONE-1 muc 3a (Linh 06:53 21/12 — nut ngon ngu chi o trang chinh):
+     #topTrackBar CHI HIEN o tab Bat dau (curTab home, khong bai hoc, khong man
+     chao/gioi thieu/khoi phuc); an o moi man khac — doi ngon ngu o man khac van
+     co qua thanh ben (drawer). CSS cu chi an o landing/lesson-vocab (dong 193)
+     nen phai toggle bang JS o day (syncAppFrame chay dau moi render). */
+  try {
+    var __ttb = document.getElementById("topTrackBar");
+    if (__ttb) {
+      var __ttbRec = false;
+      try { var __ttbRs = getRecoveryState(); __ttbRec = !!(__ttbRs && __ttbRs.active && !__ttbRs.done); } catch (e2) {}
+      var __ttbShow = !curLesson && curTab === "home" && !__ttbRec && !landingNeeded() && !introForced;
+      __ttb.style.display = __ttbShow ? "" : "none";
+    }
+  } catch (e) {}
 
   if (!curLesson) {
     $$("#appSidebarNav .home-navbtn").forEach(function (b) {
@@ -14437,13 +14458,10 @@ function pronWordChipsHTML(words, issues, aiRes, track) {
     }
     return bits.length ? "<li>“" + esc(wd.word) + "”: " + bits.join(" — ") + ".</li>" : "";
   }).filter(Boolean);
-  /* v296 (Linh 14:55): liet ke bang chu tu da dat/chua dat + cach sua o dong duoi */
-  var okWords = words.filter(function (wd) { return wd && wd.ok; }).map(function (wd) { return "“" + esc(wd.word) + "”"; });
-  var badWords = words.filter(function (wd) { return wd && !wd.ok; }).map(function (wd) { return "“" + esc(wd.word) + "”"; });
-  var sumHtml = '<ul class="pron-notes">'
-    + "<li>✗ Chưa đạt: " + (badWords.length ? badWords.join(", ") + "." : "không có từ nào đỏ.") + "</li>"
-    + "<li>✓ Đã đạt: " + (okWords.length ? okWords.join(", ") + "." : "chưa có từ nào đạt ở lượt này.") + "</li></ul>";
-  return '<div class="elsa-words"><p><b>Từng từ: xanh = đúng, đỏ = chưa đúng</b></p><p>' + chips + '</p>' + sumHtml
+  /* V311-SCORE-1 (Linh 06:49 21/12): bo han 2 dong liet ke "Da dat"/
+     "Chua dat" (mau chip xanh/do da cho biet); chi giu dong sua ngan cho moi
+     tu chua dat (fixNotes o tren). */
+  return '<div class="elsa-words"><p><b>Từng từ: xanh = đúng, đỏ = chưa đúng</b></p><p>' + chips + '</p>'
     + (fixNotes.length ? '<ul class="pron-notes">' + fixNotes.join("") + "</ul>" : "")
     + '<details class="pron-detail"><summary>Vì sao có %?</summary><p class="mut">' + note + '</p></details></div>';
 }
@@ -14586,11 +14604,12 @@ function elsaSoundVerdictHTML(sym, targetWord, aiRes, useTc) {
        RIENG cac cau "Dễ nhầm" vao details, van khong khoi phuc phan guide
        trung lap. */
     var _deNham = pronPlainText(v.guide.filter(function (g) { return String(g).indexOf("Dễ nhầm") === 0; }).join(" · "));
-    h += '<p>' + (v.level === "correct"
-        ? "✓ Đã đạt: " + (sym ? "âm /" + esc(sym) + "/ trong “" + esc(targetWord) + "”" : "từ “" + esc(targetWord) + "”") + ". ✗ Chưa đạt: không có phần nào đỏ ở thẻ này."
-        : "✗ Chưa đạt: " + (sym ? "âm /" + esc(sym) + "/ trong “" + esc(targetWord) + "”" : "từ “" + esc(targetWord) + "”") + " — " + (v.heard ? esc(v.heard) : "máy chấm âm này chưa đạt") + ".") + '</p>'
-      + '<p>Cách sửa: ' + esc(_plainTip || _guidePlain) + '</p>'
-      + '<details class="pron-detail"><summary>Điểm này từ đâu?</summary><p class="mut">Máy ước lượng từ kết quả nghe theo từng từ, không phải điểm riêng từng âm.' + (_deNham ? ' ' + esc(_deNham) : '') + '</p></details>';
+    /* V311-SCORE-1 (Linh 06:49 21/12): bo han dong liet ke "Da dat"/"Chua dat"
+       (nhan ✓/✗ + mau o dong tieu de verdict da cho biet); chi giu 1 dong sua
+       ngan khi am chua dat. Gia tri nghe duoc (v.heard) khong lam noi dung
+       chinh nua (chi con dong nho duoi tieu de, neu co). */
+    if (v.level !== "correct") h += '<p>Cách sửa: ' + esc(_plainTip || _guidePlain) + '</p>';
+    h += '<details class="pron-detail"><summary>Điểm này từ đâu?</summary><p class="mut">Máy ước lượng từ kết quả nghe theo từng từ, không phải điểm riêng từng âm.' + (_deNham ? ' ' + esc(_deNham) : '') + '</p></details>';
   }
   /* v131: nut mo man chi tiet tung am tiet cua dung tu nay (ELSA muc 6). */
   h += '<p><button class="dimlink" data-syl-detail-word="' + esc(targetWord) + '" data-syl-detail-sym="' + esc(sym || "") + '">🔍 Xem chi tiết từng âm tiết →</button></p>';
@@ -14629,13 +14648,11 @@ function elsaZhSyllableHTML(aiRes) {
   }).join(" ");
   var toneNote = "";
   if (aiRes.toneIssues && aiRes.toneIssues.length) toneNote = '<ul class="pron-notes">' + aiRes.toneIssues.map(function (t) { return "<li>“" + esc(t.char) + "” (" + esc(t.pinyin) + "): máy nghe như thanh " + t.heardTone + " — đọc chậm lại đúng thanh rồi đọc lại.</li>"; }).join("") + "</ul>"; /* v297 ghi chú dưới dãy, gọn */
-  /* v296 (Linh 14:55): liet ke bang chu chu da dat/chua dat + cach sua o dong duoi */
-  var okCh = aiRes.words.filter(function (wd) { return wd && wd.ok; }).map(function (wd) { return "“" + esc(wd.word) + "”"; });
-  var badCh = aiRes.words.filter(function (wd) { return wd && !wd.ok; }).map(function (wd) { return "“" + esc(wd.word) + "”"; });
-  var zhSum = '<ul class="pron-notes">'
-    + "<li>✗ Chưa đạt: " + (badCh.length ? badCh.join(", ") + "." : "không có chữ nào đỏ.") + "</li>"
-    + "<li>✓ Đã đạt: " + (okCh.length ? okCh.join(", ") + "." : "chưa có chữ nào đạt ở lượt này.") + "</li></ul>";
-  return '<div class="elsa-syl"><p><b>Lỗi theo từng âm tiết (suy ra từ kết quả nghe theo từ — chưa phải chấm từng âm tiết):</b></p><p>' + chips + '</p>' + zhSum + toneNote + '</div>';
+  /* V311-SCORE-1 (Linh 06:49 21/12): bo han 2 dong liet ke "Da dat"/"Chua dat"
+     (mau chip xanh/do da cho biet); chi giu dong sua ngan cho moi chu chua dat
+     co loi thanh (toneNote o tren). Chu sai khong phai do thanh thi chua co
+     meo sua rieng o ham nay — chi hien chip do. */
+  return '<div class="elsa-syl"><p><b>Lỗi theo từng âm tiết (suy ra từ kết quả nghe theo từ — chưa phải chấm từng âm tiết):</b></p><p>' + chips + '</p>' + toneNote + '</div>';
 }
 
 /* ============ v131 — MAN CHI TIET TUNG AM TIET (ELSA muc 6 + P2 "oc sen" + TID U1) ============ */
@@ -16107,6 +16124,25 @@ function zhPinyinParts(py, han) {
   return { initial: init, final: fin, tone: tone, base: base };
 }
 function zhToneName(t) { return t === 0 ? "thanh nhẹ" : "thanh " + t; }
+
+/* V311-SCORE-1 (Linh 06:49 21/12): thanh CHUA DAT dau tien trong ket qua
+   cham the tu ZH (vk.__vocabPronRes) — dung dung toneState nhu mau/to,
+   khong tu dat nguong rieng. Tra ten thanh ("thanh N"/"thanh nhe") hoac ""
+   neu chua cham / khong co thanh do — ham goi giu thanh am tiet dau cu. */
+function firstBadToneNameFromPronRes(vk) {
+  try {
+    var st = vk && vk.__vocabPronRes;
+    var res = st && st.result;
+    if (!res || !res.words || typeof PronScore === "undefined" || !PronScore.toneState) return "";
+    for (var wi = 0; wi < res.words.length; wi++) {
+      var sys = res.words[wi].syllables || [];
+      for (var si = 0; si < sys.length; si++) {
+        if (PronScore.toneState("zh", sys[si]) === "bad") return zhToneName(sys[si].tone_expected);
+      }
+    }
+  } catch (e) {}
+  return "";
+}
 
 /* --- ban do am ZH: 5 thanh + 21 thanh mau + 36 van mau (theo GTC HSK; v135: 33, v137 (M5): +üe/üan/ün).
    Vi du la tu that thuong dung; cap phan biet la tu that chi khac o am dang hoc. --- */
@@ -18215,8 +18251,9 @@ function renderEntryFour(app, l) {
     var si = 0; while (si < ENTRY4_SPEAK.length && sp.res[si]) si++;
     if (sp.skipped || si >= ENTRY4_SPEAK.length) {
       var doneN = sp.res.filter(function (r) { return !!r; }).length;
+      var spkRecap = sp.skipped ? "" : sp.res.map(function (r, i) { return r ? '<p><b>Câu ' + (i + 1) + ' — Máy nghe được:</b> ' + esc(r.transcript) + ' — Đúng <b>' + r.hit + '/' + r.total + ' từ</b> (' + Math.round(r.ratio * 100) + '%).</p>' : ""; }).join("");
       app.innerHTML = skillHead(l.title + " — Nói", "Đã xong phần Nói") + e4PhaseChips(2)
-        + '<div class="qblock"><p>' + (sp.skipped ? 'Bạn đã bỏ qua phần Nói — phần này ghi là "chưa đo được", không tính vào trình độ chung.' : 'Bạn đã đọc xong ' + doneN + '/' + ENTRY4_SPEAK.length + ' câu.') + '</p><div class="row"><button class="btn btn-primary" id="e4SpkToWrite">Sang phần Viết →</button></div></div>';
+        + '<div class="qblock"><p>' + (sp.skipped ? 'Bạn đã bỏ qua phần Nói — phần này ghi là "chưa đo được", không tính vào trình độ chung.' : 'Bạn đã đọc xong ' + doneN + '/' + ENTRY4_SPEAK.length + ' câu.') + '</p>' + spkRecap + '<div class="row"><button class="btn btn-primary" id="e4SpkToWrite">Sang phần Viết →</button></div></div>';
       wireBack();
       $("#e4SpkToWrite").onclick = function () { e4.phase = 4; render(); };
       return;
@@ -18364,7 +18401,7 @@ function renderEntryFour(app, l) {
      "chua do duoc", KHONG tinh truot. Tuyet doi KHONG cham % tung am vi.
    - Viet: ZH dem chu Han (e4ZhCharCount), TC/TP dem tu (e4WordCount).
      Bai qua ngan (<10 tu/chu) thi Viet ghi "chua do duoc". Tu cham muc
-     5/6/7 nhu EN; VIP duoc AI cham qua callAiTutorWriting, band may tra ve
+     3/4/5/6/7 nhu EN (nut + rubric; WF-1 toi thieu: ham ti le + AI van san 5); VIP duoc AI cham qua callAiTutorWriting, band may tra ve
      (thang chung 0-9) doi sang muc 5/6/7 bang e4AiBandToLevel — chi hien
      muc, khong hien band chung cua track khac.
    - Xep chang: ti le dung trung binh cua cac ky nang da do (Nghe/Doc/Noi/
@@ -18403,7 +18440,7 @@ function renderEntryFour(app, l) {
    - Noi/Viet tu soan moi: ZH 3 cau (han + pinyin + nghia Viet), TC 3 cau
      tieng Anh cong so, TP 3 cau (tieng Han + romanization + nghia Viet).
      Bai mau Viet: ZH 46 chu Han, TC 42 tu, TP 30 tu (dem bang code, xem
-     probe test_v217_entry_*.js). Tieu chi Viet: 4 tieu chi x muc 5/6/7
+     probe test_v217_entry_*.js). Tieu chi Viet: 4 tieu chi x muc 3/4/5/6/7
      (giong mau EN), rieng tieu chi thu 4 theo tung track. */
 var ZH4_LISTEN = [{ li: 37, take: 3 }, { li: 5, take: 3 }];
 var ZH4_READ = { ri: 4 };
@@ -18416,10 +18453,10 @@ var ZH4_WRITE = {
   prompt: "Viết 30–50 chữ Hán giới thiệu về bản thân và một ngày bình thường của bạn.",
   model: "大家好，我叫小明，今年十六岁。我家在北京。我每天早上六点起床，坐地铁去学校。放学以后，我做作业，帮助妈妈做饭。",
   criteria: [
-    { key: "task", name: "Trả lời đúng yêu cầu đề", lv: { 5: "Trả lời được yêu cầu chính, có ý lạc đề hoặc thiếu ý nhỏ.", 6: "Trả lời đủ yêu cầu, các ý chính đều có, có thể còn chung chung.", 7: "Trả lời đầy đủ, ý rõ và đúng trọng tâm." } },
-    { key: "lex", name: "Từ vựng", lv: { 5: "Dùng được từ cơ bản đúng nghĩa, còn lặp từ và lỗi chọn từ.", 6: "Vốn từ đủ rộng, có vài cụm từ/cách nói tự nhiên.", 7: "Từ dùng đa dạng, chính xác, có cụm từ tự nhiên." } },
-    { key: "gram", name: "Ngữ pháp", lv: { 5: "Câu đơn là chính, có lỗi ngữ pháp nhưng vẫn hiểu được.", 6: "Có câu đơn + câu ghép, lỗi ít, không gây khó hiểu.", 7: "Câu đa dạng (ghép, phức), lỗi rất ít." } },
-    { key: "char", name: "Chữ viết", lv: { 5: "Chữ viết được, còn sai nét hoặc viết chưa đúng vài chữ.", 6: "Chữ viết đúng và rõ ràng, ít lỗi nét.", 7: "Chữ viết đúng, rõ ràng, đúng thứ tự nét cơ bản." } }
+    { key: "task", name: "Trả lời đúng yêu cầu đề", lv: { 3: "Chưa trả lời được yêu cầu chính, lạc đề nhiều hoặc thiếu ý chính.", 4: "Trả lời được một phần yêu cầu chính, còn thiếu ý và có chỗ lạc đề.", 5: "Trả lời được yêu cầu chính, có ý lạc đề hoặc thiếu ý nhỏ.", 6: "Trả lời đủ yêu cầu, các ý chính đều có, có thể còn chung chung.", 7: "Trả lời đầy đủ, ý rõ và đúng trọng tâm." } },
+    { key: "lex", name: "Từ vựng", lv: { 3: "Từ dùng rất hạn chế, nhiều chỗ sai nghĩa hoặc lặp đi lặp lại.", 4: "Dùng được vài từ cơ bản đúng nghĩa, còn lặp từ và sai chọn từ.", 5: "Dùng được từ cơ bản đúng nghĩa, còn lặp từ và lỗi chọn từ.", 6: "Vốn từ đủ rộng, có vài cụm từ/cách nói tự nhiên.", 7: "Từ dùng đa dạng, chính xác, có cụm từ tự nhiên." } },
+    { key: "gram", name: "Ngữ pháp", lv: { 3: "Câu viết sai nhiều, khó hiểu được ý muốn nói.", 4: "Chỉ có câu đơn ngắn, lỗi ngữ pháp nhiều nhưng vẫn đoán được ý.", 5: "Câu đơn là chính, có lỗi ngữ pháp nhưng vẫn hiểu được.", 6: "Có câu đơn + câu ghép, lỗi ít, không gây khó hiểu.", 7: "Câu đa dạng (ghép, phức), lỗi rất ít." } },
+    { key: "char", name: "Chữ viết", lv: { 3: "Nhiều chữ viết sai nét hoặc thiếu nét, nhiều chữ đọc không ra.", 4: "Viết được chữ cơ bản, còn sai nét nhiều và có chữ chưa đúng.", 5: "Chữ viết được, còn sai nét hoặc viết chưa đúng vài chữ.", 6: "Chữ viết đúng và rõ ràng, ít lỗi nét.", 7: "Chữ viết đúng, rõ ràng, đúng thứ tự nét cơ bản." } }
   ]
 };
 var TC4_LISTEN = [{ li: 6 }, { li: 8 }];
@@ -18436,10 +18473,10 @@ var TC4_WRITE = {
   prompt: "Viết 30–50 từ bằng tiếng Anh giới thiệu về bản thân và một ngày làm việc bình thường của bạn.",
   model: "Hello, my name is Lan. I am 28 years old and I work in an office in Hanoi. Every morning, I check my emails and join a meeting at 9 o'clock. After work, I cook dinner and read English books before bed.",
   criteria: [
-    { key: "task", name: "Trả lời đúng yêu cầu đề", lv: { 5: "Trả lời được yêu cầu chính, có ý lạc đề hoặc thiếu ý nhỏ.", 6: "Trả lời đủ yêu cầu, các ý chính đều có, có thể còn chung chung.", 7: "Trả lời đầy đủ, ý rõ và đúng trọng tâm." } },
-    { key: "lex", name: "Từ vựng", lv: { 5: "Dùng được từ cơ bản đúng nghĩa, còn lặp từ và lỗi chọn từ.", 6: "Vốn từ đủ rộng, có vài cụm từ/cách nói tự nhiên trong công việc.", 7: "Từ dùng đa dạng, chính xác, có cụm từ tự nhiên." } },
-    { key: "gram", name: "Ngữ pháp", lv: { 5: "Câu đơn là chính, có lỗi ngữ pháp nhưng vẫn hiểu được.", 6: "Có câu đơn + câu ghép, lỗi ít, không gây khó hiểu.", 7: "Câu đa dạng (ghép, phức), lỗi rất ít." } },
-    { key: "spell", name: "Chính tả & dấu câu", lv: { 5: "Còn lỗi chính tả hoặc dấu câu, nhưng vẫn đọc được.", 6: "Chính tả và dấu câu đúng phần lớn, lỗi nhỏ.", 7: "Chính tả và dấu câu đúng, kể cả viết hoa và dấu phẩy." } }
+    { key: "task", name: "Trả lời đúng yêu cầu đề", lv: { 3: "Chưa trả lời được yêu cầu chính, lạc đề nhiều hoặc thiếu ý chính.", 4: "Trả lời được một phần yêu cầu chính, còn thiếu ý và có chỗ lạc đề.", 5: "Trả lời được yêu cầu chính, có ý lạc đề hoặc thiếu ý nhỏ.", 6: "Trả lời đủ yêu cầu, các ý chính đều có, có thể còn chung chung.", 7: "Trả lời đầy đủ, ý rõ và đúng trọng tâm." } },
+    { key: "lex", name: "Từ vựng", lv: { 3: "Từ dùng rất hạn chế, nhiều chỗ sai nghĩa hoặc lặp đi lặp lại.", 4: "Dùng được vài từ cơ bản đúng nghĩa, còn lặp từ và sai chọn từ.", 5: "Dùng được từ cơ bản đúng nghĩa, còn lặp từ và lỗi chọn từ.", 6: "Vốn từ đủ rộng, có vài cụm từ/cách nói tự nhiên trong công việc.", 7: "Từ dùng đa dạng, chính xác, có cụm từ tự nhiên." } },
+    { key: "gram", name: "Ngữ pháp", lv: { 3: "Câu viết sai nhiều, khó hiểu được ý muốn nói.", 4: "Chỉ có câu đơn ngắn, lỗi ngữ pháp nhiều nhưng vẫn đoán được ý.", 5: "Câu đơn là chính, có lỗi ngữ pháp nhưng vẫn hiểu được.", 6: "Có câu đơn + câu ghép, lỗi ít, không gây khó hiểu.", 7: "Câu đa dạng (ghép, phức), lỗi rất ít." } },
+    { key: "spell", name: "Chính tả & dấu câu", lv: { 3: "Sai chính tả và dấu câu rất nhiều, nhiều câu đọc không hiểu.", 4: "Lỗi chính tả và dấu câu nhiều, có chỗ khó đọc.", 5: "Còn lỗi chính tả hoặc dấu câu, nhưng vẫn đọc được.", 6: "Chính tả và dấu câu đúng phần lớn, lỗi nhỏ.", 7: "Chính tả và dấu câu đúng, kể cả viết hoa và dấu phẩy." } }
   ]
 };
 var TP4_LISTEN = [{ li: 6 }, { li: 8 }];
@@ -18456,10 +18493,10 @@ var TP4_WRITE = {
   prompt: "Viết 30–50 từ bằng tiếng Hàn giới thiệu về bản thân và một ngày bình thường của bạn.",
   model: "안녕하세요. 저는 민수입니다. 스물여덟 살이고 하노이 회사에서 일합니다. 매일 아침 7시에 일어나서 이메일을 확인하고 9시에 회의에 참석합니다. 퇴근 후에 저녁을 만들고 자기 전에 한국어 책을 읽습니다. 주말에는 친구하고 한국어로 이야기합니다.",
   criteria: [
-    { key: "task", name: "Trả lời đúng yêu cầu đề", lv: { 5: "Trả lời được yêu cầu chính, có ý lạc đề hoặc thiếu ý nhỏ.", 6: "Trả lời đủ yêu cầu, các ý chính đều có, có thể còn chung chung.", 7: "Trả lời đầy đủ, ý rõ và đúng trọng tâm." } },
-    { key: "lex", name: "Từ vựng", lv: { 5: "Dùng được từ cơ bản đúng nghĩa, còn lặp từ và lỗi chọn từ.", 6: "Vốn từ đủ rộng, có vài cụm từ/cách nói tự nhiên.", 7: "Từ dùng đa dạng, chính xác, có cụm từ tự nhiên." } },
-    { key: "gram", name: "Ngữ pháp", lv: { 5: "Câu đơn là chính, có lỗi ngữ pháp nhưng vẫn hiểu được.", 6: "Có câu đơn + câu ghép, lỗi ít, không gây khó hiểu.", 7: "Câu đa dạng (ghép, phức), lỗi rất ít." } },
-    { key: "spell", name: "Chính tả & khoảng trắng", lv: { 5: "Còn lỗi chính tả hoặc khoảng trắng (띄어쓰기), nhưng vẫn đọc được.", 6: "Chính tả và khoảng trắng đúng phần lớn, lỗi nhỏ.", 7: "Chính tả và khoảng trắng đúng, kể cả trợ từ và đuôi câu." } }
+    { key: "task", name: "Trả lời đúng yêu cầu đề", lv: { 3: "Chưa trả lời được yêu cầu chính, lạc đề nhiều hoặc thiếu ý chính.", 4: "Trả lời được một phần yêu cầu chính, còn thiếu ý và có chỗ lạc đề.", 5: "Trả lời được yêu cầu chính, có ý lạc đề hoặc thiếu ý nhỏ.", 6: "Trả lời đủ yêu cầu, các ý chính đều có, có thể còn chung chung.", 7: "Trả lời đầy đủ, ý rõ và đúng trọng tâm." } },
+    { key: "lex", name: "Từ vựng", lv: { 3: "Từ dùng rất hạn chế, nhiều chỗ sai nghĩa hoặc lặp đi lặp lại.", 4: "Dùng được vài từ cơ bản đúng nghĩa, còn lặp từ và sai chọn từ.", 5: "Dùng được từ cơ bản đúng nghĩa, còn lặp từ và lỗi chọn từ.", 6: "Vốn từ đủ rộng, có vài cụm từ/cách nói tự nhiên.", 7: "Từ dùng đa dạng, chính xác, có cụm từ tự nhiên." } },
+    { key: "gram", name: "Ngữ pháp", lv: { 3: "Câu viết sai nhiều, khó hiểu được ý muốn nói.", 4: "Chỉ có câu đơn ngắn, lỗi ngữ pháp nhiều nhưng vẫn đoán được ý.", 5: "Câu đơn là chính, có lỗi ngữ pháp nhưng vẫn hiểu được.", 6: "Có câu đơn + câu ghép, lỗi ít, không gây khó hiểu.", 7: "Câu đa dạng (ghép, phức), lỗi rất ít." } },
+    { key: "spell", name: "Chính tả & khoảng trắng", lv: { 3: "Sai chính tả và khoảng trắng (띄어쓰기) rất nhiều, nhiều câu đọc không hiểu.", 4: "Lỗi chính tả và khoảng trắng (띄어쓰기) nhiều, có chỗ khó đọc.", 5: "Còn lỗi chính tả hoặc khoảng trắng (띄어쓰기), nhưng vẫn đọc được.", 6: "Chính tả và khoảng trắng đúng phần lớn, lỗi nhỏ.", 7: "Chính tả và khoảng trắng đúng, kể cả trợ từ và đuôi câu." } }
   ]
 };
 function e4ZhCharCount(s) { var m = String(s || "").match(/[\u4e00-\u9fff]/g); return m ? m.length : 0; }
@@ -18625,8 +18662,9 @@ function renderEntryFourTrack(app, l, cfg) {
     var si = 0; while (si < cfg.speak.length && sp.res[si]) si++;
     if (sp.skipped || si >= cfg.speak.length) {
       var doneN = sp.res.filter(function (r) { return !!r; }).length;
+      var spkRecap = sp.skipped ? "" : sp.res.map(function (r, i) { return r ? '<p><b>Câu ' + (i + 1) + ' — Máy nghe được:</b> ' + esc(r.transcript) + ' — Đúng <b>' + r.hit + '/' + r.total + ' từ/chữ</b> (' + Math.round(r.ratio * 100) + '%).</p>' : ""; }).join("");
       app.innerHTML = skillHead(l.title + " — Nói", "Đã xong phần Nói") + e4PhaseChips(2)
-        + '<div class="qblock"><p>' + (sp.skipped ? 'Bạn đã bỏ qua phần Nói — phần này ghi là "chưa đo được", không tính vào trình độ chung.' : 'Bạn đã đọc xong ' + doneN + '/' + cfg.speak.length + ' câu.') + '</p><div class="row"><button class="btn btn-primary" id="e4tSpkToWrite">Sang phần Viết →</button></div></div>';
+        + '<div class="qblock"><p>' + (sp.skipped ? 'Bạn đã bỏ qua phần Nói — phần này ghi là "chưa đo được", không tính vào trình độ chung.' : 'Bạn đã đọc xong ' + doneN + '/' + cfg.speak.length + ' câu.') + '</p>' + spkRecap + '<div class="row"><button class="btn btn-primary" id="e4tSpkToWrite">Sang phần Viết →</button></div></div>';
       wireBack();
       $("#e4tSpkToWrite").onclick = function () { e4.phase = 4; render(); };
       return;
@@ -18681,9 +18719,9 @@ function renderEntryFourTrack(app, l, cfg) {
     if (tooShort) {
       html += '<div class="qblock"><p><b>Bài viết quá ngắn (' + words + ' ' + cfg.countLabel + ') nên chưa đủ để chấm.</b> Phần Viết sẽ ghi là "chưa đo được" và không tính vào trình độ chung.</p></div>';
     } else {
-      html += '<div class="qblock"><h3>Tự đánh giá 4 tiêu chí</h3><p class="mut">Đọc bài mẫu rồi tự chấm từng tiêu chí — chọn mức ĐÚNG NHẤT với bài của bạn.</p>';
+      html += '<div class="qblock"><h3>Tự đánh giá 4 tiêu chí</h3><p class="mut">Đọc bài mẫu rồi tự chấm từng tiêu chí — chọn mức ĐÚNG NHẤT với bài của bạn.</p><p class="mut">Đây là tự đánh giá của bạn — không phải điểm máy chấm hay giám khảo chấm. Chọn mức thấp thì Viết xếp thấp theo (chọn toàn mức 3 thì Viết được xếp ' + esc(cfg.stageLabel(cfg.stageFor(0, cfg.eqTotal))) + ').</p>';
       crit.forEach(function (c) {
-        html += '<p><b>' + esc(c.name) + '</b></p><div class="row">' + [5, 6, 7].map(function (lv) { return '<button class="btn' + (wr.self[c.key] === lv ? ' btn-primary' : '') + '" data-e4tcrit="' + c.key + ':' + lv + '">Mức ' + lv + ' — ' + esc(c.lv[lv]) + '</button>'; }).join("") + '</div>';
+        html += '<p><b>' + esc(c.name) + '</b></p><div class="row">' + [3, 4, 5, 6, 7].map(function (lv) { return '<button class="btn' + (wr.self[c.key] === lv ? ' btn-primary' : '') + '" data-e4tcrit="' + c.key + ':' + lv + '">Mức ' + lv + ' — ' + esc(c.lv[lv]) + '</button>'; }).join("") + '</div>';
       });
       html += (selfAvg != null ? '<p><b>Tự đánh giá chung: Mức ' + esc(e4SkillLevel(cfg, e4WriteRatioFromAvg(selfAvg))) + ' (trung bình mức ' + selfAvg.toFixed(1).replace(".", ",") + ')</b></p>' : '') + '</div>';
       if (typeof msIsVip === "function" && msIsVip()) {
@@ -19475,7 +19513,8 @@ function vkEnPanelHTML(vk, c, cards, pos) {
       h += '<div class="qblock"><p><b>Đọc to</b> <span class="mut">(chỉ cần mic, không cần camera)</span></p>' + p3BannerHTML(enP3, true) + (enP3.pass === 2 && enP3.err ? p3GuideHTML("en", enP3.err.word, enP3.err.heard) : '') + '<div class="row"><button class="btn" id="enT1Hear">🔊 Nghe mẫu (giọng máy)</button><button class="btn' + (!vk.pronDone ? ' btn-primary pron-main-btn' : '') + '" id="enT1Rec">' + esc(p3SpeakLabel(enP3, true)) + '</button></div><p class="mut" id="enT1Res">' + (vk.t1 ? esc(vk.t1) : 'Đọc to — máy chấm từng âm (máy ước lượng); chưa có mục chấm thì dùng cách nghe ra đúng từ.') + '</p>' + pronVocabResHTML() + '</div>'; /* QT-34 bỏ tự ghi-so ở thẻ từ đơn */
     }
     if (mrNoCamera() && !enNoMic) h += '<p class="mut">Máy này không có camera — gương không mở được; vẫn đọc to chấm bằng mic được.</p>';
-    var sym4 = c.ipa ? firstSymFromIpa(c.ipa) : "";
+    /* V311-SCORE-1: nut tro am CHUA DAT dau tien; chua cham thi giu am dau IPA. */
+    var sym4 = firstBadSymFromPronRes(vk, "en") || (c.ipa ? firstSymFromIpa(c.ipa) : "");
     if (sym4 && RB_PH_ALL_EXAMPLES[sym4]) h += '<p><button class="btn" id="vocabPhLink">Âm /' + esc(dispSymKey(sym4)) + '/ luyện ở đâu? → Vào bài âm này</button></p>';
   }
   return h;
@@ -19556,7 +19595,10 @@ function vkZhPanelHTML(vk, c, cards, pos, d) {
     var ztPy0 = String(c.pinyin || "").split(/\s+/)[0] || "";
     h += '<details class="guide-more"><summary><b>Chấm thanh điệu (phụ)</b></summary><div class="qblock" id="zhToneBlock"><p><b>🎵 Chấm thanh điệu:</b> đọc to một âm tiết “' + esc(ztHan0) + '” (' + esc(ztPy0) + ', ' + esc(zhToneName(ztP.tone)) + '), máy đo cao độ giọng rồi vẽ đường giọng của bạn so với đường chuẩn.</p><div class="row"><button class="btn" id="zhToneBtn">🎵 Chấm thanh điệu</button></div><div id="zhToneRes">' + (vk.toneRes ? toneYinResultHTML(vk.toneRes.points, vk.toneRes.sc, vk.toneRes.tone) : "") + '</div>' + (vk.toneErr ? '<p class="mut">' + esc(vk.toneErr) + '</p>' : "") + '</div></details>';
     if (mrNoCamera() && !zhNoMic) h += '<p class="mut">Máy này không có camera — gương không mở được; vẫn đọc to chấm bằng mic được.</p>';
-    h += '<p><button class="btn" id="zhPhLink">Âm ' + esc(zhToneName(ztP.tone)) + ' luyện ở đâu? → Vào bài âm này</button></p>';
+    /* V311-SCORE-1: nut tro thanh CHUA DAT dau tien; chua cham thi giu thanh am tiet dau. */
+    var ztBadTone = firstBadToneNameFromPronRes(vk);
+    var ztToneName = ztBadTone || zhToneName(ztP.tone);
+    h += '<p><button class="btn" id="zhPhLink">Âm ' + esc(ztToneName) + ' luyện ở đâu? → Vào bài âm này</button></p>';
   }
   return h;
 }
@@ -20286,7 +20328,7 @@ function renderVocab(app, l) {
   };
   pronVocabRefill(vk, "en");
   var enPe = $("#p3ErrHear"); if (enPe) enPe.onclick = function () { speak(c.w); };
-  var vpl = $("#vocabPhLink"); if (vpl) vpl.onclick = function () { var s4 = c.ipa ? firstSymFromIpa(c.ipa) : ""; if (s4 && RB_PH_ALL_EXAMPLES[s4] && phTryOpenSound(s4)) openLesson({ type: "pron", step: stepById("pron1"), sound: s4, sub: 0 }); /* v211: khoa tuan tu */ };
+  var vpl = $("#vocabPhLink"); if (vpl) vpl.onclick = function () { var s4 = firstBadSymFromPronRes(vk, "en") || (c.ipa ? firstSymFromIpa(c.ipa) : ""); if (s4 && RB_PH_ALL_EXAMPLES[s4] && phTryOpenSound(s4)) openLesson({ type: "pron", step: stepById("pron1"), sound: s4, sub: 0 }); /* v211: khoa tuan tu */ };
   /* DOT UI-FIX 31/10: xem truoc thi an nut Phat am cham diem (phan cham diem khoa). */
   if (l.preview) { var bp = $("#btnPronounce"); if (bp) bp.style.display = "none"; wirePreviewLock(); }
   /* v112b L1: kiem thiet bi ghi am 1 lan/phien (cache trong mrCheckDevices) —
@@ -23545,6 +23587,30 @@ function firstSymFromIpa(ipa) {
   var s = phoneKey(ipa).replace(/[\/\sˈˌː]/g, "");
   if (s.length >= 2 && RB_PH_ALL_EXAMPLES[s.slice(0, 2)]) return s.slice(0, 2);
   return s[0] || "m";
+}
+
+/* V311-SCORE-1 (Linh 06:49 21/12): am CHUA DAT dau tien trong ket qua cham
+   the tu (vk.__vocabPronRes) — dung dung predicate phoneState (da expose
+   qua PronScore) nhu mau/to/ghi chu, khong tu dat nguong rieng. Chi tra
+   ve am co bai luyen rieng (RB_PH_ALL_EXAMPLES); tra "" neu chua cham,
+   khong co am do, hoac am do khong co bai — ham goi giu am dau IPA cu. */
+function firstBadSymFromPronRes(vk, lang) {
+  try {
+    var st = vk && vk.__vocabPronRes;
+    var res = st && st.result;
+    if (!res || !res.words || typeof PronScore === "undefined" || !PronScore.phoneState) return "";
+    var lg = (st.lang || lang || "en");
+    for (var wi = 0; wi < res.words.length; wi++) {
+      var phs = res.words[wi].phones || [];
+      for (var pi = 0; pi < phs.length; pi++) {
+        if (PronScore.phoneState(lg, wi, pi, phs[pi], res) === "bad") {
+          var s = firstSymFromIpa(phs[pi].ipa || "");
+          if (s && RB_PH_ALL_EXAMPLES[s]) return s;
+        }
+      }
+    }
+  } catch (e) {}
+  return "";
 }
 
 
@@ -27638,12 +27704,15 @@ function sp10TaskZh(s) {
   if (!bLine) bLine = lines[0] || { han: "", py: "", vi: "" };
   var allHan = lines.map(function (x) { return x.han; }).join(" ");
   var allVi = lines.map(function (x) { return x.vi; }).join(" ");
+  var zhFr10 = (typeof zhSpeakFrame === "function" ? zhSpeakFrame(s.stage) : null);
+  var zhKw = zhFr10 ? zhFr10.phrases.slice() : [];
+  sp10Keywords("zh", allHan, allHan).forEach(function (w) { if (zhKw.indexOf(w) < 0) zhKw.push(w); });
   return {
     key: "zh-speak:" + s.id, track: "zh", srTrack: "zh", title: s.title,
     question: q ? q.han : "Nói lại cả đoạn bằng lời của bạn",
     questionVi: q ? q.vi : "Nói lại cả đoạn bằng lời của bạn",
-    guideVi: q ? q.vi + " — bạn sẽ trả lời thế nào? Nói 2–3 ý bằng lời của mình." : "Nói lại cả đoạn bằng lời của bạn — kể lại các ý chính trong đoạn hội thoại.",
-    keywords: sp10Keywords("zh", allHan, allHan).slice(0, 6),
+    guideVi: (q ? q.vi + " — bạn sẽ trả lời thế nào? " : "Nói lại cả đoạn bằng lời của bạn — kể lại các ý chính trong đoạn hội thoại. ") + (zhFr10 ? zhFr10.guideVi : "Nói 2–3 ý bằng lời của mình."),
+    keywords: zhKw.slice(0, 6),
     opener: bLine.han, openerVi: bLine.vi + (bLine.py ? " (" + bLine.py + ")" : ""),
     model: allHan, modelVi: allVi, modelSpeak: allHan,
     typeLabel: "tiếng Trung"
@@ -27659,11 +27728,13 @@ function sp10TaskTcTp(track, s, ref) {
   });
   var sample = s.sample || "";
   var firstSent = (sample.match(/[^.!?。？！]+[.!?。？！]?/) || [""])[0];
+  var tpFrameGuide = "";
+  if (track === "tp" && typeof tpSpeakFrame === "function") { try { var tpStg = (typeof tpStepStage === "function") ? tpStepStage(ref) : 3; var tpFr = tpSpeakFrame((typeof tpStg === "number" && !isNaN(tpStg)) ? tpStg : 3); tpFrameGuide = " Cách nói: " + tpFr.frame + " Mẫu câu: " + tpFr.phrases.join(" · ") + "."; } catch (e) { tpFrameGuide = ""; } }
   return {
     key: track + "-speak:" + ref, track: track, srTrack: track, title: s.title,
     question: (s.free && s.free.prompt) || s.title,
     questionVi: (s.free && s.free.prompt) || s.title,
-    guideVi: viParts.length ? "Bạn cần nói về: " + viParts.join("; ").replace(/[.。]+$/, "") + "." : ((s.free && s.free.prompt) || s.title),
+    guideVi: (viParts.length ? "Bạn cần nói về: " + viParts.join("; ").replace(/[.。]+$/, "") + "." : ((s.free && s.free.prompt) || s.title)) + tpFrameGuide,
     keywords: (s.chunks || []).concat(tgtParts).slice(0, 6),
     opener: firstSent.trim(),
     openerVi: s.sampleVi ? s.sampleVi.split(/[.!?]/)[0] : "",
@@ -32450,9 +32521,9 @@ function normZh() {
   if (!state.t5FixedKeys || typeof state.t5FixedKeys !== "object") state.t5FixedKeys = {};
 }
 function zhSpeak(text, rate, onend) { try { if (window.speechSynthesis && window.SpeechSynthesisUtterance) { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "zh-CN"; u.rate = rate || 0.85; if (onend) u.onend = onend; window.speechSynthesis.speak(u); } } catch (e) {} } /* v126: them rate/onend cho bai nghe chep + podcast tieng Trung */
-/* v300 N13: bo chon track 5 nut o dau moi tab — DOI VAO thanh ben (syncAppFrame,
+/* v300 N13: bo chon track 5 nut o dau moi tab — DOI RA TRANG CHINH (syncAppFrame,
    #sbTrackSwitch, 1 cho duy nhat, moi tab). Ham giu lai tra "" de 20+ cho goi
-   khong can sua; wireTrackSwitch() van noi cac nut [data-track-switch] o thanh ben.
+   khong can sua; wireTrackSwitch() van noi cac nut [data-track-switch] o thanh ngang tren trang chinh (#topTrackBar).
    DINH CHINH audit N13: sidebar truoc day KHONG co chuc nang doi track —
    trackSwitch dau tab la duong doi duy nhat trong app (topbar da bo tbTrackLabel
    tu v267 A-A9; man landing chi hien cho nguoi moi). Nen khong xoa han ma DOI CHO. */
@@ -32470,6 +32541,7 @@ function wireTrackSwitch() {
    man chon ngon ngu sau. Da dang nhap hoac da bo qua thi chi hien man chon
    ngon ngu, khong hoi dang nhap lai. Dang nhap sau van lam duoc tu tab Cua toi. */
 function landingNeeded() {
+  if (state.onboardingDone) return false; /* SUA 21/12 v311 ONB-1: da xong/bo qua onboarding thi khong bao gio quay lai man chao — truoc day chi kiem trackChosen/isNewUser nen nut "De sau" cua may moi (trackChosen=false) bam xong van hien lai dung man cu, khong co duong ra */
   if (state.trackChosen) return false;
   if (!isNewUser()) return false;
   if (!isZhNewUser()) return false;
@@ -32924,7 +32996,180 @@ function zhStageSeq(stage) {
       out.splice(1 + i, 0, { done: zhModDone("zhRad", s.id), target: { kind: "zhLesson", title: "Chữ Hán: " + s.title, type: "Tiếng Trung · Chữ Hán chặng 1", lesson: { type: "zhRad", idx: i } } });
     });
   }
+  /* v311 L-09: gom chum chu de (giua nguyen tap buoc + done; chi doi thu tu). */
+  if (typeof zhClusterStageSeq === "function") out = zhClusterStageSeq(stage, out);
   return out;
+}
+/* v311 L-09 (ZH): gom chum chu de cho 1 chang ZH bang lai rbClusterHalf0910 cua EN.
+   - K: chang 1 = 3, chang 2-6 = 4 (cung luat EN: steps >= 150 -> 4).
+   - Giu nguyen 3 buoc dau chang 1 (Pinyin gateway + 2 buoc chu Han) va buoc kiem tra cuoi chang.
+   - Adapter: doi item zhStageSeq -> buoc kieu EN {type, title, lesson, __oi0910} roi doi nguoc;
+     lesson goc giu nguyen nen done (zhSetDone/zhModDone theo id/setKey) khong doi — KHONG can migration SRS.
+   - Nhan chum lay tu topic bo tu (da luoc tien to "HSK<n> — "), khong lay kieu EN (se cho toan "HSK1").
+   - Cache thu tu da gom theo chang (ZH_STAGE_CLUSTER_ORDER[stage]); moi lan goi chi ap lai done moi.
+   - v311 L-10 huong (a): sau khi goi rbClusterHalf0910, tron lai trong tung chum
+     (zhFixL10) — chan Ngu phap toi da CAP=2 (CAP=3 neu chum khong xep duoc voi 2)
+     + trai deu tu vung theo Bresenham; chi doi thu tu trong chum, L-09 giu nguyen. */
+var ZH_STAGE_CLUSTERS = {};
+var ZH_STAGE_CLUSTER_ORDER = {};
+/* v311 L-10 (ZH, huong (a)): so CAP thuc dung tung chum (2 hoac 3), de bao cao
+   kiem lai — xem khoi zhFixL10 trong zhClusterStageSeq. */
+var ZH_CLUSTER_CAP_USED = {};
+function zhClusterStageSeq(stage, seq) {
+  if (typeof rbClusterHalf0910 !== "function" || !seq || seq.length < 20) return seq;
+  var head = [], tail = null, mid = [];
+  seq.forEach(function (it, i) {
+    var t = it.target && it.target.lesson ? it.target.lesson.type : "";
+    if (stage === 1 && i < 3 && (t === "zhPh" || t === "zhRad")) head.push(it);
+    else if (t === "zhChapterTest") tail = it;
+    else mid.push(it);
+  });
+  if (mid.length < 20) return seq;
+  var cacheKey = stage + ":" + mid.length;
+  var orderedMid;
+  if (ZH_STAGE_CLUSTER_ORDER[cacheKey]) {
+    var byId = {};
+    mid.forEach(function (it) { byId[zhSeqId(it)] = it; });
+    orderedMid = ZH_STAGE_CLUSTER_ORDER[cacheKey].map(function (id) { return byId[id]; }).filter(Boolean);
+    if (orderedMid.length !== mid.length) orderedMid = null;
+  }
+  if (!orderedMid) {
+    var TYPE_MAP = { zhVocab: "Từ vựng", zhGram: "Ngữ pháp", zhListen: "Nghe", zhRead: "Đọc", zhSpeak: "Nói", zhRole: "Nhập vai", zhWrite: "Viết" };
+    var list = mid.map(function (it, i) {
+      var L = it.target.lesson;
+      var title = it.target.title || "";
+      if (L.type === "zhVocab") {
+        var zs = (typeof zhSetByKey === "function" ? zhSetByKey(L.setKey) : null);
+        var tp = zs && zs.set ? (zs.set.topic || "") : title;
+        title = tp.replace(/^HSK\d+ — /, "").replace(/^Chặng \d+ — /, "");
+      }
+      return { type: TYPE_MAP[L.type] || "Khác", title: title, lesson: L, __oi0910: i, __zh: it };
+    });
+    var K = (stage === 1 ? 3 : 4);
+    var res = rbClusterHalf0910(list, K, RB_SKILL_RANK_ZH0910);
+    /* v311 L-10 (ZH, huong (a) — parent chot 07:35 21/12): tron lai trong tung
+       chum de pha khoi Ngu phap dai o duoi chum + trai deu tu vung (Bresenham).
+       Nguyen nhan goc (do that, g2_zh_report.md §4): thuat toan EN tron theo
+       tham hut tieu thu het cac loai it truoc, de lai duoi chum toan Ngu phap
+       (G x22-27 o 6 chum); khi V << S (chang 1-4) khoang giua cac ky nang = 0
+       bo tu vung nen win10bad len toi 79. Chi doi THU TU trong chum: tap buoc,
+       do dai, so luong tung loai, nhan/overlap cua tung chum giu nguyen
+       (res.clusters khong doi) -> L-09 khong doi.
+       - Ky nang: 2 giai doan trong tung chum — (1) dat cac buoc dau tien theo
+         hang ZH, giua 2 buoc dau chen toi da CAP buoc cua loai troi nhat
+         (giu thu tu lan dau ma khong phi breaker); (2) tron tham lam phan con
+         lai theo so con lai, toi da CAP buoc cung loai lien tiep. Thu CAP=2
+         truoc; chum nao khong xep duoc voi CAP=2 (loai troi M > 2*(N-M+1))
+         thi dung CAP=3 va ghi vao ZH_CLUSTER_CAP_USED. CAP=3 van thoa L-10
+         (maxRun <= 10). Neu ca CAP=10 cung khong xep duoc (vd chum chi co
+         1 loai) thi giu nguyen thu tu EN, cap=0.
+       - Tu vung: chia deu vao S+1 khoang giua cac ky nang theo Bresenham
+         (nhu TP: gap[i] = floor(V*(i+1)/G) - floor(V*i/G)), khoang dau/cuoi
+         toi da 2 bo de ranh 2 chum khong noi thanh chuoi dai. */
+    (function zhFixL10() {
+      var RANK = ["Ngữ pháp", "Nghe", "Đọc", "Nói", "Nhập vai", "Viết"];
+      function rankOf(t) { var i = RANK.indexOf(t); return i < 0 ? 99 : i; }
+      function reorderSkills(items, cap) {
+        var byType = {}, order = [];
+        items.forEach(function (s) {
+          if (!byType[s.type]) { byType[s.type] = []; order.push(s.type); }
+          byType[s.type].push(s);
+        });
+        order.sort(function (a, b) { return rankOf(a) - rankOf(b); });
+        var out = [], runType = null, runLen = 0;
+        function push(s) {
+          out.push(s);
+          if (s.type === runType) runLen++; else { runType = s.type; runLen = 1; }
+        }
+        /* Giai doan 1: dat cac buoc dau tien theo hang ZH; giua 2 buoc dau lien
+           tiep chen toi da `cap` buoc cua loai troi nhat trong cac loai da co
+           lan dau. Viec chen co gioi han la cot loi: (a) don het seed ve dau
+           chum se phi breaker — vd chang 2 chum 3, seed tieu 5 breaker, con
+           25 Ngu phap / 3 breaker nen phai dung CAP=7; (b) chen khong gioi han
+           thi loai troi + loai thu hai xen nhau het truoc buoc dau cua loai it
+           — vd chang 5 chum 1, buoc Doc dau tien roi xuong vi tri ~54. Voi
+           chen <= cap buoc, cac buoc dau deu nam trong ~15 buoc ky nang dau
+           chum, loai troi van duoc trai deu sang giai doan 2. */
+        var firsts = order.map(function (t) { return byType[t].shift(); });
+        push(firsts[0]);
+        for (var k = 1; k < firsts.length; k++) {
+          var burst = 0;
+          while (burst < cap) {
+            var bt = null;
+            for (var i = 0; i < k; i++) {
+              var t = order[i];
+              if (!byType[t].length) continue;
+              if (t === runType && runLen >= cap) continue;
+              if (!bt || byType[t].length > byType[bt].length) bt = t;
+            }
+            if (!bt) break;
+            push(byType[bt].shift());
+            burst++;
+          }
+          push(firsts[k]);
+        }
+        /* Giai doan 2: tron tham lam phan con lai (moi loai da co lan dau):
+           moi buoc chon loai con nhieu nhat ma khong pha CAP. */
+        var left = 0;
+        order.forEach(function (t) { left += byType[t].length; });
+        while (left > 0) {
+          var best = null;
+          order.forEach(function (t) {
+            if (!byType[t].length) return;
+            if (t === runType && runLen >= cap) return;
+            if (!best || byType[t].length > byType[best].length) best = t;
+          });
+          if (!best) return null;
+          push(byType[best].shift());
+          left--;
+        }
+        return out;
+      }
+      function mergeVocab(voc, sk) {
+        var V = voc.length, S = sk.length;
+        if (!S) return voc.slice();
+        var G = S + 1, gaps = [], i;
+        for (i = 0; i < G; i++) gaps.push(Math.floor(V * (i + 1) / G) - Math.floor(V * i / G));
+        if (gaps[0] > 2) { gaps[1] += gaps[0] - 2; gaps[0] = 2; }
+        if (gaps[S] > 2) { gaps[S - 1] += gaps[S] - 2; gaps[S] = 2; }
+        var seq = [], vi = 0;
+        for (i = 0; i <= S; i++) {
+          var n = gaps[i];
+          while (n-- > 0 && vi < V) seq.push(voc[vi++]);
+          if (i < S) seq.push(sk[i]);
+        }
+        while (vi < V) seq.push(voc[vi++]);
+        return seq;
+      }
+      if (!res.clusters || !res.clusters.length) return;
+      var fixed = [], off = 0, caps = [];
+      for (var k = 0; k < res.clusters.length; k++) {
+        var c = res.clusters[k], len = c.nVocab + c.nSkills;
+        var seg = res.ordered.slice(off, off + len); off += len;
+        var voc = [], sk = [];
+        seg.forEach(function (s) { if (s.type === "Từ vựng") voc.push(s); else sk.push(s); });
+        var cap = 0, sk2 = null;
+        for (var cp = 2; cp <= 10; cp++) { sk2 = reorderSkills(sk, cp); if (sk2) { cap = cp; break; } }
+        caps.push(cap);
+        fixed = fixed.concat(mergeVocab(voc, sk2 || sk));
+      }
+      if (off === res.ordered.length && fixed.length === res.ordered.length) {
+        res.ordered = fixed;
+        ZH_CLUSTER_CAP_USED[stage] = caps;
+      }
+    })();
+    ZH_STAGE_CLUSTERS[stage] = res.clusters;
+    ZH_STAGE_CLUSTER_ORDER[cacheKey] = res.ordered.map(function (s) { return zhSeqId(s.__zh); });
+    orderedMid = res.ordered.map(function (s) { return s.__zh; });
+  }
+  var out = head.concat(orderedMid);
+  if (tail) out.push(tail);
+  return out;
+}
+function zhSeqId(it) {
+  var L = it.target && it.target.lesson ? it.target.lesson : {};
+  if (L.type === "zhVocab") return "v:" + (L.setKey || L.idx);
+  return L.type + ":" + (L.idx != null ? L.idx : (it.target && it.target.title));
 }
 function zhSessionTarget() {
   var placed = state.zhEntryPlaced ? state.zhEntryPlaced.stage : 0;
@@ -34752,7 +34997,7 @@ function renderZhVocab(app, l) {
     var zt2 = zhPinyinParts(String(c.pinyin || "").split(/\s+/)[0] || "");
     toneYinRecord(zt2.tone, function (points, sc) { zvk.toneRes = { points: points, sc: sc, tone: zt2.tone }; zvk.toneErr = ""; render(); }, function (kind) { zvk.toneErr = kind === "mic" ? "Không mở được mic — kiểm tra quyền mic rồi thử lại." : (kind === "no-voice" ? "Không nghe thấy giọng — đọc to hơn, một hơi một âm tiết rồi thử lại." : "Không ghi được âm thanh trên máy này — học bằng tai: bấm “Nghe mẫu” rồi đọc theo."); render(); });
   };
-  var zhPL = $("#zhPhLink"); if (zhPL) zhPL.onclick = function () { var zt3 = zhPinyinParts(String(c.pinyin || "").split(/\s+/)[0] || ""); if (trackPronTryOpen("zh", zhToneName(zt3.tone))) openLesson({ type: "zhPron", sound: zhToneName(zt3.tone), sub: 0 }); }; /* v211: khoa tuan tu */
+  var zhPL = $("#zhPhLink"); if (zhPL) zhPL.onclick = function () { var zt3 = zhPinyinParts(String(c.pinyin || "").split(/\s+/)[0] || ""); var ztTone = firstBadToneNameFromPronRes(zvk) || zhToneName(zt3.tone); if (trackPronTryOpen("zh", ztTone)) openLesson({ type: "zhPron", sound: ztTone, sub: 0 }); }; /* v211: khoa tuan tu */
   /* B6b: the hoc xong tron 5 buoc tu hen on lai theo SRS (1-3-7-14-30, dung 2 lan cach quang moi tot nghiep) — cung khuon muc kho, khong reset muc da co. */
   var zhFinishCard = function () { try { mirrorStop(); } catch (e) {} var hk = d.key + ":" + pos; if (!state.zhHard) state.zhHard = {}; if (!state.zhHard[hk]) state.zhHard[hk] = { kind: "card", han: c.han, pinyin: c.pinyin, vi: c.vi, setKey: d.key, idx: pos, fails: (Object.keys(zvk.recorded).length > 0 || zvk.peeked) ? 1 : 0, streak: 0, level: 0, due: addDaysStr(todayStr(), 1) }; /* v107b: the Trung xong +1 XP nhu the Anh (Bui quyet 09:38 07/11); hoc that the nay thi xoa khoi danh sach bo qua. */ if (state.zhSkipped && state.zhSkipped.indexOf(hk) >= 0) state.zhSkipped = state.zhSkipped.filter(function (x) { return x !== hk; }); /* v107c: ghi the hoc xong co thuoc ngay lan dau khong (dung dieu kien nhu fails o tren: co ghi am hoac peek thi khong tinh thuoc ngay). */ if (!l.zhFirstTry) l.zhFirstTry = {}; l.zhFirstTry[pos] = !(Object.keys(zvk.recorded).length > 0 || zvk.peeked); /* v108c: chan +XP khi hoc lai the da thuoc trong cung ngay — nhu the Anh/TC/TP (boxDay): truoc day +1 XP moi lan xong the, ke ca hoc lai cung the cung ngay. */ var zhKnown108c = !(Object.keys(zvk.recorded).length > 0 || zvk.peeked); var zhHe108c = state.zhHard[hk]; var zhTDay108c = todayStr(); var zhGained108c = zhKnown108c && zhHe108c.finDay !== zhTDay108c; if (zhGained108c || !zhKnown108c) awardXp(1); if (zhKnown108c) zhHe108c.finDay = zhTDay108c; if (zhGained108c && zhKnown108c) { try { DaySum_logWord("zh", c.han, (c.pinyin || "") + (c.vi ? " · " + c.vi : "")); } catch (e) {} } /* v215 (5b) */ state.zhPos[d.key] = pos + 1; saveState(); zhMaybeBlockReview(l, d, cards, pos); render(); vkScrollCardTop(); };
   var zhFin = $("#zhMultiFinish"); if (zhFin) zhFin.onclick = zhFinishCard;
@@ -35718,6 +35963,8 @@ function renderZhSpeak(app, l) {
   var zhNoteEx = zhSpeakNoteExtras(s.note || "");
   var zhNoteCore = zhNoteEx === (s.note || "") ? (s.note || "") : ZH_SPEAK_NOTE_CORE; /* khong tach duoc cau chung thi giu nguyen note goc */
   var html = lessonHead({ title: "Nói: " + s.title, type: "Tiếng Trung · Nói chặng " + s.stage + " · " + s.topic }, zhNoteCore);
+  var zhFr = (typeof zhSpeakFrame === "function" ? zhSpeakFrame(s.stage) : null);
+  if (zhFr) html += '<div class="qblock"><p><b>Khung nói (do web tự thiết kế theo trình độ HSK — không phải khung chính thức của kỳ thi HSK):</b> ' + esc(zhFr.frame) + '</p><p><b>Cụm câu dùng được:</b> ' + zhFr.phrases.map(function (x) { return esc(x); }).join(" · ") + '</p></div>';
   if (zhNoteEx && zhNoteEx !== (s.note || "")) html += '<details class="guide-more" id="zhSpeakNoteMore"><summary><b>Ghi chú thêm về bài này</b></summary><div class="mut" id="zhSpeakNoteMoreBody"></div></details>'; /* v304 S5 Dedup-U1: phan them chi nap khi mo */
   var spCur = Math.min(s.lines.length - 1, Math.max(0, l.spCur || 0)); l.spCur = spCur;
   html += '<div class="qblock"><p class="mut">' + esc(s.hook) + '</p>'
@@ -37548,7 +37795,8 @@ function tcTpVkPanelHTML(sess, vk, c, cards, pos) {
       if (mrNoCamera() && !tcNoMic) h += '<p class="mut">Máy này không có camera — gương không mở được; vẫn đọc to chấm bằng mic được.</p>';
       if (vk.pronWhy) h += '<div class="why show" id="ttPronWhy">' + esc(vk.pronWhy) + '</div>';
       /* QT-34 bỏ nút gương thường trực ở thẻ từ */
-      var sym4t = c.ipa ? firstSymFromIpa(c.ipa) : "";
+      /* V311-SCORE-1: nut tro am CHUA DAT dau tien; chua cham thi giu am dau IPA. */
+      var sym4t = firstBadSymFromPronRes(vk, "tc") || (c.ipa ? firstSymFromIpa(c.ipa) : "");
       if (sym4t && RB_PH_ALL_EXAMPLES[sym4t]) h += '<p><button class="btn" id="ttPhLink">Âm /' + esc(dispSymKey(sym4t)) + '/ luyện ở đâu? → Vào bài âm này</button></p>';
     } else {
       /* v123: tang 1 (chi mic, khach cung duoc) — may co nghe ra tu nay khong; khong con tu xac nhan khong. */
@@ -37890,7 +38138,7 @@ function renderTcTpVocab5(track, stepId, back) {
     });
   };
   pronVocabRefill(vk, track);
-  var tpl = $("#ttPhLink"); if (tpl) tpl.onclick = function () { var s4 = c.ipa ? firstSymFromIpa(c.ipa) : ""; if (s4 && RB_PH_ALL_EXAMPLES[s4] && phTryOpenSound(s4, { tcPron: true })) openLesson({ type: "pron", step: stepById("pron1"), sound: s4, sub: 0, tcPron: true }); /* v211: khoa tuan tu; v237 W-B: link từ thẻ TC mở bài âm kèm cờ TC để dùng ví dụ TOEIC */ };
+  var tpl = $("#ttPhLink"); if (tpl) tpl.onclick = function () { var s4 = firstBadSymFromPronRes(vk, "tc") || (c.ipa ? firstSymFromIpa(c.ipa) : ""); if (s4 && RB_PH_ALL_EXAMPLES[s4] && phTryOpenSound(s4, { tcPron: true })) openLesson({ type: "pron", step: stepById("pron1"), sound: s4, sub: 0, tcPron: true }); /* v211: khoa tuan tu; v237 W-B: link từ thẻ TC mở bài âm kèm cờ TC để dùng ví dụ TOEIC */ };
   var mf = $("#ttMultiFinish"); if (mf) mf.onclick = function () { tcTpVocab5Advance(sess, Object.keys(vk.recorded).length === 0 && !vk.peeked); vkScrollCardTop(); };
   var pl = $("#ttPronListen"); if (pl) pl.onclick = function () { tpSpeak(c.w); };
   var pd = $("#ttPronDone"); if (pd) pd.onclick = function () { vk.pronDone = true; vk.step = 4; renderTcTpVocab5(track, stepId, backTab); vkScrollCardTop(); };
@@ -38095,6 +38343,9 @@ function renderTcSpeak(app, m, id, back, skipBanner) {
       + '<p><b>Nghe mẫu rồi đọc to từng câu, sau đó nói tự do.</b></p>'
       + '<p><b>Tình huống:</b> ' + esc(s.setting) + '</p>'
       + '<p><b>Mục tiêu:</b> ' + esc(s.goal) + '</p>'
+      + '<p><b>Khung nói:</b> ' + esc(tcSpeakFrame((TC_STAGES[tcStepStage(id)] || {}).score).frame) + '</p>'
+      + '<p><b>Cụm câu dùng được:</b> ' + tcSpeakFrame((TC_STAGES[tcStepStage(id)] || {}).score).phrases.map(function (ph) { return esc(ph); }).join(" · ") + '</p>'
+      + '<p class="mut">' + esc(tcSpeakFrame((TC_STAGES[tcStepStage(id)] || {}).score).guide) + '</p>'
       + '<p><b>Cụm câu dùng được:</b> ' + s.chunks.map(function (ch) { return esc(ch); }).join(" · ") + '</p>'
       + '<p>💡 <b>Mẹo thực chiến:</b> ' + esc(s.tip) + '</p>'
       + '<p class="mut">Bài Nói này không chấm điểm AI — đọc to từng câu mẫu được máy kiểm tra nghe ra hay không; phần nói tự do chỉ ghi lại lời bạn nói để tự nghe lại. Không cần đăng nhập, không cần camera.</p>'
@@ -40466,6 +40717,8 @@ function renderTpSpeak(app, m, id, back, skipBanner) {
       + '<p><b>Nghe mẫu rồi đọc to từng câu, sau đó nói tự do.</b></p>'
       + '<p><b>Tình huống:</b> ' + esc(s.setting) + '</p>'
       + '<p><b>Mục tiêu:</b> ' + esc(s.goal) + '</p>'
+      + '<p><b>Cách nói:</b> ' + esc(tpSpeakFrame(tpStepStage(id)).frame) + '</p>'
+      + '<p class="mut">Khung này do web tự thiết kế để người Việt dễ nói (TOPIK I/II không thi Nói). Mẫu câu: ' + tpSpeakFrame(tpStepStage(id)).phrases.map(function (p) { return esc(p); }).join(" · ") + '</p>'
       + '<p><b>Cụm câu dùng được:</b> ' + s.chunks.map(function (ch) { return esc(ch); }).join(" · ") + '</p>'
       + '<p>💡 <b>Mẹo thực chiến:</b> ' + esc(s.tip) + '</p>'
       + '<p class="mut">Bài Nói này không chấm điểm AI — đọc to từng câu mẫu được máy kiểm tra nghe ra hay không; phần nói tự do chỉ ghi lại lời bạn nói để tự nghe lại. Không cần đăng nhập, không cần camera.</p>'
