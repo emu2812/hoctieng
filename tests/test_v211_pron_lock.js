@@ -348,6 +348,36 @@ function canonTfBlocks(s, marker) {
     return out;
   }
 
+  /* SUA 21/12 v311: stripV311g71 — loai 1 thay doi v311 GĐ3 vong 3 o g71_common.js
+     (tat imageSmoothingEnabled khi ve lai snapshot trong resize() — 16 dong)
+     truoc khi so voi backup-v211-pre — noi dung da kiem bang diff he thong:
+     sau stripV266g71 + stripV267g71 + stripV289g71, CUR chi lech backup dung
+     hunk nay (336c336,351), khong dong nao khac; test_rong_lua_fix_v100.js
+     25/0 tren run16 (fix vong 3 co tac dung). */
+  function stripV311g71(lines) {
+    if (!lines) return null;
+    var out = lines.slice();
+    function repExact(dseq, bseq) { var idx = []; for (var i = 0; i + dseq.length <= out.length; i++) { var ok = true; for (var k = 0; k < dseq.length; k++) if (out[i + k] !== dseq[k]) { ok = false; break; } if (ok) idx.push(i); } if (idx.length !== 1) return false; var at = idx[0]; out.splice.apply(out, [at, dseq.length].concat(bseq)); return true; }
+    if (!repExact([
+    "            try {",
+    "              /* v311 GĐ3 vòng 3 (21/12): vẽ lại khung đông bằng lấy mẫu",
+    "                 điểm gần nhất thay vì nội suy song tuyến — điểm trên mép",
+    "                 sắc động (rồng/thẻ từ) bị nội suy lệch 248–255, vừa quá",
+    "                 ngưỡng kiểm B2 (200) theo phase animation lúc thua",
+    "                 (run14/run15 FAIL, run13 PASS cùng code). Tắt smoothing",
+    "                 chỉ lúc vẽ lại snapshot rồi khôi phục. Tác dụng phụ: khung",
+    "                 đông sau resize hơi răng cưa thay vì mượt — chỉ hiện khi",
+    "                 vòng frame đã dừng (màn thua/thắng), nằm sau hộp thoại mờ;",
+    "                 trong trận vòng frame vẽ lại ngay nên không ảnh hưởng. */",
+    "              var sm = true;",
+    "              try { sm = ctx.imageSmoothingEnabled; } catch (e2) {}",
+    "              try { ctx.imageSmoothingEnabled = false; } catch (e2) {}",
+    "              ctx.drawImage(snap, 0, 0, sw, sh, 0, 0, w, h);",
+    "              try { ctx.imageSmoothingEnabled = sm; } catch (e2) {}",
+    "            } catch (e) {}"
+    ], ["            try { ctx.drawImage(snap, 0, 0, sw, sh, 0, 0, w, h); } catch (e) {}"])) return null;
+    return out;
+  }
   /* SUA v274 (D12i-a): don 91 tu trung — content.js chi mat 82 the TINH (xoa truc tiep
      trong file); 14 the con lai xoa LUC NAP bang dropVocab trong content-new.js (cac bo
      bi REP/repVocab cham theo chi so) nen content.js khong mat. Kiem nhap content.js =
@@ -446,7 +476,7 @@ function canonTfBlocks(s, marker) {
     check("D12i-a content.js nhap = backup-v274-pre tru dung 82 the tinh don v274 (14 the con lai xoa luc nap bang dropVocab) (SUA 05/12 v284 L14: +2 the doi vi polish mao tu o bo 1 — the 11 fossil fuels, the 12 greenhouse gases; SUA 07/12 v286: +12 the xoa tinh 4b/SYS-5/L14, +8 dropVocab 4b -> 22, CARD_FIX_4B + EX2_69 theo buoc 3/4b da duyet, so sanh khong phu thuoc thu tu key — port tu test_v193 A4a; SUA 14/12 v301 WR-EN: + V301_FIX_EN chap nhan 993 the chi doi use/err dung gia tri writer jsonl)", dedupBad.length === 0, dedupBad.join("; "));
   })();
 
-  check("D12i g71_common.js = backup-v211-pre + 13 thay doi v266 (stripV266g71: W3 Z2 + W4 TC#12) + content.js chi khac backup dung 3 dong explain rut ngan + 8 cau TF chuyen doi v265 + 21 dong E03 VI->EN (SUA 28/11 v265: 8 cau TF nghe ngan -> MC/COMP/SA, +14 dong; SUA 17/11 v213 C: v212 khong doi 2 file nay; v213 C rut ngan 3 explain EN idx 44/48/49 'Ví dụ đời sống trước nhé:' -> 'Ví dụ trước:'; SUA 29/11 v266 W1 E03: 9 cau hoi + 12 lua chon doc chuyen VI->EN, cau hoi bang tieng Anh; SUA 29/11 v267 (TRIAGE-A): + stripV267g71 (C-5 bong to theo do dai tu, min 34px — noi dung da kiem o probe v267, test_v267_games 66/66); SUA 29/11 v268 (TRIAGE w-t2-en-b): + 99 dong H1 Doc VI->EN + 6 dong V4 bai mau viet (diff 24->129, e03 21->120); SUA v274: phan content.js so voi backup-v274-pre thay vi nhap, vi nhap da don 82 the tinh — xem D12i-a; SUA 10/12 v289: + stripV289g71 (loai nhanh t5 trong trackSets() — 10 dong, diff he thong chi lech dung hunk nay))", (function () { var s = stripV289g71(stripV267g71(stripV266g71(fs.readFileSync(path.join(DIR, "g71_common.js"), "utf8").split("\n")))); return s !== null && s.join("\n") === fs.readFileSync(path.join(BACKUP, "g71_common.js"), "utf8"); })() && (function () {
+  check("D12i g71_common.js = backup-v211-pre + 13 thay doi v266 (stripV266g71: W3 Z2 + W4 TC#12) + content.js chi khac backup dung 3 dong explain rut ngan + 8 cau TF chuyen doi v265 + 21 dong E03 VI->EN (SUA 28/11 v265: 8 cau TF nghe ngan -> MC/COMP/SA, +14 dong; SUA 17/11 v213 C: v212 khong doi 2 file nay; v213 C rut ngan 3 explain EN idx 44/48/49 'Ví dụ đời sống trước nhé:' -> 'Ví dụ trước:'; SUA 29/11 v266 W1 E03: 9 cau hoi + 12 lua chon doc chuyen VI->EN, cau hoi bang tieng Anh; SUA 29/11 v267 (TRIAGE-A): + stripV267g71 (C-5 bong to theo do dai tu, min 34px — noi dung da kiem o probe v267, test_v267_games 66/66); SUA 29/11 v268 (TRIAGE w-t2-en-b): + 99 dong H1 Doc VI->EN + 6 dong V4 bai mau viet (diff 24->129, e03 21->120); SUA v274: phan content.js so voi backup-v274-pre thay vi nhap, vi nhap da don 82 the tinh — xem D12i-a; SUA 10/12 v289: + stripV289g71 (loai nhanh t5 trong trackSets() — 10 dong, diff he thong chi lech dung hunk nay); SUA 21/12 v311: + stripV311g71 (tat imageSmoothingEnabled khi ve lai snapshot trong resize() — 16 dong, diff he thong chi lech dung hunk nay))", (function () { var s = stripV311g71(stripV289g71(stripV267g71(stripV266g71(fs.readFileSync(path.join(DIR, "g71_common.js"), "utf8").split("\n"))))); return s !== null && s.join("\n") === fs.readFileSync(path.join(BACKUP, "g71_common.js"), "utf8"); })() && (function () {
     var ca = canonTfBlocks(fs.readFileSync(path.join(BASE, "backup-v274-pre", "content.js"), "utf8"), '"whyU7": true');
     var cb = canonTfBlocks(fs.readFileSync(path.join(BACKUP, "content.js"), "utf8"), '"type": "TF"');
     if (ca.n !== 8 || cb.n !== 8) return false;
