@@ -58,7 +58,7 @@ const tick = () => new Promise((r) => setTimeout(r, 30));
     check("A1 the Nhac hoc co trong Cua toi", !!w.document.querySelector("#pushCard") && mineTxt.includes("Nhắc học (Web Push)"));
     check("A2 mac dinh tat, khong tu xin quyen", mineTxt.includes("Đang tắt") && mineTxt.includes("không tự xin quyền"));
     const timeInp = w.document.querySelector("#pushTimeInp");
-    check("A3 gio mac dinh 20:00", timeInp && timeInp.value === "20:00");
+    check("A3 gio mac dinh 07:00 (SUA v312 GĐ2-3 D4: nhac sang mac dinh 07:00, truoc 20:00 toi)", timeInp && timeInp.value === "07:00");
     check("A4 du 3 loai nhac, mac dinh bat het", !!w.document.querySelector("#pushTypeSrs") && !!w.document.querySelector("#pushTypePath") && !!w.document.querySelector("#pushTypeCheckin")
       && w.document.querySelector("#pushTypeSrs").checked && w.document.querySelector("#pushTypePath").checked && w.document.querySelector("#pushTypeCheckin").checked);
     check("A5 ghi ro gioi han iOS (cai ve man hinh chinh)", mineTxt.includes("cài web về màn hình chính") && mineTxt.includes("Safari thường"));

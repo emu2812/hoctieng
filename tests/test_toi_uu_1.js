@@ -51,7 +51,7 @@ async function main() {
 
   // 5. Tieu de nhac hoc trung tinh cho web da ngon ngu.
   check("U2a sw.js tieu de mac dinh la Nhac hoc, khong con Nhac hoc IELTS", sw.includes('data.title || "Nhắc học"') && !sw.includes("Nhắc học IELTS"));
-  check("U2b index khong con Nhac hoc IELTS", !html.includes("Nhắc học IELTS") && html.includes('pushLocalNotify("Nhắc học"'));
+  check("U2b index khong con Nhac hoc IELTS (SUA v312 GĐ2-3: tieu de nhac nay dong qua pushReminderTitle() — streak + so tu toi han that theo track, khong con tieu de tinh 'Nhắc học')", !html.includes("Nhắc học IELTS") && html.includes('pushLocalNotify(pushReminderTitle()') && html.includes('return "🔥 " + s + " ngày · Còn " + n + " từ tới hạn"'));
 
   // 2. Tab On tap trong (ho so moi, khong muc den han).
   w.eval("go('review')");

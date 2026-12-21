@@ -73,12 +73,14 @@ check("B1 đúng trạng thái ảnh Bùi (khách, hero Ôn 19 mục đến hạ
   && (q(w, "#homeGreet") || { textContent: "" }).textContent.includes("Chào bạn!"));
 check("B2 trang chủ EN không còn lưới bento (không .bento-hub, không .bento-tile)",
   !q(w, ".bento-hub") && qa(w, "#app .bento-tile").length === 0);
-check("B3 (v267 A-A1/A2/A8; SUA v304 S1: #homeSuggestMore đã bỏ hẳn khỏi home) màn đầu: chỉ hero, không còn Gợi ý, không còn adaptiveNext/homeMore/DaySum (con trực tiếp của .home-clean)",
+check("B3 (v267 A-A1/A2/A8; SUA v304 S1: #homeSuggestMore đã bỏ hẳn khỏi home; SUA v312 GĐ2-3 D5: thêm khối Ôn nhanh flashcard #homeFlashcardBlock — màn đầu có hero + khối flashcard, không còn Gợi ý nào khác) màn đầu: chỉ hero + khối flashcard, không còn Gợi ý, không còn adaptiveNext/homeMore/DaySum (con trực tiếp của .home-clean)",
   (function () {
     /* SUA 03/12 v275: loc DaySumCard + homeSideLinks khoi kids (chi hien co dieu kien: tom tat cuoi ngay sau 18:00 / moi chan doan phat am — tien le balance_v68, SUA 01/12 v269). B3 chay luc 23:56 UTC FAIL vi homeSideLinks hien them; web dung theo thiet ke v267 A-A1. */
+    /* SUA v312 GĐ2-3 D5: khoi On nhanh flashcard (#homeFlashcardBlock) hien tren trang chu theo track — man dau nay co hero + khoi flashcard (N>0 lon truoc hero, N=0 thu 1 dong sau hero); chi 2 con nay, khong con Goi y nao khac. */
     const kids = [...(q(w, ".home-clean") || { children: [] }).children].filter(function (el) { return el.id !== "DaySumCard" && el.id !== "homeSideLinks"; });
-    if (kids.length !== 1) return false;
-    if (!kids[0].classList.contains("home-hero")) return false;
+    if (kids.length !== 2) return false;
+    if (!kids.some(function (el) { return el.classList.contains("home-hero"); })) return false;
+    if (!kids.some(function (el) { return el.id === "homeFlashcardBlock"; })) return false;
     if (q(w, "#homeSuggestMore")) return false;
     if (q(w, "[id^=adaptiveNext]") || q(w, "#homeMore") || q(w, "#homeTodayMore") || q(w, "#homePathMore") || q(w, "#DaySumCard")) return false;
     return true;
