@@ -225,7 +225,8 @@ async function main() {
     check("P-roadmap luat mo 80% van con (SUA 07/12 v286: cau cong cu -> cau moi 'mo luon'; SUA v306 (b): them '(80% là chuẩn nội bộ của web)'; SUA v106: cau cong rut thanh 1 dong ngan o dau Ban do)", road.includes("Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó (80% là chuẩn nội bộ của web) để kết quả phản ánh đúng trình độ."));
     const mine = appTxt(w, "mine");
     check("P-mine bang XP + diem cua nguoi hoc van con (v304 S1/v300 N6: the #mineStats nay la 'Điểm thưởng' (khong con nhan 'Điểm XP'); 'Thẻ đã thuộc:' con nguyen)", mine.includes("Điểm thưởng") && mine.includes("Thẻ đã thuộc:"));
-    check("P-mine gia su van noi can dang nhap", mine.includes("Cần đăng nhập để dùng"));
+    const mineSet = appTxt(w, "mineSettings"); // v313: muc Gia su AI o man Cai dat & tai khoan, khong o man Hoc tap nua
+    check("P-mine gia su van noi can dang nhap (man Cai dat)", mineSet.includes("Cần đăng nhập để dùng"));
   }
   {
     const { w } = loadWindow("zh");

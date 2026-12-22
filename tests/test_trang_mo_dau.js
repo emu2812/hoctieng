@@ -1,10 +1,11 @@
-/* Test jsdom trang mo dau (landing/first screen) — v304 S1: ONBOARDING 1 MAN.
-   TRUOC v304: man 1 auth (Dang nhap / Dang ky / Bo qua) -> man 2 chon ngon ngu
-   -> man chinh (5 man tinh ca onboarding 2 buoc).
-   SAU v304 S1: chi 1 man duy nhat #onbOneCard — 4 nhom (ngon ngu / nganh /
-   chu de / bat dau tu dau) + hang auth gon (Dang nhap / Dang ky) + nut chinh
-   "Bắt đầu học →" LUON bam duoc; thieu lua chon bat buoc thi bao ro "Còn thiếu",
-   khong im lang, khong cho di tiep. Khong con #landingAuth / #landingScreen.
+/* Test jsdom trang mo dau (landing/first screen) — v313 QT-49: WIZARD 3 MAN.
+   TRUOC v313 (v304 S1): 1 man duy nhat #onbOneCard — 4 nhom (ngon ngu /
+   nganh / chu de / bat dau tu dau) + hang auth + nut "Bắt đầu học →".
+   SAU v313: wizard 1 cau/man — man 1 chi chon ngon ngu (5 vien + nut chinh
+   "Tiếp tục →" + "Để sau" = 7); man 2 cach bat dau; man 3 khach/dang nhap
+   (Dang nhap/Dang ky o man cuoi); nganh/so thich KHONG o wizard nua (goi y
+   1 lan sau bai hoc dau tien). Nut chinh LUON bam duoc; thieu lua chon thi
+   bao ro o #onbOneHint, khong im lang, khong cho di tiep.
    Cach chay: PROBE_BASE=.../dryrun-S1 NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_trang_mo_dau.js
    (mac dinh PROBE_BASE = cay that ~/workspace/ielts-rebuild).
    Khong hoan doi file that. */
@@ -43,11 +44,13 @@ function check(name, cond, extra) {
   if (cond) { pass++; console.log("PASS " + name); }
   else { fail++; failures.push(name); console.log("FAIL " + name + (extra ? " :: " + extra : "")); }
 }
-/* Hoan thanh man onboarding 1 man: chon track + nganh + cach bat dau + bam nut chinh. */
-function completeOne(w, track, ind, start) {
+/* Hoan thanh wizard 3 man (v313): chon track -> Tiep tuc (man 2) -> chon cach
+   bat dau -> Tiep tuc (man 3) -> Hoc ngay voi tu cach khach -> bai dau. */
+function completeOne(w, track, start) {
   click(w, '[data-onb1-track="' + track + '"]');
-  click(w, '[data-onb-ind="' + ind + '"]');
+  click(w, "#onbOneGo");
   click(w, '[data-onb1-start="' + start + '"]');
+  click(w, "#onbOneGo");
   click(w, "#onbOneGo");
 }
 
@@ -56,10 +59,10 @@ console.log("\n== Suite A: man onboarding 1 man ==");
 {
   const { w } = loadWindow();
   check("A1 nguoi moi thay dung 1 man onboarding, khong con man auth/chon ngon ngu rieng", !!w.document.querySelector("#onbOneCard") && !w.document.querySelector("#landingAuth") && !w.document.querySelector("#landingScreen"));
-  check("A2 1 man co du 4 nhom: 5 ngon ngu + 6 nganh + 7 chu de", qa(w, "#onbOneCard h3").length === 4 && qa(w, "#onbOneCard [data-onb1-track]").length === 5 && qa(w, "#onbOneCard [data-onb-ind]").length === 6 && qa(w, "#onbOneCard [data-onb-int]").length === 7);
-  check("A3 chua chon ngon ngu thi chua hien lua chon bat dau (nhac chon muc 1 truoc)", qa(w, "#onbOneCard [data-onb1-start]").length === 0 && txt(w, "#onbOneCard").indexOf("Chọn ngôn ngữ ở mục 1 trước đã") >= 0);
-  check("A4 nut chinh 'Bắt đầu học →' co san, LUON bam duoc (khong disabled)", !!w.document.querySelector("#onbOneGo") && w.document.querySelector("#onbOneGo").disabled === false && txt(w, "#onbOneGo").indexOf("Bắt đầu học") >= 0);
-  check("A5 hang auth gon: Dang nhap + Dang ky (dimlink) + ghi ro khach chi luu tren may + dang nhap sau o Ho so", !!w.document.querySelector("#onbOneLogin") && !!w.document.querySelector("#onbOneSignup") && txt(w, "#onbOneCard").indexOf("chỉ lưu trên máy này") >= 0 && txt(w, "#onbOneCard").indexOf("Hồ sơ của tôi") >= 0);
+  check("A2 man 1 wizard: 1 cau (chon ngon ngu) + 5 vien + 0 nganh + 0 chu de = 7 dieu khien", qa(w, "#onbOneCard [data-onb1-track]").length === 5 && qa(w, "#onbOneCard [data-onb-ind]").length === 0 && qa(w, "#onbOneCard [data-onb-int]").length === 0 && qa(w, "#onbOneCard [data-onb1-track]").length + (w.document.querySelector("#onbOneGo") ? 1 : 0) + (w.document.querySelector("#onbOneSkip") ? 1 : 0) === 7 && txt(w, "#onbOneCard").indexOf("Bạn muốn học ngôn ngữ nào?") >= 0);
+  check("A3 man 1 chua co lua chon bat dau (moi man 1 cau) + nhac chon ngon ngu truoc", qa(w, "#onbOneCard [data-onb1-start]").length === 0 && txt(w, "#onbOneCard").indexOf("Chọn 1 ngôn ngữ") >= 0);
+  check("A4 nut chinh 'Tiếp tục →' co san, LUON bam duoc (khong disabled)", !!w.document.querySelector("#onbOneGo") && w.document.querySelector("#onbOneGo").disabled === false && txt(w, "#onbOneGo").indexOf("Tiếp tục") >= 0);
+  check("A5 man 1 khong co Dang nhap/Dang ky (chi o man cuoi wizard)", !w.document.querySelector("#onbOneLogin") && !w.document.querySelector("#onbOneSignup"));
   check("A6 linh vat 2812 co tren man onboarding", !!w.document.querySelector("#onbOneCard .mascots"));
   check("A7 man onboarding co dung 1 nut chinh", qa(w, "#onbOneCard .btn-primary").length === 1);
   check("A8 tabBar an khi o man mo dau", w.document.body.classList.contains("landing-on"));
@@ -72,32 +75,34 @@ console.log("\n== Suite B: bao ro khi thieu + hoan thanh ==");
 {
   const { w } = loadWindow();
   click(w, "#onbOneGo");
-  check("B1 bam nut chinh khi chua chon gi: bao ro 'Còn thiếu', khong di tiep, khong doi state", txt(w, "#onbOneHint").indexOf("Còn thiếu") >= 0 && !!w.document.querySelector("#onbOneCard") && w.eval("state.trackChosen") === false && w.eval("curLesson") === null);
+  check("B1 bam nut chinh khi chua chon gi: bao ro thieu ngon ngu, khong di tiep, khong doi state", txt(w, "#onbOneHint").indexOf("ngôn ngữ") >= 0 && !!w.document.querySelector("#onbOneCard") && w.eval("state.trackChosen") === false && w.eval("curLesson") === null);
   click(w, '[data-onb1-track="en"]');
-  check("B2 chon Tieng Anh xong hien 3 lua chon bat dau", qa(w, "#onbOneCard [data-onb1-start]").length === 3);
   click(w, "#onbOneGo");
-  check("B3 chi chon ngon ngu: bao thieu nganh + cach bat dau, van o 1 man", txt(w, "#onbOneHint").indexOf("ngành") >= 0 && txt(w, "#onbOneHint").indexOf("cách bắt đầu") >= 0 && !!w.document.querySelector("#onbOneCard"));
-  click(w, '[data-onb-ind="y-te"]');
+  check("B2 chon Tieng Anh + Tiep tuc: sang man 2, hien 3 lua chon bat dau", qa(w, "#onbOneCard [data-onb1-start]").length === 3 && txt(w, "#onbOneCard").indexOf("Bạn muốn bắt đầu từ đâu?") >= 0);
+  click(w, "#onbOneGo");
+  check("B3 man 2 chua chon cach bat dau: bao ro thieu cach bat dau, van o wizard", txt(w, "#onbOneHint").indexOf("cách bắt đầu") >= 0 && !!w.document.querySelector("#onbOneCard"));
   click(w, '[data-onb1-start="fresh"]');
   click(w, "#onbOneGo");
-  check("B4 chon du (EN + Y te + hoc tu dau): vao bai hoc dau, luu dung state", w.eval("state.track") === "en" && w.eval("state.trackChosen") === true && w.eval("state.onboardingDone") === true && w.eval("state.onboardingProfile && state.onboardingProfile.industry") === "y-te" && w.eval("curLesson") !== null);
+  check("B3b man 3: co Dang nhap/Dang ky + ghi ro khach chi luu tren may + dang nhap sau o Ho so", !!w.document.querySelector("#onbOneLogin") && !!w.document.querySelector("#onbOneSignup") && txt(w, "#onbOneCard").indexOf("chỉ lưu trên máy này") >= 0 && txt(w, "#onbOneCard").indexOf("Hồ sơ của tôi") >= 0);
+  click(w, "#onbOneGo");
+  check("B4 chon du (EN + hoc tu dau, khach): vao bai hoc dau, luu dung state, profile nganh null", w.eval("state.track") === "en" && w.eval("state.trackChosen") === true && w.eval("state.onboardingDone") === true && w.eval("state.onboardingProfile && state.onboardingProfile.industry") === null && w.eval("curLesson") !== null);
   check("B5 render lai trong cung phien: khong hien lai man onboarding, ve hero trang chu (fresh da dat entrySkipped nen khong con #entryWelcome)", (function () { w.eval("curLesson=null; go('home');"); return !w.document.querySelector("#onbOneCard") && !!w.document.querySelector("#nextCard"); })());
   check("B6 sau onboarding, trang chu co dung 1 nut chinh", qa(w, "#app .btn-primary").length === 1);
   check("B7 tabBar hien lai sau khi xong onboarding", !w.document.body.classList.contains("landing-on"));
 }
 {
   const { w } = loadWindow();
-  completeOne(w, "en", "cong-so", "four");
+  completeOne(w, "en", "four");
   check("B8 EN + kiem tra 4 ky nang: mo bai entryFour", w.eval("curLesson && curLesson.type") === "entryFour");
 }
 {
   const { w } = loadWindow();
-  completeOne(w, "en", "cong-so", "quick");
+  completeOne(w, "en", "quick");
   check("B9 EN + kiem tra nhanh: mo bai entryPlace", w.eval("curLesson && curLesson.type") === "entryPlace");
 }
 {
   const { w } = loadWindow();
-  completeOne(w, "zh", "y-te", "fresh");
+  completeOne(w, "zh", "fresh");
   check("B10 ZH + hoc tu dau: mo bai Pinyin dau (zhPh idx 0)", w.eval("curLesson && curLesson.type") === "zhPh" && w.eval("curLesson && curLesson.idx") === 0);
 }
 {
@@ -146,28 +151,39 @@ console.log("\n== Suite C: khong hien lai ==");
 
 /* ============ Suite D: Dang nhap/Dang ky toi dung man auth + hoc ngay voi tu cach khach ============ */
 console.log("\n== Suite D: dang nhap + hoc khach ==");
+/* v313: Dang nhap/Dang ky o man 3 wizard — di het man 1 + man 2 truoc khi bam. */
+function toStep3(w, track, start) {
+  click(w, '[data-onb1-track="' + (track || "en") + '"]');
+  click(w, "#onbOneGo");
+  click(w, '[data-onb1-start="' + (start || "fresh") + '"]');
+  click(w, "#onbOneGo");
+}
 {
   const { w } = loadWindow();
+  toStep3(w, "en", "fresh");
   click(w, "#onbOneLogin");
-  check("D1 nut Dang nhap mo the Tai khoan san co (co o nhap email + nut Dang nhap)", !!w.document.querySelector("#accEmail") && !!w.document.querySelector("#accLogin"));
+  check("D1 nut Dang nhap (man 3) mo the Tai khoan san co (co o nhap email + nut Dang nhap)", !!w.document.querySelector("#accEmail") && !!w.document.querySelector("#accLogin"));
   check("D2 dang o the Tai khoan thi khong bi man mo dau chan", !w.document.querySelector("#onbOneCard") && !w.document.querySelector("#landingAuth"));
 }
 {
   const { w } = loadWindow();
+  toStep3(w, "en", "fresh");
   click(w, "#onbOneSignup");
-  check("D3 nut Dang ky mo the Tai khoan san co (co nut Dang ky)", !!w.document.querySelector("#accEmail") && !!w.document.querySelector("#accSignup"));
+  check("D3 nut Dang ky (man 3) mo the Tai khoan san co (co nut Dang ky)", !!w.document.querySelector("#accEmail") && !!w.document.querySelector("#accSignup"));
 }
 {
   const { w } = loadWindow();
+  toStep3(w, "en", "fresh");
   click(w, "#onbOneLogin");
   w.eval("authState.user = {email: 'a@b.c'}; render();");
-  check("D4 dang nhap xong (gia lap): toi man onboarding 1 man, khong quay lai man auth", !!w.document.querySelector("#onbOneCard") && !w.document.querySelector("#landingAuth"));
-  completeOne(w, "en", "y-te", "fresh");
+  w.eval("go('home');");
+  check("D4 dang nhap xong (gia lap): ve man chinh thi wizard hien lai o man 3, khong quay lai man auth", !!w.document.querySelector("#onbOneCard") && !w.document.querySelector("#landingAuth") && !w.document.querySelector("#onbOneLogin"));
+  click(w, "#onbOneGo");
   check("D5 chon du xong vao bai hoc dau, het man onboarding", w.eval("curLesson") !== null && !w.document.querySelector("#onbOneCard"));
 }
 {
   const { w } = loadWindow();
-  completeOne(w, "en", "cong-so", "fresh");
+  completeOne(w, "en", "fresh");
   const user = w.eval("typeof authState !== 'undefined' ? authState.user : null");
   check("D6 khach hoan thanh 1 man: hoc ngay duoc ma khong can dang nhap (chua dang nhap, bai hoc dau da mo)", !user && w.eval("curLesson") !== null);
 }

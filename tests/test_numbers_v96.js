@@ -383,7 +383,7 @@ function sectionByH3(w, h3txt) {
 }
 
 /* ---- 16. Cache bump ---- */
-check("16 sw.js CACHE_VERSION len ielts-cache-v316; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v316"') >= 0);
+check("16 sw.js CACHE_VERSION len ielts-cache-v317; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v317"') >= 0);
 
 console.log("\nTONG NUMBERS v96: " + pass + " PASS, " + fail + " FAIL");
 if (failures.length) console.log("FAILURES: " + failures.join(" | "));

@@ -89,7 +89,7 @@ function crossCheck(w, tr, otherKho) {
 (function () {
   const w = loadWindow();
   const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("sw.js CACHE_VERSION da len ielts-cache-v316; SUA 11/12 v294: cache v293->v294", sw.includes('CACHE_VERSION = "ielts-cache-v316"'));
+  check("sw.js CACHE_VERSION da len ielts-cache-v317; SUA 11/12 v294: cache v293->v294", sw.includes('CACHE_VERSION = "ielts-cache-v317"'));
   check("G71 co du ham theo track", ["trackKey", "pinyinPlain", "trackSets", "trackPool", "isTypeable", "pickSetWords", "pickTypingWords", "buildRounds"].every(function (f) { return typeof w.G71[f] === "function"; }));
   check("G71.pinyinPlain bo dau thanh (nǐ hǎo -> ni hao)", ev(w, "G71.pinyinPlain('nǐ hǎo')") === "ni hao");
   check("G71.isTypeable: chu cai duoc, pinyin co khoang trang khong duoc, Hangul duoc", ev(w, "G71.isTypeable({type:'apple'})") === true && ev(w, "G71.isTypeable({type:'ni hao'})") === false && ev(w, "G71.isTypeable({type:'학생'})") === true);

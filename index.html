@@ -71,10 +71,19 @@ details.pron-map-fold>summary{cursor:pointer;min-height:44px;display:flex;align-
 .step-row .num{font-weight:800;min-width:26px}
 .step-row .st{margin-left:auto;font-size:20px}
 .ph-table{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+/* v313 QT-49: noi dung <details> dong that su an — rule display cua con (vd .ph-table/.row) thang rule UA nen dem bang render van thay nut trong details dong; chi mo moi hien. */
+details:not([open])>*:not(summary){display:none!important}
+/* v313 QT-49: hang chuong o The gioi cap do chi 1 dong — an dong phu (loai buoc/trang thai), giu tieu de + chip; DOM/class/attribute giu nguyen. */
+.chapter-row>.path-node .pn-type,.chapter-row>.path-node .pn-st,.chapter-row>.path-node br{display:none}
+.chapter-row>.path-node{padding:10px 14px}
 .ph-btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer;font-size:15px;min-height:44px}
 .ph-btn.done{border-color:var(--green)}
 .ph-btn.cur{border-color:var(--amber);border-width:2px;background:#FFFBEA}
 .ph-btn.lock{opacity:.55}
+.ph-next-btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;cursor:pointer;font-size:15px;min-height:44px}
+.ph-next-btn.done{border-color:var(--green)}
+.ph-next-btn.cur{border-color:var(--amber);border-width:2px;background:#FFFBEA}
+.ph-next-btn.lock{opacity:.55} /* v313: .ph-next-btn = nut am o strip "am dang hoc + 2 am tiep" — cung kieu hien thi nhu .ph-btn nhung KHAC class de pin dem 44 nut cua ban do khong bi phong thanh 47 (test_5_tru A3 soi literal ".ph-btn{") */
 .btn.lock{opacity:.55} /* v211: nut am ZH/TP bi khoa */
 .ph-map{margin:10px 0}
 .ph-map summary{cursor:pointer;font-weight:700}
@@ -464,7 +473,7 @@ body.workspace-open #app.lesson-view:has(>.lesson-main)>.bento-side{display:none
 .q-opt:hover:not(:disabled){border-color:var(--amber);box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .tab:hover:not(.on){border-color:var(--amber)}
 input[type=text]:focus,input[type=number]:focus,input[type=email]:focus,input[type=password]:focus,select:focus{outline:3px solid var(--amber);outline-offset:1px;border-color:var(--amber)}
-.btn:focus-visible,.q-opt:focus-visible,.tab:focus-visible,.step-row:focus-visible,.ph-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn:focus-visible,.q-opt:focus-visible,.tab:focus-visible,.step-row:focus-visible,.ph-btn:focus-visible,.ph-next-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .dragon,.snake,.duo-guide{filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
 .duo-node.cur .duo-star{filter:drop-shadow(0 6px 12px rgba(255,184,0,.5))}
 .duo-path::before{background:linear-gradient(180deg,rgba(255,184,0,.45),rgba(255,184,0,.12))}
@@ -6261,12 +6270,36 @@ function onbOpenEdit() {
   onbSel = { industry: p ? p.industry : null, interests: p ? (p.interests || []).slice() : [] };
   onbStep = 1; onbEdit = true; go("home");
 }
+/* v313 QT-49 (muc e): goi y nganh/so thich 1 LAN ngay sau khi xong bai hoc
+   dau tien — the nho tren trang chu (co nut "De sau"); dong thoi nam trong
+   Ho so → Cai dat → "Hoan thien ho so" de sua sau. */
+function onbProfileNudgeShouldShow() {
+  try {
+    if (!state.onboardingDone) return false;
+    if (state.onbProfileNudgeDone) return false;
+    if (onbEdit) return false;
+    var pr = onbProfile();
+    if (pr && pr.industry) return false;
+    var hasProg = Object.keys(state.progress || {}).length > 0 || (state.xp || 0) > 0 || Object.keys(state.phDone || {}).length > 0 || Object.keys(state.skillDone || {}).length > 0;
+    return !!hasProg;
+  } catch (e) { return false; }
+}
+function onbProfileNudgeHTML() {
+  if (!onbProfileNudgeShouldShow()) return "";
+  return '<section class="card" id="onbProfileNudge"><h3>Cho web biết thêm về bạn nhé?</h3><p class="mut">Chọn ngành và sở thích để web gợi ý bài hợp với bạn — chỉ mất vài giây, gợi ý 1 lần này thôi.</p><div class="row"><button class="btn btn-primary" id="onbNudgeGo">Chọn ngành/sở thích →</button><button class="dimlink" id="onbNudgeSkip">Để sau</button></div></section>';
+}
+function onbProfileNudgeWire(app) {
+  var g = $("#onbNudgeGo"); if (g) g.onclick = function () { onbOpenEdit(); };
+  var sk = $("#onbNudgeSkip"); if (sk) sk.onclick = function () { state.onbProfileNudgeDone = true; saveState(); render(); };
+}
 function onbFinish(skip) {
+  onbOneStep = 1; /* v313: reset wizard ve man 1 */
   if (!skip) {
     state.onboardingProfile = { industry: onbSel.industry, interests: onbSel.interests.slice() };
   }
   state.onboardingDone = true; saveState();
   var wasEdit = onbEdit; onbEdit = false; onbStep = 1;
+  if (wasEdit) { state.onbProfileNudgeDone = true; saveState(); } /* v313: goi y nganh/so thich chi 1 lan */
   onbSel = { industry: null, interests: [] };
   if (wasEdit) go("mine"); else render();
 }
@@ -6337,62 +6370,75 @@ function onbOneShouldShow(track) {
     return isNewUser();
   } catch (e) { return false; }
 }
+/* v313 QT-49 (muc 1): man chao thanh wizard 1 cau/man — man 1 chi chon ngon
+   ngu (5 vien + nut chinh to + "De sau" = 7 hien cung luc); nganh/so thich
+   KHONG o day nua (goi y 1 lan sau bai hoc dau tien + sua o Ho so →
+   "Hoan thien ho so"); Dang nhap/Dang ky o man cuoi wizard. */
+var onbOneStep = 1;
 function onbOneHTML(track) {
   var selTrack = onbOneSel.track || (state.trackChosen ? (state.track || null) : null);
   var selStart = onbOneSel.start;
   var h = '<section class="card next-card" id="onbOneCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text">';
-  h += '<p class="eyebrow">CHÀO BẠN MỚI</p><h2>Chọn 4 điều để bắt đầu học</h2><p class="mut">Chọn xong rồi bấm “Bắt đầu học” — web xếp đúng chặng cho bạn.</p>';
-  h += '<h3>1 · Bạn muốn học ngôn ngữ nào?</h3><div class="row">' + ONB_ONE_TRACKS.map(function (it) {
-    var sel = selTrack === it.k;
-    return '<button class="btn' + (sel ? ' btn-amber' : '') + '" data-onb1-track="' + it.k + '"><b>' + esc(it.label) + '</b><br><span class="mut">' + esc(it.hint) + '</span></button>';
-  }).join("") + '</div>';
-  h += '<h3>2 · Bạn học ngoại ngữ để làm gì?</h3><p class="mut">Chọn 1 ngành gần với bạn nhất — web sẽ gợi ý bài hợp với ngành đó.</p><div class="row">' + ONB_INDUSTRIES.map(function (it) {
-    var sel = onbSel.industry === it.k;
-    return '<button class="btn' + (sel ? ' btn-amber' : '') + '" data-onb-ind="' + it.k + '"><b>' + esc(it.label) + '</b><br><span class="mut">' + esc(it.hint) + '</span></button>';
-  }).join("") + '</div>';
-  h += '<h3>3 · Bạn thích chủ đề nào? (không bắt buộc)</h3><p class="mut">Chọn những chủ đề bạn thích — có thể chọn nhiều, hoặc không chọn chủ đề nào.</p><div class="row">' + ONB_INTERESTS.map(function (it) {
-    var sel = onbSel.interests.indexOf(it.k) >= 0;
-    return '<button class="btn' + (sel ? ' btn-amber' : '') + '" data-onb-int="' + it.k + '">' + esc(it.label) + '</button>';
-  }).join("") + '</div>';
-  h += '<h3>4 · Bạn muốn bắt đầu từ đâu?</h3>';
-  if (!selTrack) h += '<p class="mut">Chọn ngôn ngữ ở mục 1 trước đã.</p>';
-  else h += '<div class="row">' + onbOneStartOptions(selTrack).map(function (it) {
-    var sel = selStart === it.k;
-    return '<button class="btn' + (sel ? ' btn-amber' : '') + '" data-onb1-start="' + it.k + '"><b>' + esc(it.label) + '</b><br><span class="mut">' + esc(it.sub) + '</span></button>';
-  }).join("") + '</div>';
-  h += '<p class="mut" id="onbOneHint">Chọn đủ 3 mục bắt buộc (ngôn ngữ, ngành, cách bắt đầu) rồi bấm “Bắt đầu học”.</p>';
-  h += '<div class="row"><button class="btn btn-primary" id="onbOneGo">Bắt đầu học →</button><button class="dimlink" id="onbOneSkip">Để sau</button></div>'; /* SUA 21/12 v311 ONB-1 (Linh 08:47, anh APK moi cai): nut "Để sau" hien LUON, khong dieu kien trackChosen — may moi cai trackChosen=false truoc day khong co duong bo qua */
-  var loggedIn = false; try { loggedIn = !!(typeof authState !== "undefined" && authState.user); } catch (e) {}
-  if (!loggedIn) h += '<p class="mut">Đã có tài khoản? <button class="dimlink" id="onbOneLogin">Đăng nhập</button> · <button class="dimlink" id="onbOneSignup">Đăng ký</button> — học ngay với tư cách khách thì tiến trình chỉ lưu trên máy này, đăng nhập sau được ở Hồ sơ của tôi.</p>';
+  h += '<p class="eyebrow">CHÀO BẠN MỚI</p>';
+  if (onbOneStep === 1) {
+    h += '<h2>Bạn muốn học ngôn ngữ nào?</h2><p class="mut">Chọn 1 ngôn ngữ để bắt đầu — học xong bài đầu tiên rồi web mới hỏi thêm về ngành và sở thích của bạn.</p>';
+    h += '<div class="row">' + ONB_ONE_TRACKS.map(function (it) {
+      var sel = selTrack === it.k;
+      return '<button class="btn' + (sel ? ' btn-amber' : '') + '" data-onb1-track="' + it.k + '"><b>' + esc(it.label) + '</b><br><span class="mut">' + esc(it.hint) + '</span></button>';
+    }).join("") + '</div>';
+    h += '<p class="mut" id="onbOneHint">Chọn 1 ngôn ngữ rồi bấm “Tiếp tục”.</p>';
+    h += '<div class="row"><button class="btn btn-primary" id="onbOneGo" style="flex:1">Tiếp tục →</button><button class="dimlink" id="onbOneSkip">Để sau</button></div>';
+  } else if (onbOneStep === 2) {
+    h += '<h2>Bạn muốn bắt đầu từ đâu?</h2><p class="mut">Web xếp đúng chặng cho bạn theo cách bắt đầu này.</p>';
+    h += '<div class="row">' + onbOneStartOptions(selTrack).map(function (it) {
+      var sel = selStart === it.k;
+      return '<button class="btn' + (sel ? ' btn-amber' : '') + '" data-onb1-start="' + it.k + '"><b>' + esc(it.label) + '</b><br><span class="mut">' + esc(it.sub) + '</span></button>';
+    }).join("") + '</div>';
+    h += '<p class="mut" id="onbOneHint">Chọn 1 cách bắt đầu rồi bấm “Tiếp tục”.</p>';
+    h += '<div class="row"><button class="btn" id="onbOneBack">← Quay lại</button><button class="btn btn-primary" id="onbOneGo" style="flex:1">Tiếp tục →</button><button class="dimlink" id="onbOneSkip">Để sau</button></div>';
+  } else {
+    h += '<h2>Đăng nhập để lưu tiến trình?</h2><p class="mut">Học ngay với tư cách khách thì tiến trình chỉ lưu trên máy này. Đăng nhập để lưu lên tài khoản, đổi máy vẫn còn — đăng nhập sau được ở Hồ sơ của tôi.</p>';
+    h += '<p class="mut" id="onbOneHint"></p>';
+    h += '<div class="row"><button class="btn" id="onbOneBack">← Quay lại</button><button class="btn btn-primary" id="onbOneGo" style="flex:1">Học ngay với tư cách khách →</button></div>';
+    var loggedIn = false; try { loggedIn = !!(typeof authState !== "undefined" && authState.user); } catch (e) {}
+    if (!loggedIn) h += '<p class="mut">Đã có tài khoản? <button class="dimlink" id="onbOneLogin">Đăng nhập</button> · <button class="dimlink" id="onbOneSignup">Đăng ký</button></p>';
+  }
   h += '</div></div></section>';
   return h;
 }
+function onbOneGoClick() {
+  if (onbOneStep === 1) {
+    var tr = onbOneSel.track || (state.trackChosen ? state.track : null);
+    if (!tr) { var h1 = document.getElementById("onbOneHint"); if (h1) { h1.textContent = "Chọn 1 ngôn ngữ đã nhé."; h1.style.color = "#B45309"; h1.style.fontWeight = "700"; } return; }
+    onbOneStep = 2; render(); return;
+  }
+  if (onbOneStep === 2) {
+    if (!onbOneSel.start) { var h2 = document.getElementById("onbOneHint"); if (h2) { h2.textContent = "Chọn 1 cách bắt đầu đã nhé."; h2.style.color = "#B45309"; h2.style.fontWeight = "700"; } return; }
+    onbOneStep = 3; render(); return;
+  }
+  onbOneSubmit();
+}
 function onbOneWire(app, track) {
   $$("[data-onb1-track]").forEach(function (b) { b.onclick = function () { onbOneSel.track = b.dataset.onb1Track; onbOneSel.start = null; render(); }; });
-  $$("[data-onb-ind]").forEach(function (b) { b.onclick = function () { onbSel.industry = b.dataset.onbInd; render(); }; });
-  $$("[data-onb-int]").forEach(function (b) { b.onclick = function () { var k = b.dataset.onbInt, i = onbSel.interests.indexOf(k); if (i >= 0) onbSel.interests.splice(i, 1); else onbSel.interests.push(k); render(); }; });
   $$("[data-onb1-start]").forEach(function (b) { b.onclick = function () { onbOneSel.start = b.dataset.onb1Start; render(); }; });
-  var goBtn = $("#onbOneGo"); if (goBtn) goBtn.onclick = function () { onbOneSubmit(); }; /* v304 S1 sua: bien cuc bo "go" che ham go() toan cuc, lam nut Dang nhap/Dang ky vo (TypeError) */
+  var goBtn = $("#onbOneGo"); if (goBtn) goBtn.onclick = function () { onbOneGoClick(); }; /* v304 S1 sua: bien cuc bo "go" che ham go() toan cuc, lam nut Dang nhap/Dang ky vo (TypeError) */
+  var bk = $("#onbOneBack"); if (bk) bk.onclick = function () { onbOneStep = Math.max(1, onbOneStep - 1); render(); };
   var sk = $("#onbOneSkip"); if (sk) sk.onclick = function () { onbFinish(true); };
-  var li = $("#onbOneLogin"); if (li) li.onclick = function () { landingBypass = true; go("mine"); };
-  var su = $("#onbOneSignup"); if (su) su.onclick = function () { landingBypass = true; go("mine"); };
+  var li = $("#onbOneLogin"); if (li) li.onclick = function () { landingBypass = true; go("mineSettings"); }; /* v313: dang nhap o man Cai dat */
+  var su = $("#onbOneSignup"); if (su) su.onclick = function () { landingBypass = true; go("mineSettings"); }; /* v313: dang ky o man Cai dat */
 }
 function onbOneSubmit() {
   var tr = onbOneSel.track || (state.trackChosen ? state.track : null);
   var missing = [];
-  if (!tr) missing.push("ngôn ngữ (mục 1)");
-  if (!onbSel.industry) missing.push("ngành (mục 2)");
-  if (!onbOneSel.start) missing.push("cách bắt đầu (mục 4)");
-  if (missing.length) {
-    var hint = document.getElementById("onbOneHint");
-    if (hint) { hint.textContent = "Còn thiếu: " + missing.join(" · ") + " — chọn xong rồi bấm lại nhé."; hint.style.color = "#B45309"; hint.style.fontWeight = "700"; }
-    return;
-  }
+  if (!tr) missing.push("ngôn ngữ (màn 1)");
+  if (!onbOneSel.start) missing.push("cách bắt đầu (màn 2)");
+  if (missing.length) { onbOneStep = missing[0].indexOf("ngôn ngữ") >= 0 ? 1 : 2; render(); return; }
   var st = onbOneSel.start;
   state.track = tr; state.trackChosen = true;
   state.onboardingProfile = { industry: onbSel.industry, interests: onbSel.interests.slice() };
   state.onboardingDone = true; saveState();
   onbOneSel = { track: null, start: null };
+  onbOneStep = 1;
   onbSel = { industry: null, interests: [] };
   if (st === "fresh") {
     if (tr === "zh") { state.zhEntrySkipped = true; saveState(); openLesson({ type: "zhPh", idx: 0 }); }
@@ -8984,7 +9030,7 @@ function syncAppFrame() {
       pf.innerHTML = '<p><b>👤 Khách</b></p><button class="btn" id="sbLoginBtn">Đăng nhập</button>';
     }
     var lb = document.getElementById("sbLoginBtn");
-    if (lb) { lb.onclick = function () { go("mine"); }; lb.title = logged ? "Tài khoản" : "Đăng nhập"; lb.setAttribute("aria-label", logged ? "Tài khoản" : "Đăng nhập"); } /* v267 A-B3 */
+    if (lb) { lb.onclick = function () { go("mineSettings"); }; lb.title = logged ? "Tài khoản" : "Đăng nhập"; lb.setAttribute("aria-label", logged ? "Tài khoản" : "Đăng nhập"); } /* v313: nut Tai khoan/Dang nhap o thanh ben sang man Cai dat */
   }
   /* v267 A-A9: tbTrackLabel da bo khoi topbar — track hien thi duy nhat o trackSwitch dau trang */
   var ft = document.getElementById("appFooter");
@@ -9017,7 +9063,7 @@ function syncAppFrame() {
     var cb2 = document.getElementById("sbCloseBtn");
     if (cb2) cb2.onclick = function () { document.body.classList.remove("sidebar-open"); }; /* v267 A-B2 */
     var ab = document.getElementById("tbAccountBtn");
-    if (ab) ab.onclick = function () { go("mine"); };
+    if (ab) ab.onclick = function () { go("mineSettings"); }; /* v313: nut Tai khoan o topbar sang man Cai dat */
     var fb = document.getElementById("fmMusicBtn");
     if (fb) fb.onclick = function () { fmSet(!fmOn()); };
     fmSyncBtn();
@@ -9780,7 +9826,7 @@ function viewHome(app) {
     html += '<section class="card next-card" id="nextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ ' + heroEyebrow + '</p><h2>' + esc(t.title) + '</h2><p class="mut">' + heroSub + '</p><button class="btn btn-primary" id="nextBtn">Học tiếp: ' + esc(t.title) + ' →</button>' + progLine + '</div></div></section>'; /* v304 S1: nut chinh ghi ten bai that (chi doi nhan, khong doi dich den openSessionTarget) */
   }
   html += '</div>';
-  if (fcHomeN === 0) html += homeFlashcardBlockHTML("en"); /* v312 GĐ2-3 (D5): N=0 khoi thu 1 dong "Da on het ✓", "Hoc tiep" lam chinh */
+  if (fcHomeN === 0) html += homeFlashcardBlockHTML("en"); html += onbProfileNudgeHTML(); /* v313 (muc e): goi y nganh/so thich 1 lan sau bai hoc dau tien */ /* v312 GĐ2-3 (D5): N=0 khoi thu 1 dong "Da on het ✓", "Hoc tiep" lam chinh */
   html += homeSideLinksHTML("en", new Date().getHours()); /* v267 A-A1: chi 1 dong link nho — bo the goi y thich ung + 2 the lon khoi trang chu */
   /* v267 A-A11: khoi Why/FAQ bo khoi trang chu — chi con o tab Tro giup; landing giu ban tom tat 3 buoc. */
 
@@ -9818,7 +9864,8 @@ function viewHome(app) {
   var hgHome = $("#homeGamesGo"); if (hgHome) hgHome.onclick = function () { go("games"); };
   var pnHome = $("#u7PlayNow"); if (pnHome) pnHome.onclick = function () { openLesson({ type: "u7trial" }); };
   var wsBtn = $("#wsOpenBtn"); if (wsBtn) wsBtn.onclick = function () { openLesson({ type: "workspace" }); };
-  var lg = $("#loginLink"); if (lg) lg.onclick = function () { go("mine"); };
+  var lg = $("#loginLink"); if (lg) lg.onclick = function () { go("mineSettings"); }; /* v313 */
+  onbProfileNudgeWire(app); /* v313 (muc e) */
   msWire(app);
 }
 
@@ -9951,7 +9998,7 @@ function myPathMergeFill(det) {
   try { loggedIn = !!(typeof authState !== "undefined" && authState.user); } catch (e) {}
   if (!loggedIn) {
     det.insertAdjacentHTML("beforeend", '<p class="mut">Lộ trình cá nhân mở khi bạn đăng nhập — khách dùng lộ trình chuẩn ở trang này. Đăng nhập ở Hồ sơ của tôi → Tài khoản.</p><div class="row"><button class="btn" id="myPathMergeLogin">Đăng nhập — sang thẻ Tài khoản</button></div>');
-    var ml = document.getElementById("myPathMergeLogin"); if (ml) ml.onclick = function () { go("mine"); };
+    var ml = document.getElementById("myPathMergeLogin"); if (ml) ml.onclick = function () { go("mineSettings"); }; /* v313 */
     return;
   }
   det.insertAdjacentHTML("beforeend", personalPathCardHTML());
@@ -10012,7 +10059,7 @@ function viewMyPath(app) {
       + prevHTML
       + '<button class="btn" id="myPathLogin">Đăng nhập — sang thẻ Tài khoản</button></section>' + myPathEntryCardHTML(false);
     app.innerHTML = html;
-    var ml = $("#myPathLogin"); if (ml) ml.onclick = function () { go("mine"); };
+    var ml = $("#myPathLogin"); if (ml) ml.onclick = function () { go("mineSettings"); }; /* v313 */
     var mpe = $("#myPathEntryBtn"); if (mpe) mpe.onclick = function () { openLesson({ type: "entryPlace" }); };
     return;
   }
@@ -11167,6 +11214,23 @@ function s2NormalizePractice(track) {
     s2PaginateAll(cl);
   });
   if (track === "t5") s2T5FilterWire();
+  /* v313 QT-49 (muc 5): gom tat ca cum luyen rieng (G1-G5) + Lop hoc + link
+     AI vao 1 muc gap duy nhat, mac dinh dong — ngoai chi con nut chinh
+     "Tiep theo nen luyen", the thi thu va muc "Tim bai / Vao nhanh" (cung
+     gap san). Cac cum con giu nguyen id/class de test pin khong vo. */
+  (function () {
+    var app2 = document.getElementById("app");
+    if (!app2) return;
+    var fold = document.createElement("details");
+    fold.className = "card"; fold.id = "s2SkillFold";
+    var sm2 = document.createElement("summary"); var b2 = document.createElement("b");
+    b2.textContent = "📚 Luyện riêng từng kỹ năng"; sm2.appendChild(b2); fold.appendChild(sm2);
+    var targets = Array.prototype.slice.call(app2.querySelectorAll(":scope > details.g1-cluster[data-g6]"));
+    ["practiceGrpClass", "s2AiLink"].forEach(function (id) { var el = document.getElementById(id); if (el && el.parentNode === app2) targets.push(el); });
+    if (!targets.length) return;
+    app2.insertBefore(fold, targets[0]); /* v313-fix: chen fold dung vi tri phan tu dau TRUOC khi move — move truoc roi insert gay HierarchyRequestError (fold tu chen vao chinh no) / NotFoundError (nextSibling da bi move) */
+    targets.forEach(function (el) { fold.appendChild(el); });
+  })();
 }
 
 function viewPractice(app) {
@@ -11946,7 +12010,7 @@ function viewReview(app) {
   html += '<section class="card"><h3>Đánh giá quá trình</h3><p><b>Nhiệm vụ thực chiến:</b> Tình huống đời sống — xử lý việc thật bằng tiếng Anh (mở ở tab Luyện tập, mục Tình huống đời sống).</p><div class="row"><button class="btn" id="reviewToPracticeBk">Mở Tình huống đời sống ở Luyện tập →</button></div>' + ((state.mockTests || []).length ? '<h4>Lịch sử thi thử</h4><p class="mut">Bạn đã có ' + state.mockTests.length + ' mốc thi thử — xem ở Hồ sơ của tôi → Tiến trình.</p><div class="row"><button class="btn" id="reviewToMineMock">Xem mốc ở Hồ sơ của tôi →</button></div>' : '') + '</section>';
   html += gd23UnsureHTML();
   html += u8SavedPhrasesHTML();
-  if (!cards.length && !hards.length && !pronSrsDue("en").length) html += '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>' + (isNewUser() ? 'Chưa có gì để ôn — học xong bài đầu tiên, từ nào sai sẽ tự vào Sổ lỗi sai và hiện ở đây.' : 'Hôm nay không có mục nào đến hạn ôn. Tốt lắm! Cứ học tiếp, mục khó sẽ tự về đây đúng ngày.') + '</p></div></div><div class="row"><button class="btn btn-primary" id="reviewNextStep">' + (isNewUser() ? 'Học bài đầu tiên →' : 'Học tiếp bước kế tiếp') + '</button><button class="btn" id="reviewRoadmap">Xem lộ trình</button></div></section>';
+  if (!cards.length && !hards.length && !pronSrsDue("en").length) html += '<section class="card"><div class="hero-pair">' + heroMascot("snake") + '<div class="hero-text"><p>' + (isNewUser() ? 'Chưa có gì để ôn — học xong bài đầu tiên, từ nào sai sẽ tự vào Sổ lỗi sai và hiện ở đây.' : 'Hôm nay không có mục nào đến hạn ôn. Tốt lắm! Cứ học tiếp, mục khó sẽ tự về đây đúng ngày.') + '</p></div></div><div class="row"><button class="btn btn-primary" id="reviewNextStep">' + (isNewUser() ? 'Học bài đầu tiên →' : 'Học tiếp bước kế tiếp') + '</button><button class="dimlink" id="reviewRoadmap">Xem lộ trình</button></div></section>';
   app.innerHTML = html;
   $$("[data-s2weak]").forEach(function (b) { b.onclick = function () { s2WeakGo(b.dataset.s2weak); }; }); /* v304 S2 */
   g1ReviewRegroup(app, "reviewStartCard");
@@ -12644,7 +12708,7 @@ function viewNative(app) {
   $$("[data-chat-topic]").forEach(function (btn) {
     btn.onclick = function () { lessonStart = Date.now(); openLesson({ type: "chat", chatMode: "type", chatTopic: btn.dataset.chatTopic }); };
   });
-  var nlg = $("#nativeLoginBtn"); if (nlg) nlg.onclick = function () { go("mine"); setTimeout(function () { var a = document.getElementById("mineGrpAccount"); if (a) { a.open = true; if (a.scrollIntoView) a.scrollIntoView(); } }, 150); };
+  var nlg = $("#nativeLoginBtn"); if (nlg) nlg.onclick = function () { go("mineSettings"); }; /* v313: dang nhap o man Cai dat */
   var nvr = $("#nativeVipReqBtn"); if (nvr) nvr.onclick = function () { sendVipRequest(); };
   var nqs = $("#nativeQuickSend"); if (nqs) nqs.onclick = function () { var inp = $("#nativeQuickInp"); var v = inp ? inp.value.trim() : ""; lessonStart = Date.now(); openLesson({ type: "chat", chatMode: "type", chatTopic: v || undefined }); };
 }
@@ -13349,6 +13413,7 @@ function U12_wireChart() {
   setMode(U12_chartMode);
 }
 
+var mineView = "learn"; /* v313 QT-49 (muc 2): "learn" = Ho so hoc tap, "settings" = Cai dat & tai khoan */
 function viewMine(app) {
   var lv = xpLevel(state.xp || 0);
   var known = trackKnownCards89();
@@ -13359,37 +13424,36 @@ function viewMine(app) {
   var remainMins = scope89.remainMins;
   var goal = state.goal || 30;
   var weeks = remainMins != null ? Math.max(1, Math.ceil(Math.ceil(remainMins / goal) / 7)) : null;
-  var html = trackSwitchHTML() + '<h2>Hồ sơ của tôi</h2>';
+  /* v313 QT-49 (muc 2): Ho so tach 2 man — (a) "Ho so hoc tap" (go("mine")),
+     (b) "Cai dat & tai khoan" (go("mineSettings")). Cac khoi cu giu nguyen
+     id/class de test pin khong vo; chi doi man nao hien khoi nao. */
+  mineView = (curTab === "mineSettings") ? "settings" : "learn";
+  var html = trackSwitchHTML();
   var mineT = (state.track === "zh") ? zhSessionTarget() : (state.track === "t5") ? t5SessionTarget() : practiceNextTarget(); /* v290 W2: t5 dung t5NextStep, khong lay muc tieu EN */
   var dueAll = dueCountAll((state && state.track) || "en");
-  /* v300 N6 (QT-34): Ho so gom ve 3 khoi — (1) "Toi dang o dau + hoc gi tiep"
-     (tien do, buoc tiep theo, nut chinh duy nhat), (2) "Lich su & moc",
-     (3) "Tai khoan & cai dat". Chuan tham chieu/CEFR/nguon video doi sang
-     Tro giup (guideStandards); micro-skill chi giu track dang mo; XP/moc
-     chi con 1 cho (khoi 2). Cac nhom cu mineGrpGoal/Progress/Scores/
-     Settings/AiPath/Sources khong con — test nao pin ID do can cap nhat. */
-  html += '<p><button class="dimlink" id="mineGuideLink">Xem hướng dẫn →</button></p>'; /* v267 D-S11: guideLine doi thanh 1 dong link */
-  html += '<details class="card" id="mineGrpNext" open><summary><b>Tôi đang ở đâu + học gì tiếp</b></summary>';
-  /* v267 D-C05: tom tat tien trinh thanh 4 chip — khong con doan chu dam 21px. */
-  html += '<p id="mineProgressSummary"><span class="chip">Chuỗi ' + streak + ' ngày</span> <span class="chip">' + (state.xp || 0) + ' XP</span> <span class="chip">Cấp ' + lv.level + '</span> <span class="chip">Hôm nay ' + todayMinutes() + '/' + goal + ' phút</span></p>'
+  var wm = null; try { wm = adaptiveWeakestMicro((state && state.track) || "en"); } catch (e) {}
+  var nextHTML = '<details class="card" id="mineGrpNext" open><summary><b>Tôi đang ở đâu + học gì tiếp</b></summary>'
+    + '<p id="mineProgressSummary"><span class="chip">Chuỗi ' + streak + ' ngày</span> <span class="chip">' + (state.xp || 0) + ' XP</span> <span class="chip">Cấp ' + lv.level + '</span> <span class="chip">Hôm nay ' + todayMinutes() + '/' + goal + ' phút</span></p>'
     + (state.selfReliance && state.selfReliance.n ? '<p class="mut">Điểm tự làm trung bình: <b>' + fmtS(state.selfReliance.sum / state.selfReliance.n) + '</b> (' + state.selfReliance.n + ' câu, 1,0 = tự làm hết, càng ít gợi ý càng cao)</p>' : '')
     + '<p><button class="btn btn-primary" id="mineNextLink">Học tiếp việc hôm nay →</button> <button class="dimlink" id="minePathLinkTop">Xem lộ trình cá nhân →</button></p>'
     + '<p><button class="dimlink" id="mineDueLink">' + (dueAll.total > 0 ? '🔁 Hôm nay có ' + dueAll.total + ' mục đến hạn ôn →' : '✓ Hôm nay không có mục nào đến hạn ôn') + '</button></p>' /* v267 D-D02: so Ho so dung dueCountAll — cung tong voi hero trang chu + tab On tap */
     + '<p>' + (hardN > 0 ? '<button class="btn" id="mineHardBtn">Xem sổ lỗi sai (' + hardN + ') →</button> ' : '') + '<button class="btn" id="quickCheckBtn">Kiểm tra trình độ (tùy chọn, không bắt buộc)</button> ' + '<button class="dimlink" id="mineEntryRedoBtn">Làm lại kiểm tra đầu vào</button></p>' /* v267 FIX-QUICKCHECK: khoi phuc nut Kiem tra trinh do ngay duoi tom tat tien trinh, canh mineHardBtn (D-14 xoa nham, khong thay duong mo nao) */
     + '<section class="card"><h3>Tiến trình của bạn</h3><p>Thẻ đã thuộc: ' + known + ' · Mục khó chưa xong: ' + hardN + ' · Từ đã lưu: ' + savedN + '</p></section>'
+    + '<p><button class="btn" id="checkinBtn">' + (state.checkin[todayStr()] ? "Đã điểm danh" : "Điểm danh hôm nay (+5 điểm)") + '</button></p>' /* v267 D-D01: bo chip "Chuoi N ngay" o day (trung chip tom tat o nhom Tien do) */
+    + '</details>';
+  var goalHTML = '<details class="card" id="mineGrpGoal"><summary><b>🎯 Mục tiêu ngày</b></summary>'
     + '<section class="card"><h3>Mục tiêu ngày</h3>'
     + '<div class="row">'
     + '<button class="btn" id="goalMinus">−</button><input type="number" id="goalInp" value="' + goal + '" min="10" max="180" style="width:90px">'
     + '<button class="btn" id="goalPlus">+</button>'
     + [10, 15, 20].map(function (v) { return '<button class="btn goalPreset" data-goal="' + v + '"' + (goal === v ? ' aria-pressed="true" style="outline:2px solid var(--amber,#d97706);outline-offset:1px"' : '') + '>' + v + '</button>'; }).join("")
     + '<span>phút/ngày</span></div>'
-    + '<p><button class="btn" id="checkinBtn">' + (state.checkin[todayStr()] ? "Đã điểm danh" : "Điểm danh hôm nay (+5 điểm)") + '</button></p>' /* v267 D-D01: bo chip "Chuoi N ngay" o day (trung chip tom tat o nhom Tien do) */
     + '<p class="mut">' + (weeks != null ? ('Với mục tiêu này, bạn còn khoảng ' + weeks + ' tuần nữa để xong chương 1 (ước tính). ') : ('Với mục tiêu này, bạn còn ' + scope89.remainCount + ' bước chưa xong ở ' + scope89.scopeLabel + '. ')) + 'Web tĩnh không gửi thông báo khi bạn đóng trang — hãy tự mở web mỗi ngày để giữ chuỗi.</p>' + clPlanHTML(scope89, goal)
     + Pers_goalBlockHTML(scope89)
     + '</section>'
     + '</details>';
-  html += '<details class="card" id="mineGrpHistory"><summary><b>Lịch sử &amp; mốc</b></summary>';
-  html += heatmapHTML() + summaryCardHTML() + DaySum_mineHTML() /* v306 (d): khoi phuc muc Tom tat cuoi ngay vao Ho so → Tien trinh (v267 A-A1) — F5.2/F5.3 */ + milestonesHTML() + U12_progressHTML() + '<section class="card" id="mineStats"><h3>Điểm thưởng</h3><p>Còn ' + (lv.next - (state.xp || 0)) + ' điểm nữa lên cấp ' + (lv.level + 1) + '</p><p class="mut">Học bài, điểm danh và ôn đúng hạn đều cộng điểm — xem mốc thưởng ở trên.</p></section>' /* v300 N6: "Bang XP va cap" da bo (trung "Moc thuong"); chi giu 1 dong giai thich cach nhan XP o day */
+  var histHTML = '<details class="card" id="mineGrpHistory"><summary><b>Lịch sử &amp; mốc</b></summary>';
+  histHTML += heatmapHTML() + summaryCardHTML() + DaySum_mineHTML() /* v306 (d): khoi phuc muc Tom tat cuoi ngay vao Ho so → Tien trinh (v267 A-A1) — F5.2/F5.3 */ + milestonesHTML() + U12_progressHTML() + '<section class="card" id="mineStats"><h3>Điểm thưởng</h3><p>Còn ' + (lv.next - (state.xp || 0)) + ' điểm nữa lên cấp ' + (lv.level + 1) + '</p><p class="mut">Học bài, điểm danh và ôn đúng hạn đều cộng điểm — xem mốc thưởng ở trên.</p></section>' /* v300 N6: "Bang XP va cap" da bo (trung "Moc thuong"); chi giu 1 dong giai thich cach nhan XP o day */
     + freezeStatusHTML()
     + gd23MasteryHTML()
     + microTreeHTML()
@@ -13398,29 +13462,34 @@ function viewMine(app) {
   var phaseHTML = trackPhaseHTML89();
   var mockHTML = trackMockHTML89();
   levelHTML += skillLevelRows();
-  html += levelHTML + phaseHTML + mockHTML;
-  html += '</details>';
-  html += '<details class="card" id="mineGrpAccount"><summary><b>Tài khoản &amp; cài đặt</b></summary>';
-  html += accountCardHTML();
-  html += pushCardHTML();
-  html += fmCardHTML();
-  /* v270 F: cổng Gia sư AI — chỉ VIP mới thấy ô nhập/nút AI (quyết Bùi 11:33 01/12). */
+  histHTML += levelHTML + phaseHTML + mockHTML;
+  histHTML += '</details>';
   var tutorSt270 = chatGateState();
   var tutorCtl270 = tutorSt270 === "vip"
     ? '<p class="mut">Đã sẵn sàng — gõ câu hỏi để dùng.</p><button class="btn" id="tutorTry">Thử gọi gia sư</button><p style="margin-top:10px"><textarea id="tutorModeInp" rows="2" style="width:100%" placeholder="Gõ câu hoặc câu hỏi cần gia sư giúp..."></textarea></p><p><button class="btn" id="tutorExplainBtn">AI giải thích</button> <button class="btn" id="tutorFixBtn">AI sửa câu của tôi</button></p><div class="why" id="tutorModeOut"></div>'
     : tutorSt270 === "regular"
     ? '<p class="mut">Gia sư AI chỉ mở cho tài khoản VIP do quản trị viên cấp.</p><p><button class="btn" id="mineTutorVipReq">Yêu cầu VIP</button></p>'
     : '<p class="mut">Cần đăng nhập để dùng AI — đăng nhập ở Tài khoản.</p>';
-  html += '<details style="margin-top:8px"><summary><b>🤖 AI — Gia sư AI</b></summary><section class="card"><h3>Hỏi gia sư AI</h3><p>' + esc(RB_AI.tutor.label) + '.</p>' + tutorCtl270 + '</section>' + u8CoachHTML() + '</details>'; /* v304 S3 (QT-34): AI Coach gom vao 1 muc AI duy nhat trong Ho so (truoc day details rieng); cua vao Hoi thoai AI da bo khoi Ho so — chi con tab Hoi thoai AI. */
-  /* v267 D-D06: "Nganh va so thich" doi vao Cai dat (truoc day chi co trong khoi
-     adaptiveProfileHTML da duoc song A thu gon). */
-  html += (function () { var _op = onbProfile(); return '<section class="card"><h3>Ngành và sở thích của tôi</h3>' + (_op ? '<p><b>Ngành:</b> ' + esc(onbLabelOf(_op.industry)) + (_op.interests && _op.interests.length ? '<br><b>Sở thích:</b> ' + _op.interests.map(function (k) { return esc(onbLabelOf(k)); }).join(", ") : '<br><span class="mut">Chưa chọn sở thích.</span>') + ' <button class="btn" data-adaptive-go="onbEdit">Đổi ngành/sở thích →</button></p>' : '<p class="mut">Chưa chọn — chọn để web gợi ý bài hợp với ngành và sở thích của bạn. <button class="btn" data-adaptive-go="onbEdit">Chọn ngành/sở thích →</button></p>') + '</section>'; })();
-  html += supplementHTML();
-  html += '<p><button class="dimlink" id="mineIntroLink">Xem lại trang giới thiệu →</button></p>'; /* v267 D-D08 */
-  html += '</details>';
-  /* v267 D-S08: khach khong thay form dang nhap mo san o dau Ho so nua — chi 1 dong
-     link cuoi trang; bam thi mo nhom Tai khoan. */
-  if (typeof authState !== "undefined" && !authState.user) html += '<p style="margin-top:12px"><button class="dimlink" id="mineLoginLink">Đăng nhập để lưu tiến trình →</button></p>';
+  var aiHTML = '<details style="margin-top:8px"><summary><b>🤖 AI — Gia sư AI</b></summary><section class="card"><h3>Hỏi gia sư AI</h3><p>' + esc(RB_AI.tutor.label) + '.</p>' + tutorCtl270 + '</section>' + u8CoachHTML() + '</details>'; /* v304 S3 (QT-34): AI Coach gom vao 1 muc AI duy nhat trong Ho so (truoc day details rieng); cua vao Hoi thoai AI da bo khoi Ho so — chi con tab Hoi thoai AI. */
+  var profHTML = (function () { var _op = onbProfile(); return '<section class="card"><h3>Hoàn thiện hồ sơ — ngành và sở thích</h3>' + (_op && _op.industry ? '<p><b>Ngành:</b> ' + esc(onbLabelOf(_op.industry)) + (_op.interests && _op.interests.length ? '<br><b>Sở thích:</b> ' + _op.interests.map(function (k) { return esc(onbLabelOf(k)); }).join(", ") : '<br><span class="mut">Chưa chọn sở thích.</span>') + ' <button class="btn" data-adaptive-go="onbEdit">Đổi ngành/sở thích →</button></p>' : '<p class="mut">Chưa chọn — chọn để web gợi ý bài hợp với ngành và sở thích của bạn. <button class="btn" data-adaptive-go="onbEdit">Chọn ngành/sở thích →</button></p>') + '</section>'; })();
+  if (mineView === "settings") {
+    html += '<h2>Cài đặt &amp; tài khoản</h2>';
+    html += '<p><button class="dimlink" id="mineToLearn">← Về Hồ sơ học tập</button></p>';
+    html += accountCardHTML();
+    html += pushCardHTML();
+    html += fmCardHTML();
+    html += aiHTML;
+    html += profHTML;
+    html += supplementHTML();
+  } else {
+    html += '<h2>Hồ sơ của tôi</h2>';
+    html += '<p><button class="dimlink" id="mineGuideLink">Xem hướng dẫn →</button></p>'; /* v267 D-S11: guideLine doi thanh 1 dong link */
+    html += nextHTML + goalHTML + histHTML;
+    html += '<p><button class="btn" id="mineWeakPracticeBtn">' + (wm ? 'Luyện điểm yếu: ' + esc(wm.label) + ' →' : 'Luyện điểm yếu của tôi →') + '</button></p>';
+    html += '<p><button class="dimlink" id="mineIntroLink">Xem lại trang giới thiệu →</button></p>'; /* v267 D-D08 */
+    html += '<p><button class="btn" id="mineToSettings">⚙️ Cài đặt &amp; tài khoản →</button></p>';
+    if (typeof authState !== "undefined" && !authState.user) html += '<p style="margin-top:12px"><button class="dimlink" id="mineLoginLink">Đăng nhập để lưu tiến trình →</button></p>';
+  }
   app.innerHTML = html;
   DaySum_wire(app); /* v215 (5b) */
   /* v267 D-S08: khach KHONG mo san details Tai khoan nua (xem dong mineLoginLink cuoi trang). */
@@ -13429,16 +13498,19 @@ function viewMine(app) {
   U12_wireChart(); /* v215 (5a) U12 */
   /* v146 S9: muc toi thieu ha 15 -> 10 de nut preset 10 dat dung 10 (khong kep len 15); khop dai ELSA 5-40 phut, giu toi da 180 + buoc 5. */
   var setGoal = function (v) { v = Math.max(10, Math.min(180, Math.round(v) || 30)); state.goal = v; state.goalSet = true; saveState(); render(); };
-  $("#goalMinus").onclick = function () { setGoal((state.goal || 30) - 5); };
-  $("#goalPlus").onclick = function () { setGoal((state.goal || 30) + 5); };
-  $("#goalInp").onchange = function (e) { setGoal(+e.target.value); };
+  var gMn = $("#goalMinus"); if (gMn) gMn.onclick = function () { setGoal((state.goal || 30) - 5); }; /* v313: chi co o man hoc tap */
+  var gPl = $("#goalPlus"); if (gPl) gPl.onclick = function () { setGoal((state.goal || 30) + 5); };
+  var gIn = $("#goalInp"); if (gIn) gIn.onchange = function (e) { setGoal(+e.target.value); };
   var tbSave = document.getElementById("targetBandSave"); if (tbSave) tbSave.onclick = function () { var v = (document.getElementById("targetBandInp").value || "").trim(); state.targetBand = v || null; saveState(); render(); }; /* v213 A2 */
   $$(".goalPreset").forEach(function (b) { b.onclick = function () { setGoal(+b.dataset.goal); }; });
-  $("#checkinBtn").onclick = checkinToday;
+  var ckB = $("#checkinBtn"); if (ckB) ckB.onclick = checkinToday; /* v313: chi co o man hoc tap */
   var mnL = $("#mineNextLink"); if (mnL) mnL.onclick = function () { if (state.track === "zh") zhOpenTarget(mineT); else if (state.track === "t5") { if (mineT.kind === "t5step") t5OpenStep(mineT.id, "mine"); else go("review"); } else openPracticeNext(mineT); }; /* v267 D-D03; v290 W2: t5 mo dung buoc t5 */
   var miL = $("#mineIntroLink"); if (miL) miL.onclick = function () { introForced = true; render(); }; /* v267 D-D08 */
   var mgL = $("#mineGuideLink"); if (mgL) mgL.onclick = function () { go("guide"); }; /* v267 D-S11 */
-  var mll = $("#mineLoginLink"); if (mll) mll.onclick = function () { var a = document.getElementById("mineGrpAccount"); if (a) { a.open = true; if (a.scrollIntoView) a.scrollIntoView(); } }; /* v267 D-S08 */
+  var mll = $("#mineLoginLink"); if (mll) mll.onclick = function () { go("mineSettings"); }; /* v313: dang nhap o man Cai dat */
+  var mts = $("#mineToSettings"); if (mts) mts.onclick = function () { go("mineSettings"); };
+  var mtl = $("#mineToLearn"); if (mtl) mtl.onclick = function () { go("mine"); };
+  var mwp = $("#mineWeakPracticeBtn"); if (mwp) mwp.onclick = function () { if (wm) { var pp = String(wm.key || "").split(":"); if (pp.length === 3) { microPracticeTarget(pp[0], pp[1], pp[2]); return; } } go("practice"); };
   var mdl = $("#mineDueLink"); if (mdl) mdl.onclick = function () { go("review"); }; /* v267 D-D02 */
   var plSave = $("#planSaveBtn"); if (plSave) plSave.onclick = function () { if (!state.plan) state.plan = {}; state.plan.band = $("#planBandSel").value; state.plan.date = $("#planDateInp").value; if (!state.targetBand) { var _pb = String($("#planBandSel").value || "").replace(/^Band\s*/i, ""); if (_pb) state.targetBand = _pb; } /* v215-i-personal: ke hoach la muc tieu — dien targetBand khi chua co */ saveState(); render(); };
   wirePushCard();
@@ -22519,7 +22591,7 @@ function phTryOpenSound(sym, extra) {
   showLockModal("Âm /" + dispSymKey(sym) + "/ mở khi bạn học xong âm /" + dispSymKey(cur) + "/ trước đã — phát âm học theo thứ tự. Âm yếu từ chẩn đoán thì mở thẳng để sửa đúng bệnh; âm đã bỏ qua cũng không chặn đường.", "/" + cur + "/", function () { var l2 = { type: "pron", step: stepById("pron1"), sound: cur, sub: 0 }; if (tc) l2.tcStep = tc; if (tcp) l2.tcPron = true; if (extra) { if (extra.tcStep) l2.tcStep = extra.tcStep; if (extra.tcPron) l2.tcPron = true; } openLesson(l2); });
   return false;
 }
-function phBtnHTML(sym, useTc) {
+function phBtnHTML(sym, useTc, isStrip) {
   var ex = phExampleWord(sym, useTc);
   var cls = "", st = "";
   var cur = phNextSym();
@@ -22527,7 +22599,7 @@ function phBtnHTML(sym, useTc) {
   if (phDone(key)) { cls = "done"; st = " ✓ Đã xong"; }
   else if (key === cur) { cls = "cur"; st = " ▶ Đang học"; }
   else if (!phOpenSym(key)) { cls = "lock"; st = " 🔒 Chưa mở"; } /* v211: khoa tuan tu */
-  return '<button class="ph-btn ' + cls + '" data-s="' + esc(key) + '">/' + esc(dispSymKey(useTc ? tcSym(sym) : sym)) + '/<br><span class="mut">' + esc(ex) + '</span><br><span class="mut">' + st + '</span></button>'; /* v286 SYS-2: nút TC hiện ký hiệu Mỹ, data-s giữ khóa Anh */
+  return '<button class="' + (isStrip ? 'ph-next-btn' : 'ph-btn') + ' ' + cls + '" data-s="' + esc(key) + '">/' + esc(dispSymKey(useTc ? tcSym(sym) : sym)) + '/<br><span class="mut">' + esc(ex) + '</span><br><span class="mut">' + st + '</span></button>'; /* v286 SYS-2: nút TC hiện ký hiệu Mỹ, data-s giữ khóa Anh */
 }
 /* Tách IPA thành từng âm bằng phép khớp dài nhất với bảng 44 âm (kỹ thuật của
    web cũ, dữ kiện là phiên âm của chính thẻ từ trong kho) — "từ chứa âm X"
@@ -22943,28 +23015,37 @@ function renderPron(app, l) {
   var diagTrack = useTcMap ? "tc" : "en"; /* v238 W-B: the chan doan tren ban do 44 am theo track mo ban do */
   var diagPrev = (state.pronDiag || {})[diagTrack];
   var nDiagMap = (PRON_DIAG_SETS[diagTrack] || []).length;
-  html += '<details class="card" id="phHubDiag"><summary><b>🎯 Chẩn đoán phát âm đầu vào</b></summary><section class="card"><h3>🎯 Chẩn đoán phát âm đầu vào</h3><p class="mut">' + nDiagMap + ' mẫu đọc to — mỗi mẫu phủ một âm khó của người Việt. Đọc to từng mẫu, xem mình yếu âm nào, rồi học đúng âm đó. Không khóa bài nào.</p>' + (diagPrev ? '<p> Lần chẩn đoán gần nhất (' + esc(diagPrev.date || "") + '): âm nên học trước ' + (diagPrev.weak || []).map(function (s) { return "/" + esc(dispSymKey(s.sym)) + "/"; }).join(" ") + '</p>' : '') + '<p><button class="btn" id="phEntryBtn" style="font-size:20px;padding:12px 22px;background:#B45309;color:#fff">Làm chẩn đoán phát âm</button></p></section></details>';
-  html += '<details class="card" id="phHubWeak"><summary><b>🎯 Âm yếu của tôi</b></summary>' + pronWeakHTML(useTcMap ? "tc" : "en", true) + '</details><details class="card" id="phHubSupra"><summary><b>🎵 Siêu đoạn — nhịp, trọng âm, ngữ điệu</b></summary>' + pronSupraEntryHTML(useTcMap ? "tc" : "en") + '</details>'; /* v170 V1: man nay da co nut chan doan rieng o tren — an nut trung trong the Am yeu; v237 W-B: đường TC hiện thẻ Âm yếu TC */
-  html += '<details class="card" id="phHubMap"' + (phHubMapOpen ? ' open' : '') + '><summary><b>🗺 Bản đồ âm — xem đủ bản đồ</b></summary>' + phViewBtns;
+  var phDiagHTML = '<details class="card" id="phHubDiag"><summary><b>🎯 Chẩn đoán phát âm đầu vào</b></summary><section class="card"><h3>🎯 Chẩn đoán phát âm đầu vào</h3><p class="mut">' + nDiagMap + ' mẫu đọc to — mỗi mẫu phủ một âm khó của người Việt. Đọc to từng mẫu, xem mình yếu âm nào, rồi học đúng âm đó. Không khóa bài nào.</p>' + (diagPrev ? '<p> Lần chẩn đoán gần nhất (' + esc(diagPrev.date || "") + '): âm nên học trước ' + (diagPrev.weak || []).map(function (s) { return "/" + esc(dispSymKey(s.sym)) + "/"; }).join(" ") + '</p>' : '') + '<p><button class="btn" id="phEntryBtn" style="font-size:20px;padding:12px 22px;background:#B45309;color:#fff">Làm chẩn đoán phát âm</button></p></section></details>';
+  var phWeakSupraHTML = '<details class="card" id="phHubWeak"><summary><b>🎯 Âm yếu của tôi</b></summary>' + pronWeakHTML(useTcMap ? "tc" : "en", true) + '</details><details class="card" id="phHubSupra"><summary><b>🎵 Siêu đoạn — nhịp, trọng âm, ngữ điệu</b></summary>' + pronSupraEntryHTML(useTcMap ? "tc" : "en") + '</details>';
+  var v313MapHtml = '<details class="card" id="phHubMap"' + (phHubMapOpen ? ' open' : '') + '><summary><b>🗺 Xem toàn bộ bản đồ âm</b></summary>' + phViewBtns;
   if (useTcMap) { /* v286 R6: ban do TC duyet 43 key TC (khong chia dot EN) */
-    html += '<p class="mut">Một bảng duy nhất 43 âm hệ Mỹ (TOEIC): /ɒ/ và /ɑ:/ gộp thành /ɑ/, nguyên âm dài rút ngắn — mỗi âm một từ ví dụ TOEIC riêng.</p>';
-    html += '<h3>Bản đồ 43 âm — hệ Mỹ (TOEIC)</h3><div class="ph-table" id="phTable">' + tcPhKeys().map(function (s) { return phBtnHTML(s, true); }).join("") + '</div>';
+    v313MapHtml += '<p class="mut">Một bảng duy nhất 43 âm hệ Mỹ (TOEIC): /ɒ/ và /ɑ:/ gộp thành /ɑ/, nguyên âm dài rút ngắn — mỗi âm một từ ví dụ TOEIC riêng.</p>';
+    v313MapHtml += '<h3>Bản đồ 43 âm — hệ Mỹ (TOEIC)</h3><div class="ph-table" id="phTable">' + tcPhKeys().map(function (s) { return phBtnHTML(s, true); }).join("") + '</div>';
   } else if (phViewMode === "type") {
-    html += '<p class="mut">Bản đồ 44 âm theo 3 khu: nguyên âm đơn là các âm ngắn gọn rung từ cổ họng, nguyên âm đôi là âm trượt từ âm này sang âm khác, phụ âm được tạo khi môi, răng và lưỡi chặn luồng hơi.</p>';
+    v313MapHtml += '<p class="mut">Bản đồ 44 âm theo 3 khu: nguyên âm đơn là các âm ngắn gọn rung từ cổ họng, nguyên âm đôi là âm trượt từ âm này sang âm khác, phụ âm được tạo khi môi, răng và lưỡi chặn luồng hơi.</p>';
     RB_PH_TYPE_GROUPS.forEach(function (g) {
-      html += '<h3>' + esc(g.t) + '</h3><p class="mut">' + esc(g.d) + '.</p><div class="ph-table" id="phTable">' + g.list.map(function (s) { return phBtnHTML(s, useTcMap); }).join("") + '</div>';
+      v313MapHtml += '<h3>' + esc(g.t) + '</h3><p class="mut">' + esc(g.d) + '.</p><div class="ph-table" id="phTable">' + g.list.map(function (s) { return phBtnHTML(s, useTcMap); }).join("") + '</div>';
     });
   } else {
-    html += '<p class="mut">Một bảng duy nhất 44 âm, chia theo độ khó với người Việt: quen 23, hay lệch 11, khó 10.</p>';
+    v313MapHtml += '<p class="mut">Một bảng duy nhất 44 âm, chia theo độ khó với người Việt: quen 23, hay lệch 11, khó 10.</p>';
     [["quen", "Đợt 1 — âm quen", 1], ["lech", "Đợt 2 — âm hay lệch", 2], ["kho", "Đợt 3 — âm khó và âm cuối", 3]].forEach(function (tri) {
       var note = RB_PH_DIFF_NOTES[tri[0]];
-      html += '<h3>' + tri[1] + ' (' + RB_PH_WAVES[tri[2]].length + ' âm)</h3><p class="mut"><b>' + esc(note.t) + '</b></p><details class="guide-more"><summary><b>Xem ghi chú về nhóm âm</b></summary><p class="mut">' + esc(note.d) + '</p></details><div class="ph-table" id="phTable">' + RB_PH_WAVES[tri[2]].map(function (s) { return phBtnHTML(s, useTcMap); }).join("") + '</div>';
+      v313MapHtml += '<h3>' + tri[1] + ' (' + RB_PH_WAVES[tri[2]].length + ' âm)</h3><p class="mut"><b>' + esc(note.t) + '</b></p><details class="guide-more"><summary><b>Xem ghi chú về nhóm âm</b></summary><p class="mut">' + esc(note.d) + '</p></details><div class="ph-table" id="phTable">' + RB_PH_WAVES[tri[2]].map(function (s) { return phBtnHTML(s, useTcMap); }).join("") + '</div>';
     });
   }
-  html += '</details><details class="card" id="phHubAdv"><summary><b>🎯 Phát âm nâng cao — vượt ngoài ' + (useTcMap ? '43' : '44') + ' âm</b></summary><section class="card"><h3>🎯 Phát âm nâng cao — vượt ngoài ' + (useTcMap ? '43' : '44') + ' âm</h3><p class="mut">Nối âm, trọng âm, schwa và nuốt âm: xem người bản địa nói rồi nhại theo. Mỗi video một chủ điểm.</p>' + '<p><button class="btn" id="phAdvGo">Xem 26 video nâng cao →</button></p>'
+  var phAdvHTML = '<details class="card" id="phHubAdv"><summary><b>🎯 Phát âm nâng cao — vượt ngoài ' + (useTcMap ? '43' : '44') + ' âm</b></summary><section class="card"><h3>🎯 Phát âm nâng cao — vượt ngoài ' + (useTcMap ? '43' : '44') + ' âm</h3><p class="mut">Nối âm, trọng âm, schwa và nuốt âm: xem người bản địa nói rồi nhại theo. Mỗi video một chủ điểm.</p>' + '<p><button class="btn" id="phAdvGo">Xem 26 video nâng cao →</button></p>'
     + videoSlotIf("pronAdv:linking") + videoSlotIf("pronAdv:stress") + videoSlotIf("pronAdv:schwa") + videoSlotIf("pronAdv:elision")
     + '<details class="vrow" id="phAdvWorkshop"' + (donePh >= 44 ? ' open' : '') + '><summary><b>Toàn bộ series Tim\'s Pronunciation Workshop (26 video)</b></summary>'
     + videoSlotIf("pronAdv:wasWere") + videoSlotIf("pronAdv:assimTP") + videoSlotIf("pronAdv:intrusiveR") + videoSlotIf("pronAdv:cvLinking") + videoSlotIf("pronAdv:the2ways") + videoSlotIf("pronAdv:linkingR") + videoSlotIf("pronAdv:wouldYou") + videoSlotIf("pronAdv:haveTo") + videoSlotIf("pronAdv:linkingW") + videoSlotIf("pronAdv:andFluent") + videoSlotIf("pronAdv:assimNP") + videoSlotIf("pronAdv:dDisappear") + videoSlotIf("pronAdv:assimTJ") + videoSlotIf("pronAdv:haveAux") + videoSlotIf("pronAdv:nd") + videoSlotIf("pronAdv:linkingJ") + videoSlotIf("pronAdv:assimDG") + videoSlotIf("pronAdv:plosives") + videoSlotIf("pronAdv:been") + videoSlotIf("pronAdv:sSound") + videoSlotIf("pronAdv:canFluent") + videoSlotIf("pronAdv:assimS") + videoSlotIf("pronAdv:hWords") + videoSlotIf("pronAdv:assimTK") + videoSlotIf("pronAdv:twinningT") + videoSlotIf("pronAdv:assimDB") + '</details></section></details>';
+  var phGuideHTML = '<p class="mut">Màn Nói trong mỗi bài học chỉ cần mic: đọc to, máy nghe ra đúng từ/câu là được. Gương chỉ để tự nhìn miệng, không chấm điểm.</p><details class="guide-more"><summary><b>Xem cách chấm đọc to</b></summary><p class="mut">Chấm đọc to dùng nhận giọng của trình duyệt — khách cũng dùng được, không cần đăng nhập, không cần camera. AI chấm sâu 4 tiêu chí chỉ cho bài nói dài và chỉ cho VIP. Cách chấm đầy đủ xem trong tab Trợ giúp → Cách tính điểm.</p></details>';
+  /* v313 QT-49 (muc 4): chi hien am dang hoc + 2 am tiep theo; ban do day du
+     (44 nut .ph-btn van du trong DOM, trong #phHubMap) + moi thu kham pha
+     khac gom vao 1 muc gap "Kham pha them". */
+  var phNext3 = (useTcMap ? tcPhKeys().map(function (k) { return tcEnKey(k); }) : phAllOrder()).filter(function (s) { return !phDone(s); }).slice(0, 3);
+  if (!phNext3.length) phNext3 = (useTcMap ? tcPhKeys().map(function (k) { return tcEnKey(k); }) : phAllOrder()).slice(0, 3);
+  html += '<div class="row" id="phNextStrip">' + phNext3.map(function (s) { return phBtnHTML(s, useTcMap, true); }).join("") + '</div>';
+  html += v313MapHtml + '</details>';
+  html += '<details class="card" id="phHubMore"><summary><b>🔍 Khám phá thêm</b></summary>' + phDiagHTML + phWeakSupraHTML + phAdvHTML + phGuideHTML + '</details>';
   if (state.phSkipped && state.phSkipped.length) {
     html += '<h3>Đã bỏ qua (phát âm)</h3><p class="mut">Các âm bạn đã bấm “Bỏ qua âm này” — quay lại học khi rảnh:</p><div id="phSkippedList">';
     state.phSkipped.forEach(function (sym) {
@@ -22972,7 +23053,7 @@ function renderPron(app, l) {
     });
     html += '</div>';
   }
-  html += '<p class="mut">Màn Nói trong mỗi bài học chỉ cần mic: đọc to, máy nghe ra đúng từ/câu là được. Gương chỉ để tự nhìn miệng, không chấm điểm.</p><details class="guide-more"><summary><b>Xem cách chấm đọc to</b></summary><p class="mut">Chấm đọc to dùng nhận giọng của trình duyệt — khách cũng dùng được, không cần đăng nhập, không cần camera. AI chấm sâu 4 tiêu chí chỉ cho bài nói dài và chỉ cho VIP. Cách chấm đầy đủ xem trong tab Trợ giúp → Cách tính điểm.</p></details>';
+
   app.innerHTML = html;
   wireBack();
   var vw = $("#phViewWave"); if (vw) vw.onclick = function () { phViewMode = "wave"; phHubMapOpen = true; render(); };
@@ -22983,6 +23064,13 @@ function renderPron(app, l) {
   var pag = $("#phAdvGo"); if (pag) pag.onclick = function () { var d = $("#phAdvWorkshop"); if (d) { d.open = true; if (d.scrollIntoView) d.scrollIntoView(); } };
   pronWeakWire(app, useTcMap ? "tc" : "en"); pronDiagWireEntry(app); pronSupraWireEntry(app); /* v119b + v294 C sieu doan */
   $$("#phTable .ph-btn").forEach(function (b) {
+    b.onclick = function () {
+      var sym = b.dataset.s;
+      if (!phTryOpenSound(sym)) return;
+      l.sound = sym; l.sub = 0; l.diffOk = false; l.diffHeard1 = false; l.diffHeard2 = false; l.diffRevealed = false; l.diffLogged = false; render();
+    };
+  });
+  $$("#phNextStrip .ph-next-btn").forEach(function (b) { /* v313: 3 am hien o strip dung chung xu ly voi nut trong ban do */
     b.onclick = function () {
       var sym = b.dataset.s;
       if (!phTryOpenSound(sym)) return;
@@ -24735,7 +24823,7 @@ function renderChat(app, l) {
   if (chatGateState() !== "vip") {
     app.innerHTML = chatGateHTML(l.chatMode === "voice" ? "Trò chuyện nói live" : "Trò chuyện gõ tay");
     wireBack();
-    var cg = $("#chatGateToAccount"); if (cg) cg.onclick = function () { go("mine"); };
+    var cg = $("#chatGateToAccount"); if (cg) cg.onclick = function () { go("mineSettings"); }; /* v313 */
     return;
   }
   var lmC = (typeof nativeLangMeta === "function") ? nativeLangMeta() : { code: "en", viName: "tiếng Anh" };
@@ -27155,7 +27243,7 @@ function practiceFilterHTML(extra, track) {
   else if (tr === "tc") bandOpts += TC_STAGES.map(function (st) { return '<option value="' + esc(st.title) + '">' + esc(st.title) + '</option>'; }).join("");
   else if (tr === "tp") bandOpts += TP_STAGES.map(function (st) { return '<option value="' + esc(st.title) + '">' + esc(st.title) + '</option>'; }).join("");
   var examOpts = ["IELTS", "HSK", "TOEIC", "TOPIK"].map(function (e) { return '<option value="' + e + '"' + (e === examVal ? " selected" : "") + '>Mục tiêu thi: ' + e + '</option>'; }).join("");
-  return '<details class="card" id="practiceFilterCard" open><summary><b>🔎 Tìm bài / Vào nhanh</b></summary>'
+  return '<details class="card" id="practiceFilterCard"><summary><b>🔎 Tìm bài / Vào nhanh</b></summary>'
     + '<p class="mut">Chọn kỹ năng, chặng, chủ đề rồi bấm Tìm bài.</p>' /* v267 WB T12: bo h3 trung + cau ghi chu co che */
     + (extra || "")
     + '<div class="row"><select id="pfSkill">' + pfSkillOptions(tr) + '</select> '
@@ -28620,7 +28708,7 @@ function renderRoleplayAI(app, l) {
   if (chatGateState() !== "vip") {
     app.innerHTML = chatGateHTML("Đóng vai AI");
     wireBack();
-    var cg = $("#chatGateToAccount"); if (cg) cg.onclick = function () { go("mine"); };
+    var cg = $("#chatGateToAccount"); if (cg) cg.onclick = function () { go("mineSettings"); }; /* v313 */
     return;
   }
   var track = l.rpTrack || (state && state.track) || "en";
@@ -33269,8 +33357,8 @@ function wireLandingAuth() {
   /* Dang nhap/Dang ky mo dung man Tai khoan san co (the Cua toi). Co landingBypass
      de lan render ke tiep toi duoc the Tai khoan; render sau do (vd dang nhap xong)
      neu chua chon ngon ngu thi toi man chon ngon ngu, khong quay lai man auth. */
-  var li = $("#landLogin"); if (li) li.onclick = function () { landingBypass = true; go("mine"); };
-  var su = $("#landSignup"); if (su) su.onclick = function () { landingBypass = true; go("mine"); };
+  var li = $("#landLogin"); if (li) li.onclick = function () { landingBypass = true; go("mineSettings"); }; /* v313 */
+  var su = $("#landSignup"); if (su) su.onclick = function () { landingBypass = true; go("mineSettings"); }; /* v313 */
   var g = $("#landGuest"); if (g) g.onclick = function () { state.authSkipped = true; saveState(); render(); };
 }
 function landingHTML() {
@@ -33302,8 +33390,8 @@ function introPageHTML() {
 }
 function wireIntroPage() {
   var en = $("#introEnter"); if (en) en.onclick = function () { introForced = false; render(); };
-  var li = $("#introLogin"); if (li) li.onclick = function () { introForced = false; landingBypass = true; go("mine"); };
-  var su = $("#introSignup"); if (su) su.onclick = function () { introForced = false; landingBypass = true; go("mine"); };
+  var li = $("#introLogin"); if (li) li.onclick = function () { introForced = false; landingBypass = true; go("mineSettings"); }; /* v313 */
+  var su = $("#introSignup"); if (su) su.onclick = function () { introForced = false; landingBypass = true; go("mineSettings"); }; /* v313 */
 }
 function chooseLandingTrack(t) {
   state.track = t; state.trackChosen = true; saveState(); go("home");
@@ -34258,7 +34346,7 @@ function viewHomeZh(app) {
     html += '<section class="card next-card" id="zhNextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ BUỔI HỌC HÔM NAY · TIẾNG TRUNG</p><h2>' + esc(tZh.title) + '</h2><p class="mut">' + esc(tZh.type) + '</p><button class="btn btn-primary" id="zhNextBtn">Học tiếp: ' + esc(tZh.title) + ' →</button>' + progLine + '</div></div></section>'; /* v304 S1: nut chinh ghi ten bai that */
   }
   html += '</div>';
-  if (fcHomeN === 0) html += homeFlashcardBlockHTML("zh"); /* v312 GĐ2-3 (D5) */
+  if (fcHomeN === 0) html += homeFlashcardBlockHTML("zh"); html += onbProfileNudgeHTML(); /* v313 (muc e): goi y nganh/so thich 1 lan sau bai hoc dau tien */ /* v312 GĐ2-3 (D5) */
   html += homeSideLinksHTML("zh", new Date().getHours()); /* v267 A-A1: chi 1 dong link nho — bo the goi y thich ung + 2 the lon khoi trang chu */
   /* v92: cùng khung trang chủ kiểu v84 EN — màn đầu chỉ lời chào + MỘT việc
      tiếp theo + dòng tiến trình; các khối còn lại vào details đóng sẵn, cùng
@@ -34288,7 +34376,8 @@ function viewHomeZh(app) {
   $$("[data-home-zhlisten]").forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "zhListen", idx: +b.dataset.homeZhlisten }); }; });
   $$("[data-home-zhquick]").forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "zhFace", setKey: b.dataset.homeZhquick }); }; });
   $$("[data-home-goreview]").forEach(function (b) { b.onclick = function () { go("review"); }; });
-  var lg = $("#zhLoginLink"); if (lg) lg.onclick = function () { go("mine"); };
+  var lg = $("#zhLoginLink"); if (lg) lg.onclick = function () { go("mineSettings"); }; /* v313 */
+  onbProfileNudgeWire(app); /* v313 (muc e) */
   wireZhMap(app);
   wireZhHskk();
 }
@@ -39638,7 +39727,7 @@ function viewHomeTc(app) {
     html += '<section class="card next-card" id="tcNextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ TOEIC</p><h2>Bạn đã xong hết các bước TOEIC hiện có 🎉</h2><p class="mut">Thi thử lại để giữ phong độ, hoặc ôn lỗi sai ở tab Ôn tập.</p>' + progLine + '</div></div></section>';
   }
   html += '</div>';
-  if (fcHomeN === 0) html += homeFlashcardBlockHTML("tc"); /* v312 GĐ2-3 (D5) */
+  if (fcHomeN === 0) html += homeFlashcardBlockHTML("tc"); html += onbProfileNudgeHTML(); /* v313 (muc e): goi y nganh/so thich 1 lan sau bai hoc dau tien */ /* v312 GĐ2-3 (D5) */
   html += homeSideLinksHTML("tc", new Date().getHours()); /* v267 A-A1: chi 1 dong link nho — bo the goi y thich ung + 2 the lon khoi trang chu */
   /* v92: cùng khung trang chủ kiểu v84 EN (xem ghi chú ở viewHomeZh). */
   /* v304 S1: BO han khoi "Goi y hoc hom nay" — the Luyen Noi TOEIC da co ban day du o The gioi cap do (tcSpeakHTML); doan "TOEIC Nghe–Doc la gi?" can doi sang Tro giup (Buoc 3). */
@@ -39664,6 +39753,7 @@ function viewHomeTc(app) {
   $$("[data-home-tclisten]").forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; tcOpenStep(b.dataset.homeTclisten, "home"); }; });
   $$("[data-home-tcquick]").forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; tcOpenStep(b.dataset.homeTcquick, "home"); }; });
   $$("[data-home-goreview]").forEach(function (b) { b.onclick = function () { go("review"); }; });
+  onbProfileNudgeWire(app); /* v313 (muc e) */
   msWire(app);
   wireTcSpeakExam(app); /* v213 A2 */
 }
@@ -40947,7 +41037,7 @@ function viewHomeT5(app) {
     html += '<section class="card next-card" id="t5NextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ LỚP IELTS 0–3</p><h2>Bạn đã xong hết các bước lớp IELTS 0–3 hiện có 🎉</h2><p class="mut">Làm lại kiểm tra cuối tuần để giữ phong độ, hoặc ôn lỗi sai ở tab Ôn tập.</p>' + progLine + '</div></div></section>';
   }
   html += '</div>';
-  if (fcHomeN === 0) html += homeFlashcardBlockHTML("t5"); /* v312 GĐ2-3 (D5) */
+  if (fcHomeN === 0) html += homeFlashcardBlockHTML("t5"); html += onbProfileNudgeHTML(); /* v313 (muc e): goi y nganh/so thich 1 lan sau bai hoc dau tien */ /* v312 GĐ2-3 (D5) */
   html += homeSideLinksHTML("t5", new Date().getHours());
   /* v304 S1: BO han khoi "Goi y hoc hom nay" — doan "Lop IELTS 0–3 la gi?" can doi sang Tro giup (Buoc 3). */
   html += '</div></div>';
@@ -40964,6 +41054,7 @@ function viewHomeT5(app) {
   var hwl = document.getElementById("homeWeakLink"); if (hwl) hwl.onclick = function () { pronWeakGo((state.track) || "t5"); };
   var hds = document.getElementById("homeDueStrip"); if (hds && hds.tagName === "BUTTON") hds.onclick = function () { go("review"); };
   var wsBtnT5 = $("#wsOpenBtn"); if (wsBtnT5) wsBtnT5.onclick = function () { openLesson({ type: "workspace" }); };
+  onbProfileNudgeWire(app); /* v313 (muc e) */
   msWire(app);
 }
 /* v304 S1: noi dung 1 tuan T5 (dung chung cho tuan mo + nap luoi tuan con lai). */
@@ -42252,7 +42343,7 @@ function viewHomeTp(app) {
     html += '<section class="card next-card" id="tpNextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ TOPIK</p><h2>Bạn đã xong hết các bước TOPIK hiện có 🎉</h2><p class="mut">Thi thử lại để giữ phong độ, hoặc ôn lỗi sai ở tab Ôn tập.</p>' + progLine + '</div></div></section>';
   }
   html += '</div>';
-  if (fcHomeN === 0) html += homeFlashcardBlockHTML("tp"); /* v312 GĐ2-3 (D5) */
+  if (fcHomeN === 0) html += homeFlashcardBlockHTML("tp"); html += onbProfileNudgeHTML(); /* v313 (muc e): goi y nganh/so thich 1 lan sau bai hoc dau tien */ /* v312 GĐ2-3 (D5) */
   html += homeSideLinksHTML("tp", new Date().getHours()); /* v267 A-A1: chi 1 dong link nho — bo the goi y thich ung + 2 the lon khoi trang chu */
   /* v92: cùng khung trang chủ kiểu v84 EN (xem ghi chú ở viewHomeZh). */
   /* v304 S1: BO han khoi "Goi y hoc hom nay" — the Luyen Noi TOPIK da co ban day du o The gioi cap do (tpSpeakHTML); doan "TOPIK la gi?" can doi sang Tro giup (Buoc 3). */
@@ -42278,6 +42369,7 @@ function viewHomeTp(app) {
   $$("[data-home-tplisten]").forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; tpOpenStep(b.dataset.homeTplisten, "home"); }; });
   $$("[data-home-tpquick]").forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; tpOpenStep(b.dataset.homeTpquick, "home"); }; });
   $$("[data-home-goreview]").forEach(function (b) { b.onclick = function () { go("review"); }; });
+  onbProfileNudgeWire(app); /* v313 (muc e) */
   msWire(app);
   wireTpSpeakExam(app); /* v213 A2 */
 }

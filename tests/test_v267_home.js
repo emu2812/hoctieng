@@ -44,7 +44,7 @@ function countSub(s, sub) { return s.split(sub).length - 1; }
 
 // ---------- 0. Source: khong co chuoi cam, khong bump cache (song pin moi lam) ----------
 check("0.1 khong co chuoi cam (QT-09)", htmlSrc.indexOf("Wav" + "2Vec2") < 0);
-check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v316"'));
+check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v317"'));
 
 // ---------- C1 + S-13: thu tu menu Bui chot 20:24 27/11 ----------
 {
@@ -181,9 +181,9 @@ check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->
   check("A6 topbar la 'Hỏi gia sư AI' (ten ro chuc nang)", !!tf && tf.textContent.includes("Hỏi gia sư AI")
     && (tf.getAttribute("title") || "").includes("hỏi bài"));
   check("A6 sidebar 'Hội thoại AI' giu nguyen (C5 chua chot)", qa(w, "#appSidebarNav .home-navbtn").some(b => b.textContent.includes("Hội thoại AI")));
-  w.eval("authState.user={email:'test@x.vn'}; authState.vip=true; render(); go('mine');");
-  const grp = q(w, "#mineGrpAccount");
-  check("A6 AI gom thanh 1 details trong #mineGrpAccount (SUA 13/12 v300 C: #mineGrpAiPath cu da mat; AI gom thanh 1 details '🤖 AI — Gia sư AI, AI Coach & Hội thoại AI' trong #mineGrpAccount)", !!grp && [...grp.querySelectorAll("details summary")].filter(s => s.textContent.includes("Gia sư AI")).length === 1, // 1 details AI gop
+  w.eval("authState.user={email:'test@x.vn'}; authState.vip=true; render(); go('mineSettings');"); // v313: AI + tai khoan o man Cai dat & tai khoan
+  const grp = q(w, "#app");
+  check("A6 AI gom thanh 1 details o man Cai dat (v313: #mineGrpAccount cu da mat; AI gom thanh 1 details '🤖 AI — Gia sư AI' o man Cai dat)", !!grp && [...grp.querySelectorAll("details summary")].filter(s => s.textContent.includes("Gia sư AI")).length === 1, // 1 details AI gop
     grp ? ("details=" + grp.querySelectorAll("details").length) : "no grp");
   check("A6b details AI gop co gia su, KHONG con 'Trò chuyện với AI' (SUA v304 S3: go cua Hoi thoai AI khoi Ho so; cua AI duy nhat la tab Hoi thoai AI)", !!grp && grp.textContent.includes("Hỏi gia sư AI") && !grp.textContent.includes("Trò chuyện với AI"));
   check("A6b khong con 2 details AI rieng", !!grp && [...grp.querySelectorAll("details summary")].filter(s => s.textContent.trim() === "Gia sư AI" || s.textContent.trim() === "Trò chuyện với AI").length === 0);
@@ -212,13 +212,14 @@ check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->
   const w = loadWindow();
   enterApp(w);
   // SUA v311 ONB-1 (Linh 08:47 21/12): onboarding chi con 1 man (#onbOneCard); khach moi CO nut "Để sau" hien LUON (khong dieu kien trackChosen) + nut chinh "Bắt đầu học →".
-  check("A10 onboarding 1 man: co #onbOneCard + nut chinh 'Bắt đầu học →' + nut 'Để sau' voi khach moi", !!q(w, "#onbOneCard") && !!q(w, "#onbOneGo") && txt(w, "#onbOneGo") === "Bắt đầu học →" && !!q(w, "#onbOneSkip") && txt(w, "#onbOneSkip") === "Để sau");
-  check("A10 onboarding chi con 22 nut on dinh (SUA v304 S1: 1 man — 5 track + 6 nganh + 7 chu de + Go + Dang nhap/Dang ky; SUA v311 ONB-1: +1 nut De sau)", qa(w, "#app button").length === 22, "got total " + qa(w, "#app button").length);
-  // chon du 3 muc bat buoc roi bam "Bắt đầu học" -> mo thang bai dau (khong con man #entryWelcome)
+  check("A10 onboarding wizard man 1: co #onbOneCard + nut chinh 'Tiếp tục →' + nut 'Để sau' voi khach moi (v313 QT-49)", !!q(w, "#onbOneCard") && !!q(w, "#onbOneGo") && txt(w, "#onbOneGo") === "Tiếp tục →" && !!q(w, "#onbOneSkip") && txt(w, "#onbOneSkip") === "Để sau");
+  check("A10 man 1 wizard chi con 7 nut on dinh (v313: 5 vien ngon ngu + Tiep tuc + De sau)", qa(w, "#app button").length === 7, "got total " + qa(w, "#app button").length);
+  // di het wizard 3 man roi bam "Hoc ngay voi tu cach khach" -> mo thang bai dau (khong con man #entryWelcome)
   const tr = q(w, '[data-onb1-track="en"]'); if (tr) tr.click();
-  const ind = q(w, "[data-onb-ind]"); if (ind) ind.click();
+  const go1 = q(w, "#onbOneGo"); if (go1) go1.click(); // man 1 -> man 2
   const st = q(w, '[data-onb1-start="fresh"]'); if (st) st.click();
-  const goBtn = q(w, "#onbOneGo"); if (goBtn) goBtn.click();
+  const go2 = q(w, "#onbOneGo"); if (go2) go2.click(); // man 2 -> man 3
+  const goBtn = q(w, "#onbOneGo"); if (goBtn) goBtn.click(); // man 3: hoc ngay voi tu cach khach
   check("A10b hoan thanh onboarding mo thang bai dau (pron), khong con man #entryWelcome", w.eval("state.onboardingDone") === true && !q(w, "#onbOneCard") && !q(w, "#entryWelcome") && w.eval("curLesson && curLesson.type") === "pron", "onboardingDone=" + w.eval("state.onboardingDone") + " type=" + w.eval("curLesson && curLesson.type"));
   check("A11 khong con khoi Why/FAQ tren trang chu", !q(w, "#homeWelcomeMore"));
   check("A11 Why/FAQ van con o tab Tro giup (da doi tu trang chu sang)", (function () { learner(w); w.eval("go('guide');"); const t = w.document.getElementById("app").textContent; return t.includes("Câu hỏi thường gặp") && t.includes("Vì sao học kiểu này nhớ lâu"); })());

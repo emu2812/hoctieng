@@ -59,6 +59,7 @@ function openSupplement(w) { /* v170 V8: mo details "Noi dung cua ban" de nap th
   det.dispatchEvent(new w.Event("toggle"));
 }
 function goMine(w, tr) { w.eval("state.track='" + tr + "'; go('mine');"); openSupplement(w); return q(w, "#app"); }
+function goMineSettings(w, tr) { w.eval("state.track='" + tr + "'; go('mineSettings');"); openSupplement(w); return q(w, "#app"); } /* v313: Ho so tach 2 man — muc Cai dat (bo sung/Ghi chu) o man mineSettings */
 // Noi dung tab "Cua toi" tru 3 o chon liet ke ca 4 track (#trackSwitch, #myFTrack, #phFTrack — o chon Track cua form chup anh v109).
 function mineText(w) {
   const app = q(w, "#app");
@@ -211,9 +212,15 @@ const expTotals = {};
      Huong dan → muc "Cach tinh diem" (xem muc I). */
   openSupplement(w); /* v170 V8: render lai lam moi than form — mo lai truoc khi dem muc */
   /* SUA 13/12 v300 N6 + SUA v304 S3: muc 'Tiến độ' doi ten thanh 'Tiến trình của bạn' (khoi #mineGrpNext); muc 'Nguồn nội dung' doi sang trang Chuan tham chieu #stdSources — kiem rieng o duoi. */
-  ["5 chấm thành thạo theo từng kỹ năng", "Mục tiêu ngày", "Tiến trình của bạn", "Ghi chú", "Nội dung của bạn"].forEach(function (h) {
-    check(tr.toUpperCase() + ": co muc '" + h + "'", mineText(w).includes(h));
+  ["5 chấm thành thạo theo từng kỹ năng", "Mục tiêu ngày", "Tiến trình của bạn"].forEach(function (h) {
+    check(tr.toUpperCase() + ": co muc '" + h + "' o man Ho so hoc tap", mineText(w).includes(h));
   });
+  /* v313: "Ghi chu" (nhan trong form bo sung) + "Noi dung cua ban" doi sang man Cai dat & tai khoan (mineSettings). */
+  goMineSettings(w, tr);
+  ["Ghi chú", "Nội dung của bạn"].forEach(function (h) {
+    check(tr.toUpperCase() + ": co muc '" + h + "' o man Cai dat & tai khoan", mineText(w).includes(h));
+  });
+  w.eval("go('mine')");
   check(tr.toUpperCase() + ": co muc Nguon o trang Chuan tham chieu (SUA v304 S3: doi khoi Tro giup sang #stdSources, tieu de 'Nguồn')", (() => { w.eval("go('guide')"); w.document.querySelector("#guideStandardsLink").click(); const ok = txt(w, "#stdSources").includes("Nội dung bài học do web tự soạn"); w.eval("go('mine')"); return ok; })());
 
   // --- G. Muc tieu ngay: pham vi theo track, khong lan 'chuong 1' sang track khac ---
@@ -226,7 +233,8 @@ const expTotals = {};
   if (tr === "tp") check("TP: select muc tieu co 'TOPIK 1'", selOpts.includes("TOPIK 1"), selOpts.slice(0, 120));
   if (tr !== "en") check(tr.toUpperCase() + ": select muc tieu khong co 'Band'", !selOpts.includes("Band"), selOpts.slice(0, 120));
 
-  // --- H. Bo bo sung mac dinh theo track hien tai ---
+  // --- H. Bo bo sung mac dinh theo track hien tai (v313: form o man Cai dat) ---
+  w.eval("go('mineSettings')");
   openSupplement(w); /* v170 V8: chac chan than form da nap truoc khi doc #myFTrack */
   const ftrack = q(w, "#myFTrack");
   check(tr.toUpperCase() + ": o Track bo bo sung mac dinh = '" + tr + "'", !!ftrack && ftrack.value === tr, ftrack ? "value=" + ftrack.value : "khong thay #myFTrack");
@@ -285,7 +293,7 @@ check("EN tong van = 1196 (SUA 19/12 v308: 1146 -> 1196 do Đợt A (listen 420-
 // ---- sw.js bump v89 ----
 {
   const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("sw.js CACHE_VERSION da len ielts-cache-v316; SUA 11/12 v294: cache v293->v294", sw.includes("ielts-cache-v316"));
+  check("sw.js CACHE_VERSION da len ielts-cache-v317; SUA 11/12 v294: cache v293->v294", sw.includes("ielts-cache-v317"));
 }
 
 console.log("\n" + total + " checks, " + fails + " FAIL");

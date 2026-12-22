@@ -86,5 +86,5 @@ h = render(`curLesson={type:"zhSpeak",idx:0};renderZhSpeak(document.querySelecto
 check("render Noi ZH: nut may cham, khong 'chua cham diem' cua bai Noi", h.includes("máy chấm từng âm") && !h.includes("tự luyện nói nhại, chưa chấm điểm"), h.slice(0, 300));
 // cache van v294, vat am dung ban truoc o G1
 const sw = read("sw.js");
-check("cache v300 x1, v299 x0 trong sw (SUA 13/12 v300: bump cache v299->v300; phu dinh v299 -> v300, cu v298 -> v299)", (sw.match(/ielts-cache-v316/g) || []).length === 1 && (sw.match(/ielts-cache-v304/g) || []).length === 0); /* SUA 13/12 v299: phu dinh v297 -> v298 (ban cu vua thay, bay v228) */ /* SUA 13/12 v298: phu dinh v293 (loi thoi) -> v297 (ban cu vua thay, bay v228) */
+check("cache v300 x1, v299 x0 trong sw (SUA 13/12 v300: bump cache v299->v300; phu dinh v299 -> v300, cu v298 -> v299)", (sw.match(/ielts-cache-v317/g) || []).length === 1 && (sw.match(/ielts-cache-v304/g) || []).length === 0); /* SUA 13/12 v299: phu dinh v297 -> v298 (ban cu vua thay, bay v228) */ /* SUA 13/12 v298: phu dinh v293 (loi thoi) -> v297 (ban cu vua thay, bay v228) */
 done("test_v294_fix_f");

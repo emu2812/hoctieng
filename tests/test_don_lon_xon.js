@@ -114,7 +114,7 @@ async function main() {
   /* DOT V42 (02/11/2026): X3 doi v41 -> v42 theo bump cache cho ban bu tu vung TOPIK Cap 5 dot (d1) (sw.js ielts-cache-v42). */
 /* DOT V45 (02/11/2026): X3 doi v44 -> v45 theo bump cache cho ban bu tu vung HSK cap 1-3 dot (e1) (sw.js ielts-cache-v45). */
 /* DOT V120 (09/11/2026): X3 doi v59 -> v120 theo bump cache cho ban day v120 (sw.js ielts-cache-v168). */
-  check("X3 sw.js CACHE_VERSION v300 (DOT V120 09/11: bump cache v59 -> v120; chuoi cu chi ghi lich su cac dot truoc), van xu ly push; SUA 13/12 v300: cache v299->v300", sw.includes('ielts-cache-v316') && !sw.includes("ielts-cache-v7") && !sw.includes("ielts-cache-v10") && sw.includes("push"));
+  check("X3 sw.js CACHE_VERSION v300 (DOT V120 09/11: bump cache v59 -> v120; chuoi cu chi ghi lich su cac dot truoc), van xu ly push; SUA 13/12 v300: cache v299->v300", sw.includes('ielts-cache-v317') && !sw.includes("ielts-cache-v7") && !sw.includes("ielts-cache-v10") && sw.includes("push"));
 
   // --- Tab Luyen tap ---
   w.eval("go('practice')");
@@ -210,14 +210,16 @@ async function main() {
   w.eval("go('mine')");
   check("M1a cua toi co dung 1 nut chinh Hoc tiep (SUA 13/12 v300 N6: Ho so gom lai 3 khoi, khoi dau #mineGrpNext mo san co 1 nut chinh 'Hoc tiep viec hom nay →' #mineNextLink — truoc day 0 nut chinh vi Hoc tiep chi la link)", prim().length === 1 && prim()[0].id === "mineNextLink" && prim()[0].textContent.trim() === "Học tiếp việc hôm nay →");
   check("M1b cua toi khong con #mineNextBtn, co link mineNextLink (v267 WD D-03)", !doc.querySelector("#mineNextBtn") && !!doc.querySelector("#mineNextLink"));
-  check("M2a du 3 nhom chinh: Hoc tiep (#mineGrpNext) / Lich su & moc (#mineGrpHistory) / Tai khoan & cai dat (#mineGrpAccount) (SUA 13/12 v300 N6: bo #mineGrpProgress/#mineGrpSettings rieng, gom lai 3 khoi)", !!doc.querySelector("#mineGrpNext") && !!doc.querySelector("#mineGrpHistory") && !!doc.querySelector("#mineGrpAccount"));
-  check("M2b v267 WD S-08 (SUA 13/12 v300 N6): Hoc tiep MO mac dinh, Lich su & moc DONG, Tai khoan & cai dat DONG", (function () { const el = doc.querySelector("#mineGrpNext"); return el && el.tagName === "DETAILS" && el.hasAttribute("open"); })() && (function () { const el = doc.querySelector("#mineGrpHistory"); return el && el.tagName === "DETAILS" && !el.hasAttribute("open"); })() && (function () { const el = doc.querySelector("#mineGrpAccount"); return el && el.tagName === "DETAILS" && !el.hasAttribute("open"); })());
-  check("M2c AI Coach o trong nhom Tai khoan & cai dat (SUA 13/12 v300 N6: bo #mineGrpAiPath rieng, AI gop vao 1 details trong #mineGrpAccount, dong mac dinh)", (() => { const acc = doc.querySelector("#mineGrpAccount"); if (!acc) return false; const det = [...acc.querySelectorAll("details")].find(d => d.textContent.includes("AI Coach")); return !!det && !det.hasAttribute("open") && acc.textContent.includes("AI Coach"); })());
-  check("M2d Gia su AI o trong nhom Tai khoan & cai dat, thu gon (v304 S4: AI chi con 1 cua duy nhat la tab Hoi thoai AI — 'Trò chuyện với AI' khong con hang rieng trong Tai khoan; SUA 13/12 v300 N6: bo #mineGrpAiPath, AI gop vao 1 details trong #mineGrpAccount)", (() => { const acc = doc.querySelector("#mineGrpAccount"); if (!acc) return false; const det = [...acc.querySelectorAll("details")].find(d => d.textContent.includes("Gia sư AI")); return !!det && !det.hasAttribute("open") && !acc.textContent.includes("Trò chuyện với AI"); })());
+  check("M2a Ho so hoc tap du 2 nhom chinh: Hoc tiep (#mineGrpNext) / Lich su & moc (#mineGrpHistory) (v313: #mineGrpAccount cu da mat, Tai khoan & cai dat tach sang man rieng)", !!doc.querySelector("#mineGrpNext") && !!doc.querySelector("#mineGrpHistory") && !doc.querySelector("#mineGrpAccount"));
+  check("M2b v267 WD S-08 (SUA 13/12 v300 N6): Hoc tiep MO mac dinh, Lich su & moc DONG (v313: man Hoc tap)", (function () { const el = doc.querySelector("#mineGrpNext"); return el && el.tagName === "DETAILS" && el.hasAttribute("open"); })() && (function () { const el = doc.querySelector("#mineGrpHistory"); return el && el.tagName === "DETAILS" && !el.hasAttribute("open"); })());
   check("M3a huong dan cua toi khong con hien (v267 WD D-08: bo mineIntroCard, thanh link mineGuideLink Xem huong dan)", !doc.querySelector('[data-guide="mineIntro"]') && !!doc.querySelector("#mineGuideLink"));
   w.eval("go('mine')");
   check("M3b huong dan cua toi an lan thu hai", !doc.querySelector('[data-guide="mineIntro"]'));
-  check("M4 nut Dang nhap da ha xuong nut thuong", !!doc.querySelector("#accLogin") && !doc.querySelector("#accLogin").classList.contains("btn-primary"));
+  w.eval("go('mineSettings')"); // v313: AI + tai khoan o man Cai dat & tai khoan
+  check("M2a2 man Cai dat co tieu de 'Cài đặt & tài khoản' + the Tai khoan", doc.querySelector("#app").textContent.includes("Cài đặt & tài khoản") && !!doc.querySelector("#accEmail"));
+  check("M2c AI Coach o man Cai dat, thu gon (v313: AI gop vao 1 details '🤖 AI — Gia sư AI' o man Cai dat, dong mac dinh)", (() => { const acc = doc.querySelector("#app"); if (!acc) return false; const det = [...acc.querySelectorAll("details")].find(d => d.textContent.includes("AI Coach")); return !!det && !det.hasAttribute("open") && acc.textContent.includes("AI Coach"); })());
+  check("M2d Gia su AI o man Cai dat, thu gon (v304 S4: AI chi con 1 cua duy nhat la tab Hoi thoai AI — 'Trò chuyện với AI' khong con hang rieng trong Tai khoan)", (() => { const acc = doc.querySelector("#app"); if (!acc) return false; const det = [...acc.querySelectorAll("details")].find(d => d.textContent.includes("Gia sư AI")); return !!det && !det.hasAttribute("open") && !acc.textContent.includes("Trò chuyện với AI"); })());
+  check("M4 nut Dang nhap da ha xuong nut thuong (man Cai dat)", !!doc.querySelector("#accLogin") && !doc.querySelector("#accLogin").classList.contains("btn-primary"));
 
   // --- Tab Lo trinh: chuong 2-13 ---
   w.eval("go('roadmap')");
