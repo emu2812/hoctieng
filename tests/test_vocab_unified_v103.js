@@ -90,7 +90,7 @@ function goReview(w, tr) { w.eval("state.track='" + tr + "'; state.trackChosen=t
 (async function () {
   // ================= 0. TINH =================
   (function () {
-    check("0.1 sw.js CACHE_VERSION = ielts-cache-v317; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v317"') >= 0);
+    check("0.1 sw.js CACHE_VERSION = ielts-cache-v319; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v319"') >= 0);
     check("0.2 co renderTcTpVocab5 + tcTpVocab5Sess", htmlSrc.indexOf("function renderTcTpVocab5") >= 0 && htmlSrc.indexOf("tcTpVocab5Sess") >= 0);
     check("0.3 co migrateTcTpCards103", htmlSrc.indexOf("function migrateTcTpCards103") >= 0);
     check("0.4 co vocabFlashGradeZh + vocabHardCardKey + recordGameMiss + gameSrsStatusFor + gameMissCardFor",

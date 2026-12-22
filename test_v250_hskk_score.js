@@ -180,10 +180,10 @@ check("E4 man ket thuc khong mạo nhận AI đã chấm: chua co transcript mo 
 })());
 
 /* F: cache v250. */
-check("F1 sw.js cache ielts-cache-v317; SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v317"));
+check("F1 sw.js cache ielts-cache-v319; SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v319"));
 check("F2 am phu dinh an toan: sw.js v268===0 && v269===1", (() => {
   const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  return (sw.match(/ielts-cache-v304/g) || []).length === 0 && (sw.match(/ielts-cache-v317/g) || []).length === 1;
+  return (sw.match(/ielts-cache-v304/g) || []).length === 0 && (sw.match(/ielts-cache-v319/g) || []).length === 1;
 })());
 
 console.log("TOTAL " + total + " FAIL " + fails);

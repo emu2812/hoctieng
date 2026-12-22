@@ -48,7 +48,7 @@ catch (e) { evalOk = false; evalErr = e.message; }
 check("app + 6 file g71 nạp được (eval sạch)", evalOk, evalErr);
 const RL = w.G71RongLua, L = RL && RL.logic, G71 = w.G71;
 check("G71RongLua + logic + 5 vùng tồn tại", !!RL && !!L && Array.isArray(RL.regions) && RL.regions.length === 5);
-check("sw.js CACHE_VERSION đã lên ielts-cache-v317; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v317"'));
+check("sw.js CACHE_VERSION đã lên ielts-cache-v319; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v319"'));
 
 /* ---- ctx ghi (recording stub): jsdom không có canvas 2D nên ghi lại mọi
    lệnh vẽ để kiểm nền + thời tiết + thẻ quái bằng hình ảnh thật (lệnh vẽ). ---- */

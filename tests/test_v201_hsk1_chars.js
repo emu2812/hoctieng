@@ -4889,7 +4889,7 @@ t = appTxt(w);
 check("ZH kiểm tra nhanh set 36 hiện tổng /24 (SUA 23/11 v243: +1 the; SUA 21/11 v231: bo cu 38 -> bo moi 36 sau gop v230)", t.includes("/24"));
 
 /* ---- (f)+(g) cache + chuỗi cấm ---- */
-check("sw.js cache v268 (SUA v268: bump cache v267 -> v268; SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263); SUA 04/12 v281: cache v280->v281; SUA 05/12 v282: cache v281->v282; SUA 05/12 v283: cache v282->v283; SUA 05/12 v284: cache v283->v284; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v317"), "");
+check("sw.js cache v268 (SUA v268: bump cache v267 -> v268; SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263); SUA 04/12 v281: cache v280->v281; SUA 05/12 v282: cache v281->v282; SUA 05/12 v283: cache v282->v283; SUA 05/12 v284: cache v283->v284; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v319"), "");
 check("Wav2Vec2 = 0 (index)", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (content-new)", (cnSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (sw)", (swSrc.match(/Wav2Vec2/g) || []).length === 0);

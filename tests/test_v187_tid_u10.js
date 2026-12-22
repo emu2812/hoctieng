@@ -78,7 +78,7 @@ const ZH_STATE = { entrySkipped: true, track: "zh", trackChosen: true, xp: 0, pr
 {
   const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
   const idxSrc = fs.readFileSync(DIR + "/index.html", "utf8");
-  check("A1-cache sw.js la ielts-cache-v317, het v186; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v317"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+  check("A1-cache sw.js la ielts-cache-v319, het v186; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v319"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
   check("A2-engine sp10 co mat trong index.html", idxSrc.indexOf("function sp10Render") >= 0 && idxSrc.indexOf("function sp10CountFillers") >= 0 && idxSrc.indexOf("function sp10Upgrade") >= 0 && idxSrc.indexOf("function sp10CompareHTML") >= 0);
   check("A3-4 diem gan: EN sp10Slot + ZH zhSp10Slot + TC tcSp10Slot + TP tpSp10Slot", idxSrc.indexOf('id="sp10Slot"') >= 0 && idxSrc.indexOf('id="zhSp10Slot"') >= 0 && idxSrc.indexOf('id="tcSp10Slot"') >= 0 && idxSrc.indexOf('id="tpSp10Slot"') >= 0);
   check("A4-khong chuoi cam QT-09 trong index.html", (idxSrc.match(new RegExp("Wav2Vec"+"2", "g")) || []).length === 0);
