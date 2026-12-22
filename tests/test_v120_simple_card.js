@@ -157,7 +157,7 @@ function checkMinimal(w, t, stepName) {
 }
 
 (async function () {
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v316; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v316"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v317; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v317"') >= 0);
   check("C1 CSS: man hoc an thanh tren (body.lesson-vocab .app-topbar{display:none})", /body\.lesson-vocab \.app-topbar\{display:none\}/.test(htmlSrc));
   check("C1b CSS: man hoc an menu trai + chan trang (body.lesson-vocab .app-sidebar/#appFooter display:none)", /body\.lesson-vocab \.app-frame \.app-sidebar\{display:none\}/.test(htmlSrc) && /body\.lesson-vocab #appFooter\{display:none\}/.test(htmlSrc));
   check("C1c CSS: 4 o dap an to full-width 1 o 1 hang (.row.vk-choice-big column + button 22px/16px/60px)", /\.row\.vk-choice-big\{display:flex;flex-direction:column/.test(htmlSrc) && /\.row\.vk-choice-big button\{width:100%/.test(htmlSrc));

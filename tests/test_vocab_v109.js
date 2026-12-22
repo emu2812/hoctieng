@@ -120,7 +120,7 @@ function stubPhoto(w, guesses, opts) {
   w.photoLoadImage = () => Promise.resolve({ naturalWidth: 100, naturalHeight: 100, width: 100, height: 100 });
   w.photoCompress = (u) => Promise.resolve(u);
 }
-function goMine(w) { w.eval("state.trackChosen=true; state.onboardingDone=true; saveState(); go('mine')"); /* PIN-B3 v304 S1: onboarding 1 man chan tab Cua toi — dat state truoc khi go; v170 V8: mo details Noi dung cua ban de nap than form anh */ w.eval("(function(){var d=document.getElementById('mineGrpSupplement'); if(d){d.open=true; d.dispatchEvent(new Event('toggle'));}})(); /* v170 V8: mo details Noi dung cua ban de nap than form */"); }
+function goMine(w) { w.eval("state.trackChosen=true; state.onboardingDone=true; saveState(); go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): form Bo sung doi sang man Cai dat; PIN-B3 v304 S1: onboarding 1 man chan tab Cua toi — dat state truoc khi go; v170 V8: mo details Noi dung cua ban de nap than form anh */ w.eval("(function(){var d=document.getElementById('mineGrpSupplement'); if(d){d.open=true; d.dispatchEvent(new Event('toggle'));}})(); /* v170 V8: mo details Noi dung cua ban de nap than form */"); }
 function addPhotoWords(w, n, bank, setIdx) {
   w.eval("(function(){ for (var i=0;i<" + n + ";i++){ state.myWords.push({id:'ph'+Date.now()+i, bank:'" + bank + "', setIdx:" + setIdx + ", w:'w'+i, vi:'nghĩa '+i, ipa:'', pinyin:'', r:'', col:'', ex:'', sen:'', senVi:'', pos:'', tip:'', note:'', img:window.__tiny, unsure:0, createdAt:Date.now()+i}); } injectMyWords(); })()");
 }
@@ -144,8 +144,8 @@ async function main() {
     check("P2 nut lon ton tai de bam", !!btn);
     if (btn) btn.click();
     await tick(80);
-    check("P2a bam nut: sang tab 'mine' (Của tôi)",
-      w.eval("curTab") === "mine");
+    check("P2a bam nut: sang man Cai dat (mineSettings — SUA 22/12 v313 GD3 muc 2: form chup anh doi sang Cai dat; photoOpenEntry doi go('mine')->go('mineSettings'))",
+      w.eval("curTab") === "mineSettings");
     const det = q(w, "#mineGrpSupplement");
     check("P2b khu 'Bổ sung nội dung' mo ra + co section #photoWordSection + nut Chup/Chon anh",
       !!det && det.open === true && !!q(w, "#photoWordSection") && !!q(w, "#phFCamera") && !!q(w, "#phFPick"));

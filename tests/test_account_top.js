@@ -89,6 +89,7 @@ function loadWindow(opts, url) {
 }
 function click(w, sel) { const el = w.document.querySelector(sel); if (el) el.click(); return el; }
 function goMine(w) { click(w, '#appSidebarNav [data-tab="mine"]'); }
+function goSettings(w) { click(w, '#appSidebarNav [data-tab="mine"]'); w.eval("go('mineSettings')"); } /* SUA 22/12 v313 GD3 (muc 2): the Tai khoan (#accCard) doi sang man Cai dat. */
 function goPractice(w) { click(w, '#appSidebarNav [data-tab="practice"]'); }
 function goRoadmap(w) { click(w, '#appSidebarNav [data-tab="roadmap"]'); }
 function firstCardId(w) {
@@ -112,7 +113,7 @@ async function main() {
   {
     const w = loadWindow({});
     goMine(w);
-    check("A1 (SUA 13/12 v300 N6: nhom 'Toi dang o dau' #mineGrpNext len dau, Tai khoan xuong khoi 3; #mineNextLink o trong #mineGrpNext) the dau tien cua tab Cua toi la nhom Toi dang o dau, the Tai khoan van con trong nhom Tai khoan, link Hoc tiep van co trong nhom Toi dang o dau", firstCardId(w) === "mineGrpNext" && !!w.document.querySelector("#mineGrpAccount #accCard") && !!w.document.querySelector("#mineGrpNext #mineNextLink") && txt(w.document.querySelector("#mineNextLink")).includes("Học tiếp việc hôm nay"), "first=" + firstCardId(w));
+    check("A1 (SUA 13/12 v300 N6: nhom 'Toi dang o dau' #mineGrpNext len dau, Tai khoan xuong khoi 3; #mineNextLink o trong #mineGrpNext) (SUA 22/12 v313 GD3 muc 2: #mineGrpNext o man Ho so hoc tap, #accCard o man Cai dat — #mineGrpAccount da bo; kiem 2 man) the dau tien cua tab Cua toi la nhom Toi dang o dau, the Tai khoan van con trong nhom Tai khoan, link Hoc tiep van co trong nhom Toi dang o dau", (() => { const okMine = firstCardId(w) === "mineGrpNext" && !!w.document.querySelector("#mineGrpNext #mineNextLink") && txt(w.document.querySelector("#mineNextLink")).includes("Học tiếp việc hôm nay"); w.eval("go('mineSettings')"); return okMine && !!w.document.querySelector("#accCard"); })(), "first=" + firstCardId(w));
     check("A2 khach thay ca 2 lua chon: Dang nhap va Dung tai khoan khach", !!w.document.querySelector("#accLogin") && !!w.document.querySelector("#accGuest") && txt(w.document.querySelector("#accCard")).includes("Dùng tài khoản khách"));
     click(w, "#accGuest");
     await tick(50);
@@ -135,17 +136,17 @@ async function main() {
   // ---- B: da dang nhap, the van o dau ----
   {
     const w = loadWindow({});
-    goMine(w);
+    goSettings(w); /* SUA 22/12 v313 GD3 (muc 2): form dang nhap o the Tai khoan, man Cai dat. */
     w.document.querySelector("#accEmail").value = "len-dau@test.vn";
     w.document.querySelector("#accPw").value = "matkhau123";
     click(w, "#accLogin");
     await tick(400);
-    check("B1 (SUA 13/12 v300 N6: nhom #mineGrpNext len dau, #mineNextLink o trong #mineGrpNext) da dang nhap: nhom Toi dang o dau o dau, the Tai khoan hien email + Dang xuat, khong con nut khach, link Hoc tiep van co", firstCardId(w) === "mineGrpNext" && txt(w.document.querySelector("#accCard")).includes("len-dau@test.vn") && !!w.document.querySelector("#accLogout") && !w.document.querySelector("#accGuest") && !!w.document.querySelector("#mineGrpNext #mineNextLink"));
+    check("B1 (SUA 13/12 v300 N6: nhom #mineGrpNext len dau, #mineNextLink o trong #mineGrpNext) (SUA 22/12 v313 GD3 muc 2: #mineGrpNext o man Ho so hoc tap, the Tai khoan o man Cai dat — kiem 2 man) da dang nhap: nhom Toi dang o dau o dau, the Tai khoan hien email + Dang xuat, khong con nut khach, link Hoc tiep van co", (() => { w.eval("go('mine')"); const okMine = firstCardId(w) === "mineGrpNext" && !!w.document.querySelector("#mineGrpNext #mineNextLink"); w.eval("go('mineSettings')"); return okMine && txt(w.document.querySelector("#accCard")).includes("len-dau@test.vn") && !!w.document.querySelector("#accLogout") && !w.document.querySelector("#accGuest"); })());
   }
   // ---- C: quen mat khau gui redirectTo dung ----
   {
     const w = loadWindow({});
-    goMine(w);
+    goSettings(w); /* SUA 22/12 v313 GD3 (muc 2): form dang nhap/quen mat khau o the Tai khoan, man Cai dat. */
     w.document.querySelector("#accEmail").value = "quen@test.vn";
     click(w, "#accForgot");
     await tick(200);

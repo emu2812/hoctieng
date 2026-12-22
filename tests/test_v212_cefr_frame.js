@@ -212,7 +212,7 @@ console.log("\n== D11: bang band cu KHONG DOI vs backup v211 ==");
 console.log("\n== D12: nguon + cache + cam + v211 + thang rieng ==");
 {
   const w = loadWindow(path.join(DIR, "content.js"), path.join(DIR, "content-new.js"), path.join(DIR, "index.html"));
-  check("D12a sw.js CACHE_VERSION = ielts-cache-v316 (SUA 28/11 v266: v265->v266; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v316"));
+  check("D12a sw.js CACHE_VERSION = ielts-cache-v317 (SUA 28/11 v266: v265->v266; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v317"));
   check("D12b khong chuoi cam Wav2Vec2 trong index.html + content-new.js", idxSrc.indexOf("Wav2Vec2") < 0 && cnSrc.indexOf("Wav2Vec2") < 0);
   check("D12c CEFR_LEVELS co trong content-new.js", cnSrc.indexOf("CEFR_LEVELS") >= 0);
   check("D12d v211 nguyen ven: am EN chua xong van khoa (æ), am dau mo (m)", w.eval("phOpenSym('æ')") === false && w.eval("phOpenSym('m')") === true);

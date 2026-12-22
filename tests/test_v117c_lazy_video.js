@@ -60,7 +60,7 @@ function openAncestors(el) {
 }
 
 (async function () {
-  check("sw.js CACHE_VERSION len v117c; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v316") >= 0);
+  check("sw.js CACHE_VERSION len v117c; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v317") >= 0);
   try { const lg = d.querySelector("#landGuest"); if (lg) lg.click(); const le = d.querySelector("#landEn"); if (le) le.click(); } catch (e) {}
   await sleep(50);
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
@@ -100,6 +100,7 @@ function openAncestors(el) {
   var xia = detailsBySummary("Luyện nghe và đọc HSK1");
   check("zh-tim-the-xiaoyun", !!xia, xia ? "co" : "thieu the xiaoyun");
   if (xia) {
+    openAncestors(xia); /* SUA 22/12 v313 GD3 (muc 5): the nay nam trong #s2SkillFold (dong mac dinh) — mo het to tien truoc khi bam, khong thi toggle-fill bo qua khung cho (dung mau v304 S2 o the Nghe chang ben duoi). */
     xia.querySelector("summary").click();
     await sleep(80);
     check("zh-xiaoyun-29-iframe", iframesIn(xia) === 29, "iframe trong the=" + iframesIn(xia));

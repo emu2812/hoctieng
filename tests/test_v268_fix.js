@@ -43,7 +43,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ---------- 0. Nguồn: không chuỗi cấm, cache v268 ----------
 check("0.1 khong co chuoi cam Wav2Vec2", !htmlSrc.includes("Wav2Vec2") && !cnSrc.includes("Wav2Vec2") && !contentSrc.includes("Wav2Vec2"));
-check("0.2 sw.js cache v268; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v316"'));
+check("0.2 sw.js cache v268; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v317"'));
 check("0.3 khong con 'cho nang cap' (V17)", (htmlSrc.split("chờ nâng cấp").length - 1) === 0 && (cnSrc.split("chờ nâng cấp").length - 1) === 0,
   "html=" + (htmlSrc.split("chờ nâng cấp").length - 1) + " cn=" + (cnSrc.split("chờ nâng cấp").length - 1));
 check("0.4 aiMode skill x4 (V16)", (htmlSrc.split('aiMode:"skill"').length - 1) + (htmlSrc.split("aiMode: 'skill'").length - 1) + (htmlSrc.split('aiMode: "skill"').length - 1) === 4,

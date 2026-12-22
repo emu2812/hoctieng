@@ -73,7 +73,7 @@ function openNativeChat(w, mode) {
   click(w, '[data-chat="' + mode + '"]');
 }
 function openFloat(w) { click(w, "#tutorFloatBtn"); }
-function openMine(w) { click(w, '#appSidebarNav [data-tab="mine"]'); }
+function openMine(w) { click(w, '#appSidebarNav [data-tab="mine"]'); w.eval("go('mineSettings')"); } /* SUA 22/12 v313 GD3 (muc 2): khoi Gia su AI + AI Coach doi sang man Cai dat — cac muc Ho so cua file nay deu o do. */
 
 async function main() {
   // ---- G1: khách — màn trò chuyện gõ tay: cổng đăng nhập, không ô nhập/gửi ----

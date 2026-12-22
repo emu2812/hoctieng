@@ -77,7 +77,7 @@ check("mỗi ảnh tối ưu nhẹ hơn bản gốc (bản gốc còn nguyên tr
 
 /* ---- B. sw.js precache + cache ---- */
 check("sw.js cache v80 + precache đủ 9 PNG + đủ 5 file g71",
-  swSrc.includes("ielts-cache-v316")
+  swSrc.includes("ielts-cache-v317")
   && Object.keys(EXPECT).every(function (f) { return swSrc.includes("assets/ronglua/" + f); })
   && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js", "g71_rong_lua.js"]
     .every(function (f) { return swSrc.includes(f); }),

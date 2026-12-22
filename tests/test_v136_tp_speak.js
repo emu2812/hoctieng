@@ -50,7 +50,7 @@ const TP_STATE = { entrySkipped: true, track: "tp", trackChosen: true, xp: 0, pr
   check("tpStepMeta('s0'..'s19') tra kind speak dung bai (SUA 29/11 v266 W6: +s16-s19)",
     w.eval("[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].every(i=>{var m=tpStepMeta('s'+i);return m&&m.kind==='speak'&&m.ref===i;})"));
   check("typeEntryResolve('tp','speak') mo duoc bai dau (s0)", (() => { const r = w.eval("typeEntryResolve('tp','speak')"); return r && r.status === "open" && r.title.indexOf("Nói") >= 0; })());
-  check("Cache sw.js la ielts-cache-v316 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v316"') >= 0);
+  check("Cache sw.js la ielts-cache-v317 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v317"') >= 0);
 }
 
 // ---------- (2) Duong nguoi dung: tu Ban do TP -> bam nut s2 -> di het luong ----------

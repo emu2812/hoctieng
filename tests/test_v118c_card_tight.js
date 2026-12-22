@@ -86,6 +86,9 @@ async function openVocabCard(t) {
   const tab = d.querySelector('[data-tab="practice"]');
   if (tab) tab.click();
   await sleep(80);
+  /* SUA 22/12 v313 GD3 (muc 5): cum G1–G5 nay nam trong #s2SkillFold (dong mac dinh) — mo fold truoc thi G1 moi thay duoc. */
+  const sf = app.querySelector("#s2SkillFold");
+  if (sf && !sf.open) { const smf = sf.querySelector(":scope > summary"); if (smf) smf.click(); await sleep(60); }
   const g1 = app.querySelector('[data-g6="G1"]');
   if (!g1) return null;
   if (!g1.open) { const sm = g1.querySelector(":scope > summary"); if (sm) sm.click(); await sleep(60); }
@@ -137,6 +140,9 @@ async function openVocabGroup(t) {
   const tab = d.querySelector('[data-tab="practice"]');
   if (tab) tab.click();
   await sleep(80);
+  /* SUA 22/12 v313 GD3 (muc 5): cum G1–G5 nay nam trong #s2SkillFold (dong mac dinh) — mo fold truoc thi G1 moi thay duoc. */
+  const sf = app.querySelector("#s2SkillFold");
+  if (sf && !sf.open) { const smf = sf.querySelector(":scope > summary"); if (smf) smf.click(); await sleep(60); }
   const g1 = app.querySelector('[data-g6="G1"]');
   if (!g1) return null;
   if (!g1.open) { const sm = g1.querySelector(":scope > summary"); if (sm) sm.click(); await sleep(60); }
@@ -163,7 +169,7 @@ function checkPhotoBig(t) {
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
   await sleep(50);
 
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v316; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v316"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v317; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v317"') >= 0);
   check("C1 CSS: slot video chi giu 220px khi co noi dung (:not(:empty))", /\.yg-slot:not\(:empty\)\{min-height:220px\}/.test(htmlSrc));
   check("C2 CSS: khong con quy tac slot rong giu 220px", !/\.native-vid \.yg-slot\{min-height:220px\}/.test(htmlSrc));
   check("C3 CSS: dong trang thai video rong bi an (khong de margin <p> rong)", /\.yg-status:empty\{display:none\}/.test(htmlSrc));
@@ -174,7 +180,7 @@ function checkPhotoBig(t) {
     const bigBtn = q("#photoEntryBigEn [data-photoentry]");
     check("EN: muc lon o G1 co nut chup anh de bam", !!bigBtn);
     if (bigBtn) { bigBtn.click(); await sleep(80); }
-    check("EN: sau khi bam nut lon: curTab = mine", ev("curTab") === "mine", "curTab=" + ev("curTab"));
+    check("EN: sau khi bam nut lon: curTab = mineSettings (SUA 22/12 v313 GD3 muc 2: form chup anh doi sang man Cai dat)", ev("curTab") === "mineSettings", "curTab=" + ev("curTab"));
     const det = q("#mineGrpSupplement");
     check("EN: khu Bo sung mo ra + co #photoWordSection + nut Chup/Chon anh", !!det && det.open === true && !!q("#photoWordSection") && !!q("#phFCamera") && !!q("#phFPick"));
   }

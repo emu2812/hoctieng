@@ -185,7 +185,7 @@ async function main() {
     const freezeTxt = txt(w, "#freezeCard");
     check("CU-mine freeze: het quy tac dut that + het tro ve Ghi chu (v106)", !!freezeTxt && !freezeTxt.includes("không trừ oan") && !freezeTxt.includes("Xem cách nhận và giữ lượt trong Cài đặt → Ghi chú"));
     // VIP: can trang thai da dang nhap moi thay the Tai khoan.
-    w.eval("authState.user = {email:'t@t.com'}; authState.vip = false; go('mine')");
+    w.eval("authState.user = {email:'t@t.com'}; authState.vip = false; go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): the Tai khoan (#accCard) doi sang man Cai dat. */
     const acc = txt(w, "#accCard");
     check("CU-VIP: het cap tay + het tro ve Ghi chu (v106)", !!acc && !acc.includes("cấp tay") && !acc.includes("xem quy trình cấp trong Cài đặt → Ghi chú"));
   }

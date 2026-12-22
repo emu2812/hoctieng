@@ -106,7 +106,7 @@ function click(w, sel) { const el = w.document.querySelector(sel); if (el) el.cl
 /* (v304 S1) the Lo trinh rieng (#ppCard) nam trong <details id="myPathMerge"> nap luoi
    tren Ban do — mo details + dispatch toggle tay (jsdom toggle bat dong bo) moi co #ppCard. */
 function openMyPathMerge(w) { const mg = w.document.querySelector("#myPathMerge"); if (mg && !mg.open) { mg.open = true; mg.dispatchEvent(new w.Event("toggle")); } return mg; }
-function goMine(w) { click(w, '#appSidebarNav [data-tab="mine"]'); }
+function goMine(w) { click(w, '#appSidebarNav [data-tab="mine"]'); w.eval("go('mineSettings')"); } /* SUA 22/12 v313 GD3 (muc 2): the Tai khoan (#accCard) doi sang man Cai dat — goMine cua file nay chi dung cho cac luong tai khoan. */
 function goHome(w) { click(w, '#appSidebarNav [data-tab="home"]'); }
 async function loginAs(w) {
   await w.eval("authRefresh()");
@@ -124,14 +124,14 @@ async function main() {
     check("A1 khách: banner nói rõ chế độ khách + hướng đăng nhập ở Hồ sơ của tôi", txt(w.document.querySelector("#previewBanner")).includes("chế độ khách") && txt(w.document.querySelector("#previewBanner")).includes("Hồ sơ của tôi"));
     goMine(w);
     check("A2 khách: thẻ Tài khoản có Đăng nhập/Đăng ký/Quên mật khẩu, ghi lưu trên máy", !!w.document.querySelector("#accLogin") && !!w.document.querySelector("#accSignup") && !!w.document.querySelector("#accForgot") && txt(w.document.querySelector("#accCard")).includes("lưu trên máy"));
-    check("A3 khách: Cua toi co link sang Lo trinh ca nhan o dau nhom Tien do (v267 WD A-A5/C6: #minePathLinkBtn doi thanh #minePathLinkTop), nhom AI gop vao Tai khoan & cai dat (SUA 13/12 v300 N6: bo #mineGrpAiPath, AI o trong #mineGrpAccount), khong co ppCard", !!w.document.querySelector("#minePathLinkTop") && txt(w.document.querySelector("#mineGrpAccount")).includes("Gia sư AI") && !w.document.querySelector("#ppCard"));
-    check("A3b khách: (v304 S1) go('mypath') redirect sang Ban do — h2 'Thế giới cấp độ' + lo trinh 14 chuong (SUA 20/11 v225-fix: parent sua index.html roadLabel 13->14)", (() => { w.eval("go('mypath')"); const h2 = txt(w.document.querySelector("#app h2")); const t = txt(w.document.querySelector("#app")); w.eval("go('mine')"); return !!w.document.querySelector("#accCard") && h2.includes("Thế giới cấp độ") && t.includes("14 chương"); })());
+    check("A3 khách: Cua toi co link sang Lo trinh ca nhan o dau nhom Tien do (v267 WD A-A5/C6: #minePathLinkBtn doi thanh #minePathLinkTop), nhom AI gop vao Cai dat (SUA 22/12 v313 GD3 muc 2: #mineGrpAccount da bo — AI la details 'Gia sư AI' tren man Cai dat; truoc SUA 13/12 v300 N6: bo #mineGrpAiPath, AI o trong #mineGrpAccount), khong co ppCard", (() => { w.eval("go('mine')"); const okMine = !!w.document.querySelector("#minePathLinkTop") && !w.document.querySelector("#ppCard"); w.eval("go('mineSettings')"); return okMine && [...w.document.querySelectorAll("#app details")].some(function (el) { return (txt(el.querySelector("summary")) || "").indexOf("Gia sư AI") >= 0; }); })());
+    check("A3b khách: (v304 S1) go('mypath') redirect sang Ban do — h2 'Thế giới cấp độ' + lo trinh 14 chuong (SUA 20/11 v225-fix: parent sua index.html roadLabel 13->14)", (() => { w.eval("go('mypath')"); const h2 = txt(w.document.querySelector("#app h2")); const t = txt(w.document.querySelector("#app")); w.eval("go('mineSettings')"); return !!w.document.querySelector("#accCard") && h2.includes("Thế giới cấp độ") && t.includes("14 chương"); })());
     let errTutor = "", errPron = "";
     try { await w.eval("callAiTutor('Xin chào')"); } catch (e) { errTutor = String(e); }
     try { await w.eval("callPronounce('aGVsbG8=', 'audio/webm', 'hello')"); } catch (e) { errPron = String(e); }
     check("A4 khách: gia sư AI báo cần đăng nhập ở Hồ sơ của tôi, không còn 'giai đoạn 2'", errTutor.includes("Cần đăng nhập") && errTutor.includes("Hồ sơ của tôi") && !errTutor.includes("giai đoạn 2"));
     check("A5 khách: chấm phát âm AI báo cần đăng nhập ở Hồ sơ của tôi", errPron.includes("Cần đăng nhập") && errPron.includes("Hồ sơ của tôi"));
-    check("A6 khách: tu man chinh bam tab Ho so cua toi thi thay the Tai khoan (v267 WA A1/A8: bo nut Dang nhap #loginLink o man chinh, dang nhap o tab Ho so)", (() => { goHome(w); click(w, '#appSidebarNav [data-tab="mine"]'); return !!w.document.querySelector("#accCard"); })());
+    check("A6 khách: tu man chinh bam tab Ho so cua toi thi thay the Tai khoan (v267 WA A1/A8: bo nut Dang nhap #loginLink o man chinh, dang nhap o tab Ho so) (SUA 22/12 v313 GD3 muc 2: the Tai khoan o man Cai dat)", (() => { goHome(w); click(w, '#appSidebarNav [data-tab="mine"]'); w.eval("go('mineSettings')"); return !!w.document.querySelector("#accCard"); })());
   }
 
   // ---- B: đăng nhập / đăng ký / đổi mật khẩu / quên mật khẩu / đăng xuất ----

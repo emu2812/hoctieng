@@ -96,7 +96,7 @@ function openMyPathMerge(w) { const mg = w.document.querySelector("#myPathMerge"
 function goTab(w, tab) { click(w, '#appSidebarNav [data-tab="' + tab + '"]'); }
 
 async function login(w, email) {
-  goTab(w, "mine");
+  goTab(w, "mine"); w.eval("go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): the Tai khoan + khoi Gia su AI doi sang man Cai dat. */
   w.document.querySelector("#accEmail").value = email || "tutor@test.vn";
   w.document.querySelector("#accPw").value = "matkhau123";
   click(w, "#accLogin");
@@ -165,17 +165,17 @@ async function main() {
   {
     const w = loadWindow({});
     await login(w, "tutor2@test.vn");
-    goTab(w, "mine");
+    goTab(w, "mine"); w.eval("go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): the Tai khoan + khoi Gia su AI doi sang man Cai dat. */
     check("E1 v113: tài khoản đã đăng nhập chưa VIP — thẻ Tài khoản (Của tôi) có nút accVipRequestBtn riêng; thẻ Lộ trình riêng có nút vipRequestBtn riêng (v304 S1: Lộ trình riêng nay là #ppCard trong details #myPathMerge nạp lười trên Bản đồ — mở trước khi đọc)", !!w.document.querySelector("#accVipRequestBtn") && w.document.querySelectorAll("#accVipRequestBtn").length === 1 && (() => { goTab(w, "roadmap") /* (v304 S1) tab mypath da gop vao roadmap */; openMyPathMerge(w); return !!w.document.querySelector("#vipRequestBtn"); })());
     check("E2 v113: dòng giải thích VIP nằm cạnh nút Yêu cầu VIP ở thẻ Lộ trình riêng (dời từ Ghi chú theo đợt dọn v113, nội dung còn nguyên)", (function () { openMyPathMerge(w); return txt(w.document.querySelector("#app")).includes("chỉ ghi lại yêu cầu để chủ web cấp tay") && txt(w.document.querySelector("#app")).includes("vẫn là Thường cho tới khi được cấp"); })());
-    goTab(w, "mine");
+    goTab(w, "mine"); w.eval("go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): the Tai khoan + khoi Gia su AI doi sang man Cai dat. */
     click(w, "#accVipRequestBtn");
     await tick(300);
     check("E3 bam nut trong the Tai khoan: sendVipRequest chay, dong yeu cau gan nhat cap nhat + toast", txt(w.document.querySelector("#toast")).toLowerCase().includes("yêu cầu vip") && txt(w.document.querySelector("#accCard")).includes("Yêu cầu VIP gần nhất"), "toast=" + txt(w.document.querySelector("#toast")));
     check("E4 v113: nút Yêu cầu VIP ở thẻ Lộ trình riêng vẫn còn (không bị gỡ)", (() => { goTab(w, "roadmap") /* (v304 S1) tab mypath da gop vao roadmap */; openMyPathMerge(w); return !!w.document.querySelector("#vipRequestBtn"); })());
     // VIP thi khong co nut
     w.eval("authState.vip = true; render();");
-    goTab(w, "mine");
+    goTab(w, "mine"); w.eval("go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): the Tai khoan + khoi Gia su AI doi sang man Cai dat. */
     check("E5 tai khoan VIP: khong co nut accVipRequestBtn, co chip VIP", !w.document.querySelector("#accVipRequestBtn") && txt(w.document.querySelector("#accCard")).includes("VIP"));
     // Khach thi khong co nut
     const w2 = loadWindow({});
@@ -187,9 +187,9 @@ async function main() {
   // chi dong "Can dang nhap"; nut Thu goi gia su chi hien khi VIP) ----
   {
     const w = loadWindow({});
-    goTab(w, "mine");
+    goTab(w, "mine"); w.eval("go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): the Tai khoan + khoi Gia su AI doi sang man Cai dat. */
     check("F1 khach o tab Cua toi: khoi Gia su AI chi dong 'Can dang nhap', khong nut Thu goi gia su", !w.document.querySelector("#tutorTry") && !w.document.querySelector("#tutorModeInp") && txt(w.document.querySelector("#app")).includes("Gia sư AI") && txt(w.document.querySelector("#app")).includes("Cần đăng nhập để dùng AI"));
-    w.eval("authState.user={id:'u1', email:'t@test.vn'}; authState.vip=true; render(); go('mine');");
+    w.eval("authState.user={id:'u1', email:'t@test.vn'}; authState.vip=true; render(); go('mineSettings');"); /* SUA 22/12 v313 GD3 (muc 2): khoi Gia su AI o man Cai dat. */
     check("F1b VIP o tab Cua toi: nut Thu goi gia su + o nhap + 2 nut AI van con", !!w.document.querySelector("#tutorTry") && !!w.document.querySelector("#tutorModeInp") && !!w.document.querySelector("#tutorExplainBtn") && !!w.document.querySelector("#tutorFixBtn"));
     check("F2 content-new.js khong doi trong dot nay (chi index.html)", fs.readFileSync(path.join(DIR, "content-new.js"), "utf8").length > 0);
     check("F3 dia chi nhan email VIP KHONG hardcode trong code web (chi nam trong secret Supabase)", !fs.readFileSync(path.join(DIR, "index.html"), "utf8").includes("gauuembe2812") && !fs.readFileSync(path.join(DIR, "content-new.js"), "utf8").includes("gauuembe2812"));

@@ -153,7 +153,7 @@ async function main() {
   ck("D-03: khong con mineNextCard", !q(w, "#mineNextCard"));
   ck("D-03: co mineNextLink cuoi nhom Hoc tiep (SUA 13/12 v300 C: Ho so gom 3 khoi — #mineGrpNext dau, mo san; #mineGrpProgress cu da mat)", !!q(w, "#mineGrpNext #mineNextLink"));
   ck("D-08: khong con mineIntroCard", !q(w, "#mineIntroCard"));
-  ck("D-08: co mineIntroLink cuoi Tai khoan & cai dat (SUA 13/12 v300 C: #mineGrpSettings cu -> #mineGrpAccount)", !!q(w, "#mineGrpAccount #mineIntroLink"));
+  ck("D-08: co mineIntroLink cuoi Ho so hoc tap (SUA 22/12 v313 GD3 muc 2: link o cuoi man Hoc tap, khong con trong nhom Tai khoan & cai dat — #mineGrpAccount da bo)", !!q(w, "#mineIntroLink"));
   ck("D-01: '120 XP' x1 ngoai danh sach moc/bang XP", (mTxt.replace(q(w, "#milestoneCard").textContent, "").replace(q(w, "#mineStats").textContent, "").match(/120 XP/g) || []).length === 1);
   ck("D-01: 'Chuỗi 3 ngày' x1", (mTxt.match(/Chuỗi 3 ngày/g) || []).length === 1, String((mTxt.match(/Chuỗi 3 ngày/g) || []).length));
   ck("D-01: 'Cấp 2' x1 ngoai danh sach Moc thuong", (mTxt.replace(q(w, "#milestoneCard").textContent, "").match(/Cấp 2/g) || []).length === 1);
@@ -165,18 +165,19 @@ async function main() {
   ck("D-05: heatmap van con (#heatCard)", !!q(w, "#heatCard"));
   ck("D-05: khong con huy hieu chuoi U12", !q(w, '[data-u12-badge="streak7"]') && !q(w, '[data-u12-badge="streak30"]'));
   ck("D-05: khong con sign last7mins", !q(w, '[data-u12-sign="last7mins"]'));
-  ck("D-06: Nganh va so thich trong Tai khoan & cai dat (SUA 13/12 v300 C: #mineGrpSettings cu -> #mineGrpAccount)", !!q(w, "#mineGrpAccount") && q(w, "#mineGrpAccount").textContent.includes("Ngành và sở thích của tôi"));
+  ck("D-06: Nganh va so thich trong Cai dat & tai khoan (SUA 22/12 v313 GD3 muc 2: muc doi sang man Cai dat, tieu de 'Hoàn thiện hồ sơ — ngành và sở thích'; #mineGrpAccount da bo)", (() => { w.eval("go('mineSettings')"); const t = appTxt(w); const ok = t.includes("Hoàn thiện hồ sơ") && t.includes("ngành và sở thích"); w.eval("go('mine')"); /* quay lai man Hoc tap cho cac check sau (D-07, S-07, C-05, D-14, S-08) */ return ok; })());
   ck("D-07: microTree — chi cay track hien tai, KHONG con details 'Xem cây kỹ năng các track khác' (SUA 13/12 v300 N6 QT-34: Ho so chi giu cay track dang mo; cung goc test_v213_ui.js F4/F5)", !!q(w, "#mineGrpMicro") && !q(w, "#mineGrpMicro").textContent.includes("Xem cây kỹ năng các track khác") && q(w, "#mineGrpMicro").textContent.indexOf("Tiếng Trung · HSK") < 0 && q(w, "#mineGrpMicro").textContent.indexOf("TOEIC") < 0 && q(w, "#mineGrpMicro").textContent.indexOf("TOPIK") < 0);
-  ck("S-07: 3 nhom chinh Ho so: Hoc tiep, Lich su & moc, Tai khoan & cai dat (SUA 13/12 v300 C: #mineGrpGoal/#mineGrpProgress/#mineGrpScores cu -> #mineGrpNext/#mineGrpHistory/#mineGrpAccount)", !!q(w, "#mineGrpNext") && !!q(w, "#mineGrpHistory") && !!q(w, "#mineGrpAccount"));
+  ck("S-07: 3 nhom chinh Ho so tach 2 man (SUA 22/12 v313 GD3 muc 2: Hoc tiep + Lich su & moc o man Hoc tap; Tai khoan & cai dat o man Cai dat — #mineGrpAccount da bo)", (() => { w.eval("go('mine')"); const okMine = !!q(w, "#mineGrpNext") && !!q(w, "#mineGrpHistory"); w.eval("go('mineSettings')"); return okMine && !!q(w, "#accCard") && (q(w, "#app h2") || { textContent: "" }).textContent.includes("Cài đặt"); })());
+  w.eval("go('mine')"); /* quay lai man Hoc tap cho cac check sau (S-07 mo san, Lich su, C-05, D-14, S-08) */
   ck("S-07: Nhom Hoc tiep mo san", q(w, "#mineGrpNext").open === true);
   ck("S-07: Lich su & moc la details dong trong Lich su", !!q(w, "#mineGrpHistory details") && q(w, "#mineGrpHistory details").open === false);
   ck("C-05: mineProgressSummary thanh 4 chip", qa(w, "#mineProgressSummary .chip").length === 4, String(qa(w, "#mineProgressSummary .chip").length));
   ck("D-14: quickCheckBtn CO lai ngay duoi tom tat (trong Hoc tiep) — FIX-QUICKCHECK khoi phuc duong mo D-14 xoa nham (SUA 13/12 v300 C: #mineGrpProgress cu -> #mineGrpNext)", !!q(w, "#mineGrpNext #quickCheckBtn") && (q(w, "#quickCheckBtn").textContent || "").includes("Kiểm tra trình độ (tùy chọn, không bắt buộc)"));
   ck("D-14: mineHardBtn ngay duoi tom tat (trong Hoc tiep) (SUA 13/12 v300 C: #mineGrpProgress cu -> #mineGrpNext)", !!q(w, "#mineGrpNext #mineHardBtn"));
-  ck("S-08: khach — mineGrpAccount KHONG mo san", q(w, "#mineGrpAccount").open === false);
+  ck("S-08: khach — man Hoc tap KHONG hien the Tai khoan (SUA 22/12 v313 GD3 muc 2: the Tai khoan chi o man Cai dat; #mineGrpAccount da bo)", !q(w, "#accCard"));
   ck("S-08: co dong 'Đăng nhập để lưu tiến trình' cuoi Ho so", !!q(w, "#mineLoginLink"));
   q(w, "#mineLoginLink").click();
-  ck("S-08: bam mineLoginLink mo nhom Tai khoan", q(w, "#mineGrpAccount").open === true);
+  ck("S-08: bam mineLoginLink sang man Cai dat co the Tai khoan (SUA 22/12 v313 GD3 muc 2)", w.eval("curTab") === "mineSettings" && !!q(w, "#accCard"));
 
   // ============ 4. S-04 + S-05 + C-02 (muc loi sai, 4 track) ============
   w = loadWindow(); enterAsGuest(w);

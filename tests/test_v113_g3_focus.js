@@ -240,11 +240,12 @@ function countInFile(needle) { return htmlSrc.split(needle).length - 1; }
   // 21. Cua toi (khach, v267 D): Tai khoan DONG mac dinh (S-08) + link Dang nhap; Gioi thieu thanh link (D-08); Tien trinh tom tat thanh 4 chip (C-05); heatmap trong details con dong
   await go("state.track='en'; go('mine')");
   h2BeforePos("mine-en");
-  const accDet = q("#mineGrpAccount");
+  // v313: Ho so tach 2 man — man Hoc tap khong con details Tai khoan; khach chi co 1 dong link Dang nhap dan sang man Cai dat & tai khoan.
+  check("mine-guest (v313): man Hoc tap khong con details Tai khoan; chi 1 dong link Dang nhap", !q("#mineGrpAccount") && !!q("#mineLoginLink") && norm(q("#mineLoginLink").textContent) === "Đăng nhập để lưu tiến trình →");
   const loginLink = q("#mineLoginLink");
-  check("mine-guest (v267 D-S08): details Tai khoan DONG mac dinh; chi 1 dong link Dang nhap", !!accDet && !accDet.open && !!loginLink && norm(loginLink.textContent) === "Đăng nhập để lưu tiến trình →");
   if (loginLink) { loginLink.click(); await sleep(60); }
-  check("mine-guest: bam link Dang nhap thi mo nhom Tai khoan", !!accDet && accDet.open);
+  check("mine-guest: bam link Dang nhap thi sang man Cai dat & tai khoan (co the Tai khoan)", !!q("#app h2") && norm(q("#app h2").textContent) === "Cài đặt & tài khoản" && !!q("#accEmail"));
+  await go("state.track='en'; go('mine')");
   const progDet = q("#mineGrpNext"); /* SUA 13/12 v300 N6: #mineGrpProgress -> #mineGrpNext */
   check("mine-guest: details Tien trinh mo san", !!progDet && progDet.open);
   check("mine (v267 D-D08): khong con mineIntroCard; link Xem lai trang gioi thieu + Xem huong dan", !q("#mineIntroCard") && !!q("#mineIntroLink") && norm(q("#mineIntroLink").textContent) === "Xem lại trang giới thiệu →" && !!q("#mineGuideLink") && norm(q("#mineGuideLink").textContent) === "Xem hướng dẫn →");

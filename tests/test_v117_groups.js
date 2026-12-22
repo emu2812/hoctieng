@@ -71,11 +71,14 @@ function groupCheck(track) {
   check("groups-" + track + "-G5-closed", !!g5 && !g5.open);
   const g4 = cs.find(function (c) { return c.key === "G4"; });
   if (g4) {
+    /* SUA 22/12 v313 GD3 (muc 5 khu tru): cum G1–G5 nay nam trong #s2SkillFold (dong mac dinh) — do vi tri cua FOLD trong #app + vi tri G4 trong fold (van 3 cum truoc no). */
+    const fold = app.querySelector("#s2SkillFold");
     const kids = Array.prototype.slice.call(app.children);
-    const idx = kids.indexOf(g4.el);
-    const before = cs.filter(function (c) { return kids.indexOf(c.el) >= 0 && kids.indexOf(c.el) < idx; }).length;
+    const idx = fold ? kids.indexOf(fold) : -1;
+    const foldClusters = fold ? Array.prototype.slice.call(fold.querySelectorAll("details.g1-cluster")) : [];
+    const before = foldClusters.indexOf(g4.el) >= 0 ? foldClusters.slice(0, foldClusters.indexOf(g4.el)).length : -1;
     check("groups-" + track + "-G4-near-top", idx >= 0 && idx < 12 && before === 3,
-      "childIndex=" + idx + " groupsBefore=" + before);
+      "foldIndex=" + idx + " groupsBefore=" + before);
   }
   return cs;
 }

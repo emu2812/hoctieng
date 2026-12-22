@@ -77,7 +77,7 @@ let evalOk = true, evalErr = "";
 try { w.eval(configSrc + "\n" + contentSrc + "\n" + contentNewSrc + "\n" + inlines.join("\n") + "\n" + g71Src.join("\n")); }
 catch (e) { evalOk = false; evalErr = e.message; }
 check("app + 6 file g71 nap duoc (eval sach)", evalOk, evalErr);
-check("K8 sw.js CACHE_VERSION van ielts-cache-v316 (parent bump len v111 khi day); SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v316"'));
+check("K8 sw.js CACHE_VERSION van ielts-cache-v317 (parent bump len v111 khi day); SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v317"'));
 console.log("INFO parent can them vao CACHE_ASSETS khi bump: " + (swSrc.includes("nhac-rung.mp3") ? "DA CO nhac-rung.mp3" : "CHUA CO — nho them assets/audio/nhac-rung.mp3"));
 
 (async function main() {
@@ -126,7 +126,7 @@ console.log("INFO parent can them vao CACHE_ASSETS khi bump: " + (swSrc.includes
     /* Nguoi dung da chon track (khong con la nguoi moi) thi moi thay duoc
        muc Cua toi — neu khong, trang gioi thieu (landing) se hien thay. */
     w.state.trackChosen = true;
-    w.go("mine");
+    w.go("mineSettings"); /* SUA 22/12 v313 GD3 (muc 2): the Nhac rung (#fmCard) doi sang man Cai dat. */
     await sleep(50);
     const card = w.document.getElementById("fmCard");
     const tog = w.document.getElementById("fmCardToggle");
