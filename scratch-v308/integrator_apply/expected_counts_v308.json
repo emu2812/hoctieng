@@ -26,7 +26,7 @@
   ],
   "tp": [
    13,
-   152,
+   153,
    138,
    50,
    139,
@@ -45,7 +45,7 @@
  },
  "stages_total": {
   "tc": 1104,
-  "tp": 980,
+  "tp": 981,
   "zh": 1287
  },
  "t5_listen_lessons": 6,
@@ -75,22 +75,23 @@
  "vocab_cards": {
   "en": 13783,
   "tc": 6226,
-  "tp": 8896,
+  "tp": 8916,
   "zh": 9650
  },
  "vocab_sets": {
   "en": 574,
   "tc": 469,
-  "tp": 428,
+  "tp": 429,
   "zh": 441
  },
  "zh_full_seq_total": 1294,
  "zh_radicals": 214,
  "zh_zhezi": 62,
- "tp_distinct_words": 8432,
+ "tp_distinct_words": 8433,
  "tp_use": 4965,
  "tp_err": 4639,
  "tp_col": 3639,
+ "_v314_note": "22/12/2026 (GĐ3 run23-fix): v311 TP L-08 them bo 'Chao hoi va gioi thieu' (20 the, chi so 428): sets 428->429, cards 8896->8916, distinct 8432->8433, stages_len.tp[1] 152->153, stages_total.tp 980->981; use/err/col khong doi. Do that bang vm tren cay hien tai (probe /tmp/probe_tp_v314.js + /tmp/probe_tp_distinct.js); bang do p0_measured_counts.json + registry cap nhat theo.",
  "_vbb3_note": "20/12/2026: +V-BB-3 (89 the, bo moi chi so 427): sets 427->428, cards 8807->8896, distinct 8343->8432, use 4957->4965 (8 the moi co use); err/col khong doi.",
  "_c2_note": "20/12/2026: +C2 (72 the, 9 bo mong len 10 the/bo): vocab_cards.tc 6497->6226, tc_distinct_words 6153->6225, tc_dup_distinct_words 340->1, tc_dup_occurrences 344->1 (chi con stack danh/dong trung); do that bang vm tren cay hien tai (scratch-v308/run8fix/count_tc.js)."
 }

@@ -138,7 +138,7 @@
   "stages_len.tp": {
    "current": [
     13,
-    152,
+    153,
     138,
     50,
     139,
@@ -147,7 +147,9 @@
     155
    ],
    "label": "So buoc tung chang TP",
-   "old_arrays": [],
+   "old_arrays": [
+    "[13,152,138,50,139,168,165,155]"
+   ],
    "source": "vm",
    "anchor": "TP_?STAGES"
   },
@@ -176,10 +178,11 @@
    "anchor": "TC_?STAGES"
   },
   "stages_total.tp": {
-   "current": 980,
+   "current": 981,
    "label": "Tong buoc lo trinh TP (TP_STAGES)",
    "old": [
-    880
+    880,
+    980
    ],
    "source": "vm",
    "anchor": "TP_?STAGES"
@@ -401,11 +404,12 @@
    "anchor": "TC_?VOCAB|tcCards|__TCV"
   },
   "vocab_cards.tp": {
-   "current": 8896,
+   "current": 8916,
    "label": "So the tu vung TP",
    "old": [
     4865,
-    8807
+    8807,
+    8896
    ],
    "source": "vm",
    "anchor": "TP_?VOCAB|tpCards"
@@ -438,11 +442,12 @@
    "anchor": "TC_?VOCAB"
   },
   "vocab_sets.tp": {
-   "current": 428,
+   "current": 429,
    "label": "So bo tu vung TP (TP_VOCAB)",
    "old": [
     324,
-    427
+    427,
+    428
    ],
    "source": "vm",
    "anchor": "TP_?VOCAB"

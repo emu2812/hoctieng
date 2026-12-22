@@ -73,12 +73,25 @@ function clickOpt(i) { const b = q(w, '[data-fco="' + i + '"]'); if (b) b.click(
 function clickNext() { const b = q(w, "#fcNextBtn"); if (b) b.click(); }
 function answerCorrect() { clickOpt(curCorrectIdx()); clickNext(); }
 function answerWrong() { const a = curCorrectIdx(); clickOpt((a + 1) % 4); clickNext(); }
+function clickGot() { const b = q(w, "#fcStudyGotBtn"); if (b) b.click(); } /* v314 */
+/* v314: di toi 1 the theo khoa — bam "Da hieu" qua moi the hoc, tra loi dung cac cau khac. */
+function gotoKey(key, maxSteps) {
+  let n = 0;
+  while (curKey() !== key && n++ < (maxSteps || 40)) {
+    if (onStudy()) { clickGot(); continue; }
+    if (!onQuestion()) break;
+    answerCorrect();
+  }
+  return curKey() === key;
+}
 function onEndScreen() { return !!q(w, "#fcDoneBtn"); }
 function onQuestion() { return qa(w, "[data-fco]").length > 0; }
+function onStudy() { return !!q(w, "#fcStudyGotBtn"); } /* v314: thẻ học cho từ mới */
 /* Chơi hết phiên: fn(key, isFresh, tries) -> true = trả lời đúng, false = sai. */
 function playAll(fn, maxSteps) {
   let steps = 0;
   while (!onEndScreen() && steps < (maxSteps || 80)) {
+    if (onStudy()) { clickGot(); steps++; continue; } /* v314: qua the hoc */
     if (!onQuestion()) break;
     const k = curKey();
     const ok = fn ? fn(k, curIsFresh()) : true;
@@ -95,8 +108,8 @@ ev(w, "go('home')");
 resetState();
 check("B2 bấm nút topbar mở phiên flashcardSession (không phải tab Ôn tập cũ)",
   openSession() === "flashcardSession");
-check("B2 phiên mở ra có câu hỏi 4 lựa chọn ngay (1 chạm tới thẻ đầu)",
-  onQuestion() && qa(w, "[data-fco]").length === 4);
+check("B2 phiên mở ra: 1 chạm tới thẻ học (từ mới) / câu hỏi (từ đến hạn) — v314 đổi theo thiết kế, không phải hồi quy",
+  (onStudy() && qa(w, "[data-fco]").length === 0) || (onQuestion() && qa(w, "[data-fco]").length === 4));
 check("B2 topbar vẫn hiện trong phiên (không ẩn như màn học thẻ từ)",
   !!q(w, ".app-topbar") && !w.document.body.classList.contains("lesson-vocab"));
 
@@ -175,6 +188,7 @@ check("MCQ hướng: từ tới hạn trộn 2 hướng (có cả w2vi và vi2w 
 /* ---- GĐ2-4 fix-up 1: phím 1–4 trả lời trong phiên (GD1 §3.3) ---- */
 resetState(); seedDueEn(5, 1);
 openSession();
+if (onStudy()) clickGot(); /* v314: qua the hoc cua tu moi dau phien */
 check("GĐ2-4 phím 1–4: dispatch keydown \"1\" ở câu chưa trả lời → đã trả lời, picked=0 (đáp án 1)",
   (function () {
     if (!onQuestion() || ev(w, "curLesson.fc.answered")) return false;
@@ -194,7 +208,7 @@ openSession();
 // đi tới thẻ tới hạn đầu tiên trong hàng đợi (trả lời đúng các thẻ trước nó)
 (function () {
   let guard = 0;
-  while (guard++ < 20 && onQuestion() && curIsFresh()) answerCorrect();
+  while (guard++ < 20 && (onStudy() || onQuestion()) && curIsFresh()) { if (onStudy()) clickGot(); else answerCorrect(); }
 })();
 const key0 = curKey();
 const qi0 = ev(w, "curLesson.fc.qi"); // GĐ2-4b: vị trí thật của key0 lúc trả lời sai lần 1
@@ -207,7 +221,8 @@ check("B6 trả lời sai 1 lần: hàng đợi dài thêm 1 (thẻ sai được
   lenAfterWrong === 16, "len=" + lenAfterWrong);
 // trả lời đúng cho tới khi gặp lại key0
 let reappearQi = -1, steps = 0;
-while (steps++ < 30 && onQuestion()) {
+while (steps++ < 30 && (onQuestion() || onStudy())) {
+  if (onStudy()) { clickGot(); continue; }
   if (curKey() === key0) { reappearQi = ev(w, "curLesson.fc.qi"); break; }
   answerCorrect();
 }
@@ -215,14 +230,16 @@ check("B6 thẻ sai xuất hiện lại sau 3–5 thẻ khác (qi qi0+4..qi0+6)"
   reappearQi >= qi0 + 4 && reappearQi <= qi0 + 6, "qi0=" + qi0 + " qi=" + reappearQi);
 answerWrong(); // lần 2 sai
 let reappear2 = -1; steps = 0;
-while (steps++ < 30 && onQuestion()) {
+while (steps++ < 30 && (onQuestion() || onStudy())) {
+  if (onStudy()) { clickGot(); continue; }
   if (curKey() === key0) { reappear2 = ev(w, "curLesson.fc.qi"); break; }
   answerCorrect();
 }
 check("B6 thẻ sai lần 2 vẫn xếp lại (thấy lần 3)", reappear2 >= 0, "qi=" + reappear2);
 answerWrong(); // lần 3 sai — hết lượt xếp lại
 let seenAgain = false; steps = 0;
-while (steps++ < 40 && onQuestion()) {
+while (steps++ < 40 && (onQuestion() || onStudy())) {
+  if (onStudy()) { clickGot(); continue; }
   if (curKey() === key0) { seenAgain = true; break; }
   answerCorrect();
 }
@@ -242,7 +259,7 @@ resetState(); seedDueEn(15, 1);
 openSession();
 (function () {
   let guard = 0;
-  while (guard++ < 20 && onQuestion() && curIsFresh()) answerCorrect();
+  while (guard++ < 20 && (onStudy() || onQuestion()) && curIsFresh()) { if (onStudy()) clickGot(); else answerCorrect(); }
 })();
 const keyB = curKey();
 check("B6b thẻ sai là thẻ tới hạn (không phải thẻ mới) để kiểm xếp lại", keyB && !curIsFresh(), "key=" + keyB);
@@ -250,7 +267,8 @@ answerWrong(); // lần 1 sai
 check("B6b sai lần 1: hàng đợi dài thêm 1 (thẻ sai được xếp lại)",
   ev(w, "curLesson.fc.queue.length") === 16, "len=" + ev(w, "curLesson.fc.queue.length"));
 let reB = -1, stB = 0;
-while (stB++ < 30 && onQuestion()) {
+while (stB++ < 30 && (onQuestion() || onStudy())) {
+  if (onStudy()) { clickGot(); continue; }
   if (curKey() === keyB) { reB = ev(w, "curLesson.fc.qi"); break; }
   answerCorrect();
 }
@@ -259,7 +277,8 @@ answerCorrect(); // lần 2 ĐÚNG
 check("B6b đúng lại ở lần thử lại: hàng đợi KHÔNG dài thêm nữa",
   ev(w, "curLesson.fc.queue.length") === 16, "len=" + ev(w, "curLesson.fc.queue.length"));
 let seen3 = 0; stB = 0;
-while (stB++ < 40 && onQuestion()) {
+while (stB++ < 40 && (onQuestion() || onStudy())) {
+  if (onStudy()) { clickGot(); continue; }
   if (curKey() === keyB) seen3++;
   answerCorrect();
 }
@@ -269,7 +288,7 @@ check("B6b thẻ đúng lại không xuất hiện lần 3 (chỉ thấy đúng 
 resetState(); seedDueEn(1, 1);
 openSession();
 // đi tới thẻ tới hạn duy nhất s0:0
-(function () { let g = 0; while (g++ < 10 && onQuestion() && curKey() !== "s0:0") answerCorrect(); })();
+gotoKey("s0:0");
 check("B7 tìm được thẻ tới hạn s0:0 trong phiên", curKey() === "s0:0", "key=" + curKey());
 answerCorrect();
 check("B7 EN đúng lần đầu: nấc 1→2, hẹn +3 ngày (RB_INTERVALS[1]=3)",
@@ -278,7 +297,7 @@ check("B7 EN đúng lần đầu: nấc 1→2, hẹn +3 ngày (RB_INTERVALS[1]=3
 resetState();
 ev(w, "state.cards={'s0:0':{box:2,due:'" + T + "'}}; saveState();");
 openSession();
-(function () { let g = 0; while (g++ < 10 && onQuestion() && curKey() !== "s0:0") answerCorrect(); })();
+gotoKey("s0:0");
 answerWrong();
 check("B7 EN sai: nấc GIỮ NGUYÊN 2, hẹn ngày mai (vocabBoxJudge(false) giữ nấc khi thẻ tới hạn)",
   ev(w, "state.cards['s0:0'].box") === 2 && ev(w, "state.cards['s0:0'].due") === TOM,
@@ -290,7 +309,7 @@ ev(w, "state.track='zh'; saveState();");
 openSession();
 check("B7 ZH: phiên track ZH chỉ có thẻ ZH",
   ev(w, "curLesson.fc.track") === "zh" && ev(w, "curLesson.fc.queue.some(function(i){return i.key==='starter:0';})") === true);
-(function () { let g = 0; while (g++ < 10 && onQuestion() && curKey() !== "starter:0") answerCorrect(); })();
+gotoKey("starter:0");
 check("B7 ZH tìm được thẻ starter:0 trong phiên", curKey() === "starter:0", "key=" + curKey());
 answerCorrect();
 check("B7 ZH đúng lần 2 cách quãng: streak 1→2, tốt nghiệp (done=true, vocabFlashGradeZh)",
@@ -300,7 +319,7 @@ resetState();
 ev(w, "(function(){var c=ZH_STARTER.cards[0]; state.zhHard={'starter:0':{kind:'card',setKey:'starter',idx:0,han:c.han,pinyin:c.pinyin,vi:c.vi,level:1,streak:1,fails:0,due:todayStr(),done:false}}; saveState();})();");
 ev(w, "state.track='zh'; saveState();");
 openSession();
-(function () { let g = 0; while (g++ < 10 && onQuestion() && curKey() !== "starter:0") answerCorrect(); })();
+gotoKey("starter:0");
 answerWrong();
 check("B7 ZH sai: streak về 0, nấc giữ 1, hẹn ngày mai",
   ev(w, "state.zhHard['starter:0'].streak") === 0 && ev(w, "state.zhHard['starter:0'].level") === 1 && ev(w, "state.zhHard['starter:0'].due") === TOM,
@@ -352,11 +371,11 @@ check("B8 '+5 thêm' mở phiên mới (13 due còn lại + 2 mới = 15 câu, b
 /* Phiên có từ sai: sai 3 lần 1 thẻ -> danh sách sai + nút ôn lại */
 resetState(); seedDueEn(1, 1);
 openSession();
-(function () { let g = 0; while (g++ < 10 && onQuestion() && curKey() !== "s0:0") answerCorrect(); })();
+gotoKey("s0:0");
 answerWrong();
-(function () { let g = 0; while (g++ < 30 && onQuestion() && curKey() !== "s0:0") answerCorrect(); })();
+gotoKey("s0:0");
 answerWrong();
-(function () { let g = 0; while (g++ < 30 && onQuestion() && curKey() !== "s0:0") answerCorrect(); })();
+gotoKey("s0:0");
 answerWrong();
 playAll(null, 80);
 check("B8 phiên có từ sai: tới màn kết thúc, điểm 5/6 · 83%",
@@ -374,11 +393,11 @@ check("B8 kiểm tra nhanh xong: danh sách sai trong ngày đã sạch (ôn đ�
 /* Quay lại cùng ngày: chỉ đề nghị ôn từ sai */
 resetState(); seedDueEn(1, 1);
 openSession();
-(function () { let g = 0; while (g++ < 10 && onQuestion() && curKey() !== "s0:0") answerCorrect(); })();
+gotoKey("s0:0");
 answerWrong();
-(function () { let g = 0; while (g++ < 30 && onQuestion() && curKey() !== "s0:0") answerCorrect(); })();
+gotoKey("s0:0");
 answerWrong();
-(function () { let g = 0; while (g++ < 30 && onQuestion() && curKey() !== "s0:0") answerCorrect(); })();
+gotoKey("s0:0");
 answerWrong();
 playAll(null, 80);
 check("B8 xong phiên có từ sai: fcDay ghi done + wrong 1 từ", 
@@ -397,10 +416,10 @@ check("B9-quay-lại-cùng-ngày: bấm kiểm tra nhanh mở đúng phiên 1 t�
   const stepId = tr === "tc" ? "v381" : (tr === "tp" ? "v428" : "v0");
   ev(w, "state.cards['" + tr + ":" + stepId + ":0']={box:1,due:'" + T + "'}; saveState();");
   openSession();
-  check("B10 " + tr.toUpperCase() + ": phiên mở ra, có câu hỏi 4 lựa chọn, chứa thẻ tới hạn " + tr + ":" + stepId + ":0",
-    ev(w, "curLesson.fc.track") === tr && onQuestion() && qa(w, "[data-fco]").length === 4
+  check("B10 " + tr.toUpperCase() + ": phiên mở ra, có câu hỏi 4 lựa chọn (hoặc thẻ học khi item đầu là từ mới — v314), chứa thẻ tới hạn " + tr + ":" + stepId + ":0",
+    ev(w, "curLesson.fc.track") === tr && ((onQuestion() && qa(w, "[data-fco]").length === 4) || onStudy())
     && ev(w, "curLesson.fc.queue.some(function(i){return i.key==='" + tr + ":" + stepId + ":0';})") === true);
-  (function () { let g = 0; while (g++ < 12 && onQuestion() && curKey() !== tr + ":" + stepId + ":0") answerCorrect(); })();
+  gotoKey(tr + ":" + stepId + ":0");
   if (curKey() === tr + ":" + stepId + ":0") {
     answerCorrect();
     check("B10 " + tr.toUpperCase() + ": đúng lần đầu chấm SRS nấc 1→2",
@@ -414,6 +433,7 @@ check("B9-quay-lại-cùng-ngày: bấm kiểm tra nhanh mở đúng phiên 1 t�
 /* ---- Phản hồi ngay + nút loa + tắt tiếng (jsdom: chỉ kiểm DOM, không kiểm được audio) ---- */
 resetState(); seedDueEn(5, 1);
 openSession();
+if (onStudy()) clickGot(); /* v314: qua the hoc cua tu moi dau phien */
 const a0 = curCorrectIdx();
 clickOpt((a0 + 1) % 4); // trả lời sai (chưa bấm Tiếp)
 check("Phản hồi ngay: sai hiện đáp án đúng xanh ✓ + lựa chọn đã chọn đỏ ✗ + nghĩa Việt + ví dụ",
@@ -428,6 +448,7 @@ check("Tắt tiếng: bấm lại mở tiếng (fcMuted=false)",
 check("Nút loa bấm lại không vỡ (jsdom không có SpeechSynthesisUtterance — audio chưa kiểm)",
   (function () { try { q(w, "#fcListenBtn").click(); return true; } catch (e) { return false; } })() === true);
 clickNext();
+if (onStudy()) clickGot(); /* v314: cau tiep theo co the la the hoc cua tu moi */
 check("Nút 'Tiếp' chuyển sang câu tiếp theo",
   onQuestion() && ev(w, "curLesson.fc.qi") === 1);
 const a1 = curCorrectIdx();
