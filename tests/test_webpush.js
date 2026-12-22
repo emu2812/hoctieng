@@ -53,7 +53,7 @@ const tick = () => new Promise((r) => setTimeout(r, 30));
   console.log("\n== Suite A: mac dinh tat ==");
   {
     const { w } = loadWindow(baseState());
-    click(w, '#appSidebarNav [data-tab="mine"]');
+    click(w, '#appSidebarNav [data-tab="mine"]'); w.eval("go('mineSettings')"); await tick(); /* SUA 22/12 v313 GD3 (muc 2): the Nhac hoc doi sang man Cai dat. */
     const mineTxt = w.document.body.textContent || "";
     check("A1 the Nhac hoc co trong Cua toi", !!w.document.querySelector("#pushCard") && mineTxt.includes("Nhắc học (Web Push)"));
     check("A2 mac dinh tat, khong tu xin quyen", mineTxt.includes("Đang tắt") && mineTxt.includes("không tự xin quyền"));
@@ -70,7 +70,7 @@ const tick = () => new Promise((r) => setTimeout(r, 30));
   console.log("\n== Suite B: luu tuy chon ==");
   {
     const { w } = loadWindow(baseState());
-    click(w, '#appSidebarNav [data-tab="mine"]');
+    click(w, '#appSidebarNav [data-tab="mine"]'); w.eval("go('mineSettings')"); await tick(); /* SUA 22/12 v313 GD3 (muc 2): the Nhac hoc doi sang man Cai dat. */
     const ti = w.document.querySelector("#pushTimeInp");
     ti.value = "07:30";
     ti.dispatchEvent(new w.Event("change", { bubbles: true }));
@@ -113,7 +113,7 @@ const tick = () => new Promise((r) => setTimeout(r, 30));
     const { w } = loadWindow(baseState());
     const can = w.pushCanRegister();
     check("D1 jsdom khong co Notification/serviceWorker nen can.ok=false", can.ok === false, JSON.stringify(can));
-    click(w, '#appSidebarNav [data-tab="mine"]');
+    click(w, '#appSidebarNav [data-tab="mine"]'); w.eval("go('mineSettings')"); await tick(); /* SUA 22/12 v313 GD3 (muc 2): the Nhac hoc doi sang man Cai dat. */
     click(w, "#pushToggleBtn");
     await tick();
     const sv = saved(w);
@@ -129,7 +129,7 @@ const tick = () => new Promise((r) => setTimeout(r, 30));
   {
     const { w } = loadWindow(baseState());
     w.Notification = { permission: "denied" };
-    click(w, '#appSidebarNav [data-tab="mine"]');
+    click(w, '#appSidebarNav [data-tab="mine"]'); w.eval("go('mineSettings')"); await tick(); /* SUA 22/12 v313 GD3 (muc 2): the Nhac hoc doi sang man Cai dat. */
     click(w, "#pushToggleBtn");
     await tick();
     const sv = saved(w);

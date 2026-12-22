@@ -80,7 +80,7 @@ ev("authState.user={email:'linh@test.vn',id:'u1'}; authState.status='signed'; au
 check("B5 signed/en render home ok", appText().length > 500, "len=" + appText().length);
 check("B6 signed/en go('mine') curTab=mine",
   String(ev("try{go('mine');'ok:'+curTab}catch(e){'ERR:'+e.message}")).indexOf("ok:mine") === 0);
-check("B7 signed/en #app co Ho so + Da dang nhap", /Hồ sơ/.test(appText()) && /Đã đăng nhập|Tài khoản/.test(appText()), appText().slice(0, 250));
+check("B7 signed/en #app co Ho so + Da dang nhap (SUA 22/12 v313 GD3: tach man Ho so — man Hoc tap chi co 'Ho so', trang thai tai khoan o man Cai dat mineSettings, theo dung mau goMineSettings cua test_mine_unified_v89)", /Hồ sơ/.test(appText()) && String(ev("try{go('mineSettings');'ok'}catch(e){'ERR:'+e.message}")) === "ok" && /Đã đăng nhập|Tài khoản/.test(appText()), appText().slice(0, 250));
 check("B8 signed/en khong jsdomError", jsErrs.length === 0, jsErrs.join(" | "));
 ev("go('home'); 'ok'");
 check("B9 signed/en bam nut thanh ben -> mine", clickBtn().indexOf("clicked:mine") === 0, clickBtn());
@@ -91,7 +91,7 @@ ev("authState.vip=true; state.track='t5'; state.trackChosen=true; state.xp=120; 
 check("C1 VIP/t5 render home ok", appText().length > 500, "len=" + appText().length);
 check("C2 VIP/t5 go('mine') khong throw, curTab=mine (loi goc 06:49 10/12)",
   String(ev("try{go('mine');'ok:'+curTab}catch(e){'ERR:'+e.message}")).indexOf("ok:mine") === 0);
-check("C3 VIP/t5 #app co Ho so + VIP", /Hồ sơ/.test(appText()) && /VIP/.test(appText()), appText().slice(0, 300));
+check("C3 VIP/t5 #app co Ho so + VIP (SUA 22/12 v313 GD3: tach man Ho so — huy hieu VIP o man Cai dat mineSettings, theo dung mau goMineSettings cua test_mine_unified_v89)", /Hồ sơ/.test(appText()) && String(ev("try{go('mineSettings');'ok'}catch(e){'ERR:'+e.message}")) === "ok" && /VIP/.test(appText()), appText().slice(0, 300));
 check("C4 VIP/t5 khong jsdomError", jsErrs.length === 0, jsErrs.join(" | "));
 ev("go('home'); 'ok'");
 check("C5 VIP/t5 bam nut thanh ben -> mine", clickBtn().indexOf("clicked:mine") === 0, clickBtn());

@@ -126,7 +126,7 @@ console.log("INFO parent can them vao CACHE_ASSETS khi bump: " + (swSrc.includes
     /* Nguoi dung da chon track (khong con la nguoi moi) thi moi thay duoc
        muc Cua toi — neu khong, trang gioi thieu (landing) se hien thay. */
     w.state.trackChosen = true;
-    w.go("mine");
+    w.go("mineSettings"); /* SUA 22/12 v313 GD3 (muc 2): the Nhac rung (#fmCard) doi sang man Cai dat. */
     await sleep(50);
     const card = w.document.getElementById("fmCard");
     const tog = w.document.getElementById("fmCardToggle");

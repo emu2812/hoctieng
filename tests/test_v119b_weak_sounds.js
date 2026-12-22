@@ -239,6 +239,9 @@ async function openHubWeak(t) {
   const id = (t === "zh" || t === "tp") ? "#trackPhHubWeak" : "#phHubWeak";
   const d2 = q(id); if (d2 && !d2.open) { d2.open = true; d2.dispatchEvent(new w.Event("toggle")); }
   await sleep(60);
+  /* SUA 22/12 v313 GD3 (muc 4 khu tru): the Am yeu/chan doan nay nam trong details ngoai #phHubMore (dong mac dinh) — mo ca no thi the moi thay duoc (noClosedAncestor). */
+  const d3 = q("#phHubMore"); if (d3 && !d3.open) { d3.open = true; d3.dispatchEvent(new w.Event("toggle")); }
+  await sleep(60);
 }
 /* Doc lai sau khi doc sai (v124): bam lai nut Doc to tang 1 voi transcript
    DUNG (= chinh tu the, lay qua DOM) -> wordPron ai:100, tu bien mat khoi
@@ -268,7 +271,8 @@ async function retryGrade90(t, w0) {
     w.eval("openLessonFor(stepById('pron1'))");
     await sleep(60);
     /* SUA 13/12 v300 A: the Am yeu nay trong details #phHubWeak (dong mac dinh) — mo details truoc roi moi kiem thay duoc; dong 'Chưa có dữ liệu' da bo theo N7 (REPORT_B), chi con mo ta 'Chẩn đoán đọc to 12 mẫu...' + nut 'Làm chẩn đoán phát âm'. */
-    (function () { var d2 = q("#phHubWeak"); if (d2 && !d2.open) { d2.open = true; d2.dispatchEvent(new w.Event("toggle")); } })();
+    /* SUA 22/12 v313 GD3 (muc 4): #phHubWeak nam trong details ngoai #phHubMore (dong mac dinh) — mo ca no thi the moi thay duoc. */
+    (function () { var d2 = q("#phHubWeak"); if (d2 && !d2.open) { d2.open = true; d2.dispatchEvent(new w.Event("toggle")); } var d3 = q("#phHubMore"); if (d3 && !d3.open) { d3.open = true; d3.dispatchEvent(new w.Event("toggle")); } })();
     await sleep(60);
     const c = weakCard("en");
     check("A1 EN: khu phat am co muc 'Âm yếu của tôi' (#enPronWeakCard)", !!c && noClosedAncestor(c));

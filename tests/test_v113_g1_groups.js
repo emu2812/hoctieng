@@ -121,11 +121,14 @@ function practiceCheck(track, expectKeys, expectBeforeG4) {
     // Thuoc do dung theo thiet ke: G4 la khoi cap 1 thu may trong #app
     // (truoc no chi co track-switch, h2, the Tiep theo va cac nhom G truoc),
     // khong phai tong so phan tu con ben trong cac cum (nut bai co hang tram).
+    // SUA 22/12 v313 GD3 (muc 5 khu tru): cum G1–G5 nay nam trong #s2SkillFold (dong mac dinh) — do vi tri cua FOLD trong #app + vi tri G4 trong fold.
+    const fold = app.querySelector("#s2SkillFold");
     const kids = Array.prototype.slice.call(app.children);
-    const idx = kids.indexOf(g4.el);
-    const clustersBefore = cs.filter(function (c) { return kids.indexOf(c.el) >= 0 && kids.indexOf(c.el) < idx; }).length;
+    const idx = fold ? kids.indexOf(fold) : -1;
+    const foldClusters = fold ? Array.prototype.slice.call(fold.querySelectorAll("details.g1-cluster")) : [];
+    const clustersBefore = foldClusters.indexOf(g4.el) >= 0 ? foldClusters.slice(0, foldClusters.indexOf(g4.el)).length : -1;
     check("practice-" + track + "-G4-near-top", idx >= 0 && idx < 15 && clustersBefore === expectBeforeG4,
-      "childIndex=" + idx + " clustersBefore=" + clustersBefore + " want=" + expectBeforeG4);
+      "foldIndex=" + idx + " clustersBefore=" + clustersBefore + " want=" + expectBeforeG4);
   }
   const next = app.querySelector(".next-card");
   check("practice-" + track + "-next-card", !!next, next ? norm(next.textContent).slice(0, 60) : "missing");
@@ -307,15 +310,17 @@ function practiceCheck(track, expectKeys, expectBeforeG4) {
   // ---- Của tôi ----
   await go("state.track='en'; state.hard={}; saveState(); go('mine')");
   check("mine-progress-open (SUA 13/12 v300 N6: nhom Tien trinh doi thanh #mineGrpNext 'Tôi đang ở đâu + học gì tiếp', mo san)", !!d.querySelector("#mineGrpNext") && !!d.querySelector("#mineGrpNext").open);
-  check("mine-settings-renamed (SUA 13/12 v300 N6: khong con #mineGrpSettings rieng — cai dat gom vao #mineGrpAccount 'Tài khoản & cài đặt')", (function () {
-    const s = d.querySelector("#mineGrpAccount summary");
-    return !!s && norm(s.textContent) === "Tài khoản & cài đặt";
+  /* SUA 22/12 v313 GD3 (muc 2): #mineGrpAccount + #mineGrpSupplement doi sang man Cai dat (mineSettings) — kiem o do. */
+  await go("go('mineSettings')");
+  check("mine-settings-renamed (SUA 22/12 v313 GD3 muc 2: #mineGrpAccount da bo — man Cai dat co h2 'Cài đặt & tài khoản' + the #accCard; truoc SUA 13/12 v300 N6: khong con #mineGrpSettings rieng — cai dat gom vao #mineGrpAccount 'Tài khoản & cài đặt')", (function () {
+    const h2 = d.querySelector("#app h2");
+    return !!h2 && norm(h2.textContent) === "Cài đặt & tài khoản" && !!d.querySelector("#accCard");
   })());
-  check("mine-ai-path-split (SUA 13/12 v300 N6: khong con #mineGrpAiPath rieng — AI gom thanh 1 details trong #mineGrpAccount)", (function () {
-    const acc = d.querySelector("#mineGrpAccount");
-    if (!acc) return false;
-    return [...acc.querySelectorAll("details")].some(function (el) { return norm((el.querySelector("summary") || {}).textContent).indexOf("Gia sư AI") >= 0; });
+  check("mine-ai-path-split (SUA 22/12 v313 GD3 muc 2: #mineGrpAccount da bo — AI la 1 details 'Gia sư AI' tren man Cai dat; truoc SUA 13/12 v300 N6: khong con #mineGrpAiPath rieng — AI gom thanh 1 details trong #mineGrpAccount)", (function () {
+    return [...d.querySelectorAll("#app details")].some(function (el) { return norm((el.querySelector("summary") || {}).textContent).indexOf("Gia sư AI") >= 0; });
   })());
+  /* Quay lai man Ho so hoc tap: #minePathLinkTop nam trong nhom Tien trinh (#mineGrpNext) o man mine. */
+  await go("go('mine')");
   const plTop = d.querySelector("#minePathLinkTop");
   check("mine-path-link-top (v267 A5/C6: #minePathLinkBtn da xoa han, thay bang #minePathLinkTop o dau nhom Tien trinh)", !!plTop && norm(plTop.textContent) === "Xem lộ trình cá nhân →" && !d.querySelector("#minePathLinkBtn") && !d.querySelector("#ppCard"),
     "top=" + norm(plTop && plTop.textContent));
@@ -340,7 +345,7 @@ function practiceCheck(track, expectKeys, expectBeforeG4) {
     "h2=" + norm(d.querySelector("#app h2") && d.querySelector("#app h2").textContent));
   const introEnter = d.querySelector("#introEnter");
   if (introEnter) { introEnter.click(); await sleep(60); }
-  await go("state.track='en'; go('mine')");
+  await go("state.track='en'; go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): #mineGrpSupplement doi sang man Cai dat. */
   check("mine-supplement-renamed", (function () {
     const s = d.querySelector("#mineGrpSupplement summary");
     return !!s && norm(s.textContent).indexOf("Nội dung của bạn") >= 0;

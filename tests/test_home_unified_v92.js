@@ -115,7 +115,7 @@ state.hard = h; saveState(); go('home');`);
     !q(w, "#homeMore") && !q(w, "#msHomeCard") && !q(w, "#loginLink") &&
     (() => { w.eval("go('review')"); const ok = (txt(w, "#app") || "").includes("Nhiệm vụ thực chiến"); w.eval("go('home')"); return ok; })() &&
     (() => { const g = q(w, '#appSidebarNav [data-tab="games"]'); if (!g) return false; g.click(); if (w.eval("curTab") !== "games") return false; w.eval("go('home')"); const r = q(w, '#appSidebarNav [data-tab="roadmap"]'); if (!r) return false; r.click(); if (w.eval("curTab") !== "roadmap") return false; w.eval("go('home')"); return true; })() &&
-    (() => { w.eval("go('mine')"); const l = q(w, "#mineLoginLink"); if (!l) return false; l.click(); const ok = (q(w, "#mineGrpAccount") || {}).open === true; w.eval("go('home')"); return ok; })());
+    (() => { w.eval("go('mine')"); const l = q(w, "#mineLoginLink"); if (!l) return false; l.click(); const ok = w.eval("curTab") === "mineSettings" && !!q(w, "#accCard"); w.eval("go('home')"); return ok; })()); /* SUA 22/12 v313 GD3 muc 2: #mineGrpAccount da bo — bam Dang nhap sang man Cai dat co #accCard. */
   w.eval("go('roadmap')");
   var gB2 = 0;
   while (w.document.querySelector("#app [data-lazy-body]") && gB2++ < 20) { var sB2 = w.document.querySelector("#app [data-lazy-body]").closest("section"); var bB2 = sB2 && sB2.querySelector("[data-chapter]"); if (!bB2) break; bB2.click(); }
@@ -272,7 +272,7 @@ state.hard = h; saveState(); go('home');`);
   check("D4 (v267) ZH xem thêm: bản đồ qua thanh bên + đăng nhập qua Hồ sơ; đóng băng chuỗi đã về Của tôi (đúng 1 lần) (sóng A A8 bỏ homeMore; sóng D S-08 mineLoginLink)",
     !q(w, "#homeMore") && !q(w, "#homeMore #zhHomeFullMapBtn") && !q(w, "#homeMore #zhLoginLink") &&
     (() => { const r = q(w, '#appSidebarNav [data-tab="roadmap"]'); if (!r) return false; r.click(); const ok = w.eval("curTab") === "roadmap"; w.eval("go('home')"); return ok; })() &&
-    (() => { w.eval("go('mine')"); const t = (q(w, "#app") || { textContent: "" }).textContent; const n = (t.match(/còn \d+ lượt/g) || []).length; const ok = !!q(w, "#freezeCard") && n === 1; const l = q(w, "#mineLoginLink"); if (!l) return false; l.click(); const okLogin = (q(w, "#mineGrpAccount") || {}).open === true; w.eval("state.track='zh'; go('home')"); return ok && okLogin; })());
+    (() => { w.eval("go('mine')"); const t = (q(w, "#app") || { textContent: "" }).textContent; const n = (t.match(/còn \d+ lượt/g) || []).length; const ok = !!q(w, "#freezeCard") && n === 1; const l = q(w, "#mineLoginLink"); if (!l) return false; l.click(); const okLogin = w.eval("curTab") === "mineSettings" && !!q(w, "#accCard"); w.eval("state.track='zh'; go('home')"); return ok && okLogin; })()); /* SUA 22/12 v313 GD3 muc 2: #mineGrpAccount da bo — bam Dang nhap sang man Cai dat co #accCard. */
   check("D5 ZH không còn tile đóng băng/tài khoản riêng (đã vào Xem thêm)",
     !q(w, "#zhHomeFreeze") && !q(w, "#zhHomeAccount"));
 }

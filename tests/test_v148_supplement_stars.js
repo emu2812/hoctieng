@@ -72,7 +72,7 @@ check("A2 nhãn cũ 3 ô đều (*) không còn trong code",
 check("A3 sw.js đã bump cache v148; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v317") >= 0);
 
 /* ---- B. Track EN (mặc định): chỉ IPA có (*) ---- */
-ev(w, "go('mine')");
+ev(w, "go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): form Bo sung doi sang man Cai dat. */
 check("B1 form 'Nội dung của bạn' hiện", !!q(w, "#mineGrpSupplement"));
 ev(w, "(function(){var d=document.getElementById('mineGrpSupplement'); if(d){d.open=true; d.dispatchEvent(new Event('toggle'));}})(); /* v170 V8: mo details Noi dung cua ban de nap than form */");
 check("B2 EN: IPA (*) + Pinyin/R không bắt buộc (cả span lẫn nhãn)",
@@ -103,23 +103,23 @@ check("C4 đổi #myFTrack về en: lại chỉ IPA (*)",
 
 /* ---- D. Đổi track TOÀN CỤC (nút chuyển track): form render lại đúng sao ---- */
 check("D1 chuyển track toàn cục sang zh", switchTrack(w, "zh"));
-ev(w, "go('mine')");
+ev(w, "go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): form Bo sung doi sang man Cai dat. */
 ev(w, "(function(){var d=document.getElementById('mineGrpSupplement'); if(d){d.open=true; d.dispatchEvent(new Event('toggle'));}})(); /* v170 V8: mo details Noi dung cua ban de nap than form */");
 check("D2 track zh toàn cục: chỉ Pinyin (*)",
   expectStars(w, { ipa: "(không bắt buộc)", pinyin: "(*)", r: "(không bắt buộc)" }),
   "ipa=" + starText(w, "myFIpaStar") + " py=" + starText(w, "myFPinyinStar") + " r=" + starText(w, "myFRStar"));
 check("D3 chuyển track toàn cục sang tp", switchTrack(w, "tp"));
-ev(w, "go('mine')");
+ev(w, "go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): form Bo sung doi sang man Cai dat. */
 ev(w, "(function(){var d=document.getElementById('mineGrpSupplement'); if(d){d.open=true; d.dispatchEvent(new Event('toggle'));}})(); /* v170 V8: mo details Noi dung cua ban de nap than form */");
 check("D4 track tp toàn cục: chỉ phiên âm Latin (*)",
   expectStars(w, { ipa: "(không bắt buộc)", pinyin: "(không bắt buộc)", r: "(*)" }));
 check("D5 chuyển track toàn cục sang tc", switchTrack(w, "tc"));
-ev(w, "go('mine')");
+ev(w, "go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): form Bo sung doi sang man Cai dat. */
 ev(w, "(function(){var d=document.getElementById('mineGrpSupplement'); if(d){d.open=true; d.dispatchEvent(new Event('toggle'));}})(); /* v170 V8: mo details Noi dung cua ban de nap than form */");
 check("D6 track tc toàn cục: IPA (*)",
   expectStars(w, { ipa: "(*)", pinyin: "(không bắt buộc)", r: "(không bắt buộc)" }));
 check("D7 về lại track en", switchTrack(w, "en"));
-ev(w, "go('mine')");
+ev(w, "go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): form Bo sung doi sang man Cai dat. */
 ev(w, "(function(){var d=document.getElementById('mineGrpSupplement'); if(d){d.open=true; d.dispatchEvent(new Event('toggle'));}})(); /* v170 V8: mo details Noi dung cua ban de nap than form */");
 check("D8 track en toàn cục: chỉ IPA (*)",
   expectStars(w, { ipa: "(*)", pinyin: "(không bắt buộc)", r: "(không bắt buộc)" }));

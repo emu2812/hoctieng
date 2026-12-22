@@ -128,7 +128,7 @@ console.log("\n== Suite A: AI Coach ==");
   const { w } = loadWindow();
   const d = w.document;
   w.eval("authState.user = {id:'u1', email:'vip@test.vn'}; authState.vip = true; render();");
-  w.eval("go('mine')");
+  w.eval("go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): the AI Coach (#u8CoachCard) doi sang man Cai dat (trong #mineGrpAccount). */
   const coach = d.querySelector("#u8CoachCard");
   check("A1 tab Cua toi co AI Coach", !!coach);
   check("A2 chua co du lieu thi ghi ro goi y la goi y bat dau chung", !!coach && txt(coach).indexOf("chưa có dữ liệu học") >= 0);
@@ -138,7 +138,7 @@ console.log("\n== Suite A: AI Coach ==");
   const d2 = w2.document;
   w2.eval("authState.user = {id:'u1', email:'vip@test.vn'}; authState.vip = true; render();");
   w2.eval("state.chapterTestParts = {'Band 0': {score: 12, total: 20, parts: [{name: 'Ngữ pháp', c: 4, n: 10, pct: 40}, {name: 'Đọc', c: 8, n: 10, pct: 80}], ts: 1}}; state.hard = { 'quiz:gram0:0': { q: 'Câu ngữ pháp mẫu', fails: 3, streak: 0, due: '2000-01-01' } };"); /* SUA 15/12 v303: lastTest DA BO — AI Coach lay phan yeu nhat tu personalWeakInfo() doc chapterTestParts */
-  w2.eval("go('mine')");
+  w2.eval("go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): nhu tren. */
   const coach2 = d2.querySelector("#u8CoachCard");
   check("A5 co du lieu that thi goi y neu dung phan yeu nhat + muc den han (SUA v213 17/11: bo so dem '1 mục đến hạn' — chi con 'Ôn mục đến hạn trong Sổ lỗi sai', so chi con o hero 'Ôn trước'/VIỆC HÔM NAY/Hồ sơ)", !!coach2 && txt(coach2).indexOf("Ngữ pháp") >= 0 && txt(coach2).indexOf("Ôn mục đến hạn trong Sổ lỗi sai") >= 0);
   check("A6 so lieu trong goi y dung du lieu that (chua xong 0/7 buoc, co muc den han) (SUA 01/11 dot V7; SUA v213 17/11: bo so dem '1 mục đến hạn', giu 'Ôn mục đến hạn trong Sổ lỗi sai')", !!coach2 && txt(coach2).indexOf("0/7") >= 0 && txt(coach2).indexOf("Ôn mục đến hạn trong Sổ lỗi sai") >= 0);

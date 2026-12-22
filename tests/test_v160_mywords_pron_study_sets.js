@@ -79,7 +79,7 @@ function seedWords(w, track, list) {
   w.eval(js);
 }
 async function openMine(w) {
-  w.eval("go('mine')"); await wait(80);
+  w.eval("go('mineSettings')"); await wait(80); /* SUA 22/12 v313 GD3 (muc 2): form Bo sung doi sang man Cai dat. */
   const d = q(w, "#mineGrpSupplement");
   if (d && !d.open) { const s = d.querySelector("summary"); if (s) s.click(); await wait(50); }
 }

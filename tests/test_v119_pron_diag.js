@@ -250,6 +250,8 @@ async function runDiag(track, txs) {
     const b = q("#phEntryBtn");
     check("A7 TC: hub bai phat am co the chan doan (#phHubDiag + nut #phEntryBtn) (F3 doi khoi Luyen tap G3)", !!q("#phHubDiag") && !!b);
     { const dd = q("#phHubDiag"); if (dd && !dd.open) { dd.open = true; dd.dispatchEvent(new w.Event("toggle")); } await sleep(60); } /* mo details hub truoc khi kiem thay duoc (dong mac dinh) */
+    /* SUA 22/12 v313 GD3 (muc 4): #phHubDiag nam trong details ngoai #phHubMore (dong mac dinh) — mo ca no thi nut moi thay duoc. */
+    { const dm = q("#phHubMore"); if (dm && !dm.open) { dm.open = true; dm.dispatchEvent(new w.Event("toggle")); } await sleep(60); }
     check("A8 TC: nut chan doan thay duoc trong hub", !!b && noClosedAncestor(b));
     if (b) { b.click(); await sleep(60); }
     check("A9 TC: bam nut mo dung man chan doan (Mau 1/20 + thorough) (SUA 29/11 v266 W4 TC#16)", appTxt().includes("Mẫu 1/20") && appTxt().includes("thorough") && !!q("#pdRec"));
@@ -345,6 +347,8 @@ async function runDiag(track, txs) {
     // Khoa Hangul van con: bam truc tiep bai h2 tren tab Luyen tap khi chua xong h0+h1 -> modal khoa.
     await switchTrack("tp");
     await openTab("practice");
+    /* SUA 22/12 v313 GD3 (muc 5): cum G1–G5 nay nam trong #s2SkillFold (dong mac dinh) — mo fold truoc thi nut h2 moi thay duoc (noClosedAncestor). */
+    { const sf = app.querySelector("#s2SkillFold"); if (sf && !sf.open) { sf.open = true; sf.dispatchEvent(new w.Event("toggle")); } await sleep(60); }
     await openCluster("G1");
     const h2b = q('[data-tpstep="h2"]');
     check("B28b TP: nut bai Hangul h2 THAY DUOC tren tab Luyen tap", !!h2b && noClosedAncestor(h2b));

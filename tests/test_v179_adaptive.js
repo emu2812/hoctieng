@@ -195,14 +195,18 @@ async function drillNext(w) {
   await switchTrack(w, "en");
   await openTab(w, "mine");
   const mineTxt0 = appTxt(w);
-  check("P1 tab Của tôi: hồ sơ cũ đã dời (D-06) — còn link ngắn Âm yếu/đến hạn/thích ứng + Lộ trình + micro + Ngành", !q(w, "#adaptiveProfile") && !!q(w, "#mineWeakLink") && !!q(w, "#mineDueLink") && !!q(w, "#mineAdaptiveLink") && !!q(w, "#minePathLinkTop") && !!q(w, "#mineGrpMicro") && mineTxt0.includes("Ngành và sở thích"), appTxt(w).slice(0, 300));
+  /* SUA 22/12 v313 GD3 (muc 2): muc Nganh/so thich + ghi chu 'luu tren may' doi sang man Cai dat — lay them text man Cai dat de kiem. */
+  w.eval("go('mineSettings')"); await wait(80);
+  const setTxt0 = appTxt(w);
+  w.eval("go('mine')"); await wait(80);
+  check("P1 tab Của tôi: hồ sơ cũ đã dời (D-06) — còn link ngắn Âm yếu/đến hạn/thích ứng + Lộ trình + micro + Ngành (SUA 22/12 v313 GD3 muc 2: Nganh/so thich o man Cai dat, tieu de 'Hoàn thiện hồ sơ — ngành và sở thích')", !q(w, "#adaptiveProfile") && !!q(w, "#mineWeakLink") && !!q(w, "#mineDueLink") && !!q(w, "#mineAdaptiveLink") && !!q(w, "#minePathLinkTop") && !!q(w, "#mineGrpMicro") && setTxt0.includes("Hoàn thiện hồ sơ") && setTxt0.includes("ngành và sở thích"), appTxt(w).slice(0, 300));
   const microEl = q(w, "#mineGrpMicro");
   const microTxt = microEl ? microEl.textContent.replace(/\s+/g, " ") : "";
   const microName = w.eval("(function(){ return MICRO_SKILLS.en.branches[0].skills[0].name; })()");
   check("P5 hồ sơ hiện đúng kỹ năng nhỏ yếu nhất đã gieo", microTxt.includes(microName), microName);
   const dueLinkTxt = (q(w, "#mineDueLink") || { textContent: "" }).textContent.replace(/\s+/g, " ");
   check("P3b link đến hạn ở Hồ sơ ghi đúng số mục đến hạn", dueLinkTxt.includes("đến hạn ôn"), dueLinkTxt);
-  check("P4b khách thấy ghi chú tiến trình chỉ lưu trên máy (Tài khoản)", mineTxt0.includes("lưu trên máy này"), mineTxt0.slice(0, 300));
+  check("P4b khách thấy ghi chú tiến trình chỉ lưu trên máy (Tài khoản) (SUA 22/12 v313 GD3 muc 2: ghi chu o the Tai khoan, man Cai dat)", setTxt0.includes("lưu trên máy này"), setTxt0.slice(0, 300));
   /* SUA 14/12 v300 vong 2 (funcsep F3): the Am yeu EN nay o hub bai phat am EN (#phHubWeak, mo details truoc khi dung) — do that /tmp/probe_pins2k.js: hub co /θ/ + /ð/ + think + "Luyện âm yếu của tôi", nut luyen mo dung hang doi SRS (#psSpeak). */
   w.eval("openLesson({type:'pron', step:stepById('pron1')})");
   await wait(100);
@@ -213,7 +217,7 @@ async function drillNext(w) {
   const pt = prof ? prof.textContent.replace(/\s+/g, " ") : "";
   check("P2 hồ sơ hiện âm yếu /θ/ + /ð/ đúng dữ liệu đã gieo", pt.includes("/θ/") && pt.includes("/ð/"));
   check("P3 hồ sơ hiện từ còn sai (think) + mục đến hạn ôn + kỹ năng nhỏ yếu nhất", pt.includes("think") && dueLinkTxt.includes("đến hạn ôn") && microTxt.includes(microName), "think=" + pt.includes("think") + " due=" + dueLinkTxt.includes("đến hạn ôn") + " micro=" + microTxt.includes(microName));
-  check("P4 hồ sơ có nút Luyện âm yếu của tôi (khách thấy ghi chú chỉ lưu trên máy)", pt.includes("Luyện âm yếu của tôi") && mineTxt0.includes("lưu trên máy này"));
+  check("P4 hồ sơ có nút Luyện âm yếu của tôi (khách thấy ghi chú chỉ lưu trên máy) (SUA 22/12 v313 GD3 muc 2: ghi chu o man Cai dat)", pt.includes("Luyện âm yếu của tôi") && setTxt0.includes("lưu trên máy này"));
 
   /* ---------- Đường người dùng: buổi luyện âm yếu (gõ, không mic) ---------- */
   /* SUA v267 TRIAGE-B (D-06): nut luyen nam trong the #enPronWeakCard o tab Luyen tap,

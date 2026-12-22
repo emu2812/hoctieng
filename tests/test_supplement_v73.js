@@ -41,7 +41,7 @@ w.eval("state.track = 'en'; state.trackChosen = true; saveState();");
 check("sw.js đã bump v77 (SUA 05/11 lat cat Rong Lua v77); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v317"));
 
 /* ---- Vào trang Của tôi ---- */
-ev(w, "go('mine')");
+ev(w, "go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): form Bo sung doi sang man Cai dat. */
 check("trang Của tôi có mục Bổ sung nội dung", !!q(w, "#mineGrpSupplement"));
 ev(w, "(function(){var d=document.getElementById('mineGrpSupplement'); if(d){d.open=true; d.dispatchEvent(new Event('toggle'));}})(); /* v170 V8: mo details Noi dung cua ban de nap than form */");
 const FORM_IDS = ["myFTrack", "myFSetFilter", "myFSet", "myFW", "myFVi", "myFIpa", "myFPinyin", "myFR", "myFCol", "myFEx", "myFSen", "myFSenVi", "myFPos", "myFTip", "myFNote", "myFSave", "myFMsg"]; // v103 P2.9: them myFR (phien am Latin TP) + myFCol (cum tu) — truong chuan P0.3

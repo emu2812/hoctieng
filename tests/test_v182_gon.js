@@ -229,7 +229,9 @@ function navLabels(w) { return qa(w, "#appSidebarNav .home-navbtn").map(b => nor
     const mpl = q(w, "#minePathLinkTop"); if (mpl) { mpl.click(); await wait(90); }
     check("E2b-bam-link-mo-lo-trinh-ca-nhan (SUA v304 S1: link dan qua redirect sang roadmap)", ev(w, "curTab") === "roadmap", "bam link phai sang roadmap, curTab=" + ev(w, "curTab"));
     await goTab(w, "mine");
-    check("E3-ho-so-hoc-doi-ve-link-ngan + micro + nganh (D-06)", !q(w, "#adaptiveProfile") && !!q(w, "#mineWeakLink") && !!q(w, "#mineDueLink") && !!q(w, "#mineGrpMicro") && appTxt(w).indexOf("Ngành và sở thích") >= 0, "Ho so phai co link Am yeu/den han + nhom micro + Nganh/so thich");
+    /* SUA 22/12 v313 GD3 (muc 2): Nganh/so thich doi sang man Cai dat (tieu de 'Hoàn thiện hồ sơ — ngành và sở thích') — lay text man Cai dat de kiem. */
+    await goTab(w, "mineSettings"); const setTxtE3 = appTxt(w); await goTab(w, "mine");
+    check("E3-ho-so-hoc-doi-ve-link-ngan + micro + nganh (D-06) (SUA 22/12 v313 GD3 muc 2: nganh o man Cai dat)", !q(w, "#adaptiveProfile") && !!q(w, "#mineWeakLink") && !!q(w, "#mineDueLink") && !!q(w, "#mineGrpMicro") && setTxtE3.indexOf("ngành và sở thích") >= 0, "Ho so phai co link Am yeu/den han + nhom micro + Nganh/so thich (o Cai dat)");
   }
 
   /* ---------- F. 4 track giống nhau (ZH/TC/TP) ---------- */

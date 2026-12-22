@@ -3624,7 +3624,7 @@ function photoSave() {
   if (_sd2) { _sd2.open = true; _sd2.dispatchEvent(new Event("toggle")); }
 }
 function photoOpenEntry() {
-  go("mine");
+  go("mineSettings"); /* SUA 22/12 v313 GD3 (muc 2): form Bo sung doi sang man Cai dat — nut chup anh phai dan toi man Cai dat, khong thi ve man Ho so hoc tap se khong thay form (loi that GD2 bo sot). */
   var det = document.getElementById("mineGrpSupplement");
   if (det) { det.open = true; det.dispatchEvent(new Event("toggle")); } /* v170 FIX (13/11): nap than form ngay (V8 nap luoi) de photoCheckModel() viet duoc vao #phFStatus + tim thay #photoWordSection */
   /* v109b: mo khu chup anh thi kiem tra mo hinh ngay (chi chay 1 lan/phien). */
@@ -6286,7 +6286,7 @@ function onbProfileNudgeShouldShow() {
 }
 function onbProfileNudgeHTML() {
   if (!onbProfileNudgeShouldShow()) return "";
-  return '<section class="card" id="onbProfileNudge"><h3>Cho web biết thêm về bạn nhé?</h3><p class="mut">Chọn ngành và sở thích để web gợi ý bài hợp với bạn — chỉ mất vài giây, gợi ý 1 lần này thôi.</p><div class="row"><button class="btn btn-primary" id="onbNudgeGo">Chọn ngành/sở thích →</button><button class="dimlink" id="onbNudgeSkip">Để sau</button></div></section>';
+  return '<section class="card" id="onbProfileNudge"><h3>Cho web biết thêm về bạn nhé?</h3><p class="mut">Chọn ngành và sở thích để web gợi ý bài hợp với bạn — chỉ mất vài giây, gợi ý 1 lần này thôi.</p><div class="row"><button class="btn" id="onbNudgeGo">Chọn ngành/sở thích →</button><button class="dimlink" id="onbNudgeSkip">Để sau</button></div></section>'; /* SUA 22/12 v313 GD3: nut nudge KHONG .btn-primary — man chinh chi co 1 nut chinh (Hoc tiep) theo QT-49 + pin G6 test_hsk_track (truoc: 2 .btn-primary tren home khi nudge hien) */
 }
 function onbProfileNudgeWire(app) {
   var g = $("#onbNudgeGo"); if (g) g.onclick = function () { onbOpenEdit(); };
@@ -14134,7 +14134,7 @@ function authDoRecoveryPassword() {
       try { if (window.history && window.history.replaceState) window.history.replaceState(null, "", window.location.pathname); } catch (e) {}
       if (recoveryState) recoveryState.done = true;
       toast("Đã đặt mật khẩu mới — hãy đăng nhập bằng mật khẩu mới.");
-      curLesson = null; curTab = "mine"; landingBypass = true; render();
+      curLesson = null; curTab = "mineSettings"; landingBypass = true; render(); /* SUA 22/12 v313 GD3 (muc 2): the Tai khoan o man Cai dat — dat xong ve dung the Tai khoan. */
     }, function (e) {
       var msg = authErrorText(e);
       var m3 = $("#recMsg"); if (m3) m3.textContent = msg;
@@ -14145,7 +14145,7 @@ function authDoRecoveryPassword() {
 function wireRecovery() {
   var set = $("#recSetPw"); if (set) set.onclick = function () { authDoRecoveryPassword(); };
   var cancel = $("#recCancel"); if (cancel) cancel.onclick = function () { if (recoveryState) recoveryState.done = true; go("home"); };
-  var toMine = $("#recToMine"); if (toMine) toMine.onclick = function () { if (recoveryState) recoveryState.done = true; landingBypass = true; go("mine"); };
+  var toMine = $("#recToMine"); if (toMine) toMine.onclick = function () { if (recoveryState) recoveryState.done = true; landingBypass = true; go("mineSettings"); }; /* SUA 22/12 v313 GD3 (muc 2): the Tai khoan o man Cai dat. */
 }
 function authDoSignIn() {
   var email = ($("#accEmail") && $("#accEmail").value || "").trim();
@@ -14552,7 +14552,7 @@ function wireTutorFloat() {
   var inp = $("#tutorFloatInput");
   if (inp) inp.addEventListener("keydown", function (e) { if (e.key === "Enter") tutorFloatSend(); });
   var toAcc = $("#tutorFloatToAccount");
-  if (toAcc) toAcc.onclick = function () { tutorFloatClose(); go("mine"); };
+  if (toAcc) toAcc.onclick = function () { tutorFloatClose(); go("mineSettings"); }; /* SUA 22/12 v313 GD3 (muc 2): the Tai khoan doi sang man Cai dat — nut nay phai dan toi do (loi that GD2 bo sot; chatGateToAccount da doi v313). */
   var vipReq = $("#tutorFloatVipReq");
   if (vipReq) vipReq.onclick = function () { sendVipRequest(); };
 }

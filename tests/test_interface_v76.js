@@ -120,11 +120,12 @@ check("C4 GỘP Thi v117: thẻ Thi thử nằm trong nhóm G4, đủ Đợt 1-3
   /* SUA 13/12 v300 N4: id cum doi #practiceG1..G6 -> details.g1-cluster[data-g6];
      mo G1/G2/G3 truoc roi moi kiem nhom ben trong (noi dung bi park luc mo tab). */
   openCluster(w, "G1"); openCluster(w, "G2"); openCluster(w, "G3");
-  const kids = [...w.document.querySelectorAll("#app > details.g1-cluster")];
+  /* SUA 22/12 v313 GD3 (muc 5 khu tru): 5 cum G1–G5 nay gop trong #s2SkillFold (dong mac dinh), khong con la con truc tiep cua #app — dem thu tu ben trong fold. */
+  const kids = [...w.document.querySelectorAll("#s2SkillFold > details.g1-cluster")];
   const order = kids.map(function (el) { return el.getAttribute("data-g6"); });
   const okOrder = JSON.stringify(order) === JSON.stringify(["G1", "G2", "G3", "G4", "G5"]);
   const inside = function (cl, id) { return !!q(w, '[data-g6="' + cl + '"] #' + id); };
-  check("C5 GỘP Theo kỹ năng v117: 5 nhóm G1–G5 đứng trực tiếp theo đúng thứ tự, nhóm kỹ năng nằm đúng nhóm (Nghe-Nói-Đọc-Viết gộp G3) (SUA v304 S2: bỏ G6; dictation gộp vào mục Nghe G3, không còn #practiceGrpDict riêng)",
+  check("C5 GỘP Theo kỹ năng v117: 5 nhóm G1–G5 trong #s2SkillFold theo đúng thứ tự, nhóm kỹ năng nằm đúng nhóm (Nghe-Nói-Đọc-Viết gộp G3) (SUA 22/12 v313 muc 5: cum gop vao fold; SUA v304 S2: bỏ G6; dictation gộp vào mục Nghe G3, không còn #practiceGrpDict riêng)",
     okOrder && inside("G1", "practiceGrpVocab") && inside("G2", "practiceGrpGram")
     && inside("G3", "practiceGrpListen") && txt(w, '[data-g6="G3"]').includes("Nghe chép chính tả") && qa(w, '[data-g6="G3"] [data-dictation]').length >= 1 && inside("G3", "practiceGrpPod")
     && inside("G3", "practiceGrpRead") && inside("G3", "practiceGrpStory")

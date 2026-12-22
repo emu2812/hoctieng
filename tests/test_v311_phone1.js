@@ -247,7 +247,7 @@ enterApp(w);
   if (!w2.__evalErr) {
     check("E3 màn chào mừng mới tinh: có #onbOneCard", !!q(w2, "#onbOneCard"));
     check("E4 màn chào mừng: #topTrackBar ẨN (landing có bộ chọn riêng)", (function () { const t = q(w2, "#topTrackBar"); return !!t && t.style.display === "none"; })());
-    check("E5 màn chào mừng: vẫn đủ 22 nút (không thêm/bớt nút — pin test_v267 A10)", qa(w2, "#app button").length === 22, "got=" + qa(w2, "#app button").length);
+    check("E5 màn chào mừng: vẫn đủ 7 nút (SUA 22/12 v313 GD3: wizard 3 màn QT-49 — màn 1 còn 7 nút: 5 viên ngôn ngữ + Tiếp tục + Để sau; trước 22 nút)", qa(w2, "#app button").length === 7, "got=" + qa(w2, "#app button").length);
     check("E6 màn chào mừng: nút 'Để sau' vẫn là dimlink (pin ONB-1)", (function () { const sk = q(w2, "#onbOneSkip"); return !!sk && (sk.className || "").indexOf("dimlink") >= 0; })());
   } else {
     check("E0 nạp cửa sổ mới tinh không lỗi", false, w2.__evalErr);

@@ -215,6 +215,8 @@ function cntSrc(s) { return (htmlSrc.match(new RegExp(s.replace(/[.*+?^${}()|[\]
   const presetBtns = qa("#app button").filter(function (b) { return /^(10|15|20)$/.test(norm(b.textContent)) || /10 phút|15 phút|20 phút/.test(norm(b.textContent)); });
   check("J-goal-presets-3", presetBtns.length === 3, "co 3 nut preset 10/15/20 (v146) — tim thay " + presetBtns.length);
   /* SUA v287: "Noi dung cua ban" la <details> lazy — mo ra roi moi dem truong / kiem muc Tu cua toi. */
+  /* SUA 22/12 v313 GD3 (muc 2): #mineGrpSupplement doi sang man Cai dat (mineSettings) — mo o do. */
+  ev("go('mineSettings')"); await sleep(80);
   const suppDet = q("#mineGrpSupplement");
   if (suppDet) { suppDet.open = true; await sleep(80); }
   const mineTxt2 = appText();

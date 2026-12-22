@@ -100,6 +100,7 @@ function openAncestors(el) {
   var xia = detailsBySummary("Luyện nghe và đọc HSK1");
   check("zh-tim-the-xiaoyun", !!xia, xia ? "co" : "thieu the xiaoyun");
   if (xia) {
+    openAncestors(xia); /* SUA 22/12 v313 GD3 (muc 5): the nay nam trong #s2SkillFold (dong mac dinh) — mo het to tien truoc khi bam, khong thi toggle-fill bo qua khung cho (dung mau v304 S2 o the Nghe chang ben duoi). */
     xia.querySelector("summary").click();
     await sleep(80);
     check("zh-xiaoyun-29-iframe", iframesIn(xia) === 29, "iframe trong the=" + iframesIn(xia));

@@ -421,7 +421,7 @@ function wrongChoiceEn(w, setIdx, pos, step) {
     /* SUA 13/12 v300 N4: o loc band + cac details band o cum G1 bi park luc mo tab — mo het cum truoc roi moi kiem. */
     (function () { ["G1", "G2", "G3", "G4", "G5", "G6"].forEach(function (g6) { var c = w.document.querySelector('#app details.g1-cluster[data-g6="' + g6 + '"]'); if (c && !c.open) { c.open = true; c.dispatchEvent(new w.Event("toggle")); } }); })();
     const fc = q(w, "#practiceFilterCard");
-    check("V4: the loc Luyen tap (#practiceFilterCard) MO SAN", !!fc && fc.open, fc ? "open=" + fc.open : "khong co");
+    check("V4: the loc Luyen tap (#practiceFilterCard) DONG mac dinh (SUA 22/12 v313 GD3 muc 5 khu tru: bo loc dong de khu tru; truoc mo san)", !!fc && !fc.open, fc ? "open=" + fc.open : "khong co");
     const bf = q(w, "#enVocabBandFilter");
     check("V4: co o loc band ngay dau nhom Tu vung (#enVocabBandFilter)", !!bf);
     check("V4: o loc band co 16 lua chon (15 band + 'Mọi band') (SUA 15/12 v303 L-08: +1 nhom 'Chưa xếp band' do bo phu 422 khong gan band; SUA 20/11 v225: +1 band Band 8,5 moi)", !!bf && bf.options.length === 16 && [...bf.options].some(function(o){return o.textContent.indexOf("Chưa xếp band · 1 bộ") >= 0;}), bf ? "n=" + bf.options.length : "");
@@ -496,10 +496,12 @@ function wrongChoiceEn(w, setIdx, pos, step) {
     const { w } = loadWindow();
     goTab(w, "Hồ sơ của tôi");
     await tick(100);
-    const microBtns = qa(w, "#app button").filter((b) => /^Luyện /.test(norm(b.textContent)));
-    check("V8: co 19 nut micro-skill dang 'Luyện <tên kỹ năng>' o track EN dang mo (SUA 13/12 v300 N6 QT-34: Ho so chi giu cay micro-skill cua track dang mo — 57 nut 4 track -> 19 nut track EN; cac track khac xem o tab Luyen tap cua track do)", microBtns.length === 19, "n=" + microBtns.length);
+    const microBtns = qa(w, "#app button").filter((b) => /^Luyện /.test(norm(b.textContent)) && b.id !== "mineWeakPracticeBtn");
+    check("V8: co 19 nut micro-skill dang 'Luyện <tên kỹ năng>' o track EN dang mo (SUA 22/12 v313 GD3: tru #mineWeakPracticeBtn 'Luyện điểm yếu…' — nut loi vao luyen diem yeu moi cua GĐ2 muc 2, khong phai nut cay micro-skill; SUA 13/12 v300 N6 QT-34: Ho so chi giu cay micro-skill cua track dang mo — 57 nut 4 track -> 19 nut track EN; cac track khac xem o tab Luyen tap cua track do)", microBtns.length === 19, "n=" + microBtns.length);
     const bareLuyen = qa(w, "#app button").filter((b) => norm(b.textContent) === "Luyện");
     check("V8: KHONG con nut nao chi ghi 'Luyện' (ten chi 1 lan, trong nut)", bareLuyen.length === 0, "n=" + bareLuyen.length);
+    /* SUA 22/12 v313 GD3 (muc 2): form 'Nội dung của bạn' doi sang man Cai dat (mineSettings) — kiem o do, theo dung mau goMineSettings cua test_mine_unified_v89. */
+    w.eval("go('mineSettings')"); await tick(100);
     const sup = findDetailsBySummary(w, "Nội dung của bạn");
     check("V8: co details 'Nội dung của bạn'", !!sup);
     check("V8: tom tat chi hien so luong ('— 0 từ cá nhân')", !!sup && norm(sup.querySelector("summary").textContent).indexOf("— 0 từ cá nhân") >= 0, sup ? norm(sup.querySelector("summary").textContent).slice(0, 80) : "");

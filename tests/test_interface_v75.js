@@ -124,7 +124,7 @@ ev(w, "go('mine')");
 {
   const mll = q(w, "#mineLoginLink");
   check("v267 A8: loi vao dang nhap con o Ho so (#mineLoginLink)", !!mll);
-  if (mll) { mll.click(); const grp = q(w, "#mineGrpAccount"); check("v267 A8: bam #mineLoginLink mo the Tai khoan (#mineGrpAccount)", !!grp && grp.open === true, grp ? "open=" + grp.open : "khong thay the"); }
+  if (mll) { mll.click(); check("v267 A8: bam #mineLoginLink sang man Cai dat co the Tai khoan (#accCard) (SUA 22/12 v313 GD3 muc 2: #mineGrpAccount da bo)", ev(w, "curTab") === "mineSettings" && !!q(w, "#accCard"), "curTab=" + ev(w, "curTab")); }
 }
 ev(w, "go('home')");
 ev(w, "go('mine')");
@@ -264,7 +264,7 @@ check("thẻ lọc Luyện tập vẫn đủ 3 select + ô chủ đề",
     styleText.includes(".btn:hover:not(:disabled){box-shadow:0 2px 10px") &&
     styleText.includes(".q-opt:hover:not(:disabled){border-color:var(--amber)") &&
     styleText.includes("input[type=text]:focus") &&
-    styleText.includes(".btn:focus-visible,.q-opt:focus-visible,.tab:focus-visible,.step-row:focus-visible,.ph-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}"));
+    styleText.includes(".btn:focus-visible,.q-opt:focus-visible,.tab:focus-visible,.step-row:focus-visible,.ph-btn:focus-visible,.ph-next-btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}")); /* SUA 22/12 v313 GD3: vong focus mo rong them .ph-next-btn (cung vong ho phach 3px) — pin cu thieu class nay. */
   check("đẹp: rồng/rắn/dẫn đường có bóng đổ mềm (chiều sâu)",
     styleText.includes(".dragon,.snake,.duo-guide{filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}"));
   check("đẹp: sao hiện tại phát sáng hổ phách, đường sao có trục gradient hổ phách",
