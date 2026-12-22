@@ -126,7 +126,7 @@ async function runDiag(track, txs) {
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
   await sleep(60);
 
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v317; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v317"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v319; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v319"') >= 0);
 
   // ================= S2: CHAN DOAN TP 25 MAU =================
   check("S2a so mau: EN/ZH 12, TC 20, TP 25 (SUA 29/11 v266 W4: TC 12->20)", ev("PRON_DIAG_SETS.en.length") === 12 && ev("PRON_DIAG_SETS.zh.length") === 12 && ev("PRON_DIAG_SETS.tc.length") === 20 && ev("PRON_DIAG_SETS.tp.length") === 25);

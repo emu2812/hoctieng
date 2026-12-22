@@ -166,7 +166,7 @@ ev(w, "go('games')");
 check("hub Trò chơi vẫn đủ 5 game g71 (4 thẻ + 1 nút G0 Bắt đầu với Rồng Lửa) (v113 G1; SUA 13/12 v299 E3: thẻ Rồng Lửa G1 đã bỏ, còn 5 nút)", (function () { var bs = qa(w, "[data-g71game]"); var keys = {}; bs.forEach(function (b) { keys[b.dataset.g71game] = 1; }); return bs.length === 5 && Object.keys(keys).length === 5; })(), "btns=" + qa(w, "[data-g71game]").length);
 check("không còn chuỗi game cũ / trò chơi cũ", !htmlSrc.includes("game-world") && !htmlSrc.includes("viewEntertainment") && !htmlSrc.includes("entGameGrid"));
 check("không có bảng xếp hạng / cửa hàng / gem (tiền tệ game)", !htmlSrc.includes("Bảng xếp hạng") && !htmlSrc.includes("Cửa hàng") && !/\bgems?\b/i.test(htmlSrc));
-check("sw.js bump v77 + nạp 6 file g71, không nạp file cũ (SUA 05/11 v85: bump cache v84 -> v85; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v317")
+check("sw.js bump v77 + nạp 6 file g71, không nạp file cũ (SUA 05/11 v85: bump cache v84 -> v85; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v319")
   && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js", "g71_rong_lua.js", "g71_giai_do.js"].every(function (f) { return swSrc.includes(f); })
   && !/word_adventure|language_quest|coop_room/.test(swSrc));
 
