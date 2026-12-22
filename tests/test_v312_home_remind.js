@@ -88,8 +88,16 @@ check("C3 bấm khối mở thẳng phiên flashcardSession (không mở phiên 
 check("C3 phiên mở ra là phiên của track đang học (fc.track=en, hàng đợi toàn thẻ EN)",
   ev(w, "curLesson.fc && curLesson.fc.track") === "en"
   && ev(w, "curLesson.fc.queue.every(function(i){return i.bank==='en';})") === true);
-check("C3 phiên có đúng 8 câu (3 due + 5 mới) và câu đầu có 4 lựa chọn",
-  ev(w, "curLesson.fc.distinctTotal") === 8 && qa(w, "[data-fco]").length === 4);
+check("C3 phiên có đúng 8 câu (3 due + 5 mới); màn đầu là thẻ học (từ mới, 0 lựa chọn) hoặc câu hỏi 4 lựa chọn (từ đến hạn) — v314 đổi theo thiết kế, không phải hồi quy",
+  (function () {
+    if (ev(w, "curLesson.fc.distinctTotal") !== 8) return false;
+    if (q(w, "#fcStudyGotBtn")) { /* v314: màn đầu là thẻ học cho từ mới */
+      if (qa(w, "[data-fco]").length !== 0) return false; /* thẻ học: 0 lựa chọn */
+      q(w, "#fcStudyGotBtn").click(); /* qua thẻ học → câu hỏi cùng từ */
+      return qa(w, "[data-fco]").length === 4 && ev(w, "curLesson.fc.distinctTotal") === 8 && ev(w, "curLesson.fc.distinctDone") === 0; /* thẻ học không tính vào 15 câu */
+    }
+    return qa(w, "[data-fco]").length === 4;
+  })() === true);
 goHome();
 
 /* ---- C2: N=0 — thu 1 dòng, Học tiếp làm chính ---- */

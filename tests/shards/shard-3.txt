@@ -65,6 +65,7 @@ test_v294_integration_c.js
 test_v311_onb1.js
 test_v312_flashcard.js
 test_v312_home_remind.js
+test_v314_fc_study.js
 test_video6.js
 test_video_apply.js
 test_vocab_v107b.js
