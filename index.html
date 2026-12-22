@@ -19236,7 +19236,7 @@ function fcBuildQueue(track) {
   else { dueTake = due.length; newTake = Math.min(newLeft, freshAll.length, 5, 15 - dueTake); }
   var items = due.slice(0, dueTake).concat(freshAll.slice(0, newTake));
   fcShuffle(items);
-  items.forEach(function (it) { it.dir = it.fresh ? "w2vi" : (Math.random() < 0.5 ? "w2vi" : "vi2w"); it.tries = 0; it.firstOk = undefined; it.lastOk = undefined; });
+  items.forEach(function (it) { it.dir = it.fresh ? "w2vi" : (Math.random() < 0.5 ? "w2vi" : "vi2w"); it.tries = 0; it.firstOk = undefined; it.lastOk = undefined; it.studied = false; }); /* v314: cờ thẻ học — từ mới học trước, kiểm tra sau */
   return { track: t, items: items, dueN: due.length, freshN: freshAll.length, total: items.length };
 }
 /* 5 câu ôn thêm (bonus): chỉ lấy thẻ ĐÃ HỌC của track (box>=1; ZH: đã có mục
@@ -19341,6 +19341,7 @@ function fcStart(l, mode, wrongItems) {
     if (it.tries == null) it.tries = 0;
     if (it.firstOk === undefined) it.firstOk = undefined;
     if (it.lastOk === undefined) it.lastOk = undefined;
+    if (it.studied == null) it.studied = false; /* v314: cờ thẻ học */
   });
   l.fc = { mode: mode, track: track, queue: b.items, qi: 0, answered: false, picked: -1,
     q: null, prevPos: -1, distinctTotal: b.items.length, distinctDone: 0,
@@ -19381,7 +19382,7 @@ function fcNext(l) {
        (fix GĐ2-2 probe: điều kiện cũ !it.firstOk xếp lại cả khi đã đúng lại). */
     var d = 3 + Math.floor(Math.random() * 3);
     var at = Math.min(fc.qi + 1 + d, fc.queue.length);
-    var copy = { key: it.key, card: it.card, bank: it.bank, ref: it.ref, ci: it.ci, setCards: it.setCards, fresh: it.fresh, dir: it.dir, tries: it.tries, firstOk: it.firstOk, lastOk: it.lastOk };
+    var copy = { key: it.key, card: it.card, bank: it.bank, ref: it.ref, ci: it.ci, setCards: it.setCards, fresh: it.fresh, dir: it.dir, tries: it.tries, firstOk: it.firstOk, lastOk: it.lastOk, studied: it.studied }; /* v314: mang cờ thẻ học theo bản sao — thiếu là lần thử lại hiện lại thẻ học */
     fc.queue.splice(at, 0, copy);
   }
   fc.qi++;
@@ -19570,6 +19571,40 @@ function renderFcEnd(app, l) {
     fcStart(l, "quick", items); render();
   };
 }
+/* v314: thẻ học cho từ MỚI — hiện TRƯỚC câu trắc nghiệm đầu tiên của từ đó.
+   Chỉ cổng ở renderFlashcardSession (it.fresh && !it.studied). Không chấm SRS,
+   không cộng XP, không tính vào 15 câu, không ghi state. Tái dùng mảnh hiển thị
+   của renderVocabFlash (từ + phiên âm + nghĩa + col/ex/exv + note T5), KHÔNG
+   dùng nguyên hàm (4 nút tự đánh giá sẽ ghi SRS 2 lần). Âm thanh qua fcSpeakWord
+   (tôn trọng fcMuted); phát tự động CHƯA KIỂM trên điện thoại thật (R5). */
+function renderFcStudy(app, l) {
+  var fc = l.fc;
+  var it = fc.queue[fc.qi];
+  var card = it.card, bank = it.bank;
+  var total = fc.distinctTotal, done = fc.distinctDone;
+  var head = vkLessonHeadHTML(done, total);
+  var l2 = bank === "zh" ? card.han : card.w;
+  var pron = bank === "zh" ? (card.pinyin || "") : (bank === "tp" ? ((card.r || "") + (card.ipa ? " · " + card.ipa : "")) : (card.ipa || ""));
+  var modeChip = fc.mode === "bonus" ? ' · Ôn thêm' : (fc.mode === "quick" ? ' · Kiểm tra nhanh' : '');
+  var meanHtml = '<p><b>' + esc(card.vi || "") + '</b></p>'
+    + '<p>' + esc(card.col || "") + (card.col && card.ex ? ' — ' : '') + esc(card.ex || "") + '</p>'
+    + '<p class="mut">' + esc(card.exv || "") + '</p>'
+    + (bank === "t5" && card.note ? '<p class="mut">💡 ' + esc(card.note) + '</p>' : '');
+  app.innerHTML = head + '<div class="qblock vocab-card"><p class="mut">Đã xong ' + done + '/' + total + ' thẻ' + modeChip + '</p>'
+    + '<div class="bigletter">' + esc(l2) + '</div>'
+    + (pron ? '<p class="mut" style="text-align:center">' + esc(pron) + '</p>' : '')
+    + '<p style="text-align:center"><span class="chip">Từ mới</span></p>'
+    + '<div id="fcStudyMeaning">' + meanHtml + '</div>'
+    + '<div class="row" style="margin-top:10px"><button class="btn" id="fcStudyListenBtn">🔊 Nghe lại</button></div>'
+    + '<div class="row" style="margin-top:10px"><button class="btn btn-primary" id="fcStudyGotBtn" style="min-height:44px">Đã hiểu →</button></div>'
+    + '</div>';
+  var cb = document.getElementById("vkCloseBtn"); if (cb) cb.onclick = function () { backFromLesson(); };
+  var lb = document.getElementById("fcStudyListenBtn");
+  if (lb) lb.onclick = function () { fcSpeakWord(it); };
+  var gb = document.getElementById("fcStudyGotBtn");
+  if (gb) gb.onclick = function () { it.studied = true; render(); };
+  fcSpeakWord(it); /* thử phát tự động — tôn trọng fcMuted; CHƯA KIỂM trên điện thoại thật */
+}
 function renderFlashcardSession(app, l) {
   var track = (typeof state !== "undefined" && state.track) || "en";
   if (!l.fc) {
@@ -19580,6 +19615,9 @@ function renderFlashcardSession(app, l) {
   }
   var fc = l.fc;
   if (fc.qi >= fc.queue.length) { renderFcEnd(app, l); return; }
+  /* v314: từ mới chưa học trong phiên thì hiện thẻ học trước, chưa vào trắc nghiệm. */
+  var it0 = fc.queue[fc.qi];
+  if (it0 && it0.fresh && !it0.studied) { renderFcStudy(app, l); return; }
   renderFcQuestion(app, l);
 }
 
