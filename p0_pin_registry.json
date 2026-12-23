@@ -1,487 +1,501 @@
 {
- "keys": {
-  "band0_chapter_total": {
-   "current": 58,
-   "label": "Tong buoc Chuong 1 (7 mo dau + 51 Band 0)",
-   "old": [
-    18
-   ],
-   "source": "canonical",
-   "anchor": "Chương 1|Chuong 1"
+  "keys": {
+    "band0_chapter_total": {
+      "current": 58,
+      "label": "Tong buoc Chuong 1 (7 mo dau + 51 Band 0)",
+      "old": [
+        18
+      ],
+      "source": "canonical",
+      "anchor": "Chương 1|Chuong 1"
+    },
+    "band0_gate_need": {
+      "current": 41,
+      "label": "Nguong mo khoa Band 0 (41/51)",
+      "old": [
+        9
+      ],
+      "source": "canonical",
+      "anchor": "rbGateSteps|Gate.*Band 0|Band 0.*gate"
+    },
+    "band0_steps": {
+      "current": 51,
+      "label": "So buoc hoc Band 0 (rbChSteps)",
+      "old": [
+        11
+      ],
+      "source": "canonical",
+      "anchor": "rbChSteps|rb0\\b"
+    },
+    "band85_steps": {
+      "current": 160,
+      "label": "So buoc hoc Band 8,5 (rbChSteps)",
+      "old": [
+        110
+      ],
+      "source": "canonical",
+      "anchor": "rbChSteps|Band 8,5"
+    },
+    "en_listening": {
+      "current": 266,
+      "label": "So bo Nghe EN (listening)",
+      "old": [
+        256
+      ],
+      "source": "vm",
+      "anchor": "listening"
+    },
+    "en_listening_plus": {
+      "current": 174,
+      "label": "So bo Nghe nang cao EN (listeningPlus)",
+      "old": [
+        164
+      ],
+      "source": "vm",
+      "anchor": "listeningPlus"
+    },
+    "en_reading": {
+      "current": 204,
+      "label": "So bai Doc EN (reading)",
+      "old": [
+        194
+      ],
+      "source": "vm",
+      "anchor": "reading"
+    },
+    "en_speaking": {
+      "current": 178,
+      "label": "So bai Noi EN (speaking)",
+      "old": [
+        168
+      ],
+      "source": "vm",
+      "anchor": "speaking"
+    },
+    "en_writing": {
+      "current": 169,
+      "label": "So bai Viet EN (writing)",
+      "old": [
+        159
+      ],
+      "source": "vm",
+      "anchor": "writing|WRn"
+    },
+    "grammar_videos": {
+      "current": 190,
+      "label": "So video ngu phap (GRAMMAR_VIDEOS)",
+      "old": [
+        185
+      ],
+      "source": "vm",
+      "anchor": "GRAMMAR_?VIDEOS"
+    },
+    "hsk15_lines": {
+      "current": 5368,
+      "label": "So dong hsk15_unique_words.txt",
+      "old": [
+        5367
+      ],
+      "source": "canonical",
+      "anchor": "hsk15"
+    },
+    "hsk2_cards": {
+      "current": 936,
+      "label": "So the HSK2",
+      "old": [
+        935
+      ],
+      "source": "canonical",
+      "anchor": "HSK2|hsk2"
+    },
+    "stages_len.tc": {
+      "current": [
+        148,
+        306,
+        173,
+        192,
+        143,
+        148
+      ],
+      "label": "So buoc tung chang TC",
+      "old_arrays": [
+        "[304,172,189,143]",
+        "[304, 172, 189, 143]"
+      ],
+      "source": "vm",
+      "anchor": "TC_?STAGES",
+      "old": [
+        [
+          145,
+          306,
+          173,
+          192,
+          143,
+          145
+        ]
+      ]
+    },
+    "stages_len.tp": {
+      "current": [
+        13,
+        153,
+        138,
+        50,
+        139,
+        168,
+        165,
+        155
+      ],
+      "label": "So buoc tung chang TP",
+      "old_arrays": [
+        "[13,152,138,50,139,168,165,155]"
+      ],
+      "source": "vm",
+      "anchor": "TP_?STAGES"
+    },
+    "stages_len.zh": {
+      "current": [
+        138,
+        174,
+        203,
+        227,
+        261,
+        284
+      ],
+      "label": "So buoc tung chang ZH",
+      "old_arrays": [],
+      "source": "canonical",
+      "anchor": "zhStageSeq|ZH_?STAGES"
+    },
+    "stages_total.tc": {
+      "current": 1110,
+      "label": "Tong buoc lo trinh TC (TC_STAGES)",
+      "old": [
+        808,
+        1104
+      ],
+      "source": "vm",
+      "anchor": "TC_?STAGES"
+    },
+    "stages_total.tp": {
+      "current": 1001,
+      "label": "Tong buoc lo trinh TP (TP_STAGES)",
+      "old": [
+        880,
+        980,
+        981
+      ],
+      "source": "vm",
+      "anchor": "TP_?STAGES"
+    },
+    "stages_total.zh": {
+      "current": 1287,
+      "label": "Tong buoc lo trinh ZH (zhStageSeq)",
+      "old": [],
+      "source": "canonical",
+      "anchor": "zhStageSeq|ZH_?STAGES"
+    },
+    "t5_listen_lessons": {
+      "current": 13,
+      "label": "So bai Nghe hieu Track 5 (T5_LISTEN)",
+      "old": [
+        6
+      ],
+      "source": "vm",
+      "anchor": "T5_LISTEN"
+    },
+    "t5_listen_qs": {
+      "current": 97,
+      "label": "So cau Nghe hieu Track 5",
+      "old": [
+        18
+      ],
+      "source": "vm",
+      "anchor": "T5_LISTEN"
+    },
+    "t5_read_pool_keys": {
+      "current": 143,
+      "label": "So cau Doc Track 5 trong pool thi",
+      "old": [
+        119
+      ],
+      "source": "canonical",
+      "anchor": "pool"
+    },
+    "t5_vocab_cards": {
+      "current": 180,
+      "label": "So the tu vung Track 5",
+      "old": [
+        157
+      ],
+      "source": "vm",
+      "anchor": "T5_VOCAB"
+    },
+    "t5_vocab_sets": {
+      "current": 10,
+      "label": "So bo tu vung Track 5 (T5_VOCAB)",
+      "old": [
+        9
+      ],
+      "source": "vm",
+      "anchor": "T5_VOCAB"
+    },
+    "tc_check": {
+      "current": 6,
+      "label": "So bai kiem tra cuoi chang TC (TC_CHECK_ALL)",
+      "old": [
+        4
+      ],
+      "source": "vm",
+      "anchor": "TC_?CHECK_ALL"
+    },
+    "tc_check_extra": {
+      "current": 6,
+      "label": "So bo cau extra kiem tra TC (TC_CHECK_EXTRA)",
+      "old": [],
+      "source": "vm",
+      "anchor": "TC_?CHECK_EXTRA"
+    },
+    "tc_distinct_words": {
+      "current": 6225,
+      "label": "So tu rieng kho TC (DOI TUONG kiem — khong pin cung)",
+      "object": true,
+      "old": [
+        6153
+      ],
+      "source": "canonical",
+      "anchor": "distinct"
+    },
+    "tc_dup_distinct": {
+      "current": 1,
+      "label": "So tu trung rieng kho TC (DOI TUONG kiem D12 — khong pin cung)",
+      "object": true,
+      "old": [
+        340
+      ],
+      "source": "canonical",
+      "anchor": "dup"
+    },
+    "tc_dup_occurrences": {
+      "current": 1,
+      "label": "So luot trung kho TC (DOI TUONG kiem D12 — khong pin cung)",
+      "object": true,
+      "old": [
+        344
+      ],
+      "source": "canonical",
+      "anchor": "dup"
+    },
+    "tc_entry_qs": {
+      "current": 16,
+      "label": "So cau bai mini dau vao TC",
+      "old": [
+        12
+      ],
+      "source": "canonical",
+      "anchor": "TC_?ENTRY_?QS|entryQs"
+    },
+    "tc_grammar": {
+      "current": 58,
+      "label": "So muc ngu phap TC (TC_GRAMMAR)",
+      "old": [
+        40,
+        52
+      ],
+      "source": "vm",
+      "anchor": "TC_?GRAMMAR"
+    },
+    "tc_grammar_quiz": {
+      "current": 348,
+      "label": "So cau quiz ngu phap TC",
+      "old": [
+        240,
+        312
+      ],
+      "source": "vm",
+      "anchor": "TC_?GRAMMAR"
+    },
+    "tc_listen": {
+      "current": 240,
+      "label": "So bai Nghe TC (TC_LISTEN)",
+      "old": [
+        160
+      ],
+      "source": "vm",
+      "anchor": "TC_?LISTEN"
+    },
+    "tc_pron": {
+      "current": 17,
+      "label": "So bai Phat am TC (TC_PRON)",
+      "old": [
+        13
+      ],
+      "source": "vm",
+      "anchor": "TC_?PRON"
+    },
+    "tc_read": {
+      "current": 241,
+      "label": "So bai Doc TC (TC_READ)",
+      "old": [
+        130,
+        194
+      ],
+      "source": "vm",
+      "anchor": "TC_?READ"
+    },
+    "tc_role": {
+      "current": 54,
+      "label": "So bai Nhap vai TC (TC_ROLE)",
+      "old": [
+        36
+      ],
+      "source": "vm",
+      "anchor": "TC_?ROLE"
+    },
+    "tc_speak": {
+      "current": 18,
+      "label": "So bai Noi TC (TC_SPEAK)",
+      "old": [
+        12
+      ],
+      "source": "vm",
+      "anchor": "TC_?SPEAK"
+    },
+    "tc_strategy_p347": {
+      "current": 3,
+      "label": "So bai chien thuat TC Part 3/4/7",
+      "old": [],
+      "source": "vm",
+      "anchor": "TC_?STRATEGY_P347"
+    },
+    "tc_write": {
+      "current": 42,
+      "label": "So bai Viet TC (TC_WRITE)",
+      "old": [
+        28
+      ],
+      "source": "vm",
+      "anchor": "TC_?WRITE"
+    },
+    "tp_strat": {
+      "current": 19,
+      "label": "So bai chien thuat TP (TP_STRAT)",
+      "old": [],
+      "source": "vm",
+      "anchor": "TP_?STRAT"
+    },
+    "video_new_points": {
+      "current": 94,
+      "label": "So diem VIDEO_NEW",
+      "old": [
+        92
+      ],
+      "source": "vm",
+      "anchor": "VIDEO_?NEW"
+    },
+    "vocab_cards.en": {
+      "current": 13785,
+      "label": "So the tu vung EN",
+      "old": [
+        8552,
+        13783
+      ],
+      "source": "vm",
+      "anchor": "CONTENT\\.vocab|__C\\.vocab|\\bvocab\\b|vocabCards"
+    },
+    "vocab_cards.tc": {
+      "current": 6227,
+      "label": "So the tu vung TC",
+      "old": [
+        5473,
+        6497,
+        6154,
+        6226
+      ],
+      "source": "vm",
+      "anchor": "TC_?VOCAB|tcCards|__TCV"
+    },
+    "vocab_cards.tp": {
+      "current": 10373,
+      "label": "So the tu vung TP",
+      "old": [
+        4865,
+        8807,
+        8896,
+        8916
+      ],
+      "source": "vm",
+      "anchor": "TP_?VOCAB|tpCards"
+    },
+    "vocab_cards.zh": {
+      "current": 9650,
+      "label": "So the tu vung ZH",
+      "old": [
+        9649
+      ],
+      "source": "vm",
+      "anchor": "zhVocab|ZH_?VOCAB|zhCards"
+    },
+    "vocab_sets.en": {
+      "current": 574,
+      "label": "So bo tu vung EN (CONTENT.vocab)",
+      "old": [
+        423
+      ],
+      "source": "vm",
+      "anchor": "CONTENT\\.vocab|__C\\.vocab|\\bvocab\\b"
+    },
+    "vocab_sets.tc": {
+      "current": 469,
+      "label": "So bo tu vung TC (TC_VOCAB)",
+      "old": [
+        381
+      ],
+      "source": "vm",
+      "anchor": "TC_?VOCAB"
+    },
+    "vocab_sets.tp": {
+      "current": 460,
+      "label": "So bo tu vung TP (TP_VOCAB)",
+      "old": [
+        324,
+        427,
+        428,
+        429
+      ],
+      "source": "vm",
+      "anchor": "TP_?VOCAB"
+    },
+    "vocab_sets.zh": {
+      "current": 441,
+      "label": "So bo tu vung ZH (CONTENT.zhVocab)",
+      "old": [],
+      "source": "vm",
+      "anchor": "zhVocab|ZH_?VOCAB"
+    },
+    "zh_radicals": {
+      "current": 214,
+      "label": "So bo thu Khang Hy moi (A1d)",
+      "old": [],
+      "source": "canonical",
+      "anchor": "radical|zhRad"
+    },
+    "zh_strokes": {
+      "current": 2115,
+      "label": "So muc net chu ZH (ZH_STROKES)",
+      "old": [],
+      "source": "vm",
+      "anchor": "ZH_?STROKES"
+    },
+    "zh_zhezi": {
+      "current": 62,
+      "label": "So chu chiet tu moi (A1d)",
+      "old": [],
+      "source": "canonical",
+      "anchor": "zhezi"
+    }
   },
-  "band0_gate_need": {
-   "current": 41,
-   "label": "Nguong mo khoa Band 0 (41/51)",
-   "old": [
-    9
-   ],
-   "source": "canonical",
-   "anchor": "rbGateSteps|Gate.*Band 0|Band 0.*gate"
-  },
-  "band0_steps": {
-   "current": 51,
-   "label": "So buoc hoc Band 0 (rbChSteps)",
-   "old": [
-    11
-   ],
-   "source": "canonical",
-   "anchor": "rbChSteps|rb0\\b"
-  },
-  "band85_steps": {
-   "current": 160,
-   "label": "So buoc hoc Band 8,5 (rbChSteps)",
-   "old": [
-    110
-   ],
-   "source": "canonical",
-   "anchor": "rbChSteps|Band 8,5"
-  },
-  "en_listening": {
-   "current": 266,
-   "label": "So bo Nghe EN (listening)",
-   "old": [
-    256
-   ],
-   "source": "vm",
-   "anchor": "listening"
-  },
-  "en_listening_plus": {
-   "current": 174,
-   "label": "So bo Nghe nang cao EN (listeningPlus)",
-   "old": [
-    164
-   ],
-   "source": "vm",
-   "anchor": "listeningPlus"
-  },
-  "en_reading": {
-   "current": 204,
-   "label": "So bai Doc EN (reading)",
-   "old": [
-    194
-   ],
-   "source": "vm",
-   "anchor": "reading"
-  },
-  "en_speaking": {
-   "current": 178,
-   "label": "So bai Noi EN (speaking)",
-   "old": [
-    168
-   ],
-   "source": "vm",
-   "anchor": "speaking"
-  },
-  "en_writing": {
-   "current": 169,
-   "label": "So bai Viet EN (writing)",
-   "old": [
-    159
-   ],
-   "source": "vm",
-   "anchor": "writing|WRn"
-  },
-  "grammar_videos": {
-   "current": 190,
-   "label": "So video ngu phap (GRAMMAR_VIDEOS)",
-   "old": [
-    185
-   ],
-   "source": "vm",
-   "anchor": "GRAMMAR_?VIDEOS"
-  },
-  "hsk15_lines": {
-   "current": 5368,
-   "label": "So dong hsk15_unique_words.txt",
-   "old": [
-    5367
-   ],
-   "source": "canonical",
-   "anchor": "hsk15"
-  },
-  "hsk2_cards": {
-   "current": 936,
-   "label": "So the HSK2",
-   "old": [
-    935
-   ],
-   "source": "canonical",
-   "anchor": "HSK2|hsk2"
-  },
-  "stages_len.tc": {
-   "current": [
-    148,
-    306,
-    173,
-    192,
-    143,
-    148
-   ],
-   "label": "So buoc tung chang TC",
-   "old_arrays": [
-    "[304,172,189,143]",
-    "[304, 172, 189, 143]"
-   ],
-   "source": "vm",
-   "anchor": "TC_?STAGES",
-   "old": [
-    [
-     145,
-     306,
-     173,
-     192,
-     143,
-     145
-    ]
-   ]
-  },
-  "stages_len.tp": {
-   "current": [
-    13,
-    153,
-    138,
-    50,
-    139,
-    168,
-    165,
-    155
-   ],
-   "label": "So buoc tung chang TP",
-   "old_arrays": [
-    "[13,152,138,50,139,168,165,155]"
-   ],
-   "source": "vm",
-   "anchor": "TP_?STAGES"
-  },
-  "stages_len.zh": {
-   "current": [
-    138,
-    174,
-    203,
-    227,
-    261,
-    284
-   ],
-   "label": "So buoc tung chang ZH",
-   "old_arrays": [],
-   "source": "canonical",
-   "anchor": "zhStageSeq|ZH_?STAGES"
-  },
-  "stages_total.tc": {
-   "current": 1110,
-   "label": "Tong buoc lo trinh TC (TC_STAGES)",
-   "old": [
-    808,
-    1104
-   ],
-   "source": "vm",
-   "anchor": "TC_?STAGES"
-  },
-  "stages_total.tp": {
-   "current": 981,
-   "label": "Tong buoc lo trinh TP (TP_STAGES)",
-   "old": [
-    880,
-    980
-   ],
-   "source": "vm",
-   "anchor": "TP_?STAGES"
-  },
-  "stages_total.zh": {
-   "current": 1287,
-   "label": "Tong buoc lo trinh ZH (zhStageSeq)",
-   "old": [],
-   "source": "canonical",
-   "anchor": "zhStageSeq|ZH_?STAGES"
-  },
-  "t5_listen_lessons": {
-   "current": 6,
-   "label": "So bai Nghe hieu Track 5 (T5_LISTEN)",
-   "old": [],
-   "source": "vm",
-   "anchor": "T5_LISTEN"
-  },
-  "t5_listen_qs": {
-   "current": 18,
-   "label": "So cau Nghe hieu Track 5",
-   "old": [],
-   "source": "vm",
-   "anchor": "T5_LISTEN"
-  },
-  "t5_read_pool_keys": {
-   "current": 143,
-   "label": "So cau Doc Track 5 trong pool thi",
-   "old": [
-    119
-   ],
-   "source": "canonical",
-   "anchor": "pool"
-  },
-  "t5_vocab_cards": {
-   "current": 157,
-   "label": "So the tu vung Track 5",
-   "old": [],
-   "source": "vm",
-   "anchor": "T5_VOCAB"
-  },
-  "t5_vocab_sets": {
-   "current": 9,
-   "label": "So bo tu vung Track 5 (T5_VOCAB)",
-   "old": [],
-   "source": "vm",
-   "anchor": "T5_VOCAB"
-  },
-  "tc_check": {
-   "current": 6,
-   "label": "So bai kiem tra cuoi chang TC (TC_CHECK_ALL)",
-   "old": [
-    4
-   ],
-   "source": "vm",
-   "anchor": "TC_?CHECK_ALL"
-  },
-  "tc_check_extra": {
-   "current": 6,
-   "label": "So bo cau extra kiem tra TC (TC_CHECK_EXTRA)",
-   "old": [],
-   "source": "vm",
-   "anchor": "TC_?CHECK_EXTRA"
-  },
-  "tc_distinct_words": {
-   "current": 6225,
-   "label": "So tu rieng kho TC (DOI TUONG kiem — khong pin cung)",
-   "object": true,
-   "old": [
-    6153
-   ],
-   "source": "canonical",
-   "anchor": "distinct"
-  },
-  "tc_dup_distinct": {
-   "current": 1,
-   "label": "So tu trung rieng kho TC (DOI TUONG kiem D12 — khong pin cung)",
-   "object": true,
-   "old": [
-    340
-   ],
-   "source": "canonical",
-   "anchor": "dup"
-  },
-  "tc_dup_occurrences": {
-   "current": 1,
-   "label": "So luot trung kho TC (DOI TUONG kiem D12 — khong pin cung)",
-   "object": true,
-   "old": [
-    344
-   ],
-   "source": "canonical",
-   "anchor": "dup"
-  },
-  "tc_entry_qs": {
-   "current": 16,
-   "label": "So cau bai mini dau vao TC",
-   "old": [
-    12
-   ],
-   "source": "canonical",
-   "anchor": "TC_?ENTRY_?QS|entryQs"
-  },
-  "tc_grammar": {
-   "current": 58,
-   "label": "So muc ngu phap TC (TC_GRAMMAR)",
-   "old": [
-    40,
-    52
-   ],
-   "source": "vm",
-   "anchor": "TC_?GRAMMAR"
-  },
-  "tc_grammar_quiz": {
-   "current": 348,
-   "label": "So cau quiz ngu phap TC",
-   "old": [
-    240,
-    312
-   ],
-   "source": "vm",
-   "anchor": "TC_?GRAMMAR"
-  },
-  "tc_listen": {
-   "current": 240,
-   "label": "So bai Nghe TC (TC_LISTEN)",
-   "old": [
-    160
-   ],
-   "source": "vm",
-   "anchor": "TC_?LISTEN"
-  },
-  "tc_pron": {
-   "current": 17,
-   "label": "So bai Phat am TC (TC_PRON)",
-   "old": [
-    13
-   ],
-   "source": "vm",
-   "anchor": "TC_?PRON"
-  },
-  "tc_read": {
-   "current": 194,
-   "label": "So bai Doc TC (TC_READ)",
-   "old": [
-    130
-   ],
-   "source": "vm",
-   "anchor": "TC_?READ"
-  },
-  "tc_role": {
-   "current": 54,
-   "label": "So bai Nhap vai TC (TC_ROLE)",
-   "old": [
-    36
-   ],
-   "source": "vm",
-   "anchor": "TC_?ROLE"
-  },
-  "tc_speak": {
-   "current": 18,
-   "label": "So bai Noi TC (TC_SPEAK)",
-   "old": [
-    12
-   ],
-   "source": "vm",
-   "anchor": "TC_?SPEAK"
-  },
-  "tc_strategy_p347": {
-   "current": 3,
-   "label": "So bai chien thuat TC Part 3/4/7",
-   "old": [],
-   "source": "vm",
-   "anchor": "TC_?STRATEGY_P347"
-  },
-  "tc_write": {
-   "current": 42,
-   "label": "So bai Viet TC (TC_WRITE)",
-   "old": [
-    28
-   ],
-   "source": "vm",
-   "anchor": "TC_?WRITE"
-  },
-  "tp_strat": {
-   "current": 19,
-   "label": "So bai chien thuat TP (TP_STRAT)",
-   "old": [],
-   "source": "vm",
-   "anchor": "TP_?STRAT"
-  },
-  "video_new_points": {
-   "current": 94,
-   "label": "So diem VIDEO_NEW",
-   "old": [
-    92
-   ],
-   "source": "vm",
-   "anchor": "VIDEO_?NEW"
-  },
-  "vocab_cards.en": {
-   "current": 13783,
-   "label": "So the tu vung EN",
-   "old": [
-    8552
-   ],
-   "source": "vm",
-   "anchor": "CONTENT\\.vocab|__C\\.vocab|\\bvocab\\b|vocabCards"
-  },
-  "vocab_cards.tc": {
-   "current": 6226,
-   "label": "So the tu vung TC",
-   "old": [
-    5473,
-    6497,
-    6154
-   ],
-   "source": "vm",
-   "anchor": "TC_?VOCAB|tcCards|__TCV"
-  },
-  "vocab_cards.tp": {
-   "current": 8916,
-   "label": "So the tu vung TP",
-   "old": [
-    4865,
-    8807,
-    8896
-   ],
-   "source": "vm",
-   "anchor": "TP_?VOCAB|tpCards"
-  },
-  "vocab_cards.zh": {
-   "current": 9650,
-   "label": "So the tu vung ZH",
-   "old": [
-    9649
-   ],
-   "source": "vm",
-   "anchor": "zhVocab|ZH_?VOCAB|zhCards"
-  },
-  "vocab_sets.en": {
-   "current": 574,
-   "label": "So bo tu vung EN (CONTENT.vocab)",
-   "old": [
-    423
-   ],
-   "source": "vm",
-   "anchor": "CONTENT\\.vocab|__C\\.vocab|\\bvocab\\b"
-  },
-  "vocab_sets.tc": {
-   "current": 469,
-   "label": "So bo tu vung TC (TC_VOCAB)",
-   "old": [
-    381
-   ],
-   "source": "vm",
-   "anchor": "TC_?VOCAB"
-  },
-  "vocab_sets.tp": {
-   "current": 429,
-   "label": "So bo tu vung TP (TP_VOCAB)",
-   "old": [
-    324,
-    427,
-    428
-   ],
-   "source": "vm",
-   "anchor": "TP_?VOCAB"
-  },
-  "vocab_sets.zh": {
-   "current": 441,
-   "label": "So bo tu vung ZH (CONTENT.zhVocab)",
-   "old": [],
-   "source": "vm",
-   "anchor": "zhVocab|ZH_?VOCAB"
-  },
-  "zh_radicals": {
-   "current": 214,
-   "label": "So bo thu Khang Hy moi (A1d)",
-   "old": [],
-   "source": "canonical",
-   "anchor": "radical|zhRad"
-  },
-  "zh_strokes": {
-   "current": 2115,
-   "label": "So muc net chu ZH (ZH_STROKES)",
-   "old": [],
-   "source": "vm",
-   "anchor": "ZH_?STROKES"
-  },
-  "zh_zhezi": {
-   "current": 62,
-   "label": "So chu chiet tu moi (A1d)",
-   "old": [],
-   "source": "canonical",
-   "anchor": "zhezi"
-  }
- },
- "note": "Dang ky pin dem duy nhat cho test_p0_change_workflow.js (QT-40). Moi khoa: gia tri hien tai do tu runtime tren cay nhap (nguon vm) hoac tu file chuan duy nhat (nguon canonical); gia tri cu la cac pin literal cu — gap gia tri cu trong test la pin LECH (FAIL). So nho (<1000) chi tinh khi cung dong co tu khoa dem. So lon rieng biet (>=1000) tinh theo token so. Cac khoa danh dau object: so dem la DOI TUONG kiem, khong phai pin de di tru — chi ghi thong tin, khong FAIL.",
- "updated": "2026-12-20",
- "version": 1
+  "note": "Dang ky pin dem duy nhat cho test_p0_change_workflow.js (QT-40). Moi khoa: gia tri hien tai do tu runtime tren cay nhap (nguon vm) hoac tu file chuan duy nhat (nguon canonical); gia tri cu la cac pin literal cu — gap gia tri cu trong test la pin LECH (FAIL). So nho (<1000) chi tinh khi cung dong co tu khoa dem. So lon rieng biet (>=1000) tinh theo token so. Cac khoa danh dau object: so dem la DOI TUONG kiem, khong phai pin de di tru — chi ghi thong tin, khong FAIL.",
+  "updated": "2026-12-23",
+  "version": 1
 }

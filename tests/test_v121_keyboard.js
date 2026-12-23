@@ -218,9 +218,9 @@ function answerChoiceEn(w, setIdx, pos, step) {
     && g71GdSrc.indexOf("align-items:flex-start") >= 0);
   check("A5 hoi quy v120b: CSS 4 o dap an to (.row.vk-choice-big column) con nguyen",
     /\.row\.vk-choice-big\{display:flex;flex-direction:column/.test(htmlSrc));
-  check("A6 hoi quy v211: khoa tuan tu that (phOpenSym theo phNextSym, khong con stub return true) + nut Bo qua mau + huong dan cham phat am moi (SUA 17/11 v213: 'một thang, ba tầng' -> 'Cách chấm phát âm' o PRON_TIER_GUIDE_HTML)",
+  check("A6 hoi quy v211: khoa tuan tu that (phOpenSym theo phNextSym, khong con stub return true) + nut Bo qua mau + huong dan cham phat am moi (SUA 17/11 v213: 'một thang, ba tầng' -> 'Cách chấm phát âm' o PRON_TIER_GUIDE_HTML) (SUA 23/12 v315 W1-B3: phOpenSym(sym, track)/phNextSym(track))",
     htmlSrc.indexOf("function phOpenSym(sym) { return true; }") < 0
-    && htmlSrc.indexOf("function phOpenSym(sym)") >= 0 && htmlSrc.indexOf("phNextSym()") >= 0
+    && htmlSrc.indexOf("function phOpenSym(sym, track)") >= 0 && htmlSrc.indexOf("function phNextSym(track)") >= 0 && htmlSrc.indexOf("phNextSym()") < 0 /* SUA 23/12 v315 W1-B3: phOpenSym(sym, track) o index.html:22707, phNextSym(track) o :22893 (duyet tcPhOrder() 43 am My, khong /ɒ/); moi callsite truyen track, khong con phNextSym() tran */
     && htmlSrc.indexOf("Bỏ qua mẫu này") >= 0 && htmlSrc.indexOf("Cách chấm phát âm") >= 0 && htmlSrc.indexOf("một thang, ba tầng") < 0);
 
   /* ================= B. Luyện Gõ (đường người dùng: hub → Chơi ngay) ================= */

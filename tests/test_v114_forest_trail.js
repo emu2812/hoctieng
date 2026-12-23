@@ -147,8 +147,8 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
   const preApp = pw.document.querySelector("#app");
   const preStepBtns = preApp ? preApp.querySelectorAll("[data-step]").length + preApp.querySelectorAll("[data-rstep]").length : -1;
   const preNodes = preApp ? preApp.querySelectorAll(".path-node").length : -1;
-  check("EN (d3): số nút bước + nút đường render ra KHÔNG ĐỔI so với bản sao lưu v114-pre (trừ đúng 1 nút đường: nút chương Band 0 bỏ khi gộp vào thẻ trên, v170 N3)",
-    !preErr && stepBtns === preStepBtns && totalNodes === preNodes - 1,
+  check("EN (d3): số nút bước + nút đường render ra KHÔNG ĐỔI so với bản sao lưu v114-pre (trừ 5 nút đường: -1 nút chương Band 0 bỏ khi gộp vào thẻ trên, v170 N3; -4 rương cuối chương của 4 chặng mới Band 1,0/1,5/8,0/9,0 bị ẩn theo W3 — màn đậu ảo 0/0; SUA 23/12 v315 G3-B2: step 2047 không đổi, node 2083->2078, đã đối chiếu render thật draft vs v114-pre: ch-node 18->17, duo-chest 17->13, 51 bước Band 0 vẫn đủ)",
+    !preErr && stepBtns === preStepBtns && totalNodes === preNodes - 5,
     "hiện step=" + stepBtns + " node=" + totalNodes + " | trước step=" + preStepBtns + " node=" + preNodes + (preErr ? " preErr=" + preErr : ""));
 
   /* ---- ZH / TC / TP: chỉ đầu đường mòn + dải rừng ---- */

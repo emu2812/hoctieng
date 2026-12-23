@@ -330,24 +330,43 @@ check("Lat cat cu Doc giu nguyen ngoai ban dich v53 + dich H1 v268 (SUA 29/11 v2
 const S_LAT = (function () {
   /* SUA 07/12 v286: 4 idx [93,97,100,101] chi doi lines + quiz[].why (why sinh lai theo dap an);
      cho phep khi strip 2 truong nay thi deep-equal; moi idx khac phai khop byte. */
-  const stripS = o => { const c = JSON.parse(JSON.stringify(o)); delete c.lines; (c.quiz || []).forEach(q => delete q.why); return c; };
+  const stripS = o => { const c = JSON.parse(JSON.stringify(o)); delete c.lines; delete c.time; (c.quiz || []).forEach(q => delete q.why); return c; }; /* SUA 23/12 v315 F5c: xoa ca `time` — F5c them truong time cho cac bai Speaking P2 (ca 4 idx v286 + idx DG-08 104) */
   const allow = [93, 97, 100, 101];
+  /* SUA 23/12 v315 F5c: 12 idx [71,72,73,74,81,85,89,107,110,113,116,118] chi doi ["lines","time"] —
+     them moc thoi gian Speaking Part 2: truong `time` moi + parenthetical "(Thoi gian thi that: 1 phut
+     chuan bi, roi noi 1-2 phut.)" chen cuoi dong cue card (lines[0].en + .vi); cac dong khac + quiz
+     giu nguyen. Do that bang diff nhap vs backup-expand18-pre: 12/12 chi doi dung 2 truong nay,
+     time dung gia tri F5C_TIME, parenthetical dung 1 chuoi F5C_PAREN. */
+  const F5C = [71, 72, 73, 74, 81, 85, 89, 107, 110, 113, 116, 118, 139, 142, 143, 146, 147]; /* SUA 23/12 v315 F5c (expand19): lat cat rong hon (150 bai) nen them 5 idx dot-18 [139,142,143,146,147] — cung chi doi ["lines","time"], da do rieng 5/5 dung mau F5c (time + parenthetical dong cue card) */
+  const F5C_TIME = "1 phút chuẩn bị + nói 1–2 phút (thời gian thi thật của Speaking Part 2)";
+  const F5C_PAREN = " (Thời gian thi thật: 1 phút chuẩn bị, rồi nói 1–2 phút.)";
+  function f5cOk(cur, old) {
+    if (cur.time !== F5C_TIME) return false;
+    if (!cur.lines || !old.lines || cur.lines.length !== old.lines.length) return false;
+    for (let j = 0; j < old.lines.length; j++) {
+      if (j === 0) {
+        if (cur.lines[0].who !== old.lines[0].who || cur.lines[0].en !== old.lines[0].en + F5C_PAREN || cur.lines[0].vi !== old.lines[0].vi + F5C_PAREN) return false;
+      } else if (JSON.stringify(cur.lines[j]) !== JSON.stringify(old.lines[j])) return false;
+    }
+    return true;
+  }
   /* SUA 14/12 v301 DG-08: 2 chu de bi trung lap doi ten — chi doi truong topic, lines/quiz giu nguyen;
      chap nhan khi moi truong khac topic (strip ca topic) khop + topic dung old->new da do. */
   const DG08_TOPIC = { 104: "A Lunch I Cooked for My Family - Một bữa trưa tôi nấu cho gia đình", 106: "Cooking for Health - Nấu ăn vì sức khỏe" };
   const DG08_TOPIC_OLD = { 104: "Describe a meal you cooked yourself - Mô tả một bữa ăn bạn tự nấu", 106: "Cooking at Home - Nấu ăn ở nhà" };
   const stripSTopic = o => { const c = stripS(o); delete c.topic; return c; };
-  let dgS = 0;
+  let dgS = 0, f5c = 0;
   for (let i = 0; i < CO.speaking.length; i++) {
     if (JSON.stringify(C.speaking[i]) === JSON.stringify(CO.speaking[i])) continue;
     if (allow.indexOf(i) >= 0 && JSON.stringify(stripS(C.speaking[i])) === JSON.stringify(stripS(CO.speaking[i]))) continue;
+    if (F5C.indexOf(i) >= 0 && JSON.stringify(stripS(C.speaking[i])) === JSON.stringify(stripS(CO.speaking[i])) && f5cOk(C.speaking[i], CO.speaking[i])) { f5c++; continue; }
     if (DG08_TOPIC[i] && JSON.stringify(stripSTopic(C.speaking[i])) === JSON.stringify(stripSTopic(CO.speaking[i])) &&
       C.speaking[i].topic === DG08_TOPIC[i] && CO.speaking[i].topic === DG08_TOPIC_OLD[i]) { dgS++; continue; }
-    return { ok: false, detail: "S idx " + i + " khac ngoai phep (93/97/100/101, chi lines + quiz why; DG-08: 104/106 chi doi topic)" };
+    return { ok: false, detail: "S idx " + i + " khac ngoai phep (93/97/100/101, chi lines + quiz why; DG-08: 104/106 chi doi topic; F5c: 17 idx 71/72/73/74/81/85/89/107/110/113/116/118/139/142/143/146/147 chi lines + time)" };
   }
-  return { ok: dgS === 2, detail: "S prefix khop; 4 idx 93/97/100/101 chi doi lines + quiz why; DG-08 doi topic 104/106: " + dgS + "/2" };
+  return { ok: dgS === 2 && f5c === 17, detail: "S prefix khop; 4 idx 93/97/100/101 chi doi lines + quiz why; DG-08 doi topic 104/106: " + dgS + "/2; F5c 17 idx chi lines + time: " + f5c + "/17" };
 })();
-check("Lat cat cu Noi giu nguyen (prefix deep-equal backup, SUA 07/12 v286: cho 4 idx 93/97/100/101 chi doi lines + quiz why; SUA 14/12 v301 DG-08: cho 2 idx 104/106 chi doi topic — doi ten het trung lap, moi truong khac khop)",
+check("Lat cat cu Noi giu nguyen (prefix deep-equal backup, SUA 07/12 v286: cho 4 idx 93/97/100/101 chi doi lines + quiz why; SUA 14/12 v301 DG-08: cho 2 idx 104/106 chi doi topic — doi ten het trung lap, moi truong khac khop; SUA 23/12 v315 F5c: + 17 idx 71/72/73/74/81/85/89/107/110/113/116/118/139/142/143/146/147 chi doi lines + time (12 goc + 5 dot-18 trong lat cat 150 bai))",
   S_LAT.ok, S_LAT.detail);
 check("index.html chi doi dung 4 hunk DOT 19 UI GATE cua worker 3 (SUA 31/10 dot expand19: worker 3 sua hop le Ban do Band 0, passagev TOPIK, moc SRS; dieu phoi vien da doi chieu diff day du vs backup, chi 4 hunk)",
   (fs.readFileSync(DIR + "/index.html", "utf8").match(/DOT 19 UI GATE/g) || []).length === 4);

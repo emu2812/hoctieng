@@ -88,7 +88,7 @@ check("SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; D1b TC_VOCAB r
 check("D1c TC_GRAMMAR runtime 58 (= 6 gốc + 33 EXPAND + 1 push đơn dòng 150123 + 6 ADD_A1 + 6 ADD_C1 Dot A + 6 F3 v310: 3 A1 + 3 C1) (SUA 21/12 v310 GĐ3: 52->58 do F3; SUA 19/12 v308 Dot A: 40->52)",
   get("TC_GRAMMAR.length") === 58, String(get("TC_GRAMMAR.length")));
 check("D1d TC_LISTEN runtime 240 (= 10 gốc + 150 EXPAND + 80 ADD Dot A: 16 A1 + 24 B_A1 + 24 B_C1 + 16 C1) (SUA 19/12 v308 Dot A: 160->240)", get("TC_LISTEN.length") === 240, String(get("TC_LISTEN.length")));
-check("D1e TC_READ runtime 194 (= 12 gốc + 114 EXPAND + 4 push đơn văn hóa + 64 ADD Dot A: 14 A1 + 18 A1B + 14 C1 + 18 C1_B) (SUA 19/12 v308 Dot A: 130->194)", get("TC_READ.length") === 194, String(get("TC_READ.length")));
+check("D1e TC_READ runtime 241 (= 12 gốc + 114 EXPAND + 4 push đơn văn hóa + 64 ADD Dot A: 14 A1 + 18 A1B + 14 C1 + 18 C1_B + 47 F5c P7 đa văn bản) (SUA 19/12 v308 Dot A: 130->194; SUA 23/12 v315 F5c: 194->241 do +47 bai P7 da van ban)", get("TC_READ.length") === 241, String(get("TC_READ.length")));
 
 // ---------- D2: literal gốc nhỏ, EXPAND là phần lớn nội dung ----------
 check("D2a TC_VOCAB literal gốc CHỈ 8 bộ / 120 thẻ (không phải 378/5.696); SUA 04/12 v280: TC 378/5645->381/5696 (+3 bo so dem v280)",

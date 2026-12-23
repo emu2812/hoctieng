@@ -316,8 +316,8 @@ function practiceCheck(track, expectKeys, expectBeforeG4) {
     const h2 = d.querySelector("#app h2");
     return !!h2 && norm(h2.textContent) === "Cài đặt & tài khoản" && !!d.querySelector("#accCard");
   })());
-  check("mine-ai-path-split (SUA 22/12 v313 GD3 muc 2: #mineGrpAccount da bo — AI la 1 details 'Gia sư AI' tren man Cai dat; truoc SUA 13/12 v300 N6: khong con #mineGrpAiPath rieng — AI gom thanh 1 details trong #mineGrpAccount)", (function () {
-    return [...d.querySelectorAll("#app details")].some(function (el) { return norm((el.querySelector("summary") || {}).textContent).indexOf("Gia sư AI") >= 0; });
+  check("mine-ai-path-split (SUA 22/12 v313 GD3 muc 2: #mineGrpAccount da bo — AI la 1 details '🤖 AI — Hỏi gia sư AI' tren man Cai dat (SUA 23/12 v315 W1-D doi nhan); truoc SUA 13/12 v300 N6: khong con #mineGrpAiPath rieng — AI gom thanh 1 details trong #mineGrpAccount)", (function () {
+    return [...d.querySelectorAll("#app details")].some(function (el) { return norm((el.querySelector("summary") || {}).textContent).indexOf("Hỏi gia sư AI") >= 0; }); /* SUA 23/12 v315 W1-D: summary AI doi thanh "🤖 AI — Hỏi gia sư AI" (chu "Gia sư AI" viet hoa dau cau khong con khop) — do that tren DOM mineSettings: 3 details, [1] "🤖 AI — Hỏi gia sư AI" */
   })());
   /* Quay lai man Ho so hoc tap: #minePathLinkTop nam trong nhom Tien trinh (#mineGrpNext) o man mine. */
   await go("go('mine')");
@@ -331,7 +331,7 @@ function practiceCheck(track, expectKeys, expectBeforeG4) {
   check("mine-no-glossary-in-progress", norm(app.textContent).indexOf("Bảng chú giải") < 0);
   check("mine-intro-is-link (v267 D-08: bo mineIntroCard; link Xem lai trang gioi thieu cuoi Cai dat + Xem huong dan)", (function () {
     return !d.querySelector("details#mineIntroCard") && !d.querySelector("#mineIntroCard")
-      && !!d.querySelector("#mineIntroLink") && norm(d.querySelector("#mineIntroLink").textContent) === "Xem lại trang giới thiệu →"
+      && !!d.querySelector("#mineIntroLink") && norm(d.querySelector("#mineIntroLink").textContent) === "Xem lại màn chào mừng →" /* SUA 23/12 v315 W1-D MINE-02: index.html:13541 */
       && !!d.querySelector("#mineGuideLink") && norm(d.querySelector("#mineGuideLink").textContent) === "Xem hướng dẫn →";
   })());
   const mgL = d.querySelector("#mineGuideLink");

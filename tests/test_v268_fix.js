@@ -131,7 +131,7 @@ check("0.4 aiMode skill x4 (V16)", (htmlSrc.split('aiMode:"skill"').length - 1) 
 ["450", "600", "750"].forEach(lvl => {
   const R = w["TC_MOCK" + lvl + "_R"], L = w["TC_MOCK" + lvl + "_L"];
   const p6 = R.filter(q => q.part === 6), p7 = R.filter(q => q.part === 7);
-  const ins = p6.filter(q => /phù hợp nhất/.test(q.q));
+  const ins = p6.filter(q => q.q.indexOf("Which of the following sentences best fits blank") === 0); /* SUA 23/12 v315 W3-D: stem cloze P6 dich sang EN "Which of the following sentences best fits blank (n)?" — dang cu "[n]" + "phù hợp nhất" khong con; dem theo prefix EN nhu cach v264 (test_v264_tc_mock_ets.js:79) */
   const multi = p7.filter(q => q.kind === "double" || q.kind === "triple");
   check("V1 " + lvl + ": 120 cau (60 Nghe + 60 Doc)", R.length === 60 && L.length === 60, R.length + "+" + L.length);
   check("V1 " + lvl + ": P6 10 cau, 3 cau chen", p6.length === 10 && ins.length === 3, "p6=" + p6.length + " chen=" + ins.length);

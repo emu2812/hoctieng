@@ -147,7 +147,7 @@ async function main() {
     check("A-roadmap mo ta 13 chuong moi ngan con du (SUA 07/12 v286: cau cong cu -> cau moi 'mo luon'; SUA v306 (b): them '(80% là chuẩn nội bộ của web)'; SUA v106: cau cong rut thanh 1 dong ngan, khong con dinh nghia buoc tinh cong)", road.includes("Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó (80% là chuẩn nội bộ của web) để kết quả phản ánh đúng trình độ."));
     check("A-roadmap khong con mo ta trang cap do chung chung", !road.includes("Xem trước khi vào chặng"));
     check("A-roadmap khong con mo ta chat chung chung", !road.includes("Bước sau các chương nói, chia 2 loại riêng"));
-    const goal20 = w.eval("RB_CHAPTER_MAP[1].goal");
+    const goal20 = w.eval("RB_CHAPTER_MAP.filter(function(c){return c.band==='Band 2,0';})[0].goal"); /* SUA 23/12 v315 G3-B2: [1] nay la Band 1,0 (chang dem F5b) — lay goal theo band cho dung; goal Band 2,0 moi: 'Hiểu và nói những câu rất đơn giản về bản thân và những việc quen thuộc hằng ngày.' (content-new.js:694); goal cu 'Củng cố nền tảng Band 0...' nay cua Band 1,0 (content-new.js:692) */
     const goalCount = road.split(goal20).length - 1;
     check("A-roadmap muc tieu chuong 2,0 chi hien 1 lan (het ban lap trong Ghi chu lo trinh)", goalCount === 1, "count=" + goalCount + " goal=" + goal20);
     const mine = appTxt(w, "mine");

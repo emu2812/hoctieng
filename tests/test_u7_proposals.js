@@ -211,7 +211,7 @@ console.log("\n== Suite R: ghi chu lo trinh ==");
   click(w, '#appSidebarNav [data-tab="roadmap"]');
   openAllLazy(w, "en"); /* v170 N3: the ghi chu o than chuong nap luoi */
   const notes = d.querySelectorAll(".u7RoadNote");
-  check("R1 du 14 the ghi chu cho 14 chuong (SUA 20/11 v225: +1 chuong Band 8,5 moi)", notes.length === 14, "got " + notes.length);
+  check("R1 du 18 the ghi chu cho 18 chuong (SUA 23/12 v315 G3-B2: 14->18 do F5b +4 chuong; SUA 20/11 v225: +1 chuong Band 8,5 moi)", notes.length === 18, "got " + notes.length);
   const first = notes[0];
   check("R2 the mac dinh thu gon", first && first.open === false);
   if (first) { first.open = true; check("R2b mo duoc the ghi chu", first.open === true); }

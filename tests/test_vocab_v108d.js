@@ -231,7 +231,7 @@ async function main() {
     check("D1f buoc 4: AN nghia + cau + dich khoi than the (than the rong)",
       body4 === "" && !q(w, "#vocabMeaning"), JSON.stringify(body4));
     check("D1g buoc 4 (v113 G3 §4): tu + IPA van hien de doc theo, nut Nghe con (cau dan 'Doc to tu...' da doi ve Huong dan #guideVocab; SUA v213 17/11: cau moi '...nghe ra đúng từ hay không...', bo '(chấm tầng 1...)' + 'quỹ đạo miệng')",
-      (txt(w, "#cardBig") || "") === "question" && (txt(w, "#app") || "").includes("/ˈkwestʃən/") && !!q(w, "#btnSpeak") && htmlSrc.includes("Bước 4 đọc to — máy chỉ kiểm tra có nghe ra đúng từ hay không"));
+      (txt(w, "#cardBig") || "") === "question" && (txt(w, "#app") || "").includes("/ˈkwɛstʃən/") /* SUA 23/12 v315 W1-E: /e/ -> /ɛ/ trong IPA the question (set 422:3) */ && !!q(w, "#btnSpeak") && htmlSrc.includes("Bước 4 đọc to — máy chỉ kiểm tra có nghe ra đúng từ hay không"));
     /* v124: tang 1 doc dung tu -> bam Tiep tuc sang buoc go. */
     await readT1En(w, cardWord(w));
     click(w, "#vocabPronNext"); await tick(150);

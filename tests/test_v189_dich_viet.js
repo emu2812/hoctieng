@@ -82,12 +82,12 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
   const w = loadWindow();
   check("B0 eval không lỗi", !w.__evalErr, w.__evalErr);
   const TC = w.__TC, TP = w.__TP;
-  check("B1 TC_READ.length = 194 (SUA 19/12 v308: 130 -> 194 do Đợt A them 64 bai Doc TC; SUA 28/11 v264: +6 bo P7 da van ban)", TC.length === 194, "got " + TC.length);
+  check("B1 TC_READ.length = 241 (SUA 19/12 v308: 130 -> 194 do Đợt A them 64 bai Doc TC; SUA 28/11 v264: +6 bo P7 da van ban; SUA 23/12 v315 F5c: 194->241 do +47 bai P7 da van ban)", TC.length === 241, "got " + TC.length);
   check("B2 TP_READ.length = 84", TP.length === 84, "got " + TP.length);
   const tcP = TC.filter(x => x.passage), tpP = TP.filter(x => x.passage);
   const tcV = TC.filter(x => x.passagev), tpV = TP.filter(x => x.passagev);
-  check("B3 TC có passage = 134 (SUA 19/12 v308: 90 -> 134 do Đợt A; SUA 28/11 v264: +6 bo P7 da van ban)", tcP.length === 134, "got " + tcP.length);
-  check("B4 TC có passagev = 134 (SUA 19/12 v308: 90 -> 134 do Đợt A; SUA 28/11 v264: +6 bo P7 da van ban)", tcV.length === 134, "got " + tcV.length);
+  check("B3 TC có passage = 181 (SUA 19/12 v308: 90 -> 134 do Đợt A; SUA 28/11 v264: +6 bo P7 da van ban; SUA 23/12 v315 F5c: 134->181 do +47 bai P7 da van ban)", tcP.length === 181, "got " + tcP.length);
+  check("B4 TC có passagev = 181 (SUA 19/12 v308: 90 -> 134 do Đợt A; SUA 28/11 v264: +6 bo P7 da van ban; SUA 23/12 v315 F5c: 134->181 do +47 bai P7 da van ban)", tcV.length === 181, "got " + tcV.length);
   check("B5 TP có passage = 72", tpP.length === 72, "got " + tpP.length);
   check("B6 TP có passagev = 72", tpV.length === 72, "got " + tpV.length);
   const badEmpty = TC.concat(TP).filter(x => x.passage && (!x.passagev || !String(x.passagev).trim()));
@@ -175,7 +175,7 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
   let newOnly = 0;
   TC.forEach((r, i) => { if (r.passagev && !(bTC[i] || {}).passagev) newOnly++; });
   TP.forEach((r, i) => { if (r.passagev && !(bTP[i] || {}).passagev) newOnly++; });
-  check("E3 đúng 190 passagev mới (TC 134 + TP 56), không mục cũ nào đổi passagev (SUA 19/12 v308: TC 90 -> 134 do Đợt A, tong 146 -> 190; SUA 28/11 v264: TC 80 -> 86, +6 bo P7 da van ban)", newOnly === 190, "mới=" + newOnly);
+  check("E3 đúng 237 passagev mới (TC 181 + TP 56), không mục cũ nào đổi passagev (SUA 19/12 v308: TC 90 -> 134 do Đợt A, tong 146 -> 190; SUA 28/11 v264: TC 80 -> 86, +6 bo P7 da van ban; SUA 23/12 v315 F5c: 190->237 (TC 134->181, TP 56 khong doi)", newOnly === 237, "mới=" + newOnly);
 
   console.log("\n== F: hiển thị bản dịch ở màn bài Đọc (đường người dùng) ==");
   {

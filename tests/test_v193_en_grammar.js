@@ -168,33 +168,51 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
      w+err voi edits_wr_en.jsonl 993/993, 0 sot; 7 muc writer con lai la 7 the DOT3/T-V6 o
      content-new.js, khong thuoc content.js) — chi chap nhan lech use/err dung gia tri bang,
      cac truong khac van so khop tuyet doi; quet het the trong bo (khong dung o the lech dau). */
-  const V301_FIX_EN = JSON.parse(fs.readFileSync(path.join(DIR, "v301_fix_v193.json"), "utf8"));
-  function canonObj301(o) { const c = Object.assign({}, o); if (typeof c.ipa === "string") c.ipa = c.ipa.replace(/ɹ/g, "r"); return c; }
-  function onlyV301UseErrDiff(exp, dcCard, s, i) {
-    const eC = canonObj301(exp), gC = canonObj301(normL14Use(dcCard, exp));
+  /* SUA 23/12 v315: + V315_FIX_EN (v315_fix_v193.json, 2.612 gia tri ipa/use/err cua 1.164 the
+     WR-EN trong content.js, sinh tu dump doi chieu tung truong giong cach sinh v301) —
+     IPA My hoa 1.156 the + use/err moi 728/728 the; ZERO lech w/vi/col/ex/exv.
+     Mo rong co che cu: ngoai use/err, chap nhan ca lech `ipa` khi khop gia tri bang
+     (IPA My hoa la thay doi co chu y v315, khong phai loi dedup); cac truong khac van
+     so khop tuyet doi. GĐ3 dem 1.149 the la thieu: bo 53 bi bo qua do lech do dai
+     (chen recess) nen 15 the cua bo 53 chua duoc dem — dem lai day du = 1.164 the. */
+  const V301_FIX_EN = JSON.parse(fs.readFileSync(path.join(DIR, "v301_fix_v193.json"), "utf8")); /* giu lai lam fallback: V315 chi ghi cac gia tri MOI/DOI so voi v301; cac gia tri use/err cu van nam o day */
+  const V315_FIX_EN = JSON.parse(fs.readFileSync(path.join(DIR, "v315_fix_v193.json"), "utf8"));
+  function canonObj315(o) { const c = Object.assign({}, o); if (typeof c.ipa === "string") c.ipa = c.ipa.replace(/ɹ/g, "r"); return c; }
+  function onlyV315Diff(exp, dcCard, s, i) {
+    const eC = canonObj315(exp), gC = canonObj315(normL14Use(dcCard, exp));
     const keys = new Set([...Object.keys(eC), ...Object.keys(gC)]);
     let nDiff = 0;
     for (const k of keys) {
       if (JSON.stringify(eC[k]) !== JSON.stringify(gC[k])) {
         nDiff++;
-        if ((k !== "use" && k !== "err") || V301_FIX_EN[s + ":" + i + ":" + k] !== gC[k]) return false;
+        if ((k !== "use" && k !== "err" && k !== "ipa") || (V315_FIX_EN[s + ":" + i + ":" + k] !== gC[k] && V301_FIX_EN[s + ":" + i + ":" + k] !== gC[k])) return false; /* chap nhan gia tri khop V315 HOAC V301 (V315 thang khi 2 bang khac nhau: 28 muc doi gia tri) */
       }
     }
     return nDiff > 0;
   }
+  /* SUA 23/12 v315 F5a: bo 53 chen them 1 the `recess` o [53:5] (ban ghi pin day du duoi) — the nay
+     nam ngoai expect (backup-v274-pre tru drop) nen loai ra khoi phep so sau khi kiem tra khop
+     y nguyen ban ghi; cac the con lai van so theo chi so cu (CARD_FIX_4B 53:4 break, 53:13
+     form tutor giu nguyen chi so). Do that: nhap bo 53 = 20 the, main v314 = 19 the (khong
+     recess); F5A_REPORT ghi "+1 recess bo 53", EN 13.784->13.785. */
+  const EXTRA_CARDS_315 = { "53:5": { w: "recess", ipa: "/ɹɪˈsɛs/", vi: "giờ ra chơi (ở trường, Mỹ)", col: "at recess", ex: "The children play outside at recess.", exv: "Trẻ em chơi ngoài sân vào giờ ra chơi.", use: "Danh từ (Mỹ): giờ ra chơi giữa các tiết học ở trường; ở Anh người ta nói break.", err: "\"Recess\" là giờ ra chơi ở trường (Mỹ); đừng nhầm với \"recession\" (suy thoái kinh tế)." } };
   for (let s = 0; s < 89; s++) {
-    const bc = bak274C.vocab[s].cards, dc = draftC.vocab[s].cards;
+    const bc = bak274C.vocab[s].cards; let dc = draftC.vocab[s].cards;
+    if (s === 53) {
+      if (JSON.stringify(dc[5]) !== JSON.stringify(EXTRA_CARDS_315["53:5"])) dedupBad.push("bo 53 the chen recess [53:5] khong dung ban ghi da duyet");
+      dc = dc.filter((c, i) => i !== 5);
+    }
     const dropIdx = new Set((dropBySet[s] || []).map(p => p.cardIdx));
     const expect = bc.filter((c, i) => !dropIdx.has(i)).map(c => (V284_L14_VI[c.w] ? Object.assign({}, c, { vi: V284_L14_VI[c.w] }) : c)).filter(c => (EXTRA_DROPS_4B[s] || []).indexOf(c.w) < 0);
     if (expect.length !== dc.length) { dedupBad.push("bo " + s + ": so the " + dc.length + " != " + expect.length); continue; }
     for (let i = 0; i < expect.length; i++) {
       const exp = Object.assign({}, expect[i], CARD_FIX_4B[s + ":" + i] || {});
       if (s === 69) exp.ex2 = EX2_69[i];
-      if (canonCard(exp) !== canonCard(normL14Use(dc[i], exp)) && !onlyV301UseErrDiff(exp, dc[i], s, i)) { dedupBad.push("bo " + s + " the " + i + " lech"); }
+      if (canonCard(exp) !== canonCard(normL14Use(dc[i], exp)) && !onlyV315Diff(exp, dc[i], s, i)) { dedupBad.push("bo " + s + " the " + i + " lech"); }
     }
     (dropBySet[s] || []).forEach(p => { if (!bc[p.cardIdx] || bc[p.cardIdx].w !== p.word) dedupBad.push("bo " + s + " the don " + p.cardIdx + " khong dung tu " + p.word); });
   }
-  check("A4a content.js nhap = backup-v274-pre tru dung 82 the tinh don v274 (14 the con lai xoa luc nap bang dropVocab) (SUA 05/12 v284: tru 2 the L14 fossil fuels + greenhouse gases; SUA 07/12 v286: +12 the xoa tinh 4b/SYS-5/L14, +8 dropVocab 4b -> 22, CARD_FIX_4B + EX2_69 theo buoc 3/4b da duyet, so sanh khong phu thuoc thu tu key; SUA 09/12 v287 F-C L14: normL14Use chap nhan ghi chu \"Phân biệt: \" append vao use — 33 the EN; SUA 14/12 v301 WR-EN: + V301_FIX_EN chap nhan 993 the chi doi use/err dung gia tri writer jsonl)", dedupBad.length === 0, dedupBad.join("; "));
+  check("A4a content.js nhap = backup-v274-pre tru dung 82 the tinh don v274 (14 the con lai xoa luc nap bang dropVocab) (SUA 05/12 v284: tru 2 the L14 fossil fuels + greenhouse gases; SUA 07/12 v286: +12 the xoa tinh 4b/SYS-5/L14, +8 dropVocab 4b -> 22, CARD_FIX_4B + EX2_69 theo buoc 3/4b da duyet, so sanh khong phu thuoc thu tu key; SUA 09/12 v287 F-C L14: normL14Use chap nhan ghi chu \"Phân biệt: \" append vao use — 33 the EN; SUA 14/12 v301 WR-EN: + V301_FIX_EN chap nhan 993 the chi doi use/err dung gia tri writer jsonl; SUA 23/12 v315: + V315_FIX_EN 2.612 gia tri ipa/use/err cua 1.164 the (IPA My hoa 1.156 + use/err 728/728, ZERO lech w/vi/col/ex/exv) + EXTRA_CARDS_315 the chen recess [53:5] pin dung ban ghi)", dedupBad.length === 0, dedupBad.join("; "));
   const bak274Cjs = fs.readFileSync(path.join(BASE, "backup-v274-pre", "content.js"), "utf8");
   const backCjs = fs.readFileSync(path.join(BASE, "backup-v193-pre", "content.js"), "utf8");
   const stripIpa204 = (s) => s.replace(/("?ipa"?\s*:\s*")[^"]*(")/g, "$1$2");

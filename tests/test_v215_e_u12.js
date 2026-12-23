@@ -197,7 +197,7 @@ function dstr(w, n) { return w.eval("addDaysStr(todayStr(), " + n + ")"); }
     const tcDone = {}; learn3.forEach(id => tcDone[id] = true);
     setState(w, { track: "tc", phDone, tcDone, tcHard: [{ step: "v0", q: "x", done: false }] });
     goMine(w); await wait(120);
-    check("F1 TC âm đã xong 44/44 (dùng chung 44 âm EN)", signVal(w, "sounds") === "44/44", signVal(w, "sounds"));
+    check("F1 TC âm đã xong 43/43 (SUA 23/12 v315 W1-B3: bang am TC 43 am My — tcPhOrder 44 tru /ɒ/ (LOT-PALM gop), them ɪr/ɛr/ʊr hien dang ɪə/eə/ʊə qua tcEnKey; TC_PH_US 9 am; EN van 44)", signVal(w, "sounds") === "43/43", signVal(w, "sounds"));
     check("F2 TC lỗi đã sửa xong hiện số thật 0 (SUA 29/11 v266 W6 TC#8: bo dem ben vung tcFixedKeys, khong con '—')", signVal(w, "fixed") === "0", signVal(w, "fixed"));
     check("F3 TC dấu hiệu lỗi hiện số thật đã sửa (0, chua sua loi nao)", signText(w, "fixed").indexOf("Lỗi đã sửa xong: 0") >= 0, signText(w, "fixed"));
     check("F4 TC huy hiệu sửa 50 lỗi đã đếm được (0/50, khong con 'chưa đếm được') (SUA 29/11 v266 W6 TC#8)", badgeUnknown(w, "fix50") === "0" && badgeGot(w, "fix50") === "0", badgeUnknown(w, "fix50") + "/" + badgeGot(w, "fix50"));

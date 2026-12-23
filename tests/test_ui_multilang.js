@@ -87,14 +87,14 @@ const returning = {
   check("Stat strip (v182) co dung 1 lan, du Chuỗi/XP/mục tiêu; nut Tien trinh da ve tab Của tôi o thanh ben",
     w.document.querySelectorAll("#homeStatusStrip").length === 1 &&
     txt(w, "#homeStatusStrip").includes("Chuỗi") && txt(w, "#homeStatusStrip").includes("XP") &&
-    txt(w, "#homeStatusStrip").includes("mục tiêu") &&
+    txt(w, "#homeStatusStrip").replace(/\u00a0/g, " ").includes("mục tiêu") && /* SUA 23/12 v315: goalStripMerged() tra "mục\u00a0tiêu\u00a0gợi\u00a0ý" (NBSP co chu y khong ngat dong, index.html:8930) — chuan hoa NBSP ve space truoc khi so, khong sua ham */
     !w.document.querySelector("#statProgressLink") &&
     !!w.document.querySelector('#appSidebarNav [data-tab="mine"]'));
   check("Stat strip khong con dau tach cu .sep", !w.document.querySelector("#homeStatusStrip .sep"));
   const nextCard = w.document.querySelector("#nextCard");
   check("Man chinh EN co the tiep theo", !!nextCard);
   if (nextCard) {
-    check("The tiep theo EN chi co 1 nut chinh", nextCard.querySelectorAll(".btn-primary").length === 1, "got=" + nextCard.querySelectorAll(".btn-primary").length);
+    check("The tiep theo EN: nut #nextBtn nay class \"btn\" thuong, KHONG btn-primary (SUA 23/12 v315 W1-D HOME-01); home van dung 1 .btn-primary o nut On nhanh #homeFlashcardBtn (QT-49)", nextCard.querySelectorAll(".btn-primary").length === 0 && !!nextCard.querySelector("#nextBtn") && nextCard.querySelector("#nextBtn").classList.contains("btn") && !nextCard.querySelector("#nextBtn").classList.contains("btn-primary") && w.document.querySelectorAll("#app .btn-primary").length === 1 && !!w.document.querySelector("#homeFlashcardBtn"), "got=" + nextCard.querySelectorAll(".btn-primary").length + " homePrimary=" + w.document.querySelectorAll("#app .btn-primary").length);
     check("The tiep theo EN co linh vat rong + ran", !!nextCard.querySelector(".dragon") && !!nextCard.querySelector(".snake"));
   }
   check("Dashboard spec KHONG con tren man chinh EN (SUA v304 S1: bo Ke hoach ngay #specToday khoi home)", !w.document.querySelector("#specToday"));

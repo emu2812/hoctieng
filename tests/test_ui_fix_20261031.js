@@ -183,7 +183,7 @@ for (const track of ["tc", "tp"]) {
   openAllLazy(w, "en"); /* v170 N3: nut So tay o than chuong nap luoi */
   const html = w.document.querySelector("#app").innerHTML;
   check("Ban do EN: het nhan 'Xem thêm' chung chung", !/<summary><b>Xem thêm<\/b><\/summary>/.test(html));
-  check("Ban do EN: du 14 nut So tay chuong (SUA 20/11 v225: +1 nut chuong Band 8,5 moi)", w.document.querySelectorAll("[data-gbopen]").length === 14, "n=" + w.document.querySelectorAll("[data-gbopen]").length);
+  check("Ban do EN: du 18 nut So tay chuong (SUA 23/12 v315 G3-B2: 14->18 do F5b +4 chuong; SUA 20/11 v225: +1 nut chuong Band 8,5 moi)", w.document.querySelectorAll("[data-gbopen]").length === 18, "n=" + w.document.querySelectorAll("[data-gbopen]").length);
   const chips = [...w.document.querySelectorAll(".chapter-row > .row > .chip")].map(c => c.textContent);
   check("Ban do EN: moi hang chuong co 1 chip so dang N/M", chips.length > 0 && chips.every(c => /\d+\/\d+/.test(c) || /Sắp mở/.test(c)), chips.join(" | ").slice(0, 200));
   const topCard31 = w.document.querySelector("#roadmapBox") ? w.document.querySelector("#roadmapBox").closest("section") : null; /* bieu ngu 0/17 o section the tren, khong nam trong #roadmapBox */

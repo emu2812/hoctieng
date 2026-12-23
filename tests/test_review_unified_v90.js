@@ -123,28 +123,28 @@ function seedAll(w) {
   const seed = seedAll(w);
   // EN: 2 hard den han + 1 the den han = 3; 1 hard + 1 the chua den han.
   goReview(w, "en");
-  check("EN seed: the start 'Ôn 3 mục đến hạn'", txt(w, "#reviewStartCard").includes("Ôn 3 mục đến hạn"), txt(w, "#reviewStartCard").slice(0, 80));
-  check("EN seed: thu tu muc chung dung (v267 WD S-01/S-06/D-04: hero -> So loi sai -> The -> Phat am -> Danh gia qua trinh -> Cai dat on; khong con cum Moc da thi thu)", subseq(h3List(w), ["Ôn 3 mục đến hạn (2 câu lỗi sai + 1 thẻ trong phiên trộn)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (2)", "Chưa đến hạn (1)", "Thẻ đến hạn (1)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong Phat am da bo (chi hien khi co noi dung that) */
-  check("EN seed: hang doi '3 mục đến hạn (3 mục trong phiên trộn) + 1 mục mới' (v267 WD D-02 doi loi)", txt(w, "#reviewMix").includes("3 mục đến hạn (3 mục trong phiên trộn)") && txt(w, "#reviewMix").includes("1 mục mới"), txt(w, "#reviewMix").slice(0, 120));
+  check("EN seed: the start 'Ôn 4 câu trong phiên trộn' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#reviewStartCard").includes("Ôn 4 câu trong phiên trộn") && txt(w, "#reviewStartCard").includes("Mục phát âm ôn riêng bằng nút"), txt(w, "#reviewStartCard").slice(0, 80)); /* Phat am khong mat: on rieng bang nut "Ôn phát âm này" o duoi, ghi ngay trong the start */
+  check("EN seed: thu tu muc chung dung (v267 WD S-01/S-06/D-04: hero -> So loi sai -> The -> Phat am -> Danh gia qua trinh -> Cai dat on; khong con cum Moc da thi thu)", subseq(h3List(w), ["Ôn 4 câu trong phiên trộn (2 câu lỗi sai + 1 thẻ đến hạn + 1 thẻ mới làm quen)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (2)", "Chưa đến hạn (1)", "Thẻ đến hạn (1)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong Phat am da bo (chi hien khi co noi dung that) */
+  check("EN seed: hang doi 'Hôm nay: 4 câu trong phiên trộn (…) + 1 thẻ mới làm quen' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#reviewMix").includes("Hôm nay: 4 câu trong phiên trộn (2 câu lỗi sai + 1 thẻ đến hạn + 1 thẻ mới làm quen)") && txt(w, "#reviewMix").includes("1 thẻ mới làm quen"), txt(w, "#reviewMix").slice(0, 120));
   check("EN seed: muc den han co EN-Q1 + EN-Q2, chua den han co EN-Q3", txt(w, "#app").includes("EN-Q1") && txt(w, "#app").includes("EN-Q2") && txt(w, "#app").includes("EN-Q3"));
   // ZH: 2 den han (quiz + the kho), 1 chua den han.
   goReview(w, "zh");
-  check("ZH seed: the start 'Ôn 2 mục đến hạn'", txt(w, "#zhReviewStartCard").includes("Ôn 2 mục đến hạn"), txt(w, "#zhReviewStartCard").slice(0, 80));
-  check("ZH seed: thu tu muc chung dung (v267 WD: hero -> So loi sai -> The -> Phat am -> Cum da luu -> Danh gia qua trinh -> Cai dat on; video chi la link)", subseq(h3List(w), ["Ôn 2 mục đến hạn (2 câu lỗi sai trong phiên trộn)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (2)", "Chưa đến hạn (1)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong The den han / Phat am / Cum da luu da bo (seed ZH khong co noi dung that cho 3 cum nay) */
-  check("ZH seed: hang doi '2 mục đến hạn (2 mục trong phiên trộn) + 1 mục mới' (v267 WD D-02 doi loi)", txt(w, "#reviewMix").includes("2 mục đến hạn (2 mục trong phiên trộn)") && txt(w, "#reviewMix").includes("1 mục mới"), txt(w, "#reviewMix").slice(0, 120));
+  check("ZH seed: the start 'Ôn 3 câu trong phiên trộn' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#zhReviewStartCard").includes("Ôn 3 câu trong phiên trộn"), txt(w, "#zhReviewStartCard").slice(0, 80));
+  check("ZH seed: thu tu muc chung dung (v267 WD: hero -> So loi sai -> The -> Phat am -> Cum da luu -> Danh gia qua trinh -> Cai dat on; video chi la link)", subseq(h3List(w), ["Ôn 3 câu trong phiên trộn (2 câu lỗi sai + 1 thẻ mới làm quen)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (2)", "Chưa đến hạn (1)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong The den han / Phat am / Cum da luu da bo (seed ZH khong co noi dung that cho 3 cum nay) */
+  check("ZH seed: hang doi 'Hôm nay: 3 câu trong phiên trộn (…) + 1 thẻ mới làm quen' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#reviewMix").includes("Hôm nay: 3 câu trong phiên trộn (2 câu lỗi sai + 1 thẻ mới làm quen)") && txt(w, "#reviewMix").includes("1 thẻ mới làm quen"), txt(w, "#reviewMix").slice(0, 120));
   check("ZH seed: muc den han co ZH-Q1 + hang 'Thẻ đang ôn' (D4 v103: the dang on tach khoi cau sai that; the kho khong lo mat chu truoc buoi on, dung thiet ke v89), chua den han co ZH-Q2", txt(w, "#app").includes("ZH-Q1") && txt(w, "#app").includes("Thẻ đang ôn") && txt(w, "#app").includes("ZH-Q2") && !txt(w, "#app").includes("你"));
   check("ZH seed: lich su thi thu co HSKK + chua co moc thi thu (v267 WD: nam trong Nhiem vu thuc chien / Danh gia qua trinh, khong con cum Moc da thi thu rieng)", txt(w, "#app").includes("Luyện HSKK") && txt(w, "#app").includes("Chưa có mốc thi thử nào"));
   // TC: 2 hard den han (Q1 + Q3 cu khong truong) + 2 the den han (box2 + box0 — v103 P2.8: box 0 cung tinh den han nhu EN) = 4; 2 hard chua den han.
   goReview(w, "tc");
-  check("TC seed: the start 'Ôn 4 mục đến hạn'", txt(w, "#tcReviewStartCard").includes("Ôn 4 mục đến hạn"), txt(w, "#tcReviewStartCard").slice(0, 80));
-  check("TC seed: thu tu muc chung dung (v267 WD: hero -> So loi sai -> The -> Phat am -> Cum da luu -> Danh gia qua trinh -> Cai dat on)", subseq(h3List(w), ["Ôn 4 mục đến hạn (2 câu lỗi sai + 2 thẻ trong phiên trộn)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (2)", "Chưa đến hạn (2)", "Thẻ đến hạn (2)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong Phat am / Cum da luu da bo */
-  check("TC seed: hang doi '4 mục đến hạn (4 mục trong phiên trộn) + 1 mục mới' (v267 WD D-02 doi loi; v103 P1.6: cau mix thong nhat dang EN)", txt(w, "#reviewMix").includes("4 mục đến hạn (4 mục trong phiên trộn)") && txt(w, "#reviewMix").includes("1 mục mới"), txt(w, "#reviewMix").slice(0, 140));
+  check("TC seed: the start 'Ôn 5 câu trong phiên trộn' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#tcReviewStartCard").includes("Ôn 5 câu trong phiên trộn"), txt(w, "#tcReviewStartCard").slice(0, 80));
+  check("TC seed: thu tu muc chung dung (v267 WD: hero -> So loi sai -> The -> Phat am -> Cum da luu -> Danh gia qua trinh -> Cai dat on)", subseq(h3List(w), ["Ôn 5 câu trong phiên trộn (2 câu lỗi sai + 2 thẻ đến hạn + 1 thẻ mới làm quen)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (2)", "Chưa đến hạn (2)", "Thẻ đến hạn (2)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong Phat am / Cum da luu da bo */
+  check("TC seed: hang doi 'Hôm nay: 5 câu trong phiên trộn (…) + 1 thẻ mới làm quen' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#reviewMix").includes("Hôm nay: 5 câu trong phiên trộn (2 câu lỗi sai + 2 thẻ đến hạn + 1 thẻ mới làm quen)") && txt(w, "#reviewMix").includes("1 thẻ mới làm quen"), txt(w, "#reviewMix").slice(0, 140));
   check("TC seed: muc den han co TC-Q1 + TC-Q3, chua den han co TC-Q2 + TC-Q4", ["TC-Q1", "TC-Q2", "TC-Q3", "TC-Q4"].every(s => txt(w, "#app").includes(s)));
   check("TC seed: muc cu khong truong SM-2 duoc chuan hoa (hien 'Đã sai 1 lần')", txt(w, "#app").includes("Đã sai 1 lần"));
   // TP: 1 hard den han (Q3 cu) + 1 the den han (box0 — v103 P2.8: box 0 cung tinh den han nhu EN) = 2; 2 hard chua den han.
   goReview(w, "tp");
-  check("TP seed: the start 'Ôn 2 mục đến hạn'", txt(w, "#tpReviewStartCard").includes("Ôn 2 mục đến hạn"), txt(w, "#tpReviewStartCard").slice(0, 80));
-  check("TP seed: thu tu muc chung dung (v267 WD: hero -> So loi sai -> The -> Phat am -> Cum da luu -> Danh gia qua trinh -> Cai dat on)", subseq(h3List(w), ["Ôn 2 mục đến hạn (1 câu lỗi sai + 1 thẻ trong phiên trộn)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (1)", "Chưa đến hạn (2)", "Thẻ đến hạn (1)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong Phat am / Cum da luu da bo */
+  check("TP seed: the start 'Ôn 2 câu trong phiên trộn' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#tpReviewStartCard").includes("Ôn 2 câu trong phiên trộn"), txt(w, "#tpReviewStartCard").slice(0, 80));
+  check("TP seed: thu tu muc chung dung (v267 WD: hero -> So loi sai -> The -> Phat am -> Cum da luu -> Danh gia qua trinh -> Cai dat on)", subseq(h3List(w), ["Ôn 2 câu trong phiên trộn (1 thẻ đến hạn + 1 thẻ mới làm quen)", "Hàng đợi ôn trộn — 80% mục cũ + 20% mục mới", "Sổ lỗi sai", "Đến hạn (1)", "Chưa đến hạn (2)", "Thẻ đến hạn (1)", "Đánh giá quá trình", "Cài đặt ôn"]), h3List(w).join(" | ")); /* SUA 13/12 v299 E4: cum rong Phat am / Cum da luu da bo */
   check("TP seed: co muc The den han (1 the box0)", h3List(w).some(h => h === "Thẻ đến hạn (1)"));
   check("TP seed: muc den han co TP-Q3, chua den han co TP-Q1 + TP-Q2", ["TP-Q1", "TP-Q2", "TP-Q3"].every(s => txt(w, "#app").includes(s)));
   // C. So den han theo track (hoi thang ham dung chung).
@@ -164,10 +164,10 @@ function seedAll(w) {
   });
   // F. The TIEP THEO trang chu: EN hien dung so on, ZH/TC/TP khong hien so EN.
   goHome(w, "en");
-  check("EN home: the TIEP THEO hien 'Ôn 3 mục đến hạn'", txt(w, "#app").includes("Ôn 3 mục đến hạn"));
+  check("EN home: the TIEP THEO hien 'Ôn 4 câu trong phiên trộn' (SUA 23/12 v315 W1-D REVIEW-01)", txt(w, "#app").includes("Ôn 4 câu trong phiên trộn"));
   ["zh", "tc", "tp"].forEach(tr => {
     goHome(w, tr);
-    check(tr.toUpperCase() + " home: the TIEP THEO khong hien 'Ôn 3 mục đến hạn' cua EN", !txt(w, "#app").includes("Ôn 3 mục đến hạn"));
+    check(tr.toUpperCase() + " home: the TIEP THEO khong hien 'Ôn 4 câu trong phiên trộn' cua EN (SUA 23/12 v315 W1-D REVIEW-01)", !txt(w, "#app").includes("Ôn 4 câu trong phiên trộn"));
   });
   // G. Sidebar bai hoc hien dung so tung track (goi truc tiep applyLessonLayout).
   Object.keys(want).forEach(tr => {
