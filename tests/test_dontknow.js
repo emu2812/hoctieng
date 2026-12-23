@@ -136,7 +136,7 @@ console.log("\n== Suite Q: kiem tra nhanh ==");
      nguyen v266). Pin Q0 doi lai: assert nut CO + bam nut that de mo bai —
      uu tien duong nguoi dung thay vi mo truc tiep bang openLesson. */
   click(w, '#appSidebarNav [data-tab="mine"]');
-  check("Q0 nut Kiem tra nhanh (tuy chon) CO o Ho so, ngay duoi tom tat tien trinh, canh mineHardBtn (FIX-QUICKCHECK: khoi phuc duong mo D-14 xoa nham; SUA 13/12 v300 N6: nhom Tien do doi thanh #mineGrpNext)", !!w.document.querySelector("#mineGrpNext #quickCheckBtn") && (w.document.querySelector("#quickCheckBtn").textContent || "").includes("Kiểm tra trình độ (tùy chọn, không bắt buộc)"));
+  check("Q0 nut Kiem tra nhanh CO o Ho so (W1-D N2: doi nhan, giu id/wiring), ngay duoi tom tat tien trinh, canh mineHardBtn (FIX-QUICKCHECK: khoi phuc duong mo D-14 xoa nham; SUA 13/12 v300 N6: nhom Tien do doi thanh #mineGrpNext)", !!w.document.querySelector("#mineGrpNext #quickCheckBtn") && (w.document.querySelector("#quickCheckBtn").textContent || "").includes("Kiểm tra nhanh (trắc nghiệm ngắn)"));
   click(w, "#quickCheckBtn");
   check("Q1 kiem tra nhanh: KHONG co nut xin bo qua", txt(w, "#app").includes("Kiểm tra nhanh (tùy chọn)") && !w.document.querySelector("#btnDontKnow"));
   const qs = w.RB_QUICKCHECK_QS, idxs = [0, 1, 2, 3]; /* SUA 15/12 v303 (GAP): RB_CH1_TEST DA BO — kiem tra nhanh moi la RB_QUICKCHECK_QS (4 cau, idx 0-3) */

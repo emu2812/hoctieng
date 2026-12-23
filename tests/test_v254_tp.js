@@ -32,11 +32,11 @@ function ev(code) { try { return w.eval(code); } catch (e) { return "ERR:" + e.m
 // ---------- 1. Tu vung ----------
 const tv = get("TP_VOCAB");
 const allCards = []; tv.forEach(s => (s.cards || []).forEach(c => allCards.push(c)));
-check("SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; TP_VOCAB 429 bo; SUA 19/12 v308: 324->427 (A1e +3 bo, A2 +100 bo)", tv.length === 429, tv.length);
-check("SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; TP_VOCAB 8916 the; SUA 19/12 v308: 4865->8807 (A1e +3 bo, A2 +100 bo) (SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: 4854->4848 do L14 drop 6 the TP trung khoang trang; SUA 05/12 v284: 4843->4854 do bo So dem va thoi gian +11 the)", allCards.length === 8916, allCards.length);
-check("SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; TP_VOCAB 8433 tu rieng; SUA 19/12 v308: 4857->8343 (+3486 tu moi A2/A1e) (5 tu dong hinh co 2 nghia) (SUA 08/12 v287 F-D B16: 4843->4857 (+14 tu moi, 3 tu 백/천/만 da co o bo 8); SUA 08/12 v287: 4849->4843 do L14 drop 6 the TP, deu la tu rieng; SUA 05/12 v284: 4838->4849 do +11 the moi deu la tu moi)", new Set(allCards.map(c => c.w)).size === 8433);
-check("SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; TP the co use/err/col: use 4.965, err 4.639, col 3.639 / 8896 the; SUA 19/12 v308: use 1612->4957, err 1311->4639, col 311->3639 (the A2 moi co use/err/col) (SUA 08/12 v287 F-D B16: use 609->612 do +3 the bo 320 co use; SUA 08/12 v287: use 311->609 do L14 them ghi chu 'Phân biệt: ' cho 298 the TP chua co use; err/col giu nguyen 311; SUA 05/12 v284: 300->311 do 11 the moi deu co use+err+col); SUA 14/12 v301 WR-TP: use 612->1612, err 311->1311, col giu 311 (do that bang probe /tmp/probe_use_c.js, load content.js STANDALONE + content-new.js NHAP)",
-  allCards.filter(c => c.use).length === 4965 && allCards.filter(c => c.err).length === 4639 && allCards.filter(c => c.col).length === 3639,
+check("SUA 23/12 v315 F4: 429/8.916->460/10.373 do +31 bo/+1.457 the NIKL; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; TP_VOCAB 460 bo; SUA 19/12 v308: 324->427 (A1e +3 bo, A2 +100 bo)", tv.length === 460, tv.length);
+check("SUA 23/12 v315 F4: 429/8.916->460/10.373 do +31 bo/+1.457 the NIKL; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; TP_VOCAB 10373 the; SUA 19/12 v308: 4865->8807 (A1e +3 bo, A2 +100 bo) (SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: 4854->4848 do L14 drop 6 the TP trung khoang trang; SUA 05/12 v284: 4843->4854 do bo So dem va thoi gian +11 the)", allCards.length === 10373, allCards.length);
+check("SUA 23/12 v315 F4: 429/8.916->460/10.373 do +31 bo/+1.457 the NIKL; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; TP_VOCAB 9890 tu rieng; SUA 19/12 v308: 4857->8343 (+3486 tu moi A2/A1e) (5 tu dong hinh co 2 nghia) (SUA 08/12 v287 F-D B16: 4843->4857 (+14 tu moi, 3 tu 백/천/만 da co o bo 8); SUA 08/12 v287: 4849->4843 do L14 drop 6 the TP, deu la tu rieng; SUA 05/12 v284: 4838->4849 do +11 the moi deu la tu moi)", new Set(allCards.map(c => c.w)).size === 9890);
+check("SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; TP the co use/err/col: use 4.968, err 4.639, col 3.639 / 10373 the (SUA 23/12 v315 F4: use 4.965->4.968 do +3 the NIKL co use, tong 8.916->10.373); SUA 19/12 v308: use 1612->4957, err 1311->4639, col 311->3639 (the A2 moi co use/err/col) (SUA 08/12 v287 F-D B16: use 609->612 do +3 the bo 320 co use; SUA 08/12 v287: use 311->609 do L14 them ghi chu 'Phân biệt: ' cho 298 the TP chua co use; err/col giu nguyen 311; SUA 05/12 v284: 300->311 do 11 the moi deu co use+err+col); SUA 14/12 v301 WR-TP: use 612->1612, err 311->1311, col giu 311 (do that bang probe /tmp/probe_use_c.js, load content.js STANDALONE + content-new.js NHAP)",
+  allCards.filter(c => c.use).length === 4968 && allCards.filter(c => c.err).length === 4639 && allCards.filter(c => c.col).length === 3639,
   [allCards.filter(c => c.use).length, allCards.filter(c => c.err).length, allCards.filter(c => c.col).length]);
 check("TP thanh ngu: 2 bo rieng x 15 the",
   tv.filter(s => /thành ngữ/i.test(s.topic || "")).length === 2 &&
@@ -45,12 +45,12 @@ check("TP thanh ngu: 2 bo rieng x 15 the",
 // ---------- 2. Ngu phap ----------
 const tg = get("TP_GRAMMAR");
 let gQuiz = 0; tg.forEach(g => { gQuiz += (((g.quiz || g.q || g.questions) || []).length); });
-check("TP_GRAMMAR 305 muc (SUA 27/11 v263: 203->305)", tg.length === 305, tg.length);
-check("TP_GRAMMAR 1830 cau quiz (SUA 27/11 v263: 1218->1830)", gQuiz === 1830, gQuiz);
-check("TP_GRAMMAR theo cap: I 107 / I-II 4 / II 194 (SUA 27/11 v263: 65/4/134->107/4/194)",
+check("TP_GRAMMAR 325 muc (SUA 27/11 v263: 203->305)", tg.length === 325, tg.length);
+check("TP_GRAMMAR 1950 cau quiz (SUA 27/11 v263: 1218->1830)", gQuiz === 1950, gQuiz);
+check("TP_GRAMMAR theo cap: I 107 / I-II 4 / II 214 (SUA 22/12 W1-A: 194->214 do +20 muc TOPIK II; SUA 27/11 v263: 65/4/134->107/4/194)",
   tg.filter(g => g.level === "TOPIK I").length === 107 &&
   tg.filter(g => g.level === "TOPIK I–II").length === 4 &&
-  tg.filter(g => g.level === "TOPIK II").length === 194,
+  tg.filter(g => g.level === "TOPIK II").length === 214,
   JSON.stringify(tg.reduce((o, g) => { o[g.level] = (o[g.level] || 0) + 1; return o; }, {})));
 const gByName = n => tg.find(g => (g.name || "").indexOf(n) >= 0);
 check("TP ngu phap: 아/어서 co muc rieng, explain dung (khong dung truoc menh lenh)",
@@ -60,8 +60,8 @@ check("TP ngu phap: (으)니까 co muc rieng, explain dung (DUOC dung truoc menh
 const hon6 = gByName("6 cách nói");
 check("TP kinh ngu: muc 6 cach noi day du 6 muc (합쇼체/해요체/해체/하오체/하게체/해라체)",
   !!hon6 && ["합쇼체", "해요체", "해체", "하오체", "하게체", "해라체"].every(x => (hon6.explain || "").indexOf(x) >= 0));
-check("TP kinh ngu: 14 muc rieng (SUA 27/11 v263: 9 -> 14 do +5 muc moi khop mau: Kính ngữ công sở cơ bản, Đơn vị đếm người, So sánh hơn/kém, Ngôi thứ ba, Phương ngữ nâng cao; SUA v259: 7 -> 9 do +2 muc khop mau: -에게/한테/께, 께서/께서는)",
-  tg.filter(g => /kính ngữ|존댓말|6 mức|mức nói/i.test((g.name || "") + " " + (g.explain || ""))).length === 14);
+check("TP kinh ngu: 16 muc rieng (SUA 22/12 W1-A: 14->16 do +2 muc khop mau: -op-/-sap-/-jaop- kinh ngu co (g315), Dien van nghi le (g318, explain co Kinh ngu); SUA 27/11 v263: 9 -> 14 do +5 muc moi khop mau: Kính ngữ công sở cơ bản, Đơn vị đếm người, So sánh hơn/kém, Ngôi thứ ba, Phương ngữ nâng cao; SUA v259: 7 -> 9 do +2 muc khop mau: -에게/한테/께, 께서/께서는)",
+  tg.filter(g => /kính ngữ|존댓말|6 mức|mức nói/i.test((g.name || "") + " " + (g.explain || ""))).length === 16);
 
 // ---------- 3. Phat am: Hangul + Sandhi ----------
 const th = get("TP_HANGUL");
@@ -173,8 +173,8 @@ check("TP_CHECK 8 bai kiem tra cuoi chang",
 
 // ---------- 9. Thu tu hoc + chặng ----------
 const stages = get("TP_STAGES");
-check("SUA 21/12 v311 run13-fix: ch1 152->153, tong 980->981 (bo v428 vao chang 1, L-08 GĐ2); TP_STAGES 8 chang / 981 buoc; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 29/11 v266 W6: +12 van hoa, 868->880; SUA 29/11 v266 W5: 817->863; SUA 29/11 v266 W5: +5 v-step the loi v319-v323, 863->868)",
-  stages.length === 8 && stages.reduce((a, s) => a + s.steps.length, 0) === 981);
+check("SUA 21/12 v311 run13-fix: ch1 152->153, tong 980->981; SUA 22/12 W1-A: 981->1001 (bo v428 vao chang 1, L-08 GĐ2); TP_STAGES 8 chang / 1001 buoc; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 29/11 v266 W6: +12 van hoa, 868->880; SUA 29/11 v266 W5: 817->863; SUA 29/11 v266 W5: +5 v-step the loi v319-v323, 863->868)",
+  stages.length === 8 && stages.reduce((a, s) => a + s.steps.length, 0) === 1001);
 check("TP thu tu: chang 1 la Hangul (am truoc, tu/cau sau)",
   stages[0].title.indexOf("Hangul") >= 0 && stages[0].steps[0] === "h0");
 check("TP thu tu: bai kiem tra (k) la buoc cuoi cung truoc thi thu; chang 0-2 ket bang k, chang 3-7 ket bang k roi mock (m)",

@@ -266,7 +266,7 @@ async function main() {
     click(w, "[data-card-review='s0:0']");
     w.eval("curLesson.rc.kind = 'listen'; render();");
     w.document.querySelector("#rcListen").click();
-    check("C2 bấm Nghe ở câu nghe của màn ôn 1 thẻ: đọc đúng từ bằng giọng en-GB", !!w.__spoken && w.__spoken.text === word && w.__spoken.lang === "en-GB", w.__spoken ? w.__spoken.text + "/" + w.__spoken.lang : "không đọc");
+    check("C2 bấm Nghe ở câu nghe của màn ôn 1 thẻ: đọc đúng từ bằng giọng en-US", !!w.__spoken && w.__spoken.text === word && w.__spoken.lang === "en-US", w.__spoken ? w.__spoken.text + "/" + w.__spoken.lang : "không đọc");
     check("C3 luồng ôn tập KHÔNG có nút Bỏ qua mới", !w.document.querySelector("#app .vocab-skip") && !barBtn(w, "Bỏ qua thẻ này"));
   }
 

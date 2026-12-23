@@ -1,7 +1,7 @@
 // v264: probe thi thu TOEIC theo format ETS hien hanh — chi do, khong sua noi dung.
 // Khoa: Noi 11 nhiem vu (2 tranh mo ta, 0 propose); 200 cau 6/25/39/30,
 // P3 13x3 + P4 10x3, P2 25 script rieng, moi cau P3/P4 du 4 lua chon;
-// Doc thi thu P5 30 / P6 16 (4 chen) / P7 54 (29 don + 25 da: 2 kep + 3 ba);
+// Doc thi thu P5 30 / P6 16 (4 chen) / P7 54 (29 don + 25 da: 2 kep + 3 ba); (SUA 23/12 v315 W3-B: P7 57->54, bot 3 cau nhom don; SUA 23/12 v315 F1: P7 54->57, +1 nhom don)
 // Luyen Doc P6 40 chen, P7 them 6 bo da (3 kep + 3 ba); cache sw.js v264.
 // Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v264_tc_mock_ets.js
 // tai ~/workspace/ielts-rebuild/
@@ -74,9 +74,9 @@ check("Nghe: moi cau a hop le + co why", L.every(q => q.a >= 0 && q.a < q.o.leng
 // ---------- 3. Doc thi thu 200 (runtime sau IIFE) ----------
 const R = get("TC_MOCK_R");
 const rByPart = p => R.filter(q => q.part === p);
-check("Doc thi thu: P5 30 / P6 16 / P7 54 = 100", R.length === 100 && rByPart(5).length === 30 && rByPart(6).length === 16 && rByPart(7).length === 54,
+check("Doc thi thu: P5 30 / P6 16 / P7 54 = 100 (SUA 23/12 v315 W3-B: P7 57->54, R 103->100; SUA 23/12 v315 F1: P7 54->57, R 100->103)", R.length === 100 && rByPart(5).length === 30 && rByPart(6).length === 16 && rByPart(7).length === 54,
   [R.length, rByPart(5).length, rByPart(6).length, rByPart(7).length].join("/"));
-const p6ins = rByPart(6).filter(q => q.q.indexOf("Câu nào sau đây phù hợp nhất") === 0);
+const p6ins = rByPart(6).filter(q => q.q.indexOf("Which of the following sentences best fits blank") === 0);
 check("Doc P6 thi thu: 4 cau chen + 12 cau dien", p6ins.length === 4 && p6ins.every(q => q.o.length === 4 && q.why),
   "insert=" + p6ins.length);
 check("Doc P6 thi thu: moi van ban 1 chen, khe cu da dien dung tu",
@@ -85,7 +85,7 @@ check("Doc P6 thi thu: moi van ban 1 chen, khe cu da dien dung tu",
     rByPart(6).forEach(q => { if (!byPass.has(q.passage)) byPass.set(q.passage, []); byPass.get(q.passage).push(q); });
     if (byPass.size !== 4) return false;
     for (const [p, qs] of byPass) {
-      if (qs.filter(q => q.q.indexOf("Câu nào sau đây phù hợp nhất") === 0).length !== 1) return false;
+      if (qs.filter(q => q.q.indexOf("Which of the following sentences best fits blank") === 0).length !== 1) return false;
       for (let n = 1; n <= 4; n++) if ((p.match(new RegExp("\\(" + n + "\\)", "g")) || []).length !== 1) return false;
     }
     return true;
@@ -93,8 +93,11 @@ check("Doc P6 thi thu: moi van ban 1 chen, khe cu da dien dung tu",
 const p7 = rByPart(7);
 const multi = p7.filter(q => q.setId);
 const single = p7.filter(q => !q.setId);
-check("Doc P7 thi thu: 25 cau da van ban + 29 cau don", multi.length === 25 && single.length === 29,
+check("Doc P7 thi thu: 25 cau da van ban + 29 cau don (SUA 23/12 v315 W3-B: 32->29, bot 1 cau/nhom o 3 nhom 4 cau; SUA 23/12 v315 F1: 29->32, 9->10 nhom don)", multi.length === 25 && single.length === 29,
   "multi=" + multi.length + " single=" + single.length);
+check("Doc P7 thi thu: 10 nhom don (SUA 23/12 v315 F1: 9->10 nhom don)",
+  new Set(single.map(q => q.passage)).size === 10,
+  "nhom don=" + new Set(single.map(q => q.passage)).size);
 const bySet = {};
 multi.forEach(q => { (bySet[q.setId] = bySet[q.setId] || []).push(q); });
 check("Doc P7 thi thu: 5 bo x 5 cau (2 kep + 3 ba), moi bo 2 cau cross",
@@ -107,20 +110,20 @@ check("Doc P7 thi thu: cau da van ban du 4 lua chon + why", multi.every(q => q.o
 
 // ---------- 4. Luyen Doc TC_READ ----------
 const TR = get("TC_READ");
-check("Luyen Doc: TC_READ 194 muc (SUA 19/12 v308: 130->194, +64 bai Dot A v308; SUA 29/11 v266 W6: +4 bai Doc van hoa r126-r129)", TR.length === 194, "got " + TR.length);
+check("Luyen Doc: TC_READ 241 muc (SUA 23/12 v315 F5c+F5c2: 194->241, +47 bai P7 da van ban (F5c +26, F5c2 +21); SUA 19/12 v308: 130->194, +64 bai Dot A v308; SUA 29/11 v266 W6: +4 bai Doc van hoa r126-r129)", TR.length === 241, "got " + TR.length);
 const trP6 = TR.filter(x => x.part === 6);
 check("Luyen P6: 60 van ban, moi van ban 1 cau chen (SUA 19/12 v308: 40->60; LUU Y: 20 van ban moi idx 40-59 co 4 cau dien nhung KHONG CO cau chen — LOI THAT, vi pham dinh dang P6)", trP6.length === 60
-  && trP6.every(x => x.qs.filter(q => q.q.indexOf("Câu nào sau đây phù hợp nhất") === 0).length === 1),
+  && trP6.every(x => x.qs.filter(q => q.q.indexOf("Which of the following sentences best fits blank") === 0).length === 1),
   "p6items=" + trP6.length);
-check("Luyen P6: cau chen du 4 lua chon; moi passage moi so khe dung 1 lan (EN + VI), marker o ranh gioi cau",
+check("Luyen P6: cau chen du 4 lua chon; moi passage moi so khe dung 1 lan (EN + VI), marker o ranh gioi cau (SUA 23/12 v315 W3-INT: lay so khe tu (n) hoac [n] do W3-D dich q chen sang dang (n))",
   trP6.every(x => {
-    const ins = x.qs.find(q => q.q.indexOf("Câu nào sau đây phù hợp nhất") === 0);
+    const ins = x.qs.find(q => q.q.indexOf("Which of the following sentences best fits blank") === 0);
     if (!ins || ins.o.length !== 4) return false;
     for (let n = 1; n <= 4; n++) {
       if ((x.passage.match(new RegExp("\\[" + n + "\\]", "g")) || []).length !== 1) return false;
       if ((x.passagev.match(new RegExp("\\[" + n + "\\]", "g")) || []).length !== 1) return false;
     }
-    const tok = "[" + ins.q.match(/\[(\d+)\]/)[1] + "]";
+    const tok = "[" + ins.q.match(/[\[(](\d+)[\])]/)[1] + "]"; /* SUA 23/12 v315 W3-INT: q chen luyen P6 sau W3-D dung "(n)" nhu mock (truoc: "[n]"); lay so khe tu ngoac tron hoac vuong, marker trong passage van "[n]" */
     for (const t of [x.passage, x.passagev]) {
       const mp = t.indexOf(tok);
       if (mp < 2 || t[mp - 2] !== "." || t[mp - 1] !== " ") return false;
@@ -129,14 +132,14 @@ check("Luyen P6: cau chen du 4 lua chon; moi passage moi so khe dung 1 lan (EN +
   }));
 const trP7 = TR.filter(x => x.part === 7);
 const trMulti = trP7.filter(x => x.passage.indexOf("Text 2") >= 0);
-check("Luyen P7: 74 van ban, them 18 bo da (13 kep + 5 ba) (SUA 19/12 v308: 50->74, 6->18 bo da, 3->5 bo ba; LUU Y: 12 bo moi chi co 4 cau thay vi 5 — xem check ke tiep, LOI THAT; SUA 29/11 v266 W6: +4 bai Doc van hoa, 46->50)", trP7.length === 74 && trMulti.length === 18
+check("Luyen P7: 121 van ban, them 65 bo da (60 kep + 5 ba) (SUA 23/12 v315 F5c+F5c2: 74->121, 18->65 bo da (F5c +26, F5c2 +21, deu 2 van ban); SUA 19/12 v308: 50->74, 6->18 bo da, 3->5 bo ba; LUU Y: 12 bo moi chi co 4 cau thay vi 5 — xem check ke tiep, LOI THAT; SUA 29/11 v266 W6: +4 bai Doc van hoa, 46->50)", trP7.length === 121 && trMulti.length === 65
   && trMulti.filter(x => x.passage.indexOf("Text 3") >= 0).length === 5,
   "p7items=" + trP7.length + " multi=" + trMulti.length);
 check("Luyen P7: bo da moi du 5 cau x 4 lua chon + why",
   trMulti.every(x => x.qs.length === 5 && x.qs.every(q => q.o.length === 4 && q.why && q.a >= 0 && q.a < 4)));
 
 // ---------- 5. Cache ----------
-check("sw.js: cache ielts-cache-v319 (assert duong); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v319") >= 0);
+check("sw.js: cache ielts-cache-v320 (assert duong); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v320") >= 0);
 check("sw.js: khong con ielts-cache-v263 (assert phu dinh)", (swSrc.match(/ielts-cache-v263/g) || []).length === 0);
 
 console.log("\n" + (total - fails) + "/" + total + " PASS, " + fails + " FAIL");

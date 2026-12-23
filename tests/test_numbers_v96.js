@@ -145,12 +145,15 @@ function sectionByH3(w, h3txt) {
     const btns = sec.querySelectorAll(".step-row").length + sec.querySelectorAll(".duo-chest").length;
     const steps = w.eval("rbChSteps('" + band + "').length");
     const gate = w.eval("rbGateSteps('" + band + "').length");
-    if (!mPn || +mPn[1] !== btns || +mPn[1] !== steps + 1) { allOk = false; detail += band + ": pn-type=" + (mPn && mPn[1]) + " nut=" + btns + " buoc=" + steps + "; "; }
+    const hasChTest = w.eval("chapterTestQuestions('" + band + "').length") > 0; /* v315 W3-A2 (R2A-S2-01): chang khong co bai kiem tra rieng thi khong co ruong — nut = buoc, khong phai buoc+1 */
+    if (!mPn || +mPn[1] !== btns || +mPn[1] !== steps + (hasChTest ? 1 : 0)) { allOk = false; detail += band + ": pn-type=" + (mPn && mPn[1]) + " nut=" + btns + " buoc=" + steps + " hasChTest=" + hasChTest + "; "; }
     if (!mChip || +mChip[1] !== 0 || +mChip[2] !== btns) { allOk = false; detail += band + ": chip=" + chip + " nut=" + btns + "; "; }
     const bodyTxt = sec.textContent;
-    if (bodyTxt.indexOf("đã xong 0/" + gate + " bước học") < 0) { allOk = false; detail += band + ": than chuong thieu da xong 0/" + gate + " buoc hoc; "; } /* v170: bo cum 'buoc tinh cong', dong cong viet lai */
+    if (hasChTest) {
+      if (bodyTxt.indexOf("đã xong 0/" + gate + " bước học") < 0) { allOk = false; detail += band + ": than chuong thieu da xong 0/" + gate + " buoc hoc; "; } /* v170: bo cum 'buoc tinh cong', dong cong viet lai */
+    } else if (bodyTxt.indexOf("Chưa có bài kiểm tra cuối chương riêng") < 0) { allOk = false; detail += band + ": than chuong moi thieu ghi chu chua co bai kiem tra rieng; "; }
   });
-  check("3 Chuong EN (ci>0): pn-type + chip = so nut bam duoc (buoc + ruong)", allOk, detail);
+  check("3 Chuong EN (ci>0): pn-type + chip = so nut bam duoc (buoc + ruong; SUA 23/12 v315 W3-A2: chang khong co bai kiem tra rieng thi nut = buoc, khong ruong; than chuong ghi 'Chưa có bài kiểm tra cuối chương riêng' thay dong cong)", allOk, detail);
   const b20 = q(w, '#app section[data-ch="Band 2,0"] .ch-node');
   check("4a Band 2,0 pn-type 112 buoc (111 buoc + 1 ruong) (SUA 19/12 v308: 96->112, 95->111 buoc hoc do Đợt A +16 buoc Band 2,0; SUA 04/12 v280: 95->96 buoc (94->95 buoc hoc) do +1 bo so dem EN Band 2,0; SUA 29/11 v267 (TRIAGE-A): S7 doi gram2 'Toi ten la...' tu ch1 xuong Band 2,0: 94->95 buoc (93->94 buoc hoc), cong 90->91; SUA 29/11 v266: buoc 92 -> 93; SUA 15/11 v193: buoc 91 -> 92)", !!b20 && b20.textContent.indexOf("112 bước") >= 0, b20 ? b20.textContent.replace(/\s+/g, " ") : "");
   const b20body = q(w, '#app section[data-ch="Band 2,0"] .chapter-body');
@@ -253,7 +256,7 @@ function sectionByH3(w, h3txt) {
 {
   const w = loadWindow(); toTrack(w, "tc");
   const t0 = w.eval("tcStepMeta('m0').title");
-  check("9a m0 doi ten thanh thi thu chặng 900 — du 200 cau", t0 === "Thi thử TOEIC chặng 900 — đủ 200 câu", t0);
+  check("9a m0 doi ten thanh thi thu chặng 900 — 200 cau (SUA 23/12 v315 W3-B: 203->200; SUA 23/12 v315 F1: 200->203, +1 nhom don P7)", t0 === "Thi thử TOEIC chặng 900 — 200 câu", t0);
   w.eval("go('roadmap')");
   openAllLazy(w, "tc"); /* v170 N3: chang 900 nap luoi */
   const secs = qa(w, "#app .chapter-row");
@@ -269,7 +272,7 @@ function sectionByH3(w, h3txt) {
   const mockSec = sectionByH3(w, "Thi thử TOEIC theo chặng");
   const mockBtns = mockSec ? ["m450", "m600", "m750", "m0"].filter(function (id) { return !!mockSec.querySelector('[data-tcstep="' + id + '"]'); }) : [];
   check("9e Muc thi thu theo chang co du 4 nut (450/600/750/900)", mockBtns.length === 4, "co: " + mockBtns.join(","));
-  check("9f Mo ta muc thi thu neu ro chang 900/960 du 200 cau, 120 phut (SUA 19/12 v308: mo ta moi gop 900/960: \"Chặng 900/960: đủ 200 câu, 120 phút tham khảo\"; nut m0 van du 200 cau)", !!mockSec && mockSec.textContent.indexOf("Chặng 900/960: đủ 200 câu, 120 phút tham khảo") >= 0);
+  check("9f Mo ta muc thi thu neu ro chang 900: 200 cau, chang 960 du 200 cau, 120 phut (SUA 23/12 v315 W3-B: 203->200; SUA 23/12 v315 F1: mo ta moi \"Chặng 900: 203 câu; chặng 960: đủ 200 câu, 120 phút tham khảo\"; SUA 19/12 v308: mo ta moi gop 900/960)", !!mockSec && mockSec.textContent.indexOf("Chặng 900: đủ 200 câu; chặng 960: đủ 200 câu, 120 phút tham khảo") >= 0);
 }
 
 /* ---- 10. "6 kiem tra" chang 450 TC: khong ton tai ---- */
@@ -383,7 +386,7 @@ function sectionByH3(w, h3txt) {
 }
 
 /* ---- 16. Cache bump ---- */
-check("16 sw.js CACHE_VERSION len ielts-cache-v319; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v319"') >= 0);
+check("16 sw.js CACHE_VERSION len ielts-cache-v320; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v320"') >= 0);
 
 console.log("\nTONG NUMBERS v96: " + pass + " PASS, " + fail + " FAIL");
 if (failures.length) console.log("FAILURES: " + failures.join(" | "));

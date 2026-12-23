@@ -85,8 +85,8 @@ check("C3 TC co muc phan tu interested/interesting, 6 quiz",
   })());
 
 /* ---- D. TP: 128 -> 130, quiz 768 -> 780 ---- */
-check("D1 TP_GRAMMAR = 305 (SUA 27/11 v263: +102; SUA v259: +73)", G("TP_GRAMMAR.length") === 305, "n=" + G("TP_GRAMMAR.length"));
-check("D2 TP quiz tong = 1830 (SUA 27/11 v263: +612; SUA v259: +438)", G("TP_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)") === 1830,
+check("D1 TP_GRAMMAR = 325 (SUA 27/11 v263: +102; SUA v259: +73)", G("TP_GRAMMAR.length") === 325, "n=" + G("TP_GRAMMAR.length"));
+check("D2 TP quiz tong = 1950 (SUA 27/11 v263: +612; SUA v259: +438)", G("TP_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)") === 1950,
   "n=" + G("TP_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)"));
 check("D3 TP co muc 아/어서 va (으)니까, moi muc 6 quiz",
   (function () {

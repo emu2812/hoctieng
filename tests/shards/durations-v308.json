@@ -1,6 +1,6 @@
 {
- "note": "Thoi luong (giay) do tu khoang cach mtime giua cac log LIEN TIEP cua cac file chay that trong run2 v308 (bo file resume-skip vi log cu); khoang >300s hoac am la thoi gian chet nen uoc 10s. Dung cho generate-shards.py. Them 21/12 v312: 7 file moi (v311 x4 + v312 x3) do that bang time node cuc bo, 1 lan chay. Them 22/12 v314: test_v314_fc_study.js do that bang time node cuc bo, 3 lan chay (6.8/7.0/7.0s).",
- "measured": 455,
+ "note": "Thoi luong (giay) do tu khoang cach mtime giua cac log LIEN TIEP cua cac file chay that trong run2 v308 (bo file resume-skip vi log cu); khoang >300s hoac am la thoi gian chet nen uoc 10s. Dung cho generate-shards.py. Them 21/12 v312: 7 file moi (v311 x4 + v312 x3) do that bang time node cuc bo, 1 lan chay. Them 22/12 v314: test_v314_fc_study.js do that bang time node cuc bo, 3 lan chay (6.8/7.0/7.0s). Them 23/12 v315: 5 file moi (f1_mock 5.9, w2_step2 5.2, tp_write_thick 5.1, w1g 4.8, w1b1_s1_small 4.8) do that bang time node cuc bo, 3 lan chay.",
+ "measured": 461,
  "files": {
   "test_5_tru.js": 11.8,
   "test_account.js": 79.0,
@@ -610,6 +610,11 @@
   "test_v312_topbar.js": 6.8,
   "test_v312_flashcard.js": 8.4,
   "test_v312_home_remind.js": 7.0,
-  "test_v314_fc_study.js": 6.9
+  "test_v314_fc_study.js": 6.9,
+  "test_v315_f1_mock.js": 5.9,
+  "test_w2_step2.js": 5.2,
+  "test_v315_tp_write_thick.js": 5.1,
+  "test_v315_w1g.js": 4.8,
+  "test_w1b1_s1_small.js": 4.8
  }
 }

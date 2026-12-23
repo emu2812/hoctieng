@@ -73,3 +73,4 @@ test_web_wiring.js
 test_work1_practice_hardok.js
 test_zh_modules_1.js
 test_zh_modules_4.js
+test_v315_tp_write_thick.js

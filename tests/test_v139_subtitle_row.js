@@ -12,7 +12,7 @@
      transcript day du tren website chinh thuc akapinn.com, 11 cau — xem
      VIDEO_TP_E10_NGUON.md. Ca 4 track deu co video phu de that; khong con
      hang an / toast "chưa có video có phụ đề thật" o track nao.
-   - Workspace noi dung ngon ngu: TTS dung giong zh-CN/ko-KR/en-GB theo track cua
+   - Workspace noi dung ngon ngu: TTS dung giong zh-CN/ko-KR/en-US theo track cua
      video (truoc: speak() cung en-GB); tpSpeak them onend; wsScaffold/wsChips
      xu ly cau tieng Trung theo tung ky tu (chip 1 cau = lo dap an; scaffold
      hien ca cau o muc medium).
@@ -32,7 +32,7 @@ const cn = fs.readFileSync(DIR + "/content-new.js", "utf8");
 const sw = fs.readFileSync(DIR + "/sw.js", "utf8");
 
 // ---------- A. Tinh: cache + map video + ghi chu ----------
-check("A1-cache sw.js 'ielts-cache-v319'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v319"') >= 0);
+check("A1-cache sw.js 'ielts-cache-v320'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v320"') >= 0);
 check("A2-khong con 'ielts-cache-v138' o 3 file", cnt(idx, "ielts-cache-v138") === 0 && cnt(cn, "ielts-cache-v138") === 0 && cnt(sw, "ielts-cache-v138") === 0);
 check("A3-LISTEN_VIDEO_KEY co en + zh + tc + tp", idx.indexOf('LISTEN_VIDEO_KEY = { en: "voa-break-the-news", zh: "zh-e10", tc: "tc-e5", tp: "tp-e10" }') >= 0);
 check("A4-zh-e10/tc-e5/tp-e10 moi key 1 lan, dung id (SUA 29/11 v266 W4 TC#13: tc-e5 BBC NzYxS_Xy0oM -> Friends S8SfNWz4LPg)", cnt(cn, 'key: "zh-e10"') === 1 && cn.indexOf('id: "5IgodoE6WUk"') >= 0 && cnt(cn, 'key: "tc-e5"') === 1 && cn.indexOf('id: "S8SfNWz4LPg"') >= 0 && cnt(cn, 'key: "tp-e10"') === 1 && cn.indexOf('id: "O8cvIyMcBUY"') >= 0);
@@ -130,7 +130,7 @@ async function landAsGuest(w, d, landId) {
   check("D3-breadcrumb EN 'IELTS > Video giải trí > VOA: Break the News'", !!bcEn && norm(bcEn.textContent).indexOf("IELTS > Video giải trí > VOA: Break the News") === 0, bcEn ? norm(bcEn.textContent) : "khong co breadcrumb");
   const stEn = de.querySelector("#wsStart");
   if (stEn) { e.saidLangs.length = 0; stEn.click(); await sleep(120); }
-  check("D4-nut 'Bắt đầu' workspace EN doc bang en-GB", e.saidLangs[0] === "en-GB", JSON.stringify(e.saidLangs));
+  check("D4-nut 'Bắt đầu' workspace EN doc bang en-US", e.saidLangs[0] === "en-US", JSON.stringify(e.saidLangs));
 
   // ---------- G. Duong nguoi dung TP: hang video -> workspace tp-e10 ----------
   const tp = makeDom();
@@ -168,7 +168,7 @@ async function landAsGuest(w, d, landId) {
   check("F6-go dung cum 1 tieng Anh 'be ourselves' -> 'Đúng ngay lần đầu' (SUA 29/11 v266 W4 TC#13)", !!dtc.querySelector("#wsResult") && norm(dtc.querySelector("#wsResult").textContent).indexOf("Đúng ngay lần đầu") >= 0, dtc.querySelector("#wsResult") ? norm(dtc.querySelector("#wsResult").textContent) : "khong co wsResult");
   const stTc = dtc.querySelector("#wsStart");
   if (stTc) { tc.saidLangs.length = 0; stTc.click(); await sleep(120); }
-  check("F7-nut 'Bắt đầu' workspace TC doc bang en-GB", tc.saidLangs[0] === "en-GB", JSON.stringify(tc.saidLangs));
+  check("F7-nut 'Bắt đầu' workspace TC doc bang en-US (SUA W1-B3 S1-5: TC giong My)", tc.saidLangs[0] === "en-US", JSON.stringify(tc.saidLangs));
 
   console.log("\nTONG V139 SUBTITLE ROW: " + (total - fails) + " PASS, " + fails + " FAIL / " + total);
   process.exit(fails ? 1 : 0);

@@ -488,7 +488,7 @@ function curLessonStr() { try { return JSON.stringify(w.eval("curLesson")); } ca
   // --- TC thi thu: 200 cau chang 900, 120 cau chang khac ---
   ev("tcOpenStep('m0','practice')"); await sleep(100);
   const tcMockTxt = appText();
-  check("KD-tc-mock900-open", tcMockTxt.indexOf("200 câu") >= 0, "thi thu chang 900 du 200 cau, len=" + tcMockTxt.length);
+  check("KD-tc-mock900-open", tcMockTxt.indexOf("200 câu") >= 0, "thi thu chang 900: 200 cau (SUA 23/12 v315 W3-B: 203->200, bot 3 cau P7; SUA 23/12 v315 F1: 200->203, +1 nhom don P7), len=" + tcMockTxt.length);
   check("KD-tc-mock900-honest", tcMockTxt.indexOf("KHÔNG phải đề thi thật") >= 0, "ghi ro khong phai de thi that");
   info("KD-tc-mock900-text", tcMockTxt.slice(0, 350));
   goBack(); await sleep(60);

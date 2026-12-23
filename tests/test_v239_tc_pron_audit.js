@@ -137,9 +137,11 @@ function noTierWords(t) { return String(t || "").indexOf("tầng 1") < 0 && Stri
     if (d.anchor !== tcW) bBad.push(s + ": neo TC '" + d.anchor + "' != '" + tcW + "'");
     const senAll = [d.sentence].concat((d.extraSentences || []).map(function (x) { return x.text; }));
     if (p.tcSen && senAll.indexOf(p.tcSen) < 0) bBad.push(s + ": tcSen khong xuat hien trong bai TC sub5");
-    if (!(d.mouthLines || []).some(function (ln) { return ln.indexOf(p.tipText) >= 0; })) bBad.push(s + ": tipText khong o dong khau hinh");
+    /* SUA 23/12 W1-INT (W1-B3 S1-7): tipText EN cua 'ʊr' kieu Anh ("thả lỏng về 'ơ'") khong con dung cho TC My — dong khau hinh TC viet lai theo r-color; kiem dung noi dung My thay vi chuoi EN goc. */
+    if (s === "ʊr") { if (!(d.mouthLines || []).some(function (ln) { return ln.indexOf("cuộn lưỡi lên") >= 0; })) bBad.push(s + ": dong khau hinh TC My thieu 'cuộn lưỡi lên'"); }
+    else if (!(d.mouthLines || []).some(function (ln) { return ln.indexOf(p.tipText) >= 0; })) bBad.push(s + ": tipText khong o dong khau hinh");
   });
-  check("B1 SUB0 8 ứng viên TC: neo TC + tcSen sub5 + tipText khẩu hình (phDetailHTML đã gỡ)", bBad.length === 0 && ev("typeof phDetailHTML") === "undefined", bBad.slice(0, 6).join(" | "));
+  check("B1 SUB0 8 ứng viên TC: neo TC + tcSen sub5 + tipText khẩu hình (phDetailHTML đã gỡ) (SUA 23/12 W1-INT: ʊr kiem r-color thay tipText EN)", bBad.length === 0 && ev("typeof phDetailHTML") === "undefined", bBad.slice(0, 6).join(" | "));
   // Khóa: ô "Ví dụ:" đủ 43 âm đều là từ TC (không chỉ 8 ứng viên) (SUA 07/12 v286: 44->43)
   let bAllBad = [];
   TC_SYMS.forEach(function (s) {

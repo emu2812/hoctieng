@@ -96,7 +96,7 @@ check("thanh bên có đúng 1 mục Trò chơi", sideBtns.filter(function (b) {
 check("thanh bên có nút Thu gọn + thẻ hồ sơ (V75: ô tìm kiếm chỉ còn ở thanh trên)", !!q(w, "#sbCollapseBtn") && !!q(w, "#sbProfile"));
 check("thanh trên có nút menu + nút Ôn từ + icon 🔍 + ô tìm kiếm + nút Hỏi gia sư AI + Tài khoản (v312 GĐ2-1: desktop giữ ô tìm kiếm + thêm nút Ôn từ; v267 A-A6/A-A9 giữ nguyên)", !!q(w, "#tbMenuBtn") && !!q(w, "#tbFlashBtn") && !!q(w, "#tbSearchBtn") && !!q(w, "#tbSearchInp") && ev(w, "topbarMode()") === "desktop" && w.document.body.classList.contains("tb-desktop") && !q(w, "#tbTrackLabel") && !!q(w, "#tutorFloatBtn") && (txt(w, "#tutorFloatBtn") || "").indexOf("Hỏi gia sư AI") >= 0 && !!q(w, "#tbAccountBtn"));
 const tabs = qa(w, "#appSidebarNav .home-navbtn").map(function (t) { return t.dataset.tab; });
-check("top tab vẫn đúng 8 tab học (Bùi chốt 20:24 27/11: Hội thoại AI trước Trò chơi — home,roadmap,practice,review,native,games,mine,guide; SUA v304 S1: bỏ tab Lộ trình cá nhân)", tabs.join(",") === "home,roadmap,practice,review,native,games,mine,guide", tabs.join(","));
+check("top tab vẫn đúng 8 tab học (Bùi chốt 20:24 27/11: Luyện nói với AI trước Trò chơi — home,roadmap,practice,review,native,games,mine,guide; SUA v304 S1: bỏ tab Lộ trình cá nhân)", tabs.join(",") === "home,roadmap,practice,review,native,games,mine,guide", tabs.join(","));
 
 /* ---- Trang Học (tab Học) ---- */
 ev(w, "go('home')");
@@ -139,7 +139,7 @@ check("tìm kiếm ở thanh trên chạy ra kết quả bài học", !!q(w, "#h
 ev(w, "go('roadmap')");
 openAllLazy(w, "en"); /* v170 N3: bieu ngu + nut So tay o than chuong nap luoi */
 const banners = qa(w, ".chapter-row .unit-banner");
-check("bản đồ: 13 biểu ngữ đơn vị chương (v170 N3: Chương 1/Band 0 ở thẻ trên, không lặp — biểu ngữ của nó ở thẻ Chương 1) (SUA 20/11 v225: +1 chuong Band 8,5 moi)", banners.length === 13, "banners=" + banners.length);
+check("bản đồ: 17 biểu ngữ đơn vị chương (v170 N3: Chương 1/Band 0 ở thẻ trên, không lặp — biểu ngữ của nó ở thẻ Chương 1) (SUA 23/12 v315 F5b: 13->17 do ban do 14->18 chang (them Band 1,0/1,5/8,0/9,0); SUA 20/11 v225: +1 chuong Band 8,5 moi)", banners.length === 17, "banners=" + banners.length);
 check("bản đồ: biểu ngữ nào cũng có PHẦN", banners.length > 0 && banners.every(function (b) { return (b.textContent || "").indexOf("PHẦN") >= 0; }));
 check("bản đồ: mỗi chương có nút Sổ tay chương mở sổ tay (v113: bỏ chữ HƯỚNG DẪN khỏi nhãn, nút vẫn mở sổ tay)", qa(w, "[data-gbopen]").length >= 13 && txt(w, "#app").indexOf("Sổ tay chương") >= 0, "gbopen=" + qa(w, "[data-gbopen]").length);
 const det20 = q(w, '[data-ch-steps="Band 2,0"]');
@@ -166,7 +166,7 @@ ev(w, "go('games')");
 check("hub Trò chơi vẫn đủ 5 game g71 (4 thẻ + 1 nút G0 Bắt đầu với Rồng Lửa) (v113 G1; SUA 13/12 v299 E3: thẻ Rồng Lửa G1 đã bỏ, còn 5 nút)", (function () { var bs = qa(w, "[data-g71game]"); var keys = {}; bs.forEach(function (b) { keys[b.dataset.g71game] = 1; }); return bs.length === 5 && Object.keys(keys).length === 5; })(), "btns=" + qa(w, "[data-g71game]").length);
 check("không còn chuỗi game cũ / trò chơi cũ", !htmlSrc.includes("game-world") && !htmlSrc.includes("viewEntertainment") && !htmlSrc.includes("entGameGrid"));
 check("không có bảng xếp hạng / cửa hàng / gem (tiền tệ game)", !htmlSrc.includes("Bảng xếp hạng") && !htmlSrc.includes("Cửa hàng") && !/\bgems?\b/i.test(htmlSrc));
-check("sw.js bump v77 + nạp 6 file g71, không nạp file cũ (SUA 05/11 v85: bump cache v84 -> v85; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v319")
+check("sw.js bump v77 + nạp 6 file g71, không nạp file cũ (SUA 05/11 v85: bump cache v84 -> v85; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v320")
   && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js", "g71_rong_lua.js", "g71_giai_do.js"].every(function (f) { return swSrc.includes(f); })
   && !/word_adventure|language_quest|coop_room/.test(swSrc));
 

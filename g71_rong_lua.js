@@ -2590,7 +2590,7 @@
     if (battle && battle.words) battle.words.forEach(function (wd) { if (wd.status === "advancing") __advN++; });
     stage.hud.innerHTML = "<span style=\"flex:none\">" + stageLabel + "</span>"
       + "<span style=\"flex:none\">" + heartsSvg(battle.hearts, 5) + "</span>"
-      + "<span style=\"flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\">" + rlImgTag("coin", 16) + " Vàng: " + RL.gold
+      + "<span style=\"flex:1;min-width:0\">" + rlImgTag("coin", 16) + " Vàng: " + RL.gold /* W1-D B-S2-3: bo ellipsis 1 dong — cho wrap 2 dong, khong cat Combo/thoi tiet */
       + " · Combo x" + Math.min(3, 1 + battle.combo)
       + (__advN >= 2 ? " · Quái còn: " + (battle.total - battle.resolved) : "")
       + (wthHud ? " · " + wthHud.icon + " " + wthHud.name + ": " + ELEMENTS[wthHud.element].name + " +50%" : "")

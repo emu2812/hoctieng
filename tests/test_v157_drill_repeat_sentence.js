@@ -74,13 +74,13 @@ function clickTab(w, tab) { const b = w.document.querySelector('[data-tab="' + t
 
 (async function () {
   const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("cache v163 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v319"') >= 0);
+  check("cache v163 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v320"') >= 0);
 
   /* ===== A. Nut Drill tren hang video + mo Drill tu video VOA (EN) ===== */
   const w = loadWindow(); stubSr(w); await land(w);
   check("videoFormatStatusHTML co 5 nut, co nut Drill", (function () { const h = w.eval("videoFormatStatusHTML({key:'voa-break-the-news',kind:'giaitri'})"); return (h.match(/data-vkind/g) || []).length === 5 && h.indexOf('data-vkind="drill"') >= 0 && h.indexOf("Đã có đủ 5 dạng bài thật") >= 0; })());
-  check("SR lang theo track: en/tc en-GB, zh zh-CN, tp ko-KR",
-    w.eval("drillSrLang('en')") === "en-GB" && w.eval("drillSrLang('tc')") === "en-GB" &&
+  check("SR lang theo track: en en-US, tc en-US (SUA W1-INT: EN giong My), zh zh-CN, tp ko-KR",
+    w.eval("drillSrLang('en')") === "en-US" && w.eval("drillSrLang('tc')") === "en-US" &&
     w.eval("drillSrLang('zh')") === "zh-CN" && w.eval("drillSrLang('tp')") === "ko-KR");
   check("bo loc 4 track deu co skill Drill",
     ["en", "zh", "tc", "tp"].every(function (tr) { return w.eval("pfSkillOptions('" + tr + "').indexOf('Drill')") >= 0; }));

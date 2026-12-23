@@ -35,8 +35,8 @@ const L = w.eval("__TCL"), R = w.eval("__TCR");
   check("TOEIC dot 15: TC_LISTEN tong 240 (P1:60, P2:60, P3:60, P4:60) (SUA 19/12 v308: 160->240, 40->60 moi Part) (SUA dot (c2): +60 bai)",
     L.length === 240 && cnt(L, 1) === 60 && cnt(L, 2) === 60 && cnt(L, 3) === 60 && cnt(L, 4) === 60,
     L.length + "/" + [1, 2, 3, 4].map(p => cnt(L, p)).join("/"));
-  check("TOEIC dot 15: TC_READ tong 194 (P5:60, P6:60, P7:74) (SUA 19/12 v308: 130->194, P5/P6 40->60, P7 50->74) (SUA dot (c2): +37 bai; SUA 28/11 v264: +6 bo P7 da van ban; SUA 29/11 v266 W6: +4 bai Doc van hoa r126-r129, P7 46->50)",
-    R.length === 194 && cnt(R, 5) === 60 && cnt(R, 6) === 60 && cnt(R, 7) === 74,
+  check("TOEIC dot 15: TC_READ tong 241 (P5:60, P6:60, P7:121) (SUA 23/12 v315 F5c/F5c2: +47 bai P7 da van ban, P7 74->121, tong 194->241; SUA 19/12 v308: 130->194, P5/P6 40->60, P7 50->74) (SUA dot (c2): +37 bai; SUA 28/11 v264: +6 bo P7 da van ban; SUA 29/11 v266 W6: +4 bai Doc van hoa r126-r129, P7 46->50)",
+    R.length === 241 && cnt(R, 5) === 60 && cnt(R, 6) === 60 && cnt(R, 7) === 121,
     R.length + "/" + [5, 6, 7].map(p => cnt(R, p)).join("/"));
   const oldL = L.slice(0, 20), oldR = R.slice(0, 24);
   check("TOEIC dot 15: kho cu giu nguyen (Nghe 4/6/5/5, Doc 14/5/5)",
@@ -67,8 +67,9 @@ const newL = L.slice(20, 40), newR = R.slice(24, 34), nw = newL.concat(newR);
      SUA 20/12 v308 Dot B verifier: them stem "Which statement describes the picture?"
      — G6 L2 chuan hoa Part 1 theo format TOEIC that, stem chung cua dang bai tranh
      (6 cau Part 1 dot 15 dung chung stem nay, nhung script/title/lua chon deu khac nhau:
-     script rieng 6/6, title rieng 6/6, lua chon rieng 24/24); cung logic tien le stem cloze. */
-  const isStem = q => /^câu nào sau đây phù hợp nhất để điền vào chỗ trống \[\d+\]\?$/.test(norm(q)) || norm(q) === "which statement describes the picture?";
+     script rieng 6/6, title rieng 6/6, lua chon rieng 24/24); cung logic tien le stem cloze.
+     SUA 23/12 v315 W3-D: dich stem cloze sang EN "Which of the following sentences best fits blank (n)?" — stem chung cua dang bai chen cau P6 (W3-D dich 60 cau; dang cu [n] thanh (n)); loai khoi phep so trung nhu tien le v264, vi cac cau nay chi phan biet nhau bang (passage, blank). */
+  const isStem = q => /^câu nào sau đây phù hợp nhất để điền vào chỗ trống \[\d+\]\?$/.test(norm(q)) || norm(q) === "which statement describes the picture?" || /^which of the following sentences best fits blank \(\d+\)\?$/.test(norm(q));
   const oldTexts = new Set(), oldTitles = new Set(), oldQs = new Set();
   L.slice(0, 20).concat(R.slice(0, 24)).forEach(x => {
     oldTexts.add(norm(x.script || x.passage)); oldTitles.add(norm(x.title));
@@ -88,7 +89,7 @@ const newL = L.slice(20, 40), newR = R.slice(24, 34), nw = newL.concat(newR);
 }
 {
   const mk = w.eval("__TCML.length + __TCMR.length");
-  check("TOEIC dot 15: thi thu van 200 cau (100 Nghe + 100 Doc)", mk === 200, String(mk));
+  check("TOEIC dot 15: thi thu van 200 cau (100 Nghe + 100 Doc) (SUA 23/12 v315 W3-B: doc 103->100, bot 3 cau P7; SUA 23/12 v315 F1: doc 100->103, +1 nhom don P7)", mk === 200, String(mk));
 }
 {
   const idx = fs.readFileSync(DIR + "/index.html", "utf8");

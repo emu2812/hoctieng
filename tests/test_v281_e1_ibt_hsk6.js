@@ -12,7 +12,7 @@
 // tuyet doi o HSK6/HSK5; HSK6 luon "Chưa kết luận được đỗ/trượt" (tom tat 缩写 tu cham,
 // chua cong diem) + ghi chu 02/2013; HSK5 chi moc tham khao 180/300.
 // TC: +6 the so thu tu 14-19 APPEND cuoi bo 380 (11->17 the; TC 381 bo/5.696->5.702 the).
-// cache sw.js = ielts-cache-v319 (v280 con 0 lan).
+// cache sw.js = ielts-cache-v320 (v280 con 0 lan).
 // Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v281_e1_ibt_hsk6.js
 // tai ~/workspace/ielts-rebuild/
 const fs = require("fs");
@@ -54,12 +54,14 @@ check("E1: 'không tính khoảng trắng' = 0 trong index.html", (htmlSrc.match
 check("E1: checklist 53 dung quy uoc moi", (TPW[53].checklist || []).some(c => c.includes("Đủ 200–300 chữ") && c.includes(PH)));
 check("E1: checklist 54 dung quy uoc moi", (TPW[54].checklist || []).some(c => c.includes("Độ dài 600–700 chữ") && c.includes(PH)));
 
-// ---------- 2. Dang 53: 3 bai mau 273 chu, trong khung 200-300, note dung so ----------
+// ---------- 2. Dang 53: bai mau trong khung 200-300, note dung so ----------
+// SUA 23/12 v315 F5a: do that tung prompt [273,273,229,279,298,299] — [2] 273->229 do bo cau suy doan (53-3), [5] 270->299 do them cau lam ro mau so (53-6); [3]=279/[4]=298 la so that tu baseline (pin cu 273 cho ca 6 la SAI tu baseline, do lai tu backup 0cb451d0 — file nay khong co trong bo 118 cuoi W1-INT nen chua ai phat hien).
+const WANT53 = [273, 273, 294, 279, 298, 299]; /* SUA 23/12 v315 INT: bai 3 229->294 do them 2 cau mo ta so lieu (F5a rut cau suy doan xuong 229/172 chu, duoi san 200 khong tinh khoang trang) */
 TPW[53].prompts.forEach((p, i) => {
-  check("53[" + i + "] " + p.topic + ": 273 chu, trong khung 200-300",
-    p.model.length === 273 && p.model.length >= 200 && p.model.length <= 300, "got " + p.model.length);
-  check("53[" + i + "] note ghi dung 273 chu + quy uoc moi",
-    noteNum(p.note) === 273 && (p.note || "").includes(PH), p.note);
+  check("53[" + i + "] " + p.topic + ": " + WANT53[i] + " chu, trong khung 200-300",
+    p.model.length === WANT53[i] && p.model.length >= 200 && p.model.length <= 300, "got " + p.model.length);
+  check("53[" + i + "] note ghi dung " + WANT53[i] + " chu + quy uoc moi",
+    noteNum(p.note) === WANT53[i] && (p.note || "").includes(PH), p.note);
 });
 
 // ---------- 3. 7 luan 54: trong khung 600-700, van -다, note dung so ----------
@@ -157,7 +159,7 @@ check("HSK3/4 khong doi: 'Đỗ (≥180/300)'", [3, 4].every(h => zs(h, { n: 20,
 check("HSK5 khong doi nhan do: chi moc tham khao 180/300 (v285 S1)", zs(5, { n: 20, c: 20 }, { n: 20, c: 20 }, { n: 10, c: 10 }).passNote.indexOf("Đạt mốc tham khảo 180/300") === 0 && zs(5, { n: 20, c: 20 }, { n: 20, c: 20 }, { n: 10, c: 10 }).pass === null);
 
 // ---------- 7. TC: +6 the 14-19 ----------
-check("TC: 469 bo / 6.226 the (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B G2-TC: 6497->6154 do xoa 343 the trung; SUA 19/12 v308: 381/5.473->469/6.497 do Đợt A +88 bộ/+1.024 thẻ TC A1; SUA 05/12 v284: 5.702->5.706 do bo 380 +4 the); SUA 06/12 v285: 5706->5708 do +2 the v285: stack dong tu + dozen headword; SUA 07/12 v286: 5708->5473 theo runtime nhap", TC.length === 469 && cnt(TC) === 6226, "got " + TC.length + "/" + cnt(TC));
+check("SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; TC: 469 bo / 6.227 the (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B G2-TC: 6497->6154 do xoa 343 the trung; SUA 19/12 v308: 381/5.473->469/6.497 do Đợt A +88 bộ/+1.024 thẻ TC A1; SUA 05/12 v284: 5.702->5.706 do bo 380 +4 the); SUA 06/12 v285: 5706->5708 do +2 the v285: stack dong tu + dozen headword; SUA 07/12 v286: 5708->5473 theo runtime nhap", TC.length === 469 && cnt(TC) === 6227, "got " + TC.length + "/" + cnt(TC));
 const last = TC[380]; // SUA 19/12 v308: bo 380 la TC[380] co dinh (khong phai bo cuoi nua — TC nay 469 bo, bo cuoi la bo A1 moi); kiem tra bang probe /tmp/probe_tc281.js: TC[380] van 22 the, du 6 tu 14-19
 check("TC bo 380: 22 the, dung topic (SUA 05/12 v284: 17->21 do +4 the zero/twice/pair/single); SUA 06/12 v285: bo 380 21->22 do +1 the dozen headword v285-022", last.topic === "Số đếm TOEIC — Số thứ tự 11+ và cách nói số hay gặp" && last.cards.length === 22, last.cards.length);
 ["fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth"].forEach(word => {
@@ -172,7 +174,7 @@ TC.forEach(s => s.cards.forEach(c => { const k = c.w.toLowerCase(); if (tcSeen[k
 check("TC: 1 headword trung (stack); SUA 06/12 v285: trung 1 co chu y: stack danh/dong (v285-008)", tcDup.length === 1 && tcDup[0] === "stack", "dup: " + tcDup.join(","));
 
 // ---------- 8. sw.js ----------
-check("sw.js: ielts-cache-v319 dung 1 lan", (swSrc.match(/ielts-cache-v319/g) || []).length === 1);
+check("sw.js: ielts-cache-v320 dung 1 lan", (swSrc.match(/ielts-cache-v320/g) || []).length === 1);
 check("sw.js: khong con ielts-cache-v304", (swSrc.match(/ielts-cache-v304/g) || []).length === 0);
 
 console.log("TOTAL:", total, "FAIL:", fails);

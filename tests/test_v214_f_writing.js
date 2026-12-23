@@ -114,17 +114,17 @@ check("F2-03 TP52 co 12 items (10 cu + 2 doan dang thi that)", TP[52].items.leng
   check("F2-05 TP" + k + " ten/intro ghi dung thang diem 10 (5+5)",
     TP[k].name.indexOf("10 điểm") >= 0 && TP[k].intro.indexOf("5+5") >= 0, TP[k].name);
 });
-check("F2-06 TP53 co 3 de, moi de co so lieu (%, bang) trong prompt",
-  TP[53].prompts.length === 3 && TP[53].prompts.every(function (p) { return p.prompt.indexOf("%") >= 0 || p.prompt.indexOf("표") >= 0; }));
-check("F2-07 TP53: bai mau 3 de deu 200-300 chu (khong tinh khoang trang)",
+check("F2-06 TP53 co 6 de, moi de co so lieu (%, bang) trong prompt (SUA W1-C: 3->6 de)",
+  TP[53].prompts.length === 6 && TP[53].prompts.every(function (p) { return p.prompt.indexOf("%") >= 0 || p.prompt.indexOf("표") >= 0; }));
+check("F2-07 TP53: bai mau 6 de deu 200-300 chu (SUA W1-C: 3->6 de) (khong tinh khoang trang)",
   TP[53].prompts.every(function (p) { const n = koChars(p.model); return n >= 200 && n <= 300; }), TP[53].prompts.map(function (p) { return koChars(p.model); }).join(","));
 check("F2-08 TP53: ten ghi 30 diem; checklist 5 muc, co van -다 va cam y kien rieng",
   TP[53].name.indexOf("30 điểm") >= 0 && TP[53].checklist.length === 5 && TP[53].checklist.some(function (c) { return c.indexOf("-다") >= 0; }) && TP[53].checklist.some(function (c) { return c.indexOf("không thêm ý kiến riêng") >= 0; }));
 check("F2-09 TP53: bai mau viet bang van -다 (khong dung -아/어요 ket cau)",
   TP[53].prompts.every(function (p) { return !/어요\.|아요\.$/.test(p.model.trim()) && p.model.indexOf("보여준다.") >= 0; }));
-check("F2-10 TP54 co 4 de; de cuoi co bai mau DAY DU 600-700 chu (dem ca khoang trang; SUA 04/12 v281: 488->646 do E1 doi quy uoc dem chu TOPIK)",
-  TP[54].prompts.length === 4 && (function () { const n = (TP[54].prompts[3].model || "").length; return n >= 600 && n <= 700; })(), "de cuoi: " + (TP[54].prompts[3].model || "").length + " chu");
-check("F2-11 TP54: 4 de deu co BAI MAU DAY DU 600-700 chu (dem ca khoang trang; SUA 29/11 v266 W5: 3 de cu viet day du 635/608/612 chu, de 4 san 605 chu; SUA 04/12 v281: 651/638/625/646 chu do E1 doi quy uoc dem chu TOPIK; SUA 05/12: 651/638/625->647/637/624 do sua 26 loi van -다, de 4 giu 646) + co dan y",
+check("F2-10 TP54 co 7 de; de cuoi co bai mau DAY DU 600-700 chu (dem ca khoang trang; SUA 04/12 v281: 488->646 do E1 doi quy uoc dem chu TOPIK; SUA W1-C: 4->7 de)",
+  TP[54].prompts.length === 7 && (function () { const n = (TP[54].prompts[6].model || "").length; return n >= 600 && n <= 700; })(), "de cuoi: " + (TP[54].prompts[6].model || "").length + " chu");
+check("F2-11 TP54: 7 de deu co BAI MAU DAY DU 600-700 chu (SUA W1-C: 4->7 de) (dem ca khoang trang; SUA 29/11 v266 W5: 3 de cu viet day du 635/608/612 chu, de 4 san 605 chu; SUA 04/12 v281: 651/638/625/646 chu do E1 doi quy uoc dem chu TOPIK; SUA 05/12: 651/638/625->647/637/624 do sua 26 loi van -다, de 4 giu 646) + co dan y",
   TP[54].prompts.every(function (p) { return p.note.indexOf("ĐẦY ĐỦ") >= 0 && p.note.indexOf("RÚT GỌN") < 0 && Array.isArray(p.outline) && p.outline.length >= 5 && (p.model || "").length >= 600 && (p.model || "").length <= 700; }));
 check("F2-12 TP54: ten ghi 50 diem; checklist 6 muc, co do dai 600-700 + van -다",
   TP[54].name.indexOf("50 điểm") >= 0 && TP[54].checklist.length === 6 && TP[54].checklist.some(function (c) { return c.indexOf("600–700") >= 0; }) && TP[54].checklist.some(function (c) { return c.indexOf("-다") >= 0; }));

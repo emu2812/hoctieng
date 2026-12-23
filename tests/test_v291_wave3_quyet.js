@@ -163,7 +163,8 @@ check("B6a-s6-dung-5-phong", b6.s6.filter(w => rooms.indexOf(w) >= 0).length ===
   "s6 có 10 thẻ = 5 phòng (" + b6.s6.filter(w => rooms.indexOf(w) >= 0).join(", ") + ") + 5 tính từ; s7 = " + b6.s7n + " đồ dùng");
 check("B6b-cau-moi-trang-chu-t5 (SUA v304 S1: trang chu viet gon — cau cu bo; ghi nhan Daily Vocabulary con o hero chao mung T5)", htmlSrc.includes("Lớp IELTS 0–3 (Daily Vocabulary): từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu") && !htmlSrc.includes("Nội dung tự soạn, dạy bằng tiếng Việt."));
 /* SUA 19/12 v308: T5_VOCAB md5 doi 373bae1c… -> 11102973… do Đợt A A4 them 126 vi du (ex+exv) cho 126 the thieu ex (s1:28, s3:24, s5:20, s6:10, s7:15, s9:15, s10:14); dong dai 9969->17390 ky tu; 4 khoi T5 con lai giu nguyen; pin moi ghi o scratch-v291/t5_pre.md5.
-   SUA 13/12 v299: T5_VOCAB md5 doi fae2b937… -> 373bae1c… do broad ɹ Agent B — da kiem: dong T5_VOCAB chi khac r->ɹ (28 ky tu ɹ; chuan hoa ɹ->r thi khop dong pre-B byte-for-byte, cung 9969 ky tu); 4 khoi T5 con lai giu nguyen. */
+   SUA 13/12 v299: T5_VOCAB md5 doi fae2b937… -> 373bae1c… do broad ɹ Agent B — da kiem: dong T5_VOCAB chi khac r->ɹ (28 ky tu ɹ; chuan hoa ɹ->r thi khop dong pre-B byte-for-byte, cung 9969 ky tu); 4 khoi T5 con lai giu nguyen.
+   SUA W2 v315: T5_VOCAB md5 doi 6fc64058… -> 926cc4de… do chuan hoa IPA 157 the sang My (95 the doi, dong ngan 17390->17360 ky tu); 4 khoi T5 con lai giu nguyen; pin moi ghi o scratch-v291/t5_pre.md5. */
 const t5pre = {};
 fs.readFileSync(path.join(ROOT, "scratch-v291", "t5_pre.md5"), "utf8").trim().split("\n").forEach(function (ln) {
   const m = ln.match(/(\S+) line=(\d+) md5=([0-9a-f]+)/); if (m) t5pre[m[1]] = m[3];

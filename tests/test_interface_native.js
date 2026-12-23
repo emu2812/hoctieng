@@ -56,14 +56,14 @@ async function main() {
     const tabs = [...w.document.querySelectorAll("#appSidebarNav .home-navbtn")].map(b => b.dataset.tab);
     check("N1 thu tu tab: roadmap ngay sau home (SUA v304 S1: mypath gop vao roadmap, khong con tab rieng), review -> native -> games -> mine (SUA v267: thu tu Bui chot 20:24 27/11 — home,roadmap,practice,review,native,games,mine,guide)", !tabs.includes("mypath") && tabs.indexOf("roadmap") === tabs.indexOf("home") + 1 && tabs.indexOf("native") === tabs.indexOf("review") + 1 && tabs.indexOf("games") === tabs.indexOf("native") + 1 && tabs.indexOf("mine") === tabs.indexOf("games") + 1, tabs.join(","));
     const nativeBtn = w.document.querySelector('#appSidebarNav [data-tab="native"] .sb-txt');
-    check("N2 nut tab hien dung ten 'Hoi thoai AI'", !!nativeBtn && nativeBtn.textContent.trim() === "Hội thoại AI");
+    check("N2 nut tab hien dung ten 'Hoi thoai AI'", !!nativeBtn && nativeBtn.textContent.trim() === "Luyện nói với AI");
   }
   // ---- 2. Trang moi: noi dung + 2 nut mo dung bai tro chuyen ----
   {
     const w = loadWindow({ loggedIn: true });
     goTab(w, "native");
     const app = w.document.querySelector("#app");
-    check("N3 trang moi co tieu de Hoi thoai AI", !!app.querySelector("h2") && app.querySelector("h2").textContent.includes("Hội thoại AI"));
+    check("N3 trang moi co tieu de Hoi thoai AI", !!app.querySelector("h2") && app.querySelector("h2").textContent.includes("Luyện nói với AI"));
     check("N4 trang moi neu ro hop dong: AI khong phai nguoi that + noi live chi tieng Anh + khong cham diem", txt(app).includes("không phải người thật") && txt(app).includes("CHỈ TIẾNG ANH") && txt(app).includes("không chấm điểm trong lúc nói"));
     check("N5 trang moi co ca 2 nut go tay + noi live", !!app.querySelector('[data-chat="type"]') && !!app.querySelector('[data-chat="voice"]'));
     check("N6 trang moi co dung 1 nut chinh la nut Gui nhanh (SUA 13/12 v300 N8/C-3.1: trang Hoi thoai AI them cua phan biet khach/thuong/VIP — VIP co the #nativeQuick + nut chinh #nativeQuickSend 'Gửi'; 2 lua chon go tay/noi live van ngang nhau, khong phai nut chinh)", app.querySelectorAll(".btn-primary").length === 1 && !!app.querySelector("#nativeQuickSend"));
@@ -79,7 +79,7 @@ async function main() {
     const w = loadWindow({});
     goTab(w, "roadmap");
     check("N10 Ban do khong con nut mo tro chuyen tai cho", !w.document.querySelector("#mapChatType") && !w.document.querySelector("#mapChatVoice"));
-    check("N11 (SUA v304 S1: cua AI da go khoi Lo trinh — AI chi con 1 cua la tab Hoi thoai AI) Ban do khong con nut #mapToNative; bam tab Hoi thoai AI o sidebar thi sang dung trang", !w.document.querySelector("#mapToNative") && (function () { click(w, '#appSidebarNav [data-tab="native"]'); return !!w.document.querySelector('#appSidebarNav [data-tab="native"].on') && (txt(w.document.querySelector("#app")) || "").includes("Hội thoại AI"); })());
+    check("N11 (SUA v304 S1: cua AI da go khoi Lo trinh — AI chi con 1 cua la tab Hoi thoai AI) Ban do khong con nut #mapToNative; bam tab Hoi thoai AI o sidebar thi sang dung trang", !w.document.querySelector("#mapToNative") && (function () { click(w, '#appSidebarNav [data-tab="native"]'); return !!w.document.querySelector('#appSidebarNav [data-tab="native"].on') && (txt(w.document.querySelector("#app")) || "").includes("Luyện nói với AI"); })());
     goTab(w, "practice");
     /* SUA 13/12 v300 N4: nut #speakToNative o cum Luyen nghe-nói-doc-viet (G3) bi park luc mo tab — mo cum truoc. */
     { const g3 = w.document.querySelector('#app details.g1-cluster[data-g6="G3"]'); if (g3) { g3.open = true; g3.dispatchEvent(new w.Event("toggle")); } }
@@ -88,7 +88,7 @@ async function main() {
     check("N13 nut Luyen tap -> Noi sang dung trang Giao tiep ban dia", !!stn && !!w.document.querySelector('#appSidebarNav [data-tab="native"].on'));
     goTab(w, "mine");
     /* SUA v304 S3: cua Hoi thoai AI da go khoi Ho so theo brief (checklist tung noi giu 1 link) — Ho so khong con muc "Tro chuyen voi AI" / duong cu "Luyen tap -> Noi"; cua AI duy nhat la tab "Hoi thoai AI" tren thanh tab. */
-    check("N14 Ho so khong con muc tro chuyen AI (S3 go cua AI khoi Ho so); cua AI duy nhat la tab Hoi thoai AI", !txt(w.document.querySelector("#app")).includes("Trò chuyện với AI") && !txt(w.document.querySelector("#app")).includes("vào Luyện tập → Nói") && (function () { w.eval("go('native')"); const ok = ((w.document.querySelector("#app h2") || {}).textContent || "") === "Hội thoại AI"; w.eval("go('mine')"); return ok; })());
+    check("N14 Ho so khong con muc tro chuyen AI (S3 go cua AI khoi Ho so); cua AI duy nhat la tab Hoi thoai AI", !txt(w.document.querySelector("#app")).includes("Trò chuyện với AI") && !txt(w.document.querySelector("#app")).includes("vào Luyện tập → Nói") && (function () { w.eval("go('native')"); const ok = ((w.document.querySelector("#app h2") || {}).textContent || "") === "Luyện nói với AI"; w.eval("go('mine')"); return ok; })());
     check("N15 toan bo text khong con cau 'Mo ngay qua Luyen tap -> Noi' cho tro chuyen", !(w.document.body.textContent || "").includes("Mở ngay qua Luyện tập → Nói"));
   }
   // ---- 4. Thanh ngon ngu + nut chinh tren moi man chinh ----
@@ -104,7 +104,7 @@ async function main() {
   // ---- 5. Cache len v30 khi day (SUA 01/11 dot day v30: bump cache v29 -> v30 cho ban day v30) ----
   {
     const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-    check("N18 sw.js da ielts-cache-v319 (SUA 05/11 lat cat Rong Lua v77: bump cache v76 -> v77; SUA 05/11 v76: bump cache v75 -> v76; SUA 05/11 dot v74: bump cache v73 -> v74; SUA 05/11 dot v73: bump cache v72 -> v73; SUA 05/11 dot v72: bump cache v71 -> v72; SUA 05/11 dot v71: bump cache v70 -> v71; SUA 04/11 dot go game v70: bump cache v69 -> v70; SUA 04/11 dot ve/animation 2D v69: bump cache v68 -> v69; SUA 04/11 dot can doi bo cuc v68: bump cache v67 -> v68; SUA 04/11 dot gan hub v67: bump cache v66 -> v67; SUA 04/11 dot UI trang chu + workspace: bump cache v65 -> v66; SUA 04/11 dot tab Giai tri: bump cache v63 -> v65; SUA 04/11 dot Bento v63: bump cache v62 -> v63; SUA 04/11 dot v59: bump cache v58 -> v59; SUA 04/11 dot v58: bump cache v57 -> v58; SUA 04/11 dot v57: bump cache v56 -> v57; SUA 04/11 dot v56: bump cache v55 -> v56; SUA 04/11 dot v55: bump cache v54 -> v55; SUA 04/11 dot v54: bump cache v53 -> v54; SUA 03/11 dot dan-xen v47: bump cache v46 -> v47; SUA 03/11 dot Parroto: bump cache v47 -> v48; SUA 03/11 dot do hoa Parroto 4: bump cache v48 -> v49; SUA dot game 03/11: bump cache v49 -> v50; SUA dot link game ngoai 03/11: bump cache v50 -> v51; SUA dot video 03/11: bump cache v51 -> v52; SUA 04/11 dot v53: bump cache v52 -> v53); SUA 11/12 v294: cache v293->v294", sw.includes("ielts-cache-v319"));
+    check("N18 sw.js da ielts-cache-v320 (SUA 05/11 lat cat Rong Lua v77: bump cache v76 -> v77; SUA 05/11 v76: bump cache v75 -> v76; SUA 05/11 dot v74: bump cache v73 -> v74; SUA 05/11 dot v73: bump cache v72 -> v73; SUA 05/11 dot v72: bump cache v71 -> v72; SUA 05/11 dot v71: bump cache v70 -> v71; SUA 04/11 dot go game v70: bump cache v69 -> v70; SUA 04/11 dot ve/animation 2D v69: bump cache v68 -> v69; SUA 04/11 dot can doi bo cuc v68: bump cache v67 -> v68; SUA 04/11 dot gan hub v67: bump cache v66 -> v67; SUA 04/11 dot UI trang chu + workspace: bump cache v65 -> v66; SUA 04/11 dot tab Giai tri: bump cache v63 -> v65; SUA 04/11 dot Bento v63: bump cache v62 -> v63; SUA 04/11 dot v59: bump cache v58 -> v59; SUA 04/11 dot v58: bump cache v57 -> v58; SUA 04/11 dot v57: bump cache v56 -> v57; SUA 04/11 dot v56: bump cache v55 -> v56; SUA 04/11 dot v55: bump cache v54 -> v55; SUA 04/11 dot v54: bump cache v53 -> v54; SUA 03/11 dot dan-xen v47: bump cache v46 -> v47; SUA 03/11 dot Parroto: bump cache v47 -> v48; SUA 03/11 dot do hoa Parroto 4: bump cache v48 -> v49; SUA dot game 03/11: bump cache v49 -> v50; SUA dot link game ngoai 03/11: bump cache v50 -> v51; SUA dot video 03/11: bump cache v51 -> v52; SUA 04/11 dot v53: bump cache v52 -> v53); SUA 11/12 v294: cache v293->v294", sw.includes("ielts-cache-v320"));
   }
   console.log("TONG: " + total + " PASS, " + fails + " FAIL");
   process.exit(fails ? 1 : 0);

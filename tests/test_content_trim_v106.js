@@ -73,7 +73,7 @@ function scanLiterals(src) {
 }
 async function main() {
   console.log("\n== 0: tinh + cache (theo sw.js hien tai v105d; day v106 thi bump) ==");
-  check("sw.js CACHE_VERSION dang la ielts-cache-v319; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v319"'));
+  check("sw.js CACHE_VERSION dang la ielts-cache-v320; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v320"'));
 
   console.log("\n== 1: quet chuoi — cum nguon/hedge cu khong con trong gia tri hien thi ==");
   const lits = scanLiterals(contentNewSrc);

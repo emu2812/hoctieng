@@ -72,3 +72,4 @@ test_video_apply_E2.js
 test_vocab_known_ai.js
 test_vocab_v108c.js
 test_writing_ai_only.js
+test_v315_w1g.js

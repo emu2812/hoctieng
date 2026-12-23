@@ -43,10 +43,10 @@ const SEED = { entrySkipped: true, track: "en", trackChosen: true, xp: 0, progre
 {
   const w = loadWindow(SEED);
   const d = w.eval("({v: __TEST_CONTENT.vocab.length, vc: __TEST_CONTENT.vocab.reduce((a,s)=>a+(s.cards||[]).length,0), ln: __TEST_CONTENT.listening.length, lp: __TEST_CONTENT.listeningPlus.length, rd: __TEST_CONTENT.reading.length, ch: RB_CHAPTER_MAP.length, c1: RB_CH1_STEPS.length, gate: RB_CH1_GATE_NEED})");
-  check("tu vung 574 bo / 13783 the (SUA 19/12 v308: 423/8552->574/13783 do Đợt A +151 bộ/+5.231 thẻ từ lõi EN; SUA 15/12 v303 L-08: 422/8532->423/8552 do bo 24 doi thanh bo chao hoi + bo cu doi thanh bo phu 422; SUA 07/12 v286: 8592->8532 do 4b gop 10 cap + xoa 1 ban sao EXPAND4; SUA 05/12 v284: 8579->8590 do +10 the so dem bo 421 + 1 the 'shambles' bo 371; SUA 28/11 v266 E11: +190 the; SUA 17/11 v213: +6 bo/120 the Band 0, 323->329 bo; SUA 03/12 v276: +44 bo/903 the EN C2 moi); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280); SUA 06/12 v285: EN +2 the bo 421", d.v === 574 && d.vc === 13783, JSON.stringify(d));
+  check("tu vung 574 bo / 13783 the (SUA 19/12 v308: 423/8552->574/13783 do Đợt A +151 bộ/+5.231 thẻ từ lõi EN; SUA 15/12 v303 L-08: 422/8532->423/8552 do bo 24 doi thanh bo chao hoi + bo cu doi thanh bo phu 422; SUA 07/12 v286: 8592->8532 do 4b gop 10 cap + xoa 1 ban sao EXPAND4; SUA 05/12 v284: 8579->8590 do +10 the so dem bo 421 + 1 the 'shambles' bo 371; SUA 28/11 v266 E11: +190 the; SUA 17/11 v213: +6 bo/120 the Band 0, 323->329 bo; SUA 03/12 v276: +44 bo/903 the EN C2 moi); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280); SUA 06/12 v285: EN +2 the bo 421", d.v === 574 && d.vc === 13785 /* SUA 23/12 v315 F5b: vc 13783->13785 do F5a +1 the recess bo 53 (13784->13785); F5b: drift co san (W1-G +1 the 'speciality') */, JSON.stringify(d));
   check("nghe ngan 266, nghe dai 174, truyen 204 (SUA 19/12 v308: 256/164/194->266/174/204 do +10 bai moi kho C2; SUA 14/12 v301 DU-EN-08: +3 bài đọc Band 5,0 (read:191-193), truyen 191->194; SUA 05/12 v284: nghe dai 156->164 do +8 bo S4, truyen 186->187 do +1 bai van hoa tranh luan; SUA 05/12 v282: nghe dai 146->156 do +10 bo Nghe dai §6.8; SUA 29/11 v266 W6: +4 bai Doc van hoa, 182->186; SUA 28/11 v266 E02: +8 bo completion; SUA 28/11 v266 E16: +13 bo reading; SUA 28/11 v265: +6 bo labelling); SUA 06/12 v285: Doc +4 bai van hoa v285-012", d.ln === 266 && d.lp === 174 && d.rd === 204, JSON.stringify(d));
-  check("14 chuong, chuong 1: 7 buoc / cong {need:6,total:7} (SUA 15/12 v303: 8->7 do bo buoc test; SUA 07/12 v286: gate 6 -> object {need:6,total:7} do inline index.html override RB_CH1_GATE_NEED)", d.ch === 14 && d.c1 === 7 && JSON.stringify(d.gate) === JSON.stringify({ need: 6, total: 7 }), JSON.stringify(d));
-  check("cache sw.js = v268 (SUA 20/11 v225: pin cache stale tu v59, cap nhat theo CACHE_VERSION hien tai; SUA 04/11 dot v59: bump cache v58 -> v59; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('ielts-cache-v319') >= 0);
+  check("18 chuong, chuong 1: 7 buoc / cong {need:6,total:7} (SUA 23/12 v315 F5b P2-S2-13: 14->18 chuong) (SUA 15/12 v303: 8->7 do bo buoc test; SUA 07/12 v286: gate 6 -> object {need:6,total:7} do inline index.html override RB_CH1_GATE_NEED)", d.ch === 18 && d.c1 === 7 && JSON.stringify(d.gate) === JSON.stringify({ need: 6, total: 7 }), JSON.stringify(d));
+  check("cache sw.js = v268 (SUA 20/11 v225: pin cache stale tu v59, cap nhat theo CACHE_VERSION hien tai; SUA 04/11 dot v59: bump cache v58 -> v59; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('ielts-cache-v320') >= 0);
 }
 
 /* (2) Du lieu MILESTONES */
@@ -73,8 +73,8 @@ const SEED = { entrySkipped: true, track: "en", trackChosen: true, xp: 0, progre
     out.tpOk = TP_STAGES.every((s, i) => !!MILESTONES.tp[i]);
     return out;
   })()`);
-  check("MILESTONES du 34 muc (EN 14, ZH 6, TC 6, TP 8) (SUA 20/12 v308 Dot B G2-TC: TC 4->6 do +200 speak, +960 listen)", d.total === 34 && d.en === 14 && d.zh === 6 && d.tc === 6 && d.tp === 8, JSON.stringify(d));
-  check("MILESTONES co ca 3 loai (noi/nghe/viet) (SUA 20/12 v308 Dot B G2-TC: speak 16->17, listen 9->10 do +200 speak, +960 listen)", d.kinds.speak === 17 && d.kinds.listen === 10 && d.kinds.write === 7 /* SUA 20/11 v225: +1 cot moc Noi Band 8,5 moi */, JSON.stringify(d.kinds));
+  check("MILESTONES du 38 muc (EN 18, ZH 6, TC 6, TP 8) (SUA 23/12 v315 F5b P2-S2-13: 34->38 do +4 cot moc chang dem/nang cao) (SUA 20/12 v308 Dot B G2-TC: TC 4->6 do +200 speak, +960 listen)", d.total === 38 && d.en === 18 && d.zh === 6 && d.tc === 6 && d.tp === 8, JSON.stringify(d));
+  check("MILESTONES co ca 3 loai (noi/nghe/viet) (SUA 23/12 v315 F5b P2-S2-13: speak 17->21 do 4 cot moc moi dung lai object chang goc Band 0/2,0/8,5 — deu loai Noi) (SUA 20/12 v308 Dot B G2-TC: speak 16->17, listen 9->10 do +200 speak, +960 listen)", d.kinds.speak === 21 && d.kinds.listen === 10 && d.kinds.write === 7 /* SUA 20/11 v225: +1 cot moc Noi Band 8,5 moi */, JSON.stringify(d.kinds));
   check("MILESTONES dung dang, dap an trong khoang", d.bad.length === 0, d.bad.join(" | "));
   check("khoa chang khop chang that ca 4 track", d.enBandsOk && d.zhOk && d.tcOk && d.tpOk, JSON.stringify({ en: d.enBandsOk, zh: d.zhOk, tc: d.tcOk, tp: d.tpOk }));
 }
@@ -127,7 +127,7 @@ function openAllLazy(w, tr) {
   /* 4a. Ban do EN: 13 nut cot moc */
   w.eval("go('roadmap')");
   openAllLazy(w, "en"); /* v170 N3: nut cot moc o than chuong nap luoi */
-  check("Ban do EN co 14 nut cot moc (SUA 20/11 v225: +1 nut cot moc Band 8,5 moi)", qa(w, "[data-ms]").length === 14, qa(w, "[data-ms]").length);
+  check("Ban do EN co 18 nut cot moc (SUA 23/12 v315 F5b P2-S2-13: 14->18 do +4 chang; SUA 20/11 v225: +1 nut cot moc Band 8,5 moi)", qa(w, "[data-ms]").length === 18, qa(w, "[data-ms]").length);
   check("nut cot moc EN ghi ro buoc cuoi cua chang", txt(w, "#app").indexOf("bước cuối của chặng") >= 0);
   /* 4b. Nhiem vu noi EN tron vong */
   w.eval("openLesson({type:'milestone', track:'en', stageKey:'Band 2,0'})");

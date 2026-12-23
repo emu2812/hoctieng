@@ -58,7 +58,7 @@ check("A6 120 the moi khong trung nhau (theo w, khong phan biet hoa/thuong)",
     newSets.forEach(function (s) { s.cards.forEach(function (c) { const k = c.w.toLowerCase(); if (seen[k]) dup++; seen[k] = 1; }); });
     return dup === 0; })());
 const enTotal = C.vocab.reduce(function (n, s) { return n + (s.cards || []).length; }, 0);
-check("A7 tong the EN toan kho = 13.783 (SUA 19/12 v308: 8.552 -> 13.783 do Đợt A them 5.231 the CEFR-J; SUA 05/12 v284: 8579->8590 do set 371 +1 shambles, set 421 +10 so thu tu) (SUA 03/12 v276: +903 the 44 bo EN C2 moi; SUA 28/11 v266 E11: +190 the; SUA 20/11 v225: +950 the 48 bo EN C2 moi); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280); SUA 06/12 v285: 8590->8592 do +2 the billion/one million bo 421 (v285-012/EN-NEW-03); SUA 07/12 v286: 8592->8532 (dedup buoc 3/4b; do lai runtime census 07/12: EN 8.532 the)", enTotal === 13783, "thuc te=" + enTotal);
+check("A7 tong the EN toan kho = 13.785 (SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; SUA 23/12 W1-G: 13.783 -> 13.784 do +1 the speciality bo 563; SUA 19/12 v308: 8.552 -> 13.783 do Đợt A them 5.231 the CEFR-J; SUA 05/12 v284: 8579->8590 do set 371 +1 shambles, set 421 +10 so thu tu) (SUA 03/12 v276: +903 the 44 bo EN C2 moi; SUA 28/11 v266 E11: +190 the; SUA 20/11 v225: +950 the 48 bo EN C2 moi); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280); SUA 06/12 v285: 8590->8592 do +2 the billion/one million bo 421 (v285-012/EN-NEW-03); SUA 07/12 v286: 8592->8532 (dedup buoc 3/4b; do lai runtime census 07/12: EN 8.532 the)", enTotal === 13785, "thuc te=" + enTotal);
 
 /* ---- B. HSK6 ---- */
 const hsk6Sets = C.zhVocab.filter(function (s) { return s.hsk === "HSK6"; });

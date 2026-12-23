@@ -107,15 +107,15 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
     !!th && ["Đã xong", "Đang học", "Chưa tới"].every(function (s) { return txt(th).indexOf(s) >= 0; }));
   const ch1CardTop = w.document.querySelector("#roadmapBox") ? w.document.querySelector("#roadmapBox").closest("section.card") : null; /* v170 N3: Chuong 1 o the tren */
   const chRows = app.querySelectorAll(".chapter-row");
-  check("EN (b1): đủ 13 hàng chương (v170 N3: Chương 1 ở thẻ trên, không lặp — 13 hàng + 1 thẻ = 14 chương) (SUA 20/11 v225: +1 hàng chương Band 8,5 mới)", chRows.length === 13, "got " + chRows.length);
+  check("EN (b1): đủ 17 hàng chương (v170 N3: Chương 1 ở thẻ trên, không lặp — 17 hàng + 1 thẻ = 18 chương) (SUA 23/12 v315 F5b P2-S2-13: +4 hàng chương đệm/nâng cao; SUA 20/11 v225: +1 hàng chương Band 8,5 mới)", chRows.length === 17, "got " + chRows.length);
   function bandCount(cls) { return Array.from(chRows).filter(function (r) { return r.classList.contains(cls); }).length; }
-  check("EN (b2): dải rừng 4-4-5 ở các hàng + thẻ Chương 1 là dải cửa rừng thứ 5 (v170 N3: hàng Band 0 bỏ, thẻ trên mang forest-band-1 — xem b7) (SUA 20/11 v225: +1 hang chuong Band 8,5 moi roi vao dai 3)",
-    bandCount("forest-band-1") === 4 && bandCount("forest-band-2") === 4 && bandCount("forest-band-3") === 5,
+  check("EN (b2): dải rừng 4-4-9 ở các hàng (SUA 23/12 v315 F5b P2-S2-13: 4-4-5 -> 4-4-9 do 4 chang moi (ci 9..17) roi vao dai 3 theo ham band theo vi tri index.html:10495; SUA 20/11 v225: +1 hang chuong Band 8,5 moi roi vao dai 3) + thẻ Chương 1 là dải cửa rừng thứ 5 (v170 N3: hàng Band 0 bỏ, thẻ trên mang forest-band-1 — xem b7) (SUA 20/11 v225: +1 hang chuong Band 8,5 moi roi vao dai 3)",
+    bandCount("forest-band-1") === 4 && bandCount("forest-band-2") === 4 && bandCount("forest-band-3") === 9,
     "b1=" + bandCount("forest-band-1") + " b2=" + bandCount("forest-band-2") + " b3=" + bandCount("forest-band-3"));
   check("EN (b3): chương đầu (Band 0, thẻ Chương 1 trên cùng) ở dải cửa rừng nắng",
     !!ch1CardTop && ch1CardTop.classList.contains("forest-band-1") && txt(ch1CardTop).indexOf("Chương 1") >= 0);
-  check("EN (b4): chương cuối (8,5) ở dải sương mờ bình minh (SUA 20/11 v225: chuong cuoi moi la Band 8,5, 13 hang)",
-    chRows.length === 13 && chRows[12].classList.contains("forest-band-3") && chRows[12].dataset.ch === "Band 8,5");
+  check("EN (b4): chương cuối (9,0) ở dải sương mờ bình minh (SUA 23/12 v315 F5b P2-S2-13: chuong cuoi moi la Band 9,0, 17 hang; SUA 20/11 v225: chuong cuoi moi la Band 8,5, 13 hang)",
+    chRows.length === 17 && chRows[16].classList.contains("forest-band-3") && chRows[16].dataset.ch === "Band 9,0");
   const depths = app.querySelectorAll(".trail-depth");
   check("EN (b5): đúng 2 mốc độ sâu", depths.length === 2, "got " + depths.length);
   check("EN (b6): mốc 1 'Lối mòn nắng', mốc 2 'Sương mờ bình minh'",
@@ -192,8 +192,8 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
   check("CSS (e3): ảnh rừng đã có trong precache sw.js (offline vẫn thấy rừng)",
     fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("assets/ronglua/rung-1.jpg") >= 0
     && fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("assets/ronglua/rung-3.jpg") >= 0);
-  check("cache (e4): sw.js đã bump ielts-cache-v319; SUA 11/12 v294: cache v293->v294",
-    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v319"') >= 0);
+  check("cache (e4): sw.js đã bump ielts-cache-v320; SUA 11/12 v294: cache v293->v294",
+    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v320"') >= 0);
 
   console.log("----");
   console.log("V114-TRAIL: " + pass + " PASS, " + fail + " FAIL");

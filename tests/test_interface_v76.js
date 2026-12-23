@@ -44,13 +44,13 @@ if (!evalOk) { console.log("TONG V76: " + pass + " PASS, " + fail + " FAIL"); pr
 
 try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const e2 = w.document.querySelector("#landEn"); if (e2) e2.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = true; saveState();"); /* SUA v304 S1: bo qua onboarding bang state */
-check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v319") >= 0);
+check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v320") >= 0);
 
 /* ---- A. Điều hướng mobile: MỘT điều hướng, nhãn nhất quán ---- */
 {
   const sbTxt = qa(w, "#appSidebarNav .home-navbtn .sb-txt").map(function (el) { return (el.textContent || "").trim(); });
   check("A1 (v182) thanh ben la dieu huong duy nhat, du 8 muc — thu tu Bui chot 20:24 27/11 (Hoi thoai AI truoc Tro choi; SUA v304 S1: bo tab Lo trinh ca nhan, gop vao The gioi cap do)",
-    JSON.stringify(sbTxt) === JSON.stringify(["Bắt đầu", "Thế giới cấp độ", "Luyện tập", "Ôn tập", "Hội thoại AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"]),
+    JSON.stringify(sbTxt) === JSON.stringify(["Bắt đầu", "Thế giới cấp độ", "Luyện tập", "Ôn tập", "Luyện nói với AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"]),
     sbTxt.join(" | "));
   check("A2 (v182) thanh ben du 8 muc, khong con Chu de, khong con hang chip tren #tabBar",
     sbTxt.length === 8 && !sbTxt.includes("Chủ đề") && !w.document.querySelector("#tabBar"),
@@ -149,11 +149,11 @@ openCluster(w, "G3"); /* SUA 13/12 v300 N4: the Noi o cum G3 bi park — mo truo
 check("C9 GỘP trỏ sang Giao tiếp bản địa: hết đoạn chữ trùng, chỉ còn nút 'Sang trang Giao tiếp bản địa'",
   !txt(w, "#practiceGrpSpeak").includes("Muốn nói tự do") && !!q(w, "#speakToNative"));
 openCluster(w, "G1"); openCluster(w, "G6"); /* SUA 13/12 v300 N4: bo tu o G1, tro giang o G6 */
-check("C10 bài học thật còn đủ v117: bộ từ + bài đọc + 3 thẻ chế độ (chép/truyện/podcast) + cửa Trò chuyện AI (SUA v304 S2: dictation gộp vào G3, G6 bỏ — chỉ còn link #s2AiLink/#s2AiGo sang tab Hội thoại AI)",
+check("C10 bài học thật còn đủ v117: bộ từ + bài đọc + 3 thẻ chế độ (chép/truyện/podcast) + cửa Trò chuyện AI (SUA v304 S2: dictation gộp vào G3, G6 bỏ — chỉ còn link #s2AiLink/#s2AiGo sang tab Luyện nói với AI)",
   qa(w, "[data-vocabset]").length > 0 && qa(w, "[data-skillread]").length > 0
   && qa(w, '[data-g6="G3"] [data-dictation]').length > 0 && !!q(w, "#practiceGrpStory") && !!q(w, "#practiceGrpPod")
   && !!q(w, "#s2AiLink") && !!q(w, "#s2AiGo"));
-check("C10b bấm link Trò chuyện AI sang đúng tab Hội thoại AI (SUA v304 S2: thay thẻ trợ giảng G6)",
+check("C10b bấm link Trò chuyện AI sang đúng tab Luyện nói với AI (SUA v304 S2: thay thẻ trợ giảng G6)",
   (function () { var g = q(w, "#s2AiGo"); if (!g) return false; g.click(); return ev(w, "curTab") === "native"; })());
 ev(w, "go('practice')");
 {
@@ -176,14 +176,14 @@ ev(w, "go('practice')");
   check("D1 CSS mobile ẩn spacer cạnh tranh chỗ + thu nút Gia sư AI còn icon",
     mq >= 0 && htmlSrc.indexOf(".tb-spacer{display:none}", mq) > mq && htmlSrc.indexOf("#tutorFloatBtn span{display:none}", mq) > mq);
 }
-check("D2 nút Gia sư AI còn đủ: icon 🤖 + chữ trong span + aria-label (v267 A-A6: nhãn mới 'Hỏi gia sư AI', sidebar 'Hội thoại AI' giữ nguyên)",
+check("D2 nút Gia sư AI còn đủ: icon 🤖 + chữ trong span + aria-label (v267 A-A6: nhãn mới 'Hỏi gia sư AI', sidebar 'Luyện nói với AI')",
   !!q(w, "#tutorFloatBtn") && !!q(w, "#tutorFloatBtn span") && txt(w, "#tutorFloatBtn span") === "Hỏi gia sư AI"
   && q(w, "#tutorFloatBtn").getAttribute("aria-label") === "Hỏi gia sư AI"
   && (q(w, "#tutorFloatBtn").textContent || "").indexOf("🤖") >= 0);
 check("D3 ô tìm kiếm thanh trên vẫn flex:1 (tự giãn khi spacer ẩn)",
   htmlSrc.indexOf(".app-topbar input{flex:1;min-width:0;max-width:420px}") >= 0 && !!q(w, "#tbSearchInp"));
 check("D3b v312 ô tìm kiếm khi mở vẫn giãn đủ rộng + thu gọn đúng luật (literal CSS mới đo thật sau sửa)",
-  htmlSrc.indexOf("body.tb-phone #tbSearchInp.tb-search-open{display:block;position:absolute;top:calc(100% + 8px);left:14px;right:14px;width:auto;max-width:none;min-height:44px") >= 0
+  htmlSrc.indexOf("body.tb-phone #tbSearchInp.tb-search-open{display:block;position:static;flex:1 1 100%;order:20;width:auto;max-width:none;min-height:44px") >= 0
   && htmlSrc.indexOf("body.tb-phone #tbSearchInp.tb-search-collapsed{display:none}") >= 0
   && htmlSrc.indexOf("body.tb-desktop #tbSearchInp{display:block}") >= 0
   && !!q(w, "#tbFlashBtn") && !!q(w, "#tbSearchBtn") && !!q(w, "#tbSearchInp"));

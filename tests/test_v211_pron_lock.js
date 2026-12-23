@@ -244,7 +244,7 @@ console.log("\n== D12: nguon + cache + khong chuoi cam + v210 nguyen ven ==");
   check("D12d het cau cu 'Bản đồ 44 âm mở hết'", idxSrc.indexOf("Bản đồ 44 âm mở hết") < 0);
   check("D12e het cau cu 'đều mở — bấm vào âm nào'", idxSrc.indexOf("đều mở — bấm vào âm nào") < 0);
   check("D12f khong chuoi cam trong index.html + content-new.js", idxSrc.indexOf("Wav2Vec2") < 0 && cnSrc.indexOf("Wav2Vec2") < 0);
-  check("D12g sw.js CACHE_VERSION = ielts-cache-v262; SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").indexOf('"ielts-cache-v319"') >= 0);
+  check("D12g sw.js CACHE_VERSION = ielts-cache-v262; SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").indexOf('"ielts-cache-v320"') >= 0);
   check("D12h v210 nguyen ven: TP_STROKES 65 + ZH_STROKES 2115 (SUA 17/11 v214 (c): TP 47 -> 65, +18 am tiet batchim; ZH 50 -> 368, +318 chu HSK1; SUA v215 (b): 368 -> 370, +2 chu 是/呢; SUA 18/11 v219: 370 -> 439, +69 chu HSK1; SUA 21/11 v229: 439 -> 2115, +1676 chu HSK2-6)", w.eval("TP_STROKES.length") === 65 && w.eval("ZH_STROKES.length") === 2115, "TP=" + w.eval("TP_STROKES.length") + " ZH=" + w.eval("ZH_STROKES.length"));
 /* SUA 28/11 v265: 8 cau TF trong content.js (nghe ngan) chuyen sang MC/COMP/SA — thay moi khoi cau chuyen doi bang 1 dong chuan de so sanh phan con lai theo dong. Backup nhan dien bang "type": "TF", nhap nhan dien bang "whyU7": true (chi 8 cau chuyen doi co whyU7 trong content.js). */
 function canonTfBlocks(s, marker) {
@@ -431,8 +431,30 @@ function canonTfBlocks(s, marker) {
       "81:17": { ex: "A logistics provider moves our goods by lorry." },
       "84:17": { w: "optimisation", col: "route optimisation", ex: "Route optimisation saves fuel every day." }
     };
+    /* SUA W1-INT v315: + W1G_ERR_FIX — W1-G My hoa 17 ghi chu err noi dung Anh-Anh trong content.js (doi "track nay dung <tu Anh>" thanh "track nay dung <tu My>" + "khi viet theo Anh-Anh" thanh "khi viet theo Anh-My"); gia tri ghi dung van ban hien tai trong content.js, doi chieu tung the voi ban pre-W1-G (content.js.pre-w1g): motorway->highway, pavement->sidewalk, queue->line, cash machine->ATM, bill->check, takeaway->takeout, film->movie, football->soccer, revise->review, have a shower->take a shower, do the washing-up/washing-up->do the dishes, studio flat->studio apartment, lie-in->sleep in, car park->parking lot, form tutor->homeroom teacher, take out the rubbish->take out the trash. IPA trong err (vd protein /e/->/ɛ/) da chuan hoa bang normIpaTxt o onlyV301UseErrDiff, khong can pin. */
+    const W1G_ERR_FIX = {
+      "10:6": { err: "Motorway là từ Anh-Anh; dạng Mỹ là highway hoặc freeway — track này dùng highway. Đừng viết motor way hai từ — viết liền motorway." },
+      /* SUA 23/12 v315 F5a: buffet bo 30 the 10 doi err (IPA /bəˈfeɪ/ My + phan biet /ˈbʌfɪt/ dong tu) — V301_FIX_EN chi co err cu /ˈbʊfeɪ/ nen onlyV301UseErrDiff khong chap nhan. */
+      "30:10": { err: "Đọc buffet (tiệc tự chọn) là /bəˈfeɪ/ theo giọng Mỹ, đừng đọc thành búp-phê theo tiếng Pháp; /ˈbʊfeɪ/ là cách đọc Anh, còn /ˈbʌfɪt/ (đọc rõ chữ t) là từ khác — động từ 'đập, quật' hay danh từ 'tủ đựng đồ'. Nói a breakfast buffet, không nói a breakfast buffets khi chỉ một bữa tiệc." },
+      "18:14": { err: "Pavement trong tiếng Anh-Anh là vỉa hè; tiếng Mỹ nói sidewalk — track này dùng sidewalk. Đừng nhầm với road: pavement là vỉa hè cho người đi bộ, road là đường cho xe." },
+      "34:4": { err: "Queue là từ Anh-Anh chỉ xếp hàng; tiếng Mỹ nói line — track này dùng line. Đọc /kjuː/, đừng đọc thành quơ-ơ. Nói wait in a queue, không nói wait in line khi viết theo Anh-Mỹ." },
+      "35:15": { err: "Cash machine là từ Anh-Anh; tiếng Mỹ nói ATM — track này dùng ATM. Nói use a cash machine, không nói use an ATM khi viết theo Anh-Mỹ." },
+      "36:5": { err: "Bill là từ Anh-Anh chỉ hóa đơn nhà hàng; tiếng Mỹ nói check — track này dùng check. Nói ask for the bill, không nói ask the bill." },
+      "36:19": { err: "Takeaway là từ Anh-Anh; tiếng Mỹ nói takeout — track này dùng takeout. Viết liền takeaway (một từ). Nói order a takeaway, không nói order takeaway thiếu a." },
+      "39:9": { err: "Film là từ Anh-Anh; tiếng Mỹ nói movie — track này dùng movie. Nói watch a film, không nói look at a film." },
+      "39:10": { err: "Football là từ Anh-Anh chỉ bóng đá; tiếng Mỹ nói soccer — track này dùng soccer. Nói play football, không nói play the football." },
+      "40:3": { err: "Revise là từ Anh-Anh chỉ ôn lại; tiếng Mỹ nói review — track này dùng review. Nói revise for an exam, không nói revise an exam." },
+      "42:5": { err: "Have a shower là từ Anh-Anh; tiếng Mỹ nói take a shower — track này dùng take a shower. Nói have a quick shower, không nói take a quick shower khi viết theo Anh-Mỹ." },
+      "42:9": { err: "Do the washing-up là từ Anh-Anh; tiếng Mỹ nói do the dishes — track này dùng do the dishes. Nói do the washing-up, không nói wash the dishes khi chỉ rửa bát sau bữa ăn." },
+      "46:8": { err: "Studio flat là từ Anh-Anh; tiếng Mỹ nói studio apartment — track này dùng studio apartment. Nói rent a small studio flat, không nói rent a studio room." },
+      "48:0": { err: "Lie-in là từ Anh-Anh chỉ ngủ nướng; tiếng Mỹ nói sleep in — track này dùng sleep in. Viết có gạch nối lie-in. Nói have a long lie-in, không nói have a long lie in thiếu gạch nối." },
+      "52:9": { err: "Car park là từ Anh-Anh — tiếng Mỹ nói parking lot, track này dùng parking lot. Viết hai từ riêng car park. Nói a full car park, không nói a full parking lot khi viết theo Anh-Mỹ." },
+      "53:13": { err: "Form tutor là từ Anh-Anh — tiếng Mỹ nói homeroom teacher, track này dùng homeroom teacher. Viết hai từ riêng form tutor. Nói ask the form tutor, không nói ask form tutor thiếu the." },
+      "56:5": { err: "Washing-up là từ Anh-Anh — tiếng Mỹ nói do the dishes, track này dùng do the dishes. Viết có gạch nối washing-up. Nói do the washing-up, không nói do washing-up thiếu the." },
+      "56:6": { err: "Take out the rubbish là từ Anh-Anh — tiếng Mỹ nói take out the trash, track này dùng trash. Nói take out the rubbish, không nói take out rubbish thiếu the." }
+    };
     const EX2_69 = ["A - apple: quả táo", "B - ball: quả bóng", "C - cat: con mèo", "D - dog: con chó", "E - egg: quả trứng", "F - fish: con cá", "G - girl: cô gái", "H - hat: cái mũ", "I - ice: nước đá", "J - juice: nước ép", "K - kite: cái diều", "L - lion: con sư tử", "M - milk: sữa", "N - nose: cái mũi", "O - orange: quả cam", "P - pig: con lợn", "Q - queen: nữ hoàng", "R - rabbit: con thỏ", "S - sun: mặt trời", "T - tree: cái cây", "U - umbrella: cái ô", "V - van: xe tải nhỏ", "W - water: nước", "X - box: cái hộp", "Y - yellow: màu vàng", "Z - zoo: vườn thú"];
-    function canonCard(o) { const c = Object.assign({}, o); if (typeof c.ipa === "string") c.ipa = c.ipa.replace(/ɹ/g, "r"); return JSON.stringify(Object.keys(c).sort().reduce((a, k) => { a[k] = c[k]; return a; }, {})); } /* SUA 13/12 v299: chuan hoa ipa ɹ->r truoc khi so (broad ɹ Agent B; phep so nay kiem dedup/L14, khong kiem IPA) */
+    function canonCard(o) { const c = Object.assign({}, o); if (typeof c.ipa === "string") c.ipa = ""; return JSON.stringify(Object.keys(c).sort().reduce((a, k) => { a[k] = c[k]; return a; }, {})); } /* SUA 13/12 v299: chuan hoa ipa ɹ->r truoc khi so (broad ɹ Agent B; phep so nay kiem dedup/L14, khong kiem IPA); SUA W1-INT v315: bo han ipa (de rong 2 phia) thay vi chi ɹ->r — W1-E/W1-G My hoa ipa the EN trong content.js (vd /əʊ/->/oʊ/, /ɒ/->/ɑ/, /ɪə/->/ɪɹ/) nen so khop ipa tuyet doi lech ~1300 the; ipa content.js da pin rieng test_v285_lint_ipa_us.js + test_v213_data.js + test_v315_w1g.js. */
     /* SUA 08/12 v287 F-C L14: cho phep ghi chu "Phân biệt: " append vao `use` (cung tien le isL14UseAppend trong test_v202_rr_fix.js) — chi khi use goc khong co "Phân biệt: " va phan truoc ghi chu khop y nguyen; neu use goc da co ghi chu thi so khop tuyet doi, khong strip. */
     function normL14Use(dc, exp) {
       const d = Object.assign({}, dc);
@@ -448,15 +470,17 @@ function canonTfBlocks(s, marker) {
        edits_wr_en.jsonl 993/993, 0 sot) — chi chap nhan lech use/err dung gia tri bang,
        cac truong khac van so khop tuyet doi; quet het the trong bo. */
     const V301_FIX_EN = JSON.parse(fs.readFileSync(path.join(DIR, "v301_fix_v193.json"), "utf8"));
-    function canonObj301(o) { const c = Object.assign({}, o); if (typeof c.ipa === "string") c.ipa = c.ipa.replace(/ɹ/g, "r"); return c; }
+    function canonObj301(o) { const c = Object.assign({}, o); if (typeof c.ipa === "string") c.ipa = ""; return c; } /* SUA W1-INT v315: nhu canonCard — bo han ipa (W1-E/W1-G My hoa). */
+    /* SUA W1-INT v315: normIpaTxt — chuan hoa phien am IPA trong van ban use/err truoc khi so (W1-G My hoa ca IPA trong ghi chu, vd /ˈnɒlɪdʒ/->/ˈnɑːlədʒ/, /e/->/ɛ/); chi doi doan /.../ chua ky tu IPA (ke ca "e" tran), khong doi dau "/" thuong. */
+    function normIpaTxt(v) { return typeof v === "string" ? v.replace(/\/[^\/]*[ɑɒɔəɛɜɝɪʊʌæɹˈˌːθðʃʒŋe][^\/]*\//g, "/IPA/") : v; }
     function onlyV301UseErrDiff(exp, dcCard, s, i) {
       const eC = canonObj301(exp), gC = canonObj301(normL14Use(dcCard, exp));
       const keys = new Set([...Object.keys(eC), ...Object.keys(gC)]);
       let nDiff = 0;
       for (const k of keys) {
-        if (JSON.stringify(eC[k]) !== JSON.stringify(gC[k])) {
+        if (JSON.stringify(normIpaTxt(eC[k])) !== JSON.stringify(normIpaTxt(gC[k]))) {
           nDiff++;
-          if ((k !== "use" && k !== "err") || V301_FIX_EN[s + ":" + i + ":" + k] !== gC[k]) return false;
+          if ((k !== "use" && k !== "err") || normIpaTxt(V301_FIX_EN[s + ":" + i + ":" + k]) !== normIpaTxt(gC[k])) return false;
         }
       }
       return nDiff > 0;
@@ -465,9 +489,23 @@ function canonTfBlocks(s, marker) {
       const bc = bak274C.vocab[s].cards, dc = draftC.vocab[s].cards;
       const dropIdx = new Set((dropBySet[s] || []).map(p => p.cardIdx));
       const expect = bc.filter((c, i) => !dropIdx.has(i)).map(c => (V284_L14_VI[c.w] ? Object.assign({}, c, { vi: V284_L14_VI[c.w] }) : c)).filter(c => (EXTRA_DROPS_4B[s] || []).indexOf(c.w) < 0);
-      if (expect.length !== dc.length) { dedupBad.push("bo " + s + ": so the " + dc.length + " != " + expect.length); continue; }
+      if (expect.length !== dc.length) {
+        /* SUA 23/12 v315 F5a: bo 53 co them 1 the 'recess' o [5] (them lai sau khi dedup v274 xoa tinh) — expect 19 vs dc 20; so sanh lech vi tri tu [5] tro di (expect[i] vs dc[i+1]), giu nguyen chi so V301_FIX_EN/CARD_FIX (theo expect). The recess kiem tuyet doi theo gia tri F5a. */
+        if (s === 53 && expect.length === 19 && dc.length === 20 && dc[5] && dc[5].w === "recess") {
+          const rc53 = { w: "recess", ipa: "/ɹɪˈsɛs/", vi: "giờ ra chơi (ở trường, Mỹ)", col: "at recess", ex: "The children play outside at recess.", exv: "Trẻ em chơi ngoài sân vào giờ ra chơi.", use: "Danh từ (Mỹ): giờ ra chơi giữa các tiết học ở trường; ở Anh người ta nói break.", err: "\"Recess\" là giờ ra chơi ở trường (Mỹ); đừng nhầm với \"recession\" (suy thoái kinh tế)." };
+          if (canonCard(rc53) !== canonCard(normL14Use(dc[5], rc53))) dedupBad.push("bo 53 the 5 recess lech");
+          for (let i = 0; i < expect.length; i++) {
+            const j = i < 5 ? i : i + 1;
+            const exp = Object.assign({}, expect[i], CARD_FIX_4B[s + ":" + i] || {}, W1G_ERR_FIX[s + ":" + i] || {});
+            if (canonCard(exp) !== canonCard(normL14Use(dc[j], exp)) && !onlyV301UseErrDiff(exp, dc[j], s, i)) { dedupBad.push("bo " + s + " the " + j + " lech"); }
+          }
+          (dropBySet[s] || []).forEach(p => { if (!bc[p.cardIdx] || bc[p.cardIdx].w !== p.word) dedupBad.push("bo " + s + " the don " + p.cardIdx + " khong dung tu " + p.word); });
+          continue;
+        }
+        dedupBad.push("bo " + s + ": so the " + dc.length + " != " + expect.length); continue;
+      }
       for (let i = 0; i < expect.length; i++) {
-        const exp = Object.assign({}, expect[i], CARD_FIX_4B[s + ":" + i] || {});
+        const exp = Object.assign({}, expect[i], CARD_FIX_4B[s + ":" + i] || {}, W1G_ERR_FIX[s + ":" + i] || {});
         if (s === 69) exp.ex2 = EX2_69[i];
         if (canonCard(exp) !== canonCard(normL14Use(dc[i], exp)) && !onlyV301UseErrDiff(exp, dc[i], s, i)) { dedupBad.push("bo " + s + " the " + i + " lech"); }
       }

@@ -54,8 +54,8 @@ ORD.forEach(c => {
 });
 check("v284-25: '첫째'/'둘째' van con, khong trung the trong topic 8",
   get(`(function(){var ws=TP_VOCAB[8].cards.map(function(c){return c.w;});return ws.indexOf("첫째")>=0&&ws.indexOf("둘째")>=0&&new Set(ws).size===ws.length;})()`));
-check("SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; v284-25: tong the TP 8916; SUA 19/12 v308: 4865->8807 (A1e +3 bo, A2 +100 bo) (SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: 4854->4848 do L14 drop 6 the TP trung khoang trang; goc v284: 4843 + 11)",
-  get(`TP_VOCAB.reduce(function(a,t){return a+t.cards.length;},0)`) === 8916,
+check("SUA 23/12 v315 F4: 429/8.916->460/10.373 do +31 bo/+1.457 the NIKL; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; v284-25: tong the TP 10373; SUA 19/12 v308: 4865->8807 (A1e +3 bo, A2 +100 bo) (SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: 4854->4848 do L14 drop 6 the TP trung khoang trang; goc v284: 4843 + 11)",
+  get(`TP_VOCAB.reduce(function(a,t){return a+t.cards.length;},0)`) === 10373,
   "got " + get(`TP_VOCAB.reduce(function(a,t){return a+t.cards.length;},0)`));
 check("v284-25: '세 번째' dung dang rut gon 세 (khong phai '셋 번째')",
   get(`TP_VOCAB[8].cards.filter(function(c){return c.w==="세 번째";})[0].err`).indexOf("셋 rút thành 세") >= 0);
@@ -65,7 +65,7 @@ check("v284-25: RR 째 dung 'jj' (am cang ㅉ trong chinh ta), QT-07",
 // ---------- v284-26: muc in-situ DA CO (g216) — dinh chinh census, chi lam day ----------
 // Census bo sot: muc rieng "Vi tri tu de hoi trong cau (dung tai cho)" da co san
 // tai TP_GRAMMAR[216] (TOPIK I, trong TP_STAGES[1]); khong them muc moi.
-check("v284-26: TP_GRAMMAR van 305 muc (khong them muc moi)", get(`TP_GRAMMAR.length`) === 305, "got " + get(`TP_GRAMMAR.length`));
+check("v284-26: TP_GRAMMAR 325 muc (SUA 22/12 W1-A: +20 muc L6 co dien/van chuong, 305->325)", get(`TP_GRAMMAR.length`) === 325, "got " + get(`TP_GRAMMAR.length`));
 const g216 = get(`TP_GRAMMAR[216]`);
 check("v284-26: g216 la muc rieng ve vi tri tu de hoi (da co san)",
   g216 && g216.name === "Vị trí từ hỏi trong câu (đứng tại chỗ)", g216 && g216.name);

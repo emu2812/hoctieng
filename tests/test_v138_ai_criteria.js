@@ -35,7 +35,7 @@ const cn = fs.readFileSync(DIR + "/content-new.js", "utf8");
 const sw = fs.readFileSync(DIR + "/sw.js", "utf8");
 
 // ---------- A. Tinh: chu da sua + cache ----------
-check("A1-cache sw.js 'ielts-cache-v319'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v319"') >= 0);
+check("A1-cache sw.js 'ielts-cache-v320'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v320"') >= 0);
 check("A2-khong con 'ielts-cache-v137' o 3 file", cnt(idx, "ielts-cache-v137") === 0 && cnt(cn, "ielts-cache-v137") === 0 && cnt(sw, "ielts-cache-v137") === 0);
 check("A3-khong chuoi cam o index.html", cnt(idx, "Wav" + "2Vec2") === 0); /* PIN-B3: literal cam go bang noi chuoi (QT-09) */
 check("A4-'4–5 tiêu chí' (gach en) = 0 lan ca 2 file", cnt(idx, "4–5 tiêu chí") === 0 && cnt(cn, "4–5 tiêu chí") === 0);

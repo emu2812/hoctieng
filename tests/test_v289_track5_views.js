@@ -1,6 +1,6 @@
 // test_v289_track5_views.js — pin hanh vi track 5 (Lop IELTS 0-3, Daily Vocabulary WEEK 1–3; cap nhat v305 dryrun).
 // Can cu: scratch-v288/track5/ARCH_MAP.md §1.3/§3.3/§5 + probe_t5_smoke.js (C2, 47 PASS 09/12/2026).
-// Phu: nut track t5 + chuyen track khong loi; 4 view t5 render; roadmap 3 chang/37 buoc;
+// Phu: nut track t5 + chuyen track khong loi; 4 view t5 render; roadmap 5 chang/70 buoc;
 // home "Buoc tiep theo" dung (p0 -> g0 -> c0 o cong 80%); 3 bai tranh du hotspot 15/14/11,
 // tra loi dung +1, sai hien dap an dung; SRS t5DueCards/t5DueCount (the EN khong lot vao t5);
 // 4 track cu van render binh thuong (home/roadmap moi track).
@@ -61,10 +61,10 @@ check("B1 home T5: chao moi + nut bat dau (nguoi moi: #t5EntryWelcome) hoac nut 
   (!!q("#t5EntryWelcome") || !!q("#t5NextCard")) &&
   (appText().indexOf("Bắt đầu học") >= 0 || appText().indexOf("Học tiếp") >= 0),
   "entry=" + !!q("#t5EntryWelcome") + " next=" + !!q("#t5NextCard"));
-check("B2 roadmap T5: WEEK 1 + WEEK 2 + WEEK 3, dung 37 nut buoc, cup 0/3 (SUA v304 S1: tuan khong phai hien tai thu thanh details nap luoi — mo truoc roi moi dem; v305: them WEEK 3)",
+check("B2 roadmap T5: WEEK 1 + WEEK 2 + WEEK 3 + WEEK 4 + ÔN TẬP, dung 70 nut buoc, cup 0/4 (SUA v304 S1: tuan khong phai hien tai thu thanh details nap luoi — mo truoc roi moi dem; v305: them WEEK 3; W2 v315: them WEEK 4 + on tap)",
   goTab("t5", "roadmap") === "ok" && appText().indexOf("WEEK 1") >= 0 &&
-  appText().indexOf("WEEK 2") >= 0 && appText().indexOf("WEEK 3") >= 0 && (function () { Array.from(w.document.querySelectorAll("[data-lazy-t5week]")).forEach(function (d) { if (!d.open) { d.open = true; d.dispatchEvent(new w.Event("toggle")); } }); return true; })() && qa("[data-t5step]").length === 37 &&
-  appText().indexOf("Đã qua 0/3 kiểm tra cuối tuần") >= 0,
+  appText().indexOf("WEEK 2") >= 0 && appText().indexOf("WEEK 3") >= 0 && appText().indexOf("WEEK 4") >= 0 && appText().indexOf("ÔN TẬP") >= 0 && (function () { Array.from(w.document.querySelectorAll("[data-lazy-t5week]")).forEach(function (d) { if (!d.open) { d.open = true; d.dispatchEvent(new w.Event("toggle")); } }); return true; })() && qa("[data-t5step]").length === 70 &&
+  appText().indexOf("Đã qua 0/4 kiểm tra cuối tuần") >= 0,
   "nut buoc=" + qa("[data-t5step]").length);
 check("B3 practice T5: du 5 nhom G1-G5 + 3 nut tranh + link AI 1 dong sang tab Native (SUA v304 S2: bo G6, thay bang #s2AiLink/#s2AiGo; SUA 13/12 v300 N4: 3 nut tranh (G1) bi park luc mo tab — mo het cum truoc roi moi kiem)",
   goTab("t5", "practice") === "ok" && (function () { ["G1", "G2", "G3", "G4", "G5"].forEach(function (g6) { var c = q('[data-g6="' + g6 + '"]'); if (c && !c.open) { c.open = true; c.dispatchEvent(new w.Event("toggle")); } }); return true; })() && qa("[data-g6]").length === 5 &&
@@ -146,11 +146,11 @@ check("D5 the t5 box>=5 duoc dem 'da thuoc' (t5KnownCount), the EN box 5 khong d
     ev("state.cards['t5:v0:2']={box:5,due:'2000-01-01'}; state.cards['s0:1']={box:5,due:'2000-01-01'};");
     return ev("t5KnownCount()") === 1 && ev("trackKnownCards89()") >= 0;
   })(), "t5Known=" + ev("t5KnownCount()"));
-check("D6 t5FreshCards: the da gap khong con la the moi (157 - so the da gap)",
-  ev("t5FreshCards().length") === 157 - 3, "fresh=" + ev("t5FreshCards().length"));
+check("D6 t5FreshCards: the da gap khong con la the moi (180 - so the da gap) (SUA 23/12 v315 W3-E: 177->180)",
+  ev("t5FreshCards().length") === 180 - 3, "fresh=" + ev("t5FreshCards().length"));
 
 /* ---------- E. 4 track cu van render binh thuong ---------- */
-[["en", "Band 0 → Band 2,0", "IELTS"], ["zh", "HSK", "HSK"], ["tc", "TOEIC", "TOEIC"], ["tp", "TOPIK", "TOPIK"]].forEach(function (t) { /* SUA v304 S1: marker home EN doi '44 âm' -> 'Band 0 → Band 2,0' (dong tien do 1 dong homeProgressLine) — '44 âm' chi con o nut chao mung nguoi moi that; muc D cua file nay seed the (state.cards non-empty) nen isNewUser()=false, home hien the tiep theo 'Kiem tra trinh do dau vao' thay vi man chao mung; dong tien do on dinh ca 2 trang thai. SUA 13/12 v300 B: EN home/roadmap #app khong con nut chuyen track 'Tiếng Anh · IELTS' (doi sang sidebar #sbTrackSwitch). */
+[["en", "Band 0 → Band 1,0", "IELTS"], ["zh", "HSK", "HSK"], ["tc", "TOEIC", "TOEIC"], ["tp", "TOPIK", "TOPIK"]].forEach(function (t) { /* SUA 23/12 v315 F5b: marker home EN 'Band 0 → Band 2,0' -> 'Band 0 → Band 1,0' do ban do 14->18 chang, chang ke Band 0 la Band 1,0 (yourJourneyInfo('en').next='Band 1,0'). SUA v304 S1: marker home EN doi '44 âm' -> 'Band 0 → Band 2,0' (dong tien do 1 dong homeProgressLine) — '44 âm' chi con o nut chao mung nguoi moi that; muc D cua file nay seed the (state.cards non-empty) nen isNewUser()=false, home hien the tiep theo 'Kiem tra trinh do dau vao' thay vi man chao mung; dong tien do on dinh ca 2 trang thai. SUA 13/12 v300 B: EN home/roadmap #app khong con nut chuyen track 'Tiếng Anh · IELTS' (doi sang sidebar #sbTrackSwitch). */
   check("E-home-" + t[0] + " render binh thuong", goTab(t[0], "home") === "ok" && appText().indexOf(t[1]) >= 0);
   check("E-roadmap-" + t[0] + " render binh thuong", goTab(t[0], "roadmap") === "ok" && appText().indexOf(t[2]) >= 0);
 });

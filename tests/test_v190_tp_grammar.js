@@ -97,7 +97,7 @@ const EXPECTED_NEW = [
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v319 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v319"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v320 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v320"') >= 0);
   check("A2 không còn ielts-cache-v189 trong sw.js", swSrc.indexOf("ielts-cache-v189") < 0);
   const noW2v = ["index.html", "sw.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 3 file", noW2v);
@@ -106,9 +106,9 @@ const EXPECTED_NEW = [
   const w = loadWindow();
   check("B0 eval không lỗi", !w.__evalErr, w.__evalErr);
   const G = w.__TPG;
-  check("B1 TP_GRAMMAR.length = 305 (SUA 27/11 v263: +102 muc TOPIK con thieu; SUA v259: +73 muc TOPIK con thieu)", G.length === 305, "got " + G.length); /* SUA v195: 86 -> 128 (+42 Kinh ngu/Thanh ngu); SUA v213: 128 -> 130 (+2) */
+  check("B1 TP_GRAMMAR.length = 325 (SUA 27/11 v263: +102 muc TOPIK con thieu; SUA v259: +73 muc TOPIK con thieu)", G.length === 325, "got " + G.length); /* SUA v195: 86 -> 128 (+42 Kinh ngu/Thanh ngu); SUA v213: 128 -> 130 (+2) */
   const quizTotal = G.reduce((n, g) => n + (g.quiz || []).length, 0);
-  check("B2 tổng quiz = 1830 (SUA 27/11 v263: +612; SUA v259: +438)", quizTotal === 1830, "got " + quizTotal); /* SUA v195: 516 -> 768 (+252); SUA v213: 768 -> 780 (+12) */
+  check("B2 tổng quiz = 1950 (SUA 27/11 v263: +612; SUA v259: +438)", quizTotal === 1950, "got " + quizTotal); /* SUA v195: 516 -> 768 (+252); SUA v213: 768 -> 780 (+12) */
   const wB = loadWindow(null, path.join(BASE, "backup-v190-pre", "content-new.js"));
   check("B3 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const GB = wB.__TPG;
@@ -148,11 +148,11 @@ function sameItem204(a, b) {
     (g.examples || []).forEach((e, j) => { if (!e.t || !e.s) shapeBad.push(i + ":ex" + j); });
     if (!Array.isArray(g.quiz) || g.quiz.length !== 6) shapeBad.push(i + ":quiz!=" + (g.quiz && g.quiz.length));
     (g.quiz || []).forEach((qq, j) => {
-      const wantOpts = (i === 29 || i === 32 || i === 38) ? 4 : 3; /* SUA 21/12 v310 GĐ3: quy tac 29/32/38 co 4 lua chon do Q1 lat cat them lua chon thu 4 */
+      const wantOpts = 3; /* SUA 23/12 v315 F5b S3-03: quiz TP 1.950 cau deu 3 lua chon (thiet ke v286); quy tac 29/32/38 khong con ngoai le 4 lua chon (SUA 21/12 v310 GĐ3 da het hieu luc) */
       if (!qq.q || !Array.isArray(qq.o) || qq.o.length !== wantOpts || typeof qq.a !== "number" || qq.a < 0 || qq.a > wantOpts - 1 || !qq.why) shapeBad.push(i + ":quiz" + j);
     });
   }
-  check("C1 58 mục mới đủ trường, level đúng, quiz đủ 6 câu x 3 lựa chọn (rieng quy tac 29/32/38: 4 lua chon do Q1 lat cat v310) + đáp án + why", shapeBad.length === 0, shapeBad.slice(0, 5).join(" | "));
+  check("C1 58 mục mới đủ trường, level đúng, quiz đủ 6 câu x 3 lựa chọn + đáp án + why (SUA 23/12 v315 F5b S3-03: quy tac 29/32/38 ve 3 lua chon, het ngoai le 4 lua chon v310)", shapeBad.length === 0, shapeBad.slice(0, 5).join(" | "));
   const needCheck = G.slice(28).filter(g => /cần đối chiếu giáo trình/.test(g.explain + g.rule));
   check("C2 0 mục mới ghi 'cần đối chiếu giáo trình'", needCheck.length === 0);
   const junk = G.slice(28).filter(g => /undefined|\[object|TODO/.test(JSON.stringify(g)));

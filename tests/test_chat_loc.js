@@ -76,12 +76,12 @@ function stepRowText(w, needle) {
 }
 
 // ---- Suite A: So tay chang + trang can-do ----
-console.log("\n== A: So tay chang 13 chuong + can-do ==");
+console.log("\n== A: So tay chang 18 chuong + can-do ==");
 {
   const w = loadWindow();
   click(w, '#appSidebarNav [data-tab="roadmap"]');
   openAllLazy(w, "en"); /* v170 N3: so tay chuong o than chuong nap luoi */
-  check("A1 du 14 the So tay chang (SUA 20/11 v225: +1 so tay chuong Band 8,5 moi)", w.document.querySelectorAll(".clGuidebook").length === 14, "found " + w.document.querySelectorAll(".clGuidebook").length);
+  check("A1 du 18 the So tay chang (SUA 23/12 v315 F5b: 14->18 do ban do 14->18 chang (them Band 1,0/1,5/8,0/9,0); SUA 20/11 v225: +1 so tay chuong Band 8,5 moi)", w.document.querySelectorAll(".clGuidebook").length === 18, "found " + w.document.querySelectorAll(".clGuidebook").length);
   const gb20 = w.document.querySelector('[data-cl-gb="Band 2,0"]');
   check("A2 So tay Band 2,0 co ngu phap tu soan", !!gb20 && gb20.textContent.includes("Thì hiện tại đơn cho thói quen"));
   check("A3 (dot don lon xon 25/10: chuong 2,0 da mo) So tay Band 2,0 khong con ghi dinh huong, khong chuong nao con ghi", !!gb20 && !gb20.textContent.includes("chỉ là định hướng") && ![...w.document.querySelectorAll(".clGuidebook")].some(g => g.textContent.includes("chỉ là định hướng")));

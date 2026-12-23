@@ -175,7 +175,7 @@ ev(w, "go('home')");
 check("A7 jsdom-phần-tĩnh: CSS nút Ôn từ/icon 🔍/ô mở đều ≥44px + badge phủ góc (đo px thật xem probe CDP gd2-1b/probe/)",
   htmlSrc.indexOf("#tbFlashBtn{white-space:nowrap;font-weight:700;background:#FF7A45;color:#fff;border-radius:999px;min-height:44px") >= 0
   && htmlSrc.indexOf("#tbFlashBtn{white-space:nowrap;font-weight:700;background:#FF7A45;color:#fff;border-radius:999px;min-height:44px;padding:10px 16px;font-size:15px;border:1.5px solid #E85D26;position:relative}") >= 0
-  && htmlSrc.indexOf("#tbFlashBadge{position:absolute;top:-6px;right:2px;") >= 0
+  && htmlSrc.indexOf("#tbFlashBadge{position:absolute;top:-10px;right:2px;") >= 0
   && htmlSrc.indexOf("pointer-events:none") >= 0
   && htmlSrc.indexOf("#tbFlashBadge[hidden]{display:none}") >= 0
   && htmlSrc.indexOf("#tbSearchBtn{min-width:44px;min-height:44px") >= 0

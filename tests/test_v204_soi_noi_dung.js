@@ -78,7 +78,7 @@ const draftSrc = {
   check("A0b backup window khong loi eval", !wb.__evalErr, wb.__evalErr);
 
   console.log("\n== A: cache + chuoi cam ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v319 (SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", /CACHE_VERSION = "ielts-cache-v319"/.test(draftSrc.sw));
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v320 (SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", /CACHE_VERSION = "ielts-cache-v320"/.test(draftSrc.sw));
   check("A2 0 chuoi Wav2Vec2 trong index/content-new/content.js", [draftSrc.index, draftSrc.cn, draftSrc.cjs].every(s => s.indexOf("Wav2Vec2") < 0));
 
   console.log("\n== B: V204-1 — 12 the ZH sai thanh dieu ==");
@@ -193,10 +193,10 @@ const draftSrc = {
 
   console.log("\n== I: V204-9 — 10 IPA EN ==");
   const V9 = [
-    ["distance learning", "/ˈdɪstəns ˌlɜːnɪŋ/"], ["pollution", "/pəˈluːʃən/"],
-    ["carbon footprint", "/ˌkɑːbən ˈfʊtpɹɪnt/"], ["recycle", "/ˌɹiːˈsaɪkəl/"],
-    ["passenger", "/ˈpæsɪndʒə/"], ["mountain", "/ˈmaʊntɪn/"], ["doctor", "/ˈdɒktə/"],
-    ["driver", "/ˈdɹaɪvə/"], ["medicine", "/ˈmedɪsən/"], ["blood pressure", "/ˈblʌd ˌpɹeʃə/"]
+    ["distance learning", "/ˈdɪstəns ˌlɝːnɪŋ/"], ["pollution", "/pəˈluːʃən/"], /* SUA 23/12 W1-G: GB -> My */
+    ["carbon footprint", "/ˌkɑːɹbən ˈfʊtˌpɹɪnt/"], ["recycle", "/ˌɹiːˈsaɪkəl/"], /* SUA 23/12 W1-G: GB -> My */
+    ["passenger", "/ˈpæsəndʒɚ/"], ["mountain", "/ˈmaʊntən/"], ["doctor", "/ˈdɑːktɚ/"], /* SUA 23/12 W1-G: GB -> My */
+    ["driver", "/ˈdɹaɪvɚ/"], ["medicine", "/ˈmɛdəsən/"], ["blood pressure", "/ˈblʌd ˌpɹɛʃɚ/"] /* SUA 23/12 W1-G: GB -> My */
   ];
   const v9bad = [];
   V9.forEach(([word, ipa]) => {
@@ -204,13 +204,13 @@ const draftSrc = {
     ev(w, "__C.vocab").forEach(s => (s.cards || []).forEach(c => { if (c.w === word) hits.push(c.ipa); }));
     if (!hits.length || hits.some(h => h !== ipa)) v9bad.push(word + " -> " + JSON.stringify(hits));
   });
-  check("I1 10/10 tu EN dung 1 dang IPA chuan en-GB", v9bad.length === 0, v9bad.join(" | "));
+  check("I1 10/10 tu EN dung 1 dang IPA chuan en-US (SUA 23/12 W1-G: GB -> My)", v9bad.length === 0, v9bad.join(" | "));
   /* SUA 02/12 v274: I2 doi sang kiem trong 2 file nhap (content.js + content-new.js) —
      standalone content.js da bi don trung (doctor o bo 26/66 bi xoa, ban giu o content-new.js
      bo 106 — I1 da xac nhan doctor /ˈdɒktə/ dung trong runtime), khong con la ban sao
      dong bo de doi chieu. */
   const v9bad2 = V9.filter(([, ipa]) => (draftSrc.cjs + draftSrc.cn).indexOf('"' + ipa + '"') < 0 && (draftSrc.cjs + draftSrc.cn).indexOf(ipa) < 0);
-  check("I2 10 IPA chuan cung co trong 2 file nhap (content.js + content-new.js)", v9bad2.length === 0, JSON.stringify(v9bad2));
+  check("I2 10 IPA chuan My cung co trong 2 file nhap (content.js + content-new.js) (SUA 23/12 W1-G: GB -> My)", v9bad2.length === 0, JSON.stringify(v9bad2));
 
   console.log("\n== J: V204-10 — khoang trang pinyin ZH ==");
   /* SUA 07/12 v286: J1 pin sang pinyin NOI LIEN theo S3-C (QĐ-0612-21(5), GB/T 16159) — T1 §3.8; gia tri do truc tiep tu nhap (jsdom): 公共汽车 4 the gōnggòngqìchē, 下雨 3 the xiàyǔ, 下雪/刮风/十字路口/洗脸/睡觉/半决赛 2 the moi, con lai 1 the. Rieng 刷牙 giu 2 the noi "shuāyá" (set 36, 60) + 1 the roi "shuā yá" (set 352 — the on xoan oc day 刷牙 la dong tu ly hop, tach duoc 刷了牙/刷刷牙; cach viet roi phan anh tinh ly hop, da doi chieu truong use cua the). */
@@ -238,14 +238,14 @@ const draftSrc = {
   check("L1 ZH[132] TIP: '哭起来 = bật khóc', khong con '看起来 = bắt đầu thấy'", tip132.indexOf("哭起来 = bật khóc") >= 0 && tip132.indexOf("看起来 = bắt đầu thấy") < 0, tip132.slice(0, 120));
 
   console.log("\n== M: V204-13 — 7 the IPA EN/TC lac chuan ==");
-  const V13EN = [["doze", "/dəʊz/"], ["slope", "/sləʊp/"], ["moment", "/ˈməʊmənt/"], ["opening", "/ˈəʊpnɪŋ/"]];
+  const V13EN = [["doze", "/doʊz/"], ["slope", "/sloʊp/"], ["moment", "/ˈmoʊmənt/"], ["opening", "/ˈoʊpənɪŋ/"]]; /* SUA 23/12 W1-G: GB -> My, khong con doi /oʊ/ -> /əʊ/ */
   const v13bad = [];
   V13EN.forEach(([word, ipa]) => {
     const hits = [];
     ev(w, "__C.vocab").forEach(s => (s.cards || []).forEach(c => { if (c.w === word) hits.push(c.ipa); }));
     if (!hits.length || hits.some(h => h !== ipa)) v13bad.push(word + " -> " + JSON.stringify(hits));
   });
-  check("M1 EN 4 the /oʊ/ My -> /əʊ/ en-GB", v13bad.length === 0, v13bad.join(" | "));
+  check("M1 EN 4 the giu /oʊ/ My (SUA 23/12 W1-G: khong doi sang /əʊ/ en-GB nua)", v13bad.length === 0, v13bad.join(" | "));
   const V13TC = [
     ["an emergency exit route", "ˈeɡzɪt"], ["to comply with safety regulations", "ˌɹeɡjəˈleɪʃnz"], ["a regulator notification duty", "ˈɹeɡjəleɪtɚ"] /* SUA 13/12 v299: r -> ɹ (broad ɹ Agent B) */ /* SUA 07/12 v286: ˈreɡjəleɪtə -> ˈreɡjəleɪtɚ (SYS-2 My hoa TC; du lieu moi /ə ˈreɡjəleɪtɚ ˌnoʊtɪfɪˈkeɪʃn ˈduːti/ la dung; T1 §3.5) */
   ];
@@ -260,7 +260,7 @@ const draftSrc = {
   let enOu = 0, tcOu = 0;
   ev(w, "__C.vocab").forEach(ss => (ss.cards || []).forEach(c => { if ((c.ipa || "").indexOf("oʊ") >= 0) enOu++; }));
   ev(w, "TC_VOCAB").forEach(ss => (ss.cards || []).forEach(c => { if ((c.ipa || "").indexOf("oʊ") >= 0) tcOu++; }));
-  check("M3 0 '/oʊ/' trong truong ipa cua EN (TC dung /oʊ/ la dung sau SYS-2 — 824 the TC; SUA 20/12 v308 Đợt C C2: 816->824 do +8 thẻ mới chứa /oʊ/ (post office, postcard, negotiator, takeover, roadmap, hole punch, take-home pay, bold); SUA 20/12 v308 G3a vong 2: 749 -> 816 do lai bang dung ham cua test tren cay sau G2 dedup (G3a do 856 tren sandbox pre-dedup))", enOu === 0 && tcOu === 824, "EN oʊ=" + enOu + " TC oʊ=" + tcOu);
+  check("M3 1.435 '/oʊ/' trong truong ipa cua EN — the cu + moi giong My (SUA 23/12 W1-G: 380 -> 1.435 do doi 8.552 the cu sang My, əʊ -> oʊ; SUA 22/12 W1-E: 0 -> 380 do dao nguoc G3a; TC dung /oʊ/ la dung sau SYS-2 — 824 the TC; SUA 20/12 v308 Đợt C C2: 816->824 do +8 thẻ mới chứa /oʊ/ (post office, postcard, negotiator, takeover, roadmap, hole punch, take-home pay, bold); SUA 20/12 v308 G3a vong 2: 749 -> 816 do lai bang dung ham cua test tren cay sau G2 dedup (G3a do 856 tren sandbox pre-dedup))", enOu === 1435 && tcOu === 824, "EN oʊ=" + enOu + " TC oʊ=" + tcOu);
 
   console.log("\n== N: V204-6 — xoay dap an luc nap trang ==");
   function distOf(list) {
@@ -361,13 +361,13 @@ const draftSrc = {
   const [zhS, zhC] = vocabCount(zhVocab);
   const [tcS, tcC] = vocabCount(ev(w, "TC_VOCAB"));
   const [tpS, tpC] = vocabCount(ev(w, "TP_VOCAB"));
-  check("SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; O1 vocab: EN 574/13783, ZH 441/9650, TC 469/6226, TP 429/8916 (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B (integrator): 6497->6154 do xoa 343 the trung headword (G2 fix_06), do lai runtime; SUA 19/12 v308: EN 423/8552 -> 574/13783, ZH 9649 -> 9650, TC 381/5473 -> 469/6497, TP 324/4865 -> 427/8807 do Đợt A; SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 20/11 v226: TC +29 bo/425 the moi; SUA 22/11 v235: TC +14 bo/200 the ETS/IIBC moi; SUA 23/11 v242: TC +4 bo/56 the Barron's 600 moi; SUA 20/11 v225: EN +48 bo/950 the C2 moi; SUA v213: EN +6 bo Band 0/+120 the chen o vi tri 303; ZH +10 bo/+200 the HSK6; SUA 18/11 v219: ZH +14 bo/+280 the HSK1 moi; SUA 19/11 v220: ZH +27 bo/+528 the HSK2 moi; SUA 19/11 v221: ZH +34 bo/+675 the HSK3 moi; SUA 19/11 v223: ZH +43 bo/+844 the HSK5 moi; SUA 19/11 v224: ZH +23 bo/+451 the HSK6 moi; SUA 21/11 v231: ZH +266 the lap bo mong, 8536 -> 8802; SUA 23/11 v243: ZH +842 the GF moi, 8802 -> 9644; SUA 28/11 v266 E11: EN +190 the; SUA 03/12 v276: EN +44 bo/903 the C2 moi); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280); TC 378/5645->381/5696 (+3 bo so dem v280); SUA 04/12 v281: TC 5696->5702 (+6 the so thu tu v281 vao bo 380); ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 05/12 v284: EN 8579->8590 (set 371 +1 shambles, set 421 +10 so thu tu), TC 5702->5706 (set 380 +4), TP 4843->4854 (set 8 +11); SUA 06/12 v285: EN +2 the bo 421; ZH +1 the 第一; TC +2 the stack/dozen (v285); SUA 07/12 v286: EN 8592->8532, TC 5708->5473 (dedup buoc 3/4b; do lai runtime census 07/12: EN 8.532 the, TC 5.473 the; ZH 9.647/TP 4.854 giu nguyen; SUA 08/12 v287: TP 4854->4848 (L14 drop 6 the TP trung khoang trang); SUA 14/12 v301 DU-C-13: ZH 9647->9649 (+2 thẻ 一千 HSK1 / 一万 HSK2)", enS === 574 && enC === 13783 && zhS === 441 && zhC === 9650 && tcS === 469 && tcC === 6226 && tpS === 429 && tpC === 8916, [enS, enC, zhS, zhC, tcS, tcC, tpS, tpC].join("/")); /* SUA 19/11 v222: 364 -> 401 bo, 6479 -> 7201 the (+37 bo/722 the HSK4 moi); SUA 19/11 v223: 401 -> 444 bo, 7201 -> 8045 the (+43 bo/844 the HSK5 moi); SUA 19/11 v224: 444 -> 467 bo, 8045 -> 8496 the (+23 bo/451 the HSK6 moi); SUA 20/11 v226: TC 290 -> 319 bo, 4350 -> 4775 the (+29 bo/425 the moi); SUA 21/11 v231: ZH 8536 -> 8802 (+266 the lap); SUA 23/11 v242: TC 374 -> 378 bo, 5589 -> 5645 the (+4 bo/56 the moi) */
+  check("SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; SUA 23/12 v315 F4: 429/8.916->460/10.373 do +31 bo/+1.457 the NIKL; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; O1 vocab: EN 574/13785, ZH 441/9650, TC 469/6227, TP 460/10373 (SUA 23/12 W1-G: EN 13.783 -> 13.784 do +1 the speciality; (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B (integrator): 6497->6154 do xoa 343 the trung headword (G2 fix_06), do lai runtime; SUA 19/12 v308: EN 423/8552 -> 574/13783, ZH 9649 -> 9650, TC 381/5473 -> 469/6497, TP 324/4865 -> 427/8807 do Đợt A; SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 20/11 v226: TC +29 bo/425 the moi; SUA 22/11 v235: TC +14 bo/200 the ETS/IIBC moi; SUA 23/11 v242: TC +4 bo/56 the Barron's 600 moi; SUA 20/11 v225: EN +48 bo/950 the C2 moi; SUA v213: EN +6 bo Band 0/+120 the chen o vi tri 303; ZH +10 bo/+200 the HSK6; SUA 18/11 v219: ZH +14 bo/+280 the HSK1 moi; SUA 19/11 v220: ZH +27 bo/+528 the HSK2 moi; SUA 19/11 v221: ZH +34 bo/+675 the HSK3 moi; SUA 19/11 v223: ZH +43 bo/+844 the HSK5 moi; SUA 19/11 v224: ZH +23 bo/+451 the HSK6 moi; SUA 21/11 v231: ZH +266 the lap bo mong, 8536 -> 8802; SUA 23/11 v243: ZH +842 the GF moi, 8802 -> 9644; SUA 28/11 v266 E11: EN +190 the; SUA 03/12 v276: EN +44 bo/903 the C2 moi); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280); TC 378/5645->381/5696 (+3 bo so dem v280); SUA 04/12 v281: TC 5696->5702 (+6 the so thu tu v281 vao bo 380); ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 05/12 v284: EN 8579->8590 (set 371 +1 shambles, set 421 +10 so thu tu), TC 5702->5706 (set 380 +4), TP 4843->4854 (set 8 +11); SUA 06/12 v285: EN +2 the bo 421; ZH +1 the 第一; TC +2 the stack/dozen (v285); SUA 07/12 v286: EN 8592->8532, TC 5708->5473 (dedup buoc 3/4b; do lai runtime census 07/12: EN 8.532 the, TC 5.473 the; ZH 9.647/TP 4.854 giu nguyen; SUA 08/12 v287: TP 4854->4848 (L14 drop 6 the TP trung khoang trang); SUA 14/12 v301 DU-C-13: ZH 9647->9649 (+2 thẻ 一千 HSK1 / 一万 HSK2)", enS === 574 && enC === 13785 && zhS === 441 /* SUA 23/12 W1-G: enC 13.783 -> 13.784 do +1 the speciality */ && zhC === 9650 && tcS === 469 && tcC === 6227 && tpS === 460 && tpC === 10373, [enS, enC, zhS, zhC, tcS, tcC, tpS, tpC].join("/")); /* SUA 19/11 v222: 364 -> 401 bo, 6479 -> 7201 the (+37 bo/722 the HSK4 moi); SUA 19/11 v223: 401 -> 444 bo, 7201 -> 8045 the (+43 bo/844 the HSK5 moi); SUA 19/11 v224: 444 -> 467 bo, 8045 -> 8496 the (+23 bo/451 the HSK6 moi); SUA 20/11 v226: TC 290 -> 319 bo, 4350 -> 4775 the (+29 bo/425 the moi); SUA 21/11 v231: ZH 8536 -> 8802 (+266 the lap); SUA 23/11 v242: TC 374 -> 378 bo, 5589 -> 5645 the (+4 bo/56 the moi) */
   function gramCount(g) { return [g.length, g.reduce((a, s) => a + (s.quiz || []).length, 0)]; }
   const [geS, geQ] = gramCount(ev(w, "__C.grammar"));
   const [gzS, gzQ] = gramCount(ev(w, "ZH_GRAMMAR"));
   const [gtcS, gtcQ] = gramCount(ev(w, "TC_GRAMMAR"));
   const [gtpS, gtpQ] = gramCount(ev(w, "TP_GRAMMAR"));
-  check("O2 grammar: EN 161/1386, ZH 428/2696, TC 58/348, TP 305/1830 (SUA 20/12 v310 F3: TC 52/312 -> 58/348, +6 muc g52-g57; SUA 19/12 v308: TC 40/240 -> 52/312 do Đợt A; SUA 20/11 v225: EN +12 muc/+120 cau C2 moi; SUA v218: ZH +242/+1452; SUA 23/11 v244: ZH +5/+138; SUA 25/11 v255: ZH +19 cau appendQuiz L4; SUA 27/11 v262: TC +5 muc/+30 cau; SUA 27/11 v263: TP +102 muc/+612 cau)", geS === 161 && geQ === 1386 && gzS === 428 && gzQ === 2696 && gtcS === 58 && gtcQ === 348 && gtpS === 305 && gtpQ === 1830, [geS, geQ, gzS, gzQ, gtcS, gtcQ, gtpS, gtpQ].join("/"));
+  check("O2 grammar: EN 161/1386, ZH 428/2696, TC 58/348, TP 325/1950 (SUA 20/12 v310 F3: TC 52/312 -> 58/348, +6 muc g52-g57; SUA 19/12 v308: TC 40/240 -> 52/312 do Đợt A; SUA 20/11 v225: EN +12 muc/+120 cau C2 moi; SUA v218: ZH +242/+1452; SUA 23/11 v244: ZH +5/+138; SUA 25/11 v255: ZH +19 cau appendQuiz L4; SUA 27/11 v262: TC +5 muc/+30 cau; SUA 27/11 v263: TP +102 muc/+612 cau)", geS === 161 && geQ === 1386 && gzS === 428 && gzQ === 2696 && gtcS === 58 && gtcQ === 348 && gtpS === 325 && gtpQ === 1950, [geS, geQ, gzS, gzQ, gtcS, gtcQ, gtpS, gtpQ].join("/"));
   check("O3 ZH_PH_STEPS 7 buoc x 6 cau quiz", ev(w, "ZH_PH_STEPS").length === 7 && ev(w, "ZH_PH_STEPS").every(s => (s.quiz || []).length === 6));
 
   console.log("\n== P: 0-diff vs backup-v204-pre (dap an dung + tap lua chon + why) ==");
@@ -432,7 +432,12 @@ const draftSrc = {
     "TPg[54].q0", "TPg[54].q1", "TPg[54].q2", "TPg[54].q3", "TPg[54].q4", "TPg[54].q5", "TPg[54].meta", "TPg[27].meta",
     "TPg[79].q3", "TPg[79].meta", "TPg[124].q1", "TPg[124].meta",
     /* SUA 20/12 v310: +1 diff da duyet — TPg[0].q0 sua lua chon sai "저는 선생님예요." -> "저는 선생님이에요." + why (NIKL 제26항: 선생님 ket thuc ㅁ nen 이에요, khong phai 예요); dap an dung [1] giu nguyen. */
-    "TPg[0].q0"]);
+    "TPg[0].q0",
+    /* SUA 23/12 v315 F5b S3-03: +20 key quiz TP bo distractor kem hop ly nhat (gi1/gi3/gi29/gi32/gi38, moi cau bo 1 lua chon sai, giu nguyen cau hoi + dap an dung + why — do bang probe_v204_diff.js: 20/20 sameQ/sameA/sameWhy, chi tap lua chon doi): TPg[1].q0/q2/q3/q4/q5, TPg[3].q0-q5, TPg[29].q0/q2, TPg[32].q1/q2/q3, TPg[38].q0/q2/q3/q4. */
+    "TPg[1].q0", "TPg[1].q2", "TPg[1].q3", "TPg[1].q4", "TPg[1].q5",
+    "TPg[3].q0", "TPg[3].q1", "TPg[3].q2", "TPg[3].q3", "TPg[3].q4", "TPg[3].q5",
+    "TPg[29].q0", "TPg[29].q2", "TPg[32].q1", "TPg[32].q2", "TPg[32].q3",
+    "TPg[38].q0", "TPg[38].q2", "TPg[38].q3", "TPg[38].q4"]);
   keys.forEach(k => {
     if (isExcl(k)) return;
     // SUA v213: muc moi chi co o nhap (ENg[148], ZHg[157..180], TCg[34], TPg[128..129])

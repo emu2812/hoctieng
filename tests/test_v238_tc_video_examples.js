@@ -84,7 +84,8 @@ let tcMapBad = [], tcDetailBad = [], tcSenBad = [], tcSenLineBad = [], tcVidBad 
 SYMS.forEach(function (s) {
   openPron(s, 0, { tcStep: "p0" });
   const h0 = appHtml();
-  const p = ev("phEntry('" + s + "')");
+  /* SUA v315 F5c: oracle phai dung tcSym nhu runtime (renderPronLesson/gd23) — phEntry(ky hieu Anh) tra ve bai GB, khong phai bai My TC_PH_US moi thay. */
+  const p = ev("phEntry(tcSym('" + s + "'))");
   const tcW = ev("TC_PH_ALL_EXAMPLES[tcSym('" + s + "')]"); /* SUA 07/12 v286: SYS-2 doi key TC_PH_* sang ky hieu My + tcSym() (fix_SYS2.md §4); test cu doc truc tiep bang ky hieu Anh (i:, əʊ...) -> undefined -> crash o Q3 */
   const tcVi = ev("phExampleVi('" + s + "', true)");
   const tcPhr = ev("TC_PH_PHRASES[tcSym('" + s + "')]"); /* SUA 07/12 v286: nhu tren — runtime dung TC_PH_PHRASES[tcSym(sym)] (index.html:17199/17287), test phai dung tcSym nhu runtime */
@@ -121,8 +122,8 @@ check("c1 Ban do TC sub0: 43 nut deu hien tu TOEIC (SUA 07/12 v286: 44->43 do R6
 check("c2 Sub0 TC: 'Tu vi du' + tieu de lon la tu TOEIC", tcDetailBad.length === 0, tcDetailBad.slice(0, 6).join(" | "));
 check("c3 Sub0 TC: co 'Vi du cong so:' = tcSen + tcSenVi", tcSenBad.length === 0, tcSenBad.slice(0, 6).join(" | "));
 check("c4 Sub0 TC: p.sen chi o dung dong 'Cau mau:' (v237-fix), dung 1 lan", tcSenLineBad.length === 0, tcSenLineBad.slice(0, 6).join(" | "));
-check("c5 Sub0 TC: iframe giu nguyen video Dan Hauer (p.vid)", tcVidBad.length === 0, tcVidBad.slice(0, 6).join(" | "));
-check("c6 Sub0 TC: caption video ghi dung ten kenh that + dung am", tcCapBad.length === 0, tcCapBad.slice(0, 6).join(" | "));
+check("c5 Sub0 TC: iframe dung video My TC (p.vid, SUA v315 F5c)", tcVidBad.length === 0, tcVidBad.slice(0, 6).join(" | "));
+check("c6 Sub0 TC: caption video ghi dung ten kenh My that + dung am (SUA v315 F5c)", tcCapBad.length === 0, tcCapBad.slice(0, 6).join(" | "));
 check("c7 Sub0 TC: co nut Nghe tu vi du + Nghe cau cong so", tcHearBad.length === 0, tcHearBad.slice(0, 6).join(" | "));
 check("c8 Sub0 TC: quiz shadowing 4 cau, dap an TOEIC, 0 lua chon EN", tcQBad.length === 0, tcQBad.slice(0, 8).join(" | "));
 
@@ -178,7 +179,7 @@ rowsTc.forEach(function (r) {
   if (r.body.indexOf("Câu công sở:") < 0 || r.body.indexOf(p.tcSen) < 0 || r.body.indexOf(p.tcSenVi) < 0) gTcSenBad.push(r.sym + ": thieu 'Câu công sở:' + tcSen/tcSenVi");
   if (r.body.indexOf("video riêng âm /" + r.sym + "/ (" + p.vch + ")") < 0) gTcSegBad.push(r.sym + ": thieu segTxt '" + p.vch + "'");
 });
-check("e2 gd23 TC: du 44 dong, moi dong hien dung tu TOEIC", rowsTc.length === 44 && gTcWBad.length === 0, "rows=" + rowsTc.length + " " + gTcWBad.slice(0, 6).join(" | "));
+check("e2 gd23 TC: du 43 dong, moi dong hien dung tu TOEIC (SUA 23/12 W1-INT (W1-B3): 44->43 do TC con 43 am My, /ɒ/ da gop)", rowsTc.length === 43 && gTcWBad.length === 0, "rows=" + rowsTc.length + " " + gTcWBad.slice(0, 6).join(" | "));
 check("e3 gd23 TC: moi dong co 'Cau cong so:' = tcSen + tcSenVi", gTcSenBad.length === 0, gTcSenBad.slice(0, 6).join(" | "));
 check("e4 gd23 TC: moi dong giu 'video rieng am /x/ (ten kenh that)'", gTcSegBad.length === 0, gTcSegBad.slice(0, 6).join(" | "));
 ev("state.track = 'en'; saveState();");
@@ -203,7 +204,7 @@ check("e6 gd23VideoUnknownHTML() khong tham so: giu dang EN cu", gd23Rows(ev("gd
   ev("openLesson({ type: 'videoUnknown' })");
   await sleep(30);
   let boxTc = q("#videoUnknownBox");
-  check("f1 gd23 TC render that: co #videoUnknownBox, 44 nut danh dau", !!boxTc && qa("[data-vmark]").length === 44, "btns=" + qa("[data-vmark]").length);
+  check("f1 gd23 TC render that: co #videoUnknownBox, 43 nut danh dau (SUA 23/12 W1-INT (W1-B3): 44->43 do TC con 43 am My)", !!boxTc && qa("[data-vmark]").length === 43, "btns=" + qa("[data-vmark]").length);
   const rowM = qa("#videoUnknownBox p").filter(function (el) { return norm(el.textContent).indexOf("Âm /m/ —") === 0; })[0];
   check("f2 gd23 TC render that: dong /m/ hien 'merger' + tcSen", !!rowM && rowM.textContent.indexOf("merger") >= 0 && rowM.textContent.indexOf("We have a meeting at nine.") >= 0, rowM ? norm(rowM.textContent).slice(0, 120) : "no row");
   ["m", "s", "i:"].forEach(function (s) {

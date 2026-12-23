@@ -94,7 +94,7 @@ for (const tr of ["en", "zh", "tc", "tp"]) {
   /* SUA v304 S3: Format thi doi khoi G4 sang trang Chuan tham chieu (#stdFormat, 6 khoi .qblock); G4 khong con details/qblock Format. */
   check("T1 G4 khong con details 'Format thi hiện tại'", g4 && ![...g4.querySelectorAll("details")].some(d => (d.querySelector("summary") || {}).textContent.includes("Format thi hiện tại")));
   check("T1 G4 khong con qblock Format thi (con 1 .qblock 'Thi thu dung format' — ghi chu thi thu, khong phai khoi Format thi)", g4 && ![...g4.querySelectorAll(".qblock")].some(function (b) { return (b.textContent || "").includes("Format thi"); }));
-  check("T1 Format thi o trang Chuan tham chieu: 24 khoi .qblock (SUA 19/12 v308: 6->24 do Đợt A A3 them khoi Format 3 track (TC/ZH/TP moi track 6 muc, BK_FORMAT_* moi 6; IELTS giu 6)", (function () { const w2 = loadWindow(); guest(w2, "en"); w2.eval("go('standards');"); const f = q(w2, "#stdFormat"); return f ? f.querySelectorAll(".qblock").length === 24 : false; })(), "stdFormat qblock");
+  check("T1 Format thi o trang Chuan tham chieu: 29 khoi .qblock (SUA 19/12 v308: 6->24 do Đợt A A3 them khoi Format 3 track (TC/ZH/TP moi track 6 muc, BK_FORMAT_* moi 6; IELTS giu 6; W1-D U9: +5 khoi General Training)", (function () { const w2 = loadWindow(); guest(w2, "en"); w2.eval("go('standards');"); const f = q(w2, "#stdFormat"); return f ? f.querySelectorAll(".qblock").length === 29 : false; })(), "stdFormat qblock");
   check("T1 khong con qblock Format thi le ngoai details", g4 && [...g4.querySelectorAll(":scope > .qblock")].length === 0);
   const g2 = q(w, '[data-g6="G2"]');
   check("T2 G2 khong con details loi 'Band X · N lỗi'", g2 && !/Band [0-9],[0-9] · [0-9]+ lỗi/.test(g2.textContent) && !/Band 0 · 2 lỗi/.test(g2.textContent));
@@ -148,7 +148,7 @@ for (const tr of ["en", "zh", "tc", "tp"]) {
   check("T8 [" + tr + "] khong con the Dong vai AI rieng", !q(w, "#roleplayAICard" + tr));
   check("T8 [" + tr + "] khong con nut Tro giang [data-spectutor] trong Luyen tap", qa(w, "[data-spectutor]").length === 0, qa(w, "[data-spectutor]").length);
   check("T8 [" + tr + "] con link AI #s2AiLink/#s2AiGo sang tab Hoi thoai AI", !!q(w, "#s2AiLink") && !!q(w, "#s2AiGo"));
-  check("T8 [" + tr + "] bam #s2AiGo sang tab Hoi thoai AI", (function () { const b = q(w, "#s2AiGo"); if (!b) return false; b.click(); const ok = (w.document.querySelector("#app").textContent || "").indexOf("Hội thoại AI") >= 0 || (w.document.querySelector("#app h2") || {}).textContent === "Hội thoại AI"; w.eval("go('practice');"); return ok; })());
+  check("T8 [" + tr + "] bam #s2AiGo sang tab Hoi thoai AI", (function () { const b = q(w, "#s2AiGo"); if (!b) return false; b.click(); const ok = (w.document.querySelector("#app").textContent || "").indexOf("Luyện nói với AI") >= 0 || (w.document.querySelector("#app h2") || {}).textContent === "Luyện nói với AI"; w.eval("go('practice');"); return ok; })());
 }
 {
   const w = loadWindow();

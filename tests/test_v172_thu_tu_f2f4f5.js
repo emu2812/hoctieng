@@ -250,7 +250,7 @@ async function zhQuizNext(w) { const nx = q(w, "#zhQuizNext"); if (nx) { nx.clic
 
 (async function () {
   /* ---------- C0. Cache + cam chuoi cam ---------- */
-  check("c0-cache-v172 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v319") >= 0, "sw.js co v263");
+  check("c0-cache-v172 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v320") >= 0, "sw.js co v263");
   check("c0-cache-v171-absent", swSrc.indexOf("ielts-cache-v171") < 0, "sw.js khong con v171");
   check("c0-no-wav2vec2", htmlSrc.indexOf("Wav2Vec"+"2") < 0 && contentNewSrc.indexOf("Wav2Vec"+"2") < 0, "khong co chuoi cam trong index/content-new");
 
@@ -312,7 +312,7 @@ async function zhQuizNext(w) { const nx = q(w, "#zhQuizNext"); if (nx) { nx.clic
       bExpect[i].forEach(function (bid) { const m = ev(w, "tpStepMeta('" + bid + "')"); if (!m || m.kind !== "sandhi") onePerStage = false; });
     }
     check("f4-one-per-stage", onePerStage, "b0 o chang 1, chang 2 khong co buoc bien am, b1-b6 moi chang 3-8 dung 1 buoc, meta kind=sandhi");
-    check("f4-totals-981" /* SUA 21/12 v311: chang 1 152->153 do bo moi v428, tong 980->981; SUA 19/12 v308: Đợt A phan bo lai chang TP: 13,144,132,50,105,116,165,155 -> 13,152,138,50,139,168,165,155, tong 880 -> 980; SUA 29/11 v268 (TRIAGE w-t2-en-b): L16 can bang lai chang TP: 13,144,132,50,105,116,165,155 -> 15,146,134,52,103,114,163,153, tong van 880; SUA 02/12 v275: gom lai 3/chang 4-7, tro ve 13,144,132,50,105,116,165,155; SUA 29/11 v266 W6: 868->880, +12 van hoa; SUA 29/11 v266 W5: 863->868 */, ev(w, "TP_STAGES.map(function(s){return s.steps.length;}).join(',')") === "13,153,138,50,139,168,165,155" && ev(w, "TP_STAGES.reduce(function(a,s){return a+s.steps.length;},0)") === 981, "tong TP 880->981 (13,153,138,50,139,168,165,155) (SUA 19/12 v308: Đợt A phan bo lai chang TP)");
+    check("f4-totals-1001" /* SUA 21/12 v311: chang 1 152->153 do bo moi v428, tong 980->981; SUA 22/12 W1-A: 981->1001; SUA 19/12 v308: Đợt A phan bo lai chang TP: 13,144,132,50,105,116,165,155 -> 13,152,138,50,139,168,165,155, tong 880 -> 980; SUA 29/11 v268 (TRIAGE w-t2-en-b): L16 can bang lai chang TP: 13,144,132,50,105,116,165,155 -> 15,146,134,52,103,114,163,153, tong van 880; SUA 02/12 v275: gom lai 3/chang 4-7, tro ve 13,144,132,50,105,116,165,155; SUA 29/11 v266 W6: 868->880, +12 van hoa; SUA 29/11 v266 W5: 863->868 */, ev(w, "TP_STAGES.map(function(s){return s.steps.length;}).join(',')") === "13,153,138,50,139,168,165,175" && ev(w, "TP_STAGES.reduce(function(a,s){return a+s.steps.length;},0)") === 1001, "tong TP 880->1001 (13,153,138,50,139,168,165,175) (SUA 19/12 v308: Đợt A phan bo lai chang TP)");
     /* Duong nguoi dung: mo Ban do TP -> bam buoc b0 -> bai bien am mo ra, nghe + quiz + xong bai. */
     switchTrack(w, "tp"); await tick(60);
     clickTab(w, "roadmap"); await tick(80);
