@@ -210,7 +210,7 @@ function trajPaths(svgEl) {
 
 (async function () {
   // ---------- A: tinh + cong cham ----------
-  check("A0 sw.js CACHE_VERSION la ielts-cache-v319; SUA 11/12 v294: cache v293->v294 (SUA 13/12 v300: v299->v300 — SUA bulk bump cu da thay nham ca slot phu dinh thanh v300/v300, sua lai thanh v300 co + v299 vang)", swSrc.indexOf('"ielts-cache-v319"') >= 0 && swSrc.indexOf('"ielts-cache-v304"') < 0);
+  check("A0 sw.js CACHE_VERSION la ielts-cache-v320; SUA 11/12 v294: cache v293->v294 (SUA 13/12 v300: v299->v300 — SUA bulk bump cu da thay nham ca slot phu dinh thanh v300/v300, sua lai thanh v300 co + v299 vang)", swSrc.indexOf('"ielts-cache-v320"') >= 0 && swSrc.indexOf('"ielts-cache-v304"') < 0);
   check("A1 htmlSrc KHONG chua wav2vec2 (W2V TAT)", htmlSrc.indexOf("wav2vec2") < 0 && htmlSrc.indexOf("Wav" + "2Vec2") < 0); /* SUA v304: literal cam go bang noi chuoi (QT-09) */
   check("A2 htmlSrc KHONG chua transformers.js/onnxruntime", htmlSrc.indexOf("transformers.js") < 0 && htmlSrc.indexOf("onnxruntime") < 0);
   check("A3 htmlSrc KHONG con 'Khớp khẩu hình'", htmlSrc.indexOf("Khớp khẩu hình") < 0);

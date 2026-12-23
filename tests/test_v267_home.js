@@ -44,7 +44,7 @@ function countSub(s, sub) { return s.split(sub).length - 1; }
 
 // ---------- 0. Source: khong co chuoi cam, khong bump cache (song pin moi lam) ----------
 check("0.1 khong co chuoi cam (QT-09)", htmlSrc.indexOf("Wav" + "2Vec2") < 0);
-check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v319"'));
+check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v320"'));
 
 // ---------- C1 + S-13: thu tu menu Bui chot 20:24 27/11 ----------
 {
@@ -56,13 +56,13 @@ check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->
   learner(w);
   const labels = qa(w, "#appSidebarNav .home-navbtn").map(b => b.textContent.trim());
   check("C1 sidebar render dung thu tu moi (SUA v304 S1: khong con Lo trinh ca nhan)", labels[1].includes("Thế giới cấp độ")
-    && labels[4].includes("Hội thoại AI") && labels[5].includes("Trò chơi"), JSON.stringify(labels));
+    && labels[4].includes("Luyện nói với AI") && labels[5].includes("Trò chơi"), JSON.stringify(labels));
   check("C1 ke phan cach truoc muc Ho so (SUA v304 S1: Ho so o vi tri 6)", qa(w, "#appSidebarNav .home-navbtn").findIndex(b => b.classList.contains("nav-sep")) === 6);
   const btns = qa(w, "#appSidebarNav .home-navbtn");
   btns[1].click();
   check("C1 bam 'The gioi cap do' sang dung tab roadmap", w.eval("curTab") === "roadmap", "curTab=" + w.eval("curTab"));
-  check("C1b ten menu giu nguyen (C3/C4/C5 chua chot): 'Bắt đầu', 'Thế giới cấp độ', 'Hội thoại AI'",
-    labels[0].includes("Bắt đầu") && labels[1].includes("Thế giới cấp độ") && labels[4].includes("Hội thoại AI"));
+  check("C1b ten menu giu nguyen (C3/C4 chua chot; C5/A-C5 doi ten tab AI): 'Bắt đầu', 'Thế giới cấp độ', 'Luyện nói với AI'",
+    labels[0].includes("Bắt đầu") && labels[1].includes("Thế giới cấp độ") && labels[4].includes("Luyện nói với AI"));
 }
 
 // ---------- A1: trang chu 1 viec tiep theo ----------
@@ -180,18 +180,18 @@ check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->
   const tf = q(w, "#tutorFloatBtn");
   check("A6 topbar la 'Hỏi gia sư AI' (ten ro chuc nang)", !!tf && tf.textContent.includes("Hỏi gia sư AI")
     && (tf.getAttribute("title") || "").includes("hỏi bài"));
-  check("A6 sidebar 'Hội thoại AI' giu nguyen (C5 chua chot)", qa(w, "#appSidebarNav .home-navbtn").some(b => b.textContent.includes("Hội thoại AI")));
+  check("A6 sidebar 'Luyện nói với AI' (C5/A-C5 doi ten)", qa(w, "#appSidebarNav .home-navbtn").some(b => b.textContent.includes("Luyện nói với AI")));
   w.eval("authState.user={email:'test@x.vn'}; authState.vip=true; render(); go('mineSettings');"); // v313: AI + tai khoan o man Cai dat & tai khoan
   const grp = q(w, "#app");
-  check("A6 AI gom thanh 1 details o man Cai dat (v313: #mineGrpAccount cu da mat; AI gom thanh 1 details '🤖 AI — Gia sư AI' o man Cai dat)", !!grp && [...grp.querySelectorAll("details summary")].filter(s => s.textContent.includes("Gia sư AI")).length === 1, // 1 details AI gop
+  check("A6 AI gom thanh 1 details o man Cai dat (v313: #mineGrpAccount cu da mat; AI gom thanh 1 details '🤖 AI — Hỏi gia sư AI' o man Cai dat)", !!grp && [...grp.querySelectorAll("details summary")].filter(s => s.textContent.includes("Hỏi gia sư AI")).length === 1, // 1 details AI gop
     grp ? ("details=" + grp.querySelectorAll("details").length) : "no grp");
   check("A6b details AI gop co gia su, KHONG con 'Trò chuyện với AI' (SUA v304 S3: go cua Hoi thoai AI khoi Ho so; cua AI duy nhat la tab Hoi thoai AI)", !!grp && grp.textContent.includes("Hỏi gia sư AI") && !grp.textContent.includes("Trò chuyện với AI"));
   check("A6b khong con 2 details AI rieng", !!grp && [...grp.querySelectorAll("details summary")].filter(s => s.textContent.trim() === "Gia sư AI" || s.textContent.trim() === "Trò chuyện với AI").length === 0);
   check("A6d nut gia su (tutorTry) van con trong details gop (SUA v270 F: chi VIP thay nut AI)", !!q(w, "#tutorTry"));
   const mng = q(w, "#mineNativeGo");
-  check("A6c khong con nut 'Mở Hội thoại AI' trong Ho so (SUA v304 S3)", !mng);
+  check("A6c khong con nut 'Mở Luyện nói với AI' trong Ho so (SUA v304 S3)", !mng);
   const sbNative = qa(w, "#appSidebarNav .home-navbtn").find(b => (b.dataset || {}).tab === "native"); if (sbNative) sbNative.click();
-  check("A6c bam tab 'Hội thoại AI' o thanh ben sang dung tab native", w.eval("curTab") === "native", "curTab=" + w.eval("curTab"));
+  check("A6c bam tab 'Luyện nói với AI' o thanh ben sang dung tab native", w.eval("curTab") === "native", "curTab=" + w.eval("curTab"));
 }
 
 // ---------- A7 + A8: bo homeMore, kiem tra dau vao ve Ho so ----------
@@ -293,7 +293,7 @@ check("B4 chi con 1 dinh nghia .stat-strip dang grid (bo flex trung)", !htmlSrc.
 check("B4 o strip co min-width:0 + overflow-wrap", htmlSrc.includes(".stat-strip>*{min-width:0;overflow-wrap:break-word}"));
 check("B5 h2 hero giam xuong 22px tren <=699px", htmlSrc.includes("@media(max-width:699px){#nextCard h2") && htmlSrc.includes("font-size:22px}"));
 check("B6 nut chuyen track co overflow-wrap + min-width:0", htmlSrc.includes(".tracksw .btn{") && htmlSrc.includes("overflow-wrap:break-word;min-width:0}"));
-check("B7 topbar <=699px co rule gap/padding rieng", htmlSrc.includes("@media(max-width:699px){.app-topbar{gap:6px;padding:8px 0}"));
+check("B7 topbar <=699px co rule gap/padding rieng", htmlSrc.includes("@media(max-width:699px){.app-topbar{gap:6px;padding:8px 0;flex-wrap:wrap}"));
 
 // ---------- S-10: dai vi tri chi o The gioi cap do + trang Hoc ----------
 {

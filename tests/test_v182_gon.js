@@ -86,7 +86,7 @@ function navLabels(w) { return qa(w, "#appSidebarNav .home-navbtn").map(b => nor
 
 (async function () {
   /* ---------- C0. Cache + chuỗi cấm ---------- */
-  check("C0-cache-v182; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v319"') >= 0, "sw.js phải bump ielts-cache-v201");
+  check("C0-cache-v182; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v320"') >= 0, "sw.js phải bump ielts-cache-v201");
   check("C0-no-wav2vec2 (QT-09)", htmlSrc.indexOf("Wav" + "2Vec2") < 0 && cnSrc.indexOf("Wav" + "2Vec2") < 0, "không có chuỗi cấm trong index/content-new");
   check("C0-no-hoc-xong-data", cnSrc.indexOf("Học xong:") < 0, "content-new không còn tiền tố Học xong:");
 
@@ -101,7 +101,7 @@ function navLabels(w) { return qa(w, "#appSidebarNav .home-navbtn").map(b => nor
     check("A3-sidebar-8-muc (SUA v304 S1: bo tab Lo trinh ca nhan)", labels.length === 8, "sidebar phải có 8 mục, có " + labels.length + ": " + JSON.stringify(labels));
     /* SUA v267 TRIAGE-B: thu tu menu theo lenh Bui chot 20:24 27/11 (Lo trinh ca nhan
        thu 2, Hoi thoai AI truoc Tro choi) — pin cu theo thu tu v113. */
-    check("A4-sidebar-labels (SUA v304 S1: khong con Lo trinh ca nhan)", JSON.stringify(labels) === JSON.stringify(["🏠Bắt đầu", "🗺️Thế giới cấp độ", "🎧Luyện tập", "🔁Ôn tập", "🗣️Hội thoại AI", "🎮Trò chơi", "👤Hồ sơ của tôi", "📖Trợ giúp"]), "nhãn sidebar: " + JSON.stringify(labels));
+    check("A4-sidebar-labels (SUA v304 S1: khong con Lo trinh ca nhan)", JSON.stringify(labels) === JSON.stringify(["🏠Bắt đầu", "🗺️Thế giới cấp độ", "🎧Luyện tập", "🔁Ôn tập", "🗣️Luyện nói với AI", "🎮Trò chơi", "👤Hồ sơ của tôi", "📖Trợ giúp"]), "nhãn sidebar: " + JSON.stringify(labels));
     const tabs = ["home", "roadmap", "practice", "review", "native", "games", "mine", "guide"]; // SUA v304 S1: bo mypath
     let navOk = true, navBad = "";
     for (let i = 0; i < tabs.length; i++) {
@@ -289,7 +289,7 @@ function navLabels(w) { return qa(w, "#appSidebarNav .home-navbtn").map(b => nor
   {
     const w = loadWindow(); await wait(80);
     await seedGuest(w);
-    const tabs = [["practice", "Luyện tập"], ["review", "Ôn tập"], ["games", "Trò chơi"], ["native", "Hội thoại AI"], ["guide", "Trợ giúp"]];
+    const tabs = [["practice", "Luyện tập"], ["review", "Ôn tập"], ["games", "Trò chơi"], ["native", "Luyện nói với AI"], ["guide", "Trợ giúp"]];
     for (const [tab, label] of tabs) {
       await goTab(w, tab);
       check("G-tab-" + tab, norm(q(w, "#app").textContent).length > 50, "tab " + label + " mở được, có nội dung");

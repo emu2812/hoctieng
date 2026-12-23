@@ -1,6 +1,6 @@
 // v254: probe ĐO LẠI track TC (TOEIC) — chỉ đo, không sửa nội dung.
 // Khóa các số đo v254 (nháp hiện tại, live v253): vocab 381 bộ/5.473 thẻ,
-// Barron's 600/600 headword, sách ETS/IIBC thiếu duy nhất `railway` (railroad thay thế),
+// Barron's 600/600 headword, sách ETS/IIBC không thiếu từ nào (railway đã bổ sung v315 F5a vào TC bộ 389; railroad thay thế),
 // tổng bước 750, ngữ pháp 35 mục/210 quiz, phát âm 43/43 TC mọi trường,
 // Nghe 160/320, Đọc 126/390, hub nghe TC 8 hàng, TC_SPEAK_MOCK 11 dạng
 // (Q4 mo ta tranh thu 2, Q10 info theo thong tin cho san, khong con propose — SUA 28/11 v264),
@@ -42,8 +42,8 @@ const tc = get("TC_VOCAB");
 let cards = 0; const words = new Set(); let hasUse = 0, hasErr = 0;
 tc.forEach(s => (s.cards || []).forEach(c => { cards++; words.add(norm(c.w || "")); if (c.use) hasUse++; if (c.err) hasErr++; }));
 check("TC_VOCAB 469 bộ (SUA 19/12 v308: 381->469 Dot A v308); SUA 04/12 v280: TC 378/5645->381/5696 (+3 bo so dem v280)", tc.length === 469, "got " + tc.length);
-check("TC_VOCAB 6.226 thẻ / 6.225 từ riêng (SUA 20/12 v308 Đợt C C2: 6154/6153->6226/6225 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B G2-TC: 6497/6153->6154/6153 do xoa 343 the trung; SUA 19/12 v308: 5473/5472->6497/6153 Dot A v308); SUA 04/12 v280: TC 378/5645->381/5696 (+3 bo so dem v280); SUA 04/12 v281: TC 5696->5702 (+6 the so thu tu v281 vao bo 380); SUA 05/12 v284: 5702->5706 (bo 380 +4: zero, twice, pair, single); SUA 06/12 v285: 5706->5708 the, 5706->5707 tu rieng do +2 the v285: stack dong tu + dozen headword (stack trung danh/dong co chu y); SUA 07/12 v286: 5708->5473 the, 5707->5472 tu rieng theo runtime nhap (so cu truoc 4b da cu, khong dung so do hien tai)", cards === 6226 && words.size === 6225, cards + "/" + words.size);
-check("use 3.777 / err 3.410 / 6.226 thẻ (err 54,8%) (SUA 20/12 v308 Đợt C C2: 3705/3338->3777/3410 do +72 thẻ mới đều có use+err; SUA 20/12 v308 Dot B G2-TC: 4048/3681->3705/3338 do xoa 343 the trung, deu co use+err; SUA 19/12 v308: 3024/2657->4048/3681 Dot A v308); SUA 04/12 v280: TC 378/5645->381/5696 (+3 bo so dem v280), use+err 1595->1646; SUA 04/12 v281: use+err 1646->1652 (+6 the so thu tu v281 deu co use+err), 28,9%->29,0%; SUA 05/12 v284: 1652->1656 (+4 the moi bo 380 deu co use+err); SUA 06/12 v285: 1656->1658 do +2 the moi deu co use+err v285; SUA 07/12 v286: use 1658->1730, err giu 1658, tong 5708->5473 theo runtime nhap (1658/5473 = 30,3%); SUA 09/12 v287 F-C L14: use 1730->2025 (+295 the moi co use nho ghi chu 'Phân biệt: '; err giu 1658); SUA 14/12 v301 WR-TC: use 2025->3024, err 1658->2657 (do that bang probe /tmp/probe_use_c.js, load content.js STANDALONE + content-new.js NHAP)", hasUse === 3777 && hasErr === 3410, hasUse + "/" + hasErr);
+check("SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; TC_VOCAB 6.227 thẻ / 6.226 từ riêng (SUA 20/12 v308 Đợt C C2: 6154/6153->6226/6225 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B G2-TC: 6497/6153->6154/6153 do xoa 343 the trung; SUA 19/12 v308: 5473/5472->6497/6153 Dot A v308); SUA 04/12 v280: TC 378/5645->381/5696 (+3 bo so dem v280); SUA 04/12 v281: TC 5696->5702 (+6 the so thu tu v281 vao bo 380); SUA 05/12 v284: 5702->5706 (bo 380 +4: zero, twice, pair, single); SUA 06/12 v285: 5706->5708 the, 5706->5707 tu rieng do +2 the v285: stack dong tu + dozen headword (stack trung danh/dong co chu y); SUA 07/12 v286: 5708->5473 the, 5707->5472 tu rieng theo runtime nhap (so cu truoc 4b da cu, khong dung so do hien tai)", cards === 6227 && words.size === 6226, cards + "/" + words.size);
+check("SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; use 3.778 / err 3.411 / 6.227 thẻ (err 54,8%) (SUA 20/12 v308 Đợt C C2: 3705/3338->3777/3410 do +72 thẻ mới đều có use+err; SUA 20/12 v308 Dot B G2-TC: 4048/3681->3705/3338 do xoa 343 the trung, deu co use+err; SUA 19/12 v308: 3024/2657->4048/3681 Dot A v308); SUA 04/12 v280: TC 378/5645->381/5696 (+3 bo so dem v280), use+err 1595->1646; SUA 04/12 v281: use+err 1646->1652 (+6 the so thu tu v281 deu co use+err), 28,9%->29,0%; SUA 05/12 v284: 1652->1656 (+4 the moi bo 380 deu co use+err); SUA 06/12 v285: 1656->1658 do +2 the moi deu co use+err v285; SUA 07/12 v286: use 1658->1730, err giu 1658, tong 5708->5473 theo runtime nhap (1658/5473 = 30,3%); SUA 09/12 v287 F-C L14: use 1730->2025 (+295 the moi co use nho ghi chu 'Phân biệt: '; err giu 1658); SUA 14/12 v301 WR-TC: use 2025->3024, err 1658->2657 (do that bang probe /tmp/probe_use_c.js, load content.js STANDALONE + content-new.js NHAP)", hasUse === 3778 && hasErr === 3411, hasUse + "/" + hasErr);
 check("4 bộ bổ sung Barron's 600 ở vị trí 374-377 + 3 bộ Số đếm v280 ở vị trí 378-380 (SUA 19/12 v308: khong con o cuoi kho do Dot A v308 them 88 bo sau 380; SUA 04/12 v280: +3 bo so dem v378-v380 sau 4 bo Barron's)", tc.slice(374, 378).every(s => (s.topic || "").indexOf("Barron's 600 — Bổ sung") === 0)
   && tc.slice(374, 378).reduce((a, s) => a + (s.cards || []).length, 0) === 64 /* SUA 19/12 v308: 56->64 do +8 the Dot A v308 */
   && JSON.stringify(tc.slice(378, 381).map(s => s.topic)) === JSON.stringify(["Số đếm TOEIC — Số thường 1–20", "Số đếm TOEIC — Hàng chục và số lớn", "Số đếm TOEIC — Số thứ tự 11+ và cách nói số hay gặp"]) /* SUA 19/12 v308: slice(378)->slice(378,381), 3 bo nay khong con o cuoi kho */
@@ -68,8 +68,8 @@ const bookWords = book.map(b => norm(typeof b === "string" ? b : (b.w || b.word 
 // SUA 07/12 v286: doi chieu headword bo tien to "a " (the "a conference call" [33][7] IPA My /ə ˈkɑnfɚəns kɔl/ dung, khong doi du lieu) — khop ca dang goc lan dang bo "a " (sach co ca "a couple of" lan "conference call")
 const wordsNoA = new Set([...words].map(x => x.replace(/^a /, "")));
 const bookMissing = [...new Set(bookWords)].filter(b => !words.has(b) && !wordsNoA.has(b));
-check("Sách ETS/IIBC chỉ thiếu `railway` (railroad [341][10] là thay thế chấp nhận được; `résumé` đã có thẻ /ˈɹezəmeɪ/; 'a conference call' khớp sau khi bỏ tiền tố 'a ') (SUA 07/12 v286)",
-  bookMissing.length === 1 && bookMissing[0] === "railway" && words.has("résumé"),
+check("Sách ETS/IIBC không thiếu từ nào (SUA 23/12 v315 F5a: railway đã bổ sung vào TC bộ 389, bookMissing 1->0; railroad [341][10] là thay thế chấp nhận được; `résumé` đã có thẻ /ˈɹezəmeɪ/; 'a conference call' khớp sau khi bỏ tiền tố 'a ') (SUA 07/12 v286)",
+  bookMissing.length === 0 && words.has("railway") && words.has("résumé"),
   JSON.stringify(bookMissing));
 
 // ---------- Tổng bước ----------
@@ -116,8 +116,8 @@ const lq = li.reduce((a, x) => a + (x.qs || []).length, 0);
 check("TC_LISTEN 240 mục (60/part × 4) / 480 câu (SUA 19/12 v308: 160/320->240/480; moi Part 60 bai, cau 60/60/180/180)", li.length === 240 && lq === 480, li.length + "/" + lq);
 const rd = get("TC_READ");
 const rq = rd.reduce((a, x) => a + (x.qs || []).length, 0);
-check("TC_READ 194 mục / 614 câu (P5 60×1, P6 60×4, P7 74 bai/314 cau) (SUA 20/12 v308 Dot B (integrator): 602->614 do G2-TC fix_05 them cau 5 cho 12 bo P7; SUA 19/12 v308: 130/406->194/602; P5/P6/P7 40/40/50->60/60/74 bai) (SUA 29/11 v266 W6: +4 bai Doc van hoa r126-r129, P7 46->50, 390->406 cau; SUA 28/11 v264: +6 bo P7 da van ban, moi bo 5 cau)", rd.length === 194 && rq === 614
-  && rd.filter(r => r.part === 5).length === 60 && rd.filter(r => r.part === 6).length === 60 && rd.filter(r => r.part === 7).length === 74, /* SUA 19/12 v308: P5/P6/P7 40/40/50->60/60/74 */
+check("TC_READ 241 mục / 849 câu (P5 60×1, P6 60×4, P7 121 bai/549 cau) (SUA 23/12 v315 F5c+F5c2: 194/614->241/849, P7 74/314->121/549 (+47 bo x 5 cau); SUA 20/12 v308 Dot B (integrator): 602->614 do G2-TC fix_05 them cau 5 cho 12 bo P7; SUA 19/12 v308: 130/406->194/602; P5/P6/P7 40/40/50->60/60/74 bai) (SUA 29/11 v266 W6: +4 bai Doc van hoa r126-r129, P7 46->50, 390->406 cau; SUA 28/11 v264: +6 bo P7 da van ban, moi bo 5 cau)", rd.length === 241 && rq === 849
+  && rd.filter(r => r.part === 5).length === 60 && rd.filter(r => r.part === 6).length === 60 && rd.filter(r => r.part === 7).length === 121, /* SUA 19/12 v308: P5/P6/P7 40/40/50->60/60/74 */
   rd.length + "/" + rq);
 const hub = get("LISTEN_HUB_ROWS");
 const want8 = ["compre", "dict", "shadowView", "shadowSteps", "podcast", "passive", "video", "link"];
@@ -143,7 +143,7 @@ function mockCount(n) { const m = get(n); return m ? m.length : -1; }
 check("Thi thử rút gọn 120×3 (60 Nghe + 60 Đọc mỗi mốc)", mockCount("TC_MOCK450_L") === 60 && mockCount("TC_MOCK450_R") === 60
   && mockCount("TC_MOCK600_L") === 60 && mockCount("TC_MOCK600_R") === 60
   && mockCount("TC_MOCK750_L") === 60 && mockCount("TC_MOCK750_R") === 60, "got L/R 450/600/750");
-check("Thi thử chặng 900 đủ 200 (100 + 100), đúng tỉ lệ Part ETS",
+check("Thi thử chặng 900 đủ 200 (100 + 100), đúng tỉ lệ Part ETS (SUA 23/12 v315 W3-B: TC_MOCK_R 103->100 do bot 3 item P7; SUA 23/12 v315 F1: TC_MOCK_R 100->103 do +3 item P7)",
   mockCount("TC_MOCK_L") === 100 && mockCount("TC_MOCK_R") === 100
   && JSON.stringify(get("TC_MOCK_L").reduce((c, q) => { c[q.part] = (c[q.part] || 0) + 1; return c; }, {})) === JSON.stringify({ 1: 6, 2: 25, 3: 39, 4: 30 })
   && JSON.stringify(get("TC_MOCK_R").reduce((c, q) => { c[q.part] = (c[q.part] || 0) + 1; return c; }, {})) === JSON.stringify({ 5: 30, 6: 16, 7: 54 }),

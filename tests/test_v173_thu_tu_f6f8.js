@@ -77,7 +77,7 @@ function sentsOf(s) { return String(s || "").split(". ").map(function (x) { retu
 
 (async function () {
   /* ---------- C0. Cache + chuoi cam ---------- */
-  check("c0-cache-v173 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v319") >= 0, "sw.js co v263");
+  check("c0-cache-v173 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v320") >= 0, "sw.js co v263");
   check("c0-cache-v172-absent", swSrc.indexOf("ielts-cache-v172") < 0, "sw.js khong con v172");
   check("c0-no-wav2vec2", htmlSrc.indexOf("Wav2Vec2") < 0 && contentNewSrc.indexOf("Wav2Vec2") < 0, "khong co chuoi cam trong index/content-new");
 
@@ -86,11 +86,11 @@ function sentsOf(s) { return String(s || "").split(". ").map(function (x) { retu
     const { w } = loadWindow(); await tick(80);
     const tc = ev(w, "TC_GRAMMAR"), tp = ev(w, "TP_GRAMMAR");
     check("f6-tc-count (SUA 20/12 v310 F3: 52 -> 58 do them 6 muc g52-g57; SUA 19/12 v308: 40 -> 52 do Đợt A them 12 muc ngu phap TC)", tc.length === 58, "TC_GRAMMAR 52 muc (22 cu + 10 moi v191 + 2 moi v193 + 1 moi v213 + 5 moi v262 + 12 moi Đợt A), got " + tc.length);
-    check("f6-tp-count", tp.length === 305, "TP_GRAMMAR 305 muc (28 cu + 58 moi v190 + 42 moi v195 + 2 moi v213 + 73 moi v259 + 102 moi v263), got " + tp.length);
+    check("f6-tp-count", tp.length === 325, "TP_GRAMMAR 325 muc (28 cu + 58 moi v190 + 42 moi v195 + 2 moi v213 + 73 moi v259 + 102 moi v263), got " + tp.length);
     const tcExN = tc.reduce(function (a, g) { return a + (g.examples || []).length; }, 0);
     const tpExN = tp.reduce(function (a, g) { return a + (g.examples || []).length; }, 0);
     check("f6-tc-ex-total (SUA 20/12 v310 F3: 144 -> 156 do them 12 vi du o 6 muc moi g52-g57; SUA 19/12 v308: 120 -> 144 do Đợt A them 24 vi du o 12 muc moi)", tcExN === 156, "TC tong 144 vi du (75 cu + 45 moi v262 + 24 moi Đợt A), got " + tcExN);
-    check("f6-tp-ex-total", tpExN === 615, "TP tong 615 vi du (52 cu + 116 moi v190 + 84 moi v195 + 4 moi v213 + 146 moi v259 + 204 moi v263 + 8 moi v285: 7 vi du v285-057 g7/g8/g9/g10/g11/g19/g21 + 1 vi du v285-058 g277 + 1 vi du v302 TP-5 g27 gop diem rieng cua g54), got " + tpExN);
+    check("f6-tp-ex-total", tpExN === 657, "TP tong 657 vi du (SUA 23/12 v315 F5a: 655->657 do g314 +1 vi du (g308 giu ngoai theo quyet parent, khong +2); SUA 22/12 W1-A: 615->655 do +40 vi du muc 305..324);  (52 cu + 116 moi v190 + 84 moi v195 + 4 moi v213 + 146 moi v259 + 204 moi v263 + 8 moi v285: 7 vi du v285-057 g7/g8/g9/g10/g11/g19/g21 + 1 vi du v285-058 g277 + 1 vi du v302 TP-5 g27 gop diem rieng cua g54), got " + tpExN);
     let tcShape = true, tpShape = true;
     tc.forEach(function (g) { if (!Array.isArray(g.examples) || !g.examples.length || typeof g.rule !== "string" || !g.rule || (g.quiz || []).length !== 6) tcShape = false; });
     tp.forEach(function (g) { if (!Array.isArray(g.examples) || !g.examples.length || typeof g.rule !== "string" || !g.rule || (g.quiz || []).length !== 6) tpShape = false; });

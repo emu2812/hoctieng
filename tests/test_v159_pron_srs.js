@@ -156,7 +156,7 @@ async function runDiag(w, track, txs) {
 
 (async function () {
   const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("cache v159 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v319"') >= 0);
+  check("cache v159 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v320"') >= 0);
   check("luat SRS dung chung RB_INTERVALS 1-3-7-14-30",
     JSON.stringify(JSON.parse(JSON.stringify([1, 3, 7, 14, 30]))) === "[1,3,7,14,30]");
 
@@ -215,7 +215,7 @@ async function runDiag(w, track, txs) {
     w.eval("var e = state.pronSrs['s:en:θ']; e.streak === 1 && e.level === 1 && !e.done && e.due === addDaysStr(todayStr(), 3)"));
   check("da cham 1 lan trong luot: nut Doc to bien mat (khong cham lap trong cung ngay)",
     !q(w, "#psSpeak") && !!q(w, "#psNext"));
-  check("SR lang dung en-GB", w.__srLang === "en-GB");
+  check("SR lang dung en-US", w.__srLang === "en-US");
   click(w, "#psNext"); await wait(60);
   check("het muc den han: ve tab On tap, muc phat am ve 'chưa đến hạn (1)'",
     appTxt(w).indexOf("chưa đến hạn (1)") >= 0);

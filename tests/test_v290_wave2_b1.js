@@ -34,6 +34,7 @@ async function trackChecks(tk) {
     check(tk + ": G5 co LINK Luyen go #" + tk + "TypingGoBtn (S2: doi tu G3 sang G5)", !!(btn && g5 && g5.contains(btn)), null);
     check(tk + ": LINK ghi 'Mở game Luyện Gõ'", btn && btn.textContent.indexOf("Mở game Luyện Gõ") >= 0, btn ? btn.textContent : null);
     check(tk + ": khong con card Luyen go rieng trong G3 (S2)", !d.querySelector("#" + tk + "TypingGoCard"), null);
+    check(tk + ": G5 co ghi chu pham vi go cau (W1-D TYPING-NOTE)", g5 && g5.textContent.indexOf("Gõ câu mẫu Writing chỉ có ở track tiếng Anh") >= 0, null);
     check(tk + ": nut Mo Luyen Go co onclick", !!(btn && btn.onclick), null);
     let err = "";
     try { btn.click(); } catch (e) { err = e.message; }

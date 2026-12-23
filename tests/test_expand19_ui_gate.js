@@ -133,7 +133,7 @@ const tick = (ms) => new Promise((r) => setTimeout(r, ms || 60));
       check("Thay #mapCh1: Thế giới cấp độ có #mapEntryBtn, bấm mở bài kiểm tra trình độ đầu vào (SUA 29/11 v267 WB S6; SUA v304 S1: #myPathEntryBtn -> #mapEntryBtn)", !!mpe && appTxt2.includes("Kiểm tra trình độ đầu vào (trắc nghiệm)") && appTxt2.includes("Xếp lớp đầu vào"), "btn=" + (mpe ? mpe.textContent : "none") + " head=" + appTxt2.slice(0, 120));
     }
     const allCh = w.document.querySelectorAll(".chapter-row");
-    check("Van du 13 hang chuong (v170 N3: Chuong 1 o the tren, khong lap — 13 hang + 1 the = 14 chuong) (SUA 20/11 v225: +1 hang chuong Band 8,5 moi)", allCh.length === 13, "n=" + allCh.length);
+    check("Van du 17 hang chuong (v170 N3: Chuong 1 o the tren, khong lap — 17 hang + 1 the = 18 chuong) (SUA 23/12 v315 G3-B2: 13->17 do F5b +4 chuong Band 1,0/1,5/8,0/9,0; SUA 20/11 v225: +1 hang chuong Band 8,5 moi)", allCh.length === 17, "n=" + allCh.length);
     const b20 = w.document.querySelector('[data-ch="Band 2,0"]');
     const b20rows = b20 ? b20.querySelectorAll('[data-ch-steps="Band 2,0"] .step-row') : [];
     check("Hang chuong khac (Band 2,0) khong doi so buoc", b20rows.length === w.eval("rbChSteps('Band 2,0').length"), "rows=" + b20rows.length);

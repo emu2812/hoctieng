@@ -62,6 +62,7 @@ check("T0b tcEst + tcEstLookup + zhMockScaled + zhMockScaledHTML ton tai",
 check("T0c bang Wellington co trong source (L/R rieng)", idxSrc.indexOf("TC_EST_TABLE_L") >= 0 && idxSrc.indexOf("TC_EST_TABLE_R") >= 0);
 
 console.log("\n== T1: tcEst — moc bang Wellington (/100) ==");
+/* SUA 23/12 v315 W3-B: cot Doc ve mau so mac dinh 100 (TC_MOCK_R 103->100, bot 3 cau nhom don P7) — gia tri ve nhu truoc F1; SUA 23/12 v315 F1: cot Doc theo mau so mac dinh 103 (TC_MOCK_R 100->103, +1 nhom don P7); cot Nghe khong doi (mau so 100) */
 const T1 = [[0, 5, 5, 10], [10, 5, 5, 10], [20, 20, 5, 25], [30, 80, 55, 135],
   [40, 150, 115, 265], [50, 225, 175, 400], [60, 295, 250, 545], [70, 355, 300, 655],
   [80, 420, 360, 780], [90, 480, 435, 915], [95, 495, 470, 965], [100, 495, 495, 990]];
@@ -70,14 +71,14 @@ T1.forEach(function (row) {
   check("T1 tcEst(" + row[0] + "/100) = " + row[1] + "/" + row[2] + "/" + row[3],
     e.l === row[1] && e.r === row[2] && e.total === row[3], e);
 });
-check("T1m tcEst(50,50) KHONG con 500 tuyen tinh cu", w.eval("tcEst(50,50).total") === 400);
-check("T1n Nghe != Doc o cung so cau (50: 225 vs 175)", w.eval("tcEst(50,50).l") !== w.eval("tcEst(50,50).r"));
+check("T1m tcEst(50,50) KHONG con 500 tuyen tinh cu (SUA 23/12 v315 W3-B: ve 400 do mau so Doc mac dinh 103->100; SUA 23/12 v315 F1: 400->390 do mau so Doc mac dinh 100->103)", w.eval("tcEst(50,50).total") === 400);
+check("T1n Nghe != Doc o cung so cau (50: 225 vs 175) (SUA 23/12 v315 W3-B: Doc ve 175 do mau so Doc mac dinh 103->100; SUA 23/12 v315 F1: Doc 175->165 do mau so Doc mac dinh 100->103)", w.eval("tcEst(50,50).l") !== w.eval("tcEst(50,50).r"));
 
 console.log("\n== T2: tcEst — noi suy + mock rut gon 60 cau ==");
-check("T2a noi suy 25/100 -> 50/30/80", JSON.stringify(w.eval("tcEst(25,25)")) === JSON.stringify({ l: 50, r: 30, total: 80 }), w.eval("tcEst(25,25)"));
+check("T2a noi suy 25/100 -> 50/30/80 (SUA 23/12 v315 W3-B: Doc ve 30 do mau so Doc mac dinh 103->100; SUA 23/12 v315 F1: Doc 30->25 do mau so Doc mac dinh 100->103)", JSON.stringify(w.eval("tcEst(25,25)")) === JSON.stringify({ l: 50, r: 30, total: 80 }), w.eval("tcEst(25,25)"));
 check("T2b noi suy 15/100 -> 15/5/20", JSON.stringify(w.eval("tcEst(15,15)")) === JSON.stringify({ l: 15, r: 5, total: 20 }), w.eval("tcEst(15,15)"));
-check("T2c noi suy 55/100 -> 260/215/475", JSON.stringify(w.eval("tcEst(55,55)")) === JSON.stringify({ l: 260, r: 215, total: 475 }), w.eval("tcEst(55,55)"));
-check("T2d noi suy 45/100 -> 190/145/335", JSON.stringify(w.eval("tcEst(45,45)")) === JSON.stringify({ l: 190, r: 145, total: 335 }), w.eval("tcEst(45,45)"));
+check("T2c noi suy 55/100 -> 260/215/475 (SUA 23/12 v315 W3-B: Doc ve 215 do mau so Doc mac dinh 103->100; SUA 23/12 v315 F1: Doc 215->200 do mau so Doc mac dinh 100->103)", JSON.stringify(w.eval("tcEst(55,55)")) === JSON.stringify({ l: 260, r: 215, total: 475 }), w.eval("tcEst(55,55)"));
+check("T2d noi suy 45/100 -> 190/145/335 (SUA 23/12 v315 W3-B: Doc ve 145 do mau so Doc mac dinh 103->100; SUA 23/12 v315 F1: Doc 135 thay 145 do mau so Doc mac dinh 100->103)", JSON.stringify(w.eval("tcEst(45,45)")) === JSON.stringify({ l: 190, r: 145, total: 335 }), w.eval("tcEst(45,45)"));
 check("T2e mock 60 cau: 30/60 -> 225/175/400 (quy ve /100)", JSON.stringify(w.eval("tcEst(30,30,60,60)")) === JSON.stringify({ l: 225, r: 175, total: 400 }), w.eval("tcEst(30,30,60,60)"));
 check("T2f mock 60 cau: 12/60 (20%) -> 20/5/25", JSON.stringify(w.eval("tcEst(12,12,60,60)")) === JSON.stringify({ l: 20, r: 5, total: 25 }), w.eval("tcEst(12,12,60,60)"));
 check("T2g mock 60 cau: 60/60 -> 950; 0/60 -> 10 (SUA 07/12 v286: 990->950 — tran 950 co chu y, fix_G5_E.md B9 FN1; ve 0/60 giu 10)", w.eval("tcEst(60,60,60,60).total") === 950 && w.eval("tcEst(0,0,60,60).total") === 10);

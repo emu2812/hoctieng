@@ -246,7 +246,7 @@ async function main() {
     goReview(w);
     check("R7a hàng đợi ôn trộn hiện rõ 80% cũ + 20% mới", !!w.document.querySelector("#reviewMix") && (txt(w, "#reviewMix") || "").includes("80% mục cũ + 20% mục mới"));
     /* SUA v267 D-02 (dueCountAll): cau doi "4 mục cũ đến hạn" -> "4 mục đến hạn (4 mục trong phiên trộn)"; so luong + "1 thẻ mới làm quen" + khong chip giu nguyen. */
-    check("R7b 4 mục cũ đến hạn thì có đúng 1 mục mới (chỉ hiện số lượng, không chip từng thẻ)", (txt(w, "#reviewMix") || "").includes("4 mục đến hạn") && (txt(w, "#reviewMix") || "").includes("1 mục mới") && (txt(w, "#reviewMix") || "").includes("1 thẻ mới làm quen") && !w.document.querySelector("#reviewMix .chip"));
+    check("R7b 4 mục cũ đến hạn thì có đúng 1 mục mới (chỉ hiện số lượng, không chip từng thẻ)", (txt(w, "#reviewMix") || "").includes("4 thẻ đến hạn") && (txt(w, "#reviewMix") || "").includes("1 thẻ mới làm quen") && !w.document.querySelector("#reviewMix .chip"));
   }
 
   console.log("\n== R8: d16 quiz chỉ từ dấu không biết trong video ==");

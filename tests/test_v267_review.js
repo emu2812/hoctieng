@@ -68,11 +68,11 @@ async function main() {
   ck("D-02: adaptiveDueCounts('en').total = 4", w.eval("adaptiveDueCounts('en').total") === 4, JSON.stringify(w.eval("adaptiveDueCounts('en')")));
   ck("D-02: gd23ReviewMix.dueN = 4", w.eval("gd23ReviewMix().dueN") === 4, String(w.eval("gd23ReviewMix().dueN")));
   w.eval("go('home');");
-  ck("D-02/S-02: hero trang chu 'Ôn 4 mục đến hạn'", appTxt(w).includes("Ôn 4 mục đến hạn"));
+  ck("D-02/S-02: hero trang chu 'Ôn 4 câu trong phiên trộn'", appTxt(w).includes("Ôn 4 câu trong phiên trộn"));
   ck("A13: home strip co '🔁 4 mục đến hạn ôn →'", appTxt(w).includes("🔁 4 mục đến hạn ôn →"));
   ck("C-01: stat-strip dung luoi auto-fit (CSS)", /\.stat-strip\{display:grid;grid-template-columns:repeat\(auto-fit,minmax\(130px,1fr\)\)/.test(htmlSrc));
   w.eval("go('review');");
-  ck("D-02: hero On tap 'Ôn 4 mục đến hạn'", !!q(w, "#reviewStartCard") && q(w, "#reviewStartCard").textContent.includes("Ôn 4 mục đến hạn"));
+  ck("D-02: hero On tap 'Ôn 4 câu trong phiên trộn'", !!q(w, "#reviewStartCard") && q(w, "#reviewStartCard").textContent.includes("Ôn 4 câu trong phiên trộn"));
   ck("D-02/S-02: hero On tap ghi ro phat am on rieng", (q(w, "#reviewStartCard").textContent + " " + (q(w, "#reviewMix") ? q(w, "#reviewMix").textContent : "")).includes("phát âm ôn riêng"));
   ck("D-02: mix ghi dung tong 4 muc", appTxt(w).includes("4 mục đến hạn") || (q(w, "#reviewMix") && q(w, "#reviewMix").textContent.includes("4")));
   w.eval("go('mine');");
@@ -101,7 +101,8 @@ async function main() {
     ck("D-02 " + tr.toUpperCase() + ": dueCountAll.total = " + total, w2.eval("dueCountAll('" + tr + "').total") === total, String(w2.eval("dueCountAll('" + tr + "').total")));
     ck("D-02 " + tr.toUpperCase() + ": adaptiveDueCounts.total = " + total, w2.eval("adaptiveDueCounts('" + tr + "').total") === total, JSON.stringify(w2.eval("adaptiveDueCounts('" + tr + "')")));
     w2.eval("go('review');");
-    ck("D-02/S-02 " + tr.toUpperCase() + ": hero On tap ghi dung tong " + total, appTxt(w2).includes("Ôn " + total + " mục đến hạn"), (q(w2, "#app h3") || { textContent: "" }).textContent.slice(0, 100));
+    const sessN = tr === "zh" ? w2.eval("zhReviewSessionQuestions().length") : tr === "tc" ? w2.eval("tcTpReviewSessionQuestions(true).length") : w2.eval("tcTpReviewSessionQuestions(false).length"); /* W1-D REVIEW-01: hero = do dai phien that (khong gom phat am on rieng, khong gom muc kho gia khong vao phien) — tong dueCountAll khong bang do dai phien o seed nay */
+    ck("D-02/S-02 " + tr.toUpperCase() + ": hero On tap ghi dung tong phien " + sessN, appTxt(w2).includes("Ôn " + sessN + " câu trong phiên trộn"), (q(w2, "#app h3") || { textContent: "" }).textContent.slice(0, 100));
   }
 
   // ============ 2. S-01 + D-04 + S-06 + S-09 + D-10 + D-11 (tab On tap, 4 track) ============
@@ -172,7 +173,7 @@ async function main() {
   ck("S-07: Nhom Hoc tiep mo san", q(w, "#mineGrpNext").open === true);
   ck("S-07: Lich su & moc la details dong trong Lich su", !!q(w, "#mineGrpHistory details") && q(w, "#mineGrpHistory details").open === false);
   ck("C-05: mineProgressSummary thanh 4 chip", qa(w, "#mineProgressSummary .chip").length === 4, String(qa(w, "#mineProgressSummary .chip").length));
-  ck("D-14: quickCheckBtn CO lai ngay duoi tom tat (trong Hoc tiep) — FIX-QUICKCHECK khoi phuc duong mo D-14 xoa nham (SUA 13/12 v300 C: #mineGrpProgress cu -> #mineGrpNext)", !!q(w, "#mineGrpNext #quickCheckBtn") && (q(w, "#quickCheckBtn").textContent || "").includes("Kiểm tra trình độ (tùy chọn, không bắt buộc)"));
+  ck("D-14: quickCheckBtn CO lai ngay duoi tom tat (trong Hoc tiep) — FIX-QUICKCHECK khoi phuc duong mo D-14 xoa nham (SUA 13/12 v300 C: #mineGrpProgress cu -> #mineGrpNext)", !!q(w, "#mineGrpNext #quickCheckBtn") && (q(w, "#quickCheckBtn").textContent || "").includes("Kiểm tra nhanh (trắc nghiệm ngắn)"));
   ck("D-14: mineHardBtn ngay duoi tom tat (trong Hoc tiep) (SUA 13/12 v300 C: #mineGrpProgress cu -> #mineGrpNext)", !!q(w, "#mineGrpNext #mineHardBtn"));
   ck("S-08: khach — man Hoc tap KHONG hien the Tai khoan (SUA 22/12 v313 GD3 muc 2: the Tai khoan chi o man Cai dat; #mineGrpAccount da bo)", !q(w, "#accCard"));
   ck("S-08: co dong 'Đăng nhập để lưu tiến trình' cuoi Ho so", !!q(w, "#mineLoginLink"));
@@ -381,7 +382,7 @@ async function main() {
   ck("S-10: #u7Position HIEN o The gioi cap do", !!q(w, "#u7Position") && q(w, "#u7Position").style.display !== "none" && q(w, "#u7Position").textContent.length > 0, q(w, "#u7Position") ? q(w, "#u7Position").textContent.slice(0, 60) : "no el");
   // S-13: thu tu sidebar theo quyet Bui 27/11
   const navOrder = [...w.document.querySelectorAll(".sb-txt, [data-homenav] .sb-txt")].map(e => e.textContent.trim());
-  const expectNav = ["Bắt đầu", "Thế giới cấp độ", "Luyện tập", "Ôn tập", "Hội thoại AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"]; /* SUA v304 S1: bo tab Lo trinh ca nhan */
+  const expectNav = ["Bắt đầu", "Thế giới cấp độ", "Luyện tập", "Ôn tập", "Luyện nói với AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"]; /* SUA v304 S1: bo tab Lo trinh ca nhan */
   ck("S-13: thu tu sidebar dung quyet 27/11 (SUA v304 S1: bo Lo trinh ca nhan)", JSON.stringify(navOrder.slice(0, 8)) === JSON.stringify(expectNav), navOrder.join(" > "));
   console.log("\n========================================");
   console.log("test_v267_review: " + pass + " PASS, " + fail + " FAIL" + (fail ? " :: " + failed.join(" | ") : ""));

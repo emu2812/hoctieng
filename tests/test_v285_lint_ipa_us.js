@@ -1,53 +1,65 @@
-// v285-082(b): lint — cấm ký tự IPA riêng giọng Mỹ (oʊ, ɚ, ɝ) trong trường ipa (track giọng Anh en-GB).
-// Lưu ý: chuỗi oʊ còn xuất hiện HỢP LỆ trong trường err (cảnh báo "không đọc theo giọng Mỹ",
-// vd "không phải /oʊktoʊ/") — test này CHỈ quét giá trị trường "ipa", không quét toàn file.
-// Đã xác minh 06/12: 0/13.865 trường ipa chứa các ký tự này (EN worker v285).
-// SUA 07/12 v286: GIỚI HẠN QUÉT VỀ EN — TC là track Mỹ (Mỹ hóa IPA TC theo T1 §3.5) nên ipa
-// TC chứa oʊ/ɚ/ɝ là ĐÚNG chủ ý (1.576 trường trong content-new.js lúc đo); test này che
-// (mask) 20 mảng TC_VOCAB* trước khi quét, chỉ kiểm ipa EN còn lại (9.616 trường, 0 lỗi).
-// Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v285_lint_ipa_us.js
-//   tại ~/workspace/ielts-rebuild/ (không cần jsdom — chỉ quét text).
+// v285-082(b) REWRITE 22/12 W1-E — lint IPA theo ky nguyen bo (Linh quyet giong My 13:28 19/12).
+// LY DO VIET LAI:
+//  (1) Ban cu quet TEXT bang regex /"ipa"\s*:\s*"([^"]*)"/ — chi khop truong ipa
+//      co key trong ngoac kep (dang JSON). The tu vung viet dang JS literal
+//      (ipa: "..." khong ngoac kep) HOAN TOAN khong duoc quet: sau W1-E chi
+//      108/1.273 the moi chua oʊ/ɚ/ɝ lot vao tam quet cu (108 the nam o khoi
+//      JSON-style, vd partner /ˈpɑɹtnɚ/ dong 222074 content-new.js).
+//  (2) Tien de cu "EN la en-GB, cam oʊ/ɚ/ɝ" da sai: W1-E dao nguoc G3a, dua
+//      5.231 the moi (si>=423) ve IPA My theo quyet cua Linh; the cu (si<423)
+//      van giu en-GB. Track EN hien la 2 ky nguyen: cu Anh, moi My.
+// KIEM BANG RUNTIME (jsdom, nhu test_v213_data.js): nap config + content.js +
+// content-new.js + inline index.html + g71_*.js, bat CONTENT trong cung eval
+// (jsdom khong giu const qua cac eval rieng — xem test_v213/v204).
+// Chay: PROBE_BASE=<thu-muc-kiem-chung> NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v285_lint_ipa_us.js
+//   (mac dinh PROBE_BASE = ~/workspace/ielts-rebuild; kiem tren ban copy thi
+//   dat PROBE_BASE=<sandbox> va chay tu thu muc sandbox.)
 const fs = require("fs");
-const DIR = "/home/hatch/workspace/ielts-rebuild";
+const path = require("path");
+const { JSDOM } = require("jsdom");
+const BASE = process.env.PROBE_BASE || "/home/hatch/workspace/ielts-rebuild";
 let fails = 0, total = 0;
 function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra === undefined ? "" : extra); } else { console.log("PASS:", name); } }
+const htmlSrc = fs.readFileSync(path.join(BASE, "index.html"), "utf8");
+const read = (f) => fs.readFileSync(path.join(BASE, f), "utf8");
+const inlines = [...htmlSrc.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).join("\n");
+const g71Src = fs.readdirSync(BASE).filter(f => /^g71_.*\.js$/.test(f)).sort()
+  .map(f => fs.readFileSync(path.join(BASE, f), "utf8")).join("\n");
+const dom = new JSDOM(htmlSrc, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
+const w = dom.window;
+w.localStorage.setItem("ielts_rebuild_v1", JSON.stringify({ xp: 0, hard: {}, state: {}, lessons: {} }));
+w.speechSynthesis = { cancel() {}, speak() {}, getVoices() { return []; } };
+try {
+  w.eval(read("config.js") + "\n" + read("content.js") + "\n" + read("content-new.js") + "\n" + inlines + "\n" + g71Src + "\n;window.__W1E={CONTENT:CONTENT,TC_VOCAB:TC_VOCAB};");
+} catch (e) { console.log("LOAD FAIL:", e.message); process.exit(2); }
+const vocab = w.__W1E.CONTENT.vocab;
 const usPat = /oʊ|ɚ|ɝ/;
-let grandTotal = 0, grandBad = 0, grandMasked = 0;
-// Che các literal TC_VOCAB* (track Mỹ) để chỉ quét ipa EN còn lại.
-// SUA 11/12 v293: che them PH_WORDS_TC (bo tu phat am TC giong My, 344 truong ipa,
-// 36 truong chua oʊ/ɚ/ɝ dung chu y; PH_WORDS_EN 382 truong 0 loi da do rieng).
-function maskTcVocab(src) {
-  function extractEnd(startIdx) {
-    let i = startIdx, depth = 0, inStr = null, esc = false;
-    for (; i < src.length; i++) {
-      const ch = src[i];
-      if (inStr) { if (esc) esc = false; else if (ch === "\\") esc = true; else if (ch === inStr) inStr = null; continue; }
-      if (ch === '"' || ch === "'") { inStr = ch; continue; }
-      if (ch === "[" || ch === "{") depth++;
-      else if (ch === "]" || ch === "}") { depth--; if (depth === 0) return i + 1; }
-    }
-    return -1;
+const gbPat = /əʊ|ɒ|ɜː|\(ɹ\)/;
+const bareE = (ipa) => (String(ipa || "").match(/e(?![ɪə])/g) || []).length;
+let oldUs = 0, oldGb = 0, oldTotal = 0, newUs = 0, newGb = 0, newBareE = 0, newTotal = 0;
+const newGbList = [], newBareEList = [];
+vocab.forEach((s, si) => (s.cards || []).forEach((c) => {
+  const ipa = c.ipa || "";
+  if (si < 423) {
+    oldTotal++;
+    if (usPat.test(ipa)) oldUs++;
+    if (ipa.includes("əʊ") || ipa.includes("ɒ")) oldGb++;
+  } else {
+    newTotal++;
+    if (usPat.test(ipa)) newUs++;
+    if (gbPat.test(ipa)) { newGb++; newGbList.push(si + ":" + c.w + "=" + ipa); }
+    if (bareE(ipa) > 0) { newBareE++; newBareEList.push(si + ":" + c.w + "=" + ipa); }
   }
-  const arr = src.split("");
-  let maskedFields = 0;
-  for (const m of src.matchAll(/var (TC_VOCAB[A-Z0-9_]*|PH_WORDS_TC)\s*=\s*[\[{]/g)) {
-    const end = extractEnd(m.index + m[0].length - 1);
-    if (end > 0) {
-      for (let i = m.index + m[0].length - 1; i < end; i++) arr[i] = " ";
-      maskedFields++;
-    }
-  }
-  return { text: arr.join(""), maskedArrays: maskedFields };
-}
-["content-new.js", "content.js"].forEach(function (f) {
-  const src = fs.readFileSync(DIR + "/" + f, "utf8");
-  const masked = maskTcVocab(src);
-  const vals = Array.from(masked.text.matchAll(/"ipa"\s*:\s*"([^"]*)"/g)).map(function (m) { return m[1]; });
-  const maskedVals = Array.from(src.matchAll(/"ipa"\s*:\s*"([^"]*)"/g)).length - vals.length;
-  const bad = vals.filter(function (v) { return usPat.test(v); });
-  grandTotal += vals.length; grandBad += bad.length; grandMasked += maskedVals;
-  check("b-" + f + ": 0 trường ipa EN chứa oʊ/ɚ/ɝ (" + vals.length + " trường EN, " + maskedVals + " trường TC đã che)", bad.length === 0, JSON.stringify(bad.slice(0, 3)));
-});
-check("b-tổng: đã quét " + grandTotal + " trường ipa EN, 0 lỗi (" + grandMasked + " trường TC đã che) (SUA 07/12 v286: gioi han quet ve EN)", grandTotal > 9000 && grandBad === 0, "bad=" + grandBad);
+}));
+// yeah /jeə/ la truong hop /eə/ duy nhat duoc phep o the moi (Cambridge US /jeə/).
+const newEa = [];
+vocab.forEach((s, si) => { if (si >= 423) (s.cards || []).forEach((c) => { if ((c.ipa || "").includes("eə")) newEa.push(c.w + "=" + c.ipa); }); });
+check("b-cu: 2.852 the cu (si<423) chua oʊ/ɚ/ɝ (" + oldTotal + " the cu) (SUA 23/12 v315 F6: 2.851 -> 2.852 do proceeds them /oʊ/ theo Cambridge US) (SUA 23/12 W1-G: 0 -> 2.851 do doi the cu sang My)", oldUs === 2852, "bad=" + oldUs);
+check("b-moi-gb: 0 the moi (si>=423) chua dau Anh əʊ/ɒ/ɜː/(ɹ) (" + newTotal + " the moi)", newGb === 0, JSON.stringify(newGbList.slice(0, 5)));
+check("b-moi-e: 0 the moi chua /e/ tran (ngoai /eɪ/, /eə/)", newBareE === 0, JSON.stringify(newBareEList.slice(0, 5)));
+check("b-moi-ea: /eə/ o the moi chi co yeah /jeə/ (SUA 22/12 W1-E)", newEa.length === 1 && newEa[0] === "yeah=/jeə/", JSON.stringify(newEa));
+check("b-moi-us: 1.273 the moi chua oʊ/ɚ/ɝ (pin W1-E, do lai runtime 22/12)", newUs === 1273, "us=" + newUs);
+check("b-cu-gb: 0 the cu chua əʊ/ɒ (SUA 23/12 W1-G: 2.149 -> 0 do doi the cu sang My)", oldGb === 0, "gb=" + oldGb);
+check("SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; b-tong: EN 574 bo / 13.784 the (SUA 23/12 W1-G: 13.783 -> 13.784 do +1 the speciality)", vocab.length === 574 && oldTotal + newTotal === 13785, "sets=" + vocab.length + " cards=" + (oldTotal + newTotal));
 console.log("TOTAL " + total + " FAIL " + fails);
 process.exit(fails ? 1 : 0);

@@ -242,7 +242,7 @@ check("D8 muc viet chu trong So loi sai TP co nut 'Ôn lại chữ' mo thang bai
 })());
 
 /* D9: cache + khong chuoi cam. */
-check("D9a sw.js cache v268 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v319"));
+check("D9a sw.js cache v268 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v320"));
 check("D9b khong co chuoi cam trong index.html + content-new.js", !/Wav2Vec2/i.test(fs.readFileSync(path.join(DIR, "index.html"), "utf8")) && !/Wav2Vec2/i.test(cnSrc));
 
 /* D10: ZH + luong chang TP nguyen ven. */
@@ -253,7 +253,7 @@ const normV232Stroke = (s) => s.split("\n").map(L => {
   return L.replace(/st: \[[^\]]*\]/, "st: []").replace(/d: \[[^\]]*\]/, "d: []");
 }).join("\n");
 check("D10a ZH_STROKES van 30 chu, giong het backup ngoai 5 muc sua st/d theo GF o v232 + vi 好 sua o v285 (khong dong vao ZH); SUA 06/12 v285: chuan hoa vi 好 ve “tốt; khỏe” khi so", normV232Stroke(sliceVar(cnSrc, "ZH_STROKES")) === normV232Stroke(sliceVar(cnBak, "ZH_STROKES")), "");
-check("SUA 21/12 v311 run13-fix: ch1 152->153, tong 980->981 (bo v428 vao chang 1, L-08 GĐ2); D10b TP_STAGES luong chang v268: tong 981 buoc (13/153/138/50/139/168/165/155); SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 29/11 v268 L16: phan bo lai van hoa) (SUA 29/11 v266 W6: +12 van hoa; SUA 27/11 v263: 540 -> 817 do +277 buoc ngu phap g28-g304 vao luong chang; khong con giong backup-v210-pre nua)", (() => { const st = wNew.eval("TP_STAGES"); if (!Array.isArray(st)) return false; return st.map(s => (s.steps || []).length).join(",") === "13,153,138,50,139,168,165,155"; })(), "");
+check("SUA 21/12 v311 run13-fix: ch1 152->153, tong 980->981; SUA 22/12 W1-A: 981->1001 (bo v428 vao chang 1, L-08 GĐ2); D10b TP_STAGES luong chang v268: tong 1001 buoc (13/153/138/50/139/168/165/175); SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 29/11 v268 L16: phan bo lai van hoa) (SUA 29/11 v266 W6: +12 van hoa; SUA 27/11 v263: 540 -> 817 do +277 buoc ngu phap g28-g304 vao luong chang; khong con giong backup-v210-pre nua)", (() => { const st = wNew.eval("TP_STAGES"); if (!Array.isArray(st)) return false; return st.map(s => (s.steps || []).length).join(",") === "13,153,138,50,139,168,165,175"; })(), "");
 check("D10c bai zhStroke cu van render duoc (chữ 人)", (() => {
   try {
     wNew.eval("curLesson={type:'zhStroke', han:'人'}; renderZhStroke(document.getElementById('app'), curLesson);");

@@ -3351,7 +3351,7 @@
       "word": "affordable",
       "field": "ipa",
       "web": "/əˈfɔːrdəbl/",
-      "correct": "/əˈfɔːdəbl/",
+      "correct": "/əˈfɔːɹdəbəl/",
       "src": "phu",
       "cat": "ipa-gb",
       "note": "en-GB: khong /r/ truoc phu am"
@@ -3363,7 +3363,7 @@
       "word": "pharmacy",
       "field": "ipa",
       "web": "/ˈfɑːrməsi/",
-      "correct": "/ˈfɑːməsi/",
+      "correct": "/ˈfɑːɹməsi/",
       "src": "phu",
       "cat": "ipa-gb",
       "note": "en-GB: khong /r/"

@@ -95,7 +95,7 @@ console.log("\n== B: 1 màn 1 nút chính ==");
 console.log("\n== C: logic, chuẩn quốc tế, nâng cao ==");
 {
   const w = loadWindow();
-  check("C1 bản đồ 14 chặng (SUA 20/11 v225: +1 chương Band 8,5 mới)", w.eval("RB_CHAPTER_MAP.length") === 14, "found " + w.eval("RB_CHAPTER_MAP.length"));
+  check("C1 bản đồ 18 chặng (SUA 23/12 v315 F5b P2-S2-13: +4 chặng đệm/nâng cao; SUA 20/11 v225: +1 chương Band 8,5 mới)", w.eval("RB_CHAPTER_MAP.length") === 18, "found " + w.eval("RB_CHAPTER_MAP.length"));
   /* ROADMAP-N7 (28/10/2026): 11 -> 12 loai buoc (them On xen ke). */
   check("C2 mỗi chương đủ 12 loại bước (RB_CH_STEP_TYPES; ROADMAP-N7 them On xen ke)", w.eval("RB_CH_STEP_TYPES.length") === 12);
   check("C3 SRS đúng lịch 1-3-7-14-30", JSON.stringify(w.eval("RB_INTERVALS")) === JSON.stringify([1, 3, 7, 14, 30]));

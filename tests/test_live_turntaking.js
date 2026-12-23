@@ -156,7 +156,7 @@ async function main() {
     const w = loadWindow({ loggedIn: true });
     openNative(w);
     click(w, '[data-chat="voice"]');
-    check("T5 nhan giong live dat en-GB", w.__srInstances[0].lang === "en-GB");
+    check("T5 nhan giong live dat en-US", w.__srInstances[0].lang === "en-US");
   }
 
   // ---- T6: englishOnly chi cho live, khong cho go tay ----
@@ -214,7 +214,7 @@ async function main() {
     const rec = w.__srInstances[0];
     rec.fire("I like football.", false);
     await tick(2000);
-    check("T9a live doc 1 lan duy nhat bang en-GB, khong tach doan Viet", w.__speakCalls.length === 1 && w.__speakCalls[0].lang === "en-GB");
+    check("T9a live doc 1 lan duy nhat bang en-US, khong tach doan Viet", w.__speakCalls.length === 1 && w.__speakCalls[0].lang === "en-US");
     check("T9b sau khi AI noi xong trang thai la 'Đến lượt bạn nói'", txt(w.document.querySelector("#chatMicStatus")).includes("Đến lượt bạn nói"));
   }
 

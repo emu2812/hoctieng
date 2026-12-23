@@ -98,13 +98,13 @@ check("TOEIC dot 17B: moi quiz 3 lua chon khac nhau, a trong khoang, why khong r
 }
 {
   const tl = w.eval("__TCL.length"), tr = w.eval("__TCR.length");
-  check("TOEIC dot 17B: TC_LISTEN 240, TC_READ 194 (SUA 19/12 v308: 160/130->240/194) (SUA dot (c2): +60 Nghe, +37 Doc; truoc dot (c2): 100/83; SUA 28/11 v264: +6 bo P7 da van ban; SUA 29/11 v266 W6: +4 bai Doc van hoa r126-r129)", tl === 240 && tr === 194, tl + "/" + tr);
+  check("TOEIC dot 17B: TC_LISTEN 240, TC_READ 241 (SUA 23/12 v315 F5c/F5c2: +47 bai P7 da van ban, tong 194->241; SUA 19/12 v308: 160/130->240/194) (SUA dot (c2): +60 Nghe, +37 Doc; truoc dot (c2): 100/83; SUA 28/11 v264: +6 bo P7 da van ban; SUA 29/11 v266 W6: +4 bai Doc van hoa r126-r129)", tl === 240 && tr === 241, tl + "/" + tr);
   const tot = w.eval("({v: __TCV.length, vc: __TCV.reduce((a,s)=>a+s.cards.length,0)})");
-  check("TOEIC dot 17B: TC_VOCAB 469 bo / 6226 the (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B (integrator): 6497->6154 do xoa 343 the trung headword (G2 fix_06), do lai runtime; SUA 19/12 v308: 381/5473->469/6497 Dot A v308) (SUA 07/12 v286: 5708->5473 do 4b dedup 232 the prefix + 3 the bo moi; SUA 02/11 dot 14: +3 bo; SUA 20/11 v226: +29 bo/+425 the; SUA 22/11 v235: +14 bo/+200 the ETS/IIBC; SUA 23/11 v242: +4 bo/+56 the Barron's 600); SUA 04/12 v280: TC 378/5645->381/5696 (+3 bo so dem v280); SUA 04/12 v281: TC 5696->5702 (+6 the so thu tu v281 vao bo 380); SUA 05/12 v284: 5702->5706 (+4 the: set 380 17->21, zero/twice/pair/single); SUA 06/12 v285: 5706->5708 do +2 the stack (dong tu)/dozen (v285-008/022)", tot.v === 469 && tot.vc === 6226, JSON.stringify(tot));
+  check("SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; TOEIC dot 17B: TC_VOCAB 469 bo / 6227 the (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B (integrator): 6497->6154 do xoa 343 the trung headword (G2 fix_06), do lai runtime; SUA 19/12 v308: 381/5473->469/6497 Dot A v308) (SUA 07/12 v286: 5708->5473 do 4b dedup 232 the prefix + 3 the bo moi; SUA 02/11 dot 14: +3 bo; SUA 20/11 v226: +29 bo/+425 the; SUA 22/11 v235: +14 bo/+200 the ETS/IIBC; SUA 23/11 v242: +4 bo/+56 the Barron's 600); SUA 04/12 v280: TC 378/5645->381/5696 (+3 bo so dem v280); SUA 04/12 v281: TC 5696->5702 (+6 the so thu tu v281 vao bo 380); SUA 05/12 v284: 5702->5706 (+4 the: set 380 17->21, zero/twice/pair/single); SUA 06/12 v285: 5706->5708 do +2 the stack (dong tu)/dozen (v285-008/022)", tot.v === 469 && tot.vc === 6227, JSON.stringify(tot));
   const ck = w.eval("__TCK.map(function(c){return c.qs.length;})");
   check("TOEIC dot 17B: TC_CHECK_ALL van 30 cau/chang x6 (SUA 19/12 v308: x4->x6)", JSON.stringify(ck) === "[30,30,30,30,30,30]", JSON.stringify(ck));
   const mk = w.eval("__TCML.length + __TCMR.length");
-  check("TOEIC dot 17B: thi thu van 200 cau", mk === 200, String(mk));
+  check("TOEIC dot 17B: thi thu van 200 cau (SUA 23/12 v315 W3-B: 203->200, bot 3 cau P7; SUA 23/12 v315 F1: 200->203, +1 nhom don P7)", mk === 200, String(mk));
   const st = w.eval("__TCG.slice(0,12).map(function(g){return g.quiz.length;})");
   check("TOEIC dot 17B: 12 tram cu moi tram van 6 quiz", st.every(n => n === 6), JSON.stringify(st));
 }

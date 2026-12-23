@@ -248,7 +248,7 @@ function countInFile(needle) { return htmlSrc.split(needle).length - 1; }
   await go("state.track='en'; go('mine')");
   const progDet = q("#mineGrpNext"); /* SUA 13/12 v300 N6: #mineGrpProgress -> #mineGrpNext */
   check("mine-guest: details Tien trinh mo san", !!progDet && progDet.open);
-  check("mine (v267 D-D08): khong con mineIntroCard; link Xem lai trang gioi thieu + Xem huong dan", !q("#mineIntroCard") && !!q("#mineIntroLink") && norm(q("#mineIntroLink").textContent) === "Xem lại trang giới thiệu →" && !!q("#mineGuideLink") && norm(q("#mineGuideLink").textContent) === "Xem hướng dẫn →");
+  check("mine (v267 D-D08): khong con mineIntroCard; link Xem lai man chao mung + Xem huong dan (SUA 23/12 v315 W1-D MINE-02)", !q("#mineIntroCard") && !!q("#mineIntroLink") && norm(q("#mineIntroLink").textContent) === "Xem lại màn chào mừng →" /* SUA 23/12 v315 W1-D MINE-02: index.html:13541 */ && !!q("#mineGuideLink") && norm(q("#mineGuideLink").textContent) === "Xem hướng dẫn →");
   const mgLink = q("#mineGuideLink");
   if (mgLink) { mgLink.click(); await sleep(60); }
   check("mine: link Xem huong dan sang Tro giup", !!q("#guideStart"), "h2=" + norm(q("#app h2") && q("#app h2").textContent));

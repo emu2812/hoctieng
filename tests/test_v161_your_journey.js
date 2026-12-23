@@ -89,9 +89,9 @@ async function home(w) { w.eval("go('home')"); await wait(80); }
 (async function main() {
   /* ===== A. Khach moi EN: khoi hien, 0%, chua du du lieu ===== */
   const w1 = loadWindow(); await land(w1); await home(w1);
-  check("A1 (S1) home KHONG con khoi Your Journey tren hero (dashboard da go); hero chi con dong tien do 1 dong (SUA 19/12 v308: 0/18 -> 0/58 do mo rong Band 0 11 -> 51)", !q(w1, "#yourJourney") && !q(w1, "#specToday") && appTxt(w1).indexOf("Band 0 → Band 2,0 · đã xong 0/58 bước") >= 0);
+  check("A1 (S1) home KHONG con khoi Your Journey tren hero (dashboard da go); hero chi con dong tien do 1 dong (SUA 19/12 v308: 0/18 -> 0/58 do mo rong Band 0 11 -> 51)", !q(w1, "#yourJourney") && !q(w1, "#specToday") && appTxt(w1).indexOf("Band 0 → Band 1,0 · đã xong 0/58 bước") >= 0);
   check("A2 khoi co tieu de Your Journey + cap hien tai Band 0", journeyTxt(w1).indexOf("YOUR JOURNEY") >= 0 && journeyTxt(w1).indexOf("Band 0") >= 0);
-  check("A3 cap tiep theo la Band 2,0", journeyTxt(w1).indexOf("Band 2,0") >= 0);
+  check("A3 cap tiep theo la Band 1,0", journeyTxt(w1).indexOf("Band 1,0") >= 0); /* SUA 23/12 v315 G3-B2: cap tiep theo 2,0->1,0 do F5b +chang dem Band 1,0 */
   check("A4 khach moi: yourJourneyInfo 0/58 buoc, khoi HIEN dong dem buoc 'Đã xong 0/58 bước chặng này' (SUA v291 S2-C2: tra lai dong dem buoc, thay v213 P4-5; van KHONG hien %; SUA 19/12 v308: 0/18 -> 0/58 do mo rong Band 0 11 -> 51; SUA v288 Đ1 S1-C2 (09/12/2026): 0/7->0/18)", w1.eval("yourJourneyInfo()").done === 0 && w1.eval("yourJourneyInfo()").total === 58 && journeyTxt(w1).indexOf("Đã xong 0/58 bước chặng này") >= 0 && journeyTxt(w1).indexOf("(0%)") < 0);
   check("A5 khach moi: dong chua du du lieu de uoc tinh", journeyTxt(w1).indexOf("Chưa đủ dữ liệu để ước tính") >= 0);
   check("A6 khoi nam ngay duoi dong ke hoach ngay (kiem o scratch specTodayHTML — S1 go khoi home, logic giu nguyen)", (function () { const t = todayScratchTxt(w1); return t.indexOf("Kế hoạch ngày") >= 0 && t.indexOf("Kế hoạch ngày") < t.indexOf("YOUR JOURNEY"); })());
@@ -105,10 +105,10 @@ async function home(w) { w.eval("go('home')"); await wait(80); }
   await home(w1);
   check("B1 gieo 5/58 buoc chang 1 -> yourJourneyInfo 5/58, khoi HIEN dong dem buoc 'Đã xong 5/58 bước chặng này' (SUA v291 S2-C2: tra lai dong dem buoc, thay v213 P4-5; thanh % 9% kiem o B2; SUA 19/12 v308: 5/18 (28%) -> 5/58 (9%) do mo rong Band 0 11 -> 51; SUA v288 Đ1 S1-C2 (09/12/2026): 5/7->5/18)", w1.eval("yourJourneyInfo()").done === 5 && w1.eval("yourJourneyInfo()").total === 58 && journeyTxt(w1).indexOf("Đã xong 5/58 bước chặng này") >= 0 && journeyTxt(w1).indexOf("(28%)") < 0);
   check("B2 thanh % rong 9% (scratch yourJourneyHTML) (SUA 19/12 v308: 28% -> 9%, 5/58=8,6% lam tron 9%)", journeyBar(w1) === "9%");
-  check("B3 uoc tinh dung cong thuc: 53 buoc con lai / 2 buoc/ngay = con khoang 3,8 tuan (SUA 19/12 v308: 13 buoc/7 ngay -> 53 buoc/3,8 tuan do mo rong Band 0)", journeyTxt(w1).indexOf("Học 30 phút/ngày thì còn khoảng 3,8 tuần tới Band 2,0") >= 0, journeyTxt(w1));
+  check("B3 uoc tinh dung cong thuc: 53 buoc con lai / 2 buoc/ngay = con khoang 3,8 tuan (SUA 19/12 v308: 13 buoc/7 ngay -> 53 buoc/3,8 tuan do mo rong Band 0)", journeyTxt(w1).indexOf("Học 30 phút/ngày thì còn khoảng 3,8 tuần tới Band 1,0") >= 0, journeyTxt(w1));
   /* (d) doi muc tieu ngay 30 -> 15 phut thi uoc tinh doi theo */
   w1.eval("state.goal = 15; saveState(); render();"); await wait(80);
-  check("B4 doi muc tieu ngay 30 -> 15 phut: toc do du kien 1 buoc/ngay -> con khoang 1,8 thang (SUA 19/12 v308: 1,9 tuan -> 1,8 thang do 53 buoc con lai)", journeyTxt(w1).indexOf("Học 15 phút/ngày thì còn khoảng 1,8 tháng tới Band 2,0") >= 0, journeyTxt(w1));
+  check("B4 doi muc tieu ngay 30 -> 15 phut: toc do du kien 1 buoc/ngay -> con khoang 1,8 thang (SUA 19/12 v308: 1,9 tuan -> 1,8 thang do 53 buoc con lai)", journeyTxt(w1).indexOf("Học 15 phút/ngày thì còn khoảng 1,8 tháng tới Band 1,0") >= 0, journeyTxt(w1));
   check("B5 (S1) home KHONG con khoi Your Journey (dashboard da go) + khong co #homeTodayMore; khoi van render day du o scratch", !q(w1, "#homeTodayMore") && !q(w1, ".home-hero #yourJourney") && journeyTxt(w1).indexOf("YOUR JOURNEY") >= 0);
 
   /* ===== G. Ghi stepLog that qua duong hoan thanh buoc ===== */

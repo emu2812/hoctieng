@@ -85,9 +85,9 @@ console.log("\n== Suite H: người mới ==");
   const ph = w.eval("u8DayPhrase()");
   check("H9 ví dụ câu mỗi ngày là câu KHÁC, không mở đầu bằng câu chính", ph.ex !== ph.en && !ph.ex.startsWith(ph.en), ph.en + " / " + ph.ex);
   click(w, "#nextBtn");
-  check("H10 bấm Bỏ qua: 1 bấm tới bài 44 âm (v166 F0) + bỏ qua hẳn", w.eval("curLesson && curLesson.step && curLesson.step.id") === "pron1" && w.document.querySelectorAll(".ph-btn").length === 44 && w.eval("state.entrySkipped") === true);
+  check("H10 bấm Học tiếp: 1 bấm tới bài 44 âm (v166 F0) — KHÔNG đánh dấu entrySkipped (SUA 23/12 v315 W1-D N1 v302 CHỦ ĐÍCH: chỉ nút 'Bỏ qua, học từ đầu' mới đánh dấu; bấm Học tiếp giữ entrySkipped=false, index.html:9871)", w.eval("curLesson && curLesson.step && curLesson.step.id") === "pron1" && w.document.querySelectorAll(".ph-btn").length === 44 && w.eval("state.entrySkipped") === false);
   (w.document.querySelector("#vkCloseBtn") || w.document.querySelector("#btnBack")).click(); /* v120: thoat the tu bang nut X, khong con nut Quay lai */
-  check("H11 (v182) sau khi bỏ qua: màn chính trở lại 1 nút chính Học tiếp <tên bài> → (v304 S1: nút chính ghi tên bài thật, không còn 'Học tiếp →' chung), không hỏi lại kiểm tra", !w.document.querySelector("#entryWelcome") && (txt(w, "#nextBtn") || "").indexOf("Học tiếp:") === 0);
+  check("H11 (v182) sau khi bấm Học tiếp rồi quay lại: thẻ chào mừng VẪN hiện, nút chính vẫn Học tiếp <tên bài> → (SUA 23/12 v315 W1-D N1: Học tiếp không đánh dấu entrySkipped nên vẫn hỏi kiểm tra đầu vào; chỉ nút 'Bỏ qua, học từ đầu' mới bỏ qua hẳn)", !!w.document.querySelector("#entryWelcome") && (txt(w, "#nextBtn") || "").indexOf("Học tiếp:") === 0);
 }
 
 /* ============ Suite S: buổi học hôm nay + thứ tự ôn trước ============ */
@@ -99,8 +99,8 @@ console.log("\n== Suite S: buổi học hôm nay ==");
     cards: {}, hard: { "quiz:test:0": { kind: "quiz", lesson: "test", qi: 0, q: "Câu sai mẫu", options: ["A", "B"], a: 0, why: "Vì A đúng.", streak: 0, level: 0, fails: 1, due: t } },
   });
   const { w } = loadWindow({ ielts_rebuild_v1: seed });
-  check("S1 (v182) có mục đến hạn: eyebrow hero nêu ÔN TRƯỚC, nút chính là Học tiếp: Ôn N mục đến hạn → (v304 S1: nút chính ghi tên việc thật)", (txt(w, "#nextCard .eyebrow") || "").includes("ÔN TRƯỚC") && (txt(w, "#nextBtn") || "").includes("Ôn 1 mục đến hạn"), (txt(w, "#nextCard .eyebrow") || "") + " | " + txt(w, "#nextBtn"));
-  check("S2 (v304 S1: #specToday đã bỏ khỏi home) dải ôn tập: thẻ chính #nextCard là ÔN TRƯỚC — 1 việc ôn 1 mục, không còn danh sách 'Việc hôm nay' riêng lặp lại (SUA 02/11 A4: an muc on trung the chinh)", !!w.document.querySelector("#nextCard") && (txt(w, "#nextCard .eyebrow") || "").includes("ÔN TRƯỚC") && (txt(w, "#nextBtn") || "").includes("Ôn 1 mục đến hạn") && !w.document.querySelector("#specToday"));
+  check("S1 (v182) có mục đến hạn: eyebrow hero nêu ÔN TRƯỚC, nút chính là Học tiếp: Ôn 1 câu trong phiên trộn → (SUA 23/12 v315 W1-D REVIEW-01: nút đổi sang số câu phiên trộn thật)", (txt(w, "#nextCard .eyebrow") || "").includes("ÔN TRƯỚC") && (txt(w, "#nextBtn") || "").includes("Ôn 1 câu trong phiên trộn"), (txt(w, "#nextCard .eyebrow") || "") + " | " + txt(w, "#nextBtn"));
+  check("S2 (v304 S1: #specToday đã bỏ khỏi home) dải ôn tập: thẻ chính #nextCard là ÔN TRƯỚC — 1 việc ôn 1 câu trong phiên trộn (SUA 23/12 v315 W1-D REVIEW-01), không còn danh sách 'Việc hôm nay' riêng lặp lại (SUA 02/11 A4: an muc on trung the chinh)", !!w.document.querySelector("#nextCard") && (txt(w, "#nextCard .eyebrow") || "").includes("ÔN TRƯỚC") && (txt(w, "#nextBtn") || "").includes("Ôn 1 câu trong phiên trộn") && !w.document.querySelector("#specToday"));
   click(w, "#nextBtn");
   check("S3 1 bấm từ màn chính tới Ôn tập (không qua màn chọn)", w.eval("curTab") === "review" && !w.eval("curLesson"));
   const { w: w2 } = loadWindow({ ielts_rebuild_v1: JSON.stringify({ progress: { "ch1:classroom": { done: true, at: Date.now() } }, xp: 0, checkin: {}, studyLog: {}, savedWords: {}, goal: 30, pos: {}, skipped: [], phDone: {}, testDone: false, xpClaimed: {}, migrated: false, cards: {}, hard: {} }) });
@@ -108,9 +108,9 @@ console.log("\n== Suite S: buổi học hôm nay ==");
   click(w2, "#nextBtn");
   /* SUA 28/10 (UI GD-01): chip 2/6 -> 2/5. SUA 01/11 (dot V7): 2/5 -> 2/7. SUA v166 F0: pron1 (buoc 1) chua xong nen buoc ke tiep la pron1 — 2/7 -> 1/7. */
   /* SUA 13/12 v300 N12 (REPORT_C 4.3): nut "Hoc tiep →" trang chu nay mo thang bai hoc tiep theo (openSessionTarget), khong di qua Ban do nua — thiet ke v182 cu ("nut Hoc tiep di qua Ban do") da dao nguoc thu tu. */
-  check("S5 (v303 L-08 reset — parent chap nhan 17:50 15/12: nguoi moi sau reset) 1 bam 'Bo qua, hoc tu dau' mo thang bai 44 am pron1 (hoc tu dau, khong qua kiem tra dau vao)", w2.eval("curLesson") && w2.eval("curLesson.type") === "pron" && w2.eval("curLesson.step && curLesson.step.id") === "pron1" && w2.eval("state.entrySkipped") === true && w2.document.querySelectorAll(".ph-btn").length === 44);
+  check("S5 (v303 L-08 reset — parent chap nhan 17:50 15/12: nguoi moi sau reset) 1 bam 'Hoc tiep' mo thang bai 44 am pron1 — KHÔNG đánh dấu entrySkipped (SUA 23/12 v315 W1-D N1: chỉ nút 'Bỏ qua, học từ đầu' mới đánh dấu; nút này nay chỉ có ở onboarding, không còn trên home)", w2.eval("curLesson") && w2.eval("curLesson.type") === "pron" && w2.eval("curLesson.step && curLesson.step.id") === "pron1" && w2.eval("state.entrySkipped") === false && w2.document.querySelectorAll(".ph-btn").length === 44);
   w2.eval("go('roadmap')");
-  check("S5b (v303 L-08 reset + FIX-B rbChBody: sau khi bam 'Bo qua' o S5, nextLearnStep()=pron1 trong 7 buoc mo dau -> Ban do co DUNG 1 .cur o pron1 '44 am', KHONG co co o write:95; do that /tmp/v303r2/measure_s5b.js: A fresh .cur=0, B sau skip .cur=1 pron1)", (function(){ var curs = w2.document.querySelectorAll(".step-row.cur"); var appTxt = ((w2.document.querySelector("#app") || { textContent: "" }).textContent || ""); return curs.length === 1 && (curs[0].textContent || "").indexOf("44 âm") >= 0 && (curs[0].textContent || "").indexOf("Chép câu mẫu") < 0 && (appTxt.match(/Bạn đang ở đây/g) || []).length === 1; })());
+  check("S5b (v303 L-08 reset + SUA 23/12 v315 W1-D N1: sau khi bam 'Hoc tiep' o S5 (khong danh dau entrySkipped), nextLearnStep()=entryPlace — Ban do KHONG co .step-row.cur nao, co callout 'Kiểm tra trình độ đầu vào'; 17 phan tu .cur chi la SPAN.chip.cur 'Chưa tới · 0/N bước' cua chuong, khong phai step-row)", (function(){ var nls = w2.eval("nextLearnStep()"); var curs = w2.document.querySelectorAll(".step-row.cur"); var appTxt = ((w2.document.querySelector("#app") || { textContent: "" }).textContent || ""); return nls && nls.id === "entryPlace" && curs.length === 0 && w2.eval("state.entrySkipped") === false && appTxt.indexOf("Kiểm tra trình độ đầu vào") >= 0; })());
 }
 
 /* ============ Suite P: đặt chặng từ kiểm tra đầu vào ============ */

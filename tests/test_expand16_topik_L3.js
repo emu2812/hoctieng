@@ -35,7 +35,7 @@ w.eval(fs.readFileSync(BASE + "/ielts-rebuild/config.js", "utf8") + "\n" +
 const VOCAB = w.eval("TP_VOCAB"), GRAM = w.eval("TP_GRAMMAR"), LIS = w.eval("TP_LISTEN"),
   READ = w.eval("TP_READ"), CHK = w.eval("TP_CHECK"), STG = w.eval("TP_STAGES");
 /* SUA dot 16 (noi khoi): tong o trang thai cuoi sau khi noi ca 4 cap 3-6 (khong phai trang thai chi noi cap 3). */
-check("SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; T1 TP_VOCAB = 429 bo; SUA 19/12 v308: 324->427 (A1e +3 bo, A2 +100 bo) (120 cu + 80 moi cap 3-6 + 6 moi dot 14 cap 4 + 57 moi dot (d1) cap 5)", VOCAB.length === 429, VOCAB.length);
+check("SUA 23/12 v315 F4: 429/8.916->460/10.373 do +31 bo/+1.457 the NIKL; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; T1 TP_VOCAB = 460 bo; SUA 19/12 v308: 324->427 (A1e +3 bo, A2 +100 bo) (120 cu + 80 moi cap 3-6 + 6 moi dot 14 cap 4 + 57 moi dot (d1) cap 5)", VOCAB.length === 460, VOCAB.length);
 const newSets = VOCAB.slice(120, 140);
 check("T2 20 bo moi, moi bo 15 the (tru bo [124] 14 the — SUA 09/12 v287 F-C L14: drop 카드결제, giu 카드 결제 [58][14])", newSets.length === 20 && newSets.every((v, i) => v.cards.length === (i === 4 ? 14 : 15)),
   newSets.length + " bo: " + newSets.map(v => v.cards.length).join(","));
@@ -49,7 +49,7 @@ check("T4 0 trung w trong cap moi", new Set(newW).size === newW.length,
 const oldW = new Set(VOCAB.slice(0, 120).flatMap(v => v.cards.map(c => c.w)));
 check("T5 0 trung w voi 120 bo cu", newW.every(x => !oldW.has(x)),
   newW.filter(x => oldW.has(x)).join(","));
-check("T6 TP_GRAMMAR = 305 tram (28 cu + 58 moi v190: TOPIK 1: 15, TOPIK 2 cot loi: 16, nang cao: 27; SUA v195: +42 Kinh ngu/Thanh ngu; SUA 17/11 v213 dot C: +2 tram P2-12; SUA 27/11 v263: +102 tram)", GRAM.length === 305, GRAM.length);
+check("T6 TP_GRAMMAR = 325 tram (SUA 22/12 W1-A: +20 muc L6 co dien/van chuong, 305->325) (28 cu + 58 moi v190: TOPIK 1: 15, TOPIK 2 cot loi: 16, nang cao: 27; SUA v195: +42 Kinh ngu/Thanh ngu; SUA 17/11 v213 dot C: +2 tram P2-12; SUA 27/11 v263: +102 tram)", GRAM.length === 325, GRAM.length);
 const newGram = GRAM.slice(12, 16);
 check("T7 4 tram moi g12-g15, level TOPIK II",
   newGram.length === 4 && newGram.every(g => g.level === "TOPIK II"), newGram.map(g => g.level).join(","));

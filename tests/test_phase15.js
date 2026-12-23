@@ -134,7 +134,7 @@ console.log("\n== Suite G: đánh giá mức độ ==");
   const { w } = loadWindow({ ielts_rebuild_v1: seed });
   click(w, '#appSidebarNav [data-tab="mine"]');
   const lvl = txt(w, "#mineLevel") || "";
-  check("G2 co ket qua: so chuong da qua + phan yeu nhat + % (SUA 15/12 v303: khong con 'Band ước lượng: X' o muc nay)", lvl.includes("Đã qua kiểm tra cuối chương: 1/14 chương") && lvl.includes("Phần yếu nhất: Âm và chào hỏi") && lvl.includes("67%"), lvl.slice(0, 300));
+  check("G2 co ket qua: so chuong da qua + phan yeu nhat + % (SUA 15/12 v303: khong con 'Band ước lượng: X' o muc nay; SUA 23/12 v315 W3-A2: 1/18 -> 1/14 do chi 14 chuong co bai kiem tra that)", lvl.includes("Đã qua kiểm tra cuối chương: 1/14 chương") && lvl.includes("Phần yếu nhất: Âm và chào hỏi") && lvl.includes("67%"), lvl.slice(0, 300));
   check("G3 ghi ro uoc luong band chi o thi thu du 4 ky nang (SUA 15/12 v303: thay cho disclaimer 'Band ước lượng, chỉ để tham khảo' cu)", lvl.includes("ước lượng band chỉ ở thi thử đủ 4 kỹ năng"));
   check("G4 khong con nut luyen phan yeu nhat rieng (SUA 15/12 v303: #levelWeakBtn DA BO; dong yeu nhat van hien trong #mineLevel)", !w.document.querySelector("#levelWeakBtn") && lvl.includes("Phần yếu nhất"));
 }

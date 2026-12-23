@@ -26,8 +26,8 @@ function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL
 
 const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
 check("sw.js CACHE_VERSION v269 (am phu dinh v268===0 && v269===1) (SUA 27/11 v263)",
-  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v319/g) || []).length === 1,
-  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v319/g) || []).length);
+  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v320/g) || []).length === 1,
+  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v320/g) || []).length);
 
 const htmlSrc = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
 const dom = new JSDOM(htmlSrc, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
@@ -43,8 +43,8 @@ w.eval(fs.readFileSync(path.join(BASE, "ielts-rebuild", "config.js"), "utf8")
   + "\n;window.__C=CONTENT;");
 const G = w.eval("TP_GRAMMAR"), S = w.eval("TP_SANDHI"), ZH = w.eval("ZH_GRAMMAR");
 
-check("TP_GRAMMAR 305 muc (SUA 27/11 v263: 203 -> 305, +102 muc TOPIK con thieu; SUA v259: 130 -> 203, +73 muc TOPIK con thieu)", G.length === 305, G.length);
-check("TP_GRAMMAR quiz 1830 cau (SUA 27/11 v263: 1218 -> 1830, +612; SUA v259: 780 -> 1218, +438)", G.reduce((n, g) => n + g.quiz.length, 0) === 1830);
+check("TP_GRAMMAR 325 muc (SUA 27/11 v263: 203 -> 305, +102 muc TOPIK con thieu; SUA v259: 130 -> 203, +73 muc TOPIK con thieu)", G.length === 325, G.length);
+check("TP_GRAMMAR quiz 1950 cau (SUA 27/11 v263: 1218 -> 1830, +612; SUA v259: 780 -> 1218, +438)", G.reduce((n, g) => n + g.quiz.length, 0) === 1950);
 check("TP_SANDHI 7 bai", S.length === 7, S.length);
 
 // idx 5 — Noi cau 고/지만/그래서: bo lap + bo 아서/어서, them 그래서 dung dau cau sau

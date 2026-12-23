@@ -47,7 +47,7 @@ if (loadErr) { console.log("LOADERR " + loadErr.stack); process.exit(2); }
     if (k.toLowerCase() === "write") { writeKeys++;
       if (JSON.stringify(flat(v)) !== JSON.stringify(samples.write)) writeBad.push("vocab:" + k); }
   check("A write du ɹ-aɪ-t moi key (" + writeKeys + " key)", writeKeys >= 1 && writeBad.length === 0, writeBad.join(" | "));
-  /* census ɹ onset EN: targets 2246 + vocab 4943 = 7189; moi ɹ truoc nguyen am */
+  /* census ɹ onset EN: targets 2246 + vocab 4946 = 7192; moi ɹ truoc nguyen am (SUA 23/12 v315 F5a: vocab 4943->4946, +3 the moi co onset-ɹ: hang out with friends (friends /fɹɛndz/), try new food (try /tɹaɪ/), recess (/ɹiˈsɛs/)) */
   const VOWELS = new Set(["i","ɪ","e","ɛ","æ","a","ɑ","ɒ","ɔ","o","ʊ","u","ʌ","ə","ɜ",
     "aɪ","aʊ","ɔɪ","eɪ","oʊ","ɪə","eə","ʊə","iː","uː","ɑː","ɔː","ɜː","ɜ˞","ə˞"]);
   let rhoticT = 0, rhoticV = 0, codaBad = [];
@@ -56,8 +56,8 @@ if (loadErr) { console.log("LOADERR " + loadErr.stack); process.exit(2); }
       if (!(i + 1 < word.length && VOWELS.has(word[i + 1]))) codaBad.push(t.text + ":" + word.join("-")); } }); };
   for (const [k, v] of Object.entries(T)) if (k.startsWith("en:")) scan(v, false);
   for (const v of Object.values(VE)) scan(v, true);
-  check("A census ɹ EN targets=2246 vocab=4943 tong=7189",
-    rhoticT === 2246 && rhoticV === 4943 && rhoticT + rhoticV === 7189,
+  check("A census ɹ EN targets=2246 vocab=4946 tong=7192",
+    rhoticT === 2246 && rhoticV === 4946 && rhoticT + rhoticV === 7192,
     "targets=" + rhoticT + " vocab=" + rhoticV);
   /* SUA 20/12 v308 Dot C (C0): vocab 3618->4943 (+1325 ɹ onset tu 5196 target EN moi sinh du; targets 2246 khong doi, codaBad=0). */
   /* SUA 20/12 v308 vong 3 (integrator): targets 2012->2246, tong 5630->5864 do that — G3b sinh lai targets (+82: spk EN +58 cau, TC +24; targets 8393->8475, enKeys 2333->2391); +234 ɹ deu tu 58 cau spk EN moi (moi cau nhieu tu chua ɹ dau am tiet; chung minh bang census tren sandbox pre-G3b: rhoticT=2012, totalT=8393); vocab giu 3618, codaBad=0. */
@@ -86,7 +86,7 @@ if (loadErr) { console.log("LOADERR " + loadErr.stack); process.exit(2); }
   /* cache v296: duong tinh literal (bump sau thay duoc), phu dinh dung so hoc
      de bulk bump khong lat assert phu dinh (bay v228) */
   const sw = fs.readFileSync(path.join(__dirname, "sw.js"), "utf8");
-  const nNew = (sw.match(/ielts-cache-v319/g) || []).length;
+  const nNew = (sw.match(/ielts-cache-v320/g) || []).length;
   const nOld = (sw.match(new RegExp("ielts-cache-v" + (300 - 1), "g")) || []).length;
   check("A sw.js cache v300 dung 1, v299 con 0 (SUA 13/12 v300: bump cache v299->v300 + pin)", nNew === 1 && nOld === 0, "v300=" + nNew + " v299=" + nOld); /* SUA 13/12 v300: bump cache v299->v300 + pin (phu dinh so hoc 299-1 -> 300-1, doi tuong cu nay la v299) */ /* SUA 13/12 v299: bump cache v298->v299 + pin (phu dinh so hoc 298-1 -> 299-1, doi tuong cu nay la v298) */ /* SUA 12/12 v297: bump cache v296->v297 + pin */ /* SUA 13/12 v298: bump cache v297->v298 + pin (phu dinh so hoc 297-1 -> 298-1, doi tuong cu nay la v297) */
 })();

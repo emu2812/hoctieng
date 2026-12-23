@@ -5,7 +5,7 @@
    3. Moi chuong EN: so ghi = so nut bam duoc (buoc + ruong cuoi chuong).
    4. Cong: tong buoc va mau so khop du lieu that (pn-type 92, cong 0/88).
    5. Cup cuoi: 13 chuong — 0/13 kiem tra (Band 0 khong dem doi).
-   6. On tap: tong buoi on va cac hang co so, cong lai khop (13 = 8 + 5; 30 hang).
+   6. On tap: tong buoi on va cac hang co so, cong lai khop (phien EN 8 cau = 5 the den han + 3 the moi, TC/TP 2 cau = 1 + 1; SUA 23/12 v315 fix4; 30 hang).
    7. ZH thieu Ngay 17: web GHI RO la thieu (playlist goc that su khong co Ngay 17).
    8. TC: tong buoc moi chang = hoc + kiem tra/thi thu, khop nut render.
    9. Chang 900 TC co thi thu rieng (m0 = thi thu chặng 900, du 200 cau).
@@ -145,12 +145,15 @@ function sectionByH3(w, h3txt) {
     const btns = sec.querySelectorAll(".step-row").length + sec.querySelectorAll(".duo-chest").length;
     const steps = w.eval("rbChSteps('" + band + "').length");
     const gate = w.eval("rbGateSteps('" + band + "').length");
-    if (!mPn || +mPn[1] !== btns || +mPn[1] !== steps + 1) { allOk = false; detail += band + ": pn-type=" + (mPn && mPn[1]) + " nut=" + btns + " buoc=" + steps + "; "; }
+    const hasChTest = w.eval("chapterTestQuestions('" + band + "').length") > 0; /* v315 W3-A2 (R2A-S2-01): chang khong co bai kiem tra rieng thi khong co ruong — nut = buoc, khong phai buoc+1 */
+    if (!mPn || +mPn[1] !== btns || +mPn[1] !== steps + (hasChTest ? 1 : 0)) { allOk = false; detail += band + ": pn-type=" + (mPn && mPn[1]) + " nut=" + btns + " buoc=" + steps + " hasChTest=" + hasChTest + "; "; }
     if (!mChip || +mChip[1] !== 0 || +mChip[2] !== btns) { allOk = false; detail += band + ": chip=" + chip + " nut=" + btns + "; "; }
     const bodyTxt = sec.textContent;
-    if (bodyTxt.indexOf("đã xong 0/" + gate + " bước học") < 0) { allOk = false; detail += band + ": than chuong thieu da xong 0/" + gate + " buoc hoc; "; } /* v170: bo cum 'buoc tinh cong', dong cong viet lai */
+    if (hasChTest) {
+      if (bodyTxt.indexOf("đã xong 0/" + gate + " bước học") < 0) { allOk = false; detail += band + ": than chuong thieu da xong 0/" + gate + " buoc hoc; "; } /* v170: bo cum 'buoc tinh cong', dong cong viet lai */
+    } else if (bodyTxt.indexOf("Chưa có bài kiểm tra cuối chương riêng") < 0) { allOk = false; detail += band + ": than chuong moi thieu ghi chu chua co bai kiem tra rieng; "; }
   });
-  check("3 Chuong EN (ci>0): pn-type + chip = so nut bam duoc (buoc + ruong)", allOk, detail);
+  check("3 Chuong EN (ci>0): pn-type + chip = so nut bam duoc (buoc + ruong; SUA 23/12 v315 W3-A2: chang khong co bai kiem tra rieng thi nut = buoc, khong ruong; than chuong ghi 'Chưa có bài kiểm tra cuối chương riêng' thay dong cong)", allOk, detail);
   const b20 = q(w, '#app section[data-ch="Band 2,0"] .ch-node');
   check("4a Band 2,0 pn-type 112 buoc (111 buoc + 1 ruong) (SUA 19/12 v308: 96->112, 95->111 buoc hoc do Đợt A +16 buoc Band 2,0; SUA 04/12 v280: 95->96 buoc (94->95 buoc hoc) do +1 bo so dem EN Band 2,0; SUA 29/11 v267 (TRIAGE-A): S7 doi gram2 'Toi ten la...' tu ch1 xuong Band 2,0: 94->95 buoc (93->94 buoc hoc), cong 90->91; SUA 29/11 v266: buoc 92 -> 93; SUA 15/11 v193: buoc 91 -> 92)", !!b20 && b20.textContent.indexOf("112 bước") >= 0, b20 ? b20.textContent.replace(/\s+/g, " ") : "");
   const b20body = q(w, '#app section[data-ch="Band 2,0"] .chapter-body');
@@ -176,7 +179,7 @@ function sectionByH3(w, h3txt) {
   w.eval("(function(){var t=new Date();function ds(off){var d=new Date(t);d.setDate(d.getDate()+off);return d.toISOString().slice(0,10);}state.hard={};for(var i=0;i<8;i++)state.hard['q-due'+i]={q:'Câu sai đến hạn '+(i+1),due:ds(-1),fails:2,done:false};for(var j=0;j<17;j++)state.hard['q-undue'+j]={q:'Câu sai chưa đến hạn '+(j+1),due:ds(5),fails:1,done:false};state.cards={};for(var k=0;k<5;k++)state.cards['s0:'+k]={due:ds(-2),box:2};saveState();})()");
   w.eval("go('review')");
   const hs = h3s(w);
-  check("6a EN buoi on ghi 13 muc (8 cau loi sai + 5 the trong phien tron) (SUA 29/11 v267: nhan tieu de them 'trong phiên trộn')", hs.some(function (h) { return h.indexOf("Ôn 13 mục đến hạn (8 câu lỗi sai + 5 thẻ trong phiên trộn)") >= 0; }), hs.join(" | "));
+  check("6a EN buoi on ghi 8 cau trong phien tron (5 the den han + 3 the moi lam quen) (SUA 23/12 v315 fix4: REVIEW-01 dem cau that trong phien; 8 = 5 the den han + 3 the moi (freshN=round(13/4)); 8 cau loi sai seed khong co kind nen khong vao phien)", hs.some(function (h) { return h.indexOf("Ôn 8 câu trong phiên trộn (5 thẻ đến hạn + 3 thẻ mới làm quen)") >= 0; }), hs.join(" | "));
   /* v113 G1: 2 muc So loi sai gom vao details #reviewGrpHard (h3 trong: "Den han (8)" / "Chua den han (17)"); The den han thanh details #reviewGrpCards (tieu de khong kem so — dem theo .sumcard). */
   const grpHard = q(w, "#reviewGrpHard"), grpCards = q(w, "#reviewGrpCards");
   const hardTxt = grpHard ? grpHard.textContent : "";
@@ -202,7 +205,7 @@ function sectionByH3(w, h3txt) {
     /* v113 G1: giong EN — 2 muc So loi sai gom vao #reviewGrpHard, The den han thanh #reviewGrpCards. */
     const grpHard2 = q(w, "#reviewGrpHard"), grpCards2 = q(w, "#reviewGrpCards");
     const hardTxt2 = grpHard2 ? grpHard2.textContent : "";
-    check("6f " + tr.toUpperCase() + " buoi on ghi 3 muc (2 cau loi sai + 1 the trong phien tron) (SUA 29/11 v267: nhan tieu de them 'trong phiên trộn')", hs.some(function (h) { return h.indexOf("Ôn 3 mục đến hạn (2 câu lỗi sai + 1 thẻ trong phiên trộn)") >= 0; }), hs.join(" | "));
+    check("6f " + tr.toUpperCase() + " buoi on ghi 2 cau trong phien tron (1 the den han + 1 the moi lam quen) (SUA 23/12 v315 fix4: REVIEW-01 dem cau that trong phien; 2 = 1 the den han + 1 the moi (freshN=round(3/4)); 2 cau loi sai seed khong du lua chon nen khong vao phien)", hs.some(function (h) { return h.indexOf("Ôn 2 câu trong phiên trộn (1 thẻ đến hạn + 1 thẻ mới làm quen)") >= 0; }), hs.join(" | "));
     check("6g " + tr.toUpperCase() + " So loi sai — diem yeu ghi (2)", !!grpHard2 && hardTxt2.indexOf("Đến hạn (2)") >= 0);
     check("6h " + tr.toUpperCase() + " So loi sai — chua den han ghi (1)", !!grpHard2 && hardTxt2.indexOf("Chưa đến hạn (1)") >= 0);
     check("6i " + tr.toUpperCase() + " The den han (1)", !!grpCards2 && grpCards2.querySelectorAll(".sumcard").length === 1, "cards=" + (grpCards2 ? grpCards2.querySelectorAll(".sumcard").length : -1));
@@ -253,7 +256,7 @@ function sectionByH3(w, h3txt) {
 {
   const w = loadWindow(); toTrack(w, "tc");
   const t0 = w.eval("tcStepMeta('m0').title");
-  check("9a m0 doi ten thanh thi thu chặng 900 — du 200 cau", t0 === "Thi thử TOEIC chặng 900 — đủ 200 câu", t0);
+  check("9a m0 doi ten thanh thi thu chặng 900 — 200 cau (SUA 23/12 v315 W3-B: 203->200; SUA 23/12 v315 F1: 200->203, +1 nhom don P7)", t0 === "Thi thử TOEIC chặng 900 — 200 câu", t0);
   w.eval("go('roadmap')");
   openAllLazy(w, "tc"); /* v170 N3: chang 900 nap luoi */
   const secs = qa(w, "#app .chapter-row");
@@ -269,7 +272,7 @@ function sectionByH3(w, h3txt) {
   const mockSec = sectionByH3(w, "Thi thử TOEIC theo chặng");
   const mockBtns = mockSec ? ["m450", "m600", "m750", "m0"].filter(function (id) { return !!mockSec.querySelector('[data-tcstep="' + id + '"]'); }) : [];
   check("9e Muc thi thu theo chang co du 4 nut (450/600/750/900)", mockBtns.length === 4, "co: " + mockBtns.join(","));
-  check("9f Mo ta muc thi thu neu ro chang 900/960 du 200 cau, 120 phut (SUA 19/12 v308: mo ta moi gop 900/960: \"Chặng 900/960: đủ 200 câu, 120 phút tham khảo\"; nut m0 van du 200 cau)", !!mockSec && mockSec.textContent.indexOf("Chặng 900/960: đủ 200 câu, 120 phút tham khảo") >= 0);
+  check("9f Mo ta muc thi thu neu ro chang 900: 200 cau, chang 960 du 200 cau, 120 phut (SUA 23/12 v315 W3-B: 203->200; SUA 23/12 v315 F1: mo ta moi \"Chặng 900: 203 câu; chặng 960: đủ 200 câu, 120 phút tham khảo\"; SUA 19/12 v308: mo ta moi gop 900/960)", !!mockSec && mockSec.textContent.indexOf("Chặng 900: đủ 200 câu; chặng 960: đủ 200 câu, 120 phút tham khảo") >= 0);
 }
 
 /* ---- 10. "6 kiem tra" chang 450 TC: khong ton tai ---- */
@@ -383,7 +386,7 @@ function sectionByH3(w, h3txt) {
 }
 
 /* ---- 16. Cache bump ---- */
-check("16 sw.js CACHE_VERSION len ielts-cache-v319; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v319"') >= 0);
+check("16 sw.js CACHE_VERSION len ielts-cache-v320; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v320"') >= 0);
 
 console.log("\nTONG NUMBERS v96: " + pass + " PASS, " + fail + " FAIL");
 if (failures.length) console.log("FAILURES: " + failures.join(" | "));

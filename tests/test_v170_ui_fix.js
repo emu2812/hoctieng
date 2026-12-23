@@ -144,7 +144,7 @@ function wrongChoiceEn(w, setIdx, pos, step) {
 
 (async function () {
   /* ---------- C0: cache ---------- */
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v319 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v319"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v320 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v320"') >= 0);
   check("C0b sw.js KHONG con ielts-cache-v169", swSrc.indexOf("ielts-cache-v169") < 0);
 
   /* ---------- A: Trang chu — N1 + L1 + V13 (ca 4 track) ---------- */
@@ -168,7 +168,7 @@ function wrongChoiceEn(w, setIdx, pos, step) {
     check(tName + " home N1: hero co nut 'Học tiếp' dan toi buoc tiep theo (S1, thay goi y)", !!findBtnText(w, "Học tiếp"));
     if (t === "en") {
       /* SUA v291 S2-C2: dong "Đã xong X/Y bước chặng này" TRA LAI tren trang chu (thay v213 A2) — hero hien dong dem buoc + thanh bar tien do + uoc tinh. Dong vi tri "Chương 1 · 0/18 bước đã xong" (SUA v288 Đ1 S1-C2 (09/12/2026)) van chi o dai vi tri #u7Position tren Ban do (S-10 + A3). Khong con "0/17" (mau so cu) tren trang chu. */
-      check("EN home N2: (S1) dong 'Đã xong 0/58 bước chặng này' + thanh bar van co o yourJourneyHTML (scratch); hero giu dong tien do 1 dong 'Band 0 → Band 2,0 · đã xong 0/58 bước'; khong con mau so cu 0/17 (SUA 19/12 v308: 0/18 -> 0/58 do mo rong Band 0 11 -> 51)", (function () { const yj = scratchHTML(w, w.eval("yourJourneyHTML('en')")); const bar = yj.querySelector(".bar i"); return norm(yj.textContent).indexOf("Đã xong 0/58 bước chặng này") >= 0 && !!bar && bar.style.width === "0%" && appTxt(w).indexOf("Band 0 → Band 2,0 · đã xong 0/58 bước") >= 0 && appTxt(w).indexOf("0/17") < 0; })(), "thieu dong dem buoc hoac thay 0/17 trong app");
+      check("EN home N2: (S1) dong 'Đã xong 0/58 bước chặng này' + thanh bar van co o yourJourneyHTML (scratch); hero giu dong tien do 1 dong 'Band 0 → Band 1,0 · đã xong 0/58 bước' (SUA 23/12 v315 F5b P2-S2-13: chang tiep theo sau Band 0 nay la Chang dem 1); khong con mau so cu 0/17 (SUA 19/12 v308: 0/18 -> 0/58 do mo rong Band 0 11 -> 51)", (function () { const yj = scratchHTML(w, w.eval("yourJourneyHTML('en')")); const bar = yj.querySelector(".bar i"); return norm(yj.textContent).indexOf("Đã xong 0/58 bước chặng này") >= 0 && !!bar && bar.style.width === "0%" && appTxt(w).indexOf("Band 0 → Band 1,0 · đã xong 0/58 bước") >= 0 && appTxt(w).indexOf("0/17") < 0; })(), "thieu dong dem buoc hoac thay 0/17 trong app");
       check("EN home N2b: dong 'Chương 1 · 0/58 bước đã xong' con o dai vi tri tren Ban do (S-10; SUA v288 Đ1 S1-C2 (09/12/2026): 0/7->0/18; SUA 19/12 v308: 0/18 -> 0/58 do mo rong Band 0 11 -> 51)", await (async function () { goTab(w, "Thế giới cấp độ"); await tick(100); return (txt(w, "#u7Position") || "") === "Chương 1 · 0/58 bước đã xong"; })(), "pos=" + (txt(w, "#u7Position") || ""));
       /* Quay lai trang chu cho cac check V13 tiep theo. */
       goTab(w, "Bắt đầu"); await tick(80);
@@ -229,14 +229,14 @@ function wrongChoiceEn(w, setIdx, pos, step) {
        buoc; v266 dem trung pron1 1 lan (19 buoc / 12 buoc). Do bang jsdom. */
     check("EN map N2: nut chuong 1 ghi '0/58' (khong con 0/19 dem trung pron1) (SUA 19/12 v308: 0/18 -> 0/58 do mo rong Band 0 11 -> 51)", a.indexOf("0/58") >= 0 && a.indexOf("0/19") < 0);
     check("SUA 20/12 v308 G5: nhan sua 06:22 20/12: 10 Viet + 40 ky nang + 1 Tu vung (khong con 50 Viet); EN map N2: dong vi tri chuong 1 'Chương 1: Chào hỏi và 44 âm · CEFR Dưới A1 — 0/58 bước (7 mở đầu · 10 Viết + 40 kỹ năng + 1 Từ vựng Band 0)' (SUA 19/12 v308: 0/18 -> 0/58; banner 10 Viết -> 50 Viết)", a.indexOf("Chương 1: Chào hỏi và 44 âm · CEFR Dưới A1 — 0/58 bước (7 mở đầu · 10 Viết + 40 kỹ năng + 1 Từ vựng Band 0)") >= 0);
-    check("EN map N2: '0/7 bước' chi con 1 dang ro ('0/7 bước mở đầu'); dong vi tri gio la 'Chương 1 · 0/58 bước đã xong' (SUA 17/11 v213 P4-5; SUA v288 Đ1 S1-C2 (09/12/2026): dong vi tri dung mau so 18 nhu tieu de chuong; SUA 19/12 v308: 0/18 -> 0/58)", a.indexOf("Chương 1 · 0/58 bước đã xong") >= 0 && a.indexOf("0/7 bước mở đầu") >= 0 && a.split("0/7 bước").length - 1 === 1, "n=" + (a.split("0/7 bước").length - 1));
+    check("EN map N2: '0/7 bước' co 3 dang (1 '0/7 bước mở đầu' + 2 chip 'Chưa tới · 0/7 bước' cua 2 chang dem 7 buoc) (SUA 23/12 v315 F5b P2-S2-13: 1->3 do 2 chang dem moi, moi chang 7 buoc that; SUA 17/11 v213 P4-5; dong vi tri gio la 'Chương 1 · 0/58 bước đã xong' (SUA 17/11 v213 P4-5; SUA v288 Đ1 S1-C2 (09/12/2026): dong vi tri dung mau so 18 nhu tieu de chuong; SUA 19/12 v308: 0/18 -> 0/58)", a.indexOf("Chương 1 · 0/58 bước đã xong") >= 0 && a.indexOf("0/7 bước mở đầu") >= 0 && a.split("0/7 bước").length - 1 === 3, "n=" + (a.split("0/7 bước").length - 1));
     check("EN map N2: '0/51' chi o muc con co nhan ('Viết Band 0 (51) — đã xong 0/51 bước') (SUA v267 TRIAGE-B: nhom Viet Band 0 co 11 buoc, khong dem trung pron1; SUA 19/12 v308: 11 -> 51 do Đợt A mở rộng Band 0)", a.indexOf("Viết Band 0 (51) — đã xong 0/51 bước") >= 0);
     check("EN map N2: KHONG con cum 'bước tính cổng'", a.indexOf("bước tính cổng") < 0);
     check("EN map N2: the 'Ôn giữa chương' ghi ro '0/7 bước mở đầu'", a.indexOf("0/7 bước mở đầu") >= 0);
     check("SUA 20/12 v308 G5: nhan sua 06:22 20/12: 10 Viet + 40 ky nang + 1 Tu vung (khong con 50 Viet); EN map N2: tom tat chuong 1 '0/58 bước (7 mở đầu · 10 Viết + 40 kỹ năng + 1 Từ vựng Band 0)' (SUA v267 TRIAGE-B: 19 -> 18, bo dem trung pron1; SUA 19/12 v308: 18 -> 58 do mo rong Band 0 11 -> 51; banner 10 Viết -> 50 Viết)", a.indexOf("0/58 bước (7 mở đầu · 10 Viết + 40 kỹ năng + 1 Từ vựng Band 0)") >= 0);
     check("EN map N2: cau cong GIU NGUYEN verbatim (cau moi; SUA v306 (b))", a.indexOf("Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó (80% là chuẩn nội bộ của web) để kết quả phản ánh đúng trình độ.") >= 0); /* SUA 07/12 v286: cau cong cu -> cau moi do doi cong 80% theo fix_G5_E.md (T1 §3.3) */
     check("EN map N3: tieu de buoc 44 am xuat hien 1 lan (SUA v267 TRIAGE-B: pron1 chi dem 1 lan — buoc mo dau chuong; v266 lap 2 lan do dem trung trong nhom Viet Band 0)", countOccur(a, "đọc đúng 44 âm tiếng Anh") === 1, "n=" + countOccur(a, "đọc đúng 44 âm tiếng Anh"));
-    check("EN map N3: co tieu de 'The gioi cap do: 12 chuong con lai'", a.indexOf("Thế giới cấp độ: 12 chương còn lại") >= 0);
+    check("EN map N3: co tieu de 'The gioi cap do: 17 chuong con lai'", a.indexOf("Thế giới cấp độ: 17 chương còn lại") >= 0);
     const ch1Line = a.indexOf("Chương 1: Chào hỏi và 44 âm · CEFR Dưới A1 — 0/58 bước") >= 0;
     check("EN map V14: dong chuong 1 co tu trang thai + '0/58' (dong vi tri) (SUA v267 TRIAGE-B: 0/19 -> 0/18; SUA 19/12 v308: 0/18 -> 0/58)", ch1Line, "tim 'Chương 1: Chào hỏi và 44 âm · CEFR Dưới A1 — 0/58 bước'");
     check("EN map V14: hang buoc co tu trang thai ('Đang học' o buoc hien tai)", a.indexOf("Đang học") >= 0);
@@ -519,7 +519,7 @@ function wrongChoiceEn(w, setIdx, pos, step) {
   }
   {
     const { w } = loadWindow();
-    goTab(w, "Hội thoại AI");
+    goTab(w, "Luyện nói với AI");
     await tick(100);
     const a = appTxt(w);
     const topics = ["Giới thiệu bản thân", "Hỏi đường và chỉ đường", "Đặt món ăn", "Mua sắm và hỏi giá", "Nói về công việc", "Hỏi thăm sức khỏe"];
@@ -535,7 +535,7 @@ function wrongChoiceEn(w, setIdx, pos, step) {
   for (const [t, marker] of [["zh", "你好"], ["tc", "I'm Linh"], ["tp", "안녕하세요"]]) {
     const { w } = loadWindow();
     switchTrack(w, t); await tick(80);
-    goTab(w, "Hội thoại AI");
+    goTab(w, "Luyện nói với AI");
     await tick(100);
     const sec = qa(w, "#app section.card").find((s) => norm(s.textContent).indexOf("Bài hội thoại mẫu") >= 0);
     check("V10 " + t.toUpperCase() + ": hoi thoai mau dung ngon ngu track ('" + marker + "')", !!sec && norm(sec.textContent).indexOf(marker) >= 0);

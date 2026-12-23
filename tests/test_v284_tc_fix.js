@@ -172,12 +172,12 @@ check("v284-23 mock450 P7 n=32", c450.n === 32, c450);
 check("v284-23 mock450 multi=15/32 (46.875%)", c450.multi === 15 && c450.single === 17, c450);
 check("v284-23 mock600 15/32 (SUA 05/12 v284: TC2 doi 1 cau P7, 14->15)", c600.multi === 15, c600);
 check("v284-23 mock750 15/32 (SUA 05/12 v284: TC2 doi 1 cau P7, 14->15)", c750.multi === 15, c750);
-check("v284-23 full mock still 25/54 (46.3%)", cfull.multi === 25 && cfull.n === 54, cfull);
-const conv = m450.filter(q => q.part === 7).find(q => (q.q || "").includes("Theo cả hai văn bản, xe đưa đón"));
+check("v284-23 full mock still 25/54 (46.3%) (SUA 23/12 v315 W3-B: P7 57->54, bot 3 cau don, multi van 25; SUA 23/12 v315 F1: P7 54->57, +1 nhom don)", cfull.multi === 25 && cfull.n === 54, cfull);
+const conv = m450.filter(q => q.part === 7).find(q => (q.q || "").includes("does the shuttle bus not run"));
 check("v284-23 converted question exists", !!conv);
 if (conv) {
   check("v284-23 converted kind=double + cross=true", conv.kind === "double" && conv.cross === true, { kind: conv.kind, cross: conv.cross });
-  check("v284-23 converted answer unique (a=0, '20/6')", conv.a === 0 && (conv.o[0] || "").includes("20/6"), conv.o);
+  check("v284-23 converted answer unique (a=0, 'June 20')", conv.a === 0 && (conv.o[0] || "").includes("June 20"), conv.o);
   check("v284-23 converted why quotes BOTH texts verbatim",
     (conv.why || "").includes("does not run on Sundays or public holidays")
     && (conv.why || "").includes("On June 20, the shuttle bus will not run because of road repairs"),
@@ -185,13 +185,13 @@ if (conv) {
   check("v284-23 converted passage has Text 1 + Text 2",
     (conv.passage || "").includes("Text 1 - Shuttle bus timetable") && (conv.passage || "").includes("Text 2 - Notice"),
     (conv.passage || "").slice(0, 80));
-  check("v284-23 converted distractors wrong per texts (23/6 runs again; Sat not stated)",
-    (conv.o[3] || "").includes("23/6") && (conv.o[1] || "").includes("Thứ Bảy"));
+  check("v284-23 converted distractors wrong per texts (June 23 runs again; Sat not stated)",
+    (conv.o[3] || "").includes("June 23") && (conv.o[1] || "").includes("Saturday"));
 }
 check("v284-23 all P7 options 4 + a in range (450)", m450.filter(q => q.part === 7).every(q => q.o.length === 4 && q.a >= 0 && q.a < 4));
 checkMutation("v284-23 pin is mutation-sensitive (converted answer flipped to 1)", m450,
-  (m) => { const q = m.filter(x => x.part === 7).find(x => (x.q || "").includes("Theo cả hai văn bản, xe đưa đón")); return !!(q && q.a === 0 && q.kind === "double"); },
-  () => { const m2 = JSON.parse(JSON.stringify(m450)); const q = m2.filter(x => x.part === 7).find(x => (x.q || "").includes("Theo cả hai văn bản, xe đưa đón")); q.a = 1; return m2; });
+  (m) => { const q = m.filter(x => x.part === 7).find(x => (x.q || "").includes("does the shuttle bus not run")); return !!(q && q.a === 0 && q.kind === "double"); },
+  () => { const m2 = JSON.parse(JSON.stringify(m450)); const q = m2.filter(x => x.part === 7).find(x => (x.q || "").includes("does the shuttle bus not run")); q.a = 1; return m2; });
 
 // ---------- v284-24: number headwords ----------
 const lastSet = vocab.find(s => (s.topic || "") === "Số đếm TOEIC — Số thứ tự 11+ và cách nói số hay gặp");
@@ -209,15 +209,15 @@ check("v284-24 dozen is headword (SUA 06/12 v285: v285-022 — dozen len headwor
   vocab.some(s => (s.cards || []).some(c => c.w === "dozen" && c.ipa && c.vi && c.col && c.ex && c.exv && c.use && c.err))
   && vocab.some(s => (s.cards || []).some(c => c.w === "a dozen")));
 const totalCards = vocab.reduce((a, s) => a + (s.cards || []).length, 0);
-check("v284-24 vocab sets=469, cards=6226 (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B G2-TC: 6497->6154 do xoa 343 the trung; SUA 19/12 v308: 381/5473->469/6497 Dot A v308); SUA 06/12 v285: TC +2 the stack/dozen; SUA 07/12 v286: 5708->5473 theo runtime nhap", vocab.length === 469 && totalCards === 6226, { sets: vocab.length, cards: totalCards });
+check("SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; v284-24 vocab sets=469, cards=6227 (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B G2-TC: 6497->6154 do xoa 343 the trung; SUA 19/12 v308: 381/5473->469/6497 Dot A v308); SUA 06/12 v285: TC +2 the stack/dozen; SUA 07/12 v286: 5708->5473 theo runtime nhap", vocab.length === 469 && totalCards === 6227, { sets: vocab.length, cards: totalCards });
 checkMutation("v284-24 pin is mutation-sensitive (drop 'zero')", lastW,
   (w) => w.includes("zero"),
   () => lastW.filter(x => x !== "zero"));
 
 // ---------- guards: nothing else moved ----------
 check("guard TC_GRAMMAR quiz=348 (SUA 20/12 v310 F3: 312->348, +6 tram x6 cau; SUA 19/12 v308: 240->312, +12 tram x6 cau)", gram.reduce((a, g) => a + (g.quiz || []).length, 0) === 348);
-check("guard TC_READ=194, TC_MOCK_R=100, mocks 60/60/60 (SUA 19/12 v308: READ 130->194)",
-  read.length === 194 && mfull.length === 100 && m450.length === 60 && m600.length === 60 && m750.length === 60,
+check("guard TC_READ=241, TC_MOCK_R=100, mocks 60/60/60 (SUA 23/12 v315 W3-B: MOCK_R 103->100, bot 3 cau P7; SUA 23/12 v315 F5c+F5c2: READ 194->241, +47 bai P7 da van ban; SUA 23/12 v315 F1: MOCK_R 100->103, +1 nhom don P7; SUA 19/12 v308: READ 130->194)",
+  read.length === 241 && mfull.length === 100 && m450.length === 60 && m600.length === 60 && m750.length === 60,
   { read: read.length, full: mfull.length, m450: m450.length });
 check("guard TC_STAGES steps total=1110 (SUA 20/12 v310 F3: 1104->1110, chang 200 +3, chang 960 +3; SUA 19/12 v308: 808->1104, 6 chang [145,306,173,192,143,145]; SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808)",
   stages.reduce((a, s) => a + ((s.steps || s.items || []).length), 0) === 1110);

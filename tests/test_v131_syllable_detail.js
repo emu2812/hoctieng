@@ -104,7 +104,7 @@ function injectChipsZh(w) {
   check("B10-oc sen phat 0,5x", spoken.length === 1 && spoken[0].text === "think" && spoken[0].rate === 0.5, JSON.stringify(spoken));
   spoken.length = 0;
   click(w, "#sylHear");
-  check("B11-nghe mau phat giong en-GB", spoken.length === 1 && spoken[0].text === "think" && spoken[0].lang === "en-GB", JSON.stringify(spoken));
+  check("B11-nghe mau phat giong en-US", spoken.length === 1 && spoken[0].text === "think" && spoken[0].lang === "en-US", JSON.stringify(spoken));
   // doc lai dung
   srTranscript = "think";
   click(w, "#sylRec");

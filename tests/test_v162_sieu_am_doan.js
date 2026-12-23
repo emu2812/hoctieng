@@ -99,7 +99,7 @@ async function speakWrong(w, tx) { w.__srTx = [tx]; click(w, "#ptSpeak"); await 
 
 (async function () {
   const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("cache v163 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v319"') >= 0);
+  check("cache v163 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v320"') >= 0);
   const idxSrc = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
   check("code co nut mic noi-cham (data-pronmic)", (idxSrc.match(/data-pronmic/g) || []).length >= 1);
   check("khong co chuoi cam Wav2Vec2", idxSrc.indexOf("Wav2Vec2") < 0);
@@ -132,7 +132,7 @@ async function speakWrong(w, tx) { w.__srTx = [tx]; click(w, "#ptSpeak"); await 
   check("D1 cau 1: nut Doc to co data-pronmic + thay duoc, co nut bo qua", visible(w, "#ptSpeak") && q(w, "#ptSpeak").getAttribute("data-pronmic") === "1" && visible(w, "#ptSkip"));
   check("D2 cau 1 co dong 'toc do binh thuong' chong san diem", appTxt(w).indexOf("tốc độ bình thường") >= 0);
   await speakOk(w, "This is a record.");
-  check("D3 doc dung cau 1: verdict nghe ra + SR dung en-GB", appTxt(w).indexOf("Máy nghe ra đúng câu này") >= 0 && w.__srLang === "en-GB");
+  check("D3 doc dung cau 1: verdict nghe ra + SR dung en-US", appTxt(w).indexOf("Máy nghe ra đúng câu này") >= 0 && w.__srLang === "en-US");
   check("D4 tu doi chieu: co audio giong minh + dang song 2 duong (mau + minh)", !!q(w, "#ptSelfAudio audio") && !!q(w, "#ptWave [data-lane=\"model\"]") && !!q(w, "#ptWave [data-lane=\"mine\"]"));
   check("D5a luot 1 dung: ghi ro khong thay loi, sang luot 3, CHUA co nut Cau tiep theo (v163 P1: con luot 3 doc lai ca cau)",
     appTxt(w).indexOf("Không thấy lỗi nào") >= 0 && visible(w, "#ptContinue"));

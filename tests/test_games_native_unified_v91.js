@@ -89,7 +89,7 @@ function crossCheck(w, tr, otherKho) {
 (function () {
   const w = loadWindow();
   const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("sw.js CACHE_VERSION da len ielts-cache-v319; SUA 11/12 v294: cache v293->v294", sw.includes('CACHE_VERSION = "ielts-cache-v319"'));
+  check("sw.js CACHE_VERSION da len ielts-cache-v320; SUA 11/12 v294: cache v293->v294", sw.includes('CACHE_VERSION = "ielts-cache-v320"'));
   check("G71 co du ham theo track", ["trackKey", "pinyinPlain", "trackSets", "trackPool", "isTypeable", "pickSetWords", "pickTypingWords", "buildRounds"].every(function (f) { return typeof w.G71[f] === "function"; }));
   check("G71.pinyinPlain bo dau thanh (nǐ hǎo -> ni hao)", ev(w, "G71.pinyinPlain('nǐ hǎo')") === "ni hao");
   check("G71.isTypeable: chu cai duoc, pinyin co khoang trang khong duoc, Hangul duoc", ev(w, "G71.isTypeable({type:'apple'})") === true && ev(w, "G71.isTypeable({type:'ni hao'})") === false && ev(w, "G71.isTypeable({type:'학생'})") === true);
@@ -174,7 +174,7 @@ function crossCheck(w, tr, otherKho) {
   check("Tach doan: cau tieng Anh -> en", ev(w, "chatSplitLangSegments('Hello, how are you?').map(function(s){return s.lang;}).join(',')") === "en");
   check("Tach doan: cau tieng Viet -> vi", ev(w, "chatSplitLangSegments('Xin chào, tôi là học viên.').map(function(s){return s.lang;}).join(',')") === "vi");
   // Nhan dang giong + doc giong theo track.
-  check("msSrLang: zh->zh-CN, tp->ko-KR, en/tc->en-GB", ev(w, "msSrLang('zh')") === "zh-CN" && ev(w, "msSrLang('tp')") === "ko-KR" && ev(w, "msSrLang('en')") === "en-GB" && ev(w, "msSrLang('tc')") === "en-GB");
+  check("msSrLang: zh->zh-CN, tp->ko-KR, en->en-US, tc->en-US (SUA W1-INT: EN giong My)", ev(w, "msSrLang('zh')") === "zh-CN" && ev(w, "msSrLang('tp')") === "ko-KR" && ev(w, "msSrLang('en')") === "en-US" && ev(w, "msSrLang('tc')") === "en-US");
   check("nativeLangMeta: zh sr/tts zh-CN, tp ko-KR", ev(w, "state.track='zh'; nativeLangMeta().sr") === "zh-CN" && ev(w, "state.track='tp'; nativeLangMeta().tts") === "ko-KR");
 })();
 

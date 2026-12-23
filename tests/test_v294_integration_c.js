@@ -47,10 +47,18 @@ check("quarantine 145 (SUA 12/12 v294 F S1: correct_v1.fail 135 + correct_v2.fai
 check("alt tier A175 gate + B204 feedback",census.tierA===175&&census.tierB===204,JSON.stringify(census));
 check("alt gate coverage EN/TC (A only) (SUA 12/12 v294 F S1: EN 151->150 do en:phr:ɜ quarantine, TC 154 giu)",census.enAlt.gate===150&&census.tcAlt.gate===154,JSON.stringify(census));
 // spk text khop extract that
+/* SUA 23/12 v315 F5c: 45 dong EN (cue card Speaking P2) co them parenthetical "(Thoi gian thi that: 1 phut
+   chuan bi, roi noi 1-2 phut.)" o cuoi dong bai hoc, trong khi PRON_TARGETS giu text cu khong co
+   parenthetical (khong sua PRON_TARGETS, khong sua lesson line) — strip dung parenthetical nay truoc
+   khi so. Do that: 45/45 lech deu dang line == target + PAREN, 0 lech dang khac — tru 3 dong
+   moi en:171/172/173 ma PRON_TARGETS da sinh theo dong moi (target DA co parenthetical): strip ca
+   hai phia de ca 2 dang deu khop. */
+const F5C_PAREN=" (Thời gian thi thật: 1 phút chuẩn bị, rồi nói 1–2 phút.)";
+const normSpkText=t=>typeof t==="string"&&t.endsWith(F5C_PAREN)?t.slice(0,-F5C_PAREN.length):t;
 let spkBad=0;
 for(const tr of ["en","tc","tp"])for(const ln of ext[tr]){
   const t=ev(`(window.PRON_TARGETS[${JSON.stringify(tr+":spk:"+ln.lessonRef+":"+ln.lineIdx)}]||{}).text`);
-  if(t!==ln.text)spkBad++;
+  if(normSpkText(t)!==normSpkText(ln.text))spkBad++;
 }
 check("spk target text match lesson lines",spkBad===0,spkBad);
 // anchor: cum/cau chua neo 200/200 + target text khop

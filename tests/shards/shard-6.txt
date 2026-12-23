@@ -73,3 +73,4 @@ test_v298_pron_rho.js
 test_v311_score1.js
 test_vocab_logistics_medical.js
 test_vocab_unified_v103.js
+test_w1b1_s1_small.js

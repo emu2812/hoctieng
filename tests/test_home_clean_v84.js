@@ -52,7 +52,7 @@ function loadWindow() {
 }
 
 /* ---- A. CSS: luật v82 đã gỡ, stretch đã diệt, khung cũ ZH/TC/TP còn ---- */
-check("A1 sw.js CACHE_VERSION đã lên v86 (SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v319") >= 0);
+check("A1 sw.js CACHE_VERSION đã lên v86 (SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v320") >= 0);
 check("A2 không còn chuỗi bento-hub-en trong index.html (CSS + JS)", htmlSrc.indexOf("bento-hub-en") < 0);
 check("A3 .bento-hub có align-items:start (diệt stretch, ô chỉ cao bằng nội dung)",
   htmlSrc.indexOf(".bento-hub{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin:16px 0;align-items:start}") >= 0);
@@ -66,10 +66,10 @@ check("A6 CSS trang chủ sạch có .home-clean + details card", htmlSrc.indexO
 /* ---- B. EN returning (khách, 19 mục đến hạn như ảnh Bùi): màn đầu chỉ 3 thứ ---- */
 const w = loadWindow();
 w.eval(`state.entrySkipped = true;
-var h = {}; for (var i = 0; i < 19; i++) h["hard" + i] = { due: "2026-11-01", fails: 1, done: false };
+var h = {}; for (var i = 0; i < 19; i++) h["hard" + i] = { step: "s" + i, kind: "quiz", q: "Q" + i + "?", options: ["A", "B"], a: 0, why: "vi A", due: "2026-11-01", fails: 1, done: false };
 state.hard = h; saveState(); go('home');`);
-check("B1 đúng trạng thái ảnh Bùi (khách, hero Ôn 19 mục đến hạn)",
-  (q(w, "#nextCard h2") || { textContent: "" }).textContent.includes("Ôn 19 mục đến hạn")
+check("B1 đúng trạng thái ảnh Bùi (khách, hero Ôn 20 câu trong phiên trộn)",
+  (q(w, "#nextCard h2") || { textContent: "" }).textContent.includes("Ôn 20 câu trong phiên trộn")
   && (q(w, "#homeGreet") || { textContent: "" }).textContent.includes("Chào bạn!"));
 check("B2 trang chủ EN không còn lưới bento (không .bento-hub, không .bento-tile)",
   !q(w, ".bento-hub") && qa(w, "#app .bento-tile").length === 0);

@@ -75,3 +75,4 @@ test_vocab_v107.js
 test_why_show.js
 test_wordadv_v60.js
 test_zh_stage1.js
+test_v315_f1_mock.js

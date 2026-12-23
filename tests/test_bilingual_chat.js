@@ -60,6 +60,7 @@ function loadWindow(opts) {
   const speakCalls = [], cancelCalls = [];
   const voices = opts.noVoices ? [] : [
     { name: "Google tiếng Việt", lang: "vi-VN", voiceURI: "vi-voice" },
+    { name: "Google US English", lang: "en-US", voiceURI: "en-us-voice" },
     { name: "Google UK English Male", lang: "en-GB", voiceURI: "en-gb-voice" },
   ];
   class FakeUtterance { constructor(text) { this.text = text; this.lang = ""; this.voice = null; this.rate = 1; this.volume = 1; this.onstart = null; this.onend = null; this.onerror = null; } }
@@ -140,20 +141,20 @@ async function main() {
     const viVoice = w.eval('chatPickVoice("vi", "")');
     const enVoice = w.eval('chatPickVoice("en", "")');
     check("B4a giong Viet chon dung locale vi", viVoice && String(viVoice.lang).indexOf("vi") === 0);
-    check("B4b giong Anh uu tien en-GB", enVoice && enVoice.lang === "en-GB");
-    check("B4c nhan giong hien ro ten giong", w.eval('chatVoiceLabel()').includes("Google tiếng Việt") && w.eval('chatVoiceLabel()').includes("Google UK English Male"));
+    check("B4b giong Anh uu tien en-US (SUA W1-INT: EN giong My)", enVoice && enVoice.lang === "en-US");
+    check("B4c nhan giong hien ro ten giong", w.eval('chatVoiceLabel()').includes("Google tiếng Việt") && w.eval('chatVoiceLabel()').includes("Google US English"));
   }
 
-  // ---- B5: doc tach doan — Viet cham hon, Anh en-GB (luong go tay, chatSpeakSegments truc tiep;
-  // live tu dot luan phien 25/10 da forceEn nen doc 1 lan en-GB, khong tach doan Viet nua) ----
+  // ---- B5: doc tach doan — Viet cham hon, Anh en-US (luong go tay, chatSpeakSegments truc tiep;
+  // live tu dot luan phien 25/10 da forceEn nen doc 1 lan en-US, khong tach doan Viet nua) ----
   {
     const w = loadWindow({ loggedIn: true });
     w.eval('chatSpeakSegments("Hello! Tôi là Linh. Nice to meet you.", {})');
     const calls = w.__speakCalls;
     check("B5a AI tra loi duoc doc thanh 3 doan theo cau", calls.length === 3);
-    check("B5b thu tu giong: Anh, Viet, Anh", calls.length === 3 && calls[0].lang === "en-GB" && calls[1].lang === "vi-VN" && calls[2].lang === "en-GB");
+    check("B5b thu tu giong: Anh, Viet, Anh", calls.length === 3 && calls[0].lang === "en-US" && calls[1].lang === "vi-VN" && calls[2].lang === "en-US");
     check("B5c doan Viet cham hon doan Anh (rate x 0.9)", calls.length === 3 && Math.abs(calls[1].rate - calls[0].rate * 0.9) < 0.01);
-    check("B5d giong Viet/Anh dung voice da chon", calls.length === 3 && calls[1].voice === "vi-voice" && calls[0].voice === "en-gb-voice");
+    check("B5d giong Viet/Anh dung voice da chon", calls.length === 3 && calls[1].voice === "vi-voice" && calls[0].voice === "en-us-voice");
   }
 
   // ---- B6/B7: dieu khien giong noi trong khung live ----
@@ -241,7 +242,7 @@ async function main() {
     const rec = w.__srInstances[0];
     rec.fire("I like football.", true);
     await tick(2000);
-    check("B12 khong co giong Viet: doc 1 lan ca cau bang en-GB", w.__speakCalls.length === 1 && w.__speakCalls[0].lang === "en-GB" && w.__speakCalls[0].text.includes("Nice to meet you"));
+    check("B12 khong co giong Viet: doc 1 lan ca cau bang en-US", w.__speakCalls.length === 1 && w.__speakCalls[0].lang === "en-US" && w.__speakCalls[0].text.includes("Nice to meet you"));
   }
 
   // ---- B13 (LUAT MOI 25/10): loi chao live tieng Anh hoan toan, van tu nhan la AI ----

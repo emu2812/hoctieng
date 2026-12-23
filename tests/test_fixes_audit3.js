@@ -65,7 +65,7 @@ function guestEn(w) { w.eval("state.track='en'; state.trackChosen=true; state.on
   guestEn(w);
   w.eval("go('mypath')");
   const g = (w.document.querySelector("#app") || { textContent: "" }).textContent || ""; /* (v304 S1) nhu F2a: doc tren Ban do EN */
-  check("F2c (v304 S1) Ban do track Anh: '14 chương', không '14 chặng' (SUA 20/11 v225-fix: parent sua index.html roadLabel 13->14)", g.includes("14 chương") && !g.includes("14 chặng"), g.slice(0, 100));
+  check("F2c (v304 S1) Ban do track Anh: '18 chương', không '18 chặng' (SUA 23/12 v315 F5b P2-S2-13: 14->18 chuong) (SUA 20/11 v225-fix: parent sua index.html roadLabel 13->14)", g.includes("18 chương") && !g.includes("18 chặng"), g.slice(0, 100));
 }
 
 /* F3: nhãn bộ từ trùng nhau phải phân biệt được */

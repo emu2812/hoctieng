@@ -107,7 +107,7 @@ console.log("\n== B: tab Luyen tap ==");
      G4 chi con 1 .qblock ghi chu "Thi thử đúng format". Sang trang Chuan tham chieu de kiem B8/B10. */
   click(w, '#appSidebarNav [data-tab="guide"]');
   click(w, "#guideStandardsLink");
-  check("B8 du 24 dong format hien tai o trang Chuan tham chieu #stdFormat (4 track x 6 dong; SUA 19/12 v308: 6->24 do A3 them Format HSK/TOEIC/TOPIK; v304 S3: doi khoi G4)", countOcc(w, "#stdFormat", "Format hiện tại") === 24, "found " + countOcc(w, "#stdFormat", "Format hiện tại"));
+  check("B8 du 29 dong format hien tai o trang Chuan tham chieu #stdFormat (4 track x 6 dong + 5 dong GT; SUA 19/12 v308: 6->24 do A3 them Format HSK/TOEIC/TOPIK; v304 S3: doi khoi G4; SUA W1-D U9: +5 khoi BK_FORMAT_GT — 24->29)", countOcc(w, "#stdFormat", "Format hiện tại") === 29, "found " + countOcc(w, "#stdFormat", "Format hiện tại"));
   check("B10 the format o trang Chuan tham chieu co so lieu that 40 cau / 60 phut / 250 tu / 11-14 phut", txt(w, "#stdFormat").includes("40 câu") && txt(w, "#stdFormat").includes("60 phút") && txt(w, "#stdFormat").includes("250 từ") && txt(w, "#stdFormat").includes("11-14 phút"));
 }
 {

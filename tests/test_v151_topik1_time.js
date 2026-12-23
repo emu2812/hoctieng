@@ -82,7 +82,7 @@ function openAllLazy(w, tr) {
 
 (async function () {
   check("A0 eval OK", evalOk, evalErr);
-  check("A1 cache v268 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v319") >= 0, "sw.js");
+  check("A1 cache v268 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v320") >= 0, "sw.js");
   check("A2 tieu de m0 trong tpStepMeta (SUA 28/11 v265: bo chu 'rut gon')", w.eval("tpStepMeta('m0').title") === "Thi thử TOPIK I (70 câu · 100 phút)", w.eval("tpStepMeta('m0').title"));
   if (!evalOk) { console.log("TONG V151 TOPIK1 TIME: " + pass + " PASS, " + fail + " FAIL / " + (pass + fail)); process.exit(1); }
 
@@ -134,7 +134,7 @@ function openAllLazy(w, tr) {
   check("D6 man chi tiet van co nut sang TOPIK II", !!q("#tpMock2Btn"), "man chi tiet");
 
   /* E. The thi thu track khac khong doi. */
-  check("E1 TOEIC m0 giu nguyen", w.eval("tcStepMeta('m0').title") === "Thi thử TOEIC chặng 900 — đủ 200 câu", w.eval("tcStepMeta('m0').title"));
+  check("E1 TOEIC m0 (SUA 23/12 v315 W3-B: title 203->200 cau; SUA 23/12 v315 F1: title 200->203 cau, +1 nhom don P7)", w.eval("tcStepMeta('m0').title") === "Thi thử TOEIC chặng 900 — 200 câu", w.eval("tcStepMeta('m0').title"));
   check("E2 TOEIC m450 giu nguyen", w.eval("tcStepMeta('m450').title") === "Thi thử TOEIC chặng 450 — 120 câu", w.eval("tcStepMeta('m450').title"));
 
   /* F. Mo ta muc Thi thu o tab Luyen tap TP van ghi du 70 cau + 100 phut. */

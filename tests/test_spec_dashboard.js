@@ -64,7 +64,7 @@ const returning = {
 const w = loadWindow(returning);
 const items = w.eval("specTodayItems()");
 check("Dashboard dem dung 2 muc den han (1 the + 1 loi sai)", items.due === 2, "due=" + items.due);
-check("Dashboard co muc on den han", items.items.some(i => i.action === "review" && i.title.includes("2 mục")));
+check("Dashboard co muc on den han (SUA 23/12 v315 W1-D REVIEW-01: tieu de doi sang 'Ôn 3 câu trong phiên trộn' — session 3 = 2 muc den han + 1 the moi; items.due van 2, assert o tren)", items.items.some(i => i.action === "review" && i.title === "Ôn 3 câu trong phiên trộn"));
 check("Dashboard co buoc tiep theo chuong 1", items.items.some(i => i.action.indexOf("step:") === 0));
 check("Dashboard co bo tu dang do vocab:1", items.items.some(i => i.action === "vocab:1"));
 const scratch = scratchHTML(w, w.eval("specTodayHTML(sessionTarget())")); /* truyen dung nextCard nhu home cu: the chinh ON TRUOC thi an muc on trung */

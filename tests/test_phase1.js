@@ -112,6 +112,7 @@ console.log("\n== Suite A: hồ sơ trống ==");
   check("A5 người mới: có nút Kiểm tra đầu vào (ở Thế giới cấp độ) + nút chính ghi tên bài đầu thật (v304 S1: nút 'Bỏ qua, học từ đầu' đã bỏ; nút chính giờ là 'Học tiếp: <tên bài> →'; SUA 29/11 v267 WB S6: kiểm tra đầu vào dời sang Lộ trình cá nhân, #entryStartBtn bỏ, thay bằng #entryToMyPath)", !!w.document.querySelector("#entryToMyPath") && (txt(w, "#entryToMyPath") || "").includes("Làm kiểm tra đầu vào") && !!w.document.querySelector("#nextBtn") && w.document.querySelector("#nextBtn").classList.contains("btn-primary") && txt(w, "#nextBtn") === "Học tiếp: đọc đúng 44 âm tiếng Anh →", txt(w, "#nextBtn"));
   click(w, "#nextBtn");
   check("A6 1 bấm tới bước đầu mới (44 âm, v166 F0)", (w.document.body.textContent || "").includes("44 âm"), txt(w, "#cardBig"));
+  w.eval("state.entrySkipped=true; saveState();"); /* W1-D N1: "Hoc tiep" khong con am tham dat entrySkipped — Suite A gia dinh nguoi dung da chon "hoc tu dau" o wizard (duong hop le dat co nay) de buoc tiep sau classroom van la pron1 nhu thiet ke cu cua A11/A15/A16 */
   w.eval("openStep(stepById('classroom'), {noNudge:true})"); /* v166 F0: the tu lop hoc gio la buoc 2 — mo truc tiep de kiem tiep */
   check("A7 (v120) tien do the o thanh tren .vk-progress 1/20 (chan the + #cardCounter da bo)", !!w.document.querySelector(".vk-progress") && (w.document.querySelector(".vk-progress") || {}).getAttribute("aria-valuenow") === "5" && !w.document.querySelector("#cardCounter"));
   check("A8 thẻ từ thường không có video chữ riêng", !w.document.querySelector("#vidBox iframe"));
@@ -167,7 +168,7 @@ console.log("\n== Suite A: hồ sơ trống ==");
   openAllLazy(w, "en");
   check("A12 lộ trình: cổng test chương 1 mở luôn (SUA v274: cổng 80% chỉ còn là gợi ý — chưa đủ 6 bước vẫn bấm được; SUA 15/12 v303 GAP: #gateBtn bo, nut moi [data-chtest=\"Band 0\"])", !!w.document.querySelector('[data-chtest="Band 0"]') && w.document.querySelector('[data-chtest="Band 0"]').disabled === false && (w.document.querySelector('[data-chtest="Band 0"]').textContent || "").includes("Kiểm tra cuối chương"));
   check("A13 lộ trình: luật 80% hiển thị rõ (SUA 07/12 v286: cau cong cu -> cau moi 'mo luon'; SUA v306 (b); SUA v106: cau cong rut thanh 1 dong ngan o dau Ban do)", (txt(w, "#app") || "").includes("Bài kiểm tra cuối chương mở luôn — nên làm khi đã xong 80% số bước của chương đó (80% là chuẩn nội bộ của web) để kết quả phản ánh đúng trình độ."));
-  check("A14 lộ trình: bản đồ đủ 13 hàng chương (v170 N3: Chương 1 ở thẻ trên, không lặp — 13 hàng + 1 thẻ = 14 chương) (SUA 20/11 v225: +1 hàng chương Band 8,5 mới)", w.document.querySelectorAll(".chapter-row").length === 13, "found " + w.document.querySelectorAll(".chapter-row").length);
+  check("A14 lộ trình: bản đồ đủ 17 hàng chương (v170 N3: Chương 1 ở thẻ trên, không lặp — 17 hàng + 1 thẻ = 18 chương) (SUA 23/12 v315 F5b P2-S2-13: +4 hàng chương đệm/nâng cao; SUA 20/11 v225: +1 hàng chương Band 8,5 mới)", w.document.querySelectorAll(".chapter-row").length === 17, "found " + w.document.querySelectorAll(".chapter-row").length);
   click(w, '[data-step="gram1"]');
   check("A15 nhảy cóc hiện nhắc nhẹ 1 lần", w.document.querySelector("#nudgeModal") && w.document.querySelector("#nudgeModal").style.display === "flex");
   click(w, "#nudgeBack");
@@ -227,7 +228,7 @@ console.log("\n== Suite A: hồ sơ trống ==");
   click(w, '#appSidebarNav [data-tab="mine"]');
   check("A25 hồ sơ trống: XP = 0 ở Của tôi (v304 S1/v300 N6: #mineStats nay chỉ còn thẻ 'Điểm thưởng' — XP/chuỗi/cấp hiện ở dòng tóm tắt #mineProgressSummary)", (txt(w, "#mineProgressSummary") || "").includes("0 XP") && (txt(w, "#mineProgressSummary") || "").includes("Chuỗi 0 ngày"), txt(w, "#mineProgressSummary"));
   check("A26 mục tiêu mặc định 30, chuỗi 0 ngày", w.document.querySelector("#goalInp") && w.document.querySelector("#goalInp").value === "30" && (w.document.body.textContent || "").includes("Chuỗi 0 ngày"));
-  check("A27 (DOI 30/10) Ho so cua toi ghi tro chuyen voi AI da mo o trang Hoi thoai AI", (w.document.body.textContent || "").includes("Hội thoại AI"));
+  check("A27 (DOI 30/10) Ho so cua toi ghi tro chuyen voi AI da mo o trang Hoi thoai AI", (w.document.body.textContent || "").includes("Luyện nói với AI"));
 }
 
 /* ============ Suite B: migration từ khóa cũ thật ============ */
@@ -259,7 +260,7 @@ console.log("\n== Suite C: ôn tập ==");
     hard: { "quiz:gram0:0": { kind: "quiz", lesson: "gram0", qi: 0, q: "Câu hỏi mẫu?", options: ["A", "B"], a: 0, why: "Vì A đúng.", streak: 0, level: 0, due: t, done: false } }
   });
   const { w } = loadWindow({ ielts_rebuild_v1: seed });
-  check("C1 (v304 S1: #specToday đã bỏ khỏi home — thẻ chính #nextCard nay là ÔN TRƯỚC, 1 việc ôn 2 mục, không còn danh sách 'Việc hôm nay' riêng lặp lại) dải ôn tập: the chinh da la ON TRUOC, chi hien 1 viec on 2 muc, so den han that van 2 (SUA 02/11 A4/B1, nhat quan S2/R3b)", !!w.document.querySelector("#nextCard") && (txt(w, "#nextCard .eyebrow") || "").includes("ÔN TRƯỚC") && (txt(w, "#nextBtn") || "").includes("Ôn 2 mục đến hạn") && !w.document.querySelector("#specToday") && w.eval("specTodayItems().due") === 2, txt(w, "#nextCard"));
+  check("C1 (v304 S1: #specToday đã bỏ khỏi home — thẻ chính #nextCard nay là ÔN TRƯỚC, 1 việc ôn 3 câu, không còn danh sách 'Việc hôm nay' riêng lặp lại) dải ôn tập: the chinh da la ON TRUOC, chi hien 1 viec on 3 cau (2 den han + 1 moi), so den han that van 2 (SUA 02/11 A4/B1, nhat quan S2/R3b)", !!w.document.querySelector("#nextCard") && (txt(w, "#nextCard .eyebrow") || "").includes("ÔN TRƯỚC") && (txt(w, "#nextBtn") || "").includes("Ôn 3 câu trong phiên trộn") && !w.document.querySelector("#specToday") && w.eval("specTodayItems().due") === 2, txt(w, "#nextCard"));
   click(w, '#appSidebarNav [data-tab="review"]');
   check("C2 tab Ôn tập liệt kê mục khó", !!w.document.querySelector("#reviewList") && (txt(w, "#reviewList") || "").includes("Câu hỏi mẫu?"));
   /* SUA 28/10 (L10): tab On tap doi thanh test-truoc-hien-sau — khong con nut Phat am
@@ -279,7 +280,7 @@ console.log("\n== Suite C: ôn tập ==");
   check("C2d tra loi dung lan dau: nac 1->2", w.eval("state.cards['s69:0'].box") === 2);
   click(w, "#rcDone");
   click(w, '#appSidebarNav [data-tab="home"]');
-  check("C3 (v304 S1: #specToday đã bỏ) ôn xong 1 thẻ → the chinh van la ON TRUOC, chi hien 1 viec on 1 muc, so den han that con 1 (SUA 02/11 A4/B1)", !!w.document.querySelector("#nextCard") && (txt(w, "#nextCard .eyebrow") || "").includes("ÔN TRƯỚC") && (txt(w, "#nextBtn") || "").includes("Ôn 1 mục đến hạn") && !w.document.querySelector("#specToday") && w.eval("specTodayItems().due") === 1, txt(w, "#nextCard"));
+  check("C3 (v304 S1: #specToday đã bỏ) ôn xong 1 thẻ → the chinh van la ON TRUOC, chi hien 1 viec on 1 cau, so den han that con 1 (SUA 02/11 A4/B1)", !!w.document.querySelector("#nextCard") && (txt(w, "#nextCard .eyebrow") || "").includes("ÔN TRƯỚC") && (txt(w, "#nextBtn") || "").includes("Ôn 1 câu trong phiên trộn") && !w.document.querySelector("#specToday") && w.eval("specTodayItems().due") === 1, txt(w, "#nextCard"));
   click(w, '#appSidebarNav [data-tab="review"]');
   click(w, '[data-hard-ok="quiz:gram0:0"]');
   check("C4 ôn xong mục khó → hết hàng đợi, trạng thái rỗng thật", (w.document.body.textContent || "").includes("Hôm nay không có mục nào đến hạn ôn"));

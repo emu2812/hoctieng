@@ -119,7 +119,7 @@ function expectedTotals(w, tr) {
   };
 }
 
-const ROAD = { en: "14 chương", zh: "6 chặng", tc: "6 chặng", tp: "8 chặng" }; /* SUA 19/12 v308: TC 4 -> 6 chặng do Đợt A (them chặng 200 + chặng 960) */ /* SUA 20/11 v225-fix: parent sua index.html roadLabel 13->14 */
+const ROAD = { en: "18 chương" /* SUA 23/12 v315 F5b P2-S2-13: 14->18 chuong */, zh: "6 chặng", tc: "6 chặng", tp: "8 chặng" }; /* SUA 19/12 v308: TC 4 -> 6 chặng do Đợt A (them chặng 200 + chặng 960) */ /* SUA 20/11 v225-fix: parent sua index.html roadLabel 13->14 */
 const SCOPE_MARKER = { en: "chương 1", zh: "chặng", tc: "200", tp: "Hangul" }; /* SUA 19/12 v308: TC scope hien tai la chặng 200 (chặng đầu mới của Đợt A), khong con 450 */
 const expTotals = {};
 
@@ -293,7 +293,7 @@ check("EN tong van = 1196 (SUA 19/12 v308: 1146 -> 1196 do Đợt A (listen 420-
 // ---- sw.js bump v89 ----
 {
   const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("sw.js CACHE_VERSION da len ielts-cache-v319; SUA 11/12 v294: cache v293->v294", sw.includes("ielts-cache-v319"));
+  check("sw.js CACHE_VERSION da len ielts-cache-v320; SUA 11/12 v294: cache v293->v294", sw.includes("ielts-cache-v320"));
 }
 
 console.log("\n" + total + " checks, " + fails + " FAIL");

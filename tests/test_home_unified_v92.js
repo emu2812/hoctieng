@@ -98,17 +98,17 @@ function frameOK(w, label) {
 }
 
 /* ---- A. sw.js ---- */
-check("A1 sw.js CACHE_VERSION đã lên ielts-cache-v319 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v319") >= 0);
+check("A1 sw.js CACHE_VERSION đã lên ielts-cache-v320 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v320") >= 0);
 
 /* ---- B. EN returning (khách, 19 mục đến hạn như ảnh Bùi) — khung v84 giữ nguyên ---- */
 {
   const w = loadWindow();
   w.eval(`state.entrySkipped = true;
-var h = {}; for (var i = 0; i < 19; i++) h["hard" + i] = { due: "2026-11-01", fails: 1, done: false };
+var h = {}; for (var i = 0; i < 19; i++) h["hard" + i] = { step: "s" + i, kind: "quiz", q: "Q" + i + "?", options: ["A", "B"], a: 0, why: "vi A", due: "2026-11-01", fails: 1, done: false };
 state.hard = h; saveState(); go('home');`);
   frameOK(w, "B EN returning");
-  check("B1 EN hero Ôn 19 mục đến hạn",
-    (q(w, "#nextCard h2") || { textContent: "" }).textContent.includes("Ôn 19 mục đến hạn"));
+  check("B1 EN hero Ôn 20 câu trong phiên trộn",
+    (q(w, "#nextCard h2") || { textContent: "" }).textContent.includes("Ôn 20 câu trong phiên trộn"));
   check("B2 (v267; SUA v304 S1: #specToday + Gợi ý + nút luyện nhanh trên home đã bỏ) EN nội dung còn đủ sau gọn trang chủ: hero + dòng tiến độ + Nhiệm vụ giao tiếp ở Ôn tập + Trò chơi/Bản đồ/Đăng nhập qua thanh bên/Hồ sơ",
     !!q(w, "#nextCard") && !q(w, "#nextCard #specToday") && !q(w, "#specToday") &&
     !q(w, "[data-home-vocabset]") && !q(w, "[data-home-quick]") && !q(w, "#homeSuggestMore") &&

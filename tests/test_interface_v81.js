@@ -51,7 +51,7 @@ if (!evalOk) { console.log("TONG V81: " + pass + " PASS, " + fail + " FAIL"); pr
 
 try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const e2 = w.document.querySelector("#landEn"); if (e2) e2.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = true; saveState();"); /* SUA v304 S1: bo qua onboarding bang state */
-check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v319") >= 0);
+check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v320") >= 0);
 
 /* ---- A. Mobile: không còn hàng chip ngang; ngăn kéo CÓ danh sách nav ---- */
 const mq = htmlSrc.indexOf("@media(max-width:900px)");
@@ -87,8 +87,8 @@ check("A5 nút Thu gọn vẫn ẩn trên mobile (chỉ dùng trên desktop)",
 /* ---- B. Ngăn kéo thanh bên: đủ 8 mục, đúng thứ tự/nhãn/active; bấm chuyển tab + đóng ngăn kéo ---- */
 {
   const navTxt = qa(w, "#appSidebarNav .home-navbtn .sb-txt").map(function (el) { return (el.textContent || "").trim(); });
-  check("B1 v113: ngăn kéo đủ 8 mục, đúng thứ tự/nhãn — thứ tự Bùi chốt 20:24 27/11 (Hội thoại AI trước Trò chơi; SUA v304 S1: bỏ Lộ trình cá nhân, gộp vào Thế giới cấp độ)",
-    JSON.stringify(navTxt) === JSON.stringify(["Bắt đầu", "Thế giới cấp độ", "Luyện tập", "Ôn tập", "Hội thoại AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"]),
+  check("B1 v113: ngăn kéo đủ 8 mục, đúng thứ tự/nhãn — thứ tự Bùi chốt 20:24 27/11 (Luyện nói với AI trước Trò chơi; SUA v304 S1: bỏ Lộ trình cá nhân, gộp vào Thế giới cấp độ)",
+    JSON.stringify(navTxt) === JSON.stringify(["Bắt đầu", "Thế giới cấp độ", "Luyện tập", "Ôn tập", "Luyện nói với AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"]),
     navTxt.join(" | "));
   w.document.body.classList.add("sidebar-open");
   check("B2a mở ngăn kéo được (body có sidebar-open)", w.document.body.classList.contains("sidebar-open"));

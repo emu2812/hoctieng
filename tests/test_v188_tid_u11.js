@@ -87,7 +87,7 @@ function tomorrowStr(w) { return w.eval("addDaysStr(todayStr(), 1)"); }
 
 (async function main() {
   console.log("== A: cache v188 ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v319; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v319"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v320; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v320"') >= 0);
   check("A2 sw.js không còn ielts-cache-v187", swSrc.indexOf("ielts-cache-v187") < 0);
 
   console.log("\n== B: EN pha 2 — đường người dùng (Luyện tập → bài Đọc → Đọc kỹ) ==");
@@ -145,7 +145,7 @@ function tomorrowStr(w) { return w.eval("addDaysStr(todayStr(), 1)"); }
     if (btn) {
       btn.click(); await wait(60);
       const res = txt(w, "#dictResult");
-      check("C2 bấm 'water' → nghĩa 'nước' + phát âm /ˈwɔːtə(ɹ)/", res.indexOf("nước") >= 0 && res.indexOf("/ˈwɔːtə(ɹ)/") >= 0, res.slice(0, 120)); /* SUA 13/12 v299: r -> ɹ (broad ɹ Agent B) */
+      check("C2 bấm 'water' → nghĩa 'nước' + phát âm /ˈwɔːtɚ/", res.indexOf("nước") >= 0 && res.indexOf("/ˈwɔːtɚ/") >= 0, res.slice(0, 120)); /* SUA W1-INT v315: W1-E/W1-G My hoa IPA the "water" /ˈwɔːtə(ɹ)/ -> /ˈwɔːtɚ/ (r-color My); nghia "nuoc" khong doi. */
     }
     const storeText = ev(w, "window.__CONTENT.reading[0].text").slice(0, 40);
     check("C3 đoạn văn trên màn hình khớp bài đọc tự soạn của web (không lấy báo thật)", appTxt(w).indexOf(norm(storeText).slice(0, 25)) >= 0, storeText);

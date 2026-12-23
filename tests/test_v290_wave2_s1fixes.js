@@ -79,7 +79,7 @@ check("C6 de co bang so lieu 4 nhom (42/31/15/12, tong 100%)", (m53.prompt.match
 check("C7 de yeu cau -다체 + khong dat tieu de", m53.prompt.indexOf("-다체로 쓰십시오") >= 0 && m53.prompt.indexOf("제목을 쓰지 마십시오") >= 0, m53.prompt.slice(0, 200));
 check("C8 tieu chi cam neu y kien rieng", m53.criteria.indexOf("KHÔNG nêu ý kiến riêng") >= 0, m53.criteria);
 check("C9 mau 53 PBT khac mau 53 IBT (khong trung lap)", ev("(function(){var a=TP_MOCK2_W.filter(function(x){return x.task===53;})[0]; var b=TP_MOCK_IBT2_W.filter(function(x){return x.task===53;})[0]; var ea=a.model.slice(a.model.indexOf(\"'\")+1,a.model.lastIndexOf(\"'\")); var eb=b.model.slice(b.model.indexOf(\"'\")+1,b.model.lastIndexOf(\"'\")); return ea!==eb;})()"));
-check("C10 nhat quan TP_WRITE[53] (checklist cam y kien rieng)", ev("TP_WRITE[53].checklist[0].indexOf('không thêm ý kiến riêng')>=0 && TP_WRITE[53].prompts.length===3"));
+check("C10 nhat quan TP_WRITE[53] (checklist cam y kien rieng) (SUA W1-C: 53 co 6 de — 3 cu + 3 moi, prompts.length 3->6)", ev("TP_WRITE[53].checklist[0].indexOf('không thêm ý kiến riêng')>=0 && TP_WRITE[53].prompts.length===6"));
 
 /* ================= D. DU-ZH-06 — trạng thái đã ghi nhận (không bịa) ================= */
 function zhCell(banks, level, part) {

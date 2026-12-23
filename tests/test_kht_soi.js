@@ -46,7 +46,7 @@ function ev(x) { try { return w.eval(x); } catch (e) { return "EV_ERR:" + e.mess
 /* v170 L2: tabbar cu (<nav id="tabBar">, nut [data-tab]) da xoa khoi DOM — dieu
    huong tab gio di bang sidebar (#appSidebarNav .home-navbtn, theo nhan hien thi).
    Giua nguyen y do: bam nut that de chuyen tab, khong goi thang ham render. */
-var TAB_LABELS = { home: "Bắt đầu", roadmap: "Thế giới cấp độ", practice: "Luyện tập", review: "Ôn tập", games: "Trò chơi", native: "Hội thoại AI", mypath: "Lộ trình cá nhân", mine: "Hồ sơ của tôi", guide: "Trợ giúp" };
+var TAB_LABELS = { home: "Bắt đầu", roadmap: "Thế giới cấp độ", practice: "Luyện tập", review: "Ôn tập", games: "Trò chơi", native: "Luyện nói với AI", mypath: "Lộ trình cá nhân", mine: "Hồ sơ của tôi", guide: "Trợ giúp" };
 function clickTab(tab) {
   var label = TAB_LABELS[tab];
   var btns = qa("#appSidebarNav .home-navbtn");
