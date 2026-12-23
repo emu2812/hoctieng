@@ -82,7 +82,14 @@ async function main() {
   check("R1 chuoi easyBand: moi chang de hon dung 1 nac", (function () { const want = { "Band 0": "Band 0", "Band 2,0": "Band 0", "Band 2,5": "Band 2,0", "Band 3,0": "Band 2,5", "Band 3,5": "Band 3,0", "Band 4,0": "Band 3,5", "Band 4,5": "Band 4,0", "Band 5,0": "Band 4,5", "Band 5,5": "Band 5,0", "Band 6,0": "Band 5,5", "Band 6,5": "Band 6,0", "Band 7,0": "Band 6,5", "Band 7,5+": "Band 7,0" }; return ALLBANDS.every((b) => w.eval("RB_STAGE_INFO[" + JSON.stringify(b) + "].easyBand") === want[b]); })());
 
   /* ---- N10: can-do dau/cuoi chuong ---- */
-  check("R10 moi chuong co dung 3 cau can-do (ban lo trinh)", w.eval("RB_CHAPTER_MAP").every((c) => c.can && c.can.length === 3));
+  /* R10 ngoai le (quyet parent 22:27 23/12, GĐ3-fix2): 3 chang dem/nang cao dung
+     lai bai chuong khac ("chua co bai rieng") — Band 1,5 (chang dem), Band 8,0/9,0
+     (dung lai bai Band 8,5) — duoc phep co it hon 3 cau can-do. Ep du 3 cau se la
+     hua rong, xung dot p0_canonical (khong hua rong; G3-A vua cat 4 hua o 4 chang
+     moi). Chi dung 3 chang nay; cac chuong khac van dung 3 cau. */
+  const R10_EX = ["Band 1,5", "Band 8,0", "Band 9,0"];
+  check("R10 moi chuong co dung 3 cau can-do (ban lo trinh, tru 3 chang ngoai le GĐ3-fix2)", w.eval("RB_CHAPTER_MAP").every((c) => c.can && (c.can.length === 3 || (R10_EX.indexOf(c.band) >= 0 && c.can.length >= 1))));
+  check("R10 chi dung 3 chang ngoai le co it hon 3 cau can-do", (function () { const low = w.eval("RB_CHAPTER_MAP").filter((c) => c.can && c.can.length < 3).map((c) => c.band); return low.length === 3 && R10_EX.every((b) => low.indexOf(b) >= 0); })());
   check("R10 helper can-do cuoi chuong tra 3 <li>", (w.eval("rbChapterCanDoHTML('Band 6,5')").match(/<li>/g) || []).length === 3);
 
   /* ---- N1: thang phat am co dinh (khong them buoc, chi sua noi dung) ---- */
