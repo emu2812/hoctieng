@@ -150,7 +150,7 @@ check("bản đồ: chương Band 2,0 mở ra đường uốn đủ số bước
 const dots20 = det20 ? det20.querySelectorAll(".step-row .dot") : [];
 check("bản đồ: nút bước có emoji theo loại bài (SUA 06/11 v88: doi sao ★/☆ sang emoji loai bai theo mau HSK)", dots20.length > 0 && Array.prototype.every.call(dots20, function (d) { return ["📚", "📖", "📄", "🎧", "🎤", "🗣️", "🎭", "✍️", "⌨️", "🔁"].indexOf((d.textContent || "").trim()) >= 0; }), "dots=" + dots20.length);
 const allCur = qa(w, "#app .step-row.cur");
-check("bản đồ: toàn trang chỉ 1 nút .cur mang 'Bạn đang ở đây'", allCur.length === 1 && allCur[0].textContent.indexOf("Bạn đang ở đây") >= 0, "cur=" + allCur.length);
+check("bản đồ: khách chưa xếp lớp KHÔNG có nút .cur / 'Bạn đang ở đây' (SUA 15/12 v302 E1-E10: khách mới chưa có bước đang học — nextLearnStep() là entryPlace, không phải bước lộ trình; probe jsdom P1: .step-row.cur=0; cùng quyết đã ghi ở test_map_unified_v86/v88, test_v113_g3_focus, test_chat_loc, test_dan_xen_20261101; bất biến 'đúng 1 .cur' chỉ áp cho khách đã xếp/bỏ qua kiểm tra — xem test_interface_roadmap R12/R13, test_expand19_ui_gate)", allCur.length === 0 && ((txt(w, "#app") || "").match(/Bạn đang ở đây/g) || []).length === 0, "cur=" + allCur.length);
 const chests = qa(w, "[data-chchest]");
 check("bản đồ: có rương cuối chương ở các chương có bước", chests.length >= 1 && chests.every(function (c) { return !!c.closest(".path-v"); }), "chests=" + chests.length);
 if (chests.length) {
