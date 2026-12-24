@@ -42,7 +42,7 @@ function loadWindow(lsState) {
 const SEED = { entrySkipped: true, track: "en", trackChosen: true, xp: 0, progress: {}, cards: {}, hard: {}, pos: {} };
 
 /* (1) Cache v57 + so lieu cu khong doi */
-check("cache sw.js = v225 (SUA 20/11 v225: pin cache stale tu v59, cap nhat theo CACHE_VERSION hien tai; SUA 04/11 dot v59: bump cache v58 -> v59); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('ielts-cache-v323') >= 0);
+check("cache sw.js = v225 (SUA 20/11 v225: pin cache stale tu v59, cap nhat theo CACHE_VERSION hien tai; SUA 04/11 dot v59: bump cache v58 -> v59); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('ielts-cache-v324') >= 0);
 {
   const w = loadWindow(SEED);
   const d = w.eval("({v: __TEST_CONTENT.vocab.length, vc: __TEST_CONTENT.vocab.reduce((a,s)=>a+(s.cards||[]).length,0), rd: __TEST_CONTENT.reading.length, ch: RB_CHAPTER_MAP.length, c1: RB_CH1_STEPS.length, gate: RB_CH1_GATE_NEED})");
