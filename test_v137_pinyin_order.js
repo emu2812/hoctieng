@@ -26,7 +26,7 @@ const cn = fs.readFileSync(DIR + "/content-new.js", "utf8");
 const sw = fs.readFileSync(DIR + "/sw.js", "utf8");
 
 // ---------- A. Tinh: code sua + cache ----------
-check("A1-cache sw.js 'ielts-cache-v327'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v327"') >= 0);
+check("A1-cache sw.js 'ielts-cache-v328'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v328"') >= 0);
 check("A2-khong con 'ielts-cache-v136' o 3 file", cnt(idx, "ielts-cache-v136") === 0 && cnt(cn, "ielts-cache-v136") === 0 && cnt(sw, "ielts-cache-v136") === 0);
 check("A3-khong chuoi cam 'Wav2Vec2' o index.html", cnt(idx, "Wav2Vec2") === 0);
 check("A4-M2 da sua (SUA v138): '4–5 tiêu chí' = 0, dung 'AI chấm 4 tiêu chí'", cnt(idx, "4–5 tiêu chí") === 0 && cnt(idx, "AI chấm 4 tiêu chí") >= 1);
