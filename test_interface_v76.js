@@ -44,7 +44,7 @@ if (!evalOk) { console.log("TONG V76: " + pass + " PASS, " + fail + " FAIL"); pr
 
 try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const e2 = w.document.querySelector("#landEn"); if (e2) e2.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = true; saveState();"); /* SUA v304 S1: bo qua onboarding bang state */
-check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v322") >= 0);
+check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v323") >= 0);
 
 /* ---- A. Điều hướng mobile: MỘT điều hướng, nhãn nhất quán ---- */
 {

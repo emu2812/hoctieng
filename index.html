@@ -604,8 +604,9 @@ function fmtBandComma(b) { return (Math.round(b * 10) / 10).toFixed(1).replace("
    (uu tien khop chinh xac en-US/zh-CN/ko-KR, roi tien to, uu tien voice mac dinh); khong co voice
    khop (hoac speechSynthesis trong) -> du phong <audio> Google TTS (duong <audio> da chay duoc
    tren may Linh: nhac rung mp3); ca hai hong -> toast bao cho nguoi hoc, khong bao gio cam lang
-   nua. Giu nguyen: ton trong mute (fcSpeakWord kiem tra truoc khi goi), cancel am truoc khi phat,
-   rate nhu hien tai (EN 1, ZH/TP 0,85). */
+   nua. SUA 24/12 (hotfix 2): trong WebView Android (app HocTieng) speechSynthesis.speak() ban
+   onstart nhung khong phat tieng, vo hieu luoi an toan 3 giay — nen WebView (nhan dien bang
+   "; wv" trong UA mac dinh) bo qua han native, di thang audio. Trinh duyet thuong giu nguyen. */
 var __ttsVoicesReady = false, __ttsAudio = null;
 try { var __ttsSS = window.speechSynthesis; if (__ttsSS) { if (__ttsSS.addEventListener) __ttsSS.addEventListener("voiceschanged", function () { __ttsVoicesReady = true; }); else __ttsSS.onvoiceschanged = function () { __ttsVoicesReady = true; }; } } catch (e) {}
 function ttsVoices() { try { return (window.speechSynthesis && window.speechSynthesis.getVoices()) || []; } catch (e) { return []; } }
@@ -645,8 +646,12 @@ function ttsSpeak(text, lang, rate, onend) {
   var voices = ttsVoices(), voice = ttsPickVoice(code);
   var hasSpeech = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
   /* Co voice khop -> native. Chua load xong danh sach (rong, voiceschanged chua toi) -> thu
-     native mot lan, co luoi an toan. Da load xong ma khong co voice khop -> di thang audio. */
-  var tryNative = hasSpeech && (voice || (voices.length === 0 && !__ttsVoicesReady));
+     native mot lan, co luoi an toan. Da load xong ma khong co voice khop -> di thang audio.
+     NGOAI LE WebView Android (SUA 24/12 hotfix 2): trong app, native ban onstart nhung khong
+     phat tieng nen luoi an toan khong cuu duoc — bo qua han native, di thang audio. */
+  var isWebView = false;
+  try { isWebView = /;\s*wv\)/.test(String((typeof navigator !== "undefined" && navigator.userAgent) || "")); } catch (e) { isWebView = false; }
+  var tryNative = !isWebView && hasSpeech && (voice || (voices.length === 0 && !__ttsVoicesReady));
   if (tryNative) {
     try {
       var u = new SpeechSynthesisUtterance(t);

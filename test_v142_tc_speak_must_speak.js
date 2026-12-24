@@ -57,8 +57,8 @@ const TP_STATE = { entrySkipped: true, track: "tp", trackChosen: true, xp: 0, pr
     idx.indexOf('id="tcSpeakRead"') >= 0 && idx.indexOf('id="tpSpeakRead"') >= 0);
   check("A4-co cua mien doc to cho may khong mic / khong SR (noMicGate, 2 cho)",
     (idx.match(/function noMicGate\(\)/g) || []).length === 2 && idx.indexOf("mrNoMic() || !srAvail()") >= 0);
-  check("A5-cache sw.js la ielts-cache-v322, het v141; SUA 11/12 v294: cache v293->v294",
-    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v322"') >= 0 && fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("ielts-cache-v304") < 0);
+  check("A5-cache sw.js la ielts-cache-v323, het v141; SUA 11/12 v294: cache v293->v294",
+    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v323"') >= 0 && fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("ielts-cache-v304") < 0);
   check("A6-co nut phu 'Bỏ qua đọc to' o ca 2 man (tcSpeakSkip + tpSpeakSkip, v274)",
     idx.indexOf('id="tcSpeakSkip"') >= 0 && idx.indexOf('id="tpSpeakSkip"') >= 0);
   check("A7-freshState co map ghi nhan bo qua doc to (tcSpeakSkip + tpSpeakSkip, v274)",

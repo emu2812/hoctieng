@@ -114,7 +114,7 @@ async function main() {
   /* DOT V42 (02/11/2026): X3 doi v41 -> v42 theo bump cache cho ban bu tu vung TOPIK Cap 5 dot (d1) (sw.js ielts-cache-v42). */
 /* DOT V45 (02/11/2026): X3 doi v44 -> v45 theo bump cache cho ban bu tu vung HSK cap 1-3 dot (e1) (sw.js ielts-cache-v45). */
 /* DOT V120 (09/11/2026): X3 doi v59 -> v120 theo bump cache cho ban day v120 (sw.js ielts-cache-v168). */
-  check("X3 sw.js CACHE_VERSION v300 (DOT V120 09/11: bump cache v59 -> v120; chuoi cu chi ghi lich su cac dot truoc), van xu ly push; SUA 13/12 v300: cache v299->v300", sw.includes('ielts-cache-v322') && !sw.includes("ielts-cache-v7") && !sw.includes("ielts-cache-v10") && sw.includes("push"));
+  check("X3 sw.js CACHE_VERSION v300 (DOT V120 09/11: bump cache v59 -> v120; chuoi cu chi ghi lich su cac dot truoc), van xu ly push; SUA 13/12 v300: cache v299->v300", sw.includes('ielts-cache-v323') && !sw.includes("ielts-cache-v7") && !sw.includes("ielts-cache-v10") && sw.includes("push"));
 
   // --- Tab Luyen tap ---
   w.eval("go('practice')");
