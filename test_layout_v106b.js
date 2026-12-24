@@ -67,7 +67,7 @@ function cssTopFor(selectorPart) {
 }
 
 console.log("\n== 0: cache (theo sw.js hien tai v106; day v106b thi bump) ==");
-check("sw.js CACHE_VERSION dang la ielts-cache-v328; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v328"'));
+check("sw.js CACHE_VERSION dang la ielts-cache-v329; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v329"'));
 
 console.log("\n== 1: CSS — hinh hoc cua cac lop dinh (v106c: frame khong dinh) ==");
 check("box-sizing border-box (topbar min-height 66 = cao that 66)", htmlSrc.includes("*{box-sizing:border-box}"));

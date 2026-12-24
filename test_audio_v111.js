@@ -77,7 +77,7 @@ let evalOk = true, evalErr = "";
 try { w.eval(configSrc + "\n" + contentSrc + "\n" + contentNewSrc + "\n" + inlines.join("\n") + "\n" + g71Src.join("\n")); }
 catch (e) { evalOk = false; evalErr = e.message; }
 check("app + 6 file g71 nap duoc (eval sach)", evalOk, evalErr);
-check("K8 sw.js CACHE_VERSION van ielts-cache-v328 (parent bump len v111 khi day); SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v328"'));
+check("K8 sw.js CACHE_VERSION van ielts-cache-v329 (parent bump len v111 khi day); SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v329"'));
 console.log("INFO parent can them vao CACHE_ASSETS khi bump: " + (swSrc.includes("nhac-rung.mp3") ? "DA CO nhac-rung.mp3" : "CHUA CO — nho them assets/audio/nhac-rung.mp3"));
 
 (async function main() {
