@@ -46,7 +46,7 @@ try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const 
 try { var __sk183 = w.document.querySelector("#onbSkip"); if (__sk183) __sk183.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; saveState();");
 
-check("sw.js CACHE_VERSION đã lên ielts-cache-v324 (SUA 20/11 v226: bump cache v225 -> v226); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v324"') >= 0);
+check("sw.js CACHE_VERSION đã lên ielts-cache-v325 (SUA 20/11 v226: bump cache v225 -> v226); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v325"') >= 0);
 check("không còn chuỗi cấm (QT-09)", (htmlSrc + contentNewSrc + swSrc).indexOf("Wav" + "2Vec2") < 0);
 
 /* ---- 1. HOME_NAV_MAP: 9 nhãn mới đúng thứ tự, target/kind không đổi ---- */
