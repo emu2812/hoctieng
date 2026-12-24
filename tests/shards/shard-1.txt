@@ -74,3 +74,4 @@ test_w2_step2.js
 test_tts_webview_nospeech.js
 test_tts_second_source.js
 test_track_switch_all.js
+test_same_origin_audio.js

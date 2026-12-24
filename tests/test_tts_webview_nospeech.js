@@ -1,8 +1,10 @@
 /* Probe (CHI DOC): hotfix 5 — WebView Android khong co Web Speech API.
+   CAP NHAT hotfix 8 (24/12): them mp3 cung nguon lam nguon 0, truoc Google 1.
+   Thu tu: (0) mp3 cung nguon, (1) Google 1, (2) Google 2; ca 3 loi/treo -> toast.
    - ttsSpeak trong WebView phai di thang toi ttsAudioFallback, KHONG return som o
      `if (!hasSpeech)` (loi nay lam MOI tieng flashcard cam: tu phat khi hien the,
      "Nghe lai", phat sau khi tra loi — deu qua fcSpeakWord -> speakAuto -> ttsSpeak).
-   - ttsAudioFallback co timeout ~5s: audio treo (khong onplaying/oncanplay, khong
+   - ttsAudioFallback co timeout: audio treo (khong onplaying/oncanplay, khong
      onended/onerror) thi bao toast + goi onend mot lan, khong goi onend hai lan.
    Nap index.html + config/content/content-new/g71 cua cay dang kiem
    (tren GA: stage /tmp/hoctieng-stage qua symlink /home/hatch/workspace/ielts-rebuild).
@@ -65,7 +67,7 @@ function log(name, ok, detail) { R.push((ok ? "PASS" : "FAIL") + " | " + name + 
 function utt() { return UTT.filter(x => !x.cancel); }
 function clearAll() { UTT.length = 0; AUDIOS.length = 0; audioPlayBehavior = "resolve"; try { w.__ttsAudio = null; } catch (e) {} try { const el = w.document.getElementById("toast"); if (el) el.textContent = ""; } catch (e) {} /* toast() khong xoa textContent (chi an sau 3200ms) nen phai xoa tay giua cac case, neu khong toast cua case truoc lam nhiem case "khong toast" sau */ }
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
-function audioUrl(a) { try { return new URL(a.src); } catch (e) { return null; } }
+function audioUrl(a) { try { return new URL(a.src, "http://localhost/"); } catch (e) { return null; } } /* hotfix 8: base de URL tuong doi (mp3 cung nguon) phan tich duoc */
 function toastText() { const el = w.document.getElementById("toast"); return el ? String(el.textContent || "") : ""; }
 function setNoAPI() { try { delete w.speechSynthesis; } catch (e) {} try { delete w.SpeechSynthesisUtterance; } catch (e) {} }
 function restoreAPI() { w.speechSynthesis = SS_STUB; w.SpeechSynthesisUtterance = UTT_STUB; }
@@ -95,7 +97,7 @@ async function main() {
     w.ttsSpeak("curriculum", "en-US", 1, function () { ended = true; });
     await sleep(20);
     const a = AUDIOS[0]; const url = a ? audioUrl(a) : null;
-    log("W1 WebView + khong API: goi Audio fallback", AUDIOS.length === 1 && !!url && url.hostname === "translate.google.com" && url.searchParams.get("tl") === "en" && url.searchParams.get("q") === "curriculum", "audios=" + AUDIOS.length + " src=" + (a ? a.src : "KHONG CO AUDIO"));
+    log("W1 WebView + khong API: goi Audio fallback (mp3 cung nguon, hotfix 8)", AUDIOS.length === 1 && !!url && url.hostname === "localhost" && url.pathname === "/assets/audio/words/en/curriculum.mp3", "audios=" + AUDIOS.length + " src=" + (a ? a.src : "KHONG CO AUDIO"));
     log("W1 WebView + khong API: khong goi native speak", utt().length === 0, "utt=" + JSON.stringify(utt()));
     log("W1 WebView + khong API: chua goi onend khi audio dang cho", ended === false, "ended=" + ended);
     restoreAPI();
@@ -109,7 +111,7 @@ async function main() {
     w.fcSpeakWord({ bank: "en", card: { w: "curriculum" } });
     await sleep(20);
     const a = AUDIOS[0]; const url = a ? audioUrl(a) : null;
-    log("W2 fcSpeakWord (Nghe lai) WebView + khong API: Audio dung tu", AUDIOS.length === 1 && !!url && url.searchParams.get("q") === "curriculum", "audios=" + AUDIOS.length + " src=" + (a ? a.src : ""));
+    log("W2 fcSpeakWord (Nghe lai) WebView + khong API: Audio dung tu (mp3 cung nguon, hotfix 8)", AUDIOS.length === 1 && !!url && url.hostname === "localhost" && url.pathname === "/assets/audio/words/en/curriculum.mp3", "audios=" + AUDIOS.length + " src=" + (a ? a.src : ""));
     log("W2 fcSpeakWord: khong goi native speak", utt().length === 0, "utt=" + JSON.stringify(utt()));
     restoreAPI();
   } catch (e) { log("W2", false, "ERR " + (e && e.message)); restoreAPI(); }
@@ -122,7 +124,7 @@ async function main() {
     w.fcSpeakWord({ bank: "zh", card: { han: "谢谢" } });
     await sleep(20);
     const a = AUDIOS[0]; const url = a ? audioUrl(a) : null;
-    log("W2b fcSpeakWord zh WebView + khong API: Audio tl=zh-CN", AUDIOS.length === 1 && !!url && url.searchParams.get("tl") === "zh-CN" && url.searchParams.get("q") === "谢谢", "audios=" + AUDIOS.length + " src=" + (a ? a.src : ""));
+    log("W2b fcSpeakWord zh WebView + khong API: Audio mp3 cung nguon thu muc zh (hotfix 8)", AUDIOS.length === 1 && !!url && url.hostname === "localhost" && url.pathname === "/assets/audio/words/zh/%E8%B0%A2%E8%B0%A2.mp3", "audios=" + AUDIOS.length + " src=" + (a ? a.src : ""));
     restoreAPI();
   } catch (e) { log("W2b", false, "ERR " + (e && e.message)); restoreAPI(); }
 
@@ -133,7 +135,7 @@ async function main() {
     w.speakAuto("hello");
     await sleep(20);
     const a = AUDIOS[0]; const url = a ? audioUrl(a) : null;
-    log("W3 speakAuto (tu phat) WebView + khong API: Audio dung tu", AUDIOS.length === 1 && !!url && url.searchParams.get("q") === "hello", "audios=" + AUDIOS.length + " src=" + (a ? a.src : ""));
+    log("W3 speakAuto (tu phat) WebView + khong API: Audio dung tu (mp3 cung nguon, hotfix 8)", AUDIOS.length === 1 && !!url && url.hostname === "localhost" && url.pathname === "/assets/audio/words/en/hello.mp3", "audios=" + AUDIOS.length + " src=" + (a ? a.src : ""));
     log("W3 speakAuto: khong goi native speak", utt().length === 0, "utt=" + JSON.stringify(utt()));
     restoreAPI();
   } catch (e) { log("W3", false, "ERR " + (e && e.message)); restoreAPI(); }
@@ -152,13 +154,14 @@ async function main() {
   } catch (e) { log("W4", false, "ERR " + (e && e.message)); restoreAPI(); }
 
   // W5: audio treo (play khong tra loi, khong event) -> het timeout: toast + onend 1 lan
+  // (hotfix 8: 3 nguon x 60ms = ~180ms moi toi toast, nen doi 300ms thay vi 150ms)
   try {
     clearAll(); setUA(DEFAULT_UA); restoreAPI();
     SS_VOICES = [{ lang: "fr-FR", name: "Google français", default: true }]; SS_MODE = "ok";
     audioPlayBehavior = "hang";
     let endedCount = 0;
     w.ttsSpeak("hello", "en-US", 1, function () { endedCount++; });
-    await sleep(150);
+    await sleep(300);
     const txt = toastText();
     log("W5 audio treo: het timeout thi toast bao loi", txt.indexOf("Không phát được âm thanh") !== -1, "toast=" + JSON.stringify(txt));
     log("W5 audio treo: goi onend dung 1 lan", endedCount === 1, "endedCount=" + endedCount);
@@ -204,7 +207,7 @@ async function main() {
     w.ttsSpeak("curriculum", "en-US", 1, function () {});
     await sleep(20);
     const a = AUDIOS[0]; const url = a ? audioUrl(a) : null;
-    log("W8 WebView + co API + co voice: van di thang Audio", AUDIOS.length === 1 && !!url && url.searchParams.get("q") === "curriculum", "audios=" + AUDIOS.length);
+    log("W8 WebView + co API + co voice: van di thang Audio (mp3 cung nguon, hotfix 8)", AUDIOS.length === 1 && !!url && url.hostname === "localhost" && url.pathname === "/assets/audio/words/en/curriculum.mp3", "audios=" + AUDIOS.length);
     log("W8 WebView + co API + co voice: khong goi native speak", utt().length === 0, "utt=" + JSON.stringify(utt()));
   } catch (e) { log("W8", false, "ERR " + (e && e.message)); }
 
@@ -220,17 +223,19 @@ async function main() {
   } catch (e) { log("W9", false, "ERR " + (e && e.message)); }
 
   // W10 (hoi quy): UA thuong + co API + khong voice khop -> Audio, khong native
+  // (hotfix 8: kiem o 20ms de src van o mp3 cung nguon; o 120ms timeout 60ms da day
+  //  sang Google 1 nen kiem URL se phu thuoc thoi gian)
   try {
     clearAll(); setUA(DEFAULT_UA); restoreAPI();
     SS_VOICES = [{ lang: "fr-FR", name: "Google français", default: true }]; SS_MODE = "ok";
     w.ttsSpeak("curriculum", "en-US", 1, function () {});
-    await sleep(120);
+    await sleep(20);
     const a = AUDIOS[0]; const url = a ? audioUrl(a) : null;
-    log("W10 UA thuong + khong voice khop: Audio dung URL", AUDIOS.length === 1 && !!url && url.searchParams.get("q") === "curriculum", "audios=" + AUDIOS.length);
+    log("W10 UA thuong + khong voice khop: Audio dung URL (mp3 cung nguon, hotfix 8)", AUDIOS.length === 1 && !!url && url.hostname === "localhost" && url.pathname === "/assets/audio/words/en/curriculum.mp3", "audios=" + AUDIOS.length);
     log("W10 UA thuong + khong voice khop: khong goi native speak", utt().length === 0, "utt=" + JSON.stringify(utt()));
   } catch (e) { log("W10", false, "ERR " + (e && e.message)); }
 
-  // W11: WebView + khong API + audio onerror -> toast + onend 1 lan
+  // W11: WebView + khong API + audio onerror ca 3 nguon -> toast + onend 1 lan (hotfix 8)
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
@@ -238,7 +243,11 @@ async function main() {
     w.ttsSpeak("hello", "en-US", 1, function () { endedCount++; });
     await sleep(15);
     const a = AUDIOS[0];
-    if (a && a.onerror) a.onerror();
+    if (a && a.onerror) a.onerror(); // mp3 loi
+    await sleep(15);
+    if (a && a.onerror) a.onerror(); // Google 1 loi
+    await sleep(15);
+    if (a && a.onerror) a.onerror(); // Google 2 loi
     await sleep(120);
     const txt = toastText();
     log("W11 WebView + khong API + audio loi: toast bao", txt.indexOf("Không phát được âm thanh") !== -1, "toast=" + JSON.stringify(txt));

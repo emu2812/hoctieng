@@ -303,7 +303,7 @@ async function winBattle() {
     && RL.debug().battle === null);
 
   check("sw.js bump v98 + nạp đủ 6 file g71, không nạp file game cũ",
-    swSrc.includes("ielts-cache-v328") && swSrc.includes("g71_rong_lua.js") && swSrc.includes("g71_giai_do.js")
+    swSrc.includes("ielts-cache-v329") && swSrc.includes("g71_rong_lua.js") && swSrc.includes("g71_giai_do.js")
     && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js"].every(function (f) { return swSrc.includes(f); })
     && !/word_adventure|language_quest|coop_room/.test(swSrc));
   check("index.html nối script g71_rong_lua.js", htmlSrc.includes('<script src="g71_rong_lua.js"></script>'));

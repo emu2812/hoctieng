@@ -112,7 +112,7 @@ function hexContrast(a, b) {
 
 (async function () {
   /* ================= 0. Tĩnh + cache ================= */
-  check("sw.js CACHE_VERSION đã lên ielts-cache-v328; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v328"'));
+  check("sw.js CACHE_VERSION đã lên ielts-cache-v329; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v329"'));
   check("tĩnh: LOGIC.rockVisible + cổng vẽ thiên thạch có trong g71_luyen_go.js",
     goSrc.indexOf("rockVisible") >= 0 && goSrc.indexOf("LOGIC.rockVisible(st, rk, W, H)") >= 0);
   check("tĩnh: drawGun + cổ súng (colX/colY) có trong g71_ban_bong_bong.js",

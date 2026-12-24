@@ -201,7 +201,7 @@ for (let st = 1; st <= 6; st++) {
 }
 
 /* Cache bump QT-11. */
-check("sw.js CACHE_VERSION = ielts-cache-v328; SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v328"'));
+check("sw.js CACHE_VERSION = ielts-cache-v329; SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v329"'));
 
 console.log("\n==== v253 ZH phase: PASS " + (total - fails) + " / FAIL " + fails + " (total " + total + ") ====");
 process.exit(fails === 0 ? 0 : 1);
