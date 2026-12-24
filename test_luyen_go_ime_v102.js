@@ -120,7 +120,7 @@ function firstLongWord(st, minLen) {
 
 (async function () {
   /* ================= 0. Tĩnh ================= */
-  check("sw.js CACHE_VERSION đã lên ielts-cache-v327; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v327"'));
+  check("sw.js CACHE_VERSION đã lên ielts-cache-v328; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v328"'));
   check("tĩnh: listener input xử lý cả khi composing (trừ TP)",
     g71Go.includes("if (!composing || !isTpTrack) processInput();"));
   check("tĩnh: có cờ isTpTrack theo track (TP chờ compositionend)",

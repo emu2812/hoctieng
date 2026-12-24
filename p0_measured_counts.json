@@ -1,11 +1,11 @@
 {
  "version": 1,
- "measured_at": "2026-12-24T14:34:59.181Z",
+ "measured_at": "2026-12-24T15:15:51.495Z",
  "md5": {
   "config.js": "043c857ebfff78620ec8103239846b98",
   "content.js": "78b42cb9ee11a31116b67dfb764b4a1b",
   "content-new.js": "035929b61b182cf3d22e4b16b09d6d12",
-  "index.html": "dd78c6f3ec5673c8cb1ed518ea631a7d"
+  "index.html": "c2df95f62b7c221e797a0e85ab6dc149"
  },
  "counts": {
   "vocab_sets.en": 574,

@@ -89,7 +89,7 @@ function clickNext(w) {
 }
 
 console.log("\n== 0: cache (theo sw.js hien tai v106c; day v106d thi bump) ==");
-check("sw.js CACHE_VERSION dang la ielts-cache-v327; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v327"'));
+check("sw.js CACHE_VERSION dang la ielts-cache-v328; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v328"'));
 
 console.log("\n== 1: Loi 1 — chip dem dung ngay sau moi cau dung (bai Noi 3 cau) ==");
 {

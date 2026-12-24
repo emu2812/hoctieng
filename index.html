@@ -9144,13 +9144,18 @@ function syncAppFrame() {
      #topTrackBar CHI HIEN o tab Bat dau (curTab home, khong bai hoc, khong man
      chao/gioi thieu/khoi phuc); an o moi man khac — doi ngon ngu o man khac van
      co qua thanh ben (drawer). CSS cu chi an o landing/lesson-vocab (dong 193)
-     nen phai toggle bang JS o day (syncAppFrame chay dau moi render). */
+     nen phai toggle bang JS o day (syncAppFrame chay dau moi render).
+     SUA 24/12 hotfix 7 (Linh 21:07 24/12): hien o MOI man chinh (bo curTab ===
+     "home" o dong duoi) — Linh khong thay cac track khac o man The gioi cap do
+     vi hang track chi hien o Bat dau; ghi chu "doi qua thanh ben" o tren la SAI
+     (thanh ben khong co nut doi track). Van an khi: bai hoc, landing, intro,
+     khoi phuc. */
   try {
     var __ttb = document.getElementById("topTrackBar");
     if (__ttb) {
       var __ttbRec = false;
       try { var __ttbRs = getRecoveryState(); __ttbRec = !!(__ttbRs && __ttbRs.active && !__ttbRs.done); } catch (e2) {}
-      var __ttbShow = !curLesson && curTab === "home" && !__ttbRec && !landingNeeded() && !introForced;
+      var __ttbShow = !curLesson && !__ttbRec && !landingNeeded() && !introForced; /* SUA 24/12 hotfix 7 (Linh 21:07 24/12): bo dieu kien curTab === "home" — hien o MOI man chinh, khong chi Bat dau */
       __ttb.style.display = __ttbShow ? "" : "none";
     }
   } catch (e) {}

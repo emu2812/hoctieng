@@ -172,7 +172,7 @@ function laneLCount(w, lane) {
 
   // ---------- H. Cache v155 ----------
   const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("H1 cache v155 trong sw.js, het v154 (SUA v155 S18); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v327"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+  check("H1 cache v155 trong sw.js, het v154 (SUA v155 S18); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v328"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 
   console.log("TONG V155 SYLLABLE WAVEFORM: " + (total - fails) + " PASS, " + fails + " FAIL / " + total);
   process.exit(fails ? 1 : 0);

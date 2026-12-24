@@ -86,7 +86,7 @@ if (loadErr) { console.log("LOADERR " + loadErr.stack); process.exit(2); }
   /* cache v296: duong tinh literal (bump sau thay duoc), phu dinh dung so hoc
      de bulk bump khong lat assert phu dinh (bay v228) */
   const sw = fs.readFileSync(path.join(__dirname, "sw.js"), "utf8");
-  const nNew = (sw.match(/ielts-cache-v327/g) || []).length;
+  const nNew = (sw.match(/ielts-cache-v328/g) || []).length;
   const nOld = (sw.match(new RegExp("ielts-cache-v" + (300 - 1), "g")) || []).length;
   check("A sw.js cache v300 dung 1, v299 con 0 (SUA 13/12 v300: bump cache v299->v300 + pin)", nNew === 1 && nOld === 0, "v300=" + nNew + " v299=" + nOld); /* SUA 13/12 v300: bump cache v299->v300 + pin (phu dinh so hoc 299-1 -> 300-1, doi tuong cu nay la v299) */ /* SUA 13/12 v299: bump cache v298->v299 + pin (phu dinh so hoc 298-1 -> 299-1, doi tuong cu nay la v298) */ /* SUA 12/12 v297: bump cache v296->v297 + pin */ /* SUA 13/12 v298: bump cache v297->v298 + pin (phu dinh so hoc 297-1 -> 298-1, doi tuong cu nay la v297) */
 })();
