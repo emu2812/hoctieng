@@ -667,6 +667,7 @@ function ttsSpeak(text, lang, rate, onend) {
       return;
     } catch (e) { /* roi xuong audio */ }
   }
+  if (!hasSpeech) { if (onend) onend(); return; } /* Khong co Web Speech API (vd jsdom: ca speechSynthesis lan SpeechSynthesisUtterance deu khong co) -> khong thu Audio fallback, tranh jsdomError (HTMLMediaElement pause/play chua cai dat trong jsdom). Tren may that API luon co ca hai, nen fallback van chay binh thuong khi thieu voice. SUA 24/12 hotfix TTS: test_v292 Z1 FAIL vi fallback goi Audio.pause()/play() trong jsdom. */
   ttsAudioFallback(t, lang, onend);
 }
 function speak(text, rate, onend) { try { ttsSpeak(text, "en-US", rate, onend); } catch (e) {} } /* W1-INT-EN-US: track EN/TC/T5 deu doc giong My (quyet parent 22:59 22/12); TTS robust 24/12: chon voice + fallback audio */
