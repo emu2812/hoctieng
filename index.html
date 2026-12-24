@@ -19512,9 +19512,8 @@ function fcAnswer(l, picked) {
     if (it.fresh) { var day = fcDayNorm(); day.newN = (day.newN || 0) + 1; try { saveState(); } catch (e) {} }
   }
   fcSpeakWord(it); /* TTS tự phát SAU khi trả lời — CHƯA KIỂM trên điện thoại thật (GD1 R5). */
-  /* Tự chuyển sau ~2,5 giây; bấm "Tiếp" thì đi ngay (hủy hẹn). */
-  if (fc.timer) clearTimeout(fc.timer);
-  fc.timer = setTimeout(function () { fc.timer = null; if (curLesson === l && l.fc === fc) { fcNext(l); } }, 2500);
+  /* Hotfix 24/12: KHÔNG tự chuyển sau khi trả lời — thẻ ở lại màn hình hiện đáp án đúng + nút "Nghe lại" + "Tiếp →" cho tới khi người học tự bấm "Tiếp". */
+  if (fc.timer) { clearTimeout(fc.timer); fc.timer = null; }
   render();
 }
 function fcNext(l) {
@@ -19635,7 +19634,7 @@ function renderFcQuestion(app, l) {
     fbHtml += '<div class="row" style="margin-top:10px"><button class="btn" id="fcListenBtn">🔊 Nghe lại</button>'
       + '<button class="btn" id="fcMuteBtn">' + (fcIsMuted() ? '🔇 Bật lại tiếng' : '🔊 Tắt tiếng') + '</button>'
       + '<button class="btn btn-primary" id="fcNextBtn">Tiếp →</button></div>'
-      + '<p class="mut">Tự chuyển sau ~2 giây — bấm “Tiếp” để đi ngay.</p>';
+      + '<p class="mut">Bấm “Tiếp →” để sang thẻ sau.</p>';
   } else {
     fbHtml = '<div class="row" style="margin-top:10px"><button class="btn" id="fcMuteBtn">' + (fcIsMuted() ? '🔇 Bật lại tiếng' : '🔊 Tắt tiếng') + '</button></div>';
   }
