@@ -135,7 +135,7 @@ function distinctPos(a) { return new Set(a.filter(function (x) { return x >= 0; 
 (async function () {
   check("C0 app + 4 file g71 nap duoc (eval sach)", evalOk, evalErr);
   if (!evalOk) { console.log("TONG V169 SOI LAN 4 VUA: " + pass + " PASS, " + fail + " FAIL / " + (pass + fail)); process.exit(1); }
-  check("C0b cache sw.js la ielts-cache-v326; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v326"') >= 0);
+  check("C0b cache sw.js la ielts-cache-v327; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v327"') >= 0);
   try { const lg = d.querySelector("#landGuest"); if (lg) lg.click(); const le = d.querySelector("#landEn"); if (le) le.click(); } catch (e) {}
   await sleep(50);
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
