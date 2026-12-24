@@ -626,24 +626,45 @@ function ttsAudioUrl(text, lang) {
   if (tl === "ko") tl = "ko";
   return "https://translate.google.com/translate_tts?ie=UTF-8&tl=" + encodeURIComponent(tl) + "&q=" + encodeURIComponent(String(text || "").slice(0, 200)) + "&client=tw-ob";
 }
+/* SUA 24/12 hotfix 6: nguon am thanh thu 2 (translate.googleapis.com) — cung text/lang,
+   cung client=tw-ob. Google TTS nguon 1 khong phat duoc trong WebView cua app (toast 20:39
+   24/12) trong khi mp3 cung nguon van keu; thu nguon 2 truoc khi bao loi. */
+function ttsAudioUrl2(text, lang) {
+  var tl = String(lang || "en-US").split("-")[0].toLowerCase();
+  if (tl === "zh") tl = "zh-CN";
+  if (tl === "ko") tl = "ko";
+  return "https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=" + encodeURIComponent(tl) + "&q=" + encodeURIComponent(String(text || "").slice(0, 200)) + "&client=tw-ob";
+}
 function ttsAudioFallback(text, lang, onend) {
   try {
     if (!__ttsAudio) __ttsAudio = new Audio();
     __ttsAudio.pause();
     try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} /* goi moi huy timeout cua lan truoc (audio singleton dung chung) — tranh toast/onend gia khi nguoi hoc bam lien 2 tu */
-    var done = false;
+    var done = false, src = 0;
     var finish = function (note) { if (done) return; done = true; try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} if (note) ttsNoteNoSound(); if (onend) onend(); };
-    __ttsAudio.onended = function () { finish(false); };
-    __ttsAudio.onerror = function () { finish(true); };
-    __ttsAudio.onplaying = function () { try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} };
-    __ttsAudio.oncanplay = function () { try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} };
-    __ttsAudio.src = ttsAudioUrl(text, lang);
-    var p = __ttsAudio.play();
-    if (p && p.catch) p.catch(function () { finish(true); });
-    /* SUA 24/12 hotfix 5: neu yeu cau audio treo (khong onplaying/oncanplay, khong onended/
-       onerror, play() khong tra loi) thi sau ~5 giay bao loi + goi onend mot lan, khong de cam
-       lang mai. Co done de khong goi onend hai lan. */
-    __ttsAudioTimer = setTimeout(function () { finish(true); }, (window.__TTS_AUDIO_TIMEOUT_MS || 5000));
+    var clearTimer = function () { try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} };
+    /* SUA 24/12 hotfix 6: nguon 1 loi (onerror/play bi tu choi) hoac treo (timeout 3s,
+       chua onplaying/oncanplay) -> thu nguon 2; nguon 2 loi/treo -> bao loi + goi onend
+       mot lan. Tong cho toi da ~6s. Guard src === n de su kien cu (cua nguon truoc) khong
+       tac dong len nguon dang chay. Per-source timeout lay tu __TTS_AUDIO_SRC_TIMEOUT_MS,
+       neu khong co thi __TTS_AUDIO_TIMEOUT_MS (tuong thich hotfix 5), mac dinh 3000. */
+    var trySrc = function (n) {
+      if (done) return;
+      if (n <= src) return;
+      src = n;
+      if (n > 2) { finish(true); return; }
+      if (!__ttsAudio) __ttsAudio = new Audio(); /* phong thu: neu singleton bi xoa (vd probe reset), tao lai thay vi vo TypeError khi timer goi trySrc */
+      __ttsAudio.onended = function () { if (src === n) finish(false); };
+      __ttsAudio.onerror = function () { if (src === n) trySrc(n + 1); };
+      __ttsAudio.onplaying = function () { if (src === n) clearTimer(); };
+      __ttsAudio.oncanplay = function () { if (src === n) clearTimer(); };
+      __ttsAudio.src = (n === 1 ? ttsAudioUrl(text, lang) : ttsAudioUrl2(text, lang));
+      var p = __ttsAudio.play();
+      if (p && p.catch) p.catch(function () { if (src === n) trySrc(n + 1); });
+      clearTimer();
+      __ttsAudioTimer = setTimeout(function () { if (src === n) trySrc(n + 1); }, (window.__TTS_AUDIO_SRC_TIMEOUT_MS || window.__TTS_AUDIO_TIMEOUT_MS || 3000));
+    };
+    trySrc(1);
   } catch (e) { ttsNoteNoSound(); if (onend) onend(); }
 }
 function ttsSpeak(text, lang, rate, onend) {
@@ -13643,6 +13664,7 @@ function viewMine(app) {
     html += '<p><button class="btn" id="mineWeakPracticeBtn">' + (wm ? 'Luyện điểm yếu: ' + esc(wm.label) + ' →' : 'Luyện điểm yếu của tôi →') + '</button></p>';
     html += '<p><button class="dimlink" id="mineIntroLink">Xem lại màn chào mừng →</button></p>'; /* W1-D MINE-02: phan biet voi "Xem huong dan" */
     html += '<section class="card" id="mineAppDownload"><h3>📱 Tải app Android</h3><p><b>Học tiếng Anh từ đầu</b> · v1.2</p><p><a class="btn" href="app/HocTieng.apk" download="HocTieng-v1.2.apk">Tải app Android (v1.2)</a></p><p class="mut">Bài học trong app tự cập nhật theo web — chỉ cần cài lại app khi có bản app mới.</p></section>'; /* v316: muc tai app Android trong tab Cua toi (Linh 10:19 24/12) */
+    html += '<p><a class="dimlink" href="tts-diag.html">🔊 Kiểm tra âm thanh (chẩn đoán) →</a></p>'; /* hotfix 6: link trang chan doan am thanh, mo trong app de chup man hinh gui lai */
     html += '<p><button class="btn" id="mineToSettings">⚙️ Cài đặt &amp; tài khoản →</button></p>';
     if (typeof authState !== "undefined" && !authState.user) html += '<p style="margin-top:12px"><button class="dimlink" id="mineLoginLink">Đăng nhập để lưu tiến trình →</button></p>';
   }

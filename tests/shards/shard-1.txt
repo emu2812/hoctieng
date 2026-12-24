@@ -72,3 +72,4 @@ test_zh_face.js
 test_zh_stroke_nav.js
 test_w2_step2.js
 test_tts_webview_nospeech.js
+test_tts_second_source.js

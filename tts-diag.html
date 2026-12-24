@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chẩn đoán âm thanh — HocTieng</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 16px; line-height: 1.5; }
+  h1 { font-size: 20px; }
+  button { display: block; width: 100%; min-height: 48px; margin: 8px 0; font-size: 17px; }
+  #log { white-space: pre-wrap; background: #f4f4f4; border: 1px solid #ccc; padding: 10px; min-height: 120px; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+  td, th { border: 1px solid #ccc; padding: 6px; text-align: left; vertical-align: top; }
+  .ok { color: green; font-weight: bold; } .bad { color: red; font-weight: bold; } .run { color: #b26a00; }
+</style>
+</head>
+<body>
+<h1>Chẩn đoán âm thanh</h1>
+<p>Trang này tự chạy các phép thử khi mở. Bấm "Thử lại" để chạy lại, rồi chụp màn hình gửi lại.</p>
+<p><a href="index.html">← Quay lại trang chính</a></p>
+<p id="env">Đang kiểm tra máy…</p>
+<table id="results">
+  <tr><th>Phép thử</th><th>Kết quả</th><th>Chi tiết</th></tr>
+  <tr id="row-voices"><td>Giọng đọc trong máy</td><td class="run">⏳ Đang thử…</td><td></td></tr>
+  <tr id="row-speak"><td>Giọng máy đọc "hello"</td><td class="run">⏳ Đang thử…</td><td></td></tr>
+  <tr id="row-audio1"><td>File âm thanh Google nguồn 1 (translate.google.com)</td><td class="run">⏳ Đang thử…</td><td></td></tr>
+  <tr id="row-audio2"><td>File âm thanh Google nguồn 2 (translate.googleapis.com)</td><td class="run">⏳ Đang thử…</td><td></td></tr>
+  <tr id="row-bird"><td>File mp3 cùng nguồn (tiếng chim)</td><td class="run">⏳ Đang thử…</td><td></td></tr>
+</table>
+<button id="btnRetry">Thử lại</button>
+<h2>Nhật ký</h2>
+<div id="log"></div>
+<script>
+(function () {
+  var TMO = window.__DIAG_TIMEOUT_MS || 5000;
+  var logEl = document.getElementById("log");
+  function log(msg, cls) {
+    var t = new Date().toLocaleTimeString("vi-VN");
+    var span = document.createElement("span");
+    if (cls) span.className = cls;
+    span.textContent = "[" + t + "] " + msg + "\n";
+    logEl.appendChild(span);
+  }
+  function setRow(id, pass, detail) {
+    var row = document.getElementById("row-" + id);
+    if (!row) return;
+    var cells = row.getElementsByTagName("td");
+    cells[1].textContent = pass ? "✅ PASS" : "❌ FAIL";
+    cells[1].className = pass ? "ok" : "bad";
+    cells[2].textContent = detail || "";
+  }
+  function hasSS() { return !!(window.speechSynthesis && window.SpeechSynthesisUtterance); }
+  document.getElementById("env").textContent =
+    "Máy: " + navigator.userAgent + " | speechSynthesis: " + (hasSS() ? "CÓ" : "KHÔNG");
+
+  function testVoices() {
+    var vs = [];
+    try { vs = window.speechSynthesis ? (window.speechSynthesis.getVoices() || []) : []; } catch (e) { log("getVoices lỗi: " + e.message, "bad"); }
+    var langs = {};
+    vs.forEach(function (v) { langs[(v.lang || "").split("-")[0].toLowerCase()] = true; });
+    var detail = "getVoices() trả về " + vs.length + " giọng. Tiếng Anh: " + (langs.en ? "CÓ" : "KHÔNG") +
+      " | tiếng Trung: " + (langs.zh ? "CÓ" : "KHÔNG") + " | tiếng Hàn: " + (langs.ko ? "CÓ" : "KHÔNG");
+    log("Giọng đọc: " + detail, hasSS() ? "ok" : "bad");
+    setRow("voices", hasSS(), detail);
+    return Promise.resolve();
+  }
+
+  function testSpeak(text, lang) {
+    return new Promise(function (resolve) {
+      if (!hasSS()) { setRow("speak", false, "máy không có speechSynthesis"); log("Giọng máy: không có speechSynthesis.", "bad"); resolve(); return; }
+      log("Giọng máy: gọi speak(\"" + text + "\", " + lang + ")…");
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      var vs = [];
+      try { vs = window.speechSynthesis.getVoices() || []; } catch (e) {}
+      for (var i = 0; i < vs.length; i++) {
+        if (String(vs[i].lang || "") === lang) { u.voice = vs[i]; log("Giọng máy: chọn voice \"" + vs[i].name + "\"."); break; }
+      }
+      var done = false, started = false;
+      var timer = setTimeout(function () {
+        if (done) return; done = true;
+        if (started) { setRow("speak", false, "đã onstart nhưng " + (TMO / 1000) + "s chưa onend — có thể phát mà không có tiếng"); log("Giọng máy: onstart nhưng không onend — nghi câm ở đường này.", "bad"); }
+        else { setRow("speak", false, (TMO / 1000) + "s không có sự kiện (không onstart/onend/onerror)"); log("Giọng máy: SAU " + (TMO / 1000) + " GIÂY KHÔNG CÓ SỰ KIỆN NÀO.", "bad"); }
+        resolve();
+      }, TMO);
+      u.onstart = function () { started = true; log("Giọng máy: onstart — BẮT ĐẦU ĐỌC.", "ok"); };
+      u.onend = function () { if (done) return; done = true; clearTimeout(timer); setRow("speak", true, "đọc xong (onend)"); log("Giọng máy: onend — ĐỌC XONG.", "ok"); resolve(); };
+      u.onerror = function (ev) { if (done) return; done = true; clearTimeout(timer); setRow("speak", false, "onerror (" + (ev && ev.error) + ")"); log("Giọng máy: onerror — LỖI (" + (ev && ev.error) + ").", "bad"); resolve(); };
+      try { window.speechSynthesis.speak(u); } catch (e) { if (done) return; done = true; clearTimeout(timer); setRow("speak", false, "speak() ném lỗi: " + e.message); log("Giọng máy: speak() ném lỗi: " + e.message, "bad"); resolve(); }
+    });
+  }
+
+  function testAudio(url, rowId, label) {
+    return new Promise(function (resolve) {
+      log(label + ": " + url);
+      var a = new Audio();
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return; done = true;
+        setRow(rowId, false, "treo quá " + (TMO / 1000) + "s (không onplaying/oncanplay/onended/onerror)");
+        log(label + ": TREO — không có sự kiện nào sau " + (TMO / 1000) + "s.", "bad");
+        try { a.pause(); } catch (e) {}
+        resolve();
+      }, TMO);
+      var finish = function (pass, reason) {
+        if (done) return; done = true; clearTimeout(timer);
+        setRow(rowId, pass, reason);
+        log(label + ": " + reason, pass ? "ok" : "bad");
+        try { a.pause(); } catch (e) {}
+        resolve();
+      };
+      a.oncanplay = function () { log(label + ": oncanplay — tải được file âm thanh.", "ok"); };
+      a.onplaying = function () { finish(true, "đang phát (onplaying)"); };
+      a.onended = function () { finish(true, "phát xong (onended)"); };
+      a.onerror = function () { finish(false, "onerror — không tải/phát được file"); };
+      a.src = url;
+      var p = a.play();
+      if (p && p.catch) p.catch(function (err) { finish(false, "play() bị chặn: " + (err && err.message)); });
+    });
+  }
+
+  var running = false;
+  function runAll() {
+    if (running) return;
+    running = true;
+    logEl.textContent = "";
+    ["voices", "speak", "audio1", "audio2", "bird"].forEach(function (id) {
+      var row = document.getElementById("row-" + id);
+      if (!row) return;
+      var cells = row.getElementsByTagName("td");
+      cells[1].textContent = "⏳ Đang thử…";
+      cells[1].className = "run";
+      cells[2].textContent = "";
+    });
+    var g1 = "https://translate.google.com/translate_tts?ie=UTF-8&tl=en&q=" + encodeURIComponent("hello") + "&client=tw-ob";
+    var g2 = "https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=en&q=" + encodeURIComponent("hello") + "&client=tw-ob";
+    testVoices()
+      .then(function () { return testSpeak("hello", "en-US"); })
+      .then(function () { return testAudio(g1, "audio1", "Google nguồn 1"); })
+      .then(function () { return testAudio(g2, "audio2", "Google nguồn 2"); })
+      .then(function () { return testAudio("assets/audio/nhac-rung.mp3", "bird", "Mp3 cùng nguồn (tiếng chim)"); })
+      .then(function () { log("XONG — chụp màn hình bảng trên gửi lại."); running = false; });
+  }
+  document.getElementById("btnRetry").onclick = runAll;
+  runAll();
+})();
+</script>
+</body>
+</html>

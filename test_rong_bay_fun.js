@@ -213,7 +213,7 @@ function mkRounds(n, correctLane) {
     && rbSrc.indexOf("Mây vàng") >= 0 && rbSrc.indexOf("Chuỗi dài nhất") >= 0 && rbSrc.indexOf("g71ItemStar") >= 0, hubTxt.slice(0, 200));
 }
 /* ---- Cache + phạm vi ---- */
-check("sw.js bump v79 + nạp đủ 5 file g71; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v326")
+check("sw.js bump v79 + nạp đủ 5 file g71; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v327")
   && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js", "g71_rong_lua.js"].every(function (f) { return swSrc.includes(f); }));
 check("index.html vẫn nạp g71_rong_bay.js", htmlSrc.includes('src="g71_rong_bay.js"'));
 
