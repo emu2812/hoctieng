@@ -598,9 +598,80 @@ function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").repla
 function todayStr() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function addDaysStr(base, n) { var d = new Date(base + "T00:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 function fmtBandComma(b) { return (Math.round(b * 10) / 10).toFixed(1).replace(".", ","); }
-function speak(text, rate, onend) { try { if (window.speechSynthesis && window.SpeechSynthesisUtterance) { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; /* W1-INT-EN-US: track EN/TC/T5 deu doc giong My (quyet parent 22:59 22/12) */ if (rate) u.rate = rate; if (onend) u.onend = onend; window.speechSynthesis.speak(u); } } catch (e) {} }
+/* TTS robust 24/12 — fix nut Nghe lai Flashcard cam tren dien thoai that (TECNO SPARK 30C):
+   speak() cu chi set u.lang roi speak(), khong chon voice, khong cho voiceschanged; may khong
+   co voice khop thi utterance bi bo lang, loi nuot het. Ban nay: chon voice khop qua getVoices()
+   (uu tien khop chinh xac en-US/zh-CN/ko-KR, roi tien to, uu tien voice mac dinh); khong co voice
+   khop (hoac speechSynthesis trong) -> du phong <audio> Google TTS (duong <audio> da chay duoc
+   tren may Linh: nhac rung mp3); ca hai hong -> toast bao cho nguoi hoc, khong bao gio cam lang
+   nua. Giu nguyen: ton trong mute (fcSpeakWord kiem tra truoc khi goi), cancel am truoc khi phat,
+   rate nhu hien tai (EN 1, ZH/TP 0,85). */
+var __ttsVoicesReady = false, __ttsAudio = null;
+try { var __ttsSS = window.speechSynthesis; if (__ttsSS) { if (__ttsSS.addEventListener) __ttsSS.addEventListener("voiceschanged", function () { __ttsVoicesReady = true; }); else __ttsSS.onvoiceschanged = function () { __ttsVoicesReady = true; }; } } catch (e) {}
+function ttsVoices() { try { return (window.speechSynthesis && window.speechSynthesis.getVoices()) || []; } catch (e) { return []; } }
+function ttsPickVoice(lang) {
+  var vs = ttsVoices(), i, code = String(lang || "en").toLowerCase();
+  var exact = { en: "en-US", zh: "zh-CN", ko: "ko-KR" }[code] || "";
+  if (exact) { for (i = 0; i < vs.length; i++) if (String(vs[i].lang || "") === exact && vs[i].default) return vs[i]; for (i = 0; i < vs.length; i++) if (String(vs[i].lang || "") === exact) return vs[i]; }
+  for (i = 0; i < vs.length; i++) if (String(vs[i].lang || "").toLowerCase().indexOf(code) === 0 && vs[i].default) return vs[i];
+  for (i = 0; i < vs.length; i++) if (String(vs[i].lang || "").toLowerCase().indexOf(code) === 0) return vs[i];
+  return null;
+}
+function ttsStopAudio() { try { if (__ttsAudio) { __ttsAudio.pause(); try { __ttsAudio.removeAttribute("src"); } catch (e2) {} } } catch (e) {} }
+function ttsNoteNoSound() { try { if (typeof toast === "function") toast("Không phát được âm thanh. Kiểm tra mạng hoặc giọng đọc (TTS) của máy."); } catch (e) {} }
+function ttsAudioUrl(text, lang) {
+  var tl = String(lang || "en-US").split("-")[0].toLowerCase();
+  if (tl === "zh") tl = "zh-CN";
+  if (tl === "ko") tl = "ko";
+  return "https://translate.google.com/translate_tts?ie=UTF-8&tl=" + encodeURIComponent(tl) + "&q=" + encodeURIComponent(String(text || "").slice(0, 200)) + "&client=tw-ob";
+}
+function ttsAudioFallback(text, lang, onend) {
+  try {
+    if (!__ttsAudio) __ttsAudio = new Audio();
+    __ttsAudio.pause();
+    __ttsAudio.onended = function () { if (onend) onend(); };
+    __ttsAudio.onerror = function () { ttsNoteNoSound(); if (onend) onend(); };
+    __ttsAudio.src = ttsAudioUrl(text, lang);
+    var p = __ttsAudio.play();
+    if (p && p.catch) p.catch(function () { ttsNoteNoSound(); if (onend) onend(); });
+  } catch (e) { ttsNoteNoSound(); if (onend) onend(); }
+}
+function ttsSpeak(text, lang, rate, onend) {
+  var t = String(text || "");
+  if (!t) { if (onend) onend(); return; }
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+  ttsStopAudio();
+  var code = String(lang || "en-US").split("-")[0].toLowerCase();
+  var voices = ttsVoices(), voice = ttsPickVoice(code);
+  var hasSpeech = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+  /* Co voice khop -> native. Chua load xong danh sach (rong, voiceschanged chua toi) -> thu
+     native mot lan, co luoi an toan. Da load xong ma khong co voice khop -> di thang audio. */
+  var tryNative = hasSpeech && (voice || (voices.length === 0 && !__ttsVoicesReady));
+  if (tryNative) {
+    try {
+      var u = new SpeechSynthesisUtterance(t);
+      u.lang = lang;
+      if (voice) u.voice = voice;
+      if (rate) u.rate = rate;
+      var done = false, started = false, timer = null;
+      var clearTimer = function () { if (timer) { clearTimeout(timer); timer = null; } };
+      u.onstart = function () { started = true; clearTimer(); };
+      u.onboundary = function () { started = true; clearTimer(); };
+      u.onend = function () { if (!done) { done = true; clearTimer(); if (onend) onend(); } };
+      u.onerror = function () { if (!done) { done = true; clearTimer(); ttsAudioFallback(t, lang, onend); } };
+      window.speechSynthesis.speak(u);
+      /* An toan: mot so may Android khong bao gio ban onstart/onend/onerror -> sau 3 giay ma
+         chua bat dau thi chuyen sang audio, khong de cam lang. (started de phong onstart ban
+         dong bo ngay trong speak(), khi do khong can dat timer.) */
+      if (!done && !started) timer = setTimeout(function () { if (!done) { done = true; try { window.speechSynthesis.cancel(); } catch (e) {} ttsAudioFallback(t, lang, onend); } }, (window.__TTS_FALLBACK_MS || 3000));
+      return;
+    } catch (e) { /* roi xuong audio */ }
+  }
+  ttsAudioFallback(t, lang, onend);
+}
+function speak(text, rate, onend) { try { ttsSpeak(text, "en-US", rate, onend); } catch (e) {} } /* W1-INT-EN-US: track EN/TC/T5 deu doc giong My (quyet parent 22:59 22/12); TTS robust 24/12: chon voice + fallback audio */
 /* W2 v315: T5 dung giong My (en-US) cho bai nghe — speakT5 rieng cho bai nghe T5 (speak() chung cung da la en-US theo quyet parent 22:59 22/12). */
-function speakT5(text, rate, onend) { try { if (window.speechSynthesis && window.SpeechSynthesisUtterance) { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; if (rate) u.rate = rate; if (onend) u.onend = onend; window.speechSynthesis.speak(u); } } catch (e) {} }
+function speakT5(text, rate, onend) { try { ttsSpeak(text, "en-US", rate, onend); } catch (e) {} } /* TTS robust 24/12: chon voice + fallback audio */
 /* v126: doc cau tieng Trung phai dung giong zh-CN (zhSpeak), khong dung giong en-GB. */
 function hasCJK(s) { return /[\u3400-\u9FFF\uF900-\uFAFF]/.test(String(s || "")); }
 function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, onend); else if (/[\uAC00-\uD7A3]/.test(String(text || ""))) tpSpeak(text, rate, onend); else speak(text, rate, onend); } /* v186 U9: cau Han doc bang ko-KR (truoc day roi ve en-GB) */
@@ -19575,7 +19646,7 @@ function renderFcQuestion(app, l) {
   var cb = document.getElementById("vkCloseBtn"); if (cb) cb.onclick = function () { backFromLesson(); };
   $$("[data-fco]").forEach(function (b) { b.onclick = function () { fcAnswer(l, +b.dataset.fco); }; });
   var lb = document.getElementById("fcListenBtn");
-  if (lb) lb.onclick = function () { try { speakAuto(it.bank === "zh" ? it.card.han : it.card.w); } catch (e) {} };
+  if (lb) lb.onclick = function () { fcSpeakWord(it); }; /* S3-1 fix 24/12: tôn trọng mute như nút thẻ học */
   var mb = document.getElementById("fcMuteBtn");
   if (mb) mb.onclick = function () { fcSetMuted(!fcIsMuted()); render(); };
   var nb = document.getElementById("fcNextBtn");
@@ -33496,7 +33567,7 @@ function normZh() {
   if (!Array.isArray(state.t5Skipped)) state.t5Skipped = [];
   if (!state.t5FixedKeys || typeof state.t5FixedKeys !== "object") state.t5FixedKeys = {};
 }
-function zhSpeak(text, rate, onend) { try { if (window.speechSynthesis && window.SpeechSynthesisUtterance) { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "zh-CN"; u.rate = rate || 0.85; if (onend) u.onend = onend; window.speechSynthesis.speak(u); } } catch (e) {} } /* v126: them rate/onend cho bai nghe chep + podcast tieng Trung */
+function zhSpeak(text, rate, onend) { try { ttsSpeak(text, "zh-CN", rate || 0.85, onend); } catch (e) {} } /* v126: them rate/onend cho bai nghe chep + podcast tieng Trung; TTS robust 24/12 */
 /* v300 N13: bo chon track 5 nut o dau moi tab — DOI RA TRANG CHINH (syncAppFrame,
    #sbTrackSwitch, 1 cho duy nhat, moi tab). Ham giu lai tra "" de 20+ cho goi
    khong can sua; wireTrackSwitch() van noi cac nut [data-track-switch] o thanh ngang tren trang chinh (#topTrackBar).
@@ -41515,7 +41586,7 @@ function viewReviewT5(app) {
 /* cấp thi thử chỉ là ước lượng nội bộ (tổng 200: từ 140 = cấp 2, 80–139 = cấp 1), KHÔNG phải bảng chính thức. */
 /* TOPIK II cấp 3–6: có lộ trình đầy đủ — mỗi cấp một chặng (TP_STAGE_EXPAND16_L3–L6: từ vựng/ngữ pháp/nghe/đọc/viết + kiểm tra cuối cấp + thi thử); xem thêm TP_WRITE 63–70. */
 var tpMockTimer = null;
-function tpSpeak(text, rate, onend) { try { if (window.speechSynthesis && window.SpeechSynthesisUtterance) { window.speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = "ko-KR"; u.rate = rate || 0.85; if (onend) u.onend = onend; window.speechSynthesis.speak(u); } } catch (e) {} } /* v131: them rate cho nut nghe cham "oc sen" 0,5x o man chi tiet am tiet; v139 (M7): them onend cho workspace tu dong sang cau */
+function tpSpeak(text, rate, onend) { try { ttsSpeak(text, "ko-KR", rate || 0.85, onend); } catch (e) {} } /* v131: them rate cho nut nghe cham "oc sen" 0,5x o man chi tiet am tiet; v139 (M7): them onend cho workspace tu dong sang cau; TTS robust 24/12 */
 function tpNorm() {
   if (!state.tpFixedKeys || typeof state.tpFixedKeys !== "object") state.tpFixedKeys = {};
   tcTpFixedBackfill("tp");
