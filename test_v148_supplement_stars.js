@@ -69,7 +69,7 @@ check("A1 code có helper phStar + 3 span id + updatePhonStars",
 check("A2 nhãn cũ 3 ô đều (*) không còn trong code",
   htmlSrc.indexOf('IPA (tiếng Anh / TOEIC) (*):') < 0 && htmlSrc.indexOf('Pinyin + thanh điệu (tiếng Trung) (*):') < 0
   && htmlSrc.indexOf('Phiên âm Latin (tiếng Hàn) (*):') < 0);
-check("A3 sw.js đã bump cache v148; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v325") >= 0);
+check("A3 sw.js đã bump cache v148; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v326") >= 0);
 
 /* ---- B. Track EN (mặc định): chỉ IPA có (*) ---- */
 ev(w, "go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): form Bo sung doi sang man Cai dat. */

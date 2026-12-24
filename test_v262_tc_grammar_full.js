@@ -26,8 +26,8 @@ function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL
 
 const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
 check("sw.js CACHE_VERSION v269 (am phu dinh v268===0 && v269===1) (SUA 27/11 v263)",
-  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v325/g) || []).length === 1,
-  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v325/g) || []).length);
+  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v326/g) || []).length === 1,
+  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v326/g) || []).length);
 
 const cnSrc = fs.readFileSync(path.join(DIR, "content-new.js"), "utf8");
 check("khong co chuoi cam Wav2Vec2", !cnSrc.includes("Wav2Vec2"));
