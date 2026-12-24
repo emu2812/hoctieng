@@ -607,7 +607,7 @@ function fmtBandComma(b) { return (Math.round(b * 10) / 10).toFixed(1).replace("
    nua. SUA 24/12 (hotfix 2): trong WebView Android (app HocTieng) speechSynthesis.speak() ban
    onstart nhung khong phat tieng, vo hieu luoi an toan 3 giay — nen WebView (nhan dien bang
    "; wv" trong UA mac dinh) bo qua han native, di thang audio. Trinh duyet thuong giu nguyen. */
-var __ttsVoicesReady = false, __ttsAudio = null;
+var __ttsVoicesReady = false, __ttsAudio = null, __ttsAudioTimer = null;
 try { var __ttsSS = window.speechSynthesis; if (__ttsSS) { if (__ttsSS.addEventListener) __ttsSS.addEventListener("voiceschanged", function () { __ttsVoicesReady = true; }); else __ttsSS.onvoiceschanged = function () { __ttsVoicesReady = true; }; } } catch (e) {}
 function ttsVoices() { try { return (window.speechSynthesis && window.speechSynthesis.getVoices()) || []; } catch (e) { return []; } }
 function ttsPickVoice(lang) {
@@ -630,11 +630,20 @@ function ttsAudioFallback(text, lang, onend) {
   try {
     if (!__ttsAudio) __ttsAudio = new Audio();
     __ttsAudio.pause();
-    __ttsAudio.onended = function () { if (onend) onend(); };
-    __ttsAudio.onerror = function () { ttsNoteNoSound(); if (onend) onend(); };
+    try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} /* goi moi huy timeout cua lan truoc (audio singleton dung chung) — tranh toast/onend gia khi nguoi hoc bam lien 2 tu */
+    var done = false;
+    var finish = function (note) { if (done) return; done = true; try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} if (note) ttsNoteNoSound(); if (onend) onend(); };
+    __ttsAudio.onended = function () { finish(false); };
+    __ttsAudio.onerror = function () { finish(true); };
+    __ttsAudio.onplaying = function () { try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} };
+    __ttsAudio.oncanplay = function () { try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} };
     __ttsAudio.src = ttsAudioUrl(text, lang);
     var p = __ttsAudio.play();
-    if (p && p.catch) p.catch(function () { ttsNoteNoSound(); if (onend) onend(); });
+    if (p && p.catch) p.catch(function () { finish(true); });
+    /* SUA 24/12 hotfix 5: neu yeu cau audio treo (khong onplaying/oncanplay, khong onended/
+       onerror, play() khong tra loi) thi sau ~5 giay bao loi + goi onend mot lan, khong de cam
+       lang mai. Co done de khong goi onend hai lan. */
+    __ttsAudioTimer = setTimeout(function () { finish(true); }, (window.__TTS_AUDIO_TIMEOUT_MS || 5000));
   } catch (e) { ttsNoteNoSound(); if (onend) onend(); }
 }
 function ttsSpeak(text, lang, rate, onend) {
@@ -672,6 +681,7 @@ function ttsSpeak(text, lang, rate, onend) {
       return;
     } catch (e) { /* roi xuong audio */ }
   }
+  if (isWebView) { ttsAudioFallback(t, lang, onend); return; } /* SUA 24/12 hotfix 5: trong WebView Android, audio du phong chi can new Audio() (tieng chim chung minh Audio chay duoc trong app) — khong can Web Speech API. Truoc day dong `if (!hasSpeech) return;` ben duoi chan mat duong audio khi WebView khong co SpeechSynthesisUtterance: moi tieng flashcard (tu phat khi hien the, "Nghe lai", phat sau khi tra loi) deu cam lang, khong bao loi. */
   if (!hasSpeech) { if (onend) onend(); return; } /* Khong co Web Speech API (vd jsdom: ca speechSynthesis lan SpeechSynthesisUtterance deu khong co) -> khong thu Audio fallback, tranh jsdomError (HTMLMediaElement pause/play chua cai dat trong jsdom). Tren may that API luon co ca hai, nen fallback van chay binh thuong khi thieu voice. SUA 24/12 hotfix TTS: test_v292 Z1 FAIL vi fallback goi Audio.pause()/play() trong jsdom. */
   ttsAudioFallback(t, lang, onend);
 }
