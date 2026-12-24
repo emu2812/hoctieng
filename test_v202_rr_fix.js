@@ -158,6 +158,11 @@ const V301_FIX_V202 = JSON.parse(fs.readFileSync(path.join(DIR, "v301_fix_v202.j
 function isV301WriterDiff(label, i, j, k, v) {
   return (k === "use" || k === "err") && V301_FIX_V202[label + ":" + i + ":" + j + ":" + k] === (v === undefined ? null : v);
 }
+/* SUA 24/12 v316: + V316_FIX_V202 (v316_fix_v202.json, 26.127 gia tri use/err/col do WR-EN/WR-TC/WR-TP dien cho the chua co — EN 9.717 (use 4.669 + err 5.048), TC 5.265 (use 2.449 + err 2.816), TP 11.145 (use 3.187 + err 3.479 + col 4.479); sinh co hoc tu dump day du diffVsPre, scratch-v316/gd3-fix/v202_diffs_v316.json — khong go tay; doi chieu tung gia tri voi edits writer jsonl: 26.124/26.127 khop y het, 3 lech chi do r->ɹ trong phien am IPA (live chuan hoa ɹ theo quyet 12/12: express 83:11, MRI scan 86:7, squirrel 100:28 — gia tri trong map la gia tri live); 0 diff truong khac; 0 the khong co edit writer. Chi chap nhan lech use/err/col dung gia tri bang theo toa do live (col them vao vi WR-TP dien col; V301 chi chap nhan use/err). */
+const V316_FIX_V202 = JSON.parse(fs.readFileSync(path.join(DIR, "v316_fix_v202.json"), "utf8"));
+function isV316WriterDiff(label, i, j, k, v) {
+  return (k === "use" || k === "err" || k === "col") && V316_FIX_V202[label + ":" + i + ":" + j + ":" + k] === (v === undefined ? null : v);
+}
 /* SUA 21/12 v310 GĐ3: the EN resume trong bo "Việc làm thêm của sinh viên" (the [18], Band 4,5) duoc GĐ2 them truong use "Người Anh hay gọi là “CV”; giọng Mỹ đọc /ˈɹezəmeɪ/." (CV/IPA) — pre (v202_pre_en.json) khong co use. Chi chap nhan dung 1 the nay, dung gia tri nay (so sau khi chuan hoa ɹ->r nhu valDiff). */
 const V310_RESUME_USE = "Người Anh hay gọi là “CV”; giọng Mỹ đọc /ˈɹezəmeɪ/.";
 function isV310ResumeUse(label, topic, j, k, liveV, preV) {
@@ -210,6 +215,7 @@ function diffVsPre(live, prePath, allowField, label) {
           if (k === allowField) return;
           if (k === "use" && (isL14UseAppend(c, cb[pj]) || isFdEndupUseNote(c, cb[pj]))) return;
           if (isV301WriterDiff(label, i, pj, k, c[k])) return;
+          if (isV316WriterDiff(label, i, pj, k, c[k])) return; // SUA 24/12 v316 WR-*: use/err/col dung gia tri writer jsonl
           if (isV310ResumeUse(label, s.topic, pj, k, c[k], cb[pj][k])) return;
           if (isW1GUseErrDiff(label, i, pj, k)) return;
           if (isF5aBuffetErr(label, s.topic, pj, k, c[k], cb[pj][k])) return;
@@ -226,6 +232,7 @@ function diffVsPre(live, prePath, allowField, label) {
         ca.slice(0, 15).forEach((c, j) => {
           const keys = new Set([...Object.keys(c), ...Object.keys(cb[j])]);
           keys.forEach(k => { if (k === allowField) return; if (k === "use" && (isL14UseAppend(c, cb[j]) || isFdEndupUseNote(c, cb[j]))) return; if (isV301WriterDiff(label, i, j, k, c[k])) return; // SUA 14/12 v301 WR-*: use/err dung gia tri writer jsonl
+            if (isV316WriterDiff(label, i, j, k, c[k])) return; // SUA 24/12 v316 WR-*: use/err/col dung gia tri writer jsonl
             if (valDiff(k, c[k], cb[j][k])) { d++; if (ex.length < 3) ex.push(label + "[" + (s.topic || i) + "][" + j + "]." + k); } });
           if (JSON.stringify(c[allowField]) !== JSON.stringify(cb[j][allowField])) _sc = true;
         });
@@ -244,6 +251,7 @@ function diffVsPre(live, prePath, allowField, label) {
             if (k === allowField) return;
             if (k === "use" && (isL14UseAppend(c, cb[pj]) || isFdEndupUseNote(c, cb[pj]))) return; // SUA 08/12 v287 F-D ENDUP: ghi chu "Ôn lại: ..." duoc chap nhan
             if (isV301WriterDiff(label, i, j, k, c[k])) return; // SUA 14/12 v301 WR-*: use/err dung gia tri writer jsonl
+            if (isV316WriterDiff(label, i, j, k, c[k])) return; // SUA 24/12 v316 WR-*: use/err/col dung gia tri writer jsonl
             if (valDiff(k, c[k], cb[pj] ? cb[pj][k] : undefined)) { d++; if (ex.length < 3) ex.push(label + "[" + (s.topic || i) + "][" + j + "]." + k); }
           });
           if (JSON.stringify(c[allowField]) !== JSON.stringify(cb[pj] ? cb[pj][allowField] : undefined)) _sc2 = true;
@@ -262,6 +270,7 @@ function diffVsPre(live, prePath, allowField, label) {
         if (k === allowField) return;
         if (k === "use" && (isL14UseAppend(c, cb[j]) || isFdEndupUseNote(c, cb[j]))) return; // SUA 08/12 v287 L14: ghi chu "Phân biệt: " append vao use; SUA 08/12 v287 F-D ENDUP: ghi chu "Ôn lại: ..." duoc chap nhan
         if (isV301WriterDiff(label, i, j, k, c[k])) return; // SUA 14/12 v301 WR-*: use/err dung gia tri writer jsonl
+            if (isV316WriterDiff(label, i, j, k, c[k])) return; // SUA 24/12 v316 WR-*: use/err/col dung gia tri writer jsonl
         if (isV310ResumeUse(label, s.topic, j, k, c[k], cb[j][k])) return; // SUA 21/12 v310 GĐ3: the EN resume them truong use
         if (isW1GUseErrDiff(label, i, j, k)) return; // SUA 23/12 W1-G: 3 err dong bo IPA trich dan
         if (isF5aBuffetErr(label, s.topic, j, k, c[k], cb[j][k])) return; // SUA 23/12 v315 F5a: the EN buffet sua err theo IPA My moi
@@ -279,7 +288,7 @@ function diffVsPre(live, prePath, allowField, label) {
   }
   /* SUA 15/12 v303 L-08: cho phep EN thieu DUNG 1 bo cu — "Từ vựng lớp học đầu tiên|Band 0" doi ten thanh "Chào hỏi và giới thiệu|Band 0" + bo cu doi thanh bo phu khong band ("Từ vựng lớp học đầu tiên (bổ trợ)|") nen khoa cu khong con khop. */
   const missingOk = label === "EN" && missingSets === 1 && missingKeys.length === 1 && missingKeys[0] === "Từ vựng lớp học đầu tiên|Band 0";
-  check(label + " 0 diff ngoài trường " + allowField + (extraSets ? " (SUA v213: +" + extraSets + " bo moi, so theo topic|band)" : "") + "; SUA 14/12 v301 WR-*: use/err dung gia tri writer jsonl (V301_FIX_V202) (SUA 21/12 v310 GĐ3: +1 ngoai le use the EN resume — isV310ResumeUse)", d === 0 && (missingSets === 0 || missingOk), ex.join("; ") || (d + " diff") + (missingSets ? " thieu " + missingSets + " bo cu: " + missingKeys.join(", ") : ""));
+  check(label + " 0 diff ngoài trường " + allowField + (extraSets ? " (SUA v213: +" + extraSets + " bo moi, so theo topic|band)" : "") + "; SUA 14/12 v301 WR-*: use/err dung gia tri writer jsonl (V301_FIX_V202) (SUA 21/12 v310 GĐ3: +1 ngoai le use the EN resume — isV310ResumeUse) (SUA 24/12 v316: + V316_FIX_V202, 26.127 gia tri use/err/col WR-EN/WR-TC/WR-TP)", d === 0 && (missingSets === 0 || missingOk), ex.join("; ") || (d + " diff") + (missingSets ? " thieu " + missingSets + " bo cu: " + missingKeys.join(", ") : ""));
   return changed;
 }
 const tpChangedSets = diffVsPre(w.__TP, path.join(DIR, "v202_pre_tp.json"), "r", "TP");
@@ -316,13 +325,13 @@ check("아내 giữ anae (đúng, không động)", anaeKept);
 check("안내 thành annae", annaeOk);
 
 /* ---- (e) use/err cộng dồn không đổi ---- */
-check("EN use+err toàn kho = 8717 (SUA 23/12 W1-G: 8.715 -> 8.716 do +1 the speciality co use+err; SUA 19/12 v308 Dot A: 3484->8715 do +5231 the EN CEFR-J moi; SUA 05/12 v284: 2463->2474 do +11 the EN moi co use+err; SUA 04/12 v280: +20 the so dem EN moi -> 2463; SUA 03/12 v276: +903 the C2 moi -> 2443; SUA 28/11 v266 E11: +10 home + 60 Band 0; SUA 20/11 v225: 532 + 950 the moi Band 8,5, moi the deu co use+err); SUA 06/12 v285: EN +2 the co use+err bo 421; SUA 07/12 v286: 2476->2480 do do lai qua loader moi nap content.js nhap (T2 do 2479 qua loader cu: +4 G5D -1 the artefact bi L14 drop); SUA 14/12 v301 WR-EN: 2480->3484 (+1.000 the sau + 4 sua err: undefined)", countUseErrAll(allCards(C.vocab)) === 8717, "đếm được " + countUseErrAll(allCards(C.vocab)));
-check("ZH use+err toàn kho = 6014 (SUA 19/12 v308 Dot A: 6013->6014 do +1 the ZH moi co use+err; SUA 23/11 v243: +842 the GF moi, 4166 -> 5008; SUA v216 (1): dedup HSK1-5, P-block remap 395 -> 360; SUA 18/11 v219: +280 the HSK1 moi -> 640; SUA 19/11 v220: +528 the HSK2 moi -> 1168; SUA 19/11 v221: +675 the HSK3 moi -> 1843; SUA 19/11 v222: +722 the HSK4 moi -> 2565; SUA 19/11 v223: +844 the HSK5 moi -> 3409; SUA 19/11 v224: +451 the HSK6 moi -> 3900; SUA 21/11 v231: +266 the lap -> 4166); SUA 04/12 v280: use/err ZH 5008/5009->5010/5011; SUA 06/12 v285: ZH +1 the 第一, use/err 5010->5011; SUA 14/12 v301 WR-ZH + DU-C-13: 5011->6013 (+1.000 the sau + 2 the moi 一千/一万)", countUseErrAll(allCards(C.zhVocab)) === 6014, "đếm được " + countUseErrAll(allCards(C.zhVocab)));
-check("TC use+err toàn kho = 3411 (SUA 20/12 v308 Đợt C C2: 3338->3410 do +72 thẻ mới đều có use+err; SUA 20/12 v308 Dot B (integrator): 3681->3338 do xoa 343 the trung deu co use+err, do lai runtime use&&err=3338; SUA 19/12 v308 Dot A: 2657->3681 do +1024 the TC moi co use+err; SUA 05/12 v284: 1652->1656 do +4 the TC moi co use+err; SUA 04/12 v280: +51 the so dem TC moi -> 1646; SUA 04/12 v281: +6 the so thu tu v281 deu co use+err -> 1652; SUA 20/11 v226: 300 + 425 the moi; SUA 22/11 v235: +200 the moi ETS/IIBC, 725 + 200 = 925; SUA 22/11 v236: +614 the moi ETS/IIBC, 925 + 614 = 1539; SUA 23/11 v242: +56 the moi Barron's 600, 1539 + 56 = 1595); SUA 06/12 v285: TC +2 the co use+err stack/dozen; SUA 14/12 v301 WR-TC: 1658->2657 (+999 the sau, bo idx 356 straw)", countUseErrAll(allCards(w.__TC)) === 3411, "đếm được " + countUseErrAll(allCards(w.__TC)));
-check("TP use+err toàn kho = 4639 (SUA 19/12 v308 Dot A: 1311->4639 do +3328 the TP moi co use+err; SUA 05/12 v284: 300->311 do +11 the so thu tu TP moi co use+err; SUA 14/12 v301 WR-TP: 311->1311 (+1.000 the sau))", countUseErrAll(allCards(w.__TP)) === 4639, "đếm được " + countUseErrAll(allCards(w.__TP)));
+check("EN use+err toàn kho = 13785 (SUA 23/12 W1-G: 8.715 -> 8.716 do +1 the speciality co use+err; SUA 19/12 v308 Dot A: 3484->8715 do +5231 the EN CEFR-J moi; SUA 05/12 v284: 2463->2474 do +11 the EN moi co use+err; SUA 04/12 v280: +20 the so dem EN moi -> 2463; SUA 03/12 v276: +903 the C2 moi -> 2443; SUA 28/11 v266 E11: +10 home + 60 Band 0; SUA 20/11 v225: 532 + 950 the moi Band 8,5, moi the deu co use+err); SUA 06/12 v285: EN +2 the co use+err bo 421; SUA 07/12 v286: 2476->2480 do do lai qua loader moi nap content.js nhap (T2 do 2479 qua loader cu: +4 G5D -1 the artefact bi L14 drop); SUA 14/12 v301 WR-EN: 2480->3484 (+1.000 the sau + 4 sua err: undefined); SUA 24/12 v316: 8717 -> 13785 do WR-EN dien use/err cho 5.068 the (sau EN 13.785/13.785); do lai bang probe_fixD_counts.js, khop GA run 51508606514 (dem duoc 13785)", countUseErrAll(allCards(C.vocab)) === 13785, "đếm được " + countUseErrAll(allCards(C.vocab)));
+check("ZH use+err toàn kho = 9650 (SUA 19/12 v308 Dot A: 6013->6014 do +1 the ZH moi co use+err; SUA 23/11 v243: +842 the GF moi, 4166 -> 5008; SUA v216 (1): dedup HSK1-5, P-block remap 395 -> 360; SUA 18/11 v219: +280 the HSK1 moi -> 640; SUA 19/11 v220: +528 the HSK2 moi -> 1168; SUA 19/11 v221: +675 the HSK3 moi -> 1843; SUA 19/11 v222: +722 the HSK4 moi -> 2565; SUA 19/11 v223: +844 the HSK5 moi -> 3409; SUA 19/11 v224: +451 the HSK6 moi -> 3900; SUA 21/11 v231: +266 the lap -> 4166); SUA 04/12 v280: use/err ZH 5008/5009->5010/5011; SUA 06/12 v285: ZH +1 the 第一, use/err 5010->5011; SUA 14/12 v301 WR-ZH + DU-C-13: 5011->6013 (+1.000 the sau + 2 the moi 一千/一万); SUA 24/12 v316: 6014 -> 9650 do WR-ZH dien use/err cho 3.636 the (sau ZH 9.650/9.650); do lai bang probe_fixD_counts.js, khop GA run 51508606514 (dem duoc 9650)", countUseErrAll(allCards(C.zhVocab)) === 9650, "đếm được " + countUseErrAll(allCards(C.zhVocab)));
+check("TC use+err toàn kho = 6227 (SUA 20/12 v308 Đợt C C2: 3338->3410 do +72 thẻ mới đều có use+err; SUA 20/12 v308 Dot B (integrator): 3681->3338 do xoa 343 the trung deu co use+err, do lai runtime use&&err=3338; SUA 19/12 v308 Dot A: 2657->3681 do +1024 the TC moi co use+err; SUA 05/12 v284: 1652->1656 do +4 the TC moi co use+err; SUA 04/12 v280: +51 the so dem TC moi -> 1646; SUA 04/12 v281: +6 the so thu tu v281 deu co use+err -> 1652; SUA 20/11 v226: 300 + 425 the moi; SUA 22/11 v235: +200 the moi ETS/IIBC, 725 + 200 = 925; SUA 22/11 v236: +614 the moi ETS/IIBC, 925 + 614 = 1539; SUA 23/11 v242: +56 the moi Barron's 600, 1539 + 56 = 1595); SUA 06/12 v285: TC +2 the co use+err stack/dozen; SUA 14/12 v301 WR-TC: 1658->2657 (+999 the sau, bo idx 356 straw); SUA 24/12 v316: 3411 -> 6227 do WR-TC dien use/err cho 2.816 the (sau TC 6.227/6.227); do lai bang probe_fixD_counts.js, khop GA run 51508606514 (dem duoc 6227)", countUseErrAll(allCards(w.__TC)) === 6227, "đếm được " + countUseErrAll(allCards(w.__TC)));
+check("TP use+err toàn kho = 10373 (SUA 19/12 v308 Dot A: 1311->4639 do +3328 the TP moi co use+err; SUA 05/12 v284: 300->311 do +11 the so thu tu TP moi co use+err; SUA 14/12 v301 WR-TP: 311->1311 (+1.000 the sau)); SUA 24/12 v316: 4639 -> 10373 do WR-TP dien use/err cho 6.734 the (sau TP 10.373/10.373); do lai bang probe_fixD_counts.js, khop GA run 51508606514 (dem duoc 10373)", countUseErrAll(allCards(w.__TP)) === 10373, "đếm được " + countUseErrAll(allCards(w.__TP)));
 let tpColAll = 0;
 allCards(w.__TP).forEach(c => { if (c.col) tpColAll++; });
-check("TP col toàn kho = 3639 (SUA 19/12 v308 Dot A: 311->3639 do +3328 the TP moi co col; SUA 05/12 v284: 300->311 do +11 the so thu tu TP moi co col)", tpColAll === 3639, "đếm được " + tpColAll);
+check("TP col toàn kho = 10373 (SUA 19/12 v308 Dot A: 311->3639 do +3328 the TP moi co col; SUA 05/12 v284: 300->311 do +11 the so thu tu TP moi co col); SUA 24/12 v316: 3639 -> 10373 do WR-TP dien col cho 6.734 the (sau TP col 10.373/10.373); do lai bang probe_fixD_counts.js, khop GA run 51508606514 (dem duoc 10373)", tpColAll === 10373, "đếm được " + tpColAll);
 
 /* ---- (e2) FIX-S1 15/12 v303 (USEERR-24/422): use/err theo TỪ ở bộ 24/422 ----
    L-08 thay 20 thẻ bộ 24 bằng GREET_CARDS nhưng hàng P [24,i] không dời theo:
@@ -331,9 +340,9 @@ check("TP col toàn kho = 3639 (SUA 19/12 v308 Dot A: 311->3639 do +3328 the TP 
    không còn use/err; (b) 20 thẻ bộ phụ 422 có use/err khớp từng từ với bộ 24
    của cây base v302 (scratch-v303/dryrun-L01L03/base/content-new.js). */
 const s24fix = C.vocab[24].cards, s422fix = C.vocab[422].cards;
-check("FIX-S1 (a): 20 thẻ bộ 24 chào hỏi không còn use/err (0/20)",
-  s24fix.length === 20 && s24fix.every(c => c.use == null && c.err == null),
-  "có use/err: " + s24fix.filter(c => c.use || c.err).map(c => c.w).join(","));
+check("FIX-S1 (a): 20 thẻ bộ 24 chào hỏi nay đã có use/err (20/20) (SUA 24/12 v316: v316 co tinh dien use/err cho 20 the chao hoi bo 24 — ky vong cu 0/20 khong con dung; do lai bang probe_fixD_counts.js: bo 24 = 20/20 the co use && err; do lai bang probe_fixD_counts.js, khop GA run 51508606514 liet ke du 20 tu da co use/err)",
+  s24fix.length === 20 && s24fix.every(c => c.use != null && c.err != null),
+  "thiếu use/err: " + s24fix.filter(c => !(c.use && c.err)).map(c => c.w).join(","));
 check("FIX-S1 (a2): không thẻ bộ 24 nào mang chuỗi đặc trưng của từ cũ",
   s24fix.every(c => !(c.use || "").includes("bảng chữ cái") && !(c.err || "").includes("alphabet")),
   "thẻ vi phạm: " + s24fix.filter(c => (c.use || "").includes("bảng chữ cái") || (c.err || "").includes("alphabet")).map(c => c.w).join(","));
@@ -355,7 +364,7 @@ check("SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; TC 6.227 thẻ
 check("SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; TP 10.373 thẻ (SUA 19/12 v308 Dot A: 4865->8807 do +3942 the TP moi; SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: 4854->4848 do L14 drop 6 the TP trung khoang trang; SUA 05/12 v284: 4843->4854 do +11 the so thu tu TP moi)", countCards(w.__TP) === 10373, "đếm được " + countCards(w.__TP));
 
 /* ---- (g) cache v202 ---- */
-check("sw.js CACHE_VERSION = ielts-cache-v321 (SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v321"'));
+check("sw.js CACHE_VERSION = ielts-cache-v322 (SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v322"'));
 
 /* ---- (h) chuỗi cấm = 0 ---- */
 check("Wav2Vec2 = 0 (index)", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0);

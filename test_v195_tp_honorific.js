@@ -120,7 +120,7 @@ const EXPECTED_NEW = [
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v321 (SUA v205: bump cache v204 -> v205; SUA 27/11 v263: bump cache v262 -> v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v321"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v322 (SUA v205: bump cache v204 -> v205; SUA 27/11 v263: bump cache v262 -> v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v322"') >= 0);
   check("A2 không còn ielts-cache-v194 trong sw.js", swSrc.indexOf("ielts-cache-v194") < 0);
   const noW2v = ["index.html", "sw.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 3 file", noW2v);
