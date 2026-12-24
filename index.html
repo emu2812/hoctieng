@@ -653,7 +653,7 @@ function ttsAudioFallback(text, lang, onend) {
       if (n <= src) return;
       src = n;
       if (n > 2) { finish(true); return; }
-      if (!__ttsAudio) __ttsAudio = new Audio(); /* phong thu: neu singleton bi xoa (vd probe reset), tao lai thay vi vo TypeError khi timer goi trySrc */
+      if (!__ttsAudio) return; /* singleton da bi don (vd goi moi / probe reset) thi cuoc goi nay da het hieu luc — thoat im, khong tao Audio moi (tao moi se lam ro ri Audio sang lan goi sau, vd W9) va khong vo TypeError */
       __ttsAudio.onended = function () { if (src === n) finish(false); };
       __ttsAudio.onerror = function () { if (src === n) trySrc(n + 1); };
       __ttsAudio.onplaying = function () { if (src === n) clearTimer(); };
