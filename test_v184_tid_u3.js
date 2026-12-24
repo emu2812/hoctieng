@@ -84,7 +84,7 @@ function u3WhyBlockText(w) {
 
 (async function () {
   /* ---------- C0. Cache + chuỗi cấm + code có mặt ---------- */
-  check("C0-cache-v184; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v325"') >= 0, "sw.js phải bump ielts-cache-v201");
+  check("C0-cache-v184; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v326"') >= 0, "sw.js phải bump ielts-cache-v201");
   check("C0-no-wav2vec2", htmlSrc.indexOf("Wav2Vec2") < 0 && cnSrc.indexOf("Wav2Vec2") < 0, "không có chuỗi cấm trong index/content-new");
   check("C0-u3-helpers", htmlSrc.indexOf("function u3SuggestCause(") >= 0 && htmlSrc.indexOf("function u3GroupsHTML(") >= 0 && htmlSrc.indexOf("function u3WhyQuestionsHTML(") >= 0 && htmlSrc.indexOf("function u3CauseSelectHTML(") >= 0, "thiếu helper U3");
   check("C0-record-en", htmlSrc.indexOf('u3EnsureCause(__h0, lessonId, q, "en")') >= 0, "recordQuizError phải gán nguyên nhân");
