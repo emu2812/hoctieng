@@ -52,7 +52,7 @@ function loadWindow() {
 }
 
 /* ---- A. CSS: luật v82 đã gỡ, stretch đã diệt, khung cũ ZH/TC/TP còn ---- */
-check("A1 sw.js CACHE_VERSION đã lên v86 (SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v324") >= 0);
+check("A1 sw.js CACHE_VERSION đã lên v86 (SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v325") >= 0);
 check("A2 không còn chuỗi bento-hub-en trong index.html (CSS + JS)", htmlSrc.indexOf("bento-hub-en") < 0);
 check("A3 .bento-hub có align-items:start (diệt stretch, ô chỉ cao bằng nội dung)",
   htmlSrc.indexOf(".bento-hub{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin:16px 0;align-items:start}") >= 0);
