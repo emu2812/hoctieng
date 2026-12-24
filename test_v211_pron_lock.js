@@ -470,6 +470,12 @@ function canonTfBlocks(s, marker) {
        edits_wr_en.jsonl 993/993, 0 sot) — chi chap nhan lech use/err dung gia tri bang,
        cac truong khac van so khop tuyet doi; quet het the trong bo. */
     const V301_FIX_EN = JSON.parse(fs.readFileSync(path.join(DIR, "v301_fix_v193.json"), "utf8"));
+    /* SUA 24/12 v316: + V316_FIX_EN (v316_fix_v193.json — CUNG bang voi test_v193 A4a:
+       923 gia tri use/err cua 478 the WR-EN trong content.js; dump D12i-a = dung 478 the/
+       923 gia tri nhu dump A4a, khop bang 923/923 gia tri y het; doi chieu writer 921/923
+       khop y het, 2 lech chi do Fix C sua ɹ trong err express 83:11 + MRI scan 86:7.
+       Chi chap nhan lech use/err dung gia tri bang, cac truong khac van so khop tuyet doi. */
+    const V316_FIX_EN = JSON.parse(fs.readFileSync(path.join(DIR, "v316_fix_v193.json"), "utf8"));
     function canonObj301(o) { const c = Object.assign({}, o); if (typeof c.ipa === "string") c.ipa = ""; return c; } /* SUA W1-INT v315: nhu canonCard — bo han ipa (W1-E/W1-G My hoa). */
     /* SUA W1-INT v315: normIpaTxt — chuan hoa phien am IPA trong van ban use/err truoc khi so (W1-G My hoa ca IPA trong ghi chu, vd /ˈnɒlɪdʒ/->/ˈnɑːlədʒ/, /e/->/ɛ/); chi doi doan /.../ chua ky tu IPA (ke ca "e" tran), khong doi dau "/" thuong. */
     function normIpaTxt(v) { return typeof v === "string" ? v.replace(/\/[^\/]*[ɑɒɔəɛɜɝɪʊʌæɹˈˌːθðʃʒŋe][^\/]*\//g, "/IPA/") : v; }
@@ -480,7 +486,7 @@ function canonTfBlocks(s, marker) {
       for (const k of keys) {
         if (JSON.stringify(normIpaTxt(eC[k])) !== JSON.stringify(normIpaTxt(gC[k]))) {
           nDiff++;
-          if ((k !== "use" && k !== "err") || normIpaTxt(V301_FIX_EN[s + ":" + i + ":" + k]) !== normIpaTxt(gC[k])) return false;
+          if ((k !== "use" && k !== "err") || (normIpaTxt(V301_FIX_EN[s + ":" + i + ":" + k]) !== normIpaTxt(gC[k]) && normIpaTxt(V316_FIX_EN[s + ":" + i + ":" + k]) !== normIpaTxt(gC[k]))) return false; /* SUA 24/12 v316: chap nhan gia tri khop V301 HOAC V316 */
         }
       }
       return nDiff > 0;
@@ -511,7 +517,7 @@ function canonTfBlocks(s, marker) {
       }
       (dropBySet[s] || []).forEach(p => { if (!bc[p.cardIdx] || bc[p.cardIdx].w !== p.word) dedupBad.push("bo " + s + " the don " + p.cardIdx + " khong dung tu " + p.word); });
     }
-    check("D12i-a content.js nhap = backup-v274-pre tru dung 82 the tinh don v274 (14 the con lai xoa luc nap bang dropVocab) (SUA 05/12 v284 L14: +2 the doi vi polish mao tu o bo 1 — the 11 fossil fuels, the 12 greenhouse gases; SUA 07/12 v286: +12 the xoa tinh 4b/SYS-5/L14, +8 dropVocab 4b -> 22, CARD_FIX_4B + EX2_69 theo buoc 3/4b da duyet, so sanh khong phu thuoc thu tu key — port tu test_v193 A4a; SUA 14/12 v301 WR-EN: + V301_FIX_EN chap nhan 993 the chi doi use/err dung gia tri writer jsonl)", dedupBad.length === 0, dedupBad.join("; "));
+    check("D12i-a content.js nhap = backup-v274-pre tru dung 82 the tinh don v274 (14 the con lai xoa luc nap bang dropVocab) (SUA 05/12 v284 L14: +2 the doi vi polish mao tu o bo 1 — the 11 fossil fuels, the 12 greenhouse gases; SUA 07/12 v286: +12 the xoa tinh 4b/SYS-5/L14, +8 dropVocab 4b -> 22, CARD_FIX_4B + EX2_69 theo buoc 3/4b da duyet, so sanh khong phu thuoc thu tu key — port tu test_v193 A4a; SUA 14/12 v301 WR-EN: + V301_FIX_EN chap nhan 993 the chi doi use/err dung gia tri writer jsonl; SUA 24/12 v316: + V316_FIX_EN 923 gia tri use/err cua 478 the, cung bang test_v193)", dedupBad.length === 0, dedupBad.join("; "));
   })();
 
   check("D12i g71_common.js = backup-v211-pre + 13 thay doi v266 (stripV266g71: W3 Z2 + W4 TC#12) + content.js chi khac backup dung 3 dong explain rut ngan + 8 cau TF chuyen doi v265 + 21 dong E03 VI->EN (SUA 28/11 v265: 8 cau TF nghe ngan -> MC/COMP/SA, +14 dong; SUA 17/11 v213 C: v212 khong doi 2 file nay; v213 C rut ngan 3 explain EN idx 44/48/49 'Ví dụ đời sống trước nhé:' -> 'Ví dụ trước:'; SUA 29/11 v266 W1 E03: 9 cau hoi + 12 lua chon doc chuyen VI->EN, cau hoi bang tieng Anh; SUA 29/11 v267 (TRIAGE-A): + stripV267g71 (C-5 bong to theo do dai tu, min 34px — noi dung da kiem o probe v267, test_v267_games 66/66); SUA 29/11 v268 (TRIAGE w-t2-en-b): + 99 dong H1 Doc VI->EN + 6 dong V4 bai mau viet (diff 24->129, e03 21->120); SUA v274: phan content.js so voi backup-v274-pre thay vi nhap, vi nhap da don 82 the tinh — xem D12i-a; SUA 10/12 v289: + stripV289g71 (loai nhanh t5 trong trackSets() — 10 dong, diff he thong chi lech dung hunk nay); SUA 21/12 v311: + stripV311g71 (tat imageSmoothingEnabled khi ve lai snapshot trong resize() — 16 dong, diff he thong chi lech dung hunk nay))", (function () { var s = stripV311g71(stripV289g71(stripV267g71(stripV266g71(fs.readFileSync(path.join(DIR, "g71_common.js"), "utf8").split("\n"))))); return s !== null && s.join("\n") === fs.readFileSync(path.join(BACKUP, "g71_common.js"), "utf8"); })() && (function () {

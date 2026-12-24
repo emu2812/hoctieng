@@ -126,13 +126,14 @@ const gAll = S.flatMap(s => s.steps.filter(x => x[0] === "g"));
 const gNums = gAll.map(x => +x.slice(1)).sort((a, b) => a - b);
 check("T4c du 325 g-step (g0..g324), moi muc 1 buoc, khong trung/thieu", gNums.length === 325 && gNums[0] === 0 && gNums[324] === 324 && new Set(gNums).size === 325, [gNums.length, gNums[0], gNums[gNums.length - 1]]);
 /* SUA 21/12 v311 run13-fix: thu tu g cu trong chang doi do gom chum tpClusterHalf0910 (GĐ2 L-08, co chu dich — trai tu vung Bresenham de maxRun=4; probe TP 151/0); g-step van dung chang, chi doi thu tu trong chang. Thu tu moi do that runtime 21/12, khop log run13. */
-const oldGByStage = [[], ["g1", "g6", "g7", "g0"], ["g2", "g3", "g9", "g8"], ["g11", "g4", "g5", "g10"], ["g12", "g13", "g14", "g15"], ["g18", "g16", "g17", "g19"], ["g20", "g21", "g22", "g23"], ["g27", "g24", "g25", "g26"]];
+/* SUA 24/12 v316: thu tu doi them o 3 chang (2: [g9,g8]->[g8,g9]; 5: [g16,g17]->[g17,g16]; 6: [g22,g23]->[g23,g22]) do v316 dien col cho 6.734 the TP — col di vao tu khoa cum buoc: tpStepInfo0910 buoc vN ghep (w + col) vao txt -> tpStepKeys0910 tach tu khoa -> tpClusterHalf0910 gan g-step theo trung lap tu khoa voi cum tu vung, nen col moi doi cum gan + thu tu trong chang; tap g-step moi chang + tong buoc moi chang khong doi (T4a/T4b/T4c van pass). Chung minh nhan qua bang scratch-v316/gd3-fix/probe_fixE_v263.js (nap content-new.js voi dong ap gom chum vo hieu, chay lai tpClusterStage0910 tren dung literal TP_STAGES goc): (A) col day du -> dung thu tu GA run 51525169044; (B) go dung 6.734 col v316 them (non-null col trong edits WR-TP-A/B/FIX, khop w 6.734/6.734, 0 lech) -> tro ve dung thu tu pin v311. Literal TP_STAGES + ham cum (tpStepInfo0910/tpStepKeys0910/tpClusterHalf0910/tpClusterStage0910) khong co sua v316 (0 marker v316 vung 1300-1700; cac patch IIFE v316 chi cham TP_VOCAB/CONTENT.vocab/T5, khong cham TP_STAGES). */
+const oldGByStage = [[], ["g1", "g6", "g7", "g0"], ["g2", "g3", "g8", "g9"], ["g11", "g4", "g5", "g10"], ["g12", "g13", "g14", "g15"], ["g18", "g17", "g16", "g19"], ["g20", "g21", "g23", "g22"], ["g27", "g24", "g25", "g26"]];
 const badOldG = [];
 S.forEach((s, i) => {
   const olds = s.steps.filter(x => x[0] === "g" && +x.slice(1) < 28);
   if (JSON.stringify(olds) !== JSON.stringify(oldGByStage[i])) badOldG.push([i, olds, oldGByStage[i]]);
 });
-check("T4d 28 g-step cu van dung chang + dung thu tu moi theo gom chum (SUA 21/12 v311 run13-fix: xem ghi chu o oldGByStage)", badOldG.length === 0, badOldG);
+check("T4d 28 g-step cu van dung chang + dung thu tu moi theo gom chum (SUA 24/12 v316: doi thu tu o 3 chang do col v316 di vao tu khoa cum — xem ghi chu o oldGByStage; SUA 21/12 v311 run13-fix: xem ghi chu o oldGByStage)", badOldG.length === 0, badOldG);
 /* SUA 21/12 v311 run13-fix: buoc dau chang 1 nay la v428 — hook P2c unshift bo "Chao hoi va gioi thieu" len dau chang 1 (chu dich L-08 GĐ2); cac chang khac giu nguyen. */
 const firstSteps = ["h0", "v428", "v2", "v5", "v120", "v140", "v160", "v180"];
 const lastSteps = ["k0", "k1", "k2", "m0", "m1", "m2", "m3", "m4"];
