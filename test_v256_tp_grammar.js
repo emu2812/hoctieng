@@ -26,8 +26,8 @@ function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL
 
 const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
 check("sw.js CACHE_VERSION v269 (am phu dinh v268===0 && v269===1) (SUA 27/11 v263)",
-  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v328/g) || []).length === 1,
-  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v328/g) || []).length);
+  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v329/g) || []).length === 1,
+  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v329/g) || []).length);
 
 const htmlSrc = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
 const dom = new JSDOM(htmlSrc, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
