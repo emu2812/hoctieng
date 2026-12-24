@@ -51,7 +51,7 @@ catch (e) { evalOk = false; evalErr = e.message; }
 check("app + 6 file g71 nạp được (eval sạch)", evalOk, evalErr);
 const RL = w.G71RongLua, L = RL && RL.logic, G71 = w.G71;
 check("G71RongLua + logic + 5 vùng tồn tại", !!RL && !!L && Array.isArray(RL.regions) && RL.regions.length === 5);
-check("sw.js CACHE_VERSION đã lên ielts-cache-v324; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v324"'));
+check("sw.js CACHE_VERSION đã lên ielts-cache-v325; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v325"'));
 check("frame() ghi kích cỡ canvas thật vào battle trước tick()", rlSrc.indexOf("battle.canvasW = _cv0.width") >= 0 && rlSrc.indexOf("battle.canvasH = _cv0.height") >= 0);
 check("logic có monsterFootprint + isSingleLetter", !!L && typeof L.monsterFootprint === "function" && typeof L.isSingleLetter === "function");
 

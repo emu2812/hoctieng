@@ -114,7 +114,7 @@ const MARKERS = { en: { w: "IELTS", s: "IELTS" }, zh: { w: "HSK", s: "HSKK" }, t
   const swSrc129 = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
   const oldCache = "ielts-cache-v" + "128"; /* ghep dong de script bump cache sau nay khong sua nham dong kiem tra nay */
   check("C2 cache v129 trong sw.js, khong con chuoi v128",
-    swSrc129.indexOf("ielts-cache-v324") >= 0 && swSrc129.indexOf(oldCache) === -1 && html.indexOf(oldCache) === -1);
+    swSrc129.indexOf("ielts-cache-v325") >= 0 && swSrc129.indexOf(oldCache) === -1 && html.indexOf(oldCache) === -1);
   {
     const wOld = loadWindow({}, BACKUP);
     const wNew = loadWindow({});
