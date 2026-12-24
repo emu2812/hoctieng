@@ -107,7 +107,7 @@ const TONE_VARIANTS = ["实在", "精神", "编辑", "过去", "露"]; /* SUA 23
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v326; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v326"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v327; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v327"') >= 0);
   check("A2 không còn ielts-cache-v226 trong sw.js", swSrc.indexOf("ielts-cache-v226") < 0); /* KHONG bump dong nay len v227: day la assert PHU DINH — v226 phai vang mat */
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
