@@ -89,8 +89,8 @@ LABEL_FIXES.forEach(([f, good, stale]) => {
 check("A-nhan-cache 28 cho da sua, khong con nhan cu", labelBad.length === 0, labelBad.join(" | "));
 /* Điều kiện assert vẫn là v280===0 && v281===1 (SUA 04/12 v281 bump cache; luồng C giữ nguyên điều kiện theo cặp phiên bản). */
 check("A-dieu-kien-assert-giu-nguyen (sw.js dung 1 lan v281, 0 lan v280)",
-  (swSrc.match(/ielts-cache-v324/g) || []).length === 1 && (swSrc.match(/ielts-cache-v304/g) || []).length === 0,
-  "v281=" + (swSrc.match(/ielts-cache-v324/g) || []).length + " v280=" + (swSrc.match(/ielts-cache-v304/g) || []).length);
+  (swSrc.match(/ielts-cache-v325/g) || []).length === 1 && (swSrc.match(/ielts-cache-v304/g) || []).length === 0,
+  "v281=" + (swSrc.match(/ielts-cache-v325/g) || []).length + " v280=" + (swSrc.match(/ielts-cache-v304/g) || []).length);
 
 /* ---------- (b) 6 câu điền từ mock 50/60: có `answer`, renderer chấm đúng ---------- */
 /* SUA 05/12 v282-fixQ5: [15:4] SAQ "concentrate" (cau cu [15:5] chuyen vi tri do V7 doi dang), [15:5] SAQ moi "walk|walk more" (viet lai Q5, het trung lap); noi dung da kiem o VERIFY_v282_ROUND3.md §2. */
