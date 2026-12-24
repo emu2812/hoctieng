@@ -60,7 +60,7 @@ function openAncestors(el) {
 }
 
 (async function () {
-  check("sw.js CACHE_VERSION len v117c; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v322") >= 0);
+  check("sw.js CACHE_VERSION len v117c; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v323") >= 0);
   try { const lg = d.querySelector("#landGuest"); if (lg) lg.click(); const le = d.querySelector("#landEn"); if (le) le.click(); } catch (e) {}
   await sleep(50);
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }

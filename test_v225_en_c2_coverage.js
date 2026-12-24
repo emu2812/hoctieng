@@ -226,7 +226,7 @@ const EXC = { "minster": "minister", "porten": "portent", "flatout": "flat out",
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v322; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v322"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v323; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v323"') >= 0);
   check("A2 không còn ielts-cache-v224 trong sw.js", swSrc.indexOf("ielts-cache-v224") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
