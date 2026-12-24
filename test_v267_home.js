@@ -44,7 +44,7 @@ function countSub(s, sub) { return s.split(sub).length - 1; }
 
 // ---------- 0. Source: khong co chuoi cam, khong bump cache (song pin moi lam) ----------
 check("0.1 khong co chuoi cam (QT-09)", htmlSrc.indexOf("Wav" + "2Vec2") < 0);
-check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v328"'));
+check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v329"'));
 
 // ---------- C1 + S-13: thu tu menu Bui chot 20:24 27/11 ----------
 {
