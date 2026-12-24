@@ -13632,7 +13632,7 @@ function viewMine(app) {
     html += nextHTML + goalHTML + histHTML;
     html += '<p><button class="btn" id="mineWeakPracticeBtn">' + (wm ? 'Luyện điểm yếu: ' + esc(wm.label) + ' →' : 'Luyện điểm yếu của tôi →') + '</button></p>';
     html += '<p><button class="dimlink" id="mineIntroLink">Xem lại màn chào mừng →</button></p>'; /* W1-D MINE-02: phan biet voi "Xem huong dan" */
-    html += '<section class="card" id="mineAppDownload"><h3>📱 Tải app Android</h3><p><b>Học tiếng Anh từ đầu</b> · v1.1</p><p><a class="btn" href="app/HocTieng.apk" download="HocTieng-v1.1.apk">Tải app Android (v1.1)</a></p><p class="mut">Bài học trong app tự cập nhật theo web — chỉ cần cài lại app khi có bản app mới.</p></section>'; /* v316: muc tai app Android trong tab Cua toi (Linh 10:19 24/12) */
+    html += '<section class="card" id="mineAppDownload"><h3>📱 Tải app Android</h3><p><b>Học tiếng Anh từ đầu</b> · v1.2</p><p><a class="btn" href="app/HocTieng.apk" download="HocTieng-v1.2.apk">Tải app Android (v1.2)</a></p><p class="mut">Bài học trong app tự cập nhật theo web — chỉ cần cài lại app khi có bản app mới.</p></section>'; /* v316: muc tai app Android trong tab Cua toi (Linh 10:19 24/12) */
     html += '<p><button class="btn" id="mineToSettings">⚙️ Cài đặt &amp; tài khoản →</button></p>';
     if (typeof authState !== "undefined" && !authState.user) html += '<p style="margin-top:12px"><button class="dimlink" id="mineLoginLink">Đăng nhập để lưu tiến trình →</button></p>';
   }
