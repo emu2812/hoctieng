@@ -51,7 +51,7 @@ catch (e) { evalOk = false; evalErr = e.message; }
 check("app + 6 file g71 nạp được (eval sạch)", evalOk, evalErr);
 const RL = w.G71RongLua, L = RL && RL.logic, G71 = w.G71;
 check("G71RongLua + logic + 5 vùng tồn tại", !!RL && !!L && Array.isArray(RL.regions) && RL.regions.length === 5);
-check("sw.js CACHE_VERSION đã lên ielts-cache-v323; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v323"'));
+check("sw.js CACHE_VERSION đã lên ielts-cache-v324; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v324"'));
 
 /* Canvas thật (node-canvas qua NODE_PATH) để kiểm pixel; không có thì SKIP phần pixel. */
 let hasRealCanvas = false;

@@ -67,7 +67,7 @@ async function landTp(w) {
   check("A2-du 3 vi du + cach doc bien am trong index", ["국어", "[구거]", "gugeo", "업무", "[엄무]", "eommu", "학교", "[학꾜]", "hakkyo"].every(s => idxSrc.indexOf(s) >= 0));
   check("A3-du 3 ten loai: Lien am / Dong hoa / Cang hoa", idxSrc.indexOf("Liên âm (연음)") >= 0 && idxSrc.indexOf("Đồng hóa (동화)") >= 0 && idxSrc.indexOf("Căng hóa (경음화)") >= 0);
   check("A4-cau chung chung cu van con (khong xoa)", idxSrc.indexOf("Khi nối âm tiết, batchim có thể đổi âm theo âm tiết sau") >= 0);
-  check("A5-cache v141 trong sw.js, het v140; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v323") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0 && idxSrc.indexOf("ielts-cache-v304") < 0);
+  check("A5-cache v141 trong sw.js, het v140; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v324") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0 && idxSrc.indexOf("ielts-cache-v304") < 0);
   // tu trong vi du phai co that trong kho TP (kiem bang code, khong assert bang mat)
   function tpVocabFind(word) { let found = null; (w.eval("TP_VOCAB") || []).forEach(function (s) { (s.cards || []).forEach(function (c) { if (c.w === word) found = c; }); }); return found; }
   const e1 = tpVocabFind("국어"), e2 = tpVocabFind("업무"), e3 = tpVocabFind("학교");

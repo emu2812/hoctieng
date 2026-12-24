@@ -8489,9 +8489,25 @@ function pushUrlB64ToUint8Array(s) {
   for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
   return out;
 }
+function isAndroidWebView() {
+  try { return /;\s*wv\)/.test(String((typeof navigator !== "undefined" && navigator.userAgent) || "")); } catch (e) { return false; }
+}
+/* WebView Android (SUA 24/12 hotfix 3): trong app, web KHONG dung Service Worker — SW cu
+   giu trang cu nen app ket ban cu, ban moi khong vao duoc. Go bo SW da dang ky de lan
+   tai sau lay thang tu mang; trinh duyet thuong giu nguyen SW. */
+(function () {
+  try {
+    if (!isAndroidWebView()) return;
+    if (typeof navigator === "undefined" || !navigator.serviceWorker || !navigator.serviceWorker.getRegistrations) return;
+    navigator.serviceWorker.getRegistrations().then(function (regs) {
+      (regs || []).forEach(function (r) { try { if (r && r.unregister) r.unregister(); } catch (e) {} });
+    }).catch(function () {});
+  } catch (e) {}
+})();
 function pushCanRegister() {
   if (typeof Notification === "undefined") return { ok: false, reason: "Trình duyệt này chưa hỗ trợ thông báo (Notification)." };
   if (typeof navigator === "undefined" || !navigator.serviceWorker) return { ok: false, reason: "Trình duyệt này chưa hỗ trợ service worker nên chưa đăng ký được push khi đóng trang — vẫn nhắc tại chỗ khi bạn mở web." };
+  if (isAndroidWebView()) return { ok: false, reason: "Trong app, web không dùng service worker nên chưa đăng ký được push khi đóng trang — vẫn nhắc tại chỗ khi bạn mở web." };
   return { ok: true, reason: "" };
 }
 function pushPermissionNow() {
