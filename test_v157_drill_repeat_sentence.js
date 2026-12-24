@@ -74,7 +74,7 @@ function clickTab(w, tab) { const b = w.document.querySelector('[data-tab="' + t
 
 (async function () {
   const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("cache v163 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v325"') >= 0);
+  check("cache v163 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v326"') >= 0);
 
   /* ===== A. Nut Drill tren hang video + mo Drill tu video VOA (EN) ===== */
   const w = loadWindow(); stubSr(w); await land(w);
