@@ -54,7 +54,7 @@ function countIn(src, sub) { return src.split(sub).length - 1; }
   await sleep(50);
 
   // ---------- 0. Cache v165 ----------
-  check("S0 cache v165 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v326"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+  check("S0 cache v165 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v327"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 
   // ---------- A. Q2 entry TP — du lieu ----------
   check("A1 TP_ENTRY_QS van 16 cau", ev("TP_ENTRY_QS.length") === 16, "len=" + ev("TP_ENTRY_QS.length"));
