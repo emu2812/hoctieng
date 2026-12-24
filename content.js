@@ -19361,7 +19361,7 @@ const CONTENT = {
      "ex": "Express delivery costs more but arrives sooner.",
      "exv": "Chuyển phát nhanh đắt hơn nhưng đến sớm hơn.",
      "use": "Tính từ chỉ chuyển phát nhanh; hay đi với express delivery. Dùng khi nói về giao hàng.",
-     "err": "Express vừa là tính từ vừa là danh từ/động từ — đừng chỉ nhớ nghĩa 'bày tỏ'. Nói an express delivery, không nói a express delivery — express đọc là /ɪkˈsprɛs/, âm đầu là nguyên âm nên dùng an."
+     "err": "Express vừa là tính từ vừa là danh từ/động từ — đừng chỉ nhớ nghĩa 'bày tỏ'. Nói an express delivery, không nói a express delivery — express đọc là /ɪkˈspɹɛs/, âm đầu là nguyên âm nên dùng an."
     },
     {
      "w": "courier",
@@ -19933,7 +19933,7 @@ const CONTENT = {
      "ex": "An MRI scan shows soft tissues clearly.",
      "exv": "Chụp cộng hưởng từ cho thấy mô mềm rõ ràng.",
      "use": "Cụm danh từ chỉ chụp cộng hưởng từ; hay đi với an MRI scan. Dùng khi nói về chẩn đoán hình ảnh.",
-     "err": "MRI đọc là /ɛm ɑːr aɪ/ nên dùng an — an MRI scan, không nói a MRI scan. MRI là từ viết tắt của magnetic resonance imaging — đừng viết M.R.I. có chấm."
+     "err": "MRI đọc là /ɛm ɑːɹ aɪ/ nên dùng an — an MRI scan, không nói a MRI scan. MRI là từ viết tắt của magnetic resonance imaging — đừng viết M.R.I. có chấm."
     },
     {
      "w": "CT scan",

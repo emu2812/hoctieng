@@ -61,7 +61,7 @@ function orderOK(w) {
 }
 
 /* A. Cache bump v94. */
-check("A1 sw.js CACHE_VERSION đã lên ielts-cache-v321; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v321"'));
+check("A1 sw.js CACHE_VERSION đã lên ielts-cache-v322; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v322"'));
 
 /* B. Bài Nghe chương 1 (EN) tách 3 cột. */
 (function () {
