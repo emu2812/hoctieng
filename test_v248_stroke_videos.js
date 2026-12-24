@@ -109,9 +109,9 @@ function openTpStroke(w, han) {
   /* ============ A: cache + chuoi cam ============ */
   console.log("\n== A: cache + chuoi cam ==");
   {
-    check("A1 sw.js CACHE_VERSION = ielts-cache-v327; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v327"/.test(swSrc));
-    check("A2 sw.js v268===0 && v269===1 (am phu dinh dang an toan); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v327/g) || []).length === 1,
-      "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v327/g) || []).length);
+    check("A1 sw.js CACHE_VERSION = ielts-cache-v328; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v328"/.test(swSrc));
+    check("A2 sw.js v268===0 && v269===1 (am phu dinh dang an toan); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v328/g) || []).length === 1,
+      "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v328/g) || []).length);
     const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec"+"2") < 0);
     check("A3 chuỗi cấm QT-09 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
   }
