@@ -79,7 +79,7 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
 
 (async () => {
   console.log("\n== A: cache + content.js không đổi + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v328; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v328"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v329; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v329"') >= 0);
   check("A2 không còn ielts-cache-v192 trong sw.js", swSrc.indexOf("ielts-cache-v192") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 4 file", noW2v);
