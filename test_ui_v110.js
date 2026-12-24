@@ -54,7 +54,7 @@ catch (e) { evalOk = false; evalErr = e.message; }
 check("app + 6 file g71 nap duoc (eval sach)", evalOk, evalErr);
 const RL = w.G71RongLua;
 check("G71RongLua ton tai, 5 vung", !!RL && Array.isArray(RL.regions) && RL.regions.length === 5);
-check("sw.js CACHE_VERSION van ielts-cache-v321 (parent bump len v110 khi day); SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v321"'));
+check("sw.js CACHE_VERSION van ielts-cache-v322 (parent bump len v110 khi day); SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v322"'));
 console.log("INFO parent can them vao CACHE_ASSETS khi bump: " + (swSrc.includes("rung-1.jpg") ? "DA CO rung-1.jpg" : "CHUA CO rung-*.jpg — nho them 3 file rung-1/2/3.jpg"));
 
 /* K1: file anh tren dia (doc SOF marker cua JPEG de lay kich thuoc that) */

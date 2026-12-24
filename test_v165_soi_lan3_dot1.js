@@ -54,7 +54,7 @@ function countIn(src, sub) { return src.split(sub).length - 1; }
   await sleep(50);
 
   // ---------- 0. Cache v165 ----------
-  check("S0 cache v165 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v321"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+  check("S0 cache v165 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v322"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 
   // ---------- A. Q2 entry TP — du lieu ----------
   check("A1 TP_ENTRY_QS van 16 cau", ev("TP_ENTRY_QS.length") === 16, "len=" + ev("TP_ENTRY_QS.length"));
@@ -112,8 +112,8 @@ function countIn(src, sub) { return src.split(sub).length - 1; }
   // ---------- B. onrain / yerul = 0 ----------
   check("B1 onrain = 0 trong content-new.js + index.html", countIn(contentNewSrc, "onrain") === 0 && countIn(htmlSrc, "onrain") === 0, "content-new=" + countIn(contentNewSrc, "onrain") + " index=" + countIn(htmlSrc, "onrain"));
   check("B2 yerul = 0 trong content-new.js + index.html", countIn(contentNewSrc, "yerul") === 0 && countIn(htmlSrc, "yerul") === 0, "content-new=" + countIn(contentNewSrc, "yerul") + " index=" + countIn(htmlSrc, "yerul"));
-  check("B3 ollain = 8 (3 cu + 5 sua)", countIn(contentNewSrc, "ollain") === 8, "got=" + countIn(contentNewSrc, "ollain"));
-  check("B4 yereul deureo = 3 (1 cu + 2 sua; loai 'chegyereul' la false positive cua dem chuoi con)", countIn(contentNewSrc, "yereul deureo") === 3, "got=" + countIn(contentNewSrc, "yereul deureo"));
+  check("B3 ollain = 9 (3 cu + 5 sua + 1 moi v316) (SUA 24/12 v316: +1 do WR-TP-A dien err cho the 온라인여론 [243:2] — err \"'ㅇ' đầu âm tiết không đọc — '온라인여론' đọc 'ollainyeoron', đừng thêm âm 'ng' ở đầu.\" (edits_wr_tp_a.jsonl idx 3652, patch IIFE content-new.js:218494); do lai grep content-new.js = 9, khop GA run 51525169044)", countIn(contentNewSrc, "ollain") === 9, "got=" + countIn(contentNewSrc, "ollain"));
+  check("B4 yereul deureo = 4 (1 cu + 2 sua + 1 moi v316; loai 'chegyereul' la false positive cua dem chuoi con) (SUA 24/12 v316: +1 do WR-TP-A dien err cho the 예를 들어 [191:5] — err \"'ㅡ' trong '예를 들어' đọc là 'ư' — '예를 들어' đọc 'yereul deureo', đừng đọc thành 'ê'.\" (edits_wr_tp_a.jsonl idx 2875, patch IIFE content-new.js:217717); do lai grep content-new.js = 4, khop GA run 51525169044)", countIn(contentNewSrc, "yereul deureo") === 4, "got=" + countIn(contentNewSrc, "yereul deureo"));
   check("B5 opeurain = 2 khong doi", countIn(contentNewSrc, "opeurain") === 2, "got=" + countIn(contentNewSrc, "opeurain"));
   check("B6 khoang trang thong nhat: ollainsyoping / ollainsyopingmol / ollainyeoron (noi lien)", contentNewSrc.indexOf('"ollainsyoping"') >= 0 && contentNewSrc.indexOf('"ollainsyopingmol"') >= 0 && contentNewSrc.indexOf('"ollainyeoron"') >= 0 && contentNewSrc.indexOf("onrainsyoping") < 0 && contentNewSrc.indexOf('"ollain syoping"') < 0); /* SUA 07/12 v286: dang roi "ollain syoping/syopingmol/yeoron" -> dang noi lien do SYS-8 QƯ-1 (w 1 tu thi noi: 온라인쇼핑/온라인쇼핑몰/온라인여론); T1 §3.8 */
   check("B7 TP_SPEAK s11 dung ollain + opeurain dung cho", String(ev("TP_SPEAK[11].lines.map(function(l){return l.rom;}).join(' ')")).indexOf("ollain") >= 0 && String(ev("TP_SPEAK[11].lines.map(function(l){return l.rom;}).join(' ')")).indexOf("opeurain") >= 0, "s11 rom co ollain + opeurain");
