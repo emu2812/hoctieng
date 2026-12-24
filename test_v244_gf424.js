@@ -116,10 +116,10 @@ check("D9 v218-l3-14 rule khong con goi sai nhan AA", !/dạng AA \(一个一个
 
 // ---- (e) cache ----
 const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
-const nV268 = (swSrc.match(/ielts-cache-v323/g) || []).length;
+const nV268 = (swSrc.match(/ielts-cache-v324/g) || []).length;
 const nV267 = (swSrc.match(/ielts-cache-v304/g) || []).length;
-check("E sw.js CACHE_VERSION = ielts-cache-v323 (phu dinh an toan: v268 === 0 && v269 === 1; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294",
-  swSrc.includes('"ielts-cache-v323"') && nV267 === 0 && nV268 === 1, "v268=" + nV267 + " v269=" + nV268);
+check("E sw.js CACHE_VERSION = ielts-cache-v324 (phu dinh an toan: v268 === 0 && v269 === 1; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294",
+  swSrc.includes('"ielts-cache-v324"') && nV267 === 0 && nV268 === 1, "v268=" + nV267 + " v269=" + nV268);
 
 console.log("TONG V244: " + pass + " PASS, " + fail + " FAIL");
 process.exit(fail ? 1 : 0);

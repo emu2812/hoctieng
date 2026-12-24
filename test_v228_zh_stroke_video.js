@@ -119,8 +119,8 @@ function openZhStroke(w, han, extra) {
   /* ============ A: cache + chuoi cam ============ */
   console.log("\n== A: cache + chuoi cam ==");
   {
-    check("A1 sw.js CACHE_VERSION = ielts-cache-v323; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v323"/.test(swSrc));
-    check("A2 sw.js chi co 1 ten cache v269 (khong con v268) (SUA 21/11 v229: am phu dinh doi v227 -> v228); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v323/g) || []).length === 1);
+    check("A1 sw.js CACHE_VERSION = ielts-cache-v324; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v324"/.test(swSrc));
+    check("A2 sw.js chi co 1 ten cache v269 (khong con v268) (SUA 21/11 v229: am phu dinh doi v227 -> v228); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v324/g) || []).length === 1);
     const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec"+"2") < 0);
     check("A3 chuỗi cấm QT-09 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
   }
