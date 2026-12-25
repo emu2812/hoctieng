@@ -260,7 +260,7 @@ const draftSrc = {
   let enOu = 0, tcOu = 0;
   ev(w, "__C.vocab").forEach(ss => (ss.cards || []).forEach(c => { if ((c.ipa || "").indexOf("oʊ") >= 0) enOu++; }));
   ev(w, "TC_VOCAB").forEach(ss => (ss.cards || []).forEach(c => { if ((c.ipa || "").indexOf("oʊ") >= 0) tcOu++; }));
-  check("M3 1.435 '/oʊ/' trong truong ipa cua EN — the cu + moi giong My (SUA 23/12 W1-G: 380 -> 1.435 do doi 8.552 the cu sang My, əʊ -> oʊ; SUA 22/12 W1-E: 0 -> 380 do dao nguoc G3a; TC dung /oʊ/ la dung sau SYS-2 — 824 the TC; SUA 20/12 v308 Đợt C C2: 816->824 do +8 thẻ mới chứa /oʊ/ (post office, postcard, negotiator, takeover, roadmap, hole punch, take-home pay, bold); SUA 20/12 v308 G3a vong 2: 749 -> 816 do lai bang dung ham cua test tren cay sau G2 dedup (G3a do 856 tren sandbox pre-dedup))", enOu === 1435 && tcOu === 824, "EN oʊ=" + enOu + " TC oʊ=" + tcOu);
+  check("M3 1.438 '/oʊ/' trong truong ipa cua EN — the cu + moi giong My (SUA 25/12 v318 GA-fix: 1.435 -> 1.438 do +3 the CEFR-J v1.6 chua /oʊ/ (yoghourt /ˈjoʊɡɚt/, programer /ˈpɹoʊɡɹæmɚ/, programing /ˈpɹoʊɡɹæmɪŋ/), do lai bang ham dem that — probe_en.js, khop GA run 51764706449; TC 824 khong doi; SUA 23/12 W1-G: 380 -> 1.435 do doi 8.552 the cu sang My, əʊ -> oʊ; SUA 22/12 W1-E: 0 -> 380 do dao nguoc G3a; TC dung /oʊ/ la dung sau SYS-2 — 824 the TC; SUA 20/12 v308 Đợt C C2: 816->824 do +8 thẻ mới chứa /oʊ/ (post office, postcard, negotiator, takeover, roadmap, hole punch, take-home pay, bold); SUA 20/12 v308 G3a vong 2: 749 -> 816 do lai bang dung ham cua test tren cay sau G2 dedup (G3a do 856 tren sandbox pre-dedup))", enOu === 1438 && tcOu === 824, "EN oʊ=" + enOu + " TC oʊ=" + tcOu);
 
   console.log("\n== N: V204-6 — xoay dap an luc nap trang ==");
   function distOf(list) {
@@ -433,6 +433,8 @@ const draftSrc = {
     "TPg[79].q3", "TPg[79].meta", "TPg[124].q1", "TPg[124].meta",
     /* SUA 20/12 v310: +1 diff da duyet — TPg[0].q0 sua lua chon sai "저는 선생님예요." -> "저는 선생님이에요." + why (NIKL 제26항: 선생님 ket thuc ㅁ nen 이에요, khong phai 예요); dap an dung [1] giu nguyen. */
     "TPg[0].q0",
+    /* SUA 25/12 v318 GA-fix: +1 diff da duyet — ZHph[5].q4 sandhiBu doi vi du 对不起->不懂 (q: "“对不起” — 不 đọc thành gì?" -> "“不懂” — 不 đọc thành gì?"; why: "不 đứng trước 起 (thanh 3) nên vẫn đọc bù: duìbùqǐ." -> "不 đứng trước 懂 (thanh 3) nên vẫn đọc bù: bùdǒng."); dap an + lua chon giu nguyen ("bù (giữ nguyên)" / "bú (thành thanh 2)"); do bang probe_v204.js tren cay package. */
+    "ZHph[5].q4",
     /* SUA 23/12 v315 F5b S3-03: +20 key quiz TP bo distractor kem hop ly nhat (gi1/gi3/gi29/gi32/gi38, moi cau bo 1 lua chon sai, giu nguyen cau hoi + dap an dung + why — do bang probe_v204_diff.js: 20/20 sameQ/sameA/sameWhy, chi tap lua chon doi): TPg[1].q0/q2/q3/q4/q5, TPg[3].q0-q5, TPg[29].q0/q2, TPg[32].q1/q2/q3, TPg[38].q0/q2/q3/q4. */
     "TPg[1].q0", "TPg[1].q2", "TPg[1].q3", "TPg[1].q4", "TPg[1].q5",
     "TPg[3].q0", "TPg[3].q1", "TPg[3].q2", "TPg[3].q3", "TPg[3].q4", "TPg[3].q5",

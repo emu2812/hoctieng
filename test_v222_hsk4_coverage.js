@@ -14,7 +14,7 @@
    trong 722, khong trung voi kho cu; pinyin dung quy tac da chot (thanh nhe khong
    dau, 儿 hoa, dau nhay ' truoc nguyen am (qīn'ài/xǐ'ài/hēi'àn/tú'àn/dá'àn),
    一/不 thanh goc, CSV sai 'r5' (yǒujìnr/míngpáir/méifǎr), CSV thieu dau
-   (lǎogōng/dàyé/yǎnlǐ)); 3 diem soi: 恶心 ěxīn (khong phai èxīn),
+   (lǎogōng/dàyé/yǎnlǐ)); 3 diem soi: 恶心 ěxin (khong phai èxīn; SUA 25/12 v318 GA-fix: ěxīn -> ěxin theo GF 0025-2021, audit neutralDiff: 心 thanh nhẹ),
    着急 zháojí chuan dai luc (khong phai zhāojí), 有劲儿 yǒujìnr (khong co so 5);
    (e) QT-12: mo bo moi that qua openLesson (idx 364 + idx 400), doc text that
    tren man (han + vi + use/err buoc 1).
@@ -124,7 +124,7 @@ const PINYIN_SPOT = {
   "来不及": "láibují", "来得及": "láidejí", "受不了": "shòubuliǎo", "似的": "shìde",
   "处": "chù", "划": "huà", "折": "zhé", "中奖": "zhòngjiǎng",
   "散": "sàn", "穿上": "chuānshang", "讲究": "jiǎngjiu", "离不开": "líbukāi",
-  "有劲儿": "yǒujìnr", "恶心": "ěxīn", "亲爱": "qīn'ài", "喜爱": "xǐ'ài",
+  "有劲儿": "yǒujìnr", "恶心": "ěxin" /* SUA 25/12 v318 GA-fix: ěxīn -> ěxin theo GF 0025-2021 (audit neutralDiff: 心 thanh nhẹ) */, "亲爱": "qīn'ài", "喜爱": "xǐ'ài",
   "着急": "zháojí", "热闹": "rènao", "了不起": "liǎobuqǐ", "老实": "lǎoshi",
   "人家": "rénjia", "夫人": "fūren", "黑暗": "hēi'àn", "图案": "tú'àn",
   "答案": "dá'àn", "降": "jiàng"
@@ -208,7 +208,7 @@ const ownCards = []; NEW.forEach(s => { const cs = s.cards || []; const n243 = V
   const qa = byHan["亲爱"], xa = byHan["喜爱"];
   check("D8 亲爱 qīn'ài vs 喜爱 xǐ'ài (dấu nháy ')", qa && qa.pinyin === "qīn'ài" && xa && xa.pinyin === "xǐ'ài", [qa && qa.pinyin, xa && xa.pinyin].join(" / "));
   const exin = byHan["恶心"], zj = byHan["着急"], yjr = byHan["有劲儿"];
-  check("D9 恶心 ěxīn (không phải èxīn) + 着急 zháojí (chuẩn đại lục) + 有劲儿 yǒujìnr (không số 5)", exin && exin.pinyin === "ěxīn" && zj && zj.pinyin === "zháojí" && yjr && yjr.pinyin === "yǒujìnr", [exin && exin.pinyin, zj && zj.pinyin, yjr && yjr.pinyin].join(" / "));
+  check("D9 恶心 ěxin (không phải èxīn) + 着急 zháojí (chuẩn đại lục) + 有劲儿 yǒujìnr (không số 5) (SUA 25/12 v318 GA-fix: 恶心 ěxīn -> ěxin theo GF 0025-2021; 着急/有劲儿 giữ nguyên)", exin && exin.pinyin === "ěxin" && zj && zj.pinyin === "zháojí" && yjr && yjr.pinyin === "yǒujìnr", [exin && exin.pinyin, zj && zj.pinyin, yjr && yjr.pinyin].join(" / "));
 
   console.log("\n== E: QT-12 — mở bộ mới thật qua openLesson ==");
   {

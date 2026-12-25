@@ -51,7 +51,7 @@ const oldBad = [];
     if (reIE.test(ipa) || reUE.test(ipa) || reEE.test(ipa)) oldCentr++;
   });
 });
-check("SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; W1G-A1 the cu = 8.553", oldTotal === 8553, "total=" + oldTotal);
+check("SUA 25/12 v318 GA-fix: 8.553->8.554 do +1 the storey bo 130 (CEFR-J v1.6, nam trong 423 bo cu); SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; W1G-A1 the cu = 8.554", oldTotal === 8554, "total=" + oldTotal);
 check("W1G-A2 the cu 0 dau Anh əʊ/ɒ", oldGb === 0, "gb=" + oldGb + " " + oldBad.slice(0, 3).join(" | "));
 check("W1G-A3 the cu 0 (ɹ)", oldParen === 0, "paren=" + oldParen);
 check("W1G-A4 the cu 0 /ɜ/", oldUmlaut === 0, "umlaut=" + oldUmlaut);
@@ -110,7 +110,7 @@ check("W1G-E2 sulphur use chuan My", !!sul && sul.use.indexOf("Anh-Mỹ dùng su
 /* viet hoa vi du */
 const sh = enCard(560, 23);
 check("W1G-F1 shakespearean ex viet hoa Shakespearean", !!sh && sh.ex.indexOf("a Shakespearean play") >= 0, sh ? sh.ex : "MISSING");
-const sv = enCard(562, 28);
+const sv = enCard(562, 29); /* SUA 25/12 v318 GA-fix: (562,28)->(562,29) do the moi "southwards" (CEFR-J v1.6) chen vao [562,28] day soviet xuong [562,29] — do bang ham that, probe_en.js: soviet [562,29], southwards [562,28], shakespearean van [560,23], sulphur van [355,13] */
 check("W1G-F2 soviet ex viet hoa Soviet", !!sv && sv.ex.indexOf("The Soviet era") >= 0, sv ? sv.ex : "MISSING");
 
 /* use/err khang dinh chuan My: khong con 'track nay dung' dang Anh, khong con 'hoc en-GB' */

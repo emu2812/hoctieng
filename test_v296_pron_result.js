@@ -47,7 +47,7 @@ if (loadErr) { console.log("LOADERR " + loadErr.stack); process.exit(2); }
     if (k.toLowerCase() === "write") { writeKeys++;
       if (JSON.stringify(flat(v)) !== JSON.stringify(samples.write)) writeBad.push("vocab:" + k); }
   check("A write du ɹ-aɪ-t moi key (" + writeKeys + " key)", writeKeys >= 1 && writeBad.length === 0, writeBad.join(" | "));
-  /* census ɹ onset EN: targets 2246 + vocab 4946 = 7192; moi ɹ truoc nguyen am (SUA 23/12 v315 F5a: vocab 4943->4946, +3 the moi co onset-ɹ: hang out with friends (friends /fɹɛndz/), try new food (try /tɹaɪ/), recess (/ɹiˈsɛs/)) */
+  /* census ɹ onset EN: targets 2246 + vocab 4951 = 7197; moi ɹ truoc nguyen am (SUA 25/12 v318 GA-fix: vocab 4946->4951, +5 onset-ɹ tu 15 the CEFR-J v1.6 — storey x1 (/ˈstɔːɹi/, ɹ truoc /i/), programer x2 + programing x2 (/pɹoʊɡɹæm.../, 2 ɹ/the), do bang ham census that — probe_en.js, khop GA run 51764706449; targets 2246 khong doi; SUA 23/12 v315 F5a: vocab 4943->4946, +3 the moi co onset-ɹ: hang out with friends (friends /fɹɛndz/), try new food (try /tɹaɪ/), recess (/ɹiˈsɛs/)) */
   const VOWELS = new Set(["i","ɪ","e","ɛ","æ","a","ɑ","ɒ","ɔ","o","ʊ","u","ʌ","ə","ɜ",
     "aɪ","aʊ","ɔɪ","eɪ","oʊ","ɪə","eə","ʊə","iː","uː","ɑː","ɔː","ɜː","ɜ˞","ə˞"]);
   let rhoticT = 0, rhoticV = 0, codaBad = [];
@@ -56,8 +56,8 @@ if (loadErr) { console.log("LOADERR " + loadErr.stack); process.exit(2); }
       if (!(i + 1 < word.length && VOWELS.has(word[i + 1]))) codaBad.push(t.text + ":" + word.join("-")); } }); };
   for (const [k, v] of Object.entries(T)) if (k.startsWith("en:")) scan(v, false);
   for (const v of Object.values(VE)) scan(v, true);
-  check("A census ɹ EN targets=2246 vocab=4946 tong=7192",
-    rhoticT === 2246 && rhoticV === 4946 && rhoticT + rhoticV === 7192,
+  check("A census ɹ EN targets=2246 vocab=4951 tong=7197",
+    rhoticT === 2246 && rhoticV === 4951 && rhoticT + rhoticV === 7197,
     "targets=" + rhoticT + " vocab=" + rhoticV);
   /* SUA 20/12 v308 Dot C (C0): vocab 3618->4943 (+1325 ɹ onset tu 5196 target EN moi sinh du; targets 2246 khong doi, codaBad=0). */
   /* SUA 20/12 v308 vong 3 (integrator): targets 2012->2246, tong 5630->5864 do that — G3b sinh lai targets (+82: spk EN +58 cau, TC +24; targets 8393->8475, enKeys 2333->2391); +234 ɹ deu tu 58 cau spk EN moi (moi cau nhieu tu chua ɹ dau am tiet; chung minh bang census tren sandbox pre-G3b: rhoticT=2012, totalT=8393); vocab giu 3618, codaBad=0. */

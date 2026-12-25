@@ -162,8 +162,9 @@ const E7_FIX = {
   "面试:exv": "Ngày mai anh ấy đi phỏng vấn, đã chuẩn bị rất kỹ.",
   "游泳:exv": "Chúng ta phải tìm hiểu khóa học bơi.",
   "行李:ex": "出发前要准备好行李。",
-  "行李:exv": "Trước khi khởi hành phải chuẩn bị hành lý."
-};
+  "行李:exv": "Trước khi khởi hành phải chuẩn bị hành lý.",
+  "薪水:pinyin": "xīnshui"
+}; /* SUA 25/12 v318 GA-fix: +薪水 pinyin xīnshuǐ->xīnshui theo GF 0025-2021 (audit neutralDiff: 水 thanh nhẹ; the gop E7, exSource literal van giu xīnshuǐ) */
 const E10_FIX = {
   "基因:exv": "Nghiên cứu về gen đã đạt được tiến triển.",
   "合作:exv": "Hai nước hợp tác cùng có lợi trong lĩnh vực bảo vệ môi trường.",
@@ -199,8 +200,9 @@ const E10_FIX = {
   "破镜重圆:ex": "分开多年的夫妻终于破镜重圆了。",
   "破镜重圆:exv": "Hai vợ chồng xa nhau nhiều năm cuối cùng đã đoàn tụ, đúng là gương vỡ lại lành.",
   "阔:ex": "江面很阔。",
-  "阔:exv": "Mặt sông rất rộng."
-};
+  "阔:exv": "Mặt sông rất rộng.",
+  "想不到:vi": "không ngờ (thanh nhẹ)"
+}; /* SUA 25/12 v318 GA-fix: +想不到 vi "không ngờ (thanh nhẹ)" theo GĐ2 v317 (bo#97; pinyin da khop dump nho V268_FIXED xiǎngbudào; chi vi lech do GĐ2 them chu thich thanh nhe vao vi) */
 /* SUA 07/12 v286 E12: 6 err viet lai o 4b (fix_G5_C S3-07 儿子; V286_ERRORS S1-02 分, S1-03 饱; fix_G4_ZH:28 + V286_ERRORS 前面/百/找钱 — err cu tu mau thuan/sai) + 2 use viet lai (fix_G5_C S3-05 零; verifier_eye_C:298 讲价 phan biet 讲价/砍价/讨价还价). */
 const E12_FIX_ERR = {
   "儿子": "儿子 đọc érzi — 子 đọc nhẹ 'zi', đừng đọc thành ér zǐ.",
@@ -208,8 +210,9 @@ const E12_FIX_ERR = {
   "前面": "前面 và 前边 đều đúng (phía trước); 前面 thông dụng hơn.",
   "百": "Đừng nói '一百学生' (thiếu 个) — một trăm học sinh là '一百个学生'.",
   "饱": "吃饱了 là 'ăn no rồi'; nói 我饱了 cũng đúng (Tôi no rồi).",
-  "找钱": "找钱 là trả lại tiền thừa; 找零钱 cũng đúng, nghĩa hẹp hơn (trả lại tiền lẻ)."
-};
+  "找钱": "找钱 là trả lại tiền thừa; 找零钱 cũng đúng, nghĩa hẹp hơn (trả lại tiền lẻ).",
+  "对不起": "对不起 đọc duìbuqǐ — 不 đọc nhẹ (thanh nhẹ); 起 giữ thanh 3 (qǐ)."
+}; /* SUA 25/12 v318 GA-fix: +对不起 err viet lai theo GĐ2 v317 (GF 0025-2021: 不 thanh nhẹ duìbuqǐ; ghi đè ky vong err v270 cu duìbùqǐ — V270_WINNER_ERR giu nguyen lam ban ghi lich su) */
 const E12_FIX_USE = {
   "零": "Dùng khi đọc số 0 trong số điện thoại, số nhà (ví dụ: trong số điện thoại 1380…, số 0 đọc là líng).",
   "讲价": "Dùng khi mặc cả (可以讲价一下吗？). Phân biệt: mặc cả chung (thương lượng giá); 砍价 là trả giá mạnh (ép giá xuống), 讨价还价 là qua lại nhiều vòng."
@@ -297,7 +300,7 @@ mergeLog.forEach(function (e) {
   ["ex", "exv"].forEach(function (f) {
     if (!fieldOk216(f, keptCard[f], srcCard[f], E7_FIX, e.han)) e7bad.push(e.han + ": " + f + " khac exSource got=" + JSON.stringify(keptCard[f]) + " exp=" + JSON.stringify(srcCard[f]));
   });
-  if (!pyJoined216(keptCard.pinyin, srcCard.pinyin) && keptCard.pinyin !== srcCard.pinyin) e7bad.push(e.han + ": pinyin khac exSource got=" + JSON.stringify(keptCard.pinyin) + " exp=" + JSON.stringify(srcCard.pinyin)); /* SUA 07/12 v286: E7 chap nhan pinyin noi S3-C (10), ex bo dem S2-13 (10), 34 gia tri E7_FIX (probe_v216dump) */
+  if (E7_FIX[e.han + ":pinyin"] !== keptCard.pinyin && !pyJoined216(keptCard.pinyin, srcCard.pinyin) && keptCard.pinyin !== srcCard.pinyin) e7bad.push(e.han + ": pinyin khac exSource got=" + JSON.stringify(keptCard.pinyin) + " exp=" + JSON.stringify(srcCard.pinyin)); /* SUA 07/12 v286: E7 chap nhan pinyin noi S3-C (10), ex bo dem S2-13 (10), 34 gia tri E7_FIX (probe_v216dump); SUA 25/12 v318 GA-fix: + chap nhan pinyin dung gia tri E7_FIX (薪水 xīnshui theo GF 0025-2021) */
 });
 check("E7 col/ex/exv (+pinyin) cua the gop lay dung tu exSource (574 nhom; col cua 71 the da khoi phuc theo edits.json) (SUA 21/11 v231: literal 3 the 行李 xínglǐ -> xíngli theo GF0025-2021 — coordinator sua content sau suite, dong bo fixture)", e7bad.length === 0, e7bad.slice(0, 5).join(" | "));
 // E8: merge log bao phu dung 796 the thua
@@ -381,7 +384,7 @@ rawDump.zhVocabSets.filter(function (s) { return s.hsk === "HSK6"; }).forEach(fu
     if (diffs10.length) e10bad.push("bo#" + exp.idx + ": " + diffs10.slice(0, 12).join(" | "));
   })(); /* SUA 05/12 v284 L14: 191 the (74 bo) gop vi */
 });
-check("E10 HSK6 goc khong doi: 108 bo / 2.160 the, khop dung dump goc (SUA 05/12 v284 L14: 191 the o 74 bo gop vi, chuan hoa vi theo l14_edits.json; SUA 23/11 v243: loai the GF moi co gfl khoi phia hien tai; SUA 19/11 v224: +23 bo / +451 the HSK6 moi o cuoi, tong 131/2.611; SUA 14/12 v301 WR-ZH: + V301_FIX_ZH chap nhan 191 the chi doi use/err dung gia tri writer jsonl; SUA 24/12 v316: + V316_FIX_ZH chap nhan 3.714 gia tri use/err cua 1.969 the WR-ZH v316 (doi chieu danh tinh the 3714/3714); SUA 25/12 v317 GĐ2: + V317_FIX_ZH chap nhan 103 gia tri use GĐ2 (B-S2-01/B-S3-05, oldUse ghi chu xoan oc))", e10bad.length === 0, e10bad.slice(0, 5).join(" | "));
+check("E10 HSK6 goc khong doi: 108 bo / 2.160 the, khop dung dump goc (SUA 05/12 v284 L14: 191 the o 74 bo gop vi, chuan hoa vi theo l14_edits.json; SUA 23/11 v243: loai the GF moi co gfl khoi phia hien tai; SUA 19/11 v224: +23 bo / +451 the HSK6 moi o cuoi, tong 131/2.611; SUA 14/12 v301 WR-ZH: + V301_FIX_ZH chap nhan 191 the chi doi use/err dung gia tri writer jsonl; SUA 24/12 v316: + V316_FIX_ZH chap nhan 3.714 gia tri use/err cua 1.969 the WR-ZH v316 (doi chieu danh tinh the 3714/3714); SUA 25/12 v317 GĐ2: + V317_FIX_ZH chap nhan 103 gia tri use GĐ2 (B-S2-01/B-S3-05, oldUse ghi chu xoan oc); SUA 25/12 v318 GA-fix: + E10_FIX 想不到 vi 'không ngờ (thanh nhẹ)' theo GĐ2 v317 (bo#97))", e10bad.length === 0, e10bad.slice(0, 5).join(" | "));
 // E11: du 6 truong + ex chua han (tru 1 truong hop co tu truoc: 二 bo#19)
 const REQ = ["han", "pinyin", "vi", "col", "ex", "exv"];
 const hsk15cards = allCards((byLvl.HSK1 || []).concat(byLvl.HSK2 || [], byLvl.HSK3 || [], byLvl.HSK4 || [], byLvl.HSK5 || []));
@@ -447,7 +450,7 @@ const multiUse = Object.keys(useByKey).filter(function (k) {
   return pys.length <= 1;
 });
 if (multiUse.length) e12bad.push("(cap,han) co >1 the use/err: " + multiUse.slice(0, 3).join(","));
-check("E12 use/err remap dung: 9650 the; SUA 24/12 v316: 6574 -> 9650 do WR-ZH dien use/err cho 3.636 the (sau ZH 9.650/9.650); SUA 19/12 v308: 6573->6574 (+1 the 凳子 co use+err, A1e), winner dung text goc (tru 一百 err V12, tru 对不起 err v270 (e)), superseded da het, 1 the/(cap,han) tru da am khac pinyin (SUA 01/12 v270: +对不起 err moi; SUA v268 V12: 5008 -> 5009; SUA 23/11 v243: 4166 -> 5008, +842 the GF moi deu co use+err; SUA 21/11 v231: 3900 -> 4166, +266 the lap deu co use+err; SUA 18/11 v219: 360 -> 640; SUA 19/11 v220: 640 -> 1168; SUA 19/11 v221: 1168 -> 1843; SUA 19/11 v222: 1843 -> 2565; SUA 19/11 v223: 2565 -> 3409; SUA 19/11 v224: 3409 -> 3860; SUA 21/11 v227: 3860 -> 3900 (+40 the da am moi)); SUA 04/12 v280: use/err ZH 5008/5009->5010/5011; SUA 06/12 v285: 5011->5012 do +1 the 第一 HSK2 co use+err (v285-044); SUA 14/12 v301 WR-ZH + DU-C-13: 5571->6573 (+1.000 the sau + 2 the moi 一千/一万); 7 entry WINNER bo 19 dich +1 do chen 一千 o card 13",
+check("E12 use/err remap dung: 9650 the; SUA 24/12 v316: 6574 -> 9650 do WR-ZH dien use/err cho 3.636 the (sau ZH 9.650/9.650); SUA 19/12 v308: 6573->6574 (+1 the 凳子 co use+err, A1e), winner dung text goc (tru 一百 err V12, tru 对不起 err v270 (e) — SUA 25/12 v318 GA-fix: err 对不起 viet lai theo GĐ2 v317 'duìbuqǐ — 不 đọc nhẹ (thanh nhẹ)' qua E12_FIX_ERR), superseded da het, 1 the/(cap,han) tru da am khac pinyin (SUA 01/12 v270: +对不起 err moi; SUA v268 V12: 5008 -> 5009; SUA 23/11 v243: 4166 -> 5008, +842 the GF moi deu co use+err; SUA 21/11 v231: 3900 -> 4166, +266 the lap deu co use+err; SUA 18/11 v219: 360 -> 640; SUA 19/11 v220: 640 -> 1168; SUA 19/11 v221: 1168 -> 1843; SUA 19/11 v222: 1843 -> 2565; SUA 19/11 v223: 2565 -> 3409; SUA 19/11 v224: 3409 -> 3860; SUA 21/11 v227: 3860 -> 3900 (+40 the da am moi)); SUA 04/12 v280: use/err ZH 5008/5009->5010/5011; SUA 06/12 v285: 5011->5012 do +1 the 第一 HSK2 co use+err (v285-044); SUA 14/12 v301 WR-ZH + DU-C-13: 5571->6573 (+1.000 the sau + 2 the moi 一千/一万); 7 entry WINNER bo 19 dich +1 do chen 一千 o card 13",
   e12bad.length === 0, e12bad.slice(0, 5).join(" | "));
 // E13: hsk15_unique_words.txt khop dung kho HSK1-5 sau don
 const wordList = fs.readFileSync(path.join(BASE, "hsk15_unique_words.txt"), "utf8").trim().split("\n");

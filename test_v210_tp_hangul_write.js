@@ -247,12 +247,13 @@ check("D9b khong co chuoi cam trong index.html + content-new.js", !/Wav2Vec2/i.t
 
 /* D10: ZH + luong chang TP nguyen ven. */
 /* SUA 22/11 v232: chuan hoa st/d cua 5 muc sua theo GF (午/再/车/市/打) trong lat cat ZH_STROKES truoc khi so — noi dung moi da kiem o probe v232. */
+/* SUA 25/12 v318 GA-fix: +4 muc sua st/d theo GF 0023-2020 (子/小/今/好) — do bang probe_v210.js: 子 st[0] 横->横撇, 小 st[1] 点->撇, 今 st[2..3] 横/竖->点/横折 + d doi, 好 st[3] 横->横撇; noi dung moi da kiem o probe v232 F1 (doi chieu field-level). */
 const normV232Stroke = (s) => s.split("\n").map(L => {
-  if (/^\s*\{ han: "好",/.test(L)) return L.replace(/vi: "[^"]*"/, 'vi: "tốt; khỏe"'); /* SUA 06/12 v285: chuan hoa vi 好 ve dang cu ("tốt; hay; rất; lắm (trước tính từ)" la noi dung moi v285, da pin o test_v232 F1) */
-  if (!/^\s*\{ han: "(午|再|车|市|打)",/.test(L)) return L;
+  if (/^\s*\{ han: "好",/.test(L)) return L.replace(/vi: "[^"]*"/, 'vi: "tốt; khỏe"').replace(/st: \[[^\]]*\]/, "st: []").replace(/d: \[[^\]]*\]/, "d: []"); /* SUA 06/12 v285: chuan hoa vi 好 ve dang cu ("tốt; hay; rất; lắm (trước tính từ)" la noi dung moi v285, da pin o test_v232 F1); SUA 25/12 v318 GA-fix: + blank st/d 好 (st[3] 横->横撇 theo GF 0023-2020) */
+  if (!/^\s*\{ han: "(午|再|车|市|打|子|小|今)",/.test(L)) return L; /* SUA 25/12 v318 GA-fix: + 子/小/今 (GF 0023-2020) */
   return L.replace(/st: \[[^\]]*\]/, "st: []").replace(/d: \[[^\]]*\]/, "d: []");
 }).join("\n");
-check("D10a ZH_STROKES van 30 chu, giong het backup ngoai 5 muc sua st/d theo GF o v232 + vi 好 sua o v285 (khong dong vao ZH); SUA 06/12 v285: chuan hoa vi 好 ve “tốt; khỏe” khi so", normV232Stroke(sliceVar(cnSrc, "ZH_STROKES")) === normV232Stroke(sliceVar(cnBak, "ZH_STROKES")), "");
+check("D10a ZH_STROKES van 30 chu, giong het backup ngoai 5 muc sua st/d theo GF o v232 + 4 muc sua st/d theo GF 0023-2020 o v318 (子/小/今/好) + vi 好 sua o v285 (khong dong vao ZH); SUA 06/12 v285: chuan hoa vi 好 ve “tốt; khỏe” khi so; SUA 25/12 v318 GA-fix: + blank st/d 子/小/今/好 — do bang probe_v210.js (4 dong doi duy nhat trong lat cat 30 chu)", normV232Stroke(sliceVar(cnSrc, "ZH_STROKES")) === normV232Stroke(sliceVar(cnBak, "ZH_STROKES")), "");
 check("SUA 21/12 v311 run13-fix: ch1 152->153, tong 980->981; SUA 22/12 W1-A: 981->1001 (bo v428 vao chang 1, L-08 GĐ2); D10b TP_STAGES luong chang v268: tong 1001 buoc (13/153/138/50/139/168/165/175); SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 29/11 v268 L16: phan bo lai van hoa) (SUA 29/11 v266 W6: +12 van hoa; SUA 27/11 v263: 540 -> 817 do +277 buoc ngu phap g28-g304 vao luong chang; khong con giong backup-v210-pre nua)", (() => { const st = wNew.eval("TP_STAGES"); if (!Array.isArray(st)) return false; return st.map(s => (s.steps || []).length).join(",") === "14,153,138,50,139,168,165,175"; })(), "");
 check("D10c bai zhStroke cu van render duoc (chữ 人)", (() => {
   try {

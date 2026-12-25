@@ -123,12 +123,12 @@ const EXPECT_TOPICS = [
 const EXPECT_COUNTS = [22,22,21,22,23,22,24,21,23,22,24,21,21,20,22,22,21,20,20,20,26,22,21,22,21,25,21,20,20,21,21,23,24,22,20,21,20,20,22,20,20,20,4]; /* SUA 23/11 v243: bo moi nhan them the doi chieu nghia GF */
 const PINYIN_SPOT = {
   "从而": "cóng'ér", "因而": "yīn'ér", "偶尔": "ǒu'ěr", "差点儿": "chàdiǎnr",
-  "差一点儿": "chàyīdiǎnr", "恋爱": "liàn'ài", "忍不住": "rěnbùzhù" /* SUA 29/11 v266 W6 N9: viet thanh goc bù theo GB/T 16159-2012 (test_v168 N9a: 0 'bú' trong truong pinyin ZH; 92 the bù / 0 the bú) — pin v223 cu ghi dang bien dieu */, "舍不得": "shěbude",
+  "差一点儿": "chàyīdiǎnr", "恋爱": "liàn'ài", "忍不住": "rěnbuzhù" /* SUA 25/12 v318 GA-fix: rěnbùzhù -> rěnbuzhù theo GF 0025-2021 (audit neutralDiff: 不 thanh nhẹ; GHI ĐÈ pin v266 N9 cũ viết thanh gốc bù) */, "舍不得": "shěbude",
   "厉害": "lìhai", "一流": "yīliú", "大伙儿": "dàhuǒr", "酸甜苦辣": "suāntiánkǔlà",
   "治安": "zhì'ān", "两岸": "liǎng'àn", "小偷儿": "xiǎotōur", "胡同儿": "hútòngr",
   "咳": "hāi", "模样": "múyàng", "得了": "déle", "完了": "wánle",
   "用不着": "yòngbuzháo", "不得了": "bùdéliǎo", "弹": "dàn", "挣": "zhēng",
-  "情形": "qíngxíng", "一辈子": "yībèizi", "一口气": "yīkǒuqì", "一下子": "yīxiàzi",
+  "情形": "qíngxing" /* SUA 25/12 v318 GA-fix: qíngxíng -> qíngxing theo GF 0025-2021 (audit neutralDiff: 形 thanh nhẹ) */, "一辈子": "yībèizi", "一口气": "yīkǒuqì", "一下子": "yīxiàzi",
   "一身": "yīshēn", "一句话": "yījùhuà"
 };
 
@@ -205,7 +205,7 @@ const ownCards = []; NEW.forEach(s => { const cs = s.cards || []; const n243 = V
   const byHan = {}; newCards.forEach(c => byHan[c.han] = c);
   const pinOf = (h) => (byHan[h] || {}).pinyin;
   const badPin = Object.entries(PINYIN_SPOT).filter(([h, p]) => pinOf(h) !== p);
-  check("D6 pinyin đúng ở " + Object.keys(PINYIN_SPOT).length + " từ soi (đều là từ mới v223; SUA 29/11 v266: 忍不住 ve thanh goc rěnbùzhù theo N9)", badPin.length === 0, badPin.map(([h, p]) => h + " got " + pinOf(h) + " want " + p).join("; "));
+  check("D6 pinyin đúng ở " + Object.keys(PINYIN_SPOT).length + " từ soi (đều là từ mới v223; SUA 25/12 v318 GA-fix: 忍不住 rěnbùzhù + 情形 qíngxing theo GF 0025-2021, ghi đè pin v266 N9 cũ)", badPin.length === 0, badPin.map(([h, p]) => h + " got " + pinOf(h) + " want " + p).join("; "));
   const ke = byHan["咳"], my = byHan["模样"];
   check("D7 咳 hāi thán từ (không phải ké 'ho') + 模样 múyàng (không phải móyàng)", ke && ke.pinyin === "hāi" && my && my.pinyin === "múyàng", [ke && ke.pinyin, my && my.pinyin].join(" / "));
   const za = byHan["治安"], la = byHan["两岸"];

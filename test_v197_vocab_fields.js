@@ -124,6 +124,17 @@ const L2_EN_BY_SET_POS = { "70:0": "automation", "70:3": "breakthrough", "70:7":
    TP 9 = fix_RECON_G4.md B6a S2 + l14 (베란다 ban công kính, 사물놀이 màn biểu diễn nhạc cụ truyền thống, 부작용, phòng cho khách, đường ăn, mức trung bình, Học thuyết).
    Key: "TRACK:key:field" (EN theo set:w, ZH theo set:han — cung han co the khac exv o set khac, TC/TP theo set:card); gia tri = gia tri moi da duyet — so nhap voi gia tri nay thay vi backup (sai gia tri van FAIL). EN use+err toan kho 2476->2477 cung pin o tren (4b: +4 sleepy/drowsy/run into/bump into - 3 break/crosswalk/artifact). */
 const FIELD_FIX_197 = {
+  /* SUA 25/12 v318 GA-fix: +10 vi "(thanh nhẹ)" GF 0025-2021 — doi chieu v317 GĐ2: 85 the them chu thich thanh nhe; 10 the nay nam trong backup cu nen hien diff o check 0-diff (cac the con lai la the moi sau backup, check tu bo qua vi khong co ban cu); gia tri do bang probe jsdom tren cay package, khop zh-fix REPORT §3.1. */
+  "ZH:15:关系:vi": "quan hệ (thanh nhẹ)",
+  "ZH:21:学生:vi": "học sinh, sinh viên (thanh nhẹ)",
+  "ZH:23:太阳:vi": "mặt trời (thanh nhẹ)",
+  "ZH:30:对不起:vi": "xin lỗi (thanh nhẹ)",
+  "ZH:44:位置:vi": "vị trí (thanh nhẹ)",
+  "ZH:45:实际上:vi": "trên thực tế (thanh nhẹ)",
+  "ZH:54:关系:vi": "quan hệ (thanh nhẹ)",
+  "ZH:110:薪水:vi": "lương (thanh nhẹ)",
+  "ZH:169:学生:vi": "học sinh, sinh viên (thanh nhẹ)",
+  "ZH:189:学生:vi": "học sinh, sinh viên (thanh nhẹ)",
   /* SUA 15/12 v303 (L-08): bo 24 doi thanh tu chao hoi/gioi thieu — the "name" doi vi du theo bai moi. */
   "EN:24:name:ex": "My name is Linh.",
   "EN:24:name:exv": "Tôi tên là Linh.",

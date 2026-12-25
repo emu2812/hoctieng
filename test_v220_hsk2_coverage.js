@@ -112,7 +112,7 @@ const PINYIN_SPOT = {
   "不少": "bùshǎo", "少数": "shǎoshù", "行人": "xíngrén", "举行": "jǔxíng",
   "流行": "liúxíng", "不行": "bùxíng", "差不多": "chàbuduō", "夜里": "yèlǐ", "好处": "hǎochù",
   "坏处": "huàichù", "到处": "dàochù", "不一会儿": "bùyīhuìr", "有空儿": "yǒukòngr",
-  "笑话儿": "xiàohuàr", "干活儿": "gànhuór", "那会儿": "nàhuìr", "一路平安": "yīlùpíng'ān",
+  "笑话儿": "xiàohuar" /* SUA 25/12 v318 GA-fix: xiàohuàr -> xiàohuar theo GF 0025-2021 (audit neutralDiff: 话 thanh nhẹ) */, "干活儿": "gànhuór", "那会儿": "nàhuìr", "一路平安": "yīlùpíng'ān",
   "晚安": "wǎn'ān", "平安": "píng'ān", "可爱": "kě'ài", "过来": "guòlai",
   "那么": "nàme", "这么": "zhème", "咱们": "zánmen", "人们": "rénmen", "它们": "tāmen",
   "样子": "yàngzi", "句子": "jùzi", "瓶子": "píngzi", "筷子": "kuàizi", "例子": "lìzi",

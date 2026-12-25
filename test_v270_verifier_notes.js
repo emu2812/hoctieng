@@ -4,7 +4,7 @@
        kế, không thiếu lựa chọn) + renderer/chấm điểm xử lý đúng;
    (c) trường `why` các câu Đọc đã dịch GIỮ tiếng Việt theo thiết kế H1 v268;
    (d) bài `bu` có pick cho thanh 2 (不忙);
-   (e) 对不起 thống nhất dạng viết duìbùqǐ (thanh gốc, GB/T 16159-2012 §6.5.2),
+   (e) 对不起 thống nhất dạng viết duìbuqǐ (thanh nhẹ, GF 0025-2021; SUA 25/12 v318 GA-fix: doi tu duìbùqǐ theo GF 0025-2021),
        câu giải thích sai biến điệu ở [30,11] đã sửa + ghi chú đọc nhẹ.
    Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v270_verifier_notes.js
    tại ~/workspace/ielts-rebuild/ */
@@ -152,27 +152,28 @@ check("D-renderer dem dong 5 muc (zhSandhiItems khong hard-code 4)",
 check("D-read[3] van dung (duìbùqǐ, wǒ bù máng — 不 truoc thanh 2/3 giu bu)",
   ev("ZH_SANDHI_LESSONS.bu.read[3].read") === "duìbùqǐ, wǒ bù máng");
 
-/* ---------- (e) 对不起: viết thanh gốc duìbùqǐ, ghi chú đọc nhẹ ---------- */
-check("E-khong con dang viet sai (duìbuqǐ/dùibúqǐ = 0 lan trong content-new.js)",
-  (cnSrc.match(/duìbuqǐ/g) || []).length === 0 && (cnSrc.match(/duìbúqǐ/g) || []).length === 0,
+/* ---------- (e) 对不起: viết thanh nhẹ duìbuqǐ (GF 0025-2021), ghi chú đọc nhẹ (SUA 25/12 v318 GA-fix) ---------- */
+check("E-dang viet moi duìbuqǐ = 5 (starter 1 + src 2 + the tu 1 + err 1); khong con duìbúqǐ (SUA 25/12 v318 GA-fix: duìbuqǐ la dang viet moi theo GF 0025-2021 — thanh nhe; duìbùqǐ chi con 3 cho trong rule text + read[3])",
+  (cnSrc.match(/duìbuqǐ/g) || []).length === 5 && (cnSrc.match(/duìbúqǐ/g) || []).length === 0,
   "duìbuqǐ=" + (cnSrc.match(/duìbuqǐ/g) || []).length + " duìbúqǐ=" + (cnSrc.match(/duìbúqǐ/g) || []).length);
-check("E-dang viet dung duìbùqǐ con du (rule 1 + vi du 1 + quiz 1 + read[3] py+read 2 + the tu 2 + src 2 + err 2 = 11)",
-  (cnSrc.match(/duìbùqǐ/g) || []).length === 11, "duìbùqǐ=" + (cnSrc.match(/duìbùqǐ/g) || []).length);
+check("E-dang viet dung duìbùqǐ con 3 (rule text 1 + read[3] py+read 2) (SUA 25/12 v318 GA-fix: 11->3 — 8 cho doi sang duìbuqǐ theo GF 0025-2021; 3 cho con lai la rule text + read[3] trich dan cau mau, nam ngoai pham vi zh-fix §7, coordinator quyet)",
+  (cnSrc.match(/duìbùqǐ/g) || []).length === 3, "duìbùqǐ=" + (cnSrc.match(/duìbùqǐ/g) || []).length);
 const errRow = (cnSrc.match(/\[30,11,[^\n]*\]/) || [""])[0];
-check("E-cau [30,11] da sua: 'van doc bu', khong con 'thanh thanh 2 bu', co ghi chu doc nhe",
-  errRow.indexOf("nên vẫn đọc bù") >= 0 && errRow.indexOf("thành thanh 2 'bú'") < 0 &&
-  errRow.indexOf("duìbúqǐ") < 0 && errRow.indexOf("起 đọc nhẹ khi nói") >= 0, errRow.slice(0, 160));
+check("E-cau [30,11] da sua: '不 đọc nhẹ (thanh nhẹ); 起 giữ thanh 3 (qǐ)', khong con 'nên vẫn đọc bù'/'thành thanh 2' (SUA 25/12 v318 GA-fix: sandhiBu doi vi du 对不起->不懂; err viet lai theo GF 0025-2021)",
+  errRow.indexOf("不 đọc nhẹ (thanh nhẹ)") >= 0 && errRow.indexOf("起 giữ thanh 3 (qǐ)") >= 0 &&
+  errRow.indexOf("duìbuqǐ") >= 0 && errRow.indexOf("nên vẫn đọc bù") < 0 &&
+  errRow.indexOf("thành thanh 2 'bú'") < 0 && errRow.indexOf("duìbùqǐ") < 0, errRow.slice(0, 200));
 const strokes = ev("ZH_STROKES");
 const stDui = strokes.filter(s => s.han === "对")[0] || {};
 const stQi = strokes.filter(s => s.han === "起")[0] || {};
-check("E-src net chu 对/起 viet duìbùqǐ; note chu 起 ghi doc nhe",
-  (stDui.src || "").indexOf("duìbùqǐ") >= 0 && (stQi.src || "").indexOf("duìbùqǐ") >= 0 &&
+check("E-src net chu 对/起 viet duìbuqǐ; note chu 起 ghi doc nhe (SUA 25/12 v318 GA-fix: duìbùqǐ->duìbuqǐ theo GF 0025-2021; note 起 khong doi)",
+  (stDui.src || "").indexOf("duìbuqǐ") >= 0 && (stQi.src || "").indexOf("duìbuqǐ") >= 0 &&
   (stQi.note || "").indexOf("起 đọc nhẹ khi nói") >= 0, JSON.stringify({ dui: stDui.src, qi: stQi.src, note: stQi.note }));
 const vocabCards = ev("(function(){var f=[];window.__C.zhVocab.forEach(function(s){(s.cards||[]).forEach(function(c){if(c.han==='对不起')f.push(c);});});return f;})()");
 const vocabCard = (vocabCards && vocabCards[0]) || {};
 const starterCard = ev("ZH_STARTER.cards.filter(function(c){return c.han==='对不起';})[0]") || {};
-check("E-the tu 对不起 pinyin duìbùqǐ (ca ZH_VOCAB_EXPAND + ZH_STARTER; dung 1 the trong zhVocab)",
-  vocabCards.length === 1 && vocabCard.pinyin === "duìbùqǐ" && starterCard.pinyin === "duìbùqǐ",
+check("E-the tu 对不起 pinyin duìbuqǐ (ca ZH_VOCAB_EXPAND + ZH_STARTER; dung 1 the trong zhVocab) (SUA 25/12 v318 GA-fix: duìbùqǐ->duìbuqǐ theo GF 0025-2021)",
+  vocabCards.length === 1 && vocabCard.pinyin === "duìbuqǐ" && starterCard.pinyin === "duìbuqǐ",
   JSON.stringify({ n: vocabCards.length, vocab: vocabCard.pinyin, starter: starterCard.pinyin }));
 
 console.log("\nTONG V270 VERIFIER NOTES: " + (total - fails) + " PASS, " + fails + " FAIL / " + total);
