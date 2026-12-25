@@ -111,7 +111,8 @@ const writeNotes = render("en", R(.63, [W("write", .26, [P("ɹ", .95, 1.8), P("a
   { words: [{ text: "write", syllables: [{ phones: [{ ipa: "ɹ" }, { ipa: "aɪ" }, { ipa: "t" }], stress: 1 }] }] });
 check("B write: 2 am do → 2 dong sua (moi am 1 dong) (V311-SCORE-1: bo 2 dong tong ket)", writeNotes.notes.length === 2 && writeNotes.notes.some(n => n.includes("/aɪ/")) && writeNotes.notes.some(n => n.includes("/t/")), writeNotes.notes.join(" || "));
 
-/* kho tip: 194 muc, moi muc ≤30 tu, 0 thuat ngu kho */
+/* kho tip: 195 muc, moi muc ≤30 tu, 0 thuat ngu kho */
+/* SUA 25/12 v318 (doi chieu + ache): 194->195 — them tip "ɯ" vao PRON_TIP_TP (index.html) de v295 du 28/28 am TP; tip moi 15 tu, 0 muc >30 tu */
 const tips = JSON.parse(ev(`(function(){
   var out=[];
   ["en","zh","tp"].forEach(function(l){
@@ -125,7 +126,7 @@ const tips = JSON.parse(ev(`(function(){
   return JSON.stringify(out);})()`));
 console.log("TIP COUNT:", tips.length);
 const longTips = tips.filter(t => t.split(":").slice(2).join(":").split(/\s+/).length > 30);
-check("B kho tip: 194 muc, 0 muc > 30 tu", tips.length === 194 && longTips.length === 0, "count=" + tips.length + " long=" + longTips.join(" | "));
+check("B kho tip: 195 muc, 0 muc > 30 tu", tips.length === 195 && longTips.length === 0, "count=" + tips.length + " long=" + longTips.join(" | "));
 const tipBanned = [];
 tips.forEach(t => BANNED.forEach(b => { if (t.includes(b)) tipBanned.push(b + " :: " + t); }));
 check("B kho tip: 0 thuat ngu kho/cau mo ho", tipBanned.length === 0, tipBanned.join(" | "));
