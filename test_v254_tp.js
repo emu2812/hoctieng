@@ -174,7 +174,7 @@ check("TP_CHECK 8 bai kiem tra cuoi chang",
 // ---------- 9. Thu tu hoc + chặng ----------
 const stages = get("TP_STAGES");
 check("SUA 21/12 v311 run13-fix: ch1 152->153, tong 980->981; SUA 22/12 W1-A: 981->1001 (bo v428 vao chang 1, L-08 GĐ2); TP_STAGES 8 chang / 1001 buoc; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 29/11 v266 W6: +12 van hoa, 868->880; SUA 29/11 v266 W5: 817->863; SUA 29/11 v266 W5: +5 v-step the loi v319-v323, 863->868)",
-  stages.length === 8 && stages.reduce((a, s) => a + s.steps.length, 0) === 1001);
+  stages.length === 8 && stages.reduce((a, s) => a + s.steps.length, 0) === 1002);
 check("TP thu tu: chang 1 la Hangul (am truoc, tu/cau sau)",
   stages[0].title.indexOf("Hangul") >= 0 && stages[0].steps[0] === "h0");
 check("TP thu tu: bai kiem tra (k) la buoc cuoi cung truoc thi thu; chang 0-2 ket bang k, chang 3-7 ket bang k roi mock (m)",

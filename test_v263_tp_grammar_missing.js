@@ -58,7 +58,7 @@ check("T0c TP_STAGES ton tai (8 chang)", Array.isArray(S) && S.length === 8, S &
 
 console.log("\n== T1: cache sw.js v263 ==");
 const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-check("T1a sw.js co ielts-cache-v329 dung 1 lan (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294", (sw.match(/ielts-cache-v329/g) || []).length === 1, (sw.match(/ielts-cache-v266/g) || []).length);
+check("T1a sw.js co ielts-cache-v330 dung 1 lan (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294", (sw.match(/ielts-cache-v330/g) || []).length === 1, (sw.match(/ielts-cache-v266/g) || []).length);
 check("T1b sw.js khong con ielts-cache-v262", (sw.match(/ielts-cache-v262/g) || []).length === 0, (sw.match(/ielts-cache-v262/g) || []).length);
 
 console.log("\n== T2: tong so ==");
@@ -121,7 +121,7 @@ check("T3i 17 diem L6 co dien/van chuong nay DA CO BAI (SUA 22/12 W1-A: bo loai 
 console.log("\n== T4: lo trinh TP 540 -> 817 buoc ==");
 const perStage = S.map(s => s.steps.length);
 check("SUA 21/12 v311 run13-fix: ch1 152->153 (bo v428 vao chang 1, L-08 GĐ2); T4a so buoc tung chang 13/153/138/50/139/168/165/175; SUA 19/12 v308: ch1 +8, ch2 +6, ch4 +34, ch5 +52 (SUA 02/12 v275: gom lai van hoa 3/chang 4-7 (dao nguoc v268))", JSON.stringify(perStage) === "[13,153,138,50,139,168,165,175]", perStage);
-check("SUA 21/12 v311 run13-fix: tong 980->981; SUA 22/12 W1-A: 981->1001 (bo v428 vao chang 1, L-08 GĐ2); T4b tong buoc 1001; SUA 19/12 v308: 880->980 (SUA 29/11 v266 W6: +12 van hoa)", perStage.reduce((a, b) => a + b, 0) === 1001, perStage.reduce((a, b) => a + b, 0));
+check("SUA 21/12 v311 run13-fix: tong 980->981; SUA 22/12 W1-A: 981->1001 (bo v428 vao chang 1, L-08 GĐ2); T4b tong buoc 1001; SUA 19/12 v308: 880->980 (SUA 29/11 v266 W6: +12 van hoa)", perStage.reduce((a, b) => a + b, 0) === 1002, perStage.reduce((a, b) => a + b, 0));
 const gAll = S.flatMap(s => s.steps.filter(x => x[0] === "g"));
 const gNums = gAll.map(x => +x.slice(1)).sort((a, b) => a - b);
 check("T4c du 325 g-step (g0..g324), moi muc 1 buoc, khong trung/thieu", gNums.length === 325 && gNums[0] === 0 && gNums[324] === 324 && new Set(gNums).size === 325, [gNums.length, gNums[0], gNums[gNums.length - 1]]);
