@@ -42,7 +42,7 @@ const TP_STATE = { entrySkipped: true, track: "tp", trackChosen: true, xp: 0, pr
   check("Chu de dung thu tu chang (s0 chao hoi, s2 gia dinh, s8 cong viec, s14 AI, s15 phong van)",
     sp[0].title.indexOf("Chào hỏi") >= 0 && sp[2].title.indexOf("gia đình") >= 0 && sp[8].title.indexOf("công việc") >= 0 && sp[14].title.indexOf("trí tuệ nhân tạo") >= 0 && sp[15].title.indexOf("Phỏng vấn") >= 0);
   const d = w.eval("({st: TP_STAGES.map(s=>s.steps.length).join(','), tot: TP_STAGES.reduce((a,s)=>a+s.steps.length,0), s: TP_STAGES.map(s=>s.steps.filter(x=>x[0]==='s').length).join(',')})");
-  check("Lo trinh TP 13+153+138+50+139+168+165+175=1001 buoc; SUA 21/12 v311: 980->981 do +v428; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 27/11 v263: +277 g-step TP, 540->817), moi chang 2-3 bai Noi (v136 + van hoa) (SUA v172 F4: +7 buoc bien am b0-b6, 533->540) (SUA 02/12 v275: gom lai van hoa, s16/s17/s18/s19 ve chang 4/5/6/7)", d.st === "13,153,138,50,139,168,165,175" && d.tot === 1001 && d.s === "2,2,2,2,3,3,3,3", JSON.stringify(d));
+  check("Lo trinh TP 13+153+138+50+139+168+165+175=1001 buoc; SUA 21/12 v311: 980->981 do +v428; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 27/11 v263: +277 g-step TP, 540->817), moi chang 2-3 bai Noi (v136 + van hoa) (SUA v172 F4: +7 buoc bien am b0-b6, 533->540) (SUA 02/12 v275: gom lai van hoa, s16/s17/s18/s19 ve chang 4/5/6/7)", d.st === "14,153,138,50,139,168,165,175" && d.tot === 1002 && d.s === "2,2,2,2,3,3,3,3", JSON.stringify(d));
   check("Bai Noi dung truoc kiem tra cuoi chang (s1 truoc k0, s19 truoc k7; moi chang 2-3 bai — SUA 02/12 v275: s16/s17/s18/s19 ve chang 4/5/6/7)",
     w.eval("TP_STAGES.every((st,i)=>{var s=st.steps.filter(x=>x[0]==='s'); var exp=[2,2,2,2,3,3,3,3][i]; return s.length===exp && s.every(function(id){return st.steps.indexOf(id) < st.steps.indexOf('k'+i);});})"));
   check("Chang ket dung: chang 0-2 ket bang k (khong co mock), chang 3-7 ket bang k,m (mock rieng)",
@@ -50,7 +50,7 @@ const TP_STATE = { entrySkipped: true, track: "tp", trackChosen: true, xp: 0, pr
   check("tpStepMeta('s0'..'s19') tra kind speak dung bai (SUA 29/11 v266 W6: +s16-s19)",
     w.eval("[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].every(i=>{var m=tpStepMeta('s'+i);return m&&m.kind==='speak'&&m.ref===i;})"));
   check("typeEntryResolve('tp','speak') mo duoc bai dau (s0)", (() => { const r = w.eval("typeEntryResolve('tp','speak')"); return r && r.status === "open" && r.title.indexOf("Nói") >= 0; })());
-  check("Cache sw.js la ielts-cache-v329 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v329"') >= 0);
+  check("Cache sw.js la ielts-cache-v330 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v330"') >= 0);
 }
 
 // ---------- (2) Duong nguoi dung: tu Ban do TP -> bam nut s2 -> di het luong ----------

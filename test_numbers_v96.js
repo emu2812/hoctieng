@@ -315,7 +315,7 @@ function sectionByH3(w, h3txt) {
   });
   check("11b TP moi chang: pn-type + chip + nut render = hoc + kiem tra/thi thu", allOk, detail);
   const hangul = secs[0] ? secs[0].querySelector(".stage-node .pn-type").textContent : "";
-  check("11c Chang Hangul ghi 13 buoc (12 hoc · 1 kiem tra/thi thu) (SUA 03/12 v275: gom van hoa 3/chang, s16 + o32 ve chang 4, 15->13 buoc; SUA 29/11 v268 L16-TP: 13->15 buoc (+1 bai Noi van hoa s16 + 1 bai Nhap vai o32); SUA 29/11 v266 W5: Hangul 8->13 buoc, b0 ve chang 0 + them buoc; SUA v136: +s0,s1 bai Noi truoc k0)", hangul.indexOf("13 bước (12 học · 1 kiểm tra/thi thử)") >= 0, hangul);
+  check("11c Chang Hangul ghi 14 buoc (13 hoc · 1 kiem tra/thi thu) (SUA 03/12 v275: gom van hoa 3/chang, s16 + o32 ve chang 4, 15->13 buoc; SUA 29/11 v268 L16-TP: 13->15 buoc (+1 bai Noi van hoa s16 + 1 bai Nhap vai o32); SUA 29/11 v266 W5: Hangul 8->13 buoc, b0 ve chang 0 + them buoc; SUA v136: +s0,s1 bai Noi truoc k0)", hangul.indexOf("14 bước (13 học · 1 kiểm tra/thi thử)") >= 0, hangul);
 }
 
 /* ---- 12. Thi thu TOPIK I: 70 cau, 100 phut ---- */
@@ -386,7 +386,7 @@ function sectionByH3(w, h3txt) {
 }
 
 /* ---- 16. Cache bump ---- */
-check("16 sw.js CACHE_VERSION len ielts-cache-v329; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v329"') >= 0);
+check("16 sw.js CACHE_VERSION len ielts-cache-v330; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v330"') >= 0);
 
 console.log("\nTONG NUMBERS v96: " + pass + " PASS, " + fail + " FAIL");
 if (failures.length) console.log("FAILURES: " + failures.join(" | "));

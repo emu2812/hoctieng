@@ -29,7 +29,7 @@ const sw = fs.readFileSync(DIR + "/sw.js", "utf8");
 
 // ---------- A. Tinh: code sua + cache ----------
 check("A1-fix co trong pronWeakData/add", idx.indexOf("v133: muc chan doan co the luu target null") >= 0 && idx.indexOf("if (!target) { var info = pronWeakSymInfo(track, sym);") >= 0);
-check("A2-cache sw.js 'ielts-cache-v329'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v329"') >= 0);
+check("A2-cache sw.js 'ielts-cache-v330'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v330"') >= 0);
 check("A3-khong con 'ielts-cache-v132' o 3 file", cnt(idx, "ielts-cache-v132") === 0 && cnt(cn, "ielts-cache-v132") === 0 && cnt(sw, "ielts-cache-v132") === 0);
 check("A4-khong chuoi cam 'Wav2Vec2' o index.html", cnt(idx, "Wav2Vec2") === 0);
 check("A5-M2 da sua (SUA v138): '4–5 tiêu chí' = 0, dung 'AI chấm 4 tiêu chí'", cnt(idx, "4–5 tiêu chí") === 0 && cnt(idx, "AI chấm 4 tiêu chí") >= 1);
