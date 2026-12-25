@@ -58,7 +58,7 @@ check("T0c TP_STAGES ton tai (8 chang)", Array.isArray(S) && S.length === 8, S &
 
 console.log("\n== T1: cache sw.js v263 ==");
 const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-check("T1a sw.js co ielts-cache-v330 dung 1 lan (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294", (sw.match(/ielts-cache-v330/g) || []).length === 1, (sw.match(/ielts-cache-v266/g) || []).length);
+check("T1a sw.js co ielts-cache-v331 dung 1 lan (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294", (sw.match(/ielts-cache-v331/g) || []).length === 1, (sw.match(/ielts-cache-v266/g) || []).length);
 check("T1b sw.js khong con ielts-cache-v262", (sw.match(/ielts-cache-v262/g) || []).length === 0, (sw.match(/ielts-cache-v262/g) || []).length);
 
 console.log("\n== T2: tong so ==");
