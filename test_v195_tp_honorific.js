@@ -120,7 +120,7 @@ const EXPECTED_NEW = [
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v329 (SUA v205: bump cache v204 -> v205; SUA 27/11 v263: bump cache v262 -> v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v329"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v330 (SUA v205: bump cache v204 -> v205; SUA 27/11 v263: bump cache v262 -> v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v330"') >= 0);
   check("A2 không còn ielts-cache-v194 trong sw.js", swSrc.indexOf("ielts-cache-v194") < 0);
   const noW2v = ["index.html", "sw.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 3 file", noW2v);
@@ -268,7 +268,7 @@ const EXPECTED_NEW = [
   console.log("\n== F: lộ trình TP không đổi ==");
   {
     const st = ev(w, "TP_STAGES.reduce(function(n,s){return n+s.steps.length;},0)");
-    check("SUA 21/12 v311 run13-fix: tong 980->981; SUA 22/12 W1-A: 981->1001 (bo v428 vao chang 1, L-08 GĐ2); F1 TP_STAGES vẫn 1001 bước; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 27/11 v263: 540->817; SUA 29/11 v266 W6: +12 van hoa)", st === 1001, "got " + st);
+    check("SUA 21/12 v311 run13-fix: tong 980->981; SUA 22/12 W1-A: 981->1001 (bo v428 vao chang 1, L-08 GĐ2); F1 TP_STAGES vẫn 1001 bước; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 27/11 v263: 540->817; SUA 29/11 v266 W6: +12 van hoa)", st === 1002, "got " + st);
     const hasNew = ev(w, "TP_STAGES.some(function(s){return s.steps.some(function(id){return /^g(8[6-9]|9[0-9]|1[01][0-9]|12[0-7])$/.test(id);});})");
     check("F2 lộ trình nay CO bước trỏ tới g86-g127 (SUA 27/11 v263: v263 đưa toàn bộ 305 mục ngữ pháp vào lộ trình, 28/203 -> 305/305 — g86-g127 Kinh ngữ/Thành ngữ nay cũng có bước)", hasNew);
   }

@@ -244,7 +244,7 @@ console.log("\n== D12: nguon + cache + khong chuoi cam + v210 nguyen ven ==");
   check("D12d het cau cu 'Bản đồ 44 âm mở hết'", idxSrc.indexOf("Bản đồ 44 âm mở hết") < 0);
   check("D12e het cau cu 'đều mở — bấm vào âm nào'", idxSrc.indexOf("đều mở — bấm vào âm nào") < 0);
   check("D12f khong chuoi cam trong index.html + content-new.js", idxSrc.indexOf("Wav2Vec2") < 0 && cnSrc.indexOf("Wav2Vec2") < 0);
-  check("D12g sw.js CACHE_VERSION = ielts-cache-v262; SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").indexOf('"ielts-cache-v329"') >= 0);
+  check("D12g sw.js CACHE_VERSION = ielts-cache-v262; SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").indexOf('"ielts-cache-v330"') >= 0);
   check("D12h v210 nguyen ven: TP_STROKES 65 + ZH_STROKES 2115 (SUA 17/11 v214 (c): TP 47 -> 65, +18 am tiet batchim; ZH 50 -> 368, +318 chu HSK1; SUA v215 (b): 368 -> 370, +2 chu 是/呢; SUA 18/11 v219: 370 -> 439, +69 chu HSK1; SUA 21/11 v229: 439 -> 2115, +1676 chu HSK2-6)", w.eval("TP_STROKES.length") === 65 && w.eval("ZH_STROKES.length") === 2115, "TP=" + w.eval("TP_STROKES.length") + " ZH=" + w.eval("ZH_STROKES.length"));
 /* SUA 28/11 v265: 8 cau TF trong content.js (nghe ngan) chuyen sang MC/COMP/SA — thay moi khoi cau chuyen doi bang 1 dong chuan de so sanh phan con lai theo dong. Backup nhan dien bang "type": "TF", nhap nhan dien bang "whyU7": true (chi 8 cau chuyen doi co whyU7 trong content.js). */
 function canonTfBlocks(s, marker) {
