@@ -370,7 +370,7 @@ details>summary:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 /* (3b) trang chinh: 5 nut ngon ngu 1 hang ngang cuon duoc; an nhan de gon (~52px) */
 #sbTrackSwitch{margin:4px 0}
 #sbTrackSwitch .sb-track-label{display:none}
-.tracksw{display:flex;flex-direction:row;overflow-x:auto;gap:8px;margin:0;padding-bottom:2px;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to right,#000 88%,transparent);-webkit-mask-image:linear-gradient(to right,#000 88%,transparent)} /* W1-D HOME-02: fade mep phai bao cuon duoc */
+.tracksw{display:flex;flex-direction:row;overflow-x:auto;scroll-behavior:smooth;gap:8px;margin:0;padding-bottom:2px;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to right,#000 88%,transparent);-webkit-mask-image:linear-gradient(to right,#000 88%,transparent)} /* W1-D HOME-02: fade mep phai bao cuon duoc; GĐ2 UI 25/12 (D3A-S3-01): cuon muot */
 .tracksw.no-fade{mask-image:none;-webkit-mask-image:none}
 .tracksw .btn{flex:0 0 auto;white-space:nowrap}
 #homeTodayGoal{grid-column:1/-1} /* W1-D HOME-03: muc tieu hom nay full-width, khong ngat tro */
@@ -607,7 +607,7 @@ function fmtBandComma(b) { return (Math.round(b * 10) / 10).toFixed(1).replace("
    nua. SUA 24/12 (hotfix 2): trong WebView Android (app HocTieng) speechSynthesis.speak() ban
    onstart nhung khong phat tieng, vo hieu luoi an toan 3 giay — nen WebView (nhan dien bang
    "; wv" trong UA mac dinh) bo qua han native, di thang audio. Trinh duyet thuong giu nguyen. */
-var __ttsVoicesReady = false, __ttsAudio = null, __ttsAudioTimer = null;
+var __ttsVoicesReady = false, __ttsAudio = null, __ttsAudioTimer = null, __ttsSpeakGen = 0, __ttsSpeakTimer = null; /* GĐ2 UI 25/12 (C-S3-01): __ttsSpeakGen/__ttsSpeakTimer — so the he + timer fallback native cua ttsSpeak, de lan goi moi huy/vo hieu hoa timer cua lan truoc */
 try { var __ttsSS = window.speechSynthesis; if (__ttsSS) { if (__ttsSS.addEventListener) __ttsSS.addEventListener("voiceschanged", function () { __ttsVoicesReady = true; }); else __ttsSS.onvoiceschanged = function () { __ttsVoicesReady = true; }; } } catch (e) {}
 function ttsVoices() { try { return (window.speechSynthesis && window.speechSynthesis.getVoices()) || []; } catch (e) { return []; } }
 function ttsPickVoice(lang) {
@@ -618,7 +618,7 @@ function ttsPickVoice(lang) {
   for (i = 0; i < vs.length; i++) if (String(vs[i].lang || "").toLowerCase().indexOf(code) === 0) return vs[i];
   return null;
 }
-function ttsStopAudio() { try { if (__ttsAudio) { __ttsAudio.pause(); try { __ttsAudio.removeAttribute("src"); } catch (e2) {} } } catch (e) {} }
+function ttsStopAudio() { try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} /* GĐ2 UI 25/12 (C-S3-02): huy timer audio dang armed — khong de timer cu ban sau khi dung roi phat nguon tiep theo cua tu cu */ try { if (__ttsAudio) { __ttsAudio.pause(); try { __ttsAudio.removeAttribute("src"); } catch (e2) {} } } catch (e) {} }
 function ttsNoteNoSound() { try { if (typeof toast === "function") toast("Không phát được âm thanh. Kiểm tra mạng hoặc giọng đọc (TTS) của máy."); } catch (e) {} }
 function ttsAudioUrl(text, lang) {
   var tl = String(lang || "en-US").split("-")[0].toLowerCase();
@@ -648,14 +648,28 @@ function ttsAudioUrlLocal(text, lang) {
   if (!dir) return "";
   return "assets/audio/words/" + dir + "/" + encodeURIComponent(t.toLowerCase()) + ".mp3";
 }
-function ttsAudioFallback(text, lang, onend) {
+/* GĐ2 D-S2-02 (25/12): per-card audio override — 1 từ, 2 thẻ dạy 2 cách đọc khác nhau.
+   Key = bank + "|" + từ (viết thường). Giá trị = file mp3 cùng nguồn cho cách đọc đó.
+   ttsAudioFallback kiểm tra override TRƯỚC URL theo từ (ttsAudioUrlLocal).
+   Hiện có: live TC_VOCAB đọc /laɪv/ "trực tiếp" (thẻ A1 đọc /lɪv/ "sống, ở" ở live.mp3);
+   present TC_VOCAB đọc /prɪˈzent/ "trình bày" (thẻ A1 đọc /ˈprɛzənt/ "món quà" ở present.mp3).
+   File live__laiv.mp3 là bản gốc live.mp3 (đọc /laɪv/) giữ lại trước khi chép regen /lɪv/ đè lên. */
+var TTS_AUDIO_OVERRIDE = {
+  "tc|live": "assets/audio/words/en/live__laiv.mp3",
+  "tc|present": "assets/audio/words/en/present__prizent.mp3"
+};
+function ttsAudioOverrideUrl(overrideKey) {
+  if (!overrideKey) return "";
+  try { var u = TTS_AUDIO_OVERRIDE[String(overrideKey).toLowerCase()]; return u || ""; } catch (e) { return ""; }
+}
+function ttsAudioFallback(text, lang, onend, silent, overrideKey) { /* silent=true (GĐ2 UI 25/12, D3A-S2-01): phat am TU DONG — ca 3 nguon loi thi im lang (khong toast), chi goi onend; silent=false/mac dinh: nguoi hoc bam nut phat am thi toast bao loi nhu cu; overrideKey (GĐ2 D-S2-02): key "bank|tu" — co override thi dung file override lam nguon 0 thay cho URL theo tu */
   try {
     if (!__ttsAudio) __ttsAudio = new Audio();
     __ttsAudio.pause();
     try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} /* goi moi huy timeout cua lan truoc (audio singleton dung chung) — tranh toast/onend gia khi nguoi hoc bam lien 2 tu */
     var done = false, src = -1; /* src=-1 de trySrc(0) (mp3 cung nguon) chay duoc: guard `n <= src` se chan n=0 neu src khoi tao = 0 */
-    var localUrl = ttsAudioUrlLocal(text, lang);
-    var finish = function (note) { if (done) return; done = true; try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} if (note) ttsNoteNoSound(); if (onend) onend(); };
+    var localUrl = ttsAudioOverrideUrl(overrideKey) || ttsAudioUrlLocal(text, lang);
+    var finish = function (note) { if (done) return; done = true; try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} if (note && !silent) ttsNoteNoSound(); if (onend) onend(); };
     var clearTimer = function () { try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} };
     /* SUA 24/12 hotfix 8 (am thanh cung nguon): thu tu nguon — (0) mp3 cung nguon
        (chi khi co localUrl; 404/onerror hoac treo 3s -> xuong), (1) Google nguon 1,
@@ -681,11 +695,13 @@ function ttsAudioFallback(text, lang, onend) {
       __ttsAudioTimer = setTimeout(function () { if (src === n) trySrc(n + 1); }, (window.__TTS_AUDIO_SRC_TIMEOUT_MS || window.__TTS_AUDIO_TIMEOUT_MS || 3000));
     };
     trySrc(localUrl ? 0 : 1);
-  } catch (e) { ttsNoteNoSound(); if (onend) onend(); }
+  } catch (e) { if (!silent) ttsNoteNoSound(); if (onend) onend(); }
 }
-function ttsSpeak(text, lang, rate, onend) {
+function ttsSpeak(text, lang, rate, onend, silent, overrideKey) { /* silent=true (GĐ2 UI 25/12, D3A-S2-01): phat am TU DONG — loi thi im lang, khong toast; truyen xuong ttsAudioFallback; overrideKey (GĐ2 D-S2-02): key "bank|tu" cho per-card audio override */
   var t = String(text || "");
   if (!t) { if (onend) onend(); return; }
+  var myGen = ++__ttsSpeakGen; /* GĐ2 UI 25/12 (C-S3-01): so the he — lan goi moi tang so, timer/callback cua lan truoc thay so da cu thi bo qua */
+  try { if (__ttsSpeakTimer) { clearTimeout(__ttsSpeakTimer); __ttsSpeakTimer = null; } } catch (e) {} /* GĐ2 UI 25/12 (C-S3-01): huy timer fallback native cua lan goi truoc */
   try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
   ttsStopAudio();
   var code = String(lang || "en-US").split("-")[0].toLowerCase();
@@ -704,30 +720,30 @@ function ttsSpeak(text, lang, rate, onend) {
       u.lang = lang;
       if (voice) u.voice = voice;
       if (rate) u.rate = rate;
-      var done = false, started = false, timer = null;
-      var clearTimer = function () { if (timer) { clearTimeout(timer); timer = null; } };
+      var done = false, started = false;
+      var clearTimer = function () { try { if (__ttsSpeakTimer) { clearTimeout(__ttsSpeakTimer); __ttsSpeakTimer = null; } } catch (e) {} };
       u.onstart = function () { started = true; clearTimer(); };
       u.onboundary = function () { started = true; clearTimer(); };
-      u.onend = function () { if (!done) { done = true; clearTimer(); if (onend) onend(); } };
-      u.onerror = function () { if (!done) { done = true; clearTimer(); ttsAudioFallback(t, lang, onend); } };
+      u.onend = function () { if (myGen !== __ttsSpeakGen) return; if (!done) { done = true; clearTimer(); if (onend) onend(); } };
+      u.onerror = function () { if (myGen !== __ttsSpeakGen) return; if (!done) { done = true; clearTimer(); ttsAudioFallback(t, lang, onend, silent, overrideKey); } };
       window.speechSynthesis.speak(u);
       /* An toan: mot so may Android khong bao gio ban onstart/onend/onerror -> sau 3 giay ma
          chua bat dau thi chuyen sang audio, khong de cam lang. (started de phong onstart ban
          dong bo ngay trong speak(), khi do khong can dat timer.) */
-      if (!done && !started) timer = setTimeout(function () { if (!done) { done = true; try { window.speechSynthesis.cancel(); } catch (e) {} ttsAudioFallback(t, lang, onend); } }, (window.__TTS_FALLBACK_MS || 3000));
+      if (!done && !started) __ttsSpeakTimer = setTimeout(function () { if (myGen !== __ttsSpeakGen) return; if (!done) { done = true; try { window.speechSynthesis.cancel(); } catch (e) {} ttsAudioFallback(t, lang, onend, silent, overrideKey); } }, (window.__TTS_FALLBACK_MS || 3000));
       return;
     } catch (e) { /* roi xuong audio */ }
   }
-  if (isWebView) { ttsAudioFallback(t, lang, onend); return; } /* SUA 24/12 hotfix 5: trong WebView Android, audio du phong chi can new Audio() (tieng chim chung minh Audio chay duoc trong app) — khong can Web Speech API. Truoc day dong `if (!hasSpeech) return;` ben duoi chan mat duong audio khi WebView khong co SpeechSynthesisUtterance: moi tieng flashcard (tu phat khi hien the, "Nghe lai", phat sau khi tra loi) deu cam lang, khong bao loi. */
+  if (isWebView) { ttsAudioFallback(t, lang, onend, silent, overrideKey); return; } /* SUA 24/12 hotfix 5: trong WebView Android, audio du phong chi can new Audio() (tieng chim chung minh Audio chay duoc trong app) — khong can Web Speech API. Truoc day dong `if (!hasSpeech) return;` ben duoi chan mat duong audio khi WebView khong co SpeechSynthesisUtterance: moi tieng flashcard (tu phat khi hien the, "Nghe lai", phat sau khi tra loi) deu cam lang, khong bao loi. */
   if (!hasSpeech) { if (onend) onend(); return; } /* Khong co Web Speech API (vd jsdom: ca speechSynthesis lan SpeechSynthesisUtterance deu khong co) -> khong thu Audio fallback, tranh jsdomError (HTMLMediaElement pause/play chua cai dat trong jsdom). Tren may that API luon co ca hai, nen fallback van chay binh thuong khi thieu voice. SUA 24/12 hotfix TTS: test_v292 Z1 FAIL vi fallback goi Audio.pause()/play() trong jsdom. */
-  ttsAudioFallback(t, lang, onend);
+  ttsAudioFallback(t, lang, onend, silent, overrideKey);
 }
-function speak(text, rate, onend) { try { ttsSpeak(text, "en-US", rate, onend); } catch (e) {} } /* W1-INT-EN-US: track EN/TC/T5 deu doc giong My (quyet parent 22:59 22/12); TTS robust 24/12: chon voice + fallback audio */
+function speak(text, rate, onend, silent, overrideKey) { try { ttsSpeak(text, "en-US", rate, onend, silent, overrideKey); } catch (e) {} } /* W1-INT-EN-US: track EN/TC/T5 deu doc giong My (quyet parent 22:59 22/12); TTS robust 24/12: chon voice + fallback audio; overrideKey (GĐ2 D-S2-02): key "bank|tu" cho per-card audio override */
 /* W2 v315: T5 dung giong My (en-US) cho bai nghe — speakT5 rieng cho bai nghe T5 (speak() chung cung da la en-US theo quyet parent 22:59 22/12). */
-function speakT5(text, rate, onend) { try { ttsSpeak(text, "en-US", rate, onend); } catch (e) {} } /* TTS robust 24/12: chon voice + fallback audio */
+function speakT5(text, rate, onend, silent) { try { ttsSpeak(text, "en-US", rate, onend, silent); } catch (e) {} } /* TTS robust 24/12: chon voice + fallback audio */
 /* v126: doc cau tieng Trung phai dung giong zh-CN (zhSpeak), khong dung giong en-GB. */
 function hasCJK(s) { return /[\u3400-\u9FFF\uF900-\uFAFF]/.test(String(s || "")); }
-function speakAuto(text, rate, onend) { if (hasCJK(text)) zhSpeak(text, rate, onend); else if (/[\uAC00-\uD7A3]/.test(String(text || ""))) tpSpeak(text, rate, onend); else speak(text, rate, onend); } /* v186 U9: cau Han doc bang ko-KR (truoc day roi ve en-GB) */
+function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) zhSpeak(text, rate, onend, silent); else if (/[\uAC00-\uD7A3]/.test(String(text || ""))) tpSpeak(text, rate, onend, silent); else speak(text, rate, onend, silent, overrideKey); } /* v186 U9: cau Han doc bang ko-KR (truoc day roi ve en-GB); overrideKey (GĐ2 D-S2-02): key "bank|tu" cho per-card audio override, chi dung cho tieng Anh (speak) */
 /* v292 PRONUNCIADA — Chấm phát âm từng âm vị, chạy ngay trong trình duyệt.
    Copy logic loader/scorer/đồng hồ/checkPass của trang thử đã kiểm
    (scratch-pronunciada/test-page-hf/test.html), chuyển sang phong cách web:
@@ -8763,7 +8779,7 @@ function zhStrokeStage(han) {
   try {
     var sets = (typeof zhSets === "function") ? zhSets() : [];
     for (var i = 0; i < sets.length; i++) {
-      var cards = sets[i].cards || [];
+      var cards = (sets[i].set && sets[i].set.cards) || []; /* GĐ2 B-S3-03: SUA 25/12 — descriptor zhSets() de cards o d.set.cards, khong phai d.cards (truoc day sets[i].cards luon undefined -> tra null cho moi chu). */
       for (var j = 0; j < cards.length; j++) if (cards[j].han === han) return sets[i].stage;
     }
   } catch (e) {}
@@ -9156,16 +9172,14 @@ function syncAppFrame() {
   $$("#sbTrackSwitch [data-track-switch]").forEach(function (b) {
     b.classList.toggle("on", b.dataset.trackSwitch === state.track);
   });
-  /* v311 PHONE-1 muc 3a (Linh 06:53 21/12 — nut ngon ngu chi o trang chinh):
-     #topTrackBar CHI HIEN o tab Bat dau (curTab home, khong bai hoc, khong man
-     chao/gioi thieu/khoi phuc); an o moi man khac — doi ngon ngu o man khac van
-     co qua thanh ben (drawer). CSS cu chi an o landing/lesson-vocab (dong 193)
-     nen phai toggle bang JS o day (syncAppFrame chay dau moi render).
-     SUA 24/12 hotfix 7 (Linh 21:07 24/12): hien o MOI man chinh (bo curTab ===
-     "home" o dong duoi) — Linh khong thay cac track khac o man The gioi cap do
-     vi hang track chi hien o Bat dau; ghi chu "doi qua thanh ben" o tren la SAI
-     (thanh ben khong co nut doi track). Van an khi: bai hoc, landing, intro,
-     khoi phuc. */
+  /* v311 PHONE-1 muc 3a (Linh 06:53 21/12) + SUA 24/12 hotfix 7 (Linh 21:07 24/12):
+     #topTrackBar HIEN o MOI man chinh (khong chi tab Bat dau — da bo dieu kien
+     curTab === "home" o dong duoi); hang chon track la duong doi track duy nhat
+     trong app (thanh ben khong co nut doi track). Van AN khi: bai hoc, landing,
+     intro, khoi phuc. CSS cu chi an o landing/lesson-vocab (dong 193) nen phai
+     toggle bang JS o day (syncAppFrame chay dau moi render).
+     GĐ2 UI 25/12 (D3A-S3-03/C-S3-03): viet lai comment nay — ban cu ghi "chi hien
+     o tab Bat dau / doi qua thanh ben" la SAI sau hotfix 7, da xoa. */
   try {
     var __ttb = document.getElementById("topTrackBar");
     if (__ttb) {
@@ -9444,7 +9458,7 @@ function viewStandards(app) {
   var html = trackSwitchHTML() + '<div class="card"><h2 style="font-size:28px">📏 Chuẩn tham chiếu</h2>'
     + '<p class="mut">Bảng tra cứu duy nhất của web: quy đổi điểm, chuẩn từng kỳ thi, format thi và nguồn nội dung.</p>'
     + '<details class="card" id="stdConv" open><summary><b>🔢 Bảng quy đổi</b></summary>'
-    + '<p>Bảng quy đổi điểm thô → band đầy đủ (Nghe/Đọc, thang 40 câu) xem ở tab Trợ giúp → Cách tính điểm. <button class="btn" id="stdScoreLink">Mở Cách tính điểm →</button></p>'
+    + '<p>Bảng quy đổi điểm thô → band đầy đủ (Nghe/Đọc, thang 40 câu) xem ở tab Trợ giúp → Cách tính điểm. <button class="btn btn-primary" id="stdScoreLink">Mở Cách tính điểm →</button></p>'
     + '<p><b>Quy đổi sang CEFR (tham khảo):</b></p>'
     + cefrConvAllHTML()
     + '</details>'
@@ -13042,7 +13056,7 @@ function trackCurrentScope89() {
   var stageIdx = 0;
   if (nx) stageIdx = isTc ? tcStepStage(nx.id) : tpStepStage(nx.id);
   var stg = (isTc ? TC_STAGES : TP_STAGES)[stageIdx] || { steps: [], title: "", score: 0 };
-  var learnKinds = isTc ? ["vocab", "gram", "listen", "read", "speak", "write"] : ["hangul", "vocab", "gram", "listen", "read", "write"]; /* v127: TC them speak; v152 S15: TC them write */
+  var learnKinds = isTc ? ["vocab", "gram", "listen", "read", "speak", "write"] : ["hangul", "vocab", "gram", "listen", "read", "write", "stroke"]; /* v127: TC them speak; v152 S15: TC them write; GĐ2 B-S3-03 25/12: TP them "stroke" (buoc Viet chu st0) */
   var meta = isTc ? tcStepMeta : tpStepMeta;
   var doneMap = isTc ? (state.tcDone || {}) : (state.tpDone || {});
   var learnIds = (stg.steps || []).filter(function (id) { var m = meta(id); return m && learnKinds.indexOf(m.kind) >= 0; });
@@ -13519,7 +13533,7 @@ function U12_stageBars() {
       var stages = isTc ? TC_STAGES : TP_STAGES;
       var meta = isTc ? tcStepMeta : tpStepMeta;
       var doneMap = isTc ? (state.tcDone || {}) : (state.tpDone || {});
-      var kinds = isTc ? ["vocab", "gram", "listen", "read", "speak", "write"] : ["hangul", "vocab", "gram", "listen", "read", "write"];
+      var kinds = isTc ? ["vocab", "gram", "listen", "read", "speak", "write"] : ["hangul", "vocab", "gram", "listen", "read", "write", "stroke"]; /* GĐ2 B-S3-03 25/12: TP them "stroke" (buoc Viet chu st0) */
       stages.forEach(function (stg, si) {
         var ids = (stg.steps || []).filter(function (id) { var m = meta(id); return m && kinds.indexOf(m.kind) >= 0; });
         var dn = ids.filter(function (id) { return doneMap[id]; }).length;
@@ -19569,9 +19583,9 @@ function fcStart(l, mode, wrongItems) {
     correctFirst: 0, timer: null, wrong: [], score: null };
   return true;
 }
-function fcSpeakWord(it) {
+function fcSpeakWord(it, silent) { /* silent=true (GĐ2 UI 25/12, D3A-S2-01): phat am TU DONG — loi thi im lang, khong toast; mac dinh (nguoi hoc bam nut "Nghe lai") thi toast bao loi nhu cu */
   if (fcIsMuted()) return;
-  try { speakAuto(it.bank === "zh" ? it.card.han : it.card.w); } catch (e) {}
+  try { var w = it.bank === "zh" ? it.card.han : it.card.w; speakAuto(w, undefined, undefined, silent, (it.bank || "") + "|" + String(w || "").toLowerCase()); } catch (e) {} /* GĐ2 D-S2-02: truyen key "bank|tu" cho per-card audio override (vd tc|live -> live__laiv.mp3) */
 }
 function fcAnswer(l, picked) {
   var fc = l.fc; if (!fc || fc.answered) return;
@@ -19587,7 +19601,7 @@ function fcAnswer(l, picked) {
     if (fc.mode === "main") fcGrade(it, ok); /* chỉ phiên chính chấm SRS */
     if (it.fresh) { var day = fcDayNorm(); day.newN = (day.newN || 0) + 1; try { saveState(); } catch (e) {} }
   }
-  fcSpeakWord(it); /* TTS tự phát SAU khi trả lời — CHƯA KIỂM trên điện thoại thật (GD1 R5). */
+  fcSpeakWord(it, true); /* GĐ2 UI 25/12 (D3A-S2-01): TTS tự phát SAU khi trả lời — lỗi thì im lặng, chỉ toast khi người học bấm "Nghe lại". */
   /* Hotfix 24/12: KHÔNG tự chuyển sau khi trả lời — thẻ ở lại màn hình hiện đáp án đúng + nút "Nghe lại" + "Tiếp →" cho tới khi người học tự bấm "Tiếp". */
   if (fc.timer) { clearTimeout(fc.timer); fc.timer = null; }
   render();
@@ -19825,7 +19839,7 @@ function renderFcStudy(app, l) {
   if (lb) lb.onclick = function () { fcSpeakWord(it); };
   var gb = document.getElementById("fcStudyGotBtn");
   if (gb) gb.onclick = function () { it.studied = true; render(); };
-  fcSpeakWord(it); /* thử phát tự động — tôn trọng fcMuted; CHƯA KIỂM trên điện thoại thật */
+  fcSpeakWord(it, true); /* GĐ2 UI 25/12 (D3A-S2-01): thử phát tự động khi hiện thẻ học — lỗi thì im lặng, chỉ toast khi người học bấm "Nghe lại". */
 }
 function renderFlashcardSession(app, l) {
   var track = (typeof state !== "undefined" && state.track) || "en";
@@ -33642,7 +33656,7 @@ function normZh() {
   if (!Array.isArray(state.t5Skipped)) state.t5Skipped = [];
   if (!state.t5FixedKeys || typeof state.t5FixedKeys !== "object") state.t5FixedKeys = {};
 }
-function zhSpeak(text, rate, onend) { try { ttsSpeak(text, "zh-CN", rate || 0.85, onend); } catch (e) {} } /* v126: them rate/onend cho bai nghe chep + podcast tieng Trung; TTS robust 24/12 */
+function zhSpeak(text, rate, onend, silent) { try { ttsSpeak(text, "zh-CN", rate || 0.85, onend, silent); } catch (e) {} } /* v126: them rate/onend cho bai nghe chep + podcast tieng Trung; TTS robust 24/12 */
 /* v300 N13: bo chon track 5 nut o dau moi tab — DOI RA TRANG CHINH (syncAppFrame,
    #sbTrackSwitch, 1 cho duy nhat, moi tab). Ham giu lai tra "" de 20+ cho goi
    khong can sua; wireTrackSwitch() van noi cac nut [data-track-switch] o thanh ngang tren trang chinh (#topTrackBar).
@@ -34005,6 +34019,33 @@ function zhStageModuleHTML(stage) {
    -> noi -> nhap vai -> viet cua dung chang do, roi moi sang chang ke.
    Dung lai zhDone san co (khoa zhGram:/zhRead:/zhListen:/zhSpeak:/zhRole:/
    zhWrite:) nen khong can khoa state moi, khong doi sync. */
+/* GĐ2 B-S3-03 25/12: chu viet theo chang (tinh 1 lan, cache lai) — chu thuoc chang neu xuat hien trong tu vung chang do (tim theo chu cai trong tu, ke ca tu ghep). Ghi chu: zhStrokeStage() chi khop the don (han === chu) nen tra null cho hau het chu (vd "我" trong "我们") — khong dung duoc o day; ham nay thay the bang quet tu vung. Mot chu co the xuat hien o nhieu chang (dem theo chang). */
+var __zhStrokeCharsByStage = null;
+function zhStrokeCharsForStage(stage) {
+  if (!__zhStrokeCharsByStage) {
+    __zhStrokeCharsByStage = {};
+    var strokeByHan = {};
+    (typeof zhStrokesList === "function" ? zhStrokesList() : []).forEach(function (e) { if (e && e.han) strokeByHan[e.han] = e; });
+    var seenByStage = {};
+    var sets = [];
+    try { sets = (typeof zhSets === "function") ? zhSets() : []; } catch (e) { sets = []; }
+    sets.forEach(function (d) {
+      var st = d && d.stage;
+      if (!st) return;
+      var cards = (d.set && d.set.cards) || [];
+      var seen = seenByStage[st] || (seenByStage[st] = {});
+      var arr = __zhStrokeCharsByStage[st] || (__zhStrokeCharsByStage[st] = []);
+      cards.forEach(function (c) {
+        String(c.han || "").split("").forEach(function (ch) {
+          if (!strokeByHan[ch] || seen[ch]) return;
+          seen[ch] = true;
+          arr.push(strokeByHan[ch]);
+        });
+      });
+    });
+  }
+  return __zhStrokeCharsByStage[stage] || [];
+}
 function zhStageSeq(stage) {
   var out = [];
   var pushVocab = function (d) { out.push({ done: zhSetDone(d), target: { kind: "zhLesson", title: d.set.topic, type: "Tiếng Trung · Từ vựng chặng " + d.stage, lesson: { type: "zhVocab", setKey: d.key, idx: d.idx } } }); };
@@ -34018,6 +34059,13 @@ function zhStageSeq(stage) {
   (ZH_SPEAK || []).forEach(function (r, i) { if (r.stage === stage) out.push({ done: zhModDone("zhSpeak", r.id), target: { kind: "zhLesson", title: "Nói: " + r.title, type: "Tiếng Trung · Nói chặng " + stage, lesson: { type: "zhSpeak", idx: i } } }); });
   (ZH_ROLE || []).forEach(function (r, i) { if (r.stage === stage) out.push({ done: zhModDone("zhRole", r.id), target: { kind: "zhLesson", title: "Nhập vai: " + r.title, type: "Tiếng Trung · Nhập vai chặng " + stage, lesson: { type: "zhRole", idx: i } } }); });
   (ZH_WRITE || []).forEach(function (r, i) { if (r.stage === stage) out.push({ done: zhModDone("zhWrite", r.id), target: { kind: "zhLesson", title: "Viết: " + r.title, type: "Tiếng Trung · Viết chặng " + stage, lesson: { type: "zhWrite", idx: i } } }); });
+  /* GĐ2 B-S3-03 25/12: buoc Viet chu moi chang — mo bai viet cua chu dau chang; la buoc gioi thieu/lam quen (discovery): danh dau xong khi mo qua zhOpenTarget de khong chan "Ban dang o day" (nguoi hoc tap viet tung chu trong the Viet chu o tab Luyen tap). IIFE vong pha duoi xem day la loai la nen giu o cuoi, dung thu tu cu (truoc buoc kiem tra cuoi chang). So chu = so chu co so do net xuat hien trong tu vung chang do (mot chu co the xuat hien o nhieu chang). */
+  (function () {
+    var chars = zhStrokeCharsForStage(stage);
+    if (!chars.length) return;
+    var first = chars[0];
+    out.push({ done: zhModDone("zhStroke", "stage" + stage), target: { kind: "zhLesson", title: "Viết chữ chặng " + stage + " (" + chars.length + " chữ)", type: "Tiếng Trung · Viết chữ chặng " + stage, lesson: { type: "zhStroke", han: first.han, idx: "stroke" + stage, stage: stage } } });
+  })();
   /* v266 Sóng 3 (X1): bước kiểm tra cuối chặng — theo mẫu check cuối chặng
      TC/TP: là bước cuối trong chuỗi học của chặng, mở khi xong 80% bước học.
      done = đã qua kiểm tra cuối chặng. IIFE vòng pha dưới gom loại lạ về cuối
@@ -34378,7 +34426,16 @@ function zhSessionTarget() {
   if (!state.zhDone["hskk:elem"]) return { kind: "zhLesson", title: "Luyện HSKK Sơ cấp (đủ 3 phần)", type: "Tiếng Trung · HSKK", lesson: { type: "zhHskk" } };
   return { kind: "zhLesson", title: "Ôn lại mạch pinyin chặng 1", type: "Tiếng Trung · Ôn tập", lesson: { type: "zhPh", idx: 0 } };
 }
-function zhOpenTarget(t) { if (t && t.kind === "zhLesson") openLesson(t.lesson); }
+function zhOpenTarget(t) {
+  if (t && t.kind === "zhLesson") {
+    /* GĐ2 B-S3-03 25/12: mo buoc Viet chu tu lo trinh thi danh dau xong buoc Viet chu cua chang do (buoc gioi thieu/lam quen — chi duong mo tu lo trinh moi co lesson.stage; mo tu tu dien/tab Luyen tap khong co stage nen khong danh dau). */
+    if (t.lesson && t.lesson.type === "zhStroke" && typeof t.lesson.stage === "number") {
+      try { if (typeof zhAwardOnce === "function") zhAwardOnce("zhStroke:stage" + t.lesson.stage); } catch (e) {}
+      try { if (typeof saveState === "function") saveState(); } catch (e) {}
+    }
+    openLesson(t.lesson);
+  }
+}
 function zhAwardOnce(key) {
   if (!state.zhDone[key]) { state.zhDone[key] = true; if (String(key).indexOf("ph:") !== 0) logStepDone(); if (String(key).indexOf("ph:") !== 0) { try { DaySum_logStep("zh", DaySum_zhTitleForKey(key)); } catch (e) {} } /* v215 (5b) */ /* v161: buoc pinyin (ph:) nam ngoai zhStageSeq nen khong dem vao toc do */ awardXp(10); saveState(); return true; }
   return false;
@@ -34443,6 +34500,18 @@ function zhSeqNodeHTML(it, stage, opts) {
   if (ls.type === "zhPh") return zhPhNodeHTML(ls.idx, { gateway: true, compact: !!(opts && opts.compact) });
   /* v266 Sóng 3 (X1): nút kiểm tra cuối chặng trong chuỗi học. */
   if (ls.type === "zhChapterTest") return zhChapterTestNodeHTML(ls.idx, opts);
+  /* GĐ2 B-S3-03 25/12: nút Viết chữ của chặng trong chuỗi học — truoc day
+     zhSeqNodeHTML khong co case zhStroke nen node chi dem vao tien do/cong 80%
+     ma khong hien nut nao trong lo trinh (ui_fix dom=147 exp=148). Nut co
+     data-zhstrokenode="<idx>" (vd "stroke1") de test doi chieu theo MODKIND;
+     bam thi mo bai viet qua zhOpenTarget (danh dau xong khi mo tu lo trinh). */
+  if (ls.type === "zhStroke") {
+    var markS = null; try { markS = zhNodeMark({ type: "zhStroke", idx: ls.idx }); } catch (e) {}
+    var stS = markS || (it.done ? "done" : "future");
+    var stTxtS = stS === "done" ? "Đã xong" : stS === "cur" ? "Đang học · 📍 Bạn đang ở đây" : stS === "next" ? "Bấm để học" : "Chưa tới";
+    var flagsS = stS === "next" ? '<span class="chip cl-flag">Tiếp theo</span>' : "";
+    return '<button class="path-node ' + (stS === "next" ? "future" : stS) + '" data-zhstrokenode="' + ls.idx + '"><span class="dotwrap"><span class="dot">✍️</span></span><span><span class="pn-title">' + esc(it.target.title) + '</span><br><span class="pn-type">Tiếng Trung · Viết chữ chặng ' + stage + '</span><br><span class="pn-st">' + stTxtS + '</span>' + flagsS + '</span></button>';
+  }
   var ARR = { zhGram: ZH_GRAMMAR, zhRead: ZH_READING, zhListen: ZH_LISTENING, zhSpeak: ZH_SPEAK, zhRole: ZH_ROLE, zhWrite: ZH_WRITE, zhRad: ZH_RADICAL_STEPS };
   var arr = ARR[ls.type];
   return arr && arr[ls.idx] ? zhModNodeHTML(ls.type, ls.idx, arr[ls.idx], stage, opts) : "";
@@ -34656,6 +34725,8 @@ function wireZhMap(scope) {
   (scope || document).querySelectorAll("[data-zhrole]").forEach(function (b) { b.onclick = function () { openLesson({ type: "zhRole", idx: +b.dataset.zhrole }); }; });
   (scope || document).querySelectorAll("[data-zhwrite]").forEach(function (b) { b.onclick = function () { openLesson({ type: "zhWrite", idx: +b.dataset.zhwrite }); }; });
   (scope || document).querySelectorAll("[data-zhchaptertest]").forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); openLesson({ type: "zhChapterTest", stage: +b.dataset.zhchaptertest }); }; });
+  /* GĐ2 B-S3-03 25/12: nut Viet chu trong lo trinh — mo qua zhOpenTarget de danh dau xong buoc khi mo tu lo trinh (nhu zhOpenTarget hook). */
+  (scope || document).querySelectorAll("[data-zhstrokenode]").forEach(function (b) { b.onclick = function () { var idx = b.dataset.zhstrokenode; for (var st = 1; st <= 6; st++) { var seq = zhStageSeq(st); for (var i = 0; i < seq.length; i++) { var ls = seq[i].target && seq[i].target.lesson; if (ls && ls.type === "zhStroke" && ls.idx === idx) { zhOpenTarget(seq[i].target); return; } } } }; });
   msWire(scope);
   (scope || document).querySelectorAll("[data-zhmock]").forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); openLesson({ type: "zhMock", hsk: +b.dataset.zhmock }); }; });
   (scope || document).querySelectorAll("[data-zhbridge]").forEach(function (b) { b.onclick = function () {
@@ -41661,7 +41732,7 @@ function viewReviewT5(app) {
 /* cấp thi thử chỉ là ước lượng nội bộ (tổng 200: từ 140 = cấp 2, 80–139 = cấp 1), KHÔNG phải bảng chính thức. */
 /* TOPIK II cấp 3–6: có lộ trình đầy đủ — mỗi cấp một chặng (TP_STAGE_EXPAND16_L3–L6: từ vựng/ngữ pháp/nghe/đọc/viết + kiểm tra cuối cấp + thi thử); xem thêm TP_WRITE 63–70. */
 var tpMockTimer = null;
-function tpSpeak(text, rate, onend) { try { ttsSpeak(text, "ko-KR", rate || 0.85, onend); } catch (e) {} } /* v131: them rate cho nut nghe cham "oc sen" 0,5x o man chi tiet am tiet; v139 (M7): them onend cho workspace tu dong sang cau; TTS robust 24/12 */
+function tpSpeak(text, rate, onend, silent) { try { ttsSpeak(text, "ko-KR", rate || 0.85, onend, silent); } catch (e) {} } /* v131: them rate cho nut nghe cham "oc sen" 0,5x o man chi tiet am tiet; v139 (M7): them onend cho workspace tu dong sang cau; TTS robust 24/12 */
 function tpNorm() {
   if (!state.tpFixedKeys || typeof state.tpFixedKeys !== "object") state.tpFixedKeys = {};
   tcTpFixedBackfill("tp");
@@ -41676,6 +41747,8 @@ function tpNorm() {
 }
 function tpStepMeta(id) {
   var k = String(id || "")[0], n = parseInt(String(id || "").slice(1), 10);
+  /* GĐ2 B-S3-03 25/12: buoc Viet chu Hangul — kiem ID chinh xac truoc khi tach theo chu cai dau (vi "st0" bat dau bang "s" nhu buoc Noi). */
+  if (id === "st0") return { kind: "stroke", title: "Viết chữ Hangul: 40 chữ cái + 25 âm tiết mẫu", ref: 0 };
   if (k === "h") { var h = (typeof TP_HANGUL !== "undefined") ? TP_HANGUL[n] : null; return h ? { kind: "hangul", title: "Hangul: " + h.title, ref: n } : null; }
   if (k === "v") { var s = (typeof TP_VOCAB !== "undefined") ? TP_VOCAB[n] : null; return s ? { kind: "vocab", title: "Từ vựng: " + s.topic, ref: n } : null; }
   if (k === "g") { var g = (typeof TP_GRAMMAR !== "undefined") ? TP_GRAMMAR[n] : null; return g ? { kind: "gram", title: (g.cat === "honorific" ? "Kính ngữ: " : g.cat === "idiom" ? "Thành ngữ: " : "Ngữ pháp: ") + g.name, ref: n } : null; } /* v195: tien to tieu de theo cat (honorific/idiom) */
@@ -42073,6 +42146,26 @@ function tpOpenStep(id, backTab) {
   var app = document.getElementById("app"); if (!app) return;
   var back = backTab || "practice";
   var skipBanner = tpSkipBanner(id);
+  /* GĐ2 B-S3-03 25/12: buoc Viet chu Hangul — buoc gioi thieu/lam quen (discovery): mo the Viet chu o tab Luyen tap, danh dau xong khi mo de khong chan lo trinh (nguoi hoc quay lai the bat cu luc nao tu tab Luyen tap). */
+  if (m.kind === "stroke") {
+    try { tpMarkDone(id); } catch (e) {}
+    go("practice");
+    /* GĐ2 B-S3-03: the Viet chu (tpStrokeCard) nam trong cum G3, bi lazy-park
+       (practiceLazyParkClusters) khi cum dong — phai khoi phuc + mo G3 truoc
+       roi moi cuon toi the (mau practiceMockTopGo). */
+    setTimeout(function () {
+      try {
+        var g3 = document.querySelector('#app details.g1-cluster[data-g6="G3"]');
+        if (g3) {
+          if (typeof practiceLazyRestoreCluster === "function") practiceLazyRestoreCluster(g3);
+          g3.open = true;
+        }
+        var el = document.getElementById("tpStrokeCard");
+        if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (e2) {}
+    }, 80);
+    return;
+  }
   if (m.kind === "hangul") {
     var h = TP_HANGUL[m.ref];
     var html = tpBackBtnHTML(back) + skipBanner + '<section class="card"><p class="eyebrow">TOPIK · HANGUL · HỌC THEO THỨ TỰ</p><h2>' + esc(h.title) + '</h2><p class="mut">' + h.items.length + ' mục. Học theo thứ tự: bài sau chỉ mở khi xong bài trước. Bấm vào từng mục để hiện cách đọc và ví dụ, bấm 🔊 để nghe tiếng Hàn bằng giọng máy.</p><p class="mut">Nghe giọng máy ở từng mục (bấm 🔊); luyện khẩu hình theo mô tả cách đọc, rồi vào bài âm để xem video và đọc to.</p><p><button class="btn" id="tpHangulPronMap">🎤 Vào bài âm 49 âm + 2 bài ghép →</button></p>';
