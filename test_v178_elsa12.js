@@ -191,7 +191,7 @@ async function runFullSession(w, track, answers) {
 (async function () {
   const w = loadWindow(true);
   check("C0 EVAL_OK (không lỗi cú pháp khi nạp window)", w.__evalErr === "", w.__evalErr);
-  check("C1 sw.js CACHE_VERSION là ielts-cache-v329; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v329"') >= 0);
+  check("C1 sw.js CACHE_VERSION là ielts-cache-v330; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v330"') >= 0);
   check("C2 không có chuỗi cấm QT-09 trong index.html", fs.readFileSync(path.join(DIR, "index.html"), "utf8").indexOf("Wav2Vec"+"2") < 0);
 
   /* ---------- Kiểm hàm đo/thống kê/stress trực tiếp (đơn vị thật) ---------- */

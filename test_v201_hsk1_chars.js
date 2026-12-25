@@ -283,7 +283,7 @@ const exOk286 = (got, want) => typeof want === "string" && want.replace("，值�
 const useSpiral286 = (got, want) => (typeof got === "string" && got.indexOf("Ôn xoắn ốc") === 0 && (want === undefined || want === null)) || (typeof got === "string" && typeof want === "string" && got.indexOf(want + " Ôn xoắn ốc: ") === 0);
 /* SUA 09/12 v287 F-C L14: chap nhan ghi chu "Phân biệt: " append vao `use` — note-only (want rong, got == note) hoac append (got == want + " " + note); chi khi want goc khong co "Phân biệt: " (tien le normL14Use test_v211_pron_lock.js). */
 const useL14Ok286 = (got, want) => typeof got === "string" && got.indexOf("Phân biệt: ") >= 0 && !(typeof want === "string" && want.indexOf("Phân biệt: ") >= 0) && ((want === undefined || want === null) ? got.indexOf("Phân biệt: ") === 0 : got.indexOf(want + " Phân biệt: ") === 0);
-const fieldOk286 = (set, card, f, got, want) => got === want || V286_FIX[set + ":" + card + ":" + f] === got || V301_FIX[set + ":" + card + ":" + f] === got || V316_FIX[set + ":" + card + ":" + f] === got || (f === "vi" && viOk286(got, want)) || (f === "ex" && exOk286(got, want)) || (f === "use" && useSpiral286(got, want)) || (f === "use" && useL14Ok286(got, want));
+const fieldOk286 = (set, card, f, got, want) => got === want || V286_FIX[set + ":" + card + ":" + f] === got || V301_FIX[set + ":" + card + ":" + f] === got || V316_FIX[set + ":" + card + ":" + f] === got || V317_FIX[set + ":" + card + ":" + f] === got || (f === "vi" && viOk286(got, want)) || (f === "ex" && exOk286(got, want)) || (f === "use" && useSpiral286(got, want)) || (f === "use" && useL14Ok286(got, want));
 /* SUA v214 (e)+(b): dedup xoa 530 the trung + (b) them 500 the moi — the cu KHONG
    con dung vi tri cu. Check merge-aware theo hsk6_merge_log.json (332 muc, da
    xac minh 332/332 bang backup lam goc): bo qua the da xoa; vi tri moi cua the
@@ -300,6 +300,8 @@ const fieldOk286 = (set, card, f, got, want) => got === want || V286_FIX[set + "
 const V301_FIX = JSON.parse(fs.readFileSync(path.join(DIR, "v301_fix_v201.json"), "utf8"));
 /* SUA 24/12 v316: + V316_FIX (v316_fix_v201.json, 2.253 gia tri use/err do WR-ZH dien tren the cu, sinh tu dump merge-aware scratch-v316/gd3-fix/v201_diffs_v316.json — khong go tay; doi chieu tung gia tri voi edits WR-ZH theo danh tinh day du the (han+pinyin+vi+col+ex -> wl idx -> edit): 2.253/2.253 khop, 0 sot, 0 lech; chi use/err, 0 diff truong khac. Khoa = toa do BACKUP set:card:field, nhu V301_FIX.) */
 const V316_FIX = JSON.parse(fs.readFileSync(path.join(DIR, "v316_fix_v201.json"), "utf8"));
+/* SUA 25/12 GĐ2: + V317_FIX (v317_fix_v201.json, 162 gia tri use do GĐ2 B-S2-01 viet lai tren the cu, sinh tu dump merge-aware V201_DUMP_DIFFS=1 scratch-v317/dodot2/INTEGRATION/v201_diffs_gd2.json — khong go tay; doi chieu tung gia tri voi fixes_s201.json cua worker Noi dung theo (han, newUse): 162/162 khop, 0 sot, 0 lech; chi use, 0 diff truong khac. Khoa = toa do BACKUP set:card:field, nhu V301_FIX/V316_FIX.) */
+const V317_FIX = JSON.parse(fs.readFileSync(path.join(DIR, "v317_fix_v201.json"), "utf8"));
 const mergeLog = JSON.parse(fs.readFileSync(path.join(DIR, "hsk6_merge_log.json"), "utf8"));
 /* SUA 09/12 v287 (v202): tap note L14 (1.617 note "Phân biệt: ", op note trong l14_edits_v287.json) de strip
    dung ghi chu append vao use — ca dang tho (") va dang escape (\") trong dong rest (6 note co dau "). */
@@ -5127,6 +5129,16 @@ function restLines202(lines, sets) {
 let bakRest202 = restLines202(bl202f, bakSets202);
 let curRest202 = restLines202(cl202f, curSets202);
 [bakRest202, curRest202] = stripV286Rest(bakRest202, curRest202);
+/* SUA 25/12 GĐ2 B-S3-03: dong rest TP_STAGES[0] (Hangul) them buoc "st0" (Viet chu) + comment GĐ2 — chuan hoa ve dang BAK de so rest chi con r/ipa/pinyin. Chi ap cho dong co title Hangul + steps (1 dong duy nhat). Ly do phai bo ca b0/o0-o3: V266_LINE_REPLACE von doi dong 13 buoc (co b0/o0-o3) ve dong BAK 8 buoc, nhung dong GĐ2 co them "st0" + comment nen khong khop khoa V266 nua; V317 bo luon "st0" + comment + b0/o0-o3 de ve thang dang BAK. */
+const V317_NORM_ST0 = (L) => {
+  if (L.indexOf("Hangul") < 0 || L.indexOf("steps:") < 0) return L;
+  let t = L.replace(/"st0",\s*/g, "");
+  t = t.replace(/"b0",\s*/g, "");
+  t = t.replace(/"o0","o1","o2","o3",\s*/g, "");
+  t = t.replace(/\/\*GĐ2B-S3-03[^*]*\*\//g, "");
+  return t;
+};
+curRest202 = curRest202.map(V317_NORM_ST0);
 /* SUA 24/12 v316: chuan hoa use/err/col khoi ca 2 phia dong rest truoc khi so vi tri
    (v316 dien use/err/col cho 18.428 the — dong the dai nhieu the (varREP, push.apply)
    chua ca the moi dien lan the da co use/err tu truoc nen strip 1 phia co guard
@@ -5190,7 +5202,7 @@ t = appTxt(w);
 check("ZH kiểm tra nhanh set 36 hiện tổng /24 (SUA 23/11 v243: +1 the; SUA 21/11 v231: bo cu 38 -> bo moi 36 sau gop v230)", t.includes("/24"));
 
 /* ---- (f)+(g) cache + chuỗi cấm ---- */
-check("sw.js cache v268 (SUA v268: bump cache v267 -> v268; SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263); SUA 04/12 v281: cache v280->v281; SUA 05/12 v282: cache v281->v282; SUA 05/12 v283: cache v282->v283; SUA 05/12 v284: cache v283->v284; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v329"), "");
+check("sw.js cache v268 (SUA v268: bump cache v267 -> v268; SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263); SUA 04/12 v281: cache v280->v281; SUA 05/12 v282: cache v281->v282; SUA 05/12 v283: cache v282->v283; SUA 05/12 v284: cache v283->v284; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v330"), "");
 check("Wav2Vec2 = 0 (index)", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (content-new)", (cnSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (sw)", (swSrc.match(/Wav2Vec2/g) || []).length === 0);

@@ -46,8 +46,8 @@ function makeWindow(cnPath) {
 }
 
 /* (A) Cache + chuoi cam. */
-check("A1 sw.js CACHE_VERSION = ielts-cache-v329; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v329"/.test(swSrc));
-check("A2 sw.js chi co 1 ten cache v269 (khong con v268); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v329/g) || []).length === 1);
+check("A1 sw.js CACHE_VERSION = ielts-cache-v330; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v330"/.test(swSrc));
+check("A2 sw.js chi co 1 ten cache v269 (khong con v268); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v330/g) || []).length === 1);
 check("A3 khong co chuoi cam Wav2Vec2", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0 && (contentNewSrc.match(/Wav2Vec2/g) || []).length === 0);
 
 const w = makeWindow(path.join(DIR, "content-new.js"));
@@ -90,7 +90,7 @@ check("D3 0 bo rong", emptySets.length === 0, JSON.stringify(emptySets));
 
 /* (E) zhStageSeq. */
 const seqLens = [1, 2, 3, 4, 5, 6].map(st => w.zhStageSeq(st).length);
-check("E1 zhStageSeq 148/174/203/227/261/284 (tong 1.297); SUA 21/12 v311: chang 1 138->148 (+10 bai Doc/Nghe L-08), tong 1287->1297; SUA 19/12 v308: chang 1 136->138 (+2 buoc zhRad), tong 1285->1287 (SUA 05/12 v284: chang 3 202->203, chang 4 226->227 do +1 doan Nghe moi moi chang) (SUA 05/12 v283: tong 1.217->1.283 do V13 + van hoa S4; SUA 01/12 v270 V13: tong 1.212->1.217 do +5 bai Doc — chang 1 +2, chang 2 +1, chang 5 +2) (SUA 01/12 v269: chang 1 132->133 do +1 buoc gateway Pinyin; SUA v268 V13+L11: +3/+0/+2/+2/+5/+4 buoc Doc/Noi/Nhap vai moi; SUA 28/11 v266: +1 buoc kiem tra cuoi chang/chang + bai Doc/Nghe/Viet moi; SUA 23/11 v244: chang 2 164->167, chang 3 182->184 do +5 muc ngu phap moi v244-l2-52/53/54, v244-l3-47/48)", JSON.stringify(seqLens) === JSON.stringify([148, 174, 203, 227, 261, 284]), "got " + JSON.stringify(seqLens));
+check("E1 zhStageSeq 149/175/204/228/262/285 (tong 1.303); SUA 21/12 v311: chang 1 138->148 (+10 bai Doc/Nghe L-08), tong 1287->1297; SUA 19/12 v308: chang 1 136->138 (+2 buoc zhRad), tong 1285->1287 (SUA 05/12 v284: chang 3 202->203, chang 4 226->227 do +1 doan Nghe moi moi chang) (SUA 05/12 v283: tong 1.217->1.283 do V13 + van hoa S4; SUA 01/12 v270 V13: tong 1.212->1.217 do +5 bai Doc — chang 1 +2, chang 2 +1, chang 5 +2) (SUA 01/12 v269: chang 1 132->133 do +1 buoc gateway Pinyin; SUA v268 V13+L11: +3/+0/+2/+2/+5/+4 buoc Doc/Noi/Nhap vai moi; SUA 28/11 v266: +1 buoc kiem tra cuoi chang/chang + bai Doc/Nghe/Viet moi; SUA 23/11 v244: chang 2 164->167, chang 3 182->184 do +5 muc ngu phap moi v244-l2-52/53/54, v244-l3-47/48)", JSON.stringify(seqLens) === JSON.stringify([149, 175, 204, 228, 262, 285]), "got " + JSON.stringify(seqLens));
 
 /* (F) Migration tren state gia (chi so cu). */
 function clone(o) { return JSON.parse(JSON.stringify(o)); }

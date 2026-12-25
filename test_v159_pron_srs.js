@@ -156,7 +156,7 @@ async function runDiag(w, track, txs) {
 
 (async function () {
   const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("cache v159 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v329"') >= 0);
+  check("cache v159 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v330"') >= 0);
   check("luat SRS dung chung RB_INTERVALS 1-3-7-14-30",
     JSON.stringify(JSON.parse(JSON.stringify([1, 3, 7, 14, 30]))) === "[1,3,7,14,30]");
 

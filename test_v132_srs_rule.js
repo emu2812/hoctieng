@@ -37,7 +37,7 @@ check("B3-new van giu lich on gian cach (SUA 13/12 v300 D N11: 'Ôn theo lịch 
 
 // ---------- C. Khong dong cham M2 + cache ----------
 check("C1-M2 da sua (SUA v138): '4–5 tiêu chí' = 0, dung 'AI chấm 4 tiêu chí' (5229/11137/20393)", cnt(idx, "4–5 tiêu chí") === 0 && cnt(idx, "AI chấm 4 tiêu chí") >= 1);
-check("C2-cache sw.js 'ielts-cache-v329'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v329"') >= 0);
+check("C2-cache sw.js 'ielts-cache-v330'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v330"') >= 0);
 check("C3-khong con 'ielts-cache-v131' o 3 file", cnt(idx, "ielts-cache-v131") === 0 && cnt(cn, "ielts-cache-v131") === 0 && cnt(sw, "ielts-cache-v131") === 0);
 
 // ---------- D. Mo phong hardJudge bang code that (jsdom) ----------

@@ -174,15 +174,15 @@ check("TP_CHECK 8 bai kiem tra cuoi chang",
 // ---------- 9. Thu tu hoc + chặng ----------
 const stages = get("TP_STAGES");
 check("SUA 21/12 v311 run13-fix: ch1 152->153, tong 980->981; SUA 22/12 W1-A: 981->1001 (bo v428 vao chang 1, L-08 GĐ2); TP_STAGES 8 chang / 1001 buoc; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 29/11 v266 W6: +12 van hoa, 868->880; SUA 29/11 v266 W5: 817->863; SUA 29/11 v266 W5: +5 v-step the loi v319-v323, 863->868)",
-  stages.length === 8 && stages.reduce((a, s) => a + s.steps.length, 0) === 1001);
+  stages.length === 8 && stages.reduce((a, s) => a + s.steps.length, 0) === 1002);
 check("TP thu tu: chang 1 la Hangul (am truoc, tu/cau sau)",
   stages[0].title.indexOf("Hangul") >= 0 && stages[0].steps[0] === "h0");
 check("TP thu tu: bai kiem tra (k) la buoc cuoi cung truoc thi thu; chang 0-2 ket bang k, chang 3-7 ket bang k roi mock (m)",
   stages.every(s => { const nonM = s.steps.filter(id => !/^m[0-9]+$/.test(String(id))); return /^k[0-9]+$/.test(nonM[nonM.length - 1]); }) &&
   stages.slice(0, 3).every(s => /^k[0-9]+$/.test(s.steps[s.steps.length - 1])) &&
   stages.slice(3).every(s => /^m[0-9]+$/.test(s.steps[s.steps.length - 1]) && /^k[0-9]+$/.test(s.steps[s.steps.length - 2])));
-check("TP tap viet chu Hangul: chang 0 co 5 buoc h + b0 bien am truoc s0/s1 + 4 buoc nhap vai o0-o3 + 1 kiem tra (SUA 29/11 v266 W5: b0 doi ve chang 0, +o0-o3; SUA 02/12 v275: -s16, -o32, 15->13 buoc)",
-  stages[0].steps.join(",") === "h0,h1,h2,h3,h4,b0,s0,s1,o0,o1,o2,o3,k0");
+check("TP tap viet chu Hangul: chang 0 co 5 buoc h + st0 Viet chu (sau h4, truoc b0) + b0 bien am truoc s0/s1 + 4 buoc nhap vai o0-o3 + 1 kiem tra — 14 buoc (SUA 25/12 GĐ2 B-S3-03: +st0 Viet chu Hangul chang 0, 13->14 buoc; SUA 29/11 v266 W5: b0 doi ve chang 0, +o0-o3; SUA 02/12 v275: -s16, -o32, 15->13 buoc)",
+  stages[0].steps.join(",") === "h0,h1,h2,h3,h4,st0,b0,s0,s1,o0,o1,o2,o3,k0");
 
 // ---------- 10. CEFR (K05) — SUA 26/11 v258: gan CEFR theo NIIED 12/2023 ----------
 check("TP CEFR: TP_STAGES CO truong cefr du 8 chang: Dưới A1, A1, A2, B1, B1, B2, C1, C2 (SUA 08/12 v287 F-D B14: truong cefr luu doi theo ham tpStageCefr (Pre-A1->Dưới A1, A2–B1->B1); lech S3 theo QD-0612-24(5) da dong; SUA 07/12 v286: GIU truong cefr theo QD-0612-24)",

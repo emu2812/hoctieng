@@ -82,7 +82,7 @@ function openAllLazy(w, tr) {
 (async function () {
   check("app + 4 file g71 nap duoc (eval sach)", evalOk, evalErr);
   if (!evalOk) { console.log("TONG V167 TC PHAT AM: " + pass + " PASS, " + fail + " FAIL / " + (pass + fail)); process.exit(1); }
-  check("cache sw.js la ielts-cache-v329; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v329"') >= 0);
+  check("cache sw.js la ielts-cache-v330; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v330"') >= 0);
 
   // ---------- A. Du lieu: TC_PRON + tong buoc 750 (SUA v214: +6 bai Viet w8-w13; SUA 20/11 v226: +29 buoc; SUA 22/11 v235: +14 buoc v319-v332; SUA 22/11 v236: +41 buoc v333-v373; SUA 23/11 v242: +4 buoc v374-v377; SUA 29/11 v266 W4: +8 nhap vai o0-o31 + 4 phat am p4-p7) ----------
   const pron = ev("TC_PRON");

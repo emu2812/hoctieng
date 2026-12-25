@@ -22144,7 +22144,7 @@ if (typeof CONTENT !== "undefined") { CONTENT.zhVocab = [
      "col": "",
      "ex": "",
      "exv": "",
-     "use": "Phân biệt: 顾客 ('老顾客'); 顾客 (顾客 chỉ khách mua hàng trong cửa…); 顾客 (顾客 chỉ người mua đồ, thường dùng…); 客户 ('服务客户'); 客户 (Ôn xoắn ốc: đã học ở bộ “HSK4 —…); 客户 (客户 là cách nói trang trọng,…); 客户 (Ôn xoắn ốc: đã học ở bộ “HSK4 —…).",
+     "use": "Phân biệt: 顾客 ('老顾客'); 顾客 (顾客 chỉ khách mua hàng trong cửa…); 顾客 (顾客 chỉ người mua đồ, thường dùng…); 客户 ('服务客户'); 客户 (Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới.); 客户 (客户 là cách nói trang trọng,…); 客户 (Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới.).",
      "err": "Đừng nhầm 顾客 (khách mua lẻ ở cửa hàng, nhà hàng) với 客户 (khách hàng của doanh nghiệp, dịch vụ); 老顾客 là khách quen mua hàng."
     },
     {
@@ -22333,7 +22333,7 @@ if (typeof CONTENT !== "undefined") { CONTENT.zhVocab = [
      "col": "",
      "ex": "",
      "exv": "",
-     "use": "Phân biệt: 分类 ('按城市分类'); 分类 (Ôn xoắn ốc: đã học ở bộ “Logistics 2 — Kho bãi và đóng gói” —…); 分拣 ('分拣包裹').",
+     "use": "Phân biệt: 分类 ('按城市分类'); 分类 (Ôn xoắn ốc: đã học ở bộ “Logistics 2 — Kho bãi và đóng gói” — ôn lại, không phải từ mới.); 分拣 ('分拣包裹').",
      "err": "Đừng đọc 类 thành léi: 类 là lèi (thanh 4); 分类 là phân loại, khác 分别 (lần lượt, riêng biệt)."
     },
     {
@@ -22817,7 +22817,7 @@ if (typeof CONTENT !== "undefined") { CONTENT.zhVocab = [
      "col": "",
      "ex": "",
      "exv": "",
-     "use": "Phân biệt: 评估 ('评估风险'); 评估 (评估 là động từ trang trọng, chỉ…); 评价 ('评价很高'); 评价 (Ôn xoắn ốc: đã học ở bộ “HSK4 —…); 评价 (评价 vừa là động từ vừa là danh từ,…).",
+     "use": "Phân biệt: 评估 ('评估风险'); 评估 (评估 là động từ trang trọng, chỉ…); 评价 ('评价很高'); 评价 (Ôn xoắn ốc: đã học ở bộ “HSK4 — Tư duy và đánh giá” — ôn lại, không phải từ mới.); 评价 (评价 vừa là động từ vừa là danh từ,…).",
      "err": "Đừng đọc 估 thành gù: 估 là gū (thanh 1); 评估 là đánh giá giá trị, mức độ, khác 评价 (đánh giá, nhận xét) chung hơn."
     },
     {
@@ -24658,8 +24658,8 @@ if (typeof CONTENT !== "undefined") { CONTENT.zhVocab = [
    },
   { han: "机会", pinyin: "jīhuì", vi: "cơ hội", col: "好机会", ex: "这是一个好机会。", exv: "Đây là một cơ hội tốt.", "use": "Phân biệt: 机会 ('好机会'); 机会 (Ôn xoắn ốc: đã học ở bộ “Học tập…); 机会 (Ôn xoắn ốc: đã học ở bộ “Học tập…); 机会 (机会 chỉ cơ hội;); 机遇 ('抓住机遇'); 机遇 (机遇 là danh từ chỉ cơ hội tốt,…).","err":"Đừng đọc 会 thành huǐ: 会 là huì (thanh 4); 机会 là cơ hội, khác 机遇 (cơ duyên, may mắn) — 机会 dùng chung hơn." },
   { han: "原因", pinyin: "yuányīn", vi: "nguyên nhân", col: "找出原因", ex: "我们要找出原因。", exv: "Chúng ta phải tìm ra nguyên nhân.", use: "原因 là danh từ chỉ nguyên nhân, lý do; thường gặp trong 找出原因 (tìm ra nguyên nhân).", err: "Đừng nhầm 原因 (nguyên nhân) với 结果 (kết quả); tìm 原因 là tìm vì sao xảy ra, còn 结果 là điều đã xảy ra." },
-  { han: "结果", pinyin: "jiéguǒ", vi: "kết quả", col: "结果很好", ex: "考试的结果很好。", exv: "Kết quả kỳ thi rất tốt.", "use": "Ôn xoắn ốc: đã học ở bộ “Y tế 2 — Xét nghiệm và chẩn đoán hình ảnh” — ôn lại, không phải từ mới.","err":"Đừng nhầm 结果 (kết quả, điều đã xảy ra) với 原因 (nguyên nhân, vì sao xảy ra); 结果很好 là kết quả rất tốt." },
-  { han: "方法", pinyin: "fāngfǎ", vi: "phương pháp; cách làm", col: "好方法", ex: "这是一个好方法。", exv: "Đây là một phương pháp tốt.", "use": "Ôn xoắn ốc: đã học ở bộ “Y tế 4 — Nghiên cứu y khoa và y đức” — ôn lại, không phải từ mới.","err":"Đừng nhầm 方法 (phương pháp, cách làm có hệ thống) với 办法 (cách giải quyết cụ thể); 好方法 là phương pháp hay." },
+  { han: "结果", pinyin: "jiéguǒ", vi: "kết quả", col: "结果很好", ex: "考试的结果很好。", exv: "Kết quả kỳ thi rất tốt.", "use": "Danh từ, chỉ kết quả. Cụm hay gặp: “结果很好”. Ví dụ: “考试的结果很好。” (Kết quả kỳ thi rất tốt.).","err":"Đừng nhầm 结果 (kết quả, điều đã xảy ra) với 原因 (nguyên nhân, vì sao xảy ra); 结果很好 là kết quả rất tốt." },
+  { han: "方法", pinyin: "fāngfǎ", vi: "phương pháp; cách làm", col: "好方法", ex: "这是一个好方法。", exv: "Đây là một phương pháp tốt.", "use": "Danh từ, chỉ phương pháp. Cụm hay gặp: “好方法”. Ví dụ: “这是一个好方法。” (Đây là một phương pháp tốt.).","err":"Đừng nhầm 方法 (phương pháp, cách làm có hệ thống) với 办法 (cách giải quyết cụ thể); 好方法 là phương pháp hay." },
   { han: "情况", pinyin: "qíngkuàng", vi: "tình hình", col: "了解情况", ex: "你要先了解情况。", exv: "Bạn phải tìm hiểu tình hình trước.", use: "情况 là danh từ chỉ tình hình, hoàn cảnh; thường gặp trong 了解情况 (tìm hiểu tình hình).", err: "Đừng nhầm 情况 (tình hình) với 事情 (sự việc); làm gì cũng phải先了解情况 rồi mới quyết định." },
   { han: "计划", pinyin: "jìhuà", vi: "kế hoạch", col: "制定计划", ex: "我们制定了一个计划。", exv: "Chúng ta đã lập một kế hoạch.", use: "计划 là danh từ/động từ chỉ kế hoạch; thường gặp trong 制定计划 (lập kế hoạch), 计划去旅行 (dự định đi du lịch).", err: "Đừng nhầm 计划 (kế hoạch) với 目标 (mục tiêu); 计划 là các bước làm, 目标 là điều muốn đạt được." },
   { han: "目标", pinyin: "mùbiāo", vi: "mục tiêu", col: "实现目标", ex: "努力才能实现目标。", exv: "Chỉ có nỗ lực mới thực hiện được mục tiêu.", use: "目标 là danh từ chỉ mục tiêu cần đạt; thường gặp trong 实现目标 (thực hiện mục tiêu).", err: "Đừng nhầm 目标 (mục tiêu) với 计划 (kế hoạch); cố gắng mới 实现目标, còn 计划 là cách làm để tới mục tiêu." }
@@ -42733,7 +42733,7 @@ MERGED216:复印},
 { "han": "打印", "pinyin": "dǎyìn", "vi": "in (tài liệu)", "col": "打印报告", "ex": "他先打印报告，再交给经理。", "exv": "Anh ấy in báo cáo trước, rồi giao cho giám đốc.","use":"打印 là động từ chỉ việc in tài liệu từ máy tính; thường gặp trong 打印报告 (in báo cáo).","err":"Đừng nhầm 打印 (in từ máy tính) với 复印 (photocopy); in báo cáo rồi đưa cho giám đốc là in trước rồi mới nộp." },
 { "han": "文件", "pinyin": "wénjiàn", "vi": "tài liệu, văn kiện", "col": "整理文件", "ex": "下班前要整理好文件。", "exv": "Trước khi tan làm phải sắp xếp xong tài liệu.","use":"文件 là danh từ chỉ tài liệu, văn kiện; thường gặp trong 整理文件 (sắp xếp tài liệu).","err":"Đừng nhầm 文件 (tài liệu, văn kiện) với 文本 (văn bản, đoạn chữ); trước khi tan làm phải 整理好文件." },
 { "han": "总结", "pinyin": "zǒngjié", "vi": "tổng kết", "col": "写总结", "ex": "这个星期我要写一份总结。", "exv": "Tuần này tôi phải viết một bản tổng kết.","use":"总结 là động từ/danh từ chỉ việc tổng kết; thường gặp trong 写总结 (viết bản tổng kết).","err":"Đừng nhầm 总结 (tổng kết) với 计划 (kế hoạch); cuối tuần 写一份总结 là viết bản tổng kết tuần." },
-{ "han": "计划", "pinyin": "jìhuà", "vi": "kế hoạch", "col": "做计划", "ex": "我们先做计划，再开始工作。", "exv": "Chúng tôi làm kế hoạch trước, rồi mới bắt đầu làm việc.", "use": "Ôn xoắn ốc: đã học ở bộ “Học tập và công việc” — ôn lại, không phải từ mới.","err":"Đừng đọc 划 thành huá ở đây: 计划 đọc jìhuà (kế hoạch); 做计划 là lập kế hoạch, khác 打算 (dự định) chưa chắc làm." },
+{ "han": "计划", "pinyin": "jìhuà", "vi": "kế hoạch", "col": "做计划", "ex": "我们先做计划，再开始工作。", "exv": "Chúng tôi làm kế hoạch trước, rồi mới bắt đầu làm việc.", "use": "Danh từ (cũng làm động từ), chỉ kế hoạch. Cụm hay gặp: “做计划”. Ví dụ: “我们先做计划，再开始工作。” (Chúng tôi làm kế hoạch trước, rồi mới bắt đầu làm việc.).","err":"Đừng đọc 划 thành huá ở đây: 计划 đọc jìhuà (kế hoạch); 做计划 là lập kế hoạch, khác 打算 (dự định) chưa chắc làm." },
 { "han": "商量", "pinyin": "shāngliang", "vi": "thương lượng, bàn bạc", "col": "跟同事商量", "ex": "这个办法要跟同事商量一下。", "exv": "Cách này phải bàn bạc với đồng nghiệp một chút.","use":"商量 là động từ chỉ việc bàn bạc, thương lượng với nhau; thường gặp trong 跟同事商量 (bàn với đồng nghiệp).","err":"Đừng đọc 量 thành liàng ở đây: 商量 đọc shāngliang, 量 đọc nhẹ (không dấu); đừng nhầm 商量 (bàn bạc) với 谈判 (đàm phán chính thức)." },
 MERGED216:批准},
 { "han": "负责", "pinyin": "fùzé", "vi": "phụ trách; chịu trách nhiệm", "col": "负责这个任务", "ex": "小王负责这个任务。", "exv": "Tiểu Vương phụ trách nhiệm vụ này.","use":"负责 là động từ chỉ việc phụ trách, chịu trách nhiệm; thường gặp trong 负责这个任务 (phụ trách nhiệm vụ này).","err":"Đừng nhầm 负责 (phụ trách, chịu trách nhiệm) với 管理 (quản lý); Tiểu Vương 负责这个任务 là phụ trách nhiệm vụ này." },
@@ -53990,7 +53990,7 @@ var TP_MOCK_IBT1_R = [
 ];
 // Lộ trình: 42 bước. Hangul tuần tự; các chặng sau mở khi chặng trước xong từ 80%.
 var TP_STAGES = [
-{ title: "Hangul — bảng chữ", "cefr":"Dưới A1","std":"TOPIK (NIKL)", steps: ["h0", "h1", "h2", "h3", "h4", "b0", "s0", "s1", "o0", "o1", "o2", "o3", "k0"] },
+{ title: "Hangul — bảng chữ", "cefr":"Dưới A1","std":"TOPIK (NIKL)", steps: ["h0", "h1", "h2", "h3", "h4", "st0", "b0", "s0", "s1", "o0", "o1", "o2", "o3", "k0"] }, /* GĐ2 B-S3-03 25/12: st0 = Viết chữ Hangul (40 chữ cái + 25 âm tiết mẫu) — sau h0–h4, trước b0; chặng 1 13->14 bước, tổng TP 1001->1002 */
 { title: "TOPIK I — Cấp 1", "cefr":"A1","std":"TOPIK (NIKL)", steps: ["v0", "g28", "v1", "g29", "v8", "g30", "l0", "r0", "g31", "v9", "g32", "g0", "v10", "g33", "v11", "v12", "v327", "g34", "l60", "g35", "v13", "r64", "g36", "v14", "g37", "v15", "v16", "g38", "w2", "g39", "v17", "v28", "g40", "v328", "l1", "g41", "v29", "r1", "g42", "v30", "g87", "v31", "v32", "g88", "g1", "v33", "g89", "v34", "g91", "l61", "v329", "v35", "g95", "r2", "g100", "v36", "v37", "g101", "v38", "g106", "l2", "v39", "g107", "v40", "g115", "r65", "v41", "v330", "g121", "v42", "v49", "g126", "l62", "g130", "v50", "r12", "g203", "v51", "g204", "v52", "v53", "g205", "g6", "g206", "v331", "v54", "v55", "g207", "l10", "g208", "v56", "r13", "g209", "v57", "g210", "v58", "v59", "g211", "v60", "l63", "g212", "v332", "v61", "g213", "r66", "v62", "g214", "v63", "g215", "v64", "g7", "g216", "v65", "g217", "v66", "l11", "g218", "v67", "v339", "g219", "r14", "v68", "g220", "v69", "g221", "v70", "v71", "g222", "l12", "v72", "g223", "r15", "g224", "v73", "v74", "v340", "g225", "v75", "g226", "s2", "s3", "g227", "o4", "o5", "o6", "o7", "v319", "v320", "v321", "v322", "v323", "k1"] },
 { title: "TOPIK I — Cấp 2", "cefr":"A2","std":"TOPIK (NIKL)", steps: ["v2", "g131", "v3", "b1", "g132", "v4", "l3", "g133", "r3", "v18", "g134", "g2", "g135", "v19", "v20", "g136", "l64", "v21", "g137", "v22", "r67", "g138", "v23", "g139", "v43", "w3", "g140", "v44", "v45", "g141", "l4", "v46", "g142", "v76", "r4", "g143", "v77", "g144", "v78", "v79", "g145", "g3", "v80", "g146", "l65", "v81", "g147", "r5", "g148", "v86", "v87", "g149", "v88", "v89", "g150", "l5", "v90", "g151", "r68", "g152", "v91", "v92", "g153", "v93", "v94", "g154", "l66", "v95", "g155", "r16", "g156", "v96", "v97", "g157", "g8", "v98", "g158", "v99", "v100", "g159", "l13", "g228", "v101", "r17", "g229", "v102", "v103", "g230", "v104", "l67", "g231", "v105", "g232", "r69", "v106", "g233", "v107", "v108", "g234", "g9", "v109", "g235", "v110", "l14", "g236", "v111", "g237", "r18", "v112", "g238", "v113", "v114", "g239", "v115", "l15", "g240", "v116", "g241", "r19", "v117", "g242", "v118", "v119", "g243", "s4", "s5", "g244", "o8", "o9", "o10", "o11", "v333", "v334", "v335", "v336", "v337", "v338", "k2"] },
 { title: "Hướng lên TOPIK II — nền tảng", "cefr":"B1","std":"TOPIK (NIKL)", steps: ["v5", "v6", "b2", "g4", "l6", "r6", "w0", "v7", "l7", "r7", "g128", "v24", "g5", "l8", "r8", "v25", "v26", "l9", "r9", "v27", "r10", "v47", "g10", "l16", "r11", "w1", "v48", "v82", "l17", "r20", "v83", "g11", "g129", "l18", "r21", "v84", "l19", "r22", "v85", "r23", "s6", "s7", "o12", "o13", "o14", "o15", "k3", "m0"] }
@@ -58758,7 +58758,7 @@ var ZH_VOCAB_EXPAND = [
   {"han":"吃","pinyin":"chī","vi":"ăn","col":"吃早餐","ex":"我们七点吃早餐。","exv":"Chúng ta ăn sáng lúc 7 giờ.","use":"Dùng với món ăn hoặc bữa ăn (吃早餐、吃面包).","err":"吃 dùng với đồ ăn; uống nước dùng 喝 — đừng nói 吃水 hay 喝面包.","gfl":1},
   {"han":"米饭","pinyin":"mǐfàn","vi":"cơm","col":"吃米饭","ex":"早上我不吃米饭，只吃面包。","exv":"Buổi sáng tôi không ăn cơm, chỉ ăn bánh mì.","use":"Dùng khi nói cơm (吃米饭); 一碗米饭 là một bát cơm. Ôn xoắn ốc: đã học ở bộ “Ăn uống” — ôn lại, không phải từ mới.","err":"米饭 là cơm đã nấu chín; 米 chưa nấu là gạo — đừng nhầm 米 với 米饭.","gfl":1},
   {"han":"包子","pinyin":"bāozi","vi":"bánh bao","col":"吃包子","ex":"早上我买两个包子吃。","exv":"Buổi sáng tôi mua hai cái bánh bao ăn.","use":"Dùng khi nói bánh bao ăn sáng (早上吃包子).","err":"包子 là bánh bao (bột nở, hấp); 饺子 là bánh chẻo (bột cán mỏng, luộc) — đừng nhầm hai loại.","gfl":1},
-  {"han":"早餐","pinyin":"zǎocān","vi":"bữa sáng","col":"吃早餐","ex":"我每天七点吃早餐。","exv":"Mỗi ngày tôi ăn sáng lúc 7 giờ.","use":"Dùng khi nói bữa sáng (每天七点吃早餐). Phân biệt: 早餐 (Dùng khi nói bữa sáng (每天七点吃早餐)); 早餐 (Ôn xoắn ốc: đã học ở bộ “HSK1 —…); 早餐 (早餐 chỉ bữa sáng;); 早饭 (Danh từ chỉ bữa ăn buổi sáng,…).","err":"早餐 là bữa sáng; 午餐 là bữa trưa, 晚餐 là bữa tối — đừng nhầm ba bữa.","gfl":2}
+  {"han":"早餐","pinyin":"zǎocān","vi":"bữa sáng","col":"吃早餐","ex":"我每天七点吃早餐。","exv":"Mỗi ngày tôi ăn sáng lúc 7 giờ.","use":"Dùng khi nói bữa sáng (每天七点吃早餐). Phân biệt: 早餐 (Dùng khi nói bữa sáng (每天七点吃早餐)); 早餐 (Ôn xoắn ốc: đã học ở bộ “HSK1 — Đồ ăn sáng và đồ uống” — ôn lại, không phải từ mới.); 早餐 (早餐 chỉ bữa sáng;); 早饭 (Danh từ chỉ bữa ăn buổi sáng,…).","err":"早餐 là bữa sáng; 午餐 là bữa trưa, 晚餐 là bữa tối — đừng nhầm ba bữa.","gfl":2}
   ] },
 { topic: "HSK1 — Gia đình và xưng hô", hsk: "HSK1", hskNote: "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
   cards: [
@@ -58803,9 +58803,9 @@ var ZH_VOCAB_EXPAND = [
   {"han":"贵","pinyin":"guì","vi":"đắt","col":"很贵","ex":"这件衣服太贵了。","exv":"Bộ quần áo này đắt quá.","use":"Dùng khi nói đồ đắt (这件衣服太贵了)。","err":"贵 là đắt, trái nghĩa với 便宜 (rẻ) — hỏi giá thì nói '多少钱', chê đắt thì nói '太贵了'。","gfl":1},
   {"han":"衣服","pinyin":"yīfu","vi":"quần áo","col":"买衣服","ex":"我想去市场买衣服。","exv":"Tôi muốn ra chợ mua quần áo.","use":"Dùng khi mua quần áo ở chợ (去市场买衣服)。","err":"衣服 là quần áo nói chung; đừng nhầm với '衣' đứng một mình — nói quần áo phải nói '衣服'。","gfl":1},
   {"han":"鞋","pinyin":"xié","vi":"giày","col":"一双鞋","ex":"这双鞋很合适。","exv":"Đôi giày này rất vừa.","use":"Dùng khi mua giày (这双鞋很合适)。 Ôn xoắn ốc: đã học ở bộ “HSK2 — Nhà ở và đồ dùng trong nhà” — ôn lại, không phải từ mới. Phân biệt: 鞋 (Dùng khi mua giày (这双鞋很合适)); 鞋子 ('鞋子舒服'); 鞋 (Dùng với lượng từ 双 (一双鞋)).","err":"鞋 đọc xié thanh 2; giày đi theo đôi nên nói '一双鞋', không nói '一个鞋'。","gfl":2},
-  {"han":"颜色","pinyin":"yánsè","vi":"màu sắc","col":"什么颜色","ex":"你喜欢什么颜色？","exv":"Bạn thích màu gì?","use":"Dùng khi hỏi màu (你喜欢什么颜色？)。 Ôn xoắn ốc: đã học ở bộ “HSK1 — Màu sắc và hình dáng” — ôn lại, không phải từ mới. Phân biệt: 颜色 (Dùng khi hỏi màu (你喜欢什么颜色？)); 颜色 (Ôn xoắn ốc: đã học ở bộ “HSK1 —…); 色 (Danh từ: màu sắc, sắc thái); 颜色 (Dùng khi hỏi màu (你喜欢什么颜色？)).","err":"颜色 là màu sắc; đừng nhầm với '色' đứng một mình — hỏi màu phải nói '什么颜色'。","gfl":2},
+  {"han":"颜色","pinyin":"yánsè","vi":"màu sắc","col":"什么颜色","ex":"你喜欢什么颜色？","exv":"Bạn thích màu gì?","use":"Dùng khi hỏi màu (你喜欢什么颜色？)。 Ôn xoắn ốc: đã học ở bộ “HSK1 — Màu sắc và hình dáng” — ôn lại, không phải từ mới. Phân biệt: 颜色 (Dùng khi hỏi màu (你喜欢什么颜色？)); 颜色 (Ôn xoắn ốc: đã học ở bộ “HSK1 — Màu sắc và hình dáng” — ôn lại, không phải từ mới.); 色 (Danh từ: màu sắc, sắc thái); 颜色 (Dùng khi hỏi màu (你喜欢什么颜色？)).","err":"颜色 là màu sắc; đừng nhầm với '色' đứng một mình — hỏi màu phải nói '什么颜色'。","gfl":2},
   {"han":"卖","pinyin":"mài","vi":"bán","col":"卖东西，卖完了","ex":"这家店卖很多好吃的东西。","exv":"Cửa hàng này bán rất nhiều đồ ăn ngon.","use":"卖 là động từ chỉ bán hàng; 卖东西 là bán đồ, 卖完了 là bán hết rồi.","err":"Đừng nhầm 卖 (bán, mài) với 买 (mua, mǎi): hai chữ chỉ khác một nét ngang trên đầu nhưng nghĩa trái ngược — 卖 là bán ra, 买 là mua vào.","gfl":2},
-  {"han":"顾客","pinyin":"gùkè","vi":"khách hàng","col":"顾客很多，服务顾客","ex":"这家店的顾客很多，每天都很热闹。","exv":"Cửa hàng này rất đông khách, ngày nào cũng nhộn nhịp.","use":"顾客 chỉ khách mua hàng trong cửa hàng, nhà hàng; 顾客很多 là đông khách. Ôn xoắn ốc: đã học ở bộ “Logistics 1 — Chuỗi cung ứng cơ bản” — ôn lại, không phải từ mới. Phân biệt: 顾客 (顾客 chỉ khách mua hàng trong cửa…); 顾客 (顾客 chỉ người mua đồ, thường dùng…); 客户 ('服务客户'); 客户 (Ôn xoắn ốc: đã học ở bộ “HSK4 —…); 客户 (客户 là cách nói trang trọng,…); 客户 (Ôn xoắn ốc: đã học ở bộ “HSK4 —…); 顾客 ('老顾客').","err":"Đừng nhầm 顾客 (khách mua hàng) với 客人 (khách đến chơi nhà): 顾客 mua đồ trong cửa hàng, còn 客人 là khách đến nhà chơi hoặc khách mời.","gfl":2}
+  {"han":"顾客","pinyin":"gùkè","vi":"khách hàng","col":"顾客很多，服务顾客","ex":"这家店的顾客很多，每天都很热闹。","exv":"Cửa hàng này rất đông khách, ngày nào cũng nhộn nhịp.","use":"顾客 chỉ khách mua hàng trong cửa hàng, nhà hàng; 顾客很多 là đông khách. Ôn xoắn ốc: đã học ở bộ “Logistics 1 — Chuỗi cung ứng cơ bản” — ôn lại, không phải từ mới. Phân biệt: 顾客 (顾客 chỉ khách mua hàng trong cửa…); 顾客 (顾客 chỉ người mua đồ, thường dùng…); 客户 ('服务客户'); 客户 (Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới.); 客户 (客户 là cách nói trang trọng,…); 客户 (Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới.); 顾客 ('老顾客').","err":"Đừng nhầm 顾客 (khách mua hàng) với 客人 (khách đến chơi nhà): 顾客 mua đồ trong cửa hàng, còn 客人 là khách đến nhà chơi hoặc khách mời.","gfl":2}
   ] },
 { topic: "HSK2 — Giao thông đi lại", hsk: "HSK2", hskNote: "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
   cards: [
@@ -58929,7 +58929,7 @@ var ZH_VOCAB_EXPAND2 = [
  ] },
 { topic: "HSK1 — Chợ, hỏi đường và địa danh", hsk: "HSK1", hskNote: "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
  cards: [
-  { han: "睡觉", pinyin: "shuìjiào", vi: "ngủ", col: "睡觉时间", ex: "该睡觉了。", exv: "Đến giờ đi ngủ rồi.", "use": "Phân biệt: 睡觉 ('睡觉时间'); 睡觉 (Ôn xoắn ốc: đã học ở bộ “HSK1 —…); 觉 ('睡觉'); 睡 (Động từ chỉ ngủ (睡觉)).","err":"Đừng đọc 觉 thành jué ở đây: 睡觉 đọc shuìjiào (ngủ); 觉 đọc jué khi nghĩa là cảm giác, như 觉得 (cảm thấy)." },
+  { han: "睡觉", pinyin: "shuìjiào", vi: "ngủ", col: "睡觉时间", ex: "该睡觉了。", exv: "Đến giờ đi ngủ rồi.", "use": "Phân biệt: 睡觉 ('睡觉时间'); 睡觉 (Ôn xoắn ốc: đã học ở bộ “HSK1 — Chợ, hỏi đường và địa danh” — ôn lại, không phải từ mới.); 觉 ('睡觉'); 睡 (Động từ chỉ ngủ (睡觉)).","err":"Đừng đọc 觉 thành jué ở đây: 睡觉 đọc shuìjiào (ngủ); 觉 đọc jué khi nghĩa là cảm giác, như 觉得 (cảm thấy)." },
   { han: "市场", pinyin: "shìchǎng", vi: "chợ; thị trường", col: "逛市场", ex: "星期六我们去市场。", exv: "Thứ Bảy chúng tôi đi chợ.", use: "市场 là danh từ chỉ chợ hoặc thị trường; thường gặp trong 逛市场 (đi chợ), 市场上 (ở chợ).", err: "Đừng nhầm 市场 (chợ, thị trường) với 超市 (siêu thị); thứ Bảy去市场 là đi chợ, còn 去超市 là đi siêu thị." },
   { han: "买", pinyin: "mǎi", vi: "mua", col: "买东西", ex: "妈妈去市场买东西。", exv: "Mẹ đi chợ mua đồ.", use: "买 là động từ chỉ mua; thường gặp trong 买东西 (mua đồ), 买票 (mua vé).", err: "Đừng nhầm 买 mǎi (mua) với 卖 mài (bán) — chỉ khác thanh điệu: 买 thanh 3, 卖 thanh 4; mẹ đi chợ 买东西 là mua đồ." },
   { han: "块", pinyin: "kuài", vi: "đồng (tiền)", col: "两块钱", ex: "一瓶水两块钱。", exv: "Một chai nước hai đồng.", use: "块 là lượng từ chỉ đồng (tiền); thường gặp trong 两块钱 (hai đồng).", err: "Đừng nhầm 块 (đồng, lượng từ tiền) với 元 (đồng, đơn vị chính thức); một chai nước 两块钱 là hai đồng, nói khẩu ngữ dùng 块." },
@@ -59568,7 +59568,7 @@ function t5AddHard(stepId, q, correct, why) {
    Nguon: scratch-t5/LESSON1_PHIEU_HOC.md (phieu in lop IELTS 0-3). Dap an do Muse soan. */
 var T5_VOCAB_W3 = [{"topic": "Daily Routine — Thói quen hằng ngày", "week": "WEEK 3", "section": "s11", "cards": [{"w": "get up", "ipa": "/ɡet ʌp/", "vi": "thức dậy", "ex": "I usually get up at 6:30 a.m."}, {"w": "get ready", "ipa": "/ɡet ˈɹedi/", "vi": "chuẩn bị (để đi học, đi làm,...)", "ex": "I get ready for school at 7 a.m."}, {"w": "do exercise", "ipa": "/du ˈeksəsaɪz/", "vi": "tập thể dục", "ex": "My father does exercise every morning."}, {"w": "eat breakfast", "ipa": "/it ˈbɹekfəst/", "vi": "ăn sáng", "col": "eat breakfast", "ex": "I eat breakfast at 7 o'clock every morning.", "exv": "Tôi ăn sáng lúc 7 giờ mỗi sáng.", "use": "eat breakfast và have breakfast đều có nghĩa 'ăn sáng'; have breakfast phổ biến hơn trong câu nói hằng ngày.", "err": "Đừng nói 'eat have breakfast' — chỉ dùng một động từ: eat breakfast hoặc have breakfast."}, {"w": "have breakfast", "ipa": "/hæv ˈbɹekfəst/", "vi": "ăn sáng", "col": "have breakfast", "ex": "I always have breakfast before school.", "exv": "Tôi luôn ăn sáng trước khi đi học.", "use": "eat breakfast và have breakfast đều có nghĩa 'ăn sáng'; have breakfast phổ biến hơn trong câu nói hằng ngày.", "err": "Đừng nói 'eat have breakfast' — chỉ dùng một động từ: eat breakfast hoặc have breakfast."}, {"w": "eat lunch", "ipa": "/it lʌntʃ/", "vi": "ăn trưa", "col": "eat lunch", "ex": "We eat lunch at 12 o'clock.", "exv": "Chúng tôi ăn trưa lúc 12 giờ.", "use": "eat lunch và have lunch đều có nghĩa 'ăn trưa'; have lunch phổ biến hơn trong câu nói hằng ngày.", "err": "Đừng nói 'eat have lunch' — chỉ dùng một động từ: eat lunch hoặc have lunch."}, {"w": "have lunch", "ipa": "/hæv lʌntʃ/", "vi": "ăn trưa", "col": "have lunch", "ex": "We have lunch at 12 o'clock.", "exv": "Chúng tôi ăn trưa lúc 12 giờ.", "use": "eat lunch và have lunch đều có nghĩa 'ăn trưa'; have lunch phổ biến hơn trong câu nói hằng ngày.", "err": "Đừng nói 'eat have lunch' — chỉ dùng một động từ: eat lunch hoặc have lunch."}, {"w": "eat dinner", "ipa": "/it ˈdɪnəɹ/", "vi": "ăn tối", "col": "eat dinner", "ex": "I eat dinner with my family every evening.", "exv": "Tôi ăn tối cùng gia đình mỗi tối.", "use": "eat dinner và have dinner đều có nghĩa 'ăn tối'; have dinner phổ biến hơn trong câu nói hằng ngày.", "err": "Đừng nói 'eat have dinner' — chỉ dùng một động từ: eat dinner hoặc have dinner."}, {"w": "have dinner", "ipa": "/hæv ˈdɪnəɹ/", "vi": "ăn tối", "col": "have dinner", "ex": "My family has dinner together every evening.", "exv": "Gia đình tôi ăn tối cùng nhau mỗi tối.", "use": "eat dinner và have dinner đều có nghĩa 'ăn tối'; have dinner phổ biến hơn trong câu nói hằng ngày.", "err": "Đừng nói 'eat have dinner' — chỉ dùng một động từ: eat dinner hoặc have dinner."}, {"w": "go online", "ipa": "/ɡoʊ ɑnˈlaɪn/", "vi": "lên mạng", "ex": "I go online after I finish my homework."}, {"w": "chat with friends", "ipa": "/tʃæt wɪð fɹendz/", "vi": "trò chuyện với bạn bè", "ex": "She chats with her friends every evening."}, {"w": "relax", "ipa": "/ɹɪˈlæks/", "vi": "thư giãn", "ex": "I like to relax by listening to music."}, {"w": "meet friends", "ipa": "/mit fɹendz/", "vi": "gặp bạn bè", "ex": "We usually meet friends at the weekend."}, {"w": "cook", "ipa": "/kʊk/", "vi": "nấu ăn", "ex": "My mother cooks dinner every day."}, {"w": "wash the dishes", "ipa": "/wɑʃ ðə ˈdɪʃɪz/", "vi": "rửa bát", "ex": "I wash the dishes after dinner."}, {"w": "take out the rubbish", "ipa": "/teɪk aʊt ðə ˈɹʌbɪʃ/", "vi": "đổ rác", "ex": "My brother takes out the rubbish every night."}, {"w": "do the laundry", "ipa": "/du ðə ˈlɔndɹi/", "vi": "giặt quần áo", "ex": "My dad does the laundry every Sunday."}, {"w": "wash clothes", "ipa": "/wɑʃ kloʊðz/", "vi": "giặt quần áo", "ex": "I wash my clothes on Saturdays."}, {"w": "do my homework", "ipa": "/du maɪ ˈhoʊmwɝk/", "vi": "làm bài tập về nhà", "ex": "I do my homework after school."}, {"w": "surf the Internet", "ipa": "/sɝf ði ˈɪntənet/", "vi": "lướt Internet", "ex": "He surfs the Internet for an hour every evening."}, {"w": "go to bed", "ipa": "/ɡoʊ tə bed/", "vi": "đi ngủ", "ex": "I usually go to bed at 10 p.m."}, {"w": "take a shower", "ipa": "/teɪk ə ˈʃaʊɹ/", "vi": "tắm", "ex": "I take a shower before going to bed."}, {"w": "watch TV", "ipa": "/wɑtʃ ˌti ˈvi/", "vi": "xem TV", "ex": "We watch TV together after dinner."}]}];
 var T5_GRAMMAR_W3 = [{"name": "Thì hiện tại đơn (Present Simple)", "level": "0–3", "rules": ["Thói quen hoặc hành động lặp đi lặp lại trong hiện tại: I get up early every morning. (Sáng nào tôi cũng thức dậy sớm.) Mary usually goes to school by bicycle. (Mary thường đi học bằng xe đạp.)", "Chân lý, sự thật hiển nhiên: The sun rises in the East. (Mặt trời mọc ở hướng Đông.) Rice doesn't grow in cold climates. (Lúa không mọc ở vùng có khí hậu lạnh.)", "Thời gian biểu — chương trình hoặc kế hoạch đã cố định theo thời gian biểu: The train leaves Hanoi at 11.30. (Xe lửa sẽ rời Hà Nội lúc 11 giờ 30.) The new term starts next week. (Khóa học mới sẽ bắt đầu vào tuần sau.)", "Trợ động từ do/does: I, you, we, they — động từ ở dạng nguyên thể, không chia, trợ động từ là \"do\" (chỉ they là ngôi thứ 3 số nhiều). He, she, it (ngôi thứ 3 số ít) — phải chia động từ, trợ động từ là \"does\".", "Cách chia động từ — thêm -s: phần lớn các động từ, vd work → works.", "Cách chia động từ — thêm -es sau o, s, ss, ch, x, sh, z: go → goes, watch → watches, pass → passes, push → pushes.", "Cách chia động từ — phụ âm + y thì đổi y thành ies: carry → carries, try → tries, hurry → hurries. (Ghi chú của cô: nguyên âm là u, e, o, a, i; các chữ cái còn lại là phụ âm.)", "Cách chia động từ — nguyên âm + y thì chỉ thêm -s: stay → stays, enjoy → enjoys.", "Chú ý — động từ bất quy tắc: have → has.", "Chú ý — KHÔNG thêm s/es vào động từ trong câu phủ định và câu hỏi.", "Động từ to be — am/is/are: dùng để nói về nghề nghiệp, tuổi tác, nơi chốn, cảm xúc và trạng thái. I am a teacher. (Tôi là giáo viên.) She is 25 years old. (Cô ấy 25 tuổi.) They are at home. (Họ đang ở nhà.)", "Động từ to be — chia theo chủ ngữ: I + am; he/she/it + is; you/we/they + are. Xem bảng chia to-be và 3 loại câu to-be dưới đây (bảng 1–2)."], "examples": [{"t": "I get up early every morning. — Sáng nào tôi cũng thức dậy sớm.", "s": "I get up early every morning."}, {"t": "Mary usually goes to school by bicycle. — Mary thường đi học bằng xe đạp.", "s": "Mary usually goes to school by bicycle."}, {"t": "The sun rises in the East. — Mặt trời mọc ở hướng Đông.", "s": "The sun rises in the East."}, {"t": "They are my friends. — Họ là bạn của tôi.", "s": "They are my friends."}, {"t": "I'm not an engineer. — Tôi không phải là kỹ sư.", "s": "I'm not an engineer."}, {"t": "She works hard. — Cô ấy làm việc chăm chỉ.", "s": "She works hard."}, {"t": "He doesn't play football. — Anh ấy không chơi bóng đá.", "s": "He doesn't play football."}, {"t": "Do you like cats? — Bạn có thích mèo không?", "s": "Do you like cats?"}, {"t": "Are you from Vietnam? — Bạn có phải người Việt Nam không?", "s": "Are you from Vietnam?"}], "tables": [{"headers": ["Chủ ngữ", "To be", "Ví dụ"], "rows": [["I", "am (I'm)", "I am a teacher."], ["He/She/It; Danh từ đếm được số ít; Danh từ không đếm được", "is (He's)", "He is 5 years old. / My brother is from Hanoi. / Water is important for life."], ["You/We/They; Danh từ đếm được số nhiều", "are (They're)", "We are doctors. / My students are hard-working."]]}, {"headers": ["Loại câu", "Công thức", "Ví dụ"], "rows": [["Khẳng định", "S + am/is/are + ...", "They are my friends. / Lan is a good student."], ["Phủ định", "S + am/is/are + not + ... (I'm not, isn't, aren't)", "I'm not an engineer. / My brothers aren't 15 years old."], ["Nghi vấn", "Am/Is/Are + S + ...? / Yes, S + am/is/are", "Are you from Vietnam? Yes, I am. / Is your brother a taxi driver? No, he isn't."]]}, {"headers": ["Loại câu", "Công thức", "Ví dụ"], "rows": [["Khẳng định", "S + V(s/es) + ...", "I go to bed at 11 p.m. every night. / She works hard."], ["Phủ định", "S + do/does not + V (nguyên thể)", "We don't cook at home. / He doesn't play football."], ["Nghi vấn", "Do/Does + S + V (nguyên thể)? / Yes, S + do/does / No, S + don't/doesn't", "Do you like cats? / Does your mother work at a hospital?"]]}], "notes": {"Ghi chú của cô (lề phiếu)": "Trạng từ tần suất: always, usually, often, sometimes, rarely, never — dùng với thì hiện tại đơn để nói thói quen. Xem bảng đầy đủ ở bài g10 (Trạng từ chỉ tần suất). every + day/week: every day (mỗi ngày), every week (mỗi tuần).", "Động từ to be / động từ thường": "Thì hiện tại đơn có hai loại động từ chính: động từ to be (am/is/are) và động từ thường (chia -s/-es) — xem 3 bảng dưới đây.", "Shadowing buổi 1 (tham khảo)": "Clip shadowing buổi 1 'English shadowing | Daily Routine | Level A1' (YouTube, cô gửi trong sheet 'Nội dung học trên lớp'): https://www.youtube.com/watch?v=KtUSwIxCskc — chưa xem nội dung video nên web chưa nhúng dạng video chạy được; chỉ dẫn link tham khảo, cần kiểm bằng trình duyệt trước khi nhúng. Nội dung viết đầy đủ cho 4 bước shadowing có trong bài nghe Nghe 6 và bài tập s11e1–s11e6."}, "quiz": []}];
-var T5_EX_W3 = [{"id": "s11e1", "section": "s11", "type": "mcq", "prompt_vi": "Chọn đáp án đúng (Ping — một ngày của du học sinh)", "image": "", "items": [{"q": "Ping ___ at 7:30am every morning and has breakfast with his host family.", "o": ["gets up", "stands up", "stays up"], "a": 0, "why": "Collocation \"get up\" = thức dậy; \"stand up\" = đứng dậy, \"stay up\" = thức khuya — sai nghĩa.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "At 8:30am, he ___ the bus to his language school.", "o": ["goes", "catches", "travels"], "a": 1, "why": "Collocation cố định \"catch the bus\" = bắt xe buýt; \"go/travel the bus\" không đi với tân ngữ này.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "During the day, Ping studies English and ___ to his classmates.", "o": ["laughs", "chats", "tells"], "a": 1, "why": "\"chat to/with somebody\" đúng ngữ pháp; \"tell\" không đi với \"to\" (\"tell somebody\", không có \"tell to\").", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Everyone speaks English in his class because the students all ___ from different countries around the world.", "o": ["arrive", "live", "come"], "a": 2, "why": "\"come from + nơi chốn\" = xuất thân từ đâu; \"arrive/live from\" không thành cụm chỉ quê quán.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "After Ping finishes school at 3:00pm, he often ___ some sightseeing in the city with his friends.", "o": ["does", "makes", "has"], "a": 0, "why": "Collocation \"do some sightseeing\" = đi tham quan; \"make/have sightseeing\" không dùng.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "In the evening, Ping relaxes with his host family, ___ TV or goes online.", "o": ["watches", "sees", "looks"], "a": 0, "why": "\"watch TV\" là cụm cố định; \"see/look TV\" sai collocation (see = nhìn thấy, look = nhìn).", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}]}, {"id": "s11e2", "section": "s11", "type": "mcq", "prompt_vi": "Đọc và chọn đáp án đúng — A DAY IN THE LIFE (Một ngày trong đời)", "image": "", "passage": "Three college students from around the world tell us about their daily routine.\n\nAVA — AUSTRALIA\nI'm from a small town in Queensland. Most people in Australia live near the coast, but we live on a cattle farm in the centre of the country. I get up at around 7am and have breakfast. My mum teaches at my college, so I usually go with her in the car instead of taking the bus. College starts at 8:30am and finishes at 4pm. When I get home, I help my dad on the farm for a few hours. In the evenings, I try to watch TV but I'm usually too tired. I go to bed at about 10:00pm.\n\nNINA — NORWAY\nI live in a village on Norway's Atlantic coast. I get up at 7:30am and walk to college. Classes begin at 8:30am and finish at 3pm. After that, I go to one of the college clubs. These are not very expensive and there are lots to choose from. I do athletics and football but you can also do things like folk dancing and cross-country skiing. When my parents come home from work, my dad makes dinner and we all eat together. After that, my mum takes me out for a driving lesson. I've got my test soon and I need to practise!\n\nMICHAEL — BRAZIL\nI live in Rio de Janeiro. I get up at 6am and catch a bus to college at 6:30am. Lessons start at 7:20am. We have a break at 9:50am and then study until 12:30pm. I get home at about 1:40pm. After that, I often go to the beach with my friends to swim in the ocean or play beach volleyball, but I sometimes also just stay at home to sleep or study. In the evenings, I cook dinner for my family, then we watch TV or listen to the radio before bed. I switch off my light at about 10pm.", "items": [{"q": "Who finishes studying before 1pm?", "o": ["Ava", "Michael", "Nina"], "a": 1, "why": "Michael học \"until 12:30pm\"; Ava tan 4pm, Nina tan 3pm.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Who works with a member of the family after college?", "o": ["Ava", "Michael", "Nina"], "a": 0, "why": "Ava: \"When I get home, I help my dad on the farm for a few hours.\"", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Who goes out in the car in the evenings?", "o": ["Ava", "Michael", "Nina"], "a": 2, "why": "Nina: \"my mum takes me out for a driving lesson\" (buổi tối, sau bữa tối).", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Who gets a lift in a car to college most mornings?", "o": ["Ava", "Michael", "Nina"], "a": 0, "why": "Ava: \"I usually go with her [mum] in the car instead of taking the bus.\"", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Who prepares the evening meal for the family?", "o": ["Ava", "Michael", "Nina"], "a": 1, "why": "Michael: \"In the evenings, I cook dinner for my family.\"", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Who pays to do extra activities in the afternoons?", "o": ["Ava", "Michael", "Nina"], "a": 2, "why": "Chỉ Nina nhắc tới chi phí: câu lạc bộ của trường \"are not very expensive\" — tức là có trả phí (dù rẻ). Ava giúp bố ở trang trại (không trả phí), Michael đi biển với bạn (miễn phí).", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc; parent đã đối chiếu đoạn văn, xác nhận 22:22 22/12."}, {"q": "Who finds it difficult to watch TV in the evenings?", "o": ["Ava", "Michael", "Nina"], "a": 0, "why": "Ava: \"I try to watch TV but I'm usually too tired.\"", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Who lives a long way from the sea?", "o": ["Ava", "Michael", "Nina"], "a": 0, "why": "Ava sống \"on a cattle farm in the centre of the country\" (giữa nước Úc); Michael ở Rio ven biển, Nina ở bờ Đại Tây Dương.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}]}, {"id": "s11e3", "section": "s11", "type": "fill_table", "prompt_vi": "Đọc và nối — việc nhà (Read and match)", "image": "", "passage": "I often help a lot around the house and I usually help my mum do the laundry. My brother is lazy and he never washes his clothes. He always leaves them in a pile on his bedroom floor. In the evening after school, I always tidy up my room. I put things away and get my schoolbag ready for the next day. My dad sometimes washes up after dinner. We don't have a dishwasher at the moment because our old one broke down, so he has to clean the dishes by himself. My sister likes cooking, so she often helps mum make lunch and dinner. She prepared a delicious meal of roast chicken at the weekend. Sometimes my brother puts the rubbish out, but he usually just leaves it by the back door instead of taking it out to the bins. We all usually try and help and do the cleaning. When the housework is done, we always relax and watch TV.", "items": [{"q": "\"do the laundry\" có nghĩa là gì?", "a": "giặt quần áo", "alts": ["wash the clothes"], "a_note": "Gốc là bài nối 2 cột (mcq) — chuyển thành gõ nghĩa để luyện viết; đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "\"tidy up\" có nghĩa là gì?", "a": "dọn dẹp (cất đồ đạc gọn gàng)", "alts": ["dọn dẹp", "cất đồ đạc gọn gàng"], "a_note": "Gốc là bài nối 2 cột (mcq) — chuyển thành gõ nghĩa để luyện viết; đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "\"wash up\" có nghĩa là gì?", "a": "rửa bát", "alts": ["clean the dishes", "rửa bát đĩa"], "a_note": "Gốc là bài nối 2 cột (mcq) — chuyển thành gõ nghĩa để luyện viết; đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "\"make lunch/dinner\" có nghĩa là gì?", "a": "nấu bữa trưa/bữa tối", "alts": ["chuẩn bị bữa ăn", "nấu ăn"], "a_note": "Gốc là bài nối 2 cột (mcq) — chuyển thành gõ nghĩa để luyện viết; đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "\"put the rubbish out\" có nghĩa là gì?", "a": "mang rác ra ngoài", "alts": ["take out the bins", "đổ rác"], "a_note": "Gốc là bài nối 2 cột (mcq) — chuyển thành gõ nghĩa để luyện viết; đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "\"do the cleaning\" có nghĩa là gì?", "a": "dọn dẹp nhà cửa", "alts": ["do the housework", "làm việc nhà"], "a_note": "Gốc là bài nối 2 cột (mcq) — chuyển thành gõ nghĩa để luyện viết; đáp án do Muse soạn — không có trong tài liệu gốc"}]}, {"id": "s11e4", "section": "s11", "type": "fill_table", "prompt_vi": "Giải mã các chữ cái trong ngoặc để hoàn thành đoạn văn (Unscramble)", "image": "", "passage": "When I get up in the morning, the first thing that I do is 1. ___ (avhe) a shower. I then go to the kitchen and make breakfast. After breakfast, I 2. ___ (rhsub) my teeth. Then I 3. ___ (emte) my friends and we 4. ___ (chact) the bus to the college. At college, we study all day, but we have a break for lunch at 12 o'clock. At four o'clock, we 5. ___ (vlaee) the college and 6. ___ (og) home by bus. In the evenings, I usually 7. ___ (cwaht) TV, unless I have a lot of homework. I always 8. ___ (od) my homework in the evenings. At night, I always 9. ___ (og) to bed and 10. ___ (lafl) asleep straight away.", "items": [{"q": "1. ___ (avhe)", "a": "have", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "2. ___ (rhsub)", "a": "brush", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "3. ___ (emte)", "a": "meet", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "4. ___ (chact)", "a": "catch", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "5. ___ (vlaee)", "a": "leave", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "6. ___ (og)", "a": "go", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "7. ___ (cwaht)", "a": "watch", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "8. ___ (od)", "a": "do", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "9. ___ (og)", "a": "go", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "10. ___ (lafl)", "a": "fall", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}]}, {"id": "s11e5", "section": "s11", "type": "translate_vi_en", "prompt_vi": "Sắp xếp các từ thành câu hoàn chỉnh (Rearrange the words)", "image": "", "items": [{"q": "Sắp xếp các từ sau thành câu đúng: the / my / room / friend / tidies", "a": "My friend tidies the room.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Sắp xếp các từ sau thành câu đúng: play / I / the / football / weekend / at", "a": "I play football at the weekend.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["I play football at the weekends."]}, {"q": "Sắp xếp các từ sau thành câu đúng: a / have / lunch / I / sandwich / for / at / college", "a": "I have a sandwich for lunch at college.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Sắp xếp các từ sau thành câu đúng: six / past / up / wake / I / at / half", "a": "I wake up at half past six.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Sắp xếp các từ sau thành câu đúng: bus / to / school / brother / my / goes / by", "a": "My brother goes to school by bus.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Sắp xếp các từ sau thành câu đúng: in / I / a / take / evening / shower / the", "a": "I take a shower in the evening.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["I have a shower in the evening."]}, {"q": "Sắp xếp các từ sau thành câu đúng: try / 9pm / to / I / sleep / before", "a": "I try to sleep before 9pm.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["I try to sleep before 9 pm."]}, {"q": "Sắp xếp các từ sau thành câu đúng: go / to / every six months / I / the / dentist", "a": "I go to the dentist every six months.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Sắp xếp các từ sau thành câu đúng: my / the / housework / doing / father / likes", "a": "My father likes doing the housework.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Sắp xếp các từ sau thành câu đúng: visit / at / I / my / the / family / weekends", "a": "I visit my family at the weekends.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["I visit my family at the weekend."]}]}, {"id": "s11e6", "section": "s11", "type": "translate_vi_en", "prompt_vi": "Dịch các câu sau sang tiếng Anh (Translate into English)", "image": "", "items": [{"q": "1. Tôi thức dậy lúc 7 giờ sáng và ăn sáng lúc 7 giờ 30 phút.", "a": "I get up at 7 am and eat breakfast at 7:30.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["I get up at 7 am and have breakfast at 7:30.", "I get up at 7 a.m. and eat breakfast at 7:30.", "I get up at 7 a.m. and have breakfast at 7:30.", "I get up at 7 am and eat breakfast at half past seven."]}, {"q": "2. Tôi gặp bạn bè ở một quán cà phê sau giờ học.", "a": "I meet friends at a café after school.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["I meet my friends at a café after school.", "I meet friends at a cafe after school.", "I meet my friends at a cafe after school."]}, {"q": "3. Bố tôi nấu bữa tối và anh trai tôi rửa bát.", "a": "My father cooks dinner and my brother washes the dishes.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["My dad cooks dinner and my brother washes the dishes."]}, {"q": "4. Chị gái tôi giúp mẹ việc giặt quần áo.", "a": "My sister helps my mother wash the clothes.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["My sister helps my mother do the laundry.", "My sister helps my mum wash the clothes."]}, {"q": "5. Vào buổi tối, tôi thường làm bài tập về nhà của tôi và lướt mạng.", "a": "In the evening, I usually do my homework and go online.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["In the evening, I usually do my homework and surf the Internet."]}]}];
+var T5_EX_W3 = [{"id": "s11e1", "section": "s11", "type": "mcq", "prompt_vi": "Chọn đáp án đúng (Ping — một ngày của du học sinh)", "image": "", "items": [{"q": "Ping ___ at 7:30am every morning and has breakfast with his host family.", "o": ["gets up", "stands up", "stays up"], "a": 0, "why": "Collocation \"get up\" = thức dậy; \"stand up\" = đứng dậy, \"stay up\" = thức khuya — sai nghĩa.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "At 8:30am, he ___ the bus to his language school.", "o": ["goes", "catches", "travels"], "a": 1, "why": "Collocation cố định \"catch the bus\" = bắt xe buýt; \"go/travel the bus\" không đi với tân ngữ này.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "During the day, Ping studies English and ___ to his classmates.", "o": ["laughs", "chats", "tells"], "a": 1, "why": "\"chat to/with somebody\" đúng ngữ pháp; \"tell\" không đi với \"to\" (\"tell somebody\", không có \"tell to\").", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Everyone speaks English in his class because the students all ___ from different countries around the world.", "o": ["arrive", "live", "come"], "a": 2, "why": "\"come from + nơi chốn\" = xuất thân từ đâu; \"arrive/live from\" không thành cụm chỉ quê quán.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "After Ping finishes school at 3:00pm, he often ___ some sightseeing in the city with his friends.", "o": ["does", "makes", "has"], "a": 0, "why": "Collocation \"do some sightseeing\" = đi tham quan; \"make/have sightseeing\" không dùng.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "In the evening, Ping relaxes with his host family, ___ TV or goes online.", "o": ["watches", "sees", "looks"], "a": 0, "why": "\"watch TV\" là cụm cố định; \"see/look TV\" sai collocation (see = nhìn thấy, look = nhìn).", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}]}, {"id": "s11e2", "section": "s11", "type": "mcq", "prompt_vi": "Đọc và chọn đáp án đúng — A DAY IN THE LIFE (Một ngày trong đời)", "image": "", "passage": "Three college students from around the world tell us about their daily routine.\n\nAVA - AUSTRALIA\nI'm from a small town in Queensland. Most people in Australia live near the coast, but we live on a cattle farm in the centre of the country. I get up at around 7am and have breakfast. My mum teaches at my college, so I usually go with her in the car instead of taking the bus. College starts at 8:30am and finishes at 4pm. When I get home, I help my dad on the farm for a few hours. In the evenings, I try to watch TV but I'm usually too tired. I go to bed at about 10:00pm.\n\nNINA - NORWAY\nI live in a village on Norway's Atlantic coast. I get up at 7:30am and walk to college. Classes begin at 8:30am and finish at 3pm. After that, I go to one of the college clubs. These are not very expensive and there are lots to choose from. I do athletics and football but you can also do things like folk dancing and cross-country skiing. When my parents come home from work, my dad makes dinner and we all eat together. After that, my mum takes me out for a driving lesson. I've got my test soon and I need to practise!\n\nMICHAEL - BRAZIL\nI live in Rio de Janeiro. I get up at 6am and catch a bus to college at 6:30am. Lessons start at 7:20am. We have a break at 9:50am and then study until 12:30pm. I get home at about 1:40pm. After that, I often go to the beach with my friends to swim in the ocean or play beach volleyball, but I sometimes also just stay at home to sleep or study. In the evenings, I cook dinner for my family, then we watch TV or listen to the radio before bed. I switch off my light at about 10pm.", "items": [{"q": "Who finishes studying before 1pm?", "o": ["Ava", "Michael", "Nina"], "a": 1, "why": "Michael học \"until 12:30pm\"; Ava tan 4pm, Nina tan 3pm.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Who works with a member of the family after college?", "o": ["Ava", "Michael", "Nina"], "a": 0, "why": "Ava: \"When I get home, I help my dad on the farm for a few hours.\"", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Who goes out in the car in the evenings?", "o": ["Ava", "Michael", "Nina"], "a": 2, "why": "Nina: \"my mum takes me out for a driving lesson\" (buổi tối, sau bữa tối).", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Who gets a lift in a car to college most mornings?", "o": ["Ava", "Michael", "Nina"], "a": 0, "why": "Ava: \"I usually go with her [mum] in the car instead of taking the bus.\"", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Who prepares the evening meal for the family?", "o": ["Ava", "Michael", "Nina"], "a": 1, "why": "Michael: \"In the evenings, I cook dinner for my family.\"", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Who pays to do extra activities in the afternoons?", "o": ["Ava", "Michael", "Nina"], "a": 2, "why": "Chỉ Nina nhắc tới chi phí: câu lạc bộ của trường \"are not very expensive\" — tức là có trả phí (dù rẻ). Ava giúp bố ở trang trại (không trả phí), Michael đi biển với bạn (miễn phí).", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc; parent đã đối chiếu đoạn văn, xác nhận 22:22 22/12."}, {"q": "Who finds it difficult to watch TV in the evenings?", "o": ["Ava", "Michael", "Nina"], "a": 0, "why": "Ava: \"I try to watch TV but I'm usually too tired.\"", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Who lives a long way from the sea?", "o": ["Ava", "Michael", "Nina"], "a": 0, "why": "Ava sống \"on a cattle farm in the centre of the country\" (giữa nước Úc); Michael ở Rio ven biển, Nina ở bờ Đại Tây Dương.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}]}, {"id": "s11e3", "section": "s11", "type": "fill_table", "prompt_vi": "Đọc và nối — việc nhà (Read and match)", "image": "", "passage": "I often help a lot around the house and I usually help my mum do the laundry. My brother is lazy and he never washes his clothes. He always leaves them in a pile on his bedroom floor. In the evening after school, I always tidy up my room. I put things away and get my schoolbag ready for the next day. My dad sometimes washes up after dinner. We don't have a dishwasher at the moment because our old one broke down, so he has to clean the dishes by himself. My sister likes cooking, so she often helps mum make lunch and dinner. She prepared a delicious meal of roast chicken at the weekend. Sometimes my brother puts the rubbish out, but he usually just leaves it by the back door instead of taking it out to the bins. We all usually try and help and do the cleaning. When the housework is done, we always relax and watch TV.", "items": [{"q": "\"do the laundry\" có nghĩa là gì?", "a": "giặt quần áo", "alts": ["wash the clothes"], "a_note": "Gốc là bài nối 2 cột (mcq) — chuyển thành gõ nghĩa để luyện viết; đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "\"tidy up\" có nghĩa là gì?", "a": "dọn dẹp (cất đồ đạc gọn gàng)", "alts": ["dọn dẹp", "cất đồ đạc gọn gàng"], "a_note": "Gốc là bài nối 2 cột (mcq) — chuyển thành gõ nghĩa để luyện viết; đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "\"wash up\" có nghĩa là gì?", "a": "rửa bát", "alts": ["clean the dishes", "rửa bát đĩa"], "a_note": "Gốc là bài nối 2 cột (mcq) — chuyển thành gõ nghĩa để luyện viết; đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "\"make lunch/dinner\" có nghĩa là gì?", "a": "nấu bữa trưa/bữa tối", "alts": ["chuẩn bị bữa ăn", "nấu ăn"], "a_note": "Gốc là bài nối 2 cột (mcq) — chuyển thành gõ nghĩa để luyện viết; đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "\"put the rubbish out\" có nghĩa là gì?", "a": "mang rác ra ngoài", "alts": ["take out the bins", "đổ rác"], "a_note": "Gốc là bài nối 2 cột (mcq) — chuyển thành gõ nghĩa để luyện viết; đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "\"do the cleaning\" có nghĩa là gì?", "a": "dọn dẹp nhà cửa", "alts": ["do the housework", "làm việc nhà"], "a_note": "Gốc là bài nối 2 cột (mcq) — chuyển thành gõ nghĩa để luyện viết; đáp án do Muse soạn — không có trong tài liệu gốc"}]}, {"id": "s11e4", "section": "s11", "type": "fill_table", "prompt_vi": "Giải mã các chữ cái trong ngoặc để hoàn thành đoạn văn (Unscramble)", "image": "", "passage": "When I get up in the morning, the first thing that I do is 1. ___ (avhe) a shower. I then go to the kitchen and make breakfast. After breakfast, I 2. ___ (rhsub) my teeth. Then I 3. ___ (emte) my friends and we 4. ___ (chact) the bus to the college. At college, we study all day, but we have a break for lunch at 12 o'clock. At four o'clock, we 5. ___ (vlaee) the college and 6. ___ (og) home by bus. In the evenings, I usually 7. ___ (cwaht) TV, unless I have a lot of homework. I always 8. ___ (od) my homework in the evenings. At night, I always 9. ___ (og) to bed and 10. ___ (lafl) asleep straight away.", "items": [{"q": "1. ___ (avhe)", "a": "have", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "2. ___ (rhsub)", "a": "brush", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "3. ___ (emte)", "a": "meet", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "4. ___ (chact)", "a": "catch", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "5. ___ (vlaee)", "a": "leave", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "6. ___ (og)", "a": "go", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "7. ___ (cwaht)", "a": "watch", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "8. ___ (od)", "a": "do", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "9. ___ (og)", "a": "go", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "10. ___ (lafl)", "a": "fall", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}]}, {"id": "s11e5", "section": "s11", "type": "translate_vi_en", "prompt_vi": "Sắp xếp các từ thành câu hoàn chỉnh (Rearrange the words)", "image": "", "items": [{"q": "Sắp xếp các từ sau thành câu đúng: the / my / room / friend / tidies", "a": "My friend tidies the room.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Sắp xếp các từ sau thành câu đúng: play / I / the / football / weekend / at", "a": "I play football at the weekend.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["I play football at the weekends."]}, {"q": "Sắp xếp các từ sau thành câu đúng: a / have / lunch / I / sandwich / for / at / college", "a": "I have a sandwich for lunch at college.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Sắp xếp các từ sau thành câu đúng: six / past / up / wake / I / at / half", "a": "I wake up at half past six.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Sắp xếp các từ sau thành câu đúng: bus / to / school / brother / my / goes / by", "a": "My brother goes to school by bus.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Sắp xếp các từ sau thành câu đúng: in / I / a / take / evening / shower / the", "a": "I take a shower in the evening.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["I have a shower in the evening."]}, {"q": "Sắp xếp các từ sau thành câu đúng: try / 9pm / to / I / sleep / before", "a": "I try to sleep before 9pm.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["I try to sleep before 9 pm."]}, {"q": "Sắp xếp các từ sau thành câu đúng: go / to / every six months / I / the / dentist", "a": "I go to the dentist every six months.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Sắp xếp các từ sau thành câu đúng: my / the / housework / doing / father / likes", "a": "My father likes doing the housework.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc"}, {"q": "Sắp xếp các từ sau thành câu đúng: visit / at / I / my / the / family / weekends", "a": "I visit my family at the weekends.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["I visit my family at the weekend."]}]}, {"id": "s11e6", "section": "s11", "type": "translate_vi_en", "prompt_vi": "Dịch các câu sau sang tiếng Anh (Translate into English)", "image": "", "items": [{"q": "1. Tôi thức dậy lúc 7 giờ sáng và ăn sáng lúc 7 giờ 30 phút.", "a": "I get up at 7 am and eat breakfast at 7:30.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["I get up at 7 am and have breakfast at 7:30.", "I get up at 7 a.m. and eat breakfast at 7:30.", "I get up at 7 a.m. and have breakfast at 7:30.", "I get up at 7 am and eat breakfast at half past seven."]}, {"q": "2. Tôi gặp bạn bè ở một quán cà phê sau giờ học.", "a": "I meet friends at a café after school.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["I meet my friends at a café after school.", "I meet friends at a cafe after school.", "I meet my friends at a cafe after school."]}, {"q": "3. Bố tôi nấu bữa tối và anh trai tôi rửa bát.", "a": "My father cooks dinner and my brother washes the dishes.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["My dad cooks dinner and my brother washes the dishes."]}, {"q": "4. Chị gái tôi giúp mẹ việc giặt quần áo.", "a": "My sister helps my mother wash the clothes.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["My sister helps my mother do the laundry.", "My sister helps my mum wash the clothes."]}, {"q": "5. Vào buổi tối, tôi thường làm bài tập về nhà của tôi và lướt mạng.", "a": "In the evening, I usually do my homework and go online.", "a_note": "Đáp án do Muse soạn — không có trong tài liệu gốc", "alts": ["In the evening, I usually do my homework and surf the Internet."]}]}];
 var T5_CHECK_W3 = [{"title": "Kiểm tra cuối tuần 3 — WEEK 3 (Hiện tại đơn + Daily Routine)", "week": 3, "qs": [], "status": "soon"}];
 var T5_STAGES_W3 = [{"title": "WEEK 3 — Thì hiện tại đơn, thói quen hằng ngày", "cefr": "A1", "std": "IELTS 0–3 (lớp cô Việt Hoa)", "steps": ["g7", "v8", "x10", "x11", "x12", "x13", "x14", "x15", "g9", "g10", "x27", "x28", "x29", "x30", "x31", "x32", "x33", "x34", "x35", "x36", "x37", "x38", "x43", "c2"]}];
 T5_VOCAB.push.apply(T5_VOCAB, T5_VOCAB_W3);
@@ -63441,7 +63441,7 @@ var ZH_VOCAB_EXPAND3 = [
   { han: "历史", pinyin: "lìshǐ", vi: "lịch sử", col: "历史故事", ex: "这个历史故事很有意思。", exv: "Câu chuyện lịch sử này rất thú vị.", use: "历史 là danh từ chỉ lịch sử; thường gặp trong 历史故事 (câu chuyện lịch sử).", err: "Đừng nhầm 历史 (lịch sử) với 故事 (câu chuyện nói chung); câu chuyện lịch sử này rất thú vị." },
   { han: "经济", pinyin: "jīngjì", vi: "kinh tế", col: "经济情况", ex: "经济发展很快。", exv: "Kinh tế phát triển rất nhanh.", use: "经济 là danh từ chỉ kinh tế; thường gặp trong 经济情况 (tình hình kinh tế), 经济发展 (phát triển kinh tế).", err: "Đừng nhầm 经济 (kinh tế) với 政治 (chính trị); 经济发展很快 là kinh tế phát triển rất nhanh." },
   { han: "政治", pinyin: "zhèngzhì", vi: "chính trị", col: "政治新闻", ex: "他不喜欢看政治新闻。", exv: "Anh ấy không thích xem tin tức chính trị.", use: "政治 là danh từ chỉ chính trị; thường gặp trong 政治新闻 (tin chính trị).", err: "Đừng nhầm 政治 (chính trị) với 经济 (kinh tế); anh ấy không thích xem 政治新闻." },
-  { han: "教育", pinyin: "jiàoyù", vi: "giáo dục", col: "教育问题", ex: "教育问题很重要。", exv: "Vấn đề giáo dục rất quan trọng.", "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Môi trường và xã hội” — ôn lại, không phải từ mới.","err":"Đừng nhầm 教育 (giáo dục, cả hệ thống dạy dỗ) với 教 (dạy, hành động dạy); 教育问题 là vấn đề giáo dục." },
+  { han: "教育", pinyin: "jiàoyù", vi: "giáo dục", col: "教育问题", ex: "教育问题很重要。", exv: "Vấn đề giáo dục rất quan trọng.", "use": "Danh từ (cũng làm động từ), chỉ giáo dục. Cụm hay gặp: “教育问题”. Ví dụ: “教育问题很重要。” (Vấn đề giáo dục rất quan trọng.).","err":"Đừng nhầm 教育 (giáo dục, cả hệ thống dạy dỗ) với 教 (dạy, hành động dạy); 教育问题 là vấn đề giáo dục." },
   { han: "发展", pinyin: "fāzhǎn", vi: "phát triển", col: "发展很快", ex: "这个城市发展很快。", exv: "Thành phố này phát triển rất nhanh.", use: "发展 là động từ chỉ phát triển; thường gặp trong 发展很快 (phát triển rất nhanh).", err: "Đừng nhầm 发展 (phát triển) với 发现 (phát hiện); thành phố này发展很快 là phát triển rất nhanh." },
   { han: "变化", pinyin: "biànhuà", vi: "thay đổi", col: "变化很大", ex: "这几年变化很大。", exv: "Mấy năm nay thay đổi rất lớn.", "use": "Phân biệt: 变化 ('变化很大'); 变化 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Xã hội và đời sống” — ôn lại,…); 更改 ('更改时间').","err":"Đừng nhầm 变化 (thay đổi, biến hóa — cả danh từ lẫn động từ) với 改变 (thay đổi có chủ ý); 变化很大 là thay đổi rất lớn." },
   { han: "影响", pinyin: "yǐngxiǎng", vi: "ảnh hưởng", col: "影响很大", ex: "这件事影响很大。", exv: "Việc này ảnh hưởng rất lớn.", use: "影响 là động từ/danh từ chỉ ảnh hưởng; thường gặp trong 影响很大 (ảnh hưởng rất lớn).", err: "Đừng nhầm 影响 (ảnh hưởng) với 作用 (tác dụng); việc này影响很大 là ảnh hưởng rất lớn." },
@@ -63453,7 +63453,7 @@ var ZH_VOCAB_EXPAND3 = [
   { han: "完成", pinyin: "wánchéng", vi: "hoàn thành", col: "完成任务", ex: "他完成了任务。", exv: "Anh ấy đã hoàn thành nhiệm vụ.", use: "完成 là động từ chỉ hoàn thành; thường gặp trong 完成任务 (hoàn thành nhiệm vụ).", err: "Đừng nhầm 完成 (hoàn thành) với 完 (xong, hết); 他完成了任务 là anh ấy đã hoàn thành nhiệm vụ." },
   { han: "其实", pinyin: "qíshí", vi: "thật ra", col: "其实很简单", ex: "其实这个问题很简单。", exv: "Thật ra vấn đề này rất đơn giản.", use: "其实 là phó từ chỉ thật ra, thực ra; thường gặp trong 其实很简单 (thật ra rất đơn giản).", err: "Đừng nhầm 其实 (thật ra) với 事实上 (trên thực tế, trang trọng hơn); 其实这个问题很简单 là thật ra vấn đề này rất đơn giản." },
   { han: "重要", pinyin: "zhòngyào", vi: "quan trọng", col: "很重要", ex: "健康很重要。", exv: "Sức khỏe rất quan trọng.", use: "重要 là tính từ chỉ quan trọng; thường gặp trong 很重要 (rất quan trọng).", err: "Đừng nhầm 重要 (quan trọng) với 主要 (chủ yếu); 健康很重要 là sức khỏe rất quan trọng." },
-  { han: "安全", pinyin: "ānquán", vi: "an toàn", col: "安全第一", ex: "过马路要注意安全。", exv: "Qua đường phải chú ý an toàn.", "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Môi trường và xã hội” — ôn lại, không phải từ mới.","err":"Đừng đọc 全 thành quán sai thanh: 全 là quán (thanh 2); 安全 là an toàn, khác 平安 (bình an) thiên về chúc phúc." },
+  { han: "安全", pinyin: "ānquán", vi: "an toàn", col: "安全第一", ex: "过马路要注意安全。", exv: "Qua đường phải chú ý an toàn.", "use": "Danh từ (cũng làm tính từ), chỉ an toàn. Cụm hay gặp: “安全第一”. Ví dụ: “过马路要注意安全。” (Qua đường phải chú ý an toàn.).","err":"Đừng đọc 全 thành quán sai thanh: 全 là quán (thanh 2); 安全 là an toàn, khác 平安 (bình an) thiên về chúc phúc." },
   { han: "方便", pinyin: "fāngbiàn", vi: "thuận tiện; tiện lợi", col: "很方便", ex: "这里买东西很方便。", exv: "Ở đây mua đồ rất thuận tiện.", use: "方便 là tính từ chỉ thuận tiện, tiện lợi; thường gặp trong 很方便 (rất tiện lợi).", err: "Đừng nhầm 方便 (thuận tiện) với 容易 (dễ dàng); ở đây mua đồ很方便 là mua đồ rất tiện." },
   { han: "清楚", pinyin: "qīngchu", vi: "rõ ràng", col: "说清楚", ex: "请把问题说清楚。", exv: "Hãy nói rõ vấn đề.", "use": "Phân biệt: 清楚 ('说清楚'); 清楚 (清楚 miêu tả điều gì rõ ràng, dễ…); 显然 ('显然不对'); 显然 (显然 làm phó từ, đứng trước động từ…).","err":"Đừng nhầm 清楚 (rõ ràng, hiểu rõ) với 明白 (hiểu ra); 说清楚 là nói cho rõ, còn 听清楚 là nghe cho rõ." },
   { han: "免费", pinyin: "miǎnfèi", vi: "miễn phí", col: "免费参观", ex: "这个博物馆可以免费参观。", exv: "Bảo tàng này có thể tham quan miễn phí.", use: "免费 là tính từ chỉ miễn phí; thường gặp trong 免费参观 (tham quan miễn phí).", err: "Đừng nhầm 免费 (miễn phí) với 便宜 (rẻ); bảo tàng可以免费参观 là tham quan không mất tiền." },
@@ -63486,7 +63486,7 @@ MERGED216:拒绝},
   { han: "担心", pinyin: "dānxīn", vi: "lo lắng; lo âu", col: "不用担心", ex: "不用担心，一切都会好的。", exv: "Đừng lo lắng, mọi việc sẽ tốt thôi.", use: "担心 là động từ chỉ lo lắng; thường gặp trong 不用担心 (đừng lo), 别担心 (đừng lo lắng).", err: "Đừng nhầm 担心 (lo lắng) với 焦虑 (lo âu, căng thẳng); 不用担心，一切都会好的 là đừng lo, mọi việc sẽ ổn." },
   { han: "满意", pinyin: "mǎnyì", vi: "hài lòng", col: "非常满意", ex: "我对这个结果非常满意。", exv: "Tôi rất hài lòng với kết quả này.", use: "满意 là tính từ/động từ chỉ hài lòng; thường gặp trong 非常满意 (rất hài lòng), 对……满意 (hài lòng về...).", err: "Đừng nhầm 满意 (hài lòng) với 满足 (thỏa mãn, đủ); 我对这个结果非常满意 là tôi rất hài lòng với kết quả này." },
       { "han": "打招呼", "pinyin": "dǎzhāohu", "vi": "chào hỏi", "col": "互相打招呼", "ex": "见面先打招呼。", "exv": "Gặp nhau chào hỏi trước.","use":"打招呼 là động từ chỉ chào hỏi khi gặp nhau; thường gặp trong 互相打招呼 (chào hỏi lẫn nhau).","err":"Đừng nhầm 打招呼 (chào hỏi khi gặp mặt) với 问好 (chào hỏi, hỏi thăm); gặp nhau先打招呼 là chào hỏi trước." },
-      { "han": "介绍", "pinyin": "jièshào", "vi": "giới thiệu", "col": "介绍自己", "ex": "请自我介绍一下。", "exv": "Hãy tự giới thiệu một chút.", "use": "Phân biệt: 介绍 ('介绍自己'); 介绍 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 介绍 (介绍 là động từ, chỉ giới thiệu…); 推荐 ('推荐好书').","err":"Đừng đọc 绍 thành shǎo: 绍 là shào (thanh 4); 介绍 là giới thiệu người hoặc vật, khác 说明 (giải thích, nói rõ)." },
+      { "han": "介绍", "pinyin": "jièshào", "vi": "giới thiệu", "col": "介绍自己", "ex": "请自我介绍一下。", "exv": "Hãy tự giới thiệu một chút.", "use": "Phân biệt: 介绍 ('介绍自己'); 介绍 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Giao tiếp và cảm xúc” — ôn lại, không phải từ mới.); 介绍 (介绍 là động từ, chỉ giới thiệu…); 推荐 ('推荐好书').","err":"Đừng đọc 绍 thành shǎo: 绍 là shào (thanh 4); 介绍 là giới thiệu người hoặc vật, khác 说明 (giải thích, nói rõ)." },
       { "han": "祝贺", "pinyin": "zhùhè", "vi": "chúc mừng", "col": "祝贺成功", "ex": "大家表示祝贺。", "exv": "Mọi người bày tỏ chúc mừng.","use":"祝贺 là động từ chỉ chúc mừng ai đó thành công; thường gặp trong 祝贺成功 (chúc mừng thành công).","err":"Đừng nhầm 祝贺 (chúc mừng thành công) với 祝福 (chúc phúc, chúc tốt lành); mọi người表示祝贺 là bày tỏ chúc mừng." },
       { "han": "同意", "pinyin": "tóngyì", "vi": "đồng ý", "col": "表示同意", "ex": "我表示同意。", "exv": "Tôi bày tỏ đồng ý.","use":"同意 là động từ chỉ đồng ý; thường gặp trong 表示同意 (bày tỏ đồng ý), 不同意 (không đồng ý).","err":"Đừng nhầm 同意 (đồng ý) với 答应 (nhận lời, hứa); 我表示同意 là tôi bày tỏ đồng ý." },
       { "han": "安慰", "pinyin": "ānwèi", "vi": "an ủi", "col": "安慰他", "ex": "我安慰朋友。", "exv": "Tôi an ủi bạn.","use":"安慰 là động từ chỉ an ủi ai đang buồn; thường gặp trong 安慰他 (an ủi anh ấy).","err":"Đừng nhầm 安慰 (an ủi) với 鼓励 (khuyến khích); bạn buồn thì安慰朋友, còn bạn nản thì鼓励朋友." },
@@ -63499,12 +63499,12 @@ MERGED216:拒绝},
 { topic: "HSK3 — Thành phố và môi trường", hsk: "HSK3", hskNote: "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
   cards: [
   { han: "资源", pinyin: "zīyuán", vi: "tài nguyên", col: "自然资源", ex: "要保护自然资源。", exv: "Phải bảo vệ tài nguyên thiên nhiên.", use: "资源 là danh từ chỉ tài nguyên; thường gặp trong 自然资源 (tài nguyên thiên nhiên).", err: "Đừng nhầm 资源 (tài nguyên) với 资料 (tài liệu, tư liệu); phải保护自然资源 là bảo vệ tài nguyên thiên nhiên." },
-  { han: "能源", pinyin: "néngyuán", vi: "năng lượng", col: "新能源", ex: "新能源越来越重要。", exv: "Năng lượng mới ngày càng quan trọng.", "use": "Phân biệt: 能源 ('新能源'); 能源 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 能源 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 能量 (Danh từ, chỉ năng lượng (vật lý)…).","err":"Đừng nhầm 能源 (năng lượng dùng được: điện, dầu, gió) với 能量 (năng lượng trong vật lý); 新能源 là năng lượng mới." },
+  { han: "能源", pinyin: "néngyuán", vi: "năng lượng", col: "新能源", ex: "新能源越来越重要。", exv: "Năng lượng mới ngày càng quan trọng.", "use": "Phân biệt: 能源 ('新能源'); 能源 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Thành phố và môi trường” — ôn lại, không phải từ mới.); 能源 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Thành phố và môi trường” — ôn lại, không phải từ mới.); 能量 (Danh từ, chỉ năng lượng (vật lý)…).","err":"Đừng nhầm 能源 (năng lượng dùng được: điện, dầu, gió) với 能量 (năng lượng trong vật lý); 新能源 là năng lượng mới." },
   { han: "气候", pinyin: "qìhòu", vi: "khí hậu", col: "气候变化", ex: "气候变化很大。", exv: "Khí hậu thay đổi rất lớn.", use: "气候 là danh từ chỉ khí hậu của một vùng; thường gặp trong 气候变化 (biến đổi khí hậu).", err: "Đừng nhầm 气候 (khí hậu, lâu dài) với 天气 (thời tiết, hằng ngày); 气候变化很大 là khí hậu thay đổi nhiều." },
   { han: "季节", pinyin: "jìjié", vi: "mùa", col: "换季节", ex: "中国一年有四个季节。", exv: "Trung Quốc một năm có bốn mùa.", use: "季节 là danh từ chỉ mùa trong năm; thường gặp trong 换季节 (đổi mùa), 四个季节 (bốn mùa).", err: "Đừng nhầm 季节 (mùa) với 季节性 (theo mùa, tính từ); Trung Quốc một năm có bốn mùa." },
   { han: "温度", pinyin: "wēndù", vi: "nhiệt độ", col: "测量温度", ex: "今天温度很高，要多喝水。", exv: "Hôm nay nhiệt độ rất cao, phải uống nhiều nước.", use: "温度 là danh từ chỉ nhiệt độ; thường gặp trong 测量温度 (đo nhiệt độ), 温度很高 (nhiệt độ cao).", err: "Đừng nhầm 温度 (nhiệt độ) với 天气 (thời tiết); hôm nay温度很高，要多喝水 là nhiệt độ cao, phải uống nhiều nước." },
   { han: "动物", pinyin: "dòngwù", vi: "động vật", col: "保护动物", ex: "我们要保护动物。", exv: "Chúng ta phải bảo vệ động vật.", use: "动物 là danh từ chỉ động vật; thường gặp trong 保护动物 (bảo vệ động vật).", err: "Đừng nhầm 动物 (động vật) với 植物 (thực vật); chúng ta phải bảo vệ động vật." },
-  { han: "自然", pinyin: "zìrán", vi: "tự nhiên", col: "大自然", ex: "大自然很美。", exv: "Thiên nhiên rất đẹp.", "use": "Phân biệt: 自然 ('大自然'); 自然 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 自然 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 天然 ('天然食品').","err":"Đừng nhầm 自然 (tự nhiên, thiên nhiên) với 当然 (đương nhiên, tất nhiên); 大自然 là thiên nhiên, 自然而然 là một cách tự nhiên." },
+  { han: "自然", pinyin: "zìrán", vi: "tự nhiên", col: "大自然", ex: "大自然很美。", exv: "Thiên nhiên rất đẹp.", "use": "Phân biệt: 自然 ('大自然'); 自然 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Thành phố và môi trường” — ôn lại, không phải từ mới.); 自然 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Thành phố và môi trường” — ôn lại, không phải từ mới.); 天然 ('天然食品').","err":"Đừng nhầm 自然 (tự nhiên, thiên nhiên) với 当然 (đương nhiên, tất nhiên); 大自然 là thiên nhiên, 自然而然 là một cách tự nhiên." },
   { han: "地区", pinyin: "dìqū", vi: "khu vực", col: "这个地区", ex: "这个地区很安静。", exv: "Khu vực này rất yên tĩnh.", use: "地区 là danh từ chỉ khu vực, vùng; thường gặp trong 这个地区 (khu vực này).", err: "Đừng nhầm 地区 (khu vực) với 地方 (nơi, chỗ); 这个地区很安静 là khu vực này rất yên tĩnh." },
   { han: "位置", pinyin: "wèizhi", vi: "vị trí", col: "地理位置", ex: "这个地方地理位置很好。", exv: "Nơi này có vị trí địa lý rất tốt.", "use": "Phân biệt: 位置 ('地理位置'); 位置 (位置 là danh từ chỉ vị trí, chỗ đứng của người hoặc vật;); 地段 ('地段很好').","err":"Đừng nhầm 位置 (vị trí, chỗ đứng trong không gian) với 地方 (nơi chốn chung); 地理位置 là vị trí địa lý." },
   { han: "距离", pinyin: "jùlí", vi: "khoảng cách", col: "距离很远", ex: "学校离家距离很远。", exv: "Trường học cách nhà rất xa.", use: "距离 là danh từ chỉ khoảng cách; thường gặp trong 距离很远 (khoảng cách rất xa).", err: "Đừng nhầm 距离 (khoảng cách) với 远 (xa, tính từ); trường cách nhà距离很远." },
@@ -63515,10 +63515,10 @@ MERGED216:拒绝},
   {"han":"公园","pinyin":"gōngyuán","vi":"công viên","col":"去公园","ex":"周末我们去公园散步。","exv":"Cuối tuần chúng tôi đi dạo ở công viên.","use":"Dùng khi nói về công viên trong thành phố, thường đi với 去 (đi) hay 在 (ở). Ôn xoắn ốc: đã học ở bộ “HSK1 — Đi lại trong thành phố” — ôn lại, không phải từ mới.","err":"公园 là công viên; đừng nhầm với 广场 (quảng trường) — công viên có cây xanh, quảng trường là khoảng đất trống.","gfl":2},
   {"han":"交通","pinyin":"jiāotōng","vi":"giao thông","col":"交通方便","ex":"这里的交通很方便。","exv":"Giao thông ở đây rất thuận tiện.","use":"Dùng khi nói về giao thông đi lại, thường đi với 方便 (thuận tiện) hay 很忙 (đông, bận rộn).","err":"交通 là giao thông nói chung; đừng nhầm với 运输 (vận chuyển hàng hóa) — đi lại hằng ngày là 交通。","gfl":2},
   {"han":"空气","pinyin":"kōngqì","vi":"không khí","col":"新鲜空气","ex":"公园里的空气很新鲜。","exv":"Không khí trong công viên rất trong lành.","use":"Dùng khi nói về không khí, thường đi với 新鲜 (trong lành) hay 污染 (ô nhiễm).","err":"空气 là không khí; đừng nhầm với 天气 (thời tiết) — không khí là thứ ta hít thở, thời tiết là nắng mưa.","gfl":2},
-  {"han":"节约","pinyin":"jiéyuē","vi":"tiết kiệm","col":"节约用水","ex":"我们要节约用水。","exv":"Chúng ta phải tiết kiệm nước.","use":"节约 là động từ, đi với tân ngữ là thứ cần tiết kiệm: 节约用水、节约用电。 Ôn xoắn ốc: đã học ở bộ “HSK3 — Môi trường và thành phố” — ôn lại, không phải từ mới. Phân biệt: 节约 (节约 là động từ, đi với tân ngữ là…); 节约 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 节约 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 节省 ('节省时间'); 节省 (节省 là động từ chỉ dùng ít đi,…); 节约 (Dùng với 用水 hoặc 用电 khi nói tiết…); 节约 (Dùng khi tiết kiệm (节约时间)).","err":"节约 là tiết kiệm tài nguyên (nước, điện); đừng nhầm với 省钱 (tiết kiệm tiền) — tiết kiệm nước là 节约用水。","gfl":3},
+  {"han":"节约","pinyin":"jiéyuē","vi":"tiết kiệm","col":"节约用水","ex":"我们要节约用水。","exv":"Chúng ta phải tiết kiệm nước.","use":"节约 là động từ, đi với tân ngữ là thứ cần tiết kiệm: 节约用水、节约用电。 Ôn xoắn ốc: đã học ở bộ “HSK3 — Môi trường và thành phố” — ôn lại, không phải từ mới. Phân biệt: 节约 (节约 là động từ, đi với tân ngữ là…); 节约 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Môi trường và thành phố” — ôn lại, không phải từ mới.); 节约 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Môi trường và thành phố” — ôn lại, không phải từ mới.); 节省 ('节省时间'); 节省 (节省 là động từ chỉ dùng ít đi,…); 节约 (Dùng với 用水 hoặc 用电 khi nói tiết…); 节约 (Dùng khi tiết kiệm (节约时间)).","err":"节约 là tiết kiệm tài nguyên (nước, điện); đừng nhầm với 省钱 (tiết kiệm tiền) — tiết kiệm nước là 节约用水。","gfl":3},
   {"han":"树木","pinyin":"shùmù","vi":"cây cối","col":"种树木","ex":"我们在公园种了很多树木。","exv":"Chúng tôi trồng rất nhiều cây cối trong công viên.","use":"树木 chỉ cây cối nói chung, thường đi với 种 (trồng) hay 保护 (bảo vệ).","err":"树木 là cây cối nói chung; đừng nhầm với 森林 (rừng) — rừng là một khu rộng lớn, còn 树木 là từng cây.","gfl":0},
   {"han":"污染","pinyin":"wūrǎn","vi":"ô nhiễm","col":"空气污染","ex":"工厂污染了这里的空气。","exv":"Nhà máy đã làm ô nhiễm không khí ở đây.","use":"污染 vừa là động từ (làm ô nhiễm) vừa là danh từ (sự ô nhiễm): 污染空气、空气污染。","err":"污染 là làm bẩn môi trường; đừng nhầm với 脏 (bẩn nói chung) — ô nhiễm không khí, nguồn nước là 污染。","gfl":5},
-  {"han":"桥","pinyin":"qiáo","vi":"cầu","col":"过桥、大桥","ex":"这座大桥很长，走过去要十分钟。","exv":"Cây cầu lớn này rất dài, đi bộ qua mất mười phút.","use":"桥 là danh từ chỉ cây cầu; muốn nói đi qua cầu thì dùng 过桥. Ôn xoắn ốc: đã học ở bộ “HSK1 — Đi lại trong thành phố” — ôn lại, không phải từ mới. Phân biệt: 桥 (桥 là danh từ chỉ cây cầu;); 桥梁 ('一座桥梁'); 桥梁 (Ôn xoắn ốc: đã học ở bộ “HSK4 —…); 桥 (Dùng với lượng từ 座 (一座桥)).","err":"Đừng nhầm 桥 (cầu) với 乔 (họ Kiều): 桥 có bộ 木, chỉ cầu bắc qua sông.","gfl":3}
+  {"han":"桥","pinyin":"qiáo","vi":"cầu","col":"过桥、大桥","ex":"这座大桥很长，走过去要十分钟。","exv":"Cây cầu lớn này rất dài, đi bộ qua mất mười phút.","use":"桥 là danh từ chỉ cây cầu; muốn nói đi qua cầu thì dùng 过桥. Ôn xoắn ốc: đã học ở bộ “HSK1 — Đi lại trong thành phố” — ôn lại, không phải từ mới. Phân biệt: 桥 (桥 là danh từ chỉ cây cầu;); 桥梁 ('一座桥梁'); 桥梁 (Ôn xoắn ốc: đã học ở bộ “HSK4 — Giao thông và thành phố” — ôn lại, không phải từ mới.); 桥 (Dùng với lượng từ 座 (一座桥)).","err":"Đừng nhầm 桥 (cầu) với 乔 (họ Kiều): 桥 có bộ 木, chỉ cầu bắc qua sông.","gfl":3}
   ] },
 { topic: "HSK4 — Tư duy và đánh giá", hsk: "HSK4", hskNote: "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
   cards: [
@@ -63556,14 +63556,14 @@ MERGED216:品牌},
   { han: "广告", pinyin: "guǎnggào", vi: "quảng cáo", col: "做广告", ex: "公司在电视上做广告。", exv: "Công ty quảng cáo trên truyền hình.", use: "广告 là danh từ chỉ quảng cáo; thường gặp trong 做广告 (làm quảng cáo).", err: "Đừng nhầm 广告 (quảng cáo) với 宣传 (tuyên truyền); công ty在电视上做广告 là quảng cáo trên ti vi." },
 MERGED216:客户},
 MERGED216:合同},
-  { han: "谈判", pinyin: "tánpàn", vi: "đàm phán", col: "进行谈判", ex: "双方正在进行谈判。", exv: "Hai bên đang tiến hành đàm phán.", "use": "Ôn xoắn ốc: đã học ở bộ “Logistics 4 — Quản trị logistics” — ôn lại, không phải từ mới.","err":"Đừng nhầm 谈判 (đàm phán, thương lượng chính thức giữa hai bên) với 商量 (bàn bạc thân mật) và 讨论 (thảo luận); 进行谈判 là tiến hành đàm phán." },
+  { han: "谈判", pinyin: "tánpàn", vi: "đàm phán", col: "进行谈判", ex: "双方正在进行谈判。", exv: "Hai bên đang tiến hành đàm phán.", "use": "Động từ (cũng làm danh từ), chỉ đàm phán. Cụm hay gặp: “进行谈判”. Ví dụ: “双方正在进行谈判。” (Hai bên đang tiến hành đàm phán.).","err":"Đừng nhầm 谈判 (đàm phán, thương lượng chính thức giữa hai bên) với 商量 (bàn bạc thân mật) và 讨论 (thảo luận); 进行谈判 là tiến hành đàm phán." },
   { han: "风险", pinyin: "fēngxiǎn", vi: "rủi ro", col: "有风险", ex: "投资有风险。", exv: "Đầu tư có rủi ro.", use: "风险 là danh từ chỉ rủi ro; thường gặp trong 有风险 (có rủi ro), 投资风险 (rủi ro đầu tư).", err: "Đừng nhầm 风险 (rủi ro) với 危险 (nguy hiểm); đầu tư有风险 là đầu tư có rủi ro." },
   { han: "效益", pinyin: "xiàoyì", vi: "hiệu quả kinh tế", col: "提高效益", ex: "公司要提高效益。", exv: "Công ty phải nâng cao hiệu quả.", use: "效益 là danh từ chỉ hiệu quả kinh tế; thường gặp trong 提高效益 (nâng cao hiệu quả kinh tế).", err: "Đừng nhầm 效益 (hiệu quả kinh tế) với 效果 (hiệu quả nói chung); công ty phải nâng cao hiệu quả kinh tế." },
   { han: "管理", pinyin: "guǎnlǐ", vi: "quản lý", col: "管理公司", ex: "他管理一家公司。", exv: "Anh ấy quản lý một công ty.", use: "管理 là động từ chỉ quản lý; thường gặp trong 管理公司 (quản lý công ty).", err: "Đừng nhầm 管理 (quản lý) với 负责 (phụ trách); 他管理一家公司 là anh ấy quản lý một công ty." },
   { han: "经营", pinyin: "jīngyíng", vi: "kinh doanh", col: "经营商店", ex: "他经营一家商店。", exv: "Anh ấy kinh doanh một cửa hàng.", use: "经营 là động từ chỉ kinh doanh, điều hành cửa hàng; thường gặp trong 经营商店 (kinh doanh cửa hàng).", err: "Đừng nhầm 经营 (kinh doanh, điều hành) với 管理 (quản lý); 他经营一家商店 là anh ấy kinh doanh một cửa hàng." },
   { han: "增长", pinyin: "zēngzhǎng", vi: "tăng trưởng", col: "增长很快", ex: "经济增长很快。", exv: "Kinh tế tăng trưởng rất nhanh.", use: "增长 là động từ chỉ tăng trưởng; thường gặp trong 增长很快 (tăng trưởng rất nhanh), 经济增长 (tăng trưởng kinh tế).", err: "Đừng nhầm 增长 (tăng trưởng) với 增加 (tăng thêm); 经济增长很快 là kinh tế tăng trưởng rất nhanh." },
   { han: "收入", pinyin: "shōurù", vi: "thu nhập", col: "增加收入", ex: "他想增加收入。", exv: "Anh ấy muốn tăng thu nhập.", use: "收入 là danh từ chỉ thu nhập; thường gặp trong 增加收入 (tăng thu nhập).", err: "Đừng nhầm 收入 (thu nhập) với 利润 (lợi nhuận); 他想增加收入 là anh ấy muốn tăng thu nhập." },
-  { han: "支出", pinyin: "zhīchū", vi: "chi tiêu", col: "减少支出", ex: "我们要减少支出。", exv: "Chúng ta phải giảm chi tiêu.", "use": "Phân biệt: 支出 ('减少支出'); 支出 (Ôn xoắn ốc: đã học ở bộ “HSK4 —…); 支出 (Ôn xoắn ốc: đã học ở bộ “HSK4 —…); 开支 ('减少开支').","err":"Đừng nhầm 支出 (chi tiêu, tiền chi ra) với 收入 (thu nhập, tiền thu vào) — nghĩa ngược nhau; 减少支出 là giảm chi tiêu." },
+  { han: "支出", pinyin: "zhīchū", vi: "chi tiêu", col: "减少支出", ex: "我们要减少支出。", exv: "Chúng ta phải giảm chi tiêu.", "use": "Phân biệt: 支出 ('减少支出'); 支出 (Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới.); 支出 (Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới.); 开支 ('减少开支').","err":"Đừng nhầm 支出 (chi tiêu, tiền chi ra) với 收入 (thu nhập, tiền thu vào) — nghĩa ngược nhau; 减少支出 là giảm chi tiêu." },
   {"han":"企业","pinyin":"qǐyè","vi":"doanh nghiệp","col":"一家企业","ex":"这家企业有五百多名员工。","exv":"Doanh nghiệp này có hơn năm trăm nhân viên.","use":"企业 là danh từ, chỉ công ty, xí nghiệp; dùng trang trọng hơn 公司 trong văn bản kinh tế.","err":"Đừng nhầm 企业 (doanh nghiệp, tổ chức kinh doanh) với 事业 (sự nghiệp, công việc cả đời).","gfl":4},
   {"han":"趋势","pinyin":"qūshì","vi":"xu hướng; chiều hướng","col":"发展趋势","ex":"现在越来越多的人喜欢在网上购物，这是一种发展趋势。","exv":"Hiện nay ngày càng nhiều người thích mua sắm trên mạng, đây là một xu hướng phát triển.","use":"趋势 là danh từ chỉ xu hướng, chiều hướng phát triển của sự việc; thường gặp trong 发展趋势、社会趋势.","err":"Đừng nhầm 趋势 (xu hướng) với 方向 (phương hướng) trong 发展方向 (phương hướng phát triển); 趋势 là chiều hướng đang diễn ra, 方向 là hướng đi được chọn.","gfl":4},
   {"han":"权利","pinyin":"quánlì","vi":"quyền lợi; quyền","col":"保护权利","ex":"每个人都有受教育的权利，别人不能剥夺。","exv":"Mỗi người đều có quyền được giáo dục, người khác không thể tước đoạt.","use":"权利 là danh từ chỉ quyền lợi mà pháp luật bảo vệ; thường gặp trong 保护权利、公民权利 (quyền công dân).","err":"Đừng nhầm 权利 (quyền lợi) với 权力 (quyền lực) trong 国家权力 (quyền lực nhà nước); 权利 là quyền được hưởng, 权力 là quyền lực để ra lệnh, quản lý.","gfl":4},
@@ -63636,7 +63636,7 @@ MERGED216:睡眠},
   { han: "饮食", pinyin: "yǐnshí", vi: "ăn uống; ẩm thực", col: "注意饮食", ex: "生病时要注意饮食。", exv: "Khi ốm phải chú ý ăn uống.", use: "饮食 là danh từ chỉ ăn uống, ẩm thực; thường gặp trong 注意饮食 (chú ý ăn uống).", err: "Đừng nhầm 饮食 (ăn uống nói chung) với 食物 (thức ăn); khi ốm phải chú ý ăn uống." },
   { han: "疾病", pinyin: "jíbìng", vi: "bệnh tật", col: "预防疾病", ex: "我们要预防疾病。", exv: "Chúng ta phải phòng bệnh.", use: "疾病 là danh từ chỉ bệnh tật; thường gặp trong 预防疾病 (phòng bệnh).", err: "Đừng nhầm 疾病 (bệnh tật) với 病 (bệnh, nói chung); chúng ta phải phòng bệnh." },
 MERGED216:恢复},
-  { han: "卫生", pinyin: "wèishēng", vi: "vệ sinh", col: "个人卫生", ex: "吃饭前要注意卫生。", exv: "Trước khi ăn phải chú ý vệ sinh.", "use": "Ôn xoắn ốc: đã học ở bộ “Y tế 3 — Y tế công cộng và dịch bệnh” — ôn lại, không phải từ mới.","err":"Đừng nhầm 卫生 (vệ sinh, sạch sẽ cho sức khỏe) với 清洁 (lau dọn sạch); 注意卫生 là chú ý vệ sinh." },
+  { han: "卫生", pinyin: "wèishēng", vi: "vệ sinh", col: "个人卫生", ex: "吃饭前要注意卫生。", exv: "Trước khi ăn phải chú ý vệ sinh.", "use": "Danh từ, chỉ vệ sinh. Cụm hay gặp: “个人卫生”. Ví dụ: “吃饭前要注意卫生。” (Trước khi ăn phải chú ý vệ sinh.).","err":"Đừng nhầm 卫生 (vệ sinh, sạch sẽ cho sức khỏe) với 清洁 (lau dọn sạch); 注意卫生 là chú ý vệ sinh." },
   { han: "急救", pinyin: "jíjiù", vi: "sơ cứu", col: "急救知识", ex: "大家应该学习急救知识。", exv: "Mọi người nên học kiến thức cấp cứu.", use: "急救 là danh từ/động từ chỉ sơ cứu, cấp cứu; thường gặp trong 急救知识 (kiến thức sơ cứu).", err: "Đừng nhầm 急救 (sơ cứu, cấp cứu) với 治疗 (điều trị); mọi người nên học kiến thức sơ cứu." },
   { han: "健身", pinyin: "jiànshēn", vi: "tập thể hình, rèn luyện sức khỏe", col: "健身房", ex: "他每天去健身房健身。", exv: "Mỗi ngày anh ấy đến phòng gym rèn luyện.", use: "健身 là động từ chỉ tập thể hình, rèn luyện sức khỏe; thường gặp trong 健身房 (phòng tập thể hình).", err: "Đừng nhầm 健身 (tập thể hình) với 运动 (vận động, thể thao nói chung); anh ấy ngày nào cũng đến phòng tập thể hình." },
 MERGED216:减肥},
@@ -63772,7 +63772,7 @@ var IELTS_VOCAB_EXPAND2 = [
   ] },
 { topic: "Sức khỏe và đời sống: cụm từ nâng cao", theme: "Sức khỏe", band: "Band 7,0",
   cards: [
-  { w: "a balanced diet", ipa: "/ə ˈbælənst ˈdaɪət/", vi: "một chế độ ăn cân bằng", col: "a balanced diet", ex: "A balanced diet keeps you strong.", exv: "Chế độ ăn cân bằng giữ bạn khỏe mạnh.", use: "Ôn lại: từ này đã học ở bộ “Thức ăn và sức khỏe — sức khỏe và bệnh tật” — ở đây luyện thêm với cụm/câu mới.",err:"Đừng nhầm a balanced diet với a healthy diet: a balanced diet là chế độ ăn cân bằng, a healthy diet là chế độ ăn lành mạnh. Nói a balanced diet, không nói a balance diet — balanced là tính từ chỉ cân bằng." },
+  { w: "a balanced diet", ipa: "/ə ˈbælənst ˈdaɪət/", vi: "một chế độ ăn cân bằng", col: "a balanced diet", ex: "A balanced diet keeps you strong.", exv: "Chế độ ăn cân bằng giữ bạn khỏe mạnh.", use: "Cụm danh từ, chỉ một chế độ ăn cân bằng. Ví dụ: “A balanced diet keeps you strong.” (Chế độ ăn cân bằng giữ bạn khỏe mạnh.).",err:"Đừng nhầm a balanced diet với a healthy diet: a balanced diet là chế độ ăn cân bằng, a healthy diet là chế độ ăn lành mạnh. Nói a balanced diet, không nói a balance diet — balanced là tính từ chỉ cân bằng." },
   { w: "a sedentary lifestyle", ipa: "/ə ˈsɛdənˌtɛɹi ˈlaɪfˌstaɪl/", vi: "lối sống ít vận động", col: "a sedentary lifestyle", ex: "A sedentary lifestyle harms the heart.", exv: "Lối sống ít vận động gây hại cho tim.",use:"Cụm danh từ chỉ lối sống ít vận động; hay đi với a sedentary lifestyle. Dùng khi nói về sức khỏe.",err:"A sedentary lifestyle là cụm cố định — đừng dịch từng chữ thành 'lối sống ít vận động'. Nói a sedentary lifestyle, không nói a sedentary life style tách ra — lifestyle viết liền một từ." },
   { w: "mental well-being", ipa: "/ˈmɛntəl ˈwɛl biːɪŋ/", vi: "sức khỏe tinh thần", col: "mental well-being", ex: "Walks in nature help mental well-being.", exv: "Đi dạo trong thiên nhiên giúp sức khỏe tinh thần.", "use": "Phân biệt: mental well-being ('mental well-being'); mental health ('mental health problems').","err":"Đừng nhầm mental well-being với mental health: mental well-being là sức khỏe tinh thần, mental health là sức khỏe tâm thần. Nói mental well-being, không nói mental wellbeing viết liền — well-being có dấu gạch nối." },
   { w: "a health scare", ipa: "/ə hɛlθ skɛɹ/", vi: "biến cố sức khỏe đáng sợ", col: "a health scare", ex: "A health scare made him quit smoking.", exv: "Một biến cố sức khỏe khiến anh ấy bỏ thuốc lá.",use:"Cụm danh từ chỉ biến cố sức khỏe đáng sợ; hay đi với a health scare. Dùng khi nói về sức khỏe.",err:"A health scare là cụm cố định — đừng dịch từng chữ thành 'biến cố sức khỏe đáng sợ'. Nói a health scare, không nói a health scar — scare là sự sợ hãi, không phải scar (vết sẹo)." },
@@ -65202,7 +65202,7 @@ MERGED214:财政},
 { han: "上升", pinyin: "shàngshēng", vi: "tăng lên", col: "不断上升", ex: "价格不断上升。", exv: "Giá cả không ngừng tăng.", use: "上升 là động từ chỉ tăng lên; thường gặp trong 不断上升 (không ngừng tăng lên).", err: "Đừng nhầm 上升 (tăng lên) với 提高 (nâng cao); 价格不断上升 là giá không ngừng tăng." },
 { han: "花费", pinyin: "huāfèi", vi: "chi phí", col: "花费很大", ex: "这个项目花费很大。", exv: "Dự án này chi phí rất lớn.", "use": "Phân biệt: 花费 ('花费很大'); 成本 ('成本分析'); 成本 (Ôn xoắn ốc: đã học ở bộ…); 成本 (Ôn xoắn ốc: đã học ở bộ…); 成本 (成本 chỉ số tiền bỏ ra để sản xuất…).","err":"Đừng nhầm 花费 (chi phí bỏ ra cho một việc, vừa danh từ vừa động từ) với 费用 (phí tổn chung); 花费很大 là tốn kém rất lớn." },
 { han: "价格", pinyin: "jiàgé", vi: "giá cả", col: "价格上涨", ex: "价格上涨了。", exv: "Giá cả đã tăng.", use: "价格 là danh từ chỉ giá cả; thường gặp trong 价格上涨 (giá tăng).", err: "Đừng nhầm 价格 (giá cả) với 价值 (giá trị); 价格上涨了 là giá đã tăng lên." },
-{ han: "开支", pinyin: "kāizhī", vi: "chi tiêu", col: "减少开支", ex: "我们要减少开支。", exv: "Chúng ta cần giảm chi tiêu.", "use": "Phân biệt: 开支 ('减少开支'); 支出 ('减少支出'); 支出 (Ôn xoắn ốc: đã học ở bộ “HSK4 —…); 支出 (Ôn xoắn ốc: đã học ở bộ “HSK4 —…).","err":"Đừng nhầm 开支 (khoản chi tiêu trong ngân sách, gia đình) với 支出 (hành động chi ra); 减少开支 là giảm các khoản chi." },
+{ han: "开支", pinyin: "kāizhī", vi: "chi tiêu", col: "减少开支", ex: "我们要减少开支。", exv: "Chúng ta cần giảm chi tiêu.", "use": "Phân biệt: 开支 ('减少开支'); 支出 ('减少支出'); 支出 (Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới.); 支出 (Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới.).","err":"Đừng nhầm 开支 (khoản chi tiêu trong ngân sách, gia đình) với 支出 (hành động chi ra); 减少开支 là giảm các khoản chi." },
 { han: "亏损", pinyin: "kuīsǔn", vi: "thua lỗ", col: "出现亏损", ex: "公司出现了亏损。", exv: "Công ty bị thua lỗ.", use: "亏损 là động từ/danh từ chỉ thua lỗ; thường gặp trong 出现亏损 (xuất hiện thua lỗ).", err: "Đừng nhầm 亏损 (thua lỗ) với 利润 (lợi nhuận) — hai nghĩa đối nhau; công ty đã xuất hiện thua lỗ." },
 MERGED214:出口},
 MERGED214:进口},
@@ -65228,7 +65228,7 @@ MERGED214:森林},
 MERGED214:海洋},
 MERGED214:贷款},
 { han: "水源", pinyin: "shuǐyuán", vi: "nguồn nước", col: "保护水源", ex: "保护水源很重要。", exv: "Bảo vệ nguồn nước rất quan trọng.", use: "水源 là danh từ chỉ nguồn nước; thường gặp trong 保护水源 (bảo vệ nguồn nước).", err: "Đừng nhầm 水源 (nguồn nước) với 水 (nước nói chung); 保护水源很重要 là bảo vệ nguồn nước rất quan trọng." },
-{ han: "节省", pinyin: "jiéshěng", vi: "tiết kiệm", col: "节省时间", ex: "我们要节省时间。", exv: "Chúng ta cần tiết kiệm thời gian.", "use": "Phân biệt: 节省 ('节省时间'); 节省 (节省 là động từ chỉ dùng ít đi,…); 节约 (Dùng với 用水 hoặc 用电 khi nói tiết…); 节约 (Dùng khi tiết kiệm (节约时间)); 节约 (节约 là động từ, đi với tân ngữ là…); 节约 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 节约 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…).","err":"Đừng nhầm 节省 (tiết kiệm bằng cách dùng ít đi) với 节约 (tiết kiệm, không lãng phí — gần nghĩa, 节约 dùng rộng hơn); 节省时间 là tiết kiệm thời gian." },
+{ han: "节省", pinyin: "jiéshěng", vi: "tiết kiệm", col: "节省时间", ex: "我们要节省时间。", exv: "Chúng ta cần tiết kiệm thời gian.", "use": "Phân biệt: 节省 ('节省时间'); 节省 (节省 là động từ chỉ dùng ít đi,…); 节约 (Dùng với 用水 hoặc 用电 khi nói tiết…); 节约 (Dùng khi tiết kiệm (节约时间)); 节约 (节约 là động từ, đi với tân ngữ là…); 节约 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Môi trường và thành phố” — ôn lại, không phải từ mới.); 节约 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Môi trường và thành phố” — ôn lại, không phải từ mới.).","err":"Đừng nhầm 节省 (tiết kiệm bằng cách dùng ít đi) với 节约 (tiết kiệm, không lãng phí — gần nghĩa, 节约 dùng rộng hơn); 节省时间 là tiết kiệm thời gian." },
 { han: "再生", pinyin: "zàishēng", vi: "tái sinh", col: "再生资源", ex: "再生资源很重要。", exv: "Tài nguyên tái sinh rất quan trọng.", use: "再生 là động từ chỉ tái sinh, tái tạo; thường gặp trong 再生资源 (tài nguyên tái sinh).", err: "Đừng nhầm 再生 (tái sinh) với 重生 (sống lại, tái sinh theo nghĩa tôn giáo); 再生资源很重要 là tài nguyên tái sinh rất quan trọng." },
 { han: "废品", pinyin: "fèipǐn", vi: "phế phẩm", col: "回收废品", ex: "废品可以回收。", exv: "Phế phẩm có thể tái chế.", use: "废品 là danh từ chỉ phế phẩm, đồ phế liệu; thường gặp trong 回收废品 (thu hồi phế phẩm).", err: "Đừng nhầm 废品 (phế phẩm) với 废物 (rác thải, đồ bỏ đi); 废品可以回收 là phế phẩm có thể tái chế." },
 { han: "强壮", pinyin: "qiángzhuàng", vi: "khỏe mạnh", col: "身体强壮", ex: "他身体强壮。", exv: "Anh ấy khỏe mạnh.", use: "强壮 là tính từ chỉ khỏe mạnh, cường tráng; thường gặp trong 身体强壮 (cơ thể khỏe mạnh).", err: "Đừng nhầm 强壮 (khỏe mạnh, cường tráng) với 健康 (khỏe mạnh nói chung); 他身体强壮 là cơ thể anh ấy khỏe mạnh." },
@@ -65247,17 +65247,17 @@ MERGED214:贷款},
 var IELTS_VOCAB_EXPAND3 = [
 { topic: "Môi trường và biến đổi khí hậu — cụm từ", theme: "Môi trường", band: "Band 6,5", cards: [
 { w: "a wind turbine", ipa: "/ə wɪnd ˈtɝːbaɪn/", vi: "tua-bin gió", col: "a wind turbine", ex: "Wind turbines make clean power.", exv: "Tua-bin gió tạo ra điện sạch.",use:"Cụm danh từ chỉ tua-bin gió; hay đi với a wind turbine. Dùng khi nói về môi trường.",err:"A wind turbine là cụm cố định — đừng dịch từng chữ thành 'tua-bin gió'. Nói a wind turbine, không nói a wind turbines — turbine là số ít, không thêm -s." },
-{ w: "a heatwave", ipa: "/ə ˈhiːtweɪv/", vi: "một đợt nắng nóng", col: "a heatwave", ex: "A heatwave lasted two weeks.", exv: "Đợt nắng nóng kéo dài hai tuần.", use: "Ôn lại: từ này đã học ở bộ “Thời tiết và mùa” — ở đây luyện thêm với cụm/câu mới.",err:"Đừng nhầm a heatwave với heatwave: a heatwave là một đợt nắng nóng, heatwave là đợt nắng nóng. Nói a heatwave, không nói a heat wave tách ra — heatwave viết liền một từ." },
+{ w: "a heatwave", ipa: "/ə ˈhiːtweɪv/", vi: "một đợt nắng nóng", col: "a heatwave", ex: "A heatwave lasted two weeks.", exv: "Đợt nắng nóng kéo dài hai tuần.", use: "Cụm danh từ, chỉ một đợt nắng nóng. Ví dụ: “A heatwave lasted two weeks.” (Đợt nắng nóng kéo dài hai tuần.).",err:"Đừng viết tách heatwave thành heat wave. Nói a heatwave, không nói a heat wave tách ra — heatwave viết liền một từ." },
 { w: "melting ice caps", ipa: "/ˈmɛltɪŋ aɪs kæps/", vi: "băng tan", col: "melting ice caps", ex: "Melting ice caps raise sea levels.", exv: "Băng tan làm mực nước biển dâng.",use:"Cụm danh từ chỉ băng tan; hay đi với melting ice caps. Dùng khi nói về môi trường.",err:"Melting ice caps là cụm cố định — đừng dịch từng chữ thành 'băng tan'. Nói melting ice caps, không nói melting ice cap — caps là số nhiều, không dùng dạng số ít." },
-{ w: "a carbon footprint", ipa: "/ə ˈkɑːɹbən ˈfʊtˌpɹɪnt/", vi: "một dấu chân carbon", col: "a carbon footprint", ex: "Flying increases your carbon footprint.", exv: "Bay làm tăng dấu chân carbon của bạn.", use: "Ôn lại: từ này đã học ở bộ “Môi trường và thiên nhiên — ô nhiễm và biến đổi khí hậu” — ở đây luyện thêm với cụm/câu mới.",err:"Đừng nhầm a carbon footprint với carbon footprint: a carbon footprint là một dấu chân carbon, carbon footprint là dấu chân carbon. Nói a carbon footprint, không nói a carbon foot print tách ra — footprint viết liền một từ." },
+{ w: "a carbon footprint", ipa: "/ə ˈkɑːɹbən ˈfʊtˌpɹɪnt/", vi: "một dấu chân carbon", col: "a carbon footprint", ex: "Flying increases your carbon footprint.", exv: "Bay làm tăng dấu chân carbon của bạn.", use: "Cụm danh từ, chỉ một dấu chân carbon. Ví dụ: “Flying increases your carbon footprint.” (Bay làm tăng dấu chân carbon của bạn.).",err:"Đừng viết tách carbon footprint thành carbon foot print. Nói a carbon footprint, không nói a carbon foot print tách ra — footprint viết liền một từ." },
 { w: "to recycle plastic", ipa: "/tə ɹiːˈsaɪkəl ˈplæstɪk/", vi: "tái chế nhựa", col: "to recycle plastic", ex: "Please recycle plastic bottles.", exv: "Hãy tái chế chai nhựa.",use:"Cụm động từ chỉ tái chế nhựa; hay đi với to recycle plastic. Dùng khi nói về môi trường.",err:"To recycle plastic là cụm cố định — đừng dịch từng chữ thành 'tái chế nhựa'. Nói recycle plastic, không nói recycle the plastic khi nói chung chung." },
 { w: "to cut down on plastic", ipa: "/tə kʌt daʊn ɑːn ˈplæstɪk/", vi: "giảm nhựa", col: "to cut down on plastic", ex: "We should cut down on plastic bags.", exv: "Chúng ta nên giảm túi nhựa.", "use": "Phân biệt: to cut down on plastic ('to cut down on plastic'); reduce plastic ('reduce plastic with your own bag').","err":"Đừng nhầm to cut down on plastic với reduce plastic: to cut down on plastic là giảm nhựa, reduce plastic là giảm nhựa. Nói cut down on plastic, không nói cut down plastic thiếu on khi chỉ giảm nhựa." },
 { w: "a wildlife habitat", ipa: "/ə ˈwaɪlˌdlaɪf ˈhæbəˌtæt/", vi: "môi trường sống hoang dã", col: "a wildlife habitat", ex: "Forests are a wildlife habitat.", exv: "Rừng là môi trường sống hoang dã.",use:"Cụm danh từ chỉ môi trường sống hoang dã; hay đi với a wildlife habitat. Dùng khi nói về môi trường.",err:"A wildlife habitat là cụm cố định — đừng dịch từng chữ thành 'môi trường sống hoang dã'. Nói a wildlife habitat, không nói a wild life habitat tách ra — wildlife viết liền một từ." },
-{ w: "a drought", ipa: "/ə dɹaʊt/", vi: "một đợt hạn hán", col: "a drought", ex: "The drought lasted six months.", exv: "Hạn hán kéo dài sáu tháng.", use: "Ôn lại: từ này đã học ở bộ “Môi trường và thiên nhiên — ô nhiễm và biến đổi khí hậu” — ở đây luyện thêm với cụm/câu mới.",err:"Đừng nhầm a drought với drought: a drought là một đợt hạn hán, drought là hạn hán. Nói a drought, không nói a draught — drought là hạn hán, không phải draught (bản nháp)." },
-{ w: "a flood", ipa: "/ə flʌd/", vi: "một trận lũ lụt", col: "a flood", ex: "The flood damaged many houses.", exv: "Lũ lụt làm hư hại nhiều nhà.", use: "Ôn lại: từ này đã học ở bộ “Môi trường và thiên nhiên — ô nhiễm và biến đổi khí hậu” — ở đây luyện thêm với cụm/câu mới.",err:"Đừng nhầm a flood với flood: a flood là một trận lũ lụt, flood là lũ lụt. Nói a flood, không nói a floods — flood là số ít, không thêm -s." },
+{ w: "a drought", ipa: "/ə dɹaʊt/", vi: "một đợt hạn hán", col: "a drought", ex: "The drought lasted six months.", exv: "Hạn hán kéo dài sáu tháng.", use: "Cụm danh từ, chỉ một đợt hạn hán. Ví dụ: “The drought lasted six months.” (Hạn hán kéo dài sáu tháng.).",err:"Đừng nhầm drought (hạn hán) với draught (bản nháp). Nói a drought, không nói a draught — drought là hạn hán, không phải draught (bản nháp)." },
+{ w: "a flood", ipa: "/ə flʌd/", vi: "một trận lũ lụt", col: "a flood", ex: "The flood damaged many houses.", exv: "Lũ lụt làm hư hại nhiều nhà.", use: "Cụm danh từ, chỉ một trận lũ lụt. Ví dụ: “The flood damaged many houses.” (Lũ lụt làm hư hại nhiều nhà.).",err:"Đừng đổi flood thành floods: flood là số ít. Nói a flood, không nói a floods — flood là số ít, không thêm -s." },
 { w: "a logging ban", ipa: "/ə ˈlɔːɡɪŋ bæn/", vi: "lệnh cấm khai thác gỗ", col: "a logging ban", ex: "A logging ban protects the forest.", exv: "Lệnh cấm khai thác gỗ bảo vệ rừng.",use:"Cụm danh từ chỉ lệnh cấm khai thác gỗ; hay đi với a logging ban. Dùng khi nói về môi trường.",err:"A logging ban là cụm cố định — đừng dịch từng chữ thành 'lệnh cấm khai thác gỗ'. Nói a logging ban, không nói a log ban — logging là danh động từ -ing chỉ khai thác gỗ." },
 { w: "to protect wildlife", ipa: "/tə pɹəˈtɛkt ˈwaɪlˌdlaɪf/", vi: "bảo vệ động vật hoang dã", col: "to protect wildlife", ex: "Parks protect wildlife.", exv: "Công viên bảo vệ động vật hoang dã.", "use": "Phân biệt: to protect wildlife ('to protect wildlife'); to safeguard wildlife ('to safeguard wildlife'); protect wildlife ('protect wildlife in forests').","err":"Đừng nhầm to protect wildlife với to safeguard wildlife: to protect wildlife là bảo vệ động vật hoang dã, to safeguard wildlife là để bảo vệ động vật hoang dã. Nói protect wildlife, không nói protect the wildlife khi nói chung chung." },
-{ w: "an endangered species", ipa: "/ən ɪnˈdeɪndʒɚd ˈspiːʃiːz/", vi: "một loài có nguy cơ tuyệt chủng", col: "an endangered species", ex: "The tiger is an endangered species.", exv: "Hổ là loài có nguy cơ tuyệt chủng.", use: "Ôn lại: từ này đã học ở bộ “Môi trường và thiên nhiên — ô nhiễm và biến đổi khí hậu” — ở đây luyện thêm với cụm/câu mới.",err:"Đừng nhầm an endangered species với endangered species: an endangered species là một loài có nguy cơ tuyệt chủng, endangered species là loài có nguy cơ tuyệt chủng. Nói an endangered species, không nói an endanger species — endangered là tính từ chỉ có nguy cơ tuyệt chủng." },
+{ w: "an endangered species", ipa: "/ən ɪnˈdeɪndʒɚd ˈspiːʃiːz/", vi: "một loài có nguy cơ tuyệt chủng", col: "an endangered species", ex: "The tiger is an endangered species.", exv: "Hổ là loài có nguy cơ tuyệt chủng.", use: "Cụm danh từ, chỉ một loài có nguy cơ tuyệt chủng. Ví dụ: “The tiger is an endangered species.” (Hổ là loài có nguy cơ tuyệt chủng.).",err:"Đừng nhầm endangered (tính từ, có nguy cơ tuyệt chủng) với endanger (động từ, gây nguy hiểm). Nói an endangered species, không nói an endanger species — endangered là tính từ chỉ có nguy cơ tuyệt chủng." },
 { w: "air pollution", ipa: "/ɛɹ pəˈluːʃən/", vi: "ô nhiễm không khí", col: "air pollution", ex: "Air pollution harms our lungs.", exv: "Ô nhiễm không khí hại phổi của chúng ta.",use:"Danh từ không đếm được, chỉ ô nhiễm không khí; hay đi với air pollution. Dùng khi nói về môi trường.",err:"Air pollution không đếm được — không nói air pollutions. Nói air pollution, không nói an air pollution khi nói chung chung." },
 { w: "sustainable development", ipa: "/səˈsteɪnəbəl dɪˈvɛləpmənt/", vi: "phát triển bền vững", col: "sustainable development", ex: "Cities need sustainable development.", exv: "Thành phố cần phát triển bền vững.",use:"Danh từ không đếm được, chỉ phát triển bền vững; hay đi với sustainable development. Dùng khi nói về môi trường.",err:"Sustainable development không đếm được — không nói sustainable developments. Nói sustainable development, không nói a sustainable development khi nói chung chung." },
 { w: "environmental awareness", ipa: "/ɪnˌvaɪɹənˈmɛntəl əˈwɛɹnəs/", vi: "nhận thức môi trường", col: "environmental awareness", ex: "Schools raise environmental awareness.", exv: "Trường học nâng cao nhận thức môi trường.",use:"Danh từ không đếm được, chỉ nhận thức môi trường; hay đi với environmental awareness. Dùng khi nói về môi trường.",err:"Environmental awareness không đếm được — không nói environmental awarenesses. Nói environmental awareness, không nói an environmental awareness khi nói chung chung." }
@@ -65272,10 +65272,10 @@ var IELTS_VOCAB_EXPAND3 = [
 { w: "to access information", ipa: "/tə ˈækˌsɛs ˌɪnfɚˈmeɪʃən/", vi: "truy cập thông tin", col: "to access information", ex: "The internet lets us access information fast.", exv: "Internet giúp chúng ta truy cập thông tin nhanh.",use:"Cụm động từ chỉ truy cập thông tin; hay đi với to access information. Dùng khi nói về công nghệ.",err:"To access information là cụm cố định — đừng dịch từng chữ thành 'truy cập thông tin'. Nói access information, không nói access to information — access không cần to." },
 { w: "a social network", ipa: "/ə ˈsoʊʃəl ˈnɛˌtwɝːk/", vi: "mạng xã hội", col: "a social network", ex: "She joined a social network for teachers.", exv: "Cô ấy tham gia mạng xã hội dành cho giáo viên.",use:"Cụm danh từ chỉ mạng xã hội; hay đi với a social network. Dùng khi nói về công nghệ.",err:"A social network là cụm cố định — đừng dịch từng chữ thành 'mạng xã hội'. Nói a social network, không nói a social networks — network là số ít, không thêm -s." },
 { w: "to share opinions online", ipa: "/tə ʃɛɹ əˈpɪnjənz ˈɔːnˌlaɪn/", vi: "chia sẻ ý kiến trực tuyến", col: "to share opinions online", ex: "Teens share opinions online every day.", exv: "Thanh thiếu niên chia sẻ ý kiến trực tuyến mỗi ngày.",use:"Cụm động từ chỉ chia sẻ ý kiến trực tuyến; hay đi với to share opinions online. Dùng khi nói về công nghệ.",err:"To share opinions online là cụm cố định — đừng dịch từng chữ thành 'chia sẻ ý kiến trực tuyến'. Nói share opinions online, không nói share opinions on line tách ra — online viết liền một từ." },
-{ w: "a video call", ipa: "/ə ˈvɪdioʊ kɔːl/", vi: "cuộc gọi video", col: "a video call", ex: "We had a video call with grandma.", exv: "Chúng tôi gọi video với bà.", use: "Ôn lại: từ này đã học ở bộ “Công nghệ và truyền thông — thiết bị và ứng dụng” — ở đây luyện thêm với cụm/câu mới.",err:"Đừng nhầm a video call với video call: a video call là cuộc gọi video, video call là cuộc gọi video. Nói a video call, không nói a video calls — call là số ít, không thêm -s." },
+{ w: "a video call", ipa: "/ə ˈvɪdioʊ kɔːl/", vi: "cuộc gọi video", col: "a video call", ex: "We had a video call with grandma.", exv: "Chúng tôi gọi video với bà.", use: "Cụm danh từ, chỉ cuộc gọi video. Ví dụ: “We had a video call with grandma.” (Chúng tôi gọi video với bà.).",err:"Đừng đổi video call thành video calls: video call là số ít. Nói a video call, không nói a video calls — call là số ít, không thêm -s." },
 { w: "to download an app", ipa: "/tə ˈdaʊnˌloʊd ən æp/", vi: "tải ứng dụng", col: "to download an app", ex: "Download an app to learn English.", exv: "Hãy tải ứng dụng để học tiếng Anh.",use:"Cụm động từ chỉ tải ứng dụng; hay đi với to download an app. Dùng khi nói về công nghệ.",err:"To download an app là cụm cố định — đừng dịch từng chữ thành 'tải ứng dụng'. Nói download an app, không nói download a app — app bắt đầu bằng nguyên âm a nên dùng an." },
 { w: "to charge a device", ipa: "/tə tʃɑːɹdʒ ə dɪˈvaɪs/", vi: "sạc thiết bị", col: "to charge a device", ex: "Charge your device before class.", exv: "Hãy sạc thiết bị trước giờ học.",use:"Cụm động từ chỉ sạc thiết bị; hay đi với to charge a device. Dùng khi nói về công nghệ.",err:"To charge a device là cụm cố định — đừng dịch từng chữ thành 'sạc thiết bị'. Nói charge a device, không nói charge device thiếu a." },
-{ w: "a password", ipa: "/ə ˈpæˌswɝːd/", vi: "một mật khẩu", col: "a password", ex: "Choose a strong password.", exv: "Hãy chọn mật khẩu mạnh.", use: "Ôn lại: từ này đã học ở bộ “Mạng xã hội và đời sống” — ở đây luyện thêm với cụm/câu mới.",err:"Đừng nhầm a password với password: a password là một mật khẩu, password là mật khẩu. Nói a password, không nói a pass word tách ra — password viết liền một từ." },
+{ w: "a password", ipa: "/ə ˈpæˌswɝːd/", vi: "một mật khẩu", col: "a password", ex: "Choose a strong password.", exv: "Hãy chọn mật khẩu mạnh.", use: "Cụm danh từ, chỉ một mật khẩu. Ví dụ: “Choose a strong password.” (Hãy chọn mật khẩu mạnh.).",err:"Đừng viết tách password thành pass word. Nói a password, không nói a pass word tách ra — password viết liền một từ." },
 { w: "to back up data", ipa: "/tə bæk ʌp ˈdeɪtə/", vi: "sao lưu dữ liệu", col: "to back up data", ex: "Back up your data every week.", exv: "Hãy sao lưu dữ liệu mỗi tuần.",use:"Cụm động từ chỉ sao lưu dữ liệu; hay đi với to back up data. Dùng khi nói về công nghệ.",err:"To back up data là cụm cố định — đừng dịch từng chữ thành 'sao lưu dữ liệu'. Nói back up data, không nói backup data — back up là động từ hai từ, backup là danh từ." },
 { w: "an automatic update", ipa: "/ən ˌɔːtəˈmætɪk ʌpˈdeɪt/", vi: "bản cập nhật tự động", col: "an automatic update", ex: "The phone installed an automatic update.", exv: "Điện thoại đã cài bản cập nhật tự động.",use:"Cụm danh từ chỉ bản cập nhật tự động; hay đi với an automatic update. Dùng khi nói về công nghệ.",err:"An automatic update là cụm cố định — đừng dịch từng chữ thành 'bản cập nhật tự động'. Nói an automatic update, không nói a automatic update — automatic bắt đầu bằng nguyên âm a nên dùng an." },
 { w: "to bridge the gap", ipa: "/tə bɹɪdʒ ðə ɡæp/", vi: "thu hẹp khoảng cách", col: "to bridge the gap", ex: "Technology bridges the gap between schools.", exv: "Công nghệ thu hẹp khoảng cách giữa các trường.", "use": "Phân biệt: to bridge the gap ('to bridge the gap'); to narrow the gap ('to narrow the gap'); bridge the gap ('bridge the gap between').","err":"Đừng nhầm to bridge the gap với to narrow the gap: to bridge the gap là thu hẹp khoảng cách, to narrow the gap là để thu hẹp khoảng cách. Nói bridge the gap, không nói bridge gap thiếu the khi chỉ khoảng cách đã biết." },
@@ -65286,20 +65286,20 @@ var IELTS_VOCAB_EXPAND3 = [
 ] },
 { topic: "Giáo dục và nghề nghiệp — cụm từ", theme: "Giáo dục", band: "Band 6,0", cards: [
 { w: "higher education", ipa: "/ˈhaɪɚ ˌɛdʒəˈkeɪʃən/", vi: "giáo dục đại học", col: "higher education", ex: "Higher education opens many doors.", exv: "Giáo dục đại học mở nhiều cánh cửa.",use:"Danh từ không đếm được, chỉ giáo dục đại học; hay đi với higher education. Dùng khi nói về giáo dục.",err:"Higher education không đếm được — không nói higher educations. Nói higher education, không nói a higher education khi nói chung chung." },
-{ w: "a scholarship", ipa: "/ə ˈskɑːlɚˌʃɪp/", vi: "một học bổng", col: "a scholarship", ex: "She won a scholarship to study abroad.", exv: "Cô ấy giành học bổng du học.", use: "Ôn lại: từ này đã học ở bộ “Học tập và giáo dục — hệ thống giáo dục” — ở đây luyện thêm với cụm/câu mới.",err:"Đừng nhầm a scholarship với scholarship: a scholarship là một học bổng, scholarship là học bổng. Nói a scholarship, không nói a scholar ship tách ra — scholarship viết liền một từ." },
+{ w: "a scholarship", ipa: "/ə ˈskɑːlɚˌʃɪp/", vi: "một học bổng", col: "a scholarship", ex: "She won a scholarship to study abroad.", exv: "Cô ấy giành học bổng du học.", use: "Cụm danh từ, chỉ một học bổng. Ví dụ: “She won a scholarship to study abroad.” (Cô ấy giành học bổng du học.).",err:"Đừng viết tách scholarship thành scholar ship. Nói a scholarship, không nói a scholar ship tách ra — scholarship viết liền một từ." },
 { w: "a job interview", ipa: "/ə dʒɑːb ˈɪntɚˌvjuː/", vi: "buổi phỏng vấn việc làm", col: "a job interview", ex: "I have a job interview tomorrow.", exv: "Ngày mai tôi có buổi phỏng vấn việc làm.",use:"Cụm danh từ chỉ buổi phỏng vấn việc làm; hay đi với a job interview. Dùng khi nói về giáo dục.",err:"A job interview là cụm cố định — đừng dịch từng chữ thành 'buổi phỏng vấn việc làm'. Nói a job interview, không nói a jobs interview — job là số ít, không thêm -s." },
 { w: "to update your CV", ipa: "/tə ʌpˈdeɪt jɔːɹ siː ˈviː/", vi: "cập nhật bản lý lịch", col: "to update your CV", ex: "Update your CV before you apply.", exv: "Hãy cập nhật bản lý lịch trước khi nộp đơn.",use:"Cụm động từ chỉ cập nhật bản lý lịch; hay đi với to update your CV. Dùng khi nói về giáo dục.",err:"To update your CV là cụm cố định — đừng dịch từng chữ thành 'cập nhật bản lý lịch'. Nói update your CV, không nói update a CV khi chỉ bản lý lịch của mình." },
 { w: "work experience", ipa: "/wɝːk ɪkˈspɪɹiəns/", vi: "kinh nghiệm làm việc", col: "work experience", ex: "Work experience matters to employers.", exv: "Kinh nghiệm làm việc quan trọng với nhà tuyển dụng.",use:"Danh từ không đếm được, chỉ kinh nghiệm làm việc; hay đi với work experience. Dùng khi nói về giáo dục.",err:"Work experience không đếm được — không nói work experiences. Nói work experience, không nói a work experience khi nói chung chung." },
 { w: "a career path", ipa: "/ə kəˈɹɪɹ pæθ/", vi: "con đường sự nghiệp", col: "a career path", ex: "Teaching is a rewarding career path.", exv: "Dạy học là con đường sự nghiệp đáng giá.",use:"Cụm danh từ chỉ con đường sự nghiệp; hay đi với a career path. Dùng khi nói về giáo dục.",err:"A career path là cụm cố định — đừng dịch từng chữ thành 'con đường sự nghiệp'. Nói a career path, không nói a careers path — career là số ít, không thêm -s." },
 { w: "to apply for a job", ipa: "/tə əˈplaɪ fəɹ ə dʒɑːb/", vi: "nộp đơn xin việc", col: "to apply for a job", ex: "She wants to apply for a job at a school.", exv: "Cô ấy muốn nộp đơn xin việc ở một trường học.", "use": "Phân biệt: to apply for a job ('to apply for a job'); apply ('apply for a job'); apply for a job ('apply for a job at a school').","err":"Đừng nhầm to apply for a job với apply: to apply for a job là nộp đơn xin việc, apply là nộp đơn. Nói apply for a job, không nói apply a job thiếu for khi chỉ nộp đơn xin việc." },
-{ w: "a promotion", ipa: "/ə pɹəˈmoʊʃən/", vi: "một lần thăng chức", col: "a promotion", ex: "He got a promotion this year.", exv: "Anh ấy được thăng chức năm nay.", use: "Ôn lại: từ này đã học ở bộ “Công việc và nghề nghiệp — nghề nghiệp và việc làm” — ở đây luyện thêm với cụm/câu mới.",err:"Đừng nhầm a promotion với promotion: a promotion là một lần thăng chức, promotion là thăng chức. Nói a promotion, không nói a promotions — promotion là số ít, không thêm -s." },
+{ w: "a promotion", ipa: "/ə pɹəˈmoʊʃən/", vi: "một lần thăng chức", col: "a promotion", ex: "He got a promotion this year.", exv: "Anh ấy được thăng chức năm nay.", use: "Cụm danh từ, chỉ một lần thăng chức. Ví dụ: “He got a promotion this year.” (Anh ấy được thăng chức năm nay.).",err:"Đừng đổi promotion thành promotions: promotion là số ít. Nói a promotion, không nói a promotions — promotion là số ít, không thêm -s." },
 { w: "a part-time job", ipa: "/ə pɑːɹt taɪm dʒɑːb/", vi: "việc làm bán thời gian", col: "a part-time job", ex: "She has a part-time job at a bookshop.", exv: "Cô ấy có việc làm bán thời gian ở hiệu sách.",use:"Cụm danh từ chỉ việc làm bán thời gian; hay đi với a part-time job. Dùng khi nói về giáo dục.",err:"A part-time job là cụm cố định — đừng dịch từng chữ thành 'việc làm bán thời gian'. Nói a part-time job, không nói a part time job thiếu dấu gạch nối khi chỉ việc làm bán thời gian." },
 { w: "blended learning", ipa: "/ˈblɛndɪd ˈlɝːnɪŋ/", vi: "học kết hợp", col: "blended learning", ex: "Blended learning mixes online and classroom lessons.", exv: "Học kết hợp trộn bài trực tuyến và bài trên lớp.",use:"Danh từ không đếm được, chỉ học kết hợp; hay đi với blended learning. Dùng khi nói về giáo dục.",err:"Blended learning không đếm được — không nói blended learnings. Nói blended learning, không nói a blended learning khi nói chung chung." },
 { w: "to drop out of school", ipa: "/tə dɹɑːp aʊt əv skuːl/", vi: "bỏ học", col: "to drop out of school", ex: "Few students drop out of school here.", exv: "Ít học sinh bỏ học ở đây.",use:"Cụm động từ chỉ bỏ học; hay đi với to drop out of school. Dùng khi nói về giáo dục.",err:"To drop out of school là cụm cố định — đừng dịch từng chữ thành 'bỏ học'. Nói drop out of school, không nói drop out school thiếu of khi chỉ bỏ học." },
-{ w: "to pass an exam", ipa: "/tə pæs ən ɪɡˈzæm/", vi: "đỗ kỳ thi", col: "to pass an exam", ex: "She passed the exam with high marks.", exv: "Cô ấy đỗ kỳ thi với điểm cao.", use: "Ôn lại: từ này đã học ở bộ “Collocation — Học tập và giáo dục” — ở đây luyện thêm với cụm/câu mới.",err:"Đừng nhầm to pass an exam với pass an exam: to pass an exam là đỗ kỳ thi, pass an exam là đỗ kỳ thi. Nói pass an exam, không nói pass the exam khi nói chung chung." },
-{ w: "to fail an exam", ipa: "/tə feɪl ən ɪɡˈzæm/", vi: "trượt kỳ thi", col: "to fail an exam", ex: "He failed the exam but tried again.", exv: "Anh ấy trượt kỳ thi nhưng đã thử lại.", use: "Ôn lại: từ này đã học ở bộ “Collocation — Học tập và giáo dục” — ở đây luyện thêm với cụm/câu mới.",err:"Đừng nhầm to fail an exam với fail an exam: to fail an exam là trượt kỳ thi, fail an exam là trượt kỳ thi. Nói fail an exam, không nói fail the exam khi nói chung chung." },
+{ w: "to pass an exam", ipa: "/tə pæs ən ɪɡˈzæm/", vi: "đỗ kỳ thi", col: "to pass an exam", ex: "She passed the exam with high marks.", exv: "Cô ấy đỗ kỳ thi với điểm cao.", use: "Cụm động từ, chỉ hành động đỗ kỳ thi. Ví dụ: “She passed the exam with high marks.” (Cô ấy đỗ kỳ thi với điểm cao.).",err:"Đừng nhầm to pass an exam với pass an exam: to pass an exam là đỗ kỳ thi, pass an exam là đỗ kỳ thi. Nói pass an exam, không nói pass the exam khi nói chung chung." },
+{ w: "to fail an exam", ipa: "/tə feɪl ən ɪɡˈzæm/", vi: "trượt kỳ thi", col: "to fail an exam", ex: "He failed the exam but tried again.", exv: "Anh ấy trượt kỳ thi nhưng đã thử lại.", use: "Cụm động từ, chỉ hành động trượt kỳ thi. Ví dụ: “He failed the exam but tried again.” (Anh ấy trượt kỳ thi nhưng đã thử lại.).",err:"Đừng nhầm to fail an exam với fail an exam: to fail an exam là trượt kỳ thi, fail an exam là trượt kỳ thi. Nói fail an exam, không nói fail the exam khi nói chung chung." },
 { w: "a mock exam", ipa: "/ə mɑːk ɪɡˈzæm/", vi: "kỳ thi thử", col: "a mock exam", ex: "Take a mock exam before the real test.", exv: "Hãy làm một kỳ thi thử trước kỳ thi thật.",use:"Cụm danh từ chỉ kỳ thi thử; hay đi với a mock exam. Dùng khi nói về giáo dục.",err:"A mock exam là cụm cố định — đừng dịch từng chữ thành 'kỳ thi thử'. Nói a mock exam, không nói a mock exams — exam là số ít, không thêm -s." },
-{ w: "to meet a deadline", ipa: "/tə miːt ə ˈdɛˌdlaɪn/", vi: "kịp thời hạn", col: "to meet a deadline", ex: "Students must meet the deadline.", exv: "Học sinh phải kịp thời hạn.", use: "Ôn lại: từ này đã học ở bộ “Collocation — Công việc và nghề nghiệp” — ở đây luyện thêm với cụm/câu mới.",err:"Đừng nhầm to meet a deadline với meet a deadline: to meet a deadline là kịp thời hạn, meet a deadline là kịp thời hạn. Nói meet a deadline, không nói meet the deadline khi nói chung chung." },
+{ w: "to meet a deadline", ipa: "/tə miːt ə ˈdɛˌdlaɪn/", vi: "kịp thời hạn", col: "to meet a deadline", ex: "Students must meet the deadline.", exv: "Học sinh phải kịp thời hạn.", use: "Cụm động từ, chỉ hành động kịp thời hạn. Ví dụ: “Students must meet the deadline.” (Học sinh phải kịp thời hạn.).",err:"Đừng nhầm to meet a deadline với meet a deadline: to meet a deadline là kịp thời hạn, meet a deadline là kịp thời hạn. Nói meet a deadline, không nói meet the deadline khi nói chung chung." },
 { w: "a graduation ceremony", ipa: "/ə ˌɡɹædʒuˈeɪʃən ˈsɛɹəˌmoʊni/", vi: "lễ tốt nghiệp", col: "a graduation ceremony", ex: "Families attend the graduation ceremony.", exv: "Gia đình tham dự lễ tốt nghiệp.", "use": "Phân biệt: a graduation ceremony ('a graduation ceremony'); a commencement ceremony ('a commencement ceremony').","err":"Đừng nhầm a graduation ceremony với a commencement ceremony: a graduation ceremony là lễ tốt nghiệp, a commencement ceremony là lễ tốt nghiệp. Nói a graduation ceremony, không nói a graduation ceremonies — ceremony là số ít, không thêm -s." },
 { w: "to pursue a degree", ipa: "/tə pɚˈsuː ə dɪˈɡɹiː/", vi: "theo đuổi bằng cấp", col: "to pursue a degree", ex: "She wants to pursue a degree in medicine.", exv: "Cô ấy muốn theo đuổi bằng y khoa.",use:"Cụm động từ chỉ theo đuổi bằng cấp; hay đi với to pursue a degree. Dùng khi nói về giáo dục.",err:"To pursue a degree là cụm cố định — đừng dịch từng chữ thành 'theo đuổi bằng cấp'. Nói pursue a degree, không nói pursue degree thiếu a." },
 { w: "a teaching method", ipa: "/ə ˈtiːtʃɪŋ ˈmɛθəd/", vi: "phương pháp dạy học", col: "a teaching method", ex: "This teaching method works well.", exv: "Phương pháp dạy học này hiệu quả.",use:"Cụm danh từ chỉ phương pháp dạy học; hay đi với a teaching method. Dùng khi nói về giáo dục.",err:"A teaching method là cụm cố định — đừng dịch từng chữ thành 'phương pháp dạy học'. Nói a teaching method, không nói a teach method — teaching là danh động từ -ing chỉ dạy học." }
@@ -71407,7 +71407,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Khoa học và công nghệ” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ hiện tượng. Cụm hay gặp: “社会现象”. Ví dụ: “这是一种社会现象。” (Đây là một hiện tượng xã hội.).",
         "err": "Đừng nhầm 现象 (hiện tượng, điều quan sát được) với 事情 (sự việc) và 问题 (vấn đề); 社会现象 là hiện tượng xã hội."
       },
       {
@@ -71437,7 +71437,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "产生影响",
         "ex": "这对他有影响。",
         "exv": "Điều này ảnh hưởng tới anh ấy.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Xã hội và đời sống” — ôn lại, không phải từ mới.",
+        "use": "Danh từ (cũng làm động từ), chỉ ảnh hưởng. Cụm hay gặp: “产生影响”. Ví dụ: “这对他有影响。” (Điều này ảnh hưởng tới anh ấy.).",
         "err": "Đừng nhầm 影响 (ảnh hưởng, tác động) với 作用 (tác dụng, vai trò); 影响 vừa là danh từ vừa là động từ, 产生影响 là gây ảnh hưởng."
       },
       {
@@ -71585,7 +71585,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới.",
+        "use": "Động từ (cũng làm danh từ), chỉ quản lý. Cụm hay gặp: “管理一家小公司”. Ví dụ: “好的管理方法能提高工作效率。” (Phương pháp quản lý tốt có thể nâng cao hiệu quả làm việc.).",
         "err": "Đừng nhầm 管理 (quản lý, điều hành công việc, con người) với 治理 (cai trị, quản lý nhà nước); 管理一家小公司 là quản lý một công ty nhỏ."
       },
       {
@@ -71635,7 +71635,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "工作效率",
         "ex": "工作效率提高了。",
         "exv": "Hiệu suất công việc đã tăng.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “Logistics 4 — Quản trị logistics” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ hiệu suất. Cụm hay gặp: “工作效率”. Ví dụ: “工作效率提高了。” (Hiệu suất công việc đã tăng.).",
         "err": "Đừng đọc 率 thành shuài ở đây: 效率 đọc xiàolǜ (hiệu suất); 效率 là làm nhanh và tốt, khác 效果 (hiệu quả, kết quả đạt được)."
       },
       {
@@ -71665,7 +71665,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới. Phân biệt: 客户 (Ôn xoắn ốc: đã học ở bộ “HSK4 —…); 客户 (客户 là cách nói trang trọng,…); 客户 (Ôn xoắn ốc: đã học ở bộ “HSK4 —…); 顾客 ('老顾客'); 顾客 (顾客 chỉ khách mua hàng trong cửa…); 顾客 (顾客 chỉ người mua đồ, thường dùng…); 客户 ('服务客户').",
+        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới. Phân biệt: 客户 (Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới.); 客户 (客户 là cách nói trang trọng,…); 客户 (Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới.); 顾客 ('老顾客'); 顾客 (顾客 chỉ khách mua hàng trong cửa…); 顾客 (顾客 chỉ người mua đồ, thường dùng…); 客户 ('服务客户').",
         "err": "Đừng nhầm 老客户 (khách hàng lâu năm, quen thuộc) với 新客户 (khách hàng mới); 老客户 cần được chăm sóc để giữ chân."
       },
       {
@@ -71695,7 +71695,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Kinh tế và xã hội” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ quảng cáo. Cụm hay gặp: “广告宣传”. Ví dụ: “公司做了广告宣传。” (Công ty đã làm quảng cáo tuyên truyền.).",
         "err": "Đừng nhầm 广告 (quảng cáo, thông điệp thương mại) với 宣传 (tuyên truyền, quảng bá chung); 广告宣传 là quảng cáo tuyên truyền."
       },
       {
@@ -71802,7 +71802,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "工作态度",
         "ex": "他的工作态度很认真。",
         "exv": "Thái độ làm việc của anh ấy rất nghiêm túc.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “Xã hội và giao tiếp” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ thái độ. Cụm hay gặp: “工作态度”. Ví dụ: “他的工作态度很认真。” (Thái độ làm việc của anh ấy rất nghiêm túc.).",
         "err": "Đừng đọc 度 thành dù ở đây: 态度 đọc tàidu (độ nhẹ thanh); 态度 là thái độ đối với việc, khác 心情 (tâm trạng)."
       },
       {
@@ -71832,7 +71832,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Đời sống và sức khỏe nâng cao” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ áp lực. Cụm hay gặp: “压力不小”. Ví dụ: “最近他的工作压力很大。” (Gần đây áp lực công việc của anh ấy rất lớn.).",
         "err": "Đừng nhầm 压力 (áp lực, sức ép) với 紧张 (căng thẳng, trạng thái tâm lý); 工作压力大 là áp lực công việc lớn."
       },
       {
@@ -72010,7 +72010,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Phân biệt: 节日 ('节日习俗'); 节日 (节日 chỉ ngày lễ kỷ niệm, như 春节…); 节日 (Ôn xoắn ốc: đã học ở bộ “HSK5 —…); 节日 (节日 chỉ ngày lễ;); 节假日 ('节假日放假').",
+        "use": "Phân biệt: 节日 ('节日习俗'); 节日 (节日 chỉ ngày lễ kỷ niệm, như 春节…); 节日 (Ôn xoắn ốc: đã học ở bộ “HSK5 — Văn hóa và nghệ thuật” — ôn lại, không phải từ mới.); 节日 (节日 chỉ ngày lễ;); 节假日 ('节假日放假').",
         "err": "Đừng nhầm 节日 (ngày lễ, dịp lễ) với 假日 (ngày nghỉ); 节日习俗 là phong tục ngày lễ."
       },
       {
@@ -72020,7 +72020,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Văn hóa và giáo dục” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ nghệ thuật. Cụm hay gặp: “艺术气息”. Ví dụ: “这件作品很有艺术气息。” (Tác phẩm này rất có hơi thở nghệ thuật.).",
         "err": "Đừng nhầm 艺术 (nghệ thuật) với 技术 (kỹ thuật, công nghệ); 艺术气息 là hơi thở nghệ thuật, không phải kỹ thuật."
       },
       {
@@ -72030,7 +72030,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Giải trí và sở thích” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ âm nhạc. Cụm hay gặp: “音乐会”. Ví dụ: “我们去听音乐会。” (Chúng tôi đi nghe hòa nhạc.).",
         "err": "Đừng đọc 乐 thành lè ở đây: 音乐 đọc yīnyuè (âm nhạc); 音乐会 là buổi hòa nhạc, khác 歌曲 (bài hát)."
       },
       {
@@ -72080,7 +72080,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "文学课",
         "ex": "他喜欢上文学课。",
         "exv": "Anh ấy thích học giờ văn học.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Văn hóa và giáo dục” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ văn học. Cụm hay gặp: “文学课”. Ví dụ: “他喜欢上文学课。” (Anh ấy thích học giờ văn học.).",
         "err": "Đừng nhầm 文学 (văn học, tác phẩm văn chương) với 文化 (văn hóa, nếp sống); 文学课 là giờ văn học."
       },
       {
@@ -72100,7 +72100,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Giải trí và sở thích” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ tiểu thuyết. Cụm hay gặp: “小说很好看”. Ví dụ: “她最喜欢读小说。” (Cô ấy thích nhất là đọc tiểu thuyết.).",
         "err": "Đừng nhầm 小说 (tiểu thuyết, truyện dài) với 故事 (câu chuyện, truyện ngắn); 读小说 là đọc tiểu thuyết."
       },
       {
@@ -72120,7 +72120,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Giải trí và sở thích” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ phim. Cụm hay gặp: “电影票”. Ví dụ: “我们去电影院看电影。” (Chúng tôi đi rạp xem phim.).",
         "err": "Đừng nhầm 电影 (phim điện ảnh, xem ở rạp) với 电视剧 (phim truyền hình nhiều tập); 看电影 là xem phim ở rạp."
       },
       {
@@ -72202,7 +72202,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Khoa học và công nghệ” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ khoa học. Cụm hay gặp: “科学精神”. Ví dụ: “科学技术发展很快。” (Khoa học công nghệ phát triển rất nhanh.).",
         "err": "Đừng nhầm 科学 (khoa học, tri thức và phương pháp) với 科技 (khoa học công nghệ, ứng dụng); 科学技术 là khoa học công nghệ."
       },
       {
@@ -72212,7 +72212,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Khoa học và công nghệ” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ kỹ thuật, công nghệ. Cụm hay gặp: “技术创新”. Ví dụ: “新技术发展很快。” (Kỹ thuật mới phát triển rất nhanh.).",
         "err": "Đừng nhầm 技术 (kỹ thuật, công nghệ) với 技巧 (kỹ xảo, mẹo làm); 技术创新 là đổi mới kỹ thuật."
       },
       {
@@ -72222,7 +72222,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Khoa học và công nghệ” — ôn lại, không phải từ mới.",
+        "use": "Động từ (cũng làm danh từ), chỉ phát minh. Cụm hay gặp: “重要发明”. Ví dụ: “这是一项伟大发明。” (Đây là phát minh vĩ đại.).",
         "err": "Đừng nhầm 发明 (phát minh, tạo ra cái chưa từng có) với 发现 (phát hiện, tìm thấy cái đã có); 发明 là sáng chế, 发现 là phát hiện."
       },
       {
@@ -72232,7 +72232,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Xã hội và đời sống” — ôn lại, không phải từ mới.",
+        "use": "Động từ (cũng làm danh từ), chỉ phát hiện. Cụm hay gặp: “发现规律”. Ví dụ: “这是一个重大发现。” (Đây là một phát hiện quan trọng.).",
         "err": "Đừng nhầm 发现 (phát hiện, tìm thấy cái đã có sẵn) với 发明 (phát minh, tạo ra cái mới); 发现规律 là phát hiện ra quy luật."
       },
       {
@@ -72252,7 +72252,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Khoa học và công nghệ” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ thí nghiệm. Cụm hay gặp: “实验成功”. Ví dụ: “实验结果很好。” (Kết quả thí nghiệm rất tốt.).",
         "err": "Đừng nhầm 实验 (thí nghiệm khoa học trong phòng lab) với 试验 (thử nghiệm, kiểm tra thực tế); 实验成功 là thí nghiệm thành công."
       },
       {
@@ -72312,7 +72312,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK2 — Nhà ở và đồ dùng trong nhà” — ôn lại, không phải từ mới. Phân biệt: 电脑 (Ôn xoắn ốc: đã học ở bộ “HSK2 —…); 电脑 (电脑 là danh từ, chỉ máy tính); 计算机 (Danh từ, chỉ máy tính (máy vi…); 电脑 (Dùng với 用 khi dùng máy tính…).",
+        "use": "Ôn xoắn ốc: đã học ở bộ “HSK2 — Nhà ở và đồ dùng trong nhà” — ôn lại, không phải từ mới. Phân biệt: 电脑 (Ôn xoắn ốc: đã học ở bộ “HSK2 — Nhà ở và đồ dùng trong nhà” — ôn lại, không phải từ mới.); 电脑 (电脑 là danh từ, chỉ máy tính); 计算机 (Danh từ, chỉ máy tính (máy vi…); 电脑 (Dùng với 用 khi dùng máy tính…).",
         "err": "Đừng nhầm 电脑 (máy tính, khẩu ngữ) với 计算机 (máy tính, thuật ngữ chính thức); 电脑课 là giờ học máy tính."
       },
       {
@@ -72342,7 +72342,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Thành phố và môi trường” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ tài nguyên. Cụm hay gặp: “网上资源”. Ví dụ: “网上资源很多，要学会选择。” (Tài nguyên trên mạng rất nhiều, phải biết lựa chọn.).",
         "err": "Đừng nhầm 资源 (tài nguyên, nguồn lực dùng được) với 资料 (tài liệu, dữ liệu); 网上资源 là tài nguyên trên mạng."
       },
       {
@@ -72352,7 +72352,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Thành phố và môi trường” — ôn lại, không phải từ mới. Phân biệt: 能源 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 能源 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 能量 (Danh từ, chỉ năng lượng (vật lý)…); 能源 ('新能源').",
+        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Thành phố và môi trường” — ôn lại, không phải từ mới. Phân biệt: 能源 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Thành phố và môi trường” — ôn lại, không phải từ mới.); 能源 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Thành phố và môi trường” — ôn lại, không phải từ mới.); 能量 (Danh từ, chỉ năng lượng (vật lý)…); 能源 ('新能源').",
         "err": "Đừng nhầm 能源问题 (vấn đề năng lượng: thiếu, ô nhiễm) với 能源危机 (khủng hoảng năng lượng, nghiêm trọng hơn); 新能源的发展 là sự phát triển của năng lượng mới."
       },
       {
@@ -72362,7 +72362,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Môi trường và thành phố” — ôn lại, không phải từ mới. Phân biệt: 节约 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 节约 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 节省 ('节省时间'); 节省 (节省 là động từ chỉ dùng ít đi,…); 节约 (Dùng với 用水 hoặc 用电 khi nói tiết…); 节约 (Dùng khi tiết kiệm (节约时间)); 节约 (节约 là động từ, đi với tân ngữ là…).",
+        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Môi trường và thành phố” — ôn lại, không phải từ mới. Phân biệt: 节约 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Môi trường và thành phố” — ôn lại, không phải từ mới.); 节约 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Môi trường và thành phố” — ôn lại, không phải từ mới.); 节省 ('节省时间'); 节省 (节省 là động từ chỉ dùng ít đi,…); 节约 (Dùng với 用水 hoặc 用电 khi nói tiết…); 节约 (Dùng khi tiết kiệm (节约时间)); 节约 (节约 là động từ, đi với tân ngữ là…).",
         "err": "Đừng nhầm 节约 (tiết kiệm, không lãng phí) với 浪费 (lãng phí, nghĩa ngược); 节约用水 là tiết kiệm nước."
       },
       {
@@ -72412,7 +72412,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Khoa học và công nghệ” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ lý luận. Cụm hay gặp: “理论联系实际”. Ví dụ: “要加强理论学习。” (Cần tăng cường học lý thuyết.).",
         "err": "Đừng nhầm 理论 (lý thuyết, lý luận) với 实践 (thực tiễn, thực hành) — nghĩa đối nhau; 理论联系实际 là lý thuyết gắn với thực tế."
       },
       {
@@ -72432,7 +72432,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Văn hóa và giáo dục” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ quan điểm. Cụm hay gặp: “发表观点”. Ví dụ: “他发表了自己的观点。” (Anh ấy đã nêu quan điểm của mình.).",
         "err": "Đừng nhầm 观点 (quan điểm, lập trường) với 意见 (ý kiến, đề xuất) và 看法 (cách nhìn); 发表观点 là nêu quan điểm."
       },
       {
@@ -72542,7 +72542,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Khoa học và công nghệ” — ôn lại, không phải từ mới.",
+        "use": "Động từ (cũng làm danh từ), chỉ đổi mới, sáng tạo. Cụm hay gặp: “创新能力”. Ví dụ: “技术创新推动发展。” (Đổi mới công nghệ thúc đẩy phát triển.).",
         "err": "Đừng nhầm 创新 (đổi mới, sáng tạo trên cái đã có) với 创造 (sáng tạo ra cái hoàn toàn mới); 创新能力 là năng lực đổi mới sáng tạo."
       },
       {
@@ -72649,7 +72649,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Phân biệt: 法院 ('法院判决'); 法院 (Ôn xoắn ốc: đã học ở bộ “HSK6 —…); 法院 (法院 là danh từ chỉ tòa án, cơ quan…); 法庭 ('上法庭'); 法庭 (Ôn xoắn ốc: đã học ở bộ “HSK5 —…).",
+        "use": "Phân biệt: 法院 ('法院判决'); 法院 (Ôn xoắn ốc: đã học ở bộ “HSK6 — Kinh tế và pháp luật” — ôn lại, không phải từ mới.); 法院 (法院 là danh từ chỉ tòa án, cơ quan…); 法庭 ('上法庭'); 法庭 (Ôn xoắn ốc: đã học ở bộ “HSK5 — Pháp luật và trật tự” — ôn lại, không phải từ mới.).",
         "err": "Đừng nhầm 法院 (tòa án, cơ quan) với 法庭 (phòng xử án, nơi xét xử); 法院判决 là phán quyết của tòa án."
       },
       {
@@ -72736,7 +72736,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Văn hóa và giáo dục” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ tư tưởng. Cụm hay gặp: “交流思想”. Ví dụ: “我们经常交流思想。” (Chúng ta thường trao đổi tư tưởng.).",
         "err": "Đừng nhầm 思想 (tư tưởng, hệ tư tưởng) với 想法 (ý nghĩ, suy nghĩ cụ thể); 交流思想 là trao đổi tư tưởng."
       },
       {
@@ -72876,7 +72876,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "幸福生活",
         "ex": "大家都想幸福生活。",
         "exv": "Ai cũng muốn sống hạnh phúc.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK1 — Gia đình và sinh hoạt hằng ngày” — ôn lại, không phải từ mới.",
+        "use": "Tính từ (cũng làm danh từ), chỉ hạnh phúc. Cụm hay gặp: “幸福生活”. Ví dụ: “大家都想幸福生活。” (Ai cũng muốn sống hạnh phúc.).",
         "err": "Đừng nhầm 幸福 (hạnh phúc, trạng thái viên mãn lâu dài) với 快乐 (vui vẻ, cảm xúc nhất thời); 幸福生活 là cuộc sống hạnh phúc."
       },
       {
@@ -73023,7 +73023,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "安全问题",
         "ex": "安全问题很重要。",
         "exv": "Vấn đề an toàn rất quan trọng.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK4 — Môi trường và xã hội” — ôn lại, không phải từ mới.",
+        "use": "Danh từ (cũng làm tính từ), chỉ an toàn. Cụm hay gặp: “安全问题”. Ví dụ: “安全问题很重要。” (Vấn đề an toàn rất quan trọng.).",
         "err": "Đừng nhầm 安全问题 (vấn đề an toàn, cần giải quyết) với 安全事故 (tai nạn mất an toàn, đã xảy ra); 安全问题很重要 là vấn đề an toàn rất quan trọng."
       },
       {
@@ -73347,7 +73347,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "每天刷牙",
         "ex": "每天要刷牙两次。",
         "exv": "Mỗi ngày cần đánh răng hai lần.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK1 — Gia đình và sinh hoạt hằng ngày” — ôn lại, không phải từ mới.",
+        "use": "Cụm động từ, chỉ hành động đánh răng. Cụm hay gặp: “每天刷牙”. Ví dụ: “每天要刷牙两次。” (Mỗi ngày cần đánh răng hai lần.).",
         "err": "Đừng đọc 刷 thành shuǎ: 刷 là shuā (thanh 1); 刷牙 là đánh răng, khác 洗牙 (lấy cao răng ở nha sĩ)."
       },
       {
@@ -73447,7 +73447,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "早点睡觉",
         "ex": "晚上要早点睡觉。",
         "exv": "Buổi tối cần ngủ sớm.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK1 — Chợ, hỏi đường và địa danh” — ôn lại, không phải từ mới. Phân biệt: 睡觉 (Ôn xoắn ốc: đã học ở bộ “HSK1 —…); 觉 ('睡觉'); 睡 (Động từ chỉ ngủ (睡觉)); 睡觉 ('睡觉时间').",
+        "use": "Ôn xoắn ốc: đã học ở bộ “HSK1 — Chợ, hỏi đường và địa danh” — ôn lại, không phải từ mới. Phân biệt: 睡觉 (Ôn xoắn ốc: đã học ở bộ “HSK1 — Chợ, hỏi đường và địa danh” — ôn lại, không phải từ mới.); 觉 ('睡觉'); 睡 (Động từ chỉ ngủ (睡觉)); 睡觉 ('睡觉时间').",
         "err": "Đừng nhầm 早点睡觉 (ngủ sớm, lời khuyên) với 睡觉时间 (giờ đi ngủ); 早点睡觉 là ngủ sớm một chút."
       },
       {
@@ -73530,9 +73530,9 @@ var ZH_VOCAB_EXPAND5 = [
         "use": "聊天 là động từ chỉ trò chuyện; thường gặp trong 和朋友聊天 (trò chuyện với bạn).",
         "err": "Đừng nhầm 聊天 (trò chuyện) với 谈话 (nói chuyện trang trọng); chúng tôi thường trò chuyện cùng nhau."
       },
-  {"han":"衬衫","pinyin":"chènshān","vi":"áo sơ mi","col":"一件衬衫、白衬衫","ex":"他今天穿了一件白衬衫，看起来很精神。","exv":"Hôm nay anh ấy mặc một chiếc áo sơ mi trắng, trông rất khỏe khoắn.","use":"衬衫 chỉ áo sơ mi mặc bên trong; lượng từ là 件. Phân biệt: 衬衫 (衬衫 chỉ áo sơ mi mặc bên trong;); 衬衫 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Đời sống hằng ngày mở rộng” —…); 衬衣 (Danh từ, chỉ áo sơ mi (có cổ, có khuy, thường mặc trong áo…).","err":"Đừng nhầm 衬衫 (áo sơ mi) với 衣服 (quần áo nói chung): 衬衫 là một loại áo cụ thể.","gfl":3},
+  {"han":"衬衫","pinyin":"chènshān","vi":"áo sơ mi","col":"一件衬衫、白衬衫","ex":"他今天穿了一件白衬衫，看起来很精神。","exv":"Hôm nay anh ấy mặc một chiếc áo sơ mi trắng, trông rất khỏe khoắn.","use":"衬衫 chỉ áo sơ mi mặc bên trong; lượng từ là 件. Phân biệt: 衬衫 (衬衫 chỉ áo sơ mi mặc bên trong;); 衬衫 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Đời sống hằng ngày mở rộng” — ôn lại, không phải từ mới.); 衬衣 (Danh từ, chỉ áo sơ mi (có cổ, có khuy, thường mặc trong áo…).","err":"Đừng nhầm 衬衫 (áo sơ mi) với 衣服 (quần áo nói chung): 衬衫 là một loại áo cụ thể.","gfl":3},
   {"han":"短裤","pinyin":"duǎnkù","vi":"quần ngắn","col":"一条短裤","ex":"夏天到了，他喜欢穿短裤和拖鞋。","exv":"Mùa hè đến, anh ấy thích mặc quần ngắn và đi dép lê.","use":"短裤 chỉ quần ngắn trên đầu gối; lượng từ là 条.","err":"Đừng nhầm 短裤 (quần ngắn) với 裤子 (quần nói chung): 短裤 là loại quần ngắn, 裤子 có thể dài hay ngắn.","gfl":3},
-  {"han":"服装","pinyin":"fúzhuāng","vi":"trang phục","col":"服装店","ex":"这家服装店的衣服又好看又便宜。","exv":"Quần áo ở cửa hàng trang phục này vừa đẹp vừa rẻ.","use":"服装 chỉ quần áo nói chung, thường dùng trong văn viết hoặc thương mại. Phân biệt: 服装 (服装 chỉ quần áo nói chung, thường dùng trong văn viết hoặc…); 服装 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Đời sống hằng ngày mở rộng” —…); 服饰 (服饰 là từ văn viết, chỉ quần áo và đồ trang sức, thường dùng…).","err":"Đừng nhầm 服装 (trang phục) với 衣服 (quần áo): 服装 trang trọng hơn, thường dùng trong cửa hàng, ngành nghề.","gfl":3},
+  {"han":"服装","pinyin":"fúzhuāng","vi":"trang phục","col":"服装店","ex":"这家服装店的衣服又好看又便宜。","exv":"Quần áo ở cửa hàng trang phục này vừa đẹp vừa rẻ.","use":"服装 chỉ quần áo nói chung, thường dùng trong văn viết hoặc thương mại. Phân biệt: 服装 (服装 chỉ quần áo nói chung, thường dùng trong văn viết hoặc…); 服装 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Đời sống hằng ngày mở rộng” — ôn lại, không phải từ mới.); 服饰 (服饰 là từ văn viết, chỉ quần áo và đồ trang sức, thường dùng…).","err":"Đừng nhầm 服装 (trang phục) với 衣服 (quần áo): 服装 trang trọng hơn, thường dùng trong cửa hàng, ngành nghề.","gfl":3},
   {"han":"裤子","pinyin":"kùzi","vi":"quần","col":"一条裤子","ex":"这条裤子有点长，我要去改短一点。","exv":"Chiếc quần này hơi dài, tôi phải đi sửa ngắn lại một chút.","use":"裤子 là danh từ chỉ quần; lượng từ là 条.","err":"Đừng nhầm 裤子 (quần) với 裙子 (váy): 裤子 có hai ống quần, 裙子 là một mảnh vải liền.","gfl":3},
   {"han":"裙子","pinyin":"qúnzi","vi":"váy","col":"一条裙子","ex":"她今天穿了一条漂亮的裙子去参加聚会。","exv":"Hôm nay cô ấy mặc một chiếc váy đẹp đi dự tiệc.","use":"裙子 là danh từ chỉ váy; lượng từ là 条.","err":"Đừng nhầm 裙子 (váy) với 裤子 (quần): 裙子 là một mảnh vải liền, 裤子 có hai ống.","gfl":3}
     ]
@@ -73569,7 +73569,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "教室后面",
         "ex": "教室后面有书架。",
         "exv": "Phía sau phòng học có giá sách.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK1 — Trường học và lớp học” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ phòng học. Cụm hay gặp: “教室后面”. Ví dụ: “教室后面有书架。” (Phía sau phòng học có giá sách.).",
         "err": "Đừng nhầm 教室 (phòng học, nơi chốn) với 课堂 (giờ học, buổi học); 教室后面 là phía sau phòng học."
       },
       {
@@ -73589,7 +73589,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "多练习",
         "ex": "要多练习汉语。",
         "exv": "Cần luyện tập tiếng Trung nhiều.",
-        "use": "Phân biệt: 练习 ('多练习'); 练习 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 练习 (练习 vừa là động từ (luyện tập) vừa…); 练 (Động từ, nghĩa là luyện tập;).",
+        "use": "Phân biệt: 练习 ('多练习'); 练习 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Trường học và đời sống ở trường” — ôn lại, không phải từ mới.); 练习 (练习 vừa là động từ (luyện tập) vừa…); 练 (Động từ, nghĩa là luyện tập;).",
         "err": "Đừng nhầm 练习 (luyện tập, làm bài tập để thành thạo) với 训练 (huấn luyện có hệ thống) và 复习 (ôn tập); 多练习 là luyện tập nhiều."
       },
       {
@@ -73688,7 +73688,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK2 — Giao thông đi lại” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ sân bay. Cụm hay gặp: “机场大巴”. Ví dụ: “我们坐机场大巴。” (Chúng tôi đi xe buýt sân bay.).",
         "err": "Đừng đọc 场 thành cháng: 场 là chǎng (thanh 3); 机场 là sân bay, giống 飞机场; 机场大巴 là xe buýt sân bay."
       },
       {
@@ -73780,7 +73780,7 @@ var ZH_VOCAB_EXPAND5 = [
   {"han":"游客","pinyin":"yóukè","vi":"du khách","col":"很多游客","ex":"今天有很多游客来这里。","exv":"Hôm nay có rất nhiều du khách đến đây.","use":"游客 là danh từ, chỉ người đi du lịch; thường đi với 很多 (nhiều) hay 来 (đến).","err":"游客 là du khách; đừng nhầm với 旅客 (hành khách đi xe, đi tàu nói chung) — người đi chơi ngắm cảnh là 游客。","gfl":2},
   {"han":"参观","pinyin":"cānguān","vi":"tham quan","col":"参观博物馆","ex":"明天我们去参观博物馆。","exv":"Ngày mai chúng tôi đi tham quan bảo tàng.","use":"参观 là động từ, đi với tân ngữ là nơi đến xem: 参观博物馆、参观学校。","err":"参观 là đi xem có mục đích tìm hiểu; đừng nhầm với 看 (xem nói chung) hay 旅游 (đi chơi) — đi xem bảo tàng là 参观。","gfl":2},
   {"han":"出发","pinyin":"chūfā","vi":"xuất phát, khởi hành; lên đường","col":"明天出发","ex":"我们明天早上出发。","exv":"Sáng mai chúng tôi khởi hành.","use":"出发 là động từ, chỉ bắt đầu lên đường; thường đi với thời gian: 明天出发、早上出发。 Ôn xoắn ốc: đã học ở bộ “Du lịch” — ôn lại, không phải từ mới.","err":"出发 là bắt đầu đi; đừng nhầm với 到达 (đến nơi) — khởi hành là 出发, đến nơi là 到达。","gfl":2},
-  {"han":"到达","pinyin":"dàodá","vi":"đến nơi","col":"到达北京","ex":"我们下午三点到达北京。","exv":"3 giờ chiều chúng tôi đến Bắc Kinh.","use":"到达 là động từ, đi với tân ngữ là nơi đến: 到达北京、到达机场。 Phân biệt: 到达 (到达 là động từ, đi với tân ngữ là…); 到达 (到达 là cách nói trang trọng,…); 到达 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 抵达 ('抵达北京').","err":"到达 là đến nơi; đừng nhầm với 出发 (khởi hành) hay 来 (đến nói chung) — đến đúng điểm đích là 到达。","gfl":3},
+  {"han":"到达","pinyin":"dàodá","vi":"đến nơi","col":"到达北京","ex":"我们下午三点到达北京。","exv":"3 giờ chiều chúng tôi đến Bắc Kinh.","use":"到达 là động từ, đi với tân ngữ là nơi đến: 到达北京、到达机场。 Phân biệt: 到达 (到达 là động từ, đi với tân ngữ là…); 到达 (到达 là cách nói trang trọng,…); 到达 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Du lịch và thành phố” — ôn lại, không phải từ mới.); 抵达 ('抵达北京').","err":"到达 là đến nơi; đừng nhầm với 出发 (khởi hành) hay 来 (đến nói chung) — đến đúng điểm đích là 到达。","gfl":3},
   {"han":"夜市","pinyin":"yèshì","vi":"chợ đêm","col":"逛夜市","ex":"晚上我们去逛夜市。","exv":"Buổi tối chúng tôi đi dạo chợ đêm.","use":"夜市 chỉ chợ họp vào buổi tối, thường đi với 逛 (dạo) hay 去 (đi).","err":"夜市 là chợ đêm; đừng nhầm với 市场 (chợ nói chung, họp cả ban ngày) — chợ chỉ mở buổi tối là 夜市。","gfl":0},
   {"han":"长城","pinyin":"Chángchéng","vi":"Vạn Lý Trường Thành","col":"去长城、登长城","ex":"去北京旅游，一定要去看看长城。","exv":"Đi du lịch Bắc Kinh, nhất định phải đến xem Vạn Lý Trường Thành.","use":"长城 là tên riêng, chỉ Vạn Lý Trường Thành của Trung Quốc; thường dùng với 去、登.","err":"Đừng viết 长城 thành 长成: 长城 là danh từ riêng, 城 có bộ 土 chỉ thành trì.","gfl":3},
   {"han":"铁路","pinyin":"tiělù","vi":"đường sắt","col":"铁路工人、修铁路","ex":"坐火车沿着铁路走，可以看到很多美丽的风景。","exv":"Đi tàu hỏa dọc theo đường sắt có thể thấy nhiều phong cảnh đẹp.","use":"铁路 là danh từ chỉ đường ray cho tàu hỏa; thường dùng với 坐火车、修.","err":"Đừng nhầm 铁路 (đường sắt) với 公路 (đường bộ): 铁路 cho tàu hỏa chạy, 公路 cho ô tô chạy.","gfl":3},
@@ -73819,7 +73819,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Công việc văn phòng cơ bản” — ôn lại, không phải từ mới. Phân biệt: 招聘 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 招聘 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 招聘 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 录用 ('正式录用'); 录用 (Ôn xoắn ốc: đã học ở bộ “HSK4 —…); 招聘 (Dùng khi tuyển dụng (招聘员工)).",
+        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Công việc văn phòng cơ bản” — ôn lại, không phải từ mới. Phân biệt: 招聘 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Công việc văn phòng cơ bản” — ôn lại, không phải từ mới.); 招聘 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Công việc văn phòng cơ bản” — ôn lại, không phải từ mới.); 招聘 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Công việc văn phòng cơ bản” — ôn lại, không phải từ mới.); 录用 ('正式录用'); 录用 (Ôn xoắn ốc: đã học ở bộ “HSK4 — Công việc và văn phòng” — ôn lại, không phải từ mới.); 招聘 (Dùng khi tuyển dụng (招聘员工)).",
         "err": "Đừng nhầm 招聘 (tuyển dụng, bên công ty đăng tin) với 应聘 (ứng tuyển, bên người đi xin việc); 招聘信息 là thông tin tuyển dụng."
       },
       {
@@ -73869,7 +73869,7 @@ var ZH_VOCAB_EXPAND5 = [
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “Học tập và công việc” — ôn lại, không phải từ mới.",
+        "use": "Danh từ, chỉ đồng nghiệp. Cụm hay gặp: “好同事”. Ví dụ: “她是我的好同事。” (Cô ấy là đồng nghiệp tốt của tôi.).",
         "err": "Đừng nhầm 同事 (đồng nghiệp, cùng công ty) với 同学 (bạn học, cùng lớp) — 同事 làm cùng chỗ, 同学 học cùng lớp."
       },
       {
@@ -73989,7 +73989,7 @@ MERGED216:工资},
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “Y tế 3 — Y tế công cộng và dịch bệnh” — ôn lại, không phải từ mới.",
+        "use": "Danh từ (cũng làm tính từ), chỉ sức khỏe, khỏe mạnh. Cụm hay gặp: “健康饮食”. Ví dụ: “要注意健康饮食。” (Cần chú ý ăn uống lành mạnh.).",
         "err": "Đừng nhầm 健康 (sức khỏe, khỏe mạnh — vừa danh từ vừa tính từ) với 身体 (cơ thể); 健康饮食 là ăn uống lành mạnh."
       },
       {
@@ -73999,7 +73999,7 @@ MERGED216:工资},
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK6 — Khoa học và môi trường” — ôn lại, không phải từ mới.",
+        "use": "Danh từ (cũng làm động từ), chỉ vận động, thể thao. Cụm hay gặp: “运动习惯”. Ví dụ: “运动习惯很好。” (Thói quen vận động rất tốt.).",
         "err": "Đừng nhầm 运动 (vận động, thể thao) với 锻炼 (rèn luyện thân thể) — 运动 là hoạt động chung, 锻炼 nhấn mạnh rèn luyện; 运动习惯 là thói quen vận động."
       },
       {
@@ -74019,7 +74019,7 @@ MERGED216:工资},
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Giải trí và sở thích” — ôn lại, không phải từ mới.",
+        "use": "Động từ, chỉ hành động bơi lội. Cụm hay gặp: “学会游泳”. Ví dụ: “我学会了游泳。” (Tôi đã học bơi.).",
         "err": "Đừng nhầm 学会游泳 (đã học được cách bơi) với 会游泳 (biết bơi); 游泳 là bơi lội, đọc yóuyǒng."
       },
       {
@@ -74069,7 +74069,7 @@ MERGED216:工资},
         "col": "",
         "ex": "",
         "exv": "",
-        "use": "Ôn xoắn ốc: đã học ở bộ “Sức khỏe” — ôn lại, không phải từ mới.",
+        "use": "Tính từ, chỉ đau đầu. Cụm hay gặp: “头疼发烧”. Ví dụ: “我头疼发烧了。” (Tôi bị đau đầu và sốt.).",
         "err": "Đừng nhầm 头疼 (đau đầu, khẩu ngữ) với 头痛 (đau đầu, văn viết, y học) — cùng nghĩa, 头疼 dùng trong nói hằng ngày; 头疼发烧 là đau đầu và sốt."
       },
       {
@@ -74236,7 +74236,7 @@ MERGED216:工资},
         "col": "自我介绍",
         "ex": "请做自我介绍。",
         "exv": "Hãy tự giới thiệu bản thân.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Giao tiếp và cảm xúc” — ôn lại, không phải từ mới. Phân biệt: 介绍 (Ôn xoắn ốc: đã học ở bộ “HSK3 —…); 介绍 (介绍 là động từ, chỉ giới thiệu…); 推荐 ('推荐好书'); 介绍 ('介绍自己').",
+        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Giao tiếp và cảm xúc” — ôn lại, không phải từ mới. Phân biệt: 介绍 (Ôn xoắn ốc: đã học ở bộ “HSK3 — Giao tiếp và cảm xúc” — ôn lại, không phải từ mới.); 介绍 (介绍 là động từ, chỉ giới thiệu…); 推荐 ('推荐好书'); 介绍 ('介绍自己').",
         "err": "Đừng nhầm 自我介绍 (tự giới thiệu bản thân) với 介绍别人 (giới thiệu người khác); 做自我介绍 là tự giới thiệu mình."
       },
       {
@@ -74246,7 +74246,7 @@ MERGED216:工资},
         "col": "邀请函",
         "ex": "我收到了邀请函。",
         "exv": "Tôi đã nhận thư mời.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “Xã hội và giao tiếp” — ôn lại, không phải từ mới.",
+        "use": "Động từ, chỉ hành động mời. Cụm hay gặp: “邀请函”. Ví dụ: “我收到了邀请函。” (Tôi đã nhận thư mời.).",
         "err": "Đừng nhầm 邀请 (mời, trang trọng, có thư mời) với 请 (mời, chung); 邀请函 là thư mời chính thức."
       },
       {
@@ -74286,7 +74286,7 @@ MERGED216:工资},
         "col": "表示祝贺",
         "ex": "我向他表示祝贺。",
         "exv": "Tôi chúc mừng anh ấy.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Giao tiếp và cảm xúc” — ôn lại, không phải từ mới.",
+        "use": "Động từ, chỉ hành động chúc mừng. Cụm hay gặp: “表示祝贺”. Ví dụ: “我向他表示祝贺。” (Tôi chúc mừng anh ấy.).",
         "err": "Đừng nhầm 祝贺 (chúc mừng ai đó) với 庆祝 (ăn mừng, tổ chức mừng); 表示祝贺 là bày tỏ lời chúc mừng."
       },
       {
@@ -74296,7 +74296,7 @@ MERGED216:工资},
         "col": "感谢信",
         "ex": "我写了一封感谢信。",
         "exv": "Tôi đã viết một thư cảm ơn.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “Xã hội và giao tiếp” — ôn lại, không phải từ mới.",
+        "use": "Động từ, chỉ hành động cảm ơn (trang trọng). Cụm hay gặp: “感谢信”. Ví dụ: “我写了一封感谢信。” (Tôi đã viết một thư cảm ơn.).",
         "err": "Đừng nhầm 感谢 (cảm ơn, trang trọng, viết thư) với 谢谢 (cảm ơn, khẩu ngữ hằng ngày); 感谢信 là thư cảm ơn."
       },
       {
@@ -74306,7 +74306,7 @@ MERGED216:工资},
         "col": "道歉信",
         "ex": "我写了道歉信。",
         "exv": "Tôi đã viết thư xin lỗi.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “Xã hội và giao tiếp” — ôn lại, không phải từ mới.",
+        "use": "Động từ, chỉ hành động xin lỗi (trang trọng). Cụm hay gặp: “道歉信”. Ví dụ: “我写了道歉信。” (Tôi đã viết thư xin lỗi.).",
         "err": "Đừng nhầm 道歉 (xin lỗi, trang trọng) với 对不起 (xin lỗi, khẩu ngữ); 道歉信 là thư xin lỗi."
       },
       {
@@ -74346,7 +74346,7 @@ MERGED216:工资},
         "col": "鼓励孩子",
         "ex": "父母鼓励孩子学习。",
         "exv": "Bố mẹ khích lệ con học.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “HSK3 — Giao tiếp và cảm xúc” — ôn lại, không phải từ mới.",
+        "use": "Động từ, chỉ hành động khuyến khích. Cụm hay gặp: “鼓励孩子”. Ví dụ: “父母鼓励孩子学习。” (Bố mẹ khích lệ con học.).",
         "err": "Đừng nhầm 鼓励 (khuyến khích, khích lệ tinh thần) với 表扬 (khen ngợi thành tích); 鼓励孩子 là khích lệ con."
       },
       {
@@ -74396,7 +74396,7 @@ MERGED216:工资},
         "col": "礼貌用语",
         "ex": "要学习礼貌用语。",
         "exv": "Cần học cách nói lịch sự.",
-        "use": "Ôn xoắn ốc: đã học ở bộ “Xã hội và giao tiếp” — ôn lại, không phải từ mới.",
+        "use": "Danh từ (cũng làm tính từ), chỉ lễ phép. Cụm hay gặp: “礼貌用语”. Ví dụ: “要学习礼貌用语。” (Cần học cách nói lịch sự.).",
         "err": "Đừng nhầm 礼貌 (lễ phép, lịch sự trong lời nói, cử chỉ) với 客气 (khách sáo, khiêm nhường); 礼貌用语 là cách nói lịch sự."
       },
       {
@@ -74426,7 +74426,7 @@ var IELTS_VOCAB_EXPAND4 = [
         "col": "to take into account",
         "ex": "We must take costs into account.",
         "exv": "Chúng ta phải tính đến chi phí.",
-        "use": "Ôn lại: từ này đã học ở bộ “Học thuật: lập luận và đánh giá” — ở đây luyện thêm với cụm/câu mới.",
+        "use": "Cụm động từ, chỉ hành động tính đến, cân nhắc. Ví dụ: “We must take costs into account.” (Chúng ta phải tính đến chi phí.).",
         "err": "Đừng nhầm to take into account với take into account: to take into account là tính đến, cân nhắc, take into account là tính đến. Nói take into account, không nói take in account thiếu into khi chỉ tính đến."
       },
       {
@@ -74683,7 +74683,7 @@ var IELTS_VOCAB_EXPAND4 = [
         "col": "to beat a deadline",
         "ex": "We beat the deadline easily.",
         "exv": "Chúng tôi đã hoàn thành trước hạn dễ dàng.",
-        "use": "Ôn lại: từ này đã học ở bộ “Công việc và xã hội: cụm từ nâng cao” — ở đây luyện thêm với cụm/câu mới.",
+        "use": "Cụm động từ, chỉ hành động hoàn thành trước hạn. Ví dụ: “We beat the deadline easily.” (Chúng tôi đã hoàn thành trước hạn dễ dàng.).",
         "err": "Đừng nhầm to beat a deadline với beat a deadline: to beat a deadline là hoàn thành trước hạn, beat a deadline là hoàn thành trước hạn. Nói beat a deadline, không nói beat deadline thiếu a."
       },
       {
@@ -74990,7 +74990,7 @@ var IELTS_VOCAB_EXPAND4 = [
         "col": "to preserve nature",
         "ex": "Preserve nature for children.",
         "exv": "Hãy bảo tồn thiên nhiên cho trẻ em.",
-        "use": "Ôn lại: từ này đã học ở bộ “Collocation — Môi trường và thiên nhiên” — ở đây luyện thêm với cụm/câu mới.",
+        "use": "Cụm động từ, chỉ hành động bảo tồn thiên nhiên. Ví dụ: “Preserve nature for children.” (Hãy bảo tồn thiên nhiên cho trẻ em.).",
         "err": "Đừng nhầm to preserve nature với preserve nature: to preserve nature là bảo tồn thiên nhiên, preserve nature là bảo tồn thiên nhiên. Nói preserve nature, không nói preserve the nature khi nói chung chung."
       },
       {
@@ -75234,8 +75234,8 @@ var IELTS_VOCAB_EXPAND4 = [
         "col": "a digital footprint",
         "ex": "Mind your digital footprint.",
         "exv": "Hãy chú ý dấu vết số của bạn.",
-        "use": "Ôn lại: từ này đã học ở bộ “Truyền thông và xã hội số” — ở đây luyện thêm với cụm/câu mới.",
-        "err": "Đừng nhầm a digital footprint với digital footprint: a digital footprint là một dấu vết số, digital footprint là dấu vết số. Nói a digital footprint, không nói a digital foot print tách ra — footprint viết liền một từ."
+        "use": "Cụm danh từ, chỉ một dấu vết số. Ví dụ: “Mind your digital footprint.” (Hãy chú ý dấu vết số của bạn.).",
+        "err": "Đừng viết tách digital footprint thành digital foot print. Nói a digital footprint, không nói a digital foot print tách ra — footprint viết liền một từ."
       },
       {
         "w": "to go viral",
@@ -75441,7 +75441,7 @@ var IELTS_VOCAB_EXPAND4 = [
         "col": "to build up immunity",
         "ex": "Sleep builds up immunity.",
         "exv": "Giấc ngủ tăng miễn dịch.",
-        "use": "Ôn lại: từ này đã học ở bộ “Sức khỏe và đời sống: cụm từ nâng cao” — ở đây luyện thêm với cụm/câu mới.",
+        "use": "Cụm động từ, chỉ hành động tăng miễn dịch. Ví dụ: “Sleep builds up immunity.” (Giấc ngủ tăng miễn dịch.).",
         "err": "Đừng nhầm to build up immunity với build up immunity: to build up immunity là tăng miễn dịch, build up immunity là tăng miễn dịch. Nói build up immunity, không nói build immunity thiếu up khi chỉ tăng miễn dịch."
       },
       {
@@ -75501,7 +75501,7 @@ var IELTS_VOCAB_EXPAND4 = [
         "col": "to recover from illness",
         "ex": "Rest helps recover from illness.",
         "exv": "Nghỉ ngơi giúp hồi phục sau bệnh.",
-        "use": "Ôn lại: từ này đã học ở bộ “Collocation — Sức khỏe và đời sống” — ở đây luyện thêm với cụm/câu mới.",
+        "use": "Cụm động từ, chỉ hành động hồi phục sau bệnh. Ví dụ: “Rest helps recover from illness.” (Nghỉ ngơi giúp hồi phục sau bệnh.).",
         "err": "Đừng nhầm to recover from illness với recover from illness: to recover from illness là hồi phục sau bệnh, recover from illness là hồi phục sau bệnh. Nói recover from illness, không nói recover of illness — giới từ đi kèm là from."
       },
       {
@@ -75945,8 +75945,8 @@ var IELTS_VOCAB_EXPAND4 = [
         "col": "a language barrier",
         "ex": "A language barrier blocks work.",
         "exv": "Rào cản ngôn ngữ cản trở công việc.",
-        "use": "Ôn lại: từ này đã học ở bộ “Du lịch và giao thông — trải nghiệm du lịch” — ở đây luyện thêm với cụm/câu mới.",
-        "err": "Đừng nhầm a language barrier với language barrier: a language barrier là rào cản ngôn ngữ, language barrier là rào cản ngôn ngữ. Nói a language barrier, không nói a languages barrier — language là số ít, không thêm -s."
+        "use": "Cụm danh từ, chỉ rào cản ngôn ngữ. Ví dụ: “A language barrier blocks work.” (Rào cản ngôn ngữ cản trở công việc.).",
+        "err": "Đừng đổi language barrier thành languages barrier: language barrier là số ít. Nói a language barrier, không nói a languages barrier — language là số ít, không thêm -s."
       },
       {
         "w": "to switch languages",

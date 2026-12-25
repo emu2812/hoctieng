@@ -162,9 +162,9 @@ check("E5 背包 co the o bo HSK5, pinyin bèibāo (khong phai bēibāo cua GF)"
 // ---- (f) cache v243 (safe negative form) ----
 const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
 const nV244 = (swSrc.match(/ielts-cache-v244/g) || []).length;
-const nV267 = (swSrc.match(/ielts-cache-v329/g) || []).length;
-check("F sw.js CACHE_VERSION = ielts-cache-v329 (phu dinh an toan: v244 === 0 && v267 === 1); SUA 11/12 v294: cache v293->v294",
-  swSrc.includes('"ielts-cache-v329"') && nV244 === 0 && nV267 === 1, "v244=" + nV244 + " v267=" + nV267);
+const nV267 = (swSrc.match(/ielts-cache-v330/g) || []).length;
+check("F sw.js CACHE_VERSION = ielts-cache-v330 (phu dinh an toan: v244 === 0 && v267 === 1); SUA 11/12 v294: cache v293->v294",
+  swSrc.includes('"ielts-cache-v330"') && nV244 === 0 && nV267 === 1, "v244=" + nV244 + " v267=" + nV267);
 
 // ---- (g) migration ----
 check("G1 migrateZhFill243 ton tai tren window", typeof w.eval("migrateZhFill243") === "function");

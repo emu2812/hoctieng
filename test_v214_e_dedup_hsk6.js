@@ -158,6 +158,9 @@ function useV301FixZh214e(han, f, v) { const t = V301_FIX_ZH[han + ":" + f]; ret
 /* SUA 24/12 v316: + V316_FIX_ZH (v316_fix_zh.json, cung bang E10 test_v216_dedup — 2.012 gia tri use/err cua 1.095 the WR-ZH v316 trong pham vi E11, doi chieu danh tinh the voi edits_wr_zh.jsonl 2012/2012, 0 mo ho, 0 lech gia tri; tap con cua 3.714 gia tri E10) — chi chap nhan lech use/err dung gia tri bang theo han, cac truong khac van so khop tuyet doi. */
 const V316_FIX_ZH = JSON.parse(fs.readFileSync(path.join(BASE, "v316_fix_zh.json"), "utf8"));
 function useV316FixZh214e(han, f, v) { const t = V316_FIX_ZH[han + ":" + f]; return t !== undefined && t === v; }
+/* SUA 25/12 v317 GĐ2 B-S2-01/B-S3-05: + V317_FIX_ZH (v317_fix_zh.json, cung bang E10 test_v216_dedup — 98 gia tri use GĐ2 trong pham vi E11, doi chieu danh tinh the voi dump E11 98/98, 0 err diff; tap con cua 103 gia tri E10) — chi chap nhan lech use/err dung gia tri bang theo han, cac truong khac van so khop tuyet doi. */
+const V317_FIX_ZH = JSON.parse(fs.readFileSync(path.join(BASE, "v317_fix_zh.json"), "utf8"));
+function useV317FixZh214e(han, f, v) { const t = V317_FIX_ZH[han + ":" + f]; return t !== undefined && t === v; }
 function sameCard214e(got, want) {
   if (!got || !want) return false;
   if (got.han !== want.han) return false;
@@ -165,8 +168,8 @@ function sameCard214e(got, want) {
   Object.keys(got).forEach(function (k) { keys[k] = 1; });
   Object.keys(want).forEach(function (k) { keys[k] = 1; });
   return Object.keys(keys).every(function (k) {
-    if (k === "use") return got[k] === want[k] || useSpiral214e(got[k], want[k]) || useL14_214e(got[k], want[k]) || useV301FixZh214e(got.han, "use", got[k]) || useV316FixZh214e(got.han, "use", got[k]);
-    if (k === "err") return got[k] === want[k] || useV301FixZh214e(got.han, "err", got[k]) || useV316FixZh214e(got.han, "err", got[k]); /* SUA 14/12 v301 WR-ZH: err dung gia tri writer */
+    if (k === "use") return got[k] === want[k] || useSpiral214e(got[k], want[k]) || useL14_214e(got[k], want[k]) || useV301FixZh214e(got.han, "use", got[k]) || useV316FixZh214e(got.han, "use", got[k]) || useV317FixZh214e(got.han, "use", got[k]);
+    if (k === "err") return got[k] === want[k] || useV301FixZh214e(got.han, "err", got[k]) || useV316FixZh214e(got.han, "err", got[k]) || useV317FixZh214e(got.han, "err", got[k]); /* SUA 14/12 v301 WR-ZH: err dung gia tri writer */
     if (FIELDS5.indexOf(k) >= 0) return E11_FIX[got.han + ":" + k] === got[k] || fieldOk214e(k, got[k], want[k]);
     return JSON.stringify(got[k]) === JSON.stringify(want[k]);
   });
@@ -192,7 +195,7 @@ expected.forEach(function (exp) {
     if (c.han !== want.han || FIELDS5.some(function (f) { return E11_FIX[c.han + ":" + f] !== c[f] && !fieldOk214e(f, c[f], want[f]); })) setMismatch.push(exp.topic + ": the them #" + i + " khac (" + c.han + ")");
   }); /* SUA 07/12 v286: duoi cung so theo quy tac 4b */
 });
-check("E11 Tung bo cu: phan dedup khop dung hsk6_deduped_sets.json (tien to) + duoi khop dung 340 the (b) + 190 the (a) v215 + the GF moi v243 (SUA 05/12 v284 L14: 185 the dedup + 3 the duoi gop vi, chuan hoa vi theo l14_edits.json; SUA 23/11 v243; SUA 07/12 v286: +19 diff 4b da duyet — 12 pinyin noi S3-C, 5 vi rut gon S3-01, 2 ex bo dem S2-13; +119 use 'On xoan oc' v231 + 23 gia tri sua cu the B4a S2 / read_B9 D) (SUA 09/12 v287 F-C L14: +59 the gan ghi chu \"Phân biệt: \" vao use — 56 note-only + 2 vi rut gon (签约, 签字) + 1 pinyin noi (同行评审), chap nhan qua useL14_214e); SUA 14/12 v301 WR-ZH: + V301_FIX_ZH chap nhan 5 the chi doi use/err dung gia tri writer jsonl (采购/外包/最后一公里/准时制/逆向物流; SUA 24/12 v316: + V316_FIX_ZH chap nhan 2.012 gia tri use/err cua 1.095 the WR-ZH v316 (doi chieu danh tinh the 2012/2012))", setMismatch.length === 0,
+check("E11 Tung bo cu: phan dedup khop dung hsk6_deduped_sets.json (tien to) + duoi khop dung 340 the (b) + 190 the (a) v215 + the GF moi v243 (SUA 05/12 v284 L14: 185 the dedup + 3 the duoi gop vi, chuan hoa vi theo l14_edits.json; SUA 23/11 v243; SUA 07/12 v286: +19 diff 4b da duyet — 12 pinyin noi S3-C, 5 vi rut gon S3-01, 2 ex bo dem S2-13; +119 use 'On xoan oc' v231 + 23 gia tri sua cu the B4a S2 / read_B9 D) (SUA 09/12 v287 F-C L14: +59 the gan ghi chu \"Phân biệt: \" vao use — 56 note-only + 2 vi rut gon (签约, 签字) + 1 pinyin noi (同行评审), chap nhan qua useL14_214e); SUA 14/12 v301 WR-ZH: + V301_FIX_ZH chap nhan 5 the chi doi use/err dung gia tri writer jsonl (采购/外包/最后一公里/准时制/逆向物流; SUA 24/12 v316: + V316_FIX_ZH chap nhan 2.012 gia tri use/err cua 1.095 the WR-ZH v316 (doi chieu danh tinh the 2012/2012); SUA 25/12 v317 GĐ2: + V317_FIX_ZH chap nhan 98 gia tri use GĐ2 (doi chieu dump E11 98/98))", setMismatch.length === 0,
   setMismatch.slice(0, 5).join(" | "));
 // Quy tac gop vi: 56 nhom co vi khac nhau -> 56 the gop co vi chua "; ".
 // Cong 1 the don goc da co "; " trong nghia (镜头 bo#222: "ống kính; cảnh quay") -> 57 goc.
