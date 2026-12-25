@@ -75,3 +75,4 @@ test_tts_webview_nospeech.js
 test_tts_second_source.js
 test_track_switch_all.js
 test_same_origin_audio.js
+test_repo_audio.js
