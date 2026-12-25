@@ -11,7 +11,7 @@
 // zh-mock-w6-01: SUA 06/12 v285 ZH-NEW-07 — dung lai thanh 缩写 (tom tat): doan van
 // truyen ke tu soan ~957 chu Han (~1.000 chu), bai mau tom tat ~404 chu Han (400字左右,
 // chi thuat lai, khong quan diem); minChars 400 giu nguyen (quy uoc noi bo).
-// cache sw.js = ielts-cache-v330 (v280 con 0 lan). SUA 04/12 v281: cache v280->v281.
+// cache sw.js = ielts-cache-v331 (v280 con 0 lan). SUA 04/12 v281: cache v280->v281.
 // Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v280_numbers_zh.js
 // tai ~/workspace/ielts-rebuild/
 const fs = require("fs");
@@ -47,7 +47,7 @@ const hanCount = s => (s.match(/[\u4e00-\u9fff]/g) || []).length;
 
 // ---------- 1. Tong kho ----------
 check("SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; TC: 469 bo / 6.227 the (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B (integrator): 6497->6154 do xoa 343 the trung headword (G2 fix_06), do lai runtime; SUA 19/12 v308: 381/5.473->469/6.497;  (SUA 05/12 v284: 5.702->5.706 do bo 380 +4 the zero/twice/pair/single; SUA 04/12 v281: 5.696->5.702 do +6 the so thu tu 14-19 vao bo 380); SUA 06/12 v285: 5706->5708 do +2 the v285: stack dong tu + dozen headword; SUA 07/12 v286: 5708->5473 theo runtime nhap", TC.length === 469 && cnt(TC) === 6227, "got " + TC.length + "/" + cnt(TC));
-check("EN: 574 bo / 13.785 the (SUA 23/12 v315 F5a: 13.783->13.785 do +1 the speciality (W1-G) +1 the recess (F5a)) (SUA 19/12 v308: 423/8.552->574/13.783;  (SUA 15/12 v303 L-08: 422/8532->423/8552 do bo 24 doi thanh bo chao hoi + bo cu doi thanh bo phu 422; SUA 05/12 v284: 8.579->8.590 do set 371 +1 shambles, set 421 +10); SUA 06/12 v285: 8590->8592 do +2 the billion/one million bo 421 v285; SUA 07/12 v286: 8592->8532 theo runtime nhap", EN.length === 574 && cnt(EN) === 13785, "got " + EN.length + "/" + cnt(EN));
+check("SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; EN: 574 bo / 13.800 the (SUA 23/12 v315 F5a: 13.783->13.785 do +1 the speciality (W1-G) +1 the recess (F5a)) (SUA 19/12 v308: 423/8.552->574/13.783;  (SUA 15/12 v303 L-08: 422/8532->423/8552 do bo 24 doi thanh bo chao hoi + bo cu doi thanh bo phu 422; SUA 05/12 v284: 8.579->8.590 do set 371 +1 shambles, set 421 +10); SUA 06/12 v285: 8590->8592 do +2 the billion/one million bo 421 v285; SUA 07/12 v286: 8592->8532 theo runtime nhap", EN.length === 574 && cnt(EN) === 13800, "got " + EN.length + "/" + cnt(EN));
 check("ZH: 441 bo / 9.650 the (SUA 19/12 v308: 9.649->9.650;  (SUA 14/12 v301 DU-C-13: +2 thẻ 一千 HSK1 / 一万 HSK2, 9647->9649)", ZH.length === 441 && cnt(ZH) === 9650, "got " + ZH.length + "/" + cnt(ZH)); /* SUA 06/12 v285: 9646->9647 do +1 the 第一 (v285-044) */
 
 // ---------- 2. TC: 3 bo so dem moi o cuoi kho ----------
@@ -143,7 +143,7 @@ check("zh-mock-w6-01: passage truyen ke ~1.000 chu Han (900-1050)", w6 && hanCou
 check("zh-mock-w6-01: model chi thuat lai (khong 我认为/首先/总之)", w6 && !/我认为|首先|总之/.test(w6.model));
 
 // ---------- 8. sw.js ----------
-check("sw.js: ielts-cache-v330 dung 1 lan (SUA 04/12 v281: cache v280->v281)", (swSrc.match(/ielts-cache-v330/g) || []).length === 1);
+check("sw.js: ielts-cache-v331 dung 1 lan (SUA 04/12 v281: cache v280->v281)", (swSrc.match(/ielts-cache-v331/g) || []).length === 1);
 check("sw.js: khong con ielts-cache-v304 (SUA 04/12 v281: cache v280->v281)", (swSrc.match(/ielts-cache-v304/g) || []).length === 0);
 
 console.log("TOTAL:", total, "FAIL:", fails);

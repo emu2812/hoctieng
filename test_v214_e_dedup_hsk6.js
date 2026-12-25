@@ -137,8 +137,10 @@ const E11_FIX = {
   "一带一路:col": "一带一路倡议",
   "机器学习:col": "机器学习课程",
   "深度学习:col": "深度学习模型",
-  "数字货币:col": "使用数字货币"
-};
+  "数字货币:col": "使用数字货币",
+  "想不到:pinyin": "xiǎngbudào",
+  "想不到:vi": "không ngờ (thanh nhẹ)"
+}; /* SUA 25/12 v318 GA-fix: +想不到 pinyin xiǎngbùdào->xiǎngbudào + vi "(thanh nhẹ)" theo GF 0025-2021 (audit neutralDiff: 不 thanh nhẹ; the them #9 o bo "Triết học và tư tưởng (2)", doi chieu voi hsk6_500_cards.json) */
 function useSpiral214e(got, want) {
   if (typeof got !== "string") return false;
   if (!got.startsWith("Ôn xoắn ốc: đã học ở bộ ")) return false;
@@ -195,7 +197,7 @@ expected.forEach(function (exp) {
     if (c.han !== want.han || FIELDS5.some(function (f) { return E11_FIX[c.han + ":" + f] !== c[f] && !fieldOk214e(f, c[f], want[f]); })) setMismatch.push(exp.topic + ": the them #" + i + " khac (" + c.han + ")");
   }); /* SUA 07/12 v286: duoi cung so theo quy tac 4b */
 });
-check("E11 Tung bo cu: phan dedup khop dung hsk6_deduped_sets.json (tien to) + duoi khop dung 340 the (b) + 190 the (a) v215 + the GF moi v243 (SUA 05/12 v284 L14: 185 the dedup + 3 the duoi gop vi, chuan hoa vi theo l14_edits.json; SUA 23/11 v243; SUA 07/12 v286: +19 diff 4b da duyet — 12 pinyin noi S3-C, 5 vi rut gon S3-01, 2 ex bo dem S2-13; +119 use 'On xoan oc' v231 + 23 gia tri sua cu the B4a S2 / read_B9 D) (SUA 09/12 v287 F-C L14: +59 the gan ghi chu \"Phân biệt: \" vao use — 56 note-only + 2 vi rut gon (签约, 签字) + 1 pinyin noi (同行评审), chap nhan qua useL14_214e); SUA 14/12 v301 WR-ZH: + V301_FIX_ZH chap nhan 5 the chi doi use/err dung gia tri writer jsonl (采购/外包/最后一公里/准时制/逆向物流; SUA 24/12 v316: + V316_FIX_ZH chap nhan 2.012 gia tri use/err cua 1.095 the WR-ZH v316 (doi chieu danh tinh the 2012/2012); SUA 25/12 v317 GĐ2: + V317_FIX_ZH chap nhan 98 gia tri use GĐ2 (doi chieu dump E11 98/98))", setMismatch.length === 0,
+check("E11 Tung bo cu: phan dedup khop dung hsk6_deduped_sets.json (tien to) + duoi khop dung 340 the (b) + 190 the (a) v215 + the GF moi v243 (SUA 05/12 v284 L14: 185 the dedup + 3 the duoi gop vi, chuan hoa vi theo l14_edits.json; SUA 23/11 v243; SUA 07/12 v286: +19 diff 4b da duyet — 12 pinyin noi S3-C, 5 vi rut gon S3-01, 2 ex bo dem S2-13; +119 use 'On xoan oc' v231 + 23 gia tri sua cu the B4a S2 / read_B9 D) (SUA 09/12 v287 F-C L14: +59 the gan ghi chu \"Phân biệt: \" vao use — 56 note-only + 2 vi rut gon (签约, 签字) + 1 pinyin noi (同行评审), chap nhan qua useL14_214e); SUA 14/12 v301 WR-ZH: + V301_FIX_ZH chap nhan 5 the chi doi use/err dung gia tri writer jsonl (采购/外包/最后一公里/准时制/逆向物流; SUA 24/12 v316: + V316_FIX_ZH chap nhan 2.012 gia tri use/err cua 1.095 the WR-ZH v316 (doi chieu danh tinh the 2012/2012); SUA 25/12 v317 GĐ2: + V317_FIX_ZH chap nhan 98 gia tri use GĐ2 (doi chieu dump E11 98/98); SUA 25/12 v318 GA-fix: + E11_FIX 想不到 pinyin xiǎngbudào + vi 'không ngờ (thanh nhẹ)' theo GF 0025-2021)", setMismatch.length === 0,
   setMismatch.slice(0, 5).join(" | "));
 // Quy tac gop vi: 56 nhom co vi khac nhau -> 56 the gop co vi chua "; ".
 // Cong 1 the don goc da co "; " trong nghia (镜头 bo#222: "ống kính; cảnh quay") -> 57 goc.

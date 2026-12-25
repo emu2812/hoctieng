@@ -1,8 +1,10 @@
 /* Test (CHI DOC): hotfix 6 — nguon am thanh thu hai cho ttsAudioFallback.
    CAP NHAT hotfix 8 (24/12): them mp3 cung nguon lam nguon 0, truoc Google 1.
-   - Thu tu: (0) mp3 cung nguon assets/audio/words/<lang>/<tu>.mp3, (1) Google 1
-     (translate.google.com), (2) Google 2 (translate.googleapis.com); ca 3 loi/treo
-     -> toast + onend 1 lan. Cau dai >40 ky tu bo qua mp3.
+   CAP NHAT 25/12 lo 2: chen mp3 repo hoctieng-audio lam nguon 1.
+   - Thu tu: (0) mp3 cung nguon assets/audio/words/<lang>/<tu>.mp3, (1) mp3 repo
+     hoctieng-audio (https://emu2812.github.io/hoctieng-audio/words/<lang>/<tu>.mp3),
+     (2) Google 1 (translate.google.com), (3) Google 2 (translate.googleapis.com);
+     ca 4 loi/treo -> toast + onend 1 lan. Cau dai >40 ky tu bo qua mp3 (ca web lan repo).
    - Nguon 1 (translate.google.com) loi (onerror/play bi tu choi) hoac treo (timeout)
      -> thu nguon 2 (translate.googleapis.com); nguon 2 loi/treo -> toast + onend 1 lan.
    - Nguon 1 phat duoc -> khong thu nguon 2. Bam lien 2 tu -> khong toast/onend gia.
@@ -123,7 +125,7 @@ async function main() {
     restoreAPI();
   } catch (e) { log("R1", false, "ERR " + (e && e.message)); restoreAPI(); }
 
-  // (a) mp3 cung nguon onerror -> thu Google 1, phat duoc thi khong toast (hotfix 8: 3 nguon)
+  // (a) SUA 25/12 lo 2: mp3 cung nguon onerror -> repo audio; repo onerror -> Google 1, phat duoc thi khong toast
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
@@ -133,9 +135,14 @@ async function main() {
     const a = AUDIOS[0];
     if (a && a.onerror) a.onerror(); // mp3 cung nguon loi (404)
     await sleep(20);
+    const ur = a ? audioUrl(a) : null;
+    log("A mp3 loi: chuyen sang repo audio (emu2812.github.io)", !!ur && ur.hostname === "emu2812.github.io" && ur.pathname === "/hoctieng-audio/words/en/hello.mp3", "src=" + (a ? a.src : ""));
+    log("A mp3 loi: goi play lan 2 (repo)", a && a.playCalls === 2, "playCalls=" + (a ? a.playCalls : "?"));
+    if (a && a.onerror) a.onerror(); // repo loi (404)
+    await sleep(20);
     const url2 = a ? audioUrl(a) : null;
-    log("A mp3 loi: chuyen sang Google 1 (translate.google.com)", !!url2 && url2.hostname === "translate.google.com" && url2.searchParams.get("q") === "hello", "src=" + (a ? a.src : ""));
-    log("A mp3 loi: goi play lan 2 (Google 1)", a && a.playCalls === 2, "playCalls=" + (a ? a.playCalls : "?"));
+    log("A repo loi: chuyen sang Google 1 (translate.google.com)", !!url2 && url2.hostname === "translate.google.com" && url2.searchParams.get("q") === "hello", "src=" + (a ? a.src : ""));
+    log("A repo loi: goi play lan 3 (Google 1)", a && a.playCalls === 3, "playCalls=" + (a ? a.playCalls : "?"));
     if (a && a.onplaying) a.onplaying(); // Google 1 dang phat
     await sleep(20);
     log("A Google 1 phat duoc: khong toast", toastText().indexOf("Không phát được âm thanh") === -1, "toast=" + JSON.stringify(toastText()));
@@ -146,7 +153,7 @@ async function main() {
     restoreAPI();
   } catch (e) { log("A", false, "ERR " + (e && e.message)); restoreAPI(); }
 
-  // (b) mp3 treo (khong su kien) -> het timeout 60ms -> Google 1; Google 1 treo -> het timeout -> Google 2 (hotfix 8)
+  // (b) SUA 25/12 lo 2: mp3 treo (khong su kien) -> het timeout 60ms -> repo; repo treo -> het timeout -> Google 1; Google 1 treo -> het timeout -> Google 2
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
@@ -156,13 +163,16 @@ async function main() {
     await sleep(20);
     const a = AUDIOS[0];
     log("B mp3 treo: sau 20ms van o mp3 cung nguon", !!a && audioUrl(a).hostname === "localhost" && audioUrl(a).pathname === "/assets/audio/words/en/hello.mp3" && a.playCalls === 1, "src=" + (a ? a.src : ""));
+    await waitFor(function () { return !!a && audioUrl(a).hostname === "emu2812.github.io"; }, 400);
+    log("B mp3 treo: het timeout thi chuyen repo audio", !!a && audioUrl(a).hostname === "emu2812.github.io" && audioUrl(a).pathname === "/hoctieng-audio/words/en/hello.mp3", "src=" + (a ? a.src : ""));
+    log("B mp3 treo: goi play lan 2 (repo)", a && a.playCalls === 2, "playCalls=" + (a ? a.playCalls : "?"));
     await waitFor(function () { return !!a && audioUrl(a).hostname === "translate.google.com"; }, 400);
-    log("B mp3 treo: het timeout thi chuyen Google 1", !!a && audioUrl(a).hostname === "translate.google.com", "src=" + (a ? a.src : ""));
-    log("B mp3 treo: goi play lan 2 (Google 1)", a && a.playCalls === 2, "playCalls=" + (a ? a.playCalls : "?"));
+    log("B repo treo: het timeout thi chuyen Google 1", !!a && audioUrl(a).hostname === "translate.google.com", "src=" + (a ? a.src : ""));
+    log("B repo treo: goi play lan 3 (Google 1)", a && a.playCalls === 3, "playCalls=" + (a ? a.playCalls : "?"));
     await waitFor(function () { return !!a && audioUrl(a).hostname === "translate.googleapis.com"; }, 400);
     const url2 = a ? audioUrl(a) : null;
     log("B Google 1 treo: het timeout thi chuyen Google 2", !!url2 && url2.hostname === "translate.googleapis.com", "src=" + (a ? a.src : ""));
-    log("B Google 1 treo: goi play lan 3 (Google 2)", a && a.playCalls === 3, "playCalls=" + (a ? a.playCalls : "?"));
+    log("B Google 1 treo: goi play lan 4 (Google 2)", a && a.playCalls === 4, "playCalls=" + (a ? a.playCalls : "?"));
     log("B Google 1 treo: chua toast, chua onend", toastText().indexOf("Không phát được âm thanh") === -1 && endedCount === 0, "toast=" + JSON.stringify(toastText()) + " endedCount=" + endedCount);
     if (a && a.onplaying) a.onplaying();
     await sleep(20);
@@ -170,23 +180,23 @@ async function main() {
     restoreAPI();
   } catch (e) { log("B", false, "ERR " + (e && e.message)); restoreAPI(); }
 
-  // (c) Ca 2 nguon play() bi tu choi -> toast dung 1 lan + onend 1 lan
+  // (c) SUA 25/12 lo 2: mp3 + repo treo (timeout) roi Google 1/2 play() bi tu choi -> toast dung 1 lan + onend 1 lan
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
     audioBehaviorByHost = { "translate.google.com": "reject", "translate.googleapis.com": "reject" };
     let endedCount = 0;
     w.ttsSpeak("hello", "en-US", 1, function () { endedCount++; });
-    await sleep(100);
+    await waitFor(function () { return toastText().indexOf("Không phát được âm thanh") !== -1; }, 800);
     const txt = toastText();
-    log("C ca 2 nguon play bi tu choi: toast bao loi", txt.indexOf("Không phát được âm thanh") !== -1, "toast=" + JSON.stringify(txt));
-    log("C ca 2 nguon play bi tu choi: onend dung 1 lan", endedCount === 1, "endedCount=" + endedCount);
+    log("C mp3/repo treo + ca 2 Google play bi tu choi: toast bao loi", txt.indexOf("Không phát được âm thanh") !== -1, "toast=" + JSON.stringify(txt));
+    log("C mp3/repo treo + ca 2 Google play bi tu choi: onend dung 1 lan", endedCount === 1, "endedCount=" + endedCount);
     await sleep(150);
-    log("C ca 2 nguon play bi tu choi: khong goi onend lan 2", endedCount === 1, "endedCount=" + endedCount);
+    log("C mp3/repo treo + ca 2 Google play bi tu choi: khong goi onend lan 2", endedCount === 1, "endedCount=" + endedCount);
     restoreAPI();
   } catch (e) { log("C", false, "ERR " + (e && e.message)); restoreAPI(); }
 
-  // (c2) Ca 3 nguon onerror (thu cong) -> toast dung 1 lan + onend 1 lan (hotfix 8)
+  // (c2) SUA 25/12 lo 2: Ca 4 nguon onerror (thu cong) -> toast dung 1 lan + onend 1 lan
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
@@ -196,15 +206,17 @@ async function main() {
     const a = AUDIOS[0];
     if (a && a.onerror) a.onerror(); // mp3 loi
     await sleep(15);
+    if (a && a.onerror) a.onerror(); // repo loi
+    await sleep(15);
     if (a && a.onerror) a.onerror(); // Google 1 loi
     await sleep(15);
     if (a && a.onerror) a.onerror(); // Google 2 loi
     await sleep(50);
     const txt = toastText();
-    log("C2 ca 3 nguon onerror: toast bao loi", txt.indexOf("Không phát được âm thanh") !== -1, "toast=" + JSON.stringify(txt));
-    log("C2 ca 3 nguon onerror: onend dung 1 lan", endedCount === 1, "endedCount=" + endedCount);
+    log("C2 ca 4 nguon onerror: toast bao loi", txt.indexOf("Không phát được âm thanh") !== -1, "toast=" + JSON.stringify(txt));
+    log("C2 ca 4 nguon onerror: onend dung 1 lan", endedCount === 1, "endedCount=" + endedCount);
     await sleep(150);
-    log("C2 ca 3 nguon onerror: khong goi onend lan 2", endedCount === 1, "endedCount=" + endedCount);
+    log("C2 ca 4 nguon onerror: khong goi onend lan 2", endedCount === 1, "endedCount=" + endedCount);
     restoreAPI();
   } catch (e) { log("C2", false, "ERR " + (e && e.message)); restoreAPI(); }
 
@@ -246,7 +258,7 @@ async function main() {
     restoreAPI();
   } catch (e) { log("E", false, "ERR " + (e && e.message)); restoreAPI(); }
 
-  // (f) Tuong thich hang so cu: chi co __TTS_AUDIO_TIMEOUT_MS=60, ca 2 treo -> toast sau ~120ms
+  // (f) SUA 25/12 lo 2: Tuong thich hang so cu: chi co __TTS_AUDIO_TIMEOUT_MS=60, ca 4 treo -> toast sau ~240ms
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
@@ -259,12 +271,12 @@ async function main() {
     await waitFor(function () { return !!a && audioUrl(a).hostname === "translate.googleapis.com"; }, 400);
     log("F hang so cu: sau timeout 1 (da chuyen nguon 2) chua toast, chua onend", toastText().indexOf("Không phát được âm thanh") === -1 && endedCount === 0, "toast=" + JSON.stringify(toastText()) + " endedCount=" + endedCount);
     await waitFor(function () { return toastText().indexOf("Không phát được âm thanh") !== -1; }, 400);
-    log("F hang so cu: het 2 timeout thi toast + onend 1 lan", toastText().indexOf("Không phát được âm thanh") !== -1 && endedCount === 1, "toast=" + JSON.stringify(toastText()) + " endedCount=" + endedCount);
+    log("F hang so cu: het 4 timeout thi toast + onend 1 lan", toastText().indexOf("Không phát được âm thanh") !== -1 && endedCount === 1, "toast=" + JSON.stringify(toastText()) + " endedCount=" + endedCount);
     w.__TTS_AUDIO_SRC_TIMEOUT_MS = 60;
     restoreAPI();
   } catch (e) { log("F", false, "ERR " + (e && e.message)); restoreAPI(); }
 
-  // (g) fcSpeakWord (Nghe lai) WebView + khong API + mp3/Google 1 loi -> Google 2 dung tu (hotfix 8)
+  // (g) SUA 25/12 lo 2: fcSpeakWord (Nghe lai) WebView + khong API + mp3/repo/Google 1 loi -> Google 2 dung tu
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
@@ -274,11 +286,13 @@ async function main() {
     const a = AUDIOS[0];
     if (a && a.onerror) a.onerror(); // mp3 loi
     await sleep(15);
+    if (a && a.onerror) a.onerror(); // repo loi
+    await sleep(15);
     if (a && a.onerror) a.onerror(); // Google 1 loi (dung truong hop Linh gap 20:39)
     await sleep(20);
     const url2 = a ? audioUrl(a) : null;
-    log("G Nghe lai + mp3/Google 1 loi: chuyen Google 2, dung tu teacher", !!url2 && url2.hostname === "translate.googleapis.com" && url2.searchParams.get("q") === "teacher", "src=" + (a ? a.src : ""));
-    log("G Nghe lai + mp3/Google 1 loi: khong toast ngay", toastText().indexOf("Không phát được âm thanh") === -1, "toast=" + JSON.stringify(toastText()));
+    log("G Nghe lai + mp3/repo/Google 1 loi: chuyen Google 2, dung tu teacher", !!url2 && url2.hostname === "translate.googleapis.com" && url2.searchParams.get("q") === "teacher", "src=" + (a ? a.src : ""));
+    log("G Nghe lai + mp3/repo/Google 1 loi: khong toast ngay", toastText().indexOf("Không phát được âm thanh") === -1, "toast=" + JSON.stringify(toastText()));
     restoreAPI();
   } catch (e) { log("G", false, "ERR " + (e && e.message)); restoreAPI(); }
 

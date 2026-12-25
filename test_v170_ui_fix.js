@@ -144,7 +144,7 @@ function wrongChoiceEn(w, setIdx, pos, step) {
 
 (async function () {
   /* ---------- C0: cache ---------- */
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v330 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v330"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v331 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v331"') >= 0);
   check("C0b sw.js KHONG con ielts-cache-v169", swSrc.indexOf("ielts-cache-v169") < 0);
 
   /* ---------- A: Trang chu — N1 + L1 + V13 (ca 4 track) ---------- */

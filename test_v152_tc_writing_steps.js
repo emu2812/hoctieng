@@ -50,7 +50,7 @@ function clickTab(tab) { const b = d.querySelector('[data-tab="' + tab + '"]'); 
 (async function () {
   check("app + 4 file g71 nap duoc (eval sach)", evalOk, evalErr);
   if (!evalOk) { console.log("TONG V152 TC WRITING STEPS: " + pass + " PASS, " + fail + " FAIL / " + (pass + fail)); process.exit(1); }
-  check("cache v155 trong sw.js, het v154 (SUA v155 S18); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v330"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+  check("cache v155 trong sw.js, het v154 (SUA v155 S18); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v331"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 
   // ---------- A. Du lieu: 14 bai Viet, du truong (8 email + 5 cau theo tranh + 1 luan), 5/4/2/3 moi chang ----------
   const tw = ev("TC_WRITE");

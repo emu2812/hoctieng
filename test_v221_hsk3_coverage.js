@@ -116,7 +116,7 @@ const PINYIN_SPOT = {
   "调查": "diàochá", "空调": "kōngtiáo", "乐队": "yuèduì", "可乐": "kělè",
   "应当": "yīngdāng", "重大": "zhòngdà", "成长": "chéngzhǎng", "系": "xì",
   "朝": "cháo", "热爱": "rè'ài", "不安": "bù'ān", "本事": "běnshi",
-  "上来": "shànglai", "基本上": "jīběnshang", "能不能": "néngbùnéng", "后面": "hòumiàn",
+  "上来": "shànglai", "基本上": "jīběnshang", "能不能": "néngbunéng" /* SUA 25/12 v318 GA-fix: néngbùnéng -> néngbunéng theo GF 0025-2021 (audit neutralDiff: 不 thanh nhẹ) */, "后面": "hòumiàn",
   "生意": "shēngyi", "干吗": "gànmá", "底下": "dǐxia", "结实": "jiēshi",
   "有的是": "yǒudeshì", "保安": "bǎo'ān", "处理": "chǔlǐ", "血": "xuè",
   "力量": "lìliang", "好奇": "hàoqí"
@@ -124,7 +124,7 @@ const PINYIN_SPOT = {
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v330; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v330"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v331; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v331"') >= 0);
   check("A2 không còn ielts-cache-v220 trong sw.js", swSrc.indexOf("ielts-cache-v220") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong 4 file (index/sw/content/content-new)", noW2v);

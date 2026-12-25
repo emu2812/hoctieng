@@ -197,19 +197,21 @@
    "anchor": "zhStageSeq|ZH_?STAGES"
   },
   "t5_listen_lessons": {
-   "current": 13,
+   "current": 14,
    "label": "So bai Nghe hieu Track 5 (T5_LISTEN)",
    "old": [
-    6
+    6,
+    13
    ],
    "source": "vm",
    "anchor": "T5_LISTEN"
   },
   "t5_listen_qs": {
-   "current": 97,
+   "current": 120,
    "label": "So cau Nghe hieu Track 5",
    "old": [
-    18
+    18,
+    97
    ],
    "source": "vm",
    "anchor": "T5_LISTEN"
@@ -224,19 +226,21 @@
    "anchor": "pool"
   },
   "t5_vocab_cards": {
-   "current": 180,
+   "current": 195,
    "label": "So the tu vung Track 5",
    "old": [
-    157
+    157,
+    180
    ],
    "source": "vm",
    "anchor": "T5_VOCAB"
   },
   "t5_vocab_sets": {
-   "current": 10,
+   "current": 11,
    "label": "So bo tu vung Track 5 (T5_VOCAB)",
    "old": [
-    9
+    9,
+    10
    ],
    "source": "vm",
    "anchor": "T5_VOCAB"
@@ -395,11 +399,12 @@
    "anchor": "VIDEO_?NEW"
   },
   "vocab_cards.en": {
-   "current": 13785,
+   "current": 13800,
    "label": "So the tu vung EN",
    "old": [
     8552,
-    13783
+    13783,
+    13785
    ],
    "source": "vm",
    "anchor": "CONTENT\\.vocab|__C\\.vocab|\\bvocab\\b|vocabCards"

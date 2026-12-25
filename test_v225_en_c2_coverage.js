@@ -226,7 +226,7 @@ const EXC = { "minster": "minister", "porten": "portent", "flatout": "flat out",
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v330; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v330"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v331; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v331"') >= 0);
   check("A2 không còn ielts-cache-v224 trong sw.js", swSrc.indexOf("ielts-cache-v224") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
@@ -237,7 +237,7 @@ const EXC = { "minster": "minister", "porten": "portent", "flatout": "flat out",
   const V = w.__VOCAB;
   check("B1 EN vocab.length = 574 (SUA 19/12 v308: 423->574 do Đợt A +151 bộ từ lõi EN; 377 cũ + 44 mới v276 + 1 mới v280) (SUA 03/12 v276: 377->421); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280)", V.length === 574, "got " + V.length);
   const totalCards = V.reduce((n, s) => n + (s.cards || []).length, 0);
-  check("SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; B2 tổng thẻ = 13784 (SUA 23/12 W1-G: 13.783 -> 13.784 do +1 the speciality bo 563; SUA 19/12 v308: 8552->13783 do Đợt A +5.231 thẻ từ lõi EN; SUA 07/12 v286: 8592->8532 do dedup EN 4b -60 the; 7656 cũ + 903 mới v276 + 20 mới v280 + 11 mới v284) (SUA 05/12 v284: 8579->8590 do set 372 +1 shambles, set 421 +10 so thu tu) (SUA 03/12 v276: 7656->8559); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280); SUA 06/12 v285: 8590->8592 do +2 the billion/one million bo 421 (v285-012/EN-NEW-03)", totalCards === 13785, "got " + totalCards);
+  check("SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; B2 tổng thẻ = 13800 (SUA 23/12 W1-G: 13.783 -> 13.784 do +1 the speciality bo 563; SUA 19/12 v308: 8552->13783 do Đợt A +5.231 thẻ từ lõi EN; SUA 07/12 v286: 8592->8532 do dedup EN 4b -60 the; 7656 cũ + 903 mới v276 + 20 mới v280 + 11 mới v284) (SUA 05/12 v284: 8579->8590 do set 372 +1 shambles, set 421 +10 so thu tu) (SUA 03/12 v276: 7656->8559); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280); SUA 06/12 v285: 8590->8592 do +2 the billion/one million bo 421 (v285-012/EN-NEW-03)", totalCards === 13800, "got " + totalCards);
   const c2 = V.filter(s => s.band === "Band 8,5");
   const c2Cards = c2.reduce((n, s) => n + (s.cards || []).length, 0);
   check("B3 Band 8,5 = 92 bộ / 1863 thẻ (SUA 07/12 v286: 1864->1863 do 4b xoa the artifact bo 356 My thuat; SUA 05/12 v284: 1863->1864 do set 372 +1 shambles) (SUA 03/12 v276: +44 bo/903 the; SUA 28/11 v266 E11: +10 the Nha cua va noi o)", c2.length === 92 && c2Cards === 1863, "got " + c2.length + " bộ / " + c2Cards + " thẻ");

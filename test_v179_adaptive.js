@@ -153,7 +153,7 @@ async function drillNext(w) {
 (async function () {
   const w = loadWindow(false);
   check("C0 EVAL_OK (không lỗi cú pháp khi nạp window)", w.__evalErr === "", w.__evalErr);
-  check("C1 sw.js CACHE_VERSION là ielts-cache-v330; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v330"') >= 0);
+  check("C1 sw.js CACHE_VERSION là ielts-cache-v331; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v331"') >= 0);
   check("C2 không có chuỗi cấm QT-09 trong index.html", fs.readFileSync(path.join(DIR, "index.html"), "utf8").indexOf("Wav2Vec"+"2") < 0);
   await land(w);
 
