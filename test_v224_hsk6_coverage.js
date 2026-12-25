@@ -13,7 +13,7 @@
    col/ex chua dung tu, ex ket ./？/！, khong trung han trong 451, khong trung voi
    kho cu; pinyin dung quy tac da chot (thanh nhe khong dau, 儿 hoa, dau nhay '
    truoc nguyen am, 一/不 thanh goc, CSV sai (佛 fú->fó, 聊天儿 "liáo tiān r"->
-   liáotiānr), 钟头 zhōng tóu du thanh, 一模一样 yī mú yī yàng); 3 diem soi:
+   liáotiānr), 钟头 zhōngtóu (SUA 25/12 v317 GĐ2 B-S2-03: noi pinyin trong tu 2 chu theo S3-C, "zhōng tóu"->"zhōngtóu"), 一模一样 yī mú yī yàng); 3 diem soi:
    佛 fó (khong phai fú), 剑/箭 cung jiàn (kiem vs mui ten), 档 dàng
    (khong phai dǎng); (e) QT-12: mo bo moi that qua openLesson (idx 444 + idx 466),
    doc text that tren man (han + vi + use/err buoc 1).
@@ -115,12 +115,12 @@ const EXPECT_TOPICS = [
 const EXPECT_COUNTS = [22,21,21,20,20,21,20,21,20,20,21,20,20,20,21,23,21,20,20,21,20,20,11]; /* SUA 23/11 v243: bo moi nhan them the doi chieu nghia GF */
 const PINYIN_SPOT = {
   "与": "yǔ", "啦": "la", "佛": "fó", "聊天儿": "liáotiānr",
-  "钟头": "zhōng tóu", "扎实": "zhā shi", "晕车": "yùn chē", "一模一样": "yī mú yī yàng",
+  "钟头": "zhōngtóu", "扎实": "zhāshi", "晕车": "yùnchē", "一模一样": "yī mú yī yàng",
   "剑": "jiàn", "箭": "jiàn", "档": "dàng", "露": "lù",
-  "杆": "gān", "炸": "zhà", "时而": "shí ér", "上当": "shàng dàng",
-  "赛": "sài", "账": "zhàng", "赚": "zhuàn", "退票": "tuì piào",
-  "扑": "pū", "悬": "xuán", "面向": "miàn xiàng", "奏": "zòu",
-  "晕": "yūn", "显出": "xiǎn chū", "前来": "qián lái", "外头": "wài tou",
+  "杆": "gān", "炸": "zhà", "时而": "shíér", "上当": "shàngdàng",
+  "赛": "sài", "账": "zhàng", "赚": "zhuàn", "退票": "tuìpiào",
+  "扑": "pū", "悬": "xuán", "面向": "miànxiàng", "奏": "zòu",
+  "晕": "yūn", "显出": "xiǎnchū", "前来": "qiánlái", "外头": "wàitou",
   "看得见": "kàn dé jiàn", "仰": "yǎng"
 };
 
@@ -198,13 +198,13 @@ const ownCards = []; NEW.forEach(s => { const cs = s.cards || []; const n243 = V
   const byHan = {}; newCards.forEach(c => byHan[c.han] = c);
   const pinOf = (h) => (byHan[h] || {}).pinyin;
   const badPin = Object.entries(PINYIN_SPOT).filter(([h, p]) => pinOf(h) !== p);
-  check("D6 pinyin đúng ở " + Object.keys(PINYIN_SPOT).length + " từ soi (đều là từ mới v224)", badPin.length === 0, badPin.map(([h, p]) => h + " got " + pinOf(h) + " want " + p).join("; "));
+  check("D6 pinyin đúng ở " + Object.keys(PINYIN_SPOT).length + " từ soi (đều là từ mới v224) (SUA 25/12 v317 GĐ2 B-S2-03: 10 từ 2 chữ nối pinyin theo S3-C — 钟头/扎实/晕车/时而/上当/退票/面向/显出/前来/外头)", badPin.length === 0, badPin.map(([h, p]) => h + " got " + pinOf(h) + " want " + p).join("; "));
   const fo = byHan["佛"], lt = byHan["聊天儿"];
   check("D7 佛 fó (không phải fú) + 聊天儿 liáotiānr (nhi hóa viết liền)", fo && fo.pinyin === "fó" && lt && lt.pinyin === "liáotiānr", [fo && fo.pinyin, lt && lt.pinyin].join(" / "));
   const jian1 = byHan["剑"], jian2 = byHan["箭"], zt = byHan["钟头"];
-  check("D8 剑/箭 cùng jiàn + 钟头 zhōng tóu (tóu đủ thanh)", jian1 && jian1.pinyin === "jiàn" && jian2 && jian2.pinyin === "jiàn" && zt && zt.pinyin === "zhōng tóu", [jian1 && jian1.pinyin, jian2 && jian2.pinyin, zt && zt.pinyin].join(" / "));
+  check("D8 剑/箭 cùng jiàn + 钟头 zhōngtóu (tóu đủ thanh) (SUA 25/12 v317 GĐ2 B-S2-03: noi pinyin theo S3-C)", jian1 && jian1.pinyin === "jiàn" && jian2 && jian2.pinyin === "jiàn" && zt && zt.pinyin === "zhōngtóu", [jian1 && jian1.pinyin, jian2 && jian2.pinyin, zt && zt.pinyin].join(" / "));
   const dang = byHan["档"], lu = byHan["露"], zs = byHan["扎实"];
-  check("D9 档 dàng (không phải dǎng) + 露 lù + 扎实 zhā shi", dang && dang.pinyin === "dàng" && lu && lu.pinyin === "lù" && zs && zs.pinyin === "zhā shi", [dang && dang.pinyin, lu && lu.pinyin, zs && zs.pinyin].join(" / "));
+  check("D9 档 dàng (không phải dǎng) + 露 lù + 扎实 zhāshi (SUA 25/12 v317 GĐ2 B-S2-03: noi pinyin theo S3-C)", dang && dang.pinyin === "dàng" && lu && lu.pinyin === "lù" && zs && zs.pinyin === "zhāshi", [dang && dang.pinyin, lu && lu.pinyin, zs && zs.pinyin].join(" / "));
 
   console.log("\n== E: QT-12 — mở bộ mới thật qua openLesson ==");
   {

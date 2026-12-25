@@ -163,6 +163,11 @@ const V316_FIX_V202 = JSON.parse(fs.readFileSync(path.join(DIR, "v316_fix_v202.j
 function isV316WriterDiff(label, i, j, k, v) {
   return (k === "use" || k === "err" || k === "col") && V316_FIX_V202[label + ":" + i + ":" + j + ":" + k] === (v === undefined ? null : v);
 }
+/* SUA 25/12 v317 (GĐ2 Đợt đủ/đúng mới): + V317_FIX_V202 (v317_fix_v202.json, 114 gia tri use/err EN do GĐ2 viet lai — B-S2-01: 66 use; B-S3-04: 48 err; sinh co hoc tu dump day du diffVsPre, scratch-v317/dodot2/GD2FIX/content/v202_diffs_full.json (111 muc) + 3 muc dau (a balanced diet 168:0 use, a heatwave 169:1 use+err) — khong go tay; doi chieu tung gia tri voi fixes_s201.json (EN) / fixes_s304.json + backup pre-GĐ2: 114/114 khop newUse/newErr va oldUse/oldErr, 0 diff truong khac; 3 fix EN con lai nam trong bo khong co trong snapshot pre-v202 nen test khong so. Chi chap nhan lech use/err dung gia tri bang theo toa do live. */
+const V317_FIX_V202 = JSON.parse(fs.readFileSync(path.join(DIR, "v317_fix_v202.json"), "utf8"));
+function isV317WriterDiff(label, i, j, k, v) {
+  return (k === "use" || k === "err") && V317_FIX_V202[label + ":" + i + ":" + j + ":" + k] === (v === undefined ? null : v);
+}
 /* SUA 21/12 v310 GĐ3: the EN resume trong bo "Việc làm thêm của sinh viên" (the [18], Band 4,5) duoc GĐ2 them truong use "Người Anh hay gọi là “CV”; giọng Mỹ đọc /ˈɹezəmeɪ/." (CV/IPA) — pre (v202_pre_en.json) khong co use. Chi chap nhan dung 1 the nay, dung gia tri nay (so sau khi chuan hoa ɹ->r nhu valDiff). */
 const V310_RESUME_USE = "Người Anh hay gọi là “CV”; giọng Mỹ đọc /ˈɹezəmeɪ/.";
 function isV310ResumeUse(label, topic, j, k, liveV, preV) {
@@ -216,6 +221,7 @@ function diffVsPre(live, prePath, allowField, label) {
           if (k === "use" && (isL14UseAppend(c, cb[pj]) || isFdEndupUseNote(c, cb[pj]))) return;
           if (isV301WriterDiff(label, i, pj, k, c[k])) return;
           if (isV316WriterDiff(label, i, pj, k, c[k])) return; // SUA 24/12 v316 WR-*: use/err/col dung gia tri writer jsonl
+          if (isV317WriterDiff(label, i, pj, k, c[k])) return; // SUA 25/12 v317 GĐ2: use/err EN viet lai (V317_FIX_V202, 3 gia tri)
           if (isV310ResumeUse(label, s.topic, pj, k, c[k], cb[pj][k])) return;
           if (isW1GUseErrDiff(label, i, pj, k)) return;
           if (isF5aBuffetErr(label, s.topic, pj, k, c[k], cb[pj][k])) return;
@@ -233,6 +239,7 @@ function diffVsPre(live, prePath, allowField, label) {
           const keys = new Set([...Object.keys(c), ...Object.keys(cb[j])]);
           keys.forEach(k => { if (k === allowField) return; if (k === "use" && (isL14UseAppend(c, cb[j]) || isFdEndupUseNote(c, cb[j]))) return; if (isV301WriterDiff(label, i, j, k, c[k])) return; // SUA 14/12 v301 WR-*: use/err dung gia tri writer jsonl
             if (isV316WriterDiff(label, i, j, k, c[k])) return; // SUA 24/12 v316 WR-*: use/err/col dung gia tri writer jsonl
+            if (isV317WriterDiff(label, i, j, k, c[k])) return; // SUA 25/12 v317 GĐ2: use/err EN viet lai (V317_FIX_V202, 3 gia tri)
             if (valDiff(k, c[k], cb[j][k])) { d++; if (ex.length < 3) ex.push(label + "[" + (s.topic || i) + "][" + j + "]." + k); } });
           if (JSON.stringify(c[allowField]) !== JSON.stringify(cb[j][allowField])) _sc = true;
         });
@@ -252,6 +259,7 @@ function diffVsPre(live, prePath, allowField, label) {
             if (k === "use" && (isL14UseAppend(c, cb[pj]) || isFdEndupUseNote(c, cb[pj]))) return; // SUA 08/12 v287 F-D ENDUP: ghi chu "Ôn lại: ..." duoc chap nhan
             if (isV301WriterDiff(label, i, j, k, c[k])) return; // SUA 14/12 v301 WR-*: use/err dung gia tri writer jsonl
             if (isV316WriterDiff(label, i, j, k, c[k])) return; // SUA 24/12 v316 WR-*: use/err/col dung gia tri writer jsonl
+            if (isV317WriterDiff(label, i, j, k, c[k])) return; // SUA 25/12 v317 GĐ2: use/err EN viet lai (V317_FIX_V202, 3 gia tri)
             if (valDiff(k, c[k], cb[pj] ? cb[pj][k] : undefined)) { d++; if (ex.length < 3) ex.push(label + "[" + (s.topic || i) + "][" + j + "]." + k); }
           });
           if (JSON.stringify(c[allowField]) !== JSON.stringify(cb[pj] ? cb[pj][allowField] : undefined)) _sc2 = true;
@@ -271,6 +279,7 @@ function diffVsPre(live, prePath, allowField, label) {
         if (k === "use" && (isL14UseAppend(c, cb[j]) || isFdEndupUseNote(c, cb[j]))) return; // SUA 08/12 v287 L14: ghi chu "Phân biệt: " append vao use; SUA 08/12 v287 F-D ENDUP: ghi chu "Ôn lại: ..." duoc chap nhan
         if (isV301WriterDiff(label, i, j, k, c[k])) return; // SUA 14/12 v301 WR-*: use/err dung gia tri writer jsonl
             if (isV316WriterDiff(label, i, j, k, c[k])) return; // SUA 24/12 v316 WR-*: use/err/col dung gia tri writer jsonl
+            if (isV317WriterDiff(label, i, j, k, c[k])) return; // SUA 25/12 v317 GĐ2: use/err EN viet lai (V317_FIX_V202, 3 gia tri)
         if (isV310ResumeUse(label, s.topic, j, k, c[k], cb[j][k])) return; // SUA 21/12 v310 GĐ3: the EN resume them truong use
         if (isW1GUseErrDiff(label, i, j, k)) return; // SUA 23/12 W1-G: 3 err dong bo IPA trich dan
         if (isF5aBuffetErr(label, s.topic, j, k, c[k], cb[j][k])) return; // SUA 23/12 v315 F5a: the EN buffet sua err theo IPA My moi
@@ -288,7 +297,7 @@ function diffVsPre(live, prePath, allowField, label) {
   }
   /* SUA 15/12 v303 L-08: cho phep EN thieu DUNG 1 bo cu — "Từ vựng lớp học đầu tiên|Band 0" doi ten thanh "Chào hỏi và giới thiệu|Band 0" + bo cu doi thanh bo phu khong band ("Từ vựng lớp học đầu tiên (bổ trợ)|") nen khoa cu khong con khop. */
   const missingOk = label === "EN" && missingSets === 1 && missingKeys.length === 1 && missingKeys[0] === "Từ vựng lớp học đầu tiên|Band 0";
-  check(label + " 0 diff ngoài trường " + allowField + (extraSets ? " (SUA v213: +" + extraSets + " bo moi, so theo topic|band)" : "") + "; SUA 14/12 v301 WR-*: use/err dung gia tri writer jsonl (V301_FIX_V202) (SUA 21/12 v310 GĐ3: +1 ngoai le use the EN resume — isV310ResumeUse) (SUA 24/12 v316: + V316_FIX_V202, 26.127 gia tri use/err/col WR-EN/WR-TC/WR-TP)", d === 0 && (missingSets === 0 || missingOk), ex.join("; ") || (d + " diff") + (missingSets ? " thieu " + missingSets + " bo cu: " + missingKeys.join(", ") : ""));
+  check(label + " 0 diff ngoài trường " + allowField + (extraSets ? " (SUA v213: +" + extraSets + " bo moi, so theo topic|band)" : "") + "; SUA 14/12 v301 WR-*: use/err dung gia tri writer jsonl (V301_FIX_V202) (SUA 21/12 v310 GĐ3: +1 ngoai le use the EN resume — isV310ResumeUse) (SUA 24/12 v316: + V316_FIX_V202, 26.127 gia tri use/err/col WR-EN/WR-TC/WR-TP) (SUA 25/12 v317 GĐ2: + V317_FIX_V202, 114 gia tri use/err EN — B-S2-01 66 use + B-S3-04 48 err)", d === 0 && (missingSets === 0 || missingOk), ex.join("; ") || (d + " diff") + (missingSets ? " thieu " + missingSets + " bo cu: " + missingKeys.join(", ") : ""));
   return changed;
 }
 const tpChangedSets = diffVsPre(w.__TP, path.join(DIR, "v202_pre_tp.json"), "r", "TP");

@@ -330,6 +330,9 @@ function useV301FixZh(han, f, v) { const t = V301_FIX_ZH[han + ":" + f]; return 
 /* SUA 24/12 v316: + V316_FIX_ZH (v316_fix_zh.json, 3.714 gia tri use/err cua 1.969 the WR-ZH v316 o HSK6 goc — dump E10 doi chieu danh tinh the voi edits_wr_zh.jsonl 3714/3714, 0 mo ho, 0 lech gia tri; E11 v214 dung chung bang nay, 2.012 gia tri la tap con) — chi chap nhan lech use/err dung gia tri bang theo han. */
 const V316_FIX_ZH = JSON.parse(fs.readFileSync(path.join(BASE, "v316_fix_zh.json"), "utf8"));
 function useV316FixZh(han, f, v) { const t = V316_FIX_ZH[han + ":" + f]; return t !== undefined && t === v; }
+/* SUA 25/12 v317 GĐ2 B-S2-01/B-S3-05: + V317_FIX_ZH (v317_fix_zh.json, 103 gia tri use cua 103 the o HSK6 goc — dump E10 doi chieu tung truong 103/103 khop fix GĐ2 (fixes_s201.json ZH + fixes_s305.json), oldUse 103/103 la ghi chu "Ôn xoắn ốc", 0 diff truong khac, 0 trung han:field trong dump; E11 v214 dung chung bang nay, 98 gia tri la tap con, 0 err diff) — chi chap nhan lech use/err dung gia tri bang theo han. */
+const V317_FIX_ZH = JSON.parse(fs.readFileSync(path.join(BASE, "v317_fix_zh.json"), "utf8"));
+function useV317FixZh(han, f, v) { const t = V317_FIX_ZH[han + ":" + f]; return t !== undefined && t === v; }
 // E10: HSK6 khong doi (doi chieu dump goc)
 let e10bad = [];
 rawDump.zhVocabSets.filter(function (s) { return s.hsk === "HSK6"; }).forEach(function (exp) {
@@ -367,9 +370,9 @@ rawDump.zhVocabSets.filter(function (s) { return s.hsk === "HSK6"; }).forEach(fu
         if (["pinyin", "vi", "col", "ex", "exv"].indexOf(f) >= 0) {
           if (!fieldOk216(f, gc[f], ec[f], E10_FIX, gc.han)) diffs10.push(ec.han + ":" + f + " got=" + JSON.stringify(gc[f]) + " exp=" + JSON.stringify(ec[f]));
         } else if (f === "use") {
-          if (gc[f] !== ec[f] && !useSpiral216(gc[f], ec[f]) && !useL14_216(gc[f], ec[f]) && !useV301FixZh(gc.han, "use", gc[f]) && !useV316FixZh(gc.han, "use", gc[f])) diffs10.push(ec.han + ":use got=" + JSON.stringify(gc[f]) + " exp=" + JSON.stringify(ec[f])); /* SUA 09/12 v287 F-C L14: +99 the gan ghi chu "Phân biệt: " vao use (note-only) */
+          if (gc[f] !== ec[f] && !useSpiral216(gc[f], ec[f]) && !useL14_216(gc[f], ec[f]) && !useV301FixZh(gc.han, "use", gc[f]) && !useV316FixZh(gc.han, "use", gc[f]) && !useV317FixZh(gc.han, "use", gc[f])) diffs10.push(ec.han + ":use got=" + JSON.stringify(gc[f]) + " exp=" + JSON.stringify(ec[f])); /* SUA 09/12 v287 F-C L14: +99 the gan ghi chu "Phân biệt: " vao use (note-only) */
         } else if (f === "err") { /* SUA 14/12 v301 WR-ZH: err dung gia tri writer (V301_FIX_ZH) */
-          if (gc[f] !== ec[f] && !useV301FixZh(gc.han, "err", gc[f]) && !useV316FixZh(gc.han, "err", gc[f])) diffs10.push(ec.han + ":err got=" + JSON.stringify(gc[f]) + " exp=" + JSON.stringify(ec[f]));
+          if (gc[f] !== ec[f] && !useV301FixZh(gc.han, "err", gc[f]) && !useV316FixZh(gc.han, "err", gc[f]) && !useV317FixZh(gc.han, "err", gc[f])) diffs10.push(ec.han + ":err got=" + JSON.stringify(gc[f]) + " exp=" + JSON.stringify(ec[f]));
         } else if (JSON.stringify(gc[f]) !== JSON.stringify(ec[f])) {
           diffs10.push(ec.han + ":" + f + " got=" + JSON.stringify(gc[f]) + " exp=" + JSON.stringify(ec[f]));
         }
@@ -378,7 +381,7 @@ rawDump.zhVocabSets.filter(function (s) { return s.hsk === "HSK6"; }).forEach(fu
     if (diffs10.length) e10bad.push("bo#" + exp.idx + ": " + diffs10.slice(0, 12).join(" | "));
   })(); /* SUA 05/12 v284 L14: 191 the (74 bo) gop vi */
 });
-check("E10 HSK6 goc khong doi: 108 bo / 2.160 the, khop dung dump goc (SUA 05/12 v284 L14: 191 the o 74 bo gop vi, chuan hoa vi theo l14_edits.json; SUA 23/11 v243: loai the GF moi co gfl khoi phia hien tai; SUA 19/11 v224: +23 bo / +451 the HSK6 moi o cuoi, tong 131/2.611; SUA 14/12 v301 WR-ZH: + V301_FIX_ZH chap nhan 191 the chi doi use/err dung gia tri writer jsonl; SUA 24/12 v316: + V316_FIX_ZH chap nhan 3.714 gia tri use/err cua 1.969 the WR-ZH v316 (doi chieu danh tinh the 3714/3714))", e10bad.length === 0, e10bad.slice(0, 5).join(" | "));
+check("E10 HSK6 goc khong doi: 108 bo / 2.160 the, khop dung dump goc (SUA 05/12 v284 L14: 191 the o 74 bo gop vi, chuan hoa vi theo l14_edits.json; SUA 23/11 v243: loai the GF moi co gfl khoi phia hien tai; SUA 19/11 v224: +23 bo / +451 the HSK6 moi o cuoi, tong 131/2.611; SUA 14/12 v301 WR-ZH: + V301_FIX_ZH chap nhan 191 the chi doi use/err dung gia tri writer jsonl; SUA 24/12 v316: + V316_FIX_ZH chap nhan 3.714 gia tri use/err cua 1.969 the WR-ZH v316 (doi chieu danh tinh the 3714/3714); SUA 25/12 v317 GĐ2: + V317_FIX_ZH chap nhan 103 gia tri use GĐ2 (B-S2-01/B-S3-05, oldUse ghi chu xoan oc))", e10bad.length === 0, e10bad.slice(0, 5).join(" | "));
 // E11: du 6 truong + ex chua han (tru 1 truong hop co tu truoc: 二 bo#19)
 const REQ = ["han", "pinyin", "vi", "col", "ex", "exv"];
 const hsk15cards = allCards((byLvl.HSK1 || []).concat(byLvl.HSK2 || [], byLvl.HSK3 || [], byLvl.HSK4 || [], byLvl.HSK5 || []));

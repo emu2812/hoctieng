@@ -150,6 +150,8 @@ const ERR_FIX231 = { "29:2": "吃饱了 là 'ăn no rồi'; nói 我饱了 cũng
 /* SUA 24/12 v316: + V316_FIX_V231 (v316_fix_v231.json, 844 gia tri use/err cua 422 the WR-ZH dien moi trong 50 bo lap — use 353 + err 491, 42 bo; doi chieu tung gia tri voi edits_wr_zh.jsonl qua wl_zh_full.json: 844/844 khop, 0 lech, 0 mo ho; dump day du scratch-v316/gd3-fix/v231_d1_full.json, verify scratch-v316/gd3-fix/probe_fixE_v231_verify.js) — chi chap nhan lech use/err dung gia tri bang. */
 const V301_FIX_V231 = JSON.parse(fs.readFileSync(path.join(DIR, "v301_fix_v231.json"), "utf8"));
 const V316_FIX_V231 = JSON.parse(fs.readFileSync(path.join(DIR, "v316_fix_v231.json"), "utf8"));
+/* SUA 25/12 v317 GĐ2 B-S2-01: + V317_FIX_V231 (v317_fix_v231.json, 85 gia tri use cua 85 the trong 50 bo lap, 28 bo; doi chieu tung gia tri voi fixes_s201.json ZH + fixes_s305.json 85/85 (han + newUse + oldUse==pre-GĐ2), 0 diff truong khac; FAIL goc chi in 3 muc dau cua changedOld nen 3 muc dau chi la phan noi — dump day du v231_d1_full.json 82 muc con lai) — chi chap nhan lech use/err dung gia tri bang. */
+const V317_FIX_V231 = JSON.parse(fs.readFileSync(path.join(DIR, "v317_fix_v231.json"), "utf8"));
 /* SUA 07/12 v286: D1 chap nhan 176 diff da duyet o 4b theo ho (bang chung /tmp/v231_d1_diffs.json) — (1) use: 105/105 them cau On xoan oc v231; (2) pinyin: 30/30 noi lien S3-C; (3) vi: 21/24 rut gon gloss lap L14 (G5-C S3-01); (4) 17 ex/exv/col + 3 vi le theo map (B4a S2 le/S2-13/S2-20/S2-48, fix_G4_ZH:39, read_B9:477). */
 function useSpiral231(got, old) {
   if (typeof got !== "string") return false;
@@ -205,7 +207,8 @@ fillTargets.targets.forEach(t => {
       if (k === "use" && USE_FIX231[t.idx + ":" + j]) want = USE_FIX231[t.idx + ":" + j]; /* SUA 07/12 v286: use them cau On xoan oc v231 / phan biet cap de nham */
       if (k === "err" && ERR_FIX231[t.idx + ":" + j]) want = ERR_FIX231[t.idx + ":" + j]; /* SUA 07/12 v286: err sua theo read_B4a S1-03 */
       if ((k === "use" || k === "err") && V301_FIX_V231[t.idx + ":" + j + ":" + k] === newCards[j][k]) want = newCards[j][k]; /* SUA 14/12 v301 WR-ZH: chi chap nhan use/err dung gia tri writer jsonl (V301_FIX_V231, 306 gia tri) */
-      if ((k === "use" || k === "err") && V316_FIX_V231[t.idx + ":" + j + ":" + k] === newCards[j][k]) want = newCards[j][k]; /* SUA 24/12 v316 WR-ZH: chi chap nhan use/err dung gia tri writer jsonl (V316_FIX_V231, 844 gia tri: 37[0], 40[1], 40[6] + 841 gia tri nua o 42 bo) */
+      if ((k === "use" || k === "err") && V316_FIX_V231[t.idx + ":" + j + ":" + k] === newCards[j][k]) want = newCards[j][k]; /* SUA 25/12 v317 GĐ2: + V317_FIX_V231 */
+      if ((k === "use" || k === "err") && V317_FIX_V231[t.idx + ":" + j + ":" + k] === newCards[j][k]) want = newCards[j][k]; /* SUA 24/12 v316 WR-ZH: chi chap nhan use/err dung gia tri writer jsonl (V316_FIX_V231, 844 gia tri: 37[0], 40[1], 40[6] + 841 gia tri nua o 42 bo) */
       if (k === "pinyin" && pyJoined231(newCards[j][k], oldCards[j][k])) want = newCards[j][k]; /* SUA 07/12 v286: pinyin noi lien S3-C */
       if (k === "use" && useSpiral231(newCards[j][k], oldCards[j][k])) want = newCards[j][k]; /* SUA 07/12 v286: use them cau On xoan oc v231 */
       if (k === "use" && useL14_231(newCards[j][k], oldCards[j][k])) want = newCards[j][k]; /* SUA 09/12 v287 F-C L14: use them ghi chu "Phân biệt: " (年 27[10], 公斤 31[12], 袋子 31[14]) */
@@ -224,12 +227,13 @@ fillTargets.targets.forEach(t => {
     if (!got || got.han !== want) changedOld.push(t.idx + ": N-card " + want + " khong o vi tri moi " + newPos + " (got " + (got && got.han) + ")");
     else ["pinyin", "vi", "col", "ex", "exv", "use", "err"].forEach(f => {
       if ((f === "use" || f === "err") && V301_FIX_V231[t.idx + ":" + newPos + ":" + f] === got[f]) return; /* SUA 14/12 v301 WR-ZH: chi chap nhan use/err dung gia tri writer jsonl (V301_FIX_V231) */
-      if ((f === "use" || f === "err") && V316_FIX_V231[t.idx + ":" + newPos + ":" + f] === got[f]) return; /* SUA 24/12 v316 WR-ZH: chi chap nhan use/err dung gia tri writer jsonl (V316_FIX_V231) */
+      if ((f === "use" || f === "err") && V316_FIX_V231[t.idx + ":" + newPos + ":" + f] === got[f]) return; /* SUA 25/12 v317 GĐ2: + V317_FIX_V231 */
+      if ((f === "use" || f === "err") && V317_FIX_V231[t.idx + ":" + newPos + ":" + f] === got[f]) return; /* SUA 24/12 v316 WR-ZH: chi chap nhan use/err dung gia tri writer jsonl (V316_FIX_V231) */
       if (JSON.stringify(normPunct(got[f])) !== JSON.stringify(normPunct(oldN[f]))) changedOld.push(t.idx + ": N-card " + want + "." + f + " doi");
     });
   }
 });
-check("D1 the trong file cua 50 bo lap giu nguyen 100% (han + pinyin/vi/col/ex/exv/use/err) (SUA 05/12 v284 L14: 3 the gop vi — 27[11] 小时, 29[1] 菜, 29[2] 饱, chuan hoa vi theo l14_edits.json); SUA 06/12 v285: v285-017: 3 the N (27 半, 29 杯, 37 东) chi doi dau cau .exv (。->.), da chuan hoa dau cau truoc khi so (SUA 07/12 v286: chap nhan 27[8].use them cau On xoan oc v231 + 27[11].vi/29[2].vi G5-C S3-01 rut gon vi lap L14 ve 1 nghia) (SUA 09/12 v287 F-C L14: chap nhan 3 the them ghi chu \"Phân biệt: \" vao use — 年 27[10], 公斤 31[12], 袋子 31[14], qua useL14_231) (SUA 14/12 v301 WR-ZH: chap nhan 306 diff use/err dung gia tri writer jsonl — 153 the, V301_FIX_V231) (SUA 24/12 v316: + V316_FIX_V231, 844 gia tri use/err WR-ZH dien moi (use 353 + err 491) o 422 the, 42 bo; 844/844 khop edits writer, khop GA run 51525169044 — log GA chi in 3 muc dau cua danh sach)", changedOld.length === 0, changedOld.slice(0, 3).join("; "));
+check("D1 the trong file cua 50 bo lap giu nguyen 100% (han + pinyin/vi/col/ex/exv/use/err) (SUA 05/12 v284 L14: 3 the gop vi — 27[11] 小时, 29[1] 菜, 29[2] 饱, chuan hoa vi theo l14_edits.json); SUA 06/12 v285: v285-017: 3 the N (27 半, 29 杯, 37 东) chi doi dau cau .exv (。->.), da chuan hoa dau cau truoc khi so (SUA 07/12 v286: chap nhan 27[8].use them cau On xoan oc v231 + 27[11].vi/29[2].vi G5-C S3-01 rut gon vi lap L14 ve 1 nghia) (SUA 09/12 v287 F-C L14: chap nhan 3 the them ghi chu \"Phân biệt: \" vao use — 年 27[10], 公斤 31[12], 袋子 31[14], qua useL14_231) (SUA 14/12 v301 WR-ZH: chap nhan 306 diff use/err dung gia tri writer jsonl — 153 the, V301_FIX_V231) (SUA 24/12 v316: + V316_FIX_V231, 844 gia tri use/err WR-ZH dien moi (use 353 + err 491) o 422 the, 42 bo; 844/844 khop edits writer, khop GA run 51525169044 — log GA chi in 3 muc dau cua danh sach) (SUA 25/12 v317 GĐ2: + V317_FIX_V231, 85 gia tri use GĐ2 o 85 the / 28 bo, doi chieu fix 85/85)", changedOld.length === 0, changedOld.slice(0, 3).join("; "));
 
 /* (E) Khong trung han trong bo. */
 let dupSets = [];

@@ -213,11 +213,11 @@ const draftSrc = {
   check("I2 10 IPA chuan My cung co trong 2 file nhap (content.js + content-new.js) (SUA 23/12 W1-G: GB -> My)", v9bad2.length === 0, JSON.stringify(v9bad2));
 
   console.log("\n== J: V204-10 — khoang trang pinyin ZH ==");
-  /* SUA 07/12 v286: J1 pin sang pinyin NOI LIEN theo S3-C (QĐ-0612-21(5), GB/T 16159) — T1 §3.8; gia tri do truc tiep tu nhap (jsdom): 公共汽车 4 the gōnggòngqìchē, 下雨 3 the xiàyǔ, 下雪/刮风/十字路口/洗脸/睡觉/半决赛 2 the moi, con lai 1 the. Rieng 刷牙 giu 2 the noi "shuāyá" (set 36, 60) + 1 the roi "shuā yá" (set 352 — the on xoan oc day 刷牙 la dong tu ly hop, tach duoc 刷了牙/刷刷牙; cach viet roi phan anh tinh ly hop, da doi chieu truong use cua the). */
+  /* SUA 07/12 v286: J1 pin sang pinyin NOI LIEN theo S3-C (QĐ-0612-21(5), GB/T 16159) — T1 §3.8; gia tri do truc tiep tu nhap (jsdom): 公共汽车 4 the gōnggòngqìchē, 下雨 3 the xiàyǔ, 下雪/刮风/十字路口/洗脸/睡觉/半决赛 2 the moi, con lai 1 the. Rieng 刷牙 giu 2 the noi "shuāyá" (set 36, 60) + 1 the roi "shuā yá" (set 352 — the on xoan oc day 刷牙 la dong tu ly hop, tach duoc 刷了牙/刷刷牙; cach viet roi phan anh tinh ly hop, da doi chieu truong use cua the). SUA 25/12 v317 GĐ2 B-S2-03: the 刷牙 set 352 da duoc noi thanh "shuāyá" (noi pinyin trong tu 2 chu theo S3-C; 刷牙 khong nam trong 14 cho tach hop le giu nguyen) — nay ca 3 the deu "shuāyá". */
   const V10 = [
     ["公共汽车", ["gōnggòngqìchē", "gōnggòngqìchē", "gōnggòngqìchē", "gōnggòngqìchē"]], ["过马路", ["guòmǎlù"]], ["找钱", ["zhǎoqián"]],
     ["肚子疼", ["dùziténg"]], ["下雨", ["xiàyǔ", "xiàyǔ", "xiàyǔ"]], ["下雪", ["xiàxuě", "xiàxuě"]], ["刮风", ["guāfēng", "guāfēng"]],
-    ["十字路口", ["shízìlùkǒu", "shízìlùkǒu"]], ["刷牙", ["shuāyá", "shuāyá", "shuā yá"]], ["洗脸", ["xǐliǎn", "xǐliǎn"]],
+    ["十字路口", ["shízìlùkǒu", "shízìlùkǒu"]], ["刷牙", ["shuāyá", "shuāyá", "shuāyá"]], ["洗脸", ["xǐliǎn", "xǐliǎn"]],
     ["睡觉", ["shuìjiào", "shuìjiào"]], ["半决赛", ["bànjuésài", "bànjuésài"]]
   ];
   const v10bad = [];
