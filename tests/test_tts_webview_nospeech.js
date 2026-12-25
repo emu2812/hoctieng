@@ -124,7 +124,7 @@ async function main() {
     w.fcSpeakWord({ bank: "zh", card: { han: "谢谢" } });
     await sleep(20);
     const a = AUDIOS[0]; const url = a ? audioUrl(a) : null;
-    log("W2b fcSpeakWord zh WebView + khong API: Audio mp3 cung nguon thu muc zh (hotfix 8)", AUDIOS.length === 1 && !!url && url.hostname === "localhost" && url.pathname === "/assets/audio/words/zh/%E8%B0%A2%E8%B0%A2.mp3", "audios=" + AUDIOS.length + " src=" + (a ? a.src : ""));
+    log("W2b fcSpeakWord zh WebView + khong API: Audio mp3 cung nguon thu muc zh (hotfix 8, ma hoa kep)", AUDIOS.length === 1 && !!url && url.hostname === "localhost" && url.pathname === "/assets/audio/words/zh/%25E8%25B0%25A2%25E8%25B0%25A2.mp3", "audios=" + AUDIOS.length + " src=" + (a ? a.src : ""));
     restoreAPI();
   } catch (e) { log("W2b", false, "ERR " + (e && e.message)); restoreAPI(); }
 
