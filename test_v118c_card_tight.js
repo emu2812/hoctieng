@@ -169,7 +169,7 @@ function checkPhotoBig(t) {
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
   await sleep(50);
 
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v330; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v330"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v331; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v331"') >= 0);
   check("C1 CSS: slot video chi giu 220px khi co noi dung (:not(:empty))", /\.yg-slot:not\(:empty\)\{min-height:220px\}/.test(htmlSrc));
   check("C2 CSS: khong con quy tac slot rong giu 220px", !/\.native-vid \.yg-slot\{min-height:220px\}/.test(htmlSrc));
   check("C3 CSS: dong trang thai video rong bi an (khong de margin <p> rong)", /\.yg-status:empty\{display:none\}/.test(htmlSrc));

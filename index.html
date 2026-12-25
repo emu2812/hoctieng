@@ -635,18 +635,39 @@ function ttsAudioUrl2(text, lang) {
   if (tl === "ko") tl = "ko";
   return "https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=" + encodeURIComponent(tl) + "&q=" + encodeURIComponent(String(text || "").slice(0, 200)) + "&client=tw-ob";
 }
-/* SUA 24/12 hotfix 8 (am thanh cung nguon): URL mp3 phat am host tren web chinh.
-   Quy uoc file: assets/audio/words/<lang>/<tu ma hoa>.mp3 — tu = encodeURIComponent(
-   tu.trim().toLowerCase()), thu muc lang en/zh/ko theo track (TC dung en). Vd teacher ->
-   assets/audio/words/en/teacher.mp3; "one hundred" -> one%20hundred.mp3. Chi thu voi
-   text ngan (<=40 ky tu, tu/cum tu); cau dai thi tra "" de bo qua buoc nay, tranh 404
-   vo ich. Lo 1 chi co EN; ZH/KO chua co file thi 404 -> roi xuong Google nhu cu. */
+/* SUA 24/12 hotfix 8 (am thanh cung nguon) + SUA 25/12 (lo 2, sua ma hoa khoang trang):
+   URL mp3 phat am host tren web chinh. Quy uoc file: assets/audio/words/<lang>/
+   <tu ma hoa>.mp3 — tu = encodeURIComponent(tu.trim().toLowerCase()), thu muc lang
+   en/zh/ko theo track (TC dung en). Vd teacher -> assets/audio/words/en/teacher.mp3.
+   LUU Y: ten file chua KY TU "%20" that (script sinh dung encodeURIComponent cho TEN
+   FILE, vd "one hundred" -> file "one%20hundred.mp3"), nen doan duong dan trong URL
+   phai ma hoa KEP (%2520) de server giai ma 1 lan ve dung ten file "%20"; ma hoa don
+   (%20) server giai thanh khoang trang -> 404 (da kiem live 25/12: wash%20the%20car
+   -> 404, wash%2520the%2520car -> 200). Chi thu voi text ngan (<=40 ky tu, tu/cum
+   tu); cau dai thi tra "" de bo qua buoc nay, tranh 404 vo ich. Lo 1 chi co EN;
+   ZH/KO chua co file thi 404 -> roi xuong Google nhu cu. */
 function ttsAudioUrlLocal(text, lang) {
-  var t = String(text || "").trim();
+  var t = String(text || "").trim().replace(/[.?!]+$/, "");
   if (!t || t.length > 40) return "";
   var dir = { en: "en", zh: "zh", ko: "ko" }[String(lang || "en-US").split("-")[0].toLowerCase()] || "";
   if (!dir) return "";
-  return "assets/audio/words/" + dir + "/" + encodeURIComponent(t.toLowerCase()) + ".mp3";
+  return "assets/audio/words/" + dir + "/" + encodeURIComponent(encodeURIComponent(t.toLowerCase())) + ".mp3";
+}
+/* SUA 25/12 lo 2 (repo audio rieng) + SUA 25/12 (ma hoa kep, xem ttsAudioUrlLocal):
+   URL mp3 phat am host tren repo hoctieng-audio. Cung quy uoc nhu ttsAudioUrlLocal:
+   text ngan (<=40 ky tu), thu muc lang en/zh/ko theo track (TC dung en); URL tuyet
+   doi https://emu2812.github.io/hoctieng-audio/words/<dir>/<tu ma hoa>.mp3 — cung
+   origin emu2812.github.io voi web chinh nen khong can CORS. Repo DA LIVE 25/12
+   (lo 2a: 2.998 file mp3 EN A2+B1(4,0), 60 commit, head 69daca45). Ten file chua
+   "%20" that nen doan duong dan ma hoa KEP (%2520) — ma hoa don (%20) server giai
+   thanh khoang trang -> 404 (da kiem: computer%20room -> 404, computer%2520room
+   -> 200). */
+function ttsAudioUrlRepo(text, lang) {
+  var t = String(text || "").trim().replace(/[.?!]+$/, "");
+  if (!t || t.length > 40) return "";
+  var dir = { en: "en", zh: "zh", ko: "ko" }[String(lang || "en-US").split("-")[0].toLowerCase()] || "";
+  if (!dir) return "";
+  return "https://emu2812.github.io/hoctieng-audio/words/" + dir + "/" + encodeURIComponent(encodeURIComponent(t.toLowerCase())) + ".mp3";
 }
 /* GĐ2 D-S2-02 (25/12): per-card audio override — 1 từ, 2 thẻ dạy 2 cách đọc khác nhau.
    Key = bank + "|" + từ (viết thường). Giá trị = file mp3 cùng nguồn cho cách đọc đó.
@@ -662,39 +683,43 @@ function ttsAudioOverrideUrl(overrideKey) {
   if (!overrideKey) return "";
   try { var u = TTS_AUDIO_OVERRIDE[String(overrideKey).toLowerCase()]; return u || ""; } catch (e) { return ""; }
 }
-function ttsAudioFallback(text, lang, onend, silent, overrideKey) { /* silent=true (GĐ2 UI 25/12, D3A-S2-01): phat am TU DONG — ca 3 nguon loi thi im lang (khong toast), chi goi onend; silent=false/mac dinh: nguoi hoc bam nut phat am thi toast bao loi nhu cu; overrideKey (GĐ2 D-S2-02): key "bank|tu" — co override thi dung file override lam nguon 0 thay cho URL theo tu */
+function ttsAudioFallback(text, lang, onend, silent, overrideKey) { /* silent=true (GĐ2 UI 25/12, D3A-S2-01): phat am TU DONG — ca 4 nguon loi thi im lang (khong toast), chi goi onend; silent=false/mac dinh: nguoi hoc bam nut phat am thi toast bao loi nhu cu; overrideKey (GĐ2 D-S2-02): key "bank|tu" — co override thi dung file override lam nguon 0 thay cho URL theo tu */
   try {
     if (!__ttsAudio) __ttsAudio = new Audio();
     __ttsAudio.pause();
     try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} /* goi moi huy timeout cua lan truoc (audio singleton dung chung) — tranh toast/onend gia khi nguoi hoc bam lien 2 tu */
     var done = false, src = -1; /* src=-1 de trySrc(0) (mp3 cung nguon) chay duoc: guard `n <= src` se chan n=0 neu src khoi tao = 0 */
     var localUrl = ttsAudioOverrideUrl(overrideKey) || ttsAudioUrlLocal(text, lang);
+    var repoUrl = ttsAudioUrlRepo(text, lang); /* SUA 25/12 lo 2: mp3 repo rieng hoctieng-audio, nguon 1 */
     var finish = function (note) { if (done) return; done = true; try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} if (note && !silent) ttsNoteNoSound(); if (onend) onend(); };
     var clearTimer = function () { try { if (__ttsAudioTimer) { clearTimeout(__ttsAudioTimer); __ttsAudioTimer = null; } } catch (e) {} };
-    /* SUA 24/12 hotfix 8 (am thanh cung nguon): thu tu nguon — (0) mp3 cung nguon
-       (chi khi co localUrl; 404/onerror hoac treo 3s -> xuong), (1) Google nguon 1,
-       (2) Google nguon 2; ca 3 loi/treo -> bao loi + goi onend mot lan. Tong cho toi da
-       ~9s. Khong co localUrl (cau dai / lang la) thi bat dau tu nguon 1 nhu cu.
-       Guard src === n de su kien cu (cua nguon truoc) khong tac dong len nguon dang chay.
-       Per-source timeout lay tu __TTS_AUDIO_SRC_TIMEOUT_MS, neu khong co thi
-       __TTS_AUDIO_TIMEOUT_MS (tuong thich hotfix 5), mac dinh 3000. */
+    /* SUA 24/12 hotfix 8 (am thanh cung nguon) + SUA 25/12 lo 2 (repo audio):
+       thu tu nguon — (0) mp3 cung nguon (chi khi co localUrl; 404/onerror hoac
+       treo 3s -> xuong), (1) mp3 repo hoctieng-audio (chi khi co repoUrl; 404/
+       onerror hoac treo 3s -> xuong), (2) Google nguon 1, (3) Google nguon 2;
+       ca 4 loi/treo -> bao loi + goi onend mot lan. Tong cho toi da ~12s.
+       Khong co localUrl (cau dai / lang la) thi bat dau tu repo neu co, khong thi
+       Google 1 nhu cu. Guard src === n de su kien cu (cua nguon truoc) khong tac
+       dong len nguon dang chay. Per-source timeout lay tu
+       __TTS_AUDIO_SRC_TIMEOUT_MS, neu khong co thi __TTS_AUDIO_TIMEOUT_MS
+       (tuong thich hotfix 5), mac dinh 3000. */
     var trySrc = function (n) {
       if (done) return;
       if (n <= src) return;
       src = n;
-      if (n > 2) { finish(true); return; }
+      if (n > 3) { finish(true); return; }
       if (!__ttsAudio) return; /* singleton da bi don (vd goi moi / probe reset) thi cuoc goi nay da het hieu luc — thoat im, khong tao Audio moi (tao moi se lam ro ri Audio sang lan goi sau, vd W9) va khong vo TypeError */
       __ttsAudio.onended = function () { if (src === n) finish(false); };
       __ttsAudio.onerror = function () { if (src === n) trySrc(n + 1); };
       __ttsAudio.onplaying = function () { if (src === n) clearTimer(); };
       __ttsAudio.oncanplay = function () { if (src === n) clearTimer(); };
-      __ttsAudio.src = (n === 0 ? localUrl : (n === 1 ? ttsAudioUrl(text, lang) : ttsAudioUrl2(text, lang)));
+      __ttsAudio.src = (n === 0 ? localUrl : (n === 1 ? repoUrl : (n === 2 ? ttsAudioUrl(text, lang) : ttsAudioUrl2(text, lang))));
       var p = __ttsAudio.play();
       if (p && p.catch) p.catch(function () { if (src === n) trySrc(n + 1); });
       clearTimer();
       __ttsAudioTimer = setTimeout(function () { if (src === n) trySrc(n + 1); }, (window.__TTS_AUDIO_SRC_TIMEOUT_MS || window.__TTS_AUDIO_TIMEOUT_MS || 3000));
     };
-    trySrc(localUrl ? 0 : 1);
+    trySrc(localUrl ? 0 : (repoUrl ? 1 : 2));
   } catch (e) { if (!silent) ttsNoteNoSound(); if (onend) onend(); }
 }
 function ttsSpeak(text, lang, rate, onend, silent, overrideKey) { /* silent=true (GĐ2 UI 25/12, D3A-S2-01): phat am TU DONG — loi thi im lang, khong toast; truyen xuong ttsAudioFallback; overrideKey (GĐ2 D-S2-02): key "bank|tu" cho per-card audio override */
@@ -4000,7 +4025,14 @@ function tpListenItem(idx) {
   if (!it) return null;
   return { topic: it.title, section: "TOPIK — Nghe", band: "TOPIK Part " + it.part, questions: (it.qs || []).map(function (q) { return { type: "MC", q: q.q, o: q.o, a: q.a, why: q.why }; }), text: it.script };
 }
-function listenItemFor(l) { return (l && l.src === "tpListen") ? tpListenItem(l.idx) : CONTENT.listeningPlus[l.idx]; }
+/* GĐ2 doi chieu 25/12 (T18, quyet 5): nghe chep 20 tu Bai 1 (Lesson 3, Lop Mat Goc 02).
+   20 nghia theo T5_VOCAB_W3 s11 (content-new.js:122265) — dang chuan theo bai s13e1
+   (have breakfast/lunch/dinner; do my homework; wash clothes + do the laundry deu co
+   trong s11). Phieu goc STT 2 thieu nghia tieng Viet nen khong co tu thu 21 nao de them.
+   Phat am: renderDictation goi speakAuto -> ttsSpeak -> WebView dung mp3 cung nguon
+   (assets/audio/words/en/<tu>.mp3, lo 1), khong dung speechSynthesis. */
+var T5_DICTATION_W3 = { topic: "Nghe chép — 20 từ Bài 1 (Lesson 3)", section: "Lớp IELTS 0–3 · Lesson 3 — Bài 2 (nghe chép 20 từ Bài 1; eat/have đều đúng — bài chấm dạng have)", text: "get up. get ready. do exercise. have breakfast. have lunch. have dinner. go online. chat with friends. relax. meet friends. cook. wash the dishes. take out the rubbish. do the laundry. wash clothes. do my homework. surf the Internet. go to bed. take a shower. watch TV." };
+function listenItemFor(l) { if (l && l.src === "t5Dictation") return T5_DICTATION_W3; return (l && l.src === "tpListen") ? tpListenItem(l.idx) : CONTENT.listeningPlus[l.idx]; }
 /* v246: bai TP_LISTEN dau tien chua xong theo mot tien to skillDone. */
 function tpFirstUndone(prefix) {
   var done = (state.skillDone || {});
@@ -6505,7 +6537,7 @@ var ONB_ONE_TRACKS = [
   { k: "zh", label: "Tiếng Trung · HSK", hint: "HSK 1–6 + HSK 3.0 hệ E" },
   { k: "tc", label: "TOEIC", hint: "Nghe–Đọc 200–990" },
   { k: "tp", label: "Tiếng Hàn · TOPIK", hint: "Hangul → TOPIK I–II" },
-  { k: "t5", label: "Lớp IELTS 0–3", hint: "Tiếng Anh từ đầu — 4 tuần + ôn tập" }
+  { k: "t5", label: "Lớp IELTS 0–3", hint: "Tiếng Anh từ đầu — 5 tuần + ôn tập" }
 ];
 function onbOneStartOptions(track) {
   if (track === "t5") return [{ k: "fresh", label: "Bắt đầu học từ đầu", sub: "Phát âm 44 âm rồi học số, giờ, ngày tháng" }];
@@ -12654,7 +12686,7 @@ function cefrCoverageHTML() {
     }).join("");
     return head + trows;
   }
-  /* v290 W2: t5 — 4 tuan + on tap lop IELTS 0-3 (A1), dem that tu T5_STAGES; chua co thi thu. */
+  /* v290 W2: t5 — 5 tuan + on tap lop IELTS 0-3 (A1), dem that tu T5_STAGES; chua co thi thu. */
   if (t === "t5") {
     var frows = (typeof T5_STAGES !== "undefined" ? T5_STAGES : []).map(function (st, i) {
       var kinds = {};
@@ -12666,7 +12698,7 @@ function cefrCoverageHTML() {
         ' · CEFR: ' + esc(st.cefr || "A1") +
         ' — <b>Chưa đủ — chưa có thi thử.</b></p>';
     }).join("");
-    return head + '<p class="mut">Lớp IELTS 0–3 (Daily Vocabulary): 4 tuần + ôn tập cho người mới bắt đầu học tiếng Anh, ở mức A1. Chưa có thi thử — kiểm tra cuối tuần là mốc duy nhất hiện có.</p>' + frows;
+    return head + '<p class="mut">Lớp IELTS 0–3 (Daily Vocabulary): 5 tuần + ôn tập cho người mới bắt đầu học tiếng Anh, ở mức A1. Chưa có thi thử — kiểm tra cuối tuần là mốc duy nhất hiện có.</p>' + frows;
   }
   /* TP: CEFR theo bảng so sánh chính thức NIIED 12/2023 — mỗi chặng ghi nhãn
      CEFR kèm số thật từng chặng. */
@@ -12926,7 +12958,7 @@ function trackMeta89() {
   if (t === "zh") return { key: "zh", roadLabel: "6 chặng", levelLabel: "Cấp HSK", targetLabel: "Cấp HSK mục tiêu", targetWord: "cấp HSK", targetPh: "VD: HSK 3", levelPh: "VD: mới bắt đầu / HSK 2" };
   if (t === "tc") return { key: "tc", roadLabel: "6 chặng", levelLabel: "Điểm TOEIC", targetLabel: "Điểm TOEIC mục tiêu", targetWord: "điểm TOEIC", targetPh: "VD: 750", levelPh: "VD: mới bắt đầu / TOEIC 450" };
   if (t === "tp") return { key: "tp", roadLabel: "8 chặng", levelLabel: "Cấp TOPIK", targetLabel: "Cấp TOPIK mục tiêu", targetWord: "cấp TOPIK", targetPh: "VD: TOPIK 4", levelPh: "VD: mới bắt đầu / TOPIK 2" };
-  if (t === "t5") return { key: "t5", roadLabel: "4 tuần + ôn tập", levelLabel: "Tuần lớp IELTS 0–3", targetLabel: "Tuần mục tiêu", targetWord: "tuần", targetPh: "VD: Tuần 2", levelPh: "VD: mới bắt đầu / Tuần 1" }; /* v290 W2: t5 khong dung nhan Band IELTS */
+  if (t === "t5") return { key: "t5", roadLabel: "5 tuần + ôn tập", levelLabel: "Tuần lớp IELTS 0–3", targetLabel: "Tuần mục tiêu", targetWord: "tuần", targetPh: "VD: Tuần 2", levelPh: "VD: mới bắt đầu / Tuần 1" }; /* v290 W2: t5 khong dung nhan Band IELTS */
   return { key: "en", roadLabel: "18 chương", levelLabel: "Band IELTS", targetLabel: "Band mục tiêu", targetWord: "band", targetPh: "VD: 6,5", levelPh: "VD: mới bắt đầu / Band 5,0" };
 }
 function fmtDateTs89(ts) {
@@ -13267,7 +13299,7 @@ function trackGlossary89() {
   ]);
   if (t === "t5") return base.concat([
     byTitle["IPA"],
-    { t: "Lớp IELTS 0–3", d: "Lớp IELTS 0–3 (Daily Vocabulary): từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh, 4 tuần + ôn tập." }
+    { t: "Lớp IELTS 0–3", d: "Lớp IELTS 0–3 (Daily Vocabulary): từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh, 5 tuần + ôn tập." }
   ]);
   return base.concat([
     { t: "Hangul", d: "Hangul là bảng chữ cái tiếng Hàn: mỗi âm tiết ghép từ phụ âm đầu, nguyên âm và phụ âm cuối (nếu có). Học thuộc bảng Hangul là bước đầu tiên." },
@@ -13295,7 +13327,7 @@ function sourcesSelfHTML89() {
     return h;
   }
   if (t === "t5") { /* v290 W2: chi mo ta theo tai lieu lop Linh gui, khong them noi dung */
-    h += '<p>Nội dung của lớp IELTS 0–3 (Daily Vocabulary) do cô Việt Hoa gửi — 4 tuần + ôn tập: từ vựng, ngữ pháp và phát âm cơ bản cho người mới bắt đầu học tiếng Anh.</p>';
+    h += '<p>Nội dung của lớp IELTS 0–3 (Daily Vocabulary) do cô Việt Hoa gửi — 5 tuần + ôn tập: từ vựng, ngữ pháp và phát âm cơ bản cho người mới bắt đầu học tiếng Anh.</p>';
     return h;
   }
   h += '<p>Nội dung tự soạn của web, viết mới theo đúng dạng đề thi TOPIK.</p>';
@@ -13320,7 +13352,7 @@ function sourcesStdForTrack(t) {
   }
   if (t === "t5") { /* v290 W2: chuan lop Linh gui, khong lay chuan TOPIK */
     return '<h3>Chuẩn lớp IELTS 0–3 tham chiếu</h3>'
-      + '<p>Nguồn đối chiếu: tài liệu Daily Vocabulary lớp IELTS 0–3 của cô Việt Hoa — 4 tuần + ôn tập, ở mức A1 (số, giờ, ngày tháng, gia đình, nhà cửa, đồ dùng, thì hiện tại đơn, thói quen hằng ngày, thì hiện tại tiếp diễn, sở thích). Chưa có thi thử; kiểm tra cuối tuần là mốc duy nhất hiện có.</p>';
+      + '<p>Nguồn đối chiếu: tài liệu Daily Vocabulary lớp IELTS 0–3 của cô Việt Hoa — 5 tuần + ôn tập, ở mức A1 (số, giờ, ngày tháng, gia đình, nhà cửa, đồ dùng, thì hiện tại đơn, thói quen hằng ngày, thì hiện tại tiếp diễn, sở thích, câu hỏi với từ để hỏi, tính từ miêu tả sở thích). Chưa có thi thử; kiểm tra cuối tuần là mốc duy nhất hiện có.</p>';
   }
   return '<h3>Chuẩn TOPIK tham chiếu</h3>'
     + '<p>Nguồn đối chiếu: dạng đề thi TOPIK (TOPIK I 70 câu, 100 phút; TOPIK II đủ 104 nhiệm vụ). Bài thi thử là bài tự soạn rút gọn theo đúng dạng đề thi, không phải đề thi thật.</p>';
@@ -13522,7 +13554,7 @@ function U12_stageBars() {
       var byStage = {};
       zhFullSeq().forEach(function (it) { var k = it.stage; if (!byStage[k]) byStage[k] = { done: 0, total: 0 }; byStage[k].total++; if (it.done) byStage[k].done++; });
       [0, 1, 2, 3, 4, 5, 6].forEach(function (st) { var b = byStage[st] || { done: 0, total: 0 }; out.push({ label: st === 0 ? "Pinyin" : "HSK " + st, done: b.done, total: b.total }); });
-    } else if (t === "t5") { /* v290 W2: 4 tuan + on tap lop IELTS 0-3 — khong lay chang TOPIK */
+    } else if (t === "t5") { /* v290 W2: 5 tuan + on tap lop IELTS 0-3 — khong lay chang TOPIK */
       (typeof T5_STAGES !== "undefined" ? T5_STAGES : []).forEach(function (stg, si) {
         var ids = (stg.steps || []).filter(function (id) { var m = (typeof t5StepMeta === "function") ? t5StepMeta(id) : null; return m && ["vocab", "gram", "pron", "ex"].indexOf(m.kind) >= 0; });
         var dn = ids.filter(function (id) { return (state.t5Done || {})[id]; }).length;
@@ -23105,20 +23137,21 @@ function tcEnKey(usSym) { return TC_EN_KEY[usSym] || usSym; }
    Phonetics" ch. 6.5 (rhotacization = phat /r/ dong thoi voi nguyen am;
    cuon dau luoi / chum lung luoi / lui goc luoi); Wikipedia "Rhotic vowel"
    (dau/chop luoi cong len hoac lung luoi chum lai); CUNY Baruch
-   "/r/-Controlled Vowels" (/ɝ/: keo luoi lui-len, giua luoi nang, hai ben
-   cham rang ham tren, giua khong cham vom; /ɪr/ = /i/ + /ɝ/, /ɛr/ = /ɛ/ + /ɝ/).
+   "/r/-Controlled Vowels" (/ɝ/: dau luoi HA XUONG + keo lui (khong cham gi),
+   giua luoi nang len vom — theo video Rachel Ehn6XixUBKs (GĐ2 doi chieu 25/12);
+   /ɪr/ = /i/ + /ɝ/, /ɛr/ = /ɛ/ + /ɝ/).
    EN giu nguyen 44 am GB (RB_PH1/RB_PH2); phEntry chi tra muc My khi hoi
    dung ky hieu My (EN khong bao gio hoi cac ky hieu nay). */
 var TC_PH_US = {
   "i": { s: "i", vid: "C5WKc4R7mD4", vch: "Rachel's English", w: "even", vi: "thậm chí, ngay cả", ex: "Môi dẹt và kéo sang hai bên như đang cười. Lưỡi cao và đưa ra trước, đầu lưỡi chạm nhẹ răng dưới.", tipText: "Môi cười, lưỡi cao và căng — khác /ɪ/ ở độ căng của lưỡi, không phải ở độ dài.", sen: "I see a bird.", senVi: "Tôi nhìn thấy một con chim.", tcSen: "Please read the email about the team meeting.", tcSenVi: "Hãy đọc email về buổi họp nhóm.", h: .95, f: .95, r: 0, o: .18, tip: .3, teeth: 0 },
   "ɑ": { s: "ɑ", vid: "DEJGBC4xZzI", vch: "Rachel's English", w: "spa", vi: "spa, trung tâm chăm sóc sức khỏe", ex: "Miệng mở to, lưỡi thấp và lùi hẳn về sau. Đây là âm chung của 'spa', 'hot' và 'car' — tiếng Anh-Mỹ gộp làm một, không tách /ɒ/ riêng như Anh-Anh.", tipText: "Há to miệng, lưỡi lùi sâu — đọc 'a' trầm từ cổ họng, 'hot' và 'spa' đọc cùng một âm này.", sen: "My father has a car.", senVi: "Bố tôi có một chiếc xe hơi.", tcSen: "The staff meeting starts at half past nine.", tcSenVi: "Buổi họp nhân viên bắt đầu lúc chín rưỡi.", h: .1, f: .1, r: 0, o: .9, tip: 0, teeth: 0 },
-  "ɔ": { s: "ɔ", vid: "opMab62SybY", vch: "Rachel's English", w: "order", vi: "đơn đặt hàng", ex: "Môi tròn vừa, lưỡi lùi về sau và hơi nâng lên. Nghe như 'o' tròn trong 'order'.", tipText: "Môi tròn vừa, lưỡi lùi sau — giữ môi tròn đều, đừng đọc thành 'o' dẹt như tiếng Việt.", sen: "The horse is white.", senVi: "Con ngựa màu trắng.", tcSen: "The report is due before four o'clock.", tcSenVi: "Báo cáo phải nộp trước bốn giờ.", h: .4, f: .15, r: .55, o: .5, tip: 0, teeth: 0 },
+  "ɔ": { s: "ɔ", vid: "opMab62SybY", vch: "Rachel's English", w: "order", vi: "đơn đặt hàng", ex: "Môi hơi loe ra, lưỡi lùi về sau và hơi nâng lên. Môi chỉ tròn lên khi có /r/ theo sau, như trong 'order'.", tipText: "Môi hơi loe ra, lưỡi lùi sau — đừng đọc thành 'o' dẹt như tiếng Việt; chỉ tròn môi khi có /r/ theo sau.", sen: "The horse is white.", senVi: "Con ngựa màu trắng.", tcSen: "The report is due before four o'clock.", tcSenVi: "Báo cáo phải nộp trước bốn giờ.", h: .4, f: .15, r: .55, o: .5, tip: 0, teeth: 0 },
   "u": { s: "u", vid: "IwahymIkGJ0", vch: "Rachel's English", w: "renew", vi: "gia hạn", ex: "Môi tròn và chu mạnh ra trước như thổi nến. Lưỡi cao và lùi hẳn về sau, giữ chắc vị trí.", tipText: "Môi chu mạnh như thổi nến — giữ môi tròn và lưỡi cao, khác /ʊ/ ở độ căng chứ không phải độ dài.", sen: "I like this food.", senVi: "Tôi thích món ăn này.", tcSen: "The new manager will choose the room.", tcSenVi: "Quản lý mới sẽ chọn phòng họp.", h: .92, f: .08, r: 1, o: .22, tip: 0, teeth: 0 },
-  "ɝ": { s: "ɝ", vid: "Ehn6XixUBKs", vch: "Rachel's English", w: "urgent", vi: "khẩn cấp", ex: "Âm này mang màu /r/ suốt cả âm: đầu lưỡi cong lên và chụm lại về phía sau mà không chạm vào đâu, hai bên lưỡi tựa vào răng hàm trên. Nghe như 'ơ' nhưng vang tiếng r.", tipText: "Cong đầu lưỡi lên và chụm lại như sắp đọc /r/ rồi ngân 'ơ' — tiếng r phải vang liền trong âm, không trượt về đâu cả.", sen: "The bird can sing.", senVi: "Con chim biết hót.", tcSen: "The first meeting is at ten.", tcSenVi: "Buổi họp đầu tiên là lúc mười giờ.", h: .55, f: .5, r: .1, o: .4, tip: .1, teeth: 0 },
+  "ɝ": { s: "ɝ", vid: "Ehn6XixUBKs", vch: "Rachel's English", w: "urgent", vi: "khẩn cấp", ex: "Âm này mang màu /r/ suốt cả âm: đầu lưỡi hạ xuống và kéo lùi lại, không chạm vào đâu; phần giữa lưỡi nâng lên về phía vòm miệng. Nghe như 'ơ' nhưng vang tiếng r.", tipText: "Hạ đầu lưỡi xuống, kéo lùi lại rồi nâng phần giữa lưỡi lên — ngân 'ơ' với tiếng r vang liền trong âm, không trượt về đâu cả.", sen: "The bird can sing.", senVi: "Con chim biết hót.", tcSen: "The first meeting is at ten.", tcSenVi: "Buổi họp đầu tiên là lúc mười giờ.", h: .55, f: .5, r: .1, o: .4, tip: .1, teeth: 0 },
   "oʊ": { s: "oʊ", vid: "Civ7UBZP99M", vch: "Rachel's English", w: "own", vi: "sở hữu, làm chủ (công ty, tài sản)", ex: "Bắt đầu với môi tròn như âm /o/ — lưỡi lùi về sau, hơi nâng lên. Sau đó trượt về /ʊ/, môi tròn dần lên.", tipText: "Tròn môi ngay từ đầu như 'ô' rồi trượt về 'u' — đừng bắt đầu từ âm giữa như 'ơ'.", sen: "Let's go home.", senVi: "Đi về nhà thôi.", tcSen: "Please phone the office before noon.", tcSenVi: "Hãy gọi điện cho văn phòng trước buổi trưa.", h: .6, f: .3, r: .5, o: .35, tip: .05, teeth: 0 },
-  "ɪr": { s: "ɪr", vid: "K3R8VZSEla4", vch: "Rachel's English", w: "career", vi: "sự nghiệp, nghề nghiệp lâu dài", ex: "Đọc /ɪ/ ngắn rồi ngay lập tức cuộn đầu lưỡi lên và chụm lại về phía sau để tạo tiếng /r/ vang liền — không trượt về âm 'ơ' ở giữa miệng. Đầu lưỡi không chạm vào đâu cả.", tipText: "Đọc 'i' ngắn rồi cuộn lưỡi lên như đọc /r/ ngay — tiếng r vang dính liền sau nguyên âm, không có âm 'ơ' ở giữa.", sen: "Come here, please.", senVi: "Đến đây nào.", tcSen: "The new year plan is nearly ready.", tcSenVi: "Kế hoạch năm mới gần như đã xong.", h: .65, f: .6, r: 0, o: .35, tip: .15, teeth: 0 },
+  "ɪr": { s: "ɪr", vid: "K3R8VZSEla4", vch: "Rachel's English", w: "career", vi: "sự nghiệp, nghề nghiệp lâu dài", ex: "Video này so sánh YEAR với EAR: đọc /ɪ/ ngắn — đầu lưỡi chạm sau răng dưới, phần trước lưỡi cong lên về phía vòm miệng — rồi kéo lưỡi lùi lên để tạo tiếng /r/ vang liền, không trượt về âm 'ơ' ở giữa miệng.", tipText: "Đọc 'i' ngắn với đầu lưỡi chạm sau răng dưới (như trong 'ear'), rồi kéo lưỡi lùi lên đọc /r/ ngay — tiếng r vang dính liền sau nguyên âm, không có âm 'ơ' ở giữa. Video so sánh YEAR với EAR nên nghe kỹ cả âm /j/ đầu từ 'year'.", sen: "Come here, please.", senVi: "Đến đây nào.", tcSen: "The new year plan is nearly ready.", tcSenVi: "Kế hoạch năm mới gần như đã xong.", h: .65, f: .6, r: 0, o: .35, tip: .15, teeth: 0 },
   "ɛr": { s: "ɛr", vid: "WJMwIC1muYs", vch: "Rachel's English", w: "fare", vi: "giá vé", ex: "Đọc /ɛ/ với miệng mở vừa như 'e' trong 'bed'. Rồi cuộn đầu lưỡi lên và chụm lại về phía sau để tạo tiếng /r/ vang liền — không trượt về âm 'ơ'.", tipText: "Đọc 'e' rồi cuộn lưỡi lên như đọc /r/ ngay — tiếng r vang dính liền, đừng lướt về 'ơ'.", sen: "Her hair is long.", senVi: "Tóc của cô ấy dài.", tcSen: "Please share the file with the team.", tcSenVi: "Hãy chia sẻ tập tin với cả nhóm.", h: .5, f: .6, r: 0, o: .45, tip: .15, teeth: 0 },
-  "ʊr": { s: "ʊr", vid: "OeyvzzOGWO8", vch: "Tarle Speech", w: "assure", vi: "đảm bảo, cam đoan", ex: "Đọc /ʊ/ với môi hơi tròn. Rồi cuộn đầu lưỡi lên và chụm lại về phía sau để tạo tiếng /r/ vang liền — không thả lỏng về âm 'ơ'.", tipText: "Môi tròn nhẹ 'u' rồi cuộn lưỡi lên như đọc /r/ ngay — tiếng r vang dính liền, đừng thả về 'ơ'.", sen: "I am sure.", senVi: "Tôi chắc chắn.", tcSen: "Are you sure about the meeting time?", tcSenVi: "Bạn có chắc về giờ họp không?", h: .6, f: .35, r: .3, o: .35, tip: .05, teeth: 0 }
+  "ʊr": { s: "ʊr", vid: "", vch: "", w: "assure", vi: "đảm bảo, cam đoan", ex: "Đọc /ʊ/ với môi hơi tròn. Rồi cuộn đầu lưỡi lên và chụm lại về phía sau để tạo tiếng /r/ vang liền — không thả lỏng về âm 'ơ'. Chưa có video khẩu hình cho âm này — video cũ (Tarle Speech, OeyvzzOGWO8) dạy “sure” bằng nguyên âm ER (/ɝ/) nên đã gỡ; nghe file phát âm của từ “assure” để đối chiếu.", tipText: "Môi tròn nhẹ 'u' rồi cuộn lưỡi lên như đọc /r/ ngay — tiếng r vang dính liền, đừng thả về 'ơ'.", sen: "I am sure.", senVi: "Tôi chắc chắn.", tcSen: "Are you sure about the meeting time?", tcSenVi: "Bạn có chắc về giờ họp không?", h: .6, f: .35, r: .3, o: .35, tip: .05, teeth: 0 }
 };
 /* W1-B3 S1-4: thu tu 43 am My cho TC — giu nguyen thu tu song cua EN, chi bo
    /ɒ/ (da gop vao /ɑ/ theo LOT-PALM merger). Khoa van la khoa Anh (GB) de
@@ -26491,7 +26524,7 @@ function u9DoneSummaryHTML(l) {
 /* Logic ket thuc bai nghe chep (tach tu nut dcFinish de pha quiz goi lai duoc). */
 function finishDictationNow(l, item) {
   var total = (l.sents || []).length, others = (l.sents || []).slice();
-  for (var i2 = 0; i2 < total; i2++) if (l.res[i2] === "good") srsEnqueueSentence("dictation", (l.src === "tpListen" ? "tp:" + l.idx : l.idx), i2, l.sents[i2], others);
+  for (var i2 = 0; i2 < total; i2++) if (l.res[i2] === "good") srsEnqueueSentence("dictation", (l.src === "tpListen" ? "tp:" + l.idx : (l.src === "t5Dictation" ? "t5:" + l.idx : l.idx)), i2, l.sents[i2], others);
   if (!state.skillDone) state.skillDone = {};
   var was = !!state.skillDone[l.skillKey];
   state.skillDone[l.skillKey] = true; if (!was) logStepDoneIfRb(l.skillKey); /* v161 */ awardXp(was ? 5 : 10);
@@ -26534,7 +26567,7 @@ function renderU9QuizPhase(app, l, item, total) {
       if (!ok) kind = goodRate >= 0.8 ? "paraphrase" : "listen";
       if (!l.u9ans) l.u9ans = {};
       l.u9ans[qi] = { ok: ok, u9: kind };
-      if (!ok) recordQuizError(l.src === "tpListen" ? "dictationTp" : "dictation", l.idx * 1000 + 500 + qi, { q: q.q, o: opts, a: q.a, why: q.why, u9: kind }); /* v186 U9: +500 de khong dung khoa loi chep cau (idx*100+si) — bai idx=0 thi 0*1000+0 trung 0*100+0 */
+      if (!ok) recordQuizError(l.src === "tpListen" ? "dictationTp" : (l.src === "t5Dictation" ? "dictationT5" : "dictation"), l.idx * 1000 + 500 + qi, { q: q.q, o: opts, a: q.a, why: q.why, u9: kind }); /* v186 U9: +500 de khong dung khoa loi chep cau (idx*100+si) — bai idx=0 thi 0*1000+0 trung 0*100+0 */
       saveState(); render();
     };
   });
@@ -26549,7 +26582,7 @@ function renderDictation(app, l) {
   var item = listenItemFor(l);
   if (!item) { curLesson = null; render(); return; }
   var vinfo = videoRealVoiceInfoForItem(item); /* v252: video giong that dict/shadow */
-  l.title = "Nghe chép — " + item.topic; l.skillKey = (l.src === "tpListen" ? "dictationTp:" : "dictation:") + l.idx;
+  l.title = "Nghe chép — " + item.topic; l.skillKey = (l.src === "tpListen" ? "dictationTp:" : (l.src === "t5Dictation" ? "dictationT5:" : "dictation:")) + l.idx;
   l.sub = item.section + (item.band ? " · " + item.band : "") + " · Nghe từng câu rồi gõ lại đúng chính tả";
   if (!l.sents) l.sents = splitSentencesEN(item.text);
   var total = l.sents.length;
@@ -26662,8 +26695,8 @@ function renderDictation(app, l) {
       }
       l.typed[si] = v;
       if (ok && !l.hintUsed) { l.res[si] = "good"; l.score++; }
-      else if (ok) { l.res[si] = "hint"; l.hints++; var u9h = {}; var dt2 = dictToks(sent); dt2.toks.forEach(function (tw, ti2) { if (mask[ti2] && l.revealed[si] && l.revealed[si][ti2] && !u9h.u9) { var c2 = u9ClassifyWord(tw, u9track, "", ""); if (c2) u9h.u9 = c2; } }); recordQuizError(l.src === "tpListen" ? "dictationTp" : "dictation", l.idx * 100 + si, { q: "Nghe chép: " + sent, o: [sent], a: 0, why: "Câu đúng trong bài " + item.topic + " là: " + sent, u9: u9h.u9 }); } /* v186 U9: tu duoc mo goi y la tu khong nghe ra */
-      else { l.res[si] = "wrong"; var u9cl = u9ClassifyDiff(v, sent, u9track); var u9first = "listen"; u9cl.list.forEach(function (it) { if (u9first === "listen" && it.cls) u9first = it.cls; }); recordQuizError(l.src === "tpListen" ? "dictationTp" : "dictation", l.idx * 100 + si, { q: "Nghe chép: " + sent, o: [sent], a: 0, why: "Câu đúng trong bài " + item.topic + " là: " + sent, u9: u9first }); } /* v186 U9 */
+      else if (ok) { l.res[si] = "hint"; l.hints++; var u9h = {}; var dt2 = dictToks(sent); dt2.toks.forEach(function (tw, ti2) { if (mask[ti2] && l.revealed[si] && l.revealed[si][ti2] && !u9h.u9) { var c2 = u9ClassifyWord(tw, u9track, "", ""); if (c2) u9h.u9 = c2; } }); recordQuizError(l.src === "tpListen" ? "dictationTp" : (l.src === "t5Dictation" ? "dictationT5" : "dictation"), l.idx * 100 + si, { q: "Nghe chép: " + sent, o: [sent], a: 0, why: "Câu đúng trong bài " + item.topic + " là: " + sent, u9: u9h.u9 }); } /* v186 U9: tu duoc mo goi y la tu khong nghe ra */
+      else { l.res[si] = "wrong"; var u9cl = u9ClassifyDiff(v, sent, u9track); var u9first = "listen"; u9cl.list.forEach(function (it) { if (u9first === "listen" && it.cls) u9first = it.cls; }); recordQuizError(l.src === "tpListen" ? "dictationTp" : (l.src === "t5Dictation" ? "dictationT5" : "dictation"), l.idx * 100 + si, { q: "Nghe chép: " + sent, o: [sent], a: 0, why: "Câu đúng trong bài " + item.topic + " là: " + sent, u9: u9first }); } /* v186 U9 */
       saveState(); render();
     };
     checkBtn.onclick = doCheck;
@@ -33700,7 +33733,7 @@ function introContentHTML() {
     + '<p><b>Tiếng Trung · HSK</b> — chữ Hán, pinyin, nghe, nói, đọc, viết theo 6 cấp HSK. 6 cấp HSK = từ mới bắt đầu (cấp 1) tới thành thạo (cấp 6).</p>'
     + '<p><b>TOEIC · Nghe–Đọc</b> — nghe, đọc công sở để thi TOEIC, từ 200 tới 990. Điểm TOEIC Nghe–Đọc, càng cao càng giỏi.</p>'
     + '<p><b>Tiếng Hàn · TOPIK</b> — bảng chữ Hangul, nghe, đọc theo cấp TOPIK I, hướng lên TOPIK II. TOPIK I = cấp 1–2 cơ bản, TOPIK II = cấp 3–6 nâng cao.</p>'
-    + '<p><b>Lớp IELTS 0–3</b> — từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh (Daily Vocabulary, 4 tuần + ôn tập).</p></section>'
+    + '<p><b>Lớp IELTS 0–3</b> — từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh (Daily Vocabulary, 5 tuần + ôn tập).</p></section>'
     + '<section><h3>Học như thế nào</h3>'
     + '<p><b>Bước 1 — Học lý thuyết:</b> từ vựng, ngữ pháp, phát âm, giải thích bằng tiếng Việt đơn giản, ví dụ trước rồi mới tới quy tắc.</p>'
     + '<p><b>Bước 2 — Thực hành:</b> nghe, đọc, nói, viết ngay sau lý thuyết, bài nào cũng có đáp án và giải thích vì sao sai.</p>'
@@ -33732,7 +33765,7 @@ function landingHTML() {
     + '<button class="btn land-opt" id="landZh"><b>Tiếng Trung · HSK</b><span class="mut">Học chữ Hán, pinyin, nghe, nói, đọc, viết theo 6 cấp HSK. 6 cấp = từ mới bắt đầu tới thành thạo.</span></button>'
     + '<button class="btn land-opt" id="landTc"><b>TOEIC · Nghe–Đọc</b><span class="mut">Luyện nghe, đọc công sở để thi TOEIC, từ 200 tới 990. Điểm TOEIC Nghe–Đọc, càng cao càng giỏi.</span></button>'
     + '<button class="btn land-opt" id="landTp"><b>Tiếng Hàn · TOPIK</b><span class="mut">Học bảng chữ Hangul, nghe, đọc theo cấp TOPIK I, hướng lên TOPIK II. TOPIK I = cấp 1–2 cơ bản, TOPIK II = cấp 3–6 nâng cao.</span></button>'
-    + '<button class="btn land-opt" id="landT5"><b>Lớp IELTS 0–3</b><span class="mut">Từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh (Daily Vocabulary, 4 tuần + ôn tập).</span></button>'
+    + '<button class="btn land-opt" id="landT5"><b>Lớp IELTS 0–3</b><span class="mut">Từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh (Daily Vocabulary, 5 tuần + ôn tập).</span></button>'
     + '</div></section>';
 }
 /* Man gioi thieu mo lai: chi danh cho nguoi da co track/tien trinh (landingNeeded
@@ -40798,7 +40831,7 @@ function viewReviewTc(app) {
 }
 
 
-/* ---------- TRACK 5 — LỚP IELTS 0–3 (Daily Vocabulary, 4 tuần + ôn tập) — v288 C2; v305 them WEEK 3; v315 (W2) them WEEK 4 + on tap ----------
+/* ---------- TRACK 5 — LỚP IELTS 0–3 (Daily Vocabulary, 5 tuần + ôn tập) — v288 C2; v305 them WEEK 3; v315 (W2) them WEEK 4 + on tap; v317 (W2-L5) them WEEK 5 ----------
    Nguon du lieu: T5_VOCAB / T5_GRAMMAR / T5_EX / T5_CHECK / T5_STAGES
    (content-new.js, C1). Track id "t5", hien thi "Lớp IELTS 0–3".
    Bai tu vung (kind v) tai dung renderTcTpVocab5("t5", ...) — duong TC
@@ -40812,6 +40845,7 @@ var T5_STAGE_GOALS = [
   { goal: "Dùng thì hiện tại đơn để nói về thói quen hằng ngày: chia động từ -s/-es, dùng do/does và 20 cụm từ Daily Routine.",
     can: ["Dùng thì hiện tại đơn để nói thói quen: I get up at 7am, She works hard, Do you like cats?", "Chia động từ đúng: thêm -s/-es, phụ âm + y → ies (carry → carries), have → has.", "Dùng am/is/are và do/does đúng chủ ngữ trong câu khẳng định, phủ định và nghi vấn.", "Dùng 20 cụm từ Daily Routine: get up, go online, do the laundry, take a shower…", "Đọc 3 đoạn văn về một ngày trong đời (Ava, Nina, Michael) và trả lời câu hỏi.", "Sắp xếp từ thành câu và dịch câu về thói quen hằng ngày sang tiếng Anh."] },
   {"goal":"Dùng thì hiện tại tiếp diễn để nói việc đang làm và nói về sở thích: chia -ing, dùng am/is/are + V-ing và 20 từ Hobbies.","can":["Dùng thì hiện tại tiếp diễn để nói việc đang làm: I am studying English now, They are playing football.","Chia động từ thêm -ing đúng: make → making, lie → lying, run → running.","Dùng 20 từ Hobbies: cycle, hike, jog, dance, garden, camp, fish…","Đọc đoạn văn về sở thích (My Favorite Hobbies) và trả lời câu hỏi.","Nói về sở thích của mình: I like… / My hobby is…"]},
+  {"goal":"Đặt câu hỏi với từ để hỏi để hỏi về sở thích và thói quen: dùng Wh-word + am/is/are/do/does đúng công thức, phân biệt tính từ -ing/-ed và dùng 15 tính từ miêu tả sở thích.","can":["Đặt câu hỏi với 11 từ để hỏi: what, where, when, who, why, how, how often, how many, how much, how old, what time.","Dùng đúng 3 công thức: Wh-word + am/is/are + S (to be), Wh-word + do/does + S + V (động từ thường), Wh-word + am/is/are + S + V-ing (tiếp diễn).","Phân biệt tính từ -ing (tả sự vật gây cảm giác: exciting, relaxing) và -ed (tả người cảm thấy: excited, relaxed).","Dùng 15 tính từ miêu tả sở thích: fun, interesting, exciting, relaxing, useful, healthy, cheap, expensive, challenging, refreshing, enjoyable, happy, excited, relaxed, full of energy.","Nghe đoạn hội thoại về kỳ nghỉ phiêu lưu (Deon và Mark) và trả lời câu hỏi.","Nói về sở thích của mình: I like… / My favorite hobby is… / I'm interested in…"]},
   {"goal":"Ôn tập Daily Routine: tổng ôn từ vựng buổi 1–2, đọc về gia đình David và Anna, ôn ngữ pháp hiện tại đơn và hiện tại tiếp diễn.","can":["Dịch 20 câu về việc nhà sang tiếng Anh (wash clothes, do the laundry…).","Đọc về gia đình David và Anna, trả lời câu hỏi ai làm gì.","Ôn ngữ pháp: hiện tại đơn (thói quen) và hiện tại tiếp diễn (đang làm).","Mở lại bộ flashcard Quizlet Tổng ôn từ vựng (11 phần, cô gửi)."]}
 ];
 /* Toa do hotspot tranh gioi tu (SPEC §7.3 — uoc luong bang mat, C4 kiem lai
@@ -40826,7 +40860,7 @@ var T5_PREP_POSITIONS = {
   "opposite": { x_pct: 48, y_pct: 85 }
 };
 /* Bai tap di kem sau moi bai ngu phap (g -> x). */
-var T5_GRAM_EX = { g0: "x0", g1: "x1", g2: "x2", g3: "x3", g4: "x5", g5: "x7", g6: "x9", g7: "x10", g8: "x16", g10: "x30" };
+var T5_GRAM_EX = { g0: "x0", g1: "x1", g2: "x2", g3: "x3", g4: "x5", g5: "x7", g6: "x9", g7: "x10", g8: "x16", g10: "x30", g11: "x44" };
 /* So -> chu (de chap nhan ca dang so lan dang chu o bai dien so/gio, vd "7" = "seven"). */
 var T5_NUM_WORDS = { "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "11": "eleven", "12": "twelve", "13": "thirteen", "14": "fourteen", "15": "fifteen", "16": "sixteen", "17": "seventeen", "18": "eighteen", "19": "nineteen", "20": "twenty", "30": "thirty", "40": "forty", "50": "fifty", "60": "sixty", "70": "seventy", "80": "eighty", "90": "ninety", "100": "one hundred" };
 var t5CheckPoolCache = {};
@@ -41084,7 +41118,7 @@ function t5OpenPron(app, m, id, back, skipBanner) {
    picture_label -> MC (nhieu tu chinh muc do). */
 function t5CheckQuestions(weekIdx) {
   if (t5CheckPoolCache[weekIdx]) return t5CheckPoolCache[weekIdx];
-  var exIdx = weekIdx === 0 ? [0, 1, 2, 3, 4] : weekIdx === 1 ? [5, 6, 8, 9] : weekIdx === 3 ? [16, 17, 18, 19, 22, 24, 26] : [10, 11, 12, 13, 14, 15];
+  var exIdx = weekIdx === 0 ? [0, 1, 2, 3, 4] : weekIdx === 1 ? [5, 6, 8, 9] : weekIdx === 3 ? [16, 17, 18, 19, 22, 24, 26] : weekIdx === 4 ? [44, 47, 49, 50] : [10, 11, 12, 13, 14, 15];
   var qs = [];
   exIdx.forEach(function (ei) {
     var ex = T5_EX[ei]; if (!ex || !ex.items) return;
@@ -41259,6 +41293,43 @@ function t5OpenCheck(app, m, id, back, skipBanner) {
    nhu TC l0-l44); dap an khoa den khi bam Nghe it nhat 1 lan; tra loi
    xong het moi hien loi thoai de doi chieu. Luyen tap only — khong phai
    buoc lo trinh (T5_STAGES giu 70 buoc, xem A4_T5_patch.md §8). */
+/* GĐ2 doi chieu 25/12 (T27, mo hinh A): ghi am MediaRecorder + tai file ve +
+   o dan link Drive (luu vao state.myLinks, track t5, kind drive — dong bo Supabase
+   qua progress rb:myLinks nhu link nghe). Form nop bai: Google Form moi tao
+   (responderUri trong section t5SubmitCard). */
+var __t5SubRec = null, __t5SubRecOn = false, __t5SubRecUrl = "", __t5SubRecMime = "";
+function t5SubmitWire(app) {
+  var recBtn = document.getElementById("t5SubRec");
+  var dl = document.getElementById("t5SubDl");
+  var box = document.getElementById("t5SubAudioBox");
+  var renderLinks = function () { var b = document.getElementById("t5SubLinksBox"); if (!b) return; var ls = (state.myLinks || []).filter(function (m) { return m && m.track === "t5" && m.kind === "drive"; }); b.innerHTML = ls.length ? ls.map(function (m) { return '<p>✓ <a href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.url) + '</a></p>'; }).join("") : '<p class="mut">Chưa lưu link Drive nào.</p>'; };
+  renderLinks();
+  if (recBtn) recBtn.onclick = function () {
+    try {
+      if (__t5SubRecOn) { if (__t5SubRec) __t5SubRec.stop(); __t5SubRecOn = false; return; }
+      if (!window.MediaRecorder) { toast("Trình duyệt này không hỗ trợ ghi âm — hãy mở bằng Chrome hoặc Edge."); return; }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        var mime = ""; ["audio/webm", "audio/mp4", "audio/ogg"].forEach(function (c) { if (!mime && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(c)) mime = c; });
+        var rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        var chunks = [];
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+        rec.onstop = function () { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} try { __t5SubRecUrl = URL.createObjectURL(new Blob(chunks, { type: mime || "audio/webm" })); __t5SubRecMime = mime || "audio/webm"; } catch (e) {} __t5SubRecOn = false; if (recBtn) recBtn.textContent = "🎤 Ghi âm"; if (dl) { dl.href = __t5SubRecUrl; dl.style.display = ""; dl.download = "bai-noi-lesson2." + (__t5SubRecMime.indexOf("mp4") >= 0 ? "mp4" : (__t5SubRecMime.indexOf("ogg") >= 0 ? "ogg" : "webm")); } if (box) box.innerHTML = '<p><audio controls src="' + esc(__t5SubRecUrl) + '" style="width:100%"></audio></p>'; };
+        __t5SubRec = rec; __t5SubRecOn = true; rec.start(); if (recBtn) recBtn.textContent = "⏹ Dừng ghi âm";
+      }, function () { toast("Không mở được mic — hãy cho phép quyền mic rồi thử lại."); });
+    } catch (e) { toast("Không mở được ghi âm trên máy này."); }
+  };
+  var saveBtn = document.getElementById("t5SubSaveLink");
+  var inp = document.getElementById("t5SubDriveLink");
+  if (saveBtn && inp) saveBtn.onclick = function () {
+    var u = (inp.value || "").trim();
+    if (!u || (u.indexOf("drive.google.com") < 0 && u.indexOf("docs.google.com") < 0)) { toast("Hãy dán link Google Drive của file ghi âm (drive.google.com)."); return; }
+    if (!state.myLinks) state.myLinks = [];
+    var dup = state.myLinks.some(function (m) { return m && m.norm === u && m.track === "t5"; });
+    if (dup) { toast("Link này đã lưu rồi."); return; }
+    state.myLinks.push({ id: "ml" + Date.now() + "" + Math.floor(Math.random() * 1000), track: "t5", url: u, norm: u, kind: "drive", videoId: "", host: "drive.google.com", title: "Bài nói Lesson 2 — link Drive", vkey: null, createdAt: Date.now() });
+    saveState(); inp.value = ""; toast("Đã lưu link Drive."); renderLinks();
+  };
+}
 function t5OpenListen(idx, backTab) {
   var app = document.getElementById("app"); if (!app) return;
   var l = (typeof T5_LISTEN !== "undefined") ? T5_LISTEN[idx] : null;
@@ -41454,9 +41525,9 @@ function viewHomeT5(app) {
   if (fcHomeN > 0) html += homeFlashcardBlockHTML("t5");
   var progLine = homeProgressLine("t5"); /* v304 S1: dong tien do 1 dong thay cho khoi Ke hoach ngay */
   if (fresh) {
-    html += '<section class="card next-card" id="t5EntryWelcome"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">CHÀO BẠN MỚI · LỚP IELTS 0–3</p><h2>Bắt đầu học tiếng Anh từ đầu</h2><p class="mut">Lớp IELTS 0–3 (Daily Vocabulary): từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu — 4 tuần + ôn tập, 70 bước, 180 thẻ từ. Bắt đầu từ phát âm 44 âm rồi học số, giờ, ngày tháng, gia đình, nhà cửa, thì hiện tại đơn, thì hiện tại tiếp diễn và sở thích.</p><div class="row"><button class="btn btn-primary" id="t5NextBtn">Học tiếp: ' + esc(n ? n.meta.title : "Bài đầu tiên") + ' →</button><button class="btn" id="t5HomeMapBtn">Xem lộ trình →</button></div>' + progLine + '</div></div></section>'; /* v304 S1: nut chinh ghi ten bai dau that */
+    html += '<section class="card next-card" id="t5EntryWelcome"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">CHÀO BẠN MỚI · LỚP IELTS 0–3</p><h2>Bắt đầu học tiếng Anh từ đầu</h2><p class="mut">Lớp IELTS 0–3 (Daily Vocabulary): từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu — 5 tuần + ôn tập, 80 bước, 195 thẻ từ. Bắt đầu từ phát âm 44 âm rồi học số, giờ, ngày tháng, gia đình, nhà cửa, thì hiện tại đơn, thì hiện tại tiếp diễn, sở thích và câu hỏi với từ để hỏi.</p><div class="row"><button class="btn btn-primary" id="t5NextBtn">Học tiếp: ' + esc(n ? n.meta.title : "Bài đầu tiên") + ' →</button><button class="btn" id="t5HomeMapBtn">Xem lộ trình →</button></div>' + progLine + '</div></div></section>'; /* v304 S1: nut chinh ghi ten bai dau that */
   } else if (n) {
-    html += '<section class="card next-card" id="t5NextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ BUỔI HỌC HÔM NAY · LỚP IELTS 0–3</p><h2>' + esc(n.meta.title) + '</h2><p class="mut">Lớp IELTS 0–3 · Daily Vocabulary, 4 tuần + ôn tập.</p><button class="btn btn-primary" id="t5NextBtn">Học tiếp: ' + esc(n.meta.title) + ' →</button>' + progLine + '</div></div></section>'; /* v304 S1: nut chinh ghi ten bai that */
+    html += '<section class="card next-card" id="t5NextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ BUỔI HỌC HÔM NAY · LỚP IELTS 0–3</p><h2>' + esc(n.meta.title) + '</h2><p class="mut">Lớp IELTS 0–3 · Daily Vocabulary, 5 tuần + ôn tập.</p><button class="btn btn-primary" id="t5NextBtn">Học tiếp: ' + esc(n.meta.title) + ' →</button>' + progLine + '</div></div></section>'; /* v304 S1: nut chinh ghi ten bai that */
   } else {
     html += '<section class="card next-card" id="t5NextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ LỚP IELTS 0–3</p><h2>Bạn đã xong hết các bước lớp IELTS 0–3 hiện có 🎉</h2><p class="mut">Làm lại kiểm tra cuối tuần để giữ phong độ, hoặc ôn lỗi sai ở tab Ôn tập.</p>' + progLine + '</div></div></section>';
   }
@@ -41496,8 +41567,8 @@ function t5WeekInnerHTML(i) {
 function viewRoadmapT5(app) {
   t5Norm();
   var n = t5NextStep();
-  var html = trackSwitchHTML() + '<h2>Thế giới cấp độ · Lớp IELTS 0–3</h2>' + trailHeadHTML("4 tuần + ôn tập theo Daily Vocabulary — đi dọc đường mòn, thu nhặt từng bài học dọc đường.");
-  html += '<p class="mut">4 tuần + ôn tập: tuần 1 (số, giờ, ngày tháng, đại từ, gia đình), tuần 2 (nhà cửa, đồ dùng, vị trí, đồ cá nhân, quần áo), tuần 3 (thì hiện tại đơn, thói quen hằng ngày), tuần 4 (thì hiện tại tiếp diễn, sở thích) và ôn tập (Daily Routine, buổi 1–2).</p>';
+  var html = trackSwitchHTML() + '<h2>Thế giới cấp độ · Lớp IELTS 0–3</h2>' + trailHeadHTML("5 tuần + ôn tập theo Daily Vocabulary — đi dọc đường mòn, thu nhặt từng bài học dọc đường.");
+  html += '<p class="mut">5 tuần + ôn tập: tuần 1 (số, giờ, ngày tháng, đại từ, gia đình), tuần 2 (nhà cửa, đồ dùng, vị trí, đồ cá nhân, quần áo), tuần 3 (thì hiện tại đơn, thói quen hằng ngày), tuần 4 (thì hiện tại tiếp diễn, sở thích), tuần 5 (câu hỏi với từ để hỏi, tính từ miêu tả sở thích) và ôn tập (Daily Routine, buổi 1–2).</p>';
   html += '<p class="mut">Kiểm tra cuối tuần mở khi bạn đã xong 80% số bước học của tuần đó (chuẩn nội bộ của web) — làm sớm hơn thì điểm không phản ánh đúng trình độ.</p>';
   if (n) html += '<div class="row"><button class="btn btn-primary" data-t5next="1">Học tiếp: ' + esc(n.meta.title) + ' →</button></div>';
   html += myPathMergeHTML(); /* v304 S1: the Lo trinh ca nhan nap luoi */
@@ -41510,8 +41581,8 @@ function viewRoadmapT5(app) {
     html += '<details class="card" data-lazy-t5week="' + i + '"><summary><b>' + esc(st.title) + '</b> <span class="mut">— đã xong ' + doneN + '/' + st.steps.length + ' bước · bấm để xem</span></summary></details>';
   });
   if (state.t5Skipped.length) html += '<section class="card"><h3>Đã bỏ qua</h3><p class="mut">Các bước bạn học trước mà chưa học nốt — quay lại học khi rảnh:</p><div class="row">' + state.t5Skipped.map(function (s) { return t5StepBtnHTML(s); }).join("") + '</div></section>';
-  var passedT5 = ["c0", "c1", "c2", "c3"].filter(function (c) { return (state.t5Done || {})[c]; }).length;
-  html += '<section class="card" id="mapCupCard"><div class="path-v"><button class="path-node duo-cup" id="t5MapCupBtn"><span class="dotwrap"><span class="dot">🏆</span></span><span><span class="pn-title">Cúp cuối lộ trình</span><br><span class="pn-type">Lộ trình lớp IELTS 0–3 · 4 tuần + ôn tập</span><br><span class="pn-st">Đã qua ' + passedT5 + '/4 kiểm tra cuối tuần</span></span></button></div></section>';
+  var passedT5 = ["c0", "c1", "c2", "c3", "c4"].filter(function (c) { return (state.t5Done || {})[c]; }).length;
+  html += '<section class="card" id="mapCupCard"><div class="path-v"><button class="path-node duo-cup" id="t5MapCupBtn"><span class="dotwrap"><span class="dot">🏆</span></span><span><span class="pn-title">Cúp cuối lộ trình</span><br><span class="pn-type">Lộ trình lớp IELTS 0–3 · 5 tuần + ôn tập</span><br><span class="pn-st">Đã qua ' + passedT5 + '/5 kiểm tra cuối tuần</span></span></button></div></section>';
   app.innerHTML = html;
   wireT5(app);
   wireMyPathMerge(app); /* v304 S1 */
@@ -41526,9 +41597,9 @@ function viewRoadmapT5(app) {
   });
   var cupBtn = document.getElementById("t5MapCupBtn");
   if (cupBtn) cupBtn.onclick = function () {
-    var p = ["c0", "c1", "c2", "c3"].filter(function (c) { return (state.t5Done || {})[c]; }).length;
-    if (p >= 4) toast("Đã hoàn thành toàn bộ lộ trình — tuyệt vời!");
-    else toast("Lộ trình: đã qua " + p + "/4 kiểm tra cuối tuần — học tiếp các tuần chưa xong ở Thế giới cấp độ nhé.");
+    var p = ["c0", "c1", "c2", "c3", "c4"].filter(function (c) { return (state.t5Done || {})[c]; }).length;
+    if (p >= 5) toast("Đã hoàn thành toàn bộ lộ trình — tuyệt vời!");
+    else toast("Lộ trình: đã qua " + p + "/5 kiểm tra cuối tuần — học tiếp các tuần chưa xong ở Thế giới cấp độ nhé.");
   };
 }
 function viewPracticeT5(app) {
@@ -41547,10 +41618,11 @@ function viewPracticeT5(app) {
     + '<div class="row" style="margin-top:8px"><button class="btn" id="t5PicPrepBtn">Tranh mèo + hộp: giới từ chỉ vị trí (11 từ)</button></div><div id="t5PicPrepBox"></div></section>';
   html += '<section class="card" id="t5WeakCard"><h3>🎯 Ôn điểm yếu</h3><p class="mut">Sinh từ Sổ lỗi sai + âm yếu của bạn.</p><div class="row"><button class="btn" id="t5WeakGoBtn">Luyện điểm yếu của tôi →</button></div></section>';
   /* G2 — Ngu phap */
-  html += '<section class="card"><h3>Ngữ pháp trọng tâm (11 bài)</h3><p class="mut">Trọng tâm: bảng đại từ (g3), on/in/at theo ngày–tháng–mùa (g2), There is/are (g6), cách đọc số (g0), giờ (g1), thì hiện tại đơn (g7), thì hiện tại tiếp diễn (g8), cách đọc đuôi -s/-es (g9) và trạng từ tần suất (g10).</p><div class="row">' + T5_GRAMMAR.map(function (g, i) { return t5StepBtnHTML("g" + i); }).join("") + '</div></section>';
+  html += '<section class="card"><h3>Ngữ pháp trọng tâm (12 bài)</h3><p class="mut">Trọng tâm: bảng đại từ (g3), on/in/at theo ngày–tháng–mùa (g2), There is/are (g6), cách đọc số (g0), giờ (g1), thì hiện tại đơn (g7), thì hiện tại tiếp diễn (g8), cách đọc đuôi -s/-es (g9) và trạng từ tần suất (g10).</p><div class="row">' + T5_GRAMMAR.map(function (g, i) { return t5StepBtnHTML("g" + i); }).join("") + '</div></section>';
   /* G3 — Nghe-noi-doc-viet (trung thuc: file WEEK 1-2 khong co bai nghe/doc rieng) */
-  /* v308 A4 + W2: the Nghe — 13 bai nghe hieu T5_LISTEN (content-new.js), mo bang t5OpenListen (§5.5). */
-  html += '<section class="card" id="t5ListenCard"><h3>🎧 Nghe — 13 bài nghe hiểu</h3><p class="mut">Nghe giọng máy đọc đoạn ngắn rồi chọn đáp án đúng. Nghe bao nhiêu lần cũng được — đáp án chỉ mở sau khi bạn bấm Nghe ít nhất một lần.</p><div class="row">' + T5_LISTEN.map(function (l, i) { return '<button class="btn" data-t5listen="' + i + '">' + esc(l.title) + '</button>'; }).join("") + '</div></section>';
+  /* v308 A4 + W2: the Nghe — 14 bai nghe hieu T5_LISTEN (content-new.js), mo bang t5OpenListen (§5.5). */
+  html += '<section class="card" id="t5ListenCard"><h3>🎧 Nghe — 14 bài nghe hiểu</h3><p class="mut">Nghe giọng máy đọc đoạn ngắn rồi chọn đáp án đúng. Nghe bao nhiêu lần cũng được — đáp án chỉ mở sau khi bạn bấm Nghe ít nhất một lần.</p><div class="row">' + T5_LISTEN.map(function (l, i) { return '<button class="btn" data-t5listen="' + i + '">' + esc(l.title) + '</button>'; }).join("") + '</div><div class="row" style="margin-top:8px"><button class="btn" id="t5DictationBtn">✍️ Nghe chép — 20 từ Bài 1 (Lesson 3)</button></div><p class="mut">Nghe chép chính tả 20 từ Bài 1 (Lesson 3, Bài 2: nghe và viết lại). Nghe từng từ rồi gõ lại — phát bằng file mp3 cùng nguồn, không dùng giọng máy trình duyệt trong app.</p></section>';
+  html += '<section class="card" id="t5SubmitCard"><h3>🎤 Nộp bài ghi âm — Speaking Lesson 2</h3><p class="mut">BTVN buổi 3: ghi âm trả lời 7 câu hỏi về daily routine (Lesson 2 — Speaking, bài s11e18), rồi nộp qua form. Cách nộp: 1) Bấm “🎤 Ghi âm” rồi trả lời 1 câu (hoặc cả 7 câu trong 1 lần ghi); 2) Bấm “⬇ Tải file ghi âm về” rồi tải file lên Google Drive của bạn; 3) Dán link Drive vào form nộp bài bên dưới (link cần để quyền xem được).</p><p class="mut">7 câu hỏi: 1. What time do you get up? What do you do after that? 2. How do you go to work or school? 3. What do you do in the morning? 4. What do you do in the afternoon? 5. What do you do in the evening? 6. Do you watch TV every day? 7. What is your favorite part of the day? (Câu mẫu để đối chiếu có trong bài tập Nói s11e18.)</p><div class="row"><button class="btn" id="t5SubRec">🎤 Ghi âm</button><a class="btn" id="t5SubDl" style="display:none" download="bai-noi-lesson2.webm">⬇ Tải file ghi âm về</a></div><div id="t5SubAudioBox"></div><p class="mut">Form nộp bài này do web tạo riêng cho lớp — chưa tìm thấy URL Google Docs nộp bài gốc của lớp trong tài liệu đã tải; nếu cô có Docs riêng, báo lại để đổi link.</p><div class="row"><a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSc6a9F3iVdBRFcRUdc0b9WxFJPGS9cz1pfw4Uq83h5vZDs5gQ/viewform" target="_blank" rel="noopener">Mở form nộp bài</a></div><p class="mut">Ô lưu link Drive (lưu trên máy bạn, đồng bộ khi đăng nhập):</p><div class="row"><input id="t5SubDriveLink" type="url" placeholder="Dán link Drive của file ghi âm…" style="flex:1;min-width:220px"><button class="btn" id="t5SubSaveLink">Lưu link</button></div><div id="t5SubLinksBox"></div></section>';
   html += '<section class="card" id="t5QuizletCard"><h3>📚 Ôn tập từ vựng — Quizlet (cô gửi)</h3><p class="mut">Bộ flashcard Tổng ôn từ vựng lớp Mất Gốc 01 do cô gửi (11 phần, mở bằng link ngoài Quizlet). Nội dung bên trong Quizlet chưa kiểm — mở link để học. Phần Intensive Practice Week 1–4 cô sẽ gửi vào ngày học (thứ 2/4/6).</p><div class="row"><a class="btn" href="https://quizlet.com/vn/1213888187/tong-on-tu-vuc-lop-mat-goc-01-phan-1-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 1</a><a class="btn" href="https://quizlet.com/vn/1215086388/tong-on-tu-vuc-lop-mat-goc-01-phan-2-flash-cards/?i=2yw942&x=1qqt" target="_blank" rel="noopener">Phần 2</a><a class="btn" href="https://quizlet.com/vn/1215672807/tong-on-tu-vuc-lop-mat-goc-01-phan-3-flash-cards/?i=2yw942&x=1qqt" target="_blank" rel="noopener">Phần 3</a><a class="btn" href="https://quizlet.com/vn/1217375075/tong-on-tu-vuc-lop-mat-goc-01-phan-4-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 4</a><a class="btn" href="https://quizlet.com/vn/1217375382/tong-on-tu-vuc-lop-mat-goc-01-phan-5-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 5</a><a class="btn" href="https://quizlet.com/vn/1217375709/tong-on-tu-vuc-lop-mat-goc-01-phan-6-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 6</a><a class="btn" href="https://quizlet.com/vn/1217375940/tong-on-tu-vuc-lop-mat-goc-01-phan-7-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 7</a><a class="btn" href="https://quizlet.com/vn/1217376259/tong-on-tu-vuc-lop-mat-goc-01-phan-8-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 8</a><a class="btn" href="https://quizlet.com/vn/1217378381/tong-on-tu-vuc-lop-mat-goc-01-phan-9-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 9</a><a class="btn" href="https://quizlet.com/vn/1217378639/tong-on-tu-vuc-lop-mat-goc-01-phan-10-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 10</a><a class="btn" href="https://quizlet.com/vn/1217380473/tong-on-tu-vuc-lop-mat-goc-01-phan-11-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 11</a></div></section>'
   html += '<section class="card" id="t5SpeakCard"><h3>🗣️ Nói — đọc to từ/câu</h3><p class="mut">Đọc to từ trong bài từ vựng (bước 4 của mỗi thẻ, máy chấm bằng mic, đúng từ là được) và đọc to câu ví dụ trong bài ngữ pháp. Bài phát âm 44 âm ở ngay dưới.</p><div class="row"><button class="btn" data-t5step="p0">Đọc to từ/câu →</button></div></section>';
   /* v300 N7: BO the Doc — nhu the Nghe (khong co bai doc rieng trong du lieu T5). */
@@ -41559,7 +41631,7 @@ function viewPracticeT5(app) {
   html += pronWeakHTML("t5");
   html += pronAreaCardHTML("t5");
   /* G4 — Thi */
-  html += '<section class="card"><h3>Thi — kiểm tra cuối tuần</h3><p class="mut">Mỗi tuần một bài, ở cuối tuần đó. Mở khi đã xong 80% bước học của tuần (chuẩn nội bộ của web) — chưa đủ thì bấm vào sẽ thấy còn thiếu mấy bước.</p><div class="row">' + t5StepBtnHTML("c0") + t5StepBtnHTML("c1") + t5StepBtnHTML("c2") + t5StepBtnHTML("c3") + '</div>'
+  html += '<section class="card"><h3>Thi — kiểm tra cuối tuần</h3><p class="mut">Mỗi tuần một bài, ở cuối tuần đó. Mở khi đã xong 80% bước học của tuần (chuẩn nội bộ của web) — chưa đủ thì bấm vào sẽ thấy còn thiếu mấy bước.</p><div class="row">' + t5StepBtnHTML("c0") + t5StepBtnHTML("c1") + t5StepBtnHTML("c2") + t5StepBtnHTML("c3") + t5StepBtnHTML("c4") + '</div>'
     + (function () { var cd = t5CheckStore(); var ks = Object.keys(cd); if (!ks.length) return '<p class="mut">Chưa có mốc kiểm tra nào — làm kiểm tra cuối tuần ở Thế giới cấp độ, mốc sẽ hiện ở đây.</p>'; return '<h4>Lịch sử kiểm tra</h4>' + ks.map(function (k) { var r = cd[k]; return '<p>' + new Date(r.at).toISOString().slice(0, 10) + ' — ' + esc((t5StepMeta(k) || {}).title || k) + ' — ' + r.score + '/' + r.total + '</p>'; }).join(""); })()
     + '</section>';
   /* G5 — Giai tri */
@@ -41590,7 +41662,7 @@ function viewPracticeT5(app) {
       var h3t = h3 ? h3.textContent : "";
       if (id === "t5VocabGroups" || id === "t5FlashCard" || id === "t5PicCard" || id === "t5WeakCard") put(G1, el);
       else if (h3t.indexOf("Ngữ pháp trọng tâm") === 0) put(G2, el);
-      else if (id === "t5ListenCard" || id === "t5SpeakCard" || id === "t5ReadCard" || id === "t5WriteCard" || id === "t5PronDiagCard" || id === "t5PronWeakCard" || id === "t5PronAreaCard") put(G3, el);
+      else if (id === "t5ListenCard" || id === "t5SubmitCard" || id === "t5SpeakCard" || id === "t5ReadCard" || id === "t5WriteCard" || id === "t5PronDiagCard" || id === "t5PronWeakCard" || id === "t5PronAreaCard") put(G3, el);
       else if (h3t.indexOf("Thi — kiểm tra") === 0) put(G4, el);
       else if (id === "t5GameCardPractice") put(G5, el);
       else if (id === "t5AiCard") put(G6, el);
@@ -41644,6 +41716,8 @@ function viewPracticeT5(app) {
   Array.prototype.slice.call(document.querySelectorAll("[data-spectutor]")).forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "specTutor", tutorKind: b.dataset.spectutor }); }; });
   wirePracticeMockTop(app); /* v300 N4 */
   app.querySelectorAll("[data-t5listen]").forEach(function (b) { b.onclick = function () { t5OpenListen(+b.dataset.t5listen, "practice"); }; });
+  var t5dcBtn = document.getElementById("t5DictationBtn"); if (t5dcBtn) t5dcBtn.onclick = function () { lessonStart = Date.now(); runWrong = []; runFirstTry = {}; openLesson({ type: "dictation", src: "t5Dictation", idx: 0 }); };
+  t5SubmitWire(app);
   s2NormalizePractice("t5"); /* v304 S2: tai cau truc Luyen tap */
   practiceLazyParkClusters(app, "t5"); /* v300 N4: cum dang mo san (theo bai tiep theo) khong park */
 }

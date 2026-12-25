@@ -1,10 +1,12 @@
 /* Test (CHI DOC): hotfix 8 — mp3 cung nguon truoc trong ttsAudioFallback.
+   CAP NHAT 25/12 lo 2: chen mp3 repo hoctieng-audio lam nguon 1.
    - Thu tu nguon: (0) mp3 cung nguon assets/audio/words/<lang>/<tu ma hoa>.mp3
-     (chi khi text ngan <=40 ky tu va lang en/zh/ko), (1) Google nguon 1
-     (translate.google.com), (2) Google nguon 2 (translate.googleapis.com);
-     ca 3 loi/treo -> toast + onend 1 lan.
+     (chi khi text ngan <=40 ky tu va lang en/zh/ko), (1) mp3 repo hoctieng-audio
+     (https://emu2812.github.io/hoctieng-audio/words/<lang>/<tu>.mp3),
+     (2) Google nguon 1 (translate.google.com), (3) Google nguon 2
+     (translate.googleapis.com); ca 4 loi/treo -> toast + onend 1 lan.
    - Tu co mp3 cung nguon -> phat mp3, KHONG goi Google. Tu chua co mp3 (404/onerror)
-     -> roi xuong Google nhu cu. Ten file dung quy uoc encodeURIComponent(
+     -> roi xuong repo, repo 404 -> Google nhu cu. Ten file dung quy uoc encodeURIComponent(
      tu.trim().toLowerCase()): "one hundred" -> one%20hundred.mp3, "café" ->
      caf%C3%A9.mp3, " Teacher " -> teacher.mp3.
    - Cau dai (>40 ky tu) bo qua buoc mp3, bat dau tu Google 1. Bam lien 2 tu ->
@@ -137,7 +139,7 @@ async function main() {
     restoreAPI();
   } catch (e) { log("S2", false, "ERR " + (e && e.message)); restoreAPI(); }
 
-  // (S3) mp3 cung nguon 404 (onerror) -> roi xuong Google 1, phat duoc thi khong toast
+  // (S3) SUA 25/12 lo 2: mp3 cung nguon 404 (onerror) -> repo audio, repo 404 -> Google 1, phat duoc thi khong toast
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
@@ -145,11 +147,16 @@ async function main() {
     w.ttsSpeak("teacher", "en-US", 1, function () { endedCount++; });
     await sleep(15);
     const a = AUDIOS[0];
-    if (a && a.onerror) a.onerror(); // mp3 404
+    if (a && a.onerror) a.onerror(); // mp3 web 404
+    await sleep(20);
+    const ur = a ? audioUrl(a) : null;
+    log("S3 mp3 404: roi xuong repo audio (emu2812.github.io/hoctieng-audio/words/en/teacher.mp3)", !!ur && ur.hostname === "emu2812.github.io" && ur.pathname === "/hoctieng-audio/words/en/teacher.mp3", "src=" + (a ? a.src : ""));
+    log("S3 mp3 404: goi play lan 2 (repo)", !!a && a.playCalls === 2, "playCalls=" + (a ? a.playCalls : "?"));
+    if (a && a.onerror) a.onerror(); // repo 404 (repo chua co file / chua tao)
     await sleep(20);
     const u1 = a ? audioUrl(a) : null;
-    log("S3 mp3 404: roi xuong Google 1 (translate.google.com), dung tu", !!u1 && u1.hostname === "translate.google.com" && u1.searchParams.get("q") === "teacher", "src=" + (a ? a.src : ""));
-    log("S3 mp3 404: goi play lan 2 (Google 1)", !!a && a.playCalls === 2, "playCalls=" + (a ? a.playCalls : "?"));
+    log("S3 repo 404: roi xuong Google 1 (translate.google.com), dung tu", !!u1 && u1.hostname === "translate.google.com" && u1.searchParams.get("q") === "teacher", "src=" + (a ? a.src : ""));
+    log("S3 repo 404: goi play lan 3 (Google 1)", !!a && a.playCalls === 3, "playCalls=" + (a ? a.playCalls : "?"));
     if (a && a.onplaying) a.onplaying(); // Google 1 dang phat
     await sleep(20);
     log("S3 Google 1 phat duoc: khong toast, chua onend", toastText().indexOf("Không phát được âm thanh") === -1 && endedCount === 0, "toast=" + JSON.stringify(toastText()));
@@ -159,7 +166,7 @@ async function main() {
     restoreAPI();
   } catch (e) { log("S3", false, "ERR " + (e && e.message)); restoreAPI(); }
 
-  // (S4) Tu KHONG co mp3 (curriculum, ngoai lo 1) -> thu mp3 (404) roi xuong Google 1
+  // (S4) SUA 25/12 lo 2: Tu KHONG co mp3 (curriculum, ngoai lo 1) -> thu mp3 web (404) -> repo (404) -> Google 1
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
@@ -168,17 +175,21 @@ async function main() {
     await sleep(15);
     const a = AUDIOS[0];
     log("S4 tu chua co mp3: nguon dau van thu mp3 cung nguon", !!a && isLocal(a) && localPath(a) === "/assets/audio/words/en/curriculum.mp3", "src=" + (a ? a.src : ""));
-    if (a && a.onerror) a.onerror(); // mp3 404
+    if (a && a.onerror) a.onerror(); // mp3 web 404
+    await sleep(20);
+    const ur = a ? audioUrl(a) : null;
+    log("S4 tu chua co mp3: 404 roi xuong repo audio, dung tu", !!ur && ur.hostname === "emu2812.github.io" && ur.pathname === "/hoctieng-audio/words/en/curriculum.mp3", "src=" + (a ? a.src : ""));
+    if (a && a.onerror) a.onerror(); // repo 404
     await sleep(20);
     const u1 = a ? audioUrl(a) : null;
-    log("S4 tu chua co mp3: 404 roi xuong Google 1, dung tu", !!u1 && u1.hostname === "translate.google.com" && u1.searchParams.get("q") === "curriculum", "src=" + (a ? a.src : ""));
+    log("S4 tu chua co mp3: repo 404 roi xuong Google 1, dung tu", !!u1 && u1.hostname === "translate.google.com" && u1.searchParams.get("q") === "curriculum", "src=" + (a ? a.src : ""));
     if (a && a.onplaying) a.onplaying();
     await sleep(20);
     log("S4 Google 1 phat duoc: khong toast", toastText().indexOf("Không phát được âm thanh") === -1, "toast=" + JSON.stringify(toastText()));
     restoreAPI();
   } catch (e) { log("S4", false, "ERR " + (e && e.message)); restoreAPI(); }
 
-  // (S5) Ca 3 nguon loi (mp3 onerror -> Google 1 onerror -> Google 2 onerror) -> toast 1 lan + onend 1 lan
+  // (S5) SUA 25/12 lo 2: Ca 4 nguon loi (mp3 onerror -> repo onerror -> Google 1 onerror -> Google 2 onerror) -> toast 1 lan + onend 1 lan
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
@@ -188,19 +199,21 @@ async function main() {
     const a = AUDIOS[0];
     if (a && a.onerror) a.onerror(); // mp3 loi
     await sleep(15);
+    if (a && a.onerror) a.onerror(); // repo loi
+    await sleep(15);
     if (a && a.onerror) a.onerror(); // Google 1 loi
     await sleep(15);
     if (a && a.onerror) a.onerror(); // Google 2 loi
     await sleep(50);
     const txt = toastText();
-    log("S5 ca 3 nguon loi: toast bao loi", txt.indexOf("Không phát được âm thanh") !== -1, "toast=" + JSON.stringify(txt));
-    log("S5 ca 3 nguon loi: onend dung 1 lan", endedCount === 1, "endedCount=" + endedCount);
+    log("S5 ca 4 nguon loi: toast bao loi", txt.indexOf("Không phát được âm thanh") !== -1, "toast=" + JSON.stringify(txt));
+    log("S5 ca 4 nguon loi: onend dung 1 lan", endedCount === 1, "endedCount=" + endedCount);
     await sleep(150);
-    log("S5 ca 3 nguon loi: khong goi onend lan 2", endedCount === 1, "endedCount=" + endedCount);
+    log("S5 ca 4 nguon loi: khong goi onend lan 2", endedCount === 1, "endedCount=" + endedCount);
     restoreAPI();
   } catch (e) { log("S5", false, "ERR " + (e && e.message)); restoreAPI(); }
 
-  // (S6) mp3 treo (khong su kien) -> het timeout 60ms -> Google 1, phat duoc thi khong toast
+  // (S6) SUA 25/12 lo 2: mp3 treo (khong su kien) -> het timeout 60ms -> repo audio; repo 404 -> Google 1, phat duoc thi khong toast
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
@@ -209,29 +222,37 @@ async function main() {
     await sleep(20);
     const a = AUDIOS[0];
     log("S6 mp3 treo: sau 20ms van o mp3 cung nguon", !!a && isLocal(a) && a.playCalls === 1, "src=" + (a ? a.src : ""));
-    await waitFor(function () { return !!a && audioUrl(a).hostname === "translate.google.com"; }, 400);
-    const u1 = a ? audioUrl(a) : null;
-    log("S6 mp3 treo: het timeout thi chuyen Google 1", !!u1 && u1.hostname === "translate.google.com", "src=" + (a ? a.src : ""));
+    await waitFor(function () { return !!a && audioUrl(a).hostname === "emu2812.github.io"; }, 400);
+    const ur = a ? audioUrl(a) : null;
+    log("S6 mp3 treo: het timeout thi chuyen repo audio", !!ur && ur.hostname === "emu2812.github.io" && ur.pathname === "/hoctieng-audio/words/en/teacher.mp3", "src=" + (a ? a.src : ""));
     log("S6 mp3 treo: chua toast, chua onend", toastText().indexOf("Không phát được âm thanh") === -1 && endedCount === 0, "toast=" + JSON.stringify(toastText()));
+    if (a && a.onerror) a.onerror(); // repo 404
+    await sleep(20);
+    const u1 = a ? audioUrl(a) : null;
+    log("S6 repo 404: roi xuong Google 1", !!u1 && u1.hostname === "translate.google.com", "src=" + (a ? a.src : ""));
     if (a && a.onplaying) a.onplaying();
     await sleep(20);
     log("S6 Google 1 phat duoc: khong toast", toastText().indexOf("Không phát được âm thanh") === -1, "toast=" + JSON.stringify(toastText()));
     restoreAPI();
   } catch (e) { log("S6", false, "ERR " + (e && e.message)); restoreAPI(); }
 
-  // (S7) Ten file dung quy uoc: "one hundred" -> one%20hundred.mp3; "café" -> caf%C3%A9.mp3
+  // (S7) Ten file dung quy uoc — MA HOA KEP (SUA 25/12): ten file chua "%20" that
+  // ("one hundred" -> file "one%20hundred.mp3") nen URL phai la one%2520hundred.mp3
+  // de server giai ma 1 lan ve dung ten file; ma hoa don (%20) giai thanh khoang
+  // trang -> 404 (da kiem live: wash%20the%20car -> 404, wash%2520the%2520car -> 200).
+  // Tuong tu "café" -> file caf%C3%A9.mp3 nen URL la caf%25C3%25A9.mp3.
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
     w.ttsSpeak("one hundred", "en-US", 1, function () {});
     await sleep(15);
     const a1 = AUDIOS[0];
-    log("S7 'one hundred': ten file one%20hundred.mp3", !!a1 && localPath(a1) === "/assets/audio/words/en/one%20hundred.mp3", "src=" + (a1 ? a1.src : ""));
+    log("S7 'one hundred': ten file one%20hundred.mp3 (URL kep one%2520hundred.mp3)", !!a1 && localPath(a1) === "/assets/audio/words/en/one%2520hundred.mp3", "src=" + (a1 ? a1.src : ""));
     clearAll();
     w.ttsSpeak("café", "en-US", 1, function () {});
     await sleep(15);
     const a2 = AUDIOS[0];
-    log("S7 'café': ten file caf%C3%A9.mp3", !!a2 && localPath(a2) === "/assets/audio/words/en/caf%C3%A9.mp3", "src=" + (a2 ? a2.src : ""));
+    log("S7 'café': ten file caf%C3%A9.mp3 (URL kep caf%25C3%25A9.mp3)", !!a2 && localPath(a2) === "/assets/audio/words/en/caf%25C3%25A9.mp3", "src=" + (a2 ? a2.src : ""));
     restoreAPI();
   } catch (e) { log("S7", false, "ERR " + (e && e.message)); restoreAPI(); }
 
@@ -248,18 +269,22 @@ async function main() {
     restoreAPI();
   } catch (e) { log("S8", false, "ERR " + (e && e.message)); restoreAPI(); }
 
-  // (S9) Tu tieng Trung: thu muc zh, 404 roi xuong Google 1 voi tl=zh-CN
+  // (S9) SUA 25/12 lo 2: Tu tieng Trung: thu muc zh, web 404 -> repo zh 404 -> Google 1 voi tl=zh-CN
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
     w.ttsSpeak("谢谢", "zh-CN", 1, function () {});
     await sleep(15);
     const a = AUDIOS[0];
-    log("S9 tu ZH: mp3 cung nguon o thu muc zh, ten ma hoa dung", !!a && isLocal(a) && localPath(a) === "/assets/audio/words/zh/%E8%B0%A2%E8%B0%A2.mp3", "src=" + (a ? a.src : ""));
-    if (a && a.onerror) a.onerror(); // mp3 ZH chua co (lo 1 chi co EN)
+    log("S9 tu ZH: mp3 cung nguon o thu muc zh, ten ma hoa KEP dung", !!a && isLocal(a) && localPath(a) === "/assets/audio/words/zh/%25E8%25B0%25A2%25E8%25B0%25A2.mp3", "src=" + (a ? a.src : ""));
+    if (a && a.onerror) a.onerror(); // mp3 ZH web chua co (lo 1 chi co EN)
+    await sleep(20);
+    const ur = a ? audioUrl(a) : null;
+    log("S9 tu ZH: web 404 roi xuong repo audio (thu muc zh)", !!ur && ur.hostname === "emu2812.github.io" && ur.pathname === "/hoctieng-audio/words/zh/%25E8%25B0%25A2%25E8%25B0%25A2.mp3", "src=" + (a ? a.src : ""));
+    if (a && a.onerror) a.onerror(); // repo ZH chua co
     await sleep(20);
     const u1 = a ? audioUrl(a) : null;
-    log("S9 tu ZH: 404 roi xuong Google 1, tl=zh-CN", !!u1 && u1.hostname === "translate.google.com" && u1.searchParams.get("tl") === "zh-CN", "src=" + (a ? a.src : ""));
+    log("S9 tu ZH: repo 404 roi xuong Google 1, tl=zh-CN", !!u1 && u1.hostname === "translate.google.com" && u1.searchParams.get("tl") === "zh-CN", "src=" + (a ? a.src : ""));
     restoreAPI();
   } catch (e) { log("S9", false, "ERR " + (e && e.message)); restoreAPI(); }
 
@@ -333,7 +358,7 @@ async function main() {
     restoreAPI();
   } catch (e) { log("S14", false, "ERR " + (e && e.message)); restoreAPI(); }
 
-  // (S15) Chuoi day du: mp3 404 -> Google 1 treo (timeout) -> Google 2 phat duoc, khong toast
+  // (S15) SUA 25/12 lo 2: Chuoi day du: mp3 404 -> repo treo (timeout) -> Google 1 treo (timeout) -> Google 2 phat duoc, khong toast
   try {
     clearAll(); setUA(WV_UA); setNoAPI();
     SS_VOICES = []; SS_MODE = "silent";
@@ -342,8 +367,10 @@ async function main() {
     await sleep(15);
     const a = AUDIOS[0];
     if (a && a.onerror) a.onerror(); // mp3 404
+    await waitFor(function () { return !!a && audioUrl(a).hostname === "emu2812.github.io"; }, 400);
+    log("S15 chuoi day du: sau mp3 404 thi o repo audio", !!a && audioUrl(a).hostname === "emu2812.github.io" && audioUrl(a).pathname === "/hoctieng-audio/words/en/teacher.mp3", "src=" + (a ? a.src : ""));
     await waitFor(function () { return !!a && audioUrl(a).hostname === "translate.google.com"; }, 400);
-    log("S15 chuoi day du: sau mp3 404 thi o Google 1", !!a && audioUrl(a).hostname === "translate.google.com", "src=" + (a ? a.src : ""));
+    log("S15 chuoi day du: repo treo thi het timeout chuyen Google 1", !!a && audioUrl(a).hostname === "translate.google.com", "src=" + (a ? a.src : ""));
     await waitFor(function () { return !!a && audioUrl(a).hostname === "translate.googleapis.com"; }, 400);
     const u2 = a ? audioUrl(a) : null;
     log("S15 chuoi day du: Google 1 treo thi het timeout chuyen Google 2", !!u2 && u2.hostname === "translate.googleapis.com", "src=" + (a ? a.src : ""));
