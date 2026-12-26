@@ -88,7 +88,7 @@ const tp3 = get("(function(){ var hit=null; VIDEO_NEW.forEach(function(v){ if(v 
 check("tp-w3 ton tai trong VIDEO_NEW", !!tp3, JSON.stringify(tp3));
 check("tp-w3 id = 3H4xg_0nPQ4 (video chinh Q1-2)", tp3 && tp3.id === "3H4xg_0nPQ4", tp3 && JSON.stringify(tp3.id));
 check("tp-w3 title dung", tp3 && tp3.title === "Luyện nghe TOPIK I — câu 1–2 và câu 3–4 (cô Thanh Nguyên giảng bằng tiếng Việt)", tp3 && tp3.title);
-check("tp-w3 channel = Thanh Nguyen (Tieng Han Thu Vi)", tp3 && tp3.channel === "Thanh Nguyên (Tiếng Hàn Thú Vị)", tp3 && tp3.channel);
+check("tp-w3 channel = Hai Linh Nguyen (SUA 26/12 v320: 2 video tp-w3 da tai lai len kenh Linh dang Khong cong khai, Linh quyet 22:45 25/12, oEmbed da kiem — channel cu 'Thanh Nguyên (Tiếng Hàn Thú Vị)' khong con dung)", tp3 && tp3.channel === "Hải Linh Nguyễn", tp3 && tp3.channel);
 check("tp-w3 lang/level/verify dung", tp3 && tp3.lang === "Dạy bằng tiếng Việt" && tp3.level === "TOPIK I · Nghe" && tp3.verify === "B", tp3 && (tp3.lang + " / " + tp3.level + " / " + tp3.verify));
 check("tp-w3 note ghi ro Q1-2 + Q3-4 de that ky 35 + YouTube Khong cong khai", tp3 && String(tp3.note).includes("câu 1–2 (5:38") && String(tp3.note).includes("câu 3–4 (2:53, câu hỏi đề thi thật kỳ 35)") && String(tp3.note).includes("Không công khai"), tp3 && tp3.note);
 check("tp-w3 co videos [2 video YouTube]", tp3 && tp3.videos && tp3.videos.length === 2, JSON.stringify(tp3 && tp3.videos));

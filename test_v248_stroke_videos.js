@@ -147,13 +147,13 @@ function openTpStroke(w, han) {
     const ts = w.eval("TP_STROKES");
     const mv = w.eval("TP_WRITE_VIDEOS");
     check("C1 TP_STROKES = 65 muc", Array.isArray(ts) && ts.length === 65, "found " + (ts && ts.length));
-    check("C2 TP_WRITE_VIDEOS = 45 muc (SUA v268 V21: +15 — 11 nguyen am doi + 한/산/밥/옷)", mv && Object.keys(mv).length === 45, "found " + (mv && Object.keys(mv).length));
+    check("C2 TP_WRITE_VIDEOS = 47 muc (SUA v268 V21: +15 — 11 nguyen am doi + 한/산/밥/옷; SUA 26/12 v320 GĐ4-C: +2 — 국/잎)", mv && Object.keys(mv).length === 47, "found " + (mv && Object.keys(mv).length));
     const missing = ts.filter(e => !mv[e.han]);
-    const missSyl = ["어", "학", "국", "말", "집", "박", "밖", "눈", "꽃", "물", "달", "밤", "봄", "잎", "방", "강", "값", "읽", "삶", "읊"]; /* SUA v268 V21: 11 nguyen am doi + 한/산/밥/옷 da co video */
-    check("C3 20 chu chua co video = 20 am tiet (11 nguyen am doi da du)",
-      missing.length === 20 && missSyl.every(h => missing.some(e => e.han === h)),
+    const missSyl = ["어", "학", "말", "집", "박", "밖", "눈", "꽃", "물", "달", "밤", "봄", "방", "강", "값", "읽", "삶", "읊"]; /* SUA v268 V21: 11 nguyen am doi + 한/산/밥/옷 da co video; SUA 26/12 v320 GĐ4-C: 국/잎 da co video */
+    check("C3 18 chu chua co video = 18 am tiet (11 nguyen am doi da du)",
+      missing.length === 18 && missSyl.every(h => missing.some(e => e.han === h)),
       "found " + missing.map(e => e.han).join(","));
-    check("C4 tat ca 45 muc: chuoi ID 11 ky tu (video nguyen) hoac {id,start,end} (0 <= start < end) (SUA v268 V21)",
+    check("C4 tat ca 47 muc: chuoi ID 11 ky tu (video nguyen) hoac {id,start,end} (0 <= start < end) (SUA v268 V21)",
       Object.values(mv).every(x => (typeof x === "string" && /^[A-Za-z0-9_-]{11}$/.test(x)) || (x && /^[A-Za-z0-9_-]{11}$/.test(x.id) && typeof x.start === "number" && typeof x.end === "number" && x.start >= 0 && x.end > x.start)));
     const dur = { "-7RaanNNcJE": 223, "TPSg_hppsi0": 161, "GQ3uQhs092s": 382, "3l9cp5ikdr4": 274 };
     const segOk = Object.entries(mv).every(([h, x]) => typeof x === "string" || x.end <= (dur[x.id] || 0)); /* SUA v268 V21: muc chuoi khong co end */
@@ -240,8 +240,8 @@ function openTpStroke(w, han) {
     w.eval("state.track='tp'; go('practice')");
     /* SUA 13/12 v300 N4: the Viet chu #tpStrokeCard o cum G3 bi park — mo cum truoc roi moi doc. */
     (function () { var c = w.document.querySelector('#app details.g1-cluster[data-g6="G3"]'); if (c && !c.open) { c.open = true; c.dispatchEvent(new w.Event("toggle")); } })();
-    check("F2 card Viet chu TP ghi '45/65 mục có video mẫu' (SUA v268 V21)",
-      (txt(w, "#tpStrokeCard") || "").includes("45/65 mục có video mẫu"));
+    check("F2 card Viet chu TP ghi '47/65 mục có video mẫu' (SUA v268 V21; SUA 26/12 v320 GĐ4-C: 45->47 do +국/잎)",
+      (txt(w, "#tpStrokeCard") || "").includes("47/65 mục có video mẫu"));
   }
 
   console.log("\nTOTAL: " + total + " checks, " + fails + " FAIL");

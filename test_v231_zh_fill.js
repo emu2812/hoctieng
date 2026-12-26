@@ -93,7 +93,7 @@ check("B4 50 bo lap deu du 20 the (+ the v243 cua bo do); SUA 04/12 v280: 33 +1,
 /* (C) The moi: truong gfl. */
 let gflCards = [];
 zv.forEach((s, i) => (s.cards || []).forEach(c => { if (c.gfl !== undefined) gflCards.push({ setIdx: i, c }); }));
-check("C1 dung 1.110 the co truong gfl; SUA 04/12 v280: gfl 1108->1110 (0:36->38)", gflCards.length === 1110, "got " + gflCards.length); /* SUA 23/11 v243: 266 the v231 + 842 the v243 */
+check("C1 dung 1.111 the co truong gfl; SUA 26/12 v320: gfl 1110->1111 (+1 the 迟到 gfl:4), do bang runtime; SUA 04/12 v280: gfl 1108->1110 (0:36->38)", gflCards.length === 1111, "got " + gflCards.length); /* SUA 23/11 v243: 266 the v231 + 842 the v243 */
 let badFields = [], badGfl = [], badPy = [], badColEx = [], badTone = [];
 gflCards.forEach(({ setIdx, c }) => {
   ["han", "pinyin", "vi", "col", "ex", "exv", "use", "err", "gfl"].forEach(k => {

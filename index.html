@@ -35913,7 +35913,7 @@ function renderZhStroke(app, l) {
 /* ---------- v210 (17/11/2026): Viet chu Hangul track Han — mau ZH (DOT 2f) ----------
    Du lieu net o content-new.js (TP_STROKES, 65 muc: 40 chu cai + 25 am tiet
    mau). Cung cau truc/luong nhu bai zhStroke: video mau (TP_WRITE_VIDEOS,
-   da co 45/65 video duoc kiem chung (20 am tiet chua co video)) -> thu tu net SVG ->
+   da co 47/65 video duoc kiem chung (18 am tiet chua co video)) -> thu tu net SVG ->
    khung tap viet tu do (canvas + mau mo) -> 3 dang luyen: order (tap theo
    thu tu net, hien tung net), fill (dien net con thieu), free (viet tu tri
    nho, nhu recall mode cua ZH) -> tu danh dau Nho roi / Chua nho (vao hang
@@ -43044,7 +43044,7 @@ function viewPracticeTp(app) {
     html += '<section class="card" id="tpFunVideoPractice"><div class="qblock"><h3>🎬 Video — xem cho vui</h3><p class="mut">Đang tải video…</p></div></section>';
   html += videoNewBlockHTML("tp");
   html += '<section class="card"><h3>Hangul — học theo thứ tự (5 bài)</h3><div class="row">' + TP_HANGUL.map(function (h, i) { return tpStepBtnHTML("h" + i); }).join("") + '</div><p class="mut">Học xong nhóm trước mới mở nhóm sau — bấm vào nhóm khóa để xem cần học nhóm nào trước.</p></section>'; /* v213 A2 */
-  html += '<section class="card" id="tpStrokeCard"><h3>✍️ Viết chữ Hangul</h3><p class="mut">40 chữ cái + 25 âm tiết mẫu (7 mẫu + 18 phụ âm cuối) — bấm vào một chữ để xem thứ tự nét và tập viết (3 dạng: tập theo thứ tự, điền nét còn thiếu, viết từ trí nhớ). Số nét theo giáo trình Sejong Korean 1; 45/65 mục có video mẫu (video nhóm có chương riêng từng chữ).</p><details><summary><b>Xem ' + tpStrokesList().length + ' mục — theo nhóm</b></summary>' + tpStrokeGroupsHTML() + '</details></section>';
+  html += '<section class="card" id="tpStrokeCard"><h3>✍️ Viết chữ Hangul</h3><p class="mut">40 chữ cái + 25 âm tiết mẫu (7 mẫu + 18 phụ âm cuối) — bấm vào một chữ để xem thứ tự nét và tập viết (3 dạng: tập theo thứ tự, điền nét còn thiếu, viết từ trí nhớ). Số nét theo giáo trình Sejong Korean 1; 47/65 mục có video mẫu (video nhóm có chương riêng từng chữ).</p><details><summary><b>Xem ' + tpStrokesList().length + ' mục — theo nhóm</b></summary>' + tpStrokeGroupsHTML() + '</details></section>';
   html += practiceFilterHTML(typeEntryRowHTML("tp", true), "tp"); /* v267 WB S9: Vao nhanh vao trong the Tim bai nhu EN, khong de section rieng */
   html += vocabGroupsHTML(TP_STAGES, tpStepBtnHTML, tpStepStatus, tpStepMeta, "tpVocabSearch", "tpVocabGroups", "Từ vựng đời sống", "tp");
   html += '<section class="card" id="tpDictCard"><h3>🔍 Tra từ</h3><p class="mut">Tra trong kho từ vựng TOPIK (' + TP_VOCAB.length + ' bộ): gõ chữ Hangul, phiên âm Latinh hoặc nghĩa tiếng Việt.</p><div class="row"><input type="text" id="tpDictInput" placeholder="Ví dụ: 가족, gajok, gia đình..."><button class="btn" id="tpDictBtn">Tra từ</button></div><div id="tpDictResults"></div></section>'; /* v291 S2-A12: Tra tu chung cho TP (theo mau ZH) */

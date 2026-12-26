@@ -68,12 +68,12 @@ check("D1c nhom: Phu am co ban 14, Phu am cang 5, Nguyen am co ban 10, Nguyen am
   return c["Phụ âm cơ bản"] === 14 && c["Phụ âm căng"] === 5 && c["Nguyên âm cơ bản"] === 10 && c["Nguyên âm đôi"] === 11 && c["Âm tiết mẫu"] === 7
     && ["Batchim ㄱ", "Batchim ㄴ", "Batchim ㄷ", "Batchim ㄹ", "Batchim ㅁ", "Batchim ㅂ", "Batchim ㅇ", "Batchim đôi (đọc âm đầu)", "Batchim đôi (đọc âm sau)"].every(g => c[g] === 2);
 })(), JSON.stringify(T.reduce((a, e) => { a[e.g] = (a[e.g] || 0) + 1; return a; }, {})));
-check("D1d khong trung han; path SVG chi M/L/Q + so; TP_WRITE_VIDEOS 45 muc: 30 {id,start,end} + 15 ID tran (SUA 24/11 v248: video nhom co chapter, khong bia ID; SUA 29/11 v268 V21: 15 muc video ca bai khong seg)", (() => {
+check("D1d khong trung han; path SVG chi M/L/Q + so; TP_WRITE_VIDEOS 47 muc: 30 {id,start,end} + 17 ID tran (SUA 24/11 v248: video nhom co chapter, khong bia ID; SUA 29/11 v268 V21: 15 muc video ca bai khong seg; SUA 26/12 v320 GĐ4-C: +2 am tiet 국/잎)", (() => {
   const seen = {};
   if (T.some(e => seen[e.han]++)) return false;
   if (!T.every(e => e.d.every(p => /^[MLQ][\d\.,\sLQ-]+$/.test(p)))) return false;
   const v = wNew.eval("TP_WRITE_VIDEOS");
-  return v && typeof v === "object" && Object.keys(v).length === 45 && Object.values(v).filter(x => typeof x === "object").length === 30 && Object.values(v).filter(x => typeof x === "string").length === 15 && Object.values(v).every(x => (typeof x === "string" && /^[A-Za-z0-9_-]{11}$/.test(x)) || (x && /^[A-Za-z0-9_-]{11}$/.test(x.id) && typeof x.start === "number" && typeof x.end === "number" && x.end > x.start));
+  return v && typeof v === "object" && Object.keys(v).length === 47 && Object.values(v).filter(x => typeof x === "object").length === 30 && Object.values(v).filter(x => typeof x === "string").length === 17 && Object.values(v).every(x => (typeof x === "string" && /^[A-Za-z0-9_-]{11}$/.test(x)) || (x && /^[A-Za-z0-9_-]{11}$/.test(x.id) && typeof x.start === "number" && typeof x.end === "number" && x.end > x.start));
 })(), "");
 
 /* D2: so net theo bang Sejong Korean 1 (toggle9 + teuida) + 18 am tiet batchim

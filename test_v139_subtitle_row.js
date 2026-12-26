@@ -141,7 +141,7 @@ async function landAsGuest(w, d, landId) {
   if (rowTp) { rowTp.click(); await sleep(150); }
   check("G2-bam hang video TP mo workspace wsVideoKey='tp-e10'", evOf(wtp, "curLesson && curLesson.type") === "workspace" && evOf(wtp, "curLesson && curLesson.wsVideoKey") === "tp-e10", evOf(wtp, "curLesson && curLesson.type") + "/" + evOf(wtp, "curLesson && curLesson.wsVideoKey"));
   const bcTp = dtp.querySelector("#wsBreadcrumb");
-  check("G3-breadcrumb TP 'TOPIK > Video giải trí > Gọi điện rủ đi ăn thịt nướng'", !!bcTp && norm(bcTp.textContent).indexOf("TOPIK > Video giải trí > Gọi điện rủ đi ăn thịt nướng") === 0, bcTp ? norm(bcTp.textContent) : "khong co breadcrumb");
+  check("G3-breadcrumb TP 'TOPIK > Video giải trí > Korean Short Story for Real Beginners [ 통화 : Phone conversation ]' (SUA 26/12 v320: title cu 'Gọi điện rủ đi ăn thịt nướng' da doi thanh title YouTube that cua video tp-e10 tu v201, do bang content-new.js:212256)", !!bcTp && norm(bcTp.textContent).indexOf("TOPIK > Video giải trí > Korean Short Story for Real Beginners [ 통화 : Phone conversation ]") === 0, bcTp ? norm(bcTp.textContent) : "khong co breadcrumb");
   check("G4-breadcrumb TP khong co chu IELTS/HSK/TOEIC", !bcTp || (bcTp.textContent.indexOf("IELTS") < 0 && bcTp.textContent.indexOf("HSK") < 0 && bcTp.textContent.indexOf("TOEIC") < 0));
   check("G5-ban chep workspace TP du 11 cau, cau 1 tieng Han", dtp.querySelectorAll("#wsTransCol ol li").length === 11 && norm(dtp.querySelector("#wsTransCol ol li").textContent).indexOf("여보세요?") >= 0);
   const inpTp = dtp.querySelector("#wsInp");

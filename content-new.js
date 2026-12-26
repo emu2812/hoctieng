@@ -116662,13 +116662,19 @@ var TP_STROKES = [
 { han: "삶", py: "sam", vi: "Âm tiết sam — ㅅ + ㅏ + ㄻ; 받침 đôi ㄻ đọc [m]", nm: "", src: "Trong từ 삶 (sam — cuộc sống)", note: "Thứ tự viết cả khối: phụ âm đầu → nguyên âm → phụ âm cuối (받침 viết ở dưới). 받침 đôi ㄻ: khi đứng cuối hoặc trước phụ âm thì chỉ đọc âm sau ㅁ ([삼]); khi sau nó là nguyên âm thì âm đầu ㄹ chuyển sang âm tiết sau (삶이 [살미]).", st: ["phẩy", "mác", "sổ", "ngang ngắn", "ngang gập xuống", "ngang", "sổ gập sang phải", "sổ", "ngang gập xuống", "ngang"], d: ["M31,10 L10,56", "M31,10 L50,56", "M58,10 L58,56", "M58,32 L90,32", "M12,64 L49,64 L49,76", "M12,76 L49,76", "M12,76 L12,92 L49,92", "M51,64 L51,92", "M51,64 L88,64 L88,92", "M51,92 L88,92"], g: "Batchim đôi (đọc âm sau)" },
 { han: "읊", py: "eup", vi: "Âm tiết eup — ㅇ + ㅡ + ㄿ; 받침 đôi ㄿ đọc [p]", nm: "", src: "Trong từ 읊다 (eupda — ngâm thơ)", note: "Thứ tự viết cả khối: phụ âm đầu → nguyên âm → phụ âm cuối (받침 viết ở dưới). 받침 đôi ㄿ: khi đứng cuối hoặc trước phụ âm thì chỉ đọc âm sau ㅂ ([읍따]); khi sau nó là nguyên âm thì âm đầu ㄹ chuyển sang âm tiết sau (읊어 [을퍼]). Nguyên âm ngang (ㅡ) viết DƯỚI phụ âm đầu.", st: ["tròn", "ngang", "ngang gập xuống", "ngang", "sổ gập sang phải", "ngang", "sổ", "sổ", "ngang"], d: ["M50,8 Q24,8 24,26 Q24,44 50,44 Q76,44 76,26 Q76,8 50,8", "M24,55 L76,55", "M12,68 L49,68 L49,78", "M12,78 L49,78", "M12,78 L12,92 L49,92", "M51,68 L88,68", "M56,68 L56,92", "M83,68 L83,92", "M56,92 L83,92"], g: "Batchim đôi (đọc âm sau)" }
 ];
-// v210: Video mau cach viet chu Hangul. v270: TP_WRITE_VIDEOS co 45/65
+// v210: Video mau cach viet chu Hangul. v320: TP_WRITE_VIDEOS co 47/65
 // muc — cach dem: 65 muc TP_STROKES = 40 chu don (14 phu am co ban +
 // 10 nguyen am co ban + 5 phu am cang + 11 nguyen am doi) + 25 am tiet
-// mau (7 am tiet mau + 18 batchim); co video 45 = 40/40 chu don + 5/25
-// am tiet (가 한 산 밥 옷). 20 am tiet chua co video (어 학 국 말 집 박 밖
-// 눈 꽃 물 달 밤 봄 잎 방 강 값 읽 삶 읊): bai hoc hien cau "Chua co video
-// mau" nhu cu (da kiem render that v270 — 20/20 hien dung cau).
+// mau (7 am tiet mau + 18 batchim); co video 47 = 40/40 chu don + 7/25
+// am tiet (가 한 산 밥 옷 국 잎). 18 am tiet chua co video (어 학 말 집 박 밖
+// 눈 꽃 물 달 밤 봄 방 강 값 읽 삶 읊): bai hoc hien cau "Chua co video
+// mau" nhu cu (da kiem render that v320 — 18/18 hien dung cau).
+// v320 GĐ4-C (26/12): +2 am tiet co 받침 — 국 (뉴월드잡 uEkRgxEkn0Q, 538s, mo ta
+// neu 국·집·입, khung ~60s so do INITIAL→VOWEL→FINAL khop 4 net web) + 잎
+// ([Learn Korean] Improve your Korean faster GJQYyrak75U, 369s, mo ta liet ke
+// 잎, khung ~300s Writing Practice danh so 1-6 khop 6 net web); ca 2 oEmbed 200,
+// VONG 3 26/12, evidence scratch-video-2612/downloads/hangul/MANIFEST-hangul-A.md
+// + MANIFEST-hangul-C.md; con thieu 18 am tiet.
 // v248 kiem chung 30 muc co seg (oEmbed + xem khung hinh that tai moc
 // chapter, evidence scratch-v248/tp_videos.json); v268 W-TP V21 them 15
 // muc video ca bai (11 nguyen am doi + 4 am tiet co 받침, khong seg —
@@ -116711,7 +116717,14 @@ var TP_WRITE_VIDEOS = {
   "한": "sG7Rhq4pAQw",
   "산": "sG7Rhq4pAQw",
   "밥": "MlbM3H9kpjU",
-  "옷": "ks7Fw7rwnrY"
+  "옷": "ks7Fw7rwnrY",
+  // v320 GĐ4-C: +2 am tiet co 받침 (video ca bai, khong seg) — 국: 뉴월드잡
+  // "한글 13강 · 받침 ㄱ·ㅂ, 국·집 끝소리 읽기와 쓰기" (mo ta neu 국·집·입, khung
+  // ~60s so do INITIAL→VOWEL→FINAL khop 4 net web); 잎: [Learn Korean] Improve
+  // your Korean faster "Day 24 Batchim ㅂ, ㅍ" (mo ta liet ke 잎, khung ~300s
+  // Writing Practice danh so 1-6 khop 6 net web); ca 2 oEmbed 200, VONG 3 26/12.
+  "국": "uEkRgxEkn0Q",
+  "잎": "GJQYyrak75U"
 };
 // Lộ trình: 42 bước. Hangul tuần tự; các chặng sau mở khi chặng trước xong từ 80%.
 var TP_STAGES = [
