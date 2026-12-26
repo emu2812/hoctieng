@@ -1,8 +1,8 @@
 {
- "version": 2,
- "updated": "2026-12-20",
+ "version": 3,
+ "updated": "2026-12-26",
  "source": "AUDIT_VIDEO_GAME.md §4.2 (doi chieu 65/65 video day, 19/12/2026) + §5.2 (12 nhom bat buoc chi co trong video)",
- "note": "mandatory=true: diem day bat buoc — chi tinh DU khi written=true (quyet Linh 12:51/13:03 19/12). mandatory=false: video giai tri/tu lieu — chi co trong video thi duoc, khong tinh la thieu. written='partial': co mot phan chu viet, chua du — cổng tính là FAIL cho điểm mandatory. v308 (19/12): 8 điểm flip written=true (tc-w2, tc-w3, tc-w5, tp-w8, tp-w9, tp-w10b, tp-w10c, tp-w17b — đo bằng nội dung thật trong cây, xem v308_evidence từng điểm); thêm tp-w12/tp-w18 (video mới A5, không có trong baseline v307). Đợt B (20/12): 7 điểm còn lại flip written=true (en-w3, en-w5, en-w9, en-w15, tp-w1, tp-w14, zh-w7 — chữ viết trong VIDEO_GUIDE, nhóm G4, hiện ẩn gọn ở chi tiết video).",
+ "note": "mandatory=true: diem day bat buoc — chi tinh DU khi written=true (quyet Linh 12:51/13:03 19/12). mandatory=false: video giai tri/tu lieu — chi co trong video thi duoc, khong tinh la thieu. written='partial': co mot phan chu viet, chua du — cổng tính là FAIL cho điểm mandatory. v308 (19/12): 8 điểm flip written=true (tc-w2, tc-w3, tc-w5, tp-w8, tp-w9, tp-w10b, tp-w10c, tp-w17b — đo bằng nội dung thật trong cây, xem v308_evidence từng điểm); thêm tp-w12/tp-w18 (video mới A5, không có trong baseline v307). Đợt B (20/12): 7 điểm còn lại flip written=true (en-w3, en-w5, en-w9, en-w15, tp-w1, tp-w14, zh-w7 — chữ viết trong VIDEO_GUIDE, nhóm G4, hiện ẩn gọn ở chi tiết video). v319 (26/12): thêm tc-w17 (video mới oEmzTPz4wfQ, IIG; chữ viết cùng bài Part 6 với tc-w11) — 94->95 điểm, version 2->3.",
  "points": {
   "en-e2": {
    "written": false,
@@ -195,6 +195,13 @@
    "video": true,
    "mandatory": true,
    "topic": "GIẢI ĐỀ TOEIC - CHỮA BÀI TẬP TỪ LOẠI TỔNG HỢP (Part 2)"
+  },
+  "tc-w17": {
+   "written": true,
+   "video": true,
+   "mandatory": true,
+   "topic": "TOEIC Reading Part 6: Cấu trúc đề thi và cách làm bài hiệu quả | Khóa học TOEIC Online IIG Việt Nam",
+   "v319_evidence": "Video mới v319 (oEmzTPz4wfQ, IIG Vietnam, cấu trúc Part 6: 16 câu 131–146, 4 văn bản; đã kiểm 25/12/2026, phụ đề tiếng Việt 125 dòng). Chữ viết: bài 'Chiến thuật Đọc Part 6 — Điền đoạn văn' (level 600, part 6) ghi video 'tc-w11, tc-w17' — cùng bài viết với tc-w11."
   },
   "tc-w2": {
    "written": true,

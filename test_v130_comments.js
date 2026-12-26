@@ -48,7 +48,7 @@ check("B7-new the tu 'không bao giờ bắt mic + camera cùng lúc' (bo qua xu
 check("B8-new hub nghe 'Tu v246 ca 4 track du 8 cach' (comment v126 cu da het vi du cach)", idx.replace(/\s+/g, " ").indexOf("Tu v246 ca 4 track du 8 cach") >= 0);
 check("B9-new TOPIK 'TOPIK II cấp 3–6: có lộ trình đầy đủ'", cnt(idx, "TOPIK II cấp 3–6: có lộ trình đầy đủ") === 1);
 check("B10-new lazy 'co 73 iframe' + '24 Video moi'", cnt(idx, "co 73 iframe") === 1 && cnt(idx, "24 Video moi") === 1);
-check("B11-cache sw.js 'CACHE_VERSION = \"ielts-cache-v331\"'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v331"') >= 0);
+check("B11-cache sw.js 'CACHE_VERSION = \"ielts-cache-v332\"'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v332"') >= 0);
 
 // ---------- C. Chu thich dung con nguyen (nguon / luat / co che cham) ----------
 check("C1-keep ghi chu nguon video zh-e10 'Better in Chinese' trong content-new.js", cn.indexOf("Better in Chinese") >= 0);

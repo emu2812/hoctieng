@@ -122,7 +122,7 @@ for (let h = 1; h <= 6; h++) {
 
 // ---------- 6. Ghi chu HSK5 + cache ----------
 check("V14 HSK5 (SUA 06/12 v285-067): man hub ghi ro 2 doan van ngan that + P1 don gian hoa (hub + dong Viet + dong ti le)", (htmlSrc.split("2 đoạn văn ngắn").length - 1) >= 2 && (htmlSrc.split("đơn giản hóa: chọn câu đúng").length - 1) >= 2 && (htmlSrc.split("đơn giản hóa: đề thật 连词成句").length - 1) >= 1, "2 doan van ngan: " + (htmlSrc.split("2 đoạn văn ngắn").length - 1) + "; don gian hoa chon cau dung: " + (htmlSrc.split("đơn giản hóa: chọn câu đúng").length - 1) + "; don gian hoa 连词成句: " + (htmlSrc.split("đơn giản hóa: đề thật 连词成句").length - 1));
-check("sw.js: cache v277; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v331"'), (swSrc.match(/CACHE_VERSION = "([^"]+)"/) || [])[1]);
+check("sw.js: cache v277; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v332"'), (swSrc.match(/CACHE_VERSION = "([^"]+)"/) || [])[1]);
 check("sw.js: khong con v276; SUA 11/12 v294: cache v293->v294", !swSrc.includes('ielts-cache-v304"'));
 
 console.log("\n=== test_v277_v14: " + total + " checks, " + fails + " FAIL ===");

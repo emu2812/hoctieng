@@ -202,7 +202,7 @@ function answerChoiceEn(w, setIdx, pos, step) {
 
 (async function () {
   /* ================= A. Tĩnh ================= */
-  check("A0 sw.js CACHE_VERSION la ielts-cache-v331; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v331"') >= 0);
+  check("A0 sw.js CACHE_VERSION la ielts-cache-v332; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v332"') >= 0);
   check("A1 viewport meta co interactive-widget=resizes-content (ban phim mo thi layout viewport co lai)",
     /<meta name="viewport"[^>]*interactive-widget=resizes-content/.test(htmlSrc));
   check("A2 endScreen moi: an khung canvas + o nhap, the ket la #g71EndScreen trong luong san khau",

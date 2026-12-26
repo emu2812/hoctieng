@@ -104,7 +104,7 @@ async function finishHskk(w) {
   check("A4-nut 3 cap giu nguyen so lieu (S1 rut nhan)", idxSrc.indexOf("HSKK Sơ cấp (27 câu)") >= 0 && idxSrc.indexOf("HSKK Trung cấp (14 câu)") >= 0 && idxSrc.indexOf("HSKK Cao cấp (6 câu chính thức + luyện thêm)") >= 0);
   check("A4b-details 'Xem cau truc' van du so lieu 3 cap (27/14/6+10)", idxSrc.indexOf("<b>Sơ cấp:</b> 27 câu") >= 0 && idxSrc.indexOf("<b>Trung cấp:</b> 14 câu") >= 0 && idxSrc.indexOf("<b>Cao cấp:</b> 6 câu chính thức") >= 0 && idxSrc.indexOf("10 câu luyện thêm") >= 0);
   check("A5-khong con dong dem muc cu khong nhan o adv (chi 1 cho dem)", (idxSrc.match(/Mục ' \+ \(i \+ 1\) \+ '\/' \+ flat\.length/g) || []).length === 1);
-  check("A6-cache v144 trong sw.js, het v143; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v331") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0 && idxSrc.indexOf("ielts-cache-v304") < 0);
+  check("A6-cache v144 trong sw.js, het v143; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v332") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0 && idxSrc.indexOf("ielts-cache-v304") < 0);
 
   // ---------- B. Duong nguoi dung that ----------
   const w = loadWindow();

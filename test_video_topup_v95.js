@@ -48,22 +48,22 @@ const w0 = loadWindow();
 const VN = w0.eval("VIDEO_NEW");
 
 check("T1 baseline v94 co dung 50 video", Array.isArray(oldVN) && oldVN.length === 50, oldVN && oldVN.length);
-check("T2 registry nhap co 94 video (SUA 19/12 v308 Dot A: 92->94 do khoi phuc tp-w12/tp-w18; SUA 10/12 v290 W2 DU-C-09: 93->92 do xoa en-e1 video chet oEmbed 404; SUA 28/11 v266 W2: 93 - zh-e7 private da go; SUA 01/12 v271: 92->93, tp-w10/tp-w12/tp-w17/tp-w18 thay bang tp-w10a/b/c + tp-w17a/b)", Array.isArray(VN) && VN.length === 94, VN && VN.length);
+check("T2 registry nhap co 95 video (SUA 19/12 v308 Dot A: 92->94 do khoi phuc tp-w12/tp-w18; SUA 10/12 v290 W2 DU-C-09: 93->92 do xoa en-e1 video chet oEmbed 404; SUA 28/11 v266 W2: 93 - zh-e7 private da go; SUA 01/12 v271: 92->93, tp-w10/tp-w12/tp-w17/tp-w18 thay bang tp-w10a/b/c + tp-w17a/b; SUA 25/12: 94->95 do +tc-w17)", Array.isArray(VN) && VN.length === 95, VN && VN.length);
 /* SUA 29/11 v266 W6: diff theo KEY — W4 thay ID 8 video tc-w3..w10 (cung key, video moi) thi khong phai video moi; diff theo ID dem thua 8. */
 const oldIds = new Set(oldVN.map(function (v) { return v.key; }));
 const added = VN.filter(function (v) { return !oldIds.has(v.key); });
 const addedByTrack = {};
 added.forEach(function (v) { addedByTrack[v.track] = (addedByTrack[v.track] || 0) + 1; });
-check("T3 tong video moi = 45 (SUA 19/12 v308 Dot A: 44->45 do +tp-w18 moi so baseline (tp-w12 da co trong baseline v94); SUA 10/12 v290 W2 DU-C-09: 45->44 do xoa en-e1 video chet oEmbed 404; SUA 28/11 v266 W2: 43 - zh-e7 private da go; SUA 01/12 v271: 42->45 = -tp-w17/-tp-w18 (khong con trong registry, da tung la video moi so baseline) +tp-w10a/b/c +tp-w17a/b)", added.length === 45, "co " + added.length);
+check("T3 tong video moi = 46 (SUA 19/12 v308 Dot A: 44->45 do +tp-w18 moi so baseline (tp-w12 da co trong baseline v94); SUA 10/12 v290 W2 DU-C-09: 45->44 do xoa en-e1 video chet oEmbed 404; SUA 28/11 v266 W2: 43 - zh-e7 private da go; SUA 01/12 v271: 42->45 = -tp-w17/-tp-w18 (khong con trong registry, da tung la video moi so baseline) +tp-w10a/b/c +tp-w17a/b; SUA 25/12: 45->46 do +tc-w17)", added.length === 46, "co " + added.length);
 check("T4 EN them dung 9 video moi (SUA 10/12 v290 W2 DU-C-09: 10->9 do xoa en-e1 video chet oEmbed 404)", addedByTrack.en === 9, JSON.stringify(addedByTrack));
 check("T5 ZH them dung 10 video moi (SUA 28/11 v266 W2: 11 - zh-e7 private da go)", addedByTrack.zh === 10, JSON.stringify(addedByTrack));
-check("T6 TC them dung 11 video moi (v139: +tc-e5)", addedByTrack.tc === 11, JSON.stringify(addedByTrack));
+check("T6 TC them dung 12 video moi (v139: +tc-e5; SUA 25/12: 11->12 do +tc-w17)", addedByTrack.tc === 12, JSON.stringify(addedByTrack));
 check("T7 TP them dung 15 video moi (v139: +tp-e10; SUA 19/12 v308 Dot A: 14->15 do +tp-w18; SUA 01/12 v271: 11->14 = -tp-w17/-tp-w18 +tp-w10a/b/c +tp-w17a/b)", addedByTrack.tp === 15, JSON.stringify(addedByTrack));
 ["en", "zh", "tc", "tp"].forEach(function (t) {
   const day = added.filter(function (v) { return v.track === t && v.kind === "day"; }).length;
   const ent = added.filter(function (v) { return v.track === t && v.kind === "giaitri"; }).length;
   var expEnt = (t === "tc" || t === "tp") ? 5 : (t === "en" ? 3 : 4); /* SUA 10/12 v290 W2 DU-C-09: EN giai tri moi 4->3 do xoa en-e1 video chet oEmbed 404; v126: ZH +zh-e10 giai tri; v139: TC +tc-e5, TP +tp-e10 giai tri; SUA 28/11 v266 W2: ZH 5 -> 4 (zh-e7 private da go) */
-  var expDay = (t === "tp") ? 10 : 6; /* SUA 01/12 v271: TP day moi 6->9 = -tp-w17/-tp-w18 +tp-w10a/b/c +tp-w17a/b; SUA 19/12 v308 Dot A: TP day moi 9->10 do +tp-w18 */
+  var expDay = (t === "tp") ? 10 : (t === "tc") ? 7 : 6; /* SUA 01/12 v271: TP day moi 6->9 = -tp-w17/-tp-w18 +tp-w10a/b/c +tp-w17a/b; SUA 19/12 v308 Dot A: TP day moi 9->10 do +tp-w18; SUA 25/12: TC day moi 6->7 do +tc-w17 */
   check("T8-" + t + " moi: " + expDay + " day + " + expEnt + " giai tri", day === expDay && ent === expEnt, day + " day / " + ent + " giai tri");
 });
 const banned = ["VJsg658r_rw", "lOQZo57VCtg", "UKAd3wGYY1Q", "ju7JtM8Kugc", "quIMChzYwWY", "UGs850ewUdk", "fw3GO01-YMA"];
@@ -77,11 +77,11 @@ const oldStoreIds = new Set();
   const m2 = htmlSrc.match(/youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]{11})/g) || [];
   m2.forEach(function (x) { oldStoreIds.add(x.split("/embed/")[1]); });
 })();
-/* SUA 19/12 v308 Dot A A1a: tc-w11 (qVp_YiFzxTA) trong `added` duoc tai dung lam GRAMMAR_VIDEOS tcStrategy:2 — trung ID co chu y, khong tinh la trung kho cu; T10b ghim dung ID nay. SUA 20/12: tc-w11 doi sang 0KlC00h5x98 (video cu chet/private, Linh chon video meo Tieng Anh Moi Ngay thay). */
-const T10_REUSED = new Set(["0KlC00h5x98"]);
-check("T10 video moi khong trung ID kho cu (SUA 19/12 v308 Dot A A1a: tru ID 0KlC00h5x98 tai dung lam tcStrategy:2)", !added.some(function (v) { return oldStoreIds.has(v.id) && !T10_REUSED.has(v.id); }),
+/* SUA 19/12 v308 Dot A A1a: tc-w11 (qVp_YiFzxTA) trong `added` duoc tai dung lam GRAMMAR_VIDEOS tcStrategy:2 — trung ID co chu y, khong tinh la trung kho cu; T10b ghim dung ID nay. SUA 20/12: tc-w11 doi sang 0KlC00h5x98 (video cu chet/private, Linh chon video meo Tieng Anh Moi Ngay thay). SUA 25/12: tc-w11 doi sang tJfFUEiBT8w (0KlC00h5x98 noi dung khong kiem duoc; Linh lay ca 2 video IIG, tc-w17 moi = oEmzTPz4wfQ). */
+const T10_REUSED = new Set(["tJfFUEiBT8w"]);
+check("T10 video moi khong trung ID kho cu (SUA 19/12 v308 Dot A A1a: tru ID tJfFUEiBT8w tai dung lam tcStrategy:2)", !added.some(function (v) { return oldStoreIds.has(v.id) && !T10_REUSED.has(v.id); }),
   "trung: " + added.filter(function (v) { return oldStoreIds.has(v.id) && !T10_REUSED.has(v.id); }).map(function (v) { return v.id; }).join(","));
-check("T10b ID tai dung 0KlC00h5x98 dung la tc-w11 = tcStrategy:2 (SUA 19/12 v308 Dot A A1a)", (function () { var e = VN.filter(function (v) { return v.key === "tc-w11"; })[0]; var g = w0.eval("GRAMMAR_VIDEOS")["tcStrategy:2"]; return e && g && e.id === "0KlC00h5x98" && g.id === "0KlC00h5x98"; })());
+check("T10b ID tai dung tJfFUEiBT8w dung la tc-w11 = tcStrategy:2 (SUA 19/12 v308 Dot A A1a)", (function () { var e = VN.filter(function (v) { return v.key === "tc-w11"; })[0]; var g = w0.eval("GRAMMAR_VIDEOS")["tcStrategy:2"]; return e && g && e.id === "tJfFUEiBT8w" && g.id === "tJfFUEiBT8w"; })());
 const dayNew = added.filter(function (v) { return v.kind === "day"; });
 /* Nhãn tiếng Việt có 3 dạng trong registry: "Dạy bằng tiếng Việt", "Song ngữ Việt–Trung", "Dịch Hàn–Việt" — đều chứa "Việt". */
 const langOk = dayNew.every(function (v) { return (v.lang || "").indexOf("Việt") >= 0; });
@@ -102,7 +102,7 @@ const noSub = entNew.filter(function (v) { return (v.lang || "").indexOf("chưa 
 check("T14 khong con video giai tri nao ghi chua co phu de Viet (tp-e9 da co Vietsub that, lang da sua) — neu co thi phai ghi ro chi xem cho vui trong note",
   noSub.length === 0,
   "tim thay: " + noSub.map(function (v) { return v.key; }).join(",") + " (can 0)");
-check("T15 sw.js da bump cache ielts-cache-v331; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v331"') >= 0);
+check("T15 sw.js da bump cache ielts-cache-v332; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v332"') >= 0);
 
 console.log("==== KET QUA: PASS " + pass + " / FAIL " + fail + " ====");
 if (failures.length) console.log("FAILURES: " + failures.join(" | "));

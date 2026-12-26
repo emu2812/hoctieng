@@ -152,9 +152,9 @@ check("T9c khong con 'NIKL' trong index.html",
 
 /* ============ Cache v258 (assert am: v257===0 && v258===1) ============ */
 const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-check("Cache: sw.js ielts-cache-v331 (v268===0 && v269===1); SUA 11/12 v294: cache v293->v294",
-  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v331/g) || []).length === 1,
-  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v331/g) || []).length);
+check("Cache: sw.js ielts-cache-v332 (v268===0 && v269===1); SUA 11/12 v294: cache v293->v294",
+  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v332/g) || []).length === 1,
+  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v332/g) || []).length);
 
 console.log("\nTOTAL:", total, "FAIL:", fails);
 process.exit(fails ? 1 : 0);

@@ -103,7 +103,7 @@ SYMS.forEach(function (s) {
   
   if (!p.tcSenVi) tcSenBad.push(s + ": thieu tcSenVi du lieu");
   // video không đổi nguồn: iframe vẫn p.vid (Dan Hauer)
-  // SUA GĐ2 doi chieu 25/12 (V-US9): /ʊr/ khong con video (video cu Tarle day /ɝ/ nen da go) — man sub1 phai hien cau "chưa có video riêng", khong iframe, khong caption.
+  // SUA 25/12 (V-US9): /ʊr/ da co video San Diego JEKYr4WRY88 (Linh chot 21:24 25/12 "Dung video San Diego cho V-US9") — man sub1 hien iframe + caption kenh; video cu Tarle da go vi day /ɝ/.
   openPron(s, 1, { tcStep: "p0" });
   const fr = q("#phSegFrame");
   if (!p.vid) {
@@ -182,7 +182,7 @@ rowsTc.forEach(function (r) {
   const mW = r.body.match(/<b>([^<]+)<\/b>/);
   if (!mW || mW[1] !== tcW) gTcWBad.push(r.sym + ": tu vi du='" + (mW && mW[1]) + "' != '" + tcW + "'");
   if (r.body.indexOf("Câu công sở:") < 0 || r.body.indexOf(p.tcSen) < 0 || r.body.indexOf(p.tcSenVi) < 0) gTcSenBad.push(r.sym + ": thieu 'Câu công sở:' + tcSen/tcSenVi");
-  // SUA GĐ2 doi chieu 25/12 (V-US9): /ʊr/ khong con video — dong gd23 hien fallback "video phát âm" (khi !p.vid), khong doi "video riêng âm".
+  // SUA 25/12 (V-US9): /ʊr/ da co video San Diego JEKYr4WRY88 — dong gd23 hien "video riêng âm /ʊr/ (San Diego Voice and Accent)" (khi p.vid); truoc do (GĐ2 doi chieu 25/12) khong co video nen hien fallback "video phát âm".
   if (p.vid) { if (r.body.indexOf("video riêng âm /" + r.sym + "/ (" + p.vch + ")") < 0) gTcSegBad.push(r.sym + ": thieu segTxt '" + p.vch + "'"); }
   else if (r.body.indexOf("video phát âm") < 0) gTcSegBad.push(r.sym + ": thieu fallback 'video phát âm'");
 });

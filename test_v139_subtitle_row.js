@@ -32,7 +32,7 @@ const cn = fs.readFileSync(DIR + "/content-new.js", "utf8");
 const sw = fs.readFileSync(DIR + "/sw.js", "utf8");
 
 // ---------- A. Tinh: cache + map video + ghi chu ----------
-check("A1-cache sw.js 'ielts-cache-v331'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v331"') >= 0);
+check("A1-cache sw.js 'ielts-cache-v332'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v332"') >= 0);
 check("A2-khong con 'ielts-cache-v138' o 3 file", cnt(idx, "ielts-cache-v138") === 0 && cnt(cn, "ielts-cache-v138") === 0 && cnt(sw, "ielts-cache-v138") === 0);
 check("A3-LISTEN_VIDEO_KEY co en + zh + tc + tp", idx.indexOf('LISTEN_VIDEO_KEY = { en: "voa-break-the-news", zh: "zh-e10", tc: "tc-e5", tp: "tp-e10" }') >= 0);
 check("A4-zh-e10/tc-e5/tp-e10 moi key 1 lan, dung id (SUA 29/11 v266 W4 TC#13: tc-e5 BBC NzYxS_Xy0oM -> Friends S8SfNWz4LPg)", cnt(cn, 'key: "zh-e10"') === 1 && cn.indexOf('id: "5IgodoE6WUk"') >= 0 && cnt(cn, 'key: "tc-e5"') === 1 && cn.indexOf('id: "S8SfNWz4LPg"') >= 0 && cnt(cn, 'key: "tp-e10"') === 1 && cn.indexOf('id: "O8cvIyMcBUY"') >= 0);
@@ -88,7 +88,7 @@ async function landAsGuest(w, d, landId) {
   check("B3-listenHubHTML('tc') CO hang video rieng", String(evOf(w0, "listenHubHTML('tc')")).indexOf('id="listenVideoRow"') >= 0);
   check("B4-listenHubHTML('tp') CO hang video rieng", String(evOf(w0, "listenHubHTML('tp')")).indexOf('id="listenVideoRow"') >= 0);
   check("B5-VIDEO_LINES['zh-e10'] du 24 cau", evOf(w0, "VIDEO_LINES['zh-e10'].length") === 24);
-  check("B5b-VIDEO_NEW 91 -> 92 -> 93 -> 92 -> 94 video (SUA 19/12 v308 Dot A: 92->94 do khoi phuc tp-w12/tp-w18; SUA 10/12 v290 W2 DU-C-09: 93->92 do xoa en-e1 video chet oEmbed 404; zh-e7 bi go o Song 2; SUA 29/11 v266 W4: so dung moi la 92; SUA 01/12 v271: 92->93, tp-w10/tp-w12/tp-w17/tp-w18 thay bang tp-w10a/b/c + tp-w17a/b)", evOf(w0, "VIDEO_NEW.length") === 94, String(evOf(w0, "VIDEO_NEW.length")));
+  check("B5b-VIDEO_NEW 91 -> 92 -> 93 -> 92 -> 94 -> 95 video (SUA 19/12 v308 Dot A: 92->94 do khoi phuc tp-w12/tp-w18; SUA 10/12 v290 W2 DU-C-09: 93->92 do xoa en-e1 video chet oEmbed 404; zh-e7 bi go o Song 2; SUA 29/11 v266 W4: so dung moi la 92; SUA 01/12 v271: 92->93, tp-w10/tp-w12/tp-w17/tp-w18 thay bang tp-w10a/b/c + tp-w17a/b; SUA 26/12 v319: 94->95 do thêm tc-w17 (oEmzTPz4wfQ, IIG, cấu trúc đề thi TOEIC); tp-w3 vẫn 1 mục, nay có 2 video con (3H4xg_0nPQ4 + VL5KW1WO0uM))", evOf(w0, "VIDEO_NEW.length") === 95, String(evOf(w0, "VIDEO_NEW.length")));
   check("B5e-VIDEO_LINES['tp-e10'] du 11 cau", evOf(w0, "VIDEO_LINES['tp-e10'].length") === 11);
   check("B5f-VIDEO_LINES['tp-e10'] cau 1 dung nguyen van akapinn", evOf(w0, "VIDEO_LINES['tp-e10'][0].en") === "여보세요?" && evOf(w0, "VIDEO_LINES['tp-e10'][0].who") === "자피" && evOf(w0, "VIDEO_LINES['tp-e10'][0].py") === "Yeoboseyo?");
   check("B5c-VIDEO_LINES['tc-e5'] du 5 cum (SUA 29/11 v266 W4 TC#13: 30 cau BBC -> 5 cum Friends da kiem chung)", evOf(w0, "VIDEO_LINES['tc-e5'].length") === 5);

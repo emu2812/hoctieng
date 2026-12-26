@@ -99,7 +99,7 @@ async function speakWrong(w, tx) { w.__srTx = [tx]; click(w, "#ptSpeak"); await 
 
 (async function () {
   const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("cache v163 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v331"') >= 0);
+  check("cache v163 trong sw.js; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v332"') >= 0);
   const idxSrc = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
   check("code co nut mic noi-cham (data-pronmic)", (idxSrc.match(/data-pronmic/g) || []).length >= 1);
   check("khong co chuoi cam Wav2Vec2", idxSrc.indexOf("Wav2Vec2") < 0);
