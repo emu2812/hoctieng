@@ -42,7 +42,7 @@ function check(name, cond, extra) {
 const w0 = loadWindow();
 check("M1 ton tai vocabFlashGrade97 + renderVocabFlash + vocabMethodsHTML97",
   typeof w0.eval("vocabFlashGrade97") === "function" && typeof w0.eval("renderVocabFlash") === "function" && typeof w0.eval("vocabMethodsHTML97") === "function");
-check("M2 sw.js CACHE_VERSION len ielts-cache-v332; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v332"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+check("M2 sw.js CACHE_VERSION len ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v333"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 
 /* ---- Khoi phuong phap trong bai tu vung EN ---- */
 const w1 = loadWindow();

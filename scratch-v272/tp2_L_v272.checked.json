@@ -24,16 +24,16 @@
   "why": "Hai người đang bàn '점심으로 비빔밥을 먹을까요?' (trưa ăn bibimbap nhé?) rồi chốt gọi cả bibimbap lẫn kimchi jjigae — bức tranh đúng là hai người đang chọn món ăn trưa. Các bức tranh còn lại nói sai bữa ăn hoặc sai việc đang làm."
  },
  {
-  "q": "다음을 듣고 알맞은 도표를 고르십시오. (Đề thật dùng biểu đồ thật; ở đây trình bày các phương án bằng lời.)",
-  "script": "여자: 지난달 서울의 날씨를 살펴볼까요? 미세먼지가 심한 날은 열흘이었습니다. 지난달보다 나흘이 늘었습니다. 맑은 날은 열두 날이었고, 흐린 날은 여드레였습니다.",
+  "q": "다음을 듣고 알맞은 도표를 고르십시오. (Đề thật dùng biểu đồ thật — đề thi TOPIK II kỳ 60.)",
+  "script": "남자: 직장인들은 점심시간을 어떻게 보낼까요? 직장인의 점심시간은 한 시간이 70%였고, 한 시간 삼십 분은 20%, 한 시간 미만은 10%였습니다. 식사 후 활동은 '동료와 차 마시기'가 가장 많았으며, '산책하기', '낮잠 자기'가 뒤를 이었습니다.",
   "o": [
-   "미세먼지가 심한 날 10일, 맑은 날 12일, 흐린 날 8일을 보여 주는 도표이다.",
-   "미세먼지가 심한 날 6일, 맑은 날 12일, 흐린 날 8일을 보여 주는 도표이다.",
-   "미세먼지가 심한 날 10일, 맑은 날 8일, 흐린 날 12일을 보여 주는 도표이다.",
-   "미세먼지가 심한 날 14일, 맑은 날 12일, 흐린 날 8일을 보여 주는 도표이다."
+   "①번 도표",
+   "②번 도표",
+   "③번 도표",
+   "④번 도표"
   ],
-  "a": 0,
-  "why": "Bản tin nói rõ 3 con số của tháng trước: 미세먼지가 심한 날 열흘 (10 ngày), 맑은 날 열두 날 (12 ngày), 흐린 날 여드레 (8 ngày) — chỉ biểu đồ ghi 10일, 12일, 8일 khớp cả 3 số. Biểu đồ ghi 6일 lấy số ngày bụi mịn của tháng trước nữa (tháng này tăng thêm 4 ngày: 6 + 4 = 10); biểu đồ ghi 맑은 날 8일, 흐린 날 12일 đã hoán đổi hai số ngày nắng và ngày nhiều mây; biểu đồ ghi 14일 (10 + 4) là cộng nhầm số ngày tăng thêm vào số ngày bụi mịn."
+  "a": 3,
+  "why": "Bài nghe mở đầu bằng câu hỏi '직장인들은 점심시간을 어떻게 보낼까요?' (người đi làm dùng giờ ăn trưa như thế nào?) — tức hỏi về CÁCH dùng giờ ăn trưa (hoạt động sau bữa trưa), nên biểu đồ đúng phải là biểu đồ thứ hạng hoạt động, không phải biểu đồ thời lượng. Chỉ biểu đồ ④ khớp đúng thứ hạng nghe được: 1위 동료와 차 마시기, 2위 산책하기, 3위 낮잠 자기. Biểu đồ ③ đảo 1위/2위 (산책하기 1위). Biểu đồ ①② thể hiện thời lượng giờ ăn trưa (1시간 70%, 1시간 30분 20%, 1시간 미만 10%) — ① khớp đúng số liệu thời lượng nhưng không phải biểu đồ hỏi về hoạt động; ② sai cả số liệu (1시간 미만 70%). Đáp án chính thức đề thi TOPIK II kỳ 60: ④."
  },
  {
   "q": "다음 대화를 듣고 이어질 말로 가장 알맞은 것을 고르십시오.",

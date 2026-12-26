@@ -85,7 +85,7 @@ let evalOk = true, evalErr = "";
 try { w.eval(configSrc + "\n" + contentSrc + "\n" + contentNewSrc + "\n" + inlines.join("\n") + "\n" + g71Src.join("\n")); }
 catch (e) { evalOk = false; evalErr = e.message; }
 check("app + 5 file g71 nạp được (eval sạch)", evalOk, evalErr);
-check("sw.js bump v83 + nạp đủ 6 file g71 (SUA 05/11 v85: them game thu 5; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v332")
+check("sw.js bump v83 + nạp đủ 6 file g71 (SUA 05/11 v85: them game thu 5; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v333")
   && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js", "g71_rong_lua.js", "g71_giai_do.js"].every(function (f) { return swSrc.includes(f); }));
 
 /* ---- (1) Luyện Gõ thời gian thực ---- */

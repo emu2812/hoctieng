@@ -26,7 +26,7 @@ const SWEEPS = [
   { id: "H1", name: "RR -하다: không giữ ㅎ sau phụ âm tắc", clause: "NIKL 표준 발음법 제12항 1 + [붙임 1] + 제12항 4: 받침 ㅎ + ㄱ/ㄷ/ㅈ → ㅋ/ㅌ/ㅊ (좋다 [조타]); 받침 ㄱ/ㄷ/ㅂ/ㅈ + ㅎ → ㅋ/ㅌ/ㅍ/ㅊ (따뜻하다 [따뜨타다], 먹히다 [머키다]); ㅎ trước nguyên âm thì rụng (좋아요 [조아요]). RR động từ/tính từ ghi theo phát âm, không giữ h. (Quy tắc danh từ giữ h là chính tả RR — xem H4, không phải luật phát âm.)" },
   { id: "H2", name: "Prose 'X đọc Y': RR dạy trong câu chữ phải theo cùng luật", clause: "NIKL 표준 발음법 제12항 (như H1) — áp cho mọi chỗ dạy cách đọc, kể cả trường use/err." },
   { id: "H3", name: "RR TP không chứa 'th'/'ts'", clause: "국어의 로마자 표기법 (문체부 고시 제2000-8호, sửa đổi 제2014-42호): ㅌ=t, ㅊ=ch, ㅆ=ss, ㅈ=j; RR không có tổ hợp 'th'/'ts'." },
-  { id: "H4", name: "축하: RR thẻ từ danh từ giữ ㅎ → chukha", clause: "HAI LUẬT RIÊNG BIỆT, không lẫn: (a) CHÍNH TẢ RR — 국어의 로마자 표기법: 체언 (danh từ/đại từ/số từ) giữ 'h' sau ㄱ/ㄷ/ㅂ (축하 chukha, 입학 iphak, 역할 yeokhal, 맏형 mathyeong); (b) PHÁT ÂM — NIKL 표준 발음법 제12항 [붙임 1]: danh từ vẫn biến âm như thường (축하 [추카], 입학 [이팍]) — KHÔNG có ngoại lệ danh từ trong phát âm. Sweep H4 chỉ kiểm trường RR của thẻ danh từ; trường dạy cách đọc (read/rom trong bài dạy) ghi theo phát âm thì 'chuka' là ĐÚNG, không được flag." },
+  { id: "H4", name: "축하: RR danh từ giữ ㅎ → chukha ở mọi trường rr", clause: "HAI LUẬT RIÊNG BIỆT, không lẫn: (a) CHÍNH TẢ RR — 국어의 로마자 표기법: 체언 (danh từ/đại từ/số từ) giữ 'h' sau ㄱ/ㄷ/ㅂ (축하 chukha, 입학 iphak, 역할 yeokhal, 맏형 mathyeong) — áp cho MỌI trường rr, kể cả ví dụ bài dạy biến âm (quy ước TP_SANDHI: rr = RR của mặt chữ, vd 학교 hakgyo dù đọc [학꾜]); (b) PHÁT ÂM — NIKL 표준 발음법 제12항 [붙임 1]: danh từ vẫn biến âm như thường (축하 [추카], 입학 [이팍]) — KHÔNG có ngoại lệ danh từ trong phát âm; 'chuka' chỉ đúng làm RR của dạng đọc [추카], vd trong phương án quiz '추카 (chuka)', không bao giờ làm rr của từ 축하." },
   { id: "H5", name: "15 dạng sai mức câu (hồi quy theo bảng audit §4.1.3)", clause: "NIKL 표준 발음법 제12항 [붙임 1] (ㄱ/ㄷ/ㅂ/ㅈ + ㅎ → ㅋ/ㅌ/ㅍ/ㅊ), 제12항 2 (ㅎ+ㅅ → ㅆ: 좋습니다 [조씀니다]), 제12항 [붙임 2] (ㅅ/ㅈ/ㅊ/ㅌ đọc thành ㄷ rồi + ㅎ → ㅌ: 첫해 [처태], mẫu 낮 한때 [나탄때])." },
   { id: "I1", name: "IPA dùng ɹ, không dùng r thường", clause: "Chuẩn IPA quốc tế + quyết Linh 13/12/2026 (phiên âm nào chuẩn quốc tế thì lấy như thế): phụ âm /r/ tiếng Anh là ɹ." },
   { id: "I2", name: "IPA TC không dùng ký hiệu Anh /ɒ|əʊ/; module đủ 43 âm", clause: "Quyết Linh 13:28 19/12: giọng chuẩn mục tiêu là Mỹ (American); /ɒ/ (AmE /ɑ/) và /əʊ/ (AmE /oʊ/) là ký hiệu Anh. /ɪə|eə|ʊə/ KHÔNG flag (dãy hợp lệ qua ranh giới âm tiết trong AmE: client/dial/loyal/violation). PH_WORDS_TC = 19 nguyên âm + 24 phụ âm = 43, khớp nhãn '43 âm'." },
@@ -43,14 +43,14 @@ check("SP-2: mọi sweep đều có dẫn chiếu điều khoản chuẩn", SWEE
 /* ---------- Vị từ (predicate) thuần — dùng chung cho runtime + fixture ---------- */
 function verbRRBad(korean, rr) { return typeof korean === "string" && /하다$/.test(korean) && typeof rr === "string" && /(kh|ph|th)/.test(rr); }
 function hadaRRHasBad(rr) { return typeof rr === "string" && /(kh|ph|th)ada\b/.test(rr); }
-/* H4 — hai luật riêng (SP-2, đính chính 19/12): (a) CHÍNH TẢ RR: thẻ từ danh từ giữ h
-   sau ㄱ/ㄷ/ㅂ → 축하 chukha; (b) PHÁT ÂM: danh từ vẫn biến âm theo 제12항 [붙임 1] →
-   [추카], nên rr trong ví dụ bài dạy ghi theo phát âm ("chuka") là ĐÚNG, không flag.
-   Vị từ nhận cả path: chỉ flag trường RR của THẺ TỪ; ví dụ trong bài dạy
-   (path chứa .examples[N]) không flag. */
+/* H4 — hai luật riêng (SP-2, đính chính 26/12): (a) CHÍNH TẢ RR: danh từ giữ h
+   sau ㄱ/ㄷ/ㅂ → 축하 chukha — áp cho MỌI trường rr, kể cả ví dụ bài dạy biến âm
+   (quy ước TP_SANDHI: rr = RR của mặt chữ, như 학교 hakgyo dù đọc [학꾜]);
+   (b) PHÁT ÂM: danh từ vẫn biến âm theo 제12항 [붙임 1] → [추카] — 'chuka'
+   chỉ đúng làm RR của dạng đọc (vd phương án quiz '추카 (chuka)'), không
+   bao giờ làm rr của từ 축하. Vị từ không miễn trừ path .examples nữa. */
 function h4RRBad(path, ko, rr) {
   if (ko !== "축하" || rr !== "chuka") return false;
-  if (/\.examples\[\d+\]/.test(path)) return false; // rr dạy phát âm trong ví dụ bài dạy
   return true;
 }
 function rrHasTH(rr) { return typeof rr === "string" && /th/.test(rr); }
@@ -100,7 +100,7 @@ const RIGHT_SENT = ["yeyakago", "kkaekkeutaeyo", "saenggakamnida", "yeyakasigess
 check("Hồi quy H1: 43 dạng sai -하다 đều bị bắt", WRONG_CARDS.every(r => verbRRBad("악화하다", r)), "không bắt: " + WRONG_CARDS.filter(r => !verbRRBad("악화하다", r)).join(","));
 check("Hồi quy H1: 43 dạng đúng -하다 không bị bắt oan", RIGHT_CARDS.every(r => !verbRRBad("악화하다", r)), "bắt oan: " + RIGHT_CARDS.filter(r => verbRRBad("악화하다", r)).join(","));
 check("Hồi quy H5: 9 dạng sai mức câu đều nằm trong danh sách literal", WRONG_SENT.length === 9, "");
-check("Hồi quy H4: RR thẻ từ 'chuka' sai (phải chukha); 'chuka' trong ví dụ dạy phát âm đúng", h4RRBad("TP_VOCAB[0].r", "축하", "chuka") === true && h4RRBad("TP_VOCAB[0].r", "축하", "chukha") === false && h4RRBad("TP_SANDHI[4].examples[1].rr", "축하", "chuka") === false, "h4RRBad phải phân biệt trường RR thẻ từ với trường dạy phát âm");
+check("Hồi quy H4: RR 'chuka' sai ở mọi trường rr (thẻ từ lẫn ví dụ bài dạy); 'chukha' đúng", h4RRBad("TP_VOCAB[0].r", "축하", "chuka") === true && h4RRBad("TP_VOCAB[0].r", "축하", "chukha") === false && h4RRBad("TP_SANDHI[4].examples[1].rr", "축하", "chuka") === true && h4RRBad("TP_SANDHI[4].examples[1].rr", "축하", "chukha") === false, "h4RRBad phải bắt 'chuka' ở mọi trường rr của 축하");
 
 /* ---------- Fixture: cùng vị từ trên dữ liệu ĐÃ SỬA ĐÚNG → phải PASS hết ---------- */
 if (process.env.P0_SWEEP_FIXTURE === "corrected") {
@@ -108,7 +108,7 @@ if (process.env.P0_SWEEP_FIXTURE === "corrected") {
   function fxCheck(name, ok, extra) { fx.push([name, ok, extra]); }
   fxCheck("FX H1: RR đúng không chứa kh/ph/th", RIGHT_CARDS.every(r => !hadaRRHasBad(r)));
   fxCheck("FX H1b: thẻ -하다 đúng qua verbRRBad", RIGHT_CARDS.every((r, i) => !verbRRBad("따뜻하다", r)));
-  fxCheck("FX H4: RR thẻ từ 축하 = chukha qua; 'chuka' trong ví dụ dạy phát âm không bị bắt", !h4RRBad("TP_VOCAB[0].r", "축하", "chukha") && !h4RRBad("TP_SANDHI[4].examples[1].rr", "축하", "chuka"));
+  fxCheck("FX H4: RR 축하 = chukha qua ở cả thẻ từ lẫn ví dụ bài dạy", !h4RRBad("TP_VOCAB[0].r", "축하", "chukha") && !h4RRBad("TP_SANDHI[4].examples[1].rr", "축하", "chukha"));
   fxCheck("FX Q1: quiz 4 lựa chọn qua", !quizOptionsBad(4));
   fxCheck("FX S2: 长 đúng [撇,横,竖提,捺]", !changStrokeBad("长", ["撇", "横", "竖提", "捺"]));
   fxCheck("FX S2b: 怅 đúng vị trí 6 = 竖提", !changStrokeBad("怅", ["点", "点", "竖", "撇", "横", "竖提", "捺"]));
@@ -205,10 +205,11 @@ check("H3a: không có 'th' trong trường RR TP (0 lỗi)", h3th.length === 0,
 check("H3b: không có 'jotseumnida' (đúng joseumnida) (0 lỗi)", h3jot.length === 0,
   "violations=" + h3jot.length + " | " + h3jot.slice(0, 5).map(f => f.path + "=" + f.rr).join(" ; "));
 
-/* ---------- H4: RR thẻ từ danh từ 축하 = chukha (SP-2: chỉ kiểm trường RR của thẻ từ;
-   rr trong ví dụ bài dạy ghi theo phát âm [추카] ("chuka") là ĐÚNG, không flag) ---------- */
+/* ---------- H4: RR danh từ 축하 = chukha ở mọi trường rr (SP-2, đính chính 26/12:
+   quy ước TP_SANDHI: rr = RR của mặt chữ, như 학교 hakgyo dù đọc [학꾜];
+   'chuka' chỉ đúng làm RR của dạng đọc [추카], vd phương án quiz '추카 (chuka)') ---------- */
 const chukhaBad = rrFields.filter(f => h4RRBad(f.path, f.ko, f.rr));
-check("H4: RR thẻ từ danh từ 축하 = chukha (phát âm [추카] trong bài dạy không flag)", chukhaBad.length === 0,
+check("H4: RR danh từ 축하 = chukha ở mọi trường rr (thẻ từ + ví dụ bài dạy)", chukhaBad.length === 0,
   "violations=" + chukhaBad.length + " | " + chukhaBad.slice(0, 3).map(f => f.path + "=" + f.rr).join(" ; "));
 
 /* ---------- H5: 15 dạng sai mức câu (literal hồi quy) ---------- */
@@ -249,7 +250,7 @@ try { tcKeys = Object.keys(w.PH_WORDS_TC || {}).length; } catch (e) {}
 check("I2b: module phát âm TC đủ 43 âm như nhãn '43 âm'", tcKeys === 43, "PH_WORDS_TC keys=" + tcKeys);
 
 /* ---------- S1/S2/S3: nét chữ Hán ---------- */
-const STROKE_ALLOW = ["横", "竖", "撇", "捺", "点", "提", "横折", "横撇", "横钩", "竖钩", "竖提", "竖弯", "竖折", "斜钩", "卧钩", "弯钩", "横折钩", "横折提", "横折弯钩", "横斜钩", "撇折", "横折折撇", "横折折折钩", "竖折折钩", "撇点", "竖弯钩", "竖折弯钩"];
+const STROKE_ALLOW = ["横", "竖", "撇", "捺", "点", "提", "横折", "横撇", "横钩", "竖钩", "竖提", "竖弯", "竖折", "竖折撇", "斜钩", "卧钩", "弯钩", "横折钩", "横折提", "横折弯钩", "横斜钩", "撇折", "横折折撇", "横折折折钩", "竖折折钩", "撇点", "竖弯钩", "竖折弯钩"]; /* SUA 26/12 v320 GA-fix: +竖折撇 (GF 2001-2001 §7 5.18 — ten net chuan, xuat hien o 转; khop ALLOWED o test_v214_c_strokes.js) */
 const s1Bad = [];
 strokeEntries.forEach(({ st }, han) => {
   (st || []).forEach(nm => { if (STROKE_ALLOW.indexOf(nm) < 0) s1Bad.push({ han, nm }); });
@@ -364,11 +365,13 @@ allStrings.forEach(({ s }) => {
 });
 check("RAW: text thô không có bản sao chết của lỗi ㅎ (raw == runtime)", rawHada.n === runtimeHada,
   "raw=" + rawHada.n + " runtime=" + runtimeHada + " | " + rawHada.hits.join(" ; "));
-/* RAW "chuka" (SP-2): "chuka" chỉ đúng ở đúng 1 chỗ — rr trong ví dụ bài dạy biến âm
-   TP_SANDHI[4].examples[1], ghi theo phát âm [추카]. RR thẻ từ danh từ phải là
-   "chukha" (H4 bắt). Mọi lần xuất hiện thêm ngoài 1 lần này = lỗi. */
+/* RAW "chuka" (SP-2, đính chính 26/12): chuỗi RR "chuka" cho 축하 không còn đúng
+   ở đâu nữa — rr của từ 축하 (thẻ từ lẫn ví dụ bài dạy) phải là "chukha".
+   'chuka' chỉ còn đúng trong phương án quiz '추카 (chuka)' (RR của dạng đọc),
+   mà regex /"chuka"/ không khớp vì trước chuka là '(' chứ không phải '"'.
+   Mọi lần xuất hiện "chuka" = lỗi. */
 const rawChuka = (cnSrc.match(/"chuka"/g) || []).length + (contentSrc.match(/"chuka"/g) || []).length;
-check("RAW: 'chuka' chỉ còn đúng 1 lần hợp lệ (rr dạy phát âm [추카])", rawChuka === 1, "raw chuka=" + rawChuka);
+check("RAW: không còn chuỗi RR \"chuka\" cho 축하 (chỉ còn '추카 (chuka)' trong quiz)", rawChuka === 0, "raw chuka=" + rawChuka);
 
 console.log("TONG " + total + " PASS " + (total - fails) + " FAIL " + fails);
 process.exit(fails ? 1 : 0);

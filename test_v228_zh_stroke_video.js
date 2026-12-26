@@ -1,7 +1,7 @@
 /* v228: muc "Thu tu net" tu render cho bai Viet chu ZH (mirror TP, QT-05/QT-26).
-   Do buoc 0 (scratch-v228/measure.json): ZH_STROKES 2115 chu (SUA 21/11 v229: 439 -> 2115), ZH_WRITE_VIDEOS
-   2109 chu co video mau YouTube da kiem chung; 6 chu chua co video
-   (之 俚 忐 忑 素 霾 — tim 3 vong khong ra video tung chu). (SUA 24/11 v248) Du lieu net toan
+   Do buoc 0 (scratch-v228/measure.json): ZH_STROKES 2120 chu (SUA 21/11 v229: 439 -> 2115), ZH_WRITE_VIDEOS
+   2119 chu co video mau YouTube da kiem chung; 1 chu chua co video
+   (之 — tim 3 vong v248 + 2 vong 26/12 khong ra video tung chu). (SUA 24/11 v248; SUA 26/12: 2115->2120 do +5 muc net S2-1/S2-3, 2109->2119 do +10 video) Du lieu net toan
    ven: 0 muc st!=d, 0 path `d` loi.
    Thay doi v228 (index.html, khong dong ZH_STROKES/ZH_WRITE_VIDEOS):
    (1) ham moi zhStrokeOrderSVG(e, opts) — mirror tpStrokeOrderSVG (v210):
@@ -11,17 +11,17 @@
        che do Viet tu tri nho): SVG + danh sach ten net tieng Viet
        (zhStrokeNameVi) + nut #zhOrderPrev/#zhOrderNext/#zhOrderAll;
    (3) text "439 chữ — sẽ bổ sung dần" -> "2.115 chữ — mỗi chữ đều có sơ đồ
-       thứ tự nét (2.109 chữ có video mẫu; 6 chữ chưa có: 之 俚 忐 忑 素 霾)" (2 cho, van dung 3 lan "2.115 chữ"); (SUA 24/11 v248)
+       thứ tự nét (2.114 chữ có video mẫu; 1 chữ chưa có: 之)" (2 cho, van dung 3 lan "2.115 chữ"); (SUA 24/11 v248; SUA 26/12)
    (4) tin nhan no-video doi duoi thanh "— xem sơ đồ thứ tự nét ở dưới...".
    KHONG lam hoat hinh tu chay (lenh Bui 27/10/2026 bo hoat hinh net ve;
    E1 test_zh_modules_4 cam nut Phat/Tam dung/Phat lai). KHONG bia ID
-   YouTube, KHONG xoa 2109 video da kiem chung.
-   Kiem: (a) cache v228 + chuoi cam QT-09 = 0; (b) dem 2115/2109/6 (SUA 24/11 v248) + text
-   "2.115 chữ" x3; (c) zhStrokeOrderSVG render that qua jsdom (du N path dung
+   YouTube, KHONG xoa 2119 video da kiem chung.
+   Kiem: (a) cache v228 + chuoi cam QT-09 = 0; (b) dem 2120/2119/1 (SUA 24/11 v248; SUA 26/12) + text
+   "2.120 chữ" x3; (c) zhStrokeOrderSVG render that qua jsdom (du N path dung
    `d` theo thu tu, badge, mo); (d) bai 之 (khong video): khong iframe, co
    muc Thu tu net 4 net, bam Nét tiếp theo tang shown; (e) bai 人 (co video):
    iframe Yhihx--4_-Q + co muc Thu tu net, khong nut cam E1; (f) che do
-   Viet tu tri nho: KHONG co muc Thu tu net; (g) toan ven du lieu 2115 muc;
+   Viet tu tri nho: KHONG co muc Thu tu net; (g) toan ven du lieu 2120 muc;
    (h) TP parity: tpStrokeOrderSVG van dung; (i) ten net tieng Viet.
    Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v228_zh_stroke_video.js
    tai ~/workspace/ielts-rebuild */
@@ -119,8 +119,8 @@ function openZhStroke(w, han, extra) {
   /* ============ A: cache + chuoi cam ============ */
   console.log("\n== A: cache + chuoi cam ==");
   {
-    check("A1 sw.js CACHE_VERSION = ielts-cache-v332; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v332"/.test(swSrc));
-    check("A2 sw.js chi co 1 ten cache v269 (khong con v268) (SUA 21/11 v229: am phu dinh doi v227 -> v228); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v332/g) || []).length === 1);
+    check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v333"/.test(swSrc));
+    check("A2 sw.js chi co 1 ten cache v269 (khong con v268) (SUA 21/11 v229: am phu dinh doi v227 -> v228); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v333/g) || []).length === 1);
     const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec"+"2") < 0);
     check("A3 chuỗi cấm QT-09 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
   }
@@ -131,15 +131,15 @@ function openZhStroke(w, han, extra) {
     const { w } = loadWindow();
     const zs = w.eval("ZH_STROKES");
     const mv = w.eval("ZH_WRITE_VIDEOS");
-    check("B1 ZH_STROKES = 2115 chu (SUA 21/11 v229: 439 -> 2115, +1676 chu HSK2-6)", Array.isArray(zs) && zs.length === 2115, "found " + (zs && zs.length));
-    check("B2 ZH_WRITE_VIDEOS = 2109 muc (SUA 24/11 v248: +2079 video da kiem chung, khong bia ID)", mv && Object.keys(mv).length === 2109, "found " + (mv && Object.keys(mv).length));
+    check("B1 ZH_STROKES = 2120 chu (SUA 21/11 v229: 439 -> 2115, +1676 chu HSK2-6; SUA 26/12: 2115->2120, +5 chu S2-1/S2-3)", Array.isArray(zs) && zs.length === 2120, "found " + (zs && zs.length));
+    check("B2 ZH_WRITE_VIDEOS = 2119 muc (SUA 24/11 v248: +2079 video da kiem chung, khong bia ID; SUA 26/12: +10 video)", mv && Object.keys(mv).length === 2119, "found " + (mv && Object.keys(mv).length));
     const missing = zs.filter(e => !mv[e.han]);
-    check("B3 6 chu chua co video mau (2115-2109) (SUA 24/11 v248)", missing.length === 6, "found " + missing.length);
-    check("B4 6 chu thieu dung la 之 俚 忐 忑 素 霾 (SUA 24/11 v248: tim 3 vong khong ra video tung chu)",
-      missing.map(e => e.han).sort().join("") === "之俚忐忑素霾", "found " + missing.map(e => e.han).join(","));
-    check("B5 index.html: \"2.117 chữ\" dung 3 cho + \"2.115 chữ\" dung 3 cho (trong nhan moi) (SUA 05/12 v284 v284-18: 2.115->2.117 chu Han rieng biet; SUA 21/11 v229: 439 -> 2115; SUA v304 S2: +1 \"2.115 chữ\" o tieu de nhom Viet Luyen tap), khong con \"370 chữ\"",
-      (htmlSrc.match(/2.117 chữ/g) || []).length === 3 && (htmlSrc.match(/2.115 chữ/g) || []).length === 3 && (htmlSrc.match(/370 chữ/g) || []).length === 0,
-      "2117x" + (htmlSrc.match(/2.117 chữ/g) || []).length + " 2115x" + (htmlSrc.match(/2.115 chữ/g) || []).length + " 370x" + (htmlSrc.match(/370 chữ/g) || []).length);
+    check("B3 1 chu chua co video mau (2120-2119) (SUA 26/12)", missing.length === 1, "found " + missing.length);
+    check("B4 1 chu thieu dung la 之 (SUA 26/12: tim them 2 vong, chi con 之)",
+      missing.map(e => e.han).sort().join("") === "之", "found " + missing.map(e => e.han).join(","));
+    check("B5 index.html: \"2.121 chữ\" dung 3 cho + \"2.120 chữ\" dung 3 cho (trong nhan moi) (SUA 05/12 v284 v284-18: 2.115->2.117 chu Han rieng biet; SUA 21/11 v229: 439 -> 2115; SUA v304 S2: +1 \"2.115 chữ\" o tieu de nhom Viet Luyen tap; SUA 26/12: 2117->2121, 2115->2120), khong con \"370 chữ\"",
+      (htmlSrc.match(/2.121 chữ/g) || []).length === 3 && (htmlSrc.match(/2.120 chữ/g) || []).length === 3 && (htmlSrc.match(/370 chữ/g) || []).length === 0,
+      "2121x" + (htmlSrc.match(/2.121 chữ/g) || []).length + " 2120x" + (htmlSrc.match(/2.120 chữ/g) || []).length + " 370x" + (htmlSrc.match(/370 chữ/g) || []).length);
     check("B6 ham moi zhStrokeOrderSVG + zhStrokeStart co mat trong index.html",
       typeof w.eval("zhStrokeOrderSVG") === "function" && typeof w.eval("zhStrokeStart") === "function");
   }
@@ -233,7 +233,7 @@ function openZhStroke(w, han, extra) {
       (txt(w, "#app") || "").includes("Tổng số nét: 4"));
   }
 
-  /* ============ G: toan ven du lieu 2115 muc ============ */
+  /* ============ G: toan ven du lieu 2120 muc ============ */
   console.log("\n== G: toan ven du lieu ==");
   {
     const { w } = loadWindow();
@@ -243,7 +243,7 @@ function openZhStroke(w, han, extra) {
     check("G2 moi path `d` chi co M/L/Q + so, toa do 0-100",
       zs.every(e => e.d.every(d => /^[MLQ0-9,.\s-]+$/.test(d) && d.replace(/[MLQ]/g, " ").trim().split(/[\s,]+/).filter(Boolean).every(n => { const v = Number(n); return !isNaN(v) && v >= 0 && v <= 100; }))));
     check("G3 han khong trung, moi chu 1 ky tu",
-      new Set(zs.map(e => e.han)).size === 2115 && zs.every(e => e.han.length === 1));
+      new Set(zs.map(e => e.han)).size === 2120 && zs.every(e => e.han.length === 1));
     check("G4 moi chu co pinyin + nghia + nguon tu kho",
       zs.every(e => e.py && e.vi && e.src));
     const ri = w.eval("zhStrokeByHan('日')");
@@ -263,10 +263,10 @@ function openZhStroke(w, han, extra) {
     w.eval("state.track='zh'; go('practice')");
     /* SUA 13/12 v300 N4: the Viet chu #zhStrokeCard o cum G3 bi park luc mo tab — mo cum truoc roi moi doc. */
     (function () { var c = w.document.querySelector('#app details.g1-cluster[data-g6="G3"]'); if (c && !c.open) { c.open = true; c.dispatchEvent(new w.Event("toggle")); } })();
-    check("H3 card Viet chu ghi dung pham vi moi v284-18 ('2.117 chữ — 2.115 chữ có sơ đồ thứ tự nét', chu 〇 khong net + chu 姻 chua co so do) (SUA 05/12 v284 v284-18; SUA 21/11 v229)",
-      (txt(w, "#zhStrokeCard") || "").includes("2.117 chữ — 2.115 chữ có sơ đồ thứ tự nét (2.109 chữ có video mẫu; 6 chữ chưa có: 之 俚 忐 忑 素 霾; chữ 〇 không có nét nên không có sơ đồ/video; chữ 姻 chưa có sơ đồ/video, bổ sung đợt sau)"));
-    check("H4 danh sach viet chu van du 2115 nut (SUA 21/11 v229)",
-      qa(w, "[data-zhstroke-list]").length === 2115, "found " + qa(w, "[data-zhstroke-list]").length);
+    check("H3 card Viet chu ghi dung pham vi moi v284-18 ('2.121 chữ — 2.120 chữ có sơ đồ thứ tự nét', chu 〇 khong net) (SUA 05/12 v284 v284-18; SUA 21/11 v229; SUA 26/12: 2117->2121, 2115->2120, 姻 da co so do/video)",
+      (txt(w, "#zhStrokeCard") || "").includes("2.121 chữ — 2.120 chữ có sơ đồ thứ tự nét (2.119 chữ có video mẫu; 1 chữ chưa có: 之; chữ 〇 không có nét nên không có sơ đồ/video)"));
+    check("H4 danh sach viet chu van du 2120 nut (SUA 21/11 v229; SUA 26/12: 2115->2120)",
+      qa(w, "[data-zhstroke-list]").length === 2120, "found " + qa(w, "[data-zhstroke-list]").length);
   }
 
   console.log("\nTONG v228 ZH stroke video: " + (total - fails) + " PASS, " + fails + " FAIL");

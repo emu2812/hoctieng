@@ -122,7 +122,7 @@ check("A06 2 bo diagram moi (D1 7.5+ va D2 6.0)", newDiag.length === 2 &&
 const vocab = C.vocab;
 check("A07 vocab 574 bo (SUA 19/12 v308: 423->574 do Đợt A +151 bộ từ lõi EN)", vocab.length === 574);
 const totalCards = vocab.reduce((a, s) => a + (s.cards || []).length, 0);
-check("SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; A08 tong the 13800 (SUA 19/12 v308: 8552->13783 do Đợt A +5.231 thẻ từ lõi EN; SUA 06/12 v285: EN +2 the billion/one million bo 421; SUA 07/12 v286: 8592->8532 theo runtime nhap; SUA 23/12 v315 F5a: 13783->13785 do +2 the recess (bo 53, idx 5, content.js) + speciality (bo 563, idx 7)", totalCards === 13800, totalCards);
+check("SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; A08 tong the 13801 (SUA 19/12 v308: 8552->13783 do Đợt A +5.231 thẻ từ lõi EN; SUA 06/12 v285: EN +2 the billion/one million bo 421; SUA 07/12 v286: 8592->8532 theo runtime nhap; SUA 23/12 v315 F5a: 13783->13785 do +2 the recess (bo 53, idx 5, content.js) + speciality (bo 563, idx 7)", totalCards === 13801, totalCards);
 check("A09 bo 421 co 32 the; SUA 06/12 v285: bo 421 +2 the billion/one million", (vocab[421].cards || []).length === 32);
 const wantWords = ["million", "twenty-first", "twenty-second", "twenty-third", "twenty-fourth", "twenty-fifth", "twenty-sixth", "twenty-seventh", "twenty-eighth", "twenty-ninth"];
 const have421 = new Set((vocab[421].cards || []).map(c => String(c.w).toLowerCase()));

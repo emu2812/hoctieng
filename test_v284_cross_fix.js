@@ -100,7 +100,10 @@ if (ibt1r.length >= 24) {
     /\( ㉠ \)/.test(q23.passage || "") && /\( ㉣ \)/.test(q23.passage || "") && q23.a === 2);
 }
 
-// ================= v284-05b: E6 — TP_MOCK2_L Q3 bieu do =================
+// ================= v284-05b: E6 — TP_MOCK2_L Q3 bieu do THAT ky 60 =================
+// SUA 26/12: Q3 tu soan (thoi tiet: bui min 10 / nang 12 / may 8) thay bang cau
+// bieu do THAT de thi TOPIK II ky 60 (29/11/2018) — anh 4 bieu do that,
+// transcript that + dap an chinh thuc ④. Pin cu (thoi tiet) da bo.
 const mock2l = w.TP_MOCK2_L || [];
 check("05b TP_MOCK2_L du 50 cau", Array.isArray(mock2l) && mock2l.length === 50, "len=" + (mock2l && mock2l.length));
 if (mock2l.length >= 3) {
@@ -108,31 +111,37 @@ if (mock2l.length >= 3) {
   check("05b Q3 hoi chon DO PHEO (도표), khong con tranh thoi tiet",
     (q3.q || "").includes("도표") && !(q3.q || "").includes("그림을 고르십시오"),
     q3.q);
-  check("05b Q3 script co du 3 so: 열흘 (10) / 열두 날 (12) / 여드레 (8)",
-    (q3.script || "").includes("열흘이었습니다") &&
-    (q3.script || "").includes("열두 날이었고") &&
-    (q3.script || "").includes("여드레였습니다"));
-  check("05b Q3 script noi thang truoc tang 4 ngay (bay so 6)",
-    (q3.script || "").includes("지난달보다 나흘이 늘었습니다"));
+  check("05b Q3 ghi ro nguon de that ky 60",
+    (q3.q || "").includes("Đề thật dùng biểu đồ thật") && (q3.q || "").includes("kỳ 60"),
+    q3.q);
+  check("05b Q3 script la transcript that ky 60: 1시간 70% / 1시간 30분 20% / 1시간 미만 10% + thu hang hoat dong",
+    (q3.script || "").includes("한 시간이 70%였고") &&
+    (q3.script || "").includes("한 시간 삼십 분은 20%") &&
+    (q3.script || "").includes("한 시간 미만은 10%였습니다") &&
+    (q3.script || "").includes("'동료와 차 마시기'가 가장 많았으며") &&
+    (q3.script || "").includes("'산책하기', '낮잠 자기'가 뒤를 이었습니다"));
+  check("05b Q3 co img bieu do that + file ton tai tren dia",
+    q3.img === "assets/topik/mock2-l3-chart-60th.webp" && fs.existsSync(path.join(DIR, q3.img)),
+    "img=" + (q3.img || ""));
   // (LƯU Ý: loader xoay vị trí lựa chọn bằng rot() + remap a, nên pin phải
   //  kiểm tra theo o[a] và theo tập hợp, KHÔNG theo vị trí 0..3 trong file.)
-  check("05b Q3 dap an dung o[a] khop ca 3 so 10/12/8",
-    (q3.o || [])[q3.a] === "미세먼지가 심한 날 10일, 맑은 날 12일, 흐린 날 8일을 보여 주는 도표이다.",
+  check("05b Q3 dap an dung o[a] la ④번 도표 (dap an chinh thuc ky 60)",
+    (q3.o || [])[q3.a] === "④번 도표",
     "a=" + q3.a + " o[a]=" + ((q3.o || [])[q3.a] || ""));
-  check("05b Q3 tap 4 lua chon du ca 3 lua chon nhieu (6일 / hoan doi 8-12 / 14일)",
+  check("05b Q3 tap 4 lua chon la 4 so bieu do ①-④",
     JSON.stringify([...(q3.o || [])].sort()) === JSON.stringify([
-      "미세먼지가 심한 날 10일, 맑은 날 12일, 흐린 날 8일을 보여 주는 도표이다.",
-      "미세먼지가 심한 날 6일, 맑은 날 12일, 흐린 날 8일을 보여 주는 도표이다.",
-      "미세먼지가 심한 날 10일, 맑은 날 8일, 흐린 날 12일을 보여 주는 도표이다.",
-      "미세먼지가 심한 날 14일, 맑은 날 12일, 흐린 날 8일을 보여 주는 도표이다."].sort()));
-  check("05b Q3 why trich du 3 so goc + giai thich ca 3 bay (theo noi dung, khong theo vi tri)",
-    (q3.why || "").includes("열흘 (10 ngày)") &&
-    (q3.why || "").includes("열두 날 (12 ngày)") &&
-    (q3.why || "").includes("여드레 (8 ngày)") &&
-    (q3.why || "").includes("chỉ biểu đồ ghi 10일, 12일, 8일 khớp cả 3 số") &&
-    (q3.why || "").includes("6 + 4 = 10") &&
-    (q3.why || "").includes("hoán đổi") &&
-    (q3.why || "").includes("10 + 4"));
+      "①번 도표",
+      "②번 도표",
+      "③번 도표",
+      "④번 도표"].sort()));
+  check("05b Q3 why giai dung so lieu that + thu hang (theo noi dung, khong theo vi tri)",
+    (q3.why || "").includes("1위 동료와 차 마시기") &&
+    (q3.why || "").includes("2위 산책하기") &&
+    (q3.why || "").includes("3위 낮잠 자기") &&
+    (q3.why || "").includes("1시간 70%") &&
+    (q3.why || "").includes("1시간 30분 20%") &&
+    (q3.why || "").includes("1시간 미만 10%") &&
+    (q3.why || "").includes("Đáp án chính thức đề thi TOPIK II kỳ 60: ④"));
 }
 
 // ================= v284-05c: caveat IBT II =================
@@ -223,9 +232,9 @@ const L14 = {
   tc: dupCount(w.TC_VOCAB, (c) => c.w, (c) => c.vi),
   tp: dupCount(w.TP_VOCAB, (c) => c.w, (c) => c.vi),
 };
-check("SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; SUA 23/12 v315 F4: 429/8.916->460/10.373 do +31 bo/+1.457 the NIKL; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; 01 so bo/the khong doi (SUA 19/12 v308: EN 423/8552 -> 574/13783, ZH 9649 -> 9650, TC 381/5473 -> 469/6497 -> 469/6154 -> 469/6226 (SUA 20/12 v308 Đợt C C2: +72 thẻ 9 bộ mỏng lên 10 thẻ/bộ; SUA 20/12 v308 Dot B G2-TC: xoa 343 the trung), TP 324/4865 -> 427/8807 do Đợt A; SUA 20/12 V-BB-3: 427/8807->428/8896; SUA 05/12 v284 tich hop: EN +11 the so dem/shambles v284-08/09, TC +4 the v284-24, TP +11 the so thu tu v284-25; ZH khong doi); SUA 06/12 v285: v285: EN 8590->8592, ZH 9646->9647, TC 5706->5708 (pin dem nhom (a)); SUA 07/12 v286: EN 8592->8532, TC 5708->5473 theo runtime nhap; SUA 08/12 v287 F-D B16: TP 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: TP 4854->4848 (L14 drop 6 the TP trung khoang trang); SUA 14/12 v301 DU-C-13: ZH 9647->9649 (+2 thẻ 一千 HSK1 / 一万 HSK2)",
-  L14.en.sets === 574 && L14.en.cards === 13800 && L14.zh.sets === 441 && L14.zh.cards === 9650 && /* SUA 15/12 v303 L-08: EN 422/8532->423/8552 do bo 24 doi thanh bo chao hoi + bo cu doi thanh bo phu 422 */
-  L14.tc.sets === 469 && L14.tc.cards === 6227 && L14.tp.sets === 460 && L14.tp.cards === 10373,
+check("SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 26/12 v320: 6.227->6.228 do +1 the tour (V-US9); SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; SUA 23/12 v315 F4: 429/8.916->460/10.373 do +31 bo/+1.457 the NIKL; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; 01 so bo/the khong doi (SUA 19/12 v308: EN 423/8552 -> 574/13783, ZH 9649 -> 9650, TC 381/5473 -> 469/6497 -> 469/6154 -> 469/6226 (SUA 20/12 v308 Đợt C C2: +72 thẻ 9 bộ mỏng lên 10 thẻ/bộ; SUA 20/12 v308 Dot B G2-TC: xoa 343 the trung), TP 324/4865 -> 427/8807 do Đợt A; SUA 20/12 V-BB-3: 427/8807->428/8896; SUA 05/12 v284 tich hop: EN +11 the so dem/shambles v284-08/09, TC +4 the v284-24, TP +11 the so thu tu v284-25; ZH khong doi); SUA 06/12 v285: v285: EN 8590->8592, ZH 9646->9647, TC 5706->5708 (pin dem nhom (a)); SUA 07/12 v286: EN 8592->8532, TC 5708->5473 theo runtime nhap; SUA 08/12 v287 F-D B16: TP 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: TP 4854->4848 (L14 drop 6 the TP trung khoang trang); SUA 14/12 v301 DU-C-13: ZH 9647->9649 (+2 thẻ 一千 HSK1 / 一万 HSK2)",
+  L14.en.sets === 574 && L14.en.cards === 13801 && L14.zh.sets === 441 && L14.zh.cards === 9650 && /* SUA 15/12 v303 L-08: EN 422/8532->423/8552 do bo 24 doi thanh bo chao hoi + bo cu doi thanh bo phu 422 */
+  L14.tc.sets === 469 && L14.tc.cards === 6228 && L14.tp.sets === 460 && L14.tp.cards === 10373,
   JSON.stringify(L14));
 check("01 nhom trung tho giam: EN 443, ZH 188, TC 261, TP 549 (SUA 25/12 v318 GA-fix: ZH 193->188 do 5 nhom dong nghia GIA tan khi v318 ZH them hau to \"(thanh nhe)\" vao vi — 对不起 \"xin lỗi (thanh nhẹ)\", 位置 \"vị trí (thanh nhẹ)\", 想不到 \"không ngờ (thanh nhẹ)\", 心里 \"trong lòng; trong tâm (thanh nhẹ)\", 剩下 \"còn lại, còn thừa (thanh nhẹ)\" — moi nhom tach thanh 2 vi khac nhau nen khong con la nhom trung; EN 443/TC 261/TP 549 khong doi; do bang ham dupCount that, doi chieu live-main 193 vs pkg 188 — probe_en.js, khop GA run 51764706449; SUA 24/12 v316: TP-B-FIX sua vi 40 the set 324 (vi cu lech 1 nac — vi cua the ke sau) lam tan 14 nhom dong nghia GIA, 0 nhom moi — hoan lai 40 vi tren ban sao du lieu -> 563 (probe_fixD_v284_revert.js); SUA 23/12 v315 F4+F5a: EN 442->443 do the moi recess tao nhom dong nghia moi; TP 375->563 do +31 bo NIKL tao nhom dong nghia moi) (SUA 20/12 v308 Dot B vong 2: TP 377->375 do G1 sua 3 vi SAI SU THAT (Incheon 'dao Jeju'->'Incheon', 잊다 'thang (don vi dem)'->'quen'): 2 nhom dong nghia GIA mat — chung minh bang hoan lai 3 vi tren ban sao -> 377; SUA 20/12 v308 Dot B G2-TC: TC 269->261 do xoa 343 the trung; SUA 20/12 V-BB-3: 376->377 do nhom moi vi 'đi làm' {출근하다, 일하다}; SUA 19/12 v308: EN 161->442, TC 229->269, TP 160->376 do Dot A them the moi tao nhom dong nghia moi; ZH giu 193; SUA 08/12 v287 F-D B16: TP 158->160 do +2 nhom dong nghia that (종종~가끔 'thỉnh thoảng', 색깔~색상 'màu sắc'); SUA 05/12 v284: 163 sau X +3 nhom tu 11 the so thu tu TP v284-25: thu nhat/hai/ba = 첫째/첫 번째...; SUA 07/12 v286: rawGroups do lai runtime nhap sau L14 4b — EN 191->161, ZH 188->193, TC 268->229, TP 166->164; SUA 08/12 v287: TP 164->158 do L14 drop 6 the TP (6 nhom A tan bien)) ",
   L14.en.rawGroups === 443 && L14.zh.rawGroups === 188 && L14.tc.rawGroups === 261 && L14.tp.rawGroups === 549, /* SUA 25/12 v318 GA-fix: ZH 193->188 (5 nhom GIA tan do hau to "(thanh nhe)" o vi, xem ten check); SUA 15/12 v303 L-08: EN 161->162 do nhom moi vi "bạn" {friend, you} — bo chao hoi them tu "you" (vi "bạn"), ghep voi "friend" (vi "bạn", bo 26) thanh nhom dong nghia moi */

@@ -1,19 +1,19 @@
 {
  "version": 1,
- "measured_at": "2026-12-26T02:06:01.712Z",
+ "measured_at": "2026-12-26T09:09:54.929Z",
  "md5": {
   "config.js": "043c857ebfff78620ec8103239846b98",
   "content.js": "78b42cb9ee11a31116b67dfb764b4a1b",
-  "content-new.js": "395f5b947f69e2ed56fee94f23d32ba1",
-  "index.html": "02622394e80ab811ff9fa76209530c53"
+  "content-new.js": "34b459a99d0943be33be886e2a3f333d",
+  "index.html": "51de5db5e78bd0b9a3c205d6d8d76561"
  },
  "counts": {
   "vocab_sets.en": 574,
   "vocab_sets.tc": 469,
   "vocab_sets.tp": 460,
   "vocab_sets.zh": 441,
-  "vocab_cards.en": 13800,
-  "vocab_cards.tc": 6227,
+  "vocab_cards.en": 13801,
+  "vocab_cards.tc": 6228,
   "vocab_cards.tp": 10373,
   "vocab_cards.zh": 9650,
   "stages_len.tc": [
@@ -49,7 +49,7 @@
   "tc_strategy_p347": 3,
   "tp_strat": 19,
   "video_new_points": 95,
-  "grammar_videos": 190,
+  "grammar_videos": 192,
   "en_listening": 266,
   "en_listening_plus": 174,
   "en_reading": 204,
@@ -59,7 +59,7 @@
   "t5_vocab_cards": 195,
   "t5_listen_lessons": 14,
   "t5_listen_qs": 120,
-  "zh_strokes": 2115,
+  "zh_strokes": 2120,
   "band0_steps": 51,
   "band0_gate_need": 41,
   "band0_chapter_total": 58,
