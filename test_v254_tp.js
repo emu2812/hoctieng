@@ -102,21 +102,21 @@ const tst = get("TP_STROKES");
 check("TP_STROKES 65 muc", tst.length === 65, tst.length);
 const twv = get("TP_WRITE_VIDEOS");
 const wvKeys = Object.keys(twv);
-check("TP_WRITE_VIDEOS 45/65 muc (SUA 29/11 v268 V21: +15 video ca bai)", wvKeys.length === 45, wvKeys.length);
+check("TP_WRITE_VIDEOS 47/65 muc (SUA 29/11 v268 V21: +15 video ca bai; SUA 26/12 v320 GĐ4-C: +2 국/잎)", wvKeys.length === 47, wvKeys.length);
 const missing = tst.map(s => s.han).filter(k => !twv[k]);
-check("TP_WRITE_VIDEOS thieu 20 muc, ghi ro: 20 am tiet (SUA 29/11 v268 V21: 11 nguyen am doi + 한/산/옷/밥 da co video ca bai)",
-  JSON.stringify(missing) === JSON.stringify(["어", "학", "국", "말", "집", "박", "밖", "눈", "꽃", "물", "달", "밤", "봄", "잎", "방", "강", "값", "읽", "삶", "읊"]),
+check("TP_WRITE_VIDEOS thieu 18 muc, ghi ro: 18 am tiet (SUA 29/11 v268 V21: 11 nguyen am doi + 한/산/옷/밥 da co video ca bai; SUA 26/12 v320 GĐ4-C: 국/잎 da co video)",
+  JSON.stringify(missing) === JSON.stringify(["어", "학", "말", "집", "박", "밖", "눈", "꽃", "물", "달", "밤", "봄", "방", "강", "값", "읽", "삶", "읊"]),
   missing.join(" "));
 const isLetterStroke = s => !/Batchim|Âm tiết/.test(s.g || "");
 const letterStrokes = tst.filter(isLetterStroke), syllStrokes = tst.filter(s => !isLetterStroke(s));
-check("TP_WRITE_VIDEOS: chu cai 40/40 + am tiet 5/25 (가 한 산 옷 밥) (SUA 29/11 v268 V21) — phan loai theo nhom TP_STROKES",
-  letterStrokes.filter(s => twv[s.han]).length === 40 && syllStrokes.filter(s => twv[s.han]).length === 5 &&
+check("TP_WRITE_VIDEOS: chu cai 40/40 + am tiet 7/25 (가 한 산 옷 밥 국 잎) (SUA 29/11 v268 V21; SUA 26/12 v320 GĐ4-C: +국/잎) — phan loai theo nhom TP_STROKES",
+  letterStrokes.filter(s => twv[s.han]).length === 40 && syllStrokes.filter(s => twv[s.han]).length === 7 &&
   twv["가"] && twv["가"].start === 23 &&
   letterStrokes.filter(s => !twv[s.han]).length === 0 &&
-  syllStrokes.filter(s => twv[s.han]).map(s => s.han).join(" ") === "가 한 산 옷 밥",
+  syllStrokes.filter(s => twv[s.han]).map(s => s.han).join(" ") === "가 한 국 산 옷 밥 잎", /* thu tu TP_STROKES: 국 la am tiet mau, dung truoc 산 */
   "letters covered " + letterStrokes.filter(s => twv[s.han]).length + "/40, sylls " + syllStrokes.filter(s => twv[s.han]).length + "/25");
-check("TP_WRITE_VIDEOS: 30 muc co start/end = moc chapter + 15 muc ID tran video ca bai (khong seg — SUA 29/11 v268 V21), id 11 ky tu",
-  wvKeys.every(k => (typeof twv[k] === "string" && /^[A-Za-z0-9_-]{11}$/.test(twv[k])) || (twv[k] && /^[A-Za-z0-9_-]{11}$/.test(twv[k].id) && typeof twv[k].start === "number" && typeof twv[k].end === "number" && twv[k].end > twv[k].start)) && wvKeys.filter(k => typeof twv[k] === "string").length === 15 && wvKeys.filter(k => typeof twv[k] === "object").length === 30);
+check("TP_WRITE_VIDEOS: 30 muc co start/end = moc chapter + 17 muc ID tran video ca bai (khong seg — SUA 29/11 v268 V21; SUA 26/12 v320 GĐ4-C: +2 국/잎), id 11 ky tu",
+  wvKeys.every(k => (typeof twv[k] === "string" && /^[A-Za-z0-9_-]{11}$/.test(twv[k])) || (twv[k] && /^[A-Za-z0-9_-]{11}$/.test(twv[k].id) && typeof twv[k].start === "number" && typeof twv[k].end === "number" && twv[k].end > twv[k].start)) && wvKeys.filter(k => typeof twv[k] === "string").length === 17 && wvKeys.filter(k => typeof twv[k] === "object").length === 30);
 check("TP render net chu: co seg -> nhung start/end + caption 'Video nhom'",
   htmlSrc.indexOf("Video nhóm — chương viết chữ") >= 0 && htmlSrc.indexOf("&start=") >= 0);
 check("TP render net chu: thieu video -> cau 'Chua co video mau' trung thuc",

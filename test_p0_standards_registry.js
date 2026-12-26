@@ -35,8 +35,8 @@ const substitutes = reg.lists.filter(l => l.kind === "substitute");
 check("registry: danh sách thay thế được ghi rõ kind=substitute", substitutes.length >= 3,
   "substitutes=" + substitutes.map(l => l.id).join(","));
 const gf = reg.lists.find(l => l.id === "GF-0023-2020");
-check("registry: GF 0023-2020 ghi rõ chưa có bản gốc + hạn kiểm lại sớm (2027-01-19)",
-  !!gf && /CHƯA CÓ BẢN GỐC/.test(gf.note || "") && gf.review_due === "2027-01-19",
+check("registry: GF 0023-2020 đã có bản gốc + đối chiếu xong (v318) + hạn kiểm lại 2027-06-25",
+  !!gf && /ĐÃ CÓ BẢN GỐC/.test(gf.note || "") && !/CHƯA CÓ BẢN GỐC/.test(gf.note || "") && /2\.115\/2\.115/.test(gf.note || "") && gf.review_due === "2027-06-25",
   gf ? "due=" + gf.review_due + " note=" + String(gf.note).slice(0, 80) : "thiếu mục GF-0023-2020");
 console.log("TONG " + total + " PASS " + (total - fails) + " FAIL " + fails);
 process.exit(fails ? 1 : 0);

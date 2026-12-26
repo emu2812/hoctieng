@@ -160,7 +160,7 @@ function cntSrc(s) { return (htmlSrc.match(new RegExp(s.replace(/[.*+?^${}()|[\]
   check("G-hub-video-btn", !!vidRow, "co nut hang Video co phu de that o TP");
   if (vidRow) { vidRow.click(); await sleep(100); }
   info("G-video-open", "curLesson=" + ev("curLesson && curLesson.type") + " | key=" + ev("curLesson && (curLesson.key||curLesson.videoKey||'')") + " | text=" + appText().slice(0, 200));
-  check("G-video-tp-opens-korean", appText().indexOf("Break the News") < 0 && appText().indexOf("VOA") < 0 && appText().indexOf("tiếng Hàn") >= 0 && ev("VIDEO_NEW.filter(function(v){return (v.key||'').indexOf('tp-w')===0;}).length") >= 17, "bam hang video TP mo video Han (khong mo VOA); kho TP co " + ev("VIDEO_NEW.filter(function(v){return (v.key||'').indexOf('tp-w')===0;}).length") + " video tp-w*");
+  check("G-video-tp-opens-korean (SUA 26/12 v320: 'tiếng Hàn' -> 'Korean Short Story' — title tp-e10 doi thanh title YouTube that tu v201 (nhu v139), workspace chi hien title + kenh 'akapinn 한국어', khong con chuoi 'tiếng Hàn' nao trong appText; y nghia check khong doi: mo video Han, khong mo VOA)", appText().indexOf("Break the News") < 0 && appText().indexOf("VOA") < 0 && appText().indexOf("Korean Short Story") >= 0 && ev("VIDEO_NEW.filter(function(v){return (v.key||'').indexOf('tp-w')===0;}).length") >= 17, "bam hang video TP mo video Han (khong mo VOA); kho TP co " + ev("VIDEO_NEW.filter(function(v){return (v.key||'').indexOf('tp-w')===0;}).length") + " video tp-w*");
   ev("backFromLesson ? backFromLesson() : go('home')"); await sleep(60);
 
   // ============ H. TP: thi thu TOPIK I/II + cot moc Viet ============

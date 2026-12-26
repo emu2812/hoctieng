@@ -89,8 +89,8 @@ LABEL_FIXES.forEach(([f, good, stale]) => {
 check("A-nhan-cache 28 cho da sua, khong con nhan cu", labelBad.length === 0, labelBad.join(" | "));
 /* Điều kiện assert vẫn là v280===0 && v281===1 (SUA 04/12 v281 bump cache; luồng C giữ nguyên điều kiện theo cặp phiên bản). */
 check("A-dieu-kien-assert-giu-nguyen (sw.js dung 1 lan v281, 0 lan v280)",
-  (swSrc.match(/ielts-cache-v332/g) || []).length === 1 && (swSrc.match(/ielts-cache-v304/g) || []).length === 0,
-  "v281=" + (swSrc.match(/ielts-cache-v332/g) || []).length + " v280=" + (swSrc.match(/ielts-cache-v304/g) || []).length);
+  (swSrc.match(/ielts-cache-v333/g) || []).length === 1 && (swSrc.match(/ielts-cache-v304/g) || []).length === 0,
+  "v281=" + (swSrc.match(/ielts-cache-v333/g) || []).length + " v280=" + (swSrc.match(/ielts-cache-v304/g) || []).length);
 
 /* ---------- (b) 6 câu điền từ mock 50/60: có `answer`, renderer chấm đúng ---------- */
 /* SUA 05/12 v282-fixQ5: [15:4] SAQ "concentrate" (cau cu [15:5] chuyen vi tri do V7 doi dang), [15:5] SAQ moi "walk|walk more" (viet lai Q5, het trung lap); noi dung da kiem o VERIFY_v282_ROUND3.md §2. */
@@ -149,15 +149,15 @@ check("D-pick-moi 不忙 dung dang (opts 2 phuong an, dap an dung la bu, why neu
   (() => { const p = picks.filter(x => x.han === "不忙")[0] || {}; return JSON.stringify(p.opts) === JSON.stringify(["bú máng", "bù máng"]) && p.a === 1 && (p.why || "").indexOf("chỉ trước thanh 4 mới thành bú") >= 0; })());
 check("D-renderer dem dong 5 muc (zhSandhiItems khong hard-code 4)",
   ev("zhSandhiItems(ZH_SANDHI_LESSONS.bu).length") === 5);
-check("D-read[3] van dung (duìbùqǐ, wǒ bù máng — 不 truoc thanh 2/3 giu bu)",
-  ev("ZH_SANDHI_LESSONS.bu.read[3].read") === "duìbùqǐ, wǒ bù máng");
+check("D-read[3] van dung (duìbuqǐ, wǒ bù máng — 不 truoc thanh 2/3 giu bu) (SUA 26/12 v320 GA-fix: duìbùqǐ->duìbuqǐ theo PY-019/PY-020, GF 0025-2021 thanh nhe; cau mau van minh hoa 不 truoc thanh 2 giu bu)",
+  ev("ZH_SANDHI_LESSONS.bu.read[3].read") === "duìbuqǐ, wǒ bù máng");
 
 /* ---------- (e) 对不起: viết thanh nhẹ duìbuqǐ (GF 0025-2021), ghi chú đọc nhẹ (SUA 25/12 v318 GA-fix) ---------- */
-check("E-dang viet moi duìbuqǐ = 5 (starter 1 + src 2 + the tu 1 + err 1); khong con duìbúqǐ (SUA 25/12 v318 GA-fix: duìbuqǐ la dang viet moi theo GF 0025-2021 — thanh nhe; duìbùqǐ chi con 3 cho trong rule text + read[3])",
-  (cnSrc.match(/duìbuqǐ/g) || []).length === 5 && (cnSrc.match(/duìbúqǐ/g) || []).length === 0,
+check("E-dang viet moi duìbuqǐ = 7 (starter 1 + src 2 + the tu 1 + err 1 + read[3] py+read 2); khong con duìbúqǐ (SUA 25/12 v318 GA-fix: duìbuqǐ la dang viet moi theo GF 0025-2021 — thanh nhe; SUA 26/12 v320 GA-fix: 5->7, +2 do PY-019/PY-020 doi read[3] py+read sang duìbuqǐ)",
+  (cnSrc.match(/duìbuqǐ/g) || []).length === 7 && (cnSrc.match(/duìbúqǐ/g) || []).length === 0,
   "duìbuqǐ=" + (cnSrc.match(/duìbuqǐ/g) || []).length + " duìbúqǐ=" + (cnSrc.match(/duìbúqǐ/g) || []).length);
-check("E-dang viet dung duìbùqǐ con 3 (rule text 1 + read[3] py+read 2) (SUA 25/12 v318 GA-fix: 11->3 — 8 cho doi sang duìbuqǐ theo GF 0025-2021; 3 cho con lai la rule text + read[3] trich dan cau mau, nam ngoai pham vi zh-fix §7, coordinator quyet)",
-  (cnSrc.match(/duìbùqǐ/g) || []).length === 3, "duìbùqǐ=" + (cnSrc.match(/duìbùqǐ/g) || []).length);
+check("E-dang viet dung duìbùqǐ con 0 (SUA 25/12 v318 GA-fix: 11->3; SUA 26/12 v320 GA-fix: 3->0 — PY-033 doi vi du rule text thanh 不懂 + PY-019/PY-020 doi read[3] py+read sang duìbuqǐ; khong con cho nao dung dang cu)",
+  (cnSrc.match(/duìbùqǐ/g) || []).length === 0, "duìbùqǐ=" + (cnSrc.match(/duìbùqǐ/g) || []).length);
 const errRow = (cnSrc.match(/\[30,11,[^\n]*\]/) || [""])[0];
 check("E-cau [30,11] da sua: '不 đọc nhẹ (thanh nhẹ); 起 giữ thanh 3 (qǐ)', khong con 'nên vẫn đọc bù'/'thành thanh 2' (SUA 25/12 v318 GA-fix: sandhiBu doi vi du 对不起->不懂; err viet lai theo GF 0025-2021)",
   errRow.indexOf("不 đọc nhẹ (thanh nhẹ)") >= 0 && errRow.indexOf("起 giữ thanh 3 (qǐ)") >= 0 &&

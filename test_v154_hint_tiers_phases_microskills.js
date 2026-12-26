@@ -130,7 +130,7 @@ function clickPfBtn(txt) {
 (async function () {
   check("app + 4 file g71 nap duoc (eval sach)", evalOk, evalErr);
   if (!evalOk) { console.log("TONG V154 HINT TIERS PHASES MICROSKILLS: " + pass + " PASS, " + fail + " FAIL / " + (pass + fail)); process.exit(1); }
-  check("cache v155 trong sw.js, het v154 (SUA v155 S18); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v332"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+  check("cache v155 trong sw.js, het v154 (SUA v155 S18); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v333"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
   check("code co dinh danh S17: hintTier/selfReliance/60/20/20/65-75/micro-skill",
     htmlSrc.indexOf("hintTier") >= 0 && htmlSrc.indexOf("selfReliance") >= 0 && htmlSrc.indexOf("60/20/20") >= 0
     && htmlSrc.indexOf("65–75") >= 0 && htmlSrc.indexOf("micro-skill") >= 0, "thieu dinh danh");

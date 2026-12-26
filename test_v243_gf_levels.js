@@ -70,8 +70,8 @@ check("A2 runtime 9.650 the; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e); SU
 check("A3 so the theo cap L1..L6 = 682/936/1318/1768/2263/2683; SUA 19/12 v308: HSK2 935->936 (+1 the 凳子, A1e); SUA 04/12 v280: HSK1 679->681, HSK3 1316->1318, HSK4 1770->1768; SUA 06/12 v285: HSK2 933->934 do +1 the 第一 v285; SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)",
   [1, 2, 3, 4, 5, 6].map(lv => perLevel[lv]).join("/") === "682/936/1318/1768/2263/2683",
   JSON.stringify(perLevel));
-check("A4 gfl 1.110 the (0:38, 1:107, 2:263, 3:269, 4:209, 5:143, 6:81); SUA 04/12 v280: gfl 1108->1110 (0:36->38)",
-  JSON.stringify(gflCount) === JSON.stringify({ 0: 38, 1: 107, 2: 263, 3: 269, 4: 209, 5: 143, 6: 81 }),
+check("A4 gfl 1.111 the (0:38, 1:107, 2:263, 3:269, 4:210, 5:143, 6:81); SUA 04/12 v280: gfl 1108->1110 (0:36->38); SUA 26/12: gfl 1110->1111 do the 迟到 bo 33 them gfl=4 theo GF 0025-2021 (bo 61 da co gfl=4)",
+  JSON.stringify(gflCount) === JSON.stringify({ 0: 38, 1: 107, 2: 263, 3: 269, 4: 210, 5: 143, 6: 81 }),
   JSON.stringify(gflCount));
 
 // ---- (b)+(c) re-measure GF against the NEW store (v241 method) ----
@@ -164,9 +164,9 @@ check("E5 背包 co the o bo HSK5, pinyin bèibāo (khong phai bēibāo cua GF)"
 // ---- (f) cache v243 (safe negative form) ----
 const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
 const nV244 = (swSrc.match(/ielts-cache-v244/g) || []).length;
-const nV267 = (swSrc.match(/ielts-cache-v332/g) || []).length;
-check("F sw.js CACHE_VERSION = ielts-cache-v332 (phu dinh an toan: v244 === 0 && v267 === 1); SUA 11/12 v294: cache v293->v294",
-  swSrc.includes('"ielts-cache-v332"') && nV244 === 0 && nV267 === 1, "v244=" + nV244 + " v267=" + nV267);
+const nV267 = (swSrc.match(/ielts-cache-v333/g) || []).length;
+check("F sw.js CACHE_VERSION = ielts-cache-v333 (phu dinh an toan: v244 === 0 && v267 === 1); SUA 11/12 v294: cache v293->v294",
+  swSrc.includes('"ielts-cache-v333"') && nV244 === 0 && nV267 === 1, "v244=" + nV244 + " v267=" + nV267);
 
 // ---- (g) migration ----
 check("G1 migrateZhFill243 ton tai tren window", typeof w.eval("migrateZhFill243") === "function");

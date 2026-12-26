@@ -82,10 +82,11 @@
    "anchor": "writing|WRn"
   },
   "grammar_videos": {
-   "current": 190,
+   "current": 192,
    "label": "So video ngu phap (GRAMMAR_VIDEOS)",
    "old": [
-    185
+    185,
+    190
    ],
    "source": "vm",
    "anchor": "GRAMMAR_?VIDEOS"
@@ -400,24 +401,26 @@
    "anchor": "VIDEO_?NEW"
   },
   "vocab_cards.en": {
-   "current": 13800,
+   "current": 13801,
    "label": "So the tu vung EN",
    "old": [
     8552,
     13783,
-    13785
+    13785,
+    13800
    ],
    "source": "vm",
    "anchor": "CONTENT\\.vocab|__C\\.vocab|\\bvocab\\b|vocabCards"
   },
   "vocab_cards.tc": {
-   "current": 6227,
+   "current": 6228,
    "label": "So the tu vung TC",
    "old": [
     5473,
     6497,
     6154,
-    6226
+    6226,
+    6227
    ],
    "source": "vm",
    "anchor": "TC_?VOCAB|tcCards|__TCV"
@@ -488,9 +491,11 @@
    "anchor": "radical|zhRad"
   },
   "zh_strokes": {
-   "current": 2115,
+   "current": 2120,
    "label": "So muc net chu ZH (ZH_STROKES)",
-   "old": [],
+   "old": [
+    2115
+   ],
    "source": "vm",
    "anchor": "ZH_?STROKES"
   },

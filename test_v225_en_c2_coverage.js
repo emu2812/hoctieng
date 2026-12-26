@@ -183,7 +183,7 @@ const EXPECT_TOPICS = [
   "Âm thanh, giọng nói và thinh lặng", "Vật liệu, đồ vật và dụng cụ",
   "Nhà cửa và không gian sống", "Vẻ ngoài cơ thể: tóc, da và dáng vóc"
 ];
-const EXPECT_COUNTS = Array(27).fill(20).concat([19], Array(14).fill(20)).concat([21, 20, 20, 20, 20, 20, 21, 17, 20, 20, 16, 22, 22, 21, 22, 24, 23, 19, 10, 19, 21, 23, 22, 24, 21, 14, 24, 15, 18, 27, 19, 16, 16, 27, 27, 25, 14, 19, 24, 25, 18, 19, 13, 25, 22, 26, 16, 22, 22, 23]); // SUA 05/12 v284: idx42 (set 372) 20->21 do +1 shambles; SUA 03/12 v276: 48 bo cu x20 + 44 bo moi 10-27 the (SUA 28/11 v266 E11: bo "Nha cua va noi o" 10 -> 20 the)
+const EXPECT_COUNTS = Array(27).fill(20).concat([19], Array(3).fill(20).concat([21], Array(10).fill(20))).concat([21, 20, 20, 20, 20, 20, 21, 17, 20, 20, 16, 22, 22, 21, 22, 24, 23, 19, 10, 19, 21, 23, 22, 24, 21, 14, 24, 15, 18, 27, 19, 16, 16, 27, 27, 25, 14, 19, 24, 25, 18, 19, 13, 25, 22, 26, 16, 22, 22, 23]); // SUA 05/12 v284: idx42 (set 372) 20->21 do +1 shambles; SUA 03/12 v276: 48 bo cu x20 + 44 bo moi 10-27 the (SUA 28/11 v266 E11: bo "Nha cua va noi o" 10 -> 20 the)
 const EXPECT_GRAM_NAMES = [
   "Mệnh đề nhượng bộ nâng cao", "Mệnh đề quan hệ danh từ -ever",
   "Giả định nâng cao: were to / should / as if – as though",
@@ -226,7 +226,7 @@ const EXC = { "minster": "minister", "porten": "portent", "flatout": "flat out",
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v332; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v332"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v333"') >= 0);
   check("A2 không còn ielts-cache-v224 trong sw.js", swSrc.indexOf("ielts-cache-v224") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
@@ -237,14 +237,14 @@ const EXC = { "minster": "minister", "porten": "portent", "flatout": "flat out",
   const V = w.__VOCAB;
   check("B1 EN vocab.length = 574 (SUA 19/12 v308: 423->574 do Đợt A +151 bộ từ lõi EN; 377 cũ + 44 mới v276 + 1 mới v280) (SUA 03/12 v276: 377->421); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280)", V.length === 574, "got " + V.length);
   const totalCards = V.reduce((n, s) => n + (s.cards || []).length, 0);
-  check("SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; B2 tổng thẻ = 13800 (SUA 23/12 W1-G: 13.783 -> 13.784 do +1 the speciality bo 563; SUA 19/12 v308: 8552->13783 do Đợt A +5.231 thẻ từ lõi EN; SUA 07/12 v286: 8592->8532 do dedup EN 4b -60 the; 7656 cũ + 903 mới v276 + 20 mới v280 + 11 mới v284) (SUA 05/12 v284: 8579->8590 do set 372 +1 shambles, set 421 +10 so thu tu) (SUA 03/12 v276: 7656->8559); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280); SUA 06/12 v285: 8590->8592 do +2 the billion/one million bo 421 (v285-012/EN-NEW-03)", totalCards === 13800, "got " + totalCards);
+  check("SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; B2 tổng thẻ = 13801 (SUA 23/12 W1-G: 13.783 -> 13.784 do +1 the speciality bo 563; SUA 19/12 v308: 8552->13783 do Đợt A +5.231 thẻ từ lõi EN; SUA 07/12 v286: 8592->8532 do dedup EN 4b -60 the; 7656 cũ + 903 mới v276 + 20 mới v280 + 11 mới v284) (SUA 05/12 v284: 8579->8590 do set 372 +1 shambles, set 421 +10 so thu tu) (SUA 03/12 v276: 7656->8559); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280); SUA 06/12 v285: 8590->8592 do +2 the billion/one million bo 421 (v285-012/EN-NEW-03)", totalCards === 13801, "got " + totalCards);
   const c2 = V.filter(s => s.band === "Band 8,5");
   const c2Cards = c2.reduce((n, s) => n + (s.cards || []).length, 0);
-  check("B3 Band 8,5 = 92 bộ / 1863 thẻ (SUA 07/12 v286: 1864->1863 do 4b xoa the artifact bo 356 My thuat; SUA 05/12 v284: 1863->1864 do set 372 +1 shambles) (SUA 03/12 v276: +44 bo/903 the; SUA 28/11 v266 E11: +10 the Nha cua va noi o)", c2.length === 92 && c2Cards === 1863, "got " + c2.length + " bộ / " + c2Cards + " thẻ");
+  check("SUA 26/12 v320: Band 8,5 1863->1864 do +1 the minster (bo 360); B3 Band 8,5 = 92 bộ / 1864 thẻ (SUA 07/12 v286: 1864->1863 do 4b xoa the artifact bo 356 My thuat; SUA 05/12 v284: 1863->1864 do set 372 +1 shambles) (SUA 03/12 v276: +44 bo/903 the; SUA 28/11 v266 E11: +10 the Nha cua va noi o)", c2.length === 92 && c2Cards === 1864, "got " + c2.length + " bộ / " + c2Cards + " thẻ");
   const NEW = V.slice(377, 421); const C2ALL = V.slice(329, 421); const OLD48 = V.slice(329, 377);
   check("B4 44 bộ mới ở cuối (idx 377..420) (SUA 03/12 v276: idx 329..376 -> 377..420)", NEW.length === 44 && V.slice(0, 377).length === 377);
   check("B5 92/92 bộ C2 đúng tên theo kế hoạch (48 cũ v225 + 44 mới v276) (SUA 03/12 v276: 48->92 chủ đề)", C2ALL.every((s, i) => s.topic === EXPECT_TOPICS[i]), C2ALL.map(s => s.topic).join(" | "));
-  check("B6 92/92 bộ C2 band=Band 8,5, đúng số thẻ (48 bo cu x20 tru bo 356 My thuat 19 the do 4b xoa artifact + 44 bo moi v276 10-27 the, KHONG dong deu 20) (SUA 07/12 v286: idx27 20->19 do artifact bi xoa, ban GB artefact giu o bo 8) (SUA 03/12 v276: viet lai pin 48x20; SUA 28/11 v266 E11: Nhà cửa và nơi ở 10 -> 20)", C2ALL.every((s, i) => s.band === "Band 8,5" && (s.cards || []).length === EXPECT_COUNTS[i]), C2ALL.map(s => (s.cards || []).length).join(","));
+  check("SUA 26/12 v320: idx31 (set 360) 20->21 do +1 the minster; B6 92/92 bộ C2 band=Band 8,5, đúng số thẻ (48 bo cu x20 tru bo 356 My thuat 19 the do 4b xoa artifact + 44 bo moi v276 10-27 the, KHONG dong deu 20) (SUA 07/12 v286: idx27 20->19 do artifact bi xoa, ban GB artefact giu o bo 8) (SUA 03/12 v276: viet lai pin 48x20; SUA 28/11 v266 E11: Nhà cửa và nơi ở 10 -> 20)", C2ALL.every((s, i) => s.band === "Band 8,5" && (s.cards || []).length === EXPECT_COUNTS[i]), C2ALL.map(s => (s.cards || []).length).join(","));
   check("B7 44/44 bộ mới có theme (Anh - Việt)", NEW.every(s => s.theme && s.theme.indexOf(" - ") >= 0), NEW.map(s => s.theme).join(" | "));
   /* SUA v274: nap backup pre-v225 voi content.js TRUOC DON (backup-v274-pre) —
      khoi P-block EN trong file pre-v225 (thoi v197-200) gan use theo chi so
@@ -301,7 +301,7 @@ const EXC = { "minster": "minister", "porten": "portent", "flatout": "flat out",
   const have22 = JSON.parse(fs.readFileSync(path.join(DIR, "scratch-v225", "octanove_c2_have_22.json"), "utf8"));
   const miss22 = have22.filter(x => !have.has(x.w));
   check("C2 22 tu C2 da co tu truoc van con trong kho", miss22.length === 0, "miss: " + miss22.map(x => x.w).join(","));
-  check("C3 5 tu ngoai le dung dang chuan trong kho (minister/portent/flat out/laud/taste bud) (SUA 03/12 v276: +tastebud)", have.has("minister") && have.has("portent") && have.has("flat out") && have.has("laud") && have.has("taste bud") && !have.has("minster") && !have.has("porten") && !have.has("flatout") && !have.has("tastebud"), "minister=" + have.has("minister") + " portent=" + have.has("portent") + " flat out=" + have.has("flat out") + " laud=" + have.has("laud") + " taste bud=" + have.has("taste bud"));
+  check("SUA 26/12 v320: 'minster' nay la tu that trong kho (the rieng bo 360, nha tho lon — khong con la loi chinh ta cua 'minister'); bo dieu kien !have.has('minster'); C3 5 tu ngoai le dung dang chuan trong kho (minister/portent/flat out/laud/taste bud) (SUA 03/12 v276: +tastebud)", have.has("minister") && have.has("portent") && have.has("flat out") && have.has("laud") && have.has("taste bud") && !have.has("porten") && !have.has("flatout") && !have.has("tastebud"), "minister=" + have.has("minister") + " portent=" + have.has("portent") + " flat out=" + have.has("flat out") + " laud=" + have.has("laud") + " taste bud=" + have.has("taste bud"));
   const c1rows = rows.slice(1).filter(r => r.length >= 3 && r[2] === "C1");
   const c1uniq = [...new Set(c1rows.map(r => r[0]))];
   console.log("  INFO Octanove C1: " + c1rows.length + " dong / " + c1uniq.length + " tu rieng (khong thuoc v225, chi ghi nhan)");

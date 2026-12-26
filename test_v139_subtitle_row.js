@@ -32,7 +32,7 @@ const cn = fs.readFileSync(DIR + "/content-new.js", "utf8");
 const sw = fs.readFileSync(DIR + "/sw.js", "utf8");
 
 // ---------- A. Tinh: cache + map video + ghi chu ----------
-check("A1-cache sw.js 'ielts-cache-v332'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v332"') >= 0);
+check("A1-cache sw.js 'ielts-cache-v333'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v333"') >= 0);
 check("A2-khong con 'ielts-cache-v138' o 3 file", cnt(idx, "ielts-cache-v138") === 0 && cnt(cn, "ielts-cache-v138") === 0 && cnt(sw, "ielts-cache-v138") === 0);
 check("A3-LISTEN_VIDEO_KEY co en + zh + tc + tp", idx.indexOf('LISTEN_VIDEO_KEY = { en: "voa-break-the-news", zh: "zh-e10", tc: "tc-e5", tp: "tp-e10" }') >= 0);
 check("A4-zh-e10/tc-e5/tp-e10 moi key 1 lan, dung id (SUA 29/11 v266 W4 TC#13: tc-e5 BBC NzYxS_Xy0oM -> Friends S8SfNWz4LPg)", cnt(cn, 'key: "zh-e10"') === 1 && cn.indexOf('id: "5IgodoE6WUk"') >= 0 && cnt(cn, 'key: "tc-e5"') === 1 && cn.indexOf('id: "S8SfNWz4LPg"') >= 0 && cnt(cn, 'key: "tp-e10"') === 1 && cn.indexOf('id: "O8cvIyMcBUY"') >= 0);
@@ -141,7 +141,7 @@ async function landAsGuest(w, d, landId) {
   if (rowTp) { rowTp.click(); await sleep(150); }
   check("G2-bam hang video TP mo workspace wsVideoKey='tp-e10'", evOf(wtp, "curLesson && curLesson.type") === "workspace" && evOf(wtp, "curLesson && curLesson.wsVideoKey") === "tp-e10", evOf(wtp, "curLesson && curLesson.type") + "/" + evOf(wtp, "curLesson && curLesson.wsVideoKey"));
   const bcTp = dtp.querySelector("#wsBreadcrumb");
-  check("G3-breadcrumb TP 'TOPIK > Video giải trí > Gọi điện rủ đi ăn thịt nướng'", !!bcTp && norm(bcTp.textContent).indexOf("TOPIK > Video giải trí > Gọi điện rủ đi ăn thịt nướng") === 0, bcTp ? norm(bcTp.textContent) : "khong co breadcrumb");
+  check("G3-breadcrumb TP 'TOPIK > Video giải trí > Korean Short Story for Real Beginners [ 통화 : Phone conversation ]' (SUA 26/12 v320: title cu 'Gọi điện rủ đi ăn thịt nướng' da doi thanh title YouTube that cua video tp-e10 tu v201, do bang content-new.js:212256)", !!bcTp && norm(bcTp.textContent).indexOf("TOPIK > Video giải trí > Korean Short Story for Real Beginners [ 통화 : Phone conversation ]") === 0, bcTp ? norm(bcTp.textContent) : "khong co breadcrumb");
   check("G4-breadcrumb TP khong co chu IELTS/HSK/TOEIC", !bcTp || (bcTp.textContent.indexOf("IELTS") < 0 && bcTp.textContent.indexOf("HSK") < 0 && bcTp.textContent.indexOf("TOEIC") < 0));
   check("G5-ban chep workspace TP du 11 cau, cau 1 tieng Han", dtp.querySelectorAll("#wsTransCol ol li").length === 11 && norm(dtp.querySelector("#wsTransCol ol li").textContent).indexOf("여보세요?") >= 0);
   const inpTp = dtp.querySelector("#wsInp");

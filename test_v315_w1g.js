@@ -2,7 +2,7 @@
    Chay: PROBE_BASE=<thu-muc-kiem-chung> NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v315_w1g.js
    (mac dinh BASE = ~/workspace/ielts-rebuild; kiem tren ban copy thi dat PROBE_BASE=<sandbox>.)
    Kiem tren runtime (jsdom): the cu (si<423) khong con dau Anh; IPA tung the khop
-   gia tri aligner/override; EN 574 bo / 13.800 the (SUA 25/12 v317 doi chieu: 13.785->13.800 do +15 the CEFR-J v1.6); speciality dung vi tri;
+   gia tri aligner/override; EN 574 bo / 13.801 the (SUA 25/12 v317 doi chieu: 13.785->13.800 do +15 the CEFR-J v1.6); speciality dung vi tri;
    sulphur / shakespearean / soviet dung; TC khong doi.
    Khong day live. */
 const fs = require("fs");
@@ -51,7 +51,7 @@ const oldBad = [];
     if (reIE.test(ipa) || reUE.test(ipa) || reEE.test(ipa)) oldCentr++;
   });
 });
-check("SUA 25/12 v318 GA-fix: 8.553->8.554 do +1 the storey bo 130 (CEFR-J v1.6, nam trong 423 bo cu); SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; W1G-A1 the cu = 8.554", oldTotal === 8554, "total=" + oldTotal);
+check("SUA 26/12 v320: 8.554->8.555 do +1 the minster (bo 360) trong 423 bo cu; SUA 25/12 v318 GA-fix: 8.553->8.554 do +1 the storey bo 130 (CEFR-J v1.6, nam trong 423 bo cu); SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; W1G-A1 the cu = 8.555", oldTotal === 8555, "total=" + oldTotal);
 check("W1G-A2 the cu 0 dau Anh əʊ/ɒ", oldGb === 0, "gb=" + oldGb + " " + oldBad.slice(0, 3).join(" | "));
 check("W1G-A3 the cu 0 (ɹ)", oldParen === 0, "paren=" + oldParen);
 check("W1G-A4 the cu 0 /ɜ/", oldUmlaut === 0, "umlaut=" + oldUmlaut);
@@ -60,7 +60,7 @@ check("W1G-A6 the cu 0 diphthong tam that ɪə/ʊə/eə", oldCentr === 0, "centr
 
 let enTotal = 0;
 C.vocab.forEach(function (s) { enTotal += (s.cards || []).length; });
-check("SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; W1G-B1 EN 574 bo / 13.800 the", C.vocab.length === 574 && enTotal === 13800, "sets=" + C.vocab.length + " cards=" + enTotal);
+check("SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; W1G-B1 EN 574 bo / 13.801 the", C.vocab.length === 574 && enTotal === 13801, "sets=" + C.vocab.length + " cards=" + enTotal);
 
 function enCard(si, ci) { return ((C.vocab[si] || {}).cards || [])[ci]; }
 const SP = [
@@ -130,7 +130,7 @@ let tcBareE = 0, tcTotal = 0;
 (w.TC_VOCAB || []).forEach(function (s) {
   (s.cards || []).forEach(function (c) { tcTotal++; if (bareE(c.ipa) > 0) tcBareE++; });
 });
-check("SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; W1G-H1 TC khong doi: 6.227 the, /e/ tran 1.508", tcTotal === 6227 && tcBareE === 1508, "total=" + tcTotal + " bareE=" + tcBareE);
+check("SUA 26/12 v320: 6.227->6.228 do +1 the tour (V-US9); SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; W1G-H1 TC khong doi: 6.228 the, /e/ tran 1.508", tcTotal === 6228 && tcBareE === 1508, "total=" + tcTotal + " bareE=" + tcBareE);
 
 console.log("\n==== test_v315_w1g: PASS " + pass + " / FAIL " + fail + " ====");
 if (failures.length) console.log("FAILURES: " + failures.join(" | "));

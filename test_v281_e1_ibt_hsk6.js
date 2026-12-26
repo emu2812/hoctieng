@@ -12,7 +12,7 @@
 // tuyet doi o HSK6/HSK5; HSK6 luon "Chưa kết luận được đỗ/trượt" (tom tat 缩写 tu cham,
 // chua cong diem) + ghi chu 02/2013; HSK5 chi moc tham khao 180/300.
 // TC: +6 the so thu tu 14-19 APPEND cuoi bo 380 (11->17 the; TC 381 bo/5.696->5.702 the).
-// cache sw.js = ielts-cache-v332 (v280 con 0 lan).
+// cache sw.js = ielts-cache-v333 (v280 con 0 lan).
 // Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v281_e1_ibt_hsk6.js
 // tai ~/workspace/ielts-rebuild/
 const fs = require("fs");
@@ -159,7 +159,7 @@ check("HSK3/4 khong doi: 'Đỗ (≥180/300)'", [3, 4].every(h => zs(h, { n: 20,
 check("HSK5 khong doi nhan do: chi moc tham khao 180/300 (v285 S1)", zs(5, { n: 20, c: 20 }, { n: 20, c: 20 }, { n: 10, c: 10 }).passNote.indexOf("Đạt mốc tham khảo 180/300") === 0 && zs(5, { n: 20, c: 20 }, { n: 20, c: 20 }, { n: 10, c: 10 }).pass === null);
 
 // ---------- 7. TC: +6 the 14-19 ----------
-check("SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; TC: 469 bo / 6.227 the (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B G2-TC: 6497->6154 do xoa 343 the trung; SUA 19/12 v308: 381/5.473->469/6.497 do Đợt A +88 bộ/+1.024 thẻ TC A1; SUA 05/12 v284: 5.702->5.706 do bo 380 +4 the); SUA 06/12 v285: 5706->5708 do +2 the v285: stack dong tu + dozen headword; SUA 07/12 v286: 5708->5473 theo runtime nhap", TC.length === 469 && cnt(TC) === 6227, "got " + TC.length + "/" + cnt(TC));
+check("SUA 26/12 v320: 6.227->6.228 do +1 the tour (V-US9); SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; TC: 469 bo / 6.228 the (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B G2-TC: 6497->6154 do xoa 343 the trung; SUA 19/12 v308: 381/5.473->469/6.497 do Đợt A +88 bộ/+1.024 thẻ TC A1; SUA 05/12 v284: 5.702->5.706 do bo 380 +4 the); SUA 06/12 v285: 5706->5708 do +2 the v285: stack dong tu + dozen headword; SUA 07/12 v286: 5708->5473 theo runtime nhap", TC.length === 469 && cnt(TC) === 6228, "got " + TC.length + "/" + cnt(TC));
 const last = TC[380]; // SUA 19/12 v308: bo 380 la TC[380] co dinh (khong phai bo cuoi nua — TC nay 469 bo, bo cuoi la bo A1 moi); kiem tra bang probe /tmp/probe_tc281.js: TC[380] van 22 the, du 6 tu 14-19
 check("TC bo 380: 22 the, dung topic (SUA 05/12 v284: 17->21 do +4 the zero/twice/pair/single); SUA 06/12 v285: bo 380 21->22 do +1 the dozen headword v285-022", last.topic === "Số đếm TOEIC — Số thứ tự 11+ và cách nói số hay gặp" && last.cards.length === 22, last.cards.length);
 ["fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth"].forEach(word => {
@@ -174,7 +174,7 @@ TC.forEach(s => s.cards.forEach(c => { const k = c.w.toLowerCase(); if (tcSeen[k
 check("TC: 1 headword trung (stack); SUA 06/12 v285: trung 1 co chu y: stack danh/dong (v285-008)", tcDup.length === 1 && tcDup[0] === "stack", "dup: " + tcDup.join(","));
 
 // ---------- 8. sw.js ----------
-check("sw.js: ielts-cache-v332 dung 1 lan", (swSrc.match(/ielts-cache-v332/g) || []).length === 1);
+check("sw.js: ielts-cache-v333 dung 1 lan", (swSrc.match(/ielts-cache-v333/g) || []).length === 1);
 check("sw.js: khong con ielts-cache-v304", (swSrc.match(/ielts-cache-v304/g) || []).length === 0);
 
 console.log("TOTAL:", total, "FAIL:", fails);

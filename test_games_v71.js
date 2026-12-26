@@ -57,7 +57,7 @@ check("hub không dùng dây nối game cũ data-gamebtn", qa(w, "[data-gamebtn]
 check("không còn chuỗi game-world / viewEntertainment / entGameGrid", !htmlSrc.includes("game-world") && !htmlSrc.includes("viewEntertainment") && !htmlSrc.includes("entGameGrid"));
 check("index.html nạp đủ 6 file g71 (SUA 05/11 v85: them game thu 5; SUA 08/11 v116: game thu 5 doi thanh Giai Do)", ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js", "g71_rong_lua.js", "g71_giai_do.js"].every(function (f) { return htmlSrc.includes('src="' + f + '"'); }));
 check("index.html không nạp lại 3 file game cũ", !/src="(word_adventure|language_quest|coop_room)\.js"/.test(htmlSrc));
-check("sw.js bump v77 + nạp 6 file g71, không nạp file cũ (SUA 05/11 v85: bump cache v84 -> v85; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v332")
+check("sw.js bump v77 + nạp 6 file g71, không nạp file cũ (SUA 05/11 v85: bump cache v84 -> v85; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v333")
   && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js", "g71_rong_lua.js", "g71_giai_do.js"].every(function (f) { return swSrc.includes(f); })
   && !/word_adventure|language_quest|coop_room/.test(swSrc));
 

@@ -54,7 +54,7 @@ const Sm = byHan(S), Om = byHan(O);
 const stAt = (e, i) => (e && e.st ? e.st[i - 1] : undefined);
 
 /* ---- A. Tong so + thu tu khong doi ---- */
-check("ZH_STROKES.length = 2115 (SUA 18/11 v219: 370 -> 439, +69 chu HSK1; SUA 21/11 v229: 439 -> 2115, +1676 chu HSK2-6)", S && S.length === 2115, "got " + (S && S.length));
+check("ZH_STROKES.length = 2120 (SUA 18/11 v219: 370 -> 439, +69 chu HSK1; SUA 21/11 v229: 439 -> 2115, +1676 chu HSK2-6; SUA 26/12 v320 GA-fix: 2115->2120, +5 muc net moi S2-1/S2-3 26/12: 亥/凳/姻/帖/瓦)", S && S.length === 2120, "got " + (S && S.length));
 check("ban goc pre-v216 van 370 muc (doi chieu)", O && O.length === 370, "got " + (O && O.length));
 check("370 muc giu nguyen thu tu han", O && S && O.every((e, i) => S[i].han === e.han),
   "first diff at " + (O && S ? O.findIndex((e, i) => S[i].han !== e.han) : "?"));
@@ -88,11 +88,11 @@ check("14 muc sua: duong d (d) giu nguyen",
 
 /* ---- C. Dem chuoi trong file text doi dung so luong ---- */
 const count = (src, s) => src.split(s).length - 1;
-check("chuoi 竖折折钩: 23 -> 137 (SUA 21/11 v229: 8 -> 137, +129 net tu 1676 chu moi)", count(contentNewSrc, "竖折折钩") === 137 && count(origNewSrc, "竖折折钩") === 23,
+check("chuoi 竖折折钩: 23 -> 134 (SUA 21/11 v229: 8 -> 137, +129 net tu 1676 chu moi; SUA 26/12 v320 GA-fix: 137->134, -3 do 77 fix doi ten net: ST-009 纠#4 + ST-036 钩#5 竖折折钩->竖提, ST-013 纸#5 竖折折钩->斜钩)", count(contentNewSrc, "竖折折钩") === 134 && count(origNewSrc, "竖折折钩") === 23,
   `got ${count(origNewSrc, "竖折折钩")} -> ${count(contentNewSrc, "竖折折钩")}`);
-check("chuoi 竖弯钩: 37 -> 171 (SUA 18/11 v219: 43 -> 54, +11 net tu 69 chu moi; SUA 21/11 v229: 54 -> 171, +117 net tu 1676 chu moi)", count(contentNewSrc, "竖弯钩") === 171 && count(origNewSrc, "竖弯钩") === 37,
+check("chuoi 竖弯钩: 37 -> 169 (SUA 18/11 v219: 43 -> 54, +11 net tu 69 chu moi; SUA 21/11 v229: 54 -> 171, +117 net tu 1676 chu moi; SUA 26/12 v320 GA-fix: 171->169, -2 do 77 fix: ST-006 滚#11 + ST-033 辉#6 竖弯钩->竖提)", count(contentNewSrc, "竖弯钩") === 169 && count(origNewSrc, "竖弯钩") === 37,
   `got ${count(origNewSrc, "竖弯钩")} -> ${count(contentNewSrc, "竖弯钩")}`);
-check("chuoi 竖提: 5 -> 54 (SUA 18/11 v219: 14 -> 17, +3 net tu 69 chu moi; SUA 21/11 v229: 17 -> 50, +33 net tu 1676 chu moi; SUA 20/12 v308 Dot B verifier: 50 -> 54, +4 net tu 4 chu ho 长 斜钩->竖提 theo GF 0023-2020)", count(contentNewSrc, "竖提") === 54 && count(origNewSrc, "竖提") === 5,
+check("chuoi 竖提: 5 -> 62 (SUA 18/11 v219: 14 -> 17, +3 net tu 69 chu moi; SUA 21/11 v229: 17 -> 50, +33 net tu 1676 chu moi; SUA 20/12 v308 Dot B verifier: 50 -> 54, +4 net tu 4 chu ho 长 斜钩->竖提 theo GF 0023-2020; SUA 26/12 v320 GA-fix: 54->62, +6 do 77 fix (ST-006 滚#11, ST-009 纠#4, ST-012 纸#5, ST-033 辉#6, ST-036 钩#5, ST-037 链#5 doi ten net ve 竖提) +2 do muc net moi 瓦 S2-1/S2-3 (st#2 竖提 + src trich GF 2001-2001 §7 5.6))", count(contentNewSrc, "竖提") === 62 && count(origNewSrc, "竖提") === 5,
   `got ${count(origNewSrc, "竖提")} -> ${count(contentNewSrc, "竖提")}`);
 
 /* ---- D. Giu nguyen: 5 net 竖折折钩 that + 3 net goc (Ma) + 9 muc v215 ---- */
@@ -147,7 +147,7 @@ check("356 muc cu con lai: st giu nguyen 100% (SUA 18/11 v219: bo qua 69 chu moi
     JSON.stringify(e.st) !== JSON.stringify(Om[e.han].st)).map(e => e.han).join(","));
 
 /* ---- F. Ten net van thuoc tap cho phep ---- */
-const ALLOWED = new Set(["横", "竖", "撇", "捺", "点", "提", "横折", "竖折", "横撇", "撇折", "撇点", "横钩", "竖钩", "竖提", "横折钩", "竖折折钩", "横折弯钩", "竖折弯钩", "横折折撇", "横折提", "斜钩", "卧钩", "弯钩", "竖弯钩"]);
+const ALLOWED = new Set(["横", "竖", "撇", "捺", "点", "提", "横折", "竖折", "横撇", "撇折", "撇点", "横钩", "竖钩", "竖提", "横折钩", "竖折折钩", "横折弯钩", "竖折弯钩", "横折折撇", "横折提", "斜钩", "卧钩", "弯钩", "竖弯钩", "横斜钩", "横折折折钩", "竖折撇"]); // SUA 26/12 v320 GA-fix: +3 ten chuan (横斜钩 凳/瓦/轨, 横折折折钩 绣/阵, 竖折撇 转) — deu la ten net chuan GF 2001-2001 §7, khop STROKE_ALLOW o test_p0_rule_sweep.js
 check("ten net thuoc tap cho phep", (() => {
   const bad = [];
   S.forEach(e => e.st.forEach(n => { if (!ALLOWED.has(n)) bad.push(e.han + ":" + n); }));

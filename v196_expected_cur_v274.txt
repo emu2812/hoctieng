@@ -217,7 +217,7 @@ var RB_PH_ALL_EXAMPLES = { "i:": "see", "ɪ": "ship", "e": "bed", "æ": "cat", "
 // (đã kiểm bằng phTokIpa); minimal=false cho tất cả — đây là cặp hay nhầm,
 // KHÔNG mạo nhận là cặp tối thiểu thật (kho TOEIC không có đủ cặp tối thiểu).
 // Câu mẫu TC: dùng sẵn tcSen/tcSenVi trong RB_PH1/RB_PH2 (đủ 44/44).
-var TC_PH_ALL_EXAMPLES = { "i": "even", "ɪ": "issue", "e": "edit", "æ": "asset", "ɑ": "spa", "ɔ": "order", "ʊ": "goods", "u": "renew", "ʌ": "update", "ɝ": "urgent", "ə": "per", "eɪ": "able", "aɪ": "item", "ɔɪ": "avoid", "oʊ": "own", "aʊ": "outcome", "ɪr": "career", "ɛr": "fare", "ʊr": "assure", "p": "prior", "b": "buyer", "t": "total", "d": "data", "tʃ": "checkout", "dʒ": "general", "k": "copy", "ɡ": "gather", "f": "favor", "v": "voucher", "θ": "thorough", "ð": "though", "s": "survey", "z": "raise", "ʃ": "shuttle", "ʒ": "measure", "h": "hire", "m": "merger", "n": "notice", "ŋ": "booking", "l": "lower", "r": "reason", "w": "waiter", "j": "yearly" };
+var TC_PH_ALL_EXAMPLES = { "i": "even", "ɪ": "issue", "e": "edit", "æ": "asset", "ɑ": "spa", "ɔ": "order", "ʊ": "goods", "u": "renew", "ʌ": "update", "ɝ": "urgent", "ə": "per", "eɪ": "able", "aɪ": "item", "ɔɪ": "avoid", "oʊ": "own", "aʊ": "outcome", "ɪr": "career", "ɛr": "fare", "ʊr": "tour", "p": "prior", "b": "buyer", "t": "total", "d": "data", "tʃ": "checkout", "dʒ": "general", "k": "copy", "ɡ": "gather", "f": "favor", "v": "voucher", "θ": "thorough", "ð": "though", "s": "survey", "z": "raise", "ʃ": "shuttle", "ʒ": "measure", "h": "hire", "m": "merger", "n": "notice", "ŋ": "booking", "l": "lower", "r": "reason", "w": "waiter", "j": "yearly" };
 var TC_PH_PHRASES = {
   "m": { ph: "a planned merger", vi: "một vụ sáp nhập đã lên kế hoạch" },
   "n": { ph: "notice a change", vi: "nhận thấy một thay đổi" },
@@ -247,7 +247,7 @@ var TC_PH_PHRASES = {
   "ʌ": { ph: "update the software", vi: "cập nhật phần mềm" },
   "ɪr": { ph: "a successful career", vi: "một sự nghiệp thành công" },
   "ɛr": { ph: "taxi fare", vi: "giá vé taxi" },
-  "ʊr": { ph: "assure customers", vi: "đảm bảo với khách hàng" },
+  "ʊr": { ph: "a guided tour", vi: "một chuyến tham quan có hướng dẫn" },
   "oʊ": { ph: "own a business", vi: "sở hữu một doanh nghiệp" },
   "ə": { ph: "per person", vi: "mỗi người" },
   "v": { ph: "gift voucher", vi: "phiếu quà tặng" },
@@ -2696,7 +2696,7 @@ var BK_FORMAT_TP = [
   { old: "Sách cũ có khi ghi “TOPIK II chỉ thi Nghe + Đọc”, hoặc ghi chung “110 phút Nghe + Đọc, 70 phút Viết”.",
     now: "TOPIK II (cấp 3–6), thi trên giấy: Nghe 50 câu (60 phút) + Đọc 50 câu (70 phút) + Viết 4 nhiệm vụ (50 phút) = 104 nhiệm vụ, thang điểm 300 (Viết 100 điểm). Thi 2 buổi: buổi 1 Nghe + Viết 110 phút, nghỉ 30 phút, buổi 2 Đọc 70 phút. Cấp 3 từ 120 điểm. Cấp 4 từ 150 điểm. Cấp 5 từ 190 điểm. Cấp 6 từ 230 điểm. Phần Viết của web chỉ tự chấm theo bảng tiêu chí, không cộng điểm vào cấp." },
   { old: "Sách cũ viết cho thi giấy, chưa nhắc thi trên máy tính (IBT). Có sách cũ ghi IBT là 60 câu, 85 phút — đó là số liệu cũ, nay đã sai.",
-    now: "Thi trên máy (IBT), áp dụng từ kỳ IBT lần 5 (22/02/2025), giá trị chứng chỉ như thi giấy (2 năm). TOPIK I IBT: Nghe 26 câu (30 phút) + Đọc 26 câu (40 phút) = 52 câu, 70 phút, thang 400. Cấp 1 từ 121 điểm. Cấp 2 từ 236 điểm. TOPIK II IBT: Nghe 30 câu (35 phút) + Đọc 30 câu (40 phút) + Viết 3 nhiệm vụ (50 phút) = 63 nhiệm vụ, 125 phút, không nghỉ giữa các phần, thang 600. Cấp 3 từ 191 điểm. Cấp 4 từ 291 điểm. Cấp 5 từ 361 điểm. Cấp 6 từ 431 điểm. IBT bỏ câu 52 (chỉ còn 51, 53, 54). Luận dài 54 ở IBT là 400–500 chữ, không phải 600–700 chữ như thi giấy. Không được đọc điểm IBT theo bảng thi giấy, vì thang điểm và ngưỡng cấp khác nhau. 2 dạng Nghe mới của IBT (Đúng/Sai, chọn 2 đáp án) chưa có trên web, vì chưa đối chiếu được đề mẫu chính thức." },
+    now: "Thi trên máy (IBT), áp dụng từ kỳ IBT lần 5 (22/02/2025), giá trị chứng chỉ như thi giấy (2 năm). TOPIK I IBT: Nghe 26 câu (30 phút) + Đọc 26 câu (40 phút) = 52 câu, 70 phút, thang 400. Cấp 1 từ 121 điểm. Cấp 2 từ 236 điểm. TOPIK II IBT: Nghe 30 câu (35 phút) + Đọc 30 câu (40 phút) + Viết 3 nhiệm vụ (50 phút) = 63 nhiệm vụ, 125 phút, không nghỉ giữa các phần, thang 600. Cấp 3 từ 191 điểm. Cấp 4 từ 291 điểm. Cấp 5 từ 361 điểm. Cấp 6 từ 431 điểm. IBT bỏ câu 52 (chỉ còn 51, 53, 54). Luận dài 54 ở IBT là 400–500 chữ, không phải 600–700 chữ như thi giấy. Không được đọc điểm IBT theo bảng thi giấy, vì thang điểm và ngưỡng cấp khác nhau. 2 dạng Nghe mới của IBT (Đúng/Sai, chọn 2 đáp án) chưa có trên web, vì chưa đối chiếu được đề mẫu chính thức. NIIED chưa công bố đề IBT nào (tab TOPIK IBT trong 학습 자료실 của topik.go.kr vẫn trống, kiểm 12/12/2026; hướng dẫn HKEAA: \"TOPIK IBT Previous Test will be publicized in the future\"); chỉ có bản 체험하기 là hướng dẫn giao diện, không có ngân hàng câu hỏi hay chấm điểm. Nguồn tra cứu: topik.go.kr → 학습하기 → 학습 자료실." },
   { old: "Sách cũ hay ghi chung chung “Nghe có hội thoại, Đọc có đoạn văn, Viết có luận” mà không nói rõ từng dạng theo số câu.",
     now: "Nghe TOPIK II (50 câu, mỗi câu 2 điểm): câu 1–3 chọn tranh hoặc biểu đồ khớp với đoạn nghe; câu 4–8 chọn câu nói tiếp theo; câu 9–12 chọn việc người nữ sẽ làm tiếp; câu 13–16 chọn câu đúng với nội dung nghe; câu 17–20 chọn ý chính của người nam; câu 21–50 mỗi đoạn nghe có 2 câu hỏi (hội thoại, phỏng vấn, tranh luận, bài giảng, phim tài liệu). Câu 1–20 chỉ nghe 1 lần. Câu 21–50 nghe 2 lần. Đọc TOPIK II (50 câu): câu 1–2 điền ngữ pháp; câu 3–4 chọn cách diễn đạt cùng nghĩa; câu 5–8 đọc quảng cáo hoặc thông báo ngắn; câu 9–12 chọn câu đúng với thông báo, biểu đồ hoặc đoạn ngắn; câu 13–15 xếp câu đúng thứ tự; các câu sau đọc đoạn dài dần, cuối là văn học, xã luận và văn học thuật. Viết TOPIK II: câu 51 điền câu đơn (10 điểm); câu 52 điền câu ghép (10 điểm); câu 53 mô tả số liệu, 200–300 chữ (30 điểm); câu 54 viết luận dài, 600–700 chữ (50 điểm). Chi tiết từng dạng bài học ở bài học, không học ở đây." },
   { old: "Sách cũ hay ghi “điểm IBT gấp đôi điểm thi giấy là đổi được cấp” hoặc “TOPIK II không có Viết”.",
@@ -25502,7 +25502,7 @@ var ZH_PH_STEPS = [
 { id: "rules", title: "Quy tắc viết pinyin hay nhầm",
     hook: "Viết pinyin có vài chỗ gọn lại — nhớ 6 quy tắc này là đủ đọc đúng.",
     examples: ["ü sau j, q, x, y → u: ju, qu, xu, yu; nhưng ü sau n, l vẫn giữ hai chấm: nǚ (nữ), lǜ (xanh lá)", "iou có thanh mẫu → iu: jiu (không viết jiou)", "uen có thanh mẫu → un: lun (không viết luen)", "i đứng một mình → yi; u đứng một mình → wu; ü đứng một mình → yu", "iong đứng một mình → yong; ueng đứng một mình → weng"],
-    rule: "Các quy tắc gọn này chỉ đổi CÁCH VIẾT, không đổi cách đọc — ngoại lệ: ü sau n, l vẫn giữ hai chấm (nǚ nữ, lǜ xanh lá). Thêm 2 quy tắc: iong đứng một mình viết thành yong; ueng đứng một mình viết thành weng. Ngoài ra: hai thanh 3 liền nhau thì thanh đầu đọc thành thanh 2. Biến điệu 不 và 一: mặc định viết thanh gốc — 不 viết bù, 一 viết yī (chuẩn GB/T 16159-2012 §6.5.2); trong tài liệu dạy học, khi cần thì được phép viết theo biến điệu để người học đọc đúng ngay — web này viết yí/yì/bú ở các ví dụ và bài đọc/nghe có chú thích biến điệu (vd yí gè, bú shì), và viết thanh gốc ở các chỗ khác; cả hai cách đều đúng theo §6.5.2, cách đọc thì luôn theo biến điệu: 不 trước thanh 4 đọc thành bú (bù huì, đọc bú huì), trước thanh 1/2/3 vẫn đọc bù (duìbùqǐ); 一 trước thanh 4 đọc thành yí (yī gè, đọc yí gè), trước thanh 1/2/3 đọc thành yì (yībiān, đọc yìbiān; shíyī diǎn, đọc shíyì diǎn). Riêng biến điệu 3+3 thì chỉ đổi cách đọc, không đổi cách viết (vẫn viết nǐ hǎo, đọc thành ní hǎo). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.",
+    rule: "Các quy tắc gọn này chỉ đổi CÁCH VIẾT, không đổi cách đọc — ngoại lệ: ü sau n, l vẫn giữ hai chấm (nǚ nữ, lǜ xanh lá). Thêm 2 quy tắc: iong đứng một mình viết thành yong; ueng đứng một mình viết thành weng. Ngoài ra: hai thanh 3 liền nhau thì thanh đầu đọc thành thanh 2. Biến điệu 不 và 一: mặc định viết thanh gốc — 不 viết bù, 一 viết yī (chuẩn GB/T 16159-2012 §6.5.2); trong tài liệu dạy học, khi cần thì được phép viết theo biến điệu để người học đọc đúng ngay — web này viết yí/yì/bú ở các ví dụ và bài đọc/nghe có chú thích biến điệu (vd yí gè, bú shì), và viết thanh gốc ở các chỗ khác; cả hai cách đều đúng theo §6.5.2, cách đọc thì luôn theo biến điệu: 不 trước thanh 4 đọc thành bú (bù huì, đọc bú huì), trước thanh 1/2/3 vẫn đọc bù (bùdǒng); 一 trước thanh 4 đọc thành yí (yī gè, đọc yí gè), trước thanh 1/2/3 đọc thành yì (yībiān, đọc yìbiān; shíyī diǎn, đọc shíyì diǎn). Riêng biến điệu 3+3 thì chỉ đổi cách đọc, không đổi cách viết (vẫn viết nǐ hǎo, đọc thành ní hǎo). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.",
     tip: "Gặp pinyin lạ thì tách ra: thanh mẫu + vận mẫu + dấu thanh, đọc từng phần rồi nối lại.",
     quiz: [
       { q: "“ü” sau j, q, x, y viết thành gì?", o: ["ü", "u", "v", "yu"], a: 1, why: "Bỏ hai chấm sau j, q, x, y: ju, qu, xu, yu — nhưng ü sau n, l vẫn giữ hai chấm: nǚ, lǜ.", speak: "句" },
@@ -25587,7 +25587,7 @@ var ZH_SANDHI_LESSONS = {
     { han: "我不会说中文。", py: "wǒ bù huì shuō Zhōngwén", read: "wǒ bú huì shuō Zhōngwén", vi: "Tôi không biết nói tiếng Trung.", tone: 2 },
     { han: "这不是我的书。", py: "zhè bù shì wǒ de shū", read: "zhè bú shì wǒ de shū", vi: "Đây không phải sách của tôi.", tone: 2 },
     { han: "今天我不去。", py: "jīntiān wǒ bù qù", read: "jīntiān wǒ bú qù", vi: "Hôm nay tôi không đi.", tone: 2 },
-    { han: "对不起，我不忙。", py: "duìbùqǐ, wǒ bù máng", read: "duìbùqǐ, wǒ bù máng", vi: "Xin lỗi, tôi không bận.", tone: 4 }
+    { han: "对不起，我不忙。", py: "duìbuqǐ, wǒ bù máng", read: "duìbuqǐ, wǒ bù máng", vi: "Xin lỗi, tôi không bận.", tone: 4 }
   ]
 },
 "yi": {
@@ -26211,14 +26211,20 @@ var ZH_WRITE_VIDEOS = {
   "鲁": "fGUjw_7m3P8", "鲜": "q_c0S7jxXi0", "鸣": "DsNZdk1AEHc", "鹬": "4-4IMcJeX0k",
   "麦": "D-j7V5N-qUw", "麻": "_c3kSph_5o4", "黔": "Breo8MddKpI", "默": "vwiUOzpTVl8",
   "鼓": "LP3HiTEk2PU", "鼠": "cX6CgDtXDAM", "齐": "MqTaCi2Nya0", "龄": "BNMtLRE1Xs0",
-  "龙": "sJ7UllwZeAI"
+  "龙": "sJ7UllwZeAI",
+  // 26/12 (S2-2): 5 video moi — HanziPaper: 俚/素; Chinese Dictionary: 忐/忑/霾 (da kiem yt-dlp: co stream video, tieu de/mo ta dung chu). 之 chua tim duoc video tung chu.
+  // 26/12 (bo sung): 5 video cho 5 chu moi co muc net (worker 2 vua them, S2-1/S2-3) — trainchinese: 凳/姻/瓦/帖 (da co trong trainchinese_map v248); HanziPaper: 亥. Da kiem yt-dlp: 5/5 co stream, dung chu.
+  "俚": "rn9H0e561Cw", "素": "_tzilN3tYIg", "忐": "7o-c9gKeXLc", "忑": "-_R31YQ65Ug", "霾": "s87jntiPiGs",
+  "凳": "bQMaq9zjbdo", "姻": "bpBSP18PT_s", "瓦": "n0uh1e7xFnY", "亥": "6AJW_FlKNE8", "帖": "ZZ_BLOc7p-o"
 };
 // Video lý thuyết cho các màn học (điền vào khung videoSlotHTML sẵn có):
 // bản đồ dùng chung cho mọi màn — khóa = màn học, một màn một clip (cặp video
 // 2 phần dùng 2 khóa riêng); màn chưa có video thì KHÔNG hiện khung (xem videoSlotIf),
 // riêng trạm ngữ pháp cũ vẫn hiện khung "Sắp có" như trước.
 var GRAMMAR_VIDEOS = {
-  "tcStrategy:0": { id: "X87J_MStzYM", title: "Max điểm Listening Part 1 + Part 2", channel: "Ms Thắm TOEIC", note: "Chiến thuật max điểm Listening Part 1 và Part 2." },
+  "tpGram:281": { id: "6lZl35l3cqI", title: "미디어 사투리 기강 잡으러 왔어예", channel: "[하말넘많] heavytalker", note: "Mẫu nghe phương ngữ 경상도 cho [281]: phụ đề tự động tiếng Hàn ghi được đuôi -데이 ×3, -하노 ×3 (vd '니 카데이', '뭐라하노'). Đã kiểm 26/12 (oEmbed 200, phát được).", videos: [{ id: "6lZl35l3cqI", title: "미디어 사투리 기강 잡으러 왔어예", channel: "[하말넘많] heavytalker", note: "경상도: đuôi -데이, -하노 trong phụ đề tự động (×3 mỗi đuôi). Đã kiểm 26/12 (oEmbed 200)." }, { id: "b_jeZZo1vYQ", title: "전라도 사투리 vs 서울말, 이렇게 다릅니다 [강사 - 낭만부부 나규리여사]", channel: "중년이상준", note: "전라도: đuôi -잉 ×33 trong phụ đề tự động; giảng đối chiếu với tiếng chuẩn Seoul. Đã kiểm 26/12 (oEmbed 200). CỜ: đuôi -당께 chưa bắt được trong phụ đề tự động của video này — chỉ -잉 được xác nhận bằng phụ đề." }, { id: "ObJa2wNbYuM", title: "폭싹 속았수다 보고 제주 사투리 완전 정복#폭싹속았수다 #제주사투리 #제주방언 #혼저옵서예 #요망지다 #맨도롱똣똣 #제주어 #한국방언 #사투리배우기 #제주도 #넷플릭스", channel: "멘탈과지갑", note: "제주도: mô tả video ghi 혼저 ×2, 옵서예 ×2, 수다 ×4; phụ đề tự động ghi -수다 ×15. Đã kiểm 26/12 (oEmbed 200)." }, { id: "e98P6uj_Dbc", title: "감수광 - 혜은이 (1977) 가사lyrics", channel: "가요여행", note: "Bài hát '감수광' mà mục nhắc tới: mô tả video ghi 감수광 ×9, 옵서예 ×4; phụ đề tự động ghi 감수광 ×6. Đã kiểm 26/12 (oEmbed 200). CỜ: câu hát '혼저 옵서예' chưa bắt được trong phụ đề tự động (phụ đề lời hát thường sai) — chỉ xác nhận qua mô tả video." }] },
+  "tpGram:298": { id: "6lZl35l3cqI", title: "미디어 사투리 기강 잡으러 왔어예", channel: "[하말넘많] heavytalker", note: "Mẫu nghe phương ngữ 경상도 cho [298]: phụ đề tự động tiếng Hàn ghi được đuôi -데이 ×3, -하노 ×3. Đã kiểm 26/12 (oEmbed 200, phát được).", videos: [{ id: "6lZl35l3cqI", title: "미디어 사투리 기강 잡으러 왔어예", channel: "[하말넘많] heavytalker", note: "경상도: đuôi -데이, -하노 trong phụ đề tự động (×3 mỗi đuôi). Đã kiểm 26/12 (oEmbed 200)." }, { id: "b_jeZZo1vYQ", title: "전라도 사투리 vs 서울말, 이렇게 다릅니다 [강사 - 낭만부부 나규리여사]", channel: "중년이상준", note: "전라도: đuôi -잉 ×33 trong phụ đề tự động; giảng đối chiếu với tiếng chuẩn Seoul. Đã kiểm 26/12 (oEmbed 200). CỜ: đuôi -당께 chưa bắt được trong phụ đề tự động của video này — chỉ -잉 được xác nhận bằng phụ đề." }, { id: "5jkcp1i6OEI", title: "소년시대 | 충청도 사투리 클래스 | 쿠팡플레이 | 쿠팡", channel: "쿠팡플레이 Coupang Play", note: "충청도: dạy đuôi -유 (phụ đề tự động ghi -유 ×9, -슈 ×3). Đã kiểm 26/12 (oEmbed 200)." }, { id: "b9FlFAHcuZo", title: "[3분맛집] 충청도가 열일했슈~ 돌아온 ★2019 생활 사투리★ ㅣ KBS방송", channel: "KBS 한국방송", note: "충청도 (KBS 2019 생활 사투리): tiêu đề video đã dùng đuôi -슈 ('충청도가 열일했슈'). Đã kiểm 26/12 (oEmbed 200). CỜ: phụ đề tự động không bắt được đuôi -유/-슈 trong video này — chỉ xác nhận qua tiêu đề." }, { id: "ObJa2wNbYuM", title: "폭싹 속았수다 보고 제주 사투리 완전 정복#폭싹속았수다 #제주사투리 #제주방언 #혼저옵서예 #요망지다 #맨도롱똣똣 #제주어 #한국방언 #사투리배우기 #제주도 #넷플릭스", channel: "멘탈과지갑", note: "제주도: mô tả video ghi 혼저 ×2, 옵서예 ×2, 수다 ×4; phụ đề tự động ghi -수다 ×15. Đã kiểm 26/12 (oEmbed 200)." }] },
+  "tcStrategy:0": { id: "1qj1_pcChpI", title: "SIÊU CHIẾN THUẬT NGHE TOEIC LISTENING PART 1 PART 2 VD1", channel: "CÔ THẮM TOEIC", note: "Đã kiểm 26/12: oEmbed 200, phụ đề vi 4.669 dòng, đề ETS 2022. Chiến thuật max điểm Listening Part 1 và Part 2." },
   "tcStrategy:1": { id: "F4hCBTSM99U", title: "Chiến thuật Part 2 TOEIC Listening", channel: "Ms Thoa. TOEIC", note: "Chiến thuật Part 2: mẫu câu, mẹo, từ khóa và cách xử lý câu hỏi (dạy bằng tiếng Việt)." },
   "tcStrategy:2": { id: "tJfFUEiBT8w", title: "TOEIC Reading Part 6: Text Completion - Điền câu vào chỗ trống | IIG Việt Nam", channel: "IIG Vietnam", note: "Chiến thuật Part 6 (Text Completion) bằng tiếng Việt: 3 bước xác định mục đích văn bản, tìm mối liên hệ giữa các câu, đọc hiểu các phương án; ví dụ memo bảo tàng. Đã kiểm 25/12/2026 (phụ đề tiếng Việt 96 dòng).", videos: [{ id: "tJfFUEiBT8w", title: "TOEIC Reading Part 6: Text Completion - Điền câu vào chỗ trống | IIG Việt Nam", channel: "IIG Vietnam", note: "Chiến thuật Part 6 (Text Completion) bằng tiếng Việt: 3 bước xác định mục đích văn bản, tìm mối liên hệ giữa các câu, đọc hiểu các phương án; ví dụ memo bảo tàng. Đã kiểm 25/12/2026 (phụ đề tiếng Việt 96 dòng)." }, { id: "oEmzTPz4wfQ", title: "TOEIC Reading Part 6: Cấu trúc đề thi và cách làm bài hiệu quả | Khóa học TOEIC Online IIG Việt Nam", channel: "IIG Vietnam", note: "Cấu trúc Part 6 (16 câu, 131–146, 4 văn bản) và cách làm bài hiệu quả bằng tiếng Việt. Đã kiểm 25/12/2026 (phụ đề tiếng Việt 125 dòng)." }] },
   "gramOld:6": { id: "y73F5oV9MJQ", title: "4 phút học xong Thì HIỆN TẠI HOÀN THÀNH", channel: "Viral English", note: "Cô Anne dạy bằng tiếng Việt, đúng một chủ đề thì hiện tại hoàn thành — 4 phút 46 giây." },
@@ -26532,7 +26538,7 @@ var ZH_HSKK_ELEM_ANSWER18 = [{"kind":"answer","qhan":"你叫什么名字？","qp
 var ZH_HSKK_ELEM_Q18 = [{"kind":"question","topic":"Giới thiệu bản thân","han":"请说说你。","pinyin":"Qǐng shuō shuo nǐ.","vi":"Hãy nói về bạn.","guide":"Trả lời tối thiểu 5 câu nói, ví dụ: tên, tuổi, nơi ở, học tập hoặc công việc, sở thích."},{"kind":"question","topic":"Một ngày của bạn","han":"请说说你的一天。","pinyin":"Qǐng shuō shuo nǐ de yī tiān.","vi":"Hãy nói về một ngày của bạn.","guide":"Trả lời tối thiểu 5 câu nói, ví dụ: mấy giờ dậy, ăn sáng, đi học hoặc đi làm, buổi tối làm gì, mấy giờ đi ngủ."}];
 var ZH_HSKK_INTER_DESCRIBE18 = [{"kind":"describe","sitVi":"Một bạn học sinh đang ở thư viện: bạn ấy ngồi đọc sách, bên cạnh có một cốc nước, ngoài cửa sổ trời đang mưa.","han":"请说说这个情况。","pinyin":"Qǐng shuō shuo zhège qíngkuàng.","vi":"Hãy nói về tình huống này."},{"kind":"describe","sitVi":"Cuối tuần, một gia đình đi chợ mua rau và hoa quả; người mẹ chọn táo, đứa trẻ cầm một quả bóng bay màu đỏ.","han":"请说说这个情况。","pinyin":"Qǐng shuō shuo zhège qíngkuàng.","vi":"Hãy nói về tình huống này."}];
 var ZH_HSKK_INTER_Q18 = [{"kind":"question","topic":"Sở thích","han":"请谈谈你的爱好。","pinyin":"Qǐng tántan nǐ de àihào.","vi":"Hãy nói về sở thích của bạn.","guide":"Trả lời thành vài câu đầy đủ, nói rõ bạn thích gì và vì sao."},{"kind":"question","topic":"Vì sao học tiếng Trung","han":"你为什么学习汉语？","pinyin":"Nǐ wèishénme xuéxí Hànyǔ?","vi":"Vì sao bạn học tiếng Trung?","guide":"Trả lời thành vài câu đầy đủ, nói rõ lý do và mục tiêu của bạn."}];
-var ZH_HSKK_ADV_PASSAGE18 = [{"kind":"passage","han":"现在很多人喜欢在网上买东西，因为很方便。他们可以在家里选东西，东西很快就送到家里。但是有时候东西和照片不一样，所以买东西的时候要小心。","pinyin":"Xiànzài hěn duō rén xǐhuan zài wǎngshàng mǎi dōngxi, yīnwèi hěn fāngbiàn. Tāmen kěyǐ zài jiālǐ xuǎn dōngxi, dōngxi hěn kuài jiù sòng dào jiālǐ. Dànshì yǒu shíhou dōngxi hé zhàopiàn bù yīyàng, suǒyǐ mǎi dōngxi de shíhou yào xiǎoxīn.","vi":"Hiện nay nhiều người thích mua đồ trên mạng vì rất tiện lợi. Họ có thể chọn đồ ở nhà, hàng rất nhanh được giao đến nhà. Nhưng đôi khi hàng khác với ảnh, nên khi mua đồ phải cẩn thận."},{"kind":"passage","han":"学习外语的时候，多说多听很重要。每天说一点儿，听一点儿，慢慢就会说得越来越好。不要怕说错，说错了才能进步。","pinyin":"Xuéxí wàiyǔ de shíhou, duō shuō duō tīng hěn zhòngyào. Měitiān shuō yīdiǎnr, tīng yīdiǎnr, mànmàn jiù huì shuō de yuè lái yuè hǎo. Bù yào pà shuō cuò, shuō cuò le cái néng jìnbù.","vi":"Khi học ngoại ngữ, nói nhiều và nghe nhiều rất quan trọng. Mỗi ngày nói một chút, nghe một chút, dần dần sẽ nói càng ngày càng tốt. Đừng sợ nói sai, nói sai rồi mới tiến bộ được."},{"kind":"passage","han":"一个城市要发展经济，也要保护环境。如果只看重钱，不注意环境，空气和水都会变差。大家一起努力，城市才会越来越好。","pinyin":"Yī gè chéngshì yào fāzhǎn jīngjì, yě yào bǎohù huánjìng. Rúguǒ zhǐ kàn zhòng qián, bù zhùyì huánjìng, kōngqì hé shuǐ dōu huì biàn chà. Dàjiā yīqǐ nǔlì, chéngshì cái huì yuè lái yuè hǎo.","vi":"Một thành phố muốn phát triển kinh tế cũng phải bảo vệ môi trường. Nếu chỉ coi trọng tiền mà không chú ý đến môi trường, không khí và nước đều sẽ xấu đi. Mọi người cùng cố gắng thì thành phố mới càng ngày càng tốt."}];
+var ZH_HSKK_ADV_PASSAGE18 = [{"kind":"passage","han":"现在很多人喜欢在网上买东西，因为很方便。他们可以在家里选东西，东西很快就送到家里。但是有时候东西和照片不一样，所以买东西的时候要小心。","pinyin":"Xiànzài hěn duō rén xǐhuan zài wǎngshang mǎi dōngxi, yīnwèi hěn fāngbiàn. Tāmen kěyǐ zài jiāli xuǎn dōngxi, dōngxi hěn kuài jiù sòng dào jiāli. Dànshì yǒu shíhou dōngxi hé zhàopiàn bù yīyàng, suǒyǐ mǎi dōngxi de shíhou yào xiǎoxīn.","vi":"Hiện nay nhiều người thích mua đồ trên mạng vì rất tiện lợi. Họ có thể chọn đồ ở nhà, hàng rất nhanh được giao đến nhà. Nhưng đôi khi hàng khác với ảnh, nên khi mua đồ phải cẩn thận."},{"kind":"passage","han":"学习外语的时候，多说多听很重要。每天说一点儿，听一点儿，慢慢就会说得越来越好。不要怕说错，说错了才能进步。","pinyin":"Xuéxí wàiyǔ de shíhou, duō shuō duō tīng hěn zhòngyào. Měitiān shuō yīdiǎnr, tīng yīdiǎnr, mànmàn jiù huì shuō de yuè lái yuè hǎo. Bù yào pà shuō cuò, shuō cuò le cái néng jìnbù.","vi":"Khi học ngoại ngữ, nói nhiều và nghe nhiều rất quan trọng. Mỗi ngày nói một chút, nghe một chút, dần dần sẽ nói càng ngày càng tốt. Đừng sợ nói sai, nói sai rồi mới tiến bộ được."},{"kind":"passage","han":"一个城市要发展经济，也要保护环境。如果只看重钱，不注意环境，空气和水都会变差。大家一起努力，城市才会越来越好。","pinyin":"Yī gè chéngshì yào fāzhǎn jīngjì, yě yào bǎohù huánjìng. Rúguǒ zhǐ kàn zhòng qián, bù zhùyì huánjìng, kōngqì hé shuǐ dōu huì biàn chà. Dàjiā yīqǐ nǔlì, chéngshì cái huì yuè lái yuè hǎo.","vi":"Một thành phố muốn phát triển kinh tế cũng phải bảo vệ môi trường. Nếu chỉ coi trọng tiền mà không chú ý đến môi trường, không khí và nước đều sẽ xấu đi. Mọi người cùng cố gắng thì thành phố mới càng ngày càng tốt."}];
 var ZH_HSKK_ADV_READ18 = [{"kind":"readaloud","han":"春天来了，天气变暖了。公园里的花开了，树也绿了。很多人去公园散步，孩子们在草地上玩儿。大家都喜欢春天，因为春天很美，也很有希望。","pinyin":"Chūntiān lái le, tiānqì biàn nuǎn le. Gōngyuán lǐ de huā kāi le, shù yě lǜ le. Hěn duō rén qù gōngyuán sànbù, háizimen zài cǎodì shàng wánr. Dàjiā dōu xǐhuan chūntiān, yīnwèi chūntiān hěn měi, yě hěn yǒu xīwàng.","vi":"Mùa xuân đến, thời tiết ấm lên. Hoa trong công viên đã nở, cây cũng xanh. Nhiều người đi dạo trong công viên, trẻ em chơi trên bãi cỏ. Mọi người đều thích mùa xuân, vì mùa xuân rất đẹp và cũng đầy hy vọng."}];
 var ZH_HSKK_ADV_Q18 = [{"kind":"question","topic":"Điều khó nhất khi học tiếng Trung","han":"你觉得学习汉语最难的是什么？为什么？","pinyin":"Nǐ juéde xuéxí Hànyǔ zuì nán de shì shénme? Wèishénme?","vi":"Bạn thấy học tiếng Trung khó nhất là gì? Vì sao?","guide":"Trả lời thành vài câu đầy đủ, nêu rõ điều khó nhất và lý do."},{"kind":"question","topic":"Người trẻ và môi trường","han":"现在的年轻人应该为保护环境做什么？","pinyin":"Xiànzài de niánqīng rén yīnggāi wèi bǎohù huánjìng zuò shénme?","vi":"Người trẻ hiện nay nên làm gì để bảo vệ môi trường?","guide":"Trả lời thành vài câu đầy đủ, nêu rõ việc nên làm và lý do."}];
 // Kiểm tra xếp chặng nội bộ (không phải đề thi HSK thật): thanh điệu, từ cơ bản, pinyin.
@@ -35489,7 +35495,7 @@ var ZH_MOCK_LISTEN = [
    {
     "sp": "B",
     "han": "我在家里专门布置了一个工作角，工作的时候就坐在那里，不做别的事。",
-    "py": "Wǒ zài jiālǐ zhuānmén bùzhì le yī gè gōngzuò jiǎo, gōngzuò de shíhou jiù zuò zài nàli, bù zuò bié de shì.",
+    "py": "Wǒ zài jiāli zhuānmén bùzhì le yī gè gōngzuò jiǎo, gōngzuò de shíhou jiù zuò zài nàli, bù zuò bié de shì.",
     "vi": "Tôi đã bố trí riêng một góc làm việc ở nhà, khi làm việc thì ngồi ở đó, không làm việc khác."
    },
    {
@@ -35750,7 +35756,7 @@ var ZH_MOCK_LISTEN = [
    {
     "sp": "B",
     "han": "想过，但是好的护工很难找，而且费用也很高，一个月要八千多块。",
-    "py": "Xiǎng guò, dànshì hǎo de hùgōng hěn nán zhǎo, érqiě fèiyòng yě hěn gāo, yī gè yuè yào bāqiān duō kuài.",
+    "py": "Xiǎng guò, dànshì hǎo de hùgōng hěn nán zhǎo, érqiě fèiyong yě hěn gāo, yī gè yuè yào bāqiān duō kuài.",
     "vi": "Có nghĩ rồi, nhưng người chăm sóc tốt rất khó tìm, hơn nữa chi phí cũng rất cao, một tháng hơn tám nghìn đồng."
    },
    {
@@ -36118,7 +36124,7 @@ var ZH_MOCK_LISTEN = [
    {
     "sp": "B",
     "han": "现在快充半个小时就能充到百分之八十，平时在家里晚上充电也很方便。",
-    "py": "Xiànzài kuài chōng bàn gè xiǎoshí jiù néng chōng dào bǎifēn zhī bāshí, píngshí zài jiālǐ wǎnshang chōngdiàn yě hěn fāngbiàn.",
+    "py": "Xiànzài kuài chōng bàn gè xiǎoshí jiù néng chōng dào bǎifēn zhī bāshí, píngshí zài jiāli wǎnshang chōngdiàn yě hěn fāngbiàn.",
     "vi": "Bây giờ sạc nhanh nửa tiếng là sạc được 80%, bình thường ở nhà sạc buổi tối cũng rất tiện."
    },
    {
@@ -36900,7 +36906,7 @@ var ZH_MOCK_LISTEN = [
    {
     "sp": "N",
     "han": "每天规定一个看手机的时间，时间到了就放下手机。",
-    "py": "Měitiān guīdìng yí gè kàn shǒujī de shíjiān, shíjiān dào le jiù fàngxià shǒujī.",
+    "py": "Měitiān guīdìng yí gè kàn shǒujī de shíjiān, shíjiān dào le jiù fàngxia shǒujī.",
     "vi": "Mỗi ngày quy định một khoảng thời gian xem điện thoại, hết giờ thì đặt điện thoại xuống."
    }
   ],
@@ -38018,7 +38024,7 @@ var ZH_MOCK_LISTEN = [
    {
     "sp": "A",
     "han": "接触不等于学习，十五秒的视频只能留下印象，很难形成真正的理解。",
-    "py": "Jiēchù bù děngyú xuéxí, shíwǔ miǎo de shìpín zhǐ néng liúxià yìnxiàng, hěn nán xíngchéng zhēnzhèng de lǐjiě.",
+    "py": "Jiēchù bù děngyú xuéxí, shíwǔ miǎo de shìpín zhǐ néng liúxia yìnxiàng, hěn nán xíngchéng zhēnzhèng de lǐjiě.",
     "vi": "Tiếp xúc không bằng học tập, video mười lăm giây chỉ để lại ấn tượng, rất khó hình thành sự hiểu biết thật sự."
    },
    {
@@ -54042,14 +54048,14 @@ var TP_SANDHI = [
     { q: "“신라” đọc thành gì?", o: ["신라 (sinla)", "실라 (silla)", "실나 (silna)", "신나 (sinna)"], a: 1, why: "ㄴ trước ㄹ thành ㄹ: 신라 đọc 실라.", speak: "신라" },
     { q: "“달님” đọc thành gì?", o: ["달님 (dalnim)", "달림 (dallim)", "단님 (dannim)", "단림 (danrim)"], a: 1, why: "ㄹ trước ㄴ thành ㄹ: 달님 đọc 달림.", speak: "달님" } ] },
 { title: "Bật hơi ㅎ (격음화) — ㅎ gặp phụ âm tắc thành âm bật hơi",
-  rule: "ㅎ gặp ㄱ, ㄷ, ㅂ, ㅈ thì hai âm hợp thành một âm bật hơi: ㅎ+ㄱ thành ㅋ, ㅎ+ㄷ thành ㅌ, ㅎ+ㅂ thành ㅍ, ㅎ+ㅈ thành ㅊ.",
+  rule: "ㅎ gặp ㄱ, ㄷ, ㅂ, ㅈ thì hai âm hợp thành một âm bật hơi: ㅎ+ㄱ thành ㅋ, ㅎ+ㄷ thành ㅌ, ㅎ+ㅂ thành ㅍ, ㅎ+ㅈ thành ㅊ. Ngoại lệ khi phiên âm Latin: trong danh từ, ㅎ sau ㄱ/ㄷ/ㅂ vẫn giữ h (축하 chukha; động từ 축하하다 thì chukahada) — cách đọc vẫn bật hơi [추카].",
   examples: [
     { w: "좋다", read: "조타", rr: "jota", vi: "tốt", why: "ㅎ + ㄷ hợp thành ㅌ: 좋다 đọc 조타 chứ không đọc “조다”." },
-    { w: "축하", read: "추카", rr: "chuka", vi: "chúc mừng", why: "ㅎ + ㄱ hợp thành ㅋ: 축하 đọc 추카." },
+    { w: "축하", read: "추카", rr: "chukha", vi: "chúc mừng", why: "축하 là danh từ nên phiên âm Latin giữ h sau ㄱ: chukha (khác động từ 축하하다 chukahada). Cách đọc vẫn bật hơi: [추카]." },
     { w: "좋고", read: "조코", rr: "joko", vi: "tốt và…", why: "ㅎ + ㄱ hợp thành ㅋ: 좋고 đọc 조코." } ],
   quiz: [
     { q: "“좋다” đọc thành gì?", o: ["좋다 (joda)", "조타 (jota)", "조다 (joda)", "조카 (joka)"], a: 1, why: "ㅎ + ㄷ hợp thành ㅌ: 좋다 đọc 조타.", speak: "좋다" },
-    { q: "“축하” đọc thành gì?", o: ["축하 (chukha)", "추카 (chuka)"], a: 1, why: "ㅎ + ㄱ hợp thành ㅋ: 축하 đọc 추카.", speak: "축하" } ] },
+    { q: "“축하” đọc thành gì?", o: ["추카 (chukha)", "추카 (chuka)"], a: 1, why: "ㅎ + ㄱ hợp thành ㅋ khi đọc: 축하 đọc [추카], RR của cách đọc là chuka. (Phiên âm Latin của danh từ vẫn giữ h: chukha.)", speak: "축하" } ] },
 { title: "Vòm hóa (구개음화) — ㄷ, ㅌ gặp 이 thành ㅈ, ㅊ",
   rule: "Patchim ㄷ hoặc ㅌ gặp âm tiết bắt đầu bằng 이 (ㅣ) thì đổi thành ㅈ hoặc ㅊ (âm vòm). Quy tắc này chỉ xảy ra khi 이 là hậu tố/ngữ pháp đi sau, không xảy ra trong cùng một hình vị.",
   examples: [
@@ -58862,7 +58868,7 @@ MERGED216:努力},
   {"han":"手续","pinyin":"shǒuxù","vi":"thủ tục","col":"办手续","ex":"出国留学要办很多手续，要提前准备。","exv":"Đi du học nước ngoài phải làm nhiều thủ tục, cần chuẩn bị trước.","use":"手续 là danh từ chỉ các bước giấy tờ phải làm; thường dùng với 办、办理.","err":"Đừng nhầm 手续 (thủ tục) với 手术 (phẫu thuật): 手续 là giấy tờ, 手术 là mổ chữa bệnh.","gfl":3},
   {"han":"文件","pinyin":"wénjiàn","vi":"tài liệu, văn kiện","col":"一份文件","ex":"请把这份文件交给经理，他现在就要看。","exv":"Xin hãy đưa tài liệu này cho giám đốc, anh ấy cần xem ngay.","use":"文件 là danh từ chỉ văn bản, tài liệu chính thức; lượng từ là 份.","err":"Đừng nhầm 文件 (tài liệu) với 文章 (bài viết): 文件 là văn bản hành chính, 文章 là bài văn, bài báo.","gfl":3},
   {"han":"证件","pinyin":"zhèngjiàn","vi":"giấy tờ","col":"带好证件","ex":"出门办事，别忘了带好身份证件。","exv":"Ra ngoài làm việc, đừng quên mang theo giấy tờ tùy thân.","use":"证件 là danh từ chỉ giấy tờ chứng minh thân phận; thường dùng với 带、检查.","err":"Đừng nhầm 证件 (giấy tờ) với 证据 (bằng chứng): 证件 là giấy tờ tùy thân, 证据 là chứng cứ chứng minh sự thật.","gfl":3},
-  { "han": "迟到", "pinyin": "chídào", "vi": "đi muộn; đến muộn", "col": "上班迟到", "ex": "今天上班迟到了。", "exv": "Hôm nay đi làm muộn.","use":"迟到 là động từ chỉ việc đi muộn, đến muộn; thường gặp trong 上班迟到 (đi làm muộn).","err":"Đừng nhầm 迟到 (đến muộn) với 晚 (muộn nói chung) và 延误 (chậm trễ); hôm nay đi làm muộn là 今天上班迟到了." }
+  { "han": "迟到", "pinyin": "chídào", "vi": "đi muộn; đến muộn", "col": "上班迟到", "ex": "今天上班迟到了。", "exv": "Hôm nay đi làm muộn.","use":"迟到 là động từ chỉ việc đi muộn, đến muộn; thường gặp trong 上班迟到 (đi làm muộn).","err":"Đừng nhầm 迟到 (đến muộn) với 晚 (muộn nói chung) và 延误 (chậm trễ); hôm nay đi làm muộn là 今天上班迟到了.","gfl":4 }
   ] },
 { topic: "HSK4 — Môi trường và xã hội", hsk: "HSK4", hskNote: "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
   cards: [
@@ -59001,7 +59007,7 @@ var ZH_GRAMMAR_EXPAND = [
   { q: "Chọn câu khen đúng:", o: ["你太漂亮了！", "你漂亮太了！", "你太了漂亮！", "太你漂亮了！"], a: 0, why: "太漂亮了 = đẹp quá." },
   { q: "太...了 dùng để làm gì?", o: ["Nhấn mạnh mức độ (quá...).", "Hỏi thời gian.", "Chỉ địa điểm.", "Phủ định."], a: 0, why: "太...了 = quá..." }
   ] },
-{ id: "yidianr", gf: [], stage: 1, title: "一点儿 — một chút", hook: "“请给我一点儿水。” — Xin cho tôi một chút nước. 一点儿 = một chút (số lượng nhỏ).",
+{ id: "yidianr", gf: ["三75"], stage: 1, title: "一点儿 — một chút", hook: "“请给我一点儿水。” — Xin cho tôi một chút nước. 一点儿 = một chút (số lượng nhỏ).",
   examples: ["请给我一点儿水。(Qǐng gěi wǒ yīdiǎnr shuǐ.) — Xin cho tôi một chút nước.", "我会说一点儿汉语。(Wǒ huì shuō yīdiǎnr Hànyǔ.) — Tôi biết nói một chút tiếng Trung.", "今天比昨天冷一点儿。(Jīntiān bǐ zuótiān lěng yīdiǎnr.) — Hôm nay lạnh hơn hôm qua một chút.", "请慢一点儿。(Qǐng màn yīdiǎnr.) — Xin chậm một chút."],
   speak: "请给我一点儿水。我会说一点儿汉语。今天比昨天冷一点儿。请慢一点儿。",
   rule: "一点儿 + danh từ = một chút (số lượng). Tính từ + 一点儿 = hơn một chút (so sánh). Động từ + 一点儿 cũng được: 慢一点儿 (chậm một chút).",
@@ -59649,7 +59655,7 @@ var T5_LISTEN = [
   {q: "Minh làm gì trước khi đi ngủ?", o: ["Làm bài tập và xem ti vi.", "Nấu ăn và rửa bát.", "Đi chơi với bạn."], a: 0, why: "Minh nói: I do my homework. I watch TV. I go to bed at ten o'clock."}
  ]},
 {week: 3, part: 3, title: "Nghe 7: Jack's family",
- script: "Hi Jack. I'm really excited about coming to stay with you at your house on the student exchange trip to Australia next term. Me too, Carlos. I know you're going to have a great time at my school and with my family. Tell me a bit about your family. What do you all like doing? Well, I love playing volleyball and basketball. I do volleyball once a week and basketball twice a week. I remember you have a brother. What does he do? Is he interested in sport too? No, not really. He prefers staying at home and reading. He's a member of our local gym, but he never goes. Oh, that sounds like me. You've got a sister too, haven't you? Yes, she's really good at painting and drawing. Some of our work is hanging up on the walls at home, so you'll be able to see it when you come. That would be great. I love to see it. What about your parents? Well, my mom loves growing things. She spends a lot of time outdoors planting flowers and cutting the grass. That sounds interesting. And your dad, what does he like doing? Well, he's really good at building and fixing things. If anything gets broken around the house, he fixes it. He makes new things too, like furniture. Great. And I know your grandma lives with you. What does she like doing? Well, we're lucky. She's an amazing cook and makes us all wonderful meals every day. She already wants to know what you like eating. Really? Well, that gives me an idea for a present for her. A recipe book from where I'm from in the USA. Perfect.",
+ script: "Hi Jack. I'm really excited about coming to stay with you at your house on the student exchange trip to Australia next term. Me too, Carlos. I know you're going to have a great time at my school and with my family. Tell me a bit about your family. What do you all like doing? Well, I love playing volleyball and basketball. I do volleyball once a week and basketball twice a week. I remember you have a brother. What does he do? Is he interested in sport too? No, not really. He prefers staying at home and reading. He's a member of our local gym, but he never goes. Oh, that sounds like me. You've got a sister too, haven't you? Yes, she's really good at painting and drawing. Some of our work is hanging up on the walls at home, so you'll be able to see it when you come. That would be great. I love to see it. What about your parents? Well, my mum loves growing things. She spends a lot of time outdoors planting flowers and cutting the grass. That sounds interesting. And your dad, what does he like doing? Well, he's really good at building and fixing things. If anything gets broken around the house, he fixes it. He makes new things too, like furniture. Great. And I know your grandma lives with you. What does she like doing? Well, we're lucky. She's an amazing cook and makes us all wonderful meals every day. She already wants to know what you like eating. Really? Well, that gives me an idea for a present for her. A recipe book from where I'm from in the USA. Perfect.",
  qs: [
   {q: "Task 1 — What does Jack's brother like doing?", o: ["reading books", "going to the gym", "cooking", "shopping"], a: 0, why: "Jack's brother prefers staying at home and reading. (Phiếu L2 Task 1: brother — F. reading books)"},
   {q: "Task 1 — What does Jack's sister like doing?", o: ["doing art", "cooking", "reading books", "going to the gym"], a: 0, why: "His sister is really good at painting and drawing. (Phiếu L2 Task 1: sister — D. doing art)"},
@@ -63847,12 +63853,18 @@ var TP_MOCK2_L = [
   "a": 0,
   "why": "Hai người đang bàn '점심으로 비빔밥을 먹을까요?' (trưa ăn bibimbap nhé?) rồi chốt gọi cả bibimbap lẫn kimchi jjigae — bức tranh đúng là hai người đang chọn món ăn trưa. Các bức tranh còn lại nói sai bữa ăn hoặc sai việc đang làm."
 },
+// PBT II Nghe Q3 — BIEU DO THAT, de thi TOPIK II ky 60 (29/11/2018, NIIED;
+// de mau cong khai, cong bo 02/01/2019). Anh 4 bieu do cat tu trang 2 de Nghe
+// (PDF: https://www.topiknepal.com/past-papers/topik-2-60th/download).
+// Transcript + dap an doi chieu: https://www.deartopik.com/ko/guide/past-papers-60.html
+// (dap an chinh thuc: ④) + bang dap an chinh thuc NIIED (hancom.cn).
 {
-  "q": "다음을 듣고 알맞은 도표를 고르십시오. (Đề thật dùng biểu đồ thật; ở đây trình bày các phương án bằng lời.)",
-  "script": "여자: 지난달 서울의 날씨를 살펴볼까요? 미세먼지가 심한 날은 열흘이었습니다. 지난달보다 나흘이 늘었습니다. 맑은 날은 열두 날이었고, 흐린 날은 여드레였습니다.",
-  "o": ["미세먼지가 심한 날 10일, 맑은 날 12일, 흐린 날 8일을 보여 주는 도표이다.", "미세먼지가 심한 날 6일, 맑은 날 12일, 흐린 날 8일을 보여 주는 도표이다.", "미세먼지가 심한 날 10일, 맑은 날 8일, 흐린 날 12일을 보여 주는 도표이다.", "미세먼지가 심한 날 14일, 맑은 날 12일, 흐린 날 8일을 보여 주는 도표이다."],
-  "a": 0,
-  "why": "Bản tin nói rõ 3 con số của tháng trước: 미세먼지가 심한 날 열흘 (10 ngày), 맑은 날 열두 날 (12 ngày), 흐린 날 여드레 (8 ngày) — chỉ biểu đồ ghi 10일, 12일, 8일 khớp cả 3 số. Biểu đồ ghi 6일 lấy số ngày bụi mịn của tháng trước nữa (tháng này tăng thêm 4 ngày: 6 + 4 = 10); biểu đồ ghi 맑은 날 8일, 흐린 날 12일 đã hoán đổi hai số ngày nắng và ngày nhiều mây; biểu đồ ghi 14일 (10 + 4) là cộng nhầm số ngày tăng thêm vào số ngày bụi mịn."
+  "q": "다음을 듣고 알맞은 도표를 고르십시오. (Đề thật dùng biểu đồ thật — đề thi TOPIK II kỳ 60.)",
+  "script": "남자: 직장인들은 점심시간을 어떻게 보낼까요? 직장인의 점심시간은 한 시간이 70%였고, 한 시간 삼십 분은 20%, 한 시간 미만은 10%였습니다. 식사 후 활동은 '동료와 차 마시기'가 가장 많았으며, '산책하기', '낮잠 자기'가 뒤를 이었습니다.",
+  "img": "assets/topik/mock2-l3-chart-60th.webp",
+  "o": ["①번 도표", "②번 도표", "③번 도표", "④번 도표"],
+  "a": 3,
+  "why": "Bài nghe mở đầu bằng câu hỏi '직장인들은 점심시간을 어떻게 보낼까요?' (người đi làm dùng giờ ăn trưa như thế nào?) — tức hỏi về CÁCH dùng giờ ăn trưa (hoạt động sau bữa trưa), nên biểu đồ đúng phải là biểu đồ thứ hạng hoạt động, không phải biểu đồ thời lượng. Chỉ biểu đồ ④ khớp đúng thứ hạng nghe được: 1위 동료와 차 마시기, 2위 산책하기, 3위 낮잠 자기. Biểu đồ ③ đảo 1위/2위 (산책하기 1위). Biểu đồ ①② thể hiện thời lượng giờ ăn trưa (1시간 70%, 1시간 30분 20%, 1시간 미만 10%) — ① khớp đúng số liệu thời lượng nhưng không phải biểu đồ hỏi về hoạt động; ② sai cả số liệu (1시간 미만 70%). Đáp án chính thức đề thi TOPIK II kỳ 60: ④."
 },
 {
   "q": "다음 대화를 듣고 이어질 말로 가장 알맞은 것을 고르십시오.",
@@ -76527,15 +76539,3 @@ var TC_VOCAB_EXPAND7 = [
   { "topic": "Kinh tế vĩ mô cho doanh nghiệp",
     "cards": [
       { "w": "inflation", "ipa": "/ɪnˈfleɪʃn/", "vi": "lạm phát", "col": "inflation", "ex": "Inflation rose this year.", "exv": "Lạm phát năm nay tăng." , "use": "Dùng khi nói về lạm phát trong công sở.", "err": "Đừng nuốt phụ âm cuối /n/ trong 'inflation' — đọc đủ /ɪnˈfleɪʃn/." },
-      { "w": "an inflation rate", "ipa": "/ən ɪnˈfleɪʃn ɹeɪt/", "vi": "tỉ lệ lạm phát", "col": "an inflation rate", "ex": "The inflation rate is three percent.", "exv": "Tỉ lệ lạm phát là ba phần trăm." , "use": "Dùng làm danh từ: tỉ lệ lạm phát trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'an inflation rate', không nói 'rate inflation'; từ bổ nghĩa 'inflation' đứng trước danh từ chính 'rate'." },
-      { "w": "a recession", "ipa": "/ə ɹɪˈseʃn/", "vi": "suy thoái", "col": "a recession", "ex": "Sales fall in a recession.", "exv": "Doanh số giảm trong suy thoái." , "use": "Dùng làm danh từ: suy thoái trong công sở.", "err": "Đừng nuốt phụ âm cuối /n/ trong 'recession' — đọc đủ /ɹɪˈseʃn/." },
-      { "w": "economic growth", "ipa": "/ˌiːkəˈnɑmɪk ɡɹoʊθ/", "vi": "tăng trưởng kinh tế", "col": "economic growth", "ex": "Economic growth helps business.", "exv": "Tăng trưởng kinh tế giúp doanh nghiệp." , "use": "Dùng cả cụm khi tăng trưởng kinh tế trong công sở — học thuộc cả cụm, đừng tách lẻ từng từ.", "err": "Đừng nhầm 'economic' (thuộc kinh tế) với 'economical' (tiết kiệm) — economical là dùng ít, tiết kiệm." },
-      { "w": "gross domestic product", "ipa": "/ɡɹoʊs dəˈmestɪk ˈpɹɑdʌkt/", "vi": "tổng sản phẩm quốc nội (GDP)", "col": "gross domestic product", "ex": "GDP grew five percent.", "exv": "GDP tăng năm phần trăm." , "use": "Dùng cả cụm khi tổng sản phẩm quốc nội trong công sở — học thuộc cả cụm, đừng tách lẻ từng từ.", "err": "Chú ý viết đủ hai chữ 's' trong 'gross' — viết một chữ là sai chính tả." },
-      { "w": "an exchange rate", "ipa": "/ən ɪksˈtʃeɪndʒ ɹeɪt/", "vi": "tỉ giá hối đoái", "col": "an exchange rate", "ex": "Check the exchange rate today.", "exv": "Hãy kiểm tra tỉ giá hối đoái hôm nay." , "use": "Dùng làm danh từ: tỉ giá hối đoái trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'an exchange rate', không nói 'rate exchange'; từ bổ nghĩa 'exchange' đứng trước danh từ chính 'rate'." },
-      { "w": "a currency", "ipa": "/ə ˈkʌɹənsi/", "vi": "một loại tiền tệ", "col": "a currency", "ex": "The dong is our currency.", "exv": "Đồng là tiền tệ của chúng ta." , "use": "Dùng làm danh từ: một loại tiền tệ trong công sở — cụm hay gặp: 'our currency'.", "err": "Âm /ʌ/ trong 'currency' đừng đọc thành /a/ — âm này ngắn, miệng mở vừa, lưỡi hơi lùi." },
-      { "w": "unemployment", "ipa": "/ˌʌnɪmˈplɔɪmənt/", "vi": "thất nghiệp", "col": "unemployment", "ex": "Unemployment fell this year.", "exv": "Thất nghiệp năm nay giảm." , "use": "Dùng khi nói về thất nghiệp trong công sở.", "err": "Đừng nuốt phụ âm cuối /t/ trong 'unemployment' — đọc đủ /ˌʌnɪmˈplɔɪmənt/." },
-      { "w": "a central bank", "ipa": "/ə ˈsentɹəl bæŋk/", "vi": "ngân hàng trung ương", "col": "a central bank", "ex": "The central bank sets rates.", "exv": "Ngân hàng trung ương đặt lãi suất." , "use": "Dùng làm danh từ: ngân hàng trung ương khi nói về tiền bạc, thanh toán.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a central bank', không nói 'bank central'; từ bổ nghĩa 'central' đứng trước danh từ chính 'bank'." },
-      { "w": "monetary policy", "ipa": "/ˈmɑnɪtɹi ˈpɑləsi/", "vi": "chính sách tiền tệ", "col": "monetary policy", "ex": "Monetary policy affects loans.", "exv": "Chính sách tiền tệ ảnh hưởng tới khoản vay." , "use": "Dùng làm danh từ: chính sách tiền tệ trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'monetary policy', không nói 'policy monetary'; từ bổ nghĩa 'monetary' đứng trước danh từ chính 'policy'." },
-      { "w": "fiscal policy", "ipa": "/ˈfɪskl ˈpɑləsi/", "vi": "chính sách tài khóa", "col": "fiscal policy", "ex": "Fiscal policy affects taxes.", "exv": "Chính sách tài khóa ảnh hưởng tới thuế." , "use": "Dùng làm danh từ: chính sách tài khóa trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'fiscal policy', không nói 'policy fiscal'; từ bổ nghĩa 'fiscal' đứng trước danh từ chính 'policy'." },
-      { "w": "a trade deficit", "ipa": "/ə tɹeɪd ˈdefɪsɪt/", "vi": "thâm hụt thương mại", "col": "a trade deficit", "ex": "The country has a trade deficit.", "exv": "Nước này thâm hụt thương mại." , "use": "Dùng làm danh từ: thâm hụt thương mại trong công sở — cụm hay gặp: 'has a trade deficit'.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a trade deficit', không nói 'deficit trade'; từ bổ nghĩa 'trade' đứng trước danh từ chính 'deficit'." },
-      { "w": "a trade surplus", "ipa": "/ə tɹeɪd ˈsɝpləs/", "vi": "thặng dư thương mại", "col": "a trade surplus", "ex": "Exports create a trade surplus.", "exv": "Xuất khẩu tạo thặng dư thương mại." , "use": "Dùng làm danh từ: thặng dư thương mại trong công sở — cụm hay gặp: 'create a trade surplus'.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a trade surplus', không nói 'surplus trade'; từ bổ nghĩa 'trade' đứng trước danh từ chính 'surplus'." },

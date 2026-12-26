@@ -1,11 +1,12 @@
 /* v248: video net chu ZH 30 -> 2109/2115 + TP 0 -> 30/65.
    ZH: 2.079 video moi da kiem chung (2.015 trainchinese + 64 kenh khac);
    6 chu chua co video tung chu (之 俚 忐 忑 素 霾 — tim 3 vong).
+   SUA 26/12: +5 video (俚 素 HanziPaper; 忐 忑 霾 Chinese Dictionary — da kiem yt-dlp co stream) -> 2114/2115, chi con 之 chua co; +5 video nua cho 5 chu moi co net (凳 姻 瓦 亥 帖, worker 2 them S2-1/S2-3) -> 2119/2120, van chi con 之 chua co.
    TP: 30 muc video nhom co chapter YouTube ghi ro tung chu + start/end
    (evidence scratch-v248/tp_videos.json, tp_segs.json); 35 muc chua co
    (11 nguyen am doi + 24 am tiet). Render TP seek dung chapter (mau v247).
    Kiem: (a) cache v248 (am phu dinh dang an toan) + chuoi cam QT-09 = 0;
-   (b) dem that ZH 2115/2109/6 + TP 65/30/35 + ID hop le + seg hop le;
+   (b) dem that ZH 2120/2119/1 + TP 65/30/35 + ID hop le + seg hop le; (SUA 26/12: 2109->2119, 6->1; 2115->2120 do worker 2 them 5 muc net)
    (c) render ZH: 日 co iframe dung ID, 之 khong video + SVG 3 net,
    日 SVG 4 net dung thu tu GF, 语 net #2 = 横折提 (v232);
    (d) render TP: ㄱ iframe seek start=12&end=22 + caption video nhom,
@@ -109,9 +110,9 @@ function openTpStroke(w, han) {
   /* ============ A: cache + chuoi cam ============ */
   console.log("\n== A: cache + chuoi cam ==");
   {
-    check("A1 sw.js CACHE_VERSION = ielts-cache-v332; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v332"/.test(swSrc));
-    check("A2 sw.js v268===0 && v269===1 (am phu dinh dang an toan); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v332/g) || []).length === 1,
-      "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v332/g) || []).length);
+    check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v333"/.test(swSrc));
+    check("A2 sw.js v268===0 && v269===1 (am phu dinh dang an toan); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v333/g) || []).length === 1,
+      "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v333/g) || []).length);
     const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec"+"2") < 0);
     check("A3 chuỗi cấm QT-09 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
   }
@@ -122,14 +123,14 @@ function openTpStroke(w, han) {
     const { w } = loadWindow();
     const zs = w.eval("ZH_STROKES");
     const mv = w.eval("ZH_WRITE_VIDEOS");
-    check("B1 ZH_STROKES = 2115 chu", Array.isArray(zs) && zs.length === 2115, "found " + (zs && zs.length));
-    check("B2 ZH_WRITE_VIDEOS = 2109 muc", mv && Object.keys(mv).length === 2109, "found " + (mv && Object.keys(mv).length));
+    check("B1 ZH_STROKES = 2120 chu (SUA 26/12: 2115->2120, +5 muc net S2-1/S2-3)", Array.isArray(zs) && zs.length === 2120, "found " + (zs && zs.length));
+    check("B2 ZH_WRITE_VIDEOS = 2119 muc (SUA 26/12: 2109->2119)", mv && Object.keys(mv).length === 2119, "found " + (mv && Object.keys(mv).length));
     const missing = zs.filter(e => !mv[e.han]);
-    check("B3 6 chu chua co video dung la 之 俚 忐 忑 素 霾",
-      missing.length === 6 && missing.map(e => e.han).sort().join("") === "之俚忐忑素霾",
+    check("B3 1 chu chua co video dung la 之 (SUA 26/12: +5 video 俚素忐忑霾)",
+      missing.length === 1 && missing.map(e => e.han).sort().join("") === "之",
       "found " + missing.map(e => e.han).join(","));
     const banned = ["VJsg658r_rw", "lOQZo57VCtg", "UKAd3wGYY1Q", "ju7JtM8Kugc", "quIMChzYwWY"];
-    check("B4 tat ca 2109 ID dung 11 ky tu, khong ID cam",
+    check("B4 tat ca 2119 ID dung 11 ky tu, khong ID cam",
       Object.values(mv).every(id => /^[A-Za-z0-9_-]{11}$/.test(id) && !banned.includes(id)));
     const ri = w.eval("zhStrokeByHan('日')");
     check("B5 日 = 4 net dung thu tu GF 0023 (竖、横折、横、横)",
@@ -146,13 +147,13 @@ function openTpStroke(w, han) {
     const ts = w.eval("TP_STROKES");
     const mv = w.eval("TP_WRITE_VIDEOS");
     check("C1 TP_STROKES = 65 muc", Array.isArray(ts) && ts.length === 65, "found " + (ts && ts.length));
-    check("C2 TP_WRITE_VIDEOS = 45 muc (SUA v268 V21: +15 — 11 nguyen am doi + 한/산/밥/옷)", mv && Object.keys(mv).length === 45, "found " + (mv && Object.keys(mv).length));
+    check("C2 TP_WRITE_VIDEOS = 47 muc (SUA v268 V21: +15 — 11 nguyen am doi + 한/산/밥/옷; SUA 26/12 v320 GĐ4-C: +2 — 국/잎)", mv && Object.keys(mv).length === 47, "found " + (mv && Object.keys(mv).length));
     const missing = ts.filter(e => !mv[e.han]);
-    const missSyl = ["어", "학", "국", "말", "집", "박", "밖", "눈", "꽃", "물", "달", "밤", "봄", "잎", "방", "강", "값", "읽", "삶", "읊"]; /* SUA v268 V21: 11 nguyen am doi + 한/산/밥/옷 da co video */
-    check("C3 20 chu chua co video = 20 am tiet (11 nguyen am doi da du)",
-      missing.length === 20 && missSyl.every(h => missing.some(e => e.han === h)),
+    const missSyl = ["어", "학", "말", "집", "박", "밖", "눈", "꽃", "물", "달", "밤", "봄", "방", "강", "값", "읽", "삶", "읊"]; /* SUA v268 V21: 11 nguyen am doi + 한/산/밥/옷 da co video; SUA 26/12 v320 GĐ4-C: 국/잎 da co video */
+    check("C3 18 chu chua co video = 18 am tiet (11 nguyen am doi da du)",
+      missing.length === 18 && missSyl.every(h => missing.some(e => e.han === h)),
       "found " + missing.map(e => e.han).join(","));
-    check("C4 tat ca 45 muc: chuoi ID 11 ky tu (video nguyen) hoac {id,start,end} (0 <= start < end) (SUA v268 V21)",
+    check("C4 tat ca 47 muc: chuoi ID 11 ky tu (video nguyen) hoac {id,start,end} (0 <= start < end) (SUA v268 V21)",
       Object.values(mv).every(x => (typeof x === "string" && /^[A-Za-z0-9_-]{11}$/.test(x)) || (x && /^[A-Za-z0-9_-]{11}$/.test(x.id) && typeof x.start === "number" && typeof x.end === "number" && x.start >= 0 && x.end > x.start)));
     const dur = { "-7RaanNNcJE": 223, "TPSg_hppsi0": 161, "GQ3uQhs092s": 382, "3l9cp5ikdr4": 274 };
     const segOk = Object.entries(mv).every(([h, x]) => typeof x === "string" || x.end <= (dur[x.id] || 0)); /* SUA v268 V21: muc chuoi khong co end */
@@ -234,13 +235,13 @@ function openTpStroke(w, han) {
     w.eval("state.track='zh'; go('practice')");
     /* SUA 13/12 v300 N4: the Viet chu #zhStrokeCard o cum G3 bi park luc mo tab — mo cum truoc roi moi doc. */
     (function () { var c = w.document.querySelector('#app details.g1-cluster[data-g6="G3"]'); if (c && !c.open) { c.open = true; c.dispatchEvent(new w.Event("toggle")); } })();
-    check("F1 card Viet chu ZH ghi '2.117 chữ — 2.115 chữ có sơ đồ thứ tự nét (2.109 chữ có video mẫu; 6 chữ chưa có: 之 俚 忐 忑 素 霾; chữ 〇 không có nét nên không có sơ đồ/video; chữ 姻 chưa có sơ đồ/video, bổ sung đợt sau)' (SUA 05/12 v284 v284-18)",
-      (txt(w, "#zhStrokeCard") || "").includes("2.117 chữ — 2.115 chữ có sơ đồ thứ tự nét (2.109 chữ có video mẫu; 6 chữ chưa có: 之 俚 忐 忑 素 霾; chữ 〇 không có nét nên không có sơ đồ/video; chữ 姻 chưa có sơ đồ/video, bổ sung đợt sau)"));
+    check("F1 card Viet chu ZH ghi '2.121 chữ — 2.120 chữ có sơ đồ thứ tự nét (2.119 chữ có video mẫu; 1 chữ chưa có: 之; chữ 〇 không có nét nên không có sơ đồ/video)' (SUA 05/12 v284 v284-18; SUA 26/12: 2117->2121, 2115->2120, 2109->2119, 6 chu->1 chu 之)",
+      (txt(w, "#zhStrokeCard") || "").includes("2.121 chữ — 2.120 chữ có sơ đồ thứ tự nét (2.119 chữ có video mẫu; 1 chữ chưa có: 之; chữ 〇 không có nét nên không có sơ đồ/video)"));
     w.eval("state.track='tp'; go('practice')");
     /* SUA 13/12 v300 N4: the Viet chu #tpStrokeCard o cum G3 bi park — mo cum truoc roi moi doc. */
     (function () { var c = w.document.querySelector('#app details.g1-cluster[data-g6="G3"]'); if (c && !c.open) { c.open = true; c.dispatchEvent(new w.Event("toggle")); } })();
-    check("F2 card Viet chu TP ghi '45/65 mục có video mẫu' (SUA v268 V21)",
-      (txt(w, "#tpStrokeCard") || "").includes("45/65 mục có video mẫu"));
+    check("F2 card Viet chu TP ghi '47/65 mục có video mẫu' (SUA v268 V21; SUA 26/12 v320 GĐ4-C: 45->47 do +국/잎)",
+      (txt(w, "#tpStrokeCard") || "").includes("47/65 mục có video mẫu"));
   }
 
   console.log("\nTOTAL: " + total + " checks, " + fails + " FAIL");

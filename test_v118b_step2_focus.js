@@ -137,7 +137,7 @@ function noLabels(t) {
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
   await sleep(50);
 
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v332; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v332"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v333"') >= 0);
 
   for (const t of ["en", "zh", "tc", "tp"]) {
     const opened = await openVocabCard(t);

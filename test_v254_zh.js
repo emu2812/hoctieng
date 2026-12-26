@@ -3,8 +3,8 @@
    zhVocab 441 bo / 9646 the / 7533 tu rieng; GF0025-2021: 0 tu that thieu o dung
    cap (chi con 21 key ky hieu GF — SUA 04/12 v280: 20->21 do them 迟到@L4, GF ghi L4 trong khi HSK 2.0/3.0 ghi L3; the da chuyen ve bo HSK3 dung chuan); ZH_GRAMMAR 428 muc / 2677 quiz (SUA 25/11 v255: 2696 quiz); zhStageSeq
    129/169/186/209/231/259, maxRun 3, duoi G 0; ZH_READING 68/336; ZH_LISTENING
-   69/280; ZH_WRITE 77; mock 40/60/80/100/100/101; ZH_STROKES 2115;
-   ZH_WRITE_VIDEOS 2109 (thieu dung 6 chu 之俚忐忑素霾); am 62 deu co video;
+   69/280; ZH_WRITE 77; mock 40/60/80/100/100/101; ZH_STROKES 2120;
+   ZH_WRITE_VIDEOS 2119 (thieu dung 1 chu 之; SUA 26/12: +10 video 俚素忐忑霾凳姻瓦亥帖); am 62 deu co video;
    use/err 5010/9646 = 51,9%; HSKK uoc luong 0-100 dau tu 60 + AI v251.
    Loader: config.js (standalone) + content.js BAN NHAP (md5 28f38ada = live;
    ban standalone chi khac 7 dong explain tieng Anh, khong anh huong ZH)
@@ -92,12 +92,12 @@ check("zhFullSeq: 7 buoc Pinyin (stage 0) dung truoc chang 1", Array.isArray(ful
 
 // ---------- 4. Viet / net chu ----------
 const st = ev("ZH_STROKES");
-check("ZH_STROKES 2115 chu", st.length === 2115, st.length);
+check("ZH_STROKES 2120 chu (SUA 26/12: 2115->2120)", st.length === 2120, st.length);
 const wv = ev("ZH_WRITE_VIDEOS");
 const wvKeys = Object.keys(wv);
-check("ZH_WRITE_VIDEOS 2109 key", wvKeys.length === 2109, wvKeys.length);
-const missing6 = ["之", "俚", "忐", "忑", "素", "霾"];
-check("video net chu thieu dung 6 chu 之俚忐忑素霾", missing6.every(ch => !wv[ch]) && st.filter(x => !wv[x.han || x.char || x.ch]).map(x => x.han || x.char || x.ch).join("") === "之俚忐忑素霾");
+check("ZH_WRITE_VIDEOS 2119 key (SUA 26/12: 2109->2119)", wvKeys.length === 2119, wvKeys.length);
+const missing6 = ["之"]; // SUA 26/12: chi con 之 (da them video 俚素忐忑霾); giu ten bien de khoi sua dong check
+check("video net chu thieu dung 1 chu 之 (SUA 26/12: +5 video)", missing6.every(ch => !wv[ch]) && st.filter(x => !wv[x.han || x.char || x.ch]).map(x => x.han || x.char || x.ch).join("") === "之");
 check("6 chu thieu co ghi ro tren web (zhStrokeVideoHTML 'Chua co video mau')", htmlSrc.includes("Chưa có video mẫu cho chữ"));
 const zw = ev("ZH_WRITE");
 check("ZH_WRITE 77 bai (SUA 28/11 v266 Z8: +7 bai luan chặng 6)", zw.length === 77, zw.length);

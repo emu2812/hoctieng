@@ -58,7 +58,7 @@ check("A6 120 the moi khong trung nhau (theo w, khong phan biet hoa/thuong)",
     newSets.forEach(function (s) { s.cards.forEach(function (c) { const k = c.w.toLowerCase(); if (seen[k]) dup++; seen[k] = 1; }); });
     return dup === 0; })());
 const enTotal = C.vocab.reduce(function (n, s) { return n + (s.cards || []).length; }, 0);
-check("SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; A7 tong the EN toan kho = 13.800 (SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; SUA 23/12 W1-G: 13.783 -> 13.784 do +1 the speciality bo 563; SUA 19/12 v308: 8.552 -> 13.783 do Đợt A them 5.231 the CEFR-J; SUA 05/12 v284: 8579->8590 do set 371 +1 shambles, set 421 +10 so thu tu) (SUA 03/12 v276: +903 the 44 bo EN C2 moi; SUA 28/11 v266 E11: +190 the; SUA 20/11 v225: +950 the 48 bo EN C2 moi); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280); SUA 06/12 v285: 8590->8592 do +2 the billion/one million bo 421 (v285-012/EN-NEW-03); SUA 07/12 v286: 8592->8532 (dedup buoc 3/4b; do lai runtime census 07/12: EN 8.532 the)", enTotal === 13800, "thuc te=" + enTotal);
+check("SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; A7 tong the EN toan kho = 13.801 (SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; SUA 23/12 W1-G: 13.783 -> 13.784 do +1 the speciality bo 563; SUA 19/12 v308: 8.552 -> 13.783 do Đợt A them 5.231 the CEFR-J; SUA 05/12 v284: 8579->8590 do set 371 +1 shambles, set 421 +10 so thu tu) (SUA 03/12 v276: +903 the 44 bo EN C2 moi; SUA 28/11 v266 E11: +190 the; SUA 20/11 v225: +950 the 48 bo EN C2 moi); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280); SUA 06/12 v285: 8590->8592 do +2 the billion/one million bo 421 (v285-012/EN-NEW-03); SUA 07/12 v286: 8592->8532 (dedup buoc 3/4b; do lai runtime census 07/12: EN 8.532 the)", enTotal === 13801, "thuc te=" + enTotal);
 
 /* ---- B. HSK6 ---- */
 const hsk6Sets = C.zhVocab.filter(function (s) { return s.hsk === "HSK6"; });
@@ -88,7 +88,7 @@ check("B7 tong the ZH toan kho = 8.802 + 842 + 2 = 9.650 (SUA 19/12 v308: 9.649 
 
 /* ---- C. ZH_STROKES ---- */
 const strokes = w.ZH_STROKES;
-check("C1 ZH_STROKES 2115 (50 -> 368 v214 + 2 chu 是/呢 v215 (b) + 69 chu HSK1 con thieu v219) (SUA v214: +318 chu HSK1 con thieu; SUA v215 (b): +2; SUA 18/11 v219: +69 muc net; SUA 21/11 v229: 439 -> 2115, +1676 chu)", strokes.length === 2115, "thuc te=" + strokes.length);
+check("SUA 26/12 v320: 2115->2120 do +5 muc net S2-1/S2-3; C1 ZH_STROKES 2120 (50 -> 368 v214 + 2 chu 是/呢 v215 (b) + 69 chu HSK1 con thieu v219) (SUA v214: +318 chu HSK1 con thieu; SUA v215 (b): +2; SUA 18/11 v219: +69 muc net; SUA 21/11 v229: 439 -> 2115, +1676 chu)", strokes.length === 2120, "thuc te=" + strokes.length);
 const NEW_HAN = ["日", "月", "山", "川", "田", "口", "目", "耳", "手", "足", "心", "木", "土", "竹", "大", "下", "中", "王", "白", "石"];
 const newStrokes = strokes.filter(function (s) { return NEW_HAN.indexOf(s.han) >= 0; });
 check("C2 du 20 chu moi trong ZH_STROKES", newStrokes.length === 20, "tim thay=" + newStrokes.map(function (s) { return s.han; }).join(""));

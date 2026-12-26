@@ -192,7 +192,7 @@ check("PronScore render không đọc VIP (khách=VIP)", !/vip/i.test(ev("String
     tp: new Set([...phones(ctx.PRON_TARGETS, "tp:"), ...phones(ctx.PRON_TARGETS, "supra:tp"), ...phones(ctx.PRON_VOCAB_TARGETS_TP)])
   };
   INV.t5 = INV.en;
-  const expect = { en: 43, tc: 43, zh: 44, tp: 28, t5: 43 }; /* SUA 25/12 v318 GA-fix: tp 27->28 do OST them key "ost" (ㅡ=/ɯ/) vao PRON_VOCAB_TARGETS_TP — inventory TP them am ɯ, do bang ham that (probe_en.js: tp inventory size=28, co-ɯ=true); SUA 12/12 v296: inventory EN 42->43 vi khoi phuc am ɹ onset bi strip-all xoa; meo ɹ phu du */
+  const expect = { en: 43, tc: 44, zh: 44, tp: 28, t5: 43 }; /* SUA 26/12 v320: inventory TC 43->44 do v320 sinh lai targets — am moi /ʌ/ (tc:exs:ʌ:0 "Staff upsells a product politely." upsells /ʌp/ + tc:exw:ɪr:1 "earbuds" /ˈɪɹbʌdz/), do bang probe inventory that; SUA 25/12 v318 GA-fix: tp 27->28 do OST them key "ost" (ㅡ=/ɯ/) vao PRON_VOCAB_TARGETS_TP — inventory TP them am ɯ, do bang ham that (probe_en.js: tp inventory size=28, co-ɯ=true); SUA 12/12 v296: inventory EN 42->43 vi khoi phuc am ɹ onset bi strip-all xoa; meo ɹ phu du */
   for (const [lang, set] of Object.entries(INV)) {
     let missing = [];
     for (const ipa of set) {

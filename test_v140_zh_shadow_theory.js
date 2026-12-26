@@ -30,7 +30,7 @@ const cn = fs.readFileSync(DIR + "/content-new.js", "utf8");
 const sw = fs.readFileSync(DIR + "/sw.js", "utf8");
 
 // ---------- A. Tinh: cache + ham moi + tieu de dem dong ----------
-check("A1-cache sw.js 'ielts-cache-v332'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v332"') >= 0);
+check("A1-cache sw.js 'ielts-cache-v333'; SUA 11/12 v294: cache v293->v294", sw.indexOf('CACHE_VERSION = "ielts-cache-v333"') >= 0);
 check("A2-khong con 'ielts-cache-v139' o 3 file", cnt(idx, "ielts-cache-v139") === 0 && cnt(cn, "ielts-cache-v139") === 0 && cnt(sw, "ielts-cache-v139") === 0);
 check("A3-videoLinesEnsure gan videoKey cho bai Noi", idx.indexOf('videoKey: key, lines: lines.map') >= 0);
 check("A4-co ham zhShadowTheoryHTML + isZhShadowLesson", idx.indexOf("function zhShadowTheoryHTML(s)") >= 0 && idx.indexOf("function isZhShadowLesson(s)") >= 0);
