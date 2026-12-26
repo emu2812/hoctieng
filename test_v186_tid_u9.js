@@ -82,7 +82,7 @@ async function goReview(w, track) { ev(w, "state.track='" + track + "'; state.tr
 
 (async function () {
   /* ---------- C0. Cache + chuỗi cấm + code có mặt ---------- */
-  check("C0-cache-v186; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v331"') >= 0, "sw.js phải bump ielts-cache-v201");
+  check("C0-cache-v186; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v332"') >= 0, "sw.js phải bump ielts-cache-v201");
   check("C0-no-wav2vec2", htmlSrc.indexOf("Wav2Vec2") < 0 && cnSrc.indexOf("Wav2Vec2") < 0, "không có chuỗi cấm trong index/content-new");
   check("C0-u9-helpers", ["function u9ClassifyWord(", "function u9ClassifyDiff(", "function u9LabelHTML(", "function u9TrackOfLesson(", "function u9StrictAvailable(", "function u9QuizQuestions(", "function renderU9QuizPhase(", "function finishDictationNow(", "var U9_VIDEO_QUIZ", "function u9DoneSummaryHTML("].every(s => htmlSrc.indexOf(s) >= 0), "thiếu helper u9*");
   check("C0-u9-wired", htmlSrc.indexOf('id="dcStrict"') >= 0 && htmlSrc.indexOf("Chép đúng hết mà vẫn sai") >= 0 && htmlSrc.indexOf("u9LabelHTML(h)") >= 0 && htmlSrc.indexOf("l.idx * 1000 + 500 + qi") >= 0, "chưa nối U9 vào renderDictation / Sổ lỗi sai / khóa quiz (+500)");

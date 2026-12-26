@@ -165,9 +165,9 @@ console.log("\n== E: cache v242 ==");
 {
   const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
   const cnSrc = fs.readFileSync(DIR + "/content-new.js", "utf8");
-  const nV268 = (swSrc.match(/ielts-cache-v331/g) || []).length;
+  const nV268 = (swSrc.match(/ielts-cache-v332/g) || []).length;
   const nV267 = (swSrc.match(/ielts-cache-v304/g) || []).length;
-  check("E1 sw.js CACHE_VERSION = ielts-cache-v331 (phu dinh an toan: v280 === 0 && v281 === 1) (SUA 23/11 v245: am phu dinh v244->v245 theo bai hoc v228; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294", swSrc.includes('"ielts-cache-v331"') && nV267 === 0 && nV268 === 1, "v280=" + nV267 + " v281=" + nV268);
+  check("E1 sw.js CACHE_VERSION = ielts-cache-v332 (phu dinh an toan: v280 === 0 && v281 === 1) (SUA 23/11 v245: am phu dinh v244->v245 theo bai hoc v228; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294", swSrc.includes('"ielts-cache-v332"') && nV267 === 0 && nV268 === 1, "v280=" + nV267 + " v281=" + nV268);
   check("E2 sw.js comment v242 ghi ro Barron's 600 + 4 bo moi", swSrc.includes("Barron's 600") && swSrc.includes("v374-v377"));
   check("E3 content-new.js co 4 bo 'Barron's 600 — Bổ sung'", EXPECT_TOPICS.every(t => cnSrc.includes(t)));
 }

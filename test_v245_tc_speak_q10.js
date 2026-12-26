@@ -142,7 +142,7 @@ check("D1 the gioi thieu cap nhat danh sach 11 nhiem vu v264 (mo ta 2, khong de 
 check("D2 khong con muc mo ta tranh san bay trong TC_SPEAK_MOCK (muc trung da xoa)", TC &&
   !TC.some(t => (t.sitEn || "").indexOf("airport") >= 0) && cnSrc.indexOf("busy airport") < 0,
   "note: 'departure board' van co o TC_LISTEN (nha ga) — khong phai muc mock");
-check("E1 cache v269===1 (SUA 28/11 v265: v264 -> v265; SUA 28/11 v264: v245 -> v264); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v331/g) || []).length === 1, "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v331/g) || []).length);
+check("E1 cache v269===1 (SUA 28/11 v265: v264 -> v265; SUA 28/11 v264: v245 -> v264); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v332/g) || []).length === 1, "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v332/g) || []).length);
 check("E2 khong chuoi cam trong muc Q10 (khong Wav2Vec2, khong 'de xuat giai phap')", !/Wav2Vec2/i.test(JSON.stringify(q10 || {})) && JSON.stringify(q10 || {}).indexOf("đề xuất giải pháp") < 0 && JSON.stringify(q10 || {}).indexOf("Đề xuất giải pháp") < 0);
 check("E3 khong loi trong fake timer", tickErrs.length === 0, tickErrs.join(";"));
 

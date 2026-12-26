@@ -21552,6 +21552,10 @@ function videoSlotHTML(key) {
    moi); bai hoc le (videoSlotIf thuong) va cum nho (janus/wordorder) giu
    nguyen. Anh dai dien lay tu i.ytimg.com theo dung id video. */
 function vidLazyHTML(v) {
+  /* SUA 25/12 QT-30: video tu host (mp4) — khung cho dung poster tu host, nut phat chen the <video> (xem vidLazyFillOne). */
+  if (v.mp4) {
+    return '<div class="vid-lazy" data-mp4="' + esc(v.mp4) + '" data-poster="' + esc(v.poster || "") + '"><img src="' + esc(v.poster || "") + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"><button class="btn vid-lazy-play" type="button">▶ Phát video</button></div>';
+  }
   var st = (v.start != null) ? ' data-vstart="' + Math.max(0, Math.floor(v.start)) + '"' : "";
   var en = (v.end != null) ? ' data-vend="' + Math.max(0, Math.floor(v.end)) + '"' : "";
   return '<div class="vid-lazy" data-vid="' + esc(v.id) + '"' + st + en + '><img src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display=\'none\'"><button class="btn vid-lazy-play" type="button">▶ Phát video</button></div>';
@@ -21575,6 +21579,19 @@ function videoSlotLazyIf(key) { /* nhu videoSlotIf nhung lazy: chi khi ban do co
 }
 function vidLazyFillOne(ph) {
   if (!ph || !ph.parentNode || !ph.getAttribute) return false;
+  /* SUA 25/12 QT-30: video tu host — chen the <video> (co poster + dieu khien) thay vi iframe YouTube. */
+  var mp4 = ph.getAttribute("data-mp4");
+  if (mp4) {
+    var vd = document.createElement("video");
+    vd.setAttribute("src", mp4);
+    var poster = ph.getAttribute("data-poster");
+    if (poster) vd.setAttribute("poster", poster);
+    vd.setAttribute("controls", "");
+    vd.setAttribute("preload", "metadata");
+    vd.setAttribute("style", "width:100%;aspect-ratio:16/9");
+    ph.parentNode.replaceChild(vd, ph);
+    return true;
+  }
   var id = ph.getAttribute("data-vid");
   if (!id) return false;
   var src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0";
@@ -23152,7 +23169,7 @@ var TC_PH_US = {
   "oʊ": { s: "oʊ", vid: "Civ7UBZP99M", vch: "Rachel's English", w: "own", vi: "sở hữu, làm chủ (công ty, tài sản)", ex: "Bắt đầu với môi tròn như âm /o/ — lưỡi lùi về sau, hơi nâng lên. Sau đó trượt về /ʊ/, môi tròn dần lên.", tipText: "Tròn môi ngay từ đầu như 'ô' rồi trượt về 'u' — đừng bắt đầu từ âm giữa như 'ơ'.", sen: "Let's go home.", senVi: "Đi về nhà thôi.", tcSen: "Please phone the office before noon.", tcSenVi: "Hãy gọi điện cho văn phòng trước buổi trưa.", h: .6, f: .3, r: .5, o: .35, tip: .05, teeth: 0 },
   "ɪr": { s: "ɪr", vid: "K3R8VZSEla4", vch: "Rachel's English", w: "career", vi: "sự nghiệp, nghề nghiệp lâu dài", ex: "Video này so sánh YEAR với EAR: đọc /ɪ/ ngắn — đầu lưỡi chạm sau răng dưới, phần trước lưỡi cong lên về phía vòm miệng — rồi kéo lưỡi lùi lên để tạo tiếng /r/ vang liền, không trượt về âm 'ơ' ở giữa miệng.", tipText: "Đọc 'i' ngắn với đầu lưỡi chạm sau răng dưới (như trong 'ear'), rồi kéo lưỡi lùi lên đọc /r/ ngay — tiếng r vang dính liền sau nguyên âm, không có âm 'ơ' ở giữa. Video so sánh YEAR với EAR nên nghe kỹ cả âm /j/ đầu từ 'year'.", sen: "Come here, please.", senVi: "Đến đây nào.", tcSen: "The new year plan is nearly ready.", tcSenVi: "Kế hoạch năm mới gần như đã xong.", h: .65, f: .6, r: 0, o: .35, tip: .15, teeth: 0 },
   "ɛr": { s: "ɛr", vid: "WJMwIC1muYs", vch: "Rachel's English", w: "fare", vi: "giá vé", ex: "Đọc /ɛ/ với miệng mở vừa như 'e' trong 'bed'. Rồi cuộn đầu lưỡi lên và chụm lại về phía sau để tạo tiếng /r/ vang liền — không trượt về âm 'ơ'.", tipText: "Đọc 'e' rồi cuộn lưỡi lên như đọc /r/ ngay — tiếng r vang dính liền, đừng lướt về 'ơ'.", sen: "Her hair is long.", senVi: "Tóc của cô ấy dài.", tcSen: "Please share the file with the team.", tcSenVi: "Hãy chia sẻ tập tin với cả nhóm.", h: .5, f: .6, r: 0, o: .45, tip: .15, teeth: 0 },
-  "ʊr": { s: "ʊr", vid: "", vch: "", w: "assure", vi: "đảm bảo, cam đoan", ex: "Đọc /ʊ/ với môi hơi tròn. Rồi cuộn đầu lưỡi lên và chụm lại về phía sau để tạo tiếng /r/ vang liền — không thả lỏng về âm 'ơ'. Chưa có video khẩu hình cho âm này — video cũ (Tarle Speech, OeyvzzOGWO8) dạy “sure” bằng nguyên âm ER (/ɝ/) nên đã gỡ; nghe file phát âm của từ “assure” để đối chiếu.", tipText: "Môi tròn nhẹ 'u' rồi cuộn lưỡi lên như đọc /r/ ngay — tiếng r vang dính liền, đừng thả về 'ơ'.", sen: "I am sure.", senVi: "Tôi chắc chắn.", tcSen: "Are you sure about the meeting time?", tcSenVi: "Bạn có chắc về giờ họp không?", h: .6, f: .35, r: .3, o: .35, tip: .05, teeth: 0 }
+  "ʊr": { s: "ʊr", vid: "JEKYr4WRY88", vch: "San Diego Voice and Accent", w: "assure", vi: "đảm bảo, cam đoan", ex: "Đọc /ʊ/ với môi hơi tròn (như âm /ʊ/ trong 'book'). Rồi cuộn đầu lưỡi lên và chụm lại về phía sau để tạo tiếng /r/ vang liền — không thả lỏng về âm 'ơ'. Video 'How to Pronounce the American English OOR /ʊɹ/ Vowel' (San Diego Voice and Accent, cô Julie Cunningham, MA, CCC-SLP; 6:13, tiếng Anh): dạy OOR = /ʊ/ + /r/ Mỹ, hướng dẫn khẩu hình từng bước, ví dụ tour/lure/you're/tourist/Europe + câu luyện tập; nói rõ nhiều người Mỹ đọc 'tour' như 'tore'. Lưu ý: video luyện âm /ʊr/ qua tour/lure/Europe, không luyện riêng các từ sure/pure/cure hay từ neo 'assure' — nghe file phát âm của từ 'assure' để đối chiếu. (SUA 25/12: video cũ Tarle Speech OeyvzzOGWO8 dạy 'sure' bằng nguyên âm ER (/ɝ/) nên đã gỡ; thay bằng video San Diego JEKYr4WRY88 theo lệnh Linh 21:24 25/12 'Dùng video San Diego cho V-US9'.)", tipText: "Môi tròn nhẹ 'u' rồi cuộn lưỡi lên như đọc /r/ ngay — tiếng r vang dính liền, đừng thả về 'ơ'.", sen: "I am sure.", senVi: "Tôi chắc chắn.", tcSen: "Are you sure about the meeting time?", tcSenVi: "Bạn có chắc về giờ họp không?", h: .6, f: .35, r: .3, o: .35, tip: .05, teeth: 0 }
 };
 /* W1-B3 S1-4: thu tu 43 am My cho TC — giu nguyen thu tu song cua EN, chi bo
    /ɒ/ (da gop vao /ɑ/ theo LOT-PALM merger). Khoa van la khoa Anh (GB) de
@@ -26736,8 +26753,15 @@ function videoGuideHTML(g) {
 }
 function videoNewDetailHTML(v) {
   var noteTxt = videoNoteDisplay(v.note);
+  /* SUA 25/12 QT-30: muc co videos[] (nhieu video trong 1 slot, vd tp-w3 co Q1-2 + Q3-4) — ve tung video kem nhan label. */
+  var mediaHtml = "";
+  if (v.videos && v.videos.length) {
+    mediaHtml = v.videos.map(function (x) { return (x.label ? '<p class="mut"><b>' + esc(x.label) + '</b></p>' : '') + vidLazyHTML(x); }).join("");
+  } else {
+    mediaHtml = vidLazyHTML(v);
+  }
   return '<details class="vrow"><summary><b>' + esc(v.title) + ' (' + esc(v.channel) + ' · ' + (v.kind === "day" ? "Dạy" : v.kind === "tulieu" ? "Tư liệu" : "Giải trí") + ' · ' + esc(v.lang) + ' · ' + esc(v.level) + ')</b></summary>'
-    + vidLazyHTML(v)
+    + mediaHtml
     + (noteTxt ? '<p>' + esc(noteTxt) + '</p>' : '') + (typeof VIDEO_GUIDE !== "undefined" && VIDEO_GUIDE[v.key] ? videoGuideHTML(VIDEO_GUIDE[v.key]) : '') + videoFormatStatusHTML(v) + '</details>';
 }
 function videoNewBlockHTML(track) {

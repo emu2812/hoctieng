@@ -115,7 +115,7 @@ function lastStroke(ev) {
 
 (function () {
   /* ================= 0. Tĩnh + cache ================= */
-  check("0.1 sw.js CACHE_VERSION = ielts-cache-v331; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v331"') >= 0);
+  check("0.1 sw.js CACHE_VERSION = ielts-cache-v332; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v332"') >= 0);
   check("0.2 tĩnh: đĩa huy hiệu r=17 + icon nét trắng drawElIcon(..., 12, true) trong drawMonster",
     rlSrc.indexOf("ctx.arc(bgx, bgy, 17") >= 0 && rlSrc.indexOf("drawElIcon(ctx, m.weak, bgx, bgy, 12, true)") >= 0);
   check("0.3 tĩnh: drawMonster KHÔNG còn vẽ ảnh badge Canva, KHÔNG còn fallback drawElBadge",
