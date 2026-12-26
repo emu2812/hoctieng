@@ -1,11 +1,11 @@
 {
  "version": 1,
- "measured_at": "2026-12-25T10:29:04.107Z",
+ "measured_at": "2026-12-26T02:06:01.712Z",
  "md5": {
   "config.js": "043c857ebfff78620ec8103239846b98",
   "content.js": "78b42cb9ee11a31116b67dfb764b4a1b",
-  "content-new.js": "2b5b09d2a160dbb1c8e2fbd41899f9f9",
-  "index.html": "225ce28f90a2a62a285cf50875c5c101"
+  "content-new.js": "395f5b947f69e2ed56fee94f23d32ba1",
+  "index.html": "02622394e80ab811ff9fa76209530c53"
  },
  "counts": {
   "vocab_sets.en": 574,
@@ -48,7 +48,7 @@
   "tc_check_extra": 6,
   "tc_strategy_p347": 3,
   "tp_strat": 19,
-  "video_new_points": 94,
+  "video_new_points": 95,
   "grammar_videos": 190,
   "en_listening": 266,
   "en_listening_plus": 174,

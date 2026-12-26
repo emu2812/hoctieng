@@ -390,10 +390,11 @@
    "anchor": "TP_?STRAT"
   },
   "video_new_points": {
-   "current": 94,
+   "current": 95,
    "label": "So diem VIDEO_NEW",
    "old": [
-    92
+    92,
+    94
    ],
    "source": "vm",
    "anchor": "VIDEO_?NEW"
@@ -502,6 +503,6 @@
   }
  },
  "note": "Dang ky pin dem duy nhat cho test_p0_change_workflow.js (QT-40). Moi khoa: gia tri hien tai do tu runtime tren cay nhap (nguon vm) hoac tu file chuan duy nhat (nguon canonical); gia tri cu la cac pin literal cu — gap gia tri cu trong test la pin LECH (FAIL). So nho (<1000) chi tinh khi cung dong co tu khoa dem. So lon rieng biet (>=1000) tinh theo token so. Cac khoa danh dau object: so dem la DOI TUONG kiem, khong phai pin de di tru — chi ghi thong tin, khong FAIL.",
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "version": 1
 }

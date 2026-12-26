@@ -118,7 +118,7 @@ check("Z6 thẻ chẩn đoán hiển thị đúng '12 mẫu đọc to'", (app.in
 
 // ---------- Z9: nhãn video ZH ----------
 const VN = ev("VIDEO_NEW") || [];
-check("Z9 VIDEO_NEW 94 video; SUA 19/12 v308 A5: 92->94 (+tp-w12, tp-w18 moi) (SUA 10/12 v290 W2 DU-C-09: 93->92 do xoa en-e1 video chet oEmbed 404; 93 − zh-e7 private đã gỡ; SUA 01/12 v271: 92->93, tp-w10/tp-w12/tp-w17/tp-w18 thay bang tp-w10a/b/c + tp-w17a/b)", VN.length === 94, "n=" + VN.length);
+check("Z9 VIDEO_NEW 95 video; SUA 19/12 v308 A5: 92->94 (+tp-w12, tp-w18 moi) (SUA 10/12 v290 W2 DU-C-09: 93->92 do xoa en-e1 video chet oEmbed 404; 93 − zh-e7 private đã gỡ; SUA 01/12 v271: 92->93, tp-w10/tp-w12/tp-w17/tp-w18 thay bang tp-w10a/b/c + tp-w17a/b; SUA 26/12 v319: 94->95 do thêm tc-w17 (oEmzTPz4wfQ, IIG, cấu trúc đề thi TOEIC); tp-w3 vẫn 1 mục, nay có 2 video con (3H4xg_0nPQ4 + VL5KW1WO0uM))", VN.length === 95, "n=" + VN.length);
 check("Z9 ZH còn 23 video (14 day + 8 giaitri + 1 tulieu) (SUA 09/12 v287 F-D B18: zh-e1 kind giaitri -> tulieu)", VN.filter(v => v.track === "zh").length === 23
   && VN.filter(v => v.track === "zh" && v.kind === "day").length === 14
   && VN.filter(v => v.track === "zh" && v.kind === "giaitri").length === 8
