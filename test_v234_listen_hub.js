@@ -83,7 +83,7 @@ check("D3 comment v139 khong con 'TC\/TP chua co'", htmlSrc.indexOf("TC/TP chưa
 /* (E) Tong so khong doi. */
 const zv = w.eval("__C.zhVocab");
 const ZS = w.eval("ZH_STROKES");
-check("E1 ZH_STROKES = 2.115 muc", ZS.length === 2115, "got " + ZS.length);
+check("SUA 26/12 v320: 2115->2120 do +5 muc net S2-1/S2-3; E1 ZH_STROKES = 2.120 muc", ZS.length === 2120, "got " + ZS.length);
 check("E2 zhVocab = 441 bo / 9.650 the (SUA 19/12 v308 Dot A: 9649->9650 do +1 the ZH moi; SUA 23/11 v243: +842 the GF moi, 8802 -> 9644); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", zv.length === 441 && zv.reduce((a, s) => a + (s.cards || []).length, 0) === 9650,
   "got " + zv.length + " bo / " + zv.reduce((a, s) => a + (s.cards || []).length, 0) + " the");
 

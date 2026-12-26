@@ -70,8 +70,8 @@ check("A2 runtime 9.650 the; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e); SU
 check("A3 so the theo cap L1..L6 = 682/936/1318/1768/2263/2683; SUA 19/12 v308: HSK2 935->936 (+1 the 凳子, A1e); SUA 04/12 v280: HSK1 679->681, HSK3 1316->1318, HSK4 1770->1768; SUA 06/12 v285: HSK2 933->934 do +1 the 第一 v285; SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)",
   [1, 2, 3, 4, 5, 6].map(lv => perLevel[lv]).join("/") === "682/936/1318/1768/2263/2683",
   JSON.stringify(perLevel));
-check("A4 gfl 1.110 the (0:38, 1:107, 2:263, 3:269, 4:209, 5:143, 6:81); SUA 04/12 v280: gfl 1108->1110 (0:36->38)",
-  JSON.stringify(gflCount) === JSON.stringify({ 0: 38, 1: 107, 2: 263, 3: 269, 4: 209, 5: 143, 6: 81 }),
+check("A4 gfl 1.111 the (0:38, 1:107, 2:263, 3:269, 4:210, 5:143, 6:81); SUA 04/12 v280: gfl 1108->1110 (0:36->38); SUA 26/12: gfl 1110->1111 do the 迟到 bo 33 them gfl=4 theo GF 0025-2021 (bo 61 da co gfl=4)",
+  JSON.stringify(gflCount) === JSON.stringify({ 0: 38, 1: 107, 2: 263, 3: 269, 4: 210, 5: 143, 6: 81 }),
   JSON.stringify(gflCount));
 
 // ---- (b)+(c) re-measure GF against the NEW store (v241 method) ----

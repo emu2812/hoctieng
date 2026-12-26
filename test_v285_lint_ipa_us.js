@@ -54,12 +54,12 @@ vocab.forEach((s, si) => (s.cards || []).forEach((c) => {
 // yeah /jeə/ la truong hop /eə/ duy nhat duoc phep o the moi (Cambridge US /jeə/).
 const newEa = [];
 vocab.forEach((s, si) => { if (si >= 423) (s.cards || []).forEach((c) => { if ((c.ipa || "").includes("eə")) newEa.push(c.w + "=" + c.ipa); }); });
-check("b-cu: 2.852 the cu (si<423) chua oʊ/ɚ/ɝ (" + oldTotal + " the cu) (SUA 23/12 v315 F6: 2.851 -> 2.852 do proceeds them /oʊ/ theo Cambridge US) (SUA 23/12 W1-G: 0 -> 2.851 do doi the cu sang My)", oldUs === 2852, "bad=" + oldUs);
+check("SUA 26/12 v320: 2.852->2.853 do +1 the minster (bo 360, /ɚ/) trong 423 bo cu; b-cu: 2.853 the cu (si<423) chua oʊ/ɚ/ɝ (" + oldTotal + " the cu) (SUA 23/12 v315 F6: 2.851 -> 2.852 do proceeds them /oʊ/ theo Cambridge US) (SUA 23/12 W1-G: 0 -> 2.851 do doi the cu sang My)", oldUs === 2853, "bad=" + oldUs);
 check("b-moi-gb: 0 the moi (si>=423) chua dau Anh əʊ/ɒ/ɜː/(ɹ) (" + newTotal + " the moi)", newGb === 0, JSON.stringify(newGbList.slice(0, 5)));
 check("b-moi-e: 0 the moi chua /e/ tran (ngoai /eɪ/, /eə/)", newBareE === 0, JSON.stringify(newBareEList.slice(0, 5)));
 check("b-moi-ea: /eə/ o the moi chi co yeah /jeə/ (SUA 22/12 W1-E)", newEa.length === 1 && newEa[0] === "yeah=/jeə/", JSON.stringify(newEa));
 check("b-moi-us: 1.282 the moi chua oʊ/ɚ/ɝ (pin W1-E, do lai runtime 22/12; SUA 25/12 v318 GA-fix: 1.273 -> 1.282 do +9 the CEFR-J v1.6 chua oʊ/ɚ/ɝ — yoghourt, forwards, westwards, eastwards, northwards, programer, programing, skywards, southwards — do lai bang ham that, probe_en.js, khop GA run 51764706449)", newUs === 1282, "us=" + newUs);
 check("b-cu-gb: 0 the cu chua əʊ/ɒ (SUA 23/12 W1-G: 2.149 -> 0 do doi the cu sang My)", oldGb === 0, "gb=" + oldGb);
-check("SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; b-tong: EN 574 bo / 13.800 the (SUA 23/12 W1-G: 13.783 -> 13.784 do +1 the speciality)", vocab.length === 574 && oldTotal + newTotal === 13800, "sets=" + vocab.length + " cards=" + (oldTotal + newTotal));
+check("SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; b-tong: EN 574 bo / 13.801 the (SUA 23/12 W1-G: 13.783 -> 13.784 do +1 the speciality)", vocab.length === 574 && oldTotal + newTotal === 13801, "sets=" + vocab.length + " cards=" + (oldTotal + newTotal));
 console.log("TOTAL " + total + " FAIL " + fails);
 process.exit(fails ? 1 : 0);
