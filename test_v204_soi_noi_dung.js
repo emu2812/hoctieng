@@ -78,7 +78,7 @@ const draftSrc = {
   check("A0b backup window khong loi eval", !wb.__evalErr, wb.__evalErr);
 
   console.log("\n== A: cache + chuoi cam ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v332 (SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", /CACHE_VERSION = "ielts-cache-v332"/.test(draftSrc.sw));
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333 (SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", /CACHE_VERSION = "ielts-cache-v333"/.test(draftSrc.sw));
   check("A2 0 chuoi Wav2Vec2 trong index/content-new/content.js", [draftSrc.index, draftSrc.cn, draftSrc.cjs].every(s => s.indexOf("Wav2Vec2") < 0));
 
   console.log("\n== B: V204-1 — 12 the ZH sai thanh dieu ==");
@@ -439,7 +439,9 @@ const draftSrc = {
     "TPg[1].q0", "TPg[1].q2", "TPg[1].q3", "TPg[1].q4", "TPg[1].q5",
     "TPg[3].q0", "TPg[3].q1", "TPg[3].q2", "TPg[3].q3", "TPg[3].q4", "TPg[3].q5",
     "TPg[29].q0", "TPg[29].q2", "TPg[32].q1", "TPg[32].q2", "TPg[32].q3",
-    "TPg[38].q0", "TPg[38].q2", "TPg[38].q3", "TPg[38].q4"]);
+    "TPg[38].q0", "TPg[38].q2", "TPg[38].q3", "TPg[38].q4",
+    /* SUA 26/12 v320: +1 diff da duyet — ZHg[73].meta vi du "我从家里来。(Wǒ cóng jiālǐ lái.)" -> "(Wǒ cóng jiāli lái.)" do fix PY-010 (77 fix v320: jiālǐ -> jiāli, pinyin tầng câu, 里 thanh nhẹ theo GF 0025-2021; scratch-v319/content-fixes/fixes_pinyin.json PY-010, line 188198). Chi doi pinyin trong vi du, cau hoi + dap an + why khong doi. */
+    "ZHg[73].meta"]);
   keys.forEach(k => {
     if (isExcl(k)) return;
     // SUA v213: muc moi chi co o nhap (ENg[148], ZHg[157..180], TCg[34], TPg[128..129])

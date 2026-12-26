@@ -37,7 +37,7 @@ ev("state.track='zh'");
 const G71 = ev("window.G71");
 
 // ---------- 0. Cache v267 + không chuỗi cấm ----------
-check("C0 sw.js CACHE_VERSION = ielts-cache-v332, 0 lần v268; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v332"') && (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v332/g) || []).length === 1);
+check("C0 sw.js CACHE_VERSION = ielts-cache-v333, 0 lần v268; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v333"') && (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v333/g) || []).length === 1);
 check("C0b không chuỗi cấm Wav2Vec2", htmlSrc.indexOf("Wav2Vec2") < 0 && contentNewSrc.indexOf("Wav2Vec2") < 0);
 
 // ---------- Z2: gõ pinyin có thanh ----------

@@ -38,7 +38,7 @@ if (!evalOk) { console.log("TONG: " + pass + " PASS, " + fail + " FAIL"); proces
 try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const e2 = w.document.querySelector("#landEn"); if (e2) e2.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; saveState();");
 
-check("sw.js đã bump v77 (SUA 05/11 lat cat Rong Lua v77); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v332"));
+check("sw.js đã bump v77 (SUA 05/11 lat cat Rong Lua v77); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v333"));
 
 /* ---- Vào trang Của tôi ---- */
 ev(w, "go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): form Bo sung doi sang man Cai dat. */

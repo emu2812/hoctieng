@@ -25602,7 +25602,7 @@ var ZH_PH_STEPS = [
 { id: "rules", title: "Quy tắc viết pinyin hay nhầm",
     hook: "Viết pinyin có vài chỗ gọn lại — nhớ 6 quy tắc này là đủ đọc đúng.",
     examples: ["ü sau j, q, x, y → u: ju, qu, xu, yu; nhưng ü sau n, l vẫn giữ hai chấm: nǚ (nữ), lǜ (xanh lá)", "iou có thanh mẫu → iu: jiu (không viết jiou)", "uen có thanh mẫu → un: lun (không viết luen)", "i đứng một mình → yi; u đứng một mình → wu; ü đứng một mình → yu", "iong đứng một mình → yong; ueng đứng một mình → weng"],
-    rule: "Các quy tắc gọn này chỉ đổi CÁCH VIẾT, không đổi cách đọc — ngoại lệ: ü sau n, l vẫn giữ hai chấm (nǚ nữ, lǜ xanh lá). Thêm 2 quy tắc: iong đứng một mình viết thành yong; ueng đứng một mình viết thành weng. Ngoài ra: hai thanh 3 liền nhau thì thanh đầu đọc thành thanh 2. Biến điệu 不 và 一: mặc định viết thanh gốc — 不 viết bù, 一 viết yī (chuẩn GB/T 16159-2012 §6.5.2); trong tài liệu dạy học, khi cần thì được phép viết theo biến điệu để người học đọc đúng ngay — web này viết yí/yì/bú ở các ví dụ và bài đọc/nghe có chú thích biến điệu (vd yí gè, bú shì), và viết thanh gốc ở các chỗ khác; cả hai cách đều đúng theo §6.5.2, cách đọc thì luôn theo biến điệu: 不 trước thanh 4 đọc thành bú (bù huì, đọc bú huì), trước thanh 1/2/3 vẫn đọc bù (duìbùqǐ); 一 trước thanh 4 đọc thành yí (yī gè, đọc yí gè), trước thanh 1/2/3 đọc thành yì (yībiān, đọc yìbiān; shíyī diǎn, đọc shíyì diǎn). Riêng biến điệu 3+3 thì chỉ đổi cách đọc, không đổi cách viết (vẫn viết nǐ hǎo, đọc thành ní hǎo). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.",
+    rule: "Các quy tắc gọn này chỉ đổi CÁCH VIẾT, không đổi cách đọc — ngoại lệ: ü sau n, l vẫn giữ hai chấm (nǚ nữ, lǜ xanh lá). Thêm 2 quy tắc: iong đứng một mình viết thành yong; ueng đứng một mình viết thành weng. Ngoài ra: hai thanh 3 liền nhau thì thanh đầu đọc thành thanh 2. Biến điệu 不 và 一: mặc định viết thanh gốc — 不 viết bù, 一 viết yī (chuẩn GB/T 16159-2012 §6.5.2); trong tài liệu dạy học, khi cần thì được phép viết theo biến điệu để người học đọc đúng ngay — web này viết yí/yì/bú ở các ví dụ và bài đọc/nghe có chú thích biến điệu (vd yí gè, bú shì), và viết thanh gốc ở các chỗ khác; cả hai cách đều đúng theo §6.5.2, cách đọc thì luôn theo biến điệu: 不 trước thanh 4 đọc thành bú (bù huì, đọc bú huì), trước thanh 1/2/3 vẫn đọc bù (bùdǒng); 一 trước thanh 4 đọc thành yí (yī gè, đọc yí gè), trước thanh 1/2/3 đọc thành yì (yībiān, đọc yìbiān; shíyī diǎn, đọc shíyì diǎn). Riêng biến điệu 3+3 thì chỉ đổi cách đọc, không đổi cách viết (vẫn viết nǐ hǎo, đọc thành ní hǎo). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.",
     tip: "Gặp pinyin lạ thì tách ra: thanh mẫu + vận mẫu + dấu thanh, đọc từng phần rồi nối lại.",
     quiz: [
       { q: "“ü” sau j, q, x, y viết thành gì?", o: ["ü", "u", "v", "yu"], a: 1, why: "Bỏ hai chấm sau j, q, x, y: ju, qu, xu, yu — nhưng ü sau n, l vẫn giữ hai chấm: nǚ, lǜ.", speak: "句" },
@@ -25687,7 +25687,7 @@ var ZH_SANDHI_LESSONS = {
     { han: "我不会说中文。", py: "wǒ bù huì shuō Zhōngwén", read: "wǒ bú huì shuō Zhōngwén", vi: "Tôi không biết nói tiếng Trung.", tone: 2 },
     { han: "这不是我的书。", py: "zhè bù shì wǒ de shū", read: "zhè bú shì wǒ de shū", vi: "Đây không phải sách của tôi.", tone: 2 },
     { han: "今天我不去。", py: "jīntiān wǒ bù qù", read: "jīntiān wǒ bú qù", vi: "Hôm nay tôi không đi.", tone: 2 },
-    { han: "对不起，我不忙。", py: "duìbùqǐ, wǒ bù máng", read: "duìbùqǐ, wǒ bù máng", vi: "Xin lỗi, tôi không bận.", tone: 4 }
+    { han: "对不起，我不忙。", py: "duìbuqǐ, wǒ bù máng", read: "duìbuqǐ, wǒ bù máng", vi: "Xin lỗi, tôi không bận.", tone: 4 }
   ]
 },
 "yi": {
@@ -26324,7 +26324,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "st": [
       "撇",
       "撇折",
-      "捺"
+      "点"
     ],
     "d": [
       "M46,24 L50,28 L42,42 L18,63",
@@ -33778,7 +33778,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "提",
       "横",
       "横",
-      "竖折",
+      "竖折撇",
       "点"
     ],
     "d": [
@@ -34072,13 +34072,13 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "横",
       "横",
       "横",
-      "弯钩",
+      "竖提",
       "横",
       "撇折",
       "横",
       "竖",
       "点",
-      "横折",
+      "横折折撇",
       "捺"
     ],
     "d": [
@@ -40622,7 +40622,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "note": "",
     "st": [
       "点",
-      "横钩",
+      "横撇",
       "横",
       "撇折",
       "横",
@@ -55523,7 +55523,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "竖钩",
       "提",
       "点",
-      "横折",
+      "横撇",
       "横",
       "撇折",
       "横",
@@ -58404,7 +58404,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "横",
       "横",
       "点",
-      "横钩",
+      "横撇",
       "横",
       "撇折",
       "横",
@@ -58674,7 +58674,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "横",
       "撇折",
       "竖",
-      "横",
+      "提",
       "撇",
       "撇",
       "横",
@@ -63920,7 +63920,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "撇折",
       "点",
       "撇",
-      "竖弯钩",
+      "竖提",
       "撇",
       "捺"
     ],
@@ -71050,7 +71050,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "st": [
       "竖",
       "竖",
-      "横折",
+      "横撇",
       "捺",
       "撇折",
       "撇折",
@@ -71150,7 +71150,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "撇",
       "横",
       "竖折",
-      "横折",
+      "横折钩",
       "点",
       "横",
       "点",
@@ -71246,7 +71246,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "撇折",
       "撇折",
       "提",
-      "竖折折钩",
+      "竖提",
       "竖"
     ],
     "d": [
@@ -71291,7 +71291,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "撇折",
       "提",
       "撇",
-      "横折",
+      "横折折撇",
       "捺"
     ],
     "d": [
@@ -71364,7 +71364,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "竖",
       "横折钩",
       "撇",
-      "捺"
+      "点"
     ],
     "d": [
       "M26,22 L29,27 L15,54 L28,52",
@@ -71466,9 +71466,9 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "撇折",
       "提",
       "撇",
-      "弯钩",
+      "竖提",
       "横",
-      "竖折折钩"
+      "斜钩"
     ],
     "d": [
       "M27,24 L30,29 L15,56 L29,54",
@@ -71627,7 +71627,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "横折",
       "横",
       "撇",
-      "捺"
+      "点"
     ],
     "d": [
       "M28,24 L31,29 L15,56 L29,54",
@@ -71816,7 +71816,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "撇折",
       "撇折",
       "提",
-      "提",
+      "横",
       "斜钩",
       "撇",
       "横",
@@ -71904,7 +71904,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "撇折",
       "提",
       "撇",
-      "横折",
+      "横撇",
       "横折",
       "竖",
       "横",
@@ -71970,7 +71970,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "竖",
       "撇",
       "捺",
-      "横折钩",
+      "横折折折钩",
       "撇"
     ],
     "d": [
@@ -72062,7 +72062,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "提",
       "横",
       "竖",
-      "横钩",
+      "横撇",
       "点",
       "点",
       "横",
@@ -72161,7 +72161,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "提",
       "点",
       "点",
-      "横折",
+      "横撇",
       "横",
       "横",
       "竖钩",
@@ -72232,7 +72232,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "点",
       "撇",
       "点",
-      "横钩",
+      "横撇",
       "竖",
       "横折钩",
       "竖"
@@ -72267,7 +72267,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "横",
       "撇",
       "竖",
-      "横折",
+      "横折钩",
       "横",
       "竖",
       "竖"
@@ -72298,7 +72298,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "撇折",
       "提",
       "撇折",
-      "横折",
+      "横撇",
       "横",
       "撇",
       "弯钩",
@@ -72334,7 +72334,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "提",
       "点",
       "点",
-      "横折",
+      "横撇",
       "撇",
       "竖",
       "横",
@@ -75317,7 +75317,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "竖",
       "撇折",
       "撇折",
-      "横",
+      "提",
       "撇",
       "横折钩",
       "点"
@@ -80428,7 +80428,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "竖",
       "提",
       "撇",
-      "横折钩"
+      "横斜钩"
     ],
     "d": [
       "M14,41 L43,36",
@@ -80478,7 +80478,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "竖",
       "提",
       "撇",
-      "横折",
+      "横撇",
       "撇",
       "捺"
     ],
@@ -80503,7 +80503,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "横",
       "撇折",
       "竖",
-      "横",
+      "提",
       "横撇",
       "点",
       "横",
@@ -80535,7 +80535,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "横",
       "撇折",
       "竖",
-      "横",
+      "提",
       "斜钩",
       "撇",
       "点"
@@ -80563,7 +80563,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "横",
       "撇折",
       "竖",
-      "横",
+      "提",
       "点",
       "横",
       "撇",
@@ -80594,7 +80594,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "横",
       "撇折",
       "竖",
-      "横",
+      "提",
       "横",
       "竖",
       "横折钩",
@@ -80660,7 +80660,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "竖",
       "横",
       "横",
-      "提",
+      "横",
       "竖",
       "横",
       "横",
@@ -80697,9 +80697,9 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "撇",
       "横",
       "撇",
-      "竖弯钩",
+      "竖提",
       "点",
-      "横折",
+      "横撇",
       "横",
       "撇折",
       "横",
@@ -80767,7 +80767,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "横",
       "撇折",
       "竖",
-      "横",
+      "提",
       "竖",
       "横折",
       "横",
@@ -83137,7 +83137,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "横",
       "横",
       "横",
-      "竖折折钩",
+      "竖提",
       "撇",
       "横折钩",
       "撇折",
@@ -84150,7 +84150,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "src": "Trong từ 阵雨 (zhènyǔ — mưa rào)",
     "note": "",
     "st": [
-      "横折",
+      "横折折折钩",
       "竖",
       "横",
       "撇折",
@@ -88438,7 +88438,7 @@ var ZH_HSKK_ELEM_ANSWER18 = [{"kind":"answer","qhan":"你叫什么名字？","qp
 var ZH_HSKK_ELEM_Q18 = [{"kind":"question","topic":"Giới thiệu bản thân","han":"请说说你。","pinyin":"Qǐng shuō shuo nǐ.","vi":"Hãy nói về bạn.","guide":"Trả lời tối thiểu 5 câu nói, ví dụ: tên, tuổi, nơi ở, học tập hoặc công việc, sở thích."},{"kind":"question","topic":"Một ngày của bạn","han":"请说说你的一天。","pinyin":"Qǐng shuō shuo nǐ de yī tiān.","vi":"Hãy nói về một ngày của bạn.","guide":"Trả lời tối thiểu 5 câu nói, ví dụ: mấy giờ dậy, ăn sáng, đi học hoặc đi làm, buổi tối làm gì, mấy giờ đi ngủ."}];
 var ZH_HSKK_INTER_DESCRIBE18 = [{"kind":"describe","sitVi":"Một bạn học sinh đang ở thư viện: bạn ấy ngồi đọc sách, bên cạnh có một cốc nước, ngoài cửa sổ trời đang mưa.","han":"请说说这个情况。","pinyin":"Qǐng shuō shuo zhège qíngkuàng.","vi":"Hãy nói về tình huống này."},{"kind":"describe","sitVi":"Cuối tuần, một gia đình đi chợ mua rau và hoa quả; người mẹ chọn táo, đứa trẻ cầm một quả bóng bay màu đỏ.","han":"请说说这个情况。","pinyin":"Qǐng shuō shuo zhège qíngkuàng.","vi":"Hãy nói về tình huống này."}];
 var ZH_HSKK_INTER_Q18 = [{"kind":"question","topic":"Sở thích","han":"请谈谈你的爱好。","pinyin":"Qǐng tántan nǐ de àihào.","vi":"Hãy nói về sở thích của bạn.","guide":"Trả lời thành vài câu đầy đủ, nói rõ bạn thích gì và vì sao."},{"kind":"question","topic":"Vì sao học tiếng Trung","han":"你为什么学习汉语？","pinyin":"Nǐ wèishénme xuéxí Hànyǔ?","vi":"Vì sao bạn học tiếng Trung?","guide":"Trả lời thành vài câu đầy đủ, nói rõ lý do và mục tiêu của bạn."}];
-var ZH_HSKK_ADV_PASSAGE18 = [{"kind":"passage","han":"现在很多人喜欢在网上买东西，因为很方便。他们可以在家里选东西，东西很快就送到家里。但是有时候东西和照片不一样，所以买东西的时候要小心。","pinyin":"Xiànzài hěn duō rén xǐhuan zài wǎngshàng mǎi dōngxi, yīnwèi hěn fāngbiàn. Tāmen kěyǐ zài jiālǐ xuǎn dōngxi, dōngxi hěn kuài jiù sòng dào jiālǐ. Dànshì yǒu shíhou dōngxi hé zhàopiàn bù yīyàng, suǒyǐ mǎi dōngxi de shíhou yào xiǎoxīn.","vi":"Hiện nay nhiều người thích mua đồ trên mạng vì rất tiện lợi. Họ có thể chọn đồ ở nhà, hàng rất nhanh được giao đến nhà. Nhưng đôi khi hàng khác với ảnh, nên khi mua đồ phải cẩn thận."},{"kind":"passage","han":"学习外语的时候，多说多听很重要。每天说一点儿，听一点儿，慢慢就会说得越来越好。不要怕说错，说错了才能进步。","pinyin":"Xuéxí wàiyǔ de shíhou, duō shuō duō tīng hěn zhòngyào. Měitiān shuō yīdiǎnr, tīng yīdiǎnr, mànmàn jiù huì shuō de yuè lái yuè hǎo. Bù yào pà shuō cuò, shuō cuò le cái néng jìnbù.","vi":"Khi học ngoại ngữ, nói nhiều và nghe nhiều rất quan trọng. Mỗi ngày nói một chút, nghe một chút, dần dần sẽ nói càng ngày càng tốt. Đừng sợ nói sai, nói sai rồi mới tiến bộ được."},{"kind":"passage","han":"一个城市要发展经济，也要保护环境。如果只看重钱，不注意环境，空气和水都会变差。大家一起努力，城市才会越来越好。","pinyin":"Yī gè chéngshì yào fāzhǎn jīngjì, yě yào bǎohù huánjìng. Rúguǒ zhǐ kàn zhòng qián, bù zhùyì huánjìng, kōngqì hé shuǐ dōu huì biàn chà. Dàjiā yīqǐ nǔlì, chéngshì cái huì yuè lái yuè hǎo.","vi":"Một thành phố muốn phát triển kinh tế cũng phải bảo vệ môi trường. Nếu chỉ coi trọng tiền mà không chú ý đến môi trường, không khí và nước đều sẽ xấu đi. Mọi người cùng cố gắng thì thành phố mới càng ngày càng tốt."}];
+var ZH_HSKK_ADV_PASSAGE18 = [{"kind":"passage","han":"现在很多人喜欢在网上买东西，因为很方便。他们可以在家里选东西，东西很快就送到家里。但是有时候东西和照片不一样，所以买东西的时候要小心。","pinyin":"Xiànzài hěn duō rén xǐhuan zài wǎngshang mǎi dōngxi, yīnwèi hěn fāngbiàn. Tāmen kěyǐ zài jiāli xuǎn dōngxi, dōngxi hěn kuài jiù sòng dào jiāli. Dànshì yǒu shíhou dōngxi hé zhàopiàn bù yīyàng, suǒyǐ mǎi dōngxi de shíhou yào xiǎoxīn.","vi":"Hiện nay nhiều người thích mua đồ trên mạng vì rất tiện lợi. Họ có thể chọn đồ ở nhà, hàng rất nhanh được giao đến nhà. Nhưng đôi khi hàng khác với ảnh, nên khi mua đồ phải cẩn thận."},{"kind":"passage","han":"学习外语的时候，多说多听很重要。每天说一点儿，听一点儿，慢慢就会说得越来越好。不要怕说错，说错了才能进步。","pinyin":"Xuéxí wàiyǔ de shíhou, duō shuō duō tīng hěn zhòngyào. Měitiān shuō yīdiǎnr, tīng yīdiǎnr, mànmàn jiù huì shuō de yuè lái yuè hǎo. Bù yào pà shuō cuò, shuō cuò le cái néng jìnbù.","vi":"Khi học ngoại ngữ, nói nhiều và nghe nhiều rất quan trọng. Mỗi ngày nói một chút, nghe một chút, dần dần sẽ nói càng ngày càng tốt. Đừng sợ nói sai, nói sai rồi mới tiến bộ được."},{"kind":"passage","han":"一个城市要发展经济，也要保护环境。如果只看重钱，不注意环境，空气和水都会变差。大家一起努力，城市才会越来越好。","pinyin":"Yī gè chéngshì yào fāzhǎn jīngjì, yě yào bǎohù huánjìng. Rúguǒ zhǐ kàn zhòng qián, bù zhùyì huánjìng, kōngqì hé shuǐ dōu huì biàn chà. Dàjiā yīqǐ nǔlì, chéngshì cái huì yuè lái yuè hǎo.","vi":"Một thành phố muốn phát triển kinh tế cũng phải bảo vệ môi trường. Nếu chỉ coi trọng tiền mà không chú ý đến môi trường, không khí và nước đều sẽ xấu đi. Mọi người cùng cố gắng thì thành phố mới càng ngày càng tốt."}];
 var ZH_HSKK_ADV_READ18 = [{"kind":"readaloud","han":"春天来了，天气变暖了。公园里的花开了，树也绿了。很多人去公园散步，孩子们在草地上玩儿。大家都喜欢春天，因为春天很美，也很有希望。","pinyin":"Chūntiān lái le, tiānqì biàn nuǎn le. Gōngyuán lǐ de huā kāi le, shù yě lǜ le. Hěn duō rén qù gōngyuán sànbù, háizimen zài cǎodì shàng wánr. Dàjiā dōu xǐhuan chūntiān, yīnwèi chūntiān hěn měi, yě hěn yǒu xīwàng.","vi":"Mùa xuân đến, thời tiết ấm lên. Hoa trong công viên đã nở, cây cũng xanh. Nhiều người đi dạo trong công viên, trẻ em chơi trên bãi cỏ. Mọi người đều thích mùa xuân, vì mùa xuân rất đẹp và cũng đầy hy vọng."}];
 var ZH_HSKK_ADV_Q18 = [{"kind":"question","topic":"Điều khó nhất khi học tiếng Trung","han":"你觉得学习汉语最难的是什么？为什么？","pinyin":"Nǐ juéde xuéxí Hànyǔ zuì nán de shì shénme? Wèishénme?","vi":"Bạn thấy học tiếng Trung khó nhất là gì? Vì sao?","guide":"Trả lời thành vài câu đầy đủ, nêu rõ điều khó nhất và lý do."},{"kind":"question","topic":"Người trẻ và môi trường","han":"现在的年轻人应该为保护环境做什么？","pinyin":"Xiànzài de niánqīng rén yīnggāi wèi bǎohù huánjìng zuò shénme?","vi":"Người trẻ hiện nay nên làm gì để bảo vệ môi trường?","guide":"Trả lời thành vài câu đầy đủ, nêu rõ việc nên làm và lý do."}];
 // v213 DOT D (17/11/2026): Du lieu Speaking TOEIC (TC_SPEAK_MOCK, 11 nhiem vu theo ETS) + Speaking TOPIK
@@ -97664,7 +97664,7 @@ var ZH_MOCK_LISTEN = [
    {
     "sp": "B",
     "han": "我在家里专门布置了一个工作角，工作的时候就坐在那里，不做别的事。",
-    "py": "Wǒ zài jiālǐ zhuānmén bùzhì le yī gè gōngzuò jiǎo, gōngzuò de shíhou jiù zuò zài nàli, bù zuò bié de shì.",
+    "py": "Wǒ zài jiāli zhuānmén bùzhì le yī gè gōngzuò jiǎo, gōngzuò de shíhou jiù zuò zài nàli, bù zuò bié de shì.",
     "vi": "Tôi đã bố trí riêng một góc làm việc ở nhà, khi làm việc thì ngồi ở đó, không làm việc khác."
    },
    {
@@ -97925,7 +97925,7 @@ var ZH_MOCK_LISTEN = [
    {
     "sp": "B",
     "han": "想过，但是好的护工很难找，而且费用也很高，一个月要八千多块。",
-    "py": "Xiǎng guò, dànshì hǎo de hùgōng hěn nán zhǎo, érqiě fèiyòng yě hěn gāo, yī gè yuè yào bāqiān duō kuài.",
+    "py": "Xiǎng guò, dànshì hǎo de hùgōng hěn nán zhǎo, érqiě fèiyong yě hěn gāo, yī gè yuè yào bāqiān duō kuài.",
     "vi": "Có nghĩ rồi, nhưng người chăm sóc tốt rất khó tìm, hơn nữa chi phí cũng rất cao, một tháng hơn tám nghìn đồng."
    },
    {
@@ -98293,7 +98293,7 @@ var ZH_MOCK_LISTEN = [
    {
     "sp": "B",
     "han": "现在快充半个小时就能充到百分之八十，平时在家里晚上充电也很方便。",
-    "py": "Xiànzài kuài chōng bàn gè xiǎoshí jiù néng chōng dào bǎifēn zhī bāshí, píngshí zài jiālǐ wǎnshang chōngdiàn yě hěn fāngbiàn.",
+    "py": "Xiànzài kuài chōng bàn gè xiǎoshí jiù néng chōng dào bǎifēn zhī bāshí, píngshí zài jiāli wǎnshang chōngdiàn yě hěn fāngbiàn.",
     "vi": "Bây giờ sạc nhanh nửa tiếng là sạc được 80%, bình thường ở nhà sạc buổi tối cũng rất tiện."
    },
    {
@@ -99075,7 +99075,7 @@ var ZH_MOCK_LISTEN = [
    {
     "sp": "N",
     "han": "每天规定一个看手机的时间，时间到了就放下手机。",
-    "py": "Měitiān guīdìng yí gè kàn shǒujī de shíjiān, shíjiān dào le jiù fàngxià shǒujī.",
+    "py": "Měitiān guīdìng yí gè kàn shǒujī de shíjiān, shíjiān dào le jiù fàngxia shǒujī.",
     "vi": "Mỗi ngày quy định một khoảng thời gian xem điện thoại, hết giờ thì đặt điện thoại xuống."
    }
   ],
@@ -100193,7 +100193,7 @@ var ZH_MOCK_LISTEN = [
    {
     "sp": "A",
     "han": "接触不等于学习，十五秒的视频只能留下印象，很难形成真正的理解。",
-    "py": "Jiēchù bù děngyú xuéxí, shíwǔ miǎo de shìpín zhǐ néng liúxià yìnxiàng, hěn nán xíngchéng zhēnzhèng de lǐjiě.",
+    "py": "Jiēchù bù děngyú xuéxí, shíwǔ miǎo de shìpín zhǐ néng liúxia yìnxiàng, hěn nán xíngchéng zhēnzhèng de lǐjiě.",
     "vi": "Tiếp xúc không bằng học tập, video mười lăm giây chỉ để lại ấn tượng, rất khó hình thành sự hiểu biết thật sự."
    },
    {
@@ -158093,7 +158093,7 @@ var ZH_READ_EXPAND15_THIN = [
    { q: "Ông khuyên con trai điều gì?", o: ["Ngủ sớm dậy sớm thì cơ thể mới tốt", "Uống thuốc mỗi ngày", "Chạy nhanh hơn", "Ăn nhiều thịt"], a: 0, why: "Bài viết: 早睡早起，身体才会好 — ngủ sớm dậy sớm, cơ thể mới tốt." } ] },
 { id: "s5-read15-thuenha", stage: 5, hskPart: 3, title: "Thuê nhà ở thành phố lớn", topic: "Đời sống",
   text: "小张大学毕业后留在了北京工作。他在公司附近租了一个小房间，房租不便宜，但是上班很方便。刚开始的时候，他觉得一个人住有点孤单。周末的时候，他常常给家里打电话，跟爸爸妈妈聊聊工作和生活。半年以后，他认识了很多新朋友，也慢慢习惯了大城市的生活。他说，虽然北京的生活节奏很快，但是这里有很多机会，只要努力，就能实现自己的梦想。",
-  pinyin: "Xiǎo Zhāng dàxué bìyè hòu liú zài le Běijīng gōngzuò. Tā zài gōngsī fùjìn zū le yī gè xiǎo fángjiān, fángzū bù piányi, dànshì shàng bān hěn fāngbiàn. Gāng kāishǐ de shíhou, tā juéde yī gè rén zhù yǒudiǎn gūdān. Zhōumò de shíhou, tā chángcháng gěi jiālǐ dǎ diànhuà, gēn bàba māma liáoliao gōngzuò hé shēnghuó. Bàn nián yǐhòu, tā rènshi le hěn duō xīn péngyou, yě mànman xíguàn le dà chéngshì de shēnghuó. Tā shuō, suīrán Běijīng de shēnghuó jiézòu hěn kuài, dànshì zhèlǐ yǒu hěn duō jīhuì, zhǐyào nǔlì, jiù néng shíxiàn zìjǐ de mèngxiǎng.",
+  pinyin: "Xiǎo Zhāng dàxué bìyè hòu liú zài le Běijīng gōngzuò. Tā zài gōngsī fùjìn zū le yī gè xiǎo fángjiān, fángzū bù piányi, dànshì shàng bān hěn fāngbiàn. Gāng kāishǐ de shíhou, tā juéde yī gè rén zhù yǒudiǎn gūdān. Zhōumò de shíhou, tā chángcháng gěi jiāli dǎ diànhuà, gēn bàba māma liáoliao gōngzuò hé shēnghuó. Bàn nián yǐhòu, tā rènshi le hěn duō xīn péngyou, yě mànman xíguàn le dà chéngshì de shēnghuó. Tā shuō, suīrán Běijīng de shēnghuó jiézòu hěn kuài, dànshì zhèlǐ yǒu hěn duō jīhuì, zhǐyào nǔlì, jiù néng shíxiàn zìjǐ de mèngxiǎng.",
   vi: "Sau khi tốt nghiệp đại học, Tiểu Trương ở lại Bắc Kinh làm việc. Cậu thuê một phòng nhỏ gần công ty, tiền thuê không rẻ, nhưng đi làm rất tiện. Lúc mới bắt đầu, cậu thấy sống một mình hơi cô đơn. Vào cuối tuần, cậu thường gọi điện về nhà, trò chuyện với bố mẹ về công việc và cuộc sống. Nửa năm sau, cậu quen rất nhiều bạn mới, cũng dần quen với cuộc sống ở thành phố lớn. Cậu nói, tuy nhịp sống ở Bắc Kinh rất nhanh, nhưng ở đây có nhiều cơ hội, chỉ cần cố gắng là có thể thực hiện ước mơ của mình.",
 
   questions: [
@@ -163973,7 +163973,7 @@ var ZH_READING_EXPAND17 = [
    { q: "Tiểu Minh nói gì về thứ Bảy tuần sau?", o: ["Không muốn đi siêu thị nữa", "Muốn cùng mẹ đi siêu thị", "Muốn đi một mình", "Muốn đi công viên"], a: 1, why: "Bài viết nói Tiểu Minh muốn cùng mẹ đi siêu thị：“小明说，下个星期六，他想和妈妈一起去超市”。" } ] },
 { id: "zh17r3a", stage: 3, hskPart: 3, title: "Đi chợ mua áo mới", topic: "Mua sắm",
   text: "星期六下午，小红去商场买衣服。她看到一件红色的衣服，很漂亮，也很便宜。她穿上衣服，问妈妈这件衣服好看吗。妈妈说很好看。小红很高兴，她买了这件衣服。回到家里，她穿上新衣服给妈妈看。星期天，她穿着新衣服去公园玩。",
-  pinyin: "Xīngqīliù xiàwǔ, Xiǎo Hóng qù shāngchǎng mǎi yīfu. Tā kàn dào yī jiàn hóngsè de yīfu, hěn piàoliang, yě hěn piányi. Tā chuān shang yīfu, wèn māma zhè jiàn yīfu hǎokàn ma. Māma shuō hěn hǎokàn. Xiǎo Hóng hěn gāoxìng, tā mǎi le zhè jiàn yīfu. Huí dào jiālǐ, tā chuān shang xīn yīfu gěi māma kàn. Xīngqītiān, tā chuānzhe xīn yīfu qù gōngyuán wán.",
+  pinyin: "Xīngqīliù xiàwǔ, Xiǎo Hóng qù shāngchǎng mǎi yīfu. Tā kàn dào yī jiàn hóngsè de yīfu, hěn piàoliang, yě hěn piányi. Tā chuān shang yīfu, wèn māma zhè jiàn yīfu hǎokàn ma. Māma shuō hěn hǎokàn. Xiǎo Hóng hěn gāoxìng, tā mǎi le zhè jiàn yīfu. Huí dào jiāli, tā chuān shang xīn yīfu gěi māma kàn. Xīngqītiān, tā chuānzhe xīn yīfu qù gōngyuán wán.",
   vi: "Chiều thứ Bảy, Tiểu Hồng đi trung tâm thương mại mua quần áo. Bạn ấy thấy một chiếc áo màu đỏ, rất đẹp, cũng rất rẻ. Bạn ấy mặc áo vào, hỏi mẹ chiếc áo này có đẹp không. Mẹ nói rất đẹp. Tiểu Hồng rất vui, bạn ấy mua chiếc áo này. Về đến nhà, bạn ấy mặc áo mới cho mẹ xem. Chủ nhật, bạn ấy mặc áo mới đi công viên chơi.",
   note: "Nhãn HSK là mức đặt theo chủ đề/trình độ.",
   questions: [
@@ -163984,7 +163984,7 @@ var ZH_READING_EXPAND17 = [
    { q: "Chủ nhật bạn ấy mặc áo mới đi đâu?", o: ["Đi học", "Đi công viên chơi", "Đi chợ", "Đi bệnh viện"], a: 1, why: "Bài viết nói chủ nhật bạn ấy mặc áo mới đi công viên chơi：“星期天，她穿着新衣服去公园玩”。" } ] },
 { id: "zh17r6a", stage: 6, hskPart: 4, title: "Người già và thành phố", topic: "Đời sống xã hội",
   text: "现在，很多年轻人到大城市工作，老人常常一个人在家里生活。早上，老人去公园锻炼身体，和朋友聊天。下午，他们有时候看电视，有时候去市场买菜。晚上，孩子们打电话回家，问老人身体好不好。老人说，生活和以前不一样，但是他们有很多朋友，也有很多快乐的事情。社会应该多关心老人，让他们的生活更快乐。",
-  pinyin: "Xiànzài, hěn duō niánqīng rén dào dà chéngshì gōngzuò, lǎorén chángcháng yī gè rén zài jiālǐ shēnghuó. Zǎoshang, lǎorén qù gōngyuán duànliàn shēntǐ, hé péngyou liáotiān. Xiàwǔ, tāmen yǒu shíhou kàn diànshì, yǒu shíhou qù shìchǎng mǎi cài. Wǎnshang, háizimen dǎ diànhuà huí jiā, wèn lǎorén shēntǐ hǎo bu hǎo. Lǎorén shuō, shēnghuó hé yǐqián bù yīyàng, dànshì tāmen yǒu hěn duō péngyou, yě yǒu hěn duō kuàilè de shìqing. Shèhuì yīnggāi duō guānxīn lǎorén, ràng tāmen de shēnghuó gèng kuàilè.",
+  pinyin: "Xiànzài, hěn duō niánqīng rén dào dà chéngshì gōngzuò, lǎorén chángcháng yī gè rén zài jiāli shēnghuó. Zǎoshang, lǎorén qù gōngyuán duànliàn shēntǐ, hé péngyou liáotiān. Xiàwǔ, tāmen yǒu shíhou kàn diànshì, yǒu shíhou qù shìchǎng mǎi cài. Wǎnshang, háizimen dǎ diànhuà huí jiā, wèn lǎorén shēntǐ hǎo bu hǎo. Lǎorén shuō, shēnghuó hé yǐqián bù yīyàng, dànshì tāmen yǒu hěn duō péngyou, yě yǒu hěn duō kuàilè de shìqing. Shèhuì yīnggāi duō guānxīn lǎorén, ràng tāmen de shēnghuó gèng kuàilè.",
   vi: "Hiện nay, nhiều người trẻ đến thành phố lớn làm việc, người già thường sống một mình ở nhà. Buổi sáng, người già ra công viên tập thể dục, trò chuyện với bạn bè. Buổi chiều, đôi khi họ xem tivi ở nhà, đôi khi đi chợ mua rau. Buổi tối, các con gọi điện về nhà, hỏi thăm sức khỏe người già. Người già nói, cuộc sống không giống như trước, nhưng họ có nhiều bạn bè, cũng có nhiều chuyện vui. Xã hội nên quan tâm nhiều hơn đến người già, để cuộc sống của họ vui vẻ hơn.",
   note: "Nhãn HSK là mức đặt theo chủ đề/trình độ.",
   questions: [
@@ -164407,7 +164407,7 @@ var ZH_SPEAK_EXPAND17 = [
   lines: [
    { sp: "A", han: "在网上学习很方便，你喜欢吗？", py: "Zài wǎng shang xuéxí hěn fāngbiàn, nǐ xǐhuan ma?", vi: "Học trên mạng rất tiện, bạn có thích không?" },
    { sp: "B", han: "喜欢，但是需要自律，不然学不好。", py: "Xǐhuan, dànshì xūyào zìlǜ, bùrán xué bu hǎo.", vi: "Thích, nhưng cần tự kỷ luật, nếu không thì học không tốt." },
-   { sp: "A", han: "对，在家里学习，很容易分心。", py: "Duì, zài jiālǐ xuéxí, hěn róngyì fēnxīn.", vi: "Đúng, học ở nhà, rất dễ mất tập trung." },
+   { sp: "A", han: "对，在家里学习，很容易分心。", py: "Duì, zài jiāli xuéxí, hěn róngyì fēnxīn.", vi: "Đúng, học ở nhà, rất dễ mất tập trung." },
    { sp: "B", han: "所以，我每天早上学习两个小时，也做学习计划。", py: "Suǒyǐ, wǒ měi tiān zǎoshang xuéxí liǎng gè xiǎoshí, yě zuò xuéxí jìhuà.", vi: "Vì vậy, mỗi sáng tôi học hai giờ, cũng làm kế hoạch học tập." },
    { sp: "A", han: "这个办法很好，我也要做学习计划。", py: "Zhè gè bànfǎ hěn hǎo, wǒ yě yào zuò xuéxí jìhuà.", vi: "Cách này rất hay, tôi cũng sẽ làm kế hoạch học tập." } ],
   note: "Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng)." }
@@ -172640,7 +172640,7 @@ ZH_READING.push({ id: "s1-read-shenti", stage: 1, title: "Cơ thể của tôi",
   note: "Chữ Hán chỉ dùng từ thẻ chặng 1." });
 ZH_READING.push({ id: "s1-read-shangxue", stage: 1, title: "Đi học", topic: "Trường học",
   text: "我每天去学校上课。早上八点上课，十二点下课。下午我不去学校，我在家里读书。我的学校很大，有很多学生。我的老师很好，他教我们中文。我的同学是男生，也是女生。我们一起学习中文，很高兴。",
-  pinyin: "Wǒ měitiān qù xuéxiào shàngkè. Zǎoshang bā diǎn shàngkè, shí'èr diǎn xiàkè. Xiàwǔ wǒ bù qù xuéxiào, wǒ zài jiālǐ dúshū. Wǒ de xuéxiào hěn dà, yǒu hěn duō xuésheng. Wǒ de lǎoshī hěn hǎo, tā jiāo wǒmen Zhōngwén. Wǒ de tóngxué shì nánshēng, yě shì nǚshēng. Wǒmen yīqǐ xuéxí Zhōngwén, hěn gāoxìng.",
+  pinyin: "Wǒ měitiān qù xuéxiào shàngkè. Zǎoshang bā diǎn shàngkè, shí'èr diǎn xiàkè. Xiàwǔ wǒ bù qù xuéxiào, wǒ zài jiāli dúshū. Wǒ de xuéxiào hěn dà, yǒu hěn duō xuésheng. Wǒ de lǎoshī hěn hǎo, tā jiāo wǒmen Zhōngwén. Wǒ de tóngxué shì nánshēng, yě shì nǚshēng. Wǒmen yīqǐ xuéxí Zhōngwén, hěn gāoxìng.",
   vi: "Tôi ngày nào cũng đến trường vào học. Sáng 8 giờ vào học, 12 giờ tan học. Buổi chiều tôi không đến trường, tôi ở nhà đọc sách. Trường tôi rất lớn, có rất nhiều học sinh. Thầy cô tôi rất tốt, thầy cô dạy chúng tôi tiếng Trung. Bạn học của tôi có nam sinh, cũng có nữ sinh. Chúng tôi cùng học tiếng Trung, rất vui.",
   questions: [
   { q: "Mấy giờ vào học?", o: ["7 giờ", "8 giờ", "9 giờ", "10 giờ"], a: 1, why: "早上八点上课：sáng 8 giờ vào học." },
@@ -188195,7 +188195,7 @@ var ZH_GRAMMAR_EXPAND192A = [
   examples: [
    "往前走，学校就在前面。(Wǎng qián zǒu, xuéxiào jiù zài qiánmiàn.) — Đi về phía trước, trường ở ngay phía trước.",
    "请向左转。(Qǐng xiàng zuǒ zhuǎn.) — Xin rẽ trái.",
-   "我从家里来。(Wǒ cóng jiālǐ lái.) — Tôi từ nhà đến.",
+   "我从家里来。(Wǒ cóng jiāli lái.) — Tôi từ nhà đến.",
    "他从中国来。(Tā cóng Zhōngguó lái.) — Anh ấy từ Trung Quốc đến." ],
   speak: "往前走，学校就在前面。请向左转。我从家里来。他从中国来。",
   rule: "往 + hướng: đi về phía nào (往前走); 向 + hướng: hướng về đâu, rẽ về đâu (向左转); 从 + nơi chốn: từ đâu đến (从家里来). 往/向 thường đi với động từ di chuyển, 从 chỉ điểm xuất phát.",
@@ -188474,7 +188474,7 @@ var ZH_GRAMMAR_EXPAND192B = [
    "孩子们在公园玩。(Háizimen zài gōngyuán wán.) — Bọn trẻ đang chơi ở công viên.",
    "桌子上有两本书。(Zhuōzi shang yǒu liǎng běn shū.) — Trên bàn có hai quyển sách.",
    "我是第一个来的。(Wǒ shì dìyí gè lái de.) — Tôi là người đến đầu tiên." ,
-   "他是家里的老大。(Tā shì jiālǐ de lǎodà.) — Anh ấy là con cả trong nhà.",
+   "他是家里的老大。(Tā shì jiāli de lǎodà.) — Anh ấy là con cả trong nhà.",
    "老二在北京工作。(Lǎo'èr zài Běijīng gōngzuò.) — Con thứ hai làm việc ở Bắc Kinh."],
   speak: "老王和小李是好朋友。孩子们在公园玩。桌子上有两本书。我是第一个来的。",
   rule: "第- + số: thứ tự (第一, 第三). 老-/小- + họ: gọi người lớn tuổi/quen thân (老王, 小李). 老- + số: chỉ thứ bậc trong nhà, con cả là 老大, con thứ hai là 老二. -们 sau đại từ/danh từ chỉ người: số nhiều (孩子们, 我们). -子 sau danh từ: thành danh từ thường dùng (桌子, 椅子, 孩子).",
@@ -198331,7 +198331,7 @@ ZH_GRAMMAR.push.apply(ZH_GRAMMAR, [
   ,
    "你千万别忘了带雨伞。(Nǐ qiānwàn bié wàng le dài yǔsǎn.) — Bạn nhất định đừng quên mang ô nhé.",
    "他的中文确实进步很快。(Tā de Zhōngwén quèshí jìnbù hěn kuài.) — Tiếng Trung của anh ấy quả thật tiến bộ rất nhanh.",
-   "外面下雨了，我们只好在家里看书。(Wàimiàn xià yǔ le, wǒmen zhǐhǎo zài jiālǐ kàn shū.) — Ngoài trời mưa, chúng tôi đành phải ở nhà đọc sách.",
+   "外面下雨了，我们只好在家里看书。(Wàimiàn xià yǔ le, wǒmen zhǐhǎo zài jiāli kàn shū.) — Ngoài trời mưa, chúng tôi đành phải ở nhà đọc sách.",
    "他努力复习了一个月，终于通过了考试。(Tā nǔlì fùxí le yí gè yuè, zhōngyú tōngguò le kǎoshì.) — Anh ấy ôn tập chăm chỉ một tháng, cuối cùng đã thi đỗ."],
   "speak": "我就知道他会来，果然他来了。这件衣服简直太漂亮了！反正我不去，你自己去吧。你到底想说什么？",
   "rule": "Nhóm này bày tỏ thái độ của người nói. 白: uổng công (白跑了一趟 — chạy một chuyến uổng công). 并: không hề, đi với phủ định (并不知道 — hoàn toàn không biết). 到底: rốt cuộc, hỏi dồn. 反正: dù sao đi nữa, kệ thế nào. 根本: hoàn toàn không, căn bản (根本不怕 — hoàn toàn không sợ). 果然: quả nhiên, đúng như đã đoán. 简直: gần như là, nhấn mạnh quá mức (简直太漂亮了). 绝对: tuyệt đối. 难道: chẳng lẽ, dùng trong câu hỏi tu từ. 千万: nhất định, tuyệt đối (千万别忘了 — nhất định đừng quên). 确实: quả thật, đúng là (确实进步很快). 只好: đành phải, chỉ còn cách (只好在家里看书). 终于: cuối cùng, sau bao cố gắng (终于通过了考试).",
@@ -203782,7 +203782,7 @@ ZH_GRAMMAR.push.apply(ZH_GRAMMAR, [
    "假如明天下雨，我们就不去了。(Jiǎrú míngtiān xià yǔ, wǒmen jiù bù qù le.) — Giả sử ngày mai mưa thì chúng tôi không đi nữa.",
    "假如你有时间，就来我家吃饭吧。(Jiǎrú nǐ yǒu shíjiān, jiù lái wǒ jiā chī fàn ba.) — Giả sử bạn có thời gian thì đến nhà tôi ăn cơm nhé.",
    "万一他不来，我们怎么办？(Wànyī tā bù lái, wǒmen zěnme bàn?) — Lỡ mà anh ấy không đến thì chúng ta làm sao?",
-   "万一下雨了，就在家里看电影吧。(Wànyī xià yǔ le, jiù zài jiālǐ kàn diànyǐng ba.) — Lỡ mà mưa thì ở nhà xem phim nhé."
+   "万一下雨了，就在家里看电影吧。(Wànyī xià yǔ le, jiù zài jiāli kàn diànyǐng ba.) — Lỡ mà mưa thì ở nhà xem phim nhé."
   ],
   "speak": "假如明天下雨，我们就不去了。假如你有时间，就来我家吃饭吧。万一他不来，我们怎么办？万一下雨了，就在家里看电影吧。",
   "rule": "假如 nêu giả thiết bình thường, có thể xảy ra, vế sau thường có 就. 万一 nêu giả thiết ít ngờ tới hoặc xấu, mang nghĩa lỡ mà, chẳng may, vế sau cũng có 就 hoặc là câu hỏi. Cả hai đều là giả định; khác 如果 ở chỗ 假如 trang trọng hơn một chút, 万一 nhấn mạnh tính bất ngờ hoặc xấu của giả thiết.",
@@ -211721,7 +211721,7 @@ ZH_GRAMMAR.push.apply(ZH_GRAMMAR, [
   "title": "还是……吧 — hay là… thì hơn (đề nghị)",
   "hook": "“今天太冷了，我们还是在家里吃饭吧。” — Hôm nay lạnh quá, hay là chúng ta ăn cơm ở nhà đi: 还是……吧 là lời đề nghị, khuyên làm cách khác tốt hơn.",
   "examples": [
-   "今天太冷了，我们还是在家里吃饭吧。(Jīntiān tài lěng le, wǒmen háishi zài jiālǐ chī fàn ba.) — Hôm nay lạnh quá, hay là chúng ta ăn cơm ở nhà đi.",
+   "今天太冷了，我们还是在家里吃饭吧。(Jīntiān tài lěng le, wǒmen háishi zài jiāli chī fàn ba.) — Hôm nay lạnh quá, hay là chúng ta ăn cơm ở nhà đi.",
    "打车太贵了，你还是坐公共汽车吧。(Dǎ chē tài guì le, nǐ háishi zuò gōnggòng qìchē ba.) — Đi taxi đắt quá, hay là bạn đi xe buýt đi.",
    "你累了，还是先休息吧。(Nǐ lèi le, háishi xiān xiūxi ba.) — Bạn mệt rồi, hay là nghỉ ngơi trước đi.",
    "这件衣服太小了，你还是换一件吧。(Zhè jiàn yīfu tài xiǎo le, nǐ háishi huàn yí jiàn ba.) — Chiếc áo này nhỏ quá, hay là bạn đổi cái khác đi."
@@ -218859,7 +218859,7 @@ ZH_LISTENING.push.apply(ZH_LISTENING, [
 {"id": "v283-hsk5-l-p1-13", "stage": 5, "title": "Đi leo núi ngày mai", "topic": "Du lịch", "hskPart": 1,  "lines": [{"sp": "A", "han": "明天去爬山，你看天气预报了吗？", "py": "Míngtiān qù páshān, nǐ kàn tiānqì yùbào le ma?", "vi": "Ngày mai đi leo núi, bạn xem dự báo thời tiết chưa?"}, {"sp": "B", "han": "看了，明天上午多云，下午可能有阵雨。", "py": "Kàn le, míngtiān shàngwǔ duōyún, xiàwǔ kěnéng yǒu zhènyǔ.", "vi": "Xem rồi, sáng mai nhiều mây, chiều có thể có mưa rào."}, {"sp": "A", "han": "那我们早点儿出发，中午之前下山。", "py": "Nà wǒmen zǎo diǎnr chūfā, zhōngwǔ zhīqián xià shān.", "vi": "Vậy chúng ta xuất phát sớm một chút, xuống núi trước buổi trưa."}, {"sp": "B", "han": "好，我再带两把伞，以防万一。", "py": "Hǎo, wǒ zài dài liǎng bǎ sǎn, yǐfáng wànyī.", "vi": "Được, tôi mang thêm hai chiếc ô, đề phòng bất trắc."}], "questions": [{"q": "Hai người quyết định thế nào?", "o": ["Xuất phát sớm, xuống núi trước trưa", "Hủy chuyến đi", "Đổi sang ngày khác", "Chỉ đi vào buổi chiều"], "a": 0, "why": "A nói: 我们早点儿出发，中午之前下山。"}]},
 {"id": "v283-hsk5-l-p1-14", "stage": 5, "title": "Điện thoại rơi xuống nước", "topic": "Đời sống", "hskPart": 1,  "lines": [{"sp": "A", "han": "我的手机昨天掉进水里，现在开不了机了。", "py": "Wǒ de shǒujī zuótiān diào jìn shuǐ lǐ, xiànzài kāi bù liǎo jī le.", "vi": "Điện thoại của tôi hôm qua rơi xuống nước, bây giờ không mở máy được nữa."}, {"sp": "B", "han": "你去售后服务中心修过吗？", "py": "Nǐ qù shòuhòu fúwù zhōngxīn xiū guo ma?", "vi": "Bạn đã mang đến trung tâm bảo hành sửa chưa?"}, {"sp": "A", "han": "去过了，师傅说主板坏了，修好要花八百多。", "py": "Qù guo le, shīfu shuō zhǔbǎn huài le, xiū hǎo yào huā bā bǎi duō.", "vi": "Đi rồi, thợ nói bo mạch chính bị hỏng, sửa xong phải tốn hơn tám trăm."}, {"sp": "B", "han": "这么贵，还不如加点钱买台新的。", "py": "Zhème guì, hái bùrú jiā diǎn qián mǎi tái xīn de.", "vi": "Đắt thế, thà thêm chút tiền mua máy mới còn hơn."}], "questions": [{"q": "Sửa điện thoại hết bao nhiêu tiền?", "o": ["Hơn 800 đồng", "Khoảng 500 đồng", "300 đồng", "Miễn phí vì còn bảo hành"], "a": 0, "why": "A nói: 修好要花八百多。"}]},
 {"id": "v283-hsk5-l-p1-15", "stage": 5, "title": "Học nấu món Cung Bảo kê đinh", "topic": "Ẩm thực", "hskPart": 1,  "lines": [{"sp": "A", "han": "你做的这道宫保鸡丁真好吃，跟谁学的？", "py": "Nǐ zuò de zhè dào Gōngbǎo jīdīng zhēn hǎochī, gēn shéi xué de?", "vi": "Món Cung Bảo kê đinh bạn nấu thật ngon, học từ ai vậy?"}, {"sp": "B", "han": "跟我奶奶学的，她做了一辈子川菜。", "py": "Gēn wǒ nǎinai xué de, tā zuò le yí bèizi Chuāncài.", "vi": "Học từ bà nội tôi, bà nấu món Tứ Xuyên cả đời."}, {"sp": "A", "han": "能教教我吗？我也想学几道家常菜。", "py": "Néng jiāo jiāo wǒ ma? Wǒ yě xiǎng xué jǐ dào jiācháng cài.", "vi": "Có thể dạy tôi không? Tôi cũng muốn học vài món ăn gia đình."}, {"sp": "B", "han": "当然可以，这周末你来我家，我手把手教你。", "py": "Dāngrán kěyǐ, zhè zhōu mò nǐ lái wǒ jiā, wǒ shǒu bǎ shǒu jiāo nǐ.", "vi": "Đương nhiên được, cuối tuần này bạn đến nhà tôi, tôi cầm tay chỉ việc cho bạn."}], "questions": [{"q": "B học nấu món Cung Bảo kê đinh từ ai?", "o": ["Bà nội", "Mẹ", "Thầy dạy nấu ăn", "Tự học trên mạng"], "a": 0, "why": "B nói: 跟我奶奶学的。"}]},
-{"id": "v283-hsk5-l-p1-16", "stage": 5, "title": "Đọc sách điện tử", "topic": "Học tập", "hskPart": 1,  "lines": [{"sp": "A", "han": "你现在还买纸质书吗？", "py": "Nǐ xiànzài hái mǎi zhǐzhì shū ma?", "vi": "Bây giờ bạn còn mua sách giấy không?"}, {"sp": "B", "han": "很少了，出门只带手机，用电子书看更方便。", "py": "Hěn shǎo le, chūmén zhǐ dài shǒujī, yòng diànzǐ shū kàn gèng fāngbiàn.", "vi": "Rất ít rồi, ra ngoài chỉ mang điện thoại, đọc sách điện tử tiện hơn."}, {"sp": "A", "han": "可是长时间看手机，眼睛很容易累。", "py": "Kěshì cháng shíjiān kàn shǒujī, yǎnjing hěn róngyì lèi.", "vi": "Nhưng xem điện thoại lâu, mắt rất dễ mỏi."}, {"sp": "B", "han": "所以我每天只看半个小时，剩下的时间听有声书。", "py": "Suǒyǐ wǒ měitiān zhǐ kàn bàn gè xiǎoshí, shèngxià de shíjiān tīng yǒushēng shū.", "vi": "Vì vậy mỗi ngày tôi chỉ đọc nửa giờ, thời gian còn lại nghe sách nói."}], "questions": [{"q": "Mỗi ngày B đọc sách điện tử bao lâu?", "o": ["Nửa giờ", "Một giờ", "Hai giờ", "Cả buổi tối"], "a": 0, "why": "B nói: 我每天只看半个小时。"}]},
+{"id": "v283-hsk5-l-p1-16", "stage": 5, "title": "Đọc sách điện tử", "topic": "Học tập", "hskPart": 1,  "lines": [{"sp": "A", "han": "你现在还买纸质书吗？", "py": "Nǐ xiànzài hái mǎi zhǐzhì shū ma?", "vi": "Bây giờ bạn còn mua sách giấy không?"}, {"sp": "B", "han": "很少了，出门只带手机，用电子书看更方便。", "py": "Hěn shǎo le, chūmén zhǐ dài shǒujī, yòng diànzǐ shū kàn gèng fāngbiàn.", "vi": "Rất ít rồi, ra ngoài chỉ mang điện thoại, đọc sách điện tử tiện hơn."}, {"sp": "A", "han": "可是长时间看手机，眼睛很容易累。", "py": "Kěshì cháng shíjiān kàn shǒujī, yǎnjing hěn róngyì lèi.", "vi": "Nhưng xem điện thoại lâu, mắt rất dễ mỏi."}, {"sp": "B", "han": "所以我每天只看半个小时，剩下的时间听有声书。", "py": "Suǒyǐ wǒ měitiān zhǐ kàn bàn gè xiǎoshí, shèngxia de shíjiān tīng yǒushēng shū.", "vi": "Vì vậy mỗi ngày tôi chỉ đọc nửa giờ, thời gian còn lại nghe sách nói."}], "questions": [{"q": "Mỗi ngày B đọc sách điện tử bao lâu?", "o": ["Nửa giờ", "Một giờ", "Hai giờ", "Cả buổi tối"], "a": 0, "why": "B nói: 我每天只看半个小时。"}]},
 {"id": "v283-hsk5-l-p1-17", "stage": 5, "title": "Hàng xóm tốt bụng", "topic": "Đời sống", "hskPart": 1,  "lines": [{"sp": "A", "han": "你们小区环境怎么样？", "py": "Nǐmen xiǎoqū huánjìng zěnmeyàng?", "vi": "Môi trường khu nhà các bạn thế nào?"}, {"sp": "B", "han": "挺好的，绿化不错，楼下还有个小公园。", "py": "Tǐng hǎo de, lǜhuà bùcuò, lóu xià hái yǒu gè xiǎo gōngyuán.", "vi": "Khá tốt, cây xanh đẹp, dưới nhà còn có một công viên nhỏ."}, {"sp": "A", "han": "邻居好相处吗？", "py": "Línjū hǎo xiāngchǔ ma?", "vi": "Hàng xóm có dễ sống chung không?"}, {"sp": "B", "han": "很好，对门的阿姨经常送我们自己种的蔬菜。", "py": "Hěn hǎo, duìmén de āyí jīngcháng sòng wǒmen zìjǐ zhòng de shūcài.", "vi": "Rất tốt, bác gái đối diện thường tặng chúng tôi rau tự trồng."}], "questions": [{"q": "Bác gái đối diện thường tặng gia đình B thứ gì?", "o": ["Rau tự trồng", "Hoa quả", "Bánh tự làm", "Sách cũ"], "a": 0, "why": "B nói: 对门的阿姨经常送我们自己种的蔬菜。"}]},
 {"id": "v283-hsk5-l-p1-18", "stage": 5, "title": "Để dành tiền mua xe", "topic": "Đời sống", "hskPart": 1,  "lines": [{"sp": "A", "han": "你存钱买车的事进行得怎么样了？", "py": "Nǐ cún qián mǎi chē de shì jìnxíng de zěnmeyàng le?", "vi": "Việc bạn để dành tiền mua xe tiến triển thế nào rồi?"}, {"sp": "B", "han": "已经存了六万，还差四万就够了。", "py": "Yǐjīng cún le liù wàn, hái chà sì wàn jiù gòu le.", "vi": "Đã để dành được sáu vạn, còn thiếu bốn vạn nữa là đủ."}, {"sp": "A", "han": "打算买什么样的车？", "py": "Dǎsuàn mǎi shénme yàng de chē?", "vi": "Dự định mua xe thế nào?"}, {"sp": "B", "han": "想买一辆省油的小车，平时上下班开。", "py": "Xiǎng mǎi yí liàng shěng yóu de xiǎo chē, píngshí shàng xià bān kāi.", "vi": "Muốn mua một chiếc xe nhỏ tiết kiệm xăng, bình thường đi làm lái."}], "questions": [{"q": "B còn thiếu bao nhiêu tiền nữa mới đủ mua xe?", "o": ["40.000 đồng", "60.000 đồng", "100.000 đồng", "20.000 đồng"], "a": 0, "why": "B nói: 已经存了六万，还差四万就够了。"}]},
 {"id": "v283-hsk5-l-p1-19", "stage": 5, "title": "Thuyết trình ở hội thảo", "topic": "Học tập", "hskPart": 1,  "lines": [{"sp": "A", "han": "下周的研讨会上你要发言吗？", "py": "Xià zhōu de yántǎohuì shang nǐ yào fāyán ma?", "vi": "Ở hội thảo tuần sau bạn có phát biểu không?"}, {"sp": "B", "han": "要，我准备讲一讲人工智能在教育中的应用。", "py": "Yào, wǒ zhǔnbèi jiǎng yì jiǎng réngōng zhìnéng zài jiàoyù zhōng de yìngyòng.", "vi": "Có, tôi chuẩn bị nói về ứng dụng của trí tuệ nhân tạo trong giáo dục."}, {"sp": "A", "han": "讲多长时间？", "py": "Jiǎng duō cháng shíjiān?", "vi": "Nói trong bao lâu?"}, {"sp": "B", "han": "二十分钟，还要留五分钟回答问题。", "py": "Èrshí fēnzhōng, hái yào liú wǔ fēnzhōng huídá wèntí.", "vi": "Hai mươi phút, còn phải để lại năm phút trả lời câu hỏi."}], "questions": [{"q": "B sẽ thuyết trình về chủ đề gì?", "o": ["Ứng dụng của AI trong giáo dục", "Lịch sử của trí tuệ nhân tạo", "Cách lập trình AI", "AI trong y học"], "a": 0, "why": "B nói: 讲一讲人工智能在教育中的应用。"}]},
@@ -219120,7 +219120,7 @@ ZH_READING.push(
   ] },
 { id: "v268-s5-read-duanwen-1", stage: 5, title: "Đọc hiểu: Chạy bộ buổi sáng", topic: "Sức khỏe", hskPart: 2,
   text: "王大爷今年七十岁了，身体非常健康。他每天早上五点半起床，先去公园跑步半个小时，再打一套太极拳。很多人问他，身体为什么这么好。他说，秘诀很简单：坚持运动，吃饭不要太多，晚上十点以前睡觉。他的儿女也跟着他一起运动，全家人都很少生病。",
-  pinyin: "Wáng dàyé jīnnián qīshí suì le, shēntǐ fēicháng jiànkāng. Tā měitiān zǎoshang wǔ diǎn bàn qǐchuáng, xiān qù gōngyuán pǎobù bàn gè xiǎoshí, zài dǎ yī tào tàijíquán. Hěn duō rén wèn tā, shēntǐ wèishénme zhème hǎo. Tā shuō, mìjué hěn jiǎndān: jiānchí yùndòng, chīfàn bùyào tài duō, wǎnshang shí diǎn yǐqián shuì jiào. Tā de érnǚ yě gēn zhe tā yīqǐ yùndòng, quán jiā rén dōu hěn shǎo shēngbìng.",
+  pinyin: "Wáng dàye jīnnián qīshí suì le, shēntǐ fēicháng jiànkāng. Tā měitiān zǎoshang wǔ diǎn bàn qǐchuáng, xiān qù gōngyuán pǎobù bàn gè xiǎoshí, zài dǎ yī tào tàijíquán. Hěn duō rén wèn tā, shēntǐ wèishénme zhème hǎo. Tā shuō, mìjué hěn jiǎndān: jiānchí yùndòng, chīfàn bùyào tài duō, wǎnshang shí diǎn yǐqián shuì jiào. Tā de érnǚ yě gēn zhe tā yīqǐ yùndòng, quán jiā rén dōu hěn shǎo shēngbìng.",
   vi: "Ông Vương năm nay bảy mươi tuổi, sức khỏe rất tốt. Mỗi sáng năm rưỡi ông dậy, ra công viên chạy bộ nửa tiếng rồi đánh một bài thái cực quyền. Nhiều người hỏi ông sao sức khỏe tốt thế. Ông nói, bí quyết rất đơn giản: kiên trì vận động, ăn đừng quá nhiều, tối ngủ trước mười giờ. Con cái ông cũng vận động cùng ông, cả nhà rất ít khi ốm.",
   note: "Dạng HSK5 Đọc Phần 2 — đọc đoạn văn ngắn, trả lời câu hỏi (đề thật: 10 câu; 5 bài này mỗi bài 2 câu, đủ 10 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
   questions: [
@@ -219233,7 +219233,7 @@ ZH_READING.push(
   ] },
 { id: "v283-hsk6-r-p3-01", stage: 6, title: "Điền câu vào chỗ trống: Học sống một mình", topic: "Đời sống", hskPart: 3,
   text: "很多人害怕一个人待着，总觉得一个人就是孤单。（1）______。其实，一个人待着的时候，我们才有时间安静下来，想一想自己真正想要什么。（2）______。比如，一个人去看一场电影，一个人去公园散步，或者一个人在家里做一顿好吃的饭。（3）______。心理学家说，学会独处的人，往往更了解自己，也更容易快乐。（4）______。当然，独处不是不跟别人来往，而是给自己留一点儿时间和空间。（5）______。",
-  pinyin: "Hěn duō rén hàipà yī gè rén dāi zhe, zǒng juéde yī gè rén jiù shì gūdān. Qíshí, yī gè rén dāi zhe de shíhou, wǒmen cái yǒu shíjiān ānjìng xiàlái, xiǎng yi xiǎng zìjǐ zhēnzhèng xiǎng yào shénme. Bǐrú, yī gè rén qù kàn yī chǎng diànyǐng, yī gè rén qù gōngyuán sànbù, huòzhě yī gè rén zài jiālǐ zuò yī dùn hǎochī de fàn. Xīnlǐxuéjiā shuō, xuéhuì dúchǔ de rén, wǎngwǎng gèng liǎojiě zìjǐ, yě gèng róngyì kuàilè. Dāngrán, dúchǔ bù shì bù gēn biéren láiwǎng, ér shì gěi zìjǐ liú yīdiǎnr shíjiān hé kōngjiān.",
+  pinyin: "Hěn duō rén hàipà yī gè rén dāi zhe, zǒng juéde yī gè rén jiù shì gūdān. Qíshí, yī gè rén dāi zhe de shíhou, wǒmen cái yǒu shíjiān ānjìng xiàlái, xiǎng yi xiǎng zìjǐ zhēnzhèng xiǎng yào shénme. Bǐrú, yī gè rén qù kàn yī chǎng diànyǐng, yī gè rén qù gōngyuán sànbù, huòzhě yī gè rén zài jiāli zuò yī dùn hǎochī de fàn. Xīnlǐxuéjiā shuō, xuéhuì dúchǔ de rén, wǎngwǎng gèng liǎojiě zìjǐ, yě gèng róngyì kuàilè. Dāngrán, dúchǔ bù shì bù gēn biéren láiwǎng, ér shì gěi zìjǐ liú yīdiǎnr shíjiān hé kōngjiān.",
   vi: "Nhiều người sợ ở một mình, lúc nào cũng thấy một mình là cô đơn. (1)______. Thật ra, khi ở một mình, chúng ta mới có thời gian yên tĩnh lại, nghĩ xem mình thật sự muốn gì. (2)______. Ví dụ: một mình đi xem một bộ phim, một mình đi dạo công viên, hoặc một mình ở nhà nấu một bữa cơm ngon. (3)______. Các nhà tâm lý học nói, người biết sống một mình thường hiểu mình hơn, cũng dễ vui vẻ hơn. (4)______. Đương nhiên, sống một mình không phải là không giao tiếp với người khác, mà là dành cho mình một chút thời gian và không gian. (5)______.",
   note: "Dạng HSK6 Đọc Phần 3 — đọc đoạn văn, điền câu vào chỗ trống (đề thật: 10 câu, 2 đoạn × 5 câu; bài này 5 câu, cùng bài thứ hai đủ 10 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ.",
   questions: [
@@ -222513,7 +222513,7 @@ ZH_WRITE.push(
     {"han":"苦","pinyin":"kǔ","vi":"đắng; khổ, vất vả","col":"很苦","ex":"这药很苦，小孩子不爱吃。","exv":"Thuốc này rất đắng, trẻ con không thích uống.","use":"Tính từ (đắng; khổ cực) và động từ (chịu khổ: 吃苦); làm vị ngữ, định ngữ (苦日子、苦味); khẩu ngữ hay dùng trong 辛苦、痛苦.","err":"Người Việt hay nhầm 苦 (đắng, khổ) với 辣 là (cay) khi nói vị giác. Phân biệt với 辛苦 xīnkǔ (vất vả — chỉ công việc, hành trình) và 痛苦 tòngkǔ (đau khổ — chỉ tinh thần, thể xác)."},
     {"han":"过分","pinyin":"guòfèn","vi":"quá đáng, quá mức","col":"太过分了","ex":"你这样说太过分了，快向他道歉。","exv":"Bạn nói như vậy quá đáng lắm, mau xin lỗi anh ấy đi.","use":"Tính từ, phó từ; làm vị ngữ, trạng ngữ, bổ ngữ (太过分了、过分要求); mang sắc thái chê trách, vượt quá giới hạn cho phép.","err":"Người Việt hay dùng 过分 thay cho 非常 fēicháng (rất) để nhấn mạnh — sai: 过分 luôn mang nghĩa chê \"quá đáng, vượt giới hạn\". Phân biệt với 过度 guòdù (quá độ, quá mức — trung tính hơn, dùng cho tiêu dùng, mệt mỏi) và 特别 tèbié (đặc biệt, rất)."},
     {"han":"痛快","pinyin":"tòngkuài","vi":"sảng khoái, thỏa thích; thẳng thắn","col":"玩得痛快","ex":"今天大家玩得真痛快！","exv":"Hôm nay mọi người chơi thật sảng khoái!","use":"Tính từ; làm vị ngữ, bổ ngữ (玩得痛快、说得痛快); nghĩa 1: sảng khoái, thỏa thích; nghĩa 2: thẳng thắn, dứt khoát (说话痛快、答应得很痛快).","err":"Người Việt hay dịch 痛快 thành \"đau nhanh\" theo từng chữ — sai hoàn toàn: 痛快 là sảng khoái, thẳng thắn. Phân biệt với 高兴 gāoxìng (vui vẻ — cảm xúc chung) và 舒服 shūfu (dễ chịu, thoải mái — về cơ thể, hoàn cảnh)."},
-    {"han":"熟练","pinyin":"shúliàn","vi":"thành thạo, thuần thục","col":"熟练地操作","ex":"经过几个月的练习，他已经能熟练地操作这台机器了。","exv":"Sau vài tháng luyện tập, anh ấy đã có thể thao tác thành thạo chiếc máy này.","use":"Tính từ; làm vị ngữ, trạng ngữ (熟练地 + động từ); dùng cho kỹ năng, thao tác, ngôn ngữ (熟练掌握、操作熟练); nhấn mạnh qua luyện tập mà thành thạo.","err":"Người Việt hay nhầm 熟练 với 熟悉 shúxī (quen thuộc, biết rõ — chỉ mức độ hiểu biết, không phải kỹ năng tay). Phân biệt với 精通 jīngtōng (tinh thông — trình độ cao hơn, chuyên sâu) và 灵活 línghuó (linh hoạt)."},
+    {"han":"熟练","pinyin":"shúliàn","vi":"thành thạo, thuần thục","col":"熟练地操作","ex":"经过几个月的练习，他已经能熟练地操作这台机器了。","exv":"Sau vài tháng luyện tập, anh ấy đã có thể thao tác thành thạo chiếc máy này.","use":"Tính từ; làm vị ngữ, trạng ngữ (熟练地 + động từ); dùng cho kỹ năng, thao tác, ngôn ngữ (熟练掌握、操作熟练); nhấn mạnh qua luyện tập mà thành thạo.","err":"Người Việt hay nhầm 熟练 với 熟悉 shúxi (quen thuộc, biết rõ — chỉ mức độ hiểu biết, không phải kỹ năng tay). Phân biệt với 精通 jīngtōng (tinh thông — trình độ cao hơn, chuyên sâu) và 灵活 línghuó (linh hoạt)."},
     {"han":"优良","pinyin":"yōuliáng","vi":"tốt, ưu tú, chất lượng tốt","col":"优良的品质","ex":"这种产品质量优良，深受顾客欢迎。","exv":"Sản phẩm này chất lượng tốt, được khách hàng rất yêu thích.","use":"Tính từ trang trọng; làm định ngữ, vị ngữ (优良的传统、质量优良); dùng cho phẩm chất, chất lượng, truyền thống, thành tích.","err":"Người Việt hay nhầm 优良 với 优秀 yōuxiù (xuất sắc — dùng cho người, thành tích học tập, công tác). 优良 nhấn mạnh chất lượng tốt (sản phẩm, phẩm chất); 优秀 nhấn mạnh vượt trội hơn người khác. Phân biệt với 良好 liánghǎo (tốt — mức độ thấp hơn 优良)."},
   {"han":"火","pinyin":"huǒ","vi":"lửa; (tính từ) nóng, nổi tiếng; đang hot","col":"很火","ex":"这部电视剧最近很火，很多人都在看。","exv":"Bộ phim truyền hình này gần đây rất hot, nhiều người đang xem.","use":"火 làm tính từ (khẩu ngữ) chỉ đang nổi tiếng, được nhiều người chú ý; thường dùng với 很火、火了.","err":"Đừng nhầm 火 (tính từ, nổi tiếng) với 火 (danh từ, lửa) trong 着火 (cháy); nghĩa khác hẳn dù cùng một chữ.","gfl":4}
    ]
@@ -222569,7 +222569,7 @@ ZH_WRITE.push(
     {"han":"大哥","pinyin":"dàgē","vi":"anh cả; anh (cách gọi tôn trọng người nam lớn tuổi hơn)","col":"我大哥","ex":"我大哥在北京工作，每年春节才回家。","exv":"Anh cả tôi làm việc ở Bắc Kinh, mỗi năm chỉ về nhà vào dịp Tết.","use":"Danh từ; nghĩa 1: anh trai cả trong nhà (我大哥); nghĩa 2: cách gọi tôn trọng, thân mật với nam giới lớn tuổi hơn mình, hoặc người đứng đầu nhóm (大哥，您先请).","err":"Người Việt hay chỉ nhớ nghĩa \"anh cả\" mà quên 大哥 còn là cách gọi xã giao với nam giới lớn hơn. Phân biệt với 哥哥 gēge (anh trai — ruột thịt hoặc thân thiết) và 大姐 dàjiě (chị cả — dùng cho nữ)."},
     {"han":"大姐","pinyin":"dàjiě","vi":"chị cả; chị (cách gọi tôn trọng người nữ lớn tuổi hơn)","col":"我大姐","ex":"我大姐是家里的顶梁柱，什么事都靠她。","exv":"Chị cả tôi là trụ cột của gia đình, việc gì cũng nhờ vào chị.","use":"Danh từ; nghĩa 1: chị gái cả trong nhà (我大姐); nghĩa 2: cách gọi tôn trọng, thân mật với nữ giới lớn tuổi hơn mình (大姐，您坐).","err":"Người Việt hay chỉ nhớ nghĩa \"chị cả\" mà quên 大姐 còn là cách gọi xã giao với nữ giới lớn hơn. Phân biệt với 姐姐 jiějie (chị gái — ruột thịt hoặc thân thiết) và 大哥 dàgē (anh cả — dùng cho nam)."},
     {"han":"大爷","pinyin":"dàye","vi":"bác trai, ông (cách gọi tôn trọng người đàn ông lớn tuổi) (thanh nhẹ)","col":"老大爷","ex":"这位大爷每天早上都在公园里打太极。","exv":"Bác trai này mỗi sáng đều tập Thái cực quyền trong công viên.","use":"Danh từ khẩu ngữ; nghĩa 1: bác trai (anh của bố, theo vai vế); nghĩa 2: cách gọi tôn trọng, thân mật với đàn ông lớn tuổi không quen (大爷，您慢走).","err":"Người Việt hay dịch 大爷 thành \"ông lớn\" theo từng chữ — sai: 大爷 là cách gọi tôn trọng bác trai, ông lớn tuổi. Phân biệt với 大妈 dàmā (bác gái — dùng cho nữ lớn tuổi) và 爷爷 yéye (ông nội — chỉ ông ruột của mình)."},
-    {"han":"大妈","pinyin":"dàmā","vi":"bác gái, bà (cách gọi thân mật người phụ nữ lớn tuổi)","col":"大妈您好","ex":"那位大妈做的饺子特别好吃。","exv":"Bánh chẻo bác gái đó làm ngon đặc biệt.","use":"Danh từ khẩu ngữ; nghĩa 1: bác gái (vợ của bác trai, theo vai vế); nghĩa 2: cách gọi thân mật với phụ nữ lớn tuổi không quen (大妈，您好).","err":"Người Việt hay dịch 大妈 thành \"dì lớn\" rồi dùng cho dì ruột — sai: 大妈 là bác gái (vợ bác trai) hoặc cách gọi xã giao với bà lớn tuổi, không phải dì ruột (dì dùng 阿姨 āyí hoặc 姨妈 yímā). Phân biệt với 大爷 dàyé (bác trai — dùng cho nam lớn tuổi) và 奶奶 nǎinai (bà nội — chỉ bà ruột của mình)."},
+    {"han":"大妈","pinyin":"dàmā","vi":"bác gái, bà (cách gọi thân mật người phụ nữ lớn tuổi)","col":"大妈您好","ex":"那位大妈做的饺子特别好吃。","exv":"Bánh chẻo bác gái đó làm ngon đặc biệt.","use":"Danh từ khẩu ngữ; nghĩa 1: bác gái (vợ của bác trai, theo vai vế); nghĩa 2: cách gọi thân mật với phụ nữ lớn tuổi không quen (大妈，您好).","err":"Người Việt hay dịch 大妈 thành \"dì lớn\" rồi dùng cho dì ruột — sai: 大妈 là bác gái (vợ bác trai) hoặc cách gọi xã giao với bà lớn tuổi, không phải dì ruột (dì dùng 阿姨 āyí hoặc 姨妈 yímā). Phân biệt với 大爷 dàye (bác trai — dùng cho nam lớn tuổi) và 奶奶 nǎinai (bà nội — chỉ bà ruột của mình)."},
     {"han":"孙女","pinyin":"sūnnǚ","vi":"cháu gái (con gái của con trai)","col":"小孙女","ex":"爷爷最喜欢他的小孙女，每天都陪她玩。","exv":"Ông nội thích nhất cháu gái nhỏ của mình, ngày nào cũng chơi cùng cháu.","use":"Danh từ; chỉ cháu gái, con gái của con trai (我孙女、孙女孙子); từ ghép: 孙 (cháu) + 女 (gái).","err":"Người Việt hay dùng 孙女 cho mọi cháu gái — sai: 孙女 chỉ cháu gái con của CON TRAI; cháu gái con của con gái là 外孙女 wàisūnnǚ. Phân biệt với 孙子 sūnzi (cháu trai con của con trai) và 外孙 wàisūn (cháu ngoại, con của con gái)."},
     {"han":"男女","pinyin":"nánnǚ","vi":"nam và nữ; nam nữ","col":"男女平等","ex":"我们学校提倡男女平等，女生和男生有同样的机会。","exv":"Trường chúng tôi đề cao nam nữ bình đẳng, nữ sinh và nam sinh có cơ hội như nhau.","use":"Danh từ; chỉ nam giới và nữ giới nói chung (男女老少、男女平等); thường dùng trong cụm cố định, ít đứng một mình làm chủ ngữ.","err":"Người Việt hay tách 男女 thành 男 (nam) + 女 (nữ) rồi dùng riêng lẻ — 男女 là từ ghép cố định chỉ \"nam và nữ\" nói chung. Phân biệt với 男人 nánrén (đàn ông — chỉ cá nhân) và 女人 nǚrén (phụ nữ — chỉ cá nhân)."},
     {"han":"男士","pinyin":"nánshì","vi":"quý ông; nam giới (cách gọi lịch sự)","col":"男士服装","ex":"男士们请往这边走，女士们请往那边走。","exv":"Quý ông xin mời đi lối này, quý bà xin mời đi lối kia.","use":"Danh từ; cách xưng hô lịch sự với nam giới trưởng thành, dùng trong trường hợp trang trọng, dịch vụ, thư từ (各位男士、男士优先); tương ứng với 女士 nǚshì.","err":"Người Việt hay dùng 男士 cho mọi nam giới trẻ — 男士 trang trọng, dùng cho nam trưởng thành trong ngữ cảnh lịch sự; gọi bạn nam trẻ tuổi dùng 帅哥 shuàigē hoặc 同学 tóngxué thân mật hơn. Phân biệt với 先生 xiānsheng (ông, ngài — cách gọi lịch sự cá nhân) và 男人 nánrén (đàn ông — trung tính, không mang sắc thái lịch sự)."},
@@ -222619,7 +222619,7 @@ ZH_WRITE.push(
     {"han":"如今","pinyin":"rújīn","vi":"ngày nay; bây giờ","col":"如今的生活","ex":"如今的生活比以前方便多了。","exv":"Cuộc sống ngày nay tiện lợi hơn trước rất nhiều.","use":"Trạng ngữ chỉ thời gian, đặt đầu câu hoặc trước động từ; dùng trong văn viết, mang sắc thái đối chiếu với quá khứ.","err":"Phân biệt với 现在 xiànzài (bây giờ, khẩu ngữ, dùng mọi lúc); 如今 trang trọng hơn và thường ngầm so sánh với trước đây."},
     {"han":"多年","pinyin":"duōnián","vi":"nhiều năm; trong nhiều năm","col":"多年以前","ex":"多年以前，这里还是一片农田。","exv":"Nhiều năm trước đây, nơi này vẫn còn là một cánh đồng.","use":"Cụm số lượng chỉ thời gian dài nhiều năm; làm định ngữ (多年的朋友) hoặc trạng ngữ (多年以前).","err":"多年 là “nhiều năm” (số lượng không xác định, thường là khá dài), khác với 几年 jǐnián (mấy năm — dùng khi hỏi hoặc chỉ số lượng ít, không xác định)."},
     {"han":"季度","pinyin":"jìdù","vi":"quý (ba tháng trong năm)","col":"第一季度","ex":"今年第一季度，公司的发展情况很好。","exv":"Quý đầu năm nay, tình hình phát triển của công ty rất tốt.","use":"Danh từ; một năm chia làm 4 quý (第一季度 đến 第四季度); trong thể thao còn chỉ một hiệp hoặc một mùa thi đấu.","err":"季度 không phải 季节 jìjié (mùa trong năm: xuân, hạ, thu, đông). Nhớ: 季度 chia theo lịch (3 tháng một quý), 季节 chia theo thời tiết."},
-    {"han":"上个月","pinyin":"shànggeyuè","vi":"tháng trước (thanh nhẹ)","col":"上个月底","ex":"上个月我去了一次北京。","exv":"Tháng trước tôi đã đi Bắc Kinh một lần.","use":"Danh từ chỉ thời gian; làm trạng ngữ chỉ thời gian, đặt ở đầu câu hoặc trước động từ.","err":"Phân biệt với 下个月 xiàgèyuè (tháng sau); 上 = trước, 下 = sau. Đừng nhầm với 上月 shàngyuè (cách nói rút gọn, ít dùng hơn)."},
+    {"han":"上个月","pinyin":"shànggeyuè","vi":"tháng trước (thanh nhẹ)","col":"上个月底","ex":"上个月我去了一次北京。","exv":"Tháng trước tôi đã đi Bắc Kinh một lần.","use":"Danh từ chỉ thời gian; làm trạng ngữ chỉ thời gian, đặt ở đầu câu hoặc trước động từ.","err":"Phân biệt với 下个月 xiàgeyuè (tháng sau); 上 = trước, 下 = sau. Đừng nhầm với 上月 shàngyuè (cách nói rút gọn, ít dùng hơn)."},
     {"han":"冬季","pinyin":"dōngjì","vi":"mùa đông","col":"寒冷的冬季","ex":"这里的冬季很冷，经常下雪。","exv":"Mùa đông ở đây rất lạnh, thường xuyên có tuyết rơi.","use":"Danh từ chỉ mùa; hay đi với 寒冷、温暖; cũng dùng làm định ngữ (冬季运动). Phân biệt: 冬季 (Danh từ chỉ mùa;); 冬天 (Dùng khi nói vào mùa đông (在冬天)); 冬天 (Ôn xoắn ốc: đã học ở bộ “HSK2 — Thời tiết và bốn mùa” — ôn lại, không phải từ mới.); 冬天 (冬天 là mùa đông;).","err":"Phân biệt bốn mùa: 春季 (xuân)、夏季 (hạ)、秋季 (thu)、冬季 (đông) — đều có chữ 季; đừng bỏ chữ 季 khi viết trong văn viết trang trọng."},
     {"han":"夏季","pinyin":"xiàjì","vi":"mùa hè","col":"炎热的夏季","ex":"夏季天气很热，大家喜欢去游泳。","exv":"Mùa hè trời rất nóng, mọi người thích đi bơi.","use":"Danh từ chỉ mùa; hay đi với 炎热; làm định ngữ (夏季服装). Phân biệt: 夏季 (Danh từ chỉ mùa;); 夏天 (Dùng khi nói vào mùa hè (在夏天)); 夏天 (Ôn xoắn ốc: đã học ở bộ “HSK2 — Thời tiết và bốn mùa” — ôn lại, không phải từ mới.); 夏天 (夏天 là mùa hè;).","err":"Phân biệt với 夏天 xiàtiān (mùa hè, khẩu ngữ); 夏季 trang trọng, dùng trong văn viết và dự báo thời tiết."},
     {"han":"秋季","pinyin":"qiūjì","vi":"mùa thu","col":"金色的秋季","ex":"秋季的北京非常美丽，树叶都变黄了。","exv":"Mùa thu ở Bắc Kinh vô cùng đẹp, lá cây đều ngả vàng.","use":"Danh từ chỉ mùa; hay đi với 金色、凉爽; làm định ngữ (秋季运动会). Phân biệt: 秋季 (Danh từ chỉ mùa;); 秋天 (Dùng khi nói vào mùa thu (在秋天)); 秋天 (Ôn xoắn ốc: đã học ở bộ “HSK2 — Thời tiết và bốn mùa” — ôn lại, không phải từ mới.); 秋天 (秋天 là mùa thu;).","err":"Phân biệt với 秋天 qiūtiān (mùa thu, khẩu ngữ); 秋季 trang trọng hơn. Chú ý chữ 秋 (qiū) viết với bộ 禾."},
@@ -222630,7 +222630,7 @@ ZH_WRITE.push(
     {"han":"近代","pinyin":"jìndài","vi":"thời cận đại","col":"中国近代史","ex":"近代中国发生了很多重要的变化。","exv":"Trung Quốc thời cận đại đã xảy ra nhiều thay đổi quan trọng.","use":"Danh từ chỉ thời kỳ lịch sử; trong lịch sử Trung Quốc chỉ từ Chiến tranh Nha phiến đến Phong trào Ngũ Tứ (giữa thế kỷ 19–1919).","err":"Phân biệt với 现代 xiàndài (hiện đại, từ 1919 trở về sau) và 古代 gǔdài (cổ đại). 近代 không phải “gần đây” trong nghĩa đời thường."},
     {"han":"学年","pinyin":"xuénián","vi":"năm học","col":"新学年","ex":"新学年开始了，同学们都回到了学校。","exv":"Năm học mới bắt đầu, các bạn học sinh đều đã trở lại trường.","use":"Danh từ; một 学年 thường gồm hai học kỳ; hay đi với 新、上、这 (新学年).","err":"Phân biệt với 学期 xuéqī (học kỳ — nửa năm học) và 年级 niánjí (khối lớp); 学年 là cả một năm học."},
     {"han":"学时","pinyin":"xuéshí","vi":"tiết học; giờ học (theo chương trình)","col":"每周学时","ex":"这门课每周有四个学时。","exv":"Môn học này mỗi tuần có bốn tiết học.","use":"Danh từ chỉ đơn vị thời lượng học; một 学时 thường là 45–50 phút; dùng để tính khối lượng môn học.","err":"Phân biệt với 课时 kèshí (tiết học, gần nghĩa, dùng nhiều trong quản lý giảng dạy) và 小时 xiǎoshí (giờ đồng hồ); 学时 chỉ giờ học theo chương trình, không phải giờ đồng hồ."},
-    {"han":"下个月","pinyin":"xiàgeyuè","vi":"tháng sau (thanh nhẹ)","col":"下个月初","ex":"下个月我要去上海参加一个会议。","exv":"Tháng sau tôi sẽ đi Thượng Hải dự một hội nghị.","use":"Danh từ chỉ thời gian; làm trạng ngữ chỉ thời gian tương lai, đặt ở đầu câu hoặc trước động từ.","err":"Phân biệt với 上个月 shànggèyuè (tháng trước); 上 = trước, 下 = sau. Đừng nhầm với 下月 xiàyuè (cách nói rút gọn, ít dùng hơn)."},
+    {"han":"下个月","pinyin":"xiàgeyuè","vi":"tháng sau (thanh nhẹ)","col":"下个月初","ex":"下个月我要去上海参加一个会议。","exv":"Tháng sau tôi sẽ đi Thượng Hải dự một hội nghị.","use":"Danh từ chỉ thời gian; làm trạng ngữ chỉ thời gian tương lai, đặt ở đầu câu hoặc trước động từ.","err":"Phân biệt với 上个月 shànggeyuè (tháng trước); 上 = trước, 下 = sau. Đừng nhầm với 下月 xiàyuè (cách nói rút gọn, ít dùng hơn)."},
     {"han":"童年","pinyin":"tóngnián","vi":"thời thơ ấu; tuổi thơ","col":"快乐的童年","ex":"我的童年是在农村度过的，快乐又自由。","exv":"Tuổi thơ của tôi trôi qua ở nông thôn, vui vẻ và tự do.","use":"Danh từ; hay đi với 快乐、美好; làm chủ ngữ hoặc định ngữ (童年生活).","err":"Phân biệt với 青年 qīngnián (thanh niên) và 少年 shàonián (thiếu niên); 童年 chỉ giai đoạn trẻ em, trước tuổi thiếu niên."},
     {"han":"青春","pinyin":"qīngchūn","vi":"tuổi thanh xuân; tuổi trẻ","col":"美好的青春","ex":"青春是人生中最美好的时光，我们要好好珍惜。","exv":"Tuổi thanh xuân là khoảng thời gian đẹp nhất của đời người, chúng ta phải trân trọng.","use":"Danh từ; hay đi với 美好、宝贵; dùng trong văn viết, mang sắc thái ca ngợi tuổi trẻ.","err":"Phân biệt với 年轻 niánqīng (trẻ tuổi — tính từ chỉ tuổi tác) và 青年 qīngnián (thanh niên — người); 青春 là danh từ chỉ giai đoạn tuổi trẻ."},
     {"han":"公元","pinyin":"gōngyuán","vi":"Công nguyên (sau Công nguyên)","col":"公元2026年","ex":"这座城市建于公元前221年。","exv":"Thành phố này được xây dựng vào năm 221 trước Công nguyên.","use":"Danh từ; dùng trước năm để chỉ kỷ nguyên: 公元……年 (sau Công nguyên), 公元前……年 (trước Công nguyên).","err":"Phân biệt với 世纪 shìjì (thế kỷ); 公元 là mốc kỷ nguyên, không phải thế kỷ. Người Việt hay viết nhầm 公元 thành 公原 (sai chữ 元)."},
@@ -228289,7 +228289,7 @@ TP_ROLE.push({"id": "tp-role-36", "stage": 8, "title": "Bữa tối với đối
 
 /* v266 W6 X5 — cụm văn hóa ZH (6 chủ đề văn hóa Trung Quốc) + EN (4 chủ đề văn hóa các nước nói tiếng Anh). Mỗi chủ đề = 1 Đọc + 1 Nói + 1 role-play; giống nhau 4 track (TC/TP xem file culture_tc_tp.js). Nội dung tự soạn 100%, dạy bằng tiếng Việt. */
 ZH_READING.push({"id": "s2-chunjie", "stage": 2, "hskPart": 4, "title": "Tết Nguyên đán ở Trung Quốc", "topic": "Lễ hội", "text": "春节是中国最重要的传统节日。每年农历正月初一，全家人团聚在一起吃年夜饭。年夜饭很丰盛，有鱼、饺子，还有很多好吃的菜。孩子们会收到红包，里面装着压岁钱。大年初一早上，人们互相说“新年快乐”。放鞭炮也是春节的传统，但是现在很多城市不让放鞭炮了，因为不安全，还会污染空气。", "pinyin": "Chūnjié shì Zhōngguó zuì zhòngyào de chuántǒng jiérì. Měi nián nónglì zhēngyuè chū yī, quán jiā rén tuánjù zài yīqǐ chī niányèfàn. Niányèfàn hěn fēngshèng, yǒu yú, jiǎozi, hái yǒu hěn duō hǎochī de cài. Háizimen huì shōudào hóngbāo, lǐmiàn zhuāngzhe yāsuìqián. Dà nián chū yī zǎoshang, rénmen hùxiāng shuō “Xīnnián kuàilè”. Fàng biānpào yě shì Chūnjié de chuántǒng, dànshì xiànzài hěn duō chéngshì bù ràng fàng biānpào le, yīnwèi bù ānquán, hái huì wūrǎn kōngqì.", "vi": "Tết Nguyên đán là ngày lễ truyền thống quan trọng nhất của Trung Quốc. Mỗi năm vào mùng Một tháng Giêng Âm lịch, cả gia đình đoàn tụ ăn bữa cơm tất niên. Bữa cơm tất niên rất thịnh soạn: có cá, sủi cảo và nhiều món ngon. Trẻ em nhận được bao lì xì đỏ, bên trong là tiền mừng tuổi. Sáng mùng Một, mọi người chúc nhau “Chúc mừng năm mới”. Đốt pháo cũng là truyền thống Tết, nhưng nay nhiều thành phố không cho đốt pháo nữa vì không an toàn và gây ô nhiễm không khí.", "note": "Nhãn HSK là mức đặt theo chủ đề/trình độ.", "questions": [{"q": "Tết Nguyên đán là ngày nào?", "o": ["Mùng Một tháng Giêng Âm lịch", "Mùng Một tháng Giêng Dương lịch", "Rằm tháng Giêng", "Mùng 5 tháng 5"], "a": 0, "why": "每年农历正月初一: mỗi năm vào mùng Một tháng Giêng Âm lịch."}, {"q": "Bữa cơm tất niên có món gì?", "o": ["Cá và sủi cảo", "Chỉ có cơm trắng", "Bánh trung thu", "Mì trường thọ"], "a": 0, "why": "年夜饭很丰盛，有鱼、饺子: bữa cơm tất niên rất thịnh soạn, có cá và sủi cảo."}, {"q": "Trẻ em nhận được gì vào dịp Tết?", "o": ["Bao lì xì đỏ có tiền mừng tuổi", "Sách mới", "Quần áo mới", "Vé xem phim"], "a": 0, "why": "孩子们会收到红包，里面装着压岁钱: trẻ em nhận bao lì xì đỏ, bên trong là tiền mừng tuổi."}, {"q": "Sáng mùng Một mọi người nói gì với nhau?", "o": ["“Chúc mừng năm mới”", "“Chúc ngủ ngon”", "“Tạm biệt”", "“Cảm ơn”"], "a": 0, "why": "人们互相说“新年快乐”: mọi người chúc nhau Chúc mừng năm mới."}, {"q": "Vì sao nhiều thành phố không cho đốt pháo?", "o": ["Vì không an toàn và gây ô nhiễm không khí", "Vì pháo quá đắt", "Vì không còn ai bán pháo", "Vì pháo làm trẻ em sợ"], "a": 0, "why": "因为不安全，还会污染空气: vì không an toàn và gây ô nhiễm không khí."}]});
-ZH_READING.push({"id": "s3-zhongqiu", "stage": 3, "hskPart": 3, "title": "Tết Trung thu ở Trung Quốc", "topic": "Lễ hội", "text": "中秋节是农历八月十五，是中国人团圆的节日。这一天，月亮又大又圆。晚上，全家人坐在一起吃月饼、赏月。月饼是圆的，代表一家人团团圆圆。人们还会给远方的亲人打电话，说一声“中秋快乐”。有的地方还会提着灯笼，和孩子们一起玩。", "pinyin": "Zhōngqiūjié shì nónglì bā yuè shíwǔ, shì Zhōngguó rén tuányuán de jiérì. Zhè yī tiān, yuèliang yòu dà yòu yuán. Wǎnshang, quán jiā rén zuò zài yīqǐ chī yuèbǐng, shǎng yuè. Yuèbǐng shì yuán de, dàibiǎo yī jiā rén tuántuán yuányuán. Rénmen hái huì gěi yuǎnfāng de qīnrén dǎ diànhuà, shuō yī shēng “Zhōngqiū kuàilè”. Yǒu de dìfang hái huì tízhe dēnglóng, hé háizimen yīqǐ wán.", "vi": "Tết Trung thu là ngày 15 tháng 8 Âm lịch, là ngày lễ đoàn viên của người Trung Quốc. Hôm đó mặt trăng vừa to vừa tròn. Buổi tối, cả gia đình ngồi cùng nhau ăn bánh trung thu và ngắm trăng. Bánh trung thu hình tròn, tượng trưng cho gia đình đoàn viên sum họp. Mọi người còn gọi điện cho người thân ở xa, chúc một câu “Trung thu vui vẻ”. Có nơi còn xách đèn lồng chơi cùng trẻ em.", "note": "Nhãn HSK là mức đặt theo chủ đề/trình độ.", "questions": [{"q": "Tết Trung thu là ngày nào?", "o": ["Ngày 15 tháng 8 Âm lịch", "Ngày 1 tháng 1 Âm lịch", "Ngày 15 tháng Giêng", "Ngày 5 tháng 5 Âm lịch"], "a": 0, "why": "中秋节是农历八月十五: Trung thu là ngày 15 tháng 8 Âm lịch."}, {"q": "Buổi tối Trung thu cả nhà làm gì?", "o": ["Ăn bánh trung thu và ngắm trăng", "Đốt pháo", "Đi chùa", "Xem phim"], "a": 0, "why": "晚上，全家人坐在一起吃月饼、赏月: buổi tối cả gia đình ngồi cùng nhau ăn bánh trung thu, ngắm trăng."}, {"q": "Bánh trung thu hình tròn tượng trưng cho điều gì?", "o": ["Gia đình đoàn viên sum họp", "Mặt trời mọc", "Tiền bạc đầy nhà", "Mùa màng bội thu"], "a": 0, "why": "月饼是圆的，代表一家人团团圆圆: bánh trung thu hình tròn, tượng trưng cho gia đình đoàn viên sum họp."}, {"q": "Người ta chúc người thân ở xa thế nào?", "o": ["Gọi điện chúc “Trung thu vui vẻ”", "Gửi bánh trung thu qua bưu điện", "Viết thư tay", "Không liên lạc"], "a": 0, "why": "人们还会给远方的亲人打电话，说一声“中秋快乐”: mọi người còn gọi điện cho người thân ở xa, chúc một câu Trung thu vui vẻ."}, {"q": "Điền vào chỗ trống: 中秋节是农历八月___。", "o": ["十五", "初一", "初五", "三十"], "a": 0, "why": "Bài viết: 中秋节是农历八月十五."}]});
+ZH_READING.push({"id": "s3-zhongqiu", "stage": 3, "hskPart": 3, "title": "Tết Trung thu ở Trung Quốc", "topic": "Lễ hội", "text": "中秋节是农历八月十五，是中国人团圆的节日。这一天，月亮又大又圆。晚上，全家人坐在一起吃月饼、赏月。月饼是圆的，代表一家人团团圆圆。人们还会给远方的亲人打电话，说一声“中秋快乐”。有的地方还会提着灯笼，和孩子们一起玩。", "pinyin": "Zhōngqiūjié shì nónglì bā yuè shíwǔ, shì Zhōngguó rén tuányuán de jiérì. Zhè yī tiān, yuèliang yòu dà yòu yuán. Wǎnshang, quán jiā rén zuò zài yīqǐ chī yuèbing, shǎng yuè. Yuèbǐng shì yuán de, dàibiǎo yī jiā rén tuántuán yuányuán. Rénmen hái huì gěi yuǎnfāng de qīnrén dǎ diànhuà, shuō yī shēng “Zhōngqiū kuàilè”. Yǒu de dìfang hái huì tízhe dēnglóng, hé háizimen yīqǐ wán.", "vi": "Tết Trung thu là ngày 15 tháng 8 Âm lịch, là ngày lễ đoàn viên của người Trung Quốc. Hôm đó mặt trăng vừa to vừa tròn. Buổi tối, cả gia đình ngồi cùng nhau ăn bánh trung thu và ngắm trăng. Bánh trung thu hình tròn, tượng trưng cho gia đình đoàn viên sum họp. Mọi người còn gọi điện cho người thân ở xa, chúc một câu “Trung thu vui vẻ”. Có nơi còn xách đèn lồng chơi cùng trẻ em.", "note": "Nhãn HSK là mức đặt theo chủ đề/trình độ.", "questions": [{"q": "Tết Trung thu là ngày nào?", "o": ["Ngày 15 tháng 8 Âm lịch", "Ngày 1 tháng 1 Âm lịch", "Ngày 15 tháng Giêng", "Ngày 5 tháng 5 Âm lịch"], "a": 0, "why": "中秋节是农历八月十五: Trung thu là ngày 15 tháng 8 Âm lịch."}, {"q": "Buổi tối Trung thu cả nhà làm gì?", "o": ["Ăn bánh trung thu và ngắm trăng", "Đốt pháo", "Đi chùa", "Xem phim"], "a": 0, "why": "晚上，全家人坐在一起吃月饼、赏月: buổi tối cả gia đình ngồi cùng nhau ăn bánh trung thu, ngắm trăng."}, {"q": "Bánh trung thu hình tròn tượng trưng cho điều gì?", "o": ["Gia đình đoàn viên sum họp", "Mặt trời mọc", "Tiền bạc đầy nhà", "Mùa màng bội thu"], "a": 0, "why": "月饼是圆的，代表一家人团团圆圆: bánh trung thu hình tròn, tượng trưng cho gia đình đoàn viên sum họp."}, {"q": "Người ta chúc người thân ở xa thế nào?", "o": ["Gọi điện chúc “Trung thu vui vẻ”", "Gửi bánh trung thu qua bưu điện", "Viết thư tay", "Không liên lạc"], "a": 0, "why": "人们还会给远方的亲人打电话，说一声“中秋快乐”: mọi người còn gọi điện cho người thân ở xa, chúc một câu Trung thu vui vẻ."}, {"q": "Điền vào chỗ trống: 中秋节是农历八月___。", "o": ["十五", "初一", "初五", "三十"], "a": 0, "why": "Bài viết: 中秋节是农历八月十五."}]});
 ZH_READING.push({"id": "s4-liyi", "stage": 4, "hskPart": 3, "title": "Lễ nghi chào hỏi của Trung Quốc", "topic": "Lễ nghi", "text": "在中国，和长辈、老师说话的时候，要用礼貌的语言。比如，用“您”不用“你”。“您”是尊敬的说法。见面的时候，先打招呼：“您好！”送东西、收东西的时候，要用双手，不能只用一只手。给长辈敬茶的时候，也要用双手。还有一个重要的习惯：不要把筷子插在饭碗里，因为那是祭祀的时候才做的事。", "pinyin": "Zài Zhōngguó, hé zhǎngbèi, lǎoshī shuōhuà de shíhou, yào yòng lǐmào de yǔyán. Bǐrú, yòng “nín” bù yòng “nǐ”. “Nín” shì zūnjìng de shuōfǎ. Jiànmiàn de shíhou, xiān dǎ zhāohu: “Nín hǎo!” Sòng dōngxi, shōu dōngxi de shíhou, yào yòng shuāng shǒu, bù néng zhǐ yòng yī zhī shǒu. Gěi zhǎngbèi jìng chá de shíhou, yě yào yòng shuāng shǒu. Hái yǒu yī ge zhòngyào de xíguàn: bù yào bǎ kuàizi chā zài fànwǎn lǐ, yīnwèi nà shì jìsì de shíhou cái zuò de shì.", "vi": "Ở Trung Quốc, khi nói chuyện với người lớn tuổi và thầy cô thì phải dùng lời lẽ lịch sự. Ví dụ: dùng “nín” (ngài) chứ không dùng “nǐ” (bạn); “nín” là cách nói tôn kính. Khi gặp mặt thì chào hỏi trước: “Nín hǎo!” (Chào ngài!). Khi tặng đồ hay nhận đồ thì phải dùng hai tay, không được dùng một tay. Khi kính trà người lớn cũng phải dùng hai tay. Còn một thói quen quan trọng nữa: đừng cắm đũa vào bát cơm, vì đó là việc chỉ làm khi cúng tế.", "note": "Nhãn HSK là mức đặt theo chủ đề/trình độ.", "questions": [{"q": "Khi nói chuyện với người lớn tuổi, nên dùng từ nào?", "o": ["“你”", "“您”", "“他”", "“我”"], "a": 1, "why": "用“您”不用“你”: dùng “nín” chứ không dùng “nǐ”."}, {"q": "Khi tặng đồ hoặc nhận đồ thì nên làm gì?", "o": ["Dùng một tay cho nhanh", "Dùng hai tay", "Để đồ xuống bàn", "Nhờ người khác nhận giúp"], "a": 1, "why": "要用双手，不能只用一只手: phải dùng hai tay, không được chỉ dùng một tay."}, {"q": "Khi gặp mặt người lớn thì làm gì trước?", "o": ["Chào hỏi trước: “您好！”", "Im lặng", "Hỏi tên họ", "Bắt tay thật mạnh"], "a": 0, "why": "见面的时候，先打招呼：“您好！”: khi gặp mặt thì chào hỏi trước, nói Nín hǎo."}, {"q": "Vì sao không được cắm đũa vào bát cơm?", "o": ["Vì đũa sẽ bị gãy", "Vì đó là việc chỉ làm khi cúng tế", "Vì cơm sẽ nguội", "Vì bát sẽ bị vỡ"], "a": 1, "why": "因为那是祭祀的时候才做的事: vì đó là việc chỉ làm khi cúng tế."}, {"q": "Điền vào chỗ trống: 给长辈敬茶的时候，也要用___。", "o": ["双手", "一只手", "左手", "右手"], "a": 0, "why": "Bài viết: 给长辈敬茶的时候，也要用双手。"}]});
 ZH_READING.push({"id": "s5-chizhuo", "stage": 5, "hskPart": 3, "title": "Phép tắc trên bàn ăn của Trung Quốc", "topic": "Ẩm thực", "text": "在中国吃饭有很多讲究。吃饭的时候，长辈先动筷子，晚辈再吃。给别人夹菜，是表示热情和关心。主人会说：“多吃一点！”客人应该说：“谢谢，我吃饱了。”还有一个重要的规矩：不要把筷子插在饭碗里，也不要用筷子指着别人。喝汤的时候，不要发出很大的声音。吃完饭以后，要等长辈先离开饭桌。", "pinyin": "Zài Zhōngguó chīfàn yǒu hěn duō jiǎngjiu. Chīfàn de shíhou, zhǎngbèi xiān dòng kuàizi, wǎnbèi zài chī. Gěi biérén jiā cài, shì biǎoshì rèqíng hé guānxīn. Zhǔrén huì shuō: “Duō chī yīdiǎn!” Kèrén yīnggāi shuō: “Xièxie, wǒ chī bǎo le.” Hái yǒu yī ge zhòngyào de guīju: bù yào bǎ kuàizi chā zài fànwǎn lǐ, yě bù yào yòng kuàizi zhǐzhe biérén. Hē tāng de shíhou, bù yào fāchū hěn dà de shēngyīn. Chī wán fàn yǐhòu, yào děng zhǎngbèi xiān líkāi fànzhuō.", "vi": "Ở Trung Quốc, ăn cơm có nhiều phép tắc. Khi ăn, người lớn gắp đũa trước, rồi người nhỏ mới ăn. Gắp thức ăn cho người khác là thể hiện sự nhiệt tình và quan tâm. Chủ nhà sẽ nói: “Ăn thêm một chút đi!” Khách nên nói: “Cảm ơn, tôi ăn no rồi.” Còn một quy tắc quan trọng: đừng cắm đũa vào bát cơm, cũng đừng dùng đũa chỉ vào người khác. Khi húp canh thì đừng phát ra tiếng quá to. Ăn xong thì chờ người lớn rời bàn ăn trước.", "note": "Nhãn HSK là mức đặt theo chủ đề/trình độ.", "questions": [{"q": "Khi ăn cơm, ai gắp đũa trước?", "o": ["Người nhỏ nhất", "Người lớn tuổi nhất", "Khách", "Chủ nhà"], "a": 1, "why": "长辈先动筷子，晚辈再吃: người lớn gắp đũa trước, rồi người nhỏ mới ăn."}, {"q": "Gắp thức ăn cho người khác thể hiện điều gì?", "o": ["Sự nhiệt tình và quan tâm", "Muốn người khác ăn nhanh", "Muốn khoe món ăn ngon", "Muốn dọn bàn sớm"], "a": 0, "why": "给别人夹菜，是表示热情和关心: gắp thức ăn cho người khác là thể hiện sự nhiệt tình và quan tâm."}, {"q": "Điều nào sau đây là KHÔNG lịch sự trên bàn ăn?", "o": ["Đợi người lớn gắp đũa trước", "Cắm đũa vào bát cơm", "Nói “Cảm ơn, tôi ăn no rồi”", "Chờ người lớn rời bàn trước"], "a": 1, "why": "不要把筷子插在饭碗里: đừng cắm đũa vào bát cơm."}, {"q": "Khi húp canh thì nên thế nào?", "o": ["Húp thật to cho ngon", "Không phát ra tiếng quá to", "Vừa húp vừa nói chuyện", "Húp bằng đũa"], "a": 1, "why": "喝汤的时候，不要发出很大的声音: khi húp canh thì đừng phát ra tiếng quá to."}, {"q": "Điền vào chỗ trống: 吃完饭以后，要等长辈先___饭桌。", "o": ["离开", "打扫", "收拾", "坐下"], "a": 0, "why": "Bài viết: 吃完饭以后，要等长辈先离开饭桌。"}]});
 ZH_READING.push({"id": "s1-cha", "stage": 1, "title": "Trà của Trung Quốc", "topic": "Ẩm thực", "text": "中国人很喜欢喝茶。早上，他们喝茶；晚上，他们也喝茶。茶很好喝，对身体也很好。请朋友喝茶，中国人都喜欢。朋友来家里，先给朋友喝茶，说：“请喝茶！”朋友说：“谢谢！”茶有绿茶、红茶，还有很多。你喜欢喝茶吗？", "pinyin": "Zhōngguó rén hěn xǐhuān hē chá. Zǎoshang, tāmen hē chá; wǎnshang, tāmen yě hē chá. Chá hěn hǎohē, duì shēntǐ yě hěn hǎo. Qǐng péngyou hē chá, Zhōngguó rén dōu xǐhuān. Péngyou lái jiā lǐ, xiān gěi péngyou hē chá, shuō: “Qǐng hē chá!” Péngyou shuō: “Xièxie!” Chá yǒu lǜchá, hóngchá, hái yǒu hěn duō. Nǐ xǐhuān hē chá ma?", "vi": "Người Trung Quốc rất thích uống trà. Buổi sáng họ uống trà; buổi tối họ cũng uống trà. Trà rất ngon và cũng rất tốt cho sức khỏe. Mời bạn uống trà, người Trung Quốc đều thích. Bạn đến nhà chơi, chủ nhà mời bạn uống trà trước và nói: “Mời uống trà!” Bạn nói: “Cảm ơn!” Trà có trà xanh, trà đen (hồng trà) và còn nhiều loại khác. Bạn có thích uống trà không?", "note": "Nhãn HSK là mức đặt theo chủ đề/trình độ.", "questions": [{"q": "Người Trung Quốc thích uống gì nhất?", "o": ["Trà", "Cà phê", "Nước ngọt", "Sữa"], "a": 0, "why": "中国人很喜欢喝茶: người Trung Quốc rất thích uống trà."}, {"q": "Khi nào người Trung Quốc uống trà?", "o": ["Chỉ buổi sáng", "Buổi sáng và buổi tối", "Chỉ buổi tối", "Chỉ khi có khách"], "a": 1, "why": "早上，他们喝茶；晚上，他们也喝茶: buổi sáng họ uống trà, buổi tối họ cũng uống trà."}, {"q": "Bạn đến nhà, chủ nhà làm gì trước?", "o": ["Rót trà và mời uống trà", "Hỏi bạn có đói không", "Mở ti vi", "Đi mua đồ ăn"], "a": 0, "why": "先给朋友喝茶，说：“请喝茶！”: chủ nhà mời bạn uống trà trước và nói Mời uống trà!"}, {"q": "Trà có những loại nào được nhắc trong bài?", "o": ["Trà xanh và hồng trà", "Trà sữa và trà đá", "Trà chanh và trà đào", "Chỉ có trà xanh"], "a": 0, "why": "茶有绿茶、红茶： trà có trà xanh, hồng trà."}, {"q": "Điền vào chỗ trống: 请朋友喝茶，中国人都___。", "o": ["喜欢", "不喜欢", "不想", "不喝"], "a": 0, "why": "Bài viết: 请朋友喝茶，中国人都喜欢。"}]});
@@ -228318,7 +228318,7 @@ ZH_READING.push(
   ] },
 { id: "v270-s5-read-tiankong-2", stage: 5, title: "Điền từ: Làm việc từ xa", topic: "Công việc", hskPart: 1,
   text: "现在，越来越多的人开始在家工作，不用每天去办公室。这样做有很多好处：不用花时间在路上，可以自己安排工作时间，工作的时候也更安静。但是，在家工作也有不好的地方：有的人很难集中注意力，工作和休息的时间分不清楚，常常工作到很晚。还有的人觉得，在家里工作时间长了，会觉得很孤单，想念和同事一起聊天、一起吃饭的日子。专家说，在家工作要给自己定一个规矩：每天早上按时开始工作，工作的时候不看手机，到了下班时间就马上休息。只有这样，在家工作才能既舒服又有效率。",
-  pinyin: "Xiànzài, yuè lái yuè duō de rén kāishǐ zài jiā gōngzuò, bùyòng měitiān qù bàngōngshì. Zhèyàng zuò yǒu hěn duō hǎochù: bùyòng huā shíjiān zài lùshang, kěyǐ zìjǐ ānpái gōngzuò shíjiān, gōngzuò de shíhou yě gèng ānjìng. Dànshì, zài jiā gōngzuò yě yǒu bù hǎo de dìfang: yǒu de rén hěn nán jízhōng zhùyìlì, gōngzuò hé xiūxi de shíjiān fēn bù qīngchǔ, chángcháng gōngzuò dào hěn wǎn. Hái yǒu de rén juéde, zài jiālǐ gōngzuò shíjiān cháng le, huì juéde hěn gūdān, xiǎngniàn hé tóngshì yīqǐ liáotiān, yīqǐ chīfàn de rìzi. Zhuānjiā shuō, zài jiā gōngzuò yào gěi zìjǐ dìng yī gè guīju: měitiān zǎoshang ànshí kāishǐ gōngzuò, gōngzuò de shíhou bù kàn shǒujī, dào le xiàbān shíjiān jiù mǎshàng xiūxi. Zhǐyǒu zhèyàng, zài jiā gōngzuò cáinéng jì shūfu yòu yǒu xiàolǜ.",
+  pinyin: "Xiànzài, yuè lái yuè duō de rén kāishǐ zài jiā gōngzuò, bùyòng měitiān qù bàngōngshì. Zhèyàng zuò yǒu hěn duō hǎochù: bùyòng huā shíjiān zài lùshang, kěyǐ zìjǐ ānpái gōngzuò shíjiān, gōngzuò de shíhou yě gèng ānjìng. Dànshì, zài jiā gōngzuò yě yǒu bù hǎo de dìfang: yǒu de rén hěn nán jízhōng zhùyìlì, gōngzuò hé xiūxi de shíjiān fēn bù qīngchǔ, chángcháng gōngzuò dào hěn wǎn. Hái yǒu de rén juéde, zài jiāli gōngzuò shíjiān cháng le, huì juéde hěn gūdān, xiǎngniàn hé tóngshì yīqǐ liáotiān, yīqǐ chīfàn de rìzi. Zhuānjiā shuō, zài jiā gōngzuò yào gěi zìjǐ dìng yī gè guīju: měitiān zǎoshang ànshí kāishǐ gōngzuò, gōngzuò de shíhou bù kàn shǒujī, dào le xiàbān shíjiān jiù mǎshàng xiūxi. Zhǐyǒu zhèyàng, zài jiā gōngzuò cáinéng jì shūfu yòu yǒu xiàolǜ.",
   vi: "Bây giờ, ngày càng nhiều người bắt đầu làm việc tại nhà, không cần đến văn phòng mỗi ngày. Làm như vậy có nhiều lợi ích: không mất thời gian trên đường, có thể tự sắp xếp thời gian làm việc, lúc làm việc cũng yên tĩnh hơn. Nhưng làm việc tại nhà cũng có mặt không tốt: có người rất khó tập trung, không phân biệt rõ thời gian làm việc và nghỉ ngơi, thường làm việc đến rất khuya. Còn có người thấy rằng làm việc ở nhà lâu sẽ cảm thấy rất cô đơn, nhớ những ngày cùng đồng nghiệp trò chuyện, cùng ăn cơm. Chuyên gia nói, làm việc tại nhà phải tự đặt ra một quy tắc: mỗi sáng bắt đầu làm việc đúng giờ, lúc làm việc không xem điện thoại, đến giờ tan làm thì nghỉ ngay. Chỉ như vậy, làm việc tại nhà mới vừa thoải mái vừa hiệu quả.",
   note: "Dạng HSK5 Đọc Phần 1 — đọc đoạn văn có chỗ trống, điền từ đúng (đề thật: 15 câu; bài này 5 câu, cùng bài thứ nhất đủ 10 câu, cộng bài cũ s5-read-tiankong 5 câu đủ 15 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ. Pinyin trong bài viết theo thanh gốc (bù/yī) theo luật dạy của web.",
   questions: [
@@ -228330,7 +228330,7 @@ ZH_READING.push(
   ] },
 { id: "v270-s1-read-pic-1", stage: 1, title: "Đọc tranh (chuyển thể): Buổi sáng ở nhà", topic: "Sinh hoạt hằng ngày", hskPart: 1,
   text: "图片上：早上七点，小明在家里吃早饭。桌子上有面包和牛奶。妈妈站在旁边，对小明说：快一点儿，要上学了。",
-  pinyin: "Túpiàn shang: zǎoshang qī diǎn, Xiǎo Míng zài jiālǐ chī zǎofàn. Zhuōzi shang yǒu miànbāo hé niúnǎi. Māma zhàn zài pángbiān, duì Xiǎo Míng shuō: Kuài yīdiǎnr, yào shàngxué le.",
+  pinyin: "Túpiàn shang: zǎoshang qī diǎn, Xiǎo Míng zài jiāli chī zǎofàn. Zhuōzi shang yǒu miànbāo hé niúnǎi. Māma zhàn zài pángbiān, duì Xiǎo Míng shuō: Kuài yīdiǎnr, yào shàngxué le.",
   vi: "Trong tranh: 7 giờ sáng, Tiểu Minh đang ăn sáng ở nhà. Trên bàn có bánh mì và sữa. Mẹ đứng bên cạnh, nói với Tiểu Minh: Nhanh lên một chút, sắp phải đi học rồi.",
   note: "Dạng HSK1 Đọc Phần 1 (dạng chuyển thể) — đề thật: xem tranh, đọc cụm từ, chọn đúng/sai (đề thật: 5 câu). Ở đây tranh được mô tả bằng chữ thay cho tranh; mỗi câu chọn cụm từ đúng với tranh. Nhãn HSK là mức đặt theo chủ đề/trình độ.",
   questions: [
@@ -228366,14 +228366,14 @@ ZH_READING.push(
   ] }
 );
 ZH_SPEAK.push({"id": "s2-chunjie", "stage": 2, "title": "Chúc Tết bằng tiếng Trung", "topic": "Lễ hội", "hook": "“新年快乐！” — chúc Tết là câu đầu tiên cần thuộc khi sang năm mới.", "lines": [{"sp": "A", "han": "新年快乐！你好吗？", "py": "Xīnnián kuàilè! Nǐ hǎo ma?", "vi": "Chúc mừng năm mới! Bạn có khỏe không?"}, {"sp": "B", "han": "新年快乐！我很好，谢谢。你呢？", "py": "Xīnnián kuàilè! Wǒ hěn hǎo, xièxie. Nǐ ne?", "vi": "Chúc mừng năm mới! Tôi rất khỏe, cảm ơn. Còn bạn?"}, {"sp": "A", "han": "今年你有什么新年愿望？", "py": "Jīnnián nǐ yǒu shénme xīnnián yuànwàng?", "vi": "Năm nay bạn có nguyện vọng năm mới gì?"}, {"sp": "B", "han": "我希望全家人都健康快乐。", "py": "Wǒ xīwàng quán jiā rén dōu jiànkāng kuàilè.", "vi": "Tôi mong cả gia đình đều mạnh khỏe, vui vẻ."}], "note": "Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng)."});
-ZH_SPEAK.push({"id": "s3-zhongqiu", "stage": 3, "title": "Kể về Tết Trung thu", "topic": "Lễ hội", "hook": "“中秋快乐！” — Trung thu là dịp ngắm trăng và đoàn viên.", "lines": [{"sp": "A", "han": "中秋节你回老家了吗？", "py": "Zhōngqiūjié nǐ huí lǎojiā le ma?", "vi": "Trung thu bạn có về quê không?"}, {"sp": "B", "han": "回了。和全家人一起吃了月饼。", "py": "Huí le. Hé quán jiā rén yīqǐ chī le yuèbǐng.", "vi": "Về rồi. Tôi đã cùng cả gia đình ăn bánh trung thu."}, {"sp": "A", "han": "月亮大吗？", "py": "Yuèliang dà ma?", "vi": "Mặt trăng có to không?"}, {"sp": "B", "han": "很大很圆，我们一起赏月了。", "py": "Hěn dà hěn yuán, wǒmen yīqǐ shǎng yuè le.", "vi": "Vừa to vừa tròn, chúng tôi đã cùng nhau ngắm trăng."}], "note": "Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng)."});
+ZH_SPEAK.push({"id": "s3-zhongqiu", "stage": 3, "title": "Kể về Tết Trung thu", "topic": "Lễ hội", "hook": "“中秋快乐！” — Trung thu là dịp ngắm trăng và đoàn viên.", "lines": [{"sp": "A", "han": "中秋节你回老家了吗？", "py": "Zhōngqiūjié nǐ huí lǎojiā le ma?", "vi": "Trung thu bạn có về quê không?"}, {"sp": "B", "han": "回了。和全家人一起吃了月饼。", "py": "Huí le. Hé quán jiā rén yīqǐ chī le yuèbing.", "vi": "Về rồi. Tôi đã cùng cả gia đình ăn bánh trung thu."}, {"sp": "A", "han": "月亮大吗？", "py": "Yuèliang dà ma?", "vi": "Mặt trăng có to không?"}, {"sp": "B", "han": "很大很圆，我们一起赏月了。", "py": "Hěn dà hěn yuán, wǒmen yīqǐ shǎng yuè le.", "vi": "Vừa to vừa tròn, chúng tôi đã cùng nhau ngắm trăng."}], "note": "Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng)."});
 ZH_SPEAK.push({"id": "s4-liyi", "stage": 4, "title": "Chào hỏi lịch sự bằng tiếng Trung", "topic": "Lễ nghi", "hook": "“您好！” — gặp người lớn thì chào bằng 您, không dùng 你.", "lines": [{"sp": "A", "han": "您好！请问您是王老师吗？", "py": "Nín hǎo! Qǐngwèn nín shì Wáng lǎoshī ma?", "vi": "Chào ngài! Xin hỏi ngài có phải thầy Vương không?"}, {"sp": "B", "han": "是的，我是。你好！", "py": "Shì de, wǒ shì. Nǐ hǎo!", "vi": "Đúng rồi, tôi đây. Chào bạn!"}, {"sp": "A", "han": "王老师，这是我给您带的礼物。", "py": "Wáng lǎoshī, zhè shì wǒ gěi nín dài de lǐwù.", "vi": "Thầy Vương, đây là quà tôi mang tặng thầy."}, {"sp": "B", "han": "谢谢你！你太客气了。", "py": "Xièxie nǐ! Nǐ tài kèqi le.", "vi": "Cảm ơn bạn! Bạn khách sáo quá."}], "note": "Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng)."});
 ZH_SPEAK.push({"id": "s5-chizhuo-moicom", "stage": 5, "title": "Mời cơm và cảm ơn trên bàn ăn", "topic": "Ẩm thực", "hook": "“多吃一点！” — chủ nhà mời ăn thêm là thể hiện sự hiếu khách.", "lines": [{"sp": "A", "han": "请多吃一点！这个菜很好吃。", "py": "Qǐng duō chī yīdiǎn! Zhège cài hěn hǎochī.", "vi": "Mời ăn thêm một chút! Món này ngon lắm."}, {"sp": "B", "han": "谢谢！已经吃得很饱了。", "py": "Xièxie! Yǐjīng chī de hěn bǎo le.", "vi": "Cảm ơn! Tôi đã ăn rất no rồi."}, {"sp": "A", "han": "再喝一点汤吧。", "py": "Zài hē yīdiǎn tāng ba.", "vi": "Húp thêm một chút canh nhé."}, {"sp": "B", "han": "好的，谢谢！今天的饭菜真好吃。", "py": "Hǎo de, xièxie! Jīntiān de fàncài zhēn hǎochī.", "vi": "Được, cảm ơn! Cơm hôm nay ngon thật."}], "note": "Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng)."});
 ZH_SPEAK.push({"id": "s1-cha", "stage": 1, "title": "Mời bạn uống trà", "topic": "Ẩm thực", "hook": "“请喝茶！” — mời trà là câu đầu tiên khi khách đến nhà.", "lines": [{"sp": "A", "han": "请喝茶！", "py": "Qǐng hē chá!", "vi": "Mời uống trà!"}, {"sp": "B", "han": "谢谢！这是什么茶？", "py": "Xièxie! Zhè shì shénme chá?", "vi": "Cảm ơn! Đây là trà gì?"}, {"sp": "A", "han": "这是绿茶，很好喝。", "py": "Zhè shì lǜchá, hěn hǎohē.", "vi": "Đây là trà xanh, rất ngon."}, {"sp": "B", "han": "真好喝！我很喜欢。", "py": "Zhēn hǎohē! Wǒ hěn xǐhuān.", "vi": "Ngon thật! Tôi rất thích."}], "note": "Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng)."});
 ZH_SPEAK.push({"id": "s6-changcheng", "stage": 6, "title": "Kể về Vạn Lý Trường Thành", "topic": "Lịch sử", "hook": "“不到长城非好汉。” — chưa đến Trường Thành thì chưa phải hảo hán.", "lines": [{"sp": "A", "han": "你去过长城吗？", "py": "Nǐ qù guò Chángchéng ma?", "vi": "Bạn đã từng đến Trường Thành chưa?"}, {"sp": "B", "han": "去过！我去的是八达岭。", "py": "Qù guò! Wǒ qù de shì Bādálǐng.", "vi": "Đi rồi! Tôi đi Bát Đạt Lĩnh."}, {"sp": "A", "han": "长城长吗？爬上去累吗？", "py": "Chángchéng cháng ma? Pá shangqù lèi ma?", "vi": "Trường Thành có dài không? Leo lên có mệt không?"}, {"sp": "B", "han": "很长，也很累，但是站在上面看远方，真的很美。", "py": "Hěn cháng, yě hěn lèi, dànshì zhàn zài shàngmian kàn yuǎnfāng, zhēn de hěn měi.", "vi": "Rất dài, cũng rất mệt, nhưng đứng trên đó nhìn ra xa thì thật sự rất đẹp."}], "note": "Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng)."});
 ZH_SPEAK.push({"id":"s4-duanwujie","stage":4,"title":"Kể về Tết Đoan Ngọ","topic":"Lễ hội","hook":"“端午安康！” — Đoan Ngọ chúc nhau an khang, vì đây là ngày tưởng nhớ Khuất Nguyên.","lines":[{"sp":"A","han":"端午节你吃粽子了吗？","py":"Duānwǔjié nǐ chī zòngzi le ma?","vi":"Tết Đoan Ngọ bạn đã ăn bánh ú chưa?"},{"sp":"B","han":"吃了！我妈妈包的粽子很好吃。","py":"Chī le! Wǒ māma bāo de zòngzi hěn hǎochī.","vi":"Ăn rồi! Bánh ú mẹ tôi gói ngon lắm."},{"sp":"A","han":"你去看赛龙舟了吗？","py":"Nǐ qù kàn sài lóngzhōu le ma?","vi":"Bạn có đi xem đua thuyền rồng không?"},{"sp":"B","han":"去了！几十个人一起划船，跟着鼓声，真热闹。","py":"Qù le! Jǐ shí ge rén yīqǐ huá chuán, gēnzhe gǔshēng, zhēn rènao.","vi":"Đi rồi! Mấy chục người cùng chèo thuyền theo tiếng trống, náo nhiệt thật."}],"note": "Bài này luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm (máy ước lượng)."});
 ZH_ROLE.push({"id": "s2-bainian", "stage": 2, "title": "Đi chúc Tết", "setting": "Mùng Một Tết. Bạn đến nhà họ hàng chúc Tết.", "you": "Khách chúc Tết", "partner": "Bà họ hàng", "goal": "Chúc Tết lịch sự, nhận lì xì và cảm ơn.", "turns": [{"from": "partner", "han": "新年好！快请进。", "py": "Xīnnián hǎo! Kuài qǐng jìn.", "vi": "Chúc mừng năm mới! Mau vào nhà đi."}, {"from": "you", "han": "新年快乐！祝您身体健康！", "py": "Xīnnián kuàilè! Zhù nín shēntǐ jiànkāng!", "vi": "Chúc mừng năm mới! Chúc bà mạnh khỏe!"}, {"from": "partner", "han": "谢谢！你也一样，学习进步！", "py": "Xièxie! Nǐ yě yīyàng, xuéxí jìnbù!", "vi": "Cảm ơn! Cháu cũng vậy, học tập tiến bộ nhé!"}, {"from": "you", "han": "谢谢！这是我给您带的礼物。", "py": "Xièxie! Zhè shì wǒ gěi nín dài de lǐwù.", "vi": "Cảm ơn bà! Đây là quà tôi mang tặng bà."}, {"from": "partner", "han": "你太客气了。来，拿个红包。", "py": "Nǐ tài kèqi le. Lái, ná ge hóngbāo.", "vi": "Cháu khách sáo quá. Này, nhận bao lì xì đi."}, {"from": "you", "han": "谢谢！祝您新年快乐，万事如意！", "py": "Xièxie! Zhù nín xīnnián kuàilè, wànshì rúyì!", "vi": "Cảm ơn bà! Chúc bà năm mới vui vẻ, vạn sự như ý!"}], "chunks": ["新年快乐！ — Chúc mừng năm mới!", "祝您身体健康！ — Chúc bà mạnh khỏe!", "谢谢！ — Cảm ơn!", "红包 — Bao lì xì"], "tip": "Chúc Tết người lớn: dùng 您 (nín, kính ngữ) thay vì 你; nhận lì xì thì nhận bằng hai tay và cảm ơn.", "note": "Thoại đối tác nghe bằng giọng đọc máy zh-CN. Tình huống này là tự luyện nhập vai, không chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm."});
-ZH_ROLE.push({"id": "s3-shangyue", "stage": 3, "title": "Cùng gia đình ngắm trăng", "setting": "Tối Trung thu. Bạn cùng gia đình ngồi trong sân ngắm trăng.", "you": "Con cháu trong nhà", "partner": "Ông nội", "goal": "Ngắm trăng cùng gia đình, ăn bánh trung thu và chúc nhau vui vẻ.", "turns": [{"from": "partner", "han": "今晚的月亮真圆啊！", "py": "Jīn wǎn de yuèliang zhēn yuán a!", "vi": "Trăng tối nay thật tròn!"}, {"from": "you", "han": "是啊，爷爷。我们一起吃月饼吧。", "py": "Shì a, yéye. Wǒmen yīqǐ chī yuèbǐng ba.", "vi": "Vâng, ông nội. Chúng ta cùng ăn bánh trung thu nhé."}, {"from": "partner", "han": "好。月饼是圆的，代表一家人团团圆圆。", "py": "Hǎo. Yuèbǐng shì yuán de, dàibiǎo yī jiā rén tuántuán yuányuán.", "vi": "Được. Bánh trung thu hình tròn, tượng trưng cho gia đình đoàn viên sum họp."}, {"from": "you", "han": "爷爷，您先吃。", "py": "Yéye, nín xiān chī.", "vi": "Ông nội, ông ăn trước đi."}, {"from": "partner", "han": "好孩子。你也吃。", "py": "Hǎo háizi. Nǐ yě chī.", "vi": "Cháu ngoan. Cháu cũng ăn đi."}, {"from": "you", "han": "月饼真好吃！中秋快乐，爷爷！", "py": "Yuèbǐng zhēn hǎochī! Zhōngqiū kuàilè, yéye!", "vi": "Bánh trung thu ngon thật! Trung thu vui vẻ, ông nội!"}], "chunks": ["中秋快乐！ — Trung thu vui vẻ!", "月饼 — Bánh trung thu", "赏月 — Ngắm trăng", "团团圆圆 — Đoàn viên sum họp"], "tip": "Ăn bánh trung thu: mời người lớn ăn trước; bánh tròn tượng trưng cho đoàn viên — nói được ý này là hiểu văn hóa Trung thu.", "note": "Thoại đối tác nghe bằng giọng đọc máy zh-CN. Tình huống này là tự luyện nhập vai, không chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm."});
+ZH_ROLE.push({"id": "s3-shangyue", "stage": 3, "title": "Cùng gia đình ngắm trăng", "setting": "Tối Trung thu. Bạn cùng gia đình ngồi trong sân ngắm trăng.", "you": "Con cháu trong nhà", "partner": "Ông nội", "goal": "Ngắm trăng cùng gia đình, ăn bánh trung thu và chúc nhau vui vẻ.", "turns": [{"from": "partner", "han": "今晚的月亮真圆啊！", "py": "Jīn wǎn de yuèliang zhēn yuán a!", "vi": "Trăng tối nay thật tròn!"}, {"from": "you", "han": "是啊，爷爷。我们一起吃月饼吧。", "py": "Shì a, yéye. Wǒmen yīqǐ chī yuèbing ba.", "vi": "Vâng, ông nội. Chúng ta cùng ăn bánh trung thu nhé."}, {"from": "partner", "han": "好。月饼是圆的，代表一家人团团圆圆。", "py": "Hǎo. Yuèbǐng shì yuán de, dàibiǎo yī jiā rén tuántuán yuányuán.", "vi": "Được. Bánh trung thu hình tròn, tượng trưng cho gia đình đoàn viên sum họp."}, {"from": "you", "han": "爷爷，您先吃。", "py": "Yéye, nín xiān chī.", "vi": "Ông nội, ông ăn trước đi."}, {"from": "partner", "han": "好孩子。你也吃。", "py": "Hǎo háizi. Nǐ yě chī.", "vi": "Cháu ngoan. Cháu cũng ăn đi."}, {"from": "you", "han": "月饼真好吃！中秋快乐，爷爷！", "py": "Yuèbǐng zhēn hǎochī! Zhōngqiū kuàilè, yéye!", "vi": "Bánh trung thu ngon thật! Trung thu vui vẻ, ông nội!"}], "chunks": ["中秋快乐！ — Trung thu vui vẻ!", "月饼 — Bánh trung thu", "赏月 — Ngắm trăng", "团团圆圆 — Đoàn viên sum họp"], "tip": "Ăn bánh trung thu: mời người lớn ăn trước; bánh tròn tượng trưng cho đoàn viên — nói được ý này là hiểu văn hóa Trung thu.", "note": "Thoại đối tác nghe bằng giọng đọc máy zh-CN. Tình huống này là tự luyện nhập vai, không chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm."});
 ZH_ROLE.push({"id": "s4-songli", "stage": 4, "title": "Tặng quà cho thầy giáo", "setting": "Bạn đến nhà thầy giáo, mang theo một hộp trà làm quà.", "you": "Học trò", "partner": "Thầy giáo (王老师)", "goal": "Tặng quà lịch sự: đưa bằng hai tay, dùng kính ngữ.", "turns": [{"from": "you", "han": "王老师，您好！", "py": "Wáng lǎoshī, nín hǎo!", "vi": "Thầy Vương, chào thầy!"}, {"from": "partner", "han": "你好！快请进。", "py": "Nǐ hǎo! Kuài qǐng jìn.", "vi": "Chào bạn! Mau vào nhà đi."}, {"from": "you", "han": "这是我给您带的茶叶，请您收下。", "py": "Zhè shì wǒ gěi nín dài de cháyè, qǐng nín shōu xià.", "vi": "Đây là trà tôi mang tặng thầy, xin thầy nhận cho."}, {"from": "partner", "han": "谢谢！你太客气了。", "py": "Xièxie! Nǐ tài kèqi le.", "vi": "Cảm ơn! Bạn khách sáo quá."}, {"from": "you", "han": "不客气。我很感谢您教我中文。", "py": "Bú kèqi. Wǒ hěn gǎnxiè nín jiāo wǒ Zhōngwén.", "vi": "Không có gì. Tôi rất cảm ơn thầy đã dạy tôi tiếng Trung."}, {"from": "partner", "han": "你学习很努力，老师很高兴。", "py": "Nǐ xuéxí hěn nǔlì, lǎoshī hěn gāoxìng.", "vi": "Bạn học rất chăm chỉ, thầy rất vui."}], "chunks": ["您好！ — Chào ngài!", "请您收下。 — Xin ngài nhận cho.", "谢谢！ — Cảm ơn!", "不客气。 — Không có gì."], "tip": "Tặng quà người lớn: đưa bằng hai tay, nói “请您收下”; gọi thầy cô bằng họ + 老师, không gọi thẳng tên.", "note": "Thoại đối tác nghe bằng giọng đọc máy zh-CN. Tình huống này là tự luyện nhập vai, không chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù)."});
 ZH_ROLE.push({"id": "s5-qingke", "stage": 5, "title": "Mời khách ăn cơm", "setting": "Bạn mời một người bạn Trung Quốc ăn cơm tối ở nhà.", "you": "Chủ nhà", "partner": "Bạn người Trung Quốc (小李)", "goal": "Mời cơm nhiệt tình, gắp thức ăn cho khách và hỏi khách ăn có ngon không.", "turns": [{"from": "you", "han": "请进！饭菜都做好了。", "py": "Qǐng jìn! Fàncài dōu zuò hǎo le.", "vi": "Mời vào! Cơm đã nấu xong rồi."}, {"from": "partner", "han": "谢谢！你做的饭菜真香。", "py": "Xièxie! Nǐ zuò de fàncài zhēn xiāng.", "vi": "Cảm ơn! Cơm bạn nấu thơm thật."}, {"from": "you", "han": "请多吃一点！尝尝这个鱼。", "py": "Qǐng duō chī yīdiǎn! Chángchang zhège yú.", "vi": "Mời ăn thêm một chút! Nếm thử món cá này đi."}, {"from": "partner", "han": "很好吃！你做饭真好吃。", "py": "Hěn hǎochī! Nǐ zuò fàn zhēn hǎochī.", "vi": "Ngon lắm! Bạn nấu ăn ngon thật."}, {"from": "you", "han": "谢谢！再喝一点汤吧。", "py": "Xièxie! Zài hē yīdiǎn tāng ba.", "vi": "Cảm ơn! Húp thêm một chút canh nhé."}, {"from": "partner", "han": "好的，谢谢！我吃饱了。", "py": "Hǎo de, xièxie! Wǒ chī bǎo le.", "vi": "Được, cảm ơn! Tôi ăn no rồi."}], "chunks": ["请多吃一点！ — Mời ăn thêm một chút!", "很好吃！ — Ngon lắm!", "我吃饱了。 — Tôi ăn no rồi.", "下次再来。 — Lần sau lại đến."], "tip": "Mời khách ăn cơm: chủ nhà gắp thức ăn cho khách là lịch sự; khách ăn no thì nói “我吃饱了，谢谢”.", "note": "Thoại đối tác nghe bằng giọng đọc máy zh-CN. Tình huống này là tự luyện nhập vai, không chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm."});
 ZH_ROLE.push({"id": "s1-qingcha", "stage": 1, "title": "Mời khách uống trà", "setting": "Bạn đến nhà một người bạn Trung Quốc chơi. Chủ nhà mời bạn uống trà.", "you": "Khách", "partner": "Chủ nhà (小王)", "goal": "Uống trà cùng chủ nhà, cảm ơn và khen trà ngon.", "turns": [{"from": "partner", "han": "请进！请坐。", "py": "Qǐng jìn! Qǐng zuò.", "vi": "Mời vào! Mời ngồi."}, {"from": "you", "han": "谢谢！", "py": "Xièxie!", "vi": "Cảm ơn!"}, {"from": "partner", "han": "请喝茶！这是绿茶。", "py": "Qǐng hē chá! Zhè shì lǜchá.", "vi": "Mời uống trà! Đây là trà xanh."}, {"from": "you", "han": "谢谢！真好喝。", "py": "Xièxie! Zhēn hǎohē.", "vi": "Cảm ơn! Ngon thật."}, {"from": "partner", "han": "你喜欢喝茶吗？", "py": "Nǐ xǐhuān hē chá ma?", "vi": "Bạn có thích uống trà không?"}, {"from": "you", "han": "我很喜欢。谢谢你的茶！", "py": "Wǒ hěn xǐhuān. Xièxie nǐ de chá!", "vi": "Tôi rất thích. Cảm ơn trà của bạn!"}], "chunks": ["请喝茶！ — Mời uống trà!", "谢谢！ — Cảm ơn!", "真好喝。 — Ngon thật.", "绿茶 — Trà xanh"], "tip": "Mời trà: chủ nhà rót trà và nói “请喝茶”; khách nhận trà thì nói “谢谢”, khen trà ngon là lịch sự.", "note": "Thoại đối tác nghe bằng giọng đọc máy zh-CN. Tình huống này là tự luyện nhập vai, không chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm."});

@@ -293,7 +293,7 @@ check("EN tong van = 1196 (SUA 19/12 v308: 1146 -> 1196 do Đợt A (listen 420-
 // ---- sw.js bump v89 ----
 {
   const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("sw.js CACHE_VERSION da len ielts-cache-v332; SUA 11/12 v294: cache v293->v294", sw.includes("ielts-cache-v332"));
+  check("sw.js CACHE_VERSION da len ielts-cache-v333; SUA 11/12 v294: cache v293->v294", sw.includes("ielts-cache-v333"));
 }
 
 console.log("\n" + total + " checks, " + fails + " FAIL");
