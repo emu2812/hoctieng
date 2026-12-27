@@ -148,6 +148,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Cai jsdom + canvas 3.2.3 (test require duoc)
+        # SUA 26/12 (infra-fix): ban cu khong cai jsdom nen 566 file chet
+        # "Cannot find module 'jsdom'" (PR #27). Cong thuc giong workflow
+        # chia shard suite-day-du.yml (da chay duoc): MỘT lenh cai ca hai
+        # goi (npm 11 go sach goi cua lan cai truoc neu cai rieng); tao
+        # package.json toi thieu TRUOC khi duyet install script (neu khong
+        # `npm install-scripts approve` chet am tham vi ENOENT
+        # tests/package.json); bo `|| true` de loi lam job chet ngay; kiem
+        # chung canvas that + jsdom truoc khi chay suite.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev build-essential
+          mkdir -p tests/node_modules
+          cd tests && npm install jsdom@30.1.3 canvas@3.2.3 --no-save --no-audit --no-fund --no-progress
+          npm init -y >/dev/null 2>&1
+          npm install-scripts approve canvas
+          npm rebuild canvas
+          node -e "const c=require('canvas');const cv=c.createCanvas(20,20);const x=cv.getContext('2d');if(typeof x.strokeText!=='function'||typeof x.arcTo!=='function')throw new Error('canvas 2d thieu phuong thuc');console.log('canvas OK: strokeText+arcTo co that')"
+          node -e "require('jsdom');console.log('jsdom OK')"
       - name: Tai output build cua cua 2
         uses: actions/download-artifact@v4
         with:

@@ -12,6 +12,13 @@
 # quyen tren repo preview). App phai duoc cai dat tren CA 2 repo
 # (hoctieng + hoctieng-preview) voi quyen Contents: write.
 # Neu App / repo preview chua co, job FAIL SOM voi thong bao ro (khong gia vo chay).
+#
+# SUA 26/12 (infra-fix): CHI build tu data/ khi PR doi data/ | schema/ | build/.
+# Ban cu build moi PR roi chep de len content.js/content-new.js da commit —
+# data/ da cu tu v305 nen preview cua PR ban web (v315/v318) hien noi dung cu:
+# bang chung 26/12: preview content-new.js 21.803.498 byte, live v318
+# 33.060.372 byte (index.html thi khop sha). PR ban web chi doi file site da
+# commit thi dung nguyen file do (chi node --check), KHONG build lai tu data/.
 name: Xem truoc (day len repo preview)
 
 on:
@@ -63,16 +70,35 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           token: ${{ steps.app-token.outputs.token }}
+          fetch-depth: 0
+      - name: Xac dinh PR co doi data/schema/build khong
+        id: changes
+        run: |
+          files="$(git diff --name-only "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}")"
+          if printf '%s\n' "$files" | grep -qE '^(data|schema|build)/'; then
+            echo "needs_build=true" >> "$GITHUB_OUTPUT"
+            echo "PR doi data/schema/build — build lai tu data/."
+          else
+            echo "needs_build=false" >> "$GITHUB_OUTPUT"
+            echo "PR chi doi file site da commit — dung file da commit, KHONG build lai tu data/ (data/ co the cu hon ban PR)."
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
       - name: Build JSON -> content.js + content-new.js
+        if: steps.changes.outputs.needs_build == 'true'
         run: bash .github/scripts/ci/run-build.sh "$GITHUB_WORKSPACE"
       - name: Dua output build vao goc site
+        if: steps.changes.outputs.needs_build == 'true'
         run: |
           cp build/out/content.js ./content.js
           cp build/out/content-new.js ./content-new.js
           node --check content.js && node --check content-new.js
+      - name: Kiem tra file site da commit (khi khong build tu data/)
+        if: steps.changes.outputs.needs_build == 'false'
+        run: |
+          node --check content.js && node --check content-new.js
+          echo "Dung content.js/content-new.js da commit trong PR."
       - name: Day toan bo site len repo preview (force-push, co chu dich)
         env:
           APP_TOKEN: ${{ steps.app-token.outputs.token }}

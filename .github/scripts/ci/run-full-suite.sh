@@ -43,6 +43,20 @@ export PROBE_BASE="$STAGE" TP_DIR="$STAGE" V270_DIR="$STAGE" V282_DIR="$STAGE" \
 export CN_FILE="content-new.js"
 export NODE_PATH_JSDOM="$REPO/tests/node_modules"
 export NODE_PATH_CANVAS="$REPO/tests/node_modules"
+# SUA 26/12 (infra-fix): ban cu chi export NODE_PATH_JSDOM/NODE_PATH_CANVAS
+# (bien tu dat, khong test nao doc) ma khong export NODE_PATH — Node chi
+# giai require("jsdom") qua NODE_PATH hoac node_modules ke ben file test.
+# Cay test rieng o $STAGE khong co node_modules ke ben nen 566 file chet
+# "Cannot find module 'jsdom'" tren CI (PR #27). Them NODE_PATH dung
+# (giong run-shard.sh) + kiem tra som: neu jsdom chua co thi tu cai
+# (de chay cuc bo cung duoc), khong de loi setup bien thanh hang tram
+# crash test 20 phut sau.
+export NODE_PATH="$REPO/tests/node_modules"
+if ! NODE_PATH="$REPO/tests/node_modules" node -e "require('jsdom')" 2>/dev/null; then
+  echo "jsdom chua co trong $REPO/tests/node_modules — dang cai jsdom@30.1.3 ..."
+  (cd "$REPO/tests" && npm install jsdom@30.1.3 --no-save --no-audit --no-fund --no-progress)
+  NODE_PATH="$REPO/tests/node_modules" node -e "require('jsdom');console.log('jsdom OK sau khi cai')" || { echo "FAIL: khong cai duoc jsdom — chay 'cd $REPO/tests && npm install jsdom@30.1.3' tay roi chay lai" >&2; exit 2; }
+fi
 TOTALLOG="$LOGDIR/suite-day-du.log"
 : > "$TOTALLOG"
 N=0; FAILN=0
