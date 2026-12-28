@@ -5227,7 +5227,8 @@ curRest202 = curRest202.map(V317_NORM_ST0);
    0 hit v429-v459 nen loai ca 2 dang khoi CUR chi lam CUR gan BAK hon, khong the
    tao lech moi. Da kiem: 62 hit CUR gom 31 buoc TP (5 dong) + 31 buoc TC (2 dong
    Chang 200/960 — TC sets v429-v459 them sau v201, BAK khong co 2 dong nay). */
-curRest202 = curRest202.map(s => s.replace(/, ?"v4(?:29|[3-5][0-9])"/g, ""));
+/* SUA 29/12 v324: mo rong strip NIKL v321 them 79 bo v460-v538 (chang 1 +v460, EXPAND16 L3 +v461, L5 +v462-v499, L6 +v500-v538; BAK pre-NIKL co 0 hit v460-v538 nhu v429-v459, loai khoi CUR chi lam CUR gan BAK hon; noi dung NIKL pin rieng o test_dan_xen_20261101.js + test_expand16_topik_L3/L5/L6.js). */
+curRest202 = curRest202.map(s => s.replace(/, ?"v(?:4(?:29|[3-5][0-9])|4[6-9][0-9]|5(?:[0-2][0-9]|3[0-8]))"/g, ""));
 /* SUA 24/12 v316: chuan hoa use/err/col khoi ca 2 phia dong rest truoc khi so vi tri
    (v316 dien use/err/col cho 18.428 the — dong the dai nhieu the (varREP, push.apply)
    chua ca the moi dien lan the da co use/err tu truoc nen strip 1 phia co guard

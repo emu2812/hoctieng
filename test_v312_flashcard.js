@@ -131,8 +131,8 @@ check("B5 T5: từ mới đầu tiên là t5:v0:0 (t5FlatOrder)",
   ev(w, "fcFreshCards('t5')[0].key") === "t5:v0:0");
 check("B5 D2: từ mới TP KHÔNG chứa 4 bộ ngoài lộ trình (324/325/326/427)",
   ev(w, "(function(){var bad=[324,325,326,427];return fcFreshCards('tp').every(function(it){return bad.indexOf(tpStepMeta(it.ref).ref)<0;});})()") === true);
-check("B5 D2: từ mới TP đủ 456 bộ trong lộ trình (SUA 27/12 v321: 425->456 do +31 bo NIKL 2003; không thiếu, không thừa 4 bộ ngoài)",
-  ev(w, "(function(){var refs={};fcFreshCards('tp').forEach(function(it){refs[tpStepMeta(it.ref).ref]=1;});return Object.keys(refs).length;})()") === 456);
+check("B5 D2: từ mới TP đủ 535 bộ trong lộ trình (SUA 29/12 v324: 456->535 do +79 bo NIKL moi vao lo trinh; SUA 27/12 v321: 425->456 do +31 bo NIKL 2003; không thiếu, không thừa 4 bộ ngoài)",
+  ev(w, "(function(){var refs={};fcFreshCards('tp').forEach(function(it){refs[tpStepMeta(it.ref).ref]=1;});return Object.keys(refs).length;})()") === 535);
 
 /* ---- B5: trộn 70/80% + mới ≤5/ngày ---- */
 resetState(); seedDueEn(20, 1);

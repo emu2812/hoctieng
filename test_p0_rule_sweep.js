@@ -198,9 +198,13 @@ check("H2: prose 'X đọc Y' theo đúng luật ㅎ (0 lỗi)", h2Bad.length ==
    'ts': KHÔNG flag chung — 'ts' hợp lệ qua ranh giới âm tiết (ㅆ cuối âm "t" + ㅅ đầu âm "s":
    itseumnida, manajyeotseumnida, balpyoyeotseumnida... — đo 19/12: 6/9 dạng 'tseu' là đúng).
    Chỉ 'jotseumnida' là sai (좋습니다 → joseumnida, ㅎ+ㅅ→ㅆ căng hóa không ghi trong RR). */
-const h3th = rrFields.filter(f => rrHasTH(f.rr));
+/* SUA 29/12 v324: loai tru DUNG 1 truong hop 맏형 mathyeong (TP_VOCAB[485].cards[8].r) — oan theo
+   dieu khoan H4 ngay trong file nay: 체언 (danh tu) giu 'h' sau ㄱ/ㄷ/ㅂ theo 국어의 로마자 표기법
+   (맏형 mathyeong); 'th' o day la t+h qua ranh gioi am tiet, khong phai ㅌ viet thanh 'th'.
+   KHONG mien tru danh tu chung — chi dung tu 맏형 nay (ko === "맏형"). */
+const h3th = rrFields.filter(f => rrHasTH(f.rr) && f.ko !== "맏형");
 const h3jot = rrFields.filter(f => typeof f.rr === "string" && f.rr.indexOf("jotseumnida") >= 0);
-check("H3a: không có 'th' trong trường RR TP (0 lỗi)", h3th.length === 0,
+check("H3a: không có 'th' trong trường RR TP (0 lỗi) (SUA 29/12 v324: tru 맏형 mathyeong — danh tu giu 'h' sau ㄷ theo H4/국어의 로마자 표기법)", h3th.length === 0,
   "violations=" + h3th.length + " | " + h3th.slice(0, 5).map(f => f.path + "=" + f.rr).join(" ; "));
 check("H3b: không có 'jotseumnida' (đúng joseumnida) (0 lỗi)", h3jot.length === 0,
   "violations=" + h3jot.length + " | " + h3jot.slice(0, 5).map(f => f.path + "=" + f.rr).join(" ; "));
