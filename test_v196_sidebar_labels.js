@@ -47,17 +47,17 @@ try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const 
 try { var __sk183 = w.document.querySelector("#onbSkip"); if (__sk183) __sk183.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; saveState();");
 
-check("sw.js CACHE_VERSION đã lên ielts-cache-v333 (SUA 20/11 v226: bump cache v225 -> v226); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v338"') >= 0);
+check("sw.js CACHE_VERSION đã lên ielts-cache-v333 (SUA 20/11 v226: bump cache v225 -> v226); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v339"') >= 0);
 check("không còn chuỗi cấm (QT-09)", (htmlSrc + contentNewSrc + swSrc).indexOf("Wav" + "2Vec2") < 0);
 
 /* ---- 1. HOME_NAV_MAP: 9 nhãn mới đúng thứ tự, target/kind không đổi ---- */
 /* SUA v267 TRIAGE-B: thu tu menu theo lenh Bui chot 20:24 27/11 (Hoi thoai AI truoc
    Tro choi; Lo trinh ca nhan thu 2) — pin cu theo thu tu v113 (Tro choi truoc
    Hoi thoai AI) da lech; HOME_NAV_MAP + thanh ben hien tai dung thu tu moi. */
-const WANT_LABELS = ["Bắt đầu", "Thế giới cấp độ", "Luyện tập", "Ôn tập", "Luyện nói với AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"]; // SUA v304 S1: bo tab Lo trinh ca nhan, gop vao roadmap
-const WANT_TARGETS = ["home", "roadmap", "practice", "review", "native", "games", "mine", "guide"]; // SUA v304 S1: bo mypath
+const WANT_LABELS = ["Bắt đầu", "Thế giới cấp độ", "Thị trấn 3D", "Luyện tập", "Ôn tập", "Luyện nói với AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"]; // SUA v304 S1: bo tab Lo trinh ca nhan, gop vao roadmap; SUA v325: them Thi tran 3D ngay sau The gioi cap do
+const WANT_TARGETS = ["home", "roadmap", "town", "practice", "review", "native", "games", "mine", "guide"]; // SUA v304 S1: bo mypath; SUA v325: them town
 const navMap = ev(w, "HOME_NAV_MAP");
-check("HOME_NAV_MAP đủ 8 mục (SUA v304 S1: bo mypath)", navMap && navMap.length === 8, "n=" + (navMap && navMap.length));
+check("HOME_NAV_MAP đủ 9 mục (SUA v304 S1: bo mypath; SUA v325: them Thi tran 3D)", navMap && navMap.length === 9, "n=" + (navMap && navMap.length));
 check("HOME_NAV_MAP nhãn mới đúng thứ tự",
   navMap && navMap.map(function (e) { return (e.label || "").replace(/^[^\u00C0-\u1EF9A-Za-z]+/, "").trim(); }).join("|") === WANT_LABELS.join("|"),
   navMap && navMap.map(function (e) { return e.label; }).join(" | "));
@@ -68,9 +68,9 @@ check("HOME_NAV_MAP kind đều là tab", navMap && navMap.every(function (e) { 
 
 /* ---- 2. Thanh bên render ra 9 nút đúng nhãn, đúng thứ tự ---- */
 const btns = qa(w, "#appSidebarNav .home-navbtn");
-check("thanh bên có đủ 8 nút (SUA v304 S1: bo mypath)", btns.length === 8, "n=" + btns.length);
-check("thanh bên hiển thị đúng 8 nhãn mới đúng thứ tự (SUA v304 S1)",
-  btns.length === 8 && btns.every(function (b, i) { return (b.textContent || "").indexOf(WANT_LABELS[i]) >= 0; }),
+check("thanh bên có đủ 9 nút (SUA v304 S1: bo mypath; SUA v325: them Thi tran 3D)", btns.length === 9, "n=" + btns.length);
+check("thanh bên hiển thị đúng 9 nhãn mới đúng thứ tự (SUA v304 S1; SUA v325: them Thi tran 3D)",
+  btns.length === 9 && btns.every(function (b, i) { return (b.textContent || "").indexOf(WANT_LABELS[i]) >= 0; }),
   btns.map(function (b) { return (b.textContent || "").trim(); }).join(" | "));
 const OLD = ["Bản đồ", "Giao tiếp bản địa", "Lộ trình riêng", "Của tôi", "Hướng dẫn"];
 OLD.forEach(function (old) {

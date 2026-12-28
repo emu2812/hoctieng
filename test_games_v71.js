@@ -43,7 +43,7 @@ try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const 
 w.eval("state.track = 'en'; state.trackChosen = true; saveState();");
 ev(w, "go('home')");
 const tabs = qa(w, "#appSidebarNav .home-navbtn").map(function (t) { return t.dataset.tab; });
-check("top tab dung 8 tab hoc (v113 G1: them tab Huong dan; Tro choi len tab; v267 A-C1: thu tu theo Bui chot 20:24 27/11 — Hoi thoai AI truoc Tro choi; SUA v304 S1: bo tab Lo trinh ca nhan)", tabs.join(",") === "home,roadmap,practice,review,native,games,mine,guide", tabs.join(","));
+check("top tab dung 9 tab hoc (v113 G1: them tab Huong dan; Tro choi len tab; v267 A-C1: thu tu theo Bui chot 20:24 27/11 — Hoi thoai AI truoc Tro choi; SUA v304 S1: bo tab Lo trinh ca nhan)", tabs.join(",") === "home,roadmap,town,practice,review,native,games,mine,guide", tabs.join(","));
 const sideBtns = qa(w, ".home-sidebar .home-navbtn").filter(function (b) { return b.textContent.indexOf("Trò chơi") >= 0; });
 check("sidebar trang chủ có đúng 1 mục Trò chơi", sideBtns.length === 1, "buttons=" + sideBtns.length);
 check("HOME_NAV_MAP có mục Trò chơi trỏ games", ev(w, "HOME_NAV_MAP").some(function (e) { return e.label.indexOf("Trò chơi") >= 0 && e.target === "games"; }));
@@ -57,7 +57,7 @@ check("hub không dùng dây nối game cũ data-gamebtn", qa(w, "[data-gamebtn]
 check("không còn chuỗi game-world / viewEntertainment / entGameGrid", !htmlSrc.includes("game-world") && !htmlSrc.includes("viewEntertainment") && !htmlSrc.includes("entGameGrid"));
 check("index.html nạp đủ 6 file g71 (SUA 05/11 v85: them game thu 5; SUA 08/11 v116: game thu 5 doi thanh Giai Do)", ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js", "g71_rong_lua.js", "g71_giai_do.js"].every(function (f) { return htmlSrc.includes('src="' + f + '"'); }));
 check("index.html không nạp lại 3 file game cũ", !/src="(word_adventure|language_quest|coop_room)\.js"/.test(htmlSrc));
-check("sw.js bump v77 + nạp 6 file g71, không nạp file cũ (SUA 05/11 v85: bump cache v84 -> v85; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v338")
+check("sw.js bump v77 + nạp 6 file g71, không nạp file cũ (SUA 05/11 v85: bump cache v84 -> v85; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v339")
   && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js", "g71_rong_lua.js", "g71_giai_do.js"].every(function (f) { return swSrc.includes(f); })
   && !/word_adventure|language_quest|coop_room/.test(swSrc));
 

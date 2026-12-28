@@ -44,16 +44,16 @@ if (!evalOk) { console.log("TONG V76: " + pass + " PASS, " + fail + " FAIL"); pr
 
 try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const e2 = w.document.querySelector("#landEn"); if (e2) e2.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = true; saveState();"); /* SUA v304 S1: bo qua onboarding bang state */
-check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v338") >= 0);
+check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v339") >= 0);
 
 /* ---- A. Điều hướng mobile: MỘT điều hướng, nhãn nhất quán ---- */
 {
   const sbTxt = qa(w, "#appSidebarNav .home-navbtn .sb-txt").map(function (el) { return (el.textContent || "").trim(); });
-  check("A1 (v182) thanh ben la dieu huong duy nhat, du 8 muc — thu tu Bui chot 20:24 27/11 (Hoi thoai AI truoc Tro choi; SUA v304 S1: bo tab Lo trinh ca nhan, gop vao The gioi cap do)",
-    JSON.stringify(sbTxt) === JSON.stringify(["Bắt đầu", "Thế giới cấp độ", "Luyện tập", "Ôn tập", "Luyện nói với AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"]),
+  check("A1 (v182) thanh ben la dieu huong duy nhat, du 9 muc — thu tu Bui chot 20:24 27/11 (Hoi thoai AI truoc Tro choi; SUA v304 S1: bo tab Lo trinh ca nhan, gop vao The gioi cap do; SUA v325: them Thi tran 3D)",
+    JSON.stringify(sbTxt) === JSON.stringify(["Bắt đầu", "Thế giới cấp độ", "Thị trấn 3D", "Luyện tập", "Ôn tập", "Luyện nói với AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"]),
     sbTxt.join(" | "));
-  check("A2 (v182) thanh ben du 8 muc, khong con Chu de, khong con hang chip tren #tabBar",
-    sbTxt.length === 8 && !sbTxt.includes("Chủ đề") && !w.document.querySelector("#tabBar"),
+  check("A2 (v182) thanh ben du 9 muc, khong con Chu de, khong con hang chip tren #tabBar",
+    sbTxt.length === 9 && !sbTxt.includes("Chủ đề") && !w.document.querySelector("#tabBar"),
     sbTxt.join(" | "));
   const mq = htmlSrc.indexOf("@media(max-width:900px)");
   check("A3 CSS mobile HIỆN danh sách nav trong ngăn kéo (ĐẢO v76 theo lệnh Bùi 17:24 05/11: chip ngang sang thanh bên) + vẫn ẩn nút Thu gọn",

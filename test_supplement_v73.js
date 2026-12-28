@@ -38,7 +38,7 @@ if (!evalOk) { console.log("TONG: " + pass + " PASS, " + fail + " FAIL"); proces
 try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const e2 = w.document.querySelector("#landEn"); if (e2) e2.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; saveState();");
 
-check("sw.js đã bump v77 (SUA 05/11 lat cat Rong Lua v77); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v338"));
+check("sw.js đã bump v77 (SUA 05/11 lat cat Rong Lua v77); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v339"));
 
 /* ---- Vào trang Của tôi ---- */
 ev(w, "go('mineSettings')"); /* SUA 22/12 v313 GD3 (muc 2): form Bo sung doi sang man Cai dat. */
@@ -144,7 +144,7 @@ check("gộp khách + tài khoản (union theo id) rồi chèn: cả 2 từ đ�
 /* ---- V72 + game không vỡ ---- */
 check("khung v72 còn nguyên (sidebar + topbar)", !!q(w, "#appSidebar.home-sidebar") && !!q(w, ".app-topbar"));
 const tabs = qa(w, "#appSidebarNav .home-navbtn").map(function (t) { return t.dataset.tab; });
-check("top tab vẫn đúng 8 tab học (v113 G1: Tro choi kind tab + them tab Huong dan; SUA v267: thu tu Bui chot 20:24 27/11; SUA v304 S1: bo tab Lo trinh ca nhan)", tabs.join(",") === "home,roadmap,practice,review,native,games,mine,guide", tabs.join(","));
+check("top tab vẫn đúng 9 tab học (v113 G1: Tro choi kind tab + them tab Huong dan; SUA v267: thu tu Bui chot 20:24 27/11; SUA v304 S1: bo tab Lo trinh ca nhan)", tabs.join(",") === "home,roadmap,town,practice,review,native,games,mine,guide", tabs.join(","));
 
 console.log("TONG BO SUNG NOI DUNG v73: " + pass + " PASS, " + fail + " FAIL");
 process.exit(fail ? 1 : 0);

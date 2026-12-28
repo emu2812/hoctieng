@@ -144,7 +144,7 @@ function wrongChoiceEn(w, setIdx, pos, step) {
 
 (async function () {
   /* ---------- C0: cache ---------- */
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v333 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v338"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v333 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v339"') >= 0);
   check("C0b sw.js KHONG con ielts-cache-v169", swSrc.indexOf("ielts-cache-v169") < 0);
 
   /* ---------- A: Trang chu — N1 + L1 + V13 (ca 4 track) ---------- */
@@ -577,7 +577,7 @@ function wrongChoiceEn(w, setIdx, pos, step) {
     /* SUA v267 TRIAGE-B: thu tu thanh ben theo thu tu menu Bui chot 20:24
        27/11 (Bat dau → Lo trinh ca nhan → The gioi cap do → Luyen tap → On
        tap → Hoi thoai AI → Tro choi → Ho so cua toi → Tro giup). */
-    check("L2: thanh ben du 8 nut [data-tab] dung thu tu [v182; SUA v304 S1: bo muc Lo trinh rieng (go('mypath') redirect sang roadmap)]", sbTabs.length === 8 && sbTabs.join(",") === "home,roadmap,practice,review,native,games,mine,guide", "n=" + sbTabs.length + " " + sbTabs.join(","));
+    check("L2: thanh ben du 9 nut [data-tab] dung thu tu [v182; SUA v304 S1: bo muc Lo trinh rieng (go('mypath') redirect sang roadmap); SUA v325: them Thi tran 3D]", sbTabs.length === 9 && sbTabs.join(",") === "home,roadmap,town,practice,review,native,games,mine,guide", "n=" + sbTabs.length + " " + sbTabs.join(","));
   }
   check("L2: desktop (>900px) AN tabbar", htmlSrc.indexOf("@media(min-width:901px){.tabbar{display:none}}") >= 0);
   var mobLine = (htmlSrc.match(/@media\(max-width:900px\)\{[^\n]*\}/) || [""])[0];

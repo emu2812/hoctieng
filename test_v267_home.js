@@ -44,25 +44,25 @@ function countSub(s, sub) { return s.split(sub).length - 1; }
 
 // ---------- 0. Source: khong co chuoi cam, khong bump cache (song pin moi lam) ----------
 check("0.1 khong co chuoi cam (QT-09)", htmlSrc.indexOf("Wav" + "2Vec2") < 0);
-check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v338"'));
+check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v339"'));
 
 // ---------- C1 + S-13: thu tu menu Bui chot 20:24 27/11 ----------
 {
   const w = loadWindow();
   const order = w.eval("HOME_NAV_MAP.map(function(e){return e.target})");
-  check("C1 thu tu menu (SUA v304 S1: bo mypath, gop vao roadmap): home,roadmap,practice,review,native,games,mine,guide",
-    JSON.stringify(order) === JSON.stringify(["home", "roadmap", "practice", "review", "native", "games", "mine", "guide"]),
+  check("C1 thu tu menu (SUA v304 S1: bo mypath, gop vao roadmap; SUA v325: them Thi tran 3D ngay sau The gioi cap do): home,roadmap,town,practice,review,native,games,mine,guide",
+    JSON.stringify(order) === JSON.stringify(["home", "roadmap", "town", "practice", "review", "native", "games", "mine", "guide"]),
     JSON.stringify(order));
   learner(w);
   const labels = qa(w, "#appSidebarNav .home-navbtn").map(b => b.textContent.trim());
-  check("C1 sidebar render dung thu tu moi (SUA v304 S1: khong con Lo trinh ca nhan)", labels[1].includes("Thế giới cấp độ")
-    && labels[4].includes("Luyện nói với AI") && labels[5].includes("Trò chơi"), JSON.stringify(labels));
-  check("C1 ke phan cach truoc muc Ho so (SUA v304 S1: Ho so o vi tri 6)", qa(w, "#appSidebarNav .home-navbtn").findIndex(b => b.classList.contains("nav-sep")) === 6);
+  check("C1 sidebar render dung thu tu moi (SUA v304 S1: khong con Lo trinh ca nhan; SUA v325: Thi tran 3D o vi tri 2)", labels[1].includes("Thế giới cấp độ")
+    && labels[2].includes("Thị trấn") && labels[5].includes("Luyện nói với AI") && labels[6].includes("Trò chơi"), JSON.stringify(labels));
+  check("C1 ke phan cach truoc muc Ho so (SUA v304 S1: Ho so o vi tri 6; SUA v325: Ho so o vi tri 7 vi them Thi tran 3D)", qa(w, "#appSidebarNav .home-navbtn").findIndex(b => b.classList.contains("nav-sep")) === 7);
   const btns = qa(w, "#appSidebarNav .home-navbtn");
   btns[1].click();
   check("C1 bam 'The gioi cap do' sang dung tab roadmap", w.eval("curTab") === "roadmap", "curTab=" + w.eval("curTab"));
-  check("C1b ten menu giu nguyen (C3/C4 chua chot; C5/A-C5 doi ten tab AI): 'Bắt đầu', 'Thế giới cấp độ', 'Luyện nói với AI'",
-    labels[0].includes("Bắt đầu") && labels[1].includes("Thế giới cấp độ") && labels[4].includes("Luyện nói với AI"));
+  check("C1b ten menu giu nguyen (C3/C4 chua chot; C5/A-C5 doi ten tab AI; SUA v325: them Thi tran 3D): 'Bắt đầu', 'Thế giới cấp độ', 'Thị trấn 3D', 'Luyện nói với AI'",
+    labels[0].includes("Bắt đầu") && labels[1].includes("Thế giới cấp độ") && labels[2].includes("Thị trấn") && labels[5].includes("Luyện nói với AI"));
 }
 
 // ---------- A1: trang chu 1 viec tiep theo ----------
@@ -72,7 +72,7 @@ check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->
   check("A1 khong con the goi y thich ung tren trang chu", !q(w, "#adaptiveNext-en"));
   check("A1 khong con the chan doan lon tren trang chu", !q(w, "#pronDiagInviteCard"));
   check("A1 khong con the tom tat cuoi ngay tren trang chu (ban ngay)", !w.document.getElementById("app").innerHTML.includes("DaySum"));
-  check("A1 trang chu learner co 2 nut chinh (SUA v304 S1: home gon — chi con nut chinh Hoc tiep; SUA v312 GĐ2-3 D5: them nut On nhanh flashcard #homeFlashcardBtn — khoi On nhanh hien tren trang chu theo track, N>0 lon truoc hero, N=0 thu 1 dong; SUA r2: khong dem nut link nho #homeSideLinks — buoi toi (>=18h) co them nut 'Tom tat cuoi ngay' theo DaySum_isEvening, hanh vi co tu v303, A1f cung doi link nay hien)", (function () { var bs = qa(w, "#app button").filter(function(b) { return !b.closest("#homeSideLinks"); }); return bs.length === 2 && !!q(w, "#nextBtn") && !!q(w, "#homeFlashcardBtn"); })(), "got total " + qa(w, "#app button").filter(function(b) { return !b.closest("#homeSideLinks"); }).length);
+  check("A1 trang chu learner co 3 nut chinh (SUA v304 S1: home gon — chi con nut chinh Hoc tiep; SUA v312 GĐ2-3 D5: them nut On nhanh flashcard #homeFlashcardBtn — khoi On nhanh hien tren trang chu theo track, N>0 lon truoc hero, N=0 thu 1 dong; SUA r2: khong dem nut link nho #homeSideLinks — buoi toi (>=18h) co them nut 'Tom tat cuoi ngay' theo DaySum_isEvening, hanh vi co tu v303, A1f cung doi link nay hien; SUA v325: them nut Vao thi tran #homeTownGo duoi hero)", (function () { var bs = qa(w, "#app button").filter(function(b) { return !b.closest("#homeSideLinks"); }); return bs.length === 3 && !!q(w, "#nextBtn") && !!q(w, "#homeFlashcardBtn") && !!q(w, "#homeTownGo"); })(), "got total " + qa(w, "#app button").filter(function(b) { return !b.closest("#homeSideLinks"); }).length);
   check("A1 hero chi co 1 nut primary, ghi ten bai (SUA v304 S1: 'Học tiếp: Kiểm tra trình độ đầu vào →')", qa(w, "#nextCard .btn-primary").length === 1 && txt(w, "#nextBtn") === "Học tiếp: Kiểm tra trình độ đầu vào →");
   // dong link nho: can chan doan -> bam mo thang bai pronDiag
   w.eval("state.entryPlaced={band:'Band 5.0',part:'four',score:10,total:20,at:Date.now()}; state.pronDiag={}; state.pronDiagInviteDismissed={}; saveState(); go('home');");
@@ -271,8 +271,8 @@ check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->
   check("B2 bam 1 muc menu dong drawer + sang dung tab (SUA v304 S1: muc 2 = The gioi cap do)", !w.document.body.classList.contains("sidebar-open") && w.eval("curTab") === "roadmap", "curTab=" + w.eval("curTab"));
   w.eval("go('home');");
   if (mb) mb.click();
-  const nav2 = qa(w, "#appSidebarNav .home-navbtn")[2]; if (nav2) nav2.click();
-  check("B2b bam muc Luyen tap dong drawer + sang dung tab (SUA v304 S1: muc 3 = Luyen tap)", !w.document.body.classList.contains("sidebar-open") && w.eval("curTab") === "practice", "curTab=" + w.eval("curTab"));
+  const nav2 = qa(w, "#appSidebarNav .home-navbtn")[3]; if (nav2) nav2.click();
+  check("B2b bam muc Luyen tap dong drawer + sang dung tab (SUA v304 S1: muc 3 = Luyen tap; SUA v325: muc 4 = Luyen tap vi them Thi tran 3D)", !w.document.body.classList.contains("sidebar-open") && w.eval("curTab") === "practice", "curTab=" + w.eval("curTab"));
 }
 
 // ---------- B3: thu gon thanh ben ----------
@@ -280,7 +280,7 @@ check("0.2 sw.js da len v267 (song pin bump cache); SUA 11/12 v294: cache v293->
   const w = loadWindow();
   learner(w);
   const navBtns = qa(w, "#appSidebarNav .home-navbtn");
-  check("B3 moi nut thanh ben co title + aria-label (SUA v304 S1: 8 nut)", navBtns.length === 8 && navBtns.every(b => (b.getAttribute("title") || "").length > 0 && (b.getAttribute("aria-label") || "").length > 0));
+  check("B3 moi nut thanh ben co title + aria-label (SUA v304 S1: 8 nut; SUA v325: 9 nut)", navBtns.length === 9 && navBtns.every(b => (b.getAttribute("title") || "").length > 0 && (b.getAttribute("aria-label") || "").length > 0));
   w.eval("authState.user={email:'test@x.vn'}; render();");
   w.document.body.classList.add("sidebar-collapsed");
   check("B3 thu gon: nut Tai khoan van co title", (q(w, "#sbLoginBtn") || {}).title === "Tài khoản");
