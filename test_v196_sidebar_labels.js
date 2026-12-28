@@ -5,6 +5,7 @@
    hàm/đường điều hướng/icon/thứ tự. Bản đồ âm + Hồ sơ học của tôi giữ nguyên.
    Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v196_sidebar_labels.js */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const crypto = require("crypto");
 const { JSDOM } = require("jsdom");
 const BASE = "/home/hatch/workspace";
@@ -14,7 +15,7 @@ const htmlSrc = fs.readFileSync(BASE + "/ielts-rebuild/index.html", "utf8");
 const configSrc = fs.readFileSync(BASE + "/ielts-rebuild/config.js", "utf8");
 const contentSrc = fs.readFileSync(BASE + "/ielts-rebuild/content.js", "utf8");
 const contentNewSrc = fs.readFileSync(BASE + "/ielts-rebuild/content-new.js", "utf8");
-const contentNewBak = fs.readFileSync(BASE + "/luu-tru-web-cu/backup-v197-pre/content-new.js", "utf8"); /* v197: baseline doi sang live v196 (backup-v197-pre); v197 chi append 4 khoi patch vao cuoi content-new.js */
+const contentNewBak = fs.readFileSync(resolveBackupPath(BASE + "/luu-tru-web-cu/backup-v197-pre/content-new.js"), "utf8"); /* v197: baseline doi sang live v196 (backup-v197-pre); v197 chi append 4 khoi patch vao cuoi content-new.js */
 const g71Src = ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js"]
   .map(function (f) { return fs.readFileSync(BASE + "/ielts-rebuild/" + f, "utf8"); });
 const swSrc = fs.readFileSync(BASE + "/ielts-rebuild/sw.js", "utf8");

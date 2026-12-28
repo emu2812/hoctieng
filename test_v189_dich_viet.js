@@ -12,6 +12,7 @@
    Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v189_dich_viet.js
    tại ~/workspace/ielts-rebuild/ */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
@@ -134,7 +135,7 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
   check("D22 TP51: Jimin nghiên cứu môi trường", /Jimin/.test(pv(TP, 51)) && /môi trường/.test(pv(TP, 51)));
 
   console.log("\n== E: không sửa gì khác (đối chiếu backup-v189-pre = live v188) ==");
-  const wb = loadWindow(undefined, path.join(BASE, "luu-tru-web-cu", "backup-v189-pre", "content-new.js"));
+  const wb = loadWindow(undefined, resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v189-pre", "content-new.js")));
   check("E0 backup eval không lỗi", !wb.__evalErr, wb.__evalErr);
   const bTC = wb.__TC, bTP = wb.__TP;
   check("E1 backup TC passagev = 0, TP passagev = 16 (đúng số liệu gốc)", bTC.filter(x => x.passagev).length === 0 && bTP.filter(x => x.passagev).length === 16, "TC=" + bTC.filter(x => x.passagev).length + " TP=" + bTP.filter(x => x.passagev).length);

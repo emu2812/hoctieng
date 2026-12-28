@@ -33,6 +33,7 @@
    Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v225_en_c2_coverage.js
    tai ~/workspace/ielts-rebuild/ */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
@@ -250,7 +251,7 @@ const EXC = { "minster": "minister", "porten": "portent", "flatout": "flat out",
      khoi P-block EN trong file pre-v225 (thoi v197-200) gan use theo chi so
      (set, card) cua content.js cu; nap voi content.js da don 82 the se throw
      "Cannot set properties of undefined (setting 'use')" o B8. */
-  const wB = loadWindow(null, path.join(DIR, "scratch-v225", "content-new.js.pre-v225"), path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js"));
+  const wB = loadWindow(null, path.join(DIR, "scratch-v225", "content-new.js.pre-v225"), resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js")));
   check("B8 backup pre-v225 load không lỗi", !wB.__evalErr, wB.__evalErr);
   const VB = wB.__VOCAB;
   check("B9 backup EN vocab.length = 329", VB.length === 329, "got " + VB.length);

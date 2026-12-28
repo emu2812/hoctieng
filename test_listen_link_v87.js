@@ -6,6 +6,7 @@
 // khách vào tài khoản CỘNG DỒN; Shadowing/chép chính tả hiện đúng khi có
 // phụ đề thật; chưa có phụ đề thì chỉ nghe/xem.
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
@@ -200,7 +201,7 @@ check("Xóa: bấm lần 2 xóa thật, còn 3 link", w.eval("state.myLinks.leng
 
 // ---------- 12. Không đổi luật khác ----------
 const tabsNow = w.document.querySelectorAll("#appSidebarNav .home-navbtn").length; /* v182: 9 muc dieu huong o thanh ben (hang nut tren .tab da bo) */
-const tabsOld = (fs.readFileSync(path.join(DIR, "..", "luu-tru-web-cu", "backup-v87-pre", "index.html"), "utf8").match(/class="tab"/g) || []).length;
+const tabsOld = (fs.readFileSync(resolveBackupPath(path.join(DIR, "..", "luu-tru-web-cu", "backup-v87-pre", "index.html")), "utf8").match(/class="tab"/g) || []).length;
 check("Số tab = 8 (v304 S1: gộp mypath vào roadmap — nav 9→8: home,roadmap,practice,review,native,games,mine,guide; G1: thêm tab Hướng dẫn so với bản v86 8 tab)", tabsNow === 8 && tabsOld === 8, "now=" + tabsNow + " old=" + tabsOld);
 
 console.log("\n" + total + " checks, " + fails + " FAIL");

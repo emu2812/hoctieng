@@ -16,6 +16,7 @@
    Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v195_tp_honorific.js
    tại ~/workspace/ielts-rebuild/ */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
@@ -132,7 +133,7 @@ const EXPECTED_NEW = [
   check("B1 TP_GRAMMAR.length = 325 (SUA 27/11 v263: +102 muc TOPIK con thieu; SUA v259: +73 muc TOPIK con thieu)", G.length === 325, "got " + G.length);
   const quizTotal = G.reduce((n, g) => n + (g.quiz || []).length, 0);
   check("B2 tổng quiz = 1950 (SUA 27/11 v263: +612; SUA v259: +438)", quizTotal === 1950, "got " + quizTotal);
-  const wB = loadWindow(null, path.join(BASE, "luu-tru-web-cu", "backup-v195-pre", "content-new.js"));
+  const wB = loadWindow(null, resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v195-pre", "content-new.js")));
   check("B3 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const GB = wB.__TPG;
   check("B4 backup TP_GRAMMAR.length = 86", GB.length === 86, "got " + GB.length);

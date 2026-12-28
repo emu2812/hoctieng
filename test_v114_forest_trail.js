@@ -13,9 +13,10 @@
        3 ảnh rung-1/2/3.jpg được dùng làm nền dải rừng.
    Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v114_forest_trail.js */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
-const PRE = "/home/hatch/workspace/luu-tru-web-cu/backup-v114-pre";
+const PRE = resolveBackupPath("/home/hatch/workspace/luu-tru-web-cu/backup-v114-pre");
 const htmlSrc = fs.readFileSync(DIR + "/index.html", "utf8");
 const preSrc = fs.readFileSync(PRE + "/index.html", "utf8");
 const configSrc = fs.readFileSync(DIR + "/config.js", "utf8");

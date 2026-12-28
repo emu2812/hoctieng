@@ -9,6 +9,7 @@
    Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v201_hsk1_chars.js
    tai ~/workspace/ielts-rebuild/ */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const { portionOf, DONOR: DONOR230, oldZhVocab } = require("./scratch-v230/batch230.js"); /* SUA 21/11 v230: lay the theo phan cua bo CU */
 const { stripV268 } = require("./strip_v268.js"); /* SUA 29/11 v268: strip thay doi v268 truoc khi so v202 */
 const { stripV269 } = require("./strip_v269.js"); /* SUA 01/12 v269: strip thay doi v269 truoc khi so v202 */
@@ -124,7 +125,7 @@ C.zhVocab.forEach(s => { byLevel[s.hsk] = byLevel[s.hsk] || 0; byLevel[s.hsk] +=
 check("HSK2-6 (936/1318/1768/2263/2683); SUA 19/12 v308: HSK2 935->936 (+1 the 凳子, A1e) (SUA 23/11 v243: +202/+219/+172/+118/+65 the; SUA 21/11 v231: +266 the lap; SUA 17/11 v214: HSK6 2000 -> 1970, dedup -530 +500; SUA v215 (a): HSK6 +190 -> 2160; SUA v216 (1): dedup HSK1-5 -30/-109/-188/-448 the; SUA 19/11 v220: HSK2 +528 the -> 698; SUA 19/11 v221: HSK3 +675 the -> 1066; SUA 19/11 v223: HSK5 +844 the -> 2001; SUA 19/11 v224: HSK6 +451 the -> 2611); SUA 04/12 v280: HSK1 679->681, HSK3 1316->1318, HSK4 1770->1768; SUA 06/12 v285: HSK2 +1 the 第一; SUA 14/12 v301 DU-C-13: HSK2 +1 the 一万 -> 935", byLevel.HSK2 === 936 && byLevel.HSK3 === 1318 && byLevel.HSK4 === 1768 && byLevel.HSK5 === 2263 && byLevel.HSK6 === 2683, JSON.stringify(byLevel)); /* SUA 19/11 v222: HSK4 811 -> 1533 the (+722 the moi); SUA 19/11 v223: HSK5 1157 -> 2001 the (+844 the moi); SUA 19/11 v224: HSK6 2160 -> 2611 the (+451 the moi) */
 
 /* ---- (c) thẻ cũ 0 diff theo vị trí so với backup-v201-pre ---- */
-const wb = loadWindow(null, path.join(BASE, "luu-tru-web-cu", "backup-v201-pre", "content-new.js"), path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js")); /* SUA v274: wb nap voi content.js truoc dedup — content-new.js backup (v200-era) co P-block EN gan use theo chi so cu; standalone da don 96 the trung nen chi so cu vuot pham vi -> throw (giong v225) */
+const wb = loadWindow(null, resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v201-pre", "content-new.js")), resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js"))); /* SUA v274: wb nap voi content.js truoc dedup — content-new.js backup (v200-era) co P-block EN gan use theo chi so cu; standalone da don 96 the trung nen chi so cu vuot pham vi -> throw (giong v225) */
 check("backup eval không lỗi", wb.__evalErr === "", wb.__evalErr);
 const Cb = wb.__CONTENT;
 let posDiff = 0; const posEx = [];
@@ -399,7 +400,7 @@ if (process.env.V201_DUMP_DIFFS) { fs.writeFileSync(path.join(DIR, "scratch-v301
 /* SUA v202: v202 sua r/ipa TAI CHO (khong append-only) — thay check tien to bang
    check: moi dong khac backup chi duoc khac o gia tri r/ipa (probe v202 kiem
    chi tiet 304 r TP + 5 ipa TC + 2 ipa EN theo truong). */
-const backup202txt = fs.readFileSync(path.join(BASE, "luu-tru-web-cu", "backup-v201-pre", "content-new.js"), "utf8");
+const backup202txt = fs.readFileSync(resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v201-pre", "content-new.js")), "utf8");
 /* SUA v204 V204-1/V204-10: strip them gia tri pinyin/py + chuan hoa cac dang pinyin
    cu con nam trong chuoi tu do (src/rule/vi du) ve dang moi — probe v204 la chuan
    kiem soat pinyin (12 the sai thanh dieu + 12 dang khoang trang). */

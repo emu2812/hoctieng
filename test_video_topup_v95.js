@@ -10,13 +10,14 @@
    ~/workspace/v95-evidence/ (oembed/*.json, sheet1–4.jpg). Probe này KHÔNG xem được video từ đầu tới cuối.
    Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_video_topup_v95.js */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const { JSDOM } = require("jsdom");
 const BASE = "/home/hatch/workspace";
 const htmlSrc = fs.readFileSync(BASE + "/ielts-rebuild/index.html", "utf8");
 const configSrc = fs.readFileSync(BASE + "/ielts-rebuild/config.js", "utf8");
 const contentSrc = fs.readFileSync(BASE + "/ielts-rebuild/content.js", "utf8");
 const contentNewSrc = fs.readFileSync(BASE + "/ielts-rebuild/content-new.js", "utf8");
-const backupNewSrc = fs.readFileSync(BASE + "/luu-tru-web-cu/backup-v95-pre/content-new.js", "utf8");
+const backupNewSrc = fs.readFileSync(resolveBackupPath(BASE + "/luu-tru-web-cu/backup-v95-pre/content-new.js"), "utf8");
 const swSrc = fs.readFileSync(BASE + "/ielts-rebuild/sw.js", "utf8");
 const inlines = [];
 const re = /<script>([\s\S]*?)<\/script>/g; let mm;

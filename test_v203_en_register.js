@@ -13,6 +13,7 @@
    Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v203_en_register.js
    tai ~/workspace/ielts-rebuild/ */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
@@ -113,7 +114,7 @@ const NEWNAMES = [
   check("B3 TP_GRAMMAR = 325 (SUA 27/11 v263: +102 muc TP moi; SUA v259: +73 muc TP moi)", w.__TPG.length === 325, "got " + w.__TPG.length);
   check("B4 ZH_GRAMMAR = 428 (SUA v218: +242 muc ZH moi GF0025-2021; SUA 23/11 v244: +5 muc moi)", w.__ZHG.length === 428, "got " + w.__ZHG.length);
   check("B5 TC_GRAMMAR = 58 (SUA 20/12 v310 F3: 52->58, +6 muc g52-g57; SUA 19/12 v308: 40->52 do Đợt A +12 muc ngu phap TC A1 (idx 40..51); SUA v213: +1 muc TC moi; SUA 27/11 v262: +5 muc TC-33..TC-37)", w.__TCG.length === 58, "got " + w.__TCG.length);
-  const wb = loadWindow(path.join(DIR, "content.js"), path.join(BASE, "luu-tru-web-cu", "backup-v203-pre", "content-new.js"));
+  const wb = loadWindow(path.join(DIR, "content.js"), resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v203-pre", "content-new.js")));
   check("B6 backup eval khong loi", !wb.__evalErr, wb.__evalErr);
   const ENb = wb.__EN;
   // SUA v204: xoay dap an luc nap trang (IIFE-1) doi thu tu lua chon + vi tri dap an

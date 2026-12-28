@@ -17,9 +17,10 @@
    Chạy trong suite (không có canvas thật): kiểm pixel tự SKIP.
    Không đẩy live. */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const BASE = "/home/hatch/workspace";
 const rlSrc = fs.readFileSync(BASE + "/ielts-rebuild/g71_rong_lua.js", "utf8");
-const rlOldSrc = fs.readFileSync(BASE + "/luu-tru-web-cu/backup-v105f-pre/g71_rong_lua.js", "utf8");
+const rlOldSrc = fs.readFileSync(resolveBackupPath(BASE + "/luu-tru-web-cu/backup-v105f-pre/g71_rong_lua.js"), "utf8");
 const swSrc = fs.readFileSync(BASE + "/ielts-rebuild/sw.js", "utf8");
 
 let Canvas = null;

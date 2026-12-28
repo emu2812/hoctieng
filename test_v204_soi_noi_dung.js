@@ -19,11 +19,12 @@
    nen P-block trong backup-v204-pre/content-new.js tro sai chi so -> eval loi; va I2
    doi sang kiem 10 IPA trong 2 file nhap (doctor chi con o content-new.js bo 106). */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
 const BASE = "/home/hatch/workspace";
-const BACKUP = "/home/hatch/workspace/luu-tru-web-cu/backup-v204-pre";
+const BACKUP = resolveBackupPath("/home/hatch/workspace/luu-tru-web-cu/backup-v204-pre");
 
 let fails = 0, total = 0;
 function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra || ""); } else { console.log("PASS:", name); } }
@@ -74,7 +75,7 @@ const draftSrc = {
      vi standalone content.js da bi don trung cung dot (02/12 09:14, 82 the) nen P-block
      trong backup content-new.js tro sai chi so -> eval loi "Cannot set properties of
      undefined (setting 'use')". */
-  const wb = loadWindow(path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js"), path.join(BACKUP, "content-new.js"), path.join(BACKUP, "index.html"));
+  const wb = loadWindow(resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js")), path.join(BACKUP, "content-new.js"), path.join(BACKUP, "index.html"));
   check("A0b backup window khong loi eval", !wb.__evalErr, wb.__evalErr);
 
   console.log("\n== A: cache + chuoi cam ==");

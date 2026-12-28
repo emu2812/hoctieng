@@ -14,6 +14,7 @@
    Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v191_tc_grammar.js
    tại ~/workspace/ielts-rebuild/ */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
@@ -102,7 +103,7 @@ const EXPECTED_LEVELS = ["450", "600", "600", "600", "600", "600", "750", "600",
   check("B2 tổng quiz = 348 (SUA 21/12 v310: 312->348, +36 = 6 tram F3 g52-g57 x 6 cau; SUA 19/12 v308: 240->312, +72 = 12 muc moi x 6 cau; 192 cu + 12 moi v193 + 6 moi v213 + 30 moi v262)", quizTotal === 348, "got " + quizTotal);
   const exTotal = G.reduce((n, g) => n + (g.examples || []).length, 0);
   check("B3 tổng ví dụ = 156 (SUA 21/12 v310: 144->156, +12 VD o 6 tram F3 g52-g57; SUA 19/12 v308: 120->144, +24 VD o 12 muc moi g40-g51; 69 cu + 6 moi v257: idx 1/3/8 moi muc +2 vi du + 45 moi v262: 17 VD 5 muc moi + 28 VD them o 13 muc day)", exTotal === 156, "got " + exTotal);
-  const wB = loadWindow(null, path.join(BASE, "luu-tru-web-cu", "backup-v191-pre", "content-new.js"));
+  const wB = loadWindow(null, resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v191-pre", "content-new.js")));
   check("B4 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const GB = wB.__TCG;
   check("B5 backup TC_GRAMMAR.length = 22", GB.length === 22, "got " + GB.length);

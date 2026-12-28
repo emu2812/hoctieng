@@ -9,6 +9,7 @@
 // Dung: batchPortions(Z, a, b) tra ve danh sach {oldIdx, newIdx, hsk, topic,
 // hskNote, cards} cho cac bo cu co idx trong [a, b).
 const fs = require("fs");
+const { resolveBackupPath } = require("../backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const MIG = JSON.parse(fs.readFileSync(path.join(__dirname, "migration_v230.json"), "utf8"));
 const REMOVED = MIG.removed.slice().sort((a, b) => a - b);
@@ -38,7 +39,7 @@ function oldZhVocab() {
     /* SUA v274: snapshot pre-v230 nap cung content.js TRUOC DEDUP (backup-v274-pre):
        P-block EN trong snapshot gan use theo chi so cu; standalone da don 96 the
        trung (v274) nen chi so cu vuot pham vi -> throw o loadAll. */
-    _oldZ = loadAll(path.join(__dirname, "content-new.js.pre-v230"), path.join(__dirname, "..", "..", "luu-tru-web-cu", "backup-v274-pre", "content.js")); /* SUA 27/12 v321: duong dan backup-v274-pre doi theo thu muc luu-tru-web-cu (parent doi 27/12) */
+    _oldZ = loadAll(path.join(__dirname, "content-new.js.pre-v230"), resolveBackupPath(path.join(__dirname, "..", "..", "luu-tru-web-cu", "backup-v274-pre", "content.js"))); /* SUA 27/12 v321: duong dan backup-v274-pre doi theo thu muc luu-tru-web-cu (parent doi 27/12) */
   }
   return _oldZ;
 }

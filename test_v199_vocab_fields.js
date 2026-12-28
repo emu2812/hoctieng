@@ -12,6 +12,7 @@
    Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v199_vocab_fields.js
    tại ~/workspace/ielts-rebuild/ */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
@@ -95,7 +96,7 @@ check("TP col toàn kho = 10373 (SUA 19/12 v308: 311->3639, Dot A +3328 the TP m
 check("EN tip vẫn 26 (không đổi)", allCards(C.vocab).filter(c => c.tip).length === 26, "đếm được " + allCards(C.vocab).filter(c => c.tip).length);
 
 /* ---- (c) thẻ cũ 0 diff ngoài 3 trường mới ---- */
-const wb = loadWindow(null, path.join(BASE, "luu-tru-web-cu", "backup-v199-pre", "content-new.js"), path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js")); /* SUA v274: wb nap voi content.js truoc dedup (xem ghi chu o loadWindow) */
+const wb = loadWindow(null, resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v199-pre", "content-new.js")), resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js"))); /* SUA v274: wb nap voi content.js truoc dedup (xem ghi chu o loadWindow) */
 check("backup eval không lỗi", wb.__evalErr === "", wb.__evalErr);
 const Cb = wb.__CONTENT;
 /* SUA v214 (e): bang merge dedup HSK6 — the giu duoc phep doi vi/ex/exv theo merge log. */

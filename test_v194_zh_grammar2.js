@@ -19,6 +19,7 @@
    Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v194_zh_grammar2.js
    tai ~/workspace/ielts-rebuild/ */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
@@ -92,7 +93,7 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
   check("B2 tổng quiz = 2696 (1087 v217 + 1452 v218 + 30 v244 + 108 cau them v244 + 19 cau them v255) (SUA 25/11 v255: +19 cau appendQuiz L4)", quizTotal === 2696, "got " + quizTotal);
   const exTotal = G.reduce((n, g) => n + (g.examples || []).length, 0);
   check("B3 tổng ví dụ = 1854 (726 v217 + 968 v218 + 128 cau them v244 + 32 cau them v255) (SUA 23/11 v244: +128 vi du do FIX them; SUA 25/11 v255: +32 vi du appendExamples L4)", exTotal === 1854, "got " + exTotal);
-  const wB = loadWindow(null, path.join(BASE, "luu-tru-web-cu", "backup-v194-pre", "content-new.js"));
+  const wB = loadWindow(null, resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v194-pre", "content-new.js")));
   check("B4 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const GB = wB.__ZHG;
   check("B5 backup ZH_GRAMMAR.length = 139", GB.length === 139, "got " + GB.length);

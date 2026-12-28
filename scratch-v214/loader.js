@@ -1,6 +1,7 @@
 // Shared jsdom loader: load content-new.js on top of the full stack (config + content.js
 // + index.html inlines + g71_*.js) and return runtime zhVocab (topics in runtime order).
 const fs = require("fs");
+const { resolveBackupPath } = require("../backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild"; // v306: nap cay that, khong nap shadow-baseline 17/11
@@ -19,7 +20,7 @@ function loadAll(cnPath, contentJsPath) {
      content.js TRUOC DEDUP (backup-v274-pre) vi P-block EN cu gan use theo chi so cu —
      standalone da don 96 the trung (v274) nen chi so cu co the vuot pham vi -> throw
      "Cannot set properties of undefined (setting 'use')". */
-  const contentSrc = fs.readFileSync(contentJsPath || path.join(DIR, "content.js"), "utf8"); // v306: content.js cay that
+  const contentSrc = fs.readFileSync(resolveBackupPath(contentJsPath) || path.join(DIR, "content.js"), "utf8") /* GA-fix v321: duong dan backup kep */; // v306: content.js cay that
   const cnSrc = guardP(fs.readFileSync(cnPath, "utf8"));
   const inlines = []; const re = /<script>([\s\S]*?)<\/script>/g; let mm;
   while ((mm = re.exec(htmlSrc))) inlines.push(mm[1]);

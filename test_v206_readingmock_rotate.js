@@ -14,11 +14,12 @@
    Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v206_readingmock_rotate.js
    tai ~/workspace/ielts-rebuild/ */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
 const BASE = "/home/hatch/workspace";
-const BACKUP = "/home/hatch/workspace/luu-tru-web-cu/backup-v206-pre";
+const BACKUP = resolveBackupPath("/home/hatch/workspace/luu-tru-web-cu/backup-v206-pre");
 
 let fails = 0, total = 0;
 function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra || ""); } else { console.log("PASS:", name); } }

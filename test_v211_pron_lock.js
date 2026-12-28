@@ -19,12 +19,13 @@
    Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v211_pron_lock.js
    tai ~/workspace/ielts-rebuild/ */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const vm = require("vm");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
 const BASE = "/home/hatch/workspace";
-const BACKUP = "/home/hatch/workspace/luu-tru-web-cu/backup-v211-pre"; /* live v210 */
+const BACKUP = resolveBackupPath("/home/hatch/workspace/luu-tru-web-cu/backup-v211-pre"); /* live v210 */
 
 let fails = 0, total = 0;
 function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra || ""); } else { console.log("PASS:", name); } }
@@ -392,7 +393,7 @@ function canonTfBlocks(s, marker) {
     const staticDrops = [];
     dedup91.words.forEach(x => (x.drop || []).forEach(p => { if (!rtDrops[p.setIdx + ":" + p.cardIdx + ":" + x.word]) staticDrops.push({ setIdx: p.setIdx, cardIdx: p.cardIdx, word: x.word }); }));
     const draftC = loadContentObj(path.join(DIR, "content.js"));
-    const bak274C = loadContentObj(path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js"));
+    const bak274C = loadContentObj(resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js")));
     const dropBySet = {};
     staticDrops.forEach(p => { (dropBySet[p.setIdx] = dropBySet[p.setIdx] || []).push(p); });
     const dedupBad = [];
@@ -521,7 +522,7 @@ function canonTfBlocks(s, marker) {
   })();
 
   check("D12i g71_common.js = backup-v211-pre + 13 thay doi v266 (stripV266g71: W3 Z2 + W4 TC#12) + content.js chi khac backup dung 3 dong explain rut ngan + 8 cau TF chuyen doi v265 + 21 dong E03 VI->EN (SUA 28/11 v265: 8 cau TF nghe ngan -> MC/COMP/SA, +14 dong; SUA 17/11 v213 C: v212 khong doi 2 file nay; v213 C rut ngan 3 explain EN idx 44/48/49 'Ví dụ đời sống trước nhé:' -> 'Ví dụ trước:'; SUA 29/11 v266 W1 E03: 9 cau hoi + 12 lua chon doc chuyen VI->EN, cau hoi bang tieng Anh; SUA 29/11 v267 (TRIAGE-A): + stripV267g71 (C-5 bong to theo do dai tu, min 34px — noi dung da kiem o probe v267, test_v267_games 66/66); SUA 29/11 v268 (TRIAGE w-t2-en-b): + 99 dong H1 Doc VI->EN + 6 dong V4 bai mau viet (diff 24->129, e03 21->120); SUA v274: phan content.js so voi backup-v274-pre thay vi nhap, vi nhap da don 82 the tinh — xem D12i-a; SUA 10/12 v289: + stripV289g71 (loai nhanh t5 trong trackSets() — 10 dong, diff he thong chi lech dung hunk nay); SUA 21/12 v311: + stripV311g71 (tat imageSmoothingEnabled khi ve lai snapshot trong resize() — 16 dong, diff he thong chi lech dung hunk nay))", (function () { var s = stripV311g71(stripV289g71(stripV267g71(stripV266g71(fs.readFileSync(path.join(DIR, "g71_common.js"), "utf8").split("\n"))))); return s !== null && s.join("\n") === fs.readFileSync(path.join(BACKUP, "g71_common.js"), "utf8"); })() && (function () {
-    var ca = canonTfBlocks(fs.readFileSync(path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js"), "utf8"), '"whyU7": true');
+    var ca = canonTfBlocks(fs.readFileSync(resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js")), "utf8"), '"whyU7": true');
     var cb = canonTfBlocks(fs.readFileSync(path.join(BACKUP, "content.js"), "utf8"), '"type": "TF"');
     if (ca.n !== 8 || cb.n !== 8) return false;
     var a = ca.text.split("\n");

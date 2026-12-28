@@ -6,6 +6,7 @@
    (1 the pre + 3 the v216 + 16 the lap co gfl). B187/B187c/D187b co ngoai le rieng
    cho bo 187 (xem EXP_LEN_187 / FILL187 duoi day); bo 161/167 khong doi. */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const { portionOf } = require("./scratch-v230/batch230.js"); /* SUA 21/11 v230: tra bo theo chi so CU */
 const path = require("path");
 const { JSDOM } = require("jsdom");
@@ -15,7 +16,7 @@ const DRAFT = "/home/hatch/workspace/ielts-rebuild";
 const BASE = "/home/hatch/workspace";
 const CN = DIR + "/content-new.js";
 const PRE = DIR + "/content-new.js.pre-fill";
-const ORIG = "/home/hatch/workspace/luu-tru-web-cu/backup-v216-pre/content-new.js";
+const ORIG = resolveBackupPath("/home/hatch/workspace/luu-tru-web-cu/backup-v216-pre/content-new.js");
 
 let total = 0, fails = 0;
 function check(name, ok, info) {

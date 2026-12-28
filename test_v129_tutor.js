@@ -9,10 +9,11 @@
      callAiTutorChat thi bao loi dang nhap, khong goi fetch ai-tutor.
    Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v129_tutor.js */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
-const BACKUP = "/home/hatch/workspace/luu-tru-web-cu/backup-v129-pre";
+const BACKUP = resolveBackupPath("/home/hatch/workspace/luu-tru-web-cu/backup-v129-pre");
 const BASE = "/home/hatch/workspace";
 
 let fails = 0, total = 0;
