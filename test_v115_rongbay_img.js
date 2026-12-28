@@ -50,7 +50,7 @@ Object.keys(ASSETS).forEach(function (f) {
 });
 const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
 check("sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294",
-  swSrc.indexOf('"ielts-cache-v333"') >= 0);
+  swSrc.indexOf('"ielts-cache-v335"') >= 0);
 Object.keys(ASSETS).forEach(function (f) {
   check("sw.js precache có assets/rongbay/" + f,
     swSrc.indexOf("assets/rongbay/" + f) >= 0);

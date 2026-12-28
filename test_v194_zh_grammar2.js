@@ -78,7 +78,7 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v333"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v335"') >= 0);
   check("A2 không còn ielts-cache-v193 trong sw.js", swSrc.indexOf("ielts-cache-v193") < 0);
   const noW2v = ["index.html", "sw.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 3 file", noW2v);
@@ -92,7 +92,7 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
   check("B2 tổng quiz = 2696 (1087 v217 + 1452 v218 + 30 v244 + 108 cau them v244 + 19 cau them v255) (SUA 25/11 v255: +19 cau appendQuiz L4)", quizTotal === 2696, "got " + quizTotal);
   const exTotal = G.reduce((n, g) => n + (g.examples || []).length, 0);
   check("B3 tổng ví dụ = 1854 (726 v217 + 968 v218 + 128 cau them v244 + 32 cau them v255) (SUA 23/11 v244: +128 vi du do FIX them; SUA 25/11 v255: +32 vi du appendExamples L4)", exTotal === 1854, "got " + exTotal);
-  const wB = loadWindow(null, path.join(BASE, "backup-v194-pre", "content-new.js"));
+  const wB = loadWindow(null, path.join(BASE, "luu-tru-web-cu", "backup-v194-pre", "content-new.js"));
   check("B4 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const GB = wB.__ZHG;
   check("B5 backup ZH_GRAMMAR.length = 139", GB.length === 139, "got " + GB.length);

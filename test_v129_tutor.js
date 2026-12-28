@@ -12,7 +12,7 @@ const fs = require("fs");
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
-const BACKUP = "/home/hatch/workspace/backup-v129-pre";
+const BACKUP = "/home/hatch/workspace/luu-tru-web-cu/backup-v129-pre";
 const BASE = "/home/hatch/workspace";
 
 let fails = 0, total = 0;
@@ -114,7 +114,7 @@ const MARKERS = { en: { w: "IELTS", s: "IELTS" }, zh: { w: "HSK", s: "HSKK" }, t
   const swSrc129 = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
   const oldCache = "ielts-cache-v" + "128"; /* ghep dong de script bump cache sau nay khong sua nham dong kiem tra nay */
   check("C2 cache v129 trong sw.js, khong con chuoi v128",
-    swSrc129.indexOf("ielts-cache-v333") >= 0 && swSrc129.indexOf(oldCache) === -1 && html.indexOf(oldCache) === -1);
+    swSrc129.indexOf("ielts-cache-v335") >= 0 && swSrc129.indexOf(oldCache) === -1 && html.indexOf(oldCache) === -1);
   {
     const wOld = loadWindow({}, BACKUP);
     const wNew = loadWindow({});

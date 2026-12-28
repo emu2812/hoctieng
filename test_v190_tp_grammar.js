@@ -97,7 +97,7 @@ const EXPECTED_NEW = [
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v333"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v335"') >= 0);
   check("A2 không còn ielts-cache-v189 trong sw.js", swSrc.indexOf("ielts-cache-v189") < 0);
   const noW2v = ["index.html", "sw.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 3 file", noW2v);
@@ -109,7 +109,7 @@ const EXPECTED_NEW = [
   check("B1 TP_GRAMMAR.length = 325 (SUA 27/11 v263: +102 muc TOPIK con thieu; SUA v259: +73 muc TOPIK con thieu)", G.length === 325, "got " + G.length); /* SUA v195: 86 -> 128 (+42 Kinh ngu/Thanh ngu); SUA v213: 128 -> 130 (+2) */
   const quizTotal = G.reduce((n, g) => n + (g.quiz || []).length, 0);
   check("B2 tổng quiz = 1950 (SUA 27/11 v263: +612; SUA v259: +438)", quizTotal === 1950, "got " + quizTotal); /* SUA v195: 516 -> 768 (+252); SUA v213: 768 -> 780 (+12) */
-  const wB = loadWindow(null, path.join(BASE, "backup-v190-pre", "content-new.js"));
+  const wB = loadWindow(null, path.join(BASE, "luu-tru-web-cu", "backup-v190-pre", "content-new.js"));
   check("B3 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const GB = wB.__TPG;
   check("B4 backup TP_GRAMMAR.length = 28", GB.length === 28, "got " + GB.length);

@@ -29,7 +29,7 @@ const { oldIdxOfNew, REMOVED } = require("./scratch-v230/batch230.js"); /* SUA 2
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
-const BAK = "/home/hatch/workspace/backup-v204-pre";
+const BAK = "/home/hatch/workspace/luu-tru-web-cu/backup-v204-pre";
 
 let fails = 0, total = 0;
 function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra === undefined ? "" : extra); } else { console.log("PASS:", name); } }
@@ -219,7 +219,7 @@ for (let st = 1; st <= 6; st++) {
 }
 
 /* Cache bump QT-11. */
-check("sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v333"'));
+check("sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", fs.readFileSync(DIR + "/sw.js", "utf8").includes('CACHE_VERSION = "ielts-cache-v335"'));
 
 console.log("\n==== v205 ZH phase: PASS " + (total - fails) + " / FAIL " + fails + " (total " + total + ") ====");
 process.exit(fails === 0 ? 0 : 1);

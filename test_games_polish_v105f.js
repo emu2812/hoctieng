@@ -19,7 +19,7 @@
 const fs = require("fs");
 const BASE = "/home/hatch/workspace";
 const rlSrc = fs.readFileSync(BASE + "/ielts-rebuild/g71_rong_lua.js", "utf8");
-const rlOldSrc = fs.readFileSync(BASE + "/backup-v105f-pre/g71_rong_lua.js", "utf8");
+const rlOldSrc = fs.readFileSync(BASE + "/luu-tru-web-cu/backup-v105f-pre/g71_rong_lua.js", "utf8");
 const swSrc = fs.readFileSync(BASE + "/ielts-rebuild/sw.js", "utf8");
 
 let Canvas = null;
@@ -34,7 +34,7 @@ function skipCheck(name, why) { skip++; console.log("SKIP " + name + " :: " + wh
 
 /* ================= 0. Tĩnh: cache + màu hệ + nhánh lửa ================= */
 check("0.1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294",
-  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v333"') >= 0);
+  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v335"') >= 0);
 check("0.2 màu hệ đã chốt không đổi (Điện #8B5CF6, Lửa #F59E0B, Nước #0D9488)",
   rlSrc.indexOf('fire: { key: "fire", name: "Lửa", icon: "🔥", color: "#F59E0B"') >= 0
   && rlSrc.indexOf('water: { key: "water", name: "Nước", icon: "💧", color: "#0D9488"') >= 0

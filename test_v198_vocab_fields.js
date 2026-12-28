@@ -95,7 +95,7 @@ check("TP col toàn kho = 10373 (SUA 19/12 v308: 311->3639, Dot A +3328 the TP m
 check("EN tip vẫn 26 (không đổi)", allCards(C.vocab).filter(c => c.tip).length === 26, "đếm được " + allCards(C.vocab).filter(c => c.tip).length);
 
 /* ---- (c) thẻ cũ 0 diff ngoài 3 trường mới ---- */
-const wb = loadWindow(null, path.join(BASE, "backup-v198-pre", "content-new.js"), path.join(BASE, "backup-v274-pre", "content.js")); /* SUA v274: wb nap voi content.js truoc dedup (xem ghi chu o loadWindow) */
+const wb = loadWindow(null, path.join(BASE, "luu-tru-web-cu", "backup-v198-pre", "content-new.js"), path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js")); /* SUA v274: wb nap voi content.js truoc dedup (xem ghi chu o loadWindow) */
 check("backup eval không lỗi", wb.__evalErr === "", wb.__evalErr);
 const Cb = wb.__CONTENT;
 /* SUA v214 (e): bang merge dedup HSK6 — the giu duoc phep doi vi/ex/exv theo merge log. */
@@ -676,7 +676,7 @@ check("TP bước 2 ẩn 'Cách dùng:'", !t.includes("Cách dùng:"));
 check("TP bước 2 ẩn 'Lỗi thường gặp:'", !t.includes("Lỗi thường gặp:"));
 
 /* ---- (e)+(f) cache + chuỗi cấm ---- */
-check("sw.js cache v198; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v333"), "");
+check("sw.js cache v198; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v335"), "");
 check("Wav2Vec2 = 0 (index)", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (content-new)", (cnSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (sw)", (swSrc.match(/Wav2Vec2/g) || []).length === 0);

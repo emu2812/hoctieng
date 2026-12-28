@@ -226,7 +226,7 @@ const EXC = { "minster": "minister", "porten": "portent", "flatout": "flat out",
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v333"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v335"') >= 0);
   check("A2 không còn ielts-cache-v224 trong sw.js", swSrc.indexOf("ielts-cache-v224") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
@@ -250,7 +250,7 @@ const EXC = { "minster": "minister", "porten": "portent", "flatout": "flat out",
      khoi P-block EN trong file pre-v225 (thoi v197-200) gan use theo chi so
      (set, card) cua content.js cu; nap voi content.js da don 82 the se throw
      "Cannot set properties of undefined (setting 'use')" o B8. */
-  const wB = loadWindow(null, path.join(DIR, "scratch-v225", "content-new.js.pre-v225"), path.join(BASE, "backup-v274-pre", "content.js"));
+  const wB = loadWindow(null, path.join(DIR, "scratch-v225", "content-new.js.pre-v225"), path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js"));
   check("B8 backup pre-v225 load không lỗi", !wB.__evalErr, wB.__evalErr);
   const VB = wB.__VOCAB;
   check("B9 backup EN vocab.length = 329", VB.length === 329, "got " + VB.length);

@@ -14,7 +14,7 @@ const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
 const BASE = "/home/hatch/workspace";
-const BACKUP = "/home/hatch/workspace/backup-v209-pre"; /* live v208 */
+const BACKUP = "/home/hatch/workspace/luu-tru-web-cu/backup-v209-pre"; /* live v208 */
 
 let fails = 0, total = 0;
 function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra || ""); } else { console.log("PASS:", name); } }
@@ -134,7 +134,7 @@ check("N8a man chon bai co nut 4 ky nang + 'Khuyên dùng' + 3 bai", (() => {
     return h.includes("4 kỹ năng") && h.includes("Khuyên dùng") && h.includes("Chọn 1 trong 3 bài") && h.includes('data-entrypart="four"');
   } catch (e) { return false; }
 })());
-check("N8b sw.js cache v210; SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v333"));
+check("N8b sw.js cache v210; SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v335"));
 
 /* N9: render smoke — intro + ket qua ghi dung state. */
 check("N9a intro 4 ky nang render duoc (nut Bat dau kiem tra)", (() => {

@@ -15,7 +15,7 @@
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
-const PRE = "/home/hatch/workspace/backup-v114-pre";
+const PRE = "/home/hatch/workspace/luu-tru-web-cu/backup-v114-pre";
 const htmlSrc = fs.readFileSync(DIR + "/index.html", "utf8");
 const preSrc = fs.readFileSync(PRE + "/index.html", "utf8");
 const configSrc = fs.readFileSync(DIR + "/config.js", "utf8");
@@ -193,7 +193,7 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
     fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("assets/ronglua/rung-1.jpg") >= 0
     && fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("assets/ronglua/rung-3.jpg") >= 0);
   check("cache (e4): sw.js đã bump ielts-cache-v333; SUA 11/12 v294: cache v293->v294",
-    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v333"') >= 0);
+    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v335"') >= 0);
 
   console.log("----");
   console.log("V114-TRAIL: " + pass + " PASS, " + fail + " FAIL");

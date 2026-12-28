@@ -14,7 +14,7 @@ const { JSDOM } = require("jsdom");
 const BASE = process.env.PROBE_BASE || "/home/hatch/workspace/ielts-rebuild";
 const LIVE = process.env.PROBE_LIVE || "/home/hatch/workspace/ielts-rebuild";
 const CONTENT_NEW = process.env.PROBE_CONTENT_NEW || path.join(__dirname, "content-new.js");
-const ORIG = process.env.PROBE_ORIG || "/home/hatch/workspace/backup-v216-pre/content-new.js"; // SUA coordinator v216: goc mac dinh = backup-v216-pre (nhu test_v215_b)
+const ORIG = process.env.PROBE_ORIG || "/home/hatch/workspace/luu-tru-web-cu/backup-v216-pre/content-new.js"; // SUA coordinator v216: goc mac dinh = backup-v216-pre (nhu test_v215_b)
 const htmlSrc = fs.readFileSync(path.join(BASE, "index.html"), "utf8");
 const configSrc = fs.readFileSync(path.join(LIVE, "config.js"), "utf8");
 const contentSrc = fs.readFileSync(path.join(LIVE, "content.js"), "utf8");

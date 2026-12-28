@@ -79,7 +79,7 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
 
 (async () => {
   console.log("\n== A: cache + content.js không đổi + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v333"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v335"') >= 0);
   check("A2 không còn ielts-cache-v192 trong sw.js", swSrc.indexOf("ielts-cache-v192") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 4 file", noW2v);
@@ -98,7 +98,7 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
   const staticDrops = [];
   dedup91.words.forEach(x => (x.drop || []).forEach(p => { if (!rtDrops[p.setIdx + ":" + p.cardIdx + ":" + x.word]) staticDrops.push({ setIdx: p.setIdx, cardIdx: p.cardIdx, word: x.word }); }));
   const draftC = loadContentObj(path.join(DIR, "content.js"));
-  const bak274C = loadContentObj(path.join(BASE, "backup-v274-pre", "content.js"));
+  const bak274C = loadContentObj(path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js"));
   const dropBySet = {};
   staticDrops.forEach(p => { (dropBySet[p.setIdx] = dropBySet[p.setIdx] || []).push(p); });
   const dedupBad = [];
@@ -220,8 +220,8 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
     (dropBySet[s] || []).forEach(p => { if (!bc[p.cardIdx] || bc[p.cardIdx].w !== p.word) dedupBad.push("bo " + s + " the don " + p.cardIdx + " khong dung tu " + p.word); });
   }
   check("A4a content.js nhap = backup-v274-pre tru dung 82 the tinh don v274 (14 the con lai xoa luc nap bang dropVocab) (SUA 05/12 v284: tru 2 the L14 fossil fuels + greenhouse gases; SUA 07/12 v286: +12 the xoa tinh 4b/SYS-5/L14, +8 dropVocab 4b -> 22, CARD_FIX_4B + EX2_69 theo buoc 3/4b da duyet, so sanh khong phu thuoc thu tu key; SUA 09/12 v287 F-C L14: normL14Use chap nhan ghi chu \"Phân biệt: \" append vao use — 33 the EN; SUA 14/12 v301 WR-EN: + V301_FIX_EN chap nhan 993 the chi doi use/err dung gia tri writer jsonl; SUA 23/12 v315: + V315_FIX_EN 2.612 gia tri ipa/use/err cua 1.164 the (IPA My hoa 1.156 + use/err 728/728, ZERO lech w/vi/col/ex/exv) + EXTRA_CARDS_315 the chen recess [53:5] pin dung ban ghi; SUA 24/12 v316: + V316_FIX_EN 923 gia tri use/err cua 478 the (921/923 khop writer, 2 lech chi do Fix C sua ɹ trong err express/MRI scan))", dedupBad.length === 0, dedupBad.join("; "));
-  const bak274Cjs = fs.readFileSync(path.join(BASE, "backup-v274-pre", "content.js"), "utf8");
-  const backCjs = fs.readFileSync(path.join(BASE, "backup-v193-pre", "content.js"), "utf8");
+  const bak274Cjs = fs.readFileSync(path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js"), "utf8");
+  const backCjs = fs.readFileSync(path.join(BASE, "luu-tru-web-cu", "backup-v193-pre", "content.js"), "utf8");
   const stripIpa204 = (s) => s.replace(/("?ipa"?\s*:\s*")[^"]*(")/g, "$1$2");
   /* SUA v213: v213 rut gon explain 3 muc EN trong content.js (P5-V2, explain >180 chu
      -> <=150): idx 44 (224 -> 101 tu), idx 48 (181 -> 85), idx 49 (181 -> 81).
@@ -279,7 +279,7 @@ function canonTfBlocks(s, marker) {
   check("B3 TC_GRAMMAR.length = 58 (SUA 21/12 v310 GĐ3: 52->58 do F3 +6 tram TC; SUA 19/12 v308: 40->52 do Đợt A +12 muc ngu phap TC A1 (idx 40..51); SUA v213: +1 muc phan tu lam tinh tu; SUA 27/11 v262: +5 muc TC-33..TC-37)", TC.length === 58, "got " + TC.length);
   const tcQuiz = TC.reduce((n, g) => n + (g.quiz || []).length, 0);
   check("B4 tổng quiz TC = 348 (SUA 21/12 v310 GĐ3: 312->348 do F3 +36 quiz; SUA 19/12 v308: 240->312 do +12 muc x 6 cau quiz; SUA v213: +6; SUA 27/11 v262: +30)", tcQuiz === 348, "got " + tcQuiz);
-  const wB = loadWindow(path.join(BASE, "backup-v193-pre", "content.js"), path.join(BASE, "backup-v193-pre", "content-new.js"));
+  const wB = loadWindow(path.join(BASE, "luu-tru-web-cu", "backup-v193-pre", "content.js"), path.join(BASE, "luu-tru-web-cu", "backup-v193-pre", "content-new.js"));
   check("B5 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const ENB = wB.__EN, TCB = wB.__TC;
   check("B6 backup EN = 111 mục", ENB.length === 111, "got " + ENB.length);

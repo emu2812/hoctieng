@@ -23,7 +23,7 @@ const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
 const BASE = "/home/hatch/workspace";
-const BACKUP = "/home/hatch/workspace/backup-v204-pre";
+const BACKUP = "/home/hatch/workspace/luu-tru-web-cu/backup-v204-pre";
 
 let fails = 0, total = 0;
 function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra || ""); } else { console.log("PASS:", name); } }
@@ -74,11 +74,11 @@ const draftSrc = {
      vi standalone content.js da bi don trung cung dot (02/12 09:14, 82 the) nen P-block
      trong backup content-new.js tro sai chi so -> eval loi "Cannot set properties of
      undefined (setting 'use')". */
-  const wb = loadWindow(path.join(BASE, "backup-v274-pre", "content.js"), path.join(BACKUP, "content-new.js"), path.join(BACKUP, "index.html"));
+  const wb = loadWindow(path.join(BASE, "luu-tru-web-cu", "backup-v274-pre", "content.js"), path.join(BACKUP, "content-new.js"), path.join(BACKUP, "index.html"));
   check("A0b backup window khong loi eval", !wb.__evalErr, wb.__evalErr);
 
   console.log("\n== A: cache + chuoi cam ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333 (SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", /CACHE_VERSION = "ielts-cache-v333"/.test(draftSrc.sw));
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333 (SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", /CACHE_VERSION = "ielts-cache-v335"/.test(draftSrc.sw));
   check("A2 0 chuoi Wav2Vec2 trong index/content-new/content.js", [draftSrc.index, draftSrc.cn, draftSrc.cjs].every(s => s.indexOf("Wav2Vec2") < 0));
 
   console.log("\n== B: V204-1 — 12 the ZH sai thanh dieu ==");

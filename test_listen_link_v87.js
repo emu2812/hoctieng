@@ -51,7 +51,7 @@ const PEPPA_URL = "https://youtu.be/OAyact0jkUU";
 const WEB_URL = "https://example.com/bai-hoc-nghe";
 
 // ---------- 0. Cache + state mặc định ----------
-check("sw.js cache v88 (SUA 06/11 v88: bump cache v87 -> v88); SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v333"));
+check("sw.js cache v88 (SUA 06/11 v88: bump cache v87 -> v88); SUA 11/12 v294: cache v293->v294", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v335"));
 check("index.html không còn cache v86", !fs.readFileSync(path.join(DIR, "index.html"), "utf8").includes("ielts-cache-v86"));
 
 // ---------- 1. Ô gắn link trong khu Luyện nghe chung (EN, khách) ----------
@@ -200,7 +200,7 @@ check("Xóa: bấm lần 2 xóa thật, còn 3 link", w.eval("state.myLinks.leng
 
 // ---------- 12. Không đổi luật khác ----------
 const tabsNow = w.document.querySelectorAll("#appSidebarNav .home-navbtn").length; /* v182: 9 muc dieu huong o thanh ben (hang nut tren .tab da bo) */
-const tabsOld = (fs.readFileSync(path.join(DIR, "..", "backup-v87-pre", "index.html"), "utf8").match(/class="tab"/g) || []).length;
+const tabsOld = (fs.readFileSync(path.join(DIR, "..", "luu-tru-web-cu", "backup-v87-pre", "index.html"), "utf8").match(/class="tab"/g) || []).length;
 check("Số tab = 8 (v304 S1: gộp mypath vào roadmap — nav 9→8: home,roadmap,practice,review,native,games,mine,guide; G1: thêm tab Hướng dẫn so với bản v86 8 tab)", tabsNow === 8 && tabsOld === 8, "now=" + tabsNow + " old=" + tabsOld);
 
 console.log("\n" + total + " checks, " + fails + " FAIL");
