@@ -48,7 +48,7 @@ catch (e) { evalOk = false; evalErr = e.message; }
 check("app + 6 file g71 nạp được (eval sạch)", evalOk, evalErr);
 const RL = w.G71RongLua, L = RL && RL.logic, G71 = w.G71;
 check("G71RongLua + logic + 5 vùng tồn tại", !!RL && !!L && Array.isArray(RL.regions) && RL.regions.length === 5);
-check("sw.js CACHE_VERSION đã lên ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v337"'));
+check("sw.js CACHE_VERSION đã lên ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v338"'));
 
 /* ---- ctx ghi (recording stub): jsdom không có canvas 2D nên ghi lại mọi
    lệnh vẽ để kiểm nền + thời tiết + thẻ quái bằng hình ảnh thật (lệnh vẽ). ---- */
@@ -259,10 +259,22 @@ function countCalls(ctx, kind) { return ctx.calls.filter(function (c) { return c
     + " out[tk] = n + '/' + tot; }); state.track = 'en'; return JSON.stringify(out); })()");
   const rateObj = JSON.parse(rates);
   function rateNum(s) { const p = String(s).split("/"); return p[1] > 0 ? (+p[0]) / (+p[1]) : 0; }
-  check("kho cụm thật: EN/TC (col) và TP (câu ví dụ) phủ đa số; ZH tách được ít nhất 1 cụm",
-    rateNum(rateObj.en) >= 0.8 && rateNum(rateObj.tc) >= 0.8 && rateNum(rateObj.tp) >= 0.8
+  check("kho cụm thật: EN/TC (col) phủ đa số; ZH tách được ít nhất 1 cụm (SUA 29/12 v324: TP tách riêng 2 check dưới — 79 bộ mới chưa có ex nên không tính chung vào ngưỡng 80%)",
+    rateNum(rateObj.en) >= 0.8 && rateNum(rateObj.tc) >= 0.8
     && rateNum(rateObj.zh) > 0,
     "tỉ lệ cụm: " + rates);
+  /* SUA 29/12 v324: TP tách phạm vi — bộ cũ (chỉ số 0–459) pin phủ câu ví dụ bằng
+     đúng hàm phraseFor thật; 79 bộ mới (460–538) pin đúng 3.890 thẻ và 0 thẻ có ex
+     (thẻ mới chưa có ví dụ ex/exv — bổ sung sau theo quyết, KHÔNG bịa ví dụ).
+     Không hạ ngưỡng chung, không giấu số thiếu. */
+  const tpPhrase = w.eval("(function(){ var V = (typeof TP_VOCAB !== 'undefined' ? TP_VOCAB : _globalObject.TP_VOCAB); state.track = 'tp';"
+    + " function cnt(a, b) { var tot = 0, n = 0, exn = 0; for (var i = a; i <= b; i++) { (V[i].cards || []).forEach(function (c) { tot++; if (c.ex) exn++; var p = null; try { p = G71RongLua.logic.phraseFor({ w: c.w, vi: c.vi, ex: c.ex || '' }, []); } catch (e) {} if (p) n++; }); } return tot + '/' + n + '/' + exn; }"
+    + " var out = { old: cnt(0, 459), nw: cnt(460, 538) }; state.track = 'en'; return JSON.stringify(out); })()");
+  const tpPh = JSON.parse(tpPhrase);
+  check("SUA 29/12 v324: TP bộ cũ (0–459) phủ câu ví dụ 10293/10373 (phraseFor thật, ex ≥2 từ)",
+    tpPh.old === "10373/10293/10373", "cũ tot/phrase/withEx = " + tpPh.old);
+  check("SUA 29/12 v324: TP 79 bộ mới (460–538) đúng 3890 thẻ và 0 thẻ có ex (chưa có ví dụ, bổ sung sau)",
+    tpPh.nw === "3890/0/0", "mới tot/phrase/withEx = " + tpPh.nw);
   /* ZH: một cụm tách được thật — các đoạn đều có pinyin tra từ kho. */
   const zhEx = w.eval("(function(){ state.track = 'zh'; var pool = G71.pool();"
     + " for (var i = 0; i < pool.length; i++) { var ph = null;"
