@@ -8,10 +8,11 @@
    content-new.js + inline scripts trong index.html + g71_*.js tu BASE.
    Khong day live. */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const BASE = process.env.PROBE_BASE || __dirname;
-const ORIG = process.env.PROBE_ORIG || "/home/hatch/workspace/backup-v215-pre"; // SUA v215 4b: goc mac dinh = backup-v215-pre (v214 that, 368 muc); truoc day ORIG mac dinh = chinh nhap nen chay tren nhap da ap ra 17/18 (artifact harness, khong phai loi that).
+const ORIG = process.env.PROBE_ORIG || resolveBackupPath("/home/hatch/workspace/luu-tru-web-cu/backup-v215-pre"); // SUA v215 4b: goc mac dinh = backup-v215-pre (v214 that, 368 muc); truoc day ORIG mac dinh = chinh nhap nen chay tren nhap da ap ra 17/18 (artifact harness, khong phai loi that).
 const LIVE = process.env.PROBE_LIVE || "/home/hatch/workspace/ielts-rebuild";
 const htmlSrc = fs.readFileSync(path.join(BASE, "index.html"), "utf8");
 const configSrc = fs.readFileSync(path.join(LIVE, "config.js"), "utf8");

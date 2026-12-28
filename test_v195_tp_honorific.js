@@ -16,6 +16,7 @@
    Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v195_tp_honorific.js
    tại ~/workspace/ielts-rebuild/ */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
@@ -120,7 +121,7 @@ const EXPECTED_NEW = [
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333 (SUA v205: bump cache v204 -> v205; SUA 27/11 v263: bump cache v262 -> v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v333"') >= 0);
+  check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); A1 sw.js CACHE_VERSION = ielts-cache-v333 (SUA v205: bump cache v204 -> v205; SUA 27/11 v263: bump cache v262 -> v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v335"') >= 0);
   check("A2 không còn ielts-cache-v194 trong sw.js", swSrc.indexOf("ielts-cache-v194") < 0);
   const noW2v = ["index.html", "sw.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 3 file", noW2v);
@@ -132,7 +133,7 @@ const EXPECTED_NEW = [
   check("B1 TP_GRAMMAR.length = 325 (SUA 27/11 v263: +102 muc TOPIK con thieu; SUA v259: +73 muc TOPIK con thieu)", G.length === 325, "got " + G.length);
   const quizTotal = G.reduce((n, g) => n + (g.quiz || []).length, 0);
   check("B2 tổng quiz = 1950 (SUA 27/11 v263: +612; SUA v259: +438)", quizTotal === 1950, "got " + quizTotal);
-  const wB = loadWindow(null, path.join(BASE, "backup-v195-pre", "content-new.js"));
+  const wB = loadWindow(null, resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v195-pre", "content-new.js")));
   check("B3 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const GB = wB.__TPG;
   check("B4 backup TP_GRAMMAR.length = 86", GB.length === 86, "got " + GB.length);
@@ -268,7 +269,7 @@ const EXPECTED_NEW = [
   console.log("\n== F: lộ trình TP không đổi ==");
   {
     const st = ev(w, "TP_STAGES.reduce(function(n,s){return n+s.steps.length;},0)");
-    check("SUA 21/12 v311 run13-fix: tong 980->981; SUA 22/12 W1-A: 981->1001 (bo v428 vao chang 1, L-08 GĐ2); F1 TP_STAGES vẫn 1001 bước; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 27/11 v263: 540->817; SUA 29/11 v266 W6: +12 van hoa)", st === 1002, "got " + st);
+    check("SUA 27/12 v321: tong buoc TP 1002->1033 do 31 bo NIKL vao lo trinh; SUA 21/12 v311 run13-fix: tong 980->981; SUA 22/12 W1-A: 981->1001 (bo v428 vao chang 1, L-08 GĐ2); F1 TP_STAGES vẫn 1001 bước; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 27/11 v263: 540->817; SUA 29/11 v266 W6: +12 van hoa)", st === 1033, "got " + st);
     const hasNew = ev(w, "TP_STAGES.some(function(s){return s.steps.some(function(id){return /^g(8[6-9]|9[0-9]|1[01][0-9]|12[0-7])$/.test(id);});})");
     check("F2 lộ trình nay CO bước trỏ tới g86-g127 (SUA 27/11 v263: v263 đưa toàn bộ 305 mục ngữ pháp vào lộ trình, 28/203 -> 305/305 — g86-g127 Kinh ngữ/Thành ngữ nay cũng có bước)", hasNew);
   }

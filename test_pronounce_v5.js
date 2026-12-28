@@ -55,7 +55,7 @@ function check(name, cond, extra) {
 }
 
 (async () => {
-  await import(path.resolve("/home/hatch/workspace/english-web-standalone/supabase/functions/pronounce/index.ts"));
+  await import(path.resolve("/home/hatch/workspace/luu-tru-web-cu/english-web-standalone/supabase/functions/pronounce/index.ts")); /* SUA 27/12 v321: duong dan doi theo thu muc luu-tru-web-cu (parent doi 27/12) */
   if (!handler) { console.log("FAIL: khong bat duoc Deno.serve handler"); process.exit(1); }
 
   // 1. EN mac dinh (khong gui language): giu hanh vi v4.

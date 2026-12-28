@@ -5,6 +5,7 @@
    hàm/đường điều hướng/icon/thứ tự. Bản đồ âm + Hồ sơ học của tôi giữ nguyên.
    Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v196_sidebar_labels.js */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const crypto = require("crypto");
 const { JSDOM } = require("jsdom");
 const BASE = "/home/hatch/workspace";
@@ -14,7 +15,7 @@ const htmlSrc = fs.readFileSync(BASE + "/ielts-rebuild/index.html", "utf8");
 const configSrc = fs.readFileSync(BASE + "/ielts-rebuild/config.js", "utf8");
 const contentSrc = fs.readFileSync(BASE + "/ielts-rebuild/content.js", "utf8");
 const contentNewSrc = fs.readFileSync(BASE + "/ielts-rebuild/content-new.js", "utf8");
-const contentNewBak = fs.readFileSync(BASE + "/backup-v197-pre/content-new.js", "utf8"); /* v197: baseline doi sang live v196 (backup-v197-pre); v197 chi append 4 khoi patch vao cuoi content-new.js */
+const contentNewBak = fs.readFileSync(resolveBackupPath(BASE + "/luu-tru-web-cu/backup-v197-pre/content-new.js"), "utf8"); /* v197: baseline doi sang live v196 (backup-v197-pre); v197 chi append 4 khoi patch vao cuoi content-new.js */
 const g71Src = ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js"]
   .map(function (f) { return fs.readFileSync(BASE + "/ielts-rebuild/" + f, "utf8"); });
 const swSrc = fs.readFileSync(BASE + "/ielts-rebuild/sw.js", "utf8");
@@ -46,7 +47,7 @@ try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const 
 try { var __sk183 = w.document.querySelector("#onbSkip"); if (__sk183) __sk183.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; saveState();");
 
-check("sw.js CACHE_VERSION đã lên ielts-cache-v333 (SUA 20/11 v226: bump cache v225 -> v226); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v333"') >= 0);
+check("sw.js CACHE_VERSION đã lên ielts-cache-v333 (SUA 20/11 v226: bump cache v225 -> v226); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v335"') >= 0);
 check("không còn chuỗi cấm (QT-09)", (htmlSrc + contentNewSrc + swSrc).indexOf("Wav" + "2Vec2") < 0);
 
 /* ---- 1. HOME_NAV_MAP: 9 nhãn mới đúng thứ tự, target/kind không đổi ---- */

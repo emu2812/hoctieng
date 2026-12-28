@@ -27,6 +27,7 @@
    Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v226_toeic_vocab.js
    tai ~/workspace/ielts-rebuild/ */
 const fs = require("fs");
+const { resolveBackupPath } = require("./backup_path.js"); /* GA-fix v321: duong dan backup kep (VM luu-tru-web-cu / GA repo) */
 const path = require("path");
 const { JSDOM } = require("jsdom");
 const DIR = "/home/hatch/workspace/ielts-rebuild";
@@ -155,7 +156,7 @@ const DUP2 = ["productive", "aware", "constantly"]; // trung 2 bai, chi viet 1 t
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v333"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v335"') >= 0);
   check("A2 không còn ielts-cache-v225 trong sw.js", swSrc.indexOf("ielts-cache-v225") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
@@ -192,7 +193,7 @@ const DUP2 = ["productive", "aware", "constantly"]; // trung 2 bai, chi viet 1 t
   check("B13 0 trùng w chính xác với 4350 thẻ kho cũ", overlap.length === 0, overlap.join(","));
   let useErr = 0; V.forEach(s => s.cards.forEach(c => { if (c.use && c.err) useErr++; }));
   check("SUA 26/12 v320: 6.227->6.228 do +1 the tour (V-US9); B14 use+err toàn kho TC = 6228 (SUA 24/12 v316: 3411->6227 do WR-TC dien use/err cho 2.816 the; sau TC 6.227/6.227; do lai runtime, khop GA run 51525169044 dem duoc 6227) (SUA 23/12 v315 F5a: 3.410->3.411 do +1 the railway co use+err) (SUA 20/12 v308 Đợt C C2: 3338->3410 do +72 thẻ mới đều có use+err; SUA 20/12 v308 Dot B (integrator): 3681->3338 do xoa 343 the trung deu co use+err, do lai runtime use&&err=3338; SUA 19/12 v308: 2657->3681, +1024 the co ca use+err Dot A v308; 300 cũ + 425 mới v226 + 200 mới v235 + 614 mới v236 + 56 mới v242 + 51 mới v280 + 6 mới v281 + 4 mới v284) (SUA 05/12 v284: 1652->1656 do 4 the moi bo 380 deu co use+err); SUA 06/12 v285: 1656->1658 do +2 the moi deu co use+err (v285-008/022); SUA 14/12 v301 WR-TC: 1658->2657 (+999 the sau, bo idx 356 straw; do that got 2657)", useErr === 6228, "got " + useErr);
-  const wB = loadWindow(null, path.join(BASE, "backup-v226-pre", "content-new.js"));
+  const wB = loadWindow(null, resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v226-pre", "content-new.js")));
   check("B15 backup pre-v226 load không lỗi", !wB.__evalErr, wB.__evalErr);
   const VB = wB.__TCV;
   check("B16 backup TC_VOCAB.length = 290", VB.length === 290, "got " + VB.length);
