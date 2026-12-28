@@ -86,7 +86,7 @@ function navLabels(w) { return qa(w, "#appSidebarNav .home-navbtn").map(b => nor
 
 (async function () {
   /* ---------- C0. Cache + chuỗi cấm ---------- */
-  check("C0-cache-v182; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v338"') >= 0, "sw.js phải bump ielts-cache-v201");
+  check("C0-cache-v182; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v339"') >= 0, "sw.js phải bump ielts-cache-v201");
   check("C0-no-wav2vec2 (QT-09)", htmlSrc.indexOf("Wav" + "2Vec2") < 0 && cnSrc.indexOf("Wav" + "2Vec2") < 0, "không có chuỗi cấm trong index/content-new");
   check("C0-no-hoc-xong-data", cnSrc.indexOf("Học xong:") < 0, "content-new không còn tiền tố Học xong:");
 
@@ -98,11 +98,11 @@ function navLabels(w) { return qa(w, "#appSidebarNav .home-navbtn").map(b => nor
     check("A2-no-tab-class", qa(w, ".tab").length === 0, "không còn nút .tab nào");
     await seedGuest(w);
     const labels = navLabels(w);
-    check("A3-sidebar-8-muc (SUA v304 S1: bo tab Lo trinh ca nhan)", labels.length === 8, "sidebar phải có 8 mục, có " + labels.length + ": " + JSON.stringify(labels));
+    check("A3-sidebar-9-muc (SUA v304 S1: bo tab Lo trinh ca nhan; SUA v325: them Thi tran 3D)", labels.length === 9, "sidebar phải có 9 mục, có " + labels.length + ": " + JSON.stringify(labels));
     /* SUA v267 TRIAGE-B: thu tu menu theo lenh Bui chot 20:24 27/11 (Lo trinh ca nhan
        thu 2, Hoi thoai AI truoc Tro choi) — pin cu theo thu tu v113. */
-    check("A4-sidebar-labels (SUA v304 S1: khong con Lo trinh ca nhan)", JSON.stringify(labels) === JSON.stringify(["🏠Bắt đầu", "🗺️Thế giới cấp độ", "🎧Luyện tập", "🔁Ôn tập", "🗣️Luyện nói với AI", "🎮Trò chơi", "👤Hồ sơ của tôi", "📖Trợ giúp"]), "nhãn sidebar: " + JSON.stringify(labels));
-    const tabs = ["home", "roadmap", "practice", "review", "native", "games", "mine", "guide"]; // SUA v304 S1: bo mypath
+    check("A4-sidebar-labels (SUA v304 S1: khong con Lo trinh ca nhan; SUA v325: them Thi tran 3D)", JSON.stringify(labels) === JSON.stringify(["🏠Bắt đầu", "🗺️Thế giới cấp độ", "🏘️Thị trấn 3D", "🎧Luyện tập", "🔁Ôn tập", "🗣️Luyện nói với AI", "🎮Trò chơi", "👤Hồ sơ của tôi", "📖Trợ giúp"]), "nhãn sidebar: " + JSON.stringify(labels));
+    const tabs = ["home", "roadmap", "town", "practice", "review", "native", "games", "mine", "guide"]; // SUA v304 S1: bo mypath; SUA v325: them town
     let navOk = true, navBad = "";
     for (let i = 0; i < tabs.length; i++) {
       const b = qa(w, "#appSidebarNav .home-navbtn")[i];
@@ -132,8 +132,8 @@ function navLabels(w) { return qa(w, "#appSidebarNav .home-navbtn").map(b => nor
     check("B4-arrow-text-dong", norm(btn.textContent) === "»", "lúc thu gọn mũi tên là », có " + norm(btn.textContent));
     check("B5-luu-trang-thai", w.localStorage.getItem("ielts_sb_collapsed") === "1", "trạng thái co phải được nhớ");
     const navBtns = qa(w, "#appSidebarNav .home-navbtn");
-    check("B6-co-van-bam-duoc (SUA v304 S1: 8 nut)", navBtns.length === 8, "co lại vẫn đủ 8 nút bấm");
-    navBtns[2].click(); await wait(90); /* SUA v304 S1: Luyen tap o vi tri 2 (0 Bat dau, 1 The gioi, 2 Luyen tap) */
+    check("B6-co-van-bam-duoc (SUA v304 S1: 8 nut; SUA v325: 9 nut)", navBtns.length === 9, "co lại vẫn đủ 9 nút bấm");
+    navBtns[3].click(); await wait(90); /* SUA v304 S1: Luyen tap o vi tri 2 (0 Bat dau, 1 The gioi, 2 Luyen tap); SUA v325: Luyen tap o vi tri 3 vi them Thi tran 3D */
     check("B7-co-van-chuyen-muc", ev(w, "curTab") === "practice", "co lại bấm Luyện tập vẫn mở đúng, curTab=" + ev(w, "curTab"));
     btn.click(); await wait(60);
     check("B8-bam-nua-mo-lai", !w.document.body.classList.contains("sidebar-collapsed") && norm(btn.textContent) === "«", "bấm nữa mở rộng lại");
