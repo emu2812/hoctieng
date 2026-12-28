@@ -143,7 +143,7 @@ check("zh-mock-w6-01: passage truyen ke ~1.000 chu Han (900-1050)", w6 && hanCou
 check("zh-mock-w6-01: model chi thuat lai (khong 我认为/首先/总之)", w6 && !/我认为|首先|总之/.test(w6.model));
 
 // ---------- 8. sw.js ----------
-check("sw.js: ielts-cache-v333 dung 1 lan (SUA 04/12 v281: cache v280->v281)", (swSrc.match(/ielts-cache-v336/g) || []).length === 1);
+check("sw.js: ielts-cache-v333 dung 1 lan (SUA 04/12 v281: cache v280->v281)", (swSrc.match(/ielts-cache-v337/g) || []).length === 1);
 check("sw.js: khong con ielts-cache-v304 (SUA 04/12 v281: cache v280->v281)", (swSrc.match(/ielts-cache-v304/g) || []).length === 0);
 
 console.log("TOTAL:", total, "FAIL:", fails);
