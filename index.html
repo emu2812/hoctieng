@@ -6046,7 +6046,10 @@ function openLesson(l) { examTimerStop(); examPartTimerStop(); speakTimerStop();
    ke tiep chua xong; (c) het buoc thi nut "Bai tiep theo" sang buoc ke tiep
    trong buoi — khong hien danh sach chon bai giua cac buoc. */
 function entryBandFor(part, firstN, total) {
-  if (part === "zero") return firstN >= 5 ? "Band 2,0" : "Band 0";
+  if (part === "zero") { /* FIX-T5VIDEO 27/12: 1-4/6 dung -> Band 1,0 (biet vai tu roi rac,
+     mo ta IELTS Band 1); chi 0/6 moi la Band 0. Truoc day 4/6 van la Band 0, trai
+     quy uoc RB_BAND_NOTE "Band 0 nghia la khong lam bai". */
+    if (firstN >= 5) return "Band 2,0"; if (firstN >= 1) return "Band 1,0"; return "Band 0"; }
   if (part === "trial") {
     /* v303 L-01: bai 16 cau chi xep trong dai Band 5,0-7,5+; duoi 8/16
        (duoi 50%) thi KHONG gan Band 5,0 — tra ve co hieu de man ket qua
@@ -25394,11 +25397,11 @@ function chapterTestOpen(band) {
 function chapterTestQuestions(band) {
   var parts = [], gQs = [], rQs = [], lQs = [];
   CONTENT.grammar.forEach(function (g) { if (normBandStr(g.level) === band) (g.quiz || []).forEach(function (q) { gQs.push(q); }); });
-  if (gQs.length) parts.push({ name: "Ngữ pháp", qs: gQs.slice(0, 10) });
+  if (gQs.length) parts.push({ name: "Ngữ pháp", qs: fcShuffle(gQs.slice()).slice(0, 10) }); /* FIX-T5VIDEO 27/12: xao trong phan truoc khi lay 10 cau — lam lai khong trung y het bai cu */
   CONTENT.reading.forEach(function (r) { if (normBandStr(r.level) === band) (r.questions || []).forEach(function (q) { rQs.push(q); }); });
-  if (rQs.length) parts.push({ name: "Đọc", qs: rQs.slice(0, 10) });
+  if (rQs.length) parts.push({ name: "Đọc", qs: fcShuffle(rQs.slice()).slice(0, 10) }); /* FIX-T5VIDEO 27/12: nhu tren */
   CONTENT.listeningPlus.forEach(function (r) { if (normBandStr(r.band) === band) (r.questions || []).forEach(function (q) { lQs.push(q); }); });
-  if (lQs.length) parts.push({ name: "Nghe dài", qs: lQs.slice(0, 10) });
+  if (lQs.length) parts.push({ name: "Nghe dài", qs: fcShuffle(lQs.slice()).slice(0, 10) }); /* FIX-T5VIDEO 27/12: nhu tren */
   return parts;
 }
 /* ROADMAP-N10: can-do cuoi chuong — hien khi qua kiem tra cuoi chuong. */
@@ -37548,7 +37551,7 @@ function zhChapterTestOpen(stage) { var c = zhChapterTestCount(stage); return c.
 function zhChapterTestPassed(stage) { return !!((state.zhChapterTestDone || {})[stage]); }
 function zhChapterTestQuestions(stage) {
   var parts = [];
-  var grams = (ZH_GRAMMAR || []).filter(function (g) { return g.stage === stage; });
+  var grams = fcShuffle((ZH_GRAMMAR || []).filter(function (g) { return g.stage === stage; }).slice()); /* FIX-T5VIDEO 27/12: xao thu tu bai truoc round-robin — lam lai doi thanh phan cau */
   var gQs = [];
   for (var r = 0; gQs.length < 10; r++) {
     var added = false;
@@ -37556,13 +37559,13 @@ function zhChapterTestQuestions(stage) {
     if (!added) break;
   }
   if (gQs.length) parts.push({ name: "Ngữ pháp", qs: gQs });
-  var reads = (ZH_READING || []).filter(function (x) { return x.stage === stage; });
+  var reads = fcShuffle((ZH_READING || []).filter(function (x) { return x.stage === stage; }).slice()); /* FIX-T5VIDEO 27/12: nhu tren */
   var rQs = [];
   reads.forEach(function (x) { if ((x.questions || [])[0]) rQs.push((x.questions || [])[0]); });
   reads.forEach(function (x) { if ((x.questions || [])[1]) rQs.push((x.questions || [])[1]); });
   rQs = rQs.slice(0, 10);
   if (rQs.length) parts.push({ name: "Đọc", qs: rQs, passages: reads });
-  var listens = (ZH_LISTENING || []).filter(function (x) { return x.stage === stage; });
+  var listens = fcShuffle((ZH_LISTENING || []).filter(function (x) { return x.stage === stage; }).slice()); /* FIX-T5VIDEO 27/12: nhu tren */
   var lQs = [];
   listens.forEach(function (x) { if ((x.questions || [])[0]) lQs.push((x.questions || [])[0]); });
   listens.forEach(function (x) { if ((x.questions || [])[1]) lQs.push((x.questions || [])[1]); });
@@ -41309,7 +41312,8 @@ function t5OpenCheck(app, m, id, back, skipBanner) {
   if (fin) fin.onclick = function () {
     var total = qs.length, score = st.score;
     t5CheckStore()[id] = { score: score, total: total, at: Date.now() };
-    t5MarkDone(id);
+    if (score / total >= 0.8) t5MarkDone(id); /* FIX-T5VIDEO 27/12: chi ghi xong khi qua moc 80%
+       (nhu chapterTest EN/ZH chi ghi done khi qua); truoc day lam xong du 0 diem van ghi done. */
     saveState();
     var rev = '<section class="card"><p class="eyebrow">LỚP IELTS 0–3 · KIỂM TRA CUỐI TUẦN ' + (weekIdx + 1) + '</p><h2>Kết quả: ' + score + '/' + total + '</h2>'
       + '<p>' + (score === total ? 'Xuất sắc — đúng hết! 🎉' : score / total >= 0.8 ? 'Tốt lắm — đã qua mốc 80%!' : 'Chưa qua mốc 80% — xem lại các câu sai bên dưới rồi làm lại khi xong 80% bước học của tuần.') + '</p>'

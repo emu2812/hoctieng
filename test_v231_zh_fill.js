@@ -10,7 +10,7 @@
    SUA 23/11 v243: kho them 842 the gfl (843 chen - 1 the 有些 trung bo 269 da xoa): B2 9.646 the,
    B4 50 bo lap = 20 + so the v243 cua bo do, C1 1.110 the gfl, C3 gfl phai nam trong TAT CA cap GF
    cua tu (gf_level.json chi giu 1 cap/tu nen sai voi tu da cap), C4 chuan hoa dau nhay cong/thang +
-   ngoai le 2 muc GF ghi sai dau (背包 bèibāo, 薪水 xīnshuǐ), C5 ngoai le 过 guo (thanh nhe, khong dau),
+   ngoai le 1 muc GF ghi sai dau (薪水 xīnshuǐ; SUA 28/12 v322 S1-ZH2: 背包 da sua theo GF nen khong con ngoai le), C5 ngoai le 过 guo (thanh nhe, khong dau),
    D1 the N dich them so the v243 cua bo do, E1 het trung 有些 sau khi xoa the moi.
    Chay: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v231_zh_fill.js
    tai ~/workspace/ielts-rebuild */
@@ -67,8 +67,8 @@ function gfPyForms(p) {
 }
 
 /* (A) Cache + chuoi cam. */
-check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v335"/.test(swSrc));
-check("A2 sw.js chi co 1 ten cache v269 (khong con v268); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v335/g) || []).length === 1);
+check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v336"/.test(swSrc));
+check("A2 sw.js chi co 1 ten cache v269 (khong con v268); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v336/g) || []).length === 1);
 check("A3 khong co chuoi cam Wav2Vec2", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0 && (contentNewSrc.match(/Wav2Vec2/g) || []).length === 0);
 
 const w = makeWindow(path.join(DIR, "content-new.js"));
@@ -111,10 +111,10 @@ gflCards.forEach(({ setIdx, c }) => {
     if (!levels.includes(c.gfl)) badGfl.push(setIdx + ":" + c.han + " gfl=" + c.gfl + " != GF " + JSON.stringify(levels));
   }
   if (gfEntries) {
-    /* SUA 23/11 v243: chuan hoa dau nhay cong (GF) / thang (the) truoc khi so; ngoai le 2 muc GF ghi sai dau da sua dung co can cu. */
+    /* SUA 23/11 v243: chuan hoa dau nhay cong (GF) / thang (the) truoc khi so; ngoai le 1 muc GF ghi sai dau da sua dung co can cu (SUA 28/12 v322: 背包 da sua theo GF, chi con 薪水). */
     const normQ = s => String(s).replace(/[\s∥]+/g, "").replace(/[’‘]/g, "'");
     const pys = gfEntries.flatMap(e => gfPyForms(e[1]).map(normQ));
-    const PY_FIX_V243 = { "背包": "bèibāo", "薪水": "xīnshuǐ", "一会儿": "yīhuìr", "一下儿": "yīxiàr" }; /* GF ghi bēibāo/xīnshui; tu dien + the anh em: bèibāo/xīnshuǐ; SUA v268 I-1d: GF ghi 一会儿 yíhuìr / 一下儿 yíxiàr theo bien dieu, runtime viet thanh goc yīhuìr/yīxiàr theo luat parent */
+    const PY_FIX_V243 = { "薪水": "xīnshuǐ", "一会儿": "yīhuìr", "一下儿": "yīxiàr" }; /* SUA 28/12 v322 S1-ZH2: bo 背包 khoi ngoai le — web da sua bèibāo -> bēibāo, khop GF; GF ghi xīnshui; tu dien + the anh em: xīnshuǐ; SUA v268 I-1d: GF ghi 一会儿 yíhuìr / 一下儿 yíxiàr theo bien dieu, runtime viet thanh goc yīhuìr/yīxiàr theo luat parent */
     if (!pys.includes(normQ(c.pinyin)) && PY_FIX_V243[c.han] !== c.pinyin) badPy.push(setIdx + ":" + c.han + " " + c.pinyin + " != GF " + JSON.stringify(pys));
   }
   /* SUA 23/11 v243: ngoai le 过 guo — tro tu kinh nghiem, thanh nhe, khong dau thanh (GF L2). */

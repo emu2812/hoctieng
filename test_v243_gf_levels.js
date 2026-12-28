@@ -15,7 +15,7 @@
 //   remap tien trinh hoc vien o 4 bo vua nhan the moi vua co the append-luc-load.
 // Noi dung TU SOAN 100%, day bang tieng Viet; pinyin doi chieu GF + the anh em
 //   + tu dien chuan (4 khac biet thanh dieu so voi GF deu la sua dung co can cu:
-//   实际上 shíjìshang, 位置 wèizhi (thanh nhe), 背包 bèibāo, 薪水 xīnshuǐ).
+//   实际上 shíjìshang, 位置 wèizhi (thanh nhe), 薪水 xīnshuǐ). SUA 28/12 v322 S1-ZH2: 背包 da sua bèibāo -> bēibāo theo GF, khong con khac GF.
 // Kiem: (a) zhVocab 441 bo, runtime 9.646 the (file 9.428 + 216 append), gfl
 //   1.110 the (0:38, 1:107, 2:263, 3:269, 4:209, 5:143, 6:81), so the theo cap
 //   L1 681, L2 933, L3 1318, L4 1768, L5 2263, L6 2683;
@@ -158,15 +158,15 @@ check("E1 842/842 the moi co mat trong runtime zhVocab dung bo + gfl (SUA 05/12 
 check("E2 风 co the o bo HSK1 (GF-L1)", hasAtLevel("风", 1));
 check("E3 钱 co the o bo HSK1 (GF-L1)", hasAtLevel("钱", 1));
 check("E4 花 co the o ca 3 cap GF (L1 N, L2 V, L4 A)", hasAtLevel("花", 1) && hasAtLevel("花", 2) && hasAtLevel("花", 4));
-check("E5 背包 co the o bo HSK5, pinyin bèibāo (khong phai bēibāo cua GF)",
-  (zv[142].cards || []).some(c => c.han === "背包" && c.pinyin === "bèibāo" && c.gfl === 5));
+check("E5 背包 co the o bo HSK5, pinyin bēibāo (SUA 28/12 v322 S1-ZH2: theo GF 0025-2021 + HSK大纲2025 + 汉典; truoc day web day sai bèibāo)",
+  (zv[142].cards || []).some(c => c.han === "背包" && c.pinyin === "bēibāo" && c.gfl === 5));
 
 // ---- (f) cache v243 (safe negative form) ----
 const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
 const nV244 = (swSrc.match(/ielts-cache-v244/g) || []).length;
-const nV267 = (swSrc.match(/ielts-cache-v335/g) || []).length;
+const nV267 = (swSrc.match(/ielts-cache-v336/g) || []).length;
 check("F sw.js CACHE_VERSION = ielts-cache-v333 (phu dinh an toan: v244 === 0 && v267 === 1); SUA 11/12 v294: cache v293->v294",
-  swSrc.includes('"ielts-cache-v335"') && nV244 === 0 && nV267 === 1, "v244=" + nV244 + " v267=" + nV267);
+  swSrc.includes('"ielts-cache-v336"') && nV244 === 0 && nV267 === 1, "v244=" + nV244 + " v267=" + nV267);
 
 // ---- (g) migration ----
 check("G1 migrateZhFill243 ton tai tren window", typeof w.eval("migrateZhFill243") === "function");

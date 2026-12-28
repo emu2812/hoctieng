@@ -174,7 +174,7 @@ TC.forEach(s => s.cards.forEach(c => { const k = c.w.toLowerCase(); if (tcSeen[k
 check("TC: 1 headword trung (stack); SUA 06/12 v285: trung 1 co chu y: stack danh/dong (v285-008)", tcDup.length === 1 && tcDup[0] === "stack", "dup: " + tcDup.join(","));
 
 // ---------- 8. sw.js ----------
-check("sw.js: ielts-cache-v333 dung 1 lan", (swSrc.match(/ielts-cache-v335/g) || []).length === 1);
+check("sw.js: ielts-cache-v333 dung 1 lan", (swSrc.match(/ielts-cache-v336/g) || []).length === 1);
 check("sw.js: khong con ielts-cache-v304", (swSrc.match(/ielts-cache-v304/g) || []).length === 0);
 
 console.log("TOTAL:", total, "FAIL:", fails);

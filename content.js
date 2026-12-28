@@ -42621,7 +42621,7 @@ const CONTENT = {
     "significant",
     "funny",
     "quick"
-   ],
+   , "tiny"],
    "a": 0,
    "why": "'Significant' là từ học thuật thay cho 'important' - cặp paraphrase kinh điển trong IELTS."
   },
@@ -42632,7 +42632,7 @@ const CONTENT = {
     "has",
     "have",
     "are"
-   ],
+   , "were"],
    "a": 0,
    "why": "Chủ ngữ 'The number' là số ít → 'has increased'."
   },
@@ -42643,7 +42643,7 @@ const CONTENT = {
     "Giá cao ban đầu",
     "Trọng lượng nặng",
     "Tuổi thọ ngắn"
-   ],
+   , "Chi phí lắp đặt thấp"],
    "a": 0,
    "why": "'initially expensive' - ban đầu đắt; cụm nhượng bộ although báo hiệu ý đối lập."
   },
@@ -42654,7 +42654,7 @@ const CONTENT = {
     "It is widely believed that urban areas are overpopulated.",
     "Cities are believed by people crowded.",
     "Many people think cities crowd."
-   ],
+   , "It is widely believed that cities are too crowd."],
    "a": 0,
    "why": "Paraphrase chuẩn IELTS: bị động tường thuật 'It is widely believed that...' + từ đồng nghĩa 'urban areas', 'overpopulated'."
   },
@@ -42665,7 +42665,7 @@ const CONTENT = {
     "The data suggests that the policy may have contributed to the decline.",
     "The data proves the policy caused the decline.",
     "Everyone knows the policy failed."
-   ],
+   , "The data definitely shows that the policy caused the decline."],
    "a": 0,
    "why": "'suggests' + 'may have contributed' là hedging - tránh khẳng định tuyệt đối, đặc trưng band 7+."
   },
@@ -42676,7 +42676,7 @@ const CONTENT = {
     "It was the lack of funding that forced the project to stop.",
     "The lack of funding it was that stopped the project.",
     "That forced the project to stop was the lack of funding it."
-   ],
+   , "It is the lack of funding that force the project to stop."],
    "a": 0,
    "why": "Câu chẻ: It + be + phần nhấn mạnh + that... - cấu trúc ghi điểm band cao."
   },
@@ -42687,7 +42687,7 @@ const CONTENT = {
     "make",
     "do",
     "give"
-   ],
+   , "have"],
    "a": 0,
    "why": "'Make a decision' là collocation cố định trong tiếng Anh, nghĩa là đưa ra quyết định. Không nói 'do a decision' hay 'give a decision' trong trường hợp này."
   },
@@ -42698,7 +42698,7 @@ const CONTENT = {
     "Tăng dần từ 24% lên 38%",
     "Giảm dần từ 38% xuống 24%",
     "Giữ nguyên ở mức 38% trong suốt giai đoạn"
-   ],
+   , "Tăng dần từ 38% lên 24%"],
    "a": 1,
    "why": "Động từ 'fell' nghĩa là giảm, và số liệu đi từ 38% xuống 24% nên đây là xu hướng giảm dần. 'Steadily' cho biết mức giảm diễn ra đều đặn."
   },
@@ -42709,7 +42709,7 @@ const CONTENT = {
     "The glass is recycle after it is collected from homes.",
     "The workers are sorting the bottles by colour at this stage.",
     "The bottles are sorted by colour before being washed."
-   ],
+   , "The bottles are sorting by colour before being washed."],
    "a": 2,
    "why": "Câu bị động đúng có dạng 'are + quá khứ phân từ' - 'are sorted'. Câu thứ hai sai vì 'recycle' chưa chia ở dạng quá khứ phân từ, còn câu thứ ba là câu chủ động nên không phù hợp để mô tả quy trình."
   },
@@ -42720,7 +42720,7 @@ const CONTENT = {
     "A considerable number of researchers",
     "A considerable amount of researchers",
     "Much researchers"
-   ],
+   , "Many of researchers"],
    "a": 0,
    "why": "'A considerable number of' đi với danh từ đếm được số nhiều như 'researchers'. 'Amount of' chỉ dùng với danh từ không đếm được, còn 'much' cũng không đi trực tiếp với danh từ đếm được số nhiều như vậy."
   },
@@ -42731,7 +42731,7 @@ const CONTENT = {
     "Exercise is only beneficial for the body and has little effect on the mind.",
     "Engaging in physical activity on a regular basis enhances people's overall health, both physically and mentally.",
     "People should exercise regularly because doctors always recommend it."
-   ],
+   , "Regular exercise improves only mental well-being and physical health is not affected."],
    "a": 1,
    "why": "Câu đúng thay 'regular exercise' bằng 'engaging in physical activity on a regular basis' và 'improves' bằng 'enhances', đồng thời giữ đủ cả hai ý sức khỏe thể chất và tinh thần. Câu đầu đổi ngược ý, câu cuối thêm thông tin 'doctors recommend' không có trong câu gốc."
   },
@@ -42742,7 +42742,7 @@ const CONTENT = {
     "Not only she speaks three languages, but also she plays the piano well.",
     "Not only does she speaks three languages, but she also plays the piano well.",
     "Not only does she speak three languages, but she also plays the piano well."
-   ],
+   , "Not only does she speaking three languages, but she also plays the piano well."],
    "a": 2,
    "why": "Khi 'Not only' đứng đầu câu, phải đảo trợ động từ lên trước chủ ngữ: 'does she speak'. Sau 'does', động từ chính giữ dạng nguyên thể 'speak', nên câu dùng 'speaks' là sai."
   },
@@ -42753,7 +42753,7 @@ const CONTENT = {
     "bowl",
     "glass",
     "piece"
-   ],
+   , "plate"],
    "a": 1,
    "why": "Vì nước uống đựng trong cốc thủy tinh gọi là a glass of water trong giao tiếp hằng ngày."
   },
@@ -42764,7 +42764,7 @@ const CONTENT = {
     "6 giờ sáng",
     "6 giờ 30 sáng",
     "5 giờ 30 sáng"
-   ],
+   , "5 giờ sáng"],
    "a": 2,
    "why": "Vì xe khởi hành lúc sáu giờ và hành khách phải có mặt trước ba mươi phút nên chị Hoa cần đến lúc năm giờ ba mươi sáng."
   },
@@ -42775,7 +42775,7 @@ const CONTENT = {
     "make",
     "do",
     "give"
-   ],
+   , "take"],
    "a": 0,
    "why": "Vì make a difference là cụm cố định nghĩa là tạo ra thay đổi rõ rệt."
   },
@@ -42786,7 +42786,7 @@ const CONTENT = {
     "No sooner we had sat down than the phone rang.",
     "No sooner had we sat down than the phone rang.",
     "No sooner had we sat down when the phone rang."
-   ],
+   , "No sooner had we sat down then the phone rang."],
    "a": 1,
    "why": "Vì No sooner đứng đầu câu phải đảo had lên trước chủ ngữ và vế sau dùng than."
   }
