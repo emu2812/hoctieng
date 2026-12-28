@@ -194,7 +194,7 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
     fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("assets/ronglua/rung-1.jpg") >= 0
     && fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("assets/ronglua/rung-3.jpg") >= 0);
   check("cache (e4): sw.js đã bump ielts-cache-v333; SUA 11/12 v294: cache v293->v294",
-    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v335"') >= 0);
+    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v336"') >= 0);
 
   console.log("----");
   console.log("V114-TRAIL: " + pass + " PASS, " + fail + " FAIL");

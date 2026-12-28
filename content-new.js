@@ -105541,7 +105541,7 @@ var _g = ZH_GRAMMAR.filter(function (x) { return x.id === "s4-ruguo"; })[0]; if 
 var _g = ZH_GRAMMAR.filter(function (x) { return x.id === "s4-ruguo"; })[0]; if (_g) _g.quiz.push({ "q": "“如果身体不舒服，就早点儿休息” nghĩa là gì?", "o": ["Nếu cơ thể không khỏe thì nghỉ sớm một chút", "Tuy cơ thể không khỏe nhưng vẫn làm việc", "Vì cơ thể không khỏe nên phải làm việc", "Không những cơ thể không khỏe mà còn phải làm việc"], "a": 0, "why": "如果 nêu điều kiện không khỏe, 就 nêu kết quả nghỉ sớm." });
 var _g = ZH_GRAMMAR.filter(function (x) { return x.id === "s4-ruguo"; })[0]; if (_g) _g.quiz.push({ "q": "Câu nào dùng 如果…就 đúng?", "o": ["如果他不来，我们就先开始", "如果他不来，我们但是先开始", "如果他不来，我们而且先开始", "如果他不来，我们因为先开始"], "a": 0, "why": "如果 nêu điều kiện, 就 nêu kết quả ở vế sau." });
 var _g = ZH_GRAMMAR.filter(function (x) { return x.id === "s4-ruguo"; })[0]; if (_g) _g.quiz.push({ "q": "Câu nào dùng 如果…就 đúng để nói điều kiện?", "o": ["如果你累了，就休息一下", "如果你累了，但是休息一下", "如果你累了，而且休息一下", "如果你累了，因为休息一下"], "a": 0, "why": "如果…就: nếu mệt thì nghỉ một chút." });
-// s4-ba: đã có 2, thêm 4.
+// s4-ba: đã có 3, thêm 4.
 var _g = ZH_GRAMMAR.filter(function (x) { return x.id === "s4-ba"; })[0]; if (_g) _g.quiz.push({ "q": "Chọn câu chữ 把 viết đúng:", "o": ["我把房间打扫干净了", "我把房间打扫", "我打扫把房间干净了", "我房间把打扫干净了"], "a": 0, "why": "把 + 房间 + 打扫 + 干净了: đồ vật trước động từ, sau động từ có kết quả." });
 var _g = ZH_GRAMMAR.filter(function (x) { return x.id === "s4-ba"; })[0]; if (_g) _g.quiz.push({ "q": "“妈妈把衣服洗干净了” nghĩa là gì?", "o": ["Mẹ đã giặt quần áo sạch rồi", "Mẹ đã mua quần áo mới rồi", "Quần áo đã giặt sạch cho mẹ", "Mẹ đã phơi quần áo rồi"], "a": 0, "why": "把衣服洗干净了: giặt quần áo cho sạch rồi." });
 var _g = ZH_GRAMMAR.filter(function (x) { return x.id === "s4-ba"; })[0]; if (_g) _g.quiz.push({ "q": "Điền chỗ trống: 请把门___。", "o": ["关上", "关", "上关", "在关"], "a": 0, "why": "Sau động từ phải có thêm thành phần như 上: 把门关上 mới đủ nghĩa." });
@@ -151735,7 +151735,7 @@ var ZH_VOCAB_EXPAND11 = [
   {"han":"退票","pinyin":"tuìpiào","vi":"trả vé; hoàn vé","col":"办理退票","ex":"行程改变了，我去车站办理退票。","exv":"Lịch trình thay đổi, tôi ra ga làm thủ tục trả vé.","use":"退票 là động từ ly hợp, có thể nói '退了票' (đã trả vé); thường dùng với vé xe và vé máy bay. Ôn xoắn ốc: đã học ở bộ “HSK4 — Du lịch và khách sạn (2)” — ôn lại, không phải từ mới.","err":"退票 là trả lại vé; '改签' (đổi vé) là đổi thời gian mà không trả vé, đừng nhầm.","gfl":6},
   {"han":"行程","pinyin":"xíngchéng","vi":"lịch trình","col":"安排行程","ex":"导游帮我们安排了三天的行程。","exv":"Hướng dẫn viên đã giúp chúng tôi sắp xếp lịch trình ba ngày.","use":"行程 chỉ thời gian và tuyến đường của chuyến đi; thường nói '行程安排' (sắp xếp lịch trình).","err":"行程 là kế hoạch; '行李' (hành lý) là đồ mang theo, đừng nhầm.","gfl":6},
   {"han":"风景","pinyin":"fēngjǐng","vi":"phong cảnh","col":"风景优美","ex":"这里风景优美，很多人来拍照。","exv":"Phong cảnh ở đây rất đẹp, nhiều người đến chụp ảnh.","use":"风景 chỉ cảnh sắc thiên nhiên; thường nói '风景优美' (phong cảnh đẹp), '看风景' (ngắm cảnh).","err":"风景 là cảnh sắc nhìn thấy; '景点' (điểm tham quan) là nơi để tham quan, đừng nhầm.","gfl":4},
-  {"han":"背包","pinyin":"bèibāo","vi":"ba lô","col":"一个背包","ex":"他背着背包去旅行了。","exv":"Anh ấy đeo ba lô đi du lịch.","use":"背包 là danh từ, chỉ túi có hai quai đeo sau lưng, dùng khi đi học, đi làm hay đi du lịch. Nói 'đeo ba lô' dùng 背背包 (bèi bèibāo) hoặc 背着背包.","err":"背包 đọc là bèibāo — chữ 背 ở đây đọc bèi (đeo trên lưng), đừng đọc thành bēibāo. Lượng từ thường dùng: 一个背包.","gfl":5}
+  {"han":"背包","pinyin":"bēibāo","vi":"ba lô","col":"一个背包","ex":"他背着背包去旅行了。","exv":"Anh ấy đeo ba lô đi du lịch.","use":"背包 là danh từ, chỉ túi có hai quai đeo sau lưng, dùng khi đi học, đi làm hay đi du lịch. Nói 'đeo ba lô' dùng 背背包 (bēi bēibāo) hoặc 背着背包.","err":"背包 đọc là bēibāo — chữ 背 ở đây đọc bēi (đeo trên lưng), đừng đọc thành bèibāo. Lượng từ thường dùng: 一个背包.","gfl":5}
     ] },
   { "topic": "HSK5 — Nghề nghiệp và công việc", "hsk": "HSK5",
     "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
@@ -175722,7 +175722,7 @@ var ZH_VOCAB_EXPAND_E1 = [
    },
    {
     "han": "背包",
-    "pinyin": "bèibāo",
+    "pinyin": "bēibāo",
     "vi": "ba lô",
     "col": "一个背包",
     "ex": "他的背包里有很多书。",
@@ -223148,7 +223148,7 @@ ZH_WRITE.push(
     {"han":"棵","pinyin":"kē","vi":"lượng từ chỉ cây, cây cỏ: 一棵树 (một cái cây)","col":"一棵树","ex":"院子里种了一棵大树。","exv":"Trong sân trồng một cây to.","use":"棵 chỉ dùng cho cây, cỏ: 一棵树, 一棵草; hoa dùng 朵, không dùng 棵.","err":"Đừng nhầm 棵 (cây) với 颗 (hạt, viên nhỏ tròn: 一颗星 = một ngôi sao) — 棵 cho cây, 颗 cho vật nhỏ tròn."},
     {"han":"尺","pinyin":"chǐ","vi":"thước (đơn vị đo chiều dài của Trung Quốc, bằng 1/3 mét); cái thước","col":"一尺布","ex":"这块布长三尺。","exv":"Mảnh vải này dài ba thước.","use":"尺 là đơn vị đo cổ của Trung Quốc, 1 尺 ≈ 33,3 cm; cũng chỉ cái thước đo.","err":"Đừng nhầm 尺 (thước, đơn vị Trung Quốc) với 米 (mét) hay 寸 (tấc, 1/10 thước) — 1 尺 = 10 寸 = 1/3 米."},
     {"han":"号码","pinyin":"hàomǎ","vi":"số (điện thoại, phòng, vé...); mã số","col":"电话号码","ex":"请问你的电话号码是多少？","exv":"Xin hỏi số điện thoại của bạn là bao nhiêu?","use":"号码 thường đi với loại số: 电话号码 (số điện thoại), 房间号码 (số phòng).","err":"Đừng nhầm 号码 (số hiệu, mã số gắn với người, vật cụ thể) với 数字 (con số nói chung) — 号码 là số dùng để nhận biết, liên lạc."},
-    {"han":"量","pinyin":"liàng","vi":"lượng, số lượng; đo lường (đọc liáng)","col":"数量很大","ex":"请量一下这张桌子有多长。","exv":"Hãy đo xem chiếc bàn này dài bao nhiêu.","use":"量 đọc liàng khi là danh từ (lượng, số lượng: 数量, 产量); động từ 量 đọc liáng = đo.","err":"量 có hai cách đọc: liàng (lượng, số lượng: 数量) khác liáng (đo: 量一量 = đo thử) — đừng đọc nhầm."},
+    {"han":"量","pinyin":"liáng","vi":"đo lường; lượng, số lượng (danh từ đọc liàng)","col":"量一量","ex":"请量一下这张桌子有多长。","exv":"Hãy đo xem chiếc bàn này dài bao nhiêu.","use":"量 đọc liàng khi là danh từ (lượng, số lượng: 数量, 产量); động từ 量 đọc liáng = đo.","err":"量 có hai cách đọc: liàng (lượng, số lượng: 数量) khác liáng (đo: 量一量 = đo thử) — đừng đọc nhầm."},
     {"han":"系列","pinyin":"xìliè","vi":"loạt, hệ liệt; bộ (sản phẩm, sách...)","col":"一系列产品","ex":"这家公司推出了一系列新产品。","exv":"Công ty này đã tung ra một loạt sản phẩm mới.","use":"系列 chỉ một loạt các thứ cùng loại, có hệ thống: 一系列活动 (một loạt hoạt động).","err":"Đừng nhầm 系列 (loạt, hệ liệt có hệ thống) với 一些 (một số, không có hệ thống) — 系列 nhấn mạnh tính hệ thống, cùng loại."},
     {"han":"毫升","pinyin":"háoshēng","vi":"mililit (ml), đơn vị đo dung tích","col":"500毫升","ex":"这瓶水有500毫升。","exv":"Chai nước này có 500 mililit.","use":"毫升 là đơn vị đo thể tích chất lỏng: 1 升 = 1000 毫升.","err":"Đừng nhầm 毫升 (mililit, đo thể tích) với 毫米 (milimét, đo độ dài) và 厘米 (xentimét) — 毫升 đo dung tích, hai từ kia đo độ dài."},
     {"han":"毫米","pinyin":"háomǐ","vi":"milimét (mm), đơn vị đo độ dài","col":"5毫米","ex":"这根针只有5毫米长。","exv":"Cây kim này chỉ dài 5 milimét.","use":"毫米 là đơn vị đo độ dài nhỏ: 1 厘米 = 10 毫米.","err":"Đừng nhầm 毫米 (milimét, đo độ dài) với 毫升 (mililit, đo dung tích) — 毫米 đo dài, 毫升 đo thể tích."},

@@ -143,7 +143,7 @@ check("F5 tieu de trang t5 = 'Lớp IELTS 0–3' (nhanh R10)",
 
 /* ---------- G. Cache: DA bump v305 ---------- */
 check("G1 sw.js CACHE_VERSION ielts-cache-v333 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228)",
-  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v335"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v336"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 check("G2 CACHE_ASSETS co track5-pic.js + 3 anh track5",
   swSrc.indexOf('"track5-pic.js"') >= 0 && swSrc.indexOf('"assets/track5/t5-room.png"') >= 0 &&
   swSrc.indexOf('"assets/track5/t5-prepositions.png"') >= 0 && swSrc.indexOf('"assets/track5/t5-clothes.png"') >= 0);
