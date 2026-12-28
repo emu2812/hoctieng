@@ -51,7 +51,7 @@ if (!evalOk) { console.log("TONG V81: " + pass + " PASS, " + fail + " FAIL"); pr
 
 try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const e2 = w.document.querySelector("#landEn"); if (e2) e2.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = true; saveState();"); /* SUA v304 S1: bo qua onboarding bang state */
-check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v338") >= 0);
+check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v339") >= 0);
 
 /* ---- A. Mobile: không còn hàng chip ngang; ngăn kéo CÓ danh sách nav ---- */
 const mq = htmlSrc.indexOf("@media(max-width:900px)");
@@ -84,11 +84,11 @@ check("A4 danh sách nav KHÔNG còn bị ẩn trên mobile (ngăn kéo hiện �
 check("A5 nút Thu gọn vẫn ẩn trên mobile (chỉ dùng trên desktop)",
   mqBlock.indexOf("#sbCollapseBtn{display:none}") >= 0);
 
-/* ---- B. Ngăn kéo thanh bên: đủ 8 mục, đúng thứ tự/nhãn/active; bấm chuyển tab + đóng ngăn kéo ---- */
+/* ---- B. Ngăn kéo thanh bên: đủ 9 mục, đúng thứ tự/nhãn/active; bấm chuyển tab + đóng ngăn kéo ---- */ /* SUA v325: thêm Thị trấn 3D */
 {
   const navTxt = qa(w, "#appSidebarNav .home-navbtn .sb-txt").map(function (el) { return (el.textContent || "").trim(); });
-  check("B1 v113: ngăn kéo đủ 8 mục, đúng thứ tự/nhãn — thứ tự Bùi chốt 20:24 27/11 (Luyện nói với AI trước Trò chơi; SUA v304 S1: bỏ Lộ trình cá nhân, gộp vào Thế giới cấp độ)",
-    JSON.stringify(navTxt) === JSON.stringify(["Bắt đầu", "Thế giới cấp độ", "Luyện tập", "Ôn tập", "Luyện nói với AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"]),
+  check("B1 v113: ngăn kéo đủ 9 mục, đúng thứ tự/nhãn — thứ tự Bùi chốt 20:24 27/11 (Luyện nói với AI trước Trò chơi; SUA v304 S1: bỏ Lộ trình cá nhân, gộp vào Thế giới cấp độ; SUA v325: thêm Thị trấn 3D)",
+    JSON.stringify(navTxt) === JSON.stringify(["Bắt đầu", "Thế giới cấp độ", "Thị trấn 3D", "Luyện tập", "Ôn tập", "Luyện nói với AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"]),
     navTxt.join(" | "));
   w.document.body.classList.add("sidebar-open");
   check("B2a mở ngăn kéo được (body có sidebar-open)", w.document.body.classList.contains("sidebar-open"));
@@ -107,8 +107,8 @@ check("A5 nút Thu gọn vẫn ẩn trên mobile (chỉ dùng trên desktop)",
   const on2 = qa(w, "#appSidebarNav .home-navbtn.on").map(function (b) { return (b.textContent || "").trim(); });
   check("B4 sidebar tô active đúng khi ở Trò chơi", on2.some(function (t) { return t.includes("Trò chơi"); }), on2.join(","));
   const sbTabs = qa(w, "#appSidebarNav .home-navbtn").map(function (b) { return b.dataset.tab; });
-  check("B5 (v182) hang chip tren da bo — thanh ben la dieu huong duy nhat, du 8 muc (thu tu Bui chot 20:24 27/11; SUA v304 S1: bo mypath), khong con #tabBar/.tabbar",
-    JSON.stringify(sbTabs) === JSON.stringify(["home", "roadmap", "practice", "review", "native", "games", "mine", "guide"])
+  check("B5 (v182) hang chip tren da bo — thanh ben la dieu huong duy nhat, du 9 muc (thu tu Bui chot 20:24 27/11; SUA v304 S1: bo mypath; SUA v325: them Thi tran 3D), khong con #tabBar/.tabbar",
+    JSON.stringify(sbTabs) === JSON.stringify(["home", "roadmap", "town", "practice", "review", "native", "games", "mine", "guide"])
     && !w.document.querySelector("#tabBar") && !w.document.querySelector(".tabbar"),
     sbTabs.join(","));
   w.eval("go('home')");

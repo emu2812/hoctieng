@@ -40,7 +40,7 @@ if (!evalOk) { console.log("TONG V75: " + pass + " PASS, " + fail + " FAIL"); pr
 
 /* SUA v304 S1: man chao moi — khong con #landGuest/#landEn/#onbSkip o luong chinh; bo qua onboarding bang state (trackChosen + onboardingDone) de toi dung man nhu truoc (giu nguyen y do v183). */
 w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = true; saveState();");
-check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v338") >= 0);
+check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v339") >= 0);
 
 /* ---- 1. Một ô tìm kiếm duy nhất mỗi màn, ô thanh trên còn sống ---- */
 ev(w, "go('home')");
@@ -76,7 +76,7 @@ check("v312 máy tính: topbarMode()='desktop', body.tb-desktop, ô tìm kiếm 
 /* ---- 2. Sidebar 9 mục, active khớp trang (v113: them tab Huong dan) ---- */
 {
   const btns = qa(w, ".home-sidebar .home-navbtn").map(function (b) { return (b.textContent || "").trim(); });
-  check("sidebar đúng 8 mục (SUA v304 S1: gộp tab Lộ trình cá nhân vào Thế giới cấp độ)", btns.length === 8, "n=" + btns.length + " :: " + btns.join(" | "));
+  check("sidebar đúng 9 mục (SUA v304 S1: gộp tab Lộ trình cá nhân vào Thế giới cấp độ; SUA v325: thêm Thị trấn 3D)", btns.length === 9, "n=" + btns.length + " :: " + btns.join(" | "));
   const want = ["Bắt đầu", "Thế giới cấp độ", "Luyện tập", "Ôn tập", "Luyện nói với AI", "Trò chơi", "Hồ sơ của tôi", "Trợ giúp"];
   check("sidebar đủ 8 nhãn (Học thay Trang chủ, thêm 4 mục, Luyện tập gộp 1, v113 them Hướng dẫn; SUA v304 S1: bỏ Lộ trình cá nhân)",
     want.every(function (t) { return btns.some(function (b) { return b.indexOf(t) >= 0; }); }), btns.join(" | "));

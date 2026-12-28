@@ -3529,7 +3529,7 @@ function phDescFull(p) {
 }
 /* ---------- Store: một nguồn số liệu duy nhất ---------- */
 var LS_NEW = "ielts_rebuild_v1", LS_OLD = "ielts_standalone_v1";
-function freshState() { return { progress: {}, cards: {}, hard: {}, xp: 0, checkin: {}, studyLog: {}, savedWords: {}, goal: 30, pos: {}, skipped: [], phDone: {}, phSkipped: [], pronDiag: {}, zhPronDone: {}, zhPronSkipped: [], zhPronSpeak: {}, zhPronDiff: {}, tpPronDone: {}, tpPronSkipped: [], tpPronSpeak: {}, tpPronDiff: {}, vocabSkipped: [], wordPron: {}, pronSrs: {}, chatStars: [], chatReports: [], chatVoicePrefs: {}, testDone: false, chapterTestDone: {}, chapterTestParts: {}, milestoneDone: {}, entryPlaced: null, entrySkipped: false, pronQuickDone: false, pronDiagInviteDismissed: {}, gramRuleOpen: {}, xpClaimed: {}, track: "en", trackChosen: false, authSkipped: false, zhPos: {}, zhDone: {}, zhHard: {}, zhPhDone: {}, zhPhSkipped: [], zhEntrySkipped: false, tcEntryPlaced: null, tcEntrySkipped: false, tpEntryPlaced: null, tpEntrySkipped: false, zhChapterTestDone: {}, zhMockTests: [], zhHskkScores: [], tcDone: {}, tcSpeakSkip: {}, tcHard: [], tcFixedKeys: {}, tcMockTests: [], t5EntryPlaced: null, t5EntrySkipped: false, t5Done: {}, t5SpeakSkip: {}, t5Hard: [], t5MockTests: [], tpDone: {}, tpSpeakSkip: {}, tpHard: [], tpFixedKeys: {}, tpMockTests: [], mems: {}, unsure: {}, videoUnknown: {}, plan: null, migrated: false, targetBand: null, pace: "vua", subMode: "dual", personalPath: null, personalExplain: "", adaptiveDone: {}, earDisc: {}, onboardingProfile: null, onboardingDone: false, myWords: [], myWordsPronNext: {}, myLinks: [], vipRequests: [], accountMerge: null, phaseExams: [], mockTests: [], skillDone: {}, writingAttempts: {}, specTutor: {}, mockPending: null, phasePending: null, xpMerge: null, forestMusic: true, freeze: { count: 0, used: [], granted: [] }, push: { enabled: false, time: "07:00", types: { srs: true, path: true, checkin: true }, permission: "default", subscribed: false, serverSynced: false, lastLocalDay: "", lastActiveDay: "" } }; } /* v312 GĐ2-3 (D4): gio nhac mac dinh 07:00 sang (truoc 20:00 toi); lastActiveDay phuc vu dung nhac sau ~7 ngay im lang */
+function freshState() { return { progress: {}, cards: {}, hard: {}, xp: 0, checkin: {}, studyLog: {}, savedWords: {}, goal: 30, pos: {}, skipped: [], phDone: {}, phSkipped: [], pronDiag: {}, zhPronDone: {}, zhPronSkipped: [], zhPronSpeak: {}, zhPronDiff: {}, tpPronDone: {}, tpPronSkipped: [], tpPronSpeak: {}, tpPronDiff: {}, vocabSkipped: [], wordPron: {}, pronSrs: {}, chatStars: [], chatReports: [], chatVoicePrefs: {}, testDone: false, chapterTestDone: {}, chapterTestParts: {}, milestoneDone: {}, entryPlaced: null, entrySkipped: false, pronQuickDone: false, pronDiagInviteDismissed: {}, gramRuleOpen: {}, xpClaimed: {}, track: "en", trackChosen: false, authSkipped: false, zhPos: {}, zhDone: {}, zhHard: {}, zhPhDone: {}, zhPhSkipped: [], zhEntrySkipped: false, tcEntryPlaced: null, tcEntrySkipped: false, tpEntryPlaced: null, tpEntrySkipped: false, zhChapterTestDone: {}, zhMockTests: [], zhHskkScores: [], tcDone: {}, tcSpeakSkip: {}, tcHard: [], tcFixedKeys: {}, tcMockTests: [], t5EntryPlaced: null, t5EntrySkipped: false, t5Done: {}, t5SpeakSkip: {}, t5Hard: [], t5MockTests: [], tpDone: {}, tpSpeakSkip: {}, tpHard: [], tpFixedKeys: {}, tpMockTests: [], mems: {}, unsure: {}, videoUnknown: {}, plan: null, migrated: false, targetBand: null, pace: "vua", subMode: "dual", personalPath: null, personalExplain: "", adaptiveDone: {}, earDisc: {}, onboardingProfile: null, onboardingDone: false, myWords: [], myWordsPronNext: {}, myLinks: [], vipRequests: [], accountMerge: null, phaseExams: [], mockTests: [], skillDone: {}, writingAttempts: {}, specTutor: {}, mockPending: null, phasePending: null, xpMerge: null, forestMusic: true, freeze: { count: 0, used: [], granted: [] }, push: { enabled: false, time: "07:00", types: { srs: true, path: true, checkin: true }, permission: "default", subscribed: false, serverSynced: false, lastLocalDay: "", lastActiveDay: "" }, town: null }; } /* v325: state.town = ho chieu/dau thi tran (xem normTown) */ /* v312 GĐ2-3 (D4): gio nhac mac dinh 07:00 sang (truoc 20:00 toi); lastActiveDay phuc vu dung nhac sau ~7 ngay im lang */
 function saveState() { try { localStorage.setItem(LS_NEW, JSON.stringify(state)); } catch (e) {} try { if (typeof authState !== "undefined" && authState.user) scheduleSyncPush(); } catch (e2) {} }
 
 /* ---------- BỔ SUNG NỘI DUNG — từ cá nhân nhập tay (v73, Bùi lệnh 08:16 05/11) ----------
@@ -4396,7 +4396,7 @@ function loadState() {
   var st = freshState();
   try {
     var raw = localStorage.getItem(LS_NEW);
-    if (raw) { Object.assign(st, JSON.parse(raw)); normHardFails(st); migrateTcTpCards103(st); migrateZhSandhi180(st); migrateZhMerge230(st); migrateZhFill231(st); migrateZhFill243(st); migrateZhFill280(st); migrateZhFill301(st); migrateSrsShift286(st); migrateSrsSet24Greeting(st); migrateTcEntryStage308(st); return st; }
+    if (raw) { Object.assign(st, JSON.parse(raw)); normHardFails(st); normTown(st); migrateTcTpCards103(st); migrateZhSandhi180(st); migrateZhMerge230(st); migrateZhFill231(st); migrateZhFill243(st); migrateZhFill280(st); migrateZhFill301(st); migrateSrsShift286(st); migrateSrsSet24Greeting(st); migrateTcEntryStage308(st); return st; }
   } catch (e) {}
   try {
     var old = JSON.parse(localStorage.getItem(LS_OLD) || "null");
@@ -4448,6 +4448,17 @@ function normFreeze(st) {
   if (!Array.isArray(st.freeze.used)) st.freeze.used = [];
   if (!Array.isArray(st.freeze.granted)) st.freeze.granted = [];
   st.freeze.used = st.freeze.used.filter(function (u) { return u && u.missed; }).map(function (u) { return { missed: u.missed, at: u.at || u.missed }; });
+}
+/* v325: THI TRAN 3D — chuan hoa state.town (kieu normFreeze): thieu thi tao,
+   sai dang thi sua, khong bao gio lam mat du lieu cu. */
+function normTown(st) {
+  if (!st) return { visited: {}, stamps: {}, done: {}, collected: {}, lastWord: null, todayWord: null, npc: { id: "", lastDate: "", lastWord: "", greeted: {} }, chestOpened: {}, allBonus: {} };
+  if (!st.town || typeof st.town !== "object") st.town = { visited: {}, stamps: {}, done: {}, collected: {}, lastWord: null, todayWord: null, npc: { id: "", lastDate: "", lastWord: "", greeted: {} }, chestOpened: {}, allBonus: {} };
+  var t = st.town;
+  ["visited", "stamps", "done", "collected", "chestOpened", "allBonus"].forEach(function (k) { if (!t[k] || typeof t[k] !== "object") t[k] = {}; });
+  if (!t.npc || typeof t.npc !== "object") t.npc = { id: "", lastDate: "", lastWord: "", greeted: {} };
+  if (!t.npc.greeted || typeof t.npc.greeted !== "object") t.npc.greeted = {};
+  return t;
 }
 function freezeCountedDays() {
   var out = {};
@@ -8072,6 +8083,19 @@ function applyLessonLayout(app) {
      (nam o trackSwitchHTML dau moi tab, khong nam trong cot nay). */
 }
 function go(tab) { examTimerStop(); examPartTimerStop(); speakTimerStop(); curTab = tab; curLesson = null; render(); }
+/* v325: THI TRAN 3D — nap luoi g71_town.js (chi khi bam "Vao thi tran" / muc
+   sidebar Thi tran 3D). Web van nhe khi chua vao; lan sau dung lai file da nap. */
+var townScriptState = 0; /* 0 chua nap, 1 dang nap, 2 da nap */
+function openTown() {
+  if (typeof G71Town !== "undefined" && G71Town.start) { G71Town.start(); return; }
+  if (townScriptState === 1) { try { toast("Đang tải thị trấn…"); } catch (e) {} return; }
+  townScriptState = 1;
+  var s = document.createElement("script");
+  s.src = "g71_town.js";
+  s.onload = function () { townScriptState = 2; try { if (typeof G71Town !== "undefined" && G71Town.start) G71Town.start(); } catch (e) { townScriptState = 0; } };
+  s.onerror = function () { townScriptState = 0; try { toast("Không tải được thị trấn, thử lại sau."); } catch (e) {} };
+  document.head.appendChild(s);
+}
 /* ---------- V59: TAI LUOI THE GIAI TRI (tab Luyen tap) ----------
    The giai tri chi duoc dung khi nguoi hoc mo tab Luyen tap: luc render
    tab, the chi la khung rong (tieu de + dong "Dang tai..."), khong iframe,
@@ -8474,6 +8498,7 @@ function render() {
   app.classList.remove("lesson-view");
   if (curTab === "home") { if (state.track === "zh") viewHomeZh(app); else if (state.track === "tc") viewHomeTc(app); else if (state.track === "tp") viewHomeTp(app); else if (state.track === "t5") viewHomeT5(app); else viewHome(app); try { pushShowTodayReminder(); } catch (e) {} try { pushMarkActive(); } catch (e) {} } /* v312 GĐ2-3: nhac tai cho chay tren moi home theo track (truoc day chi EN); pushMarkActive ghi ngay hoat dong de dung nhac sau ~7 ngay im lang */
   else if (curTab === "roadmap") { if (state.track === "zh") viewRoadmapZh(app); else if (state.track === "tc") viewRoadmapTc(app); else if (state.track === "tp") viewRoadmapTp(app); else if (state.track === "t5") viewRoadmapT5(app); else viewRoadmap(app); }
+  else if (curTab === "town") { viewTown(app); } /* v325: Thi tran 3D — trang dat (ho chieu / viec hom nay / ban do the gioi) + nut Vao thi tran */
   else if (curTab === "practice") { if (state.track === "zh") viewPracticeZh(app); else if (state.track === "tc") viewPracticeTc(app); else if (state.track === "tp") viewPracticeTp(app); else if (state.track === "t5") viewPracticeT5(app); else viewPractice(app); }
   else if (curTab === "review") { if (state.track === "zh") viewReviewZh(app); else if (state.track === "tc") viewReviewTc(app); else if (state.track === "tp") viewReviewTp(app); else if (state.track === "t5") viewReviewT5(app); else viewReview(app); }
   else if (curTab === "native") viewNative(app);
@@ -8873,7 +8898,7 @@ function zhPositionText() {
     if (p) return base + " · Chặng " + p.stage + " · " + p.done + "/" + p.total + " bước học đã xong" + phSeg;
     return base;
   }
-  var tabMap = { home: "Bắt đầu", mypath: "Lộ trình cá nhân", roadmap: "Thế giới cấp độ", practice: "Luyện tập", review: "Ôn tập", native: "Luyện nói với AI", games: "Trò chơi", mine: "Hồ sơ của tôi" }; /* v300 N13b: thu tu key theo HOME_NAV_MAP (Linh chot 27/11) — chi tra cuu, khong doi hanh vi */
+  var tabMap = { home: "Bắt đầu", mypath: "Lộ trình cá nhân", roadmap: "Thế giới cấp độ", practice: "Luyện tập", review: "Ôn tập", native: "Luyện nói với AI", games: "Trò chơi", town: "Thị trấn 3D", mine: "Hồ sơ của tôi" }; /* v300 N13b: thu tu key theo HOME_NAV_MAP (Linh chot 27/11) — chi tra cuu, khong doi hanh vi */
   /* v213 A2: chang 0 (Pinyin) hien dung — zhPositionCurrent chi bat dau tu chang 1. */
   try { var seqP = zhFullSeq(); for (var pi = 0; pi < seqP.length; pi++) if (!seqP[pi].done) { if (seqP[pi].stage === 0) { var pd0 = 0; (ZH_PH_STEPS || []).forEach(function (s) { if (state.zhPhDone && state.zhPhDone[s.id]) pd0++; }); return "Chặng 0 · Pinyin · " + pd0 + "/" + ZH_PH_STEPS.length + " bước học đã xong"; } break; } } catch (e) {}
   var cur = zhPositionCurrent();
@@ -8964,7 +8989,7 @@ function u7PositionText() {
     if (hp && hp.band) return label + " · " + enChapterLabel(hp.band) + " · " + hp.done + "/" + hp.total + " bước đã xong";
     return label;
   }
-  var tabMap = { home: "Bắt đầu", mypath: "Lộ trình cá nhân", roadmap: "Thế giới cấp độ", practice: "Luyện tập", review: "Ôn tập", native: "Luyện nói với AI", games: "Trò chơi", mine: "Hồ sơ của tôi" }; /* v300 N13b: thu tu key theo HOME_NAV_MAP (Linh chot 27/11) — chi tra cuu, khong doi hanh vi */
+  var tabMap = { home: "Bắt đầu", mypath: "Lộ trình cá nhân", roadmap: "Thế giới cấp độ", practice: "Luyện tập", review: "Ôn tập", native: "Luyện nói với AI", games: "Trò chơi", town: "Thị trấn 3D", mine: "Hồ sơ của tôi" }; /* v300 N13b: thu tu key theo HOME_NAV_MAP (Linh chot 27/11) — chi tra cuu, khong doi hanh vi */
   var hp2 = null; try { hp2 = homePathInfo(); } catch (e) {}
   if (hp2 && hp2.band) return enChapterLabel(hp2.band) + " · " + hp2.done + "/" + hp2.total + " bước đã xong";
   return "";
@@ -9135,9 +9160,10 @@ function goalStripMerged() {
 /* v113 G1 §4a: 2 nhom — NHOM HOC: Hoc -> Ban do -> Luyen tap -> On tap ->
    Tro choi -> Giao tiep ban dia (GIU #6); NHOM QUAN LY: Lo trinh rieng ->
    Cua toi -> Huong dan. Tro choi kind "view" -> "tab" cho dong bo. */
-var HOME_NAV_MAP = [ /* v304 S1: Lo trinh ca nhan gop vao The gioi cap do (8 muc) — thu tu: Bat dau → The gioi cap do → Luyen tap → On tap → Luyen noi voi AI → Tro choi → Ho so cua toi → Tro giup */
+var HOME_NAV_MAP = [ /* v304 S1: Lo trinh ca nhan gop vao The gioi cap do (8 muc) — thu tu: Bat dau → The gioi cap do → Luyen tap → On tap → Luyen noi voi AI → Tro choi → Ho so cua toi → Tro giup */ /* v325: them Thi tran 3D ngay sau The gioi cap do (thi tran CHINH LA The gioi cap do dang 3D) — 9 muc */
   { label: "🏠 Bắt đầu", target: "home", kind: "tab", section: "" },
   { label: "🗺️ Thế giới cấp độ", target: "roadmap", kind: "tab", section: "" },
+  { label: "🏘️ Thị trấn 3D", target: "town", kind: "tab", section: "" },
   { label: "🎧 Luyện tập", target: "practice", kind: "tab", section: "" },
   { label: "🔁 Ôn tập", target: "review", kind: "tab", section: "" },
   { label: "🗣️ Luyện nói với AI", target: "native", kind: "tab", section: "" },
@@ -9154,10 +9180,11 @@ function homeNavGo(entry) {
   }, 150);
 }
 /* V75 — KHUNG UNG DUNG: thanh ben + thanh tren dung chung moi trang.
-   Thanh ben dung HOME_NAV_MAP du 8 muc (v304 S1: Lo trinh ca nhan da gop
-   vao The gioi cap do; Luyen tap gop 1 muc, cac muc con van la
-   nhom trong trang Luyen tap). Muc hien tai to dam theo curTab, co
-   trang thai active cho Cua toi. (v182: thanh ben la cho dieu huong duy nhat.) */
+   Thanh ben dung HOME_NAV_MAP du 9 muc (v325: them Thi tran 3D sau The gioi
+   cap do; v304 S1: Lo trinh ca nhan da gop vao The gioi cap do; Luyen tap
+   gop 1 muc, cac muc con van la nhom trong trang Luyen tap). Muc hien tai
+   to dam theo curTab, co trang thai active cho Cua toi. (v182: thanh ben
+   la cho dieu huong duy nhat.) */
 function syncAppFrame() {
   if (curLesson) document.body.classList.remove("sidebar-open");
   var nav = document.getElementById("appSidebarNav");
@@ -9166,7 +9193,7 @@ function syncAppFrame() {
       var ix = e.label.indexOf(" ");
       var ico = ix > 0 ? e.label.slice(0, ix) : "";
       var txt = ix > 0 ? e.label.slice(ix + 1) : e.label;
-      return '<button class="btn home-navbtn' + (i === 6 ? ' nav-sep' : '') + '" data-homenav="' + i + '" data-tab="' + e.target + '" title="' + esc(txt) + '" aria-label="' + esc(txt) + '"><span class="sb-ico">' + ico + '</span><span class="sb-txt">' + txt + '</span></button>'; /* v304 S1: nav-sep = ke phan cach hoc/quan ly truoc muc 7 (Ho so cua toi) */ /* v267 A-B3: tooltip + aria-label — thu gon chi con emoji van biet muc nao */ /* v182: data-tab tren nut thanh ben — hook dieu huong duy nhat (hang nut tren da bo); cac probe kd + dong bo di qua day */
+      return '<button class="btn home-navbtn' + (i === 7 ? ' nav-sep' : '') + '" data-homenav="' + i + '" data-tab="' + e.target + '" title="' + esc(txt) + '" aria-label="' + esc(txt) + '"><span class="sb-ico">' + ico + '</span><span class="sb-txt">' + txt + '</span></button>'; /* v325: nav-sep = ke phan cach hoc/quan ly truoc muc 8 (Ho so cua toi) — doi tu 6 sang 7 vi them Thi tran 3D */ /* v304 S1: nav-sep = ke phan cach hoc/quan ly truoc muc 7 (Ho so cua toi) */ /* v267 A-B3: tooltip + aria-label — thu gon chi con emoji van biet muc nao */ /* v182: data-tab tren nut thanh ben — hook dieu huong duy nhat (hang nut tren da bo); cac probe kd + dong bo di qua day */
     }).join("");
     nav.dataset.built = "1";
     $$("#appSidebarNav .home-navbtn").forEach(function (b) {
@@ -10016,6 +10043,49 @@ function renderLessonWorkspace(app, l) {
     render();
   };
 }
+/* ---------- THI TRAN 3D — TRANG DAT (v325) ----------
+   Thi tran la ban do va noi bat dau/quay ve, khong phai noi hoc: trang nay
+   chi tom tat ho chieu / viec hom nay / ban do the gioi, nut lon "Vao thi
+   tran" moi mo pho 3D (lazy-load g71_town.js). Bai hoc van mo o man 2D. */
+function viewTown(app) {
+  if (typeof normTown === "function") { try { normTown(state); } catch (e) {} }
+  var t = (state && state.town) || {};
+  var stamps = Object.keys(t.stamps || {});
+  var due = 0;
+  try { due = dueCountAll(state.track).total || 0; } catch (e) {}
+  var tgt = { title: "Bài học tiếp theo" };
+  try { var st = sessionTarget(); if (st && st.title) tgt = st; } catch (e) {}
+  var h = '<h2>🏘️ Thị trấn 3D</h2>'
+    + '<p class="mut">Bạn là khách du lịch đến đất nước họ để học văn hóa và giao lưu với họ — thị trấn là bản đồ và nơi bắt đầu/quay về. Bài học vẫn mở ở màn 2D quen thuộc.</p>'
+    + '<div class="row" style="margin:10px 0;"><button class="btn btn-primary" id="townEnterBtn">🏘️ Vào thị trấn →</button>'
+    + '<button class="btn" id="townNextBtn">Học tiếp: ' + esc(tgt.title) + ' →</button></div>'
+    + '<section class="card"><h3 style="margin:0 0 6px;">✅ Việc hôm nay</h3>'
+    + '<p style="margin:4px 0;">Ôn <b>' + due + '</b> thẻ đến hạn · Học tiếp: <b>' + esc(tgt.title) + '</b></p>'
+    + '<p class="mut" style="margin:4px 0;">Nghỉ ngày nào cũng không bị phạt. Vào phố để xem đủ 3 việc + gặp NPC.</p></section>'
+    + '<section class="card"><h3 style="margin:0 0 6px;">🛂 Hộ chiếu</h3>'
+    + '<p style="margin:4px 0;">Đã đóng dấu: <b>' + stamps.length + '</b>' + (stamps.length ? ' — ' + stamps.map(function (k) { return esc(k); }).join(", ") : ' (chưa có dấu nào — vào một tòa nhà hoặc đổi nước là có dấu)') + '</p></section>'
+    + '<section class="card"><h3 style="margin:0 0 6px;">🗺️ Bản đồ thế giới</h3><div class="row">'
+    + '<button class="btn" data-town-country="en">🇬🇧 Anh — Tiếng Anh · IELTS</button>'
+    + '<button class="btn" data-town-country="zh">🇨🇳 Trung Quốc — Tiếng Trung · HSK</button>'
+    + '<button class="btn" data-town-country="tp">🇰🇷 Hàn Quốc — Tiếng Hàn · TOPIK</button></div>'
+    + '<p class="mut" style="margin:6px 0 0;">Đang ở phố: <b>' + (state.track === "zh" ? "Trung Quốc" : state.track === "tp" ? "Hàn Quốc" : "Anh") + '</b>. Chọn nước khác là đổi track học của web.</p></section>';
+  app.innerHTML = h;
+  var eb = document.getElementById("townEnterBtn");
+  if (eb) eb.onclick = function () { openTown(); };
+  var nb = document.getElementById("townNextBtn");
+  if (nb) nb.onclick = function () { try { openSessionTarget(sessionTarget()); } catch (e) { go("roadmap"); } };
+  $$("[data-town-country]", app).forEach(function (b) {
+    b.onclick = function () {
+      try {
+        state.track = b.getAttribute("data-town-country"); state.trackChosen = true;
+        if (typeof normTown === "function") normTown(state);
+        if (state.town) { state.town.visited["country:" + state.track] = todayStr(); state.town.stamps["country:" + state.track] = todayStr(); }
+        saveState(); render();
+      } catch (e) {}
+    };
+  });
+}
+
 function viewHome(app) {
   var done = doneLearnCount(), total = learningSteps().length;
   var due = dueCount();
@@ -10044,6 +10114,7 @@ function viewHome(app) {
     var heroSub = esc(t.type) + (t.step ? " · khoảng " + t.step.mins + " phút (ước tính)" : "");
     html += '<section class="card next-card" id="nextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ ' + heroEyebrow + '</p><h2>' + esc(t.title) + '</h2><p class="mut">' + heroSub + '</p><button class="btn' + (fcHomeN > 0 ? '' : ' btn-primary') + '" id="nextBtn">Học tiếp: ' + esc(t.title) + ' →</button>' + progLine + '</div></div></section>'; /* v304 S1: nut chinh ghi ten bai that (chi doi nhan, khong doi dich den openSessionTarget) */
   }
+  html += '<div style="margin-top:10px;"><button class="btn" id="homeTownGo" style="border:2px solid #f59e0b;background:#fff7e8;font-weight:700;">🏘️ Vào thị trấn 3D →</button> <span class="mut" style="font-size:13px;">Đi dạo phố, gặp NPC, nhặt từ bay — bài học vẫn mở ở màn 2D quen thuộc.</span></div>'; /* v325: nut Vao thi tran ngay duoi hero, trong .home-hero */
   html += '</div>';
   if (fcHomeN === 0) html += homeFlashcardBlockHTML("en"); html += onbProfileNudgeHTML(); /* v313 (muc e): goi y nganh/so thich 1 lan sau bai hoc dau tien */ /* v312 GĐ2-3 (D5): N=0 khoi thu 1 dong "Da on het ✓", "Hoc tiep" lam chinh */
   html += homeSideLinksHTML("en", new Date().getHours()); /* v267 A-A1: chi 1 dong link nho — bo the goi y thich ung + 2 the lon khoi trang chu */
@@ -10083,6 +10154,7 @@ function viewHome(app) {
   var hgHome = $("#homeGamesGo"); if (hgHome) hgHome.onclick = function () { go("games"); };
   var pnHome = $("#u7PlayNow"); if (pnHome) pnHome.onclick = function () { openLesson({ type: "u7trial" }); };
   var wsBtn = $("#wsOpenBtn"); if (wsBtn) wsBtn.onclick = function () { openLesson({ type: "workspace" }); };
+  var htg = $("#homeTownGo"); if (htg) htg.onclick = function () { openTown(); }; /* v325: nut Vao thi tran (lazy-load g71_town.js) */
   var lg = $("#loginLink"); if (lg) lg.onclick = function () { go("mineSettings"); }; /* v313 */
   onbProfileNudgeWire(app); /* v313 (muc e) */
   msWire(app);
@@ -14193,6 +14265,7 @@ function syncPush() {
       row("rb", "chatStars", state.chatStars || []);
       row("rb", "xpClaimed", state.xpClaimed || {});
       row("rb", "pos", state.pos || {});
+      row("rb", "town", (typeof normTown === "function" ? normTown(state) : (state.town || {}))); /* v325: dong bo ho chieu/dau thi tran */
       /* Khoa moi dong bo (chi gio + loai nhac cua push; dang ky push gan
          tung may nen khong dong bo enabled/subscribed/permission). */
       (function () { var u = (typeof normU8 === "function") ? normU8() : (state.u8 || {}); row("rb", "u8", u); })();

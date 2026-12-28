@@ -91,12 +91,12 @@ w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = tru
 /* ---- Khung ứng dụng ---- */
 check("khung: có thanh bên .home-sidebar + thanh trên + chân trang", !!q(w, "#appSidebar.home-sidebar") && !!q(w, ".app-topbar") && !!q(w, "#appFooter"));
 const sideBtns = qa(w, ".home-sidebar .home-navbtn");
-check("thanh bên có 8 mục điều hướng (v113 G1: +tab Hướng dẫn, thứ tự mới; SUA v304 S1: gộp tab Lộ trình cá nhân vào Thế giới cấp độ)", sideBtns.length === 8, "buttons=" + sideBtns.length);
+check("thanh bên có 9 mục điều hướng (v113 G1: +tab Hướng dẫn, thứ tự mới; SUA v304 S1: gộp tab Lộ trình cá nhân vào Thế giới cấp độ; SUA v325: thêm Thị trấn 3D)", sideBtns.length === 9, "buttons=" + sideBtns.length);
 check("thanh bên có đúng 1 mục Trò chơi", sideBtns.filter(function (b) { return b.textContent.indexOf("Trò chơi") >= 0; }).length === 1);
 check("thanh bên có nút Thu gọn + thẻ hồ sơ (V75: ô tìm kiếm chỉ còn ở thanh trên)", !!q(w, "#sbCollapseBtn") && !!q(w, "#sbProfile"));
 check("thanh trên có nút menu + nút Ôn từ + icon 🔍 + ô tìm kiếm + nút Hỏi gia sư AI + Tài khoản (v312 GĐ2-1: desktop giữ ô tìm kiếm + thêm nút Ôn từ; v267 A-A6/A-A9 giữ nguyên)", !!q(w, "#tbMenuBtn") && !!q(w, "#tbFlashBtn") && !!q(w, "#tbSearchBtn") && !!q(w, "#tbSearchInp") && ev(w, "topbarMode()") === "desktop" && w.document.body.classList.contains("tb-desktop") && !q(w, "#tbTrackLabel") && !!q(w, "#tutorFloatBtn") && (txt(w, "#tutorFloatBtn") || "").indexOf("Hỏi gia sư AI") >= 0 && !!q(w, "#tbAccountBtn"));
 const tabs = qa(w, "#appSidebarNav .home-navbtn").map(function (t) { return t.dataset.tab; });
-check("top tab vẫn đúng 8 tab học (Bùi chốt 20:24 27/11: Luyện nói với AI trước Trò chơi — home,roadmap,practice,review,native,games,mine,guide; SUA v304 S1: bỏ tab Lộ trình cá nhân)", tabs.join(",") === "home,roadmap,practice,review,native,games,mine,guide", tabs.join(","));
+check("top tab vẫn đúng 9 tab học (Bùi chốt 20:24 27/11: Luyện nói với AI trước Trò chơi — home,roadmap,practice,review,native,games,mine,guide; SUA v304 S1: bỏ tab Lộ trình cá nhân)", tabs.join(",") === "home,roadmap,town,practice,review,native,games,mine,guide", tabs.join(","));
 
 /* ---- Trang Học (tab Học) ---- */
 ev(w, "go('home')");
@@ -166,7 +166,7 @@ ev(w, "go('games')");
 check("hub Trò chơi vẫn đủ 5 game g71 (4 thẻ + 1 nút G0 Bắt đầu với Rồng Lửa) (v113 G1; SUA 13/12 v299 E3: thẻ Rồng Lửa G1 đã bỏ, còn 5 nút)", (function () { var bs = qa(w, "[data-g71game]"); var keys = {}; bs.forEach(function (b) { keys[b.dataset.g71game] = 1; }); return bs.length === 5 && Object.keys(keys).length === 5; })(), "btns=" + qa(w, "[data-g71game]").length);
 check("không còn chuỗi game cũ / trò chơi cũ", !htmlSrc.includes("game-world") && !htmlSrc.includes("viewEntertainment") && !htmlSrc.includes("entGameGrid"));
 check("không có bảng xếp hạng / cửa hàng / gem (tiền tệ game)", !htmlSrc.includes("Bảng xếp hạng") && !htmlSrc.includes("Cửa hàng") && !/\bgems?\b/i.test(htmlSrc));
-check("sw.js bump v77 + nạp 6 file g71, không nạp file cũ (SUA 05/11 v85: bump cache v84 -> v85; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v338")
+check("sw.js bump v77 + nạp 6 file g71, không nạp file cũ (SUA 05/11 v85: bump cache v84 -> v85; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v339")
   && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js", "g71_rong_lua.js", "g71_giai_do.js"].every(function (f) { return swSrc.includes(f); })
   && !/word_adventure|language_quest|coop_room/.test(swSrc));
 
