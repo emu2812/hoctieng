@@ -61,9 +61,9 @@ check("B1 home T5: chao moi + nut bat dau (nguoi moi: #t5EntryWelcome) hoac nut 
   (!!q("#t5EntryWelcome") || !!q("#t5NextCard")) &&
   (appText().indexOf("Bắt đầu học") >= 0 || appText().indexOf("Học tiếp") >= 0),
   "entry=" + !!q("#t5EntryWelcome") + " next=" + !!q("#t5NextCard"));
-check("B2 roadmap T5: WEEK 1 + WEEK 2 + WEEK 3 + WEEK 4 + WEEK 5 + ÔN TẬP, dung 80 nut buoc, cup 0/5 (SUA v304 S1: tuan khong phai hien tai thu thanh details nap luoi — mo truoc roi moi dem; v305: them WEEK 3; W2 v315: them WEEK 4 + on tap; SUA 25/12 v317 W2-L5: them WEEK 5)",
+check("B2 roadmap T5: WEEK 1 + WEEK 2 + WEEK 3 + WEEK 4 + WEEK 5 + ÔN TẬP ×2, dung 86 nut buoc, cup 0/5 (SUA v304 S1: tuan khong phai hien tai thu thanh details nap luoi — mo truoc roi moi dem; v305: them WEEK 3; W2 v315: them WEEK 4 + on tap; SUA 25/12 v317 W2-L5: them WEEK 5; SUA 28/12 W2-L6: them on tap Hobbies 6 buoc)",
   goTab("t5", "roadmap") === "ok" && appText().indexOf("WEEK 1") >= 0 &&
-  appText().indexOf("WEEK 2") >= 0 && appText().indexOf("WEEK 3") >= 0 && appText().indexOf("WEEK 4") >= 0 && appText().indexOf("WEEK 5") >= 0 && appText().indexOf("ÔN TẬP") >= 0 && (function () { Array.from(w.document.querySelectorAll("[data-lazy-t5week]")).forEach(function (d) { if (!d.open) { d.open = true; d.dispatchEvent(new w.Event("toggle")); } }); return true; })() && qa("[data-t5step]").length === 80 &&
+  appText().indexOf("WEEK 2") >= 0 && appText().indexOf("WEEK 3") >= 0 && appText().indexOf("WEEK 4") >= 0 && appText().indexOf("WEEK 5") >= 0 && appText().indexOf("ÔN TẬP") >= 0 && (function () { Array.from(w.document.querySelectorAll("[data-lazy-t5week]")).forEach(function (d) { if (!d.open) { d.open = true; d.dispatchEvent(new w.Event("toggle")); } }); return true; })() && qa("[data-t5step]").length === 86 &&
   appText().indexOf("Đã qua 0/5 kiểm tra cuối tuần") >= 0,
   "nut buoc=" + qa("[data-t5step]").length);
 check("B3 practice T5: du 5 nhom G1-G5 + 3 nut tranh + link AI 1 dong sang tab Native (SUA v304 S2: bo G6, thay bang #s2AiLink/#s2AiGo; SUA 13/12 v300 N4: 3 nut tranh (G1) bi park luc mo tab — mo het cum truoc roi moi kiem)",

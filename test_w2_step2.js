@@ -77,18 +77,18 @@ check("B5 g11 co 17 rules (11 tu de hoi + 3 cong thuc + -ing/-ed + mau cau + ger
 check("B4 g8 note co Shorts L4 vedyHqlTR-E",
   String(ev("T5_GRAMMAR[8].notes['Shadowing buổi 4 (tham khảo)']")).indexOf("vedyHqlTR-E") >= 0);
 
-/* ---------- C. T5_EX: 51 bai / 660 cau (F2 v315: s12e8 32->36; SUA 25/12 v317 W2-L5: +7 bai s14e1-s14e7 / 53 cau) ---------- */
-check("C1 T5_EX 51 bai / 660 cau (F2: s12e8 32->36)",
-  ev("T5_EX.length") === 51 &&
-  ev("T5_EX.reduce(function(n,e){return n+(e.items||[]).length;},0)") === 660,
+/* ---------- C. T5_EX: 57 bai / 742 cau (F2 v315: s12e8 32->36; SUA 25/12 v317 W2-L5: +7 bai s14e1-s14e7 / 53 cau; SUA 28/12 W2-L6: +6 bai s15e1-s15e6 / 82 cau) ---------- */
+check("C1 T5_EX 57 bai / 742 cau (F2: s12e8 32->36)",
+  ev("T5_EX.length") === 57 &&
+  ev("T5_EX.reduce(function(n,e){return n+(e.items||[]).length;},0)") === 742,
   "bai=" + ev("T5_EX.length") + " cau=" + ev("T5_EX.reduce(function(n,e){return n+(e.items||[]).length;},0)"));
-check("C2 thu tu id moi: x16-x26 s12e*, x27-x38 s11e7-s11e17 + s2e2, x39 s11e18, x40-x43 s13e*, x44-x50 s14e* (SUA 25/12 v317 W2-L5: +s14e1-s14e7)",
+check("C2 thu tu id moi: x16-x26 s12e*, x27-x38 s11e7-s11e17 + s2e2, x39 s11e18, x40-x43 s13e*, x44-x50 s14e*, x51-x56 s15e* (SUA 28/12 W2-L6: +s15e1-s15e6)",
   JSON.stringify(ev("T5_EX.slice(16).map(function(e){return e.id;})")) ===
-  '["s12e1","s12e2","s12e3","s12e4","s12e5","s12e6","s12e7","s12e8","s12e9","s12e10","s12e11","s11e7","s11e8","s11e9","s11e10","s11e11","s2e2","s11e12","s11e13","s11e14","s11e15","s11e16","s11e17","s11e18","s13e1","s13e2","s13e3","s13e4","s14e1","s14e2","s14e3","s14e4","s14e5","s14e6","s14e7"]',
+  '["s12e1","s12e2","s12e3","s12e4","s12e5","s12e6","s12e7","s12e8","s12e9","s12e10","s12e11","s11e7","s11e8","s11e9","s11e10","s11e11","s2e2","s11e12","s11e13","s11e14","s11e15","s11e16","s11e17","s11e18","s13e1","s13e2","s13e3","s13e4","s14e1","s14e2","s14e3","s14e4","s14e5","s14e6","s14e7","s15e1","s15e2","s15e3","s15e4","s15e5","s15e6"]',
   JSON.stringify(ev("T5_EX.slice(16).map(function(e){return e.id;})")));
-check("C3 so cau tung bai moi W4 10/5/8/5/24/26/8/36/8/23/30, W3B 24/6/16/9/10/10/33/31/37/23/20/6/7, review 20/10/10/6, W5 3/1/5/8/6/10/20 (F2: s12e8 32->36; SUA 25/12 v317 W2-L5: +7 bai s14e*)",
+check("C3 so cau tung bai moi W4 10/5/8/5/24/26/8/36/8/23/30, W3B 24/6/16/9/10/10/33/31/37/23/20/6/7, review 20/10/10/6, W5 3/1/5/8/6/10/20, W6 20/7/10/20/20/5 (F2: s12e8 32->36; SUA 25/12 v317 W2-L5: +7 bai s14e*; SUA 28/12 W2-L6: +6 bai s15e*)",
   JSON.stringify(ev("T5_EX.slice(16).map(function(e){return (e.items||[]).length;})")) ===
-  "[10,5,8,5,24,26,8,36,8,23,30,24,6,16,9,10,10,33,31,37,23,20,6,7,20,10,10,6,3,1,5,8,6,10,20]",
+  "[10,5,8,5,24,26,8,36,8,23,30,24,6,16,9,10,10,33,31,37,23,20,6,7,20,10,10,6,3,1,5,8,6,10,20,20,7,10,20,20,5]",
   JSON.stringify(ev("T5_EX.slice(16).map(function(e){return (e.items||[]).length;})")));
 check("C4 s11e2 Q6 giu Nina (a=2), why chi ro chi Nina nhac chi phi, a_note co xac nhan 22:22 22/12",
   (function () {
@@ -125,39 +125,43 @@ check("D3 cong mo kiem tra: W3 can 19/23, W4 can 11/13, W5 can 8/9 (SUA 25/12 v3
   })(),
   JSON.stringify(ev("t5CheckOpen(2)")) + " / " + JSON.stringify(ev("t5CheckOpen(3)")) + " / " + JSON.stringify(ev("t5CheckOpen(4)")));
 
-/* ---------- E. T5_STAGES: 6 chang / 80 buoc (SUA 25/12 v317 W2-L5: +WEEK 5 10 buoc) ---------- */
-check("E1 T5_STAGES 6 chang / 80 buoc [14,14,24,14,10,4]",
-  ev("T5_STAGES.length") === 6 &&
-  ev("T5_STAGES.reduce(function(n,s){return n+(s.steps||[]).length;},0)") === 80 &&
-  JSON.stringify(ev("T5_STAGES.map(function(s){return (s.steps||[]).length;})")) === "[14,14,24,14,10,4]",
+/* ---------- E. T5_STAGES: 7 chang / 86 buoc (SUA 28/12 W2-L6: +on tap Hobbies 6 buoc) ---------- */
+check("E1 T5_STAGES 7 chang / 86 buoc [14,14,24,14,10,4,6]",
+  ev("T5_STAGES.length") === 7 &&
+  ev("T5_STAGES.reduce(function(n,s){return n+(s.steps||[]).length;},0)") === 86 &&
+  JSON.stringify(ev("T5_STAGES.map(function(s){return (s.steps||[]).length;})")) === "[14,14,24,14,10,4,6]",
   JSON.stringify(ev("T5_STAGES.map(function(s){return (s.steps||[]).length;})")));
 check("E2 W3 steps [g7,v8,x10-x15,g9,g10,x27-x38,x43,c2]",
   JSON.stringify(ev("T5_STAGES[2].steps")) === '["g7","v8","x10","x11","x12","x13","x14","x15","g9","g10","x27","x28","x29","x30","x31","x32","x33","x34","x35","x36","x37","x38","x43","c2"]',
   JSON.stringify(ev("T5_STAGES[2].steps")));
-check("E3 W4 steps [g8,v9,x16-x26,c3]; W5 steps [g11,v10,x44-x50,c4]; on tap [x39,x40,x41,x42] (SUA 25/12 v317 W2-L5: +W5, on tap doi sang chang [5])",
+check("E3 W4 steps [g8,v9,x16-x26,c3]; W5 steps [g11,v10,x44-x50,c4]; on tap L3 [x39,x40,x41,x42]; on tap L6 [x51-x56] (SUA 28/12 W2-L6: +chang on tap Hobbies [6])",
   JSON.stringify(ev("T5_STAGES[3].steps")) === '["g8","v9","x16","x17","x18","x19","x20","x21","x22","x23","x24","x25","x26","c3"]' &&
   JSON.stringify(ev("T5_STAGES[4].steps")) === '["g11","v10","x44","x45","x46","x47","x48","x49","x50","c4"]' &&
   JSON.stringify(ev("T5_STAGES[5].steps")) === '["x39","x40","x41","x42"]' &&
-  ev("T5_STAGES[5].title").indexOf("ÔN TẬP") === 0);
-check("E4 moi buoc trong 80 buoc resolve qua t5StepMeta (SUA 25/12 v317 W2-L5: 70->80)",
+  ev("T5_STAGES[5].title").indexOf("ÔN TẬP") === 0 &&
+  JSON.stringify(ev("T5_STAGES[6].steps")) === '["x51","x52","x53","x54","x55","x56"]' &&
+  ev("T5_STAGES[6].title").indexOf("ÔN TẬP — Hobbies") === 0);
+check("E4 moi buoc trong 86 buoc resolve qua t5StepMeta (SUA 28/12 W2-L6: 80->86)",
   ev("T5_STAGES.reduce(function(a,s){return a.concat(s.steps||[]);},[]).every(function(id){return !!t5StepMeta(id);})") === true);
-check("E5 T5_STAGE_GOALS 6 muc (them W4 + W5 + on tap) (SUA 25/12 v317 W2-L5: +W5)",
-  ev("T5_STAGE_GOALS.length") === 6 &&
+check("E5 T5_STAGE_GOALS 7 muc (them W4 + W5 + on tap) (SUA 25/12 v317 W2-L5: +W5; SUA 28/12 W2-L6: +on tap Hobbies)",
+  ev("T5_STAGE_GOALS.length") === 7 &&
   String(ev("T5_STAGE_GOALS[3].goal")).indexOf("tiếp diễn") >= 0 &&
   String(ev("T5_STAGE_GOALS[4].goal")).indexOf("Đặt câu hỏi với từ để hỏi") === 0 &&
-  String(ev("T5_STAGE_GOALS[5].goal")).indexOf("Ôn tập") >= 0);
+  String(ev("T5_STAGE_GOALS[5].goal")).indexOf("Ôn tập") >= 0 &&
+  String(ev("T5_STAGE_GOALS[6].goal")).indexOf("Ôn tập Hobbies") === 0);
 check("E6 T5_GRAM_EX co g8->x16, g10->x30, g11->x44 (SUA 25/12 v317 W2-L5: +g11)",
   ev("T5_GRAM_EX.g8") === "x16" && ev("T5_GRAM_EX.g10") === "x30" && ev("T5_GRAM_EX.g11") === "x44");
 
-/* ---------- F. T5_LISTEN: 14 bai / 120 cau (SUA 25/12 v317 W2-L5: +Nghe 14, 23 cau) ---------- */
-check("F1 T5_LISTEN 14 bai / 120 cau",
-  ev("T5_LISTEN.length") === 14 &&
-  ev("T5_LISTEN.reduce(function(n,l){return n+(l.qs||[]).length;},0)") === 120,
+/* ---------- F. T5_LISTEN: 17 bai / 147 cau (SUA 28/12 W2-L6: +Nghe 15/16/17, 27 cau) ---------- */
+check("F1 T5_LISTEN 17 bai / 147 cau",
+  ev("T5_LISTEN.length") === 17 &&
+  ev("T5_LISTEN.reduce(function(n,l){return n+(l.qs||[]).length;},0)") === 147,
   "bai=" + ev("T5_LISTEN.length") + " cau=" + ev("T5_LISTEN.reduce(function(n,l){return n+(l.qs||[]).length;},0)"));
-check("F2 Nghe 7-13 so cau 15/10/10/6/8/18/12, week/part deu 3/3; Nghe 14 23 cau, week/part 5/5 (SUA 25/12 v317 W2-L5: +Nghe 14)",
-  JSON.stringify(ev("T5_LISTEN.slice(6).map(function(l){return (l.qs||[]).length;})")) === "[15,10,10,6,8,18,12,23]" &&
+check("F2 Nghe 7-13 so cau 15/10/10/6/8/18/12, week/part deu 3/3; Nghe 14 23 cau, week/part 5/5; Nghe 15/16/17 so cau 5/10/12, week/part 6/6 (SUA 28/12 W2-L6: +Nghe 15/16/17)",
+  JSON.stringify(ev("T5_LISTEN.slice(6).map(function(l){return (l.qs||[]).length;})")) === "[15,10,10,6,8,18,12,23,5,10,12]" &&
   ev("T5_LISTEN.slice(6,13).every(function(l){return l.week===3 && l.part===3;})") === true &&
-  ev("T5_LISTEN[13].week") === 5 && ev("T5_LISTEN[13].part") === 5,
+  ev("T5_LISTEN[13].week") === 5 && ev("T5_LISTEN[13].part") === 5 &&
+  ev("T5_LISTEN.slice(14).every(function(l){return l.week===6 && l.part===6 && l.src===\"class\";})") === true,
   JSON.stringify(ev("T5_LISTEN.slice(6).map(function(l){return (l.qs||[]).length;})")));
 check("F3 moi cau nghe moi co q/o/a/why, a trong khoang",
   ev("T5_LISTEN.slice(6).every(function(l){return (l.qs||[]).every(function(q){return q.q && (q.o||[]).length>=2 && typeof q.a==='number' && q.a>=0 && q.a<q.o.length && q.why;});})") === true);
@@ -173,6 +177,10 @@ check("F4 Nghe 7 dap an Task 1 (F2 sua theo phieu L2: brother F reading(0), sist
 check("F5 Nghe 14 Task 1 dap an [2,2,1,0,0,2], Task 2 17 cho trong dap an dung la lua chon dau (a=0) (SUA 25/12 v317 W2-L5)",
   JSON.stringify(ev("T5_LISTEN[13].qs.slice(0,6).map(function(q){return q.a;})")) === "[2,2,1,0,0,2]" &&
   ev("T5_LISTEN[13].qs.slice(6).every(function(q){return q.a===0;})") === true);
+check("F6 Nghe 15/16/17 dap an (SUA 28/12 W2-L6)",
+  JSON.stringify(ev("T5_LISTEN[14].qs.map(function(q){return q.a;})")) === "[4,2,1,3,0]" &&
+  JSON.stringify(ev("T5_LISTEN[15].qs.map(function(q){return q.a;})")) === "[0,1,1,1,0,2,0,1,1,2]" &&
+  JSON.stringify(ev("T5_LISTEN[16].qs.map(function(q){return q.a;})")) === "[1,0,1,0,1,0,1,2,0,1,0,2]");
 
 /* ---------- G. index.html: speakT5, the, nhan ---------- */
 check("G1 speakT5 ton tai (en-US), t5OpenListen dung speakT5 2 cho",
@@ -181,15 +189,15 @@ check("G1 speakT5 ton tai (en-US), t5OpenListen dung speakT5 2 cho",
 check("G2 the Quizlet co du 11 link (quizlet.com, phan-1..phan-11)",
   (htmlSrc.match(/t5QuizletCard/g) || []).length === 1 &&
   (htmlSrc.match(/quizlet\.com\/vn\/\d+\/tong-on-tu-vuc-lop-mat-goc-01-phan-\d+-flash-cards/g) || []).length === 11);
-check("G3 khong con '3 tuần đầu' / '3 tuần, 37 bước, 157 thẻ từ'; co '80 bước, 195 thẻ từ' (SUA 23/12 v315 W3-E: 177->180; SUA 25/12 v317 W2-L5: 70 buoc/180 the -> 80 buoc/195 the)",
+check("G3 khong con '3 tuần đầu' / '3 tuần, 37 bước, 157 thẻ từ'; co '86 bước, 195 thẻ từ' (SUA 23/12 v315 W3-E: 177->180; SUA 25/12 v317 W2-L5: 70 buoc/180 the -> 80 buoc/195 the; SUA 28/12 W2-L6: 80->86 buoc)",
   htmlSrc.indexOf("3 tuần đầu") < 0 && htmlSrc.indexOf("3 tuần, 37 bước, 157 thẻ từ") < 0 &&
-  htmlSrc.indexOf("80 bước, 195 thẻ từ") >= 0);
-check("G4 roadLabel t5 = '5 tuần + ôn tập' (SUA 25/12 v317 W2-L5: 4->5 tuan)",
-  (function () { w.eval("state.track='t5';"); return ev("trackMeta89().roadLabel") === "5 tuần + ôn tập"; })());
-check("G5 the Thi co nut c4; the Ngu phap 12 bai; the Nghe 14 bai (SUA 25/12 v317 W2-L5: c3->c4, 11->12 bai, 13->14 bai)",
+  htmlSrc.indexOf("86 bước, 195 thẻ từ") >= 0);
+check("G4 roadLabel t5 = '5 tuần + 2 ôn tập' (SUA 28/12 W2-L6: 5 tuan + 1 on tap -> 5 tuan + 2 on tap)",
+  (function () { w.eval("state.track='t5';"); return ev("trackMeta89().roadLabel") === "5 tuần + 2 ôn tập"; })());
+check("G5 the Thi co nut c4; the Ngu phap 12 bai; the Nghe 17 bai (SUA 28/12 W2-L6: 14->17 bai)",
   htmlSrc.indexOf('t5StepBtnHTML("c4")') >= 0 &&
   htmlSrc.indexOf("Ngữ pháp trọng tâm (12 bài)") >= 0 &&
-  htmlSrc.indexOf("🎧 Nghe — 14 bài nghe hiểu") >= 0);
+  htmlSrc.indexOf("🎧 Nghe — 17 bài nghe hiểu") >= 0);
 
 console.log("TOTAL: " + total + " checks, FAIL: " + fails);
 process.exit(fails ? 1 : 0);
