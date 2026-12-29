@@ -367,7 +367,7 @@ console.log("\n== I: session target ==");
   w.eval("state.zhDone['zhStroke:stage2']=true;"); /* GĐ2: mo buoc Viet chu tu lo trinh danh dau xong (nhu zhOpenTarget) */
   w.eval("state.zhChapterTestDone[2]=true;");
   const t4b = w.eval("zhSessionTarget()");
-  check("I4 xong het phan he chang 2 (ke ca noi/nhap vai/viet): target sang bo chang 3 that", t4b && (t4b.type || "").includes("chặng 3") && t4b.lesson && t4b.lesson.type === "zhVocab", JSON.stringify(t4b && { title: t4b.title, type: t4b.type }));
+  check("I4 xong het phan he chang 2 (ke ca noi/nhap vai/viet): target sang bo chang 3 that — muc ngu phap 把 (SUA 29/12 v327: truoc day la bo tu vung)", t4b && (t4b.type || "").includes("chặng 3") && t4b.lesson && t4b.lesson.type === "zhGram", JSON.stringify(t4b && { title: t4b.title, type: t4b.type }));
   const { w: w2 } = loadWindow();
   toZh(w2);
   w2.eval("ZH_PH_STEPS.forEach(function(s){ state.zhPhDone[s.id]=true; }); state.zhPos['starter']=20;");
@@ -389,7 +389,7 @@ console.log("\n== I: session target ==");
   w2.eval("state.zhDone['zhStroke:stage1']=true; state.zhDone['zhStroke:stage2']=true;"); /* GĐ2: mo 2 buoc Viet chu tu lo trinh danh dau xong (nhu zhOpenTarget) */
   w2.eval("state.zhChapterTestDone[1]=true; state.zhChapterTestDone[2]=true;");
   const t5b = w2.eval("zhSessionTarget()");
-  check("I5 luong chung, xong het chang 2: target sang bo chang 3, khong ket o phan he cu", t5b && t5b.lesson && t5b.lesson.type === "zhVocab" && (t5b.type || "").includes("chặng 3"), JSON.stringify(t5b && { title: t5b.title, type: t5b.type }));
+  check("I5 luong chung, xong het chang 2: target sang bo chang 3, khong ket o phan he cu — muc ngu phap 把 (SUA 29/12 v327: truoc day la bo tu vung)", t5b && t5b.lesson && t5b.lesson.type === "zhGram" && (t5b.type || "").includes("chặng 3"), JSON.stringify(t5b && { title: t5b.title, type: t5b.type }));
 }
 
 console.log("\nTỔNG: " + pass + " PASS, " + fail + " FAIL");

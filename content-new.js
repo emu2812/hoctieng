@@ -302787,7 +302787,7 @@ var ZH_S7_MOCK_SPEAK = [
     "materialVi": "Chào mừng tham quan Bảo tàng Quốc gia Trung Quốc. Bảo tàng mở cửa 9 giờ sáng, đóng cửa 5 giờ chiều mỗi ngày, thứ Hai nghỉ. Vé vào cửa miễn phí nhưng cần đặt trước trên mạng và mang theo giấy tờ tùy thân. Trong bảo tàng có 5 tầng: tầng 1 là trưng bày cơ bản Trung Quốc cổ đại, tầng 2 là triển lãm Con đường Phục hưng, tầng 3 và 4 là triển lãm tạm thời, tầng 5 là nhà hàng và cửa hàng quà lưu niệm. Xin đừng dùng đèn flash để chụp ảnh bên trong, cũng đừng nói to. Toàn bộ chuyến tham quan mất khoảng 3 giờ, nên tham quan triển lãm Trung Quốc cổ đại ở tầng 1 trước, rồi lên tầng 2 xem Con đường Phục hưng.",
     "model": "我来给你介绍一下中国国家博物馆。首先，博物馆每天上午九点开门，下午五点关门，周一休息。门票是免费的，但是你要提前在网上预约，还要带好身份证件。博物馆一共有五层：一层是古代中国基本陈列，二层是复兴之路展览，三层和四层是临时展览，五层是餐厅和纪念品商店。参观的时候请注意，不要在里面用闪光灯拍照，也不要大声说话。整个参观大概需要三个小时，我建议你先看一层的古代中国陈列，再去二层看复兴之路。希望你明天玩得开心！",
     "guide": "Bài mẫu gồm: giờ mở cửa + thứ Hai nghỉ → vé miễn phí nhưng cần đặt trước + mang giấy tờ → 5 tầng có gì → 2 lưu ý (không flash, không nói to) → thời gian 3 giờ + gợi ý thứ tự tham quan → lời chúc. Khi nói lại: không đọc nguyên văn, dùng lời của mình, nói đủ các ý chính trên, sắp xếp theo thứ tự hợp lý.",
-    "note": "Dạng HSK 7–9 Nói câu 87 — đọc thông tin thực dụng rồi nói lại, 3 phút. Bài này là tự luyện nói, chưa chấm điểm — AI chấm tiếng Trung đang chờ nâng cấp. Bài mẫu chỉ là mẫu, không phải đáp án duy nhất."
+    "note": "Dạng HSK 7–9 Nói câu 87 — đọc thông tin thực dụng rồi nói lại, 3 phút. Bài này là tự luyện nói, chưa chấm điểm — AI chấm tiếng Trung chưa có. Bài mẫu chỉ là mẫu, không phải đáp án duy nhất."
   },
   {
     "id": "s7-mock1-s-88",
@@ -302804,7 +302804,7 @@ var ZH_S7_MOCK_SPEAK = [
     "promptVi": "Câu 88: Hãy nghe bản dự báo thời tiết dưới đây rồi trả lời câu hỏi. Nhiệt độ cao nhất ngày mai ở Bắc Kinh là bao nhiêu độ? Thời gian trả lời 30 giây.",
     "model": "明天北京最高气温二十八度，最低气温十八度，天气晴转多云，空气质量良好，适合外出活动。",
     "guide": "Trả lời ngắn gọn, đúng số liệu: 最高气温二十八度. Có thể nói thêm最低气温 và thời tiết để bài trả lời đầy đủ hơn.",
-    "note": "Dạng HSK 7–9 Nói câu 88 — nghe rồi trả lời, 30 giây. Bài này là tự luyện nói, chưa chấm điểm — AI chấm tiếng Trung đang chờ nâng cấp. Bài mẫu chỉ là mẫu, không phải đáp án duy nhất."
+    "note": "Dạng HSK 7–9 Nói câu 88 — nghe rồi trả lời, 30 giây. Bài này là tự luyện nói, chưa chấm điểm — AI chấm tiếng Trung chưa có. Bài mẫu chỉ là mẫu, không phải đáp án duy nhất."
   },
   {
     "id": "s7-mock1-s-89",
@@ -302821,7 +302821,7 @@ var ZH_S7_MOCK_SPEAK = [
     "promptVi": "Câu 89: Hãy nghe thông báo dưới đây rồi trả lời câu hỏi. Cuộc thi hùng biện tiếng Trung diễn ra khi nào? Ở đâu? Thời gian trả lời 30 giây.",
     "model": "汉语演讲比赛在下周六上午十点举行，地点在学校大礼堂。",
     "guide": "Trả lời đủ 2 ý: thời gian (下周六上午十点) + địa điểm (学校大礼堂). Có thể nói thêm hạn đăng ký (本周五下午五点) nếu còn thời gian.",
-    "note": "Dạng HSK 7–9 Nói câu 89 — nghe rồi trả lời, 30 giây. Bài này là tự luyện nói, chưa chấm điểm — AI chấm tiếng Trung đang chờ nâng cấp. Bài mẫu chỉ là mẫu, không phải đáp án duy nhất."
+    "note": "Dạng HSK 7–9 Nói câu 89 — nghe rồi trả lời, 30 giây. Bài này là tự luyện nói, chưa chấm điểm — AI chấm tiếng Trung chưa có. Bài mẫu chỉ là mẫu, không phải đáp án duy nhất."
   },
   {
     "id": "s7-mock1-s-90",
@@ -302838,7 +302838,7 @@ var ZH_S7_MOCK_SPEAK = [
     "promptVi": "Câu 90: Hãy nghe đoạn hội thoại dưới đây, rồi dùng lời của mình nói xem vì sao B chọn làm bác sĩ. Thời gian trả lời 2 phút.",
     "model": "B从小就想当医生，因为医生可以帮助别人。小时候他生病住院，医生和护士对他特别好，从那时起他就想长大后也当医生。虽然当医生很辛苦，每天要学很多知识，还要值夜班，但他从来没有后悔过，看到病人康复出院，他就觉得一切都值得。",
     "guide": "Bài trả lời cần đủ 3 ý: (1) lý do chọn làm bác sĩ — muốn giúp đỡ người khác; (2) kỷ niệm thời thơ ấu — ốm nằm viện, được bác sĩ y tá đối xử tốt; (3) thái độ hiện tại — làm bác sĩ vất vả nhưng không hối hận, thấy bệnh nhân khỏi bệnh là xứng đáng. Dùng lời của mình, không đọc lại nguyên văn đoạn hội thoại.",
-    "note": "Dạng HSK 7–9 Nói câu 90 — nghe rồi trả lời, 2 phút. Bài này là tự luyện nói, chưa chấm điểm — AI chấm tiếng Trung đang chờ nâng cấp. Bài mẫu chỉ là mẫu, không phải đáp án duy nhất."
+    "note": "Dạng HSK 7–9 Nói câu 90 — nghe rồi trả lời, 2 phút. Bài này là tự luyện nói, chưa chấm điểm — AI chấm tiếng Trung chưa có. Bài mẫu chỉ là mẫu, không phải đáp án duy nhất."
   },
   {
     "id": "s7-mock1-s-91",
@@ -302852,7 +302852,7 @@ var ZH_S7_MOCK_SPEAK = [
     "promptVi": "Câu 91: Nêu quan điểm. Có người nói trí tuệ nhân tạo sẽ khiến nhiều người mất việc, cũng có người nói trí tuệ nhân tạo sẽ tạo ra nhiều công việc mới hơn. Bạn nhìn nhận vấn đề này thế nào? Hãy nêu rõ quan điểm của bạn và dùng lý lẽ, ví dụ để giải thích. Thời gian trả lời 3 phút.",
     "model": "我认为人工智能既会让一些工作消失，也会创造新的工作，关键是我们怎么应对。一方面，重复性的工作确实容易被机器代替，比如流水线上的工人、简单的客服工作。但另一方面，历史上每一次技术革命都是这样：一些职业消失了，新的职业又出现了。比如汽车出现以后，马车夫消失了，但司机和汽车修理出现了。人工智能也一样，它会创造出新的职业，比如数据标注员、训练人工智能的人。更重要的是，有些能力是机器很难代替的，比如创造力、同理心和沟通能力。所以，我们不应该害怕人工智能，而应该不断学习新的技能，提高自己的能力，让技术为我们服务，而不是被技术淘汰。",
     "guide": "Bài mẫu gồm: quan điểm (cả hai mặt đều đúng) → mặt 1: công việc lặp lại dễ bị thay thế (ví dụ công nhân dây chuyền,客服 đơn giản) → mặt 2: lịch sử chứng minh nghề cũ mất, nghề mới sinh (ví dụ马车夫→司机、汽车修理; nghề mới AI: 数据标注员、训练人工智能的人) → năng lực máy khó thay thế (创造力、同理心、沟通能力) → kết luận: không sợ AI, phải học kỹ năng mới. Khi nói: quan điểm rõ ràng ngay từ đầu, có ví dụ cụ thể, kết luận dứt khoát.",
-    "note": "Dạng HSK 7–9 Nói câu 91 — nêu quan điểm, 3 phút. Bài này là tự luyện nói, chưa chấm điểm — AI chấm tiếng Trung đang chờ nâng cấp. Bài mẫu chỉ là mẫu, không phải đáp án duy nhất."
+    "note": "Dạng HSK 7–9 Nói câu 91 — nêu quan điểm, 3 phút. Bài này là tự luyện nói, chưa chấm điểm — AI chấm tiếng Trung chưa có. Bài mẫu chỉ là mẫu, không phải đáp án duy nhất."
   }
 ];
 

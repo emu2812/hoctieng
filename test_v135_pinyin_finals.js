@@ -98,8 +98,8 @@ NEW19.forEach(function (f) {
   const p = ev("zhPronPoolFor('" + f + "')");
   if (p && p.word) poolN++; else poolBad += f + " ";
 });
-check("B8-kho tu co tu that cho 18/19 van mau (tru ueng hiem)", poolN === 18, "co pool=" + poolN + " thieu=" + poolBad);
-check("B9-ueng khong co tu trong kho (chi co 翁, hiem) — bai am dung du phong e.han", (function () { const p = ev("zhPronPoolFor('ueng')"); return p && !p.word && !p.phr && !p.sen; })());
+check("B8-kho tu co tu that cho 19/19 van mau (SUA 29/12 v327: 18->19 do ueng nay co tu that 稳固 HSK7)", poolN === 19, "co pool=" + poolN + " thieu=" + poolBad);
+check("B9-ueng nay co tu that trong kho (稳固, HSK7) — bai am dung tu that (SUA 29/12 v327: truoc day chi co 翁 hiem nen dung du phong)", (function () { const p = ev("zhPronPoolFor('ueng')"); return p && p.word && p.word.han === "稳固"; })());
 
 check("B10-zhPinyinParts tach dung van moi", ev("zhPinyinParts('jiā').final==='ia' && zhPinyinParts('jiǔ').final==='iu' && zhPinyinParts('shuāng').final==='uang' && zhPinyinParts('zhōng').final==='ong' && zhPinyinParts('èr').final==='er' && zhPinyinParts('xiōng').final==='iong' && zhPinyinParts('yòng').final==='iong' && zhPinyinParts('yòng').initial==='' && zhPinyinParts('wēng').final==='ueng' && zhPinyinParts('wēng').initial==='' && zhPinyinParts('wǒ').final==='uo'")); /* v168 (N10): y/w khong phai thanh mau — yòng tra 'iong', wēng tra 'ueng', wǒ tra 'uo', initial rong */
 check("B11-pronWeakSymInfo('zh','ia'/'ueng') -> zhPron", (function () { const a = ev("pronWeakSymInfo('zh','ia')"); const b = ev("pronWeakSymInfo('zh','ueng')"); return a && a.target && a.target.kind === "zhPron" && a.target.sym === "ia" && b && b.target && b.target.kind === "zhPron" && b.target.sym === "ueng"; })());

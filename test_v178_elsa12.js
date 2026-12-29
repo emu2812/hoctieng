@@ -197,11 +197,11 @@ async function runFullSession(w, track, answers) {
   /* ---------- Kiểm hàm đo/thống kê/stress trực tiếp (đơn vị thật) ---------- */
   let u = null;
   try {
-    u = w.eval("({ st: rpSpeech5Stats('en', [{answer:'I finished the report yesterday and sent it to my manager.', via:'mic', secs:6},{answer:'I usually start by checking emails and making a to-do list.', via:'mic', secs:6},{answer:'', via:'skip'}]), stress: rpSpeech5Stress('en', 'I finished the report yesterday and sent it to my manager'), zh: rpSpeech5Stress('zh', '我喜欢学中文，骤然觉得很有意思'), tp: rpSpeech5Stress('tp', '이것은 가족입니다'), tc: rpSpeech5Stress('tc', 'We reached an agreement yesterday and signed the contract') })");
+    u = w.eval("({ st: rpSpeech5Stats('en', [{answer:'I finished the report yesterday and sent it to my manager.', via:'mic', secs:6},{answer:'I usually start by checking emails and making a to-do list.', via:'mic', secs:6},{answer:'', via:'skip'}]), stress: rpSpeech5Stress('en', 'I finished the report yesterday and sent it to my manager'), zh: rpSpeech5Stress('zh', '我喜欢学中文，遽然觉得很有意思'), tp: rpSpeech5Stress('tp', '이것은 가족입니다'), tc: rpSpeech5Stress('tc', 'We reached an agreement yesterday and signed the contract') })");
   } catch (e) { u = { err: e.message }; }
   check("U1 rpSpeech5Stats: 22 từ / 12 giây → WPM 110 đúng chuẩn", !!(u && u.st && u.st.words === 22 && u.st.wpm === 110 && /đúng chuẩn/.test(u.st.verdict || "")), JSON.stringify(u && u.st));
   check("U2 Word Stress EN tra kho: manager/yesterday đa âm tiết, trọng âm âm tiết 1", !!(u && u.stress && u.stress.multi.some(function (x) { return x.word === "manager" && x.stressedIdx === 0; }) && u.stress.multi.some(function (x) { return x.word === "yesterday" && x.stressedIdx === 0; })), JSON.stringify(u && u.stress && u.stress.multi));
-  check("U3 Word Stress ZH tra pinyin: 我 (wǒ) + 喜欢 (xǐhuan) + 中文 (zhōngwén) có trong kho; 骤然 chưa có trong kho (tách thành 骤/然, ghi rõ, không bịa) (SUA 18/11 v219: 中文 đã có thẻ đợt 07, đổi từ vắng sang 因为; SUA 19/11 v220: 因为 đã có thẻ HSK2 mới, đổi ví dụ sang 突然 — vẫn vắng trong kho; SUA 19/11 v221: 突然 đã có thẻ HSK3 mới, đổi ví dụ sang 猛然 — vẫn vắng trong kho; SUA 20/11 v224: 猛 đã có thẻ đơn HSK6 mới (idx 451), đổi ví dụ sang 骤然 (cấp 7 trong hsk30.csv, vẫn vắng trong kho)", !!(u && u.zh && u.zh.items.some(function (x) { return x.word === "我" && x.found && x.py === "wǒ"; }) && u.zh.items.some(function (x) { return x.word === "喜欢" && x.found && /xǐ/.test(x.py || ""); }) && u.zh.items.some(function (x) { return x.word === "中文" && x.found && x.py === "zhōngwén"; }) && u.zh.items.some(function (x) { return x.word === "骤" && !x.found; })), JSON.stringify(u && u.zh && u.zh.items));
+  check("U3 Word Stress ZH tra pinyin: 我 (wǒ) + 喜欢 (xǐhuan) + 中文 (zhōngwén) có trong kho; 遽然 chưa có trong kho (tách thành 遽/然, ghi rõ, không bịa) (SUA 29/12 v327: 骤然 đã có thẻ HSK7, đổi sang 遽然 — tu + ca 2 chu deu vang trong kho) (SUA 18/11 v219: 中文 đã có thẻ đợt 07, đổi từ vắng sang 因为; SUA 19/11 v220: 因为 đã có thẻ HSK2 mới, đổi ví dụ sang 突然 — vẫn vắng trong kho; SUA 19/11 v221: 突然 đã có thẻ HSK3 mới, đổi ví dụ sang 猛然 — vẫn vắng trong kho; SUA 20/11 v224: 猛 đã có thẻ đơn HSK6 mới (idx 451), đổi ví dụ sang 骤然 (cấp 7 trong hsk30.csv, vẫn vắng trong kho)", !!(u && u.zh && u.zh.items.some(function (x) { return x.word === "我" && x.found && x.py === "wǒ"; }) && u.zh.items.some(function (x) { return x.word === "喜欢" && x.found && /xǐ/.test(x.py || ""); }) && u.zh.items.some(function (x) { return x.word === "中文" && x.found && x.py === "zhōngwén"; }) && u.zh.items.some(function (x) { return x.word === "遽" && !x.found; })), JSON.stringify(u && u.zh && u.zh.items));
   check("U4 Word Stress TP tra RR: '가족입니다' bóc ra gốc 가족 có RR gajok", !!(u && u.tp && u.tp.items.some(function (x) { return x.word === "가족" && x.found && x.rr === "gajok"; })), JSON.stringify(u && u.tp && u.tp.items));
   check("U5 Word Stress TC tra kho: agreement/contract đa âm tiết", !!(u && u.tc && u.tc.multi.some(function (x) { return x.word === "agreement"; }) && u.tc.multi.some(function (x) { return x.word === "contract"; })), JSON.stringify(u && u.tc && u.tc.multi));
   let p5 = null;
@@ -331,7 +331,7 @@ async function runFullSession(w, track, answers) {
   await openTab(w, "practice");
   await openRoleplayCard(w, "zh");
   const rZh = await runFullSession(w, "zh", [
-    "我喜欢学中文，骤然觉得很有意思。",
+    "我喜欢学中文，遽然觉得很有意思。",
     "我每天早上七点起床，然后去学校。",
     "我家有四口人，爸爸妈妈和弟弟。",
     "昨天我去市场买了苹果和香蕉。",
@@ -350,7 +350,7 @@ async function runFullSession(w, track, answers) {
   }
   check("Z3 ZH: khối trọng âm ghi rõ thanh điệu thay cho trọng âm từ", tZh.includes("thanh điệu"));
   check("Z4 ZH: tốc độ tính theo chữ Hán/phút", tZh.includes("chữ Hán/phút"));
-  check("Z5 ZH: từ ngoài kho (骤然) ghi rõ 'chưa có trong kho', không bịa pinyin (SUA 18/11 v219: 中文/学 đã có thẻ, đổi ví dụ sang 因为/意思; SUA 19/11 v220: 因为/意思 đã có thẻ HSK2 mới, đổi ví dụ sang 突然 — vẫn vắng trong kho; SUA 19/11 v221: 突然 đã có thẻ HSK3 mới, đổi ví dụ sang 猛然 — vẫn vắng trong kho; SUA 20/11 v224: 猛 đã có thẻ đơn HSK6 mới (idx 451), đổi ví dụ sang 骤然 (cấp 7 trong hsk30.csv, vẫn vắng trong kho)", tZh.includes("chưa có trong kho"));
+  check("Z5 ZH: từ ngoài kho (遽然) ghi rõ 'chưa có trong kho', không bịa pinyin (SUA 29/12 v327: 骤然 đã có thẻ HSK7, đổi sang 遽然 (SUA 18/11 v219: 中文/学 đã có thẻ, đổi ví dụ sang 因为/意思; SUA 19/11 v220: 因为/意思 đã có thẻ HSK2 mới, đổi ví dụ sang 突然 — vẫn vắng trong kho; SUA 19/11 v221: 突然 đã có thẻ HSK3 mới, đổi ví dụ sang 猛然 — vẫn vắng trong kho; SUA 20/11 v224: 猛 đã có thẻ đơn HSK6 mới (idx 451), đổi ví dụ sang 骤然 (cấp 7 trong hsk30.csv, vẫn vắng trong kho)", tZh.includes("chưa có trong kho"));
 
   await switchTrack(w, "tc");
   await openTab(w, "practice");

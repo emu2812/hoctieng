@@ -119,8 +119,8 @@ async function main() {
     check("moi bo ZH deu co hskNote khong rong", emptyNote.length === 0, emptyNote.slice(0, 3).map((s) => s.topic).join(" | "));
     const badNote = zv.filter((s) => (s.hskNote || "").includes(PHRASE) || (s.hskNote || "").includes("không mạo nhận") || (s.hskNote || "").includes("không phải xác nhận"));
     check("khong hskNote nao con cum nguon/hedge cu", badNote.length === 0, badNote.slice(0, 3).map((s) => s.topic).join(" | "));
-    const shortLabel = zv.filter((s) => (s.hskNote || "").includes("mức đặt"));
-    check("da so hskNote giu cau nhan ngan 'muc dat'", shortLabel.length > zv.length * 0.8, shortLabel.length + "/" + zv.length);
+    const shortLabel = zv.filter((s) => (s.hskNote || "").includes("mức đặt") || (s.hskNote || "").includes("HSK大纲 2025")); /* SUA 29/12 v327: 120 bo HSK7 co hskNote dai ghi nguon HSK大纲 2025 (QT-52), van la nhan dat chuan */
+    check("da so hskNote giu cau nhan ngan 'muc dat' (SUA 29/12 v327: +120 bo HSK7 nhan HSK大纲 2025)", shortLabel.length > zv.length * 0.8, shortLabel.length + "/" + zv.length);
     check("man hinh chinh ZH khong chua cum nguon", !appTxt(w).includes(PHRASE));
   }
   {

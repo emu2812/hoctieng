@@ -54,11 +54,11 @@ function guestEn(w) { w.eval("state.track='en'; state.trackChosen=true; state.on
   guestZh(w);
   w.eval("go('mypath')");
   const g = (w.document.querySelector("#app") || { textContent: "" }).textContent || ""; /* (v304 S1) tab Lo trinh rieng da gop vao Ban do — #myPathGuest khong con; so chang doc tren Ban do ZH */
-  check("F2a (v304 S1) Ban do track Trung: '6 chặng', không '13 chặng'", g.includes("6 chặng") && !g.includes("13 chặng"), g.slice(0, 100));
+  check("F2a (v304 S1; SUA 29/12 v327: 6->7 chang do them chang 7 HSK 7-9) Ban do track Trung: '7 chặng', không '13 chặng'", g.includes("7 chặng") && !g.includes("13 chặng"), g.slice(0, 100));
   w.eval("go('mine')");
-  check("F2b v113/v267 A-A5: Của tôi track Trung chỉ còn link sang Lộ trình riêng (#minePathLinkTop, khong con #minePathLinkBtn); (v304 S1) bam link sang Ban do ghi '6 chặng'",
+  check("F2b v113/v267 A-A5: Của tôi track Trung chỉ còn link sang Lộ trình riêng (#minePathLinkTop, khong con #minePathLinkBtn); (v304 S1; SUA 29/12 v327: 6->7 chang) bam link sang Ban do ghi '7 chặng'",
     !!w.document.querySelector("#minePathLinkTop") && !w.document.querySelector("#minePathLinkBtn") && !w.document.querySelector("#ppGuest")
-    && (() => { w.document.querySelector("#minePathLinkTop").click(); const g2 = (w.document.querySelector("#app") || { textContent: "" }).textContent || ""; return g2.includes("6 chặng") && !g2.includes("13 chặng"); })());
+    && (() => { w.document.querySelector("#minePathLinkTop").click(); const g2 = (w.document.querySelector("#app") || { textContent: "" }).textContent || ""; return g2.includes("7 chặng") && !g2.includes("13 chặng"); })());
 }
 {
   const { w } = loadWindow();

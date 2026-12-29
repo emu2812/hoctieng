@@ -33,9 +33,9 @@ check("A2-khong con 'ielts-cache-v133' o 3 file", cnt(idx, "ielts-cache-v133") =
 check("A3-khong chuoi cam o index.html", cnt(idx, "Wav" + "2Vec2") === 0); /* PIN-B3: literal cam go bang noi chuoi (QT-09) */
 check("A4-cau hoi 'ma khong dau' gay hieu nham da bo", cnt(cn, "không dấu thường là gì") === 0 && cnt(cn, "“ma” không dấu") === 0);
 check("A4b-cau thanh nhe trong bai hoc thanh dieu da neo vao chu 吗 that", cn.indexOf("Chữ “吗” trong câu hỏi thường đọc bằng thanh nào?") >= 0);
-check("A5-mo dau ghi '16 câu — xếp chặng 1–6.'", idx.indexOf("16 câu — xếp chặng 1–6.") >= 0);
+check("A5-mo dau ghi '16 câu — xếp chặng 1–7.' (SUA 29/12 v327: 1–6 -> 1–7 do +chặng 7)", idx.indexOf("16 câu — xếp chặng 1–7.") >= 0);
 check("A6-khong con '10 câu — xếp chặng 1–4.'", idx.indexOf("10 câu — xếp chặng 1–4.") < 0);
-check("A7-man ket qua ghi nguong moi toi chang 6", idx.indexOf("13–14 → chặng 5, 15–16 → chặng 6.") >= 0);
+check("A7-man ket qua ghi nguong moi toi chang 7 (SUA 29/12 v327: 15–16 → chặng 6 truoc day)", idx.indexOf("13–14 → chặng 5, 15 → chặng 6, 16 → chặng 7.") >= 0);
 
 // ---------- B. Nap web vao jsdom (nhu probe kd/v133) ----------
 const htmlSrc = idx;
@@ -158,13 +158,13 @@ function startEntry() {
       && all.indexOf("影响") >= 0 && all.indexOf("复杂") >= 0 && all.indexOf("锻炼") >= 0
       && all.indexOf("尽管") >= 0 && all.indexOf("小明") >= 0 && all.indexOf("科技") >= 0;
   })());
-  check("B4-nguong xep chang: 0-3->1, 4-6->2, 7-9->3, 10-12->4, 13-14->5, 15-16->6",
+  check("B4-nguong xep chang: 0-3->1, 4-6->2, 7-9->3, 10-12->4, 13-14->5, 15->6, 16->7 (SUA 29/12 v327: 15-16->6 truoc day)",
     ev("zhEntryStageFor(0,16)") === 1 && ev("zhEntryStageFor(3,16)") === 1
     && ev("zhEntryStageFor(4,16)") === 2 && ev("zhEntryStageFor(6,16)") === 2
     && ev("zhEntryStageFor(7,16)") === 3 && ev("zhEntryStageFor(9,16)") === 3
     && ev("zhEntryStageFor(10,16)") === 4 && ev("zhEntryStageFor(12,16)") === 4
     && ev("zhEntryStageFor(13,16)") === 5 && ev("zhEntryStageFor(14,16)") === 5
-    && ev("zhEntryStageFor(15,16)") === 6 && ev("zhEntryStageFor(16,16)") === 6);
+    && ev("zhEntryStageFor(15,16)") === 6 && ev("zhEntryStageFor(16,16)") === 7);
   check("B5-cau bien dieu 3+3 co mat (你好 -> thanh 2)", (function () {
     const qs = ev("ZH_ENTRY_QS"); if (!Array.isArray(qs)) return false;
     return qs.some(function (x) { return String(x.q).indexOf("你好") >= 0 && String(x.why).indexOf("3+3") >= 0; });

@@ -53,8 +53,8 @@ check("D1 runtime RB_CH1_STEPS=7 (buoc test DA BO), GATE_NEED cu={need:6,total:7
 }
 
 // ---------- V9/V10: đồng hồ + nhãn HSK ----------
-check("V9 ZH_MOCK_MIN dung gio that 6 cap",
-  JSON.stringify(w.ZH_MOCK_MIN) === JSON.stringify({ 1: { listen: 15, read: 17, write: 0 }, 2: { listen: 25, read: 22, write: 0 }, 3: { listen: 35, read: 30, write: 15 }, 4: { listen: 30, read: 40, write: 25 }, 5: { listen: 30, read: 45, write: 40 }, 6: { listen: 35, read: 50, write: 45 } }),
+check("V9 ZH_MOCK_MIN dung gio that 7 cap (SUA 29/12 v327: +cap 7: Nghe 33/Doc 50/Viet 55/Dich 42/Noi 20)",
+  JSON.stringify(w.ZH_MOCK_MIN) === JSON.stringify({ 1: { listen: 15, read: 17, write: 0 }, 2: { listen: 25, read: 22, write: 0 }, 3: { listen: 35, read: 30, write: 15 }, 4: { listen: 30, read: 40, write: 25 }, 5: { listen: 30, read: 45, write: 40 }, 6: { listen: 35, read: 50, write: 45 }, 7: { listen: 33, read: 50, write: 55, translate: 42, speak: 20 } }),
   JSON.stringify(w.ZH_MOCK_MIN));
 check("V9 khong con dong ho 10/15 phut", !/đồng hồ 10 phút|đồng hồ 15 phút/.test(htmlSrc));
 check("V10 0 lan 'theo de mau HSK 3.0'", (htmlSrc.match(/theo đề mẫu HSK 3\.0/g) || []).length === 0 && (cnSrc.match(/theo đề mẫu HSK 3\.0/g) || []).length === 0);
@@ -118,7 +118,7 @@ check("V15 RB_INTERVALS [1,3,7,14,30]", JSON.stringify(w.RB_INTERVALS) === "[1,3
     JSON.stringify(q0));
   let dup = 0, tot = 0;
   (w.ZH_GRAMMAR || []).forEach(gr => (gr.quiz || []).forEach(q => { tot++; const o = q.o || q.options || []; if (o.some((x, i) => i !== q.a && x === o[q.a])) dup++; }));
-  check("L10 0 quiz trung dap an theo chuoi (2696 quiz)", tot === 2696 && dup === 0, "tot=" + tot + " dup=" + dup);
+  check("L10 0 quiz trung dap an theo chuoi (3047 quiz) (SUA 29/12 v327: 2696->3047 do +287 cau HSK7 +64 cau partial)", tot === 3047 && dup === 0, "tot=" + tot + " dup=" + dup);
 }
 
 // ---------- L12/L7: TOPIK II mock ----------
