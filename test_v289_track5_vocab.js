@@ -1,7 +1,7 @@
 // test_v289_track5_vocab.js — pin du lieu track 5 (Lop IELTS 0-3, Daily Vocabulary WEEK 1 & 2).
 // Can cu: scratch-v288/track5/track5-data.json + ARCH_MAP.md §2/§8.3 + C1/C2 (AGENT_v288_STATUS.md).
-// So dem chot W2-L5 v317: T5_VOCAB 11 bo / 195 the (28/24/20/10/15/11/15/14/23/20/15); SUA 25/12 v317 W2-L5: +s14 Tinh tu mieu ta so thich 15 the (Lesson 5). T5_STAGES 6 chang / 80 buoc;
-// T5_GRAMMAR 12 muc; T5_EX 51 bai / 660 dap an; pool kiem tra c0=57, c1=41, c2=45, c3=74, c4=41 (SUA 25/12 v317 W2-L5: them c4 WEEK 5, 41 cau SA); SUA 23/12 v315 W3-E: tach 3 the gop eat/have (s11 20->23); W2 v315 (dryrun): 177 the.
+// So dem chot W2-L6: T5_VOCAB 11 bo / 195 the (28/24/20/10/15/11/15/14/23/20/15) — khong doi (L6 on tap, khong them the); SUA 28/12 W2-L6: +6 bai s15e1-s15e6 / 82 cau, Nghe 15/16/17 / 27 cau. T5_STAGES 7 chang / 86 buoc;
+// T5_GRAMMAR 12 muc; T5_EX 57 bai / 742 dap an; pool kiem tra c0=57, c1=41, c2=45, c3=74, c4=41 (khong doi — L6 khong co bai kiem tra moi); SUA 23/12 v315 W3-E: tach 3 the gop eat/have (s11 20->23); W2 v315 (dryrun): 177 the.
 // IPA en-US khong dau cham ngat am tiet; 13 ghi chu (12 tren the + 1 ghi chu You o bang dai tu s4).
 // KHONG dong CONTENT.vocab: EN giu 422 bo / 8.532 the. TP runtime 4.865 (lech +11 so voi stats.json v286,
 // ARCH_MAP §2.3 da ghi — pin theo so do that tren dia, khong theo stats.json).
@@ -90,23 +90,24 @@ check("SUA 29/12 v324: 460->539 bo, 10373->14263 the do +79 bo/+3890 the NIKL mo
   "the=" + ev("TP_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)"));
 
 /* ---------- D. Stages / grammar / bai tap / check ---------- */
-check("D1 T5_STAGES 6 chang / 80 buoc (14+14+24+14+10+4) (SUA 25/12 v317 W2-L5: +WEEK 5 10 buoc)",
-  ev("T5_STAGES.length") === 6 &&
-  ev("T5_STAGES.reduce(function(n,s){return n+s.steps.length;},0)") === 80 &&
-  JSON.stringify(ev("T5_STAGES.map(function(s){return s.steps.length;})")) === "[14,14,24,14,10,4]");
-check("D2 T5_STAGES: WEEK 1 p0->c0; WEEK 2 g4->c1; WEEK 3 g7->c2 (24 buoc); WEEK 4 g8->c3; WEEK 5 g11->c4 (10 buoc); on tap x39->x42 (SUA W2 v315: W3 +15 buoc, them WEEK 4 + on tap; SUA 25/12 v317 W2-L5: them WEEK 5, on tap doi sang chang [5])",
+check("D1 T5_STAGES 7 chang / 86 buoc (14+14+24+14+10+4+6) (SUA 28/12 W2-L6: +on tap Hobbies 6 buoc)",
+  ev("T5_STAGES.length") === 7 &&
+  ev("T5_STAGES.reduce(function(n,s){return n+s.steps.length;},0)") === 86 &&
+  JSON.stringify(ev("T5_STAGES.map(function(s){return s.steps.length;})")) === "[14,14,24,14,10,4,6]");
+check("D2 T5_STAGES: WEEK 1 p0->c0; WEEK 2 g4->c1; WEEK 3 g7->c2 (24 buoc); WEEK 4 g8->c3; WEEK 5 g11->c4 (10 buoc); on tap L3 x39->x42; on tap L6 x51->x56 (SUA 28/12 W2-L6: them chang on tap Hobbies [6])",
   ev("T5_STAGES[0].steps[0]") === "p0" && ev("T5_STAGES[0].steps[13]") === "c0" &&
   ev("T5_STAGES[1].steps[0]") === "g4" && ev("T5_STAGES[1].steps[13]") === "c1" &&
   ev("T5_STAGES[2].steps[0]") === "g7" && ev("T5_STAGES[2].steps[23]") === "c2" &&
   ev("T5_STAGES[3].steps[0]") === "g8" && ev("T5_STAGES[3].steps[13]") === "c3" &&
   ev("T5_STAGES[4].steps[0]") === "g11" && ev("T5_STAGES[4].steps[9]") === "c4" &&
-  ev("T5_STAGES[5].steps[0]") === "x39" && ev("T5_STAGES[5].steps[3]") === "x42");
+  ev("T5_STAGES[5].steps[0]") === "x39" && ev("T5_STAGES[5].steps[3]") === "x42" &&
+  ev("T5_STAGES[6].steps[0]") === "x51" && ev("T5_STAGES[6].steps[5]") === "x56");
 check("D3 T5_GRAMMAR 12 muc ly thuyet (s1/s2/s3/s4/s6 + gioi tu + ... + hien tai don g7 + hien tai tiep dien g8 + duoi -s/-es g9 + trang tu tan suat g10 + Wh-questions g11) (SUA 25/12 v317 W2-L5: +g11)",
   ev("T5_GRAMMAR.length") === 12);
-check("D4 T5_EX 51 bai / 660 dap an (F2: s12e8 32->36; SUA 25/12 v317 W2-L5: +7 bai s14e1-s14e7 / 53 cau)", ev("T5_EX.length") === 51 &&
-  ev("T5_EX.reduce(function(n,e){return n+(e.items||[]).length;},0)") === 660);
-check("D5 T5_EX tung bai 20/20/7/5/5/7/15/3/5/14/6/8/6/10/10/5 + W4/W3B/review + W5 3/1/5/8/6/10/20 (SUA W2 v315: +28 bai; SUA 25/12 v317 W2-L5: +7 bai s14e*)",
-  JSON.stringify(ev("T5_EX.map(function(e){return (e.items||[]).length;})")) === "[20,20,7,5,5,7,15,3,5,14,6,8,6,10,10,5,10,5,8,5,24,26,8,36,8,23,30,24,6,16,9,10,10,33,31,37,23,20,6,7,20,10,10,6,3,1,5,8,6,10,20]");
+check("D4 T5_EX 57 bai / 742 dap an (F2: s12e8 32->36; SUA 28/12 W2-L6: +6 bai s15e1-s15e6 / 82 cau)", ev("T5_EX.length") === 57 &&
+  ev("T5_EX.reduce(function(n,e){return n+(e.items||[]).length;},0)") === 742);
+check("D5 T5_EX tung bai 20/20/7/5/5/7/15/3/5/14/6/8/6/10/10/5 + W4/W3B/review + W5 3/1/5/8/6/10/20 + W6 20/7/10/20/20/5 (SUA W2 v315: +28 bai; SUA 25/12 v317 W2-L5: +7 bai s14e*; SUA 28/12 W2-L6: +6 bai s15e*)",
+  JSON.stringify(ev("T5_EX.map(function(e){return (e.items||[]).length;})")) === "[20,20,7,5,5,7,15,3,5,14,6,8,6,10,10,5,10,5,8,5,24,26,8,36,8,23,30,24,6,16,9,10,10,33,31,37,23,20,6,7,20,10,10,6,3,1,5,8,6,10,20,20,7,10,20,20,5]");
 check("D6 T5_CHECK 5 bai, pool goc rong (status \"pool\" — bai kiem tra chay tu pool luc runtime, khong phai \"sap mo\") (SUA 23/12 v315 F5b P2-S3-05; SUA 25/12 v317 W2-L5: +c4 WEEK 5)",
   ev("T5_CHECK.length") === 5 && ev("T5_CHECK.every(function(c){return (c.qs||[]).length===0;})") === true);
 
@@ -142,8 +143,8 @@ check("F5 tieu de trang t5 = 'Lớp IELTS 0–3' (nhanh R10)",
   ev("state.track='t5'; state.trackChosen=true; render(); document.title") === "Lớp IELTS 0–3 — Bản mới");
 
 /* ---------- G. Cache: DA bump v305 ---------- */
-check("G1 sw.js CACHE_VERSION ielts-cache-v333 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228)",
-  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v338"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+check("G1 sw.js CACHE_VERSION ielts-cache-v339 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228); SUA 29/12 v326 W2-L6: pin v338->v339 (theo sw.js main, QT-36)",
+  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v339"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 check("G2 CACHE_ASSETS co track5-pic.js + 3 anh track5",
   swSrc.indexOf('"track5-pic.js"') >= 0 && swSrc.indexOf('"assets/track5/t5-room.png"') >= 0 &&
   swSrc.indexOf('"assets/track5/t5-prepositions.png"') >= 0 && swSrc.indexOf('"assets/track5/t5-clothes.png"') >= 0);

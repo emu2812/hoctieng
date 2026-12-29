@@ -1,11 +1,11 @@
 {
  "version": 1,
- "measured_at": "2026-12-28T21:12:18.287Z",
+ "measured_at": "2026-12-29T01:06:22.892Z",
  "md5": {
   "config.js": "043c857ebfff78620ec8103239846b98",
   "content.js": "3f9db57100e212e562eb23e9d0fd0843",
-  "content-new.js": "7469a41c6fe6d8dd606ad962b728e44a",
-  "index.html": "894a43bf897ac39ecf3e566db35fb8c5"
+  "content-new.js": "6d9130fee4b18b3d7f231f4c2fbb4d89",
+  "index.html": "070ecf98e3b9598f57566eda83192641"
  },
  "counts": {
   "vocab_sets.en": 574,
@@ -57,8 +57,8 @@
   "en_writing": 169,
   "t5_vocab_sets": 11,
   "t5_vocab_cards": 195,
-  "t5_listen_lessons": 14,
-  "t5_listen_qs": 120,
+  "t5_listen_lessons": 17,
+  "t5_listen_qs": 147,
   "zh_strokes": 2120,
   "band0_steps": 51,
   "band0_gate_need": 41,

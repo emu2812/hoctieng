@@ -201,21 +201,23 @@
       "anchor": "zhStageSeq|ZH_?STAGES"
     },
     "t5_listen_lessons": {
-      "current": 14,
+      "current": 17,
       "label": "So bai Nghe hieu Track 5 (T5_LISTEN)",
       "old": [
         6,
-        13
+        13,
+        14
       ],
       "source": "vm",
       "anchor": "T5_LISTEN"
     },
     "t5_listen_qs": {
-      "current": 120,
+      "current": 147,
       "label": "So cau Nghe hieu Track 5",
       "old": [
         18,
-        97
+        97,
+        120
       ],
       "source": "vm",
       "anchor": "T5_LISTEN"

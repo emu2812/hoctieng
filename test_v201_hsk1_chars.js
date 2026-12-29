@@ -3464,6 +3464,23 @@ const stripV317L5 = (lines) => {
   return out;
 };
 
+/* SUA 29/12 v326 W2-L6: + stripV326L6 — loai khoi T5 W6 moi khoi phep so v202
+   (2 dong var T5_EX_W6/T5_STAGES_REVIEW_W6 + 2 dong push.apply, tong 4 dong,
+   chen ngay sau dong splice T5_STAGES_W5. Chay ngay sau stripV317L5. BAK khong co
+   khoi -> no-op, nhu stripV317L5. Noi dung W6 da pin rieng test_w2_lesson6.js 22/22. */
+const stripV326L6 = (lines) => {
+  const out = lines.slice();
+  function mustOne(sub) { var r = []; for (var i = 0; i < out.length; i++) if (out[i].indexOf(sub) >= 0) r.push(i); return r.length === 1 ? r[0] : -1; }
+  var s0 = mustOne("var T5_EX_W6 = [");
+  if (s0 < 0) return out;
+  var e = mustOne("T5_STAGES.push.apply(T5_STAGES, T5_STAGES_REVIEW_W6);");
+  if (e < 0) throw new Error("stripV326L6: khong tim thay dong push.apply T5_STAGES_REVIEW_W6");
+  if (e < s0) throw new Error("stripV326L6: ket thuc khoi W6 truoc bat dau");
+  if (e - s0 + 1 !== 4) throw new Error("stripV326L6: khoi W6 dai " + (e - s0 + 1) + " dong, ky vong 4");
+  out.splice(s0, e - s0 + 1);
+  return out;
+};
+
 /* SUA 11/12 v293: + stripV293 — loai khoi PH_WORDS (10 dong, marker BEGIN/END)
    khoi phep so v202 (bo tu phat am curated 4 track chen giua content-new.js lam
    lech vi tri moi dong con lai; noi dung da pin rieng o test_v293_vocab.js +
@@ -3968,7 +3985,7 @@ const stripV308 = (lines) => {
   /* (b) cac khoi them moi (chi co o CUR). */
   delBlock("var BK_FORMAT_TC = [", 42, "BK_FORMAT", "];");
   delBlock("/* v308 A3:", 69, "TC_STRATEGY_P347", "];");
-  delBlock("var T5_LISTEN = [", 178, "T5_LISTEN", "];"); /* SUA W2 v315: khoi T5_LISTEN dai 44->151 dong do them Nghe 7-13; SUA 25/12 v317 W2-L5: 151->178 do them Nghe 14 */
+  delBlock("var T5_LISTEN = [", 217, "T5_LISTEN", "];"); /* SUA W2 v315: khoi T5_LISTEN dai 44->151 dong do them Nghe 7-13; SUA 25/12 v317 W2-L5: 151->178 do them Nghe 14; SUA 29/12 v326 W2-L6: 178->217 do them Nghe 15/16/17 (39 dong) */
   delBlockTo("/* v308 A4/A4-b/F1: du lieu 2 chang TC moi", "TC_CHECK_EXTRA.push(TC_CHECK_EXTRA_B_C1);", "A4-TC");
   delBlock("/* v308 A1a:", 43, "TC_STRATEGY-A1a", "];");
   delBlock("A1e-TP — Dot A(1) v308", 633, "A1e-TP", "TP_VOCAB.push.apply(TP_VOCAB, TP_VOCAB_EXPAND_A1E);");
@@ -4869,7 +4886,7 @@ const stripV315F5b = (lines) => {
   return txt.split("\n");
 };
 
-const bl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV315P2(bl202))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268))), cl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV315P2(cl202))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268)));
+const bl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV315P2(bl202)))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268))), cl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV315P2(cl202)))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268)));
 /* SUA 20/12 v308 Dot B (G4): boc stripV308 NGOAI CUNG — go noi dung Dot A + khoi VIDEO_GUIDE cua G4; tren BAK no-op. */
 /* SUA 21/12 v311: boc stripV311 NGOAI CUNG (ngoai stripV310) — xem header stripV311. */
 
@@ -5296,7 +5313,7 @@ t = appTxt(w);
 check("ZH kiểm tra nhanh set 36 hiện tổng /24 (SUA 23/11 v243: +1 the; SUA 21/11 v231: bo cu 38 -> bo moi 36 sau gop v230)", t.includes("/24"));
 
 /* ---- (f)+(g) cache + chuỗi cấm ---- */
-check("sw.js cache v268 (SUA v268: bump cache v267 -> v268; SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263); SUA 04/12 v281: cache v280->v281; SUA 05/12 v282: cache v281->v282; SUA 05/12 v283: cache v282->v283; SUA 05/12 v284: cache v283->v284; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v338"), "");
+check("sw.js cache v268 (SUA v268: bump cache v267 -> v268; SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263); SUA 04/12 v281: cache v280->v281; SUA 05/12 v282: cache v281->v282; SUA 05/12 v283: cache v282->v283; SUA 05/12 v284: cache v283->v284; SUA 11/12 v294: cache v293->v294; SUA 29/12 v326: pin v338->v339 (theo sw.js main, QT-36)", swSrc.includes("ielts-cache-v339"), "");
 check("Wav2Vec2 = 0 (index)", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (content-new)", (cnSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (sw)", (swSrc.match(/Wav2Vec2/g) || []).length === 0);
