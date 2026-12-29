@@ -88,7 +88,7 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v339"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v340"') >= 0);
   check("A2 không còn ielts-cache-v217 trong sw.js", swSrc.indexOf("ielts-cache-v217") < 0);
   const noW2v = ["index.html", "sw.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 3 file", noW2v);
@@ -97,11 +97,11 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
   const w = loadWindow();
   check("B0 eval không lỗi", !w.__evalErr, w.__evalErr);
   const G = w.__ZHG;
-  check("B1 ZH_GRAMMAR.length = 428 (181 cu + 242 moi v218 + 5 moi v244)", G.length === 428, "got " + G.length);
+  check("B1 ZH_GRAMMAR.length = 543 (181 cu + 242 moi v218 + 5 moi v244 + 115 moi v327 HSK 3.0)", G.length === 543, "got " + G.length);
   const quizTotal = G.reduce((n, g) => n + (g.quiz || []).length, 0);
-  check("B2 tổng quiz = 2696 (1087 cu + 1452 moi + 30 moi + 108 them v244 + 19 them v255) (SUA 25/11 v255: +19 cau appendQuiz L4)", quizTotal === 2696, "got " + quizTotal);
+  check("B2 tổng quiz = 3047 (2696 cu + 287 cau 115 muc HSK 7-9 moi + 64 cau partial them vao muc cu) (SUA 29/12 v327: 2696->3047; SUA 25/11 v255: +19 cau appendQuiz L4)", quizTotal === 3047, "got " + quizTotal);
   const exTotal = G.reduce((n, g) => n + (g.examples || []).length, 0);
-  check("B3 tổng ví dụ = 1854 (726 cu + 968 moi + 128 cau them v244 + 32 them v255) (SUA 23/11 v244: +128 vi du do FIX them; SUA 25/11 v255: +32 vi du appendExamples L4)", exTotal === 1854, "got " + exTotal);
+  check("B3 tổng ví dụ = 2312 (1854 cu + 458 vi du moi: 115 muc HSK 7-9 + partial them vao muc cu) (SUA 29/12 v327: 1854->2312; SUA 23/11 v244: +128 vi du do FIX them; SUA 25/11 v255: +32 vi du appendExamples L4)", exTotal === 2312, "got " + exTotal);
   const wB = loadWindow(null, path.join(DIR, "scratch-v218", "content-new.js.pre-v218"));
   check("B4 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const GB = wB.__ZHG;
@@ -112,7 +112,7 @@ function quizKey204(q) {
 }
 function sameItem204(a, b) {
   if (!a || !b) return a === b;
-  const ka = Object.keys(a).filter(k => k !== "quiz" && k !== "gf").sort(); /* SUA 06/12 v285: loai field gf moi (v285-015 them gf cho 428/428 muc ZH_GRAMMAR) */
+  const ka = Object.keys(a).filter(k => k !== "quiz" && k !== "gf").sort(); /* SUA 06/12 v285: loai field gf moi (v285-015 them gf cho 428/428 muc ZH_GRAMMAR; SUA 29/12 v327: 115 muc HSK7 moi deu co gf -> 543/543) */
   const kb = Object.keys(b).filter(k => k !== "quiz" && k !== "gf").sort();
   if (JSON.stringify(ka) !== JSON.stringify(kb)) return false;
   for (const k of ka) if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) return false;
@@ -122,12 +122,12 @@ function sameItem204(a, b) {
   let oldDiff = [];
   /* SUA 23/11 v244: tru 35 muc FIX doi chieu GF — noi dung da kiem o probe v244. */
   /* SUA 25/11 v255: tru 4 muc FIX (s4-ba 15, p3-s4-g-jiyou 36, zh18g-jieliangle 99, zh18g-shi-rang-jiao 113 — noi dung da kiem o probe v255). */
-  const SKIP218 = new Set([2, 5, 6, 7, 18, 41, 50, 57, 58, 65, 67, 68, 70, 74, 79, 81, 82, 83, 87, 88, 89, 92, 101, 124, 130, 138, 139, 144, 150, 157, 158, 159, 165, 169, 174, 15, 36, 99, 113, 12, 66, 72, 75, 77, 80, 85, 90, 97, 98, 100, 103, 104, 105, 106, 107, 110, 111, 112, 115, 117, 119, 121, 126, 128, 129, 131, 133, 134, 135, 136, 137, 140, 142, 145, 146, 149, 151, 154, 155, 156, 160, 163, 166, 167, 168, 172, 38, 42, 60, 69, 93, 96, 116, 118, 123, 127, 132, 162, 164, 176, 178, 180, 44, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 59, 94, 171, 73]); /* SUA 26/12 v320 GA-fix: +73 — muc zh18g-wang-xiang-cong: vi du [2] pinyin jiālǐ->jiāli (PY-010, GF 0025-2021 thanh nhe); chi doi 1 truong examples, quiz giong het — do bang probe jsdom probe_idx73.js */ /* SUA 15/12 v302: +59 ZH-2 (RULE vi tri 没/不) +94 ZH-6 (Q4) +171 ZH-20 (them ghi chu bien dieu 一 vao NOTE) */ /* SUA 14/12 v301: +11 idx 19-29 — U1b bo truong note (ZH_S5_NOTE/ZH_S6_NOTE) khoi 11 muc s5/s6; cac truong khac + quiz giong het backup, do bang probe jsdom tren cay that. */ /* SUA 07/12 v286: +44 — muc 太 + tinh tu + 了 viet lai rule theo read_B7.md:132-133 (nhan manh muc do, dung duoc ca tich cuc lan tieu cuc: 太好了/太贵了/太累了), giong idx 44 o v192/v194 */ /* SUA 06/12 v285: +16 idx — v285-017 quet dau cau: why quiz / tip "."->"。" ":"->"：" ","->"，" ";"->"；"; probe doi chieu: chi doi dau cau. LUU Y idx 42: "是...吗:" -> "是。.。吗：" — "..." bi quet thanh ".。" (le ra "……"), can doi noi dung xem lai. */ /* SUA v268 V12+L10: +47 muc — V12 them "Chu thich bien dieu" vao note (46 muc) + L10 sua quiz s4-suiran idx 12 */
+  const SKIP218 = new Set([2, 5, 6, 7, 18, 41, 50, 57, 58, 65, 67, 68, 70, 74, 79, 81, 82, 83, 87, 88, 89, 92, 101, 124, 130, 138, 139, 144, 150, 157, 158, 159, 165, 169, 174, 15, 36, 99, 113, 12, 66, 72, 75, 77, 80, 85, 90, 97, 98, 100, 103, 104, 105, 106, 107, 110, 111, 112, 115, 117, 119, 121, 126, 128, 129, 131, 133, 134, 135, 136, 137, 140, 142, 145, 146, 149, 151, 154, 155, 156, 160, 163, 166, 167, 168, 172, 38, 42, 60, 69, 93, 96, 116, 118, 123, 127, 132, 162, 164, 176, 178, 180, 44, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 59, 94, 171, 73, 84, 153]); /* SUA 29/12 v327: tru idx 84 (zh18g-dagai-kongpa-dangran-qishi, partial #170) + idx 153 (zh19g-zhe-na, partial) */ /* SUA 26/12 v320 GA-fix: +73 — muc zh18g-wang-xiang-cong: vi du [2] pinyin jiālǐ->jiāli (PY-010, GF 0025-2021 thanh nhe); chi doi 1 truong examples, quiz giong het — do bang probe jsdom probe_idx73.js */ /* SUA 15/12 v302: +59 ZH-2 (RULE vi tri 没/不) +94 ZH-6 (Q4) +171 ZH-20 (them ghi chu bien dieu 一 vao NOTE) */ /* SUA 14/12 v301: +11 idx 19-29 — U1b bo truong note (ZH_S5_NOTE/ZH_S6_NOTE) khoi 11 muc s5/s6; cac truong khac + quiz giong het backup, do bang probe jsdom tren cay that. */ /* SUA 07/12 v286: +44 — muc 太 + tinh tu + 了 viet lai rule theo read_B7.md:132-133 (nhan manh muc do, dung duoc ca tich cuc lan tieu cuc: 太好了/太贵了/太累了), giong idx 44 o v192/v194 */ /* SUA 06/12 v285: +16 idx — v285-017 quet dau cau: why quiz / tip "."->"。" ":"->"：" ","->"，" ";"->"；"; probe doi chieu: chi doi dau cau. LUU Y idx 42: "是...吗:" -> "是。.。吗：" — "..." bi quet thanh ".。" (le ra "……"), can doi noi dung xem lai. */ /* SUA v268 V12+L10: +47 muc — V12 them "Chu thich bien dieu" vao note (46 muc) + L10 sua quiz s4-suiran idx 12 */
   for (let i = 0; i < 181; i++) { if (SKIP218.has(i)) continue; if (!sameItem204(G[i], GB[i])) oldDiff.push(i); }
   check("B6 181 mục cũ giống backup theo nội dung + chỉ số (khong tru muc nao — backup da la trang thai v217; SUA 23/11 v244: tru 35 muc FIX doi chieu GF); SUA 06/12 v285: tru 16 idx v285-017 (dau cau why/tip) + loai field gf (v285-015); SUA 14/12 v301: tru 11 idx 19-29 — U1b bo truong note (ZH_S5_NOTE/ZH_S6_NOTE) khoi 11 muc s5/s6, cac truong khac + quiz giong het; SUA 15/12 v302: tru idx 59 (ZH-2) + 94 (ZH-6) + 171 (ZH-20 NOTE bien dieu 一); SUA 26/12 v320 GA-fix: tru idx 73 (ZH-18g wang-xiang-cong, vi du jiālǐ->jiāli PY-010)", oldDiff.length === 0, "diff idx: " + oldDiff.join(","));
   const NEW = G.filter(g => String(g.id || "").startsWith("v218-"));
   check("B7 đúng 242 mục mới v218-", NEW.length === 242, "got " + NEW.length);
-  check("B8 242 mục mới ở cuối (idx 181..422) + 5 mục v244 ở cuối (idx 423..427), 181 mục cũ ở đầu (SUA 23/11 v244: +5 muc moi)", G.slice(181, 423).every(g => String(g.id || "").startsWith("v218-")) && G.slice(423).every(g => String(g.id || "").startsWith("v244-")) && G.slice(0, 181).every(g => !String(g.id || "").startsWith("v218-")));
+  check("B8 242 mục mới ở cuối (idx 181..422) + 5 mục v244 ở cuối (idx 423..427) + 115 mục HSK 7-9 ở cuối (idx 428..542), 181 mục cũ ở đầu (SUA 29/12 v327: +115 muc hsk25-* o cuoi; SUA 23/11 v244: +5 muc moi)", G.slice(181, 423).every(g => String(g.id || "").startsWith("v218-")) && G.slice(423, 428).every(g => String(g.id || "").startsWith("v244-")) && G.slice(428).every(g => String(g.id || "").startsWith("hsk25-")) && G.length === 543 && G.slice(0, 181).every(g => !String(g.id || "").startsWith("v218-")));
   const ids = G.map(g => g.id);
   check("B9 không trùng id", ids.length === new Set(ids).size);
 
@@ -139,8 +139,10 @@ function sameItem204(a, b) {
   const V244_QUIZ_MORE = new Set(["v218-l1-13", "v218-l2-06", "v218-l2-24", "v218-l2-29", "v218-l2-32", "v218-l3-01", "v218-l3-03", "v218-l3-07", "v218-l3-10", "v218-l3-21", "v218-l3-26", "v218-l3-27", "v218-l3-28", "v218-l3-35", "v218-l3-40", "v218-l3-42", "v218-l3-45", "v218-l4-06", "v218-l5-13", "v218-l6-07", "v218-l6-09", "v218-l6-21", "v218-l6-22", "v218-l6-37"]);
   /* SUA 25/11 v255: tru 13 muc FIX them quiz (7 cau, hop le, kiem o probe v255). */
   const V255_QUIZ_MORE = new Set(["v218-l4-03", "v218-l4-05", "v218-l4-07", "v218-l4-08", "v218-l4-09", "v218-l4-16", "v218-l4-17", "v218-l4-26", "v218-l4-30", "v218-l4-31", "v218-l4-33", "v218-l4-35", "v218-l4-37"]);
-  const badQuizN = NEW.filter(g => (g.quiz || []).length !== 6 && !V244_QUIZ_MORE.has(g.id) && !V255_QUIZ_MORE.has(g.id));
-  check("C2 242/242 mục mới đủ 6 câu quiz (SUA 23/11 v244: tru 24 muc FIX them quiz; SUA 25/11 v255: tru 13 muc FIX them quiz)", badQuizN.length === 0, badQuizN.map(g => g.id).join(","));
+  /* SUA 29/12 v327: tru 11 muc partial them quiz (hop le, C3 PASS). */
+  const V327_QUIZ_MORE = new Set(["v218-l1-02", "v218-l1-04", "v218-l2-05", "v218-l2-07", "v218-l2-51", "v218-l3-02", "v218-l3-04", "v218-l5-05", "v218-l6-03", "v218-l6-04", "v218-l6-05"]);
+  const badQuizN = NEW.filter(g => (g.quiz || []).length !== 6 && !V244_QUIZ_MORE.has(g.id) && !V255_QUIZ_MORE.has(g.id) && !V327_QUIZ_MORE.has(g.id));
+  check("C2 242/242 mục mới đủ 6 câu quiz (SUA 23/11 v244: tru 24 muc FIX them quiz; SUA 25/11 v255: tru 13 muc FIX them quiz; SUA 29/12 v327: tru 11 muc partial them quiz)", badQuizN.length === 0, badQuizN.map(g => g.id).join(","));
   const badQ = [];
   NEW.forEach(g => (g.quiz || []).forEach((qq, i) => { if (!qq.q || !qq.o || qq.o.length < 3 || qq.a == null || qq.a < 0 || qq.a >= qq.o.length || !qq.why) badQ.push(g.id + "#" + i); }));
   check("C3 1452/1452 câu quiz: >=3 lựa chọn + đáp án trong khoảng + why", badQ.length === 0, badQ.slice(0, 5).join(","));

@@ -67,15 +67,15 @@ function gfPyForms(p) {
 }
 
 /* (A) Cache + chuoi cam. */
-check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v339"/.test(swSrc));
-check("A2 sw.js chi co 1 ten cache v269 (khong con v268); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v339/g) || []).length === 1);
+check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v340"/.test(swSrc));
+check("A2 sw.js chi co 1 ten cache v269 (khong con v268); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v340/g) || []).length === 1);
 check("A3 khong co chuoi cam Wav2Vec2", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0 && (contentNewSrc.match(/Wav2Vec2/g) || []).length === 0);
 
 const w = makeWindow(path.join(DIR, "content-new.js"));
 const zv = w.eval("__C.zhVocab");
-check("B1 zhVocab = 441 bo", zv.length === 441, "got " + zv.length);
+check("B1 zhVocab = 561 bo", zv.length === 561, "got " + zv.length); /* SUA 29/12 v327: HSK7 */
 const totalCards = zv.reduce((a, s) => a + (s.cards || []).length, 0);
-check("B2 tong the = 9.650; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8.802 cũ + 842 mới v243); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", totalCards === 9650, "got " + totalCards); /* SUA 23/11 v243 */
+check("B2 tong the = 14.346; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8.802 cũ + 842 mới v243); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", totalCards === 14346, "got " + totalCards); /* SUA 23/11 v243 */ /* SUA 29/12 v327: HSK7 */
 
 const BY_DESIGN = new Set(fillTargets.byDesign.map(t => t.topic));
 const thin = [];
@@ -178,7 +178,7 @@ function viCondensed231(got, want) {
 const COL_FIX231 = { "31:14": "装进袋子", "40:3": "换季节" }; /* SUA 07/12 v286: col B4a S2 le (fix_G4_ZH:39) */
 const EX_FIX231 = { "73:0": "我们一起庆祝春节。", "135:8": "温度下降了。", "142:3": "护照过期了。", "143:5": "老板要求很高。" }; /* SUA 07/12 v286: ex B4a S2-20 (庆祝) + S2-13 (bo dem 值得思考) */
 const EXV_FIX231 = { "66:17": "Điểm số của anh ấy đã tiến bộ.", "73:0": "Chúng ta cùng nhau đón Tết Nguyên đán.", "75:4": "Chúng ta phải bảo vệ rừng, ai cũng có trách nhiệm.", "75:10": "Chúng ta phải tìm hiểu việc kiểm soát khí thải.", "82:13": "Tôi đi thăm giáo sư.", "91:5": "Tôi đã đặt một phòng, ngày mai nhận phòng.", "91:11": "Chúng ta đến sân bay đón người.", "96:5": "Chúng ta phải tìm hiểu việc tiêm vắc xin.", "98:6": "Ngày mai anh ấy đi phỏng vấn, đã chuẩn bị rất kỹ.", "107:2": "Nhân viên phục vụ cung cấp dịch vụ gọi món.", "107:15": "Món đặc trưng của quán này rất ngon." }; /* SUA 07/12 v286: exv B4a S2 le (S2-17/20/23/24/26/34/35/43/44/47/48) */
-const VI_FIX231 = { "27:11": "giờ (tiếng đồng hồ)", "29:2": "no", "96:7": "khoa cấp cứu", "107:15": "món đặc trưng của quán (món tủ)", "134:12": "tiền tiết kiệm", "40:8": "vị trí (thanh nhẹ)", "98:7": "lương (thanh nhẹ)", "147:2": "học sinh, sinh viên (thanh nhẹ)" }; /* SUA 25/12 v318 GA-fix: +3 vi "(thanh nhẹ)" GF 0025-2021 — 位置 40[8], 薪水 98[7], 学生 147[2] (147[2] vi cu L14-normalized "học sinh, sinh viên", chi them chu thich) */ /* SUA 07/12 v286: 96:7 急诊 cap cuu -> khoa cap cuu + 134:12 储蓄 tiet kiem -> tien tiet kiem (read_B9:477 dang D); 107:15 招牌菜 bo signature (read_B4a S2-48) */
+const VI_FIX231 = { "27:11": "giờ (tiếng đồng hồ)", "29:2": "no", "96:7": "khoa cấp cứu", "107:15": "món đặc trưng của quán (món tủ)", "134:12": "tiền tiết kiệm", "40:8": "vị trí (thanh nhẹ)", "98:7": "lương (thanh nhẹ)", "147:2": "học sinh, sinh viên (thanh nhẹ)", "100:10": "người hâm mộ, người theo dõi; miến; bún tàu" }; /* SUA 29/12 v327: +1 vi gop 粉丝 100[10] (HSK7 merge: them "miến; bún tàu") */ /* SUA 25/12 v318 GA-fix: +3 vi "(thanh nhẹ)" GF 0025-2021 — 位置 40[8], 薪水 98[7], 学生 147[2] (147[2] vi cu L14-normalized "học sinh, sinh viên", chi them chu thich) */ /* SUA 07/12 v286: 96:7 急诊 cap cuu -> khoa cap cuu + 134:12 储蓄 tiet kiem -> tien tiet kiem (read_B9:477 dang D); 107:15 招牌菜 bo signature (read_B4a S2-48) */
 const V268_FIX = { "27:4": ["pinyin", "err"], "297:8": ["pinyin"], "297:9": ["pinyin"] };
 const N_IN_TARGET = { "27": ["几", "半"], "29": ["杯"], "37": ["东", "西"] };
 /* SUA 06/12 v285: chuan hoa dau cau toan giac -> nua giac truoc khi so (v285-017 quet dau cau: 3 the N 27 半, 29 杯, 37 东 chi doi .exv 。->.) */
@@ -233,7 +233,7 @@ fillTargets.targets.forEach(t => {
     });
   }
 });
-check("D1 the trong file cua 50 bo lap giu nguyen 100% (han + pinyin/vi/col/ex/exv/use/err) (SUA 25/12 v318 GA-fix: +4 diff da duyet — 40[8].vi 位置, 98[7].pinyin+vi 薪水, 147[2].vi 学生: thanh nhe GF 0025-2021, do bang probe_v231.js; 147[2] vi cu da L14-normalized) (SUA 05/12 v284 L14: 3 the gop vi — 27[11] 小时, 29[1] 菜, 29[2] 饱, chuan hoa vi theo l14_edits.json); SUA 06/12 v285: v285-017: 3 the N (27 半, 29 杯, 37 东) chi doi dau cau .exv (。->.), da chuan hoa dau cau truoc khi so (SUA 07/12 v286: chap nhan 27[8].use them cau On xoan oc v231 + 27[11].vi/29[2].vi G5-C S3-01 rut gon vi lap L14 ve 1 nghia) (SUA 09/12 v287 F-C L14: chap nhan 3 the them ghi chu \"Phân biệt: \" vao use — 年 27[10], 公斤 31[12], 袋子 31[14], qua useL14_231) (SUA 14/12 v301 WR-ZH: chap nhan 306 diff use/err dung gia tri writer jsonl — 153 the, V301_FIX_V231) (SUA 24/12 v316: + V316_FIX_V231, 844 gia tri use/err WR-ZH dien moi (use 353 + err 491) o 422 the, 42 bo; 844/844 khop edits writer, khop GA run 51525169044 — log GA chi in 3 muc dau cua danh sach) (SUA 25/12 v317 GĐ2: + V317_FIX_V231, 85 gia tri use GĐ2 o 85 the / 28 bo, doi chieu fix 85/85)", changedOld.length === 0, changedOld.slice(0, 3).join("; "));
+check("D1 the trong file cua 50 bo lap giu nguyen 100% (han + pinyin/vi/col/ex/exv/use/err) (SUA 29/12 v327: +1 diff da duyet — 100[10].vi 粉丝 gop vi HSK7; SUA 25/12 v318 GA-fix: +4 diff da duyet — 40[8].vi 位置, 98[7].pinyin+vi 薪水, 147[2].vi 学生: thanh nhe GF 0025-2021, do bang probe_v231.js; 147[2] vi cu da L14-normalized) (SUA 05/12 v284 L14: 3 the gop vi — 27[11] 小时, 29[1] 菜, 29[2] 饱, chuan hoa vi theo l14_edits.json); SUA 06/12 v285: v285-017: 3 the N (27 半, 29 杯, 37 东) chi doi dau cau .exv (。->.), da chuan hoa dau cau truoc khi so (SUA 07/12 v286: chap nhan 27[8].use them cau On xoan oc v231 + 27[11].vi/29[2].vi G5-C S3-01 rut gon vi lap L14 ve 1 nghia) (SUA 09/12 v287 F-C L14: chap nhan 3 the them ghi chu \"Phân biệt: \" vao use — 年 27[10], 公斤 31[12], 袋子 31[14], qua useL14_231) (SUA 14/12 v301 WR-ZH: chap nhan 306 diff use/err dung gia tri writer jsonl — 153 the, V301_FIX_V231) (SUA 24/12 v316: + V316_FIX_V231, 844 gia tri use/err WR-ZH dien moi (use 353 + err 491) o 422 the, 42 bo; 844/844 khop edits writer, khop GA run 51525169044 — log GA chi in 3 muc dau cua danh sach) (SUA 25/12 v317 GĐ2: + V317_FIX_V231, 85 gia tri use GĐ2 o 85 the / 28 bo, doi chieu fix 85/85)", changedOld.length === 0, changedOld.slice(0, 3).join("; "));
 
 /* (E) Khong trung han trong bo. */
 let dupSets = [];
@@ -241,7 +241,10 @@ zv.forEach((s, i) => {
   const seen = new Set();
   (s.cards || []).forEach(c => { if (seen.has(c.han)) dupSets.push(i + ":" + c.han); seen.add(c.han); });
 });
-check("E1 khong trung han trong bat ky bo nao", dupSets.length === 0, dupSets.slice(0, 3).join("; "));
+/* SUA 29/12 v327: 10 cap da am HSK7 cho phep trung han trong cung bo (DUOYIN_DUP.HSK7, da pin o test_v216_dedup_hsk15.js — ca 10 cap deu trung trong cung bo, do that bang probe jsdom tren nhap). */
+const V327_DUP_OK = new Set(["456:大意", "457:担", "466:缝", "478:晃", "498:麻", "498:码", "499:闷", "503:拧", "509:呛", "553:制服"]);
+const dupBad = dupSets.filter(d => !V327_DUP_OK.has(d));
+check("E1 khong trung han trong bat ky bo nao (SUA 29/12 v327: tru 10 cap da am HSK7 cho phep 456:大意, 457:担, 466:缝, 478:晃, 498:麻, 498:码, 499:闷, 503:拧, 509:呛, 553:制服)", dupBad.length === 0 && dupSets.filter(d => V327_DUP_OK.has(d)).length === 10, dupBad.slice(0, 3).join("; "));
 
 /* (F) Migration tien trinh hoc vien: 5 the khoi N dich vi tri trong 3 bo. */
 check("F0 ham migrateZhFill231 ton tai", typeof w.migrateZhFill231 === "function");

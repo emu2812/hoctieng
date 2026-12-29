@@ -80,8 +80,8 @@ check("SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chie
   ev("__C.vocab.length") === 574 &&
   ev("__C.vocab.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 13801,
   "bo=" + ev("__C.vocab.length") + " the=" + ev("__C.vocab.reduce(function(n,s){return n+(s.cards||[]).length;},0)"));
-check("C2 ZH 441 bo / 9.650 the (SUA 19/12 v308: A1e +1 the 凳子, 9649->9650; SUA 14/12 v301 DU-C-13: +2 thẻ 一千 HSK1 / 一万 HSK2, 9647->9649)", ev("__C.zhVocab.length") === 441 &&
-  ev("__C.zhVocab.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 9650);
+check("C2 ZH 561 bo / 14.346 the (SUA 19/12 v308: A1e +1 the 凳子, 9649->14346; SUA 14/12 v301 DU-C-13: +2 thẻ 一千 HSK1 / 一万 HSK2, 9647->9649)", ev("__C.zhVocab.length") === 561 && /* SUA 29/12 v327: HSK7 */
+  ev("__C.zhVocab.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 14346); /* SUA 29/12 v327: HSK7 */
 check("SUA 26/12 v320: 6.227->6.228 do +1 the tour (V-US9); SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; C3 TC 469 bo / 6.228 the (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B (integrator): 6497->6154 do xoa 343 the trung headword (G2 fix_06), do lai runtime; SUA 19/12 v308: A4/A4-b +88 bo, 381/5.473->469/6.497)", ev("TC_VOCAB.length") === 469 &&
   ev("TC_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 6228);
 check("SUA 29/12 v324: 460->539 bo, 10373->14263 the do +79 bo/+3890 the NIKL moi vao lo trinh; SUA 23/12 v315 F4: 429->460 bo, 8916->10373 the (NIKL 2003 +31 bo, +1457 the); SUA 21/12 v311: 428->429 bo, 8896->8916 the do +v428 (20 the); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; C4 TP 460 bo / 10.373 the (SUA 19/12 v308: A1e +3 bo, A2 +100 bo, 324/4.865->427/8.807; runtime; stats.json v286 ghi 4.854 da lech +11 tu v287 — pin theo so do that)",
@@ -143,8 +143,8 @@ check("F5 tieu de trang t5 = 'Lớp IELTS 0–3' (nhanh R10)",
   ev("state.track='t5'; state.trackChosen=true; render(); document.title") === "Lớp IELTS 0–3 — Bản mới");
 
 /* ---------- G. Cache: DA bump v305 ---------- */
-check("G1 sw.js CACHE_VERSION ielts-cache-v339 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228); SUA 29/12 v326 W2-L6: pin v338->v339 (theo sw.js main, QT-36)",
-  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v339"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+check("G1 sw.js CACHE_VERSION ielts-cache-v340 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228); SUA 29/12 v326 W2-L6: pin v338->v339 (theo sw.js main, QT-36)",
+  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v340"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 check("G2 CACHE_ASSETS co track5-pic.js + 3 anh track5",
   swSrc.indexOf('"track5-pic.js"') >= 0 && swSrc.indexOf('"assets/track5/t5-room.png"') >= 0 &&
   swSrc.indexOf('"assets/track5/t5-prepositions.png"') >= 0 && swSrc.indexOf('"assets/track5/t5-clothes.png"') >= 0);

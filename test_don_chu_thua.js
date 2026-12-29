@@ -168,7 +168,7 @@ async function main() {
        chi dan vi tri duy nhat tren man Ban do (ban do khong hien the viet
        chu/tu dien) -> GIU lai, ghi danh sach (C), KHONG xoa. */
     check("C-roadmap ZH giu cau chi dan viet chu + tu dien o tab Luyen tap (SUA 26/12 v320: 2.117->2.121 chu rieng biet co so do net, do bang runtime; v304 S1: rut doan gioi thieu — cau cu 'đã mở trong tab Luyện tập' viet lai thanh 'Viết chữ (2.121 chữ) và từ điển ở tab Luyện tập.')", roadZh.includes("Viết chữ (2.121 chữ) và từ điển ở tab Luyện tập."));
-    check("A-roadmap ZH van giu cau cau truc 6 chang (v304 S1: rut doan gioi thieu — '6 chặng theo Giáo trình chuẩn HSK' viet lai thanh '6 chặng · Giáo trình chuẩn HSK.')", roadZh.includes("6 chặng · Giáo trình chuẩn HSK"));
+    check("A-roadmap ZH van giu cau cau truc 7 chang (SUA 29/12 v327: 6->7 chang do them chang 7 HSK 7-9; v304 S1: rut doan gioi thieu — '6 chặng theo Giáo trình chuẩn HSK' viet lai thanh '6 chặng · Giáo trình chuẩn HSK.')", roadZh.includes("7 chặng · Giáo trình chuẩn HSK"));
     check("A-toan trang khong con ten model meta (ca khung gia su noi)", !w.document.body.textContent.includes("gemini-3.5-flash"));
   }
   {
@@ -233,7 +233,7 @@ async function main() {
     const homeZh = appTxt(w, "home");
     check("P-home ZH lich on van con", appTxt(w, "review").includes("Lịch ôn:"));
     check("P-roadmap ZH ghi chu HSKK 13/12 van con (D3b: the day du ve Ban do)", appTxt(w, "roadmap").includes("13/12/2026"));
-    check("P-roadmap ZH the thi thu HSK ghi du cau theo de mau (SUA 30/10 dot expand3; SUA 01/11: cau nay o Ban do, khong o Man chinh; SUA v214 (d): HSK1-6 du cau; SUA 17/11 v213: bo chu 'da' — cau hien tai 'HSK1–6 đủ câu theo hệ 6 cấp cũ (HSK 2.0) (40, 60, 80, 100, 100 và 101 câu). Không có phần Nói (HSKK riêng).' (SUA 29/11 v268 V10))", appTxt(w, "roadmap").includes("HSK1–6 đủ câu theo hệ 6 cấp cũ (HSK 2.0) (40, 60, 80, 100, 100 và 101 câu). Không có phần Nói (HSKK riêng)."));
+    check("P-roadmap ZH the thi thu HSK ghi du cau theo de mau (SUA 29/12 v327: them HSK 7-9 du 91 cau ban B; SUA 30/10 dot expand3; SUA 01/11: cau nay o Ban do, khong o Man chinh; SUA v214 (d): HSK1-6 du cau; SUA 17/11 v213: bo chu 'da' — cau hien tai 'HSK1–6 đủ câu theo hệ 6 cấp cũ (HSK 2.0) (40, 60, 80, 100, 100 và 101 câu; không có phần Nói, HSKK riêng) · HSK 7–9 đủ 91 câu theo đề mẫu chính thức HSK 3.0 (bản B).')", appTxt(w, "roadmap").includes("HSK1–6 đủ câu theo hệ 6 cấp cũ (HSK 2.0) (40, 60, 80, 100, 100 và 101 câu; không có phần Nói, HSKK riêng)") && appTxt(w, "roadmap").includes("HSK 7–9 đủ 91 câu theo đề mẫu chính thức HSK 3.0 (bản B"));
     check("P-home ZH kiem tra noi bo khong phai de that van con", homeZh.includes("không phải đề thi HSK thật"));
     appTxt(w, "practice");
     openAllClusters(w); /* SUA 13/12 v300 N4: cau cong 80%/50% o cum Thi (G4) bi park luc mo tab — mo cum roi doc lai. */

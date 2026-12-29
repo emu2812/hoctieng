@@ -8257,7 +8257,7 @@ function typeEntryResolve(track, kind) {
         return null;
       };
       if (kind === "vocab") {
-        for (var stg = 1; stg <= 6; stg++) { var seq = zhStageSeq(stg); for (var q = 0; q < seq.length; q++) { if (seq[q].target && seq[q].target.lesson && seq[q].target.lesson.type === "zhVocab" && !seq[q].done) return { title: seq[q].target.title, status: "open", open: (function (t) { return function () { zhOpenTarget(t); }; })(seq[q].target) }; } }
+        for (var stg = 1; stg <= 7; stg++) { var seq = zhStageSeq(stg); for (var q = 0; q < seq.length; q++) { if (seq[q].target && seq[q].target.lesson && seq[q].target.lesson.type === "zhVocab" && !seq[q].done) return { title: seq[q].target.title, status: "open", open: (function (t) { return function () { zhOpenTarget(t); }; })(seq[q].target) }; } }
         return { title: "Bộ từ chặng 1", status: "done", open: function () { var d0 = zhSetByKey("starter"); if (d0) openLesson({ type: "zhVocab", setKey: d0.key, idx: d0.idx }); } };
       }
       if (kind === "gram") { var g = zhFirst(ZH_GRAMMAR || [], "zhGram", function (x) { return "Ngữ pháp: " + x.title; }, function (ii) { openLesson({ type: "zhGram", idx: ii }); }); if (g) return g; }
@@ -8267,11 +8267,11 @@ function typeEntryResolve(track, kind) {
       if (kind === "write") { var wz = zhFirst(ZH_WRITE || [], "zhWrite", function (x) { return "Viết: " + x.title; }, function (ii) { openLesson({ type: "zhWrite", idx: ii }); }); if (wz) return wz; }
       if (kind === "check") {
         /* v274: cổng 80% chỉ còn là gợi ý — kiểm tra cuối chặng mở luôn, chưa đủ 80% vẫn bấm được. */
-        for (var cs = 1; cs <= 6; cs++) if (!zhChapterTestPassed(cs)) return { title: "Kiểm tra cuối chặng " + cs, status: "open", open: (function (cc) { return function () { lessonStart = Date.now(); openLesson({ type: "zhChapterTest", stage: cc }); }; })(cs) };
-        /* Da qua kiem tra chang thi thi thu chang ke (toi da HSK6). */
+        for (var cs = 1; cs <= 7; cs++) if (!zhChapterTestPassed(cs)) return { title: "Kiểm tra cuối chặng " + cs, status: "open", open: (function (cc) { return function () { lessonStart = Date.now(); openLesson({ type: "zhChapterTest", stage: cc }); }; })(cs) };
+        /* Da qua kiem tra chang thi thi thu chang ke (toi da HSK7). */
         var hp = 0;
-        for (var ps = 1; ps <= 6; ps++) if (zhChapterTestPassed(ps)) hp = ps;
-        if (hp) { var mh = Math.min(hp + 1, 6); return { title: "Thi thử HSK" + mh, status: "open", open: (function (mm) { return function () { lessonStart = Date.now(); openLesson({ type: "zhMock", hsk: mm }); }; })(mh) }; }
+        for (var ps = 1; ps <= 7; ps++) if (zhChapterTestPassed(ps)) hp = ps;
+        if (hp) { var mh = Math.min(hp + 1, 7); return { title: "Thi thử HSK" + mh, status: "open", open: (function (mm) { return function () { lessonStart = Date.now(); openLesson({ type: "zhMock", hsk: mm }); }; })(mh) }; }
         return { title: "Kiểm tra cuối chặng 1", status: "open", open: function () { lessonStart = Date.now(); openLesson({ type: "zhChapterTest", stage: 1 }); } };
       }
       return { title: "", status: "missing", open: noop };
@@ -8829,7 +8829,7 @@ function zhPositionStage(l) {
     if (l.type === "zhChapterTest") return l.stage || null;
     if (l.type === "zhFace") { var fd = (typeof zhSetByKey === "function") ? zhSetByKey(l.setKey) : null; return fd ? fd.stage : null; }
     if (l.type === "zhStroke") { var ss = zhStrokeStage(l.han); if (ss) return ss; var sc = zhPositionCurrent(); return sc ? sc.stage : null; }
-    if (l.type === "zhMock") return (l.hsk >= 1 && l.hsk <= 6) ? l.hsk : null;
+    if (l.type === "zhMock") return (l.hsk >= 1 && l.hsk <= 7) ? l.hsk : null;
     if (l.type === "zhReviewSession") { var rc = zhPositionCurrent(); return rc ? rc.stage : null; }
     if (l.type === "zhVocab") { var d = (typeof zhSetByKey === "function") ? zhSetByKey(l.setKey) : null; return d ? d.stage : null; }
     var arr = null;
@@ -8856,11 +8856,11 @@ function zhPositionCurrent() {
      zhSessionTarget/zhSeqMarks/tcNextStep v125d), khong quay ve chang 1. */
   var start = 1;
   try { var pl = state.zhEntryPlaced ? state.zhEntryPlaced.stage : 0; if (pl >= 2) start = pl; } catch (e) {}
-  for (var st = start; st <= 6; st++) {
+  for (var st = start; st <= 7; st++) {
     var p = zhPositionProgress(st);
     if (p && p.done < p.total) return p;
   }
-  return zhPositionProgress(6);
+  return zhPositionProgress(7);
 }
 function zhPositionText() {
   var phSeg = "";
@@ -9346,8 +9346,8 @@ function mapCupCounts() {
 /* v96: cup cuoi lo trinh cho ZH/TC/TP — dem dung kiem tra cuoi chang that cua
    tung track (ZH: 6 chang; TC: 4 chang; TP: 8 chang). */
 function zhCupCounts() {
-  var passed = 0; [1, 2, 3, 4, 5, 6].forEach(function (s) { if (zhChapterTestPassed(s)) passed++; });
-  return { passed: passed, total: 6 };
+  var passed = 0; [1, 2, 3, 4, 5, 6, 7].forEach(function (s) { if (zhChapterTestPassed(s)) passed++; });
+  return { passed: passed, total: 7 };
 }
 function tcTpCupCounts(isTc) {
   var kc = tcTpKindCounts89(isTc), ck = kc["check"] || [0, 0];
@@ -12435,8 +12435,8 @@ function clCalHTML() {
      trung cấp (4-6) ≈ B1-B2, cao cấp (7-9) ≈ C1-C2. Các khoảng từng chặng
      là nội suy (đối chiếu cũ↔mới đã công bố + Fachverband Chinesisch 2010
      + 4 bảng HSK 3.0 năm 2026), kèm "(ước lượng)": chặng 1→A1, 2→A1–A2,
-     3→A2–B1, 4→B1–B2, 5→B2–C1, 6→B2–C1. C2 chỉ tương ứng HSK 3.0 cấp 7–9
-     (chưa có trên web) — KHÔNG gán C2 cho HSK cũ 6.
+     3→A2–B1, 4→B1–B2, 5→B2–C1, 6→B2–C1, 7→C1+. C2 chỉ tương ứng HSK 3.0 cấp 7–9
+     (chặng 7–9 của web ở mức C1+, chưa đạt C2) — KHÔNG gán C2 cho HSK cũ 6.
    - TOEIC↔CEFR: bảng ETS ("Mapping the TOEIC Tests on the CEFR") — điểm tối
      thiểu từng phần Nghe 60/110/275/400/490, Đọc 60/115/275/385/455 cho
      A1/A2/B1/B2/C1; tổng tối thiểu 120/225/550/785/945; TOEIC chỉ quy đổi
@@ -12478,8 +12478,9 @@ function cefrLevelName(code) {
    chặng là nội suy từ đối chiếu cũ↔mới đã công bố + ước lượng của hiệp hội
    giáo viên châu Âu (Fachverband Chinesisch 2010: HSK cũ 6 ≈ B2; Pháp:
    B2–C1) + 4 bảng HSK 3.0 năm 2026 (cấp mới 6 = C1 / B2–C1).
-   GIỚI HẠN: C2 chỉ tương ứng HSK 3.0 cấp 7–9 — web chưa dạy cấp 7–9 nên
-   KHÔNG gán C2 cho HSK cũ 6 (giả thuyết "HSK 6 ≈ C1–C2" không được xác nhận:
+   GIỚI HẠN: C2 chỉ tương ứng HSK 3.0 cấp 7–9 — web dạy cấp 7–9 ở chặng 7
+   nhưng chỉ ở mức C1+ (ước lượng, Linh quyết 29/12/2026), KHÔNG gán C2 cho
+   chặng 7 hay HSK cũ 6 (giả thuyết "HSK 6 ≈ C1–C2" không được xác nhận:
    nguồn duy nhất chạm C2 là claim Hanban 2010 đã bị bác). */
 function zhStageCefr(stage) {
   var s = +stage;
@@ -12489,6 +12490,7 @@ function zhStageCefr(stage) {
   if (s === 4) return { code: "B1–B2", label: "B1–B2 (ước lượng)" };
   if (s === 5) return { code: "B2–C1", label: "B2–C1 (ước lượng)" };
   if (s === 6) return { code: "B2–C1", label: "B2–C1 (ước lượng)" };
+  if (s === 7) return { code: "C1+", label: "C1+ (ước lượng)" };
   return null;
 }
 function cefrOfToeic(score) {
@@ -12651,9 +12653,9 @@ function cefrCoverageHTML() {
     return head + rows;
   }
   if (t === "zh") {
-    var zgroups = [["A1", [1]], ["A1–A2", [2]], ["A2–B1", [3]], ["B1–B2", [4]], ["B2–C1", [5, 6]], ["C2", []]]; /* SUA 26/11 v258: nhom theo tung chang zhStageCefr (truoc gom 2 khoang lon A1-A2/B1-B2); C2 trong (HSK 3.0 cap 7-9 chua co tren web) */
+    var zgroups = [["A1", [1]], ["A1–A2", [2]], ["A2–B1", [3]], ["B1–B2", [4]], ["B2–C1", [5, 6]], ["C2", []]]; /* SUA 26/11 v258: nhom theo tung chang zhStageCefr (truoc gom 2 khoang lon A1-A2/B1-B2); C2 trong: chang 7-9 cua web o muc C1+ (uoc luong), chua dat C2 */
     var zrows = zgroups.map(function (g) {
-      if (!g[1].length) return '<p><b>' + g[0] + ':</b> Chưa có bài học trên web (chuẩn HSK 3.0 cao cấp 7–9 chưa có trên web).</p>';
+      if (!g[1].length) return '<p><b>' + g[0] + ':</b> Chưa có bài học trên web (chặng 7–9 của web ở mức C1+ (ước lượng), chưa đạt C2).</p>';
       var steps = 0, kinds = {}, mockTxt = [];
       g[1].forEach(function (s) {
         var seq = zhStageSeq(s); steps += seq.length;
@@ -12728,7 +12730,7 @@ function cefrCoverageHTML() {
    ve muc Cach tinh diem trong Tro giup, khong dung tren trang moi). */
 function cefrConvPara(tr, plain) {
   if (tr === "en") return '<p>· IELTS: theo bảng IELTS–CEFR chính thức (IELTS.org + IDP)' + (plain ? '' : ' — xem bảng điểm ở mục "Cách tính điểm" ngay trên đây') + '. Band 5,0 = cuối B1 – bắt đầu B2; Band 5,5 = B2 (đầu dải); Band 8,0 là vùng biên C1/C2.</p>';
-  if (tr === "zh") return '<p>· HSK: chuẩn HSK 3.0 (GF0025-2021) chỉ đối chiếu theo 3 bậc (sơ cấp 1–3 ≈ A1–A2, trung cấp 4–6 ≈ B1–B2, cao cấp 7–9 ≈ C1–C2), không có bảng quy đổi 1–1 chính thức — nên web ghi khoảng từng chặng kèm "ước lượng" (HSK 1→A1, 2→A1–A2, 3→A2–B1, 4→B1–B2, 5→B2–C1, 6→B2–C1). C2 tương ứng HSK 3.0 cấp 7–9, chưa có trên web. HSK 3.0 áp dụng cho đề thật từ 13/12/2026.</p>';
+  if (tr === "zh") return '<p>· HSK: chuẩn HSK 3.0 (GF0025-2021) chỉ đối chiếu theo 3 bậc (sơ cấp 1–3 ≈ A1–A2, trung cấp 4–6 ≈ B1–B2, cao cấp 7–9 ≈ C1–C2), không có bảng quy đổi 1–1 chính thức — nên web ghi khoảng từng chặng kèm "ước lượng" (HSK 1→A1, 2→A1–A2, 3→A2–B1, 4→B1–B2, 5→B2–C1, 6→B2–C1, 7→C1+). C2 tương ứng HSK 3.0 cấp 7–9 — chặng 7–9 của web ở mức C1+ (ước lượng), chưa đạt C2. HSK 3.0 áp dụng cho đề thật từ 13/12/2026.</p>';
   if (tr === "tc") return '<p>· TOEIC Listening & Reading (Nghe–Đọc): theo bảng tham khảo do ETS công bố ("Mapping the TOEIC Tests on the CEFR") — điểm tối thiểu từng phần Nghe 60/110/275/400/490, Đọc 60/115/275/385/455 cho A1/A2/B1/B2/C1; tổng tối thiểu 120/225/550/785/945. TOEIC chỉ quy đổi tới C1, không có C2. Nói/Viết (thang 0–200): Speaking — A1 từ 50, A2 từ 90, B1 từ 120, B2 từ 160, C1 từ 180; Writing — A1 từ 30, A2 từ 70, B1 từ 120, B2 từ 150, C1 từ 180 (điểm ước lượng, chỉ để tham khảo). Bảng CEFR này của ETS áp cho bài thi Nghe–Đọc; điểm /990 của web quy theo bảng tham chiếu Wellington (ETS không công bố bảng chính thức — xem mục "Điểm TOEIC" ngay dưới), không phải điểm ETS công bố.</p>';
   if (tr === "tp") return '<p>· TOPIK: theo bảng so sánh chính thức của NIIED (12/2023): TOPIK 1→A1, 2→A2, 3→B1, 4→B2, 5→C1, 6→C2. Đây là so sánh cấp độ, không phải chứng minh hai bài thi đo cùng kỹ năng.</p>';
   if (tr === "t5") return '<p>· IELTS: theo bảng IELTS–CEFR chính thức (IELTS.org + IDP). Lớp IELTS 0–3 đang ở mức A1 (mới bắt đầu). Band 5,0 = cuối B1 – bắt đầu B2; Band 5,5 = B2 (đầu dải).</p>';
@@ -12953,13 +12955,13 @@ function viewNative(app) {
 
 /* ============ V89: CUA TOI THEO TUNG TRACK ============
    Một khung duy nhất, số liệu/nhãn theo track đang xem. EN giữ nguyên
-   (Band IELTS + 18 chương). ZH: cấp HSK + 6 chặng. TC: điểm TOEIC +
+   (Band IELTS + 18 chương). ZH: cấp HSK + 7 chặng. TC: điểm TOEIC +
    6 chặng. TP: cấp TOPIK + 8 chặng. Mọi số đều đếm từ dữ liệu thật của
    chính track đó (cùng nguồn với các tab khác của track); số nào không
    đếm được thì không ghi lên giao diện. */
 function trackMeta89() {
   var t = (typeof state !== "undefined" && state.track) || "en";
-  if (t === "zh") return { key: "zh", roadLabel: "6 chặng", levelLabel: "Cấp HSK", targetLabel: "Cấp HSK mục tiêu", targetWord: "cấp HSK", targetPh: "VD: HSK 3", levelPh: "VD: mới bắt đầu / HSK 2" };
+  if (t === "zh") return { key: "zh", roadLabel: "7 chặng", levelLabel: "Cấp HSK", targetLabel: "Cấp HSK mục tiêu", targetWord: "cấp HSK", targetPh: "VD: HSK 3", levelPh: "VD: mới bắt đầu / HSK 2" };
   if (t === "tc") return { key: "tc", roadLabel: "6 chặng", levelLabel: "Điểm TOEIC", targetLabel: "Điểm TOEIC mục tiêu", targetWord: "điểm TOEIC", targetPh: "VD: 750", levelPh: "VD: mới bắt đầu / TOEIC 450" };
   if (t === "tp") return { key: "tp", roadLabel: "8 chặng", levelLabel: "Cấp TOPIK", targetLabel: "Cấp TOPIK mục tiêu", targetWord: "cấp TOPIK", targetPh: "VD: TOPIK 4", levelPh: "VD: mới bắt đầu / TOPIK 2" };
   if (t === "t5") return { key: "t5", roadLabel: "5 tuần + 2 ôn tập", levelLabel: "Tuần lớp IELTS 0–3", targetLabel: "Tuần mục tiêu", targetWord: "tuần", targetPh: "VD: Tuần 2", levelPh: "VD: mới bắt đầu / Tuần 1" }; /* v290 W2: t5 khong dung nhan Band IELTS */
@@ -13069,9 +13071,9 @@ function trackCurrentScope89() {
     return { track: "en", scopeLabel: "chương 1", remainCount: rem.length, totalSteps: steps.length, doneCount: steps.length - rem.length, remainMins: mins, stageIdx: 0 };
   }
   if (t === "zh") {
-    var seq = zhFullSeq(), stage = 6, i, first = null;
+    var seq = zhFullSeq(), stage = 7, i, first = null;
     for (i = 0; i < seq.length; i++) if (!seq[i].done) { first = seq[i]; break; }
-    stage = first ? first.stage : 6;
+    stage = first ? first.stage : 7;
     var items = [];
     if (stage === 0) { (ZH_PH_STEPS || []).forEach(function (s, ix) { items.push({ done: !!(state.zhPhDone && state.zhPhDone[s.id]), target: { title: "Phát âm: " + s.title, lesson: { type: "zhPh", idx: ix } } }); }); }
     else items = zhStageSeq(stage);
@@ -13175,7 +13177,7 @@ function trackLevelHTML89() {
     var mocks = state.zhMockTests || [];
     if (!mocks.length && !passed) return '<section class="card" id="mineLevel"><h3>Đánh giá mức độ</h3>' + examHero + curCefrLine() + '<p class="mut">Làm kiểm tra cuối chặng HSK ở Thế giới cấp độ để xem mức độ tiếng Trung của mình (đúng/sai từng phần + phần yếu nhất).</p></section>';
     var h = '<section class="card" id="mineLevel"><h3>Đánh giá mức độ</h3>'
-      + '<p><b>Đã qua kiểm tra cuối chặng: ' + passed + '/6 chặng</b> <span class="mut">(mỗi phần cần từ 50% đúng lần đầu mới tính qua)</span></p>'
+      + '<p><b>Đã qua kiểm tra cuối chặng: ' + passed + '/7 chặng</b> <span class="mut">(mỗi phần cần từ 50% đúng lần đầu mới tính qua)</span></p>'
       + curCefrLine();
     if (mocks.length) { var m = mocks[mocks.length - 1]; h += '<p><b>' + zhMockLine89(m) + '</b></p><p class="mut">Điểm này là số câu đúng từng phần, chỉ để tham khảo, không phải điểm HSK chính thức.</p>'; }
     else h += '<p class="mut">Chưa thi thử HSK — thi thử ở cuối Thế giới cấp độ để lưu mốc.</p>';
@@ -13420,7 +13422,7 @@ function buildPersonalPath89(track) {
   }
   if (dueCount > 0) reasons.push("Bạn có " + dueCount + " " + dueTxt + " trong Sổ lỗi sai.");
   if (ordered.length === 0) {
-    var lastStage = track === "zh" ? (scope.stage === 6) : (track === "tc" ? scope.stageIdx === 3 : track === "t5" ? scope.stageIdx === ((typeof T5_STAGES !== "undefined" ? T5_STAGES.length : 2) - 1) : scope.stageIdx === 7); /* v290 W2: t5 co 3 tuan */
+    var lastStage = track === "zh" ? (scope.stage === 7) : (track === "tc" ? scope.stageIdx === 3 : track === "t5" ? scope.stageIdx === ((typeof T5_STAGES !== "undefined" ? T5_STAGES.length : 2) - 1) : scope.stageIdx === 7); /* v290 W2: t5 co 3 tuan */
     reasons.push(lastStage ? "Bạn đã xong hết các chặng — hãy ôn tập mỗi ngày để nhớ lâu." : "Bạn đã xong chặng này — lộ trình riêng sẽ mở tiếp khi chặng sau mở.");
   } else reasons.push(track === "t5" ? "Chưa có kiểm tra — lộ trình theo thứ tự tuần; làm kiểm tra cuối tuần để xem phần nào chưa vững." : "Chưa có kiểm tra — lộ trình theo thứ tự chặng; làm kiểm tra cuối chặng để xem phần nào chưa vững."); /* v290 W2 */
   if (pace === "nhanh") reasons.push("Nhịp tăng tốc: các bước đã xong không lặp lại.");
@@ -13536,7 +13538,7 @@ function U12_signs() {
    v315 W3-A2 (R2A-S2-01): 4 chặng mới (Band 1,0/1,5/8,0/9,0) không có bài
    kiểm tra riêng nên mẫu số chỉ = số bước học, không +1.
 
-   ZH: zhFullSeq gom theo stage 0 (Pinyin) .. 6 (HSK 6).
+   ZH: zhFullSeq gom theo stage 0 (Pinyin) .. 7 (HSK 7–9).
    TC/TP: TC_STAGES/TP_STAGES, chỉ đếm bước học (cùng bộ lọc learnKinds
    với trackCurrentScope89), xong = có trong tcDone/tpDone. */
 function U12_stageBars() {
@@ -13557,7 +13559,7 @@ function U12_stageBars() {
     } else if (t === "zh") {
       var byStage = {};
       zhFullSeq().forEach(function (it) { var k = it.stage; if (!byStage[k]) byStage[k] = { done: 0, total: 0 }; byStage[k].total++; if (it.done) byStage[k].done++; });
-      [0, 1, 2, 3, 4, 5, 6].forEach(function (st) { var b = byStage[st] || { done: 0, total: 0 }; out.push({ label: st === 0 ? "Pinyin" : "HSK " + st, done: b.done, total: b.total }); });
+      [0, 1, 2, 3, 4, 5, 6, 7].forEach(function (st) { var b = byStage[st] || { done: 0, total: 0 }; out.push({ label: st === 0 ? "Pinyin" : "HSK " + st, done: b.done, total: b.total }); });
     } else if (t === "t5") { /* v290 W2: 5 tuan + 2 on tap lop IELTS 0-3 — khong lay chang TOPIK */
       (typeof T5_STAGES !== "undefined" ? T5_STAGES : []).forEach(function (stg, si) {
         var ids = (stg.steps || []).filter(function (id) { var m = (typeof t5StepMeta === "function") ? t5StepMeta(id) : null; return m && ["vocab", "gram", "pron", "ex"].indexOf(m.kind) >= 0; });
@@ -25435,7 +25437,7 @@ function msStageLabel(track, stageKey) {
 }
 function msOrder(track) {
   if (track === "en") return RB_CHAPTER_MAP.map(function (c) { return c.band; });
-  if (track === "zh") return [1, 2, 3, 4, 5, 6];
+  if (track === "zh") return [1, 2, 3, 4, 5, 6, 7];
   if (track === "tc") return [450, 600, 750, 900];
   if (track === "tp") { var out = []; for (var i = 0; i < TP_STAGES.length; i++) out.push(i); return out; }
   return [];
@@ -27641,7 +27643,7 @@ function practiceFilterHTML(extra, track) {
   var examVal = { en: "IELTS", zh: "HSK", tc: "TOEIC", tp: "TOPIK" }[tr] || "IELTS";
   var bandOpts = '<option value="">Mọi trình độ</option>';
   if (tr === "en") bandOpts += RB_CHAPTER_MAP.map(function (ch) { return '<option value="' + esc(ch.band) + '">' + esc(ch.band) + ' — ' + esc(ch.title) + '</option>'; }).join("");
-  else if (tr === "zh") bandOpts += [1, 2, 3, 4, 5, 6].map(function (n) { return '<option value="HSK ' + n + '">HSK ' + n + '</option>'; }).join("");
+  else if (tr === "zh") bandOpts += [1, 2, 3, 4, 5, 6, 7].map(function (n) { return '<option value="HSK ' + n + '">HSK ' + n + '</option>'; }).join("");
   else if (tr === "tc") bandOpts += TC_STAGES.map(function (st) { return '<option value="' + esc(st.title) + '">' + esc(st.title) + '</option>'; }).join("");
   else if (tr === "tp") bandOpts += TP_STAGES.map(function (st) { return '<option value="' + esc(st.title) + '">' + esc(st.title) + '</option>'; }).join("");
   var examOpts = ["IELTS", "HSK", "TOEIC", "TOPIK"].map(function (e) { return '<option value="' + e + '"' + (e === examVal ? " selected" : "") + '>Mục tiêu thi: ' + e + '</option>'; }).join("");
@@ -33845,7 +33847,7 @@ function zhSets() {
      DOT trung 28/10/2026 (T-V2): them chang 1 — truoc day thieu 5 bo HSK1 vi
      vong lap bat dau tu 2; tra tu, pool game, nut cau noi va luong du phong
      deu dung zhSets() nen sua 1 cho la du ca 4 noi. */
-  [1, 2, 3, 4, 5, 6].forEach(function (st) { zhStageSets(st).forEach(function (d) { out.push(d); }); });
+  [1, 2, 3, 4, 5, 6, 7].forEach(function (st) { zhStageSets(st).forEach(function (d) { out.push(d); }); });
   return out;
 }
 function zhSetByKey(key) {
@@ -33881,7 +33883,7 @@ function zhModDone(kind, id) { return !!state.zhDone[kind + ":" + id]; }
 function zhFullSeq() {
   var out = [];
   (ZH_PH_STEPS || []).forEach(function (s, i) { out.push({ stage: 0, done: !!state.zhPhDone[s.id], skipped: state.zhPhSkipped.indexOf(s.id) >= 0, lesson: { type: "zhPh", idx: i } }); });
-  for (var st = 1; st <= 6; st++) zhStageSeq(st).forEach(function (it) { out.push({ stage: st, done: it.done, skipped: false, lesson: it.target.lesson }); });
+  for (var st = 1; st <= 7; st++) zhStageSeq(st).forEach(function (it) { out.push({ stage: st, done: it.done, skipped: false, lesson: it.target.lesson }); });
   return out;
 }
 function zhSeqMarks() {
@@ -33956,7 +33958,8 @@ var ZH_HSK_PARTS = {
     3: { 1: ["Nghe hội thoại, xem tranh, chọn tranh đúng", 10, true], 2: ["Nghe đoạn văn ngắn, chọn đúng/sai", 10, false], 3: ["Nghe hội thoại 2 câu, trả lời 1 câu (3 lựa chọn)", 10, false], 4: ["Nghe hội thoại, trả lời 4–5 câu (3 lựa chọn)", 10, false] },
     4: { 1: ["Nghe độc thoại, chọn đúng/sai", 10, false], 2: ["Nghe hội thoại ngắn, trả lời 2 câu", 15, false], 3: ["Nghe hội thoại/đoạn dài, trả lời 4–5 câu", 20, false] },
     5: { 1: ["Nghe hội thoại ngắn (1 câu hỏi mỗi đoạn)", 20, false], 2: ["Nghe hội thoại/đoạn dài, trả lời 4–5 câu", 25, false] },
-    6: { 1: ["Nghe đoạn văn ngắn (1 câu hỏi mỗi đoạn)", 15, false], 2: ["Nghe phỏng vấn (3 bài × 5 câu)", 15, false], 3: ["Nghe đoạn văn dài (4–5 câu mỗi đoạn)", 20, false] }
+    6: { 1: ["Nghe đoạn văn ngắn (1 câu hỏi mỗi đoạn)", 15, false], 2: ["Nghe phỏng vấn (3 bài × 5 câu)", 15, false], 3: ["Nghe đoạn văn dài (4–5 câu mỗi đoạn)", 20, false] },
+    7: { 1: ["Nghe rồi phán đoán đúng/sai/không nhắc tới", 10, false], 2: ["Nghe đoạn dài, chọn/điền đáp án", 12, false], 3: ["Nghe đoạn dài, chọn/điền đáp án", 18, false] } /* v327: HSK 7-9 ban B — Nghe 40 cau */
   },
   read: {
     1: { 1: ["Xem tranh, đọc cụm từ, chọn đúng/sai", 5, true], 2: ["Xem tranh, đọc câu, chọn tranh đúng", 5, true], 3: ["Nối câu hỏi với câu trả lời", 5, false], 4: ["Đọc câu có chỗ trống, điền từ đúng", 5, false] },
@@ -33964,7 +33967,8 @@ var ZH_HSK_PARTS = {
     3: { 1: ["Nối câu thành cặp hỏi–đáp", 10, false], 2: ["Đọc câu có chỗ trống, điền từ đúng", 10, false], 3: ["Đọc đoạn văn ngắn, trả lời câu hỏi", 10, false] },
     4: { 1: ["Đọc câu có chỗ trống, điền từ đúng", 10, false], 2: ["Sắp xếp 3 câu thành đoạn văn", 10, false], 3: ["Đọc đoạn văn, trả lời câu hỏi", 20, false] },
     5: { 1: ["Đọc đoạn văn có chỗ trống, điền từ/câu đúng", 15, false], 2: ["Đọc đoạn văn ngắn, chọn đáp án phù hợp", 10, false], 3: ["Đọc đoạn văn, trả lời câu hỏi", 20, false] },
-    6: { 1: ["Chọn câu có lỗi ngữ pháp", 10, false], 2: ["Đọc đoạn văn ngắn có chỗ trống, điền câu đúng", 10, false], 3: ["Đọc đoạn văn, điền câu vào chỗ trống (2 đoạn × 5 câu)", 10, false], 4: ["Đọc đoạn văn, trả lời câu hỏi", 20, false] }
+    6: { 1: ["Chọn câu có lỗi ngữ pháp", 10, false], 2: ["Đọc đoạn văn ngắn có chỗ trống, điền câu đúng", 10, false], 3: ["Đọc đoạn văn, điền câu vào chỗ trống (2 đoạn × 5 câu)", 10, false], 4: ["Đọc đoạn văn, trả lời câu hỏi", 20, false] },
+    7: { 1: ["Đọc bài dài, trả lời trắc nghiệm", 21, false], 2: ["Xếp các đoạn văn theo thứ tự logic", 5, false], 3: ["Trả lời ngắn, mỗi đáp án không quá 10 chữ Hán", 14, false] } /* v327: HSK 7-9 ban B — Doc 40 cau */
   }
 };
 /* Phần thi HSK của một bài Đọc/Nghe: bài mới có hskPart tường minh thì lấy
@@ -34468,7 +34472,7 @@ function zhSessionTarget() {
     /* Dot 2c: di theo tung chang tu chang xep: het bo tu cua chang thi
        sang ngu phap/doc/nghe cua dung chang do, roi moi sang chang ke
        (thay cho luong cu: het bo chang 2 la sang thang bo chang 3). */
-    for (var st2 = placed; st2 <= 6; st2++) {
+    for (var st2 = placed; st2 <= 7; st2++) {
       var seq2 = zhStageSeq(st2);
       for (var j2 = 0; j2 < seq2.length; j2++) if (!seq2[j2].done) return seq2[j2].target;
     }
@@ -34480,7 +34484,7 @@ function zhSessionTarget() {
   /* Dot 2c: luong chung di theo tung chang nhu nhanh 2/3: bo tu xong thi
      ngu phap/doc/nghe cua chang do, roi moi sang chang ke. Thu tu
      pinyin -> tu vung giu nguyen (pinyin van dung truoc vong nay). */
-  for (var stg = 1; stg <= 6; stg++) {
+  for (var stg = 1; stg <= 7; stg++) {
     var seqg = zhStageSeq(stg);
     for (var ig = 0; ig < seqg.length; ig++) if (!seqg[ig].done) return seqg[ig].target;
   }
@@ -34682,8 +34686,8 @@ function zhStageMapBlock(st, detailed, collapsed, lazy) {
 function zhMockCardHTML() {
   /* UI 28/10 (GD-02): the thi thu giu tren ca man chinh (chi 2 nut phu,
      khong phai nut ban do) vi day la loi tat nguoi dung + test ghim. */
-  var mm2 = zhMockBuild(2), mm3 = zhMockBuild(3);
-  return '<section class="card"><h3>🎓 Thi thử HSK</h3><p class="mut">Thi thử từ đúng ngân hàng của web — HSK1–6 đủ câu theo hệ 6 cấp cũ (HSK 2.0) (40, 60, 80, 100, 100 và 101 câu). Không có phần Nói (HSKK riêng).</p><div class="row"><button class="btn" data-zhmock="2">Thi thử HSK2 (đủ câu: Nghe ' + mm2.listen.n + ' + Đọc ' + mm2.read.n + ')</button><button class="btn" data-zhmock="3">Thi thử HSK3 (đủ câu: Nghe ' + mm3.listen.n + ' + Đọc ' + mm3.read.n + ' + Viết ' + mm3.write.n + ' câu)</button></div></section>'; /* v304 S1: rut mo ta thi thu — bo cau giai thich nhan HSK1–HSK6 (da o details He E) */
+  var mm2 = zhMockBuild(2), mm3 = zhMockBuild(3), mm7 = zhMockBuild(7);
+  return '<section class="card"><h3>🎓 Thi thử HSK</h3><p class="mut">Thi thử từ đúng ngân hàng của web — HSK1–6 đủ câu theo hệ 6 cấp cũ (HSK 2.0) (40, 60, 80, 100, 100 và 101 câu; không có phần Nói, HSKK riêng) · HSK 7–9 đủ 91 câu theo đề mẫu chính thức HSK 3.0 (bản B: Nghe 40 + Đọc 40 + Viết 2 + Dịch 4 + Nói 5, ~200 phút; 5 phần × 100 điểm, tổng /500, không có ngưỡng đỗ).</p><div class="row"><button class="btn" data-zhmock="2">Thi thử HSK2 (đủ câu: Nghe ' + mm2.listen.n + ' + Đọc ' + mm2.read.n + ')</button><button class="btn" data-zhmock="3">Thi thử HSK3 (đủ câu: Nghe ' + mm3.listen.n + ' + Đọc ' + mm3.read.n + ' + Viết ' + mm3.write.n + ' câu)</button><button class="btn" data-zhmock="7">Thi thử HSK 7–9 (' + mm7.total + ' câu: Nghe ' + mm7.listen.n + ' + Đọc ' + mm7.read.n + ' + Viết ' + mm7.write.n + ' + Dịch ' + mm7.translate.n + ' + Nói ' + mm7.speak.n + ')</button></div></section>'; /* v304 S1: rut mo ta thi thu — bo cau giai thich nhan HSK1–HSK6 (da o details He E) */
 }
 function zhStage1BodyHTML(opts) {
   var s1Body = zhSeqNearHTML(1, opts); /* v300 N5: nhu zhStageBodyHTML — chi bay cua so gan */
@@ -34718,9 +34722,9 @@ function zhMapHTML(detailed, onlyStage) {
   /* UI 28/10 (GD-02): man chinh chi ve chang hien tai; ban do day du
      van o tab Ban do (zhMapHTML(true) khong truyen onlyStage). */
   if (onlyStage === 1) return html + zhMockCardHTML();
-  if (onlyStage >= 2 && onlyStage <= 6) return zhStageMapBlock(ZH_STAGES[onlyStage - 1], false) + zhMockCardHTML();
+  if (onlyStage >= 2 && onlyStage <= 7) return zhStageMapBlock(ZH_STAGES[onlyStage - 1], false) + zhMockCardHTML();
   var curZhStage = 1; try { var cz = zhPositionCurrent(); if (cz) curZhStage = cz.stage; } catch (e) {}
-  [1, 2, 3, 4, 5].forEach(function (si) { var stg = ZH_STAGES[si].stage; var isCurZh = stg === curZhStage; html += zhStageMapBlock(ZH_STAGES[si], detailed, !isCurZh, !isCurZh); /* v300 N5: chang ke cung render luoi nhu cac chang sau (truoc day chang ke bay du 174 buoc trong details dong) */ });
+  [1, 2, 3, 4, 5, 6].forEach(function (si) { var stg = ZH_STAGES[si].stage; var isCurZh = stg === curZhStage; html += zhStageMapBlock(ZH_STAGES[si], detailed, !isCurZh, !isCurZh); /* v300 N5: chang ke cung render luoi nhu cac chang sau (truoc day chang ke bay du 174 buoc trong details dong) */ });
   if (detailed) {
     var skippedPh = [];
     (state.zhPhSkipped || []).forEach(function (id) { ZH_PH_STEPS.forEach(function (s, i) { if (s.id === id) skippedPh.push(i); }); });
@@ -34736,9 +34740,9 @@ function zhMapHTML(detailed, onlyStage) {
 function zhSystemEHTML() {
   var rows = ZH_STAGES.map(function (st) { return '<tr><td>Chặng ' + st.stage + '</td><td>' + st.oldCum + '</td><td>' + st.eCum + '</td></tr>'; }).join("");
   return '<details class="card" id="zhSystemE"><summary><b>Lớp bổ sung HSK 3.0 — hệ E </b></summary>'
-    + '<p class="mut">Nền tảng web theo Giáo trình chuẩn HSK (hệ 6 cấp cũ). Bảng dưới đối chiếu số từ tích lũy. Đề thật sẽ chuyển sang HSK 3.0 từ 13/12/2026 (đề cương thi 2025); lớp bổ sung này chỉ đối chiếu từ vựng theo khung mới, chưa phải đề thi HSK 3.0.</p>'
-    + '<table><tr><th>Chặng</th><th>Sách cũ (tích lũy)</th><th>Hệ E (tích lũy)</th></tr>' + rows + '<tr><td>Chặng 7–9 (hệ E)</td><td>— (ngoài bộ 6 cấp)</td><td>+5.600 từ (đề cương thi 11/2025; lũy kế 11.000) / +5.636 từ (GF0025-2021; lũy kế 11.092)</td></tr></table>'
-    + '<p class="mut">Từ mới từng cấp (sách cũ): 150/150/300/600/1.300/2.500; tích lũy: 150/300/600/1.200/2.500/5.000. Hệ E (HSK 3.0 Cấp 1–6): 5.400 từ tích lũy theo đề cương thi 2025.</p></details>'; /* v285-016 (S7/D6): nhan HSK 3.0 Cap 1-6 (5.400 tu — de cuong thi 2025, da doi chieu 06/12/2026; so 5.362 khong co nguon, KHONG ghi) + Cap 7-9 +5.600/+5.636 (luy ke 11.000/11.092); v285-047 (ZH-S6): them day so tu moi tung cap de phan biet voi tich luy */
+    + '<p class="mut">Nền tảng web theo Giáo trình chuẩn HSK (hệ 6 cấp cũ) + chặng 7–9 theo HSK 3.0. Bảng dưới đối chiếu số từ tích lũy. Đề thật đã chuyển sang HSK 3.0 từ 13/12/2026 (đề cương thi 2025); thi thử HSK 7–9 trên web theo đề mẫu chính thức (bản B, 91 câu).</p>'
+    + '<table><tr><th>Chặng</th><th>Sách cũ (tích lũy)</th><th>Hệ E (tích lũy)</th></tr>' + rows + '<tr><td colspan="3" class="mut">Ghi chú hệ E: cấp 7–9 thêm +5.600 từ theo đề cương thi 11/2025 (lũy kế 11.000) / +5.636 từ theo GF0025-2021 (lũy kế 11.092) — trùng với hàng "Chặng 7" ở trên (web dạy chung 3 cấp 7–9 thành một chặng).</td></tr></table>'
+    + '<p class="mut">Từ mới từng cấp (sách cũ): 150/150/300/600/1.300/2.500; tích lũy: 150/300/600/1.200/2.500/5.000. Hệ E (HSK 3.0 Cấp 1–6): 5.400 từ tích lũy theo đề cương thi 2025; cấp 7–9 thêm 5.600 từ, lũy kế 11.000.</p></details>'; /* v285-016 (S7/D6): nhan HSK 3.0 Cap 1-6 (5.400 tu — de cuong thi 2025, da doi chieu 06/12/2026; so 5.362 khong co nguon, KHONG ghi) + Cap 7-9 +5.600/+5.636 (luy ke 11.000/11.092); v285-047 (ZH-S6): them day so tu moi tung cap de phan biet voi tich luy */
 }
 function zhHskkHTML() {
   var prevScores = (state.zhHskkScores || []);
@@ -34787,7 +34791,7 @@ function wireZhMap(scope) {
   (scope || document).querySelectorAll("[data-zhwrite]").forEach(function (b) { b.onclick = function () { openLesson({ type: "zhWrite", idx: +b.dataset.zhwrite }); }; });
   (scope || document).querySelectorAll("[data-zhchaptertest]").forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); openLesson({ type: "zhChapterTest", stage: +b.dataset.zhchaptertest }); }; });
   /* GĐ2 B-S3-03 25/12: nut Viet chu trong lo trinh — mo qua zhOpenTarget de danh dau xong buoc khi mo tu lo trinh (nhu zhOpenTarget hook). */
-  (scope || document).querySelectorAll("[data-zhstrokenode]").forEach(function (b) { b.onclick = function () { var idx = b.dataset.zhstrokenode; for (var st = 1; st <= 6; st++) { var seq = zhStageSeq(st); for (var i = 0; i < seq.length; i++) { var ls = seq[i].target && seq[i].target.lesson; if (ls && ls.type === "zhStroke" && ls.idx === idx) { zhOpenTarget(seq[i].target); return; } } } }; });
+  (scope || document).querySelectorAll("[data-zhstrokenode]").forEach(function (b) { b.onclick = function () { var idx = b.dataset.zhstrokenode; for (var st = 1; st <= 7; st++) { var seq = zhStageSeq(st); for (var i = 0; i < seq.length; i++) { var ls = seq[i].target && seq[i].target.lesson; if (ls && ls.type === "zhStroke" && ls.idx === idx) { zhOpenTarget(seq[i].target); return; } } } }; });
   msWire(scope);
   (scope || document).querySelectorAll("[data-zhmock]").forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); openLesson({ type: "zhMock", hsk: +b.dataset.zhmock }); }; });
   (scope || document).querySelectorAll("[data-zhbridge]").forEach(function (b) { b.onclick = function () {
@@ -34862,7 +34866,7 @@ function viewHomeZh(app) {
   wireZhHskk();
 }
 function viewRoadmapZh(app) {
-  var html = trackSwitchHTML() + '<h2>Thế giới cấp độ · Tiếng Trung</h2>' + trailHeadHTML("6 chặng · Giáo trình chuẩn HSK.") /* v304 S1: rut sub */;
+  var html = trackSwitchHTML() + '<h2>Thế giới cấp độ · Tiếng Trung</h2>' + trailHeadHTML("7 chặng · Giáo trình chuẩn HSK.") /* v304 S1: rut sub */;
   html += '<p class="mut">Viết chữ (2.121 chữ) và từ điển ở tab Luyện tập.</p>'; /* v304 S1: rut doan gioi thieu */
   var rt = zhSessionTarget();
   html += '<div class="row"><button class="btn btn-primary" id="zhRoadmapNextBtn">Học tiếp: ' + esc(rt.title) + ' →</button></div>';
@@ -34874,7 +34878,7 @@ function viewRoadmapZh(app) {
   html += zhSystemEHTML();
   /* v96: cup cuoi lo trinh HSK — dem dung 6 kiem tra cuoi chang that. */
   var ccZh = zhCupCounts();
-  html += '<section class="card" id="mapCupCard"><div class="path-v"><button class="path-node duo-cup" id="zhMapCupBtn"><span class="dotwrap"><span class="dot">🏆</span></span><span><span class="pn-title">Cúp cuối lộ trình</span><br><span class="pn-type">Lộ trình HSK · 6 chặng</span><br><span class="pn-st">Đã qua ' + ccZh.passed + '/' + ccZh.total + ' kiểm tra cuối chặng</span></span></button></div></section>';
+  html += '<section class="card" id="mapCupCard"><div class="path-v"><button class="path-node duo-cup" id="zhMapCupBtn"><span class="dotwrap"><span class="dot">🏆</span></span><span><span class="pn-title">Cúp cuối lộ trình</span><br><span class="pn-type">Lộ trình HSK · 7 chặng</span><br><span class="pn-st">Đã qua ' + ccZh.passed + '/' + ccZh.total + ' kiểm tra cuối chặng</span></span></button></div></section>';
   app.innerHTML = html;
   /* v113 G3: buoc hien tai (.path-node.cur) len ngay duoi nut Hoc tiep. */
   (function () { var cur = app.querySelector(".path-node.cur"); var btn = document.getElementById("zhRoadmapNextBtn"); if (cur && btn && btn.parentNode && btn.parentNode.parentNode) { var banner = null; var bs = document.querySelectorAll(".unit-banner"); for (var bi = 0; bi < bs.length; bi++) { try { if (bs[bi].compareDocumentPosition(cur) & 4) banner = bs[bi]; } catch (e) {} } btn.parentNode.parentNode.insertBefore(cur, btn.parentNode.nextSibling); if (banner) { var bp = banner.querySelector("p"); if (bp && bp.textContent.indexOf("Đã xong") >= 0 && bp.textContent.indexOf("bước hiện tại") < 0) bp.innerHTML = bp.innerHTML.replace("bước học", "bước học · bước hiện tại ở ngay trên"); } } })(); /* v267 WB S13: chang ZH khong co tieu de "Cac buoc hoc (N)" — ghi chu vao banner chang ("Da xong x/y buoc hoc"); banner lay theo vi tri document truoc nut hien tai vi nut khong nam trong <section> */
@@ -34895,7 +34899,7 @@ function viewRoadmapZh(app) {
 }
 function zhSkillPracticeHTML(kind) {
   var out = "";
-  [1, 2, 3, 4, 5, 6].forEach(function (stage) {
+  [1, 2, 3, 4, 5, 6, 7].forEach(function (stage) {
     var nodes = "";
     if (kind === "gram") (ZH_GRAMMAR || []).forEach(function (g, i) { if (g.stage === stage) nodes += zhModNodeHTML("zhGram", i, g, stage); });
     else if (kind === "read") (ZH_READING || []).forEach(function (r, i) { if (r.stage === stage) nodes += zhModNodeHTML("zhRead", i, r, stage); });
@@ -34933,7 +34937,7 @@ function viewPracticeZh(app) {
   /* DOT UI-FIX 31/10: danh sach nhan mat chu gap theo chang (optgroup) thay vi 229 muc phang. */
   var zhFaceOpt = function (d) { return '<option value="' + d.key + '">' + esc(d.set.topic) + ' (' + d.set.cards.length + ' thẻ)</option>'; };
   var zhFaceOpts = '<optgroup label="Bộ mở đầu">' + zhFaceOpt(zhSetByKey("starter")) + '</optgroup>'
-    + [1, 2, 3, 4, 5, 6].map(function (st) { return '<optgroup label="Chặng ' + st + '">' + zhStageSets(st).map(zhFaceOpt).join("") + '</optgroup>'; }).join(""); /* DOT trung 28/10/2026 (T-V2): zhSets() nay da du 28 bo; giu gop tay o day de khoi doi hanh vi tab (day la danh sach option rieng, khong trung). */
+    + [1, 2, 3, 4, 5, 6, 7].map(function (st) { return '<optgroup label="Chặng ' + st + '">' + zhStageSets(st).map(zhFaceOpt).join("") + '</optgroup>'; }).join(""); /* DOT trung 28/10/2026 (T-V2): zhSets() nay da du 28 bo; giu gop tay o day de khoi doi hanh vi tab (day la danh sach option rieng, khong trung). */
   html += '<section class="card" id="zhFaceCard"><h3>👁 Nhận mặt chữ — nhớ mặt chữ từng bộ</h3><p class="mut">Thẻ từ luôn hiện pinyin kèm chữ nên dễ học vẹt bằng pinyin mà chưa nhớ mặt chữ. Bài này tách riêng kỹ năng đó: nhìn chữ Hán (không có pinyin) rồi chọn đúng nghĩa — và ngược lại, nhìn nghĩa chọn đúng chữ. Mỗi lượt 10 câu, lấy từ một bộ thật, đáp án nhiễu cũng là từ thật trong cùng bộ (thiếu đáp án nhiễu thì bỏ câu, không bịa). Trả lời sai vào Sổ lỗi sai. Sau khi trả lời mới hiện pinyin và nút nghe để gắn thêm âm thanh.</p><div class="row"><input id="zhFaceFilter" placeholder="Lọc bộ theo chủ điểm…" style="flex:1"><select id="zhFaceSet">' + zhFaceOpts + '</select><button class="btn" id="zhFaceStartBtn">Bắt đầu luyện →</button></div></section>';
   /* v300 FUNCSEP F3: the Am yeu ZH chi o hub bai am Pinyin; Luyen tap ZH chi giu the duong dan vao muc phat am. */
   html += pronAreaCardHTML("zh"); /* v123: muc phat am Pinyin rieng */
@@ -36974,11 +36978,11 @@ function renderZhEntry(app, l) {
       var nearSet = null;
       if (st >= 2) { var allSets = zhSets(); for (var si = 0; si < allSets.length; si++) { if (allSets[si].stage === st) { nearSet = allSets[si]; break; } } }
       var nearNote = nearSet ? '<p>Học nối: kết quả này xếp bạn vào chặng ' + st + ' — bạn bắt đầu từ bộ từ gần nhất với trình độ này là “' + esc(nearSet.set.topic) + '”, không cần học lại từ đầu.</p>' : '';
-      return '<p><b>Kết quả này xếp bạn bắt đầu ở chặng ' + st + '.</b> CEFR (ước lượng): ' + esc(zhStageCefr(st).label) + '. (Đúng ' + score + '/' + total + ': 0–3 → chặng 1, 4–6 → chặng 2, 7–9 → chặng 3, 10–12 → chặng 4, 13–14 → chặng 5, 15–16 → chặng 6.)</p>' + nearNote + '<p class="mut">Đây là kiểm tra xếp chặng nội bộ của web, không phải đề thi HSK thật. ' + nextNote + '</p>';
+      return '<p><b>Kết quả này xếp bạn bắt đầu ở chặng ' + st + '.</b> CEFR (ước lượng): ' + esc(zhStageCefr(st).label) + '. (Đúng ' + score + '/' + total + ': 0–3 → chặng 1, 4–6 → chặng 2, 7–9 → chặng 3, 10–12 → chặng 4, 13–14 → chặng 5, 15 → chặng 6, 16 → chặng 7.)</p>' + nearNote + '<p class="mut">Đây là kiểm tra xếp chặng nội bộ của web, không phải đề thi HSK thật. ' + nextNote + '</p>';
     });
     return;
   }
-  app.innerHTML = lessonHead({ title: "Kiểm tra trình độ HSK", type: "Tiếng Trung · Xếp chặng" }, "16 câu — xếp chặng 1–6.") + '<div class="qblock"><div class="row"><button class="btn btn-primary" id="zhEntryGo">Bắt đầu làm bài →</button></div></div>';
+  app.innerHTML = lessonHead({ title: "Kiểm tra trình độ HSK", type: "Tiếng Trung · Xếp chặng" }, "16 câu — xếp chặng 1–7.") + '<div class="qblock"><div class="row"><button class="btn btn-primary" id="zhEntryGo">Bắt đầu làm bài →</button></div></div>';
   wireBack();
   $("#zhEntryGo").onclick = function () { l.quiz = true; l.qi = 0; l.score = 0; l.picked = -1; l.finished = false; l.wrong = []; lessonStart = Date.now(); render(); };
 }
@@ -37574,7 +37578,7 @@ function zhChapterTestQuestions(stage) {
   return parts;
 }
 function zhChapterTestMapHTML(stage) {
-  if ((stage >= 2 && stage <= 6) || (stage === 1 && zhChapterTestQuestions(1).length)) {
+  if ((stage >= 2 && stage <= 7) || (stage === 1 && zhChapterTestQuestions(1).length)) {
     var c = zhChapterTestCount(stage);
     if (zhChapterTestPassed(stage)) return '<p><button class="btn" data-zhchaptertest="' + stage + '">Kiểm tra cuối chặng ' + stage + ' — ✓ Đã qua (làm lại)</button></p>';
     if (c.done >= c.need) return '<p><button class="btn" data-zhchaptertest="' + stage + '">Kiểm tra cuối chặng ' + stage + '</button> <span class="mut">Đã mở (đủ 80% bước chặng).</span></p>';
@@ -37584,12 +37588,12 @@ function zhChapterTestMapHTML(stage) {
 }
 function zhPracticeExamHTML() {
   var btns = '';
-  [1, 2, 3, 4, 5, 6].forEach(function (stage) {
+  [1, 2, 3, 4, 5, 6, 7].forEach(function (stage) {
     var c = zhChapterTestCount(stage);
     if (zhChapterTestPassed(stage)) btns += '<button class="btn" data-zhchaptertest="' + stage + '">Kiểm tra cuối chặng ' + stage + ' ✓ (làm lại)</button>';
     else btns += '<button class="btn" data-zhchaptertest="' + stage + '">Kiểm tra cuối chặng ' + stage + '</button>';
   });
-  [1, 2, 3, 4, 5, 6].forEach(function (hsk) {
+  [1, 2, 3, 4, 5, 6, 7].forEach(function (hsk) {
     var m = zhMockBuild(hsk);
     btns += '<button class="btn" data-zhmock="' + hsk + '">Thi thử HSK' + hsk + ' (Nghe ' + m.listen.n + ' + Đọc ' + m.read.n + (m.write.n ? ' + Viết ' + m.write.n + ' câu' : ', không có phần Viết') + ')</button>'; /* v267 WB T14: cap khong co Viet thi ghi ro, khong ghi so 0 */
   });
@@ -37714,7 +37718,7 @@ function zhMockBuild(hsk, opts) {
   /* v277: thi thu dung doan mock-only, khong dung lai doan luyen tap (mau Nghe v265) — chi thay khi ngan hang mock du so cau muc tieu theo chang (Doc: 20/25/30/40/45/50); thieu thi giu nguon luyen + canh bao fresh-first nhu hien tai. */
   var mockReads = []; try { mockReads = (typeof ZH_MOCK_READ !== "undefined" ? ZH_MOCK_READ : []).filter(function (x) { return x.stage === stage; }); } catch (e) {}
   var mockReadQs = 0; mockReads.forEach(function (r) { mockReadQs += (r.questions || []).length; });
-  var mockReadTgt = { 1: 20, 2: 25, 3: 30, 4: 40, 5: 45, 6: 50 }[stage] || 0;
+  var mockReadTgt = { 1: 20, 2: 25, 3: 30, 4: 40, 5: 45, 6: 50, 7: 40 }[stage] || 0;
   if (mockReads.length && mockReadQs >= mockReadTgt) reads = mockReads;
   /* v268 V14: thi thu uu tien bai chua luyen — bai da luyen (zhModDone) chi dung khi khong du cau moi. */
   var readsOrdered = reads;
@@ -37725,7 +37729,7 @@ function zhMockBuild(hsk, opts) {
   /* v277: thi thu dung cau mock-only, khong dung lai cau luyen tap (mau Nghe v265) — chi thay khi ngan hang mock du so cau muc tieu theo chang (Viet: 0/0/10/15/10/1, tinh order=1, fill=n, essay=1); thieu thi giu nguon luyen + canh bao fresh-first nhu hien tai. */
   var mockWrites = []; try { mockWrites = (typeof ZH_MOCK_WRITE !== "undefined" ? ZH_MOCK_WRITE : []).filter(function (x) { return x.stage === stage; }); } catch (e) {}
   var mockWriteQs = 0; mockWrites.forEach(function (w) { if (w.kind === "order") mockWriteQs += 1; else if (w.kind === "fill") mockWriteQs += (w.questions || []).length; else if (w.kind === "essay") mockWriteQs += 1; });
-  var mockWriteTgt = { 1: 0, 2: 0, 3: 10, 4: 15, 5: 10, 6: 1 }[stage] || 0;
+  var mockWriteTgt = { 1: 0, 2: 0, 3: 10, 4: 15, 5: 10, 6: 1, 7: 2 }[stage] || 0;
   if (mockWrites.length && mockWriteQs >= mockWriteTgt) writes = mockWrites;
   var writesOrdered = writes;
   if (fresh) writesOrdered = writes.filter(function (w) { return !zhModDone("zhWrite", w.id); }).concat(writes.filter(function (w) { return zhModDone("zhWrite", w.id); }));
@@ -37741,6 +37745,21 @@ function zhMockBuild(hsk, opts) {
   // v213 A2: lat cat theo de mau hien hanh — HSK2 [35,25,0], HSK3 [40,30,10],
   // v214 (d): HSK4 [45,40,15]=100, HSK5 [45,45,10]=100,
   // HSK6 [50,50,1]=101 (Viet la 1 bai luan kind "essay", khong phai MCQ).
+  // v327: HSK 7-9 (HSK 3.0) — nhanh rieng, KHONG roi vao nhanh HSK1 ben duoi:
+  // de thi thu so 1, ban B 91 cau / ~200 phut (Nghe 40 + Doc 40 + Viet 2 + Dich 4 + Noi 5).
+  // Ngan hang: ZH_S7_MOCK_* o content-new.js (de mau chinh thuc CTI, goi HSK3.0.zip, 29/12/2026).
+  // Dich/Noi tu cham theo rubric, khong cham tu dong; tong 91 = ca 5 phan.
+  if (hsk === 7) {
+    var l7 = (typeof ZH_S7_MOCK_LISTEN !== "undefined" ? ZH_S7_MOCK_LISTEN : []);
+    var r7 = (typeof ZH_S7_MOCK_READ !== "undefined" ? ZH_S7_MOCK_READ : []);
+    var w7 = (typeof ZH_S7_MOCK_WRITE !== "undefined" ? ZH_S7_MOCK_WRITE : []);
+    var t7 = (typeof ZH_S7_MOCK_TRANSLATE !== "undefined" ? ZH_S7_MOCK_TRANSLATE : []);
+    var s7 = (typeof ZH_S7_MOCK_SPEAK !== "undefined" ? ZH_S7_MOCK_SPEAK : []);
+    var lQs7 = []; l7.forEach(function (sg) { (sg.questions || []).forEach(function (qq) { lQs7.push(qq); }); });
+    var rQs7 = [], rSrc7 = []; r7.forEach(function (r) { (r.questions || []).forEach(function (qq) { rQs7.push(qq); rSrc7.push(r); }); });
+    var wQs7 = [], wSrc7 = []; w7.forEach(function (w) { wQs7.push({ kind: "essay", essayKind: w.essayKind || "chart", q: w.prompt, chartData: w.chartData, minChars: w.minChars || 200, model: w.model, analysis: w.analysis || "", why: w.analysis || "" }); wSrc7.push(w); });
+    return { hsk: 7, listen: { qs: lQs7, n: lQs7.length, segments: l7 }, read: { qs: rQs7, n: rQs7.length, passages: usedPassages(rSrc7) }, write: { qs: wQs7, n: wQs7.length }, translate: { items: t7, n: t7.length }, speak: { items: s7, n: s7.length }, total: lQs7.length + rQs7.length + wQs7.length + t7.length + s7.length, readReused: false, writeReused: false };
+  }
   if (hsk >= 2 && hsk <= 6) {
     var tgt = { 2: [35, 25, 0], 3: [40, 30, 10], 4: [45, 40, 15], 5: [45, 45, 10], 6: [50, 50, 1] }[hsk]; /* v214 (d): lat cat theo de mau hien hanh — HSK4/5/6 du cau. */
     lQs = lQs.slice(0, tgt[0]);
@@ -37774,12 +37793,15 @@ function zhMockBuild(hsk, opts) {
   if (fresh) readReused = rSrc1.some(function (r) { return zhModDone("zhRead", r.id); });
   return { hsk: hsk, listen: { qs: lQs1, n: lQs1.length, segments: segs1 }, read: { qs: rQs1, n: rQs1.length, passages: readsOrdered.slice(0, 4) }, write: { qs: wQs1, n: wQs1.length }, total: lQs1.length + rQs1.length + wQs1.length, readReused: readReused, writeReused: false };
 }
-var ZH_MOCK_MIN = { 1: { listen: 15, read: 17, write: 0 }, 2: { listen: 25, read: 22, write: 0 }, 3: { listen: 35, read: 30, write: 15 }, 4: { listen: 30, read: 40, write: 25 }, 5: { listen: 30, read: 45, write: 40 }, 6: { listen: 35, read: 50, write: 45 } };
+var ZH_MOCK_MIN = { 1: { listen: 15, read: 17, write: 0 }, 2: { listen: 25, read: 22, write: 0 }, 3: { listen: 35, read: 30, write: 15 }, 4: { listen: 30, read: 40, write: 25 }, 5: { listen: 30, read: 45, write: 40 }, 6: { listen: 35, read: 50, write: 45 }, 7: { listen: 33, read: 50, write: 55, translate: 42, speak: 20 } }; /* v327: HSK 7-9 ban B — Nghe ~33, Doc 50, Viet 55, Dich ~42, Noi ~20 phut (de mau chinh thuc CTI) */
 function zhMockMinutes(hsk, key) { var t = ZH_MOCK_MIN[hsk]; return t ? t[key] : 0; } /* v268 V9: dong ho theo dung thoi gian that tung cap (So tay HSK, chinesetest.cn) — HSK1 15/17, HSK2 25/22, HSK3 35/30/15, HSK4 30/40/25, HSK5 30/45/40, HSK6 35/50/45 phut. */
 var ZH_MOCK_ORDER = ["listen", "read", "write"];
+var ZH_MOCK_ORDER7 = ["listen", "read", "write", "translate", "speak"]; /* v327: thi thu HSK 7-9 co them Dich + Noi */
 function zhMockPartMeta(mock, key, hsk) {
   if (key === "listen") return { name: "Nghe", minutes: zhMockMinutes(hsk, key), qs: mock.listen.qs };
   if (key === "read") return { name: "Đọc", minutes: zhMockMinutes(hsk, key), qs: mock.read.qs };
+  if (key === "translate") return { name: "Dịch", minutes: zhMockMinutes(hsk, key), qs: (mock.translate || { items: [] }).items };
+  if (key === "speak") return { name: "Nói", minutes: zhMockMinutes(hsk, key), qs: (mock.speak || { items: [] }).items };
   return { name: "Viết", minutes: zhMockMinutes(hsk, key), qs: mock.write.qs };
 }
 /* v273: diem thang HSK 2.0 — moi phan toi da 100 diem (ti le dung x100, lam tron),
@@ -37797,6 +37819,13 @@ function zhMockScaled(hsk, lc, rc, wc) {
   var ws = wc.n ? Math.round(wc.c / wc.n * 100) : null;
   var max = hsk <= 2 ? 200 : 300;
   var pass = hsk <= 2 ? 120 : 180;
+  if (hsk === 7) {
+    // v327: HSK 7-9 — 5 phan x 0-100 (IRT), tong /500, KHONG co nguong do (CTI khong cong bo).
+    // Viet/Dich/Noi tu cham theo rubric, khong cham tu dong -> khong vao tong uoc luong.
+    var tot7 = ls + rs;
+    return { l: ls, r: rs, w: null, t: null, s: null, total: tot7, max: 500, pass: null,
+      passNote: "Không có ngưỡng đỗ — CTI không công bố điểm đạt cho từng cấp 7/8/9; xếp loại 7 / 8 / 9 / dưới 7 do CTI quyết định bằng IRT. Tổng ước lượng trên chỉ gồm Nghe + Đọc (Viết/Dịch/Nói tự chấm theo rubric, không tính điểm tự động); tổng tối đa 500 gồm cả 5 phần." };
+  }
   if (hsk === 6) {
     var tot6 = ls + rs;
     return { l: ls, r: rs, w: null, total: tot6, max: 200, pass: null,
@@ -37813,6 +37842,11 @@ function zhMockScaled(hsk, lc, rc, wc) {
 }
 function zhMockScaledHTML(hsk, lc, rc, wc) {
   var s = zhMockScaled(hsk, lc, rc, wc);
+  if (hsk === 7) {
+    return '<p>Điểm thang HSK 7–9 (ước lượng): Nghe <b>' + s.l + '/100</b> · Đọc <b>' + s.r + '/100</b>'
+      + ' · Viết: <b>2 bài tự chấm theo rubric, không tính điểm tự động</b> · Dịch: <b>4 bài tự chấm theo rubric</b> · Nói: <b>5 bài tự chấm theo rubric</b>'
+      + ' · <b>Tổng Nghe + Đọc ' + s.total + '/200</b> (tổng tối đa 500 gồm cả 5 phần) — <b>' + s.passNote + '</b></p>';
+  }
   if (hsk === 6) {
     return '<p>Điểm thang HSK (ước lượng): Nghe <b>' + s.l + '/100</b> · Đọc <b>' + s.r + '/100</b>'
       + ' · Viết: <b>1 bài tóm tắt (缩写) tự chấm, không tính điểm</b> · <b>Tổng trắc nghiệm ' + s.total + '/200</b>'
@@ -37828,29 +37862,55 @@ function zhMockAdvance(l, timedOut) {
   var meta = zhMockPartMeta(mock, key, l.hsk);
   var ans = l.ans[key] || [];
   /* L8 v268: luan phai du so chu Han moi duoc nop (het gio thi van tu chuyen). */
-  if (!timedOut) { var _eq = meta.qs[l.qi]; if (_eq && _eq.kind === "essay") { var _need = _eq.minChars || 400; var _etxt = (l.essayTexts && l.essayTexts[l.qi] != null) ? l.essayTexts[l.qi] : ""; var _got = e4ZhCharCount(_etxt); if (_got < _need) { if (_eq.essayKind === "duanwen") toast("Đoạn văn chưa đủ " + _need + " chữ Hán — bạn mới viết " + _got + " chữ Hán. Đề thật yêu cầu khoảng 80 chữ (80字左右); web đặt cổng tối thiểu 80 chữ ở thi thử (quy ước nội bộ). Viết thêm rồi nộp nhé."); else toast("Bài tóm tắt chưa đủ " + _need + " chữ Hán — bạn mới viết " + _got + " chữ Hán. Đề thật yêu cầu khoảng 400 chữ (400字左右); web đặt cổng tối thiểu 400 chữ ở thi thử (quy ước nội bộ). Viết thêm rồi nộp nhé."); return; } } }
-  var c = 0; meta.qs.forEach(function (qq, i) { if (qq.o && ans[i] === qq.a) c++; }); /* v214 (d): cau luan khong co o nen khong tinh dung — luan khong cham tu dong. */
+  if (!timedOut) { var _eq = meta.qs[l.qi]; if (_eq && _eq.kind === "essay") { var _need = _eq.minChars || 400; var _etxt = (l.essayTexts && l.essayTexts[l.qi] != null) ? l.essayTexts[l.qi] : ""; var _got = e4ZhCharCount(_etxt); if (_got < _need) { if (_eq.essayKind === "duanwen") toast("Đoạn văn chưa đủ " + _need + " chữ Hán — bạn mới viết " + _got + " chữ Hán. Đề thật yêu cầu khoảng 80 chữ (80字左右); web đặt cổng tối thiểu 80 chữ ở thi thử (quy ước nội bộ). Viết thêm rồi nộp nhé."); else if (l.hsk === 7) toast("Bài viết chưa đủ " + _need + " chữ Hán — bạn mới viết " + _got + " chữ Hán. Đề thật: biểu đồ ~200 chữ, nghị luận ~600 chữ. Viết thêm rồi nộp nhé."); else toast("Bài tóm tắt chưa đủ " + _need + " chữ Hán — bạn mới viết " + _got + " chữ Hán. Đề thật yêu cầu khoảng 400 chữ (400字左右); web đặt cổng tối thiểu 400 chữ ở thi thử (quy ước nội bộ). Viết thêm rồi nộp nhé."); return; } } }
+  var c = 0, sub = 0; meta.qs.forEach(function (qq, i) { if (qq.o && ans[i] === qq.a) c++; else if ((qq.kind === "fill" || qq.kind === "short") && typeof ans[i] === "string") { var _t = ans[i].trim(); if (_t && (qq.accept || [qq.answer]).some(function (a) { return a.trim() === _t; })) c++; } else if (!qq.o && qq.kind !== "essay") { var _ot = (l.openTexts && l.openTexts[key + ":" + i]) || ""; if (typeof _ot === "string" && _ot.trim()) sub++; } }); /* v214 (d): cau luan khong co o nen khong tinh dung — luan khong cham tu dong. v327: fill/short cham theo danh sach accept; bai mo (Dich/Noi) chi dem so bai da lam (sub), khong tinh dung. */
   if (!l.scores) l.scores = {};
-  l.scores[key] = { c: c, n: meta.qs.length };
+  l.scores[key] = { c: c, n: meta.qs.length, sub: sub };
   examTimerStop();
-  var ni = ZH_MOCK_ORDER.indexOf(key) + 1;
+  var _ord = (l.hsk === 7 ? ZH_MOCK_ORDER7 : ZH_MOCK_ORDER);
+  var ni = _ord.indexOf(key) + 1;
   if (timedOut) toast("Đã hết giờ phần " + meta.name + ", bài tự chuyển phần tiếp theo.");
-  if (ni < ZH_MOCK_ORDER.length) { l.stage = ZH_MOCK_ORDER[ni]; l.qi = 0; }
+  if (ni < _ord.length) { l.stage = _ord[ni]; l.qi = 0; }
   else { l.stage = "sheet"; l.saved = false; }
   render();
 }
 function renderZhMock(app, l) {
   var hsk = l.hsk;
-  if (hsk < 1 || hsk > 6) {
+  if (hsk < 1 || hsk > 7) {
     app.innerHTML = lessonHead({ title: "Thi thử HSK (hệ 6 cấp cũ — HSK 2.0)", type: "Tiếng Trung · Thi thử HSK" })
       + '<div class="qblock"><p>Thi thử này chưa có — chặng này chưa có bài nên web không bịa bài thi thử.</p><p><button class="btn btn-primary" id="zhMockBack">Về bản đồ</button></p></div>';
     wireBack(); $("#zhMockBack").onclick = function () { backFromLesson(); }; return;
   }
   if (!l.mock) l.mock = zhMockBuild(hsk, { fresh: true }); /* v268 V14: thi thu uu tien bai chua luyen. */
   var mock = l.mock;
-  var label = "HSK" + hsk;
+  var label = hsk === 7 ? "HSK 7–9" : "HSK" + hsk;
   if (!l.stage) l.stage = "hub";
   if (l.stage === "hub") {
+    if (hsk === 7) {
+      // v327: hub thi thu HSK 7-9 — de so 1, ban B 91 cau / ~200 phut, 5 phan.
+      var prev7 = (state.zhMockTests || []).filter(function (m) { return m.hsk === 7; });
+      var prev7HTML = prev7.length ? '<p class="mut">Đã thi trước đây: ' + prev7.map(function (m) { return m.date + ' — Nghe ' + m.listen.c + '/' + m.listen.n + ', Đọc ' + m.read.c + '/' + m.read.n + ', Viết ' + (m.write.sub || 0) + '/' + m.write.n + ' bài đã làm, Dịch ' + (m.translate ? (m.translate.sub || 0) + '/' + m.translate.n : '—') + ', Nói ' + (m.speak ? (m.speak.sub || 0) + '/' + m.speak.n : '—'); }).join(" · ") + '</p>' : '<p class="mut">Chưa có mốc thi thử HSK 7–9 nào.</p>';
+      app.innerHTML = lessonHead({ title: "Thi thử HSK 7–9 (HSK 3.0) — Đề số 1 (đủ 91 câu, bản B)", type: "Tiếng Trung · Thi thử HSK" })
+        + '<div class="qblock"><p><b>Làm từng phần theo thứ tự rồi lưu mốc.</b></p>'
+        + '<p><b>✓ Đủ 91 câu theo đề mẫu chính thức HSK 3.0 (bản B, gói mẫu CTI 29/12/2026):</b> Nghe 40 + Đọc 40 + Viết 2 + Dịch 4 + Nói 5. Số câu đếm thật từ ngân hàng của web.</p>'
+        + '<p><b>Nghe:</b> ' + mock.listen.n + ' câu (đồng hồ ' + zhMockMinutes(7, 'listen') + ' phút) — P1: 10 phán đoán đúng/sai/không nhắc tới; P2–P3: chọn đáp án + điền đáp án. Nghe 1 lần.</p><details class="guide-more"><summary><b>Xem danh sách đoạn Nghe</b></summary><p class="mut">' + mock.listen.segments.map(function (s) { return esc(s.title); }).join(" · ") + '</p></details>'
+        + '<p><b>Đọc:</b> ' + mock.read.n + ' câu (đồng hồ ' + zhMockMinutes(7, 'read') + ' phút) — P1: 21 trắc nghiệm; P2: 5 xếp đoạn (1 đoạn cố định + 1 đoạn gây nhiễu); P3: 14 trả lời ngắn (mỗi đáp án không quá 10 chữ Hán).</p><details class="guide-more"><summary><b>Xem danh sách bài Đọc</b></summary><p class="mut">' + mock.read.passages.map(function (r) { return esc(r.title); }).join(" · ") + '</p></details>'
+        + '<p><b>Viết:</b> 2 bài (đồng hồ ' + zhMockMinutes(7, 'write') + ' phút) — biểu đồ ~200 chữ (15 phút) + nghị luận ~600 chữ (40 phút). Tự chấm theo rubric, không chấm điểm tự động.</p>'
+        + '<p><b>Dịch:</b> 4 bài (đồng hồ ' + zhMockMinutes(7, 'translate') + ' phút) — 2 dịch viết Việt → Trung + 2 dịch nói (mỗi bài 2 phút trả lời). Tự chấm theo rubric. Lưu ý: đề mẫu chính thức dùng tiếng Anh làm ngôn ngữ nguồn; đề này dịch từ tiếng Việt cho thí sinh Việt Nam (chưa xác minh thí sinh ở Việt Nam thi thật dịch từ tiếng nào).</p>'
+        + '<p><b>Nói:</b> 5 bài (đồng hồ ' + zhMockMinutes(7, 'speak') + ' phút) — đọc rồi nói lại (3 phút) + nghe rồi trả lời (30 giây / 30 giây / 2 phút) + nêu quan điểm (3 phút). Tự chấm theo rubric; chưa có audio Nghe/Nói (chỉ có lời thoại/bài mẫu để tự luyện).</p>'
+        + '<p><b>Tổng: ' + mock.total + ' câu.</b> Mỗi phần có đồng hồ đếm ngược chạy thật, hết giờ phần tự chuyển phần tiếp theo; các câu chưa trả lời tính là sai.</p>'
+        + '<p class="mut">Tỉ lệ so với đề mẫu chính thức (bản B): Nghe ' + mock.listen.n + '/40 · Đọc ' + mock.read.n + '/40 · Viết ' + mock.write.n + '/2 · Dịch ' + mock.translate.n + '/4 · Nói ' + mock.speak.n + '/5 — tổng ' + mock.total + '/91 câu — đủ câu để gọi sẵn sàng thi.</p>'
+        + '<details class="guide-more"><summary><b>Xem thêm về cách chấm</b></summary><p class="mut">5 điểm thành phần, mỗi phần 0–100 (quy đổi bằng IRT), tổng tối đa 500. Không có điểm đạt cố định; xếp loại 7 / 8 / 9 / dưới 7 do CTI quyết định bằng IRT — CTI không công bố ngưỡng điểm cho từng cấp, nên đề thi thử này không đặt ngưỡng đạt. Trắc nghiệm + điền đáp án + trả lời ngắn chấm đúng/sai theo đáp án; Viết/Dịch/Nói tự chấm theo rubric.</p></details>'
+        + prev7HTML
+        + '<div class="row" style="margin-top:8px"><button class="btn btn-primary" id="zhMockStart">Bắt đầu thi thử →</button></div></div>';
+      wireBack();
+      $("#zhMockStart").onclick = function () {
+        l.mockDisp = {}; l.zhDisp = {};
+        l.ans = {}; ZH_MOCK_ORDER7.forEach(function (k) { var mq = zhMockPartMeta(mock, k, 7).qs; l.ans[k] = mq.map(function () { return -1; }); });
+        l.scores = {}; l.openTexts = {}; l.stage = "listen"; l.qi = 0; l.essayText = ""; l.essayTexts = {}; l.essayPhase = "read"; l.recorded = false; l.saved = false; lessonStart = Date.now(); render();
+      };
+      return;
+    }
     var prev = (state.zhMockTests || []).filter(function (m) { return m.hsk === hsk; });
     var prevHTML = prev.length ? '<p class="mut">Đã thi trước đây: ' + prev.map(function (m) { return m.date + ' — Nghe ' + m.listen.c + '/' + m.listen.n + ', Đọc ' + m.read.c + '/' + m.read.n + (m.write.n ? ', Viết ' + m.write.c + '/' + m.write.n : ''); }).join(" · ") + '</p>' : '<p class="mut">Chưa có mốc thi thử ' + label + ' nào.</p>';
     var zhFull = mock.total >= ({ 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101 })[hsk];
@@ -37890,17 +37950,19 @@ function renderZhMock(app, l) {
     var tc = lc.c + rc.c + wc.c, tn = lc.n + rc.n + wc.n;
     if (!l.recorded) {
       l.recorded = true;
-      ZH_MOCK_ORDER.forEach(function (k) {
+      (hsk === 7 ? ZH_MOCK_ORDER7 : ZH_MOCK_ORDER).forEach(function (k) {
         var mq = zhMockPartMeta(mock, k, hsk).qs; var an = l.ans[k] || [];
-        mq.forEach(function (qq, i) { if (qq.kind === "essay") return; /* v214 (d): luan khong vao So loi sai. */ if (an[i] !== qq.a) { try { recordZhQuizError("zhMock:" + hsk, i, qq); } catch (e) {} } });
+        mq.forEach(function (qq, i) { if (qq.kind === "essay" || !qq.o) return; /* v214 (d): luan khong vao So loi sai. v327: chi ghi loi trac nghiem (fill/short/bai mo khong co o/a). */ if (an[i] !== qq.a) { try { recordZhQuizError("zhMock:" + hsk, i, qq); } catch (e) {} } });
       });
       saveState();
     }
-    var reviewHTML = ZH_MOCK_ORDER.map(function (k) {
+    var reviewHTML = (hsk === 7 ? ZH_MOCK_ORDER7 : ZH_MOCK_ORDER).map(function (k) {
       var mq = zhMockPartMeta(mock, k, hsk); var an = l.ans[k] || [];
       if (!mq.qs.length) return '';
-      return '<details class="rule-more"><summary><b>Xem lại phần ' + mq.name + ' (' + (sc[k] ? sc[k].c : 0) + '/' + mq.qs.length + ')</b></summary>' + mq.qs.map(function (qq, i) {
-        if (qq.kind === "essay") { var etxt = (l.essayTexts && l.essayTexts[i] != null) ? l.essayTexts[i] : ""; var ech = e4ZhCharCount(etxt); var esub = (an[i] === 1); return '<p>· <b>' + (qq.essayKind === "duanwen" ? "Đoạn văn ngắn (80字左右):" : "Bài tóm tắt (缩写):") + '</b> ' + esc(qq.q) + '<br>Bài của bạn (' + (esub ? 'đã nộp, ' + ech + '/' + (qq.minChars || 400) + ' chữ Hán' : 'chưa nộp') + '):<br>' + esc(etxt || "(chưa viết gì)") + '<br><b>Bài mẫu:</b><br>' + esc(qq.model || "") + '<br><span class="mut">' + esc(qq.analysis || "") + '</span></p>'; }
+      return '<details class="rule-more"><summary><b>Xem lại phần ' + mq.name + ' (' + ((k === "translate" || k === "speak") ? (((sc[k] ? sc[k].sub : 0) || 0) + ' bài đã làm/' + mq.qs.length + ' bài') : (sc[k] ? sc[k].c : 0) + '/' + mq.qs.length) + ')</b></summary>' + mq.qs.map(function (qq, i) {
+        if (qq.kind === "essay") { var etxt = (l.essayTexts && l.essayTexts[i] != null) ? l.essayTexts[i] : ""; var ech = e4ZhCharCount(etxt); var esub = (an[i] === 1); return '<p>· <b>' + (qq.essayKind === "duanwen" ? "Đoạn văn ngắn (80字左右):" : (qq.essayKind === "chart" ? "Bài mô tả + phân tích biểu đồ (~200字):" : (qq.essayKind === "argument" ? "Bài nghị luận (~600字):" : "Bài tóm tắt (缩写):"))) + '</b> ' + esc(qq.q) + '<br>Bài của bạn (' + (esub ? 'đã nộp, ' + ech + '/' + (qq.minChars || 400) + ' chữ Hán' : 'chưa nộp') + '):<br>' + esc(etxt || "(chưa viết gì)") + '<br><b>Bài mẫu:</b><br>' + esc(qq.model || "") + '<br><span class="mut">' + esc(qq.analysis || "") + '</span></p>'; }
+        if (qq.kind === "fill" || qq.kind === "short") { var _mine = (typeof an[i] === "string" ? an[i] : ""); var _acc = (qq.accept || [qq.answer]).join(" / "); var _ok = !!_mine.trim() && (qq.accept || [qq.answer]).some(function (a) { return a.trim() === _mine.trim(); }); return '<p>· ' + esc(qq.q) + (qq.py ? '<br><span class="mut">' + esc(qq.py) + '</span>' : '') + '<br>Bạn điền: <b>' + esc(_mine || "(chưa trả lời)") + '</b> — ' + (_ok ? 'Đúng' : 'Chưa đúng') + ' — Đáp án chấp nhận được: <b>' + esc(_acc) + '</b> — ' + esc(qq.why || "") + '</p>'; }
+        if (!qq.o) { var _ot2 = (l.openTexts && l.openTexts[k + ":" + i]) || ""; return '<p>· <b>' + esc(qq.title || qq.q || "") + '</b><br>Bài của bạn:<br>' + esc(_ot2 || "(chưa viết gì)") + '<br><b>Bài mẫu:</b><br>' + esc(qq.model || "") + '<br><span class="mut">' + esc(qq.rubric || qq.analysis || "") + '</span></p>'; }
         var mine = an[i] == null || an[i] < 0 ? "(chưa trả lời)" : qq.o[an[i]];
         return '<p>· ' + esc(qq.q) + (qq.py ? '<br><span class="mut">' + esc(qq.py) + '</span>' : '') + '<br>Bạn chọn: <b>' + esc(mine) + '</b> — Đáp án đúng: <b>' + esc(qq.o[qq.a]) + '</b> — ' + esc(qq.why || "") + '</p>';
       }).join("") + '</details>';
@@ -37914,9 +37976,11 @@ function renderZhMock(app, l) {
     var mcqN5 = hsk === 5 ? mock.write.qs.filter(function (q) { return q.kind !== "essay"; }).length : 0;
     var eSub5 = 0, eTot5 = 0; if (hsk === 5) { mock.write.qs.forEach(function (q, i) { if (q.kind === "essay") { eTot5++; if ((l.ans.write || [])[i] === 1) eSub5++; } }); }
     var wcScaled = hsk === 5 ? { c: wc.c, n: mcqN5 } : wc;
-    var writeLineHTML = wc.n === 0 ? '<p>Viết: <b>luyện thêm ngoài đề thi — bài Viết có sẵn ở bước Viết trong chặng.</b></p>' : (hsk === 6 ? '<p>Viết: <b>1 bài tóm tắt (缩写) — ' + (essaySubmitted ? 'đã nộp ' + essayChars + '/400 chữ Hán (tự chấm, không tính điểm trắc nghiệm)' : 'chưa nộp (tự chấm, không tính điểm trắc nghiệm)') + '</b></p>' : (hsk === 5 ? '<p>Viết: <b>' + wc.c + '/' + mcqN5 + ' câu trắc nghiệm (điểm thô) + ' + eSub5 + '/' + eTot5 + ' đoạn văn ngắn đã nộp (tự chấm theo 4 tiêu chí, không tính điểm trắc nghiệm)</b></p>' : '<p>Viết: <b>' + wc.c + '/' + wc.n + ' câu (điểm thô)</b></p>'));
-    var totalLineHTML = hsk === 6 ? '<p><b>Tổng trắc nghiệm: ' + (lc.c + rc.c) + '/100 câu đúng</b> + Viết tóm tắt (缩写) 1 bài (tự chấm).</p>' : (hsk === 5 ? '<p><b>Tổng trắc nghiệm: ' + (lc.c + rc.c + wc.c) + '/' + (lc.n + rc.n + mcqN5) + ' câu đúng</b> + Viết ' + eTot5 + ' đoạn văn ngắn (tự chấm, không tính vào tổng trắc nghiệm).</p>' : '<p><b>Tổng: ' + tc + '/' + tn + ' câu</b></p>');
-    var scoreHTML = '<p>Nghe: <b>' + lc.c + '/' + lc.n + ' câu (điểm thô)</b></p><p>Đọc: <b>' + rc.c + '/' + rc.n + ' câu (điểm thô)</b></p>' + writeLineHTML + totalLineHTML + zhMockScaledHTML(hsk, lc, rc, wcScaled) + '<p class="mut">Điểm thang trên là ước lượng (quy từ tỉ lệ đúng từng phần), chỉ để tham khảo, không phải điểm HSK chính thức.</p><p>CEFR (ước lượng): ' + esc((zhStageCefr(hsk) || {}).label || '') + '.</p>';
+    var openSub7 = function (k) { var _s = (l.scores || {})[k]; return _s ? (_s.sub || 0) : 0; };
+    var eSub7 = 0; if (hsk === 7) { (l.ans.write || []).forEach(function (a) { if (a === 1) eSub7++; }); }
+    var writeLineHTML = hsk === 7 ? '<p>Viết: <b>' + eSub7 + '/2 bài đã nộp (tự chấm theo rubric, không tính điểm trắc nghiệm)</b></p>' : (wc.n === 0 ? '<p>Viết: <b>luyện thêm ngoài đề thi — bài Viết có sẵn ở bước Viết trong chặng.</b></p>' : (hsk === 6 ? '<p>Viết: <b>1 bài tóm tắt (缩写) — ' + (essaySubmitted ? 'đã nộp ' + essayChars + '/400 chữ Hán (tự chấm, không tính điểm trắc nghiệm)' : 'chưa nộp (tự chấm, không tính điểm trắc nghiệm)') + '</b></p>' : (hsk === 5 ? '<p>Viết: <b>' + wc.c + '/' + mcqN5 + ' câu trắc nghiệm (điểm thô) + ' + eSub5 + '/' + eTot5 + ' đoạn văn ngắn đã nộp (tự chấm theo 4 tiêu chí, không tính điểm trắc nghiệm)</b></p>' : '<p>Viết: <b>' + wc.c + '/' + wc.n + ' câu (điểm thô)</b></p>')));
+    var totalLineHTML = hsk === 7 ? '<p><b>Tổng trắc nghiệm + điền/trả lời ngắn: ' + (lc.c + rc.c) + '/' + (lc.n + rc.n) + ' câu đúng</b> + Viết ' + eSub7 + '/2 bài + Dịch ' + openSub7("translate") + '/4 bài + Nói ' + openSub7("speak") + '/5 bài (tự chấm theo rubric).</p>' : (hsk === 6 ? '<p><b>Tổng trắc nghiệm: ' + (lc.c + rc.c) + '/100 câu đúng</b> + Viết tóm tắt (缩写) 1 bài (tự chấm).</p>' : (hsk === 5 ? '<p><b>Tổng trắc nghiệm: ' + (lc.c + rc.c + wc.c) + '/' + (lc.n + rc.n + mcqN5) + ' câu đúng</b> + Viết ' + eTot5 + ' đoạn văn ngắn (tự chấm, không tính vào tổng trắc nghiệm).</p>' : '<p><b>Tổng: ' + tc + '/' + tn + ' câu</b></p>'));
+    var scoreHTML = hsk === 7 ? '<p>Nghe: <b>' + lc.c + '/' + lc.n + ' câu (điểm thô: trắc nghiệm + điền đáp án)</b></p><p>Đọc: <b>' + rc.c + '/' + rc.n + ' câu (điểm thô: trắc nghiệm + xếp đoạn + trả lời ngắn)</b></p>' + writeLineHTML + '<p>Dịch: <b>' + openSub7("translate") + '/4 bài đã làm (tự chấm theo rubric)</b></p><p>Nói: <b>' + openSub7("speak") + '/5 bài đã làm (tự chấm theo rubric)</b></p>' + totalLineHTML + zhMockScaledHTML(7, lc, rc, wcScaled) + '<p class="mut">Điểm thang trên là ước lượng (quy từ tỉ lệ đúng từng phần), chỉ để tham khảo, không phải điểm HSK chính thức.</p><p>CEFR (ước lượng): ' + esc((zhStageCefr(7) || {}).label || '') + '.</p>' : ('<p>Nghe: <b>' + lc.c + '/' + lc.n + ' câu (điểm thô)</b></p><p>Đọc: <b>' + rc.c + '/' + rc.n + ' câu (điểm thô)</b></p>' + writeLineHTML + totalLineHTML + zhMockScaledHTML(hsk, lc, rc, wcScaled) + '<p class="mut">Điểm thang trên là ước lượng (quy từ tỉ lệ đúng từng phần), chỉ để tham khảo, không phải điểm HSK chính thức.</p><p>CEFR (ước lượng): ' + esc((zhStageCefr(hsk) || {}).label || '') + '.</p>');
     if (l.saved) {
       app.innerHTML = lessonHead({ title: "Thi thử " + label, type: "Tiếng Trung · Thi thử HSK" }, "Đã lưu mốc thi thử.")
         + '<div class="summarybox"><h2>Bảng điểm thi thử — ' + label + '</h2>' + scoreHTML + reviewHTML + '<div class="row" style="margin-top:10px"><button class="btn btn-primary" id="zhMockBack">Về Luyện tập</button></div></div>';
@@ -37929,8 +37993,10 @@ function renderZhMock(app, l) {
     wireBack();
     $("#zhMockSave").onclick = function () {
       if (!state.zhMockTests) state.zhMockTests = [];
-      var saveWrite = hsk === 6 ? { c: 0, n: 1, essay: true, essayChars: e4ZhCharCount(l.essayText || "") } : (hsk === 5 ? { c: wc.c, n: mcqN5 } : wc); /* v285-067: moc HSK5 luu Viet theo 8 cau trac nghiem (2 doan van tu cham khong vao n) */
-      state.zhMockTests.push({ hsk: hsk, date: todayStr(), listen: lc, read: rc, write: saveWrite, total: { c: tc, n: tn } });
+      var saveWrite = hsk === 7 ? { c: 0, n: 2, sub: eSub7 } : (hsk === 6 ? { c: 0, n: 1, essay: true, essayChars: e4ZhCharCount(l.essayText || "") } : (hsk === 5 ? { c: wc.c, n: mcqN5 } : wc)); /* v285-067: moc HSK5 luu Viet theo 8 cau trac nghiem (2 doan van tu cham khong vao n) */
+      var saveRec = { hsk: hsk, date: todayStr(), listen: lc, read: rc, write: saveWrite, total: { c: tc, n: tn } };
+      if (hsk === 7) { saveRec.translate = { c: 0, n: 4, sub: openSub7("translate") }; saveRec.speak = { c: 0, n: 5, sub: openSub7("speak") }; }
+      state.zhMockTests.push(saveRec);
       saveState(); l.saved = true; render();
     };
     return;
@@ -37948,26 +38014,36 @@ function renderZhMock(app, l) {
      bam nut thi chuyen "write": an doan van, hien o viet. l.essayPhase luu trong lesson.
      v285-067: bai doan van ngan HSK5 (essayKind "duanwen") khong co doan van de doc — vao
      thang giai doan "write"; moi bai luan co o viet rieng (l.essayTexts[qi]). */
-  var essayPhase = (mq.essayKind === "duanwen") ? "write" : ((l.essayPhase === "write" || essayTextNow.length > 0) ? "write" : "read");
-  var essayBlockHTML = mq.kind === "essay" ? (essayPhase === "read"
+  var essayPhase = (hsk === 7 || mq.essayKind === "duanwen") ? "write" : ((l.essayPhase === "write" || essayTextNow.length > 0) ? "write" : "read"); /* v327: bai Viet HSK7 khong co doan van de doc truoc — vao thang giai doan viet */
+  var essayBlockHTML = mq.kind === "essay" ? (hsk === 7 ? '<div class="qblock"><p class="mut">' + (mq.essayKind === "chart" ? 'Mô tả + phân tích biểu đồ, khoảng ' + (mq.minChars || 200) + ' chữ Hán (15 phút) — tự viết rồi đối chiếu bài mẫu, không chấm điểm tự động.' : 'Nghị luận theo chủ đề, khoảng ' + (mq.minChars || 600) + ' chữ Hán (40 phút) — tự viết rồi đối chiếu bài mẫu, không chấm điểm tự động.') + '</p>' + (mq.chartData ? '<p><b>Số liệu biểu đồ:</b> ' + esc(mq.chartData) + '</p>' : '') + '<p><b>Đề bài:</b> ' + esc(mq.q) + '</p><textarea id="zhMockEssayText" rows="8" style="width:100%" placeholder="Viết khoảng ' + (mq.minChars || 200) + ' chữ Hán...">' + esc(essayTextNow) + '</textarea><p class="mut" id="zhMockEssayCount">Đã viết ' + essayCharsNow + '/' + (mq.minChars || 200) + ' chữ Hán</p><p class="mut">Bài viết không chấm điểm tự động — sau khi nộp, tự chấm theo rubric và đối chiếu với bài mẫu ở màn bảng điểm.</p><div class="row" style="margin-top:8px">' + (l.qi > 0 ? '<button class="btn" id="zhMockPrev">← Câu trước</button>' : '') + '<button class="btn" id="zhMockNext"' + (l.qi + 1 < meta.qs.length ? '' : ' style="display:none"') + '>Câu tiếp theo →</button><button class="btn btn-primary" id="zhMockSubmit">Nộp phần này</button></div></div>' : (essayPhase === "read"
     ? '<div class="qblock"><p><b>Đoạn văn để đọc (10 phút — lúc đọc không được chép lại hay ghi chép):</b></p><p class="zh-han">' + esc(mq.passage || "") + '</p><p><b>Đề bài:</b> ' + esc(mq.q) + '</p><p class="mut">Nhịp thi thật: đọc đoạn văn trong 10 phút — lúc đọc không được chép lại hay ghi chép; sau đó đoạn văn bị ẩn; viết tóm tắt từ trí nhớ trong 35 phút (tổng 45 phút). Ở thi thử này, đọc xong thì bấm nút dưới — đoạn văn sẽ ẩn và không xem lại được.</p><div class="row" style="margin-top:8px"><button class="btn btn-primary" id="zhMockEssayStartWrite">Đã đọc xong — bắt đầu viết (ẩn đoạn văn) →</button></div></div>' /* v285-068: quy trinh 缩写 3 diem (10 phut doc khong ghi chep -> an doan van -> viet 35 phut tu tri nho, khong quan diem) */
     : (mq.essayKind === "duanwen"
       ? '<div class="qblock"><p class="mut">Viết đoạn văn ngắn khoảng ' + (mq.minChars || 80) + ' chữ Hán (80字左右) — tự viết rồi đối chiếu bài mẫu, không chấm điểm tự động.</p><p><b>Đề bài:</b> ' + esc(mq.q) + '</p><textarea id="zhMockEssayText" rows="8" style="width:100%" placeholder="Viết đoạn văn ngắn khoảng ' + (mq.minChars || 80) + ' chữ Hán...">' + esc(essayTextNow) + '</textarea><p class="mut" id="zhMockEssayCount">Đã viết ' + essayCharsNow + '/' + (mq.minChars || 80) + ' chữ Hán</p><p class="mut">Đoạn văn không chấm điểm tự động — sau khi nộp, tự chấm theo 4 tiêu chí và đối chiếu với bài mẫu ở màn bảng điểm.</p><div class="row" style="margin-top:8px">' + (l.qi > 0 ? '<button class="btn" id="zhMockPrev">← Câu trước</button>' : '') + '<button class="btn" id="zhMockNext"' + (l.qi + 1 < meta.qs.length ? '' : ' style="display:none"') + '>Câu tiếp theo →</button><button class="btn btn-primary" id="zhMockSubmit">Nộp phần này</button></div></div>'
-      : '<div class="qblock"><p class="mut">Đoạn văn gốc đã ẩn theo đúng nhịp thi (10 phút đọc không ghi chép + 35 phút viết từ trí nhớ). Viết bài tóm tắt khoảng ' + (mq.minChars || 400) + ' chữ Hán, chỉ thuật lại nội dung, không thêm quan điểm.</p><p><b>Đề bài:</b> ' + esc(mq.q) + '</p><textarea id="zhMockEssayText" rows="8" style="width:100%" placeholder="Viết bài tóm tắt khoảng ' + (mq.minChars || 400) + ' chữ Hán...">' + esc(essayTextNow) + '</textarea><p class="mut" id="zhMockEssayCount">Đã viết ' + essayCharsNow + '/' + (mq.minChars || 400) + ' chữ Hán</p><p class="mut">Bài tóm tắt không chấm điểm tự động — sau khi nộp, tự chấm theo 4 tiêu chí và đối chiếu với bài mẫu ở màn bảng điểm.</p><div class="row" style="margin-top:8px">' + (l.qi > 0 ? '<button class="btn" id="zhMockPrev">← Câu trước</button>' : '') + '<button class="btn" id="zhMockNext"' + (l.qi + 1 < meta.qs.length ? '' : ' style="display:none"') + '>Câu tiếp theo →</button><button class="btn btn-primary" id="zhMockSubmit">Nộp phần này</button></div></div>')) : null;
+      : '<div class="qblock"><p class="mut">Đoạn văn gốc đã ẩn theo đúng nhịp thi (10 phút đọc không ghi chép + 35 phút viết từ trí nhớ). Viết bài tóm tắt khoảng ' + (mq.minChars || 400) + ' chữ Hán, chỉ thuật lại nội dung, không thêm quan điểm.</p><p><b>Đề bài:</b> ' + esc(mq.q) + '</p><textarea id="zhMockEssayText" rows="8" style="width:100%" placeholder="Viết bài tóm tắt khoảng ' + (mq.minChars || 400) + ' chữ Hán...">' + esc(essayTextNow) + '</textarea><p class="mut" id="zhMockEssayCount">Đã viết ' + essayCharsNow + '/' + (mq.minChars || 400) + ' chữ Hán</p><p class="mut">Bài tóm tắt không chấm điểm tự động — sau khi nộp, tự chấm theo 4 tiêu chí và đối chiếu với bài mẫu ở màn bảng điểm.</p><div class="row" style="margin-top:8px">' + (l.qi > 0 ? '<button class="btn" id="zhMockPrev">← Câu trước</button>' : '') + '<button class="btn" id="zhMockNext"' + (l.qi + 1 < meta.qs.length ? '' : ' style="display:none"') + '>Câu tiếp theo →</button><button class="btn btn-primary" id="zhMockSubmit">Nộp phần này</button></div></div>'))) : null;
+  var openBlockHTML = null; /* v327: bai mo Dich/Noi HSK 7-9 — textarea + bai mau o bang diem, tu cham theo rubric. */
+  if ((key === "translate" || key === "speak") && mq) {
+    var _ot = (l.openTexts && l.openTexts[key + ":" + l.qi]) || "";
+    var _src = "";
+    if (key === "translate") _src = '<p><b>Đề bài (' + (mq.kind === "written" ? "dịch viết" : "dịch nói") + '):</b></p><p class="zh-han">' + esc(mq.source || "") + '</p>' + (mq.timeLimit ? '<p class="mut">Thời gian: ' + esc(mq.timeLimit) + '</p>' : '');
+    else _src = '<p><b>Đề bài:</b> ' + esc(mq.prompt || "") + '</p>' + (mq.promptPy ? '<p class="mut">' + esc(mq.promptPy) + '</p>' : '') + (mq.material ? '<p><b>Tài liệu:</b></p><p class="zh-han">' + esc(mq.material) + '</p>' + (mq.materialPy ? '<p class="mut">' + esc(mq.materialPy) + '</p>' : '') : '') + (mq.audioScript ? '<p><b>Bài nghe (lời thoại — chưa có audio, đọc lời thoại rồi trả lời):</b></p><p class="zh-han">' + esc(mq.audioScript) + '</p><p class="mut">' + esc(mq.audioScriptPy || "") + '</p><p class="mut">' + esc(mq.audioScriptVi || "") + '</p>' : '') + '<p class="mut">Thời gian trả lời: ' + esc(mq.timeLimit || "") + ' — tự nói rồi ghi lại ý chính bằng chữ Hán vào ô dưới (web chưa chấm giọng nói tự động).</p>';
+    openBlockHTML = '<div class="qblock"><p><b>' + esc(mq.title || "") + '</b></p>' + _src + '<textarea id="zhMockOpenText" rows="6" style="width:100%" placeholder="Viết bài của bạn bằng chữ Hán...">' + esc(_ot) + '</textarea><p class="mut">Bài này không chấm điểm tự động — sau khi nộp, tự chấm theo rubric và đối chiếu với bài mẫu ở màn bảng điểm.</p><div class="row" style="margin-top:8px">' + (l.qi > 0 ? '<button class="btn" id="zhMockPrev">← Câu trước</button>' : '') + '<button class="btn" id="zhMockNext"' + (l.qi + 1 < meta.qs.length ? '' : ' style="display:none"') + '>Câu tiếp theo →</button><button class="btn btn-primary" id="zhMockSubmit">Nộp phần này</button></div></div>';
+  }
   var ans = l.ans[key] || [];
   var extra = "";
   if (key === "listen") extra = '<div class="qblock"><p class="mut">Nghe các đoạn rồi trả lời:</p>' + listenVoiceLabelHTML("tts") /* v252: nhan giong may/that */ + mock.listen.segments.map(function (sg, si) { return '<p><b>' + esc(sg.title) + '</b> <button class="btn" data-zhmocklisten="' + si + '">🔊 Nghe đoạn</button></p>'; }).join("") + '</div>';
-  if (key === "read") extra = '<details class="rule-more"><summary><b>Bài đọc để đối chiếu</b></summary>' + mock.read.passages.map(function (r) { return '<p><b>' + esc(r.title) + ':</b></p><p class="zh-han">' + esc(r.text) + '</p><p><b>' + esc(r.pinyin) + '</b></p>'; }).join("") + '</details>';
-  app.innerHTML = lessonHead({ title: "Thi thử " + label + " — " + meta.name, type: "Tiếng Trung · Thi thử HSK" }, "Phần " + meta.name + ": " + meta.qs.length + " câu · " + (mock.total >= ({ 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101 })[hsk] ? "Đủ câu theo hệ 6 cấp cũ (HSK 2.0)" : "Bản rút gọn — đề HSK thật nhiều câu hơn") + ".")
+  if (key === "read") extra = '<details class="rule-more"><summary><b>Bài đọc để đối chiếu</b></summary>' + mock.read.passages.map(function (r) { if (r.kind === "order") return '<p><b>' + esc(r.title) + ':</b></p><p class="zh-han">' + (r.paras || []).map(function (pp) { return pp.key + '. ' + esc(pp.text); }).join('<br>') + '</p>'; return '<p><b>' + esc(r.title) + ':</b></p><p class="zh-han">' + esc(r.text) + '</p><p><b>' + esc(r.pinyin) + '</b></p>'; }).join("") + '</details>';
+  app.innerHTML = lessonHead({ title: "Thi thử " + label + " — " + meta.name, type: "Tiếng Trung · Thi thử HSK" }, "Phần " + meta.name + ": " + meta.qs.length + " câu · " + (mock.total >= ({ 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101, 7: 91 })[hsk] ? (hsk === 7 ? "Đủ 91 câu theo đề mẫu chính thức HSK 3.0 (bản B)" : "Đủ câu theo hệ 6 cấp cũ (HSK 2.0)") : "Bản rút gọn — đề HSK thật nhiều câu hơn") + ".")
     + examClockBlock(zhMockMinutes(hsk, key), "Hết giờ phần này tự chuyển phần tiếp theo.")
     + extra
-    + (essayBlockHTML || ('<div class="qblock"><p><b>Câu ' + (l.qi + 1) + '/' + meta.qs.length + ':</b> ' + esc(mq.q) + '</p>' + (mq.py ? '<p class="mut">' + esc(mq.py) + '</p>' : '') /* v285 D2: cau hoi mock HSK1/2 kem pinyin theo de that */
-    + mdisp.map(function (oi, d) { return '<p><button class="btn' + (ans[l.qi] === oi ? ' btn-amber' : '') + '" data-zhmockopt="' + d + '">' + esc(mq.o[oi]) + '</button></p>'; }).join("")
+    + (essayBlockHTML || openBlockHTML || ('<div class="qblock"><p><b>Câu ' + (l.qi + 1) + '/' + meta.qs.length + ':</b> ' + esc(mq.q) + '</p>' + (mq.py ? '<p class="mut">' + esc(mq.py) + '</p>' : '') /* v285 D2: cau hoi mock HSK1/2 kem pinyin theo de that */
+    + ((mq.kind === "fill" || mq.kind === "short") ? '<p><input id="zhMockFillText" style="width:100%" placeholder="Điền đáp án..." value="' + esc(typeof ans[l.qi] === "string" ? ans[l.qi] : "") + '"></p><p class="mut">' + (mq.kind === "short" ? "Trả lời ngắn, mỗi đáp án không quá 10 chữ Hán." : "Điền đáp án vào chỗ trống.") + ' Đáp án được chấm theo danh sách đáp án chấp nhận được.</p>' : mdisp.map(function (oi, d) { return '<p><button class="btn' + (ans[l.qi] === oi ? ' btn-amber' : '') + '" data-zhmockopt="' + d + '">' + esc(mq.o[oi]) + '</button></p>'; }).join(""))
     + '<div class="row" style="margin-top:8px">' + (l.qi > 0 ? '<button class="btn" id="zhMockPrev">← Câu trước</button>' : '') + '<button class="btn" id="zhMockNext"' + (l.qi + 1 < meta.qs.length ? '' : ' style="display:none"') + '>Câu tiếp theo →</button><button class="btn btn-primary" id="zhMockSubmit">Nộp phần này</button></div></div>'));
   wireBack();
   examTimerStart("zhmock:" + hsk + ":" + key, zhMockMinutes(hsk, key), function () { zhMockAdvance(l, true); });
   $$("[data-zhmocklisten]").forEach(function (b) { b.onclick = function () { var sg = mock.listen.segments[+b.dataset.zhmocklisten]; if (sg) zhSpeak(zhListenSpeakText(sg)); }; });
   $$("[data-zhmockopt]").forEach(function (b) { b.onclick = function () { ans[l.qi] = mdisp[+b.dataset.zhmockopt]; saveState(); render(); }; });
+  var ft = $("#zhMockFillText"); if (ft) ft.oninput = function () { ans[l.qi] = ft.value; saveState(); };
+  var ot = $("#zhMockOpenText"); if (ot) ot.oninput = function () { if (!l.openTexts) l.openTexts = {}; l.openTexts[key + ":" + l.qi] = ot.value; if (!l.ans[key]) l.ans[key] = []; l.ans[key][l.qi] = ot.value.trim() ? 1 : -1; saveState(); };
   var et = $("#zhMockEssayText"); if (et) et.oninput = function () { if (!l.essayTexts) l.essayTexts = {}; l.essayTexts[l.qi] = et.value; l.essayText = et.value; var n = e4ZhCharCount(et.value); if (!l.ans[key]) l.ans[key] = []; l.ans[key][l.qi] = n > 0 ? 1 : -1; var cc = $("#zhMockEssayCount"); if (cc) cc.textContent = "Đã viết " + n + "/" + (mq.minChars || 400) + " chữ Hán"; saveState(); };
   var pv = $("#zhMockPrev"); if (pv) pv.onclick = function () { if (l.qi > 0) { l.qi--; render(); } };
   var nx = $("#zhMockNext"); if (nx) nx.onclick = function () { if (l.qi + 1 < meta.qs.length) { l.qi++; render(); } };

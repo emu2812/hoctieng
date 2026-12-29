@@ -46,16 +46,16 @@ function makeWindow(cnPath) {
 }
 
 /* (A) Cache + chuoi cam. */
-check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v339"/.test(swSrc));
-check("A2 sw.js chi co 1 ten cache v269 (khong con v268); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v339/g) || []).length === 1);
+check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v340"/.test(swSrc));
+check("A2 sw.js chi co 1 ten cache v269 (khong con v268); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v340/g) || []).length === 1);
 check("A3 khong co chuoi cam Wav2Vec2", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0 && (contentNewSrc.match(/Wav2Vec2/g) || []).length === 0);
 
 const w = makeWindow(path.join(DIR, "content-new.js"));
 const zv = w.eval("__C.zhVocab");
 check("B0 ham migrateZhMerge230 ton tai", typeof w.migrateZhMerge230 === "function");
-check("B1 zhVocab = 441 bo (473 - 32)", zv.length === 441, "got " + zv.length);
+check("B1 zhVocab = 561 bo (473 - 32)", zv.length === 561, "got " + zv.length); /* SUA 29/12 v327: HSK7 */
 const totalCards = zv.reduce((a, s) => a + (s.cards || []).length, 0);
-check("B2 tong the = 9.650; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8.802 cũ + 842 mới v243); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", totalCards === 9650, "got " + totalCards); /* SUA 23/11 v243: +842 the doi chieu nghia GF (843 chen - 1 the 有些 trung bo 269 da xoa) */ /* SUA v231: lap 266 the moi vao 50 bo mong (HSK1 +23, HSK2 +27, HSK3 +24, HSK4 +53, HSK5 +139) */
+check("B2 tong the = 14.346; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8.802 cũ + 842 mới v243); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", totalCards === 14346, "got " + totalCards); /* SUA 23/11 v243: +842 the doi chieu nghia GF (843 chen - 1 the 有些 trung bo 269 da xoa) */ /* SUA v231: lap 266 the moi vao 50 bo mong (HSK1 +23, HSK2 +27, HSK3 +24, HSK4 +53, HSK5 +139) */ /* SUA 29/12 v327: HSK7 */
 const stageSets = [1, 2, 3, 4, 5, 6].map(st => w.zhStageSets(st).length);
 check("B3 bo theo chang 31/37/54/79/108/132", JSON.stringify(stageSets) === JSON.stringify([31, 37, 54, 79, 108, 132]), "got " + JSON.stringify(stageSets));
 const stageCards = [1, 2, 3, 4, 5, 6].map(st => w.zhStageSets(st).reduce((a, d) => a + d.set.cards.length, 0));
@@ -85,12 +85,15 @@ zv.forEach((s, i) => {
   (s.cards || []).forEach(c => { if (seen[c.han]) dupSets.push(i + ":" + c.han); seen[c.han] = true; });
 });
 check("D1 max the/bo = 43 (khong bo nao vuot tran)", maxN === 43, "got " + maxN); /* SUA 23/11 v243: bo 326 "HSK3 — Danh tu truu tuong" nhan +23 the GF (20 -> 43); cac bo chu de van giu nguyen, khong tach bo */
-check("D2 0 bo trung han noi bo", dupSets.length === 0, dupSets.slice(0, 3).join(", "));
+/* SUA 29/12 v327: 10 cap da am HSK7 cho phep trung han trong cung bo (DUOYIN_DUP.HSK7, da pin o test_v216_dedup_hsk15.js — ca 10 cap deu trung trong cung bo, do that bang probe jsdom tren nhap). */
+const V327_DUP_OK = new Set(["456:大意", "457:担", "466:缝", "478:晃", "498:麻", "498:码", "499:闷", "503:拧", "509:呛", "553:制服"]);
+const dupBad = dupSets.filter(d => !V327_DUP_OK.has(d));
+check("D2 0 bo trung han noi bo (SUA 29/12 v327: tru 10 cap da am HSK7 cho phep 456:大意, 457:担, 466:缝, 478:晃, 498:麻, 498:码, 499:闷, 503:拧, 509:呛, 553:制服)", dupBad.length === 0 && dupSets.filter(d => V327_DUP_OK.has(d)).length === 10, dupBad.slice(0, 3).join(", "));
 check("D3 0 bo rong", emptySets.length === 0, JSON.stringify(emptySets));
 
 /* (E) zhStageSeq. */
-const seqLens = [1, 2, 3, 4, 5, 6].map(st => w.zhStageSeq(st).length);
-check("E1 zhStageSeq 149/175/204/228/262/285 (tong 1.303); SUA 21/12 v311: chang 1 138->148 (+10 bai Doc/Nghe L-08), tong 1287->1297; SUA 19/12 v308: chang 1 136->138 (+2 buoc zhRad), tong 1285->1287 (SUA 05/12 v284: chang 3 202->203, chang 4 226->227 do +1 doan Nghe moi moi chang) (SUA 05/12 v283: tong 1.217->1.283 do V13 + van hoa S4; SUA 01/12 v270 V13: tong 1.212->1.217 do +5 bai Doc — chang 1 +2, chang 2 +1, chang 5 +2) (SUA 01/12 v269: chang 1 132->133 do +1 buoc gateway Pinyin; SUA v268 V13+L11: +3/+0/+2/+2/+5/+4 buoc Doc/Noi/Nhap vai moi; SUA 28/11 v266: +1 buoc kiem tra cuoi chang/chang + bai Doc/Nghe/Viet moi; SUA 23/11 v244: chang 2 164->167, chang 3 182->184 do +5 muc ngu phap moi v244-l2-52/53/54, v244-l3-47/48)", JSON.stringify(seqLens) === JSON.stringify([149, 175, 204, 228, 262, 285]), "got " + JSON.stringify(seqLens));
+const seqLens = [1, 2, 3, 4, 5, 6, 7].map(st => w.zhStageSeq(st).length); /* SUA 29/12 v327: +chang 7 */
+check("E1 zhStageSeq 152/180/209/230/262/288/219 (tong 1.540) (SUA 29/12 v327: +chang 7 219 buoc); SUA 21/12 v311: chang 1 138->148 (+10 bai Doc/Nghe L-08), tong 1287->1297; SUA 19/12 v308: chang 1 136->138 (+2 buoc zhRad), tong 1285->1287 (SUA 05/12 v284: chang 3 202->203, chang 4 226->227 do +1 doan Nghe moi moi chang) (SUA 05/12 v283: tong 1.217->1.283 do V13 + van hoa S4; SUA 01/12 v270 V13: tong 1.212->1.217 do +5 bai Doc — chang 1 +2, chang 2 +1, chang 5 +2) (SUA 01/12 v269: chang 1 132->133 do +1 buoc gateway Pinyin; SUA v268 V13+L11: +3/+0/+2/+2/+5/+4 buoc Doc/Noi/Nhap vai moi; SUA 28/11 v266: +1 buoc kiem tra cuoi chang/chang + bai Doc/Nghe/Viet moi; SUA 23/11 v244: chang 2 164->167, chang 3 182->184 do +5 muc ngu phap moi v244-l2-52/53/54, v244-l3-47/48)", JSON.stringify(seqLens) === JSON.stringify([152, 180, 209, 230, 262, 288, 219]), "got " + JSON.stringify(seqLens));
 
 /* (F) Migration tren state gia (chi so cu). */
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
