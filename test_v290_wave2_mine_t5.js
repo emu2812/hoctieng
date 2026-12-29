@@ -99,7 +99,8 @@ check("C5 VIP/t5 bam nut thanh ben -> mine", clickBtn().indexOf("clicked:mine") 
 /* ---------- D. Cac nhanh viewMine cho t5 (seed VIP co tien trinh that) ---------- */
 /* SUA 17/12 v305: T5 them Tuan 3 — D1 1/2->1/3 tuan; D4 tong 8/7/1/10/2->9/8/1/16/3 (s11: +1 bo tu vung, +1 muc ngu phap, +6 bai tap, +1 kiem tra cuoi tuan); D7 them cot Tuan 3 0/8; D13 roadLabel 2->3 tuan; gia tri doi chieu truc tiep output app.
    SUA W2 v315: T5 them Tuan 4 + on tap — D1 1/3->1/4 tuan; D4 tong 9/8/1/16/3->10/11/1/44/4; D7 them cot Tuan 4 0/13 + Tuan 5 (on tap) 0/4; D13 roadLabel 3 tuan->4 tuan + on tap.
-   SUA 25/12 v317 W2-L5: T5 them Tuan 5 (WEEK 5) — D1 1/4->1/5 tuan; D4 tong 10/11/1/44/4->11/12/1/51/5; D7 them cot Tuan 5 0/9, Tuan 6 (on tap) 0/4; D13 roadLabel 4 tuan->5 tuan + on tap. */
+   SUA 25/12 v317 W2-L5: T5 them Tuan 5 (WEEK 5) — D1 1/4->1/5 tuan; D4 tong 10/11/1/44/4->11/12/1/51/5; D7 them cot Tuan 5 0/9, Tuan 6 (on tap) 0/4; D13 roadLabel 4 tuan->5 tuan + on tap.
+   SUA 29/12 v326 W2-L6: T5 them on tap buoi 4-5 (Lesson 6) — D4 tong 11/12/1/51/5->11/12/1/57/5 (+6 bai tap s15e1-s15e6); D7 them cot Tuan 7 0/6 (on tap W6), Tuan 6 la on tap cu 0/4; D13 roadLabel 5 tuan + on tap -> 5 tuan + 2 on tap; gia tri doi chieu truc tiep output app (probe_v290_full.js). */
 ev("state.t5Done={v0:true,g0:true,x0:true,p0:true}; state.t5FixedKeys={'v0::q1':true}; t5CheckStore()['c0']={score:8,total:10,at:Date.now()}; state.microSkill={'en:read:loc':{ok:3,total:5}}; 'ok'");
 check("D1 trackLevelHTML89 t5: dem kiem tra cuoi tuan that (1/5 tuan, 8/10 gan nhat), khong TOPIK/TOEIC/HSK (SUA 25/12 v317 W2-L5: 1/4->1/5)",
   (function () { const h = ev("trackLevelHTML89()"); return typeof h === "string" && h.indexOf("1/5 tuần") >= 0 && h.indexOf("8/10") >= 0 && noTopik(h); })(),
@@ -108,20 +109,20 @@ check("D2 trackPhaseHTML89 t5: cau trung thuc 'chưa có buổi thi kết thúc 
   (function () { const h = ev("trackPhaseHTML89()"); return typeof h === "string" && h.indexOf("Lớp IELTS 0–3 chưa có buổi thi kết thúc đợt") >= 0 && h.indexOf("TOPIK") < 0; })());
 check("D3 trackMockHTML89 t5: tra '' (t5 chua co thi thu, khong lay tpMockTests)",
   ev("trackMockHTML89()") === "");
-check("D4 trackMasteryRows89('t5'): dung 5 hang that, tong 11/12/1/51/5 (SUA 25/12 v317 W2-L5: +s14/g11/7 bai/c4)",
+check("D4 trackMasteryRows89('t5'): dung 5 hang that, tong 11/12/1/57/5 (SUA 25/12 v317 W2-L5: +s14/g11/7 bai/c4; SUA 29/12 v326 W2-L6: +6 bai tap s15e1-s15e6 -> 51->57)",
   (function () {
     const r = ev("trackMasteryRows89('t5')");
     return Array.isArray(r) && r.length === 5 &&
-      r.map(function (x) { return x.name + ":" + x.total; }).join(",") === "Từ vựng:11,Ngữ pháp:12,Phát âm:1,Bài tập:51,Kiểm tra cuối tuần:5";
+      r.map(function (x) { return x.name + ":" + x.total; }).join(",") === "Từ vựng:11,Ngữ pháp:12,Phát âm:1,Bài tập:57,Kiểm tra cuối tuần:5";
   })(), JSON.stringify(ev("trackMasteryRows89('t5')")));
 check("D5 trackSkillRows89('t5'): 5 hang that, khong TOPIK/Hangul",
   (function () { const h = ev("trackSkillRows89('t5')"); return typeof h === "string" && h.indexOf("Từ vựng") >= 0 && h.indexOf("Kiểm tra cuối tuần") >= 0 && h.indexOf("TOPIK") < 0 && h.indexOf("Hangul") < 0; })());
 check("D6 gd23MasteryHTML t5: 5 cham theo tung ky nang that, khong TOPIK",
   (function () { const h = ev("gd23MasteryHTML()"); return typeof h === "string" && h.indexOf("Phát âm") >= 0 && h.indexOf("1/1 bài") >= 0 && h.indexOf("TOPIK") < 0; })());
-check("D7 U12_stageBars t5: 6 cot Tuan 1/2/3/4/5/6 dem that (4/13, 0/13, 0/23, 0/13, 0/9, 0/4 — Tuan 5 la WEEK 5, Tuan 6 la chang on tap) (SUA 25/12 v317 W2-L5: them cot Tuan 5)",
+check("D7 U12_stageBars t5: 7 cot Tuan 1/2/3/4/5/6/7 dem that (4/13, 0/13, 0/23, 0/13, 0/9, 0/4, 0/6 — Tuan 5 la WEEK 5, Tuan 6 la chang on tap cu, Tuan 7 la chang on tap W6) (SUA 25/12 v317 W2-L5: them cot Tuan 5; SUA 29/12 v326 W2-L6: them cot Tuan 7)",
   (function () {
     const b = ev("U12_stageBars()");
-    return Array.isArray(b) && b.length === 6 && b[0].label === "Tuần 1" && b[0].done === 4 && b[0].total === 13 && b[1].label === "Tuần 2" && b[1].done === 0 && b[1].total === 13 && b[2].label === "Tuần 3" && b[2].done === 0 && b[2].total === 23 && b[3].label === "Tuần 4" && b[3].done === 0 && b[3].total === 13 && b[4].label === "Tuần 5" && b[4].done === 0 && b[4].total === 9 && b[5].label === "Tuần 6" && b[5].done === 0 && b[5].total === 4;
+    return Array.isArray(b) && b.length === 7 && b[0].label === "Tuần 1" && b[0].done === 4 && b[0].total === 13 && b[1].label === "Tuần 2" && b[1].done === 0 && b[1].total === 13 && b[2].label === "Tuần 3" && b[2].done === 0 && b[2].total === 23 && b[3].label === "Tuần 4" && b[3].done === 0 && b[3].total === 13 && b[4].label === "Tuần 5" && b[4].done === 0 && b[4].total === 9 && b[5].label === "Tuần 6" && b[5].done === 0 && b[5].total === 4 && b[6].label === "Tuần 7" && b[6].done === 0 && b[6].total === 6;
   })(), JSON.stringify(ev("U12_stageBars()")));
 check("D8 U12_errorsFixed t5: dem that t5FixedKeys (known=true, count=1)",
   (function () { const r = ev("U12_errorsFixed()"); return r && r.known === true && r.count === 1; })(),
@@ -141,8 +142,8 @@ check("D11 #mineNextLink t5: ton tai + bam mo dung buoc t5 tiep theo (g1), khong
   })(), appText().slice(0, 200));
 check("D12 trackPlanOptions89 t5: 2 option Tuan 1/2, khong Band IELTS",
   (function () { const h = ev("trackPlanOptions89()"); return typeof h === "string" && h.indexOf("Tuần 1 — WEEK 1") >= 0 && h.indexOf("Tuần 2 — WEEK 2") >= 0 && h.indexOf("Band") < 0; })());
-check("D13 trackMeta89 t5: roadLabel '5 tuần + ôn tập', targetWord 'tuần' (SUA 25/12 v317 W2-L5: 4->5 tuan)",
-  (function () { const m = ev("trackMeta89()"); return m && m.key === "t5" && m.roadLabel === "5 tuần + ôn tập" && m.targetWord === "tuần"; })(),
+check("D13 trackMeta89 t5: roadLabel '5 tuần + 2 ôn tập', targetWord 'tuần' (SUA 25/12 v317 W2-L5: 4->5 tuan; SUA 29/12 v326 W2-L6: 5 tuan + on tap -> 5 tuan + 2 on tap)",
+  (function () { const m = ev("trackMeta89()"); return m && m.key === "t5" && m.roadLabel === "5 tuần + 2 ôn tập" && m.targetWord === "tuần"; })(),
   JSON.stringify(ev("trackMeta89()")));
 check("D14 sourcesSelfHTML89 t5: noi dung lop Linh gui (co Viet Hoa), khong TOPIK",
   (function () { const h = ev("sourcesSelfHTML89()"); return typeof h === "string" && h.indexOf("IELTS 0–3") >= 0 && h.indexOf("cô Việt Hoa") >= 0 && h.indexOf("TOPIK") < 0; })());
