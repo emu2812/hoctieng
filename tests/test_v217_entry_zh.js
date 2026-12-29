@@ -91,9 +91,9 @@ check("N1e Viet phase 4 (WF-1): man tu cham render du 5 nut/tieu chi (muc 3-7), 
 })());
 
 /* N2: nhan muc theo ti le (qua dung ham xep chang cua bai mini). */
-check("N2 muc ZH: 0->HSK 1; 0,5->HSK 3; 1->HSK 6", (() => {
+check("N2 muc ZH: 0->HSK 1; 0,5->HSK 3; 1->HSK 7 (SUA 29/12 v327: 1->HSK 6 truoc day, nay chang cao nhat la 7)", (() => {
   const f = (r) => wNew.eval("e4SkillLevel(E4_TRACK_CFG.zh," + r + ")");
-  return f(0) === "HSK 1" && f(0.5) === "HSK 3" && f(1) === "HSK 6" && f(5 / 6) === "HSK 5";
+  return f(0) === "HSK 1" && f(0.5) === "HSK 3" && f(1) === "HSK 7" && f(5 / 6) === "HSK 5";
 })());
 
 /* N3: ghep Noi (tang 1 SR, dem theo chu Han, da tap). */
@@ -138,12 +138,12 @@ check("N5b ket qua: Nghe 5/6 + Doc 4/5 + Noi ~84% + Viet muc 6 -> chang 4 (HSK 4
 })(), "placed=" + JSON.stringify(wNew.eval("state.zhEntryPlaced")));
 
 /* N6: bo qua Noi + Viet qua ngan -> van ra ket qua, 2 ky nang do "chua do duoc", chang cao nhat. */
-check("N6 bo qua Noi + Viet qua ngan: Nghe 6/6 + Doc 5/5 -> chang 6; Noi/Viet null + 'chưa đo được'", (() => {
+check("N6 bo qua Noi + Viet qua ngan: Nghe 6/6 + Doc 5/5 -> chang 7 (SUA 29/12 v327: chang 6 truoc day); Noi/Viet null + 'chưa đo được'", (() => {
   try {
     runPhase5({ phase: 5, li: 2, quiz: false, listened: { 0: true, 1: true }, listen: { c: 6, n: 6 }, readQuiz: true, read: { c: 5, n: 5 }, speak: { res: [null, null, null], skipped: true }, write: { draft: "你好", saved: true, self: {}, levelAvg: null, ai: null }, saved: false, result: null });
     const ef = wNew.eval("state.zhEntryFour");
     const h = wNew.document.getElementById("app").innerHTML;
-    return ef && ef.stage === 6 && ef.speak === null && ef.write === null && h.includes("chưa đo được");
+    return ef && ef.stage === 7 && ef.speak === null && ef.write === null && h.includes("chưa đo được");
   } catch (e) { return false; }
 })());
 

@@ -83,8 +83,8 @@ const ZH_TITLES = [
   // ---------- A. Tinh: sua dung cho, anh xa chung minh duoc ----------
   check("A1-zhStageBanner ghi 'Chặng N · HSK N · CEFR ...:' chi o chang 1 (SUA v212: them nhan CEFR sau HSK N; SUA 13/12 v300 D I23: chi giu khi st.stage===1 — CEFR day du chuyen sang Tro giup #guideStandards)", idxSrc.indexOf("Chặng ' + st.stage + ' · HSK ' + st.stage + (zhCefr && st.stage === 1 ? ' · CEFR ' + esc(zhCefr.label) : '') + ': '") >= 0);
   check("A2-khong con dang cu 'Chặng N:' trong zhStageBanner", !/function zhStageBanner[\s\S]{0,400}Chặng ' \+ st\.stage \+ ': '/.test(idxSrc));
-  check("A3-cache v143 trong sw.js, het v142; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v339") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0 && idxSrc.indexOf("ielts-cache-v304") < 0);
-  check("A4-nguong entry ZH 0-3→1 ... 15-16→6 co trong code", idxSrc.indexOf("0–3 → chặng 1, 4–6 → chặng 2, 7–9 → chặng 3, 10–12 → chặng 4, 13–14 → chặng 5, 15–16 → chặng 6") >= 0);
+  check("A3-cache v143 trong sw.js, het v142; SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v340") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0 && idxSrc.indexOf("ielts-cache-v304") < 0);
+  check("A4-nguong entry ZH 0-3→1 ... 15→6, 16→7 co trong code (SUA 29/12 v327: 15-16→6 truoc day)", idxSrc.indexOf("0–3 → chặng 1, 4–6 → chặng 2, 7–9 → chặng 3, 10–12 → chặng 4, 13–14 → chặng 5, 15 → chặng 6, 16 → chặng 7") >= 0);
   check("A5-loc Luyen tap ZH dung 'HSK ' + st.stage", idxSrc.indexOf('"HSK " + st.stage') >= 0);
   check("A6-TC tieu de chang da co muc diem 450/600/750/900", ["Chặng 450 — Nền công sở", "Chặng 600 — Giao tiếp công việc", "Chặng 750 — Làm việc độc lập", "Chặng 900 — Thành thạo và thi thử"].every(s => newSrc.indexOf(s) >= 0));
   check("A7-TP tieu de chang da co cap (Hangul / TOPIK I Cap 1-2 / TOPIK II)", ["Hangul — bảng chữ", "TOPIK I — Cấp 1", "TOPIK I — Cấp 2", "Hướng lên TOPIK II — nền tảng"].every(s => newSrc.indexOf(s) >= 0));
@@ -105,7 +105,7 @@ const ZH_TITLES = [
   check("B4-khong con dang cu 'Chặng 1: Phát âm và chào hỏi'", t.indexOf("Chặng 1: Phát âm và chào hỏi") < 0);
   const banners = [...w.document.querySelectorAll(".unit-banner")].map(el => el.textContent.replace(/\s+/g, " "));
   const stageBanners = banners.filter(b => /Chặng \d · HSK \d/.test(b));
-  check("B5-du 6 unit-banner chang co nhan HSK", stageBanners.length === 6, "tim thay " + stageBanners.length + " / tong banner " + banners.length);
+  check("B5-du 7 unit-banner chang co nhan HSK (SUA 29/12 v327: 6->7 do +chặng 7)", stageBanners.length === 7, "tim thay " + stageBanners.length + " / tong banner " + banners.length);
   check("B6-mo ta chang + tien do van con (khong mat noi dung)", t.indexOf("Mạch pinyin 7 bước") >= 0 && t.indexOf("Từ tích lũy") >= 0);
 
   // ---------- C. 3 track con lai: the chang van hien nhan cap (khong hoi quy) ----------

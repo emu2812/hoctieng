@@ -64,7 +64,7 @@ function matOld(arr, nw) { const old = arr.filter(x => nw.indexOf(x) < 0); retur
   check("Ma tran sau: Nghe 17/10/21/22/31/30; SUA 21/12 v311 run13-fix: chang 1 13->17 do +4 bai Nghe L-08, GĐ2; SUA 05/12 v284: chang 3 20->21, chang 4 21->22 do +2 bai Nghe moi v284 (SUA 05/12 v283: 13/10/10/13/11/12 -> 13/10/20/21/31/30 do +56 bai Nghe V13 (chang 3 +10, chang 4 +8, chang 5 +20, chang 6 +18); SUA 31/10 dot expand18: chang 1 = 11 do +1 bai Nghe mock L1 nam trong kho; SUA 01/11 dot noi-dung-giai-tri: chang 1 11->13 do cum 7; SUA v214 (d): chang 4/5/6 +1/+1/+2 do 4 bai Nghe mock; SUA 29/11 v266 W1: chang 4 +2 doan nghe dubai, 11->13)", mat(ZL) === "17/10/21/22/31/30", mat(ZL));
   check("Ma tran sau: Noi 12/11/11/12/11/11 (SUA 05/12 v283: 12/11/11/11/11/11 -> 12/11/11/12/11/11 do +1 bai Noi van hoa S4 (s4-duanwujie chang 4); SUA 29/11 v268: +2 bai Noi van hoa s1-cha/s6-changcheng) (SUA 01/11 dot noi-dung-giai-tri: chang 1 10->11 do cum 7; SUA 29/11 v266 W6: +4 bai noi van hoa chang 2-5)", mat(ZS) === "12/11/11/12/11/11", mat(ZS));
   check("Ma tran sau: Viet 11/10/10/13/13/20 (SUA 01/11 dot noi-dung-giai-tri: chang 1 10->11 do cum 7; SUA 03/11 dot (e2): chang 5/6 moi cap +2 bai Viet tu do; SUA v214 (d): chang 4/5/6 +3/+1/+1 do 5 bai Viet mock; SUA 29/11 v266: chang 6 +7 bai Viet luan s6-write-luan-*, 13->20)", mat(ZW) === "11/10/10/13/13/20", mat(ZW));
-  check("Ma tran sau: Ngu phap 48/84/83/76/71/66 (SUA 01/11 dot noi-dung-giai-tri: chang 1 11->12 do cum 7; SUA 03/11 dot (e2): chang 5/6 moi cap +2 tram ngu phap; SUA 15/11 v192: +6/+8/+15/+22/+13/+10; SUA 15/11 v194: +5/+6/+1/+2/+2/+2 do +18 muc ngu phap; SUA 17/11 v213: +0/+5/+7/+4/+3/+5 do +24 muc ngu phap; SUA v218: +25/+51/+46/+38/+43/+39 do +242 muc ngu phap; SUA 23/11 v244: chang 2 81->84, chang 3 81->83 do +5 muc moi)", mat(ZG) === "48/84/83/76/71/66", mat(ZG));
+  check("Ma tran sau: Ngu phap 51/89/88/78/71/69 (SUA 29/12 v327: 48/84/83/76/71/66 -> 51/89/88/78/71/69 do +115 muc HSK 3.0 (+3/+5/+5/+2/+0/+3, +97 chang 7); SUA 01/11 dot noi-dung-giai-tri: chang 1 11->12 do cum 7; SUA 03/11 dot (e2): chang 5/6 moi cap +2 tram ngu phap; SUA 15/11 v192: +6/+8/+15/+22/+13/+10; SUA 15/11 v194: +5/+6/+1/+2/+2/+2 do +18 muc ngu phap; SUA 17/11 v213: +0/+5/+7/+4/+3/+5 do +24 muc ngu phap; SUA v218: +25/+51/+46/+38/+43/+39 do +242 muc ngu phap; SUA 23/11 v244: chang 2 81->84, chang 3 81->83 do +5 muc moi)", mat(ZG) === "51/89/88/78/71/69", mat(ZG));
 }
 {
   check("Mang moi Doc 9 (cap 1: 5, cap 2: 1, cap 3: 1, cap 6: 2)",
@@ -122,12 +122,12 @@ function qsValid(qs) {
     return s;
   }
   function hanChars(o) { const s = new Set(); for (const ch of JSON.stringify(o)) if (/[\u4e00-\u9fff]/.test(ch)) s.add(ch); return s; }
-  function probe(arr, label) {
+  function probe(arr, label, allowExtra) {
     const bad = [];
-    arr.forEach(it => { const out = [...hanChars(it)].filter(c => !allowed(it.stage).has(c)); if (out.length) bad.push(it.id + ":" + out.join("")); });
+    arr.forEach(it => { const extra = (allowExtra && allowExtra[it.id]) || ""; const out = [...hanChars(it)].filter(c => !allowed(it.stage).has(c) && extra.indexOf(c) < 0); if (out.length) bad.push(it.id + ":" + out.join("")); });
     check("Probe 0 chu ngoai cap: " + label, bad.length === 0, bad.join(" | "));
   }
-  probe(NR, "Doc moi 9 bai"); probe(NL, "Nghe moi 8 bai"); probe(NS, "Noi moi 9 bai"); probe(NW, "Viet moi 15 bai"); probe(NG, "Ngu phap moi 8 tram");
+  probe(NR, "Doc moi 9 bai"); probe(NL, "Nghe moi 8 bai"); probe(NS, "Noi moi 9 bai"); probe(NW, "Viet moi 15 bai"); probe(NG, "Ngu phap moi 8 tram", { "zh17g-fangwei": "活惯纲" }); /* SUA 29/12 v327: zh17g-fangwei +ruleAdd HSK 3.0 #151 (partial) dua 3 chu ngoai cap HSK1: 活/惯 (vi du 生活习惯) + 纲 (chu HSK大纲 trong ghi nguon). Deu la noi dung HSK 3.0, cho phep dung 3 chu nay; chu ngoai cap moi se FAIL. */
 }
 {
   const oldR = ZR.filter(x => NR.indexOf(x) < 0), oldL = ZL.filter(x => NL.indexOf(x) < 0);

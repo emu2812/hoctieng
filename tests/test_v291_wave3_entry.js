@@ -300,12 +300,12 @@ function runSpeakMeasured(w, track, entryType) {
     if (!st || !st.speak || st.speak.ratio !== 1) errs.push("speak do duoc phai luu ratio 1, duoc " + JSON.stringify(st && st.speak));
     if (!st || st.write !== null) errs.push("write qua ngan phai luu null, duoc " + JSON.stringify(st && st.write));
     /* Nghe 6/6 + Doc 5/5 + Noi 1,0 -> mean 1,0 -> chang cao nhat. */
-    const expTop = track === "tc" ? 4 : track === "zh" ? 6 : 7;
+    const expTop = track === "tc" ? 4 : track === "zh" ? 7 : 7; /* SUA 29/12 v327: zh 6->7 do +chặng 7 */
     if (!st || st.stage !== expTop) errs.push("chang cao nhat can " + expTop + ", duoc " + JSON.stringify(st && st.stage));
   } catch (e) { errs.push("NGOAI LE: " + e.message); }
   return errs;
 }
-check("S5a ZH: Noi do duoc 3/3 (ratio 1) + Viet qua ngan -> Viet null, Noi co muc, chang 6", (() => {
+check("S5a ZH: Noi do duoc 3/3 (ratio 1) + Viet qua ngan -> Viet null, Noi co muc, chang 7 (SUA 29/12 v327: chang 6 truoc day)", (() => {
   const errs = runSpeakMeasured(wZh, "zh", "zhEntryFour");
   return errs.length === 0 ? true : false;
 })());

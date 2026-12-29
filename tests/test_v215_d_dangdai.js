@@ -150,7 +150,7 @@ function findCard(topic, han) {
   const tot = V.reduce(function (n, s) { return n + s.cards.length; }, 0);
   const batch = batchPortions(V, 155, 171);
   const btot = batch.reduce(function (n, s) { return n + s.cards.length; }, 0);
-  check("D5 Tong the 441 bo / 9650 the; batch 16 bo / 271 the (SUA 19/12 v308: 9649 -> 9650 do Đợt A them 1 the ZH; SUA 23/11 v243: +842 the GF moi, 8802 -> 9644, batch 261 -> 272; SUA 21/11 v231: +266 the lap, batch +47 the; SUA v215 (a): +190 the, 5596 -> 5786, batch 299 -> 320; SUA v216 (1): dedup HSK1-5 -796 the, batch 320 -> 211; SUA 18/11 v219: +14 bo / +280 the HSK1 moi, 289/4996 -> 303/5276; SUA 19/11 v220: +27 bo / +528 the HSK2 moi, 303/5276 -> 330/5804; SUA 19/11 v221: +34 bo / +675 the HSK3 moi, 330/5804 -> 364/6479; SUA 19/11 v223: +43 bo / +844 the HSK5 moi, 364/6479 -> 401/7201 -> 444/8045; SUA 19/11 v224: +23 bo / +451 the HSK6 moi, 444/8045 -> 467/8496); SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); batch 272->271 do 迟到 chuyen khoi bo 147 ra khoi lat cat; SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", V.length === 441 && tot === 9650 && batch.length === 16 && btot === 271, /* SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the); SUA 19/11 v224: 444 -> 467 bo, 8045 -> 8496 the (+23 bo/451 the HSK6 moi); SUA 19/11 v223: 401 -> 444 bo, 7201 -> 8045 the (+43 bo/844 the HSK5 moi); SUA 19/11 v222: 364 -> 401 bo, 6479 -> 7201 the (+37 bo/722 the HSK4 moi) */
+  check("D5 Tong the 561 bo / 14346 the; batch 16 bo / 271 the (SUA 19/12 v308: 9649 -> 9650 do Đợt A them 1 the ZH; SUA 23/11 v243: +842 the GF moi, 8802 -> 9644, batch 261 -> 272; SUA 21/11 v231: +266 the lap, batch +47 the; SUA v215 (a): +190 the, 5596 -> 5786, batch 299 -> 320; SUA v216 (1): dedup HSK1-5 -796 the, batch 320 -> 211; SUA 18/11 v219: +14 bo / +280 the HSK1 moi, 289/4996 -> 303/5276; SUA 19/11 v220: +27 bo / +528 the HSK2 moi, 303/5276 -> 330/5804; SUA 19/11 v221: +34 bo / +675 the HSK3 moi, 330/5804 -> 364/6479; SUA 19/11 v223: +43 bo / +844 the HSK5 moi, 364/6479 -> 401/7201 -> 444/8045; SUA 19/11 v224: +23 bo / +451 the HSK6 moi, 444/8045 -> 467/8496); SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); batch 272->271 do 迟到 chuyen khoi bo 147 ra khoi lat cat; SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", V.length === 561 && tot === 14346 && batch.length === 16 && btot === 271, /* SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the); SUA 19/11 v224: 444 -> 467 bo, 8045 -> 8496 the (+23 bo/451 the HSK6 moi); SUA 19/11 v223: 401 -> 444 bo, 7201 -> 8045 the (+43 bo/844 the HSK5 moi); SUA 19/11 v222: 364 -> 401 bo, 6479 -> 7201 the (+37 bo/722 the HSK4 moi) */ /* SUA 29/12 v327: HSK7 */
     V.length + "/" + tot + " batch=" + batch.length + "/" + btot);
 }
 // D6: HSK6 van 0 trung noi bo (dedup E4/E5 khong vo).
@@ -178,7 +178,8 @@ function findCard(topic, han) {
 // col cu chi con o the khac (neu co) hoac mat han.
 {
   // Col moi: 1 lan, tru 2 col da co san o the tu khac (回收废品 o 废品, 弘扬传统文化 o 弘扬) -> 2 lan.
-  const sharedNew = { "回收废品": 2, "弘扬传统文化": 2 };
+  // SUA 29/12 v327: 气候宜人 -> 2 lan do the moi HSK 7-9 宜人 (dot 21, No. 10260) cung dung col nay voi the cu 气候.
+  const sharedNew = { "回收废品": 2, "弘扬传统文化": 2, "气候宜人": 2 };
   const bad = [];
   RESTORED.forEach(function (r) {
     const want = sharedNew[r[4]] || 1;

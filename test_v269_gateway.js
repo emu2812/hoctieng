@@ -35,7 +35,7 @@ const ev = s => w.eval(s);
 
 // G1: tong buoc cac chang
 check("SUA 21/12 v311: chang 1 138->148 (+10 muc L-08: 6 bai Doc + 4 bai Nghe); G1 zhStageSeq [148,174,203,227,261,284] (SUA 19/12 v308 A1d: chang 1 136->138 do +2 bai chu Han zhRad; SUA 05/12 v284: chang 3 202->203, chang 4 226->227; SUA 05/12 v283: chang 1 +1, chang 2 +1, chang 3 +11, chang 4 +12, chang 5 +20, chang 6 +21 do V13 + van hoa S4; SUA 01/12 v270 V13: chang 1 +2, chang 2 +1, chang 5 +2 do +5 bai Doc) (chang 1 132->133 do +1 gateway Pinyin)",
-  JSON.stringify([1, 2, 3, 4, 5, 6].map(s => ev("zhStageSeq(" + s + ").length"))) === JSON.stringify([149, 175, 204, 228, 262, 285]),
+  JSON.stringify([1, 2, 3, 4, 5, 6, 7].map(s => ev("zhStageSeq(" + s + ").length"))) === JSON.stringify([152, 180, 209, 230, 262, 288, 219]),
   JSON.stringify([1, 2, 3, 4, 5, 6].map(s => ev("zhStageSeq(" + s + ").length"))));
 // G2: buoc dau la gateway Pinyin, ke la starter, cuoi la kiem tra cuoi chang
 const seq1 = ev("zhStageSeq(1)");
@@ -55,8 +55,8 @@ check("G2b chang 1: gateway Pinyin + 2 bai chu Han, starter la zhVocab dau tien 
   + " | last:" + seq1[seq1.length - 1].target.lesson.type);
 // G3: cong 80% chang 1
 const ct1 = ev("zhChapterTestCount(1)");
-check("G3 cong 80% chang 1: total 148, need 119 (tru buoc kiem tra cuoi chang) (SUA 21/12 v311: total 137->147, need 110->118 do +10 bai Doc/Nghe L-08; SUA 19/12 v308 A1d: total 135->137, need 108->110 do +2 bai chu Han zhRad; SUA 05/12 v283: total 134->135 do +1 bai Doc V13 chang 1, need 108 khong doi; SUA 01/12 v270 V13: total 132->134, need 106->108 do +2 bai Doc chang 1)",
-  ct1.total === 148 && ct1.done === 0 && ct1.need === 119, JSON.stringify(ct1));
+check("G3 cong 80% chang 1: total 151, need 121 (tru buoc kiem tra cuoi chang) (SUA 29/12 v327: total 148->151, need 119->121 do +3 muc ngu phap moi chang 1; SUA 21/12 v311: total 137->147, need 110->118 do +10 bai Doc/Nghe L-08; SUA 19/12 v308 A1d: total 135->137, need 108->110 do +2 bai chu Han zhRad; SUA 05/12 v283: total 134->135 do +1 bai Doc V13 chang 1, need 108 khong doi; SUA 01/12 v270 V13: total 132->134, need 106->108 do +2 bai Doc chang 1)",
+  ct1.total === 151 && ct1.done === 0 && ct1.need === 121, JSON.stringify(ct1));
 // G4: nut gateway render duoc (ban gateway, data-zhph-gateway)
 const nodeHtml = ev("zhSeqNodeHTML(zhStageSeq(1)[0], 1)");
 check("G4 nut gateway render duoc: data-zhph-gateway=0 + tieu de buoc Pinyin dau",
@@ -71,8 +71,8 @@ check("G5b xong buoc pinyin dau (thanh mau): gateway xong, chang 1 dem 1 buoc",
   seq1b[0].done === true && seq1b.filter(function (x) { return x.done; }).length === 1,
   "gateway done=" + seq1b[0].done + " doneCount=" + seq1b.filter(function (x) { return x.done; }).length);
 // G6: zhFullSeq (7 Pinyin chang 0 + 1212) va trung lap zhPh idx 0 co chu dich
-check("G6 zhFullSeq 1304 (7 Pinyin + 1297); zhPh idx 0 xuat hien 2 lan (chang 0 + gateway) (SUA 21/12 v311: 1294->1304 do +10 bai Doc/Nghe L-08; SUA 19/12 v308 A1d: 1292->1294 do +2 bai chu Han zhRad; SUA 05/12 v284: 1290->1292; SUA 05/12 v283: 1224->1290 do V13 + van hoa S4; SUA 01/12 v270 V13: 1219->1224 do +5 bai Doc)",
-  ev("zhFullSeq().length") === 1310
+check("G6 zhFullSeq 1547 (7 Pinyin + 1540); zhPh idx 0 xuat hien 2 lan (chang 0 + gateway) (SUA 29/12 v327: 1304->1547 do chang 7 +219 buoc + 18 muc ngu phap cap 1-6 + 7 buoc pinyin; SUA 21/12 v311: 1294->1304 do +10 bai Doc/Nghe L-08 (SUA 21/12 v311: 1294->1304 do +10 bai Doc/Nghe L-08; SUA 19/12 v308 A1d: 1292->1294 do +2 bai chu Han zhRad; SUA 05/12 v284: 1290->1292; SUA 05/12 v283: 1224->1290 do V13 + van hoa S4; SUA 01/12 v270 V13: 1219->1224 do +5 bai Doc)",
+  ev("zhFullSeq().length") === 1547
   && ev("zhFullSeq().filter(function(x){return x.lesson.type==='zhPh'&&x.lesson.idx===0;}).length") === 2,
   "fullSeq=" + ev("zhFullSeq().length"));
 // G7: Hoc tiep van di pinyin truoc (khong doi hanh vi)

@@ -65,8 +65,8 @@ zv.forEach(s => {
   runtimeTotal += (s.cards || []).length;
   (s.cards || []).forEach(c => { if (c.gfl != null) gflCount[c.gfl] = (gflCount[c.gfl] || 0) + 1; });
 });
-check("A1 zhVocab 441 bo", zv.length === 441, "sets=" + zv.length);
-check("A2 runtime 9.650 the; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 v285; SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", runtimeTotal === 9650, "total=" + runtimeTotal);
+check("A1 zhVocab 561 bo", zv.length === 561, "sets=" + zv.length); /* SUA 29/12 v327: HSK7 */
+check("A2 runtime 14.346 the; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 v285; SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", runtimeTotal === 14346, "total=" + runtimeTotal); /* SUA 29/12 v327: HSK7 */
 check("A3 so the theo cap L1..L6 = 682/936/1318/1768/2263/2683; SUA 19/12 v308: HSK2 935->936 (+1 the 凳子, A1e); SUA 04/12 v280: HSK1 679->681, HSK3 1316->1318, HSK4 1770->1768; SUA 06/12 v285: HSK2 933->934 do +1 the 第一 v285; SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)",
   [1, 2, 3, 4, 5, 6].map(lv => perLevel[lv]).join("/") === "682/936/1318/1768/2263/2683",
   JSON.stringify(perLevel));
@@ -164,9 +164,9 @@ check("E5 背包 co the o bo HSK5, pinyin bēibāo (SUA 28/12 v322 S1-ZH2: theo 
 // ---- (f) cache v243 (safe negative form) ----
 const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
 const nV244 = (swSrc.match(/ielts-cache-v244/g) || []).length;
-const nV267 = (swSrc.match(/ielts-cache-v339/g) || []).length;
+const nV267 = (swSrc.match(/ielts-cache-v340/g) || []).length;
 check("F sw.js CACHE_VERSION = ielts-cache-v333 (phu dinh an toan: v244 === 0 && v267 === 1); SUA 11/12 v294: cache v293->v294",
-  swSrc.includes('"ielts-cache-v339"') && nV244 === 0 && nV267 === 1, "v244=" + nV244 + " v267=" + nV267);
+  swSrc.includes('"ielts-cache-v340"') && nV244 === 0 && nV267 === 1, "v244=" + nV244 + " v267=" + nV267);
 
 // ---- (g) migration ----
 check("G1 migrateZhFill243 ton tai tren window", typeof w.eval("migrateZhFill243") === "function");

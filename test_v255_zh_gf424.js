@@ -119,9 +119,9 @@ p1.ops.forEach(g => {
 // ---------- (e) Tong ----------
 let quizTotal = 0, exTotal = 0;
 zg.forEach(g => { quizTotal += (g.quiz || []).length; exTotal += (g.examples || []).length; });
-check("ZH_GRAMMAR 428 muc", zg.length === 428, zg.length);
-check("ZH quiz tong = 2696 (2677 + 19)", quizTotal === 2696, quizTotal);
-check("ZH vi du tong = 1854 (1822 + 32)", exTotal === 1854, exTotal);
+check("ZH_GRAMMAR 543 muc (SUA 29/12 v327: 428->543 do +115 muc HSK 3.0)", zg.length === 543, zg.length);
+check("ZH quiz tong = 3047 (2696 + 287 + 64) (SUA 29/12 v327: 2696->3047)", quizTotal === 3047, quizTotal);
+check("ZH vi du tong = 2312 (1854 + 458) (SUA 29/12 v327: 1854->2312)", exTotal === 2312, exTotal);
 
 // ---------- (f) Khong co chuoi cam trong 3 file (ghep dong, khong viet literal) ----------
 const BAD = "Wav" + "2Vec" + "2"; // chuoi cam QT-09, ghep de khong xuat hien literal trong file nay
@@ -132,7 +132,7 @@ const BAD = "Wav" + "2Vec" + "2"; // chuoi cam QT-09, ghep de khong xuat hien li
 
 // ---------- (g) Cache v255 (assert DUONG) ----------
 const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-check("sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v339"));
+check("sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.includes("ielts-cache-v340"));
 
 console.log("TONG: " + total + " checks, " + fails + " FAIL");
 process.exit(fails ? 1 : 0);

@@ -444,10 +444,11 @@
       "anchor": "TP_?VOCAB|tpCards"
     },
     "vocab_cards.zh": {
-      "current": 9650,
+      "current": 14346,
       "label": "So the tu vung ZH",
       "old": [
-        9649
+        9649,
+        9650
       ],
       "source": "vm",
       "anchor": "zhVocab|ZH_?VOCAB|zhCards"
@@ -484,9 +485,11 @@
       "anchor": "TP_?VOCAB"
     },
     "vocab_sets.zh": {
-      "current": 441,
+      "current": 561,
       "label": "So bo tu vung ZH (CONTENT.zhVocab)",
-      "old": [],
+      "old": [
+        441
+      ],
       "source": "vm",
       "anchor": "zhVocab|ZH_?VOCAB"
     },

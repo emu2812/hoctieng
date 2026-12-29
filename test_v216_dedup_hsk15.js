@@ -36,9 +36,9 @@ w.eval(configSrc + "\n" + contentSrc + "\n" + contentNewSrc + "\n" + inlines.joi
 const C = w.__CONTENT;
 check("HARNESS eval xong, CONTENT co zhVocab", !!C && Array.isArray(C.zhVocab), "sets=" + (C && C.zhVocab && C.zhVocab.length));
 
-const LEVELS = ["HSK1", "HSK2", "HSK3", "HSK4", "HSK5", "HSK6"];
-const EXPECT_SETS = { HSK1: 31, HSK2: 37, HSK3: 54, HSK4: 79, HSK5: 108, HSK6: 132 }; /* SUA 21/11 v230: gop 28 lan bo ZH (473->441 bo) */; /* SUA 21/11 v227: moi cap +1 bo da am moi */ /* SUA 18/11 v219: HSK1 16 -> 30 bo moi; SUA 19/11 v222: HSK4 50 -> 87 bo moi; SUA 19/11 v223: HSK5 80 -> 123 bo moi; SUA 19/11 v224: HSK6 108 -> 131 bo moi */
-const EXPECT_CARDS = { HSK1: 682, HSK2: 936, HSK3: 1318, HSK4: 1768, HSK5: 2263, HSK6: 2683 }; /* SUA 19/12 v308: HSK2 935->936 (+1 the 凳子, A1e) */ /* SUA 14/12 v301 DU-C-13: HSK1 681->682 (+1 the 一千), HSK2 934->935 (+1 the 一万) */ /* SUA 23/11 v243: HSK1 +66, HSK2 +202, HSK3 +219, HSK4 +172, HSK5 +118, HSK6 +65 the GF moi */ /* SUA 21/11 v231: HSK1 590 -> 613 (+23 the lap); HSK2 704 -> 731 (+27); HSK3 1073 -> 1097 (+24); HSK4 1545 -> 1598 (+53); HSK5 2006 -> 2145 (+139); HSK6 2618 khong doi */ /* SUA 21/11 v227: moi cap +3/+6/+7/+12/+5/+7 the da am moi */ /* SUA 18/11 v219: HSK1 307 -> 587 the moi; SUA 19/11 v222: HSK4 811 -> 1533 the moi; SUA 19/11 v223: HSK5 1157 -> 2001 the moi; SUA 19/11 v224: HSK6 2160 -> 2611 the moi */
+const LEVELS = ["HSK1", "HSK2", "HSK3", "HSK4", "HSK5", "HSK6", "HSK7"]; /* SUA 29/12 v327: +HSK7 */
+const EXPECT_SETS = { HSK1: 31, HSK2: 37, HSK3: 54, HSK4: 79, HSK5: 108, HSK6: 132, HSK7: 120 }; /* SUA 29/12 v327: +HSK7 120 bo */ /* SUA 21/11 v230: gop 28 lan bo ZH (473->441 bo) */; /* SUA 21/11 v227: moi cap +1 bo da am moi */ /* SUA 18/11 v219: HSK1 16 -> 30 bo moi; SUA 19/11 v222: HSK4 50 -> 87 bo moi; SUA 19/11 v223: HSK5 80 -> 123 bo moi; SUA 19/11 v224: HSK6 108 -> 131 bo moi */
+const EXPECT_CARDS = { HSK1: 682, HSK2: 936, HSK3: 1318, HSK4: 1768, HSK5: 2263, HSK6: 2683, HSK7: 4696 }; /* SUA 29/12 v327: +HSK7 4696 the */ /* SUA 19/12 v308: HSK2 935->936 (+1 the 凳子, A1e) */ /* SUA 14/12 v301 DU-C-13: HSK1 681->682 (+1 the 一千), HSK2 934->935 (+1 the 一万) */ /* SUA 23/11 v243: HSK1 +66, HSK2 +202, HSK3 +219, HSK4 +172, HSK5 +118, HSK6 +65 the GF moi */ /* SUA 21/11 v231: HSK1 590 -> 613 (+23 the lap); HSK2 704 -> 731 (+27); HSK3 1073 -> 1097 (+24); HSK4 1545 -> 1598 (+53); HSK5 2006 -> 2145 (+139); HSK6 2618 khong doi */ /* SUA 21/11 v227: moi cap +3/+6/+7/+12/+5/+7 the da am moi */ /* SUA 18/11 v219: HSK1 307 -> 587 the moi; SUA 19/11 v222: HSK4 811 -> 1533 the moi; SUA 19/11 v223: HSK5 1157 -> 2001 the moi; SUA 19/11 v224: HSK6 2160 -> 2611 the moi */
 const byLvl = {};
 (C.zhVocab || []).forEach(function (s) {
   byLvl[s.hsk] = byLvl[s.hsk] || [];
@@ -225,23 +225,25 @@ rawDump.zhVocabSets.forEach(function (s) { hskByIdx[s.idx] = s.hsk; });
 
 // E1: so bo moi cap khong doi
 const e1bad = LEVELS.filter(function (l) { return (byLvl[l] || []).length !== EXPECT_SETS[l]; });
-check("E1 So bo moi cap khong doi (31/37/54/79/108/132, tong 441) (SUA 18/11 v219: HSK1 +14 bo moi; SUA 19/11 v220: HSK2 +27 bo moi; SUA 19/11 v221: HSK3 +34 bo moi; SUA 19/11 v222: HSK4 +37 bo moi; SUA 19/11 v223: HSK5 +43 bo moi; SUA 19/11 v224: HSK6 +23 bo moi)",
-  e1bad.length === 0 && (C.zhVocab || []).length === 441,
+check("E1 So bo moi cap khong doi (31/37/54/79/108/132/120, tong 561) (SUA 18/11 v219: HSK1 +14 bo moi; SUA 19/11 v220: HSK2 +27 bo moi; SUA 19/11 v221: HSK3 +34 bo moi; SUA 19/11 v222: HSK4 +37 bo moi; SUA 19/11 v223: HSK5 +43 bo moi; SUA 19/11 v224: HSK6 +23 bo moi)",
+  e1bad.length === 0 && (C.zhVocab || []).length === 561, /* SUA 29/12 v327: HSK7 */
   "thuc te=" + LEVELS.map(function (l) { return l + ":" + (byLvl[l] || []).length; }).join(" "));
 // E2: tong the tung cap sau don (runtime, gom 26 the N o HSK1)
 const e2bad = LEVELS.filter(function (l) { return allCards(byLvl[l] || []).length !== EXPECT_CARDS[l]; });
-check("E2 Tong the tung cap sau don (682/936/1318/1768/2263/2683); SUA 19/12 v308: HSK2 935->936 (+1 the 凳子, A1e) (SUA 23/11 v243: HSK1 +66, HSK2 +202, HSK3 +219, HSK4 +172, HSK5 +118, HSK6 +65 the GF moi; SUA 21/11 v231: HSK1 +23, HSK2 +27, HSK3 +24, HSK4 +53, HSK5 +139 the lap, HSK6 khong doi; SUA 18/11 v219: HSK1 +280 the moi; SUA 19/11 v220: HSK2 +528 the moi; SUA 19/11 v221: HSK3 +675 the moi; SUA 19/11 v222: HSK4 +722 the moi; SUA 19/11 v223: HSK5 +844 the moi; SUA 19/11 v224: HSK6 +451 the moi); SUA 04/12 v280: HSK1 679->681, HSK3 1316->1318, HSK4 1770->1768; SUA 06/12 v285: HSK2 933->934 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: HSK1 681->682 (+1 the 一千), HSK2 934->935 (+1 the 一万)",
+check("E2 Tong the tung cap sau don (682/936/1318/1768/2263/2683/4696) (SUA 29/12 v327: +HSK7 4696 the); SUA 19/12 v308: HSK2 935->936 (+1 the 凳子, A1e) (SUA 23/11 v243: HSK1 +66, HSK2 +202, HSK3 +219, HSK4 +172, HSK5 +118, HSK6 +65 the GF moi; SUA 21/11 v231: HSK1 +23, HSK2 +27, HSK3 +24, HSK4 +53, HSK5 +139 the lap, HSK6 khong doi; SUA 18/11 v219: HSK1 +280 the moi; SUA 19/11 v220: HSK2 +528 the moi; SUA 19/11 v221: HSK3 +675 the moi; SUA 19/11 v222: HSK4 +722 the moi; SUA 19/11 v223: HSK5 +844 the moi; SUA 19/11 v224: HSK6 +451 the moi); SUA 04/12 v280: HSK1 679->681, HSK3 1316->1318, HSK4 1770->1768; SUA 06/12 v285: HSK2 933->934 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: HSK1 681->682 (+1 the 一千), HSK2 934->935 (+1 the 一万)",
   e2bad.length === 0,
   "thuc te=" + LEVELS.map(function (l) { return l + ":" + allCards(byLvl[l] || []).length; }).join(" "));
 // E3: tong 4.996 + tu rieng 4.014
 const allZ = allCards(C.zhVocab || []);
-check("E3 Tong zhVocab 9.650 the, tu rieng ZH 7.537; SUA 19/12 v308: 9649->9650 (+1 the 凳子), 7536->7537 (SUA 23/11 v243: +842 the GF moi / +1 tu rieng (〇), 8802 -> 9644, 7530 -> 7531; SUA 21/11 v231: +266 the lap / +15 tu rieng moi; SUA 18/11 v219: +280 the / +280 tu rieng HSK1 moi; SUA 19/11 v220: +528 the / +528 tu rieng HSK2 moi; SUA 19/11 v221: +675 the / +675 tu rieng HSK3 moi; SUA 19/11 v222: +722 the / +722 tu rieng HSK4 moi; SUA 19/11 v223: +844 the / +844 tu rieng HSK5 moi; SUA 19/11 v224: +451 the / +451 tu rieng HSK6 moi); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); tu rieng ZH 7531->7533; SUA 06/12 v285: 9646->9647, 7533->7534 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: 9647->9649, 7534->7536 (+2 the 一千/一万)",
-  allZ.length === 9650 && uniq(allZ).size === 7537,
+check("E3 Tong zhVocab 14.346 the, tu rieng ZH 12.223; SUA 19/12 v308: 9649->9650 (+1 the 凳子), 7536->7537 (SUA 23/11 v243: +842 the GF moi / +1 tu rieng (〇), 8802 -> 9644, 7530 -> 7531; SUA 21/11 v231: +266 the lap / +15 tu rieng moi; SUA 18/11 v219: +280 the / +280 tu rieng HSK1 moi; SUA 19/11 v220: +528 the / +528 tu rieng HSK2 moi; SUA 19/11 v221: +675 the / +675 tu rieng HSK3 moi; SUA 19/11 v222: +722 the / +722 tu rieng HSK4 moi; SUA 19/11 v223: +844 the / +844 tu rieng HSK5 moi; SUA 19/11 v224: +451 the / +451 tu rieng HSK6 moi); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); tu rieng ZH 7531->7533; SUA 06/12 v285: 9646->9647, 7533->7534 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: 9647->9649, 7534->7536 (+2 the 一千/一万)",
+  allZ.length === 14346 && uniq(allZ).size === 12223, /* SUA 29/12 v327: HSK7 */
   "the=" + allZ.length + " rieng=" + uniq(allZ).size);
 // E4: 0 trung han trong moi cap
 const e4bad = [];
 /* SUA 21/11 v227: da am co y — 17 cap trung han cung cap (cung han, khac pinyin): HSK1 还/地/干, HSK2 啊/得/倒, HSK3 调, HSK4 挑/划/倒车/卷, HSK5 吐/扇, HSK6 涨/冲/当/蒙; moi cap trung dung 2 lan, khac pinyin. */
-const DUOYIN_DUP = { HSK1: ["还", "地", "干"], HSK2: ["啊", "得", "倒"], HSK3: ["调"], HSK4: ["挑", "划", "倒车", "卷"], HSK5: ["吐", "扇"], HSK6: ["涨", "冲", "当", "蒙"] };
+/* SUA 29/12 v327: HSK7 co 3 cap trung han CUNG pinyin (khac tu loai + nghia) — 麻 ma/ma, 码 ma/ma, 制服 zhifu/zhifu — chi can dung 2 lan, khong doi 2 pinyin nhu cac cap da am khac. */
+const SAME_PINYIN_DUP = { HSK7: ["麻", "码", "制服"] };
+const DUOYIN_DUP = { HSK1: ["还", "地", "干"], HSK2: ["啊", "得", "倒"], HSK3: ["调"], HSK4: ["挑", "划", "倒车", "卷"], HSK5: ["吐", "扇"], HSK6: ["涨", "冲", "当", "蒙"], HSK7: ["制服", "呛", "大意", "担", "拧", "晃", "码", "缝", "闷", "麻"] }; /* SUA 29/12 v327: +HSK7 10 cap (7 cap khac pinyin, 3 cap cung pinyin) */
 LEVELS.forEach(function (l) {
   /* SUA 21/11 v231: bo qua the lap v231 (co truong gfl — cap GF that cua tu, 0 = ngoai GF; phai kiem gfl !== undefined vi gfl=0 van la the lap). The lap dung lai tu cu o bo khac cung cap theo thiet ke xoan oc nen trung han trong cap tang; phan trung con lai (the cu) phai dung 17 cap da am v227. */
   const cards = allCards(byLvl[l] || []).filter(function (c) { return c.gfl === undefined; });
@@ -251,10 +253,11 @@ LEVELS.forEach(function (l) {
   if (JSON.stringify(dups.sort()) !== JSON.stringify((DUOYIN_DUP[l] || []).slice().sort())) e4bad.push(l + ": trung=" + dups.join(","));
   dups.forEach(function (h) {
     const pys = [...new Set(cards.filter(function (c) { return c.han === h; }).map(function (c) { return c.pinyin; }))];
-    if (cnt[h] !== 2 || pys.length !== 2) e4bad.push(l + ":" + h + " x" + cnt[h] + " pinyin=" + pys.join(","));
+    const samePinyinOk = (SAME_PINYIN_DUP[l] || []).indexOf(h) >= 0;
+    if (cnt[h] !== 2 || (pys.length !== 2 && !(samePinyinOk && pys.length === 1))) e4bad.push(l + ":" + h + " x" + cnt[h] + " pinyin=" + pys.join(","));
   });
 });
-check("E4 trung han trong moi cap chi la 17 cap da am v227 (cung han, khac pinyin, dung 2 lan)", e4bad.length === 0, e4bad.join(" "));
+check("E4 trung han trong moi cap chi la 17 cap da am v227 + 10 cap HSK7 v327 (cung han, khac pinyin — tru 3 cap HSK7 cung pinyin, dung 2 lan)", e4bad.length === 0, e4bad.join(" "));
 // E5: the giu o bo som nhat; khong con ban sao o bo sau cung cap
 let e5bad = [];
 mergeLog.forEach(function (e) {
@@ -282,7 +285,7 @@ viMergedGroups.forEach(function (e) {
 const semiCards = allCards((byLvl.HSK1 || []).concat(byLvl.HSK2 || [], byLvl.HSK3 || [], byLvl.HSK4 || [], byLvl.HSK5 || []))
   .filter(function (c) { return (c.vi || "").indexOf("; ") !== -1; });
 check("E6 Vi merge dung (95 nhom viMerged + 11 don goc + 12 the N + 118 the moi v219 + 348 the moi v220 + 517 the moi v221 + 451 the moi v222 + 510 the moi v223 = 2309 the co '; ' + 484 gop vi L14 v284 = 2797; SUA 07/12 v286: 2797->2711 do S3-01) (SUA 06/12 v284 sau verifier vong 2: 2793 -> 2799, +6 the co '; ' do hop nhat vi (vi cu khong '; ' -> vi moi co '; '): 涨@375, 退票@121/@142, 头@196/@307, 打@369; SUA 05/12 v284 L14: 2309 -> 2793, 52 the (42 tu) gop vi; SUA 23/11 v243: 2100 -> 2309; SUA 21/11 v231: 2082 -> 2100); SUA 06/12 v285: 2799->2797 do quet dau cau v285-017: 2 vi mat '; ' (loi vi rong); SUA 07/12 v286 (4e): 2711->2713 do v284 (QĐ-0612-25(5)): 2 the 姓 zhVocab (set 30 HSK1 + set 277 HSK2) doi vi sang dang co '; '",
-  e6bad.length === 0 && viMergedGroups.length === 95 && semiCards.length === 2713, /* SUA 07/12 v286: 2797->2711 do G5-C S3-01 rut gon 86 vi co '; ' o HSK1-5 (13 nhom gop da kiem tung muc + lo 141+39 vi; co che nhu v214e E12); SUA 07/12 v286 (4e): 2711->2713 do v284, 2 the 姓 co '; ' */
+  e6bad.length === 0 && viMergedGroups.length === 95 && semiCards.length === 2717, /* SUA 29/12 v327: 2713->2717 do +4 the gop vi HSK7 moi co '; ': 和 HSK1, 粉丝 HSK5, 转机 HSK3, 自负 HSK3 */ /* SUA 07/12 v286: 2797->2711 do G5-C S3-01 rut gon 86 vi co '; ' o HSK1-5 (13 nhom gop da kiem tung muc + lo 141+39 vi; co che nhu v214e E12); SUA 07/12 v286 (4e): 2711->2713 do v284, 2 the 姓 co '; ' */
   "viMerged=" + viMergedGroups.length + " the '; '=" + semiCards.length + " loi vi=" + e6bad.slice(0, 3).join(" | "));
 // E7: col/ex/exv lay tu exSource (doi chieu literal goc)
 // SUA v216 dot 3 (NV1): restoration-aware — 71 the da khoi phuc col NEWCOL
@@ -410,7 +413,7 @@ const withUse = [];
   (s.cards || []).forEach(function (c) { if (c.use || c.err) withUse.push({ set: si, han: c.han, use: c.use, err: c.err, gfl: c.gfl !== undefined }); });
 });
 let e12bad = [];
-if (withUse.length !== 9650) e12bad.push("the co use/err=" + withUse.length + " != 9650"); /* SUA 14/12 v301 WR-ZH + DU-C-13: 5571->6573 (+1.000 the sau + 2 the moi 一千/一万; do that jsdom) */ /* SUA 24/12 v316: 6574 -> 9650 do WR-ZH dien use/err cho 3.636 the (sau ZH 9.650/9.650); do lai bang probe_fixD_counts.js, khop GA run 51508606514 (got 9650) */ /* SUA 09/12 v287 F-C L14: 5354->5571 (+217 the gan note use, err undefined; 5354+217=5571 — kiem chung bang probe jsdom tren cay nhap); SUA 07/12 v286: 5012->5354 (+342 = them 366 - bot 24, probe_v216e12b: 339 the moi chi co use xoan oc v231 + 27 cap use/err moi o 4b) */
+if (withUse.length !== 14346) e12bad.push("the co use/err=" + withUse.length + " != 14346"); /* SUA 29/12 v327: 9650->14346 do +4696 the HSK7 (dem use||err; use&&err = 14300) */ /* SUA 14/12 v301 WR-ZH + DU-C-13: 5571->6573 (+1.000 the sau + 2 the moi 一千/一万; do that jsdom) */ /* SUA 24/12 v316: 6574 -> 9650 do WR-ZH dien use/err cho 3.636 the (sau ZH 9.650/9.650); do lai bang probe_fixD_counts.js, khop GA run 51508606514 (got 9650) */ /* SUA 09/12 v287 F-C L14: 5354->5571 (+217 the gan note use, err undefined; 5354+217=5571 — kiem chung bang probe jsdom tren cay nhap); SUA 07/12 v286: 5012->5354 (+342 = them 366 - bot 24, probe_v216e12b: 339 the moi chi co use xoan oc v231 + 27 cap use/err moi o 4b) */
 remap.filter(function (r) { return r.action === "WINNER"; }).forEach(function (r) {
   /* SUA 14/12 v301 DU-C-13: the moi 一千 chen vao bo 19 vi tri 13 day cac the sau +1 — toa do remap o bo 19 tu card 13 tro di phai +1 khi tra (7 entry: 今天/点/分/现在/早上/晚上/中午; theo mau insertedBySet301 o test_v201). */
   const cardIdx12 = (r.newSet === 19 && r.newCard >= 13) ? r.newCard + 1 : r.newCard;
@@ -442,15 +445,19 @@ withUse.filter(function (x) { return !x.gfl; }).forEach(function (x) {
 const multiUse = Object.keys(useByKey).filter(function (k) {
   if (useByKey[k] <= 1) return false;
   const han = k.split(":").slice(1).join(":");
+  const cap = k.split(":")[0];
+  /* SUA 29/12 v327: lay pinyin cua TAT CA the cung han trong bo — ban cu chi lay the dau [0] nen 2 the cung han trong CUNG bo (10 cap HSK7 nam ke nhau trong 1 bo) bi gom ve 1 pinyin va bao sai oan. */
   const pys = [...new Set(withUse.filter(function (x) { return !x.gfl && ((hskByIdx[oldIdxOfNew(x.set)] || ((C.zhVocab || [])[x.set] || {}).hsk) + ":" + x.han) === k; }).map(function (x) {
     const s = (C.zhVocab || [])[x.set];
-    const c = s && (s.cards || []).filter(function (cc) { return cc.han === x.han && cc.gfl === undefined; })[0];
-    return c && c.pinyin;
-  }))];
-  return pys.length <= 1;
+    return (s.cards || []).filter(function (cc) { return cc.han === x.han && cc.gfl === undefined; }).map(function (cc) { return cc.pinyin; });
+  }).reduce(function (a, b) { return a.concat(b); }, []))];
+  if (pys.length > 1) return false;
+  /* SUA 29/12 v327: 3 cap HSK7 cung pinyin (麻/码/制服, khac tu loai + nghia — xem SAME_PINYIN_DUP) duoc co 2 the use/err. */
+  if ((SAME_PINYIN_DUP[cap] || []).indexOf(han) >= 0) return false;
+  return true;
 });
 if (multiUse.length) e12bad.push("(cap,han) co >1 the use/err: " + multiUse.slice(0, 3).join(","));
-check("E12 use/err remap dung: 9650 the; SUA 24/12 v316: 6574 -> 9650 do WR-ZH dien use/err cho 3.636 the (sau ZH 9.650/9.650); SUA 19/12 v308: 6573->6574 (+1 the 凳子 co use+err, A1e), winner dung text goc (tru 一百 err V12, tru 对不起 err v270 (e) — SUA 25/12 v318 GA-fix: err 对不起 viet lai theo GĐ2 v317 'duìbuqǐ — 不 đọc nhẹ (thanh nhẹ)' qua E12_FIX_ERR), superseded da het, 1 the/(cap,han) tru da am khac pinyin (SUA 01/12 v270: +对不起 err moi; SUA v268 V12: 5008 -> 5009; SUA 23/11 v243: 4166 -> 5008, +842 the GF moi deu co use+err; SUA 21/11 v231: 3900 -> 4166, +266 the lap deu co use+err; SUA 18/11 v219: 360 -> 640; SUA 19/11 v220: 640 -> 1168; SUA 19/11 v221: 1168 -> 1843; SUA 19/11 v222: 1843 -> 2565; SUA 19/11 v223: 2565 -> 3409; SUA 19/11 v224: 3409 -> 3860; SUA 21/11 v227: 3860 -> 3900 (+40 the da am moi)); SUA 04/12 v280: use/err ZH 5008/5009->5010/5011; SUA 06/12 v285: 5011->5012 do +1 the 第一 HSK2 co use+err (v285-044); SUA 14/12 v301 WR-ZH + DU-C-13: 5571->6573 (+1.000 the sau + 2 the moi 一千/一万); 7 entry WINNER bo 19 dich +1 do chen 一千 o card 13",
+check("E12 use/err remap dung: 14346 the (SUA 29/12 v327: 9650->14346 do +4696 the HSK7); SUA 24/12 v316: 6574 -> 9650 do WR-ZH dien use/err cho 3.636 the (sau ZH 9.650/9.650); SUA 19/12 v308: 6573->6574 (+1 the 凳子 co use+err, A1e), winner dung text goc (tru 一百 err V12, tru 对不起 err v270 (e) — SUA 25/12 v318 GA-fix: err 对不起 viet lai theo GĐ2 v317 'duìbuqǐ — 不 đọc nhẹ (thanh nhẹ)' qua E12_FIX_ERR), superseded da het, 1 the/(cap,han) tru da am khac pinyin (SUA 01/12 v270: +对不起 err moi; SUA v268 V12: 5008 -> 5009; SUA 23/11 v243: 4166 -> 5008, +842 the GF moi deu co use+err; SUA 21/11 v231: 3900 -> 4166, +266 the lap deu co use+err; SUA 18/11 v219: 360 -> 640; SUA 19/11 v220: 640 -> 1168; SUA 19/11 v221: 1168 -> 1843; SUA 19/11 v222: 1843 -> 2565; SUA 19/11 v223: 2565 -> 3409; SUA 19/11 v224: 3409 -> 3860; SUA 21/11 v227: 3860 -> 3900 (+40 the da am moi)); SUA 04/12 v280: use/err ZH 5008/5009->5010/5011; SUA 06/12 v285: 5011->5012 do +1 the 第一 HSK2 co use+err (v285-044); SUA 14/12 v301 WR-ZH + DU-C-13: 5571->6573 (+1.000 the sau + 2 the moi 一千/一万); 7 entry WINNER bo 19 dich +1 do chen 一千 o card 13",
   e12bad.length === 0, e12bad.slice(0, 5).join(" | "));
 // E13: hsk15_unique_words.txt khop dung kho HSK1-5 sau don
 const wordList = fs.readFileSync(path.join(BASE, "hsk15_unique_words.txt"), "utf8").trim().split("\n");

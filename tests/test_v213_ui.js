@@ -47,19 +47,20 @@ function countSub(s, sub) { return s.split(sub).length - 1; }
 check("0.1 khong co chuoi cam trong index.html", htmlSrc.indexOf("Wav2Vec"+"2") < 0);
 
 /* ---- A. Viec 1: bang HSK moi + lat cat (source + chay that) ---- */
-check("A1 bang HSK moi {40,60,80,100,100,101} co o ca 3 cho",
-  countSub(htmlSrc, "{ 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101 }") >= 3,
-  "count=" + countSub(htmlSrc, "{ 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101 }"));
+check("A1 bang HSK moi: dang 6 cap {40,60,80,100,100,101} con 2 cho (hub cu HSK1-6: zhFull + zt) + dang 7 cap {40,60,80,100,100,101,7:91} 1 cho (hub HSK7) (SUA 29/12 v327: hub HSK7 tach rieng, return truoc hub cu nen 2 bang cu khong can them 7:91)",
+  countSub(htmlSrc, "{ 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101 }") === 2 && countSub(htmlSrc, "{ 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101, 7: 91 }") === 1,
+  "old=" + countSub(htmlSrc, "{ 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101 }") + " new=" + countSub(htmlSrc, "{ 1: 40, 2: 60, 3: 80, 4: 100, 5: 100, 6: 101, 7: 91 }"));
 check("A2 khong con bang cu {40,60,70,70,72,82}", htmlSrc.indexOf("{ 1: 40, 2: 60, 3: 70, 4: 70, 5: 72, 6: 82 }") < 0);
 check("A3 the thi thu HSK2/HSK3 dung text moi (source + render that) (SUA v214: HSK1-6 du cau, bo 'HSK4-6 la ban rut gon')",
-  htmlSrc.indexOf("HSK1–6 đủ câu theo hệ 6 cấp cũ (HSK 2.0) (40, 60, 80, 100, 100 và 101 câu)") >= 0 /* SUA v268 V10: bo "theo đề mẫu HSK 3.0" */
+  htmlSrc.indexOf("HSK1–6 đủ câu theo hệ 6 cấp cũ (HSK 2.0) (40, 60, 80, 100, 100 và 101 câu; không có phần Nói, HSKK riêng)") >= 0 /* SUA v268 V10: bo "theo đề mẫu HSK 3.0"; SUA 29/12 v327: cau them ghi chu HSKK + noi HSK 7-9 du 91 cau ban B */
+  && htmlSrc.indexOf("HSK 7–9 đủ 91 câu theo đề mẫu chính thức HSK 3.0 (bản B") >= 0
   && htmlSrc.indexOf("HSK4–6 là bản rút gọn") < 0
   && htmlSrc.indexOf("(đủ câu: Nghe ' + mm2.listen.n + ' + Đọc ' + mm2.read.n + ')") >= 0
   && htmlSrc.indexOf("(đủ câu: Nghe ' + mm3.listen.n + ' + Đọc ' + mm3.read.n + ' + Viết ' + mm3.write.n + ' câu)") >= 0);
 {
   const w = loadWindow();
   setTrack(w, "zh");
-  const slices = [[1, 20, 20, 0, 40], [2, 35, 25, 0, 60], [3, 40, 30, 10, 80], [4, 45, 40, 15, 100], [5, 45, 45, 10, 100], [6, 50, 50, 1, 101]]; /* SUA v214: HSK4 92->100, HSK5 94->100, HSK6 90->101 */
+  const slices = [[1, 20, 20, 0, 40], [2, 35, 25, 0, 60], [3, 40, 30, 10, 80], [4, 45, 40, 15, 100], [5, 45, 45, 10, 100], [6, 50, 50, 1, 101], [7, 40, 40, 2, 91]]; /* SUA 29/12 v327: +HSK7 Nghe 40/Doc 40/Viet 2 = 91 ban B; SUA v214: HSK4 92->100, HSK5 94->100, HSK6 90->101 */
   slices.forEach(function (s) {
     const r = w.eval("zhMockBuild(" + s[0] + ")");
     check("A4 zhMockBuild HSK" + s[0] + " = Nghe " + s[1] + " + Doc " + s[2] + " + Viet " + s[3] + " = " + s[4],

@@ -135,7 +135,7 @@ console.log("\n== A: dữ liệu 8 bộ mới ==");
   const { w } = loadWindow();
   const zv = w.eval("__TEST_CONTENT.zhVocab");
   /* PHA 3: 18 -> 27 bo (them 9 bo that: HSK1 5 + HSK2 2 + HSK3 2, probe). */
-  check("A1 tong 441 bo zhVocab (SUA 30/10 dot expand5: 70 + 21 bo; SUA 02/11 dot (e1): +9 bo; SUA 03/11 dot (e2): +34 bo; SUA v213 17/11: +10 bo HSK6; SUA v213: 271 -> 281; SUA v214: 281 -> 289, +8 bo HSK6; SUA 18/11 v219: 289 -> 303, +14 bo HSK1; SUA 19/11 v220: 303 -> 330, +27 bo HSK2; SUA 19/11 v221: 330 -> 364, +34 bo HSK3; SUA 19/11 v222: 364 -> 401, +37 bo HSK4; SUA 19/11 v223: 401 -> 444, +43 bo HSK5; SUA 19/11 v224: 444 -> 467, +23 bo HSK6); SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the)", zv.length === 441, "found " + zv.length); /* SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the) */
+  check("A1 tong 561 bo zhVocab (SUA 30/10 dot expand5: 70 + 21 bo; SUA 02/11 dot (e1): +9 bo; SUA 03/11 dot (e2): +34 bo; SUA v213 17/11: +10 bo HSK6; SUA v213: 271 -> 281; SUA v214: 281 -> 289, +8 bo HSK6; SUA 18/11 v219: 289 -> 303, +14 bo HSK1; SUA 19/11 v220: 303 -> 330, +27 bo HSK2; SUA 19/11 v221: 330 -> 364, +34 bo HSK3; SUA 19/11 v222: 364 -> 401, +37 bo HSK4; SUA 19/11 v223: 401 -> 444, +43 bo HSK5; SUA 19/11 v224: 444 -> 467, +23 bo HSK6); SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the)", zv.length === 561, "found " + zv.length); /* SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the) */ /* SUA 29/12 v327: HSK7 */
   const hsk2 = zv.filter((s) => s.hsk === "HSK2");
   const hsk3 = zv.filter((s) => s.hsk === "HSK3");
   /* PHA 3: HSK2 4 -> 6, HSK3 4 -> 6 (moi cap them 2 bo that, probe). */
@@ -253,7 +253,7 @@ console.log("\n== D: bản đồ chặng 2-3 ==");
   openAllLazy(w, "zh"); /* v170 N3: nut bo tu o chang nap luoi */
   const appTxt = txt(w, "#app") || "";
   /* SUA 28/10 (dot trung T-V3): ban do co 28 duong vao bo tu (1 khoi dong + 27 zhVocab, gom 5 bo HSK1). */
-  check("D1 ban do co 442 duong vao bo tu (SUA 21/11 v230: 474->442 do gop) (SUA 30/10 dot expand10: 1 khoi dong + 228 zhVocab; SUA 02/11 dot (e1): 1 khoi dong + 237 zhVocab; SUA 03/11 dot (e2): 1 khoi dong + 271 zhVocab; SUA v213 17/11: 1 khoi dong + 281 zhVocab; SUA v213: 272 -> 282; SUA 18/11 v219: 1 khoi dong + 303 zhVocab do +14 bo HSK1; SUA 19/11 v220: 1 khoi dong + 330 zhVocab do +27 bo HSK2; SUA 19/11 v221: 1 khoi dong + 364 zhVocab do +34 bo HSK3; SUA 19/11 v222: 1 khoi dong + 401 zhVocab do +37 bo HSK4; SUA 19/11 v223: 1 khoi dong + 444 zhVocab do +43 bo HSK5; SUA 19/11 v224: 1 khoi dong + 467 zhVocab do +23 bo HSK6); SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the)", qa(w, "[data-zhset]").length === 442 /* SUA 21/11 v230 */,
+  check("D1 ban do co 562 duong vao bo tu (SUA 29/12 v327: 442->562 do +120 bo HSK 7-9; SUA 21/11 v230: 474->442 do gop) (SUA 30/10 dot expand10: 1 khoi dong + 228 zhVocab; SUA 02/11 dot (e1): 1 khoi dong + 237 zhVocab; SUA 03/11 dot (e2): 1 khoi dong + 271 zhVocab; SUA v213 17/11: 1 khoi dong + 281 zhVocab; SUA v213: 272 -> 282; SUA 18/11 v219: 1 khoi dong + 303 zhVocab do +14 bo HSK1; SUA 19/11 v220: 1 khoi dong + 330 zhVocab do +27 bo HSK2; SUA 19/11 v221: 1 khoi dong + 364 zhVocab do +34 bo HSK3; SUA 19/11 v222: 1 khoi dong + 401 zhVocab do +37 bo HSK4; SUA 19/11 v223: 1 khoi dong + 444 zhVocab do +43 bo HSK5; SUA 19/11 v224: 1 khoi dong + 467 zhVocab do +23 bo HSK6); SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the)", qa(w, "[data-zhset]").length === 562 /* SUA 21/11 v230 */,
     "found " + qa(w, "[data-zhset]").length); /* SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the) */
   check("D2 ban do khong con nut cau noi data-zhbridge", qa(w, "[data-zhbridge]").length === 0,
     "found " + qa(w, "[data-zhbridge]").length);
@@ -281,8 +281,9 @@ console.log("\n== E: session target chặng 2-3 ==");
     JSON.stringify(t2 && { title: t2.title, type: t2.type, lesson: t2.lesson }));
   w.eval("state.zhEntryPlaced = {stage: 3, score: 7, total: 10, at: Date.now()}");
   const t3 = w.eval("zhSessionTarget()");
-  check("E2 xep chang 3: session target la bo HSK3 dau tien (Hoc tap va cong viec), khong nhan hoc noi",
-    t3 && t3.lesson && t3.lesson.type === "zhVocab" && t3.title.includes("Học tập và công việc")
+  /* SUA 29/12 v327: session target chang 3 doi tu bo tu vung dau (Hoc tap va cong viec) sang muc ngu phap dau (把) — do +5 muc ngu phap cap 3 (83->88) lam doi vong pha (R 83->88) + cluster tinh lai theo mid.length moi (cache ZH_STAGE_CLUSTER_ORDER khong co khoa moi), chum dau bat dau bang ngu phap theo hang L-10 (Ngu phap truoc); du lieu moi dung, thuat toan dung — chi doi thu tu buoc dau chang. Ghi ro de Linh lat lai neu muon giu tu vung truoc. */
+  check("E2 xep chang 3: session target la muc ngu phap dau (把), khong nhan hoc noi (SUA 29/12 v327: truoc day la bo HSK3 dau tien Hoc tap va cong viec)",
+    t3 && t3.lesson && t3.lesson.type === "zhGram" && t3.title.includes("把")
     && !(t3.type || "").includes("học nối") && (t3.type || "").includes("chặng 3"),
     JSON.stringify(t3 && { title: t3.title, type: t3.type, lesson: t3.lesson }));
   w.eval("state.zhEntryPlaced = {stage: 2, score: 5, total: 10, at: Date.now()}");

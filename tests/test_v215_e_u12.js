@@ -185,7 +185,7 @@ function dstr(w, n) { return w.eval("addDaysStr(todayStr(), " + n + ")"); }
     const sbars = chartBars(w);
     const p0 = sbars.filter(b => b.label === "Pinyin")[0];
     check("E4 ZH cột Pinyin = 5/" + w.eval("ZH_PH_STEPS.length"), !!p0 && p0.value === 5 && p0.total === w.eval("ZH_PH_STEPS.length"), JSON.stringify(p0));
-    check("E5 ZH có đủ 7 cột chặng (Pinyin + HSK 1-6)", sbars.length === 7, JSON.stringify(sbars.map(b => b.label)));
+    check("E5 ZH có đủ 8 cột chặng (Pinyin + HSK 1-7) (SUA 29/12 v327: 7->8 do +chặng 7)", sbars.length === 8, JSON.stringify(sbars.map(b => b.label)));
   }
 
   console.log("\n== F: TC fixture — lỗi đã sửa xong KHÔNG đếm được, không bịa ==");

@@ -144,7 +144,7 @@ function wrongChoiceEn(w, setIdx, pos, step) {
 
 (async function () {
   /* ---------- C0: cache ---------- */
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v333 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v339"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v333 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v340"') >= 0);
   check("C0b sw.js KHONG con ielts-cache-v169", swSrc.indexOf("ielts-cache-v169") < 0);
 
   /* ---------- A: Trang chu — N1 + L1 + V13 (ca 4 track) ---------- */
@@ -281,7 +281,7 @@ function wrongChoiceEn(w, setIdx, pos, step) {
     const nodes = qa(w, "#app .path-node").length;
     check("ZH map N3: nut buoc trong DOM < 319 (SUA 05/12 v283: 316->318 do +2 nut chang 4 (1 Noi + 1 Nhap vai van hoa s4-duanwujie), nang nguong 317->319 — do that bang jsdom; SUA 01/12 v270: 313->316 do +3 nut chang 1, nang nguong 314->317; 7 Pinyin + 135 chang 1 + 173 chang 2 + 1 cup = 316 — do that bang jsdom; SUA 01/12 v269: 312->313 do +1 nut gateway Pinyin, nang nguong 313->314; SUA 29/11 v268 L11+L16: 309->312 do +3 bai van hoa Tra chang 1, nang nguong 310->313; truoc 623; SUA v218: 7 Pinyin + 112 chang 1 + 137 chang 2 + 1 cup = 257 — tang do +25/+51 buoc ngu phap moi, lazy chang 3-6 van giu; SUA 21/11 v227: 7 Pinyin + 127 chang 1 + 165 chang 2 + 1 cup = 300, nang nguong 300 -> 310)", nodes < 319, "n=" + nodes);
     const lazy = qa(w, "#app [data-zhlazy]").length;
-    check("ZH map N3: co 6 details lazy (chặng sau chua nap) (SUA 13/12 v300 N5: 4->6 do +6 details phan xa)", lazy === 6, "n=" + lazy);
+    check("ZH map N3: co 7 details lazy (chặng sau chua nap) (SUA 29/12 v327: 6->7 do +chặng 7; SUA 13/12 v300 N5: 4->6 do +6 details phan xa)", lazy === 7, "n=" + lazy);
     const a = appTxt(w);
     check("ZH map L7: tom tat 'Các bước học (N)' co tong trong ngoac", /Các bước học\s*\(\d+\)/.test(a));
     const hskk = qa(w, "#app section.card, #app .card").find((s) => { const h = s.querySelector("h3"); return h && norm(h.textContent).indexOf("HSKK") >= 0; });

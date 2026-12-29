@@ -151,9 +151,15 @@ check("H6 CEFR: TP_STAGES CO truong cefr (Dưới A1..C2) + tpStageCefr 0..7 the
   const over = C.grammar.map((x, i) => ({ i, t: x.title, w: wordCount(x.explain) })).filter(x => x.w > 180);
   check("I1 EN explain >180 tu: 0 muc (SUA 18/12 v306: 3 muc (idx 44,48,49) -> 0 — v300 vong 2 viet lai explain kieu QT-23 rut ngan; do bang probe_v254.js: dai nhat 180 tu, idx 44/48/49 con 101/85/81 tu)", over.length === 0 && over.map(x => x.i).join(",") === "", JSON.stringify(over.map(x => x.i + ":" + x.w))); /* SUA 28/11 v266 E13: 12 muc C2 #149-160 rut <=180 tu (341 -> <=180); chi con 44,48,49 */
   check("I2 EN explain dai nhat 180 tu (SUA 18/12 v306: 224->180 — explain idx44 viet lai ngan gon 'Nhớ lại chuyện hôm qua nhé...'; do bang probe_v254.js)", Math.max(...C.grammar.map(x => wordCount(x.explain))) === 180); /* SUA 28/11 v266 E13: dai nhat cu 341 (#149) -> 224 (#44) */
-  for (const [g, field, max] of [["ZH_GRAMMAR", "rule", 133], ["TC_GRAMMAR", "rule", 115]]) { /* SUA 26/11 v257: TC rule dai nhat 93 -> 115 tu (idx 33 lam day + sua SAI; probe v257 25/0) */
+  for (const [g, field, max] of [["TC_GRAMMAR", "rule", 115]]) { /* SUA 26/11 v257: TC rule dai nhat 93 -> 115 tu (idx 33 lam day + sua SAI; probe v257 25/0) */
     const arr = ev(g);
     check("I3 " + g + " khong muc nao >180 tu (max " + max + ")", arr.filter(x => wordCount(x[field]) > 180).length === 0 && Math.max(...arr.map(x => wordCount(x[field]))) === max);
+  }
+  { /* SUA 29/12 v327: ZH tach rieng khoi loop (tien le TP I3) — dung 13 muc rule >180 tu, deu co y: 9 muc cu do partial them ruleAdd (HSK 3.0), 4 muc moi hsk25- la muc liet ke dai (474: 35 pho tu cach thuc). Ghi dung tap + so tu tung muc; muc moi vuot 180 se FAIL. Max 589 (hsk25-474). */
+    const arr = ev("ZH_GRAMMAR");
+    const over = arr.map((x, i) => ({ i, id: x.id, w: wordCount(x.rule) })).filter((x) => x.w > 180);
+    const want = [["zh17g-fangwei", 216], ["zh19g-lianci-wen", 193], ["zh19g-zhuci-wen", 303], ["v218-l3-01", 214], ["v218-l3-02", 191], ["v218-l5-05", 511], ["v218-l6-04", 271], ["v218-l6-05", 218], ["v244-l3-47", 224], ["hsk25-467", 186], ["hsk25-470", 273], ["hsk25-472", 206], ["hsk25-474", 589]];
+    check("I3 ZH_GRAMMAR dung 13 muc rule >180 tu (SUA 29/12 v327: 9 muc cu +ruleAdd partial, 4 muc hsk25- liet ke; max 589)", JSON.stringify(over.map((x) => [x.id, x.w])) === JSON.stringify(want) && Math.max(...arr.map((x) => wordCount(x.rule))) === 589, "over=" + JSON.stringify(over));
   }
   { /* SUA 05/12 v284: TP tach rieng khoi loop — dung 2 muc >180 tu do lam day CO Y (v284-26: idx 216 vi tri tu hoi in-situ 187 tu; idx 228 dinh ngu 3 thi + -던 240 tu, DOI_CHIEU_TP pos100/206 xac nhan du sau dung chuan); cac muc con lai van <=180 tu, dai nhat trong so do la idx 218 (162 tu). */
     const arr = ev("TP_GRAMMAR");
@@ -175,7 +181,7 @@ check("J1 'Vi du truoc' tong 564 lan (cn 502 + content.js 45 + index 17) (SUA 23
 {
   const nc = stripBlockComments(cnSrc);
   const tang = (nc.match(/tầng 1/g) || []).length;
-  check("J5 content-new 'tầng 1' (17) deu la noi dung bai hoc (tang nha), khong phai thuat ngu cham (SUA 23/12 v315 F3: 19 -> 17 do dich 2 phuong an luyen P7 sang tieng Anh ('Ở tầng 1.' -> 'On the first floor.'): cau Buu tiec + cau Phong hop van phong moi; SUA 23/12 v315 F1: 21 -> 19 do dich 2 phuong an P2 mock sang tieng Anh ('Ở tầng 1.' -> 'On the first floor.'): cau May in m0 + cau Phong trong m600; SUA 19/12 v308: 17 -> 21 do Đợt A them 4 cho trong bai Nghe/Doc TC-TP moi (van phong/thu vien), da kiem tay tung cho — deu la noi dung bai hoc; SUA 04/12 v278: 16 -> 17, +1 la phuong an IBT1_L (phong hop tang 1, nhieu cho cau hoi tang 3); SUA 02/12 v272 R: 17 -> 16 do viet lai TP_MOCK2_R, bo phuong an cu 'Chờ ở sảnh tầng 1'; SUA 28/11 v264: 10 -> 11; SUA 29/11 v268: 11 -> 17, +6 deu la noi dung bai hoc: H4 doan van thu vien x2 + why x1, LISTEN scriptv chuyen phong/trien lam x3)", tang === 17 && cnSrc.includes("Xuống tầng 1"));
+  check("J5 content-new 'tầng 1' (19) deu la noi dung bai hoc (SUA 29/12 v327: 17->19 do +2 cho: phuong an phong tang 1 (partial) + tang 1 bao tang (mock HSK7), deu la noi dung bai hoc (tang nha), khong phai thuat ngu cham (SUA 23/12 v315 F3: 19 -> 17 do dich 2 phuong an luyen P7 sang tieng Anh ('Ở tầng 1.' -> 'On the first floor.'): cau Buu tiec + cau Phong hop van phong moi; SUA 23/12 v315 F1: 21 -> 19 do dich 2 phuong an P2 mock sang tieng Anh ('Ở tầng 1.' -> 'On the first floor.'): cau May in m0 + cau Phong trong m600; SUA 19/12 v308: 17 -> 21 do Đợt A them 4 cho trong bai Nghe/Doc TC-TP moi (van phong/thu vien), da kiem tay tung cho — deu la noi dung bai hoc; SUA 04/12 v278: 16 -> 17, +1 la phuong an IBT1_L (phong hop tang 1, nhieu cho cau hoi tang 3); SUA 02/12 v272 R: 17 -> 16 do viet lai TP_MOCK2_R, bo phuong an cu 'Chờ ở sảnh tầng 1'; SUA 28/11 v264: 10 -> 11; SUA 29/11 v268: 11 -> 17, +6 deu la noi dung bai hoc: H4 doan van thu vien x2 + why x1, LISTEN scriptv chuyen phong/trien lam x3)", tang === 19 && cnSrc.includes("Xuống tầng 1"));
 }
 
 /* ---------- K. MAU THUAN NOI BO: TRUNG TU KHAC PHIEN AM/NGHIA ---------- */

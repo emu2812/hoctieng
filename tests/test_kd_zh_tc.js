@@ -104,7 +104,7 @@ function curLessonStr() { try { return JSON.stringify(w.eval("curLesson")); } ca
   // --- ZH roadmap: 6 chang HSK ---
   clickTab("roadmap"); await sleep(80);
   const zhRoad = appText();
-  check("KD-zh-roadmap-6", ev("ZH_STAGES.length") === 6, "ZH_STAGES=" + ev("ZH_STAGES.length"));
+  check("KD-zh-roadmap-7 (SUA 29/12 v327: 6->7 do +chang 7 HSK 7-9)", ev("ZH_STAGES.length") === 7, "ZH_STAGES=" + ev("ZH_STAGES.length"));
   ["HSK 1", "HSK 2", "HSK 3", "HSK 4", "HSK 5", "HSK 6"].forEach(function (h) {
     check("KD-zh-roadmap-" + h.replace(" ", ""), zhRoad.indexOf(h) >= 0, "ban do co " + h);
   });

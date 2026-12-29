@@ -365,8 +365,8 @@ function sectionByH3(w, h3txt) {
   check("15a Cup EN: Da qua 0/14 kiem tra cuoi chuong (SUA 20/11 v225: +1 chuong Band 8,5 moi)", txt(wen, "#mapCupBtn").indexOf("Đã qua 0/14 kiểm tra cuối chương") >= 0);
   const wzh = loadWindow(); toTrack(wzh, "zh");
   wzh.eval("go('roadmap')");
-  check("15b Cup ZH: Da qua 0/6 kiem tra cuoi chang", txt(wzh, "#zhMapCupBtn").indexOf("Đã qua 0/6 kiểm tra cuối chặng") >= 0, txt(wzh, "#zhMapCupBtn").replace(/\s+/g, " "));
-  check("15c Cup ZH ghi Lo trinh HSK · 6 chang", txt(wzh, "#zhMapCupBtn").indexOf("Lộ trình HSK · 6 chặng") >= 0);
+  check("15b Cup ZH: Da qua 0/7 kiem tra cuoi chang (SUA 29/12 v327: 0/6->0/7 do them chang 7 HSK 7-9)", txt(wzh, "#zhMapCupBtn").indexOf("Đã qua 0/7 kiểm tra cuối chặng") >= 0, txt(wzh, "#zhMapCupBtn").replace(/\s+/g, " "));
+  check("15c Cup ZH ghi Lo trinh HSK · 7 chang (SUA 29/12 v327: 6->7 chang)", txt(wzh, "#zhMapCupBtn").indexOf("Lộ trình HSK · 7 chặng") >= 0);
   const wtc = loadWindow(); toTrack(wtc, "tc");
   wtc.eval("go('roadmap')");
   check("15d Cup TC: Da qua 0/6 kiem tra cuoi chang (SUA 19/12 v308: 0/4->0/6 do TC 4->6 chang)", txt(wtc, "#tcMapCupBtn").indexOf("Đã qua 0/6 kiểm tra cuối chặng") >= 0, txt(wtc, "#tcMapCupBtn").replace(/\s+/g, " "));
@@ -376,7 +376,7 @@ function sectionByH3(w, h3txt) {
   // Mo phong tien trinh: cup dem dung so kiem tra da qua
   const wzh2 = loadWindow(); toTrack(wzh2, "zh");
   wzh2.eval("state.zhChapterTestDone = {1: true, 3: true}; saveState(); go('roadmap');");
-  check("15f Cup ZH dem dung 2/6 khi qua 2 chang", txt(wzh2, "#zhMapCupBtn").indexOf("Đã qua 2/6 kiểm tra cuối chặng") >= 0, txt(wzh2, "#zhMapCupBtn").replace(/\s+/g, " "));
+  check("15f Cup ZH dem dung 2/7 khi qua 2 chang (SUA 29/12 v327: 2/6->2/7 do ZH 6->7 chang)", txt(wzh2, "#zhMapCupBtn").indexOf("Đã qua 2/7 kiểm tra cuối chặng") >= 0, txt(wzh2, "#zhMapCupBtn").replace(/\s+/g, " "));
   const wtc2 = loadWindow(); toTrack(wtc2, "tc");
   wtc2.eval("state.tcDone = {c0: true, c2: true}; saveState(); go('roadmap');");
   check("15g Cup TC dem dung 2/6 khi qua 2 chang (SUA 19/12 v308: 2/4->2/6 do TC 4->6 chang)", txt(wtc2, "#tcMapCupBtn").indexOf("Đã qua 2/6 kiểm tra cuối chặng") >= 0, txt(wtc2, "#tcMapCupBtn").replace(/\s+/g, " "));
@@ -386,7 +386,7 @@ function sectionByH3(w, h3txt) {
 }
 
 /* ---- 16. Cache bump ---- */
-check("16 sw.js CACHE_VERSION len ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v339"') >= 0);
+check("16 sw.js CACHE_VERSION len ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v340"') >= 0);
 
 console.log("\nTONG NUMBERS v96: " + pass + " PASS, " + fail + " FAIL");
 if (failures.length) console.log("FAILURES: " + failures.join(" | "));

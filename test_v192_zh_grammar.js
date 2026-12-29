@@ -78,7 +78,7 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v339"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v340"') >= 0);
   check("A2 không còn ielts-cache-v191 trong sw.js", swSrc.indexOf("ielts-cache-v191") < 0);
   const noW2v = ["index.html", "sw.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 3 file", noW2v);
@@ -87,11 +87,11 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
   const w = loadWindow();
   check("B0 eval không lỗi", !w.__evalErr, w.__evalErr);
   const G = w.__ZHG;
-  check("B1 ZH_GRAMMAR.length = 428 (181 v217 + 242 v218 + 5 v244; SUA v218: +242 muc GF0025-2021 cap 1-6; SUA 23/11 v244: +5 muc moi)", G.length === 428, "got " + G.length);
+  check("B1 ZH_GRAMMAR.length = 543 (181 v217 + 242 v218 + 5 v244 + 115 v327 HSK 3.0; SUA 29/12 v327: 428->543); SUA v218: +242 muc GF0025-2021 cap 1-6; SUA 23/11 v244: +5 muc moi)", G.length === 543, "got " + G.length);
   const quizTotal = G.reduce((n, g) => n + (g.quiz || []).length, 0);
-  check("B2 tổng quiz = 2696 (1087 v217 + 1452 v218 + 30 v244 + 108 cau them v244 + 19 cau them v255) (SUA 25/11 v255: +19 cau appendQuiz L4)", quizTotal === 2696, "got " + quizTotal);
+  check("B2 tổng quiz = 3047 (2696 cu + 287 cau 115 muc HSK 7-9 moi + 64 cau partial them vao muc cu) (SUA 29/12 v327: 2696->3047; SUA 25/11 v255: +19 cau appendQuiz L4)", quizTotal === 3047, "got " + quizTotal);
   const exTotal = G.reduce((n, g) => n + (g.examples || []).length, 0);
-  check("B3 tổng ví dụ = 1854 (726 v217 + 968 v218 + 128 cau them v244 + 32 cau them v255) (SUA 23/11 v244: +128 vi du do FIX them; SUA 25/11 v255: +32 vi du appendExamples L4)", exTotal === 1854, "got " + exTotal);
+  check("B3 tổng ví dụ = 2312 (1854 cu + 458 vi du moi: 115 muc HSK 7-9 + partial them vao muc cu) (SUA 29/12 v327: 1854->2312; SUA 23/11 v244: +128 vi du do FIX them; SUA 25/11 v255: +32 vi du appendExamples L4)", exTotal === 2312, "got " + exTotal);
   const wB = loadWindow(null, resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v192-pre", "content-new.js")));
   check("B4 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const GB = wB.__ZHG;
@@ -139,8 +139,10 @@ function sameItem204(a, b) {
   const V244_QUIZ_MORE = new Set(["zh18g-he-gen", "zh18g-dou-ye", "zh18g-zhengfan", "zh18g-wenju", "zh18g-duojiu", "zh18g-chao-xiang", "zh18g-pinlu-fuci", "zh18g-ge-mei-renhe", "zh18g-huxiang-jinliang-qinzi", "zh18g-qianzhui-houzhui", "zh18g-zicong-you-congqi", "zh18g-sheido-shenmedou", "zh18g-chengdu-fuci4", "zh18g-conger-jia-shang-yidan", "zh18g-guding-duanyu", "zh18g-jieci-mudi-pai-chu"]);
   /* SUA 25/11 v255: tru 2 muc FIX them quiz (7 cau, hop le, kiem o probe v255). */
   const V255_QUIZ_MORE = new Set(["zh18g-jieliangle", "zh18g-shi-rang-jiao"]);
-  const badQuizN = NEW.filter(g => (g.quiz || []).length !== 6 && g.id !== "zh18g-jieguo-buyu-gaoji" && !V244_QUIZ_MORE.has(g.id) && !V255_QUIZ_MORE.has(g.id));
-  check("C2 74/74 mục mới đủ 6 câu quiz (SUA v213: tru zh18g-jieguo-buyu-gaoji co 7 cau; SUA 23/11 v244: tru 16 muc FIX them quiz; SUA 25/11 v255: tru 2 muc FIX them quiz)", badQuizN.length === 0, badQuizN.map(g => g.id).join(","));
+  /* SUA 29/12 v327: tru 5 muc partial them quiz 6->8 cau (hop le, kiem o probe v327: moi cau du q/o/a/why, C3 PASS). */
+  const V327_QUIZ_MORE = new Set(["zh18g-dashu", "zh18g-dagai-kongpa-dangran-qishi", "zh18g-liheci", "zh18g-jiang-you", "zh18g-guoyu-youqi-shaowei"]);
+  const badQuizN = NEW.filter(g => (g.quiz || []).length !== 6 && g.id !== "zh18g-jieguo-buyu-gaoji" && !V244_QUIZ_MORE.has(g.id) && !V255_QUIZ_MORE.has(g.id) && !V327_QUIZ_MORE.has(g.id));
+  check("C2 74/74 mục mới đủ 6 câu quiz (SUA v213: tru zh18g-jieguo-buyu-gaoji co 7 cau; SUA 23/11 v244: tru 16 muc FIX them quiz; SUA 25/11 v255: tru 2 muc FIX them quiz; SUA 29/12 v327: tru 5 muc partial them quiz 6->8 cau)", badQuizN.length === 0, badQuizN.map(g => g.id).join(","));
   const badQ = [];
   NEW.forEach(g => (g.quiz || []).forEach((qq, i) => { if (!qq.q || !qq.o || qq.o.length < 3 || qq.a == null || qq.a < 0 || qq.a >= qq.o.length || !qq.why) badQ.push(g.id + "#" + i); }));
   check("C3 445/445 câu quiz: >=3 lựa chọn + đáp án trong khoảng + why (SUA v213: 444 -> 445 do muc 112 them 1 cau)", badQ.length === 0, badQ.slice(0, 5).join(","));
