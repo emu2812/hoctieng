@@ -79,7 +79,7 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341", swSrc.indexOf('"ielts-cache-v341"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", swSrc.indexOf('"ielts-cache-v342"') >= 0);
   check("A2 không còn ielts-cache-v193 trong sw.js", swSrc.indexOf("ielts-cache-v193") < 0);
   const noW2v = ["index.html", "sw.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 3 file", noW2v);
@@ -90,9 +90,9 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
   const G = w.__ZHG;
   check("B1 ZH_GRAMMAR.length = 543 (181 v217 + 242 v218 + 5 v244 + 115 v327 HSK 3.0; SUA 29/12 v327: 428->543); SUA v218: +242 muc GF0025-2021 cap 1-6; SUA 23/11 v244: +5 muc moi)", G.length === 543, "got " + G.length);
   const quizTotal = G.reduce((n, g) => n + (g.quiz || []).length, 0);
-  check("B2 tổng quiz = 3047 (2696 cu + 287 cau 115 muc HSK 7-9 moi + 64 cau partial them vao muc cu) (SUA 29/12 v327: 2696->3047; SUA 25/11 v255: +19 cau appendQuiz L4)", quizTotal === 3047, "got " + quizTotal);
+  check("B2 tổng quiz = 3450 (2696 cu + 287 cau 115 muc HSK 7-9 moi + 64 cau partial them vao muc cu + 403 cau A2 v329) (SUA 30/12 v329: 3047->3450 do +403 quiz A2 (115 mục hsk25- lên 6 quiz/mục); SUA 29/12 v327: 2696->3047; SUA 25/11 v255: +19 cau appendQuiz L4)", quizTotal === 3450, "got " + quizTotal);
   const exTotal = G.reduce((n, g) => n + (g.examples || []).length, 0);
-  check("B3 tổng ví dụ = 2312 (1854 cu + 458 vi du moi: 115 muc HSK 7-9 + partial them vao muc cu) (SUA 29/12 v327: 1854->2312; SUA 23/11 v244: +128 vi du do FIX them; SUA 25/11 v255: +32 vi du appendExamples L4)", exTotal === 2312, "got " + exTotal);
+  check("B3 tổng ví dụ = 2334 (1854 cu + 458 vi du moi: 115 muc HSK 7-9 + partial them vao muc cu + 22 vi du A2 v329) (SUA 30/12 v329: 2312->2334 do +22 vi du A2 (115 mục hsk25- lên ≥3 ví dụ/mục); SUA 29/12 v327: 1854->2312; SUA 23/11 v244: +128 vi du do FIX them; SUA 25/11 v255: +32 vi du appendExamples L4)", exTotal === 2334, "got " + exTotal);
   const wB = loadWindow(null, resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v194-pre", "content-new.js")));
   check("B4 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const GB = wB.__ZHG;

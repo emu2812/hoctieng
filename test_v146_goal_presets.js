@@ -81,8 +81,8 @@ function setInput(w, v) { const el = w.document.querySelector("#goalInp"); el.va
     idxSrc.indexOf('id="goalInp"') >= 0 && idxSrc.indexOf('min="10" max="180"') >= 0 && idxSrc.indexOf('min="15" max="180"') < 0);
   check("A4-preset noi day setGoal qua $$(\".goalPreset\")",
     idxSrc.indexOf('$$(".goalPreset")') >= 0 && idxSrc.indexOf("setGoal(+b.dataset.goal)") >= 0);
-  check("A5-cache v146 trong sw.js, het v145; SUA 30/12 v328: cache v340->v341",
-    swSrc.indexOf("ielts-cache-v341") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0 && idxSrc.indexOf("ielts-cache-v304") < 0);
+  check("A5-cache v146 trong sw.js, het v145; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342",
+    swSrc.indexOf("ielts-cache-v342") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0 && idxSrc.indexOf("ielts-cache-v304") < 0);
 
   /* B. Duong nguoi dung that — track EN. */
   const w = loadWindow();

@@ -79,7 +79,7 @@ const draftSrc = {
   check("A0b backup window khong loi eval", !wb.__evalErr, wb.__evalErr);
 
   console.log("\n== A: cache + chuoi cam ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v341; SUA 30/12 v328: bump pin v340->v341 (SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", /CACHE_VERSION = "ielts-cache-v341"/.test(draftSrc.sw));
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v342; SUA 30/12 v329: bump pin v341->v342; SUA 30/12 v328: bump pin v340->v341 (SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", /CACHE_VERSION = "ielts-cache-v342"/.test(draftSrc.sw));
   check("A2 0 chuoi Wav2Vec2 trong index/content-new/content.js", [draftSrc.index, draftSrc.cn, draftSrc.cjs].every(s => s.indexOf("Wav2Vec2") < 0));
 
   console.log("\n== B: V204-1 — 12 the ZH sai thanh dieu ==");
@@ -368,7 +368,7 @@ const draftSrc = {
   const [gzS, gzQ] = gramCount(ev(w, "ZH_GRAMMAR"));
   const [gtcS, gtcQ] = gramCount(ev(w, "TC_GRAMMAR"));
   const [gtpS, gtpQ] = gramCount(ev(w, "TP_GRAMMAR"));
-  check("O2 grammar: EN 161/1386, ZH 543/3047, TC 58/348, TP 325/1950 (SUA 29/12 v327: ZH 428/2696 -> 543/3047 do +115 muc HSK 7-9 (+287 quiz) + 64 quiz partial them vao muc cu; SUA 20/12 v310 F3: TC 52/312 -> 58/348, +6 muc g52-g57; SUA 19/12 v308: TC 40/240 -> 52/312 do Đợt A; SUA 20/11 v225: EN +12 muc/+120 cau C2 moi; SUA v218: ZH +242/+1452; SUA 23/11 v244: ZH +5/+138; SUA 25/11 v255: ZH +19 cau appendQuiz L4; SUA 27/11 v262: TC +5 muc/+30 cau; SUA 27/11 v263: TP +102 muc/+612 cau)", geS === 161 && geQ === 1386 && gzS === 543 && gzQ === 3047 && gtcS === 58 && gtcQ === 348 && gtpS === 325 && gtpQ === 1950, [geS, geQ, gzS, gzQ, gtcS, gtcQ, gtpS, gtpQ].join("/"));
+  check("O2 grammar: EN 161/1386, ZH 543/3450, TC 58/348, TP 325/1950 (SUA 30/12 v329: ZH 543/3047 -> 543/3450 do +403 quiz A2 (115 mục hsk25- lên 6 quiz/mục); SUA 29/12 v327: ZH 428/2696 -> 543/3047 do +115 muc HSK 7-9 (+287 quiz) + 64 quiz partial them vao muc cu; SUA 20/12 v310 F3: TC 52/312 -> 58/348, +6 muc g52-g57; SUA 19/12 v308: TC 40/240 -> 52/312 do Đợt A; SUA 20/11 v225: EN +12 muc/+120 cau C2 moi; SUA v218: ZH +242/+1452; SUA 23/11 v244: ZH +5/+138; SUA 25/11 v255: ZH +19 cau appendQuiz L4; SUA 27/11 v262: TC +5 muc/+30 cau; SUA 27/11 v263: TP +102 muc/+612 cau)", geS === 161 && geQ === 1386 && gzS === 543 && gzQ === 3450 && gtcS === 58 && gtcQ === 348 && gtpS === 325 && gtpQ === 1950, [geS, geQ, gzS, gzQ, gtcS, gtcQ, gtpS, gtpQ].join("/"));
   check("O3 ZH_PH_STEPS 7 buoc x 6 cau quiz", ev(w, "ZH_PH_STEPS").length === 7 && ev(w, "ZH_PH_STEPS").every(s => (s.quiz || []).length === 6));
 
   console.log("\n== P: 0-diff vs backup-v204-pre (dap an dung + tap lua chon + why) ==");

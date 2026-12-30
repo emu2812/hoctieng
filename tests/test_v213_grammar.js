@@ -37,8 +37,8 @@ const G = function (expr) { return w.eval(expr); };
 /* SUA 23/11 v244: 423 -> 428 muc (+5 muc moi v244-l2-52/53/54, v244-l3-47/48), quiz 2539 -> 2677 (+30 muc moi + 108 cau them vao muc cu) */
 /* SUA 25/11 v255: quiz 2677 -> 2696 (+19 cau appendQuiz L4 doi chieu GF0025-2021) */
 check("A1 ZH_GRAMMAR.length = 543 (181 + 242 v218 GF0025-2021 + 5 v244 + 115 v327 HSK 3.0) (SUA 29/12 v327: 428->543)", G("ZH_GRAMMAR.length") === 543, "n=" + G("ZH_GRAMMAR.length"));
-check("A2 ZH quiz tong = 3047 (1087 + 242x6 + 5x6 + 108 cau them v244 + 19 cau them v255 + 287 cau HSK7 v327 + 64 cau them vao muc cu qua partial v327) (SUA 29/12 v327: 2696->3047; SUA 23/11 v244; SUA 25/11 v255)",
-  G("ZH_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)") === 3047,
+check("A2 ZH quiz tong = 3450 (1087 + 242x6 + 5x6 + 108 cau them v244 + 19 cau them v255 + 287 cau HSK7 v327 + 64 cau them vao muc cu qua partial v327 + 403 cau A2 v329) (SUA 30/12 v329: 3047->3450 do +403 quiz A2 (115 mục hsk25- lên 6 quiz/mục); SUA 29/12 v327: 2696->3047; SUA 23/11 v244; SUA 25/11 v255)",
+  G("ZH_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)") === 3450,
   "n=" + G("ZH_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)"));
 const ZH_NEW_IDS = ["zh19g-shi-de", "zh19g-diedong-ci", "zh19g-yi-jiu", "zh19g-nandao-ma", "zh19g-bi-v-de", "zh19g-keneng-buyu", "zh19g-jiushi-ye", "zh19g-gen-xiangbi", "zh19g-cong-kan-dao-wei", "zh19g-fei-bu-ke", "zh19g-ben-ci", "zh19g-huo-wu", "zh19g-fuci-shijian", "zh19g-yiqian-yihou-dang", "zh19g-gengjia-ji", "zh19g-youyu", "zh19g-zou-jieguo", "zh19g-benlai-cengjing-conglai", "zh19g-yaoshi-jiu", "zh19g-buru", "zh19g-zaiye-bu-zenme-dou", "zh19g-lianci-wen", "zh19g-zhuci-wen", "zh19g-liangci-die"];
 check("A3 du 24 id ZH moi, khong trung", ZH_NEW_IDS.every(function (id) { return G("ZH_GRAMMAR.filter(x=>x.id==='" + id + "').length") === 1; }),

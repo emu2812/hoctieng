@@ -242,7 +242,7 @@ check("D8 muc viet chu trong So loi sai TP co nut 'Ôn lại chữ' mo thang bai
 })());
 
 /* D9: cache + khong chuoi cam. */
-check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); D9a sw.js cache v341 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai (v341 tu v327, khong phai do v328)", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v341"));
+check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); D9a sw.js cache v342 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai (v342 tu v328, khong phai do v329); SUA 30/12 v329: cache v341->v342", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v342"));
 check("D9b khong co chuoi cam trong index.html + content-new.js", !/Wav2Vec2/i.test(fs.readFileSync(path.join(DIR, "index.html"), "utf8")) && !/Wav2Vec2/i.test(cnSrc));
 
 /* D10: ZH + luong chang TP nguyen ven. */

@@ -681,7 +681,7 @@ check("TP bước 2 ẩn 'Cách dùng:'", !t.includes("Cách dùng:"));
 check("TP bước 2 ẩn 'Lỗi thường gặp:'", !t.includes("Lỗi thường gặp:"));
 
 /* ---- (e)+(f) cache + chuỗi cấm ---- */
-check("sw.js cache v200; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341", swSrc.includes("ielts-cache-v341"), "");
+check("sw.js cache v200; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", swSrc.includes("ielts-cache-v342"), "");
 check("Wav2Vec2 = 0 (index)", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (content-new)", (cnSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (sw)", (swSrc.match(/Wav2Vec2/g) || []).length === 0);
