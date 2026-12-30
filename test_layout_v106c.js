@@ -106,7 +106,7 @@ function openLesson(w, lesson) {
 }
 
 console.log("\n== 0: cache (theo sw.js hien tai v106b; day v106c thi bump) ==");
-check("sw.js CACHE_VERSION dang la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", swSrc.includes('CACHE_VERSION = "ielts-cache-v342"'));
+check("sw.js CACHE_VERSION dang la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", swSrc.includes('CACHE_VERSION = "ielts-cache-v343"'));
 
 console.log("\n== 1: CSS — frame KHONG con dinh, chi topbar dinh ==");
 check("lessonframe khong con position:sticky", !/\.lessonframe\{[^}]*position:sticky/.test(htmlSrc));

@@ -18,8 +18,8 @@ check("S1 quarantine chi phan hoi khong chan (guard source)", /meta\.feedbackOnl
 // S2-1 tipText 44 EN + 43 TC o dong khau hinh; tcSen 43/43 trong bai TC
 const tip = JSON.parse(ev(`(function(){
   var enOk=0,enN=0,tcOk=0,tcN=0,tcSenOk=0;
-  phAllOrder().forEach(function(sym){enN++;var p=phEntry(sym);
-    if(pronFlowMouthLines("en",sym).some(function(ln){return ln.indexOf(p.tipText)>=0;}))enOk++;});
+  phAllOrder().forEach(function(sym){enN++;var usM=(typeof phEnFrame==="function"&&phEnFrame()==="us");var p=phEntry(usM?phUsKey(sym):sym, usM);
+    if(p&&p.tipText&&pronFlowMouthLines("en",sym).some(function(ln){return ln.indexOf(p.tipText)>=0;}))enOk++;});
   tcPhKeys().map(tcEnKey).forEach(function(sym){tcN++;var p=phEntry(sym);var d=pronFlowAnchorData("tc",sym);
     var want=({"i:":"không phải ở độ dài","ɑ:":"không tách /ɒ/ riêng","ɔ:":"đừng đọc thành 'o' dẹt","u:":"không phải độ dài","ɜ:":"mang màu /r/ suốt cả âm","əʊ":"đừng bắt đầu từ âm giữa","ɪə":"không trượt về âm 'ơ' ở giữa miệng","eə":"đừng lướt về 'ơ'","ʊə":"đừng thả về 'ơ'"})[sym]||p.tipText;
     if(d.mouthLines.some(function(ln){return ln.indexOf(want)>=0;}))tcOk++;
@@ -27,7 +27,7 @@ const tip = JSON.parse(ev(`(function(){
     if(p.tcSen&&senAll.indexOf(p.tcSen)>=0)tcSenOk++;});
   return JSON.stringify({enOk:enOk,enN:enN,tcOk:tcOk,tcN:tcN,tcSenOk:tcSenOk});})()`));
 console.log("TIP_TCSEN " + JSON.stringify(tip));
-check("S2-1 tipText EN 44/44 + TC 43/43 (SUA 23/12 W1-INT: 9 am TC kiem noi dung My)", tip.enOk === 44 && tip.tcOk === 43, JSON.stringify(tip));
+check("S2-1 tipText EN 44/44 + TC 43/43 (SUA 30/12 v330: so tipText theo khung dang bat (My mac dinh) — 10 am My co tipText My rieng, khong so voi tip Anh cu; SUA 23/12 W1-INT: 9 am TC kiem noi dung My)", tip.enOk === 44 && tip.tcOk === 43, JSON.stringify(tip));
 check("S2-1 tcSen trong bai TC 43/43", tip.tcSenOk === 43, tip.tcSenOk);
 // S2-2 note ZH content-new
 const cn = read("content-new.js");
@@ -96,5 +96,5 @@ h = render(`curLesson={type:"zhSpeak",idx:0};renderZhSpeak(document.querySelecto
 check("render Noi ZH: nut may cham, khong 'chua cham diem' cua bai Noi", h.includes("máy chấm từng âm") && !h.includes("tự luyện nói nhại, chưa chấm điểm"), h.slice(0, 300));
 // cache van v294, vat am dung ban truoc o G1
 const sw = read("sw.js");
-check("cache v300 x1, v299 x0 trong sw (SUA 13/12 v300: bump cache v299->v300; phu dinh v299 -> v300, cu v298 -> v299); SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", (sw.match(/ielts-cache-v342/g) || []).length === 1 && (sw.match(/ielts-cache-v304/g) || []).length === 0); /* SUA 13/12 v299: phu dinh v297 -> v298 (ban cu vua thay, bay v228) */ /* SUA 13/12 v298: phu dinh v293 (loi thoi) -> v297 (ban cu vua thay, bay v228) */
+check("cache v300 x1, v299 x0 trong sw (SUA 13/12 v300: bump cache v299->v300; phu dinh v299 -> v300, cu v298 -> v299); SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", (sw.match(/ielts-cache-v343/g) || []).length === 1 && (sw.match(/ielts-cache-v304/g) || []).length === 0); /* SUA 13/12 v299: phu dinh v297 -> v298 (ban cu vua thay, bay v228) */ /* SUA 13/12 v298: phu dinh v293 (loi thoi) -> v297 (ban cu vua thay, bay v228) */
 done("test_v294_fix_f");

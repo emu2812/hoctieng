@@ -33,14 +33,14 @@ const cur = w.eval("GRAMMAR_VIDEOS");
 const curKeys = Object.keys(cur);
 check("D3 GRAMMAR_VIDEOS van 192 khoa (SUA 26/12 v320 lan 2: 190->192 do +2 tpGram:281/298 video phuong ngu moi); SUA 19/12 v308: 185->190, Dot A +5 khoa: 3 tcStrategy:0/1/2 moi A1a + 2 pronAdv:wouldYou/been khoi phuc A5; SUA 10/12 v290 W2 DU-C-09: 186->185 do xoa listenLongEp:7 video chet 403) (SUA 07/12 v286: 192->186 do 6 key pronAdv da xoa co chu y, T2 P11)", curKeys.length === 192, "cur=" + curKeys.length);
 
-// 6 khoa thay (SUA 01/11 dot R2-D: readEp:69 tach rieng duoi, khong con trong exp): [id, kenh, start, end]
+// 6 khoa thay (SUA 01/11 dot R2-D: readEp:69 tach rieng duoi, khong con trong exp): [id, kenh, start, end] (SUA 30/12 v330 A3d: :52 khong doan — chi [id, kenh])
 const exp = {
   "readEp:112": ["xY49tns2ZF0", "@phatminhdinhcao", 0, 60],
   "readEp:21": ["s0NWBJQ1qyE", "@LanalaniHub", 0, 60],
   "readEp:17": ["YqCFyTUAXHY", "@EnglishnMore-l1i", 0, 60],
   "readEp:3": ["hOJ-2LOw4Yc", "IELTS NEST", 0, 25],
   "listenLongEp:29": ["hJ9kSzMz1Ns", "@KVN0320", 0, 27],
-  "listenLongEp:52": ["45qEAoZiFdY", "Cung hoc tieng Anh", 0, 27],
+  "listenLongEp:52": ["XoWhVWqwCb0", "Study English with Us!"], /* SUA 30/12 v330 A3d: gan lai video moi (nguyen video, khong doan) — id/kenh moi */
 };
 const viet3 = ["readEp:112", "readEp:21", "listenLongEp:52"];
 const biling2 = ["readEp:3", "listenLongEp:29"];
@@ -52,7 +52,7 @@ Object.entries(exp).forEach(([k, [id, ch, s, e]]) => {
 });
 viet3.forEach(k => {
   const v = cur[k];
-  check("D3 " + k + " note giang tieng Viet + co CỜ", v && v.note.includes("Dạy bằng tiếng Việt") && v.note.includes("CỜ"), v && v.note.slice(0, 100));
+  check("D3 " + k + " note giang tieng Viet + co CỜ (SUA 30/12 v330 A3e: :52 note da ve cum chuan 'Dạy bằng tiếng Việt', bo nhanh chap nhan 'giảng tiếng Việt' cua A3d)", v && v.note.includes("Dạy bằng tiếng Việt") && v.note.includes("CỜ"), v && v.note.slice(0, 100));
 });
 biling2.forEach(k => {
   const v = cur[k];
@@ -74,7 +74,7 @@ const lim = {
   "readEp:17": "không bao quát các công dụng khác của drone",
   "readEp:3": "nội dung tạo bằng AI",
   "listenLongEp:29": "không phải bài liệt kê từ vựng",
-  "listenLongEp:52": "KHÔNG riêng khảo sát thói quen hay nghiện điện thoại",
+  "listenLongEp:52": "quảng cáo chèn giữa", /* SUA 30/12 v330 A3d: video cu ve dien thoai da thay bang thong bao hoan chuyen bay; gioi han moi la quang cao chen giua */
 };
 Object.entries(lim).forEach(([k, frag]) => {
   const v = cur[k];
@@ -97,6 +97,7 @@ check("D3 ID cu o63cAmVFrNw = 0 ca 2 file (R2-D da thay clip)",
 // Slot render 6 khoa + readEp:69 rieng
 function slotOk(key, id, s, e) {
   const slot = w.eval("videoSlotHTML(" + JSON.stringify(key) + ")");
+  if (s === undefined || e === undefined) return slot.includes("youtube-nocookie.com/embed/" + id) && !slot.includes("start=") && !slot.includes("end=") && !slot.includes("watch?v="); /* SUA 30/12 v330 A3d: khoa khong doan (nhu readEp:69) render nguyen video, khong start=/end= */
   return slot.includes("youtube-nocookie.com/embed/" + id) && slot.includes("start=" + s) && slot.includes("end=" + e) && !slot.includes("watch?v=");
 }
 Object.entries(exp).forEach(([k, [id, , s, e]]) => {
@@ -112,7 +113,7 @@ Object.entries(exp).forEach(([k, [id]]) => {
 });
 
 // ID cu = 0, ID cam = 0 (ca 2 file)
-["7F1iJZr-p4E", "RMHxQOzb9Lc", "tyvMjvvrq74", "z3OykfkE_R0", "mpxwlItsDA8", "pIOkrFZ-D1w", "KkrhHUeMjIU"].forEach(id => {
+["7F1iJZr-p4E", "RMHxQOzb9Lc", "tyvMjvvrq74", "z3OykfkE_R0", "mpxwlItsDA8", "pIOkrFZ-D1w", "KkrhHUeMjIU", "45qEAoZiFdY"] /* SUA 30/12 v330 A3d: them ID cu :52 */.forEach(id => {
   check("D3 ID cu " + id + " = 0 ca 2 file", !jsText.includes(id) && !htmlText.includes(id));
 });
 ["VJsg658r_rw", "lOQZo57VCtg", "UKAd3wGYY1Q", "ju7JtM8Kugc", "quIMChzYwWY", "UGs850ewUdk", "fw3GO01-YMA"].forEach(id => {
@@ -132,7 +133,7 @@ const newTitlesD3 = {
   "readEp:112": "Nước biển thành nước uống", "readEp:69": "Phương pháp nhân đôi tốc độ đọc — 9.0 IELTS Reading (Part 2)", // SUA 01/11 dot R2-D
   "readEp:21": "Đạo đức trí tuệ nhân tạo", "readEp:17": "Máy bay phun thuốc (spraying drone)",
   "readEp:3": "Nhựa trong đại dương", "listenLongEp:29": "Đặt bánh sinh nhật",
-  "listenLongEp:52": "Câu nói hằng ngày về điện thoại",
+  "listenLongEp:52": "Thông báo hoãn chuyến bay do thời tiết", /* SUA 30/12 v330 A3d */
 };
 let titleOk = true, titleBad = [];
 Object.keys(exp).forEach(k => {
@@ -143,7 +144,7 @@ const changed = curKeys.filter(k => {
   const a = old[k], b = cur[k];
   return !a || a.id !== b.id || a.start !== b.start || a.end !== b.end;
 });
-check("D3 chi dung 50 khoa thay trong GRAMMAR_VIDEOS (7 D3 + 22 E3 + 12 D3bC3 + 1 E08 v266 gramOld:18 + 1 v307 listenExtra6 + 3 A1a tcStrategy:0/1/2 + 2 A5 pronAdv:wouldYou/been + 2 v320 lan 2 tpGram:281/298) (SUA 10/12 v290 W2 DU-C-09: 43->42 do xoa listenLongEp:7 video chet 403) (SUA 19/12 v307: 42->43 do listenExtra6 doi ID) (SUA 29/10 dot D3bC3) (SUA 19/12 v308: Dot A +5 khoa: 3 tcStrategy moi A1a + 2 pronAdv khoi phuc A5): 43->48 do Dot A +5 khoa)", changed.length === 50 && Object.keys(exp).every(k => changed.includes(k)) && ["zhPractice:listenExtra1", "zhPractice:listenExtra2", "zhPractice:listenExtra3", "zhPractice:listenExtra8", "zhSpeak:chaohoi3", "zhPh:pairs", "zhPh:song", "zhPractice:xiaoyun01", "zhPractice:xiaoyun02", "zhPractice:xiaoyun03", "zhPractice:xiaoyun04", "zhPractice:xiaoyun05", "zhPractice:xiaoyun06", "zhPractice:xiaoyun07", "zhPractice:xiaoyun08", "zhPractice:xiaoyun11", "zhPractice:xiaoyun12", "zhPractice:xiaoyun13", "zhPractice:xiaoyun14", "zhPractice:xiaoyun15", "zhPractice:xiaoyun16", "zhPractice:xiaoyun22"].every(k => changed.includes(k)) && ["speakEp:86", "readEp:91", "readEp:71", "listenLongEp:54", "listenLongEp:53", "listenLongEp:23", "readEp:118", "readEp:22", "pronAdv:assimTP", "pronAdv:linkingR", "pronAdv:assimS", "pronAdv:plosives", "gramOld:18"].every(k => changed.includes(k)) && ["tcStrategy:0", "tcStrategy:1", "tcStrategy:2", "pronAdv:wouldYou", "pronAdv:been"].every(k => changed.includes(k)), JSON.stringify(changed)); /* SUA 29/11 v266 E08: gramOld:18 them id/title/channel cap tren */
+check("D3 chi dung 50 khoa thay trong GRAMMAR_VIDEOS (7 D3 + 22 E3 + 12 D3bC3 + 1 E08 v266 gramOld:18 + 1 v307 listenExtra6 + 3 A1a tcStrategy:0/1/2 + 2 A5 pronAdv:wouldYou/been + 2 v320 lan 2 tpGram:281/298) (SUA 10/12 v290 W2 DU-C-09: 43->42 do xoa listenLongEp:7 video chet 403) (SUA 19/12 v307: 42->43 do listenExtra6 doi ID) (SUA 29/10 dot D3bC3) (SUA 19/12 v308: Dot A +5 khoa: 3 tcStrategy moi A1a + 2 pronAdv khoi phuc A5): 43->48 do Dot A +5 khoa) (SUA 30/12 v330 A3d: :52 gan lai video moi XoWhVWqwCb0 — van trong changed)", changed.length === 50 && Object.keys(exp).every(k => changed.includes(k)) && ["zhPractice:listenExtra1", "zhPractice:listenExtra2", "zhPractice:listenExtra3", "zhPractice:listenExtra8", "zhSpeak:chaohoi3", "zhPh:pairs", "zhPh:song", "zhPractice:xiaoyun01", "zhPractice:xiaoyun02", "zhPractice:xiaoyun03", "zhPractice:xiaoyun04", "zhPractice:xiaoyun05", "zhPractice:xiaoyun06", "zhPractice:xiaoyun07", "zhPractice:xiaoyun08", "zhPractice:xiaoyun11", "zhPractice:xiaoyun12", "zhPractice:xiaoyun13", "zhPractice:xiaoyun14", "zhPractice:xiaoyun15", "zhPractice:xiaoyun16", "zhPractice:xiaoyun22"].every(k => changed.includes(k)) && ["speakEp:86", "readEp:91", "readEp:71", "listenLongEp:54", "listenLongEp:53", "listenLongEp:23", "readEp:118", "readEp:22", "pronAdv:assimTP", "pronAdv:linkingR", "pronAdv:assimS", "pronAdv:plosives", "gramOld:18"].every(k => changed.includes(k)) && ["tcStrategy:0", "tcStrategy:1", "tcStrategy:2", "pronAdv:wouldYou", "pronAdv:been"].every(k => changed.includes(k)), JSON.stringify(changed)); /* SUA 29/11 v266 E08: gramOld:18 them id/title/channel cap tren */
 
 console.log("\nTOTAL: " + pass + " PASS, " + fail + " FAIL");
 process.exit(fail ? 1 : 0);

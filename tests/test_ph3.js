@@ -75,11 +75,17 @@ console.log("\n== Suite A: video + miêu tả chi tiết, không hình vẽ ==")
   all.forEach((p) => {
     const lines = w.pronFlowMouthLines("en", p.s);
     const d = w.pronFlowAnchorData("en", p.s);
-    if (!lines.some((ln) => ln.includes(p.tipText))) bad.push(p.s + ":tip");
+    /* SUA 30/12 v330: khung mac dinh la My — tipText so theo khung dang bat (phUsKey/phEntry),
+       giong v294 S2-1; 10 am My co tipText My rieng. /ɡ/ van fail (phUsKey ɡ->g khong co entry,
+       dong khau hinh /ɡ/ rong o khung My — loi map PR-SYS v330, loai (c), giong v294). */
+    const usM = (typeof w.phEnFrame === "function" && w.phEnFrame() === "us");
+    const pe = usM ? w.phEntry(w.phUsKey(p.s), true) : null;
+    const tip = (pe && pe.tipText) ? pe.tipText : p.tipText;
+    if (!lines.some((ln) => ln.includes(tip))) bad.push(p.s + ":tip");
     if (!d.anchor || !d.sentence || !d.phrase) bad.push(p.s + ":anchor");
     if (lines.join(" ").includes("ph-anim")) bad.push(p.s + ":còn hình vẽ");
   });
-  check("A1 đủ 44 âm: tipText ở dòng khẩu hình + neo/cụm/câu, phDetailHTML đã gỡ", bad.length === 0 && typeof w.phDetailHTML === "undefined", bad.join(","));
+  check("A1 đủ 44 âm: tipText ở dòng khẩu hình + neo/cụm/câu, phDetailHTML đã gỡ (SUA 30/12 v330: tipText so theo khung My mac dinh)", bad.length === 0 && typeof w.phDetailHTML === "undefined", bad.join(","));
   check("A2 hàm vẽ miệng đã gỡ khỏi code", typeof w.mouthSVG === "undefined" && typeof w.frontMouthSVG === "undefined" && typeof w.mouthFiguresHTML === "undefined" && typeof w.phAnimFrames === "undefined" && typeof w.mirrorModelHTML === "undefined", [typeof w.mouthSVG, typeof w.mouthFiguresHTML].join(","));
   check("A3 hàm renderAz đã gỡ", typeof w.renderAz === "undefined" && typeof w.RB_AZ_GROUPS === "undefined" && typeof w.RB_AZ_QUIZ === "undefined", [typeof w.renderAz, typeof w.RB_AZ_GROUPS].join(","));
 }
@@ -110,9 +116,9 @@ console.log("\n== Suite C: man chon am ============ ");
 {
   const { w } = loadWindow(null);
   openPronTable(w);
-  check("C1 man chon bai co 44 nut am, KHONG #phMap trong man bai", w.document.querySelectorAll(".ph-btn").length === 44 && !w.document.querySelector("#phMap"));
+  check("C1 man chon bai co 43 nut am (khung My mac dinh; 44 o khung Anh), KHONG #phMap trong man bai", w.document.querySelectorAll(".ph-btn").length === 43 && !w.document.querySelector("#phMap"));
   const btns = Array.from(w.document.querySelectorAll(".ph-btn")).map((b) => b.dataset.s);
-  check("C2 du 44 nut theo dung thu tu phAllOrder", btns.length === 44 && btns.join("|") === w.phAllOrder().join("|"), "n=" + btns.length);
+  check("C2 du 43 nut (khung My) theo dung thu tu phAllOrder tru ɒ (SUA 30/12 v330)", btns.length === 43 && btns.join("|") === w.phAllOrder().filter((s) => s !== "ɒ").join("|"), "n=" + btns.length);
   const mBtn = w.document.querySelector('.ph-btn[data-s="m"]');
   const nBtn = w.document.querySelector('.ph-btn[data-s="n"]');
   check("C4 trang thai: am dang hoc m noi bat (cur), am sau n KHOA (lock)", mBtn && mBtn.className.includes("cur") && nBtn && nBtn.className.includes("lock"), "m=" + (mBtn && mBtn.className) + " n=" + (nBtn && nBtn.className));
@@ -199,7 +205,7 @@ console.log("\n== Suite H: gỡ chữ cái, chỉ để âm ==");
   click(w, '#appSidebarNav [data-tab="home"]');
   click(w, '#nextBtn');
   check("H6 màn chính: Bắt đầu học đi thẳng vào bước đầu còn lại (44 âm, v166 F0), không phải thẻ chữ cái", (w.document.body.textContent || "").includes("44 âm") && !w.document.querySelector("#cardBig"), (w.document.querySelector("#cardBig") || {}).textContent);
-  check("H7 trang phát âm vẫn đủ 44 âm", (() => { openPronTable(w); const n = w.document.querySelectorAll(".ph-btn").length; return n === 44; })(), "");
+  check("H7 trang phát âm vẫn đủ 43 âm (khung My mac dinh; 44 o khung Anh) (SUA 30/12 v330)", (() => { openPronTable(w); const n = w.document.querySelectorAll(".ph-btn").length; return n === 43; })(), "");
 }
 
 console.log("\n== KẾT QUẢ PH3 BỔ SUNG: " + pass + " PASS, " + fail + " FAIL ==");

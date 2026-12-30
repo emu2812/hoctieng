@@ -378,7 +378,7 @@ async function main() {
     })();
     check("I2b (v120; SUA 11/12 v294: guong the tu da bo) buoc 4: nut Doc to #enT1Rec CO la nut chinh, khong nut guong", !!w.document.querySelector("#enT1Rec") && !w.document.querySelector("#btnPronounce"));
     w.eval("openLesson({type:'pron', step: stepById('pron1')})");
-    check("I3 trang phat am van du 44 am (nut .ph-btn)", w.document.querySelectorAll("#phTable .ph-btn").length === 44 && w.eval("phAllOrder().length") === 44, String(w.document.querySelectorAll("#phTable .ph-btn").length));
+    check("I3 trang phat am van du 43 am (nut .ph-btn, khung My mac dinh; 44 o khung Anh) (SUA 30/12 v330)", w.document.querySelectorAll("#phTable .ph-btn").length === 43 && w.eval("phAllOrder().length") === 44, String(w.document.querySelectorAll("#phTable .ph-btn").length));
   }
 
   console.log("\n== TỔNG: " + (total - fails) + " PASS / " + fails + " FAIL ==");

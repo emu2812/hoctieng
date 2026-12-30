@@ -168,7 +168,7 @@ async function passChoiceStep() {
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
   await sleep(50);
 
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", swSrc.indexOf('"ielts-cache-v342"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", swSrc.indexOf('"ielts-cache-v343"') >= 0);
 
   // ---- VD1: thoi gian that (khong con 29903461 phut) ----
   check("V1a elapsedText tra '—' khi chua mo bai (lessonStart=0)", ev("lessonStart = 0; elapsedText()") === "—");
@@ -378,7 +378,7 @@ async function passChoiceStep() {
     const resBox = q("#homeSearchResults");
     const resTxt = resBox ? resBox.textContent : "";
     check("K1 go 'phát âm' tra ra Chẩn đoán + Âm yếu + 44 âm", resTxt.includes("Chẩn đoán phát âm đầu vào") && resTxt.includes("Âm yếu của tôi") && resTxt.includes("Phát âm · 44 âm"), resTxt.slice(0, 200));
-    check("K1b EN co ca muc buoc lo trinh + muc ban do 44 am (2 lan xuat hien)", resTxt.split("Phát âm · 44 âm").length === 3, "lan=" + (resTxt.split("Phát âm · 44 âm").length - 1));
+    check("K1b EN co ca muc buoc lo trinh (44 am, tinh) + muc ban do theo khung My 43 am (SUA 30/12 v330 PR-SYS INF-07: nhan ban do theo khung — mac dinh My 43 am, Anh 44 am; buoc lo trinh RB_CH1_STEPS van ghi tinh 'Phát âm · 44 âm')", resTxt.split("Phát âm · 44 âm").length === 2 && resTxt.split("Phát âm · Mỹ 43 âm").length === 2, "44am lan=" + (resTxt.split("Phát âm · 44 âm").length - 1) + " 43am lan=" + (resTxt.split("Phát âm · Mỹ 43 âm").length - 1));
     const resBtns = qa("#homeSearchResults [data-searchres]");
     let clicked = false;
     for (const b of resBtns) { if (b.textContent.includes("Chẩn đoán phát âm đầu vào")) { b.click(); clicked = true; break; } }

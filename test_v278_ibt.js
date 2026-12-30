@@ -119,8 +119,8 @@ check("IBT2: khong co man nghi giua gio", !/Nghỉ giữa giờ/.test(doc.getEle
 check("IBT2: Viet hien du 3 ten nhiem vu 51/53/54", /Viết 51/.test(doc.getElementById("tpIBT2Body").innerHTML) && /Viết 53/.test(doc.getElementById("tpIBT2Body").innerHTML) && /Viết 54/.test(doc.getElementById("tpIBT2Body").innerHTML));
 
 // ---------- 9. Cache v278 ----------
-check("sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0] === 'var CACHE_VERSION = "ielts-cache-v342"', "got: " + (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0]);
-check("sw.js khong con chuoi ielts-cache-v304; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342", (swSrc.match(/ielts-cache-v304/g) || []).length === 0, "con " + (swSrc.match(/ielts-cache-v342/g) || []).length + " lan");
+check("sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0] === 'var CACHE_VERSION = "ielts-cache-v343"', "got: " + (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0]);
+check("sw.js khong con chuoi ielts-cache-v304; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", (swSrc.match(/ielts-cache-v304/g) || []).length === 0, "con " + (swSrc.match(/ielts-cache-v343/g) || []).length + " lan");
 
 w.eval("if(tpMockTimer){clearInterval(tpMockTimer);tpMockTimer=null;}");
 console.log("TOTAL " + total + " FAIL " + fails);

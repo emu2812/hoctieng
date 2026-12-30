@@ -195,7 +195,7 @@ console.log("\n== Suite A: hồ sơ trống ==");
     check("A18b nhay qua hop thoai + 'Vẫn học bước này' → nấc bị bỏ qua ghi 'Đã bỏ qua'", (function () { var ns = Array.from(w2.document.querySelectorAll(".path-node")).filter(function (n) { return (n.textContent || "").indexOf("Đã bỏ qua") >= 0; }); return ns.length >= 1 && ns.some(function (n) { return (n.textContent || "").indexOf("Tôi là") >= 0; }); })());
   }
   click(w, '[data-step="pron1"]');
-  check("A19 U6 (v122): mọi âm đều mở, không còn nhãn khóa, dải vẫn đủ 44 nút", !w.document.querySelector('.ph-btn[data-lock="1"]') && w.document.querySelectorAll(".ph-btn").length === 44);
+  check("A19 U6 (v122): mọi âm đều mở, không còn nhãn khóa, dải vẫn đủ 43 nút (khung Mỹ mặc định; 44 ở khung Anh) (SUA 30/12 v330)", !w.document.querySelector('.ph-btn[data-lock="1"]') && w.document.querySelectorAll(".ph-btn").length === 43);
   const later = Array.from(w.document.querySelectorAll(".ph-btn")).find((b) => b.dataset.s === "ɪ");
   check("A20 có âm đợt 2 bấm được", !!later);
   if (later) {
