@@ -89,7 +89,7 @@ check("v284-14 五71 (v218-l5-43) day luoc bo", !!byG["v218-l5-43"] && (byG["v21
 check("v284-14 六63 (v218-l6-37) day 看/瞧把+宾语+×得", !!byG["v218-l6-37"] && (byG["v218-l6-37"].rule || "").includes("看/瞧把"));
 
 // ---------- (b) v284-15: +2 cau moi o ----------
-check("v284-15 ZH_LISTENING 125 -> 131 (SUA 21/12 v311: 127->131 do +4 doan Nghe L-08)", L.length === 131, L.length);
+check("SUA 30/12 v328: Nghe 131->167 (+36 doan chặng 7); v284-15 ZH_LISTENING 125 -> 167 (SUA 21/12 v311: 127->131 do +4 doan Nghe L-08)", L.length === 167, L.length);
 const p3 = byL["v284-hsk3-l-p3-01"];
 check("v284-15 HSK3-P3 moi co mat, hskPart 3", !!p3 && p3.hskPart === 3 && p3.stage === 3, p3 && { hskPart: p3.hskPart, stage: p3.stage });
 check("v284-15 HSK3-P3 moi co 2 cau hoi", !!p3 && (p3.questions || []).length === 2);
@@ -152,18 +152,18 @@ check("v284-17 zhMockBuild Nghe van 20/35/40/45/45/50", [1, 2, 3, 4, 5, 6].every
 
 // ---------- (d) v284-18: nhan 〇/姻 + dem 2.117 ----------
 check("v284-18 khong con nhan cu '2.115 chu — moi chu deu co so do'", !htmlSrc.includes("2.115 chữ — mỗi chữ đều có sơ đồ thứ tự nét"));
-check("v284-18 nhan moi '2.121 chu' co mat (SUA 26/12: 2117->2121)", htmlSrc.includes("2.121 chữ"));
+check("v284-18 nhan moi '3.077 chu' co mat (SUA 26/12: 2117->2121; SUA 30/12 v328: 2.121->3.077)", htmlSrc.includes("3.077 chữ"));
 check("v284-18 nhan 〇: khong co net nen khong co so do/video", htmlSrc.includes("chữ 〇 không có nét nên không có sơ đồ/video"));
 check("v284-18 nhan 姻 da het (SUA 26/12: 姻 da co so do/video)", !htmlSrc.includes("chữ 姻 chưa có sơ đồ/video, bổ sung đợt sau"));
-check("v284-18 nhan van giu 2.120 chu co so do + 1 chu chua co video (SUA 26/12: +10 video)", htmlSrc.includes("2.120 chữ có sơ đồ thứ tự nét (2.119 chữ có video mẫu; 1 chữ chưa có: 之"));
-check("v284-18 ZH_STROKES van 2.120 muc (SUA 26/12: 2115->2120)", ST.length === 2120, ST.length);
+check("v284-18 nhan van giu 3.076 chu co so do + 957 chu chua co video (SUA 26/12: +10 video; SUA 30/12 v328: 2.120->3.076, 1 chu chua co video->957 chu)", htmlSrc.includes("3.076 chữ có sơ đồ thứ tự nét (2.119 chữ có video mẫu; 957 chữ chưa có video mẫu"));
+check("SUA 30/12 v328: 2120->3076 (+956 so do net); v284-18 ZH_STROKES van 2.120 muc (SUA 26/12: 2115->2120)", ST.length === 3076, ST.length);
 check("v284-18 〇 khong co trong ZH_STROKES", !ST.some(s => s.han === "〇"));
 check("v284-18 姻 DA co trong ZH_STROKES (SUA 26/12: S2-1 bo sung)", ST.some(s => s.han === "姻"));
 check("v284-18 〇 khong co video + 姻 DA co video (SUA 26/12)", !WV["〇"] && !!WV["姻"]);
 check("v284-18 comment cu 'du het, 0 chu thieu' da sua", !cnSrc.includes("đủ hết, 0 chữ thiếu mục nét"));
 
 // ---------- (e) v284-19: topic cho 39 ZH_ROLE ----------
-check("v284-19 ZH_ROLE 39 muc", RO.length === 39, RO.length);
+check("SUA 30/12 v328: Nhap vai 39->48 (+9 kich ban chặng 7); v284-19 ZH_ROLE 48 muc", RO.length === 48, RO.length);
 check("v284-19 39/39 co topic", RO.every(r => typeof r.topic === "string" && r.topic.length > 0), RO.filter(r => !r.topic).map(r => r.id));
 check("v284-19 s1-qingcha topic Ẩm thực", byRO["s1-qingcha"] && byRO["s1-qingcha"].topic === "Ẩm thực");
 check("v284-19 s2-bainian topic Lễ hội", byRO["s2-bainian"] && byRO["s2-bainian"].topic === "Lễ hội");
@@ -192,7 +192,7 @@ check("v284-20 ZH_ROLE[36] la s1-qingcha", RO[36] && RO[36].id === "s1-qingcha")
 check("v284-20 ZH_READING[96] la s6-changcheng (SUA 21/12 v311: [90]->[96] do 6 bai Doc L-08 chen idx 61-66)", RD[96] && RD[96].id === "s6-changcheng");
 check("v284-20 ZH_SPEAK[66] la s6-changcheng", SP[66] && SP[66].id === "s6-changcheng");
 check("v284-20 ZH_ROLE[37] la s6-pachangcheng", RO[37] && RO[37].id === "s6-pachangcheng");
-check("v284-20 khong them muc van hoa moi (ZH_READING van 103) (SUA 21/12 v311: 97->103 do +6 bai Doc L-08)", RD.length === 103, RD.length);
+check("SUA 30/12 v328: Doc 103->161 (+58 bai chặng 7); v284-20 khong them muc van hoa moi (ZH_READING van 161) (SUA 21/12 v311: 97->103 do +6 bai Doc L-08)", RD.length === 161, RD.length);
 
 // ---------- (g) khong co chuoi cam trong 3 file ----------
 const BAD = "Wav" + "2Vec" + "2";

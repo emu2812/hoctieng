@@ -52,7 +52,7 @@ function loadWindow() {
 }
 
 /* ---- A. CSS: luật v82 đã gỡ, stretch đã diệt, khung cũ ZH/TC/TP còn ---- */
-check("A1 sw.js CACHE_VERSION đã lên v86 (SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v340") >= 0);
+check("A1 sw.js CACHE_VERSION đã lên v86 (SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341", swSrc.indexOf("ielts-cache-v341") >= 0);
 check("A2 không còn chuỗi bento-hub-en trong index.html (CSS + JS)", htmlSrc.indexOf("bento-hub-en") < 0);
 check("A3 .bento-hub có align-items:start (diệt stretch, ô chỉ cao bằng nội dung)",
   htmlSrc.indexOf(".bento-hub{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin:16px 0;align-items:start}") >= 0);
@@ -132,7 +132,7 @@ check("B8 Vào nhanh theo loại KHÔNG còn trên trang chủ (đã về Luyệ
   !q(w, "#app #typeEntryRow") && !q(w, ".bento-type"));
 {
   w.eval("go('practice')");
-  check("B9 Luyện tập vẫn có Vào nhanh theo loại đủ 7 nút (thẻ Tìm bài)",
+  check("B9 Luyện tập vẫn có Vào nhanh theo loại đủ 7 nút (thẻ Tìm bài); SUA 30/12 v328 B1: 7->8 nut (+nut Dich; ZH co bai Dich that, EN nut tat theo luat nut thieu, TC/TP van 7 do an nut thieu; SUA 30/12 v328 FIX2-UI: TP an nut Dich thieu; SUA 30/12 v328 FIX2-UI bo sung: EN 8->7 do an nut Dich thieu theo luat DOT SOI-D9b nhu TC/TP, chi ZH co bai Dich that)",
     !!q(w, "#practiceFilterCard #typeEntryRow") && qa(w, "#practiceFilterCard #typeEntryRow button").length === 7);
   w.eval("go('home')");
 }

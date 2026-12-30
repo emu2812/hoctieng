@@ -40,7 +40,7 @@ if (!evalOk) { console.log("TONG V75: " + pass + " PASS, " + fail + " FAIL"); pr
 
 /* SUA v304 S1: man chao moi — khong con #landGuest/#landEn/#onbSkip o luong chinh; bo qua onboarding bang state (trackChosen + onboardingDone) de toi dung man nhu truoc (giu nguyen y do v183). */
 w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = true; saveState();");
-check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v340") >= 0);
+check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341", swSrc.indexOf("ielts-cache-v341") >= 0);
 
 /* ---- 1. Một ô tìm kiếm duy nhất mỗi màn, ô thanh trên còn sống ---- */
 ev(w, "go('home')");
@@ -134,7 +134,7 @@ ev(w, "go('home')");
 check("v84 (v182) Học vẫn giữ anh hùng; đường đi đã về Bản đồ; tiến trình chi tiết đã về Của tôi (SUA v304 S1: bỏ hẳn khối Gợi ý #homeSuggestMore khỏi trang chủ — home chỉ hero + 1 nút chính)",
   !!q(w, "#nextBtn") && !q(w, "#homePathMore") && !q(w, "#homeSuggestMore") && !q(w, "#heatCard"));
 ev(w, "go('practice')");
-check("Luyện tập vẫn giữ hàng lối vào theo loại bài (7 nút, thẻ Tìm bài)", (w.document.body.textContent || "").indexOf("Theo kỹ năng") >= 0 && !!q(w, "#practiceFilterCard #typeEntryRow") && qa(w, "#practiceFilterCard #typeEntryRow button").length === 7);
+check("Luyện tập vẫn giữ hàng lối vào theo loại bài (7 nút, thẻ Tìm bài); SUA 30/12 v328 B1: 7->8 nut (+nut Dich; ZH co bai Dich that, EN nut tat theo luat nut thieu, TC/TP van 7 do an nut thieu; SUA 30/12 v328 FIX2-UI: TP an nut Dich thieu; SUA 30/12 v328 FIX2-UI bo sung: EN 8->7 do an nut Dich thieu theo luat DOT SOI-D9b nhu TC/TP, chi ZH co bai Dich that)", (w.document.body.textContent || "").indexOf("Theo kỹ năng") >= 0 && !!q(w, "#practiceFilterCard #typeEntryRow") && qa(w, "#practiceFilterCard #typeEntryRow button").length === 7);
 
 /* ---- 4. Bước bỏ qua: 1 lần, trên đường đi ---- */
 ev(w, "state.skipped = ['gram0']; go('roadmap');");

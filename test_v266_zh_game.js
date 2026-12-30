@@ -37,7 +37,7 @@ ev("state.track='zh'");
 const G71 = ev("window.G71");
 
 // ---------- 0. Cache v267 + không chuỗi cấm ----------
-check("C0 sw.js CACHE_VERSION = ielts-cache-v333, 0 lần v268; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v340"') && (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v340/g) || []).length === 1);
+check("C0 sw.js CACHE_VERSION = ielts-cache-v341; SUA 30/12 v328: bump pin v340->v341, 0 lần v304; SUA 11/12 v294: cache v293->v294", swSrc.includes('CACHE_VERSION = "ielts-cache-v341"') && (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v341/g) || []).length === 1);
 check("C0b không chuỗi cấm Wav2Vec2", htmlSrc.indexOf("Wav2Vec2") < 0 && contentNewSrc.indexOf("Wav2Vec2") < 0);
 
 // ---------- Z2: gõ pinyin có thanh ----------
@@ -137,9 +137,9 @@ check("Z2-tonebar EN trả null (không hiện)", G71.attachToneBar(toneParentEn
 ev("state.track='zh'");
 
 // ---------- Z3: phân dạng HSK ----------
-check("Z3 ZH_READING 103 bài / 500 câu (SUA 21/12 v311: +6 bai Doc L-08, +30 cau; SUA 05/12 v283: +7 bai Doc V13 +1 bai Doc van hoa S4, +40 cau; SUA 01/12 v270 V13: +5 bai Doc — 2 bai HSK5 P1 + 3 bai tranh chuyen the; SUA v268 V13+L11: +12 bai Doc moi; W6 +4 văn hóa, +20 câu)", ev("ZH_READING.length") === 103 && ev("ZH_READING.reduce((a,x)=>a+x.questions.length,0)") === 500,
+check("SUA 30/12 v328: Doc 103->161 bai, 500->790 cau (+58 bai chặng 7); Z3 ZH_READING 161 bài / 790 câu (SUA 21/12 v311: +6 bai Doc L-08, +30 cau; SUA 05/12 v283: +7 bai Doc V13 +1 bai Doc van hoa S4, +40 cau; SUA 01/12 v270 V13: +5 bai Doc — 2 bai HSK5 P1 + 3 bai tranh chuyen the; SUA v268 V13+L11: +12 bai Doc moi; W6 +4 văn hóa, +20 câu)", ev("ZH_READING.length") === 161 && ev("ZH_READING.reduce((a,x)=>a+x.questions.length,0)") === 790,
   ev("ZH_READING.length") + "/" + ev("ZH_READING.reduce((a,x)=>a+x.questions.length,0)"));
-check("Z3 ZH_LISTENING 131 đoạn / 375 câu (SUA 21/12 v311: +4 doan Nghe L-08, +16 cau; SUA 05/12 v284: 125/355->127/359 do +2 doan; SUA 05/12 v283: +56 doan Nghe V13, +75 cau)", ev("ZH_LISTENING.length") === 131 && ev("ZH_LISTENING.reduce((a,x)=>a+x.questions.length,0)") === 375,
+check("SUA 30/12 v328: Nghe 131->167 doan, 375->519 cau (+36 doan chặng 7); Z3 ZH_LISTENING 167 đoạn / 519 câu (SUA 21/12 v311: +4 doan Nghe L-08, +16 cau; SUA 05/12 v284: 125/355->127/359 do +2 doan; SUA 05/12 v283: +56 doan Nghe V13, +75 cau)", ev("ZH_LISTENING.length") === 167 && ev("ZH_LISTENING.reduce((a,x)=>a+x.questions.length,0)") === 519,
   ev("ZH_LISTENING.length") + "/" + ev("ZH_LISTENING.reduce((a,x)=>a+x.questions.length,0)"));
 check("Z3 6 bài Đọc điền từ (hskPart 4/2/2/1/1/2) + 1 bài chọn câu sai (P1) (SUA 21/12 v311: [61]->[67] do 6 bai Doc L-08 chen idx 61-66, hskPart null)",
   JSON.stringify(ev("ZH_READING.slice(67, 74).map(x=>x.hskPart)")) === JSON.stringify([4, 2, 2, 1, 1, 2, 1])
@@ -194,28 +194,28 @@ check("Z4 chuỗi test v144 pin còn nguyên (ternary gốc + 'Mục n/16' 1 l�
   && (htmlSrc.match(/Mục ' \+ \(i \+ 1\) \+ '\/' \+ flat\.length/g) || []).length === 1);
 
 // ---------- Z8: viết luận ----------
-check("Z8 ZH_WRITE 77 bài, luận 8 bài", ev("ZH_WRITE.length") === 77 && ev("ZH_WRITE.filter(x=>x.kind==='essay').length") === 8,
+check("SUA 30/12 v328: Viet 77->118 (+41 bai chặng 7); Z8 ZH_WRITE 118 bài, luận 8 bài", ev("ZH_WRITE.length") === 118 && ev("ZH_WRITE.filter(x=>x.kind==='essay').length") === 8,
   ev("ZH_WRITE.length") + "/" + ev("ZH_WRITE.filter(x=>x.kind==='essay').length"));
-check("Z8 7 bài luận mới đều chặng 6, minChars 300, model 300–350 chữ Hán, prompt ghi 300–350 (SUA v268: dem chu Han U+4E00-U+9FFF, khong dem do dai chuoi — dau cau khong phai chu Han; do that: 319-329 chu Han)",
-  ev("ZH_WRITE.slice(70).every(x=>x.stage===6 && x.kind==='essay' && x.minChars===300 && [...x.model].filter(c=>c.charCodeAt(0)>=0x4e00&&c.charCodeAt(0)<=0x9fff).length>=300 && [...x.model].filter(c=>c.charCodeAt(0)>=0x4e00&&c.charCodeAt(0)<=0x9fff).length<=350 && x.prompt.indexOf('300–350')>=0)"),
-  JSON.stringify(ev("ZH_WRITE.slice(70).map(x=>[...x.model].filter(c=>c.charCodeAt(0)>=0x4e00&&c.charCodeAt(0)<=0x9fff).length)")));
+check("SUA 30/12 v328: slice(70)->slice(70,77) giu dung 7 bai luan chặng 6 (41 bai Viet chặng 7 chen sau idx 77); Z8 7 bài luận mới đều chặng 6, minChars 300, model 300–350 chữ Hán, prompt ghi 300–350 (SUA v268: dem chu Han U+4E00-U+9FFF, khong dem do dai chuoi — dau cau khong phai chu Han; do that: 319-329 chu Han)",
+  ev("ZH_WRITE.slice(70,77).every(x=>x.stage===6 && x.kind==='essay' && x.minChars===300 && [...x.model].filter(c=>c.charCodeAt(0)>=0x4e00&&c.charCodeAt(0)<=0x9fff).length>=300 && [...x.model].filter(c=>c.charCodeAt(0)>=0x4e00&&c.charCodeAt(0)<=0x9fff).length<=350 && x.prompt.indexOf('300–350')>=0)"),
+  JSON.stringify(ev("ZH_WRITE.slice(70,77).map(x=>[...x.model].filter(c=>c.charCodeAt(0)>=0x4e00&&c.charCodeAt(0)<=0x9fff).length)")));
 check("Z8 mock HSK6 vẫn lấy bài luận ĐẦU TIÊN (v214, minChars 400)", ev("ZH_WRITE.filter(x=>x.kind==='essay')[0].id") === "v214-s6-write-luan-treem"
   && ev("ZH_WRITE.filter(x=>x.kind==='essay')[0].minChars") === 400,
   ev("ZH_WRITE.filter(x=>x.kind==='essay')[0].id"));
 
 // ---------- X1: kiểm tra cuối chặng trong chuỗi học ----------
-check("SUA 21/12 v311: chang 1 138->148 (+10 muc L-08: 6 bai Doc + 4 bai Nghe); X1 zhStageSeq [148,174,203,227,261,284] (SUA 19/12 v308 A1d: chang 1 136->138 do +2 bai chu Han zhRad; SUA 05/12 v284: chang 3 202->203, chang 4 226->227 do +1 Doc moi moi chang; SUA 05/12 v283: chang 1 +1, chang 2 +1, chang 3 +11, chang 4 +12, chang 5 +20, chang 6 +21 do V13 + van hoa S4; SUA 01/12 v270 V13: chang 1 +2, chang 2 +1, chang 5 +2 do +5 bai Doc) (SUA 01/12 v269: chang 1 132->133 do +1 buoc gateway Pinyin dau chang 1) (SUA v268 V13+L11; W6 +3/chặng 2-5)", JSON.stringify([1, 2, 3, 4, 5, 6, 7].map(s => ev("zhStageSeq(" + s + ").length"))) === JSON.stringify([152, 180, 209, 230, 262, 288, 219]),
+check("SUA 30/12 v328: chang 7 219->420 (+201 bai ky nang chặng 7: 166 + 35 Dich); SUA 21/12 v311: chang 1 138->148 (+10 muc L-08: 6 bai Doc + 4 bai Nghe); X1 zhStageSeq [148,174,203,227,261,284] (SUA 19/12 v308 A1d: chang 1 136->138 do +2 bai chu Han zhRad; SUA 05/12 v284: chang 3 202->203, chang 4 226->227 do +1 Doc moi moi chang; SUA 05/12 v283: chang 1 +1, chang 2 +1, chang 3 +11, chang 4 +12, chang 5 +20, chang 6 +21 do V13 + van hoa S4; SUA 01/12 v270 V13: chang 1 +2, chang 2 +1, chang 5 +2 do +5 bai Doc) (SUA 01/12 v269: chang 1 132->133 do +1 buoc gateway Pinyin dau chang 1) (SUA v268 V13+L11; W6 +3/chặng 2-5)", JSON.stringify([1, 2, 3, 4, 5, 6, 7].map(s => ev("zhStageSeq(" + s + ").length"))) === JSON.stringify([152, 180, 209, 230, 262, 288, 420]),
   JSON.stringify([1, 2, 3, 4, 5, 6].map(s => ev("zhStageSeq(" + s + ").length"))));
-check("X1 zhFullSeq 1547 (7 Pinyin + 1540) (SUA 29/12 v327: 1310->1547 do +237 buoc ZH) (SUA 21/12 v311: 1294->1304 do +10 bai Doc/Nghe L-08; SUA 19/12 v308 A1d: 1292->1294 do +2 bai chu Han zhRad chang 1; SUA 05/12 v284: 1290->1292 do +2 buoc; SUA 05/12 v283: 1224->1290 do V13 + van hoa S4; SUA 01/12 v270 V13: 1219->1224 do +5 bai Doc) (SUA 01/12 v269: +1 gateway Pinyin chang 1) (SUA v268 V13+L11; W6)", ev("zhFullSeq().length") === 1547, String(ev("zhFullSeq().length")));
+check("SUA 30/12 v328: 1547->1748; X1 zhFullSeq 1748 (7 Pinyin + 1741) (SUA 29/12 v327: 1310->1547 do +237 buoc ZH) (SUA 21/12 v311: 1294->1304 do +10 bai Doc/Nghe L-08; SUA 19/12 v308 A1d: 1292->1294 do +2 bai chu Han zhRad chang 1; SUA 05/12 v284: 1290->1292 do +2 buoc; SUA 05/12 v283: 1224->1290 do V13 + van hoa S4; SUA 01/12 v270 V13: 1219->1224 do +5 bai Doc) (SUA 01/12 v269: +1 gateway Pinyin chang 1) (SUA v268 V13+L11; W6)", ev("zhFullSeq().length") === 1748, String(ev("zhFullSeq().length")));
 check("X1 bước cuối mỗi chặng là zhChapterTest:N", [1, 2, 3, 4, 5, 6, 7].every(s => {
   const a = ev("zhStageSeq(" + s + ")");
   const last = a[a.length - 1].target.lesson;
   return last.type === "zhChapterTest" && last.idx === s;
 }));
-check("X1 cổng 80% trên bước HỌC: total [151,179,208,229,261,287,218], need [121,144,167,184,209,230,175] (SUA 29/12 v327: +chang 7 total 218/need 175) (SUA 21/12 v311: chang 1 total 137->147, need 110->118 do +10 bai L-08; SUA 19/12 v308 A1d: chang 1 total 135->137, need 108->110 do +2 bai chu Han zhRad; SUA 05/12 v284: total = seq-1 (136/174/203/227/261/284 - 1), need = ceil(80% total); SUA 05/12 v283: total = seq-1 (136/174/202/226/261/284 - 1), need = ceil(80% total) do V13 + van hoa S4; SUA 01/12 v270 V13: total [132,171,190,213,238,262]->[134,172,190,213,240,262] do +5 bai Doc; SUA 01/12 v269: chang 1 total 131->132, need 105->106 do +1 gateway Pinyin) (SUA v268 V13+L11; W6)",
+check("SUA 30/12 v328: chang 7 total 218->419, need 175->336; X1 cổng 80% trên bước HỌC: total [151,179,208,229,261,287,419], need [121,144,167,184,209,230,336] (SUA 29/12 v327: +chang 7 total 218/need 175) (SUA 21/12 v311: chang 1 total 137->147, need 110->118 do +10 bai L-08; SUA 19/12 v308 A1d: chang 1 total 135->137, need 108->110 do +2 bai chu Han zhRad; SUA 05/12 v284: total = seq-1 (136/174/203/227/261/284 - 1), need = ceil(80% total); SUA 05/12 v283: total = seq-1 (136/174/202/226/261/284 - 1), need = ceil(80% total) do V13 + van hoa S4; SUA 01/12 v270 V13: total [132,171,190,213,238,262]->[134,172,190,213,240,262] do +5 bai Doc; SUA 01/12 v269: chang 1 total 131->132, need 105->106 do +1 gateway Pinyin) (SUA v268 V13+L11; W6)",
   JSON.stringify([1, 2, 3, 4, 5, 6, 7].map(s => ev("zhChapterTestCount(" + s + ")"))) === JSON.stringify([
     { total: 151, done: 0, need: 121 }, { total: 179, done: 0, need: 144 }, { total: 208, done: 0, need: 167 },
-    { total: 229, done: 0, need: 184 }, { total: 261, done: 0, need: 209 }, { total: 287, done: 0, need: 230 }, { total: 218, done: 0, need: 175 }]),
+    { total: 229, done: 0, need: 184 }, { total: 261, done: 0, need: 209 }, { total: 287, done: 0, need: 230 }, { total: 419, done: 0, need: 336 }]),
   JSON.stringify([1, 2, 3, 4, 5, 6, 7].map(s => ev("zhChapterTestCount(" + s + ")"))));
 check("X1 cổng chưa mở khi chưa học (done 0 < need)", [1, 2, 3, 4, 5, 6, 7].every(s => ev("zhChapterTestOpen(" + s + ")") === false));
 check("X1 node kiểm tra chưa đủ 80%: KHÔNG disabled + ghi 'Vẫn bấm được' (hiện 0/151) (SUA 29/12 v327: 0/148->0/151 do +3 muc ngu phap moi chang 1; SUA 21/12 v311: 0/137->0/147 do +10 bai L-08; SUA 19/12 v308 A1d: 0/135->0/137 do +2 bai chu Han zhRad; SUA 05/12 v283: 0/134->0/135 do +1 bai Doc V13 chang 1; SUA v274: cổng 80% chỉ còn là gợi ý; SUA 01/12 v270 V13: 0/132->0/134 do +2 bai Doc chang 1) (SUA 01/12 v269: 0/131->0/132 do +1 gateway Pinyin) (SUA v268 V13+L11)", ev("zhChapterTestNodeHTML(1)").indexOf("disabled") < 0

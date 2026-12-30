@@ -129,8 +129,8 @@ check("Man hub 5.5 Academic: khong co dong ghi chu GT",
   !/Nghe\/Nói giống Academic; Đọc\/Viết Task 1 theo format General Training/.test(doc.getElementById("app").innerHTML));
 
 // ---------- 9. Cache v279 ----------
-check("sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0] === 'var CACHE_VERSION = "ielts-cache-v340"', "got: " + (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0]);
-check("sw.js khong con chuoi ielts-cache-v304; SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0, "con " + (swSrc.match(/ielts-cache-v340/g) || []).length + " lan");
+check("sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341", (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0] === 'var CACHE_VERSION = "ielts-cache-v341"', "got: " + (swSrc.match(/var CACHE_VERSION = "[^"]*"/) || ["?"])[0]);
+check("sw.js khong con chuoi ielts-cache-v304; SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0, "con " + (swSrc.match(/ielts-cache-v341/g) || []).length + " lan");
 
 console.log("TOTAL " + total + " FAIL " + fails);
 process.exit(fails ? 1 : 0);

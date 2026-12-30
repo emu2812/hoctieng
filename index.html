@@ -6946,6 +6946,7 @@ function DaySum_zhTitleForKey(key) {
       zhSpeak: ["Nói: ", (typeof ZH_SPEAK !== "undefined" ? ZH_SPEAK : [])],
       zhRole: ["Nhập vai: ", (typeof ZH_ROLE !== "undefined" ? ZH_ROLE : [])],
       zhWrite: ["Viết: ", (typeof ZH_WRITE !== "undefined" ? ZH_WRITE : [])],
+      zhTrans: ["", (typeof ZH_TRANSLATE !== "undefined" ? ZH_TRANSLATE : [])], /* v328 B1: tien to rong — title Dich da co san "Dich viet: "/"Phien dich: " */
       zhRad: ["Chữ Hán: ", (typeof ZH_RADICAL_STEPS !== "undefined" ? ZH_RADICAL_STEPS : [])] };
     var m = map[kind];
     if (!m) return "";
@@ -7499,7 +7500,7 @@ function updateBottomBar() {
      (nut Quay lai + nut Doc lai/Bo qua) khi the tu dang hien. */
   if (app && (app.querySelector(".vocab-card") || (isVocabFocusLesson(curLesson) && !app.querySelector(".summarybox")))) { bar.style.display = "none"; document.body.classList.remove("has-bottombar"); return; } /* v124b (dung hoa): an thanh duoi khi DANG HOC the (ke ca kiem tra nhanh/the on tap); man TONG KET (.summarybox) GIU thanh duoi de nut "Sang bai tiep" (#btnNextStep) con cho bam (B2/A10) */
   bar.style.display = "flex"; document.body.classList.add("has-bottombar");
-  (function () { var ld = bar.querySelector("[data-bar-lesson-done]"); if (curLesson.type === "zhSpeak" && !curLesson.done) { var disS = !zhSpeakAllHeard(ZH_SPEAK[curLesson.idx], curLesson); if (!ld) setBarLessonDone("zhSpeakDone", "Đã luyện xong →", function () { try { mirrorStop(); } catch (e) {} zhAwardOnce("zhSpeak:" + ZH_SPEAK[curLesson.idx].id); curLesson.done = true; render(); }, disS); else ld.disabled = disS; } else if (curLesson.type === "zhRole" && curLesson.theoryDone && !curLesson.done) { var disR = !zhRoleAllHeard(ZH_ROLE[curLesson.idx], curLesson); if (!ld) setBarLessonDone("zhRoleDone", "Đã luyện xong →", function () { zhAwardOnce("zhRole:" + ZH_ROLE[curLesson.idx].id); curLesson.done = true; render(); }, disR); else ld.disabled = disR; } else if (ld) ld.remove(); })();
+  (function () { var ld = bar.querySelector("[data-bar-lesson-done]"); if (curLesson.type === "zhSpeak" && !curLesson.done) { var disS = !zhSpeakAllHeard(ZH_SPEAK[curLesson.idx], curLesson); if (!ld) setBarLessonDone("zhSpeakDone", "Đã luyện xong →", function () { try { mirrorStop(); } catch (e) {} zhAwardOnce("zhSpeak:" + ZH_SPEAK[curLesson.idx].id); curLesson.done = true; render(); }, disS); else ld.disabled = disS; } else if (curLesson.type === "zhRole" && curLesson.theoryDone && !curLesson.done) { var disR = !zhRoleAllHeard(ZH_ROLE[curLesson.idx], curLesson); if (!ld) setBarLessonDone("zhRoleDone", "Đã luyện xong →", function () { zhAwardOnce("zhRole:" + ZH_ROLE[curLesson.idx].id); curLesson.done = true; render(); }, disR); else ld.disabled = disR; } else if (curLesson.type === "zhTrans" && !curLesson.done) { var disT = !(curLesson.showModel || (curLesson.shownTurns && Object.keys(curLesson.shownTurns).length)); if (!ld) setBarLessonDone("zhTransDone", "Đã xong →", function () { var __tt = (typeof ZH_TRANSLATE !== "undefined") ? ZH_TRANSLATE[curLesson.idx] : null; if (__tt) zhAwardOnce("zhTrans:" + __tt.id); curLesson.done = true; render(); }, disT); else ld.disabled = disT; } else if (ld) ld.remove(); })(); /* v328 B1: nhanh zhTrans — dat truoc "else if (ld) ld.remove()" de nut bar khong bi IIFE xoa sau moi render */
   renderBarResultBtns(bar);
   renderBarNextBtn(bar);
   var sum = app ? app.querySelector(".summarybox[data-summary-next]") : null;
@@ -8206,6 +8207,7 @@ function typeEntryTypes() {
     { k: "read", label: "📖 Đọc" },
     { k: "speak", label: "🗣️ Nói" },
     { k: "write", label: "✍️ Viết" },
+    { k: "trans", label: "🔄 Dịch" }, /* v328 B1 */
     { k: "check", label: "🎓 Kiểm tra" }
   ];
 }
@@ -8265,6 +8267,7 @@ function typeEntryResolve(track, kind) {
       if (kind === "read") { var rz = zhFirst(ZH_READING || [], "zhRead", function (x) { return "Đọc: " + x.title; }, function (ii) { openLesson({ type: "zhRead", idx: ii }); }); if (rz) return rz; }
       if (kind === "speak") { var sz = zhFirst(ZH_SPEAK || [], "zhSpeak", function (x) { return "Nói: " + x.title; }, function (ii) { openLesson({ type: "zhSpeak", idx: ii }); }); if (sz) return sz; }
       if (kind === "write") { var wz = zhFirst(ZH_WRITE || [], "zhWrite", function (x) { return "Viết: " + x.title; }, function (ii) { openLesson({ type: "zhWrite", idx: ii }); }); if (wz) return wz; }
+      if (kind === "trans") { var tz = zhFirst((typeof ZH_TRANSLATE !== "undefined" ? ZH_TRANSLATE : []), "zhTrans", function (x) { return x.title; }, function (ii) { openLesson({ type: "zhTrans", idx: ii }); }); if (tz) return tz; } /* v328 B1: title dung nguyen van, khong ghep tien to */
       if (kind === "check") {
         /* v274: cổng 80% chỉ còn là gợi ý — kiểm tra cuối chặng mở luôn, chưa đủ 80% vẫn bấm được. */
         for (var cs = 1; cs <= 7; cs++) if (!zhChapterTestPassed(cs)) return { title: "Kiểm tra cuối chặng " + cs, status: "open", open: (function (cc) { return function () { lessonStart = Date.now(); openLesson({ type: "zhChapterTest", stage: cc }); }; })(cs) };
@@ -8345,8 +8348,11 @@ function typeEntryRowHTML(track, flat) {
   var btns = typeEntryTypes().map(function (t) {
     var r = typeEntryResolve(track, t.k);
     /* DOT SOI-D9b 02/11: track TOEIC chi co Nghe-Doc nen an han nut loai thieu
-       (Noi/Viet) thay vi de nut tat kho hieu. */
-    if (r.status === "missing") return (track === "tc") ? "" : '<button class="btn" disabled>' + t.label + '<br><span class="mut">Chưa có trong track này</span></button>';
+       (Noi/Viet) thay vi de nut tat kho hieu. SUA 30/12 v328: mo rong sang TP —
+       TP cung khong co bai Dich (nut Dich tat) nen an han thay vi de nut tat.
+       SUA 30/12 v328 FIX2-UI bo sung: EN cung khong co bai Dich (nut Dich tat)
+       nen an han nhu TC/TP — chi ZH co bai Dich that. */
+    if (r.status === "missing") return (track === "tc" || track === "tp" || track === "en") ? "" : '<button class="btn" disabled>' + t.label + '<br><span class="mut">Chưa có trong track này</span></button>';
     var sub = r.status === "done" ? "Đã xong hết — ôn lại: " + typeEntryShort(r.title) : (r.status === "locked" ? "Chưa mở: " + typeEntryShort(r.title) : "Tiếp theo: " + typeEntryShort(r.title));
     return '<button class="btn" data-typeentry="' + track + ':' + t.k + '">' + t.label + '<br><span class="mut">' + esc(sub) + '</span></button>';
   }).join("");
@@ -8839,6 +8845,7 @@ function zhPositionStage(l) {
     else if (l.type === "zhSpeak") arr = (typeof ZH_SPEAK !== "undefined") ? ZH_SPEAK : [];
     else if (l.type === "zhRole") arr = (typeof ZH_ROLE !== "undefined") ? ZH_ROLE : [];
     else if (l.type === "zhWrite") arr = (typeof ZH_WRITE !== "undefined") ? ZH_WRITE : [];
+    else if (l.type === "zhTrans") arr = (typeof ZH_TRANSLATE !== "undefined") ? ZH_TRANSLATE : []; /* v328 B1 */
     if (arr && arr[l.idx]) return arr[l.idx].stage;
   } catch (e) {}
   return null;
@@ -8865,7 +8872,7 @@ function zhPositionCurrent() {
 function zhPositionText() {
   var phSeg = "";
   try { if (typeof ZH_PH_STEPS !== "undefined" && ZH_PH_STEPS.length && state && state.zhPhDone) { var pd = 0; ZH_PH_STEPS.forEach(function (s) { if (state.zhPhDone[s.id]) pd++; }); if (pd > 0) phSeg = " · Pinyin " + pd + "/" + ZH_PH_STEPS.length; } } catch (e) {}
-  var zhTypeMap = { zhVocab: "Từ vựng", zhPh: "Phát âm Pinyin", zhGram: "Ngữ pháp", zhRead: "Bài Đọc", zhListen: "Bài Nghe", zhSpeak: "Bài Nói", zhRole: "Nhập vai", zhWrite: "Bài Viết", zhStroke: "Viết chữ", zhFace: "Nhận mặt chữ", zhEntry: "Kiểm tra trình độ HSK", zhEntryFour: "Kiểm tra đầu vào 4 kỹ năng", zhHskk: "Luyện HSKK", zhReviewSession: "Buổi ôn trộn", zhChapterTest: "Kiểm tra cuối chặng", zhMock: "Thi thử HSK" };
+  var zhTypeMap = { zhVocab: "Từ vựng", zhPh: "Phát âm Pinyin", zhGram: "Ngữ pháp", zhRead: "Bài Đọc", zhListen: "Bài Nghe", zhSpeak: "Bài Nói", zhRole: "Nhập vai", zhWrite: "Bài Viết", zhTrans: "Bài Dịch", zhStroke: "Viết chữ", zhFace: "Nhận mặt chữ", zhEntry: "Kiểm tra trình độ HSK", zhEntryFour: "Kiểm tra đầu vào 4 kỹ năng", zhHskk: "Luyện HSKK", zhReviewSession: "Buổi ôn trộn", zhChapterTest: "Kiểm tra cuối chặng", zhMock: "Thi thử HSK" }; /* v328 B1: them zhTrans (tu phat hien bang grep — thiet ke A4 khong liet ke) */
   if (typeof curLesson !== "undefined" && curLesson && zhTypeMap[curLesson.type]) {
     var base = zhTypeMap[curLesson.type];
     var st = zhPositionStage(curLesson);
@@ -10877,7 +10884,7 @@ function s2NextFor(track, kind) {
       return fallback;
     }
     if (track === "zh") {
-      var arrs = { listen: [ZH_LISTENING, "zhListen"], speak: [ZH_SPEAK, "zhSpeak"], read: [ZH_READING, "zhRead"], write: [ZH_WRITE, "zhWrite"], gram: [ZH_GRAMMAR, "zhGram"] };
+      var arrs = { listen: [ZH_LISTENING, "zhListen"], speak: [ZH_SPEAK, "zhSpeak"], read: [ZH_READING, "zhRead"], write: [ZH_WRITE, "zhWrite"], gram: [ZH_GRAMMAR, "zhGram"], trans: [(typeof ZH_TRANSLATE !== "undefined" ? ZH_TRANSLATE : []), "zhTrans"] }; /* v328 B1: them trans */
       var pick = function (arr, k) {
         for (var i = 0; i < arr.length; i++) { if (!zhModDone(k, arr[i].id)) return arr[i].title; }
         return null;
@@ -11236,7 +11243,7 @@ function s2NormalizePractice(track) {
         });
       }
     } else {
-      var lTitle = { zh: "🎧 Nghe — 127 đoạn", tc: "🎧 Nghe — Part 1 → 4", tp: "🎧 Nghe — dạng 1 → 4", t5: "🎧 Nghe — 6 bài" }[track] || "🎧 Nghe";
+      var lTitle = { zh: "🎧 Nghe — 167 đoạn", tc: "🎧 Nghe — Part 1 → 4", tp: "🎧 Nghe — dạng 1 → 4", t5: "🎧 Nghe — 17 bài" }[track] || "🎧 Nghe";
       if (B.listen.length) {
         listenSkill = s2MkDet("s2-" + track + "-listen", lTitle + s2NextSuffix(s2NextFor(track, "listen")));
         var lHub = null, lVid = null, lRest = [];
@@ -11268,7 +11275,7 @@ function s2NormalizePractice(track) {
       speakSkill = s2MkDet("s2-t5-speak", "🗣️ Nói — đọc to từ/câu" + s2NextSuffix(s2NextFor("t5", "speak")));
       B.speak.forEach(function (el) { speakSkill.appendChild(el); });
     } else {
-      var sTitle = { zh: "🗣️ Nói — 68 kịch bản + 39 nhập vai", tc: "🗣️ Nói — 12 bài + 36 nhập vai", tp: "🗣️ Nói — 20 bài + 36 nhập vai" }[track] || "🗣️ Nói";
+      var sTitle = { zh: "🗣️ Nói — 90 kịch bản + 48 nhập vai", tc: "🗣️ Nói — 18 bài + 54 nhập vai", tp: "🗣️ Nói — 20 bài + 36 nhập vai" }[track] || "🗣️ Nói";
       if (B.speak.length) {
         speakSkill = s2MkDet("s2-" + track + "-speak", sTitle + s2NextSuffix(s2NextFor(track, "speak")));
         B.speak.forEach(function (el) {
@@ -11287,7 +11294,7 @@ function s2NormalizePractice(track) {
         B.read.forEach(function (el) { if (el.id !== "practiceGrpRead") readSkill.appendChild(el); });
       }
     } else {
-      var rTitle = { zh: "📖 Đọc — 97 bài", tc: "📖 Đọc — Part 5 → 7", tp: "📖 Đọc — dạng 1 → 3" }[track] || "📖 Đọc";
+      var rTitle = { zh: "📖 Đọc — 161 bài", tc: "📖 Đọc — Part 5 → 7", tp: "📖 Đọc — dạng 1 → 3" }[track] || "📖 Đọc";
       if (B.read.length) {
         readSkill = s2MkDet("s2-" + track + "-read", rTitle + s2NextSuffix(s2NextFor(track, "read")));
         B.read.forEach(function (el) {
@@ -11323,7 +11330,7 @@ function s2NormalizePractice(track) {
       writeSkill = s2MkDet("s2-t5-write", "✍️ Viết — dịch câu làm bài viết" + s2NextSuffix(s2NextFor("t5", "write")));
       B.write.forEach(function (el) { writeSkill.appendChild(el); });
     } else {
-      var wTitle = { zh: "✍️ Viết — 77 bài + 2.120 chữ", tc: "✍️ Viết — 28 bài", tp: "✍️ Viết — 12 bài + 65 mục viết chữ" }[track] || "✍️ Viết";
+      var wTitle = { zh: "✍️ Viết — 118 bài + 3.076 chữ", tc: "✍️ Viết — 42 bài", tp: "✍️ Viết — 12 bài + 65 mục viết chữ" }[track] || "✍️ Viết";
       if (B.write.length || B.writeStroke.length) {
         writeSkill = s2MkDet("s2-" + track + "-write", wTitle + s2NextSuffix(s2NextFor(track, "write")));
         B.write.forEach(function (el) {
@@ -12661,7 +12668,7 @@ function cefrCoverageHTML() {
         var seq = zhStageSeq(s); steps += seq.length;
         seq.forEach(function (it) {
           var ty = (it.target && it.target.type) || "";
-          var k = ty.indexOf("Từ vựng") >= 0 ? "Từ vựng" : ty.indexOf("Ngữ pháp") >= 0 ? "Ngữ pháp" : ty.indexOf("Đọc") >= 0 ? "Đọc" : ty.indexOf("Nghe") >= 0 ? "Nghe" : ty.indexOf("Nhập vai") >= 0 ? "Nhập vai" : ty.indexOf("Nói") >= 0 ? "Nói" : ty.indexOf("Viết") >= 0 ? "Viết" : "";
+          var k = ty.indexOf("Từ vựng") >= 0 ? "Từ vựng" : ty.indexOf("Ngữ pháp") >= 0 ? "Ngữ pháp" : ty.indexOf("Đọc") >= 0 ? "Đọc" : ty.indexOf("Nghe") >= 0 ? "Nghe" : ty.indexOf("Nhập vai") >= 0 ? "Nhập vai" : ty.indexOf("Nói") >= 0 ? "Nói" : ty.indexOf("Viết") >= 0 ? "Viết" : ty.indexOf("Dịch") >= 0 ? "Dịch" : ""; /* v328 B1: them nhan "Dich" */
           if (k) kinds[k] = true;
         });
         var mk = zhMockBuild(s); mockTxt.push("HSK " + s + ": " + mk.total + " câu");
@@ -13000,6 +13007,7 @@ function trackMasteryRows89(track) {
     var zr = zc(typeof ZH_READING !== "undefined" ? ZH_READING : [], "zhRead"); push("Đọc", zr[0], zr[1]);
     var zs = zc(typeof ZH_SPEAK !== "undefined" ? ZH_SPEAK : [], "zhSpeak"), zro = zc(typeof ZH_ROLE !== "undefined" ? ZH_ROLE : [], "zhRole"); push("Nói", zs[0] + zro[0], zs[1] + zro[1]);
     var zw = zc(typeof ZH_WRITE !== "undefined" ? ZH_WRITE : [], "zhWrite"); push("Viết", zw[0], zw[1]);
+    var zt = zc(typeof ZH_TRANSLATE !== "undefined" ? ZH_TRANSLATE : [], "zhTrans"); push("Dịch", zt[0], zt[1]); /* v328 B1 */
     var zsets = zhSets(), zdone = 0; zsets.forEach(function (d) { if (zhSetDone(d)) zdone++; }); push("Từ vựng", zdone, zsets.length);
   } else if (track === "t5") { /* v290 W2: dem that tu T5_STAGES + t5Done — khong lay so TOPIK */
     var kc5 = {};
@@ -13038,6 +13046,7 @@ function trackSkillRows89(track) {
     var zs = zc2(typeof ZH_SPEAK !== "undefined" ? ZH_SPEAK : [], "zhSpeak"); row("Nói", zs[0], zs[1]);
     var zro = zc2(typeof ZH_ROLE !== "undefined" ? ZH_ROLE : [], "zhRole"); row("Nhập vai", zro[0], zro[1]);
     var zw = zc2(typeof ZH_WRITE !== "undefined" ? ZH_WRITE : [], "zhWrite"); row("Viết", zw[0], zw[1]);
+    var zt2 = zc2(typeof ZH_TRANSLATE !== "undefined" ? ZH_TRANSLATE : [], "zhTrans"); row("Dịch", zt2[0], zt2[1]); /* v328 B1 */
     row("HSKK Sơ cấp", (state.zhDone && state.zhDone["hskk:elem"]) ? 1 : 0, 1);
   } else if (track === "t5") { /* v290 W2: hang that cua t5 — khong hien hang Hangul/TOPIK */
     var kc5b = {};
@@ -19336,7 +19345,7 @@ function renderEntryPlace(app, l) {
        index) — homeNextVocabSet() (v113 G3 §12a); gd23FreshCards() duyệt
        theo index thô nên KHÔNG dùng thứ tự đó. (Lưu ý: typeEntryResolve()
        vẫn duyệt index thô — lệch có sẵn trong code, không sửa ở GĐ2-2.)
-     ZH: zhSets() (starter rồi chặng 1–6) — zhFreshCards90() đã đúng thứ tự này.
+     ZH: zhSets() (starter rồi chặng 1–7) — zhFreshCards90() đã đúng thứ tự này.
      TC/TP: tcFlatOrder()/tpFlatOrder() (thứ tự TC_STAGES/TP_STAGES) —
        tcTpFreshCards90() đã đúng thứ tự này. T5: t5FlatOrder()/t5FreshCards().
    - "Chưa gặp" EN/TC/TP/T5 = chưa có mục trong state.cards (bài học từ vựng
@@ -19920,6 +19929,7 @@ function renderLesson(app) {
   else if (l.type === "zhSpeak") renderZhSpeak(app, l);
   else if (l.type === "zhRole") renderZhRole(app, l);
   else if (l.type === "zhWrite") renderZhWrite(app, l);
+  else if (l.type === "zhTrans") renderZhTrans(app, l); /* v328 B1: bai Dich HSK 7-9 (ZH_TRANSLATE) */
   else if (l.type === "zhStroke") renderZhStroke(app, l);
   else if (l.type === "tpStroke") renderTpStroke(app, l); /* v210: viet chu Hangul */
   else if (l.type === "zhReviewSession") renderZhReviewSession(app, l);
@@ -27672,6 +27682,7 @@ function pfBuildItems(exam) {
     (ZH_ROLE || []).forEach(function (r, i) { items.push({ skill: "Nói", topic: r.title, band: "HSK " + (r.stage || ""), label: "Nhập vai: " + r.title, open: open({ type: "zhRole", idx: i }) }); });
     (ZH_READING || []).forEach(function (r, i) { items.push({ skill: "Đọc", topic: r.title, band: "HSK " + (r.stage || ""), label: "Đọc: " + r.title, open: open({ type: "zhRead", idx: i }) }); });
     (ZH_WRITE || []).forEach(function (r, i) { items.push({ skill: "Viết", topic: r.title, band: "HSK " + (r.stage || ""), label: "Viết: " + r.title, open: open({ type: "zhWrite", idx: i }) }); });
+    (ZH_TRANSLATE || []).forEach(function (r, i) { items.push({ skill: "Dịch", topic: r.title, band: "HSK " + (r.stage || ""), label: r.title, open: open({ type: "zhTrans", idx: i }) }); }); /* v328 B1: label dung title nguyen van (da co tien to) */
     (ZH_PH_STEPS || []).forEach(function (s, i) { items.push({ skill: "Phát âm", topic: s.title, band: "HSK 1", label: "Phát âm: " + s.title, open: open({ type: "zhPh", idx: i }) }); });
     /* v291 S2-A11: Nghe chep + Shadowing vao chi muc Tim bai — ZH chi co 1 bai that
        moi loai, qua video co phu de that (zh-e10), mo dung nhu hub "Cach luyen nghe"
@@ -33937,7 +33948,7 @@ function zhStageGuidebookHTML(stage) {
   var grams = (ZH_GRAMMAR || []).filter(function (g) { return g.stage === stage; }).map(function (g) { return g.title; });
   var sets = zhStageSets(stage).map(function (d) { return d.set.topic; });
   if (stage === 1) { try { sets.unshift(zhSetByKey("starter").set.topic); } catch (e) {} }
-  var order = stage === 1 ? "Học pinyin trước, rồi học xen kẽ trong chặng: vài bộ từ, rồi ngữ pháp, đọc, nghe, nói, nhập vai, viết, lặp lại — hết chặng mới sang chặng sau." : "Học theo thứ tự xen kẽ trong chặng: vài bộ từ, rồi ngữ pháp, đọc, nghe, nói, nhập vai, viết, lặp lại — hết chặng mới sang chặng sau.";
+  var order = stage === 1 ? "Học pinyin trước, rồi học xen kẽ trong chặng: vài bộ từ, rồi ngữ pháp, đọc, nghe, nói, nhập vai, viết, dịch, lặp lại — hết chặng mới sang chặng sau." : "Học theo thứ tự xen kẽ trong chặng: vài bộ từ, rồi ngữ pháp, đọc, nghe, nói, nhập vai, viết, dịch, lặp lại — hết chặng mới sang chặng sau."; /* v328 B1: them ", dich" sau "viet" */
   return '<details class="guide-more"><summary><b>Sổ tay chặng ' + stage + '</b></summary>'
     + (grams.length ? '<p><b>Ngữ pháp chặng này:</b> ' + esc(grams.join(" · ")) + '</p>' : '')
     + (sets.length ? '<p><b>Bộ từ chặng này:</b> ' + esc(sets.join(" · ")) + '</p>' : '')
@@ -34018,10 +34029,10 @@ function zhModNodeHTML(kind, i, item, stage, opts) {
   var st = mark || (done ? "done" : "future");
   var stTxt = st === "done" ? "Đã xong" : st === "cur" ? "Đang học · 📍 Bạn đang ở đây" : st === "next" ? "Bấm để học" : "Chưa tới";
   var flags = (st === "next" ? '<span class="chip cl-flag">Tiếp theo</span>' : '') + ((st === "done" && zhHasUndoneHardForMod(kind, i, item)) ? '<span class="chip cl-flag">Ôn lại</span>' : '');
-  var label = kind === "zhRad" ? "Chữ Hán" : kind === "zhGram" ? "Ngữ pháp" : kind === "zhRead" ? "Đọc" : kind === "zhListen" ? "Nghe" : kind === "zhSpeak" ? "Nói" : kind === "zhRole" ? "Nhập vai" : "Viết";
-  var attr = kind === "zhRad" ? "zhrad" : kind === "zhGram" ? "zhgram" : kind === "zhRead" ? "zhread" : kind === "zhListen" ? "zhlisten" : kind === "zhSpeak" ? "zhspeak" : kind === "zhRole" ? "zhrole" : "zhwrite";
-  var icon = kind === "zhRad" ? "🧩" : kind === "zhGram" ? "📖" : kind === "zhRead" ? "📄" : kind === "zhListen" ? "🎧" : kind === "zhSpeak" ? "🗣️" : kind === "zhRole" ? "🎭" : "✍️";
-  var sub = kind === "zhRad" ? (item.radicals ? "214 bộ thủ · bảng tra" : "62 chữ mẫu · 4 kiểu cấu tạo") : kind === "zhGram" ? item.quiz.length + " câu hỏi" : kind === "zhRead" ? item.questions.length + " câu hỏi" : kind === "zhListen" ? item.lines.length + " lượt thoại · " + item.questions.length + " câu hỏi" : kind === "zhSpeak" ? item.lines.length + " lượt thoại" : kind === "zhRole" ? item.turns.length + " lượt thoại" : item.kind === "order" ? "sắp xếp từ thành câu" : item.kind === "fill" ? item.questions.length + " câu điền từ" : "viết đoạn ngắn";
+  var label = kind === "zhRad" ? "Chữ Hán" : kind === "zhGram" ? "Ngữ pháp" : kind === "zhRead" ? "Đọc" : kind === "zhListen" ? "Nghe" : kind === "zhSpeak" ? "Nói" : kind === "zhRole" ? "Nhập vai" : kind === "zhTrans" ? "Dịch" : "Viết"; /* v328 B1: nhan Dich */
+  var attr = kind === "zhRad" ? "zhrad" : kind === "zhGram" ? "zhgram" : kind === "zhRead" ? "zhread" : kind === "zhListen" ? "zhlisten" : kind === "zhSpeak" ? "zhspeak" : kind === "zhRole" ? "zhrole" : kind === "zhTrans" ? "zhtrans" : "zhwrite"; /* v328 B1: data-zhtrans (khong roi ve zhwrite) */
+  var icon = kind === "zhRad" ? "🧩" : kind === "zhGram" ? "📖" : kind === "zhRead" ? "📄" : kind === "zhListen" ? "🎧" : kind === "zhSpeak" ? "🗣️" : kind === "zhRole" ? "🎭" : kind === "zhTrans" ? "🔄" : "✍️"; /* v328 B1 */
+  var sub = kind === "zhRad" ? (item.radicals ? "214 bộ thủ · bảng tra" : "62 chữ mẫu · 4 kiểu cấu tạo") : kind === "zhGram" ? item.quiz.length + " câu hỏi" : kind === "zhRead" ? item.questions.length + " câu hỏi" : kind === "zhListen" ? item.lines.length + " lượt thoại · " + item.questions.length + " câu hỏi" : kind === "zhSpeak" ? item.lines.length + " lượt thoại" : kind === "zhRole" ? item.turns.length + " lượt thoại" : kind === "zhTrans" ? (item.kind === "oral" ? "phiên dịch · " + ((item.turns || []).length) + " lượt" : "dịch viết · ~17 phút") : item.kind === "order" ? "sắp xếp từ thành câu" : item.kind === "fill" ? item.questions.length + " câu điền từ" : "viết đoạn ngắn"; /* v328 B1: sub Dich theo kind */
   /* v266 Sóng 3 (Z3): nhãn phân dạng HSK cho Đọc/Nghe (ngắn). */
   if (kind === "zhRead" || kind === "zhListen") {
     var __pi = null;
@@ -34030,7 +34041,8 @@ function zhModNodeHTML(kind, i, item, stage, opts) {
     else if (kind === "zhRead") sub += " · luyện nền HSK2 P4";
   }
   var compact = !!(opts && opts.compact); /* v304 S1: ban gon cho Ban do */
-  return '<button class="path-node ' + (st === "next" ? "future" : st) + '" data-' + attr + '="' + i + '"><span class="dotwrap"><span class="dot">' + icon + '</span></span><span><span class="pn-title">' + esc(label + ": " + item.title) + '</span>' + (compact ? '' : '<br><span class="pn-type">Tiếng Trung · ' + label + ' chặng ' + stage + ' · ' + sub + '</span>') + '<br><span class="pn-st">' + stTxt + '</span>' + flags + '</span></button>';
+  /* v328 B1: title bai Dich dung nguyen van (da co tien to "Dich viet: "/"Phien dich: "), khong ghep "Dich: " nua. */
+  return '<button class="path-node ' + (st === "next" ? "future" : st) + '" data-' + attr + '="' + i + '"><span class="dotwrap"><span class="dot">' + icon + '</span></span><span><span class="pn-title">' + esc(kind === "zhTrans" ? item.title : (label + ": " + item.title)) + '</span>' + (compact ? '' : '<br><span class="pn-type">Tiếng Trung · ' + label + ' chặng ' + stage + ' · ' + sub + '</span>') + '<br><span class="pn-st">' + stTxt + '</span>' + flags + '</span></button>';
 }
 /* SUA 01/11 dot dan-xen: ham nay khong con duoc goi tu Ban do (Ban do dung
    zhStageSeq qua zhSeqNodeHTML); giu dinh nghia de phong dung lai, khong xoa
@@ -34061,13 +34073,14 @@ function zhStageModuleHTML(stage) {
     return clOut + '<p class="mut">Học xong hết các cụm thì làm kiểm tra cuối chặng ngay dưới.</p>';
   }
   var out = "";
-  var grams = [], reads = [], listens = [], speaks = [], roles = [], writes = [];
+  var grams = [], reads = [], listens = [], speaks = [], roles = [], writes = [], trans = []; /* v328 B1: them trans */
   (ZH_GRAMMAR || []).forEach(function (g, i) { if (g.stage === stage) grams.push(i); });
   (ZH_READING || []).forEach(function (r, i) { if (r.stage === stage) reads.push(i); });
   (ZH_LISTENING || []).forEach(function (r, i) { if (r.stage === stage) listens.push(i); });
   (ZH_SPEAK || []).forEach(function (r, i) { if (r.stage === stage) speaks.push(i); });
   (ZH_ROLE || []).forEach(function (r, i) { if (r.stage === stage) roles.push(i); });
   (ZH_WRITE || []).forEach(function (r, i) { if (r.stage === stage) writes.push(i); });
+  (ZH_TRANSLATE || []).forEach(function (r, i) { if (r.stage === stage) trans.push(i); }); /* v328 B1 */
   if (grams.length) { out += '<p class="mut"><b>Pha 1 — Lý thuyết · Ngữ pháp chặng ' + stage + '</b></p><div class="path-v">'; grams.forEach(function (i) { out += zhModNodeHTML("zhGram", i, ZH_GRAMMAR[i], stage); }); out += '</div>'; }
   /* v266 W6 X7: Nghe truoc Doc (khop chu thich v253: tu vung -> ngu phap ->
      nghe -> doc -> noi -> nhap vai -> viet). */
@@ -34076,6 +34089,7 @@ function zhStageModuleHTML(stage) {
   if (speaks.length) { out += '<p class="mut"><b>Nói chặng ' + stage + '</b></p><div class="path-v">'; speaks.forEach(function (i) { out += zhModNodeHTML("zhSpeak", i, ZH_SPEAK[i], stage); }); out += '</div>'; }
   if (roles.length) { out += '<p class="mut"><b>Nhập vai chặng ' + stage + '</b></p><div class="path-v">'; roles.forEach(function (i) { out += zhModNodeHTML("zhRole", i, ZH_ROLE[i], stage); }); out += '</div>'; }
   if (writes.length) { out += '<p class="mut"><b>Viết chặng ' + stage + '</b></p><div class="path-v">'; writes.forEach(function (i) { out += zhModNodeHTML("zhWrite", i, ZH_WRITE[i], stage); }); out += '</div>'; }
+  if (trans.length) { out += '<p class="mut"><b>Dịch chặng ' + stage + '</b></p><div class="path-v">'; trans.forEach(function (i) { out += zhModNodeHTML("zhTrans", i, ZH_TRANSLATE[i], stage); }); out += '</div>'; } /* v328 B1 */
   return out;
 }
 /* Dot 2c + 2d (v266 W6 X7): trinh tu mot chang: bo tu xong thi ngu phap
@@ -34124,6 +34138,8 @@ function zhStageSeq(stage) {
   (ZH_SPEAK || []).forEach(function (r, i) { if (r.stage === stage) out.push({ done: zhModDone("zhSpeak", r.id), target: { kind: "zhLesson", title: "Nói: " + r.title, type: "Tiếng Trung · Nói chặng " + stage, lesson: { type: "zhSpeak", idx: i } } }); });
   (ZH_ROLE || []).forEach(function (r, i) { if (r.stage === stage) out.push({ done: zhModDone("zhRole", r.id), target: { kind: "zhLesson", title: "Nhập vai: " + r.title, type: "Tiếng Trung · Nhập vai chặng " + stage, lesson: { type: "zhRole", idx: i } } }); });
   (ZH_WRITE || []).forEach(function (r, i) { if (r.stage === stage) out.push({ done: zhModDone("zhWrite", r.id), target: { kind: "zhLesson", title: "Viết: " + r.title, type: "Tiếng Trung · Viết chặng " + stage, lesson: { type: "zhWrite", idx: i } } }); });
+  /* v328 B1: bai Dich HSK 7-9 — title dung nguyen van (da co tien to "Dich viet: "/"Phien dich: "), khong ghep them "Dich: ". */
+  (ZH_TRANSLATE || []).forEach(function (r, i) { if (r.stage === stage) out.push({ done: zhModDone("zhTrans", r.id), target: { kind: "zhLesson", title: r.title, type: "Tiếng Trung · Dịch chặng " + stage, lesson: { type: "zhTrans", idx: i } } }); });
   /* GĐ2 B-S3-03 25/12: buoc Viet chu moi chang — mo bai viet cua chu dau chang; la buoc gioi thieu/lam quen (discovery): danh dau xong khi mo qua zhOpenTarget de khong chan "Ban dang o day" (nguoi hoc tap viet tung chu trong the Viet chu o tab Luyen tap). IIFE vong pha duoi xem day la loai la nen giu o cuoi, dung thu tu cu (truoc buoc kiem tra cuoi chang). So chu = so chu co so do net xuat hien trong tu vung chang do (mot chu co the xuat hien o nhieu chang). */
   (function () {
     var chars = zhStrokeCharsForStage(stage);
@@ -34170,7 +34186,7 @@ function zhStageSeq(stage) {
      nen tu khop thu tu moi. Kiem tra cuoi chang render rieng sau seq nen
      van o cuoi chang. */
   (function () {
-    var SKILL_ORDER = ["zhGram", "zhListen", "zhRead", "zhSpeak", "zhRole", "zhWrite"];
+    var SKILL_ORDER = ["zhGram", "zhListen", "zhRead", "zhSpeak", "zhRole", "zhWrite", "zhTrans"]; /* v328 B1: pha Dich sau pha Viet (khop ZH_MOCK_ORDER7) */
     var groups = {};
     out.forEach(function (it) { var k = it.target.lesson.type; (groups[k] = groups[k] || []).push(it); });
     var vocab = groups["zhVocab"] || [];
@@ -34271,7 +34287,7 @@ function zhClusterStageSeq(stage, seq) {
     if (orderedMid.length !== mid.length) orderedMid = null;
   }
   if (!orderedMid) {
-    var TYPE_MAP = { zhVocab: "Từ vựng", zhGram: "Ngữ pháp", zhListen: "Nghe", zhRead: "Đọc", zhSpeak: "Nói", zhRole: "Nhập vai", zhWrite: "Viết" };
+    var TYPE_MAP = { zhVocab: "Từ vựng", zhGram: "Ngữ pháp", zhListen: "Nghe", zhRead: "Đọc", zhSpeak: "Nói", zhRole: "Nhập vai", zhWrite: "Viết", zhTrans: "Dịch" }; /* v328 B1: them zhTrans — khong roi ve "Khac" */
     var list = mid.map(function (it, i) {
       var L = it.target.lesson;
       var title = it.target.title || "";
@@ -34304,7 +34320,7 @@ function zhClusterStageSeq(stage, seq) {
          (nhu TP: gap[i] = floor(V*(i+1)/G) - floor(V*i/G)), khoang dau/cuoi
          toi da 2 bo de ranh 2 chum khong noi thanh chuoi dai. */
     (function zhFixL10() {
-      var RANK = ["Ngữ pháp", "Nghe", "Đọc", "Nói", "Nhập vai", "Viết"];
+      var RANK = ["Ngữ pháp", "Nghe", "Đọc", "Nói", "Nhập vai", "Viết", "Dịch"]; /* v328 B1: them "Dich" (hang 6, sau Viet) — tu phat hien bang grep, thiet ke A4 chi liet ke TYPE_MAP */
       function rankOf(t) { var i = RANK.indexOf(t); return i < 0 ? 99 : i; }
       function reorderSkills(items, cap) {
         var byType = {}, order = [];
@@ -34577,7 +34593,7 @@ function zhSeqNodeHTML(it, stage, opts) {
     var flagsS = stS === "next" ? '<span class="chip cl-flag">Tiếp theo</span>' : "";
     return '<button class="path-node ' + (stS === "next" ? "future" : stS) + '" data-zhstrokenode="' + ls.idx + '"><span class="dotwrap"><span class="dot">✍️</span></span><span><span class="pn-title">' + esc(it.target.title) + '</span><br><span class="pn-type">Tiếng Trung · Viết chữ chặng ' + stage + '</span><br><span class="pn-st">' + stTxtS + '</span>' + flagsS + '</span></button>';
   }
-  var ARR = { zhGram: ZH_GRAMMAR, zhRead: ZH_READING, zhListen: ZH_LISTENING, zhSpeak: ZH_SPEAK, zhRole: ZH_ROLE, zhWrite: ZH_WRITE, zhRad: ZH_RADICAL_STEPS };
+  var ARR = { zhGram: ZH_GRAMMAR, zhRead: ZH_READING, zhListen: ZH_LISTENING, zhSpeak: ZH_SPEAK, zhRole: ZH_ROLE, zhWrite: ZH_WRITE, zhTrans: ZH_TRANSLATE, zhRad: ZH_RADICAL_STEPS }; /* v328 B1: them zhTrans */
   var arr = ARR[ls.type];
   return arr && arr[ls.idx] ? zhModNodeHTML(ls.type, ls.idx, arr[ls.idx], stage, opts) : "";
 }
@@ -34789,6 +34805,7 @@ function wireZhMap(scope) {
   (scope || document).querySelectorAll("[data-zhspeak]").forEach(function (b) { b.onclick = function () { openLesson({ type: "zhSpeak", idx: +b.dataset.zhspeak }); }; });
   (scope || document).querySelectorAll("[data-zhrole]").forEach(function (b) { b.onclick = function () { openLesson({ type: "zhRole", idx: +b.dataset.zhrole }); }; });
   (scope || document).querySelectorAll("[data-zhwrite]").forEach(function (b) { b.onclick = function () { openLesson({ type: "zhWrite", idx: +b.dataset.zhwrite }); }; });
+  (scope || document).querySelectorAll("[data-zhtrans]").forEach(function (b) { b.onclick = function () { openLesson({ type: "zhTrans", idx: +b.dataset.zhtrans }); }; }); /* v328 B1 */
   (scope || document).querySelectorAll("[data-zhchaptertest]").forEach(function (b) { b.onclick = function () { lessonStart = Date.now(); openLesson({ type: "zhChapterTest", stage: +b.dataset.zhchaptertest }); }; });
   /* GĐ2 B-S3-03 25/12: nut Viet chu trong lo trinh — mo qua zhOpenTarget de danh dau xong buoc khi mo tu lo trinh (nhu zhOpenTarget hook). */
   (scope || document).querySelectorAll("[data-zhstrokenode]").forEach(function (b) { b.onclick = function () { var idx = b.dataset.zhstrokenode; for (var st = 1; st <= 7; st++) { var seq = zhStageSeq(st); for (var i = 0; i < seq.length; i++) { var ls = seq[i].target && seq[i].target.lesson; if (ls && ls.type === "zhStroke" && ls.idx === idx) { zhOpenTarget(seq[i].target); return; } } } }; });
@@ -34867,7 +34884,7 @@ function viewHomeZh(app) {
 }
 function viewRoadmapZh(app) {
   var html = trackSwitchHTML() + '<h2>Thế giới cấp độ · Tiếng Trung</h2>' + trailHeadHTML("7 chặng · Giáo trình chuẩn HSK.") /* v304 S1: rut sub */;
-  html += '<p class="mut">Viết chữ (2.121 chữ) và từ điển ở tab Luyện tập.</p>'; /* v304 S1: rut doan gioi thieu */
+  html += '<p class="mut">Viết chữ (3.077 chữ) và từ điển ở tab Luyện tập.</p>'; /* v304 S1: rut doan gioi thieu */
   var rt = zhSessionTarget();
   html += '<div class="row"><button class="btn btn-primary" id="zhRoadmapNextBtn">Học tiếp: ' + esc(rt.title) + ' →</button></div>';
   html += '<div class="row"><button class="btn" id="zhRoadmapEntryBtn">🎯 Kiểm tra đầu vào 4 kỹ năng</button></div>'; /* v304 S1: nut kiem tra dau vao o dau tab (thay link Lo trinh ca nhan cu) */
@@ -34906,6 +34923,7 @@ function zhSkillPracticeHTML(kind) {
     else if (kind === "listen") (ZH_LISTENING || []).forEach(function (r, i) { if (r.stage === stage) nodes += zhModNodeHTML("zhListen", i, r, stage); });
     else if (kind === "speak") (ZH_SPEAK || []).forEach(function (r, i) { if (r.stage === stage) nodes += zhModNodeHTML("zhSpeak", i, r, stage); });
     else if (kind === "role") (ZH_ROLE || []).forEach(function (r, i) { if (r.stage === stage) nodes += zhModNodeHTML("zhRole", i, r, stage); });
+    else if (kind === "trans") (ZH_TRANSLATE || []).forEach(function (r, i) { if (r.stage === stage) nodes += zhModNodeHTML("zhTrans", i, r, stage); }); /* v328 B1 */
     else (ZH_WRITE || []).forEach(function (r, i) { if (r.stage === stage) nodes += zhModNodeHTML("zhWrite", i, r, stage); });
     if (nodes) out += '<p class="mut"><b>Chặng ' + stage + '</b></p><div class="path-v">' + nodes + '</div>';
   });
@@ -34944,7 +34962,7 @@ function viewPracticeZh(app) {
   html += '<details><summary><b>Mạch pinyin chặng 1</b></summary><div class="path-v">';
   ZH_PH_STEPS.forEach(function (s, i) { html += zhPhNodeHTML(i); });
   html += '</div></details>';
-  html += '<section class="card" id="zhStrokeCard"><h3>✍️ Viết chữ</h3><p class="mut">2.121 chữ — 2.120 chữ có sơ đồ thứ tự nét (2.119 chữ có video mẫu; 1 chữ chưa có: 之; chữ 〇 không có nét nên không có sơ đồ/video). Bấm vào một chữ để xem và tập viết.</p><details><summary><b>Xem ' + zhStrokesList().length + ' chữ — theo nhóm 10 chữ</b></summary>' + zhStrokeGroupsHTML() + '</details><div class="qblock"><p><b>Video nền tảng viết chữ (xem trước khi tập từng chữ):</b></p>' + videoSlotIf("zhPractice:janus1") + videoSlotIf("zhPractice:janus2") + videoSlotIf("zhPractice:janus3") + '</div></section>';
+  html += '<section class="card" id="zhStrokeCard"><h3>✍️ Viết chữ</h3><p class="mut">3.077 chữ — 3.076 chữ có sơ đồ thứ tự nét (2.119 chữ có video mẫu; 957 chữ chưa có video mẫu; chữ 〇 không có nét nên không có sơ đồ/video). Bấm vào một chữ để xem và tập viết.</p><details><summary><b>Xem ' + zhStrokesList().length + ' chữ — theo nhóm 10 chữ</b></summary>' + zhStrokeGroupsHTML() + '</details><div class="qblock"><p><b>Video nền tảng viết chữ (xem trước khi tập từng chữ):</b></p>' + videoSlotIf("zhPractice:janus1") + videoSlotIf("zhPractice:janus2") + videoSlotIf("zhPractice:janus3") + '</div></section>';
   var starter = zhSetByKey("starter");
   var s1Sets = zhStageSets(1);
   html += '<details><summary><b>Từ vựng chặng 1 (' + (1 + s1Sets.length) + ' bộ)</b></summary><div class="path-v">' + zhSetNodeHTML(starter) + s1Sets.map(function (d) { return zhSetNodeHTML(d); }).join("") + '</div></details>';
@@ -34954,18 +34972,19 @@ function viewPracticeZh(app) {
     sets.forEach(function (d) { html += zhSetNodeHTML(d); });
     html += '</div></details>';
   });
-  html += '<details><summary><b>Ngữ pháp chặng 1–6 (' + ZH_GRAMMAR.length + ' trạm)</b></summary>' + zhSkillPracticeHTML("gram") + '</details>'; /* v267 WB T10: video 'Trật tự từ' doi vao dung bai ngu phap v218-l1-14, khong de dau G2 */
+  html += '<details><summary><b>Ngữ pháp chặng 1–7 (' + ZH_GRAMMAR.length + ' trạm)</b></summary>' + zhSkillPracticeHTML("gram") + '</details>'; /* v328 B1: nhan 1-6 -> 1-7 (goi A1 da co 97 muc ngu phap chang 7) */
   /* v268 v118: "Video on them" ZH (HSK1 + HSK3) dat vao Luyen tap nhu D-S09 da hua —
      dung chuoi details nhu o tab On tap (viewReviewZh); gom vao nhom G5 Giai tri
      o vong put ben duoi. Tab On tap giu dong link #reviewVideoLink. */
   html += '<details class="card" id="zhReviewVideoCard"><summary><b>🎬 Video ôn thêm</b> — HSK1 + HSK3</summary><h3>HSK1</h3><p class="mut">Ôn từ vựng bằng video — xem cho vui mà vẫn ôn, không tính điểm, không gắn vào từng thẻ.</p>' + videoSlotIf("zhReview:words300") + videoSlotIf("zhReview:family") + videoSlotIf("zhReview:objects") + '<h3>HSK3</h3><p class="mut">Ôn từ vựng HSK3 bằng video — xem cho vui mà vẫn ôn, không tính điểm, không gắn vào từng thẻ.</p>' + videoSlotIf("zhReview:hsk3words") + '</details>';
-  html += '<details><summary><b>Đọc chặng 1–6 (' + ZH_READING.length + ' bài)</b></summary>' + zhSkillPracticeHTML("read") + '</details>';
+  html += '<details><summary><b>Đọc chặng 1–7 (' + ZH_READING.length + ' bài)</b></summary>' + zhSkillPracticeHTML("read") + '</details>'; /* v328 B1: nhan 1-6 -> 1-7 (goi A1 da co 58 bai doc chang 7) */
   html += listenHubHTML("zh");
-  html += '<details><summary><b>Nghe chặng 1–6 (' + ZH_LISTENING.length + ' đoạn)</b></summary><div class="qblock"><p><b>Nghe thêm (ngoài các đoạn hội thoại trong bài):</b></p>' + videoSlotLazyIf("zhPractice:listenExtra1") + videoSlotLazyIf("zhPractice:listenExtra2") + videoSlotLazyIf("zhPractice:listenExtra3") + videoSlotLazyIf("zhPractice:listenExtra4") + videoSlotLazyIf("zhPractice:listenExtra5") + videoSlotLazyIf("zhPractice:listenExtra6") + videoSlotLazyIf("zhPractice:listenExtra7") + videoSlotLazyIf("zhPractice:listenExtra8") + videoSlotLazyIf("zhPractice:listenExtra9") + videoSlotLazyIf("zhPractice:listenExtra10") + videoSlotLazyIf("zhPractice:listenExtra11") + '</div>' + zhSkillPracticeHTML("listen") + '</details>';
+  html += '<details><summary><b>Nghe chặng 1–7 (' + ZH_LISTENING.length + ' đoạn)</b></summary><div class="qblock"><p><b>Nghe thêm (ngoài các đoạn hội thoại trong bài):</b></p>' + videoSlotLazyIf("zhPractice:listenExtra1") + videoSlotLazyIf("zhPractice:listenExtra2") + videoSlotLazyIf("zhPractice:listenExtra3") + videoSlotLazyIf("zhPractice:listenExtra4") + videoSlotLazyIf("zhPractice:listenExtra5") + videoSlotLazyIf("zhPractice:listenExtra6") + videoSlotLazyIf("zhPractice:listenExtra7") + videoSlotLazyIf("zhPractice:listenExtra8") + videoSlotLazyIf("zhPractice:listenExtra9") + videoSlotLazyIf("zhPractice:listenExtra10") + videoSlotLazyIf("zhPractice:listenExtra11") + '</div>' + zhSkillPracticeHTML("listen") + '</details>'; /* v328 B1: nhan 1-6 -> 1-7 (goi A1 da co 36 doan nghe chang 7) */
   html += '<details><summary><b>Luyện nghe và đọc HSK1 trong 30 ngày (29 tập)</b></summary><div class="qblock">' + listenVoiceLabelHTML("real") /* v252: nhan giong may/that */ + '<p><b>Nghe + đọc theo ngày, từ dễ đến khó:</b></p><p class="mut">Dải gốc 30 ngày nhưng trang playlist thiếu Ngày 17 nên chỉ gắn được 29 tập. Kênh hiển thị: Listening Chinese With Me.</p>' + videoSlotLazyIf("zhPractice:xiaoyun01") + videoSlotLazyIf("zhPractice:xiaoyun02") + videoSlotLazyIf("zhPractice:xiaoyun03") + videoSlotLazyIf("zhPractice:xiaoyun04") + videoSlotLazyIf("zhPractice:xiaoyun05") + videoSlotLazyIf("zhPractice:xiaoyun06") + videoSlotLazyIf("zhPractice:xiaoyun07") + videoSlotLazyIf("zhPractice:xiaoyun08") + videoSlotLazyIf("zhPractice:xiaoyun09") + videoSlotLazyIf("zhPractice:xiaoyun10") + videoSlotLazyIf("zhPractice:xiaoyun11") + videoSlotLazyIf("zhPractice:xiaoyun12") + videoSlotLazyIf("zhPractice:xiaoyun13") + videoSlotLazyIf("zhPractice:xiaoyun14") + videoSlotLazyIf("zhPractice:xiaoyun15") + videoSlotLazyIf("zhPractice:xiaoyun16") + videoSlotLazyIf("zhPractice:xiaoyun18") + videoSlotLazyIf("zhPractice:xiaoyun19") + videoSlotLazyIf("zhPractice:xiaoyun20") + videoSlotLazyIf("zhPractice:xiaoyun21") + videoSlotLazyIf("zhPractice:xiaoyun22") + videoSlotLazyIf("zhPractice:xiaoyun23") + videoSlotLazyIf("zhPractice:xiaoyun24") + videoSlotLazyIf("zhPractice:xiaoyun25") + videoSlotLazyIf("zhPractice:xiaoyun26") + videoSlotLazyIf("zhPractice:xiaoyun27") + videoSlotLazyIf("zhPractice:xiaoyun28") + videoSlotLazyIf("zhPractice:xiaoyun29") + videoSlotLazyIf("zhPractice:xiaoyun30") + '</div></details>';
-  html += '<details><summary><b>Nói chặng 1–6 (' + ZH_SPEAK.length + ' kịch bản)</b></summary>' + zhSkillPracticeHTML("speak") + '</details>';
-  html += '<details><summary><b>Nhập vai chặng 1–6 (' + ZH_ROLE.length + ' tình huống)</b></summary>' + zhSkillPracticeHTML("role") + '</details>';
-  html += '<details><summary><b>Viết chặng 1–6 (' + ZH_WRITE.length + ' bài)</b></summary>' + zhSkillPracticeHTML("write") + '</details>';
+  html += '<details><summary><b>Nói chặng 1–7 (' + ZH_SPEAK.length + ' kịch bản)</b></summary>' + zhSkillPracticeHTML("speak") + '</details>'; /* v328 B1: nhan 1-6 -> 1-7 (goi A1 da co 22 kich ban noi chang 7) */
+  html += '<details><summary><b>Nhập vai chặng 1–7 (' + ZH_ROLE.length + ' tình huống)</b></summary>' + zhSkillPracticeHTML("role") + '</details>'; /* v328 B1: nhan 1-6 -> 1-7 (goi A1 da co 9 tinh huong chang 7) */
+  html += '<details><summary><b>Viết chặng 1–7 (' + ZH_WRITE.length + ' bài)</b></summary>' + zhSkillPracticeHTML("write") + '</details>'; /* v328 B1: nhan 1-6 -> 1-7 (goi A1 da co 41 bai viet chang 7) */
+  html += '<details><summary><b>Dịch chặng 7 (' + (typeof ZH_TRANSLATE !== "undefined" ? ZH_TRANSLATE.length : 0) + ' bài)</b></summary>' + zhSkillPracticeHTML("trans") + '</details>'; /* v328 B1: muc Dich moi */
   html += '<details><summary><b>🎓 Thi — kiểm tra cuối chặng + thi thử HSK</b></summary>' + zhPracticeExamHTML() + '</details>';
     html += '<section class="card" id="zhGameCardPractice"><h3>🎬 Video hoạt hình track Trung — xem cho vui</h3><p class="mut">Đang tải video…</p></section>';
   html += videoNewBlockHTML("zh");
@@ -35749,7 +35768,7 @@ function zhShowDictPopup(card, d) {
    Diem la MAY UOC LUONG tu net mau ve tay (khong phai font in chuan), khong
    phai cham tuyet doi nhu nguoi that. */
 function zhStrokeNameVi(cn) {
-  var m = { "横": "ngang", "竖": "sổ", "撇": "phẩy", "捺": "mác", "点": "chấm", "横折": "ngang gập", "竖钩": "sổ móc", "竖弯钩": "sổ cong móc", "撇点": "phẩy chấm", "横撇": "ngang phẩy", "撇折": "phẩy gập", "提": "hất", "竖折折钩": "sổ gập gập móc", "横折钩": "ngang gập móc", "横折提": "ngang gập hất", "竖折": "sổ gập", "横钩": "ngang móc", "弯钩": "cong móc", "斜钩": "móc chéo", "横折弯钩": "ngang gập cong móc", "竖折弯钩": "sổ gập cong móc", "横折折撇": "ngang gập gập phẩy", "竖提": "sổ hất", "卧钩": "móc nằm", "横斜钩": "ngang chéo móc", "横折折折钩": "ngang gập gập gập móc", "竖折撇": "sổ gập phẩy" };
+  var m = { "横": "ngang", "竖": "sổ", "撇": "phẩy", "捺": "mác", "点": "chấm", "横折": "ngang gập", "竖钩": "sổ móc", "竖弯钩": "sổ cong móc", "撇点": "phẩy chấm", "横撇": "ngang phẩy", "撇折": "phẩy gập", "提": "hất", "竖折折钩": "sổ gập gập móc", "横折钩": "ngang gập móc", "横折提": "ngang gập hất", "竖折": "sổ gập", "横钩": "ngang móc", "弯钩": "cong móc", "斜钩": "móc chéo", "横折弯钩": "ngang gập cong móc", "竖折弯钩": "sổ gập cong móc", "横折折撇": "ngang gập gập phẩy", "竖提": "sổ hất", "卧钩": "móc nằm", "横斜钩": "ngang chéo móc", "横折折折钩": "ngang gập gập gập móc", "竖折撇": "sổ gập phẩy", "横折折折": "ngang gập gập gập", "竖折折": "sổ gập gập" }; /* v328 B1: 2 ten moi cho 凸 (net 4) + 鼎 (net 6) */
   return m[cn] || cn || "";
 }
 function zhPathToPoints(d) {
@@ -35781,7 +35800,7 @@ function renderZhStroke(app, l) {
   var next = list[(idx + 1) % list.length];
   var recalling = !!l.recallMode && !l.compared;
   var html = lessonHead({ title: recalling ? "Viết chữ từ trí nhớ" : "Viết chữ: " + e.han, type: "Tiếng Trung · Viết chữ" });
-  var strokeHead = '<p class="mut">2.121 chữ — 2.120 chữ có sơ đồ thứ tự nét (2.119 chữ có video mẫu; 1 chữ chưa có: 之; chữ 〇 không có nét nên không có sơ đồ/video). Xem kỹ từng nét rồi tập viết ở khung bên dưới.</p>';
+  var strokeHead = '<p class="mut">3.077 chữ — 3.076 chữ có sơ đồ thứ tự nét (2.119 chữ có video mẫu; 957 chữ chưa có video mẫu; chữ 〇 không có nét nên không có sơ đồ/video). Xem kỹ từng nét rồi tập viết ở khung bên dưới.</p>';
   if (recalling) {
     html += '<div class="qblock"><p>Viết từ trí nhớ chữ có pinyin <b>' + esc(e.py) + '</b> — nghĩa: ' + esc(e.vi) + '</p>'
       + '<p class="mut">Tổng số nét: ' + e.d.length + '</p>'
@@ -37522,6 +37541,92 @@ function renderZhWrite(app, l) {
       l.wstep = 3; render();
     }
   });
+  return;
+}
+
+/* v328 B1: RENDERER BAI DICH HSK 7-9 (ZH_TRANSLATE) — 2 kind: written (1 nguon dai,
+   1 textarea + doi chieu mau) va oral (6 luot phien dich, 2 man nhu renderZhRole).
+   KHONG dung wbRender (6 buoc Viet khong khop quy trinh Dich); KHONG cham diem
+   tu dong, KHONG AI cham (rubric Dich 3 tieu chi != AI cham Viet 4 tieu chi);
+   KHONG ghi state.writingAttempts. Cong mo nut "Da xong": da mo khoi bai mau
+   (written: l.showModel; oral: da mo mau it nhat 1 luot Viet, l.shownTurns).
+   Nut chinh trong than bai (id zhTransDoneBody) + nut phu o thanh duoi
+   (setBarLessonDone "zhTransDone", nhanh zhTrans trong updateBottomBar). */
+function renderZhTrans(app, l) {
+  var t = (typeof ZH_TRANSLATE !== "undefined") ? ZH_TRANSLATE[l.idx] : null;
+  if (!t) { curLesson = null; render(); return; }
+  if (l.done) {
+    l.zhNext = true;
+    app.innerHTML = lessonHead({ title: t.title, type: "Tiếng Trung · Dịch chặng " + t.stage + " · " + (t.task || "") }, t.note || "")
+      + finishSummaryHTML("Xong bài dịch!", '<p>Bạn đã dịch xong và đối chiếu bài mẫu trong ' + elapsedText() + '.</p>' + (l.xpEarned ? '<p><b>+' + l.xpEarned + ' XP</b> cho bài vừa xong.</p>' : '') + '<p class="mut">Bài này tự chấm theo rubric — không có điểm máy chấm.</p>', "", { adaptive: false })
+      + zhNextStepHTML();
+    wireBack();
+    var rb = $("#btnRedo"); if (rb) rb.onclick = function () { l.done = false; render(); };
+    return;
+  }
+  var finishTrans = function () { l.xpEarned = zhAwardOnce("zhTrans:" + t.id) ? 10 : 0; l.done = true; render(); };
+  var head = lessonHead({ title: t.title, type: "Tiếng Trung · Dịch chặng " + t.stage + " · " + (t.task || "") }, t.note || "");
+  if (t.kind === "oral") {
+    if (!l.theoryDone) {
+      app.innerHTML = head + phaseBarHTML(1)
+        + '<div class="qblock"><p><b>Tình huống:</b></p><p>' + esc(t.setting || "") + '</p>'
+        + '<p><b>Thời gian:</b> ' + esc(t.timeLimit || "") + '</p>'
+        + '<p class="mut">Chỉ dịch chiều Việt → Trung; lượt phía Trung cho sẵn để theo dõi mạch. Mỗi lượt Việt, bạn dịch thành tiếng (nói to) rồi đối chiếu bài mẫu lượt đó.</p>'
+        + '<div class="row"><button class="btn btn-primary" id="zhTransOralStart">Vào luyện tập →</button></div></div>';
+      wireBack();
+      $("#zhTransOralStart").onclick = function () { l.theoryDone = true; render(); };
+      return;
+    }
+    if (!l.turnTexts) l.turnTexts = {};
+    if (!l.shownTurns) l.shownTurns = {};
+    var turns = (t.turns || []).map(function (tn, i) {
+      var n = i + 1, total = (t.turns || []).length;
+      if (tn.zh) {
+        return '<div class="qblock"><p><b>Lượt ' + n + '/' + total + ' · ' + esc(tn.sp || "") + ' nói (cho sẵn):</b></p><div class="zh-han">' + esc(tn.zh) + '</div><p><b>' + esc(tn.zhPy || "") + '</b></p><p class="mut">' + esc(tn.vi || "") + '</p><div class="row"><button class="btn" data-zhturnhear="' + i + '">🔊 Nghe</button></div></div>';
+      }
+      var shown = !!l.shownTurns[i];
+      return '<div class="qblock"><p><b>Lượt ' + n + '/' + total + ' · ' + esc(tn.sp || "") + ' nói — lượt của bạn, dịch sang tiếng Trung:</b></p><p>' + esc(tn.vi || "") + '</p>'
+        + '<textarea id="zhTransTurnText-' + i + '" data-zhturntext="' + i + '" rows="3" placeholder="Gõ bản dịch của bạn (hoặc dịch thành tiếng rồi gõ lại)…">' + esc(l.turnTexts[i] || "") + '</textarea>'
+        + '<div class="row"><button class="btn" data-zhturnmodel="' + i + '">' + (shown ? 'Ẩn mẫu lượt này' : 'Xem mẫu lượt này') + '</button></div>'
+        + (shown ? '<p><b>Bài mẫu lượt này:</b></p><div class="zh-han">' + esc(tn.model || "") + '</div><p><b>' + esc(tn.modelPy || "") + '</b></p><div class="row"><button class="btn" data-zhturnmodelhear="' + i + '">🔊 Nghe bài mẫu</button></div>' : '')
+        + '</div>';
+    }).join("");
+    var canDoneO = Object.keys(l.shownTurns).length > 0;
+    app.innerHTML = head + phaseBarHTML(2)
+      + '<div class="qblock"><p><b>Tình huống:</b> ' + esc(t.setting || "") + '</p><p class="mut">Thời gian: ' + esc(t.timeLimit || "") + ' · Dịch thành tiếng từng lượt Việt, rồi bấm Xem mẫu lượt đó để đối chiếu.</p></div>'
+      + turns
+      + '<div class="qblock"><h3>Phân tích điểm khó</h3><p>' + esc(t.analysis || "") + '</p></div>'
+      + '<div class="qblock"><h3>Tự chấm theo rubric</h3><p>' + esc(t.rubric || "") + '</p><p class="mut">Rubric do web tự đặt; điểm chỉ để tham khảo — không chấm điểm tự động. Chưa có AI chấm Dịch — tự chấm theo rubric.</p></div>'
+      + '<div class="qblock"><p><b>Tự chấm theo rubric rồi bấm Đã xong.</b></p>' + (canDoneO ? '' : '<p class="mut">Dịch xong ít nhất 1 lượt rồi bấm Xem mẫu lượt đó để đối chiếu, sau đó mới bấm Đã xong.</p>') + '<div class="row"><button class="btn btn-primary" id="zhTransDoneBody"' + (canDoneO ? '' : ' disabled') + '>Đã xong →</button></div></div>';
+    wireBack();
+    setBarLessonDone("zhTransDone", "Đã xong →", finishTrans, !canDoneO);
+    $$("[data-zhturntext]").forEach(function (ta) { ta.oninput = function () { if (!l.turnTexts) l.turnTexts = {}; l.turnTexts[+ta.dataset.zhturntext] = ta.value; }; });
+    $$("[data-zhturnmodel]").forEach(function (b) { b.onclick = function () { var ri = +b.dataset.zhturnmodel; if (!l.shownTurns) l.shownTurns = {}; l.shownTurns[ri] = !l.shownTurns[ri]; if (!l.shownTurns[ri]) delete l.shownTurns[ri]; render(); }; });
+    $$("[data-zhturnmodelhear]").forEach(function (b) { b.onclick = function () { var ri = +b.dataset.zhturnmodelhear; var tn = (t.turns || [])[ri]; if (tn && tn.model) zhSpeak(tn.model); }; });
+    $$("[data-zhturnhear]").forEach(function (b) { b.onclick = function () { var ri = +b.dataset.zhturnhear; var tn = (t.turns || [])[ri]; if (tn && tn.zh) zhSpeak(tn.zh); }; });
+    var dbO = $("#zhTransDoneBody"); if (dbO) dbO.onclick = finishTrans;
+    return;
+  }
+  /* kind written (mac dinh khi kind != "oral") */
+  var topics = (t.topics || []);
+  var meta = '~17 phút/bài tham khảo · Nhiệm vụ: ' + (t.task || "") + ' · Chủ đề: ' + (t.topic || "") + (topics.length ? ' · Chủ đề chuẩn: ' + topics.join(" · ") : '');
+  var canDoneW = !!l.showModel;
+  var html = head
+    + '<div class="qblock"><p><b>Đề bài (dịch Việt → Trung):</b></p><p>' + esc(t.source || "") + '</p><p class="mut">' + esc(meta) + '</p></div>'
+    + '<div class="qblock"><p><b>Bài dịch của bạn:</b></p><textarea id="zhTransText" rows="8" placeholder="Dịch đoạn trên sang tiếng Trung…">' + esc(l.transText || "") + '</textarea></div>'
+    + '<div class="qblock"><div class="row"><button class="btn" id="zhTransShowModel">' + (l.showModel ? 'Ẩn bài mẫu + pinyin' : 'Xem bài mẫu + pinyin') + '</button></div>' + (l.showModel ? '' : '<p class="mut">Tự dịch xong rồi mới mở bài mẫu để đối chiếu.</p>') + '</div>';
+  if (l.showModel) {
+    html += '<div class="qblock"><p><b>Bài mẫu:</b></p><div class="zh-han">' + esc(t.model || "") + '</div><div class="row"><button class="btn" id="zhTransModelHear">🔊 Nghe bài mẫu</button></div><p><b>' + esc(t.modelPy || "") + '</b></p><p><b>Phân tích điểm khó:</b> ' + esc(t.analysis || "") + '</p></div>'
+      + '<div class="qblock"><h3>Tự chấm theo rubric</h3><p>' + esc(t.rubric || "") + '</p><p class="mut">Rubric do web tự đặt; điểm chỉ để tham khảo — không chấm điểm tự động. Chưa có AI chấm Dịch — tự chấm theo rubric.</p></div>';
+  }
+  html += '<div class="qblock"><p><b>Tự chấm theo rubric rồi bấm Đã xong.</b></p>' + (canDoneW ? '' : '<p class="mut">Dịch xong rồi bấm Xem bài mẫu để đối chiếu, sau đó mới bấm Đã xong.</p>') + '<div class="row"><button class="btn btn-primary" id="zhTransDoneBody"' + (canDoneW ? '' : ' disabled') + '>Đã xong →</button></div></div>';
+  app.innerHTML = html;
+  wireBack();
+  setBarLessonDone("zhTransDone", "Đã xong →", finishTrans, !canDoneW);
+  var ta = $("#zhTransText"); if (ta) ta.oninput = function () { l.transText = ta.value; };
+  var sm = $("#zhTransShowModel"); if (sm) sm.onclick = function () { l.showModel = !l.showModel; render(); };
+  var mh = $("#zhTransModelHear"); if (mh) mh.onclick = function () { if (t.model) zhSpeak(t.model); };
+  var db = $("#zhTransDoneBody"); if (db) db.onclick = finishTrans;
   return;
 }
 
@@ -41747,7 +41852,7 @@ function viewPracticeT5(app) {
   /* G2 — Ngu phap */
   html += '<section class="card"><h3>Ngữ pháp trọng tâm (12 bài)</h3><p class="mut">Trọng tâm: bảng đại từ (g3), on/in/at theo ngày–tháng–mùa (g2), There is/are (g6), cách đọc số (g0), giờ (g1), thì hiện tại đơn (g7), thì hiện tại tiếp diễn (g8), cách đọc đuôi -s/-es (g9) và trạng từ tần suất (g10).</p><div class="row">' + T5_GRAMMAR.map(function (g, i) { return t5StepBtnHTML("g" + i); }).join("") + '</div></section>';
   /* G3 — Nghe-noi-doc-viet (trung thuc: file WEEK 1-2 khong co bai nghe/doc rieng) */
-  /* v308 A4 + W2: the Nghe — 14 bai nghe hieu T5_LISTEN (content-new.js), mo bang t5OpenListen (§5.5). */
+  /* v308 A4 + W2: the Nghe — 17 bai nghe hieu T5_LISTEN (content-new.js), mo bang t5OpenListen (§5.5). */
   html += '<section class="card" id="t5ListenCard"><h3>🎧 Nghe — 17 bài nghe hiểu</h3><p class="mut">Nghe giọng máy đọc đoạn ngắn rồi chọn đáp án đúng. Nghe bao nhiêu lần cũng được — đáp án chỉ mở sau khi bạn bấm Nghe ít nhất một lần.</p><div class="row">' + T5_LISTEN.map(function (l, i) { return '<button class="btn" data-t5listen="' + i + '">' + esc(l.title) + '</button>'; }).join("") + '</div><div class="row" style="margin-top:8px"><button class="btn" id="t5DictationBtn">✍️ Nghe chép — 20 từ Bài 1 (Lesson 3)</button></div><p class="mut">Nghe chép chính tả 20 từ Bài 1 (Lesson 3, Bài 2: nghe và viết lại). Nghe từng từ rồi gõ lại — phát bằng file mp3 cùng nguồn, không dùng giọng máy trình duyệt trong app.</p></section>';
   html += '<section class="card" id="t5SubmitCard"><h3>🎤 Nộp bài ghi âm — Speaking Lesson 2</h3><p class="mut">BTVN buổi 3: ghi âm trả lời 7 câu hỏi về daily routine (Lesson 2 — Speaking, bài s11e18), rồi nộp qua form. Cách nộp: 1) Bấm “🎤 Ghi âm” rồi trả lời 1 câu (hoặc cả 7 câu trong 1 lần ghi); 2) Bấm “⬇ Tải file ghi âm về” rồi tải file lên Google Drive của bạn; 3) Dán link Drive vào form nộp bài bên dưới (link cần để quyền xem được).</p><p class="mut">7 câu hỏi: 1. What time do you get up? What do you do after that? 2. How do you go to work or school? 3. What do you do in the morning? 4. What do you do in the afternoon? 5. What do you do in the evening? 6. Do you watch TV every day? 7. What is your favorite part of the day? (Câu mẫu để đối chiếu có trong bài tập Nói s11e18.)</p><div class="row"><button class="btn" id="t5SubRec">🎤 Ghi âm</button><a class="btn" id="t5SubDl" style="display:none" download="bai-noi-lesson2.webm">⬇ Tải file ghi âm về</a></div><div id="t5SubAudioBox"></div><p class="mut">Form nộp bài này do web tạo riêng cho lớp — chưa tìm thấy URL Google Docs nộp bài gốc của lớp trong tài liệu đã tải; nếu cô có Docs riêng, báo lại để đổi link.</p><div class="row"><a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSc6a9F3iVdBRFcRUdc0b9WxFJPGS9cz1pfw4Uq83h5vZDs5gQ/viewform" target="_blank" rel="noopener">Mở form nộp bài</a></div><p class="mut">Ô lưu link Drive (lưu trên máy bạn, đồng bộ khi đăng nhập):</p><div class="row"><input id="t5SubDriveLink" type="url" placeholder="Dán link Drive của file ghi âm…" style="flex:1;min-width:220px"><button class="btn" id="t5SubSaveLink">Lưu link</button></div><div id="t5SubLinksBox"></div></section>';
   html += '<section class="card" id="t5QuizletCard"><h3>📚 Ôn tập từ vựng — Quizlet (cô gửi)</h3><p class="mut">Bộ flashcard Tổng ôn từ vựng lớp Mất Gốc 01 do cô gửi (11 phần, mở bằng link ngoài Quizlet). Nội dung bên trong Quizlet chưa kiểm — mở link để học. Phần Intensive Practice Week 1–4 cô sẽ gửi vào ngày học (thứ 2/4/6).</p><div class="row"><a class="btn" href="https://quizlet.com/vn/1213888187/tong-on-tu-vuc-lop-mat-goc-01-phan-1-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 1</a><a class="btn" href="https://quizlet.com/vn/1215086388/tong-on-tu-vuc-lop-mat-goc-01-phan-2-flash-cards/?i=2yw942&x=1qqt" target="_blank" rel="noopener">Phần 2</a><a class="btn" href="https://quizlet.com/vn/1215672807/tong-on-tu-vuc-lop-mat-goc-01-phan-3-flash-cards/?i=2yw942&x=1qqt" target="_blank" rel="noopener">Phần 3</a><a class="btn" href="https://quizlet.com/vn/1217375075/tong-on-tu-vuc-lop-mat-goc-01-phan-4-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 4</a><a class="btn" href="https://quizlet.com/vn/1217375382/tong-on-tu-vuc-lop-mat-goc-01-phan-5-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 5</a><a class="btn" href="https://quizlet.com/vn/1217375709/tong-on-tu-vuc-lop-mat-goc-01-phan-6-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 6</a><a class="btn" href="https://quizlet.com/vn/1217375940/tong-on-tu-vuc-lop-mat-goc-01-phan-7-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 7</a><a class="btn" href="https://quizlet.com/vn/1217376259/tong-on-tu-vuc-lop-mat-goc-01-phan-8-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 8</a><a class="btn" href="https://quizlet.com/vn/1217378381/tong-on-tu-vuc-lop-mat-goc-01-phan-9-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 9</a><a class="btn" href="https://quizlet.com/vn/1217378639/tong-on-tu-vuc-lop-mat-goc-01-phan-10-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 10</a><a class="btn" href="https://quizlet.com/vn/1217380473/tong-on-tu-vuc-lop-mat-goc-01-phan-11-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 11</a></div></section>'

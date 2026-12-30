@@ -254,7 +254,7 @@ try { tcKeys = Object.keys(w.PH_WORDS_TC || {}).length; } catch (e) {}
 check("I2b: module phát âm TC đủ 43 âm như nhãn '43 âm'", tcKeys === 43, "PH_WORDS_TC keys=" + tcKeys);
 
 /* ---------- S1/S2/S3: nét chữ Hán ---------- */
-const STROKE_ALLOW = ["横", "竖", "撇", "捺", "点", "提", "横折", "横撇", "横钩", "竖钩", "竖提", "竖弯", "竖折", "竖折撇", "斜钩", "卧钩", "弯钩", "横折钩", "横折提", "横折弯钩", "横斜钩", "撇折", "横折折撇", "横折折折钩", "竖折折钩", "撇点", "竖弯钩", "竖折弯钩"]; /* SUA 26/12 v320 GA-fix: +竖折撇 (GF 2001-2001 §7 5.18 — ten net chuan, xuat hien o 转; khop ALLOWED o test_v214_c_strokes.js) */
+const STROKE_ALLOW = ["横", "竖", "撇", "捺", "点", "提", "横折", "横撇", "横钩", "竖钩", "竖提", "竖弯", "竖折", "竖折撇", "斜钩", "卧钩", "弯钩", "横折钩", "横折提", "横折弯钩", "横斜钩", "撇折", "横折折撇", "横折折折钩", "竖折折钩", "撇点", "竖弯钩", "竖折弯钩", "横折折折", "竖折折"]; /* SUA 26/12 v320 GA-fix: +竖折撇 (GF 2001-2001 §7 5.18 — ten net chuan, xuat hien o 转; khop ALLOWED o test_v214_c_strokes.js); SUA 30/12 v328: +横折折折 (凸) +竖折折 (鼎) — 2 ten net chuan GF 2001-2001 §7, 2 chu moi chang 7; khop ALLOWED o test_v214_c_strokes.js + test_v216_stroke_labels.js */
 const s1Bad = [];
 strokeEntries.forEach(({ st }, han) => {
   (st || []).forEach(nm => { if (STROKE_ALLOW.indexOf(nm) < 0) s1Bad.push({ han, nm }); });

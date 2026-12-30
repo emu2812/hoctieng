@@ -58,11 +58,11 @@ const uniq = function (cards) { return new Set(cards.map(function (c) { return c
 
 check("E1 HSK6 132 bo (114 cu + 10 D + 8 moi (b); cu = 90 goc + 23 v224); SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the)", hsk6.length === 132 && hsk6old.length === 114 && hsk6d.length === 10 && hsk6new.length === 8,
   "bo=" + hsk6.length + " cu=" + hsk6old.length + " D=" + hsk6d.length + " moi=" + hsk6new.length); /* SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the); SUA 19/11 v224: HSK6 108 -> 131 bo (+23 bo HSK6 moi) */
-check("E2 HSK6 cu (114 bo): 1.800 goc -> 2.300 (1.800 + 451 v224; dedup 1.270 + 340 noi (b) + 190 v215 (a), 0 vao khoi D); SUA 23/11 v243: +42 the GF moi vao 24 bo cu, 2258 -> 2300; SUA 21/11 v227: +7 the da am HSK6 (v227)", oldCards.length === 2300, "thuc te=" + oldCards.length); /* SUA 21/11 v227: +7 the da am HSK6 (v227); SUA 19/11 v224: cu 1800 -> 2251 (+451 the HSK6 moi) */
-check("E3 HSK6 tong: 2.683 the (1800 cu + 200 D + 160 moi + 451 v224); SUA 23/11 v243: +65 the GF moi (42 bo cu + 19 khoi D + 4 bo moi), 2618 -> 2683; SUA 21/11 v227: +7 the da am HSK6 (v227)", all6.length === 2683 && newCards.length === 164, "thuc te=" + all6.length + " moi=" + newCards.length); /* SUA 21/11 v227: +7 the da am HSK6 (v227); SUA 19/11 v224: HSK6 2160 -> 2611 the (+451 the HSK6 moi) */
-check("E4 HSK6 cu: 2.300 the, 2.296 tu rieng (3 cap da am co y trong khoi cu: 涨 zhǎng/zhàng, 冲 chōng/chòng, 蒙 méng/mēng — moi cap 2 the chung 1 han; 当 dāng o khoi moi (NEW_TOPICS) nen khong tinh o day; SUA 23/11 v243: +42 the / +41 tu rieng; SUA 21/11 v227)", uniq(oldCards).size === 2296 && oldCards.length === 2300,
+check("E2 HSK6 cu (114 bo): 1.800 goc -> 2.301 (1.800 + 451 v224; dedup 1.270 + 340 noi (b) + 190 v215 (a), 0 vao khoi D); SUA 23/11 v243: +42 the GF moi vao 24 bo cu, 2258 -> 2300; SUA 21/11 v227: +7 the da am HSK6 (v227); SUA 30/12 v328: +1 the 暴发 vao bo Y tế 3", oldCards.length === 2301, "thuc te=" + oldCards.length); /* SUA 21/11 v227: +7 the da am HSK6 (v227); SUA 19/11 v224: cu 1800 -> 2251 (+451 the HSK6 moi) */
+check("E3 HSK6 tong: 2.684 the (1800 cu + 200 D + 160 moi + 451 v224); SUA 23/11 v243: +65 the GF moi (42 bo cu + 19 khoi D + 4 bo moi), 2618 -> 2683; SUA 21/11 v227: +7 the da am HSK6 (v227); SUA 30/12 v328: +1 the 暴发 vao bo Y tế 3", all6.length === 2684 && newCards.length === 164, "thuc te=" + all6.length + " moi=" + newCards.length); /* SUA 21/11 v227: +7 the da am HSK6 (v227); SUA 19/11 v224: HSK6 2160 -> 2611 the (+451 the HSK6 moi) */
+check("E4 HSK6 cu: 2.301 the, 2.297 tu rieng (3 cap da am co y trong khoi cu: 涨 zhǎng/zhàng, 冲 chōng/chòng, 蒙 méng/mēng — moi cap 2 the chung 1 han; 当 dāng o khoi moi (NEW_TOPICS) nen khong tinh o day; SUA 23/11 v243: +42 the / +41 tu rieng; SUA 21/11 v227)", uniq(oldCards).size === 2297 && oldCards.length === 2301,
   "rieng=" + uniq(oldCards).size + " the=" + oldCards.length);
-check("E5 HSK6 tong: 2.683 the, 2.678 tu rieng (4 cap da am co y: 涨 zhǎng/zhàng, 冲 chōng/chòng, 当 dāng/dàng, 蒙 méng/mēng — moi cap 2 the chung 1 han; SUA 23/11 v243: +65 the / +64 tu rieng; SUA 21/11 v227: +7 the da am HSK6, +3 tu rieng)", uniq(all6).size === 2678 && all6.length === 2683,
+check("E5 HSK6 tong: 2.684 the, 2.679 tu rieng (4 cap da am co y: 涨 zhǎng/zhàng, 冲 chōng/chòng, 当 dāng/dàng, 蒙 méng/mēng — moi cap 2 the chung 1 han; SUA 23/11 v243: +65 the / +64 tu rieng; SUA 21/11 v227: +7 the da am HSK6, +3 tu rieng)", uniq(all6).size === 2679 && all6.length === 2684,
   "rieng=" + uniq(all6).size + " the=" + all6.length);
 check("E6 Khoi D: 219 the / 219 tu rieng (SUA 23/11 v243: +19 the GF moi vao 4 bo D — Y tế và sức khỏe cộng đồng +10, Pháp luật và tư pháp +2, Giáo dục và nghiên cứu học thuật +4, Cảm xúc và tâm lý nâng cao +3; truoc: 200 the / 200 tu rieng)", dCards.length === 219 && uniq(dCards).size === 219,
   "the=" + dCards.length + " rieng=" + uniq(dCards).size);
@@ -226,9 +226,9 @@ const wordSet = new Set(wordList);
 const all6Set = uniq(all6);
 const newNotInList = added500.filter(function (c) { return !wordSet.has(c.han); }).length;
 const newNotInList190 = added190.filter(function (c) { return !wordSet.has(c.han); }).length; // SUA v215 (a)
-check("E13 hsk6_unique_words.txt: 1.470 dong, khong trung, deu co trong kho; kho 2.678 tu rieng, 690 tu moi (500 (b) + 190 (a) v215) nam ngoai file (SUA 23/11 v243: kho 2614 -> 2678 tu rieng; SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the)",
+check("E13 hsk6_unique_words.txt: 1.470 dong, khong trung, deu co trong kho; kho 2.679 tu rieng, 690 tu moi (500 (b) + 190 (a) v215) nam ngoai file (SUA 23/11 v243: kho 2614 -> 2678 tu rieng;; SUA 30/12 v328: +1 the 暴发 vao bo Y tế 3; SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the)",
   wordList.length === 1470 && wordSet.size === 1470 && [...wordSet].every(function (h) { return all6Set.has(h); })
-  && all6Set.size === 2678 && newNotInList === 500 && newNotInList190 === 190,
+  && all6Set.size === 2679 && newNotInList === 500 && newNotInList190 === 190,
   "dong=" + wordList.length + " rieng=" + wordSet.size + " kho-rieng=" + all6Set.size + " moi-ngoai-file=" + newNotInList + " moi190-ngoai-file=" + newNotInList190); /* SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the); SUA 19/11 v224: kho tu rieng HSK6 2160 -> 2611 (+451 the HSK6 moi) */
 
 console.log("\nTONG v214-e: " + pass + " PASS, " + fail + " FAIL");

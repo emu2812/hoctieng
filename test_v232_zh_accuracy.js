@@ -54,8 +54,8 @@ function makeWindow(cnPath) {
 }
 
 /* (A) Cache + chuoi cam. */
-check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v340"/.test(swSrc));
-check("A2 sw.js chi co 1 ten cache v269 (khong con v268); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v340/g) || []).length === 1);
+check("A1 sw.js CACHE_VERSION = ielts-cache-v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai (v341 tu v327, khong phai do v328)", /var CACHE_VERSION = "ielts-cache-v341"/.test(swSrc));
+check("A2 sw.js chi co 1 ten cache v341 (khong con v340); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai", (swSrc.match(/ielts-cache-v340/g) || []).length === 0 && (swSrc.match(/ielts-cache-v341/g) || []).length === 1);
 check("A3 khong co chuoi cam Wav2Vec2", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0 && (contentNewSrc.match(/Wav2Vec2/g) || []).length === 0);
 
 const w = makeWindow(path.join(DIR, "content-new.js"));
@@ -64,8 +64,8 @@ const ZS = w.eval("__ZS");
 const byHan = {}; ZS.forEach(e => { byHan[e.han] = e; });
 
 /* (B) Tong so. */
-check("B1 ZH_STROKES = 2.120 muc (SUA 26/12 v320 GA-fix: 2115->2120, +5 muc net moi S2-1/S2-3 26/12: 亥/凳/姻/帖/瓦)", ZS.length === 2120, "got " + ZS.length);
-check("B2 zhVocab = 561 bo / 14.346 the; SUA 19/12 v308: 9649->14346 (+1 the 凳子, A1e); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", zv.length === 561 && zv.reduce((a, s) => a + (s.cards || []).length, 0) === 14346, /* SUA 23/11 v243: +842 the doi chieu nghia GF */ /* SUA 29/12 v327: HSK7 */
+check("SUA 30/12 v328: 2120->3076 (+956 so do net); B1 ZH_STROKES = 2.120 muc (SUA 26/12 v320 GA-fix: 2115->2120, +5 muc net moi S2-1/S2-3 26/12: 亥/凳/姻/帖/瓦)", ZS.length === 3076, "got " + ZS.length);
+check("SUA 30/12 v328: 14346->14351 (+5 the moi); B2 zhVocab = 561 bo / 14.346 the; SUA 19/12 v308: 9649->14346 (+1 the 凳子, A1e); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", zv.length === 561 && zv.reduce((a, s) => a + (s.cards || []).length, 0) === 14351, /* SUA 23/11 v243: +842 the doi chieu nghia GF */ /* SUA 29/12 v327: HSK7 */
   "got " + zv.length + " bo / " + zv.reduce((a, s) => a + (s.cards || []).length, 0) + " the");
 
 /* (C) Nghia Viet + pinyin. */
@@ -107,18 +107,18 @@ const yanBad = YAN.filter(h => !(byHan[h] && byHan[h].st[1] === "横折提"));
 check("E1 57 chu 讠 st[1]==横折提", yanBad.length === 0, "sai: " + yanBad.join(","));
 check("E2 雕 KHONG phai bo 讠, giu st[1]==横折钩", byHan["雕"] && byHan["雕"].st[1] === "横折钩", byHan["雕"] ? byHan["雕"].st[1] : "MISSING");
 const restHook = ZS.filter(e => e.st && e.st[1] === "横折钩").length;
-check("E3 st[1]==横折钩 con dung 67 chu (SUA 26/12 v320 GA-fix: 66->67, +1 chu 帖 st[1]=横折钩 — muc net moi S2-1/S2-3 26/12)", restHook === 67, "got " + restHook);
+check("E3 st[1]==横折钩 con dung 96 chu (SUA 26/12 v320 GA-fix: 66->67, +1 chu 帖 st[1]=横折钩 — muc net moi S2-1/S2-3 26/12; SUA 30/12 v328: 67->96, +29 chu moi chang 7 co st[1]==横折钩)", restHook === 96, "got " + restHook);
 check("E4 zhStrokeNameVi('横折提') = 'ngang gập hất'", w.eval("zhStrokeNameVi('横折提')") === "ngang gập hất", w.eval("zhStrokeNameVi('横折提')"));
 
 /* (F) Khong doi ngoai y muon (doi chieu pre-v232). */
 const wPre = makeWindow(path.join(DIR, "scratch-v232", "content-new.js.pre-v232"));
 const preZS = wPre.eval("__ZS"), preZv = wPre.eval("__C.zhVocab");
 const preMap = {}; preZS.forEach(e => { preMap[e.han] = e; });
-const EXPECTED = new Set("午车打市再足认识试话语说请读课谁谢记诉丁临乎仔匙士姑巴征慕故李津痧相糕舆航蓬计订讨让训议讯讲讶许论讼讽设访证评诈诊词译诗诚诞询该详误诵诸诺调谅谈谊谋谐谓谚谣谦谨谬谱辑逻际额般起好杀姓长怅胀账子小今耳竹东么教红给绩绿裤转链里丝乡军冻剩哇坛垒岸库悉愧拣挥摆摔晕暂构沟渐滚炼璃素紧累繁纂纠约级纪纯纲纳纵纷纸纹线练组细织终绍绎经绒结绕绘络绝统绣继绪续维绸综缓缔编缘缩缴药蓄薪购轨轮软轻载较辅辆辈辉辐输连钩阵鬼魂互亥凳姻帖瓦".split("")); /* SUA v268 V12: +般; SUA 01/12 v270: +对/起 — src 对不起 duìbuqǐ -> duìbùqǐ; SUA 07/12 v286: +杀 — GIU 杀, duoc day (the rieng [373][0] + 病毒查杀/剧本杀/杀毒/自杀), doi duy nhat la sua S1 dung chā->chá trong src (read_B4b S1-1 + fix_ZHTP.md:24), QĐ-0612-23(5); SUA 07/12 v286 (4e): +姓 — v284 (QĐ-0612-25(5)) doi vi 'họ'->'họ; họ (tên họ)', st/src/note giong het; SUA 25/12 v318 GA-fix: 96->201 do +106 chu (10 chu zh-fix GF: 子/小/今/耳/竹/东/教/红/乡/哇 + 91 chu patch 撇折 151 net, 2 tu dien dong thuan + 5 chu src thanh nhe 里/剩/岸/悉/薪) -1 chu 对 (src 对不起 tro ve duìbuqǐ = gia tri pre-v232, khong con doi) — doi chieu field-level day du bang probe_f1.js (st 238 net, d 9 chu, py 教/哇, src 10 chu, vi/note 25 chu cu); SUA 26/12 v320 GA-fix: 201->207, +6: 5 muc net moi S2-1/S2-3 (亥/凳/姻/帖/瓦 — them 26/12, ZH_STROKES 2115->2120) + 互 (st#3 横折->横撇, doi them trong nhap moi 26/12, khong co trong PR #30) */
+const EXPECTED = new Set("午车打市再足认识试话语说请读课谁谢记诉丁临乎仔匙士姑巴征慕故李津痧相糕舆航蓬计订讨让训议讯讲讶许论讼讽设访证评诈诊词译诗诚诞询该详误诵诸诺调谅谈谊谋谐谓谚谣谦谨谬谱辑逻际额般起好杀姓长怅胀账子小今耳竹东么教红给绩绿裤转链里丝乡军冻剩哇坛垒岸库悉愧拣挥摆摔晕暂构沟渐滚炼璃素紧累繁纂纠约级纪纯纲纳纵纷纸纹线练组细织终绍绎经绒结绕绘络绝统绣继绪续维绸综缓缔编缘缩缴药蓄薪购轨轮软轻载较辅辆辈辉辐输连钩阵鬼魂互亥凳姻帖瓦针钓钥钦钻铃铅铜铭银铺销锁锅锦键锻镇镜饥饮饰饼馈馒丐丘丙丛丫丸丹乃乖乞亦亩亭仆仇仙伐伺佑佣侃侈侍侣侥侨侮俊俏俘俭俯倔倘倚倦催僧僵僻兀兆兜兢兹兽冗冤冶凄凋凌凑凝凤凯凰凸凹函凿刁刨刹剃削剔剥劈劫勉勋勒勘募勾勿匪卉卓卜卤卦卵厄叛叨叭叮叼吏君吝吟吩吭吻吼呈呐呕呛呜呵呻咐咕咙咧咽哀哄哆哑哗哨哺哼哽唆唐唠唬唾啃啬啰啸喇喉喘喧嗅嗓嗜嗦嘀嘈嘱嘲噩嚏嚣嚷囊囚囱坊坎坑坟坠坪坷垂垦垫垮堕堡堪塌塘墅墟壳夯夷奚奠奢奥奴奸妄妆妒妖妨姆姜姿娇婉婪婿媚媲嫁嫂嫉嫩嬉孔孕孪宰寐寝寡寥寨尸屁屈屉屎屑屠屡屹屿岂岔岖岩岭岳峙峡峭峻崎崖崛崩嵌巡巷帆帐帕帚帜帷幄幢庇庙廓廷弈弛弥弦彬彰徊徐徘徙徽怂怖怠怡怯恍恕恤恭恳恼恿悦悴悼惋惕惬惭惮惹愣慎慑慷憋憔憧憨憬懈戈戳扒扛扯扳抉抖抛抠抡抨抹拄拇拌拎拓拙拢拦拧拯拱拳拴拽挎挚挟挠挪挽捂捅捆捍捎捏捞捣捧捶捷掀掐掠掰掷掺揉揍揠揣揪揽搀搁搂搅搏搓携摧撇撒撕撬撰撵撼擅擎攀攒攘敛敞敦敷斟斥斧斩旬旭旷昂昔昧昼晃晶暄暧暨暮曙曝曰朦朱朴朽杖杜杨枉枕枚枢枣枯柄柏柬柳栋栖栽桂框桑桨桩桶梢梭梳棍棘棱棺椭椰楷榨槐槛橱檐歪歹歼殃殷毅毙毯氏氓汪汹沏沐沛沧沸沼沾泌泞泣泰泽洲洽浊浑浩浴浸涂涌涕涛涡涤涩涮涯涵淀淆淌淤淳渊渗渣渺湃湛溃溅溜溢溪溯溶溺滔滤滨漆漾潇潦潭澄澈澎澜瀑瀚灶灼灿炊炖炫炬烁烘烛烹焕焙焚焰煌煎煲煽熄熏熙熨燕爪爹牡犀犬狈狡狭狸狼猎猖猩猾玄琐瑕瑞瑰璀璨瓣甘甩甸畏畔畜畴畸疆疙疤疵痕痪痰痹瘟瘤瘩瘫瘸癌皱盏盯盹眉眨眯眶眺睐睦睬睹瞄瞎瞒瞩瞪瞻矗矢矣矫砌砸碟碧磅磊磕礁祀祈祭祷祸禽禾秃秤秧秽稀稚稠稻稽窃窄窍窑窒窘窜窝窟窥窿竖竣竭竿笛笼筐筒篷簇簸籽粒粕粪粹糙紊絮纤纬纱纺纽绅绊绑绞绯绰绳绵绷绽缀缅缆缉缕缚缝缠缤缸罕罗翁翔翘翠翼耍耘耸耽耿聆聋肆肇肖肢肴肾胎胚胧脊腊腔腕腥腹腾膛臀臣舔舵舶艇芒芝芬芭芳芽苍苛苟茁茂茉茎茫荆荡荤荧荫荷莅莉莲莹莽菇菩萌萍萎萝萧萨董葱蒂蒜蒸蔑蔓蔚蔼蔽蕴蕾藐藤藻蘑蘸虏虐虔虾蚀蚊蛀蛮蜡蝇螃螺蟹衅衍衔衷袍袱裔裳裸褒覆觅誓譬讥讳讹诀诠诡诧诫诬诱诽谍谎谜谤谴豚豹贞贤贩贪贬贮贱贼贾贿赁赂赃赋赎赐赘赫赴趁趴跤跷踊踹蹊蹋蹦蹬蹭躁躯轰轴轿辕辖辗辙辜辨辫辰辱辽迄迈迪迭迸逊逗逝逞逮遏遛遣遥遮邃邪鄙酌酗酝酣酥酪酬酵酿钉钙钝钞钧钮铲铸锄锈锐锡锤锲镶闺阀阁阎阱陈陋陡陨陵隘隙隶雀雁雅雌霉霍霸靴靶鞭顷颂颇颊颓颖颠颤飘飙饪饲饵饶馁馅馋馨驭驮驯驰骇骏骚骤髓髦魁魄魔鲤鲸鳄鸦鸽鹅鹏鹤鹰鹿麟黎黏鼎龟".split("")); /* SUA v268 V12: +般; SUA 01/12 v270: +对/起 — src 对不起 duìbuqǐ -> duìbùqǐ; SUA 07/12 v286: +杀 — GIU 杀, duoc day (the rieng [373][0] + 病毒查杀/剧本杀/杀毒/自杀), doi duy nhat la sua S1 dung chā->chá trong src (read_B4b S1-1 + fix_ZHTP.md:24), QĐ-0612-23(5); SUA 07/12 v286 (4e): +姓 — v284 (QĐ-0612-25(5)) doi vi 'họ'->'họ; họ (tên họ)', st/src/note giong het; SUA 25/12 v318 GA-fix: 96->201 do +106 chu (10 chu zh-fix GF: 子/小/今/耳/竹/东/教/红/乡/哇 + 91 chu patch 撇折 151 net, 2 tu dien dong thuan + 5 chu src thanh nhe 里/剩/岸/悉/薪) -1 chu 对 (src 对不起 tro ve duìbuqǐ = gia tri pre-v232, khong con doi) — doi chieu field-level day du bang probe_f1.js (st 238 net, d 9 chu, py 教/哇, src 10 chu, vi/note 25 chu cu); SUA 26/12 v320 GA-fix: 201->207, +6: 5 muc net moi S2-1/S2-3 (亥/凳/姻/帖/瓦 — them 26/12, ZH_STROKES 2115->2120) + 互 (st#3 横折->横撇, doi them trong nhap moi 26/12, khong co trong PR #30); SUA 30/12 v328: 207->1188, +25 chu cu 钅/饣 doi ten net 竖折折钩->竖提 (针钓钥钦钻铃铅铜铭银铺销锁锅锦键锻镇镜/饥饮饰饼馈馒, d giu nguyen) +956 chu moi chang 7 (khong co trong pre-v232 nen tinh la doi) */
 const changed = ZS.filter(e => JSON.stringify(preMap[e.han]) !== JSON.stringify(e)).map(e => e.han);
 const unexpected = changed.filter(h => !EXPECTED.has(h));
 const missing = [...EXPECTED].filter(h => !changed.includes(h));
-check("F1 ZH_STROKES doi dung 207 muc (khong thua/khong thieu) (SUA v268 V12: +般; SUA 01/12 v270: +对/起; SUA 06/12 v285: 89->90 do them 好; SUA 07/12 v286: 90->91 do GIU 杀; SUA 07/12 v286 (4e): 91->92 do +姓; SUA 20/12 v308 Dot B verifier: 92->96 do 4 chu ho 长 斜钩->竖提 theo GF 0023-2020; SUA 25/12 v318 GA-fix: 96->201, +106 -1 对 — xem ghi chu o EXPECTED; SUA 26/12 v320 GA-fix: 201->207, +6 — xem ghi chu o EXPECTED)", changed.length === 207 && unexpected.length === 0 /* SUA 26/12 v320 GA-fix (bo sung): dieu kien dem 201->207, khop EXPECTED +6 (亥/凳/姻/帖/瓦/互); lan sua truoc chi doi EXPECTED + nhan ma sot so 201 */ && missing.length === 0,
+check("F1 ZH_STROKES doi dung 1188 muc (khong thua/khong thieu) (SUA 30/12 v328: 207->1188, +25 chu cu doi ten net 竖折折钩->竖提 +956 chu moi chang 7 — xem ghi chu o EXPECTED) (SUA v268 V12: +般; SUA 01/12 v270: +对/起; SUA 06/12 v285: 89->90 do them 好; SUA 07/12 v286: 90->91 do GIU 杀; SUA 07/12 v286 (4e): 91->92 do +姓; SUA 20/12 v308 Dot B verifier: 92->96 do 4 chu ho 长 斜钩->竖提 theo GF 0023-2020; SUA 25/12 v318 GA-fix: 96->201, +106 -1 对 — xem ghi chu o EXPECTED; SUA 26/12 v320 GA-fix: 201->207, +6 — xem ghi chu o EXPECTED)", changed.length === 1188 && unexpected.length === 0 /* SUA 26/12 v320 GA-fix (bo sung): dieu kien dem 201->207, khop EXPECTED +6 (亥/凳/姻/帖/瓦/互); lan sua truoc chi doi EXPECTED + nhan ma sot so 201 */ && missing.length === 0,
   "doi " + changed.length + " | thua: " + unexpected.join(",") + " | thieu: " + missing.join(","));
 /* SUA 23/11 v243: the v243 chen cuoi file lam the N append-luc-load dich vi tri — loai lat the
    v243 khoi mang runtime truoc khi so theo vi tri (lat the v243 = [fileCount, fileCount+v243n),
@@ -149,6 +149,7 @@ preZv.forEach((s, si) => s.cards.forEach((c, ci) => {
   let stripped = stripped0;
   if (si === 19 && stripped[13] && stripped[13].han === "一千") stripped = stripped.slice(0, 13).concat(stripped.slice(14)); /* SUA 14/12 v301 DU-C-13: loai the chen 一千 truoc khi so theo vi tri */
   if (si === 281 && stripped[1] && stripped[1].han === "一万") stripped = stripped.slice(0, 1).concat(stripped.slice(2)); /* SUA 14/12 v301 DU-C-13: loai the chen 一万 truoc khi so theo vi tri */
+  if (si === 6 && stripped[4] && stripped[4].han === "暴发") stripped = stripped.slice(0, 4).concat(stripped.slice(5)); /* SUA 30/12 v328: loai the chen 暴发 (bo 6 Y tế 3, vi tri 4) truoc khi so theo vi tri — nhu 一千/一万 o tren; 13 the sau no dich vi tri +1, khong doi noi dung */
   const g0 = stripped[ci];
   const gNorm = (g0 && L14_VI[c.han + "\0" + c.vi] === g0.vi) ? Object.assign({}, g0, { vi: c.vi }) : g0; /* SUA 05/12 v284 L14 */
   const nc = normPunctCard(c), ng = normPunctCard(gNorm);

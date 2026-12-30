@@ -46,8 +46,8 @@ function makeWindow(cnPath) {
 }
 
 /* (A) Cache + chuoi cam. */
-check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v340"/.test(swSrc));
-check("A2 sw.js chi co 1 ten cache v269 (khong con v268); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v340/g) || []).length === 1);
+check("A1 sw.js CACHE_VERSION = ielts-cache-v341; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v341"/.test(swSrc));
+check("A2 sw.js chi co 1 ten cache v341 (khong con v304); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v341/g) || []).length === 1);
 check("A3 khong co chuoi cam Wav2Vec2", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0 && (contentNewSrc.match(/Wav2Vec2/g) || []).length === 0);
 
 const w = makeWindow(path.join(DIR, "content-new.js"));
@@ -55,11 +55,11 @@ const zv = w.eval("__C.zhVocab");
 check("B0 ham migrateZhMerge230 ton tai", typeof w.migrateZhMerge230 === "function");
 check("B1 zhVocab = 561 bo (473 - 32)", zv.length === 561, "got " + zv.length); /* SUA 29/12 v327: HSK7 */
 const totalCards = zv.reduce((a, s) => a + (s.cards || []).length, 0);
-check("B2 tong the = 14.346; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8.802 cũ + 842 mới v243); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", totalCards === 14346, "got " + totalCards); /* SUA 23/11 v243: +842 the doi chieu nghia GF (843 chen - 1 the 有些 trung bo 269 da xoa) */ /* SUA v231: lap 266 the moi vao 50 bo mong (HSK1 +23, HSK2 +27, HSK3 +24, HSK4 +53, HSK5 +139) */ /* SUA 29/12 v327: HSK7 */
+check("SUA 30/12 v328: 14346->14351 (+5 the moi); B2 tong the = 14.346; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8.802 cũ + 842 mới v243); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", totalCards === 14351, "got " + totalCards); /* SUA 23/11 v243: +842 the doi chieu nghia GF (843 chen - 1 the 有些 trung bo 269 da xoa) */ /* SUA v231: lap 266 the moi vao 50 bo mong (HSK1 +23, HSK2 +27, HSK3 +24, HSK4 +53, HSK5 +139) */ /* SUA 29/12 v327: HSK7 */
 const stageSets = [1, 2, 3, 4, 5, 6].map(st => w.zhStageSets(st).length);
 check("B3 bo theo chang 31/37/54/79/108/132", JSON.stringify(stageSets) === JSON.stringify([31, 37, 54, 79, 108, 132]), "got " + JSON.stringify(stageSets));
 const stageCards = [1, 2, 3, 4, 5, 6].map(st => w.zhStageSets(st).reduce((a, d) => a + d.set.cards.length, 0));
-check("B4 the theo chang 682/936/1318/1768/2263/2683; SUA 19/12 v308: HSK2 935->936 (+1 the 凳子, A1e) (v243 +842 the); SUA 04/12 v280: HSK1 679->681, HSK3 1316->1318, HSK4 1770->1768; SUA 06/12 v285: HSK2 933->934 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", JSON.stringify(stageCards) === JSON.stringify([682, 936, 1318, 1768, 2263, 2683]), "got " + JSON.stringify(stageCards)); /* SUA 23/11 v243: +842 the doi chieu nghia GF (L1 +66, L2 +202, L3 +219, L4 +172, L5 +118, L6 +65) */ /* SUA v231: lap the moi theo chang HSK1 +23, HSK2 +27, HSK3 +24, HSK4 +53, HSK5 +139, HSK6 +0 */
+check("SUA 30/12 v328: the theo chang 1768->1769, 2263->2266, 2683->2684 (+5 the moi vao bo chặng 4/5/6); B4 the theo chang 682/936/1318/1769/2266/2684; SUA 19/12 v308: HSK2 935->936 (+1 the 凳子, A1e) (v243 +842 the); SUA 04/12 v280: HSK1 679->681, HSK3 1316->1318, HSK4 1770->1768; SUA 06/12 v285: HSK2 933->934 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", JSON.stringify(stageCards) === JSON.stringify([682, 936, 1318, 1769, 2266, 2684]), "got " + JSON.stringify(stageCards)); /* SUA 23/11 v243: +842 the doi chieu nghia GF (L1 +66, L2 +202, L3 +219, L4 +172, L5 +118, L6 +65) */ /* SUA v231: lap the moi theo chang HSK1 +23, HSK2 +27, HSK3 +24, HSK4 +53, HSK5 +139, HSK6 +0 */
 
 /* (C) 28 bo gop dung ten + dung so the. */
 /* SUA 23/11 v243: 9 bo nhan gop nhan them the doi chieu nghia GF — M1 (idx 39) +2, M12 (idx 123) +1, M15 (idx 95) +3, M16 (idx 84) +2, M17 (idx 74) +5, M19 (idx 23) +4, M23 (idx 69) +1, M26 (idx 97) +3, M28 (idx 92) +4. */
@@ -93,7 +93,7 @@ check("D3 0 bo rong", emptySets.length === 0, JSON.stringify(emptySets));
 
 /* (E) zhStageSeq. */
 const seqLens = [1, 2, 3, 4, 5, 6, 7].map(st => w.zhStageSeq(st).length); /* SUA 29/12 v327: +chang 7 */
-check("E1 zhStageSeq 152/180/209/230/262/288/219 (tong 1.540) (SUA 29/12 v327: +chang 7 219 buoc); SUA 21/12 v311: chang 1 138->148 (+10 bai Doc/Nghe L-08), tong 1287->1297; SUA 19/12 v308: chang 1 136->138 (+2 buoc zhRad), tong 1285->1287 (SUA 05/12 v284: chang 3 202->203, chang 4 226->227 do +1 doan Nghe moi moi chang) (SUA 05/12 v283: tong 1.217->1.283 do V13 + van hoa S4; SUA 01/12 v270 V13: tong 1.212->1.217 do +5 bai Doc — chang 1 +2, chang 2 +1, chang 5 +2) (SUA 01/12 v269: chang 1 132->133 do +1 buoc gateway Pinyin; SUA v268 V13+L11: +3/+0/+2/+2/+5/+4 buoc Doc/Noi/Nhap vai moi; SUA 28/11 v266: +1 buoc kiem tra cuoi chang/chang + bai Doc/Nghe/Viet moi; SUA 23/11 v244: chang 2 164->167, chang 3 182->184 do +5 muc ngu phap moi v244-l2-52/53/54, v244-l3-47/48)", JSON.stringify(seqLens) === JSON.stringify([152, 180, 209, 230, 262, 288, 219]), "got " + JSON.stringify(seqLens));
+check("SUA 30/12 v328: chang 7 219->420 (+201 bai ky nang chặng 7: 166 + 35 Dich); E1 zhStageSeq 152/180/209/230/262/288/420 (tong 1.741) (SUA 29/12 v327: +chang 7 219 buoc); SUA 21/12 v311: chang 1 138->148 (+10 bai Doc/Nghe L-08), tong 1287->1297; SUA 19/12 v308: chang 1 136->138 (+2 buoc zhRad), tong 1285->1287 (SUA 05/12 v284: chang 3 202->203, chang 4 226->227 do +1 doan Nghe moi moi chang) (SUA 05/12 v283: tong 1.217->1.283 do V13 + van hoa S4; SUA 01/12 v270 V13: tong 1.212->1.217 do +5 bai Doc — chang 1 +2, chang 2 +1, chang 5 +2) (SUA 01/12 v269: chang 1 132->133 do +1 buoc gateway Pinyin; SUA v268 V13+L11: +3/+0/+2/+2/+5/+4 buoc Doc/Noi/Nhap vai moi; SUA 28/11 v266: +1 buoc kiem tra cuoi chang/chang + bai Doc/Nghe/Viet moi; SUA 23/11 v244: chang 2 164->167, chang 3 182->184 do +5 muc ngu phap moi v244-l2-52/53/54, v244-l3-47/48)", JSON.stringify(seqLens) === JSON.stringify([152, 180, 209, 230, 262, 288, 420]), "got " + JSON.stringify(seqLens));
 
 /* (F) Migration tren state gia (chi so cu). */
 function clone(o) { return JSON.parse(JSON.stringify(o)); }

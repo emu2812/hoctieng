@@ -52,7 +52,7 @@ check = function (name, cond, got) { __total++; __check0(name, cond, got); };
   const { w } = loadWindow();
   const d = goPractice(w, "#landZh", "zh");
   const g3 = g3Of(d);
-  check("zh: G3 van co Noi 68 / Nhap vai 39 / Viet 77", g3.textContent.indexOf("68 kịch bản") >= 0 && g3.textContent.indexOf("39 tình huống") >= 0 && g3.textContent.indexOf("77 bài") >= 0, null);
+  check("zh: G3 van co Noi 90 / Nhap vai 48 / Viet 118 (SUA 30/12 v328: 68/39/77 -> 90/48/118 do chặng 7)", g3.textContent.indexOf("90 kịch bản") >= 0 && g3.textContent.indexOf("48 tình huống") >= 0 && g3.textContent.indexOf("118 bài") >= 0, null);
 })();
 
 console.log("TONG " + __total + " FAIL " + FAIL);

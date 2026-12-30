@@ -51,7 +51,7 @@ const orig = loadStrokes(origNewSrc, "orig");
 const O = orig.S;
 
 /* ---- A. Tong so + 2 muc moi o cuoi (append-only) ---- */
-check("ZH_STROKES.length = 2120 (439 cu + 1676 moi + 5 moi S2-1/S2-3 26/12) (SUA 18/11 v219: 370 -> 439, +69 chu HSK1; SUA 21/11 v229: 439 -> 2115, +1676 chu HSK2-6; SUA 26/12: 2115 -> 2120)", S && S.length === 2120, "got " + (S && S.length));
+check("SUA 30/12 v328: 2120->3076 (+956 so do net); ZH_STROKES.length = 2120 (439 cu + 1676 moi + 5 moi S2-1/S2-3 26/12) (SUA 18/11 v219: 370 -> 439, +69 chu HSK1; SUA 21/11 v229: 439 -> 2115, +1676 chu HSK2-6; SUA 26/12: 2115 -> 2120)", S && S.length === 3076, "got " + (S && S.length));
 check("nhap goc v214 van 368 muc (doi chieu)", O && O.length === 368, "got " + (O && O.length));
 check("368 muc cu giu nguyen thu tu han (append-only)",
   O && S && O.every((e, i) => S[i].han === e.han),
@@ -90,10 +90,10 @@ check("ten net 2 muc moi deu da co trong 368 muc cu (khong them ten net moi)",
   })());
 
 /* ---- C. Text "370 chu" o ca 3 cho trong index.html ---- */
-check('index.html: "2.121 chữ" dung 3 cho + "2.120 chữ" dung 3 cho (trong nhan moi), khong con "370 chữ" (SUA 05/12 v284 v284-18: 2.115->2.117 chu Han rieng biet, them chu 〇 + 姻; SUA 18/11 v219: 370 -> 439; SUA v304 S2: +1 "2.115 chữ" o tieu de nhom Viet Luyen tap "Viết — 77 bài + 2.115 chữ"; SUA 26/12: 2117->2121, 2115->2120)',
-  (htmlSrc.match(/2.121 chữ/g) || []).length === 3 && (htmlSrc.match(/2.120 chữ/g) || []).length === 3 && (htmlSrc.match(/370 chữ/g) || []).length === 0,
-  "2121x" + (htmlSrc.match(/2.121 chữ/g) || []).length + " 2120x" + (htmlSrc.match(/2.120 chữ/g) || []).length + " 370x" + (htmlSrc.match(/370 chữ/g) || []).length);
-check("zhStrokesList().length = 2120 (duong render) (SUA 18/11 v219: 370 -> 439; SUA 21/11 v229: 439 -> 2115; SUA 26/12: 2115 -> 2120)", LIST && LIST.length === 2120, "got " + (LIST && LIST.length));
+check('index.html: "3.077 chữ" dung 3 cho + "3.076 chữ" dung 3 cho (trong nhan moi), khong con "370 chữ" (SUA 30/12 v328: 2.121->3.077, 2.120->3.076) (SUA 05/12 v284 v284-18: 2.115->2.117 chu Han rieng biet, them chu 〇 + 姻; SUA 18/11 v219: 370 -> 439; SUA v304 S2: +1 "2.115 chữ" o tieu de nhom Viet Luyen tap "Viết — 77 bài + 2.115 chữ"; SUA 26/12: 2117->2121, 2115->2120)',
+  (htmlSrc.match(/3.077 chữ/g) || []).length === 3 && (htmlSrc.match(/3.076 chữ/g) || []).length === 3 && (htmlSrc.match(/370 chữ/g) || []).length === 0,
+  "3077x" + (htmlSrc.match(/3.077 chữ/g) || []).length + " 3076x" + (htmlSrc.match(/3.076 chữ/g) || []).length + " 370x" + (htmlSrc.match(/370 chữ/g) || []).length);
+check("SUA 30/12 v328: 2120->3076 (+956 so do net); zhStrokesList().length = 2120 (duong render) (SUA 18/11 v219: 370 -> 439; SUA 21/11 v229: 439 -> 2115; SUA 26/12: 2115 -> 2120)", LIST && LIST.length === 3076, "got " + (LIST && LIST.length));
 
 /* ---- D. Video (khong doi, khong bia) ---- */check("khong muc moi nao co truong video",
   [shi, ne].every(e => e && !("video" in e) && !("videoId" in e) && !("vid" in e)));
