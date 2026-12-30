@@ -290,7 +290,7 @@ const EXPECT = {
 // ---- F. sw.js bump v88 ----
 {
   const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("sw.js CACHE_VERSION da len ielts-cache-v341; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294", sw.includes("ielts-cache-v341"));
+  check("sw.js CACHE_VERSION da len ielts-cache-v342; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342", sw.includes("ielts-cache-v342"));
 }
 
 console.log("\n" + total + " checks, " + fails + " FAIL");

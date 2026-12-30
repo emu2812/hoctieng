@@ -82,7 +82,7 @@ function openAllLazy(w, tr) {
 
 (async function () {
   check("A0 eval OK", evalOk, evalErr);
-  check("A1 cache v268 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341", swSrc.indexOf("ielts-cache-v341") >= 0, "sw.js");
+  check("A1 cache v268 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", swSrc.indexOf("ielts-cache-v342") >= 0, "sw.js");
   check("A2 tieu de m0 trong tpStepMeta (SUA 28/11 v265: bo chu 'rut gon')", w.eval("tpStepMeta('m0').title") === "Thi thử TOPIK I (70 câu · 100 phút)", w.eval("tpStepMeta('m0').title"));
   if (!evalOk) { console.log("TONG V151 TOPIK1 TIME: " + pass + " PASS, " + fail + " FAIL / " + (pass + fail)); process.exit(1); }
 

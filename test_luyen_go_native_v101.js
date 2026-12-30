@@ -144,7 +144,7 @@ function firstLongWord(st, minLen) {
 
 (async function () {
   /* ================= 0. Tĩnh + cache ================= */
-  check("sw.js CACHE_VERSION đã lên ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341", swSrc.includes('CACHE_VERSION = "ielts-cache-v341"'));
+  check("sw.js CACHE_VERSION đã lên ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", swSrc.includes('CACHE_VERSION = "ielts-cache-v342"'));
   check("tĩnh: ô nhập thật + composition + lang/inputmode trong code LG",
     g71Go.includes('id = "g71TypeInput"') && g71Go.includes("compositionstart") && g71Go.includes("compositionend")
     && g71Go.includes('setAttribute("lang"') && g71Go.includes('setAttribute("inputmode"'));

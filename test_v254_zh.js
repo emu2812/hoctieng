@@ -75,7 +75,7 @@ const zg = ev("ZH_GRAMMAR");
 let quiz = 0; const gByLv = {};
 zg.forEach(g => { quiz += (g.quiz || []).length; gByLv[String(g.stage ?? g.level)] = (gByLv[String(g.stage ?? g.level)] || 0) + 1; });
 check("ZH_GRAMMAR 543 muc (SUA 29/12 v327: 428->543 do +115 muc HSK 3.0)", zg.length === 543, zg.length);
-check("ZH_GRAMMAR 3047 quiz (SUA 29/12 v327: 2696->3047 do +287 cau 115 muc HSK 7-9 + 64 cau partial; SUA 25/11 v255: 2677 -> 2696, +19 cau appendQuiz L4)", quiz === 3047, quiz);
+check("ZH_GRAMMAR 3450 quiz (SUA 30/12 v329: 3047->3450 do +403 quiz A2 (115 mục hsk25- lên 6 quiz/mục); SUA 29/12 v327: 2696->3047 do +287 cau 115 muc HSK 7-9 + 64 cau partial; SUA 25/11 v255: 2677 -> 2696, +19 cau appendQuiz L4)", quiz === 3450, quiz);
 check("ZH_GRAMMAR theo cap 51/89/88/78/71/69 (SUA 29/12 v327: 48/84/83/76/71/66 -> 51/89/88/78/71/69 do +18 muc HSK 7-9 vao cap 1-6; cap 7 = 97)", JSON.stringify([1, 2, 3, 4, 5, 6].map(lv => gByLv[String(lv)])) === JSON.stringify([51, 89, 88, 78, 71, 69]), gByLv);
 
 // ---------- 3. Phat am ----------

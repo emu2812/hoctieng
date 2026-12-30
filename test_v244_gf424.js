@@ -68,7 +68,7 @@ let quizTotal = 0;
 zg.forEach(g => { quizTotal += (g.quiz || []).length; });
 check("A1 ZH_GRAMMAR 543 muc (SUA 29/12 v327: 428->543 do +115 muc HSK 3.0)", zg.length === 543, "got " + zg.length);
 check("A2 theo cap 51/89/88/78/71/69 (SUA 29/12 v327: 48/84/83/76/71/66 -> 51/89/88/78/71/69 do +18 muc HSK 7-9 vao cap 1-6)", [1,2,3,4,5,6].map(lv => byLv[lv]).join("/") === "51/89/88/78/71/69", JSON.stringify(byLv));
-check("A3 quiz 3.047 cau (2696 cu + 287 cau 115 muc HSK 7-9 moi + 64 cau partial them vao muc cu) (SUA 29/12 v327: 2696->3047; SUA 25/11 v255: +19 cau appendQuiz L4)", quizTotal === 3047, "got " + quizTotal);
+check("A3 quiz 3.450 cau (2696 cu + 287 cau 115 muc HSK 7-9 moi + 64 cau partial them vao muc cu + 403 cau A2 v329) (SUA 30/12 v329: 3047->3450 do +403 quiz A2 (115 mục hsk25- lên 6 quiz/mục); SUA 29/12 v327: 2696->3047; SUA 25/11 v255: +19 cau appendQuiz L4)", quizTotal === 3450, "got " + quizTotal);
 let badQuiz = 0, missingField = 0;
 zg.forEach(g => {
   for (const f of ["id","stage","title","rule","examples","quiz"]) if (g[f] === undefined || g[f] === null) missingField++;
@@ -116,10 +116,10 @@ check("D9 v218-l3-14 rule khong con goi sai nhan AA", !/dạng AA \(一个一个
 
 // ---- (e) cache ----
 const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
-const nV341 = (swSrc.match(/ielts-cache-v341/g) || []).length;
+const nV342 = (swSrc.match(/ielts-cache-v342/g) || []).length;
 const nV267 = (swSrc.match(/ielts-cache-v304/g) || []).length;
-check("E sw.js CACHE_VERSION = ielts-cache-v341 (phu dinh an toan: v304 === 0 && v341 === 1; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: bump pin v340->v341 (am phu dinh v304 giu nguyen 0)",
-  swSrc.includes('"ielts-cache-v341"') && nV267 === 0 && nV341 === 1, "v304=" + nV267 + " v341=" + nV341);
+check("E sw.js CACHE_VERSION = ielts-cache-v342 (phu dinh an toan: v304 === 0 && v342 === 1; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: bump pin v340->v341 (am phu dinh v304 giu nguyen 0); SUA 30/12 v329: bump pin v341->v342 (am phu dinh v304 giu nguyen 0)",
+  swSrc.includes('"ielts-cache-v342"') && nV267 === 0 && nV342 === 1, "v304=" + nV267 + " v342=" + nV342);
 
 console.log("TONG V244: " + pass + " PASS, " + fail + " FAIL");
 process.exit(fail ? 1 : 0);

@@ -38,9 +38,9 @@ let fails = 0, total = 0;
 function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra || ""); } else { console.log("PASS:", name); } }
 
 /* (A) Cache + chuoi cam. */
-check("A1 sw.js CACHE_VERSION = ielts-cache-v341; SUA 30/12 v328: bump pin v340->v341 (SUA 28/11 v266: v265->v266; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294", /var CACHE_VERSION = "ielts-cache-v341"/.test(swSrc));
-check("A2 sw.js v304===0 && v341===1 (am phu dinh dang an toan; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v341/g) || []).length === 1,
-  "v304=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v341=" + (swSrc.match(/ielts-cache-v341/g) || []).length);
+check("A1 sw.js CACHE_VERSION = ielts-cache-v342; SUA 30/12 v328: bump pin v340->v341 (SUA 28/11 v266: v265->v266; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342", /var CACHE_VERSION = "ielts-cache-v342"/.test(swSrc));
+check("A2 sw.js v304===0 && v342===1 (am phu dinh dang an toan; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v342/g) || []).length === 1,
+  "v304=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v342=" + (swSrc.match(/ielts-cache-v342/g) || []).length);
 check("A3 khong co chuoi cam Wav2Vec2", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0 && (contentNewSrc.match(/Wav2Vec2/g) || []).length === 0);
 
 const dom = new JSDOM(htmlSrc, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });

@@ -73,8 +73,8 @@ function partQs(kind, stage, part) {
 let quizTotal = 0, exTotal = 0;
 zg.forEach(g => { quizTotal += (g.quiz || []).length; exTotal += (g.examples || []).length; });
 check("v284-14 ZH_GRAMMAR 543 muc (SUA 29/12 v327: 428->543 do +115 muc HSK 3.0)", zg.length === 543, zg.length);
-check("v284-14 ZH quiz tong = 3047 (SUA 29/12 v327: 2696->3047)", quizTotal === 3047, quizTotal);
-check("v284-14 ZH vi du tong = 2312 (SUA 29/12 v327: 1854->2312)", exTotal === 2312, exTotal);
+check("v284-14 ZH quiz tong = 3450 (SUA 30/12 v329: 3047->3450 do +403 quiz A2; SUA 29/12 v327: 2696->3047)", quizTotal === 3450, quizTotal);
+check("v284-14 ZH vi du tong = 2334 (SUA 30/12 v329: 2312->2334 do +22 vi du A2; SUA 29/12 v327: 1854->2312)", exTotal === 2334, exTotal);
 const l403 = byG["v218-l4-03"];
 check("v284-14 四12 (v218-l4-03) day 竟然", !!l403 && (l403.rule || "").includes("竟然 là vậy mà"), l403 && l403.rule);
 check("v284-14 四12 (v218-l4-03) day 还⁴ '他还真有办法'", !!l403 && JSON.stringify(l403).includes("他还真有办法"));

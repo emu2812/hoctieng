@@ -118,7 +118,7 @@ check("V15 RB_INTERVALS [1,3,7,14,30]", JSON.stringify(w.RB_INTERVALS) === "[1,3
     JSON.stringify(q0));
   let dup = 0, tot = 0;
   (w.ZH_GRAMMAR || []).forEach(gr => (gr.quiz || []).forEach(q => { tot++; const o = q.o || q.options || []; if (o.some((x, i) => i !== q.a && x === o[q.a])) dup++; }));
-  check("L10 0 quiz trung dap an theo chuoi (3047 quiz) (SUA 29/12 v327: 2696->3047 do +287 cau HSK7 +64 cau partial)", tot === 3047 && dup === 0, "tot=" + tot + " dup=" + dup);
+  check("L10 0 quiz trung dap an theo chuoi (3450 quiz) (SUA 30/12 v329: 3047->3450 do +403 quiz A2 (115 mục hsk25- lên 6 quiz/mục); SUA 29/12 v327: 2696->3047 do +287 cau HSK7 +64 cau partial)", tot === 3450 && dup === 0, "tot=" + tot + " dup=" + dup);
 }
 
 // ---------- L12/L7: TOPIK II mock ----------
