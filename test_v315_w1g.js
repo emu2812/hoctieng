@@ -2,7 +2,7 @@
    Chay: PROBE_BASE=<thu-muc-kiem-chung> NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v315_w1g.js
    (mac dinh BASE = ~/workspace/ielts-rebuild; kiem tren ban copy thi dat PROBE_BASE=<sandbox>.)
    Kiem tren runtime (jsdom): the cu (si<423) khong con dau Anh; IPA tung the khop
-   gia tri aligner/override; EN 574 bo / 13.801 the (SUA 25/12 v317 doi chieu: 13.785->13.800 do +15 the CEFR-J v1.6); speciality dung vi tri;
+   gia tri aligner/override; EN 574 bo / 13.798 the (SUA 25/12 v317 doi chieu: 13.785->13.800 do +15 the CEFR-J v1.6); speciality dung vi tri;
    sulphur / shakespearean / soviet dung; TC khong doi.
    Khong day live. */
 const fs = require("fs");
@@ -60,7 +60,7 @@ check("W1G-A6 the cu 0 diphthong tam that ɪə/ʊə/eə", oldCentr === 0, "centr
 
 let enTotal = 0;
 C.vocab.forEach(function (s) { enTotal += (s.cards || []).length; });
-check("SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; W1G-B1 EN 574 bo / 13.801 the", C.vocab.length === 574 && enTotal === 13801, "sets=" + C.vocab.length + " cards=" + enTotal);
+check("SUA 30/12 v330: 13.801->13.798 do xoa 3 the programer/programing/phenix (VC-TC); SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; W1G-B1 EN 574 bo / 13.798 the", C.vocab.length === 574 && enTotal === 13798, "sets=" + C.vocab.length + " cards=" + enTotal);
 
 function enCard(si, ci) { return ((C.vocab[si] || {}).cards || [])[ci]; }
 const SP = [

@@ -134,6 +134,7 @@ check("c8 Sub0 TC: quiz shadowing 4 cau, dap an TOEIC, 0 lua chon EN", tcQBad.le
 
 /* ---- (1b) Sub 0 bài âm đường EN không đổi ---- */
 ev("state.track = 'en'; saveState();");
+ev("if (typeof phSetEnFrame === 'function') phSetEnFrame('uk');"); /* SUA 30/12 v330 PR-SYS: muc (1b)+(2) pin duong EN GB 44 am = khung UK (mac dinh US 43 am, /ɒ/ gop /ɑ/, video Rachel); khung UK cung sua crash e5 vi dong hien ky hieu GB, phEntry khong null */
 let enBad = [], enVidBad = [], enHearBad = [], enQBad = [];
 const SAMPLE = ["m", "i:", "əʊ", "tʃ", "ʃ", "ŋ", "ɜ:", "ð"];
 SYMS.forEach(function (s) {
@@ -154,7 +155,7 @@ SAMPLE.forEach(function (s) {
   const qEn = [];
 });
 check("d1 Sub0 EN: 'Tu vi du' la tu EN, khong tcSen/khong 'Vi du cong so'", enBad.length === 0, enBad.slice(0, 6).join(" | "));
-check("d2 Sub0 EN (mau 8 am): iframe giu video Dan Hauer", enVidBad.length === 0, enVidBad.slice(0, 6).join(" | "));
+check("d2 Sub0 EN (mau 8 am): iframe giu video dung muc GB (SUA 30/12 v330 PR-SYS: i:/əʊ/ɜ: BBC, cac am con lai Dan Hauer)", enVidBad.length === 0, enVidBad.slice(0, 6).join(" | "));
 check("d3 Sub0 EN (mau 8 am): khong co nut Nghe cau cong so", enHearBad.length === 0, enHearBad.slice(0, 6).join(" | "));
 check("d4 Sub0 EN (mau 8 am): quiz shadowing giu dap an EN", enQBad.length === 0, enQBad.slice(0, 6).join(" | "));
 

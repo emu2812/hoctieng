@@ -78,7 +78,7 @@ const EXP = {
   "readEp:17": ["New uses for drones", "YqCFyTUAXHY", "@EnglishnMore-l1i", 0, 60, "Máy bay phun thuốc (spraying drone)"],
   "readEp:3": ["Can we live without plastic?", "hOJ-2LOw4Yc", "IELTS NEST", 0, 25, "Nhựa trong đại dương"],
   "listenLongEp:29": ["Birthday cakes", "hJ9kSzMz1Ns", "@KVN0320", 0, 27, "Đặt bánh sinh nhật"],
-  "listenLongEp:52": ["Are you addicted to your smartphone?", "XoWhVWqwCb0", "Study English with Us!", undefined, undefined, "Thông báo hoãn chuyến bay do thời tiết"], /* SUA 30/12 v330 A3d: gan lai video moi (nguyen video, khong doan); title BBC cu giu lam oldT de kiem title cu khong con */
+  "listenLongEp:52": ["Are you addicted to your smartphone?", "EWr_p1uS0oM", "@NHL_LUCKY", undefined, undefined, "Thông báo hoãn chuyến bay do thời tiết"], /* SUA 30/12 v330 A3d: gan lai video moi (nguyen video, khong doan); title BBC cu giu lam oldT de kiem title cu khong con; SUA 30/12 v330 A3g: doi ID sang ban Linh tai lai @NHL_LUCKY EWr_p1uS0oM (QD-1230-02) */
 };
 check("Title-sync: dung 31 khoa", Object.keys(EXP).length === 31);
 check("GRAMMAR_VIDEOS van 192 khoa (SUA 26/12 v320 lan 2: 190->192 do +2 tpGram:281/298 video phuong ngu moi); SUA 19/12 v308 Dot A: 185->190 do +3 tcStrategy:0/1/2 (A1a) +2 pronAdv:wouldYou/been khoi phuc (A5); SUA 10/12 v290 W2 DU-C-09: 186->185 do xoa listenLongEp:7 video chet 403) (SUA 07/12 v286: 192->186 do 4b xoa/gop 6 video)", Object.keys(cur).length === 192, "cur=" + Object.keys(cur).length);
@@ -102,8 +102,8 @@ check("Title-sync readEp:69 clip moi R2-D (doi clip doc day bang tieng Viet, tha
 check("Title-sync readEp:17 note moi batch2 (ghi ro tieu de tieng Viet da kiem chung)",
   cur["readEp:17"] && cur["readEp:17"].id === "YqCFyTUAXHY" && cur["readEp:17"].channel === "@EnglishnMore-l1i" && (cur["readEp:17"].note || "").includes("Tiêu đề video tiếng Việt (kiểm chứng qua trang video 01/11/2026)"), JSON.stringify(cur["readEp:17"]));
 // SUA 30/12 v330 A3d: :52 gan lai video moi — kiem tra rieng (doi ca id/kenh/title/note, khong dung vong chung).
-check("Title-sync listenLongEp:52 clip moi A3d (thong bao hoan chuyen bay, nguyen video, khong doan start/end)",
-  cur["listenLongEp:52"] && cur["listenLongEp:52"].id === "XoWhVWqwCb0" && cur["listenLongEp:52"].channel === "Study English with Us!" && cur["listenLongEp:52"].title === "Thông báo hoãn chuyến bay do thời tiết" && cur["listenLongEp:52"].start === undefined && cur["listenLongEp:52"].end === undefined && (cur["listenLongEp:52"].note || "").includes("Parent đã xem trực tiếp 30/12") && (cur["listenLongEp:52"].note || "").includes("CỜ"),
+check("Title-sync listenLongEp:52 clip moi A3g2 (thong bao hoan chuyen bay, nguyen video, khong doan start/end; ban Linh tai lai @NHL_LUCKY)",
+  cur["listenLongEp:52"] && cur["listenLongEp:52"].id === "EWr_p1uS0oM" && cur["listenLongEp:52"].channel === "@NHL_LUCKY" && cur["listenLongEp:52"].title === "Thông báo hoãn chuyến bay do thời tiết" && cur["listenLongEp:52"].start === undefined && cur["listenLongEp:52"].end === undefined && (cur["listenLongEp:52"].note || "").includes("Parent đã xem trực tiếp 30/12") && (cur["listenLongEp:52"].note || "").includes("Nguồn gốc"),
   JSON.stringify(cur["listenLongEp:52"]));
 // Moi khoa khac: toan bo entry giong snapshot, SO THEO OBJECT jsdom ca 2 phia.
 // (So theo text that bai gia: mot so entry cu khong co start/end — vd
@@ -120,8 +120,9 @@ const V300_KEYS = new Set("mockSheet:lizMock,pronAdv:intrusiveR,pronAdv:linkingR
 const V308_KEYS = new Set("tcStrategy:0,tcStrategy:1,tcStrategy:2".split(","));
 // SUA 26/12 v320 lan 2: 2 khoa tpGram:281/298 moi (video phuong ngu) — khong co trong snapshot pre-title, khong tinh vao "khoa ngoai dot".
 const V320_KEYS = new Set("tpGram:281,tpGram:298".split(","));
-// SUA 30/12 v330 A3d: 2 khoa listenLongEp:53/54 gan lai video moi (PRdJp2XvmBs 355-510 / InU0gQwaNEo) — doi co chu y ngoai dot title-sync, khong tinh vao "khoa ngoai dot".
-const V330_KEYS = new Set("listenLongEp:53,listenLongEp:54".split(","));
+// SUA 30/12 v330 A3d: 2 khoa listenLongEp:53/54 gan lai video moi (PRdJp2XvmBs 355-510 / InU0gQwaNEo) — doi co chu y ngoai dot title-sync, khong tinh vao "khoa ngoai dot". SUA 30/12 v330 A3g: doi ID sang ban Linh tai lai @NHL_LUCKY (BuGYX7Rqvlg / W2wDdRVPdPk, :53 bo doan) — van ngoai dot.
+const V330_KEYS = new Set("listenLongEp:53,listenLongEp:54,pronAdv:stress".split(","));
+// SUA 30/12 v330 A3g3: + pronAdv:stress doi ID iAUm827SuVw -> NKLV3J051Sg (video cu bi YouTube go, ban thay the tren @NHL_LUCKY) — doi co chu y ngoai dot title-sync, khong tinh vao "khoa ngoai dot".
 Object.keys(cur).forEach(k => {
   if (EXP[k] || BATCH2_KEYS.has(k) || V300_KEYS.has(k) || V308_KEYS.has(k) || V320_KEYS.has(k) || V330_KEYS.has(k)) return;
   if (JSON.stringify(cur[k]) !== JSON.stringify(snapObj[k])) {

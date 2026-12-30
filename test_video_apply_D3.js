@@ -40,7 +40,7 @@ const exp = {
   "readEp:17": ["YqCFyTUAXHY", "@EnglishnMore-l1i", 0, 60],
   "readEp:3": ["hOJ-2LOw4Yc", "IELTS NEST", 0, 25],
   "listenLongEp:29": ["hJ9kSzMz1Ns", "@KVN0320", 0, 27],
-  "listenLongEp:52": ["XoWhVWqwCb0", "Study English with Us!"], /* SUA 30/12 v330 A3d: gan lai video moi (nguyen video, khong doan) — id/kenh moi */
+  "listenLongEp:52": ["EWr_p1uS0oM", "@NHL_LUCKY"], /* SUA 30/12 v330 A3d: gan lai video moi (nguyen video, khong doan) — id/kenh moi; SUA 30/12 v330 A3g: doi ID sang ban Linh tai lai @NHL_LUCKY; SUA 30/12 v330 A3g2: doi kenh sang @NHL_LUCKY, note bo CỜ quang cao + them Nguồn gốc */
 };
 const viet3 = ["readEp:112", "readEp:21", "listenLongEp:52"];
 const biling2 = ["readEp:3", "listenLongEp:29"];
@@ -52,7 +52,7 @@ Object.entries(exp).forEach(([k, [id, ch, s, e]]) => {
 });
 viet3.forEach(k => {
   const v = cur[k];
-  check("D3 " + k + " note giang tieng Viet + co CỜ (SUA 30/12 v330 A3e: :52 note da ve cum chuan 'Dạy bằng tiếng Việt', bo nhanh chap nhan 'giảng tiếng Việt' cua A3d)", v && v.note.includes("Dạy bằng tiếng Việt") && v.note.includes("CỜ"), v && v.note.slice(0, 100));
+  check("D3 " + k + " note giang tieng Viet + co CỜ (tru :52 A3g2: bo CỜ quang cao, ghi Nguồn gốc) (SUA 30/12 v330 A3e: :52 note da ve cum chuan 'Dạy bằng tiếng Việt', bo nhanh chap nhan 'giảng tiếng Việt' cua A3d)", v && v.note.includes("Dạy bằng tiếng Việt") && (k === "listenLongEp:52" ? v.note.includes("Nguồn gốc") : v.note.includes("CỜ")), v && v.note.slice(0, 100));
 });
 biling2.forEach(k => {
   const v = cur[k];
@@ -74,7 +74,6 @@ const lim = {
   "readEp:17": "không bao quát các công dụng khác của drone",
   "readEp:3": "nội dung tạo bằng AI",
   "listenLongEp:29": "không phải bài liệt kê từ vựng",
-  "listenLongEp:52": "quảng cáo chèn giữa", /* SUA 30/12 v330 A3d: video cu ve dien thoai da thay bang thong bao hoan chuyen bay; gioi han moi la quang cao chen giua */
 };
 Object.entries(lim).forEach(([k, frag]) => {
   const v = cur[k];
@@ -144,7 +143,7 @@ const changed = curKeys.filter(k => {
   const a = old[k], b = cur[k];
   return !a || a.id !== b.id || a.start !== b.start || a.end !== b.end;
 });
-check("D3 chi dung 50 khoa thay trong GRAMMAR_VIDEOS (7 D3 + 22 E3 + 12 D3bC3 + 1 E08 v266 gramOld:18 + 1 v307 listenExtra6 + 3 A1a tcStrategy:0/1/2 + 2 A5 pronAdv:wouldYou/been + 2 v320 lan 2 tpGram:281/298) (SUA 10/12 v290 W2 DU-C-09: 43->42 do xoa listenLongEp:7 video chet 403) (SUA 19/12 v307: 42->43 do listenExtra6 doi ID) (SUA 29/10 dot D3bC3) (SUA 19/12 v308: Dot A +5 khoa: 3 tcStrategy moi A1a + 2 pronAdv khoi phuc A5): 43->48 do Dot A +5 khoa) (SUA 30/12 v330 A3d: :52 gan lai video moi XoWhVWqwCb0 — van trong changed)", changed.length === 50 && Object.keys(exp).every(k => changed.includes(k)) && ["zhPractice:listenExtra1", "zhPractice:listenExtra2", "zhPractice:listenExtra3", "zhPractice:listenExtra8", "zhSpeak:chaohoi3", "zhPh:pairs", "zhPh:song", "zhPractice:xiaoyun01", "zhPractice:xiaoyun02", "zhPractice:xiaoyun03", "zhPractice:xiaoyun04", "zhPractice:xiaoyun05", "zhPractice:xiaoyun06", "zhPractice:xiaoyun07", "zhPractice:xiaoyun08", "zhPractice:xiaoyun11", "zhPractice:xiaoyun12", "zhPractice:xiaoyun13", "zhPractice:xiaoyun14", "zhPractice:xiaoyun15", "zhPractice:xiaoyun16", "zhPractice:xiaoyun22"].every(k => changed.includes(k)) && ["speakEp:86", "readEp:91", "readEp:71", "listenLongEp:54", "listenLongEp:53", "listenLongEp:23", "readEp:118", "readEp:22", "pronAdv:assimTP", "pronAdv:linkingR", "pronAdv:assimS", "pronAdv:plosives", "gramOld:18"].every(k => changed.includes(k)) && ["tcStrategy:0", "tcStrategy:1", "tcStrategy:2", "pronAdv:wouldYou", "pronAdv:been"].every(k => changed.includes(k)), JSON.stringify(changed)); /* SUA 29/11 v266 E08: gramOld:18 them id/title/channel cap tren */
+check("D3 chi dung 51 khoa thay trong GRAMMAR_VIDEOS (7 D3 + 22 E3 + 12 D3bC3 + 1 E08 v266 gramOld:18 + 1 v307 listenExtra6 + 3 A1a tcStrategy:0/1/2 + 2 A5 pronAdv:wouldYou/been + 2 v320 lan 2 tpGram:281/298 + 1 A3g3 pronAdv:stress) (SUA 10/12 v290 W2 DU-C-09: 43->42 do xoa listenLongEp:7 video chet 403) (SUA 19/12 v307: 42->43 do listenExtra6 doi ID) (SUA 29/10 dot D3bC3) (SUA 19/12 v308: Dot A +5 khoa: 3 tcStrategy moi A1a + 2 pronAdv khoi phuc A5): 43->48 do Dot A +5 khoa) (SUA 30/12 v330 A3d: :52 gan lai video moi XoWhVWqwCb0 — van trong changed; SUA 30/12 v330 A3g: doi ID sang ban Linh tai lai EWr_p1uS0oM); SUA 30/12 v330 A3g3: 50->51 do pronAdv:stress doi ID iAUm827SuVw -> NKLV3J051Sg (video cu bi YouTube go)", changed.length === 51 && changed.includes("pronAdv:stress") && Object.keys(exp).every(k => changed.includes(k)) && ["zhPractice:listenExtra1", "zhPractice:listenExtra2", "zhPractice:listenExtra3", "zhPractice:listenExtra8", "zhSpeak:chaohoi3", "zhPh:pairs", "zhPh:song", "zhPractice:xiaoyun01", "zhPractice:xiaoyun02", "zhPractice:xiaoyun03", "zhPractice:xiaoyun04", "zhPractice:xiaoyun05", "zhPractice:xiaoyun06", "zhPractice:xiaoyun07", "zhPractice:xiaoyun08", "zhPractice:xiaoyun11", "zhPractice:xiaoyun12", "zhPractice:xiaoyun13", "zhPractice:xiaoyun14", "zhPractice:xiaoyun15", "zhPractice:xiaoyun16", "zhPractice:xiaoyun22"].every(k => changed.includes(k)) && ["speakEp:86", "readEp:91", "readEp:71", "listenLongEp:54", "listenLongEp:53", "listenLongEp:23", "readEp:118", "readEp:22", "pronAdv:assimTP", "pronAdv:linkingR", "pronAdv:assimS", "pronAdv:plosives", "gramOld:18"].every(k => changed.includes(k)) && ["tcStrategy:0", "tcStrategy:1", "tcStrategy:2", "pronAdv:wouldYou", "pronAdv:been"].every(k => changed.includes(k)), JSON.stringify(changed)); /* SUA 29/11 v266 E08: gramOld:18 them id/title/channel cap tren */
 
 console.log("\nTOTAL: " + pass + " PASS, " + fail + " FAIL");
 process.exit(fail ? 1 : 0);

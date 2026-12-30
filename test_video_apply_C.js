@@ -3,7 +3,7 @@
    (2) render dung 1 iframe youtube-nocookie, co start/end, khong link watch;
    (3) 2 ghi chu co: canFluent ghi ro gioi han (can doi chieu can't),
    stress ghi ro CO VANG (nhan "Ban long tieng tu dong");
-   (4) 11 ID cu = 0 trong content-new.js; (5) 5 ID cam = 0 trong ca 2 file;
+   (4) 12 ID cu = 0 trong content-new.js; (5) 5 ID cam = 0 trong ca 2 file;
    (6) GRAMMAR_VIDEOS van 192 khoa (SUA 26/12 v320 lan 2: 190->192 do +2 tpGram:281/298 video phuong ngu moi); SUA 19/12 v308: 185->190, Dot A +5 khoa: 3 tcStrategy:0/1/2 moi A1a + 2 pronAdv:wouldYou/been khoi phuc A5; SUA 10/12 v290 W2 DU-C-09: 186->185 do xoa listenLongEp:7 video chet 403); (7) 4 khoa pronAdv VAN XOA khoi GRAMMAR_VIDEOS
    (SUA 07/12 v286: wouldYou/assimNP/assimDG/been/assimTK/assimDB da xoa co chu y,
    khoi phuc clip Viet dot QT-30, khong khoi phuc trong dot pin — T2 P11; SUA 19/12 v308 Dot A A5: wouldYou/been DUOC KHOI PHUC voi video moi (wouldYou 5ggehofeWcI 683-810, been li5BZ9wRFjU 347-464) — chi con 4 khoa assimNP/assimDG/assimTK/assimDB van xoa)
@@ -51,7 +51,7 @@ const EXPECT = {
   "pronAdv:linkingW": ["4G5erQS-J-c", 402, 451], "pronAdv:nd": ["fUM9Uupg6uo", 0, 551],
   "pronAdv:linkingJ": ["tsPH5fUEKwI", 0, 109], "pronAdv:sSound": ["Yof1BQPaRc4", 0, 111],
   "pronAdv:hWords": ["2AvwyD-bihM", 0, 97], "pronAdv:canFluent": ["18iXHaEBIc0", 0, 107],
-  "pronAdv:stress": ["iAUm827SuVw", 0, 215]
+  "pronAdv:stress": ["NKLV3J051Sg", 0, 215], /* SUA 30/12 v330 A3g3: doi ID, video cu iAUm827SuVw bi YouTube go; ban thay the NKLV3J051Sg tren @NHL_LUCKY (20:27 29/12) */
 };
 const KEEP_IDS = {
   "pronAdv:assimNP": "Yrzg7DDo0ao",
@@ -80,7 +80,7 @@ Object.keys(RESTORED_IDS).forEach(k => {
   check("Dot A A5 slot " + k + " iframe nocookie dung doan, khong watch (SUA 19/12 v308)", slot.includes("youtube-nocookie.com/embed/" + e[0]) && slot.includes("start=" + e[1]) && slot.includes("end=" + e[2]) && !slot.includes("watch?v="), slot.slice(0, 200));
 });
 check("GRAMMAR_VIDEOS van 192 khoa (SUA 26/12 v320 lan 2: 190->192 do +2 tpGram:281/298 video phuong ngu moi); SUA 19/12 v308: 185->190, Dot A +5 khoa: 3 tcStrategy:0/1/2 moi A1a + 2 pronAdv:wouldYou/been khoi phuc A5; SUA 10/12 v290 W2 DU-C-09: 186->185 do xoa listenLongEp:7 video chet 403) (SUA 07/12 v286: 192->186 do 6 key pronAdv da xoa co chu y, T2 P11)", o.keyCount === 192, "total=" + o.keyCount);
-["KJFC6ZgoPKo", "mV_CEIroJs8", "KwDJnXt3ZVQ", "psI7E_J1zPo", "cu-VK3JlgAk", "pzze3JfGDoA", "2Oi0NLl5Fdg", "IOfEQjlKH64", "x6wLCnaHsJU", "hbu6X_TYqMQ", "EPZ9i1Pe4fw"].forEach(id => {
+["KJFC6ZgoPKo", "mV_CEIroJs8", "KwDJnXt3ZVQ", "psI7E_J1zPo", "cu-VK3JlgAk", "pzze3JfGDoA", "2Oi0NLl5Fdg", "IOfEQjlKH64", "x6wLCnaHsJU", "hbu6X_TYqMQ", "EPZ9i1Pe4fw", "iAUm827SuVw"] /* SUA 30/12 v330 A3g3: video cu bi YouTube go (slot pronAdv:stress) */.forEach(id => {
   check("ID cu " + id + " = 0 trong content-new.js", !contentNewSrc.includes(id));
 });
 ["VJsg658r_rw", "lOQZo57VCtg", "UKAd3wGYY1Q", "ju7JtM8Kugc", "quIMChzYwWY"].forEach(id => {
