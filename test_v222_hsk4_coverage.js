@@ -132,7 +132,7 @@ const PINYIN_SPOT = {
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v340"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v341; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294", swSrc.indexOf('"ielts-cache-v341"') >= 0);
   check("A2 không còn ielts-cache-v221 trong sw.js", swSrc.indexOf("ielts-cache-v221") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
@@ -143,10 +143,10 @@ const PINYIN_SPOT = {
   const Z = w.__ZHV;
   check("B1 zhVocab.length = 561 (467 cũ + 6 mới v227)", Z.length === 561, "got " + Z.length); /* SUA 19/11 v224: 444 -> 467 bo (+23 bo HSK6 moi); SUA 19/11 v223: 401 -> 444 bo (+43 bo HSK5 moi) */ /* SUA 29/12 v327: HSK7 */
   const totalCards = Z.reduce((n, s) => n + (s.cards || []).length, 0);
-  check("B2 tổng thẻ = 14346; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8802 cũ + 842 mới v243 + 2 mới v280); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)" /* SUA 23/11 v243 */, totalCards === 14346, "got " + totalCards); /* SUA 19/11 v224: 8045 -> 8496 the (+451 the HSK6 moi); SUA 19/11 v223: 7201 -> 8045 the (+844 the HSK5 moi) */ /* SUA 29/12 v327: HSK7 */
+  check("SUA 30/12 v328: 14346->14351 (+5 the moi); B2 tổng thẻ = 14346; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8802 cũ + 842 mới v243 + 2 mới v280); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)" /* SUA 23/11 v243 */, totalCards === 14351, "got " + totalCards); /* SUA 19/11 v224: 8045 -> 8496 the (+451 the HSK6 moi); SUA 19/11 v223: 7201 -> 8045 the (+844 the HSK5 moi) */ /* SUA 29/12 v327: HSK7 */
   const hsk4 = Z.filter(s => s.hsk === "HSK4");
   const hsk4Cards = hsk4.reduce((n, s) => n + (s.cards || []).length, 0);
-  check("B3 HSK4 = 79 bộ / 1768 thẻ (SUA 23/11 v243: +172 the L4) (50 bộ + 37 mới; 811 + 722) (SUA 21/11 v230: 88->79 do gop bo; SUA 21/11 v231: +53 the lap); SUA 04/12 v280: HSK1 679->681, HSK3 1316->1318, HSK4 1770->1768", hsk4.length === 79 && hsk4Cards === 1768, "got " + hsk4.length + " bộ / " + hsk4Cards + " thẻ");
+  check("SUA 30/12 v328: HSK4 1768->1769 (+1 the 诊疗); B3 HSK4 = 79 bộ / 1769 thẻ (SUA 23/11 v243: +172 the L4) (50 bộ + 37 mới; 811 + 722) (SUA 21/11 v230: 88->79 do gop bo; SUA 21/11 v231: +53 the lap); SUA 04/12 v280: HSK1 679->681, HSK3 1316->1318, HSK4 1770->1768", hsk4.length === 79 && hsk4Cards === 1769, "got " + hsk4.length + " bộ / " + hsk4Cards + " thẻ");
   const NEW = Z.slice(332, 369); /* SUA 21/11 v230: dich -32 do gop bo */
   check("B4 37 bộ mới ở cuối (idx 332..368) (SUA 21/11 v230: dich -32 do gop bo)", NEW.length === 37 && Z.slice(0, 332).length === 332);
   check("B5 37/37 bộ mới đúng tên theo kế hoạch", NEW.every((s, i) => s.topic === EXPECT_TOPICS[i]), NEW.map(s => s.topic).join(" | "));

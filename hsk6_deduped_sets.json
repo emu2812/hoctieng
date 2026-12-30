@@ -175,7 +175,7 @@
   "hsk": "HSK6",
   "hskNote": "Nhãn cấp 6 là mức đặt theo chủ đề xã hội/sức khỏe. Thuật ngữ dịch tễ chuyên ngành coi là ngoài khung.",
   "cardsBefore": 20,
-  "cardsAfter": 20,
+  "cardsAfter": 21,
   "cards": [
    {
     "han": "公共卫生",
@@ -208,6 +208,16 @@
     "col": "疫情爆发",
     "ex": "流感爆发让学校停课了。",
     "exv": "Cúm bùng phát làm trường học phải nghỉ."
+   },
+   {
+    "han": "暴发",
+    "pinyin": "bàofā",
+    "vi": "bùng phát (dịch bệnh, lũ lụt)",
+    "col": "疫情暴发",
+    "ex": "一种新传染病在一个国家暴发时，可能几周内传遍全球。",
+    "exv": "Khi một bệnh truyền nhiễm mới bùng phát ở một nước, nó có thể lan ra toàn cầu chỉ trong vài tuần.",
+    "use": "暴发 là động từ chỉ việc đột ngột phát ra, bùng phát; dùng cho dịch bệnh, lũ lụt — thuật ngữ dịch tễ chính thức khi nói dịch bệnh bùng phát; thường gặp trong 疫情暴发 (dịch bùng phát), 山洪暴发 (lũ quét bùng phát).",
+    "err": "Đừng nhầm 暴发 với 爆发 (đồng âm bàofā): 暴发 dùng cho dịch bệnh, lũ lụt; 爆发 dùng rộng hơn — núi lửa, chiến tranh, cảm xúc bùng nổ. Viết sai chữ 暴/爆 là lỗi chính tả thường gặp."
    },
    {
     "han": "隔离",

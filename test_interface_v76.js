@@ -44,7 +44,7 @@ if (!evalOk) { console.log("TONG V76: " + pass + " PASS, " + fail + " FAIL"); pr
 
 try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const e2 = w.document.querySelector("#landEn"); if (e2) e2.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = true; saveState();"); /* SUA v304 S1: bo qua onboarding bang state */
-check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v340") >= 0);
+check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341", swSrc.indexOf("ielts-cache-v341") >= 0);
 
 /* ---- A. Điều hướng mobile: MỘT điều hướng, nhãn nhất quán ---- */
 {
@@ -134,7 +134,7 @@ check("C4 GỘP Thi v117: thẻ Thi thử nằm trong nhóm G4, đủ Đợt 1-3
 }
 check("C6 GỘP Theo chặng v117: vỏ #ppStage đã gỡ (nhóm G thay thế); Kiểm tra đầu vào đã dời khỏi G4 sang Lộ trình cá nhân (funcsep F1 v300 — xem C12); Bổ trợ chương 1 đã gỡ (trùng 100% bước chương 1 ở Bản đồ) (SUA 14/12 v300 vong 2)",
   !q(w, "#ppStage") && !q(w, '[data-g6="G4"] #practiceGrpEntry') && !q(w, "#practiceGrpSupport")); /* SUA 13/12 v300 N4: #practiceG4 -> [data-g6="G4"] (G4 da mo o C4) */
-check("C7 GỘP Tìm bài v117: hàng loại bài nằm TRONG thẻ lọc (1 thẻ tìm duy nhất, nay là details đứng ngoài nhóm ngay sau thẻ Tiếp theo), đủ 3 select + chủ đề + nút",
+check("C7 GỘP Tìm bài v117: hàng loại bài nằm TRONG thẻ lọc (1 thẻ tìm duy nhất, nay là details đứng ngoài nhóm ngay sau thẻ Tiếp theo), đủ 3 select + chủ đề + nút; SUA 30/12 v328 B1: 7->8 nut (+nut Dich; ZH co bai Dich that, EN nut tat theo luat nut thieu, TC/TP van 7 do an nut thieu; SUA 30/12 v328 FIX2-UI: TP an nut Dich thieu; SUA 30/12 v328 FIX2-UI bo sung: EN 8->7 do an nut Dich thieu theo luat DOT SOI-D9b nhu TC/TP, chi ZH co bai Dich that)",
   !!q(w, "#practiceFilterCard #typeEntryRow") && qa(w, "#practiceFilterCard #typeEntryRow button").length === 7
   && q(w, "#practiceFilterCard #typeEntryRow").closest("details.card").id === "practiceFilterCard"
   && !!q(w, "#pfSkill") && !!q(w, "#pfBand") && !!q(w, "#pfExam") && !!q(w, "#pfTopic")

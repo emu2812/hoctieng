@@ -250,7 +250,7 @@ async function zhQuizNext(w) { const nx = q(w, "#zhQuizNext"); if (nx) { nx.clic
 
 (async function () {
   /* ---------- C0. Cache + cam chuoi cam ---------- */
-  check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); c0-cache-v172 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v340") >= 0, "sw.js co v334");
+  check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); c0-cache-v172 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341", swSrc.indexOf("ielts-cache-v341") >= 0, "sw.js co v334");
   check("c0-cache-v171-absent", swSrc.indexOf("ielts-cache-v171") < 0, "sw.js khong con v171");
   check("c0-no-wav2vec2", htmlSrc.indexOf("Wav2Vec"+"2") < 0 && contentNewSrc.indexOf("Wav2Vec"+"2") < 0, "khong co chuoi cam trong index/content-new");
 

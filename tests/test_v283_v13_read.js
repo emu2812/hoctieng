@@ -35,7 +35,7 @@ const ZR = get("ZH_READING");
 const PARTS = get("ZH_HSK_PARTS");
 
 // ---------- 1. Số mục + id duy nhất ----------
-check("ZH_READING 89 -> 103 muc (SUA 21/12 v311: 97->103 do +6 bai Doc L-08; SUA 05/12 v283-tich-hop: 89+7 V13 +1 van hoa S4 s4-duanwujie)", ZR.length === 103, "got " + ZR.length);
+check("SUA 30/12 v328: Doc 103->161 (+58 bai chặng 7); ZH_READING 89 -> 161 muc (SUA 21/12 v311: 97->103 do +6 bai Doc L-08; SUA 05/12 v283-tich-hop: 89+7 V13 +1 van hoa S4 s4-duanwujie)", ZR.length === 161, "got " + ZR.length);
 const ids = ZR.map(x => x.id);
 check("id khong trung", new Set(ids).size === ids.length);
 const NEW = [

@@ -94,9 +94,9 @@ function beforeInDoc(a, b) { return !!(a.compareDocumentPosition(b) & 4); }
   const { w } = loadWindow();
   const d = goPractice(w, "#landZh", "zh");
   const g3 = g3Of(d);
-  check("zh: Noi chặng 1–6 (68 kich ban) van co", g3.textContent.indexOf("Nói chặng 1–6 (68 kịch bản)") >= 0, null);
-  check("zh: Nhap vai chặng 1–6 (39 tinh huong) van co", g3.textContent.indexOf("Nhập vai chặng 1–6 (39 tình huống)") >= 0, null);
-  check("zh: Viet chặng 1–6 (77 bai) van co", g3.textContent.indexOf("Viết chặng 1–6 (77 bài)") >= 0, null);
+  check("zh: Noi chặng 1–7 (90 kich ban) van co (SUA 30/12 v328: 1–6 (68) -> 1–7 (90) do +22 kich ban chặng 7)", g3.textContent.indexOf("Nói chặng 1–7 (90 kịch bản)") >= 0, null);
+  check("zh: Nhap vai chặng 1–7 (48 tinh huong) van co (SUA 30/12 v328: 1–6 (39) -> 1–7 (48) do +9 tinh huong chặng 7)", g3.textContent.indexOf("Nhập vai chặng 1–7 (48 tình huống)") >= 0, null);
+  check("zh: Viet chặng 1–7 (118 bai) van co (SUA 30/12 v328: 1–6 (77) -> 1–7 (118) do +41 bai Viet chặng 7)", g3.textContent.indexOf("Viết chặng 1–7 (118 bài)") >= 0, null);
 })();
 
 console.log("TONG " + __total + " FAIL " + FAIL);

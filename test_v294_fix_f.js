@@ -31,10 +31,18 @@ check("S2-1 tipText EN 44/44 + TC 43/43 (SUA 23/12 W1-INT: 9 am TC kiem noi dung
 check("S2-1 tcSen trong bai TC 43/43", tip.tcSenOk === 43, tip.tcSenOk);
 // S2-2 note ZH content-new
 const cn = read("content-new.js");
-check("S2-2 note Noi ZH het 'chua cham diem' (53 ban moi, nhap vai giu 13)",
-  (cn.match(/luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm/g) || []).length === 53 &&
-  !cn.includes("tự luyện nói nhại, chưa chấm điểm") &&
-  (cn.match(/tự luyện nhập vai, chưa chấm điểm/g) || []).length === 13);
+/* SUA 30/12 v328: ngoai le S7 — 2 hang note ZH_S7_NOTE_SPEAK / ZH_S7_NOTE_ROLE (moi hang
+   dinh nghia 2 lan: khoi speak.js + speak_b.js, role.js + role_b.js) ghi that bai Noi /
+   Nhap vai chặng 7 chua co AI cham tieng Trung ("chưa chấm điểm — AI chấm tiếng Trung
+   chưa có"); day la cong bo that theo thiet ke v328, khong phai loi v294. Strip dung 4 dong
+   dinh nghia hang truoc khi dem, theo tien le strip parenthetical o test_v294_integration_c.js
+   (SUA 23/12 v315 F5c) va strip the chen o test_v232_zh_accuracy.js — check van siet chat
+   voi moi bai khac: bat ky "chưa chấm điểm" nao ngoai 4 dong nay van FAIL; pin nhap vai giu 13. */
+const cnS22 = cn.replace(/^var ZH_S7_NOTE_(SPEAK|ROLE) = .*$/gm, "");
+check("S2-2 note Noi ZH het 'chua cham diem' (53 ban moi, nhap vai giu 13; SUA 30/12 v328: ngoai le 4 dong dinh nghia ZH_S7_NOTE_SPEAK/ROLE chặng 7 chua co AI cham)",
+  (cnS22.match(/luyện nói nhại: nghe mẫu, đọc to từng câu để máy chấm từng âm/g) || []).length === 53 &&
+  !cnS22.includes("tự luyện nói nhại, chưa chấm điểm") &&
+  (cnS22.match(/tự luyện nhập vai, chưa chấm điểm/g) || []).length === 13);
 // S2-4 perception mot tuong phan/session moi anchor, offset 0/8/16
 const perc = JSON.parse(ev(`(function(){
   var bad=[],checked=0;
@@ -88,5 +96,5 @@ h = render(`curLesson={type:"zhSpeak",idx:0};renderZhSpeak(document.querySelecto
 check("render Noi ZH: nut may cham, khong 'chua cham diem' cua bai Noi", h.includes("máy chấm từng âm") && !h.includes("tự luyện nói nhại, chưa chấm điểm"), h.slice(0, 300));
 // cache van v294, vat am dung ban truoc o G1
 const sw = read("sw.js");
-check("cache v300 x1, v299 x0 trong sw (SUA 13/12 v300: bump cache v299->v300; phu dinh v299 -> v300, cu v298 -> v299)", (sw.match(/ielts-cache-v340/g) || []).length === 1 && (sw.match(/ielts-cache-v304/g) || []).length === 0); /* SUA 13/12 v299: phu dinh v297 -> v298 (ban cu vua thay, bay v228) */ /* SUA 13/12 v298: phu dinh v293 (loi thoi) -> v297 (ban cu vua thay, bay v228) */
+check("cache v300 x1, v299 x0 trong sw (SUA 13/12 v300: bump cache v299->v300; phu dinh v299 -> v300, cu v298 -> v299); SUA 30/12 v328: cache v340->v341", (sw.match(/ielts-cache-v341/g) || []).length === 1 && (sw.match(/ielts-cache-v304/g) || []).length === 0); /* SUA 13/12 v299: phu dinh v297 -> v298 (ban cu vua thay, bay v228) */ /* SUA 13/12 v298: phu dinh v293 (loi thoi) -> v297 (ban cu vua thay, bay v228) */
 done("test_v294_fix_f");

@@ -1073,7 +1073,7 @@ var TP_CH_CLUSTER_RANGES = {};
 var RB_SKILL_RANK_L0910 = { "Ngữ pháp": 0, "Nghe ngắn": 1, "Nghe dài": 2, "Nghe giọng thật": 3, "Nói": 4, "Nhập vai": 5, "Đọc": 6, "Viết": 7, "Luyện viết": 8, "Gõ câu": 9, "Phát âm": 10 };
 // v311 L-09 (ZH): hang seed trong chum theo thu tu pha cua ZH (ngu phap -> nghe -> doc -> noi -> nhap vai -> viet),
 // KHAC bang EN (EN dat Noi truoc Doc). Key theo nhan tieng Viet cua adapter zhClusterStageSeq.
-var RB_SKILL_RANK_ZH0910 = { "Ngữ pháp": 0, "Nghe": 1, "Đọc": 2, "Nói": 3, "Nhập vai": 4, "Viết": 5 };
+var RB_SKILL_RANK_ZH0910 = { "Ngữ pháp": 0, "Nghe": 1, "Đọc": 2, "Nói": 3, "Nhập vai": 4, "Viết": 5, "Dịch": 6 }; /* v328 B1: them "Dich": 6 (sau Viet) */
 var RB_STEP_KEY_STOP = { "the": 1, "and": 1, "for": 1, "with": 1, "that": 1, "this": 1, "from": 1, "about": 1, "your": 1, "you": 1, "are": 1, "was": 1, "were": 1, "have": 1, "has": 1, "will": 1, "can": 1, "cua": 1, "va": 1, "cac": 1, "mot": 1, "nhung": 1, "trong": 1, "bai": 1, "chuong": 1, "hoc": 1, "tieng": 1, "anh": 1, "band": 1 };
 function rbStepKeys0910(st) {
   var txt = (st.title || "") + " ";
@@ -1096,6 +1096,7 @@ function rbStepKeys0910(st) {
     else if (L.type === "zhSpeak") { var zsp = (ZH_SPEAK || [])[L.idx]; if (zsp) txt += (zsp.topic || "") + " " + (zsp.title || "") + " " + ((zsp.lines || []).map(function (x) { return x.han || ""; }).join(" ")); }
     else if (L.type === "zhRole") { var zro = (ZH_ROLE || [])[L.idx]; if (zro) txt += (zro.topic || "") + " " + (zro.title || "") + " " + (zro.setting || ""); }
     else if (L.type === "zhWrite") { var zw = (ZH_WRITE || [])[L.idx]; if (zw) txt += (zw.title || ""); }
+    else if (L.type === "zhTrans") { var zt = (typeof ZH_TRANSLATE !== "undefined" ? ZH_TRANSLATE : [])[L.idx]; if (zt) txt += (zt.title || "") + " " + (zt.topic || "") + " " + (zt.source || "") + " " + (zt.model || "") + " " + ((zt.turns || []).map(function (x) { return (x.vi || "") + " " + (x.model || "") + " " + (x.zh || ""); }).join(" ")); } /* v328 B1: gom chum — lay chu Han tu source/model/turns (guard topics rong o renderer, khong doc o day) */
   } catch (e) {}
   var out = {};
   var m = String(txt).toLowerCase().match(/[a-zà-ỹ]+/g) || [];
@@ -22415,6 +22416,36 @@ if (typeof CONTENT !== "undefined") { CONTENT.zhVocab = [
      "exv": "Mỗi bưu kiện đều phải qua chỗ cân.",
      "use": "称重 là động từ chỉ việc cân hàng; thường gặp trong 称重处 (chỗ cân hàng).",
      "err": "Đừng nhầm 称重 (cân hàng, cân xem nặng bao nhiêu) với 称呼 (cách gọi, xưng hô); mỗi bưu kiện đều phải qua 称重处."
+    },
+    {
+     "han": "送货单",
+     "pinyin": "sònghuòdān",
+     "vi": "phiếu giao hàng",
+     "col": "核对送货单",
+     "ex": "我们先核对送货单，看看货物的数量对不对。",
+     "exv": "Chúng tôi đối chiếu phiếu giao hàng trước, xem số lượng hàng có đúng không.",
+     "use": "送货单 là danh từ chỉ phiếu giao hàng đi kèm hàng hóa, ghi tên hàng, số lượng, quy cách; dùng để đối chiếu khi nhận hàng và làm bằng chứng đã giao hàng; thường gặp trong 核对送货单 (đối chiếu phiếu giao hàng).",
+     "err": "Đừng nhầm 送货单 (phiếu giao hàng, chứng minh hàng đã giao) với 发票 (hóa đơn, chứng từ thanh toán) và 装箱单 (phiếu đóng gói, ghi cách đóng hàng); nhận hàng thì 核对送货单, thanh toán thì看发票."
+    },
+    {
+     "han": "找货",
+     "pinyin": "zhǎohuò",
+     "vi": "tìm hàng",
+     "col": "按订单找货",
+     "ex": "出库要按订单找货，核对好了才能包装、运走。",
+     "exv": "Xuất kho phải tìm hàng theo đơn đặt hàng, đối chiếu xong mới được đóng gói, vận chuyển đi.",
+     "use": "找货 là động từ chỉ việc tìm hàng trong kho theo đơn đặt hàng hoặc theo vị trí để hàng; thường gặp trong 按订单找货 (tìm hàng theo đơn đặt hàng), 按货位找货 (tìm hàng theo vị trí để hàng).",
+     "err": "Đừng nhầm 找货 (tìm hàng đã có trong kho để xuất) với 进货 (nhập hàng mới về kho); 找货 là tìm trong kho, 进货 là đưa hàng mới vào kho."
+    },
+    {
+     "han": "防潮",
+     "pinyin": "fángcháo",
+     "vi": "chống ẩm",
+     "col": "防潮包装",
+     "ex": "服装怕潮，我们会用防潮包装，保证质量不受影响。",
+     "exv": "Quần áo sợ ẩm, chúng tôi sẽ dùng bao bì chống ẩm, bảo đảm chất lượng không bị ảnh hưởng.",
+     "use": "防潮 là động từ chỉ việc ngăn hơi ẩm xâm nhập làm hỏng đồ vật; thường gặp trong 防潮包装 (bao bì chống ẩm), 防潮处理 (xử lý chống ẩm).",
+     "err": "Đừng nhầm 防潮 (chống ẩm, ngăn hơi ẩm) với 防水 (chống nước, ngăn nước lỏng); quần áo, giấy tờ sợ ẩm thì cần 防潮, còn áo mưa, ô thì cần 防水. Đừng đọc 潮 thành cháo sai thanh: 潮 là cháo (thanh 2)."
     }
    ]
   },
@@ -23036,6 +23067,16 @@ if (typeof CONTENT !== "undefined") { CONTENT.zhVocab = [
      "exv": "",
      "use": "挂号 là động từ chỉ việc đăng ký khám ở bệnh viện; thường gặp trong 先挂号 (đăng ký khám trước).",
      "err": "Đừng nhầm 挂号 (đăng ký khám, lấy số thứ tự) với 排队 (xếp hàng nói chung); khám bệnh ở bệnh viện phải 先挂号 rồi mới chờ."
+    },
+    {
+     "han": "诊疗",
+     "pinyin": "zhěnliáo",
+     "vi": "chẩn đoán và điều trị",
+     "col": "诊疗服务",
+     "ex": "学生跟随指导医生参加诊疗，学习使用医疗设备。",
+     "exv": "Sinh viên theo bác sĩ hướng dẫn tham gia chẩn đoán và điều trị, học cách sử dụng thiết bị y tế.",
+     "use": "诊疗 là động từ/danh từ trang trọng chỉ toàn bộ quá trình khám, chẩn đoán và điều trị; thường gặp trong 诊疗服务 (dịch vụ chẩn đoán và điều trị), 诊疗方案 (phác đồ chẩn đoán và điều trị).",
+     "err": "Đừng nhầm 诊疗 (cả chẩn đoán lẫn điều trị) với 诊断 (chỉ chẩn đoán, chưa gồm điều trị); nói chuyện hằng ngày thường dùng 看病, còn 诊疗 dùng trong văn bản, bệnh viện và chính sách y tế."
     }
    ]
   },
@@ -23291,6 +23332,16 @@ if (typeof CONTENT !== "undefined") { CONTENT.zhVocab = [
      "exv": "Cúm bùng phát làm trường học phải nghỉ.",
      "use": "爆发 là động từ chỉ việc bùng phát (dịch bệnh, chiến tranh); thường gặp trong 疫情爆发 (dịch bùng phát).",
      "err": "Đừng đọc 爆 thành bào sai thanh: 爆 là bào (thanh 4); đừng nhầm 爆发 (bùng phát, đột ngột) với 发生 (xảy ra nói chung) — 爆发 nhấn mạnh bùng lên mạnh."
+    },
+    {
+     "han": "暴发",
+     "pinyin": "bàofā",
+     "vi": "bùng phát (dịch bệnh, lũ lụt)",
+     "col": "疫情暴发",
+     "ex": "一种新传染病在一个国家暴发时，可能几周内传遍全球。",
+     "exv": "Khi một bệnh truyền nhiễm mới bùng phát ở một nước, nó có thể lan ra toàn cầu chỉ trong vài tuần.",
+     "use": "暴发 là động từ chỉ việc đột ngột phát ra, bùng phát; dùng cho dịch bệnh, lũ lụt — thuật ngữ dịch tễ chính thức khi nói dịch bệnh bùng phát; thường gặp trong 疫情暴发 (dịch bùng phát), 山洪暴发 (lũ quét bùng phát).",
+     "err": "Đừng nhầm 暴发 với 爆发 (đồng âm bàofā): 暴发 dùng cho dịch bệnh, lũ lụt; 爆发 dùng rộng hơn — núi lửa, chiến tranh, cảm xúc bùng nổ. Viết sai chữ 暴/爆 là lỗi chính tả thường gặp."
     },
     {
      "han": "隔离",
@@ -76488,54 +76539,3 @@ var TC_VOCAB_EXPAND7 = [
       { "w": "a survey", "ipa": "/ə ˈsɝveɪ/", "vi": "một cuộc khảo sát", "col": "a survey", "ex": "We ran a customer survey.", "exv": "Chúng ta đã làm khảo sát khách hàng." , "use": "Dùng làm danh từ: một cuộc khảo sát khi làm việc với khách hàng — cụm hay gặp: 'customer survey'.", "err": "Âm /ɪ/ trong 'survey' là nguyên âm ngắn — đừng kéo dài thành /iː/." },
       { "w": "consumer behavior", "ipa": "/kənˈsuːmɚ bɪˈheɪvjɚ/", "vi": "hành vi người tiêu dùng", "col": "consumer behavior", "ex": "Study consumer behavior.", "exv": "Hãy nghiên cứu hành vi người tiêu dùng." , "use": "Dùng làm danh từ: hành vi người tiêu dùng trong công sở — cụm hay gặp: 'Study consumer behavior'.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'consumer behavior', không nói 'behavior consumer'; từ bổ nghĩa 'consumer' đứng trước danh từ chính 'behavior'." },
       { "w": "a branch office", "ipa": "/ə bɹæntʃ ˈɔfɪs/", "vi": "một văn phòng chi nhánh", "col": "a branch office", "ex": "Open a branch office in Hue.", "exv": "Hãy mở văn phòng chi nhánh ở Huế." , "use": "Dùng làm danh từ: một văn phòng chi nhánh trong công sở — cụm hay gặp: 'Open a branch office'.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a branch office', không nói 'office branch'; từ bổ nghĩa 'branch' đứng trước danh từ chính 'office'." },
-      { "w": "a retail chain", "ipa": "/ə ˈɹiːteɪl tʃeɪn/", "vi": "chuỗi bán lẻ", "col": "a retail chain", "ex": "Our products are in a retail chain.", "exv": "Sản phẩm của chúng ta có trong chuỗi bán lẻ." , "use": "Dùng làm danh từ: chuỗi bán lẻ trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a retail chain', không nói 'chain retail'; từ bổ nghĩa 'retail' đứng trước danh từ chính 'chain'." },
-      { "w": "an export market", "ipa": "/ən ˈekspɔːɹt ˈmɑːɹkɪt/", "vi": "thị trường xuất khẩu", "col": "an export market", "ex": "Japan is our export market.", "exv": "Nhật Bản là thị trường xuất khẩu của chúng ta." , "use": "Dùng làm danh từ: thị trường xuất khẩu trong công sở — cụm hay gặp: 'our export market'.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'an export market', không nói 'market export'; từ bổ nghĩa 'export' đứng trước danh từ chính 'market'." },
-      { "w": "to export", "ipa": "/tə ɪkˈspɔːɹt/", "vi": "xuất khẩu", "col": "to export", "ex": "We export coffee to Korea.", "exv": "Chúng ta xuất khẩu cà phê sang Hàn Quốc." , "use": "Dùng làm động từ: xuất khẩu trong công sở.", "err": "Sau 'to' dùng nguyên mẫu của 'export' — nói 'to export', không nói 'to exports'." },
-      { "w": "to import", "ipa": "/tə ɪmˈpɔːɹt/", "vi": "nhập khẩu", "col": "to import", "ex": "We import machines from Japan.", "exv": "Chúng ta nhập khẩu máy móc từ Nhật Bản." , "use": "Dùng làm động từ: nhập khẩu trong công sở.", "err": "Sau 'to' dùng động từ nguyên mẫu — 'to import', không chia thì, không thêm '-ing'." },
-      { "w": "an industry expo", "ipa": "/ən ˈɪndəstɹi ˈekspoʊ/", "vi": "triển lãm ngành", "col": "an industry expo", "ex": "Meet us at the industry expo.", "exv": "Hãy gặp chúng tôi tại triển lãm ngành." , "use": "Dùng làm danh từ: triển lãm ngành trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'an industry expo', không nói 'expo industry'; từ bổ nghĩa 'industry' đứng trước danh từ chính 'expo'." },
-      { "w": "brand recognition", "ipa": "/bɹænd ˌɹekəɡˈnɪʃn/", "vi": "độ nhận diện thương hiệu", "col": "brand recognition", "ex": "Build brand recognition slowly.", "exv": "Hãy xây dựng độ nhận diện thương hiệu từ từ." , "use": "Dùng làm danh từ: độ nhận diện thương hiệu trong công sở — cụm hay gặp: 'Build brand recognition'.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'brand recognition', không nói 'recognition brand'; từ bổ nghĩa 'brand' đứng trước danh từ chính 'recognition'." }
-    ] },
-  { "topic": "Phân tích tài chính cơ bản",
-    "cards": [
-      { "w": "a financial report", "ipa": "/ə faɪˈnænʃl ɹɪˈpɔːɹt/", "vi": "báo cáo tài chính", "col": "a financial report", "ex": "Read the financial report.", "exv": "Hãy đọc báo cáo tài chính.", "use": "Phân biệt: financial report là báo cáo tài chính (một bản báo cáo); financial statements là bộ báo cáo tài chính (bảng cân đối, kết quả kinh doanh...)." , "err": "Trong cụm 'a financial report', danh từ chính là 'report' ở cuối, 'financial' đứng trước để bổ nghĩa — đừng dịch theo thứ tự tiếng Việt." },
-      { "w": "a yearly financial statement", "ipa": "/ə ˈjɪɹli faɪˈnænʃl ˈsteɪtmənt/", "vi": "báo cáo tài chính năm", "col": "a yearly financial statement", "ex": "Check the yearly financial statement.", "exv": "Hãy kiểm tra báo cáo tài chính năm." , "use": "Dùng làm danh từ: báo cáo tài chính năm trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a yearly financial statement', không nói 'statement yearly financial'; từ bổ nghĩa 'yearly financial' đứng trước danh từ chính 'statement'." },
-      { "w": "cash flow", "ipa": "/kæʃ floʊ/", "vi": "dòng tiền", "col": "cash flow", "ex": "Cash flow is healthy.", "exv": "Dòng tiền đang tốt." , "use": "Dùng làm danh từ: dòng tiền trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'cash flow', không nói 'flow cash'; từ bổ nghĩa 'cash' đứng trước danh từ chính 'flow'." },
-      { "w": "an expense", "ipa": "/ən ɪkˈspens/", "vi": "khoản chi phí", "col": "an expense", "ex": "List every expense.", "exv": "Hãy liệt kê mọi khoản chi phí." , "use": "Dùng làm danh từ: khoản chi phí trong công sở — cụm hay gặp: 'every expense'.", "err": "Đừng nuốt phụ âm cuối /s/ trong 'expense' — đọc đủ /ɪkˈspens/." },
-      { "w": "to cut costs", "ipa": "/tə kʌt kɔsts/", "vi": "cắt giảm chi phí", "col": "to cut costs", "ex": "We must cut costs this year.", "exv": "Năm nay chúng ta phải cắt giảm chi phí." , "use": "Dùng làm động từ: cắt giảm chi phí trong công sở.", "err": "Sau 'to' dùng nguyên mẫu của 'cut' — nói 'to cut', không nói 'to cuts'." },
-      { "w": "to increase revenue", "ipa": "/tə ɪnˈkɹiːs ˈɹevənuː/", "vi": "tăng doanh thu", "col": "to increase revenue", "ex": "How can we increase revenue?", "exv": "Làm sao chúng ta tăng doanh thu?" , "use": "Dùng làm động từ: tăng doanh thu trong công sở.", "err": "Sau 'to' dùng động từ nguyên mẫu — 'to increase revenue', không chia thì, không thêm '-ing'." },
-      { "w": "a gross margin", "ipa": "/ə ɡɹoʊs ˈmɑːɹdʒɪn/", "vi": "biên lợi nhuận gộp", "col": "a gross margin", "ex": "Our gross margin is ten percent.", "exv": "Biên lợi nhuận gộp của chúng ta là mười phần trăm." , "use": "Dùng làm danh từ: biên lợi nhuận gộp trong công sở — cụm hay gặp: 'Our gross margin'.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a gross margin', không nói 'margin gross'; từ bổ nghĩa 'gross' đứng trước danh từ chính 'margin'." },
-      { "w": "a quarterly update", "ipa": "/ə ˈkwɔːɹtɚli ʌpˈdeɪt/", "vi": "bản cập nhật quý", "col": "a quarterly update", "ex": "The quarterly update is out.", "exv": "Bản cập nhật quý đã ra." , "use": "Dùng làm danh từ: bản cập nhật quý trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a quarterly update', không nói 'update quarterly'; từ bổ nghĩa 'quarterly' đứng trước danh từ chính 'update'." },
-      { "w": "an annual report", "ipa": "/ən ˈænjuəl ɹɪˈpɔːɹt/", "vi": "một báo cáo thường niên", "col": "an annual report", "ex": "Read the annual report.", "exv": "Hãy đọc báo cáo thường niên." , "use": "Dùng làm danh từ: một báo cáo thường niên trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'an annual report', không nói 'report annual'; từ bổ nghĩa 'annual' đứng trước danh từ chính 'report'." },
-      { "w": "an external auditor", "ipa": "/ən ɪkˈstɝnl ˈɔdɪtɚ/", "vi": "kiểm toán viên độc lập", "col": "an external auditor", "ex": "The external auditor checks our books.", "exv": "Kiểm toán viên độc lập kiểm tra sổ sách của chúng ta." , "use": "Dùng làm danh từ: kiểm toán viên độc lập trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'an external auditor', không nói 'auditor external'; từ bổ nghĩa 'external' đứng trước danh từ chính 'auditor'." },
-      { "w": "a tax filing", "ipa": "/ə tæks ˈfaɪlɪŋ/", "vi": "hồ sơ khai thuế", "col": "a tax filing", "ex": "File the tax filing on time.", "exv": "Hãy nộp hồ sơ khai thuế đúng hạn." , "use": "Dùng làm danh từ: hồ sơ khai thuế trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a tax filing', không nói 'filing tax'; từ bổ nghĩa 'tax' đứng trước danh từ chính 'filing'." },
-      { "w": "a loan", "ipa": "/ə loʊn/", "vi": "một khoản vay", "col": "a loan", "ex": "We took a bank loan.", "exv": "Chúng ta đã vay ngân hàng." , "use": "Dùng làm danh từ: một khoản vay khi nói về tiền bạc, thanh toán — cụm hay gặp: 'bank loan'.", "err": "Đừng nuốt phụ âm cuối /n/ trong 'loan' — đọc đủ /loʊn/." },
-      { "w": "interest charges", "ipa": "/ˈɪntɹəst ˈtʃɑːɹdʒɪz/", "vi": "phí lãi", "col": "interest charges", "ex": "Interest charges are five percent.", "exv": "Phí lãi là năm phần trăm." , "use": "Dùng làm danh từ: phí lãi trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'interest charges', không nói 'charges interest'; từ bổ nghĩa 'interest' đứng trước danh từ chính 'charges'." },
-      { "w": "a debt", "ipa": "/ə det/", "vi": "một khoản nợ", "col": "a debt", "ex": "Pay off the debt soon.", "exv": "Hãy trả hết khoản nợ sớm." , "use": "Dùng làm danh từ: một khoản nợ khi nói về tiền bạc, thanh toán.", "err": "Chữ 'b' trong 'debt' là âm câm — đừng đọc /b/." }
-    ] },
-  { "topic": "Đàm phán hợp đồng",
-    "cards": [
-      { "w": "to negotiate a contract", "ipa": "/tə nɪˈɡoʊʃieɪt ə ˈkɑntɹækt/", "vi": "đàm phán hợp đồng", "col": "to negotiate a contract", "ex": "We negotiate the contract now.", "exv": "Bây giờ chúng ta đàm phán hợp đồng." , "use": "Dùng làm động từ: đàm phán hợp đồng trong công sở.", "err": "Sau 'to' dùng nguyên mẫu của 'negotiate' — nói 'to negotiate', không nói 'to negotiates'." },
-      { "w": "an updated offer", "ipa": "/ən ʌpˈdeɪtɪd ˈɔfɚ/", "vi": "đề nghị cập nhật", "col": "an updated offer", "ex": "They made an updated offer.", "exv": "Họ đã đưa ra đề nghị cập nhật." , "use": "Dùng làm danh từ: đề nghị cập nhật trong công sở — cụm hay gặp: 'made an updated offer'.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'an updated offer', không nói 'offer updated'; từ bổ nghĩa 'updated' đứng trước danh từ chính 'offer'." },
-      { "w": "to give ground", "ipa": "/tə ɡɪv ɡɹaʊnd/", "vi": "nhượng bộ", "col": "to give ground", "ex": "We gave ground a little.", "exv": "Chúng ta đã nhượng bộ một chút.", "use": "Phân biệt: to give ground ('to give ground'); to make a concession ('to make a concession')." , "err": "Sau 'to' dùng nguyên mẫu của 'give' — nói 'to give', không nói 'to gives'." },
-      { "w": "a win-win deal", "ipa": "/ə wɪn wɪn diːl/", "vi": "thỏa thuận đôi bên cùng lợi", "col": "a win-win deal", "ex": "Aim for a win-win deal.", "exv": "Hãy hướng tới thỏa thuận đôi bên cùng lợi." , "use": "Dùng làm danh từ: thỏa thuận đôi bên cùng lợi trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a win-win deal', không nói 'deal win-win'; từ bổ nghĩa 'win-win' đứng trước danh từ chính 'deal'." },
-      { "w": "to walk away", "ipa": "/tə wɔk əˈweɪ/", "vi": "rút khỏi thương lượng", "col": "to walk away", "ex": "We can walk away any time.", "exv": "Chúng ta có thể rút khỏi bất cứ lúc nào." , "use": "Dùng làm động từ: rút khỏi thương lượng trong công sở.", "err": "Sau 'to' dùng nguyên mẫu của 'walk' — nói 'to walk', không nói 'to walks'." },
-      { "w": "a final limit", "ipa": "/ə ˈfaɪnl ˈlɪmɪt/", "vi": "giới hạn cuối", "col": "a final limit", "ex": "Know your final limit.", "exv": "Hãy biết giới hạn cuối của bạn." , "use": "Dùng làm danh từ: giới hạn cuối trong công sở — cụm hay gặp: 'your final limit'.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a final limit', không nói 'limit final'; từ bổ nghĩa 'final' đứng trước danh từ chính 'limit'." },
-      { "w": "a bargaining position", "ipa": "/ə ˈbɑːɹɡənɪŋ pəˈzɪʃn/", "vi": "thế mặc cả", "col": "a bargaining position", "ex": "Our bargaining position is strong.", "exv": "Thế mặc cả của chúng ta mạnh." , "use": "Dùng làm danh từ: thế mặc cả trong công sở — cụm hay gặp: 'Our bargaining position'.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a bargaining position', không nói 'position bargaining'; từ bổ nghĩa 'bargaining' đứng trước danh từ chính 'position'." },
-      { "w": "to reach a compromise", "ipa": "/tə ɹiːtʃ ə ˈkɑmpɹəmaɪz/", "vi": "đạt thỏa hiệp", "col": "to reach a compromise", "ex": "Both sides reached a compromise.", "exv": "Cả hai bên đã đạt thỏa hiệp." , "use": "Dùng làm động từ: đạt thỏa hiệp trong công sở.", "err": "Sau 'to' dùng động từ nguyên mẫu — 'to reach a compromise', không chia thì, không thêm '-ing'." },
-      { "w": "a middle ground", "ipa": "/ə ˈmɪdl ɡɹaʊnd/", "vi": "điểm chung ở giữa", "col": "a middle ground", "ex": "A middle ground is fair.", "exv": "Điểm chung ở giữa là công bằng." , "use": "Dùng làm danh từ: điểm chung ở giữa trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a middle ground', không nói 'ground middle'; từ bổ nghĩa 'middle' đứng trước danh từ chính 'ground'." },
-      { "w": "to draft an agreement", "ipa": "/tə dɹæft ən əˈɡɹiːmənt/", "vi": "soạn thảo thỏa thuận", "col": "to draft an agreement", "ex": "Lawyers draft the agreement.", "exv": "Luật sư soạn thảo thỏa thuận." , "use": "Dùng làm động từ: soạn thảo thỏa thuận trong công sở.", "err": "Sau 'to' dùng động từ nguyên mẫu — 'to draft an agreement', không chia thì, không thêm '-ing'." },
-      { "w": "to finalize a deal", "ipa": "/tə ˈfaɪnəlaɪz ə diːl/", "vi": "chốt thỏa thuận", "col": "to finalize a deal", "ex": "We finalised the deal today.", "exv": "Hôm nay chúng ta đã chốt thỏa thuận.", "use": "Phân biệt: to finalize a deal ('to finalize a deal'); to close a deal ('to close a deal'); to seal a deal ('to seal a deal')." , "err": "Sau 'to' dùng nguyên mẫu của 'finalize' — nói 'to finalize', không nói 'to finalizes'." },
-      { "w": "a verbal agreement", "ipa": "/ə ˈvɝbl əˈɡɹiːmənt/", "vi": "thỏa thuận miệng", "col": "a verbal agreement", "ex": "A verbal agreement is not enough.", "exv": "Thỏa thuận miệng là chưa đủ." , "use": "Dùng làm danh từ: thỏa thuận miệng trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a verbal agreement', không nói 'agreement verbal'; từ bổ nghĩa 'verbal' đứng trước danh từ chính 'agreement'." },
-      { "w": "a written agreement", "ipa": "/ə ˈɹɪtn əˈɡɹiːmənt/", "vi": "thỏa thuận bằng văn bản", "col": "a written agreement", "ex": "Get it in a written agreement.", "exv": "Hãy ghi nó vào thỏa thuận bằng văn bản." , "use": "Dùng làm danh từ: thỏa thuận bằng văn bản trong công sở.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'a written agreement', không nói 'agreement written'; từ bổ nghĩa 'written' đứng trước danh từ chính 'agreement'." },
-      { "w": "to shake hands on a deal", "ipa": "/tə ʃeɪk hændz ɑn ə diːl/", "vi": "bắt tay chốt thỏa thuận", "col": "to shake hands on a deal", "ex": "They shook hands on the deal.", "exv": "Họ đã bắt tay chốt thỏa thuận." , "use": "Dùng làm động từ: bắt tay chốt thỏa thuận trong công sở.", "err": "Sau 'to' dùng động từ nguyên mẫu — 'to shake hands on a deal', không chia thì, không thêm '-ing'." },
-      { "w": "mutual benefit", "ipa": "/ˈmjuːtʃuəl ˈbenɪfɪt/", "vi": "lợi ích chung", "col": "mutual benefit", "ex": "This deal brings mutual benefit.", "exv": "Thỏa thuận này mang lại lợi ích chung." , "use": "Dùng làm danh từ: lợi ích chung trong công sở — cụm hay gặp: 'brings mutual benefit'.", "err": "Đừng đảo thứ tự như tiếng Việt — nói 'mutual benefit', không nói 'benefit mutual'; từ bổ nghĩa 'mutual' đứng trước danh từ chính 'benefit'." }
-    ] },
-  { "topic": "Lãnh đạo và ủy quyền",
-    "cards": [
-      { "w": "leadership", "ipa": "/ˈliːdɚʃɪp/", "vi": "khả năng lãnh đạo", "col": "leadership", "ex": "Good leadership inspires teams.", "exv": "Lãnh đạo tốt truyền cảm hứng cho nhóm." , "use": "Dùng khi nói về khả năng lãnh đạo trong công sở.", "err": "Đừng nuốt phụ âm cuối /p/ trong 'leadership' — đọc đủ /ˈliːdɚʃɪp/." },
-      { "w": "to delegate", "ipa": "/tə ˈdelɪɡeɪt/", "vi": "ủy quyền, giao việc", "col": "to delegate", "ex": "Learn to delegate tasks.", "exv": "Hãy học cách ủy quyền công việc." , "use": "Dùng làm động từ: ủy quyền trong công sở — cụm hay gặp: 'Learn to delegate'.", "err": "Sau 'to' dùng nguyên mẫu của 'delegate' — nói 'to delegate', không nói 'to delegates'." },
-      { "w": "delegation", "ipa": "/ˌdelɪˈɡeɪʃn/", "vi": "sự ủy quyền", "col": "delegation", "ex": "Delegation saves time.", "exv": "Ủy quyền tiết kiệm thời gian." , "use": "Dùng khi nói về sự ủy quyền trong công sở.", "err": "Đừng nuốt phụ âm cuối /n/ trong 'delegation' — đọc đủ /ˌdelɪˈɡeɪʃn/." },
-      { "w": "to empower staff", "ipa": "/tə ɪmˈpaʊɚ stæf/", "vi": "trao quyền cho nhân viên", "col": "to empower staff", "ex": "Empower your staff to decide.", "exv": "Hãy trao quyền cho nhân viên quyết định.", "use": "Phân biệt: to empower staff ('to empower staff'); to empower employees ('to empower employees')." , "err": "Sau 'to' dùng nguyên mẫu của 'empower' — nói 'to empower', không nói 'to empowers'." },
-      { "w": "to motivate", "ipa": "/tə ˈmoʊtɪveɪt/", "vi": "tạo động lực", "col": "to motivate", "ex": "Praise motivates people.", "exv": "Khen ngợi tạo động lực cho mọi người." , "use": "Dùng làm động từ: tạo động lực trong công sở.", "err": "Sau 'to' dùng động từ nguyên mẫu — 'to motivate', không chia thì, không thêm '-ing'." },
-      { "w": "motivation", "ipa": "/ˌmoʊtɪˈveɪʃn/", "vi": "động lực", "col": "motivation", "ex": "Motivation matters at work.", "exv": "Động lực quan trọng trong công việc." , "use": "Dùng khi nói về động lực trong công sở.", "err": "Đừng nuốt phụ âm cuối /n/ trong 'motivation' — đọc đủ /ˌmoʊtɪˈveɪʃn/." },
-      { "w": "to set an example", "ipa": "/tə set ən ɪɡˈzæmpl/", "vi": "làm gương", "col": "to set an example", "ex": "Leaders set an example.", "exv": "Người lãnh đạo làm gương." , "use": "Dùng làm động từ: làm gương trong công sở — cụm hay gặp: 'Leaders set an example'.", "err": "Sau 'to' dùng động từ nguyên mẫu — 'to set an example', không chia thì, không thêm '-ing'." },

@@ -114,8 +114,8 @@ const MARKERS = { en: { w: "IELTS", s: "IELTS" }, zh: { w: "HSK", s: "HSKK" }, t
     html.indexOf("function tutorCardHTML(track)") >= 0 && html.indexOf("specTutorGroupHTML") === -1 && html.indexOf("đang chờ nâng cấp cho track này") === -1 && html.indexOf("chỉ có ở IELTS") === -1);
   const swSrc129 = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
   const oldCache = "ielts-cache-v" + "128"; /* ghep dong de script bump cache sau nay khong sua nham dong kiem tra nay */
-  check("C2 cache v129 trong sw.js, khong con chuoi v128",
-    swSrc129.indexOf("ielts-cache-v340") >= 0 && swSrc129.indexOf(oldCache) === -1 && html.indexOf(oldCache) === -1);
+  check("C2 cache v129 trong sw.js, khong con chuoi v128; SUA 30/12 v328: cache v340->v341",
+    swSrc129.indexOf("ielts-cache-v341") >= 0 && swSrc129.indexOf(oldCache) === -1 && html.indexOf(oldCache) === -1);
   {
     const wOld = loadWindow({}, BACKUP);
     const wNew = loadWindow({});

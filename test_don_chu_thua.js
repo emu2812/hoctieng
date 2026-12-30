@@ -167,7 +167,7 @@ async function main() {
        Luyen tap tuong la lap, nhung test_zh_modules_4 F3 chung minh no la
        chi dan vi tri duy nhat tren man Ban do (ban do khong hien the viet
        chu/tu dien) -> GIU lai, ghi danh sach (C), KHONG xoa. */
-    check("C-roadmap ZH giu cau chi dan viet chu + tu dien o tab Luyen tap (SUA 26/12 v320: 2.117->2.121 chu rieng biet co so do net, do bang runtime; v304 S1: rut doan gioi thieu — cau cu 'đã mở trong tab Luyện tập' viet lai thanh 'Viết chữ (2.121 chữ) và từ điển ở tab Luyện tập.')", roadZh.includes("Viết chữ (2.121 chữ) và từ điển ở tab Luyện tập."));
+    check("C-roadmap ZH giu cau chi dan viet chu + tu dien o tab Luyen tap (SUA 26/12 v320: 2.117->2.121 chu rieng biet co so do net, do bang runtime; v304 S1: rut doan gioi thieu — cau cu 'đã mở trong tab Luyện tập' viet lai thanh 'Viết chữ (2.121 chữ) và từ điển ở tab Luyện tập.'; SUA 30/12 v328: 2.121->3.077)", roadZh.includes("Viết chữ (3.077 chữ) và từ điển ở tab Luyện tập."));
     check("A-roadmap ZH van giu cau cau truc 7 chang (SUA 29/12 v327: 6->7 chang do them chang 7 HSK 7-9; v304 S1: rut doan gioi thieu — '6 chặng theo Giáo trình chuẩn HSK' viet lai thanh '6 chặng · Giáo trình chuẩn HSK.')", roadZh.includes("7 chặng · Giáo trình chuẩn HSK"));
     check("A-toan trang khong con ten model meta (ca khung gia su noi)", !w.document.body.textContent.includes("gemini-3.5-flash"));
   }

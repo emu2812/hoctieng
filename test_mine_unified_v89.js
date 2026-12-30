@@ -87,7 +87,8 @@ function expectedTotals(w, tr) {
       "Đọc": w.eval("ZH_READING.length"),
       "Nói": w.eval("ZH_SPEAK.length+ZH_ROLE.length"),
       "Viết": w.eval("ZH_WRITE.length"),
-      "Từ vựng": w.eval("zhSets().length")
+      "Từ vựng": w.eval("zhSets().length"),
+      "Dịch": w.eval("ZH_TRANSLATE.length") /* SUA 30/12 v328 B1: +hang Dich (ZH_TRANSLATE = 35 bai; tong 1146+35=1181 khop giao dien) */
     };
     let tot = 0; Object.keys(m).forEach(function (k) { tot += m[k]; });
     return {
@@ -293,7 +294,7 @@ check("EN tong van = 1196 (SUA 19/12 v308: 1146 -> 1196 do Đợt A (listen 420-
 // ---- sw.js bump v89 ----
 {
   const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("sw.js CACHE_VERSION da len ielts-cache-v333; SUA 11/12 v294: cache v293->v294", sw.includes("ielts-cache-v340"));
+  check("sw.js CACHE_VERSION da len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341", sw.includes("ielts-cache-v341"));
 }
 
 console.log("\n" + total + " checks, " + fails + " FAIL");

@@ -42,7 +42,7 @@ const C = w.__CONTENT, S = w.__ZH_STROKES, V = w.__ZH_WRITE_VIDEOS;
 /* ---- A. Tong so + shape ---- */
 // 439 = 370 cu (50 + 318 v214 + 2 v215 (b)) + 69 moi v219 (428 chu HSK1 rieng biet + 11 chu ngoai HSK1 da co).
 // 587 la so THE HSK1, KHONG phai so chu — dung assert 587.
-check("ZH_STROKES.length = 2120 (439 cu + 1676 moi v229 + 5 moi S2-1/S2-3 26/12)", S && S.length === 2120, "got " + (S && S.length));
+check("SUA 30/12 v328: 2120->3076 (+956 so do net); ZH_STROKES.length = 2120 (439 cu + 1676 moi v229 + 5 moi S2-1/S2-3 26/12)", S && S.length === 3076, "got " + (S && S.length));
 const FIELDS = ["han", "py", "vi", "src", "note", "st", "d"];
 check("moi muc du dung 7 truong han,py,vi,src,note,st,d (khong phai 9)",
   S.every(e => Object.keys(e).length === 7 && FIELDS.every(f => f in e)),
@@ -56,7 +56,7 @@ check("moi muc co py + vi khong rong",
   "bad: " + S.filter(e => !e.py || !e.vi).map(e => e.han).join(","));
 
 /* ---- B. Ten net hop le + so net khop GF 0023-2020 ---- */
-const ALLOWED = new Set(["横", "竖", "撇", "捺", "点", "提", "横折", "竖折", "横撇", "撇折", "撇点", "横钩", "竖钩", "竖提", "横折钩", "竖折折钩", "横折弯钩", "竖折弯钩", "横折折撇", "横折提", "斜钩", "卧钩", "弯钩", "竖弯钩", "横斜钩", "横折折折钩", "竖折撇"]); // SUA 26/12: +3 ten chuan (横斜钩 凳/瓦/轨, 横折折折钩 绣/阵, 竖折撇 转) — deu la ten net chuan, khop STROKE_ALLOW o test_p0_rule_sweep.js
+const ALLOWED = new Set(["横", "竖", "撇", "捺", "点", "提", "横折", "竖折", "横撇", "撇折", "撇点", "横钩", "竖钩", "竖提", "横折钩", "竖折折钩", "横折弯钩", "竖折弯钩", "横折折撇", "横折提", "斜钩", "卧钩", "弯钩", "竖弯钩", "横斜钩", "横折折折钩", "竖折撇", "横折折折", "竖折折"]); // SUA 26/12: +3 ten chuan (横斜钩 凳/瓦/轨, 横折折折钩 绣/阵, 竖折撇 转) — deu la ten net chuan, khop STROKE_ALLOW o test_p0_rule_sweep.js; SUA 30/12 v328: +2 ten chuan (横折折折 凸, 竖折折 鼎 — 2 chu moi chang 7)
 check("ten net thuoc tap cho phep",
   (() => {
     const bad = [];

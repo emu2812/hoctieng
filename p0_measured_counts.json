@@ -1,11 +1,11 @@
 {
  "version": 1,
- "measured_at": "2026-12-29T13:56:35.156Z",
+ "measured_at": "2026-12-29T21:43:33.628Z",
  "md5": {
   "config.js": "043c857ebfff78620ec8103239846b98",
   "content.js": "3f9db57100e212e562eb23e9d0fd0843",
-  "content-new.js": "acdf9c26e660b7f7056066886f1766af",
-  "index.html": "34c001d53514f2faa2e81203f0ad091d"
+  "content-new.js": "2ac4df8b8e9e4f6e622ea5f4f31cfc2a",
+  "index.html": "8570ce721ab17a07c5483c8b24c5d700"
  },
  "counts": {
   "vocab_sets.en": 574,
@@ -15,7 +15,7 @@
   "vocab_cards.en": 13801,
   "vocab_cards.tc": 6228,
   "vocab_cards.tp": 14263,
-  "vocab_cards.zh": 14346,
+  "vocab_cards.zh": 14351,
   "stages_len.tc": [
    148,
    306,
@@ -59,7 +59,7 @@
   "t5_vocab_cards": 195,
   "t5_listen_lessons": 17,
   "t5_listen_qs": 147,
-  "zh_strokes": 2120,
+  "zh_strokes": 3076,
   "band0_steps": 51,
   "band0_gate_need": 41,
   "band0_chapter_total": 58,

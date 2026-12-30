@@ -95,7 +95,7 @@ for (const track of ["en", "tc", "tp", "zh"]) {
     if (tab === "home") {
       check("v92 Hang 7 loai " + track + "/home: KHONG con tren trang chu (da ve Luyen tap, nhu EN v84)", !row, "buttons=" + btns.length);
     } else {
-      check("Hang 7 loai " + track + "/" + tab + ": du 7 nut, khong nut chinh (v127: TC +nut Noi; SUA v152 S15: TC +nut Viet, du 7 nut nhu cac track khac)", !!row && btns.length === 7 && prim.length === 0, "buttons=" + btns.length + " primary=" + prim.length);
+      check("Hang 7 loai " + track + "/" + tab + ": du 7 nut (EN/TC/TP) / 8 nut (ZH), khong nut chinh (v127: TC +nut Noi; SUA v152 S15: TC +nut Viet, du 7 nut nhu cac track khac; SUA 30/12 v328 B1: TC van 7 do an nut Dich thieu, EN/TP/ZH 7->8 nut (+nut Dich); SUA 30/12 v328 FIX2-UI: TP 8->7 do an nut Dich thieu theo luat DOT SOI-D9b nhu TC; SUA 30/12 v328 FIX2-UI bo sung: EN 8->7 do an nut Dich thieu theo luat DOT SOI-D9b nhu TC/TP, chi ZH co bai Dich that)", !!row && btns.length === (track === "zh" ? 8 : 7) && prim.length === 0, "buttons=" + btns.length + " primary=" + prim.length);
     }
     if (tab === "practice" && track === "tc") check("Hang 7 loai tc/" + tab + ": nut Viet CO, nut Noi CO (SUA v152 S15: TC da co 8 bai Viet w0-w7)", [...btns].some(b => (b.textContent || "").includes("Nói")) && [...btns].some(b => (b.textContent || "").includes("Viết")));
     if (tab === "practice" && track === "tp") check("Hang 7 loai tp/" + tab + ": nut Noi CO, khong nut nao tat (v136: TP da co 16 bai Noi s0-s15)", [...btns].some(b => (b.textContent || "").includes("Nói")) && [...btns].filter(b => b.disabled).length === 0);

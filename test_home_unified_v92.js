@@ -98,7 +98,7 @@ function frameOK(w, label) {
 }
 
 /* ---- A. sw.js ---- */
-check("A1 sw.js CACHE_VERSION đã lên ielts-cache-v333 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294", swSrc.indexOf("ielts-cache-v340") >= 0);
+check("A1 sw.js CACHE_VERSION đã lên ielts-cache-v333 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341", swSrc.indexOf("ielts-cache-v341") >= 0);
 
 /* ---- B. EN returning (khách, 19 mục đến hạn như ảnh Bùi) — khung v84 giữ nguyên ---- */
 {
@@ -382,7 +382,7 @@ state.hard = h; saveState(); go('home');`);
 {
   const w = loadWindow();
   w.eval("go('practice')");
-  check("H1 Luyện tập EN vẫn có Vào nhanh theo loại đủ 7 nút",
+  check("H1 Luyện tập EN vẫn có Vào nhanh theo loại đủ 7 nút; SUA 30/12 v328 B1: 7->8 nut (+nut Dich; ZH co bai Dich that, EN nut tat theo luat nut thieu, TC/TP van 7 do an nut thieu; SUA 30/12 v328 FIX2-UI: TP an nut Dich thieu; SUA 30/12 v328 FIX2-UI bo sung: EN 8->7 do an nut Dich thieu theo luat DOT SOI-D9b nhu TC/TP, chi ZH co bai Dich that)",
     !!q(w, "#practiceFilterCard #typeEntryRow") && qa(w, "#practiceFilterCard #typeEntryRow button").length === 7);
   w.eval("state.track = 'zh'; state.trackChosen = true; saveState(); go('practice')");
   check("H2 Luyện tập ZH vẫn có Vào nhanh theo loại",
