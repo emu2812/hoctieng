@@ -124,7 +124,7 @@ const PINYIN_SPOT = {
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v343; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", swSrc.indexOf('"ielts-cache-v343"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v344; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf('"ielts-cache-v344"') >= 0);
   check("A2 không còn ielts-cache-v220 trong sw.js", swSrc.indexOf("ielts-cache-v220") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
@@ -135,7 +135,7 @@ const PINYIN_SPOT = {
   const Z = w.__ZHV;
   check("B1 zhVocab.length = 561 (467 cũ + 6 mới v227)", Z.length === 561, "got " + Z.length); /* SUA 19/11 v224: 444 -> 467 bo (+23 bo HSK6 moi); SUA 19/11 v223: 401 -> 444 bo (+43 bo HSK5 moi) */ /* SUA 19/11 v222: 364 -> 401 do +37 bo HSK4 */ /* SUA 29/12 v327: HSK7 */
   const totalCards = Z.reduce((n, s) => n + (s.cards || []).length, 0);
-  check("SUA 30/12 v328: 14346->14351 (+5 the moi); B2 tổng thẻ = 14346; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8802 cũ + 842 mới v243 + 2 mới v280); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)" /* SUA 23/11 v243 */, totalCards === 14351, "got " + totalCards); /* SUA 19/11 v224: 8045 -> 8496 the (+451 the HSK6 moi); SUA 19/11 v223: 7201 -> 8045 the (+844 the HSK5 moi) */ /* SUA 19/11 v222: 6479 -> 7201 do +722 the HSK4 */ /* SUA 29/12 v327: HSK7 */
+  check("SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); B2 tổng thẻ = 14346; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8802 cũ + 842 mới v243 + 2 mới v280); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)" /* SUA 23/11 v243 */, totalCards === 14355, "got " + totalCards); /* SUA 19/11 v224: 8045 -> 8496 the (+451 the HSK6 moi); SUA 19/11 v223: 7201 -> 8045 the (+844 the HSK5 moi) */ /* SUA 19/11 v222: 6479 -> 7201 do +722 the HSK4 */ /* SUA 29/12 v327: HSK7 */
   const hsk3 = Z.filter(s => s.hsk === "HSK3");
   const hsk3Cards = hsk3.reduce((n, s) => n + (s.cards || []).length, 0);
   check("B3 HSK3 = 54 bộ / 1318 thẻ (SUA 23/11 v243: +219 the L3) (25 bộ + 34 mới; 391 + 675) (SUA 21/11 v230: 60->54 do gop bo; SUA 21/11 v231: +24 the lap); SUA 04/12 v280: HSK1 679->681, HSK3 1316->1318, HSK4 1770->1768", hsk3.length === 54 && hsk3Cards === 1318, "got " + hsk3.length + " bộ / " + hsk3Cards + " thẻ");

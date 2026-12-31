@@ -201,7 +201,7 @@ function tpWordMap() {
 (async function () {
   check("C0 app + 4 file g71 nap duoc (eval sach)", evalOk, evalErr);
   if (!evalOk) { console.log("TONG V168 SOI LAN 4 NANG: " + pass + " PASS, " + fail + " FAIL / " + (pass + fail)); process.exit(1); }
-  check("C0b cache sw.js la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v343"') >= 0);
+  check("C0b cache sw.js la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v344"') >= 0);
   try { const lg = d.querySelector("#landGuest"); if (lg) lg.click(); const le = d.querySelector("#landEn"); if (le) le.click(); } catch (e) {}
   await sleep(50);
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
@@ -224,17 +224,47 @@ function tpWordMap() {
   check("N27-guard Q2 entry TP khong doi: 학교 RR van 'hakgyo' (2 muc tp_pron + the tu)", ev("(TP_VOCAB_EXPAND16_L6||[]).length>=0 && JSON.stringify(TP_PRON||[]).indexOf('\"hakgyo\"')>=0") !== "EV_ERR:false" && countInSrc('"hakgyo"') >= 3 && wm["학교"] === "hakgyo", "count hakgyo=" + countInSrc('"hakgyo"') + " card=" + wm["학교"]);
 
   // ================= N9 — pinyin bien dieu 不/一 (GB/T 16159-2012) =================
-  const zhPy = collectPyVals(ev("CONTENT.zhVocab")).concat(collectPyVals(ev("ZH_READING"))).concat(collectPyVals(ev("ZH_LISTENING")));
-  const badBu = zhPy.filter(function (s) { return /[Bb]ú/.test(s); });
+  /* SUA v331 P12-1: sua loi quet tu vung cua N9a/N9b. CONTENT la const
+     (content.js:13) nen w.eval khong thay duoc CONTENT.zhVocab — test
+     truoc day mu toan bo the tu vung (chi quet duoc ZH_READING +
+     ZH_LISTENING, 1276 gia tri). Quet them pinyin tu vung qua cac bien
+     var ZH_VOCAB_EXPAND_* (ten lay tu contentNewSrc nen tu cap nhat;
+     hien co 39 bien: ZH_VOCAB_EXPAND goc + EXPAND2-13 + E1/E2 +
+     HSK79 + HSK79_B2-B24) + var ZH_DUOYIN_V227 — deu la var nen
+     window thay duoc. Giu nguyen ev("CONTENT.zhVocab") (tra [] khi
+     CONTENT an) va khong doi harness, khong doi const CONTENT.
+     Luu y: cac bo trong literal goc cua CONTENT.zhVocab (d~22127+) va
+     cac khoi push literal IIFE van ngoai tam quet — muon quet du phai
+     sua harness (ngoai pham vi quyet parent muc 1). */
+  const zhPyVocabNames = (contentNewSrc.match(/var (ZH_VOCAB_EXPAND[A-Za-z0-9_]*) = \[/g) || []).map(function (m) { return m.slice(4, -4); });
+  if (contentNewSrc.indexOf("var ZH_DUOYIN_V227 = [") >= 0) zhPyVocabNames.push("ZH_DUOYIN_V227");
+  let zhPyVocab = [];
+  zhPyVocabNames.forEach(function (nm) { zhPyVocab = zhPyVocab.concat(collectPyVals(ev(nm))); });
+  const zhPy = collectPyVals(ev("CONTENT.zhVocab")).concat(zhPyVocab).concat(collectPyVals(ev("ZH_READING"))).concat(collectPyVals(ev("ZH_LISTENING")));
+  /* SUA v331 P12-1: loai dung 1 chuoi nguyen ven "qíngbúzìjīn" (情不自禁) theo quyet parent 14:12 29/12 (giu bú theo CSV; HSK大纲 8715 viet qíngbúzìjīn) — moi chuoi bú khac van FAIL. */
+  const badBu = zhPy.filter(function (s) { return /[Bb]ú/.test(s) && s !== "qíngbúzìjīn"; });
   check("N9a truong pinyin ZH: 0 cho 'bú' (viet thanh goc bù)", badBu.length === 0, badBu.slice(0, 3).join(" | "));
   const BAD_YI = ["yìqǐ", "yìdiǎn", "yìzhí", "yídìng", "yìbiān", "yígòng", "yìbān", "yìgè", "yìbǎi", "yìqiān", "yìtiān", "yìnián", "yìxiē", "yìcì", "yìbù", "yìběn", "yìbàn", "yìshēng", "yìhuìr", "yìzhǒng", "yìxià", "yìzuò", "yìbèizi", "yìháng", "yìqún", "yìduī", "yìliǎng", "yìpán", "yìlù", "yìtǐhuà", "yíyàng", "yìfú", "yìtiáo", "yìzhāng", "yìwǎn", "yìbēi", "yìpī", "yìdiǎnr", "yìfēn", "yìmiǎo", "yìkè", "yìyuè", "yìzhōu", "yìlái"];
   const badYi = [];
   /* SUA v266 W6: loai 2 false positive cua "yìlù" — "huíyìlù" (回忆录, 忆 von
      la yì) va "yìlùn" (议论, 议 von la yì), khong phai 一路. Chi loai dung 2
      chuoi pinyin nguyen ven nay; 一路 that van bi bat. */
-  zhPy.forEach(function (s) { if (s === "huíyìlù" || s === "yìlùn") return; BAD_YI.forEach(function (b) { if (s.indexOf(b) >= 0 && badYi.indexOf(b) < 0) badYi.push(b + " in: " + s.slice(0, 60)); }); });
+  /* SUA v331 P12-1: them 4 chuoi nguyen ven co yì la thanh goc cua 易/意/绎 (pypinyin 0.56.0), khong phai 一 viet sai thanh — chi loai dung 4 chuoi nay. */
+  zhPy.forEach(function (s) { if (s === "huíyìlù" || s === "yìlùn" || s === "róngyìfēnxīn" || s === "guòyìbùqù" || s === "luòyìbùjué" || s === "yìxiàng") return; BAD_YI.forEach(function (b) { if (s.indexOf(b) >= 0 && badYi.indexOf(b) < 0) badYi.push(b + " in: " + s.slice(0, 60)); }); });
   check("N9b truong pinyin ZH: 0 dang 一 viet sai thanh (yì/yí noi)", badYi.length === 0, badYi.slice(0, 3).join(" | "));
   check("N9c truong pinyin ZH van co dang viet dung: 'bù huì' + 'yī'", zhPy.some(function (s) { return s.indexOf("bù huì") >= 0; }) && zhPy.some(function (s) { return s.indexOf("yī") >= 0; }), "pyCount=" + zhPy.length);
+  /* SUA v331 P12-2: khoa quy tac V一V -> yi (thanh nhe, viet khong dau).
+     Ten check la N9h vi N9f/N9g da co san o cuoi file (chay chan doan ZH).
+     Dem tren toan bo content-new.js (ca truong pinyin tu vung lan
+     examples:) — 0 cho "V yī V" voi 15 dong tu da xac minh (FIX2 14 +
+     跑). Dang lay luong tu (一朵一朵 duǒ yī duǒ, 一块一块 kuài yī kuài)
+     KHONG phai V一V nen khong tinh; dang so 一X一X (一步一步...) giu
+     yī, khong tinh. */
+  const VYI_VERBS = ["xiǎng", "kàn", "dú", "tán", "zǒu", "shuō", "liáo", "jǐ", "shì", "jiǎng", "děng", "chuǎng", "chá", "suàn", "pǎo"];
+  const badVYi = [];
+  let nVYi = 0;
+  VYI_VERBS.forEach(function (v) { if (countInSrc(v + " yī " + v) > 0) badVYi.push(v + " yī " + v); nVYi += countInSrc(v + " yi " + v); });
+  check("N9h V一V viet yi thanh nhe: 0 cho 'V yī V' (15 dong tu); dang yi con du (n=" + nVYi + ")", badVYi.length === 0, badVYi.join(" | ") + " ; nVYi=" + nVYi);
   // Mo buoc pinyin 3 bang duong nguoi dung: bo qua 0-2 (nut that) roi doc quy tac o buoc 3.
   ev("openLesson({type:'zhPh', idx:0})"); await sleep(80);
   for (let k = 0; k < 3; k++) {

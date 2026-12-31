@@ -139,7 +139,7 @@ check("Luyen P7: bo da moi du 5 cau x 4 lua chon + why",
   trMulti.every(x => x.qs.length === 5 && x.qs.every(q => q.o.length === 4 && q.why && q.a >= 0 && q.a < 4)));
 
 // ---------- 5. Cache ----------
-check("sw.js: cache ielts-cache-v333 (assert duong); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", swSrc.indexOf("ielts-cache-v343") >= 0);
+check("sw.js: cache ielts-cache-v333 (assert duong); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf("ielts-cache-v344") >= 0);
 check("sw.js: khong con ielts-cache-v263 (assert phu dinh)", (swSrc.match(/ielts-cache-v263/g) || []).length === 0);
 
 console.log("\n" + (total - fails) + "/" + total + " PASS, " + fails + " FAIL");

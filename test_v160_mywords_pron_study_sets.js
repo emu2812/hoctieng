@@ -97,7 +97,7 @@ async function nextWord(w) { click(w, "#mwpNext"); await wait(60); }
 
 (async function () {
   const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("cache v160 trong sw.js; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v343"') >= 0);
+  check("cache v160 trong sw.js; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v344"') >= 0);
   const idxSrc = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
   check("code co che do luyen phat am myWords (myWordsPron)", (idxSrc.match(/myWordsPron/g) || []).length > 0);
 

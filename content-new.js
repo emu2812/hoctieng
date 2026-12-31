@@ -25690,7 +25690,7 @@ var ZH_PH_STEPS = [
 { id: "rules", title: "Quy tắc viết pinyin hay nhầm",
     hook: "Viết pinyin có vài chỗ gọn lại — nhớ 6 quy tắc này là đủ đọc đúng.",
     examples: ["ü sau j, q, x, y → u: ju, qu, xu, yu; nhưng ü sau n, l vẫn giữ hai chấm: nǚ (nữ), lǜ (xanh lá)", "iou có thanh mẫu → iu: jiu (không viết jiou)", "uen có thanh mẫu → un: lun (không viết luen)", "i đứng một mình → yi; u đứng một mình → wu; ü đứng một mình → yu", "iong đứng một mình → yong; ueng đứng một mình → weng"],
-    rule: "Các quy tắc gọn này chỉ đổi CÁCH VIẾT, không đổi cách đọc — ngoại lệ: ü sau n, l vẫn giữ hai chấm (nǚ nữ, lǜ xanh lá). Thêm 2 quy tắc: iong đứng một mình viết thành yong; ueng đứng một mình viết thành weng. Ngoài ra: hai thanh 3 liền nhau thì thanh đầu đọc thành thanh 2. Biến điệu 不 và 一: mặc định viết thanh gốc — 不 viết bù, 一 viết yī (chuẩn GB/T 16159-2012 §6.5.2); trong tài liệu dạy học, khi cần thì được phép viết theo biến điệu để người học đọc đúng ngay — web này viết yí/yì/bú ở các ví dụ và bài đọc/nghe có chú thích biến điệu (vd yí gè, bú shì), và viết thanh gốc ở các chỗ khác; cả hai cách đều đúng theo §6.5.2, cách đọc thì luôn theo biến điệu: 不 trước thanh 4 đọc thành bú (bù huì, đọc bú huì), trước thanh 1/2/3 vẫn đọc bù (bùdǒng); 一 trước thanh 4 đọc thành yí (yī gè, đọc yí gè), trước thanh 1/2/3 đọc thành yì (yībiān, đọc yìbiān; shíyī diǎn, đọc shíyì diǎn). Riêng biến điệu 3+3 thì chỉ đổi cách đọc, không đổi cách viết (vẫn viết nǐ hǎo, đọc thành ní hǎo). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.",
+    rule: "Các quy tắc gọn này chỉ đổi CÁCH VIẾT, không đổi cách đọc — ngoại lệ: ü sau n, l vẫn giữ hai chấm (nǚ nữ, lǜ xanh lá). Thêm 2 quy tắc: iong đứng một mình viết thành yong; ueng đứng một mình viết thành weng. Ngoài ra: hai thanh 3 liền nhau thì thanh đầu đọc thành thanh 2. Biến điệu 不 và 一: mặc định viết thanh gốc — 不 viết bù, 一 viết yī (chuẩn GB/T 16159-2012 §6.5.2); trong tài liệu dạy học, khi cần thì được phép viết theo biến điệu để người học đọc đúng ngay — web này viết thanh gốc cho 不 và 一 ở bài Đọc/Nghe; chỉ các ví dụ và trường cách đọc (read:) mới viết theo biến điệu (vd yí gè, bú shì); cả hai cách đều đúng theo §6.5.2, cách đọc thì luôn theo biến điệu: 不 trước thanh 4 đọc thành bú (bù huì, đọc bú huì), trước thanh 1/2/3 vẫn đọc bù (bùdǒng); 一 trước thanh 4 đọc thành yí (yī gè, đọc yí gè), trước thanh 1/2/3 đọc thành yì (yībiān, đọc yìbiān; shíyī diǎn, đọc shíyì diǎn). Riêng biến điệu 3+3 thì chỉ đổi cách đọc, không đổi cách viết (vẫn viết nǐ hǎo, đọc thành ní hǎo). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.",
     tip: "Gặp pinyin lạ thì tách ra: thanh mẫu + vận mẫu + dấu thanh, đọc từng phần rồi nối lại.",
     quiz: [
       { q: "“ü” sau j, q, x, y viết thành gì?", o: ["ü", "u", "v", "yu"], a: 1, why: "Bỏ hai chấm sau j, q, x, y: ju, qu, xu, yu — nhưng ü sau n, l vẫn giữ hai chấm: nǚ, lǜ.", speak: "句" },
@@ -30101,7 +30101,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "点",
       "撇",
       "撇",
-      "横折",
+      "横撇",
       "捺"
     ],
     "d": [
@@ -34548,11 +34548,11 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "note": "",
     "st": [
       "撇",
-      "横折",
+      "横钩",
       "竖提",
       "撇",
       "撇",
-      "横折",
+      "横撇",
       "捺"
     ],
     "d": [
@@ -34573,7 +34573,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "note": "",
     "st": [
       "撇",
-      "横折",
+      "横钩",
       "竖提",
       "撇",
       "横折钩",
@@ -34600,7 +34600,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "note": "",
     "st": [
       "撇",
-      "横折",
+      "横钩",
       "竖提",
       "点",
       "横",
@@ -34629,7 +34629,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "note": "",
     "st": [
       "撇",
-      "横折",
+      "横钩",
       "竖提",
       "撇",
       "横",
@@ -34660,7 +34660,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "note": "",
     "st": [
       "撇",
-      "横折",
+      "横钩",
       "竖提",
       "点",
       "点",
@@ -43203,7 +43203,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "st": [
       "撇",
       "撇",
-      "横折",
+      "横撇",
       "捺"
     ],
     "d": [
@@ -59436,8 +59436,8 @@ ZH_STROKES.push.apply(ZH_STROKES, [
   {
     "han": "李",
     "py": "lǐ",
-    "vi": "hành lý (chỉ dùng trong 行李)",
-    "src": "Trong từ 行李 (xíngli — hành lý)",
+    "vi": "họ Lý; hành lý (trong 行李)",
+    "src": "Họ Lý (như 小李 — Tiểu Lý); trong từ 行李 (xíngli — hành lý)",
     "note": "",
     "st": [
       "横",
@@ -65690,7 +65690,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
       "横折",
       "撇",
       "撇",
-      "横折",
+      "横撇",
       "捺"
     ],
     "d": [
@@ -81369,7 +81369,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "st": [
       "撇",
       "撇",
-      "横折",
+      "横撇",
       "捺",
       "点",
       "横折折撇",
@@ -86397,7 +86397,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "note": "",
     "st": [
       "撇",
-      "横折",
+      "横钩",
       "竖提",
       "撇",
       "横折钩"
@@ -86418,7 +86418,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "note": "",
     "st": [
       "撇",
-      "横折",
+      "横钩",
       "竖提",
       "撇",
       "横折",
@@ -86443,7 +86443,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "note": "",
     "st": [
       "撇",
-      "横折",
+      "横钩",
       "竖提",
       "撇",
       "横",
@@ -86470,7 +86470,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "note": "",
     "st": [
       "撇",
-      "横折",
+      "横钩",
       "竖提",
       "点",
       "撇",
@@ -86499,7 +86499,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "note": "",
     "st": [
       "撇",
-      "横折",
+      "横钩",
       "竖提",
       "竖",
       "横折",
@@ -86534,7 +86534,7 @@ ZH_STROKES.push.apply(ZH_STROKES, [
     "note": "",
     "st": [
       "撇",
-      "横折",
+      "横钩",
       "竖提",
       "竖",
       "横折",
@@ -106141,7 +106141,7 @@ var ZH_S6_NOTE_SPEAK = "Nghe bằng giọng đọc máy zh-CN, không phải aud
 var ZH_S6_NOTE_ROLE = "Bài này là tự luyện nhập vai, chưa chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm.";
 var ZH_S6_NOTE_FREE = "Bài viết tự do: VIP có AI chấm 4 tiêu chí ở bước 5; tài khoản thường tự đối chiếu với đoạn mẫu theo bảng tiêu chí.";
 ZH_GRAMMAR.push(
-{ "id": "s6-jinguan", "gf": ["五45"], "stage": 6, "title": "尽管…还是 — dù… vẫn…", "hook": "“尽管下雨，他还是来了” — dù trời mưa, anh ấy vẫn đến: khó khăn không đổi quyết định.", "examples": [ "尽管下雨，他还是来了。(Jǐnguǎn xià yǔ, tā háishi lái le.) — Dù trời mưa, anh ấy vẫn đến.", "尽管工作很忙，她还是坚持每天读书。(Jǐnguǎn gōngzuò hěn máng, tā háishi jiānchí měitiān dú shū.) — Dù công việc rất bận, cô ấy vẫn kiên trì đọc sách mỗi ngày.", "尽管路很远，我们还是走到了山顶。(Jǐnguǎn lù hěn yuǎn, wǒmen háishi zǒu dào le shāndǐng.) — Dù đường rất xa, chúng tôi vẫn đi đến đỉnh núi.", "尽管大家都反对，他还是决定试一试。(Jǐnguǎn dàjiā dōu fǎnduì, tā háishi juédìng shì yī shì.) — Dù mọi người đều phản đối, anh ấy vẫn quyết định thử một lần." ], "speak": "尽管下雨，他还是来了。尽管工作很忙，她还是坚持每天读书。尽管路很远，我们还是走到了山顶。尽管大家都反对，他还是决定试一试。", "rule": "尽管 nêu khó khăn ở vế đầu; vế sau dùng 还是 (vẫn làm), 但是 / 可是 (nhưng) hay 却 (thế mà) đều được. Khác với 虽然 ở chỗ 尽管 trang trọng hơn, dùng nhiều trong văn viết.", "tip": "Hãy nhớ: 尽管 là “dù…”, 还是 là “vẫn…” — 尽管 trang trọng hơn 虽然, dùng được cả văn nói và văn viết.", "quiz": [
+{ "id": "s6-jinguan", "gf": ["五45"], "stage": 6, "title": "尽管…还是 — dù… vẫn…", "hook": "“尽管下雨，他还是来了” — dù trời mưa, anh ấy vẫn đến: khó khăn không đổi quyết định.", "examples": [ "尽管下雨，他还是来了。(Jǐnguǎn xià yǔ, tā háishi lái le.) — Dù trời mưa, anh ấy vẫn đến.", "尽管工作很忙，她还是坚持每天读书。(Jǐnguǎn gōngzuò hěn máng, tā háishi jiānchí měitiān dú shū.) — Dù công việc rất bận, cô ấy vẫn kiên trì đọc sách mỗi ngày.", "尽管路很远，我们还是走到了山顶。(Jǐnguǎn lù hěn yuǎn, wǒmen háishi zǒu dào le shāndǐng.) — Dù đường rất xa, chúng tôi vẫn đi đến đỉnh núi.", "尽管大家都反对，他还是决定试一试。(Jǐnguǎn dàjiā dōu fǎnduì, tā háishi juédìng shì yi shì.) — Dù mọi người đều phản đối, anh ấy vẫn quyết định thử một lần." ], "speak": "尽管下雨，他还是来了。尽管工作很忙，她还是坚持每天读书。尽管路很远，我们还是走到了山顶。尽管大家都反对，他还是决定试一试。", "rule": "尽管 nêu khó khăn ở vế đầu; vế sau dùng 还是 (vẫn làm), 但是 / 可是 (nhưng) hay 却 (thế mà) đều được. Khác với 虽然 ở chỗ 尽管 trang trọng hơn, dùng nhiều trong văn viết.", "tip": "Hãy nhớ: 尽管 là “dù…”, 还是 là “vẫn…” — 尽管 trang trọng hơn 虽然, dùng được cả văn nói và văn viết.", "quiz": [
 { "q": "Câu nào dùng 尽管 SAI?", "o": [ "尽管下雨，他还是来了。", "尽管下雨，但是他来了。", "尽管下雨，所以他来了。", "尽管下雨，可是他来了。" ], "a": 2, "why": "尽管…还是 / …但是 / …可是 đều được; 所以 là 'vì vậy', không đi với 尽管." },
 { "q": "Điền vào chỗ trống: 尽管工作很忙，她 ___ 坚持每天读书。", "o": [ "还是", "但是", "否则", "所以" ], "a": 0, "why": "Vế sau là quyết định không đổi, dùng 还是." },
 { "q": "“Dù đường rất xa, chúng tôi vẫn đi đến đỉnh núi” viết thế nào?", "o": [ "尽管路很远，我们还是走到了山顶。", "尽管路很远，但是我们走到了山顶。", "如果路很远，我们走到了山顶。", "虽然路很远，我们走到了山顶。" ], "a": 0, "why": "“Dù… vẫn…” nhấn mạnh khó khăn là 尽管…还是." },
@@ -106169,7 +106169,7 @@ ZH_GRAMMAR.push(
 { "q": "幸亏 có nghĩa là gì?", "o": [ "May mà", "Mặc dù", "Trừ phi", "Chắc chắn" ], "a": 0, "why": "幸亏 = may mà, nói chuyện xấu suýt xảy ra nhưng đã tránh được." },
 { "q": "Câu nào SAI?", "o": [ "幸亏发现得早，问题很快就解决了。", "幸亏发现得早，但是问题解决了。", "幸亏你提醒我，不然我就迟到了。", "幸亏今天带了伞，不然就淋雨了。" ], "a": 1, "why": "幸亏 không đi với 但是 ở đây." },
 { "q": "幸亏 thường đi với từ nào ở vế sau?", "o": [ "不然", "但是", "如果", "虽然" ], "a": 0, "why": "不然 = không thì, nói hậu quả đã tránh được." } ] },
-{ "id": "s6-bufang", "gf": [], "stage": 6, "title": "不妨 — ngại gì mà không…", "hook": "“你不妨试一试，说不定就成功了” — bạn ngại gì mà không thử một lần, biết đâu lại thành công.", "examples": [ "你不妨试一试，说不定就成功了。(Nǐ bùfáng shì yī shì, shuō bu dìng jiù chénggōng le.) — Bạn ngại gì mà không thử một lần, biết đâu lại thành công.", "有问题不妨直接问老师，老师会很高兴的。(Yǒu wèntí bùfáng zhíjiē wèn lǎoshī, lǎoshī huì hěn gāoxìng de.) — Có vấn đề ngại gì mà không hỏi thẳng thầy, thầy sẽ rất vui.", "周末不妨去公园走走，放松一下。(Zhōumò bùfáng qù gōngyuán zǒu zou, fàngsōng yī xià.) — Cuối tuần ngại gì mà không đi công viên dạo một chút, thư giãn một chút.", "你不妨先听听别人的意见，再做决定。(Nǐ bùfáng xiān tīng ting biéren de yìjiàn, zài zuò juédìng.) — Bạn ngại gì mà không nghe ý kiến người khác trước, rồi mới quyết định." ], "speak": "你不妨试一试，说不定就成功了。有问题不妨直接问老师，老师会很高兴的。周末不妨去公园走走，放松一下。你不妨先听听别人的意见，再做决定。", "rule": "不妨 đứng trước động từ, đưa ra gợi ý nhẹ nhàng: làm việc đó cũng không sao, có khi lại tốt. Dùng để khuyên mà không ép.", "tip": "Hãy nhớ: 不妨 là “ngại gì mà không…” — gợi ý nhẹ nhàng, không ép buộc.", "quiz": [
+{ "id": "s6-bufang", "gf": [], "stage": 6, "title": "不妨 — ngại gì mà không…", "hook": "“你不妨试一试，说不定就成功了” — bạn ngại gì mà không thử một lần, biết đâu lại thành công.", "examples": [ "你不妨试一试，说不定就成功了。(Nǐ bùfáng shì yi shì, shuō bu dìng jiù chénggōng le.) — Bạn ngại gì mà không thử một lần, biết đâu lại thành công.", "有问题不妨直接问老师，老师会很高兴的。(Yǒu wèntí bùfáng zhíjiē wèn lǎoshī, lǎoshī huì hěn gāoxìng de.) — Có vấn đề ngại gì mà không hỏi thẳng thầy, thầy sẽ rất vui.", "周末不妨去公园走走，放松一下。(Zhōumò bùfáng qù gōngyuán zǒu zou, fàngsōng yī xià.) — Cuối tuần ngại gì mà không đi công viên dạo một chút, thư giãn một chút.", "你不妨先听听别人的意见，再做决定。(Nǐ bùfáng xiān tīng ting biéren de yìjiàn, zài zuò juédìng.) — Bạn ngại gì mà không nghe ý kiến người khác trước, rồi mới quyết định." ], "speak": "你不妨试一试，说不定就成功了。有问题不妨直接问老师，老师会很高兴的。周末不妨去公园走走，放松一下。你不妨先听听别人的意见，再做决定。", "rule": "不妨 đứng trước động từ, đưa ra gợi ý nhẹ nhàng: làm việc đó cũng không sao, có khi lại tốt. Dùng để khuyên mà không ép.", "tip": "Hãy nhớ: 不妨 là “ngại gì mà không…” — gợi ý nhẹ nhàng, không ép buộc.", "quiz": [
 { "q": "Câu nào dùng 不妨 đúng?", "o": [ "你不妨试一试，说不定就成功了。", "你但是试一试，说不定就成功了。", "你所以试一试，说不定就成功了。", "你可是试一试，说不定就成功了。" ], "a": 0, "why": "不妨 = ngại gì mà không, đứng trước 试一试." },
 { "q": "Điền vào chỗ trống: 有问题 ___ 直接问老师，老师会很高兴的。", "o": [ "不妨", "但是", "否则", "所以" ], "a": 0, "why": "Gợi ý nhẹ nhàng: ngại gì mà không hỏi thẳng thầy." },
 { "q": "“Cuối tuần ngại gì mà không đi công viên dạo một chút” viết thế nào?", "o": [ "周末不妨去公园走走，放松一下。", "周末但是去公园走走，放松一下。", "周末所以去公园走走，放松一下。", "周末可是去公园走走，放松一下。" ], "a": 0, "why": "“Ngại gì mà không…” là 不妨." },
@@ -140860,7 +140860,10 @@ var ZH_VOCAB_EXPAND6 = [
       { "han": "统一", "pinyin": "tǒngyī", "vi": "thống nhất; đồng nhất", "col": "统一国家", "ex": "秦始皇统一国家。", "exv": "Tần Thủy Hoàng thống nhất đất nước.", "use": "Động từ, chỉ hành động thống nhất. Cụm hay gặp: “统一国家”. Ví dụ: “秦始皇统一国家。” (Tần Thủy Hoàng thống nhất đất nước.).","err":"Đừng nhầm 统一 (thống nhất, hợp lại làm một) với 同一 (cùng một cái) — 统一国家 là thống nhất đất nước, 同一 là cùng một." },
       { "han": "分裂", "pinyin": "fēnliè", "vi": "chia rẽ", "col": "国家分裂", "ex": "国家分裂不好。", "exv": "Đất nước chia rẽ không tốt.","use":"分裂 là động từ chỉ chia rẽ, tách ra; thường gặp trong 国家分裂 (đất nước chia rẽ).","err":"Đừng nhầm 分裂 (chia rẽ, tách ra, mang nghĩa xấu) với 分开 (tách ra, rời nhau, trung tính); 国家分裂不好 là đất nước chia rẽ không tốt." },
       { "han": "鉴定", "pinyin": "jiàndìng", "vi": "giám định; thẩm định", "col": "鉴定真假", "ex": "专家鉴定了这件古董的真假。", "exv": "Chuyên gia giám định thật giả của món đồ cổ này.","use":"鉴定 là động từ chỉ giám định, thẩm định thật giả; thường gặp trong 鉴定真假 (giám định thật giả).","err":"Đừng nhầm 鉴定 (giám định bằng chuyên môn) với 检查 (kiểm tra chung); 鉴定真假 là giám định thật giả." },
-      { "han": "墓", "pinyin": "mù", "vi": "mộ", "col": "一座墓", "ex": "山上有一座古墓。", "exv": "Trên núi có một ngôi mộ cổ.","use":"墓 là danh từ chỉ mộ, mồ; thường gặp trong 一座墓 (một ngôi mộ).","err":"Đừng nhầm 墓 (mộ, nơi chôn cất) với 坟 (mồ, gò đất) — 古墓 là mộ cổ, thường là di tích khảo cổ." }
+      { "han": "墓", "pinyin": "mù", "vi": "mộ", "col": "一座墓", "ex": "山上有一座古墓。", "exv": "Trên núi có một ngôi mộ cổ.","use":"墓 là danh từ chỉ mộ, mồ; thường gặp trong 一座墓 (một ngôi mộ).","err":"Đừng nhầm 墓 (mộ, nơi chôn cất) với 坟 (mồ, gò đất) — 古墓 là mộ cổ, thường là di tích khảo cổ." },
+      { "han": "瓷土", "pinyin": "cítǔ", "vi": "đất sứ; đất làm đồ sứ", "col": "细白瓷土", "ex": "陶工挑选细白瓷土。", "exv": "Thợ gốm chọn đất sứ trắng mịn.","use":"瓷土 là danh từ chỉ đất sét dùng làm đồ sứ (đất sứ); thường gặp trong 细白瓷土 (đất sứ trắng mịn).","err":"Đừng viết vòng thành 做瓷器的土: 瓷土 mới là thuật ngữ chỉ loại đất làm đồ sứ; 做瓷器的土 chỉ là cách diễn đạt dài, không phải tên gọi." },
+      { "han": "陶工", "pinyin": "táogōng", "vi": "thợ gốm; thợ làm đồ gốm sứ", "col": "陶工挑选", "ex": "陶工挑选细白瓷土，揉好后在转盘上成型。", "exv": "Thợ gốm chọn đất sứ trắng mịn, nhào kỹ rồi tạo hình trên bàn xoay.","use":"陶工 là danh từ chỉ thợ làm đồ gốm sứ; 陶 là gốm, 工 là thợ; thường gặp trong 陶工挑选 (thợ gốm chọn lựa nguyên liệu).","err":"Đừng viết vòng thành 陶瓷工人 khi nói về nghề: 陶工 mới là tên gọi của người thợ gốm; 陶瓷工人 chỉ là cách diễn đạt dài." },
+      { "han": "制瓷", "pinyin": "zhìcí", "vi": "làm đồ sứ; chế tác đồ sứ", "col": "传统制瓷", "ex": "公司以一千多年传统制瓷的工艺闻名。", "exv": "Công ty nổi tiếng với nghề làm đồ sứ truyền thống hơn một nghìn năm.","use":"制瓷 là động từ chỉ việc làm đồ sứ (nung gốm sứ); thường gặp trong 传统制瓷 (nghề làm đồ sứ truyền thống), 制瓷工艺 (nghề/kỹ thuật làm đồ sứ).","err":"Đừng viết vòng thành 制作瓷器 khi nói về nghề: 制瓷 mới là thuật ngữ nghề gốm; 制作瓷器 chỉ là cách diễn đạt dài, không phải tên nghề." }
     ] },
   { "topic": "HSK6 — Khám phá khoa học",
     "hsk": "HSK6",
@@ -150855,7 +150858,8 @@ var ZH_VOCAB_EXPAND10 = [
       { "han": "师生", "pinyin": "shīshēng", "vi": "thầy và trò", "col": "师生关系", "ex": "师生关系很好。", "exv": "Quan hệ thầy trò rất tốt.","use":"师生 là danh từ chỉ thầy và trò; thường gặp trong 师生关系 (quan hệ thầy trò).","err":"Đừng nhầm 师生 (thầy và trò, cả thầy lẫn trò) với 学生 (học sinh, trò) — 师生 là cả hai, 学生 là trò." },
       { "han": "师父", "pinyin": "shīfu", "vi": "sư phụ; thầy", "col": "拜师父", "ex": "他拜了一位师父。", "exv": "Anh ấy bái một vị sư phụ.","use":"师父 là danh từ chỉ sư phụ, thầy; thường gặp trong 拜师父 (bái sư phụ).","err":"Đừng nhầm 师父 (sư phụ, thầy dạy nghề) với 老师 (thầy giáo, dạy học) — 师父 là thầy nghề, 老师 là thầy giáo." },
       { "han": "徒弟", "pinyin": "túdì", "vi": "đồ đệ; học trò", "col": "收徒弟", "ex": "师父收了一个徒弟。", "exv": "Sư phụ nhận một đồ đệ.","use":"徒弟 là danh từ chỉ đồ đệ, học trò; thường gặp trong 收徒弟 (nhận đồ đệ).","err":"Đừng nhầm 徒弟 (đồ đệ, học trò của sư phụ) với 学生 (học sinh, trò của thầy giáo) — 徒弟 là đồ đệ, 学生 là học sinh." },
-      { "han": "嘉宾", "pinyin": "jiābīn", "vi": "khách mời", "col": "特邀嘉宾", "ex": "他是今晚的特邀嘉宾。", "exv": "Anh ấy là khách mời đặc biệt tối nay.","use":"嘉宾 là danh từ chỉ khách mời; thường gặp trong 特邀嘉宾 (khách mời đặc biệt).","err":"Đừng nhầm 嘉宾 (khách mời, khách danh dự) với 客人 (khách, người đến chơi) — 嘉宾 là khách mời đặc biệt, 客人 là khách chung." }
+      { "han": "嘉宾", "pinyin": "jiābīn", "vi": "khách mời", "col": "特邀嘉宾", "ex": "他是今晚的特邀嘉宾。", "exv": "Anh ấy là khách mời đặc biệt tối nay.","use":"嘉宾 là danh từ chỉ khách mời; thường gặp trong 特邀嘉宾 (khách mời đặc biệt).","err":"Đừng nhầm 嘉宾 (khách mời, khách danh dự) với 客人 (khách, người đến chơi) — 嘉宾 là khách mời đặc biệt, 客人 là khách chung." },
+      { "han": "贵校", "pinyin": "guìxiào", "vi": "quý trường (cách gọi trang trọng trường của đối phương)", "col": "来到贵校", "ex": "很荣幸能来到贵校访问。", "exv": "Rất vinh hạnh được đến thăm quý trường.","use":"贵校 là cách gọi trang trọng trường của đối phương (quý trường); 贵 là tiền tố kính ngữ, gặp trong 贵公司 (quý công ty), 贵方 (quý vị/quý phía). Chỉ dùng cho trường của đối phương, không dùng cho trường của mình (trường mình nói 我们学校).","err":"Đừng dùng 你们学校 trong bài phát biểu trang trọng: 贵校 mới đúng ngữ vực kính ngữ; 你们学校 chỉ dùng trong giao tiếp thường ngày. Đừng dùng 贵校 để chỉ trường của chính mình." }
     ] },
   { "topic": "HSK6 — Y học cổ truyền và hiện đại", "hsk": "HSK6",
     "hskNote": "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.",
@@ -194000,7 +194004,7 @@ ZH_GRAMMAR.push.apply(ZH_GRAMMAR, [
   "hook": "“你看看这本书，试一试，很好玩。” — lặp động từ làm việc nhẹ nhàng, thử một chút rồi thôi.",
   "examples": [
    "你看看这张照片，多好看！(Nǐ kànkan zhè zhāng zhàopiàn, duō hǎokàn!) — Bạn xem thử tấm ảnh này, đẹp lắm!",
-   "他跑一跑就出汗了。(Tā pǎo yī pǎo jiù chū hàn le.) — Anh ấy chạy một lát là ra mồ hôi.",
+   "他跑一跑就出汗了。(Tā pǎo yi pǎo jiù chū hàn le.) — Anh ấy chạy một lát là ra mồ hôi.",
    "我们吃了饭，休息休息再走。(Wǒmen chī le fàn, xiūxi xiūxi zài zǒu.) — Chúng tôi ăn cơm xong, nghỉ một lát rồi đi.",
    "她笑了笑，没说话。(Tā xiào le xiào, méi shuō huà.) — Cô ấy cười một cái, không nói gì."
   ],
@@ -203474,7 +203478,7 @@ ZH_GRAMMAR.push.apply(ZH_GRAMMAR, [
    "我是真心喜欢这份工作的。(Wǒ shì zhēnxīn xǐhuan zhè fèn gōngzuò de.) — Tôi thật lòng thích công việc này.",
    "他是故意不告诉你的，不是忘了。(Tā shì gùyì bú gàosu nǐ de, bú shì wàng le.) — Anh ấy cố ý không nói cho bạn, không phải quên đâu.",
    "这件事我是不同意的，你别再说了。(Zhè jiàn shì wǒ shì bù tóngyì de, nǐ bié zài shuō le.) — Việc này tôi không đồng ý, bạn đừng nói nữa.",
-   "她是觉得这个办法很好，才决定试一试的。(Tā shì juéde zhège bànfǎ hěn hǎo, cái juédìng shì yī shì de.) — Cô ấy thấy cách này rất hay, mới quyết định thử một lần."
+   "她是觉得这个办法很好，才决定试一试的。(Tā shì juéde zhège bànfǎ hěn hǎo, cái juédìng shì yi shì de.) — Cô ấy thấy cách này rất hay, mới quyết định thử một lần."
   ],
   "speak": "我是真心喜欢这份工作的。他是故意不告诉你的，不是忘了。这件事我是不同意的，你别再说了。她是觉得这个办法很好，才决定试一试的。",
   "rule": "是……的 ở cấp này nhấn mạnh quan điểm, thái độ hay ý đồ của người nói, không phải thời gian hay địa điểm. Cấu trúc: chủ ngữ + 是 + cụm nói quan điểm/thái độ (真心喜欢, 故意不告诉, 不同意, 觉得…很好) + 的. Phần giữa 是 và 的 là điều được nhấn mạnh. Phủ định: 不是…的 hay 是不…的: 我是不同意的, 他不是忘了. Mẫu này hay dùng khi giải thích lý do hay làm rõ thái độ.",
@@ -261991,7 +261995,7 @@ var ZH_VOCAB_EXPAND_HSK79_B15 = [
     "ex": "听到这个消息，他情不自禁地笑了。",
     "exv": "Nghe tin này, anh ấy không nhịn được cười.",
     "use": "Thành ngữ, chỉ không kìm nén được cảm xúc hay hành động, tự nhiên bộc lộ ra; thường đi với động từ chỉ cười, khóc, hát.",
-    "err": "禁 ở đây đọc jīn, không đọc jìn như trong 禁止 (đã có trên web); 不 đọc bù theo dạng gốc trong từ điển (qíng bù zì jīn), đọc thành bú trong lời nói liền mạch theo biến điệu (不 trước âm thanh 4). Pinyin thẻ giữ qíngbúzìjīn theo CSV — chờ parent quyết giữ CSV hay đổi về bù theo từ điển."
+    "err": "禁 ở đây đọc jīn, không đọc jìn như trong 禁止 (đã có trên web); 不 đọc bù theo dạng gốc trong từ điển (qíng bù zì jīn), đọc thành bú trong lời nói liền mạch theo biến điệu (不 trước âm thanh 4). Pinyin thẻ giữ qíngbúzìjīn theo CSV và HSK大纲 (8715 7-9, viết qíngbúzìjīn) — đã quyết giữ ngày 29/12."
    },
    {
     "han": "情调",
@@ -304188,12 +304192,12 @@ ZH_SPEAK.push(
 { "sp": "A", "han": "我的看法是，这句话的核心是教育面前人人平等：不管你是贵族还是普通人，不管你有钱还是没钱，都有接受教育的权利。", "py": "Wǒ de kànfǎ shì, zhè jù huà de héxīn shì jiàoyù miànqián rénrén píngděng: bùguǎn nǐ shì guìzú háishi pǔtōng rén, bùguǎn nǐ yǒu qián háishi méi qián, dōu yǒu jiēshòu jiàoyù de quánlì.", "vi": "Quan điểm của tôi là cốt lõi của câu này là trước giáo dục ai cũng bình đẳng: dù bạn là quý tộc hay người thường, dù có tiền hay không có tiền, đều có quyền được học." },
 { "sp": "A", "han": "在今天看来，“有教无类”还有新的意义：教育不应该只给少数人，农村的孩子、打工者的孩子，也应该有好的学校、好的老师。", "py": "Zài jīntiān kàn lai, yǒu jiào wú lèi hái yǒu xīn de yìyì: jiàoyù bù yīnggāi zhǐ gěi shǎoshù rén, nóngcūn de háizi, dǎgōngzhě de háizi, yě yīnggāi yǒu hǎo de xuéxiào, hǎo de lǎoshī.", "vi": "Nhìn từ hôm nay, “hữu giáo vô loại” còn có ý nghĩa mới: giáo dục không nên chỉ dành cho số ít, trẻ em nông thôn, con của người lao động nhập cư cũng nên có trường tốt và thầy tốt." },
 { "sp": "A", "han": "当然，“有教无类”不是说教育没有差别：每个人的基础和兴趣不一样，老师还要根据不同的人，用不同的方法去教。", "py": "Dāngrán, yǒu jiào wú lèi bù shì shuō jiàoyù méiyǒu chābié: měi gè rén de jīchǔ hé xìngqù bù yī yàng, lǎoshī hái yào gēnjù bù tóng de rén, yòng bù tóng de fāngfǎ qù jiāo.", "vi": "Dĩ nhiên, “hữu giáo vô loại” không có nghĩa là giáo dục không có sự khác biệt: nền tảng và sở thích của mỗi người không giống nhau, thầy còn phải tùy từng người mà dùng phương pháp khác nhau để dạy." } ], "note": ZH_S7_NOTE_SPEAK },
-{ "id": "s7-speak-daibiaotuan-yanjiang", "stage": 7, "title": "Phát biểu: trưởng đoàn sinh viên thăm chính thức", "topic": "Trường học", "hook": "“很荣幸能来到你们学校访问” — bài phát biểu trang trọng bắt đầu bằng lời chào và lời cảm ơn.", "lines": [
-{ "sp": "A", "han": "尊敬的各位老师、各位同学，大家好。我是越南学生代表团的团长李明，很荣幸能来到你们学校访问。", "py": "Zūnjìng de gèwèi lǎoshī, gèwèi tóngxué, dàjiā hǎo. Wǒ shì Yuènán xuésheng dàibiǎotuán de tuánzhǎng Lǐ Míng, hěn róngxìng néng lái dào nǐmen xuéxiào fǎngwèn.", "vi": "Kính thưa các thầy cô, các bạn sinh viên, chào mọi người. Tôi là Lý Minh, trưởng đoàn đại diện sinh viên Việt Nam, rất vinh hạnh được đến thăm trường quý vị." },
-{ "sp": "A", "han": "这次访问，我们最想做的事，是和你们学校的同学们交朋友：一起上课，一起参加活动，互相了解彼此的学习和生活。", "py": "Zhè cì fǎngwèn, wǒmen zuì xiǎng zuò de shì, shì hé nǐmen xuéxiào de tóngxuémen jiāo péngyou: yī qǐ shàng kè, yī qǐ cānjiā huódòng, hùxiāng liǎojiě bǐcǐ de xuéxí hé shēnghuó.", "vi": "Chuyến thăm lần này, điều chúng tôi muốn làm nhất là kết bạn với các bạn sinh viên của trường: cùng nhau lên lớp, cùng tham gia hoạt động, tìm hiểu lẫn nhau về học tập và cuộc sống." },
+{ "id": "s7-speak-daibiaotuan-yanjiang", "stage": 7, "title": "Phát biểu: trưởng đoàn sinh viên thăm chính thức", "topic": "Trường học", "hook": "“很荣幸能来到贵校访问” — bài phát biểu trang trọng bắt đầu bằng lời chào và lời cảm ơn.", "lines": [
+{ "sp": "A", "han": "尊敬的各位老师、各位同学，大家好。我是越南学生代表团的团长李明，很荣幸能来到贵校访问。", "py": "Zūnjìng de gèwèi lǎoshī, gèwèi tóngxué, dàjiā hǎo. Wǒ shì Yuènán xuésheng dàibiǎotuán de tuánzhǎng Lǐ Míng, hěn róngxìng néng lái dào guì xiào fǎngwèn.", "vi": "Kính thưa các thầy cô, các bạn sinh viên, chào mọi người. Tôi là Lý Minh, trưởng đoàn đại diện sinh viên Việt Nam, rất vinh hạnh được đến thăm trường quý vị." },
+{ "sp": "A", "han": "这次访问，我们最想做的事，是和贵校的同学们交朋友：一起上课，一起参加活动，互相了解彼此的学习和生活。", "py": "Zhè cì fǎngwèn, wǒmen zuì xiǎng zuò de shì, shì hé guì xiào de tóngxuémen jiāo péngyou: yī qǐ shàng kè, yī qǐ cānjiā huódòng, hùxiāng liǎojiě bǐcǐ de xuéxí hé shēnghuó.", "vi": "Chuyến thăm lần này, điều chúng tôi muốn làm nhất là kết bạn với các bạn sinh viên của trường: cùng nhau lên lớp, cùng tham gia hoạt động, tìm hiểu lẫn nhau về học tập và cuộc sống." },
 { "sp": "A", "han": "在越南，我们也在学习中文，了解中国文化；来到中国以后，我们更想亲眼看一看、亲身感受一下真实的中国大学生活。", "py": "Zài Yuènán, wǒmen yě zài xuéxí Zhōngwén, liǎojiě Zhōngguó wénhuà; lái dào Zhōngguó yǐhòu, wǒmen gèng xiǎng qīnyǎn kàn yi kàn, qīnshēn gǎnshòu yī xià zhēnshí de Zhōngguó dàxué shēnghuó.", "vi": "Ở Việt Nam, chúng tôi cũng đang học tiếng Trung và tìm hiểu văn hóa Trung Quốc; sau khi đến Trung Quốc, chúng tôi càng muốn tận mắt nhìn và tự mình cảm nhận cuộc sống đại học thực sự ở Trung Quốc." },
 { "sp": "A", "han": "我希望，这次访问不只是一次短暂的见面，而是一个长久友谊的开始：回去以后，我们两个学校的学生还能继续联系、互相帮助。", "py": "Wǒ xīwàng, zhè cì fǎngwèn bù zhǐ shì yī cì duǎnzàn de jiànmiàn, ér shì yī gè chángjiǔ yǒuyì de kāishǐ: huíqu yǐhòu, wǒmen liǎng gè xuéxiào de xuésheng hái néng jìxù liánxì, hùxiāng bāngzhù.", "vi": "Tôi hy vọng chuyến thăm lần này không chỉ là một lần gặp gỡ ngắn ngủi mà là khởi đầu của một tình bạn lâu dài: sau khi về nước, sinh viên hai trường vẫn có thể tiếp tục liên lạc và giúp đỡ lẫn nhau." },
-{ "sp": "A", "han": "最后，我代表全体团员，向你们学校的热情接待表示衷心的感谢。谢谢大家！", "py": "Zuìhòu, wǒ dàibiǎo quántǐ tuányuán, xiàng nǐmen xuéxiào de rèqíng jiēdài biǎoshì zhōngxīn de gǎnxiè. Xièxie dàjiā!", "vi": "Cuối cùng, thay mặt toàn thể đoàn, tôi xin bày tỏ lòng cảm ơn chân thành trước sự đón tiếp nồng nhiệt của nhà trường. Cảm ơn mọi người!" } ], "note": ZH_S7_NOTE_SPEAK },
+{ "sp": "A", "han": "最后，我代表全体团员，向贵校的热情接待表示衷心的感谢。谢谢大家！", "py": "Zuìhòu, wǒ dàibiǎo quántǐ tuányuán, xiàng guì xiào de rèqíng jiēdài biǎoshì zhōngxīn de gǎnxiè. Xièxie dàjiā!", "vi": "Cuối cùng, thay mặt toàn thể đoàn, tôi xin bày tỏ lòng cảm ơn chân thành trước sự đón tiếp nồng nhiệt của nhà trường. Cảm ơn mọi người!" } ], "note": ZH_S7_NOTE_SPEAK },
 { "id": "s7-speak-xianjin-cailiao", "stage": 7, "title": "Giới thiệu: vật liệu tiên tiến và công nghệ truyền thông mạng", "topic": "Khoa học", "hook": "“它们看起来是两个领域，其实关系很密切” — giới thiệu hai công nghệ bắt đầu bằng mối liên hệ giữa chúng.", "lines": [
 { "sp": "A", "han": "今天我想介绍两项新技术：先进材料和网络通信技术。它们看起来是两个领域，其实关系很密切。", "py": "Jīntiān wǒ xiǎng jièshào liǎng xiàng xīn jìshù: xiānjìn cáiliào hé wǎngluò tōngxìn jìshù. Tāmen kàn qǐ lai shì liǎng gè lǐngyù, qíshí guānxi hěn mìqiè.", "vi": "Hôm nay tôi muốn giới thiệu hai công nghệ mới: vật liệu tiên tiến và công nghệ truyền thông mạng. Trông chúng như hai lĩnh vực khác nhau, nhưng thực ra quan hệ rất chặt chẽ." },
 { "sp": "A", "han": "先说先进材料：比如石墨烯，它只有一层原子那么厚，却比钢铁还要结实，导电也特别好。二〇一〇年，发现石墨烯的两位科学家获得了诺贝尔物理学奖。", "py": "Xiān shuō xiānjìn cáiliào: bǐrú shímòxī, tā zhǐ yǒu yī céng yuánzǐ nàme hòu, què bǐ gāngtiě hái yào jiēshi, dǎodiàn yě tèbié hǎo. Èr líng yī líng nián, fāxiàn shímòxī de liǎng wèi kēxuéjiā huòdé le Nuòbèi ěr wùlǐxué jiǎng.", "vi": "Nói vật liệu tiên tiến trước: ví dụ graphene, nó chỉ dày bằng một lớp nguyên tử mà lại bền hơn thép, dẫn điện cũng đặc biệt tốt. Năm 2010, hai nhà khoa học phát hiện ra graphene đã nhận giải Nobel Vật lý." },
@@ -304463,8 +304467,8 @@ ZH_TRANSLATE.push(
   "topics": ["企业运营", "产业发展"],
   "sourceLang": "vi",
   "source": "Công ty Gốm sứ Cảnh Đức Trấn là một doanh nghiệp lâu đời ở tỉnh Giang Tây, Trung Quốc, nổi tiếng với nghề làm gốm sứ truyền thống có lịch sử hơn một nghìn năm. Quy trình sản xuất gốm sứ ở đây gồm nhiều công đoạn. Trước hết, thợ gốm chọn đất sét trắng mịn, nhào kỹ rồi tạo hình trên bàn xoay. Sau khi phơi khô, sản phẩm mộc được vẽ hoa văn bằng màu xanh coban, rồi tráng một lớp men trong suốt. Tiếp theo, sản phẩm được đưa vào lò nung ở nhiệt độ hơn 1.300 độ C trong nhiều giờ. Khi ra khỏi lò, mỗi sản phẩm được kiểm tra kỹ: chỉ những sản phẩm có màu men đều và không bị nứt mới được đóng gói xuất xưởng. Ngoài sản xuất, công ty còn quản lý chuỗi cửa hàng bán lẻ và nhận đặt hàng theo yêu cầu riêng của khách. Nhờ giữ vững chất lượng, sản phẩm của công ty đã có mặt ở nhiều nước trên thế giới.",
-  "model": "景德镇陶瓷公司是江西一家历史悠久的企业，以一千多年传统制作瓷器的工艺闻名，生产流程有多个环节。陶瓷工人挑选细白做瓷器的土，揉好后在转盘上成型；晾干后，素坯用钴蓝色画花纹，再上透明釉；产品送进窑，在一千三百多摄氏度下烧几个小时。出窑后，每件产品都要检查，只有釉色均匀、无裂口的产品才能包装出厂。除了生产，公司还管理零售店，接受客户定制。因为坚持质量，公司产品已销往世界许多国家。",
-  "modelPy": "Jǐngdézhèn Táocí Gōngsī shì Jiāngxī yī jiā lìshǐ yōujiǔ de qǐyè， yǐ yīqiān duō nián chuántǒng zhìzuò cíqì de gōngyì wénmíng， shēngchǎn liúchéng yǒu duō gè huánjié。 Táocí gōngrén tiāoxuǎn xì bái zuò cíqì de tǔ， róu hǎo hòu zài zhuànpán shàng chéngxíng； liànggān hòu， sùpī yòng gǔlán sè huà huāwén， zài shàng tòumíng yòu； chǎnpǐn sòng jìn yáo， zài yīqiān sānbǎi duō shèshìdù xià shāo jǐ ge xiǎoshí。 Chū yáo hòu， měi jiàn chǎnpǐn dōu yào jiǎnchá， zhǐyǒu yòusè jūnyún、 wú lièkǒu de chǎnpǐn cáinéng bāozhuāng chūchǎng。 Chúle shēngchǎn， gōngsī hái guǎnlǐ língshòu diàn， jiēshòu kèhù dìngzhì。 Yīnwèi jiānchí zhìliàng， gōngsī chǎnpǐn yǐ xiāo wǎng shìjiè xǔduō guójiā。",
+  "model": "景德镇陶瓷公司是江西一家历史悠久的企业，以一千多年传统制瓷的工艺闻名，生产流程有多个环节。陶工挑选细白瓷土，揉好后在转盘上成型；晾干后，素坯用钴蓝色画花纹，再上透明釉；产品送进窑，在一千三百多摄氏度下烧几个小时。出窑后，每件产品都要检查，只有釉色均匀、无裂口的产品才能包装出厂。除了生产，公司还管理零售店，接受客户定制。因为坚持质量，公司产品已销往世界许多国家。",
+  "modelPy": "Jǐngdézhèn Táocí Gōngsī shì Jiāngxī yī jiā lìshǐ yōujiǔ de qǐyè， yǐ yīqiān duō nián chuántǒng zhìcí de gōngyì wénmíng， shēngchǎn liúchéng yǒu duō gè huánjié。 Táogōng tiāoxuǎn xì bái cítǔ， róu hǎo hòu zài zhuànpán shàng chéngxíng； liànggān hòu， sùpī yòng gǔlán sè huà huāwén， zài shàng tòumíng yòu； chǎnpǐn sòng jìn yáo， zài yīqiān sānbǎi duō shèshìdù xià shāo jǐ ge xiǎoshí。 Chū yáo hòu， měi jiàn chǎnpǐn dōu yào jiǎnchá， zhǐyǒu yòusè jūnyún、 wú lièkǒu de chǎnpǐn cáinéng bāozhuāng chūchǎng。 Chúle shēngchǎn， gōngsī hái guǎnlǐ língshòu diàn， jiēshòu kèhù dìngzhì。 Yīnwèi jiānchí zhìliàng， gōngsī chǎnpǐn yǐ xiāo wǎng shìjiè xǔduō guójiā。",
   "analysis": "Điểm khó: (1) 'gốm sứ Cảnh Đức Trấn' → 景德镇陶瓷 (tên địa danh + ngành nghề); (2) 'sản phẩm mộc' → 素坯 (thuật ngữ nghề gốm: sản phẩm chưa tráng men); (3) 'màu xanh coban' → 钴蓝色 (钴 là coban); (4) 'tráng men' → 上透明釉; (5) 'đóng gói xuất xưởng' → 包装出厂. Nguồn: nghề gốm Cảnh Đức Trấn nổi tiếng từ thời Tống (được đặt tên năm 1004, hơn 1.000 năm lịch sử); gốm sứ nung ở nhiệt độ hơn 1.300°C; kỹ thuật vẽ men xanh coban dưới men (青花) là đặc trưng của Cảnh Đức Trấn. Bản dịch mẫu chỉ là mẫu, không phải đáp án duy nhất.",
   "rubric": "Chấm theo 3 tiêu chí, tổng 100: (1) 准确 40 điểm — dịch đúng và đủ ý gốc, không bỏ sót, không thêm ý, số liệu và tên riêng đúng; (2) 流畅 30 điểm — câu văn tiếng Trung tự nhiên, đúng ngữ pháp, chuyển ý mượt; (3) 用词 30 điểm — dùng đúng thuật ngữ (景德镇、素坯、钴蓝色、上透明釉、包装出厂), từ ngữ phù hợp văn phong. Rubric do web tự đặt (đề mẫu chính thức không kèm thang chấm); điểm chỉ để tham khảo.",
   "note": "Dạng kỹ năng Dịch HSK 7–9 (dịch Việt → Trung; ~17 phút/bài tham khảo). Ngôn ngữ nguồn ĐÃ XÁC MINH: thí sinh Việt được chọn tiếng Việt lúc đăng ký (thông báo chính thức CTI/CLEC 2022); nên xác nhận lại với điểm thi khi đăng ký kỳ 2027. Bản dịch mẫu chỉ là mẫu, không phải đáp án duy nhất. Tự chấm theo rubric; không chấm điểm tự động." }
@@ -304595,7 +304599,7 @@ ZH_TRANSLATE.push(
   "title": "Dịch viết: Chủ nghĩa hậu hiện đại",
   "topic": "Triết học / Văn hóa",
   "task": "NV24",
-  "topics": ["不同艺术形式的特点和作品欣赏"],
+  "topics": [],
   "sourceLang": "vi",
   "source": "Chủ nghĩa hậu hiện đại là một trào lưu tư tưởng quan trọng của thế kỷ hai mươi. Khác với chủ nghĩa hiện đại luôn tìm kiếm những quy luật chung và chân lý phổ quát, chủ nghĩa hậu hiện đại cho rằng không có một chân lý duy nhất, mọi kiến thức đều gắn với bối cảnh văn hóa và lịch sử cụ thể. Trong văn học và nghệ thuật, trào lưu này thể hiện ở việc phá vỡ các thể loại truyền thống, kết hợp nhiều phong cách khác nhau và coi trọng tiếng nói của những nhóm người từng bị coi là bên lề xã hội. Nhiều nhà phê bình cho rằng chủ nghĩa hậu hiện đại giúp chúng ta nhìn nhận thế giới một cách đa dạng và cởi mở hơn, nhưng cũng có người phê bình rằng nó làm cho các giá trị trở nên mơ hồ và khó đánh giá.",
   "model": "后现代主义是二十世纪重要的思想潮流。与现代主义不同，现代主义总是寻找普遍规律和普遍真理，后现代主义认为不存在唯一的真理，一切知识都与具体文化和历史背景联系在一起。在文学艺术中，这一潮流表现为打破传统体裁、结合多种风格，重视曾经被视为社会边缘群体的声音。许多评论家认为，后现代主义帮助我们以更多样、开放的眼光看待世界，但也有人批评它让价值观念变得模糊、难以评价。",
@@ -304798,14 +304802,14 @@ ZH_TRANSLATE.push(
   "timeLimit": "mỗi lượt ~1 phút; cả tình huống ~5 phút",
   "setting": "Trong chuyến thăm chính thức một trường đại học Trung Quốc, trưởng đoàn sinh viên Việt Nam phát biểu chào mừng và trao đổi về hợp tác giao lưu; đại diện trường Trung Quốc đáp lời. Người học phiên dịch bài phát biểu của trưởng đoàn sang tiếng Trung. Tình huống gồm 6 lượt đối thoại. 在正式访问一所中国大学期间，越南学生代表团团长发表讲话并就交流合作进行沟通，中方代表作出回应。学习者把团长的讲话口译成汉语。情景共6轮对话。",
   "turns": [
-    { "sp": "Trưởng đoàn Việt", "vi": "Kính thưa thầy hiệu trưởng, thưa các thầy cô và các bạn sinh viên Trung Quốc, thay mặt đoàn sinh viên Việt Nam, tôi xin gửi lời chào trân trọng nhất và lời cảm ơn chân thành nhất tới quý trường đã đón tiếp chúng tôi nồng nhiệt trong chuyến thăm chính thức này.", "model": "尊敬的校长、各位老师、各位中国同学，我代表越南学生代表团，向你们学校表示最真诚的问候和最衷心的感谢，感谢你们学校热情接待我们这次正式访问。", "modelPy": "Zūnjìng de xiàozhǎng, gè wèi lǎoshī, gè wèi Zhōngguó tóngxué, wǒ dàibiǎo Yuènán xuésheng dàibiǎotuán, xiàng nǐmen xuéxiào biǎoshì zuì zhēnchéng de wènhòu hé zuì zhōngxīn de gǎnxiè, gǎnxiè nǐmen xuéxiào rèqíng jiēdài wǒmen zhè cì zhèngshì fǎngwèn." },
+    { "sp": "Trưởng đoàn Việt", "vi": "Kính thưa thầy hiệu trưởng, thưa các thầy cô và các bạn sinh viên Trung Quốc, thay mặt đoàn sinh viên Việt Nam, tôi xin gửi lời chào trân trọng nhất và lời cảm ơn chân thành nhất tới quý trường đã đón tiếp chúng tôi nồng nhiệt trong chuyến thăm chính thức này.", "model": "尊敬的校长、各位老师、各位中国同学，我代表越南学生代表团，向贵校表示最真诚的问候和最衷心的感谢，感谢贵校热情接待我们这次正式访问。", "modelPy": "Zūnjìng de xiàozhǎng, gè wèi lǎoshī, gè wèi Zhōngguó tóngxué, wǒ dàibiǎo Yuènán xuésheng dàibiǎotuán, xiàng guì xiào biǎoshì zuì zhēnchéng de wènhòu hé zuì zhōngxīn de gǎnxiè, gǎnxiè guì xiào rèqíng jiēdài wǒmen zhè cì zhèngshì fǎngwèn." },
     { "sp": "Đại diện trường Trung", "zh": "欢迎越南学生代表团来到我们学校！我们学校和越南的几所大学已经合作很多年了，有很多越南留学生在这里学习。希望这次访问能让大家互相了解，加深友谊。", "zhPy": "Huānyíng Yuènán xuésheng dàibiǎotuán lái dào wǒmen xuéxiào! Wǒmen xuéxiào hé Yuènán de jǐ suǒ dàxué yǐjīng hézuò hěn duō nián le, yǒu hěn duō Yuènán liúxuésheng zài zhèlǐ xuéxí. Xīwàng zhè cì fǎngwèn néng ràng dàjiā hùxiāng liǎojiě, jiāshēn yǒuyì.", "vi": "Hoan nghênh đoàn sinh viên Việt Nam đến thăm trường chúng tôi! Trường chúng tôi và một số trường đại học của Việt Nam đã hợp tác nhiều năm, có nhiều lưu học sinh Việt Nam đang học tập tại đây. Hy vọng chuyến thăm lần này giúp mọi người hiểu nhau hơn, thắt chặt tình bạn." },
-    { "sp": "Trưởng đoàn Việt", "vi": "Trong chuyến thăm này, chúng tôi mong được tìm hiểu về mô hình đào tạo và đời sống sinh viên của quý trường, đặc biệt là chương trình giao lưu sinh viên quốc tế. Chúng tôi tin rằng chuyến thăm sẽ mở ra nhiều cơ hội hợp tác mới giữa sinh viên hai nước.", "model": "在这次访问中，我们希望了解你们学校的人才培养模式和学生的校园生活，特别是国际学生交流项目。我们相信，这次访问会为两国学生开辟更多新的合作机会。", "modelPy": "Zài zhè cì fǎngwèn zhōng, wǒmen xīwàng liǎojiě nǐmen xuéxiào de réncái péiyǎng móshì hé xuésheng de xiàoyuán shēnghuó, tèbié shì guójì xuésheng jiāoliú xiàngmù. Wǒmen xiāngxìn, zhè cì fǎngwèn huì wèi liǎng guó xuésheng kāipì gèng duō xīn de hézuò jīhuì." },
+    { "sp": "Trưởng đoàn Việt", "vi": "Trong chuyến thăm này, chúng tôi mong được tìm hiểu về mô hình đào tạo và đời sống sinh viên của quý trường, đặc biệt là chương trình giao lưu sinh viên quốc tế. Chúng tôi tin rằng chuyến thăm sẽ mở ra nhiều cơ hội hợp tác mới giữa sinh viên hai nước.", "model": "在这次访问中，我们希望了解贵校的人才培养模式和学生的校园生活，特别是国际学生交流项目。我们相信，这次访问会为两国学生开辟更多新的合作机会。", "modelPy": "Zài zhè cì fǎngwèn zhōng, wǒmen xīwàng liǎojiě guì xiào de réncái péiyǎng móshì hé xuésheng de xiàoyuán shēnghuó, tèbié shì guójì xuésheng jiāoliú xiàngmù. Wǒmen xiāngxìn, zhè cì fǎngwèn huì wèi liǎng guó xuésheng kāipì gèng duō xīn de hézuò jīhuì." },
     { "sp": "Đại diện trường Trung", "zh": "我们已经为大家安排了参观校园、去听老师讲课和座谈交流等活动。明天上午，大家可以去听一堂中国文学课，下午和我们的学生一起参加社团活动。", "zhPy": "Wǒmen yǐjīng wèi dàjiā ānpáile cānguān xiàoyuán, qù tīng lǎoshī jiǎngkè hé zuòtán jiāoliú děng huódòng. Míngtiān shàngwǔ, dàjiā kěyǐ qù tīng yī táng Zhōngguó wénxué kè, xiàwǔ hé wǒmen de xuésheng yīqǐ cānjiā shètuán huódòng.", "vi": "Chúng tôi đã sắp xếp cho đoàn các hoạt động tham quan khuôn viên trường, dự thính giờ học và tọa đàm giao lưu. Sáng mai, đoàn có thể đến nghe một tiết văn học Trung Quốc, buổi chiều cùng sinh viên của chúng tôi tham gia hoạt động câu lạc bộ." },
     { "sp": "Trưởng đoàn Việt", "vi": "Chúng tôi rất mong chờ các hoạt động này. Nhân dịp này, tôi cũng xin mời các bạn sinh viên Trung Quốc sang thăm trường chúng tôi vào năm sau, để hai bên tiếp tục giao lưu và học hỏi lẫn nhau.", "model": "我们非常期待这些活动。借这个机会，我也邀请中国同学明年到我们学校访问，让双方继续交流，互相学习。", "modelPy": "Wǒmen fēicháng qīdài zhèxiē huódòng. Jiè zhège jīhuì, wǒ yě yāoqǐng Zhōngguó tóngxué míngnián dào wǒmen xuéxiào fǎngwèn, ràng shuāngfāng jìxù jiāoliú, hùxiāng xuéxí." },
     { "sp": "Đại diện trường Trung", "zh": "谢谢您的邀请，我们一定认真考虑。最后，我代表学校祝代表团在中国的访问一切顺利，也祝两国学生的友谊越来越深厚！", "zhPy": "Xièxie nín de yāoqǐng, wǒmen yīdìng rènzhēn kǎolǜ. Zuìhòu, wǒ dàibiǎo xuéxiào zhù dàibiǎotuán zài Zhōngguó de fǎngwèn yīqiè shùnlì, yě zhù liǎng guó xuésheng de yǒuyì yuè lái yuè shēnhòu!", "vi": "Cảm ơn lời mời của anh/chị, chúng tôi nhất định sẽ xem xét nghiêm túc. Cuối cùng, thay mặt nhà trường, tôi chúc đoàn chuyến thăm Trung Quốc mọi việc thuận lợi, và chúc tình bạn giữa sinh viên hai nước ngày càng sâu đậm!" }
   ],
-  "analysis": "Điểm khó: (1) lời chào trang trọng: 尊敬的…… / 我代表……向你们学校表示……; (2) 'chuyến thăm chính thức' → 正式访问; (3) đón tiếp nồng nhiệt → 热情接待; (4) 'mở ra cơ hội hợp tác' → 开辟……合作机会; (5) cách kết thúc trang trọng: 祝……一切顺利 / 祝……友谊越来越深厚; (6) mô hình đào tạo → 人才培养模式. Phiên dịch cần nói liền mạch, không cần dịch từng chữ. Bản dịch mẫu chỉ là mẫu, không phải đáp án duy nhất.",
+  "analysis": "Điểm khó: (1) lời chào trang trọng: 尊敬的…… / 我代表……向贵校表示……; (2) 'chuyến thăm chính thức' → 正式访问; (3) đón tiếp nồng nhiệt → 热情接待; (4) 'mở ra cơ hội hợp tác' → 开辟……合作机会; (5) cách kết thúc trang trọng: 祝……一切顺利 / 祝……友谊越来越深厚; (6) mô hình đào tạo → 人才培养模式. Phiên dịch cần nói liền mạch, không cần dịch từng chữ. Bản dịch mẫu chỉ là mẫu, không phải đáp án duy nhất.",
   "rubric": "Chấm theo 3 tiêu chí, tổng 100: (1) 准确 40 điểm — dịch đúng và đủ ý gốc, không bỏ sót ý chính; (2) 流畅 30 điểm — nói liền mạch, không ngập ngừng quá nhiều, phát âm rõ ràng; (3) 用词 30 điểm — dùng đúng thuật ngữ (正式访问、热情接待、代表团、开辟合作机会), từ ngữ phù hợp. Rubric do web tự đặt (đề mẫu chính thức không kèm thang chấm); điểm chỉ để tham khảo.",
   "note": "Dạng kỹ năng Phiên dịch HSK 7–9 (chỉ dịch chiều Việt → Trung; lời thoại phía Trung cho sẵn để theo dõi tình huống). Ngôn ngữ nguồn ĐÃ XÁC MINH: thí sinh Việt được chọn tiếng Việt lúc đăng ký (thông báo chính thức CTI/CLEC 2022); nên xác nhận lại với điểm thi khi đăng ký kỳ 2027. Tự chấm theo rubric; không chấm điểm tự động." }
 );
@@ -305622,7 +305626,7 @@ ZH_STROKES.push({ han: "虏", py: "lǔ", vi: "tù binh; bắt làm tù binh", sr
 ZH_STROKES.push({ han: "虐", py: "nüè", vi: "ngược đãi; hành hạ", src: "Từ HSK7: 虐待 (nüèdài — ngược đãi; hành hạ, đối xử tàn tệ)", note: "", st: ["竖", "横", "横钩", "撇", "横", "竖弯钩", "横", "竖折", "横"], d: ["M50,10 L54,13 L52,28", "M56,19 L72,17", "M35,34 L75,27 L78,30 L71,38", "M29,29 L32,35 L28,61 L12,90", "M38,46 L65,43", "M48,34 L54,54 L71,52 L71,43", "M47,67 L71,63", "M41,62 L43,87 L78,86", "M30,76 L88,73"] });
 ZH_STROKES.push({ han: "虔", py: "qián", vi: "thành kính; sùng kính", src: "Từ HSK7: 虔诚 (qiánchéng — thành kính; sùng kính; chân thành (với tôn giáo, tín ngưỡng))", note: "", st: ["竖", "横", "横钩", "撇", "横", "竖弯钩", "点", "横", "撇", "捺"], d: ["M48,10 L50,26", "M54,19 L69,17", "M32,33 L76,27 Q81,26 70,35", "M25,28 Q33,61 12,88", "M36,42 L65,39", "M48,31 L53,48 L72,47 L72,40", "M47,52 L55,58", "M35,65 L76,61", "M57,64 L60,67 L51,81 L41,87 L29,87", "M41,70 Q60,91 88,90"] });
 ZH_STROKES.push({ han: "虾", py: "xiā", vi: "tôm", src: "Từ HSK7: 虾 (xiā — tôm)", note: "Chữ 虾 còn đọc há; trong từ 虾 đọc xiā.", st: ["竖", "横折", "横", "竖", "提", "点", "横", "竖", "点"], d: ["M12,37 L19,56", "M17,37 L41,33 L44,36 L39,46", "M20,53 L43,49", "M25,12 L30,16 L27,65", "M10,71 L15,73 L40,64", "M38,57 L45,69", "M45,24 L90,20", "M63,26 L64,88", "M69,42 L88,57"] });
-ZH_STROKES.push({ han: "蚀", py: "shí", vi: "ăn mòn; mục nát", src: "Từ HSK7: 腐蚀 (fǔshí — ăn mòn; làm mục nát (do hóa chất); (nghĩa bóng) làm tha hóa)", note: "", st: ["撇", "横折", "竖提", "竖", "横折", "横", "竖", "提", "点"], d: ["M31,15 L35,20 L32,27 L10,60", "M29,37 L44,36 L37,49", "M27,49 L30,80 L44,72", "M48,45 L55,66", "M53,45 L81,41 L84,44 Q89,49 77,56", "M57,64 L82,59", "M62,16 L68,24 L65,78", "M46,83 Q66,86 83,76", "M81,68 L90,85"] });
+ZH_STROKES.push({ han: "蚀", py: "shí", vi: "ăn mòn; mục nát", src: "Từ HSK7: 腐蚀 (fǔshí — ăn mòn; làm mục nát (do hóa chất); (nghĩa bóng) làm tha hóa)", note: "", st: ["撇", "横钩", "竖提", "竖", "横折", "横", "竖", "提", "点"], d: ["M31,15 L35,20 L32,27 L10,60", "M29,37 L44,36 L37,49", "M27,49 L30,80 L44,72", "M48,45 L55,66", "M53,45 L81,41 L84,44 Q89,49 77,56", "M57,64 L82,59", "M62,16 L68,24 L65,78", "M46,83 Q66,86 83,76", "M81,68 L90,85"] });
 ZH_STROKES.push({ han: "蚊", py: "wén", vi: "muỗi", src: "Từ HSK7: 蚊帐 (wénzhàng — màn chống muỗi; mùng)", note: "", st: ["竖", "横折", "横", "竖", "提", "点", "点", "横", "撇", "捺"], d: ["M12,41 L19,57", "M17,40 L37,37 L40,40 L36,48", "M20,55 L40,52", "M24,18 L28,21 L26,66", "M10,72 L36,65", "M35,58 L41,68", "M56,17 L67,26", "M47,40 L80,35", "M62,42 L65,51 L60,67 L35,81", "M46,50 Q59,78 90,83"] });
 ZH_STROKES.push({ han: "蛀", py: "zhù", vi: "mọt; sâu răng", src: "Từ HSK7: 蛀牙 (zhùyá — răng sâu; sâu răng)", note: "", st: ["竖", "横折", "横", "竖", "提", "点", "点", "横", "横", "竖", "横"], d: ["M12,44 L18,63", "M17,47 L36,40 L41,43 L36,53", "M20,60 L40,56", "M23,19 L28,22 L26,72", "M10,77 L15,79 L38,70", "M36,63 L43,73", "M55,16 L66,26", "M49,43 L79,38", "M49,62 L76,58", "M59,45 L60,78", "M39,83 L90,81"] });
 ZH_STROKES.push({ han: "蛮", py: "mán", vi: "dã man; man rợ", src: "Từ HSK7: 野蛮 (yěmán — dã man; man rợ, không văn minh)", note: "", st: ["点", "横", "竖", "竖", "撇", "点", "竖", "横折", "横", "竖", "横", "点"], d: ["M44,10 L54,17", "M15,26 L85,23", "M39,27 L40,49", "M54,25 L57,49", "M31,34 L21,46", "M66,32 L78,45", "M29,57 L36,74", "M35,58 L63,54 L66,58 L61,65", "M38,70 L67,69", "M45,48 L50,52 L47,80", "M23,84 L28,87 L65,80", "M63,73 L74,90"] });
@@ -305665,7 +305669,7 @@ ZH_STROKES.push({ han: "豚", py: "tún", vi: "lợn con; cá heo", src: "Từ H
 ZH_STROKES.push({ han: "豹", py: "bào", vi: "báo (động vật)", src: "Từ HSK7: 豹 (bào — báo (động vật))", note: "", st: ["撇", "点", "点", "撇", "弯钩", "撇", "撇", "撇", "横折钩", "点"], d: ["M41,10 L43,14 L24,27", "M16,34 L22,39", "M28,27 L34,32", "M52,30 L47,29 L14,50", "M28,46 L40,58 L42,75 L35,90 L25,84", "M30,49 L28,55 L14,64", "M36,58 Q30,76 13,82", "M66,10 L70,15 L67,21 L46,50", "M57,41 L80,37 L87,40 L79,85 L74,90 L63,83", "M55,55 L66,65"] });
 ZH_STROKES.push({ han: "贞", py: "zhēn", vi: "trung trinh; chung thủy", src: "Từ HSK7: 忠贞 (zhōngzhēn — trung trinh; chung thủy; một lòng một dạ)", note: "", st: ["竖", "横", "竖", "横折", "撇", "点"], d: ["M49,10 L50,32", "M55,21 L71,17", "M33,32 Q40,51 35,70", "M38,34 L68,33 L68,70", "M47,43 L52,47 L50,69 L40,83 L26,88", "M60,73 L74,90"] });
 ZH_STROKES.push({ han: "贤", py: "xián", vi: "hiền đức; thánh hiền", src: "Từ HSK7: 圣贤 (shèngxián — thánh hiền; bậc thánh hiền)", note: "", st: ["竖", "竖", "横撇", "捺", "竖", "横折", "撇", "点"], d: ["M15,18 L19,41", "M28,10 L32,42", "M43,13 L64,12 L57,28 L39,37", "M42,20 Q59,41 85,40", "M26,46 L28,73", "M31,48 L55,45 L57,73", "M37,52 L42,57 L37,80 L15,90", "M48,76 L64,90"] });
-ZH_STROKES.push({ han: "贩", py: "fàn", vi: "buôn bán", src: "Từ HSK7: 贩卖 (fànmài — bán; buôn bán (thường là bán lẻ, bán rong))", note: "", st: ["竖", "横折", "撇", "点", "撇", "撇", "横折", "捺"], d: ["M15,22 L16,61", "M20,25 L32,21 L36,25 L35,59", "M23,32 L27,36 L25,61 L10,78", "M27,61 L34,68", "M76,20 L54,26", "M46,25 L50,29 L47,55 L34,81", "M52,46 L71,43 L62,68 L43,78", "M52,53 Q64,76 90,80"] });
+ZH_STROKES.push({ han: "贩", py: "fàn", vi: "buôn bán", src: "Từ HSK7: 贩卖 (fànmài — bán; buôn bán (thường là bán lẻ, bán rong))", note: "", st: ["竖", "横折", "撇", "点", "撇", "撇", "横撇", "捺"], d: ["M15,22 L16,61", "M20,25 L32,21 L36,25 L35,59", "M23,32 L27,36 L25,61 L10,78", "M27,61 L34,68", "M76,20 L54,26", "M46,25 L50,29 L47,55 L34,81", "M52,46 L71,43 L62,68 L43,78", "M52,53 Q64,76 90,80"] });
 ZH_STROKES.push({ han: "贪", py: "tān", vi: "tham lam; tham", src: "Từ HSK7: 贪 (tān — tham lam; tham)", note: "", st: ["撇", "捺", "点", "横折", "竖", "横折", "撇", "点"], d: ["M45,10 L47,14 L36,28 L12,43", "M49,17 Q64,35 88,36", "M44,27 L50,31", "M33,40 L53,37 L48,49", "M33,51 L35,76", "M37,52 L58,50 L59,74", "M43,56 L48,61 L43,80 L23,89", "M52,78 L67,90"] });
 ZH_STROKES.push({ han: "贬", py: "biǎn", vi: "chê bai; hạ thấp", src: "Từ HSK7: 褒贬 (bāobiǎn — khen chê; bình phẩm)", note: "", st: ["竖", "横折", "撇", "点", "撇", "点", "横撇", "捺"], d: ["M15,23 L18,63", "M20,26 L33,22 L37,25 L36,60", "M23,33 L27,36 L25,63 L20,74 L10,81", "M31,68 L37,76", "M73,20 L66,19 L46,31", "M53,33 L61,39", "M44,48 L73,44 L48,65", "M38,66 Q62,82 90,76"] });
 ZH_STROKES.push({ han: "贮", py: "zhù", vi: "cất trữ; tích trữ", src: "Từ HSK7: 贮藏 (zhùcáng — cất trữ; tích trữ; để dành)", note: "", st: ["竖", "横折", "撇", "点", "点", "点", "横折", "横"], d: ["M14,20 Q22,42 16,65", "M20,21 L40,22 L39,63", "M25,30 L29,34 L26,68 L20,81 L10,87", "M33,70 L44,82", "M61,13 L72,23", "M49,32 L48,48", "M54,34 L85,31 L88,35 L79,44", "M49,70 L90,69"] });
@@ -305783,13 +305787,13 @@ ZH_STROKES.push({ han: "颠", py: "diān", vi: "đỉnh; đảo lộn; xóc nả
 ZH_STROKES.push({ han: "颤", py: "chàn", vi: "run rẩy", src: "Từ HSK7: 颤抖 (chàndǒu — run rẩy; run lên)", note: "", st: ["点", "横", "竖", "横折", "竖", "横折", "横", "横", "竖", "横折", "横", "横", "提", "横", "撇", "竖", "横折", "撇", "点"], d: ["M32,10 L42,17", "M14,27 L52,23", "M16,35 L24,57", "M21,35 L48,31 L46,53", "M26,40 L30,49", "M29,39 L38,38 L37,44", "M31,48 L40,45", "M25,54 L43,50", "M23,60 L28,78", "M27,61 L44,59 L42,74", "M28,69 L39,67", "M30,75 L41,72", "M17,85 L50,78", "M55,26 L86,23", "M63,28 L60,38", "M56,38 L58,72", "M60,39 L81,39 L81,71", "M65,44 L70,47 L67,75 L61,84 L48,90", "M74,76 L85,89"] });
 ZH_STROKES.push({ han: "飘", py: "piāo", vi: "trôi; bay lơ lửng", src: "Từ HSK7: 飘浮 (piāofú — trôi nổi; bay lơ lửng)", note: "", st: ["横", "竖", "横折", "竖", "竖", "横", "横", "横", "竖", "撇", "点", "撇", "横折钩", "撇", "捺"], d: ["M16,21 L41,17", "M12,31 L18,47", "M16,31 L40,28 L39,44", "M20,25 L24,42", "M30,22 Q36,31 30,40", "M19,46 L36,41", "M19,52 L37,49", "M10,62 L41,57", "M28,61 L29,81 L19,80", "M17,68 L11,80", "M33,65 L39,70", "M47,28 Q55,58 37,83", "M53,30 L76,27 L76,67 L86,82 Q90,88 90,68", "M64,42 L64,55 L49,74", "M54,49 L70,72"] });
 ZH_STROKES.push({ han: "飙", py: "biāo", vi: "gió mạnh; tăng vọt", src: "Từ HSK7: 飙升 (biāoshēng — tăng vọt)", note: "", st: ["横", "撇", "点", "点", "横", "撇", "点", "点", "横", "撇", "点", "点", "撇", "横折钩", "撇", "点"], d: ["M19,33 L42,30", "M29,18 L29,38 L19,47", "M34,37 L40,42", "M38,19 L44,24", "M10,62 L27,59", "M18,49 Q23,67 10,80", "M21,65 L26,71", "M26,50 L30,54", "M30,58 L46,55", "M36,48 L37,65 L27,76", "M39,63 L43,68", "M43,46 L46,49", "M48,28 L52,32 L51,57 L40,82", "M54,28 L77,27 L74,46 L81,76 L87,79 L90,66", "M65,37 Q67,56 53,69", "M55,46 L70,65"] });
-ZH_STROKES.push({ han: "饪", py: "rèn", vi: "nấu ăn", src: "Từ HSK7: 烹饪 (pēngrèn — nấu ăn; nghệ thuật nấu nướng)", note: "", st: ["撇", "横折", "竖提", "撇", "横", "竖", "横"], d: ["M31,19 L34,22 L29,37 L10,60", "M30,39 L46,37 L39,49", "M30,50 L32,81 L47,73", "M81,32 L74,31 L52,45", "M47,60 L90,57", "M63,42 L64,77", "M50,80 L85,79"] });
-ZH_STROKES.push({ han: "饲", py: "sì", vi: "thức ăn chăn nuôi", src: "Từ HSK7: 饲料 (sìliào — thức ăn chăn nuôi; thức ăn cho gia súc)", note: "", st: ["撇", "横折", "竖提", "横折钩", "横", "竖", "横折", "横"], d: ["M33,11 L37,16 L10,58", "M31,34 L48,32 L39,46", "M27,47 L31,51 L30,80 L46,72", "M55,22 L84,18 L90,22 L89,86 L87,89 L74,85", "M54,38 L74,37", "M50,51 L56,69", "M56,52 L70,49 L67,60", "M58,66 L73,63"] });
-ZH_STROKES.push({ han: "饵", py: "ěr", vi: "mồi nhử; mồi câu", src: "Từ HSK7: 诱饵 (yòu’ěr — mồi nhử; mồi câu)", note: "", st: ["撇", "横折", "竖提", "横", "竖", "竖", "横", "横", "横"], d: ["M30,12 L33,16 L28,27 L10,53", "M28,32 L43,30 L35,43", "M26,42 L30,46 L29,72 L42,64", "M48,23 L81,19", "M51,26 L55,30 L53,55", "M68,24 L72,26 L72,88", "M58,37 L65,35", "M57,48 L65,45", "M42,59 L90,55"] });
-ZH_STROKES.push({ han: "饶", py: "ráo", vi: "tha thứ, tha cho; cho thêm (khi mua bán)", src: "Từ HSK7: 饶 (ráo — tha thứ, tha cho; cho thêm (khi mua bán))", note: "", st: ["撇", "横折", "竖提", "横", "斜钩", "撇", "横", "撇", "竖弯钩"], d: ["M25,17 L29,21 L27,26 L10,53", "M25,37 L39,34 L32,48", "M23,48 L25,77 L38,70", "M49,33 L74,24", "M51,12 L71,44 L81,49 L84,37", "M76,29 L77,34 L71,39 L50,50", "M44,60 L75,55", "M51,63 L54,64 L49,75 L37,88", "M61,59 L68,85 L89,84 L90,69"] });
-ZH_STROKES.push({ han: "馁", py: "něi", vi: "nản lòng; đói", src: "Từ HSK7: 气馁 (qìněi — nản lòng; nhụt chí)", note: "", st: ["撇", "横折", "竖提", "撇", "点", "点", "撇", "撇点", "撇", "横"], d: ["M31,16 Q30,41 10,55", "M29,36 L43,33 L36,46", "M26,46 L30,51 L29,75 L41,68", "M74,22 L51,30", "M48,37 L53,45", "M58,34 L63,40", "M76,30 L78,33 L67,43", "M56,47 L59,50 L52,67 L79,84", "M68,51 L71,54 L65,70 L45,81", "M40,58 L90,54"] });
-ZH_STROKES.push({ han: "馅", py: "xiàn", vi: "nhân bánh", src: "Từ HSK7: 馅 (xiàn — nhân bánh)", note: "", st: ["撇", "横折", "竖提", "撇", "横撇", "撇", "竖", "横", "横折", "横", "横"], d: ["M31,14 L35,17 L33,25 L10,58", "M31,36 L46,34 L38,48", "M28,48 L30,80 L44,72", "M66,12 L69,16 L52,41", "M64,30 L80,29 L68,47", "M59,49 L51,58", "M45,57 L50,61 L54,86", "M54,69 L64,67", "M73,51 L90,55 L83,88", "M70,66 L85,65", "M56,82 L81,80"] });
-ZH_STROKES.push({ han: "馋", py: "chán", vi: "tham ăn; thèm ăn", src: "Từ HSK7: 馋 (chán — tham ăn; thèm ăn)", note: "", st: ["撇", "横折", "竖提", "撇", "横折", "竖", "横折", "横", "撇", "竖折折钩", "点", "点"], d: ["M27,14 L31,18 L28,26 L10,58", "M26,37 L39,35 L33,45", "M27,47 L30,76 L42,68", "M59,11 L61,15 L48,29", "M59,22 L70,21 L62,32", "M45,34 L51,49", "M49,34 L75,31 L79,34 L74,41", "M52,47 L78,44", "M58,36 L61,38 L55,55 L39,68", "M64,47 L70,63 L89,63 Q91,63 87,59", "M57,65 L65,70", "M55,76 L69,89"] });
+ZH_STROKES.push({ han: "饪", py: "rèn", vi: "nấu ăn", src: "Từ HSK7: 烹饪 (pēngrèn — nấu ăn; nghệ thuật nấu nướng)", note: "", st: ["撇", "横钩", "竖提", "撇", "横", "竖", "横"], d: ["M31,19 L34,22 L29,37 L10,60", "M30,39 L46,37 L39,49", "M30,50 L32,81 L47,73", "M81,32 L74,31 L52,45", "M47,60 L90,57", "M63,42 L64,77", "M50,80 L85,79"] });
+ZH_STROKES.push({ han: "饲", py: "sì", vi: "thức ăn chăn nuôi", src: "Từ HSK7: 饲料 (sìliào — thức ăn chăn nuôi; thức ăn cho gia súc)", note: "", st: ["撇", "横钩", "竖提", "横折钩", "横", "竖", "横折", "横"], d: ["M33,11 L37,16 L10,58", "M31,34 L48,32 L39,46", "M27,47 L31,51 L30,80 L46,72", "M55,22 L84,18 L90,22 L89,86 L87,89 L74,85", "M54,38 L74,37", "M50,51 L56,69", "M56,52 L70,49 L67,60", "M58,66 L73,63"] });
+ZH_STROKES.push({ han: "饵", py: "ěr", vi: "mồi nhử; mồi câu", src: "Từ HSK7: 诱饵 (yòu’ěr — mồi nhử; mồi câu)", note: "", st: ["撇", "横钩", "竖提", "横", "竖", "竖", "横", "横", "横"], d: ["M30,12 L33,16 L28,27 L10,53", "M28,32 L43,30 L35,43", "M26,42 L30,46 L29,72 L42,64", "M48,23 L81,19", "M51,26 L55,30 L53,55", "M68,24 L72,26 L72,88", "M58,37 L65,35", "M57,48 L65,45", "M42,59 L90,55"] });
+ZH_STROKES.push({ han: "饶", py: "ráo", vi: "tha thứ, tha cho; cho thêm (khi mua bán)", src: "Từ HSK7: 饶 (ráo — tha thứ, tha cho; cho thêm (khi mua bán))", note: "", st: ["撇", "横钩", "竖提", "横", "斜钩", "撇", "横", "撇", "竖弯钩"], d: ["M25,17 L29,21 L27,26 L10,53", "M25,37 L39,34 L32,48", "M23,48 L25,77 L38,70", "M49,33 L74,24", "M51,12 L71,44 L81,49 L84,37", "M76,29 L77,34 L71,39 L50,50", "M44,60 L75,55", "M51,63 L54,64 L49,75 L37,88", "M61,59 L68,85 L89,84 L90,69"] });
+ZH_STROKES.push({ han: "馁", py: "něi", vi: "nản lòng; đói", src: "Từ HSK7: 气馁 (qìněi — nản lòng; nhụt chí)", note: "", st: ["撇", "横钩", "竖提", "撇", "点", "点", "撇", "撇点", "撇", "横"], d: ["M31,16 Q30,41 10,55", "M29,36 L43,33 L36,46", "M26,46 L30,51 L29,75 L41,68", "M74,22 L51,30", "M48,37 L53,45", "M58,34 L63,40", "M76,30 L78,33 L67,43", "M56,47 L59,50 L52,67 L79,84", "M68,51 L71,54 L65,70 L45,81", "M40,58 L90,54"] });
+ZH_STROKES.push({ han: "馅", py: "xiàn", vi: "nhân bánh", src: "Từ HSK7: 馅 (xiàn — nhân bánh)", note: "", st: ["撇", "横钩", "竖提", "撇", "横撇", "撇", "竖", "横", "横折", "横", "横"], d: ["M31,14 L35,17 L33,25 L10,58", "M31,36 L46,34 L38,48", "M28,48 L30,80 L44,72", "M66,12 L69,16 L52,41", "M64,30 L80,29 L68,47", "M59,49 L51,58", "M45,57 L50,61 L54,86", "M54,69 L64,67", "M73,51 L90,55 L83,88", "M70,66 L85,65", "M56,82 L81,80"] });
+ZH_STROKES.push({ han: "馋", py: "chán", vi: "tham ăn; thèm ăn", src: "Từ HSK7: 馋 (chán — tham ăn; thèm ăn)", note: "", st: ["撇", "横钩", "竖提", "撇", "横折", "竖", "横折", "横", "撇", "竖折折钩", "点", "点"], d: ["M27,14 L31,18 L28,26 L10,58", "M26,37 L39,35 L33,45", "M27,47 L30,76 L42,68", "M59,11 L61,15 L48,29", "M59,22 L70,21 L62,32", "M45,34 L51,49", "M49,34 L75,31 L79,34 L74,41", "M52,47 L78,44", "M58,36 L61,38 L55,55 L39,68", "M64,47 L70,63 L89,63 Q91,63 87,59", "M57,65 L65,70", "M55,76 L69,89"] });
 ZH_STROKES.push({ han: "馨", py: "xīn", vi: "thơm; ấm áp", src: "Từ HSK7: 温馨 (wēnxīn — ấm áp; ấm cúng; dễ chịu)", note: "", st: ["横", "竖", "横", "横折", "竖", "横", "撇", "撇", "横折", "横撇", "捺", "撇", "横", "竖", "撇", "捺", "竖", "横折", "横", "横"], d: ["M25,20 L48,17", "M36,10 L37,24", "M30,27 L45,26", "M29,35 L42,31 L46,33 L42,40", "M35,35 L34,41", "M27,45 L46,42", "M24,32 L24,49 L12,63", "M54,12 L51,28", "M58,15 L67,13 L68,23 L80,23", "M53,29 L68,29 L62,38 L51,41", "M53,34 L78,45", "M60,47 L35,51", "M27,58 L75,55", "M47,50 L50,66", "M47,58 L19,75", "M53,57 Q67,72 88,68", "M35,70 L41,87", "M39,70 L60,68 L59,90", "M41,78 L54,76", "M42,85 L56,83"] });
 ZH_STROKES.push({ han: "驭", py: "yù", vi: "điều khiển; làm chủ", src: "Từ HSK7: 驾驭 (jiàyù — điều khiển (ngựa, xe); làm chủ; khống chế)", note: "", st: ["横折", "竖折折钩", "提", "横撇", "捺"], d: ["M20,24 L40,20 L37,47", "M22,30 L24,52 L44,52 L39,78 Q38,84 28,75", "M10,67 L34,60", "M51,36 L73,35 L64,60 L47,73", "M51,43 Q63,68 90,74"] });
 ZH_STROKES.push({ han: "驮", py: "tuó", vi: "chở (trên lưng súc vật); cõng", src: "Từ HSK7: 驮 (tuó — chở (trên lưng súc vật); cõng)", note: "", st: ["横折", "竖折折钩", "提", "横", "撇", "捺"], d: ["M20,23 L42,23 L37,47", "M22,30 L24,51 L43,51 L37,79 Q36,85 26,76", "M10,67 L34,60", "M49,47 L80,43", "M59,18 L64,22 L59,62 L54,74 L42,82", "M63,54 L78,78 L90,82"] });

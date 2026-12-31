@@ -46,8 +46,8 @@ function makeWindow(cnPath) {
 }
 
 /* (A) Cache + chuoi cam. */
-check("A1 sw.js CACHE_VERSION = ielts-cache-v343; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", /var CACHE_VERSION = "ielts-cache-v343"/.test(swSrc));
-check("A2 sw.js chi co 1 ten cache v343 (khong con v304); SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v343/g) || []).length === 1);
+check("A1 sw.js CACHE_VERSION = ielts-cache-v344; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", /var CACHE_VERSION = "ielts-cache-v344"/.test(swSrc));
+check("A2 sw.js chi co 1 ten cache v344 (khong con v304); SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v344/g) || []).length === 1);
 check("A3 khong co chuoi cam Wav2Vec2", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0 && (contentNewSrc.match(/Wav2Vec2/g) || []).length === 0);
 
 const w = makeWindow(path.join(DIR, "content-new.js"));
@@ -55,7 +55,7 @@ const zv = w.eval("__C.zhVocab");
 check("B0 ham migrateZhMerge230 ton tai", typeof w.migrateZhMerge230 === "function");
 check("B1 zhVocab = 561 bo (473 - 32)", zv.length === 561, "got " + zv.length); /* SUA 29/12 v327: HSK7 */
 const totalCards = zv.reduce((a, s) => a + (s.cards || []).length, 0);
-check("SUA 30/12 v328: 14346->14351 (+5 the moi); B2 tong the = 14.346; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8.802 cũ + 842 mới v243); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", totalCards === 14351, "got " + totalCards); /* SUA 23/11 v243: +842 the doi chieu nghia GF (843 chen - 1 the 有些 trung bo 269 da xoa) */ /* SUA v231: lap 266 the moi vao 50 bo mong (HSK1 +23, HSK2 +27, HSK3 +24, HSK4 +53, HSK5 +139) */ /* SUA 29/12 v327: HSK7 */
+check("SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); B2 tong the = 14.346; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8.802 cũ + 842 mới v243); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", totalCards === 14355, "got " + totalCards); /* SUA 23/11 v243: +842 the doi chieu nghia GF (843 chen - 1 the 有些 trung bo 269 da xoa) */ /* SUA v231: lap 266 the moi vao 50 bo mong (HSK1 +23, HSK2 +27, HSK3 +24, HSK4 +53, HSK5 +139) */ /* SUA 29/12 v327: HSK7 */
 const stageSets = [1, 2, 3, 4, 5, 6].map(st => w.zhStageSets(st).length);
 check("B3 bo theo chang 31/37/54/79/108/132", JSON.stringify(stageSets) === JSON.stringify([31, 37, 54, 79, 108, 132]), "got " + JSON.stringify(stageSets));
 const stageCards = [1, 2, 3, 4, 5, 6].map(st => w.zhStageSets(st).reduce((a, d) => a + d.set.cards.length, 0));

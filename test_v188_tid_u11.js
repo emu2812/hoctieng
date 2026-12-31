@@ -87,7 +87,7 @@ function tomorrowStr(w) { return w.eval("addDaysStr(todayStr(), 1)"); }
 
 (async function main() {
   console.log("== A: cache v188 ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", swSrc.indexOf('"ielts-cache-v343"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf('"ielts-cache-v344"') >= 0);
   check("A2 sw.js không còn ielts-cache-v187", swSrc.indexOf("ielts-cache-v187") < 0);
 
   console.log("\n== B: EN pha 2 — đường người dùng (Luyện tập → bài Đọc → Đọc kỹ) ==");

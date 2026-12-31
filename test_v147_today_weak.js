@@ -92,8 +92,8 @@ function scratchHTML(w, html) { const d = w.document.createElement("div"); d.inn
     todaySrc.indexOf("pronWeak") >= 0 || todaySrc.indexOf("Âm yếu") >= 0);
   check("A2-specTodayItems EN co chuoi '3 nhiệm vụ' (ke hoach ngay)",
     todaySrc.indexOf("3 nhiệm vụ") >= 0 || todaySrc.indexOf("3 nhiem vu") >= 0);
-  check("A3-cache v147 trong sw.js, khong con v146; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343",
-    swSrc.indexOf("ielts-cache-v343") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+  check("A3-cache v147 trong sw.js, khong con v146; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344",
+    swSrc.indexOf("ielts-cache-v344") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
   check("A4-khong con cua an the hom nay khi fresh (fresh ? \"\" : specToday)",
     idxSrc.indexOf('fresh ? "" : specToday') < 0 && idxSrc.indexOf('(!fresh) ? specTodayHTML') < 0);
   check("A5-specTodayGo co nhanh weak/sylw/entry (mo bai am / man chi tiet / kiem tra)",

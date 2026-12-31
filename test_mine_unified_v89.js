@@ -294,7 +294,7 @@ check("EN tong van = 1196 (SUA 19/12 v308: 1146 -> 1196 do Đợt A (listen 420-
 // ---- sw.js bump v89 ----
 {
   const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("sw.js CACHE_VERSION da len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", sw.includes("ielts-cache-v343"));
+  check("sw.js CACHE_VERSION da len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", sw.includes("ielts-cache-v344"));
 }
 
 console.log("\n" + total + " checks, " + fails + " FAIL");
