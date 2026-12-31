@@ -429,7 +429,12 @@ const V320_OLD2NEW = [["(duìbùqǐ)", "(bùdǒng)"], ["duìbùqǐ", "duìbuqǐ"
    comment s4-ba "// s4-ba: đã có 2, thêm 4." -> "// s4-ba: đã có 3, thêm 4." (fix5 sua so that quiz theo so that — da kiem probe_fix5_v322.js: tong quiz s4-ba runtime van 7, 4 cau push dung 4 cau cua NEW; BAK da co san 4 dong push (7997-8000) nen chi comment doi).
    Chuoi "đã có 2, thêm 4" khong duy nhat trong file (3 lan CUR / 4 lan BAK — comment cua cac muc khac) nen cap nay PHAI gom ca prefix "// s4-ba: " (duy nhat 1 lan moi phia: cu 1xBAK/0xCUR, moi 1xCUR/0xBAK) de khong cham muc khac. */
 const V322_OLD2NEW = [["// s4-ba: đã có 2, thêm 4.", "// s4-ba: đã có 3, thêm 4."]];
-const stripVal202 = (line) => { if (V204_REWRITE_MARKERS.some(m => line.indexOf(m) >= 0)) return "V204-RULE"; if (line.indexOf('key: "tp-w3"') >= 0 || line.indexOf('key:"tp-w3"') >= 0) return "TP-W3-LINE"; if (line.indexOf('key: "tc-w2"') >= 0 || line.indexOf('key:"tc-w2"') >= 0) return "TC-W2-LINE"; if (line.indexOf("ㅎ gặp ㄱ, ㄷ, ㅂ, ㅈ thì hai âm hợp thành một âm bật hơi") >= 0) return "V320-H-RULE"; let s = line.replace(/("?r"?\s*:\s*")[^"]*(")/g, "$1$2").replace(/("?ipa"?\s*:\s*")[^"]*(")/g, "$1$2").replace(/("?pinyin"?\s*:\s*")[^"]*(")/g, "$1$2").replace(/("?py"?\s*:\s*")[^"]*(")/g, "$1$2"); V204PY_OLD2NEW.forEach(([o, n]) => { s = s.split(o).join(n); }); V318_OLD2NEW.forEach(([o, n]) => { s = s.split(o).join(n); }); V320_OLD2NEW.forEach(([o, n]) => { s = s.split(o).join(n); }); V322_OLD2NEW.forEach(([o, n]) => { s = s.split(o).join(n); }); return s; };
+/* SUA 31/12 v331 GA-fix vong 2: V331_OLD2NEW — chuan hoa 1:1 cac dong rest doi theo 3 sua hop le cua v331 (ap ca 2 phia trong stripVal202, mau V318_OLD2NEW/V320_OLD2NEW/V322_OLD2NEW):
+   (1) rule §6.5.2 dong rest 1299 viet lai theo quyet sandhi [QD-1230-05] (diem 4 v331, dryrun_p4; noi dung pin rieng o verify_p4 + probe_trans): cu "khi VIET pinyin thi luon viet thanh goc..." -> moi "...§6.5.2... Rieng 一 kep giua dong tu lap lai...". Cap duy nhat: cu 1xBAK/0xCUR, moi 1xCUR/0xBAK.
+   (2) shì yī shì -> shì yi shì (diem 1/2 v331: 一 kep giua dong tu lap lai doc thanh nhe, viet khong dau thanh): 2 dong rest 5238/5266 (s6-jinguan/s6-bufang, ZHg[24]/[28]); noi dung pin rieng o test_v192/v194 (SKIP192/SKIP194). Trong cua so rest: cu 2xBAK/0xCUR; cho thu 3 (dong 203477) ngoai cua so rest nen khong anh huong.
+   Ca 3 dong lech lay tu dump V201_DUMP_E=1 (scratch-v301/v201_diffs_e_v301.json, restFirst200); sau chuan hoa BAK===CUR tren ca 3 dong. */
+const V331_OLD2NEW = [["khi VIẾT pinyin thì luôn viết thanh gốc — 不 viết bù, 一 viết yī (chuẩn GB/T 16159-2012); chỉ khi ĐỌC mới đổi thanh: 不 trước thanh 4 đọc thành bú (bù huì, đọc bú huì), trước thanh 1/2/3 vẫn đọc bù (bùdǒng); 一 trước thanh 4 đọc thành yí (yī gè, đọc yí gè), trước thanh 1/2/3 đọc thành yì (yībiān, đọc yìbiān; shíyī diǎn, đọc shíyì diǎn). Riêng biến điệu 3+3 thì chỉ đổi cách đọc, không đổi cách viết (vẫn viết nǐ hǎo, đọc thành ní hǎo)", "mặc định viết thanh gốc — 不 viết bù, 一 viết yī (chuẩn GB/T 16159-2012 §6.5.2); trong tài liệu dạy học, khi cần thì được phép viết theo biến điệu để người học đọc đúng ngay — web này viết thanh gốc cho 不 và 一 ở bài Đọc/Nghe; chỉ các ví dụ và trường cách đọc (read:) mới viết theo biến điệu (vd yí gè, bú shì); cả hai cách đều đúng theo §6.5.2, cách đọc thì luôn theo biến điệu: 不 trước thanh 4 đọc thành bú (bù huì, đọc bú huì), trước thanh 1/2/3 vẫn đọc bù (bùdǒng); 一 trước thanh 4 đọc thành yí (yī gè, đọc yí gè), trước thanh 1/2/3 đọc thành yì (yībiān, đọc yìbiān; shíyī diǎn, đọc shíyì diǎn). Riêng biến điệu 3+3 thì chỉ đổi cách đọc, không đổi cách viết (vẫn viết nǐ hǎo, đọc thành ní hǎo). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú"], ["shì yī shì", "shì yi shì"]];
+const stripVal202 = (line) => { if (V204_REWRITE_MARKERS.some(m => line.indexOf(m) >= 0)) return "V204-RULE"; if (line.indexOf('key: "tp-w3"') >= 0 || line.indexOf('key:"tp-w3"') >= 0) return "TP-W3-LINE"; if (line.indexOf('key: "tc-w2"') >= 0 || line.indexOf('key:"tc-w2"') >= 0) return "TC-W2-LINE"; if (line.indexOf("ㅎ gặp ㄱ, ㄷ, ㅂ, ㅈ thì hai âm hợp thành một âm bật hơi") >= 0) return "V320-H-RULE"; let s = line.replace(/("?r"?\s*:\s*")[^"]*(")/g, "$1$2").replace(/("?ipa"?\s*:\s*")[^"]*(")/g, "$1$2").replace(/("?pinyin"?\s*:\s*")[^"]*(")/g, "$1$2").replace(/("?py"?\s*:\s*")[^"]*(")/g, "$1$2"); V204PY_OLD2NEW.forEach(([o, n]) => { s = s.split(o).join(n); }); V318_OLD2NEW.forEach(([o, n]) => { s = s.split(o).join(n); }); V320_OLD2NEW.forEach(([o, n]) => { s = s.split(o).join(n); }); V322_OLD2NEW.forEach(([o, n]) => { s = s.split(o).join(n); }); V331_OLD2NEW.forEach(([o, n]) => { s = s.split(o).join(n); }); return s; };
 /* SUA v247 (parent): v247 them truong vid/vch (ma video + ten kenh) vao muc am ZH/TP — loai han doan ", vid/vch" o ca 2 phia truoc khi so sanh (noi dung video da kiem o probe v247: 62/62 ZH + 51/51 TP co video, caption trung thuc). */
 const stripV247vid = (line) => line.replace(/,\s*"?vid"?\s*:\s*"[^"]*"/g, "").replace(/,\s*"?vch"?\s*:\s*"[^"]*"/g, "");
 /* SUA v203: v203 append 1 push block giua file (14 muc EN register, bat dau bang
@@ -1146,6 +1151,47 @@ function stripV216Cur(lines) {
     }
   });
 return stripV216ZhPblocks(v214ApplyEdits(lines, remove, edit));
+}
+/* SUA 31/12 v331 (GA-fix r2): 4 the moi diem 5 chen CUOI 2 bo cu — stripV214Cur
+   chi biet duoi v214 (bo 87 [鉴定, 墓], bo 147 [教育部, 机关, 协会, 简介, 师生,
+   师父, 徒弟, 嘉宾]) nen throw khi lay 2/8 the cuoi phan gap the moi (bo 87 duoc
+   [陶工, 制瓷], bo 147 duoc [.., 嘉宾, 贵校]). stripV331 go 4 the moi (theo danh
+   tinh bo+han, khop dung 1 lan) TRUOC khi stripV214Cur chay, ke ca sua dau phay
+   the cuoi con lai — duoi v214 sau do khop y nhu cu, khong doi logic tail.
+   Tien le: stripV327/stripV329/stripV330 (moi ban mot strip rieng). */
+const V331_ADDED_CARDS = [
+  { topic: "HSK6 — Lịch sử và văn minh", han: "瓷土" },
+  { topic: "HSK6 — Lịch sử và văn minh", han: "陶工" },
+  { topic: "HSK6 — Lịch sử và văn minh", han: "制瓷" },
+  { topic: "HSK6 — Giáo dục đại học và nghiên cứu", han: "贵校" },
+];
+function stripV331(lines) {
+  const topics = C.zhVocab.map(s => s.topic);
+  const cards = v214ParseZhCards(lines, topics);
+  const remove = new Set(); const edit = new Map();
+  const byTopic = {};
+  V331_ADDED_CARDS.forEach(a => { (byTopic[a.topic] = byTopic[a.topic] || {})[a.han] = true; });
+  Object.keys(byTopic).forEach(topic => {
+    const si = topics.indexOf(topic);
+    if (si < 0) throw new Error("v331: khong co bo " + topic);
+    const sc = v214SetCards(cards, si);
+    Object.keys(byTopic[topic]).forEach(han => {
+      const hits = sc.filter(c => c.han === han);
+      if (hits.length !== 1) throw new Error("v331: " + topic + " " + han + " tim thay " + hits.length + " lan (can 1)");
+      for (let i = hits[0].start; i <= hits[0].end; i++) remove.add(i);
+    });
+    /* neu the cuoi cua bo bi xoa thi bo dau phay o the cuoi con lai cua bo */
+    const lastCard = sc[sc.length - 1];
+    if (lastCard && byTopic[topic][lastCard.han]) {
+      const kept = sc.filter(c => !byTopic[topic][c.han]);
+      const lastKeep = kept[kept.length - 1];
+      if (lastKeep) {
+        const el = lines[lastKeep.end];
+        if (el.trim().endsWith("},")) edit.set(lastKeep.end, v214StripComma(el));
+      }
+    }
+  });
+  return v214ApplyEdits(lines, remove, edit);
 }
 function stripV214Cur(lines) {
   const remove = new Set(); const edit = new Map();
@@ -1991,7 +2037,7 @@ const stripV266 = (lines) => {
   return out;
 };
 
-const bl202 = stripV264(stripV330Bak(stripV248zhVideos(stripV255(stripV244(stripV214Bak(stripV216Bak(backup202txt.split("\n"))))))), cl202 = stripV264(stripV248zhVideos(stripV252(stripV255(stripV244(stripV242(stripV237(stripV236(stripV235(stripV226(stripV225(stripV329(stripV330(stripV327(stripV218(stripV213(stripV212ins(stripV210ins(stripV208ins(stripV207ins(stripV204ins(stripV203(stripV214Cur(stripV216Cur(stripV318CEFRJ(stripV231Fill(cnSrc.split("\n"))))))))))))))))))))))))))));
+const bl202 = stripV264(stripV330Bak(stripV248zhVideos(stripV255(stripV244(stripV214Bak(stripV216Bak(backup202txt.split("\n"))))))), cl202 = stripV264(stripV248zhVideos(stripV252(stripV255(stripV244(stripV242(stripV237(stripV236(stripV235(stripV226(stripV225(stripV329(stripV330(stripV327(stripV218(stripV213(stripV212ins(stripV210ins(stripV208ins(stripV207ins(stripV204ins(stripV203(stripV214Cur(stripV331(stripV216Cur(stripV318CEFRJ(stripV231Fill(cnSrc.split("\n")))))))))))))))))))))))))))));
 /* SUA 26/11 v257: 8 muc ngu phap TC bi FIX/lam day (5 SAI idx 23/24/25/32/33 +
    3 muc lam day idx 1/3/8 — noi dung da kiem o probe v257 test_v257_tc_grammar.js
    25/0). Loai theo DANH TINH muc (name), khong theo so dong; ten chi xuat hien
