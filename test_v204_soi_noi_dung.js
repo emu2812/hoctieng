@@ -444,7 +444,9 @@ const draftSrc = {
     /* SUA 26/12 v320: +1 diff da duyet — ZHg[73].meta vi du "我从家里来。(Wǒ cóng jiālǐ lái.)" -> "(Wǒ cóng jiāli lái.)" do fix PY-010 (77 fix v320: jiālǐ -> jiāli, pinyin tầng câu, 里 thanh nhẹ theo GF 0025-2021; scratch-v319/content-fixes/fixes_pinyin.json PY-010, line 188198). Chi doi pinyin trong vi du, cau hoi + dap an + why khong doi. */
     "ZHg[73].meta",
     /* SUA 29/12 v327: +7 diff da duyet — partial 31 diem sua meta 7 muc cu (title/rule/examples theo HSK大纲 2025, noi dung da kiem o probe v327 + C3 PASS): ZHg[75] zh18g-dashu, ZHg[84] zh18g-dagai-kongpa-dangran-qishi (#170 them 终于), ZHg[116] zh18g-jiang-you, ZHg[117] zh18g-guoyu-youqi-shaowei, ZHg[140] zh19g-bu-mei, ZHg[145] zh19g-liangci-2, ZHg[153] zh19g-zhe-na. */
-    "ZHg[75].meta", "ZHg[84].meta", "ZHg[116].meta", "ZHg[117].meta", "ZHg[140].meta", "ZHg[145].meta", "ZHg[153].meta"]);
+    "ZHg[75].meta", "ZHg[84].meta", "ZHg[116].meta", "ZHg[117].meta", "ZHg[140].meta", "ZHg[145].meta", "ZHg[153].meta",
+    /* SUA 31/12 v331: +2 diff da duyet — ZHg[24].meta (s6-jinguan) + ZHg[28].meta (s6-bufang): vi du shì yī shì -> shì yi shì (diem 1/2, V yi V); chi lech 1 ky tu pinyin/truong examples, rule/tip/quiz giong het — do bang probe v204 tren cay package. */
+    "ZHg[24].meta", "ZHg[28].meta"]);
   keys.forEach(k => {
     if (isExcl(k)) return;
     // SUA v213: muc moi chi co o nhap (ENg[148], ZHg[157..180], TCg[34], TPg[128..129])
@@ -462,7 +464,7 @@ const draftSrc = {
     }
     diffN++; if (diffEx.length < 5) diffEx.push(k);
   });
-  check("P1 0-diff vs backup (tru 8 muc ZH + TP[16] da sua co chu dich; SUA v213: tru muc moi chi co o nhap + ZHg[112] viet lai; SUA 23/11 v244: tru 29 muc FIX doi chieu GF; SUA 29/11 v266: tru ENg[102] + 80 muc TC_READ + 120 muc TC_LISTEN doi 3->4 lua chon W4 theo ETS; SUA 29/11 v268: tru ZHg[12].q0 + ZHph[4].q5 + ZHph[6].q5 sua co chu dich): 0 khac; SUA 06/12 v285: + SUA 06/12 v285: tru 17 khoa quiz ZHg (v285-017 dau cau why) + 7 meta TPg (v285-057 +1 vi du/muc); SUA 07/12 v286: 78 diff da phan loai het — 9 fix da duyet (xem P1_FIX_204) + 65 SYS-7 them 1 lua chon 3->4 + 4 why-only SYS-1; chi dem diff ngoai 3 nhom nay; SUA 15/12 v302: +21 diff da duyet v302 (xem P1_FIX_204)", diffN === 0, "diff=" + diffN + " " + diffEx.join(", "));
+  check("P1 0-diff vs backup (tru 8 muc ZH + TP[16] da sua co chu dich; SUA v213: tru muc moi chi co o nhap + ZHg[112] viet lai; SUA 23/11 v244: tru 29 muc FIX doi chieu GF; SUA 29/11 v266: tru ENg[102] + 80 muc TC_READ + 120 muc TC_LISTEN doi 3->4 lua chon W4 theo ETS; SUA 29/11 v268: tru ZHg[12].q0 + ZHph[4].q5 + ZHph[6].q5 sua co chu dich): 0 khac; SUA 06/12 v285: + SUA 06/12 v285: tru 17 khoa quiz ZHg (v285-017 dau cau why) + 7 meta TPg (v285-057 +1 vi du/muc); SUA 07/12 v286: 78 diff da phan loai het — 9 fix da duyet (xem P1_FIX_204) + 65 SYS-7 them 1 lua chon 3->4 + 4 why-only SYS-1; chi dem diff ngoai 3 nhom nay; SUA 15/12 v302: +21 diff da duyet v302 (xem P1_FIX_204); SUA 31/12 v331: +2 diff da duyet — ZHg[24]/[28].meta vi du shì yī shì -> shì yi shì (diem 1/2)", diffN === 0, "diff=" + diffN + " " + diffEx.join(", "));
   console.log("   (so key so sanh: " + keys.size + ", bo qua " + [...keys].filter(isExcl).length + " key thuoc muc da sua)");
   check("P2 ZHg[13] vi du dung 'tàidù' (V204-1) + ZHg[143] vi du dung 'shuì jiào' (V204-10)", JSON.stringify(ev(w, "ZH_GRAMMAR[13]")).indexOf("tàidù") >= 0 && JSON.stringify(ev(w, "ZH_GRAMMAR[143]")).indexOf("shuì jiào") >= 0);
 

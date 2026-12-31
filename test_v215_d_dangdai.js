@@ -159,7 +159,7 @@ function findCard(topic, han) {
   const all6 = [];
   hsk6.forEach(function (s) { (s.cards || []).forEach(function (c) { all6.push(c); }); });
   const uniq = new Set(all6.map(function (c) { return c.han; }));
-  check("SUA 30/12 v328: the 2683->2684, tu rieng 2678->2679 (+1 the 暴发); D6 HSK6 2684 the / 2679 tu rieng (4 cap da am co y: 涨/冲/当/蒙; SUA 23/11 v243: +65 the GF moi, 2618 -> 2683, +4 tu rieng; SUA v215 (a): 1970 -> 2160; SUA 21/11 v227: +7 the da am, +3 tu rieng)", all6.length === 2684 && uniq.size === 2679,
+  check("SUA 31/12 v331: the 2684->2688, tu rieng 2679->2683 (+4 the moi diem 5); SUA 30/12 v328: the 2683->2684, tu rieng 2678->2679 (+1 the 暴发); D6 HSK6 2688 the / 2683 tu rieng (4 cap da am co y: 涨/冲/当/蒙; SUA 23/11 v243: +65 the GF moi, 2618 -> 2683, +4 tu rieng; SUA v215 (a): 1970 -> 2160; SUA 21/11 v227: +7 the da am, +3 tu rieng)", all6.length === 2688 && uniq.size === 2683,
     "the=" + all6.length + " rieng=" + uniq.size); /* SUA 21/11 v227: HSK6 2611 -> 2618 the, 2611 -> 2614 tu rieng (+7 the da am, +3 tu rieng); SUA 19/11 v224: HSK6 2160 -> 2611 the/tu rieng (+451 the HSK6 moi) */
 }
 // D7: 47 the khoi phuc van du 6 truong, ex van chua dung chu Han.

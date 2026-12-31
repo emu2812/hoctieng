@@ -140,7 +140,7 @@ const PINYIN_SPOT = {
   check("SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); B2 tổng thẻ = 14346; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8802 cũ + 842 mới v243 + 1 thẻ 第一 v285); SUA 06/12 v285: 9647 the (ZH +1 the 第一, bo 281); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)" /* SUA 23/11 v243 */, totalCards === 14355, "got " + totalCards); /* SUA 29/12 v327: HSK7 */
   const hsk4 = Z.filter(s => s.hsk === "HSK6");
   const hsk4Cards = hsk4.reduce((n, s) => n + (s.cards || []).length, 0);
-  check("SUA 30/12 v328: HSK6 2683->2684 (+1 the 暴发); B3 HSK6 = 132 bộ / 2684 thẻ (SUA 23/11 v243: +65 the L6) (108 bộ + 23 mới; 2160 + 451)", hsk4.length === 132 && hsk4Cards === 2684, "got " + hsk4.length + " bộ / " + hsk4Cards + " thẻ");
+  check("SUA 31/12 v331: HSK6 2684->2688 (+4 the moi diem 5); SUA 30/12 v328: HSK6 2683->2684 (+1 the 暴发); B3 HSK6 = 132 bộ / 2688 thẻ (SUA 23/11 v243: +65 the L6) (108 bộ + 23 mới; 2160 + 451)", hsk4.length === 132 && hsk4Cards === 2688, "got " + hsk4.length + " bộ / " + hsk4Cards + " thẻ");
   const NEW = Z.slice(412, 435); /* SUA 21/11 v230: dich -32 do gop bo */
   check("B4 23 bộ mới ở cuối (idx 412..434) (SUA 21/11 v230: dich -32 do gop bo)", NEW.length === 23 && Z.slice(0, 412).length === 412);
   check("B5 23/23 bộ mới đúng tên theo kế hoạch", NEW.every((s, i) => s.topic === EXPECT_TOPICS[i]), NEW.map(s => s.topic).join(" | "));

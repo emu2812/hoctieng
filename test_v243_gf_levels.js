@@ -67,8 +67,8 @@ zv.forEach(s => {
 });
 check("A1 zhVocab 561 bo", zv.length === 561, "sets=" + zv.length); /* SUA 29/12 v327: HSK7 */
 check("SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); A2 runtime 14.346 the; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 v285; SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", runtimeTotal === 14355, "total=" + runtimeTotal); /* SUA 29/12 v327: HSK7 */
-check("SUA 30/12 v328: cap 4-6 1768/2263/2683 -> 1769/2266/2684 (+1/+3/+1 the moi); A3 so the theo cap L1..L6 = 682/936/1318/1769/2266/2684; SUA 19/12 v308: HSK2 935->936 (+1 the 凳子, A1e); SUA 04/12 v280: HSK1 679->681, HSK3 1316->1318, HSK4 1770->1768; SUA 06/12 v285: HSK2 933->934 do +1 the 第一 v285; SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)",
-  [1, 2, 3, 4, 5, 6].map(lv => perLevel[lv]).join("/") === "682/936/1318/1769/2266/2684",
+check("SUA 31/12 v331: HSK6 2684->2688 (+4 the moi diem 5); SUA 30/12 v328: cap 4-6 1768/2263/2683 -> 1769/2266/2684 (+1/+3/+1 the moi); A3 so the theo cap L1..L6 = 682/936/1318/1769/2266/2688; SUA 19/12 v308: HSK2 935->936 (+1 the 凳子, A1e); SUA 04/12 v280: HSK1 679->681, HSK3 1316->1318, HSK4 1770->1768; SUA 06/12 v285: HSK2 933->934 do +1 the 第一 v285; SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)",
+  [1, 2, 3, 4, 5, 6].map(lv => perLevel[lv]).join("/") === "682/936/1318/1769/2266/2688",
   JSON.stringify(perLevel));
 check("A4 gfl 1.111 the (0:38, 1:107, 2:263, 3:269, 4:210, 5:143, 6:81); SUA 04/12 v280: gfl 1108->1110 (0:36->38); SUA 26/12: gfl 1110->1111 do the 迟到 bo 33 them gfl=4 theo GF 0025-2021 (bo 61 da co gfl=4)",
   JSON.stringify(gflCount) === JSON.stringify({ 0: 38, 1: 107, 2: 263, 3: 269, 4: 210, 5: 143, 6: 81 }),

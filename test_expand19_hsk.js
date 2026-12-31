@@ -288,8 +288,8 @@ const KEEPCOL_HAN = {
   const e10 = batchPortions(V, 139, 155); /* SUA 21/11 v230: lay theo phan the bo cu */
   const e10total = e10.reduce((n, s) => n + s.cards.length, 0);
   const e10dd = e10.flatMap(s => s.cards).filter(c => c.col.indexOf("当代") === 0).length;
-  check("Khoi EXPAND10 (slice 139-155, dong 45510): 259 the, 0 cum 当代 — khong phai batch dot 10 (SUA v214: dedup (e) -28 + (b) +16; cu 320; SUA v215 (a): +12 the, 308 -> 320; SUA v216 (1): dedup HSK1-5 -74 the, 320 -> 246; SUA 21/11 v231: lap the +10, 246->256; SUA 23/11 v243: +3 the doi chieu nghia GF, 256->259, van 0 cum 当代)",
-    e10.length === 16 && e10total === 259 && e10dd === 0, e10.length + "/" + e10total + "/当代=" + e10dd);
+  check("SUA 31/12 v331: +1 the 贵校 vao bo Giao duc (slice 139-155), 259->260; Khoi EXPAND10 (slice 139-155, dong 45510): 260 the, 0 cum 当代 — khong phai batch dot 10 (SUA v214: dedup (e) -28 + (b) +16; cu 320; SUA v215 (a): +12 the, 308 -> 320; SUA v216 (1): dedup HSK1-5 -74 the, 320 -> 246; SUA 21/11 v231: lap the +10, 246->256; SUA 23/11 v243: +3 the doi chieu nghia GF, 256->259, van 0 cum 当代)",
+    e10.length === 16 && e10total === 260 && e10dd === 0, e10.length + "/" + e10total + "/当代=" + e10dd);
   const cards = [];
   batch.forEach((s, gi) => s.cards.forEach((c, ci) => cards.push({ key: gi + "-" + ci, card: c, hsk: s.hsk })));
   const dd = cards.filter(x => x.card.col.indexOf("当代") === 0);

@@ -115,9 +115,9 @@ check("迟到: chi 2 the, deu HSK3 (bo 33 + bo 61), khong con HSK4",
 check("迟到 bo 61 giu gfl 4 (cap GF dung)",
   (findHan("迟到").find(x => x.set === 61) || {}).gfl === 4);
 const byHsk = {}; ZH.forEach(s => { byHsk[s.hsk] = (byHsk[s.hsk] || 0) + s.cards.length; });
-check("SUA 30/12 v328: cap 4-6 1768/2263/2683 -> 1769/2266/2684 (+1/+3/+1 the moi); ZH theo cap: HSK1 682 / HSK2 936 / HSK3 1318 / HSK4 1769 / HSK5 2266 / HSK6 2684; SUA 19/12 v308: HSK2 935->936 do +1 the 凳子 (A1e-ZH, gfl 2); SUA 14/12 v301 DU-C-13: +2 thẻ 一千 HSK1 / 一万 HSK2 (9647->9649)",
+check("SUA 31/12 v331: HSK6 2684->2688 (+4 the moi diem 5); SUA 30/12 v328: cap 4-6 1768/2263/2683 -> 1769/2266/2684 (+1/+3/+1 the moi); ZH theo cap: HSK1 682 / HSK2 936 / HSK3 1318 / HSK4 1769 / HSK5 2266 / HSK6 2688; SUA 19/12 v308: HSK2 935->936 do +1 the 凳子 (A1e-ZH, gfl 2); SUA 14/12 v301 DU-C-13: +2 thẻ 一千 HSK1 / 一万 HSK2 (9647->9649)",
   byHsk.HSK1 === 682 && byHsk.HSK2 === 936 && byHsk.HSK3 === 1318
-  && byHsk.HSK4 === 1769 && byHsk.HSK5 === 2266 && byHsk.HSK6 === 2684,
+  && byHsk.HSK4 === 1769 && byHsk.HSK5 === 2266 && byHsk.HSK6 === 2688,
   JSON.stringify(byHsk)); /* SUA 06/12 v285: HSK2 933->934 do +1 the 第一 HSK2 #174 (v285-044) */
 const gfl = {}; ZH.forEach(s => s.cards.forEach(c => { if (c.gfl !== undefined) gfl[c.gfl] = (gfl[c.gfl] || 0) + 1; }));
 check("SUA 26/12 v320: tong 1110->1111 do +1 the co gfl (迟到 them gfl:4, S2); ZH gfl: tong 1111 the, bucket 0 = 38",
