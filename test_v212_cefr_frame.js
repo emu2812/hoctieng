@@ -213,7 +213,7 @@ console.log("\n== D11: bang band cu KHONG DOI vs backup v211 ==");
 console.log("\n== D12: nguon + cache + cam + v211 + thang rieng ==");
 {
   const w = loadWindow(path.join(DIR, "content.js"), path.join(DIR, "content-new.js"), path.join(DIR, "index.html"));
-  check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); D12a sw.js CACHE_VERSION = ielts-cache-v344; SUA 30/12 v328: bump pin v340->v341 (SUA 28/11 v266: v265->v266; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v344"));
+  check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); D12a sw.js CACHE_VERSION = ielts-cache-v345; SUA 30/12 v328: bump pin v340->v341 (SUA 28/11 v266: v265->v266; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v345"));
   check("D12b khong chuoi cam Wav2Vec2 trong index.html + content-new.js", idxSrc.indexOf("Wav2Vec2") < 0 && cnSrc.indexOf("Wav2Vec2") < 0);
   check("D12c CEFR_LEVELS co trong content-new.js", cnSrc.indexOf("CEFR_LEVELS") >= 0);
   check("D12d v211 nguyen ven: am EN chua xong van khoa (æ), am dau mo (m)", w.eval("phOpenSym('æ')") === false && w.eval("phOpenSym('m')") === true);

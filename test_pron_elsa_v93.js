@@ -311,7 +311,7 @@ async function main() {
   console.log("\n== H: sw.js + khong nhan giong ==");
   {
     const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-    check("H1 sw.js CACHE_VERSION da len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", sw.includes('CACHE_VERSION = "ielts-cache-v344"'));
+    check("H1 sw.js CACHE_VERSION da len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", sw.includes('CACHE_VERSION = "ielts-cache-v345"'));
     const w = loadWindow();
     w.eval("MR.sym = 'æ';");
     const slot = w.document.createElement("div");
