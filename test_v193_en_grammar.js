@@ -80,7 +80,7 @@ function click(w, sel) { const el = q(w, sel); if (!el) throw new Error("không 
 
 (async () => {
   console.log("\n== A: cache + content.js không đổi + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf('"ielts-cache-v344"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", swSrc.indexOf('"ielts-cache-v345"') >= 0);
   check("A2 không còn ielts-cache-v192 trong sw.js", swSrc.indexOf("ielts-cache-v192") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 4 file", noW2v);
@@ -277,9 +277,9 @@ function canonTfBlocks(s, marker) {
   check("B1 CONTENT.grammar.length = 161 (SUA v203: +14 muc register; SUA v213: +1 muc ke chuyen thi qua khu; SUA 20/11 v225: +12 muc ngu phap EN C2 moi)", EN.length === 161, "got " + EN.length);
   const enQuiz = EN.reduce((n, g) => n + (g.quiz || []).length, 0);
   check("B2 tổng quiz EN = 1386 (SUA v203: +112 cau; SUA v213: +6 cau; SUA 20/11 v225: +120 cau 12 muc EN C2 moi)", enQuiz === 1386, "got " + enQuiz);
-  check("B3 TC_GRAMMAR.length = 58 (SUA 21/12 v310 GĐ3: 52->58 do F3 +6 tram TC; SUA 19/12 v308: 40->52 do Đợt A +12 muc ngu phap TC A1 (idx 40..51); SUA v213: +1 muc phan tu lam tinh tu; SUA 27/11 v262: +5 muc TC-33..TC-37)", TC.length === 58, "got " + TC.length);
+  check("SUA 31/12 v332: TC_GRAMMAR 58->60 do +2 muc g58/g59 A13; B3 TC_GRAMMAR.length = 60 (SUA 21/12 v310 GĐ3: 52->58 do F3 +6 tram TC; SUA 19/12 v308: 40->52 do Đợt A +12 muc ngu phap TC A1 (idx 40..51); SUA v213: +1 muc phan tu lam tinh tu; SUA 27/11 v262: +5 muc TC-33..TC-37)", TC.length === 60, "got " + TC.length);
   const tcQuiz = TC.reduce((n, g) => n + (g.quiz || []).length, 0);
-  check("B4 tổng quiz TC = 348 (SUA 21/12 v310 GĐ3: 312->348 do F3 +36 quiz; SUA 19/12 v308: 240->312 do +12 muc x 6 cau quiz; SUA v213: +6; SUA 27/11 v262: +30)", tcQuiz === 348, "got " + tcQuiz);
+  check("SUA 31/12 v332: quiz TC 348->360 do +2 muc x 6 cau A13; B4 tổng quiz TC = 360 (SUA 21/12 v310 GĐ3: 312->348 do F3 +36 quiz; SUA 19/12 v308: 240->312 do +12 muc x 6 cau quiz; SUA v213: +6; SUA 27/11 v262: +30)", tcQuiz === 360, "got " + tcQuiz);
   const wB = loadWindow(resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v193-pre", "content.js")), resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v193-pre", "content-new.js")));
   check("B5 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const ENB = wB.__EN, TCB = wB.__TC;
@@ -315,7 +315,7 @@ function sameItem204(a, b) {
   const names = EN.map(g => g.name);
   check("B11 không trùng tên mục EN", names.length === new Set(names).size);
   const NEWTC = TC.slice(35);
-  check("B12 đúng 23 mục TC mới ở cuối (idx 35..57; SUA 21/12 v310 GĐ3: 17->23 do F3 +6 tram TC o cuoi; SUA 19/12 v308: 5->17 do Đợt A +12 muc A1 o cuoi; SUA 27/11 v262: +5 mục TC-33..TC-37)", NEWTC.length === 23, "got " + NEWTC.length);
+  check("SUA 31/12 v332: 23->25 muc TC moi o cuoi do +g58/g59 A13 (idx 35..59); B12 đúng 25 mục TC mới ở cuối (idx 35..59; SUA 21/12 v310 GĐ3: 17->23 do F3 +6 tram TC o cuoi; SUA 19/12 v308: 5->17 do Đợt A +12 muc A1 o cuoi; SUA 27/11 v262: +5 mục TC-33..TC-37)", NEWTC.length === 25, "got " + NEWTC.length);
   const tcNames = TC.map(g => g.name);
   check("B13 không trùng tên mục TC", tcNames.length === new Set(tcNames).size);
 
@@ -336,15 +336,15 @@ function sameItem204(a, b) {
   check("C6 0 mục EN mới chứa undefined/[object/TODO", junk.length === 0);
   const TCF = ["name", "level", "explain", "examples", "rule", "quiz"];
   const missTC = NEWTC.filter(g => TCF.some(k => g[k] == null || g[k] === ""));
-  check("C7 23/23 mục TC mới đủ 6 trường (SUA 19/12 v308: 5->17 do Đợt A +12 muc; SUA v213: 2 -> 3; SUA 27/11 v262: 3 -> 5)", missTC.length === 0, missTC.map(g => g.name).join(","));
+  check("SUA 31/12 v332: 23->25 muc TC moi; C7 25/25 mục TC mới đủ 6 trường (SUA 19/12 v308: 5->17 do Đợt A +12 muc; SUA v213: 2 -> 3; SUA 27/11 v262: 3 -> 5)", missTC.length === 0, missTC.map(g => g.name).join(","));
   const badQuizTC = NEWTC.filter(g => (g.quiz || []).length !== 6);
-  check("C8 23/23 mục TC mới đủ 6 câu quiz (SUA 19/12 v308: 5->17 do Đợt A +12 muc; SUA v213: 2 -> 3; SUA 27/11 v262: 3 -> 5)", badQuizTC.length === 0);
+  check("SUA 31/12 v332: 23->25 muc TC moi; C8 25/25 mục TC mới đủ 6 câu quiz (SUA 19/12 v308: 5->17 do Đợt A +12 muc; SUA v213: 2 -> 3; SUA 27/11 v262: 3 -> 5)", badQuizTC.length === 0);
   const faithBad = [];
   NEWTC.forEach(g => {
     if (g.explain.indexOf(g.rule) < 0) faithBad.push(g.name + ":rule không nguyên văn trong explain");
     (g.examples || []).forEach((e, j) => { if (g.explain.indexOf(e.t) < 0) faithBad.push(g.name + ":ex" + j + " t không trong explain"); });
   });
-  check("C9 rule + ví dụ của 5 mục TC mới đều nguyên văn trong explain (faithful; SUA v213: 2 -> 3; SUA 27/11 v262: 3 -> 5)", faithBad.length === 0, faithBad.slice(0, 3).join(" | "));
+  check("SUA 31/12 v332: 5->7 muc TC moi (them g58/g59 A13; rule g58/g59 da sua cho nguyen van trong explain); C9 rule + ví dụ của 7 mục TC mới đều nguyên văn trong explain (faithful; SUA v213: 2 -> 3; SUA 27/11 v262: 3 -> 5)", faithBad.length === 0, faithBad.slice(0, 3).join(" | "));
   const badQTC = [];
   NEWTC.forEach(g => (g.quiz || []).forEach((qq, i) => { if (!qq.q || !qq.o || qq.o.length !== 3 || qq.a == null || qq.a < 0 || qq.a > 2 || !qq.why) badQTC.push(g.name + "#" + i); }));
   check("C10 138/138 câu quiz TC: 3 lựa chọn + đáp án trong khoảng + why (SUA 19/12 v308: 30->102 do Đợt A +12 muc x 6 cau; SUA v213: 12 -> 18; SUA 27/11 v262: 18 -> 30)", badQTC.length === 0, badQTC.slice(0, 5).join(","));

@@ -48,7 +48,7 @@ catch (e) { evalOk = false; evalErr = e.message; }
 check("app + 6 file g71 nạp được (eval sạch)", evalOk, evalErr);
 const RL = w.G71RongLua, L = RL && RL.logic, G71 = w.G71;
 check("G71RongLua + logic + 5 vùng tồn tại", !!RL && !!L && Array.isArray(RL.regions) && RL.regions.length === 5);
-check("sw.js CACHE_VERSION đã lên ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.includes('CACHE_VERSION = "ielts-cache-v344"'));
+check("sw.js CACHE_VERSION đã lên ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", swSrc.includes('CACHE_VERSION = "ielts-cache-v345"'));
 
 /* ---- ctx ghi (recording stub): jsdom không có canvas 2D nên ghi lại mọi
    lệnh vẽ để kiểm nền + thời tiết + thẻ quái bằng hình ảnh thật (lệnh vẽ). ---- */
@@ -271,8 +271,8 @@ function countCalls(ctx, kind) { return ctx.calls.filter(function (c) { return c
     + " function cnt(a, b) { var tot = 0, n = 0, exn = 0; for (var i = a; i <= b; i++) { (V[i].cards || []).forEach(function (c) { tot++; if (c.ex) exn++; var p = null; try { p = G71RongLua.logic.phraseFor({ w: c.w, vi: c.vi, ex: c.ex || '' }, []); } catch (e) {} if (p) n++; }); } return tot + '/' + n + '/' + exn; }"
     + " var out = { old: cnt(0, 459), nw: cnt(460, 538) }; state.track = 'en'; return JSON.stringify(out); })()");
   const tpPh = JSON.parse(tpPhrase);
-  check("SUA 29/12 v324: TP bộ cũ (0–459) phủ câu ví dụ 10293/10373 (phraseFor thật, ex ≥2 từ)",
-    tpPh.old === "10373/10293/10373", "cũ tot/phrase/withEx = " + tpPh.old);
+  check("SUA 31/12 v332: bo cu 10293/10373->10298/10378 do +5 the A12 vao bo cu (phrase +5, withEx +5); SUA 29/12 v324: TP bộ cũ (0–459) phủ câu ví dụ 10298/10378 (phraseFor thật, ex ≥2 từ)",
+    tpPh.old === "10378/10298/10378", "cũ tot/phrase/withEx = " + tpPh.old);
   check("SUA 29/12 v324: TP 79 bộ mới (460–538) đúng 3890 thẻ và 0 thẻ có ex (chưa có ví dụ, bổ sung sau)",
     tpPh.nw === "3890/0/0", "mới tot/phrase/withEx = " + tpPh.nw);
   /* ZH: một cụm tách được thật — các đoạn đều có pinyin tra từ kho. */

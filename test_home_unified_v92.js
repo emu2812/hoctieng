@@ -98,7 +98,7 @@ function frameOK(w, label) {
 }
 
 /* ---- A. sw.js ---- */
-check("A1 sw.js CACHE_VERSION đã lên ielts-cache-v333 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf("ielts-cache-v344") >= 0);
+check("A1 sw.js CACHE_VERSION đã lên ielts-cache-v333 (SUA 29/11 v268: bump cache v267 -> v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", swSrc.indexOf("ielts-cache-v345") >= 0);
 
 /* ---- B. EN returning (khách, 19 mục đến hạn như ảnh Bùi) — khung v84 giữ nguyên ---- */
 {

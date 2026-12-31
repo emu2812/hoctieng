@@ -25,9 +25,9 @@ let fails = 0, total = 0;
 function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra === undefined ? "" : JSON.stringify(extra)); } else { console.log("PASS:", name); } }
 
 const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-check("sw.js CACHE_VERSION v269 (am phu dinh v268===0 && v269===1) (SUA 27/11 v263); SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344",
-  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v344/g) || []).length === 1,
-  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v344/g) || []).length);
+check("sw.js CACHE_VERSION v269 (am phu dinh v268===0 && v269===1) (SUA 27/11 v263); SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345",
+  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v345/g) || []).length === 1,
+  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v345/g) || []).length);
 
 const htmlSrc = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
 const dom = new JSDOM(htmlSrc, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
@@ -43,8 +43,8 @@ w.eval(fs.readFileSync(path.join(BASE, "ielts-rebuild", "config.js"), "utf8")
   + "\n;window.__C=CONTENT;");
 const G = w.eval("TP_GRAMMAR"), S = w.eval("TP_SANDHI"), ZH = w.eval("ZH_GRAMMAR");
 
-check("TP_GRAMMAR 325 muc (SUA 27/11 v263: 203 -> 305, +102 muc TOPIK con thieu; SUA v259: 130 -> 203, +73 muc TOPIK con thieu)", G.length === 325, G.length);
-check("TP_GRAMMAR quiz 1950 cau (SUA 27/11 v263: 1218 -> 1830, +612; SUA v259: 780 -> 1218, +438)", G.reduce((n, g) => n + g.quiz.length, 0) === 1950);
+check("TP_GRAMMAR 325 muc (SUA 27/11 v263: 203 -> 305, +102 muc TOPIK con thieu; SUA v259: 130 -> 203, +73 muc TOPIK con thieu)", G.length === 327, G.length);
+check("SUA 31/12 v332: quiz TP 1950->1962 do +2 muc x 6 cau A13; TP_GRAMMAR quiz 1962 cau (SUA 27/11 v263: 1218 -> 1830, +612; SUA v259: 780 -> 1218, +438)", G.reduce((n, g) => n + g.quiz.length, 0) === 1962);
 check("TP_SANDHI 7 bai", S.length === 7, S.length);
 
 // idx 5 — Noi cau 고/지만/그래서: bo lap + bo 아서/어서, them 그래서 dung dau cau sau

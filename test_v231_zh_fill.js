@@ -67,15 +67,15 @@ function gfPyForms(p) {
 }
 
 /* (A) Cache + chuoi cam. */
-check("A1 sw.js CACHE_VERSION = ielts-cache-v344; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", /var CACHE_VERSION = "ielts-cache-v344"/.test(swSrc));
-check("A2 sw.js chi co 1 ten cache v344 (khong con v304); SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v344/g) || []).length === 1);
+check("A1 sw.js CACHE_VERSION = ielts-cache-v345; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", /var CACHE_VERSION = "ielts-cache-v345"/.test(swSrc));
+check("A2 sw.js chi co 1 ten cache v345 (khong con v304); SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v345/g) || []).length === 1);
 check("A3 khong co chuoi cam Wav2Vec2", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0 && (contentNewSrc.match(/Wav2Vec2/g) || []).length === 0);
 
 const w = makeWindow(path.join(DIR, "content-new.js"));
 const zv = w.eval("__C.zhVocab");
 check("B1 zhVocab = 561 bo", zv.length === 561, "got " + zv.length); /* SUA 29/12 v327: HSK7 */
 const totalCards = zv.reduce((a, s) => a + (s.cards || []).length, 0);
-check("SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); B2 tong the = 14.346; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8.802 cũ + 842 mới v243); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", totalCards === 14355, "got " + totalCards); /* SUA 23/11 v243 */ /* SUA 29/12 v327: HSK7 */
+check("SUA 31/12 v332: 14355->14400 do +45 the moi A12 (ZH); SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); B2 tong the = 14.346; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (8.802 cũ + 842 mới v243); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", totalCards === 14400, "got " + totalCards); /* SUA 23/11 v243 */ /* SUA 29/12 v327: HSK7 */
 
 const BY_DESIGN = new Set(fillTargets.byDesign.map(t => t.topic));
 const thin = [];
@@ -87,8 +87,9 @@ check("B3 chi con 10 bo mong, dung 10 bo du-theo-chu-de",
 const V243_FILL_ADD = { 31: 2, 32: 4, 33: 5, 37: 6, 40: 1, 42: 4, 44: 3, 62: 3, 63: 1, 70: 4, 71: 1, 75: 1, 82: 5, 83: 2, 100: 1, 111: 3, 114: 1, 134: 3, 142: 1, 143: 1, 147: 8, 148: 1, 165: 1, 198: 5, 286: 7, 297: 10 };
 /* SUA 04/12 v280: chuyen 迟到 HSK4->HSK3 — bo 33 nhan them 1 the (25->26), bo 147 mat 1 the lap (28->27). */
 const V280_FILL_ADD = { 33: 1, 147: -1 };
-const filledBad = fillTargets.targets.filter(t => (zv[t.idx].cards || []).length !== 20 + (V243_FILL_ADD[t.idx] || 0) + (V280_FILL_ADD[t.idx] || 0));
-check("B4 50 bo lap deu du 20 the (+ the v243 cua bo do); SUA 04/12 v280: 33 +1, 147 -1 do chuyen 迟到", filledBad.length === 0, JSON.stringify(filledBad.map(t => t.idx)));
+const V332_FILL_ADD = { 44: 1, 75: 1, 146: 3 }; /* SUA 31/12 v332: bo lap 44 +1 (茶农), 75 +1 (厨余), 146 +3 (粽子/糯米/青椒) do the A12 */
+const filledBad = fillTargets.targets.filter(t => (zv[t.idx].cards || []).length !== 20 + (V243_FILL_ADD[t.idx] || 0) + (V280_FILL_ADD[t.idx] || 0) + (V332_FILL_ADD[t.idx] || 0));
+check("SUA 31/12 v332: + V332_FILL_ADD (44 +1, 75 +1, 146 +3); B4 50 bo lap deu du 20 the (+ the v243 cua bo do); SUA 04/12 v280: 33 +1, 147 -1 do chuyen 迟到", filledBad.length === 0, JSON.stringify(filledBad.map(t => t.idx)));
 
 /* (C) The moi: truong gfl. */
 let gflCards = [];
@@ -195,7 +196,8 @@ fillTargets.targets.forEach(t => {
   if (oldCards.length !== t.n) changedOld.push(t.idx + ": old count " + oldCards.length + " != " + t.n);
   const v243n = V243_FILL_ADD[t.idx] || 0; /* SUA 23/11 v243: bo lap nhan them the v243 chen cuoi file, truoc the N append-luc-load */
   const v280n = V280_FILL_ADD[t.idx] || 0; /* SUA 04/12 v280: chuyen 迟到 — bo 33 +1, bo 147 -1 */
-  if (newCards.length !== 20 + v243n + v280n) changedOld.push(t.idx + ": new count " + newCards.length + " != " + (20 + v243n + v280n));
+  const v332n = V332_FILL_ADD[t.idx] || 0; /* SUA 31/12 v332: bo 44 +1, 75 +1, 146 +3 do the A12 */
+  if (newCards.length !== 20 + v243n + v280n + v332n) changedOld.push(t.idx + ": new count " + newCards.length + " != " + (20 + v243n + v280n + v332n));
   for (let j = 0; j < fileCount; j++) {
     if (newCards[j].han !== oldCards[j].han) { changedOld.push(t.idx + "[" + j + "]: " + newCards[j].han + " != " + oldCards[j].han); break; }
     ["pinyin", "vi", "col", "ex", "exv", "use", "err"].forEach(k => {

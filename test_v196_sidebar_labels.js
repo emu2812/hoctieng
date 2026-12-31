@@ -47,7 +47,7 @@ try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const 
 try { var __sk183 = w.document.querySelector("#onbSkip"); if (__sk183) __sk183.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; saveState();");
 
-check("sw.js CACHE_VERSION đã lên ielts-cache-v333 (SUA 20/11 v226: bump cache v225 -> v226); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v344"') >= 0);
+check("sw.js CACHE_VERSION đã lên ielts-cache-v333 (SUA 20/11 v226: bump cache v225 -> v226); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v345"') >= 0);
 check("không còn chuỗi cấm (QT-09)", (htmlSrc + contentNewSrc + swSrc).indexOf("Wav" + "2Vec2") < 0);
 
 /* ---- 1. HOME_NAV_MAP: 9 nhãn mới đúng thứ tự, target/kind không đổi ---- */
@@ -118,8 +118,8 @@ check("nút '?' game vẫn là Hướng dẫn chơi game (không phải tab)", g
 /* ---- 6. Kho nội dung 0 diff vs backup v197-pre (live v196) ---- */
 check("EN grammar 161 mục (SUA v203: 134 + 14 muc register; SUA 17/11 v213: 148 -> 149, +1 muc P2-10 ke chuyen bang thi qua khu; SUA 20/11 v225: 149 -> 161, +12 muc ngu phap EN C2 moi)", ev(w, "window.__CONTENT.grammar.length") === 161, String(ev(w, "window.__CONTENT.grammar.length")));
 check("ZH_GRAMMAR 543 mục (SUA 29/12 v327: 428->543 do +115 muc HSK 3.0; SUA v218: 181 -> 423, +242 muc GF0025-2021 cap 1-6; SUA 23/11 v244: 423->428 do +5 muc moi)", ev(w, "window.__ZH.length") === 543, String(ev(w, "window.__ZH.length")));
-check("TC_GRAMMAR 58 mục (SUA 21/12 v310: 52 -> 58 do F3 them 6 tram TC_GRAMMAR_F3_A1/C1; SUA 19/12 v308: 40 -> 52 do Đợt A them 12 muc ngu phap TC; SUA 17/11 v213: 34 -> 35, +1 muc P2-11 phan tu lam tinh tu; SUA 27/11 v262: 35 -> 40, +5 muc TC-33..TC-37)", ev(w, "window.__TC.length") === 58, String(ev(w, "window.__TC.length")));
-check("TP_GRAMMAR 325 mục (SUA 27/11 v263: 203 -> 305, +102 muc TOPIK con thieu; SUA 26/11 v259: 130 -> 203)", ev(w, "window.__TP.length") === 325, String(ev(w, "window.__TP.length")));
+check("SUA 31/12 v332: TC 58->60 do +g58/g59 A13; TC_GRAMMAR 60 mục (SUA 21/12 v310: 52 -> 58 do F3 them 6 tram TC_GRAMMAR_F3_A1/C1; SUA 19/12 v308: 40 -> 52 do Đợt A them 12 muc ngu phap TC; SUA 17/11 v213: 34 -> 35, +1 muc P2-11 phan tu lam tinh tu; SUA 27/11 v262: 35 -> 40, +5 muc TC-33..TC-37)", ev(w, "window.__TC.length") === 60, String(ev(w, "window.__TC.length")));
+check("SUA 31/12 v332: TP 325->327 do +g325/g326 A13; TP_GRAMMAR 327 mục (SUA 27/11 v263: 203 -> 305, +102 muc TOPIK con thieu; SUA 26/11 v259: 130 -> 203)", ev(w, "window.__TP.length") === 327, String(ev(w, "window.__TP.length")));
 /* SUA v202: v202 sua r/ipa TAI CHO (khong append-only) — thay check tien to bang
    check: moi dong khac backup chi duoc khac o gia tri r/ipa (probe v202 kiem
    chi tiet 304 r TP + 5 ipa TC + 2 ipa EN theo truong). */

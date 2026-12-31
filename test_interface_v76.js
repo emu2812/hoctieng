@@ -44,7 +44,7 @@ if (!evalOk) { console.log("TONG V76: " + pass + " PASS, " + fail + " FAIL"); pr
 
 try { const g = w.document.querySelector("#landGuest"); if (g) g.click(); const e2 = w.document.querySelector("#landEn"); if (e2) e2.click(); } catch (e) {}
 w.eval("state.track = 'en'; state.trackChosen = true; state.onboardingDone = true; saveState();"); /* SUA v304 S1: bo qua onboarding bang state */
-check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf("ielts-cache-v344") >= 0);
+check("sw.js CACHE_VERSION đã lên v86 (SUA 05/11 lat cat Rong Lua v77; SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", swSrc.indexOf("ielts-cache-v345") >= 0);
 
 /* ---- A. Điều hướng mobile: MỘT điều hướng, nhãn nhất quán ---- */
 {
@@ -92,8 +92,8 @@ check("B4 tên tab vẫn hiện đúng 1 lần ở H1 + chip đang chọn (khôn
   click(w, '[data-step="classroom"]');
   const nudge = q(w, "#nudgeModal");
   if (nudge && nudge.style.display === "flex") click(w, "#nudgeGo");
-  check("B5 (v120) trong bài học từ vựng: dòng vị trí ẨN; tien do o thanh tren .vk-progress 1/20 + bo dem 'Thẻ 1/20 · Bước 1/5' (v170 N4)",
-    pos() === "" && ((txt(w, "#app") || "").includes("Thẻ 1/20 · Bước 1/5")) && !!w.document.querySelector(".vk-progress") && (w.document.querySelector(".vk-progress") || {}).getAttribute("aria-valuenow") === "5", pos());
+  check("SUA 31/12 v332: bo 24 20->21 the do +1 the like A12, bo dem 1/20->1/21 (aria-valuenow giu 5 vi round(1/21*100)=5); B5 (v120) trong bài học từ vựng: dòng vị trí ẨN; tien do o thanh tren .vk-progress 1/21 + bo dem 'Thẻ 1/21 · Bước 1/5' (v170 N4)",
+    pos() === "" && ((txt(w, "#app") || "").includes("Thẻ 1/21 · Bước 1/5")) && !!w.document.querySelector(".vk-progress") && (w.document.querySelector(".vk-progress") || {}).getAttribute("aria-valuenow") === "5", pos());
   ev(w, "go('practice')");
 }
 

@@ -77,7 +77,7 @@ function sentsOf(s) { return String(s || "").split(". ").map(function (x) { retu
 
 (async function () {
   /* ---------- C0. Cache + chuoi cam ---------- */
-  check("c0-cache-v173 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf("ielts-cache-v344") >= 0, "sw.js co v263");
+  check("c0-cache-v173 (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", swSrc.indexOf("ielts-cache-v345") >= 0, "sw.js co v263");
   check("c0-cache-v172-absent", swSrc.indexOf("ielts-cache-v172") < 0, "sw.js khong con v172");
   check("c0-no-wav2vec2", htmlSrc.indexOf("Wav2Vec2") < 0 && contentNewSrc.indexOf("Wav2Vec2") < 0, "khong co chuoi cam trong index/content-new");
 
@@ -85,12 +85,12 @@ function sentsOf(s) { return String(s || "").split(". ").map(function (x) { retu
   {
     const { w } = loadWindow(); await tick(80);
     const tc = ev(w, "TC_GRAMMAR"), tp = ev(w, "TP_GRAMMAR");
-    check("f6-tc-count (SUA 20/12 v310 F3: 52 -> 58 do them 6 muc g52-g57; SUA 19/12 v308: 40 -> 52 do Đợt A them 12 muc ngu phap TC)", tc.length === 58, "TC_GRAMMAR 52 muc (22 cu + 10 moi v191 + 2 moi v193 + 1 moi v213 + 5 moi v262 + 12 moi Đợt A), got " + tc.length);
-    check("f6-tp-count", tp.length === 325, "TP_GRAMMAR 325 muc (28 cu + 58 moi v190 + 42 moi v195 + 2 moi v213 + 73 moi v259 + 102 moi v263), got " + tp.length);
+    check("SUA 31/12 v332: TC 58->60 do +g58/g59 A13; f6-tc-count (SUA 20/12 v310 F3: 52 -> 58 do them 6 muc g52-g57; SUA 19/12 v308: 40 -> 52 do Đợt A them 12 muc ngu phap TC)", tc.length === 60, "TC_GRAMMAR 52 muc (22 cu + 10 moi v191 + 2 moi v193 + 1 moi v213 + 5 moi v262 + 12 moi Đợt A), got " + tc.length);
+    check("SUA 31/12 v332: TP 325->327 do +g325/g326 A13; f6-tp-count", tp.length === 327, "TP_GRAMMAR 325 muc (28 cu + 58 moi v190 + 42 moi v195 + 2 moi v213 + 73 moi v259 + 102 moi v263), got " + tp.length);
     const tcExN = tc.reduce(function (a, g) { return a + (g.examples || []).length; }, 0);
     const tpExN = tp.reduce(function (a, g) { return a + (g.examples || []).length; }, 0);
-    check("f6-tc-ex-total (SUA 20/12 v310 F3: 144 -> 156 do them 12 vi du o 6 muc moi g52-g57; SUA 19/12 v308: 120 -> 144 do Đợt A them 24 vi du o 12 muc moi)", tcExN === 156, "TC tong 144 vi du (75 cu + 45 moi v262 + 24 moi Đợt A), got " + tcExN);
-    check("f6-tp-ex-total", tpExN === 657, "TP tong 657 vi du (SUA 23/12 v315 F5a: 655->657 do g314 +1 vi du (g308 giu ngoai theo quyet parent, khong +2); SUA 22/12 W1-A: 615->655 do +40 vi du muc 305..324);  (52 cu + 116 moi v190 + 84 moi v195 + 4 moi v213 + 146 moi v259 + 204 moi v263 + 8 moi v285: 7 vi du v285-057 g7/g8/g9/g10/g11/g19/g21 + 1 vi du v285-058 g277 + 1 vi du v302 TP-5 g27 gop diem rieng cua g54), got " + tpExN);
+    check("f6-tc-ex-total (SUA 20/12 v310 F3: 144 -> 156 do them 12 vi du o 6 muc moi g52-g57; SUA 19/12 v308: 120 -> 144 do Đợt A them 24 vi du o 12 muc moi)", tcExN === 163, "TC tong 144 vi du (75 cu + 45 moi v262 + 24 moi Đợt A), got " + tcExN);
+    check("SUA 31/12 v332: vi du TP 657->663 do +6 vi du (g325/g326 moi muc 3 vi du) A13; f6-tp-ex-total", tpExN === 663, "TP tong 657 vi du (SUA 23/12 v315 F5a: 655->657 do g314 +1 vi du (g308 giu ngoai theo quyet parent, khong +2); SUA 22/12 W1-A: 615->655 do +40 vi du muc 305..324);  (52 cu + 116 moi v190 + 84 moi v195 + 4 moi v213 + 146 moi v259 + 204 moi v263 + 8 moi v285: 7 vi du v285-057 g7/g8/g9/g10/g11/g19/g21 + 1 vi du v285-058 g277 + 1 vi du v302 TP-5 g27 gop diem rieng cua g54), got " + tpExN);
     let tcShape = true, tpShape = true;
     tc.forEach(function (g) { if (!Array.isArray(g.examples) || !g.examples.length || typeof g.rule !== "string" || !g.rule || (g.quiz || []).length !== 6) tcShape = false; });
     tp.forEach(function (g) { if (!Array.isArray(g.examples) || !g.examples.length || typeof g.rule !== "string" || !g.rule || (g.quiz || []).length !== 6) tpShape = false; });
@@ -115,8 +115,8 @@ function sentsOf(s) { return String(s || "").split(". ").map(function (x) { retu
       });
       sentsOf(g.rule).forEach(function (s, si) { if (g.explain.indexOf(s) < 0 && !TP_FAITH_RULE_ALLOW[gi + ":" + si]) tpFaith = false; });
     });
-    check("f6-tc-faithful", tcFaith, "moi vi du/quy tac TC deu la cau co san trong explain goc (khong bia)");
-    check("f6-tp-faithful", tpFaith, "moi vi du/quy tac TP deu la cau co san trong explain goc (khong bia) (SUA 15/12 v302 TP-6: tru 3 cau khung rule bai on tap idx 262 — TP_FAITH_RULE_ALLOW)");
+    check("SUA 31/12 v332: rule g58/g59 da sua cho nguyen van trong explain; f6-tc-faithful", tcFaith, "moi vi du/quy tac TC deu la cau co san trong explain goc (khong bia)");
+    check("SUA 31/12 v332: rule g325/g326 da sua cho nguyen van trong explain; f6-tp-faithful", tpFaith, "moi vi du/quy tac TP deu la cau co san trong explain goc (khong bia) (SUA 15/12 v302 TP-6: tru 3 cau khung rule bai on tap idx 262 — TP_FAITH_RULE_ALLOW)");
     check("f6-tp6-mistakes", ev(w, "TP_GRAMMAR[6].mistakes") === "Đừng nhầm: 가다 (đi) dùng 에, hành động tại chỗ dùng 에서." && ev(w, "TP_GRAMMAR[6].rule.indexOf('Đừng nhầm')") < 0 && ev(w, "TP_GRAMMAR[6].explain.indexOf('Đừng nhầm')") >= 0, "TP g6: cau 'Dung nham' tach tu rule ra mistakes, explain goc van co");
     check("f6-mistakes-only-tp6", ev(w, "TC_GRAMMAR.filter(function(g){return !!g.mistakes;}).length") === 0 && ev(w, "TP_GRAMMAR.filter(function(g){return !!g.mistakes;}).length") === 1, "chi TP g6 co mistakes (cac muc khac khong co khoi loi rieng trong explain)");
     check("f6-tc0-tense", ev(w, "TC_GRAMMAR[0].tenseTable.length") === 3, "bang thi TC g0 con nguyen 3 dong");

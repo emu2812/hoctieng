@@ -37,7 +37,7 @@ ev("state.track='zh'");
 const G71 = ev("window.G71");
 
 // ---------- 0. Cache v267 + không chuỗi cấm ----------
-check("C0 sw.js CACHE_VERSION = ielts-cache-v344; SUA 30/12 v328: bump pin v340->v341, 0 lần v304; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.includes('CACHE_VERSION = "ielts-cache-v344"') && (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v344/g) || []).length === 1);
+check("C0 sw.js CACHE_VERSION = ielts-cache-v345; SUA 30/12 v328: bump pin v340->v341, 0 lần v304; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", swSrc.includes('CACHE_VERSION = "ielts-cache-v345"') && (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v345/g) || []).length === 1);
 check("C0b không chuỗi cấm Wav2Vec2", htmlSrc.indexOf("Wav2Vec2") < 0 && contentNewSrc.indexOf("Wav2Vec2") < 0);
 
 // ---------- Z2: gõ pinyin có thanh ----------

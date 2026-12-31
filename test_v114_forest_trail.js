@@ -193,8 +193,8 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
   check("CSS (e3): ảnh rừng đã có trong precache sw.js (offline vẫn thấy rừng)",
     fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("assets/ronglua/rung-1.jpg") >= 0
     && fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("assets/ronglua/rung-3.jpg") >= 0);
-  check("cache (e4): sw.js đã bump ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344",
-    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v344"') >= 0);
+  check("cache (e4): sw.js đã bump ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345",
+    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v345"') >= 0);
 
   console.log("----");
   console.log("V114-TRAIL: " + pass + " PASS, " + fail + " FAIL");

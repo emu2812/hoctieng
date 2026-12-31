@@ -50,17 +50,17 @@ check("T0b TP_GRAMMAR ton tai", Array.isArray(G));
 
 console.log("\n== T1: cache sw.js v259 ==");
 const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-check("T1a sw.js co ielts-cache-v333 dung 1 lan (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", (sw.match(/ielts-cache-v344/g) || []).length === 1, (sw.match(/ielts-cache-v304/g) || []).length);
+check("T1a sw.js co ielts-cache-v333 dung 1 lan (SUA 27/11 v263: v262->v263); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", (sw.match(/ielts-cache-v345/g) || []).length === 1, (sw.match(/ielts-cache-v304/g) || []).length);
 check("T1b sw.js khong con ielts-cache-v258", (sw.match(/ielts-cache-v258/g) || []).length === 0, (sw.match(/ielts-cache-v258/g) || []).length);
 
 console.log("\n== T2: tong so ==");
-check("T2a TP_GRAMMAR 325 muc (SUA 27/11 v263: 203->305)", G.length === 325, G.length);
+check("T2a TP_GRAMMAR 325 muc (SUA 27/11 v263: 203->305)", G.length === 327, G.length);
 const qTotal = G.reduce((s, g) => s + (g.quiz || []).length, 0);
-check("T2b tong quiz 1950 cau (SUA 27/11 v263: 1218->1830)", qTotal === 1950, qTotal);
+check("SUA 31/12 v332: quiz TP 1950->1962 do +2 muc x 6 cau A13; T2b tong quiz 1962 cau (SUA 27/11 v263: 1218->1830)", qTotal === 1962, qTotal);
 const exTotal = G.reduce((s, g) => s + (g.examples || []).length, 0);
-check("T2c tong vi du 657 (SUA 23/12 v315 F5a: 655->657 do g314 +2 vi du (g308 giu ngoai theo quyet parent); SUA 22/12 W1-A: 615->655 do +40 vi du muc 305..324); (SUA 27/11 v263: 402->606); SUA 06/12 v285: 606->614 do +8 vi du TP v285 (v285-057/058/060); SUA 15/12 v302: 614->615 do +1 vi du TP-5 muc 27 (gop diem rieng cua muc 54)", exTotal === 657, exTotal);
+check("SUA 31/12 v332: vi du TP 657->663 do +6 vi du (g325/g326 moi muc 3 vi du) A13; T2c tong vi du 663 (SUA 23/12 v315 F5a: 655->657 do g314 +2 vi du (g308 giu ngoai theo quyet parent); SUA 22/12 W1-A: 615->655 do +40 vi du muc 305..324); (SUA 27/11 v263: 402->606); SUA 06/12 v285: 606->614 do +8 vi du TP v285 (v285-057/058/060); SUA 15/12 v302: 614->615 do +1 vi du TP-5 muc 27 (gop diem rieng cua muc 54)", exTotal === 663, exTotal);
 const lv = {}; G.forEach(g => { lv[g.level] = (lv[g.level] || 0) + 1; });
-check("T2d level TOPIK I 107 / I-II 4 / TOPIK II 214 (SUA 22/12 W1-A: 194->214 do +20 muc TOPIK II) (SUA 27/11 v263: 65/4/134->107/4/194)", lv["TOPIK I"] === 107 && lv["TOPIK I–II"] === 4 && lv["TOPIK II"] === 214, JSON.stringify(lv));
+check("SUA 31/12 v332: TOPIK I 107->109 do +g325/g326 A13 (ca 2 TOPIK I); T2d level TOPIK I 109 / I-II 4 / TOPIK II 214 (SUA 22/12 W1-A: 194->214 do +20 muc TOPIK II) (SUA 27/11 v263: 65/4/134->107/4/194)", lv["TOPIK I"] === 109 && lv["TOPIK I–II"] === 4 && lv["TOPIK II"] === 214, JSON.stringify(lv));
 
 console.log("\n== T3: 73 muc moi idx 130..202 ==");
 const badName = [];

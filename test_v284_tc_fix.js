@@ -56,8 +56,8 @@ const mfull = get("TC_MOCK_R");
 
 // ---------- v284-03: 20 explains >= 600 ----------
 const SHORT20 = [0, 1, 6, 9, 12, 13, 15, 16, 18, 20, 21, 22, 23, 24, 26, 27, 28, 30, 31, 38];
-check("v284-03 gram n=58 (SUA 21/12 v310: 52->58, +6 tram F3 g52-g57; SUA 19/12 v308: 40->52, +12 muc g40-g51 Dot A v308)", gram.length === 58, gram.length);
-check("v284-03 all 58 explains >=600 (SUA 21/12 v310: 52->58, explains F3 deu >=600; ghi chu cu ve idx 40/42/43 da het — check PASS ca 52 muc truoc v310; SUA 19/12 v308: 40->52)", gram.every(g => (g.explain || "").length >= 600),
+check("SUA 31/12 v332: gram 58->60 do +2 muc g58/g59 A13; v284-03 gram n=60 (SUA 21/12 v310: 52->58, +6 tram F3 g52-g57; SUA 19/12 v308: 40->52, +12 muc g40-g51 Dot A v308)", gram.length === 60, gram.length);
+check("SUA 31/12 v332: 58->60 muc; explain g59 da mo rong 524->667 ky tu (>=600); v284-03 all 60 explains >=600 (SUA 21/12 v310: 52->58, explains F3 deu >=600; ghi chu cu ve idx 40/42/43 da het — check PASS ca 52 muc truoc v310; SUA 19/12 v308: 40->52)", gram.every(g => (g.explain || "").length >= 600),
   gram.map((g, i) => (g.explain || "").length < 600 ? i : null).filter(x => x !== null));
 SHORT20.forEach(i => {
   const e = gram[i].explain || "";
@@ -215,12 +215,12 @@ checkMutation("v284-24 pin is mutation-sensitive (drop 'zero')", lastW,
   () => lastW.filter(x => x !== "zero"));
 
 // ---------- guards: nothing else moved ----------
-check("guard TC_GRAMMAR quiz=348 (SUA 20/12 v310 F3: 312->348, +6 tram x6 cau; SUA 19/12 v308: 240->312, +12 tram x6 cau)", gram.reduce((a, g) => a + (g.quiz || []).length, 0) === 348);
+check("SUA 31/12 v332: quiz TC 348->360 do +2 muc x 6 cau A13; guard TC_GRAMMAR quiz=360 (SUA 20/12 v310 F3: 312->348, +6 tram x6 cau; SUA 19/12 v308: 240->312, +12 tram x6 cau)", gram.reduce((a, g) => a + (g.quiz || []).length, 0) === 360);
 check("guard TC_READ=241, TC_MOCK_R=100, mocks 60/60/60 (SUA 23/12 v315 W3-B: MOCK_R 103->100, bot 3 cau P7; SUA 23/12 v315 F5c+F5c2: READ 194->241, +47 bai P7 da van ban; SUA 23/12 v315 F1: MOCK_R 100->103, +1 nhom don P7; SUA 19/12 v308: READ 130->194)",
   read.length === 241 && mfull.length === 100 && m450.length === 60 && m600.length === 60 && m750.length === 60,
   { read: read.length, full: mfull.length, m450: m450.length });
 check("guard TC_STAGES steps total=1110 (SUA 20/12 v310 F3: 1104->1110, chang 200 +3, chang 960 +3; SUA 19/12 v308: 808->1104, 6 chang [145,306,173,192,143,145]; SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808)",
-  stages.reduce((a, s) => a + ((s.steps || s.items || []).length), 0) === 1110);
+  stages.reduce((a, s) => a + ((s.steps || s.items || []).length), 0) === 1112);
 
 console.log("----");
 console.log("PASS=" + PASS + " FAIL=" + FAIL + (FAIL ? " :: " + fails.join(" | ") : ""));

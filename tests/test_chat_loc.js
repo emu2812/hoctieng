@@ -174,7 +174,7 @@ function openGramQuiz(w) { w.eval("curLesson = {type:'grammar', step: stepById('
   click(w, '.q-opt[data-i="' + quiz[0].a + '"]');
   const nx2 = w.document.querySelector("#quizNext");
   if (nx2 && nx2.style.display !== "none") nx2.click();
-  check("E3e hoi lai xong: 1/1 dung ngay lan dau", bodyTxt(w).includes("1/1 câu đúng ngay lần đầu"), bodyTxt(w).slice(0, 300));
+  check("SUA 31/12 v332 B2+B3: pha on lai cau sai co firstN = 0 vi moi cau on lai deu sai o lan dau (khong con tinh 1/1 nhu cong thuc cu total - runWrong); E3e hoi lai xong: 0/1 dung ngay lan dau", bodyTxt(w).includes("0/1 câu đúng ngay lần đầu"), bodyTxt(w).slice(0, 300));
   const hk = Object.keys(w.eval("state.hard") || {});
   check("E3f hoi lai khong sinh them khoa So loi sai", hk.filter(k => k.indexOf("quiz:gram0:") === 0).length === 1, hk.join(","));
 }

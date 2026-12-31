@@ -79,7 +79,7 @@ w.__ST.skillDone[wKeys[8]] = true;
 check("W16b Cong Band 0: 8/51 -> chua mo (can 41/51)", w.__CTO("Band 0") === false);
 w.__ST.skillDone[wKeys[9]] = true;
 wKeys.slice(10, 41).forEach(k => { w.__ST.skillDone[k] = true; }); // SUA 19/12 v308: cong moi 41/51 — set them 31 key (wKeys[10..40]) de du 41 buoc tinh cong (40 qua skillDone + 1 Tu vung qua pos)
-w.__ST.pos["vocab:305"] = 30; // SUA 28/11 v266 E12: buoc Tu vung (vocabPos:305) chi tinh xong khi hoc het 30 the cua set 305 (rbStepDone doc state.pos, khong doc skillDone) — day la cach UI that danh dau xong buoc Tu vung
+w.__ST.pos["vocab:305"] = 31; // SUA 31/12 v332: set 305 30->31 the do +1 the sweet A12; SUA 28/11 v266 E12: buoc Tu vung (vocabPos:305) chi tinh xong khi hoc het 31 the cua set 305 (rbStepDone doc state.pos, khong doc skillDone) — day la cach UI that danh dau xong buoc Tu vung
 check("W16c Cong Band 0: 41/51 -> mo (ceil 80% = 41)", w.__CTO("Band 0") === true);
 w.__ST.skillDone = {}; w.__ST.hard = {};
 // Luồng chấm qua DOM

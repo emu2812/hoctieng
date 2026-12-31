@@ -38,7 +38,7 @@ if (lens.v < 160 || lens.g < 20 || lens.l < 40 || lens.r < 44 || lens.c < 6 || l
 }
 const vocab = JSON.parse(ev("JSON.stringify(TP_VOCAB.slice(140,160))"));
 check("L4a 20 bo tu moi o v140-v159", vocab.length === 20, vocab.length);
-check("L4b Moi bo 15 the (tru bo [155] 14 the — SUA 09/12 v287 F-C L14: drop 지속가능성, giu 지속 가능성 [166][10])", vocab.every((s, i) => s.cards.length === (i === 15 ? 14 : 15)), vocab.map(s => s.cards.length).join(","));
+check("SUA 31/12 v332: tru bo [144] 16 the do +1 the 스마트 A12; L4b Moi bo 15 the (tru bo [155] 14 the — SUA 09/12 v287 F-C L14: drop 지속가능성, giu 지속 가능성 [166][10])", vocab.every((s, i) => s.cards.length === (i === 15 ? 14 : (i === 4 ? 16 : 15))), vocab.map(s => s.cards.length).join(","));
 check("L4c Moi the du 5 truong w/r/vi/ex/exv, khong rong",
   vocab.every(s => s.cards.every(c => ["w", "r", "vi", "ex", "exv"].every(f => typeof c[f] === "string" && c[f].trim().length > 0))));
 const dup = JSON.parse(ev(`JSON.stringify((function(){

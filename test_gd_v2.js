@@ -169,9 +169,9 @@ console.log("\n== Suite B: thanh dưới + ăn mừng ==");
   /* (sua 27/10, tien le G4e): vong lap 20x Phat am + AI dat cu ma hoa luat
      17:03 25/10 (phat am dat la tu qua ngay). Luat moi hon (Bui 10:38–10:39
      26/10: moi tu hoc qua 5 buoc — nghe -> chon x2 -> phat am -> go)
-     bat di het bo 20 the theo luong moi moi toi man tong ket; cac assert
+     bat di het bo 21 the theo luong moi moi toi man tong ket (SUA 31/12 v332: bo 24 20->21 do +1 the like A12); cac assert
      B1–B4 giu nguyen y (da kiem chung bang probe chay that luong moi). */
-  for (let c = 0; c < 20; c++) {
+  for (let c = 0; c < 21; c++) {
     /* v107: luong moi — nghe -> chon x2 -> phat am 90/90 (tu sang buoc go) -> go dung -> xong the.
        SUA 28/10 (L10): buoc go an tu to — doc tu o buoc 0 (luc con hien de hoc). */
     const wordEl = w.document.querySelector("#cardBig");

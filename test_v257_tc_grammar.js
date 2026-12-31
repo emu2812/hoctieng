@@ -26,9 +26,9 @@ let fails = 0, total = 0;
 function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra === undefined ? "" : JSON.stringify(extra)); } else { console.log("PASS:", name); } }
 
 const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-check("sw.js CACHE_VERSION v269 (am phu dinh v268===0 && v269===1); SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344",
-  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v344/g) || []).length === 1,
-  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v344/g) || []).length);
+check("sw.js CACHE_VERSION v269 (am phu dinh v268===0 && v269===1); SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345",
+  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v345/g) || []).length === 1,
+  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v345/g) || []).length);
 
 const htmlSrc = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
 const dom = new JSDOM(htmlSrc, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
@@ -44,8 +44,8 @@ w.eval(fs.readFileSync(path.join(BASE, "ielts-rebuild", "config.js"), "utf8")
   + "\n;window.__C=CONTENT;");
 const G = w.eval("TC_GRAMMAR");
 
-check("TC_GRAMMAR 58 muc (SUA 20/12 v310 F3: 52->58, +6 muc g52-g57; SUA 19/12 v308: 40->52, +12 muc g40-g51 Dot A v308; SUA 27/11 v262: 35 -> 40, +5 muc TC-33..TC-37)", G.length === 58, G.length);
-check("TC_GRAMMAR quiz 348 cau (SUA 21/12 v310: 312->348, +6 tram F3 x 6 cau; SUA 19/12 v308: 240->312, +12 muc x 6 cau; SUA 27/11 v262: 210 -> 240)", G.reduce((n, g) => n + g.quiz.length, 0) === 348);
+check("SUA 31/12 v332: TC_GRAMMAR 58->60 do +2 muc g58/g59 A13; TC_GRAMMAR 60 muc (SUA 20/12 v310 F3: 52->58, +6 muc g52-g57; SUA 19/12 v308: 40->52, +12 muc g40-g51 Dot A v308; SUA 27/11 v262: 35 -> 40, +5 muc TC-33..TC-37)", G.length === 60, G.length);
+check("SUA 31/12 v332: quiz TC 348->360 do +2 muc x 6 cau A13; TC_GRAMMAR quiz 360 cau (SUA 21/12 v310: 312->348, +6 tram F3 x 6 cau; SUA 19/12 v308: 240->312, +12 muc x 6 cau; SUA 27/11 v262: 210 -> 240)", G.reduce((n, g) => n + g.quiz.length, 0) === 360);
 
 // idx 23 — why dung: anybody dung duoc trong cau khang dinh ("Anybody can join")
 const g23 = G[23];

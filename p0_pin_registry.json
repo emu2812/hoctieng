@@ -170,17 +170,18 @@
    "anchor": "zhStageSeq|ZH_?STAGES"
   },
   "stages_total.tc": {
-   "current": 1110,
+   "current": 1112,
    "label": "Tong buoc lo trinh TC (TC_STAGES)",
    "old": [
     808,
-    1104
+    1104,
+    1110
    ],
    "source": "vm",
    "anchor": "TC_?STAGES"
   },
   "stages_total.tp": {
-   "current": 1112,
+   "current": 1114,
    "label": "Tong buoc lo trinh TP (TP_STAGES)",
    "old": [
     880,
@@ -188,7 +189,8 @@
     981,
     1001,
     1002,
-    1033
+    1033,
+    1112
    ],
    "source": "vm",
    "anchor": "TP_?STAGES"
@@ -307,21 +309,23 @@
    "anchor": "TC_?ENTRY_?QS|entryQs"
   },
   "tc_grammar": {
-   "current": 58,
+   "current": 60,
    "label": "So muc ngu phap TC (TC_GRAMMAR)",
    "old": [
     40,
-    52
+    52,
+    58
    ],
    "source": "vm",
    "anchor": "TC_?GRAMMAR"
   },
   "tc_grammar_quiz": {
-   "current": 348,
+   "current": 360,
    "label": "So cau quiz ngu phap TC",
    "old": [
     240,
-    312
+    312,
+    348
    ],
    "source": "vm",
    "anchor": "TC_?GRAMMAR"
@@ -406,14 +410,15 @@
    "anchor": "VIDEO_?NEW"
   },
   "vocab_cards.en": {
-   "current": 13798,
+   "current": 13806,
    "label": "So the tu vung EN",
    "old": [
     8552,
     13783,
     13785,
     13800,
-    13801
+    13801,
+    13798
    ],
    "source": "vm",
    "anchor": "CONTENT\\.vocab|__C\\.vocab|\\bvocab\\b|vocabCards"
@@ -432,26 +437,28 @@
    "anchor": "TC_?VOCAB|tcCards|__TCV"
   },
   "vocab_cards.tp": {
-   "current": 14263,
+   "current": 14268,
    "label": "So the tu vung TP",
    "old": [
     4865,
     8807,
     8896,
     8916,
-    10373
+    10373,
+    14263
    ],
    "source": "vm",
    "anchor": "TP_?VOCAB|tpCards"
   },
   "vocab_cards.zh": {
-   "current": 14355,
+   "current": 14400,
    "label": "So the tu vung ZH",
    "old": [
     9649,
     9650,
     14346,
-    14351
+    14351,
+    14355
    ],
    "source": "vm",
    "anchor": "zhVocab|ZH_?VOCAB|zhCards"

@@ -41,7 +41,7 @@ const VOCAB = ev("TP_VOCAB"), GRAM = ev("TP_GRAMMAR"), LIST = ev("TP_LISTEN"),
 
 // (0) Do dai tong sau khi noi ca 4 khoi
 check("SUA 29/12 v324: 460->539 bo do +79 bo NIKL moi vao lo trinh; SUA 23/12 v315 F4: 429/8.916->460/10.373 do +31 bo/+1.457 the NIKL; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; L6a Tong TP_VOCAB = 460 bo; SUA 19/12 v308: 324->427 (A1e +3 bo, A2 +100 bo) (120 cu + 80 moi cap 3-6 + 6 moi dot 14 cap 4 + 57 moi dot (d1) cap 5 + 30 moi dot (d2a) cap 6 + 26 moi dot (d2b) cap 6)", VOCAB.length === 539, VOCAB.length);
-check("L6b Tong TP_GRAMMAR = 325 tram (SUA 22/12 W1-A: +20 muc L6 co dien/van chuong, 305->325) (28 cu + 58 moi v190; SUA v195: +42 Kinh ngu/Thanh ngu; SUA 17/11 v213 dot C: +2 tram P2-12; SUA 27/11 v263: +102 tram)", GRAM.length === 325, GRAM.length);
+check("SUA 31/12 v332: TP_GRAMMAR 325->327 (+2 tram A13 g325/g326); L6b Tong TP_GRAMMAR = 325 tram (SUA 22/12 W1-A: +20 muc L6 co dien/van chuong, 305->325) (28 cu + 58 moi v190; SUA v195: +42 Kinh ngu/Thanh ngu; SUA 17/11 v213 dot C: +2 tram P2-12; SUA 27/11 v263: +102 tram)", GRAM.length === 327, GRAM.length);
 check("L6c Tong TP_LISTEN = 74 bai (20 cu + 40 moi + 10 moi dot expand18 + 4 moi v266 W5)", LIST.length === 74, LIST.length);
 check("L6d Tong TP_READ = 84 bai (24 cu + 40 moi + 6 moi dot expand18 + 10 moi v266 W5 + 4 moi v266 W6 van hoa)", READ.length === 84, READ.length);
 check("L6e Tong TP_CHECK = 8 bai (4 cu + 4 moi)", CHK.length === 8, CHK.length);
@@ -86,17 +86,17 @@ check("L6ac Dot (d2a): 0 trung w voi kho cu v0-v262", ov2a.length === 0, "trung:
 let d2bWords = [], d2bOk = true;
 for (let i = 293; i <= 318; i++) {
   const st = VOCAB[i];
-  if (!st || !Array.isArray(st.cards) || st.cards.length !== 15) { d2bOk = false; continue; }
+  if (!st || !Array.isArray(st.cards) || st.cards.length !== (i === 301 ? 16 : 15)) { d2bOk = false; continue; }
   st.cards.forEach(c => { if (!(c.w && c.r && c.vi && c.ex && c.exv)) d2bOk = false; d2bWords.push(c.w); });
 }
-check("L6ba Dot (d2b): 26 bo v293-v318, moi bo 15 the du 5 truong", d2bOk && d2bWords.length === 390, "the=" + d2bWords.length);
+check("SUA 31/12 v332: tru bo [301] 16 the do +1 the 재활용률 A12, tong 390->391; L6ba Dot (d2b): 26 bo v293-v318, moi bo 15 the du 5 truong", d2bOk && d2bWords.length === 391, "the=" + d2bWords.length);
 check("L6bb Dot (d2b): 0 trung w noi bo", new Set(d2bWords).size === d2bWords.length, "trung=" + (d2bWords.length - new Set(d2bWords).size));
 const oldAll2 = new Set();
 for (let i = 0; i < 293; i++) if (VOCAB[i]) (VOCAB[i].cards || []).forEach(c => oldAll2.add(c.w));
 const ov2b = d2bWords.filter(x => oldAll2.has(x));
 check("L6bc Dot (d2b): 0 trung w voi kho cu v0-v292", ov2b.length === 0, "trung: " + [...new Set(ov2b)].join(", "));
 const totalCards = VOCAB.reduce((n, s) => n + (s.cards || []).length, 0);
-check("SUA 29/12 v324: TP 10373->14263 the do +3890 the NIKL moi; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; L6k Tong tich luy = 10373 the (SUA 23/12 v315 F4: 8.916->10.373 do +1.457 the NIKL); SUA 19/12 v308: 4865->8807 (A1e +3 bo, A2 +100 bo); SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: 4854->4848 (L14 drop 6 the TP trung khoang trang); SUA 05/12 v284: 4843->4854 (+11 the: set 8 'So dem va thoi gian' 15->26) (SUA 02/11 dot 14: +90 the cap 4; SUA 02/11 dot (d1): +57 bo tu vung Cap 5; SUA 02/11 dot (d2a): +30 bo tu vung Cap 6; SUA 02/11 dot (d2b): +26 bo tu vung Cap 6)", totalCards === 14263, totalCards);
+check("SUA 31/12 v332: 14263->14268 do +5 the moi A12 (TP); SUA 29/12 v324: TP 10373->14263 the do +3890 the NIKL moi; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; L6k Tong tich luy = 10373 the (SUA 23/12 v315 F4: 8.916->10.373 do +1.457 the NIKL); SUA 19/12 v308: 4865->8807 (A1e +3 bo, A2 +100 bo); SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: 4854->4848 (L14 drop 6 the TP trung khoang trang); SUA 05/12 v284: 4843->4854 (+11 the: set 8 'So dem va thoi gian' 15->26) (SUA 02/11 dot 14: +90 the cap 4; SUA 02/11 dot (d1): +57 bo tu vung Cap 5; SUA 02/11 dot (d2a): +30 bo tu vung Cap 6; SUA 02/11 dot (d2b): +26 bo tu vung Cap 6)", totalCards === 14268, totalCards);
 
 // (2) Ngu phap cap 6
 let okGram = true;

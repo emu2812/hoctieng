@@ -42,7 +42,7 @@ function check(name, cond, extra) {
 const w0 = loadWindow();
 check("M1 ton tai vocabFlashGrade97 + renderVocabFlash + vocabMethodsHTML97",
   typeof w0.eval("vocabFlashGrade97") === "function" && typeof w0.eval("renderVocabFlash") === "function" && typeof w0.eval("vocabMethodsHTML97") === "function");
-check("M2 sw.js CACHE_VERSION len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf('"ielts-cache-v344"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+check("M2 sw.js CACHE_VERSION len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", swSrc.indexOf('"ielts-cache-v345"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 
 /* ---- Khoi phuong phap trong bai tu vung EN ---- */
 const w1 = loadWindow();
@@ -76,8 +76,8 @@ w2.eval("openLesson({type:'vocabFlash', setIdx:0})");
 click(w2, "#flFlip");
 click(w2, '[data-flgrade="2"]');
 const st2 = w2.eval("state.cards['s0:0']");
-check("M10 Nho tot: the moi len nac 1, hen +1 ngay (RB_INTERVALS[0])",
-  st2 && st2.box === 1 && st2.due === w2.eval("addDaysStr('" + t2 + "', 1)"), JSON.stringify(st2));
+check("SUA 31/12 v332 B4: tu danh gia sau khi lat the (data-flgrade) KHONG con tang nac SRS (g=2/3 ha ve 1) — can Linh chot truoc khi gop; M10 Nho tot: the moi GIU nac 0, hen +1 ngay (chi hen lai, khong tang nac)",
+  st2 && st2.box === 0 && st2.due === w2.eval("addDaysStr('" + t2 + "', 1)"), JSON.stringify(st2));
 
 /* ---- Danh gia "Rat de" (grade 3) tren the moi: +1 nac, lich thua 1 nac ---- */
 const w3 = loadWindow();
@@ -86,8 +86,8 @@ w3.eval("openLesson({type:'vocabFlash', setIdx:0})");
 click(w3, "#flFlip");
 click(w3, '[data-flgrade="3"]');
 const st3 = w3.eval("state.cards['s0:0']");
-check("M11 Rat de: the moi len nac 1, hen +3 ngay (keo dai 1 nac thang)",
-  st3 && st3.box === 1 && st3.due === w3.eval("addDaysStr('" + t3 + "', 3)"), JSON.stringify(st3));
+check("SUA 31/12 v332 B4: tu danh gia sau khi lat the KHONG con tang nac SRS (g=2/3 ha ve 1) — can Linh chot truoc khi gop; M11 Rat de: the moi GIU nac 0, hen +1 ngay (chi hen lai, khong tang nac)",
+  st3 && st3.box === 0 && st3.due === w3.eval("addDaysStr('" + t3 + "', 1)"), JSON.stringify(st3));
 
 /* ---- "Chua nho" (grade 0) tren the nac 2 den han: giu nac, hen mai ---- */
 const w4 = loadWindow();
@@ -118,7 +118,7 @@ w6.eval("openLesson({type:'vocabFlash', setIdx:0})");
 click(w6, "#flFlip");
 click(w6, '[data-flgrade="3"]');
 const st6 = w6.eval("state.cards['s0:0']");
-check("M14 the nac 4 + Rat de chi len nac 5 (khong vuot 5)", st6 && st6.box === 5, JSON.stringify(st6));
+check("SUA 31/12 v332 B4: tu danh gia sau khi lat the KHONG con tang nac SRS (g=2/3 ha ve 1) — can Linh chot truoc khi gop; M14 the nac 4 + Rat de GIU nac 4", st6 && st6.box === 4, JSON.stringify(st6));
 
 /* ---- The da nac 5 khong vao phien; bo thuoc het thi bao ro ---- */
 const w7 = loadWindow();

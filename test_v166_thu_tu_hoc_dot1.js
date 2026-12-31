@@ -54,7 +54,7 @@ function txt(w, sel) { const el = w.document.querySelector(sel); return el ? (el
 
 (async function main() {
   // ---------- S0. Cache v166 ----------
-  check("S0 cache v166 trong sw.js; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v344"') >= 0, "");
+  check("S0 cache v166 trong sw.js; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v345"') >= 0, "");
 
   // ---------- A. F0 — dữ liệu ----------
   {
@@ -97,9 +97,9 @@ function txt(w, sel) { const el = w.document.querySelector(sel); return el ? (el
   {
     const { w } = loadWindow(null);
     const goal = ev(w, "RB_CH1_GUIDEBOOK.goal");
-    check("C1 GUIDEBOOK.goal liệt kê 44 âm TRƯỚC 20 từ lớp học", String(goal).indexOf("44 âm") >= 0 && String(goal).indexOf("44 âm") < String(goal).indexOf("20 từ"), goal);
+    check("SUA 31/12 v332: bo 24 20->21 do +1 the like A12; C1 GUIDEBOOK.goal liệt kê 44 âm TRƯỚC 21 từ lớp học", String(goal).indexOf("44 âm") >= 0 && String(goal).indexOf("44 âm") < String(goal).indexOf("21 từ"), goal);
     const mgoal = ev(w, "RB_CHAPTER_MAP[0].goal");
-    check("C2 CHAPTER_MAP[0].goal liệt kê 44 âm TRƯỚC 20 từ lớp học", String(mgoal).indexOf("44 âm") >= 0 && String(mgoal).indexOf("44 âm") < String(mgoal).indexOf("20 từ"), mgoal);
+    check("SUA 31/12 v332: bo 24 20->21 do +1 the like A12; C2 CHAPTER_MAP[0].goal liệt kê 44 âm TRƯỚC 21 từ lớp học", String(mgoal).indexOf("44 âm") >= 0 && String(mgoal).indexOf("44 âm") < String(mgoal).indexOf("21 từ"), mgoal);
     check("C3 can-do sống của chương 0 (RB_CAN_ROADMAP ghi đè can): mục đầu nêu 44 âm, trước chào hỏi", String(ev(w, "RB_CHAPTER_MAP[0].can[0]")).indexOf("44 âm") >= 0 && String(ev(w, "RB_CHAPTER_MAP[0].can[1]")).indexOf("Chào hỏi") >= 0, JSON.stringify(ev(w, "RB_CHAPTER_MAP[0].can")));
     check("C4 tiêu đề chương vẫn 'Chào hỏi và 44 âm' (chỉ đổi thứ tự liệt kê, không đổi tên chương)", ev(w, "RB_CHAPTER_MAP[0].title") === "Chào hỏi và 44 âm", "");
   }

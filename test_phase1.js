@@ -114,15 +114,15 @@ console.log("\n== Suite A: hồ sơ trống ==");
   check("A6 1 bấm tới bước đầu mới (44 âm, v166 F0)", (w.document.body.textContent || "").includes("44 âm"), txt(w, "#cardBig"));
   w.eval("state.entrySkipped=true; saveState();"); /* W1-D N1: "Hoc tiep" khong con am tham dat entrySkipped — Suite A gia dinh nguoi dung da chon "hoc tu dau" o wizard (duong hop le dat co nay) de buoc tiep sau classroom van la pron1 nhu thiet ke cu cua A11/A15/A16 */
   w.eval("openStep(stepById('classroom'), {noNudge:true})"); /* v166 F0: the tu lop hoc gio la buoc 2 — mo truc tiep de kiem tiep */
-  check("A7 (v120) tien do the o thanh tren .vk-progress 1/20 (chan the + #cardCounter da bo)", !!w.document.querySelector(".vk-progress") && (w.document.querySelector(".vk-progress") || {}).getAttribute("aria-valuenow") === "5" && !w.document.querySelector("#cardCounter"));
+  check("SUA 31/12 v332: bo 24 20->21 do +1 the like A12; A7 (v120) tien do the o thanh tren .vk-progress 1/21 (chan the + #cardCounter da bo)", !!w.document.querySelector(".vk-progress") && (w.document.querySelector(".vk-progress") || {}).getAttribute("aria-valuenow") === "5" && !w.document.querySelector("#cardCounter"));
   check("A8 thẻ từ thường không có video chữ riêng", !w.document.querySelector("#vidBox iframe"));
   check("A9 (v120) buoc 1 (Nghe): co nut Nghe, KHONG co nut Phat am (chi o buoc 4), khong nut Guong rieng", !!w.document.querySelector("#btnSpeak") && !w.document.querySelector("#btnPronounce") && !w.document.querySelector("#btnMirror"));
   /* (sua 27/10, tien le G4e): vong lap 20x Phat am + AI dat cu ma hoa luat
      17:03 25/10 (phat am dat la tu qua ngay). Luat moi hon (Bui 10:38–10:39
      26/10: moi tu hoc qua 5 buoc — nghe -> chon x2 -> phat am -> go) bat di
-     het bo 20 the theo luong moi moi toi man tong ket; assert A10/A11 giu
+     het bo 21 the theo luong moi moi toi man tong ket (SUA 31/12 v332: bo 24 20->21 do +1 the like A12); assert A10/A11 giu
      nguyen y (da kiem chung bang probe chay that luong moi). */
-  for (let c = 0; c < 20; c++) {
+  for (let c = 0; c < 21; c++) {
     /* v107: luong moi — nghe -> chon x2 -> phat am 90/90 (tu sang buoc go) -> go dung -> xong the.
        SUA 28/10 (L10): buoc go an tu to — doc tu o buoc 0 (luc con hien de hoc), khong doc o buoc go nua. */
     const wordEl = w.document.querySelector("#cardBig");
@@ -159,7 +159,7 @@ console.log("\n== Suite A: hồ sơ trống ==");
       vrNx.click();
     }
   }
-  check("A10 hết 20 từ → màn kết thúc có Tiếp tục sang bài tiếp", !!w.document.querySelector(".summarybox") && !!w.document.querySelector("#btnNextStep"));
+  check("SUA 31/12 v332: bo 24 20->21 do +1 the like A12; A10 hết 21 từ → màn kết thúc có Tiếp tục sang bài tiếp", !!w.document.querySelector(".summarybox") && !!w.document.querySelector("#btnNextStep"));
   click(w, "#btnNextStep");
   /* SUA 28/10 (UI GD-01): chip buoc hoc mau so 5 nen 2/6 -> 2/5 (A11/A16/A17). SUA 01/11 (dot V7): 2/5 -> 2/7; A17: 3/5 -> 4/7 vi gram1 gio la buoc 4. SUA v166 F0: classroom buoc 2, gram0 buoc 3, gram1 buoc 5; pron1 chua xong nen buoc tiep theo sau classroom van la pron1 — A11/A16: 2/7 -> 1/7, A17: 4/7 -> 5/7. */
   check("A11 Tiếp tục sang bài tiếp tới đúng bước 1 (44 âm pron1 chưa xong, v166 F0)", (w.document.body.textContent || "").includes("Bước 1/7"), "body lacks Bước 1/7");
@@ -226,7 +226,7 @@ console.log("\n== Suite A: hồ sơ trống ==");
     click(w, "#btnBack");
   }
   click(w, '#appSidebarNav [data-tab="mine"]');
-  check("A25 hồ sơ trống: XP = 0 ở Của tôi (v304 S1/v300 N6: #mineStats nay chỉ còn thẻ 'Điểm thưởng' — XP/chuỗi/cấp hiện ở dòng tóm tắt #mineProgressSummary)", (txt(w, "#mineProgressSummary") || "").includes("0 XP") && (txt(w, "#mineProgressSummary") || "").includes("Chuỗi 0 ngày"), txt(w, "#mineProgressSummary"));
+  check("SUA 31/12 v332: sau drive 21 the classroom, XP = 31 (21 the x 1 XP qua advance + 10 XP finishStep chuong 1 lan dau — do bang XP-PROBE tren layout v332: after-drive 31, checkin={}); A25 cu kiem includes(\"0 XP\") la substring nen PASS tinh co o v331 (20 the + 10 = 30 XP, \"30 XP\" chua \"0 XP\") — khong phai hoi quy code (advance/awardXp/finishStep byte-identical v331/v332, mini probe +1 XP/the giong het 2 layout); A25 ho so sau buoc chuong 1: XP = 31 o Cua toi (v304 S1/v300 N6: #mineStats nay chỉ còn thẻ 'Điểm thưởng' — XP/chuỗi/cấp hiện ở dòng tóm tắt #mineProgressSummary)", (txt(w, "#mineProgressSummary") || "").includes("31 XP") && (txt(w, "#mineProgressSummary") || "").includes("Chuỗi 0 ngày"), txt(w, "#mineProgressSummary"));
   check("A26 mục tiêu mặc định 30, chuỗi 0 ngày", w.document.querySelector("#goalInp") && w.document.querySelector("#goalInp").value === "30" && (w.document.body.textContent || "").includes("Chuỗi 0 ngày"));
   check("A27 (DOI 30/10) Ho so cua toi ghi tro chuyen voi AI da mo o trang Hoi thoai AI", (w.document.body.textContent || "").includes("Luyện nói với AI"));
 }

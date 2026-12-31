@@ -145,7 +145,7 @@ async function main() {
   {
     const { w } = loadWindow(seedBase({ pos: { "vocab:24": 5 }, srsSet24Done: true })); /* SUA 15/12 v303 L-08: them co srsSet24Done de migration khong doi pos vocab:24=5 sang bo phu 422 (khong co thi thanh tien do ve 0/20) */
     openVocab(w);
-    check("R1c (v120) ở thẻ thứ 6 KHONG con dem Vong; thanh tien do 6/20 (30%)", !w.document.querySelector("#vocabRound") && (w.document.querySelector(".vk-progress") || {}).getAttribute("aria-valuenow") === "30", txt(w, ".vk-progress"));
+    check("SUA 31/12 v332: bo 24 20->21 the do +1 the like A12, the 6: 6/21 = 29% (round(6/21*100)); R1c (v120) ở thẻ thứ 6 KHONG con dem Vong; thanh tien do 6/21 (29%)", !w.document.querySelector("#vocabRound") && (w.document.querySelector(".vk-progress") || {}).getAttribute("aria-valuenow") === "29", txt(w, ".vk-progress"));
     check("R1d (v120) het vong 1 KHONG con diem dung nghi vong (dai nghi da bo — hoc lien tuc)", !w.document.querySelector("#vocabRoundPause") && !w.document.querySelector("#vocabRoundNext"));
     check("R1e (v120) the thu 6 van la the tu binh thuong, khong bi chan boi dai nghi", !!w.document.querySelector(".vocab-card"));
   }
@@ -328,8 +328,8 @@ async function main() {
     const readRow = Array.from(rows).find((r) => r.dataset.masterySkill === "Đọc");
     const vocabRow = Array.from(rows).find((r) => r.dataset.masterySkill === "Từ vựng");
     const writeRow = Array.from(rows).find((r) => r.dataset.masterySkill === "Viết");
-    check("R11c Đọc 24/143 (17%) = 0 chấm (SUA 30/10: tong bai Doc 123 -> 143), Từ vựng 4/20 (20%) = 1 chấm, Viết 0 bài = 0 chấm",
-      readRow && readRow.textContent.includes("0/5 chấm") && vocabRow && vocabRow.textContent.includes("1/5 chấm") && writeRow && writeRow.textContent.includes("0/5 chấm"),
+    check("SUA 31/12 v332: Tu vung 4/20 (20%) = 1 cham -> 4/21 (19%) = 0 cham do bo 24 20->21 the (+like A12); R11c Đọc 24/143 (17%) = 0 chấm (SUA 30/10: tong bai Doc 123 -> 143), Từ vựng 4/21 (19%) = 0 chấm, Viết 0 bài = 0 chấm",
+      readRow && readRow.textContent.includes("0/5 chấm") && vocabRow && vocabRow.textContent.includes("0/5 chấm") && writeRow && writeRow.textContent.includes("0/5 chấm"),
       (readRow ? readRow.textContent : "") + " | " + (vocabRow ? vocabRow.textContent : ""));
   }
   {
@@ -341,8 +341,8 @@ async function main() {
     goMine(w);
     const rows = w.document.querySelectorAll("[data-mastery-skill]");
     const vocabRow = Array.from(rows).find((r) => r.dataset.masterySkill === "Từ vựng");
-    check("R11d nguoi cu: Tu vung van 0/20 (bo 24 mau moi) nhung co dong rieng bo phu 422: 4/20 the da thuoc + nut Mo bo nay",
-      rows.length === 5 && vocabRow && vocabRow.textContent.includes("0/5 chấm") && vocabRow.textContent.includes("0/20") && !!w.document.querySelector("#masterySuppOpen") && appTxt(w).includes("4/20 thẻ đã thuộc") && appTxt(w).includes("Từ vựng lớp học đầu tiên (bổ trợ)"),
+    check("SUA 31/12 v332: hang Tu vung 0/20->0/21 do bo 24 20->21 the (+like A12); dong bo phu 422 van 4/20 the da thuoc (bo phu khong doi); R11d nguoi cu: Tu vung van 0/21 (bo 24 mau moi) nhung co dong rieng bo phu 422: 4/20 the da thuoc + nut Mo bo nay",
+      rows.length === 5 && vocabRow && vocabRow.textContent.includes("0/5 chấm") && vocabRow.textContent.includes("0/21") && !!w.document.querySelector("#masterySuppOpen") && appTxt(w).includes("4/20 thẻ đã thuộc") && appTxt(w).includes("Từ vựng lớp học đầu tiên (bổ trợ)"),
       (vocabRow ? vocabRow.textContent : "") + " | " + appTxt(w).slice(0, 300));
     click(w, "#masterySuppOpen");
     await tick(60);

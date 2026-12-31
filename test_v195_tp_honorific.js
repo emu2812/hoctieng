@@ -121,7 +121,7 @@ const EXPECTED_NEW = [
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); A1 sw.js CACHE_VERSION = ielts-cache-v333 (SUA v205: bump cache v204 -> v205; SUA 27/11 v263: bump cache v262 -> v263); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf('"ielts-cache-v344"') >= 0);
+  check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); A1 sw.js CACHE_VERSION = ielts-cache-v333 (SUA v205: bump cache v204 -> v205; SUA 27/11 v263: bump cache v262 -> v263); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", swSrc.indexOf('"ielts-cache-v345"') >= 0);
   check("A2 không còn ielts-cache-v194 trong sw.js", swSrc.indexOf("ielts-cache-v194") < 0);
   const noW2v = ["index.html", "sw.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 3 file", noW2v);
@@ -130,9 +130,9 @@ const EXPECTED_NEW = [
   const w = loadWindow();
   check("B0 eval không lỗi", !w.__evalErr, w.__evalErr);
   const G = w.__TPG;
-  check("B1 TP_GRAMMAR.length = 325 (SUA 27/11 v263: +102 muc TOPIK con thieu; SUA v259: +73 muc TOPIK con thieu)", G.length === 325, "got " + G.length);
+  check("SUA 31/12 v332: TP_GRAMMAR 325->327 do +2 bai moi A13 (g325/g326); B1 TP_GRAMMAR.length = 327 (SUA 27/11 v263: +102 muc TOPIK con thieu; SUA v259: +73 muc TOPIK con thieu)", G.length === 327, "got " + G.length);
   const quizTotal = G.reduce((n, g) => n + (g.quiz || []).length, 0);
-  check("B2 tổng quiz = 1950 (SUA 27/11 v263: +612; SUA v259: +438)", quizTotal === 1950, "got " + quizTotal);
+  check("SUA 31/12 v332: TP quiz 1950->1962 do +2 bai moi A13 (6 cau/bai); B2 tổng quiz = 1962 (SUA 27/11 v263: +612; SUA v259: +438)", quizTotal === 1962, "got " + quizTotal);
   const wB = loadWindow(null, resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v195-pre", "content-new.js")));
   check("B3 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const GB = wB.__TPG;
@@ -251,7 +251,7 @@ const EXPECTED_NEW = [
     (function () { var c = w7.document.querySelector('#app details.g1-cluster[data-g6="G2"]'); if (c && !c.open) { c.open = true; c.dispatchEvent(new w7.Event("toggle")); } })();
     const t = appTxt(w7);
     check("E8 hub Luyện tập TP render không lỗi", !hubErr, hubErr);
-    check("E9 hub có mục 'Ngữ pháp trọng tâm (283 trạm)' (SUA 22/12 W1-A: 263->283 do +20 muc, 325-42; SUA 27/11 v263: 161 -> 263 do +102 muc TOPIK con thieu; 305 - 42 Kinh ngu/Thanh ngu; SUA v259: 88 -> 161 do +73 muc TOPIK con thieu; 203 - 42 Kinh ngu/Thanh ngu)", t.indexOf("Ngữ pháp trọng tâm (283 trạm)") >= 0);
+    check("SUA 31/12 v332: 283->285 tram do +2 muc g325/g326 A13 (327-42); E9 hub có mục 'Ngữ pháp trọng tâm (285 trạm)' (SUA 22/12 W1-A: 263->283 do +20 muc, 325-42; SUA 27/11 v263: 161 -> 263 do +102 muc TOPIK con thieu; 305 - 42 Kinh ngu/Thanh ngu; SUA v259: 88 -> 161 do +73 muc TOPIK con thieu; 203 - 42 Kinh ngu/Thanh ngu)", t.indexOf("Ngữ pháp trọng tâm (285 trạm)") >= 0);
     check("E10 hub có mục 'Ngữ pháp · Kính ngữ — 존댓말 (12 trạm)'", t.indexOf("Ngữ pháp · Kính ngữ — 존댓말 (12 trạm)") >= 0);
     check("E11 hub có mục 'Ngữ pháp · Thành ngữ Hàn (30 trạm)'", t.indexOf("Ngữ pháp · Thành ngữ Hàn (30 trạm)") >= 0);
     check("E12 hub: nút g86 mang tiền tố 'Kính ngữ:' + nút g98 'Thành ngữ:'", t.indexOf("Kính ngữ: Kính ngữ Hàn tổng quan") >= 0 && t.indexOf("Thành ngữ: 가는 말이 고와야") >= 0);
@@ -269,7 +269,7 @@ const EXPECTED_NEW = [
   console.log("\n== F: lộ trình TP không đổi ==");
   {
     const st = ev(w, "TP_STAGES.reduce(function(n,s){return n+s.steps.length;},0)");
-    check("SUA 29/12 v324: tong buoc TP 1033->1112, lens 14,154,138,50,145,174,174,184->14,155,138,50,146,174,212,223 do +79 bo NIKL moi vao lo trinh; SUA 27/12 v321: tong buoc TP 1002->1033 do 31 bo NIKL vao lo trinh; SUA 21/12 v311 run13-fix: tong 980->981; SUA 22/12 W1-A: 981->1001 (bo v428 vao chang 1, L-08 GĐ2); F1 TP_STAGES vẫn 1001 bước; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 27/11 v263: 540->817; SUA 29/11 v266 W6: +12 van hoa)", st === 1112, "got " + st);
+    check("SUA 31/12 v332: tong buoc TP 1112->1114, lens 14,155->14,157 do +2 bai ngu phap moi A13 (g325/g326 vao chang 1); SUA 29/12 v324: tong buoc TP 1033->1112, lens 14,154,138,50,145,174,174,184->14,155,138,50,146,174,212,223 do +79 bo NIKL moi vao lo trinh; SUA 27/12 v321: tong buoc TP 1002->1033 do 31 bo NIKL vao lo trinh; SUA 21/12 v311 run13-fix: tong 980->981; SUA 22/12 W1-A: 981->1001 (bo v428 vao chang 1, L-08 GĐ2); F1 TP_STAGES vẫn 1001 bước; SUA 19/12 v308: 880->980 (ch1 +8, ch2 +6, ch4 +34, ch5 +52) (SUA 27/11 v263: 540->817; SUA 29/11 v266 W6: +12 van hoa)", st === 1114 /* SUA 31/12 v332: 1112->1114 do +g325/g326 A13 */, "got " + st);
     const hasNew = ev(w, "TP_STAGES.some(function(s){return s.steps.some(function(id){return /^g(8[6-9]|9[0-9]|1[01][0-9]|12[0-7])$/.test(id);});})");
     check("F2 lộ trình nay CO bước trỏ tới g86-g127 (SUA 27/11 v263: v263 đưa toàn bộ 305 mục ngữ pháp vào lộ trình, 28/203 -> 305/305 — g86-g127 Kinh ngữ/Thành ngữ nay cũng có bước)", hasNew);
   }
