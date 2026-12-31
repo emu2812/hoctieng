@@ -73,7 +73,7 @@ const OFFICE_WORDS = ["meeting", "office", "report", "client", "email", "project
 
 (async function () {
   /* ---------- C0. Cache + chuoi cam ---------- */
-  check("c0-cache-v174; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v342"') >= 0, "sw.js co v174");
+  check("c0-cache-v174; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v343"') >= 0, "sw.js co v174");
   check("c0-cache-v173-absent", swSrc.indexOf("ielts-cache-v173") < 0, "sw.js khong con v173");
   check("c0-no-wav2vec2", htmlSrc.indexOf("Wav2Vec"+"2") < 0 && contentNewSrc.indexOf("Wav2Vec"+"2") < 0, "khong co chuoi cam");
 
@@ -211,7 +211,7 @@ const OFFICE_WORDS = ["meeting", "office", "report", "client", "email", "project
       w.eval("openLessonFor(stepById('pron1'))");
       await tick(100);
       const n = qa(w, ".ph-btn").length;
-      check("s3c-en-map-44-" + sym, n === 44, "ph-btn=" + n);
+      check("s3c-en-map-44-" + sym + " (SUA 30/12 v330 PR-SYS INF-07: ban do EN mac dinh khung My 43 nut, khung Anh 44)", n === 43, "ph-btn=" + n);
       const btn = q(w, '.ph-btn[data-s="' + sym + '"]');
       if (!btn) { check("s3c-en-btn-" + sym, false, "khong co nut am"); continue; }
       btn.click(); await tick(80);

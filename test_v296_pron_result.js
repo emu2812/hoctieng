@@ -56,14 +56,14 @@ if (loadErr) { console.log("LOADERR " + loadErr.stack); process.exit(2); }
       if (!(i + 1 < word.length && VOWELS.has(word[i + 1]))) codaBad.push(t.text + ":" + word.join("-")); } }); };
   for (const [k, v] of Object.entries(T)) if (k.startsWith("en:")) scan(v, false);
   for (const v of Object.values(VE)) scan(v, true);
-  check("A census ɹ EN targets=2247 vocab=4954 tong=7201", /* SUA 28/12 v323: vocab 4951->4954, tong 7198->7201 do v323 sua target G2P (+3 ɹ onset: irately, luridly, surreptitious — do bang ham census that, probe_census_v323.js); codaBad van 1 (ardour), phuong an (b) khong them coda moi */
-    rhoticT === 2247 && rhoticV === 4954 && rhoticT + rhoticV === 7201,
+  check("SUA 30/12 v330: vocab 4954->4955, tong 7201->7202 do sua entry orthopaedics trong pronunciada-vocab-en.js (v329 garbled ɔ-θ-oʊ-p-ɛ-d-ɪ-k-s -> dung ɔ-ɹ-θ-ə-p-i-d-ɪ-k-s, +1 ɹ; do bang ham census that); A census ɹ EN targets=2247 vocab=4955 tong=7202", /* SUA 28/12 v323: vocab 4951->4954, tong 7198->7201 do v323 sua target G2P (+3 ɹ onset: irately, luridly, surreptitious — do bang ham census that, probe_census_v323.js); codaBad van 1 (ardour), phuong an (b) khong them coda moi */
+    rhoticT === 2247 && rhoticV === 4955 && rhoticT + rhoticV === 7202,
     "targets=" + rhoticT + " vocab=" + rhoticV);
   /* SUA 20/12 v308 Dot C (C0): vocab 3618->4943 (+1325 ɹ onset tu 5196 target EN moi sinh du; targets 2246 khong doi, codaBad=0). */
   /* SUA 20/12 v308 vong 3 (integrator): targets 2012->2246, tong 5630->5864 do that — G3b sinh lai targets (+82: spk EN +58 cau, TC +24; targets 8393->8475, enKeys 2333->2391); +234 ɹ deu tu 58 cau spk EN moi (moi cau nhieu tu chua ɹ dau am tiet; chung minh bang census tren sandbox pre-G3b: rhoticT=2012, totalT=8393); vocab giu 3618, codaBad=0. */
   /* SUA 17/12 v305: vocab 3616->3618 (+2 ɹ onset tu the W3 v8 Daily Routine: "get ready" (ready ɹ-ɛ-d-i) + "chat with friends" (friends f-ɹ-ɛ-n-d-z); pronunciada-vocab-en.js them 6 key W3, 0 xoa/doi, targets 2012 khong doi) */
   /* SUA 26/12 v320: 1 coda hop le duy nhat — ɹ trong "ardour" /ɑ-ɹ-d-ɜ˞/ (en:exs:ɑ::0 "Nothing could dampen her youthful ardour for painting..."), ɹ truoc /d/ nhung la rhotic My dung (khop IPA the tu /ˈɑːɹdɚ/), do bang ham census that; khong mo long — chi dung 1 coda nay. */
-  check("A moi ɹ EN la onset (truoc nguyen am), tru 1 coda hop le ardour /ɑ-ɹ-d-ɜ˞/", codaBad.length === 1 && codaBad[0].indexOf("ardour") >= 0 && codaBad[0].indexOf(":ɑ-ɹ-d-ɜ˞") >= 0, codaBad.slice(0, 5).join(" | "));
+  check("SUA 30/12 v330: 2 coda hop le — ardour /ɑ-ɹ-d-ɜ˞/ + orthopaedics /ɔ-ɹ-θ/ (ɹ My truoc /θ/, dung nhu ardour; entry orthopaedics da sua dung o v330); A moi ɹ EN la onset (truoc nguyen am), tru 2 coda hop le ardour /ɑ-ɹ-d-ɜ˞/ + orthopaedics /ɔ-ɹ-θ/", codaBad.length === 2 && codaBad.some(function(x){return x.indexOf("ardour")>=0&&x.indexOf(":ɑ-ɹ-d-ɜ˞")>=0;}) && codaBad.some(function(x){return x.indexOf("orthopaedics")>=0&&x.indexOf(":ɔ-ɹ-θ-")>=0;}), codaBad.slice(0, 5).join(" | "));
   /* alt meta EN: phoneIdx tro dung targetIpa/altIpa ca hai phia, 0 rong */
   const vocabs = { en: VE, tc: W.PRON_VOCAB_TARGETS_TC, zh: W.PRON_VOCAB_TARGETS_ZH, tp: W.PRON_VOCAB_TARGETS_TP };
   const resolve = key => { if (T[key]) return T[key];
@@ -87,7 +87,7 @@ if (loadErr) { console.log("LOADERR " + loadErr.stack); process.exit(2); }
   /* cache v296: duong tinh literal (bump sau thay duoc), phu dinh dung so hoc
      de bulk bump khong lat assert phu dinh (bay v228) */
   const sw = fs.readFileSync(path.join(__dirname, "sw.js"), "utf8");
-  const nNew = (sw.match(/ielts-cache-v342/g) || []).length; /* SUA 30/12 v328 GA-fix: bump cache v340->v341 (P3, bo sung ghi chu SUA — dong nay tung la v340) */
+  const nNew = (sw.match(/ielts-cache-v343/g) || []).length; /* SUA 30/12 v328 GA-fix: bump cache v340->v341 (P3, bo sung ghi chu SUA — dong nay tung la v340) */
   const nOld = (sw.match(new RegExp("ielts-cache-v" + (300 - 1), "g")) || []).length;
   check("A sw.js cache v300 dung 1, v299 con 0 (SUA 13/12 v300: bump cache v299->v300 + pin; SUA 30/12 v329: cache v341->v342)", nNew === 1 && nOld === 0, "v300=" + nNew + " v299=" + nOld); /* SUA 13/12 v300: bump cache v299->v300 + pin (phu dinh so hoc 299-1 -> 300-1, doi tuong cu nay la v299) */ /* SUA 13/12 v299: bump cache v298->v299 + pin (phu dinh so hoc 298-1 -> 299-1, doi tuong cu nay la v298) */ /* SUA 12/12 v297: bump cache v296->v297 + pin */ /* SUA 13/12 v298: bump cache v297->v298 + pin (phu dinh so hoc 297-1 -> 298-1, doi tuong cu nay la v297) */
 })();

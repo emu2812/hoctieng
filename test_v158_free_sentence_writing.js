@@ -62,7 +62,7 @@ function switchTrack(w, t) { const b = w.document.querySelector('[data-track-swi
 
 (async function () {
   const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("cache v158 trong sw.js; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v342"') >= 0);
+  check("cache v158 trong sw.js; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v343"') >= 0);
 
   const w = loadWindow(); await land(w);
 

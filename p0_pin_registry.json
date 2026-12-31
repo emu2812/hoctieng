@@ -406,13 +406,14 @@
       "anchor": "VIDEO_?NEW"
     },
     "vocab_cards.en": {
-      "current": 13801,
+      "current": 13798,
       "label": "So the tu vung EN",
       "old": [
         8552,
         13783,
         13785,
-        13800
+        13800,
+        13801
       ],
       "source": "vm",
       "anchor": "CONTENT\\.vocab|__C\\.vocab|\\bvocab\\b|vocabCards"

@@ -246,10 +246,10 @@ async function main() {
   {
     const { w } = loadWindow();
     openPronTable(w);
-    check("G3a dải đủ 44 nút, âm đang học mở + âm sau KHÓA 🔒 (SUA v211: khóa tuần tự trở lại)", w.document.querySelectorAll(".ph-btn").length === 44 && !!w.document.querySelector('.ph-btn[data-s="m"]') && !!w.document.querySelector('.ph-btn[data-s="ɪ"]') && (w.document.querySelector('.ph-btn[data-s="ɪ"]').className || "").includes("lock") && (w.document.querySelector('.ph-btn[data-s="ɪ"]').textContent || "").includes("Chưa mở"));
-    check("G3b thanh tiến độ phát âm hiện 0/44", appTxt(w).includes("Đã học xong 0 trên 44 âm"));
+    check("G3a dải đủ 43 nút (khung Mỹ mặc định; 44 ở khung Anh) (SUA 30/12 v330), âm đang học mở + âm sau KHÓA 🔒 (SUA v211: khóa tuần tự trở lại)", w.document.querySelectorAll(".ph-btn").length === 43 && !!w.document.querySelector('.ph-btn[data-s="m"]') && !!w.document.querySelector('.ph-btn[data-s="ɪ"]') && (w.document.querySelector('.ph-btn[data-s="ɪ"]').className || "").includes("lock") && (w.document.querySelector('.ph-btn[data-s="ɪ"]').textContent || "").includes("Chưa mở"));
+    check("G3b thanh tiến độ phát âm hiện 0/43 (khung Mỹ) (SUA 30/12 v330)", appTxt(w).includes("Đã học xong 0 trên 43 âm"));
     click(w, "#phViewType");
-    check("G3c xem theo loại âm chia 3 khu đúng định nghĩa cũ", appTxt(w).includes("Nguyên âm đơn (12 âm)") && appTxt(w).includes("âm trượt từ âm này sang âm khác"));
+    check("G3c xem theo loại âm chia 3 khu đúng định nghĩa cũ (SUA 30/12 v330: khung Mỹ 11 nguyên âm đơn + 8 đôi + 24 phụ âm = 43)", appTxt(w).includes("Nguyên âm đơn (11 âm)") && appTxt(w).includes("âm trượt từ âm này sang âm khác"));
     click(w, "#phViewWave");
     check("G3d quay lại xem theo đợt khó (Đợt 3 — âm khó và âm cuối)", appTxt(w).includes("Đợt 3 — âm khó và âm cuối"));
     const bI = Array.from(w.document.querySelectorAll(".ph-btn")).find((x) => x.dataset.s === "ɪ");

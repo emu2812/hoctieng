@@ -174,7 +174,10 @@ async function main() {
       };
     };
     openPron(w);
-    check("C1 man Phat am: du 44 nut am", qa(w, ".ph-btn").length === 44, "found " + qa(w, ".ph-btn").length);
+    check("C1 man Phat am mac dinh khung My: du 43 nut am (SUA 30/12 v330 PR-SYS INF-07: EN mac dinh khung My 43 am — khong co /ɒ/; khung Anh 44 am; Linh quyet 08:35 giu ca 2 khung)", qa(w, ".ph-btn").length === 43, "found " + qa(w, ".ph-btn").length);
+    click(w, '#phFrameTabs [data-phframe="uk"]');
+    check("C1b man Phat am khung Anh: du 44 nut am", qa(w, ".ph-btn").length === 44, "found " + qa(w, ".ph-btn").length);
+    click(w, '#phFrameTabs [data-phframe="us"]'); /* ve khung My mac dinh cho cac check sau */
     const sym = w.eval("phNextSym()");
     const exWord = w.eval("phEntry(phNextSym()).w");
     const exVid = w.eval("phEntry(phNextSym()).vid");
@@ -308,7 +311,7 @@ async function main() {
   console.log("\n== H: sw.js + khong nhan giong ==");
   {
     const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-    check("H1 sw.js CACHE_VERSION da len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", sw.includes('CACHE_VERSION = "ielts-cache-v342"'));
+    check("H1 sw.js CACHE_VERSION da len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", sw.includes('CACHE_VERSION = "ielts-cache-v343"'));
     const w = loadWindow();
     w.eval("MR.sym = 'æ';");
     const slot = w.document.createElement("div");

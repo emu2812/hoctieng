@@ -54,7 +54,7 @@ function txt(w, sel) { const el = w.document.querySelector(sel); return el ? (el
 
 (async function main() {
   // ---------- S0. Cache v166 ----------
-  check("S0 cache v166 trong sw.js; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v342"') >= 0, "");
+  check("S0 cache v166 trong sw.js; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v343"') >= 0, "");
 
   // ---------- A. F0 — dữ liệu ----------
   {
@@ -74,7 +74,10 @@ function txt(w, sel) { const el = w.document.querySelector(sel); return el ? (el
     const { w } = loadWindow(null);
     click(w, "#nextBtn"); /* khách mới: "Bỏ qua, học từ đầu" -> bước đầu tiên còn lại */
     check("B1 bấm Bỏ qua trên màn chính: vào thẳng bài 44 âm (không phải thẻ từ)", (w.document.body.textContent || "").indexOf("44 âm") >= 0 && !w.document.querySelector("#cardBig"), "");
-    check("B2 bài 44 âm mở đủ bảng âm", w.document.querySelectorAll(".ph-btn").length === 44, "ph-btn=" + w.document.querySelectorAll(".ph-btn").length);
+    check("B2 bài phát âm khung Mỹ mặc định: đủ 43 nút âm (SUA 30/12 v330 PR-SYS INF-07: EN mặc định khung Mỹ 43 âm, khung Anh 44 âm)", w.document.querySelectorAll(".ph-btn").length === 43, "ph-btn=" + w.document.querySelectorAll(".ph-btn").length);
+    (function(){ var t = w.document.querySelector('#phFrameTabs [data-phframe="uk"]'); if (t) t.click(); })();
+    check("B2b bài phát âm khung Anh: đủ 44 nút âm", w.document.querySelectorAll(".ph-btn").length === 44, "ph-btn=" + w.document.querySelectorAll(".ph-btn").length);
+    (function(){ var t = w.document.querySelector('#phFrameTabs [data-phframe="us"]'); if (t) t.click(); })(); /* về khung Mỹ mặc định */
   }
   {
     const seed = JSON.stringify({ entrySkipped: true, track: "en", progress: {}, cards: {}, hard: {}, xp: 0, checkin: {}, studyLog: {}, savedWords: {}, goal: 30, pos: {}, skipped: [], phDone: {}, testDone: false, xpClaimed: {}, migrated: false });
@@ -120,7 +123,10 @@ function txt(w, sel) { const el = w.document.querySelector(sel); return el ? (el
     { var _pt = w.document.querySelector('[data-tab="practice"]'); if (_pt) _pt.click(); await sleep(60); /* SUA 13/12 v300 N4: [data-pron-area='en'] o cum G3 bi park luc mo tab — mo cum truoc. */ var _c3 = w.document.querySelector('#app details.g1-cluster[data-g6="G3"]'); if (_c3 && !_c3.open) { _c3.open = true; _c3.dispatchEvent(new w.Event("toggle")); } }
     click(w, "[data-pron-area='en']");
     await sleep(40);
-    check("D4 bấm 'Vào mục phát âm 44 âm' (tab Luyện tập): mở bài phát âm 44 âm", ev(w, "curLesson && curLesson.type") === "pron" && w.document.querySelectorAll(".ph-btn").length === 44, "type=" + ev(w, "curLesson && curLesson.type"));
+    check("D4 bấm 'Vào mục phát âm 44 âm' (tab Luyện tập): mở bài phát âm (khung Mỹ mặc định 43 nút) (SUA 30/12 v330 PR-SYS INF-07)", ev(w, "curLesson && curLesson.type") === "pron" && w.document.querySelectorAll(".ph-btn").length === 43, "type=" + ev(w, "curLesson && curLesson.type"));
+    (function(){ var t = w.document.querySelector('#phFrameTabs [data-phframe="uk"]'); if (t) t.click(); })();
+    check("D4b bài phát âm khung Anh: đủ 44 nút âm", w.document.querySelectorAll(".ph-btn").length === 44, "ph-btn=" + w.document.querySelectorAll(".ph-btn").length);
+    (function(){ var t = w.document.querySelector('#phFrameTabs [data-phframe="us"]'); if (t) t.click(); })(); /* về khung Mỹ mặc định */
   }
   {
     // D5: v268 KHOI PHUC nut "De sau" canh loi moi (index.html:12204) — bam thi

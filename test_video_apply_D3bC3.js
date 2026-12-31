@@ -42,8 +42,8 @@ const exp = {
   "speakEp:86": ["sZY0m4M0QVI", "Owl Talk", 5, 58, "Trẻ em và giới hạn thời gian xem màn hình"],
   "readEp:91": ["Fvzbnrihyfw", "Phương Thúy English", 0, 164, "Bữa sáng trong gia đình"],
   "readEp:71": ["89HX4BlQf98", "May's", 106, 228, "Rác thải nhựa"],
-  "listenLongEp:54": ["XoKRj_DDQAs", "SHARE ENGLISH", 0, 41, "Tiết kiệm nước"],
-  "listenLongEp:53": ["gMFf75cWjVg", "ANH NGỮ MS. THẢO", 0, 119, "Lãng phí thực phẩm ở nhà"],
+  "listenLongEp:54": ["W2wDdRVPdPk", "@NHL_LUCKY", undefined, undefined, "Bàn luận văn với gia sư"], /* SUA 30/12 v330 A3d: gan lai video moi (nguyen video, khong doan); SUA 30/12 v330 A3g: doi ID sang ban Linh tai lai @NHL_LUCKY; SUA 30/12 v330 A3g2: doi kenh sang @NHL_LUCKY, note them "(ban tai lai tren @NHL_LUCKY)" sau "dang lai" */
+  "listenLongEp:53": ["BuGYX7Rqvlg", "@NHL_LUCKY", undefined, undefined, "Thuyết trình về rác thải nhựa ở trường"], /* SUA 30/12 v330 A3d: gan lai video moi, chi doan 355-510; SUA 30/12 v330 A3g: doi sang ban Linh tai lai @NHL_LUCKY, video doc lap 2:35, bo doan; SUA 30/12 v330 A3g2: doi kenh sang @NHL_LUCKY, viet lai note, bo CỜ quang cao */
   "listenLongEp:23": ["IbT2cAfc_i8", "GIANGTES", 0, 72, "Ăn uống lành mạnh"],
   "readEp:118": ["EFcfzLHM5QI", "May's", 154, 259, "Con đường Tơ lụa"],
   "readEp:22": ["PrGUiq3KqwA", "Storied", 240, 507, "Ngôn ngữ biến mất như thế nào"],
@@ -62,7 +62,7 @@ Object.entries(exp).forEach(([k, [id, ch, s, e, t]]) => {
   check("D3bC3 " + k + " note giang tieng Viet + co CỜ", v && v.note.startsWith("Dạy bằng tiếng Việt") && v.note.includes("CỜ"), v && v.note.slice(0, 100));
 });
 // Nhom song ngu du phong (KHONG nhan giang day du)
-["speakEp:86", "readEp:91", "readEp:71", "listenLongEp:54", "listenLongEp:53", "listenLongEp:23", "readEp:118", "readEp:22", "pronAdv:linkingR"].forEach(k => {
+["speakEp:86", "readEp:91", "readEp:71", "listenLongEp:23", "readEp:118", "readEp:22", "pronAdv:linkingR"].forEach(k => { /* SUA 30/12 v330 A3d: bo listenLongEp:54/53 khoi nhom song ngu — video moi KHONG song ngu (:54 ban ghi am IELTS tieng Anh; :53 hoc sinh Viet thuyet trinh tieng Anh), khong con cum "Song ngữ" trong note */
   const v = cur[k];
   check("D3bC3 " + k + " song ngu du phong KHONG nhan giang tieng Viet day du", v && (v.note.includes("Song ngữ") || v.note.includes("song ngữ")) && v.note.includes("CỜ") && !v.note.startsWith("Dạy bằng tiếng Việt"), v && v.note.slice(0, 100));
 });
@@ -76,8 +76,7 @@ const lim = {
   "speakEp:86": "trước phần lặp chậm bắt đầu ở 64 giây",
   "readEp:91": "bữa tối bắt đầu ở 164–167 giây",
   "readEp:71": "sau 228 giây là lặp từ vựng",
-  "listenLongEp:54": "sau 41 giây là 'repeat after me'",
-  "listenLongEp:53": "mốc neo 75 giây cũ là sai",
+  "listenLongEp:54": "audio Cambridge do kênh IELTS ACADEMY đăng lại", /* SUA 30/12 v330 A3d: video cu tiet kiem nuoc da thay bang ban luan van IELTS 9 Test 3 Sec 3 */
   "listenLongEp:23": "27–30 giây, 46–47 giây",
   "readEp:118": "thay cho phương án từ vựng thương mại hiện đại đã loại",
   "readEp:22": "phương án hẹp hơn chỉ nguyên nhân là 240–381 giây",
@@ -92,6 +91,7 @@ Object.entries(lim).forEach(([k, frag]) => {
 // Slot render 13 khoa
 function slotOk(key, id, s, e) {
   const slot = w.eval("videoSlotHTML(" + JSON.stringify(key) + ")");
+  if (s === undefined || e === undefined) return slot.includes("youtube-nocookie.com/embed/" + id) && !slot.includes("start=") && !slot.includes("end=") && !slot.includes("watch?v="); /* SUA 30/12 v330 A3d: khoa khong doan (nhu readEp:69) render nguyen video, khong start=/end= */
   return slot.includes("youtube-nocookie.com/embed/" + id) && slot.includes("start=" + s) && slot.includes("end=" + e) && !slot.includes("watch?v=");
 }
 Object.entries(exp).forEach(([k, [id, , s, e]]) => {
@@ -105,7 +105,7 @@ Object.entries(exp).forEach(([k, [id]]) => {
   check("D3bC3 ID moi " + id + " duy nhat trong content-new.js, khong co trong index.html", n === 1 && !htmlText.includes(id), "lan=" + n);
 });
 // ID cu = 0, ID cam = 0 (ca 2 file)
-["m7IlyBEyi3c", "3hwEplr-g5w", "bRzP7hwIGWE", "JFIhleM0Kbo", "Z51Q29u4CWc", "H4yeMxZ07zY", "vezrsZv5UcE", "E8VSFuirfzA", "8P_ya85lxzw", "i_ohrkQmzdQ", "wLprxwzWtc4", "t-8FkAqstTU", "vW77q1IGlmI"].forEach(id => {
+["m7IlyBEyi3c", "3hwEplr-g5w", "bRzP7hwIGWE", "JFIhleM0Kbo", "Z51Q29u4CWc", "H4yeMxZ07zY", "vezrsZv5UcE", "E8VSFuirfzA", "8P_ya85lxzw", "i_ohrkQmzdQ", "wLprxwzWtc4", "t-8FkAqstTU", "vW77q1IGlmI", "XoKRj_DDQAs", "gMFf75cWjVg"] /* SUA 30/12 v330 A3d: them ID cu :54/:53 */.forEach(id => {
   check("D3bC3 ID cu " + id + " = 0 ca 2 file", !jsText.includes(id) && !htmlText.includes(id));
 });
 ["VJsg658r_rw", "lOQZo57VCtg", "UKAd3wGYY1Q", "ju7JtM8Kugc", "quIMChzYwWY", "UGs850ewUdk", "fw3GO01-YMA"].forEach(id => {
@@ -131,7 +131,7 @@ const changed = curKeys.filter(k => {
   const a = old[k], b = cur[k];
   return !a || a.id !== b.id || a.start !== b.start || a.end !== b.end || a.title !== b.title || a.channel !== b.channel;
 });
-check("D3bC3 chi dung 54 khoa thay (12 D3bC3 + 31 title-sync D + 1 E08 v266 gramOld:18 + 2 v300: mockSheet:lizMock title 'mocktest'->'thi thử' theo A + pronAdv:intrusiveR title /r/->/ɹ/ theo luat phien am + 1 v307 listenExtra6 doi ID + 3 A1a tcStrategy:0/1/2 + 2 A5 pronAdv:wouldYou/been + 2 v320 lan 2 tpGram:281/298) (SUA 10/12 v290 W2 DU-C-09: 45->44 do xoa listenLongEp:7 video chet 403) (SUA 29/10 dot title-sync D) (SUA 13/12 v300: 44->46) (SUA 19/12 v308: Dot A +5 khoa: 3 tcStrategy moi A1a + 2 pronAdv khoi phuc A5): 47->52 do Dot A +5 khoa) vs pre-D3bC3", changed.length === 54 && Object.keys(exp).every(k => changed.includes(k)) && titleSync31.every(k => changed.includes(k)) && ["gramOld:18", "mockSheet:lizMock", "pronAdv:intrusiveR"].every(k => changed.includes(k)) && ["tcStrategy:0", "tcStrategy:1", "tcStrategy:2", "pronAdv:wouldYou", "pronAdv:been"].every(k => changed.includes(k)), JSON.stringify(changed)); /* SUA 29/11 v266 E08: gramOld:18 them id/title/channel cap tren */
+check("D3bC3 chi dung 55 khoa thay (12 D3bC3 + 31 title-sync D + 1 E08 v266 gramOld:18 + 2 v300: mockSheet:lizMock title 'mocktest'->'thi thử' theo A + pronAdv:intrusiveR title /r/->/ɹ/ theo luat phien am + 1 v307 listenExtra6 doi ID + 3 A1a tcStrategy:0/1/2 + 2 A5 pronAdv:wouldYou/been + 2 v320 lan 2 tpGram:281/298 + 1 A3g3 pronAdv:stress) (SUA 10/12 v290 W2 DU-C-09: 45->44 do xoa listenLongEp:7 video chet 403) (SUA 29/10 dot title-sync D) (SUA 13/12 v300: 44->46) (SUA 19/12 v308: Dot A +5 khoa: 3 tcStrategy moi A1a + 2 pronAdv khoi phuc A5): 47->52 do Dot A +5 khoa) (SUA 30/12 v330 A3d: :53/:54 gan lai video moi PRdJp2XvmBs 355-510 / InU0gQwaNEo — van trong changed; SUA 30/12 v330 A3g: doi ID sang ban Linh tai lai BuGYX7Rqvlg / W2wDdRVPdPk, :53 bo doan) vs pre-D3bC3; SUA 30/12 v330 A3g3: 54->55 do pronAdv:stress doi ID iAUm827SuVw -> NKLV3J051Sg (video cu bi YouTube go)", changed.length === 55 && changed.includes("pronAdv:stress") && Object.keys(exp).every(k => changed.includes(k)) && titleSync31.every(k => changed.includes(k)) && ["gramOld:18", "mockSheet:lizMock", "pronAdv:intrusiveR"].every(k => changed.includes(k)) && ["tcStrategy:0", "tcStrategy:1", "tcStrategy:2", "pronAdv:wouldYou", "pronAdv:been"].every(k => changed.includes(k)), JSON.stringify(changed)); /* SUA 29/11 v266 E08: gramOld:18 them id/title/channel cap tren */
 // Nhom D du 40/40: D2 (24) + D3 (7) + D3b (9) — assert ID tung khoa
 const d40 = {
   "speakEp:13": "1D-hkbXKprE", "speakEp:11": "KgDK8m94rRI", "speakEp:57": "CFFAHfcbKFQ", "speakEp:72": "mV3vDcHKs2w",
@@ -141,9 +141,9 @@ const d40 = {
   "readEp:20": "Y-IcsB5Qhjs", "readEp:114": "I4r6Iu9e2s8", "readEp:30": "zQuIjnzk42c", "readEp:110": "oud8-tYTJwE",
   "listenLongEp:59": "ULyT4Q5IdMU", "speakEp:12": "EGNa0Oi3itw", "speakEp:112": "ZNQVMmJCkzA", "speakEp:45": "_7Bva2ha-xw",
   "readEp:112": "xY49tns2ZF0", "readEp:69": "RjOM90ty-VI", "readEp:21": "s0NWBJQ1qyE", "readEp:17": "YqCFyTUAXHY", // SUA 01/11 dot R2-D: readEp:69 doi clip (o63cAmVFrNw -> RjOM90ty-VI)
-  "readEp:3": "hOJ-2LOw4Yc", "listenLongEp:29": "hJ9kSzMz1Ns", "listenLongEp:52": "45qEAoZiFdY",
+  "readEp:3": "hOJ-2LOw4Yc", "listenLongEp:29": "hJ9kSzMz1Ns", "listenLongEp:52": "EWr_p1uS0oM", /* SUA 30/12 v330 A3d; SUA 30/12 v330 A3g: ban Linh tai lai */
   "speakEp:86": "sZY0m4M0QVI", "readEp:91": "Fvzbnrihyfw", "readEp:71": "89HX4BlQf98",
-  "listenLongEp:54": "XoKRj_DDQAs", "listenLongEp:53": "gMFf75cWjVg", "listenLongEp:23": "IbT2cAfc_i8",
+  "listenLongEp:54": "W2wDdRVPdPk", "listenLongEp:53": "BuGYX7Rqvlg", "listenLongEp:23": "IbT2cAfc_i8", /* SUA 30/12 v330 A3d; SUA 30/12 v330 A3g: ban Linh tai lai */
 "readEp:118": "EFcfzLHM5QI", "readEp:22": "PrGUiq3KqwA",
 };
 let dOk = true, dBad = [];

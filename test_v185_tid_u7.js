@@ -114,7 +114,7 @@ async function main() {
   let w = loadWindow();
   check("nap: khong loi eval", w.__evalErr === "", w.__evalErr);
   check("nap: wbRender + wbMaxLevel co mat", typeof ev(w, "typeof wbRender") === "string" && ev(w, "typeof wbRender") === "function" && ev(w, "typeof wbMaxLevel") === "function");
-  check("nap: cache v185; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").indexOf("ielts-cache-v342") >= 0);
+  check("nap: cache v185; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").indexOf("ielts-cache-v343") >= 0);
 
   // ---------- (1) EN milestone — gợi ý từng bậc + thang điểm tự lực ----------
   ev(w, "state.track='en'; state.trackChosen=true; saveState();");

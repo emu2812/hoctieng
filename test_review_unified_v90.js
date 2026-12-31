@@ -236,7 +236,7 @@ function seedAll(w) {
 // ---------- J. sw.js ----------
 (function () {
   const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  check("sw.js CACHE_VERSION da len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342", sw.includes('CACHE_VERSION = "ielts-cache-v342"'));
+  check("sw.js CACHE_VERSION da len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", sw.includes('CACHE_VERSION = "ielts-cache-v343"'));
 })();
 
 console.log("\n" + total + " checks, " + fails + " FAIL");
