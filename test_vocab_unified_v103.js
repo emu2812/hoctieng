@@ -245,7 +245,7 @@ function goReview(w, tr) { w.eval("state.track='" + tr + "'; state.trackChosen=t
     clickEl(w, q(w, "#flFlip"));
     check("E2 TC flashcard: lat xong co 4 nut tu danh gia", qa(w, "[data-flgrade]").length === 4, "n=" + qa(w, "[data-flgrade]").length);
     clickEl(w, q(w, '[data-flgrade="2"]'));
-    check("E3 TC flashcard: danh gia 'nho tot' -> the tang nac 1", w.eval("state.cards['tc:" + tcV + ":0'] && state.cards['tc:" + tcV + ":0'].box") === 1);
+    check("SUA 31/12 v332 B4: tu danh gia sau khi lat the KHONG con tang nac SRS (g=2 ha ve 1) — can Linh chot truoc khi gop; E3 TC flashcard: danh gia 'nho tot' -> the GIU nac 0", w.eval("state.cards['tc:" + tcV + ":0'] && state.cards['tc:" + tcV + ":0'].box") === 0);
     // E4: kiem tra nhanh TP
     w.eval("state.track='tp'; openLesson({type:'vocabQuick', bank:'tp', stepId:'" + tpV + "'});");
     check("E4 TP kiem tra nhanh: mo duoc, co nut dap an", qa(w, "[data-qc]").length >= 2, "n=" + qa(w, "[data-qc]").length);
@@ -263,7 +263,7 @@ function goReview(w, tr) { w.eval("state.track='" + tr + "'; state.trackChosen=t
     var r1 = w.eval("(function(){var s=zhSets()[0];var c=s.set.cards[0];var g=vocabFlashGradeZh(s.key+':'+0, 2, c, s.key, 0);return JSON.stringify({gained:g.gained, done:!!g.done});})()");
     var r2 = w.eval("(function(){var s=zhSets()[0];var c=s.set.cards[0];var g=vocabFlashGradeZh(s.key+':'+0, 2, c, s.key, 0);return JSON.stringify({gained:g.gained, done:!!g.done});})()");
     check("E8a ZH flashcard: danh gia 2 (nho tot) lan 1 -> tang nac, chua tot nghiep", JSON.parse(r1).gained === true && JSON.parse(r1).done === false, r1);
-    check("E8b ZH flashcard: danh gia 2 lan 2 -> tot nghiep (streak 2)", JSON.parse(r2).done === true, r2);
+    check("SUA 31/12 v332 B1 (phong thu tang ham): dung lan 2 trong ngay CHUA TINH — chi tinh khi cach quang; E8b ZH flashcard: danh gia 2 lan 2 -> lan 2 KHONG tinh (gained=false, done=false)", JSON.parse(r2).done === false && JSON.parse(r2).gained === false, r2);
   })();
 
   // ================= F. P1.7 1 tu EN 1 muc trong buoi on =================

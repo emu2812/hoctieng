@@ -1,32 +1,32 @@
 {
  "version": 1,
- "measured_at": "2026-12-31T02:28:34.262Z",
+ "measured_at": "2026-12-31T16:04:02.070Z",
  "md5": {
   "config.js": "043c857ebfff78620ec8103239846b98",
   "content.js": "3f9db57100e212e562eb23e9d0fd0843",
-  "content-new.js": "e88f433bb6f2f59b079ea93d17b9b79a",
-  "index.html": "751fe6d2008fb5ddca5b14b509d5fb05"
+  "content-new.js": "23bbf4853c6dd9f0a85f3dea550a5908",
+  "index.html": "b4735b10616c51b1851bd4b169086295"
  },
  "counts": {
   "vocab_sets.en": 574,
   "vocab_sets.tc": 469,
   "vocab_sets.tp": 539,
   "vocab_sets.zh": 561,
-  "vocab_cards.en": 13798,
+  "vocab_cards.en": 13806,
   "vocab_cards.tc": 6228,
-  "vocab_cards.tp": 14263,
-  "vocab_cards.zh": 14355,
+  "vocab_cards.tp": 14268,
+  "vocab_cards.zh": 14400,
   "stages_len.tc": [
-   148,
+   149,
    306,
-   173,
+   174,
    192,
    143,
    148
   ],
   "stages_len.tp": [
    14,
-   155,
+   157,
    138,
    50,
    146,
@@ -34,10 +34,10 @@
    212,
    223
   ],
-  "stages_total.tc": 1110,
-  "stages_total.tp": 1112,
-  "tc_grammar": 58,
-  "tc_grammar_quiz": 348,
+  "stages_total.tc": 1112,
+  "stages_total.tp": 1114,
+  "tc_grammar": 60,
+  "tc_grammar_quiz": 360,
   "tc_listen": 240,
   "tc_read": 241,
   "tc_speak": 18,

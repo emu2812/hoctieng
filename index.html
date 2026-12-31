@@ -13920,6 +13920,7 @@ function mergeGuestIntoAccount(guest, acc) {
   merged.zhFill280Done = true;
   merged.zhFill301Done = true;
   merged.srsShift286Done = true;
+  merged.srsSet24Done = true; /* v332 B6-fix (C4): giu co migration L-08 — merged xay tu freshState() nen lam mat co, merge lan 2 (syncPush pull-merge) chay lai migration va xoa ch1:classroom da gop dung. Mau 6 dong co tren. */
   var added = { progress: 0, cards: 0, hard: 0, checkin: 0, studyLog: 0, savedWords: 0, phDone: 0, pos: 0 };
   /* v332 B6 (S1-5): gop theo thoi gian TUNG KHOA thay vi tai khoan thang mu.
      Dau thoi gian cua 1 muc: so ts/at (ms) neu co; neu khong thi ngay

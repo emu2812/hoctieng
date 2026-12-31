@@ -50,9 +50,9 @@ check("B1 HSK6: 132 bo (124 cu+D+v224 + 8 moi); SUA 21/11 v227: +6 bo/40 the da 
 const expected500pre = JSON.parse(fs.readFileSync(path.join(BASE, "hsk6_500_cards.json"), "utf8"));
 const fiveHundredHans = new Set(expected500pre.map(function (c) { return c.han; }));
 const new500Cards = all6.filter(function (c) { return fiveHundredHans.has(c.han); });
-check("SUA 31/12 v331: tong 2684->2688, bo cu 2520->2524 (+4 the moi diem 5); SUA 30/12 v328: tong 2683->2684, bo cu 2519->2520 (+1 the 暴发 vao bo cu Y tế 3); B2 HSK6 tong: 1.470 -> 2.688 the (1.470 cu + 340 noi bo cu + 160 bo moi + 190 v215 (a) + 451 v224); SUA 23/11 v243: +65 the GF moi (61 vao 124 bo cu + 4 vao bo moi 'Đời sống và giao tiếp'), 2618 -> 2684; the-moi-tim-thay 503 -> 504 do them the GF 好不容易 (gfl 6, han da co trong 500); SUA 21/11 v227: +7 the da am HSK6; 500 han moi tim thay (503 the vi 3 han 涨/当/冲 co 2 cach doc)", all6.length === 2688 && oldCards.length === 2524 && newCards.length === 164 && new Set(new500Cards.map(function (c) { return c.han; })).size === 500,
+check("SUA 31/12 v332: tong 2688->2718, bo cu 2524->2554 do +30 the moi A12 (HSK6, vao bo cu); SUA 31/12 v331: tong 2684->2688, bo cu 2520->2524 (+4 the moi diem 5); SUA 30/12 v328: tong 2683->2684, bo cu 2519->2520 (+1 the 暴发 vao bo cu Y tế 3); B2 HSK6 tong: 1.470 -> 2.688 the (1.470 cu + 340 noi bo cu + 160 bo moi + 190 v215 (a) + 451 v224); SUA 23/11 v243: +65 the GF moi (61 vao 124 bo cu + 4 vao bo moi 'Đời sống và giao tiếp'), 2618 -> 2684; the-moi-tim-thay 503 -> 504 do them the GF 好不容易 (gfl 6, han da co trong 500); SUA 21/11 v227: +7 the da am HSK6; 500 han moi tim thay (503 the vi 3 han 涨/当/冲 co 2 cach doc)", all6.length === 2718 && oldCards.length === 2554 && newCards.length === 164 && new Set(new500Cards.map(function (c) { return c.han; })).size === 500,
   "tong=" + all6.length + " cu(124 bo)=" + oldCards.length + " moi(8 bo)=" + newCards.length + " the-moi-tim-thay=" + new500Cards.length + " han-rieng=" + new Set(new500Cards.map(function (c) { return c.han; })).size); /* SUA 21/11 v227: +7 the da am HSK6 (v227); SUA 19/11 v224: HSK6 2160 -> 2611 the (+451 the HSK6 moi); cu = 2000 + 451 */
-check("SUA 31/12 v331: the 2684->2688, tu rieng 2679->2683 (+4 the moi diem 5); SUA 30/12 v328: the 2683->2684, tu rieng 2678->2679 (+1 the 暴发); B3 HSK6 tong: 2.688 the, 2.683 tu rieng (4 cap da am co y: 涨 zhǎng/zhàng, 冲 chōng/chòng, 当 dāng/dàng, 蒙 méng/mēng — moi cap 2 the chung 1 han; SUA 23/11 v243: +65 the / +64 tu rieng (好不容易 trung voi 500), 2618 -> 2683; SUA 21/11 v227: +7 the da am HSK6, +3 tu rieng)", uniq(all6).size === 2683 && all6.length === 2688,
+check("SUA 31/12 v332: tu rieng 2683->2713 do +30 the moi A12 (HSK6); SUA 31/12 v331: the 2684->2688, tu rieng 2679->2683 (+4 the moi diem 5); SUA 30/12 v328: the 2683->2684, tu rieng 2678->2679 (+1 the 暴发); B3 HSK6 tong: 2.688 the, 2.683 tu rieng (4 cap da am co y: 涨 zhǎng/zhàng, 冲 chōng/chòng, 当 dāng/dàng, 蒙 méng/mēng — moi cap 2 the chung 1 han; SUA 23/11 v243: +65 the / +64 tu rieng (好不容易 trung voi 500), 2618 -> 2683; SUA 21/11 v227: +7 the da am HSK6, +3 tu rieng)", uniq(all6).size === 2713 && all6.length === 2718,
   "rieng=" + uniq(all6).size + " the=" + all6.length); /* SUA 21/11 v227: HSK6 tu rieng 2611 -> 2614 (+3 tu rieng da am), the 2611 -> 2618 (+7 the); SUA 19/11 v224: HSK6 tu rieng 2160 -> 2611 (+451 the HSK6 moi) */
 // 500 tu moi khong trung kho cu (1.470 tu rieng sau dedup) — kiem ca 500 the (340 noi bo cu + 160 bo moi)
 const oldWords = new Set(fs.readFileSync(path.join(BASE, "hsk6_unique_words.txt"), "utf8").trim().split("\n"));
@@ -111,8 +111,8 @@ const newBad = hsk6new.filter(function (s) {
 check("B10 8 bo moi: moi bo 20 the (tru 'Đời sống và giao tiếp' 24 the — SUA 23/11 v243), hsk=HSK6, hskNote chuan", newBad.length === 0,
   "sai=" + newBad.length + " " + JSON.stringify(newBad.map(function (s) { return s.topic; })));
 // Tong kho ZH
-check("SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); B11 zhVocab tong: 401 -> 561 bo, 7.201 -> 14.346 the; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (SUA 23/11 v243: +842 the GF moi, 8802 -> 9644; SUA 21/11 v231: +266 the lap; SUA v215 (a): +190; SUA v216 (1): dedup HSK1-5 -796 the; SUA 18/11 v219: +14 bo / +280 the HSK1 moi; SUA 19/11 v220: +27 bo / +528 the HSK2 moi; SUA 19/11 v221: +34 bo / +675 the HSK3 moi; SUA 19/11 v223: +43 bo / +844 the HSK5 moi; SUA 19/11 v224: +23 bo / +451 the HSK6 moi); SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)",
-  (C.zhVocab || []).length === 561 && allVocabCards.length === 14355, /* SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the); SUA 19/11 v224: 444 -> 467 bo, 8045 -> 8496 the (+23 bo/451 the HSK6 moi); SUA 19/11 v223: 401 -> 444 bo, 7201 -> 8045 the (+43 bo/844 the HSK5 moi); SUA 19/11 v222: 364 -> 401 bo, 6479 -> 7201 the (+37 bo/722 the HSK4 moi) */ /* SUA 29/12 v327: HSK7 */
+check("SUA 31/12 v332: 14355->14400 do +45 the moi A12 (ZH); SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); B11 zhVocab tong: 401 -> 561 bo, 7.201 -> 14.346 the; SUA 19/12 v308: 9649->9650 (+1 the 凳子, A1e) (SUA 23/11 v243: +842 the GF moi, 8802 -> 9644; SUA 21/11 v231: +266 the lap; SUA v215 (a): +190; SUA v216 (1): dedup HSK1-5 -796 the; SUA 18/11 v219: +14 bo / +280 the HSK1 moi; SUA 19/11 v220: +27 bo / +528 the HSK2 moi; SUA 19/11 v221: +34 bo / +675 the HSK3 moi; SUA 19/11 v223: +43 bo / +844 the HSK5 moi; SUA 19/11 v224: +23 bo / +451 the HSK6 moi); SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)",
+  (C.zhVocab || []).length === 561 && allVocabCards.length === 14400, /* SUA 21/11 v227: +6 bo/40 the da am (467->473 bo, 8496->8536 the); SUA 19/11 v224: 444 -> 467 bo, 8045 -> 8496 the (+23 bo/451 the HSK6 moi); SUA 19/11 v223: 401 -> 444 bo, 7201 -> 8045 the (+43 bo/844 the HSK5 moi); SUA 19/11 v222: 364 -> 401 bo, 6479 -> 7201 the (+37 bo/722 the HSK4 moi) */ /* SUA 29/12 v327: HSK7 */
   "bo=" + (C.zhVocab || []).length + " the=" + allVocabCards.length);
 // So the tung bo cu khop bang truoc/sau (hsk6_sets_after_dedup.json + so the moi them)
 const setsBefore = JSON.parse(fs.readFileSync(path.join(BASE, "hsk6_sets_after_dedup.json"), "utf8"));
@@ -128,14 +128,16 @@ const V243_ADDED = { 62: 2, 133: 2, 134: 3, 159: 1, 199: 4, 203: 1, 208: 4, 210:
 const V328_ADDED = { 6: 1 };
 /* SUA 31/12 v331: 4 the moi diem 5 vao 2 bo cu — Lich su va van minh (idx 87, +3: 制瓷/陶工/瓷土, 20->23 the), Giao duc dai hoc va nghien cuu (idx 147, +1: 贵校, 20->21 the); idx theo hsk6_sets_after_dedup.json (khong phai vi tri zhVocab). */
 const V331_ADDED = { 87: 3, 147: 1 };
+/* SUA 31/12 v332: 30 the moi A12 vao 18 bo cu (idx theo hsk6_sets_after_dedup.json; tong +30, bo cu 2524->2554). */
+const V332_ADDED = { 52: 1, 63: 2, 100: 2, 102: 1, 117: 2, 133: 1, 134: 1, 147: 2, 158: 1, 178: 2, 206: 3, 208: 1, 210: 4, 216: 1, 221: 1, 223: 3, 225: 1, 271: 1 };
 let sizeMismatch = [];
 setsBefore.forEach(function (exp) {
   const got = hsk6old.filter(function (s) { return s.topic === exp.topic; })[0];
   if (!got) { sizeMismatch.push(exp.topic + ": khong thay bo"); return; }
-  const want = exp.cards + (addedPerSet[exp.idx] || 0) + (added190PerSet[exp.idx] || 0) + (V243_ADDED[exp.idx] || 0) + (V328_ADDED[exp.idx] || 0) + (V331_ADDED[exp.idx] || 0);
+  const want = exp.cards + (addedPerSet[exp.idx] || 0) + (added190PerSet[exp.idx] || 0) + (V243_ADDED[exp.idx] || 0) + (V328_ADDED[exp.idx] || 0) + (V331_ADDED[exp.idx] || 0) + (V332_ADDED[exp.idx] || 0);
   if ((got.cards || []).length !== want) sizeMismatch.push(exp.topic + ": co " + (got.cards || []).length + ", mong " + want);
 });
-check("B12 So the tung bo cu = truoc dedup + so the moi them (500 (b) + 190 (a) v215 + the GF moi v243 + 4 the moi v331)", sizeMismatch.length === 0,
+check("B12 So the tung bo cu = truoc dedup + so the moi them (500 (b) + 190 (a) v215 + the GF moi v243 + 4 the moi v331 + 30 the moi v332)", sizeMismatch.length === 0,
   sizeMismatch.slice(0, 5).join(" | "));
 
 console.log("\nTONG v214-b: " + pass + " PASS, " + fail + " FAIL");

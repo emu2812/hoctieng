@@ -65,7 +65,7 @@ const byHan = {}; ZS.forEach(e => { byHan[e.han] = e; });
 
 /* (B) Tong so. */
 check("SUA 30/12 v328: 2120->3076 (+956 so do net); B1 ZH_STROKES = 2.120 muc (SUA 26/12 v320 GA-fix: 2115->2120, +5 muc net moi S2-1/S2-3 26/12: 亥/凳/姻/帖/瓦)", ZS.length === 3076, "got " + ZS.length);
-check("SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); B2 zhVocab = 561 bo / 14.346 the; SUA 19/12 v308: 9649->14346 (+1 the 凳子, A1e); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", zv.length === 561 && zv.reduce((a, s) => a + (s.cards || []).length, 0) === 14355, /* SUA 23/11 v243: +842 the doi chieu nghia GF */ /* SUA 29/12 v327: HSK7 */
+check("SUA 31/12 v332: 14355->14400 do +45 the moi A12 (ZH); SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); B2 zhVocab = 561 bo / 14.346 the; SUA 19/12 v308: 9649->14346 (+1 the 凳子, A1e); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", zv.length === 561 && zv.reduce((a, s) => a + (s.cards || []).length, 0) === 14400, /* SUA 23/11 v243: +842 the doi chieu nghia GF */ /* SUA 29/12 v327: HSK7 */
   "got " + zv.length + " bo / " + zv.reduce((a, s) => a + (s.cards || []).length, 0) + " the");
 
 /* (C) Nghia Viet + pinyin. */

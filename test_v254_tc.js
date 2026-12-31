@@ -75,8 +75,8 @@ check("Sách ETS/IIBC không thiếu từ nào (SUA 23/12 v315 F5a: railway đã
 // ---------- Tổng bước ----------
 const stages = get("TC_STAGES");
 const totSteps = stages.reduce((a, s) => a + (s.steps || []).length, 0);
-check("TC_STAGES 1110 bước (200:148, 450:306, 600:173, 750:192, 900:143, 960:148) (SUA 20/12 v310 F3: 1104->1110, chang 200 +3, chang 960 +3; SUA 19/12 v308: 808->1104, 4 chang->6 chang) (SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808; SUA 02/12 v273: +14 bai Viet w14-w27, 790->804; SUA 29/11 v268 V2+V3: +18 tram g22-g39 +6 bai doc r120-r125 vao lo trinh, 766->790; SUA 29/11 v266 W6: +4 phat am p8-p11 +12 van hoa, 750->766; SUA 29/11 v266 W4: +8 nhap vai o0-o31 + 4 phat am p4-p7); SUA 04/12 v280: buoc TC 301->304 (804->807)", totSteps === 1110
-  && stages.map(s => (s.steps || []).length).join(",") === "148,306,173,192,143,148",
+check("TC_STAGES 1110 bước (200:148, 450:306, 600:173, 750:192, 900:143, 960:148) (SUA 20/12 v310 F3: 1104->1110, chang 200 +3, chang 960 +3; SUA 19/12 v308: 808->1104, 4 chang->6 chang) (SUA 08/12 v287 F-D B21: chang 600 +p12, 807->808; SUA 02/12 v273: +14 bai Viet w14-w27, 790->804; SUA 29/11 v268 V2+V3: +18 tram g22-g39 +6 bai doc r120-r125 vao lo trinh, 766->790; SUA 29/11 v266 W6: +4 phat am p8-p11 +12 van hoa, 750->766; SUA 29/11 v266 W4: +8 nhap vai o0-o31 + 4 phat am p4-p7); SUA 04/12 v280: buoc TC 301->304 (804->807)", totSteps === 1112
+  && stages.map(s => (s.steps || []).length).join(",") === "149,306,174,192,143,148",
   totSteps + " " + JSON.stringify(stages.map(s => (s.steps || []).length)));
 check("Chặng 450 chứa 4 bước v374–v377 (bộ Barron's bổ sung)",
   ["v374", "v375", "v376", "v377"].every(id => stages[1].steps.indexOf(id) >= 0)); /* SUA 19/12 v308: chang 450 la stages[1] */
@@ -84,7 +84,7 @@ check("Chặng 450 chứa 4 bước v374–v377 (bộ Barron's bổ sung)",
 // ---------- 2. Ngữ pháp ----------
 const gr = get("TC_GRAMMAR");
 const quizTot = gr.reduce((a, g) => a + (g.quiz || []).length, 0);
-check("TC_GRAMMAR 58 mục / 348 quiz (SUA 20/12 v310 F3: 52/312->58/348, +6 muc g52-g57; SUA 19/12 v308: 40/240->52/312, +12 muc g40-g51 Dot A v308; SUA 27/11 v262: 35 -> 40, 210 -> 240)", gr.length === 58 && quizTot === 348, gr.length + "/" + quizTot);
+check("SUA 31/12 v332: TC_GRAMMAR 58/348->60/360 do +2 muc g58/g59 A13; TC_GRAMMAR 60 mục / 360 quiz (SUA 20/12 v310 F3: 52/312->58/348, +6 muc g52-g57; SUA 19/12 v308: 40/240->52/312, +12 muc g40-g51 Dot A v308; SUA 27/11 v262: 35 -> 40, 210 -> 240)", gr.length === 60 && quizTot === 360, gr.length + "/" + quizTot);
 check("13 mục mới idx 22–34: explain 609–938 ký tự, mỗi mục 2–3 ví dụ + 6 quiz (SUA 05/12 v284 v284-03: 20 explain <600 da sua dai, nay toan kho 609–938) (SUA 26/11 v257: explain dai hon do sua 5 muc SAI — idx 25: 506->697, idx 33: 491->783, idx 32: 387->635; SUA 27/11 v262: idx 29 + idx 34 them 1 VD -> 3 VD)",
   gr.slice(22, 35).every(g => (g.explain || "").length >= 609 && (g.explain || "").length <= 938
     && (g.examples || []).length >= 2 && (g.examples || []).length <= 3 && (g.quiz || []).length === 6),

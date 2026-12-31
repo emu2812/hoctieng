@@ -107,9 +107,9 @@ const EXPECTED_NEW = [
   const w = loadWindow();
   check("B0 eval không lỗi", !w.__evalErr, w.__evalErr);
   const G = w.__TPG;
-  check("B1 TP_GRAMMAR.length = 325 (SUA 27/11 v263: +102 muc TOPIK con thieu; SUA v259: +73 muc TOPIK con thieu)", G.length === 325, "got " + G.length); /* SUA v195: 86 -> 128 (+42 Kinh ngu/Thanh ngu); SUA v213: 128 -> 130 (+2) */
+  check("SUA 31/12 v332: TP_GRAMMAR 325->327 do +2 bai moi A13 (g325/g326); B1 TP_GRAMMAR.length = 327 (SUA 27/11 v263: +102 muc TOPIK con thieu; SUA v259: +73 muc TOPIK con thieu)", G.length === 327, "got " + G.length); /* SUA v195: 86 -> 128 (+42 Kinh ngu/Thanh ngu); SUA v213: 128 -> 130 (+2) */
   const quizTotal = G.reduce((n, g) => n + (g.quiz || []).length, 0);
-  check("B2 tổng quiz = 1950 (SUA 27/11 v263: +612; SUA v259: +438)", quizTotal === 1950, "got " + quizTotal); /* SUA v195: 516 -> 768 (+252); SUA v213: 768 -> 780 (+12) */
+  check("SUA 31/12 v332: TP quiz 1950->1962 do +2 bai moi A13 (6 cau/bai); B2 tổng quiz = 1962 (SUA 27/11 v263: +612; SUA v259: +438)", quizTotal === 1962, "got " + quizTotal); /* SUA v195: 516 -> 768 (+252); SUA v213: 768 -> 780 (+12) */
   const wB = loadWindow(null, resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v190-pre", "content-new.js")));
   check("B3 backup load không lỗi", !wB.__evalErr, wB.__evalErr);
   const GB = wB.__TPG;

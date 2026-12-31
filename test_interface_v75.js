@@ -162,8 +162,8 @@ ev(w, "state.skipped = []; go('home');");
   const labels = qa(w, ".les-progress-label");
   check("bài học từ vựng KHÔNG còn thanh tiến trình cu (v120: chi con thanh tien do mong tren cung .vk-progress)",
     bars.length + cardBars.length === 0 && labels.length === 0, "les=" + bars.length + " cardBar=" + cardBars.length + " labels=" + labels.length);
-  check("tien do the hien o thanh tren + bo dem chu 'Thẻ 1/20 · Bước 1/5' (v170 N4; v120: chan the da bo 'Vòng 1/' 'Nấc nhớ: 0/5' van khong co)",
-    ((txt(w, "#app") || "").includes("Thẻ 1/20 · Bước 1/5")) && !((txt(w, "#app") || "").includes("Vòng 1/")) && !((txt(w, "#app") || "").includes("Nấc nhớ: 0/5")) && !!w.document.querySelector(".vk-progress") && (w.document.querySelector(".vk-progress") || {}).getAttribute("aria-valuenow") === "5");
+  check("SUA 31/12 v332: bo 24 20->21 the do +1 the like A12, bo dem 1/20->1/21; tien do the hien o thanh tren + bo dem chu 'Thẻ 1/21 · Bước 1/5' (v170 N4; v120: chan the da bo 'Vòng 1/' 'Nấc nhớ: 0/5' van khong co)",
+    ((txt(w, "#app") || "").includes("Thẻ 1/21 · Bước 1/5")) && !((txt(w, "#app") || "").includes("Vòng 1/")) && !((txt(w, "#app") || "").includes("Nấc nhớ: 0/5")) && !!w.document.querySelector(".vk-progress") && (w.document.querySelector(".vk-progress") || {}).getAttribute("aria-valuenow") === "5");
   ev(w, "backFromLesson();");
 }
 {

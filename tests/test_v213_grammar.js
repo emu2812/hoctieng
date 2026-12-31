@@ -75,8 +75,8 @@ check("B3 EN co muc narrative tenses (ke chuyen bang thi qua khu), explain <=150
   })());
 
 /* ---- C. TC: 34 -> 35, quiz 204 -> 210 ---- */
-check("C1 TC_GRAMMAR = 58 (SUA 21/12 v310 GĐ3: 52 -> 58 do F3 them 6 tram TC A1/C1; SUA 19/12 v308: 40 -> 52 do Đợt A them 12 muc ngu phap TC; SUA 27/11 v262: 35 -> 40)", G("TC_GRAMMAR.length") === 58, "n=" + G("TC_GRAMMAR.length"));
-check("C2 TC quiz tong = 348 (SUA 21/12 v310 GĐ3: 312 -> 348 do F3 them 6 tram x 6 quiz; SUA 19/12 v308: 240 -> 312 do Đợt A; SUA 27/11 v262: 210 -> 240)", G("TC_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)") === 348,
+check("SUA 31/12 v332: TC_GRAMMAR 58->60 do +2 muc g58/g59 A13; C1 TC_GRAMMAR = 60 (SUA 21/12 v310 GĐ3: 52 -> 58 do F3 them 6 tram TC A1/C1; SUA 19/12 v308: 40 -> 52 do Đợt A them 12 muc ngu phap TC; SUA 27/11 v262: 35 -> 40)", G("TC_GRAMMAR.length") === 60, "n=" + G("TC_GRAMMAR.length"));
+check("SUA 31/12 v332: quiz TC 348->360 do +2 muc x 6 cau A13; C2 TC quiz tong = 360 (SUA 21/12 v310 GĐ3: 312 -> 348 do F3 them 6 tram x 6 quiz; SUA 19/12 v308: 240 -> 312 do Đợt A; SUA 27/11 v262: 210 -> 240)", G("TC_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)") === 360,
   "n=" + G("TC_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)"));
 check("C3 TC co muc phan tu interested/interesting, 6 quiz",
   (function () {
@@ -85,8 +85,8 @@ check("C3 TC co muc phan tu interested/interesting, 6 quiz",
   })());
 
 /* ---- D. TP: 128 -> 130, quiz 768 -> 780 ---- */
-check("D1 TP_GRAMMAR = 325 (SUA 27/11 v263: +102; SUA v259: +73)", G("TP_GRAMMAR.length") === 325, "n=" + G("TP_GRAMMAR.length"));
-check("D2 TP quiz tong = 1950 (SUA 27/11 v263: +612; SUA v259: +438)", G("TP_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)") === 1950,
+check("SUA 31/12 v332: TP_GRAMMAR 325->327 do +2 muc g325/g326 A13; D1 TP_GRAMMAR = 327 (SUA 27/11 v263: +102; SUA v259: +73)", G("TP_GRAMMAR.length") === 327, "n=" + G("TP_GRAMMAR.length"));
+check("SUA 31/12 v332: quiz TP 1950->1962 do +2 muc x 6 cau A13; D2 TP quiz tong = 1962 (SUA 27/11 v263: +612; SUA v259: +438)", G("TP_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)") === 1962,
   "n=" + G("TP_GRAMMAR.reduce((s,x)=>s+x.quiz.length,0)"));
 check("D3 TP co muc 아/어서 va (으)니까, moi muc 6 quiz",
   (function () {

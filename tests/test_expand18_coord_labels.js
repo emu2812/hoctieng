@@ -43,7 +43,7 @@ function txt(w, sel) { const el = w.document.querySelector(sel); return el ? el.
   // khong theo chi so mang (bo 0 thuoc Band 6,5).
   // SUA 15/12 v303: seed mang srsSet24Done:true (trang thai sau migration)
   // de migrateSrsSet24Greeting khong doi pos/skipped s24:* sang bo phu 422.
-  const set24 = { i: 24, topic: "Chào hỏi và giới thiệu", n: 20 };
+  const set24 = { i: 24, topic: "Chào hỏi và giới thiệu", n: 21 }; /* SUA 31/12 v332: bo 24 20->21 the do +1 the like A12 */
   const skippedAll = [];
   for (let i = 0; i < set24.n; i++) skippedAll.push("s24:" + i);
   // Truong hop 1: bo qua HET bo 24.

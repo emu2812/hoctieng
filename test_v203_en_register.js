@@ -111,9 +111,9 @@ const NEWNAMES = [
   check("B1 CONTENT.grammar.length = 161 (SUA v213: +1 muc ke chuyen thi qua khu; SUA 20/11 v225: +12 muc ngu phap EN C2 moi)", EN.length === 161, "got " + EN.length);
   const enQuiz = EN.reduce((n, g) => n + (g.quiz || []).length, 0);
   check("B2 tong quiz EN = 1386 (SUA v213: +6 cau muc moi; SUA 20/11 v225: +120 cau 12 muc EN C2 moi)", enQuiz === 1386, "got " + enQuiz);
-  check("B3 TP_GRAMMAR = 325 (SUA 27/11 v263: +102 muc TP moi; SUA v259: +73 muc TP moi)", w.__TPG.length === 325, "got " + w.__TPG.length);
+  check("B3 TP_GRAMMAR = 325 (SUA 27/11 v263: +102 muc TP moi; SUA v259: +73 muc TP moi)", w.__TPG.length === 327, "got " + w.__TPG.length);
   check("B4 ZH_GRAMMAR = 543 (SUA 29/12 v327: 428->543 do +115 muc HSK 3.0; SUA v218: +242 muc ZH moi GF0025-2021; SUA 23/11 v244: +5 muc moi)", w.__ZHG.length === 543, "got " + w.__ZHG.length);
-  check("B5 TC_GRAMMAR = 58 (SUA 20/12 v310 F3: 52->58, +6 muc g52-g57; SUA 19/12 v308: 40->52 do Đợt A +12 muc ngu phap TC A1 (idx 40..51); SUA v213: +1 muc TC moi; SUA 27/11 v262: +5 muc TC-33..TC-37)", w.__TCG.length === 58, "got " + w.__TCG.length);
+  check("SUA 31/12 v332: TC_GRAMMAR 58->60 do +2 muc g58/g59 A13; B5 TC_GRAMMAR = 60 (SUA 20/12 v310 F3: 52->58, +6 muc g52-g57; SUA 19/12 v308: 40->52 do Đợt A +12 muc ngu phap TC A1 (idx 40..51); SUA v213: +1 muc TC moi; SUA 27/11 v262: +5 muc TC-33..TC-37)", w.__TCG.length === 60, "got " + w.__TCG.length);
   const wb = loadWindow(path.join(DIR, "content.js"), resolveBackupPath(path.join(BASE, "luu-tru-web-cu", "backup-v203-pre", "content-new.js")));
   check("B6 backup eval khong loi", !wb.__evalErr, wb.__evalErr);
   const ENb = wb.__EN;

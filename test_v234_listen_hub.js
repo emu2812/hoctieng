@@ -84,7 +84,7 @@ check("D3 comment v139 khong con 'TC\/TP chua co'", htmlSrc.indexOf("TC/TP chưa
 const zv = w.eval("__C.zhVocab");
 const ZS = w.eval("ZH_STROKES");
 check("SUA 30/12 v328: 2120->3076 (+956 so do net); SUA 26/12 v320: 2115->2120 do +5 muc net S2-1/S2-3; E1 ZH_STROKES = 2.120 muc", ZS.length === 3076, "got " + ZS.length);
-check("SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); E2 zhVocab = 561 bo / 14.346 the (SUA 19/12 v308 Dot A: 9649->14346 do +1 the ZH moi; SUA 23/11 v243: +842 the GF moi, 8802 -> 9644); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", zv.length === 561 && zv.reduce((a, s) => a + (s.cards || []).length, 0) === 14355, /* SUA 29/12 v327: HSK7 */
+check("SUA 31/12 v332: 14355->14400 do +45 the moi A12 (ZH); SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); E2 zhVocab = 561 bo / 14.346 the (SUA 19/12 v308 Dot A: 9649->14346 do +1 the ZH moi; SUA 23/11 v243: +842 the GF moi, 8802 -> 9644); SUA 04/12 v280: ZH 9644->9646 (+美国/美国人; 迟到 HSK4->HSK3); SUA 06/12 v285: 9646->9647 do +1 the 第一 HSK2 (v285-044); SUA 14/12 v301 DU-C-13: +2 the 一千 HSK1 / 一万 HSK2 (9647->9649)", zv.length === 561 && zv.reduce((a, s) => a + (s.cards || []).length, 0) === 14400, /* SUA 29/12 v327: HSK7 */
   "got " + zv.length + " bo / " + zv.reduce((a, s) => a + (s.cards || []).length, 0) + " the");
 
 console.log("TONG: " + total + " checks, " + fails + " FAIL");

@@ -92,8 +92,8 @@ check("B4 tên tab vẫn hiện đúng 1 lần ở H1 + chip đang chọn (khôn
   click(w, '[data-step="classroom"]');
   const nudge = q(w, "#nudgeModal");
   if (nudge && nudge.style.display === "flex") click(w, "#nudgeGo");
-  check("B5 (v120) trong bài học từ vựng: dòng vị trí ẨN; tien do o thanh tren .vk-progress 1/20 + bo dem 'Thẻ 1/20 · Bước 1/5' (v170 N4)",
-    pos() === "" && ((txt(w, "#app") || "").includes("Thẻ 1/20 · Bước 1/5")) && !!w.document.querySelector(".vk-progress") && (w.document.querySelector(".vk-progress") || {}).getAttribute("aria-valuenow") === "5", pos());
+  check("SUA 31/12 v332: bo 24 20->21 the do +1 the like A12, bo dem 1/20->1/21 (aria-valuenow giu 5 vi round(1/21*100)=5); B5 (v120) trong bài học từ vựng: dòng vị trí ẨN; tien do o thanh tren .vk-progress 1/21 + bo dem 'Thẻ 1/21 · Bước 1/5' (v170 N4)",
+    pos() === "" && ((txt(w, "#app") || "").includes("Thẻ 1/21 · Bước 1/5")) && !!w.document.querySelector(".vk-progress") && (w.document.querySelector(".vk-progress") || {}).getAttribute("aria-valuenow") === "5", pos());
   ev(w, "go('practice')");
 }
 

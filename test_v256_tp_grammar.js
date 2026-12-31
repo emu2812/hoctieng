@@ -43,8 +43,8 @@ w.eval(fs.readFileSync(path.join(BASE, "ielts-rebuild", "config.js"), "utf8")
   + "\n;window.__C=CONTENT;");
 const G = w.eval("TP_GRAMMAR"), S = w.eval("TP_SANDHI"), ZH = w.eval("ZH_GRAMMAR");
 
-check("TP_GRAMMAR 325 muc (SUA 27/11 v263: 203 -> 305, +102 muc TOPIK con thieu; SUA v259: 130 -> 203, +73 muc TOPIK con thieu)", G.length === 325, G.length);
-check("TP_GRAMMAR quiz 1950 cau (SUA 27/11 v263: 1218 -> 1830, +612; SUA v259: 780 -> 1218, +438)", G.reduce((n, g) => n + g.quiz.length, 0) === 1950);
+check("TP_GRAMMAR 325 muc (SUA 27/11 v263: 203 -> 305, +102 muc TOPIK con thieu; SUA v259: 130 -> 203, +73 muc TOPIK con thieu)", G.length === 327, G.length);
+check("SUA 31/12 v332: quiz TP 1950->1962 do +2 muc x 6 cau A13; TP_GRAMMAR quiz 1962 cau (SUA 27/11 v263: 1218 -> 1830, +612; SUA v259: 780 -> 1218, +438)", G.reduce((n, g) => n + g.quiz.length, 0) === 1962);
 check("TP_SANDHI 7 bai", S.length === 7, S.length);
 
 // idx 5 — Noi cau 고/지만/그래서: bo lap + bo 아서/어서, them 그래서 dung dau cau sau

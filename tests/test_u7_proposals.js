@@ -196,7 +196,7 @@ console.log("\n== Suite V: dong vi tri ==");
   click(w, '[data-step="classroom"]');
   const nudge = d.querySelector("#nudgeModal");
   if (nudge && nudge.style.display === "flex") click(w, "#nudgeGo");
-  check("V5 (v120) buoc lo trinh la the tu: dong vi tri AN; tien do o thanh tren .vk-progress 1/20 + bo dem 'Thẻ 1/20 · Bước 1/5' (v170 N4)", pos() === "" && ((txt(d.querySelector("#app")) || "").includes("Thẻ 1/20 · Bước 1/5")) && !!d.querySelector(".vk-progress") && (d.querySelector(".vk-progress") || {}).getAttribute("aria-valuenow") === "5", pos());
+  check("V5 (v120) buoc lo trinh la the tu: dong vi tri AN; tien do o thanh tren .vk-progress 1/20 + bo dem 'Thẻ 1/20 · Bước 1/5' (v170 N4)", pos() === "" && ((txt(d.querySelector("#app")) || "").includes("Thẻ 1/21 · Bước 1/5")) /* SUA 31/12 v332: EN 1/20->1/21 do bo 24 +1 the like A12 */ && !!d.querySelector(".vk-progress") && (d.querySelector(".vk-progress") || {}).getAttribute("aria-valuenow") === "5", pos());
   click(w, '#appSidebarNav [data-tab="review"]');
   check("V6 On tap khong con dong vi tri (S-10)", pos() === "", pos());
   click(w, '#appSidebarNav [data-tab="mine"]');

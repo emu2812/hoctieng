@@ -189,7 +189,7 @@ const tick = (ms) => new Promise((r) => setTimeout(r, ms || 60));
   }
 
   console.log("\n== MUC 9: SRS xoa bo qua + cong ==");
-  const SET = 24, N = 20; // Bo Band 0 dau tien, 20 the (nhu test dot 18).
+  const SET = 24, N = 21; // SUA 31/12 v332: bo 24 20->21 the do +1 the like A12; Bo Band 0 dau tien, 21 the (nhu test dot 18).
   // SUA 15/12 v303 (L-08): bo 24 nay la bo chao hoi/gioi thieu moi; seed
   // mang srsSet24Done:true de migration khong doi s24:* sang bo phu 422.
   function seedSkippedAll() {
@@ -197,7 +197,7 @@ const tick = (ms) => new Promise((r) => setTimeout(r, ms || 60));
     for (let i = 0; i < N; i++) { cards["s" + SET + ":" + i] = { box: 0, due: "2000-01-01" }; skipped.push("s" + SET + ":" + i); }
     /* SUA 15/12 v303 (L-08): seed mang srsSet24Done:true (trang thai sau
        migration) de migrateSrsSet24Greeting khong doi cards/pos/skipped
-       s24:* sang bo phu 422; bo 24 nay la bo chao hoi/gioi thieu moi (20 the). */
+       s24:* sang bo phu 422; bo 24 nay la bo chao hoi/gioi thieu moi (21 the). */
     return { pos: { ["vocab:" + SET]: N }, vocabSkipped: skipped, cards: cards, srsSet24Done: true };
   }
   const gateExpr = "rbStepDone({doneKey:'vocabPos:" + SET + "'})";
@@ -205,7 +205,7 @@ const tick = (ms) => new Promise((r) => setTimeout(r, ms || 60));
     // C0: bo qua het -> cong false (goc).
     const { w } = loadWindow(seedSkippedAll());
     check("C0: bo qua het bo 24 -> rbStepDone = false", w.eval(gateExpr) === false);
-    check("C0: vocabSkipped du 20 the", (w.eval("state.vocabSkipped") || []).length === 20);
+    check("C0: vocabSkipped du 21 the", (w.eval("state.vocabSkipped") || []).length === 21);
   }
   {
     // C1 (duong UI that): mo the on SRS 1 the, tra loi dung -> the do het bo qua,
@@ -219,24 +219,24 @@ const tick = (ms) => new Promise((r) => setTimeout(r, ms || 60));
     if (btn) btn.click();
     const sk1 = w.eval("state.vocabSkipped") || [];
     check("C1: tra loi dung o SRS -> the s24:0 RA khoi vocabSkipped, nac tang len 1", sk1.indexOf("s" + SET + ":0") < 0 && w.eval("state.cards['s" + SET + ":0'].box") === 1, "skipped=" + sk1.length + " box0=" + w.eval("state.cards['s" + SET + ":0'].box"));
-    check("C1: moi thuoc 1/20 the qua SRS -> rbStepDone VAN false (chua thuoc het)", w.eval(gateExpr) === false);
+    check("C1: moi thuoc 1/21 the qua SRS -> rbStepDone VAN false (chua thuoc het)", w.eval(gateExpr) === false);
     // On SRS dung het 19 the con lai (cung ham vocabBoxJudge ma reviewSession dung).
     for (let i = 1; i < N; i++) w.eval("vocabBoxJudge('s" + SET + ":" + i + "', true)");
-    check("C1: on SRS thuoc het 20/20 -> vocabSkipped rong", (w.eval("state.vocabSkipped") || []).length === 0);
+    check("C1: on SRS thuoc het 21/21 -> vocabSkipped rong", (w.eval("state.vocabSkipped") || []).length === 0);
     check("C1: on SRS thuoc het -> rbStepDone = true", w.eval(gateExpr) === true);
   }
   {
-    // C2: on SRS dung 10/20 the -> van false (on chua thuoc het).
+    // C2: on SRS dung 10/21 the -> van false (on chua thuoc het).
     const { w } = loadWindow(seedSkippedAll());
     for (let i = 0; i < 10; i++) w.eval("vocabBoxJudge('s" + SET + ":" + i + "', true)");
-    check("C2: on SRS dung 10/20 -> vocabSkipped con 10 the", (w.eval("state.vocabSkipped") || []).length === 10);
+    check("C2: on SRS dung 10/21 -> vocabSkipped con 11 the", (w.eval("state.vocabSkipped") || []).length === 11);
     check("C2: on SRS chua thuoc het -> rbStepDone VAN false", w.eval(gateExpr) === false);
   }
   {
     // C3a: chi xem qua o SRS (mo tab On tap, khong tra loi) -> khong xoa, cong false.
     const { w } = loadWindow(seedSkippedAll());
     w.eval("viewReview(document.querySelector('#app'))");
-    check("C3a: chi mo tab On tap (xem danh sach den han) -> vocabSkipped van 20", (w.eval("state.vocabSkipped") || []).length === 20);
+    check("C3a: chi mo tab On tap (xem danh sach den han) -> vocabSkipped van 21", (w.eval("state.vocabSkipped") || []).length === 21);
     check("C3a: chi xem qua -> rbStepDone VAN false", w.eval(gateExpr) === false);
   }
   {

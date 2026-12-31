@@ -54,8 +54,8 @@ ORD.forEach(c => {
 });
 check("v284-25: '첫째'/'둘째' van con, khong trung the trong topic 8",
   get(`(function(){var ws=TP_VOCAB[8].cards.map(function(c){return c.w;});return ws.indexOf("첫째")>=0&&ws.indexOf("둘째")>=0&&new Set(ws).size===ws.length;})()`));
-check("SUA 29/12 v324: TP 10373->14263 the do +3890 the NIKL moi; SUA 23/12 v315 F4: 429/8.916->460/10.373 do +31 bo/+1.457 the NIKL; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; v284-25: tong the TP 10373; SUA 19/12 v308: 4865->8807 (A1e +3 bo, A2 +100 bo) (SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: 4854->4848 do L14 drop 6 the TP trung khoang trang; goc v284: 4843 + 11)",
-  get(`TP_VOCAB.reduce(function(a,t){return a+t.cards.length;},0)`) === 14263,
+check("SUA 31/12 v332: 14263->14268 do +5 the moi A12 (TP); SUA 29/12 v324: TP 10373->14263 the do +3890 the NIKL moi; SUA 23/12 v315 F4: 429/8.916->460/10.373 do +31 bo/+1.457 the NIKL; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; v284-25: tong the TP 10373; SUA 19/12 v308: 4865->8807 (A1e +3 bo, A2 +100 bo) (SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: 4854->4848 do L14 drop 6 the TP trung khoang trang; goc v284: 4843 + 11)",
+  get(`TP_VOCAB.reduce(function(a,t){return a+t.cards.length;},0)`) === 14268,
   "got " + get(`TP_VOCAB.reduce(function(a,t){return a+t.cards.length;},0)`));
 check("v284-25: '세 번째' dung dang rut gon 세 (khong phai '셋 번째')",
   get(`TP_VOCAB[8].cards.filter(function(c){return c.w==="세 번째";})[0].err`).indexOf("셋 rút thành 세") >= 0);
@@ -65,7 +65,7 @@ check("v284-25: RR 째 dung 'jj' (am cang ㅉ trong chinh ta), QT-07",
 // ---------- v284-26: muc in-situ DA CO (g216) — dinh chinh census, chi lam day ----------
 // Census bo sot: muc rieng "Vi tri tu de hoi trong cau (dung tai cho)" da co san
 // tai TP_GRAMMAR[216] (TOPIK I, trong TP_STAGES[1]); khong them muc moi.
-check("v284-26: TP_GRAMMAR 325 muc (SUA 22/12 W1-A: +20 muc L6 co dien/van chuong, 305->325)", get(`TP_GRAMMAR.length`) === 325, "got " + get(`TP_GRAMMAR.length`));
+check("SUA 31/12 v332: TP_GRAMMAR 325->327 do +2 muc g325/g326 A13; v284-26: TP_GRAMMAR 327 muc (SUA 22/12 W1-A: +20 muc L6 co dien/van chuong, 305->325)", get(`TP_GRAMMAR.length`) === 327, "got " + get(`TP_GRAMMAR.length`));
 const g216 = get(`TP_GRAMMAR[216]`);
 check("v284-26: g216 la muc rieng ve vi tri tu de hoi (da co san)",
   g216 && g216.name === "Vị trí từ hỏi trong câu (đứng tại chỗ)", g216 && g216.name);
@@ -84,8 +84,8 @@ check("v284-26: g216 duoc lam day: 2 tu hoi trong 1 cau '누가 뭐 시켰어요
   g216.rule.indexOf("누가 뭐 시켰어요?") >= 0);
 check("v284-26: g216 duoc lam day: 무엇 rut thanh 뭐 + 왜/어떻게 dung tai cho",
   g216.rule.indexOf("무엇 trong nói thường rút thành 뭐") >= 0 && g216.rule.indexOf("왜 안 왔어요?") >= 0);
-check("SUA 29/12 v324: g216 107->108, chang 1 154->155 do +1 bo v460 NIKL cap A vao chang 1; SUA 27/12 v321: g216 106->107, chang 1 153->154 do +1 bo NIKL A (v459); SUA 21/12 v311 run13-fix: g216 111->106 (bo v428 chen dau chang 1 + gom chum tpClusterHalf0910 xep lai thu tu trong chang), chang 1 152->153; v284-26: g216 nam trong lo trinh chang 1 (vi tri 107), chang 1 van 154 buoc; SUA 19/12 v308: vi tri 105->111, chang 1 144->152 (A1e/A2 dan xen)",
-  get(`TP_STAGES[1].steps.indexOf("g216")`) === 108 && get(`TP_STAGES[1].steps.length`) === 155);
+check("SUA 31/12 v332: g216 108->110, chang 1 155->157 do +g325 (chen idx 15) +g326 (chen idx 75) A13; SUA 29/12 v324: g216 107->108, chang 1 154->155 do +1 bo v460 NIKL cap A vao chang 1; SUA 27/12 v321: g216 106->107, chang 1 153->154 do +1 bo NIKL A (v459); SUA 21/12 v311 run13-fix: g216 111->106 (bo v428 chen dau chang 1 + gom chum tpClusterHalf0910 xep lai thu tu trong chang), chang 1 152->153; v284-26: g216 nam trong lo trinh chang 1 (vi tri 107), chang 1 van 154 buoc; SUA 19/12 v308: vi tri 105->111, chang 1 144->152 (A1e/A2 dan xen)",
+  get(`TP_STAGES[1].steps.indexOf("g216")`) === 110 && get(`TP_STAGES[1].steps.length`) === 157);
 check("v284-26: chi co 1 muc 'Vị trí từ hỏi' (khong trung lap)",
   get(`TP_GRAMMAR.filter(function(g){return g.name.indexOf("Vị trí từ hỏi")===0;}).length`) === 1);
 check("v284-26: tpStepMeta('g216') mo duoc bai ngu phap",
