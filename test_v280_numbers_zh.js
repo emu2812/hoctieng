@@ -48,7 +48,7 @@ const hanCount = s => (s.match(/[\u4e00-\u9fff]/g) || []).length;
 // ---------- 1. Tong kho ----------
 check("SUA 26/12 v320: 6.227->6.228 do +1 the tour (V-US9); SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; TC: 469 bo / 6.228 the (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B (integrator): 6497->6154 do xoa 343 the trung headword (G2 fix_06), do lai runtime; SUA 19/12 v308: 381/5.473->469/6.497;  (SUA 05/12 v284: 5.702->5.706 do bo 380 +4 the zero/twice/pair/single; SUA 04/12 v281: 5.696->5.702 do +6 the so thu tu 14-19 vao bo 380); SUA 06/12 v285: 5706->5708 do +2 the v285: stack dong tu + dozen headword; SUA 07/12 v286: 5708->5473 theo runtime nhap", TC.length === 469 && cnt(TC) === 6228, "got " + TC.length + "/" + cnt(TC));
 check("SUA 30/12 v330: 13.801->13.798 do xoa 3 the programer/programing/phenix (VC-TC); SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; EN: 574 bo / 13.798 the (SUA 23/12 v315 F5a: 13.783->13.785 do +1 the speciality (W1-G) +1 the recess (F5a)) (SUA 19/12 v308: 423/8.552->574/13.783;  (SUA 15/12 v303 L-08: 422/8532->423/8552 do bo 24 doi thanh bo chao hoi + bo cu doi thanh bo phu 422; SUA 05/12 v284: 8.579->8.590 do set 371 +1 shambles, set 421 +10); SUA 06/12 v285: 8590->8592 do +2 the billion/one million bo 421 v285; SUA 07/12 v286: 8592->8532 theo runtime nhap", EN.length === 574 && cnt(EN) === 13798, "got " + EN.length + "/" + cnt(EN));
-check("SUA 30/12 v328: 14346->14351 (+5 the moi); ZH: 561 bo / 14.346 the (SUA 19/12 v308: 9.649->9.650;  (SUA 14/12 v301 DU-C-13: +2 thẻ 一千 HSK1 / 一万 HSK2, 9647->9649)", ZH.length === 561 && cnt(ZH) === 14351, "got " + ZH.length + "/" + cnt(ZH)); /* SUA 06/12 v285: 9646->9647 do +1 the 第一 (v285-044) */ /* SUA 29/12 v327: HSK7 */
+check("SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); ZH: 561 bo / 14.346 the (SUA 19/12 v308: 9.649->9.650;  (SUA 14/12 v301 DU-C-13: +2 thẻ 一千 HSK1 / 一万 HSK2, 9647->9649)", ZH.length === 561 && cnt(ZH) === 14355, "got " + ZH.length + "/" + cnt(ZH)); /* SUA 06/12 v285: 9646->9647 do +1 the 第一 (v285-044) */ /* SUA 29/12 v327: HSK7 */
 
 // ---------- 2. TC: 3 bo so dem moi o cuoi kho ----------
 const tcNew = ["Số đếm TOEIC — Số thường 1–20", "Số đếm TOEIC — Hàng chục và số lớn", "Số đếm TOEIC — Số thứ tự 11+ và cách nói số hay gặp"].map(function (t) { return TC.find(function (s) { return s.topic === t; }); }); /* SUA 19/12 v308: tim theo topic thay vi slice(-3) — A4/A4-b chen 88 bo moi vao cuoi kho, 3 bo so dem khong con la 3 bo cuoi */
@@ -115,9 +115,9 @@ check("迟到: chi 2 the, deu HSK3 (bo 33 + bo 61), khong con HSK4",
 check("迟到 bo 61 giu gfl 4 (cap GF dung)",
   (findHan("迟到").find(x => x.set === 61) || {}).gfl === 4);
 const byHsk = {}; ZH.forEach(s => { byHsk[s.hsk] = (byHsk[s.hsk] || 0) + s.cards.length; });
-check("SUA 30/12 v328: cap 4-6 1768/2263/2683 -> 1769/2266/2684 (+1/+3/+1 the moi); ZH theo cap: HSK1 682 / HSK2 936 / HSK3 1318 / HSK4 1769 / HSK5 2266 / HSK6 2684; SUA 19/12 v308: HSK2 935->936 do +1 the 凳子 (A1e-ZH, gfl 2); SUA 14/12 v301 DU-C-13: +2 thẻ 一千 HSK1 / 一万 HSK2 (9647->9649)",
+check("SUA 31/12 v331: HSK6 2684->2688 (+4 the moi diem 5); SUA 30/12 v328: cap 4-6 1768/2263/2683 -> 1769/2266/2684 (+1/+3/+1 the moi); ZH theo cap: HSK1 682 / HSK2 936 / HSK3 1318 / HSK4 1769 / HSK5 2266 / HSK6 2688; SUA 19/12 v308: HSK2 935->936 do +1 the 凳子 (A1e-ZH, gfl 2); SUA 14/12 v301 DU-C-13: +2 thẻ 一千 HSK1 / 一万 HSK2 (9647->9649)",
   byHsk.HSK1 === 682 && byHsk.HSK2 === 936 && byHsk.HSK3 === 1318
-  && byHsk.HSK4 === 1769 && byHsk.HSK5 === 2266 && byHsk.HSK6 === 2684,
+  && byHsk.HSK4 === 1769 && byHsk.HSK5 === 2266 && byHsk.HSK6 === 2688,
   JSON.stringify(byHsk)); /* SUA 06/12 v285: HSK2 933->934 do +1 the 第一 HSK2 #174 (v285-044) */
 const gfl = {}; ZH.forEach(s => s.cards.forEach(c => { if (c.gfl !== undefined) gfl[c.gfl] = (gfl[c.gfl] || 0) + 1; }));
 check("SUA 26/12 v320: tong 1110->1111 do +1 the co gfl (迟到 them gfl:4, S2); ZH gfl: tong 1111 the, bucket 0 = 38",
@@ -143,7 +143,7 @@ check("zh-mock-w6-01: passage truyen ke ~1.000 chu Han (900-1050)", w6 && hanCou
 check("zh-mock-w6-01: model chi thuat lai (khong 我认为/首先/总之)", w6 && !/我认为|首先|总之/.test(w6.model));
 
 // ---------- 8. sw.js ----------
-check("sw.js: ielts-cache-v343 dung 1 lan (SUA 30/12 v328: bump pin v340->v341; SUA 04/12 v281: cache v280->v281); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", (swSrc.match(/ielts-cache-v343/g) || []).length === 1);
+check("sw.js: ielts-cache-v344 dung 1 lan (SUA 30/12 v328: bump pin v340->v341; SUA 04/12 v281: cache v280->v281); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", (swSrc.match(/ielts-cache-v344/g) || []).length === 1);
 check("sw.js: khong con ielts-cache-v304 (SUA 04/12 v281: cache v280->v281)", (swSrc.match(/ielts-cache-v304/g) || []).length === 0);
 
 console.log("TOTAL:", total, "FAIL:", fails);

@@ -33,7 +33,7 @@ const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
 check("file g71_giai_do.js tồn tại", fs.existsSync(DIR + "/g71_giai_do.js"));
 check("file g71_dau_bai.js ĐÃ GỠ", !fs.existsSync(DIR + "/g71_dau_bai.js"));
 check("probe test_card_battle_v85.js ĐÃ GỠ", !fs.existsSync(DIR + "/test_card_battle_v85.js"));
-check("sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", swSrc.indexOf('"ielts-cache-v343"') >= 0);
+check("sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf('"ielts-cache-v344"') >= 0);
 check("sw.js precache g71_giai_do.js", swSrc.indexOf("g71_giai_do.js") >= 0);
 check("sw.js KHÔNG còn g71_dau_bai.js", swSrc.indexOf("g71_dau_bai.js") < 0);
 check("index.html nạp g71_giai_do.js", htmlSrc.indexOf("g71_giai_do.js") >= 0);

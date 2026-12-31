@@ -76,13 +76,13 @@ FIXED.forEach(([ch, idx, name]) => {
 });
 // Cac net khac trong 14 muc sua giu nguyen + duong d giu nguyen.
 const FIXED_CHARS = [...new Set(FIXED.map(f => f[0]))];
-check("14 muc sua: cac net khac giu nguyen ten (SUA 22/11 v232: 说 #2 横折钩->横折提 theo chuan bo 讠)",
+check("14 muc sua: cac net khac giu nguyen ten (SUA 22/11 v232: 说 #2 横折钩->横折提 theo chuan bo 讠; SUA 31/12 v331: 饭 #6 横折->横撇 + 5 chu 饣 #2 横折->横钩)",
   FIXED_CHARS.every(ch => {
     const fixedIdx = new Set(FIXED.filter(f => f[0] === ch).map(f => f[1]));
-    return Sm[ch].st.every((n, i) => fixedIdx.has(i + 1) || n === Om[ch].st[i] || (ch === "说" && i === 1 && n === "横折提"));
+    return Sm[ch].st.every((n, i) => fixedIdx.has(i + 1) || n === Om[ch].st[i] || (ch === "说" && i === 1 && n === "横折提") || (ch === "饭" && i === 5 && n === "横撇") || (["饭", "饱", "饺", "饿", "馆"].indexOf(ch) !== -1 && i === 1 && n === "横钩"));
   }), "bad: " + FIXED_CHARS.filter(ch => {
     const fixedIdx = new Set(FIXED.filter(f => f[0] === ch).map(f => f[1]));
-    return !Sm[ch].st.every((n, i) => fixedIdx.has(i + 1) || n === Om[ch].st[i] || (ch === "说" && i === 1 && n === "横折提"));
+    return !Sm[ch].st.every((n, i) => fixedIdx.has(i + 1) || n === Om[ch].st[i] || (ch === "说" && i === 1 && n === "横折提") || (ch === "饭" && i === 5 && n === "横撇") || (["饭", "饱", "饺", "饿", "馆"].indexOf(ch) !== -1 && i === 1 && n === "横钩"));
   }).join(","));
 check("14 muc sua: duong d (d) giu nguyen",
   FIXED_CHARS.every(ch => JSON.stringify(Sm[ch].d) === JSON.stringify(Om[ch].d)));
@@ -95,6 +95,12 @@ check("chuoi 竖弯钩: 37 -> 269 (SUA 18/11 v219: 43 -> 54, +11 net tu 69 chu m
   `got ${count(origNewSrc, "竖弯钩")} -> ${count(contentNewSrc, "竖弯钩")}`);
 check("chuoi 竖提: 5 -> 143 (SUA 18/11 v219: 14 -> 17, +3 net tu 69 chu moi; SUA 21/11 v229: 17 -> 50, +33 net tu 1676 chu moi; SUA 20/12 v308 Dot B verifier: 50 -> 54, +4 net tu 4 chu ho 长 斜钩->竖提 theo GF 0023-2020; SUA 26/12 v320 GA-fix: 54->62, +6 do 77 fix (ST-006 滚#11, ST-009 纠#4, ST-012 纸#5, ST-033 辉#6, ST-036 钩#5, ST-037 链#5 doi ten net ve 竖提) +2 do muc net moi 瓦 S2-1/S2-3 (st#2 竖提 + src trich GF 2001-2001 §7 5.6); SUA 30/12 v328: 62->143, +25 do 25 chu cu 钅/饣 doi ten net 竖折折钩->竖提 +56 net tu 956 chu moi chang 7)", count(contentNewSrc, "竖提") === 143 && count(origNewSrc, "竖提") === 5,
   `got ${count(origNewSrc, "竖提")} -> ${count(contentNewSrc, "竖提")}`);
+check("chuoi 横折: 313 -> 3019 (SUA 31/12 v331: -6 do 6 chu net 反 横折->横撇, -19 do 19 chu bo 饣 横折->横钩)", count(contentNewSrc, "横折") === 3019 && count(origNewSrc, "横折") === 313,
+  `got ${count(origNewSrc, "横折")} -> ${count(contentNewSrc, "横折")}`);
+check("chuoi 横撇: 31 -> 362 (SUA 31/12 v331: +6 do 6 chu net 反 横折->横撇)", count(contentNewSrc, "横撇") === 362 && count(origNewSrc, "横撇") === 31,
+  `got ${count(origNewSrc, "横撇")} -> ${count(contentNewSrc, "横撇")}`);
+check("chuoi 横钩: 29 -> 287 (SUA 31/12 v331: +19 do 19 chu bo 饣 横折->横钩)", count(contentNewSrc, "横钩") === 287 && count(origNewSrc, "横钩") === 29,
+  `got ${count(origNewSrc, "横钩")} -> ${count(contentNewSrc, "横钩")}`);
 
 /* ---- D. Giu nguyen: 5 net 竖折折钩 that + 3 net goc (Ma) + 9 muc v215 ---- */
 [["第", 9], ["考", 6], ["鸟", 4], ["鸡", 6], ["鸭", 9]].forEach(([ch, idx]) => {
@@ -132,19 +138,30 @@ check("v232: 6 chu st dung GF + 57 chu 讠 #2 = 横折提",
   "sai: " + V232_FIXED_STROKES.filter(h => V232_ST[h] ? JSON.stringify(Sm[h].st) !== JSON.stringify(V232_ST[h]) : Sm[h].st[1] !== "横折提").join(","));
 /* v318 (25/12): 15 chu sua st dung GF — 7 chu zh-fix GF 0023-2020 (子/小/今/好/耳/竹/东: st/d doi, do bang probe_f1.js) + 8 chu patch 撇折 (么/红/给/绩/绿/裤/转/链: 竖折->撇折, 2 tu dien dong thuan — stroke-check REPORT) — doi co y theo chuan, khong phai pin-lag. */
 const V318_FIXED_STROKES = ["子", "小", "今", "好", "耳", "竹", "东", "么", "红", "给", "绩", "绿", "裤", "转", "链"];
+/* v331 (31/12): 6 chu sua st dung chuan dai luc (net 反 横折->横撇; 饭[2] 横钩 theo chuan bo 饣 撇、横钩、竖提) — doi co y theo chuan, khong phai pin-lag. */
+const V331_FIXED_STROKES = ["板"];
+const V331_ST = {"反": ["撇", "撇", "横撇", "捺"], "返": ["撇", "撇", "横撇", "捺", "点", "横折折撇", "捺"], "版": ["撇", "竖", "横", "横折", "撇", "撇", "横撇", "捺"], "板": ["横", "竖", "撇", "点", "撇", "撇", "横撇", "捺"], "饭": ["撇", "横钩", "竖提", "撇", "撇", "横撇", "捺"], "贩": ["竖", "横折", "撇", "点", "撇", "撇", "横撇", "捺"]};
+check("v331: 6 chu st dung chuan dai luc (net 反 横折->横撇; 饭[2] 横钩 theo chuan bo 饣)",
+  Object.entries(V331_ST).every(([h, st]) => JSON.stringify(Sm[h].st) === JSON.stringify(st)),
+  "sai: " + Object.entries(V331_ST).filter(([h, st]) => JSON.stringify(Sm[h].st) !== JSON.stringify(st)).map(([h]) => h).join(","));
+const V331_SHI_CHARS = ["饭", "饱", "饺", "饿", "馆", "饥", "饮", "饰", "饼", "馈", "馒", "蚀", "饪", "饲", "饵", "饶", "馁", "馅", "馋"];
+check("v331: 19 chu bo 饣 st[2] = 横钩 (chuan bo 饣: 撇、横钩、竖提)",
+  V331_SHI_CHARS.every(h => Sm[h].st[1] === "横钩"),
+  "sai: " + V331_SHI_CHARS.filter(h => Sm[h].st[1] !== "横钩").join(","));
 check("v228: 日 = 4 net (truoc 5 net, sai theo GF 0023-2020)",
   Sm["日"] && Sm["日"].st.length === 4 && Om["日"] && Om["日"].st.length === 5,
   `got ${Sm["日"] && Sm["日"].st.length} (goc ${Om["日"] && Om["日"].st.length})`);
-check("356 muc cu con lai: st giu nguyen 100% (SUA 18/11 v219: bo qua 69 chu moi khong co trong ban goc pre-v216; SUA 21/11 v228: bo qua 日 — sua 5->4 net theo GF 0023-2020; SUA 22/11 v232: bo qua 63 chu sua st — 6 chu GF + 57 chu 讠; SUA 20/12 v308 Dot B verifier: bo qua 4 chu ho 长 — sua 斜钩->竖提 theo GF 0023-2020; SUA 25/12 v318 GA-fix: bo qua 15 chu sua st dung GF (7 chu zh-fix GF 0023-2020 + 8 chu patch 撇折) — xem V318_FIXED_STROKES; 车 trong V232_ST doi 竖折->撇折 theo GF 2001-2001 §7 5.7)",
+check("356 muc cu con lai: st giu nguyen 100% (SUA 18/11 v219: bo qua 69 chu moi khong co trong ban goc pre-v216; SUA 21/11 v228: bo qua 日 — sua 5->4 net theo GF 0023-2020; SUA 22/11 v232: bo qua 63 chu sua st — 6 chu GF + 57 chu 讠; SUA 20/12 v308 Dot B verifier: bo qua 4 chu ho 长 — sua 斜钩->竖提 theo GF 0023-2020; SUA 25/12 v318 GA-fix: bo qua 15 chu sua st dung GF (7 chu zh-fix GF 0023-2020 + 8 chu patch 撇折) — xem V318_FIXED_STROKES; 车 trong V232_ST doi 竖折->撇折 theo GF 2001-2001 §7 5.7; SUA 31/12 v331: bo qua 板 — sua 横折->横撇 theo chuan dai luc)",
   S.every(e => {
     if (FIXED_CHARS.includes(e.han)) return true;
     if (V228_FIXED_STROKES.includes(e.han)) return true;
     if (V232_FIXED_STROKES.includes(e.han)) return true;
     if (V308_FIXED_STROKES.includes(e.han)) return true;
     if (V318_FIXED_STROKES.includes(e.han)) return true;
+    if (V331_FIXED_STROKES.includes(e.han)) return true;
     if (!Om[e.han]) return true; // chu moi v219, khong co ban goc de doi chieu
     return JSON.stringify(e.st) === JSON.stringify(Om[e.han].st);
-  }), "bad: " + S.filter(e => !FIXED_CHARS.includes(e.han) && !V228_FIXED_STROKES.includes(e.han) && !V232_FIXED_STROKES.includes(e.han) && !V308_FIXED_STROKES.includes(e.han) && !V318_FIXED_STROKES.includes(e.han) && Om[e.han] &&
+  }), "bad: " + S.filter(e => !FIXED_CHARS.includes(e.han) && !V228_FIXED_STROKES.includes(e.han) && !V232_FIXED_STROKES.includes(e.han) && !V308_FIXED_STROKES.includes(e.han) && !V318_FIXED_STROKES.includes(e.han) && !V331_FIXED_STROKES.includes(e.han) && Om[e.han] &&
     JSON.stringify(e.st) !== JSON.stringify(Om[e.han].st)).map(e => e.han).join(","));
 
 /* ---- F. Ten net van thuoc tap cho phep ---- */

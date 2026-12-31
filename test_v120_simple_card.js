@@ -157,7 +157,7 @@ function checkMinimal(w, t, stepName) {
 }
 
 (async function () {
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v334; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", swSrc.indexOf('"ielts-cache-v343"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v334; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.indexOf('"ielts-cache-v344"') >= 0);
   check("C1 CSS: man hoc an thanh tren (body.lesson-vocab .app-topbar{display:none})", /body\.lesson-vocab \.app-topbar\{display:none\}/.test(htmlSrc));
   check("C1b CSS: man hoc an menu trai + chan trang (body.lesson-vocab .app-sidebar/#appFooter display:none)", /body\.lesson-vocab \.app-frame \.app-sidebar\{display:none\}/.test(htmlSrc) && /body\.lesson-vocab #appFooter\{display:none\}/.test(htmlSrc));
   check("C1c CSS: 4 o dap an to full-width 1 o 1 hang (.row.vk-choice-big column + button 22px/16px/60px)", /\.row\.vk-choice-big\{display:flex;flex-direction:column/.test(htmlSrc) && /\.row\.vk-choice-big button\{width:100%/.test(htmlSrc));

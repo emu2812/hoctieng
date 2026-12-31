@@ -110,9 +110,9 @@ function openTpStroke(w, han) {
   /* ============ A: cache + chuoi cam ============ */
   console.log("\n== A: cache + chuoi cam ==");
   {
-    check("A1 sw.js CACHE_VERSION = ielts-cache-v343; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai (v343 tu v329, khong phai do v330); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", /var CACHE_VERSION = "ielts-cache-v343"/.test(swSrc));
-    check("A2 sw.js v340===0 && v343===1 (am phu dinh dang an toan); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", (swSrc.match(/ielts-cache-v340/g) || []).length === 0 && (swSrc.match(/ielts-cache-v343/g) || []).length === 1,
-      "v340=" + (swSrc.match(/ielts-cache-v340/g) || []).length + " v343=" + (swSrc.match(/ielts-cache-v343/g) || []).length);
+    check("A1 sw.js CACHE_VERSION = ielts-cache-v344; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai (v344 tu v330, khong phai do v331); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", /var CACHE_VERSION = "ielts-cache-v344"/.test(swSrc));
+    check("A2 sw.js v340===0 && v344===1 (am phu dinh dang an toan); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", (swSrc.match(/ielts-cache-v340/g) || []).length === 0 && (swSrc.match(/ielts-cache-v344/g) || []).length === 1,
+      "v340=" + (swSrc.match(/ielts-cache-v340/g) || []).length + " v344=" + (swSrc.match(/ielts-cache-v344/g) || []).length);
     const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec"+"2") < 0);
     check("A3 chuỗi cấm QT-09 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
   }

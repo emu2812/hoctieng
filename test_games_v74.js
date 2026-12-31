@@ -187,7 +187,7 @@ function mockCtx() {
 }
 
 /* ---- Cache + phạm vi ---- */
-check("sw.js bump v77 + nạp 5 file g71, không nạp file cũ (SUA 05/11 lat cat Rong Lua v77: bump cache v76 -> v77); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343", swSrc.includes("ielts-cache-v343")
+check("sw.js bump v77 + nạp 5 file g71, không nạp file cũ (SUA 05/11 lat cat Rong Lua v77: bump cache v76 -> v77); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344", swSrc.includes("ielts-cache-v344")
   && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js", "g71_rong_lua.js"].every(function (f) { return swSrc.includes(f); })
   && !/word_adventure|language_quest|coop_room/.test(swSrc));
 check("mục Bổ sung nội dung còn nguyên (không đụng v73)", htmlSrc.includes("mineGrpSupplement"));

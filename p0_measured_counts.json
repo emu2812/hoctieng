@@ -1,10 +1,10 @@
 {
  "version": 1,
- "measured_at": "2026-12-30T17:16:22.415Z",
+ "measured_at": "2026-12-31T02:28:34.262Z",
  "md5": {
   "config.js": "043c857ebfff78620ec8103239846b98",
   "content.js": "3f9db57100e212e562eb23e9d0fd0843",
-  "content-new.js": "a260e0f4dced05fcd73612f871b285a0",
+  "content-new.js": "e88f433bb6f2f59b079ea93d17b9b79a",
   "index.html": "751fe6d2008fb5ddca5b14b509d5fb05"
  },
  "counts": {
@@ -15,7 +15,7 @@
   "vocab_cards.en": 13798,
   "vocab_cards.tc": 6228,
   "vocab_cards.tp": 14263,
-  "vocab_cards.zh": 14351,
+  "vocab_cards.zh": 14355,
   "stages_len.tc": [
    148,
    306,
