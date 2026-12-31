@@ -130,8 +130,8 @@ const raw122 = raw.zhVocabSets.find(s => s.idx === 122);
 check("raw set 35: n 21 + co 迟到", raw35.n === 21 && raw35.cards.some(c => c.han === "迟到"));
 check("raw set 122: n 19 + khong con 迟到", raw122.n === 19 && !raw122.cards.some(c => c.han === "迟到"));
 const uniq = fs.readFileSync(path.join(DIR, "hsk15_unique_words.txt"), "utf8").split("\n").filter(Boolean);
-check("SUA 30/12 v328: 5368->5372 do +4 tu rieng moi (E13 da append); hsk15_unique_words.txt: 5.372 dong, co 美国 + 美国人 + 凳子 + 诊疗 + 送货单 + 找货 + 防潮; SUA 19/12 v308: 5367->5368 do +1 dong 凳子 (A1e-ZH); SUA 06/12 v285: 5364->5365 do +1 dong 第一 v285 (E13 da append); SUA 14/12 v301 DU-C-13: 5365->5367 do +2 dong 一千/一万, append cuoi file (E13 test_v216_dedup_hsk15.js da pin 5367)",
-  uniq.length === 5372 && uniq.includes("美国") && uniq.includes("美国人") && uniq.includes("一千") && uniq.includes("一万") && uniq.includes("凳子") && uniq.includes("诊疗") && uniq.includes("送货单") && uniq.includes("找货") && uniq.includes("防潮"), "got " + uniq.length + " dong");
+check("SUA 31/12 v332: 5372->5387 do +15 tu rieng moi HSK1-5 A12 (E13 da append); SUA 30/12 v328: 5368->5372 do +4 tu rieng moi (E13 da append); hsk15_unique_words.txt: 5.387 dong, co 美国 + 美国人 + 凳子 + 诊疗 + 送货单 + 找货 + 防潮; SUA 19/12 v308: 5367->5368 do +1 dong 凳子 (A1e-ZH); SUA 06/12 v285: 5364->5365 do +1 dong 第一 v285 (E13 da append); SUA 14/12 v301 DU-C-13: 5365->5367 do +2 dong 一千/一万, append cuoi file (E13 test_v216_dedup_hsk15.js da pin 5367)",
+  uniq.length === 5387 && uniq.includes("美国") && uniq.includes("美国人") && uniq.includes("一千") && uniq.includes("一万") && uniq.includes("凳子") && uniq.includes("诊疗") && uniq.includes("送货单") && uniq.includes("找货") && uniq.includes("防潮"), "got " + uniq.length + " dong");
 
 // ---------- 7. zh-mock-w6-01: 缩写 — passage ~1.000 chu, model ~400 chu (SUA 06/12 v285) ----------
 const w6 = get("ZH_MOCK_WRITE").find(x => x.id === "zh-mock-w6-01");

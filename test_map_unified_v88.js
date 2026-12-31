@@ -229,7 +229,7 @@ const EXPECT = {
       var rows = [...curSec.querySelectorAll(".step-row")];
       var outside = rows.filter(function (r) { return !r.closest("details.ch-steps"); });
       var inside = rows.filter(function (r) { return !!r.closest("details.ch-steps"); });
-      if (tr === "tc") return dets.length === 1 && outside.length === 11 && inside.length === 136 && ((dets[0].querySelector("summary") || {}).textContent || "").indexOf("Các bước còn lại (136)") >= 0; /* SUA 21/12 v310 GĐ3: 133->136 do F3 +3 tram TC chang 200 (148 buoc: 11 gan + 136 xa + 1 kiem tra); SUA 19/12 v308: phan xa 292->133 — chang hien tai gio la chang 200 (145 buoc: 11 gan + 133 xa + 1 kiem tra), khong con chang 450 (304 buoc) */
+      if (tr === "tc") return dets.length === 1 && outside.length === 11 && inside.length === 137 && ((dets[0].querySelector("summary") || {}).textContent || "").indexOf("Các bước còn lại (137)") >= 0; /* SUA 31/12 v332: inside 136->137 do g59 vao chang 0 hien tai (probe MAP88: dets=1 outside=11 inside=137 summary "(137)"; TP khong doi) */ /* SUA 21/12 v310 GĐ3: 133->136 do F3 +3 tram TC chang 200 (148 buoc: 11 gan + 136 xa + 1 kiem tra); SUA 19/12 v308: phan xa 292->133 — chang hien tai gio la chang 200 (145 buoc: 11 gan + 133 xa + 1 kiem tra), khong con chang 450 (304 buoc) */
       return dets.length === 1 && outside.length === 10 && inside.length === 3 && ((dets[0].querySelector("summary") || {}).textContent || "").indexOf("Các bước còn lại (3)") >= 0; /* SUA 25/12 GĐ2 B-S3-03: learn 12->13 do +st0 nen gap phan xa (truoc: 0 details, 12 nut ngoai); mo details thi inside=3 (o1,o2,o3), do that probe_tp_dets.js */
     })(), "dets=" + curSec.querySelectorAll("details.ch-steps").length);
     const sRows = [...curSec.querySelectorAll(".step-row")];

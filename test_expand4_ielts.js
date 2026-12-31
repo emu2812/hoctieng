@@ -38,7 +38,7 @@ const w = loadWindow({ entrySkipped: true, track: "en", trackChosen: true, xp: 0
 }
 {
   const nv = w.eval("__TEST_CONTENT.vocab.slice(172,180)");
-  check("IELTS moi dot 4: 8 bo / 154 the (SUA 07/12 v286: 160->154 do 4b xoa 1 ban sao EXPAND4 'a rising sea level' + gop the)", nv.length === 8 && nv.reduce((a, s) => a + s.cards.length, 0) === 154, nv.length + "/" + nv.reduce((a, s) => a + s.cards.length, 0));
+  check("SUA 31/12 v332: dot 4 154->155 do +fungi vao set 174 (slice 172-180); IELTS moi dot 4: 8 bo / 155 the (SUA 07/12 v286: 160->154 do 4b xoa 1 ban sao EXPAND4 'a rising sea level' + gop the)", nv.length === 8 && nv.reduce((a, s) => a + s.cards.length, 0) === 155, nv.length + "/" + nv.reduce((a, s) => a + s.cards.length, 0));
   check("IELTS moi dot 4: the du 6 truong", nv.every((s) => s.cards.every((c) => c.w && c.ipa && c.vi && c.col && c.ex && c.exv)));
   check("IELTS moi dot 4: col chua dung cum goc", nv.every((s) => s.cards.every((c) => c.col.includes(c.w))));
   check("IELTS moi dot 4: nhan moi sau label70 (SUA 02/11 dot label70: bo thu 6 trong dot (177)->6,0; cac bo khac giu 7,0)", JSON.stringify(nv.map(s => s.band)) === JSON.stringify(["Band 7,0", "Band 7,0", "Band 7,0", "Band 7,0", "Band 7,0", "Band 6,0", "Band 7,0", "Band 7,0"]), JSON.stringify(nv.map(s => s.band)));

@@ -328,8 +328,8 @@ async function main() {
     const readRow = Array.from(rows).find((r) => r.dataset.masterySkill === "Đọc");
     const vocabRow = Array.from(rows).find((r) => r.dataset.masterySkill === "Từ vựng");
     const writeRow = Array.from(rows).find((r) => r.dataset.masterySkill === "Viết");
-    check("R11c Đọc 24/143 (17%) = 0 chấm (SUA 30/10: tong bai Doc 123 -> 143), Từ vựng 4/20 (20%) = 1 chấm, Viết 0 bài = 0 chấm",
-      readRow && readRow.textContent.includes("0/5 chấm") && vocabRow && vocabRow.textContent.includes("1/5 chấm") && writeRow && writeRow.textContent.includes("0/5 chấm"),
+    check("SUA 31/12 v332: Tu vung 4/20 (20%) = 1 cham -> 4/21 (19%) = 0 cham do bo 24 20->21 the (+like A12); R11c Đọc 24/143 (17%) = 0 chấm (SUA 30/10: tong bai Doc 123 -> 143), Từ vựng 4/21 (19%) = 0 chấm, Viết 0 bài = 0 chấm",
+      readRow && readRow.textContent.includes("0/5 chấm") && vocabRow && vocabRow.textContent.includes("0/5 chấm") && writeRow && writeRow.textContent.includes("0/5 chấm"),
       (readRow ? readRow.textContent : "") + " | " + (vocabRow ? vocabRow.textContent : ""));
   }
   {
@@ -341,8 +341,8 @@ async function main() {
     goMine(w);
     const rows = w.document.querySelectorAll("[data-mastery-skill]");
     const vocabRow = Array.from(rows).find((r) => r.dataset.masterySkill === "Từ vựng");
-    check("R11d nguoi cu: Tu vung van 0/20 (bo 24 mau moi) nhung co dong rieng bo phu 422: 4/20 the da thuoc + nut Mo bo nay",
-      rows.length === 5 && vocabRow && vocabRow.textContent.includes("0/5 chấm") && vocabRow.textContent.includes("0/20") && !!w.document.querySelector("#masterySuppOpen") && appTxt(w).includes("4/20 thẻ đã thuộc") && appTxt(w).includes("Từ vựng lớp học đầu tiên (bổ trợ)"),
+    check("SUA 31/12 v332: hang Tu vung 0/20->0/21 do bo 24 20->21 the (+like A12); dong bo phu 422 van 4/20 the da thuoc (bo phu khong doi); R11d nguoi cu: Tu vung van 0/21 (bo 24 mau moi) nhung co dong rieng bo phu 422: 4/20 the da thuoc + nut Mo bo nay",
+      rows.length === 5 && vocabRow && vocabRow.textContent.includes("0/5 chấm") && vocabRow.textContent.includes("0/21") && !!w.document.querySelector("#masterySuppOpen") && appTxt(w).includes("4/20 thẻ đã thuộc") && appTxt(w).includes("Từ vựng lớp học đầu tiên (bổ trợ)"),
       (vocabRow ? vocabRow.textContent : "") + " | " + appTxt(w).slice(0, 300));
     click(w, "#masterySuppOpen");
     await tick(60);
