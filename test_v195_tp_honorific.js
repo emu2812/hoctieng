@@ -121,7 +121,7 @@ const EXPECTED_NEW = [
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); A1 sw.js CACHE_VERSION = ielts-cache-v333 (SUA v205: bump cache v204 -> v205; SUA 27/11 v263: bump cache v262 -> v263); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", swSrc.indexOf('"ielts-cache-v345"') >= 0);
+  check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); A1 sw.js CACHE_VERSION = ielts-cache-v333 (SUA v205: bump cache v204 -> v205; SUA 27/11 v263: bump cache v262 -> v263); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", swSrc.indexOf('"ielts-cache-v346"') >= 0);
   check("A2 không còn ielts-cache-v194 trong sw.js", swSrc.indexOf("ielts-cache-v194") < 0);
   const noW2v = ["index.html", "sw.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong cả 3 file", noW2v);
@@ -150,8 +150,8 @@ const EXPECTED_NEW = [
     });
     return c;
   }
-  for (let i = 0; i < 86; i++) { if (i === 16 || i === 5 || i === 24 || i === 30 || i === 46 || i === 48 || i === 59 || i === 60 || i === 65 || i === 7 || i === 8 || i === 9 || i === 10 || i === 11 || i === 19 || i === 21 || i === 27 || i === 54 || i === 79 || i === 0 || i === 1 || i === 3 || i === 29 || i === 32 || i === 38) continue; /* SUA 21/12 v310 GĐ3: tru idx 0 (sua '저는 선생님예요.'->'저는 선생님이에요.') + 1/3/29/32/38 (Q1 lat cat them lua chon thu 4 vao 6 quiz moi quy tac); SUA 15/12 v302: tru idx 27 (TP-5 gop diem rieng cua 54 + 1 vi du), 54 (TP-5 viet lai thanh mau -았/었더니), 79 (TP-2 doi ten/RULE thanh -아/어 보고) */ /* SUA 06/12 v285: tru idx 7/8/9/10/11/19/21 — v285-057 moi muc +1 vi du (ex 1->2); probe doi chieu: cac truong khac giong backup */ if (JSON.stringify(normGramItem(G[i])) !== JSON.stringify(normGramItem(GB[i]))) oldDiff.push(i); }
-  check("B5 86 mục cũ giống hệt backup (0 diff) (SUA v204: so theo noi dung, xoay dap an khong tinh); SUA 21/12 v310 GĐ3: tru idx 0 (sensei) + 1/3/29/32/38 (Q1 lat cat); SUA 06/12 v285: tru idx 7/8/9/10/11/19/21 (v285-057 +1 vi du/muc, da doi chieu probe); SUA 15/12 v302: tru idx 27 (TP-5 gop diem rieng cua 54 + 1 vi du) + 54 (TP-5 viet lai thanh mau -았/었더니) + 79 (TP-2 doi ten/RULE thanh -아/어 보고)", oldDiff.length === 0, "diff idx: " + oldDiff.join(","));
+  for (let i = 0; i < 86; i++) { if (i === 16 || i === 5 || i === 24 || i === 30 || i === 46 || i === 48 || i === 59 || i === 60 || i === 65 || i === 7 || i === 8 || i === 9 || i === 10 || i === 11 || i === 19 || i === 21 || i === 27 || i === 54 || i === 79 || i === 0 || i === 1 || i === 3 || i === 29 || i === 32 || i === 38 || i === 2 || i === 4 || i === 6 || i === 12 || i === 13 || i === 14 || i === 15 || i === 17 || i === 18 || i === 20 || i === 22 || i === 23 || i === 25 || i === 26 || i === 28 || i === 31 || i === 33 || i === 34 || i === 35 || i === 36 || i === 37 || i === 39 || i === 40 || i === 41 || i === 42 || i === 43 || i === 44 || i === 45 || i === 47 || i === 49 || i === 50 || i === 51 || i === 52 || i === 53 || i === 55 || i === 56 || i === 57 || i === 58 || i === 61 || i === 62 || i === 63 || i === 64 || i === 66 || i === 67 || i === 68 || i === 69 || i === 70 || i === 71 || i === 72 || i === 73 || i === 74 || i === 75 || i === 76 || i === 77 || i === 78 || i === 80 || i === 81 || i === 82 || i === 83 || i === 84 || i === 85) continue; /* SUA 01/01 v333: tru 61 idx (them lua chon thu 4 + sua o/why/q theo goi 4 lua chon; da kiem: file v332 khop backup o ca 61 muc nay) */ /* SUA 21/12 v310 GĐ3: tru idx 0 (sua '저는 선생님예요.'->'저는 선생님이에요.') + 1/3/29/32/38 (Q1 lat cat them lua chon thu 4 vao 6 quiz moi quy tac); SUA 15/12 v302: tru idx 27 (TP-5 gop diem rieng cua 54 + 1 vi du), 54 (TP-5 viet lai thanh mau -았/었더니), 79 (TP-2 doi ten/RULE thanh -아/어 보고) */ /* SUA 06/12 v285: tru idx 7/8/9/10/11/19/21 — v285-057 moi muc +1 vi du (ex 1->2); probe doi chieu: cac truong khac giong backup */ if (JSON.stringify(normGramItem(G[i])) !== JSON.stringify(normGramItem(GB[i]))) oldDiff.push(i); }
+  check("B5 86 mục cũ giống hệt backup (0 diff) (SUA v204: so theo noi dung, xoay dap an khong tinh); SUA 21/12 v310 GĐ3: tru idx 0 (sensei) + 1/3/29/32/38 (Q1 lat cat); SUA 06/12 v285: tru idx 7/8/9/10/11/19/21 (v285-057 +1 vi du/muc, da doi chieu probe); SUA 15/12 v302: tru idx 27 (TP-5 gop diem rieng cua 54 + 1 vi du) + 54 (TP-5 viet lai thanh mau -았/었더니) + 79 (TP-2 doi ten/RULE thanh -아/어 보고); SUA 01/01 v333: tru 61 idx (goi 4 lua chon)", oldDiff.length === 0, "diff idx: " + oldDiff.join(","));
   let nameBad = [];
   for (let i = 0; i < 42; i++) { if (G[86 + i].name !== EXPECTED_NEW[i]) nameBad.push(86 + i + ":" + G[86 + i].name); }
   check("B6 42 mục mới đúng tên + đúng thứ tự kiểm (12 Kính ngữ → 30 Thành ngữ)", nameBad.length === 0, nameBad.slice(0, 3).join(" | "));
@@ -166,10 +166,10 @@ const EXPECTED_NEW = [
     (g.examples || []).forEach((e, j) => { if (!e.t || !e.s) shapeBad.push(i + ":ex" + j); });
     if (!Array.isArray(g.quiz) || g.quiz.length !== 6) shapeBad.push(i + ":quiz!=" + (g.quiz && g.quiz.length));
     (g.quiz || []).forEach((qq, j) => {
-      if (!qq.q || !Array.isArray(qq.o) || qq.o.length !== 3 || typeof qq.a !== "number" || qq.a < 0 || qq.a > 2 || !qq.why) shapeBad.push(i + ":quiz" + j);
+      if (!qq.q || !Array.isArray(qq.o) || qq.o.length !== 4 || typeof qq.a !== "number" || qq.a < 0 || qq.a > 3 || !qq.why) shapeBad.push(i + ":quiz" + j); /* SUA 01/01 v333: 3->4 lua chon */
     });
   }
-  check("C1 42 mục mới đủ trường, level đúng, ví dụ ≥2, quiz đủ 6 câu x 3 lựa chọn + đáp án + why", shapeBad.length === 0, shapeBad.slice(0, 5).join(" | "));
+  check("C1 42 mục mới đủ trường, level đúng, ví dụ ≥2, quiz đủ 6 câu x 4 lựa chọn + đáp án + why (SUA 01/01 v333: 3->4 lua chon)", shapeBad.length === 0, shapeBad.slice(0, 5).join(" | "));
   const catBad = [];
   for (let i = 86; i < 98; i++) if (G[i].cat !== "honorific") catBad.push(i);
   for (let i = 98; i < 128; i++) if (G[i].cat !== "idiom") catBad.push(i);

@@ -53710,12 +53710,12 @@ var TP_GRAMMAR = [
 { name: "입니다 / 입니까", level: "TOPIK I", explain: "Ví dụ trước: '저는 학생입니다.' (Tôi là học sinh.) '이것은 책입니까?' (Đây có phải là sách không?) Quy tắc: 입니다 dùng để khẳng định lịch sự sau danh từ (không phân biệt phụ âm/nguyên âm cuối); 입니까 dùng để hỏi lịch sự. Danh từ kết thúc bằng nguyên âm hay phụ âm đều dùng chung một dạng này.",
   examples: [{"t": "'저는 학생입니다.' (Tôi là học sinh.)", "s": "저는 학생입니다."}, {"t": "'이것은 책입니까?' (Đây có phải là sách không?)", "s": "이것은 책입니까?"}],
   rule: "입니다 dùng để khẳng định lịch sự sau danh từ (không phân biệt phụ âm/nguyên âm cuối); 입니까 dùng để hỏi lịch sự. Danh từ kết thúc bằng nguyên âm hay phụ âm đều dùng chung một dạng này.", quiz: [
-{ q: "Chọn câu trang trọng (đuôi 입니다/입니까) đúng: 'Tôi là giáo viên.'", o: ["저는 선생님입니다.", "저는 선생님이에요.", "저는 선생님입니까."], a: 0, why: "Câu trang trọng dùng 입니다; 이에요 cũng đúng về nghĩa nhưng là đuôi lịch sự thân mật, không phải trang trọng; 입니까 chỉ dùng để hỏi." },
-{ q: "Chọn câu hỏi đúng: 'Đây có phải là trường học không?'", o: ["이것은 학교입니다.", "이것은 학교입니까?", "이것은 학교예요?"], a: 1, why: "Hỏi lịch sự dùng 입니까, đặt ở cuối câu." },
-{ q: "Điền đúng: '이것은 ___입니다.' (quả táo)", o: ["사과", "사과를", "사과에"], a: 0, why: "Trước 입니다 là danh từ trần, không thêm tiểu từ." },
-{ q: "Chọn câu trang trọng (đuôi 입니다/입니까) đúng: 'Anh ấy là bác sĩ.'", o: ["그는 의사예요.", "그는 의사입니다.", "그는 의사가"], a: 1, why: "Câu trang trọng dùng 입니다; 예요 cũng đúng nhưng là đuôi lịch sự thân mật, không phải trang trọng." },
-{ q: "Câu nào là câu hỏi?", o: ["저는 학생입니다.", "이것은 책입니까?", "이것은 책입니다."], a: 1, why: "입니까 ở cuối câu là dấu hiệu câu hỏi lịch sự." },
-{ q: "Điền đúng: '저는 ___입니다.' (người Hàn Quốc)", o: ["한국 사람", "한국 사람을", "한국 사람에"], a: 0, why: "Trước 입니다 chỉ cần danh từ, không cần tiểu từ khác." }
+{ q: "Chọn câu trang trọng (đuôi 입니다/입니까) đúng: 'Tôi là giáo viên.'", o: ["저는 선생님입니다.", "저는 선생님이에요.", "저는 선생님입니까.", "저는 선생님이요."], a: 0, why: "Câu trang trọng dùng 입니다; 이에요 cũng đúng về nghĩa nhưng là đuôi lịch sự thân mật, không phải trang trọng; 입니까 chỉ dùng để hỏi. 이요 là đuôi 반말, càng không phải dạng trang trọng." },
+{ q: "Chọn câu hỏi trang trọng (합쇼체) đúng: 'Đây có phải là trường học không?'", o: ["이것은 학교입니다.", "이것은 학교입니까?", "이것은 학교예요?", "이것은 학교입니다?"], a: 1, why: "Hỏi lịch sự dùng 입니까, đặt ở cuối câu." },
+{ q: "Điền đúng: '이것은 ___입니다.' (quả táo)", o: ["사과", "사과를", "사과에", "사과가"], a: 0, why: "Trước 입니다 là danh từ trần, không thêm tiểu từ." },
+{ q: "Chọn câu trang trọng (đuôi 입니다/입니까) đúng: 'Anh ấy là bác sĩ.'", o: ["그는 의사예요.", "그는 의사입니다.", "그는 의사가", "그는 의사야."], a: 1, why: "Câu trang trọng dùng 입니다; 예요 cũng đúng nhưng là đuôi lịch sự thân mật, không phải trang trọng." },
+{ q: "Câu nào là câu hỏi?", o: ["저는 학생입니다.", "이것은 책입니까?", "이것은 책입니다.", "이것은 책입니다?"], a: 1, why: "입니까 ở cuối câu là dấu hiệu câu hỏi lịch sự." },
+{ q: "Điền đúng: '저는 ___입니다.' (người Hàn Quốc)", o: ["한국 사람", "한국 사람을", "한국 사람에", "한국 사람의"], a: 0, why: "Trước 입니다 chỉ cần danh từ, không cần tiểu từ khác." }
 ] },
 { name: "은/는 và 이/가", level: "TOPIK I", explain: "Ví dụ trước: '저는 학생입니다.' (Tôi là học sinh — nói về chủ đề 'tôi'.) '비가 와요.' (Trời mưa — 'mưa' là chủ ngữ mới.) Quy tắc: 은/는 đánh dấu chủ đề (chuyện đang nói tới, thông tin đã biết); 이/가 đánh dấu chủ ngữ (thông tin mới, hoặc nhấn mạnh ai/cái gì làm hành động). Sau phụ âm dùng 은/이, sau nguyên âm dùng 는/가.",
   examples: [{"t": "'저는 학생입니다.' (Tôi là học sinh — nói về chủ đề 'tôi'.)", "s": "저는 학생입니다."}, {"t": "'비가 와요.' (Trời mưa — 'mưa' là chủ ngữ mới.)", "s": "비가 와요."}],
@@ -53730,12 +53730,12 @@ var TP_GRAMMAR = [
 { name: "을/를 và 에/에서", level: "TOPIK I", explain: "Ví dụ trước: '저는 밥을 먹어요.' (Tôi ăn cơm.) '저는 학교에 가요.' (Tôi đi học.) '저는 집에서 쉬어요.' (Tôi nghỉ ở nhà.) Quy tắc: 을/를 đánh dấu tân ngữ (cái bị tác động; sau phụ âm 을, sau nguyên âm 를); 에 chỉ nơi đến hoặc thời điểm; 에서 chỉ nơi diễn ra hành động.",
   examples: [{"t": "'저는 밥을 먹어요.' (Tôi ăn cơm.)", "s": "저는 밥을 먹어요."}, {"t": "'저는 학교에 가요.' (Tôi đi học.)", "s": "저는 학교에 가요."}, {"t": "'저는 집에서 쉬어요.' (Tôi nghỉ ở nhà.)", "s": "저는 집에서 쉬어요."}],
   rule: "을/를 đánh dấu tân ngữ (cái bị tác động; sau phụ âm 을, sau nguyên âm 를); 에 chỉ nơi đến hoặc thời điểm; 에서 chỉ nơi diễn ra hành động.", quiz: [
-{ q: "Điền đúng: '저는 커피___ 마셔요.'", o: ["를", "에", "에서"], a: 0, why: "피 kết thúc bằng nguyên âm ㅣ nên tân ngữ dùng 를." },
-{ q: "Điền đúng: '저는 학교___ 가요.' (nơi đến)", o: ["에서", "에", "를"], a: 1, why: "Nơi đến dùng 에; 에서 chỉ nơi diễn ra hành động." },
-{ q: "Điền đúng: '저는 도서관___ 공부해요.' (nơi học bài)", o: ["에", "에서", "를"], a: 1, why: "Hành động 'học bài' diễn ra ở thư viện nên dùng 에서." },
-{ q: "Điền đúng: '저는 책___ 읽어요.'", o: ["을", "에", "가"], a: 0, why: "책 kết thúc bằng phụ âm ㄱ nên tân ngữ dùng 을." },
-{ q: "Điền đúng: '저는 집___ 쉬어요.' (nơi nghỉ ngơi)", o: ["에", "에서", "을"], a: 1, why: "Nghỉ ngơi diễn ra ở nhà nên dùng 에서." },
-{ q: "Điền đúng: '오후 3시___ 만나요.' (thời điểm)", o: ["에서", "를", "에"], a: 2, why: "Thời điểm gặp nhau dùng 에." }
+{ q: "Điền đúng: '저는 커피___ 마셔요.'", o: ["를", "에", "에서", "을"], a: 0, why: "피 kết thúc bằng nguyên âm ㅣ nên tân ngữ dùng 를." },
+{ q: "Điền đúng: '저는 학교___ 가요.' (nơi đến)", o: ["에서", "에", "를", "을"], a: 1, why: "Nơi đến dùng 에; 에서 chỉ nơi diễn ra hành động." },
+{ q: "Điền đúng: '저는 도서관___ 공부해요.' (nơi học bài)", o: ["에", "에서", "를", "으로"], a: 1, why: "Hành động 'học bài' diễn ra ở thư viện nên dùng 에서." },
+{ q: "Điền đúng: '저는 책___ 읽어요.'", o: ["을", "에", "가", "를"], a: 0, why: "책 kết thúc bằng phụ âm ㄱ nên tân ngữ dùng 을." },
+{ q: "Điền đúng: '저는 집___ 쉬어요.' (nơi nghỉ ngơi)", o: ["에", "에서", "을", "에게"], a: 1, why: "Nghỉ ngơi diễn ra ở nhà nên dùng 에서." },
+{ q: "Điền đúng: '오후 3시___ 만나요.' (thời điểm)", o: ["에서", "를", "에", "에게"], a: 2, why: "Thời điểm gặp nhau dùng 에." }
 ] },
 { name: "Quá khứ 았/었어요", level: "TOPIK I", explain: "Ví dụ trước: '어제 영화를 봤어요.' (Hôm qua tôi đã xem phim.) '저는 밥을 먹었어요.' (Tôi đã ăn cơm.) Quy tắc: bỏ 다, xem nguyên âm cuối của gốc động từ: chứa ㅏ/ㅗ thì dùng 았어요, còn lại dùng 었어요. Động từ 하다 thành 했어요. '어제/지난주' là dấu hiệu của quá khứ.",
   examples: [{"t": "'어제 영화를 봤어요.' (Hôm qua tôi đã xem phim.)", "s": "어제 영화를 봤어요."}, {"t": "'저는 밥을 먹었어요.' (Tôi đã ăn cơm.)", "s": "저는 밥을 먹었어요."}],
@@ -53750,29 +53750,29 @@ var TP_GRAMMAR = [
 { name: "Tương lai 을 거예요 và muốn 고 싶어요", level: "TOPIK I–II", explain: "Ví dụ trước: '내일 한국어를 공부할 거예요.' (Ngày mai tôi sẽ học tiếng Hàn.) '저는 한국에 가고 싶어요.' (Tôi muốn đi Hàn Quốc.) Quy tắc: tương lai dùng gốc động từ + 을 거예요 (sau phụ âm) / ㄹ 거예요 (sau nguyên âm); muốn làm gì dùng gốc động từ + 고 싶어요. '내일' là dấu hiệu của tương lai.",
   examples: [{"t": "'내일 한국어를 공부할 거예요.' (Ngày mai tôi sẽ học tiếng Hàn.)", "s": "내일 한국어를 공부할 거예요."}, {"t": "'저는 한국에 가고 싶어요.' (Tôi muốn đi Hàn Quốc.)", "s": "저는 한국에 가고 싶어요."}],
   rule: "tương lai dùng gốc động từ + 을 거예요 (sau phụ âm) / ㄹ 거예요 (sau nguyên âm); muốn làm gì dùng gốc động từ + 고 싶어요. '내일' là dấu hiệu của tương lai.", quiz: [
-{ q: "Chọn đúng: 'Ngày mai tôi sẽ đi học.'", o: ["내일 학교에 가요.", "내일 학교에 갔어요.", "내일 학교에 갈 거예요."], a: 2, why: "가다 kết thúc bằng nguyên âm nên tương lai là 갈 거예요." },
-{ q: "Chọn đúng: 'Tôi muốn uống cà phê.'", o: ["커피를 마셔요.", "커피를 마시고 싶어요.", "커피를 마셨어요."], a: 1, why: "Muốn làm gì dùng 고 싶어요: 마시다 → 마시고 싶어요." },
-{ q: "Điền đúng: '저는 책을 읽___ 거예요.'", o: ["을", "를", "고"], a: 0, why: "읽다 kết thúc bằng phụ âm ㄱ nên dùng 을 거예요." },
-{ q: "Chọn đúng: 'Tôi muốn nghỉ ngơi.'", o: ["쉬어요.", "쉬고 싶어요.", "쉬었어요."], a: 1, why: "쉬다 + 고 싶어요 = 쉬고 싶어요." },
-{ q: "Câu nào nói về tương lai?", o: ["저는 어제 갔어요.", "저는 내일 갈 거예요.", "저는 지금 가요."], a: 1, why: "내일 + 갈 거예요 là tương lai." },
-{ q: "Điền đúng: '저는 한국어를 공부___ 싶어요.'", o: ["고", "을", "에"], a: 0, why: "Muốn học dùng 공부하고 싶어요 (공부하다 + 고 싶어요)." }
+{ q: "Chọn đúng (dạng tương lai -을 거예요): 'Ngày mai tôi sẽ đi học.'", o: ["내일 학교에 가요.", "내일 학교에 갔어요.", "내일 학교에 갈 거예요.", "내일 학교에 가야 해요."], a: 2, why: "가다 kết thúc bằng nguyên âm nên tương lai là 갈 거예요." },
+{ q: "Chọn đúng: 'Tôi muốn uống cà phê.'", o: ["커피를 마셔요.", "커피를 마시고 싶어요.", "커피를 마셨어요.", "커피를 마실 거예요."], a: 1, why: "Muốn làm gì dùng 고 싶어요: 마시다 → 마시고 싶어요. 마실 거예요 đúng ngữ pháp khi nói 'Tôi sẽ uống cà phê' (tương lai), nhưng không phải 'Tôi muốn uống cà phê'." },
+{ q: "Điền đúng: '저는 책을 읽___ 거예요.'", o: ["을", "를", "고", "ㄹ"], a: 0, why: "읽다 kết thúc bằng phụ âm ㄱ nên dùng 을 거예요." },
+{ q: "Chọn đúng: 'Tôi muốn nghỉ ngơi.'", o: ["쉬어요.", "쉬고 싶어요.", "쉬었어요.", "쉴 거예요."], a: 1, why: "쉬다 + 고 싶어요 = 쉬고 싶어요." },
+{ q: "Câu nào nói về tương lai?", o: ["저는 어제 갔어요.", "저는 내일 갈 거예요.", "저는 지금 가요.", "저는 내일 갔어요."], a: 1, why: "내일 + 갈 거예요 là tương lai." },
+{ q: "Điền đúng: '저는 한국어를 공부___ 싶어요.'", o: ["고", "을", "에", "를"], a: 0, why: "Muốn học dùng 공부하고 싶어요 (공부하다 + 고 싶어요)." }
 ] },
 { name: "Nối câu 고 / 지만 / 그래서", level: "TOPIK I–II", explain: "Ví dụ trước: '저는 밥을 먹고 물을 마셔요.' (Tôi ăn cơm và uống nước.) '날씨가 춥지만 밖에 나가요.' (Trời lạnh nhưng tôi vẫn ra ngoài.) '비가 와요. 그래서 집에 있어요.' (Trời mưa. Vì thế nên tôi ở nhà.) Quy tắc: 고 nối hai việc cùng chiều (và); 지만 nối hai việc trái ngược (nhưng); 그래서 đứng đầu câu sau để nối lý do ở câu trước với kết quả ở câu sau (vì thế nên…). Mẫu 아서/어서 (vì… nên…) học riêng ở mục 아/어서.",
   examples: [{"t": "'저는 밥을 먹고 물을 마셔요.' (Tôi ăn cơm và uống nước.)", "s": "저는 밥을 먹고 물을 마셔요."}, {"t": "'날씨가 춥지만 밖에 나가요.' (Trời lạnh nhưng tôi vẫn ra ngoài.)", "s": "날씨가 춥지만 밖에 나가요."}, {"t": "'비가 와요. 그래서 집에 있어요.' (Trời mưa. Vì thế nên tôi ở nhà.)", "s": "비가 와요. 그래서 집에 있어요."}],
   rule: "고 nối hai việc cùng chiều (và); 지만 nối hai việc trái ngược (nhưng); 그래서 đứng đầu câu sau để nối lý do ở câu trước với kết quả ở câu sau (vì thế nên…). Mẫu 아서/어서 (vì… nên…) học riêng ở mục 아/어서.", quiz: [
-{ q: "Điền đúng: '저는 밥을 먹___ 물을 마셔요.' (và)", o: ["지만", "고", "그래서"], a: 1, why: "Hai việc cùng chiều nối bằng 고." },
-{ q: "Điền đúng: '날씨가 춥___ 밖에 나가요.' (nhưng)", o: ["고", "지만", "서"], a: 1, why: "Hai việc trái ngược (lạnh — vẫn ra ngoài) nối bằng 지만." },
+{ q: "Điền đúng: '저는 밥을 먹___ 물을 마셔요.' (và)", o: ["지만", "고", "그래서", "거나"], a: 1, why: "Hai việc cùng chiều nối bằng 고." },
+{ q: "Điền đúng: '날씨가 춥___ 밖에 나가요.' (nhưng)", o: ["고", "지만", "서", "거나"], a: 1, why: "Hai việc trái ngược (lạnh — vẫn ra ngoài) nối bằng 지만." },
 {
     "q": "Chọn câu đúng với 'Trời mưa. Vì thế nên tôi ở nhà':",
-    "o": ["비가 와요. 고 집에 있어요.", "비가 와요. 그래서 집에 있어요.", "비가 와요. 지만 집에 있어요."],
+    "o": ["비가 와요. 고 집에 있어요.", "비가 와요. 그래서 집에 있어요.", "비가 와요. 지만 집에 있어요.", "비가 와요. 하지만 집에 있어요."],
     "a": 1,
     "why": "그래서 đứng đầu câu sau, nối lý do ở câu trước (trời mưa) với kết quả ở câu sau (ở nhà). 고 và 지만 chỉ nối trong một câu, không đứng đầu câu sau."
    },
-{ q: "Điền đúng: '저는 공부하___ 운동해요.' (và)", o: ["지만", "고", "서"], a: 1, why: "Học và tập thể thao là hai việc cùng chiều, nối bằng 고." },
-{ q: "Chọn câu đúng: 'Món này ngon nhưng đắt.'", o: ["이것은 맛있고 비싸요.", "이것은 맛있지만 비싸요.", "이것은 맛있어서 비싸요."], a: 1, why: "Ngon — đắt là hai mặt trái ngược, nối bằng 지만." },
+{ q: "Điền đúng: '저는 공부하___ 운동해요.' (và)", o: ["지만", "고", "서", "그래서"], a: 1, why: "Học và tập thể thao là hai việc cùng chiều, nối bằng 고." },
+{ q: "Chọn câu đúng: 'Món này ngon nhưng đắt.'", o: ["이것은 맛있고 비싸요.", "이것은 맛있지만 비싸요.", "이것은 맛있어서 비싸요.", "이것은 맛있으면서 비싸요."], a: 1, why: "Ngon — đắt là hai mặt trái ngược, nối bằng 지만. 맛있으면서 là dạng đúng ngữ pháp nhưng nghĩa 'vừa... vừa...' (cùng chiều), không phải 'nhưng' — câu hỏi cần nghĩa trái ngược." },
 {
     "q": "Điền đúng: '피곤해요. ___ 일찍 자요.' (vì mệt nên ngủ sớm)",
-    "o": ["고", "그래서", "지만"],
+    "o": ["고", "그래서", "지만", "그리고"],
     "a": 1,
     "why": "그래서 đứng đầu câu sau: mệt nên ngủ sớm. 고 nối hai việc trong một câu, 지만 nối hai việc trái ngược."
    }
@@ -55098,72 +55098,72 @@ var TP_GRAMMAR_EXPAND = [
   rule: "에 = đến nơi nào, đi về phía nào; 에서 = tại nơi nào diễn ra hành động. Đây là trạm ôn + mở rộng của trạm [2]: ngoài 'đến nơi' và 'tại nơi', 에서 còn chỉ nơi xuất phát — '저는 한국에서 왔어요.' (Tôi đến từ Hàn Quốc.)",
   mistakes: "Đừng nhầm: 가다 (đi) dùng 에, hành động tại chỗ dùng 에서.",
   quiz: [
-  { q: "Điền đúng: '저는 집___ 가요.'", o: ["에", "에서", "를"], a: 0, why: "Đi về nhà: 에." },
-  { q: "Điền đúng: '도서관___ 공부해요.'", o: ["에", "에서", "를"], a: 1, why: "Học tại thư viện: 에서." },
-  { q: "Điền đúng: '친구가 서울___ 왔어요.' (Bạn tôi đến Seoul, tôi đang ở đây)", o: ["에서", "에", "를"], a: 1, why: "Đến Seoul (nơi đến): 에. 서울에 왔어요 = bạn đã đến Seoul (người nói đang ở Seoul). Còn 서울에서 왔어요 = bạn đã đến từ Seoul (nơi xuất phát)." },
-  { q: "Điền đúng: '저는 시장에 가요.' — 시장 đi với gì?", o: ["에 (đi đến chợ)", "에서", "를"], a: 0, why: "Đi đến chợ: 시장에 가요." },
-  { q: "Câu nào đúng?", o: ["식당에 밥을 먹어요.", "식당에서 밥을 먹어요.", "식당을 밥을 먹어요."], a: 1, why: "Ăn cơm tại nhà hàng: 식당에서." },
-  { q: "Câu nào đúng?", o: ["학교에서 가요.", "학교에 가요.", "학교를 가요."], a: 1, why: "Đi đến trường: 학교에 가요." }
+  { q: "Điền đúng: '저는 집___ 가요.' (Tôi đi về nhà.)", o: ["에", "에서", "를", "에게"], a: 0, why: "Đi về nhà: 에." },
+  { q: "Điền đúng: '도서관___ 공부해요.'", o: ["에", "에서", "를", "에게"], a: 1, why: "Học tại thư viện: 에서." },
+  { q: "Điền đúng: '친구가 서울___ 왔어요.' (Bạn tôi đến Seoul, tôi đang ở đây)", o: ["에서", "에", "를", "에게"], a: 1, why: "Đến Seoul (nơi đến): 에. 서울에 왔어요 = bạn đã đến Seoul (người nói đang ở Seoul). Còn 서울에서 왔어요 = bạn đã đến từ Seoul (nơi xuất phát)." },
+  { q: "Điền đúng: '저는 시장에 가요.' — 시장 đi với gì?", o: ["에 (đi đến chợ)", "에서", "를", "에게"], a: 0, why: "Đi đến chợ: 시장에 가요." },
+  { q: "Câu nào đúng?", o: ["식당에 밥을 먹어요.", "식당에서 밥을 먹어요.", "식당을 밥을 먹어요.", "식당으로 밥을 먹어요."], a: 1, why: "Ăn cơm tại nhà hàng: 식당에서. 으로 chỉ hướng đi hoặc phương tiện, không chỉ nơi diễn ra hành động." },
+  { q: "Câu nào đúng?", o: ["학교에서 가요.", "학교에 가요.", "학교를 가요.", "학교가 가요."], a: 1, why: "Đi đến trường: 학교에 가요." }
   ] },
 { name: "하고 싶다 (ôn + mở rộng) — muốn làm gì", level: "TOPIK I",
   explain: "Ví dụ trước: '저는 영화를 보고 싶어요.' (Tôi muốn xem phim.) '저는 오늘 집에 가고 싶지 않아요.' (Hôm nay tôi không muốn về nhà.) Quy tắc: động từ bỏ 다 + 고 싶다 = muốn làm gì. Dạng lịch sự: 고 싶어요. Phủ định: 고 싶지 않아요 (không muốn). Đây là trạm ôn + mở rộng của trạm [4] (đã học 고 싶어요 ở đó): trạm này luyện thêm phủ định 고 싶지 않아요 và câu hỏi '주말에 뭐 하고 싶어요?' (Cuối tuần bạn muốn làm gì?).",
   examples: [{"t": "'저는 영화를 보고 싶어요.' (Tôi muốn xem phim.)", "s": "저는 영화를 보고 싶어요."}, {"t": "'저는 오늘 집에 가고 싶지 않아요.' (Hôm nay tôi không muốn về nhà.)", "s": "저는 오늘 집에 가고 싶지 않아요."}],
   rule: "động từ bỏ 다 + 고 싶다 = muốn làm gì. Dạng lịch sự: 고 싶어요. Phủ định: 고 싶지 않아요 (không muốn). Đây là trạm ôn + mở rộng của trạm [4] (đã học 고 싶어요 ở đó): trạm này luyện thêm phủ định 고 싶지 않아요 và câu hỏi '주말에 뭐 하고 싶어요?' (Cuối tuần bạn muốn làm gì?).",
   quiz: [
-  { q: "Điền đúng: '저는 한국에 (가다) 싶어요.'", o: ["가고", "가서", "가면"], a: 0, why: "가다 → 가고 싶어요." },
-  { q: "Điền đúng: '저는 물을 (마시다) 싶어요.'", o: ["마시고", "마셔서", "마시면"], a: 0, why: "마시다 → 마시고 싶어요." },
-  { q: "'Tôi không muốn ăn.' nói thế nào?", o: ["먹고 싶지 않아요.", "먹고 싶어요.", "먹었어요."], a: 0, why: "Phủ định: 고 싶지 않아요." },
-  { q: "'Bạn muốn làm gì cuối tuần?' hỏi thế nào?", o: ["주말에 뭐 하고 싶어요?", "주말에 뭐 했어요?", "주말에 뭐예요?"], a: 0, why: "Hỏi muốn làm gì: 뭐 하고 싶어요?" },
-  { q: "Điền đúng: '저는 새 책을 (사다) 싶어요.'", o: ["사서", "사고", "사면"], a: 1, why: "사다 → 사고 싶어요." },
-  { q: "Điền đúng: '저는 (자다) 싶어요.' (muốn ngủ)", o: ["자고", "자서", "자면"], a: 0, why: "자다 → 자고 싶어요: muốn ngủ." }
+  { q: "Điền đúng: '저는 한국에 (가다) 싶어요.'", o: ["가고", "가서", "가면", "갈"], a: 0, why: "가다 → 가고 싶어요." },
+  { q: "Điền đúng: '저는 물을 (마시다) 싶어요.'", o: ["마시고", "마셔서", "마시면", "마시"], a: 0, why: "마시다 → 마시고 싶어요." },
+  { q: "'Tôi không muốn ăn.' nói thế nào?", o: ["먹고 싶지 않아요.", "먹고 싶어요.", "먹었어요.", "먹지 않아요"], a: 0, why: "Phủ định: 고 싶지 않아요." },
+  { q: "'Bạn muốn làm gì cuối tuần?' hỏi thế nào?", o: ["주말에 뭐 하고 싶어요?", "주말에 뭐 했어요?", "주말에 뭐예요?", "주말에 뭐 하고 있어요?"], a: 0, why: "Hỏi muốn làm gì: 뭐 하고 싶어요?" },
+  { q: "Điền đúng: '저는 새 책을 (사다) 싶어요.'", o: ["사서", "사고", "사면", "사려고"], a: 1, why: "사다 → 사고 싶어요." },
+  { q: "Điền đúng: '저는 (자다) 싶어요.' (muốn ngủ)", o: ["자고", "자서", "자면", "자려고"], a: 0, why: "자다 → 자고 싶어요: muốn ngủ." }
   ] },
 { name: "기 때문에 — vì (lý do)", level: "TOPIK I",
   explain: "Ví dụ trước: '비가 오기 때문에 우산을 가져왔어요.' (Vì trời mưa nên tôi đã mang ô.) '시간이 없기 때문에 빨리 가요.' (Vì không có thời gian nên tôi đi nhanh.) Quy tắc: động từ/tính từ + 기 때문에 = vì... Dùng khi nêu lý do một cách trang trọng hơn -서. Sau 기 때문에 là kết quả.",
   examples: [{"t": "'비가 오기 때문에 우산을 가져왔어요.' (Vì trời mưa nên tôi đã mang ô.)", "s": "비가 오기 때문에 우산을 가져왔어요."}, {"t": "'시간이 없기 때문에 빨리 가요.' (Vì không có thời gian nên tôi đi nhanh.)", "s": "시간이 없기 때문에 빨리 가요."}],
   rule: "động từ/tính từ + 기 때문에 = vì... Dùng khi nêu lý do một cách trang trọng hơn -서. Sau 기 때문에 là kết quả.",
   quiz: [
-  { q: "Điền đúng: '아프___ 학교에 못 갔어요.'", o: ["기 때문에", "고 싶어서", "면서"], a: 0, why: "Vì ốm nên không đến trường được: 아프기 때문에." },
-  { q: "Điền đúng: '날씨가 춥___ 따뜻한 옷을 입었어요.'", o: ["기 때문에", "지만", "거나"], a: 0, why: "Vì trời lạnh nên mặc áo ấm: 춥기 때문에." },
-  { q: "'Vì bận nên tôi không gọi điện.' nói thế nào?", o: ["바쁘기 때문에 전화를 못 했어요.", "바쁘지만 전화를 했어요.", "바쁘고 전화를 했어요."], a: 0, why: "바쁘기 때문에 = vì bận." },
-  { q: "Câu nào đúng?", o: ["늦기 때문에 빨리 달렸어요.", "늦지만 빨리 달렸어요.", "늦고 빨리 달렸어요."], a: 0, why: "Vì muộn nên chạy nhanh: 늦기 때문에." },
-  { q: "Điền đúng: '돈이 없___ 버스를 탔어요.'", o: ["기 때문에", "지만", "고"], a: 0, why: "Vì không có tiền nên đi xe buýt: 없기 때문에." },
-  { q: "'기 때문에' dùng để làm gì?", o: ["Nêu lý do.", "Nêu đối lập.", "Nêu thứ tự."], a: 0, why: "기 때문에 = vì, nêu lý do." }
+  { q: "Điền đúng: '아프___ 학교에 못 갔어요.'", o: ["기 때문에", "고 싶어서", "면서", "기 위해서"], a: 0, why: "Vì ốm nên không đến trường được: 아프기 때문에." },
+  { q: "Điền đúng: '날씨가 춥___ 따뜻한 옷을 입었어요.'", o: ["기 때문에", "지만", "거나", "기 위해서"], a: 0, why: "Vì trời lạnh nên mặc áo ấm: 춥기 때문에." },
+  { q: "'Vì bận nên tôi không gọi điện.' nói thế nào?", o: ["바쁘기 때문에 전화를 못 했어요.", "바쁘지만 전화를 했어요.", "바쁘고 전화를 했어요.", "바쁘기 때문에 전화를 했어요."], a: 0, why: "바쁘기 때문에 = vì bận." },
+  { q: "Câu nào đúng với nghĩa 'Vì muộn nên chạy nhanh'?", o: ["늦기 때문에 빨리 달렸어요.", "늦지만 빨리 달렸어요.", "늦고 빨리 달렸어요.", "늦기 때문에 천천히 달렸어요."], a: 0, why: "Vì muộn nên chạy nhanh: 늦기 때문에." },
+  { q: "Điền đúng: '돈이 없___ 버스를 탔어요.'", o: ["기 때문에", "지만", "고", "때문에"], a: 0, why: "Vì không có tiền nên đi xe buýt: 없기 때문에." },
+  { q: "'기 때문에' dùng để làm gì?", o: ["Nêu lý do.", "Nêu đối lập.", "Nêu thứ tự.", "Nêu thời gian."], a: 0, why: "기 때문에 = vì, nêu lý do." }
   ] },
 { name: "ㄴ/은 후에 — sau khi", level: "TOPIK I",
   explain: "Ví dụ trước: '밥을 먹은 후에 산책했어요.' (Sau khi ăn cơm, tôi đã đi dạo.) '숙제를 한 후에 텔레비전을 봤어요.' (Sau khi làm bài tập, tôi đã xem ti vi.) Quy tắc: động từ quá khứ + (으)ㄴ 후에 = sau khi đã làm gì. Động từ kết thúc bằng nguyên âm dùng ㄴ 후에 (가다 → 간 후에); kết thúc bằng phụ âm dùng 은 후에 (먹다 → 먹은 후에).",
   examples: [{"t": "'밥을 먹은 후에 산책했어요.' (Sau khi ăn cơm, tôi đã đi dạo.)", "s": "밥을 먹은 후에 산책했어요."}, {"t": "'숙제를 한 후에 텔레비전을 봤어요.' (Sau khi làm bài tập, tôi đã xem ti vi.)", "s": "숙제를 한 후에 텔레비전을 봤어요."}],
   rule: "động từ quá khứ + (으)ㄴ 후에 = sau khi đã làm gì. Động từ kết thúc bằng nguyên âm dùng ㄴ 후에 (가다 → 간 후에); kết thúc bằng phụ âm dùng 은 후에 (먹다 → 먹은 후에).",
   quiz: [
-  { q: "Điền đúng: '수업이 끝___ 집에 갔어요.'", o: ["난 후에", "은 후에", "기 후에"], a: 0, why: "끝나다 kết thúc bằng nguyên âm nên dùng ㄴ 후에: 끝난 후에. (끝나 + ㄴ = 끝난.)" },
-  { q: "Điền đúng: '밥을 먹___ 이를 닦아요.'", o: ["은 후에", "ㄴ 후에", "기 후에"], a: 0, why: "먹다 kết thúc bằng phụ âm: 먹은 후에." },
-  { q: "Điền đúng: '영화를 본 후에 집에 갔어요.' — 보다 dùng dạng nào?", o: ["본 후에", "보은 후에", "보기 후에"], a: 0, why: "보다 → 본 후에 (nguyên âm dùng ㄴ, 보다 bất quy tắc: 본)." },
-  { q: "'Sau khi làm bài tập, tôi xem ti vi.' nói thế nào?", o: ["숙제를 한 후에 텔레비전을 봐요.", "숙제를 하기 전에 텔레비전을 봐요.", "숙제를 하면서 텔레비전을 봐요."], a: 0, why: "Sau khi làm bài tập: 숙제를 한 후에." },
-  { q: "Điền đúng: '샤워___ 옷을 입어요.'", o: ["한 후에", "은 후에", "기 후에"], a: 0, why: "샤워하다 → 샤워한 후에." },
-  { q: "'후에' nghĩa là gì?", o: ["Sau khi.", "Trước khi.", "Trong khi."], a: 0, why: "후에 = sau khi." }
+  { q: "Điền đúng: '수업이 끝___ 집에 갔어요.'", o: ["난 후에", "은 후에", "기 후에", "는 후에"], a: 0, why: "끝나다 kết thúc bằng nguyên âm nên dùng ㄴ 후에: 끝난 후에. (끝나 + ㄴ = 끝난.)" },
+  { q: "Điền đúng: '밥을 먹___ 이를 닦아요.'", o: ["은 후에", "ㄴ 후에", "기 후에", "는 후에"], a: 0, why: "먹다 kết thúc bằng phụ âm: 먹은 후에." },
+  { q: "Điền đúng: '영화를 본 후에 집에 갔어요.' — 보다 dùng dạng nào?", o: ["본 후에", "보은 후에", "보기 후에", "보는 후에"], a: 0, why: "보다 → 본 후에 (nguyên âm dùng ㄴ, 보다 bất quy tắc: 본)." },
+  { q: "'Sau khi làm bài tập, tôi xem ti vi.' nói thế nào?", o: ["숙제를 한 후에 텔레비전을 봐요.", "숙제를 하기 전에 텔레비전을 봐요.", "숙제를 하면서 텔레비전을 봐요.", "숙제를 할 후에 텔레비전을 봐요."], a: 0, why: "Sau khi làm bài tập: 숙제를 한 후에." },
+  { q: "Điền đúng: '샤워___ 옷을 입어요.'", o: ["한 후에", "은 후에", "기 후에", "할 후에"], a: 0, why: "샤워하다 → 샤워한 후에." },
+  { q: "'후에' nghĩa là gì?", o: ["Sau khi.", "Trước khi.", "Trong khi.", "Khi đó."], a: 0, why: "후에 = sau khi." }
   ] },
 { name: "는 동안 — trong khi", level: "TOPIK II",
   explain: "Ví dụ trước: '수업하는 동안 핸드폰을 끄세요.' (Trong khi học, xin tắt điện thoại.) '버스를 기다리는 동안 책을 읽었어요.' (Trong khi đợi xe buýt, tôi đã đọc sách.) Quy tắc: động từ + 는 동안 = trong khi đang làm gì. Dùng cho hai hành động diễn ra cùng lúc, hành động chính ở mệnh đề sau.",
   examples: [{"t": "'수업하는 동안 핸드폰을 끄세요.' (Trong khi học, xin tắt điện thoại.)", "s": "수업하는 동안 핸드폰을 끄세요."}, {"t": "'버스를 기다리는 동안 책을 읽었어요.' (Trong khi đợi xe buýt, tôi đã đọc sách.)", "s": "버스를 기다리는 동안 책을 읽었어요."}],
   rule: "động từ + 는 동안 = trong khi đang làm gì. Dùng cho hai hành động diễn ra cùng lúc, hành động chính ở mệnh đề sau.",
   quiz: [
-  { q: "Điền đúng: '저는 음악을 듣___ 공부해요.'", o: ["는 동안", "은 후에", "기 때문에"], a: 0, why: "Vừa nghe nhạc vừa học: 듣는 동안." },
-  { q: "Điền đúng: '엄마가 요리___ 아이들은 놀아요.'", o: ["하는 동안", "은 후에", "지만"], a: 0, why: "Trong khi mẹ nấu ăn: 요리하는 동안." },
-  { q: "'Trong khi chờ xe buýt, tôi đọc sách.' nói thế nào?", o: ["버스를 기다리는 동안 책을 읽어요.", "버스를 기다린 후에 책을 읽어요.", "버스를 기다리기 때문에 책을 읽어요."], a: 0, why: "Trong khi chờ: 기다리는 동안." },
-  { q: "Câu nào đúng?", o: ["운전하는 동안 전화하지 마세요.", "운전한 후에 전화하지 마세요.", "운전하기 때문에 전화하지 마세요."], a: 0, why: "Trong khi lái xe đừng gọi điện: 운전하는 동안." },
-  { q: "Điền đúng: '방학___ 여행을 갔어요.'", o: ["는 동안", "동안", "은 후에"], a: 1, why: "Danh từ + 동안: 방학 동안 = trong kỳ nghỉ." },
-  { q: "'동안' dùng để làm gì?", o: ["Chỉ khoảng thời gian diễn ra hành động.", "Chỉ lý do.", "Chỉ kết quả."], a: 0, why: "동안 = trong khoảng thời gian." }
+  { q: "Điền đúng: '저는 음악을 듣___ 공부해요.'", o: ["는 동안", "은 후에", "기 때문에", "려고"], a: 0, why: "Vừa nghe nhạc vừa học: 듣는 동안." },
+  { q: "Điền đúng: '엄마가 요리___ 아이들은 놀아요.'", o: ["하는 동안", "은 후에", "지만", "하기 전에"], a: 0, why: "Trong khi mẹ nấu ăn: 요리하는 동안." },
+  { q: "'Trong khi chờ xe buýt, tôi đọc sách.' nói thế nào?", o: ["버스를 기다리는 동안 책을 읽어요.", "버스를 기다린 후에 책을 읽어요.", "버스를 기다리기 때문에 책을 읽어요.", "버스를 기다리기 전에 책을 읽어요."], a: 0, why: "Trong khi chờ: 기다리는 동안." },
+  { q: "Câu nào đúng?", o: ["운전하는 동안 전화하지 마세요.", "운전한 후에 전화하지 마세요.", "운전하기 때문에 전화하지 마세요.", "운전하는 동안 전화하세요."], a: 0, why: "Trong khi lái xe đừng gọi điện: 운전하는 동안." },
+  { q: "Điền đúng: '방학___ 여행을 갔어요.'", o: ["는 동안", "동안", "은 후에", "에서"], a: 1, why: "Danh từ + 동안: 방학 동안 = trong kỳ nghỉ." },
+  { q: "'동안' dùng để làm gì?", o: ["Chỉ khoảng thời gian diễn ra hành động.", "Chỉ lý do.", "Chỉ kết quả.", "Chỉ địa điểm diễn ra hành động."], a: 0, why: "동안 = trong khoảng thời gian." }
   ] },
 { name: "도록 — để, sao cho", level: "TOPIK II",
   explain: "Ví dụ trước: '늦지 않도록 일찍 일어나세요.' (Hãy dậy sớm để không bị muộn.) '건강해지도록 매일 운동해요.' (Tôi tập thể dục mỗi ngày để khỏe mạnh.) Quy tắc: động từ + 도록 = để cho... Mục đích: hành động trước nhằm đạt kết quả sau. Phủ định: -지 않도록 (để không...).",
   examples: [{"t": "'늦지 않도록 일찍 일어나세요.' (Hãy dậy sớm để không bị muộn.)", "s": "늦지 않도록 일찍 일어나세요."}, {"t": "'건강해지도록 매일 운동해요.' (Tôi tập thể dục mỗi ngày để khỏe mạnh.)", "s": "건강해지도록 매일 운동해요."}],
   rule: "động từ + 도록 = để cho... Mục đích: hành động trước nhằm đạt kết quả sau. Phủ định: -지 않도록 (để không...).",
   quiz: [
-  { q: "Điền đúng: '건강해지___ 운동하세요.'", o: ["도록", "때문에", "지만"], a: 0, why: "Để khỏe mạnh: 건강해지도록." },
-  { q: "Điền đúng: '잊지 않___ 메모하세요.'", o: ["도록", "기 때문에", "면서"], a: 0, why: "Để không quên: 잊지 않도록." },
-  { q: "'Để hiểu bài, hãy đọc lại.' nói thế nào?", o: ["이해하도록 다시 읽으세요.", "이해하기 때문에 다시 읽으세요.", "이해하면서 다시 읽으세요."], a: 0, why: "Để hiểu: 이해하도록." },
-  { q: "Câu nào đúng?", o: ["실수하지 않도록 조심하세요.", "실수하기 때문에 조심하세요.", "실수하면서 조심하세요."], a: 0, why: "Để không mắc lỗi: 실수하지 않도록." },
-  { q: "Điền đúng: '모두 들을 수 있___ 크게 말하세요.'", o: ["도록", "지만", "거나"], a: 0, why: "Để mọi người đều nghe được: 들을 수 있도록." },
-  { q: "'도록' dùng để làm gì?", o: ["Chỉ mục đích.", "Chỉ đối lập.", "Chỉ nguyên nhân."], a: 0, why: "도록 = để, sao cho (mục đích)." }
+  { q: "Điền đúng: '건강해지___ 운동하세요.'", o: ["도록", "때문에", "지만", "위해"], a: 0, why: "Để khỏe mạnh: 건강해지도록." },
+  { q: "Điền đúng: '잊지 않___ 메모하세요.'", o: ["도록", "기 때문에", "면서", "으면"], a: 0, why: "Để không quên: 잊지 않도록." },
+  { q: "'Để hiểu bài, hãy đọc lại.' nói thế nào?", o: ["이해하도록 다시 읽으세요.", "이해하기 때문에 다시 읽으세요.", "이해하면서 다시 읽으세요.", "이해하면 다시 읽으세요."], a: 0, why: "Để hiểu: 이해하도록." },
+  { q: "Câu nào đúng?", o: ["실수하지 않도록 조심하세요.", "실수하기 때문에 조심하세요.", "실수하면서 조심하세요.", "실수하지 않기 때문에 조심하세요."], a: 0, why: "Để không mắc lỗi: 실수하지 않도록." },
+  { q: "Điền đúng: '모두 들을 수 있___ 크게 말하세요.'", o: ["도록", "지만", "거나", "면"], a: 0, why: "Để mọi người đều nghe được: 들을 수 있도록." },
+  { q: "'도록' dùng để làm gì?", o: ["Chỉ mục đích.", "Chỉ đối lập.", "Chỉ nguyên nhân.", "Chỉ thời gian."], a: 0, why: "도록 = để, sao cho (mục đích)." }
   ] }
 ];
 var TP_LISTEN_EXPAND = [

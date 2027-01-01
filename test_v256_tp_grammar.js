@@ -25,9 +25,9 @@ let fails = 0, total = 0;
 function check(name, ok, extra) { total++; if (!ok) { fails++; console.log("FAIL:", name, extra === undefined ? "" : JSON.stringify(extra)); } else { console.log("PASS:", name); } }
 
 const swSrc = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-check("sw.js CACHE_VERSION v269 (am phu dinh v268===0 && v269===1) (SUA 27/11 v263); SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345",
-  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v345/g) || []).length === 1,
-  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v345/g) || []).length);
+check("sw.js CACHE_VERSION v269 (am phu dinh v268===0 && v269===1) (SUA 27/11 v263); SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346",
+  (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v346/g) || []).length === 1,
+  "v268=" + (swSrc.match(/ielts-cache-v304/g) || []).length + " v269=" + (swSrc.match(/ielts-cache-v346/g) || []).length);
 
 const htmlSrc = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
 const dom = new JSDOM(htmlSrc, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
@@ -51,7 +51,7 @@ check("TP_SANDHI 7 bai", S.length === 7, S.length);
 const g5 = G[5];
 check("5 rule co 그래서 dung dau cau sau, khong con 아서/어서", g5.rule.includes("그래서 đứng đầu câu sau") && !g5.rule.includes("아서/어서 gắn vào"));
 check("5 ex2 그래서", g5.examples[2].s === "비가 와요. 그래서 집에 있어요.");
-check("5 quiz2 dap an dung la cau 그래서", g5.quiz[2].o[g5.quiz[2].a] === "비가 와요. 그래서 집에 있어요." && g5.quiz[2].o.length === 3);
+check("5 quiz2 dap an dung la cau 그래서 (SUA 01/01 v333: quiz TP 3->4 lua chon, them lua chon thu 4 vao cuoi)", g5.quiz[2].o[g5.quiz[2].a] === "비가 와요. 그래서 집에 있어요." && g5.quiz[2].o.length === 4);
 check("5 quiz5 dap an dung 그래서", g5.quiz[5].o[g5.quiz[5].a] === "그래서");
 
 // idx 24 — 에도 불구하고: dong tu/tinh tu qua khu phai danh tu hoa bang -음

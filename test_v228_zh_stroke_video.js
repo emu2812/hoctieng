@@ -119,8 +119,8 @@ function openZhStroke(w, han, extra) {
   /* ============ A: cache + chuoi cam ============ */
   console.log("\n== A: cache + chuoi cam ==");
   {
-    check("A1 sw.js CACHE_VERSION = ielts-cache-v345; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai (v345 tu v331, khong phai do v332); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", /var CACHE_VERSION = "ielts-cache-v345"/.test(swSrc));
-    check("A2 sw.js chi co 1 ten cache v345 (khong con v340) (SUA 21/11 v229: am phu dinh doi v227 -> v228); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", (swSrc.match(/ielts-cache-v340/g) || []).length === 0 && (swSrc.match(/ielts-cache-v345/g) || []).length === 1);
+    check("A1 sw.js CACHE_VERSION = ielts-cache-v346; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai (v346 tu v332, khong phai do v333); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", /var CACHE_VERSION = "ielts-cache-v346"/.test(swSrc));
+    check("A2 sw.js chi co 1 ten cache v346 (khong con v340) (SUA 21/11 v229: am phu dinh doi v227 -> v228); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", (swSrc.match(/ielts-cache-v340/g) || []).length === 0 && (swSrc.match(/ielts-cache-v346/g) || []).length === 1);
     const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec"+"2") < 0);
     check("A3 chuỗi cấm QT-09 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
   }

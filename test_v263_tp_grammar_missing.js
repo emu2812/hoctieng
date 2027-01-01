@@ -58,7 +58,7 @@ check("T0c TP_STAGES ton tai (8 chang)", Array.isArray(S) && S.length === 8, S &
 
 console.log("\n== T1: cache sw.js v263 ==");
 const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); T1a sw.js co ielts-cache-v333 dung 1 lan (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", (sw.match(/ielts-cache-v345/g) || []).length === 1, (sw.match(/ielts-cache-v266/g) || []).length);
+check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); T1a sw.js co ielts-cache-v333 dung 1 lan (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", (sw.match(/ielts-cache-v346/g) || []).length === 1, (sw.match(/ielts-cache-v266/g) || []).length);
 check("T1b sw.js khong con ielts-cache-v262", (sw.match(/ielts-cache-v262/g) || []).length === 0, (sw.match(/ielts-cache-v262/g) || []).length);
 
 console.log("\n== T2: tong so ==");
@@ -82,13 +82,14 @@ const badShape = [];
 G.slice(203).forEach((g, i) => {
   if (!g.examples || (g.examples.length !== 2 && !(203 + i === 277 && g.examples.length === 3) && !(203 + i === 314 && g.examples.length === 4))) // SUA 23/12 v315 F5a: g314 co 4 vi du badShape.push([203 + i, "examples", g.examples && g.examples.length]); // SUA 06/12 v285: g277 co 3 vi du (v285-058: them vi du cho dau moi)
   if (!g.quiz || g.quiz.length !== 6) badShape.push([203 + i, "quiz", g.quiz && g.quiz.length]);
+  const wantOpts = (203 + i === 325 || 203 + i === 326) ? 3 : 4; /* SUA 01/01 v333: g325/g326 (12 cau ngoai ngan hang 1.950) giu 3 lua chon theo thiet ke; cac muc khac 4 lua chon */
   (g.quiz || []).forEach((q, j) => {
-    if (!q.o || q.o.length !== 3 || new Set(q.o).size !== 3) badShape.push([203 + i, "q" + j, "options"]);
+    if (!q.o || q.o.length !== wantOpts || new Set(q.o).size !== wantOpts) badShape.push([203 + i, "q" + j, "options"]);
     if (!q.why || q.why.length < 10) badShape.push([203 + i, "q" + j, "why<10"]);
-    if (typeof q.a !== "number" || q.a < 0 || q.a > 2) badShape.push([203 + i, "q" + j, "a"]);
+    if (typeof q.a !== "number" || q.a < 0 || q.a > wantOpts - 1) badShape.push([203 + i, "q" + j, "a"]);
   });
 });
-check("T3c moi muc 2 vi du + 6 quiz x 3 lua chon phan biet + why >= 10 ky tu", badShape.length === 0, badShape.slice(0, 8));
+check("T3c moi muc 2 vi du + 6 quiz x 4 lua chon phan biet + why >= 10 ky tu (SUA 01/01 v333: 3->4 lua chon; tru g325/g326 giu 3 lua chon)", badShape.length === 0, badShape.slice(0, 8));
 const badAns = [];
 let ai = 0;
 G.slice(203).forEach((g, i) => {

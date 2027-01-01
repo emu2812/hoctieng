@@ -129,7 +129,7 @@ function stepRef(w, track, id) {
   const { w } = loadWindow();
 
   /* ---------- c0/c1: cache + chuoi cam ---------- */
-  check("c0-cache-v175; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v345"') >= 0, "sw.js phai co v175");
+  check("c0-cache-v175; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v346"') >= 0, "sw.js phai co v175");
   check("c1-no-w2v", htmlSrc.indexOf("Wav2Vec2") < 0 && contentNewSrc.indexOf("Wav2Vec2") < 0 && swSrc.indexOf("Wav2Vec2") < 0, "khong co chuoi cam");
   check("c2-selfrel-tiers", JSON.stringify(ev(w, "SELF_REL_TIERS")) === "[1,0.7,0.4,0.1]", "thang S = 1,0/0,7/0,4/0,1");
 
