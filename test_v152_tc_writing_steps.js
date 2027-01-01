@@ -50,7 +50,7 @@ function clickTab(tab) { const b = d.querySelector('[data-tab="' + tab + '"]'); 
 (async function () {
   check("app + 4 file g71 nap duoc (eval sach)", evalOk, evalErr);
   if (!evalOk) { console.log("TONG V152 TC WRITING STEPS: " + pass + " PASS, " + fail + " FAIL / " + (pass + fail)); process.exit(1); }
-  check("cache v155 trong sw.js, het v154 (SUA v155 S18); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v350"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+  check("cache v155 trong sw.js, het v154 (SUA v155 S18); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v351"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 
   // ---------- A. Du lieu: 14 bai Viet, du truong (8 email + 5 cau theo tranh + 1 luan), 5/4/2/3 moi chang ----------
   const tw = ev("TC_WRITE");
