@@ -94,14 +94,16 @@ expected190.forEach(function (exp) {
   const got = (set.cards || []).filter(function (c) { return c.han === exp.han; })[0];
   if (!got) { mismatch.push(exp.han + ": khong thay the trong bo " + exp.topic); return; }
   /* SUA 07/12 v286: 4 col sua o 4b theo fix_G5_C:39 (lo 24 the col==han -> cum tu dung that): 一带一路/机器学习/深度学习/数字货币. */
-  const A12_FIX_COL = { "一带一路": "一带一路倡议", "机器学习": "机器学习课程", "深度学习": "深度学习模型", "数字货币": "使用数字货币" };
+  const A12_FIX_COL = { "一带一路": "一带一路倡议", "机器学习": "机器学习课程", "深度学习": "深度学习模型", "数字货币": "使用数字货币" }; /* SUA 01/01 v336 GA-fix: + A12_FIX_PY (1 pinyin): 一带一路 yīdàiyīlù -> Yídàiyílù theo quy uoc moi fix-zh v2 (viet hoa danh tu rieng + bien dieu 一) */
+  const A12_FIX_PY = { "一带一路": "Yídàiyílù" };
   ["pinyin", "vi", "col", "ex", "exv"].forEach(function (f) {
     if (f === "col" && A12_FIX_COL[exp.han] === got[f]) return;
+    if (f === "pinyin" && A12_FIX_PY[exp.han] === got[f]) return;
     if (got[f] !== exp[f]) mismatch.push(exp.han + ": truong " + f + " khac");
   });
   if ((got.note || "") !== (exp.note || "")) mismatch.push(exp.han + ": truong note khac");
 });
-check("A12 190 the moi khop dung hsk6_190_cards.json (dung bo idx + topic + 5 truong + note) (SUA 07/12 v286: +4 col fix_G5_C:39)", mismatch.length === 0,
+check("A12 190 the moi khop dung hsk6_190_cards.json (dung bo idx + topic + 5 truong + note) (SUA 07/12 v286: +4 col fix_G5_C:39; SUA 01/01 v336 GA-fix: +1 pinyin 一带一路 Yídàiyílù)", mismatch.length === 0,
   mismatch.slice(0, 5).join(" | "));
 
 // 28 bo mong: moi bo du 20 the; so the = truoc + so the moi them
