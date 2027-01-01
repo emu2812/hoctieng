@@ -79,7 +79,7 @@ const draftSrc = {
   check("A0b backup window khong loi eval", !wb.__evalErr, wb.__evalErr);
 
   console.log("\n== A: cache + chuoi cam ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v345; SUA 30/12 v329: bump pin v341->v342; SUA 30/12 v328: bump pin v340->v341 (SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", /CACHE_VERSION = "ielts-cache-v345"/.test(draftSrc.sw));
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v346; SUA 30/12 v329: bump pin v341->v342; SUA 30/12 v328: bump pin v340->v341 (SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263; SUA 29/11 v268: bump v267 -> v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", /CACHE_VERSION = "ielts-cache-v346"/.test(draftSrc.sw));
   check("A2 0 chuoi Wav2Vec2 trong index/content-new/content.js", [draftSrc.index, draftSrc.cn, draftSrc.cjs].every(s => s.indexOf("Wav2Vec2") < 0));
 
   console.log("\n== B: V204-1 — 12 the ZH sai thanh dieu ==");
@@ -170,7 +170,7 @@ const draftSrc = {
 
   console.log("\n== D: V204-3 — TP16q0 ==");
   const tp16q0 = ev(w, "TP_GRAMMAR[16].quiz[0]");
-  check("D1 TP[16] q0: o[2] = '문이 열려요?' (khac o[0] '문이 열어요.')", tp16q0.o[2] === "문이 열려요?" && tp16q0.o[0] === "문이 열어요." && tp16q0.a === 1, JSON.stringify(tp16q0.o));
+  check("D1 TP[16] q0: co ca '문이 열려요?' va '문이 열어요.' phan biet, dap an dung la '문이 열려요.' (SUA 01/01 v333: kiem theo NOI DUNG thay vi vi tri — goi 4 lua chon doi xoay runtime; V204-3 goc pin o[2]/o[0]/a=1 theo vi tri 3 lua chon)", tp16q0.o.includes("문이 열려요?") && tp16q0.o.includes("문이 열어요.") && tp16q0.o[tp16q0.a] === "문이 열려요.", JSON.stringify(tp16q0.o));
   check("D2 ca 2 ban sao deu sua (source: '문이 열려요?' x2, '문이 열어요?' x0)", (draftSrc.cn.match(/문이 열려요\?/g) || []).length === 2 && (draftSrc.cn.match(/문이 열어요\?/g) || []).length === 0);
 
   console.log("\n== E: V204-4 — 大都数人 ==");
@@ -448,7 +448,9 @@ const draftSrc = {
     /* SUA 31/12 v331: +2 diff da duyet — ZHg[24].meta (s6-jinguan) + ZHg[28].meta (s6-bufang): vi du shì yī shì -> shì yi shì (diem 1/2, V yi V); chi lech 1 ky tu pinyin/truong examples, rule/tip/quiz giong het — do bang probe v204 tren cay package. */
     "ZHg[24].meta", "ZHg[28].meta",
     /* SUA 31/12 v332: +3 diff da duyet — A7 sua noi dung quiz: ENg[66].q4 (bus stop viet lai, dap an in front of), ZHg[109].q5 (cau chu de-binh luan viet lai), ZHg[151].q1 (却->很, dap an dung 很); noi dung da kiem o REPORT_A_content (A7-074/A7-141/A7-258). */
-    "ENg[66].q4", "ZHg[109].q5", "ZHg[151].q1"]);
+    "ENg[66].q4", "ZHg[109].q5", "ZHg[151].q1",
+    /* SUA 01/01 v333: +29 diff da duyet — goi 4 lua chon ngu phap Han (them lua chon thu 4 + sua o/why/q): 12 q-fix (TPg[0].q1, [4].q0, [6].q0, [8].q3, [21].q3, [33].q1, [57].q4, [58].q4, [69].q2, [73].q1, [76].q2, [82].q0) + 16 o-fix (TPg[19].q5, [41].q3, [45].q2, [58].q1, [63].q0, [70].q4, [71].q0, [72].q4, [74].q2, [74].q4, [77].q0, [77].q2, [77].q4, [78].q4, [92].q0, [94].q2) + 1 a-fix noi dung dap an (TPg[84].q2: '해'->'해야'); da kiem: backup == v332 o ca 29 key (probe_p1_verify29.js 29/29) */
+    "TPg[0].q1", "TPg[4].q0", "TPg[6].q0", "TPg[8].q3", "TPg[19].q5", "TPg[21].q3", "TPg[33].q1", "TPg[41].q3", "TPg[45].q2", "TPg[57].q4", "TPg[58].q1", "TPg[58].q4", "TPg[63].q0", "TPg[69].q2", "TPg[70].q4", "TPg[71].q0", "TPg[72].q4", "TPg[73].q1", "TPg[74].q2", "TPg[74].q4", "TPg[76].q2", "TPg[77].q0", "TPg[77].q2", "TPg[77].q4", "TPg[78].q4", "TPg[82].q0", "TPg[84].q2", "TPg[92].q0", "TPg[94].q2"]);
   keys.forEach(k => {
     if (isExcl(k)) return;
     // SUA v213: muc moi chi co o nhap (ENg[148], ZHg[157..180], TCg[34], TPg[128..129])
@@ -466,7 +468,7 @@ const draftSrc = {
     }
     diffN++; if (diffEx.length < 5) diffEx.push(k);
   });
-  check("P1 0-diff vs backup (tru 8 muc ZH + TP[16] da sua co chu dich; SUA v213: tru muc moi chi co o nhap + ZHg[112] viet lai; SUA 23/11 v244: tru 29 muc FIX doi chieu GF; SUA 29/11 v266: tru ENg[102] + 80 muc TC_READ + 120 muc TC_LISTEN doi 3->4 lua chon W4 theo ETS; SUA 29/11 v268: tru ZHg[12].q0 + ZHph[4].q5 + ZHph[6].q5 sua co chu dich): 0 khac; SUA 06/12 v285: + SUA 06/12 v285: tru 17 khoa quiz ZHg (v285-017 dau cau why) + 7 meta TPg (v285-057 +1 vi du/muc); SUA 07/12 v286: 78 diff da phan loai het — 9 fix da duyet (xem P1_FIX_204) + 65 SYS-7 them 1 lua chon 3->4 + 4 why-only SYS-1; chi dem diff ngoai 3 nhom nay; SUA 15/12 v302: +21 diff da duyet v302 (xem P1_FIX_204); SUA 31/12 v331: +2 diff da duyet — ZHg[24]/[28].meta vi du shì yī shì -> shì yi shì (diem 1/2); SUA 31/12 v332: +3 diff da duyet A7 (xem P1_FIX_204)", diffN === 0, "diff=" + diffN + " " + diffEx.join(", "));
+  check("P1 0-diff vs backup (tru 8 muc ZH + TP[16] da sua co chu dich; SUA v213: tru muc moi chi co o nhap + ZHg[112] viet lai; SUA 23/11 v244: tru 29 muc FIX doi chieu GF; SUA 29/11 v266: tru ENg[102] + 80 muc TC_READ + 120 muc TC_LISTEN doi 3->4 lua chon W4 theo ETS; SUA 29/11 v268: tru ZHg[12].q0 + ZHph[4].q5 + ZHph[6].q5 sua co chu dich): 0 khac; SUA 06/12 v285: + SUA 06/12 v285: tru 17 khoa quiz ZHg (v285-017 dau cau why) + 7 meta TPg (v285-057 +1 vi du/muc); SUA 07/12 v286: 78 diff da phan loai het — 9 fix da duyet (xem P1_FIX_204) + 65 SYS-7 them 1 lua chon 3->4 + 4 why-only SYS-1; chi dem diff ngoai 3 nhom nay; SUA 15/12 v302: +21 diff da duyet v302 (xem P1_FIX_204); SUA 31/12 v331: +2 diff da duyet — ZHg[24]/[28].meta vi du shì yī shì -> shì yi shì (diem 1/2); SUA 31/12 v332: +3 diff da duyet A7 (xem P1_FIX_204); SUA 01/01 v333: +29 diff da duyet (goi 4 lua chon, xem P1_FIX_204)", diffN === 0, "diff=" + diffN + " " + diffEx.join(", "));
   console.log("   (so key so sanh: " + keys.size + ", bo qua " + [...keys].filter(isExcl).length + " key thuoc muc da sua)");
   check("P2 ZHg[13] vi du dung 'tàidù' (V204-1) + ZHg[143] vi du dung 'shuì jiào' (V204-10)", JSON.stringify(ev(w, "ZH_GRAMMAR[13]")).indexOf("tàidù") >= 0 && JSON.stringify(ev(w, "ZH_GRAMMAR[143]")).indexOf("shuì jiào") >= 0);
 

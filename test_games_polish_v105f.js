@@ -34,8 +34,8 @@ function check(name, ok, extra) {
 function skipCheck(name, why) { skip++; console.log("SKIP " + name + " :: " + why); }
 
 /* ================= 0. Tĩnh: cache + màu hệ + nhánh lửa ================= */
-check("0.1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345",
-  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v345"') >= 0);
+check("0.1 sw.js CACHE_VERSION = ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346",
+  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v346"') >= 0);
 check("0.2 màu hệ đã chốt không đổi (Điện #8B5CF6, Lửa #F59E0B, Nước #0D9488)",
   rlSrc.indexOf('fire: { key: "fire", name: "Lửa", icon: "🔥", color: "#F59E0B"') >= 0
   && rlSrc.indexOf('water: { key: "water", name: "Nước", icon: "💧", color: "#0D9488"') >= 0

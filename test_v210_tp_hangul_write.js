@@ -242,7 +242,7 @@ check("D8 muc viet chu trong So loi sai TP co nut 'Ôn lại chữ' mo thang bai
 })());
 
 /* D9: cache + khong chuoi cam. */
-check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); D9a sw.js cache v345 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai (v345 tu v331, khong phai do v332); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v345"));
+check("SUA 27/12 v321: cache v333->v334 do dang bump sau v320 (sw.js dong bo live v334); D9a sw.js cache v346 (SUA 29/11 v268: v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai (v346 tu v332, khong phai do v333); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v346"));
 check("D9b khong co chuoi cam trong index.html + content-new.js", !/Wav2Vec2/i.test(fs.readFileSync(path.join(DIR, "index.html"), "utf8")) && !/Wav2Vec2/i.test(cnSrc));
 
 /* D10: ZH + luong chang TP nguyen ven. */

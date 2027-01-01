@@ -75,7 +75,7 @@ function cardText(key) {
 (async function () {
   check("app + 6 file g71 nap duoc (eval sach)", evalOk, evalErr);
   if (!evalOk) { console.log("TONG V150 GAME CARD RULES: " + pass + " PASS, " + fail + " FAIL / " + (pass + fail)); process.exit(1); }
-  check("cache v155 trong sw.js, het v154 (SUA v155 S18); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v345"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+  check("cache v155 trong sw.js, het v154 (SUA v155 S18); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v346"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 
   /* A. Dong luat khop luat that trong code game (doc truc tiep file g71). */
   check("A-go-luat-that", goSrc.indexOf("pickTypingWords(20)") >= 0 && goSrc.indexOf("hearts: 3") >= 0 && goSrc.indexOf("20 từ/lượt, 3 tim, +10/từ") >= 0, "20 tu/luot, 3 tim, +10/tu");
