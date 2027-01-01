@@ -164,9 +164,9 @@ check("E5 背包 co the o bo HSK5, pinyin bēibāo (SUA 28/12 v322 S1-ZH2: theo 
 // ---- (f) cache v243 (safe negative form) ----
 const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
 const nV244 = (swSrc.match(/ielts-cache-v244/g) || []).length;
-const nV343 = (swSrc.match(/ielts-cache-v347/g) || []).length;
-check("F sw.js CACHE_VERSION = ielts-cache-v347 (phu dinh an toan: v244 === 0 && v347 === 1); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: bump pin v340->v341 (am phu dinh v244 giu nguyen 0); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347",
-  swSrc.includes('"ielts-cache-v347"') && nV244 === 0 && nV343 === 1, "v244=" + nV244 + " v347=" + nV343);
+const nV343 = (swSrc.match(/ielts-cache-v348/g) || []).length;
+check("F sw.js CACHE_VERSION = ielts-cache-v348 (phu dinh an toan: v244 === 0 && v348 === 1); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: bump pin v340->v341 (am phu dinh v244 giu nguyen 0); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348",
+  swSrc.includes('"ielts-cache-v348"') && nV244 === 0 && nV343 === 1, "v244=" + nV244 + " v348=" + nV343);
 
 // ---- (g) migration ----
 check("G1 migrateZhFill243 ton tai tren window", typeof w.eval("migrateZhFill243") === "function");

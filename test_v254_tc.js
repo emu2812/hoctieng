@@ -113,7 +113,7 @@ check("Chẩn đoán PRON_DIAG_SETS.tc 20/20 mẫu (SUA 29/11 v266 W4 TC#16: 12 
 // ---------- 4. Nghe / Đọc / Hub ----------
 const li = get("TC_LISTEN");
 const lq = li.reduce((a, x) => a + (x.qs || []).length, 0);
-check("TC_LISTEN 240 mục (60/part × 4) / 480 câu (SUA 19/12 v308: 160/320->240/480; moi Part 60 bai, cau 60/60/180/180)", li.length === 240 && lq === 480, li.length + "/" + lq);
+check("SUA 01/01 v335: 240/480->242/486 do F4 +2 hoi thoai Part 3; TC_LISTEN 240 mục (60/part × 4) / 480 câu (SUA 19/12 v308: 160/320->240/480; moi Part 60 bai, cau 60/60/180/180)", li.length === 242 && lq === 486, li.length + "/" + lq);
 const rd = get("TC_READ");
 const rq = rd.reduce((a, x) => a + (x.qs || []).length, 0);
 check("TC_READ 241 mục / 849 câu (P5 60×1, P6 60×4, P7 121 bai/549 cau) (SUA 23/12 v315 F5c+F5c2: 194/614->241/849, P7 74/314->121/549 (+47 bo x 5 cau); SUA 20/12 v308 Dot B (integrator): 602->614 do G2-TC fix_05 them cau 5 cho 12 bo P7; SUA 19/12 v308: 130/406->194/602; P5/P6/P7 40/40/50->60/60/74 bai) (SUA 29/11 v266 W6: +4 bai Doc van hoa r126-r129, P7 46->50, 390->406 cau; SUA 28/11 v264: +6 bo P7 da van ban, moi bo 5 cau)", rd.length === 241 && rq === 849

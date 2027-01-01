@@ -30,7 +30,7 @@ w.speechSynthesis = { cancel() {}, speak() {}, getVoices() { return []; } };
 try { Object.defineProperty(w.navigator, "mediaDevices", { value: { getUserMedia: () => Promise.resolve({ getTracks: () => [{ stop() {} }] }) }, configurable: true }); } catch (e) {}
 w.eval(configSrc + "\n" + contentSrc + "\n" + contentNewSrc + "\n" + inlines.join("\n") + "\n;\n" + g71Src + "\n;window.__CONTENT = (typeof CONTENT !== 'undefined' ? CONTENT : null);");
 const C = w.__CONTENT;
-check("HARNESS eval xong, CONTENT co vocab (SUA 19/12 v308: 423->574 bo do Đợt A +151 bộ từ lõi EN; SUA 03/12 v276: 377 -> 421 bo, +44 bo EN C2 moi; SUA 20/11 v225: 329 -> 377 bo, +48 bo EN C2 moi); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280)", !!C && Array.isArray(C.vocab) && C.vocab.length === 574, "sets=" + (C && C.vocab && C.vocab.length));
+check("SUA 01/01 v335: 574->575 do +1 bo moi Octanove; HARNESS eval xong, CONTENT co vocab (SUA 19/12 v308: 423->574 bo do Đợt A +151 bộ từ lõi EN; SUA 03/12 v276: 377 -> 421 bo, +44 bo EN C2 moi; SUA 20/11 v225: 329 -> 377 bo, +48 bo EN C2 moi); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280)", !!C && Array.isArray(C.vocab) && C.vocab.length === 575, "sets=" + (C && C.vocab && C.vocab.length));
 
 function enCard(si, ci) { return ((C.vocab[si] || {}).cards || [])[ci]; }
 function tcCard(si, ci) { return (((w.TC_VOCAB || [])[si] || {}).cards || [])[ci]; }

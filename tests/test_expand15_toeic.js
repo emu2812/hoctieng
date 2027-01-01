@@ -32,8 +32,8 @@ const BANNED = ["VJsg658r_rw", "lOQZo57VCtg", "UKAd3wGYY1Q", "ju7JtM8Kugc", "quI
 const cnt = (arr, p) => arr.filter(x => x.part === p).length;
 const L = w.eval("__TCL"), R = w.eval("__TCR");
 {
-  check("TOEIC dot 15: TC_LISTEN tong 240 (P1:60, P2:60, P3:60, P4:60) (SUA 19/12 v308: 160->240, 40->60 moi Part) (SUA dot (c2): +60 bai)",
-    L.length === 240 && cnt(L, 1) === 60 && cnt(L, 2) === 60 && cnt(L, 3) === 60 && cnt(L, 4) === 60,
+  check("SUA 01/01 v335: TC_LISTEN 240->242 do F4 +2 hoi thoai Part 3 (P3 60->62); TOEIC dot 15: TC_LISTEN tong 242 (P1:60, P2:60, P3:62, P4:60) (SUA 19/12 v308: 160->240, 40->60 moi Part) (SUA dot (c2): +60 bai)",
+    L.length === 242 && cnt(L, 1) === 60 && cnt(L, 2) === 60 && cnt(L, 3) === 62 && cnt(L, 4) === 60,
     L.length + "/" + [1, 2, 3, 4].map(p => cnt(L, p)).join("/"));
   check("TOEIC dot 15: TC_READ tong 241 (P5:60, P6:60, P7:121) (SUA 23/12 v315 F5c/F5c2: +47 bai P7 da van ban, P7 74->121, tong 194->241; SUA 19/12 v308: 130->194, P5/P6 40->60, P7 50->74) (SUA dot (c2): +37 bai; SUA 28/11 v264: +6 bo P7 da van ban; SUA 29/11 v266 W6: +4 bai Doc van hoa r126-r129, P7 46->50)",
     R.length === 241 && cnt(R, 5) === 60 && cnt(R, 6) === 60 && cnt(R, 7) === 121,

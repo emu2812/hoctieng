@@ -76,9 +76,9 @@ check("B6 2 ghi chu nguon IPA charger/water bottle KHONG dua len the nguoi hoc",
   ev("T5_VOCAB.reduce(function(a,s){return a.concat(s.cards||[]);},[]).filter(function(c){return c.w==='charger'||c.w==='water bottle';}).every(function(c){return !c.note;})") === true);
 
 /* ---------- C. 4 track cu: so dem runtime khong doi ---------- */
-check("SUA 30/12 v330: EN 13.801->13.798 do xoa 3 the programer/programing/phenix (VC-TC); SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; C1 EN van 574 bo / 13.798 the (SUA 19/12 v308: A2 +151 bo EN, 423/8.552->574/13.783; SUA W1-INT v315: W1-G them 1 the speciality -> 13.784; cam dong CONTENT.vocab)",
-  ev("__C.vocab.length") === 574 &&
-  ev("__C.vocab.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 13806,
+check("SUA 01/01 v335: 574->575, 13806->13821 do +1 bo/+15 the moi Octanove; SUA 30/12 v330: EN 13.801->13.798 do xoa 3 the programer/programing/phenix (VC-TC); SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; C1 EN van 574 bo / 13.798 the (SUA 19/12 v308: A2 +151 bo EN, 423/8.552->574/13.783; SUA W1-INT v315: W1-G them 1 the speciality -> 13.784; cam dong CONTENT.vocab)",
+  ev("__C.vocab.length") === 575 &&
+  ev("__C.vocab.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 13821,
   "bo=" + ev("__C.vocab.length") + " the=" + ev("__C.vocab.reduce(function(n,s){return n+(s.cards||[]).length;},0)"));
 check("SUA 31/12 v332: 14355->14400 do +45 the moi A12 (ZH); SUA 31/12 v331: 14351->14355 (+4 the moi); SUA 30/12 v328: 14346->14351 (+5 the moi); C2 ZH 561 bo / 14.346 the (SUA 19/12 v308: A1e +1 the 凳子, 9649->14346; SUA 14/12 v301 DU-C-13: +2 thẻ 一千 HSK1 / 一万 HSK2, 9647->9649)", ev("__C.zhVocab.length") === 561 && /* SUA 29/12 v327: HSK7 */
   ev("__C.zhVocab.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 14400); /* SUA 29/12 v327: HSK7 */
@@ -143,8 +143,8 @@ check("F5 tieu de trang t5 = 'Lớp IELTS 0–3' (nhanh R10)",
   ev("state.track='t5'; state.trackChosen=true; render(); document.title") === "Lớp IELTS 0–3 — Bản mới");
 
 /* ---------- G. Cache: DA bump v305 ---------- */
-check("G1 sw.js CACHE_VERSION ielts-cache-v347 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228); SUA 29/12 v326 W2-L6: pin v338->v339 (theo sw.js main, QT-36); SUA 30/12 v328: pin v340->v341 (theo sw.js main, QT-36); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347",
-  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v347"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+check("G1 sw.js CACHE_VERSION ielts-cache-v348 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228); SUA 29/12 v326 W2-L6: pin v338->v339 (theo sw.js main, QT-36); SUA 30/12 v328: pin v340->v341 (theo sw.js main, QT-36); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348",
+  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v348"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 check("G2 CACHE_ASSETS co track5-pic.js + 3 anh track5",
   swSrc.indexOf('"track5-pic.js"') >= 0 && swSrc.indexOf('"assets/track5/t5-room.png"') >= 0 &&
   swSrc.indexOf('"assets/track5/t5-prepositions.png"') >= 0 && swSrc.indexOf('"assets/track5/t5-clothes.png"') >= 0);

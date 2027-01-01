@@ -60,7 +60,7 @@ check("W1G-A6 the cu 0 diphthong tam that ɪə/ʊə/eə", oldCentr === 0, "centr
 
 let enTotal = 0;
 C.vocab.forEach(function (s) { enTotal += (s.cards || []).length; });
-check("SUA 31/12 v332: 13798->13806 do +8 the moi A12 (EN); SUA 30/12 v330: 13.801->13.798 do xoa 3 the programer/programing/phenix (VC-TC); SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; W1G-B1 EN 574 bo / 13.798 the", C.vocab.length === 574 && enTotal === 13806, "sets=" + C.vocab.length + " cards=" + enTotal);
+check("SUA 01/01 v335: 574->575, 13806->13821 do +1 bo/+15 the moi Octanove; SUA 31/12 v332: 13798->13806 do +8 the moi A12 (EN); SUA 30/12 v330: 13.801->13.798 do xoa 3 the programer/programing/phenix (VC-TC); SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; SUA 23/12 v315 F5a: 13.784->13.785 do +1 the recess bo 53; W1G-B1 EN 574 bo / 13.798 the", C.vocab.length === 575 && enTotal === 13821, "sets=" + C.vocab.length + " cards=" + enTotal);
 
 function enCard(si, ci) { return ((C.vocab[si] || {}).cards || [])[ci]; }
 const SP = [

@@ -45,7 +45,7 @@ const w = loadWindow();
 const C = w.__TEST_CONTENT;
 
 /* 0. Số liệu cũ không đổi */
-check("baseline vocab 574 bộ (SUA 19/12 v308: 423->574 do Đợt A +151 bộ từ lõi EN; SUA 15/12 v303 L-08: 422->423 do +1 bo phu 422; SUA 17/11 v213: +6 bộ Band 0; SUA 20/11 v225: +48 bộ EN C2 mới; SUA 03/12 v276: +44 bộ EN C2 mới); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280)", C.vocab.length === 574, C.vocab.length);
+check("baseline vocab 575 bộ (SUA 01/01 v335: 574->575 do fix-en +1 bo Octanove; SUA 19/12 v308: 423->574 do Đợt A +151 bộ từ lõi EN; SUA 15/12 v303 L-08: 422->423 do +1 bo phu 422; SUA 17/11 v213: +6 bộ Band 0; SUA 20/11 v225: +48 bộ EN C2 mới; SUA 03/12 v276: +44 bộ EN C2 mới); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280)", C.vocab.length === 575, C.vocab.length);
 check("baseline nghe dài 174 (SUA 19/12 v308: 164->174 do +10 bộ Nghe dài C2; SUA 05/12 v284: LP 156->164 do +8 bo S4; SUA 28/11 v266 W1: +8 bo completion, 136->144; SUA 28/11 v265: +6 bo labelling; SUA 05/12 v282: LP 146->156 do V5+L4 +2 bo diagram + L1 +8 bo S1)", C.listeningPlus.length === 174, C.listeningPlus.length);
 check("baseline đọc 204 (SUA 19/12 v308: 194->204 do +10 bài Đọc C2; SUA 14/12 v301 DU-EN-08: +3 bài đọc Band 5,0 (read:191-193), 191->194; SUA 05/12 v284: 186->187 do +1 bai van hoa tranh luan; SUA 29/11 v266: 169->186, +13 W1 +4 van hoa W6); SUA 06/12 v285: Doc +4 bai van hoa v285-012", C.reading.length === 204, C.reading.length);
 check("baseline nói 178 (SUA 19/12 v308: 168->178 do +10 bài Nói C2; SUA 05/12 v284: 163->164 do +1 bai Noi van hoa tranh luan; SUA 29/11 v266 W6: +4 bai Noi van hoa, 159->163); SUA 06/12 v285: Noi +4 bai van hoa v285-012", C.speaking.length === 178, C.speaking.length);

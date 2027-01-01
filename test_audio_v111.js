@@ -77,7 +77,7 @@ let evalOk = true, evalErr = "";
 try { w.eval(configSrc + "\n" + contentSrc + "\n" + contentNewSrc + "\n" + inlines.join("\n") + "\n" + g71Src.join("\n")); }
 catch (e) { evalOk = false; evalErr = e.message; }
 check("app + 6 file g71 nap duoc (eval sach)", evalOk, evalErr);
-check("K8 sw.js CACHE_VERSION van ielts-cache-v333 (parent bump len v111 khi day); SUA 26/12 v319: cache v331->v332; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", swSrc.includes('CACHE_VERSION = "ielts-cache-v347"'));
+check("K8 sw.js CACHE_VERSION van ielts-cache-v333 (parent bump len v111 khi day); SUA 26/12 v319: cache v331->v332; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", swSrc.includes('CACHE_VERSION = "ielts-cache-v348"'));
 console.log("INFO parent can them vao CACHE_ASSETS khi bump: " + (swSrc.includes("nhac-rung.mp3") ? "DA CO nhac-rung.mp3" : "CHUA CO — nho them assets/audio/nhac-rung.mp3"));
 
 (async function main() {
