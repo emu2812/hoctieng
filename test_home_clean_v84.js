@@ -52,7 +52,7 @@ function loadWindow() {
 }
 
 /* ---- A. CSS: luật v82 đã gỡ, stretch đã diệt, khung cũ ZH/TC/TP còn ---- */
-check("A1 sw.js CACHE_VERSION đã lên v86 (SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", swSrc.indexOf("ielts-cache-v347") >= 0);
+check("A1 sw.js CACHE_VERSION đã lên v86 (SUA 05/11 v86: bump cache v85 -> v86); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", swSrc.indexOf("ielts-cache-v348") >= 0);
 check("A2 không còn chuỗi bento-hub-en trong index.html (CSS + JS)", htmlSrc.indexOf("bento-hub-en") < 0);
 check("A3 .bento-hub có align-items:start (diệt stretch, ô chỉ cao bằng nội dung)",
   htmlSrc.indexOf(".bento-hub{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin:16px 0;align-items:start}") >= 0);

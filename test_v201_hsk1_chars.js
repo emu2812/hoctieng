@@ -324,6 +324,15 @@ const V333_MAP = new Map(V333_FIX.pairs);
    Dung cho stripV334 (xem truoc stripV315F5b). */
 const V334_FIX = JSON.parse(fs.readFileSync(path.join(DIR, "v334_fix_v201.json"), "utf8"));
 const V334_PAIRS = V334_FIX.pairs.map(function (p, i) { return [p[0], p[1], V334_FIX.counts[i]]; });
+/* SUA 01/01 v335: + V335_FIX (v335_fix_v201.json, 35 cap: 29 statement var array
+   fix-en serialize lai -> dang cu v334 + 4 push don "Van hoa cong so" serialize
+   lai -> dang cu + 2 insert moi (push F4 +2 hoi thoai, push Octanove +1 bo 15 the)
+   -> "", sinh tu scratch-v335/apply/build_v335_strip_map.js — khong go tay;
+   doi chieu tung cap voi file that (moi new dung 1 lan trong file v335, 0 lan
+   trong file v334; moi old dung 1 lan trong file v334, 0 lan trong file v335;
+   proof: strip file da ap -> byte-identical voi file v334). Dung cho stripV335. */
+const V335_FIX = JSON.parse(fs.readFileSync(path.join(DIR, "v335_fix_v201.json"), "utf8"));
+const V335_PAIRS = V335_FIX.pairs.map(function (p, i) { return [p[0], p[1], V335_FIX.counts[i]]; });
 const mergeLog = JSON.parse(fs.readFileSync(path.join(DIR, "hsk6_merge_log.json"), "utf8"));
 /* SUA 09/12 v287 (v202): tap note L14 (1.617 note "Phân biệt: ", op note trong l14_edits_v287.json) de strip
    dung ghi chu append vao use — ca dang tho (") va dang escape (\") trong dong rest (6 note co dau "). */
@@ -2068,7 +2077,43 @@ const stripV266 = (lines) => {
   return out;
 };
 
-const bl202 = stripV264(stripV330Bak(stripV248zhVideos(stripV255(stripV244(stripV214Bak(stripV216Bak(backup202txt.split("\n"))))))), cl202 = stripV264(stripV248zhVideos(stripV252(stripV255(stripV244(stripV242(stripV237(stripV236(stripV235(stripV226(stripV225(stripV329(stripV330(stripV327(stripV218(stripV213(stripV212ins(stripV210ins(stripV208ins(stripV207ins(stripV204ins(stripV203(stripV214Cur(stripV331(stripV216Cur(stripV318CEFRJ(stripV231Fill(cnSrc.split("\n")))))))))))))))))))))))))))));
+/* SUA 01/01 v335: + stripV335 — chuan hoa fix-en ve dang v334.
+   apply_fixes.js serialize lai toan bo array TC_LISTEN/TC_READ/mock (moi item
+   thanh 1 dong dai) nen file doi 1.226 dong / 18 hunk so voi v334; stripV308C3
+   va restDiff theo vi tri khong chiu duoc. 35 cap = TOAN BO statement var
+   array (29) + 4 push don + 2 insert moi (F4, Octanove) -> "". Cap vang mat
+   thi BO QUA (theo mau stripV334). Tong thay ky vong: 0 o phia backup (no-op
+   — da kiem: khong chuoi new nao trong 35 cap co trong backup-v201-pre) hoac
+   35 o phia current. Thay theo thu tu dai -> ngan nhu proof cua builder
+   (build_v335_strip_map.js).
+   DAT O DAY (truoc chuoi pre-chain dong 2080), KHONG chi trong chuoi dong
+   5212: stripV264(b) go 10 muc P6 theo title bang cach xoa DONG chua title
+   (start = dong title neu dong do co '{'); o dang v335 ca array TC_READ /
+   TC_READ_EXPAND / TC_READ_EXPAND15 chi la 1 dong nen no xoa tron ca array
+   (da do bang bisect: sau stripV264 thi TC_READ/EXP/C1 deu false). Vi vay
+   stripV335 PHAI chay TRUOC stripV264 — o trong cung chuoi pre-chain (ca 2
+   phia bl202/cl202) — de moi strip sau thay dung text v334. Loi goi stripV335
+   trong chuoi dong 5212 (trong stripV315P2) luc do la no-op (n=0) — giu lam
+   luoi an toan neu thu tu pre-chain doi. */
+const stripV335 = (lines) => {
+  let txt = lines.join("\n");
+  let n = 0;
+  const pending = [];
+  for (const [nw, old, cnt] of V335_PAIRS) {
+    const c = txt.split(nw).length - 1;
+    if (c === 0) continue; // vang mat: bo qua (phia backup)
+    if (c !== cnt) throw new Error("stripV335: " + nw.slice(0, 50) + " tim thay " + c + ", ky vong " + cnt);
+    pending.push([nw, old]);
+    n += c;
+  }
+  if (n === 0) return lines; // phia backup: khong co dang moi
+  if (n !== 35) throw new Error("stripV335: tong thay " + n + ", ky vong 35 hoac 0 (phia backup)");
+  pending.sort((a, b) => b[0].length - a[0].length); // dai -> ngan, nhu proof cua builder
+  for (const [nw, old] of pending) txt = txt.split(nw).join(old);
+  return txt.split("\n");
+};
+
+const bl202 = stripV264(stripV330Bak(stripV248zhVideos(stripV255(stripV244(stripV214Bak(stripV216Bak(stripV335(backup202txt.split("\n")))))))), cl202 = stripV264(stripV248zhVideos(stripV252(stripV255(stripV244(stripV242(stripV237(stripV236(stripV235(stripV226(stripV225(stripV329(stripV330(stripV327(stripV218(stripV213(stripV212ins(stripV210ins(stripV208ins(stripV207ins(stripV204ins(stripV203(stripV214Cur(stripV331(stripV216Cur(stripV318CEFRJ(stripV231Fill(stripV335(cnSrc.split("\n"))))))))))))))))))))))))))))));
 /* SUA 26/11 v257: 8 muc ngu phap TC bi FIX/lam day (5 SAI idx 23/24/25/32/33 +
    3 muc lam day idx 1/3/8 — noi dung da kiem o probe v257 test_v257_tc_grammar.js
    25/0). Loai theo DANH TINH muc (name), khong theo so dong; ten chi xuat hien
@@ -5040,6 +5085,7 @@ const stripV334 = (lines) => {
   return txt.split("\n");
 };
 
+
 const stripV315F5b = (lines) => {
   if (!lines.some(function (L) { return L.indexOf("/* v315 F5b P2-S2-13") >= 0; })) return lines;
   var txt = lines.join("\n");
@@ -5171,7 +5217,7 @@ const stripV315F5b = (lines) => {
   return txt.split("\n");
 };
 
-const bl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV334(stripV333(stripV315P2(bl202)))))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268))), cl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV334(stripV333(stripV315P2(cl202)))))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268)));
+const bl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV334(stripV333(stripV315P2(stripV335(bl202))))))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268))), cl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV334(stripV333(stripV315P2(stripV335(cl202))))))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268)));
 /* SUA 20/12 v308 Dot B (G4): boc stripV308 NGOAI CUNG — go noi dung Dot A + khoi VIDEO_GUIDE cua G4; tren BAK no-op. */
 /* SUA 21/12 v311: boc stripV311 NGOAI CUNG (ngoai stripV310) — xem header stripV311. */
 
@@ -5581,7 +5627,7 @@ check("v202 chi doi gia tri r/ipa/pinyin (khong doi dong nao khac so voi backup-
 
 /* ---- (d) use/err cộng dồn không đổi ---- */
 function countUseErrAll(cards) { return cards.filter(c => c.use && c.err).length; }
-check("SUA 31/12 v332: 13798->13806 (+8 the EN A-vocab); SUA 30/12 v330: 13.801->13.798 do xoa 3 the programer/programing/phenix (VC-TC); SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; EN use+err toàn kho vẫn 13806; SUA 24/12 v316: 8717 -> 13785 do WR-EN dien use/err cho 5.068 the (sau EN 13.785/13.785); SUA 23/12 v315 F5a: 8716->8717 do +1 the 'recess' bo 53 co use+err; SUA W1-INT v315: 8715->8716 do W1-G them 1 the 'speciality' co use+err; SUA 19/12 v308: 3484->8715 (do that jsdom; A4 them use+err the EN) (SUA 07/12 v286: 2476->2477 do dedup 4b (gains 46 - losses 45 = +1, xem test_v197); SUA 05/12 v284: 2463->2474 do +11 the EN moi co use+err; SUA 04/12 v280: +20 the so dem moi -> 2463; SUA 03/12 v276: +903 the C2 moi -> 2443; SUA 17/11 v213: 412 -> 532, +120 the Band 0 moi; SUA 20/11 v225-fix: +950 the C2 moi -> 1482; SUA 28/11 v266 W1: +70 the moi -> 1540); SUA 06/12 v285: EN +2 the co use+err bo 421; SUA 14/12 v301 WR-EN: +11 the sau co use+err tren load cua test nay (content.js standalone cu + content-new.js moi: 4 sua truc tiep + 7 the DOT3/T-V6 patch vi tri) -> 2488; SUA 18/12 v306: 2488->3484 (do +1000 the WR v301; do lai bang scratch-v306/probe_useerr.js = 3484)", countUseErrAll(allCards(C.vocab)) === 13806, "đếm được " + countUseErrAll(allCards(C.vocab)));
+check("SUA 01/01 v335: 13806->13821 do +15 the moi Octanove; SUA 31/12 v332: 13798->13806 (+8 the EN A-vocab); SUA 30/12 v330: 13.801->13.798 do xoa 3 the programer/programing/phenix (VC-TC); SUA 26/12 v320: 13.800->13.801 do +1 the minster; SUA 25/12 v317 doi chieu: 13785->13800 do +15 the CEFR-J v1.6; EN use+err toàn kho vẫn 13806; SUA 24/12 v316: 8717 -> 13785 do WR-EN dien use/err cho 5.068 the (sau EN 13.785/13.785); SUA 23/12 v315 F5a: 8716->8717 do +1 the 'recess' bo 53 co use+err; SUA W1-INT v315: 8715->8716 do W1-G them 1 the 'speciality' co use+err; SUA 19/12 v308: 3484->8715 (do that jsdom; A4 them use+err the EN) (SUA 07/12 v286: 2476->2477 do dedup 4b (gains 46 - losses 45 = +1, xem test_v197); SUA 05/12 v284: 2463->2474 do +11 the EN moi co use+err; SUA 04/12 v280: +20 the so dem moi -> 2463; SUA 03/12 v276: +903 the C2 moi -> 2443; SUA 17/11 v213: 412 -> 532, +120 the Band 0 moi; SUA 20/11 v225-fix: +950 the C2 moi -> 1482; SUA 28/11 v266 W1: +70 the moi -> 1540); SUA 06/12 v285: EN +2 the co use+err bo 421; SUA 14/12 v301 WR-EN: +11 the sau co use+err tren load cua test nay (content.js standalone cu + content-new.js moi: 4 sua truc tiep + 7 the DOT3/T-V6 patch vi tri) -> 2488; SUA 18/12 v306: 2488->3484 (do +1000 the WR v301; do lai bang scratch-v306/probe_useerr.js = 3484)", countUseErrAll(allCards(C.vocab)) === 13821, "đếm được " + countUseErrAll(allCards(C.vocab)));
 check("SUA 31/12 v332: 14309->14354 (+45 the ZH A-vocab); SUA 31/12 v331: 14305->14309 (+4 the moi diem 5 deu co use+err); SUA 30/12 v328: use+err 14300->14305 (+5 the moi deu co use+err); ZH use+err toàn kho vẫn 14354; SUA 24/12 v316: 6014 -> 9650 do WR-ZH dien use/err cho 3.636 the (sau ZH 9.650/9.650); SUA 19/12 v308: 6013->6014 (+1 the 凳子 co use+err, A1e) (SUA 23/11 v243: +842 the doi chieu nghia GF -> 5008; SUA 21/11 v231: +266 the lap -> 4166; SUA v216 (1): dedup HSK1-5, P-block remap 395 -> 360; SUA 18/11 v219: +280 the HSK1 moi -> 640; SUA 19/11 v220: +528 the HSK2 moi -> 1168; SUA 19/11 v221: +675 the HSK3 moi -> 1843; SUA 19/11 v222: +722 the HSK4 moi -> 2565; SUA 19/11 v223: +844 the HSK5 moi -> 3409; SUA 19/11 v224: +451 the HSK6 moi -> 3900); SUA 04/12 v280: use/err ZH 5008/5009->5010/5011; SUA 06/12 v285: ZH +1 the 第一 co use+err; SUA 14/12 v301 WR-ZH + DU-C-13: +1000 the sau WR-ZH + 2 the moi 一千/一万 co use+err -> 6013", countUseErrAll(allCards(C.zhVocab)) === 14354, "đếm được " + countUseErrAll(allCards(C.zhVocab))); /* SUA 29/12 v327: HSK7 */
 check("SUA 26/12 v320: 6.227->6.228 do +1 the tour (V-US9); TC use+err toàn kho vẫn 6228; SUA 24/12 v316: 3411 -> 6227 do WR-TC dien use/err cho 2.816 the (sau TC 6.227/6.227); SUA 23/12 v315 F5a: 3410->3411 do +1 the 'railway' bo 389 co use+err; SUA 20/12 v308 Đợt C C2: 3338->3410 do +72 thẻ mới đều có use+err; SUA 20/12 v308 Dot B (integrator): 3681->3338 do xoa 343 the trung deu co use+err, do lai runtime use&&err=3338; SUA 19/12 v308: 2657->3681 (do that jsdom; A4 them use+err the TC) (SUA 05/12 v284: 1652->1656 do +4 the TC moi co use+err; SUA 04/12 v281: 1646->1652 do +6 the so thu tu TC 14-19 v281; SUA 04/12 v280: +51 the so dem moi -> 1646; SUA 23/11 v242: 1539 + 56 the moi Barron's 600; SUA 22/11 v236: 925 + 614 the moi ETS/IIBC; SUA 22/11 v235: 725 + 200 the moi ETS/IIBC; SUA 20/11 v226: 300 + 425 the moi); SUA 06/12 v285: TC +2 the stack/dozen co use+err; SUA 14/12 v301 WR-TC: +999 the sau (bo idx 356 straw theo QT-28) -> 2657", countUseErrAll(allCards(w.__TC)) === 6228, "đếm được " + countUseErrAll(allCards(w.__TC)));
 check("SUA 31/12 v332: 10373->10378 (+5 the TP A-vocab); TP use+err toàn kho vẫn 10378; SUA 24/12 v316: 4639 -> 10373 do WR-TP dien use/err cho 6.734 the (sau TP 10.373/10.373); SUA 19/12 v308: 1311->4639 (do that jsdom; A4 them use+err the TP) (SUA 05/12 v284: 300->311 do +11 the so thu tu TP moi co use+err; SUA 14/12 v301 WR-TP: +1000 the sau -> 1311)", countUseErrAll(allCards(w.__TP)) === 10378, "đếm được " + countUseErrAll(allCards(w.__TP)));
@@ -5602,7 +5648,7 @@ t = appTxt(w);
 check("ZH kiểm tra nhanh set 36 hiện tổng /24 (SUA 23/11 v243: +1 the; SUA 21/11 v231: bo cu 38 -> bo moi 36 sau gop v230)", t.includes("/24"));
 
 /* ---- (f)+(g) cache + chuỗi cấm ---- */
-check("sw.js cache v347 (SUA 30/12 v328: pin v340->v341 (theo sw.js main, QT-36); SUA v268: bump cache v267 -> v268; SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263); SUA 04/12 v281: cache v280->v281; SUA 05/12 v282: cache v281->v282; SUA 05/12 v283: cache v282->v283; SUA 05/12 v284: cache v283->v284; SUA 11/12 v294: cache v293->v294; SUA 29/12 v326: pin v338->v339 (theo sw.js main, QT-36); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", swSrc.includes("ielts-cache-v347"), "");
+check("sw.js cache v348 (SUA 30/12 v328: pin v340->v341 (theo sw.js main, QT-36); SUA v268: bump cache v267 -> v268; SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263); SUA 04/12 v281: cache v280->v281; SUA 05/12 v282: cache v281->v282; SUA 05/12 v283: cache v282->v283; SUA 05/12 v284: cache v283->v284; SUA 11/12 v294: cache v293->v294; SUA 29/12 v326: pin v338->v339 (theo sw.js main, QT-36); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", swSrc.includes("ielts-cache-v348"), "");
 check("Wav2Vec2 = 0 (index)", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (content-new)", (cnSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (sw)", (swSrc.match(/Wav2Vec2/g) || []).length === 0);

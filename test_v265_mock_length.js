@@ -182,7 +182,7 @@ check("Labelling: khop file checked (q/dap an theo chu, khong so why — U7 co t
 }));
 
 // ---------- 6. Cache ----------
-check("sw.js: cache v269; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", swSrc.includes('CACHE_VERSION = "ielts-cache-v347"'), (swSrc.match(/CACHE_VERSION = "([^"]+)"/) || [])[1]);
+check("sw.js: cache v269; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", swSrc.includes('CACHE_VERSION = "ielts-cache-v348"'), (swSrc.match(/CACHE_VERSION = "([^"]+)"/) || [])[1]);
 // BAY bump cache (v227+v228): assert phu dinh nay chi dung cho v267 — khi bump len v268,
 // SUA 01/12 v269: check duoi da sua tay "ielts-cache-v266" thanh "ielts-cache-v273" (bo qua v267 — dot v268 quen sua tay theo ghi chu cu).
 check("sw.js: khong con v268; SUA 11/12 v294: cache v293->v294", !swSrc.includes("ielts-cache-v304\"")); /* SUA 01/12 v269: sua tay "ielts-cache-v266" thanh "ielts-cache-v273" (ghi chu cu bao sua len v267, dot v268 quen sua; tu nay dong nay chua chuoi v268 nen script bump hang loat se tu sua o dot sau) */

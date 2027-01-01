@@ -43,7 +43,7 @@ function openG5(w) { ["G3", "G5"].forEach(function (g6) { const c = w.document.q
 const C = w.__TEST_CONTENT;
 
 /* 0. Baseline không đổi + tab Luyện tập vẫn đúng 1 nút chính */
-check("baseline vocab 574 bộ (SUA 19/12 v308: 423->574 do Đợt A +151 bộ từ lõi EN; SUA 15/12 v303 L-08: 422->423 do +1 bo phu 422; SUA 17/11 v213: +6 bộ Band 0; SUA 20/11 v225: +48 bộ EN C2 mới; SUA 03/12 v276: +44 bộ EN C2 mới); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280)", C.vocab.length === 574);
+check("baseline vocab 575 bộ (SUA 01/01 v335: 574->575 do fix-en +1 bo Octanove; SUA 19/12 v308: 423->574 do Đợt A +151 bộ từ lõi EN; SUA 15/12 v303 L-08: 422->423 do +1 bo phu 422; SUA 17/11 v213: +6 bộ Band 0; SUA 20/11 v225: +48 bộ EN C2 mới; SUA 03/12 v276: +44 bộ EN C2 mới); SUA 04/12 v280: EN 421/8559->422/8579 (+1 bo so dem v280)", C.vocab.length === 575);
 w.eval("go('practice')");
 openG5(w);
 const prims = qa(w, "#app .btn-primary");

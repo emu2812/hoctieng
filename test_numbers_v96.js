@@ -386,7 +386,7 @@ function sectionByH3(w, h3txt) {
 }
 
 /* ---- 16. Cache bump ---- */
-check("16 sw.js CACHE_VERSION len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 GA-fix: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v347"') >= 0);
+check("16 sw.js CACHE_VERSION len ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 GA-fix: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v348"') >= 0);
 
 console.log("\nTONG NUMBERS v96: " + pass + " PASS, " + fail + " FAIL");
 if (failures.length) console.log("FAILURES: " + failures.join(" | "));

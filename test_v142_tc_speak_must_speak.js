@@ -57,8 +57,8 @@ const TP_STATE = { entrySkipped: true, track: "tp", trackChosen: true, xp: 0, pr
     idx.indexOf('id="tcSpeakRead"') >= 0 && idx.indexOf('id="tpSpeakRead"') >= 0);
   check("A4-co cua mien doc to cho may khong mic / khong SR (noMicGate, 2 cho)",
     (idx.match(/function noMicGate\(\)/g) || []).length === 2 && idx.indexOf("mrNoMic() || !srAvail()") >= 0);
-  check("A5-cache sw.js la ielts-cache-v333, het v141; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347",
-    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v347"') >= 0 && fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("ielts-cache-v304") < 0);
+  check("A5-cache sw.js la ielts-cache-v333, het v141; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348",
+    fs.readFileSync(DIR + "/sw.js", "utf8").indexOf('CACHE_VERSION = "ielts-cache-v348"') >= 0 && fs.readFileSync(DIR + "/sw.js", "utf8").indexOf("ielts-cache-v304") < 0);
   check("A6-co nut phu 'Bỏ qua đọc to' o ca 2 man (tcSpeakSkip + tpSpeakSkip, v274)",
     idx.indexOf('id="tcSpeakSkip"') >= 0 && idx.indexOf('id="tpSpeakSkip"') >= 0);
   check("A7-freshState co map ghi nhan bo qua doc to (tcSpeakSkip + tpSpeakSkip, v274)",
