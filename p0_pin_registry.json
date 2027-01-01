@@ -439,7 +439,7 @@
    "anchor": "TC_?VOCAB|tcCards|__TCV"
   },
   "vocab_cards.tp": {
-   "current": 14268,
+   "current": 14270,
    "label": "So the tu vung TP",
    "old": [
     4865,
@@ -447,7 +447,8 @@
     8896,
     8916,
     10373,
-    14263
+    14263,
+    14268
    ],
    "source": "vm",
    "anchor": "TP_?VOCAB|tpCards"
