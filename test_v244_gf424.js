@@ -116,10 +116,10 @@ check("D9 v218-l3-14 rule khong con goi sai nhan AA", !/dạng AA \(一个一个
 
 // ---- (e) cache ----
 const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
-const nV343 = (swSrc.match(/ielts-cache-v351/g) || []).length;
+const nV343 = (swSrc.match(/ielts-cache-v352/g) || []).length;
 const nV267 = (swSrc.match(/ielts-cache-v304/g) || []).length;
-check("E sw.js CACHE_VERSION = ielts-cache-v351 (phu dinh an toan: v304 === 0 && v351 === 1; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: bump pin v340->v341 (am phu dinh v304 giu nguyen 0); SUA 30/12 v329: bump pin v341->v342 (am phu dinh v304 giu nguyen 0); SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351",
-  swSrc.includes('"ielts-cache-v351"') && nV267 === 0 && nV343 === 1, "v304=" + nV267 + " v350=" + nV343);
+check("E sw.js CACHE_VERSION = ielts-cache-v352 (phu dinh an toan: v304 === 0 && v351 === 1; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: bump pin v340->v341 (am phu dinh v304 giu nguyen 0); SUA 30/12 v329: bump pin v341->v342 (am phu dinh v304 giu nguyen 0); SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352",
+  swSrc.includes('"ielts-cache-v352"') && nV267 === 0 && nV343 === 1, "v304=" + nV267 + " v350=" + nV343);
 
 console.log("TONG V244: " + pass + " PASS, " + fail + " FAIL");
 process.exit(fail ? 1 : 0);

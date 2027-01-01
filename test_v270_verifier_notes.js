@@ -51,32 +51,32 @@ check("nap khong loi", !w.__evalErr, w.__evalErr);
 
 /* ---------- (a) nhãn check cache khớp điều kiện thật ---------- */
 const LABEL_FIXES = [
-  ["test_v266_cross.js", "0 lần v304, đúng 1 lần v351", "0 lần v268, đúng 1 lần v269"],
+  ["test_v266_cross.js", "0 lần v304, đúng 1 lần v352", "0 lần v268, đúng 1 lần v269"],
   ["test_v266_en.js", "0 lần v268, đúng 1 lần v269", "0 lần v267, đúng 1 lần v268"],
   ["test_v266_tc.js", "0 lần v280, đúng 1 lần v281", "0 lần v268, đúng 1 lần v269"], /* SUA 04/12 v281: nhan doi theo bump cache v281 (worker pin v281 doi nhan C0b) */
   ["test_v266_tc_dedup.js", "0 lần v280, đúng 1 lần v281", "0 lần v268, đúng 1 lần v269"], /* SUA 04/12 v281: nhan doi theo bump cache v281 (worker pin v281 doi nhan C0b) */
   ["test_v266_tp.js", "0 lần v280, đúng 1 lần v281", "0 lần v268, đúng 1 lần v269"], /* SUA 04/12 v281: nhan doi theo bump cache v281 (worker noi dung v281 doi nhan C0b) */
-  ["test_v228_zh_stroke_video.js", "chi co 1 ten cache v351 (khong con v340)", "chi co 1 ten cache v269 (khong con v268)"],
-  ["test_v229_zh_stroke_data.js", "chi co 1 ten cache v351 (khong con v340)", "chi co 1 ten cache v269 (khong con v268)"],
-  ["test_v230_zh_merge.js", "chi co 1 ten cache v351 (khong con v304)", "chi co 1 ten cache v269 (khong con v268)"],
-  ["test_v231_zh_fill.js", "chi co 1 ten cache v351 (khong con v304)", "chi co 1 ten cache v269 (khong con v268)"],
-  ["test_v232_zh_accuracy.js", "chi co 1 ten cache v351 (khong con v340)", "chi co 1 ten cache v269 (khong con v268)"],
-  ["test_v234_listen_hub.js", "v340===0 && v351===1", "v268===0 && v269===1"],
+  ["test_v228_zh_stroke_video.js", "chi co 1 ten cache v352 (khong con v340)", "chi co 1 ten cache v269 (khong con v268)"],
+  ["test_v229_zh_stroke_data.js", "chi co 1 ten cache v352 (khong con v340)", "chi co 1 ten cache v269 (khong con v268)"],
+  ["test_v230_zh_merge.js", "chi co 1 ten cache v352 (khong con v304)", "chi co 1 ten cache v269 (khong con v268)"],
+  ["test_v231_zh_fill.js", "chi co 1 ten cache v352 (khong con v304)", "chi co 1 ten cache v269 (khong con v268)"],
+  ["test_v232_zh_accuracy.js", "chi co 1 ten cache v352 (khong con v340)", "chi co 1 ten cache v269 (khong con v268)"],
+  ["test_v234_listen_hub.js", "v340===0 && v352===1", "v268===0 && v269===1"],
   ["test_v235_toeic_200.js", "v280 === 0 && v281 === 1", "v268 === 0 && v269 === 1"], /* SUA 04/12 v281: nhan doi theo bump cache v281 (worker pin v281 doi nhan E1) */
   ["test_v236_toeic_615.js", "v280 === 0 && v281 === 1", "v268 === 0 && v269 === 1"], /* SUA 04/12 v281: nhan doi theo bump cache v281 (worker pin v281 doi nhan E1) */
   ["test_v240_ph_verdict.js", "v299 === 0 && v300 === 1", "v298 === 0 && v299 === 1"], /* SUA 14/12 v300 vong 2: nhan C0 cua test_v240 da doi theo bump cache v300 (13/12: slot phu dinh bi bulk bump thay nham da sua tay thanh v299===0 && v300===1 — xem SUA trong ten check C0 cua file do) */
   ["test_v242_barrons56.js", "v280 === 0 && v281 === 1", "v268 === 0 && v269 === 1"], /* SUA 04/12 v281: nhan doi theo bump cache v281 (worker pin v281 doi nhan E1) */
-  ["test_v244_gf424.js", "v304 === 0 && v351 === 1", "v268 === 0 && v269 === 1"],
+  ["test_v244_gf424.js", "v304 === 0 && v352 === 1", "v268 === 0 && v269 === 1"],
   ["test_v245_tc_speak_q10.js", "E1 cache v269===1", "E1 cache v267===1"],
-  ["test_v246_listen246.js", "v304===0 && v351===1", "v268===0 && v269===1"],
-  ["test_v248_stroke_videos.js", "v340===0 && v351===1", "v268===0 && v269===1"],
+  ["test_v246_listen246.js", "v304===0 && v352===1", "v268===0 && v269===1"],
+  ["test_v248_stroke_videos.js", "v340===0 && v352===1", "v268===0 && v269===1"],
   ["test_v250_hskk_score.js", "v268===0 && v269===1", "v249===0 && v250===1"],
   ["test_v256_tp_grammar.js", "v268===0 && v269===1", "v266===0 && v267===1"],
   ["test_v257_tc_grammar.js", "v268===0 && v269===1", "v266===0 && v267===1"],
   ["test_v258_tp_cefr.js", "v268===0 && v269===1", "v266===0 && v267===1"],
   ["test_v258_zh_cefr.js", "v268===0 && v269===1", "v266===0 && v267===1"],
   ["test_v262_tc_grammar_full.js", "v268===0 && v269===1", "v266===0 && v267===1"],
-  ["test_v265_mock_length.js", 'check("sw.js: cache v269; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351"', 'check("sw.js: cache v269; SUA 11/12 v294: cache v293->v294"'], /* SUA 01/01 v338: nhan doi theo bump cache v351 (P1); SUA 01/01 v337: nhan doi theo bump cache v350 (P1); SUA 01/01 v336: nhan doi theo bump cache v349 (P1); SUA 01/01 v335: nhan doi theo bump cache v348 (P1); SUA 01/01 v334: nhan doi theo bump cache v347 (P1); SUA 01/01 v333: nhan doi theo bump cache v346 (P1); SUA 31/12 v332: nhan doi theo bump cache v345 (P1); SUA 31/12 v331: nhan doi theo bump cache v344 (P1); SUA 30/12 v330: nhan doi theo bump cache v343 (P1); SUA 30/12 v328: nhan doi theo bump cache v341 (P3); SUA 04/12 v281: nhan test_v265 doi theo bump cache v281 (ghi dung nhan hien tai cua file); SUA 30/12 v329: nhan doi theo bump cache v342 (P1b) */
+  ["test_v265_mock_length.js", 'check("sw.js: cache v269; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352"', 'check("sw.js: cache v269; SUA 11/12 v294: cache v293->v294"'], /* SUA 02/01 v341: nhan doi theo bump cache v352 (P1); SUA 01/01 v338: nhan doi theo bump cache v351 (P1); SUA 01/01 v337: nhan doi theo bump cache v350 (P1); SUA 01/01 v336: nhan doi theo bump cache v349 (P1); SUA 01/01 v335: nhan doi theo bump cache v348 (P1); SUA 01/01 v334: nhan doi theo bump cache v347 (P1); SUA 01/01 v333: nhan doi theo bump cache v346 (P1); SUA 31/12 v332: nhan doi theo bump cache v345 (P1); SUA 31/12 v331: nhan doi theo bump cache v344 (P1); SUA 30/12 v330: nhan doi theo bump cache v343 (P1); SUA 30/12 v328: nhan doi theo bump cache v341 (P3); SUA 04/12 v281: nhan test_v265 doi theo bump cache v281 (ghi dung nhan hien tai cua file); SUA 30/12 v329: nhan doi theo bump cache v342 (P1b) */
   ["test_v266_zh_game.js", "0 lần v304", "0 lần v268"],
   ["test_v266_zh_video.js", "0 lần v268", "0 lần v265"],
 ];
@@ -88,9 +88,9 @@ LABEL_FIXES.forEach(([f, good, stale]) => {
 });
 check("A-nhan-cache 28 cho da sua, khong con nhan cu", labelBad.length === 0, labelBad.join(" | "));
 /* Điều kiện assert vẫn là v280===0 && v281===1 (SUA 04/12 v281 bump cache; luồng C giữ nguyên điều kiện theo cặp phiên bản). */
-check("A-dieu-kien-assert-giu-nguyen (sw.js dung 1 lan v281, 0 lan v280); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351",
-  (swSrc.match(/ielts-cache-v351/g) || []).length === 1 && (swSrc.match(/ielts-cache-v304/g) || []).length === 0,
-  "v281=" + (swSrc.match(/ielts-cache-v351/g) || []).length + " v280=" + (swSrc.match(/ielts-cache-v304/g) || []).length); /* SUA 30/12 v328: slot duong v340->v341 (sw.js hien v341); slot am v304 giu nguyen */
+check("A-dieu-kien-assert-giu-nguyen (sw.js dung 1 lan v281, 0 lan v280); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352",
+  (swSrc.match(/ielts-cache-v352/g) || []).length === 1 && (swSrc.match(/ielts-cache-v304/g) || []).length === 0,
+  "v281=" + (swSrc.match(/ielts-cache-v352/g) || []).length + " v280=" + (swSrc.match(/ielts-cache-v304/g) || []).length); /* SUA 30/12 v328: slot duong v340->v341 (sw.js hien v341); slot am v304 giu nguyen */
 
 /* ---------- (b) 6 câu điền từ mock 50/60: có `answer`, renderer chấm đúng ---------- */
 /* SUA 05/12 v282-fixQ5: [15:4] SAQ "concentrate" (cau cu [15:5] chuyen vi tri do V7 doi dang), [15:5] SAQ moi "walk|walk more" (viet lai Q5, het trung lap); noi dung da kiem o VERIFY_v282_ROUND3.md §2. */

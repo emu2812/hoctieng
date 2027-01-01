@@ -135,7 +135,7 @@ check("N8a man chon bai co nut 4 ky nang + 'Khuyên dùng' + 3 bai", (() => {
     return h.includes("4 kỹ năng") && h.includes("Khuyên dùng") && h.includes("Chọn 1 trong 3 bài") && h.includes('data-entrypart="four"');
   } catch (e) { return false; }
 })());
-check("N8b sw.js cache v210; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v351"));
+check("N8b sw.js cache v210; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v352"));
 
 /* N9: render smoke — intro + ket qua ghi dung state. */
 check("N9a intro 4 ky nang render duoc (nut Bat dau kiem tra)", (() => {

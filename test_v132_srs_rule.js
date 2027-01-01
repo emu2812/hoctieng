@@ -37,7 +37,7 @@ check("B3-new van giu lich on gian cach (SUA 13/12 v300 D N11: 'Ôn theo lịch 
 
 // ---------- C. Khong dong cham M2 + cache ----------
 check("C1-M2 da sua (SUA v138): '4–5 tiêu chí' = 0, dung 'AI chấm 4 tiêu chí' (5229/11137/20393)", cnt(idx, "4–5 tiêu chí") === 0 && cnt(idx, "AI chấm 4 tiêu chí") >= 1);
-check("C2-cache sw.js 'ielts-cache-v333'; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351", sw.indexOf('CACHE_VERSION = "ielts-cache-v351"') >= 0);
+check("C2-cache sw.js 'ielts-cache-v333'; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352", sw.indexOf('CACHE_VERSION = "ielts-cache-v352"') >= 0);
 check("C3-khong con 'ielts-cache-v131' o 3 file", cnt(idx, "ielts-cache-v131") === 0 && cnt(cn, "ielts-cache-v131") === 0 && cnt(sw, "ielts-cache-v131") === 0);
 
 // ---------- D. Mo phong hardJudge bang code that (jsdom) ----------
