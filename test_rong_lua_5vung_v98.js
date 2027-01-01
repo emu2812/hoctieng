@@ -351,8 +351,8 @@ async function winOneEndlessWave() {
   check("chơi lại Vô Tận: về đợt 1 mới, đủ 5 tim",
     d.mode === "battle" && d.run.endless === true && d.run.wave === 1 && d.battle.hearts === 5);
 
-  check("sw.js bump v98 + nạp đủ 6 file g71, không nạp file game cũ; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346",
-    swSrc.includes("ielts-cache-v346") && swSrc.includes("g71_rong_lua.js") && swSrc.includes("g71_giai_do.js")
+  check("sw.js bump v98 + nạp đủ 6 file g71, không nạp file game cũ; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347",
+    swSrc.includes("ielts-cache-v347") && swSrc.includes("g71_rong_lua.js") && swSrc.includes("g71_giai_do.js")
     && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js"].every(function (f) { return swSrc.includes(f); })
     && !/word_adventure|language_quest|coop_room/.test(swSrc));
   check("index.html nối script g71_rong_lua.js + hub ghi '5 Vùng'",

@@ -43,7 +43,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ---------- 0. Nguồn: không chuỗi cấm, cache v268 ----------
 check("0.1 khong co chuoi cam Wav2Vec2", !htmlSrc.includes("Wav2Vec2") && !cnSrc.includes("Wav2Vec2") && !contentSrc.includes("Wav2Vec2"));
-check("0.2 sw.js cache v346; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", swSrc.includes('CACHE_VERSION = "ielts-cache-v346"'));
+check("0.2 sw.js cache v347; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", swSrc.includes('CACHE_VERSION = "ielts-cache-v347"'));
 check("0.3 khong con 'cho nang cap' (V17)", (htmlSrc.split("chờ nâng cấp").length - 1) === 0 && (cnSrc.split("chờ nâng cấp").length - 1) === 0,
   "html=" + (htmlSrc.split("chờ nâng cấp").length - 1) + " cn=" + (cnSrc.split("chờ nâng cấp").length - 1));
 check("0.4 aiMode skill x4 (V16)", (htmlSrc.split('aiMode:"skill"').length - 1) + (htmlSrc.split("aiMode: 'skill'").length - 1) + (htmlSrc.split('aiMode: "skill"').length - 1) === 4,
@@ -190,7 +190,7 @@ check("0.4 aiMode skill x4 (V16)", (htmlSrc.split('aiMode:"skill"').length - 1) 
     "n=" + p4.length + " min=" + Math.min.apply(null, p4.map(x => nosp(x.script))));
   const wv = w.TP_WRITE_VIDEOS, strokes = w.TP_STROKES;
   const covered = strokes.filter(s => wv[s.han]).length;
-  check("V21 video net chu Han 47/65 (SUA 26/12 v320 GĐ4-C: 45->47 do +국/잎)", covered === 47, covered + "/65");
+  check("V21 video net chu Han 49/65 (SUA 26/12 v320 GĐ4-C: 45->47 do +국/잎; SUA 01/01 v334 audit de-thi-that: 47->49 do +밖/읊)", covered === 49, covered + "/65");
   check("V21 15 muc moi deu la ID YouTube hop le", ["ㅐ", "ㅔ", "ㅚ", "ㅟ", "ㅒ", "ㅖ", "ㅘ", "ㅙ", "ㅝ", "ㅞ", "ㅢ", "한", "산", "밥", "옷"].every(h => typeof wv[h] === "string" && /^[A-Za-z0-9_-]{11}$/.test(wv[h])));
   check("V8 mock TOPIK II Doc 50 bai, Q12 la bang so lieu that (SUA 02/12 v272 R: bo 2 bai bieu do cu, gap bang vao Q12)", w.TP_MOCK2_R.length === 50 && w.TP_MOCK2_R[11].passage.includes("|") && w.TP_MOCK2_R[11].o.length === 4,
     "n=" + w.TP_MOCK2_R.length);

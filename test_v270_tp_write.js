@@ -1,12 +1,12 @@
-/* v270 luong A: Video net chu Hangul TP_WRITE 47/65 — do lai + kiem render.
-   (SUA 26/12 v320 GĐ4-C: 45->47 do +2 am tiet 국/잎 co video ca bai.)
+/* v270 luong A: Video net chu Hangul TP_WRITE 49/65 — do lai + kiem render.
+   (SUA 26/12 v320 GĐ4-C: 45->47 do +2 am tiet 국/잎 co video ca bai; SUA v334 audit de-thi-that: 47->49 do +2 am tiet 밖/읊 co video.)
    Du lieu: TP_STROKES 65 muc (40 chu don + 25 am tiet mau); TP_WRITE_VIDEOS
-   47 khoa = 40/40 chu don + 7/25 am tiet (가 한 산 밥 옷 국 잎); 18 am tiet thieu
-   (do lai tu du lieu that 26/12, khop danh sach cu tru 국/잎): 어 학 말 집 박 밖
-   눈 꽃 물 달 밤 봄 방 강 값 읽 삶 읊 — bai hoc hien cau "Chua co video mau".
-   Kiem: T1 dem tong; T2 danh sach thieu day du; T3 seg 30 muc khop chapter
-   v248 (start = moc chapter, end = chapter ke / duration); T4 17 muc video
-   ca bai dung ID; T5 render 18 thieu -> cau "Chua co video mau", 7 co video
+   49 khoa = 40/40 chu don + 9/25 am tiet (가 한 산 밥 옷 국 잎 밖 읊); 16 am tiet thieu
+   (do lai tu du lieu that 26/12, khop danh sach cu tru 국/잎; SUA v334: tru 밖/읊): 어 학 말 집 박
+   눈 꽃 물 달 밤 봄 방 강 값 읽 삶 — bai hoc hien cau "Chua co video mau".
+   Kiem: T1 dem tong; T2 danh sach thieu day du; T3 seg 32 muc (30 khop chapter
+   v248 + 2 FIX-4: 밖/읊, video rieng da xem khung hinh that 27/12); T4 17 muc video
+   ca bai dung ID; T5 render 16 thieu -> cau "Chua co video mau", 9 co video
    -> iframe dung ID/seg; T6 11 bai ghep 받침 (TP_HANGUL nhom 5): chi 가 co
    video net, 학 co nut Tap viet nhung chua co video, 9 bai 받침 khong co nut;
    T7 comment v320 ghi ro cach dem; T8 khong chuoi cam.
@@ -54,23 +54,23 @@ const singles = S.filter(e => ["Phụ âm cơ bản", "Phụ âm căng", "Nguyê
 const syls = S.filter(e => e.g === "Âm tiết mẫu" || e.g.indexOf("Batchim") === 0);
 check("T1b 40 chu don + 25 am tiet mau", singles.length === 40 && syls.length === 25, singles.length + "+" + syls.length);
 const keys = Object.keys(V);
-check("T1c TP_WRITE_VIDEOS 47 khoa (SUA 26/12 v320 GĐ4-C: 45->47 do +국/잎)", keys.length === 47, keys.length);
+check("T1c TP_WRITE_VIDEOS 49 khoa (SUA 26/12 v320 GĐ4-C: 45->47 do +국/잎; SUA v334 audit de-thi-that: 47->49 do +밖/읊)", keys.length === 49, keys.length);
 const coveredSingles = singles.filter(e => V[e.han]).length;
 const coveredSyls = syls.filter(e => V[e.han]).map(e => e.han);
 check("T1d chu don 40/40", coveredSingles === 40, coveredSingles);
-check("T1e am tiet 7/25 (가 한 산 밥 옷 국 잎)", coveredSyls.length === 7 && ["가", "한", "산", "밥", "옷", "국", "잎"].every(h => coveredSyls.indexOf(h) >= 0), coveredSyls.join(" "));
+check("T1e am tiet 9/25 (가 한 산 밥 옷 국 잎 밖 읊) (SUA v334 audit de-thi-that: 7->9 do +밖/읊)", coveredSyls.length === 9 && ["가", "한", "산", "밥", "옷", "국", "잎", "밖", "읊"].every(h => coveredSyls.indexOf(h) >= 0), coveredSyls.join(" "));
 const ids = [...new Set(keys.map(k => (typeof V[k] === "string" ? V[k] : V[k].id)))];
-check("T1f 10 video rieng biet (SUA 26/12 v320 GĐ4-C: 8->10 do +uEkRgxEkn0Q/GJQYyrak75U)", ids.length === 10, ids.join(","));
+check("T1f 12 video rieng biet (SUA 26/12 v320 GĐ4-C: 8->10 do +uEkRgxEkn0Q/GJQYyrak75U; SUA v334 audit de-thi-that: 10->12 do +56uAOtlVtEU/Hsn1w4ZpcnE)", ids.length === 12, ids.join(","));
 
 /* --- T2: danh sach thieu day du (khong dem gop) --- */
-const EXPECT_MISSING = ["어", "학", "말", "집", "박", "밖", "눈", "꽃", "물", "달", "밤", "봄", "방", "강", "값", "읽", "삶", "읊"]; /* SUA 26/12 v320 GĐ4-C: bo 국/잎 (da co video) */
+const EXPECT_MISSING = ["어", "학", "말", "집", "박", "눈", "꽃", "물", "달", "밤", "봄", "방", "강", "값", "읽", "삶"]; /* SUA 26/12 v320 GĐ4-C: bo 국/잎 (da co video); SUA v334 audit de-thi-that: bo 밖/읊 (da co video) */
 const missing = syls.filter(e => !V[e.han]).map(e => e.han);
-check("T2a thieu dung 18 am tiet, dung thu tu TP_STROKES", JSON.stringify(missing) === JSON.stringify(EXPECT_MISSING), missing.join(" "));
+check("T2a thieu dung 16 am tiet, dung thu tu TP_STROKES", JSON.stringify(missing) === JSON.stringify(EXPECT_MISSING), missing.join(" "));
 const missByGroup = {};
 syls.forEach(e => { if (!V[e.han]) { (missByGroup[e.g] = missByGroup[e.g] || []).push(e.han); } });
-check("T2b thieu theo nhom: mau 4 + batchim 14 (SUA 26/12 v320 GĐ4-C: mau 5->4 do 국 la am tiet mau, batchim 15->14 do 잎 la Batchim ㅂ)", (missByGroup["Âm tiết mẫu"] || []).length === 4 && Object.keys(missByGroup).filter(g => g !== "Âm tiết mẫu").reduce((a, g) => a + missByGroup[g].length, 0) === 14, JSON.stringify(missByGroup));
+check("T2b thieu theo nhom: mau 4 + batchim 12 (SUA 26/12 v320 GĐ4-C: mau 5->4 do 국 la am tiet mau, batchim 15->14 do 잎 la Batchim ㅂ; SUA v334 audit de-thi-that: batchim 14->12 do 밖 (Batchim ㄱ)/읊 (Batchim ㄿ) da co video)", (missByGroup["Âm tiết mẫu"] || []).length === 4 && Object.keys(missByGroup).filter(g => g !== "Âm tiết mẫu").reduce((a, g) => a + missByGroup[g].length, 0) === 12, JSON.stringify(missByGroup));
 
-/* --- T3: seg 30 muc khop chapter v248 --- */
+/* --- T3: seg 32 muc (30 khop chapter v248 + 2 FIX-4: 밖/읊 — video rieng, khong phai chapter nhom v248; seg da xem khung hinh that 27/12) --- */
 const EXPECT_SEG = { /* han: [id, start, end] — start = moc chapter, end = chapter ke / duration */
   "ㄱ": ["-7RaanNNcJE", 12, 22], "ㄴ": ["-7RaanNNcJE", 22, 32], "ㄷ": ["-7RaanNNcJE", 32, 44], "ㄹ": ["-7RaanNNcJE", 44, 59],
   "ㅁ": ["-7RaanNNcJE", 59, 73], "ㅂ": ["-7RaanNNcJE", 73, 90], "ㅅ": ["-7RaanNNcJE", 90, 102], "ㅇ": ["-7RaanNNcJE", 102, 112],
@@ -81,13 +81,14 @@ const EXPECT_SEG = { /* han: [id, start, end] — start = moc chapter, end = cha
   "ㅡ": ["TPSg_hppsi0", 119, 129], "ㅣ": ["TPSg_hppsi0", 129, 161],
   "ㄲ": ["GQ3uQhs092s", 255, 275], "ㄸ": ["GQ3uQhs092s", 275, 293], "ㅃ": ["GQ3uQhs092s", 293, 312], "ㅆ": ["GQ3uQhs092s", 312, 329],
   "ㅉ": ["GQ3uQhs092s", 329, 382],
-  "가": ["3l9cp5ikdr4", 23, 274]
+  "가": ["3l9cp5ikdr4", 23, 274],
+  "밖": ["56uAOtlVtEU", 244, 248], "읊": ["Hsn1w4ZpcnE", 100, 125] /* SUA v334 audit de-thi-that: +2 seg FIX-4 — khong phai chapter v248; id/start/end lay tu bang chung FIX-4 (da xem khung hinh that 27/12) */
 };
 const segKeys = keys.filter(k => typeof V[k] === "object");
-check("T3a dung 30 muc co seg", segKeys.length === 30, segKeys.length);
+check("T3a dung 32 muc co seg (SUA v334 audit de-thi-that: 30->32 do +밖/읊)", segKeys.length === 32, segKeys.length);
 const segBad = segKeys.filter(k => { const e = EXPECT_SEG[k]; return !e || V[k].id !== e[0] || V[k].start !== e[1] || V[k].end !== e[2]; });
-check("T3b 30 seg khop chapter v248 (id/start/end)", segBad.length === 0, segBad.join(","));
-check("T3c seg end <= duration video (223/161/382/274)", segKeys.every(k => V[k].end <= { "-7RaanNNcJE": 223, "TPSg_hppsi0": 161, "GQ3uQhs092s": 382, "3l9cp5ikdr4": 274 }[V[k].id]));
+check("T3b 32 seg khop (30 chapter v248 + 2 FIX-4: 밖/읊) (id/start/end)", segBad.length === 0, segBad.join(","));
+check("T3c seg end <= duration video (223/161/382/274/456/297)", segKeys.every(k => V[k].end <= { "-7RaanNNcJE": 223, "TPSg_hppsi0": 161, "GQ3uQhs092s": 382, "3l9cp5ikdr4": 274, "56uAOtlVtEU": 456, "Hsn1w4ZpcnE": 297 }[V[k].id]));
 
 /* --- T4: 17 muc video ca bai --- */
 const wholeKeys = keys.filter(k => typeof V[k] === "string");
@@ -129,7 +130,7 @@ const noBtn = g5.slice(2).filter(it => w.eval("tpHangulStrokeHan(" + JSON.string
 check("T6d 9 bai 받침 con lai khong co nut Tập viết", noBtn === 9, String(noBtn));
 
 /* --- T7: comment v320 --- */
-check("T7a comment ghi 'v320: TP_WRITE_VIDEOS co 47/65' (SUA 26/12 v320 GĐ4-C)", cnSrc.indexOf("v320: TP_WRITE_VIDEOS co 47/65") >= 0);
+check("T7a comment ghi 'v334: TP_WRITE_VIDEOS co 49/65' (SUA v334 audit de-thi-that)", cnSrc.indexOf("v334: TP_WRITE_VIDEOS co 49/65") >= 0);
 check("T7b comment ghi ro cach dem (40 chu don + 25 am tiet)", cnSrc.indexOf("65 muc TP_STROKES = 40 chu don") >= 0 && cnSrc.indexOf("(7 am tiet mau + 18 batchim)") >= 0);
 check("T7c comment ghi 18 am tiet thieu day du", EXPECT_MISSING.every(h => cnSrc.indexOf(h) >= 0));
 check("T7d comment ghi chapters chua lay duoc + 꽃 khong them (QT-28)", cnSrc.indexOf("KHONG") >= 0 && cnSrc.indexOf("꽃") >= 0 && cnSrc.indexOf("QT-28") >= 0);

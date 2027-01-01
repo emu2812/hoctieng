@@ -169,7 +169,7 @@ function checkPhotoBig(t) {
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
   await sleep(50);
 
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", swSrc.indexOf('"ielts-cache-v346"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", swSrc.indexOf('"ielts-cache-v347"') >= 0);
   check("C1 CSS: slot video chi giu 220px khi co noi dung (:not(:empty))", /\.yg-slot:not\(:empty\)\{min-height:220px\}/.test(htmlSrc));
   check("C2 CSS: khong con quy tac slot rong giu 220px", !/\.native-vid \.yg-slot\{min-height:220px\}/.test(htmlSrc));
   check("C3 CSS: dong trang thai video rong bi an (khong de margin <p> rong)", /\.yg-status:empty\{display:none\}/.test(htmlSrc));

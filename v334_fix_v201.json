@@ -1,0 +1,132 @@
+{
+ "pairs": [
+  [
+   "Viết TOPIK II: câu 51 điền 2 câu vào 2 chỗ trống (mỗi chỗ 5 điểm) trong văn bản thực dụng ngắn như thông báo, thư mời, email (viết đuôi -(스)ㅂ니다); câu 52 điền 2 câu vào 2 chỗ trống (mỗi chỗ 5 điểm) trong đoạn văn giải thích, luận ngắn (viết đuôi -다); câu 53 mô tả số liệu, 200–300 chữ (30 điểm); câu 54 viết luận dài, 600–700 chữ (50 điểm).",
+   "Viết TOPIK II: câu 51 điền câu đơn (10 điểm); câu 52 điền câu ghép (10 điểm); câu 53 mô tả số liệu, 200–300 chữ (30 điểm); câu 54 viết luận dài, 600–700 chữ (50 điểm)."
+  ],
+  [
+   "{ q: \"“축하” đọc thành gì?\", o: [\"축하 (chukha)\", \"추카 (chuka)\"], a: 1, why: \"ㅎ + ㄱ hợp thành ㅋ khi đọc: 축하 đọc [추카], RR của cách đọc là chuka. (Phiên âm Latin của danh từ vẫn giữ h: chukha.)\", speak: \"축하\" }",
+   "{ q: \"“축하” đọc thành gì?\", o: [\"추카 (chukha)\", \"추카 (chuka)\"], a: 1, why: \"ㅎ + ㄱ hợp thành ㅋ khi đọc: 축하 đọc [추카], RR của cách đọc là chuka. (Phiên âm Latin của danh từ vẫn giữ h: chukha.)\", speak: \"축하\" }"
+  ],
+  [
+   "Đọc thông báo và tự điền 1 câu phù hợp vào mỗi chỗ trống (2 chỗ: ①, ② — mỗi chỗ 5 điểm như đề thật), rồi đối chiếu đáp án mẫu: '한국어 말하기 대회 참가자를 모집합니다. ( ① ) 대회는 다음 달 10일 토요일 오후 2시에 3층 강당에서 열립니다. 참가를 원하는 학생은 이번 주 금요일까지 신청서를 사무실에 내야 합니다. ( ② )'",
+   "Đọc đoạn văn và tự điền câu phù hợp vào chỗ trống, rồi đối chiếu đáp án mẫu: '주말마다 공원에 가서 운동을 합니다. (               ) 그래서 기분이 좋아집니다.'"
+  ],
+  [
+   "Đáp án mẫu: ① '대회에 참가하고 싶은 학생은 누구나 신청할 수 있습니다.' (Bất cứ học sinh nào muốn tham gia cuộc thi đều có thể đăng ký.) ② '참가비는 없으니 부담 없이 신청해 주시기 바랍니다.' (Không mất phí tham gia, mong các bạn đăng ký mà không ngần ngại.)",
+   "Đáp án mẫu: '운동을 하면 몸도 건강해지고 마음도 가벼워집니다.' (Tập thể dục thì cơ thể khỏe hơn và tâm trạng cũng nhẹ nhõm hơn.)"
+  ],
+  [
+   "① cần một câu nêu đối tượng được mời tham gia, đặt trước thông tin thời gian, địa điểm thi. ② cần một câu kết mời gọi đăng ký, hợp với tính chất thông báo tuyển người. Cả 2 câu đều viết đuôi lịch sự -(스)ㅂ니다 như văn bản thực dụng của đề thật.",
+   "Chỗ trống cần một câu nêu lợi ích của việc tập thể dục để nối với kết quả '기분이 좋아집니다' (tâm trạng tốt lên)."
+  ],
+  [
+   "Tự chấm: mỗi chỗ trống điền đủ 1 câu (2 câu = 10 điểm, mỗi câu 5 điểm)? Câu điền có đúng ngữ pháp và đúng đuôi lịch sự -(스)ㅂ니다 không? Câu ① có nêu đúng đối tượng tham gia, câu ② có phải câu kết mời gọi phù hợp với thông báo không?\"",
+   "Tự chấm: câu điền có đúng ngữ pháp không? Có nêu được lợi ích phù hợp với câu sau không?\""
+  ],
+  [
+   "Đọc đoạn văn và tự điền 1 câu phù hợp vào mỗi chỗ trống (2 chỗ: ①, ② — mỗi chỗ 5 điểm như đề thật), rồi đối chiếu đáp án mẫu: '요즘 많은 사람들이 건강을 위해 아침 운동을 시작한다. ( ① ) 운동을 하면 몸이 건강해질 뿐만 아니라 마음도 가벼워진다. 그러나 무리하게 운동을 하면 오히려 몸을 다칠 수 있다. ( ② )'",
+   "Đọc đoạn văn và tự điền câu phù hợp vào chỗ trống, rồi đối chiếu đáp án mẫu: '저는 매일 밤 자기 전에 책을 읽습니다. (               ) 그래서 다음 날 아침에 기분이 좋습니다.'"
+  ],
+  [
+   "Đáp án mẫu: ① '아침에 운동을 하면 하루를 상쾌하게 시작할 수 있다.' (Tập thể dục buổi sáng thì có thể bắt đầu ngày mới một cách sảng khoái.) ② '따라서 자신의 몸 상태에 맞게 적당히 운동하는 것이 중요하다.' (Vì vậy, việc tập thể dục vừa phải, phù hợp với tình trạng cơ thể của mình, là quan trọng.)",
+   "Đáp án mẫu: '책을 읽으면 마음이 차분해지고 잠도 잘 옵니다.' (Đọc sách thì tâm trạng bình tĩnh lại và cũng dễ ngủ hơn.)"
+  ],
+  [
+   "① cần một câu nêu lợi ích của việc tập buổi sáng, nối mạch văn sang câu tiếp theo về lợi ích sức khỏe. ② cần một câu kết luận cân bằng sau câu '그러나…' (nhưng tập quá sức có thể bị thương). Cả 2 câu đều viết đuôi -다 như đoạn văn giải thích của đề thật.",
+   "Chỗ trống cần một câu nêu lợi ích của việc đọc sách trước khi ngủ để nối với kết quả '다음 날 아침에 기분이 좋습니다' (sáng hôm sau tâm trạng tốt)."
+  ],
+  [
+   "Tự chấm: mỗi chỗ trống điền đủ 1 câu (2 câu = 10 điểm, mỗi câu 5 điểm)? Câu điền có đúng ngữ pháp và đúng đuôi -다 không? Câu ① có nêu lợi ích nối mạch văn, câu ② có phải câu kết luận phù hợp sau '그러나…' không?",
+   "Tự chấm: câu điền có đúng ngữ pháp không? Có nêu được lợi ích phù hợp với câu sau không? Có dùng từ nối tự nhiên không?"
+  ],
+  [
+   "  \"국\": \"uEkRgxEkn0Q\",\n  \"잎\": \"GJQYyrak75U\",\n  // v334 audit de-thi-that 27/12: +2 am tiet — 밖 (kongkong Hangul \"초등학교 2학년 받아쓰기 급수표 5급\", 456s, doan 244–248s viet tron 밖, da xem khung hinh that: bat dau ㅂ, ket thuc ㄲ, dung thu tu) + 읊 (글샘터 \"[악필교정 방법]초등학교 국어활동 4학년 1학기 110쪽 ㄾ, ㄿ, ㅀ\", 297s, doan 100–125s viet tron 읊, da xem khung hinh that); ca 2 oEmbed 200, kiem 27/12. 꽃 CHUA them: doan cat kkot.mp4 (zalxz7NxGH4, 68–73s) moi viet toi net doc ㅗ, thieu ㅊ — can cat lai keo dai doan roi moi them (xem KO.md §6 FIX-4).\n  \"밖\": { id: \"56uAOtlVtEU\", start: 244, end: 248 },\n  \"읊\": { id: \"Hsn1w4ZpcnE\", start: 100, end: 125 }\n};",
+   "  \"국\": \"uEkRgxEkn0Q\",\n  \"잎\": \"GJQYyrak75U\"\n};"
+  ],
+  [
+   "// v210: Video mau cach viet chu Hangul. v334: TP_WRITE_VIDEOS co 49/65",
+   "// v210: Video mau cach viet chu Hangul. v320: TP_WRITE_VIDEOS co 47/65"
+  ],
+  [
+   "// mau (7 am tiet mau + 18 batchim); co video 49 = 40/40 chu don + 9/25",
+   "// mau (7 am tiet mau + 18 batchim); co video 47 = 40/40 chu don + 7/25"
+  ],
+  [
+   "// am tiet (가 한 산 밥 옷 국 잎 밖 읊). 16 am tiet chua co video (어 학 말 집 박",
+   "// am tiet (가 한 산 밥 옷 국 잎). 18 am tiet chua co video (어 학 말 집 박 밖"
+  ],
+  [
+   "// 눈 꽃 물 달 밤 봄 방 강 값 읽 삶): bai hoc hien cau \"Chua co video",
+   "// 눈 꽃 물 달 밤 봄 방 강 값 읽 삶 읊): bai hoc hien cau \"Chua co video"
+  ],
+  [
+   "// mau\" nhu cu (da kiem render that v320 — 18/18 hien dung cau; v334 +2 video — can kiem lai render 16/16).",
+   "// mau\" nhu cu (da kiem render that v320 — 18/18 hien dung cau)."
+  ],
+  [
+   "// + MANIFEST-hangul-C.md; con thieu 16 am tiet (sau khi +밖/읊 o v334).",
+   "// + MANIFEST-hangul-C.md; con thieu 18 am tiet."
+  ],
+  [
+   " {\n  \"q\": \"다음은 무엇에 대한 글인지 고르십시오.\",\n  \"passage\": \"도서관 임시 휴관 안내. 다음 주 월요일부터 수요일까지 도서관 내부 공사로 인해 도서관을 이용할 수 없습니다. 목요일부터 다시 문을 엽니다. 휴관 기간에는 책을 빌리거나 반납할 수 없으니 미리 이용해 주시기 바랍니다.\",\n  \"o\": [\n   \"도서관 휴관 안내\",\n   \"도서관 공사 기간 연장 안내\",\n   \"새 도서관 개관 안내\",\n   \"도서관 책 반납 방법 안내\"\n  ],\n  \"a\": 0,\n  \"why\": \"Thông báo nói thư viện tạm nghỉ từ thứ Hai đến thứ Tư vì thi công trong nhà, mở lại từ thứ Năm — đây là thông báo tạm đóng cửa thư viện. 'Kéo dài thời gian thi công' hay 'mở thư viện mới' đều không có trong bài.\"\n },",
+   " {\n  \"q\": \"이 글의 중심 내용으로 가장 알맞은 것을 고르십시오.\",\n  \"passage\": \"도서관 임시 휴관 안내. 다음 주 월요일부터 수요일까지 도서관 내부 공사로 인해 도서관을 이용할 수 없습니다. 목요일부터 다시 문을 엽니다. 휴관 기간에는 책을 빌리거나 반납할 수 없으니 미리 이용해 주시기 바랍니다.\",\n  \"o\": [\n   \"도서관 공사 때문에 다음 주 월요일부터 수요일까지 도서관이 쉰다\",\n   \"도서관이 다음 주 내내 문을 닫는다\",\n   \"도서관에서는 책을 빌릴 수 없게 되었다\",\n   \"도서관 공사는 한 달 동안 계속된다\"\n  ],\n  \"a\": 0,\n  \"why\": \"Thông báo nói vì thi công nên thư viện nghỉ từ thứ Hai đến thứ Tư (3 ngày), mở lại từ thứ Năm. Nói 'nghỉ cả tuần sau' là sai.\"\n },"
+  ],
+  [
+   " {\n  \"q\": \"다음은 무엇에 대한 글인지 고르십시오.\",\n  \"passage\": \"봄맞이 대할인! 이번 주말 토요일과 일요일, 이틀 동안 모든 옷을 30% 할인된 가격에 판매합니다. 할인 기간이 끝나면 원래 가격으로 돌아가니 이번 기회를 놓치지 마세요. 단, 일부 상품은 할인에서 제외됩니다.\",\n  \"o\": [\n   \"옷 할인 광고\",\n   \"새 옷 출시 안내\",\n   \"옷 수선 서비스 안내\",\n   \"의류 매장 이전 안내\"\n  ],\n  \"a\": 0,\n  \"why\": \"Quảng cáo giảm giá 30% tất cả quần áo trong hai ngày cuối tuần này — đây là quảng cáo giảm giá quần áo. Bài không nói ra mắt đồ mới, sửa quần áo hay chuyển cửa hàng.\"\n },",
+   " {\n  \"q\": \"이 광고의 중심 내용으로 가장 알맞은 것을 고르십시오.\",\n  \"passage\": \"봄맞이 대할인! 이번 주말 토요일과 일요일, 이틀 동안 모든 옷을 30% 할인된 가격에 판매합니다. 할인 기간이 끝나면 원래 가격으로 돌아가니 이번 기회를 놓치지 마세요. 단, 일부 상품은 할인에서 제외됩니다.\",\n  \"o\": [\n   \"이번 주말 이틀 동안 모든 옷을 30% 할인한다\",\n   \"한 달 동안 모든 상품을 반값에 판다\",\n   \"일부 상품만 30% 할인한다\",\n   \"할인 기간이 지나도 같은 가격에 판다\"\n  ],\n  \"a\": 0,\n  \"why\": \"Quảng cáo nói giảm giá 30% tất cả quần áo trong hai ngày cuối tuần này (thứ Bảy, Chủ nhật). 'Một số sản phẩm không được giảm' nghĩa là có sản phẩm nằm ngoài diện giảm, không phải chỉ một số sản phẩm được giảm.\"\n },"
+  ],
+  [
+   " {\n  \"q\": \"다음은 무엇에 대한 글인지 고르십시오.\",\n  \"passage\": \"한국어 초급반 수강생 모집. 다음 달부터 매주 화요일과 목요일 저녁 7시에 초급반 수업을 시작합니다. 한국어를 처음 배우는 분은 누구나 신청할 수 있습니다. 첫 수업은 무료로 들어 볼 수 있으니 부담 없이 오세요.\",\n  \"o\": [\n   \"한국어 초급반 모집 안내\",\n   \"한국어 중급반 개강 안내\",\n   \"한국어 시험 접수 안내\",\n   \"한국어 교재 판매 안내\"\n  ],\n  \"a\": 0,\n  \"why\": \"Thông báo tuyển sinh lớp sơ cấp tiếng Hàn, học tối thứ Ba, thứ Năm từ tháng sau, buổi đầu miễn phí — đây là thông báo tuyển sinh lớp sơ cấp. Bài không nói lớp trung cấp, đăng ký thi hay bán giáo trình.\"\n },",
+   " {\n  \"q\": \"이 글의 중심 내용으로 가장 알맞은 것을 고르십시오.\",\n  \"passage\": \"한국어 초급반 수강생 모집. 다음 달부터 매주 화요일과 목요일 저녁 7시에 초급반 수업을 시작합니다. 한국어를 처음 배우는 분은 누구나 신청할 수 있습니다. 첫 수업은 무료로 들어 볼 수 있으니 부담 없이 오세요.\",\n  \"o\": [\n   \"다음 달부터 초급 한국어반을 모집하며 첫 수업은 무료이다\",\n   \"한국어 중급반 수업을 다음 달부터 시작한다\",\n   \"초급반은 매주 월요일에 수업한다\",\n   \"신청하려면 먼저 시험을 봐야 한다\"\n  ],\n  \"a\": 0,\n  \"why\": \"Thông báo tuyển sinh lớp sơ cấp tiếng Hàn (học tối thứ Ba, thứ Năm từ tháng sau), buổi đầu học thử miễn phí.\"\n },"
+  ],
+  [
+   " {\n  \"q\": \"다음은 무엇에 대한 글인지 고르십시오.\",\n  \"passage\": \"지하철 2호선 공사 안내. 이번 주 일요일에는 선로 공사 때문에 2호선 일부 구간의 운행이 중단됩니다. 해당 구간을 이용할 분은 버스를 이용해 주시기 바랍니다. 공사는 일요일 하루만 진행되며 월요일부터는 정상 운행합니다.\",\n  \"o\": [\n   \"지하철 2호선 운행 중단 안내\",\n   \"지하철 요금 인상 안내\",\n   \"새 지하철 노선 개통 안내\",\n   \"지하철 시간표 변경 안내\"\n  ],\n  \"a\": 0,\n  \"why\": \"Thông báo nói Chủ nhật này một số đoạn tuyến 2 ngừng chạy vì thi công đường ray, từ thứ Hai chạy lại bình thường — đây là thông báo ngừng chạy tàu. Bài không nói tăng giá vé, mở tuyến mới hay đổi giờ tàu.\"\n },",
+   " {\n  \"q\": \"이 글의 중심 내용으로 가장 알맞은 것을 고르십시오.\",\n  \"passage\": \"지하철 2호선 공사 안내. 이번 주 일요일에는 선로 공사 때문에 2호선 일부 구간의 운행이 중단됩니다. 해당 구간을 이용할 분은 버스를 이용해 주시기 바랍니다. 공사는 일요일 하루만 진행되며 월요일부터는 정상 운행합니다.\",\n  \"o\": [\n   \"이번 주 일요일 하루 2호선 일부 구간이 중단되니 버스를 이용해야 한다\",\n   \"2호선이 한 달 동안 운행하지 않는다\",\n   \"월요일부터 2호선 운행이 중단된다\",\n   \"공사 때문에 지하철 요금이 오른다\"\n  ],\n  \"a\": 0,\n  \"why\": \"Thông báo nói chỉ Chủ nhật này một số đoạn tuyến 2 ngừng chạy để thi công, từ thứ Hai chạy lại bình thường.\"\n },"
+  ],
+  [
+   "{\n  \"q\": \"이 글의 주제로 가장 알맞은 것을 고르십시오.\",\n  \"passage\": \"저는 저녁마다 직접 요리를 합니다. 요리를 하면 좋아하는 음식을 마음대로 만들 수 있습니다. 처음에는 어려웠지만 이제는 요리하는 시간이 가장 즐겁습니다.\",\n  \"o\": [\n   \"직접 요리하는 즐거움\",\n   \"요리의 어려움\",\n   \"저녁 식사 시간\",\n   \"음식 주문 방법\"\n  ],\n  \"a\": 0,\n  \"why\": \"Tác giả nói tự nấu ăn thì được nấu món mình thích theo ý muốn, và thời gian nấu ăn giờ là lúc vui nhất — chủ đề là niềm vui tự nấu ăn.\"\n },",
+   "{\n  \"q\": \"윗글의 중심 내용을 고르십시오.\",\n  \"passage\": \"저는 저녁마다 직접 요리를 합니다. 요리를 하면 좋아하는 음식을 마음대로 만들 수 있습니다. 처음에는 어려웠지만 이제는 요리하는 시간이 가장 즐겁습니다.\",\n  \"o\": [\n   \"직접 요리하는 것이 즐겁다\",\n   \"요리는 어렵기만 하다\",\n   \"저녁에는 요리를 하지 않는다\",\n   \"음식은 사 먹는 것이 좋다\"\n  ],\n  \"a\": 0,\n  \"why\": \"Tác giả nói tự nấu ăn thì được nấu món mình thích theo ý muốn, và thời gian nấu ăn giờ là lúc vui nhất.\"\n },"
+  ],
+  [
+   "{\n  \"q\": \"이 글의 주제로 가장 알맞은 것을 고르십시오.\",\n  \"passage\": \"저는 주말마다 자전거를 탑니다. 자전거를 타면 바람을 느끼며 경치를 볼 수 있습니다. 자전거를 탄 뒤에는 몸이 가벼워지고 기분이 좋아집니다.\",\n  \"o\": [\n   \"주말 자전거 타기의 즐거움\",\n   \"자전거 고치는 방법\",\n   \"자전거 구입 방법\",\n   \"교통수단으로서의 자전거\"\n  ],\n  \"a\": 0,\n  \"why\": \"Tác giả nói cuối tuần đạp xe thì cảm nhận được gió, ngắm được cảnh, sau khi đạp xong người nhẹ nhõm và tâm trạng tốt lên — chủ đề là niềm vui đạp xe cuối tuần.\"\n },",
+   "{\n  \"q\": \"윗글의 중심 내용을 고르십시오.\",\n  \"passage\": \"저는 주말마다 자전거를 탑니다. 자전거를 타면 바람을 느끼며 경치를 볼 수 있습니다. 자전거를 탄 뒤에는 몸이 가벼워지고 기분이 좋아집니다.\",\n  \"o\": [\n   \"주말에 자전거를 타면 몸과 기분이 좋아진다\",\n   \"자전거를 타면 몸이 무거워진다\",\n   \"주말에는 자전거를 타지 않는다\",\n   \"자전거는 타기 어렵기만 하다\"\n  ],\n  \"a\": 0,\n  \"why\": \"Tác giả nói cuối tuần đạp xe thì cảm nhận được gió, ngắm được cảnh, sau khi đạp xong người nhẹ nhõm và tâm trạng tốt lên.\"\n },"
+  ],
+  [
+   "{\n  \"q\": \"이 글의 주제로 가장 알맞은 것을 고르십시오.\",\n  \"passage\": \"저는 매일 한국어를 공부합니다. 처음에는 글자를 읽는 것이 어려웠지만 지금은 간단한 말을 할 수 있습니다. 한국어로 이야기할 수 있게 되어서 아주 기쁩니다.\",\n  \"o\": [\n   \"한국어 공부의 즐거움\",\n   \"한국어 문법의 어려움\",\n   \"한국어 시험 준비\",\n   \"한국 여행 계획\"\n  ],\n  \"a\": 0,\n  \"why\": \"Tác giả nói học tiếng Hàn mỗi ngày, lúc đầu đọc chữ khó nhưng giờ nói được những câu đơn giản nên rất vui — chủ đề là niềm vui học tiếng Hàn.\"\n },",
+   "{\n  \"q\": \"윗글의 중심 내용을 고르십시오.\",\n  \"passage\": \"저는 매일 한국어를 공부합니다. 처음에는 글자를 읽는 것이 어려웠지만 지금은 간단한 말을 할 수 있습니다. 한국어로 이야기할 수 있게 되어서 아주 기쁩니다.\",\n  \"o\": [\n   \"매일 한국어를 공부해서 간단한 말을 할 수 있게 되었다\",\n   \"한국어는 공부하지 않는다\",\n   \"한국어로 이야기할 수 없어서 슬프다\",\n   \"글자를 읽는 것은 지금도 어렵다\"\n  ],\n  \"a\": 0,\n  \"why\": \"Tác giả nói học tiếng Hàn mỗi ngày, lúc đầu đọc chữ khó nhưng giờ nói được những câu đơn giản nên rất vui.\"\n },"
+  ],
+  [
+   "{\n  \"q\": \"다음을 듣고 알맞은 도표를 고르십시오.\",\n  \"script\": \"여자: 지난주 지하철 이용객 수를 알아볼까요? 월요일에는 만 명이 이용했고, 화요일에는 만 이천 명이었습니다. 수요일에는 구천 명이 이용했습니다.\",\n  \"img\": \"assets/topik/mock-ibt2-l2-chart.webp\",\n  \"o\": [\n   \"①번 도표\",\n   \"②번 도표\",\n   \"③번 도표\",\n   \"④번 도표\"\n  ],\n  \"a\": 0,\n  \"why\": \"Bản tin nói rõ 3 con số của tuần trước: 월요일 만 명 (10.000 lượt), 화요일 만 이천 명 (12.000 lượt), 수요일 구천 명 (9.000 lượt) — chỉ biểu đồ ghi 1만, 1만 2천, 9천 khớp cả 3 số. Biểu đồ hoán đổi số thứ Ba và thứ Tư sai; biểu đồ ghi thứ Hai 1만 2천 đã lấy số của thứ Ba; biểu đồ ghi thứ Tư 1만 1천 không có trong bản tin. Ghi chú: dạng câu này suy ra từ câu biểu đồ của đề giấy PBT (Q3), chưa đối chiếu trực tiếp với đề mẫu IBT.\"\n},\n",
+   "{\n  \"q\": \"다음을 듣고 알맞은 도표를 고르십시오. (Đề thật dùng biểu đồ thật; ở đây trình bày các phương án bằng lời.)\",\n  \"script\": \"여자: 지난주 지하철 이용객 수를 알아볼까요? 월요일에는 만 명이 이용했고, 화요일에는 만 이천 명이었습니다. 수요일에는 구천 명이 이용했습니다.\",\n  \"o\": [\"월요일 1만 명, 화요일 1만 2천 명, 수요일 9천 명을 보여 주는 도표이다.\", \"월요일 1만 명, 화요일 9천 명, 수요일 1만 2천 명을 보여 주는 도표이다.\", \"월요일 1만 2천 명, 화요일 1만 명, 수요일 9천 명을 보여 주는 도표이다.\", \"월요일 1만 명, 화요일 1만 2천 명, 수요일 1만 1천 명을 보여 주는 도표이다.\"],\n  \"a\": 0,\n  \"why\": \"Bản tin nói rõ 3 con số của tuần trước: 월요일 만 명 (10.000 lượt), 화요일 만 이천 명 (12.000 lượt), 수요일 구천 명 (9.000 lượt) — chỉ biểu đồ ghi 1만, 1만 2천, 9천 khớp cả 3 số. Biểu đồ hoán đổi số thứ Ba và thứ Tư sai; biểu đồ ghi thứ Hai 1만 2천 đã lấy số của thứ Ba; biểu đồ ghi thứ Tư 1만 1천 không có trong bản tin. Ghi chú: dạng câu này suy ra từ câu biểu đồ của đề giấy PBT (Q3), chưa đối chiếu trực tiếp với đề mẫu IBT.\"\n},\n"
+  ]
+ ],
+ "counts": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "note": "v334_fix_v201.json — stripV334: chuan hoa noi dung fix-ko audit de-thi-that ve dang v333 truoc khi stripV315F5b chay (theo mau stripV333). 25 cap: FIX-1 x1, FIX-2 x8, FIX-3 x1, FIX-4 x7, FIX-5 x4 item, FIX-6 x3 item, FIX-7 x1 item."
+}

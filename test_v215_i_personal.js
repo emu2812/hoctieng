@@ -73,7 +73,7 @@ function datePlus(w, n) {
   check("C0-marker-v215-i", htmlSrc.indexOf("v215-i-personal") >= 0, "thieu marker");
   const FORBIDDEN = ["Wav", "2Vec", "2"].join("");
   check("C0-khong-chuoi-cam", htmlSrc.indexOf(FORBIDDEN) < 0 && cnSrc.indexOf(FORBIDDEN) < 0, "co chuoi cam QT-09");
-  check("C0-cache-khong-doi; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v346"') >= 0, "ban nay khong bump cache (khong doi sw.js)");
+  check("C0-cache-khong-doi; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v347"') >= 0, "ban nay khong bump cache (khong doi sw.js)");
 
   const w = loadWindow();
   await wait(100);

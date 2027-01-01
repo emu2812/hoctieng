@@ -315,6 +315,15 @@ const V327_FIX = JSON.parse(fs.readFileSync(path.join(DIR, "v327_fix_v201.json")
    -> byte-identical voi file v332. Dung cho stripV333 (xem truoc stripV315F5b). */
 const V333_FIX = JSON.parse(fs.readFileSync(path.join(DIR, "v333_fix_v201.json"), "utf8"));
 const V333_MAP = new Map(V333_FIX.pairs);
+/* SUA 01/01 v334: + V334_FIX (v334_fix_v201.json, 25 cap noi dung fix-ko audit
+   de-thi-that dang moi (v334) -> dang cu v333, sinh tu
+   scratch-v334/build_v334_strip_map.py — khong go tay; doi chieu tung cap voi
+   file that: FIX-1 x1, FIX-2 x8, FIX-3 x1, FIX-4 x7 (videos block + 6 comment),
+   FIX-5 x4 span item, FIX-6 x3 span item, FIX-7 x1 span item; proof offline
+   (build_v334_strip_map.py): strip file da ap -> byte-identical voi file v333.
+   Dung cho stripV334 (xem truoc stripV315F5b). */
+const V334_FIX = JSON.parse(fs.readFileSync(path.join(DIR, "v334_fix_v201.json"), "utf8"));
+const V334_PAIRS = V334_FIX.pairs.map(function (p, i) { return [p[0], p[1], V334_FIX.counts[i]]; });
 const mergeLog = JSON.parse(fs.readFileSync(path.join(DIR, "hsk6_merge_log.json"), "utf8"));
 /* SUA 09/12 v287 (v202): tap note L14 (1.617 note "Phân biệt: ", op note trong l14_edits_v287.json) de strip
    dung ghi chu append vao use — ca dang tho (") va dang escape (\") trong dong rest (6 note co dau "). */
@@ -4997,6 +5006,40 @@ const stripV333 = (lines) => {
   return txt.split("\n");
 };
 
+/* SUA 01/01 v334: + stripV334 — chuan hoa 25 cho doi noi dung fix-ko audit
+   de-thi-that ve dang v333 truoc khi stripV315F5b chay, de restDiff van khop
+   backup-v201-pre. Cap thay = chuoi chinh xac (FIX-1/2/4) + toan bo span item
+   (FIX-3/5/6/7), xem V334_FIX. FIX-3 dung span vi chuoi ngan '"축하 (chukha)"'
+   da co san 1 lan trong backup-v201-pre (item goc dung san; v333 lam hong
+   thanh '"추카 (chukha)"') — dung chuoi ngan se nem "thieu cap" o phia backup.
+   Cap vang mat (count 0) thi BO QUA, khong nem: 7 cap FIX-4 (khoi
+   TP_WRITE_VIDEOS + 6 comment) da bi strip v210 go khoi CA 2 phia truoc khi
+   stripV334 chay (SUA v210: loai block TP_STROKES + TP_WRITE_VIDEOS), nen
+   chung khong bao gio toi day — theo mau stripV333 (chi thay cai co mat).
+   Tong thay ky vong: 0 o phia backup (no-op) hoac 18 o phia current
+   (25 - 7 cap FIX-4). Thay theo thu tu dai -> ngan nhu proof cua builder
+   (build_v334_strip_map.py) de tranh chong lap. Chay GIUA stripV333 va
+   stripV315F5b trong chuoi (ca 2 phia bl202/cl202). Noi dung v334 da pin
+   rieng o probe fix-ko (77/77) + test_v248/v270/v272/v254/v268/v210 +
+   test_v196 (snapshot regen 27 hunk, 0 hunk la). */
+const stripV334 = (lines) => {
+  let txt = lines.join("\n");
+  let n = 0;
+  const pending = [];
+  for (const [nw, old, cnt] of V334_PAIRS) {
+    const c = txt.split(nw).length - 1;
+    if (c === 0) continue; // vang mat: vung da duoc strip truoc go ca 2 phia (FIX-4) -> bo qua
+    if (c !== cnt) throw new Error("stripV334: " + nw.slice(0, 50) + " tim thay " + c + ", ky vong " + cnt);
+    pending.push([nw, old]);
+    n += c;
+  }
+  if (n === 0) return lines; // phia backup: khong co dang moi
+  if (n !== 18) throw new Error("stripV334: tong thay " + n + ", ky vong 18 (25 cap - 7 cap FIX-4 da bi strip v210 go truoc) hoac 0 (phia backup)");
+  pending.sort((a, b) => b[0].length - a[0].length); // dai -> ngan, nhu proof cua builder
+  for (const [nw, old] of pending) txt = txt.split(nw).join(old);
+  return txt.split("\n");
+};
+
 const stripV315F5b = (lines) => {
   if (!lines.some(function (L) { return L.indexOf("/* v315 F5b P2-S2-13") >= 0; })) return lines;
   var txt = lines.join("\n");
@@ -5128,7 +5171,7 @@ const stripV315F5b = (lines) => {
   return txt.split("\n");
 };
 
-const bl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV333(stripV315P2(bl202))))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268))), cl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV333(stripV315P2(cl202))))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268)));
+const bl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV334(stripV333(stripV315P2(bl202)))))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268))), cl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV334(stripV333(stripV315P2(cl202)))))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268)));
 /* SUA 20/12 v308 Dot B (G4): boc stripV308 NGOAI CUNG — go noi dung Dot A + khoi VIDEO_GUIDE cua G4; tren BAK no-op. */
 /* SUA 21/12 v311: boc stripV311 NGOAI CUNG (ngoai stripV310) — xem header stripV311. */
 
@@ -5559,7 +5602,7 @@ t = appTxt(w);
 check("ZH kiểm tra nhanh set 36 hiện tổng /24 (SUA 23/11 v243: +1 the; SUA 21/11 v231: bo cu 38 -> bo moi 36 sau gop v230)", t.includes("/24"));
 
 /* ---- (f)+(g) cache + chuỗi cấm ---- */
-check("sw.js cache v346 (SUA 30/12 v328: pin v340->v341 (theo sw.js main, QT-36); SUA v268: bump cache v267 -> v268; SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263); SUA 04/12 v281: cache v280->v281; SUA 05/12 v282: cache v281->v282; SUA 05/12 v283: cache v282->v283; SUA 05/12 v284: cache v283->v284; SUA 11/12 v294: cache v293->v294; SUA 29/12 v326: pin v338->v339 (theo sw.js main, QT-36); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", swSrc.includes("ielts-cache-v346"), "");
+check("sw.js cache v347 (SUA 30/12 v328: pin v340->v341 (theo sw.js main, QT-36); SUA v268: bump cache v267 -> v268; SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263); SUA 04/12 v281: cache v280->v281; SUA 05/12 v282: cache v281->v282; SUA 05/12 v283: cache v282->v283; SUA 05/12 v284: cache v283->v284; SUA 11/12 v294: cache v293->v294; SUA 29/12 v326: pin v338->v339 (theo sw.js main, QT-36); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", swSrc.includes("ielts-cache-v347"), "");
 check("Wav2Vec2 = 0 (index)", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (content-new)", (cnSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (sw)", (swSrc.match(/Wav2Vec2/g) || []).length === 0);

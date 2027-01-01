@@ -81,8 +81,8 @@ function setInput(w, v) { const el = w.document.querySelector("#goalInp"); el.va
     idxSrc.indexOf('id="goalInp"') >= 0 && idxSrc.indexOf('min="10" max="180"') >= 0 && idxSrc.indexOf('min="15" max="180"') < 0);
   check("A4-preset noi day setGoal qua $$(\".goalPreset\")",
     idxSrc.indexOf('$$(".goalPreset")') >= 0 && idxSrc.indexOf("setGoal(+b.dataset.goal)") >= 0);
-  check("A5-cache v146 trong sw.js, het v145; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346",
-    swSrc.indexOf("ielts-cache-v346") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0 && idxSrc.indexOf("ielts-cache-v304") < 0);
+  check("A5-cache v146 trong sw.js, het v145; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347",
+    swSrc.indexOf("ielts-cache-v347") >= 0 && swSrc.indexOf("ielts-cache-v304") < 0 && idxSrc.indexOf("ielts-cache-v304") < 0);
 
   /* B. Duong nguoi dung that — track EN. */
   const w = loadWindow();
