@@ -3,7 +3,7 @@
    fromrisingsuntomorningcalm + examory; TOPIK I: đề 64/91 trên topik.go.kr qua
    2 nguồn thứ cấp) — chưa đối chiếu đề thật topik.go.kr / văn bản NIIED gốc.
    - Đọc II 50 câu: Q1-2 điền ngữ pháp vào chỗ trống trong câu; Q3-4 cách diễn đạt
-     gần nghĩa nhất; Q5-8 chủ đề thông báo/quảng cáo; Q9-12 câu ĐÚNG (Q12 là 1 đoạn
+     gần nghĩa nhất; Q5-8 dạng đề thật "무엇에 대한 글인지" (SUA v334 audit de-thi-that: truoc day ghi nham 중심 내용 — theo đề 60, Q5-8 hoi "글은 무엇에 대한 글인지"); Q9-12 câu ĐÚNG (Q12 là 1 đoạn
      BẢNG số liệu thật: phương tiện đi làm 2015 vs 2025, chuyển thể từ bài biểu đồ
      TP#6 "phương tiện đi làm" trong TP_READ); Q13-15 sắp xếp câu; Q16-18 điền chỗ
      trống đoạn ngắn; Q19-24: 3 đoạn x 2 câu; Q25-27 giải thích tít báo; Q28-31 điền
@@ -12,7 +12,7 @@
    - LƯU Ý cấu trúc dữ liệu: literal TP_MOCK2_R = 25 mục (Q1-25), TP_MOCK3_R = 25 mục
      (Q26-50), runtime push.apply gộp thành 50; khối push 2 câu số liệu văn xuôi cũ
      đã XÓA. Test kiểm runtime (sau rot) + literal.
-   - H4: TP_MOCK_R Q1-15 viết lại theo khối đề thật Đọc TOPIK I 31-45; Q16-40 GIỮ
+   - H4: TP_MOCK_R Q1-15 viết lại theo khối đề thật Đọc TOPIK I 31-45 (SUA v334 audit de-thi-that: Q1-3 = 주제 찾기 theo đề 37 — truoc day ghi nham 중심 내용); Q16-40 GIỮ
      NGUYÊN (so với bản gốc).
    Chạy: NODE_PATH=/home/hatch/workspace/tools/jsdomtest/node_modules node test_v272_tp_mock2_R.js [duong-dan-content-new.js] [duong-dan-index.html] [duong-dan-content-new-goc]
    (không tham số = nháp content-new.js + index.html live + bản gốc trong scratch v272). */
@@ -95,7 +95,7 @@ check("B4 50/50 key đúng thứ tự q,passage,o,a,why",
 /* ---- C. Đúng khối theo chỉ số ---- */
 check("C1 Q1-2 stem điền ngữ pháp vào chỗ trống", R.slice(0, 2).every(function (q) { return q.q.indexOf("다음 ( )에 들어갈 말로") === 0 && q.passage.indexOf("( )") >= 0; }));
 check("C2 Q3-4 stem cách diễn đạt gần nghĩa nhất", R.slice(2, 4).every(function (q) { return /의미가 가장 비슷한/.test(q.q); }));
-check("C3 Q5-8 stem chủ đề thông báo/quảng cáo", R.slice(4, 8).every(function (q) { return /중심 내용/.test(q.q); }));
+check("C3 Q5-8 stem dang de that '무엇에 대한 글인지' (SUA v334 audit de-thi-that: truoc day ghim nham 중심 내용 — theo de 60, Q5-8 hoi '글은 무엇에 대한 글인지')", R.slice(4, 8).every(function (q) { return /무엇에 대한 글인지/.test(q.q); }));
 check("C4 Q9-12 stem câu ĐÚNG với nội dung", R.slice(8, 12).every(function (q) { return /내용과 같은 것/.test(q.q); }));
 check("C5 Q12 là đoạn BẢNG số liệu thật (hoạt động giải trí 2015/2025: 운동 30/40%, 독서 25/20%, 여행 20/25%, TV 25/15%) (SUA 07/12 v286: bang goc phuong tien Seoul trung du kien TP_READ set 77 nen viet lai thanh bang giai tri, tong 100%/100%)",
   R[11].passage.indexOf("|") >= 0 && R[11].passage.indexOf("여가 활동") >= 0 && /30%/.test(R[11].passage) && /40%/.test(R[11].passage) &&
@@ -166,8 +166,8 @@ check("F3 Q1-15 q bằng tiếng Hàn hết (có chữ Hàn, không dấu tiến
   H4.slice(0, 15).filter(function (q) { return hasViDiac(q.q); }).map(function (q) { return q.q; }).join(" | ").slice(0, 200));
 check("F4 Q1-15 đều có passage là đoạn văn thật (không rỗng)",
   H4.slice(0, 15).every(function (q) { return q.passage && q.passage.length > 20; }));
-check("F5 Q1-3 hỏi 중심 내용; Q4-9 có ( ㉠ ); Q10-12 hỏi 다른 것; Q13-15 hỏi 같은 것",
-  H4.slice(0, 3).every(function (q) { return /중심 내용/.test(q.q); }) &&
+check("F5 Q1-3 hỏi 주제 (SUA v334 audit de-thi-that: theo de 37, Doc 31-33 = 주제 찾기 — truoc day ghim nham 중심 내용); Q4-9 có ( ㉠ ); Q10-12 hỏi 다른 것; Q13-15 hỏi 같은 것",
+  H4.slice(0, 3).every(function (q) { return /주제/.test(q.q); }) &&
   H4.slice(3, 9).every(function (q) { return q.passage.indexOf("( ㉠ )") >= 0; }) &&
   H4.slice(9, 12).every(function (q) { return /다른 것/.test(q.q); }) &&
   H4.slice(12, 15).every(function (q) { return /같은 것/.test(q.q); }));

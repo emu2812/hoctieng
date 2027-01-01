@@ -108,7 +108,7 @@ function navLabels(w) { return qa(w, "#appSidebarNav .home-navbtn").map(b => nor
   async function freshHome(w, track) { ev(w, "state.track='" + (track || "en") + "'; state.trackChosen=true; curTab='home'; curLesson=null; render();"); await wait(120); }
 
   /* ---------- C0. Cache + chuỗi cấm (ghep tu manh, khong ghi literal) + đồng bộ ---------- */
-  check("C0-cache-v183; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v346"') >= 0, "sw.js phải bump ielts-cache-v201");
+  check("C0-cache-v183; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v347"') >= 0, "sw.js phải bump ielts-cache-v201");
   var bannedNeedle = ["Wav", "2Vec", "2"].join("");
   check("C0-no-banned-string", htmlSrc.indexOf(bannedNeedle) < 0 && cnSrc.indexOf(bannedNeedle) < 0, "không có chuỗi cấm QT-09 trong index/content-new");
   check("C0-sync-push", htmlSrc.indexOf('row("rb", "onboardingProfile"') >= 0 && htmlSrc.indexOf('row("rb", "onboardingDone"') >= 0, "syncPush phải có 2 row onboarding");

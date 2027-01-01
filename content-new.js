@@ -2817,7 +2817,7 @@ var BK_FORMAT_TP = [
   { old: "Sách cũ viết cho thi giấy, chưa nhắc thi trên máy tính (IBT). Có sách cũ ghi IBT là 60 câu, 85 phút — đó là số liệu cũ, nay đã sai.",
     now: "Thi trên máy (IBT), áp dụng từ kỳ IBT lần 5 (22/02/2025), giá trị chứng chỉ như thi giấy (2 năm). TOPIK I IBT: Nghe 26 câu (30 phút) + Đọc 26 câu (40 phút) = 52 câu, 70 phút, thang 400. Cấp 1 từ 121 điểm. Cấp 2 từ 236 điểm. TOPIK II IBT: Nghe 30 câu (35 phút) + Đọc 30 câu (40 phút) + Viết 3 nhiệm vụ (50 phút) = 63 nhiệm vụ, 125 phút, không nghỉ giữa các phần, thang 600. Cấp 3 từ 191 điểm. Cấp 4 từ 291 điểm. Cấp 5 từ 361 điểm. Cấp 6 từ 431 điểm. IBT bỏ câu 52 (chỉ còn 51, 53, 54). Luận dài 54 ở IBT là 400–500 chữ, không phải 600–700 chữ như thi giấy. Không được đọc điểm IBT theo bảng thi giấy, vì thang điểm và ngưỡng cấp khác nhau. 2 dạng Nghe mới của IBT (Đúng/Sai, chọn 2 đáp án) chưa có trên web, vì chưa đối chiếu được đề mẫu chính thức. NIIED chưa công bố đề IBT nào (tab TOPIK IBT trong 학습 자료실 của topik.go.kr vẫn trống, kiểm 12/12/2026; hướng dẫn HKEAA: \"TOPIK IBT Previous Test will be publicized in the future\"); chỉ có bản 체험하기 là hướng dẫn giao diện, không có ngân hàng câu hỏi hay chấm điểm. Nguồn tra cứu: topik.go.kr → 학습하기 → 학습 자료실." },
   { old: "Sách cũ hay ghi chung chung “Nghe có hội thoại, Đọc có đoạn văn, Viết có luận” mà không nói rõ từng dạng theo số câu.",
-    now: "Nghe TOPIK II (50 câu, mỗi câu 2 điểm): câu 1–3 chọn tranh hoặc biểu đồ khớp với đoạn nghe; câu 4–8 chọn câu nói tiếp theo; câu 9–12 chọn việc người nữ sẽ làm tiếp; câu 13–16 chọn câu đúng với nội dung nghe; câu 17–20 chọn ý chính của người nam; câu 21–50 mỗi đoạn nghe có 2 câu hỏi (hội thoại, phỏng vấn, tranh luận, bài giảng, phim tài liệu). Câu 1–20 chỉ nghe 1 lần. Câu 21–50 nghe 2 lần. Đọc TOPIK II (50 câu): câu 1–2 điền ngữ pháp; câu 3–4 chọn cách diễn đạt cùng nghĩa; câu 5–8 đọc quảng cáo hoặc thông báo ngắn; câu 9–12 chọn câu đúng với thông báo, biểu đồ hoặc đoạn ngắn; câu 13–15 xếp câu đúng thứ tự; các câu sau đọc đoạn dài dần, cuối là văn học, xã luận và văn học thuật. Viết TOPIK II: câu 51 điền câu đơn (10 điểm); câu 52 điền câu ghép (10 điểm); câu 53 mô tả số liệu, 200–300 chữ (30 điểm); câu 54 viết luận dài, 600–700 chữ (50 điểm). Chi tiết từng dạng bài học ở bài học, không học ở đây." },
+    now: "Nghe TOPIK II (50 câu, mỗi câu 2 điểm): câu 1–3 chọn tranh hoặc biểu đồ khớp với đoạn nghe; câu 4–8 chọn câu nói tiếp theo; câu 9–12 chọn việc người nữ sẽ làm tiếp; câu 13–16 chọn câu đúng với nội dung nghe; câu 17–20 chọn ý chính của người nam; câu 21–50 mỗi đoạn nghe có 2 câu hỏi (hội thoại, phỏng vấn, tranh luận, bài giảng, phim tài liệu). Câu 1–20 chỉ nghe 1 lần. Câu 21–50 nghe 2 lần. Đọc TOPIK II (50 câu): câu 1–2 điền ngữ pháp; câu 3–4 chọn cách diễn đạt cùng nghĩa; câu 5–8 đọc quảng cáo hoặc thông báo ngắn; câu 9–12 chọn câu đúng với thông báo, biểu đồ hoặc đoạn ngắn; câu 13–15 xếp câu đúng thứ tự; các câu sau đọc đoạn dài dần, cuối là văn học, xã luận và văn học thuật. Viết TOPIK II: câu 51 điền 2 câu vào 2 chỗ trống (mỗi chỗ 5 điểm) trong văn bản thực dụng ngắn như thông báo, thư mời, email (viết đuôi -(스)ㅂ니다); câu 52 điền 2 câu vào 2 chỗ trống (mỗi chỗ 5 điểm) trong đoạn văn giải thích, luận ngắn (viết đuôi -다); câu 53 mô tả số liệu, 200–300 chữ (30 điểm); câu 54 viết luận dài, 600–700 chữ (50 điểm). Chi tiết từng dạng bài học ở bài học, không học ở đây." },
   { old: "Sách cũ hay ghi “điểm IBT gấp đôi điểm thi giấy là đổi được cấp” hoặc “TOPIK II không có Viết”.",
     now: "Hai điều sách cũ hay ghi sai. Một: điểm IBT không đổi sang cấp bằng cách nhân đôi điểm thi giấy. Ngưỡng cấp IBT khác hẳn thi giấy (ví dụ cấp 2 IBT từ 236/400, còn thi giấy từ 140/200). Hai: TOPIK II có phần Viết thật — 4 nhiệm vụ, 100 điểm, gồm điền câu 51–52 và luận 53–54. Bỏ qua phần Viết là thiếu một phần ba điểm của bài thi." },
   { old: "Sách cũ hay in đề thi thật làm đề luyện, hoặc ghi “thi thử này là đề thật”.",
@@ -116511,40 +116511,40 @@ var TP_MOCK_IBT1_L = [
 ];
 var TP_MOCK_R = [
 {
-  "q": "윗글의 중심 내용을 고르십시오.",
+  "q": "이 글의 주제로 가장 알맞은 것을 고르십시오.",
   "passage": "저는 저녁마다 직접 요리를 합니다. 요리를 하면 좋아하는 음식을 마음대로 만들 수 있습니다. 처음에는 어려웠지만 이제는 요리하는 시간이 가장 즐겁습니다.",
   "o": [
-   "직접 요리하는 것이 즐겁다",
-   "요리는 어렵기만 하다",
-   "저녁에는 요리를 하지 않는다",
-   "음식은 사 먹는 것이 좋다"
+   "직접 요리하는 즐거움",
+   "요리의 어려움",
+   "저녁 식사 시간",
+   "음식 주문 방법"
   ],
   "a": 0,
-  "why": "Tác giả nói tự nấu ăn thì được nấu món mình thích theo ý muốn, và thời gian nấu ăn giờ là lúc vui nhất."
+  "why": "Tác giả nói tự nấu ăn thì được nấu món mình thích theo ý muốn, và thời gian nấu ăn giờ là lúc vui nhất — chủ đề là niềm vui tự nấu ăn."
  },
 {
-  "q": "윗글의 중심 내용을 고르십시오.",
+  "q": "이 글의 주제로 가장 알맞은 것을 고르십시오.",
   "passage": "저는 주말마다 자전거를 탑니다. 자전거를 타면 바람을 느끼며 경치를 볼 수 있습니다. 자전거를 탄 뒤에는 몸이 가벼워지고 기분이 좋아집니다.",
   "o": [
-   "주말에 자전거를 타면 몸과 기분이 좋아진다",
-   "자전거를 타면 몸이 무거워진다",
-   "주말에는 자전거를 타지 않는다",
-   "자전거는 타기 어렵기만 하다"
+   "주말 자전거 타기의 즐거움",
+   "자전거 고치는 방법",
+   "자전거 구입 방법",
+   "교통수단으로서의 자전거"
   ],
   "a": 0,
-  "why": "Tác giả nói cuối tuần đạp xe thì cảm nhận được gió, ngắm được cảnh, sau khi đạp xong người nhẹ nhõm và tâm trạng tốt lên."
+  "why": "Tác giả nói cuối tuần đạp xe thì cảm nhận được gió, ngắm được cảnh, sau khi đạp xong người nhẹ nhõm và tâm trạng tốt lên — chủ đề là niềm vui đạp xe cuối tuần."
  },
 {
-  "q": "윗글의 중심 내용을 고르십시오.",
+  "q": "이 글의 주제로 가장 알맞은 것을 고르십시오.",
   "passage": "저는 매일 한국어를 공부합니다. 처음에는 글자를 읽는 것이 어려웠지만 지금은 간단한 말을 할 수 있습니다. 한국어로 이야기할 수 있게 되어서 아주 기쁩니다.",
   "o": [
-   "매일 한국어를 공부해서 간단한 말을 할 수 있게 되었다",
-   "한국어는 공부하지 않는다",
-   "한국어로 이야기할 수 없어서 슬프다",
-   "글자를 읽는 것은 지금도 어렵다"
+   "한국어 공부의 즐거움",
+   "한국어 문법의 어려움",
+   "한국어 시험 준비",
+   "한국 여행 계획"
   ],
   "a": 0,
-  "why": "Tác giả nói học tiếng Hàn mỗi ngày, lúc đầu đọc chữ khó nhưng giờ nói được những câu đơn giản nên rất vui."
+  "why": "Tác giả nói học tiếng Hàn mỗi ngày, lúc đầu đọc chữ khó nhưng giờ nói được những câu đơn giản nên rất vui — chủ đề là niềm vui học tiếng Hàn."
  },
 {
   "q": "( ㉠ )에 들어갈 말로 가장 알맞은 것을 고르십시오.",
@@ -116748,19 +116748,19 @@ var TP_STROKES = [
 { han: "삶", py: "sam", vi: "Âm tiết sam — ㅅ + ㅏ + ㄻ; 받침 đôi ㄻ đọc [m]", nm: "", src: "Trong từ 삶 (sam — cuộc sống)", note: "Thứ tự viết cả khối: phụ âm đầu → nguyên âm → phụ âm cuối (받침 viết ở dưới). 받침 đôi ㄻ: khi đứng cuối hoặc trước phụ âm thì chỉ đọc âm sau ㅁ ([삼]); khi sau nó là nguyên âm thì âm đầu ㄹ chuyển sang âm tiết sau (삶이 [살미]).", st: ["phẩy", "mác", "sổ", "ngang ngắn", "ngang gập xuống", "ngang", "sổ gập sang phải", "sổ", "ngang gập xuống", "ngang"], d: ["M31,10 L10,56", "M31,10 L50,56", "M58,10 L58,56", "M58,32 L90,32", "M12,64 L49,64 L49,76", "M12,76 L49,76", "M12,76 L12,92 L49,92", "M51,64 L51,92", "M51,64 L88,64 L88,92", "M51,92 L88,92"], g: "Batchim đôi (đọc âm sau)" },
 { han: "읊", py: "eup", vi: "Âm tiết eup — ㅇ + ㅡ + ㄿ; 받침 đôi ㄿ đọc [p]", nm: "", src: "Trong từ 읊다 (eupda — ngâm thơ)", note: "Thứ tự viết cả khối: phụ âm đầu → nguyên âm → phụ âm cuối (받침 viết ở dưới). 받침 đôi ㄿ: khi đứng cuối hoặc trước phụ âm thì chỉ đọc âm sau ㅂ ([읍따]); khi sau nó là nguyên âm thì âm đầu ㄹ chuyển sang âm tiết sau (읊어 [을퍼]). Nguyên âm ngang (ㅡ) viết DƯỚI phụ âm đầu.", st: ["tròn", "ngang", "ngang gập xuống", "ngang", "sổ gập sang phải", "ngang", "sổ", "sổ", "ngang"], d: ["M50,8 Q24,8 24,26 Q24,44 50,44 Q76,44 76,26 Q76,8 50,8", "M24,55 L76,55", "M12,68 L49,68 L49,78", "M12,78 L49,78", "M12,78 L12,92 L49,92", "M51,68 L88,68", "M56,68 L56,92", "M83,68 L83,92", "M56,92 L83,92"], g: "Batchim đôi (đọc âm sau)" }
 ];
-// v210: Video mau cach viet chu Hangul. v320: TP_WRITE_VIDEOS co 47/65
+// v210: Video mau cach viet chu Hangul. v334: TP_WRITE_VIDEOS co 49/65
 // muc — cach dem: 65 muc TP_STROKES = 40 chu don (14 phu am co ban +
 // 10 nguyen am co ban + 5 phu am cang + 11 nguyen am doi) + 25 am tiet
-// mau (7 am tiet mau + 18 batchim); co video 47 = 40/40 chu don + 7/25
-// am tiet (가 한 산 밥 옷 국 잎). 18 am tiet chua co video (어 학 말 집 박 밖
-// 눈 꽃 물 달 밤 봄 방 강 값 읽 삶 읊): bai hoc hien cau "Chua co video
-// mau" nhu cu (da kiem render that v320 — 18/18 hien dung cau).
+// mau (7 am tiet mau + 18 batchim); co video 49 = 40/40 chu don + 9/25
+// am tiet (가 한 산 밥 옷 국 잎 밖 읊). 16 am tiet chua co video (어 학 말 집 박
+// 눈 꽃 물 달 밤 봄 방 강 값 읽 삶): bai hoc hien cau "Chua co video
+// mau" nhu cu (da kiem render that v320 — 18/18 hien dung cau; v334 +2 video — can kiem lai render 16/16).
 // v320 GĐ4-C (26/12): +2 am tiet co 받침 — 국 (뉴월드잡 uEkRgxEkn0Q, 538s, mo ta
 // neu 국·집·입, khung ~60s so do INITIAL→VOWEL→FINAL khop 4 net web) + 잎
 // ([Learn Korean] Improve your Korean faster GJQYyrak75U, 369s, mo ta liet ke
 // 잎, khung ~300s Writing Practice danh so 1-6 khop 6 net web); ca 2 oEmbed 200,
 // VONG 3 26/12, evidence scratch-video-2612/downloads/hangul/MANIFEST-hangul-A.md
-// + MANIFEST-hangul-C.md; con thieu 18 am tiet.
+// + MANIFEST-hangul-C.md; con thieu 16 am tiet (sau khi +밖/읊 o v334).
 // v248 kiem chung 30 muc co seg (oEmbed + xem khung hinh that tai moc
 // chapter, evidence scratch-v248/tp_videos.json); v268 W-TP V21 them 15
 // muc video ca bai (11 nguyen am doi + 4 am tiet co 받침, khong seg —
@@ -116810,7 +116810,10 @@ var TP_WRITE_VIDEOS = {
   // your Korean faster "Day 24 Batchim ㅂ, ㅍ" (mo ta liet ke 잎, khung ~300s
   // Writing Practice danh so 1-6 khop 6 net web); ca 2 oEmbed 200, VONG 3 26/12.
   "국": "uEkRgxEkn0Q",
-  "잎": "GJQYyrak75U"
+  "잎": "GJQYyrak75U",
+  // v334 audit de-thi-that 27/12: +2 am tiet — 밖 (kongkong Hangul "초등학교 2학년 받아쓰기 급수표 5급", 456s, doan 244–248s viet tron 밖, da xem khung hinh that: bat dau ㅂ, ket thuc ㄲ, dung thu tu) + 읊 (글샘터 "[악필교정 방법]초등학교 국어활동 4학년 1학기 110쪽 ㄾ, ㄿ, ㅀ", 297s, doan 100–125s viet tron 읊, da xem khung hinh that); ca 2 oEmbed 200, kiem 27/12. 꽃 CHUA them: doan cat kkot.mp4 (zalxz7NxGH4, 68–73s) moi viet toi net doc ㅗ, thieu ㅊ — can cat lai keo dai doan roi moi them (xem KO.md §6 FIX-4).
+  "밖": { id: "56uAOtlVtEU", start: 244, end: 248 },
+  "읊": { id: "Hsn1w4ZpcnE", start: 100, end: 125 }
 };
 // Lộ trình: 42 bước. Hangul tuần tự; các chặng sau mở khi chặng trước xong từ 80%.
 var TP_STAGES = [
@@ -116872,7 +116875,7 @@ var TP_SANDHI = [
     { w: "좋고", read: "조코", rr: "joko", vi: "tốt và…", why: "ㅎ + ㄱ hợp thành ㅋ: 좋고 đọc 조코." } ],
   quiz: [
     { q: "“좋다” đọc thành gì?", o: ["좋다 (joda)", "조타 (jota)", "조다 (joda)", "조카 (joka)"], a: 1, why: "ㅎ + ㄷ hợp thành ㅌ: 좋다 đọc 조타.", speak: "좋다" },
-    { q: "“축하” đọc thành gì?", o: ["추카 (chukha)", "추카 (chuka)"], a: 1, why: "ㅎ + ㄱ hợp thành ㅋ khi đọc: 축하 đọc [추카], RR của cách đọc là chuka. (Phiên âm Latin của danh từ vẫn giữ h: chukha.)", speak: "축하" } ] },
+    { q: "“축하” đọc thành gì?", o: ["축하 (chukha)", "추카 (chuka)"], a: 1, why: "ㅎ + ㄱ hợp thành ㅋ khi đọc: 축하 đọc [추카], RR của cách đọc là chuka. (Phiên âm Latin của danh từ vẫn giữ h: chukha.)", speak: "축하" } ] },
 { title: "Vòm hóa (구개음화) — ㄷ, ㅌ gặp 이 thành ㅈ, ㅊ",
   rule: "Patchim ㄷ hoặc ㅌ gặp âm tiết bắt đầu bằng 이 (ㅣ) thì đổi thành ㅈ hoặc ㅊ (âm vòm). Quy tắc này chỉ xảy ra khi 이 là hậu tố/ngữ pháp đi sau, không xảy ra trong cùng một hình vị.",
   examples: [
@@ -127313,9 +127316,15 @@ var TP_MOCK_IBT2_L = [
   "why": "Người đàn ông mua chiếc túi ở chợ hôm qua vì giá rẻ, người phụ nữ khen màu vàng của túi hợp với anh ấy ('노란색이 잘 어울려요') — bức tranh đúng là người đàn ông đang cầm túi màu vàng. Các bức tranh còn lại sai màu túi, sai người hoặc sai việc đang làm."
 },
 {
-  "q": "다음을 듣고 알맞은 도표를 고르십시오. (Đề thật dùng biểu đồ thật; ở đây trình bày các phương án bằng lời.)",
+  "q": "다음을 듣고 알맞은 도표를 고르십시오.",
   "script": "여자: 지난주 지하철 이용객 수를 알아볼까요? 월요일에는 만 명이 이용했고, 화요일에는 만 이천 명이었습니다. 수요일에는 구천 명이 이용했습니다.",
-  "o": ["월요일 1만 명, 화요일 1만 2천 명, 수요일 9천 명을 보여 주는 도표이다.", "월요일 1만 명, 화요일 9천 명, 수요일 1만 2천 명을 보여 주는 도표이다.", "월요일 1만 2천 명, 화요일 1만 명, 수요일 9천 명을 보여 주는 도표이다.", "월요일 1만 명, 화요일 1만 2천 명, 수요일 1만 1천 명을 보여 주는 도표이다."],
+  "img": "assets/topik/mock-ibt2-l2-chart.webp",
+  "o": [
+   "①번 도표",
+   "②번 도표",
+   "③번 도표",
+   "④번 도표"
+  ],
   "a": 0,
   "why": "Bản tin nói rõ 3 con số của tuần trước: 월요일 만 명 (10.000 lượt), 화요일 만 이천 명 (12.000 lượt), 수요일 구천 명 (9.000 lượt) — chỉ biểu đồ ghi 1만, 1만 2천, 9천 khớp cả 3 số. Biểu đồ hoán đổi số thứ Ba và thứ Tư sai; biểu đồ ghi thứ Hai 1만 2천 đã lấy số của thứ Ba; biểu đồ ghi thứ Tư 1만 1천 không có trong bản tin. Ghi chú: dạng câu này suy ra từ câu biểu đồ của đề giấy PBT (Q3), chưa đối chiếu trực tiếp với đề mẫu IBT."
 },
@@ -127566,52 +127575,52 @@ var TP_MOCK2_R = [
   "why": "'한결' nghĩa là 'hơn hẳn, rõ rệt hơn', nên '한결 편해졌다' đồng nghĩa với '훨씬 편해졌다' (thoải mái hơn hẳn)."
  },
  {
-  "q": "이 글의 중심 내용으로 가장 알맞은 것을 고르십시오.",
+  "q": "다음은 무엇에 대한 글인지 고르십시오.",
   "passage": "도서관 임시 휴관 안내. 다음 주 월요일부터 수요일까지 도서관 내부 공사로 인해 도서관을 이용할 수 없습니다. 목요일부터 다시 문을 엽니다. 휴관 기간에는 책을 빌리거나 반납할 수 없으니 미리 이용해 주시기 바랍니다.",
   "o": [
-   "도서관 공사 때문에 다음 주 월요일부터 수요일까지 도서관이 쉰다",
-   "도서관이 다음 주 내내 문을 닫는다",
-   "도서관에서는 책을 빌릴 수 없게 되었다",
-   "도서관 공사는 한 달 동안 계속된다"
+   "도서관 휴관 안내",
+   "도서관 공사 기간 연장 안내",
+   "새 도서관 개관 안내",
+   "도서관 책 반납 방법 안내"
   ],
   "a": 0,
-  "why": "Thông báo nói vì thi công nên thư viện nghỉ từ thứ Hai đến thứ Tư (3 ngày), mở lại từ thứ Năm. Nói 'nghỉ cả tuần sau' là sai."
+  "why": "Thông báo nói thư viện tạm nghỉ từ thứ Hai đến thứ Tư vì thi công trong nhà, mở lại từ thứ Năm — đây là thông báo tạm đóng cửa thư viện. 'Kéo dài thời gian thi công' hay 'mở thư viện mới' đều không có trong bài."
  },
  {
-  "q": "이 광고의 중심 내용으로 가장 알맞은 것을 고르십시오.",
+  "q": "다음은 무엇에 대한 글인지 고르십시오.",
   "passage": "봄맞이 대할인! 이번 주말 토요일과 일요일, 이틀 동안 모든 옷을 30% 할인된 가격에 판매합니다. 할인 기간이 끝나면 원래 가격으로 돌아가니 이번 기회를 놓치지 마세요. 단, 일부 상품은 할인에서 제외됩니다.",
   "o": [
-   "이번 주말 이틀 동안 모든 옷을 30% 할인한다",
-   "한 달 동안 모든 상품을 반값에 판다",
-   "일부 상품만 30% 할인한다",
-   "할인 기간이 지나도 같은 가격에 판다"
+   "옷 할인 광고",
+   "새 옷 출시 안내",
+   "옷 수선 서비스 안내",
+   "의류 매장 이전 안내"
   ],
   "a": 0,
-  "why": "Quảng cáo nói giảm giá 30% tất cả quần áo trong hai ngày cuối tuần này (thứ Bảy, Chủ nhật). 'Một số sản phẩm không được giảm' nghĩa là có sản phẩm nằm ngoài diện giảm, không phải chỉ một số sản phẩm được giảm."
+  "why": "Quảng cáo giảm giá 30% tất cả quần áo trong hai ngày cuối tuần này — đây là quảng cáo giảm giá quần áo. Bài không nói ra mắt đồ mới, sửa quần áo hay chuyển cửa hàng."
  },
  {
-  "q": "이 글의 중심 내용으로 가장 알맞은 것을 고르십시오.",
+  "q": "다음은 무엇에 대한 글인지 고르십시오.",
   "passage": "한국어 초급반 수강생 모집. 다음 달부터 매주 화요일과 목요일 저녁 7시에 초급반 수업을 시작합니다. 한국어를 처음 배우는 분은 누구나 신청할 수 있습니다. 첫 수업은 무료로 들어 볼 수 있으니 부담 없이 오세요.",
   "o": [
-   "다음 달부터 초급 한국어반을 모집하며 첫 수업은 무료이다",
-   "한국어 중급반 수업을 다음 달부터 시작한다",
-   "초급반은 매주 월요일에 수업한다",
-   "신청하려면 먼저 시험을 봐야 한다"
+   "한국어 초급반 모집 안내",
+   "한국어 중급반 개강 안내",
+   "한국어 시험 접수 안내",
+   "한국어 교재 판매 안내"
   ],
   "a": 0,
-  "why": "Thông báo tuyển sinh lớp sơ cấp tiếng Hàn (học tối thứ Ba, thứ Năm từ tháng sau), buổi đầu học thử miễn phí."
+  "why": "Thông báo tuyển sinh lớp sơ cấp tiếng Hàn, học tối thứ Ba, thứ Năm từ tháng sau, buổi đầu miễn phí — đây là thông báo tuyển sinh lớp sơ cấp. Bài không nói lớp trung cấp, đăng ký thi hay bán giáo trình."
  },
  {
-  "q": "이 글의 중심 내용으로 가장 알맞은 것을 고르십시오.",
+  "q": "다음은 무엇에 대한 글인지 고르십시오.",
   "passage": "지하철 2호선 공사 안내. 이번 주 일요일에는 선로 공사 때문에 2호선 일부 구간의 운행이 중단됩니다. 해당 구간을 이용할 분은 버스를 이용해 주시기 바랍니다. 공사는 일요일 하루만 진행되며 월요일부터는 정상 운행합니다.",
   "o": [
-   "이번 주 일요일 하루 2호선 일부 구간이 중단되니 버스를 이용해야 한다",
-   "2호선이 한 달 동안 운행하지 않는다",
-   "월요일부터 2호선 운행이 중단된다",
-   "공사 때문에 지하철 요금이 오른다"
+   "지하철 2호선 운행 중단 안내",
+   "지하철 요금 인상 안내",
+   "새 지하철 노선 개통 안내",
+   "지하철 시간표 변경 안내"
   ],
   "a": 0,
-  "why": "Thông báo nói chỉ Chủ nhật này một số đoạn tuyến 2 ngừng chạy để thi công, từ thứ Hai chạy lại bình thường."
+  "why": "Thông báo nói Chủ nhật này một số đoạn tuyến 2 ngừng chạy vì thi công đường ray, từ thứ Hai chạy lại bình thường — đây là thông báo ngừng chạy tàu. Bài không nói tăng giá vé, mở tuyến mới hay đổi giờ tàu."
  },
  {
   "q": "윗글의 내용과 같은 것을 고르십시오.",
@@ -128189,10 +128198,10 @@ var TP_MOCK2_W = [
  {
   "task": 51,
   "name": "Điền câu 51 — hoàn thành đoạn văn",
-  "prompt": "Đọc đoạn văn và tự điền câu phù hợp vào chỗ trống, rồi đối chiếu đáp án mẫu: '주말마다 공원에 가서 운동을 합니다. (               ) 그래서 기분이 좋아집니다.'",
-  "model": "Đáp án mẫu: '운동을 하면 몸도 건강해지고 마음도 가벼워집니다.' (Tập thể dục thì cơ thể khỏe hơn và tâm trạng cũng nhẹ nhõm hơn.)",
-  "why": "Chỗ trống cần một câu nêu lợi ích của việc tập thể dục để nối với kết quả '기분이 좋아집니다' (tâm trạng tốt lên).",
-  "criteria": "Tự chấm: câu điền có đúng ngữ pháp không? Có nêu được lợi ích phù hợp với câu sau không?"
+  "prompt": "Đọc thông báo và tự điền 1 câu phù hợp vào mỗi chỗ trống (2 chỗ: ①, ② — mỗi chỗ 5 điểm như đề thật), rồi đối chiếu đáp án mẫu: '한국어 말하기 대회 참가자를 모집합니다. ( ① ) 대회는 다음 달 10일 토요일 오후 2시에 3층 강당에서 열립니다. 참가를 원하는 학생은 이번 주 금요일까지 신청서를 사무실에 내야 합니다. ( ② )'",
+  "model": "Đáp án mẫu: ① '대회에 참가하고 싶은 학생은 누구나 신청할 수 있습니다.' (Bất cứ học sinh nào muốn tham gia cuộc thi đều có thể đăng ký.) ② '참가비는 없으니 부담 없이 신청해 주시기 바랍니다.' (Không mất phí tham gia, mong các bạn đăng ký mà không ngần ngại.)",
+  "why": "① cần một câu nêu đối tượng được mời tham gia, đặt trước thông tin thời gian, địa điểm thi. ② cần một câu kết mời gọi đăng ký, hợp với tính chất thông báo tuyển người. Cả 2 câu đều viết đuôi lịch sự -(스)ㅂ니다 như văn bản thực dụng của đề thật.",
+  "criteria": "Tự chấm: mỗi chỗ trống điền đủ 1 câu (2 câu = 10 điểm, mỗi câu 5 điểm)? Câu điền có đúng ngữ pháp và đúng đuôi lịch sự -(스)ㅂ니다 không? Câu ① có nêu đúng đối tượng tham gia, câu ② có phải câu kết mời gọi phù hợp với thông báo không?"
  },
  {
   "task": 53,
@@ -158194,10 +158203,10 @@ var TP_MOCK3_W = [
  {
   "task": 52,
   "name": "Điền câu 52 — hoàn thành đoạn văn",
-  "prompt": "Đọc đoạn văn và tự điền câu phù hợp vào chỗ trống, rồi đối chiếu đáp án mẫu: '저는 매일 밤 자기 전에 책을 읽습니다. (               ) 그래서 다음 날 아침에 기분이 좋습니다.'",
-  "model": "Đáp án mẫu: '책을 읽으면 마음이 차분해지고 잠도 잘 옵니다.' (Đọc sách thì tâm trạng bình tĩnh lại và cũng dễ ngủ hơn.)",
-  "why": "Chỗ trống cần một câu nêu lợi ích của việc đọc sách trước khi ngủ để nối với kết quả '다음 날 아침에 기분이 좋습니다' (sáng hôm sau tâm trạng tốt).",
-  "criteria": "Tự chấm: câu điền có đúng ngữ pháp không? Có nêu được lợi ích phù hợp với câu sau không? Có dùng từ nối tự nhiên không?"
+  "prompt": "Đọc đoạn văn và tự điền 1 câu phù hợp vào mỗi chỗ trống (2 chỗ: ①, ② — mỗi chỗ 5 điểm như đề thật), rồi đối chiếu đáp án mẫu: '요즘 많은 사람들이 건강을 위해 아침 운동을 시작한다. ( ① ) 운동을 하면 몸이 건강해질 뿐만 아니라 마음도 가벼워진다. 그러나 무리하게 운동을 하면 오히려 몸을 다칠 수 있다. ( ② )'",
+  "model": "Đáp án mẫu: ① '아침에 운동을 하면 하루를 상쾌하게 시작할 수 있다.' (Tập thể dục buổi sáng thì có thể bắt đầu ngày mới một cách sảng khoái.) ② '따라서 자신의 몸 상태에 맞게 적당히 운동하는 것이 중요하다.' (Vì vậy, việc tập thể dục vừa phải, phù hợp với tình trạng cơ thể của mình, là quan trọng.)",
+  "why": "① cần một câu nêu lợi ích của việc tập buổi sáng, nối mạch văn sang câu tiếp theo về lợi ích sức khỏe. ② cần một câu kết luận cân bằng sau câu '그러나…' (nhưng tập quá sức có thể bị thương). Cả 2 câu đều viết đuôi -다 như đoạn văn giải thích của đề thật.",
+  "criteria": "Tự chấm: mỗi chỗ trống điền đủ 1 câu (2 câu = 10 điểm, mỗi câu 5 điểm)? Câu điền có đúng ngữ pháp và đúng đuôi -다 không? Câu ① có nêu lợi ích nối mạch văn, câu ② có phải câu kết luận phù hợp sau '그러나…' không?"
  },
  {
   "task": 54,

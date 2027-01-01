@@ -110,9 +110,9 @@ function openTpStroke(w, han) {
   /* ============ A: cache + chuoi cam ============ */
   console.log("\n== A: cache + chuoi cam ==");
   {
-    check("A1 sw.js CACHE_VERSION = ielts-cache-v346; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai (v346 tu v332, khong phai do v333); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", /var CACHE_VERSION = "ielts-cache-v346"/.test(swSrc));
-    check("A2 sw.js v340===0 && v346===1 (am phu dinh dang an toan); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", (swSrc.match(/ielts-cache-v340/g) || []).length === 0 && (swSrc.match(/ielts-cache-v346/g) || []).length === 1,
-      "v340=" + (swSrc.match(/ielts-cache-v340/g) || []).length + " v346=" + (swSrc.match(/ielts-cache-v346/g) || []).length);
+    check("A1 sw.js CACHE_VERSION = ielts-cache-v347; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai (v347 tu v333, khong phai do v334); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", /var CACHE_VERSION = "ielts-cache-v347"/.test(swSrc));
+    check("A2 sw.js v340===0 && v347===1 (am phu dinh dang an toan); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328 (P1): v340->v341 theo sw.js hien tai; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", (swSrc.match(/ielts-cache-v340/g) || []).length === 0 && (swSrc.match(/ielts-cache-v347/g) || []).length === 1,
+      "v340=" + (swSrc.match(/ielts-cache-v340/g) || []).length + " v347=" + (swSrc.match(/ielts-cache-v347/g) || []).length);
     const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec"+"2") < 0);
     check("A3 chuỗi cấm QT-09 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
   }
@@ -147,15 +147,15 @@ function openTpStroke(w, han) {
     const ts = w.eval("TP_STROKES");
     const mv = w.eval("TP_WRITE_VIDEOS");
     check("C1 TP_STROKES = 65 muc", Array.isArray(ts) && ts.length === 65, "found " + (ts && ts.length));
-    check("C2 TP_WRITE_VIDEOS = 47 muc (SUA v268 V21: +15 — 11 nguyen am doi + 한/산/밥/옷; SUA 26/12 v320 GĐ4-C: +2 — 국/잎)", mv && Object.keys(mv).length === 47, "found " + (mv && Object.keys(mv).length));
+    check("C2 TP_WRITE_VIDEOS = 49 muc (SUA v268 V21: +15 — 11 nguyen am doi + 한/산/밥/옷; SUA 26/12 v320 GĐ4-C: +2 — 국/잎; SUA v334 audit de-thi-that: +2 — 밖/읊)", mv && Object.keys(mv).length === 49, "found " + (mv && Object.keys(mv).length));
     const missing = ts.filter(e => !mv[e.han]);
-    const missSyl = ["어", "학", "말", "집", "박", "밖", "눈", "꽃", "물", "달", "밤", "봄", "방", "강", "값", "읽", "삶", "읊"]; /* SUA v268 V21: 11 nguyen am doi + 한/산/밥/옷 da co video; SUA 26/12 v320 GĐ4-C: 국/잎 da co video */
-    check("C3 18 chu chua co video = 18 am tiet (11 nguyen am doi da du)",
-      missing.length === 18 && missSyl.every(h => missing.some(e => e.han === h)),
+    const missSyl = ["어", "학", "말", "집", "박", "눈", "꽃", "물", "달", "밤", "봄", "방", "강", "값", "읽", "삶"]; /* SUA v268 V21: 11 nguyen am doi + 한/산/밥/옷 da co video; SUA 26/12 v320 GĐ4-C: 국/잎 da co video; SUA v334 audit de-thi-that: 밖/읊 da co video */
+    check("C3 16 chu chua co video = 16 am tiet (11 nguyen am doi da du)",
+      missing.length === 16 && missSyl.every(h => missing.some(e => e.han === h)),
       "found " + missing.map(e => e.han).join(","));
-    check("C4 tat ca 47 muc: chuoi ID 11 ky tu (video nguyen) hoac {id,start,end} (0 <= start < end) (SUA v268 V21)",
+    check("C4 tat ca 49 muc: chuoi ID 11 ky tu (video nguyen) hoac {id,start,end} (0 <= start < end) (SUA v268 V21)",
       Object.values(mv).every(x => (typeof x === "string" && /^[A-Za-z0-9_-]{11}$/.test(x)) || (x && /^[A-Za-z0-9_-]{11}$/.test(x.id) && typeof x.start === "number" && typeof x.end === "number" && x.start >= 0 && x.end > x.start)));
-    const dur = { "-7RaanNNcJE": 223, "TPSg_hppsi0": 161, "GQ3uQhs092s": 382, "3l9cp5ikdr4": 274 };
+    const dur = { "-7RaanNNcJE": 223, "TPSg_hppsi0": 161, "GQ3uQhs092s": 382, "3l9cp5ikdr4": 274, "56uAOtlVtEU": 456, "Hsn1w4ZpcnE": 297 }; /* SUA v334: +2 video 밖/읊, thoi luong lay tu trang watch YouTube 27/12 */
     const segOk = Object.entries(mv).every(([h, x]) => typeof x === "string" || x.end <= (dur[x.id] || 0)); /* SUA v268 V21: muc chuoi khong co end */
     check("C5 end <= thoi luong video that (223/161/382/274) — chi ap cho muc {id,start,end}", segOk);
     const perVid = {};
@@ -240,8 +240,8 @@ function openTpStroke(w, han) {
     w.eval("state.track='tp'; go('practice')");
     /* SUA 13/12 v300 N4: the Viet chu #tpStrokeCard o cum G3 bi park — mo cum truoc roi moi doc. */
     (function () { var c = w.document.querySelector('#app details.g1-cluster[data-g6="G3"]'); if (c && !c.open) { c.open = true; c.dispatchEvent(new w.Event("toggle")); } })();
-    check("F2 card Viet chu TP ghi '47/65 mục có video mẫu' (SUA v268 V21; SUA 26/12 v320 GĐ4-C: 45->47 do +국/잎)",
-      (txt(w, "#tpStrokeCard") || "").includes("47/65 mục có video mẫu"));
+    check("F2 card Viet chu TP ghi '49/65 mục có video mẫu' (SUA v268 V21; SUA 26/12 v320 GĐ4-C: 45->47 do +국/잎; SUA v334 audit de-thi-that: 47->49 do +밖/읊)",
+      (txt(w, "#tpStrokeCard") || "").includes("49/65 mục có video mẫu"));
   }
 
   console.log("\nTOTAL: " + total + " checks, " + fails + " FAIL");

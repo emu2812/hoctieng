@@ -131,7 +131,7 @@ async function readWord(key, tx) {
 }
 
 (async function () {
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v333 (phu dinh an toan: v299 === 0 && v300 === 1) /* SUA 13/12 v300: sua pin bi bulk bump thay nham ca slot phu dinh (v300===0 && v300===1 — khong bao gio dung); SUA 23/11 v245: am phu dinh doi v244 -> v245 */; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", swSrc.indexOf('"ielts-cache-v304"') < 0 && swSrc.indexOf('"ielts-cache-v346"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v333 (phu dinh an toan: v299 === 0 && v300 === 1) /* SUA 13/12 v300: sua pin bi bulk bump thay nham ca slot phu dinh (v300===0 && v300===1 — khong bao gio dung); SUA 23/11 v245: am phu dinh doi v244 -> v245 */; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", swSrc.indexOf('"ielts-cache-v304"') < 0 && swSrc.indexOf('"ielts-cache-v347"') >= 0);
   check("C1 khong co chuoi cam Wav2Vec2 trong index.html", htmlSrc.indexOf("Wav2Vec2") < 0);
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) {}
   await sleep(60);

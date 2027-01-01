@@ -29,7 +29,7 @@ const sw = fs.readFileSync(DIR + "/sw.js", "utf8");
 
 // ---------- A. Tinh: code sua + cache ----------
 check("A1-fix co trong pronWeakData/add", idx.indexOf("v133: muc chan doan co the luu target null") >= 0 && idx.indexOf("if (!target) { var info = pronWeakSymInfo(track, sym);") >= 0);
-check("A2-cache sw.js 'ielts-cache-v333'; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346", sw.indexOf('CACHE_VERSION = "ielts-cache-v346"') >= 0);
+check("A2-cache sw.js 'ielts-cache-v333'; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347", sw.indexOf('CACHE_VERSION = "ielts-cache-v347"') >= 0);
 check("A3-khong con 'ielts-cache-v132' o 3 file", cnt(idx, "ielts-cache-v132") === 0 && cnt(cn, "ielts-cache-v132") === 0 && cnt(sw, "ielts-cache-v132") === 0);
 check("A4-khong chuoi cam 'Wav2Vec2' o index.html", cnt(idx, "Wav2Vec2") === 0);
 check("A5-M2 da sua (SUA v138): '4–5 tiêu chí' = 0, dung 'AI chấm 4 tiêu chí'", cnt(idx, "4–5 tiêu chí") === 0 && cnt(idx, "AI chấm 4 tiêu chí") >= 1);
