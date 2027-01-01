@@ -302,8 +302,8 @@ async function winBattle() {
   check("thoát sân: gỡ khỏi DOM, dọn trạng thái", !w.document.querySelector("#g71Stage")
     && RL.debug().battle === null);
 
-  check("sw.js bump v98 + nạp đủ 6 file g71, không nạp file game cũ; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349",
-    swSrc.includes("ielts-cache-v349") && swSrc.includes("g71_rong_lua.js") && swSrc.includes("g71_giai_do.js")
+  check("sw.js bump v98 + nạp đủ 6 file g71, không nạp file game cũ; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350",
+    swSrc.includes("ielts-cache-v350") && swSrc.includes("g71_rong_lua.js") && swSrc.includes("g71_giai_do.js")
     && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js"].every(function (f) { return swSrc.includes(f); })
     && !/word_adventure|language_quest|coop_room/.test(swSrc));
   check("index.html nối script g71_rong_lua.js", htmlSrc.includes('<script src="g71_rong_lua.js"></script>'));

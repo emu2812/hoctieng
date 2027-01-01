@@ -84,9 +84,9 @@ check("SUA 31/12 v332: 14355->14400 do +45 the moi A12 (ZH); SUA 31/12 v331: 143
   ev("__C.zhVocab.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 14400); /* SUA 29/12 v327: HSK7 */
 check("SUA 26/12 v320: 6.227->6.228 do +1 the tour (V-US9); SUA 23/12 v315 F5a: 6.226->6.227 do +1 the railway bo 389; C3 TC 469 bo / 6.228 the (SUA 20/12 v308 Đợt C C2: 6154->6226 do +72 thẻ (9 bộ mỏng 385/393/395/397/399/409/412/420/425 lên 10 thẻ/bộ); SUA 20/12 v308 Dot B (integrator): 6497->6154 do xoa 343 the trung headword (G2 fix_06), do lai runtime; SUA 19/12 v308: A4/A4-b +88 bo, 381/5.473->469/6.497)", ev("TC_VOCAB.length") === 469 &&
   ev("TC_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 6228);
-check("SUA 29/12 v324: 460->539 bo, 10373->14263 the do +79 bo/+3890 the NIKL moi vao lo trinh; SUA 23/12 v315 F4: 429->460 bo, 8916->10373 the (NIKL 2003 +31 bo, +1457 the); SUA 21/12 v311: 428->429 bo, 8896->8916 the do +v428 (20 the); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; C4 TP 460 bo / 10.373 the (SUA 19/12 v308: A1e +3 bo, A2 +100 bo, 324/4.865->427/8.807; runtime; stats.json v286 ghi 4.854 da lech +11 tu v287 — pin theo so do that)",
+check("SUA 01/01 v337: 14268->14270 do +2 the 고/로맨틱하다; SUA 29/12 v324: 460->539 bo, 10373->14263 the do +79 bo/+3890 the NIKL moi vao lo trinh; SUA 23/12 v315 F4: 429->460 bo, 8916->10373 the (NIKL 2003 +31 bo, +1457 the); SUA 21/12 v311: 428->429 bo, 8896->8916 the do +v428 (20 the); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; C4 TP 460 bo / 10.373 the (SUA 19/12 v308: A1e +3 bo, A2 +100 bo, 324/4.865->427/8.807; runtime; stats.json v286 ghi 4.854 da lech +11 tu v287 — pin theo so do that)",
   ev("TP_VOCAB.length") === 539 &&
-  ev("TP_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 14268,
+  ev("TP_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)") === 14270,
   "the=" + ev("TP_VOCAB.reduce(function(n,s){return n+(s.cards||[]).length;},0)"));
 
 /* ---------- D. Stages / grammar / bai tap / check ---------- */
@@ -143,8 +143,8 @@ check("F5 tieu de trang t5 = 'Lớp IELTS 0–3' (nhanh R10)",
   ev("state.track='t5'; state.trackChosen=true; render(); document.title") === "Lớp IELTS 0–3 — Bản mới");
 
 /* ---------- G. Cache: DA bump v305 ---------- */
-check("G1 sw.js CACHE_VERSION ielts-cache-v349 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228); SUA 29/12 v326 W2-L6: pin v338->v339 (theo sw.js main, QT-36); SUA 30/12 v328: pin v340->v341 (theo sw.js main, QT-36); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349",
-  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v349"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
+check("G1 sw.js CACHE_VERSION ielts-cache-v350 (bump v304->v305); SUA 17/12 v305: cache v304->v305 (slot am v293->v304 theo mau 2 slot, bay v228); SUA 29/12 v326 W2-L6: pin v338->v339 (theo sw.js main, QT-36); SUA 30/12 v328: pin v340->v341 (theo sw.js main, QT-36); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350",
+  swSrc.indexOf('CACHE_VERSION = "ielts-cache-v350"') >= 0 && swSrc.indexOf("ielts-cache-v304") < 0);
 check("G2 CACHE_ASSETS co track5-pic.js + 3 anh track5",
   swSrc.indexOf('"track5-pic.js"') >= 0 && swSrc.indexOf('"assets/track5/t5-room.png"') >= 0 &&
   swSrc.indexOf('"assets/track5/t5-prepositions.png"') >= 0 && swSrc.indexOf('"assets/track5/t5-clothes.png"') >= 0);

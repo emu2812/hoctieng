@@ -54,8 +54,8 @@ ORD.forEach(c => {
 });
 check("v284-25: '첫째'/'둘째' van con, khong trung the trong topic 8",
   get(`(function(){var ws=TP_VOCAB[8].cards.map(function(c){return c.w;});return ws.indexOf("첫째")>=0&&ws.indexOf("둘째")>=0&&new Set(ws).size===ws.length;})()`));
-check("SUA 31/12 v332: 14263->14268 do +5 the moi A12 (TP); SUA 29/12 v324: TP 10373->14263 the do +3890 the NIKL moi; SUA 23/12 v315 F4: 429/8.916->460/10.373 do +31 bo/+1.457 the NIKL; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; v284-25: tong the TP 10373; SUA 19/12 v308: 4865->8807 (A1e +3 bo, A2 +100 bo) (SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: 4854->4848 do L14 drop 6 the TP trung khoang trang; goc v284: 4843 + 11)",
-  get(`TP_VOCAB.reduce(function(a,t){return a+t.cards.length;},0)`) === 14268,
+check("SUA 01/01 v337: 14268->14270 do +2 the 고/로맨틱하다; SUA 31/12 v332: 14263->14268 do +5 the moi A12 (TP); SUA 29/12 v324: TP 10373->14263 the do +3890 the NIKL moi; SUA 23/12 v315 F4: 429/8.916->460/10.373 do +31 bo/+1.457 the NIKL; SUA 21/12 v311 run13-fix: 428->429 bo, 8896->8916 the (bo moi v428 'Chao hoi va gioi thieu' 20 the, L-08 GĐ2); SUA 20/12 V-BB-3: 427->428 bo, 8807->8896 the; v284-25: tong the TP 10373; SUA 19/12 v308: 4865->8807 (A1e +3 bo, A2 +100 bo) (SUA 08/12 v287 F-D B16: 4848->4865 (+17 the bo 319-323); SUA 08/12 v287: 4854->4848 do L14 drop 6 the TP trung khoang trang; goc v284: 4843 + 11)",
+  get(`TP_VOCAB.reduce(function(a,t){return a+t.cards.length;},0)`) === 14270,
   "got " + get(`TP_VOCAB.reduce(function(a,t){return a+t.cards.length;},0)`));
 check("v284-25: '세 번째' dung dang rut gon 세 (khong phai '셋 번째')",
   get(`TP_VOCAB[8].cards.filter(function(c){return c.w==="세 번째";})[0].err`).indexOf("셋 rút thành 세") >= 0);

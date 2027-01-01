@@ -213,7 +213,7 @@ function mkRounds(n, correctLane) {
     && rbSrc.indexOf("Mây vàng") >= 0 && rbSrc.indexOf("Chuỗi dài nhất") >= 0 && rbSrc.indexOf("g71ItemStar") >= 0, hubTxt.slice(0, 200));
 }
 /* ---- Cache + phạm vi ---- */
-check("sw.js bump v79 + nạp đủ 5 file g71; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349", swSrc.includes("ielts-cache-v349")
+check("sw.js bump v79 + nạp đủ 5 file g71; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350", swSrc.includes("ielts-cache-v350")
   && ["g71_common.js", "g71_luyen_go.js", "g71_rong_bay.js", "g71_ban_bong_bong.js", "g71_rong_lua.js"].every(function (f) { return swSrc.includes(f); }));
 check("index.html vẫn nạp g71_rong_bay.js", htmlSrc.includes('src="g71_rong_bay.js"'));
 

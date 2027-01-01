@@ -126,7 +126,7 @@ async function runDiag(track, txs) {
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
   await sleep(60);
 
-  check("C0 sw.js CACHE_VERSION la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349", swSrc.indexOf('"ielts-cache-v349"') >= 0);
+  check("C0 sw.js CACHE_VERSION la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350", swSrc.indexOf('"ielts-cache-v350"') >= 0);
 
   // ================= S2: CHAN DOAN TP 25 MAU =================
   check("S2a so mau: EN/ZH 12, TC 20, TP 25 (SUA 29/11 v266 W4: TC 12->20)", ev("PRON_DIAG_SETS.en.length") === 12 && ev("PRON_DIAG_SETS.zh.length") === 12 && ev("PRON_DIAG_SETS.tc.length") === 20 && ev("PRON_DIAG_SETS.tp.length") === 25);
