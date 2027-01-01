@@ -22713,7 +22713,7 @@ if (typeof CONTENT !== "undefined") { CONTENT.zhVocab = [
     },
     {
      "han": "最后一公里",
-     "pinyin": "zuìhòuyīgōnglǐ",
+     "pinyin": "zuìhòuyìgōnglǐ",
      "vi": "giao chặng cuối",
      "col": "最后一公里最贵",
      "ex": "最后一公里的成本最高。",
@@ -25585,7 +25585,7 @@ var ZH_PH_STEPS = [
 { id: "rules", title: "Quy tắc viết pinyin hay nhầm",
     hook: "Viết pinyin có vài chỗ gọn lại — nhớ 6 quy tắc này là đủ đọc đúng.",
     examples: ["ü sau j, q, x, y → u: ju, qu, xu, yu; nhưng ü sau n, l vẫn giữ hai chấm: nǚ (nữ), lǜ (xanh lá)", "iou có thanh mẫu → iu: jiu (không viết jiou)", "uen có thanh mẫu → un: lun (không viết luen)", "i đứng một mình → yi; u đứng một mình → wu; ü đứng một mình → yu", "iong đứng một mình → yong; ueng đứng một mình → weng"],
-    rule: "Các quy tắc gọn này chỉ đổi CÁCH VIẾT, không đổi cách đọc — ngoại lệ: ü sau n, l vẫn giữ hai chấm (nǚ nữ, lǜ xanh lá). Thêm 2 quy tắc: iong đứng một mình viết thành yong; ueng đứng một mình viết thành weng. Ngoài ra: hai thanh 3 liền nhau thì thanh đầu đọc thành thanh 2. Biến điệu 不 và 一: mặc định viết thanh gốc — 不 viết bù, 一 viết yī (chuẩn GB/T 16159-2012 §6.5.2); trong tài liệu dạy học, khi cần thì được phép viết theo biến điệu để người học đọc đúng ngay — web này viết thanh gốc cho 不 và 一 ở bài Đọc/Nghe; chỉ các ví dụ và trường cách đọc (read:) mới viết theo biến điệu (vd yí gè, bú shì); cả hai cách đều đúng theo §6.5.2, cách đọc thì luôn theo biến điệu: 不 trước thanh 4 đọc thành bú (bù huì, đọc bú huì), trước thanh 1/2/3 vẫn đọc bù (bùdǒng); 一 trước thanh 4 đọc thành yí (yī gè, đọc yí gè), trước thanh 1/2/3 đọc thành yì (yībiān, đọc yìbiān; shíyī diǎn, đọc shíyì diǎn). Riêng biến điệu 3+3 thì chỉ đổi cách đọc, không đổi cách viết (vẫn viết nǐ hǎo, đọc thành ní hǎo). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.",
+    rule: "Các quy tắc gọn này chỉ đổi CÁCH VIẾT, không đổi cách đọc — ngoại lệ: ü sau n, l vẫn giữ hai chấm (nǚ nữ, lǜ xanh lá). Thêm 2 quy tắc: iong đứng một mình viết thành yong; ueng đứng một mình viết thành weng. Ngoài ra: hai thanh 3 liền nhau thì thanh đầu đọc thành thanh 2. Biến điệu 不 và 一: thẻ từ vựng viết theo biến điệu để người học đọc đúng ngay — 不 trước thanh 4 viết bú, 一 trước thanh 4 viết yí, trước thanh 1/2/3 viết yì (theo ngoại lệ tài liệu dạy học, GB/T 16159-2012 §6.5.2). Văn xuôi (bài đọc, bài nghe) viết thanh gốc (bù/yī) theo mặc định §6.5.2; cách đọc thì luôn theo biến điệu: 不 trước thanh 4 đọc thành bú (bú huì), trước thanh 1/2/3 vẫn đọc bù (bùdǒng); 一 trước thanh 4 đọc thành yí (yí gè), trước thanh 1/2/3 đọc thành yì (yìbiān; shíyì diǎn). Riêng biến điệu 3+3 thì chỉ đổi cách đọc, không đổi cách viết (vẫn viết nǐ hǎo, đọc thành ní hǎo). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.",
     tip: "Gặp pinyin lạ thì tách ra: thanh mẫu + vận mẫu + dấu thanh, đọc từng phần rồi nối lại.",
     quiz: [
       { q: "“ü” sau j, q, x, y viết thành gì?", o: ["ü", "u", "v", "yu"], a: 1, why: "Bỏ hai chấm sau j, q, x, y: ju, qu, xu, yu — nhưng ü sau n, l vẫn giữ hai chấm: nǚ, lǜ.", speak: "句" },
@@ -25611,7 +25611,7 @@ var ZH_PH_STEPS = [
 { id: "sandhiBu", title: "Biến điệu 不: bù → bú trước thanh 4", sandhi: "bu",
     hook: "不 trước thanh 4 đọc thành bú, trước thanh 1/2/3 vẫn đọc bù: 不会 đọc bú huì, 不好 vẫn đọc bù hǎo.",
     examples: ["不会 bù huì — viết bù huì, đọc bú huì (không biết)", "不是 bù shì — viết bù shì, đọc bú shì (không phải)", "不对 bù duì — viết bù duì, đọc bú duì (không đúng)", "不好 bù hǎo — vẫn đọc bù hǎo (không tốt; 好 là thanh 3)", "不多 bù duō — vẫn đọc bù duō (không nhiều; 多 là thanh 1)", "不懂 bùdǒng — 不 đứng trước 懂 (thanh 3) nên vẫn đọc bù (không hiểu)"],
-    rule: "不 trước thanh 4 đọc thành thanh 2 (bú), trước thanh 1/2/3 vẫn đọc thanh 4 (bù). Mặc định viết thanh gốc bù (GB/T 16159-2012 §6.5.2); trong tài liệu dạy học, khi cần thì được phép viết bú để người học đọc đúng ngay — web này viết bú ở các ví dụ có chú thích biến điệu.",
+    rule: "不 trước thanh 4 đọc thành thanh 2 (bú), trước thanh 1/2/3 vẫn đọc thanh 4 (bù). Thẻ từ vựng viết bú (theo ngoại lệ tài liệu dạy học, GB/T 16159-2012 §6.5.2) để người học đọc đúng ngay; văn xuôi viết thanh gốc bù theo mặc định §6.5.2.",
     tip: "Nhìn thanh của chữ SAU 不: thanh 4 thì đọc bú, còn lại đọc bù. Đọc chậm từng cặp rồi đọc liền cả câu.",
     quiz: [
       { q: "“不会” đọc thành gì?", o: ["bù huì", "bú huì"], a: 1, why: "不 trước thanh 4 (会 huì) đọc thành bú: bú huì (viết vẫn là bù).", speak: "不会" },
@@ -25624,7 +25624,7 @@ var ZH_PH_STEPS = [
 { id: "sandhiYi", title: "Biến điệu 一: yī → yí / yì", sandhi: "yi",
     hook: "一 trước thanh 4 đọc yí, trước thanh 1/2/3 đọc yì, đứng cuối hoặc làm số thứ tự đọc yī: 一个 yí gè, 一天 yì tiān, 十一 shí yī.",
     examples: ["一个 yī gè — viết yī gè, đọc yí gè (một cái)", "一天 yī tiān — viết yī tiān, đọc yì tiān (một ngày)", "一边 yībiān — viết yībiān, đọc yìbiān (một bên)", "一起 yīqǐ — viết yīqǐ, đọc yìqǐ (cùng nhau)", "一次 yī cì — viết yī cì, đọc yí cì (một lần)", "十一 shí yī — viết shí yī, đọc shí yī (mười một; 一 đứng cuối)"],
-    rule: "一 trước thanh 4 đọc thành thanh 2 (yí), trước thanh 1/2/3 đọc thành thanh 4 (yì), đứng một mình / đứng cuối / làm số thứ tự đọc thanh 1 (yī). Mặc định viết thanh gốc yī (GB/T 16159-2012 §6.5.2); trong tài liệu dạy học, khi cần thì được phép viết yí/yì để người học đọc đúng ngay — web này viết yí/yì ở các ví dụ có chú thích biến điệu. Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn.",
+    rule: "一 trước thanh 4 đọc thành thanh 2 (yí), trước thanh 1/2/3 đọc thành thanh 4 (yì), đứng một mình / đứng cuối / làm số thứ tự đọc thanh 1 (yī). Thẻ từ vựng viết yí/yì (theo ngoại lệ tài liệu dạy học, GB/T 16159-2012 §6.5.2) để người học đọc đúng ngay; văn xuôi viết thanh gốc yī theo mặc định §6.5.2. Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn.",
     tip: "Nhìn thanh của chữ SAU 一: thanh 4 thì yí, thanh 1/2/3 thì yì, không có chữ sau thì yī.",
     quiz: [
       { q: "“一个” đọc thành gì?", o: ["yī gè", "yí gè"], a: 1, why: "一 trước thanh 4 (个 gè) đọc thành yí: yí gè (viết vẫn là yī).", speak: "一个" },
@@ -25632,7 +25632,7 @@ var ZH_PH_STEPS = [
       { q: "“一天” đọc thành gì?", o: ["yī tiān", "yì tiān"], a: 1, why: "一 trước thanh 1 (天 tiān) đọc thành yì: yì tiān.", speak: "一天" },
       { q: "“十一” — 一 ở cuối đọc thành gì?", o: ["yì (thanh 4)", "yī (thanh 1)"], a: 1, why: "一 đứng cuối (mười một) nên đọc thanh 1: shí yī.", speak: "十一" },
       { q: "Câu “你是学生吗？” — ngữ điệu cuối câu thế nào?", o: ["Đi xuống", "Đi lên"], a: 1, why: "Câu hỏi với 吗: giọng đi lên ở cuối câu.", speak: "你是学生吗" },
-      { q: "Theo GB/T 16159-2012 §6.5.2, trong tài liệu dạy học, “不” và “一” được viết thế nào?", o: ["Bắt buộc luôn viết thanh gốc, không có ngoại lệ", "Mặc định viết thanh gốc; dạy học được phép viết theo biến điệu khi cần"], a: 1, why: "§6.5.2: 一 và 不 mặc định viết thanh gốc; trong dạy học được phép viết biến điệu khi cần (vd bú shì, yí gè). Web này viết theo biến điệu ở các ví dụ có chú thích.", speak: "不一" }
+      { q: "Theo quy ước của web này (GB/T 16159-2012 §6.5.2, ngoại lệ tài liệu dạy học), thẻ từ vựng viết “不” và “一” thế nào?", o: ["Viết thanh gốc bù/yī, chỉ đọc theo biến điệu", "Viết theo biến điệu bú/yí/yì để đọc đúng ngay"], a: 1, why: "Thẻ từ vựng viết theo biến điệu (bú/yí/yì) — theo ngoại lệ tài liệu dạy học của §6.5.2; văn xuôi viết thanh gốc, cách đọc luôn theo biến điệu.", speak: "不一" }
     ] }
 ]
 /* v180: du lieu luyen bien dieu rieng cho 3 bai sandhi — moi bai: pairs (nghe
@@ -27267,7 +27267,7 @@ var ZH_GRAMMAR = [ {
   "speak": "我的书被他拿走了。杯子被打碎了。他被老师表扬了。我的作业被老师收走了。",
   "rule": "Công thức: chủ ngữ + 被/叫/让 + (người gây ra) + động từ + kết quả. Sau động từ thường có kết quả (走了, 碎了…), không đứng trơ. 被 trang trọng hơn; 叫/让 khẩu ngữ hơn, hay dùng khi việc xảy ra không hay (手机让人偷走了, 他叫狗咬了一口). Khác với 叫/让 trong câu kiêm ngữ (妈妈叫我吃饭) là bảo ai làm gì, không phải bị động.",
   "tip": "Bị động không chỉ là chuyện xấu: 被表扬 là được khen, vẫn dùng 被.",
-  "note": "Nhãn HSK là mức đặt theo trình độ. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù).",
+  "note": "Nhãn HSK là mức đặt theo trình độ. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì).",
   "quiz": [
    {
     "q": "“我的书被他拿走了” nghĩa là gì?",
@@ -43675,7 +43675,7 @@ ZH_LISTENING.push(
 { "sp": "A", "han": "上午的吧，越早越好。", "py": "Shàngwǔ de ba, yuè zǎo yuè hǎo.", "vi": "Buổi sáng đi, càng sớm càng tốt." },
 { "sp": "B", "han": "上午八点有一班，十一点半到上海，你看可以吗？", "py": "Shàngwǔ bā diǎn yǒu yī bān, shíyī diǎn bàn dào Shànghǎi, nǐ kàn kěyǐ ma?", "vi": "8 giờ sáng có một chuyến, 11 giờ rưỡi tới Thượng Hải, bạn thấy được không?" },
 { "sp": "A", "han": "可以，就要这张吧，多少钱？", "py": "Kěyǐ, jiù yào zhè zhāng ba, duōshao qián?", "vi": "Được, lấy vé này, bao nhiêu tiền?" },
-{ "sp": "B", "han": "二百五十块，请出示你的身份证。", "py": "Èr bǎi wǔshí kuài, qǐng chūshì nǐ de shēnfènzhèng.", "vi": "250 tệ, xin xuất trình chứng minh thư của bạn." } ], "note": "Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù).", "questions": [
+{ "sp": "B", "han": "二百五十块，请出示你的身份证。", "py": "Èr bǎi wǔshí kuài, qǐng chūshì nǐ de shēnfènzhèng.", "vi": "250 tệ, xin xuất trình chứng minh thư của bạn." } ], "note": "Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì).", "questions": [
 { "q": "A想买去哪里的票？", "o": [ "上海", "北京", "广州", "杭州" ], "a": 0, "why": "A nói: 后天去上海的火车票。" },
 { "q": "A想坐什么时候的车？", "o": [ "上午的，越早越好", "下午的", "晚上的", "半夜的" ], "a": 0, "why": "A nói: 上午的吧，越早越好。" },
 { "q": "这班车几点到上海？", "o": [ "十一点半", "十点半", "十二点", "十一点" ], "a": 0, "why": "B nói: 十一点半到上海。" },
@@ -43863,7 +43863,7 @@ ZH_LISTENING.push(
 { "sp": "A", "han": "我一般十二点以后才睡，睡前总要看一会儿手机。", "py": "Wǒ yībān shí èr diǎn yǐhòu cái shuì, shuì qián zǒng yào kàn yī huìr shǒujī.", "vi": "Tôi thường sau 12 giờ mới ngủ, trước khi ngủ luôn xem điện thoại một lúc." },
 { "sp": "B", "han": "这就是原因。睡前看手机会影响睡眠，你试试十一点以前睡觉，睡前半个小时不看手机。", "py": "Zhè jiù shì yuányīn. Shuì qián kàn shǒujī huì yǐngxiǎng shuìmián, nǐ shì shi shíyī diǎn yǐqián shuì jiào, shuì qián bàn gè xiǎoshí bù kàn shǒujī.", "vi": "Đó chính là nguyên nhân. Xem điện thoại trước khi ngủ ảnh hưởng giấc ngủ, bạn thử ngủ trước 11 giờ, nửa tiếng trước khi ngủ không xem điện thoại." },
 { "sp": "A", "han": "好的，我试试。还需要吃药吗？", "py": "Hǎo de, wǒ shì shi. Hái xūyào chī yào ma?", "vi": "Vâng, tôi thử xem. Có cần uống thuốc không?" },
-{ "sp": "B", "han": "先不用吃药，改变习惯一个星期，看看有没有好转。", "py": "Xiān bù yòng chī yào, gǎibiàn xíguàn yī gè xīngqī, kàn kan yǒu méiyǒu hǎozhuǎn.", "vi": "Trước mắt chưa cần uống thuốc, thay đổi thói quen một tuần, xem có khá hơn không." } ], "note": "Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù).", "questions": [
+{ "sp": "B", "han": "先不用吃药，改变习惯一个星期，看看有没有好转。", "py": "Xiān bù yòng chī yào, gǎibiàn xíguàn yī gè xīngqī, kàn kan yǒu méiyǒu hǎozhuǎn.", "vi": "Trước mắt chưa cần uống thuốc, thay đổi thói quen một tuần, xem có khá hơn không." } ], "note": "Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì).", "questions": [
 { "q": "A最近怎么了？", "o": [ "总是睡不好，白天没有精神", "总是睡太多", "不想睡觉", "睡得很好" ], "a": 0, "why": "A nói: 我最近总是睡不好，白天没有精神。" },
 { "q": "A平时几点睡觉？", "o": [ "十二点以后", "十点", "十一点", "九点" ], "a": 0, "why": "A nói: 我一般十二点以后才睡。" },
 { "q": "医生说原因是什么？", "o": [ "睡前看手机会影响睡眠", "工作太少", "吃得太多", "运动太少" ], "a": 0, "why": "B nói: 睡前看手机会影响睡眠。" },
@@ -44040,7 +44040,7 @@ MERGED216:家}
     { "han": "零", "pinyin": "líng", "vi": "số không", "col": "零加五", "ex": "零加五等于五。", "exv": "Không cộng năm bằng năm." },
     { "han": "百", "pinyin": "bǎi", "vi": "trăm", "col": "一百个学生", "ex": "学校里有一百个学生。", "exv": "Trong trường có một trăm học sinh." },
     { "han": "千", "pinyin": "qiān", "vi": "nghìn; một nghìn", "col": "一千页", "ex": "这本书有一千页。", "exv": "Quyển sách này có một nghìn trang." },
-    { "han": "一千", "pinyin": "yīqiān", "vi": "một nghìn", "col": "一千个学生", "ex": "我们学校有一千个学生。", "exv": "Trường chúng tôi có một nghìn học sinh.", "use": "Số từ, chỉ 1.000 — ghép 一 + 千. Đứng trước đơn vị đếm (一千个学生, 一千页).", "err": "Đừng nhầm 一千 (1.000) với 一万 (10.000) — một nghìn chỉ bằng một phần mười của một vạn." },
+    { "han": "一千", "pinyin": "yìqiān", "vi": "một nghìn", "col": "一千个学生", "ex": "我们学校有一千个学生。", "exv": "Trường chúng tôi có một nghìn học sinh.", "use": "Số từ, chỉ 1.000 — ghép 一 + 千. Đứng trước đơn vị đếm (一千个学生, 一千页).", "err": "Đừng nhầm 一千 (1.000) với 一万 (10.000) — một nghìn chỉ bằng một phần mười của một vạn." },
 MERGED216:今天},
     { "han": "点", "pinyin": "diǎn", "vi": "giờ (chỉ giờ)", "col": "三点", "ex": "我们三点见。", "exv": "Chúng ta gặp nhau lúc ba giờ." },
     { "han": "分", "pinyin": "fēn", "vi": "phút; chia ra; phân chia", "col": "五分", "ex": "现在是两点零五分。", "exv": "Bây giờ là hai giờ năm phút." },
@@ -44273,8 +44273,8 @@ MERGED216:交通},
 /* ---------- PHA 3 (27/10/2026): PHA 3 — MODULE TIENG TRUNG (67 muc p3-, chang 2 +12, chang 3 +19, chang 4/5/6 moi chang +12; kiem chung doc lap: 0 muc bi bo; sua 3x 'bù rènzhēn' -> 'bú rènzhēn' de thong nhat quy uoc bien thanh 不 truoc thanh 4 trong batch) ---------- */
 // Pha 3 — Bổ sung module tiếng Trung (tự soạn 100%, không trích nguyên văn giáo trình).
 // CHỈ append vào ZH_*; KHÔNG thêm bộ zhVocab; KHÔNG mở cổng kiểm tra/thi thử nào.
-// Quy ước pinyin (GB/T 16159-2012): viết theo thanh gốc — 不 viết bù, 一 viết yī;
-// (ví dụ: 一边 đọc yìbiān vì 边 thanh 1; 不去 đọc búqù vì 去 thanh 4).
+// Quy ước pinyin (GB/T 16159-2012, ngoại lệ tài liệu dạy học): thẻ từ vựng viết theo biến điệu — 不 viết bú, 一 viết yí/yì;
+// (ví dụ: 一边 viết yìbiān vì 边 thanh 1; 不去 viết búqù vì 去 thanh 4).
 // Trường speak ở mục ngữ pháp giữ dạng chữ Hán thuần như mẫu cũ để đọc máy;
 // mọi câu đó đều đã có đủ pinyin + dịch tiếng Việt ở trường examples.
 (function () {
@@ -44556,7 +44556,7 @@ ZH_GRAMMAR.push.apply(ZH_GRAMMAR, [
   "speak": "我是学生。(Wǒ shì xuésheng.) — Tôi là học sinh.他是我的朋友。(Tā shì wǒ de péngyou.) — Anh ấy là bạn của tôi.你是学生吗？(Nǐ shì xuésheng ma?) — Bạn có phải là học sinh không?我不是老师。(Wǒ bù shì lǎoshī.) — Tôi không phải là thầy giáo.",
   "rule": "是 nối chủ ngữ với thân phận hoặc đặc điểm: (1) nói là ai/là cái gì (我是学生, 他是我的老师); (2) nói đặc điểm bằng mẫu 是……的 (花是白的 — hoa màu trắng; 衣服是干净的 — quần áo sạch); (3) nói sự tồn tại ở một nơi (车站东边是一个学校 — phía đông bến xe có một trường học). 吗 đặt cuối câu trần thuật thành câu hỏi (你是学生吗？); 不 đứng trước 是 để phủ định (我不是老师); 呢 hỏi lại đối phương (你呢？).",
   "tip": "Đừng nói 是 rồi bỏ lửng: 是 luôn cần có nội dung đằng sau (là ai, là cái gì).",
-  "note": "Câu ví dụ chỉ dùng từ chặng 1 (kèm hư từ 的/在/很 đã gặp trong cụm đi kèm của thẻ). Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù).",
+  "note": "Câu ví dụ chỉ dùng từ chặng 1 (kèm hư từ 的/在/很 đã gặp trong cụm đi kèm của thẻ). Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì).",
   "quiz": [
    {"q": "Câu nào nói đúng 'Tôi là học sinh'?", "o": ["我是学生", "我学生是", "我是学", "学生我是"], "a": 0, "why": "是 đứng giữa chủ ngữ và thân phận: 我是学生。"},
    {"q": "Muốn hỏi 'Bạn có phải là học sinh không?' thì nói?", "o": ["你是学生吗", "你是学生", "你吗是学生", "学生你是吗"], "a": 0, "why": "吗 đặt cuối câu trần thuật thành câu hỏi: 你是学生吗？"},
@@ -58612,7 +58612,7 @@ var ZH_VOCAB_EXPAND = [
   { han: "十二", pinyin: "shí'èr", vi: "mười hai", col: "十二点", ex: "十二点吃午饭。", exv: "12 giờ ăn trưa." },
   { han: "二十", pinyin: "èrshí", vi: "hai mươi", col: "二十岁", ex: "我今年二十岁。", exv: "Năm nay tôi hai mươi tuổi." },
   { han: "三十", pinyin: "sānshí", vi: "ba mươi", col: "三十分钟", ex: "要三十分钟。", exv: "Cần ba mươi phút." },
-  { han: "一百", pinyin: "yībǎi", vi: "một trăm", col: "一百块", ex: "这个一百块。", exv: "Cái này một trăm đồng." },
+  { han: "一百", pinyin: "yìbǎi", vi: "một trăm", col: "一百块", ex: "这个一百块。", exv: "Cái này một trăm đồng." },
   { han: "下午", pinyin: "xiàwǔ", vi: "buổi chiều", col: "下午三点", ex: "下午三点开会。", exv: "3 giờ chiều họp." },
   { han: "明天", pinyin: "míngtiān", vi: "ngày mai", col: "明天早上", ex: "明天早上我们去公园。", exv: "Sáng mai chúng tôi đi công viên." },
   { han: "昨天", pinyin: "zuótiān", vi: "hôm qua", col: "昨天去", ex: "我昨天去学校了。", exv: "Hôm qua tôi đã đến trường." },

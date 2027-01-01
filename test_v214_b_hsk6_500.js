@@ -87,7 +87,7 @@ const expected500 = JSON.parse(fs.readFileSync(path.join(BASE, "hsk6_500_cards.j
 const byTopic = {};
 hsk6.forEach(function (s) { byTopic[s.topic] = s; });
 /* SUA 07/12 v286: 5 truong sua dung o 4b — 策划 vi bo han lap (B9 v219-v224); 端午节 exv 粽子 la banh u khong phai banh chung (read_B4a S3-10); 便 vi/ex/exv: vi tien loi chi dung trong 方便, the day 便 la trang tu thi, lien + tinh tu tien (read_B4a S3-08), ex dung chinh 便. */
-const B9_FIX = { "策划:vi": "lên kế hoạch", "端午节:exv": "Tết Đoan Ngọ chúng ta ăn bánh ú (bánh nếp gói lá tre).", "便:vi": "tiện; thì, liền", "便:ex": "我吃完饭便去上学了。", "便:exv": "Tôi ăn cơm xong liền đi học.", "阔:ex": "江面很阔。", "阔:exv": "Mặt sông rất rộng.", "想不到:pinyin": "xiǎngbudào", "想不到:vi": "không ngờ (thanh nhẹ)" }; /* SUA 07/12 v286: +阔 ex/exv — ex phai dung chinh tu dau muc 阔 thay hop tu 辽阔 (fix_G5_C S3-B) */ /* SUA 25/12 v318 GA-fix: +想不到 pinyin xiǎngbùdào->xiǎngbudào + vi "(thanh nhẹ)" theo GF 0025-2021 (audit neutralDiff: 不 thanh nhẹ; GĐ2 v317 doi ca pinyin + them chu thich vao vi) */
+const B9_FIX = { "策划:vi": "lên kế hoạch", "端午节:exv": "Tết Đoan Ngọ chúng ta ăn bánh ú (bánh nếp gói lá tre).", "便:vi": "tiện; thì, liền", "便:ex": "我吃完饭便去上学了。", "便:exv": "Tôi ăn cơm xong liền đi học.", "阔:ex": "江面很阔。", "阔:exv": "Mặt sông rất rộng.", "想不到:pinyin": "xiǎngbudào", "想不到:vi": "không ngờ (thanh nhẹ)", "不便:pinyin": "búbiàn", "不见:pinyin": "bújiàn", "不料:pinyin": "búliào", "不再:pinyin": "búzài", "不至于:pinyin": "búzhìyú" }; /* SUA 01/01 v336 GA-fix: +5 pinyin 不->bú truoc thanh 4 theo quy uoc moi fix-zh v2 (the tu vung viet theo bien dieu) */ /* SUA 07/12 v286: +阔 ex/exv — ex phai dung chinh tu dau muc 阔 thay hop tu 辽阔 (fix_G5_C S3-B) */ /* SUA 25/12 v318 GA-fix: +想不到 pinyin xiǎngbùdào->xiǎngbudào + vi "(thanh nhẹ)" theo GF 0025-2021 (audit neutralDiff: 不 thanh nhẹ; GĐ2 v317 doi ca pinyin + them chu thich vao vi) */
 let mismatch = [];
 expected500.forEach(function (exp) {
   const set = byTopic[exp.topic];
@@ -100,7 +100,7 @@ expected500.forEach(function (exp) {
     if (got[f] !== exp[f]) mismatch.push(exp.han + ": truong " + f + " khac");
   });
 });
-check("B9 500 the moi khop dung hsk6_500_cards.json (dung bo + dung 5 truong con lai) (SUA 05/12 v284 L14: 3 the gop vi — 节/局/好不容易, chuan hoa vi theo l14_edits.json; SUA 07/12 v286: +7 truong sua dung 4b — 策划 vi, 端午节 exv, 便 vi/ex/exv, 阔 ex/exv; SUA 25/12 v318 GA-fix: +想不到 pinyin xiǎngbudào + vi 'không ngờ (thanh nhẹ)' theo GF 0025-2021)", mismatch.length === 0,
+check("B9 500 the moi khop dung hsk6_500_cards.json (dung bo + dung 5 truong con lai) (SUA 05/12 v284 L14: 3 the gop vi — 节/局/好不容易, chuan hoa vi theo l14_edits.json; SUA 07/12 v286: +7 truong sua dung 4b — 策划 vi, 端午节 exv, 便 vi/ex/exv, 阔 ex/exv; SUA 25/12 v318 GA-fix: +想不到 pinyin xiǎngbudào + vi 'không ngờ (thanh nhẹ)' theo GF 0025-2021; SUA 01/01 v336 GA-fix: +5 pinyin 不->bú (不便/不见/不料/不再/不至于) theo quy uoc moi fix-zh v2)", mismatch.length === 0,
   mismatch.slice(0, 5).join(" | "));
 // 8 bo moi: moi bo 20 the, hsk=HSK6, hskNote chuan
 const NOTE = "Nhãn cấp là mức đặt chủ đề. Không phải từ đề cương HSK 3.0 chính thức.";

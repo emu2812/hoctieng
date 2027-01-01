@@ -53,7 +53,7 @@ check("T0b SACH86_B1 ton tai", Array.isArray(B1));
 
 console.log("\n== T1: cache sw.js v260 ==");
 const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-check("T1a sw.js co ielts-cache-v333 dung 1 lan; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", (sw.match(/ielts-cache-v348/g) || []).length === 1, (sw.match(/ielts-cache-v304/g) || []).length);
+check("T1a sw.js co ielts-cache-v333 dung 1 lan; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349", (sw.match(/ielts-cache-v349/g) || []).length === 1, (sw.match(/ielts-cache-v304/g) || []).length);
 check("T1b sw.js khong con ielts-cache-v259", (sw.match(/ielts-cache-v259/g) || []).length === 0, (sw.match(/ielts-cache-v259/g) || []).length);
 
 console.log("\n== T2: du 60 unit dung thu tu/nhom/ten ==");

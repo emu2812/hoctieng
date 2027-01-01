@@ -32,7 +32,7 @@ const cn = fs.readFileSync(DIR + "/content-new.js", "utf8");
 const sw = fs.readFileSync(DIR + "/sw.js", "utf8");
 
 // ---------- A. Tinh: cache + map video + ghi chu ----------
-check("A1-cache sw.js 'ielts-cache-v333'; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", sw.indexOf('CACHE_VERSION = "ielts-cache-v348"') >= 0);
+check("A1-cache sw.js 'ielts-cache-v333'; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349", sw.indexOf('CACHE_VERSION = "ielts-cache-v349"') >= 0);
 check("A2-khong con 'ielts-cache-v138' o 3 file", cnt(idx, "ielts-cache-v138") === 0 && cnt(cn, "ielts-cache-v138") === 0 && cnt(sw, "ielts-cache-v138") === 0);
 check("A3-LISTEN_VIDEO_KEY co en + zh + tc + tp", idx.indexOf('LISTEN_VIDEO_KEY = { en: "voa-break-the-news", zh: "zh-e10", tc: "tc-e5", tp: "tp-e10" }') >= 0);
 check("A4-zh-e10/tc-e5/tp-e10 moi key 1 lan, dung id (SUA 29/11 v266 W4 TC#13: tc-e5 BBC NzYxS_Xy0oM -> Friends S8SfNWz4LPg)", cnt(cn, 'key: "zh-e10"') === 1 && cn.indexOf('id: "5IgodoE6WUk"') >= 0 && cnt(cn, 'key: "tc-e5"') === 1 && cn.indexOf('id: "S8SfNWz4LPg"') >= 0 && cnt(cn, 'key: "tp-e10"') === 1 && cn.indexOf('id: "O8cvIyMcBUY"') >= 0);

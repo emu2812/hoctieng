@@ -61,10 +61,17 @@ check("V10 0 lan 'theo de mau HSK 3.0'", (htmlSrc.match(/theo đề mẫu HSK 3\
 check("V10 co nhan 'he 6 cap cu (HSK 2.0)'", htmlSrc.includes("hệ 6 cấp cũ (HSK 2.0)"));
 
 // ---------- V12: quy tắc 一/不 ----------
-check("V12 quy tac bo chu 'luon', dung chuan §6.5.2",
-  cnSrc.includes("Mặc định viết thanh gốc; dạy học được phép viết theo biến điệu khi cần"));
-check("V12 'luon viet thanh goc' chi con 1 lan (phuong an SAI cua quiz GB/T)",
-  (cnSrc.match(/luôn viết thanh gốc/g) || []).length === 1, "n=" + (cnSrc.match(/luôn viết thanh gốc/g) || []).length);
+/* SUA 01/01 v336 (fix-zh v2): quy uoc doi — khong con "Mac dinh viet thanh goc"
+   (0 lan); the tu vung viet theo bien dieu theo ngoai le tai lieu day hoc
+   §6.5.2 — quiz B4 moi: "Theo quy uoc cua web nay (GB/T 16159-2012 §6.5.2,
+   ngoai le tai lieu day hoc), the tu vung viet “不” va “一” the nao?"
+   (do bang ham that: "Mac dinh viet thanh goc" 0 lan, "Theo quy uoc cua web
+   nay (GB/T 16159-2012 §6.5.2, ngoai le tai lieu day hoc)" 1 lan,
+   "luon viet thanh goc" 0 lan, "Chu thich bien dieu" 94 lan). */
+check("V12 quy tac moi: bo 'Mac dinh viet thanh goc', dung quy uoc web §6.5.2 (SUA 01/01 v336: fix-zh v2)",
+  !cnSrc.includes("Mặc định viết thanh gốc") && cnSrc.includes("Theo quy ước của web này (GB/T 16159-2012 §6.5.2, ngoại lệ tài liệu dạy học)"));
+check("V12 'luon viet thanh goc' con 0 lan (phuong an SAI cua quiz GB/T cu da doi) (SUA 01/01 v336: fix-zh v2)",
+  (cnSrc.match(/luôn viết thanh gốc/g) || []).length === 0, "n=" + (cnSrc.match(/luôn viết thanh gốc/g) || []).length);
 check("V12 ghi chu bien dieu >=90 cho", (cnSrc.match(/Chú thích biến điệu/g) || []).length >= 90,
   "n=" + (cnSrc.match(/Chú thích biến điệu/g) || []).length);
 

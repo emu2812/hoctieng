@@ -1,0 +1,1252 @@
+{
+ "pairs": [
+  [
+   "     \"pinyin\": \"zuìhòuyìgōnglǐ\",",
+   "     \"pinyin\": \"zuìhòuyīgōnglǐ\","
+  ],
+  [
+   "    rule: \"Các quy tắc gọn này chỉ đổi CÁCH VIẾT, không đổi cách đọc — ngoại lệ: ü sau n, l vẫn giữ hai chấm (nǚ nữ, lǜ xanh lá). Thêm 2 quy tắc: iong đứng một mình viết thành yong; ueng đứng một mình viết thành weng. Ngoài ra: hai thanh 3 liền nhau thì thanh đầu đọc thành thanh 2. Biến điệu 不 và 一: thẻ từ vựng viết theo biến điệu để người học đọc đúng ngay — 不 trước thanh 4 viết bú, 一 trước thanh 4 viết yí, trước thanh 1/2/3 viết yì (theo ngoại lệ tài liệu dạy học, GB/T 16159-2012 §6.5.2). Văn xuôi (bài đọc, bài nghe) viết thanh gốc (bù/yī) theo mặc định §6.5.2; cách đọc thì luôn theo biến điệu: 不 trước thanh 4 đọc thành bú (bú huì), trước thanh 1/2/3 vẫn đọc bù (bùdǒng); 一 trước thanh 4 đọc thành yí (yí gè), trước thanh 1/2/3 đọc thành yì (yìbiān; shíyì diǎn). Riêng biến điệu 3+3 thì chỉ đổi cách đọc, không đổi cách viết (vẫn viết nǐ hǎo, đọc thành ní hǎo). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.\",",
+   "    rule: \"Các quy tắc gọn này chỉ đổi CÁCH VIẾT, không đổi cách đọc — ngoại lệ: ü sau n, l vẫn giữ hai chấm (nǚ nữ, lǜ xanh lá). Thêm 2 quy tắc: iong đứng một mình viết thành yong; ueng đứng một mình viết thành weng. Ngoài ra: hai thanh 3 liền nhau thì thanh đầu đọc thành thanh 2. Biến điệu 不 và 一: mặc định viết thanh gốc — 不 viết bù, 一 viết yī (chuẩn GB/T 16159-2012 §6.5.2); trong tài liệu dạy học, khi cần thì được phép viết theo biến điệu để người học đọc đúng ngay — web này viết thanh gốc cho 不 và 一 ở bài Đọc/Nghe; chỉ các ví dụ và trường cách đọc (read:) mới viết theo biến điệu (vd yí gè, bú shì); cả hai cách đều đúng theo §6.5.2, cách đọc thì luôn theo biến điệu: 不 trước thanh 4 đọc thành bú (bù huì, đọc bú huì), trước thanh 1/2/3 vẫn đọc bù (bùdǒng); 一 trước thanh 4 đọc thành yí (yī gè, đọc yí gè), trước thanh 1/2/3 đọc thành yì (yībiān, đọc yìbiān; shíyī diǎn, đọc shíyì diǎn). Riêng biến điệu 3+3 thì chỉ đổi cách đọc, không đổi cách viết (vẫn viết nǐ hǎo, đọc thành ní hǎo). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.\","
+  ],
+  [
+   "    rule: \"不 trước thanh 4 đọc thành thanh 2 (bú), trước thanh 1/2/3 vẫn đọc thanh 4 (bù). Thẻ từ vựng viết bú (theo ngoại lệ tài liệu dạy học, GB/T 16159-2012 §6.5.2) để người học đọc đúng ngay; văn xuôi viết thanh gốc bù theo mặc định §6.5.2.\",",
+   "    rule: \"不 trước thanh 4 đọc thành thanh 2 (bú), trước thanh 1/2/3 vẫn đọc thanh 4 (bù). Mặc định viết thanh gốc bù (GB/T 16159-2012 §6.5.2); trong tài liệu dạy học, khi cần thì được phép viết bú để người học đọc đúng ngay — web này viết bú ở các ví dụ có chú thích biến điệu.\","
+  ],
+  [
+   "    rule: \"一 trước thanh 4 đọc thành thanh 2 (yí), trước thanh 1/2/3 đọc thành thanh 4 (yì), đứng một mình / đứng cuối / làm số thứ tự đọc thanh 1 (yī). Thẻ từ vựng viết yí/yì (theo ngoại lệ tài liệu dạy học, GB/T 16159-2012 §6.5.2) để người học đọc đúng ngay; văn xuôi viết thanh gốc yī theo mặc định §6.5.2. Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn.\",",
+   "    rule: \"一 trước thanh 4 đọc thành thanh 2 (yí), trước thanh 1/2/3 đọc thành thanh 4 (yì), đứng một mình / đứng cuối / làm số thứ tự đọc thanh 1 (yī). Mặc định viết thanh gốc yī (GB/T 16159-2012 §6.5.2); trong tài liệu dạy học, khi cần thì được phép viết yí/yì để người học đọc đúng ngay — web này viết yí/yì ở các ví dụ có chú thích biến điệu. Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn.\","
+  ],
+  [
+   "      { q: \"Theo quy ước của web này (GB/T 16159-2012 §6.5.2, ngoại lệ tài liệu dạy học), thẻ từ vựng viết “不” và “一” thế nào?\", o: [\"Viết thanh gốc bù/yī, chỉ đọc theo biến điệu\", \"Viết theo biến điệu bú/yí/yì để đọc đúng ngay\"], a: 1, why: \"Thẻ từ vựng viết theo biến điệu (bú/yí/yì) — theo ngoại lệ tài liệu dạy học của §6.5.2; văn xuôi viết thanh gốc, cách đọc luôn theo biến điệu.\", speak: \"不一\" }",
+   "      { q: \"Theo GB/T 16159-2012 §6.5.2, trong tài liệu dạy học, “不” và “一” được viết thế nào?\", o: [\"Bắt buộc luôn viết thanh gốc, không có ngoại lệ\", \"Mặc định viết thanh gốc; dạy học được phép viết theo biến điệu khi cần\"], a: 1, why: \"§6.5.2: 一 và 不 mặc định viết thanh gốc; trong dạy học được phép viết biến điệu khi cần (vd bú shì, yí gè). Web này viết theo biến điệu ở các ví dụ có chú thích.\", speak: \"不一\" }"
+  ],
+  [
+   "    \"src\": \"Trong từ 八段锦 (Bāduànjǐn — Bát đoạn cẩm (bài tập dưỡng sinh))\",",
+   "    \"src\": \"Trong từ 八段锦 (bāduànjǐn — Bát đoạn cẩm (bài tập dưỡng sinh))\","
+  ],
+  [
+   "  \"note\": \"Nhãn HSK là mức đặt theo trình độ. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì).\",",
+   "  \"note\": \"Nhãn HSK là mức đặt theo trình độ. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù).\","
+  ],
+  [
+   "{ \"sp\": \"B\", \"han\": \"二百五十块，请出示你的身份证。\", \"py\": \"Èr bǎi wǔshí kuài, qǐng chūshì nǐ de shēnfènzhèng.\", \"vi\": \"250 tệ, xin xuất trình chứng minh thư của bạn.\" } ], \"note\": \"Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì).\", \"questions\": [",
+   "{ \"sp\": \"B\", \"han\": \"二百五十块，请出示你的身份证。\", \"py\": \"Èr bǎi wǔshí kuài, qǐng chūshì nǐ de shēnfènzhèng.\", \"vi\": \"250 tệ, xin xuất trình chứng minh thư của bạn.\" } ], \"note\": \"Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù).\", \"questions\": ["
+  ],
+  [
+   "{ \"sp\": \"B\", \"han\": \"先不用吃药，改变习惯一个星期，看看有没有好转。\", \"py\": \"Xiān bù yòng chī yào, gǎibiàn xíguàn yī gè xīngqī, kàn kan yǒu méiyǒu hǎozhuǎn.\", \"vi\": \"Trước mắt chưa cần uống thuốc, thay đổi thói quen một tuần, xem có khá hơn không.\" } ], \"note\": \"Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì).\", \"questions\": [",
+   "{ \"sp\": \"B\", \"han\": \"先不用吃药，改变习惯一个星期，看看有没有好转。\", \"py\": \"Xiān bù yòng chī yào, gǎibiàn xíguàn yī gè xīngqī, kàn kan yǒu méiyǒu hǎozhuǎn.\", \"vi\": \"Trước mắt chưa cần uống thuốc, thay đổi thói quen một tuần, xem có khá hơn không.\" } ], \"note\": \"Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù).\", \"questions\": ["
+  ],
+  [
+   "    { \"han\": \"一千\", \"pinyin\": \"yìqiān\", \"vi\": \"một nghìn\", \"col\": \"一千个学生\", \"ex\": \"我们学校有一千个学生。\", \"exv\": \"Trường chúng tôi có một nghìn học sinh.\", \"use\": \"Số từ, chỉ 1.000 — ghép 一 + 千. Đứng trước đơn vị đếm (一千个学生, 一千页).\", \"err\": \"Đừng nhầm 一千 (1.000) với 一万 (10.000) — một nghìn chỉ bằng một phần mười của một vạn.\" },",
+   "    { \"han\": \"一千\", \"pinyin\": \"yīqiān\", \"vi\": \"một nghìn\", \"col\": \"一千个学生\", \"ex\": \"我们学校有一千个学生。\", \"exv\": \"Trường chúng tôi có một nghìn học sinh.\", \"use\": \"Số từ, chỉ 1.000 — ghép 一 + 千. Đứng trước đơn vị đếm (一千个学生, 一千页).\", \"err\": \"Đừng nhầm 一千 (1.000) với 一万 (10.000) — một nghìn chỉ bằng một phần mười của một vạn.\" },"
+  ],
+  [
+   "// Quy ước pinyin (GB/T 16159-2012, ngoại lệ tài liệu dạy học): thẻ từ vựng viết theo biến điệu — 不 viết bú, 一 viết yí/yì;",
+   "// Quy ước pinyin (GB/T 16159-2012): viết theo thanh gốc — 不 viết bù, 一 viết yī;"
+  ],
+  [
+   "// (ví dụ: 一边 viết yìbiān vì 边 thanh 1; 不去 viết búqù vì 去 thanh 4).",
+   "// (ví dụ: 一边 đọc yìbiān vì 边 thanh 1; 不去 đọc búqù vì 去 thanh 4)."
+  ],
+  [
+   "  \"note\": \"Câu ví dụ chỉ dùng từ chặng 1 (kèm hư từ 的/在/很 đã gặp trong cụm đi kèm của thẻ). Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì).\",",
+   "  \"note\": \"Câu ví dụ chỉ dùng từ chặng 1 (kèm hư từ 的/在/很 đã gặp trong cụm đi kèm của thẻ). Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù).\","
+  ],
+  [
+   "  { han: \"一百\", pinyin: \"yìbǎi\", vi: \"một trăm\", col: \"一百块\", ex: \"这个一百块。\", exv: \"Cái này một trăm đồng.\" },",
+   "  { han: \"一百\", pinyin: \"yībǎi\", vi: \"một trăm\", col: \"一百块\", ex: \"这个一百块。\", exv: \"Cái này một trăm đồng.\" },"
+  ],
+  [
+   "      { \"han\": \"儒家\", \"pinyin\": \"Rújiā\", \"vi\": \"Nho gia\", \"col\": \"儒家思想\", \"ex\": \"儒家思想影响深远。\", \"exv\": \"Tư tưởng Nho gia ảnh hưởng sâu rộng.\",\"use\":\"儒家 là danh từ chỉ Nho gia; thường gặp trong 儒家思想 (tư tưởng Nho gia).\",\"err\":\"Đừng nhầm 儒家 (Nho gia, Khổng Tử) với 道家 (Đạo gia, Lão Tử) — 儒家 là Khổng Tử, 道家 là Lão Tử.\" },",
+   "      { \"han\": \"儒家\", \"pinyin\": \"rújiā\", \"vi\": \"Nho gia\", \"col\": \"儒家思想\", \"ex\": \"儒家思想影响深远。\", \"exv\": \"Tư tưởng Nho gia ảnh hưởng sâu rộng.\",\"use\":\"儒家 là danh từ chỉ Nho gia; thường gặp trong 儒家思想 (tư tưởng Nho gia).\",\"err\":\"Đừng nhầm 儒家 (Nho gia, Khổng Tử) với 道家 (Đạo gia, Lão Tử) — 儒家 là Khổng Tử, 道家 là Lão Tử.\" },"
+  ],
+  [
+   "      { \"han\": \"道家\", \"pinyin\": \"Dàojiā\", \"vi\": \"Đạo gia\", \"col\": \"道家学说\", \"ex\": \"道家学说讲究自然。\", \"exv\": \"Học thuyết Đạo gia chú trọng tự nhiên.\",\"use\":\"道家 là danh từ chỉ Đạo gia; thường gặp trong 道家学说 (học thuyết Đạo gia).\",\"err\":\"Đừng nhầm 道家 (Đạo gia, Lão Tử, vô vi) với 儒家 (Nho gia, Khổng Tử, lễ nghĩa) — 道家 là Lão Tử, 儒家 là Khổng Tử.\" },",
+   "      { \"han\": \"道家\", \"pinyin\": \"dàojiā\", \"vi\": \"Đạo gia\", \"col\": \"道家学说\", \"ex\": \"道家学说讲究自然。\", \"exv\": \"Học thuyết Đạo gia chú trọng tự nhiên.\",\"use\":\"道家 là danh từ chỉ Đạo gia; thường gặp trong 道家学说 (học thuyết Đạo gia).\",\"err\":\"Đừng nhầm 道家 (Đạo gia, Lão Tử, vô vi) với 儒家 (Nho gia, Khổng Tử, lễ nghĩa) — 道家 là Lão Tử, 儒家 là Khổng Tử.\" },"
+  ],
+  [
+   "  {\"han\":\"幼儿园\",\"pinyin\":\"yòu'éryuán\",\"vi\":\"trường mẫu giáo; nhà trẻ\",\"col\":\"上幼儿园\",\"ex\":\"我的女儿三岁了，今年九月开始上幼儿园。\",\"exv\":\"Con gái tôi ba tuổi rồi, tháng chín năm nay bắt đầu đi mẫu giáo.\",\"use\":\"幼儿园 là danh từ chỉ trường mẫu giáo; thường dùng với 上幼儿园、幼儿园老师 (cô giáo mẫu giáo).\",\"err\":\"Đừng nhầm 幼儿园 (trường mẫu giáo) với 小学 (trường tiểu học); 幼儿园 dành cho trẻ 3–6 tuổi, 小学 dành cho trẻ từ 6 tuổi trở lên.\",\"gfl\":4}",
+   "  {\"han\":\"幼儿园\",\"pinyin\":\"yòu’éryuán\",\"vi\":\"trường mẫu giáo; nhà trẻ\",\"col\":\"上幼儿园\",\"ex\":\"我的女儿三岁了，今年九月开始上幼儿园。\",\"exv\":\"Con gái tôi ba tuổi rồi, tháng chín năm nay bắt đầu đi mẫu giáo.\",\"use\":\"幼儿园 là danh từ chỉ trường mẫu giáo; thường dùng với 上幼儿园、幼儿园老师 (cô giáo mẫu giáo).\",\"err\":\"Đừng nhầm 幼儿园 (trường mẫu giáo) với 小学 (trường tiểu học); 幼儿园 dành cho trẻ 3–6 tuổi, 小学 dành cho trẻ từ 6 tuổi trở lên.\",\"gfl\":4}"
+  ],
+  [
+   "  note: \"Nhãn HSK là mức đặt theo trình độ. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì).\",",
+   "  note: \"Nhãn HSK là mức đặt theo trình độ. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù).\","
+  ],
+  [
+   "    \"pinyin\": \"jiāo'àozìmǎn\",",
+   "    \"pinyin\": \"jiāoàozìmǎn\","
+  ],
+  [
+   "    \"pinyin\": \"jìhǎo'ānquándài\",",
+   "    \"pinyin\": \"jìhǎoānquándài\","
+  ],
+  [
+   "    \"pinyin\": \"xiǎoqūbǎo'ān\",",
+   "    \"pinyin\": \"xiǎoqūbǎoān\","
+  ],
+  [
+   "    \"pinyin\": \"gèzhíyìcí\",",
+   "    \"pinyin\": \"gèzhíyīcí\","
+  ],
+  [
+   "    \"pinyin\": \"dáchéngyízhì\",",
+   "    \"pinyin\": \"dáchéngyīzhì\","
+  ],
+  [
+   "    \"pinyin\": \"hélǐ'ānpái\",",
+   "    \"pinyin\": \"hélǐānpái\","
+  ],
+  [
+   "    \"pinyin\": \"zūnlǎo'àiyòu\",",
+   "    \"pinyin\": \"zūnlǎoàiyòu\","
+  ],
+  [
+   "    \"pinyin\": \"liúshǒu'értóng\",",
+   "    \"pinyin\": \"liúshǒuértóng\","
+  ],
+  [
+   "    \"pinyin\": \"chāiqiān'ānzhì\",",
+   "    \"pinyin\": \"chāiqiānānzhì\","
+  ],
+  [
+   "    \"pinyin\": \"yǔyán zhàng'ài\",",
+   "    \"pinyin\": \"yǔyán zhàngài\","
+  ],
+  [
+   "    \"pinyin\": \"qūyù yìtǐhuà\",",
+   "    \"pinyin\": \"qūyù yītǐhuà\","
+  ],
+  [
+   "    \"pinyin\": \"jīngjì yìtǐhuà\",",
+   "    \"pinyin\": \"jīngjì yītǐhuà\","
+  ],
+  [
+   "    \"pinyin\": \"tiáolì cǎo'àn\",",
+   "    \"pinyin\": \"tiáolì cǎoàn\","
+  ],
+  [
+   "    \"pinyin\": \"gōutōng zhàng'ài\",",
+   "    \"pinyin\": \"gōutōng zhàngài\","
+  ],
+  [
+   "        \"pinyin\": \"yì jǔ liǎng dé\",",
+   "        \"pinyin\": \"yī jǔ liǎng dé\","
+  ],
+  [
+   "        \"pinyin\": \"bèi shuǐ yí zhàn\",",
+   "        \"pinyin\": \"bèi shuǐ yī zhàn\","
+  ],
+  [
+   "        \"use\": \"一 ở đây đọc biến điệu thành yí (trước 战 thanh 4) pinyin trong thẻ viết theo biến điệu yí (GB/T 16159-2012 §6.5.2, ngoại lệ tài liệu dạy học).\",",
+   "        \"use\": \"一 ở đây đọc biến điệu thành yí (trước 战 thanh 4) nhưng pinyin trong thẻ viết theo thanh gốc yī (GB/T 16159-2012 §6.5.2).\","
+  ],
+  [
+   "        \"pinyin\": \"Bāduànjǐn\",",
+   "        \"pinyin\": \"bāduànjǐn\","
+  ],
+  [
+   "        \"pinyin\": \"búbiàn\",",
+   "        \"pinyin\": \"bùbiàn\","
+  ],
+  [
+   "        \"pinyin\": \"bújiàn\",",
+   "        \"pinyin\": \"bùjiàn\","
+  ],
+  [
+   "        \"pinyin\": \"búliào\",",
+   "        \"pinyin\": \"bùliào\","
+  ],
+  [
+   "        \"pinyin\": \"búzài\",",
+   "        \"pinyin\": \"bùzài\","
+  ],
+  [
+   "        \"pinyin\": \"búzhìyú\",",
+   "        \"pinyin\": \"bùzhìyú\","
+  ],
+  [
+   "  note: \"Nhãn HSK là mức đặt theo trình độ. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.\",",
+   "  note: \"Nhãn HSK là mức đặt theo trình độ. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.\","
+  ],
+  [
+   "   \"我一回家就吃饭。(Wǒ yì huí jiā jiù chī fàn.) — Tôi vừa về nhà thì ăn cơm.\",",
+   "   \"我一回家就吃饭。(Wǒ yī huí jiā jiù chī fàn.) — Tôi vừa về nhà thì ăn cơm.\","
+  ],
+  [
+   "   \"他一看到我就笑了。(Tā yí kàn dào wǒ jiù xiào le.) — Anh ấy vừa nhìn thấy tôi thì cười.\",",
+   "   \"他一看到我就笑了。(Tā yī kàn dào wǒ jiù xiào le.) — Anh ấy vừa nhìn thấy tôi thì cười.\","
+  ],
+  [
+   "   \"一下课我们就去打球。(Yí xià kè wǒmen jiù qù dǎ qiú.) — Vừa tan học chúng tôi liền đi chơi bóng.\",",
+   "   \"一下课我们就去打球。(Yī xià kè wǒmen jiù qù dǎ qiú.) — Vừa tan học chúng tôi liền đi chơi bóng.\","
+  ],
+  [
+   "   \"我一到北京就给你打电话。(Wǒ yí dào Běijīng jiù gěi nǐ dǎ diànhuà.) — Tôi vừa đến Bắc Kinh thì gọi điện cho bạn.\" ],",
+   "   \"我一到北京就给你打电话。(Wǒ yī dào Běijīng jiù gěi nǐ dǎ diànhuà.) — Tôi vừa đến Bắc Kinh thì gọi điện cho bạn.\" ],"
+  ],
+  [
+   "  note: \"Nhãn HSK là mức đặt theo trình độ. Chú thích biến điệu: 一 trong bài viết theo biến điệu (yí/yì) — theo ngoại lệ tài liệu dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng cũng viết theo biến điệu. (vd 我一回家 viết yì, 他一看到我 viết yí)\",",
+   "  note: \"Nhãn HSK là mức đặt theo trình độ. Chú thích biến điệu: 一 trong bài viết theo thanh gốc (yī); khi đọc, 一 biến điệu theo âm tiết sau — trước thanh 4 đọc yí, trước thanh 1/2/3 đọc yì (vd 我一回家 đọc yì, 他一看到我 đọc yí); cách viết thanh gốc này được phép trong dạy học (GB/T 16159-2012 §6.5.2).\","
+  ],
+  [
+   "  \"note\": \"Nhãn HSK là mức đặt theo trình độ. Điểm này cần đối chiếu giáo trình. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì).\",",
+   "  \"note\": \"Nhãn HSK là mức đặt theo trình độ. Điểm này cần đối chiếu giáo trình. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù).\","
+  ],
+  [
+   "   \"我一回家就吃饭。(Wǒ yì huí jiā jiù chī fàn.) — Tôi vừa về nhà là ăn cơm ngay.\",",
+   "   \"我一回家就吃饭。(Wǒ yī huí jiā jiù chī fàn.) — Tôi vừa về nhà là ăn cơm ngay.\","
+  ],
+  [
+   "   \"你先休息一下，再开始工作。(Nǐ xiān xiūxi yíxià, zài kāishǐ gōngzuò.) — Bạn nghỉ một chút trước, rồi hãy bắt đầu làm việc.\",",
+   "   \"你先休息一下，再开始工作。(Nǐ xiān xiūxi yīxià, zài kāishǐ gōngzuò.) — Bạn nghỉ một chút trước, rồi hãy bắt đầu làm việc.\","
+  ],
+  [
+   "   \"好你个小气鬼，连一杯水都舍不得请。(Hǎo nǐ ge xiǎoqìguǐ, lián yì bēi shuǐ dōu shěbude qǐng.) — Hay thật, cái đồ keo kiệt, đến một cốc nước cũng tiếc không mời.\",",
+   "   \"好你个小气鬼，连一杯水都舍不得请。(Hǎo nǐ ge xiǎoqìguǐ, lián yī bēi shuǐ dōu shěbude qǐng.) — Hay thật, cái đồ keo kiệt, đến một cốc nước cũng tiếc không mời.\","
+  ],
+  [
+   "  \"note\": \"Nhãn HSK là mức đặt theo trình độ. Điểm này cần đối chiếu giáo trình. Chú thích biến điệu: 一 trong bài viết theo biến điệu (yí/yì) — theo ngoại lệ tài liệu dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng cũng viết theo biến điệu. (vd 连一杯水 viết yì bēi)\",",
+   "  \"note\": \"Nhãn HSK là mức đặt theo trình độ. Điểm này cần đối chiếu giáo trình. Chú thích biến điệu: 一 trong bài viết theo thanh gốc (yī); khi đọc, 一 biến điệu theo âm tiết sau — trước thanh 4 đọc yí, trước thanh 1/2/3 đọc yì (vd 连一杯水 đọc yì bēi); cách viết thanh gốc này được phép trong dạy học (GB/T 16159-2012 §6.5.2).\","
+  ],
+  [
+   "   \"他想来想去，都是一个办法。(Tā xiǎng lái xiǎng qù, dōu shì yí ge bànfǎ.) — Anh ấy nghĩ tới nghĩ lui cũng chỉ có một cách.\",",
+   "   \"他想来想去，都是一个办法。(Tā xiǎng lái xiǎng qù, dōu shì yī ge bànfǎ.) — Anh ấy nghĩ tới nghĩ lui cũng chỉ có một cách.\","
+  ],
+  [
+   "  \"note\": \"Nhãn HSK là mức đặt theo trình độ. Điểm này cần đối chiếu giáo trình. Chú thích biến điệu: 一 trong bài viết theo biến điệu (yí/yì) — theo ngoại lệ tài liệu dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng cũng viết theo biến điệu. (vd 都是一个办法 viết yí ge)\",",
+   "  \"note\": \"Nhãn HSK là mức đặt theo trình độ. Điểm này cần đối chiếu giáo trình. Chú thích biến điệu: 一 trong bài viết theo thanh gốc (yī); khi đọc, 一 biến điệu theo âm tiết sau — trước thanh 4 đọc yí, trước thanh 1/2/3 đọc yì (vd 都是一个办法 đọc yí ge); cách viết thanh gốc này được phép trong dạy học (GB/T 16159-2012 §6.5.2).\","
+  ],
+  [
+   "   \"我和他一起去北京上海旅游。(Wǒ hé tā yìqǐ qù Běijīng Shànghǎi lǚyóu.) — Tôi và anh ấy cùng đi du lịch Bắc Kinh, Thượng Hải.\",",
+   "   \"我和他一起去北京上海旅游。(Wǒ hé tā yīqǐ qù Běijīng Shànghǎi lǚyóu.) — Tôi và anh ấy cùng đi du lịch Bắc Kinh, Thượng Hải.\","
+  ],
+  [
+   "   \"我买了一件新衣服，在学校的图书馆里认真学习。(Wǒ mǎi le yí jiàn xīn yīfu, zài xuéxiào de túshūguǎn lǐ rènzhēn xuéxí.) — Tôi mua một chiếc áo mới, rồi học tập chăm chỉ trong thư viện của trường.\",",
+   "   \"我买了一件新衣服，在学校的图书馆里认真学习。(Wǒ mǎi le yī jiàn xīn yīfu, zài xuéxiào de túshūguǎn lǐ rènzhēn xuéxí.) — Tôi mua một chiếc áo mới, rồi học tập chăm chỉ trong thư viện của trường.\","
+  ],
+  [
+   "   \"教室很大，学习认真，我休息一下再走。(Jiàoshì hěn dà, xuéxí rènzhēn, wǒ xiūxi yíxià zài zǒu.) — Phòng học rất rộng, học tập nghiêm túc, tôi nghỉ một lát rồi đi.\"",
+   "   \"教室很大，学习认真，我休息一下再走。(Jiàoshì hěn dà, xuéxí rènzhēn, wǒ xiūxi yīxià zài zǒu.) — Phòng học rất rộng, học tập nghiêm túc, tôi nghỉ một lát rồi đi.\""
+  ],
+  [
+   "  \"note\": \"Nhãn HSK là mức đặt theo trình độ. Chú thích biến điệu: 一 trong bài viết theo biến điệu (yí/yì) — theo ngoại lệ tài liệu dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng cũng viết theo biến điệu. (vd 一起 viết yìqǐ)\",",
+   "  \"note\": \"Nhãn HSK là mức đặt theo trình độ. Chú thích biến điệu: 一 trong bài viết theo thanh gốc (yī); khi đọc, 一 biến điệu theo âm tiết sau — trước thanh 4 đọc yí, trước thanh 1/2/3 đọc yì (vd 一起 đọc yìqǐ); cách viết thanh gốc này được phép trong dạy học (GB/T 16159-2012 §6.5.2).\","
+  ],
+  [
+   "  note: \"Dạng HSK5 Đọc Phần 1 — đọc đoạn văn có chỗ trống, điền từ/câu đúng (đề thật: 15 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.\",",
+   "  note: \"Dạng HSK5 Đọc Phần 1 — đọc đoạn văn có chỗ trống, điền từ/câu đúng (đề thật: 15 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù). Riêng 一 kẹp giữa động từ lặp lại (想一想, 看一看, 读一读) đọc thanh nhẹ, viết không dấu thanh: xiǎng yi xiǎng, kàn yi kàn, dú yi dú.\","
+  ],
+  [
+   "  note: \"Dạng HSK6 Đọc Phần 1 — chọn câu có lỗi ngữ pháp (đề thật: 10 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì).\",",
+   "  note: \"Dạng HSK6 Đọc Phần 1 — chọn câu có lỗi ngữ pháp (đề thật: 10 câu). Nhãn HSK là mức đặt theo chủ đề/trình độ. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù).\","
+  ],
+  [
+   "    { \"han\": \"一带一路\", \"pinyin\": \"Yídàiyílù\", \"vi\": \"Vành đai và Con đường (sáng kiến)\", \"col\": \"一带一路倡议\", \"ex\": \"大家都在谈论一带一路。\", \"exv\": \"Mọi người đều đang bàn về Vành đai và Con đường.\",\"use\":\"一带一路 là danh từ chỉ Vành đai và Con đường (sáng kiến); thường gặp trong 一带一路倡议 (sáng kiến Vành đai và Con đường).\",\"err\":\"Đừng nhầm 一带一路 (Vành đai và Con đường, sáng kiến) với 丝绸之路 (Con đường Tơ lụa, lịch sử) — 一带一路 là sáng kiến, 丝绸之路 là lịch sử.\", \"note\": \"cần đối chiếu giáo trình\" }",
+   "    { \"han\": \"一带一路\", \"pinyin\": \"yīdàiyīlù\", \"vi\": \"Vành đai và Con đường (sáng kiến)\", \"col\": \"一带一路倡议\", \"ex\": \"大家都在谈论一带一路。\", \"exv\": \"Mọi người đều đang bàn về Vành đai và Con đường.\",\"use\":\"一带一路 là danh từ chỉ Vành đai và Con đường (sáng kiến); thường gặp trong 一带一路倡议 (sáng kiến Vành đai và Con đường).\",\"err\":\"Đừng nhầm 一带一路 (Vành đai và Con đường, sáng kiến) với 丝绸之路 (Con đường Tơ lụa, lịch sử) — 一带一路 là sáng kiến, 丝绸之路 là lịch sử.\", \"note\": \"cần đối chiếu giáo trình\" }"
+  ],
+  [
+   "    {\"han\":\"不对\",\"pinyin\":\"búduì\",\"vi\":\"không đúng; sai\",\"col\":\"这个字不对\",\"ex\":\"这个字不对。\",\"exv\":\"Chữ này viết sai rồi.\",\"use\":\"Tính từ, dùng khi nói cái gì đó sai, không đúng (这个字不对). Thường đứng sau chủ ngữ làm vị ngữ.\",\"err\":\"不对 đứng sau chủ ngữ làm vị ngữ — nói '这个字不对', đừng nói '不对这个字'.\"},",
+   "    {\"han\":\"不对\",\"pinyin\":\"bùduì\",\"vi\":\"không đúng; sai\",\"col\":\"这个字不对\",\"ex\":\"这个字不对。\",\"exv\":\"Chữ này viết sai rồi.\",\"use\":\"Tính từ, dùng khi nói cái gì đó sai, không đúng (这个字不对). Thường đứng sau chủ ngữ làm vị ngữ.\",\"err\":\"不对 đứng sau chủ ngữ làm vị ngữ — nói '这个字不对', đừng nói '不对这个字'.\"},"
+  ],
+  [
+   "    {\"han\":\"不客气\",\"pinyin\":\"búkèqi\",\"vi\":\"không có gì (đáp lời cảm ơn)\",\"col\":\"不客气\",\"ex\":\"谢谢你！不客气。\",\"exv\":\"Cảm ơn bạn! — Không có gì.\",\"use\":\"Cụm từ giao tiếp, dùng khi ai đó nói 谢谢 (谢谢你—不客气). Nghĩa là 'không có gì đâu, đừng khách sáo'.\",\"err\":\"不客气 chỉ dùng để đáp lời cảm ơn — đừng dùng nó để mở đầu câu mời khách, muốn nói 'mời vào' thì dùng 请进.\"},",
+   "    {\"han\":\"不客气\",\"pinyin\":\"bùkèqi\",\"vi\":\"không có gì (đáp lời cảm ơn)\",\"col\":\"不客气\",\"ex\":\"谢谢你！不客气。\",\"exv\":\"Cảm ơn bạn! — Không có gì.\",\"use\":\"Cụm từ giao tiếp, dùng khi ai đó nói 谢谢 (谢谢你—不客气). Nghĩa là 'không có gì đâu, đừng khách sáo'.\",\"err\":\"不客气 chỉ dùng để đáp lời cảm ơn — đừng dùng nó để mở đầu câu mời khách, muốn nói 'mời vào' thì dùng 请进.\"},"
+  ],
+  [
+   "    {\"han\":\"小朋友\",\"pinyin\":\"xiǎopéngyǒu\",\"vi\":\"bạn nhỏ; trẻ em\",\"col\":\"一个小朋友\",\"ex\":\"小朋友在唱歌。\",\"exv\":\"Các bạn nhỏ đang hát.\",\"use\":\"Danh từ, cách gọi thân mật dành cho trẻ em; người lớn gọi trẻ con là 小朋友。\",\"err\":\"小朋友 chỉ dùng cho trẻ con — đừng dùng để gọi người lớn hay bạn cùng tuổi; người lớn gọi là 朋友, không phải 小朋友。\"},",
+   "    {\"han\":\"小朋友\",\"pinyin\":\"xiǎopéngyou\",\"vi\":\"bạn nhỏ; trẻ em (thanh nhẹ)\",\"col\":\"一个小朋友\",\"ex\":\"小朋友在唱歌。\",\"exv\":\"Các bạn nhỏ đang hát.\",\"use\":\"Danh từ, cách gọi thân mật dành cho trẻ em; người lớn gọi trẻ con là 小朋友。\",\"err\":\"小朋友 chỉ dùng cho trẻ con — đừng dùng để gọi người lớn hay bạn cùng tuổi; người lớn gọi là 朋友, không phải 小朋友。\"},"
+  ],
+  [
+   "    {\"han\":\"大学生\",\"pinyin\":\"dàxuéshēng\",\"vi\":\"sinh viên đại học\",\"col\":\"我是大学生\",\"ex\":\"我是大学生。\",\"exv\":\"Tôi là sinh viên đại học.\",\"use\":\"Danh từ, chỉ sinh viên đang học ở đại học (我是大学生; 他是大学生).\",\"err\":\"大学生 là sinh viên đại học — đừng gọi học sinh trung học là 大学生; học sinh trung học là 中学生.\"},",
+   "    {\"han\":\"大学生\",\"pinyin\":\"dàxuésheng\",\"vi\":\"sinh viên đại học (thanh nhẹ)\",\"col\":\"我是大学生\",\"ex\":\"我是大学生。\",\"exv\":\"Tôi là sinh viên đại học.\",\"use\":\"Danh từ, chỉ sinh viên đang học ở đại học (我是大学生; 他是大学生).\",\"err\":\"大学生 là sinh viên đại học — đừng gọi học sinh trung học là 大学生; học sinh trung học là 中学生.\"},"
+  ],
+  [
+   "    {\"han\":\"小学生\",\"pinyin\":\"xiǎoxuéshēng\",\"vi\":\"học sinh tiểu học\",\"col\":\"小学生上学\",\"ex\":\"小学生上学了。\",\"exv\":\"Học sinh tiểu học đã đi học rồi.\",\"use\":\"Danh từ, chỉ học sinh trường tiểu học (小学生上学; 我是小学生).\",\"err\":\"小学生 là học sinh tiểu học — đừng dùng cho sinh viên; sinh viên đại học là 大学生.\"},",
+   "    {\"han\":\"小学生\",\"pinyin\":\"xiǎoxuésheng\",\"vi\":\"học sinh tiểu học (thanh nhẹ)\",\"col\":\"小学生上学\",\"ex\":\"小学生上学了。\",\"exv\":\"Học sinh tiểu học đã đi học rồi.\",\"use\":\"Danh từ, chỉ học sinh trường tiểu học (小学生上学; 我是小学生).\",\"err\":\"小学生 là học sinh tiểu học — đừng dùng cho sinh viên; sinh viên đại học là 大学生.\"},"
+  ],
+  [
+   "    {\"han\":\"中学生\",\"pinyin\":\"zhōngxuéshēng\",\"vi\":\"học sinh trung học\",\"col\":\"我是中学生\",\"ex\":\"我是中学生。\",\"exv\":\"Tôi là học sinh trung học.\",\"use\":\"Danh từ, chỉ học sinh trường trung học (我是中学生; 中学生学习中文).\",\"err\":\"中学生 là học sinh trung học — đừng nhầm với 大学生 (sinh viên đại học); 中学 và 大学 là hai cấp học khác nhau.\"},",
+   "    {\"han\":\"中学生\",\"pinyin\":\"zhōngxuésheng\",\"vi\":\"học sinh trung học (thanh nhẹ)\",\"col\":\"我是中学生\",\"ex\":\"我是中学生。\",\"exv\":\"Tôi là học sinh trung học.\",\"use\":\"Danh từ, chỉ học sinh trường trung học (我是中学生; 中学生学习中文).\",\"err\":\"中学生 là học sinh trung học — đừng nhầm với 大学生 (sinh viên đại học); 中学 và 大学 là hai cấp học khác nhau.\"},"
+  ],
+  [
+   "    {\"han\":\"男生\",\"pinyin\":\"nánshēng\",\"vi\":\"nam sinh; con trai\",\"col\":\"一个男生\",\"ex\":\"他是一个男生。\",\"exv\":\"Cậu ấy là một nam sinh.\",\"use\":\"Danh từ, chỉ con trai, nam sinh trong trường (一个男生; 我们班的男生).\",\"err\":\"男生 chỉ nam sinh, bạn trai trẻ — nói về đàn ông trưởng thành thì dùng 男人, không dùng 男生.\"},",
+   "    {\"han\":\"男生\",\"pinyin\":\"nánsheng\",\"vi\":\"nam sinh; con trai (thanh nhẹ)\",\"col\":\"一个男生\",\"ex\":\"他是一个男生。\",\"exv\":\"Cậu ấy là một nam sinh.\",\"use\":\"Danh từ, chỉ con trai, nam sinh trong trường (一个男生; 我们班的男生).\",\"err\":\"男生 chỉ nam sinh, bạn trai trẻ — nói về đàn ông trưởng thành thì dùng 男人, không dùng 男生.\"},"
+  ],
+  [
+   "    {\"han\":\"女生\",\"pinyin\":\"nǚshēng\",\"vi\":\"nữ sinh; con gái\",\"col\":\"一个女生\",\"ex\":\"她是一个女生。\",\"exv\":\"Cô ấy là một nữ sinh.\",\"use\":\"Danh từ, chỉ con gái, nữ sinh trong trường (一个女生; 我们班的女生).\",\"err\":\"女生 là nữ sinh, con gái — nói về phụ nữ trưởng thành thì dùng 女人, không dùng 女生.\"},",
+   "    {\"han\":\"女生\",\"pinyin\":\"nǚsheng\",\"vi\":\"nữ sinh; con gái (thanh nhẹ)\",\"col\":\"一个女生\",\"ex\":\"她是一个女生。\",\"exv\":\"Cô ấy là một nữ sinh.\",\"use\":\"Danh từ, chỉ con gái, nữ sinh trong trường (一个女生; 我们班的女生).\",\"err\":\"女生 là nữ sinh, con gái — nói về phụ nữ trưởng thành thì dùng 女人, không dùng 女生.\"},"
+  ],
+  [
+   "    {\"han\":\"一会儿\",\"pinyin\":\"yíhuìr\",\"vi\":\"một lát; một lúc; một lát nữa; chốc nữa\",\"col\":\"等一会儿\",\"ex\":\"请等一会儿，我去买水。\",\"exv\":\"Xin chờ một lát, tôi đi mua nước.\",\"use\":\"Từ chỉ thời gian ngắn, nghĩa là 'một lát, một lúc' (等一会儿; 一会儿我来). 一 ở đây đọc biến điệu thành yí (trước 会 thanh 4) pinyin trong thẻ viết theo biến điệu yí (GB/T 16159-2012 §6.5.2, ngoại lệ tài liệu dạy học).\",\"err\":\"一会儿 là 'một lát', chỉ thời gian rất ngắn — '等一会儿' là chờ một lát, đừng dịch thành 'chờ một tiếng'.\"},",
+   "    {\"han\":\"一会儿\",\"pinyin\":\"yīhuìr\",\"vi\":\"một lát; một lúc; một lát nữa; chốc nữa\",\"col\":\"等一会儿\",\"ex\":\"请等一会儿，我去买水。\",\"exv\":\"Xin chờ một lát, tôi đi mua nước.\",\"use\":\"Từ chỉ thời gian ngắn, nghĩa là 'một lát, một lúc' (等一会儿; 一会儿我来). 一 ở đây đọc biến điệu thành yí (trước 会 thanh 4) nhưng pinyin trong thẻ viết theo thanh gốc yī (GB/T 16159-2012 §6.5.2).\",\"err\":\"一会儿 là 'một lát', chỉ thời gian rất ngắn — '等一会儿' là chờ một lát, đừng dịch thành 'chờ một tiếng'.\"},"
+  ],
+  [
+   "    {\"han\":\"一下儿\",\"pinyin\":\"yíxiàr\",\"vi\":\"một chút; một lát\",\"col\":\"看一下儿\",\"ex\":\"请看一下儿这本书。\",\"exv\":\"Xin xem qua cuốn sách này một chút.\",\"use\":\"Dùng sau động từ, chỉ làm việc gì đó một chút, trong chốc lát (看一下儿; 听一下儿). 一 ở đây đọc biến điệu thành yí (trước 下 thanh 4) pinyin trong thẻ viết theo biến điệu yí (GB/T 16159-2012 §6.5.2, ngoại lệ tài liệu dạy học).\",\"err\":\"一下儿 đứng sau động từ (看一下儿), đừng đặt trước động từ — nói '请看一下儿', không nói '请一下儿看'.\"},",
+   "    {\"han\":\"一下儿\",\"pinyin\":\"yīxiàr\",\"vi\":\"một chút; một lát\",\"col\":\"看一下儿\",\"ex\":\"请看一下儿这本书。\",\"exv\":\"Xin xem qua cuốn sách này một chút.\",\"use\":\"Dùng sau động từ, chỉ làm việc gì đó một chút, trong chốc lát (看一下儿; 听一下儿). 一 ở đây đọc biến điệu thành yí (trước 下 thanh 4) nhưng pinyin trong thẻ viết theo thanh gốc yī (GB/T 16159-2012 §6.5.2).\",\"err\":\"一下儿 đứng sau động từ (看一下儿), đừng đặt trước động từ — nói '请看一下儿', không nói '请一下儿看'.\"},"
+  ],
+  [
+   "    {\"han\":\"一半\",\"pinyin\":\"yíbàn\",\"vi\":\"một nửa\",\"col\":\"一半时间\",\"ex\":\"一半人去学校，一半人在家。\",\"exv\":\"Một nửa số người đi học, một nửa ở nhà.\",\"use\":\"Số từ / danh từ, chỉ một nửa (一半人; 一半时间).\",\"err\":\"一半 là một nửa của cả tổng thể — '一半人去学校' là một nửa số người đi học, đừng dùng 一半 khi chỉ muốn nói 'một ít người' (một ít nói 一些).\"},",
+   "    {\"han\":\"一半\",\"pinyin\":\"yībàn\",\"vi\":\"một nửa\",\"col\":\"一半时间\",\"ex\":\"一半人去学校，一半人在家。\",\"exv\":\"Một nửa số người đi học, một nửa ở nhà.\",\"use\":\"Số từ / danh từ, chỉ một nửa (一半人; 一半时间).\",\"err\":\"一半 là một nửa của cả tổng thể — '一半人去学校' là một nửa số người đi học, đừng dùng 一半 khi chỉ muốn nói 'một ít người' (một ít nói 一些).\"},"
+  ],
+  [
+   "    {\"han\":\"一些\",\"pinyin\":\"yìxiē\",\"vi\":\"một số; một ít\",\"col\":\"一些朋友\",\"ex\":\"我认识一些中国朋友。\",\"exv\":\"Tôi quen một số bạn người Trung Quốc.\",\"use\":\"Số từ, chỉ một số, một ít không xác định (一些朋友; 一些水).\",\"err\":\"一些 dùng trước danh từ, chỉ một số lượng không xác định — '一些朋友' là một số bạn, đừng thêm 个 sau 一些 như '一些个朋友'.\"},",
+   "    {\"han\":\"一些\",\"pinyin\":\"yīxiē\",\"vi\":\"một số; một ít\",\"col\":\"一些朋友\",\"ex\":\"我认识一些中国朋友。\",\"exv\":\"Tôi quen một số bạn người Trung Quốc.\",\"use\":\"Số từ, chỉ một số, một ít không xác định (一些朋友; 一些水).\",\"err\":\"一些 dùng trước danh từ, chỉ một số lượng không xác định — '一些朋友' là một số bạn, đừng thêm 个 sau 一些 như '一些个朋友'.\"},"
+  ],
+  [
+   "    {\"han\":\"旁边\",\"pinyin\":\"pángbiān\",\"vi\":\"bên cạnh\",\"col\":\"我的旁边\",\"ex\":\"他在我的旁边。\",\"exv\":\"Anh ấy ở ngay bên cạnh tôi.\",\"use\":\"Danh từ phương vị, chỉ vị trí ngay sát bên cạnh một người hay một vật (他在我的旁边).\",\"err\":\"旁边 là ngay sát bên — '他在我的旁边' là anh ấy ngay bên cạnh tôi; chỉ nói '他在我的左边' thì mới biết bên trái, chưa chắc đã sát bên.\"},",
+   "    {\"han\":\"旁边\",\"pinyin\":\"pángbian\",\"vi\":\"bên cạnh (thanh nhẹ)\",\"col\":\"我的旁边\",\"ex\":\"他在我的旁边。\",\"exv\":\"Anh ấy ở ngay bên cạnh tôi.\",\"use\":\"Danh từ phương vị, chỉ vị trí ngay sát bên cạnh một người hay một vật (他在我的旁边).\",\"err\":\"旁边 là ngay sát bên — '他在我的旁边' là anh ấy ngay bên cạnh tôi; chỉ nói '他在我的左边' thì mới biết bên trái, chưa chắc đã sát bên.\"},"
+  ],
+  [
+   "    {\"han\":\"一边\",\"pinyin\":\"yìbiān\",\"vi\":\"một bên; vừa… vừa…\",\"col\":\"一边看书，一边喝水\",\"ex\":\"我一边看书，一边喝水。\",\"exv\":\"Tôi vừa đọc sách vừa uống nước.\",\"use\":\"Phó từ, dùng trong mẫu 一边…一边… chỉ hai việc làm cùng lúc (一边看书，一边喝水); cũng là danh từ chỉ một bên.\",\"err\":\"Mẫu 一边…一边… phải có đủ hai 一边 — nói '我一边看书，一边喝水', đừng chỉ nói '我一边看书喝水' (thiếu 一边 thứ hai, câu sai mẫu).\"},",
+   "    {\"han\":\"一边\",\"pinyin\":\"yībiān\",\"vi\":\"một bên; vừa… vừa…\",\"col\":\"一边看书，一边喝水\",\"ex\":\"我一边看书，一边喝水。\",\"exv\":\"Tôi vừa đọc sách vừa uống nước.\",\"use\":\"Phó từ, dùng trong mẫu 一边…一边… chỉ hai việc làm cùng lúc (一边看书，一边喝水); cũng là danh từ chỉ một bên.\",\"err\":\"Mẫu 一边…一边… phải có đủ hai 一边 — nói '我一边看书，一边喝水', đừng chỉ nói '我一边看书喝水' (thiếu 一边 thứ hai, câu sai mẫu).\"},"
+  ],
+  [
+   "    {\"han\":\"那边\",\"pinyin\":\"nàbiān\",\"vi\":\"bên kia; đằng kia\",\"col\":\"那边的人\",\"ex\":\"我的朋友在那边。\",\"exv\":\"Bạn tôi ở đằng kia.\",\"use\":\"Đại từ chỉ nơi chốn, chỉ phía xa người nói (我的朋友在那边).\",\"err\":\"那边 chỉ phía xa người nói — '我的朋友在那边' là bạn ở đằng kia; đừng nhầm với 这边 (phía gần mình): bạn ở gần mình thì nói '我的朋友在这边'.\"},",
+   "    {\"han\":\"那边\",\"pinyin\":\"nàbian\",\"vi\":\"bên kia; đằng kia (thanh nhẹ)\",\"col\":\"那边的人\",\"ex\":\"我的朋友在那边。\",\"exv\":\"Bạn tôi ở đằng kia.\",\"use\":\"Đại từ chỉ nơi chốn, chỉ phía xa người nói (我的朋友在那边).\",\"err\":\"那边 chỉ phía xa người nói — '我的朋友在那边' là bạn ở đằng kia; đừng nhầm với 这边 (phía gần mình): bạn ở gần mình thì nói '我的朋友在这边'.\"},"
+  ],
+  [
+   "    {\"han\":\"这边\",\"pinyin\":\"zhèbiān\",\"vi\":\"bên này; đằng này\",\"col\":\"来这边\",\"ex\":\"你来这边。\",\"exv\":\"Bạn sang bên này đi.\",\"use\":\"Đại từ chỉ nơi chốn, chỉ phía gần người nói (你来这边).\",\"err\":\"这边 là 'phía này', khác 这里 là 'chỗ này' — '你来这边' là sang phía này; muốn nói 'đến chỗ này' thì nói '你来这里'.\"},",
+   "    {\"han\":\"这边\",\"pinyin\":\"zhèbian\",\"vi\":\"bên này; đằng này (thanh nhẹ)\",\"col\":\"来这边\",\"ex\":\"你来这边。\",\"exv\":\"Bạn sang bên này đi.\",\"use\":\"Đại từ chỉ nơi chốn, chỉ phía gần người nói (你来这边).\",\"err\":\"这边 là 'phía này', khác 这里 là 'chỗ này' — '你来这边' là sang phía này; muốn nói 'đến chỗ này' thì nói '你来这里'.\"},"
+  ],
+  [
+   "    {\"han\":\"北京\",\"pinyin\":\"Běijīng\",\"vi\":\"Bắc Kinh (thủ đô Trung Quốc)\",\"col\":\"在北京\",\"ex\":\"我在北京学习。\",\"exv\":\"Tôi học tập ở Bắc Kinh.\",\"use\":\"Danh từ chỉ tên riêng (địa danh), làm chủ ngữ hoặc tân ngữ; nói “在北京” là ở Bắc Kinh.\",\"err\":\"北京 là tên riêng, không thêm lượng từ trước nó — nói “北京很大”, không nói “一个北京”。\"},",
+   "    {\"han\":\"北京\",\"pinyin\":\"běijīng\",\"vi\":\"Bắc Kinh (thủ đô Trung Quốc)\",\"col\":\"在北京\",\"ex\":\"我在北京学习。\",\"exv\":\"Tôi học tập ở Bắc Kinh.\",\"use\":\"Danh từ chỉ tên riêng (địa danh), làm chủ ngữ hoặc tân ngữ; nói “在北京” là ở Bắc Kinh.\",\"err\":\"北京 là tên riêng, không thêm lượng từ trước nó — nói “北京很大”, không nói “一个北京”。\"},"
+  ],
+  [
+   "    {\"han\":\"中国\",\"pinyin\":\"Zhōngguó\",\"vi\":\"Trung Quốc\",\"col\":\"在中国\",\"ex\":\"中国很大。\",\"exv\":\"Trung Quốc rất lớn.\",\"use\":\"Danh từ chỉ tên nước, làm chủ ngữ hoặc tân ngữ; nói “在中国” là ở Trung Quốc.\",\"err\":\"中国 là tên một nước cụ thể, không dùng lượng từ 个 — nói “中国很大”, không nói “一个中国”。\"},",
+   "    {\"han\":\"中国\",\"pinyin\":\"zhōngguó\",\"vi\":\"Trung Quốc\",\"col\":\"在中国\",\"ex\":\"中国很大。\",\"exv\":\"Trung Quốc rất lớn.\",\"use\":\"Danh từ chỉ tên nước, làm chủ ngữ hoặc tân ngữ; nói “在中国” là ở Trung Quốc.\",\"err\":\"中国 là tên một nước cụ thể, không dùng lượng từ 个 — nói “中国很大”, không nói “一个中国”。\"},"
+  ],
+  [
+   "    {\"han\":\"不大\",\"pinyin\":\"búdà\",\"vi\":\"không lắm; không mấy\",\"col\":\"不大好\",\"ex\":\"我不大喜欢他。\",\"exv\":\"Tôi không thích anh ấy lắm.\",\"use\":\"Phó từ, phủ định nhẹ — không lắm, không mấy (不大喜欢; 不大好).\",\"err\":\"不大 là không lắm — '我不大喜欢他' là tôi không thích anh ấy lắm; đừng nói '我不喜欢大' (sai vị trí: 大 phải đứng ngay sau 不).\"},",
+   "    {\"han\":\"不大\",\"pinyin\":\"bùdà\",\"vi\":\"không lắm; không mấy\",\"col\":\"不大好\",\"ex\":\"我不大喜欢他。\",\"exv\":\"Tôi không thích anh ấy lắm.\",\"use\":\"Phó từ, phủ định nhẹ — không lắm, không mấy (不大喜欢; 不大好).\",\"err\":\"不大 là không lắm — '我不大喜欢他' là tôi không thích anh ấy lắm; đừng nói '我不喜欢大' (sai vị trí: 大 phải đứng ngay sau 不).\"},"
+  ],
+  [
+   "    {\"han\":\"有一些\",\"pinyin\":\"yǒuyìxiē\",\"vi\":\"có một ít; có một chút\",\"col\":\"有一些书\",\"ex\":\"我有一些书，你要看吗？\",\"exv\":\"Tôi có một ít sách, bạn có muốn xem không?\",\"use\":\"Động từ, chỉ có một số lượng nhỏ, không nhiều (有一些书).\",\"err\":\"有一些 chỉ 'có một ít', không phải 'có rất nhiều' — '我有一些书' là tôi có vài cuốn sách, đừng dùng khi muốn nói 'rất nhiều sách'.\"},",
+   "    {\"han\":\"有一些\",\"pinyin\":\"yǒuyīxiē\",\"vi\":\"có một ít; có một chút\",\"col\":\"有一些书\",\"ex\":\"我有一些书，你要看吗？\",\"exv\":\"Tôi có một ít sách, bạn có muốn xem không?\",\"use\":\"Động từ, chỉ có một số lượng nhỏ, không nhiều (有一些书).\",\"err\":\"有一些 chỉ 'có một ít', không phải 'có rất nhiều' — '我有一些书' là tôi có vài cuốn sách, đừng dùng khi muốn nói 'rất nhiều sách'.\"},"
+  ],
+  [
+   "    {\"han\":\"一样\",\"pinyin\":\"yíyàng\",\"vi\":\"giống nhau; như nhau\",\"col\":\"一样大\",\"ex\":\"这两个一样大。\",\"exv\":\"Hai cái này to bằng nhau.\",\"use\":\"Tính từ, dùng khi hai thứ giống nhau (这两个一样大; 跟我一样). Phân biệt: 一样 (Tính từ, dùng khi hai thứ giống nhau (这两个一样大;); 同样 (Tính từ/phó từ, nghĩa là \\\"giống nhau, như nhau\\\", làm định ngữ…).\",\"err\":\"一样 là 'giống nhau', không phải 'một thứ' — '这两个一样' là hai cái này giống nhau, đừng dịch 一样 thành 'một loại'.\"},",
+   "    {\"han\":\"一样\",\"pinyin\":\"yīyàng\",\"vi\":\"giống nhau; như nhau\",\"col\":\"一样大\",\"ex\":\"这两个一样大。\",\"exv\":\"Hai cái này to bằng nhau.\",\"use\":\"Tính từ, dùng khi hai thứ giống nhau (这两个一样大; 跟我一样). Phân biệt: 一样 (Tính từ, dùng khi hai thứ giống nhau (这两个一样大;); 同样 (Tính từ/phó từ, nghĩa là \\\"giống nhau, như nhau\\\", làm định ngữ…).\",\"err\":\"一样 là 'giống nhau', không phải 'một thứ' — '这两个一样' là hai cái này giống nhau, đừng dịch 一样 thành 'một loại'.\"},"
+  ],
+  [
+   "    {\"han\":\"一起\",\"pinyin\":\"yìqǐ\",\"vi\":\"cùng nhau\",\"col\":\"一起去\",\"ex\":\"我们一起去学校。\",\"exv\":\"Chúng tôi cùng nhau đi học.\",\"use\":\"Phó từ, dùng trước động từ, chỉ nhiều người cùng làm một việc (我们一起去学校). Phân biệt: 一起 (Phó từ, dùng trước động từ, chỉ nhiều người cùng làm một việc…); 一块儿 (Phó từ, cách nói khẩu ngữ miền Bắc của 一块, nghĩa là cùng nhau…).\",\"err\":\"一起 đứng trước động từ — '我们一起去', đừng đặt 一起 sau động từ ('我们去一起' là sai).\"},",
+   "    {\"han\":\"一起\",\"pinyin\":\"yīqǐ\",\"vi\":\"cùng nhau\",\"col\":\"一起去\",\"ex\":\"我们一起去学校。\",\"exv\":\"Chúng tôi cùng nhau đi học.\",\"use\":\"Phó từ, dùng trước động từ, chỉ nhiều người cùng làm một việc (我们一起去学校). Phân biệt: 一起 (Phó từ, dùng trước động từ, chỉ nhiều người cùng làm một việc…); 一块儿 (Phó từ, cách nói khẩu ngữ miền Bắc của 一块, nghĩa là cùng nhau…).\",\"err\":\"一起 đứng trước động từ — '我们一起去', đừng đặt 一起 sau động từ ('我们去一起' là sai).\"},"
+  ],
+  [
+   "    {\"han\":\"一块儿\",\"pinyin\":\"yíkuàir\",\"vi\":\"cùng nhau\",\"col\":\"一块儿去\",\"ex\":\"我们一块儿去吧。\",\"exv\":\"Chúng ta cùng nhau đi nhé.\",\"use\":\"Phó từ, cách nói khẩu ngữ miền Bắc của 一块, nghĩa là cùng nhau (我们一块儿去吧). Phân biệt: 一块儿 (Phó từ, cách nói khẩu ngữ miền Bắc của 一块, nghĩa là cùng nhau…); 一起 (Phó từ, dùng trước động từ, chỉ nhiều người cùng làm một việc…).\",\"err\":\"一块儿 có 儿 hóa, đọc liền thành một âm — '一块儿' đọc là yíkuàir, đừng đọc tách thành '一块' + '儿'.\"},",
+   "    {\"han\":\"一块儿\",\"pinyin\":\"yīkuàir\",\"vi\":\"cùng nhau\",\"col\":\"一块儿去\",\"ex\":\"我们一块儿去吧。\",\"exv\":\"Chúng ta cùng nhau đi nhé.\",\"use\":\"Phó từ, cách nói khẩu ngữ miền Bắc của 一块, nghĩa là cùng nhau (我们一块儿去吧). Phân biệt: 一块儿 (Phó từ, cách nói khẩu ngữ miền Bắc của 一块, nghĩa là cùng nhau…); 一起 (Phó từ, dùng trước động từ, chỉ nhiều người cùng làm một việc…).\",\"err\":\"一块儿 có 儿 hóa, đọc liền thành một âm — '一块儿' đọc là yīkuàir, đừng đọc tách thành '一块' + '儿'.\"},"
+  ],
+  [
+   "    {\"han\":\"不用\",\"pinyin\":\"búyòng\",\"vi\":\"không cần\",\"col\":\"不用了\",\"ex\":\"不用了，谢谢。\",\"exv\":\"Không cần đâu, cảm ơn bạn.\",\"use\":\"Phó từ, dùng trước động từ, chỉ không cần làm việc gì (不用了; 不用去).\",\"err\":\"不用 là 'không cần', nhẹ nhàng hơn 不要 (đừng) — '不用了' là không cần đâu, đừng nhầm với '不要' khi muốn từ chối lịch sự.\"},",
+   "    {\"han\":\"不用\",\"pinyin\":\"bùyòng\",\"vi\":\"không cần\",\"col\":\"不用了\",\"ex\":\"不用了，谢谢。\",\"exv\":\"Không cần đâu, cảm ơn bạn.\",\"use\":\"Phó từ, dùng trước động từ, chỉ không cần làm việc gì (不用了; 不用去).\",\"err\":\"不用 là 'không cần', nhẹ nhàng hơn 不要 (đừng) — '不用了' là không cần đâu, đừng nhầm với '不要' khi muốn từ chối lịch sự.\"},"
+  ],
+  [
+   "    {\"han\":\"一点儿\",\"pinyin\":\"yìdiǎnr\",\"vi\":\"một chút; một ít\",\"col\":\"一点儿水\",\"ex\":\"我喝一点儿水。\",\"exv\":\"Tôi uống một chút nước.\",\"use\":\"Phó từ/Lượng từ, chỉ số lượng ít (一点儿水: một chút nước; 慢一点儿: chậm một chút).\",\"err\":\"一点儿 đọc yìdiǎnr — 一 biến điệu thành yì (trước 点 thanh 3), 儿 gắn -r vào 点 (diǎnr); đừng đọc thành 'yì diǎn ér' tách rời ba âm tiết.\"},",
+   "    {\"han\":\"一点儿\",\"pinyin\":\"yīdiǎnr\",\"vi\":\"một chút; một ít\",\"col\":\"一点儿水\",\"ex\":\"我喝一点儿水。\",\"exv\":\"Tôi uống một chút nước.\",\"use\":\"Phó từ/Lượng từ, chỉ số lượng ít (一点儿水: một chút nước; 慢一点儿: chậm một chút).\",\"err\":\"一点儿 đọc yìdiǎnr — 一 biến điệu thành yì (trước 点 thanh 3), 儿 gắn -r vào 点 (diǎnr); đừng đọc thành 'yì diǎn ér' tách rời ba âm tiết.\"},"
+  ],
+  [
+   "    {\"han\":\"不过\",\"pinyin\":\"búguò\",\"vi\":\"nhưng; chỉ có điều; chỉ, chẳng qua\",\"col\":\"不过有点儿贵\",\"ex\":\"这件衣服很好看，不过有点儿贵。\",\"exv\":\"Chiếc áo này rất đẹp, chỉ có điều hơi đắt.\",\"use\":\"Liên từ, chuyển ý nhẹ, nêu một điểm hạn chế sau khi đã khen hoặc đồng ý. Làm phó từ, 不过 còn có nghĩa \\\"chỉ, chẳng qua\\\", ví dụ 不过三天.\",\"err\":\"Đừng nhầm 不过 với 但是: 不过 chuyển ý nhẹ sau khi đã đồng ý hoặc khen, còn 但是 đối lập mạnh hơn hẳn.\"},",
+   "    {\"han\":\"不过\",\"pinyin\":\"bùguò\",\"vi\":\"nhưng; chỉ có điều; chỉ, chẳng qua\",\"col\":\"不过有点儿贵\",\"ex\":\"这件衣服很好看，不过有点儿贵。\",\"exv\":\"Chiếc áo này rất đẹp, chỉ có điều hơi đắt.\",\"use\":\"Liên từ, chuyển ý nhẹ, nêu một điểm hạn chế sau khi đã khen hoặc đồng ý. Làm phó từ, 不过 còn có nghĩa \\\"chỉ, chẳng qua\\\", ví dụ 不过三天.\",\"err\":\"Đừng nhầm 不过 với 但是: 不过 chuyển ý nhẹ sau khi đã đồng ý hoặc khen, còn 但是 đối lập mạnh hơn hẳn.\"},"
+  ],
+  [
+   "    {\"han\":\"不但\",\"pinyin\":\"búdàn\",\"vi\":\"không chỉ\",\"col\":\"不但会说，而且会写\",\"ex\":\"她不但漂亮，而且很努力。\",\"exv\":\"Cô ấy không chỉ xinh đẹp mà còn rất chăm chỉ.\",\"use\":\"Liên từ, mở đầu vế thứ nhất trong cấu trúc 不但...而且... nghĩa là \\\"không chỉ... mà còn...\\\"; luôn đi cặp với 而且. Phân biệt: 不但 (Liên từ, mở đầu vế thứ nhất trong cấu trúc 不但...而且); 不仅仅 ('不仅仅是钱').\",\"err\":\"Đừng dùng 不但 một mình mà quên 而且 ở vế sau; 不但... phải có 而且... mới thành câu hoàn chỉnh.\"},",
+   "    {\"han\":\"不但\",\"pinyin\":\"bùdàn\",\"vi\":\"không chỉ\",\"col\":\"不但会说，而且会写\",\"ex\":\"她不但漂亮，而且很努力。\",\"exv\":\"Cô ấy không chỉ xinh đẹp mà còn rất chăm chỉ.\",\"use\":\"Liên từ, mở đầu vế thứ nhất trong cấu trúc 不但...而且... nghĩa là \\\"không chỉ... mà còn...\\\"; luôn đi cặp với 而且. Phân biệt: 不但 (Liên từ, mở đầu vế thứ nhất trong cấu trúc 不但...而且); 不仅仅 ('不仅仅是钱').\",\"err\":\"Đừng dùng 不但 một mình mà quên 而且 ở vế sau; 不但... phải có 而且... mới thành câu hoàn chỉnh.\"},"
+  ],
+  [
+   "    {\"han\":\"一定\",\"pinyin\":\"yídìng\",\"vi\":\"nhất định; chắc chắn\",\"col\":\"一定要\",\"ex\":\"我一定要学好中文。\",\"exv\":\"Tôi nhất định phải học giỏi tiếng Trung.\",\"use\":\"Phó từ, đứng trước động từ, diễn tả sự chắc chắn hoặc quyết tâm; cũng làm tính từ chỉ điều cố định, nhất định.\",\"err\":\"Đừng nhầm 一定 (nhất định, chắc chắn) với 一共 (tổng cộng) — 一定 nói về mức độ chắc chắn, không phải cộng số lượng.\"},",
+   "    {\"han\":\"一定\",\"pinyin\":\"yīdìng\",\"vi\":\"nhất định; chắc chắn\",\"col\":\"一定要\",\"ex\":\"我一定要学好中文。\",\"exv\":\"Tôi nhất định phải học giỏi tiếng Trung.\",\"use\":\"Phó từ, đứng trước động từ, diễn tả sự chắc chắn hoặc quyết tâm; cũng làm tính từ chỉ điều cố định, nhất định.\",\"err\":\"Đừng nhầm 一定 (nhất định, chắc chắn) với 一共 (tổng cộng) — 一定 nói về mức độ chắc chắn, không phải cộng số lượng.\"},"
+  ],
+  [
+   "    {\"han\":\"一直\",\"pinyin\":\"yìzhí\",\"vi\":\"luôn; suốt; thẳng\",\"col\":\"一直在\",\"ex\":\"他一直在学习。\",\"exv\":\"Anh ấy vẫn luôn học.\",\"use\":\"Phó từ, đứng trước động từ, diễn tả hành động kéo dài liên tục hoặc trạng thái không thay đổi trong một thời gian.\",\"err\":\"Đừng nhầm 一直 (luôn, suốt, nói về thời gian kéo dài) với 一起 (cùng nhau, nói về làm chung với người khác).\"},",
+   "    {\"han\":\"一直\",\"pinyin\":\"yīzhí\",\"vi\":\"luôn; suốt; thẳng\",\"col\":\"一直在\",\"ex\":\"他一直在学习。\",\"exv\":\"Anh ấy vẫn luôn học.\",\"use\":\"Phó từ, đứng trước động từ, diễn tả hành động kéo dài liên tục hoặc trạng thái không thay đổi trong một thời gian.\",\"err\":\"Đừng nhầm 一直 (luôn, suốt, nói về thời gian kéo dài) với 一起 (cùng nhau, nói về làm chung với người khác).\"},"
+  ],
+  [
+   "    {\"han\":\"不要\",\"pinyin\":\"búyào\",\"vi\":\"đừng; không cần; không muốn\",\"col\":\"不要走\",\"ex\":\"不要哭了，好吗？\",\"exv\":\"Đừng khóc nữa, được không?\",\"use\":\"Phó từ phủ định, đứng trước động từ để cấm đoán hoặc khuyên ngăn; nghĩa phụ “không cần, không muốn” khi từ chối một thứ gì đó.\",\"err\":\"Đừng nhầm 不要 (đừng, cấm đoán) với 不 (không, phủ định chung) — 不要走 là “đừng đi”, còn 不走 là “không đi”.\"},",
+   "    {\"han\":\"不要\",\"pinyin\":\"bùyào\",\"vi\":\"đừng; không cần; không muốn\",\"col\":\"不要走\",\"ex\":\"不要哭了，好吗？\",\"exv\":\"Đừng khóc nữa, được không?\",\"use\":\"Phó từ phủ định, đứng trước động từ để cấm đoán hoặc khuyên ngăn; nghĩa phụ “không cần, không muốn” khi từ chối một thứ gì đó.\",\"err\":\"Đừng nhầm 不要 (đừng, cấm đoán) với 不 (không, phủ định chung) — 不要走 là “đừng đi”, còn 不走 là “không đi”.\"},"
+  ],
+  [
+   "  {\"han\":\"一会儿\",\"pinyin\":\"yíhuìr\",\"vi\":\"một lát; một lúc; một lát nữa; chốc nữa\",\"col\":\"一会儿就回来，等一会儿\",\"ex\":\"你等一会儿，我马上就回来。\",\"exv\":\"Bạn đợi một lát, tôi về ngay đây.\",\"use\":\"一会儿 chỉ khoảng thời gian rất ngắn sắp tới, thường đi với 就/马上; cũng có thể chỉ 'một lát' trong quá khứ với 了. 一 ở đây đọc biến điệu thành yí (trước 会 thanh 4) pinyin trong thẻ viết theo biến điệu yí (GB/T 16159-2012 §6.5.2, ngoại lệ tài liệu dạy học).\",\"err\":\"Đừng nhầm 一会儿 (một lát nữa) với 一会儿 (một lát trước đây): '我一会儿就回来' là chốc nữa tôi về, còn '我等了一会儿' là tôi đã đợi một lát — thời gian phải xem động từ đi kèm.\",\"gfl\":2},",
+   "  {\"han\":\"一会儿\",\"pinyin\":\"yīhuìr\",\"vi\":\"một lát; một lúc; một lát nữa; chốc nữa\",\"col\":\"一会儿就回来，等一会儿\",\"ex\":\"你等一会儿，我马上就回来。\",\"exv\":\"Bạn đợi một lát, tôi về ngay đây.\",\"use\":\"一会儿 chỉ khoảng thời gian rất ngắn sắp tới, thường đi với 就/马上; cũng có thể chỉ 'một lát' trong quá khứ với 了. 一 ở đây đọc biến điệu thành yí (trước 会 thanh 4) nhưng pinyin trong thẻ viết theo thanh gốc yī (GB/T 16159-2012 §6.5.2).\",\"err\":\"Đừng nhầm 一会儿 (một lát nữa) với 一会儿 (một lát trước đây): '我一会儿就回来' là chốc nữa tôi về, còn '我等了一会儿' là tôi đã đợi một lát — thời gian phải xem động từ đi kèm.\",\"gfl\":2},"
+  ],
+  [
+   "    {\"han\":\"一生\",\"pinyin\":\"yìshēng\",\"vi\":\"cả đời; suốt đời\",\"col\":\"一生一次\",\"ex\":\"我一生都不会忘记这件事。\",\"exv\":\"Cả đời tôi sẽ không quên chuyện này.\",\"use\":\"Danh từ chỉ thời gian, chỉ toàn bộ cuộc đời; thường làm trạng ngữ, đứng trước động từ, hay đi với 都。\",\"err\":\"Đừng dùng 一生 như danh từ đếm được — không nói 一个一生; 一生 thường làm trạng ngữ (一生都……), muốn đếm thì nói 一辈子。\"},",
+   "    {\"han\":\"一生\",\"pinyin\":\"yīshēng\",\"vi\":\"cả đời; suốt đời\",\"col\":\"一生一次\",\"ex\":\"我一生都不会忘记这件事。\",\"exv\":\"Cả đời tôi sẽ không quên chuyện này.\",\"use\":\"Danh từ chỉ thời gian, chỉ toàn bộ cuộc đời; thường làm trạng ngữ, đứng trước động từ, hay đi với 都。\",\"err\":\"Đừng dùng 一生 như danh từ đếm được — không nói 一个一生; 一生 thường làm trạng ngữ (一生都……), muốn đếm thì nói 一辈子。\"},"
+  ],
+  [
+   "    {\"han\":\"照顾\",\"pinyin\":\"zhàogù\",\"vi\":\"chăm sóc; quan tâm chăm lo\",\"col\":\"照顾孩子\",\"ex\":\"妈妈每天照顾孩子。\",\"exv\":\"Mẹ ngày nào cũng chăm sóc con.\",\"use\":\"Động từ, chỉ chăm sóc người (trẻ con, người ốm, người già) hoặc để ý, quan tâm đến ai; tân ngữ là người được chăm sóc.\",\"err\":\"照顾 đọc zhàogù — 顾 đọc đủ thanh 4 (gù). Đừng nhầm với 告诉 (gàosu): 诉 trong 告诉 mới đọc thanh nhẹ.\"},",
+   "    {\"han\":\"照顾\",\"pinyin\":\"zhàogu\",\"vi\":\"chăm sóc; quan tâm chăm lo (thanh nhẹ)\",\"col\":\"照顾孩子\",\"ex\":\"妈妈每天照顾孩子。\",\"exv\":\"Mẹ ngày nào cũng chăm sóc con.\",\"use\":\"Động từ, chỉ chăm sóc người (trẻ con, người ốm, người già) hoặc để ý, quan tâm đến ai; tân ngữ là người được chăm sóc.\",\"err\":\"Đừng đọc 照顾 thành zhàogù — 顾 ở đây đọc thanh nhẹ (gu, không dấu), giống như 告诉 gàosu; đọc đủ thanh 4 là sai.\"},"
+  ],
+  [
+   "    {\"han\":\"刚刚\",\"pinyin\":\"gānggāng\",\"vi\":\"vừa mới; vừa nãy\",\"col\":\"刚刚好\",\"ex\":\"我刚刚吃完饭。\",\"exv\":\"Tôi vừa mới ăn cơm xong.\",\"use\":\"Phó từ, nghĩa “vừa mới”; nhấn mạnh hành động vừa hoàn thành xong, đứng trước động từ, thường đi với 了 hoặc 完.\",\"err\":\"Hay nhầm 刚刚 với 刚才: 刚刚 chỉ là phó từ, luôn đi kèm động từ (我刚刚吃完饭), còn 刚才 là danh từ chỉ thời gian, có thể đứng đầu câu (刚才你去哪儿了？); không dùng 刚刚 đứng một mình đầu câu.\"},",
+   "    {\"han\":\"刚刚\",\"pinyin\":\"gānggang\",\"vi\":\"vừa mới; vừa nãy (thanh nhẹ)\",\"col\":\"刚刚好\",\"ex\":\"我刚刚吃完饭。\",\"exv\":\"Tôi vừa mới ăn cơm xong.\",\"use\":\"Phó từ, nghĩa “vừa mới”; nhấn mạnh hành động vừa hoàn thành xong, đứng trước động từ, thường đi với 了 hoặc 完.\",\"err\":\"Hay nhầm 刚刚 với 刚才: 刚刚 chỉ là phó từ, luôn đi kèm động từ (我刚刚吃完饭), còn 刚才 là danh từ chỉ thời gian, có thể đứng đầu câu (刚才你去哪儿了？); không dùng 刚刚 đứng một mình đầu câu.\"},"
+  ],
+  [
+   "    {\"han\":\"春节\",\"pinyin\":\"Chūnjié\",\"vi\":\"Tết; Tết Nguyên đán\",\"col\":\"过春节\",\"ex\":\"春节我们回家看爸爸妈妈。\",\"exv\":\"Tết chúng tôi về nhà thăm bố mẹ.\",\"use\":\"Danh từ chỉ thời gian, chỉ Tết Nguyên đán, Tết cổ truyền của Trung Quốc (mùng một tháng Giêng âm lịch); thường đi với 过 (过春节 là ăn Tết).\",\"err\":\"Người Việt hay dịch 春节 là 'mùa xuân' vì thấy chữ 春 — 春节 là tên riêng của Tết, không phải mùa xuân nói chung (mùa xuân là 春天); đừng nói '春节很暖和' khi muốn nói mùa xuân ấm áp.\"},",
+   "    {\"han\":\"春节\",\"pinyin\":\"chūnjié\",\"vi\":\"Tết; Tết Nguyên đán\",\"col\":\"过春节\",\"ex\":\"春节我们回家看爸爸妈妈。\",\"exv\":\"Tết chúng tôi về nhà thăm bố mẹ.\",\"use\":\"Danh từ chỉ thời gian, chỉ Tết Nguyên đán, Tết cổ truyền của Trung Quốc (mùng một tháng Giêng âm lịch); thường đi với 过 (过春节 là ăn Tết).\",\"err\":\"Người Việt hay dịch 春节 là 'mùa xuân' vì thấy chữ 春 — 春节 là tên riêng của Tết, không phải mùa xuân nói chung (mùa xuân là 春天); đừng nói '春节很暖和' khi muốn nói mùa xuân ấm áp.\"},"
+  ],
+  [
+   "    {\"han\":\"不一会儿\",\"pinyin\":\"bùyíhuìr\",\"vi\":\"chẳng mấy chốc; một lát sau\",\"col\":\"不一会儿就到了\",\"ex\":\"不一会儿，雨就停了。\",\"exv\":\"Chẳng mấy chốc, mưa đã tạnh.\",\"use\":\"Cụm từ chỉ thời gian ngắn, nghĩa là 'chẳng mấy chốc, một lát sau'; thường đứng đầu câu, hay đi với 就 (不一会儿就...); 不 đứng trước 一 (thanh 1) nên giữ thanh gốc bù, 一 đứng trước 会 (thanh 4) biến điệu thành yí, đọc bùyíhuìr; 会儿 nhi hóa huìr. Pinyin trong thẻ viết theo biến điệu yí (GB/T 16159-2012 §6.5.2, ngoại lệ tài liệu dạy học).\",\"err\":\"Người Việt hay đọc 不 thành bú — trong 不一会儿 thì 不 đứng trước 一 (thanh 1) nên giữ thanh gốc bù; chỉ 一 biến điệu thành yí (trước 会 thanh 4), đọc bùyíhuìr; cũng đừng tách 儿 ra đọc riêng, 会儿 đọc liền thành huìr.\"}",
+   "    {\"han\":\"不一会儿\",\"pinyin\":\"bùyīhuìr\",\"vi\":\"chẳng mấy chốc; một lát sau\",\"col\":\"不一会儿就到了\",\"ex\":\"不一会儿，雨就停了。\",\"exv\":\"Chẳng mấy chốc, mưa đã tạnh.\",\"use\":\"Cụm từ chỉ thời gian ngắn, nghĩa là 'chẳng mấy chốc, một lát sau'; thường đứng đầu câu, hay đi với 就 (不一会儿就...); 不 đứng trước 一 (thanh 1) nên giữ thanh gốc bù, 一 đứng trước 会 (thanh 4) biến điệu thành yí, đọc bùyíhuìr; 会儿 nhi hóa huìr. Pinyin trong thẻ viết theo thanh gốc yī (GB/T 16159-2012 §6.5.2).\",\"err\":\"Người Việt hay đọc 不 thành bú — trong 不一会儿 thì 不 đứng trước 一 (thanh 1) nên giữ thanh gốc bù; chỉ 一 biến điệu thành yí (trước 会 thanh 4), đọc bùyíhuìr; cũng đừng tách 儿 ra đọc riêng, 会儿 đọc liền thành huìr.\"}"
+  ],
+  [
+   "    {\"han\":\"一万\",\"pinyin\":\"yíwàn\",\"vi\":\"mười nghìn\",\"col\":\"一万块钱\",\"ex\":\"这个城市有一万个学生。\",\"exv\":\"Thành phố này có mười nghìn học sinh.\",\"use\":\"Số từ, chỉ 10.000 — ghép 一 + 万. Đứng trước đơn vị tiền hoặc đồ vật (一万块钱, 一万个学生).\",\"err\":\"Đừng nhầm 一万 (10.000) với 一千 (1.000) — một vạn gấp mười lần một nghìn.\"},",
+   "    {\"han\":\"一万\",\"pinyin\":\"yīwàn\",\"vi\":\"mười nghìn\",\"col\":\"一万块钱\",\"ex\":\"这个城市有一万个学生。\",\"exv\":\"Thành phố này có mười nghìn học sinh.\",\"use\":\"Số từ, chỉ 10.000 — ghép 一 + 万. Đứng trước đơn vị tiền hoặc đồ vật (一万块钱, 一万个学生).\",\"err\":\"Đừng nhầm 一万 (10.000) với 一千 (1.000) — một vạn gấp mười lần một nghìn.\"},"
+  ],
+  [
+   "    {\"han\":\"一部分\",\"pinyin\":\"yíbùfēn\",\"vi\":\"một phần; một bộ phận\",\"col\":\"一部分人\",\"ex\":\"一部分学生先走了。\",\"exv\":\"Một phần học sinh đã đi trước.\",\"use\":\"Danh từ chỉ số lượng, nghĩa là \\\"một phần\\\", thường làm chủ ngữ hoặc tân ngữ, đi với 的 khi làm định ngữ.\",\"err\":\"Hay viết sai thành 一部份 — chữ đúng là 分; và nhớ 分 trong 一部分 đọc nhẹ fen, không dấu.\"},",
+   "    {\"han\":\"一部分\",\"pinyin\":\"yībùfēn\",\"vi\":\"một phần; một bộ phận\",\"col\":\"一部分人\",\"ex\":\"一部分学生先走了。\",\"exv\":\"Một phần học sinh đã đi trước.\",\"use\":\"Danh từ chỉ số lượng, nghĩa là \\\"một phần\\\", thường làm chủ ngữ hoặc tân ngữ, đi với 的 khi làm định ngữ.\",\"err\":\"Hay viết sai thành 一部份 — chữ đúng là 分; và nhớ 分 trong 一部分 đọc nhẹ fen, không dấu.\"},"
+  ],
+  [
+   "    {\"han\":\"一共\",\"pinyin\":\"yígòng\",\"vi\":\"tổng cộng; cộng lại\",\"col\":\"一共多少钱\",\"ex\":\"这些东西一共多少钱？\",\"exv\":\"Mấy thứ này tổng cộng bao nhiêu tiền?\",\"use\":\"Phó từ, nghĩa là \\\"tổng cộng\\\", đứng trước động từ hoặc số lượng, dùng khi cộng dồn, thường dùng khi hỏi giá tiền.\",\"err\":\"Người Việt hay đặt 一共 sau động từ (\\\"多少钱一共\\\") — sai vị trí; 一共 đứng trước động từ hoặc trước số tiền: 一共多少钱.\"},",
+   "    {\"han\":\"一共\",\"pinyin\":\"yīgòng\",\"vi\":\"tổng cộng; cộng lại\",\"col\":\"一共多少钱\",\"ex\":\"这些东西一共多少钱？\",\"exv\":\"Mấy thứ này tổng cộng bao nhiêu tiền?\",\"use\":\"Phó từ, nghĩa là \\\"tổng cộng\\\", đứng trước động từ hoặc số lượng, dùng khi cộng dồn, thường dùng khi hỏi giá tiền.\",\"err\":\"Người Việt hay đặt 一共 sau động từ (\\\"多少钱一共\\\") — sai vị trí; 一共 đứng trước động từ hoặc trước số tiền: 一共多少钱.\"},"
+  ],
+  [
+   "    {\"han\":\"一点点\",\"pinyin\":\"yìdiǎndiǎn\",\"vi\":\"một chút xíu; một tí\",\"col\":\"一点点水\",\"ex\":\"请给我一点点水。\",\"exv\":\"Xin cho tôi một chút nước.\",\"use\":\"Danh từ chỉ số lượng nhỏ, nghĩa là \\\"một chút xíu\\\", dùng trong khẩu ngữ, thường đi sau động từ.\",\"err\":\"Nhầm 一点点 với 一点儿: 一点点 nhấn mạnh \\\"rất ít, chỉ một tí\\\", còn 一点儿 trung tính hơn; không dùng 一点点 với danh từ đếm được số nhiều.\"},",
+   "    {\"han\":\"一点点\",\"pinyin\":\"yīdiǎndiǎn\",\"vi\":\"một chút xíu; một tí\",\"col\":\"一点点水\",\"ex\":\"请给我一点点水。\",\"exv\":\"Xin cho tôi một chút nước.\",\"use\":\"Danh từ chỉ số lượng nhỏ, nghĩa là \\\"một chút xíu\\\", dùng trong khẩu ngữ, thường đi sau động từ.\",\"err\":\"Nhầm 一点点 với 一点儿: 一点点 nhấn mạnh \\\"rất ít, chỉ một tí\\\", còn 一点儿 trung tính hơn; không dùng 一点点 với danh từ đếm được số nhiều.\"},"
+  ],
+  [
+   "    {\"han\":\"有一点儿\",\"pinyin\":\"yǒuyìdiǎnr\",\"vi\":\"hơi; một chút\",\"col\":\"有一点儿累\",\"ex\":\"我有一点儿累。\",\"exv\":\"Tôi hơi mệt một chút.\",\"use\":\"Cụm từ chỉ mức độ nhẹ, nghĩa là \\\"hơi, một chút\\\", đứng trước tính từ hoặc động từ chỉ cảm giác. Phân biệt: 有一点儿 (Cụm từ chỉ mức độ nhẹ, nghĩa là \\\"hơi, một chút\\\", đứng trước…); 稍 (Đứng trước động từ hoặc tính từ, chỉ mức độ nhẹ;).\",\"err\":\"Hay quên nhi hóa: 有一点儿 phải đọc yǒuyìdiǎnr, âm cuối có -r; viết thiếu 儿 thành 有一点 thì vẫn hiểu được nhưng không còn là cách nói khẩu ngữ chuẩn này.\"},",
+   "    {\"han\":\"有一点儿\",\"pinyin\":\"yǒuyīdiǎnr\",\"vi\":\"hơi; một chút\",\"col\":\"有一点儿累\",\"ex\":\"我有一点儿累。\",\"exv\":\"Tôi hơi mệt một chút.\",\"use\":\"Cụm từ chỉ mức độ nhẹ, nghĩa là \\\"hơi, một chút\\\", đứng trước tính từ hoặc động từ chỉ cảm giác. Phân biệt: 有一点儿 (Cụm từ chỉ mức độ nhẹ, nghĩa là \\\"hơi, một chút\\\", đứng trước…); 稍 (Đứng trước động từ hoặc tính từ, chỉ mức độ nhẹ;).\",\"err\":\"Hay quên nhi hóa: 有一点儿 phải đọc yǒuyìdiǎnr, âm cuối có -r; viết thiếu 儿 thành 有一点 thì vẫn hiểu được nhưng không còn là cách nói khẩu ngữ chuẩn này.\"},"
+  ],
+  [
+   "    {\"han\":\"一般\",\"pinyin\":\"yìbān\",\"vi\":\"bình thường; nói chung; tàm tạm\",\"col\":\"一般来说\",\"ex\":\"我的汉语一般。\",\"exv\":\"Tiếng Trung của tôi bình thường thôi.\",\"use\":\"Tính từ và phó từ, chỉ mức trung bình, không tốt không xấu; làm phó từ, 一般 có nghĩa \\\"nói chung\\\", ví dụ 一般来说.\",\"err\":\"Đừng dịch 一般 lúc nào cũng là \\\"bình thường\\\" khi nó đứng trước động từ; 一般来说 có nghĩa là \\\"nói chung\\\", không phải \\\"bình thường mà nói\\\".\"},",
+   "    {\"han\":\"一般\",\"pinyin\":\"yībān\",\"vi\":\"bình thường; nói chung; tàm tạm\",\"col\":\"一般来说\",\"ex\":\"我的汉语一般。\",\"exv\":\"Tiếng Trung của tôi bình thường thôi.\",\"use\":\"Tính từ và phó từ, chỉ mức trung bình, không tốt không xấu; làm phó từ, 一般 có nghĩa \\\"nói chung\\\", ví dụ 一般来说.\",\"err\":\"Đừng dịch 一般 lúc nào cũng là \\\"bình thường\\\" khi nó đứng trước động từ; 一般来说 có nghĩa là \\\"nói chung\\\", không phải \\\"bình thường mà nói\\\".\"},"
+  ],
+  [
+   "    {\"han\":\"不够\",\"pinyin\":\"búgòu\",\"vi\":\"không đủ\",\"col\":\"时间不够\",\"ex\":\"时间不够了，我们快走吧。\",\"exv\":\"Không đủ thời gian rồi, chúng ta mau đi thôi.\",\"use\":\"Tính từ, là phủ định của 够, chỉ số lượng chưa đạt yêu cầu; thứ thiếu thường làm chủ ngữ, ví dụ 时间不够、钱不够.\",\"err\":\"Đừng nói 我不够时间 hay 我不够钱; phải đặt thứ thiếu làm chủ ngữ, nói 时间不够、我的钱不够.\"},",
+   "    {\"han\":\"不够\",\"pinyin\":\"bùgòu\",\"vi\":\"không đủ\",\"col\":\"时间不够\",\"ex\":\"时间不够了，我们快走吧。\",\"exv\":\"Không đủ thời gian rồi, chúng ta mau đi thôi.\",\"use\":\"Tính từ, là phủ định của 够, chỉ số lượng chưa đạt yêu cầu; thứ thiếu thường làm chủ ngữ, ví dụ 时间不够、钱不够.\",\"err\":\"Đừng nói 我不够时间 hay 我不够钱; phải đặt thứ thiếu làm chủ ngữ, nói 时间不够、我的钱不够.\"},"
+  ],
+  [
+   "    {\"han\":\"不一定\",\"pinyin\":\"bùyídìng\",\"vi\":\"chưa chắc; không nhất thiết\",\"col\":\"不一定对\",\"ex\":\"他说的话不一定对。\",\"exv\":\"Lời anh ấy nói chưa chắc đã đúng.\",\"use\":\"Cụm phủ định, chỉ sự việc có thể đúng cũng có thể sai, đừng khẳng định vội; đứng trước tính từ hoặc động từ. Phân biệt: 不一定 (Cụm phủ định, chỉ sự việc có thể đúng cũng có thể sai, đừng…); 未必 (Phó từ: đứng trước động từ hoặc tính từ, phủ định một kết luận…).\",\"err\":\"Đừng dùng 不一定 như 不可能: 不一定 chỉ là \\\"chưa chắc\\\", vẫn có thể đúng; 不可能 mới là \\\"không thể\\\".\"},",
+   "    {\"han\":\"不一定\",\"pinyin\":\"bùyīdìng\",\"vi\":\"chưa chắc; không nhất thiết\",\"col\":\"不一定对\",\"ex\":\"他说的话不一定对。\",\"exv\":\"Lời anh ấy nói chưa chắc đã đúng.\",\"use\":\"Cụm phủ định, chỉ sự việc có thể đúng cũng có thể sai, đừng khẳng định vội; đứng trước tính từ hoặc động từ. Phân biệt: 不一定 (Cụm phủ định, chỉ sự việc có thể đúng cũng có thể sai, đừng…); 未必 (Phó từ: đứng trước động từ hoặc tính từ, phủ định một kết luận…).\",\"err\":\"Đừng dùng 不一定 như 不可能: 不一定 chỉ là \\\"chưa chắc\\\", vẫn có thể đúng; 不可能 mới là \\\"không thể\\\".\"},"
+  ],
+  [
+   "    {\"han\":\"不太\",\"pinyin\":\"bútài\",\"vi\":\"không... lắm; không mấy\",\"col\":\"不太喜欢\",\"ex\":\"我不太喜欢吃肉。\",\"exv\":\"Tôi không thích ăn thịt lắm.\",\"use\":\"Phó từ phủ định mức độ nhẹ, đứng trước tính từ hoặc động từ chỉ cảm xúc, nghĩa là \\\"không... lắm\\\".\",\"err\":\"Đừng nói 我不太很喜欢; 不太 đã là phủ định mức độ nên không đi với 很 hay 非常, cũng đừng dùng 不太 trước động từ hành động như 不太吃饭.\"},",
+   "    {\"han\":\"不太\",\"pinyin\":\"bùtài\",\"vi\":\"không... lắm; không mấy\",\"col\":\"不太喜欢\",\"ex\":\"我不太喜欢吃肉。\",\"exv\":\"Tôi không thích ăn thịt lắm.\",\"use\":\"Phó từ phủ định mức độ nhẹ, đứng trước tính từ hoặc động từ chỉ cảm xúc, nghĩa là \\\"không... lắm\\\".\",\"err\":\"Đừng nói 我不太很喜欢; 不太 đã là phủ định mức độ nên không đi với 很 hay 非常, cũng đừng dùng 不太 trước động từ hành động như 不太吃饭.\"},"
+  ],
+  [
+   "    {\"han\":\"不错\",\"pinyin\":\"búcuò\",\"vi\":\"không tệ, khá tốt\",\"col\":\"很不错\",\"ex\":\"你的汉语很不错。\",\"exv\":\"Tiếng Hán của bạn khá tốt.\",\"use\":\"Tính từ, nghĩa gốc là “không sai”, thường dùng khen “khá tốt, không tệ”; mức khen nhẹ hơn 很好, mang ý tốt hơn mong đợi.\",\"err\":\"Đừng hiểu 不错 là “không sai” trong mọi trường hợp; trong giao tiếp hàng ngày 不错 thường là lời khen “khá tốt đấy”, không phải chỉ nói đúng hay sai.\"},",
+   "    {\"han\":\"不错\",\"pinyin\":\"bùcuò\",\"vi\":\"không tệ, khá tốt\",\"col\":\"很不错\",\"ex\":\"你的汉语很不错。\",\"exv\":\"Tiếng Hán của bạn khá tốt.\",\"use\":\"Tính từ, nghĩa gốc là “không sai”, thường dùng khen “khá tốt, không tệ”; mức khen nhẹ hơn 很好, mang ý tốt hơn mong đợi.\",\"err\":\"Đừng hiểu 不错 là “không sai” trong mọi trường hợp; trong giao tiếp hàng ngày 不错 thường là lời khen “khá tốt đấy”, không phải chỉ nói đúng hay sai.\"},"
+  ],
+  [
+   "    {\"han\":\"英语\",\"pinyin\":\"Yīngyǔ\",\"vi\":\"tiếng Anh\",\"col\":\"学英语\",\"ex\":\"我每天学英语。\",\"exv\":\"Tôi học tiếng Anh mỗi ngày.\",\"use\":\"Danh từ, chỉ ngôn ngữ tiếng Anh; thường dùng sau các động từ 学、说、教。\",\"err\":\"Hay nhầm 英语 với 英文: 英语 chỉ ngôn ngữ nói chung, 英文 thường chỉ chữ viết, văn bản tiếng Anh.\"},",
+   "    {\"han\":\"英语\",\"pinyin\":\"yīngyǔ\",\"vi\":\"tiếng Anh\",\"col\":\"学英语\",\"ex\":\"我每天学英语。\",\"exv\":\"Tôi học tiếng Anh mỗi ngày.\",\"use\":\"Danh từ, chỉ ngôn ngữ tiếng Anh; thường dùng sau các động từ 学、说、教。\",\"err\":\"Hay nhầm 英语 với 英文: 英语 chỉ ngôn ngữ nói chung, 英文 thường chỉ chữ viết, văn bản tiếng Anh.\"},"
+  ],
+  [
+   "    {\"han\":\"一路顺风\",\"pinyin\":\"yílùshùnfēng\",\"vi\":\"chúc lên đường thuận lợi\",\"col\":\"祝你一路顺风\",\"ex\":\"祝你一路顺风！\",\"exv\":\"Chúc bạn lên đường thuận lợi!\",\"use\":\"Cụm câu chúc, dùng khi tiễn ai đó lên đường, chúc chuyến đi suôn sẻ, thuận lợi. Thường nói 祝你一路顺风.\",\"err\":\"Hay dùng 一路顺风 khi người ta đã đến nơi hoặc khi đón ai đó. Câu này chỉ dùng lúc tiễn người lên đường, không dùng khi đón.\"},",
+   "    {\"han\":\"一路顺风\",\"pinyin\":\"yīlùshùnfēng\",\"vi\":\"chúc lên đường thuận lợi\",\"col\":\"祝你一路顺风\",\"ex\":\"祝你一路顺风！\",\"exv\":\"Chúc bạn lên đường thuận lợi!\",\"use\":\"Cụm câu chúc, dùng khi tiễn ai đó lên đường, chúc chuyến đi suôn sẻ, thuận lợi. Thường nói 祝你一路顺风.\",\"err\":\"Hay dùng 一路顺风 khi người ta đã đến nơi hoặc khi đón ai đó. Câu này chỉ dùng lúc tiễn người lên đường, không dùng khi đón.\"},"
+  ],
+  [
+   "    {\"han\":\"一路平安\",\"pinyin\":\"yílùpíng'ān\",\"vi\":\"chúc bình an trên đường\",\"col\":\"祝你一路平安\",\"ex\":\"祝你一路平安！\",\"exv\":\"Chúc bạn bình an trên đường!\",\"use\":\"Câu chúc, dùng khi tiễn ai đó lên đường, chúc đi đường bình an, an toàn. Thường nói 祝你一路平安.\",\"err\":\"Hay nhầm 一路平安 với 一路顺风. 一路顺风 chúc chuyến đi thuận lợi; 一路平安 nhấn mạnh bình an, an toàn trên đường. Cả hai đều chỉ dùng lúc tiễn, không dùng lúc đón.\"},",
+   "    {\"han\":\"一路平安\",\"pinyin\":\"yīlùpíng'ān\",\"vi\":\"chúc bình an trên đường\",\"col\":\"祝你一路平安\",\"ex\":\"祝你一路平安！\",\"exv\":\"Chúc bạn bình an trên đường!\",\"use\":\"Câu chúc, dùng khi tiễn ai đó lên đường, chúc đi đường bình an, an toàn. Thường nói 祝你一路平安.\",\"err\":\"Hay nhầm 一路平安 với 一路顺风. 一路顺风 chúc chuyến đi thuận lợi; 一路平安 nhấn mạnh bình an, an toàn trên đường. Cả hai đều chỉ dùng lúc tiễn, không dùng lúc đón.\"},"
+  ],
+  [
+   "    {\"han\":\"一切\",\"pinyin\":\"yíqiè\",\"vi\":\"tất cả; mọi thứ\",\"col\":\"一切都好\",\"ex\":\"一切都很好，谢谢你。\",\"exv\":\"Mọi thứ đều rất tốt, cảm ơn bạn.\",\"use\":\"Đại từ, chỉ toàn bộ người, vật hoặc sự việc; thường đi với 都, như 一切都……\",\"err\":\"一切 chỉ “tất cả” chung chung, không dùng như 每 (mỗi) để đếm từng cái một.\"},",
+   "    {\"han\":\"一切\",\"pinyin\":\"yīqiè\",\"vi\":\"tất cả; mọi thứ\",\"col\":\"一切都好\",\"ex\":\"一切都很好，谢谢你。\",\"exv\":\"Mọi thứ đều rất tốt, cảm ơn bạn.\",\"use\":\"Đại từ, chỉ toàn bộ người, vật hoặc sự việc; thường đi với 都, như 一切都……\",\"err\":\"一切 chỉ “tất cả” chung chung, không dùng như 每 (mỗi) để đếm từng cái một.\"},"
+  ],
+  [
+   "    {\"han\":\"不断\",\"pinyin\":\"búduàn\",\"vi\":\"không ngừng; liên tục; không ngớt\",\"col\":\"不断学习\",\"ex\":\"我们要不断学习新的东西。\",\"exv\":\"Chúng ta phải không ngừng học những điều mới.\",\"use\":\"Phó từ, đứng trước động từ, chỉ hành động lặp lại liên tục, không dừng.\",\"err\":\"Phân biệt: 不断 = hành động lặp lại không ngừng; 仍然/仍 = trạng thái vẫn như cũ; 从来 = từ trước đến nay (thường đi với phủ định).\"},",
+   "    {\"han\":\"不断\",\"pinyin\":\"bùduàn\",\"vi\":\"không ngừng; liên tục; không ngớt\",\"col\":\"不断学习\",\"ex\":\"我们要不断学习新的东西。\",\"exv\":\"Chúng ta phải không ngừng học những điều mới.\",\"use\":\"Phó từ, đứng trước động từ, chỉ hành động lặp lại liên tục, không dừng.\",\"err\":\"Phân biệt: 不断 = hành động lặp lại không ngừng; 仍然/仍 = trạng thái vẫn như cũ; 从来 = từ trước đến nay (thường đi với phủ định).\"},"
+  ],
+  [
+   "    {\"han\":\"进一步\",\"pinyin\":\"jìnyíbù\",\"vi\":\"thêm một bước; tiến thêm một bước; sâu hơn nữa\",\"col\":\"进一步学习\",\"ex\":\"我们要进一步学习汉语。\",\"exv\":\"Chúng ta cần học tiếng Trung sâu hơn nữa.\",\"use\":\"Phó từ, đứng trước động từ, diễn tả mức độ phát triển hoặc tiến bộ thêm một bước; thường dùng trong văn viết hoặc lời nói trang trọng. Chú ý: 一 trong từ này đọc biến điệu thành yí (vì đứng trước 步 thanh 4 — đọc jìnyíbù), pinyin trong thẻ viết theo biến điệu yí (GB/T 16159-2012 §6.5.2, ngoại lệ tài liệu dạy học).\",\"err\":\"Đừng nhầm với 更 (hơn, dùng để so sánh): 进一步 chỉ \\\"tiến thêm một bước\\\" về mức độ phát triển hoặc tìm hiểu sâu hơn, không dùng để so sánh hai vật với nhau. Cũng đừng tách 进一步 thành \\\"进一 步\\\" khi viết.\"},",
+   "    {\"han\":\"进一步\",\"pinyin\":\"jìnyībù\",\"vi\":\"thêm một bước; tiến thêm một bước; sâu hơn nữa\",\"col\":\"进一步学习\",\"ex\":\"我们要进一步学习汉语。\",\"exv\":\"Chúng ta cần học tiếng Trung sâu hơn nữa.\",\"use\":\"Phó từ, đứng trước động từ, diễn tả mức độ phát triển hoặc tiến bộ thêm một bước; thường dùng trong văn viết hoặc lời nói trang trọng. Chú ý: 一 trong từ này đọc biến điệu thành yí (vì đứng trước 步 thanh 4 — đọc jìnyíbù), nhưng pinyin trong thẻ viết theo thanh gốc yī (GB/T 16159-2012 §6.5.2).\",\"err\":\"Đừng nhầm với 更 (hơn, dùng để so sánh): 进一步 chỉ \\\"tiến thêm một bước\\\" về mức độ phát triển hoặc tìm hiểu sâu hơn, không dùng để so sánh hai vật với nhau. Cũng đừng tách 进一步 thành \\\"进一 步\\\" khi viết.\"},"
+  ],
+  [
+   "    {\"han\":\"不必\",\"pinyin\":\"búbì\",\"vi\":\"không cần; không nhất thiết phải\",\"col\":\"不必担心\",\"ex\":\"你不必担心，我会帮你。\",\"exv\":\"Bạn không cần lo lắng, tôi sẽ giúp bạn.\",\"use\":\"Phó từ phủ định của 必须 hoặc 需要, đứng trước động từ: \\\"不必 + động từ\\\" = không cần làm gì, mang sắc thái nhẹ nhàng, khuyên nhủ hoặc trấn an.\",\"err\":\"Nhầm với 不用 và 不要: 不必 = \\\"không cần thiết\\\" (xét về mức độ cần thiết), 不用 = \\\"không cần dùng, không phải làm\\\" (khẩu ngữ, nhấn mạnh hành động), 不要 = \\\"đừng\\\" (cấm đoán hoặc khuyên ngăn); không dùng 不必 khi ra lệnh cấm.\"},",
+   "    {\"han\":\"不必\",\"pinyin\":\"bùbì\",\"vi\":\"không cần; không nhất thiết phải\",\"col\":\"不必担心\",\"ex\":\"你不必担心，我会帮你。\",\"exv\":\"Bạn không cần lo lắng, tôi sẽ giúp bạn.\",\"use\":\"Phó từ phủ định của 必须 hoặc 需要, đứng trước động từ: \\\"不必 + động từ\\\" = không cần làm gì, mang sắc thái nhẹ nhàng, khuyên nhủ hoặc trấn an.\",\"err\":\"Nhầm với 不用 và 不要: 不必 = \\\"không cần thiết\\\" (xét về mức độ cần thiết), 不用 = \\\"không cần dùng, không phải làm\\\" (khẩu ngữ, nhấn mạnh hành động), 不要 = \\\"đừng\\\" (cấm đoán hoặc khuyên ngăn); không dùng 不必 khi ra lệnh cấm.\"},"
+  ],
+  [
+   "    {\"han\":\"世界杯\",\"pinyin\":\"Shìjièbēi\",\"vi\":\"World Cup; Cúp bóng đá thế giới\",\"col\":\"看世界杯\",\"ex\":\"今年有世界杯比赛，很多人都看。\",\"exv\":\"Năm nay có giải World Cup, rất nhiều người xem.\",\"use\":\"Danh từ riêng, tên giải vô địch bóng đá thế giới; thường dùng với 看 (xem), 比赛 (thi đấu).\",\"err\":\"世界杯 là tên riêng của giải vô địch bóng đá thế giới, dịch sang tiếng Việt là World Cup; 界 jiè thanh 4, không đọc jiē.\"},",
+   "    {\"han\":\"世界杯\",\"pinyin\":\"shìjièbēi\",\"vi\":\"World Cup; Cúp bóng đá thế giới\",\"col\":\"看世界杯\",\"ex\":\"今年有世界杯比赛，很多人都看。\",\"exv\":\"Năm nay có giải World Cup, rất nhiều người xem.\",\"use\":\"Danh từ riêng, tên giải vô địch bóng đá thế giới; thường dùng với 看 (xem), 比赛 (thi đấu).\",\"err\":\"世界杯 là tên riêng của giải vô địch bóng đá thế giới, dịch sang tiếng Việt là World Cup; 界 jiè thanh 4, không đọc jiē.\"},"
+  ],
+  [
+   "    {\"han\":\"不论\",\"pinyin\":\"búlùn\",\"vi\":\"bất luận; dù... cũng\",\"col\":\"不论什么\",\"ex\":\"不论什么事，他都帮我。\",\"exv\":\"Bất luận việc gì, anh ấy cũng giúp tôi.\",\"use\":\"不论 + từ nghi vấn (什么/谁/怎么...), vế sau thường đi với 都 hoặc 也。\",\"err\":\"Phân biệt 不论 (bất luận, không phân biệt trường hợp nào) với 不管 (bất kể, mặc kệ): 不论 nhấn mạnh mọi trường hợp đều như nhau, 不管 nhấn mạnh không quan tâm, bỏ qua điều kiện.\"},",
+   "    {\"han\":\"不论\",\"pinyin\":\"bùlùn\",\"vi\":\"bất luận; dù... cũng\",\"col\":\"不论什么\",\"ex\":\"不论什么事，他都帮我。\",\"exv\":\"Bất luận việc gì, anh ấy cũng giúp tôi.\",\"use\":\"不论 + từ nghi vấn (什么/谁/怎么...), vế sau thường đi với 都 hoặc 也。\",\"err\":\"Phân biệt 不论 (bất luận, không phân biệt trường hợp nào) với 不管 (bất kể, mặc kệ): 不论 nhấn mạnh mọi trường hợp đều như nhau, 不管 nhấn mạnh không quan tâm, bỏ qua điều kiện.\"},"
+  ],
+  [
+   "    {\"han\":\"另一方面\",\"pinyin\":\"lìngyìfāngmiàn\",\"vi\":\"mặt khác, về phương diện khác\",\"col\":\"一方面……，另一方面……\",\"ex\":\"一方面他很忙，另一方面他很想来。\",\"exv\":\"Một mặt anh ấy rất bận, mặt khác anh ấy rất muốn đến.\",\"use\":\"另一方面 thường đi cặp với 一方面， dùng để nêu thêm một mặt khác của vấn đề.\",\"err\":\"Phân biệt 另一方面 và 一方面：另一方面 dùng khi nêu mặt thứ hai, đối lập hoặc bổ sung; 一方面 nêu mặt đầu tiên, hai từ thường đi thành cặp.\"},",
+   "    {\"han\":\"另一方面\",\"pinyin\":\"lìngyīfāngmiàn\",\"vi\":\"mặt khác, về phương diện khác\",\"col\":\"一方面……，另一方面……\",\"ex\":\"一方面他很忙，另一方面他很想来。\",\"exv\":\"Một mặt anh ấy rất bận, mặt khác anh ấy rất muốn đến.\",\"use\":\"另一方面 thường đi cặp với 一方面， dùng để nêu thêm một mặt khác của vấn đề.\",\"err\":\"Phân biệt 另一方面 và 一方面：另一方面 dùng khi nêu mặt thứ hai, đối lập hoặc bổ sung; 一方面 nêu mặt đầu tiên, hai từ thường đi thành cặp.\"},"
+  ],
+  [
+   "    {\"han\":\"一方面\",\"pinyin\":\"yìfāngmiàn\",\"vi\":\"một mặt; một phương diện\",\"col\":\"一方面……另一方面……\",\"ex\":\"一方面我要学习，一方面我要工作。\",\"exv\":\"Một mặt tôi phải học, một mặt tôi phải làm việc.\",\"use\":\"一方面……另一方面…… dùng để nêu hai mặt của một vấn đề, thường đứng đầu câu.\",\"err\":\"一方面 luôn đi cùng 另一方面 thành cặp; chỉ dùng một mình 一方面 khi mặt còn lại đã rõ trong ngữ cảnh.\"},",
+   "    {\"han\":\"一方面\",\"pinyin\":\"yīfāngmiàn\",\"vi\":\"một mặt; một phương diện\",\"col\":\"一方面……另一方面……\",\"ex\":\"一方面我要学习，一方面我要工作。\",\"exv\":\"Một mặt tôi phải học, một mặt tôi phải làm việc.\",\"use\":\"一方面……另一方面…… dùng để nêu hai mặt của một vấn đề, thường đứng đầu câu.\",\"err\":\"一方面 luôn đi cùng 另一方面 thành cặp; chỉ dùng một mình 一方面 khi mặt còn lại đã rõ trong ngữ cảnh.\"},"
+  ],
+  [
+   "    {\"han\":\"一律\",\"pinyin\":\"yílǜ\",\"vi\":\"tất cả đều như nhau, không có ngoại lệ\",\"col\":\"一律不准\",\"ex\":\"这里一律不准吸烟。\",\"exv\":\"Ở đây tất cả đều không được hút thuốc.\",\"use\":\"Phó từ, đứng trước động từ (thường là động từ phủ định), nhấn mạnh một quy định áp dụng đồng loạt cho mọi người, không có ngoại lệ.\",\"err\":\"Dễ nhầm với 一起 (yìqǐ, cùng nhau): 一起 chỉ cùng làm một việc, không mang nghĩa 'không có ngoại lệ' như 一律.\"},",
+   "    {\"han\":\"一律\",\"pinyin\":\"yīlǜ\",\"vi\":\"tất cả đều như nhau, không có ngoại lệ\",\"col\":\"一律不准\",\"ex\":\"这里一律不准吸烟。\",\"exv\":\"Ở đây tất cả đều không được hút thuốc.\",\"use\":\"Phó từ, đứng trước động từ (thường là động từ phủ định), nhấn mạnh một quy định áp dụng đồng loạt cho mọi người, không có ngoại lệ.\",\"err\":\"Dễ nhầm với 一起 (yìqǐ, cùng nhau): 一起 chỉ cùng làm một việc, không mang nghĩa 'không có ngoại lệ' như 一律.\"},"
+  ],
+  [
+   "    {\"han\":\"一再\",\"pinyin\":\"yízài\",\"vi\":\"nhiều lần, lặp đi lặp lại\",\"col\":\"一再拖延\",\"ex\":\"他一再拖延，事情到现在还没做完。\",\"exv\":\"Anh ấy cứ lần lữa mãi, đến giờ việc vẫn chưa làm xong.\",\"use\":\"Phó từ, đứng trước động từ, thường đi với việc không mong muốn cứ lặp lại; mang sắc thái hơi tiêu cực. Phân biệt: 一再 (Phó từ, đứng trước động từ, thường đi với việc không mong muốn…); 再三 (Phó từ, đứng trước động từ, thường đi với động từ mang nghĩa…).\",\"err\":\"Dễ nhầm với 再三 (zàisān, nhiều lần): 再三 thường dùng khi dặn dò, nhắc nhở một cách nghiêm túc, còn 一再 hay dùng khi một việc xấu cứ lặp lại mãi.\"},",
+   "    {\"han\":\"一再\",\"pinyin\":\"yīzài\",\"vi\":\"nhiều lần, lặp đi lặp lại\",\"col\":\"一再拖延\",\"ex\":\"他一再拖延，事情到现在还没做完。\",\"exv\":\"Anh ấy cứ lần lữa mãi, đến giờ việc vẫn chưa làm xong.\",\"use\":\"Phó từ, đứng trước động từ, thường đi với việc không mong muốn cứ lặp lại; mang sắc thái hơi tiêu cực. Phân biệt: 一再 (Phó từ, đứng trước động từ, thường đi với việc không mong muốn…); 再三 (Phó từ, đứng trước động từ, thường đi với động từ mang nghĩa…).\",\"err\":\"Dễ nhầm với 再三 (zàisān, nhiều lần): 再三 thường dùng khi dặn dò, nhắc nhở một cách nghiêm túc, còn 一再 hay dùng khi một việc xấu cứ lặp lại mãi.\"},"
+  ],
+  [
+   "    {\"han\":\"看来\",\"pinyin\":\"kànlái\",\"vi\":\"xem ra, có vẻ như, dường như\",\"col\":\"看来要下雨了\",\"ex\":\"看来今天要下雨了。\",\"exv\":\"Xem ra hôm nay trời sẽ mưa.\",\"use\":\"Đứng đầu câu, đưa ra phán đoán dựa trên những gì quan sát được; sau nó là một mệnh đề.\",\"err\":\"Dễ nhầm với 好像 (hǎoxiàng, hình như): 好像 có thể đứng trước động từ hoặc tính từ trong câu, còn 看来 thường đứng đầu câu và mang nghĩa phán đoán tổng kết sau khi quan sát.\"},",
+   "    {\"han\":\"看来\",\"pinyin\":\"kànlai\",\"vi\":\"xem ra, có vẻ như, dường như (thanh nhẹ)\",\"col\":\"看来要下雨了\",\"ex\":\"看来今天要下雨了。\",\"exv\":\"Xem ra hôm nay trời sẽ mưa.\",\"use\":\"Đứng đầu câu, đưa ra phán đoán dựa trên những gì quan sát được; sau nó là một mệnh đề.\",\"err\":\"Dễ nhầm với 好像 (hǎoxiàng, hình như): 好像 có thể đứng trước động từ hoặc tính từ trong câu, còn 看来 thường đứng đầu câu và mang nghĩa phán đoán tổng kết sau khi quan sát.\"},"
+  ],
+  [
+   "    {\"han\":\"不在乎\",\"pinyin\":\"búzàihu\",\"vi\":\"không quan tâm, không để ý\",\"col\":\"不在乎别人的看法\",\"ex\":\"他不在乎别人的看法。\",\"exv\":\"Anh ấy không quan tâm đến cái nhìn của người khác.\",\"use\":\"Động từ, sau nó là danh từ hoặc mệnh đề; diễn tả không bận tâm, không bị ảnh hưởng bởi việc gì đó.\",\"err\":\"Dễ nhầm với 无所谓 (wúsuǒwèi, không sao cả): 无所谓 nhấn mạnh 'không sao cả', thái độ chấp nhận, còn 不在乎 nhấn mạnh không để tâm, không bị việc đó tác động.\"},",
+   "    {\"han\":\"不在乎\",\"pinyin\":\"bùzàihu\",\"vi\":\"không quan tâm, không để ý\",\"col\":\"不在乎别人的看法\",\"ex\":\"他不在乎别人的看法。\",\"exv\":\"Anh ấy không quan tâm đến cái nhìn của người khác.\",\"use\":\"Động từ, sau nó là danh từ hoặc mệnh đề; diễn tả không bận tâm, không bị ảnh hưởng bởi việc gì đó.\",\"err\":\"Dễ nhầm với 无所谓 (wúsuǒwèi, không sao cả): 无所谓 nhấn mạnh 'không sao cả', thái độ chấp nhận, còn 不在乎 nhấn mạnh không để tâm, không bị việc đó tác động.\"},"
+  ],
+  [
+   "    {\"han\":\"不要紧\",\"pinyin\":\"búyàojǐn\",\"vi\":\"không sao, không nghiêm trọng, không quan trọng\",\"col\":\"不要紧，别担心\",\"ex\":\"一点儿小伤，不要紧。\",\"exv\":\"Chỉ là vết thương nhỏ, không sao đâu.\",\"use\":\"Làm vị ngữ, thường dùng để an ủi người khác rằng sự việc không nghiêm trọng; cũng có thể dùng trước một mệnh đề để chuyển ý 'tuy không sao, nhưng...'.\",\"err\":\"Dễ nhầm với 没关系 (méi guānxi, không sao): 没关系 dùng khi đáp lại lời xin lỗi hoặc cảm ơn, còn 不要紧 nhấn mạnh mức độ không nghiêm trọng của sự việc.\"},",
+   "    {\"han\":\"不要紧\",\"pinyin\":\"bùyàojǐn\",\"vi\":\"không sao, không nghiêm trọng, không quan trọng\",\"col\":\"不要紧，别担心\",\"ex\":\"一点儿小伤，不要紧。\",\"exv\":\"Chỉ là vết thương nhỏ, không sao đâu.\",\"use\":\"Làm vị ngữ, thường dùng để an ủi người khác rằng sự việc không nghiêm trọng; cũng có thể dùng trước một mệnh đề để chuyển ý 'tuy không sao, nhưng...'.\",\"err\":\"Dễ nhầm với 没关系 (méi guānxi, không sao): 没关系 dùng khi đáp lại lời xin lỗi hoặc cảm ơn, còn 不要紧 nhấn mạnh mức độ không nghiêm trọng của sự việc.\"},"
+  ],
+  [
+   "    {\"han\":\"一般来说\",\"pinyin\":\"yìbān láishuō\",\"vi\":\"nói chung, thông thường\",\"col\":\"一般来说，早上空气比较好\",\"ex\":\"一般来说，早上空气比较新鲜。\",\"exv\":\"Nói chung, buổi sáng không khí tương đối trong lành.\",\"use\":\"Cụm cố định, đứng đầu câu để nêu một nhận định chung, mang tính khái quát; sau đó thường có thể có ngoại lệ.\",\"err\":\"Dễ nhầm với 一般 (yìbān, thông thường): 一般 là tính từ hoặc phó từ 'bình thường, thông thường' dùng trong câu, còn 一般来说 là cụm mở đầu câu để nêu quan điểm chung.\"},",
+   "    {\"han\":\"一般来说\",\"pinyin\":\"yībān láishuō\",\"vi\":\"nói chung, thông thường\",\"col\":\"一般来说，早上空气比较好\",\"ex\":\"一般来说，早上空气比较新鲜。\",\"exv\":\"Nói chung, buổi sáng không khí tương đối trong lành.\",\"use\":\"Cụm cố định, đứng đầu câu để nêu một nhận định chung, mang tính khái quát; sau đó thường có thể có ngoại lệ.\",\"err\":\"Dễ nhầm với 一般 (yìbān, thông thường): 一般 là tính từ hoặc phó từ 'bình thường, thông thường' dùng trong câu, còn 一般来说 là cụm mở đầu câu để nêu quan điểm chung.\"},"
+  ],
+  [
+   "    {\"han\":\"一致\",\"pinyin\":\"yízhì\",\"vi\":\"nhất trí; thống nhất\",\"col\":\"意见一致\",\"ex\":\"大家对这个问题意见一致。\",\"exv\":\"Mọi người đều nhất trí về vấn đề này.\",\"use\":\"Tính từ chỉ giống nhau, đồng lòng (ý kiến, quan điểm, hành động); cấu trúc: 意见一致、看法一致、保持一致。\",\"err\":\"Người Việt hay dùng 一致 cho đồ vật giống nhau; 一致 chủ yếu nói về ý kiến, quan điểm hoặc hành động thống nhất, đồ vật giống hệt nhau dùng 相同 xiāngtóng hoặc 一样 yíyàng。\"},",
+   "    {\"han\":\"一致\",\"pinyin\":\"yīzhì\",\"vi\":\"nhất trí; thống nhất\",\"col\":\"意见一致\",\"ex\":\"大家对这个问题意见一致。\",\"exv\":\"Mọi người đều nhất trí về vấn đề này.\",\"use\":\"Tính từ chỉ giống nhau, đồng lòng (ý kiến, quan điểm, hành động); cấu trúc: 意见一致、看法一致、保持一致。\",\"err\":\"Người Việt hay dùng 一致 cho đồ vật giống nhau; 一致 chủ yếu nói về ý kiến, quan điểm hoặc hành động thống nhất, đồ vật giống hệt nhau dùng 相同 xiāngtóng hoặc 一样 yíyàng。\"},"
+  ],
+  [
+   "    {\"han\":\"两边\",\"pinyin\":\"liǎngbiān\",\"vi\":\"hai bên; cả hai phía\",\"col\":\"马路两边\",\"ex\":\"马路两边种着很多大树，夏天很凉快。\",\"exv\":\"Hai bên đường trồng rất nhiều cây to, mùa hè rất mát.\",\"use\":\"两边 chỉ hai phía của một vật, một con đường, một sự việc; 边 đọc đủ thanh 1 (biān).\",\"err\":\"Đừng nhầm 两边 (hai bên theo không gian, vị trí) với 双方 (hai bên theo quan hệ, đối tác, vd. 双方同意 = hai bên đồng ý) — 两边 nói về vị trí, 双方 nói về quan hệ.\"},",
+   "    {\"han\":\"两边\",\"pinyin\":\"liǎngbian\",\"vi\":\"hai bên; cả hai phía (thanh nhẹ)\",\"col\":\"马路两边\",\"ex\":\"马路两边种着很多大树，夏天很凉快。\",\"exv\":\"Hai bên đường trồng rất nhiều cây to, mùa hè rất mát.\",\"use\":\"两边 chỉ hai phía của một vật, một con đường, một sự việc; 边 ở đây đọc nhẹ (bian), không dấu.\",\"err\":\"Đừng nhầm 两边 (hai bên theo không gian, vị trí) với 双方 (hai bên theo quan hệ, đối tác, vd. 双方同意 = hai bên đồng ý) — 两边 nói về vị trí, 双方 nói về quan hệ.\"},"
+  ],
+  [
+   "    {\"han\":\"一旦\",\"pinyin\":\"yídàn\",\"vi\":\"một khi, một khi đã… thì…\",\"col\":\"一旦发生\",\"ex\":\"一旦下起雨来，比赛就要推迟了。\",\"exv\":\"Một khi trời đổ mưa, trận đấu sẽ phải hoãn lại.\",\"use\":\"Đứng đầu mệnh đề điều kiện giả thiết, mệnh đề chính thường có 就 hoặc 便; chỉ điều kiện vừa xảy ra thì kéo theo kết quả.\",\"err\":\"Người Việt hay hiểu 一旦 là 'một ngày' theo nghĩa từng chữ 一 + 旦 rồi hiểu sai; 一旦 nghĩa là 'một khi', không chỉ thời gian, và mệnh đề chính thường cần có 就.\"},",
+   "    {\"han\":\"一旦\",\"pinyin\":\"yīdàn\",\"vi\":\"một khi, một khi đã… thì…\",\"col\":\"一旦发生\",\"ex\":\"一旦下起雨来，比赛就要推迟了。\",\"exv\":\"Một khi trời đổ mưa, trận đấu sẽ phải hoãn lại.\",\"use\":\"Đứng đầu mệnh đề điều kiện giả thiết, mệnh đề chính thường có 就 hoặc 便; chỉ điều kiện vừa xảy ra thì kéo theo kết quả.\",\"err\":\"Người Việt hay hiểu 一旦 là 'một ngày' theo nghĩa từng chữ 一 + 旦 rồi hiểu sai; 一旦 nghĩa là 'một khi', không chỉ thời gian, và mệnh đề chính thường cần có 就.\"},"
+  ],
+  [
+   "    {\"han\":\"倒是\",\"pinyin\":\"dàoshì\",\"vi\":\"ngược lại, trái lại (thì lại…); nhưng mà\",\"col\":\"倒是挺好\",\"ex\":\"这件衣服倒是不错，就是有点贵。\",\"exv\":\"Chiếc áo này thì cũng đẹp đấy, chỉ là hơi đắt một chút.\",\"use\":\"Phó từ đứng trước tính từ hoặc động từ, nêu ý trái với dự đoán hoặc chuyển ý nhượng bộ ('thì cũng được, nhưng…'); thường đi với 就是 hoặc 可是.\",\"err\":\"Dịch 倒是 sát từng chữ là sai; 倒是 diễn đạt ý trái với dự đoán hoặc ý nhượng bộ, và hay bị bỏ mất vế chuyển ý 就是 hoặc 可是 khiến câu lửng nghĩa.\"},",
+   "    {\"han\":\"倒是\",\"pinyin\":\"dàoshi\",\"vi\":\"ngược lại, trái lại (thì lại…); nhưng mà (thanh nhẹ)\",\"col\":\"倒是挺好\",\"ex\":\"这件衣服倒是不错，就是有点贵。\",\"exv\":\"Chiếc áo này thì cũng đẹp đấy, chỉ là hơi đắt một chút.\",\"use\":\"Phó từ đứng trước tính từ hoặc động từ, nêu ý trái với dự đoán hoặc chuyển ý nhượng bộ ('thì cũng được, nhưng…'); thường đi với 就是 hoặc 可是.\",\"err\":\"Dịch 倒是 sát từng chữ là sai; 倒是 diễn đạt ý trái với dự đoán hoặc ý nhượng bộ, và hay bị bỏ mất vế chuyển ý 就是 hoặc 可是 khiến câu lửng nghĩa.\"},"
+  ],
+  [
+   "    {\"han\":\"只不过\",\"pinyin\":\"zhǐbúguò\",\"vi\":\"chỉ là; chẳng qua chỉ là\",\"col\":\"只不过是个玩笑\",\"ex\":\"这只不过是个玩笑，你别当真。\",\"exv\":\"Đây chẳng qua chỉ là một trò đùa, bạn đừng coi là thật.\",\"use\":\"Đứng trước vị ngữ, làm nhẹ mức độ hoặc hạ thấp tầm quan trọng của sự việc, thường đi với 而已、罢了.\",\"err\":\"Hay nhầm 只不过 với 只是: 只不过 nhấn mạnh 'chỉ đến mức đó thôi, không hơn', còn 只是 chỉ giới hạn phạm vi; không dùng 只不过 để mở đầu câu liệt kê.\"},",
+   "    {\"han\":\"只不过\",\"pinyin\":\"zhǐbùguò\",\"vi\":\"chỉ là; chẳng qua chỉ là\",\"col\":\"只不过是个玩笑\",\"ex\":\"这只不过是个玩笑，你别当真。\",\"exv\":\"Đây chẳng qua chỉ là một trò đùa, bạn đừng coi là thật.\",\"use\":\"Đứng trước vị ngữ, làm nhẹ mức độ hoặc hạ thấp tầm quan trọng của sự việc, thường đi với 而已、罢了.\",\"err\":\"Hay nhầm 只不过 với 只是: 只不过 nhấn mạnh 'chỉ đến mức đó thôi, không hơn', còn 只是 chỉ giới hạn phạm vi; không dùng 只不过 để mở đầu câu liệt kê.\"},"
+  ],
+  [
+   "    {\"han\":\"一向\",\"pinyin\":\"yíxiàng\",\"vi\":\"từ trước đến nay vẫn luôn\",\"col\":\"一向很准时\",\"ex\":\"他一向很准时，从来没有迟到过。\",\"exv\":\"Anh ấy từ trước đến nay vẫn luôn rất đúng giờ, chưa bao giờ đi muộn.\",\"use\":\"Đứng trước vị ngữ, diễn tả thói quen hoặc trạng thái kéo dài từ trước đến nay, thường đi với 从来、一直.\",\"err\":\"Hay nhầm 一向 với 一直: 一向 nhấn mạnh 'từ trước đến nay vẫn thế' (thói quen lâu dài), còn 一直 nhấn mạnh sự liên tục không gián đoạn; không dùng 一向 cho hành động chỉ diễn ra trong một khoảng ngắn.\"},",
+   "    {\"han\":\"一向\",\"pinyin\":\"yīxiàng\",\"vi\":\"từ trước đến nay vẫn luôn\",\"col\":\"一向很准时\",\"ex\":\"他一向很准时，从来没有迟到过。\",\"exv\":\"Anh ấy từ trước đến nay vẫn luôn rất đúng giờ, chưa bao giờ đi muộn.\",\"use\":\"Đứng trước vị ngữ, diễn tả thói quen hoặc trạng thái kéo dài từ trước đến nay, thường đi với 从来、一直.\",\"err\":\"Hay nhầm 一向 với 一直: 一向 nhấn mạnh 'từ trước đến nay vẫn thế' (thói quen lâu dài), còn 一直 nhấn mạnh sự liên tục không gián đoạn; không dùng 一向 cho hành động chỉ diễn ra trong một khoảng ngắn.\"},"
+  ],
+  [
+   "  {\"han\":\"一下儿\",\"pinyin\":\"yíxiàr\",\"vi\":\"một chút; một lát\",\"col\":\"等一下儿，看一下儿\",\"ex\":\"你等一下儿，我马上就回来。\",\"exv\":\"Bạn đợi một lát, tôi quay lại ngay.\",\"use\":\"一下儿 làm dịu giọng câu cầu khiến, đặt sau động từ để chỉ hành động làm trong chốc lát, thường dùng trong khẩu ngữ. 一 ở đây đọc biến điệu thành yí (trước 下 thanh 4) pinyin trong thẻ viết theo biến điệu yí (GB/T 16159-2012 §6.5.2, ngoại lệ tài liệu dạy học).\",\"err\":\"Người Việt hay bỏ 儿 mà nói 一下 cũng được, nhưng trong khẩu ngữ miền Bắc 一下儿 mới tự nhiên; đừng dùng 一下子 thay cho 一下儿 vì 一下子 nhấn mạnh 'bỗng chốc, ngay lập tức'.\",\"gfl\":5}",
+   "  {\"han\":\"一下儿\",\"pinyin\":\"yīxiàr\",\"vi\":\"một chút; một lát\",\"col\":\"等一下儿，看一下儿\",\"ex\":\"你等一下儿，我马上就回来。\",\"exv\":\"Bạn đợi một lát, tôi quay lại ngay.\",\"use\":\"一下儿 làm dịu giọng câu cầu khiến, đặt sau động từ để chỉ hành động làm trong chốc lát, thường dùng trong khẩu ngữ. 一 ở đây đọc biến điệu thành yí (trước 下 thanh 4) nhưng pinyin trong thẻ viết theo thanh gốc yī (GB/T 16159-2012 §6.5.2).\",\"err\":\"Người Việt hay bỏ 儿 mà nói 一下 cũng được, nhưng trong khẩu ngữ miền Bắc 一下儿 mới tự nhiên; đừng dùng 一下子 thay cho 一下儿 vì 一下子 nhấn mạnh 'bỗng chốc, ngay lập tức'.\",\"gfl\":5}"
+  ],
+  [
+   "    {\"han\":\"差一点儿\",\"pinyin\":\"chàyìdiǎnr\",\"vi\":\"suýt nữa, chút nữa thì\",\"col\":\"差一点儿错过\",\"ex\":\"她差一点儿就赢了这场比赛。\",\"exv\":\"Cô ấy suýt nữa thì thắng trận đấu này.\",\"use\":\"Phó từ đứng trước động từ, nghĩa như 差点儿, chỉ việc suýt xảy ra nhưng không xảy ra; là dạng đầy đủ hơn của 差点儿。\",\"err\":\"差一点儿 và 差点儿 đồng nghĩa, chỉ khác hình thức: 差一点儿 đầy đủ, trang trọng hơn một chút, không khác nghĩa. Đừng tưởng 差一点儿 nghĩa là “thiếu một chút” theo mặt chữ, và đừng nhầm với 差一点 (thiếu một ít) dùng khi nói số lượng, ví dụ 还差一点。\"},",
+   "    {\"han\":\"差一点儿\",\"pinyin\":\"chàyīdiǎnr\",\"vi\":\"suýt nữa, chút nữa thì\",\"col\":\"差一点儿错过\",\"ex\":\"她差一点儿就赢了这场比赛。\",\"exv\":\"Cô ấy suýt nữa thì thắng trận đấu này.\",\"use\":\"Phó từ đứng trước động từ, nghĩa như 差点儿, chỉ việc suýt xảy ra nhưng không xảy ra; là dạng đầy đủ hơn của 差点儿。\",\"err\":\"差一点儿 và 差点儿 đồng nghĩa, chỉ khác hình thức: 差一点儿 đầy đủ, trang trọng hơn một chút, không khác nghĩa. Đừng tưởng 差一点儿 nghĩa là “thiếu một chút” theo mặt chữ, và đừng nhầm với 差一点 (thiếu một ít) dùng khi nói số lượng, ví dụ 还差一点。\"},"
+  ],
+  [
+   "    {\"han\":\"不顾\",\"pinyin\":\"búgù\",\"vi\":\"bất chấp, mặc kệ, không màng tới\",\"col\":\"不顾一切\",\"ex\":\"他不顾危险，冲进火场救人。\",\"exv\":\"Anh ấy bất chấp nguy hiểm, lao vào đám cháy cứu người.\",\"use\":\"Động từ, cấu trúc 不顾＋danh từ (nguy hiểm, khó khăn…)＋động từ chính, chỉ hành động mặc kệ trở ngại mà làm.\",\"err\":\"Người Việt hay bỏ tân ngữ sau 不顾 (“他不顾去救人” thiếu đối tượng bị mặc kệ) hoặc đặt 不顾 sau động từ chính. Đúng phải là 不顾＋danh từ＋động từ. Đừng nhầm với 不管：不管 đi với điều kiện giả định (“不管……都……”), còn 不顾 đi với trở ngại thực tế đã biết. \"},",
+   "    {\"han\":\"不顾\",\"pinyin\":\"bùgù\",\"vi\":\"bất chấp, mặc kệ, không màng tới\",\"col\":\"不顾一切\",\"ex\":\"他不顾危险，冲进火场救人。\",\"exv\":\"Anh ấy bất chấp nguy hiểm, lao vào đám cháy cứu người.\",\"use\":\"Động từ, cấu trúc 不顾＋danh từ (nguy hiểm, khó khăn…)＋động từ chính, chỉ hành động mặc kệ trở ngại mà làm.\",\"err\":\"Người Việt hay bỏ tân ngữ sau 不顾 (“他不顾去救人” thiếu đối tượng bị mặc kệ) hoặc đặt 不顾 sau động từ chính. Đúng phải là 不顾＋danh từ＋động từ. Đừng nhầm với 不管：不管 đi với điều kiện giả định (“不管……都……”), còn 不顾 đi với trở ngại thực tế đã biết. \"},"
+  ],
+  [
+   "    {\"han\":\"不利\",\"pinyin\":\"búlì\",\"vi\":\"bất lợi; không có lợi\",\"col\":\"不利条件\",\"ex\":\"大风对比赛很不利，选手们都跑得很慢。\",\"exv\":\"Gió to rất bất lợi cho cuộc thi, các vận động viên đều chạy rất chậm.\",\"use\":\"Thường làm vị ngữ theo mẫu 对……不利, hoặc định ngữ trước 条件/因素/影响; chỉ điều kiện, hoàn cảnh không thuận lợi cho việc gì.\",\"err\":\"Phân biệt 不利 với 不良：不利 nói về điều kiện, hoàn cảnh không thuận lợi cho việc gì (对比赛不利), còn 不良 nói về tính chất xấu, có hại của thói quen, hành vi (不良习惯); không nói 不良条件 khi muốn nói “điều kiện bất lợi” — phải nói 不利条件.\"},",
+   "    {\"han\":\"不利\",\"pinyin\":\"bùlì\",\"vi\":\"bất lợi; không có lợi\",\"col\":\"不利条件\",\"ex\":\"大风对比赛很不利，选手们都跑得很慢。\",\"exv\":\"Gió to rất bất lợi cho cuộc thi, các vận động viên đều chạy rất chậm.\",\"use\":\"Thường làm vị ngữ theo mẫu 对……不利, hoặc định ngữ trước 条件/因素/影响; chỉ điều kiện, hoàn cảnh không thuận lợi cho việc gì.\",\"err\":\"Phân biệt 不利 với 不良：不利 nói về điều kiện, hoàn cảnh không thuận lợi cho việc gì (对比赛不利), còn 不良 nói về tính chất xấu, có hại của thói quen, hành vi (不良习惯); không nói 不良条件 khi muốn nói “điều kiện bất lợi” — phải nói 不利条件.\"},"
+  ],
+  [
+   "    {\"han\":\"不耐烦\",\"pinyin\":\"búnàifán\",\"vi\":\"mất kiên nhẫn; thiếu kiên nhẫn\",\"col\":\"显得不耐烦\",\"ex\":\"等了很久，他终于显得不耐烦了。\",\"exv\":\"Đợi rất lâu, cuối cùng anh ấy cũng tỏ ra mất kiên nhẫn.\",\"use\":\"Tính từ, thường làm vị ngữ sau 很/显得, hoặc làm trạng ngữ với 地; mang sắc thái tiêu cực, chỉ thái độ khó chịu vì phải chờ đợi hoặc nghe điều lặp lại.\",\"err\":\"Người Việt hay hiểu 不耐烦 là 'không chịu nổi sự phiền phức' nói chung — thực chất nó nhấn mạnh thái độ mất kiên nhẫn trong lúc chờ đợi; đừng nhầm với 没耐心 (không có tính kiên nhẫn nói chung, chỉ tính cách).\"},",
+   "    {\"han\":\"不耐烦\",\"pinyin\":\"bùnàifán\",\"vi\":\"mất kiên nhẫn; thiếu kiên nhẫn\",\"col\":\"显得不耐烦\",\"ex\":\"等了很久，他终于显得不耐烦了。\",\"exv\":\"Đợi rất lâu, cuối cùng anh ấy cũng tỏ ra mất kiên nhẫn.\",\"use\":\"Tính từ, thường làm vị ngữ sau 很/显得, hoặc làm trạng ngữ với 地; mang sắc thái tiêu cực, chỉ thái độ khó chịu vì phải chờ đợi hoặc nghe điều lặp lại.\",\"err\":\"Người Việt hay hiểu 不耐烦 là 'không chịu nổi sự phiền phức' nói chung — thực chất nó nhấn mạnh thái độ mất kiên nhẫn trong lúc chờ đợi; đừng nhầm với 没耐心 (không có tính kiên nhẫn nói chung, chỉ tính cách).\"},"
+  ],
+  [
+   "    {\"han\":\"不幸\",\"pinyin\":\"búxìng\",\"vi\":\"bất hạnh; không may; đáng tiếc\",\"col\":\"不幸的是\",\"ex\":\"不幸的是，那场大火烧毁了他所有的书。\",\"exv\":\"Thật không may, trận hỏa hoạn lớn đó đã thiêu rụi toàn bộ sách của anh ấy.\",\"use\":\"Tính từ (cũng là danh từ chỉ bất hạnh, và trạng ngữ 不幸的是 ở đầu câu); chỉ điều xui xẻo, đáng tiếc; làm vị ngữ hoặc mở đầu câu với 不幸的是.\",\"err\":\"Đừng dịch 不幸 thành 'không hạnh phúc' — 不幸 là bất hạnh, không may (tai họa, mất mát), còn 'không hạnh phúc' là 不幸福; hai từ khác nhau, 不幸 nặng hơn và thường gắn với một sự kiện cụ thể.\"},",
+   "    {\"han\":\"不幸\",\"pinyin\":\"bùxìng\",\"vi\":\"bất hạnh; không may; đáng tiếc\",\"col\":\"不幸的是\",\"ex\":\"不幸的是，那场大火烧毁了他所有的书。\",\"exv\":\"Thật không may, trận hỏa hoạn lớn đó đã thiêu rụi toàn bộ sách của anh ấy.\",\"use\":\"Tính từ (cũng là danh từ chỉ bất hạnh, và trạng ngữ 不幸的是 ở đầu câu); chỉ điều xui xẻo, đáng tiếc; làm vị ngữ hoặc mở đầu câu với 不幸的是.\",\"err\":\"Đừng dịch 不幸 thành 'không hạnh phúc' — 不幸 là bất hạnh, không may (tai họa, mất mát), còn 'không hạnh phúc' là 不幸福; hai từ khác nhau, 不幸 nặng hơn và thường gắn với một sự kiện cụ thể.\"},"
+  ],
+  [
+   "    {\"han\":\"一流\",\"pinyin\":\"yìliú\",\"vi\":\"hạng nhất, hàng đầu\",\"col\":\"一流的大学\",\"ex\":\"这所大学是一流的大学，很多学生都想考进来。\",\"exv\":\"Trường đại học này là trường hạng nhất, rất nhiều học sinh muốn thi vào.\",\"use\":\"Tính từ (danh từ chỉ cấp bậc), đứng trước danh từ (一流的水平/服务) hoặc sau 是 làm vị ngữ; chỉ chất lượng, trình độ thuộc hàng cao nhất.\",\"err\":\"Người Việt hay dịch 一流 là “số một” rồi dùng cho người, vật cụ thể trong khẩu ngữ: 一流 chỉ đẳng cấp, chất lượng hàng đầu (一流的服务), không dùng để nói “người số một” trong một cuộc thi — ý đó là 第一名. Cũng đừng viết nhầm 一流 với 二流 (hạng hai, kém).\"},",
+   "    {\"han\":\"一流\",\"pinyin\":\"yīliú\",\"vi\":\"hạng nhất, hàng đầu\",\"col\":\"一流的大学\",\"ex\":\"这所大学是一流的大学，很多学生都想考进来。\",\"exv\":\"Trường đại học này là trường hạng nhất, rất nhiều học sinh muốn thi vào.\",\"use\":\"Tính từ (danh từ chỉ cấp bậc), đứng trước danh từ (一流的水平/服务) hoặc sau 是 làm vị ngữ; chỉ chất lượng, trình độ thuộc hàng cao nhất.\",\"err\":\"Người Việt hay dịch 一流 là “số một” rồi dùng cho người, vật cụ thể trong khẩu ngữ: 一流 chỉ đẳng cấp, chất lượng hàng đầu (一流的服务), không dùng để nói “người số một” trong một cuộc thi — ý đó là 第一名. Cũng đừng viết nhầm 一流 với 二流 (hạng hai, kém).\"},"
+  ],
+  [
+   "    {\"han\":\"中秋节\",\"pinyin\":\"Zhōngqiūjié\",\"vi\":\"Tết Trung thu (15 tháng 8 âm lịch)\",\"col\":\"过中秋节\",\"ex\":\"中秋节那天晚上，我们一边赏月一边吃月饼。\",\"exv\":\"Tối Tết Trung thu, chúng tôi vừa ngắm trăng vừa ăn bánh trung thu.\",\"use\":\"Danh từ chỉ lễ 15/8 âm lịch; dùng với 过、庆祝: 过中秋节; các hoạt động quen thuộc: 赏月、吃月饼、团圆.\",\"err\":\"中秋节 là 15/8 âm lịch, khác 元旦 (1/1 dương lịch) và 除夕 (đêm 30 Tết). Đừng nhầm ngày: Trung thu không phải 15/1 âm lịch (đó là 元宵节).\"},",
+   "    {\"han\":\"中秋节\",\"pinyin\":\"zhōngqiūjié\",\"vi\":\"Tết Trung thu (15 tháng 8 âm lịch)\",\"col\":\"过中秋节\",\"ex\":\"中秋节那天晚上，我们一边赏月一边吃月饼。\",\"exv\":\"Tối Tết Trung thu, chúng tôi vừa ngắm trăng vừa ăn bánh trung thu.\",\"use\":\"Danh từ chỉ lễ 15/8 âm lịch; dùng với 过、庆祝: 过中秋节; các hoạt động quen thuộc: 赏月、吃月饼、团圆.\",\"err\":\"中秋节 là 15/8 âm lịch, khác 元旦 (1/1 dương lịch) và 除夕 (đêm 30 Tết). Đừng nhầm ngày: Trung thu không phải 15/1 âm lịch (đó là 元宵节).\"},"
+  ],
+  [
+   "    {\"han\":\"一辈子\",\"pinyin\":\"yíbèizi\",\"vi\":\"cả đời, suốt đời\",\"col\":\"一辈子都忘不了\",\"ex\":\"爷爷奶奶住在这个村子里一辈子了。\",\"exv\":\"Ông bà đã sống ở ngôi làng này cả đời rồi.\",\"use\":\"Danh từ chỉ suốt một đời người; làm trạng ngữ chỉ thời gian dài (一辈子都……) hoặc bổ ngữ: 住了一辈子; thường đi với 都/也.\",\"err\":\"一辈子 nhấn mạnh “cả một đời người” (khoảng thời gian rất dài), khác 一生 (cả đời, trang trọng, văn viết hơn) và 永远 (mãi mãi, không giới hạn trong một đời). Đừng dùng 一辈子 cho thời gian ngắn (“cả ngày” không nói 一辈子).\"}",
+   "    {\"han\":\"一辈子\",\"pinyin\":\"yībèizi\",\"vi\":\"cả đời, suốt đời\",\"col\":\"一辈子都忘不了\",\"ex\":\"爷爷奶奶住在这个村子里一辈子了。\",\"exv\":\"Ông bà đã sống ở ngôi làng này cả đời rồi.\",\"use\":\"Danh từ chỉ suốt một đời người; làm trạng ngữ chỉ thời gian dài (一辈子都……) hoặc bổ ngữ: 住了一辈子; thường đi với 都/也.\",\"err\":\"一辈子 nhấn mạnh “cả một đời người” (khoảng thời gian rất dài), khác 一生 (cả đời, trang trọng, văn viết hơn) và 永远 (mãi mãi, không giới hạn trong một đời). Đừng dùng 一辈子 cho thời gian ngắn (“cả ngày” không nói 一辈子).\"}"
+  ],
+  [
+   "    {\"han\":\"一带\",\"pinyin\":\"yídài\",\"vi\":\"vùng, khu vực (quanh một nơi)\",\"col\":\"这一带\",\"ex\":\"这一带有很多小饭馆，味道都很好。\",\"exv\":\"Khu vực quanh đây có rất nhiều quán ăn nhỏ, món nào cũng ngon.\",\"use\":\"Danh từ, chỉ vùng đất xung quanh một địa điểm: 这一带、那一带、长江一带; thường đứng sau 这/那 hoặc tên địa danh, chỉ phạm vi tương đối, không có ranh giới rõ.\",\"err\":\"Phân biệt với 地带: 一带 chỉ vùng đất QUANH MỘT NƠI (这一带 = khu này và xung quanh), ranh giới mờ; 地带 chỉ vùng được phân theo ĐẶC ĐIỂM, CHỨC NĂNG (地震带、商业地带). Đừng nói “地震一带” — vùng động đất là 地震带; cũng đừng nói “这一地带” khi chỉ khu phố quanh nhà.\"}",
+   "    {\"han\":\"一带\",\"pinyin\":\"yīdài\",\"vi\":\"vùng, khu vực (quanh một nơi)\",\"col\":\"这一带\",\"ex\":\"这一带有很多小饭馆，味道都很好。\",\"exv\":\"Khu vực quanh đây có rất nhiều quán ăn nhỏ, món nào cũng ngon.\",\"use\":\"Danh từ, chỉ vùng đất xung quanh một địa điểm: 这一带、那一带、长江一带; thường đứng sau 这/那 hoặc tên địa danh, chỉ phạm vi tương đối, không có ranh giới rõ.\",\"err\":\"Phân biệt với 地带: 一带 chỉ vùng đất QUANH MỘT NƠI (这一带 = khu này và xung quanh), ranh giới mờ; 地带 chỉ vùng được phân theo ĐẶC ĐIỂM, CHỨC NĂNG (地震带、商业地带). Đừng nói “地震一带” — vùng động đất là 地震带; cũng đừng nói “这一地带” khi chỉ khu phố quanh nhà.\"}"
+  ],
+  [
+   "    {\"han\":\"一身\",\"pinyin\":\"yìshēn\",\"vi\":\"khắp người; một bộ (quần áo); một mình\",\"col\":\"一身新衣服\",\"ex\":\"他穿着一身新衣服去参加婚礼。\",\"exv\":\"Anh ấy mặc một bộ quần áo mới đi dự đám cưới.\",\"use\":\"一身 + danh từ chỉ quần áo (一身西装、一身运动服)；一身 + danh từ chỉ mồ hôi, bùn đất (出了一身汗、一身泥)；trong thành ngữ 孑然一身 chỉ 'chỉ có một mình'。\",\"err\":\"Phân biệt 一身/全身：全身 chỉ toàn bộ cơ thể theo nghĩa giải phẫu (全身检查 khám toàn thân, 全身无力)；一身 nhấn mạnh 'cả bộ' quần áo hoặc 'khắp người' dính thứ gì đó (一身汗、一身新衣服)；không nói 全身新衣服、一身检查。\"},",
+   "    {\"han\":\"一身\",\"pinyin\":\"yīshēn\",\"vi\":\"khắp người; một bộ (quần áo); một mình\",\"col\":\"一身新衣服\",\"ex\":\"他穿着一身新衣服去参加婚礼。\",\"exv\":\"Anh ấy mặc một bộ quần áo mới đi dự đám cưới.\",\"use\":\"一身 + danh từ chỉ quần áo (一身西装、一身运动服)；一身 + danh từ chỉ mồ hôi, bùn đất (出了一身汗、一身泥)；trong thành ngữ 孑然一身 chỉ 'chỉ có một mình'。\",\"err\":\"Phân biệt 一身/全身：全身 chỉ toàn bộ cơ thể theo nghĩa giải phẫu (全身检查 khám toàn thân, 全身无力)；一身 nhấn mạnh 'cả bộ' quần áo hoặc 'khắp người' dính thứ gì đó (一身汗、一身新衣服)；không nói 全身新衣服、一身检查。\"},"
+  ],
+  [
+   "    {\"han\":\"一句话\",\"pinyin\":\"yíjùhuà\",\"vi\":\"nói tóm lại; một câu nói\",\"col\":\"一句话说完\",\"ex\":\"一句话，他不想去。\",\"exv\":\"Nói tóm lại, anh ấy không muốn đi.\",\"use\":\"Đặt ở đầu câu, làm cụm chuyển ý 'nói tóm lại, tóm lại một câu'；nghĩa đen là 'một câu nói': 他只说了一句话。\",\"err\":\"一句话 ở đầu câu là cụm cố định 'nói tóm lại', không dịch sát từng chữ；đừng thêm 的 sau nó (không nói 一句话的，他不想去)。Nghĩa đen 'một câu nói' chỉ dùng khi đếm câu: 一句话也没说。\"},",
+   "    {\"han\":\"一句话\",\"pinyin\":\"yījùhuà\",\"vi\":\"nói tóm lại; một câu nói\",\"col\":\"一句话说完\",\"ex\":\"一句话，他不想去。\",\"exv\":\"Nói tóm lại, anh ấy không muốn đi.\",\"use\":\"Đặt ở đầu câu, làm cụm chuyển ý 'nói tóm lại, tóm lại một câu'；nghĩa đen là 'một câu nói': 他只说了一句话。\",\"err\":\"一句话 ở đầu câu là cụm cố định 'nói tóm lại', không dịch sát từng chữ；đừng thêm 的 sau nó (không nói 一句话的，他不想去)。Nghĩa đen 'một câu nói' chỉ dùng khi đếm câu: 一句话也没说。\"},"
+  ],
+  [
+   "    {\"han\":\"一路\",\"pinyin\":\"yílù\",\"vi\":\"suốt dọc đường; cả chặng đường; cùng đường\",\"col\":\"一路平安\",\"ex\":\"祝你一路平安。\",\"exv\":\"Chúc bạn thượng lộ bình an.\",\"use\":\"Làm trạng ngữ: 一路 + động từ (一路走来、一路小心)；làm định ngữ: 一路上的风景；nghĩa 'cùng đường, cùng hướng': 我们一路，你坐我的车吧。\",\"err\":\"Nghĩa 'cùng một loại' chỉ gặp trong 一路货色 (cùng một giuộc, mang nghĩa xấu), không phải nghĩa chính của 一路. 一路平安 là lời chúc cố định, không nói 一路安全。\"},",
+   "    {\"han\":\"一路\",\"pinyin\":\"yīlù\",\"vi\":\"suốt dọc đường; cả chặng đường; cùng đường\",\"col\":\"一路平安\",\"ex\":\"祝你一路平安。\",\"exv\":\"Chúc bạn thượng lộ bình an.\",\"use\":\"Làm trạng ngữ: 一路 + động từ (一路走来、一路小心)；làm định ngữ: 一路上的风景；nghĩa 'cùng đường, cùng hướng': 我们一路，你坐我的车吧。\",\"err\":\"Nghĩa 'cùng một loại' chỉ gặp trong 一路货色 (cùng một giuộc, mang nghĩa xấu), không phải nghĩa chính của 一路. 一路平安 là lời chúc cố định, không nói 一路安全。\"},"
+  ],
+  [
+   "    {\"han\":\"一下子\",\"pinyin\":\"yíxiàzi\",\"vi\":\"ngay lập tức; đột nhiên; trong chốc lát\",\"col\":\"一下子跑了\",\"ex\":\"他一下子跑得不见了。\",\"exv\":\"Anh ấy chạy vụt một cái đã không thấy đâu nữa.\",\"use\":\"Đứng trước động từ, nhấn mạnh hành động xảy ra rất nhanh, đột ngột: 一下子明白了、一下子站起来；cũng chỉ số lượng tăng/giảm đột ngột: 人一下子多了起来。\",\"err\":\"Phân biệt 一下子/一会儿：一下子 nhấn mạnh 'ngay lập tức, đột ngột' (chuyện đã xảy ra hoặc xảy ra ngay)；一会儿 chỉ 'một lát, một lúc' — khoảng thời gian ngắn, thường chỉ tương lai hoặc thời lượng (等一会儿、过一会儿)；không nói 一下子等他 (nói 等他一会儿)。\"},",
+   "    {\"han\":\"一下子\",\"pinyin\":\"yīxiàzi\",\"vi\":\"ngay lập tức; đột nhiên; trong chốc lát\",\"col\":\"一下子跑了\",\"ex\":\"他一下子跑得不见了。\",\"exv\":\"Anh ấy chạy vụt một cái đã không thấy đâu nữa.\",\"use\":\"Đứng trước động từ, nhấn mạnh hành động xảy ra rất nhanh, đột ngột: 一下子明白了、一下子站起来；cũng chỉ số lượng tăng/giảm đột ngột: 人一下子多了起来。\",\"err\":\"Phân biệt 一下子/一会儿：一下子 nhấn mạnh 'ngay lập tức, đột ngột' (chuyện đã xảy ra hoặc xảy ra ngay)；一会儿 chỉ 'một lát, một lúc' — khoảng thời gian ngắn, thường chỉ tương lai hoặc thời lượng (等一会儿、过一会儿)；không nói 一下子等他 (nói 等他一会儿)。\"},"
+  ],
+  [
+   "    {\"han\":\"一口气\",\"pinyin\":\"yìkǒuqì\",\"vi\":\"một hơi; một mạch, liền một lúc\",\"col\":\"一口气喝完\",\"ex\":\"他一口气喝完了一大杯水。\",\"exv\":\"Anh ấy uống một hơi hết cả một cốc nước to.\",\"use\":\"Làm trạng ngữ trước động từ: 一口气 + động từ (一口气读完、一口气跑到山顶), chỉ làm liền một mạch không nghỉ；nghĩa đen: 喘一口气 (thở một hơi)。\",\"err\":\"一口气 làm trạng ngữ chỉ 'một mạch không ngừng', không phải chỉ thời gian dài: 一口气读完 nhấn mạnh không nghỉ giữa chừng, không có nghĩa 'đọc rất lâu'. Đừng thêm 的 sau nó (không nói 一口气的喝完)。\"},",
+   "    {\"han\":\"一口气\",\"pinyin\":\"yīkǒuqì\",\"vi\":\"một hơi; một mạch, liền một lúc\",\"col\":\"一口气喝完\",\"ex\":\"他一口气喝完了一大杯水。\",\"exv\":\"Anh ấy uống một hơi hết cả một cốc nước to.\",\"use\":\"Làm trạng ngữ trước động từ: 一口气 + động từ (一口气读完、一口气跑到山顶), chỉ làm liền một mạch không nghỉ；nghĩa đen: 喘一口气 (thở một hơi)。\",\"err\":\"一口气 làm trạng ngữ chỉ 'một mạch không ngừng', không phải chỉ thời gian dài: 一口气读完 nhấn mạnh không nghỉ giữa chừng, không có nghĩa 'đọc rất lâu'. Đừng thêm 的 sau nó (không nói 一口气的喝完)。\"},"
+  ],
+  [
+   "    {\"han\":\"不易\",\"pinyin\":\"búyì\",\"vi\":\"không dễ (dàng); khó khăn mới có được\",\"col\":\"来之不易\",\"ex\":\"今天的幸福生活来之不易，我们应该好好珍惜。\",\"exv\":\"Cuộc sống hạnh phúc ngày hôm nay có được không dễ dàng, chúng ta nên trân trọng thật tốt.\",\"use\":\"Từ văn viết, chỉ việc gì không dễ làm, không dễ đạt được: 来之不易、实属不易、成功不易；thường dùng trong thành ngữ hoặc câu cảm thán, mang sắc thái trang trọng。\",\"err\":\"Phân biệt 不易/难：难 thông dụng, chỉ “khó” nói chung (很难、难学、难做)；不易 văn viết hơn, nhấn mạnh “không dễ dàng đạt được, phải trả giá” (机会来之不易、坚持下去实属不易)；nói 很难 chứ không nói 很不易。Lưu ý: spec ghi “unchanging” — nghĩa “bất dịch, không thay đổi” (不易之论) là nghĩa cổ, văn ngôn, không thuộc HSK5，đã loại khỏi thẻ。\"},",
+   "    {\"han\":\"不易\",\"pinyin\":\"bùyì\",\"vi\":\"không dễ (dàng); khó khăn mới có được\",\"col\":\"来之不易\",\"ex\":\"今天的幸福生活来之不易，我们应该好好珍惜。\",\"exv\":\"Cuộc sống hạnh phúc ngày hôm nay có được không dễ dàng, chúng ta nên trân trọng thật tốt.\",\"use\":\"Từ văn viết, chỉ việc gì không dễ làm, không dễ đạt được: 来之不易、实属不易、成功不易；thường dùng trong thành ngữ hoặc câu cảm thán, mang sắc thái trang trọng。\",\"err\":\"Phân biệt 不易/难：难 thông dụng, chỉ “khó” nói chung (很难、难学、难做)；不易 văn viết hơn, nhấn mạnh “không dễ dàng đạt được, phải trả giá” (机会来之不易、坚持下去实属不易)；nói 很难 chứ không nói 很不易。Lưu ý: spec ghi “unchanging” — nghĩa “bất dịch, không thay đổi” (不易之论) là nghĩa cổ, văn ngôn, không thuộc HSK5，đã loại khỏi thẻ。\"},"
+  ],
+  [
+   "    {\"han\":\"一道\",\"pinyin\":\"yí dào\",\"vi\":\"cùng nhau, cùng (cùng làm một việc)\",\"col\":\"一道去图书馆\",\"ex\":\"我们一道去图书馆查资料。\",\"exv\":\"Chúng tôi cùng nhau đến thư viện tra tài liệu.\",\"use\":\"一道 + động từ, làm trạng ngữ; văn viết, nhấn mạnh nhiều người cùng tham gia một hành động, một việc làm.\",\"err\":\"Phân biệt 一道/一同：cả hai đều là 'cùng nhau', nhưng 一道 thiên về cùng làm một việc (cùng học, cùng làm, cùng tra tài liệu); 一同 thiên về cùng đi, cùng ở, cùng có mặt tại một nơi. Đừng dùng 一道 khi chỉ muốn nói cùng ở một chỗ mà không cùng làm gì.\"},",
+   "    {\"han\":\"一道\",\"pinyin\":\"yī dào\",\"vi\":\"cùng nhau, cùng (cùng làm một việc)\",\"col\":\"一道去图书馆\",\"ex\":\"我们一道去图书馆查资料。\",\"exv\":\"Chúng tôi cùng nhau đến thư viện tra tài liệu.\",\"use\":\"一道 + động từ, làm trạng ngữ; văn viết, nhấn mạnh nhiều người cùng tham gia một hành động, một việc làm.\",\"err\":\"Phân biệt 一道/一同：cả hai đều là 'cùng nhau', nhưng 一道 thiên về cùng làm một việc (cùng học, cùng làm, cùng tra tài liệu); 一同 thiên về cùng đi, cùng ở, cùng có mặt tại một nơi. Đừng dùng 一道 khi chỉ muốn nói cùng ở một chỗ mà không cùng làm gì.\"},"
+  ],
+  [
+   "    {\"han\":\"一同\",\"pinyin\":\"yì tóng\",\"vi\":\"cùng nhau, cùng đi/cùng ở (cùng nhau có mặt, cùng đi đến một nơi)\",\"col\":\"一同前往\",\"ex\":\"我们一同前往北京参加会议。\",\"exv\":\"Chúng tôi cùng nhau đến Bắc Kinh dự họp.\",\"use\":\"一同 + động từ chỉ di chuyển hoặc có mặt (前往、出发、回家、参加…), làm trạng ngữ; văn viết trang trọng, nhấn mạnh cùng đi, cùng có mặt.\",\"err\":\"Phân biệt 一同/一道：一同 thiên về cùng đi, cùng ở, cùng có mặt tại một nơi; 一道 thiên về cùng làm một việc. Vì vậy 一同 thường đi với động từ di chuyển (前往、出发), ít dùng với động từ chỉ việc làm cụ thể như 学习、工作 — những trường hợp đó dùng 一起 hoặc 一道.\"},",
+   "    {\"han\":\"一同\",\"pinyin\":\"yī tóng\",\"vi\":\"cùng nhau, cùng đi/cùng ở (cùng nhau có mặt, cùng đi đến một nơi)\",\"col\":\"一同前往\",\"ex\":\"我们一同前往北京参加会议。\",\"exv\":\"Chúng tôi cùng nhau đến Bắc Kinh dự họp.\",\"use\":\"一同 + động từ chỉ di chuyển hoặc có mặt (前往、出发、回家、参加…), làm trạng ngữ; văn viết trang trọng, nhấn mạnh cùng đi, cùng có mặt.\",\"err\":\"Phân biệt 一同/一道：一同 thiên về cùng đi, cùng ở, cùng có mặt tại một nơi; 一道 thiên về cùng làm một việc. Vì vậy 一同 thường đi với động từ di chuyển (前往、出发), ít dùng với động từ chỉ việc làm cụ thể như 学习、工作 — những trường hợp đó dùng 一起 hoặc 一道.\"},"
+  ],
+  [
+   "    {\"han\":\"一番\",\"pinyin\":\"yì fān\",\"vi\":\"một phen, một hồi; hết mình, cố gắng một phen\",\"col\":\"努力一番\",\"ex\":\"他决定好好努力一番，争取考上理想的大学。\",\"exv\":\"Anh ấy quyết định cố gắng hết mình một phen để thi đỗ vào trường đại học mơ ước.\",\"use\":\"Cụm số từ + lượng từ dùng như phó ngữ, đứng sau động từ, chỉ làm việc gì đó một lượt, một phen, thường đi với 好好、认真, mang sắc thái quyết tâm: 努力一番、打听一番、商量一番。 Chú thích biến điệu: 一 ở đây viết theo cách đọc (yí/yì) — được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng cũng viết theo biến điệu (yí/yì).\",\"err\":\"def_en_ref ghi 'Some' là sai — 一番 không có nghĩa 'một số, một vài'. 一番 chỉ 'một phen, một lượt' sau động từ; đừng nhầm với 一些 (một số) hay 第一 (thứ nhất). 一番 cũng gặp trong thành ngữ như 白费一番心血 (uổng phí bao tâm huyết).\"},",
+   "    {\"han\":\"一番\",\"pinyin\":\"yī fān\",\"vi\":\"một phen, một hồi; hết mình, cố gắng một phen\",\"col\":\"努力一番\",\"ex\":\"他决定好好努力一番，争取考上理想的大学。\",\"exv\":\"Anh ấy quyết định cố gắng hết mình một phen để thi đỗ vào trường đại học mơ ước.\",\"use\":\"Cụm số từ + lượng từ dùng như phó ngữ, đứng sau động từ, chỉ làm việc gì đó một lượt, một phen, thường đi với 好好、认真, mang sắc thái quyết tâm: 努力一番、打听一番、商量一番。 Chú thích biến điệu: 一 ở đây viết theo cách đọc (yí/yì) — được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định viết thanh gốc (yī).\",\"err\":\"def_en_ref ghi 'Some' là sai — 一番 không có nghĩa 'một số, một vài'. 一番 chỉ 'một phen, một lượt' sau động từ; đừng nhầm với 一些 (một số) hay 第一 (thứ nhất). 一番 cũng gặp trong thành ngữ như 白费一番心血 (uổng phí bao tâm huyết).\"},"
+  ],
+  [
+   "    {\"han\":\"一贯\",\"pinyin\":\"yí guàn\",\"vi\":\"nhất quán, từ trước đến nay vẫn (như vậy)\",\"col\":\"一贯作风\",\"ex\":\"他一贯认真负责，从来没有出过差错。\",\"exv\":\"Anh ấy từ trước đến nay luôn tận tâm và có trách nhiệm, chưa bao giờ mắc sai sót.\",\"use\":\"Phó từ, đứng trước động từ hoặc tính từ, chỉ thái độ, cách làm trước sau như một, không thay đổi trong thời gian dài: 一贯坚持、一贯认真. Cũng làm định ngữ: 一贯作风 (tác phong nhất quán).\",\"err\":\"一贯 nhấn mạnh 'trước sau như một' trong thời gian dài (thái độ, nguyên tắc), còn 一直 chỉ 'suốt, liên tục' về thời gian (一直下雨 — mưa suốt). 一贯认真 là luôn认真 như vậy từ trước đến nay; 一直认真 là liên tục认真 trong một khoảng thời gian nào đó. Đừng nhầm 一贯 với 一向 (từ trước đến nay, dùng cho thói quen) — 一向 hay đi với phủ định hoặc quá khứ, 一贯 nhấn mạnh tính nhất quán của nguyên tắc.\"},",
+   "    {\"han\":\"一贯\",\"pinyin\":\"yī guàn\",\"vi\":\"nhất quán, từ trước đến nay vẫn (như vậy)\",\"col\":\"一贯作风\",\"ex\":\"他一贯认真负责，从来没有出过差错。\",\"exv\":\"Anh ấy từ trước đến nay luôn tận tâm và có trách nhiệm, chưa bao giờ mắc sai sót.\",\"use\":\"Phó từ, đứng trước động từ hoặc tính từ, chỉ thái độ, cách làm trước sau như một, không thay đổi trong thời gian dài: 一贯坚持、一贯认真. Cũng làm định ngữ: 一贯作风 (tác phong nhất quán).\",\"err\":\"一贯 nhấn mạnh 'trước sau như một' trong thời gian dài (thái độ, nguyên tắc), còn 一直 chỉ 'suốt, liên tục' về thời gian (一直下雨 — mưa suốt). 一贯认真 là luôn认真 như vậy từ trước đến nay; 一直认真 là liên tục认真 trong một khoảng thời gian nào đó. Đừng nhầm 一贯 với 一向 (từ trước đến nay, dùng cho thói quen) — 一向 hay đi với phủ định hoặc quá khứ, 一贯 nhấn mạnh tính nhất quán của nguyên tắc.\"},"
+  ],
+  [
+   "    {\"han\":\"关爱\",\"pinyin\":\"guān'ài\",\"vi\":\"quan tâm yêu thương, chăm sóc yêu thương\",\"col\":\"关爱老人\",\"ex\":\"社会应该更多地关爱老人，让他们安享晚年。\",\"exv\":\"Xã hội nên quan tâm yêu thương người già nhiều hơn, để họ an hưởng tuổi già.\",\"use\":\"Động từ; 关爱 + người yếu thế/cần giúp đỡ (关爱老人/儿童/弱势群体); trang trọng, thường dùng trong văn bản, tin tức; dạng danh từ: 社会的关爱。\",\"err\":\"Phân biệt 关爱 (quan tâm + yêu thương, đối tượng thường là người già, trẻ em, người yếu thế; mang sắc thái ấm áp, chủ động chăm sóc) với 关心 (quan tâm nói chung, hỏi han, lo lắng — đối tượng rộng, có thể là việc: 关心国家大事); 关心老人 là hỏi han lo lắng, 关爱老人 nhấn mạnh yêu thương và chăm sóc thực tế.\"},",
+   "    {\"han\":\"关爱\",\"pinyin\":\"guānài\",\"vi\":\"quan tâm yêu thương, chăm sóc yêu thương\",\"col\":\"关爱老人\",\"ex\":\"社会应该更多地关爱老人，让他们安享晚年。\",\"exv\":\"Xã hội nên quan tâm yêu thương người già nhiều hơn, để họ an hưởng tuổi già.\",\"use\":\"Động từ; 关爱 + người yếu thế/cần giúp đỡ (关爱老人/儿童/弱势群体); trang trọng, thường dùng trong văn bản, tin tức; dạng danh từ: 社会的关爱。\",\"err\":\"Phân biệt 关爱 (quan tâm + yêu thương, đối tượng thường là người già, trẻ em, người yếu thế; mang sắc thái ấm áp, chủ động chăm sóc) với 关心 (quan tâm nói chung, hỏi han, lo lắng — đối tượng rộng, có thể là việc: 关心国家大事); 关心老人 là hỏi han lo lắng, 关爱老人 nhấn mạnh yêu thương và chăm sóc thực tế.\"},"
+  ],
+  [
+   "    {\"han\":\"一次性\",\"pinyin\":\"yí cì xìng\",\"vi\":\"dùng một lần (đồ dùng một lần rồi bỏ); (thanh toán) trả một lần, trả hết trong một lượt\",\"col\":\"一次性筷子\",\"ex\":\"这家餐厅只提供一次性餐具，用完就扔掉。\",\"exv\":\"Nhà hàng này chỉ cung cấp đồ dùng một lần, dùng xong thì vứt đi.\",\"use\":\"一次性 + danh từ chỉ đồ dùng (筷子、杯子、口罩、手套), làm định ngữ, chỉ đồ chỉ dùng một lần rồi bỏ; cũng dùng trong 一次性付款 (trả hết trong một lần), 一次性收费 (thu phí một lần).\",\"err\":\"一次性 = 'dùng một lần' (tính chất của đồ dùng), KHÔNG phải 'một lần duy nhất' theo nghĩa thời gian — đừng hiểu thành 'chỉ xảy ra một lần trong đời'. def_en_ref 'one-off; one-time' dễ gây nhầm này: 一次性付款 là 'trả hết trong một lần', khác 一次 (một lần, chỉ số lần). Đừng dùng 一次性 với sự kiện chỉ xảy ra một lần (không nói '一次性会议').\"},",
+   "    {\"han\":\"一次性\",\"pinyin\":\"yī cì xìng\",\"vi\":\"dùng một lần (đồ dùng một lần rồi bỏ); (thanh toán) trả một lần, trả hết trong một lượt\",\"col\":\"一次性筷子\",\"ex\":\"这家餐厅只提供一次性餐具，用完就扔掉。\",\"exv\":\"Nhà hàng này chỉ cung cấp đồ dùng một lần, dùng xong thì vứt đi.\",\"use\":\"一次性 + danh từ chỉ đồ dùng (筷子、杯子、口罩、手套), làm định ngữ, chỉ đồ chỉ dùng một lần rồi bỏ; cũng dùng trong 一次性付款 (trả hết trong một lần), 一次性收费 (thu phí một lần).\",\"err\":\"一次性 = 'dùng một lần' (tính chất của đồ dùng), KHÔNG phải 'một lần duy nhất' theo nghĩa thời gian — đừng hiểu thành 'chỉ xảy ra một lần trong đời'. def_en_ref 'one-off; one-time' dễ gây nhầm này: 一次性付款 là 'trả hết trong một lần', khác 一次 (một lần, chỉ số lần). Đừng dùng 一次性 với sự kiện chỉ xảy ra một lần (không nói '一次性会议').\"},"
+  ],
+  [
+   "    {\"han\":\"名额\",\"pinyin\":\"míng'é\",\"vi\":\"chỉ tiêu, suất (số lượng người được tuyển, được tham gia)\",\"col\":\"招生名额\",\"ex\":\"今年的培训班只有三十个名额，报名的人却很多。\",\"exv\":\"Lớp đào tạo năm nay chỉ có ba mươi suất mà người đăng ký lại rất đông.\",\"use\":\"Danh từ, chỉ số lượng suất được phân bổ cho một đợt tuyển chọn hay tham gia; thường đi với 招生名额、有限的名额、争取名额、分配名额; có thể đếm được (一个名额、三十个名额).\",\"err\":\"名额 chỉ số lượng suất (đếm được), không phải danh sách người — đừng nhầm với 名单 (danh sách tên người). Có '三十个名额' nghĩa là có ba mươi suất, không có nghĩa là có ba mươi cái tên trong danh sách. Đừng dùng 名额 để chỉ 'tên' hay 'danh tiếng'.\"},",
+   "    {\"han\":\"名额\",\"pinyin\":\"míngé\",\"vi\":\"chỉ tiêu, suất (số lượng người được tuyển, được tham gia)\",\"col\":\"招生名额\",\"ex\":\"今年的培训班只有三十个名额，报名的人却很多。\",\"exv\":\"Lớp đào tạo năm nay chỉ có ba mươi suất mà người đăng ký lại rất đông.\",\"use\":\"Danh từ, chỉ số lượng suất được phân bổ cho một đợt tuyển chọn hay tham gia; thường đi với 招生名额、有限的名额、争取名额、分配名额; có thể đếm được (一个名额、三十个名额).\",\"err\":\"名额 chỉ số lượng suất (đếm được), không phải danh sách người — đừng nhầm với 名单 (danh sách tên người). Có '三十个名额' nghĩa là có ba mươi suất, không có nghĩa là có ba mươi cái tên trong danh sách. Đừng dùng 名额 để chỉ 'tên' hay 'danh tiếng'.\"},"
+  ],
+  [
+   "    {\"han\":\"一代\",\"pinyin\":\"yí dài\",\"vi\":\"một thế hệ; một đời người\",\"col\":\"一代人\",\"ex\":\"这一代人生活在一个变化很快的时代里。\",\"exv\":\"Thế hệ này đang sống trong một thời đại thay đổi rất nhanh.\",\"use\":\"一代 + 人, chỉ một thế hệ người cùng thời; cũng chỉ một đời (một triều đại, một thời kỳ nghệ thuật — 如：一代宗师).\",\"err\":\"Đừng nhầm 一代 với 一辈子 (cả đời một người) — 一代 là một thế hệ (nhiều người cùng thời), 一辈子 là trọn đời của một cá nhân. def_en_ref 'generation' đúng nhưng chưa đủ: 一代 còn có nghĩa 'một đời' (như 一代宗师 — bậc thầy của một đời).\"},",
+   "    {\"han\":\"一代\",\"pinyin\":\"yī dài\",\"vi\":\"một thế hệ; một đời người\",\"col\":\"一代人\",\"ex\":\"这一代人生活在一个变化很快的时代里。\",\"exv\":\"Thế hệ này đang sống trong một thời đại thay đổi rất nhanh.\",\"use\":\"一代 + 人, chỉ một thế hệ người cùng thời; cũng chỉ một đời (một triều đại, một thời kỳ nghệ thuật — 如：一代宗师).\",\"err\":\"Đừng nhầm 一代 với 一辈子 (cả đời một người) — 一代 là một thế hệ (nhiều người cùng thời), 一辈子 là trọn đời của một cá nhân. def_en_ref 'generation' đúng nhưng chưa đủ: 一代 còn có nghĩa 'một đời' (như 一代宗师 — bậc thầy của một đời).\"},"
+  ],
+  [
+   "    {\"han\":\"一路上\",\"pinyin\":\"yí lù shàng\",\"vi\":\"suốt dọc đường; trên suốt chặng đường; (nghĩa bóng) suốt cả quá trình\",\"col\":\"一路上都很顺利\",\"ex\":\"一路上都很顺利，我们按时到达了目的地。\",\"exv\":\"Suốt dọc đường đều rất thuận lợi, chúng tôi đã đến nơi đúng giờ.\",\"use\":\"一路上 làm trạng ngữ, chỉ toàn bộ quãng đường đi hoặc (nghĩa bóng) toàn bộ quá trình làm việc gì; thường đi với 都、很, kể lại trải nghiệm.\",\"err\":\"Đừng tách 一路上 thành 一路 + 上 để dịch từng chữ — đây là cụm cố định chỉ 'suốt dọc đường'. Phân biệt 一路上/路上：路上 chỉ 'trên đường' chung chung, 一路上 nhấn mạnh suốt cả chặng đường từ đầu đến cuối.\"},",
+   "    {\"han\":\"一路上\",\"pinyin\":\"yī lù shàng\",\"vi\":\"suốt dọc đường; trên suốt chặng đường; (nghĩa bóng) suốt cả quá trình\",\"col\":\"一路上都很顺利\",\"ex\":\"一路上都很顺利，我们按时到达了目的地。\",\"exv\":\"Suốt dọc đường đều rất thuận lợi, chúng tôi đã đến nơi đúng giờ.\",\"use\":\"一路上 làm trạng ngữ, chỉ toàn bộ quãng đường đi hoặc (nghĩa bóng) toàn bộ quá trình làm việc gì; thường đi với 都、很, kể lại trải nghiệm.\",\"err\":\"Đừng tách 一路上 thành 一路 + 上 để dịch từng chữ — đây là cụm cố định chỉ 'suốt dọc đường'. Phân biệt 一路上/路上：路上 chỉ 'trên đường' chung chung, 一路上 nhấn mạnh suốt cả chặng đường từ đầu đến cuối.\"},"
+  ],
+  [
+   "    {\"han\":\"一时\",\"pinyin\":\"yì shí\",\"vi\":\"một lúc; tạm thời; nhất thời, lúc ấy (trong lúc bốc đồng, chưa suy nghĩ kỹ)\",\"col\":\"一时冲动\",\"ex\":\"他一时冲动，说了不该说的话，后来非常后悔。\",\"exv\":\"Anh ấy nhất thời bốc đồng, nói những lời không nên nói, sau đó vô cùng hối hận.\",\"use\":\"一时 có hai nghĩa chính: (1) 'một lúc, tạm thời' (一时的困难、一时半会儿); (2) 'nhất thời, lúc đó' chỉ hành động bốc đồng, thiếu suy nghĩ (一时冲动、一时想不起来).\",\"err\":\"def_en_ref SAI ở nghĩa 'at the same time' — đó là nghĩa của 同时, KHÔNG phải 一时. 一时 không bao giờ có nghĩa 'đồng thời, cùng lúc'. Ngoài ra đừng nhầm 一时 (nhất thời) với 一时间 (ngay lúc đó, trong chốc lát) — 一时冲动 là cụm cố định, không đổi thành *一时间冲动.\"},",
+   "    {\"han\":\"一时\",\"pinyin\":\"yī shí\",\"vi\":\"một lúc; tạm thời; nhất thời, lúc ấy (trong lúc bốc đồng, chưa suy nghĩ kỹ)\",\"col\":\"一时冲动\",\"ex\":\"他一时冲动，说了不该说的话，后来非常后悔。\",\"exv\":\"Anh ấy nhất thời bốc đồng, nói những lời không nên nói, sau đó vô cùng hối hận.\",\"use\":\"一时 có hai nghĩa chính: (1) 'một lúc, tạm thời' (一时的困难、一时半会儿); (2) 'nhất thời, lúc đó' chỉ hành động bốc đồng, thiếu suy nghĩ (一时冲动、一时想不起来).\",\"err\":\"def_en_ref SAI ở nghĩa 'at the same time' — đó là nghĩa của 同时, KHÔNG phải 一时. 一时 không bao giờ có nghĩa 'đồng thời, cùng lúc'. Ngoài ra đừng nhầm 一时 (nhất thời) với 一时间 (ngay lúc đó, trong chốc lát) — 一时冲动 là cụm cố định, không đổi thành *一时间冲动.\"},"
+  ],
+  [
+   "    {\"han\":\"时而\",\"pinyin\":\"shí'ér\",\"vi\":\"lúc thì... lúc thì...; khi thì... khi thì... (diễn tả sự thay đổi luân phiên)\",\"col\":\"时而晴，时而阴\",\"ex\":\"今天的天气时而晴，时而阴，让人不知道该穿什么衣服。\",\"exv\":\"Thời tiết hôm nay lúc thì nắng, lúc thì râm, khiến người ta không biết nên mặc gì.\",\"use\":\"时而 bắt buộc dùng theo cặp 时而……，时而……, nối hai trạng thái đối lập luân phiên nhau; thường đứng trước động từ hoặc tính từ, dùng trong văn viết.\",\"err\":\"def_en_ref SAI: 时而 KHÔNG có nghĩa 'occasionally; from time to time' — đó là nghĩa của 有时/偶尔. 时而 chỉ dùng theo cặp để diễn tả 'lúc thì A, lúc thì B' luân phiên; dùng một mình như *他时而来看我是 sai/không tự nhiên. Đây là lỗi spec nghiêm trọng nhất đợt này — phải học đúng cấu trúc cặp, không học như phó từ 'thỉnh thoảng'.\"}",
+   "    {\"han\":\"时而\",\"pinyin\":\"shíér\",\"vi\":\"lúc thì... lúc thì...; khi thì... khi thì... (diễn tả sự thay đổi luân phiên)\",\"col\":\"时而晴，时而阴\",\"ex\":\"今天的天气时而晴，时而阴，让人不知道该穿什么衣服。\",\"exv\":\"Thời tiết hôm nay lúc thì nắng, lúc thì râm, khiến người ta không biết nên mặc gì.\",\"use\":\"时而 bắt buộc dùng theo cặp 时而……，时而……, nối hai trạng thái đối lập luân phiên nhau; thường đứng trước động từ hoặc tính từ, dùng trong văn viết.\",\"err\":\"def_en_ref SAI: 时而 KHÔNG có nghĩa 'occasionally; from time to time' — đó là nghĩa của 有时/偶尔. 时而 chỉ dùng theo cặp để diễn tả 'lúc thì A, lúc thì B' luân phiên; dùng một mình như *他时而来看我是 sai/không tự nhiên. Đây là lỗi spec nghiêm trọng nhất đợt này — phải học đúng cấu trúc cặp, không học như phó từ 'thỉnh thoảng'.\"}"
+  ],
+  [
+   "    {\"han\":\"意想不到\",\"pinyin\":\"yì xiǎng bú dào\",\"vi\":\"không ngờ tới, ngoài sức tưởng tượng\",\"col\":\"意想不到的结果\",\"ex\":\"这次考试他得了满分，真是意想不到的结果。\",\"exv\":\"Lần thi này anh ấy được điểm tuyệt đối, thật là kết quả không ngờ tới.\",\"use\":\"Động từ (thường làm định ngữ hay vị ngữ), chỉ việc hoàn toàn không nghĩ tới, vượt ngoài dự đoán; dùng trong văn viết, mức độ mạnh hơn 没想到; thường gặp: 意想不到的结果、意想不到的事情、意想不到的收获.\",\"err\":\"Phân biệt 意想不到/没想到: 没想到 là khẩu ngữ, dùng trong lời nói hằng ngày (我没想到他会来); 意想不到 trang trọng, nhấn mạnh mức độ bất ngờ lớn, thường dùng trong văn viết. Đừng viết '出乎意想不到' — đó là cách nói sai thừa chữ, đúng là 出乎意料 hoặc nói thẳng 意想不到. Lưu ý cấu trúc: 意想不到 + 的 + danh từ, hoặc làm vị ngữ (这件事很意想不到).\"},",
+   "    {\"han\":\"意想不到\",\"pinyin\":\"yì xiǎng bù dào\",\"vi\":\"không ngờ tới, ngoài sức tưởng tượng\",\"col\":\"意想不到的结果\",\"ex\":\"这次考试他得了满分，真是意想不到的结果。\",\"exv\":\"Lần thi này anh ấy được điểm tuyệt đối, thật là kết quả không ngờ tới.\",\"use\":\"Động từ (thường làm định ngữ hay vị ngữ), chỉ việc hoàn toàn không nghĩ tới, vượt ngoài dự đoán; dùng trong văn viết, mức độ mạnh hơn 没想到; thường gặp: 意想不到的结果、意想不到的事情、意想不到的收获.\",\"err\":\"Phân biệt 意想不到/没想到: 没想到 là khẩu ngữ, dùng trong lời nói hằng ngày (我没想到他会来); 意想不到 trang trọng, nhấn mạnh mức độ bất ngờ lớn, thường dùng trong văn viết. Đừng viết '出乎意想不到' — đó là cách nói sai thừa chữ, đúng là 出乎意料 hoặc nói thẳng 意想不到. Lưu ý cấu trúc: 意想不到 + 的 + danh từ, hoặc làm vị ngữ (这件事很意想不到).\"},"
+  ],
+  [
+   "    {\"han\":\"障碍\",\"pinyin\":\"zhàng'ài\",\"vi\":\"chướng ngại, trở ngại (vật cản hoặc khó khăn ngăn bước tiến)\",\"col\":\"克服障碍\",\"ex\":\"学习一门外语，总会遇到各种障碍，关键是要坚持下去。\",\"exv\":\"Học một ngoại ngữ, lúc nào cũng sẽ gặp đủ loại trở ngại, điều quan trọng là phải kiên trì.\",\"use\":\"Danh từ, chỉ vật cản hay khó khăn ngăn trở sự tiến triển; thường gặp: 克服障碍 (vượt qua trở ngại), 障碍物 (vật chướng ngại), 语言障碍 (rào cản ngôn ngữ), 心理障碍 (rào cản tâm lý); dùng trong cả nghĩa đen và nghĩa bóng.\",\"err\":\"Phân biệt 障碍/困难: 困难 là khó khăn nói chung, mức độ rộng (遇到困难 — gặp khó khăn); 障碍 nhấn mạnh vật cản, rào cản cụ thể chặn đường tiến lên, có thể là vật chất (路障、障碍物) hoặc trừu tượng (语言障碍). Nói '学习上有困难' khi chỉ chung việc học khó; nói '语言障碍' khi rào cản ngôn ngữ chặn việc giao tiếp. Chú ý chữ 碍 (ài) trong 妨碍、阻碍 cũng cùng nghĩa 'ngăn trở'.\"},",
+   "    {\"han\":\"障碍\",\"pinyin\":\"zhàngài\",\"vi\":\"chướng ngại, trở ngại (vật cản hoặc khó khăn ngăn bước tiến)\",\"col\":\"克服障碍\",\"ex\":\"学习一门外语，总会遇到各种障碍，关键是要坚持下去。\",\"exv\":\"Học một ngoại ngữ, lúc nào cũng sẽ gặp đủ loại trở ngại, điều quan trọng là phải kiên trì.\",\"use\":\"Danh từ, chỉ vật cản hay khó khăn ngăn trở sự tiến triển; thường gặp: 克服障碍 (vượt qua trở ngại), 障碍物 (vật chướng ngại), 语言障碍 (rào cản ngôn ngữ), 心理障碍 (rào cản tâm lý); dùng trong cả nghĩa đen và nghĩa bóng.\",\"err\":\"Phân biệt 障碍/困难: 困难 là khó khăn nói chung, mức độ rộng (遇到困难 — gặp khó khăn); 障碍 nhấn mạnh vật cản, rào cản cụ thể chặn đường tiến lên, có thể là vật chất (路障、障碍物) hoặc trừu tượng (语言障碍). Nói '学习上有困难' khi chỉ chung việc học khó; nói '语言障碍' khi rào cản ngôn ngữ chặn việc giao tiếp. Chú ý chữ 碍 (ài) trong 妨碍、阻碍 cũng cùng nghĩa 'ngăn trở'.\"},"
+  ],
+  [
+   "    {\"han\":\"一行\",\"pinyin\":\"yì xíng\",\"vi\":\"một đoàn người (cùng đi); một hàng; một nghề, một lĩnh vực\",\"col\":\"一行人\",\"ex\":\"他们一行人昨天到达北京，准备参加一个重要的会议。\",\"exv\":\"Đoàn người bọn họ hôm qua đã tới Bắc Kinh, chuẩn bị tham dự một hội nghị quan trọng.\",\"use\":\"Danh từ, có ba nghĩa chính: (1) một đoàn người cùng đi (一行人 — một đoàn người); (2) một hàng, một dòng (一行字 — một dòng chữ); (3) một nghề, một lĩnh vực (这一行 — nghề này, lĩnh vực này; 干这一行 — làm nghề này). Nghĩa (1) và (3) dùng nhiều trong HSK6.\",\"err\":\"Cảnh báo spec — def_en_ref chỉ ghi 'party; delegation' là THIẾU: 一行 còn có nghĩa 'một hàng, một dòng' (一行字) và nghĩa quan trọng 'một nghề, một lĩnh vực' (这一行、干这一行), học thiếu hai nghĩa này sẽ không hiểu câu như '他在这一行干了十年' (anh ấy làm nghề này mười năm rồi). Chú ý phát âm: 行 ở đây đọc xíng, không đọc háng (银行 yín háng mới đọc háng). Đừng nhầm 一行 (yì xíng, một đoàn/một hàng/một nghề) với cách đọc sai yī háng — không có cách đọc đó cho nghĩa này.\"},",
+   "    {\"han\":\"一行\",\"pinyin\":\"yī xíng\",\"vi\":\"một đoàn người (cùng đi); một hàng; một nghề, một lĩnh vực\",\"col\":\"一行人\",\"ex\":\"他们一行人昨天到达北京，准备参加一个重要的会议。\",\"exv\":\"Đoàn người bọn họ hôm qua đã tới Bắc Kinh, chuẩn bị tham dự một hội nghị quan trọng.\",\"use\":\"Danh từ, có ba nghĩa chính: (1) một đoàn người cùng đi (一行人 — một đoàn người); (2) một hàng, một dòng (一行字 — một dòng chữ); (3) một nghề, một lĩnh vực (这一行 — nghề này, lĩnh vực này; 干这一行 — làm nghề này). Nghĩa (1) và (3) dùng nhiều trong HSK6.\",\"err\":\"Cảnh báo spec — def_en_ref chỉ ghi 'party; delegation' là THIẾU: 一行 còn có nghĩa 'một hàng, một dòng' (一行字) và nghĩa quan trọng 'một nghề, một lĩnh vực' (这一行、干这一行), học thiếu hai nghĩa này sẽ không hiểu câu như '他在这一行干了十年' (anh ấy làm nghề này mười năm rồi). Chú ý phát âm: 行 ở đây đọc xíng, không đọc háng (银行 yín háng mới đọc háng). Đừng nhầm 一行 (yì xíng, một đoàn/một hàng/một nghề) với cách đọc sai yī háng — không có cách đọc đó cho nghĩa này.\"},"
+  ],
+  [
+   "    {\"han\":\"一齐\",\"pinyin\":\"yì qí\",\"vi\":\"cùng lúc, đồng loạt (làm cùng một việc trong cùng một thời điểm)\",\"col\":\"一齐动手\",\"ex\":\"大家一齐动手，很快就把教室打扫干净了。\",\"exv\":\"Mọi người cùng nhau ra tay, rất nhanh đã dọn sạch lớp học.\",\"use\":\"Phó từ, chỉ nhiều người hay nhiều việc xảy ra cùng một lúc, đồng loạt; thường đứng trước động từ: 一齐动手、一齐出发、一齐鼓掌; sắc thái trang trọng hơn 一起, nhấn mạnh tính đồng thời.\",\"err\":\"Phân biệt 一齐/一起: 一起 là 'cùng nhau', nhấn mạnh làm chung với nhau (一起去、一起吃饭), còn có nghĩa 'tổng cộng' (一起多少钱); 一齐 nhấn mạnh CÙNG MỘT LÚC, đồng loạt (一齐动手 — cùng lúc ra tay). Nói '我们一齐去北京' khi nhấn mạnh cả đoàn cùng xuất phát một lúc; nói '我们一起去' khi chỉ đi cùng nhau. Đừng dùng 一齐 thay 一起 trong '一起多少钱' — đó là nghĩa 'tổng cộng', chỉ 一起 mới có.\"},",
+   "    {\"han\":\"一齐\",\"pinyin\":\"yī qí\",\"vi\":\"cùng lúc, đồng loạt (làm cùng một việc trong cùng một thời điểm)\",\"col\":\"一齐动手\",\"ex\":\"大家一齐动手，很快就把教室打扫干净了。\",\"exv\":\"Mọi người cùng nhau ra tay, rất nhanh đã dọn sạch lớp học.\",\"use\":\"Phó từ, chỉ nhiều người hay nhiều việc xảy ra cùng một lúc, đồng loạt; thường đứng trước động từ: 一齐动手、一齐出发、一齐鼓掌; sắc thái trang trọng hơn 一起, nhấn mạnh tính đồng thời.\",\"err\":\"Phân biệt 一齐/一起: 一起 là 'cùng nhau', nhấn mạnh làm chung với nhau (一起去、一起吃饭), còn có nghĩa 'tổng cộng' (一起多少钱); 一齐 nhấn mạnh CÙNG MỘT LÚC, đồng loạt (一齐动手 — cùng lúc ra tay). Nói '我们一齐去北京' khi nhấn mạnh cả đoàn cùng xuất phát một lúc; nói '我们一起去' khi chỉ đi cùng nhau. Đừng dùng 一齐 thay 一起 trong '一起多少钱' — đó là nghĩa 'tổng cộng', chỉ 一起 mới có.\"},"
+  ],
+  [
+   "    {\"han\":\"一模一样\",\"pinyin\":\"yì mú yí yàng\",\"vi\":\"giống hệt nhau, y như đúc\",\"col\":\"一模一样的东西\",\"ex\":\"这对双胞胎长得一模一样，连妈妈有时都分不出来。\",\"exv\":\"Cặp song sinh này trông giống hệt nhau, đến mẹ đôi khi còn không phân biệt được.\",\"use\":\"Thành ngữ (cụm cố định), chỉ hai thứ giống nhau hoàn toàn, không khác chút nào; thường làm vị ngữ hay định ngữ: 长得一模一样、穿得一模一样、一模一样的东西; dùng trong cả khẩu ngữ và văn viết.\",\"err\":\"Lưu ý phát âm: đọc chuẩn là yì mú yí yàng — 一 biến điệu theo âm sau (trước 模 thanh 2 thành yì, trước 样 thanh 4 thành yí); 模 ở đây đọc mú (thanh 2), mó chỉ là biến âm khẩu ngữ, thi HSK và văn viết chuẩn dùng mú. Đừng viết sai thành 一摸一样 — 模 khác 摸, chỉ 模 mới đúng. 一模一样 nhấn mạnh giống hệt 100%, mạnh hơn 一样 (giống nhau) hay 差不多 (gần giống) — đừng dùng 一模一样 khi chỉ giống đại khái, dùng 差不多/很像.\"},",
+   "    {\"han\":\"一模一样\",\"pinyin\":\"yī mú yī yàng\",\"vi\":\"giống hệt nhau, y như đúc\",\"col\":\"一模一样的东西\",\"ex\":\"这对双胞胎长得一模一样，连妈妈有时都分不出来。\",\"exv\":\"Cặp song sinh này trông giống hệt nhau, đến mẹ đôi khi còn không phân biệt được.\",\"use\":\"Thành ngữ (cụm cố định), chỉ hai thứ giống nhau hoàn toàn, không khác chút nào; thường làm vị ngữ hay định ngữ: 长得一模一样、穿得一模一样、一模一样的东西; dùng trong cả khẩu ngữ và văn viết.\",\"err\":\"Lưu ý phát âm: đọc chuẩn là yì mú yí yàng — 一 biến điệu theo âm sau (trước 模 thanh 2 thành yì, trước 样 thanh 4 thành yí); 模 ở đây đọc mú (thanh 2), mó chỉ là biến âm khẩu ngữ, thi HSK và văn viết chuẩn dùng mú. Đừng viết sai thành 一摸一样 — 模 khác 摸, chỉ 模 mới đúng. 一模一样 nhấn mạnh giống hệt 100%, mạnh hơn 一样 (giống nhau) hay 差不多 (gần giống) — đừng dùng 一模一样 khi chỉ giống đại khái, dùng 差不多/很像.\"},"
+  ],
+  [
+   "    {\"han\":\"少儿\",\"pinyin\":\"shào'ér\",\"vi\":\"trẻ em, thiếu nhi (nói chung)\",\"col\":\"少儿节目\",\"ex\":\"这套少儿读物很受孩子们的欢迎，家长们也经常推荐。\",\"exv\":\"Bộ sách thiếu nhi này rất được các em nhỏ yêu thích, các bậc phụ huynh cũng thường giới thiệu.\",\"use\":\"Danh từ tập hợp, chỉ trẻ em nói chung; thường chỉ xuất hiện trong các cụm cố định: 少儿节目 (chương trình thiếu nhi)、少儿读物 (sách thiếu nhi)、少儿频道。\",\"err\":\"Cảnh báo spec — def 'child' (một đứa trẻ) lệch nghĩa: 少儿 không chỉ một đứa trẻ cụ thể (đó là 孩子/儿童); 少儿 là danh từ tập hợp, dùng trong tên chương trình, ấn phẩm, kênh dành cho trẻ em. Phân biệt 少儿/儿童：儿童 là từ chung chỉ trẻ em, dùng được cho một em cụ thể (一个儿童); 少儿 dùng trong cụm cố định. Đừng nói '一个少儿' — nói '一个儿童/孩子'.\"},",
+   "    {\"han\":\"少儿\",\"pinyin\":\"shàoér\",\"vi\":\"trẻ em, thiếu nhi (nói chung)\",\"col\":\"少儿节目\",\"ex\":\"这套少儿读物很受孩子们的欢迎，家长们也经常推荐。\",\"exv\":\"Bộ sách thiếu nhi này rất được các em nhỏ yêu thích, các bậc phụ huynh cũng thường giới thiệu.\",\"use\":\"Danh từ tập hợp, chỉ trẻ em nói chung; thường chỉ xuất hiện trong các cụm cố định: 少儿节目 (chương trình thiếu nhi)、少儿读物 (sách thiếu nhi)、少儿频道。\",\"err\":\"Cảnh báo spec — def 'child' (một đứa trẻ) lệch nghĩa: 少儿 không chỉ một đứa trẻ cụ thể (đó là 孩子/儿童); 少儿 là danh từ tập hợp, dùng trong tên chương trình, ấn phẩm, kênh dành cho trẻ em. Phân biệt 少儿/儿童：儿童 là từ chung chỉ trẻ em, dùng được cho một em cụ thể (一个儿童); 少儿 dùng trong cụm cố định. Đừng nói '一个少儿' — nói '一个儿童/孩子'.\"},"
+  ],
+  [
+   "    {\"han\":\"用处\",\"pinyin\":\"yòngchù\",\"vi\":\"công dụng, tác dụng; chỗ dùng được\",\"col\":\"大有用处\",\"ex\":\"别扔掉这些旧报纸，它们还有用处，可以用来包东西。\",\"exv\":\"Đừng vứt những tờ báo cũ này, chúng vẫn còn dùng được, có thể dùng để gói đồ.\",\"use\":\"Danh từ, chỉ tác dụng, giá trị sử dụng của một vật; thường gặp 有用处、没用处、大有用处、有什么用处。\",\"err\":\"Phân biệt 用处/用途：用途 là mục đích sử dụng chính thức, đã định sẵn (本品的用途 — công dụng của sản phẩm này); 用处 nhấn mạnh 'có ích hay không' trong đời sống (这东西有什么用处？). Đừng nói '这件产品的用处是清洁' trong văn bản chính thức — dùng 用途。\"},",
+   "    {\"han\":\"用处\",\"pinyin\":\"yòngchu\",\"vi\":\"công dụng, tác dụng; chỗ dùng được (thanh nhẹ)\",\"col\":\"大有用处\",\"ex\":\"别扔掉这些旧报纸，它们还有用处，可以用来包东西。\",\"exv\":\"Đừng vứt những tờ báo cũ này, chúng vẫn còn dùng được, có thể dùng để gói đồ.\",\"use\":\"Danh từ, chỉ tác dụng, giá trị sử dụng của một vật; thường gặp 有用处、没用处、大有用处、有什么用处。\",\"err\":\"Phân biệt 用处/用途：用途 là mục đích sử dụng chính thức, đã định sẵn (本品的用途 — công dụng của sản phẩm này); 用处 nhấn mạnh 'có ích hay không' trong đời sống (这东西有什么用处？). Đừng nói '这件产品的用处是清洁' trong văn bản chính thức — dùng 用途。\"},"
+  ],
+  [
+   "    \"pinyin\": \"àibúshìshǒu\",",
+   "    \"pinyin\": \"àibùshìshǒu\","
+  ],
+  [
+   "    \"pinyin\": \"bīngshānyìjiǎo\",",
+   "    \"pinyin\": \"bīngshānyījiǎo\","
+  ],
+  [
+   "    \"pinyin\": \"búdàng\",",
+   "    \"pinyin\": \"bùdàng\","
+  ],
+  [
+   "    \"pinyin\": \"búdìng\",",
+   "    \"pinyin\": \"bùdìng\","
+  ],
+  [
+   "    \"pinyin\": \"búdòngchǎn\",",
+   "    \"pinyin\": \"bùdòngchǎn\","
+  ],
+  [
+   "    \"pinyin\": \"bújiàndé\",",
+   "    \"pinyin\": \"bùjiàndé\","
+  ],
+  [
+   "    \"pinyin\": \"búkuì\",",
+   "    \"pinyin\": \"bùkuì\","
+  ],
+  [
+   "    \"pinyin\": \"búlì\",",
+   "    \"pinyin\": \"bùlì\","
+  ],
+  [
+   "    \"pinyin\": \"búmiào\",",
+   "    \"pinyin\": \"bùmiào\","
+  ],
+  [
+   "    \"pinyin\": \"búshèn\",",
+   "    \"pinyin\": \"bùshèn\","
+  ],
+  [
+   "    \"pinyin\": \"búsuàn\",",
+   "    \"pinyin\": \"bùsuàn\","
+  ],
+  [
+   "    \"pinyin\": \"búxià\",",
+   "    \"pinyin\": \"bùxià\","
+  ],
+  [
+   "    \"pinyin\": \"búxiànghuà\",",
+   "    \"pinyin\": \"bùxiànghuà\","
+  ],
+  [
+   "    \"pinyin\": \"búxiào\",",
+   "    \"pinyin\": \"bùxiào\","
+  ],
+  [
+   "    \"pinyin\": \"búxiè\",",
+   "    \"pinyin\": \"bùxiè\","
+  ],
+  [
+   "    \"pinyin\": \"búyàyú\",",
+   "    \"pinyin\": \"bùyàyú\","
+  ],
+  [
+   "    \"pinyin\": \"búyànqífán\",",
+   "    \"pinyin\": \"bùyànqífán\","
+  ],
+  [
+   "    \"pinyin\": \"búyìlèhū\",",
+   "    \"pinyin\": \"bùyìlèhū\","
+  ],
+  [
+   "    \"pinyin\": \"búyì'érfēi\",",
+   "    \"pinyin\": \"bùyì'érfēi\","
+  ],
+  [
+   "    \"pinyin\": \"bùzhébúkòu\",",
+   "    \"pinyin\": \"bùzhébùkòu\","
+  ],
+  [
+   "    \"pinyin\": \"búzhèngzhīfēng\",",
+   "    \"pinyin\": \"bùzhèngzhīfēng\","
+  ],
+  [
+   "    \"pinyin\": \"cóngróngbúpò\",",
+   "    \"pinyin\": \"cóngróngbùpò\","
+  ],
+  [
+   "    \"pinyin\": \"dìyìshǒu\",",
+   "    \"pinyin\": \"dìyīshǒu\","
+  ],
+  [
+   "    \"pinyin\": \"dúyìwú'èr\",",
+   "    \"pinyin\": \"dúyīwú'èr\","
+  ],
+  [
+   "    \"pinyin\": \"ěrmùyìxīn\",",
+   "    \"pinyin\": \"ěrmùyīxīn\","
+  ],
+  [
+   "    \"pinyin\": \"gégébúrù\",",
+   "    \"pinyin\": \"gégébùrù\","
+  ],
+  [
+   "    \"pinyin\": \"gōngbúyìngqiú\",",
+   "    \"pinyin\": \"gōngbùyìngqiú\","
+  ],
+  [
+   "    \"pinyin\": \"guòyìbúqù\",",
+   "    \"pinyin\": \"guòyìbùqù\","
+  ],
+  [
+   "    \"pinyin\": \"huànrányìxīn\",",
+   "    \"pinyin\": \"huànrányīxīn\","
+  ],
+  [
+   "    \"pinyin\": \"jūgāobúxià\",",
+   "    \"pinyin\": \"jūgāobùxià\","
+  ],
+  [
+   "    \"pinyin\": \"jǔqíbúdìng\",",
+   "    \"pinyin\": \"jǔqíbùdìng\","
+  ],
+  [
+   "    \"pinyin\": \"jǔyìfǎnsān\",",
+   "    \"pinyin\": \"jǔyīfǎnsān\","
+  ],
+  [
+   "    \"pinyin\": \"láizhībúyì\",",
+   "    \"pinyin\": \"láizhībùyì\","
+  ],
+  [
+   "    \"pinyin\": \"língjīyídòng\",",
+   "    \"pinyin\": \"língjīyīdòng\","
+  ],
+  [
+   "    \"pinyin\": \"nándéyíjiàn\",",
+   "    \"pinyin\": \"nándéyījiàn\","
+  ],
+  [
+   "    \"pinyin\": \"niànniànbúwàng\",",
+   "    \"pinyin\": \"niànniànbùwàng\","
+  ],
+  [
+   "    \"pinyin\": \"qiānjūnyífà\",",
+   "    \"pinyin\": \"qiānjūnyīfà\","
+  ],
+  [
+   "    \"pinyin\": \"rìfùyírì\",",
+   "    \"pinyin\": \"rìfùyīrì\","
+  ],
+  [
+   "    \"pinyin\": \"shǔyìshǔ'èr\",",
+   "    \"pinyin\": \"shǔyīshǔ'èr\","
+  ],
+  [
+   "    \"pinyin\": \"wànwúyìshī\",",
+   "    \"pinyin\": \"wànwúyīshī\","
+  ],
+  [
+   "    \"pinyin\": \"wúwēibúzhì\",",
+   "    \"pinyin\": \"wúwēibùzhì\","
+  ],
+  [
+   "    \"pinyin\": \"xiǎocàiyìdié\",",
+   "    \"pinyin\": \"xiǎocàiyīdié\","
+  ],
+  [
+   "    \"pinyin\": \"yíbìng\",",
+   "    \"pinyin\": \"yībìng\","
+  ],
+  [
+   "    \"pinyin\": \"yìchéngbúbiàn\",",
+   "    \"pinyin\": \"yīchéngbùbiàn\","
+  ],
+  [
+   "    \"pinyin\": \"yìchóumòzhǎn\",",
+   "    \"pinyin\": \"yīchóumòzhǎn\","
+  ],
+  [
+   "    \"pinyin\": \"yídòngbúdòng\",",
+   "    \"pinyin\": \"yīdòngbùdòng\","
+  ],
+  [
+   "    \"pinyin\": \"yídù\",",
+   "    \"pinyin\": \"yīdù\","
+  ],
+  [
+   "    \"pinyin\": \"yígài\",",
+   "    \"pinyin\": \"yīgài\","
+  ],
+  [
+   "    \"pinyin\": \"yígài'érlùn\",",
+   "    \"pinyin\": \"yīgài'érlùn\","
+  ],
+  [
+   "    \"pinyin\": \"yìgānèrjìng\",",
+   "    \"pinyin\": \"yīgānèrjìng\","
+  ],
+  [
+   "    \"pinyin\": \"yìgǔzuòqì\",",
+   "    \"pinyin\": \"yīgǔzuòqì\","
+  ],
+  [
+   "    \"pinyin\": \"yíhuàng\",",
+   "    \"pinyin\": \"yīhuàng\","
+  ],
+  [
+   "    \"pinyin\": \"yíjìzhīcháng\",",
+   "    \"pinyin\": \"yījìzhīcháng\","
+  ],
+  [
+   "    \"pinyin\": \"yìjīng\",",
+   "    \"pinyin\": \"yījīng\","
+  ],
+  [
+   "    \"pinyin\": \"yìjǔ\",",
+   "    \"pinyin\": \"yījǔ\","
+  ],
+  [
+   "    \"pinyin\": \"yìjǔyídòng\",",
+   "    \"pinyin\": \"yījǔyīdòng\","
+  ],
+  [
+   "    \"pinyin\": \"yìlǎnzi\",",
+   "    \"pinyin\": \"yīlǎnzi\","
+  ],
+  [
+   "    \"pinyin\": \"yìlián\",",
+   "    \"pinyin\": \"yīlián\","
+  ],
+  [
+   "    \"pinyin\": \"yìliánchuàn\",",
+   "    \"pinyin\": \"yīliánchuàn\","
+  ],
+  [
+   "    \"pinyin\": \"yìmáobùbá\",",
+   "    \"pinyin\": \"yīmáobùbá\","
+  ],
+  [
+   "    \"pinyin\": \"yímiàn\",",
+   "    \"pinyin\": \"yīmiàn\","
+  ],
+  [
+   "    \"pinyin\": \"yímùliǎorán\",",
+   "    \"pinyin\": \"yīmùliǎorán\","
+  ],
+  [
+   "    \"pinyin\": \"yìpáng\",",
+   "    \"pinyin\": \"yīpáng\","
+  ],
+  [
+   "    \"pinyin\": \"yìrújìwǎng\",",
+   "    \"pinyin\": \"yīrújìwǎng\","
+  ],
+  [
+   "    \"pinyin\": \"yìshēngbùkēng\",",
+   "    \"pinyin\": \"yīshēngbùkēng\","
+  ],
+  [
+   "    \"pinyin\": \"yíshìwúchéng\",",
+   "    \"pinyin\": \"yīshìwúchéng\","
+  ],
+  [
+   "    \"pinyin\": \"yìshǒu\",",
+   "    \"pinyin\": \"yīshǒu\","
+  ],
+  [
+   "    \"pinyin\": \"yìsībùgǒu\",",
+   "    \"pinyin\": \"yīsībùgǒu\","
+  ],
+  [
+   "    \"pinyin\": \"yìtāhútú\",",
+   "    \"pinyin\": \"yītāhútú\","
+  ],
+  [
+   "    \"pinyin\": \"yìtǐ\",",
+   "    \"pinyin\": \"yītǐ\","
+  ],
+  [
+   "    \"pinyin\": \"yìtóu\",",
+   "    \"pinyin\": \"yītóu\","
+  ],
+  [
+   "    \"pinyin\": \"yíwèi\",",
+   "    \"pinyin\": \"yīwèi\","
+  ],
+  [
+   "    \"pinyin\": \"yìwúsuǒyǒu\",",
+   "    \"pinyin\": \"yīwúsuǒyǒu\","
+  ],
+  [
+   "    \"pinyin\": \"yìwúsuǒzhī\",",
+   "    \"pinyin\": \"yīwúsuǒzhī\","
+  ],
+  [
+   "    \"pinyin\": \"yíxiàn\",",
+   "    \"pinyin\": \"yīxiàn\","
+  ],
+  [
+   "    \"pinyin\": \"yìxīn\",",
+   "    \"pinyin\": \"yīxīn\","
+  ],
+  [
+   "    \"pinyin\": \"yìxīnyíyì\",",
+   "    \"pinyin\": \"yīxīnyīyì\","
+  ],
+  [
+   "    \"pinyin\": \"yìyánbùfā\",",
+   "    \"pinyin\": \"yīyánbùfā\","
+  ],
+  [
+   "    \"pinyin\": \"yìyányìxíng\",",
+   "    \"pinyin\": \"yīyányīxíng\","
+  ],
+  [
+   "    \"pinyin\": \"yìyīngjùquán\",",
+   "    \"pinyin\": \"yīyīngjùquán\","
+  ],
+  [
+   "    \"pinyin\": \"yìzǎo\",",
+   "    \"pinyin\": \"yīzǎo\","
+  ],
+  [
+   "    \"pinyin\": \"yìzhēnjiànxiě\",",
+   "    \"pinyin\": \"yīzhēnjiànxiě\","
+  ],
+  [
+   "    \"pinyin\": \"yǒuzhāoyírì\",",
+   "    \"pinyin\": \"yǒuzhāoyīrì\","
+  ],
+  [
+   "    \"pinyin\": \"yuányuánbúduàn\",",
+   "    \"pinyin\": \"yuányuánbùduàn\","
+  ],
+  [
+   "ZH_ROLE.push({\"id\": \"s4-songli\", \"stage\": 4, \"title\": \"Tặng quà cho thầy giáo\", \"setting\": \"Bạn đến nhà thầy giáo, mang theo một hộp trà làm quà.\", \"you\": \"Học trò\", \"partner\": \"Thầy giáo (王老师)\", \"goal\": \"Tặng quà lịch sự: đưa bằng hai tay, dùng kính ngữ.\", \"turns\": [{\"from\": \"you\", \"han\": \"王老师，您好！\", \"py\": \"Wáng lǎoshī, nín hǎo!\", \"vi\": \"Thầy Vương, chào thầy!\"}, {\"from\": \"partner\", \"han\": \"你好！快请进。\", \"py\": \"Nǐ hǎo! Kuài qǐng jìn.\", \"vi\": \"Chào bạn! Mau vào nhà đi.\"}, {\"from\": \"you\", \"han\": \"这是我给您带的茶叶，请您收下。\", \"py\": \"Zhè shì wǒ gěi nín dài de cháyè, qǐng nín shōu xià.\", \"vi\": \"Đây là trà tôi mang tặng thầy, xin thầy nhận cho.\"}, {\"from\": \"partner\", \"han\": \"谢谢！你太客气了。\", \"py\": \"Xièxie! Nǐ tài kèqi le.\", \"vi\": \"Cảm ơn! Bạn khách sáo quá.\"}, {\"from\": \"you\", \"han\": \"不客气。我很感谢您教我中文。\", \"py\": \"Bù kèqi. Wǒ hěn gǎnxiè nín jiāo wǒ Zhōngwén.\", \"vi\": \"Không có gì. Tôi rất cảm ơn thầy đã dạy tôi tiếng Trung.\"}, {\"from\": \"partner\", \"han\": \"你学习很努力，老师很高兴。\", \"py\": \"Nǐ xuéxí hěn nǔlì, lǎoshī hěn gāoxìng.\", \"vi\": \"Bạn học rất chăm chỉ, thầy rất vui.\"}], \"chunks\": [\"您好！ — Chào ngài!\", \"请您收下。 — Xin ngài nhận cho.\", \"谢谢！ — Cảm ơn!\", \"不客气。 — Không có gì.\"], \"tip\": \"Tặng quà người lớn: đưa bằng hai tay, nói “请您收下”; gọi thầy cô bằng họ + 老师, không gọi thẳng tên.\", \"note\": \"Thoại đối tác nghe bằng giọng đọc máy zh-CN. Tình huống này là tự luyện nhập vai, không chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); thẻ từ vựng viết theo biến điệu (bú/yí/yì).\"});",
+   "ZH_ROLE.push({\"id\": \"s4-songli\", \"stage\": 4, \"title\": \"Tặng quà cho thầy giáo\", \"setting\": \"Bạn đến nhà thầy giáo, mang theo một hộp trà làm quà.\", \"you\": \"Học trò\", \"partner\": \"Thầy giáo (王老师)\", \"goal\": \"Tặng quà lịch sự: đưa bằng hai tay, dùng kính ngữ.\", \"turns\": [{\"from\": \"you\", \"han\": \"王老师，您好！\", \"py\": \"Wáng lǎoshī, nín hǎo!\", \"vi\": \"Thầy Vương, chào thầy!\"}, {\"from\": \"partner\", \"han\": \"你好！快请进。\", \"py\": \"Nǐ hǎo! Kuài qǐng jìn.\", \"vi\": \"Chào bạn! Mau vào nhà đi.\"}, {\"from\": \"you\", \"han\": \"这是我给您带的茶叶，请您收下。\", \"py\": \"Zhè shì wǒ gěi nín dài de cháyè, qǐng nín shōu xià.\", \"vi\": \"Đây là trà tôi mang tặng thầy, xin thầy nhận cho.\"}, {\"from\": \"partner\", \"han\": \"谢谢！你太客气了。\", \"py\": \"Xièxie! Nǐ tài kèqi le.\", \"vi\": \"Cảm ơn! Bạn khách sáo quá.\"}, {\"from\": \"you\", \"han\": \"不客气。我很感谢您教我中文。\", \"py\": \"Bù kèqi. Wǒ hěn gǎnxiè nín jiāo wǒ Zhōngwén.\", \"vi\": \"Không có gì. Tôi rất cảm ơn thầy đã dạy tôi tiếng Trung.\"}, {\"from\": \"partner\", \"han\": \"你学习很努力，老师很高兴。\", \"py\": \"Nǐ xuéxí hěn nǔlì, lǎoshī hěn gāoxìng.\", \"vi\": \"Bạn học rất chăm chỉ, thầy rất vui.\"}], \"chunks\": [\"您好！ — Chào ngài!\", \"请您收下。 — Xin ngài nhận cho.\", \"谢谢！ — Cảm ơn!\", \"不客气。 — Không có gì.\"], \"tip\": \"Tặng quà người lớn: đưa bằng hai tay, nói “请您收下”; gọi thầy cô bằng họ + 老师, không gọi thẳng tên.\", \"note\": \"Thoại đối tác nghe bằng giọng đọc máy zh-CN. Tình huống này là tự luyện nhập vai, không chấm điểm — bài luyện nhập vai chỉ tự đối chiếu, không có AI chấm. Chú thích biến điệu: 一/不 trong bài viết theo cách đọc (yí/yì/bú) để bạn đọc đúng ngay — cách viết này được phép trong dạy học (GB/T 16159-2012 §6.5.2); mặc định vẫn viết thanh gốc (yī/bù).\"});"
+  ]
+ ],
+ "counts": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  31,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  47,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  4,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "note": "v336_fix_v201.json — strip fix-zh v2 ve dang v335 cho test_v201: 249 cap dong (329 dong doi: 224 pinyin the + 89 duoi note + bai quy tac + quiz B4 + note ngu phap). Sinh tu build_v336_strip_map.js — khong go tay. Proof: strip file da ap -> byte-identical voi file v335."
+}

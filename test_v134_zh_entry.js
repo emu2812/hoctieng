@@ -28,7 +28,7 @@ const cn = fs.readFileSync(DIR + "/content-new.js", "utf8");
 const sw = fs.readFileSync(DIR + "/sw.js", "utf8");
 
 // ---------- A. Tinh: noi dung sua + cache ----------
-check("A1-cache sw.js 'ielts-cache-v333'; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", sw.indexOf('CACHE_VERSION = "ielts-cache-v348"') >= 0);
+check("A1-cache sw.js 'ielts-cache-v333'; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349", sw.indexOf('CACHE_VERSION = "ielts-cache-v349"') >= 0);
 check("A2-khong con 'ielts-cache-v133' o 3 file", cnt(idx, "ielts-cache-v133") === 0 && cnt(cn, "ielts-cache-v133") === 0 && cnt(sw, "ielts-cache-v133") === 0);
 check("A3-khong chuoi cam o index.html", cnt(idx, "Wav" + "2Vec2") === 0); /* PIN-B3: literal cam go bang noi chuoi (QT-09) */
 check("A4-cau hoi 'ma khong dau' gay hieu nham da bo", cnt(cn, "không dấu thường là gì") === 0 && cnt(cn, "“ma” không dấu") === 0);

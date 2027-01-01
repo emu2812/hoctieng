@@ -133,8 +133,8 @@ fs.readdirSync(DIR + "/scratch-v243").filter(f => /^cards243_.*\.json$/.test(f))
   .forEach(f => JSON.parse(fs.readFileSync(DIR + "/scratch-v243/" + f, "utf8")).forEach(c => newCards.push(c)));
 check("E0 du 842 the moi trong file", newCards.length === 842, "n=" + newCards.length);
 const notFound = [];
-/* SUA v268 I-1e: GF ghi 一会儿 yíhuìr / 一下儿 yíxiàr theo bien dieu, runtime viet thanh goc yīhuìr/yīxiàr theo luat parent — mirror PY_FIX_V243 o test_v231_zh_fill.js:107 (map do la local cua test_v231, khong dung chung duoc). Chi 2 muc nay duoc khop pinyin thanh goc; han/vi/gfl van khop tuyet doi. */
-const PY_FIX_V243_I1E = { "一会儿": "yīhuìr", "一下儿": "yīxiàr", /* SUA 25/12 v317 GĐ sửa ZH: 薪水 xīnshuǐ→xīnshui (thanh nhẹ) theo GF 0025-2021 */ "薪水": "xīnshui" };
+/* SUA v268 I-1e: GF ghi 一会儿 yíhuìr / 一下儿 yíxiàr theo bien dieu, runtime viet thanh goc yīhuìr/yīxiàr theo luat parent; SUA 01/01 v336: fix-zh v2 — runtime nay viet theo bien dieu yíhuìr/yíxiàr (khop GF), map doi theo — mirror PY_FIX_V243 o test_v231_zh_fill.js:107 (map do la local cua test_v231, khong dung chung duoc). Chi 2 muc nay duoc khop pinyin thanh goc; han/vi/gfl van khop tuyet doi. */
+const PY_FIX_V243_I1E = { "一会儿": "yíhuìr", "一下儿": "yíxiàr", /* SUA 25/12 v317 GĐ sửa ZH: 薪水 xīnshuǐ→xīnshui (thanh nhẹ) theo GF 0025-2021 */ "薪水": "xīnshui", /* SUA 01/01 v336: fix-zh v2 — 幼儿园 GF ghi yòu’éryuán (dau ’ U+2019), runtime nay viet yòu'éryuán (dau ' ASCII) */ "幼儿园": "yòu'éryuán" };
 /* SUA 05/12 v284 L14: gop vi the trung lap — vi cu (trong file cards243) co the da gop thanh vi moi o runtime; chap nhan vi da gop theo bang L14, de check van bat duoc moi doi khac ngoai L14. */
 const L14_VI = {};
 JSON.parse(fs.readFileSync(DIR + "/scratch-fix20261202/v284/l14_edits.json", "utf8")).edits.forEach(function (e) { if (e.track === "ZH") L14_VI[e.word + "\0" + e.oldVi] = e.newVi; });
@@ -152,7 +152,7 @@ newCards.forEach(c => {
   const hit = s && (s.cards || []).some(rc => rc.han === c.han && (normPyV243(rc.pinyin) === normPyV243(c.pinyin) || PY_FIX_V243_I1E[c.han] === rc.pinyin) && (rc.vi === c.vi || L14_VI[c.han + "\0" + c.vi] === rc.vi || VI_RT_V243[c.han] === rc.vi) && rc.gfl === c.gfl); /* SUA 07/12 v286: chuan hoa khoang trang pinyin (SYS-8) + chap nhan vi runtime rut gon (VI_RT_V243) */
   if (!hit) notFound.push(c.han + "/" + c.pinyin + "@set" + c.set);
 });
-check("E1 842/842 the moi co mat trong runtime zhVocab dung bo + gfl (SUA 05/12 v284 L14: 10 the gop vi — 面/有点儿/称/差点儿/花/唱歌/车票/车站/电影/放假, chap nhan vi da gop theo l14_edits.json; SUA 07/12 v286: 10 the lech vi rut gon + pinyin noi — chap nhan vi runtime VI_RT_V243 + chuan hoa khoang trang pinyin theo SYS-8; SUA 25/12 v317 GĐ sửa ZH: 实际上/位置 thêm \"(thanh nhẹ)\" vào vi, 薪水 xīnshuǐ→xīnshui + vi \"(thanh nhẹ)\" theo GF 0025-2021 — chấp nhận qua PY_FIX_V243_I1E/VI_RT_V243)",
+check("E1 842/842 the moi co mat trong runtime zhVocab dung bo + gfl (SUA 05/12 v284 L14: 10 the gop vi — 面/有点儿/称/差点儿/花/唱歌/车票/车站/电影/放假, chap nhan vi da gop theo l14_edits.json; SUA 07/12 v286: 10 the lech vi rut gon + pinyin noi — chap nhan vi runtime VI_RT_V243 + chuan hoa khoang trang pinyin theo SYS-8; SUA 25/12 v317 GĐ sửa ZH: 实际上/位置 thêm \"(thanh nhẹ)\" vào vi, 薪水 xīnshuǐ→xīnshui + vi \"(thanh nhẹ)\" theo GF 0025-2021 — chấp nhận qua PY_FIX_V243_I1E/VI_RT_V243; SUA 01/01 v336: + 幼儿园 vao PY_FIX_V243_I1E (GF ghi dau ’ U+2019, runtime viet dau ' ASCII theo fix-zh v2))",
   notFound.length === 0, notFound.slice(0, 10).join(", "));
 // spot checks: flagship examples from the brief
 check("E2 风 co the o bo HSK1 (GF-L1)", hasAtLevel("风", 1));
@@ -164,9 +164,9 @@ check("E5 背包 co the o bo HSK5, pinyin bēibāo (SUA 28/12 v322 S1-ZH2: theo 
 // ---- (f) cache v243 (safe negative form) ----
 const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
 const nV244 = (swSrc.match(/ielts-cache-v244/g) || []).length;
-const nV343 = (swSrc.match(/ielts-cache-v348/g) || []).length;
-check("F sw.js CACHE_VERSION = ielts-cache-v348 (phu dinh an toan: v244 === 0 && v348 === 1); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: bump pin v340->v341 (am phu dinh v244 giu nguyen 0); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348",
-  swSrc.includes('"ielts-cache-v348"') && nV244 === 0 && nV343 === 1, "v244=" + nV244 + " v348=" + nV343);
+const nV343 = (swSrc.match(/ielts-cache-v349/g) || []).length;
+check("F sw.js CACHE_VERSION = ielts-cache-v349 (phu dinh an toan: v244 === 0 && v349 === 1); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: bump pin v340->v341 (am phu dinh v244 giu nguyen 0); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349",
+  swSrc.includes('"ielts-cache-v349"') && nV244 === 0 && nV343 === 1, "v244=" + nV244 + " v349=" + nV343);
 
 // ---- (g) migration ----
 check("G1 migrateZhFill243 ton tai tren window", typeof w.eval("migrateZhFill243") === "function");

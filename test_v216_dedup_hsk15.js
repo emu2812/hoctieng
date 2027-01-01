@@ -356,11 +356,19 @@ rawDump.zhVocabSets.filter(function (s) { return s.hsk === "HSK6"; }).forEach(fu
   /* SUA v268 V12: 5 bo HSK6 doi theo bien dieu — chuan hoa ve gia tri dump (goc) truoc khi so,
      theo mau V227_FIXED o tren, de E10 van bat duoc moi doi khac. use: null = xoa truong use. */
   const V268_FIXED = { 3: { "最后一公里": { pinyin: "zuìhòu yī gōnglǐ" } }, 97: { "想不到": { pinyin: "xiǎngbudào" } }, 176: { "一带一路": { pinyin: "yīdàiyīlù" } }, 264: { "区域一体化": { pinyin: "qūyù yītǐhuà" }, "经济一体化": { pinyin: "jīngjì yītǐhuà" } }, 271: { "一举两得": { pinyin: "yī jǔ liǎng dé" }, "背水一战": { pinyin: "bèi shuǐ yí zhàn", use: null } }, 286: { "不便": { pinyin: "bùbiàn" }, "不见": { pinyin: "bùjiàn" }, "不料": { pinyin: "bùliào" }, "不再": { pinyin: "bùzài" } }, 287: { "不至于": { pinyin: "bùzhìyú" } } };
+  /* SUA 01/01 v336: + V336_FIXED — fix-zh v2 doi pinyin 5 the HSK6 trong dump
+     goc (do bang ham that, chay test_v216 tren nhap da ap: chi 5 the nay FAIL
+     E10 — bo#114 儒家/道家, bo#266 条例草案, bo#269 沟通障碍, bo#276 八段锦;
+     18 the doi khac khong nam trong dump goc hsk15_analysis_raw.json nen E10
+     khong doi chieu; gia tri chuan hoa = pinyin dump goc). */
+  const V336_FIXED = { 114: { "儒家": { pinyin: "rújiā" }, "道家": { pinyin: "dàojiā" } }, 266: { "条例草案": { pinyin: "tiáolì cǎoàn" } }, 269: { "沟通障碍": { pinyin: "gōutōng zhàngài" } }, 276: { "八段锦": { pinyin: "bāduànjǐn" } } };
   const gotNorm = gotCards10.map(function (c) {
     const oldPy = V227_FIXED[exp.idx] && V227_FIXED[exp.idx][c.han];
     let cc = oldPy ? Object.assign({}, c, { pinyin: oldPy }) : c;
     const v268 = V268_FIXED[exp.idx] && V268_FIXED[exp.idx][c.han];
     if (v268) { cc = Object.assign({}, cc); if (v268.pinyin) cc.pinyin = v268.pinyin; if (v268.use === null) delete cc.use; }
+    const v336 = V336_FIXED[exp.idx] && V336_FIXED[exp.idx][c.han];
+    if (v336) { cc = Object.assign({}, cc); if (v336.pinyin) cc.pinyin = v336.pinyin; if (v336.use === null) delete cc.use; }
     return cc;
   });
   /* SUA 07/12 v286: so tung the theo quy tac 4b (nhu v214e E11: pinyin noi / vi rut gon S3-01 / ex bo dem S2-13 / use xoan oc / E10_FIX) thay vi so JSON tuyet doi — 78 bo lech deu thuoc cac ho nay (probe_v216dump: 89 use xoan oc, 26 pinyin noi, 19 vi rut gon, 8 ex bo dem, 30 gia tri E10_FIX). */
@@ -391,7 +399,7 @@ rawDump.zhVocabSets.filter(function (s) { return s.hsk === "HSK6"; }).forEach(fu
     if (diffs10.length) e10bad.push("bo#" + exp.idx + ": " + diffs10.slice(0, 12).join(" | "));
   })(); /* SUA 05/12 v284 L14: 191 the (74 bo) gop vi */
 });
-check("E10 HSK6 goc khong doi: 108 bo / 2.160 the, khop dung dump goc (SUA 05/12 v284 L14: 191 the o 74 bo gop vi, chuan hoa vi theo l14_edits.json; SUA 23/11 v243: loai the GF moi co gfl khoi phia hien tai; SUA 19/11 v224: +23 bo / +451 the HSK6 moi o cuoi, tong 131/2.611; SUA 14/12 v301 WR-ZH: + V301_FIX_ZH chap nhan 191 the chi doi use/err dung gia tri writer jsonl; SUA 24/12 v316: + V316_FIX_ZH chap nhan 3.714 gia tri use/err cua 1.969 the WR-ZH v316 (doi chieu danh tinh the 3714/3714); SUA 25/12 v317 GĐ2: + V317_FIX_ZH chap nhan 103 gia tri use GĐ2 (B-S2-01/B-S3-05, oldUse ghi chu xoan oc); SUA 25/12 v318 GA-fix: + E10_FIX 想不到 vi 'không ngờ (thanh nhẹ)' theo GĐ2 v317 (bo#97))", e10bad.length === 0, e10bad.slice(0, 5).join(" | "));
+check("E10 HSK6 goc khong doi: 108 bo / 2.160 the, khop dung dump goc (SUA 05/12 v284 L14: 191 the o 74 bo gop vi, chuan hoa vi theo l14_edits.json; SUA 23/11 v243: loai the GF moi co gfl khoi phia hien tai; SUA 19/11 v224: +23 bo / +451 the HSK6 moi o cuoi, tong 131/2.611; SUA 14/12 v301 WR-ZH: + V301_FIX_ZH chap nhan 191 the chi doi use/err dung gia tri writer jsonl; SUA 24/12 v316: + V316_FIX_ZH chap nhan 3.714 gia tri use/err cua 1.969 the WR-ZH v316 (doi chieu danh tinh the 3714/3714); SUA 25/12 v317 GĐ2: + V317_FIX_ZH chap nhan 103 gia tri use GĐ2 (B-S2-01/B-S3-05, oldUse ghi chu xoan oc); SUA 25/12 v318 GA-fix: + E10_FIX 想不到 vi 'không ngờ (thanh nhẹ)' theo GĐ2 v317 (bo#97); SUA 01/01 v336: + V336_FIXED chuan hoa 5 the fix-zh v2 ve pinyin dump goc — bo#114 儒家/道家, bo#266 条例草案, bo#269 沟通障碍, bo#276 八段锦)", e10bad.length === 0, e10bad.slice(0, 5).join(" | "));
 // E11: du 6 truong + ex chua han (tru 1 truong hop co tu truoc: 二 bo#19)
 const REQ = ["han", "pinyin", "vi", "col", "ex", "exv"];
 const hsk15cards = allCards((byLvl.HSK1 || []).concat(byLvl.HSK2 || [], byLvl.HSK3 || [], byLvl.HSK4 || [], byLvl.HSK5 || []));

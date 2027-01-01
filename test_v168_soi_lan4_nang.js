@@ -201,7 +201,7 @@ function tpWordMap() {
 (async function () {
   check("C0 app + 4 file g71 nap duoc (eval sach)", evalOk, evalErr);
   if (!evalOk) { console.log("TONG V168 SOI LAN 4 NANG: " + pass + " PASS, " + fail + " FAIL / " + (pass + fail)); process.exit(1); }
-  check("C0b cache sw.js la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v348"') >= 0);
+  check("C0b cache sw.js la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349", swSrc.indexOf('CACHE_VERSION = "ielts-cache-v349"') >= 0);
   try { const lg = d.querySelector("#landGuest"); if (lg) lg.click(); const le = d.querySelector("#landEn"); if (le) le.click(); } catch (e) {}
   await sleep(50);
   try { w.eval("authState.authLoading=false; state.authSkipped=true; state.trackChosen=true; render();"); } catch (e) { console.log("LAND_ERR " + e.message); }
@@ -242,16 +242,32 @@ function tpWordMap() {
   zhPyVocabNames.forEach(function (nm) { zhPyVocab = zhPyVocab.concat(collectPyVals(ev(nm))); });
   const zhPy = collectPyVals(ev("CONTENT.zhVocab")).concat(zhPyVocab).concat(collectPyVals(ev("ZH_READING"))).concat(collectPyVals(ev("ZH_LISTENING")));
   /* SUA v331 P12-1: loai dung 1 chuoi nguyen ven "qíngbúzìjīn" (情不自禁) theo quyet parent 14:12 29/12 (giu bú theo CSV; HSK大纲 8715 viet qíngbúzìjīn) — moi chuoi bú khac van FAIL. */
-  const badBu = zhPy.filter(function (s) { return /[Bb]ú/.test(s) && s !== "qíngbúzìjīn"; });
-  check("N9a truong pinyin ZH: 0 cho 'bú' (viet thanh goc bù)", badBu.length === 0, badBu.slice(0, 3).join(" | "));
+  /* SUA 01/01 v336: quy uoc moi — the tu vung viet theo bien dieu (bú/yí/yì),
+     van xuoi viet thanh goc. Tach N9a thanh 2: van xuoi 0 'bú' (N9a), tu vung
+     dung 33 gia tri 'bú' (N9a2; dem that bang scratch-v336/apply/probe_v168_n9.js:
+     nen v335 = 0, ban ap = 33, van xuoi = 0 ca 2 ban). */
+  const zhPyProse = collectPyVals(ev("ZH_READING")).concat(collectPyVals(ev("ZH_LISTENING")));
+  const badBuProse = zhPyProse.filter(function (s) { return /[Bb]ú/.test(s) && s !== "qíngbúzìjīn"; });
+  const badBuVocab = zhPyVocab.filter(function (s) { return /[Bb]ú/.test(s) && s !== "qíngbúzìjīn"; });
+  check("N9a van xuoi (ZH_READING + ZH_LISTENING): 0 cho 'bú' (viet thanh goc bù); SUA 01/01 v336: the tu vung viet theo bien dieu (bú) — xem N9a2", badBuProse.length === 0, badBuProse.slice(0, 3).join(" | "));
+  check("N9a2 the tu vung viet theo bien dieu: 33 gia tri pinyin chua 'bú' (SUA 01/01 v336)", badBuVocab.length === 33, badBuVocab.slice(0, 3).join(" | "));
   const BAD_YI = ["yìqǐ", "yìdiǎn", "yìzhí", "yídìng", "yìbiān", "yígòng", "yìbān", "yìgè", "yìbǎi", "yìqiān", "yìtiān", "yìnián", "yìxiē", "yìcì", "yìbù", "yìběn", "yìbàn", "yìshēng", "yìhuìr", "yìzhǒng", "yìxià", "yìzuò", "yìbèizi", "yìháng", "yìqún", "yìduī", "yìliǎng", "yìpán", "yìlù", "yìtǐhuà", "yíyàng", "yìfú", "yìtiáo", "yìzhāng", "yìwǎn", "yìbēi", "yìpī", "yìdiǎnr", "yìfēn", "yìmiǎo", "yìkè", "yìyuè", "yìzhōu", "yìlái"];
-  const badYi = [];
   /* SUA v266 W6: loai 2 false positive cua "yìlù" — "huíyìlù" (回忆录, 忆 von
      la yì) va "yìlùn" (议论, 议 von la yì), khong phai 一路. Chi loai dung 2
      chuoi pinyin nguyen ven nay; 一路 that van bi bat. */
   /* SUA v331 P12-1: them 4 chuoi nguyen ven co yì la thanh goc cua 易/意/绎 (pypinyin 0.56.0), khong phai 一 viet sai thanh — chi loai dung 4 chuoi nay. */
-  zhPy.forEach(function (s) { if (s === "huíyìlù" || s === "yìlùn" || s === "róngyìfēnxīn" || s === "guòyìbùqù" || s === "luòyìbùjué" || s === "yìxiàng") return; BAD_YI.forEach(function (b) { if (s.indexOf(b) >= 0 && badYi.indexOf(b) < 0) badYi.push(b + " in: " + s.slice(0, 60)); }); });
-  check("N9b truong pinyin ZH: 0 dang 一 viet sai thanh (yì/yí noi)", badYi.length === 0, badYi.slice(0, 3).join(" | "));
+  /* SUA 01/01 v336: nhu N9a — tach N9b thanh van xuoi 0 dang (N9b) + tu vung dung
+     4 dang (N9b2: yìbǎi, yìpán, yìshēng, yìtǐhuà; dem that bang probe_v168_n9.js:
+     nen v335 = 0 dang, ban ap = 4 dang, van xuoi = 0 dang). */
+  function yiPatterns(arr) {
+    const out = [];
+    arr.forEach(function (s) { if (s === "huíyìlù" || s === "yìlùn" || s === "róngyìfēnxīn" || s === "guòyìbùqù" || s === "luòyìbùjué" || s === "yìxiàng") return; BAD_YI.forEach(function (b) { if (s.indexOf(b) >= 0 && out.indexOf(b) < 0) out.push(b); }); });
+    return out;
+  }
+  const badYiProse = yiPatterns(zhPyProse);
+  const badYiVocab = yiPatterns(zhPyVocab).sort();
+  check("N9b van xuoi (ZH_READING + ZH_LISTENING): 0 dang 一 viet theo bien dieu (yì/yí); SUA 01/01 v336: the tu vung viet yí/yì — xem N9b2", badYiProse.length === 0, badYiProse.slice(0, 3).join(" | "));
+  check("N9b2 the tu vung viet theo bien dieu: 4 dang 一 (yìbǎi, yìpán, yìshēng, yìtǐhuà) (SUA 01/01 v336)", JSON.stringify(badYiVocab) === JSON.stringify(["yìbǎi", "yìpán", "yìshēng", "yìtǐhuà"]), badYiVocab.join(" | "));
   check("N9c truong pinyin ZH van co dang viet dung: 'bù huì' + 'yī'", zhPy.some(function (s) { return s.indexOf("bù huì") >= 0; }) && zhPy.some(function (s) { return s.indexOf("yī") >= 0; }), "pyCount=" + zhPy.length);
   /* SUA v331 P12-2: khoa quy tac V一V -> yi (thanh nhe, viet khong dau).
      Ten check la N9h vi N9f/N9g da co san o cuoi file (chay chan doan ZH).
@@ -275,7 +291,7 @@ function tpWordMap() {
     await sleep(80);
   }
   check("N9d mo duoc buoc pinyin 3 (bo qua 0-2 bang nut that)", ev("curLesson && curLesson.type") === "zhPh" && ev("curLesson.idx") === 3, "cur=" + JSON.stringify(ev("curLesson && {t:curLesson.type,i:curLesson.idx}")));
-  check("N9e quy tac buoc 3 day viet thanh goc + chi doc moi doi thanh (bù huì doc bú huì; yī gè doc yí gè)", appText().indexOf("thanh gốc") >= 0 && appText().indexOf("bù huì") >= 0 && appText().indexOf("đọc bú huì") >= 0 && appText().indexOf("yī gè") >= 0 && appText().indexOf("đọc yí gè") >= 0, appText().slice(0, 200));
+  check("N9e quy tac buoc 3 theo quy uoc moi v336 (the tu vung viet theo bien dieu; van xuoi viet thanh goc) (bú huì; yí gè) (SUA 01/01 v336)", appText().indexOf("thanh gốc") >= 0 && appText().indexOf("thẻ từ vựng viết theo biến điệu") >= 0 && appText().indexOf("bú huì") >= 0 && appText().indexOf("yí gè") >= 0, appText().slice(0, 200));
 
   // ================= N10 — zhPinyinParts: y/w khong phai thanh mau =================
   check("N10a ZH_INITIALS chi 21 thanh mau that, khong y/w", ev("ZH_INITIALS.length") === 21 && ev("ZH_INITIALS.indexOf('y')") < 0 && ev("ZH_INITIALS.indexOf('w')") < 0, JSON.stringify(ev("ZH_INITIALS")));

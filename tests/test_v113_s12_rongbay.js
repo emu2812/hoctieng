@@ -178,20 +178,31 @@ function q(w, sel) { return w.document.querySelector(sel); }
     "pill 2 dòng (v267 S-1)");
 
   /* ---- Chạy khung hình thật để ghi lệnh vẽ ---- */
-  stub.calls.length = 0;
-  await sleep(1600);
-  const calls = stub.calls.slice();
+  const laneYs = [H * 0.20, H * 0.48, H * 0.72];
+  function nearLane(y) {
+    for (let i = 0; i < 3; i++) if (y >= laneYs[i] - 12 && y <= laneYs[i] + 40) return i;
+    return -1;
+  }
+  /* SUA 01/01 v336 GA-fix: ghi lai toi da 3 lan (moi lan 1600ms) neu chua bat
+     duoc chu tren may lan duoi — cua so ghi phu thuoc pha song may ngau nhien
+     (song moi: 3 may tu + 35% may giong khong chu; may moi xuat hien o x~1.2
+     ngoai man hinh roi moi troi vao): GA vong 1 ghi 0 chu lan 2 (c4 FAIL, khong
+     co detail) trong khi local 10/10 lan deu co (y~549-564). Chi ghi lai khi
+     MAU RONG; neu sau 3 lan van khong co chu thi c4 van FAIL that (khong lam
+     nhe check) — theo dung mau retry cua muc (d) trong test nay. */
+  let calls = [];
+  for (let rec = 0; rec < 3; rec++) {
+    stub.calls.length = 0;
+    await sleep(1600);
+    calls = stub.calls.slice();
+    if (calls.some(function (c) { return c.op === "fillText" && nearLane(c.y) === 2 && c.size >= 18; })) break;
+  }
   /* Tách khung theo clearRect (mỗi frame vẽ 1 lần). */
   const frames = [[]];
   calls.forEach(function (c) { if (c.op === "clearRect") frames.push([]); else frames[frames.length - 1].push(c); });
   const liveFrames = frames.filter(function (f) { return f.length > 0; });
   check("render: có khung hình canvas ghi được (stub ctx)", liveFrames.length >= 1, "frames=" + liveFrames.length + " calls=" + calls.length);
   const cg = w.G71.cloudGeom(W, H);
-  const laneYs = [H * 0.20, H * 0.48, H * 0.72];
-  function nearLane(y) {
-    for (let i = 0; i < 3; i++) if (y >= laneYs[i] - 12 && y <= laneYs[i] + 40) return i;
-    return -1;
-  }
   /* Chữ trên mây = fillText gần tâm làn, cỡ >= 18 (mây từ 18px, mục tiêu
      24px; ★/pill/banner nằm ngoài cửa sổ làn hoặc cỡ nhỏ hơn). Không lọc
      theo kho từ vì từ mục tiêu dài có thể ngắt 2 dòng (mỗi dòng là mảnh). */
