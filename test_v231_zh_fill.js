@@ -67,8 +67,8 @@ function gfPyForms(p) {
 }
 
 /* (A) Cache + chuoi cam. */
-check("A1 sw.js CACHE_VERSION = ielts-cache-v348; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", /var CACHE_VERSION = "ielts-cache-v348"/.test(swSrc));
-check("A2 sw.js chi co 1 ten cache v348 (khong con v304); SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v348/g) || []).length === 1);
+check("A1 sw.js CACHE_VERSION = ielts-cache-v349; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349", /var CACHE_VERSION = "ielts-cache-v349"/.test(swSrc));
+check("A2 sw.js chi co 1 ten cache v349 (khong con v304); SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349", (swSrc.match(/ielts-cache-v304/g) || []).length === 0 && (swSrc.match(/ielts-cache-v349/g) || []).length === 1);
 check("A3 khong co chuoi cam Wav2Vec2", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0 && (contentNewSrc.match(/Wav2Vec2/g) || []).length === 0);
 
 const w = makeWindow(path.join(DIR, "content-new.js"));
@@ -115,7 +115,7 @@ gflCards.forEach(({ setIdx, c }) => {
     /* SUA 23/11 v243: chuan hoa dau nhay cong (GF) / thang (the) truoc khi so; ngoai le 1 muc GF ghi sai dau da sua dung co can cu (SUA 28/12 v322: 背包 da sua theo GF, chi con 薪水). */
     const normQ = s => String(s).replace(/[\s∥]+/g, "").replace(/[’‘]/g, "'");
     const pys = gfEntries.flatMap(e => gfPyForms(e[1]).map(normQ));
-    const PY_FIX_V243 = { "薪水": "xīnshuǐ", "一会儿": "yīhuìr", "一下儿": "yīxiàr" }; /* SUA 28/12 v322 S1-ZH2: bo 背包 khoi ngoai le — web da sua bèibāo -> bēibāo, khop GF; GF ghi xīnshui; tu dien + the anh em: xīnshuǐ; SUA v268 I-1d: GF ghi 一会儿 yíhuìr / 一下儿 yíxiàr theo bien dieu, runtime viet thanh goc yīhuìr/yīxiàr theo luat parent */
+    const PY_FIX_V243 = { "薪水": "xīnshuǐ", "一会儿": "yíhuìr", "一下儿": "yíxiàr" }; /* SUA 28/12 v322 S1-ZH2: bo 背包 khoi ngoai le — web da sua bèibāo -> bēibāo, khop GF; GF ghi xīnshui; tu dien + the anh em: xīnshuǐ; SUA v268 I-1d: GF ghi 一会儿 yíhuìr / 一下儿 yíxiàr theo bien dieu, runtime viet thanh goc yīhuìr/yīxiàr theo luat parent; SUA 01/01 v336: fix-zh v2 — runtime nay viet theo bien dieu yíhuìr/yíxiàr (khop GF), map doi theo */
     if (!pys.includes(normQ(c.pinyin)) && PY_FIX_V243[c.han] !== c.pinyin) badPy.push(setIdx + ":" + c.han + " " + c.pinyin + " != GF " + JSON.stringify(pys));
   }
   /* SUA 23/11 v243: ngoai le 过 guo — tro tu kinh nghiem, thanh nhe, khong dau thanh (GF L2). */

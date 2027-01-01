@@ -102,17 +102,17 @@ const EXPECT_TOPICS = [
   "HSK1 — Địa điểm và đời sống", "HSK1 — Tính chất và cảm nhận", "HSK1 — Số lượng và so sánh",
   "HSK1 — Đời sống hằng ngày"];
 const PINYIN_SPOT = {
-  "多少": "duōshao", "还是": "háishi", "身上": "shēnshang", "一起": "yīqǐ",
-  "一块儿": "yīkuàir", "没事儿": "méishìr", "玩儿": "wánr", "一边": "yībiān",
-  "旁边": "pángbian", "告诉": "gàosu", "觉得": "juéde", "先生": "xiānsheng",
+  "多少": "duōshao", "还是": "háishi", "身上": "shēnshang", "一起": "yìqǐ",
+  "一块儿": "yíkuàir", "没事儿": "méishìr", "玩儿": "wánr", "一边": "yìbiān",
+  "旁边": "pángbiān", "告诉": "gàosu", "觉得": "juéde", "先生": "xiānsheng",
 "这里": "zhèlǐ", "地方": "dìfang", "中间": "zhōngjiān",
-  "一半": "yībàn", "有时候": "yǒushíhou", "过": "guò", "好玩儿": "hǎowánr",
-  "真的": "zhēnde", "不大": "bùdà", "东西": "dōngxi", "一点儿": "yīdiǎnr"
+  "一半": "yíbàn", "有时候": "yǒushíhou", "过": "guò", "好玩儿": "hǎowánr",
+  "真的": "zhēnde", "不大": "búdà", "东西": "dōngxi", "一点儿": "yìdiǎnr"
 };
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v348; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", swSrc.indexOf('"ielts-cache-v348"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v349; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349", swSrc.indexOf('"ielts-cache-v349"') >= 0);
   check("A2 không còn ielts-cache-v218 trong sw.js", swSrc.indexOf("ielts-cache-v218") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
@@ -184,7 +184,7 @@ const ownCards = []; NEW.forEach(s => { const cs = s.cards || []; const n243 = V
   check("D5 280 từ mới không trùng kho cũ (dedup v216)", dupOld.length === 0, dupOld.join(","));
   const byHan = {}; newCards.forEach(c => byHan[c.han] = c);
   const badPin = Object.entries(PINYIN_SPOT).filter(([h, p]) => !byHan[h] || byHan[h].pinyin !== p);
-  check("D6 pinyin đúng quy tắc (thanh nhẹ/nhi hóa/thanh gốc) ở 23 từ soi", badPin.length === 0, badPin.map(([h, p]) => h + " got " + (byHan[h] && byHan[h].pinyin) + " want " + p).join("; "));
+  check("D6 pinyin đúng quy tắc (thanh nhẹ/nhi hóa/thanh gốc) ở 23 từ soi; SUA 01/01 v336: fix-zh v2 — 7 tu viet theo bien dieu (yí/yì/bú) thay thanh goc", badPin.length === 0, badPin.map(([h, p]) => h + " got " + (byHan[h] && byHan[h].pinyin) + " want " + p).join("; "));
   const guo = byHan["过"];
   check("D7 过 err nhắc đọc nhẹ guo khi làm trợ từ", guo && guo.err.includes("guo"), guo && guo.err);
   const sk = byHan["上课"];

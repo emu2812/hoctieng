@@ -123,18 +123,18 @@ const EXPECT_TOPICS = [
 const EXPECT_COUNTS = [22,22,21,22,23,22,24,21,23,22,24,21,21,20,22,22,21,20,20,20,26,22,21,22,21,25,21,20,20,21,21,23,24,22,20,21,20,20,22,20,20,20,4]; /* SUA 23/11 v243: bo moi nhan them the doi chieu nghia GF */
 const PINYIN_SPOT = {
   "从而": "cóng'ér", "因而": "yīn'ér", "偶尔": "ǒu'ěr", "差点儿": "chàdiǎnr",
-  "差一点儿": "chàyīdiǎnr", "恋爱": "liàn'ài", "忍不住": "rěnbuzhù" /* SUA 25/12 v318 GA-fix: rěnbùzhù -> rěnbuzhù theo GF 0025-2021 (audit neutralDiff: 不 thanh nhẹ; GHI ĐÈ pin v266 N9 cũ viết thanh gốc bù) */, "舍不得": "shěbude",
-  "厉害": "lìhai", "一流": "yīliú", "大伙儿": "dàhuǒr", "酸甜苦辣": "suāntiánkǔlà",
+  "差一点儿": "chàyìdiǎnr", "恋爱": "liàn'ài", "忍不住": "rěnbuzhù" /* SUA 25/12 v318 GA-fix: rěnbùzhù -> rěnbuzhù theo GF 0025-2021 (audit neutralDiff: 不 thanh nhẹ; GHI ĐÈ pin v266 N9 cũ viết thanh gốc bù) */, "舍不得": "shěbude",
+  "厉害": "lìhai", "一流": "yìliú", "大伙儿": "dàhuǒr", "酸甜苦辣": "suāntiánkǔlà",
   "治安": "zhì'ān", "两岸": "liǎng'àn", "小偷儿": "xiǎotōur", "胡同儿": "hútòngr",
   "咳": "hāi", "模样": "múyàng", "得了": "déle", "完了": "wánle",
   "用不着": "yòngbuzháo", "不得了": "bùdéliǎo", "弹": "dàn", "挣": "zhēng",
-  "情形": "qíngxing" /* SUA 25/12 v318 GA-fix: qíngxíng -> qíngxing theo GF 0025-2021 (audit neutralDiff: 形 thanh nhẹ) */, "一辈子": "yībèizi", "一口气": "yīkǒuqì", "一下子": "yīxiàzi",
-  "一身": "yīshēn", "一句话": "yījùhuà"
+  "情形": "qíngxing" /* SUA 25/12 v318 GA-fix: qíngxíng -> qíngxing theo GF 0025-2021 (audit neutralDiff: 形 thanh nhẹ) */, "一辈子": "yíbèizi", "一口气": "yìkǒuqì", "一下子": "yíxiàzi",
+  "一身": "yìshēn", "一句话": "yíjùhuà"
 };
 
 (async () => {
   console.log("\n== A: cache + chuỗi cấm ==");
-  check("A1 sw.js CACHE_VERSION = ielts-cache-v348; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", swSrc.indexOf('"ielts-cache-v348"') >= 0);
+  check("A1 sw.js CACHE_VERSION = ielts-cache-v349; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349", swSrc.indexOf('"ielts-cache-v349"') >= 0);
   check("A2 không còn ielts-cache-v223 trong sw.js", swSrc.indexOf("ielts-cache-v223") < 0);
   const noW2v = ["index.html", "sw.js", "content.js", "content-new.js"].every(f => fs.readFileSync(path.join(DIR, f), "utf8").indexOf("Wav2Vec2") < 0);
   check("A3 chuỗi cấm Wav2Vec2 = 0 trong 4 file (index/sw/content/content-new)", noW2v);
@@ -205,7 +205,7 @@ const ownCards = []; NEW.forEach(s => { const cs = s.cards || []; const n243 = V
   const byHan = {}; newCards.forEach(c => byHan[c.han] = c);
   const pinOf = (h) => (byHan[h] || {}).pinyin;
   const badPin = Object.entries(PINYIN_SPOT).filter(([h, p]) => pinOf(h) !== p);
-  check("D6 pinyin đúng ở " + Object.keys(PINYIN_SPOT).length + " từ soi (đều là từ mới v223; SUA 25/12 v318 GA-fix: 忍不住 rěnbùzhù + 情形 qíngxing theo GF 0025-2021, ghi đè pin v266 N9 cũ)", badPin.length === 0, badPin.map(([h, p]) => h + " got " + pinOf(h) + " want " + p).join("; "));
+  check("D6 pinyin đúng ở " + Object.keys(PINYIN_SPOT).length + " từ soi (đều là từ mới v223; SUA 25/12 v318 GA-fix: 忍不住 rěnbùzhù + 情形 qíngxing theo GF 0025-2021, ghi đè pin v266 N9 cũ); SUA 01/01 v336: fix-zh v2 — 7 tu viet theo bien dieu (yí/yì) thay thanh goc", badPin.length === 0, badPin.map(([h, p]) => h + " got " + pinOf(h) + " want " + p).join("; "));
   const ke = byHan["咳"], my = byHan["模样"];
   check("D7 咳 hāi thán từ (không phải ké 'ho') + 模样 múyàng (không phải móyàng)", ke && ke.pinyin === "hāi" && my && my.pinyin === "múyàng", [ke && ke.pinyin, my && my.pinyin].join(" / "));
   const za = byHan["治安"], la = byHan["两岸"];

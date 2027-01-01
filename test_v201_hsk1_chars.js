@@ -333,6 +333,15 @@ const V334_PAIRS = V334_FIX.pairs.map(function (p, i) { return [p[0], p[1], V334
    proof: strip file da ap -> byte-identical voi file v334). Dung cho stripV335. */
 const V335_FIX = JSON.parse(fs.readFileSync(path.join(DIR, "v335_fix_v201.json"), "utf8"));
 const V335_PAIRS = V335_FIX.pairs.map(function (p, i) { return [p[0], p[1], V335_FIX.counts[i]]; });
+/* SUA 01/01 v336: + V336_FIX (v336_fix_v201.json, 249 cap dong / 329 dong doi:
+   fix-zh v2 ve dang v335 — 224 dong pinyin the + 89 duoi note + bai quy tac
+   sandhi + quiz B4 + note ngu phap; sinh tu scratch-v336/apply/
+   build_v336_strip_map.js — khong go tay; doi chieu tung cap voi file that
+   (moi new dung `cnt` lan trong file v336, 0 lan trong file v335; moi old dung
+   `cnt` lan trong file v335, 0 lan trong file v336; proof: strip file da ap
+   -> byte-identical voi file v335). Dung cho stripV336. */
+const V336_FIX = JSON.parse(fs.readFileSync(path.join(DIR, "v336_fix_v201.json"), "utf8"));
+const V336_PAIRS = V336_FIX.pairs.map(function (p, i) { return [p[0], p[1], V336_FIX.counts[i]]; });
 const mergeLog = JSON.parse(fs.readFileSync(path.join(DIR, "hsk6_merge_log.json"), "utf8"));
 /* SUA 09/12 v287 (v202): tap note L14 (1.617 note "Phân biệt: ", op note trong l14_edits_v287.json) de strip
    dung ghi chu append vao use — ca dang tho (") va dang escape (\") trong dong rest (6 note co dau "). */
@@ -2113,7 +2122,40 @@ const stripV335 = (lines) => {
   return txt.split("\n");
 };
 
-const bl202 = stripV264(stripV330Bak(stripV248zhVideos(stripV255(stripV244(stripV214Bak(stripV216Bak(stripV335(backup202txt.split("\n")))))))), cl202 = stripV264(stripV248zhVideos(stripV252(stripV255(stripV244(stripV242(stripV237(stripV236(stripV235(stripV226(stripV225(stripV329(stripV330(stripV327(stripV218(stripV213(stripV212ins(stripV210ins(stripV208ins(stripV207ins(stripV204ins(stripV203(stripV214Cur(stripV331(stripV216Cur(stripV318CEFRJ(stripV231Fill(stripV335(cnSrc.split("\n"))))))))))))))))))))))))))))));
+/* SUA 01/01 v336: + stripV336 — chuan hoa fix-zh v2 ve dang v335.
+   fix-zh v2 chi sua noi dung trong dong (pinyin the, duoi note, bai quy tac,
+   quiz B4, note ngu phap), khong serialize lai array, khong chen/xoa dong
+   (ca 2 file 303.952 dong) — 249 cap dong / 329 dong doi. Cap vang mat thi
+   BO QUA (theo mau stripV335). Tong thay ky vong: 0 o phia backup (no-op —
+   da kiem: khong chuoi new nao trong 249 cap co trong file v335) hoac 329
+   o phia current. Thay theo thu tu dai -> ngan nhu proof cua builder
+   (build_v336_strip_map.js).
+   DAT O DAY (trong cung chuoi pre-chain dong 2116, TRONG CUNG stripV335),
+   theo dung mau v335: stripV336 chay TRUOC stripV335 — de moi strip sau
+   thay dung text v335. Loi goi stripV336 trong chuoi dong 5220 (ngoai
+   stripV335) luc do la no-op — giu lam luoi an toan neu thu tu pre-chain
+   doi. Quiz B4 dang thu ba ("Theo quy uoc cua web nay...") duoc stripV336
+   dua ve dang cu GB/T nen V286_QMAP (cu -> trung gian) van dung, khong can
+   sua QMAP. */
+const stripV336 = (lines) => {
+  let txt = lines.join("\n");
+  let n = 0;
+  const pending = [];
+  for (const [nw, old, cnt] of V336_PAIRS) {
+    const c = txt.split(nw).length - 1;
+    if (c === 0) continue; // vang mat: bo qua (phia backup)
+    if (c !== cnt) throw new Error("stripV336: " + nw.slice(0, 50) + " tim thay " + c + ", ky vong " + cnt);
+    pending.push([nw, old]);
+    n += c;
+  }
+  if (n === 0) return lines; // phia backup: khong co dang moi
+  if (n !== 329) throw new Error("stripV336: tong thay " + n + ", ky vong 329 hoac 0 (phia backup)");
+  pending.sort((a, b) => b[0].length - a[0].length); // dai -> ngan, nhu proof cua builder
+  for (const [nw, old] of pending) txt = txt.split(nw).join(old);
+  return txt.split("\n");
+};
+
+const bl202 = stripV264(stripV330Bak(stripV248zhVideos(stripV255(stripV244(stripV214Bak(stripV216Bak(stripV335(stripV336(backup202txt.split("\n")))))))))), cl202 = stripV264(stripV248zhVideos(stripV252(stripV255(stripV244(stripV242(stripV237(stripV236(stripV235(stripV226(stripV225(stripV329(stripV330(stripV327(stripV218(stripV213(stripV212ins(stripV210ins(stripV208ins(stripV207ins(stripV204ins(stripV203(stripV214Cur(stripV331(stripV216Cur(stripV318CEFRJ(stripV231Fill(stripV335(stripV336(cnSrc.split("\n"))))))))))))))))))))))))))))));
 /* SUA 26/11 v257: 8 muc ngu phap TC bi FIX/lam day (5 SAI idx 23/24/25/32/33 +
    3 muc lam day idx 1/3/8 — noi dung da kiem o probe v257 test_v257_tc_grammar.js
    25/0). Loai theo DANH TINH muc (name), khong theo so dong; ten chi xuat hien
@@ -5217,7 +5259,7 @@ const stripV315F5b = (lines) => {
   return txt.split("\n");
 };
 
-const bl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV334(stripV333(stripV315P2(stripV335(bl202))))))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268))), cl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV334(stripV333(stripV315P2(stripV335(cl202))))))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268)));
+const bl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV334(stripV333(stripV315P2(stripV335(stripV336(bl202)))))))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268))), cl202n = normWaves(stripV285(stripV274(stripV270(stripV269(stripV268(stripV267(stripV266(stripV265(stripV263(stripV262(stripV261(stripV260(stripV259(stripV257(stripV256(stripV273(stripV272(stripV271(stripV276(stripV277(stripV278(stripV279(stripV281(stripV282(stripV283(stripV284(stripV326L6(stripV317L5(stripV315(stripV305(stripV289(stripV290(stripV291(stripV293(stripV294(stripV300(stripV301(stripV306(stripV315F5c(stripV315F5b(stripV334(stripV333(stripV315P2(stripV335(stripV336(cl202)))))))))))))))))))))))))), normKey268), normKey268), normKey268), normKey268))))))))))), normKey268), normKey268), normKey268), normKey268)));
 /* SUA 20/12 v308 Dot B (G4): boc stripV308 NGOAI CUNG — go noi dung Dot A + khoi VIDEO_GUIDE cua G4; tren BAK no-op. */
 /* SUA 21/12 v311: boc stripV311 NGOAI CUNG (ngoai stripV310) — xem header stripV311. */
 
@@ -5648,7 +5690,7 @@ t = appTxt(w);
 check("ZH kiểm tra nhanh set 36 hiện tổng /24 (SUA 23/11 v243: +1 the; SUA 21/11 v231: bo cu 38 -> bo moi 36 sau gop v230)", t.includes("/24"));
 
 /* ---- (f)+(g) cache + chuỗi cấm ---- */
-check("sw.js cache v348 (SUA 30/12 v328: pin v340->v341 (theo sw.js main, QT-36); SUA v268: bump cache v267 -> v268; SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263); SUA 04/12 v281: cache v280->v281; SUA 05/12 v282: cache v281->v282; SUA 05/12 v283: cache v282->v283; SUA 05/12 v284: cache v283->v284; SUA 11/12 v294: cache v293->v294; SUA 29/12 v326: pin v338->v339 (theo sw.js main, QT-36); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348", swSrc.includes("ielts-cache-v348"), "");
+check("sw.js cache v349 (SUA 30/12 v328: pin v340->v341 (theo sw.js main, QT-36); SUA v268: bump cache v267 -> v268; SUA v205: bump cache v204 -> v205; SUA 20/11 v226: bump cache v225 -> v226; SUA 27/11 v263: bump cache v262 -> v263); SUA 04/12 v281: cache v280->v281; SUA 05/12 v282: cache v281->v282; SUA 05/12 v283: cache v282->v283; SUA 05/12 v284: cache v283->v284; SUA 11/12 v294: cache v293->v294; SUA 29/12 v326: pin v338->v339 (theo sw.js main, QT-36); SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349", swSrc.includes("ielts-cache-v349"), "");
 check("Wav2Vec2 = 0 (index)", (htmlSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (content-new)", (cnSrc.match(/Wav2Vec2/g) || []).length === 0);
 check("Wav2Vec2 = 0 (sw)", (swSrc.match(/Wav2Vec2/g) || []).length === 0);
