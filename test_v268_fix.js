@@ -43,7 +43,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // ---------- 0. Nguồn: không chuỗi cấm, cache v268 ----------
 check("0.1 khong co chuoi cam Wav2Vec2", !htmlSrc.includes("Wav2Vec2") && !cnSrc.includes("Wav2Vec2") && !contentSrc.includes("Wav2Vec2"));
-check("0.2 sw.js cache v349; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349", swSrc.includes('CACHE_VERSION = "ielts-cache-v349"'));
+check("0.2 sw.js cache v350; SUA 30/12 v328: bump pin v340->v341; SUA 11/12 v294: cache v293->v294; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350", swSrc.includes('CACHE_VERSION = "ielts-cache-v350"'));
 check("0.3 khong con 'cho nang cap' (V17)", (htmlSrc.split("chờ nâng cấp").length - 1) === 0 && (cnSrc.split("chờ nâng cấp").length - 1) === 0,
   "html=" + (htmlSrc.split("chờ nâng cấp").length - 1) + " cn=" + (cnSrc.split("chờ nâng cấp").length - 1));
 check("0.4 aiMode skill x4 (V16)", (htmlSrc.split('aiMode:"skill"').length - 1) + (htmlSrc.split("aiMode: 'skill'").length - 1) + (htmlSrc.split('aiMode: "skill"').length - 1) === 4,

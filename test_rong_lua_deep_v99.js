@@ -48,7 +48,7 @@ catch (e) { evalOk = false; evalErr = e.message; }
 check("app + 6 file g71 nạp được (eval sạch)", evalOk, evalErr);
 const RL = w.G71RongLua, L = RL && RL.logic, G71 = w.G71;
 check("G71RongLua + logic + 5 vùng tồn tại", !!RL && !!L && Array.isArray(RL.regions) && RL.regions.length === 5);
-check("sw.js CACHE_VERSION đã lên ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349", swSrc.includes('CACHE_VERSION = "ielts-cache-v349"'));
+check("sw.js CACHE_VERSION đã lên ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350", swSrc.includes('CACHE_VERSION = "ielts-cache-v350"'));
 
 /* ---- ctx ghi (recording stub): jsdom không có canvas 2D nên ghi lại mọi
    lệnh vẽ để kiểm nền + thời tiết + thẻ quái bằng hình ảnh thật (lệnh vẽ). ---- */
@@ -273,8 +273,8 @@ function countCalls(ctx, kind) { return ctx.calls.filter(function (c) { return c
   const tpPh = JSON.parse(tpPhrase);
   check("SUA 31/12 v332: bo cu 10293/10373->10298/10378 do +5 the A12 vao bo cu (phrase +5, withEx +5); SUA 29/12 v324: TP bộ cũ (0–459) phủ câu ví dụ 10298/10378 (phraseFor thật, ex ≥2 từ)",
     tpPh.old === "10378/10298/10378", "cũ tot/phrase/withEx = " + tpPh.old);
-  check("SUA 29/12 v324: TP 79 bộ mới (460–538) đúng 3890 thẻ và 0 thẻ có ex (chưa có ví dụ, bổ sung sau)",
-    tpPh.nw === "3890/0/0", "mới tot/phrase/withEx = " + tpPh.nw);
+  check("SUA 01/01 v337: TP 79 bộ mới (460–538) đúng 3892 thẻ (3.890 + 고/로맨틱하다), 3892 thẻ có ex, phraseFor tach duoc 3892; SUA 29/12 v324: TP 79 bộ mới (460–538) đúng 3890 thẻ và 0 thẻ có ex (chưa có ví dụ, bổ sung sau)",
+    tpPh.nw === "3892/3892/3892", "mới tot/phrase/withEx = " + tpPh.nw);
   /* ZH: một cụm tách được thật — các đoạn đều có pinyin tra từ kho. */
   const zhEx = w.eval("(function(){ state.track = 'zh'; var pool = G71.pool();"
     + " for (var i = 0; i < pool.length; i++) { var ph = null;"
