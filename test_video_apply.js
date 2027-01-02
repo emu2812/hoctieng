@@ -57,7 +57,7 @@ const EXPECT = {
   "gramOld:4": ["2jRQNC-243o", 0, 131], "gramOld:45": ["g-mZPcZfq_E", 0, 144],
   "gramOld:46": ["ygcboZ7Jpvs", 0, 240], "gramOld:61": ["UJ1fXlDdauA", 0, 347],
   "gramOld:62": ["temh6BgOUDY", 0, 164], "gramOld:83": ["AwUdcUax8Wo", 0, 367],
-  "gramOld:44": ["SpoCci0wSAc", 0, 1297]
+  "gramOld:44": ["SpoCci0wSAc", 0, 999.6] /* SUA 02/01 v341: end 1297 -> 999.6, moc cuoi that 999.6s (audit video 30/12) */
 };
 Object.keys(EXPECT).forEach(function (k) {
   const e = EXPECT[k], v = o.data[k];

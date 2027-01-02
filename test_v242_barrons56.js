@@ -165,9 +165,9 @@ console.log("\n== E: cache v242 ==");
 {
   const swSrc = fs.readFileSync(DIR + "/sw.js", "utf8");
   const cnSrc = fs.readFileSync(DIR + "/content-new.js", "utf8");
-  const nV268 = (swSrc.match(/ielts-cache-v351/g) || []).length;
+  const nV268 = (swSrc.match(/ielts-cache-v352/g) || []).length;
   const nV267 = (swSrc.match(/ielts-cache-v304/g) || []).length;
-  check("E1 sw.js CACHE_VERSION = ielts-cache-v333 (phu dinh an toan: v280 === 0 && v281 === 1) (SUA 23/11 v245: am phu dinh v244->v245 theo bai hoc v228; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351", swSrc.includes('"ielts-cache-v351"') && nV267 === 0 && nV268 === 1, "v280=" + nV267 + " v281=" + nV268);
+  check("E1 sw.js CACHE_VERSION = ielts-cache-v333 (phu dinh an toan: v280 === 0 && v281 === 1) (SUA 23/11 v245: am phu dinh v244->v245 theo bai hoc v228; SUA 29/11 v268: am phu dinh v267->v268); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352", swSrc.includes('"ielts-cache-v352"') && nV267 === 0 && nV268 === 1, "v280=" + nV267 + " v281=" + nV268);
   check("E2 sw.js comment v242 ghi ro Barron's 600 + 4 bo moi", swSrc.includes("Barron's 600") && swSrc.includes("v374-v377"));
   check("E3 content-new.js co 4 bo 'Barron's 600 — Bổ sung'", EXPECT_TOPICS.every(t => cnSrc.includes(t)));
 }
