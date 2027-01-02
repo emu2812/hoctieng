@@ -822,6 +822,19 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
      trượt oan). Trọng âm phụ (ˌ) không chấm được bằng kênh này. */
   var GATE_STRESS_FAIL = 0.05;
   var GATE_STRESS_HINT = 0.20;
+  /* v346 (B) GỢI Ý nối âm EN/TC (thí nghiệm hiệu chuẩn REPORT_EXP_LINKING.md):
+     gap = từ sau.start − từ trước.end (giây) ở cặp đủ điều kiện (C+V hoặc
+     V+V trong cùng nhóm ý, không qua dấu câu). Số liệu thật trên WASM 1.3.0
+     live, 51 cặp × 3 điều kiện: đọc liền median 0,04 / p90 0,08 / max 0,18;
+     đọc rời từng từ min 0,18 / median 0,32 / p90 0,48. Ngưỡng 0,15 s: bắt
+     51/51 đọc rời (100%), báo oan 2/51 đọc liền (3,9%, cả hai đều V+V:
+     "wore a" 0,18, "new era" 0,16). C+V tách hoàn hảo (liền max 0,06 vs
+     rời min 0,22). Chỉ GỢI Ý, không trừ điểm, không tính trượt (chỉ 1 giọng
+     TTS — chưa đủ để làm cổng; xem hạn chế trong báo cáo). Gap thô, KHÔNG
+     chuẩn hóa theo tốc độ nói (chuẩn hóa tách kém hơn: r = 0,19). Tối đa
+     3 gợi ý mỗi câu, lấy gap lớn nhất trước. */
+  var GATE_LINKING_GAP = 0.15; /* gap > 0,15 s ở cặp eligible -> gợi ý nối âm */
+  var GATE_LINKING_MAX_HINTS = 3; /* tối đa 3 gợi ý mỗi câu */
   /* v293 cổng pro_score EN/TC (REPORT_PROSCORE.md §0, agent A3): TRƯỢT nếu bất kỳ
      âm vị nào có phone score chuẩn hoá < 0,65, bổ sung dạng OR vào cổng prob v3
      (đơn điệu: ai trượt v3 vẫn trượt). Đo: speechocean sót 36,4%->21,9% (FA
@@ -1339,6 +1352,10 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
         }
       }
     }
+    /* v346 (B): gợi ý nối âm — chỉ EN/TC, chỉ màn câu, chỉ gợi ý (không trừ
+       điểm, không tính trượt). Thiếu target/key/start-end -> mảng rỗng. */
+    var linkingHints = [];
+    try { linkingHints = pronLinkingHints(result, opts && opts.target, lang, opts) || []; } catch (eL) { linkingHints = []; }
     if (worstWord) reasons.push("từ “" + worstWord.text + "” chưa đúng (" + pct(worstWord.prob) + ")");
     if (worstPhone) reasons.push("âm /" + dispPhone(worstPhone.ipa) + "/ trong “" + worstPhone.word + "” chưa đúng (" + pct(worstPhone.prob) + ")");
     if (worstTone) reasons.push("thanh điệu “" + worstTone.text + "” chưa đúng (cần thanh " + worstTone.expected + ", nghe chưa rõ " + pct(worstTone.prob) + ")");
@@ -1355,7 +1372,7 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
       || (worstTone ? reasons.filter(function (r) { return r.indexOf("thanh điệu") === 0; })[0] : null)
       || (worstStress ? reasons.filter(function (r) { return r.indexOf("trọng âm") === 0; })[0] : null) || outReasons[0] || "";
     var mainKind = scoreReason ? "score" : (worstPhone ? "phone" : (worstTone ? "tone" : (worstStress ? "stress" : (worstWord ? "word" : (reasons.length ? "total" : "")))));
-    return { passed: reasons.length === 0, reasons: outReasons, toneHints: toneHints, stressHints: stressHints, mainReason: mainReason, mainKind: mainKind,
+    return { passed: reasons.length === 0, reasons: outReasons, toneHints: toneHints, stressHints: stressHints, linkingHints: linkingHints, mainReason: mainReason, mainKind: mainKind,
       worstWord: worstWord ? { text: worstWord.text, prob: worstWord.prob } : null,
       worstPhone: worstPhone, worstTone: worstTone, worstStress: worstStress, worstScore: worstScore, total: total };
   }
@@ -1958,23 +1975,30 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
     if (reason && reason.kind === "intonation") {
       return "Ngữ điệu câu này chưa được chấm — máy mới chấm từng âm. Bạn cứ đọc theo mẫu, không tính điểm ngữ điệu.";
     }
+    /* v346 (A): wording dạng yếu sửa cho đúng dữ liệu — thí nghiệm alts
+       (scratch-v346/REPORT_EXP_ALTS.md): giọng chuẩn đọc dạng yếu với
+       target dạng đầy trượt oan 0/10 ca (vowel prob 0,987–0,998) — máy CÓ
+       chấm nguyên âm đó và không trừ điểm, nên "chưa được chấm" là sai.
+       Wording mới nói đúng: đọc nhẹ là cách đọc đúng nên máy không trừ
+       điểm. Không đổi engine/cổng. */
     if (reason && reason.kind === "weak") {
-      return "Dạng yếu chưa được chấm — từ chức năng đọc nhẹ/lướt là đúng, máy không trừ điểm phần này.";
-    }
-    if (reason && reason.kind === "linking") {
-      return "Nối âm chưa được chấm — máy mới chấm từng âm. Bạn cứ đọc liền theo mẫu, không tính điểm nối âm.";
+      return "Dạng yếu: từ chức năng đọc nhẹ/lướt là cách đọc đúng nên máy không trừ điểm phần này.";
     }
     if (reason && reason.kind === "elision") {
       return "Nuốt âm chưa được chấm — máy mới chấm từng âm. Bạn cứ đọc theo mẫu, không tính điểm nuốt âm.";
     }
+    /* v346 (B): kind "linking" đã bỏ — nối âm nay được gợi ý qua linkingHints
+       trong checkPass (gap > 0,15 s), không còn là nhãn "chưa được chấm". */
     return "Từ này chưa được chấm — máy chấm từng âm chưa xử lý được từ có chữ cái Latin (X光). Bạn cứ đọc theo mẫu, không tính điểm phát âm cho từ này.";
   }
   /* v345 (a): danh sách kind "chưa được chấm" áp dụng cho lượt chấm này.
      Chỉ EN/TC (ZH dùng thanh điệu, KO không có trọng âm từ — không áp dụng).
-     Màn câu (key spk:/supra:) thêm 5 nhãn câu; thẻ từ chỉ nhãn trọng âm từ
+     Màn câu (key spk:/supra:) thêm 4 nhãn câu; thẻ từ chỉ nhãn trọng âm từ
      khi trọng âm từ KHÔNG được chấm (không có stress_prob dạng số ở từ đa
      âm tiết nào — vd target không có stress=1 như "into"). Nhịp điệu KHÔNG
-     nhãn riêng (chưa có bài dạy riêng). */
+     nhãn riêng (chưa có bài dạy riêng). v346 (B): "linking" ra khỏi danh
+     sách — nối âm nay được gợi ý qua linkingHints trong checkPass, không
+     còn là nhãn "chưa được chấm". */
   function pronUnscoredCats(lang, target, result, opts) {
     if (lang !== "en" && lang !== "tc") return [];
     var key = (opts && opts.key) || "";
@@ -1992,7 +2016,7 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
       if (anyStressScored) break;
     }
     if (anyMulti && !anyStressScored) cats.push("stress-word");
-    if (isSentence) cats.push("stress-sent", "intonation", "weak", "linking", "elision");
+    if (isSentence) cats.push("stress-sent", "intonation", "weak", "elision");
     return cats;
   }
   /* v344 (Đ6): ngữ cảnh yếu có hệ thống của máy chấm zh — trên 7.536 file
@@ -2039,6 +2063,97 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
     if ((ipa === "tsʰ" && next === "ɯ") || (ipa === "ɯ" && prev === "tsʰ")) return { ipa: ipa, prob: worst.prob, ctx: "tsh-u" };
     if ((ipa === "ɨ" && (prev === "ʈʂʰ" || prev === "ʐ")) || ((ipa === "ʈʂʰ" || ipa === "ʐ") && next === "ɨ")) return { ipa: ipa, prob: worst.prob, ctx: "i-retro" };
     return null;
+  }
+  /* v346 (B): gợi ý nối âm EN/TC — đo gap giữa các từ kề nhau trong cùng
+     nhóm ý (kế hoạch [QĐ-1230-09] §5(c2); số liệu REPORT_EXP_LINKING.md).
+     Chỉ màn câu (key :spk:/supra:); chỉ khi có đủ target + key + start/end.
+     Cặp đủ điều kiện khi CẢ 3 đúng: (1) không có dấu câu , . ! ? : ; ngay
+     sau từ trước trong text gốc (ngắt cụm — không phải lỗi nối âm); (2)
+     kiểu C+V (từ trước kết thúc phụ âm, từ sau bắt đầu nguyên âm) hoặc V+V
+     (cả hai đều nguyên âm) theo phone đầu/cuối của TARGET; (3) cả hai từ
+     đều không omitted, có start/end số, và đều qua cổng âm/từ (word prob +
+     phone prob + phone score EN/TC) — tránh chồng gợi ý lên từ đã đọc sai
+     âm. Gap > GATE_LINKING_GAP (0,15 s) -> 1 gợi ý; tối đa 3 gợi ý/câu,
+     lấy gap lớn nhất trước, hiện theo thứ tự câu. Thiếu dữ liệu -> không
+     gợi ý (không kết luận). Chỉ gợi ý, KHÔNG trừ điểm, KHÔNG tính trượt. */
+  var LINKING_VOWELS = { "i": 1, "ɪ": 1, "e": 1, "ɛ": 1, "æ": 1, "a": 1, "ɑ": 1, "ɒ": 1, "ɔ": 1, "o": 1, "ʊ": 1, "u": 1, "ə": 1, "ɜ": 1, "ɝ": 1, "ʌ": 1, "aɪ": 1, "aʊ": 1, "ɔɪ": 1, "eɪ": 1, "oʊ": 1, "ɜ˞": 1, "ɚ": 1, "ə˞": 1, "ɔ˞": 1, "ɑ˞": 1, "əʊ": 1, "eə": 1, "ɪə": 1, "ʊə": 1 };
+  function pronIsVowelPhone(ipa) {
+    if (ipa == null) return false;
+    var s = String(ipa).replace(/ː+$/, ""); /* bỏ dấu dài cuối (uː -> u): không đổi loại âm */
+    return !!LINKING_VOWELS[s];
+  }
+  function pronLinkingHints(result, target, lang, opts) {
+    if (lang !== "en" && lang !== "tc") return [];
+    var key = (opts && opts.key) || "";
+    var isSentence = key.indexOf(":spk:") >= 0 || key.indexOf("supra:") === 0 || key.indexOf(":supra:") >= 0;
+    if (!isSentence) return [];
+    if (!target || !target.text || !target.words || !result || !result.words) return [];
+    var gates = gatesFor(lang);
+    var scoreGate = (lang === "en" || lang === "tc");
+    var rwords = result.words, twords = target.words;
+    /* Vị trí từng từ trong text gốc (target của web không có char_span):
+       đi dọc text theo thứ tự từ; không tìm thấy -> null (bỏ cặp). */
+    var text = String(target.text), spans = [], cursor = 0, si;
+    for (si = 0; si < twords.length; si++) {
+      var wt = (twords[si] && twords[si].text) || "";
+      if (!wt) { spans.push(null); continue; }
+      var idx = text.indexOf(wt, cursor);
+      if (idx < 0) { spans.push(null); continue; }
+      spans.push({ start: idx, end: idx + wt.length });
+      cursor = idx + wt.length;
+    }
+    function firstPhone(tw) {
+      var syls = (tw && tw.syllables) || [];
+      if (!syls.length) return null;
+      var phs = syls[0].phones || [];
+      return phs.length ? phs[0].ipa : null;
+    }
+    function lastPhone(tw) {
+      var syls = (tw && tw.syllables) || [];
+      if (!syls.length) return null;
+      var phs = syls[syls.length - 1].phones || [];
+      return phs.length ? phs[phs.length - 1].ipa : null;
+    }
+    function wordPasses(w) {
+      if (!w || w.omitted) return false;
+      if (typeof w.prob !== "number" || isNaN(w.prob) || w.prob < gates.WORD_PROB) return false;
+      var phs = w.phones || [];
+      if (!phs.length) return false;
+      for (var pi = 0; pi < phs.length; pi++) {
+        var p = phs[pi];
+        if (typeof p.prob !== "number" || isNaN(p.prob) || p.prob < gates.PHONE_PROB) return false;
+        if (scoreGate) {
+          var ns = normPhoneScore(p.score);
+          if (ns !== null && ns < GATE_PHONE_SCORE_EN) return false;
+        }
+      }
+      return true;
+    }
+    var cands = [], wi;
+    var n = Math.min(rwords.length, twords.length);
+    for (wi = 0; wi + 1 < n; wi++) {
+      var sp = spans[wi];
+      if (!sp) continue;
+      var chAfter = text.charAt(sp.end);
+      if (chAfter === "," || chAfter === "." || chAfter === "!" || chAfter === "?" || chAfter === ":" || chAfter === ";") continue;
+      var w1 = rwords[wi], w2 = rwords[wi + 1];
+      if (!w1 || !w2 || w1.omitted || w2.omitted) continue;
+      if (typeof w1.end !== "number" || typeof w2.start !== "number" || isNaN(w1.end) || isNaN(w2.start)) continue;
+      var last = lastPhone(twords[wi]), first = firstPhone(twords[wi + 1]);
+      if (last == null || first == null) continue;
+      var lastV = pronIsVowelPhone(last), firstV = pronIsVowelPhone(first);
+      if (!((!lastV && firstV) || (lastV && firstV))) continue; /* chỉ C+V hoặc V+V */
+      var gap = Math.round((w2.start - w1.end) * 100) / 100; /* làm tròn về lưới đo 0,01 s của start/end (tránh nhiễu float: 0,45-0,30 = 0,15000000000000002 > 0,15) */
+      if (!(gap > GATE_LINKING_GAP)) continue;
+      if (!wordPasses(w1) || !wordPasses(w2)) continue;
+      cands.push({ wi: wi, gap: gap, w1: (twords[wi].text || w1.text || ""), w2: (twords[wi + 1].text || w2.text || "") });
+    }
+    cands.sort(function (a, b) { return b.gap - a.gap; });
+    cands = cands.slice(0, GATE_LINKING_MAX_HINTS);
+    cands.sort(function (a, b) { return a.wi - b.wi; });
+    return cands.map(function (c) {
+      return "Nối âm: “" + c.w1 + " " + c.w2 + "” đọc rời — thử đọc liền “" + c.w1 + "-" + c.w2 + "” không ngắt.";
+    });
   }
   function renderPhonemeResult(el, result, opts) {
     opts = opts || {};
@@ -2118,12 +2233,20 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
     /* v345: dòng v332 cũ ("trọng âm chưa được chấm") giờ sai với EN/TC —
        trọng âm TỪ đã chấm bằng cổng trọng âm. Khi có nhãn hạng mục thì nhãn
        ở dưới đã ghi rõ, không lặp dòng này; thẻ từ EN/TC đã chấm trọng âm
-       thì ghi khẳng định; ZH/KO giữ dòng cũ (ZH chấm thanh điệu, KO không
-       có trọng âm từ). */
+       thì ghi khẳng định.
+       v346 (A): ZH/KO cũng không giữ dòng cũ nữa — dòng cũ ghi "trọng âm
+       và dạng yếu chưa được chấm" cho ZH/KO là sai: hai hạng mục đó KHÔNG
+       áp dụng cho ZH/KO (ZH dùng thanh điệu, KO không có trọng âm từ; dạng
+       yếu là khái niệm của tiếng Anh — kế hoạch [QĐ-1230-09] §0.4). Ghi
+       đúng cái ĐÃ chấm cho từng tiếng: ZH chấm thanh điệu + từng âm (trừ
+       2 khóa sandhi tắt cổng tone — opts.noToneGate — thì chỉ chấm từng
+       âm); KO chỉ chấm từng âm. */
     if (!cats.length) {
       html += (lang === "en" || lang === "tc")
         ? '<p class="mut">Trọng âm từ đã được máy chấm ở đây (âm tiết chính).</p>'
-        : '<p class="mut">Trọng âm, ngữ điệu, nhịp điệu và dạng yếu chưa được máy chấm ở đây — điểm trên chỉ chấm từng âm.</p>';
+        : (lang === "zh" && !(opts && opts.noToneGate))
+          ? '<p class="mut">Thanh điệu đã được máy chấm ở đây — điểm trên chấm từng âm và thanh điệu.</p>'
+          : '<p class="mut">Điểm trên chỉ chấm từng âm.</p>';
     }
     html += '<p class="pron-ipa" aria-label="Phiên âm: ' + esc(open + plainIpa + close) + '"><span class="pron-ipa-mark" aria-hidden="true">' + open + "</span>";
     html += dispWords.map(function (dw, wi) {
@@ -2203,6 +2326,8 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
       detail += "<ul>" + check.toneHints.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>";
     if (check.stressHints && check.stressHints.length)
       detail += "<ul>" + check.stressHints.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>";
+    if (check.linkingHints && check.linkingHints.length)
+      detail += "<ul>" + check.linkingHints.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>";
     if (diag && diag.warnings && diag.warnings.length) detail += '<p class="pron-warn">' + esc(diag.warnings.join(" ")) + "</p>";
     var wordLines = words.map(function (w, wi) {
       var tw = (target && target.words) ? target.words[wi] : null;
@@ -2292,6 +2417,7 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
     pronUnscoredMsg: pronUnscoredMsg, /* v344 (Đ6): wording "chưa được chấm" tham số hóa (X光/Đ6) */
     pronUnscoredCats: pronUnscoredCats, /* v345 (a): nhãn hạng mục "chưa được chấm" theo [QĐ-1230-09] */
     pronWeakContext: pronWeakContext, /* v344 (Đ6): âm tệ nhất trong ngữ cảnh yếu (null nếu không) */
+    pronLinkingHints: pronLinkingHints, /* v346 (B): gợi ý nối âm theo gap (mảng chuỗi, có thể rỗng) */
     verdictClass: verdictClass,
     phoneState: phoneState,
     stressState: stressState, /* v345: trạng thái trọng âm từ EN/TC (bad/hint/none), song song toneState */
@@ -2300,7 +2426,7 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
     loadTargets: loadTargets,
     targetFor: targetFor,
     langName: langName,
-    GATES: { en: GATES_BY_LANG.en, zh: GATES_BY_LANG.zh, ko: GATES_BY_LANG.ko, TOTAL: GATE_TOTAL, TONE_FAIL: GATE_TONE_FAIL, TONE_HINT: GATE_TONE_HINT, STRESS_FAIL: GATE_STRESS_FAIL, STRESS_HINT: GATE_STRESS_HINT, PHONE_SCORE_EN: GATE_PHONE_SCORE_EN }, /* v3 11/12/2026: cổng WORD/PHONE riêng theo ngôn ngữ (en/tc: 0,30/0,50; zh/ko: 0,20/0,20) */
+    GATES: { en: GATES_BY_LANG.en, zh: GATES_BY_LANG.zh, ko: GATES_BY_LANG.ko, TOTAL: GATE_TOTAL, TONE_FAIL: GATE_TONE_FAIL, TONE_HINT: GATE_TONE_HINT, STRESS_FAIL: GATE_STRESS_FAIL, STRESS_HINT: GATE_STRESS_HINT, LINKING_GAP: GATE_LINKING_GAP, PHONE_SCORE_EN: GATE_PHONE_SCORE_EN }, /* v3 11/12/2026: cổng WORD/PHONE riêng theo ngôn ngữ (en/tc: 0,30/0,50; zh/ko: 0,20/0,20) */
     ZIP_URL: ZIP_URL, ZIP_SHA256: ZIP_SHA256, MODEL_SHA256: MODEL_SHA256, MODEL_SIZE: MODEL_SIZE,
     CACHE_NAME: CACHE_NAME, IDB_KEY: IDB_KEY,
     timings: timings,
@@ -3622,7 +3748,7 @@ function pronDoRead(cfg) {
         var result;
         try { result = PronScore.scoreSamples(out.samples, target); } catch (e) { pronShowFallback(cfg, e); return; }
         var check;
-        try { check = PronScore.checkPass(result, cfg.lang, { noToneGate: !!(cfg.targetKey && PRON_NO_TONE_HINT_KEYS[cfg.targetKey]) }); } catch (e) { check = { passed: false, reasons: ["không chấm được"], toneHints: [] }; }
+        try { check = PronScore.checkPass(result, cfg.lang, { noToneGate: !!(cfg.targetKey && PRON_NO_TONE_HINT_KEYS[cfg.targetKey]), target: target, key: cfg.targetKey || "" }); } catch (e) { check = { passed: false, reasons: ["không chấm được"], toneHints: [] }; } /* v346 (B): truyền target + key để checkPass tính được gợi ý nối âm (linkingHints) */
         /* v293 CHẤM ĐỐI CHIẾU: có target đối "<key>:alt" (cặp tối thiểu đã kiểm
            chứng, REPORT_PAIRS) thì chấm lần 2 cùng samples với target đối;
            nghe giống từ đối hơn từ đích (diff > 0) là trượt, kể cả khi cổng
