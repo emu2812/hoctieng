@@ -1889,6 +1889,60 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
     notes.forEach(function (n) { n.line = n.lineFn(n.refs); });
     return notes;
   }
+  /* v344 (Đ6): tham số hóa wording "chưa được chấm" — X光 viết cứng ở 2 chỗ
+     từ v343; Đ6 dùng chung khung, khác lý do. reason: {kind:"latin"} (X光)
+     hoặc {kind:"d6", ipa:"/tsʰ/"} (ngữ cảnh yếu). */
+  function pronUnscoredMsg(reason) {
+    if (reason && reason.kind === "d6") {
+      return "Âm /" + dispPhone(reason.ipa) + "/ trong từ này máy chưa chấm chắc được — mô hình chấm hay nhầm ở âm này. Bạn cứ đọc theo mẫu, không tính điểm âm này.";
+    }
+    return "Từ này chưa được chấm — máy chấm từng âm chưa xử lý được từ có chữ cái Latin (X光). Bạn cứ đọc theo mẫu, không tính điểm phát âm cho từ này.";
+  }
+  /* v344 (Đ6): ngữ cảnh yếu có hệ thống của máy chấm zh — trên 7.536 file
+     đúng, tỉ lệ fail cổng phone 0,50: /tsʰ/ trước /ɯ/ 22,6% (đối chứng trước
+     /a/,/ɤ/: 0%); /ɨ/ sau /ʈʂʰ/ 9,5% và sau /ʐ/ 12,5%; /ɻ/ 17,1% (đối chứng
+     /i/ 0,1%, /a/ 0,5%). Trả về âm tệ nhất + ngữ cảnh của nó khi âm đó thuộc
+     1 trong 3 ngữ cảnh VÀ prob < 0,50; ngược lại null. Quy tắc ĐỘNG theo
+     kết quả, không theo danh sách tĩnh (153 từ trong ngữ cảnh, 123 từ hiện
+     đang pass — gắn cờ tĩnh sẽ lấy mất phản hồi "đạt" của chúng). Ngữ cảnh
+     xác định theo TARGET (dãy âm chuẩn của âm tiết chứa âm tệ nhất, cùng
+     cách căn chỉ số như render); không có target thì dùng dãy âm của
+     result trong cùng từ (ɯ/ɨ chỉ đứng sau phụ âm xát nên không sợ cặp
+     xuyên âm tiết). */
+  function pronWeakContext(result, target) {
+    var words = (result && result.words) || [];
+    var worst = null;
+    for (var wi = 0; wi < words.length; wi++) {
+      var phs = words[wi].phones || [];
+      for (var pi = 0; pi < phs.length; pi++) {
+        var p = phs[pi];
+        if (typeof p.prob !== "number" || isNaN(p.prob)) continue;
+        if (!worst || p.prob < worst.prob) worst = { ipa: p.ipa, prob: p.prob, wi: wi, pi: pi };
+      }
+    }
+    if (!worst || worst.prob >= 0.50) return null;
+    var seq = null, msgIpa = worst.ipa, pos = worst.pi;
+    var tw = (target && target.words) ? target.words[worst.wi] : null;
+    if (tw) {
+      var flat = pronFlatTarget(tw);
+      var entry = flat[worst.pi] || null;
+      if (!entry) return null;
+      seq = [];
+      flat.forEach(function (f) { if (f.sylIdx === entry.sylIdx) seq.push(f.phone.ipa); });
+      pos = 0;
+      flat.forEach(function (f, fi) { if (f.sylIdx === entry.sylIdx && fi < worst.pi) pos++; });
+      msgIpa = entry.phone.ipa;
+    } else {
+      seq = ((words[worst.wi] || {}).phones || []).map(function (p) { return p.ipa; });
+    }
+    var prev = pos > 0 ? seq[pos - 1] : null;
+    var next = pos + 1 < seq.length ? seq[pos + 1] : null;
+    var ipa = msgIpa;
+    if (ipa === "ɻ" || worst.ipa === "ɻ") return { ipa: ipa, prob: worst.prob, ctx: "rh" };
+    if ((ipa === "tsʰ" && next === "ɯ") || (ipa === "ɯ" && prev === "tsʰ")) return { ipa: ipa, prob: worst.prob, ctx: "tsh-u" };
+    if ((ipa === "ɨ" && (prev === "ʈʂʰ" || prev === "ʐ")) || ((ipa === "ʈʂʰ" || ipa === "ʐ") && next === "ɨ")) return { ipa: ipa, prob: worst.prob, ctx: "i-retro" };
+    return null;
+  }
   function renderPhonemeResult(el, result, opts) {
     opts = opts || {};
     var lang = opts.lang || scorerLang || "en";
@@ -1900,7 +1954,7 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
        la chua cham, khong hien "Chua dat" hay day do tung am. */
     if (target && target.unscored) {
       injectCss();
-      el.innerHTML = '<div class="pron-focus" data-pron-focus="1"><p class="mut">Từ này chưa được chấm — máy chấm từng âm chưa xử lý được từ có chữ cái Latin (X光). Bạn cứ đọc theo mẫu, không tính điểm phát âm cho từ này.</p></div>';
+      el.innerHTML = '<div class="pron-focus" data-pron-focus="1"><p class="mut">' + esc(pronUnscoredMsg({ kind: "latin" })) + "</p></div>";
       return;
     }
     var check = checkPass(result, lang, opts);
@@ -1908,6 +1962,19 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
       check.passed = false;
       if (result._contrast.reason) { check.mainReason = result._contrast.reason; check.mainKind = "contrast"; }
       if (result._contrast.reason && check.reasons.indexOf(result._contrast.reason) < 0) check.reasons = [result._contrast.reason].concat(check.reasons).slice(0, 3);
+    }
+    /* v344 (Đ6): âm tệ nhất thuộc ngữ cảnh yếu có hệ thống VÀ prob < 0,50 mà
+       vẫn trượt (không phải do contrast) thì điểm không đáng tin để kết luận
+       "sai" — hiện nhãn thay cho vạch đỏ, không tính điểm âm này. Chỉ khi
+       check trượt: đã đạt thì không cần nghi ngờ điểm. Không đổi cổng live,
+       không đổi checkPass. */
+    if (lang === "zh" && !check.passed && !(result._contrast && !result._contrast.passed)) {
+      var weak = pronWeakContext(result, target);
+      if (weak) {
+        injectCss();
+        el.innerHTML = '<div class="pron-focus" data-pron-focus="1"><p class="mut">' + esc(pronUnscoredMsg({ kind: "d6", ipa: weak.ipa })) + "</p></div>";
+        return;
+      }
     }
     injectCss();
     var total = result.scores ? result.scores.total : result.prob;
@@ -2091,6 +2158,8 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
     checkContrast: checkContrast, /* v293 chấm đối chiếu (CALIBRATION §4) */
     passProvisional: passProvisional,
     renderPhonemeResult: renderPhonemeResult,
+    pronUnscoredMsg: pronUnscoredMsg, /* v344 (Đ6): wording "chưa được chấm" tham số hóa (X光/Đ6) */
+    pronWeakContext: pronWeakContext, /* v344 (Đ6): âm tệ nhất trong ngữ cảnh yếu (null nếu không) */
     verdictClass: verdictClass,
     phoneState: phoneState,
     toneState: toneState, /* V311-SCORE-1: expose de nut ZH tim thanh chua dat dau tien bang dung predicate mau/to */
@@ -36444,12 +36513,21 @@ function renderZhVocab(app, l) {
            duoc tu co chu cai Latin; ghi ro la chua cham, khong day vao vong P3
            sua loi, khong ghi diem truot vao wordPron. */
         var zhUnscored = !!(scoredTarget && scoredTarget.unscored);
-        if (zhUnscored) p3.msg = "Từ này chưa được chấm — máy chấm từng âm chưa xử lý được từ có chữ cái Latin (X光).";
+        /* v344 (Đ6): như X光 — âm tệ nhất thuộc ngữ cảnh yếu VÀ prob < 0,50
+           mà vẫn trượt thì không đẩy vào vòng P3 sửa lỗi, không ghi điểm
+           trượt vào wordPron; chỉ hiện nhãn "chưa chấm chắc". */
+        var zhWeak = null;
+        if (!zhUnscored && !check.passed && !(result && result._contrast && !result._contrast.passed)) {
+          try { zhWeak = (typeof PronScore !== "undefined" && PronScore.pronWeakContext) ? PronScore.pronWeakContext(result, scoredTarget) : null; } catch (e) { zhWeak = null; }
+        }
+        var zhNotScored = zhUnscored || !!zhWeak;
+        if (zhUnscored) p3.msg = PronScore.pronUnscoredMsg({ kind: "latin" });
+        else if (zhWeak) p3.msg = PronScore.pronUnscoredMsg({ kind: "d6", ipa: zhWeak.ipa });
         else pronP3AfterScore(p3, check, result, c.han, "zh", true);
         zvk.__vocabPronRes = { result: result, check: check, lang: "zh", diag: diag, target: scoredTarget };
-        zvk.t1 = { tried: true, ok: check.passed, heard: "", err: zhUnscored ? p3.msg : "", p3msg: zhUnscored ? "" : (check.passed ? "✓ Đạt — máy chấm từng âm (máy ước lượng). " : "✗ Chưa đạt — máy chấm từng âm (máy ước lượng). ") + p3.msg };
+        zvk.t1 = { tried: true, ok: check.passed, heard: "", err: zhNotScored ? p3.msg : "", p3msg: zhNotScored ? "" : (check.passed ? "✓ Đạt — máy chấm từng âm (máy ước lượng). " : "✗ Chưa đạt — máy chấm từng âm (máy ước lượng). ") + p3.msg };
         zvk.pronAttempted = true;
-        try { if (tgt === c.han && !zhUnscored) { if (!state.wordPron) state.wordPron = {}; var zt = zhPinyinParts(String(c.pinyin || "").split(/\s+/)[0] || ""); pronRecordWordPron("zh:" + d.key + ":" + pos, result, check, zhToneName(zt.tone), c.han); } } catch (e) {}
+        try { if (tgt === c.han && !zhNotScored) { if (!state.wordPron) state.wordPron = {}; var zt = zhPinyinParts(String(c.pinyin || "").split(/\s+/)[0] || ""); pronRecordWordPron("zh:" + d.key + ":" + pos, result, check, zhToneName(zt.tone), c.han); } } catch (e) {}
         render();
       }
     });
