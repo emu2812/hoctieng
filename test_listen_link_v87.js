@@ -52,7 +52,7 @@ const PEPPA_URL = "https://youtu.be/OAyact0jkUU";
 const WEB_URL = "https://example.com/bai-hoc-nghe";
 
 // ---------- 0. Cache + state mặc định ----------
-check("sw.js cache v88 (SUA 06/11 v88: bump cache v87 -> v88); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353; SUA 02/01 v343: cache v353->v354; SUA 02/01 v344: cache v354->v355", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v355"));
+check("sw.js cache v88 (SUA 06/11 v88: bump cache v87 -> v88); SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353; SUA 02/01 v343: cache v353->v354; SUA 02/01 v344: cache v354->v355; SUA 02/01 v345: cache v355->v356", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v356"));
 check("index.html không còn cache v86", !fs.readFileSync(path.join(DIR, "index.html"), "utf8").includes("ielts-cache-v86"));
 
 // ---------- 1. Ô gắn link trong khu Luyện nghe chung (EN, khách) ----------
