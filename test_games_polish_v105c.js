@@ -112,7 +112,7 @@ function hexContrast(a, b) {
 
 (async function () {
   /* ================= 0. Tĩnh + cache ================= */
-  check("sw.js CACHE_VERSION đã lên ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352", swSrc.includes('CACHE_VERSION = "ielts-cache-v352"'));
+  check("sw.js CACHE_VERSION đã lên ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353", swSrc.includes('CACHE_VERSION = "ielts-cache-v353"'));
   check("tĩnh: LOGIC.rockVisible + cổng vẽ thiên thạch có trong g71_luyen_go.js",
     goSrc.indexOf("rockVisible") >= 0 && goSrc.indexOf("LOGIC.rockVisible(st, rk, W, H)") >= 0);
   check("tĩnh: drawGun + cổ súng (colX/colY) có trong g71_ban_bong_bong.js",

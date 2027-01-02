@@ -6557,7 +6557,7 @@ var ONB_ONE_TRACKS = [
   { k: "zh", label: "Tiếng Trung · HSK", hint: "HSK 1–6 + HSK 3.0 hệ E" },
   { k: "tc", label: "TOEIC", hint: "Nghe–Đọc 200–990" },
   { k: "tp", label: "Tiếng Hàn · TOPIK", hint: "Hangul → TOPIK I–II" },
-  { k: "t5", label: "Lớp IELTS 0–3", hint: "Tiếng Anh từ đầu — 5 tuần + 2 ôn tập" }
+  { k: "t5", label: "Lớp IELTS 0–3", hint: "Tiếng Anh từ đầu — 5 tuần + 4 ôn tập" }
 ];
 function onbOneStartOptions(track) {
   if (track === "t5") return [{ k: "fresh", label: "Bắt đầu học từ đầu", sub: "Phát âm 44 âm rồi học số, giờ, ngày tháng" }];
@@ -11258,7 +11258,7 @@ function s2NormalizePractice(track) {
         });
       }
     } else {
-      var lTitle = { zh: "🎧 Nghe — 167 đoạn", tc: "🎧 Nghe — Part 1 → 4", tp: "🎧 Nghe — dạng 1 → 4", t5: "🎧 Nghe — 17 bài" }[track] || "🎧 Nghe";
+      var lTitle = { zh: "🎧 Nghe — 167 đoạn", tc: "🎧 Nghe — Part 1 → 4", tp: "🎧 Nghe — dạng 1 → 4", t5: "🎧 Nghe — 19 bài" }[track] || "🎧 Nghe";
       if (B.listen.length) {
         listenSkill = s2MkDet("s2-" + track + "-listen", lTitle + s2NextSuffix(s2NextFor(track, "listen")));
         var lHub = null, lVid = null, lRest = [];
@@ -12714,7 +12714,7 @@ function cefrCoverageHTML() {
     }).join("");
     return head + trows;
   }
-  /* v290 W2: t5 — 5 tuan + 2 on tap lop IELTS 0-3 (A1), dem that tu T5_STAGES; chua co thi thu. */
+  /* v290 W2: t5 — 5 tuan + 4 on tap lop IELTS 0-3 (A1), dem that tu T5_STAGES; chua co thi thu. */
   if (t === "t5") {
     var frows = (typeof T5_STAGES !== "undefined" ? T5_STAGES : []).map(function (st, i) {
       var kinds = {};
@@ -12726,7 +12726,7 @@ function cefrCoverageHTML() {
         ' · CEFR: ' + esc(st.cefr || "A1") +
         ' — <b>Chưa đủ — chưa có thi thử.</b></p>';
     }).join("");
-    return head + '<p class="mut">Lớp IELTS 0–3 (Daily Vocabulary): 5 tuần + 2 ôn tập cho người mới bắt đầu học tiếng Anh, ở mức A1. Chưa có thi thử — kiểm tra cuối tuần là mốc duy nhất hiện có.</p>' + frows;
+    return head + '<p class="mut">Lớp IELTS 0–3 (Daily Vocabulary): 5 tuần + 4 ôn tập cho người mới bắt đầu học tiếng Anh, ở mức A1. Chưa có thi thử — kiểm tra cuối tuần là mốc duy nhất hiện có.</p>' + frows;
   }
   /* TP: CEFR theo bảng so sánh chính thức NIIED 12/2023 — mỗi chặng ghi nhãn
      CEFR kèm số thật từng chặng. */
@@ -12986,7 +12986,7 @@ function trackMeta89() {
   if (t === "zh") return { key: "zh", roadLabel: "7 chặng", levelLabel: "Cấp HSK", targetLabel: "Cấp HSK mục tiêu", targetWord: "cấp HSK", targetPh: "VD: HSK 3", levelPh: "VD: mới bắt đầu / HSK 2" };
   if (t === "tc") return { key: "tc", roadLabel: "6 chặng", levelLabel: "Điểm TOEIC", targetLabel: "Điểm TOEIC mục tiêu", targetWord: "điểm TOEIC", targetPh: "VD: 750", levelPh: "VD: mới bắt đầu / TOEIC 450" };
   if (t === "tp") return { key: "tp", roadLabel: "8 chặng", levelLabel: "Cấp TOPIK", targetLabel: "Cấp TOPIK mục tiêu", targetWord: "cấp TOPIK", targetPh: "VD: TOPIK 4", levelPh: "VD: mới bắt đầu / TOPIK 2" };
-  if (t === "t5") return { key: "t5", roadLabel: "5 tuần + 2 ôn tập", levelLabel: "Tuần lớp IELTS 0–3", targetLabel: "Tuần mục tiêu", targetWord: "tuần", targetPh: "VD: Tuần 2", levelPh: "VD: mới bắt đầu / Tuần 1" }; /* v290 W2: t5 khong dung nhan Band IELTS */
+  if (t === "t5") return { key: "t5", roadLabel: "5 tuần + 4 ôn tập", levelLabel: "Tuần lớp IELTS 0–3", targetLabel: "Tuần mục tiêu", targetWord: "tuần", targetPh: "VD: Tuần 2", levelPh: "VD: mới bắt đầu / Tuần 1" }; /* v290 W2: t5 khong dung nhan Band IELTS */
   return { key: "en", roadLabel: "18 chương", levelLabel: "Band IELTS", targetLabel: "Band mục tiêu", targetWord: "band", targetPh: "VD: 6,5", levelPh: "VD: mới bắt đầu / Band 5,0" };
 }
 function fmtDateTs89(ts) {
@@ -13329,7 +13329,7 @@ function trackGlossary89() {
   ]);
   if (t === "t5") return base.concat([
     byTitle["IPA"],
-    { t: "Lớp IELTS 0–3", d: "Lớp IELTS 0–3 (Daily Vocabulary): từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh, 5 tuần + 2 ôn tập." }
+    { t: "Lớp IELTS 0–3", d: "Lớp IELTS 0–3 (Daily Vocabulary): từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh, 5 tuần + 4 ôn tập." }
   ]);
   return base.concat([
     { t: "Hangul", d: "Hangul là bảng chữ cái tiếng Hàn: mỗi âm tiết ghép từ phụ âm đầu, nguyên âm và phụ âm cuối (nếu có). Học thuộc bảng Hangul là bước đầu tiên." },
@@ -13357,7 +13357,7 @@ function sourcesSelfHTML89() {
     return h;
   }
   if (t === "t5") { /* v290 W2: chi mo ta theo tai lieu lop Linh gui, khong them noi dung */
-    h += '<p>Nội dung của lớp IELTS 0–3 (Daily Vocabulary) do cô Việt Hoa gửi — 5 tuần + 2 ôn tập: từ vựng, ngữ pháp và phát âm cơ bản cho người mới bắt đầu học tiếng Anh.</p>';
+    h += '<p>Nội dung của lớp IELTS 0–3 (Daily Vocabulary) do cô Việt Hoa gửi — 5 tuần + 4 ôn tập: từ vựng, ngữ pháp và phát âm cơ bản cho người mới bắt đầu học tiếng Anh.</p>';
     return h;
   }
   h += '<p>Nội dung tự soạn của web, viết mới theo đúng dạng đề thi TOPIK.</p>';
@@ -13382,7 +13382,7 @@ function sourcesStdForTrack(t) {
   }
   if (t === "t5") { /* v290 W2: chuan lop Linh gui, khong lay chuan TOPIK */
     return '<h3>Chuẩn lớp IELTS 0–3 tham chiếu</h3>'
-      + '<p>Nguồn đối chiếu: tài liệu Daily Vocabulary lớp IELTS 0–3 của cô Việt Hoa — 5 tuần + 2 ôn tập, ở mức A1 (số, giờ, ngày tháng, gia đình, nhà cửa, đồ dùng, thì hiện tại đơn, thói quen hằng ngày, thì hiện tại tiếp diễn, sở thích, câu hỏi với từ để hỏi, tính từ miêu tả sở thích). Chưa có thi thử; kiểm tra cuối tuần là mốc duy nhất hiện có.</p>';
+      + '<p>Nguồn đối chiếu: tài liệu Daily Vocabulary lớp IELTS 0–3 của cô Việt Hoa — 5 tuần + 4 ôn tập, ở mức A1 (số, giờ, ngày tháng, gia đình, nhà cửa, đồ dùng, thì hiện tại đơn, thói quen hằng ngày, thì hiện tại tiếp diễn, sở thích, câu hỏi với từ để hỏi, tính từ miêu tả sở thích, ôn tập thì hiện tại, House & Home). Chưa có thi thử; kiểm tra cuối tuần là mốc duy nhất hiện có.</p>';
   }
   return '<h3>Chuẩn TOPIK tham chiếu</h3>'
     + '<p>Nguồn đối chiếu: dạng đề thi TOPIK (TOPIK I 70 câu, 100 phút; TOPIK II đủ 104 nhiệm vụ). Bài thi thử là bài tự soạn rút gọn theo đúng dạng đề thi, không phải đề thi thật.</p>';
@@ -13584,7 +13584,7 @@ function U12_stageBars() {
       var byStage = {};
       zhFullSeq().forEach(function (it) { var k = it.stage; if (!byStage[k]) byStage[k] = { done: 0, total: 0 }; byStage[k].total++; if (it.done) byStage[k].done++; });
       [0, 1, 2, 3, 4, 5, 6, 7].forEach(function (st) { var b = byStage[st] || { done: 0, total: 0 }; out.push({ label: st === 0 ? "Pinyin" : "HSK " + st, done: b.done, total: b.total }); });
-    } else if (t === "t5") { /* v290 W2: 5 tuan + 2 on tap lop IELTS 0-3 — khong lay chang TOPIK */
+    } else if (t === "t5") { /* v290 W2: 5 tuan + 4 on tap lop IELTS 0-3 — khong lay chang TOPIK */
       (typeof T5_STAGES !== "undefined" ? T5_STAGES : []).forEach(function (stg, si) {
         var ids = (stg.steps || []).filter(function (id) { var m = (typeof t5StepMeta === "function") ? t5StepMeta(id) : null; return m && ["vocab", "gram", "pron", "ex"].indexOf(m.kind) >= 0; });
         var dn = ids.filter(function (id) { return (state.t5Done || {})[id]; }).length;
@@ -33881,7 +33881,7 @@ function introContentHTML() {
     + '<p><b>Tiếng Trung · HSK</b> — chữ Hán, pinyin, nghe, nói, đọc, viết theo 6 cấp HSK. 6 cấp HSK = từ mới bắt đầu (cấp 1) tới thành thạo (cấp 6).</p>'
     + '<p><b>TOEIC · Nghe–Đọc</b> — nghe, đọc công sở để thi TOEIC, từ 200 tới 990. Điểm TOEIC Nghe–Đọc, càng cao càng giỏi.</p>'
     + '<p><b>Tiếng Hàn · TOPIK</b> — bảng chữ Hangul, nghe, đọc theo cấp TOPIK I, hướng lên TOPIK II. TOPIK I = cấp 1–2 cơ bản, TOPIK II = cấp 3–6 nâng cao.</p>'
-    + '<p><b>Lớp IELTS 0–3</b> — từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh (Daily Vocabulary, 5 tuần + 2 ôn tập).</p></section>'
+    + '<p><b>Lớp IELTS 0–3</b> — từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh (Daily Vocabulary, 5 tuần + 4 ôn tập).</p></section>'
     + '<section><h3>Học như thế nào</h3>'
     + '<p><b>Bước 1 — Học lý thuyết:</b> từ vựng, ngữ pháp, phát âm, giải thích bằng tiếng Việt đơn giản, ví dụ trước rồi mới tới quy tắc.</p>'
     + '<p><b>Bước 2 — Thực hành:</b> nghe, đọc, nói, viết ngay sau lý thuyết, bài nào cũng có đáp án và giải thích vì sao sai.</p>'
@@ -33913,7 +33913,7 @@ function landingHTML() {
     + '<button class="btn land-opt" id="landZh"><b>Tiếng Trung · HSK</b><span class="mut">Học chữ Hán, pinyin, nghe, nói, đọc, viết theo 6 cấp HSK. 6 cấp = từ mới bắt đầu tới thành thạo.</span></button>'
     + '<button class="btn land-opt" id="landTc"><b>TOEIC · Nghe–Đọc</b><span class="mut">Luyện nghe, đọc công sở để thi TOEIC, từ 200 tới 990. Điểm TOEIC Nghe–Đọc, càng cao càng giỏi.</span></button>'
     + '<button class="btn land-opt" id="landTp"><b>Tiếng Hàn · TOPIK</b><span class="mut">Học bảng chữ Hangul, nghe, đọc theo cấp TOPIK I, hướng lên TOPIK II. TOPIK I = cấp 1–2 cơ bản, TOPIK II = cấp 3–6 nâng cao.</span></button>'
-    + '<button class="btn land-opt" id="landT5"><b>Lớp IELTS 0–3</b><span class="mut">Từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh (Daily Vocabulary, 5 tuần + 2 ôn tập).</span></button>'
+    + '<button class="btn land-opt" id="landT5"><b>Lớp IELTS 0–3</b><span class="mut">Từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu học tiếng Anh (Daily Vocabulary, 5 tuần + 4 ôn tập).</span></button>'
     + '</div></section>';
 }
 /* Man gioi thieu mo lai: chi danh cho nguoi da co track/tien trinh (landingNeeded
@@ -41139,7 +41139,7 @@ function viewReviewTc(app) {
 }
 
 
-/* ---------- TRACK 5 — LỚP IELTS 0–3 (Daily Vocabulary, 5 tuần + 2 ôn tập) — v288 C2; v305 them WEEK 3; v315 (W2) them WEEK 4 + on tap; v317 (W2-L5) them WEEK 5 ----------
+/* ---------- TRACK 5 — LỚP IELTS 0–3 (Daily Vocabulary, 5 tuần + 4 ôn tập) — v288 C2; v305 them WEEK 3; v315 (W2) them WEEK 4 + on tap; v317 (W2-L5) them WEEK 5 ----------
    Nguon du lieu: T5_VOCAB / T5_GRAMMAR / T5_EX / T5_CHECK / T5_STAGES
    (content-new.js, C1). Track id "t5", hien thi "Lớp IELTS 0–3".
    Bai tu vung (kind v) tai dung renderTcTpVocab5("t5", ...) — duong TC
@@ -41155,7 +41155,9 @@ var T5_STAGE_GOALS = [
   {"goal":"Dùng thì hiện tại tiếp diễn để nói việc đang làm và nói về sở thích: chia -ing, dùng am/is/are + V-ing và 20 từ Hobbies.","can":["Dùng thì hiện tại tiếp diễn để nói việc đang làm: I am studying English now, They are playing football.","Chia động từ thêm -ing đúng: make → making, lie → lying, run → running.","Dùng 20 từ Hobbies: cycle, hike, jog, dance, garden, camp, fish…","Đọc đoạn văn về sở thích (My Favorite Hobbies) và trả lời câu hỏi.","Nói về sở thích của mình: I like… / My hobby is…"]},
   {"goal":"Đặt câu hỏi với từ để hỏi để hỏi về sở thích và thói quen: dùng Wh-word + am/is/are/do/does đúng công thức, phân biệt tính từ -ing/-ed và dùng 15 tính từ miêu tả sở thích.","can":["Đặt câu hỏi với 11 từ để hỏi: what, where, when, who, why, how, how often, how many, how much, how old, what time.","Dùng đúng 3 công thức: Wh-word + am/is/are + S (to be), Wh-word + do/does + S + V (động từ thường), Wh-word + am/is/are + S + V-ing (tiếp diễn).","Phân biệt tính từ -ing (tả sự vật gây cảm giác: exciting, relaxing) và -ed (tả người cảm thấy: excited, relaxed).","Dùng 15 tính từ miêu tả sở thích: fun, interesting, exciting, relaxing, useful, healthy, cheap, expensive, challenging, refreshing, enjoyable, happy, excited, relaxed, full of energy.","Nghe đoạn hội thoại về kỳ nghỉ phiêu lưu (Deon và Mark) và trả lời câu hỏi.","Nói về sở thích của mình: I like… / My favorite hobby is… / I'm interested in…"]},
   {"goal":"Ôn tập Daily Routine: tổng ôn từ vựng buổi 1–2, đọc về gia đình David và Anna, ôn ngữ pháp hiện tại đơn và hiện tại tiếp diễn.","can":["Dịch 20 câu về việc nhà sang tiếng Anh (wash clothes, do the laundry…).","Đọc về gia đình David và Anna, trả lời câu hỏi ai làm gì.","Ôn ngữ pháp: hiện tại đơn (thói quen) và hiện tại tiếp diễn (đang làm).","Mở lại bộ flashcard Quizlet Tổng ôn từ vựng (11 phần, cô gửi)."]},
-  {"goal":"Ôn tập Hobbies: tổng ôn 20 từ sở thích buổi 4–5, đọc về sở thích và chạy đồi, ôn cách thêm đuôi -ing và dùng because/so.","can":["Điền đúng 20 từ sở thích theo nghĩa tiếng Việt (bake, cycle, hike…).","Đọc về sở thích của Lei Wei, Deepak, Romeo và Jay Portman, trả lời câu hỏi.","Thêm đuôi -ing đúng: drive → driving, swim → swimming, die → dying.","Dịch câu dùng because/so với thì hiện tại đơn và hiện tại tiếp diễn.","Trả lời 5 câu hỏi nói về sở thích và thói quen."]}
+  {"goal":"Ôn tập Hobbies: tổng ôn 20 từ sở thích buổi 4–5, đọc về sở thích và chạy đồi, ôn cách thêm đuôi -ing và dùng because/so.","can":["Điền đúng 20 từ sở thích theo nghĩa tiếng Việt (bake, cycle, hike…).","Đọc về sở thích của Lei Wei, Deepak, Romeo và Jay Portman, trả lời câu hỏi.","Thêm đuôi -ing đúng: drive → driving, swim → swimming, die → dying.","Dịch câu dùng because/so với thì hiện tại đơn và hiện tại tiếp diễn.","Trả lời 5 câu hỏi nói về sở thích và thói quen."]},
+  {"goal":"Ôn tập thì hiện tại đơn và hiện tại tiếp diễn (buổi 1–6): chia đúng động từ trong 15 hội thoại; đọc “LEARNING FOR FUN” và chọn đúng người; nghe 2 bài về thể thao và tập thể dục; trả lời 5 câu hỏi nói về thói quen và sở thích.","can":["Chia đúng động từ ở thì hiện tại đơn và hiện tại tiếp diễn: I write / I am writing, it doesn't snow / it is snowing, they are always fighting.","Đọc về sở thích của Paula, Sally và Kim rồi chọn đúng người (ai học cuối tuần, ai luyện cho sự kiện, ai nấu ăn cho gia đình).","Nghe 6 hội thoại ngắn về thể thao và 5 đoạn độc thoại về tập thể dục rồi chọn/ghi đáp án đúng.","Trả lời 5 câu hỏi nói về buổi sáng, cuối tuần, sở thích yêu thích và thể thao.","Bài tập về nhà buổi 7 (theo sheet): hoàn thành phiếu trên lớp + shadowing video cô gửi (nghe kĩ rồi nhại theo, ghi âm voice chat Zalo gửi cô)."]},
+  {"goal":"Ôn tập thì hiện tại đơn và hiện tại tiếp diễn + chủ đề mới House & Home: sửa 20 câu sai và viết 20 câu từ gợi ý; học 16 từ mới về nhà cửa (3 từ bathroom, modern, clean đã có từ tuần 2); đọc “Our homes” và trả lời 10 câu; viết về nhà cửa (sửa lỗi trạng từ, nối câu hỏi–trả lời, dịch Việt→Anh); làm phiếu bài tập về nhà (20 hội thoại + 20 câu với từ vựng House & Home).","can":["Sửa 20 câu sai thì hiện tại đơn/tiếp diễn và viết 20 câu đầy đủ từ gợi ý.","Dùng 16 từ mới House & Home: house, apartment, dining room, furniture, balcony, study, garage, garden, noisy, quiet, messy, tidy, old, bright, cozy, comfortable.","Đọc về nhà của Emma, Jack và Lisa rồi chọn đúng người (ai ở căn hộ, ai sống với ông bà, nhà ai có 2 tầng).","Viết về nhà cửa: sửa lỗi vị trí trạng từ (usually/always/sometimes), nối 8 câu hỏi–trả lời, dịch 5 câu Việt→Anh.","Làm phiếu bài tập về nhà: 20 hội thoại chia động từ + 20 câu viết câu với từ vựng House & Home."]}
 ];
 /* Toa do hotspot tranh gioi tu (SPEC §7.3 — uoc luong bang mat, C4 kiem lai
    tren web that, nhat la "behind" va "under"). Module track5-pic.js co bang
@@ -41857,9 +41859,9 @@ function viewHomeT5(app) {
   if (fcHomeN > 0) html += homeFlashcardBlockHTML("t5");
   var progLine = homeProgressLine("t5"); /* v304 S1: dong tien do 1 dong thay cho khoi Ke hoach ngay */
   if (fresh) {
-    html += '<section class="card next-card" id="t5EntryWelcome"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">CHÀO BẠN MỚI · LỚP IELTS 0–3</p><h2>Bắt đầu học tiếng Anh từ đầu</h2><p class="mut">Lớp IELTS 0–3 (Daily Vocabulary): từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu — 5 tuần + 2 ôn tập, 86 bước, 195 thẻ từ. Bắt đầu từ phát âm 44 âm rồi học số, giờ, ngày tháng, gia đình, nhà cửa, thì hiện tại đơn, thì hiện tại tiếp diễn, sở thích, câu hỏi với từ để hỏi và ôn tập sở thích.</p><div class="row"><button class="btn btn-primary" id="t5NextBtn">Học tiếp: ' + esc(n ? n.meta.title : "Bài đầu tiên") + ' →</button><button class="btn" id="t5HomeMapBtn">Xem lộ trình →</button></div>' + progLine + '</div></div></section>'; /* v304 S1: nut chinh ghi ten bai dau that */
+    html += '<section class="card next-card" id="t5EntryWelcome"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">CHÀO BẠN MỚI · LỚP IELTS 0–3</p><h2>Bắt đầu học tiếng Anh từ đầu</h2><p class="mut">Lớp IELTS 0–3 (Daily Vocabulary): từ vựng, ngữ pháp và phát âm cơ bản nhất cho người mới bắt đầu — 5 tuần + 4 ôn tập, 99 bước, 211 thẻ từ. Bắt đầu từ phát âm 44 âm rồi học số, giờ, ngày tháng, gia đình, nhà cửa, thì hiện tại đơn, thì hiện tại tiếp diễn, sở thích, câu hỏi với từ để hỏi, ôn tập sở thích, ôn tập thì hiện tại và từ vựng House & Home.</p><div class="row"><button class="btn btn-primary" id="t5NextBtn">Học tiếp: ' + esc(n ? n.meta.title : "Bài đầu tiên") + ' →</button><button class="btn" id="t5HomeMapBtn">Xem lộ trình →</button></div>' + progLine + '</div></div></section>'; /* v304 S1: nut chinh ghi ten bai dau that */
   } else if (n) {
-    html += '<section class="card next-card" id="t5NextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ BUỔI HỌC HÔM NAY · LỚP IELTS 0–3</p><h2>' + esc(n.meta.title) + '</h2><p class="mut">Lớp IELTS 0–3 · Daily Vocabulary, 5 tuần + 2 ôn tập.</p><button class="btn btn-primary" id="t5NextBtn">Học tiếp: ' + esc(n.meta.title) + ' →</button>' + progLine + '</div></div></section>'; /* v304 S1: nut chinh ghi ten bai that */
+    html += '<section class="card next-card" id="t5NextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ BUỔI HỌC HÔM NAY · LỚP IELTS 0–3</p><h2>' + esc(n.meta.title) + '</h2><p class="mut">Lớp IELTS 0–3 · Daily Vocabulary, 5 tuần + 4 ôn tập.</p><button class="btn btn-primary" id="t5NextBtn">Học tiếp: ' + esc(n.meta.title) + ' →</button>' + progLine + '</div></div></section>'; /* v304 S1: nut chinh ghi ten bai that */
   } else {
     html += '<section class="card next-card" id="t5NextCard"><div class="hero-pair">' + mascPairHTML(false) + '<div class="hero-text"><p class="eyebrow">▶ LỚP IELTS 0–3</p><h2>Bạn đã xong hết các bước lớp IELTS 0–3 hiện có 🎉</h2><p class="mut">Làm lại kiểm tra cuối tuần để giữ phong độ, hoặc ôn lỗi sai ở tab Ôn tập.</p>' + progLine + '</div></div></section>';
   }
@@ -41903,8 +41905,8 @@ function t5WeekInnerHTML(i) {
 function viewRoadmapT5(app) {
   t5Norm();
   var n = t5NextStep();
-  var html = trackSwitchHTML() + '<h2>Thế giới cấp độ · Lớp IELTS 0–3</h2>' + trailHeadHTML("5 tuần + 2 ôn tập theo Daily Vocabulary — đi dọc đường mòn, thu nhặt từng bài học dọc đường.");
-  html += '<p class="mut">5 tuần + 2 ôn tập: tuần 1 (số, giờ, ngày tháng, đại từ, gia đình), tuần 2 (nhà cửa, đồ dùng, vị trí, đồ cá nhân, quần áo), tuần 3 (thì hiện tại đơn, thói quen hằng ngày), tuần 4 (thì hiện tại tiếp diễn, sở thích), tuần 5 (câu hỏi với từ để hỏi, tính từ miêu tả sở thích) và ôn tập (Daily Routine, buổi 1–2; Hobbies, buổi 4–5).</p>';
+  var html = trackSwitchHTML() + '<h2>Thế giới cấp độ · Lớp IELTS 0–3</h2>' + trailHeadHTML("5 tuần + 4 ôn tập theo Daily Vocabulary — đi dọc đường mòn, thu nhặt từng bài học dọc đường.");
+  html += '<p class="mut">5 tuần + 4 ôn tập: tuần 1 (số, giờ, ngày tháng, đại từ, gia đình), tuần 2 (nhà cửa, đồ dùng, vị trí, đồ cá nhân, quần áo), tuần 3 (thì hiện tại đơn, thói quen hằng ngày), tuần 4 (thì hiện tại tiếp diễn, sở thích), tuần 5 (câu hỏi với từ để hỏi, tính từ miêu tả sở thích) và ôn tập (Daily Routine, buổi 1–2; Hobbies, buổi 4–5; thì hiện tại, buổi 1–6; House & Home, buổi 8).</p>';
   html += '<p class="mut">Kiểm tra cuối tuần mở khi bạn đã xong 80% số bước học của tuần đó (chuẩn nội bộ của web) — chưa đủ 80% thì kiểm tra chưa mở, chưa làm được.</p>';
   if (n) html += '<div class="row"><button class="btn btn-primary" data-t5next="1">Học tiếp: ' + esc(n.meta.title) + ' →</button></div>';
   html += myPathMergeHTML(); /* v304 S1: the Lo trinh ca nhan nap luoi */
@@ -41919,7 +41921,7 @@ function viewRoadmapT5(app) {
   });
   if (state.t5Skipped.length) html += '<section class="card"><h3>Đã bỏ qua</h3><p class="mut">Các bước bạn học trước mà chưa học nốt — quay lại học khi rảnh:</p><div class="row">' + state.t5Skipped.map(function (s) { return t5StepBtnHTML(s); }).join("") + '</div></section>';
   var passedT5 = ["c0", "c1", "c2", "c3", "c4"].filter(function (c) { return (state.t5Done || {})[c]; }).length;
-  html += '<section class="card" id="mapCupCard"><div class="path-v"><button class="path-node duo-cup" id="t5MapCupBtn"><span class="dotwrap"><span class="dot">🏆</span></span><span><span class="pn-title">Cúp cuối lộ trình</span><br><span class="pn-type">Lộ trình lớp IELTS 0–3 · 5 tuần + 2 ôn tập</span><br><span class="pn-st">Đã qua ' + passedT5 + '/5 kiểm tra cuối tuần</span></span></button></div></section>';
+  html += '<section class="card" id="mapCupCard"><div class="path-v"><button class="path-node duo-cup" id="t5MapCupBtn"><span class="dotwrap"><span class="dot">🏆</span></span><span><span class="pn-title">Cúp cuối lộ trình</span><br><span class="pn-type">Lộ trình lớp IELTS 0–3 · 5 tuần + 4 ôn tập</span><br><span class="pn-st">Đã qua ' + passedT5 + '/5 kiểm tra cuối tuần</span></span></button></div></section>';
   app.innerHTML = html;
   wireT5(app);
   wireMyPathMerge(app); /* v304 S1 */
@@ -41958,7 +41960,7 @@ function viewPracticeT5(app) {
   html += '<section class="card"><h3>Ngữ pháp trọng tâm (12 bài)</h3><p class="mut">Trọng tâm: bảng đại từ (g3), on/in/at theo ngày–tháng–mùa (g2), There is/are (g6), cách đọc số (g0), giờ (g1), thì hiện tại đơn (g7), thì hiện tại tiếp diễn (g8), cách đọc đuôi -s/-es (g9) và trạng từ tần suất (g10).</p><div class="row">' + T5_GRAMMAR.map(function (g, i) { return t5StepBtnHTML("g" + i); }).join("") + '</div></section>';
   /* G3 — Nghe-noi-doc-viet (trung thuc: file WEEK 1-2 khong co bai nghe/doc rieng) */
   /* v308 A4 + W2: the Nghe — 17 bai nghe hieu T5_LISTEN (content-new.js), mo bang t5OpenListen (§5.5). */
-  html += '<section class="card" id="t5ListenCard"><h3>🎧 Nghe — 17 bài nghe hiểu</h3><p class="mut">Nghe giọng máy đọc đoạn ngắn rồi chọn đáp án đúng. Nghe bao nhiêu lần cũng được — đáp án chỉ mở sau khi bạn bấm Nghe ít nhất một lần.</p><div class="row">' + T5_LISTEN.map(function (l, i) { return '<button class="btn" data-t5listen="' + i + '">' + esc(l.title) + '</button>'; }).join("") + '</div><div class="row" style="margin-top:8px"><button class="btn" id="t5DictationBtn">✍️ Nghe chép — 20 từ Bài 1 (Lesson 3)</button></div><p class="mut">Nghe chép chính tả 20 từ Bài 1 (Lesson 3, Bài 2: nghe và viết lại). Nghe từng từ rồi gõ lại — phát bằng file mp3 cùng nguồn, không dùng giọng máy trình duyệt trong app.</p></section>';
+  html += '<section class="card" id="t5ListenCard"><h3>🎧 Nghe — 19 bài nghe hiểu</h3><p class="mut">Nghe giọng máy đọc đoạn ngắn rồi chọn đáp án đúng. Nghe bao nhiêu lần cũng được — đáp án chỉ mở sau khi bạn bấm Nghe ít nhất một lần.</p><div class="row">' + T5_LISTEN.map(function (l, i) { return '<button class="btn" data-t5listen="' + i + '">' + esc(l.title) + '</button>'; }).join("") + '</div><div class="row" style="margin-top:8px"><button class="btn" id="t5DictationBtn">✍️ Nghe chép — 20 từ Bài 1 (Lesson 3)</button></div><p class="mut">Nghe chép chính tả 20 từ Bài 1 (Lesson 3, Bài 2: nghe và viết lại). Nghe từng từ rồi gõ lại — phát bằng file mp3 cùng nguồn, không dùng giọng máy trình duyệt trong app.</p></section>';
   html += '<section class="card" id="t5SubmitCard"><h3>🎤 Nộp bài ghi âm — Speaking Lesson 2</h3><p class="mut">BTVN buổi 3: ghi âm trả lời 7 câu hỏi về daily routine (Lesson 2 — Speaking, bài s11e18), rồi nộp qua form. Cách nộp: 1) Bấm “🎤 Ghi âm” rồi trả lời 1 câu (hoặc cả 7 câu trong 1 lần ghi); 2) Bấm “⬇ Tải file ghi âm về” rồi tải file lên Google Drive của bạn; 3) Dán link Drive vào form nộp bài bên dưới (link cần để quyền xem được).</p><p class="mut">7 câu hỏi: 1. What time do you get up? What do you do after that? 2. How do you go to work or school? 3. What do you do in the morning? 4. What do you do in the afternoon? 5. What do you do in the evening? 6. Do you watch TV every day? 7. What is your favorite part of the day? (Câu mẫu để đối chiếu có trong bài tập Nói s11e18.)</p><div class="row"><button class="btn" id="t5SubRec">🎤 Ghi âm</button><a class="btn" id="t5SubDl" style="display:none" download="bai-noi-lesson2.webm">⬇ Tải file ghi âm về</a></div><div id="t5SubAudioBox"></div><p class="mut">Form nộp bài này do web tạo riêng cho lớp — chưa tìm thấy URL Google Docs nộp bài gốc của lớp trong tài liệu đã tải; nếu cô có Docs riêng, báo lại để đổi link.</p><div class="row"><a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSc6a9F3iVdBRFcRUdc0b9WxFJPGS9cz1pfw4Uq83h5vZDs5gQ/viewform" target="_blank" rel="noopener">Mở form nộp bài</a></div><p class="mut">Ô lưu link Drive (lưu trên máy bạn, đồng bộ khi đăng nhập):</p><div class="row"><input id="t5SubDriveLink" type="url" placeholder="Dán link Drive của file ghi âm…" style="flex:1;min-width:220px"><button class="btn" id="t5SubSaveLink">Lưu link</button></div><div id="t5SubLinksBox"></div></section>';
   html += '<section class="card" id="t5QuizletCard"><h3>📚 Ôn tập từ vựng — Quizlet (cô gửi)</h3><p class="mut">Bộ flashcard Tổng ôn từ vựng lớp Mất Gốc 01 do cô gửi (11 phần, mở bằng link ngoài Quizlet). Nội dung bên trong Quizlet chưa kiểm — mở link để học. Phần Intensive Practice Week 1–4 cô sẽ gửi vào ngày học (thứ 2/4/6).</p><div class="row"><a class="btn" href="https://quizlet.com/vn/1213888187/tong-on-tu-vuc-lop-mat-goc-01-phan-1-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 1</a><a class="btn" href="https://quizlet.com/vn/1215086388/tong-on-tu-vuc-lop-mat-goc-01-phan-2-flash-cards/?i=2yw942&x=1qqt" target="_blank" rel="noopener">Phần 2</a><a class="btn" href="https://quizlet.com/vn/1215672807/tong-on-tu-vuc-lop-mat-goc-01-phan-3-flash-cards/?i=2yw942&x=1qqt" target="_blank" rel="noopener">Phần 3</a><a class="btn" href="https://quizlet.com/vn/1217375075/tong-on-tu-vuc-lop-mat-goc-01-phan-4-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 4</a><a class="btn" href="https://quizlet.com/vn/1217375382/tong-on-tu-vuc-lop-mat-goc-01-phan-5-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 5</a><a class="btn" href="https://quizlet.com/vn/1217375709/tong-on-tu-vuc-lop-mat-goc-01-phan-6-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 6</a><a class="btn" href="https://quizlet.com/vn/1217375940/tong-on-tu-vuc-lop-mat-goc-01-phan-7-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 7</a><a class="btn" href="https://quizlet.com/vn/1217376259/tong-on-tu-vuc-lop-mat-goc-01-phan-8-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 8</a><a class="btn" href="https://quizlet.com/vn/1217378381/tong-on-tu-vuc-lop-mat-goc-01-phan-9-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 9</a><a class="btn" href="https://quizlet.com/vn/1217378639/tong-on-tu-vuc-lop-mat-goc-01-phan-10-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 10</a><a class="btn" href="https://quizlet.com/vn/1217380473/tong-on-tu-vuc-lop-mat-goc-01-phan-11-flash-cards/?i=2yw942&x=1jqt" target="_blank" rel="noopener">Phần 11</a></div></section>'
   html += '<section class="card" id="t5SpeakCard"><h3>🗣️ Nói — đọc to từ/câu</h3><p class="mut">Đọc to từ trong bài từ vựng (bước 4 của mỗi thẻ, máy chấm bằng mic, đúng từ là được) và đọc to câu ví dụ trong bài ngữ pháp. Bài phát âm 44 âm ở ngay dưới.</p><div class="row"><button class="btn" data-t5step="p0">Đọc to từ/câu →</button></div></section>';
