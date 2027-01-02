@@ -1894,6 +1894,15 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
     var lang = opts.lang || scorerLang || "en";
     var target = opts.target || null;
     var diag = opts.diag || null;
+    /* v343 (X光): target co co unscored thi khong hien diem truot — aligner
+       chua xu ly duoc tu co chu cai Latin (kiem-tra-target-xguang.md: /kʰ/
+       prob = 0,003229... giong het ca 4 lan cham 2 giong x 2 target). Ghi ro
+       la chua cham, khong hien "Chua dat" hay day do tung am. */
+    if (target && target.unscored) {
+      injectCss();
+      el.innerHTML = '<div class="pron-focus" data-pron-focus="1"><p class="mut">Từ này chưa được chấm — máy chấm từng âm chưa xử lý được từ có chữ cái Latin (X光). Bạn cứ đọc theo mẫu, không tính điểm phát âm cho từ này.</p></div>';
+      return;
+    }
     var check = checkPass(result, lang, opts);
     if (result._contrast && !result._contrast.passed) {
       check.passed = false;
@@ -36431,11 +36440,16 @@ function renderZhVocab(app, l) {
       onNoTarget: function (reason) { srRead(reason + " — dùng cách chấm cũ (nhận giọng trình duyệt)."); },
       onScored: function (result, check, diag, scoredTarget) {
         p3StopParallel(zvk);
-        pronP3AfterScore(p3, check, result, c.han, "zh", true);
+        /* v343 (X光): target co co unscored thi khong cham — aligner chua xu ly
+           duoc tu co chu cai Latin; ghi ro la chua cham, khong day vao vong P3
+           sua loi, khong ghi diem truot vao wordPron. */
+        var zhUnscored = !!(scoredTarget && scoredTarget.unscored);
+        if (zhUnscored) p3.msg = "Từ này chưa được chấm — máy chấm từng âm chưa xử lý được từ có chữ cái Latin (X光).";
+        else pronP3AfterScore(p3, check, result, c.han, "zh", true);
         zvk.__vocabPronRes = { result: result, check: check, lang: "zh", diag: diag, target: scoredTarget };
-        zvk.t1 = { tried: true, ok: check.passed, heard: "", err: "", p3msg: (check.passed ? "✓ Đạt — máy chấm từng âm (máy ước lượng). " : "✗ Chưa đạt — máy chấm từng âm (máy ước lượng). ") + p3.msg };
+        zvk.t1 = { tried: true, ok: check.passed, heard: "", err: zhUnscored ? p3.msg : "", p3msg: zhUnscored ? "" : (check.passed ? "✓ Đạt — máy chấm từng âm (máy ước lượng). " : "✗ Chưa đạt — máy chấm từng âm (máy ước lượng). ") + p3.msg };
         zvk.pronAttempted = true;
-        try { if (tgt === c.han) { if (!state.wordPron) state.wordPron = {}; var zt = zhPinyinParts(String(c.pinyin || "").split(/\s+/)[0] || ""); pronRecordWordPron("zh:" + d.key + ":" + pos, result, check, zhToneName(zt.tone), c.han); } } catch (e) {}
+        try { if (tgt === c.han && !zhUnscored) { if (!state.wordPron) state.wordPron = {}; var zt = zhPinyinParts(String(c.pinyin || "").split(/\s+/)[0] || ""); pronRecordWordPron("zh:" + d.key + ":" + pos, result, check, zhToneName(zt.tone), c.han); } } catch (e) {}
         render();
       }
     });

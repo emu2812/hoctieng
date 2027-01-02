@@ -106,7 +106,7 @@ function openLesson(w, lesson) {
 }
 
 console.log("\n== 0: cache (theo sw.js hien tai v106b; day v106c thi bump) ==");
-check("sw.js CACHE_VERSION dang la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353", swSrc.includes('CACHE_VERSION = "ielts-cache-v353"'));
+check("sw.js CACHE_VERSION dang la ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353; SUA 02/01 v343: cache v353->v354", swSrc.includes('CACHE_VERSION = "ielts-cache-v354"'));
 
 console.log("\n== 1: CSS — frame KHONG con dinh, chi topbar dinh ==");
 check("lessonframe khong con position:sticky", !/\.lessonframe\{[^}]*position:sticky/.test(htmlSrc));
