@@ -180,10 +180,10 @@ check("E4 man ket thuc khong mạo nhận AI đã chấm: chua co transcript mo 
 })());
 
 /* F: cache v250. */
-check("F1 sw.js cache ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v352"));
-check("F2 am phu dinh an toan: sw.js v268===0 && v269===1; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352", (() => {
+check("F1 sw.js cache ielts-cache-v333; SUA 11/12 v294: cache v293->v294; SUA 30/12 v328: cache v340->v341; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353", fs.readFileSync(path.join(DIR, "sw.js"), "utf8").includes("ielts-cache-v353"));
+check("F2 am phu dinh an toan: sw.js v268===0 && v269===1; SUA 30/12 v329: cache v341->v342; SUA 30/12 v330: cache v342->v343; SUA 31/12 v331: cache v343->v344; SUA 31/12 v332: cache v344->v345; SUA 01/01 v333: cache v345->v346; SUA 01/01 v334: cache v346->v347; SUA 01/01 v335: cache v347->v348; SUA 01/01 v336: cache v348->v349; SUA 01/01 v337: cache v349->v350; SUA 01/01 v338: cache v350->v351; SUA 02/01 v341: cache v351->v352; SUA 02/01 v342: cache v352->v353", (() => {
   const sw = fs.readFileSync(path.join(DIR, "sw.js"), "utf8");
-  return (sw.match(/ielts-cache-v304/g) || []).length === 0 && (sw.match(/ielts-cache-v352/g) || []).length === 1;
+  return (sw.match(/ielts-cache-v304/g) || []).length === 0 && (sw.match(/ielts-cache-v353/g) || []).length === 1;
 })());
 
 console.log("TOTAL " + total + " FAIL " + fails);
