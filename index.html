@@ -2029,7 +2029,15 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
      xác định theo TARGET (dãy âm chuẩn của âm tiết chứa âm tệ nhất, cùng
      cách căn chỉ số như render); không có target thì dùng dãy âm của
      result trong cùng từ (ɯ/ɨ chỉ đứng sau phụ âm xát nên không sợ cặp
-     xuyên âm tiết). */
+     xuyên âm tiết).
+     v347 (Đ7-nhóm-1): mở rộng thêm 2 ngữ cảnh yếu (BAO-CAO-D7-NHOM1.md):
+     C1 bật hơi (/tʰ/ /pʰ/ /tɕʰ/; /kʰ/ ghi cho đủ họ nhưng thực tế không bao
+     giờ đứng trước /i/ vì ngạc hóa) ngay trước /i/ — Xiaoxiao fail 55/533
+     token = 10,3% (bật hơi trước nguyên âm khác 2,6%; không bật hơi trước
+     /i/ 0,0%); C2 /kʰ/ ngay trước /ɑʊ/ — fail 5/30 token = 16,7%
+     (/k/+/ɑʊ/ 0/55). Cùng quy tắc động như Đ6 (âm tệ nhất + prob < 0,50),
+     cùng wording d6; KHÔNG đưa 天真 (ca lẻ, chỉ fail 1 giọng), KHÔNG đưa
+     /j/, KHÔNG hạn chế theo thanh điệu, KHÔNG sửa target, KHÔNG hạ cổng. */
   function pronWeakContext(result, target) {
     var words = (result && result.words) || [];
     var worst = null;
@@ -2062,6 +2070,8 @@ function speakAuto(text, rate, onend, silent, overrideKey) { if (hasCJK(text)) z
     if (ipa === "ɻ" || worst.ipa === "ɻ") return { ipa: ipa, prob: worst.prob, ctx: "rh" };
     if ((ipa === "tsʰ" && next === "ɯ") || (ipa === "ɯ" && prev === "tsʰ")) return { ipa: ipa, prob: worst.prob, ctx: "tsh-u" };
     if ((ipa === "ɨ" && (prev === "ʈʂʰ" || prev === "ʐ")) || ((ipa === "ʈʂʰ" || ipa === "ʐ") && next === "ɨ")) return { ipa: ipa, prob: worst.prob, ctx: "i-retro" };
+    if ((ipa === "tʰ" || ipa === "pʰ" || ipa === "tɕʰ" || ipa === "kʰ") && next === "i") return { ipa: ipa, prob: worst.prob, ctx: "asp-i" };
+    if (ipa === "kʰ" && next === "ɑʊ") return { ipa: ipa, prob: worst.prob, ctx: "kh-ao" };
     return null;
   }
   /* v346 (B): gợi ý nối âm EN/TC — đo gap giữa các từ kề nhau trong cùng
